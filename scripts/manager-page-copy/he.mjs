@@ -72,7 +72,7 @@ export default {
       "eyebrow": "ארגונים ומערכות",
       "title": "דוגמה",
       "subtitle": "כך יכול להיראות חשבון של חברת ניהול עם בניינים ומחסומי חניה בשתי ערים: כל עיר היא ארגון עם מנהלים משלה.",
-      "account": { "name": "החשבון שלכם", "count": "17 מערכות" },
+      "account": { "name": "החשבון שלכם", "product": "WIFIGATE Manager", "count": "17 מערכות" },
       "branches": [
         { "kind": "organization", "name": "עיר 1", "tag": "ארגון", "admins": "מנהלי עיר 1", "count": "12 מערכות", "systems": "bbbgbbbgbbbg" },
         { "kind": "organization", "name": "עיר 2", "tag": "ארגון", "admins": "מנהלי עיר 2", "count": "2 מערכות", "systems": "bg" },

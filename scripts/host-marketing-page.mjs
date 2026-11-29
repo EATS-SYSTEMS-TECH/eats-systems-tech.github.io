@@ -177,6 +177,7 @@ export function installManagerHierarchy($, copy) {
   const root = node($, "div", { class: "wa-tree__root" }, [
     hierarchyIcon($, "account", "wa-tree__root-icon"),
     node($, "strong", {}, text("account.name")),
+    ...(copy.account?.product ? [node($, "span", { class: "wa-tree__product", dir: "ltr", translate: "no" }, text("account.product"))] : []),
     node($, "span", {}, text("account.count")),
   ]);
   const branches = copy.branches.map((branch, index) => {
