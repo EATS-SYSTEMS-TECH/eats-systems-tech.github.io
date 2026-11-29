@@ -1433,6 +1433,10 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   max-width: 26ch;
 }
 
+.wa-lead__line {
+  display: block;
+}
+
 /* An eyebrow that is the section's heading: larger, with a longer blue bar. */
 .wa-eyebrow--heading {
   margin-block: 0 1.1rem;

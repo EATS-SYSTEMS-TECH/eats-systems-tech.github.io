@@ -169,14 +169,17 @@ export function installManagerHierarchy($, copy) {
   const pricing = $(".host-marketing-pricing");
   if (pricing.length !== 1) throw new Error("The Manager hierarchy belongs under the price list");
   const id = "wa-hierarchy-title";
+  // A line break in the copy ("\n") starts a new line of the lead.
+  const lead = () => node($, "p", { class: "wa-lead" }, text("subtitle").split("\n")
+    .map(line => node($, "span", { class: "wa-lead__line" }, line.trim())));
   // Without a title the eyebrow itself is the section heading, set larger.
   const head = node($, "div", { class: "wa-head wa-head--center" }, copy.title ? [
     node($, "span", { class: "wa-eyebrow" }, text("eyebrow")),
     node($, "h2", { class: "wa-h2", id }, text("title")),
-    node($, "p", { class: "wa-lead" }, text("subtitle")),
+    lead(),
   ] : [
     node($, "h2", { class: "wa-eyebrow wa-eyebrow--heading", id }, text("eyebrow")),
-    node($, "p", { class: "wa-lead" }, text("subtitle")),
+    lead(),
   ]);
   const root = node($, "div", { class: "wa-tree__root" }, [
     hierarchyIcon($, "account", "wa-tree__root-icon"),
