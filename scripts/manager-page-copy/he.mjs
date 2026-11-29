@@ -52,7 +52,7 @@ export default {
       "organizationsName": "ארגונים",
       "organizationsPer": "לחודש, לכל ארגון נוסף",
       "organizationsRange": "3 הארגונים הראשונים בחינם",
-      "organizationsDesc": "ארגון לכל בניין או לקוח, תחת חשבון אחד.",
+      "organizationsDesc": "מנהלים הרבה בניינים? חלקו אותם לארגונים לפי אזור או לקוח, ולכל ארגון מנהלים משלו, בלי גישה לאחרים.",
       "organizationsF1": "3 ארגונים בחינם בכל חשבון",
       "organizationsF2": "‏$1 לחודש לכל ארגון נוסף",
       "organizationsF3": "מנהלי ארגון, כמו ועד הבית, לא משלמים",
