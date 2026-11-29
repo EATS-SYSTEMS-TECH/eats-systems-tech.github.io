@@ -189,8 +189,9 @@ export function installManagerHierarchy($, copy) {
       node($, "span", { class: "wa-tree__sr" }, text(kind === "g" ? "legend.barrier" : "legend.building")),
     ]));
     const foot = [node($, "span", { class: "wa-tree__count" }, label("count"))];
-    if (org) foot.unshift(node($, "span", { class: "wa-tree__scope" }, [hierarchyIcon($, "lock", "wa-tree__mini"), node($, "span", {}, label("scope"))]));
-    else foot.unshift(node($, "span", { class: "wa-tree__scope" }, label("scope")));
+    // The scope line is optional: the Hebrew copy keeps it only for systems without an organization.
+    if (branch.scope && org) foot.unshift(node($, "span", { class: "wa-tree__scope" }, [hierarchyIcon($, "lock", "wa-tree__mini"), node($, "span", {}, label("scope"))]));
+    else if (branch.scope) foot.unshift(node($, "span", { class: "wa-tree__scope" }, label("scope")));
     return node($, "li", { class: `wa-tree__branch wa-tree__branch--${org ? `org wa-tree__branch--org-${index + 1}` : "none"}` }, [
       node($, "div", { class: "wa-tree__head" }, headParts),
       node($, "ul", { class: "wa-tree__systems" }, systems),
@@ -201,7 +202,7 @@ export function installManagerHierarchy($, copy) {
     node($, "li", {}, [hierarchyIcon($, kind, "wa-tree__mini"), node($, "span", {}, text(`legend.${kind}`))])));
   const tree = node($, "div", { class: "wa-tree" }, [root, node($, "ol", { class: "wa-tree__branches" }, branches)]);
   const section = node($, "section", { class: "section wa-hierarchy", "aria-labelledby": id }, [
-    node($, "div", { class: "container" }, [head, tree, legend, node($, "p", { class: "wa-tree__total" }, text("total"))]),
+    node($, "div", { class: "container" }, [head, tree, legend, ...(copy.total ? [node($, "p", { class: "wa-tree__total" }, text("total"))] : [])]),
   ]);
   pricing.after(node($, "div", { class: "wa-page host-marketing-hierarchy" }, [section]));
 }
