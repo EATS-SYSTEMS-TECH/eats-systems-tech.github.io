@@ -436,6 +436,18 @@ html[dir="rtl"] .wa-hero::after {
   margin-block-start: auto;
 }
 
+/* A card without a description keeps the description's spacing before its features. */
+.wa-plan__range + .wa-plan__features {
+  margin-top: 1.2rem;
+}
+
+.wa-plan__footnote {
+  margin: -0.7rem 0 1.4rem;
+  color: var(--home-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
 .wa-plan__cta .btn {
   width: 100%;
 }

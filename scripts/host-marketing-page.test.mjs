@@ -72,7 +72,7 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     for (const plan of ["systems", "organizations", "example"]) {
       for (const key of ["Name", "Per", "Range", "Desc", "F1", "F2", "F3", "F4"]) {
         const value = manager.marketing.pricing[`${plan}${key}`];
-        if (locale === "he" && plan === "systems" && ["Desc", "F2"].includes(key)) assert.equal(value, null);
+        if (locale === "he" && plan === "systems" && ["Desc", "F2", "F3"].includes(key)) assert.equal(value, null);
         else assert.ok(value?.trim(), `${locale}: ${plan}${key}`);
       }
     }
@@ -85,7 +85,8 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
       assert.equal(item.answer, unmarked(manager.marketing.faq[`a${index + 1}`]), `${locale}: answer ${index + 1}`);
     });
     // An activated Manager subscription has a monthly minimum of one system, even with no linked system.
-    for (const key of ["systemsF3", "note"]) assert.match(manager.marketing.pricing[key], /\$1\.90/, `${locale}: ${key} states the $1.90 minimum`);
+    // The Hebrew card states it as an asterisked small-print line instead of a feature.
+    for (const key of [manager.marketing.pricing.systemsF3 === null ? "systemsFootnote" : "systemsF3", "note"]) assert.match(manager.marketing.pricing[key], /\$1\.90/, `${locale}: ${key} states the $1.90 minimum`);
     // The minimum and the sign-in link may sit in any question or step; the Hebrew copy leads with Auto Open and guests.
     const answers = Object.entries(manager.marketing.faq).filter(([key]) => /^a\d+$/.test(key)).map(([, text]) => text);
     assert.ok(answers.some((text) => /\$1\.90/.test(text)), `${locale}: an answer states the $1.90 minimum`);

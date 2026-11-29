@@ -111,6 +111,11 @@ function offerCard($, { key, name, amount, per, translated: named, description, 
     ]);
   });
   parts.push(node($, "ul", { class: "wa-plan__features" }, featureRows));
+  // An optional small-print line under the features, marked with an asterisk in the copy.
+  const footnote = pricingCopy?.[`${key}Footnote`];
+  if (typeof footnote === "string" && footnote.trim()) {
+    parts.push(node($, "p", { class: "wa-plan__footnote", "data-i18n": `${prefix}.${key}Footnote` }, footnote));
+  }
   parts.push(node($, "div", { class: "wa-plan__cta" }, [node($, "a", {
     class: `btn btn--${featured ? "primary" : "ghost"}`, href: "../index.html#contact", "data-i18n": `${prefix}.planCta`,
   }, "Talk to us")]));
