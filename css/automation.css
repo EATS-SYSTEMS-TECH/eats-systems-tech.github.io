@@ -1375,6 +1375,22 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   max-width: 26ch;
 }
 
+/* An eyebrow that is the section's heading: larger, with a longer blue bar. */
+.wa-eyebrow--heading {
+  margin-block: 0 1.1rem;
+  gap: 0.9rem;
+  color: var(--flow-navy);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.wa-eyebrow--heading::before {
+  flex-basis: 2.8rem;
+  width: 2.8rem;
+  height: 3px;
+}
+
 .wa-tree {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
