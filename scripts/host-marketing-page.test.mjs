@@ -162,17 +162,17 @@ test("missing detail sections fail before changing the shared page", () => {
   assert.equal(withoutQuestions.html(), unchanged);
 });
 
-test("homepage For Business section numbers each plan and keeps the Host destination", async () => {
+test("homepage For Business section lists Manager first, numbers each plan and keeps both destinations", async () => {
   const $ = cheerio.load(await fs.readFile(new URL("../templates/index.template.html", import.meta.url), "utf8"));
   const plans = $("#wifigate-for-business .business-plan");
-  assert.deepEqual(plans.map((_, node) => $(node).find(".business-plan__name").text()).get(), ["WIFIGATE Host", "WIFIGATE Manager"]);
+  assert.deepEqual(plans.map((_, node) => $(node).find(".business-plan__name").text()).get(), ["WIFIGATE Manager", "WIFIGATE Host"]);
   assert.deepEqual(plans.map((_, node) => $(node).find(".business-plan__number").text()).get(), ["01", "02"]);
-  assert.equal(plans.first().find(".guest-invites__cta").attr("href"), "/wifigate-host/");
-  assert.equal(plans.last().find(".business-plan__cta").attr("href"), "/wifigate-manager/");
+  assert.equal(plans.first().find(".business-plan__cta").attr("href"), "/wifigate-manager/");
+  assert.equal(plans.last().find(".guest-invites__cta").attr("href"), "/wifigate-host/");
   // Each plan shows its shop card artwork: the WIFIGATE label and the plan letter, no photo.
-  assert.deepEqual(plans.map((_, node) => $(node).find(".business-plan__art[aria-hidden='true'] .business-plan__art-letter").text()).get(), ["H", "M"]);
+  assert.deepEqual(plans.map((_, node) => $(node).find(".business-plan__art[aria-hidden='true'] .business-plan__art-letter").text()).get(), ["M", "H"]);
   // The artwork opens the same page as the CTA but stays out of the tab order and accessibility tree.
-  assert.deepEqual(plans.map((_, node) => $(node).find("a.business-plan__art[tabindex='-1']").attr("href")).get(), ["/wifigate-host/", "/wifigate-manager/"]);
+  assert.deepEqual(plans.map((_, node) => $(node).find("a.business-plan__art[tabindex='-1']").attr("href")).get(), ["/wifigate-manager/", "/wifigate-host/"]);
   assert.equal($("#wifigate-for-business img, #wifigate-for-business .automation-stay").length, 0);
   assert.equal($(".guest-invites__points, .automation-stay__steps").length, 0);
 });

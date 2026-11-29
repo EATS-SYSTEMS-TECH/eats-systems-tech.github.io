@@ -31,7 +31,7 @@ const COPY = {
     factUse: "Made for", shutterUseValue: "Business and industrial roller shutters",
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
     businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Subscription plans.",
-    businessIntro: "WIFIGATE works locally, straight from the app, with no cloud services. Subscription plans add cloud extensions: WIFIGATE Host for automated guest access management, and WIFIGATE Manager to control all your systems from anywhere in the world. The choice is yours, depending on your needs.",
+    businessIntro: "WIFIGATE works locally, straight from the app, with no cloud services. Subscription plans add cloud extensions: WIFIGATE Manager to control all your systems from anywhere in the world, and WIFIGATE Host for automated guest access management. The choice is yours, depending on your needs.",
         hostTag: "Guest access automation", hostDescription: "Automated guest access management for every booking: access starts at check-in and expires at checkout, with no keys or codes.",
             hostFeatures: ["Automatic access for every booking", "Access ends on its own at checkout", "Plans from a single property to large portfolios"],
     managerTag: "Organization management", managerDescription: "All your systems, from anywhere in the world: your organization's controllers, users and permissions in one browser dashboard.",
@@ -63,7 +63,7 @@ const COPY = {
     factUse: "מתאים ל", shutterUseValue: "תריסי גלילה בעסקים ובתעשייה",
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולי מנויים.",
-    businessIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. מסלולי המנוי מוסיפים הרחבות בענן: WIFIGATE Host לניהול כניסת אורחים אוטומטית, ו־WIFIGATE Manager לשליטה בכל המערכות מכל מקום בעולם. הבחירה בידיכם, לפי הצורך.",
+    businessIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. מסלולי המנוי מוסיפים הרחבות בענן: WIFIGATE Manager לשליטה בכל המערכות מכל מקום בעולם, ו־WIFIGATE Host לניהול כניסת אורחים אוטומטית. הבחירה בידיכם, לפי הצורך.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
     managerTag: "ניהול ארגוני", managerDescription: "כל המערכות שלכם, מכל מקום בעולם: הבקרים, המשתמשים וההרשאות של הארגון בלוח בקרה אחד בדפדפן.",
@@ -145,8 +145,8 @@ function renderBusinessCard(copy, { id, name, href }) {
 
 function renderBusiness(locale, copy) {
   const cards = [
-    { id: "host", name: "WIFIGATE Host", href: localePath(locale, "wifigate-host") },
     { id: "manager", name: "WIFIGATE Manager", href: localePath(locale, "wifigate-manager") },
+    { id: "host", name: "WIFIGATE Host", href: localePath(locale, "wifigate-host") },
   ];
   return `<div class="shop-divider" aria-hidden="true"><span>${copy.businessEyebrow}</span></div>
     <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${copy.businessHeading}</h2><p>${copy.businessIntro}</p></header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;

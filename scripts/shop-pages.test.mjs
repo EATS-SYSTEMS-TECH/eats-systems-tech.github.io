@@ -43,7 +43,7 @@ function assertUnavailable($, main, locale, product) {
   assert.equal(main.find(".shop-business-card").length, product ? 0 : 2, "Only the catalog presents the business subscriptions");
   const carts = main.find("[data-shop-cart]");
   assert.deepEqual(carts.map((_, element) => $(element).attr("data-shop-cart")).get(),
-    product ? [product] : ["wifigate", "wifigate-roller-shutter", "wifigate-host", "wifigate-manager"],
+    product ? [product] : ["wifigate", "wifigate-roller-shutter", "wifigate-manager", "wifigate-host"],
     "Each product and subscription adds its own cart id");
   carts.each((_, element) => {
     assert.equal(element.tagName, "button");
