@@ -142,9 +142,68 @@ export function installHostDetailShells($, productName = "host", pricingCopy) {
   }
   const chips = [translated($, "span", "wa-audience__label", `${marketingKey}.audience.label`, "Built for:"),
     ...product.audience.map(([key, text]) => translated($, "span", "wa-chip", `${marketingKey}.audience.${key}`, text))];
-  const plans = product.offers.map(offer => offerCard($, offer, product, pricingCopy));
+  // A locale may set a plan's Name to null to leave that plan out (the Hebrew Manager
+  // page shows its worked example in the hierarchy section instead).
+  const plans = product.offers.filter(offer => pricingCopy?.[`${offer.key}Name`] !== null)
+    .map(offer => offerCard($, offer, product, pricingCopy));
   audience.empty().append(...chips);
-  pricing.empty().addClass("wa-pricing__grid--crest").append(...plans);
+  pricing.empty().addClass("wa-pricing__grid--crest").toggleClass("wa-pricing__grid--pair", plans.length === 2).append(...plans);
+}
+
+// Line icons drawn for the hierarchy section, in the site's 24px outline style.
+const HIERARCHY_ICONS = {
+  account: [["path", { d: "M3 21h18" }], ["path", { d: "M5 21V8l6-4v17" }], ["path", { d: "M11 21V10h8v11" }], ["path", { d: "M8 10v.01M8 14v.01M8 18v.01M15 14h0M15 17h0" }]],
+  building: [["path", { d: "M4 21h16" }], ["path", { d: "M6 21V4h12v17" }], ["path", { d: "M9.5 8h1M13.5 8h1M9.5 12h1M13.5 12h1" }], ["path", { d: "M10.5 21v-4h3v4" }]],
+  barrier: [["path", { d: "M2.5 21h7" }], ["rect", { x: "4.5", y: "9", width: "3", height: "12", rx: "1" }], ["rect", { x: "7.5", y: "8", width: "14", height: "4", rx: "1.2" }], ["path", { d: "M11 8l2.5 4M16 8l2.5 4" }]],
+  admin: [["circle", { cx: "12", cy: "8", r: "3.5" }], ["path", { d: "M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5" }]],
+  lock: [["rect", { x: "5", y: "11", width: "14", height: "9", rx: "2" }], ["path", { d: "M8.5 11V8a3.5 3.5 0 0 1 7 0v3" }]],
+};
+const hierarchyIcon = ($, name, className) => outline($, HIERARCHY_ICONS[name], { class: className, width: "24", height: "24", "stroke-width": "1.6", "aria-hidden": "true" });
+
+// Worked example: one account, its organizations with their own admins, and the
+// systems that belong to no organization. Locales without this copy keep the
+// example plan card instead. Systems are "b" (building entrance) or "g" (parking barrier).
+export function installManagerHierarchy($, copy) {
+  if (!copy) return;
+  const text = path => localized(copy, path, `hierarchy.${path}`, "WIFIGATE Manager");
+  const pricing = $(".host-marketing-pricing");
+  if (pricing.length !== 1) throw new Error("The Manager hierarchy belongs under the price list");
+  const id = "wa-hierarchy-title";
+  const head = node($, "div", { class: "wa-head wa-head--center" }, [
+    node($, "span", { class: "wa-eyebrow" }, text("eyebrow")),
+    node($, "h2", { class: "wa-h2", id }, text("title")),
+    node($, "p", { class: "wa-lead" }, text("subtitle")),
+  ]);
+  const root = node($, "div", { class: "wa-tree__root" }, [
+    hierarchyIcon($, "account", "wa-tree__root-icon"),
+    node($, "strong", {}, text("account.name")),
+    node($, "span", {}, text("account.count")),
+  ]);
+  const branches = copy.branches.map((branch, index) => {
+    const label = path => localized(branch, path, `hierarchy.branches.${index}.${path}`, "WIFIGATE Manager");
+    const org = branch.kind === "organization";
+    const headParts = [node($, "strong", { class: "wa-tree__name" }, label("name")), node($, "span", { class: "wa-tree__tag" }, label("tag"))];
+    if (org) headParts.push(node($, "span", { class: "wa-tree__admins" }, [hierarchyIcon($, "admin", "wa-tree__mini"), node($, "span", {}, label("admins"))]));
+    const systems = [...branch.systems].map(kind => node($, "li", { class: `wa-tree__system wa-tree__system--${kind === "g" ? "barrier" : "building"}` }, [
+      hierarchyIcon($, kind === "g" ? "barrier" : "building", "wa-tree__system-icon"),
+      node($, "span", { class: "wa-tree__sr" }, text(kind === "g" ? "legend.barrier" : "legend.building")),
+    ]));
+    const foot = [node($, "span", { class: "wa-tree__count" }, label("count"))];
+    if (org) foot.unshift(node($, "span", { class: "wa-tree__scope" }, [hierarchyIcon($, "lock", "wa-tree__mini"), node($, "span", {}, label("scope"))]));
+    else foot.unshift(node($, "span", { class: "wa-tree__scope" }, label("scope")));
+    return node($, "li", { class: `wa-tree__branch wa-tree__branch--${org ? `org wa-tree__branch--org-${index + 1}` : "none"}` }, [
+      node($, "div", { class: "wa-tree__head" }, headParts),
+      node($, "ul", { class: "wa-tree__systems" }, systems),
+      node($, "div", { class: "wa-tree__foot" }, foot),
+    ]);
+  });
+  const legend = node($, "ul", { class: "wa-tree__legend" }, ["building", "barrier"].map(kind =>
+    node($, "li", {}, [hierarchyIcon($, kind, "wa-tree__mini"), node($, "span", {}, text(`legend.${kind}`))])));
+  const tree = node($, "div", { class: "wa-tree" }, [root, node($, "ol", { class: "wa-tree__branches" }, branches)]);
+  const section = node($, "section", { class: "section wa-hierarchy", "aria-labelledby": id }, [
+    node($, "div", { class: "container" }, [head, tree, legend, node($, "p", { class: "wa-tree__total" }, text("total"))]),
+  ]);
+  pricing.after(node($, "div", { class: "wa-page host-marketing-hierarchy" }, [section]));
 }
 
 // Read a path without accepting blank/nontext fallback data. Each returned

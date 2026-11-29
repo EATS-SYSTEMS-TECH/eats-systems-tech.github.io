@@ -1354,6 +1354,315 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   }
 }
 
+/* ---------- Manager pricing: two plans side by side ---------- */
+@media (min-width: 901px) {
+  .wa-pricing__grid--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Manager example: account, organizations and systems ----------
+   The account stands at the start; a dashed spine carries one row per
+   organization, each with its admins, and a dashed row for systems that
+   belong to no organization. */
+.wa-hierarchy {
+  background: #fff;
+}
+
+.wa-hierarchy .wa-h2 {
+  max-width: 26ch;
+}
+
+.wa-tree {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 3.2rem;
+  max-width: 64rem;
+  margin: 3.5rem auto 0;
+}
+
+.wa-tree__root {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1.6rem 1.2rem;
+  border: 1.5px solid var(--flow-blue);
+  border-radius: 22px;
+  background: var(--flow-tint);
+  color: var(--flow-navy);
+  text-align: center;
+  box-shadow: 0 30px 60px -36px rgba(20, 107, 255, 0.55);
+}
+
+.wa-tree__root::after {
+  position: absolute;
+  inset-inline-start: 100%;
+  inset-block-start: 50%;
+  width: 3.2rem;
+  border-top: 1.5px dashed var(--flow-hair);
+  content: "";
+}
+
+.wa-tree__root-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--flow-blue);
+}
+
+.wa-tree__root strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.wa-tree__root span {
+  color: var(--home-muted);
+  font-size: 0.92rem;
+}
+
+.wa-tree__branches {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa-tree__branches::before {
+  position: absolute;
+  inset-inline-start: -1.6rem;
+  inset-block: 2.4rem;
+  border-inline-start: 1.5px dashed var(--flow-hair);
+  content: "";
+}
+
+.wa-tree__branch {
+  --tree-ink: var(--flow-blue);
+  --tree-fill: var(--flow-tint);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem 1.2rem;
+  padding: 1.15rem 1.4rem;
+  border: 1.5px solid var(--flow-hair);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.wa-tree__branch::before {
+  position: absolute;
+  inset-inline-start: -1.6rem;
+  inset-block-start: 2.1rem;
+  width: 1.6rem;
+  border-top: 1.5px dashed var(--flow-hair);
+  content: "";
+}
+
+.wa-tree__branch::after {
+  position: absolute;
+  inset-inline-start: calc(-1.6rem - 4px);
+  inset-block-start: calc(2.1rem - 4px);
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--flow-blue);
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.wa-tree__branch--org-2 {
+  --tree-ink: #0f8a7e;
+  --tree-fill: #e8f6f4;
+  border-color: rgba(15, 138, 126, 0.35);
+}
+
+.wa-tree__branch--none {
+  --tree-ink: var(--home-muted);
+  --tree-fill: #f3f4f6;
+  border-style: dashed;
+  border-color: #c9cdd3;
+}
+
+.wa-tree__branch--none::after {
+  border-color: #9aa1aa;
+}
+
+.wa-tree__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  grid-column: 1 / -1;
+}
+
+.wa-tree__name {
+  color: var(--flow-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.wa-tree__tag {
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: var(--tree-fill);
+  color: var(--tree-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.wa-tree__admins,
+.wa-tree__scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--home-muted);
+  font-size: 0.88rem;
+}
+
+.wa-tree__admins {
+  margin-inline-start: auto;
+  color: var(--flow-navy);
+  font-weight: 600;
+}
+
+.wa-tree__mini {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  color: var(--tree-ink, var(--flow-blue));
+}
+
+.wa-tree__systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa-tree__system {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--tree-fill);
+  color: var(--tree-ink);
+}
+
+.wa-tree__system-icon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.wa-tree__foot {
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: 0.3rem;
+  text-align: end;
+}
+
+.wa-tree__count {
+  color: var(--flow-navy);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wa-tree__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wa-tree__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--home-muted);
+  font-size: 0.9rem;
+}
+
+.wa-tree__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wa-tree__total {
+  max-width: 40rem;
+  margin: 1.1rem auto 0;
+  color: var(--flow-navy);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  /* Stacked: one dashed line runs down the middle, from the account into each row. */
+  .wa-tree {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    margin-top: 2.5rem;
+  }
+
+  .wa-tree__root {
+    justify-self: center;
+    min-width: 14rem;
+  }
+
+  .wa-tree__root::after,
+  .wa-tree__branches::before {
+    display: none;
+  }
+
+  .wa-tree__branches {
+    gap: 1.6rem;
+  }
+
+  .wa-tree__branch {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 1.1rem;
+  }
+
+  .wa-tree__branch::before {
+    inset-inline-start: 50%;
+    inset-block-start: calc(-1.6rem - 1.5px);
+    width: 0;
+    height: 1.6rem;
+    border-top: 0;
+    border-inline-start: 1.5px dashed var(--flow-hair);
+  }
+
+  .wa-tree__branch::after {
+    inset-inline-start: calc(50% - 4px);
+    inset-block-start: -6px;
+  }
+
+  .wa-tree__admins {
+    margin-inline-start: 0;
+  }
+
+  .wa-tree__foot {
+    justify-items: start;
+    text-align: start;
+    grid-auto-flow: column;
+    justify-content: space-between;
+  }
+}
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 900px) {
   .wa-pricing::before {

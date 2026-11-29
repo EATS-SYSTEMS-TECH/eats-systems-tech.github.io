@@ -12,7 +12,7 @@ import { LANDING_PAGES, LANDING_PAGE_LOCALES, validateLandingPageLocales } from 
 import { AUTO_OPEN_PAGE_KEY, getAutoOpenPageContent, validateAutoOpenPageLocales } from './auto-open-page.mjs';
 import { FEATURE_PAGES, featureCardPages, getFeaturePageContent, validateFeaturePageLocales } from './feature-pages.mjs';
 import { installSecurityProof } from './security-proof.mjs';
-import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailShells, installSubscriptionFlow, installAudienceList, appendHostMarketingDetails, installSpotlights } from './host-marketing-page.mjs';
+import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailShells, installManagerHierarchy, installSubscriptionFlow, installAudienceList, appendHostMarketingDetails, installSpotlights } from './host-marketing-page.mjs';
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
 import { wifigateLinkLocales } from './wifigate-link-locales.mjs';
@@ -372,8 +372,10 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
     installAudienceList($, { items: content.audiences, productName: product, assetPrefix: buildAssetPrefix(locale, pageKey) });
     installSpotlights($, { spotlights: hostCopy.marketing?.spotlights, assetPrefix: buildAssetPrefix(locale, pageKey), hrefFor: key => buildPagePath(locale, key),
       frames: homeData.lineHeroFrames, controls: homeData.homepageCopies[locale].hero.media });
+    // Directly under the price list, above the spotlights.
+    if (product === 'manager') installManagerHierarchy($, hostCopy.marketing?.hierarchy);
     let automationVersion = pageKey === HOST_PAGE_KEY ? '20261122host1' : '20261122flow1';
-    if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261129manager5';
+    if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261129manager6';
     $("link[href*='css/niche.css']").after(`<link rel="stylesheet" href="${buildAssetPrefix(locale, pageKey)}css/automation.css?v=${automationVersion}" />`);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); rewriteNicheInternalLinks($, locale);
     setUseCaseMeta($, { pageKey, content, chrome, image, locale, localeOptions: homeData.localeOptions,
