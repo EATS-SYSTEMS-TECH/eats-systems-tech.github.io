@@ -209,7 +209,26 @@ export function installManagerHierarchy($, copy) {
   const section = node($, "section", { class: "section wa-hierarchy", "aria-labelledby": id }, [
     node($, "div", { class: "container" }, [head, tree, legend, ...(copy.total ? [node($, "p", { class: "wa-tree__total" }, text("total"))] : [])]),
   ]);
-  pricing.after(node($, "div", { class: "wa-page host-marketing-hierarchy" }, [section]));
+  pricing.after(node($, "div", { class: "wa-page host-marketing-hierarchy" }, [hierarchyDivider($), section]));
+}
+
+// Between the prices and the example: two waves in the hero's drawing language
+// meet at a ringed node, and a dashed line runs down from it to the example.
+function hierarchyDivider($) {
+  const wave = (d, extra = {}) => node($, "path", { d, ...extra });
+  const dashed = { "stroke-width": "1.3", "stroke-dasharray": "5 7", opacity: "0.7" };
+  return node($, "div", { class: "wa-divider", "aria-hidden": "true" }, [
+    node($, "svg", { class: "wa-divider__art", viewBox: "0 0 1160 120", width: "1160", height: "120", fill: "none", stroke: "currentColor",
+      "stroke-linecap": "round", focusable: "false", preserveAspectRatio: "xMidYMid meet" }, [
+      wave("M60 70C200 70 260 30 400 40S520 55 560 55", { "stroke-width": "2" }),
+      wave("M1100 70C960 70 900 30 760 40S640 55 600 55", { "stroke-width": "2" }),
+      wave("M60 86C200 86 260 46 400 56S520 72 556 72", dashed),
+      wave("M1100 86C960 86 900 46 760 56S640 72 604 72", dashed),
+      node($, "circle", { class: "wa-divider__ring", cx: "580", cy: "55", r: "16", "stroke-width": "1.5" }),
+      node($, "circle", { cx: "580", cy: "55", r: "5", fill: "currentColor", stroke: "none" }),
+      wave("M580 71v46", { "stroke-width": "1.5", "stroke-dasharray": "4 5" }),
+    ]),
+  ]);
 }
 
 // Read a path without accepting blank/nontext fallback data. Each returned

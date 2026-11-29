@@ -1385,6 +1385,42 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   }
 }
 
+/* ---------- Manager: wave divider between the prices and the example ---------- */
+.wa-divider {
+  display: flex;
+  justify-content: center;
+  padding-inline: 1.25rem;
+  background: #fff;
+  color: var(--flow-blue);
+}
+
+.wa-divider__art {
+  display: block;
+  width: min(100%, 72rem);
+  height: auto;
+}
+
+.wa-divider__ring {
+  fill: var(--flow-tint);
+}
+
+.wa-divider + .wa-hierarchy {
+  padding-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 760px) {
+  /* The waves keep their shape; the ring stays readable on a phone. */
+  .wa-divider__art {
+    width: 150%;
+    max-width: none;
+    margin-inline: -25%;
+  }
+
+  .wa-divider {
+    overflow: hidden;
+  }
+}
+
 /* ---------- Manager example: account, organizations and systems ----------
    The account stands at the start; a dashed spine carries one row per
    organization, each with its admins, and a dashed row for systems that
