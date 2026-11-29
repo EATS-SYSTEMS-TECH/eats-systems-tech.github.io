@@ -797,6 +797,11 @@ html[lang="he"] .wifigate-manager-page .niche-hero__title {
   font-weight: 700;
 }
 
+/* The Systems card describes its systems in one line, in black (owner request, 29 Nov 2026). */
+.wa-plan--crest-systems .wa-plan__desc {
+  color: var(--home-black, #0a0a0a);
+}
+
 .wa-plan__feature svg {
   color: var(--flow-blue);
 }
