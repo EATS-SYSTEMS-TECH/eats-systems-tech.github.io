@@ -84,7 +84,8 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     assert.ok(content.faq.length >= 8, locale);
     content.faq.forEach((item, index) => {
       assert.equal(item.question, manager.marketing.faq[`q${index + 1}`], locale);
-      assert.equal(item.answer, unmarked(manager.marketing.faq[`a${index + 1}`]), `${locale}: answer ${index + 1}`);
+      // A blank line in the copy separates paragraphs; the page content keeps one line break.
+      assert.equal(item.answer, unmarked(manager.marketing.faq[`a${index + 1}`]).split(/\n\n+/).join("\n"), `${locale}: answer ${index + 1}`);
     });
     // An activated Manager subscription has a monthly minimum of one system, even with no linked system.
     // The Hebrew card states it as an asterisked small-print line instead of a feature.

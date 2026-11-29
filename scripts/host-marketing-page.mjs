@@ -319,6 +319,8 @@ export function getHostPageContent(hostCopy, homepageCopy, productName = "host")
     // An answer written on several lines is shown as a bullet list.
     faq: Array.from({ length: faqCount(hostCopy) }, (_, index) => {
       const answer = unmarked(read(`marketing.faq.a${index + 1}`));
+      // One line break makes a bullet list; a blank line ("\n\n") only starts a new paragraph.
+      if (answer.includes("\n\n")) return { question: read(`marketing.faq.q${index + 1}`), answer: answer.split(/\n\n+/).join("\n") };
       return { question: read(`marketing.faq.q${index + 1}`), answer, ...(answer.includes("\n") ? { list: true } : {}) };
     }),
     seoTitle: read("metaTitle"), seoDescription: read("metaDescription") };
