@@ -1385,6 +1385,124 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   }
 }
 
+/* ---------- Spotlight points: a short list instead of a paragraph ---------- */
+.wa-spotlight__points {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa-spotlight__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--home-muted);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.wa-spotlight__point svg {
+  flex: none;
+  margin-top: 0.3em;
+  color: var(--flow-blue);
+}
+
+/* ---------- Manager price calculator: sliders with the total beside them ---------- */
+.wa-calc {
+  background: #fff;
+}
+
+.wa-calc__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 64rem;
+  margin: 3rem auto 0;
+  padding: 2.4rem 2.6rem;
+  border: 1.5px solid var(--flow-hair);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.wa-calc__controls {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.wa-calc__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+  color: var(--flow-navy);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.wa-calc__value {
+  min-width: 3ch;
+  color: var(--flow-blue);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: end;
+}
+
+.wa-calc__range {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--flow-blue);
+  cursor: pointer;
+}
+
+.wa-calc__note {
+  margin: -0.6rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.9rem;
+}
+
+.wa-calc__total {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 1.8rem 1.4rem;
+  border-radius: 18px;
+  background: var(--flow-tint);
+  text-align: center;
+}
+
+.wa-calc__per,
+.wa-calc__line {
+  color: var(--home-muted);
+  font-size: 0.92rem;
+}
+
+.wa-calc__amount {
+  color: var(--flow-navy);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.wa-calc__cta {
+  margin-top: 0.9rem;
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  .wa-calc__card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding: 1.6rem 1.3rem;
+  }
+}
+
 /* ---------- Manager: wave divider between the prices and the example ---------- */
 .wa-divider {
   display: flex;

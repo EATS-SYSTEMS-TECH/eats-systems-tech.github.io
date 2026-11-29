@@ -215,6 +215,55 @@ export function installManagerHierarchy($, copy) {
   pricing.after(node($, "div", { class: "wa-page host-marketing-hierarchy" }, [hierarchyDivider($), section]));
 }
 
+// Manager price calculator, placed right before the questions. The markup is
+// complete with the default values; js/manager-calculator.js updates it as the
+// sliders move. Prices follow the plan cards: $1.90 per system with a $1.90
+// monthly minimum, three free organizations, then $1 per organization.
+export const CALCULATOR_DEFAULTS = { systems: 17, organizations: 2, maxSystems: 200, maxOrganizations: 30 };
+export function managerMonthlyPrice(systems, organizations) {
+  const systemCents = Math.max(190, systems * 190), organizationCents = Math.max(0, organizations - 3) * 100;
+  return { systemCents, organizationCents, totalCents: systemCents + organizationCents };
+}
+const usd = cents => `$${(cents / 100).toFixed(2)}`;
+export function installManagerCalculator($, copy, { contactHref }) {
+  if (!copy) return false;
+  const text = path => localized(copy, path, `calculator.${path}`, "WIFIGATE Manager");
+  const questions = $("#niche-faq");
+  if (questions.length !== 1) throw new Error("The Manager calculator belongs before the questions");
+  const { systems, organizations, maxSystems, maxOrganizations } = CALCULATOR_DEFAULTS;
+  const price = managerMonthlyPrice(systems, organizations);
+  const id = "wa-calc-title";
+  const slider = (key, value, max) => node($, "div", { class: "wa-calc__field" }, [
+    node($, "label", { class: "wa-calc__label", for: `wa-calc-${key}` }, [
+      node($, "span", {}, text(key)),
+      node($, "output", { class: "wa-calc__value", for: `wa-calc-${key}`, "data-calc-output": key }, String(value)),
+    ]),
+    node($, "input", { class: "wa-calc__range", id: `wa-calc-${key}`, type: "range", min: "0", max: String(max), step: "1", value: String(value), "data-calc-input": key }),
+  ]);
+  const head = node($, "div", { class: "wa-head wa-head--center" }, [
+    node($, "h2", { class: "wa-eyebrow wa-eyebrow--heading", id }, text("heading")),
+    node($, "p", { class: "wa-lead" }, text("lead")),
+  ]);
+  const controls = node($, "div", { class: "wa-calc__controls" }, [
+    slider("systems", systems, maxSystems),
+    slider("organizations", organizations, maxOrganizations),
+    node($, "p", { class: "wa-calc__note" }, text("organizationsNote")),
+  ]);
+  const total = node($, "div", { class: "wa-calc__total", "aria-live": "polite" }, [
+    node($, "span", { class: "wa-calc__per" }, text("per")),
+    node($, "strong", { class: "wa-calc__amount", dir: "ltr", "data-calc-total": "" }, usd(price.totalCents)),
+    node($, "span", { class: "wa-calc__line", "data-calc-systems": "" }, text("systemsLine").replace("{n}", String(systems))),
+    node($, "span", { class: "wa-calc__line", "data-calc-organizations": "" }, text("freeOrganizations")),
+    node($, "a", { class: "btn btn--primary wa-calc__cta", href: contactHref }, text("cta")),
+  ]);
+  const card = node($, "div", { class: "wa-calc__card", "data-manager-calculator": "",
+    "data-systems-line": text("systemsLine"), "data-minimum-line": text("minimumLine"),
+    "data-free-organizations": text("freeOrganizations"), "data-paid-organizations": text("paidOrganizations") }, [controls, total]);
+  const section = node($, "section", { class: "section wa-calc", "aria-labelledby": id }, [node($, "div", { class: "container" }, [head, card])]);
+  questions.before(node($, "div", { class: "wa-page host-marketing-calculator" }, [section]));
+  return true;
+}
+
 // Between the prices and the example: two waves in the hero's drawing language
 // meet at a ringed node, and a dashed line runs down from it to the example.
 function hierarchyDivider($) {
@@ -370,7 +419,9 @@ export function installSpotlights($, { spotlights, assetPrefix = "", hrefFor, fr
   for (const item of spotlights) {
     if (item?.scene !== undefined ? !SPOTLIGHT_SCENE_NAMES.includes(item.scene) : !SPOTLIGHT_ART[item?.page]) throw new Error(`Unknown spotlight page or scene: ${item?.page} ${item?.scene ?? ""}`);
     if (typeof item.page !== "string" || !item.page.trim()) throw new Error("Missing spotlight page");
-    for (const key of ["eyebrow", "title", "text", "link"]) if (typeof item[key] !== "string" || !item[key].trim()) throw new Error(`Missing spotlight ${key} for ${item.page}`);
+    // A spotlight has either a paragraph (text) or a list of points.
+    const hasPoints = Array.isArray(item.points) && item.points.length && item.points.every(point => typeof point === "string" && point.trim());
+    for (const key of ["eyebrow", "title", ...(hasPoints ? [] : ["text"]), "link"]) if (typeof item[key] !== "string" || !item[key].trim()) throw new Error(`Missing spotlight ${key} for ${item.page}`);
   }
   const hero = $("section.niche-hero");
   if (hero.length !== 1) throw new Error("Spotlights require one hero section");
@@ -379,7 +430,12 @@ export function installSpotlights($, { spotlights, assetPrefix = "", hrefFor, fr
     const copy = node($, "div", { class: "wa-spotlight__copy" }, [
       node($, "span", { class: "wa-eyebrow" }, item.eyebrow),
       node($, "h2", { class: "wa-h2", id }, item.title),
-      node($, "p", { class: "wa-lead" }, item.text),
+      Array.isArray(item.points) && item.points.length
+        ? node($, "ul", { class: "wa-spotlight__points" }, item.points.map(point => node($, "li", { class: "wa-spotlight__point" }, [
+          outline($, [["path", { d: "m5 12 5 5L20 7" }]], { width: "18", height: "18", "stroke-width": "2.5", "aria-hidden": "true" }),
+          node($, "span", {}, point),
+        ])))
+        : node($, "p", { class: "wa-lead" }, item.text),
       node($, "a", { class: "wa-spotlight__link", href: hrefFor(item.page) }, item.link),
     ]);
     const scene = spotlightSceneOf(item);
