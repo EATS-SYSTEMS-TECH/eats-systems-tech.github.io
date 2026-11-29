@@ -225,7 +225,7 @@ export function managerMonthlyPrice(systems, organizations) {
   return { systemCents, organizationCents, totalCents: systemCents + organizationCents };
 }
 const usd = cents => `$${(cents / 100).toFixed(2)}`;
-export function installManagerCalculator($, copy, { contactHref }) {
+export function installManagerCalculator($, copy, { contactHref, assetPrefix = "" }) {
   if (!copy) return false;
   const text = path => localized(copy, path, `calculator.${path}`, "WIFIGATE Manager");
   const questions = $("#niche-faq");
@@ -261,6 +261,7 @@ export function installManagerCalculator($, copy, { contactHref }) {
     "data-free-organizations": text("freeOrganizations"), "data-paid-organizations": text("paidOrganizations") }, [controls, total]);
   const section = node($, "section", { class: "section wa-calc", "aria-labelledby": id }, [node($, "div", { class: "container" }, [head, card])]);
   questions.before(node($, "div", { class: "wa-page host-marketing-calculator" }, [section]));
+  $("head").append(node($, "script", { type: "module", src: `${assetPrefix}js/manager-calculator.js?v=20261129a` }));
   return true;
 }
 
@@ -381,7 +382,10 @@ export function installAudienceList($, { items, productName = "host", assetPrefi
     ])));
   row.children(".wa-chip").remove();
   row.append(list);
+  // Touch screens: a tap on an audience card plays the hover spring.
+  $("head").append(node($, "script", { type: "module", src: `${assetPrefix}js/audience-tap.js?v=${AUDIENCE_TAP_VERSION}` }));
 }
+export const AUDIENCE_TAP_VERSION = "20261129a";
 
 // Clone the already localized detail nodes in their original document order.
 // The plans come first, right under the hero; the audience follows the shared

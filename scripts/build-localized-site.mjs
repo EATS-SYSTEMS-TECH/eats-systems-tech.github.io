@@ -370,15 +370,11 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
       $("script[src*='js/pricing-currency.js']").attr('type', 'module');
     }
     installAudienceList($, { items: content.audiences, productName: product, assetPrefix: buildAssetPrefix(locale, pageKey) });
-    // Touch screens: a tap on an audience card plays the hover spring.
-    $("head").append(`<script type="module" src="${buildAssetPrefix(locale, pageKey)}js/audience-tap.js?v=20261129a"></script>`);
     installSpotlights($, { spotlights: hostCopy.marketing?.spotlights, assetPrefix: buildAssetPrefix(locale, pageKey), hrefFor: key => buildPagePath(locale, key),
       frames: homeData.lineHeroFrames, controls: homeData.homepageCopies[locale].hero.media });
     // Directly under the price list, above the spotlights.
     if (product === 'manager') installManagerHierarchy($, hostCopy.marketing?.hierarchy);
-    if (product === 'manager' && installManagerCalculator($, hostCopy.marketing?.calculator, { contactHref: buildPagePath(locale) + '#contact' })) {
-      $("head").append(`<script type="module" src="${buildAssetPrefix(locale, pageKey)}js/manager-calculator.js?v=20261129a"></script>`);
-    }
+    if (product === 'manager') installManagerCalculator($, hostCopy.marketing?.calculator, { contactHref: buildPagePath(locale) + '#contact', assetPrefix: buildAssetPrefix(locale, pageKey) });
     let automationVersion = pageKey === HOST_PAGE_KEY ? '20261122host1' : '20261122flow1';
     if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261129manager15';
     $("link[href*='css/niche.css']").after(`<link rel="stylesheet" href="${buildAssetPrefix(locale, pageKey)}css/automation.css?v=${automationVersion}" />`);

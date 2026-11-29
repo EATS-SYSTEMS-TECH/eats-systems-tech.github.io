@@ -215,11 +215,11 @@ function setNicheBenefits($, benefits, locale, { art = false, assetPrefix = '' }
   const list = $('#niche-benefits-list');
   if (!list.length) return;
   if (art && benefits.some(benefit => hasBenefitArt(benefit.icon))) ensureFlowStyles($, assetPrefix);
-  const spans = benefitSpans(benefits.length), total = String(benefits.length).padStart(2, '0');
+  const spans = benefitSpans(benefits.length);
   list.empty().attr('data-count', String(benefits.length));
   benefits.forEach((benefit, index) => {
     const card = $('<li>').addClass(`bento-card bento-card--${spans[index]}`);
-    const top = $('<div>').addClass('bento-card__top').append($('<span>').addClass(art && hasBenefitArt(benefit.icon) ? 'bento-card__icon bento-card__icon--art' : 'bento-card__icon').attr('aria-hidden', 'true').html(art && hasBenefitArt(benefit.icon) ? benefitArtSvg(benefit.icon) : benefitIconSvg(benefit.icon)), $('<span>').addClass('bento-card__count').attr({ 'aria-hidden': 'true', dir: 'ltr' }).text(`${String(index + 1).padStart(2, '0')} / ${total}`));
+    const top = $('<div>').addClass('bento-card__top').append($('<span>').addClass(art && hasBenefitArt(benefit.icon) ? 'bento-card__icon bento-card__icon--art' : 'bento-card__icon').attr('aria-hidden', 'true').html(art && hasBenefitArt(benefit.icon) ? benefitArtSvg(benefit.icon) : benefitIconSvg(benefit.icon))); // Owner request 29 Nov 2026: benefit cards carry no 01 / 06 numbering.
     const title = $('<h3>').addClass('bento-card__title'), paragraph = $('<p>').addClass('bento-card__text');
     setLocalizedText($, title, benefit.title, locale); setLocalizedText($, paragraph, benefit.text, locale);
     const body = $('<div>').addClass('bento-card__body').append(title, paragraph);
