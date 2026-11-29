@@ -375,7 +375,7 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
     // Directly under the price list, above the spotlights.
     if (product === 'manager') installManagerHierarchy($, hostCopy.marketing?.hierarchy);
     let automationVersion = pageKey === HOST_PAGE_KEY ? '20261122host1' : '20261122flow1';
-    if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261129manager9';
+    if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261129manager10';
     $("link[href*='css/niche.css']").after(`<link rel="stylesheet" href="${buildAssetPrefix(locale, pageKey)}css/automation.css?v=${automationVersion}" />`);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); rewriteNicheInternalLinks($, locale);
     setUseCaseMeta($, { pageKey, content, chrome, image, locale, localeOptions: homeData.localeOptions,

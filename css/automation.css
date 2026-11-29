@@ -1358,8 +1358,30 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
 @media (min-width: 901px) {
   .wa-pricing__grid--pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 56rem;
+    gap: 2.2rem;
+    max-width: 72rem;
     margin-inline: auto;
+  }
+
+  /* Two wider cards: a little more room and slightly larger type. */
+  .wa-pricing__grid--pair .wa-plan {
+    padding: 2.6rem 2.5rem 2.3rem;
+  }
+
+  .wa-pricing__grid--pair .wa-plan__name {
+    font-size: 1.4rem;
+  }
+
+  .wa-pricing__grid--pair .wa-plan__range {
+    font-size: 1.05rem;
+  }
+
+  .wa-pricing__grid--pair .wa-plan__feature {
+    font-size: 1rem;
+  }
+
+  .wa-pricing__grid--pair .wa-plan__features {
+    gap: 0.75rem;
   }
 }
 
