@@ -72,7 +72,7 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     for (const plan of ["systems", "organizations", "example"]) {
       for (const key of ["Name", "Per", "Range", "Desc", "F1", "F2", "F3", "F4"]) {
         const value = manager.marketing.pricing[`${plan}${key}`];
-        if (locale === "he" && plan === "systems" && key === "F2") assert.equal(value, null);
+        if (locale === "he" && plan === "systems" && ["Range", "F2"].includes(key)) assert.equal(value, null);
         else assert.ok(value?.trim(), `${locale}: ${plan}${key}`);
       }
     }

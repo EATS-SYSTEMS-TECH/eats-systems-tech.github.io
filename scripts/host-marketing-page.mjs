@@ -98,8 +98,10 @@ function offerCard($, { key, name, amount, per, translated: named, description, 
   parts.push(named ? translated($, "h3", nameClass, `${prefix}.${key}Name`, name) : node($, "h3", { class: nameClass }, name));
   const price = node($, "div", { class: "wa-plan__price" }, [node($, "span", { class: "wa-plan__amount", dir: "ltr" }, amount),
     translated($, "span", "wa-plan__per", named ? `${prefix}.${key}Per` : `${prefix}.per`, per)]);
-  parts.push(price, translated($, "p", "wa-plan__range", `${prefix}.${key}Range`, range),
-    translated($, "p", "wa-plan__desc", `${prefix}.${key}Desc`, description));
+  // A locale may set a plan's Range or Desc to null to drop that line, as with features.
+  parts.push(price);
+  if (pricingCopy?.[`${key}Range`] !== null) parts.push(translated($, "p", "wa-plan__range", `${prefix}.${key}Range`, range));
+  if (pricingCopy?.[`${key}Desc`] !== null) parts.push(translated($, "p", "wa-plan__desc", `${prefix}.${key}Desc`, description));
   const featureRows = features.flatMap((text, index) => {
     const slot = `${key}F${index + 1}`;
     if (pricingCopy?.[slot] === null) return [];
