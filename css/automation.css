@@ -909,6 +909,17 @@ html[lang="he"] .wifigate-manager-page .niche-hero__title {
   }
 }
 
+/* A tap on a touch screen gives the same spring (js/audience-tap.js). */
+.wa-audience__list .wa-chip.is-tapped {
+  border-color: var(--flow-blue);
+  box-shadow: 0 14px 28px -18px rgba(20, 107, 255, 0.55);
+  transform: translateY(-8px);
+}
+
+.wa-audience__list .wa-chip.is-tapped .wa-chip__art {
+  transform: scale(1.07);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wa-audience__list .wa-chip,
   .wa-audience__list .wa-chip__art {
@@ -916,14 +927,18 @@ html[lang="he"] .wifigate-manager-page .niche-hero__title {
   }
 
   .wa-audience__list .wa-chip:hover,
-  .wa-audience__list .wa-chip:hover .wa-chip__art {
+  .wa-audience__list .wa-chip:hover .wa-chip__art,
+  .wa-audience__list .wa-chip.is-tapped,
+  .wa-audience__list .wa-chip.is-tapped .wa-chip__art {
     transform: none;
   }
 }
 
 html.a11y-reduced-motion .wa-audience__list .wa-chip,
 html.a11y-reduced-motion .wa-audience__list .wa-chip__art,
-html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
+html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art,
+html.a11y-reduced-motion .wa-audience__list .wa-chip.is-tapped,
+html.a11y-reduced-motion .wa-audience__list .wa-chip.is-tapped .wa-chip__art {
   transition: none;
   transform: none;
 }
@@ -1383,6 +1398,11 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip:hover .wa-chip__art {
   .wa-pricing__grid--pair .wa-plan__features {
     gap: 0.75rem;
   }
+}
+
+/* ---------- Manager benefits: the cards carry no 01 / 06 numbering ---------- */
+.wifigate-manager-page #niche-benefits .bento-card__count {
+  display: none;
 }
 
 /* ---------- Spotlight points: a short list instead of a paragraph ---------- */
