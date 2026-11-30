@@ -1,0 +1,50 @@
+name: Bug
+description: Record a defect actually observed in current behavior.
+title: "[Bug] "
+type: Bug
+assignees: [OrielAharon]
+body:
+  - type: markdown
+    attributes:
+      value: "Use only for an observed defect. Do not invent a failure or record a QA result that was not run. Remove secrets and personal data from evidence. Read AGENTS.md and docs/FEATURE_REQUIREMENTS_AGENT.md first."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and user impact
+    validations: {required: true}
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual behavior and expected behavior
+      description: Distinguish directly observed behavior from the source-backed expectation.
+    validations: {required: true}
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction conditions and concise steps
+      description: Include account role, state, test environment and numbered steps.
+    validations: {required: true}
+  - type: textarea
+    id: platform
+    attributes:
+      label: Platform, OS, app build and device/firmware
+      description: Give version details where relevant; use Not applicable for website-only fields.
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link sanitized logs, screenshots or recordings. Never include secrets or personal data.
+    validations: {required: true}
+  - type: input
+    id: requirement
+    attributes:
+      label: Linked Feature/Requirement
+      placeholder: "#123 / #124"
+    validations: {required: true}
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression area and suspected component
+      description: State the suspected component only if known; otherwise say Unknown.
+    validations: {required: true}

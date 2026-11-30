@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WIFIGATE website — feature and requirement coverage</title>
+  <style>
+    :root { color-scheme: light; font-family: Manrope, "Segoe UI", Arial, sans-serif; background: #f3f6fa; color: #17324d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #17324d; color: white; padding: 2rem max(1.2rem, calc((100vw - 1180px)/2)); }
+    header p { color: #d9e5ef; max-width: 80ch; line-height: 1.55; }
+    h1 { margin: .3rem 0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+    h2 { font-size: 1.3rem; }
+    main { max-width: 1180px; margin: auto; padding: 1.3rem; }
+    .notice, .card, .stats { background: #fff; border: 1px solid #d8e1eb; border-radius: 12px; }
+    .notice { padding: 1rem 1.25rem; line-height: 1.5; border-inline-start: 5px solid #e7a33e; }
+    .stats { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .stat strong { display: block; font-size: 1.55rem; }
+    .stat span, .muted { color: #526579; }
+    .controls { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.4rem 0; }
+    input, select { border: 1px solid #9db0c3; border-radius: 7px; padding: .65rem .75rem; font: inherit; background: white; color: inherit; min-width: 210px; }
+    input { flex: 1; }
+    .grid { display: grid; gap: 1rem; }
+    .card { padding: 1.2rem 1.3rem; }
+    .card h3 { margin: .3rem 0 .55rem; font-size: 1.18rem; }
+    .meta, .links, .sources { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; }
+    .tag { background: #e9f0f7; color: #25435f; padding: .25rem .5rem; border-radius: 5px; font-size: .82rem; }
+    .pending { background: #fff2dd; color: #795000; }
+    .linked { background: #e2f3e7; color: #19552c; }
+    .card p { line-height: 1.55; margin: .55rem 0; }
+    .card details { margin-top: .8rem; }
+    .card summary { cursor: pointer; font-weight: 650; }
+    .card li { margin: .4rem 0; line-height: 1.45; }
+    a { color: #145c9d; overflow-wrap: anywhere; }
+    .links { margin-top: 1rem; }
+    .links a { display: inline-block; border: 1px solid #b4c7d9; border-radius: 6px; padding: .3rem .55rem; text-decoration: none; }
+    footer { margin: 2rem 0; color: #526579; line-height: 1.55; }
+    @media (min-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="muted" style="color:#c2d6e7">WIFIGATE / DOCUMENTATION / CODE FREEZE</div>
+    <h1>Feature and requirement coverage</h1>
+    <p>Source-backed inventory for the website and browser workspaces. It records current frontend behavior, evidence, documentary review state and issue links for QA handoff.</p>
+  </header>
+  <main>
+    <section class="notice" aria-label="Readiness and scope">
+      <strong id="readiness">Loading readiness…</strong>
+      <p id="scope"></p>
+      <p>Documentary readiness is not functional QA approval or launch approval. Backend behavior, live identity providers, payments and physical devices need their own acceptance. QA Test Cases and results belong in the QA repository.</p>
+    </section>
+    <section class="stats" aria-label="Coverage counts" id="stats"></section>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search capability or source" aria-label="Search capabilities">
+      <select id="area" aria-label="Filter by area"><option value="">All areas</option></select>
+      <select id="state" aria-label="Filter by documentary state"><option value="">All states</option><option value="linked">Linked</option><option value="pending">Pending</option></select>
+    </div>
+    <section id="cards" class="grid" aria-live="polite"></section>
+    <footer>Source review date: <span id="date"></span>. Open questions remain explicit in each capability. <a href="./qa-requirements.csv">QA Requirement transfer CSV</a> · <a href="./FEATURE_REQUIREMENTS_AGENT.md">Agent workflow</a>.</footer>
+  </main>
+  <script type="module">
+    const data = await fetch('./feature-requirements.json').then(r => { if (!r.ok) throw new Error(`Inventory ${r.status}`); return r.json(); });
+    const repo = `https://github.com/${data.repository}`;
+    const cards = document.querySelector('#cards');
+    const area = document.querySelector('#area');
+    const search = document.querySelector('#search');
+    const state = document.querySelector('#state');
+    document.querySelector('#readiness').textContent = data.readiness;
+    document.querySelector('#scope').textContent = data.scope;
+    document.querySelector('#date').textContent = data.reviewedAt;
+    for (const value of [...new Set(data.capabilities.map(c => c.area))].sort()) area.add(new Option(value, value));
+    const node = (tag, text, className) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (className) el.className = className; return el; };
+    const link = (label, href) => { const a = node('a', label); a.href = href; return a; };
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const visible = data.capabilities.filter(c => (!area.value || c.area === area.value) && (!state.value || (c.issues?.requirement ? 'linked' : 'pending') === state.value) && (!q || [c.id,c.area,c.name,c.outcome,...c.sources].join(' ').toLowerCase().includes(q)));
+      const linked = data.capabilities.filter(c => c.issues?.feature && c.issues?.requirement && c.issues?.task).length;
+      const stats = document.querySelector('#stats'); stats.replaceChildren();
+      for (const [label, value] of [['Capabilities',data.capabilities.length],['Linked',linked],['Awaiting issue links',data.capabilities.length-linked],['Visible',visible.length]]) { const el=node('div',undefined,'stat'); el.append(node('strong',String(value)),node('span',label)); stats.append(el); }
+      cards.replaceChildren();
+      for (const c of visible) {
+        const card=node('article',undefined,'card'); card.id=c.id;
+        const meta=node('div',undefined,'meta'); meta.append(node('span',c.id,'tag'),node('span',c.area,'tag'),node('span',c.issues?.requirement?'Issue linked':'Issue pending',`tag ${c.issues?.requirement?'linked':'pending'}`));
+        card.append(meta,node('h3',c.name),node('p',c.outcome));
+        const detail=node('details'); detail.append(node('summary','Flow, acceptance and evidence'));
+        detail.append(node('p',c.flow));
+        const list=node('ol'); for(const criterion of c.criteria) list.append(node('li',criterion)); detail.append(list);
+        for(const [label,value] of [['Meaningful exceptions',c.exceptions],['Integrations',c.integrations],['Regression',c.regression],['Open questions',c.openQuestions]]) { const p=node('p'); p.append(node('strong',`${label}: `),document.createTextNode(value)); detail.append(p); }
+        const sources=node('div',undefined,'sources'); sources.append(node('strong','Sources:')); for(const source of c.sources) sources.append(link(source,`${repo}/blob/main/${source}`)); detail.append(sources); card.append(detail);
+        const links=node('div',undefined,'links'); for(const kind of ['feature','requirement','task']) { const number=c.issues?.[kind]; if(number) links.append(link(`${kind[0].toUpperCase()+kind.slice(1)} #${number}`,`${repo}/issues/${number}`)); else links.append(node('span',`${kind}: pending`,'tag pending')); } card.append(links); cards.append(card);
+      }
+      if (!visible.length) cards.append(node('p','No capabilities match the current filters.'));
+    }
+    for (const control of [search,area,state]) control.addEventListener('input',render);
+    render();
+  </script>
+</body>
+</html>

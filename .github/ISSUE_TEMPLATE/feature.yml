@@ -1,0 +1,45 @@
+name: Feature
+description: Document one independently testable user outcome already present in this repository.
+title: "[Feature] "
+type: Feature
+assignees: [OrielAharon]
+body:
+  - type: markdown
+    attributes:
+      value: "Code freeze: document current behavior with code or specification links. Keep open for QA. Read AGENTS.md and docs/FEATURE_REQUIREMENTS_AGENT.md first."
+  - type: textarea
+    id: objective
+    attributes:
+      label: Development objective and user value
+      description: State one user outcome and why it matters.
+    validations: {required: true}
+  - type: textarea
+    id: flow
+    attributes:
+      label: Scope and main user flow
+      description: Include entry point, actor, outcome, and boundaries.
+    validations: {required: true}
+  - type: textarea
+    id: integrations
+    attributes:
+      label: Integrations and affected existing flows
+      description: Name relevant APIs, services, permissions, locales, and adjacent flows; write None when verified.
+    validations: {required: true}
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression testing and why
+      description: Identify what needs regression coverage and the reason. Do not claim a QA result.
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes:
+      label: Current-behavior sources and open decisions
+      description: Link precise repository paths or specifications. Separate verified behavior from open questions.
+    validations: {required: true}
+  - type: textarea
+    id: links
+    attributes:
+      label: Links to Requirements and technical Task
+      description: Add reciprocal issue links after creation; use native sub-issues for the Requirement and Task.
+    validations: {required: true}

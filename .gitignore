@@ -8,6 +8,12 @@ dev-server*.log
 /.codex-artifacts/
 # Internal documentation belongs outside this public repository.
 /docs/
+!/docs/
+/docs/*
+!/docs/FEATURE_REQUIREMENTS_AGENT.md
+!/docs/feature-requirements.html
+!/docs/feature-requirements.json
+!/docs/qa-requirements.csv
 # Private launch evidence and local browser screenshots.
 /logs/manager-launch-2026-11-17/
 /logs/manager-live-2026-11-18/

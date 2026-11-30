@@ -1,0 +1,46 @@
+name: Requirement
+description: Specify one end-to-end user journey for QA handoff.
+title: "[Requirement] "
+type: Requirement
+assignees: [OrielAharon]
+body:
+  - type: markdown
+    attributes:
+      value: "Code freeze: current behavior only. Leave open for QA. Read AGENTS.md and docs/FEATURE_REQUIREMENTS_AGENT.md first."
+  - type: input
+    id: parent
+    attributes:
+      label: Parent Feature
+      placeholder: "#123 — Feature title"
+    validations: {required: true}
+  - type: textarea
+    id: end-to-end
+    attributes:
+      label: End-to-end behavior
+      description: Describe actor, entry, result, and the whole journey.
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Observable acceptance criteria
+      description: Provide 3–5 observable outcomes; avoid implementation-only assertions or unperformed QA claims.
+      placeholder: "1. Given ..., when ..., then ...\n2. ...\n3. ..."
+    validations: {required: true}
+  - type: textarea
+    id: flows
+    attributes:
+      label: Preconditions, main flow and meaningful exceptions
+      description: Include role and access preconditions, sequence, and material failure paths.
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Dependencies, code/specification evidence and regression
+      description: Link precise source files/specification and explain affected flows.
+    validations: {required: true}
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Open decisions
+      description: Write None if no unresolved decision is known. Keep proposed behavior separate.
+    validations: {required: true}

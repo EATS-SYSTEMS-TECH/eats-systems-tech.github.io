@@ -1,0 +1,45 @@
+name: Task
+description: Map the existing implementation to a Feature and Requirement during code freeze.
+title: "[Task] "
+type: Task
+assignees: [OrielAharon]
+body:
+  - type: markdown
+    attributes:
+      value: "Code freeze: describe existing code; do not open new development without an explicit decision. Close a completed documentation Task after links and evidence are checked. Read AGENTS.md and docs/FEATURE_REQUIREMENTS_AGENT.md first."
+  - type: textarea
+    id: objective
+    attributes:
+      label: Technical objective
+      description: Explain the implementation map to be documented.
+    validations: {required: true}
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Current implementation and relevant code
+      description: Link exact source files and describe their responsibility.
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and constraints
+      description: Include code freeze, product and repository boundaries.
+    validations: {required: true}
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and linked Feature/Requirements
+      description: Add reciprocal issue links and native parent Feature sub-issue relation.
+    validations: {required: true}
+  - type: textarea
+    id: completion
+    attributes:
+      label: Completion criteria
+      description: State what makes this implementation map complete.
+    validations: {required: true}
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification and risks
+      description: State documentary checks and unverified runtime or device behavior honestly.
+    validations: {required: true}

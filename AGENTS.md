@@ -11,3 +11,28 @@ behavior, translations, identifiers, configuration and third-party provenance;
 deferred acceptance is not PASS. Git history and historical evidence remain
 preserved. Runtime deployments outside the requested Git synchronization remain
 separate actions.
+
+## Feature and requirement documentation (code freeze)
+
+Before creating or editing GitHub issues, read this file and
+`docs/FEATURE_REQUIREMENTS_AGENT.md`. This repository covers the public WIFIGATE
+website and its browser-based Host, Pay, Manager, Platform and related pages;
+the mobile app, firmware and backend belong to separate repositories. Document
+only behavior supported by current source or an identified specification.
+Never invent a capability, QA result, or new development task. Keep current
+behavior, open decisions and proposed changes distinct.
+
+Use Feature for one independently testable user outcome, Requirement for its
+end-to-end journey, Task for a technical map of existing code, and Bug only for
+an observed defect. Assign issues to `OrielAharon` and use the matching native
+GitHub issue Type. Link the Requirement and Task as native sub-issues of their
+Feature and cross-link them in the bodies. Keep Feature and Requirement open for
+QA; a checked documentation Task may close as completed. QA writes test cases
+and results in its own repository using the Requirement URL. Documentary
+readiness is not functional QA approval or release acceptance.
+
+Use the existing `main` and `develop` branches only; do not create a worktree
+or extra branch. Preserve the source-cleanup and deferred-acceptance direction
+above. Work in the canonical checkout at `C:\eats-systems-tech.github.io`,
+review the diff, run document/link validation, and sync to `main` only for the
+requested documentation workflow. Do not deploy runtime changes as part of it.
