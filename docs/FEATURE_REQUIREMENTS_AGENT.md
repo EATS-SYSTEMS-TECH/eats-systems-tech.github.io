@@ -69,6 +69,9 @@ A document check does not establish functional correctness.
 
 QA owns Test Cases and results in its repository and uses the Requirement URL
 in “Requirement or specification link.” Do not create QA artifacts here.
+The selected `docs/` handoff files are tracked in Git but `_config.yml`
+excludes that directory from GitHub Pages; link the GitHub files or use a local
+server to view the interactive HTML. Do not claim `wifigate.io/docs/` is live.
 Keep the inventory in `docs/` while coverage or linking is incomplete. If the
 owner requests `beta-rdy`, state its documentary scope and remaining
 functional, integration, provider and device acceptance in the document.

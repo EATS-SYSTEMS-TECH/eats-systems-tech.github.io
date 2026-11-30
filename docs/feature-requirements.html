@@ -58,7 +58,7 @@
       <select id="state" aria-label="Filter by documentary state"><option value="">All states</option><option value="linked">Linked</option><option value="pending">Pending</option></select>
     </div>
     <section id="cards" class="grid" aria-live="polite"></section>
-    <footer>Source review date: <span id="date"></span>. Open questions remain explicit in each capability. <a href="./qa-requirements.csv">QA Requirement transfer CSV</a> · <a href="./FEATURE_REQUIREMENTS_AGENT.md">Agent workflow</a>.</footer>
+    <footer>Source review date: <span id="date"></span>. Open questions remain explicit in each capability. This document is tracked in GitHub but excluded from the live website. <a href="./qa-requirements.csv">QA Requirement transfer CSV</a> · <a href="./FEATURE_REQUIREMENTS_AGENT.md">Agent workflow</a>.</footer>
   </main>
   <script type="module">
     const data = await fetch('./feature-requirements.json').then(r => { if (!r.ok) throw new Error(`Inventory ${r.status}`); return r.json(); });

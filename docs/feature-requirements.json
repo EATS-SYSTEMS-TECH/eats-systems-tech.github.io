@@ -4,7 +4,7 @@
   "scope": "Current main-branch website, Host, Pay, Manager and Platform browser UI at code freeze; frontend claims only",
   "owner": "OrielAharon",
   "reviewedAt": "2026-11-30",
-  "readiness": "Documentary handoff mapped for 28 source-reviewed website capabilities; functional QA and release acceptance remain open",
+  "readiness": "Documentary handoff mapped for 34 source-reviewed website capabilities; functional QA and release acceptance remain open",
   "capabilities": [
     {
       "id": "WEB-01",
@@ -769,6 +769,168 @@
         "feature": 102,
         "requirement": 103,
         "task": 104
+      }
+    },
+    {
+      "id": "WEB-29",
+      "area": "Manager",
+      "name": "Configure Manager scheduled events",
+      "outcome": "An authorized Manager user can inspect and edit supported scheduled gate events.",
+      "flow": "Open a system’s Scheduled events, choose a day, adjust a weekly or one-time event and save the reviewed schedule.",
+      "criteria": [
+        "The timeline distinguishes weekly and one-time events.",
+        "Editing rejects overlap and invalid time steps before save.",
+        "The UI identifies the gate time zone and current time.",
+        "Saving displays progress and waits for the device or service response."
+      ],
+      "exceptions": "Device event limits and real gate scheduling require physical-device acceptance.",
+      "integrations": "Manager events model and gate connection.",
+      "regression": "Time-zone, overlap, one-time dates, connection failures and saved state interact.",
+      "sources": [
+        "js/manager-events.js",
+        "js/manager-events-model.js",
+        "scripts/manager-events-browser.test.mjs"
+      ],
+      "openQuestions": "Actual gate clock and device event execution remain unverified.",
+      "issues": {
+        "feature": 105,
+        "requirement": 106,
+        "task": 107
+      }
+    },
+    {
+      "id": "WEB-30",
+      "area": "Manager",
+      "name": "Configure Manager opening method",
+      "outcome": "An authorized Manager user can review and edit a system opening method and pulse timings.",
+      "flow": "Open a Manager system’s Settings, select a supported opening method, enter relevant timings and save with the current revision.",
+      "criteria": [
+        "Supported methods determine which timing fields are shown.",
+        "Pulse durations are shown in seconds while the payload uses milliseconds.",
+        "Invalid configuration is rejected before submission.",
+        "Saving carries the expected revision and shows a result."
+      ],
+      "exceptions": "Firmware interpretation and physical gate behavior require separate device acceptance.",
+      "integrations": "Manager settings API and device configuration.",
+      "regression": "Method changes, units, validation and revision conflicts interact.",
+      "sources": [
+        "js/manager-settings.js",
+        "scripts/manager-settings-browser.test.mjs",
+        "scripts/manager-settings.test.mjs"
+      ],
+      "openQuestions": "Real firmware timing and safety behavior remain unverified.",
+      "issues": {
+        "feature": 108,
+        "requirement": 109,
+        "task": 110
+      }
+    },
+    {
+      "id": "WEB-31",
+      "area": "Host",
+      "name": "Review Host activity and service health",
+      "outcome": "An authorized Host organization member can inspect operational activity and service status.",
+      "flow": "Choose an organization, open Activity or Operations, review visible status and use available reload or export actions.",
+      "criteria": [
+        "Activity presents permitted operational rows.",
+        "Service health distinguishes freshness and unavailable states.",
+        "Failed reads offer retry without replaying mutations.",
+        "Operational rows do not reveal private guest payloads."
+      ],
+      "exceptions": "Backend status, retention and incident response require separate verification.",
+      "integrations": "Host operations and service-health APIs.",
+      "regression": "Permissions, late responses, timestamps and degraded services affect this view.",
+      "sources": [
+        "js/host-operations.js",
+        "js/host-service-health.js",
+        "scripts/host-service-health.test.mjs"
+      ],
+      "openQuestions": "Production service health and audit retention remain open.",
+      "issues": {
+        "feature": 111,
+        "requirement": 112,
+        "task": 113
+      }
+    },
+    {
+      "id": "WEB-32",
+      "area": "Pay",
+      "name": "View a payment point preview",
+      "outcome": "A visitor with a valid point link can inspect planned pricing while payment remains unavailable.",
+      "flow": "Open /pay/point/ with a point id, inspect the preview, or use retry after a temporary load failure.",
+      "criteria": [
+        "A valid response is explicitly marked preview only.",
+        "Planned price and access mode are displayed.",
+        "The page states that payment and system opening are unavailable.",
+        "Invalid point ids show unavailable; temporary failures offer retry."
+      ],
+      "exceptions": "No payment collection or gate opening is provided by this page.",
+      "integrations": "Pay point read API and public preview route.",
+      "regression": "Availability messaging, response validation, locale and retry interact.",
+      "sources": [
+        "js/pay-point.js",
+        "api/pay.ts",
+        "scripts/pay-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Live point data and future payment capability are outside current acceptance.",
+      "issues": {
+        "feature": 114,
+        "requirement": 115,
+        "task": 116
+      }
+    },
+    {
+      "id": "WEB-33",
+      "area": "Host",
+      "name": "Try guest-link examples safely",
+      "outcome": "A Host user can explore guest-link examples without creating live bookings or access.",
+      "flow": "Open an example system, choose manual, booking-system or payment track, inspect developer request examples and the demo link.",
+      "criteria": [
+        "The Try it flow runs in the browser without a live request.",
+        "Developer examples contain placeholders instead of keys.",
+        "The generated link is visibly a demo link.",
+        "Opening the demo link shows a preview and never opens a gate."
+      ],
+      "exceptions": "Examples do not represent live API delivery or physical-device access.",
+      "integrations": "Host demo-link generator and invitation page.",
+      "regression": "Demo isolation, placeholder data and invitation routing must stay aligned.",
+      "sources": [
+        "js/host-try-it.js",
+        "js/host-demo-link.js",
+        "scripts/host-demo-link.test.mjs"
+      ],
+      "openQuestions": "Real booking and payment integrations require separate acceptance.",
+      "issues": {
+        "feature": 117,
+        "requirement": 118,
+        "task": 119
+      }
+    },
+    {
+      "id": "WEB-34",
+      "area": "Public site",
+      "name": "Read legal and privacy information",
+      "outcome": "A visitor can reach the site’s legal, privacy, cookie and accessibility information.",
+      "flow": "Follow legal links from the public site footer, choose a relevant document and read its localized content.",
+      "criteria": [
+        "Footer links reach available legal documents.",
+        "Legal page headings and content follow the selected locale.",
+        "Privacy and cookie information are available as distinct pages.",
+        "Legal action labels remain readable in narrow and RTL layouts."
+      ],
+      "exceptions": "Legal approval of wording is separate from code-source review.",
+      "integrations": "Localized legal page generation and shared footer.",
+      "regression": "Locale routing, headings, navigation and responsive labels affect all legal pages.",
+      "sources": [
+        "templates/legal.template.html",
+        "scripts/legal/legal-pages.mjs",
+        "scripts/legal-cta-contract.test.mjs"
+      ],
+      "openQuestions": "Legal sign-off and jurisdictional completeness remain open.",
+      "issues": {
+        "feature": 120,
+        "requirement": 121,
+        "task": 122
       }
     }
   ]
