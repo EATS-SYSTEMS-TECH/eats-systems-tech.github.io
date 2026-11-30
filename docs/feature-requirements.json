@@ -4,183 +4,772 @@
   "scope": "Current main-branch website, Host, Pay, Manager and Platform browser UI at code freeze; frontend claims only",
   "owner": "OrielAharon",
   "reviewedAt": "2026-11-30",
-  "readiness": "Inventory and documentary mapping in progress; no functional QA or release approval",
+  "readiness": "Documentary handoff mapped for 28 source-reviewed website capabilities; functional QA and release acceptance remain open",
   "capabilities": [
     {
-      "id": "WEB-01", "area": "Public site", "name": "Find localized WIFIGATE product information",
+      "id": "WEB-01",
+      "area": "Public site",
+      "name": "Find localized WIFIGATE product information",
       "outcome": "A visitor can browse the public home, product and use-case pages in the available site languages.",
       "flow": "Open the home page, follow product or use-case navigation, and switch language to the corresponding localized route.",
-      "criteria": ["The home page presents product and use-case navigation.", "A language choice opens the corresponding language-code route.", "Published pages provide page-specific titles and links.", "Unavailable or legacy routes use the site's documented redirects or not-found page."],
+      "criteria": [
+        "The home page presents product and use-case navigation.",
+        "A language choice opens the corresponding language-code route.",
+        "Published pages provide page-specific titles and links.",
+        "Unavailable or legacy routes use the site's documented redirects or not-found page."
+      ],
       "exceptions": "Marketing claims and translations need editorial acceptance; generated locale pages are not independent product implementations.",
       "integrations": "Locale generator, sitemap and static hosting.",
       "regression": "Navigation, language links, generated pages and SEO metadata can change together.",
-      "sources": ["templates/index.template.html", "scripts/build-localized-site.mjs", "scripts/verify-site.mjs"],
-      "openQuestions": "Final marketing/content acceptance remains outside this code-source review."
+      "sources": [
+        "templates/index.template.html",
+        "scripts/build-localized-site.mjs",
+        "scripts/verify-site.mjs"
+      ],
+      "openQuestions": "Final marketing/content acceptance remains outside this code-source review.",
+      "issues": {
+        "feature": 21,
+        "requirement": 22,
+        "task": 23
+      }
     },
     {
-      "id": "WEB-02", "area": "Public site", "name": "Browse the public shop catalog",
+      "id": "WEB-02",
+      "area": "Public site",
+      "name": "Browse the public shop catalog",
       "outcome": "A visitor can inspect WIFIGATE catalog and product pages with visible availability information.",
       "flow": "Open Shop, select a product, and review its public information and availability.",
-      "criteria": ["Shop navigation opens the public catalog.", "A product entry opens its product page.", "Availability is displayed without implying an unavailable product can be purchased.", "English and Hebrew catalog routes remain the translated canonical versions."],
+      "criteria": [
+        "Shop navigation opens the public catalog.",
+        "A product entry opens its product page.",
+        "Availability is displayed without implying an unavailable product can be purchased.",
+        "English and Hebrew catalog routes remain the translated canonical versions."
+      ],
       "exceptions": "Payment fulfillment and stock management are outside this frontend claim.",
       "integrations": "Public catalog content and localized page generation.",
       "regression": "Catalog links, canonical URLs and availability wording affect discovery and user expectations.",
-      "sources": ["templates/shop.template.html", "js/shop-page.js", "scripts/shop-pages.test.mjs"],
-      "openQuestions": "Live commerce acceptance and inventory data were not verified here."
+      "sources": [
+        "templates/shop.template.html",
+        "js/shop-page.js",
+        "scripts/shop-pages.test.mjs"
+      ],
+      "openQuestions": "Live commerce acceptance and inventory data were not verified here.",
+      "issues": {
+        "feature": 24,
+        "requirement": 25,
+        "task": 26
+      }
     },
     {
-      "id": "WEB-03", "area": "Access", "name": "Sign in to the website",
+      "id": "WEB-03",
+      "area": "Access",
+      "name": "Sign in to the website",
       "outcome": "A user can authenticate through the website login page and proceed according to verified access.",
       "flow": "Open /login/ or /he/login/, choose Google or Apple, complete provider authentication and any required challenge, then continue to the product picker.",
-      "criteria": ["Both localized login routes show the supported provider choices.", "A completed provider sign-in calls the platform login/access flow before opening a workspace.", "Access refusal displays a bounded attempt counter and cooldown state.", "Provider cancellation and infrastructure errors are distinguishable from an access refusal."],
+      "criteria": [
+        "Both localized login routes show the supported provider choices.",
+        "A completed provider sign-in calls the platform login/access flow before opening a workspace.",
+        "Access refusal displays a bounded attempt counter and cooldown state.",
+        "Provider cancellation and infrastructure errors are distinguishable from an access refusal."
+      ],
       "exceptions": "Real provider, TOTP and backend behavior require separate acceptance; the frontend does not create access by signing in.",
       "integrations": "Firebase Auth, App Check, platform login and profile endpoints.",
       "regression": "Login, cooldown, locale, session restoration and MFA share authentication state.",
-      "sources": ["templates/login.template.html", "api/auth/portal-login.ts", "js/login-attempts.js", "scripts/login-attempts-browser.test.mjs"],
-      "openQuestions": "Production Google/Apple and authenticator acceptance remains open."
+      "sources": [
+        "templates/login.template.html",
+        "api/auth/portal-login.ts",
+        "js/login-attempts.js",
+        "scripts/login-attempts-browser.test.mjs"
+      ],
+      "openQuestions": "Production Google/Apple and authenticator acceptance remains open.",
+      "issues": {
+        "feature": 27,
+        "requirement": 28,
+        "task": 29
+      }
     },
     {
-      "id": "WEB-04", "area": "Access", "name": "Choose an authorized product workspace",
+      "id": "WEB-04",
+      "area": "Access",
+      "name": "Choose an authorized product workspace",
       "outcome": "A signed-in user can see Host, Pay and Manager access states and open an authorized workspace.",
       "flow": "After sign-in open /dashboard/, inspect the three product tiles, select an available product or follow the shown access state.",
-      "criteria": ["The picker shows Host, Pay and Manager tiles even when only one product is active.", "Each tile reflects its own server state.", "A product outage does not disable unrelated available tiles.", "A platform outage offers retry without showing product access as confirmed."],
+      "criteria": [
+        "The picker shows Host, Pay and Manager tiles even when only one product is active.",
+        "Each tile reflects its own server state.",
+        "A product outage does not disable unrelated available tiles.",
+        "A platform outage offers retry without showing product access as confirmed."
+      ],
       "exceptions": "States include active, pending, no-plan, blocked, mfa-required and unavailable; backend authorization remains authoritative.",
       "integrations": "Platform profile and product workspaces.",
       "regression": "Tile routing, access checks, MFA and partial outage handling affect all products.",
-      "sources": ["js/platform-dashboard.js", "js/platform-model.js", "api/auth/get-platform-profile.ts", "scripts/platform-browser.test.mjs"],
-      "openQuestions": "Live entitlement and provider acceptance remain open."
+      "sources": [
+        "js/platform-dashboard.js",
+        "js/platform-model.js",
+        "api/auth/get-platform-profile.ts",
+        "scripts/platform-browser.test.mjs"
+      ],
+      "openQuestions": "Live entitlement and provider acceptance remain open.",
+      "issues": {
+        "feature": 30,
+        "requirement": 31,
+        "task": 32
+      }
     },
     {
-      "id": "WEB-05", "area": "Host", "name": "Navigate personal and organization Host workspaces",
+      "id": "WEB-05",
+      "area": "Host",
+      "name": "Navigate personal and organization Host workspaces",
       "outcome": "A Host user reaches only the personal and organization views allowed by current access.",
       "flow": "Open Host, use My systems or My organizations when personally entitled, or choose an authorized organization and navigate its permitted views.",
-      "criteria": ["Personal views appear only for explicit Host plan access.", "An organization-only member starts at Choose organization.", "Choosing an authorized organization reveals only permitted organization navigation.", "Switching organization or returning to personal views clears stale selection and private data."],
+      "criteria": [
+        "Personal views appear only for explicit Host plan access.",
+        "An organization-only member starts at Choose organization.",
+        "Choosing an authorized organization reveals only permitted organization navigation.",
+        "Switching organization or returning to personal views clears stale selection and private data."
+      ],
       "exceptions": "Pending invitations and revoked access have separate entry outcomes; the backend decides membership and permissions.",
       "integrations": "Platform profile, organization membership and Host portal API.",
       "regression": "Navigation, browser history, drafts and permissions share workspace state.",
-      "sources": ["js/host-dashboard-navigation.js", "js/host-workspace-views.js", "js/host-org-selector.js", "scripts/host-workspace-browser.test.mjs"],
-      "openQuestions": "Live role provisioning is outside this frontend review."
+      "sources": [
+        "js/host-dashboard-navigation.js",
+        "js/host-workspace-views.js",
+        "js/host-org-selector.js",
+        "scripts/host-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Live role provisioning is outside this frontend review.",
+      "issues": {
+        "feature": 33,
+        "requirement": 34,
+        "task": 35
+      }
     },
     {
-      "id": "WEB-06", "area": "Host", "name": "Review and link Host systems",
+      "id": "WEB-06",
+      "area": "Host",
+      "name": "Review and link Host systems",
       "outcome": "An eligible Host user can review personal or organization systems and manage supported links.",
       "flow": "Open My systems, inspect a system, link it to an organization where eligible, or inspect and adjust an organization system as permitted.",
-      "criteria": ["My systems distinguishes linked and unlinked personal systems.", "Link actions require an eligible organization and send the documented request.", "Organization systems show current systems and role-appropriate actions.", "An unlink or removal blocked by upcoming bookings explains the blockage and points to Bookings."],
+      "criteria": [
+        "My systems distinguishes linked and unlinked personal systems.",
+        "Link actions require an eligible organization and send the documented request.",
+        "Organization systems show current systems and role-appropriate actions.",
+        "An unlink or removal blocked by upcoming bookings explains the blockage and points to Bookings."
+      ],
       "exceptions": "Adding and renaming physical systems occurs in the mobile app; example systems are local demonstrations and never sent to the portal API.",
       "integrations": "Host system API, organization membership and booking references.",
       "regression": "Linking, service pause, booking references and example-system isolation overlap.",
-      "sources": ["js/host-my-systems.js", "js/host-org-systems.js", "js/host-example-systems.js", "scripts/host-systems-browser.test.mjs"],
-      "openQuestions": "Physical-device state and backend persistence need separate acceptance."
+      "sources": [
+        "js/host-my-systems.js",
+        "js/host-org-systems.js",
+        "js/host-example-systems.js",
+        "scripts/host-systems-browser.test.mjs"
+      ],
+      "openQuestions": "Physical-device state and backend persistence need separate acceptance.",
+      "issues": {
+        "feature": 36,
+        "requirement": 37,
+        "task": 38
+      }
     },
     {
-      "id": "WEB-07", "area": "Host", "name": "View an organization calendar",
+      "id": "WEB-07",
+      "area": "Host",
+      "name": "View an organization calendar",
       "outcome": "An authorized organization member can inspect eligible system bookings in the organization's time zone.",
       "flow": "Choose an organization, open Calendar, change range or filters, and inspect any notice for excluded systems.",
-      "criteria": ["Calendar rows reflect systems selected for calendar visibility.", "Range and booking filters update the visible calendar or narrow agenda.", "Excluded systems with bookings trigger a notice and temporary reveal option.", "Calendar presentation uses the organization's resolved time zone."],
+      "criteria": [
+        "Calendar rows reflect systems selected for calendar visibility.",
+        "Range and booking filters update the visible calendar or narrow agenda.",
+        "Excluded systems with bookings trigger a notice and temporary reveal option.",
+        "Calendar presentation uses the organization's resolved time zone."
+      ],
       "exceptions": "Calendar visibility is a preference, not authorization; existing systems without a flag remain visible.",
       "integrations": "Host calendar API, organization system selection and booking data.",
       "regression": "Calendar selection, filtering, time zones and booking visibility are coupled.",
-      "sources": ["js/host-calendar.js", "js/host-calendar-layout.js", "scripts/host-calendar-selection-browser.test.mjs"],
-      "openQuestions": "Production time-zone and backend selection persistence remain unverified."
+      "sources": [
+        "js/host-calendar.js",
+        "js/host-calendar-layout.js",
+        "scripts/host-calendar-selection-browser.test.mjs"
+      ],
+      "openQuestions": "Production time-zone and backend selection persistence remain unverified.",
+      "issues": {
+        "feature": 39,
+        "requirement": 40,
+        "task": 41
+      }
     },
     {
-      "id": "WEB-08", "area": "Host", "name": "Create a booking and guest link",
+      "id": "WEB-08",
+      "area": "Host",
+      "name": "Create a booking and guest link",
       "outcome": "An authorized Host user can create a booking and optionally issue a guest access link.",
       "flow": "Open Bookings or a calendar day, enter system, guest and stay details, save a draft or confirm and create a guest link, then use its share controls.",
-      "criteria": ["The booking form collects system, guest name, phone and stay dates.", "Saving without a link keeps a booking draft.", "Confirming guest access presents the issued link card after the documented sequence.", "The link card offers Copy, WhatsApp and QR controls."],
+      "criteria": [
+        "The booking form collects system, guest name, phone and stay dates.",
+        "Saving without a link keeps a booking draft.",
+        "Confirming guest access presents the issued link card after the documented sequence.",
+        "The link card offers Copy, WhatsApp and QR controls."
+      ],
       "exceptions": "Ambiguous clock-change times ask for a choice; viewers cannot create bookings; backend overlap and idempotency remain authoritative.",
       "integrations": "Host booking, access-issuance and invitation APIs.",
       "regression": "Booking validation, permissions, time zones, retries and guest-link presentation form one journey.",
-      "sources": ["js/host-bookings.js", "js/host-booking-sheet.js", "js/host-link-card.js", "scripts/host-booking-browser.test.mjs"],
-      "openQuestions": "Live guest delivery and physical gate access require separate acceptance."
+      "sources": [
+        "js/host-bookings.js",
+        "js/host-booking-sheet.js",
+        "js/host-link-card.js",
+        "scripts/host-booking-browser.test.mjs"
+      ],
+      "openQuestions": "Live guest delivery and physical gate access require separate acceptance.",
+      "issues": {
+        "feature": 42,
+        "requirement": 43,
+        "task": 44
+      }
     },
     {
-      "id": "WEB-09", "area": "Host", "name": "Manage organization settings and team",
+      "id": "WEB-09",
+      "area": "Host",
+      "name": "Manage organization settings and team",
       "outcome": "An authorized Host owner or administrator can inspect organization settings and perform permitted team actions.",
       "flow": "Choose an organization, open Settings, inspect organization and Team tabs, and perform an allowed invitation or access change with required confirmation.",
-      "criteria": ["Settings exposes organization and Team views according to permissions.", "Role-limited controls are hidden or disabled when access is insufficient.", "Team invitation writes request recent identity verification when required.", "A changed organization or closed view prevents a deferred retry."],
+      "criteria": [
+        "Settings exposes organization and Team views according to permissions.",
+        "Role-limited controls are hidden or disabled when access is insufficient.",
+        "Team invitation writes request recent identity verification when required.",
+        "A changed organization or closed view prevents a deferred retry."
+      ],
       "exceptions": "Backend enforces owner protection, MFA and current membership; no email is automatically sent by a dashboard invitation.",
       "integrations": "Host team and organization APIs, recent sign-in and TOTP.",
       "regression": "Permissions, identity retries, draft preservation and organization switching overlap.",
-      "sources": ["js/host-settings.js", "js/host-team.js", "js/host-recent-identity.js", "scripts/host-recent-identity-browser.test.mjs"],
-      "openQuestions": "Server-side authorization and real recipient acceptance require separate verification."
+      "sources": [
+        "js/host-settings.js",
+        "js/host-team.js",
+        "js/host-recent-identity.js",
+        "scripts/host-recent-identity-browser.test.mjs"
+      ],
+      "openQuestions": "Server-side authorization and real recipient acceptance require separate verification.",
+      "issues": {
+        "feature": 45,
+        "requirement": 46,
+        "task": 47
+      }
     },
     {
-      "id": "WEB-10", "area": "Host", "name": "Manage Connect integration credentials",
+      "id": "WEB-10",
+      "area": "Host",
+      "name": "Manage Connect integration credentials",
       "outcome": "An authorized organization owner can create and manage scoped API keys while administrators can inspect the list.",
       "flow": "Choose an organization, open Connect and API keys, inspect the list, then as owner create, reveal, rotate or revoke a key after required identity checks.",
-      "criteria": ["Owners and admins can view the key list.", "Only owners see credential write actions.", "A private key reveal requires TOTP and recent sign-in.", "The browser clears revealed secrets when hidden or when organization/session changes."],
+      "criteria": [
+        "Owners and admins can view the key list.",
+        "Only owners see credential write actions.",
+        "A private key reveal requires TOTP and recent sign-in.",
+        "The browser clears revealed secrets when hidden or when organization/session changes."
+      ],
       "exceptions": "Key scopes and backend authorization are server-owned; do not place secrets in issue evidence.",
       "integrations": "Host Connect API, key management and identity verification.",
       "regression": "Credential visibility, role controls, retries and state clearing are security-sensitive.",
-      "sources": ["js/host-integrations.js", "js/host-api-keys.js", "scripts/host-api-keys-browser.test.mjs"],
-      "openQuestions": "Production key lifecycle and server enforcement require separate acceptance."
+      "sources": [
+        "js/host-integrations.js",
+        "js/host-api-keys.js",
+        "scripts/host-api-keys-browser.test.mjs"
+      ],
+      "openQuestions": "Production key lifecycle and server enforcement require separate acceptance.",
+      "issues": {
+        "feature": 48,
+        "requirement": 49,
+        "task": 50
+      }
     },
     {
-      "id": "WEB-11", "area": "Administration", "name": "Review and manage Host platform directories",
+      "id": "WEB-11",
+      "area": "Administration",
+      "name": "Review and manage Host platform directories",
       "outcome": "A verified platform administrator can inspect Host people and organizations and perform permitted management actions.",
       "flow": "Open Platform administration, navigate directories, search or inspect a record, and perform an allowed access or organization action with required confirmation.",
-      "criteria": ["Overview offers people and organization directories with counts.", "Directory lists support search and pagination.", "Privileged changes request current authorization and recent verification.", "Archiving an organization shows affected records and refuses when systems still hold gates."],
+      "criteria": [
+        "Overview offers people and organization directories with counts.",
+        "Directory lists support search and pagination.",
+        "Privileged changes request current authorization and recent verification.",
+        "Archiving an organization shows affected records and refuses when systems still hold gates."
+      ],
       "exceptions": "Backend enforces self/last-admin and last-owner protection; frontend success is not proof of server persistence.",
       "integrations": "Platform administration API and Host organization API.",
       "regression": "Directory navigation, authorization refresh, confirmation, MFA and archive flow interact.",
-      "sources": ["js/platform-dashboard.js", "js/platform-admin-directory.js", "js/platform-organization-deletion.js", "scripts/platform-admin-directory-browser.test.mjs"],
-      "openQuestions": "Backend indexes, live permissions and production onboarding remain outside this review."
+      "sources": [
+        "js/platform-dashboard.js",
+        "js/platform-admin-directory.js",
+        "js/platform-organization-deletion.js",
+        "scripts/platform-admin-directory-browser.test.mjs"
+      ],
+      "openQuestions": "Backend indexes, live permissions and production onboarding remain outside this review.",
+      "issues": {
+        "feature": 51,
+        "requirement": 52,
+        "task": 53
+      }
     },
     {
-      "id": "WEB-12", "area": "Pay", "name": "Navigate the Pay workspace",
+      "id": "WEB-12",
+      "area": "Pay",
+      "name": "Navigate the Pay workspace",
       "outcome": "A user with Pay access can enter personal or authorized organization Pay views according to the platform profile.",
       "flow": "Choose Pay from the picker, open personal views when granted, or choose an organization and navigate its permitted Pay workspace.",
-      "criteria": ["Personal Pay views use the explicit personalRole entitlement.", "Organization-only employees start at Choose organization.", "An authorized organization URL restores selection after membership recheck.", "Navigation preserves language and warns before discarding an edited tariff."],
+      "criteria": [
+        "Personal Pay views use the explicit personalRole entitlement.",
+        "Organization-only employees start at Choose organization.",
+        "An authorized organization URL restores selection after membership recheck.",
+        "Navigation preserves language and warns before discarding an edited tariff."
+      ],
       "exceptions": "Organization membership alone does not grant personal Pay User; billing or payment collection is not implied.",
       "integrations": "Pay profile, organization membership and workspace API.",
       "regression": "Personal access, organization selection, browser history and tariff drafts share state.",
-      "sources": ["js/pay-dashboard.js", "api/pay.ts", "scripts/pay-workspace-browser.test.mjs"],
-      "openQuestions": "Live Pay grants and payment operations are not verified by this frontend review."
+      "sources": [
+        "js/pay-dashboard.js",
+        "api/pay.ts",
+        "scripts/pay-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Live Pay grants and payment operations are not verified by this frontend review.",
+      "issues": {
+        "feature": 54,
+        "requirement": 55,
+        "task": 56
+      }
     },
     {
-      "id": "WEB-13", "area": "Manager", "name": "Navigate and operate the Manager workspace",
-      "outcome": "An authorized Manager user can enter the workspace and use the controls available to the current role and organization.",
-      "flow": "Choose Manager, review current organization and systems, then open an available control, history or management view.",
-      "criteria": ["The account card shows the verified Manager role and signed-in identity.", "Organization navigation reflects current authorized selection.", "Available device and history controls follow the role and system state.", "Disconnected or failed operations show a recoverable state instead of assuming success."],
-      "exceptions": "Actual device, firmware and Manager service behavior require separate integration/device acceptance.",
-      "integrations": "Manager API, organization membership and device status.",
-      "regression": "Role checks, system controls, connection state and history views interact.",
-      "sources": ["js/manager-dashboard.js", "js/manager-device-controls.js", "js/manager-history-workspace.js", "scripts/manager-dashboard-browser.test.mjs"],
-      "openQuestions": "Physical-device and production Manager service acceptance remain open."
+      "id": "WEB-13",
+      "area": "Manager",
+      "name": "Navigate the Manager workspace",
+      "outcome": "An authorized Manager user can enter the workspace and reach role-appropriate organization and system views.",
+      "flow": "Choose Manager, review the current identity and organization, then open an available system or organization view.",
+      "criteria": [
+        "The account card shows the verified Manager role and signed-in identity.",
+        "Organization navigation reflects current authorized selection.",
+        "Personal and organization views follow current access.",
+        "An unavailable view gives a recoverable state rather than implying loaded data."
+      ],
+      "exceptions": "Manager service and live membership acceptance remain separate from browser-source review.",
+      "integrations": "Manager API and organization membership.",
+      "regression": "Role checks, organization selection, routing and load state interact.",
+      "sources": [
+        "js/manager-dashboard.js",
+        "js/manager-organization-picker.js",
+        "scripts/manager-dashboard-browser.test.mjs"
+      ],
+      "openQuestions": "Production Manager access provisioning remains open.",
+      "issues": {
+        "feature": 57,
+        "requirement": 58,
+        "task": 59
+      }
     },
     {
-      "id": "WEB-14", "area": "Reservations", "name": "Use the reservations browser workspace",
+      "id": "WEB-14",
+      "area": "Reservations",
+      "name": "Use the reservations browser workspace",
       "outcome": "An authorized user can open the reservations workspace and inspect role-appropriate reservation information.",
       "flow": "Open the reservations route from an authorized entry, review available reservations, and use permitted administration controls.",
-      "criteria": ["The reservations page loads its dedicated workspace bundle.", "Reservation information follows the selected language and available access.", "Administration controls are limited to authorized users.", "An unavailable service is reported rather than displayed as confirmed data."],
+      "criteria": [
+        "The reservations page loads its dedicated workspace bundle.",
+        "Reservation information follows the selected language and available access.",
+        "Administration controls are limited to authorized users.",
+        "An unavailable service is reported rather than displayed as confirmed data."
+      ],
       "exceptions": "Reservation backend behavior and production data were not verified here.",
       "integrations": "Reservations product API and platform session.",
       "regression": "Routing, language, authorization and data loading affect the same workspace.",
-      "sources": ["js/reservations-page.js", "js/reservations-admin.js", "api/reservations/product-reservations.ts", "scripts/reservations-browser.test.mjs"],
-      "openQuestions": "Detailed reservation mutation scope needs a separate source audit before acceptance."
+      "sources": [
+        "js/reservations-page.js",
+        "js/reservations-admin.js",
+        "api/reservations/product-reservations.ts",
+        "scripts/reservations-browser.test.mjs"
+      ],
+      "openQuestions": "Detailed reservation mutation scope needs a separate source audit before acceptance.",
+      "issues": {
+        "feature": 60,
+        "requirement": 61,
+        "task": 62
+      }
     },
     {
-      "id": "WEB-15", "area": "Invitation", "name": "Route a website invitation link",
+      "id": "WEB-15",
+      "area": "Invitation",
+      "name": "Route a website invitation link",
       "outcome": "A recipient opening a WIFIGATE invitation URL is routed to the mobile app without the website changing its encrypted payload.",
       "flow": "Open /wifigate-link/ with an invitation query; the page preserves the complete query and forwards an opaque payload to the app route.",
-      "criteria": ["The page treats ep as opaque.", "The full query, including ao when present, is passed through.", "A demonstration link shows a preview and does not launch the app.", "The website does not decrypt or rewrite the invitation payload."],
+      "criteria": [
+        "The page treats ep as opaque.",
+        "The full query, including ao when present, is passed through.",
+        "A demonstration link shows a preview and does not launch the app.",
+        "The website does not decrypt or rewrite the invitation payload."
+      ],
       "exceptions": "Actual Android/iOS deep-link handling is owned by the mobile app and is outside this website requirement.",
       "integrations": "Mobile deep-link target and invitation URL format.",
       "regression": "Query preservation and demo-link handling protect invitation compatibility.",
-      "sources": ["templates/wifigate-link.template.html", "scripts/wifigate-link-contract.test.mjs", "scripts/wifigate-link-browser.test.mjs"],
-      "openQuestions": "Real-device app opening and access acceptance remain unverified."
+      "sources": [
+        "templates/wifigate-link.template.html",
+        "scripts/wifigate-link-contract.test.mjs",
+        "scripts/wifigate-link-browser.test.mjs"
+      ],
+      "openQuestions": "Real-device app opening and access acceptance remain unverified.",
+      "issues": {
+        "feature": 63,
+        "requirement": 64,
+        "task": 65
+      }
     },
     {
-      "id": "WEB-16", "area": "Account", "name": "Review and request account deletion",
+      "id": "WEB-16",
+      "area": "Account",
+      "name": "Review and request account deletion",
       "outcome": "A signed-in user can review the account deletion flow and submit a supported request through the website.",
       "flow": "Open account settings, review the deletion explanation and confirmation, then submit the authorized request.",
-      "criteria": ["Account settings exposes the deletion entry for eligible users.", "The flow presents consequences and confirmation before submission.", "The request uses the account deletion API with current identity.", "Errors do not present deletion as completed."],
+      "criteria": [
+        "Account settings exposes the deletion entry for eligible users.",
+        "The flow presents consequences and confirmation before submission.",
+        "The request uses the account deletion API with current identity.",
+        "Errors do not present deletion as completed."
+      ],
       "exceptions": "Actual data deletion, retention and backend processing require separate verification.",
       "integrations": "Platform session and account deletion API.",
       "regression": "Account menu, confirmation, identity and session clearing interact.",
-      "sources": ["js/platform-account-deletion.js", "js/platform-account-actions.js", "api/auth/account-deletion.ts", "scripts/account-deletion-browser.test.mjs"],
-      "openQuestions": "Legal retention and server completion need product-owner confirmation."
+      "sources": [
+        "js/platform-account-deletion.js",
+        "js/platform-account-actions.js",
+        "api/auth/account-deletion.ts",
+        "scripts/account-deletion-browser.test.mjs"
+      ],
+      "openQuestions": "Legal retention and server completion need product-owner confirmation.",
+      "issues": {
+        "feature": 66,
+        "requirement": 67,
+        "task": 68
+      }
+    },
+    {
+      "id": "WEB-17",
+      "area": "Host",
+      "name": "Configure automatic guest links",
+      "outcome": "An authorized Host organization user can inspect and, when permitted, configure the automatic guest-link policy.",
+      "flow": "Open Connect → Automatic guest links, review the current policy, change on/off and timing as permitted, then save.",
+      "criteria": [
+        "The current policy loads with the screen.",
+        "A permitted editor can set on/off and before/after timing.",
+        "A save carries the current policy version.",
+        "Staff can view bounded job status and audit-reason retry controls where allowed."
+      ],
+      "exceptions": "The operations view omits private guest links and guest details; backend authorization and idempotency remain authoritative.",
+      "integrations": "Host automation policy and job APIs, booking-system delivery.",
+      "regression": "Policy versioning, retries and organization switching affect automation safety.",
+      "sources": [
+        "js/host-automation.js",
+        "api/host/portal-request.ts",
+        "scripts/host-portal.test.mjs"
+      ],
+      "openQuestions": "Live delivery through external booking systems remains unverified.",
+      "issues": {
+        "feature": 69,
+        "requirement": 70,
+        "task": 71
+      }
+    },
+    {
+      "id": "WEB-18",
+      "area": "Host",
+      "name": "Map booking-provider rooms to systems",
+      "outcome": "A Host owner or administrator can map a provider room to an active organization system and inspect recent delivery operations.",
+      "flow": "Open Connect, select a provider room and eligible system, save the mapping, then inspect recent bookings or retry a failed one.",
+      "criteria": [
+        "Eligible organization systems appear for mapping.",
+        "Saving a mapping sends the selected provider room and system.",
+        "Recent sent bookings show operational status.",
+        "A failed booking exposes a permitted single-item retry without revealing guest payloads."
+      ],
+      "exceptions": "External provider delivery and backend persistence are not established by frontend fixtures.",
+      "integrations": "Booking providers, Host systems and delivery retry API.",
+      "regression": "Mappings, service entitlement, retries and privacy-safe operation rows interact.",
+      "sources": [
+        "js/host-integrations.js",
+        "api/host/portal-request.ts",
+        "scripts/host-portal.test.mjs"
+      ],
+      "openQuestions": "Live provider credentials and delivery require integration acceptance.",
+      "issues": {
+        "feature": 72,
+        "requirement": 73,
+        "task": 74
+      }
+    },
+    {
+      "id": "WEB-19",
+      "area": "Host",
+      "name": "Review Host billing statements",
+      "outcome": "An authorized Host user can inspect billing statement drafts and current status.",
+      "flow": "Open organization Settings → Billing, review period and statement status, and use permitted actions after identity checks.",
+      "criteria": [
+        "The Billing view presents available statement periods and statuses.",
+        "A failed reload does not leave a stale revision enabled.",
+        "Missing history, open month, version conflicts and authenticator requirements have distinct feedback.",
+        "A protected write requires recent identity reauthentication when requested."
+      ],
+      "exceptions": "Statements are internal drafts, not payments or issued tax invoices.",
+      "integrations": "Host billing API and recent identity.",
+      "regression": "Revision freshness, error mapping, locale and identity retries affect billing review.",
+      "sources": [
+        "js/host-billing.js",
+        "js/host-recent-identity.js",
+        "scripts/host-billing-browser.test.mjs"
+      ],
+      "openQuestions": "Financial issuance and production ledger acceptance are outside this repository.",
+      "issues": {
+        "feature": 75,
+        "requirement": 76,
+        "task": 77
+      }
+    },
+    {
+      "id": "WEB-20",
+      "area": "Manager",
+      "name": "Control a connected Manager system",
+      "outcome": "An authorized Manager user can connect to a system and submit a permitted gate action with visible progress.",
+      "flow": "Open a Manager system, establish a connection, inspect status, submit an allowed control action and observe the response.",
+      "criteria": [
+        "Connection progress distinguishes waiting, verification, active and failure.",
+        "A gate action follows current role and connection state.",
+        "The UI reports success only after the connection response.",
+        "Failed reads can reload without replaying writes; gate actions are not automatically replayed."
+      ],
+      "exceptions": "Physical gate response and firmware safety require real-device acceptance.",
+      "integrations": "Manager API, connection/relay and device state.",
+      "regression": "Connection cancellation, duplicate submission, delayed responses and action feedback are coupled.",
+      "sources": [
+        "js/manager-connection.js",
+        "js/manager-device-controls.js",
+        "scripts/manager-device-controls-browser.test.mjs"
+      ],
+      "openQuestions": "Real hardware and production relay behavior remain unverified.",
+      "issues": {
+        "feature": 78,
+        "requirement": 79,
+        "task": 80
+      }
+    },
+    {
+      "id": "WEB-21",
+      "area": "Manager",
+      "name": "Review Manager system history",
+      "outcome": "An authorized Manager user can inspect the system history workspace and its available records.",
+      "flow": "Open a Manager system, switch to History, review records and use available export controls.",
+      "criteria": [
+        "History opens for an authorized system.",
+        "Loading and unavailable states are visible.",
+        "Available records use the current view and locale.",
+        "Export controls operate only on the permitted history scope."
+      ],
+      "exceptions": "Device-local history and server retention need separate verification.",
+      "integrations": "Manager history API and system selection.",
+      "regression": "Organization switching, late responses, role scope and export state interact.",
+      "sources": [
+        "js/manager-history-workspace.js",
+        "js/manager-history-switch.js",
+        "scripts/manager-history-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Detailed retention and physical storage behavior remain open.",
+      "issues": {
+        "feature": 81,
+        "requirement": 82,
+        "task": 83
+      }
+    },
+    {
+      "id": "WEB-22",
+      "area": "Administration",
+      "name": "Manage platform product access",
+      "outcome": "A verified global administrator can invite a person to a product and remove product access within documented boundaries.",
+      "flow": "Open Platform management, choose Invite a person or Remove product access, review product and access scope, confirm and submit.",
+      "criteria": [
+        "Invitation chooses product and email; Pay distinguishes personal access from organization membership.",
+        "An organization membership requires an eligible organization.",
+        "The UI offers a login link for manual sharing and does not claim to send email.",
+        "Removing Pay personal access can preserve organization membership; other products are unaffected."
+      ],
+      "exceptions": "Recent sign-in, TOTP, self/last-owner protection and server authorization apply; no billing change is implied.",
+      "integrations": "Platform directory access API and product entitlement state.",
+      "regression": "Access scoping, confirmation, identity, idempotency and stale directory responses are coupled.",
+      "sources": [
+        "js/platform-account-actions.js",
+        "api/auth/platform-directory.ts",
+        "scripts/platform-admin-access-browser.test.mjs"
+      ],
+      "openQuestions": "Live provisioning and recipient acceptance require separate verification.",
+      "issues": {
+        "feature": 84,
+        "requirement": 85,
+        "task": 86
+      }
+    },
+    {
+      "id": "WEB-23",
+      "area": "Administration",
+      "name": "Review Manager platform directories",
+      "outcome": "A verified Manager platform administrator can inspect bounded people and organization directories.",
+      "flow": "Open Manager administration from Platform, choose a directory, browse a bounded page and inspect a record.",
+      "criteria": [
+        "Manager admin view separates customer, administrator and organization directories.",
+        "Organization columns show owner, appointments and active linked system count.",
+        "Directory pages are bounded.",
+        "Mutations request current authorization, recent authentication and confirmation."
+      ],
+      "exceptions": "Archived organizations retain history and other product entitlements; backend enforcement remains authoritative.",
+      "integrations": "Manager directory API and shared Platform page.",
+      "regression": "Directory scope, pagination, authorization and archive confirmation interact.",
+      "sources": [
+        "js/manager-people-workspace.js",
+        "js/manager-organization.js",
+        "scripts/manager-people-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Live directory data and server-side role restrictions remain unverified.",
+      "issues": {
+        "feature": 87,
+        "requirement": 88,
+        "task": 89
+      }
+    },
+    {
+      "id": "WEB-24",
+      "area": "Shared workspaces",
+      "name": "Understand current roles and access",
+      "outcome": "A signed-in user can open a role guide and see the distinction between personal product access and organization permissions.",
+      "flow": "Use Roles & access from a dashboard header or inspect Your role in this organization within a selected workspace.",
+      "criteria": [
+        "The guide names personal and organization roles for Host, Pay and Manager.",
+        "It shows a permission matrix for the selected product.",
+        "The user’s current role is highlighted where available.",
+        "The organization card explains allowed and disallowed actions without granting access."
+      ],
+      "exceptions": "The guide is explanatory; backend authorization remains authoritative.",
+      "integrations": "Platform profile and organization role data.",
+      "regression": "Shared role labels, locale, product switching and permission display interact.",
+      "sources": [
+        "js/role-guide.js",
+        "css/role-guide.css",
+        "scripts/workspace-organization-navigation-browser.test.mjs"
+      ],
+      "openQuestions": "Final role copy and live entitlement parity require product acceptance.",
+      "issues": {
+        "feature": 90,
+        "requirement": 91,
+        "task": 92
+      }
+    },
+    {
+      "id": "WEB-25",
+      "area": "Account",
+      "name": "Review personal product summaries",
+      "outcome": "A signed-in user can inspect personal product counts without seeing fabricated totals.",
+      "flow": "Open My profile and review product cards for active personal assignments.",
+      "criteria": [
+        "Cards use the active product summary from the authenticated profile.",
+        "Missing or null counts show an accessible unavailable state.",
+        "Global directory counts are not substituted for personal counts.",
+        "Monthly payment remains visibly preview information."
+      ],
+      "exceptions": "The backend summary contract is required for live counts.",
+      "integrations": "Platform profile and product summaries.",
+      "regression": "Product state, missing data and accessible labels affect all profile cards.",
+      "sources": [
+        "js/platform-dashboard.js",
+        "api/auth/get-platform-profile.ts",
+        "scripts/dashboard-profile-browser.test.mjs"
+      ],
+      "openQuestions": "Live backend summary parity remains unverified.",
+      "issues": {
+        "feature": 93,
+        "requirement": 94,
+        "task": 95
+      }
+    },
+    {
+      "id": "WEB-26",
+      "area": "Pay",
+      "name": "Edit an authorized Pay tariff",
+      "outcome": "A permitted Pay organization user can edit a tariff while the workspace protects an unfinished draft.",
+      "flow": "Select an authorized Pay organization, open its tariff view, edit permitted values and save or navigate away.",
+      "criteria": [
+        "Tariff access follows selected organization permissions.",
+        "An edited draft is retained while staying in the view.",
+        "Leaving through workspace navigation or browser history asks before discarding it.",
+        "Identity or access refresh clears private drafts."
+      ],
+      "exceptions": "This UI does not collect payment or confer personal Pay access.",
+      "integrations": "Pay API, organization membership and workspace navigation.",
+      "regression": "Draft state, browser history, role changes and server conflicts interact.",
+      "sources": [
+        "js/pay-dashboard.js",
+        "api/pay.ts",
+        "scripts/pay-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Live tariff persistence and billing consequences need backend acceptance.",
+      "issues": {
+        "feature": 96,
+        "requirement": 97,
+        "task": 98
+      }
+    },
+    {
+      "id": "WEB-27",
+      "area": "Host",
+      "name": "Review and approve Host support access",
+      "outcome": "An authorized Host user can inspect support status and perform a permitted support approval action.",
+      "flow": "Open organization Settings → Support, review current status and confirm an available approval or revocation after identity checks.",
+      "criteria": [
+        "Support status is shown for the selected organization.",
+        "Approval controls follow current permissions.",
+        "Sensitive writes request recent identity verification when required.",
+        "Revoked approval clears prior diagnostics from the view."
+      ],
+      "exceptions": "Backend support authorization and expiry are authoritative.",
+      "integrations": "Host support API, organization membership and recent identity.",
+      "regression": "Approval expiry, permission denial, identity retry and organization switching interact.",
+      "sources": [
+        "js/host-support.js",
+        "js/host-recent-identity.js",
+        "scripts/host-portal.test.mjs"
+      ],
+      "openQuestions": "Live support access and expiry require separate verification.",
+      "issues": {
+        "feature": 99,
+        "requirement": 100,
+        "task": 101
+      }
+    },
+    {
+      "id": "WEB-28",
+      "area": "Manager",
+      "name": "Manage Manager organization people",
+      "outcome": "A permitted Manager organization user can review people and invite supported roles.",
+      "flow": "Select a Manager organization, open People, inspect member roles and submit an allowed invitation.",
+      "criteria": [
+        "The People view lists organization admins, staff and viewers.",
+        "Available invitation roles follow current permissions.",
+        "Admin and staff invitations use compatible API role values.",
+        "Viewer invitation depends on the shared-role backend contract."
+      ],
+      "exceptions": "The server decides membership and invitation acceptance; no recipient outcome is asserted.",
+      "integrations": "Manager organization people API and shared role contract.",
+      "regression": "Role labels, invitation values, permissions and stale organization state interact.",
+      "sources": [
+        "js/manager-people-workspace.js",
+        "js/manager-organization.js",
+        "scripts/manager-people-workspace-browser.test.mjs"
+      ],
+      "openQuestions": "Viewer-role backend support and live invitation acceptance remain open.",
+      "issues": {
+        "feature": 102,
+        "requirement": 103,
+        "task": 104
+      }
     }
   ]
 }

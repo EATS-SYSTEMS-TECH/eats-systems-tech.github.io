@@ -1,7 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 
-const root = new URL('../', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('../docs/feature-requirements.json', import.meta.url), 'utf8'));
 const html = readFileSync(new URL('../docs/feature-requirements.html', import.meta.url), 'utf8');
 const csv = readFileSync(new URL('../docs/qa-requirements.csv', import.meta.url), 'utf8').trimEnd().split(/\r?\n/);

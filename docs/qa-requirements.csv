@@ -1,1 +1,29 @@
 capability_id,capability,feature_number,requirement_number,requirement_url
+WEB-01,"Find localized WIFIGATE product information",21,22,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/22
+WEB-02,"Browse the public shop catalog",24,25,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/25
+WEB-03,"Sign in to the website",27,28,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/28
+WEB-04,"Choose an authorized product workspace",30,31,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/31
+WEB-05,"Navigate personal and organization Host workspaces",33,34,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/34
+WEB-06,"Review and link Host systems",36,37,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/37
+WEB-07,"View an organization calendar",39,40,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/40
+WEB-08,"Create a booking and guest link",42,43,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/43
+WEB-09,"Manage organization settings and team",45,46,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/46
+WEB-10,"Manage Connect integration credentials",48,49,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/49
+WEB-11,"Review and manage Host platform directories",51,52,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/52
+WEB-12,"Navigate the Pay workspace",54,55,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/55
+WEB-13,"Navigate the Manager workspace",57,58,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/58
+WEB-14,"Use the reservations browser workspace",60,61,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/61
+WEB-15,"Route a website invitation link",63,64,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/64
+WEB-16,"Review and request account deletion",66,67,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/67
+WEB-17,"Configure automatic guest links",69,70,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/70
+WEB-18,"Map booking-provider rooms to systems",72,73,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/73
+WEB-19,"Review Host billing statements",75,76,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/76
+WEB-20,"Control a connected Manager system",78,79,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/79
+WEB-21,"Review Manager system history",81,82,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/82
+WEB-22,"Manage platform product access",84,85,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/85
+WEB-23,"Review Manager platform directories",87,88,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/88
+WEB-24,"Understand current roles and access",90,91,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/91
+WEB-25,"Review personal product summaries",93,94,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/94
+WEB-26,"Edit an authorized Pay tariff",96,97,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/97
+WEB-27,"Review and approve Host support access",99,100,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/100
+WEB-28,"Manage Manager organization people",102,103,https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/issues/103

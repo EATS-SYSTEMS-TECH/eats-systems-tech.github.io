@@ -1,5 +1,1 @@
 blank_issues_enabled: false
-contact_links:
-  - name: Report a security vulnerability privately
-    url: https://github.com/EATS-SYSTEMS-TECH/eats-systems-tech.github.io/security/advisories/new
-    about: Use a private advisory; do not put exploit details, secrets, or personal data in a public issue.

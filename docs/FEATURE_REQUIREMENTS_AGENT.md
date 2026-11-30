@@ -11,8 +11,10 @@
    matching issue; do not create duplicates.
 4. Verify organization issue Types `Feature`, `Requirement`, `Task` and `Bug`
    are enabled, the assignee is assignable, and New issue shows only the four
-   development forms. YAML `type` does not create a Type. Use private security
-   reporting for vulnerabilities.
+   development forms. YAML `type` does not create a Type. Never put security
+   exploit details in a public issue. A private reporting link belongs in the
+   chooser only after the repository enables that feature; until then contact
+   the repository owner privately.
 
 ## Research and coverage
 
