@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 test("mobile navigation closes outside, keeps inside taps and supports keyboard dismissal", async (t) => {
   const { origin, browser } = await startSite(t);
@@ -14,7 +15,8 @@ test("mobile navigation closes outside, keeps inside taps and supports keyboard 
   const page = await context.newPage();
   const paths = SITE_LANGUAGES.map(({ code }) => code === "en" ? "/" : `/${code.toLowerCase()}/`);
   for (const prefix of ["/", "/he/", "/ar/"])
-    for (const path of ["electric-gates/", "auto-open/", "wifigate-host/"])
+    // A hidden page (js/hidden-pages.js) is a redirect without the menu.
+    for (const path of ["electric-gates/", "auto-open/", "wifigate-host/"].filter(path => !isPageHidden(path.slice(0, -1))))
       paths.push(prefix + path);
   for (const path of paths) await t.test(path, async () => {
     await page.goto(origin + path + "index.html", { waitUntil: "load" });

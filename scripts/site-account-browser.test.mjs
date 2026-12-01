@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const SESSION_KEY = "firebase:authUser:AIzaSyBnq0H2dk5MyEp0IWCmp83zqoLjnCWAiB0:[DEFAULT]";
@@ -305,7 +306,8 @@ test("signed-in account in the shared header", async (t) => {
   });
 
   await t.test("every page type with the shared header carries the account", async () => {
-    for (const route of ["/hotels-airbnb/", "/wifigate-host/", "/he/wifigate-host/", "/he/cookies/", "/accessibility/"]) {
+    // A hidden page (js/hidden-pages.js) is a redirect without the header.
+    for (const route of ["/hotels-airbnb/", "/wifigate-host/", "/he/wifigate-host/", "/he/cookies/", "/accessibility/"].filter(route => !isPageHidden(route.split("/").filter(Boolean).at(-1)))) {
       const fixture = await scenario(browser, origin, { firebase: false });
       const { page } = fixture;
       await page.goto(origin + route);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { NICHE_DEFINITIONS } from "./niche-pages/index.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const origin = process.env.SITE_URL || "http://127.0.0.1:8000";
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
@@ -14,7 +15,9 @@ try {
   const selectedLocales = process.env.TEST_LOCALES?.split(',');
   for (const { code } of SITE_LANGUAGES.filter(item => !selectedLocales || selectedLocales.includes(item.code))) {
     const prefix = code === "en" ? "/" : `/${code.toLowerCase()}/`;
-    const routes = ["", ...(["en", "he", "ar"].includes(code) ? NICHE_DEFINITIONS.map(item => `${item.key}/`) : ["electric-gates/"]), "auto-open/", "wifigate-host/", "wifigate-manager/", "shop/", "shop/wifigate/", "security-privacy/", "no-subscription-fees/", "privacy-policy/"];
+    const routes = ["", ...(["en", "he", "ar"].includes(code) ? NICHE_DEFINITIONS.map(item => `${item.key}/`) : ["electric-gates/"]), "auto-open/", "wifigate-host/", "wifigate-manager/", "shop/", "shop/wifigate/", "security-privacy/", "no-subscription-fees/", "privacy-policy/"]
+      // A hidden page (js/hidden-pages.js) is a redirect without the header.
+      .filter(route => !isPageHidden(route.slice(0, -1)));
     const widths = process.env.TEST_WIDTHS?.split(',').map(Number) || (["en", "he", "ar"].includes(code) ? [320, 390, 820, 1280, 1440] : [390, 1440]);
     for (const width of widths) {
       await page.setViewportSize({ width, height: 915 });

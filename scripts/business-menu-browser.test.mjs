@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 // The "For Business" product panel: hover with a short leave tolerance,
 // keyboard focus, Escape, start-edge alignment in both directions, and the
@@ -30,11 +31,17 @@ const waitOpen = (page, open, selector = BUSINESS) => page.waitForFunction(([exp
   return (style.opacity === "1" && style.pointerEvents === "auto") === expected;
 }, [open, selector]);
 
+// The For Business products in menu order; a hidden page (js/hidden-pages.js)
+// leaves the menu, and its address is a redirect without the header.
+const PRODUCTS = [["WIFIGATE Manager", "wifigate-manager"], ["WIFIGATE Host", "wifigate-host"]].filter(([, key]) => !isPageHidden(key));
+
 test("desktop header opens the For Business panel on hover and keyboard focus", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page } = await newPage(browser, origin, { viewport: { width: 1440, height: 900 } });
   t.after(() => context.close());
-  for (const path of ["/index.html", "/he/", "/ar/", "/he/wifigate-host/", "/shop/", "/privacy-policy/", "/he/electric-gates/"]) await t.test(path, async () => {
+  const paths = ["/index.html", "/he/", "/ar/", "/he/wifigate-host/", "/shop/", "/privacy-policy/", "/he/electric-gates/"]
+    .filter(path => !isPageHidden(path.split("/").filter(Boolean).at(-1)));
+  for (const path of paths) await t.test(path, async () => {
     await page.goto(origin + path, { waitUntil: "load" });
     await page.mouse.move(5, 600);
     assert.equal((await panelState(page)).open, false, "closed at rest");
@@ -71,27 +78,26 @@ test("desktop header opens the For Business panel on hover and keyboard focus", 
     await waitOpen(page, true);
     await page.mouse.move(5, 600);
     await waitOpen(page, false);
-    // Keyboard: focusing the link opens the panel, Tab reaches both products.
+    // Keyboard: focusing the link opens the panel, Tab reaches every product.
     await page.locator(`${CASES} .nav__sublink`).last().focus();
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains("nav__group-link")), true);
     await waitOpen(page, true);
-    await page.keyboard.press("Tab");
-    assert.equal(await page.evaluate(() => document.activeElement.textContent), "WIFIGATE Manager");
-    await page.keyboard.press("Tab");
-    assert.equal(await page.evaluate(() => document.activeElement.textContent), "WIFIGATE Host");
+    for (const [name] of PRODUCTS) {
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), name);
+    }
     await page.keyboard.press("Escape");
     await waitOpen(page, false);
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains("nav__group-link")), true, "Escape returns focus to For Business");
     await page.keyboard.press("Tab");
     await waitOpen(page, true);
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    for (let step = 0; step < PRODUCTS.length; step++) await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement.closest(".nav__group")), null, "focus left the group");
     await waitOpen(page, false);
-    // Shift+Tab back from the next item reaches Host first.
+    // Shift+Tab back from the next item reaches the last product first.
     await page.keyboard.press("Shift+Tab");
-    assert.equal(await page.evaluate(() => document.activeElement.textContent), "WIFIGATE Host");
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), PRODUCTS.at(-1)[0]);
     await waitOpen(page, true);
   });
 });
@@ -161,7 +167,7 @@ test("collapsed menu reveals one group at a time", async (t) => {
       await business.locator('.nav__group-toggle').click();
       assert.equal(await cases.locator('.nav__sublink').first().isVisible(), false, `${label}: opening business closes use cases`);
       assert.equal(await business.locator('.nav__sublink').first().isVisible(), true);
-      assert.deepEqual(await business.locator('.nav__sublink').allTextContents(), ["WIFIGATE Manager", "WIFIGATE Host"]);
+      assert.deepEqual(await business.locator('.nav__sublink').allTextContents(), PRODUCTS.map(([name]) => name));
       await business.locator('.nav__group-toggle').click();
       assert.equal(await business.locator('.nav__sublink').first().isVisible(), false, `${label}: second click closes business`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${label}: no horizontal overflow`);
@@ -171,8 +177,9 @@ test("collapsed menu reveals one group at a time", async (t) => {
       await page.locator(".nav__toggle").tap();
       await page.waitForFunction(() => getComputedStyle(document.querySelector(".nav__links-wrapper")).opacity === "1");
       await page.locator('[data-nav-group="automation"] .nav__group-toggle').tap();
-      await page.locator(".nav__sublink", { hasText: "WIFIGATE Host" }).tap();
-      await page.waitForURL(/\/he\/wifigate-host\/$/);
+      const [name, key] = PRODUCTS.at(-1);
+      await page.locator(".nav__sublink", { hasText: name }).tap();
+      await page.waitForURL(new RegExp(`/he/${key}/$`));
     }
   }
 });

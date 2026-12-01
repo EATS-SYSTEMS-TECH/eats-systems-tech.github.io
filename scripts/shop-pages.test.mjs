@@ -6,6 +6,7 @@ import { test } from "node:test";
 import * as cheerio from "cheerio";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { getShopPageContent } from "./shop-pages.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
@@ -48,8 +49,13 @@ function assertUnavailable($, main, locale, product) {
   carts.each((_, element) => {
     assert.equal(element.tagName, "button");
     assert.equal($(element).attr("type"), "button", "Add to cart cannot submit a form");
-    if (!product) assert.equal($(element).closest(".shop-actions").find(".shop-actions__details[href]").length, 1, "Add to cart sits beside a details link");
+    // A subscription whose page is hidden (js/hidden-pages.js) keeps only its cart button.
+    const id = $(element).attr("data-shop-cart");
+    if (!product) assert.equal($(element).closest(".shop-actions").find(".shop-actions__details[href]").length, isPageHidden(id) ? 0 : 1, "Add to cart sits beside a details link");
   });
+  for (const key of ["wifigate-host", "wifigate-manager"].filter(isPageHidden)) {
+    assert.equal(main.find(`a[href$="/${key}/"]`).length, 0, `No link leads to the hidden ${key} page`);
+  }
   assert.equal(main.find("img[src*='assets/img/manager/']").length, 0, "Manager is illustrated without a dashboard screenshot");
   if (!product) {
     assert.equal(main.find(".shop-product-card__facts").length, 2, "Each controller card lists its short facts");

@@ -875,6 +875,10 @@ body.shop-viewer-open {
   gap: 18px;
   margin-block-start: auto;
 }
+/* A card without a details page (scripts/shop-pages.mjs) keeps only its cart button, full width. */
+.shop-actions--cart-only {
+  grid-template-columns: minmax(0, 1fr);
+}
 .shop-actions__details,
 .shop-actions__cart {
   display: inline-flex;

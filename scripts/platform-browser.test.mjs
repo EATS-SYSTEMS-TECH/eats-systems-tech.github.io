@@ -4,6 +4,7 @@ import path from "node:path";
 import { passGateGame } from "./gate-game-helper.mjs";
 import { scenario, startSite } from "./platform-test-fixtures.mjs";
 import { workspaceFor } from "./host-test-shell.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 test("a page load keeps the stored sign-in where it is and activity renews a full idle day", async (t) => {
   const { origin, browser } = await startSite(t);
@@ -818,6 +819,12 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth + 1,
           ),
+        );
+        // While the WIFIGATE Host page is hidden (js/hidden-pages.js), Host's
+        // learn link opens the homepage For Business section in the page language.
+        assert.equal(
+          await card.locator(".product-actions a").first().getAttribute("href"),
+          (language === "he" ? "/he" : "") + (isPageHidden("wifigate-host") ? "/#wifigate-for-business" : "/automation/"),
         );
         assert.equal(
           await page

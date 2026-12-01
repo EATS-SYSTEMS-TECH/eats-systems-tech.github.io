@@ -11,12 +11,13 @@ assert.ok(declaration, "the generator keeps its internal-link orchestration");
 const helper = source.includes('from "./niche-links.mjs"')
   ? (await import("./niche-links.mjs")).rewriteNicheHomeAnchors : undefined;
 
-function fixture(markup, locale) {
+// `hidden` lists the page keys js/hidden-pages.js would hide.
+function fixture(markup, locale, { hidden = [] } = {}) {
   const $ = cheerio.load(markup);
   let footerCalls = 0;
   const path = (language, key) => `/${language}/${key === "home" ? "" : key + "/"}`;
   const rewrite = runInNewContext(declaration + "\nrewriteNicheInternalLinks;", {
-    buildPagePath: path, HOST_PAGE_KEY: "host", rewriteNicheHomeAnchors: helper,
+    buildPagePath: path, HOST_PAGE_KEY: "host", rewriteNicheHomeAnchors: helper, isPageHidden: key => hidden.includes(key),
     rewriteFooterLegalLinks(dom, language) {
       footerCalls++;
       dom("a[data-footer]").attr("href", path(language, "automation"));
@@ -64,6 +65,20 @@ test("legacy Host mapping remains exact and runs after footer rewriting", () => 
   assert.equal(f.$("#query").attr("href"), "/he/automation/?keep=1");
   assert.equal(f.$("#hash").attr("href"), "/he/automation/#keep");
   assert.equal(f.$("#footer").attr("href"), "/he/host/");
+  assert.equal(f.footerCalls, 1);
+});
+
+test("while the Host page is hidden, its buttons go and its text links keep only their words", () => {
+  const f = fixture(`<p id="copy">See <a id="legacy" href="/he/automation/">Old <b>Host</b></a> and <a id="direct" href="/he/host/">Host</a>.</p>
+    <div id="cta"><a class="btn btn--ghost niche-highlight__cta" href="/he/automation/">Explore</a><a class="btn" href="/he/host/">Explore</a></div>
+    <a id="query" href="/he/automation/?keep=1">Query</a>
+    <a id="other" href="/he/manager/">Manager</a>`, "he", { hidden: ["host"] });
+  assert.equal(f.$("#cta a").length, 0, "the buttons go");
+  assert.equal(f.$("#copy a").length, 0, "the text links go");
+  assert.equal(f.$("#copy").text(), "See Old Host and Host.", "their words stay");
+  assert.equal(f.$("#copy b").text(), "Host", "with their markup");
+  assert.equal(f.$("#query").attr("href"), "/he/automation/?keep=1", "only exact addresses are matched, as before");
+  assert.equal(f.$("#other").attr("href"), "/he/manager/");
   assert.equal(f.footerCalls, 1);
 });
 

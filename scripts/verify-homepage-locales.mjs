@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import * as cheerio from "cheerio";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const repoRoot = process.cwd();
 const copyDirectory = path.join(repoRoot, "scripts", "homepage-copy");
@@ -97,7 +98,11 @@ for (const localeFile of localeFiles) {
   if ($("link[rel='alternate']").length !== localeFiles.length + 1) {
     report(locale, "hreflang cluster is incomplete");
   }
-  if ($(".guest-invites__cta").attr("href") !== `${homePath}wifigate-host/`) {
+  if (isPageHidden("wifigate-host")) {
+    if ($(".guest-invites__cta").length || $(`a[href="${homePath}wifigate-host/"]`).length) {
+      report(locale, "links to the hidden WIFIGATE Host page");
+    }
+  } else if ($(".guest-invites__cta").attr("href") !== `${homePath}wifigate-host/`) {
     report(locale, "Host CTA is not locale-aware");
   }
 

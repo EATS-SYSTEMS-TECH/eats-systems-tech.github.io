@@ -5,6 +5,7 @@ import { load } from "cheerio";
 import { BENEFIT_ICONS } from "./benefit-icons.mjs";
 import { BENEFIT_ART_NAMES, benefitArtSvg, hasBenefitArt } from "./benefit-art.mjs";
 import { NICHE_PAGE_LOCALES } from "./niche-pages/index.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 test("every benefit kind has a small drawing of its own, drawn in the page's colour", () => {
   assert.deepEqual([...BENEFIT_ART_NAMES].sort(), Object.keys(BENEFIT_ICONS).sort(), "one drawing per icon name, and no other");
@@ -35,7 +36,10 @@ test("every benefit of every use-case page names a kind that has a drawing", () 
 
 test("built use-case pages, and WIFIGATE Host and Manager, show the drawings without a tile", async () => {
   const read = async file => load(await fs.readFile(new URL(`../${file}`, import.meta.url), "utf8"));
-  for (const file of ["he/residential-buildings/index.html", "residential-buildings/index.html", "he/roller-shutters/index.html", "ja/electric-gates/index.html", "he/wifigate-manager/index.html", "wifigate-host/index.html"]) {
+  // A hidden page (js/hidden-pages.js) is a redirect without drawings.
+  const files = ["he/residential-buildings/index.html", "residential-buildings/index.html", "he/roller-shutters/index.html", "ja/electric-gates/index.html", "he/wifigate-manager/index.html", "wifigate-host/index.html"]
+    .filter(file => !isPageHidden(file.split("/").at(-2)));
+  for (const file of files) {
     const $ = await read(file), icons = $("#niche-benefits-list .bento-card__icon");
     assert.ok(icons.length >= 3, file);
     assert.equal($("#niche-benefits-list .bento-card__icon--art").length, icons.length, `${file}: every benefit has a drawing`);

@@ -9,6 +9,7 @@ import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { NICHE_DEFINITIONS } from "./niche-pages/index.mjs";
 import { LANDING_PAGES } from "./landing-pages/index.mjs";
 import { AUTO_OPEN_PAGE_KEY } from "./auto-open-page.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = new URL("../", import.meta.url);
 
@@ -80,7 +81,10 @@ test("all 600 localized consumer pages contain exactly 440 video layers and 120 
   // WIFIGATE Host and Manager show a drawn line animation instead of a video;
   // since 10 Nov 2026 (owner request) their media layer carries the same mark.
   // Since 12 Nov 2026 (owner request) Auto Open shows its line animation as well.
-  const lineHeroKeys = ["wifigate-host", "wifigate-manager", AUTO_OPEN_PAGE_KEY];
+  // A hidden page (js/hidden-pages.js) is a redirect and leaves the counts.
+  const allLineHeroKeys = ["wifigate-host", "wifigate-manager", AUTO_OPEN_PAGE_KEY];
+  const lineHeroKeys = allLineHeroKeys.filter(key => !isPageHidden(key));
+  const hidden = SITE_LANGUAGES.length * (allLineHeroKeys.length - lineHeroKeys.length);
   const keys = ["", ...NICHE_DEFINITIONS.map(item => item.key), ...LANDING_PAGES.map(item => item.key), ...lineHeroKeys];
   for (const { code } of SITE_LANGUAGES) for (const key of keys) {
     const relative = path.posix.join(code === "en" ? "" : code.toLowerCase(), key, "index.html");
@@ -116,8 +120,8 @@ test("all 600 localized consumer pages contain exactly 440 video layers and 120 
     frames += $("[data-media-watermark]").length;
     pages++;
   }
-  assert.equal(pages, 600);
+  assert.equal(pages, 600 - hidden);
   assert.equal(staticPages, 40);
-  assert.equal(lineFrames, 120);
-  assert.equal(frames, 440 + 120);
+  assert.equal(lineFrames, 120 - hidden);
+  assert.equal(frames, 440 + 120 - hidden);
 });

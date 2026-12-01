@@ -3,12 +3,15 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright-core";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const origin = (process.env.SITE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 const screenshots = process.env.SCREENSHOT_DIR;
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const overlaps = (a, b) => a.x < b.right && a.right > b.x && a.y < b.bottom && a.bottom > b.y;
-const routes = ["", "roller-shutters/", "hotels-airbnb/", "shabbat-clock-electric-gate/", "wifigate-host/", "wifigate-manager/", "auto-open/"];
+// A hidden page (js/hidden-pages.js) is a redirect without media.
+const shownRoute = route => !isPageHidden(route.slice(0, -1));
+const routes = ["", "roller-shutters/", "hotels-airbnb/", "shabbat-clock-electric-gate/", "wifigate-host/", "wifigate-manager/", "auto-open/"].filter(shownRoute);
 // Routes without a video: the Shabbat page's photo (unmarked) and the
 // Host/Manager line animations (the same mark, dark on their white hero).
 const staticRoutes = new Set(["shabbat-clock-electric-gate/"]);
@@ -175,7 +178,7 @@ try {
       report.failureCases.push({ route: route || "home", mediaFailurePosterUnmarked: true, status: "PASS" });
     } finally { await context.close(); }
   }
-  for (const locale of ["", "he/"]) for (const route of ["", "wifigate-host/", "shabbat-clock-electric-gate/"]) {
+  for (const locale of ["", "he/"]) for (const route of ["", "wifigate-host/", "shabbat-clock-electric-gate/"].filter(shownRoute)) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     try {
       const page = await context.newPage(); await page.goto(`${origin}/${locale}${route}`, { waitUntil: "load" });

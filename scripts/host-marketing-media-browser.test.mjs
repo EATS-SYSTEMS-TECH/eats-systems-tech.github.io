@@ -4,6 +4,11 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright-core';
 import {HOST_PAGE_KEY} from './host-marketing-page.mjs';
+import {isPageHidden} from '../js/hidden-pages.js';
+
+// While the Host page is hidden (js/hidden-pages.js) there is no homepage-to-Host
+// journey to test; this route test runs again once the page returns.
+if(isPageHidden(HOST_PAGE_KEY)){console.log(JSON.stringify({schema:'wifigate.host-marketing-page.browser-route-qa.v2',kind:'host_browser',status:'SKIPPED',reason:'The WIFIGATE Host page is hidden (js/hidden-pages.js)'}));process.exit(0);}
 
 const origin=(process.env.SITE_URL||'http://127.0.0.1:8000').replace(/\/$/,''),screenshots=process.env.SCREENSHOT_DIR;
 // The Host hero shows the approved white line animation (js/line-hero.js), not

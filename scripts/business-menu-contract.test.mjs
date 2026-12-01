@@ -7,12 +7,18 @@ import * as cheerio from "cheerio";
 import { SITE_NAVIGATION, USE_CASE_MENU } from "./site-navigation.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { buildPagePath } from "./localized-builder-document.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 // Every generated page with the shared header carries the same "For Business"
 // group: the section link, then WIFIGATE Manager and WIFIGATE Host in the
 // page's language, as real links in the tab order (no ARIA menu roles).
 // "Use Cases" is a group of the same kind: the section link, then the
 // use-case pages in the order of the homepage list, named in the page's language.
+// A hidden product page (js/hidden-pages.js) is left out of the group.
+const PRODUCTS = [
+  { label: "WIFIGATE Manager", pageKey: "wifigate-manager" },
+  { label: "WIFIGATE Host", pageKey: "wifigate-host" },
+].filter(({ pageKey }) => !isPageHidden(pageKey));
 const root = process.cwd();
 const header = readFileSync(path.join(root, "templates/partials/site-header.template.html"), "utf8");
 const pages = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", "*.html"], { cwd: root, encoding: "utf8" })
@@ -25,10 +31,7 @@ test("navigation data lists the use-case pages under Use Cases, and Manager, the
   assert.deepEqual(groups[0].children, USE_CASE_MENU.map(pageKey => ({ pageKey })));
   const homepage = cheerio.load(readFileSync(path.join(root, "templates/index.template.html"), "utf8"));
   assert.deepEqual([...USE_CASE_MENU], homepage(".where-list__link[data-niche-key]").map((_, link) => homepage(link).attr("data-niche-key")).get(), "the menu follows the homepage list");
-  assert.deepEqual(groups[1].children, [
-    { label: "WIFIGATE Manager", pageKey: "wifigate-manager" },
-    { label: "WIFIGATE Host", pageKey: "wifigate-host" },
-  ]);
+  assert.deepEqual(groups[1].children, PRODUCTS);
   assert.match(header, /<div class="topbar-nav"><\/div>/, "the partial leaves the menu to the builder");
 });
 
@@ -76,14 +79,14 @@ test("every shared-header page renders the For Business product links", () => {
     const items = list.find("> li > a.nav__sublink").map((_, item) => ({
       text: $(item).text(), href: $(item).attr("href"), lang: $(item).attr("lang"), current: $(item).attr("aria-current"), translate: $(item).attr("translate"),
     })).get();
-    assert.deepEqual(items.map(item => item.text), ["WIFIGATE Manager", "WIFIGATE Host"], `${label}: Manager, then Host`);
-    assert.deepEqual(items.map(item => item.href), [buildPagePath(locale, "wifigate-manager"), buildPagePath(locale, "wifigate-host")], `${label}: product pages in the page language`);
+    assert.deepEqual(items.map(item => item.text), PRODUCTS.map(product => product.label), `${label}: Manager, then Host`);
+    assert.deepEqual(items.map(item => item.href), PRODUCTS.map(product => buildPagePath(locale, product.pageKey)), `${label}: product pages in the page language`);
     for (const item of items) {
       assert.equal(item.translate, "no", `${label}: product names are not translated`);
       assert.equal(item.lang, locale === "en" ? undefined : "en", `${label}: product names are marked as English`);
       assert.ok(existsSync(path.join(root, ...item.href.split("/").filter(Boolean), "index.html")), `${label}: ${item.href} exists`);
     }
-    assert.deepEqual(items.map(item => item.current), ["wifigate-manager", "wifigate-host"].map(key => key === pageKey ? "page" : undefined), `${label}: current product page is marked`);
+    assert.deepEqual(items.map(item => item.current), PRODUCTS.map(({ pageKey: key }) => key === pageKey ? "page" : undefined), `${label}: current product page is marked`);
     perLocale.set(locale, (perLocale.get(locale) || 0) + 1);
   }
   assert.equal(perLocale.size, SITE_LANGUAGES.length, "every published locale is covered");

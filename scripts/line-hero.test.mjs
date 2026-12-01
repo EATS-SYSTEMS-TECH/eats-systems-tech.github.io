@@ -12,6 +12,7 @@ import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { LINE_HERO_SCENES, LINE_HERO_FRAMES, lineHeroFrameHash, lineHeroFramePath, loadLineHeroScene, renderLineHeroFrame } from "./line-hero-frames.mjs";
 import { LINE_HERO_VERSION } from "./line-hero.mjs";
 import { createPlayer } from "../js/line-hero.js";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => fs.readFile(path.join(root, ...file.split("/")), "utf8");
@@ -151,7 +152,9 @@ test("all 80 Host and Manager pages carry the light line hero with the existing 
   const frames = {};
   for (const name of Object.keys(LINE_HERO_SCENES)) for (const frame of LINE_HERO_FRAMES) frames[`${name}-${frame}`] = await sha12(lineHeroFramePath(name, frame));
   let pages = 0;
-  for (const { code } of SITE_LANGUAGES) for (const [scene, key] of [["host", "wifigate-host"], ["manager", "wifigate-manager"]]) {
+  // A hidden page (js/hidden-pages.js) is a redirect without a hero.
+  const products = [["host", "wifigate-host"], ["manager", "wifigate-manager"]].filter(([, key]) => !isPageHidden(key));
+  for (const { code } of SITE_LANGUAGES) for (const [scene, key] of products) {
     const relative = path.posix.join(code === "en" ? "" : code.toLowerCase(), key, "index.html"), prefix = code === "en" ? "../" : "../../";
     const $ = cheerio.load(await read(relative));
     const heroCopy = (await import(new URL(`./homepage-copy/${code}.mjs`, import.meta.url))).default.hero;
@@ -210,7 +213,7 @@ test("all 80 Host and Manager pages carry the light line hero with the existing 
     assert.equal($(`script[type=module][src='${prefix}js/line-hero.js?v=${LINE_HERO_VERSION}']`).length, 1);
     pages++;
   }
-  assert.equal(pages, 80);
+  assert.equal(pages, SITE_LANGUAGES.length * products.length);
   // The preloaded scene URL is exactly the one the runtime imports.
   // Each scene is imported from its own module (several scenes may share one) by its factory.
   for (const [scene, { module, factory }] of Object.entries(LINE_HERO_SCENES)) assert.ok(runtime.includes(`${scene}: () => import("./${path.posix.basename(module)}?v=${LINE_HERO_VERSION}").then(module => module.${factory})`), scene);

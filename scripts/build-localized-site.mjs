@@ -25,6 +25,7 @@ import { rewriteNicheHomeAnchors } from "./niche-links.mjs";
 import { circularNiches, setNichePager, installUseCasePagerShells } from "./niche-navigation.mjs";
 import { publishNicheVariant } from "./niche-publication.mjs";
 import { buildRedirectPage } from "./redirect-page.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 import { previousSitemapDates, sitemapDocument } from "./sitemap.mjs";
 import { buildLlmsTxt } from './llms-txt.mjs';
 import { buildNotFoundPage } from './not-found-page.mjs';
@@ -76,7 +77,25 @@ function rewriteNicheInternalLinks($, locale) {
   const home = buildPagePath(locale, 'home');
   rewriteNicheHomeAnchors($, home);
   rewriteFooterLegalLinks($, locale);
-  $('a[href]').each((_, node) => { if ($(node).attr('href') === buildPagePath(locale, 'automation')) $(node).attr('href', buildPagePath(locale, HOST_PAGE_KEY)); });
+  const host = buildPagePath(locale, HOST_PAGE_KEY), automation = buildPagePath(locale, 'automation');
+  $('a[href]').each((_, node) => {
+    const link = $(node), href = link.attr('href');
+    if (href !== automation && href !== host) return;
+    if (!isPageHidden(HOST_PAGE_KEY)) { link.attr('href', host); return; }
+    // While the WIFIGATE Host page is hidden, a button to it goes and a text link keeps only its words.
+    if (link.is('.btn')) link.remove(); else link.replaceWith(link.contents());
+  });
+}
+// While the WIFIGATE Host page is hidden, the homepage Host plan keeps its
+// description without links to the page: the artwork stays as artwork and
+// the Explore button goes.
+function unlinkHomeHostPlan($) {
+  $('.guest-invites__cta').remove();
+  $('.business-plan--host a.business-plan__media').each((_, node) => {
+    const art = $(node), attributes = { ...node.attribs };
+    delete attributes.href; delete attributes.tabindex;
+    art.replaceWith($('<div>').attr(attributes).append(art.contents()));
+  });
 }
 function getCircularAdjacentNiches(currentKey) {
   return circularNiches(NICHE_DEFINITIONS, currentKey);
@@ -135,7 +154,8 @@ async function buildHomePages(homeData) {
     // Each feature card links to its own page through its small arrow only.
     installFeatureArrows($, { pages: Object.fromEntries(Object.entries(featureCardPages(AUTO_OPEN_PAGE_KEY)).map(([card, key]) => [card, buildPagePath(locale, key)])) });
     applyHomeSceneMedia($, { scene: homeData.sceneMedia.get('homepage-montage'), assetPrefix: buildAssetPrefix(locale, 'home'), copy: copy.hero.media });
-    $('.guest-invites__cta, .business-plan--host .business-plan__media').attr('href', buildPagePath(locale, guestInvitesPageKey));
+    if (isPageHidden(guestInvitesPageKey)) unlinkHomeHostPlan($);
+    else $('.guest-invites__cta, .business-plan--host .business-plan__media').attr('href', buildPagePath(locale, guestInvitesPageKey));
     $('.business-plan__cta, .business-plan--manager .business-plan__media').attr('href', buildPagePath(locale, MANAGER_PAGE_KEY));
     for (const id of ['host', 'manager']) {
       $(`.business-plan--${id} .business-plan__art-tag`).text(businessArtworkTag(locale, id));
@@ -329,7 +349,17 @@ async function buildSubscriptionPages(homeData) {
   for (const page of SUBSCRIPTION_PAGES) entries.push(...await buildSubscriptionPage(homeData, page));
   return entries;
 }
+// A hidden page (js/hidden-pages.js) is not built: its address and its
+// old aliases, in every language, forward to the home page in that language,
+// and none of them enters the sitemap.
+async function hideSubscriptionPage(homeData, { pageKey, legacyKeys }) {
+  for (const { code: locale } of homeData.localeOptions) for (const key of [pageKey, ...legacyKeys]) {
+    await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, 'home'), buildPageUrl(locale, 'home')));
+  }
+  return [];
+}
 async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scene: sceneKey, bodyClass, serviceType, legacyKeys }) {
+  if (isPageHidden(pageKey)) return hideSubscriptionPage(homeData, { pageKey, legacyKeys });
   const source = await readHtmlTemplate(nicheTemplatePath), details = await readHtmlTemplate(guestInvitesTemplatePath);
   const scene = homeData.sceneMedia.get(sceneKey);
   if (!scene) throw Error(`Accepted ${sceneKey} media is required for ${pageKey}`);

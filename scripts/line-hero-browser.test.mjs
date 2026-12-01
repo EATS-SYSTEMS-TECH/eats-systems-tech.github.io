@@ -14,12 +14,14 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
 import { LINE_HERO_VERSION } from "./line-hero.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const origin = (process.env.SITE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 const screenshots = process.env.SCREENSHOT_DIR;
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const denyAnalytics = () => localStorage.setItem("wifigate-cookie-consent-v1", JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() }));
-const pages = [["host", "wifigate-host/"], ["manager", "wifigate-manager/"]];
+// A hidden page (js/hidden-pages.js) is a redirect without a hero.
+const pages = [["host", "wifigate-host/"], ["manager", "wifigate-manager/"]].filter(([, route]) => !isPageHidden(route.slice(0, -1)));
 const viewports = [[360, 640], [375, 667], [360, 780], [390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]];
 // Legibility is checked across the whole loop at these sizes (short phone, tablet, desktop).
 const legibilitySizes = new Set(["360x640", "1024x768", "1280x720", "1440x900"]);

@@ -38,6 +38,7 @@ import { createPayDashboard } from "./pay-dashboard.js";
 import { createManagerProfile } from "./manager-profile.js";
 import { infoTip } from "./host-ui.js";
 import { renderPlatformLanguage } from "./platform-language.js";
+import { isPageHidden } from "./hidden-pages.js";
 import { monthlyEstimate, monthlyTotal, revenueTotal, formatMoney, unavailableLabel } from "./profile-financials.js";
 import { createPlatformAdminDirectory } from "./platform-admin-directory.js";
 import { mountFactoryWorkstation } from "./factory-workstation.js";
@@ -447,7 +448,11 @@ function renderProducts() {
           disabled: true,
           title: guidance.textContent,
         });
-    const informationUrl = id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
+    // While the WIFIGATE Host page is hidden (js/hidden-pages.js), Host is
+    // explained by its plan card in the homepage's For Business section,
+    // which exists in every language.
+    const informationUrl = id !== "host" ? `/contact-us/?product=${id}`
+      : isPageHidden("wifigate-host") ? "/#wifigate-for-business" : "/automation/";
     const prefix = language === "he" ? "/he" : "";
     actions.append(
       open,

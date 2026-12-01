@@ -1,3 +1,5 @@
+import { isPageHidden } from "../js/hidden-pages.js";
+
 // The use-case pages under "Use Cases", in the order of the homepage list
 // (templates/index.template.html, .where-list). Owner request, 13 Nov 2026.
 export const USE_CASE_MENU = Object.freeze(["residential-buildings", "roller-shutters", "hotels-airbnb", "electric-gates", "garage-doors",
@@ -11,11 +13,12 @@ export const SITE_NAVIGATION = [
   // by its page, in the page's language.
   { key: "solutions", hash: "use-cases", children: USE_CASE_MENU.map(pageKey => ({ pageKey })) },
   // "For Business" opens its two product pages the same way. Product names are
-  // not translated. The owner asked for Manager first, then Host.
+  // not translated. The owner asked for Manager first, then Host. A hidden
+  // page (js/hidden-pages.js) leaves the menu.
   { key: "automation", hash: "wifigate-for-business", children: [
     { label: "WIFIGATE Manager", pageKey: "wifigate-manager" },
     { label: "WIFIGATE Host", pageKey: "wifigate-host" },
-  ] },
+  ].filter(({ pageKey }) => !isPageHidden(pageKey)) },
   { key: "productGuide", hash: "tutorial-videos" },
   { key: "shop", pageKey: "shop" },
   { key: "contact", hash: "get-in-touch" },

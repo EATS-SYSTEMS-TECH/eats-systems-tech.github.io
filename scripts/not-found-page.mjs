@@ -6,6 +6,7 @@
 // link (scripts/lib/accessibility-components.mjs), with absolute paths.
 
 import { ACCESSIBILITY_ASSETS, indent } from "./lib/accessibility-components.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const escapeHtml = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -13,6 +14,13 @@ export function buildNotFoundPage({ niches, pageUrl, cookieConsentVersion, acces
   const links = niches
     .map((niche) => `      <li><a href="${new URL(pageUrl("en", niche.key)).pathname}">${escapeHtml(niche.content.label)}</a></li>`)
     .join("\n");
+  // A hidden page (js/hidden-pages.js) is not offered here either.
+  const products = [
+    { key: "wifigate-host", label: "WIFIGATE Host" },
+    { key: "wifigate-manager", label: "WIFIGATE Manager" },
+  ].filter(({ key }) => !isPageHidden(key))
+    .map(({ key, label }) => `      <li><a href="/${key}/">${label}</a></li>\n`)
+    .join("");
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -48,9 +56,7 @@ export function buildNotFoundPage({ niches, pageUrl, cookieConsentVersion, acces
     <h2>Use cases</h2>
     <ul>
 ${links}
-      <li><a href="/wifigate-host/">WIFIGATE Host</a></li>
-      <li><a href="/wifigate-manager/">WIFIGATE Manager</a></li>
-      <li><a href="/contact-us/">Contact us</a></li>
+${products}      <li><a href="/contact-us/">Contact us</a></li>
     </ul>
     <p class="statement"><a href="${accessibility.statementHref}">${accessibility.statementLabel}</a></p>
   </main>

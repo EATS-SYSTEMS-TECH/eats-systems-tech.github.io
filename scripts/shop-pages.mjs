@@ -1,5 +1,7 @@
 // The public shop is a static catalog. Availability is explicit and checkout is
 // disabled; the separately authenticated reservations workflow has its own rules.
+import { isPageHidden } from "../js/hidden-pages.js";
+
 export const SHOP_PRODUCTS = [
   { id: "wifigate", name: "WIFIGATE", image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
@@ -95,8 +97,10 @@ function renderCartButton(copy, productId, name, className = "shop-actions__cart
 }
 
 // Add to cart leads; the details link sits beside it as quieter text.
+// Without a page to open (a hidden page, js/hidden-pages.js) only the cart button stays.
 function renderActions(copy, { href, label, details, name, productId, detailsClass = "" }) {
-  return `<div class="shop-actions">${renderCartButton(copy, productId, name)}<a class="shop-actions__details${detailsClass}" href="${href}"${label ? ` aria-label="${escapeHtml(label)}"` : ""}>${details}</a></div>`;
+  const link = href ? `<a class="shop-actions__details${detailsClass}" href="${href}"${label ? ` aria-label="${escapeHtml(label)}"` : ""}>${details}</a>` : "";
+  return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${renderCartButton(copy, productId, name)}${link}</div>`;
 }
 
 // Same order as copy.useCases; each links to its use-case page.
@@ -145,9 +149,9 @@ function renderBusinessCard(copy, { id, name, href }) {
 
 function renderBusiness(locale, copy) {
   const cards = [
-    { id: "manager", name: "WIFIGATE Manager", href: localePath(locale, "wifigate-manager") },
-    { id: "host", name: "WIFIGATE Host", href: localePath(locale, "wifigate-host") },
-  ];
+    { id: "manager", name: "WIFIGATE Manager", page: "wifigate-manager" },
+    { id: "host", name: "WIFIGATE Host", page: "wifigate-host" },
+  ].map(({ page, ...card }) => ({ ...card, href: isPageHidden(page) ? null : localePath(locale, page) }));
   return `<div class="shop-divider" aria-hidden="true"><span>${copy.businessEyebrow}</span></div>
     <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${copy.businessHeading}</h2><p>${copy.businessIntro}</p></header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
 }
@@ -161,7 +165,7 @@ function renderPlanPicker(locale, copy) {
     { value: "wifigate-host", title: copy.planHost, text: copy.planHostText, page: "wifigate-host" },
   ];
   return `<fieldset class="shop-plan-picker" data-shop-plan><legend>${copy.planTitle}</legend>${plans.map(({ value, title, text, page }, index) =>
-    `<label class="shop-plan"><input type="radio" name="shop-plan" value="${value}"${index ? "" : " checked"} /><span class="shop-plan__body"><span class="shop-plan__title">${title}</span><span class="shop-plan__text">${text}</span>${page ? `<a class="shop-plan__details" href="${localePath(locale, page)}">${copy.planDetails}</a>` : ""}</span></label>`).join("")}</fieldset>`;
+    `<label class="shop-plan"><input type="radio" name="shop-plan" value="${value}"${index ? "" : " checked"} /><span class="shop-plan__body"><span class="shop-plan__title">${title}</span><span class="shop-plan__text">${text}</span>${page && !isPageHidden(page) ? `<a class="shop-plan__details" href="${localePath(locale, page)}">${copy.planDetails}</a>` : ""}</span></label>`).join("")}</fieldset>`;
 }
 
 const ZOOM_ICON = '<span class="shop-zoom__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg></span>';

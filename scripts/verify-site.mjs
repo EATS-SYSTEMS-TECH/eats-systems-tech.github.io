@@ -22,6 +22,7 @@ import { LANDING_PAGES } from "./landing-pages/index.mjs";
 import { AUTO_OPEN_PAGE_KEY } from "./auto-open-page.mjs";
 import { FEATURE_PAGES, featureCardPages } from "./feature-pages.mjs";
 import { HOST_PAGE_KEY, MANAGER_PAGE_KEY } from "./host-marketing-page.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 import { SHOP_PAGE_KEYS } from "./shop-pages.mjs";
 import { checkSiteAccessibility, portalLabelProblems } from "./lib/accessibility-page-check.mjs";
 
@@ -42,7 +43,8 @@ const nicheKeys = NICHE_DEFINITIONS.map((n) => n.key);
 const legalPages = ["privacy-policy", "terms-and-conditions", "cookies", "accessibility"];
 const landingKeys = LANDING_PAGES.map((page) => page.key);
 const featureKeys = FEATURE_PAGES.map((page) => page.key);
-const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys];
+// A hidden page (js/hidden-pages.js) is a redirect to the home page, checked below.
+const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys].filter((key) => !isPageHidden(key));
 const interactivePages = [
   "home",
   HOST_PAGE_KEY,
@@ -54,7 +56,7 @@ const interactivePages = [
   "cookies",
   "privacy-policy",
   "terms-and-conditions",
-];
+].filter((key) => !isPageHidden(key));
 
 function pageSegments(locale, pageKey) {
   const segments = [];
@@ -403,11 +405,13 @@ async function main() {
       }
     }
 
-    // Legacy routes must redirect to the new locations.
-    for (const alias of ["automation", "Automated-Guest-Invites-API"]) {
+    // Legacy routes must redirect to the new locations. While the Host page
+    // is hidden, it and its legacy routes redirect to the home page.
+    const hostHidden = isPageHidden(HOST_PAGE_KEY);
+    for (const alias of [...(hostHidden ? [HOST_PAGE_KEY] : []), "automation", "Automated-Guest-Invites-API"]) {
       const legacyFile = pageFile(locale, alias);
       const html = await fs.readFile(legacyFile, "utf8");
-      const target = pagePath(locale, HOST_PAGE_KEY);
+      const target = pagePath(locale, hostHidden ? "home" : HOST_PAGE_KEY);
       if (html.includes("noindex") || !html.includes(`url=${target}`) || !html.includes(`rel="canonical" href="${siteOrigin}${target}"`)) {
         problems.push(`${locale}/${alias}: must redirect to ${target} without noindex`);
       }

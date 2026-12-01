@@ -5,6 +5,7 @@ import * as cheerio from 'cheerio';
 import { SITE_LANGUAGES } from './site-languages.mjs';
 import { LOCAL_CURRENCY, VISIBLE_CURRENCIES, defaultPricingCurrency } from './pricing-currencies.mjs';
 import { ilsCents, displayedIlsCents } from '../js/pricing-math.js';
+import { isPageHidden } from '../js/hidden-pages.js';
 
 test('currency defaults and future mapping cover every published language', () => {
   assert.deepEqual(Object.keys(LOCAL_CURRENCY).sort(), SITE_LANGUAGES.map(({ code }) => code).sort());
@@ -25,7 +26,8 @@ test('USD to ILS uses decimal half-up agorot and sums displayed units', () => {
 });
 
 test('both generated products show US dollar prices only, without a currency selector', async () => {
-  for (const { code: locale } of SITE_LANGUAGES) for (const product of ['wifigate-host', 'wifigate-manager']) {
+  // A hidden page (js/hidden-pages.js) is a redirect without prices.
+  for (const { code: locale } of SITE_LANGUAGES) for (const product of ['wifigate-host', 'wifigate-manager'].filter(key => !isPageHidden(key))) {
     const html = await fs.readFile(new URL(`../${locale === 'en' ? '' : `${locale.toLowerCase()}/`}${product}/index.html`, import.meta.url), 'utf8');
     const $ = cheerio.load(html);
     assert.equal($('section.wa-pricing').length, 1);

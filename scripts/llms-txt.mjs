@@ -4,6 +4,7 @@
 // never drifts from the site.
 
 import { BRAND_ALTERNATE_NAMES, SITE_ORIGIN, SOCIAL_PROFILES, SUPPORT_EMAIL, WHATSAPP_URL } from "./seo.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 export function buildLlmsTxt({ homeCopy, homeSeo, niches, pageUrl }) {
   const lines = [
@@ -20,7 +21,8 @@ export function buildLlmsTxt({ homeCopy, homeSeo, niches, pageUrl }) {
     "## Product",
     "",
     `- [WIFIGATE home](${pageUrl("en", "home")}): what WIFIGATE is, how it works, use cases and FAQ.`,
-    `- [WIFIGATE Host](${pageUrl("en", "wifigate-host")}): ${homeCopy.automation.promise} ${homeCopy.automation.text}`,
+    // A hidden page (js/hidden-pages.js) is left out of the map.
+    ...(isPageHidden("wifigate-host") ? [] : [`- [WIFIGATE Host](${pageUrl("en", "wifigate-host")}): ${homeCopy.automation.promise} ${homeCopy.automation.text}`]),
     `- [WIFIGATE Manager](${pageUrl("en", "wifigate-manager")}): ${homeCopy.automation.manager.tagline} ${homeCopy.automation.manager.text}`,
     "",
     "## Use cases",

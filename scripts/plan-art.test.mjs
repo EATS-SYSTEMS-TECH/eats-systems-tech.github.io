@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import test from "node:test";
 import { load } from "cheerio";
 import { PLAN_ART_NAMES, PLAN_ART_WIDTH, hasPlanArt, planArt, planArtSvg } from "./plan-art.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 test("plan drawings are plain line shapes in the page's colour, and the plant grows from plan to plan", () => {
   assert.deepEqual([...PLAN_ART_NAMES], ["sprout", "sapling", "tree", "systems", "organizations"]);
@@ -24,7 +25,8 @@ test("plan drawings are plain line shapes in the page's colour, and the plant gr
 
 test("built Host and Manager pages stand a drawing on their plan cards, and the cards carry no corner dots", async () => {
   const read = async file => load(await fs.readFile(new URL(`../${file}`, import.meta.url), "utf8"));
-  for (const file of ["wifigate-host/index.html", "he/wifigate-host/index.html"]) {
+  // A hidden page (js/hidden-pages.js) is a redirect without plans.
+  for (const file of isPageHidden("wifigate-host") ? [] : ["wifigate-host/index.html", "he/wifigate-host/index.html"]) {
     const $ = await read(file), plans = $(".wa-pricing__grid--crest > .wa-plan");
     assert.equal(plans.length, 3, file);
     assert.equal(plans.find("> svg.wa-plan__crest").length, 3, `${file}: one plant on each plan`);
