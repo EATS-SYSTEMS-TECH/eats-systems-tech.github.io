@@ -21,13 +21,13 @@ try {
     assert.ok(edge === "right" ? position.x + position.width >= 411 : position.x <= 1, `${locale}: drawer opens on ${edge}`);
     await page.keyboard.press("Escape");
     // Add from the shop buttons: a controller twice and a subscription twice (subscriptions stay at one).
-    for (const id of ["wifigate", "wifigate", "wifigate-host", "wifigate-host"]) {
+    for (const id of ["wifigate", "wifigate", "wifigate-manager", "wifigate-manager"]) {
       await page.locator(`[data-shop-cart='${id}']`).click();
       await page.keyboard.press("Escape");
     }
     assert.equal(await page.locator(".site-cart__count").textContent(), "3");
     const cookie = (await context.cookies()).find(({ name }) => name === "wifigate_cart");
-    assert.equal(decodeURIComponent(cookie.value), "wifigate:2,wifigate-host:1", "The cart lives in its own cookie");
+    assert.equal(decodeURIComponent(cookie.value), "wifigate:2,wifigate-manager:1", "The cart lives in its own cookie");
     assert.equal(cookie.path, "/");
     assert.equal(cookie.sameSite, "Lax");
     assert.ok(cookie.expires > Date.now() / 1000 + 29 * 24 * 3600, "The cart cookie lasts 30 days");
@@ -36,10 +36,10 @@ try {
     assert.equal(await page.locator(".site-cart__count").textContent(), "3", "The cart survives a reload");
     await page.locator(".site-cart__trigger").click();
     assert.equal(await page.locator(".site-cart__item").count(), 2);
-    assert.equal(await page.locator(".site-cart__item[data-product='wifigate-host'] .site-cart__quantity").count(), 0, "A subscription has no quantity");
+    assert.equal(await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__quantity").count(), 0, "A subscription has no quantity");
     await page.locator(".site-cart__item[data-product='wifigate'] .site-cart__quantity button").last().click();
     assert.equal(await page.locator(".site-cart__count").textContent(), "4");
-    await page.locator(".site-cart__item[data-product='wifigate-host'] .site-cart__remove").click();
+    await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__remove").click();
     assert.equal(await page.locator(".site-cart__count").textContent(), "3");
     assert.doesNotMatch(await page.locator(".site-cart__drawer").innerText(), /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is shown");
     // A tampered cookie keeps only known products within their limits.

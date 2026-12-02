@@ -13,9 +13,8 @@
 // (HOST_WEBSITE_PAGE_PUBLISHED in its ProfileHostModal.tsx); turn that back
 // on too, in the app's next build.
 //
-// Owner request, 1 Dec 2026: hide the WIFIGATE Host page (/wifigate-host/)
-// for now. Only the page is hidden: the Host portal, its sign-in and the Host
-// plan in the shop stay as they are.
+// The WIFIGATE Host key also hides the Host card and plan picker option in
+// the shop (scripts/shop-pages.mjs).
 export const HIDDEN_PAGE_KEYS = Object.freeze(["wifigate-host"]);
 
 export const isPageHidden = (pageKey) => HIDDEN_PAGE_KEYS.includes(pageKey);

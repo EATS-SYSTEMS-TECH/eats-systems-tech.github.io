@@ -4,9 +4,11 @@ import path from "node:path";
 import { test } from "node:test";
 import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const products = ["wifigate", "wifigate-roller-shutter"];
 const widths = [360, 390, 1440];
+const hostHidden = isPageHidden("wifigate-host");
 
 function shopPath(locale, product) {
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
@@ -54,7 +56,8 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await page.locator(".shop-purchase").count(), product ? 1 : 0,
     "Catalog cards navigate to details; only the detail has a single add-to-cart control");
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
-  assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : 2, "The catalog presents the Host and Manager subscriptions");
+  assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
+  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), product && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
   if (!product) {
     await page.locator("[data-business='manager'] [data-shop-cart]").evaluate((element) => element.click());
     assert.equal(await page.locator(".site-cart__drawer").isVisible(), true, "Add to cart opens the cart");

@@ -11,6 +11,8 @@ import { isPageHidden } from "../js/hidden-pages.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
 const products = ["wifigate", "wifigate-roller-shutter"];
+const hostHidden = isPageHidden("wifigate-host");
+const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "wifigate-host"];
 const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
@@ -41,11 +43,14 @@ function assertUnavailable($, main, locale, product) {
     assert.equal($(element).attr("onclick"), undefined);
   });
   assert.equal(main.find(".shop-waitlist").length, 0);
-  assert.equal(main.find(".shop-business-card").length, product ? 0 : 2, "Only the catalog presents the business subscriptions");
+  assert.equal(main.find(".shop-business-card").length, product ? 0 : subscriptions.length, "The catalog presents the visible business subscriptions");
   const carts = main.find("[data-shop-cart]");
   assert.deepEqual(carts.map((_, element) => $(element).attr("data-shop-cart")).get(),
-    product ? [product] : ["wifigate", "wifigate-roller-shutter", "wifigate-manager", "wifigate-host"],
+    product ? [product] : [...products, ...subscriptions],
     "Each product and subscription adds its own cart id");
+  assert.deepEqual(main.find("input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
+    product ? ["", ...subscriptions] : [], "The product pages offer only visible plans");
+  if (hostHidden) assert.doesNotMatch(main.text(), /WIFIGATE Host/, "The hidden plan is absent from shop copy");
   carts.each((_, element) => {
     assert.equal(element.tagName, "button");
     assert.equal($(element).attr("type"), "button", "Add to cart cannot submit a form");

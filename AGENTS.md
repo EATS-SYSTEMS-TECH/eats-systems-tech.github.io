@@ -37,18 +37,17 @@ above. Work in the canonical checkout at `C:\eats-systems-tech.github.io`,
 review the diff, run document/link validation, and sync to `main` only for the
 requested documentation workflow. Do not deploy runtime changes as part of it.
 
-## Owner decision: WIFIGATE Host page hidden (1 December 2026)
+## Owner decision: WIFIGATE Host page and shop offer hidden (1–2 December 2026)
 
-The owner asked to hide only the WIFIGATE Host marketing page
-(`/wifigate-host/`) for now; it comes back when the Host work is finished.
+The owner asked to hide the WIFIGATE Host marketing page
+(`/wifigate-host/`) and the Host offer in the shop until the Host work is finished.
 `js/hidden-pages.js` lists hidden page keys, and both the site builder and the
 dashboard bundle read it. While a key is listed, the page and its old aliases
 redirect to each locale's home page, and no menu, page, shop card, dashboard
-link, 404 page, `llms.txt` or sitemap entry leads to it. Do not add links to
-the page while it is hidden. To restore it, remove the key, run
+link, 404 page, `llms.txt` or sitemap entry leads to it. The same Host key
+also hides the catalog card and the Host option on both shop product pages.
+To restore the marketing page and the shop offer, remove the key, run
 `npm run build:locales` and `npm run build:api`, and give the rebuilt
 dashboard bundle a new `?v=`. The mobile app hides its own link to the page
 with a separate switch (`HOST_WEBSITE_PAGE_PUBLISHED` in the app's
-`ProfileHostModal.tsx`); turn it back on in the app's next build as well. The
-Host portal, its sign-in, the homepage Host plan card and the Host plan in the
-shop stay as they are.
+`ProfileHostModal.tsx`). Turn it back on in the app's next build as well.

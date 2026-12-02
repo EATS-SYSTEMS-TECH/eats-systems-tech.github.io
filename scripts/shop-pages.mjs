@@ -2,6 +2,8 @@
 // disabled; the separately authenticated reservations workflow has its own rules.
 import { isPageHidden } from "../js/hidden-pages.js";
 
+const showHostInShop = !isPageHidden("wifigate-host");
+
 export const SHOP_PRODUCTS = [
   { id: "wifigate", name: "WIFIGATE", image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
@@ -34,6 +36,8 @@ const COPY = {
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
     businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Subscription plans.",
     businessIntro: "WIFIGATE works locally, straight from the app, with no cloud services. Subscription plans add cloud extensions: WIFIGATE Manager to control all your systems from anywhere in the world, and WIFIGATE Host for automated guest access management. The choice is yours, depending on your needs.",
+    managerOnlyHeading: "Optional subscription",
+    managerOnlyIntro: "WIFIGATE works locally, straight from the app, with no cloud services. With an optional WIFIGATE Manager subscription, you can control all your systems from anywhere in the world.",
         hostTag: "Guest access automation", hostDescription: "Automated guest access management for every booking: access starts at check-in and expires at checkout, with no keys or codes.",
             hostFeatures: ["Automatic access for every booking", "Access ends on its own at checkout", "Plans from a single property to large portfolios"],
     managerTag: "Organization management", managerDescription: "All your systems, from anywhere in the world: your organization's controllers, users and permissions in one browser dashboard.",
@@ -66,6 +70,8 @@ const COPY = {
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולי מנויים.",
     businessIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. מסלולי המנוי מוסיפים הרחבות בענן: WIFIGATE Manager לשליטה בכל המערכות מכל מקום בעולם, ו־WIFIGATE Host לניהול כניסת אורחים אוטומטית. הבחירה בידיכם, לפי הצורך.",
+    managerOnlyHeading: "מנוי לבחירה",
+    managerOnlyIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. אפשר להוסיף מנוי WIFIGATE Manager כדי לשלוט בכל המערכות מכל מקום בעולם.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
     managerTag: "ניהול ארגוני", managerDescription: "כל המערכות שלכם, מכל מקום בעולם: הבקרים, המשתמשים וההרשאות של הארגון בלוח בקרה אחד בדפדפן.",
@@ -151,9 +157,12 @@ function renderBusiness(locale, copy) {
   const cards = [
     { id: "manager", name: "WIFIGATE Manager", page: "wifigate-manager" },
     { id: "host", name: "WIFIGATE Host", page: "wifigate-host" },
-  ].map(({ page, ...card }) => ({ ...card, href: isPageHidden(page) ? null : localePath(locale, page) }));
+  ].filter(({ id }) => showHostInShop || id !== "host")
+    .map(({ page, ...card }) => ({ ...card, href: isPageHidden(page) ? null : localePath(locale, page) }));
+  const heading = showHostInShop ? copy.businessHeading : copy.managerOnlyHeading;
+  const intro = showHostInShop ? copy.businessIntro : copy.managerOnlyIntro;
   return `<div class="shop-divider" aria-hidden="true"><span>${copy.businessEyebrow}</span></div>
-    <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${copy.businessHeading}</h2><p>${copy.businessIntro}</p></header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
+    <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${heading}</h2><p>${intro}</p></header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
 }
 
 // The controller never needs a subscription; Host and Manager are optional
@@ -163,7 +172,7 @@ function renderPlanPicker(locale, copy) {
     { value: "", title: copy.planNone, text: copy.planNoneText },
     { value: "wifigate-manager", title: copy.planManager, text: copy.planManagerText, page: "wifigate-manager" },
     { value: "wifigate-host", title: copy.planHost, text: copy.planHostText, page: "wifigate-host" },
-  ];
+  ].filter(({ page }) => showHostInShop || page !== "wifigate-host");
   return `<fieldset class="shop-plan-picker" data-shop-plan><legend>${copy.planTitle}</legend>${plans.map(({ value, title, text, page }, index) =>
     `<label class="shop-plan"><input type="radio" name="shop-plan" value="${value}"${index ? "" : " checked"} /><span class="shop-plan__body"><span class="shop-plan__title">${title}</span><span class="shop-plan__text">${text}</span>${page && !isPageHidden(page) ? `<a class="shop-plan__details" href="${localePath(locale, page)}">${copy.planDetails}</a>` : ""}</span></label>`).join("")}</fieldset>`;
 }
