@@ -97,7 +97,7 @@ export default {
           "title": "Kdo je odprl in kdaj. Vse pregledno.",
           "text": "Zgodovina dostopov pokaže, kdo je odprl in kdaj, tako imate pregled in nadzor nad gosti, ekipo in dobavitelji.",
           "tags": [
-            "Zadnjih 90 dni"
+            "Nedavni vstopi"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Zgodovina odpiranj. Nadzor in preglednost.",
-          "text": "V zadnjih 90 dneh vidite, kdo je odprl vrata in kdaj.",
+          "text": "V zgodovini nedavnih vstopov vidite, kdo je odprl vrata in kdaj.",
           "tags": [
-            "90 dni zgodovine",
+            "Nedavna zgodovina",
             "Kdo in kdaj"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Udobneje in varneje. Vsak dan.",
-          "text": "V zgodovini vstopov za zadnjih 90 dni vidite, kdo je odprl garažo in kdaj.",
+          "text": "V zgodovini nedavnih vstopov vidite, kdo je odprl garažo in kdaj.",
           "tags": [
             "Zgodovina vstopov",
-            "90 dni"
+            "Kdo in kdaj"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Več preglednosti za hišni svet",
           "text": "Hišni svet ali upravnik v zgodovini vstopov vidi, kdo je odprl in kdaj.",
           "tags": [
-            "90 dni zgodovine",
+            "Nedavna zgodovina",
             "Upravnik"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Vsako odpiranje ima ime in čas",
           "text": "Za nadzor in preglednost lahko pozneje preverite, kdo je vstopil v nadstropje, skladišče ali na parkirišče.",
           "tags": [
-            "Zadnjih 90 dni",
+            "Nedavni vstopi",
             "Kdo in kdaj"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Nadzor",
             "Operativa",
-            "Zadnjih 90 dni"
+            "Nedavni vstopi"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Veste, kdo je vstopil in kdaj.",
           "text": "Vsako odpiranje se zabeleži z imenom uporabnika in uro, zato odgovor na vprašanje o obisku najdete v zgodovini, ne na posnetkih kamer.",
           "tags": [
-            "90 dni zgodovine",
+            "Nedavna zgodovina",
             "Ime in ura"
           ]
         },

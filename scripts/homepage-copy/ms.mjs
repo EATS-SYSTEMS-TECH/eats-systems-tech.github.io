@@ -44,8 +44,8 @@ const copy = {
         text: "Hantar jemputan masuk yang selamat beserta panduan arah kepada kurier atau tetamu dalam beberapa saat, supaya pelawat boleh masuk tanpa panggilan telefon, alat kawalan jauh yang dikongsi atau penyelarasan manual.",
       },
       {
-        title: "Sejarah Akses 90 Hari",
-        text: "Lihat aktiviti kemasukan sepanjang 90 hari yang lalu dan dapatkan gambaran jelas tentang penggunaan pintu pagar serta kemasukan terkini.",
+        title: "Sejarah Akses",
+        text: "Lihat aktiviti kemasukan terkini dan dapatkan gambaran jelas tentang penggunaan pintu pagar serta siapa yang masuk.",
       },
       {
         title: "Buka Automatik",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Gambaran keseluruhan sistem WIFIGATE: peranti IP67, aplikasi mudah alih dan papan kawalan dengan blok terminal skru, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE serta penerima 433.92MHz, bersama keupayaan platform - sehingga 5000 pengguna dan 20 pentadbir, jemputan tetamu tanpa had, API jemputan tetamu automatik, tanpa SIM atau penghala, kestabilan, jemputan tetamu pantas, sejarah 90 hari, buka automatik, sehingga 50 acara, pembelajaran digital alat kawalan jauh RF, keselamatan dan privasi, serta tiada yuran langganan.",
+    imageAlt: "Gambaran keseluruhan sistem WIFIGATE: peranti IP67, aplikasi mudah alih dan papan kawalan dengan blok terminal skru, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE serta penerima 433.92MHz, bersama keupayaan platform - sehingga 5000 pengguna dan 20 pentadbir, jemputan tetamu tanpa had, API jemputan tetamu automatik, tanpa SIM atau penghala, kestabilan, jemputan tetamu pantas, sejarah akses, buka automatik, sehingga 50 acara, pembelajaran digital alat kawalan jauh RF, keselamatan dan privasi, serta tiada yuran langganan.",
     eyebrow: "Video tutorial",
     title: "Mudah sejak hari pertama.",
     subtitle: "Panduan yang jelas untuk pemasangan, penggunaan harian dan tetapan lanjutan.",

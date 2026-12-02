@@ -44,8 +44,8 @@ const copy = {
         text: "Skicka en säker inbjudan med vägbeskrivning till ett bud eller en gäst på några sekunder, så att besökare kommer in utan samtal, delade fjärrkontroller eller manuell samordning.",
       },
       {
-        title: "90 dagars åtkomsthistorik",
-        text: "Se åtkomstaktiviteten för de senaste 90 dagarna och få en tydlig bild av hur grinden används och vilka passager som skett nyligen.",
+        title: "Åtkomsthistorik",
+        text: "Se den senaste åtkomstaktiviteten och få en tydlig bild av hur grinden används och vem som har kommit in.",
       },
       {
         title: "Automatisk öppning",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Översikt över WIFIGATE-systemet: IP67-enheten, mobilappen och styrkortet med kopplingsplintar, USB Type-C och 12-24V-ingång, Wi-Fi 6, Bluetooth LE och en 433,92MHz-mottagare, tillsammans med plattformens funktioner – upp till 5000 användare och 20 administratörer, obegränsade gästinbjudningar, ett API för automatiserade gästinbjudningar, inget SIM-kort eller router, stabilitet, snabb gästinbjudan, 90 dagars historik, automatisk öppning, upp till 50 händelser, digital inlärning av RF-fjärrkontroller, säkerhet och integritet samt inga abonnemangsavgifter.",
+    imageAlt: "Översikt över WIFIGATE-systemet: IP67-enheten, mobilappen och styrkortet med kopplingsplintar, USB Type-C och 12-24V-ingång, Wi-Fi 6, Bluetooth LE och en 433,92MHz-mottagare, tillsammans med plattformens funktioner – upp till 5000 användare och 20 administratörer, obegränsade gästinbjudningar, ett API för automatiserade gästinbjudningar, inget SIM-kort eller router, stabilitet, snabb gästinbjudan, åtkomsthistorik, automatisk öppning, upp till 50 händelser, digital inlärning av RF-fjärrkontroller, säkerhet och integritet samt inga abonnemangsavgifter.",
     eyebrow: "Instruktionsvideor",
     title: "Enkelt från dag ett.",
     subtitle: "Tydlig vägledning för installation, daglig åtkomst och avancerad konfiguration.",

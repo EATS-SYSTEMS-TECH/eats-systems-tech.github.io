@@ -97,7 +97,7 @@ export default {
           "title": "Hvem som åpnet og når. Full åpenhet.",
           "text": "Adgangshistorikken viser hvem som åpnet og når, så du har oversikt og kontroll over gjester, ansatte og leverandører.",
           "tags": [
-            "Siste 90 dager"
+            "Siste adganger"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Adgangshistorikk. Kontroll og åpenhet.",
-          "text": "Se hvem som åpnet porten og når, de siste 90 dagene.",
+          "text": "Se hvem som åpnet porten og når, i historikken over de siste adgangene.",
           "tags": [
-            "90 dager tilbake",
+            "Nylig historikk",
             "Hvem og når"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Enklere og tryggere. Hver dag.",
-          "text": "I adgangshistorikken for de siste 90 dagene ser du hvem som åpnet garasjen og når.",
+          "text": "I historikken over de siste adgangene ser du hvem som åpnet garasjen og når.",
           "tags": [
             "Adgangshistorikk",
-            "90 dager"
+            "Hvem og når"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mer åpenhet for styret",
           "text": "Styret eller forvaltningsselskapet ser i adgangshistorikken hvem som åpnet og når.",
           "tags": [
-            "90 dager tilbake",
+            "Siste adganger",
             "Forvaltningsselskap"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Hver åpning har et navn og et tidspunkt",
           "text": "Du kan sjekke i etterkant hvem som gikk inn i en etasje, på lageret eller i parkeringsanlegget, for kontroll og åpenhet.",
           "tags": [
-            "Siste 90 dager",
+            "Siste adganger",
             "Hvem og når"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontroll",
             "Drift",
-            "Siste 90 dager"
+            "Siste adganger"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Vit hvem som kom inn og når.",
           "text": "Hver åpning registreres med brukerens navn og klokkeslett, så svaret på et spørsmål om et besøk finner du i historikken, ikke i kameraopptakene.",
           "tags": [
-            "90 dager tilbake",
+            "Nylig historikk",
             "Navn og klokkeslett"
           ]
         },

@@ -97,7 +97,7 @@ export default {
           "title": "Cine a deschis și când. Totul transparent.",
           "text": "Istoricul de acces arată cine a deschis și când, pentru transparență și control asupra oaspeților, personalului și furnizorilor.",
           "tags": [
-            "Ultimele 90 de zile"
+            "Intrări recente"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Istoricul de acces. Control și transparență.",
-          "text": "Vedeți cine a deschis poarta și când, în ultimele 90 de zile.",
+          "text": "Vedeți în istoricul intrărilor recente cine a deschis poarta și când.",
           "tags": [
-            "Ultimele 90 de zile",
+            "Istoric recent",
             "Cine și când"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Mai comod și mai sigur. În fiecare zi.",
-          "text": "În istoricul intrărilor din ultimele 90 de zile vedeți cine a deschis garajul și când.",
+          "text": "În istoricul intrărilor recente vedeți cine a deschis garajul și când.",
           "tags": [
             "Istoricul intrărilor",
-            "90 de zile"
+            "Cine și când"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mai multă transparență pentru asociația de proprietari",
           "text": "Asociația de proprietari sau firma de administrare vede în istoricul de acces cine a deschis și când.",
           "tags": [
-            "Ultimele 90 de zile",
+            "Intrări recente",
             "Firma de administrare"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Fiecare deschidere are un nume și o oră",
           "text": "Puteți verifica ulterior cine a intrat pe un etaj, în magazie sau în parcare, pentru control și transparență.",
           "tags": [
-            "Ultimele 90 de zile",
+            "Intrări recente",
             "Cine și când"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Control",
             "Operațiuni",
-            "Ultimele 90 de zile"
+            "Intrări recente"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Știți cine a intrat și când.",
           "text": "Fiecare deschidere este înregistrată cu numele utilizatorului și ora, iar răspunsul la o întrebare despre o vizită îl găsiți în istoric, nu în înregistrările camerelor de supraveghere.",
           "tags": [
-            "Ultimele 90 de zile",
+            "Istoric recent",
             "Nume și oră"
           ]
         },

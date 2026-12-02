@@ -11,7 +11,7 @@ export const privacy = {
     title: "Privacy Policy",
     subtitle:
       "This Privacy Policy explains what personal data WIFIGATE processes, why, with whom it is shared, how long it is kept, and the choices and rights you have.",
-    updated: "Effective date: October 13, 2026",
+    updated: "Effective date: December 2, 2026",
     owner: "Operator: EATS SYSTEMS TECH",
     sections: [
       {
@@ -110,7 +110,7 @@ export const privacy = {
               "Account data: until you delete your account.",
               "Data in the app: on your phone until you delete it, delete your account or uninstall the app.",
               "Usage statistics: for the retention period set in Google Analytics, which does not exceed 14 months.",
-              "Data on a gate controller: until the administrator deletes it or the controller is reset to factory settings. The access log keeps about the most recent 90 days of activity and older records are deleted automatically, earlier if storage runs low. Deleting a person from a controller does not erase past log entries; they expire with the log.",
+              "Data on a gate controller: until the administrator deletes it or the controller is reset to factory settings. On systems with the WIFIGATE version, the access log keeps only the last 1,000 history points (log entries); when a new entry is added, the oldest entry is deleted automatically. Deleting a person from a controller does not erase past log entries; they expire with the log.",
               "Portal data: while your portal access is active, and until you ask us to delete it.",
               "Support communications: as long as needed to handle your request and any follow-up.",
             ],
@@ -181,7 +181,7 @@ export const privacy = {
     title: "מדיניות פרטיות",
     subtitle:
       "מדיניות פרטיות זו מסבירה איזה מידע אישי WIFIGATE מעבדת, לשם מה, עם מי הוא משותף, כמה זמן הוא נשמר, ואילו בחירות וזכויות עומדות לרשותכם.",
-    updated: "תאריך תחילה: 13 באוקטובר 2026",
+    updated: "תאריך תחילה: 2 בדצמבר 2026",
     owner: "המפעילה: EATS SYSTEMS TECH",
     sections: [
       {
@@ -280,7 +280,7 @@ export const privacy = {
               "נתוני חשבון: עד למחיקת החשבון.",
               "מידע באפליקציה: בטלפון שלכם עד שתמחקו אותו, תמחקו את החשבון או תסירו את האפליקציה.",
               "סטטיסטיקות שימוש: לתקופת השמירה המוגדרת ב‑Google Analytics, שאינה עולה על 14 חודשים.",
-              "מידע בבקר שער: עד שהמנהל ימחק אותו או שהבקר יאופס להגדרות היצרן. יומן הכניסות שומר בערך את 90 הימים האחרונים של פעילות, ורשומות ישנות יותר נמחקות אוטומטית, ומוקדם יותר אם נפח האחסון אוזל. מחיקת אדם מבקר אינה מוחקת רשומות עבר ביומן; הן פגות יחד עם היומן.",
+              "מידע בבקר שער: עד שהמנהל ימחק אותו או שהבקר יאופס להגדרות היצרן. במערכות בגרסת WIFIGATE, יומן הכניסות שומר רק את 1,000 נקודות ההיסטוריה (רשומות היומן) האחרונות; כשנוספת רשומה חדשה, הרשומה הישנה ביותר נמחקת אוטומטית. מחיקת אדם מבקר אינה מוחקת רשומות עבר ביומן; הן פגות יחד עם היומן.",
               "נתוני הפורטל: כל עוד הגישה שלכם לפורטל פעילה, ועד שתבקשו את מחיקתם.",
               "פניות תמיכה: כל עוד נדרש לטיפול בפנייה ובהמשכה.",
             ],

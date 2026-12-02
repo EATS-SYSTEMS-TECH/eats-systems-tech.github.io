@@ -97,7 +97,7 @@ export default {
           "title": "Chi ha aperto e quando. Tutto trasparente.",
           "text": "La cronologia degli accessi mostra chi ha aperto e quando, per avere trasparenza e controllo su ospiti, personale e fornitori.",
           "tags": [
-            "Ultimi 90 giorni"
+            "Ingressi recenti"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Cronologia delle aperture. Controllo e trasparenza.",
-          "text": "Vedi chi ha aperto il cancello e quando, negli ultimi 90 giorni.",
+          "text": "Vedi chi ha aperto il cancello e quando nella cronologia degli ingressi recenti.",
           "tags": [
-            "Ultimi 90 giorni",
+            "Cronologia recente",
             "Chi e quando"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Più comodo e sicuro. Ogni giorno.",
-          "text": "Nella cronologia degli accessi degli ultimi 90 giorni vedi chi ha aperto il garage e quando.",
+          "text": "Nella cronologia degli ingressi recenti vedi chi ha aperto il garage e quando.",
           "tags": [
             "Cronologia degli accessi",
-            "90 giorni"
+            "Chi e quando"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Più trasparenza per l'amministratore di condominio",
           "text": "L'amministratore di condominio o la società di gestione vede nella cronologia degli accessi chi ha aperto e quando.",
           "tags": [
-            "Ultimi 90 giorni",
+            "Ingressi recenti",
             "Società di gestione"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Ogni apertura ha un nome e un orario",
           "text": "Puoi verificare in seguito chi è entrato in un piano, nel magazzino o nel parcheggio, per controllo e trasparenza.",
           "tags": [
-            "Ultimi 90 giorni",
+            "Ingressi recenti",
             "Chi e quando"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Controllo",
             "Gestione",
-            "Ultimi 90 giorni"
+            "Ingressi recenti"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Sai chi è entrato e quando.",
           "text": "Ogni apertura viene registrata con il nome dell'utente e l'orario, così una domanda su una visita trova risposta nella cronologia, non nelle registrazioni delle telecamere.",
           "tags": [
-            "Ultimi 90 giorni",
+            "Cronologia recente",
             "Nome e orario"
           ]
         },

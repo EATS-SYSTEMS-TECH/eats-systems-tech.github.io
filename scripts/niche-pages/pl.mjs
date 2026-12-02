@@ -97,7 +97,7 @@ export default {
           "title": "Kto otworzył i kiedy. Wszystko jak na dłoni.",
           "text": "Historia wejść pokazuje, kto otworzył i kiedy, co zapewnia przejrzystość i kontrolę nad wejściami gości, personelu i dostawców.",
           "tags": [
-            "Ostatnie 90 dni"
+            "Ostatnie wejścia"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Historia otwarć. Kontrola i przejrzystość.",
-          "text": "Widzisz, kto i kiedy otworzył bramę w ciągu ostatnich 90 dni.",
+          "text": "W historii ostatnich wejść widzisz, kto i kiedy otworzył bramę.",
           "tags": [
-            "90 dni wstecz",
+            "Najnowsza historia",
             "Kto i kiedy"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Wygodniej i bezpieczniej. Każdego dnia.",
-          "text": "W historii wejść z ostatnich 90 dni widzisz, kto otworzył garaż i kiedy.",
+          "text": "Historia ostatnich wejść pokazuje, kto otworzył garaż i kiedy.",
           "tags": [
             "Historia wejść",
-            "90 dni"
+            "Kto i kiedy"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Więcej przejrzystości dla zarządu wspólnoty",
           "text": "Zarząd wspólnoty lub zarządca widzi w historii wejść, kto otworzył i kiedy.",
           "tags": [
-            "90 dni wstecz",
+            "Najnowsza historia",
             "Zarządca nieruchomości"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Każde otwarcie ma przypisaną osobę i godzinę",
           "text": "Możesz później sprawdzić, kto wszedł na piętro, do magazynu czy na parking, na potrzeby kontroli i przejrzystości.",
           "tags": [
-            "Ostatnie 90 dni",
+            "Ostatnie wejścia",
             "Kto i kiedy"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrola",
             "Obsługa obiektu",
-            "Ostatnie 90 dni"
+            "Ostatnie wejścia"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Wiesz, kto wszedł i kiedy.",
           "text": "Każde otwarcie jest zapisywane z nazwą użytkownika i godziną, więc pytanie o wizytę rozstrzyga historia, a nie nagrania z kamer.",
           "tags": [
-            "90 dni wstecz",
+            "Najnowsza historia",
             "Użytkownik i godzina"
           ]
         },

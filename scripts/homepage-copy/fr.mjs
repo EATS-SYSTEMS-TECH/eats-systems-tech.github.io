@@ -44,8 +44,8 @@ const copy = {
         text: "Envoyez en quelques secondes une invitation sécurisée, avec les indications d'arrivée, à un livreur ou à un invité : vos visiteurs entrent sans vous appeler, sans télécommande partagée ni coordination manuelle.",
       },
       {
-        title: "Historique des accès sur 90 jours",
-        text: "Consultez l'activité des 90 derniers jours et gardez une vision claire de l'utilisation du portail et des dernières entrées.",
+        title: "Historique des accès",
+        text: "Consultez les entrées récentes et gardez une vision claire de l'utilisation du portail et de qui est entré.",
       },
       {
         title: "Ouverture automatique",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Vue d'ensemble du système WIFIGATE : le boîtier IP67, l'application mobile et la carte de commande avec ses borniers à vis, l'USB Type-C et l'entrée 12-24 V, le Wi-Fi 6, le Bluetooth LE et un récepteur 433,92 MHz, ainsi que les fonctionnalités de la plateforme : jusqu'à 5000 utilisateurs et 20 administrateurs, invitations illimitées, API d'invitations automatiques, sans carte SIM ni routeur, stabilité, invitation express, historique de 90 jours, ouverture automatique, jusqu'à 50 événements, apprentissage numérique des télécommandes RF, sécurité et confidentialité, sans frais d'abonnement.",
+    imageAlt: "Vue d'ensemble du système WIFIGATE : le boîtier IP67, l'application mobile et la carte de commande avec ses borniers à vis, l'USB Type-C et l'entrée 12-24 V, le Wi-Fi 6, le Bluetooth LE et un récepteur 433,92 MHz, ainsi que les fonctionnalités de la plateforme : jusqu'à 5000 utilisateurs et 20 administrateurs, invitations illimitées, API d'invitations automatiques, sans carte SIM ni routeur, stabilité, invitation express, historique des accès, ouverture automatique, jusqu'à 50 événements, apprentissage numérique des télécommandes RF, sécurité et confidentialité, sans frais d'abonnement.",
     eyebrow: "Tutoriels vidéo",
     title: "Simple dès le premier jour.",
     subtitle: "Des instructions claires pour l'installation, l'utilisation au quotidien et les réglages avancés.",

@@ -44,8 +44,8 @@ const copy = {
         text: "Kirim undangan masuk yang aman beserta petunjuk arah kepada kurir atau tamu dalam hitungan detik, sehingga mereka bisa masuk tanpa menelepon, berbagi remote, atau koordinasi manual.",
       },
       {
-        title: "Riwayat Akses 90 Hari",
-        text: "Lihat aktivitas masuk selama 90 hari terakhir dan dapatkan gambaran jelas tentang penggunaan gerbang serta akses masuk terbaru.",
+        title: "Riwayat Akses",
+        text: "Lihat aktivitas masuk terbaru dan dapatkan gambaran jelas tentang penggunaan gerbang serta siapa saja yang masuk.",
       },
       {
         title: "Buka Otomatis",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat IP67, aplikasi seluler, dan papan kontrol dengan terminal sekrup, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE, serta penerima 433,92MHz, beserta kemampuan platform - hingga 5000 pengguna dan 20 admin, undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat 90 hari, buka otomatis, hingga 50 jadwal, pendaftaran remote RF digital, keamanan dan privasi, serta tanpa biaya langganan.",
+    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat IP67, aplikasi seluler, dan papan kontrol dengan terminal sekrup, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE, serta penerima 433,92MHz, beserta kemampuan platform - hingga 5000 pengguna dan 20 admin, undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat akses, buka otomatis, hingga 50 jadwal, pendaftaran remote RF digital, keamanan dan privasi, serta tanpa biaya langganan.",
     eyebrow: "Video tutorial",
     title: "Mudah sejak hari pertama.",
     subtitle: "Panduan jelas untuk instalasi, penggunaan sehari-hari, dan pengaturan lanjutan.",

@@ -97,7 +97,7 @@ export default {
           "title": "Siapa yang membuka dan kapan. Semuanya transparan.",
           "text": "Riwayat akses menunjukkan siapa yang membuka dan kapan, sehingga Anda mendapat transparansi dan kontrol atas tamu, staf, dan pemasok.",
           "tags": [
-            "90 hari terakhir"
+            "Akses terbaru"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Riwayat pembukaan. Kontrol dan transparansi.",
-          "text": "Lihat siapa yang membuka gerbang dan kapan, dalam 90 hari terakhir.",
+          "text": "Lihat siapa yang membuka gerbang dan kapan di riwayat akses terbaru.",
           "tags": [
-            "90 hari ke belakang",
+            "Riwayat terbaru",
             "Siapa dan kapan"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Lebih nyaman dan aman. Setiap hari.",
-          "text": "Riwayat akses 90 hari terakhir menunjukkan siapa yang membuka garasi dan kapan.",
+          "text": "Riwayat akses terbaru menunjukkan siapa yang membuka garasi dan kapan.",
           "tags": [
             "Riwayat akses",
-            "90 hari"
+            "Siapa dan kapan"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Transparansi lebih baik bagi pengurus gedung",
           "text": "Pengurus gedung atau perusahaan pengelola melihat di riwayat akses siapa yang membuka dan kapan.",
           "tags": [
-            "90 hari ke belakang",
+            "Akses terbaru",
             "Perusahaan pengelola"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Setiap pembukaan punya nama dan waktu",
           "text": "Anda bisa memeriksa kemudian siapa yang masuk ke suatu lantai, gudang, atau area parkir, untuk kontrol dan transparansi.",
           "tags": [
-            "90 hari terakhir",
+            "Akses terbaru",
             "Siapa dan kapan"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrol",
             "Operasional",
-            "90 hari terakhir"
+            "Akses terbaru"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Tahu siapa yang masuk dan kapan.",
           "text": "Setiap pembukaan tercatat dengan nama pengguna dan waktunya, sehingga pertanyaan tentang suatu kunjungan terjawab dari riwayat, bukan dari rekaman kamera.",
           "tags": [
-            "90 hari ke belakang",
+            "Riwayat terbaru",
             "Nama dan waktu"
           ]
         },

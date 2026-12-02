@@ -97,7 +97,7 @@ export default {
           "title": "Siapa membuka dan bila. Semuanya telus.",
           "text": "Sejarah kemasukan menunjukkan siapa yang membuka dan bila, memberikan ketelusan dan kawalan ke atas tetamu, kakitangan dan pembekal.",
           "tags": [
-            "90 hari terakhir"
+            "Kemasukan terkini"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Sejarah pembukaan. Kawalan dan ketelusan.",
-          "text": "Lihat siapa yang membuka pintu pagar dan bila, dalam 90 hari terakhir.",
+          "text": "Lihat siapa yang membuka pintu pagar dan bila dalam sejarah kemasukan terkini.",
           "tags": [
-            "Rekod 90 hari",
+            "Sejarah terkini",
             "Siapa dan bila"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Lebih mudah dan selamat. Setiap hari.",
-          "text": "Sejarah kemasukan 90 hari terakhir menunjukkan siapa yang membuka garaj dan bila.",
+          "text": "Sejarah kemasukan terkini menunjukkan siapa yang membuka garaj dan bila.",
           "tags": [
             "Sejarah kemasukan",
-            "90 hari"
+            "Siapa dan bila"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Lebih telus untuk jawatankuasa pengurusan",
           "text": "Sejarah kemasukan menunjukkan kepada jawatankuasa atau syarikat pengurusan siapa yang membuka dan bila.",
           "tags": [
-            "Rekod 90 hari",
+            "Kemasukan terkini",
             "Syarikat pengurusan"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Setiap pembukaan ada nama dan masa",
           "text": "Anda boleh menyemak kemudian siapa yang memasuki sesuatu tingkat, bilik stor atau tempat letak kereta, untuk kawalan dan ketelusan.",
           "tags": [
-            "90 hari terakhir",
+            "Kemasukan terkini",
             "Siapa dan bila"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kawalan",
             "Operasi",
-            "90 hari terakhir"
+            "Kemasukan terkini"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Ketahui siapa yang masuk dan bila.",
           "text": "Setiap pembukaan direkodkan bersama nama pengguna dan masa, jadi persoalan tentang sesuatu lawatan dijawab daripada sejarah, bukan rakaman kamera.",
           "tags": [
-            "Rekod 90 hari",
+            "Sejarah terkini",
             "Nama dan masa"
           ]
         },

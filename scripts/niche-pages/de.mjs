@@ -97,7 +97,7 @@ export default {
           "title": "Wer wann geöffnet hat. Alles im Blick.",
           "text": "Die Zutrittshistorie zeigt, wer wann geöffnet hat, und sorgt so für Transparenz und Kontrolle bei Gästen, Personal und Dienstleistern.",
           "tags": [
-            "Die letzten 90 Tage"
+            "Letzte Zutritte"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Öffnungshistorie. Kontrolle und Transparenz.",
-          "text": "Sie sehen, wer das Tor in den letzten 90 Tagen wann geöffnet hat.",
+          "text": "In der aktuellen Zutrittshistorie sehen Sie, wer das Tor wann geöffnet hat.",
           "tags": [
-            "90 Tage rückwirkend",
+            "Aktuelle Historie",
             "Wer und wann"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Bequemer und sicherer. Jeden Tag.",
-          "text": "In der Zutrittshistorie der letzten 90 Tage sehen Sie, wer die Garage wann geöffnet hat.",
+          "text": "Die aktuelle Zutrittshistorie zeigt, wer die Garage wann geöffnet hat.",
           "tags": [
             "Zutrittshistorie",
-            "90 Tage"
+            "Wer und wann"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mehr Transparenz für den Verwaltungsbeirat",
           "text": "Der Verwaltungsbeirat oder die Hausverwaltung sieht in der Zutrittshistorie, wer wann geöffnet hat.",
           "tags": [
-            "90 Tage rückwirkend",
+            "Aktuelle Historie",
             "Hausverwaltung"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Jede Öffnung trägt einen Namen und eine Uhrzeit",
           "text": "Sie können im Nachhinein prüfen, wer eine Etage, den Lagerraum oder die Tiefgarage betreten hat, für Kontrolle und Transparenz.",
           "tags": [
-            "Die letzten 90 Tage",
+            "Letzte Zutritte",
             "Wer und wann"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrolle",
             "Betrieb",
-            "Die letzten 90 Tage"
+            "Letzte Zutritte"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Wissen, wer wann da war.",
           "text": "Jede Öffnung wird mit Name und Uhrzeit erfasst, sodass die Zutrittshistorie Fragen zu einem Besuch beantwortet, nicht erst die Überwachungskamera.",
           "tags": [
-            "90 Tage rückwirkend",
+            "Aktuelle Historie",
             "Name und Uhrzeit"
           ]
         },

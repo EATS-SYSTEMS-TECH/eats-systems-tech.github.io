@@ -44,8 +44,8 @@ const copy = {
         text: "W kilka sekund wyślij kurierowi lub gościowi bezpieczne zaproszenie ze wskazówkami dojazdu, aby odwiedzający mogli wejść bez dzwonienia, wspólnych pilotów i ręcznego uzgadniania.",
       },
       {
-        title: "Historia wejść z 90 dni",
-        text: "Przeglądaj historię wejść z ostatnich 90 dni i miej pełny obraz tego, kto i kiedy korzysta z bramy.",
+        title: "Historia wejść",
+        text: "Przeglądaj ostatnie wejścia i miej pełny obraz tego, kto i kiedy korzysta z bramy.",
       },
       {
         title: "Automatyczne otwieranie",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Przegląd systemu WIFIGATE: urządzenie IP67, aplikacja mobilna i płyta sterująca z zaciskami śrubowymi, USB Type-C i wejściem 12-24 V, Wi-Fi 6, Bluetooth LE i odbiornikiem 433,92 MHz, a obok możliwości platformy – do 5000 użytkowników i 20 administratorów, nieograniczone zaproszenia dla gości, automatyczne API zaproszeń dla gości, bez karty SIM i routera, stabilność, szybkie zaproszenie dla gościa, historia z 90 dni, automatyczne otwieranie, do 50 zdarzeń, cyfrowe programowanie pilotów RF, bezpieczeństwo i prywatność oraz brak opłat abonamentowych.",
+    imageAlt: "Przegląd systemu WIFIGATE: urządzenie IP67, aplikacja mobilna i płyta sterująca z zaciskami śrubowymi, USB Type-C i wejściem 12-24 V, Wi-Fi 6, Bluetooth LE i odbiornikiem 433,92 MHz, a obok możliwości platformy – do 5000 użytkowników i 20 administratorów, nieograniczone zaproszenia dla gości, automatyczne API zaproszeń dla gości, bez karty SIM i routera, stabilność, szybkie zaproszenie dla gościa, historia wejść, automatyczne otwieranie, do 50 zdarzeń, cyfrowe programowanie pilotów RF, bezpieczeństwo i prywatność oraz brak opłat abonamentowych.",
     eyebrow: "Filmy instruktażowe",
     title: "Proste od pierwszego dnia.",
     subtitle: "Jasne instrukcje: od instalacji, przez codzienne korzystanie, po zaawansowane ustawienia.",

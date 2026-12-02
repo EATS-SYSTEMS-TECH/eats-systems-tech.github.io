@@ -97,7 +97,7 @@ export default {
           "title": "Hvem åbnede og hvornår. Alt er gennemsigtigt.",
           "text": "Adgangshistorikken viser, hvem der åbnede og hvornår, og giver gennemsigtighed og kontrol med gæster, personale og leverandører.",
           "tags": [
-            "Seneste 90 dage"
+            "Seneste adgange"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Adgangshistorik. Kontrol og gennemsigtighed.",
-          "text": "Se, hvem der åbnede porten og hvornår, i de seneste 90 dage.",
+          "text": "Se, hvem der åbnede porten og hvornår, i den seneste adgangshistorik.",
           "tags": [
-            "90 dage tilbage",
+            "Seneste historik",
             "Hvem og hvornår"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Nemmere og sikrere. Hver dag.",
-          "text": "I adgangshistorikken for de seneste 90 dage kan du se, hvem der åbnede garagen og hvornår.",
+          "text": "I den seneste adgangshistorik kan du se, hvem der åbnede garagen og hvornår.",
           "tags": [
             "Adgangshistorik",
-            "90 dage"
+            "Hvem og hvornår"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mere gennemsigtighed for bestyrelsen",
           "text": "Bestyrelsen eller administrationsselskabet kan i adgangshistorikken se, hvem der åbnede og hvornår.",
           "tags": [
-            "90 dage tilbage",
+            "Seneste adgange",
             "Administrationsselskab"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Hver åbning har et navn og et tidspunkt",
           "text": "Du kan bagefter tjekke, hvem der kom ind på en etage, i lagerrummet eller i parkeringskælderen, af hensyn til kontrol og gennemsigtighed.",
           "tags": [
-            "Seneste 90 dage",
+            "Seneste adgange",
             "Hvem og hvornår"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrol",
             "Drift",
-            "Seneste 90 dage"
+            "Seneste adgange"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Vid, hvem der kom ind, og hvornår.",
           "text": "Hver åbning registreres med brugerens navn og tidspunktet, så svaret på et spørgsmål om et besøg findes i historikken og ikke i kameraoptagelserne.",
           "tags": [
-            "90 dage tilbage",
+            "Seneste historik",
             "Navn og tidspunkt"
           ]
         },

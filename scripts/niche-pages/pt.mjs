@@ -97,7 +97,7 @@ export default {
           "title": "Quem abriu e quando. Tudo à vista.",
           "text": "O histórico de acessos mostra quem abriu e quando, para ter transparência e controlo sobre hóspedes, equipa e fornecedores.",
           "tags": [
-            "Últimos 90 dias"
+            "Entradas recentes"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Histórico de aberturas. Controlo e transparência.",
-          "text": "Veja quem abriu o portão e quando, nos últimos 90 dias.",
+          "text": "Veja no histórico de entradas recentes quem abriu o portão e quando.",
           "tags": [
-            "Últimos 90 dias",
+            "Histórico recente",
             "Quem e quando"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Mais cómodo e seguro. Todos os dias.",
-          "text": "No histórico de acessos dos últimos 90 dias, vê quem abriu a garagem e quando.",
+          "text": "No histórico de entradas recentes, vê quem abriu a garagem e quando.",
           "tags": [
             "Histórico de acessos",
-            "90 dias"
+            "Quem e quando"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mais transparência para a administração do condomínio",
           "text": "A administração do condomínio ou a empresa de gestão vê no histórico de acessos quem abriu e quando.",
           "tags": [
-            "Últimos 90 dias",
+            "Entradas recentes",
             "Empresa de gestão"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Cada abertura tem um nome e uma hora",
           "text": "Pode verificar depois quem entrou num piso, no armazém ou no parque de estacionamento, para controlo e transparência.",
           "tags": [
-            "Últimos 90 dias",
+            "Entradas recentes",
             "Quem e quando"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Controlo",
             "Operação",
-            "Últimos 90 dias"
+            "Entradas recentes"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Saiba quem entrou e quando.",
           "text": "Cada abertura fica registada com o nome do utilizador e a hora, e uma dúvida sobre uma visita esclarece-se no histórico, não nas câmaras.",
           "tags": [
-            "Últimos 90 dias",
+            "Histórico recente",
             "Nome e hora"
           ]
         },

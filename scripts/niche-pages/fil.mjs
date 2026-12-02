@@ -97,7 +97,7 @@ export default {
           "title": "Sino ang nagbukas at kailan. Malinaw ang lahat.",
           "text": "Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, para sa transparency at kontrol sa mga bisita, staff, at supplier.",
           "tags": [
-            "Huling 90 araw"
+            "Mga huling pagpasok"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Kasaysayan ng pagbukas. Kontrol at transparency.",
-          "text": "Makikita ninyo kung sino ang nagbukas ng gate at kailan, sa huling 90 araw.",
+          "text": "Makikita ninyo sa kamakailang kasaysayan ng mga pagpasok kung sino ang nagbukas ng gate at kailan.",
           "tags": [
-            "Nakaraang 90 araw",
+            "Kamakailang kasaysayan",
             "Sino at kailan"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Mas maginhawa at mas ligtas. Araw-araw.",
-          "text": "Sa kasaysayan ng mga pagpasok sa huling 90 araw, makikita kung sino ang nagbukas ng garahe at kailan.",
+          "text": "Sa kamakailang kasaysayan ng mga pagpasok, makikita kung sino ang nagbukas ng garahe at kailan.",
           "tags": [
             "Kasaysayan ng pagpasok",
-            "90 araw"
+            "Sino at kailan"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mas malinaw ang lahat para sa asosasyon",
           "text": "Nakikita ng asosasyon o ng kompanyang namamahala ng gusali sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan.",
           "tags": [
-            "Nakaraang 90 araw",
+            "Mga huling pagpasok",
             "Kompanyang namamahala"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "May pangalan at oras ang bawat pagbukas",
           "text": "Masusuri ninyo pagkatapos kung sino ang pumasok sa isang palapag, bodega, o paradahan, para sa kontrol at transparency.",
           "tags": [
-            "Huling 90 araw",
+            "Mga huling pagpasok",
             "Sino at kailan"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrol",
             "Operasyon",
-            "Huling 90 araw"
+            "Mga huling pagpasok"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Alam ninyo kung sino ang pumasok at kailan.",
           "text": "Bawat pagbukas ay nakatala kasama ang pangalan ng user at ang oras, kaya ang sagot sa tanong tungkol sa isang pagbisita ay nasa kasaysayan, hindi sa mga camera.",
           "tags": [
-            "Nakaraang 90 araw",
+            "Kamakailang kasaysayan",
             "Pangalan at oras"
           ]
         },

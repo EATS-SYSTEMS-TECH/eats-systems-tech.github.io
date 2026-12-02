@@ -44,8 +44,8 @@ const copy = {
         text: "Envía en segundos a un repartidor o a un invitado una invitación de entrada segura con indicaciones para llegar, para que entre sin llamadas, sin compartir controles remotos y sin coordinar nada.",
       },
       {
-        title: "Historial de accesos de 90 días",
-        text: "Consulta las entradas de los últimos 90 días y ten una visión clara del uso del portón y de los accesos más recientes.",
+        title: "Historial de accesos",
+        text: "Consulta las entradas recientes y ten una visión clara del uso del portón y de quién ha entrado.",
       },
       {
         title: "Apertura automática",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Vista general del sistema WIFIGATE: el dispositivo IP67, la aplicación móvil y la placa de control con bornes de tornillo, USB Type-C y entrada de 12-24V, Wi-Fi 6, Bluetooth LE y receptor de 433,92MHz, junto a las funciones de la plataforma: hasta 5000 usuarios y 20 administradores, invitaciones ilimitadas, API automática para invitaciones, sin SIM ni router, estabilidad, invitación rápida, historial de 90 días, apertura automática, hasta 50 eventos, programación digital de controles remotos RF, seguridad y privacidad, y sin cuotas de suscripción.",
+    imageAlt: "Vista general del sistema WIFIGATE: el dispositivo IP67, la aplicación móvil y la placa de control con bornes de tornillo, USB Type-C y entrada de 12-24V, Wi-Fi 6, Bluetooth LE y receptor de 433,92MHz, junto a las funciones de la plataforma: hasta 5000 usuarios y 20 administradores, invitaciones ilimitadas, API automática para invitaciones, sin SIM ni router, estabilidad, invitación rápida, historial de accesos, apertura automática, hasta 50 eventos, programación digital de controles remotos RF, seguridad y privacidad, y sin cuotas de suscripción.",
     eyebrow: "Videotutoriales",
     title: "Fácil desde el primer día.",
     subtitle: "Guías claras para la instalación, el uso diario y la configuración avanzada.",

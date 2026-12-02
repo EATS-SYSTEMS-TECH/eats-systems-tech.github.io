@@ -44,8 +44,8 @@ const copy = {
         text: "Senden Sie einem Kurier oder Gast in Sekunden eine sichere Zutrittseinladung mit Anfahrtsbeschreibung. So kommen Besucher ohne Anrufe, geteilte Handsender oder lästiges Abstimmen hinein.",
       },
       {
-        title: "90 Tage Zutrittshistorie",
-        text: "Sehen Sie die Zutritte der letzten 90 Tage ein und behalten Sie die Nutzung des Tors und die jüngsten Zutritte jederzeit im Blick.",
+        title: "Zutrittshistorie",
+        text: "Sehen Sie die letzten Zutritte ein und behalten Sie jederzeit im Blick, wie das Tor genutzt wird und wer hereingekommen ist.",
       },
       {
         title: "Automatisches Öffnen",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE-Systemübersicht: das IP67-Gerät, die mobile App und die Steuerplatine mit Anschlussklemmen, USB Type-C und 12-24-V-Eingang, Wi-Fi 6, Bluetooth LE und einem 433,92-MHz-Empfänger, dazu die Plattformfunktionen: bis zu 5000 Nutzer und 20 Admins, unbegrenzte Gasteinladungen, eine API für automatisierte Gasteinladungen, keine SIM-Karte und kein Router, Stabilität, schnelle Gasteinladung, 90-Tage-Historie, automatisches Öffnen, bis zu 50 Ereignisse, digitales Einlernen von Funk-Handsendern, Sicherheit und Datenschutz sowie keine Abogebühren.",
+    imageAlt: "WIFIGATE-Systemübersicht: das IP67-Gerät, die mobile App und die Steuerplatine mit Anschlussklemmen, USB Type-C und 12-24-V-Eingang, Wi-Fi 6, Bluetooth LE und einem 433,92-MHz-Empfänger, dazu die Plattformfunktionen: bis zu 5000 Nutzer und 20 Admins, unbegrenzte Gasteinladungen, eine API für automatisierte Gasteinladungen, keine SIM-Karte und kein Router, Stabilität, schnelle Gasteinladung, Zutrittshistorie, automatisches Öffnen, bis zu 50 Ereignisse, digitales Einlernen von Funk-Handsendern, Sicherheit und Datenschutz sowie keine Abogebühren.",
     eyebrow: "Videoanleitungen",
     title: "Von Anfang an unkompliziert.",
     subtitle: "Klare Anleitungen für Installation, täglichen Zutritt und erweiterte Konfiguration.",

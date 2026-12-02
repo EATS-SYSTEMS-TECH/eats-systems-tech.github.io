@@ -44,8 +44,8 @@ const copy = {
         text: "Em segundos, envie a um estafeta ou a uma visita um convite de entrada seguro, com indicações de chegada. Entram sem chamadas, sem comandos partilhados e sem combinar nada à última hora.",
       },
       {
-        title: "Histórico de acessos de 90 dias",
-        text: "Consulte o registo de entradas dos últimos 90 dias e tenha uma visão clara da utilização do portão e das entradas mais recentes.",
+        title: "Histórico de acessos",
+        text: "Consulte o registo das entradas recentes e tenha uma visão clara da utilização do portão e de quem entrou.",
       },
       {
         title: "Abertura automática",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo IP67, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um recetor de 433,92MHz, a par das funcionalidades da plataforma: até 5000 utilizadores e 20 administradores, convites de visita ilimitados, uma API de convites automáticos, sem SIM nem router, estabilidade, convite rápido para visitas, histórico de 90 dias, abertura automática, até 50 eventos, programação digital de comandos RF, segurança e privacidade, e sem mensalidades.",
+    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo IP67, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um recetor de 433,92MHz, a par das funcionalidades da plataforma: até 5000 utilizadores e 20 administradores, convites de visita ilimitados, uma API de convites automáticos, sem SIM nem router, estabilidade, convite rápido para visitas, histórico de acessos, abertura automática, até 50 eventos, programação digital de comandos RF, segurança e privacidade, e sem mensalidades.",
     eyebrow: "Vídeos tutoriais",
     title: "Simples desde o primeiro dia.",
     subtitle: "Instruções claras para a instalação, a utilização diária e as definições avançadas.",

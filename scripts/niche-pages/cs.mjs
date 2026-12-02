@@ -97,7 +97,7 @@ export default {
           "title": "Kdo a kdy otevřel. Vše přehledně.",
           "text": "Historie vstupů ukazuje, kdo a kdy otevřel, takže máte přehled a kontrolu nad hosty, personálem i dodavateli.",
           "tags": [
-            "Posledních 90 dní"
+            "Poslední vstupy"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Historie otevření. Kontrola a přehled.",
-          "text": "Vidíte, kdo a kdy otevřel bránu, za posledních 90 dní.",
+          "text": "V historii posledních vstupů vidíte, kdo a kdy otevřel bránu.",
           "tags": [
-            "90 dní zpětně",
+            "Nedávná historie",
             "Kdo a kdy"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Pohodlněji a bezpečněji. Každý den.",
-          "text": "V historii vstupů za posledních 90 dní vidíte, kdo a kdy otevřel garáž.",
+          "text": "Historie posledních vstupů ukazuje, kdo a kdy otevřel garáž.",
           "tags": [
             "Historie vstupů",
-            "90 dní"
+            "Kdo a kdy"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Větší přehled pro výbor SVJ",
           "text": "Výbor nebo správcovská firma vidí v historii vstupů, kdo a kdy otevřel.",
           "tags": [
-            "90 dní zpětně",
+            "Nedávná historie",
             "Správcovská firma"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Každé otevření má jméno a čas",
           "text": "Pro kontrolu a přehled si můžete zpětně ověřit, kdo vstoupil na patro, do skladu nebo na parkoviště.",
           "tags": [
-            "Posledních 90 dní",
+            "Poslední vstupy",
             "Kdo a kdy"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrola",
             "Provoz",
-            "Posledních 90 dní"
+            "Poslední vstupy"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Víte, kdo vstoupil a kdy.",
           "text": "Každé otevření se zaznamená se jménem uživatele a časem, takže odpověď na dotaz k návštěvě najdete v historii, ne v kamerových záznamech.",
           "tags": [
-            "90 dní zpětně",
+            "Nedávná historie",
             "Jméno a čas"
           ]
         },

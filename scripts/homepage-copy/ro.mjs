@@ -44,8 +44,8 @@ const copy = {
         text: "Trimiteți în câteva secunde unui curier sau unui oaspete o invitație securizată cu indicații de sosire, astfel încât vizitatorii să intre fără apeluri, telecomenzi împrumutate sau coordonare manuală.",
       },
       {
-        title: "Istoric de acces pe 90 de zile",
-        text: "Consultați activitatea de acces din ultimele 90 de zile și aveți o imagine clară asupra utilizării porții și a intrărilor recente.",
+        title: "Istoric de acces",
+        text: "Consultați activitatea de acces recentă și aveți o imagine clară asupra utilizării porții și a celor care au intrat.",
       },
       {
         title: "Deschidere automată",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Prezentarea sistemului WIFIGATE: dispozitivul IP67, aplicația mobilă și placa de control cu borne cu șurub, USB Type-C și intrare de 12-24V, Wi-Fi 6, Bluetooth LE și receptor de 433,92MHz, alături de funcțiile platformei - până la 5000 de utilizatori și 20 de administratori, invitații nelimitate pentru oaspeți, API automat pentru invitațiile oaspeților, fără SIM sau router, stabilitate, invitație rapidă pentru oaspeți, istoric de acces pe 90 de zile, deschidere automată, până la 50 de evenimente, învățarea digitală a telecomenzilor RF, securitate și confidențialitate și fără taxe de abonament.",
+    imageAlt: "Prezentarea sistemului WIFIGATE: dispozitivul IP67, aplicația mobilă și placa de control cu borne cu șurub, USB Type-C și intrare de 12-24V, Wi-Fi 6, Bluetooth LE și receptor de 433,92MHz, alături de funcțiile platformei - până la 5000 de utilizatori și 20 de administratori, invitații nelimitate pentru oaspeți, API automat pentru invitațiile oaspeților, fără SIM sau router, stabilitate, invitație rapidă pentru oaspeți, istoric de acces, deschidere automată, până la 50 de evenimente, învățarea digitală a telecomenzilor RF, securitate și confidențialitate și fără taxe de abonament.",
     eyebrow: "Tutoriale video",
     title: "Simplu încă din prima zi.",
     subtitle: "Instrucțiuni clare pentru instalare, utilizare zilnică și setări avansate.",

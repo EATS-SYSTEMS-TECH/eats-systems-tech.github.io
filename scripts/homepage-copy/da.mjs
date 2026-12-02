@@ -44,8 +44,8 @@ const copy = {
         text: "Send en sikker adgangsinvitation med vejbeskrivelse til et bud eller en gæst på få sekunder, så de besøgende kan komme ind uden opkald, delte fjernbetjeninger eller frem-og-tilbage-koordinering.",
       },
       {
-        title: "90 dages adgangshistorik",
-        text: "Se adgangsaktiviteten for de seneste 90 dage, og få et klart overblik over, hvordan porten bruges, og hvem der senest er kommet ind.",
+        title: "Adgangshistorik",
+        text: "Se den seneste adgangsaktivitet, og få et klart overblik over, hvordan porten bruges, og hvem der er kommet ind.",
       },
       {
         title: "Automatisk åbning",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Oversigt over WIFIGATE-systemet: IP67-enheden, mobilappen og styrekortet med klemrækker, USB Type-C og 12-24V-indgang, Wi-Fi 6, Bluetooth LE og en 433,92MHz-modtager, sammen med platformens funktioner – op til 5000 brugere og 20 administratorer, ubegrænsede gæsteinvitationer, et API til automatiserede gæsteinvitationer, intet SIM-kort eller router, stabilitet, hurtig gæsteinvitation, 90 dages historik, automatisk åbning, op til 50 hændelser, digital indlæring af RF-fjernbetjeninger, sikkerhed og privatliv samt ingen abonnementsgebyrer.",
+    imageAlt: "Oversigt over WIFIGATE-systemet: IP67-enheden, mobilappen og styrekortet med klemrækker, USB Type-C og 12-24V-indgang, Wi-Fi 6, Bluetooth LE og en 433,92MHz-modtager, sammen med platformens funktioner – op til 5000 brugere og 20 administratorer, ubegrænsede gæsteinvitationer, et API til automatiserede gæsteinvitationer, intet SIM-kort eller router, stabilitet, hurtig gæsteinvitation, adgangshistorik, automatisk åbning, op til 50 hændelser, digital indlæring af RF-fjernbetjeninger, sikkerhed og privatliv samt ingen abonnementsgebyrer.",
     eyebrow: "Instruktionsvideoer",
     title: "Enkelt fra første dag.",
     subtitle: "Klar vejledning til installation, daglig adgang og avanceret konfiguration.",

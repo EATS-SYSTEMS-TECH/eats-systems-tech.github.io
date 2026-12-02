@@ -44,8 +44,8 @@ const copy = {
         text: "Send a courier or guest a secure entry invite with arrival directions in seconds, so visitors get in without calls, shared remotes, or back-and-forth coordination.",
       },
       {
-        title: "90-Day History",
-        text: "See the last 90 days of entry activity and get a clear picture of how the gate is used and who came in recently.",
+        title: "Access History",
+        text: "See recent entry activity and get a clear picture of how the gate is used and who came in.",
       },
       {
         title: "Auto Open",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE system overview: the IP67 device, the mobile app, and the control board with its terminal blocks, USB Type-C and 12-24V input, Wi-Fi 6, Bluetooth LE and a 433.92MHz receiver, alongside the platform features - up to 5000 users and 20 admins, unlimited guest invites, an automated guest invites API, no SIM or router, stability, quick guest invite, 90-day history, auto open, up to 50 events, digital RF remote pairing, security and privacy, and no subscription fees.",
+    imageAlt: "WIFIGATE system overview: the IP67 device, the mobile app, and the control board with its terminal blocks, USB Type-C and 12-24V input, Wi-Fi 6, Bluetooth LE and a 433.92MHz receiver, alongside the platform features - up to 5000 users and 20 admins, unlimited guest invites, an automated guest invites API, no SIM or router, stability, quick guest invite, access history, auto open, up to 50 events, digital RF remote pairing, security and privacy, and no subscription fees.",
     eyebrow: "Tutorial videos",
     title: "Simple from day one.",
     subtitle: "Clear guidance for installation, everyday access, and advanced configuration.",

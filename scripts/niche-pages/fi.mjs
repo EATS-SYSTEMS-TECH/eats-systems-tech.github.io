@@ -97,7 +97,7 @@ export default {
           "title": "Kuka avasi ja milloin. Kaikki näkyvillä.",
           "text": "Kulkuhistoria näyttää, kuka avasi ja milloin, joten vieraiden, henkilökunnan ja toimittajien kulku on läpinäkyvää ja hallinnassa.",
           "tags": [
-            "Viimeiset 90 päivää"
+            "Viimeisimmät kulkutapahtumat"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Avaushistoria. Valvontaa ja läpinäkyvyyttä.",
-          "text": "Näet, kuka avasi portin ja milloin, viimeisten 90 päivän ajalta.",
+          "text": "Näet viimeaikaisesta kulkuhistoriasta, kuka avasi portin ja milloin.",
           "tags": [
-            "90 päivää taaksepäin",
+            "Viimeaikainen historia",
             "Kuka ja milloin"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Kätevämpää ja turvallisempaa. Joka päivä.",
-          "text": "Viimeisten 90 päivän kulkuhistoriasta näet, kuka avasi autotallin ja milloin.",
+          "text": "Viimeaikaisesta kulkuhistoriasta näet, kuka avasi autotallin ja milloin.",
           "tags": [
             "Kulkuhistoria",
-            "90 päivää"
+            "Kuka ja milloin"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Enemmän läpinäkyvyyttä taloyhtiön hallitukselle",
           "text": "Hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi ja milloin.",
           "tags": [
-            "90 päivää taaksepäin",
+            "Viimeaikainen historia",
             "Isännöintiyritys"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Jokaisella avauksella on nimi ja aika",
           "text": "Voit tarkistaa jälkikäteen, kuka kävi kerroksessa, varastossa tai pysäköintihallissa, valvonnan ja läpinäkyvyyden tueksi.",
           "tags": [
-            "Viimeiset 90 päivää",
+            "Viimeisimmät kulkutapahtumat",
             "Kuka ja milloin"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Valvonta",
             "Toiminta",
-            "Viimeiset 90 päivää"
+            "Viimeisimmät kulkutapahtumat"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Tiedät, kuka tuli ja milloin.",
           "text": "Jokainen avaus kirjataan käyttäjän nimellä ja kellonajalla, joten käyntejä koskeviin kysymyksiin vastaus löytyy historiasta eikä valvontakameroista.",
           "tags": [
-            "90 päivää taaksepäin",
+            "Viimeaikainen historia",
             "Nimi ja aika"
           ]
         },

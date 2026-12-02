@@ -97,7 +97,7 @@ export default {
           "title": "Vem öppnade och när. Full insyn.",
           "text": "Åtkomsthistoriken visar vem som öppnade och när, vilket ger transparens och kontroll över gäster, personal och leverantörer.",
           "tags": [
-            "Senaste 90 dagarna"
+            "Senaste passager"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Åtkomsthistorik. Kontroll och transparens.",
-          "text": "Se vem som öppnade grinden och när, under de senaste 90 dagarna.",
+          "text": "Se vem som öppnade grinden och när i den senaste åtkomsthistoriken.",
           "tags": [
-            "90 dagar bakåt",
+            "Senaste historiken",
             "Vem och när"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Bekvämare och säkrare. Varje dag.",
-          "text": "I åtkomsthistoriken för de senaste 90 dagarna ser du vem som öppnade garaget och när.",
+          "text": "I den senaste åtkomsthistoriken ser du vem som öppnade garaget och när.",
           "tags": [
             "Åtkomsthistorik",
-            "90 dagar"
+            "Vem och när"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Mer transparens för styrelsen",
           "text": "Styrelsen eller förvaltningsbolaget ser i åtkomsthistoriken vem som öppnade och när.",
           "tags": [
-            "90 dagar bakåt",
+            "Senaste passager",
             "Förvaltningsbolag"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Varje öppning har ett namn och en tid",
           "text": "I efterhand kan du se vem som gick in på en våning, i förrådet eller i garaget, för kontroll och transparens.",
           "tags": [
-            "Senaste 90 dagarna",
+            "Senaste passager",
             "Vem och när"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontroll",
             "Drift",
-            "Senaste 90 dagarna"
+            "Senaste passager"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Vet vem som kom in och när.",
           "text": "Varje öppning registreras med användarens namn och tid, och svaret på en fråga om ett besök hittar du i historiken, inte i övervakningskamerorna.",
           "tags": [
-            "90 dagar bakåt",
+            "Senaste historiken",
             "Namn och tid"
           ]
         },

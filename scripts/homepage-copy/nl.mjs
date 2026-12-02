@@ -44,8 +44,8 @@ const copy = {
         text: "Stuur een koerier of gast binnen enkele seconden een beveiligde toegangsuitnodiging met routebeschrijving. Zo komen bezoekers binnen zonder telefoontjes, gedeelde afstandsbedieningen of heen-en-weer geregel.",
       },
       {
-        title: "90 dagen toegangsgeschiedenis",
-        text: "Bekijk de toegangsactiviteit van de afgelopen 90 dagen en krijg helder inzicht in het gebruik van de poort en de recente toegangsmomenten.",
+        title: "Toegangsgeschiedenis",
+        text: "Bekijk de recente toegangsactiviteit en krijg helder inzicht in het gebruik van de poort en wie er binnenkwam.",
       },
       {
         title: "Automatisch openen",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Overzicht van het WIFIGATE-systeem: het IP67-apparaat, de mobiele app en de besturingsprint met aansluitklemmen, USB Type-C en 12-24V-ingang, Wi-Fi 6, Bluetooth LE en een 433,92MHz-ontvanger, naast de platformfuncties – tot 5000 gebruikers en 20 beheerders, onbeperkte gastuitnodigingen, een API voor geautomatiseerde gastuitnodigingen, geen simkaart of router, stabiliteit, snelle gastuitnodiging, 90 dagen geschiedenis, automatisch openen, tot 50 acties, digitaal inleren van RF-afstandsbedieningen, beveiliging en privacy, en geen abonnementskosten.",
+    imageAlt: "Overzicht van het WIFIGATE-systeem: het IP67-apparaat, de mobiele app en de besturingsprint met aansluitklemmen, USB Type-C en 12-24V-ingang, Wi-Fi 6, Bluetooth LE en een 433,92MHz-ontvanger, naast de platformfuncties – tot 5000 gebruikers en 20 beheerders, onbeperkte gastuitnodigingen, een API voor geautomatiseerde gastuitnodigingen, geen simkaart of router, stabiliteit, snelle gastuitnodiging, toegangsgeschiedenis, automatisch openen, tot 50 acties, digitaal inleren van RF-afstandsbedieningen, beveiliging en privacy, en geen abonnementskosten.",
     eyebrow: "Instructievideo's",
     title: "Vanaf dag één eenvoudig.",
     subtitle: "Duidelijke begeleiding voor installatie, dagelijkse toegang en geavanceerde configuratie.",

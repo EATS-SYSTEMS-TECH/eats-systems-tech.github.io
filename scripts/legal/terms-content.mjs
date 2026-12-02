@@ -10,7 +10,7 @@ export const terms = {
     title: "Terms & Conditions",
     subtitle:
       "These Terms & Conditions govern your use of WIFIGATE. They include important provisions on safety, on what WIFIGATE is responsible for and what it is not, and on the limitation of our liability. Please read them carefully.",
-    updated: "Effective date: October 4, 2026",
+    updated: "Effective date: December 2, 2026",
     owner: "Provider: EATS SYSTEMS TECH",
     sections: [
       {
@@ -106,6 +106,7 @@ export const terms = {
         blocks: [
           "The Owner and the Administrators are solely responsible for deciding who has access, for removing access that is no longer needed, for the accuracy of the details they record, and for the configuration of each Controller, including automatic features, event schedules and override modes.",
           "They are responsible for the personal data they store on a Controller, including names, phone numbers, apartment and parking details and the access history. They must have a lawful basis for it, inform residents, Users and Guests as required by law, and handle their requests.",
+          "On Controllers with the WIFIGATE version, the access history keeps only the last 1,000 history points (log entries). When a new entry is added, the oldest entry is deleted automatically, and we do not keep a copy of it.",
           "They must have the right to control the entrance where the Controller is installed, including any consent required from owners, residents, tenants or a building committee, and must obtain any permit required for its installation and use.",
           "We recommend that Owners maintain appropriate property and third-party liability insurance for the property and the Supported Equipment. WIFIGATE is not an insurer.",
         ],
@@ -287,7 +288,7 @@ export const terms = {
     title: "תנאי שימוש",
     subtitle:
       "תנאי שימוש אלה חלים על השימוש שלכם ב‑WIFIGATE. הם כוללים הוראות חשובות בנושא בטיחות, בנושא מה ש‑WIFIGATE אחראית לו ומה שאינה אחראית לו, ובנושא הגבלת האחריות שלנו. אנא קראו אותם בעיון.",
-    updated: "תאריך תחילה: 4 באוקטובר 2026",
+    updated: "תאריך תחילה: 2 בדצמבר 2026",
     owner: "נותנת השירות: EATS SYSTEMS TECH",
     sections: [
       {
@@ -383,6 +384,7 @@ export const terms = {
         blocks: [
           "הבעלים והמנהלים אחראים לבדם להחליט למי יש גישה, להסיר גישה שאינה נחוצה עוד, לדיוק הפרטים שהם רושמים, ולהגדרות של כל בקר, ובכלל זה תכונות אוטומטיות, לוחות זמנים לאירועים ומצבי עקיפה.",
           "הם אחראים למידע האישי שהם שומרים בבקר, ובכלל זה שמות, מספרי טלפון, פרטי דירה וחניה והיסטוריית הכניסות. עליהם לקיים בסיס חוקי לכך, ליידע דיירים, משתמשים ואורחים כנדרש לפי דין, ולטפל בבקשותיהם.",
+          "בבקרים בגרסת WIFIGATE, היסטוריית הכניסות שומרת רק את 1,000 נקודות ההיסטוריה (רשומות היומן) האחרונות. כשנוספת רשומה חדשה, הרשומה הישנה ביותר נמחקת אוטומטית, ואיננו שומרים עותק שלה.",
           "עליהם להיות בעלי הזכות לשלוט בכניסה שבה מותקן הבקר, ובכלל זה כל הסכמה הנדרשת מבעלים, דיירים, שוכרים או ועד בית, ולקבל כל היתר הנדרש להתקנתו ולשימוש בו.",
           "אנו ממליצים לבעלים להחזיק ביטוח רכוש וביטוח אחריות כלפי צד שלישי המתאימים לנכס ולציוד הנתמך. WIFIGATE אינה מבטחת.",
         ],

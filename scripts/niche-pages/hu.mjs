@@ -97,7 +97,7 @@ export default {
           "title": "Ki és mikor nyitott. Minden átlátható.",
           "text": "A belépési előzményekből látható, ki és mikor nyitott, így a vendégek, a személyzet és a beszállítók belépése átlátható és ellenőrizhető.",
           "tags": [
-            "Az elmúlt 90 nap"
+            "Legutóbbi belépések"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Nyitási előzmények. Ellenőrzés és átláthatóság.",
-          "text": "Láthatja, ki és mikor nyitotta a kaput az elmúlt 90 napban.",
+          "text": "A legutóbbi belépési előzményekből láthatja, ki és mikor nyitotta a kaput.",
           "tags": [
-            "90 napra visszamenőleg",
+            "Legutóbbi előzmények",
             "Ki és mikor"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Kényelmesebb és biztonságosabb. Minden nap.",
-          "text": "Az elmúlt 90 nap belépési előzményeiből látható, ki és mikor nyitotta a garázst.",
+          "text": "A legutóbbi belépési előzményekből látható, ki és mikor nyitotta a garázst.",
           "tags": [
             "Belépési előzmények",
-            "90 nap"
+            "Ki és mikor"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Nagyobb átláthatóság a közös képviseletnek",
           "text": "A közös képviselet vagy a kezelő cég a belépési előzményekből látja, ki és mikor nyitott.",
           "tags": [
-            "90 napra visszamenőleg",
+            "Legutóbbi előzmények",
             "Kezelő cég"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Minden nyitáshoz név és időpont tartozik",
           "text": "Utólag megnézheti, ki lépett be egy emeletre, a raktárba vagy a parkolóba, az ellenőrzés és az átláthatóság érdekében.",
           "tags": [
-            "Az elmúlt 90 nap",
+            "Legutóbbi belépések",
             "Ki és mikor"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Ellenőrzés",
             "Üzemeltetés",
-            "Az elmúlt 90 nap"
+            "Legutóbbi belépések"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Tudja, ki és mikor lépett be.",
           "text": "Minden nyitás a felhasználó nevével és az időponttal rögzül, így a látogatásokkal kapcsolatos kérdésekre az előzmények adnak választ, nem a kamerafelvételek.",
           "tags": [
-            "90 napra visszamenőleg",
+            "Legutóbbi előzmények",
             "Név és időpont"
           ]
         },

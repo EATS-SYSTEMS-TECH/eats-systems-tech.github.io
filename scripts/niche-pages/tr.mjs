@@ -97,7 +97,7 @@ export default {
           "title": "Kim ne zaman açtı? Her şey şeffaf.",
           "text": "Erişim geçmişi kimin ne zaman açtığını gösterir; böylece misafir, personel ve tedarikçi girişlerinde şeffaflık ve denetim sağlanır.",
           "tags": [
-            "Son 90 gün"
+            "Son girişler"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Açılış geçmişi. Denetim ve şeffaflık.",
-          "text": "Son 90 gün içinde kapıyı kimin ne zaman açtığını görün.",
+          "text": "Son giriş geçmişinde kapıyı kimin ne zaman açtığını görün.",
           "tags": [
-            "Geriye dönük 90 gün",
+            "Yakın geçmiş",
             "Kim ve ne zaman"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Daha rahat, daha güvenli. Her gün.",
-          "text": "Son 90 günün giriş geçmişinde garajı kimin ne zaman açtığını görürsünüz.",
+          "text": "Son giriş geçmişinde garajı kimin ne zaman açtığını görürsünüz.",
           "tags": [
             "Giriş geçmişi",
-            "90 gün"
+            "Kim ve ne zaman"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Apartman yönetimine daha fazla şeffaflık",
           "text": "Apartman yönetimi veya yönetim şirketi, giriş geçmişinde kimin ne zaman açtığını görür.",
           "tags": [
-            "Geriye dönük 90 gün",
+            "Son girişler",
             "Yönetim şirketi"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Her açılışın bir ismi ve saati var",
           "text": "Bir kata, depoya veya otoparka kimin girdiğini denetim ve şeffaflık için sonradan kontrol edebilirsiniz.",
           "tags": [
-            "Son 90 gün",
+            "Son girişler",
             "Kim ve ne zaman"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Denetim",
             "Operasyon",
-            "Son 90 gün"
+            "Son girişler"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Kimin ne zaman girdiğini bilin.",
           "text": "Her açılış kullanıcının adı ve saatiyle kaydedilir; bir ziyaretle ilgili sorunun yanıtı kameralarda değil, erişim geçmişinde bulunur.",
           "tags": [
-            "Geriye dönük 90 gün",
+            "Yakın geçmiş",
             "İsim ve saat"
           ]
         },

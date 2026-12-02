@@ -44,8 +44,8 @@ const copy = {
         text: "Kurirju ali gostu v nekaj sekundah pošljite varno povabilo za vstop z navodili za prihod, da obiskovalci vstopijo brez klicev, deljenih daljincev ali ročnega usklajevanja.",
       },
       {
-        title: "90-dnevna zgodovina dostopov",
-        text: "Oglejte si vstope v zadnjih 90 dneh in imejte jasen pregled nad uporabo vrat in nedavnimi vstopi.",
+        title: "Zgodovina dostopov",
+        text: "Oglejte si nedavne vstope in imejte jasen pregled nad tem, kako se vrata uporabljajo in kdo je vstopil.",
       },
       {
         title: "Samodejno odpiranje",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Pregled sistema WIFIGATE: naprava IP67, mobilna aplikacija in krmilna plošča s priključnimi sponkami, USB Type-C in vhodom 12-24 V, Wi-Fi 6, Bluetooth LE ter sprejemnikom 433,92 MHz, ob tem pa zmožnosti platforme – do 5000 uporabnikov in 20 skrbnikov, neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, 90-dnevna zgodovina, samodejno odpiranje, do 50 dogodkov, digitalno dodajanje RF-daljincev, varnost in zasebnost ter brez naročnine.",
+    imageAlt: "Pregled sistema WIFIGATE: naprava IP67, mobilna aplikacija in krmilna plošča s priključnimi sponkami, USB Type-C in vhodom 12-24 V, Wi-Fi 6, Bluetooth LE ter sprejemnikom 433,92 MHz, ob tem pa zmožnosti platforme – do 5000 uporabnikov in 20 skrbnikov, neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, zgodovina dostopov, samodejno odpiranje, do 50 dogodkov, digitalno dodajanje RF-daljincev, varnost in zasebnost ter brez naročnine.",
     eyebrow: "Video navodila",
     title: "Preprosto že od prvega dne.",
     subtitle: "Jasna navodila za namestitev, vsakodnevno uporabo in napredne nastavitve.",

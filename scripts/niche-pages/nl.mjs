@@ -97,7 +97,7 @@ export default {
           "title": "Wie opende wanneer. Alles inzichtelijk.",
           "text": "De toegangsgeschiedenis laat zien wie wanneer opende, zodat je overzicht en controle houdt over gasten, personeel en leveranciers.",
           "tags": [
-            "Laatste 90 dagen"
+            "Recente toegangen"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Toegangsgeschiedenis. Controle en transparantie.",
-          "text": "Bekijk wie de poort wanneer opende, over de afgelopen 90 dagen.",
+          "text": "Bekijk in de recente toegangsgeschiedenis wie de poort wanneer opende.",
           "tags": [
-            "90 dagen terug",
+            "Recente geschiedenis",
             "Wie en wanneer"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Comfortabeler en veiliger. Elke dag.",
-          "text": "In de toegangsgeschiedenis van de laatste 90 dagen zie je wie de garage wanneer opende.",
+          "text": "In de recente toegangsgeschiedenis zie je wie de garage wanneer opende.",
           "tags": [
             "Toegangsgeschiedenis",
-            "90 dagen"
+            "Wie en wanneer"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Meer transparantie voor de VvE",
           "text": "De VvE of de beheerder ziet in de toegangsgeschiedenis wie wanneer opende.",
           "tags": [
-            "90 dagen terug",
+            "Recente geschiedenis",
             "Beheerder"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Elke opening heeft een naam en een tijdstip",
           "text": "Je kunt achteraf nagaan wie een verdieping, de opslagruimte of de parkeergarage binnenging, voor controle en transparantie.",
           "tags": [
-            "Laatste 90 dagen",
+            "Recente toegangen",
             "Wie en wanneer"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Controle",
             "Beheer",
-            "Laatste 90 dagen"
+            "Recente toegangen"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Weet wie er binnenkwam en wanneer.",
           "text": "Elke opening wordt vastgelegd met de naam van de gebruiker en het tijdstip, zodat je een vraag over een bezoek beantwoordt vanuit de geschiedenis en niet vanuit camerabeelden.",
           "tags": [
-            "90 dagen terug",
+            "Recente geschiedenis",
             "Naam en tijdstip"
           ]
         },

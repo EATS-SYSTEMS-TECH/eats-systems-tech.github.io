@@ -97,7 +97,7 @@ export default {
           "title": "Who opened and when. All in view.",
           "text": "Access history shows who opened and when, giving you transparency and oversight across guests, staff, and vendors.",
           "tags": [
-            "Last 90 days"
+            "Recent entries"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Access history. Oversight and transparency.",
-          "text": "See who opened the gate and when, over the last 90 days.",
+          "text": "See who opened the gate and when in the recent entry history.",
           "tags": [
-            "90 days back",
+            "Recent history",
             "Who and when"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Easier and safer. Every day.",
-          "text": "The entry history for the last 90 days shows who opened the garage and when.",
+          "text": "The recent entry history shows who opened the garage and when.",
           "tags": [
             "Entry history",
-            "90 days"
+            "Who and when"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "More transparency for the HOA",
           "text": "The entry history shows the HOA or management company who opened and when.",
           "tags": [
-            "Last 90 days",
+            "Recent entries",
             "Management company"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Every opening has a name and a time",
           "text": "You can check afterward who entered a floor, the storeroom or the parking garage, for oversight and transparency.",
           "tags": [
-            "Last 90 days",
+            "Recent entries",
             "Who and when"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Oversight",
             "Operations",
-            "Last 90 days"
+            "Recent entries"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Know who came in and when.",
           "text": "Every opening is logged with the user's name and the time, so visit questions are answered from the history, not the security footage.",
           "tags": [
-            "90 days back",
+            "Recent history",
             "Name and time"
           ]
         },

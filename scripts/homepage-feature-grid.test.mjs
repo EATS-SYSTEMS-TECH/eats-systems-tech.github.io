@@ -32,7 +32,7 @@ test("homepage feature positions retain public identities, artwork revisions and
       assert.equal(copy.attr("dir"), "ltr");
     }
   });
-  assert.equal(cards.eq(3).find("h3").text(), "90-Day History", "legacy class/key does not change visible history length");
+  assert.equal(cards.eq(3).find("h3").text(), "Access History", "legacy history30Day class/key does not set the visible history wording");
   assert.equal(cards.eq(7).find("h3").text(), "Security & Privacy");
   assert.equal($("#subscription-note").length, 1);
   assert.equal(cards.eq(8).find("#subscription-note[hidden]").length, 1);

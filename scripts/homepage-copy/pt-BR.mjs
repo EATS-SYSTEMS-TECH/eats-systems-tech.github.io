@@ -44,8 +44,8 @@ const copy = {
         text: "Em segundos, envie para um entregador ou um visitante um convite de entrada seguro, com instruções de chegada. A pessoa entra sem ligações, sem controles emprestados e sem nada combinado em cima da hora.",
       },
       {
-        title: "Histórico de acessos de 90 dias",
-        text: "Consulte o registro de entradas dos últimos 90 dias e tenha uma visão clara do uso do portão e das entradas mais recentes.",
+        title: "Histórico de acessos",
+        text: "Consulte o registro das entradas recentes e tenha uma visão clara do uso do portão e de quem entrou.",
       },
       {
         title: "Abertura automática",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo IP67, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433,92MHz, ao lado dos recursos da plataforma: até 5000 usuários e 20 administradores, convites de visitante ilimitados, uma API de convites automáticos, sem SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de 90 dias, abertura automática, até 50 eventos, programação digital de controles RF, segurança e privacidade, e sem mensalidades.",
+    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo IP67, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433,92MHz, ao lado dos recursos da plataforma: até 5000 usuários e 20 administradores, convites de visitante ilimitados, uma API de convites automáticos, sem SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de acessos, abertura automática, até 50 eventos, programação digital de controles RF, segurança e privacidade, e sem mensalidades.",
     eyebrow: "Vídeos tutoriais",
     title: "Simples desde o primeiro dia.",
     subtitle: "Instruções claras para a instalação, o uso no dia a dia e as configurações avançadas.",

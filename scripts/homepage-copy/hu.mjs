@@ -44,8 +44,8 @@ const copy = {
         text: "Küldjön másodpercek alatt biztonságos belépési meghívót érkezési útmutatóval a futárnak vagy a vendégnek, és a látogatók telefonálgatás, kölcsönadott távirányítók és külön egyeztetés nélkül jutnak be.",
       },
       {
-        title: "90 napos előzmények",
-        text: "Tekintse meg az elmúlt 90 nap belépéseit, és kapjon tiszta képet a kapu használatáról és a legutóbbi belépési eseményekről.",
+        title: "Belépési előzmények",
+        text: "Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.",
       },
       {
         title: "Automatikus nyitás",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "A WIFIGATE rendszer áttekintése: az IP67-es eszköz, a mobilalkalmazás és a vezérlőpanel sorkapcsokkal, USB Type-C csatlakozóval, 12-24V-os bemenettel, Wi-Fi 6, Bluetooth LE és 433,92 MHz-es vevő, mellette a platform képességei: akár 5000 felhasználó és 20 adminisztrátor, korlátlan vendégmeghívó, automatikus API a vendégmeghívókhoz, nincs szükség SIM-kártyára vagy routerre, stabilitás, gyors vendégmeghívó, 90 napos előzmények, automatikus nyitás, akár 50 esemény, RF-távirányítók digitális betanítása, biztonság és adatvédelem, valamint nincs előfizetési díj.",
+    imageAlt: "A WIFIGATE rendszer áttekintése: az IP67-es eszköz, a mobilalkalmazás és a vezérlőpanel sorkapcsokkal, USB Type-C csatlakozóval, 12-24V-os bemenettel, Wi-Fi 6, Bluetooth LE és 433,92 MHz-es vevő, mellette a platform képességei: akár 5000 felhasználó és 20 adminisztrátor, korlátlan vendégmeghívó, automatikus API a vendégmeghívókhoz, nincs szükség SIM-kártyára vagy routerre, stabilitás, gyors vendégmeghívó, belépési előzmények, automatikus nyitás, akár 50 esemény, RF-távirányítók digitális betanítása, biztonság és adatvédelem, valamint nincs előfizetési díj.",
     eyebrow: "Oktatóvideók",
     title: "Már az első naptól egyszerű.",
     subtitle: "Világos útmutatás a telepítéshez, a mindennapi használathoz és a speciális beállításokhoz.",

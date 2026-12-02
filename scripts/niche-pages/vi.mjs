@@ -97,7 +97,7 @@ export default {
           "title": "Ai đã mở, lúc nào. Minh bạch hoàn toàn.",
           "text": "Lịch sử ra vào cho biết ai đã mở và vào lúc nào, giúp minh bạch và kiểm soát đối với khách, nhân viên và nhà cung cấp.",
           "tags": [
-            "90 ngày gần nhất"
+            "Lượt ra vào gần đây"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Lịch sử mở cổng. Kiểm soát và minh bạch.",
-          "text": "Xem ai đã mở cổng và vào lúc nào, trong 90 ngày gần nhất.",
+          "text": "Xem ai đã mở cổng và vào lúc nào trong lịch sử ra vào gần đây.",
           "tags": [
-            "90 ngày gần nhất",
+            "Lịch sử gần đây",
             "Ai và khi nào"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Tiện lợi và an toàn hơn. Mỗi ngày.",
-          "text": "Lịch sử ra vào 90 ngày gần nhất cho bạn thấy ai đã mở gara và vào lúc nào.",
+          "text": "Lịch sử ra vào gần đây cho bạn thấy ai đã mở gara và vào lúc nào.",
           "tags": [
             "Lịch sử ra vào",
-            "90 ngày"
+            "Ai và khi nào"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Minh bạch hơn cho ban quản trị",
           "text": "Lịch sử ra vào cho ban quản trị hoặc công ty quản lý thấy ai đã mở và vào lúc nào.",
           "tags": [
-            "90 ngày gần nhất",
+            "Lượt ra vào gần đây",
             "Công ty quản lý"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Mỗi lần mở đều có tên và thời gian",
           "text": "Bạn có thể kiểm tra lại ai đã vào tầng, kho hay bãi xe, phục vụ kiểm soát và minh bạch.",
           "tags": [
-            "90 ngày gần nhất",
+            "Lượt ra vào gần đây",
             "Ai và khi nào"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kiểm soát",
             "Vận hành",
-            "90 ngày gần nhất"
+            "Lượt ra vào gần đây"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Biết ai đã vào và vào lúc nào.",
           "text": "Mỗi lần mở đều được ghi lại kèm tên người dùng và thời gian, nên câu hỏi về một lần ghé thăm được trả lời bằng lịch sử, không phải bằng hình ảnh giám sát.",
           "tags": [
-            "90 ngày gần nhất",
+            "Lịch sử gần đây",
             "Tên và thời gian"
           ]
         },

@@ -97,7 +97,7 @@ export default {
           "title": "Tko je otvorio i kada. Sve je transparentno.",
           "text": "Povijest ulazaka pokazuje tko je otvorio i kada, što vam daje transparentnost i kontrolu nad gostima, osobljem i dobavljačima.",
           "tags": [
-            "Posljednjih 90 dana"
+            "Nedavni ulasci"
           ]
         },
         {
@@ -389,9 +389,9 @@ export default {
         {
           "icon": "history",
           "title": "Povijest otvaranja. Kontrola i transparentnost.",
-          "text": "Vidite tko je i kada otvorio vrata u posljednjih 90 dana.",
+          "text": "Vidite tko je i kada otvorio vrata u povijesti nedavnih ulazaka.",
           "tags": [
-            "90 dana unatrag",
+            "Nedavna povijest",
             "Tko i kada"
           ]
         }
@@ -529,10 +529,10 @@ export default {
         {
           "icon": "history",
           "title": "Praktičnije i sigurnije. Svaki dan.",
-          "text": "Povijest ulazaka za posljednjih 90 dana pokazuje tko je otvorio garažu i kada.",
+          "text": "Povijest nedavnih ulazaka pokazuje tko je otvorio garažu i kada.",
           "tags": [
             "Povijest ulazaka",
-            "90 dana"
+            "Tko i kada"
           ]
         }
       ],
@@ -774,7 +774,7 @@ export default {
           "title": "Više transparentnosti za predstavnika suvlasnika",
           "text": "Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je otvorio i kada.",
           "tags": [
-            "90 dana unatrag",
+            "Nedavna povijest",
             "Upravitelj zgrade"
           ]
         },
@@ -925,7 +925,7 @@ export default {
           "title": "Svako otvaranje ima ime i vrijeme",
           "text": "Naknadno možete provjeriti tko je ušao na kat, u spremište ili na parkiralište, radi kontrole i transparentnosti.",
           "tags": [
-            "Posljednjih 90 dana",
+            "Nedavni ulasci",
             "Tko i kada"
           ]
         }
@@ -1169,7 +1169,7 @@ export default {
           "tags": [
             "Kontrola",
             "Operativa",
-            "Posljednjih 90 dana"
+            "Nedavni ulasci"
           ]
         },
         {
@@ -1313,7 +1313,7 @@ export default {
           "title": "Znate tko je ušao i kada.",
           "text": "Svako otvaranje bilježi se s imenom korisnika i vremenom, pa se odgovor na pitanje o posjetu nalazi u povijesti, a ne u snimkama kamera.",
           "tags": [
-            "90 dana unatrag",
+            "Nedavna povijest",
             "Ime i vrijeme"
           ]
         },
