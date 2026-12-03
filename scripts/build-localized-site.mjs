@@ -86,16 +86,12 @@ function rewriteNicheInternalLinks($, locale) {
     if (link.is('.btn')) link.remove(); else link.replaceWith(link.contents());
   });
 }
-// While the WIFIGATE Host page is hidden, the homepage Host plan keeps its
-// description without links to the page: the artwork stays as artwork and
-// the Explore button goes.
-function unlinkHomeHostPlan($) {
-  $('.guest-invites__cta').remove();
-  $('.business-plan--host a.business-plan__media').each((_, node) => {
-    const art = $(node), attributes = { ...node.attribs };
-    delete attributes.href; delete attributes.tabindex;
-    art.replaceWith($('<div>').attr(attributes).append(art.contents()));
-  });
+// While the WIFIGATE Host page is hidden, the homepage shows WIFIGATE Manager
+// alone (owner request, 3 December 2026): the Host plan card goes in every
+// language and the plans list switches to its single-plan layout.
+function hideHomeHostPlan($) {
+  $('.business-plan--host, .guest-invites__cta').remove();
+  $('.business-plans').addClass('business-plans--single');
 }
 function getCircularAdjacentNiches(currentKey) {
   return circularNiches(NICHE_DEFINITIONS, currentKey);
@@ -154,7 +150,7 @@ async function buildHomePages(homeData) {
     // Each feature card links to its own page through its small arrow only.
     installFeatureArrows($, { pages: Object.fromEntries(Object.entries(featureCardPages(AUTO_OPEN_PAGE_KEY)).map(([card, key]) => [card, buildPagePath(locale, key)])) });
     applyHomeSceneMedia($, { scene: homeData.sceneMedia.get('homepage-montage'), assetPrefix: buildAssetPrefix(locale, 'home'), copy: copy.hero.media });
-    if (isPageHidden(guestInvitesPageKey)) unlinkHomeHostPlan($);
+    if (isPageHidden(guestInvitesPageKey)) hideHomeHostPlan($);
     else $('.guest-invites__cta, .business-plan--host .business-plan__media').attr('href', buildPagePath(locale, guestInvitesPageKey));
     $('.business-plan__cta, .business-plan--manager .business-plan__media').attr('href', buildPagePath(locale, MANAGER_PAGE_KEY));
     for (const id of ['host', 'manager']) {

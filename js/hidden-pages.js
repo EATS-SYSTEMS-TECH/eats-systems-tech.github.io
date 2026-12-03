@@ -14,7 +14,8 @@
 // on too, in the app's next build.
 //
 // The WIFIGATE Host key also hides the Host card and plan picker option in
-// the shop (scripts/shop-pages.mjs).
+// the shop (scripts/shop-pages.mjs), and the Host plan card on the homepage,
+// which then shows WIFIGATE Manager alone (scripts/build-localized-site.mjs).
 export const HIDDEN_PAGE_KEYS = Object.freeze(["wifigate-host"]);
 
 export const isPageHidden = (pageKey) => HIDDEN_PAGE_KEYS.includes(pageKey);

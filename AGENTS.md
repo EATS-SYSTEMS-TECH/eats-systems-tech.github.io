@@ -46,6 +46,9 @@ dashboard bundle read it. While a key is listed, the page and its old aliases
 redirect to each locale's home page, and no menu, page, shop card, dashboard
 link, 404 page, `llms.txt` or sitemap entry leads to it. The same Host key
 also hides the catalog card and the Host option on both shop product pages.
+On 3 December 2026 the owner asked to hide the homepage Host plan card too, in
+every language: while the key is listed the homepage shows WIFIGATE Manager
+alone.
 To restore the marketing page and the shop offer, remove the key, run
 `npm run build:locales` and `npm run build:api`, and give the rebuilt
 dashboard bundle a new `?v=`. The mobile app hides its own link to the page

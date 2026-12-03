@@ -102,6 +102,9 @@ for (const localeFile of localeFiles) {
     if ($(".guest-invites__cta").length || $(`a[href="${homePath}wifigate-host/"]`).length) {
       report(locale, "links to the hidden WIFIGATE Host page");
     }
+    if ($(".business-plan--host").length || /WIFIGATE Host/.test($("#main-content").text())) {
+      report(locale, "shows the hidden WIFIGATE Host plan");
+    }
   } else if ($(".guest-invites__cta").attr("href") !== `${homePath}wifigate-host/`) {
     report(locale, "Host CTA is not locale-aware");
   }

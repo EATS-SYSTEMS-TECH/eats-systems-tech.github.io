@@ -1243,8 +1243,44 @@ html[dir="rtl"] .home-en .business-plan__art-letter {
   transform: none;
 }
 
+/* A single plan (WIFIGATE Manager while Host is hidden) spans the row: its
+   artwork beside its copy, stacking on narrow screens. */
+.home-en .business-plans--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-en .business-plans--single .business-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-content: start;
+  justify-items: start;
+}
+
+.home-en .business-plans--single .business-plan > * {
+  grid-column: 2;
+}
+
+.home-en .business-plans--single .business-plan > .business-plan__media {
+  grid-column: 1;
+  grid-row: 1 / span 7;
+  margin-bottom: 0;
+}
+
+.home-en .business-plans--single .business-plan:not(:last-child) {
+  padding-inline-end: 0;
+}
+
 /* Stacked plans divide with a top rule instead of a side rule. */
 @media (max-width: 900px) {
+  .home-en .business-plans--single .business-plan {
+    display: flex;
+  }
+
+  .home-en .business-plans--single .business-plan > .business-plan__media {
+    margin-bottom: 1.75rem;
+  }
+
   .home-en .business-plans__header {
     margin-bottom: 2.5rem;
   }
