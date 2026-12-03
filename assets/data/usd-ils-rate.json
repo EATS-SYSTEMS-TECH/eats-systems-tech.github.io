@@ -1,8 +1,8 @@
 {
   "base": "USD",
   "quote": "ILS",
-  "rate": 3.257,
+  "rate": 3.258,
   "unit": 1,
-  "lastUpdate": "2026-12-01T13:22:05.749Z",
+  "lastUpdate": "2026-12-02T13:22:07.817Z",
   "source": "https://www.boi.org.il/PublicApi/GetExchangeRate?key=USD"
 }
