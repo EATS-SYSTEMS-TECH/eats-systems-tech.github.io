@@ -11,7 +11,7 @@ export const privacy = {
     title: "Privacy Policy",
     subtitle:
       "This Privacy Policy explains what personal data WIFIGATE processes, why, with whom it is shared, how long it is kept, and the choices and rights you have.",
-    updated: "Effective date: December 2, 2026",
+    updated: "Effective date: December 3, 2026",
     owner: "Operator: EATS SYSTEMS TECH",
     sections: [
       {
@@ -29,7 +29,7 @@ export const privacy = {
           {
             list: [
               "We do not sell personal data, we do not show advertising, and the app does not collect advertising identifiers.",
-              "The gate controller works over Bluetooth Low Energy and has no internet connection. The residents, guests and access history stored on a controller stay on that controller and are not sent to us.",
+              "The gate controller works over Bluetooth Low Energy. It connects to the internet only if its administrator connects it to WIFIGATE Manager over Wi‑Fi. Otherwise, the residents, guests and access history stored on a controller stay on that controller and are not sent to us.",
               "Personal data you keep in the app is stored on your phone in encrypted form.",
               "Our servers receive only what is needed to run your account, the web portal and firmware updates, and usage statistics that contain no advertising identifiers.",
               "You can delete your account at any time in the app, on the website or by email, as described in section 11.",
@@ -42,7 +42,7 @@ export const privacy = {
         title: "3. Our role and the role of gate administrators",
         blocks: [
           "For account data, app usage statistics, firmware-update requests, the website and the web portal, EATS SYSTEMS TECH is the controller of your personal data.",
-          "A gate controller is managed by its administrator, such as a property owner, building committee, property manager or business. The administrator decides who is enrolled on the controller, what details are recorded about them and how long people keep access. For the data stored on a controller, the administrator is responsible for having a lawful basis, informing the people concerned and responding to their requests. We provide the technology, but we have no access to the data stored on a controller.",
+          "A gate controller is managed by its administrator, such as a property owner, building committee, property manager or business. The administrator decides who is enrolled on the controller, what details are recorded about them and how long people keep access. For the data stored on a controller, the administrator is responsible for having a lawful basis, informing the people concerned and responding to their requests. We provide the technology. Unless the administrator connects the controller to WIFIGATE Manager, we have no access to the data stored on it. If it is connected, the people the administrator authorises in the Manager account can view and manage that data through our servers, including exporting the access history and opening the gate remotely.",
         ],
       },
       {
@@ -181,7 +181,7 @@ export const privacy = {
     title: "מדיניות פרטיות",
     subtitle:
       "מדיניות פרטיות זו מסבירה איזה מידע אישי WIFIGATE מעבדת, לשם מה, עם מי הוא משותף, כמה זמן הוא נשמר, ואילו בחירות וזכויות עומדות לרשותכם.",
-    updated: "תאריך תחילה: 2 בדצמבר 2026",
+    updated: "תאריך תחילה: 3 בדצמבר 2026",
     owner: "המפעילה: EATS SYSTEMS TECH",
     sections: [
       {
@@ -199,7 +199,7 @@ export const privacy = {
           {
             list: [
               "איננו מוכרים מידע אישי, איננו מציגים פרסומות, והאפליקציה אינה אוספת מזהי פרסום.",
-              "בקר השער פועל באמצעות Bluetooth Low Energy ואין לו חיבור לאינטרנט. הדיירים, האורחים והיסטוריית הכניסות השמורים בבקר נשארים בבקר ואינם נשלחים אלינו.",
+              "בקר השער פועל ב־Bluetooth Low Energy. הוא מתחבר לאינטרנט רק אם המנהל שלו מחבר אותו ל־WIFIGATE Manager דרך Wi‑Fi. אחרת, הדיירים, האורחים ויומן הכניסות שנשמרים בבקר נשארים בו ולא נשלחים אלינו.",
               "מידע אישי שאתם שומרים באפליקציה נשמר בטלפון שלכם בצורה מוצפנת.",
               "השרתים שלנו מקבלים רק את מה שנדרש להפעלת החשבון, הפורטל ועדכוני הקושחה, וכן סטטיסטיקות שימוש שאינן כוללות מזהי פרסום.",
               "תוכלו למחוק את החשבון בכל עת באפליקציה, באתר או בדוא\"ל, כמתואר בסעיף 11.",
@@ -212,7 +212,7 @@ export const privacy = {
         title: "3. התפקיד שלנו ותפקיד מנהלי השערים",
         blocks: [
           "לגבי נתוני חשבון, סטטיסטיקות שימוש באפליקציה, בקשות לעדכון קושחה, האתר והפורטל, EATS SYSTEMS TECH היא בעלת השליטה במידע האישי שלכם.",
-          "בקר שער מנוהל על ידי המנהל שלו, כגון בעל הנכס, ועד הבית, חברת הניהול או העסק. המנהל מחליט מי רשום בבקר, אילו פרטים נשמרים עליו ולכמה זמן ניתנת לו גישה. לגבי המידע השמור בבקר, המנהל אחראי לקיומו של בסיס חוקי, ליידוע האנשים הנוגעים בדבר ולמענה לבקשותיהם. אנחנו מספקים את הטכנולוגיה, אך אין לנו גישה למידע השמור בבקר.",
+          "בקר שער מנוהל על ידי המנהל שלו, כגון בעל הנכס, ועד הבית, חברת הניהול או העסק. המנהל מחליט מי רשום בבקר, אילו פרטים נשמרים עליו ולכמה זמן ניתנת לו גישה. לגבי המידע השמור בבקר, המנהל אחראי לקיומו של בסיס חוקי, ליידוע האנשים הנוגעים בדבר ולמענה לבקשותיהם. אנחנו מספקים את הטכנולוגיה. כל עוד המנהל לא חיבר את הבקר ל־WIFIGATE Manager, אין לנו גישה למידע שנשמר בו. אם הוא מחובר, מי שהמנהל הרשה בחשבון ה־Manager יכול לצפות במידע הזה ולנהל אותו דרך השרתים שלנו, כולל ייצוא יומן הכניסות ופתיחת השער מרחוק.",
         ],
       },
       {
