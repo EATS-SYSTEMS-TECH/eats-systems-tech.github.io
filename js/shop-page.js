@@ -14,8 +14,17 @@ document.addEventListener("click", (event) => {
   window.WIFIGATE_CART.open();
 });
 
+// A catalog card's dots switch between its product photo and its line artwork.
+document.addEventListener("click", (event) => {
+  const dot = event.target.closest("[data-shop-slide]");
+  if (!dot) return;
+  const media = dot.closest(".shop-product-card__media"), index = Number(dot.dataset.shopSlide);
+  media.querySelectorAll(".shop-product-card__slide").forEach((slide, position) => { slide.hidden = position !== index; });
+  media.querySelectorAll("[data-shop-slide]").forEach((button) => button.setAttribute("aria-pressed", String(button === dot)));
+});
+
 // The 3D view's bundle sits next to this script; it loads only on demand.
-const shop3dModule = new URL("shop-3d.bundle.js?v=20261109b", document.currentScript?.src || location.href);
+const shop3dModule = new URL("shop-3d.bundle.js?v=20261203lines1", document.currentScript?.src || location.href);
 
 // Product photos open in a full-screen viewer. Clicking the photo zooms in at
 // that point and moving the pointer pans across it; arrows and swipes switch

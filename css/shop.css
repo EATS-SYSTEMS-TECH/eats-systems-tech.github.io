@@ -111,6 +111,124 @@
 .shop-product-card:hover .shop-product-card__media img {
   transform: scale(1.025);
 }
+/* Product line artwork: the WIFIGATE label, the line's two-letter code as a
+   large outline cropped at the far corner, and the line's tag; same
+   composition as the subscription cards. */
+/* Catalog cards: a shorter stage, the photo first and the line artwork second. */
+.shop-product-card--line .shop-product-card__media {
+  aspect-ratio: 2 / 1;
+  border-block-end: 1px solid #eceef0;
+}
+.shop-product-card__slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.shop-product-card__slide[hidden] {
+  display: none;
+}
+.shop-product-card__dots {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 8px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+.shop-product-card__dots button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.shop-product-card__dots button::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 50%;
+  background: #c5cad0;
+  transition: background 200ms ease, width 200ms ease;
+}
+.shop-product-card__dots button[aria-pressed="true"]::before {
+  width: 18px;
+  border-radius: 4px;
+  background: var(--line-accent, #151719);
+}
+.shop-product-card__dots button:focus-visible {
+  outline: 2px solid #1265e8;
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+.shop-line-art {
+  display: block;
+  background: #fff;
+  color: #151719;
+  text-decoration: none;
+}
+.shop-line-art__label {
+  position: absolute;
+  inset-block-start: 26px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.shop-line-art__label::before {
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-accent, #151719);
+}
+.shop-line-art__code {
+  position: absolute;
+  right: -0.04em;
+  inset-block-end: -0.22em;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-family: "Space Grotesk", "DM Sans", Arial, sans-serif;
+  font-size: clamp(150px, 16vw, 230px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  -webkit-text-stroke: 2px #d1d5db;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.shop-product-card:hover .shop-line-art__code {
+  transform: translateY(-6px);
+}
+.shop-line-art__tag {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 28px;
+  inset-block-end: 36px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.shop-main[dir="rtl"] .shop-line-art__label {
+  right: 28px;
+  left: auto;
+  flex-direction: row-reverse;
+}
+.shop-main[dir="rtl"] .shop-line-art__code {
+  right: auto;
+  left: -0.04em;
+}
+.shop-shutters .shop-divider h2 {
+  margin: 0;
+  font: inherit;
+}
 .shop-product-card__body {
   display: flex;
   flex: 1;
@@ -652,6 +770,54 @@ body.shop-viewer-open {
   color: #626a70;
   font-size: 15px;
   line-height: 1.85;
+}
+.shop-product-info__headline {
+  margin: 14px 0 0;
+  color: #151719;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+}
+.shop-product-info__headline + .shop-product-info__description {
+  margin-block-start: 10px;
+}
+.shop-product-info__limits {
+  margin-block: 18px 22px;
+}
+.shop-product-info__benefits {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  color: #2f363d;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.shop-product-info__benefits li {
+  position: relative;
+  padding-inline-start: 22px;
+}
+.shop-product-info__benefits li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  inset-block-start: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-accent, #151719);
+}
+.shop-product-info__note {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f7f8f9;
+  color: #3c4653;
+  font-size: 14px;
+  line-height: 1.7;
 }
 .shop-availability {
   margin-block: 0 28px;
@@ -1296,6 +1462,9 @@ body.shop-viewer-open {
   .shop-business-card__letter {
     font-size: 210px;
   }
+  .shop-line-art__code {
+    font-size: 150px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop-product-card__media,
@@ -1308,13 +1477,15 @@ body.shop-viewer-open {
   .shop-product-card,
   .shop-business-card,
   .shop-business-card__letter,
+  .shop-line-art__code,
   .shop-actions__details,
   .shop-actions__cart {
     transition: none;
   }
   .shop-product-card:hover,
   .shop-business-card:hover,
-  .shop-business-card:hover .shop-business-card__letter {
+  .shop-business-card:hover .shop-business-card__letter,
+  .shop-product-card:hover .shop-line-art__code {
     transform: none;
   }
 }

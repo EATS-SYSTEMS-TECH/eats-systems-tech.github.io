@@ -6,7 +6,11 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-const products = ["wifigate", "wifigate-roller-shutter"];
+// The six product lines in catalog order; Roller shutter is last, after a divider.
+const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-roller-shutter"];
+const controllers = products.slice(0, 5);
+// The offline line takes no subscription and has no plan picker.
+const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
 
@@ -57,7 +61,10 @@ async function assertSharedCatalog(page, locale, width, product) {
     "Catalog cards navigate to details; only the detail has a single add-to-cart control");
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
-  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), product && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
+  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), product && !offline.has(product) && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
+  assert.equal(await page.locator(".shop-plan-picker").count(), product && !offline.has(product) ? 1 : 0, "Only online product pages offer plans");
+  if (offline.has(product)) assert.equal(await page.locator(".shop-product-info__note").isVisible(), true, "The offline line explains why it has no plans");
+  assert.doesNotMatch(mainText, /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
   if (!product) {
     await page.locator("[data-business='manager'] [data-shop-cart]").evaluate((element) => element.click());
     assert.equal(await page.locator(".site-cart__drawer").isVisible(), true, "Add to cart opens the cart");
@@ -91,10 +98,28 @@ async function assertSharedCatalog(page, locale, width, product) {
   const brokenImages = await page.locator(".shop-main img").evaluateAll((images) =>
     images.filter((image) => !image.getAttribute("src") || !image.complete || !image.naturalWidth).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
-  if (!product || product === "wifigate-roller-shutter")
-    assert.ok(await page.locator(product ? ".shop-product-detail img[src$='wifigate-roller-shutter.webp']" : "[data-product='wifigate-roller-shutter'] img").count(), "Roller shutter shows its panel photo");
-  if (!product || product === "wifigate")
-    assert.ok(await page.locator(product ? ".shop-product-detail img" : "[data-product='wifigate'] img").count(), "WIFIGATE keeps its real product photo");
+  if (!product) {
+    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one product photo");
+    for (const id of products) {
+      const card = page.locator(`.shop-product-card[data-product='${id}']`);
+      const photo = card.locator(".shop-product-card__slide").first(), art = card.locator(".shop-line-art");
+      assert.equal(await photo.isVisible(), true, `${id}: the product photo is shown first`);
+      assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the photo`);
+      await card.locator("[data-shop-slide='1']").click();
+      assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
+      assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
+      assert.equal(await photo.isVisible(), false, `${id}: the photo steps aside`);
+      assert.equal(await card.locator("[data-shop-slide='1']").getAttribute("aria-pressed"), "true");
+      await card.locator("[data-shop-slide='0']").click();
+      assert.equal(await photo.isVisible(), true, `${id}: the first dot brings the photo back`);
+    }
+  }
+  if (product === "wifigate-roller-shutter")
+    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-roller-shutter.webp']").count(), "Roller shutter shows its panel photo");
+  if (controllers.includes(product)) {
+    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-product-v3.webp']").count(), "Controller lines keep the real controller photo");
+    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-enclosure.webp']").count(), "Controller lines show the enclosure photo");
+  }
   assert.equal(await page.locator(".language-selector__option").count(), SITE_LANGUAGES.length);
   for (const { code } of SITE_LANGUAGES)
     assert.equal(await page.locator(`.language-selector__option[data-lang='${code}']`).getAttribute("href"), shopPath(code, product),
@@ -125,15 +150,24 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
         try {
           await assertSharedCatalog(page, locale, width, product);
           if (!product) {
-            assert.equal(await page.locator(".shop-grid .shop-product-card").count(), 2);
+            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Six cards in catalog order");
+            assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), controllers);
+            assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), ["wifigate-roller-shutter"], "Roller shutter sits in its own section");
             for (const id of products) {
               const card = page.locator(`.shop-product-card[data-product='${id}']`);
               assert.ok(await card.locator(`a[href='${shopPath(locale, id)}']`).count(), "Cards lead to their dedicated product details");
             }
+            // The divider heading sits between the last controller line and Roller shutter.
+            const [lastController, divider, shutter] = await Promise.all([
+              page.locator(".shop-product-card[data-product='wifigate-stay']").boundingBox(),
+              page.locator(".shop-shutters .shop-divider #shop-shutters-title").boundingBox(),
+              page.locator(".shop-product-card[data-product='wifigate-roller-shutter']").boundingBox(),
+            ]);
+            assert.ok(lastController.y + lastController.height <= divider.y && divider.y + divider.height <= shutter.y, "The divider separates Roller shutter from the controller lines");
+            assert.match(await page.locator("#shop-shutters-title").innerText(), locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i);
             if (width === 1440) {
-              const cards = await page.locator(".shop-product-card").all();
-              const [first, second] = await Promise.all(cards.map((card) => card.boundingBox()));
-              assert.ok(Math.abs(first.y - second.y) < 2, "Desktop catalog has an aligned product grid");
+              const boxes = await Promise.all(controllers.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
+              assert.ok(Math.abs(boxes[0].y - boxes[1].y) < 2 && Math.abs(boxes[2].y - boxes[3].y) < 2, "Desktop catalog has an aligned product grid");
             }
           } else {
             assert.equal(await page.locator(".shop-product-detail").getAttribute("data-product"), product);

@@ -8,7 +8,11 @@ const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 // Controllers can be reserved through /reservations/; subscriptions are passed
 // to the team with the reservation.
 export const CART_CATALOG = Object.freeze([
-  { id: "wifigate", name: "WIFIGATE", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-private-home", name: "WIFIGATE Private home", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-building", name: "WIFIGATE Building", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-sensitive-area", name: "WIFIGATE Sensitive area", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-work", name: "WIFIGATE Work", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-stay", name: "WIFIGATE Stay", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", kind: "controller", max: 50, image: "/assets/img/shop/3d/roller-front.webp" },
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
@@ -16,7 +20,7 @@ export const CART_CATALOG = Object.freeze([
 
 export const cartProduct = (id) => CART_CATALOG.find((product) => product.id === id);
 
-// Cookie value: "wifigate:2,wifigate-host:1", in catalog order.
+// Cookie value: "wifigate-building:2,wifigate-manager:1", in catalog order.
 function serialize(items) {
   return CART_CATALOG
     .map(({ id }) => items.find((item) => item.productId === id))

@@ -16,7 +16,7 @@ import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailS
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
 import { wifigateLinkLocales } from './wifigate-link-locales.mjs';
-import { SHOP_PAGE_KEYS, getShopPageContent, businessArtworkTag } from './shop-pages.mjs';
+import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, getShopPageContent, businessArtworkTag } from './shop-pages.mjs';
 import { BRAND_ID, ORGANIZATION_ID, SHARE_IMAGE, setPageMeta, webPageNode, breadcrumbNode, faqNode } from './seo.mjs';
 import { readSceneManifest, applyHomeSceneMedia, applyNicheSceneMedia } from './scene-media.mjs';
 import { readLineHeroFrames } from './line-hero-frames.mjs';
@@ -428,10 +428,14 @@ async function buildShopPages(homeData) {
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);
     const crumbs = [{ name: contentLocale === 'he' ? 'בית' : 'Home', url: buildPageUrl(contentLocale) }, { name: contentLocale === 'he' ? 'חנות' : 'Shop', url: buildPageUrl(contentLocale, 'shop') }];
     if (content.product) crumbs.push({ name: content.product.name, url });
-    const image = content.product?.image ? { url: siteOrigin + content.product.image, width: 1254, height: 1254, alt: content.product.name } : undefined;
+    const image = content.product?.image ? { url: siteOrigin + content.product.image, width: content.product.width, height: content.product.height, alt: content.product.name } : undefined;
     setPageMeta($, { url, title: content.title, description: content.description, locale: contentLocale, robots: 'index, follow', alternates: alternatesFor(homeData.localeOptions.filter(item => ['en', 'he'].includes(item.code)), key), image,
       graph: [webPageNode({ url, title: content.title, description: content.description, locale: content.contentLang, image, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
+  }
+  // Retired product pages forward to the shop in the same language and leave the sitemap.
+  for (const { code: locale } of homeData.localeOptions) for (const key of RETIRED_SHOP_PAGE_KEYS) {
+    await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, 'shop'), buildPageUrl(locale, 'shop')));
   }
   return ['en', 'he'].flatMap(locale => SHOP_PAGE_KEYS.map(key => ({ loc: buildPageUrl(locale, key), changefreq: 'monthly', priority: '0.6' })));
 }

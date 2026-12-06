@@ -108,7 +108,11 @@ async function buildRollerPanel(assets) {
   return { group, size: width, dimensions: { width, height, depth } };
 }
 
-const MODELS = { "wifigate": buildEnclosure, "wifigate-roller-shutter": buildRollerPanel };
+// The five controller lines share the controller enclosure.
+const MODELS = {
+  "wifigate-private-home": buildEnclosure, "wifigate-building": buildEnclosure, "wifigate-sensitive-area": buildEnclosure,
+  "wifigate-work": buildEnclosure, "wifigate-stay": buildEnclosure, "wifigate-roller-shutter": buildRollerPanel,
+};
 
 // Dimension lines for a centred box of the given size, in the model's own
 // frame so they turn with it: width along a bottom edge, height up a vertical

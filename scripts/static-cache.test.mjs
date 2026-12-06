@@ -31,7 +31,7 @@ function basic(body, type, extra = {}) {
 }
 
 test("only public static files qualify; code needs a version", () => {
-  for (const path of ["css/styles.css?v=1", "js/shop-page.js?v=20261109b", "js/shop-3d.bundle.js?v=2", "fonts/inter.woff2", "assets/img/logo.webp", "assets/img/shop/3d/roller-front.webp?v=3", "favicon-32x32.png", "logo-1024.png"]) {
+  for (const path of ["css/styles.css?v=1", "js/shop-page.js?v=20261203lines1", "js/shop-3d.bundle.js?v=20261203lines1", "fonts/inter.woff2", "assets/img/logo.webp", "assets/img/shop/3d/roller-front.webp?v=3", "favicon-32x32.png", "logo-1024.png"]) {
     assert.ok(eligibleStatic(get(path), base), path);
   }
   for (const [path, init] of [
@@ -133,7 +133,7 @@ test("a failed network answer passes through and the entry limit evicts the olde
 
 test("sign-in and private app pages are recognised in every locale folder", () => {
   for (const page of ["login/", "he/login/", "zh-hans/login/", "dashboard/", "manager/", "pay/", "reservations/", "work/", "he/dashboard/?x=1"]) assert.equal(isPrivatePage(base + page, base), true, page);
-  for (const page of ["", "he/", "wifigate-manager/", "he/wifigate-host/", "shop/", "he/shop/wifigate/", "payments-info/", "https://example.com/login/", ""]) assert.equal(isPrivatePage(page.startsWith("http") ? page : base + page, base), false, page);
+  for (const page of ["", "he/", "wifigate-manager/", "he/wifigate-host/", "shop/", "he/shop/wifigate-building/", "payments-info/", "https://example.com/login/", ""]) assert.equal(isPrivatePage(page.startsWith("http") ? page : base + page, base), false, page);
   assert.equal(isPrivatePage("", base), false);
 });
 

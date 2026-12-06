@@ -4,29 +4,95 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
+// The six WIFIGATE product lines, in catalog order. The five controller lines
+// share the controller photos and the 3D enclosure; Roller shutter has its own
+// panel and is listed last, after a divider. `code` is the line's two-letter
+// tag from the factory flasher; `accent` colours its line artwork.
+const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
+
 export const SHOP_PRODUCTS = [
-  { id: "wifigate", name: "WIFIGATE", image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
+  { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", ...CONTROLLER_MEDIA },
+  { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
+  { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
+  { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
+  { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
 export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id }) => `shop/${id}`)];
 
+// The former generic product page; it now forwards to the shop in every language.
+export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
+
+// Per-line copy. Limits are shown as facts; benefits as the product page list.
+const LINES = {
+  en: {
+    privateHome: { tag: "For private homes", headline: "Come home. Your entrance opens automatically.",
+      audience: "Your home gate opens by itself as you arrive, for everyone in the household, and for unlimited guests by link. No remote copies or SIM at the gate. No required subscription fees.",
+      limits: ["20 admins", "20 users", "Unlimited guests"],
+      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "One-time payment. No required subscription fees.", "No cellular service, Wi-Fi, or reception needed at the entrance."] },
+    building: { tag: "For residential buildings", headline: "The committee stops copying remotes.",
+      audience: "Residents can use the building’s systems from their phones. There is one payment per system, with no SIM and no per-resident charge.",
+      limits: ["20 admins", "1,000 users", "Unlimited guests"],
+      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "Easy user invitations", "Invite guests in one tap."] },
+    sensitiveArea: { tag: "For restricted rooms", headline: "Retire the code everyone knows.",
+      audience: "For the room where you must know who went in: only people you approved by name, a log of openings and denials, and local access that works even when the network goes down.",
+      limits: ["20 admins", "950 users", "Unlimited guests"],
+      benefits: ["Seamless automatic entry with Auto Open on compatible systems, once enabled, while your phone stays in your pocket.", "Names and phone numbers on the access list stay local.", "Open doors and manage permissions over Bluetooth. App sign-in uses a Google or Apple account with a verified email.", "Encrypted access communication with replay protection.", "Filter and export logged openings and denials.", "Personal invitations tied to an authorized user’s phone number.", "Guest invitations are issued by admins.", "Scheduled or manual lockdown blocks opening from the app."],
+      note: "Offline system. Subscription add-ons are unavailable." },
+    work: { tag: "For offices and businesses", headline: "Interview invites in one tap. No limit.",
+      audience: "Staff open with their phones, and candidates, clients and couriers get a link in one tap. No fobs, no shared code and no per-employee fee.",
+      limits: ["20 admins", "990 users", "Unlimited visitors"],
+      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Invite staff by link and revoke access in the app.", "Scheduled access links for interviews, clients and suppliers.", "Reception can invite visitors with guest invitation rights.", "Visitor history with visitor and inviter names."] },
+    stay: { tag: "For short stays", headline: "Your guest is on the way. So is their access.",
+      audience: "Every booking gets an entry link for its stay, with arrival directions. No key handover, no lockbox and no waiting up at night.",
+      limits: ["20 admins", "30 users", "Unlimited guests"],
+      benefits: ["A separate access link for each booking, from check-in to check-out.", "Private invitations use the guest’s phone number. Guests sign in to the app with Google or Apple.", "Directions, parking and unit details in the link.", "Cleaning staff use their phones, with access revocable in the app.", "One-time payment with no required subscription or per-booking fees."] },
+    rollerShutter: { tag: "For business roller shutters", headline: "Teams change. Your shutter stays yours.",
+      audience: "Your shop's roller shutter opens and closes from your team's phones. No remotes to copy, no key switch exposed outside, and a record of who opened and who closed.",
+      limits: ["20 admins", "500 users", "Unlimited guests"],
+      benefits: ["Authorized staff open and close from their phones near the shutter.", "Give each employee individual access without handing out keys or tracking copies.", "Temporary access links for technicians or suppliers during chosen hours.", "Opening and closing history by name and time."] },
+  },
+  he: {
+    privateHome: { tag: "לבית הפרטי", headline: "מגיעים הביתה. הכניסה נפתחת לבד.",
+      audience: "השער של הבית נפתח לבד כשאתם מגיעים, לכל בני הבית, ולאורחים ללא הגבלה, בקישור. בלי שכפול שלטים ובלי SIM בשער. דמי מנוי לא חובה.",
+      limits: ["20 מנהלים", "20 משתמשים", "אורחים ללא הגבלה"],
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "בלי לשתף אורחים ושליחים בקוד האינטרקום.", "קישור לאורחים ושליחים בוואטסאפ, עם הוראות הגעה ותוקף לבחירתכם.", "תשלום חד־פעמי, דמי מנוי לא חובה.", "בלי צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה."] },
+    building: { tag: "לבנייני מגורים", headline: "הוועד מפסיק לשכפל שלטים.",
+      audience: "מערכות הבניין בטלפון של הדיירים, בתשלום חד־פעמי למערכת. בלי SIM ובלי תשלום לדייר.",
+      limits: ["20 מנהלים", "1,000 משתמשים", "אורחים ללא הגבלה"],
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "בלי לשתף אורחים ושליחים בקוד האינטרקום.", "קישור לאורחים ושליחים בוואטסאפ, עם הוראות הגעה ותוקף לבחירתכם.", "הזמנת משתמשים פשוטה", "הזמנת אורחים בלחיצת כפתור."] },
+    sensitiveArea: { tag: "לחדרים מוגבלי גישה", headline: "סוף לקוד שכולם מכירים.",
+      audience: "לחדר שבו חייבים לדעת מי נכנס: רק מי שאישרתם בשמו, יומן פתיחות וסירובים והגדרת גישה מקומית שעובדת גם כשהרשת נופלת.",
+      limits: ["20 מנהלים", "950 משתמשים", "אורחים ללא הגבלה"],
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open במערכות תואמות, לאחר הפעלה, כשהטלפון נשאר בכיס.", "שמות ומספרי טלפון ברשימת מורשי הגישה נשמרים מקומית, ללא העלאה לענן.", "פתיחה וניהול הרשאות ב־Bluetooth. הכניסה לאפליקציה דורשת חשבון Google או Apple עם אימייל מאומת.", "תקשורת מוצפנת בפתיחה, עם הגנה מפני שידור חוזר (Replay Attack).", "יומן פתיחות וסירובים עם סינון וייצוא.", "הזמנה אישית למורשה לפי מספר הטלפון.", "רק מנהלים מזמינים אורחים.", "נעילה מתוזמנת או מיידית חוסמת פתיחה מהאפליקציה."],
+      note: "מערכת מקומית (Offline), ללא אפשרות לצרף מנוי." },
+    work: { tag: "למשרדים ולעסקים", headline: "מזמינים לראיון בלחיצה. בלי הגבלה.",
+      audience: "העובדים נכנסים מהטלפון, ומועמדים, לקוחות ושליחים מקבלים קישור בלחיצה. בלי תגים, בלי קוד משותף ובלי תשלום לעובד.",
+      limits: ["20 מנהלים", "990 משתמשים", "מבקרים ללא הגבלה"],
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "מזמינים עובדים בקישור ומסירים גישה באפליקציה.", "קישור מתוזמן לראיונות, לקוחות וספקים.", "צוות הקבלה מזמין מבקרים בהרשאת הזמנה.", "יומן מבקרים עם שם המבקר והמזמין."] },
+    stay: { tag: "לאירוח: צימרים ודירות נופש", headline: "האורח בדרך. הכניסה כבר אצלו.",
+      audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
+      limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
+      benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
+    rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "הצוות מתחלף. התריס נשאר שלכם.",
+      audience: "התריס של העסק נפתח ונסגר מהטלפון של הצוות. בלי שלטים לשכפל, בלי מתג מפתח חשוף בחוץ, ועם תיעוד של מי פתח ומי סגר.",
+      limits: ["20 מנהלים", "500 משתמשים", "אורחים ללא הגבלה"],
+      benefits: ["עובדים מורשים פותחים וסוגרים מהטלפון ליד התריס.", "גישה אישית לכל עובד, בלי לחלק מפתחות או לעקוב אחרי עותקים.", "קישור זמני לטכנאי או לספק בשעות שבחרתם.", "יומן פתיחות וסגירות לפי שם ושעה."] },
+  },
+};
+
 const COPY = {
   en: {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
-    products: "2 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
+    products: "6 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
-    facts: ["One-time purchase", "No subscription", "Up to 5,000 users"], useCasesLabel: "Use cases", useCases: ["Electric gates and parking barriers", "Garage doors and private parking", "Entry doors and magnetic locks", "Private homes", "Residential buildings", "Office buildings", "Sports facilities", "Storage units and lockers"], shutterFacts: ["For business and industry", "One-time purchase", "No subscription"], category: "Smart access controller", shutterCategory: "Business roller shutter controller",
-    description: "A smart controller for electric gates, garage doors and barriers. Open them from the WIFIGATE app, with no remote needed.",
-    shutterDescription: "A smart controller for electric roller shutters in shops, businesses and industrial buildings. Open and close them from the WIFIGATE app.",
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", planTitle: "Choose a plan", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
-    gateSpecs: [["Enclosure", "Sealed ABS box, IP67"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", "Up to 5,000 users and 20 admins"], ["Guest invites", "Unlimited"], ["History", "Recent entries"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
-    shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Push button, held with your fingerprint"], ["Safety", "Open and close cannot run together; releasing stops the shutter"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
-    overviewText: "Bring your electric gate, garage door or parking barrier into the WIFIGATE app. A dedicated controller connects everyday access to your phone.",
+    gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
+    slidesLabel: "Product images", slideController: "Controller and app", slidePanel: "Controller panel", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
+    shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Press and hold the button"], ["Safety", "Open and close cannot run together; releasing the button releases the command"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
     shutterOverview: "Bring your business's electric roller shutters into the WIFIGATE app. A dedicated controller, installed inside the business, lets you open and close the shutter from your phone.",
-    featureGate1: "Open compatible gates, garage doors and parking barriers from the WIFIGATE app.",
-    featureGate2: "Keep your access points together in one app.",
     featureShutter1: "Open and close the electric roller shutters of shops, warehouses and industrial buildings from the WIFIGATE app.",
     featureShutter2: "Manage the shutters from the same app as your business's other WIFIGATE systems.",
     compatibilityText: "The controller is installed alongside a compatible existing control system. Contact our team to check suitability for your installation.",
@@ -44,23 +110,18 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Residential buildings", "Offices", "Sports facilities", "Parking facilities", "And more…"],
     managerFeatures: ["All your systems in one place", "People and permissions management", "Complete access history"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore WIFIGATE controllers for gates, garage doors, barriers and electric roller shutters. Add them to your cart and send your order on WhatsApp.",
+    catalogDescription: "Explore the six WIFIGATE product lines: private homes, residential buildings, restricted rooms, offices, short stays and business roller shutters. Add them to your cart and send your order on WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
-    products: "2 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
+    products: "6 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
-    facts: ["תשלום חד־פעמי", "בלי מנוי", "עד 5,000 משתמשים"], useCasesLabel: "שימושים", useCases: ["שערים חשמליים ומחסומי חניה", "דלתות גראז׳ וחניות פרטיות", "דלתות כניסה ומנעולים מגנטיים", "בתים פרטיים", "בנייני מגורים", "בנייני משרדים", "מתקני ספורט", "מקומות אחסון ולוקרים"], shutterFacts: ["לעסקים ולתעשייה", "תשלום חד־פעמי", "בלי מנוי"], category: "בקר גישה חכם", shutterCategory: "בקר לתריסי גלילה לעסקים",
-    description: "בקר חכם לשערים חשמליים, לדלתות חניה ולמחסומים. פותחים באפליקציית WIFIGATE, בלי לחפש שלט.",
-    shutterDescription: "בקר חכם לתריסי גלילה חשמליים בחנויות, בעסקים ובמבני תעשייה. פותחים וסוגרים באפליקציית WIFIGATE.",
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", planTitle: "בחרו מסלול", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת התצוגה בתלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
-    gateSpecs: [["מארז", "קופסת ABS אטומה, IP67"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", "עד 5,000 משתמשים ו־20 מנהלים"], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "הכניסות האחרונות"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
-    shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לחצן בהחזקה עם טביעת אצבע"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור האצבע עוצר את התריס"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
-    overviewText: "מחברים את השער החשמלי, דלת החניה או המחסום לאפליקציית WIFIGATE. בקר ייעודי מביא את הפתיחה היומיומית לטלפון שלכם.",
+    gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
+    slidesLabel: "תמונות המוצר", slideController: "בקר ואפליקציה", slidePanel: "לוח הבקרים", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
+    shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לוחצים ומחזיקים את הלחצן"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור הלחצן משחרר את הפקודה"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     shutterOverview: "מחברים את תריסי הגלילה החשמליים של העסק לאפליקציית WIFIGATE. בקר ייעודי, שמותקן בתוך העסק, מאפשר לפתוח ולסגור את התריס מהטלפון.",
-    featureGate1: "פותחים שערים, דלתות חניה ומחסומים תואמים דרך אפליקציית WIFIGATE.",
-    featureGate2: "מרכזים את נקודות הגישה שלכם באפליקציה אחת.",
     featureShutter1: "פותחים וסוגרים תריסי גלילה חשמליים של חנויות, מחסנים ומבני תעשייה דרך אפליקציית WIFIGATE.",
     featureShutter2: "מנהלים את התריסים באותה אפליקציה עם שאר מערכות WIFIGATE של העסק.",
     compatibilityText: "הבקר מותקן לצד מערכת בקרה קיימת ותואמת. צרו קשר עם הצוות כדי לבדוק התאמה להתקנה שלכם.",
@@ -78,7 +139,7 @@ const COPY = {
     hostSegments: ["מלונות", "דירות נופש", "בתי הארחה", "חניות להשכרה", "שירותי אחסנה", "ועוד…"], managerSegments: ["בנייני מגורים", "משרדים", "מתקני ספורט", "חניונים", "ועוד…"],
     managerFeatures: ["כל המערכות במקום אחד", "ניהול אנשים והרשאות", "היסטוריית גישה מלאה"],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים את בקרי WIFIGATE לשערים, לדלתות חניה, למחסומים ולתריסים חשמליים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
+    catalogDescription: "מגלים את שישה קווי המוצר של WIFIGATE: לבית הפרטי, לבנייני מגורים, לחדרים מוגבלי גישה, למשרדים, לאירוח ולתריסי גלילה בעסקים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
   },
 };
 
@@ -89,7 +150,7 @@ const productPath = (locale, id) => localePath(locale, `shop/${id}`);
 // The product page image and the first listing card are the largest thing in
 // the first screen, so they load at once with high priority.
 function renderMedia(product, copy, { detail = false, first = false } = {}) {
-  const alt = product.id === "wifigate-roller-shutter" ? copy.shutterAlt : copy.overviewAlt;
+  const alt = product.shutter ? copy.shutterAlt : copy.overviewAlt;
   const eager = detail || first;
   return `<img src="${product.image}" alt="${alt}" width="${product.width}" height="${product.height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
 }
@@ -109,26 +170,52 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
   return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${renderCartButton(copy, productId, name)}${link}</div>`;
 }
 
-// Same order as copy.useCases; each links to its use-case page.
-const USE_CASE_PAGES = ["electric-gates", "garage-doors", "entry-doors-magnetic-locks", "private-homes", "residential-buildings", "office-buildings", "sports-facilities", "storage-lockers"];
-
-const renderUseCases = (locale, copy) => `<p class="shop-product-card__uses-label">${copy.useCasesLabel}</p><ul class="shop-product-card__uses" aria-label="${copy.useCasesLabel}">${copy.useCases.map((label, index) => `<li><a href="${localePath(locale, USE_CASE_PAGES[index])}">${label}</a></li>`).join("")}</ul>`;
-
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
 
+const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
+
+// The line artwork: the WIFIGATE label, the line's two-letter code as a large
+// outline cropped at the corner, and the line's tag. Same composition as the
+// subscription cards below.
+function renderLineArt(product, line) {
+  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span><span class="shop-line-art__tag">${line.tag}</span>`;
+}
+
+// Each card shows the product photo first and the line artwork second; the
+// dots switch between them (js/shop-page.js).
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
-  const shutter = product.id === "wifigate-roller-shutter";
+  const line = lineCopy(locale, product);
   const href = productPath(locale, product.id);
-  return `<article class="shop-product-card" data-product="${product.id}">
-    <a class="shop-product-card__media" href="${href}" tabindex="-1" aria-hidden="true">${renderMedia(product, copy, { first })}</a>
+  const slides = [
+    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
+    { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
+  ];
+  return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
+    <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">
-      <p class="shop-product-card__category">${shutter ? copy.shutterCategory : copy.category}</p>
       <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>
-      ${shutter ? `<p class="shop-product-card__description">${copy.shutterDescription}</p>` : renderUseCases(locale, copy)}
-      ${renderList("shop-product-card__facts", shutter ? copy.shutterFacts : copy.facts)}
+      <p class="shop-product-card__description">${line.headline}</p>
+      ${renderList("shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
+}
+
+// The five controller lines, then Roller shutter in its own section after a divider.
+function renderCatalog(locale, copy) {
+  const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
+  return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
+    <section class="shop-shutters" aria-labelledby="shop-shutters-title"><div class="shop-divider"><h2 id="shop-shutters-title"><span>${copy.shuttersEyebrow}</span></h2></div><div class="shop-grid">${shutters.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
+}
+
+// The controller specifications, with this line's user limits and, for an
+// offline line, no subscription.
+function lineSpecs(copy, product, line) {
+  return copy.gateSpecs.map(([label, value, ltr]) => {
+    if (label === copy.usersLabel) return [label, copy.userLimit(line.limits[0], line.limits[1])];
+    if (label === copy.subscriptionLabel && line.note) return [label, line.note];
+    return [label, value, ltr];
+  });
 }
 
 // Each subscription is marked by its initial: a large outline letter, cropped
@@ -187,10 +274,8 @@ const RESET_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" 
 const CUBE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7.4v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.8 7.6 12 12l8.2-4.4M12 12v9"/></svg>';
 
 // Products with a 3D model and the textures js/shop-3d.js dresses them in.
-const PRODUCT_3D = {
-  "wifigate": { label: "/assets/img/shop/3d/enclosure-label.webp" },
-  "wifigate-roller-shutter": { front: "/assets/img/shop/3d/roller-front.webp" },
-};
+const ENCLOSURE_3D = { label: "/assets/img/shop/3d/enclosure-label.webp" };
+const PRODUCT_3D = Object.fromEntries(SHOP_PRODUCTS.map(({ id, shutter }) => [id, shutter ? { front: "/assets/img/shop/3d/roller-front.webp" } : ENCLOSURE_3D]));
 
 // The 3D view opens in the photo viewer (js/shop-page.js loads three.js then).
 function render3dButton(product, copy) {
@@ -238,26 +323,33 @@ export function getShopPageContent(locale, productId = null) {
       title: copy.catalogTitle,
       description: copy.catalogDescription,
       contentLang,
-      main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div><div class="shop-grid">${SHOP_PRODUCTS.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>${renderBusiness(locale, copy)}`,
+      main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
     };
   }
-  const shutter = product.id === "wifigate-roller-shutter";
+  const { shutter } = product, line = lineCopy(locale, product);
+  const benefits = `<ul class="shop-product-info__benefits" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  // An offline line takes no subscription, so it has no plan to choose.
+  const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
+  const accordions = shutter
+    ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${renderAccordion(copy.specs, renderSpecs(copy.shutterSpecs), { open: true })}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
+    : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>`)}`;
   return {
     title: `${product.name} | ${locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop"}`,
-    description: `${shutter ? copy.shutterDescription : copy.description} ${copy.stockNote}`,
+    description: `${line.audience} ${copy.stockNote}`,
     contentLang,
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
-      <article class="shop-product-detail" data-product="${product.id}">
+      <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         <div class="shop-product-gallery"><div class="shop-product-gallery__main">${renderZoom(renderMedia(product, copy, { detail: true }), 0, copy)}${render3dButton(product, copy)}</div>${product.secondary ? `<figure class="shop-product-gallery__secondary">${renderZoom(`<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, 1, copy)}</figure>` : ""}<p class="shop-product-gallery__note">${copy.illustration}</p></div>
         ${renderViewer(product, copy, product.secondary ? 2 : 1)}
-        <div class="shop-product-info"><p class="shop-product-info__category">${shutter ? copy.shutterCategory : copy.category}</p><h1 dir="ltr">${product.name}</h1>${shutter ? `<p class="shop-product-info__description">${copy.shutterDescription}</p>` : ""}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info"><p class="shop-product-info__category">${line.tag}</p><h1 dir="ltr">${product.name}</h1><p class="shop-product-info__headline">${line.headline}</p><p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+          ${renderList("shop-product-card__facts shop-product-info__limits", line.limits)}
+          ${benefits}
           <div class="shop-availability"><p>${copy.stockNote}</p></div>
-          ${shutter ? "" : renderUseCases(locale, copy)}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>
-          ${renderPlanPicker(locale, copy)}
+          ${plans}
           ${renderCartButton(copy, product.id, product.name, "shop-purchase")}
-          <div class="shop-product-accordions">${renderAccordion(copy.overview, `<p>${shutter ? copy.shutterOverview : copy.overviewText}</p>`, { open: true })}${renderAccordion(copy.specs, renderSpecs(shutter ? copy.shutterSpecs : copy.gateSpecs), { open: true })}${renderAccordion(copy.features, `<ul><li>${shutter ? copy.featureShutter1 : copy.featureGate1}</li><li>${shutter ? copy.featureShutter2 : copy.featureGate2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${shutter ? copy.shutterCompatibility : copy.compatibilityText}</p>`)}${renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
+          <div class="shop-product-accordions">${accordions}${renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>
       </article>`,
   };

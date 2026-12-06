@@ -8,7 +8,7 @@ import { chromium } from "playwright-core";
 const origin = process.env.SITE_URL || "http://127.0.0.1:8010";
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "msedge", headless: true });
 try {
-  for (const path of ["/he/", "/he/shop/wifigate/", "/he/login/"]) {
+  for (const path of ["/he/", "/he/shop/wifigate-building/", "/he/login/"]) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     const errors = [];
