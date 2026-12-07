@@ -30,6 +30,7 @@ const hebrewLocationHeadlines = {
   "wifigate-sensitive-area": "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
   "wifigate-work": "למשרדים, לכניסות לעסקים או לחניוני עובדים.",
   "wifigate-stay": "לצימרים, לדירות נופש או לבתי הארחה.",
+  "wifigate-roller-shutter": "לתריסי גלילה בחנויות, במחסנים או בבתי מלאכה.",
 };
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
