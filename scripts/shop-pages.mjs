@@ -227,38 +227,11 @@ function renderLineArt(product, line) {
   return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span><span class="shop-line-art__tag">${line.tag}</span>`;
 }
 
-const COVER_SCENES = {
-  privateHome: { en: "Private home", he: "בית פרטי", path: "M6 28 30 9l24 19M12 24v25h36V24M24 49V34h12v15M38 15v-5h8v11M6 43h6m36 0h10m-6-5v11m6-11v11" },
-  building: { en: "Residential building", he: "בניין מגורים", path: "M7 49h50M13 49V8h27v41M40 23h11v26M23 49V38h8v11M20 16h3m7 0h3m-13 8h3m7 0h3m-13 8h3m7 0h3m12-1h2m-2 8h2" },
-  sensitiveArea: { en: "Sensitive area", he: "אזור רגיש", path: "M9 17 28 9l19 8v11c0 12-9 19-19 23-10-4-19-11-19-23zM23 28v-3a5 5 0 0 1 10 0v3m-12 0h14v11H21zm7 5v2M51 14h6m-3-3v6" },
-  work: { en: "Workplace", he: "מקום עבודה", path: "M9 23h46v25H9zM24 23v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6M9 33c9 5 14 6 19 6m8 0c5 0 10-1 19-6m-27 3h8v6h-8z" },
-  stay: { en: "Short stays", he: "אירוח", path: "M8 45V19m48 26v-8a6 6 0 0 0-6-6H8m0 10h48M16 31v-6h10a6 6 0 0 1 6 6m8-1v-6a4 4 0 0 1 4-4h6m-5-5 5 5-5 5" },
-  generic: { en: "General use", he: "שימוש כללי", path: "M11 10h16v16H11zM37 10h16v16H37zM11 34h16v16H11zM37 34h16v16H37zM16 19l2 2 5-6m19 4 2 2 5-6m-32 28 2 2 5-6m19 4 2 2 5-6" },
-  rollerShutter: { en: "Roller shutter", he: "תריס גלילה", path: "M6 24 32 10l26 14M10 22v27h44V22M18 49V27h28v22m-28-16h28m-28 6h28m-28 6h28" },
-};
-
-const COVER_ROLES = [
-  "M3 20v-2a4 4 0 0 1 4-4h5m2-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm5 6 4 2v3c0 2-2 4-4 5-2-1-4-3-4-5v-3l4-2Z",
-  "M3 20v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2m6 0v-2a4 4 0 0 0-4-4m-4-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4-4a4 4 0 0 1 0 8",
-];
-
-function renderCatalogCover(product, line, locale, copy, first) {
-  const scene = COVER_SCENES[product.line];
-  const capacity = line.limits.slice(0, 2).map((limit, index) => {
-    const [count, ...label] = limit.split(" ");
-    return `<span class="shop-cover__limit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${COVER_ROLES[index]}"/></svg><strong>${count}</strong><span dir="auto">${label.join(" ")}</span></span>`;
-  }).join("");
-  const phone = product.shutter ? '<span class="shop-cover__shutter-phone"></span>' : "";
-  return `<span class="shop-cover__scene"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="${scene.path}"/></svg><span dir="auto">${scene[locale === "he" ? "he" : "en"]}</span></span>
-        <span class="shop-cover__product${product.shutter ? " shop-cover__product--shutter" : ""}">${renderMedia(product, copy, { first })}${phone}</span>
-        <span class="shop-cover__capacity">${capacity}</span>`;
-}
-
 function renderAllInOneSummary(line) {
   return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
 }
 
-// The two catalog slides are the product cover and the line artwork.
+// The catalog shows the product photo followed by the line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
@@ -274,7 +247,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
   const slides = [
-    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCatalogCover(product, line, locale, copy, first), className: " shop-cover" },
+    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
     { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">

@@ -423,7 +423,6 @@ async function buildShopPages(homeData) {
     const direction = content.contentLang === 'he' ? 'rtl' : 'ltr';
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
-    if (key === 'shop') $('head > link[href*="/css/shop.css"]').after('<link rel="stylesheet" href="../css/shop-catalog-art.css?v=20261207covers">');
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);

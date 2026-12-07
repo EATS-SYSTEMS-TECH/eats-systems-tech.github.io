@@ -24,7 +24,6 @@ const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
 const expectedName = (product, locale) => product === "wifigate-999" && locale === "he" ? "WIFIGATE ALL" : names[product];
 const factCount = (product) => product === "wifigate-999" ? 2 : 3;
-const userLimits = ["20", "1,000", "950", "990", "30", "999", "500"];
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
   "wifigate-building": "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
@@ -252,29 +251,16 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.deepEqual(shutters.find(".shop-product-card").map((_, element) => $(element).attr("data-product")).get(), ["wifigate-roller-shutter"]);
         assert.ok(shutters.nextAll("section.shop-business").length, "The subscriptions follow the shutter section");
       }
-      const coverScenes = new Set();
-      assert.equal($('link[href*="/css/shop-catalog-art.css"]').length, product ? 0 : 1);
-      for (const [index, expected] of (product ? [] : products).entries()) {
+      for (const expected of product ? [] : products) {
         const card = main.find(".shop-product-card[data-product='" + expected + "']");
         assert.equal(card.length, 1);
         assert.equal(card.find(".shop-product-card__name").text().trim(), expectedName(expected, locale));
         assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
-        assert.equal(slides.length, 2, "Each card has a product cover and line artwork");
+        assert.equal(slides.length, 2, "Each card has a product photo and line artwork");
         const photo = slides.eq(0), art = slides.eq(1);
-        assert.ok(photo.hasClass("shop-cover"));
-        assert.ok(photo.find(".shop-cover__product img").attr("src").endsWith(expected === "wifigate-roller-shutter" ? "assets/img/shop/wifigate-roller-shutter.webp" : "assets/img/wifigate-product-v3.webp"), "The real product photo comes first");
-        assert.equal(photo.find(".shop-cover__shutter-phone").length, expected === "wifigate-roller-shutter" ? 1 : 0);
+        assert.ok(photo.find("img").attr("src").endsWith(expected === "wifigate-roller-shutter" ? "assets/img/shop/wifigate-roller-shutter.webp" : "assets/img/wifigate-product-v3.webp"), "The product photo comes first");
         assert.equal(photo.attr("hidden"), undefined, "The photo is shown first");
-        const scene = photo.find(".shop-cover__scene");
-        const drawing = scene.find("svg path").attr("d");
-        assert.ok(drawing && !coverScenes.has(drawing), "Each product has its own illustration");
-        coverScenes.add(drawing);
-        assert.ok(scene.find("span").text().trim(), "The illustration has a use label");
-        const limits = photo.find(".shop-cover__limit");
-        assert.deepEqual(limits.find("strong").map((_, element) => $(element).text()).get(), ["20", userLimits[index]]);
-        assert.deepEqual(limits.children("span").map((_, element) => $(element).text()).get(), locale === "he" ? ["מנהלים", "משתמשים"] : ["admins", "users"]);
-        assert.equal(limits.children("svg[aria-hidden='true']").length, 2);
         assert.ok(art.hasClass("shop-line-art"), "The line artwork is the second slide");
         assert.notEqual(art.attr("hidden"), undefined, "The line artwork waits behind the photo");
         slides.each((_, slide) => assert.equal($(slide).attr("href"), routePath(locale, expected)));

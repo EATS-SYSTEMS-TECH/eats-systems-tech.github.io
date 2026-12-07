@@ -105,7 +105,7 @@ async function assertSharedCatalog(page, locale, width, product) {
     images.filter((image) => !image.getAttribute("src") || !image.complete || !image.naturalWidth).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
   if (!product) {
-    assert.equal(await page.locator(".shop-cover__product img").count(), products.length, "Each cover has a product photo");
+    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one product photo and illustrated line artwork");
     assert.equal(await page.locator(".shop-product-card img[src$='-in-use.webp']").count(), 0, "The catalog has no in-use photos");
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
@@ -126,16 +126,6 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
       assert.equal(await photo.isVisible(), true, `${id}: the product photo is shown first`);
       assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the photo`);
-      const [sceneBox, productBox, capacityBox, dotsBox] = await Promise.all([
-        photo.locator(".shop-cover__scene").boundingBox(),
-        photo.locator(".shop-cover__product").boundingBox(),
-        photo.locator(".shop-cover__capacity").boundingBox(),
-        card.locator(".shop-product-card__dots").boundingBox(),
-      ]);
-      assert.ok(sceneBox.x + sceneBox.width <= productBox.x, `${id}: the illustration is physically left of the product in ${locale}`);
-      assert.ok(capacityBox.y >= Math.max(sceneBox.y + sceneBox.height, productBox.y + productBox.height));
-      assert.ok(capacityBox.y + capacityBox.height <= dotsBox.y, `${id}: capacities clear the carousel controls`);
-      assert.ok(await photo.locator(".shop-cover__limit").evaluateAll((limits) => limits.every((limit) => limit.scrollWidth <= limit.clientWidth)));
       await dots.nth(1).click();
       assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
       assert.equal(await photo.isVisible(), false, `${id}: the photo steps aside`);
