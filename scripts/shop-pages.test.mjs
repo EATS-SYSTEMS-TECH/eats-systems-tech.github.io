@@ -131,8 +131,8 @@ function assertOrderControls($, main, locale, product) {
     assert.equal(main.find(".shop-product-card__facts").length, products.length, "Each product card lists its user limits");
     assert.equal(main.find(".shop-product-card__slide:not([hidden]) img").length, products.length,
       "Each catalog card initially shows its product photo");
-    assert.equal(main.find(".shop-product-card__slide--lifestyle[hidden] img").length, products.length,
-      "Each catalog card keeps its lifestyle photo hidden until selected");
+    assert.equal(main.find(".shop-product-card img[src$='-in-use.webp']").length, 0,
+      "In-use photos belong to the product detail pages");
     assert.equal(main.find(".shop-product-card__uses, .shop-product-card__uses-label").length, 0, "The old use-case list is gone");
     main.find(".shop-business-card").each((_, element) => {
       assert.equal($(element).find(".shop-business-card__media .shop-business-card__name").length, 1, "The subscription name sits on its letter mark");
@@ -252,25 +252,18 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(card.find(".shop-product-card__name").text().trim(), expectedName(expected));
         assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
-        assert.equal(slides.length, 3, "Each card has product and lifestyle photos followed by the line artwork");
-        const photo = slides.eq(0), lifestyle = slides.eq(1), art = slides.eq(2);
+        assert.equal(slides.length, 2, "Each card has a product photo and line artwork");
+        const photo = slides.eq(0), art = slides.eq(1);
         assert.ok(photo.find("img").attr("src").endsWith(expected === "wifigate-roller-shutter" ? "assets/img/shop/wifigate-roller-shutter.webp" : "assets/img/wifigate-product-v3.webp"), "The product photo comes first");
         assert.equal(photo.attr("hidden"), undefined, "The photo is shown first");
-        assert.ok(lifestyle.hasClass("shop-product-card__slide--lifestyle"), "The lifestyle photo is the second slide");
-        const lifestyleImage = lifestyle.find("img");
-        assert.equal(lifestyleImage.length, 1);
-        assert.ok(lifestyleImage.attr("src")?.endsWith(`assets/img/shop/${expected}-in-use.webp`));
-        assert.ok(lifestyleImage.attr("alt")?.trim());
-        assert.equal(lifestyleImage.attr("loading"), "lazy");
-        assert.notEqual(lifestyle.attr("hidden"), undefined, "The lifestyle photo is initially hidden");
-        assert.ok(art.hasClass("shop-line-art"), "The line artwork is the third slide");
+        assert.ok(art.hasClass("shop-line-art"), "The line artwork is the second slide");
         assert.notEqual(art.attr("hidden"), undefined, "The line artwork waits behind the photo");
         slides.each((_, slide) => assert.equal($(slide).attr("href"), routePath(locale, expected)));
         const dots = card.find(".shop-product-card__dots button[data-shop-slide]");
-        assert.deepEqual(dots.map((_, dot) => $(dot).attr("data-shop-slide")).get(), ["0", "1", "2"]);
-        assert.deepEqual(dots.map((_, dot) => $(dot).attr("aria-pressed")).get(), ["true", "false", "false"]);
+        assert.deepEqual(dots.map((_, dot) => $(dot).attr("data-shop-slide")).get(), ["0", "1"]);
+        assert.deepEqual(dots.map((_, dot) => $(dot).attr("aria-pressed")).get(), ["true", "false"]);
         const dotLabels = dots.map((_, dot) => $(dot).attr("aria-label")?.trim() || "").get();
-        assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 3, "The slides have distinct accessible names");
+        assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 2, "The slides have distinct accessible names");
         assert.equal(art.find(".shop-line-art__label").text(), "WIFIGATE");
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.ok(art.find(".shop-line-art__tag").text().trim(), "The artwork names who the line is for");
@@ -295,20 +288,25 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
         assert.equal(detail.find(".shop-product-info__limits span").length, product === "wifigate-999" ? 2 : 3, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
-        const zoom = detail.find(".shop-product-gallery [data-shop-zoom]");
+        const zoom = detail.find("[data-shop-zoom]");
         assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(),
           controllers.includes(product) ? ["0", "1", "2"] : ["0", "1"], "The zoom indexes follow gallery order");
         assert.ok(zoom.eq(0).closest(".shop-product-gallery__main").length, "The product photo comes first");
-        assert.ok(zoom.eq(1).closest("figure.shop-product-gallery__lifestyle").length, "The lifestyle photo comes second");
-        const lifestyleImage = zoom.eq(1).find("img");
-        assert.equal(lifestyleImage.length, 1);
-        assert.ok(lifestyleImage.attr("src")?.endsWith(`assets/img/shop/${product}-in-use.webp`));
-        assert.ok(lifestyleImage.attr("alt")?.trim());
-        assert.equal(lifestyleImage.attr("loading"), "lazy");
+        const inUse = detail.children("figure.shop-product-in-use");
+        assert.equal(inUse.length, 1);
+        assert.ok(inUse.prev().is(".shop-product-info"), "The in-use photo follows the product information and specs");
+        assert.ok(zoom.last().closest(inUse).length, "The in-use photo comes last in the viewer too");
+        const inUseImage = inUse.find("img[data-shop-in-use]");
+        assert.equal(inUseImage.length, 1);
+        assert.ok(inUseImage.attr("src")?.endsWith(`assets/img/shop/${product}-in-use.webp`));
+        assert.ok(inUseImage.attr("alt")?.trim());
+        assert.equal(inUseImage.attr("loading"), "lazy");
+        assert.equal(inUse.find("[data-media-watermark][aria-hidden='true']").length, 1);
+        assert.equal($("link[data-media-watermark-style]").length, 1, "The photo uses the shared WIFIGATE watermark stylesheet");
         if (controllers.includes(product)) {
           assert.ok(detail.find(".shop-product-gallery__main img[src$='assets/img/wifigate-product-v3.webp']").length, "Controller lines lead with the controller photo");
-          assert.ok(zoom.eq(2).closest(".shop-product-gallery__secondary").length &&
-            zoom.eq(2).find("img[src$='assets/img/shop/wifigate-enclosure.webp']").length, "Controller lines show the enclosure photo third");
+          assert.ok(zoom.eq(1).closest(".shop-product-gallery__secondary").length &&
+            zoom.eq(1).find("img[src$='assets/img/shop/wifigate-enclosure.webp']").length, "Controller lines show the enclosure photo second");
           assert.deepEqual(JSON.parse(detail.find("[data-shop-3d]").attr("data-shop-3d-assets")), { label: "/assets/img/shop/3d/enclosure-label.webp" }, "Controller lines share the labelled enclosure");
         }
         detail.find("details.shop-accordion").each((_, element) => {

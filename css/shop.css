@@ -114,7 +114,7 @@
 /* Product line artwork: the WIFIGATE label, the line's two-letter code as a
    large outline cropped at the far corner, and the line's tag; same
    composition as the subscription cards. */
-/* Catalog cards use a shorter stage for all three slides. */
+/* Both catalog slides share the same stage. */
 .shop-product-card--line .shop-product-card__media {
   aspect-ratio: 2 / 1;
   border-block-end: 1px solid #eceef0;
@@ -128,12 +128,6 @@
 .shop-product-card__slide[hidden] {
   display: none;
 }
-.shop-product-card__media .shop-product-card__slide--lifestyle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: normal;
-}
 .shop-product-card__dots {
   position: absolute;
   z-index: 2;
@@ -142,11 +136,6 @@
   display: flex;
   gap: 2px;
   transform: translateX(-50%);
-}
-.shop-product-card__slide--lifestyle:not([hidden]) ~ .shop-product-card__dots {
-  padding-inline: 3px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 92%);
 }
 .shop-product-card__dots button {
   display: grid;
@@ -661,19 +650,33 @@
   place-items: center;
   overflow: hidden;
   padding: 64px 76px 52px;
+  container-type: size;
 }
-/* The photo fills the stage box and is contained inside it, whatever its shape. */
+.shop-viewer__photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.22s ease-out;
+}
+/* Match the in-use frame to its 16:9 photo so the mark sits on the image. */
+.shop-viewer__photo[data-shop-watermarked] {
+  width: min(100%, calc(100cqh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
 .shop-viewer__image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   cursor: zoom-in;
-  transition: transform 0.22s ease-out;
   user-select: none;
   -webkit-user-drag: none;
 }
-.shop-viewer.is-zoomed .shop-viewer__image {
+.shop-viewer.is-zoomed .shop-viewer__photo {
   transform: scale(2.4);
+}
+.shop-viewer.is-zoomed .shop-viewer__image {
   cursor: zoom-out;
   touch-action: none;
 }
@@ -778,16 +781,37 @@ body.shop-viewer-open {
   object-fit: contain;
   mix-blend-mode: multiply;
 }
-.shop-product-gallery__lifestyle img {
-  aspect-ratio: 16 / 9;
-  padding: 0;
-  object-fit: cover;
-  mix-blend-mode: normal;
+.shop-product-in-use {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(45%, 320px);
+  margin: 0;
 }
-.shop-product-gallery figcaption {
-  margin-block-start: 10px;
-  color: #72797e;
+.shop-product-in-use .shop-zoom,
+.shop-product-in-use img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shop-product-in-use img {
+  border-radius: 8px;
+}
+.shop-product-in-use .shop-zoom__icon {
+  inset: auto auto 8px 8px;
+}
+.shop-product-in-use .media-watermark,
+.shop-viewer__photo[data-shop-watermarked] > .media-watermark {
+  display: block;
+}
+.shop-product-in-use .media-watermark {
+  bottom: 8px;
+  width: clamp(28px, 10%, 38px);
+}
+.shop-product-in-use figcaption {
+  margin-block-start: 6px;
+  color: #626a70;
   font-size: 12px;
+  text-align: center;
 }
 .shop-product-info {
   min-width: 0;
@@ -1499,6 +1523,9 @@ body.shop-viewer-open {
   }
   .shop-product-gallery {
     position: static;
+  }
+  .shop-product-in-use {
+    width: min(80%, 320px);
   }
   .shop-product-info {
     padding: 0;

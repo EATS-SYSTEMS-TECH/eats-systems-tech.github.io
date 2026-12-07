@@ -122,7 +122,7 @@ const COPY = {
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", planTitle: "Choose a plan", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
     gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
-    slidesLabel: "Product images", slideController: "Controller and app", slidePanel: "Controller panel", slideInUse: "In use", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "Product images", slideController: "Controller and app", slidePanel: "Controller panel", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Press and hold the button"], ["Safety", "Open and close cannot run together; releasing the button releases the command"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
     shutterOverview: "Bring your business's electric roller shutters into the WIFIGATE app. A dedicated controller, installed inside the business, lets you open and close the shutter from your phone.",
     featureShutter1: "Open and close the electric roller shutters of shops, warehouses and industrial buildings from the WIFIGATE app.",
@@ -152,7 +152,7 @@ const COPY = {
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", planTitle: "בחרו מסלול", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת תצוגת תלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
     gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
-    slidesLabel: "תמונות המוצר", slideController: "בקר ואפליקציה", slidePanel: "לוח הבקרים", slideInUse: "רגע השימוש", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "תמונות המוצר", slideController: "בקר ואפליקציה", slidePanel: "לוח הבקרים", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לוחצים ומחזיקים את הלחצן"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור הלחצן משחרר את הפקודה"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     shutterOverview: "מחברים את תריסי הגלילה החשמליים של העסק לאפליקציית WIFIGATE. בקר ייעודי, שמותקן בתוך העסק, מאפשר לפתוח ולסגור את התריס מהטלפון.",
     featureShutter1: "פותחים וסוגרים תריסי גלילה חשמליים של חנויות, מחסנים ומבני תעשייה דרך אפליקציית WIFIGATE.",
@@ -189,7 +189,7 @@ function renderMedia(product, copy, { detail = false, first = false } = {}) {
 }
 
 function renderInUsePhoto(product, line) {
-  return `<img src="/assets/img/shop/${product.id}-in-use.webp" alt="${escapeHtml(line.inUseAlt)}" width="1280" height="720" loading="lazy" decoding="async" />`;
+  return `<img src="/assets/img/shop/${product.id}-in-use.webp" alt="${escapeHtml(line.inUseAlt)}" width="1280" height="720" loading="lazy" decoding="async" data-shop-in-use /><span class="media-watermark" data-media-watermark aria-hidden="true"></span>`;
 }
 
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
@@ -225,7 +225,7 @@ function renderAllInOneSummary(line) {
   return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
 }
 
-// The catalog shows the product, its use, and the line artwork in that order.
+// The catalog shows the product photo followed by the line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
@@ -238,7 +238,6 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const href = productPath(locale, product.id);
   const slides = [
     { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
-    { label: `${copy.slideInUse} · ${line.inUseAlt}`, html: renderInUsePhoto(product, line), className: " shop-product-card__slide--lifestyle" },
     { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
@@ -354,19 +353,15 @@ function renderViewer(product, copy, count) {
   return `<dialog class="shop-viewer" aria-label="${product.name}" data-3d-hint="${copy.view3dHint}" data-3d-loading="${copy.view3dLoading}" data-3d-error="${copy.view3dError}" data-3d-retry="${copy.view3dRetry}" data-3d-label="${copy.view3dModel}: ${product.name}" data-3d-unit="${copy.view3dUnit}"><div class="shop-viewer__stage"></div><p class="shop-viewer__note">${copy.illustration}</p><button type="button" class="shop-viewer__close" aria-label="${copy.zoomClose}">${CLOSE_ICON}</button>${nav}<div class="shop-viewer__tools">${mode}<button type="button" class="shop-viewer__dimensions" aria-pressed="true" hidden>${RULER_ICON}<span>${copy.view3dDimensions}</span></button></div><button type="button" class="shop-viewer__reset" hidden>${RESET_ICON}<span>${copy.view3dReset}</span></button><p class="shop-viewer__hint"><span class="shop-viewer__hint-text" role="status" aria-live="polite">${copy.zoomHint}</span>${count > 1 ? '<span class="shop-viewer__count-wrap"> · <span class="shop-viewer__count" dir="ltr"></span></span>' : ""}</p></dialog>`;
 }
 
-function renderGallery(product, line, copy) {
-  const photos = [
-    { html: renderInUsePhoto(product, line), label: `${copy.zoom} · ${line.inUseAlt}`, className: " shop-product-gallery__lifestyle" },
-  ];
-  if (product.secondary) {
-    photos.push({ html: `<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, label: copy.zoom, className: "" });
-  }
+function renderGallery(product, copy) {
+  const secondary = product.secondary
+    ? `<figure class="shop-product-gallery__secondary">${renderZoom(`<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, 1, copy.zoom)}</figure>`
+    : "";
   return `<div class="shop-product-gallery">
     <div class="shop-product-gallery__main">${renderZoom(renderMedia(product, copy, { detail: true }), 0, copy.zoom)}${render3dButton(product, copy)}</div>
-    ${photos.map(({ html, label, className }, index) => `<figure class="shop-product-gallery__secondary${className}">${renderZoom(html, index + 1, label)}</figure>`).join("")}
+    ${secondary}
     <p class="shop-product-gallery__note">${copy.illustration}</p>
-  </div>
-  ${renderViewer(product, copy, photos.length + 1)}`;
+  </div>`;
 }
 
 function renderBreadcrumb(locale, copy, product) {
@@ -395,6 +390,7 @@ export function getShopPageContent(locale, productId = null) {
     };
   }
   const { shutter } = product, line = lineCopy(locale, product);
+  const inUseIndex = product.secondary ? 2 : 1;
   const allInOne = product.line === "generic";
   const soldOut = cartProduct(product.id)?.soldOut;
   const category = `<p class="shop-product-info__category">${line.tag}</p>`;
@@ -412,7 +408,7 @@ export function getShopPageContent(locale, productId = null) {
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
-        ${renderGallery(product, line, copy)}
+        ${renderGallery(product, copy)}
         <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}<p class="shop-product-info__headline">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, line.limits)}
           ${benefits}
@@ -422,6 +418,11 @@ export function getShopPageContent(locale, productId = null) {
           ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
           <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>
+        <figure class="shop-product-in-use">
+          ${renderZoom(renderInUsePhoto(product, line), inUseIndex, `${copy.zoom} · ${line.inUseAlt}`)}
+          <figcaption>${copy.illustration}</figcaption>
+        </figure>
+        ${renderViewer(product, copy, inUseIndex + 1)}
       </article>`,
   };
 }

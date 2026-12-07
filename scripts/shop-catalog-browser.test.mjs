@@ -105,11 +105,11 @@ async function assertSharedCatalog(page, locale, width, product) {
     images.filter((image) => !image.getAttribute("src") || !image.complete || !image.naturalWidth).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
   if (!product) {
-    assert.equal(await page.locator(".shop-product-card img").count(), products.length * 2, "Each catalog card has a product and lifestyle photo");
+    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one product photo and illustrated line artwork");
+    assert.equal(await page.locator(".shop-product-card img[src$='-in-use.webp']").count(), 0, "The catalog has no in-use photos");
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
       const photo = card.locator(".shop-product-card__slide").first();
-      const lifestyle = card.locator(".shop-product-card__slide--lifestyle");
       const art = card.locator(".shop-line-art");
       const dots = card.locator("[data-shop-slide]");
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
@@ -117,7 +117,7 @@ async function assertSharedCatalog(page, locale, width, product) {
         return { width, height, borderRadius, backgroundColor };
       }));
       const initialDots = await dotStyles();
-      assert.equal(initialDots.length, 3, `${id}: the card has three indicators`);
+      assert.equal(initialDots.length, 2, `${id}: the card has two indicators`);
       for (const dot of initialDots) {
         assert.equal(dot.width, initialDots[0].width, `${id}: indicators have equal diameters`);
         assert.equal(dot.height, dot.width, `${id}: each indicator is as wide as it is tall`);
@@ -125,19 +125,13 @@ async function assertSharedCatalog(page, locale, width, product) {
       }
       assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
       assert.equal(await photo.isVisible(), true, `${id}: the product photo is shown first`);
-      assert.equal(await lifestyle.isVisible(), false, `${id}: the lifestyle photo waits behind the product photo`);
       assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the photo`);
       await dots.nth(1).click();
-      assert.equal(await lifestyle.isVisible(), true, `${id}: the second dot shows the lifestyle photo`);
+      assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
       assert.equal(await photo.isVisible(), false, `${id}: the photo steps aside`);
-      assert.equal(await art.isVisible(), false, `${id}: the artwork stays hidden while the lifestyle photo is visible`);
       assert.equal(await dots.nth(1).getAttribute("aria-pressed"), "true");
-      assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0], initialDots[2]], `${id}: selection changes the fill without changing the shape`);
-      await dots.nth(2).click();
-      assert.equal(await art.isVisible(), true, `${id}: the third dot shows the line artwork`);
+      assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
-      assert.equal(await lifestyle.isVisible(), false, `${id}: the lifestyle photo steps aside`);
-      assert.equal(await dots.nth(2).getAttribute("aria-pressed"), "true");
       await dots.nth(0).click();
       assert.equal(await photo.isVisible(), true, `${id}: the first dot brings the photo back`);
     }
@@ -147,6 +141,19 @@ async function assertSharedCatalog(page, locale, width, product) {
   if (controllers.includes(product)) {
     assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-product-v3.webp']").count(), "Controller lines keep the real controller photo");
     assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-enclosure.webp']").count(), "Controller lines show the enclosure photo");
+  }
+  if (product) {
+    const inUse = page.locator(".shop-product-in-use");
+    const [photo, gallery, info] = await Promise.all([
+      inUse.locator("img").boundingBox(),
+      page.locator(".shop-product-gallery__main").boundingBox(),
+      page.locator(".shop-product-info").boundingBox(),
+    ]);
+    assert.ok(photo.y >= info.y + info.height, "The in-use photo follows the full product information");
+    assert.ok(photo.width <= 321 && photo.width < gallery.width, "The in-use photo is smaller than the product gallery");
+    const mark = inUse.locator("[data-media-watermark]");
+    assert.equal(await mark.isVisible(), true);
+    assert.match(await mark.evaluate((element) => getComputedStyle(element).backgroundImage), /wifigate-watermark\.webp/);
   }
   assert.equal(await page.locator(".language-selector__option").count(), SITE_LANGUAGES.length);
   for (const { code } of SITE_LANGUAGES)
@@ -211,7 +218,7 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
   }
 });
 
-test("the detail viewer opens the lifestyle image second and navigates through all photos", async (t) => {
+test("the detail viewer opens the watermarked in-use image last and navigates through all photos", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     for (const product of ["wifigate-999", shutter]) {
@@ -219,25 +226,31 @@ test("the detail viewer opens the lifestyle image second and navigates through a
       try {
         const rejectCookies = page.locator("[data-cookie-reject]");
         if (await rejectCookies.isVisible()) await rejectCookies.click();
-        const lifestyle = page.locator(".shop-product-gallery__lifestyle [data-shop-zoom='1']");
+        const inUse = page.locator(".shop-product-in-use [data-shop-zoom]");
         const viewer = page.locator(".shop-viewer");
         const image = viewer.locator(".shop-viewer__image");
         const count = viewer.locator(".shop-viewer__count");
         const total = product === shutter ? 2 : 3;
-        await lifestyle.press("Enter");
+        const mark = viewer.locator("[data-media-watermark]");
+        await inUse.press("Enter");
         assert.equal(await viewer.isVisible(), true);
-        assert.equal(await count.textContent(), `2 / ${total}`);
+        assert.equal(await count.textContent(), `${total} / ${total}`);
         assert.ok((await image.getAttribute("src")).endsWith(`${product}-in-use.webp`));
-        assert.equal(await image.getAttribute("alt"), await lifestyle.locator("img").getAttribute("alt"));
+        assert.equal(await image.getAttribute("alt"), await inUse.locator("img").getAttribute("alt"));
+        assert.equal(await mark.isVisible(), true);
+        const [photo, logo] = await Promise.all([image.boundingBox(), mark.boundingBox()]);
+        assert.ok(logo.x >= photo.x && logo.y >= photo.y && logo.x + logo.width <= photo.x + photo.width && logo.y + logo.height <= photo.y + photo.height, "Watermark fits within the photo");
         await page.keyboard.press(locale === "he" ? "ArrowLeft" : "ArrowRight");
-        assert.equal(await count.textContent(), product === shutter ? "1 / 2" : "3 / 3");
-        assert.ok((await image.getAttribute("src")).endsWith(product === shutter ? "wifigate-roller-shutter.webp" : "wifigate-enclosure.webp"));
+        assert.equal(await count.textContent(), `1 / ${total}`);
+        assert.ok((await image.getAttribute("src")).endsWith(product === shutter ? "wifigate-roller-shutter.webp" : "wifigate-product-v3.webp"));
+        assert.equal(await mark.isVisible(), false, "The hardware photo uses the original presentation");
         await viewer.locator("[data-shop-viewer-step='-1']").click();
-        assert.equal(await count.textContent(), `2 / ${total}`);
+        assert.equal(await count.textContent(), `${total} / ${total}`);
         assert.ok((await image.getAttribute("src")).endsWith(`${product}-in-use.webp`));
+        assert.equal(await mark.isVisible(), true);
         await page.keyboard.press("Escape");
         assert.equal(await viewer.isVisible(), false);
-        assert.equal(await lifestyle.evaluate((element) => element === document.activeElement), true);
+        assert.equal(await inUse.evaluate((element) => element === document.activeElement), true);
       } finally {
         await context.close();
       }

@@ -33,9 +33,13 @@ const viewer = document.querySelector(".shop-viewer");
 if (viewer) {
   const photos = [...document.querySelectorAll("[data-shop-zoom] img")];
   const stage = viewer.querySelector(".shop-viewer__stage");
-  // The viewer's photo is created on first open, so the closed dialog holds no empty image.
+  // Mount the photo frame on first open so the closed dialog holds no empty image.
+  const photoFrame = Object.assign(document.createElement("div"), { className: "shop-viewer__photo" });
   const image = document.createElement("img");
   image.className = "shop-viewer__image";
+  photoFrame.append(image);
+  const watermark = document.querySelector(".shop-product-in-use [data-media-watermark]");
+  if (watermark) photoFrame.append(watermark.cloneNode(true));
   const count = viewer.querySelector(".shop-viewer__count");
   const hint = viewer.querySelector(".shop-viewer__hint-text");
   const reset = viewer.querySelector(".shop-viewer__reset");
@@ -64,7 +68,7 @@ if (viewer) {
   const open3d = async (button) => {
     leave3d();
     unzoom();
-    image.remove();
+    photoFrame.remove();
     viewer.classList.add("is-3d");
     syncMode();
     const holder = Object.assign(document.createElement("div"), { className: "shop-3d" });
@@ -97,21 +101,23 @@ if (viewer) {
     }
   };
 
-  const unzoom = () => { viewer.classList.remove("is-zoomed"); image.style.transformOrigin = ""; frame = null; };
+  const unzoom = () => { viewer.classList.remove("is-zoomed"); photoFrame.style.transformOrigin = ""; frame = null; };
   const show = (next) => {
     if (viewer.classList.contains("is-3d")) leave3d();
     index = (next + photos.length) % photos.length;
     unzoom();
-    if (!image.isConnected) stage.append(image);
-    image.src = photos[index].currentSrc || photos[index].src;
-    image.alt = photos[index].alt;
+    if (!photoFrame.isConnected) stage.append(photoFrame);
+    const photo = photos[index];
+    photoFrame.toggleAttribute("data-shop-watermarked", photo.hasAttribute("data-shop-in-use"));
+    image.src = photo.currentSrc || photo.src;
+    image.alt = photo.alt;
     if (count) count.textContent = `${index + 1} / ${photos.length}`;
   };
   const pan = (event) => {
     if (!frame) return;
     const x = Math.min(1, Math.max(0, (event.clientX - frame.left) / frame.width));
     const y = Math.min(1, Math.max(0, (event.clientY - frame.top) / frame.height));
-    image.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+    photoFrame.style.transformOrigin = `${x * 100}% ${y * 100}%`;
   };
 
   document.addEventListener("click", (event) => {
