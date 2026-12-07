@@ -102,7 +102,7 @@ export default {
       "q5": "Điều gì xảy ra khi lối vào không có internet?",
       "a5": "Mở bằng điện thoại ngay cạnh lối vào hoạt động qua Bluetooth và không phụ thuộc vào internet, dịch vụ hay thuê bao.",
       "q6": "Lệnh điều khiển có được bảo mật không?",
-      "a6": "Dữ liệu và lệnh điều khiển được mã hóa đầu cuối giữa bảng điều khiển và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm một mã xác minh.",
+      "a6": "Dữ liệu và lệnh điều khiển được truyền qua các kết nối mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm một mã xác minh.",
       "q7": "Phí hằng tháng được tính như thế nào?",
       "a7": "$1.90 mỗi hệ thống mỗi tháng, tính theo ngày: hệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển của bạn. Một lần thu phí vào đầu mỗi tháng cho tháng trước. Giá tính bằng đô la Mỹ, chưa gồm thuế.",
       "q8": "Có mức phí tối thiểu không?",

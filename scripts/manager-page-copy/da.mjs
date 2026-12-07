@@ -102,7 +102,7 @@ export default {
       "q5": "Hvad sker der, når der ikke er internet ved indgangen?",
       "a5": "Åbning fra telefonen ved siden af indgangen fungerer via Bluetooth og afhænger ikke af internettet, tjenesten eller abonnementet.",
       "q6": "Er kommandoer sikre?",
-      "a6": "Data og kommandoer er krypteret hele vejen mellem dashboardet og controlleren. Du logger ind på dashboardet med Google eller Apple plus en bekræftelseskode.",
+      "a6": "Data og kommandoer sendes via krypterede forbindelser mellem dashboardet, vores servere og controlleren. Du logger ind på dashboardet med Google eller Apple plus en bekræftelseskode.",
       "q7": "Hvordan beregnes den månedlige opkrævning?",
       "a7": "$1.90 pr. system pr. måned, afregnet pr. dag: et system, der tilføjes eller fjernes midt i måneden, opkræves kun for de dage, det var i dit dashboard. Én opkrævning i starten af hver måned dækker den foregående måned. Priserne er i amerikanske dollar før skat.",
       "q8": "Er der en minimumsbetaling?",

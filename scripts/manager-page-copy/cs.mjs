@@ -102,7 +102,7 @@ export default {
       "q5": "Co se stane, když u vchodu není internet?",
       "a5": "Otevírání telefonem přímo u vchodu funguje přes Bluetooth a nezávisí na internetu, službě ani předplatném.",
       "q6": "Jsou příkazy zabezpečené?",
-      "a6": "Data a příkazy jsou mezi panelem a řídicí jednotkou koncově šifrované. Do panelu se přihlašujete přes Google nebo Apple a navíc ověřovacím kódem.",
+      "a6": "Data a příkazy putují šifrovaným spojením mezi panelem, našimi servery a řídicí jednotkou. Do panelu se přihlašujete přes Google nebo Apple a navíc ověřovacím kódem.",
       "q7": "Jak se počítá měsíční platba?",
       "a7": "$1.90 za systém měsíčně, podle dnů: systém přidaný nebo odebraný v průběhu měsíce se účtuje jen za dny, kdy byl ve vašem panelu. Jedna platba na začátku každého měsíce pokryje předchozí měsíc. Ceny jsou v amerických dolarech bez daně.",
       "q8": "Existuje minimální platba?",

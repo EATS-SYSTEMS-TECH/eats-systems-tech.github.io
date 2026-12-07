@@ -102,7 +102,7 @@ export default {
       "q5": "Apa yang berlaku apabila tiada internet di pintu masuk?",
       "a5": "Membuka melalui telefon di sebelah pintu masuk berfungsi melalui Bluetooth dan tidak bergantung pada internet, perkhidmatan atau langganan.",
       "q6": "Adakah arahan selamat?",
-      "a6": "Data dan arahan disulitkan hujung ke hujung antara papan pemuka dengan pengawal. Anda log masuk ke papan pemuka dengan Google atau Apple, serta kod pengesahan.",
+      "a6": "Data dan arahan dihantar melalui sambungan yang disulitkan antara papan pemuka, pelayan kami dan pengawal. Anda log masuk ke papan pemuka dengan Google atau Apple, serta kod pengesahan.",
       "q7": "Bagaimanakah caj bulanan dikira?",
       "a7": "$1.90 bagi setiap sistem sebulan, mengikut hari: sistem yang ditambah atau dialih keluar pada pertengahan bulan dicaj hanya untuk hari-hari ia berada pada papan pemuka anda. Satu caj pada awal setiap bulan meliputi bulan sebelumnya. Harga adalah dalam dolar AS, sebelum cukai.",
       "q8": "Adakah terdapat caj minimum?",

@@ -102,7 +102,7 @@ export default {
       "q5": "Mi történik, ha a bejáratnál nincs internet?",
       "a5": "A bejárat mellől, telefonról történő nyitás Bluetoothon működik, és nem függ az internettől, a szolgáltatástól vagy az előfizetéstől.",
       "q6": "Biztonságosak a parancsok?",
-      "a6": "Az adatok és a parancsok végponttól végpontig titkosítottak az irányítópult és a vezérlő között. Az irányítópultra a Google vagy az Apple segítségével, továbbá egy ellenőrző kóddal jelentkezik be.",
+      "a6": "Az adatok és a parancsok titkosított kapcsolaton keresztül haladnak az irányítópult, a szervereink és a vezérlő között. Az irányítópultra a Google vagy az Apple segítségével, továbbá egy ellenőrző kóddal jelentkezik be.",
       "q7": "Hogyan számítjuk ki a havi díjat?",
       "a7": "Rendszerenként havi $1.90, napokra arányosan: a hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra számítunk fel díjat, amikor az irányítópultján volt. Minden hónap elején egyetlen terhelés fedezi az előző hónapot. Az árak amerikai dollárban értendők, adó nélkül.",
       "q8": "Van minimális díj?",

@@ -102,7 +102,7 @@ export default {
       "q5": "Apa yang terjadi saat tidak ada internet di pintu masuk?",
       "a5": "Membuka dari ponsel di dekat pintu masuk bekerja melalui Bluetooth dan tidak bergantung pada internet, layanan, atau langganan.",
       "q6": "Apakah perintah aman?",
-      "a6": "Data dan perintah dienkripsi dari ujung ke ujung antara dasbor dan pengontrol. Anda masuk ke dasbor dengan Google atau Apple, ditambah kode verifikasi.",
+      "a6": "Data dan perintah dikirim melalui koneksi terenkripsi antara dasbor, server kami, dan pengontrol. Anda masuk ke dasbor dengan Google atau Apple, ditambah kode verifikasi.",
       "q7": "Bagaimana tagihan bulanan dihitung?",
       "a7": "$1.90 per sistem per bulan, dihitung per hari: sistem yang ditambahkan atau dihapus di tengah bulan hanya ditagih untuk hari-hari saat sistem itu ada di dasbor Anda. Satu tagihan di awal setiap bulan mencakup bulan sebelumnya. Harga dalam dolar AS, sebelum pajak.",
       "q8": "Apakah ada tagihan minimum?",

@@ -102,7 +102,7 @@ export default {
       "q5": "Vad händer när det inte finns internet vid entrén?",
       "a5": "Att öppna från mobilen bredvid entrén fungerar via Bluetooth och är inte beroende av internet, tjänsten eller abonnemanget.",
       "q6": "Är kommandon säkra?",
-      "a6": "Data och kommandon är krypterade hela vägen mellan kontrollpanelen och styrenheten. Du loggar in i kontrollpanelen med Google eller Apple, plus en verifieringskod.",
+      "a6": "Data och kommandon skickas via krypterade anslutningar mellan kontrollpanelen, våra servrar och styrenheten. Du loggar in i kontrollpanelen med Google eller Apple, plus en verifieringskod.",
       "q7": "Hur beräknas den månatliga debiteringen?",
       "a7": "$1.90 per system och månad, per dag: ett system som läggs till eller tas bort mitt i månaden debiteras bara för de dagar det fanns i din kontrollpanel. En debitering i början av varje månad täcker föregående månad. Priserna anges i amerikanska dollar, exklusive moms.",
       "q8": "Finns det en minimiavgift?",

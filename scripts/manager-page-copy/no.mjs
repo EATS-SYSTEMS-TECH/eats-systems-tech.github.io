@@ -102,7 +102,7 @@ export default {
       "q5": "Hva skjer når det ikke er internett ved inngangen?",
       "a5": "Åpning fra mobilen ved siden av inngangen fungerer via Bluetooth og er ikke avhengig av internett, tjenesten eller abonnementet.",
       "q6": "Er kommandoer sikre?",
-      "a6": "Data og kommandoer er ende-til-ende-kryptert mellom dashbordet og kontrolleren. Du logger inn på dashbordet med Google eller Apple, pluss en bekreftelseskode.",
+      "a6": "Data og kommandoer går via krypterte forbindelser mellom dashbordet, serverne våre og kontrolleren. Du logger inn på dashbordet med Google eller Apple, pluss en bekreftelseskode.",
       "q7": "Hvordan beregnes den månedlige belastningen?",
       "a7": "$1.90 per system per måned, beregnet per dag: et system som legges til eller fjernes midt i måneden, belastes bare for dagene det var på dashbordet ditt. Én belastning i begynnelsen av hver måned dekker forrige måned. Prisene er i amerikanske dollar, eksklusive mva.",
       "q8": "Finnes det et minstebeløp?",
