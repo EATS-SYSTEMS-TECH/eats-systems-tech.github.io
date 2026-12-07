@@ -168,9 +168,10 @@ const COPY = {
     businessNote: "למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
-    managerTag: "ניהול ארגוני", managerDescription: "כל המערכות שלכם, מכל מקום בעולם: הבקרים, המשתמשים וההרשאות של הארגון בלוח בקרה אחד בדפדפן.",
-    hostSegments: ["מלונות", "דירות נופש", "בתי הארחה", "חניות להשכרה", "שירותי אחסנה", "ועוד…"], managerSegments: ["בנייני מגורים", "משרדים", "מתקני ספורט", "חניונים", "ועוד…"],
-    managerFeatures: ["כל המערכות במקום אחד", "ניהול אנשים והרשאות", "היסטוריית גישה מלאה"],
+    managerTag: "ניהול ארגוני", managerShopTag: "לחברות ניהול ואחזקת בניינים",
+    managerDescription: "נהלו מרחוק את מערכות הכניסה בכל הבניינים שבאחריותכם, מלוח בקרה אחד בדפדפן.",
+    hostSegments: ["מלונות", "דירות נופש", "בתי הארחה", "חניות להשכרה", "שירותי אחסנה", "ועוד…"], managerSegments: ["בנייני מגורים", "מתחמי מגורים", "בנייני משרדים", "חניונים משותפים", "ועוד…"],
+    managerFeatures: ["ריכוז הבקרים לפי בניין", "ניהול הרשאות לדיירים ולצוותי תחזוקה", "מעקב אחר אירועי כניסה"],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
     catalogDescription: "מגלים את שישה קווי המוצר של WIFIGATE: לבית הפרטי, לבנייני מגורים, לחדרים מוגבלי גישה, למשרדים, לאירוח ולתריסי גלילה בעסקים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
   },
@@ -292,7 +293,7 @@ function renderBusinessCard(copy, { id, name, href }) {
   const features = copy[`${id}Features`].map((feature) => `<li>${feature}</li>`).join("");
   return `<article class="shop-business-card shop-business-card--${id}" data-business="${id}">
     <div class="shop-business-card__media"><span class="shop-business-card__label" dir="ltr">WIFIGATE</span><span class="shop-business-card__letter" dir="ltr" aria-hidden="true">${BUSINESS_LETTERS[id]}</span>
-      <div class="shop-business-card__title"><p class="shop-business-card__tag">${copy[`${id}Tag`]}</p><h3 class="shop-business-card__name" dir="ltr">${name}</h3></div></div>
+      <div class="shop-business-card__title"><p class="shop-business-card__tag">${copy[`${id}ShopTag`] ?? copy[`${id}Tag`]}</p><h3 class="shop-business-card__name" dir="ltr">${name}</h3></div></div>
     <div class="shop-business-card__body">
       <p class="shop-business-card__description">${copy[`${id}Description`]}</p>
       ${renderList("shop-business-card__segments", copy[`${id}Segments`])}
