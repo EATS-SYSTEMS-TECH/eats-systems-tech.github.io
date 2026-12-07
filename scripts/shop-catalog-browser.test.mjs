@@ -124,7 +124,7 @@ async function assertSharedCatalog(page, locale, width, product) {
         const stage = media.getBoundingClientRect();
         const controls = media.querySelector(".shop-product-card__dots");
         const indicators = controls.getBoundingClientRect();
-        const { backgroundColor, borderRadius, left, right } = getComputedStyle(controls, "::before");
+        const { backgroundColor, borderRadius, borderWidth, left, right } = getComputedStyle(controls, "::before");
         return {
           path: new URL(image.currentSrc).pathname,
           pixelSize: [image.naturalWidth, image.naturalHeight],
@@ -138,6 +138,7 @@ async function assertSharedCatalog(page, locale, width, product) {
           capsuleWidth: indicators.width - parseFloat(left) - parseFloat(right),
           backgroundColor,
           borderRadius,
+          borderWidth,
         };
       });
       const description = `${locale}/${id} at ${width}px`;
@@ -148,12 +149,13 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.ok(Math.abs(raster.height - raster.width * 934 / 1683) <= 1, `${description}: the raster preserves its aspect ratio`);
       assert.ok(Math.abs(raster.bottomSpace) <= 1, `${description}: there is no strip below the cover`);
       assert.ok(raster.indicatorTop >= 0 && raster.indicatorBottom > 0, `${description}: carousel controls are inside the cover`);
-      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.27\)$/, `${description}: the controls have a subtle dark background`);
+      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.16\)$/, `${description}: the controls have a lightly tinted background`);
       assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
+      assert.equal(raster.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
       assert.ok(raster.capsuleWidth <= 40, `${description}: the capsule is narrow`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
-        const { width, height, borderRadius, backgroundColor } = getComputedStyle(button, "::before");
-        return { width, height, borderRadius, backgroundColor };
+        const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
+        return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
       }));
       const initialDots = await dotStyles();
       assert.equal(initialDots.length, 2, `${id}: the card has two indicators`);
@@ -161,6 +163,8 @@ async function assertSharedCatalog(page, locale, width, product) {
         assert.equal(dot.width, initialDots[0].width, `${id}: indicators have equal diameters`);
         assert.equal(dot.height, dot.width, `${id}: each indicator is as wide as it is tall`);
         assert.equal(dot.borderRadius, "50%", `${id}: each indicator is circular`);
+        assert.equal(dot.borderWidth, "1px", `${id}: each indicator has a uniform outline`);
+        assert.equal(dot.borderColor, initialDots[0].borderColor, `${id}: the indicator outlines match`);
       }
       assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
       assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the cover`);
