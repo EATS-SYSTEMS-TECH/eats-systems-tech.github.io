@@ -295,7 +295,7 @@ const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
         <h2 id="cookie-consent-title">${safe.title}</h2>
         <button class="cookie-consent__close" type="button" data-cookie-close aria-label="${safe.close}" hidden>×</button>
       </div>
-      <p class="cookie-consent__description">${safe.banner} <a href="${locale}/privacy-policy/">${safe.privacy}</a></p>
+      <p class="cookie-consent__description">${safe.banner} <a href="${locale}/cookies/">${safe.cookies}</a></p>
       <div class="cookie-consent__details" data-cookie-details hidden>
         <div class="cookie-consent__category">
           <span><strong>${safe.necessary}</strong><small>${safe.necessaryHelp}</small></span>

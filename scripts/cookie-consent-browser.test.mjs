@@ -38,7 +38,9 @@ try {
     const panel = page.getByRole("dialog", { name: copies[locale].title });
     await panel.waitFor();
     assert.equal(await panel.isVisible(), true);
-    assert.equal(await panel.locator(".cookie-consent__description").innerText(), `${copies[locale].banner} ${copies[locale].privacy}`);
+    assert.equal(await panel.locator(".cookie-consent__description").innerText(), `${copies[locale].banner} ${copies[locale].cookies}`);
+    const cookiePolicyLink = panel.getByRole("link", { name: copies[locale].cookies, exact: true });
+    assert.equal(await cookiePolicyLink.getAttribute("href"), locale === "en" ? "/cookies/" : "/he/cookies/");
     assert.equal(await panel.locator("[data-cookie-settings-open]").count(), 0);
     // The banner is announced without taking focus: the skip link stays the
     // first stop and the banner's buttons follow it.
@@ -83,7 +85,8 @@ try {
     assert.equal(await panel.getByRole("button", { name: copies[locale].accept }).count(), 1);
     assert.equal(await panel.getByRole("button", { name: copies[locale].accept }).evaluate((button) => getComputedStyle(button).backgroundColor), "rgb(17, 17, 17)");
     assert.equal(await page.locator("[data-cookie-settings]").innerText(), copies[locale].reopen);
-    assert.equal(await panel.getByRole("link", { name: copies[locale].privacy }).getAttribute("href"), `/${locale.toLowerCase()}/privacy-policy/`);
+    const cookiePolicyLink = panel.getByRole("link", { name: copies[locale].cookies, exact: true });
+    assert.equal(await cookiePolicyLink.getAttribute("href"), `/${locale.toLowerCase()}/cookies/`, `${locale}: cookie policy destination`);
     assert.equal(await panel.evaluate((element) => element.scrollWidth <= element.clientWidth + 1), true, `${locale}: horizontal overflow`);
     await context.close();
   }
@@ -103,7 +106,7 @@ try {
   const pages = [];
   async function collectPages(dir) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
-      if (["node_modules", "templates", "docs", ".git"].includes(entry.name)) continue;
+      if (["node_modules", "templates", "docs", ".git", ".codex-artifacts"].includes(entry.name)) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) await collectPages(full);
       else if (entry.name.endsWith(".html")) pages.push(full);
