@@ -485,3 +485,124 @@ test("WFB access denial clears displayed systems and returns to the profile", as
   assert.equal(state.signedIn, true);
   assert.equal(new URL(page.url()).hash, "");
 });
+
+const desktopState = Buffer.alloc(32, 1).toString("base64url");
+const desktopChallenge = Buffer.alloc(32, 2).toString("base64url");
+const desktopCode = Buffer.alloc(32, 3).toString("base64url");
+const desktopPort = "48197";
+const desktopLink = (language = "he") => `/dashboard/factory/?${new URLSearchParams({
+  desktop_wfb: desktopPort, state: desktopState, challenge: desktopChallenge, lang: language,
+})}`;
+
+test("Flasher connection survives Google and TOTP then returns only a one-time code to the local window", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, errors } = await scenario(browser, {
+    ...permissions, platformRole: "admin", factoryAccess: true, signedIn: false, verified: false,
+  });
+  t.after(() => context.close());
+  let authorizations = 0;
+  let callbacks = 0;
+  await context.route((url) => url.pathname === "/api/v1/factory/wfb-desktop/authorize", (route) => {
+    authorizations += 1;
+    const request = route.request();
+    assert.equal(request.method(), "POST");
+    assert.deepEqual(request.postDataJSON(), { challenge: desktopChallenge });
+    assert.equal(request.headers().authorization, "Bearer isolated-token");
+    assert.equal(request.headers()["x-firebase-appcheck"], "browser-app-check");
+    return route.fulfill({ status: 201, json: { code: desktopCode } });
+  });
+  await context.route((url) => url.origin === `http://127.0.0.1:${desktopPort}`, (route) => {
+    callbacks += 1;
+    const request = route.request();
+    const url = new URL(request.url());
+    assert.equal(url.pathname, "/desktop/admin/callback");
+    assert.deepEqual([...url.searchParams], [["code", desktopCode], ["state", desktopState]]);
+    assert.equal(request.headers().authorization, undefined);
+    assert.equal(request.headers()["x-firebase-appcheck"], undefined);
+    assert.equal(request.headers().referer, undefined);
+    return route.fulfill({ body: "Callback received" });
+  });
+
+  const deepLink = desktopLink();
+  await page.goto(origin + deepLink);
+  await page.waitForURL((url) => url.pathname === "/he/login/" && url.searchParams.get("next") === deepLink);
+  await (await passGateGame(page, "google")).click();
+  const dialog = page.locator("#mfa-challenge");
+  await dialog.locator("input[name=code]").fill("123456");
+  await dialog.locator("button[type=submit]").click();
+  await page.waitForURL(origin + deepLink);
+  const connect = page.getByRole("button", { name: "חיבור ל־Flasher", exact: true });
+  await connect.waitFor();
+  assert.equal(authorizations, 0, "an unsolicited link never pairs automatically");
+  assert.equal(await page.getByRole("tab", { name: "WFB Table" }).count(), 0);
+  await connect.click();
+  await page.waitForURL((url) => url.pathname === "/desktop/admin/callback");
+  assert.equal(authorizations, 1);
+  assert.equal(callbacks, 1);
+  assert.deepEqual(errors, []);
+});
+
+test("Flasher rejects malformed callback requests, Factory operators and Apple founders", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const [account, route, message] of [
+    [{ platformRole: "admin" }, desktopLink("en") + "&return=https://example.com", /connection request is invalid/],
+    [{ platformRole: "admin" }, desktopLink("en").replace(desktopPort, "65536"), /connection request is invalid/],
+    [{ platformRole: "admin" }, desktopLink("en") + "&state=" + desktopState, /connection request is invalid/],
+    [{ factoryAccess: true }, desktopLink("en"), /account with Founder access/],
+    [{ platformRole: "admin", signInProvider: "apple.com" }, desktopLink("en"), /account with Founder access/],
+  ]) {
+    const { context, page } = await scenario(browser, { ...permissions, ...account });
+    try {
+      let requests = 0;
+      await context.route((url) => url.pathname === "/api/v1/factory/wfb-desktop/authorize", (entry) => {
+        requests += 1;
+        return entry.fulfill({ status: 403 });
+      });
+      await page.goto(origin + route);
+      await page.locator("#platform-status").filter({ hasText: message }).waitFor();
+      assert.equal(await page.getByRole("button", { name: "Connect to Flasher" }).count(), 0);
+      assert.equal(requests, 0);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test("Flasher cannot be connected from an embedded confirmation page", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page } = await scenario(browser, { ...permissions, platformRole: "admin" });
+  t.after(() => context.close());
+  let authorizations = 0;
+  await context.route((url) => url.pathname === "/api/v1/factory/wfb-desktop/authorize", (route) => {
+    authorizations += 1;
+    return route.fulfill({ status: 201, json: { code: desktopCode } });
+  });
+  await page.setContent(`<iframe title="Flasher" src="${origin}${desktopLink("en").replaceAll("&", "&amp;")}"></iframe>`);
+  const frame = page.frameLocator('iframe[title="Flasher"]');
+  await frame.getByText(/connection request is invalid/).waitFor();
+  assert.equal(await frame.getByRole("button", { name: "Connect to Flasher" }).count(), 0);
+  assert.equal(authorizations, 0);
+});
+
+test("Flasher leaves invalid or denied authorization responses on the browser confirmation", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page } = await scenario(browser, { ...permissions, platformRole: "admin" });
+  t.after(() => context.close());
+  let authorizations = 0;
+  await context.route((url) => url.pathname === "/api/v1/factory/wfb-desktop/authorize", (route) => {
+    authorizations += 1;
+    return authorizations === 1
+      ? route.fulfill({ status: 201, json: { code: "https://example.com" } })
+      : route.fulfill({ status: 403, json: { error: { code: "WFB_ADMIN_REQUIRED" } } });
+  });
+  const deepLink = desktopLink("en");
+  await page.goto(origin + deepLink);
+  const connect = page.getByRole("button", { name: "Connect to Flasher", exact: true });
+  await connect.click();
+  await page.getByText("The connection did not complete. Try again from the Flasher window.", { exact: true }).waitFor();
+  assert.equal(page.url(), origin + deepLink);
+  await connect.click();
+  await page.getByText("Connecting requires a verified Google account with Founder access.", { exact: true }).waitFor();
+  assert.equal(page.url(), origin + deepLink);
+  assert.equal(authorizations, 2);
+});

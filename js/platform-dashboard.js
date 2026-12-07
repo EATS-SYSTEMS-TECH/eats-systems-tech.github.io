@@ -43,6 +43,7 @@ import { monthlyEstimate, monthlyTotal, revenueTotal, formatMoney, unavailableLa
 import { createPlatformAdminDirectory } from "./platform-admin-directory.js";
 import { mountFactoryWorkstation } from "./factory-workstation.js";
 import { workstationCopy } from "./factory-workstation-view.js";
+import { factoryDesktopCopy, factoryDesktopRequest, mountFactoryDesktopAuth } from "./factory-desktop-auth.js";
 import { renderFounderTag } from "./profile-roles.js";
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { createPlatformManagementGuide, mountRoleGuideButton, openRoleGuide } from "./role-guide.js";
@@ -61,6 +62,8 @@ const payManagementPage = selectedProduct === "pay" && document.body.dataset.pay
 // Host | Pay | Manager products (For Business).
 const reservationsPage = document.body.dataset.platformView === "reservations";
 const factoryPage = document.body.dataset.platformView === "factory";
+const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
+const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
 const languageQuery = language === "he" ? "?lang=he" : "";
 const factoryPath = "/dashboard/factory/" + languageQuery;
@@ -84,6 +87,7 @@ let payDashboard;
 let platformDirectory;
 let reservationsAdmin;
 let factoryWorkstation;
+let factoryDesktopAuth;
 const directoryRoot = document.createElement("section");
 directoryRoot.id = "platform-admin-management";
 directoryRoot.className = "portal-panel platform-admin-management";
@@ -282,6 +286,8 @@ function clearPrivate() {
   factoryProfileCard.remove();
   delete adminTools.dataset.factoryVisible;
   if (factoryPage) {
+    factoryDesktopAuth?.close();
+    factoryDesktopAuth = undefined;
     factoryWorkstation?.close();
     factoryWorkstation = undefined;
     document.body.classList.remove("factory-workstation-active");
@@ -569,8 +575,8 @@ async function refresh() {
         : null;
       if (requestGeneration !== generation || currentUser !== user) return;
       const showWfbTable = signIn?.claims?.firebase?.sign_in_provider === "google.com";
-      if (location.hash === "#wfb-table" && !showWfbTable) {
-        $("#platform-status").textContent = workstationCopy(language).wfbDenied;
+      if ((desktopRequest || location.hash === "#wfb-table") && !showWfbTable) {
+        $("#platform-status").textContent = desktopRequest ? desktopCopy.denied : workstationCopy(language).wfbDenied;
         return;
       }
       const title = $("#platform-title");
@@ -578,6 +584,11 @@ async function refresh() {
       title.dir = "ltr";
       document.title = factoryName + " | WIFIGATE";
       const workspace = $("#product-workspace");
+      if (desktopRequest) {
+        factoryDesktopAuth = mountFactoryDesktopAuth({ root: workspace, request: desktopRequest, user, copy: desktopCopy });
+        workspace.hidden = false;
+        return;
+      }
       factoryWorkstation = mountFactoryWorkstation({
         root: workspace,
         identity,
@@ -1269,7 +1280,10 @@ window.addEventListener("pageshow", (event) => {
   if (event.persisted) void refresh();
 });
 
-initializeSiteAuth((user) => {
+if (desktopRequest === null || (desktopRequest && window.top !== window)) {
+  $("#platform-status").dataset.state = "error";
+  $("#platform-status").textContent = desktopCopy.invalid;
+} else initializeSiteAuth((user) => {
   if (!user) {
     if (accountDeleted) return;
     currentUser = undefined;
