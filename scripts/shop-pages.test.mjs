@@ -149,7 +149,8 @@ function assertOrderControls($, main, locale, product) {
       assert.match(heading.find("p").first().text(), /ניתן להוסיף מסלול למערכות הקיימות\.$/);
       assert.equal(heading.find("p + p > small").text(), "* למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.");
       const manager = main.find("[data-business='manager']");
-      assert.equal(manager.find(".shop-business-card__tag").text(), "לחברות ניהול ואחזקת בניינים");
+      assert.equal(manager.find(".shop-business-card__tag").text(), "ניהול ארגוני או אחזקת בניינים.");
+      assert.equal(manager.find(".shop-business-card__tag strong").text(), "אחזקת בניינים.");
       assert.match(manager.find(".shop-business-card__description").text(), /מערכות הכניסה בכל הבניינים שבאחריותכם/);
     }
     assert.match(main.find("[data-business='manager'] .shop-business-card__segments span").last().text(), locale === "he" ? /ועוד/ : /And more/);
