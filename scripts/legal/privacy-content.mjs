@@ -41,8 +41,10 @@ export const privacy = {
         id: "roles",
         title: "3. Our role and the role of gate administrators",
         blocks: [
-          "For account data, app usage statistics, firmware-update requests, the website and the web portal, EATS SYSTEMS TECH is the controller of your personal data.",
+          "For account data, app usage statistics, firmware-update requests, the website and the web portal, EATS SYSTEMS TECH is the data controller for your personal data.",
           "A gate controller is managed by its administrator, such as a property owner, building committee, property manager or business. The administrator decides who is enrolled on the controller, what details are recorded about them and how long people keep access. For the data stored on a controller, the administrator is responsible for having a lawful basis, informing the people concerned and responding to their requests. We provide the technology. Unless the administrator connects the controller to WIFIGATE Manager, we have no access to the data stored on it. If it is connected, the people the administrator authorises in the Manager account can view and manage that data through our servers, including exporting the access history and opening the gate remotely.",
+          "In this Policy, “gate controller” means the WIFIGATE device and its firmware, as defined in section 2 of our Terms of Use. A “data controller” is the person or organisation that determines the purposes for which personal data is processed.",
+          { link: { href: "../terms-and-conditions/#definitions", text: "Section 2 of the Terms of Use" } },
         ],
       },
       {
@@ -216,6 +218,8 @@ export const privacy = {
         blocks: [
           "לגבי נתוני חשבון, סטטיסטיקות שימוש באפליקציה, בקשות לעדכון קושחה, האתר והפורטל, EATS SYSTEMS TECH היא בעלת השליטה במידע האישי שלכם.",
           "בקר שער מנוהל על ידי המנהל שלו, כגון בעל הנכס, ועד הבית, חברת הניהול או העסק. המנהל מחליט מי רשום בבקר, אילו פרטים נשמרים עליו ולכמה זמן ניתנת לו גישה. לגבי המידע השמור בבקר, המנהל אחראי לקיומו של בסיס חוקי, ליידוע האנשים הנוגעים בדבר ולמענה לבקשותיהם. אנחנו מספקים את הטכנולוגיה. כל עוד המנהל לא חיבר את הבקר ל־WIFIGATE Manager, אין לנו גישה למידע שנשמר בו. אם הוא מחובר, מי שהמנהל הרשה בחשבון ה־Manager יכול לצפות במידע הזה ולנהל אותו דרך השרתים שלנו, כולל ייצוא יומן הכניסות ופתיחת השער מרחוק.",
+          "במדיניות זו, ״בקר שער״ הוא מכשיר WIFIGATE והקושחה שלו, כהגדרתם בסעיף 2 לתנאי השימוש שלנו. ״בעל שליטה במידע אישי״ הוא האדם או הארגון שקובעים את מטרות העיבוד של המידע האישי.",
+          { link: { href: "../terms-and-conditions/#definitions", text: "סעיף 2 לתנאי השימוש" } },
         ],
       },
       {
@@ -249,7 +253,7 @@ export const privacy = {
               "כדי להבין את השימוש הכללי באפליקציה ולשפר את אמינותה, באמצעות סטטיסטיקות ללא מזהי פרסום (האינטרס הלגיטימי שלנו; כאשר הדין מחייב הסכמה, נבקש אותה).",
               "כדי למדוד את השימוש באתר ולשפר אותו באמצעות Google Analytics, רק לאחר הסכמתכם.",
               "כדי להשיב לשאלות ולתת תמיכה (ביצוע חוזה והאינטרס הלגיטימי שלנו).",
-              "כדי לעמוד בחובות חוקיות ולהגן על זכויות משפטיות.",
+              "כדי לעמוד בחובות לפי דין, וכן כדי לבסס או לממש תביעות משפטיות או להתגונן מפניהן.",
             ],
           },
           "איננו משתמשים במידע אישי לקבלת החלטות אוטומטיות שיש להן השפעה משפטית או השפעה משמעותית דומה עליכם.",
@@ -291,14 +295,14 @@ export const privacy = {
               "פניות תמיכה: כל עוד נדרש לטיפול בפנייה ובהמשכה.",
             ],
           },
-          "אנו עשויים לשמור מידע לתקופה ארוכה יותר כאשר הדין מחייב זאת, או לשם הגנה על זכויות משפטיות.",
+          "אנו עשויים לשמור מידע לתקופה ארוכה יותר אם הדין מחייב זאת, או ככל שהשמירה דרושה לביסוס או למימוש תביעות משפטיות או להתגוננות מפניהן.",
         ],
       },
       {
         id: "security",
         title: "9. אבטחת מידע",
         blocks: [
-          "אנו נוקטים אמצעים טכניים וארגוניים המתאימים לרמת הסיכון. מידע אישי באפליקציה מוצפן בטלפון ב‑AES-256-GCM, והמפתחות נשמרים ב‑iOS Keychain או ב‑Android Keystore. התקשורת בין האפליקציה לבקר מתבצעת בערוצים מוצפנים ומאומתים. בקרי ייצור פועלים עם אתחול מאובטח והצפנת זיכרון, והשמות ומספרי הטלפון ביומן הכניסות מוצפנים.",
+          "אנו נוקטים אמצעים טכניים וארגוניים המתאימים לרמת הסיכון. מידע אישי באפליקציה מוצפן בטלפון ב‑AES-256-GCM, והמפתחות נשמרים ב‑iOS Keychain או ב‑Android Keystore. התקשורת בין האפליקציה לבקר מתבצעת בערוצים מוצפנים ומאומתים. בקרי ייצור פועלים עם אתחול מאובטח והצפנת זיכרון ה־Flash של הבקר, והשמות ומספרי הטלפון ביומן הכניסות מוצפנים.",
           "אין מערכת מאובטחת לחלוטין. שמרו על נעילת הטלפון, עדכנו את האפליקציה, ושמרו פיזית על מדבקת ה‑QR של הבקר, שכן סריקתה מעניקה הרשאת מנהל.",
         ],
       },
@@ -316,7 +320,7 @@ export const privacy = {
         title: "11. מחיקת החשבון",
         blocks: [
           "באפליקציה: פתחו את הפרופיל והקישו על מחיקת חשבון. תתבקשו להיכנס שוב לאישור. החשבון יימחק משירות הזיהוי שלנו, הרשאת הכניסה של Apple תבוטל אם השתמשתם ב‑Apple, והפרופיל, האישורים ונתוני האפליקציה יימחקו מאותו טלפון.",
-          "באתר: התחברו ב‑wifigate.io, פתחו את לוח הבקרה ובחרו מחיקת חשבון. מקלידים את כתובת הדוא\"ל לאישור, וייתכן שתתבקשו להתחבר שוב. כל מנוי של ארגון שרק אתם הבעלים שלו מבוטל אוטומטית והארגון נסגר; בארגון שיש לו בעלים נוספים מבוטלים רק המוצרים שרק אתם הבעלים שלהם. לאחר מכן המשתמש שלכם מוסר ממערכות WIFIGATE: החברות בארגונים, הגישה לפורטל והפרופיל נמחקים, והחשבון נמחק משירות הזיהוי שלנו.",
+          "באתר: התחברו ב‑wifigate.io, פתחו את לוח הבקרה ובחרו מחיקת חשבון. הקלידו את כתובת הדוא\"ל שלכם לאישור. ייתכן שתתבקשו להתחבר שוב. כל מנוי של ארגון שרק אתם הבעלים שלו מבוטל אוטומטית והארגון נסגר; בארגון שיש לו בעלים נוספים מבוטלים רק המוצרים שרק אתם הבעלים שלהם. לאחר מכן המשתמש שלכם מוסר ממערכות WIFIGATE: החברות בארגונים, הגישה לפורטל והפרופיל נמחקים, והחשבון נמחק משירות הזיהוי שלנו.",
           "ללא האפליקציה: שלחו דוא\"ל אל support@wifigate.io מכתובת הדוא\"ל של החשבון, עם הנושא \"Delete my WIFIGATE account\". נמחק את החשבון ואת נתוני הפורטל בתוך 30 יום ונאשר זאת בדוא\"ל.",
           "מחיקת החשבון אינה מסירה אתכם מבקרי שערים, משום שמידע זה שמור בבקרים עצמם. בקשו ממנהל השער למחוק אתכם. סטטיסטיקות שימוש נשמרות רק לתקופה המתוארת בסעיף 8, ואנו שומרים מידע כאשר הדין מחייב זאת.",
         ],
