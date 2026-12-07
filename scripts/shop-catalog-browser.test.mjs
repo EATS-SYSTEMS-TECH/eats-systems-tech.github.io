@@ -109,14 +109,85 @@ async function assertSharedCatalog(page, locale, width, product) {
     images.filter((image) => !image.getAttribute("src") || !image.complete || !image.naturalWidth).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
   if (!product) {
-    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one cover image");
+    assert.equal(await page.locator(".shop-product-card__slide--blue-cover img").count(), products.length * 2, "Each new cover loads a blue illustration and the device photo");
+    assert.equal(await page.locator(".shop-product-card__slide--cover img").count(), products.length, "Each catalog card retains its original illustrated cover");
     assert.equal(await page.locator(".shop-product-card img[src$='-in-use.webp']").count(), 0, "The catalog has no in-use photos");
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
+      const blue = card.locator(".shop-product-card__slide--blue-cover");
       const cover = card.locator(".shop-product-card__slide--cover");
       const art = card.locator(".shop-line-art");
       const dots = card.locator("[data-shop-slide]");
-      assert.equal(await cover.isVisible(), true, `${id}: the cover is shown first`);
+      const description = `${locale}/${id} at ${width}px`;
+      assert.equal(await blue.isVisible(), true, `${description}: the new cover is shown first`);
+      assert.equal(await cover.isVisible(), false, `${description}: the original cover starts hidden`);
+      assert.equal(await art.isVisible(), false, `${description}: the line artwork starts hidden`);
+      const blueLayout = await blue.locator(".shop-blue-cover").evaluate((composition) => {
+        const media = composition.closest(".shop-product-card__media");
+        const stage = media.getBoundingClientRect();
+        const box = composition.getBoundingClientRect();
+        const blueSlide = composition.closest(".shop-product-card__slide--blue-cover");
+        const white = [composition, blueSlide].some((element) => getComputedStyle(element).backgroundColor === "rgb(255, 255, 255)");
+        const selector = ".shop-blue-cover__title, .shop-blue-cover__illustration, .shop-blue-cover__number, .shop-blue-cover__label, .shop-blue-cover__role-icon";
+        const clipped = [...composition.querySelectorAll(selector)].filter((element) => {
+          const bounds = element.getBoundingClientRect();
+          return bounds.width <= 0 || bounds.height <= 0 || bounds.left < box.left - 1 || bounds.right > box.right + 1
+            || bounds.top < box.top - 1 || bounds.bottom > box.bottom + 1;
+        }).map((element) => element.getAttribute("class"));
+        const device = composition.querySelector(".shop-blue-cover__device").getBoundingClientRect();
+        const deviceWidth = Math.min(device.right, box.right) - Math.max(device.left, box.left);
+        const deviceFits = deviceWidth >= device.width * 0.9 && device.height > 0 && device.top >= box.top - 1 && device.bottom <= box.bottom + 1;
+        const icons = [...composition.querySelectorAll("svg.shop-blue-cover__role-icon")].map((element) => {
+          const { width, height } = element.getBoundingClientRect();
+          const { opacity, stroke, strokeWidth, strokeOpacity } = getComputedStyle(element.querySelector("path"));
+          return { width, height, opacity: Number(strokeOpacity) * Number(opacity) * Number(getComputedStyle(element).opacity), stroke, strokeWidth };
+        });
+        const controls = media.querySelector(".shop-product-card__dots");
+        const pillTop = controls.getBoundingClientRect().top + parseFloat(getComputedStyle(controls, "::before").top);
+        const captions = [...composition.querySelectorAll(".shop-blue-cover__caption")];
+        const captionGap = pillTop - Math.max(...captions.map((caption) => caption.getBoundingClientRect().bottom));
+        const stripe = getComputedStyle(composition.querySelector(".shop-blue-cover__title"), "::before").backgroundColor;
+        return { white, width: box.width, height: box.height, stageWidth: stage.width, stageHeight: stage.height, clipped, deviceFits, icons, captionGap, stripe };
+      });
+      assert.ok(blueLayout.white, `${description}: the new illustration has a white background`);
+      assert.ok(Math.abs(blueLayout.width - blueLayout.stageWidth) <= 1 && Math.abs(blueLayout.height - blueLayout.stageHeight) <= 1, `${description}: the blue cover fills the stage`);
+      assert.deepEqual(blueLayout.clipped, [], `${description}: the cover keeps its illustration and typography inside the stage`);
+      assert.ok(blueLayout.deviceFits, `${description}: the controller and phone photo fits the stage with room to crop its white margin`);
+      assert.equal(blueLayout.icons.length, 2, `${description}: both capacity icons are present`);
+      assert.ok(blueLayout.captionGap >= 2, `${description}: captions clear the indicator capsule by at least 2px (got ${blueLayout.captionGap}px)`);
+      assert.ok(blueLayout.icons.every(({ width, height, opacity, stroke, strokeWidth }) =>
+        width >= 8 && height >= 8 && opacity === 1 && stroke !== "none" && parseFloat(strokeWidth) >= 2),
+      `${description}: both icons use a visible, full-opacity stroke`);
+      if (id === "wifigate-building") {
+        assert.equal(blueLayout.stripe, "rgb(20, 107, 255)", `${description}: Building uses the blue title stripe`);
+      }
+      const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
+        const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
+        return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
+      }));
+      const initialDots = await dotStyles();
+      assert.equal(initialDots.length, 3, `${description}: the card has three indicators`);
+      for (const dot of initialDots) {
+        assert.equal(dot.width, initialDots[0].width, `${description}: indicators have equal diameters`);
+        assert.equal(dot.height, dot.width, `${description}: each indicator is as wide as it is tall`);
+        assert.equal(dot.borderRadius, "50%", `${description}: each indicator is circular`);
+        assert.equal(dot.borderWidth, "1px", `${description}: each indicator has a uniform outline`);
+        assert.equal(dot.borderColor, initialDots[0].borderColor, `${description}: the indicator outlines match`);
+      }
+      assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${description}: selected and unselected dots are distinct`);
+      assert.deepEqual(initialDots[1], initialDots[2], `${description}: both unselected dots match`);
+      const assertActiveDot = async (active) => {
+        assert.deepEqual(await dots.evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-pressed"))),
+          initialDots.map((_, index) => String(index === active)), `${description}: only the current indicator is pressed`);
+        assert.deepEqual(await dotStyles(), initialDots.map((_, index) => index === active ? initialDots[0] : initialDots[1]),
+          `${description}: selection changes the fill without changing the shape`);
+      };
+      await assertActiveDot(0);
+      await dots.nth(1).click();
+      assert.equal(await blue.isVisible(), false, `${description}: the blue cover steps aside`);
+      assert.equal(await cover.isVisible(), true, `${description}: the middle dot shows the original cover`);
+      assert.equal(await art.isVisible(), false, `${description}: the line artwork stays hidden`);
+      await assertActiveDot(1);
       const raster = await cover.locator("img").evaluate(async (image) => {
         await image.decode();
         const media = image.closest(".shop-product-card__media");
@@ -142,7 +213,6 @@ async function assertSharedCatalog(page, locale, width, product) {
           inset,
         };
       });
-      const description = `${locale}/${id} at ${width}px`;
       assert.equal(raster.path, coverPath(locale, id), `${description}: the localized cover loads`);
       assert.deepEqual(raster.pixelSize, [1683, 934], `${description}: the full raster decodes`);
       assert.equal(raster.objectFit, "contain", `${description}: the raster cannot crop`);
@@ -153,26 +223,12 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.1\)$/, `${description}: the controls have a lightly tinted background`);
       assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
       assert.equal(raster.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
-      assert.ok(raster.capsuleWidth <= 44, `${description}: the capsule is narrow`);
+      assert.ok(raster.capsuleWidth <= 68, `${description}: the three-dot capsule remains narrow`);
       assert.equal(raster.inset, "4px 2px", `${description}: the capsule has a little more space on both sides`);
-      const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
-        const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
-        return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
-      }));
-      const initialDots = await dotStyles();
-      assert.equal(initialDots.length, 2, `${id}: the card has two indicators`);
-      for (const dot of initialDots) {
-        assert.equal(dot.width, initialDots[0].width, `${id}: indicators have equal diameters`);
-        assert.equal(dot.height, dot.width, `${id}: each indicator is as wide as it is tall`);
-        assert.equal(dot.borderRadius, "50%", `${id}: each indicator is circular`);
-        assert.equal(dot.borderWidth, "1px", `${id}: each indicator has a uniform outline`);
-        assert.equal(dot.borderColor, initialDots[0].borderColor, `${id}: the indicator outlines match`);
-      }
-      assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
-      assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the cover`);
-      await dots.nth(1).click();
-      assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
-      assert.equal(await cover.isVisible(), false, `${id}: the cover steps aside`);
+      await dots.nth(2).click();
+      assert.equal(await art.isVisible(), true, `${description}: the last dot shows the line artwork`);
+      assert.equal(await cover.isVisible(), false, `${description}: the original cover steps aside`);
+      assert.equal(await blue.isVisible(), false, `${description}: the blue cover stays hidden`);
       const artStage = await art.evaluate((slide) => {
         const artwork = slide.getBoundingClientRect();
         const media = slide.parentElement.getBoundingClientRect();
@@ -188,12 +244,14 @@ async function assertSharedCatalog(page, locale, width, product) {
       } else {
         assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: controller artwork omits the usage tag`);
       }
-      assert.equal(await dots.nth(1).getAttribute("aria-pressed"), "true");
-      assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
+      await assertActiveDot(2);
       assert.equal(await art.locator(".shop-line-art__label").innerText(), "WIFIGATE", `${id}: the WIFIGATE heading is shown`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       await dots.nth(0).click();
-      assert.equal(await cover.isVisible(), true, `${id}: the first dot brings the cover back`);
+      assert.equal(await blue.isVisible(), true, `${description}: the first dot brings the blue cover back`);
+      assert.equal(await cover.isVisible(), false, `${description}: the original cover is hidden again`);
+      assert.equal(await art.isVisible(), false, `${description}: the line artwork is hidden again`);
+      await assertActiveDot(0);
     }
   }
   if (product) {

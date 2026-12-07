@@ -2,6 +2,7 @@
 // disabled; the separately authenticated reservations workflow has its own rules.
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, soldOutLabel } from "../js/cart-cookie.js";
+import { shopCoverLabels } from "./shop-cover-labels.mjs";
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
@@ -9,6 +10,20 @@ const showHostInShop = !isPageHidden("wifigate-host");
 // its own panel and appears after a divider. `code` is the public line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
 const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
+const BLUE_COVER_ART = {
+  privateHome: "audience/host-guesthouses.svg",
+  building: "audience/manager-residential.svg",
+  sensitiveArea: "highlight-flow/default.svg",
+  work: "audience/manager-offices.svg",
+  stay: "audience/host-rentals.svg",
+  generic: "highlight-flow/gate.svg",
+  rollerShutter: "highlight-flow/shutter.svg",
+};
+
+const COVER_ROLE_ICONS = {
+  admin: "m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6ZM8 12l3 3 5-6",
+  user: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M17 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87",
+};
 
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
@@ -185,6 +200,28 @@ function renderCover(product, locale, alt, eager = false) {
   return renderMedia({ image, width: 1683, height: 934 }, alt, eager);
 }
 
+function renderBlueCover(product, line, locale, labels, first) {
+  const device = product.shutter ? SHUTTER_APP_MEDIA : CONTROLLER_MEDIA;
+  const artwork = `/assets/img/${BLUE_COVER_ART[product.line]}`;
+  const numberFormat = new Intl.NumberFormat(locale);
+  const capacities = [
+    ["admin", labels.admins, line.limits[0]],
+    ["user", labels.users, line.limits[1]],
+  ].map(([role, label, limit]) => {
+    const count = numberFormat.format(Number(limit.split(" ", 1)[0].replaceAll(",", "")));
+    const labelClass = label.length > 13 ? " shop-blue-cover__label--long" : "";
+    const icon = `<svg class="shop-blue-cover__role-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${COVER_ROLE_ICONS[role]}"/></svg>`;
+    return `<span class="shop-blue-cover__capacity" data-shop-cover-role="${role}"><bdi class="shop-blue-cover__number">${count}</bdi><span class="shop-blue-cover__caption"><bdi class="shop-blue-cover__label${labelClass}">${escapeHtml(label)}</bdi>${icon}</span></span>`;
+  }).join("");
+
+  return `<div class="shop-blue-cover" dir="ltr" lang="${locale}">
+          <span class="shop-blue-cover__title" lang="en">${escapeHtml(product.name)}</span>
+          <img class="shop-blue-cover__illustration" src="${artwork}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async" />
+          <img class="shop-blue-cover__device" src="${device.image}" width="${device.width}" height="${device.height}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async"${first ? ' fetchpriority="high"' : ""} />
+          <div class="shop-blue-cover__capacities">${capacities}</div>
+        </div>`;
+}
+
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
 
 // Add to cart puts the product in the wifigate_cart cookie (js/site-cart.js);
@@ -217,7 +254,7 @@ function renderAllInOneSummary(line) {
   return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
 }
 
-// The catalog shows the localized product cover followed by the line artwork.
+// The blue cover leads, then the original localized cover and the line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
@@ -233,8 +270,10 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
   const imageAlt = product.shutter ? copy.shutterAlt : copy.overviewAlt;
+  const coverLabels = shopCoverLabels(locale);
   const slides = [
-    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCover(product, locale, imageAlt, first), className: " shop-product-card__slide--cover" },
+    { label: coverLabels.artwork, html: renderBlueCover(product, line, locale, coverLabels, first), className: " shop-product-card__slide--blue-cover" },
+    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCover(product, locale, imageAlt), className: " shop-product-card__slide--cover" },
     { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">

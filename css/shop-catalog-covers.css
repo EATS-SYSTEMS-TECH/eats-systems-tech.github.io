@@ -15,6 +15,137 @@
   transform: none;
 }
 
+.shop-blue-cover {
+  /* Leave space for the centered carousel controls at narrow card widths. */
+  --shop-blue-cover-capacity-inset: max(10%, 32px);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: #151719;
+}
+
+.shop-blue-cover__title {
+  position: absolute;
+  z-index: 1;
+  inset: 6.2% 4% auto 3%;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  color: #151719;
+  font-size: 4.8cqw;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.shop-blue-cover__title::before {
+  content: "";
+  flex: 0 0 1.4cqw;
+  height: 5.4cqw;
+  background: #839249;
+  transform: skewX(-14deg);
+}
+
+.shop-product-card[data-product="wifigate-building"] .shop-blue-cover__title::before {
+  background: #146bff;
+}
+
+.shop-product-card__media .shop-blue-cover__illustration,
+.shop-product-card__media .shop-blue-cover__device {
+  position: absolute;
+  padding: 0;
+  object-fit: contain;
+  transform: none;
+}
+
+.shop-product-card__media .shop-blue-cover__illustration {
+  inset: 18.5% auto auto 3%;
+  width: 38%;
+  height: calc(81.5% - var(--shop-blue-cover-capacity-inset) - 14.8cqw);
+  mix-blend-mode: normal;
+}
+
+.shop-product-card__media .shop-blue-cover__device {
+  inset: 13% auto auto 35.5%;
+  width: 69%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.shop-product-card[data-product="wifigate-roller-shutter"] .shop-blue-cover__device {
+  inset-block-start: 17%;
+  inset-inline-start: 39%;
+  width: 61%;
+}
+
+.shop-product-card:hover .shop-blue-cover img {
+  transform: none;
+}
+
+.shop-blue-cover__capacities {
+  position: absolute;
+  inset: auto auto var(--shop-blue-cover-capacity-inset) 3.2%;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  width: 42%;
+  font-weight: 700;
+}
+
+.shop-blue-cover__capacity {
+  display: grid;
+  grid-template-rows: 8.9cqw auto;
+  min-width: 0;
+}
+
+.shop-blue-cover__capacity + .shop-blue-cover__capacity {
+  padding-inline-start: 2cqw;
+  border-inline-start: 1px solid #839249;
+}
+
+.shop-blue-cover__number {
+  align-self: end;
+  font-family: "Space Grotesk", "DM Sans", Arial, sans-serif;
+  font-size: 9.4cqw;
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+
+.shop-blue-cover__capacity[data-shop-cover-role="user"] .shop-blue-cover__number {
+  font-size: 8cqw;
+}
+
+.shop-blue-cover__caption {
+  display: flex;
+  align-items: center;
+  gap: .55cqw;
+  margin-block-start: 1cqw;
+  font-size: 2.1cqw;
+  line-height: 1.15;
+}
+
+.shop-blue-cover__label {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.shop-blue-cover__label--long {
+  font-size: 1.86cqw;
+  letter-spacing: -.015em;
+}
+
+.shop-blue-cover__role-icon {
+  flex: 0 0 auto;
+  width: 3.3cqw;
+  height: 3.3cqw;
+  color: #146bff;
+}
+
 .shop-product-card--line .shop-product-card__dots {
   inset-block-end: 9px;
   gap: 0;
