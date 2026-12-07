@@ -152,6 +152,12 @@ function assertOrderControls($, main, locale, product) {
       assert.equal(manager.find(".shop-business-card__tag").text(), "ניהול ארגוני או אחזקת בניינים.");
       assert.equal(manager.find(".shop-business-card__tag strong").text(), "אחזקת בניינים.");
       assert.match(manager.find(".shop-business-card__description").text(), /מערכות הכניסה בכל הבניינים שבאחריותכם/);
+      assert.deepEqual(manager.find(".shop-business-card__features li").map((_, item) => $(item).text()).get(), [
+        "ניהול הרשאות לדיירים ולצוותי תחזוקה",
+        "ריכוז הבקרים לפי ארגונים",
+        "מעקב אחר אירועי כניסה",
+        "ניהול אירועים ואוטומציות",
+      ]);
     }
     assert.match(main.find("[data-business='manager'] .shop-business-card__segments span").last().text(), locale === "he" ? /ועוד/ : /And more/);
     main.find(".shop-actions").each((_, element) => {
