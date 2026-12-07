@@ -14,6 +14,7 @@ const shutter = "wifigate-roller-shutter";
 const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
+const coverPath = (locale, product) => `/assets/img/shop/covers/${locale.toLowerCase()}/${product}.webp`;
 
 function shopPath(locale, product) {
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
@@ -105,13 +106,39 @@ async function assertSharedCatalog(page, locale, width, product) {
     images.filter((image) => !image.getAttribute("src") || !image.complete || !image.naturalWidth).map((image) => image.getAttribute("src")));
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
   if (!product) {
-    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one product photo and illustrated line artwork");
+    assert.equal(await page.locator(".shop-product-card img").count(), products.length, "Each catalog card has one cover image");
     assert.equal(await page.locator(".shop-product-card img[src$='-in-use.webp']").count(), 0, "The catalog has no in-use photos");
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
-      const photo = card.locator(".shop-product-card__slide").first();
+      const cover = card.locator(".shop-product-card__slide--cover");
       const art = card.locator(".shop-line-art");
       const dots = card.locator("[data-shop-slide]");
+      assert.equal(await cover.isVisible(), true, `${id}: the cover is shown first`);
+      const raster = await cover.locator("img").evaluate(async (image) => {
+        await image.decode();
+        const media = image.closest(".shop-product-card__media");
+        const box = image.getBoundingClientRect();
+        const stage = media.getBoundingClientRect();
+        const indicators = media.querySelector(".shop-product-card__dots").getBoundingClientRect();
+        return {
+          path: new URL(image.currentSrc).pathname,
+          pixelSize: [image.naturalWidth, image.naturalHeight],
+          objectFit: getComputedStyle(image).objectFit,
+          width: box.width,
+          height: box.height,
+          stageWidth: stage.width,
+          bottomSpace: stage.bottom - box.bottom,
+          indicatorGap: indicators.top - box.bottom,
+        };
+      });
+      const description = `${locale}/${id} at ${width}px`;
+      assert.equal(raster.path, coverPath(locale, id), `${description}: the localized cover loads`);
+      assert.deepEqual(raster.pixelSize, [1683, 934], `${description}: the full raster decodes`);
+      assert.equal(raster.objectFit, "contain", `${description}: the raster cannot crop`);
+      assert.ok(Math.abs(raster.width - raster.stageWidth) <= 1, `${description}: cover uses the full card width`);
+      assert.ok(Math.abs(raster.height - raster.width * 934 / 1683) <= 1, `${description}: the raster preserves its aspect ratio`);
+      assert.ok(Math.abs(raster.bottomSpace - 30) <= 1, `${description}: 30px are reserved under the cover`);
+      assert.ok(raster.indicatorGap >= -0.5, `${description}: carousel controls are below the cover`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
         const { width, height, borderRadius, backgroundColor } = getComputedStyle(button, "::before");
         return { width, height, borderRadius, backgroundColor };
@@ -124,16 +151,15 @@ async function assertSharedCatalog(page, locale, width, product) {
         assert.equal(dot.borderRadius, "50%", `${id}: each indicator is circular`);
       }
       assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
-      assert.equal(await photo.isVisible(), true, `${id}: the product photo is shown first`);
-      assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the photo`);
+      assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the cover`);
       await dots.nth(1).click();
       assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
-      assert.equal(await photo.isVisible(), false, `${id}: the photo steps aside`);
+      assert.equal(await cover.isVisible(), false, `${id}: the cover steps aside`);
       assert.equal(await dots.nth(1).getAttribute("aria-pressed"), "true");
       assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       await dots.nth(0).click();
-      assert.equal(await photo.isVisible(), true, `${id}: the first dot brings the photo back`);
+      assert.equal(await cover.isVisible(), true, `${id}: the first dot brings the cover back`);
     }
   }
   if (product === "wifigate-roller-shutter")
@@ -332,7 +358,7 @@ test("product keyboard navigation, native accordions and deep-route header cart 
   }
 });
 
-test("a WIFIGATE 999-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
+test("a WIFIGATE ALL-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     const { page, context, writes } = await openShop(browser, origin, locale, 390, "wifigate-999");
@@ -345,7 +371,7 @@ test("a WIFIGATE 999-only cart opens a WhatsApp inquiry in English and Hebrew", 
       await page.locator(".site-cart__checkout").click();
       const inquiry = new URL(await page.evaluate(() => window.inquiryUrl));
       assert.equal(inquiry.origin + inquiry.pathname, "https://wa.me/972553092029");
-      assert.match(inquiry.searchParams.get("text"), /WIFIGATE 999 × 1/);
+      assert.match(inquiry.searchParams.get("text"), /WIFIGATE ALL × 1/);
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
@@ -378,7 +404,7 @@ test("a saved Roller shutter remains readable but is excluded from WhatsApp inqu
   await checkout.click();
   const [url] = await page.evaluate(() => window.inquiries);
   const message = new URL(url).searchParams.get("text");
-  assert.match(message, /WIFIGATE 999 × 1/);
+  assert.match(message, /WIFIGATE ALL × 1/);
   assert.doesNotMatch(message, /Roller shutter/);
   assert.ok((await context.cookies()).some(({ name, value }) => name === "wifigate_cart" && decodeURIComponent(value).includes(`${shutter}:3`)));
   await row.locator(".site-cart__remove").click();

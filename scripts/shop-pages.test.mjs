@@ -13,8 +13,8 @@ const origin = "https://wifigate.io";
 // Controller products in catalog order, followed by the separate shutter section.
 const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
 const controllers = products.slice(0, -1);
-const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building": "WIFIGATE Building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE 999", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
-const codes = { "wifigate-private-home": "PH", "wifigate-building": "BU", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "999", "wifigate-roller-shutter": "RS" };
+const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building": "WIFIGATE Building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE ALL", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
+const codes = { "wifigate-private-home": "PH", "wifigate-building": "BU", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "ALL", "wifigate-roller-shutter": "RS" };
 // The offline line takes no subscription, so it has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const hostHidden = isPageHidden("wifigate-host");
@@ -22,7 +22,7 @@ const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "
 const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
-const expectedName = (product, locale) => product === "wifigate-999" && locale === "he" ? "WIFIGATE ALL" : names[product];
+const coverPath = (locale, product) => `/assets/img/shop/covers/${locale.toLowerCase()}/${product}.webp`;
 const factCount = (product) => product === "wifigate-999" ? 2 : 3;
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
@@ -38,7 +38,7 @@ const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 test("The general-use controller shows its confirmed capacity and the ordinary optional plans", () => {
   for (const [locale, limits] of [["en", ["20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
     const $ = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
-    assert.equal($("h1").text(), expectedName("wifigate-999", locale));
+    assert.equal($("h1").text(), names["wifigate-999"]);
     assert.deepEqual($(".shop-product-info__limits span").map((_, item) => $(item).text()).get(), limits);
     assert.deepEqual($("input[name='shop-plan']").map((_, item) => $(item).attr("value")).get(), ["", ...subscriptions]);
     assert.equal($(".shop-product-info__note").length, 0);
@@ -134,8 +134,9 @@ function assertOrderControls($, main, locale, product) {
   assert.equal(main.find("img[src*='assets/img/manager/']").length, 0, "Manager is illustrated without a dashboard screenshot");
   if (!product) {
     assert.equal(main.find(".shop-product-card__facts").length, products.length, "Each product card lists its user limits");
-    assert.equal(main.find(".shop-product-card__slide:not([hidden]) img").length, products.length,
-      "Each catalog card initially shows its product photo");
+    const covers = main.find(".shop-product-card__slide--cover:not([hidden]) img");
+    assert.deepEqual(covers.map((_, element) => new URL($(element).attr("src"), origin + routePath(locale)).href).get(),
+      products.map((id) => origin + coverPath(locale, id)), "Each catalog card initially shows its cover for the page locale");
     assert.equal(main.find(".shop-product-card img[src$='-in-use.webp']").length, 0,
       "In-use photos belong to the product detail pages");
     assert.equal(main.find(".shop-product-card__uses, .shop-product-card__uses-label").length, 0, "The old use-case list is gone");
@@ -204,6 +205,12 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const contentLang = locale === "he" ? "he" : "en";
       const contentDir = locale === "he" ? "rtl" : "ltr";
       assert.equal(main.length, 1);
+      const coverStyles = $("link[rel='stylesheet'][href*='shop-catalog-covers.css']");
+      assert.equal(coverStyles.length, product ? 0 : 1, "Cover styles are loaded only by catalog pages");
+      if (!product) {
+        const stylesheet = new URL(coverStyles.attr("href"), url);
+        assert.equal(`${stylesheet.origin}${stylesheet.pathname}`, `${origin}/css/shop-catalog-covers.css`);
+      }
       assert.equal($("html").attr("lang"), locale);
       assert.equal($("html").attr("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
       for (const content of [main, main.find(".shop-main__content"), ...(product ? [main.find(".shop-product-detail")] : [])]) {
@@ -270,13 +277,17 @@ for (const { code: locale } of SITE_LANGUAGES) {
       for (const expected of product ? [] : products) {
         const card = main.find(".shop-product-card[data-product='" + expected + "']");
         assert.equal(card.length, 1);
-        assert.equal(card.find(".shop-product-card__name").text().trim(), expectedName(expected, locale));
+        assert.equal(card.find(".shop-product-card__name").text().trim(), names[expected]);
         assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
-        assert.equal(slides.length, 2, "Each card has a product photo and line artwork");
-        const photo = slides.eq(0), art = slides.eq(1);
-        assert.ok(photo.find("img").attr("src").endsWith(expected === "wifigate-roller-shutter" ? "assets/img/shop/wifigate-roller-shutter.webp" : "assets/img/wifigate-product-v3.webp"), "The product photo comes first");
-        assert.equal(photo.attr("hidden"), undefined, "The photo is shown first");
+        assert.equal(slides.length, 2, "Each card has a cover and line artwork");
+        const cover = slides.eq(0), art = slides.eq(1);
+        assert.ok(cover.hasClass("shop-product-card__slide--cover"));
+        const image = cover.find("img");
+        assert.equal(image.length, 1);
+        assert.equal(new URL(image.attr("src"), url).href, origin + coverPath(locale, expected));
+        assert.deepEqual([image.attr("width"), image.attr("height")], ["1683", "934"]);
+        assert.equal(cover.attr("hidden"), undefined, "The cover is shown first");
         assert.ok(art.hasClass("shop-line-art"), "The line artwork is the second slide");
         assert.notEqual(art.attr("hidden"), undefined, "The line artwork waits behind the photo");
         slides.each((_, slide) => assert.equal($(slide).attr("href"), routePath(locale, expected)));
@@ -301,7 +312,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
       if (product) {
         const detail = main.find(".shop-product-detail");
         assert.equal(detail.attr("data-product"), product);
-        assert.equal(detail.find("h1").text().trim(), expectedName(product, locale));
+        assert.equal(detail.find("h1").text().trim(), names[product]);
+        assert.equal(detail.find("img[src*='/shop/covers/']").length, 0, "Detail pages retain the original product photos");
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
         const headline = detail.find(".shop-product-info__headline").text().trim();
         const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;

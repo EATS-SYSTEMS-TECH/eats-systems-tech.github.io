@@ -221,7 +221,7 @@ test("the shop cart reserves available items and preserves sold-out quantities a
   await page.goto(origin + "/reservations/");
   await page.locator("#reservations-workspace").waitFor();
   await page.getByText("The items in your cart were added to this reservation.").waitFor();
-  assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE 999×2");
+  assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE ALL×2");
   await page.locator(".reservation-product").filter({ hasText: "WIFIGATE Roller shutter" }).getByText("Sold out").waitFor();
   assert.equal(await page.getByRole("button", { name: "More: WIFIGATE Roller shutter" }).count(), 0);
   assert.equal(await page.locator("textarea[name=notes]").inputValue(), "Subscriptions from the shop cart: WIFIGATE Manager. Please arrange the plan with me.");
@@ -239,7 +239,7 @@ test("the shop cart reserves available items and preserves sold-out quantities a
   assert.equal(await page.locator(".reservation-card__items li").textContent(), "WIFIGATE Roller shutter×3");
 });
 
-test("WIFIGATE 999 cart prefills only after the reservations API explicitly enables it", async (t) => {
+test("WIFIGATE ALL cart prefills only after the reservations API explicitly enables it", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const supported of [false, true]) {
     const { page, context } = await scenario(browser, noPlans);
@@ -263,7 +263,7 @@ test("WIFIGATE 999 cart prefills only after the reservations API explicitly enab
       await page.goto(origin + "/reservations/?lang=en");
       await page.locator("#reservations-workspace").waitFor();
       await requested;
-      const product = page.getByRole("heading", { name: "WIFIGATE 999", exact: true });
+      const product = page.getByRole("heading", { name: "WIFIGATE ALL", exact: true });
       assert.equal(await product.count(), 0, "An unconfirmed SKU is never offered");
       assert.equal(await page.locator(".reservation-product").count(), 2);
       enableResponse();
@@ -272,7 +272,7 @@ test("WIFIGATE 999 cart prefills only after the reservations API explicitly enab
         await product.waitFor();
         await page.getByText("The items in your cart were added to this reservation.").waitFor();
         assert.equal(await page.locator(".reservation-product").count(), 3, "Legacy products remain available");
-        assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE 999×2");
+        assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE ALL×2");
         await page.locator("input[name=fullName]").fill("Dana Cohen");
         await page.locator("input[name=phone]").fill("0501234567");
         await page.locator("input[name=city]").fill("Haifa");

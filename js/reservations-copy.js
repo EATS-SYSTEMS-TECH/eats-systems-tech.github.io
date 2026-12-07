@@ -14,7 +14,7 @@ export const productLines = Object.freeze([
   },
   {
     id: "wifigate-999",
-    name: "WIFIGATE 999",
+    name: "WIFIGATE ALL",
     image: "/assets/img/wifigate-product-v3.webp",
     width: 1545,
     height: 905,

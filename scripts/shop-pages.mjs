@@ -15,7 +15,7 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
   { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
-  { id: "wifigate-999", line: "generic", code: "999", name: "WIFIGATE 999", accent: "#3155a6", ...CONTROLLER_MEDIA },
+  { id: "wifigate-999", line: "generic", code: "ALL", name: "WIFIGATE ALL", accent: "#3155a6", ...CONTROLLER_MEDIA },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
@@ -59,7 +59,7 @@ const LINES = {
       audience: "Manage access to compatible entrances from the WIFIGATE app, with optional subscriptions.",
       limits: ["20 admins", "999 users"],
       benefits: ["Open supported entrances from the WIFIGATE app.", "Enable Auto Open on compatible systems.", "Share scheduled guest access links with arrival directions.", "Manage your systems remotely with an optional WIFIGATE Manager subscription."],
-      compatibility: "WIFIGATE 999 supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
+      compatibility: "WIFIGATE ALL supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
     rollerShutter: { tag: "For business roller shutters", headline: "Teams change. Your shutter stays yours.",
       inUseAlt: "A business operator holding a phone beside a partially open workshop shutter",
       audience: "Your shop's roller shutter opens and closes from your team's phones. No remotes to copy, no key switch exposed outside, and a record of who opened and who closed.",
@@ -98,7 +98,7 @@ const LINES = {
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
       limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
-    generic: { name: "WIFIGATE ALL", tag: "לשימוש כללי",
+    generic: { tag: "לשימוש כללי",
       inUseAlt: "שער להולכי רגל, דלת כניסה מזכוכית ומחסום חניה, עם טלפון בחזית",
       summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
@@ -194,6 +194,11 @@ function renderMedia(product, copy, { detail = false, first = false } = {}) {
   return `<img src="${product.image}" alt="${alt}" width="${product.width}" height="${product.height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
 }
 
+function renderCatalogCover(product, locale, copy, first) {
+  const image = `/assets/img/shop/covers/${locale.toLowerCase()}/${product.id}.webp`;
+  return renderMedia({ ...product, image, width: 1683, height: 934 }, copy, { first });
+}
+
 function renderInUsePhoto(product, line) {
   return `<img src="/assets/img/shop/${product.id}-in-use.webp" alt="${escapeHtml(line.inUseAlt)}" width="1280" height="720" loading="lazy" decoding="async" data-shop-in-use /><span class="media-watermark" data-media-watermark aria-hidden="true"></span>`;
 }
@@ -220,11 +225,6 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
-function localizeProduct(locale, product) {
-  const { name } = lineCopy(locale, product);
-  return name ? { ...product, name } : product;
-}
-
 // The line artwork: the WIFIGATE label, the line mark as a large
 // outline cropped at the corner, and the line's tag. Same composition as the
 // subscription cards below.
@@ -236,7 +236,7 @@ function renderAllInOneSummary(line) {
   return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
 }
 
-// The catalog shows the product photo followed by the line artwork.
+// The catalog shows the localized product cover followed by the line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
@@ -252,7 +252,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
   const slides = [
-    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
+    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCatalogCover(product, locale, copy, first), className: " shop-product-card__slide--cover" },
     { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
@@ -267,8 +267,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
 
 // Controller lines, then Roller shutter in its own section after a divider.
 function renderCatalog(locale, copy) {
-  const products = SHOP_PRODUCTS.map((product) => localizeProduct(locale, product));
-  const main = products.filter(({ shutter }) => !shutter), shutters = products.filter(({ shutter }) => shutter);
+  const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
     <section class="shop-shutters" aria-labelledby="shop-shutters-title"><div class="shop-divider"><h2 id="shop-shutters-title"><span>${copy.shuttersEyebrow}</span></h2></div><div class="shop-grid">${shutters.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
 }
@@ -406,7 +405,7 @@ export function getShopPageContent(locale, productId = null) {
       main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
     };
   }
-  const product = localizeProduct(locale, entry);
+  const product = entry;
   const { shutter } = product, line = lineCopy(locale, product);
   const inUseIndex = product.secondary ? 2 : 1;
   const allInOne = product.line === "generic";

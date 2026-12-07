@@ -1,0 +1,25 @@
+.shop-product-card--line .shop-product-card__media {
+  box-sizing: content-box;
+  aspect-ratio: 1683 / 934;
+  padding-block-end: 30px;
+  background: #f7efe6;
+}
+
+.shop-product-card__slide--cover {
+  inset-block-end: 30px;
+}
+
+.shop-product-card__media .shop-product-card__slide--cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: normal;
+}
+
+.shop-product-card:hover .shop-product-card__slide--cover img {
+  transform: none;
+}
+
+.shop-product-card--line .shop-product-card__dots {
+  inset-block-end: 1px;
+}

@@ -13,7 +13,7 @@ export const CART_CATALOG = Object.freeze([
   { id: "wifigate-sensitive-area", name: "WIFIGATE Sensitive area", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-work", name: "WIFIGATE Work", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-stay", name: "WIFIGATE Stay", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-999", name: "WIFIGATE 999", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  { id: "wifigate-999", name: "WIFIGATE ALL", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", kind: "controller", max: 50, image: "/assets/img/shop/3d/roller-front.webp", soldOut: true },
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
