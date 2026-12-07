@@ -235,12 +235,14 @@ function renderAllInOneSummary(line) {
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
-  const usageWithLimits = allInOne && locale === "he";
-  const category = allInOne && !usageWithLimits ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
-  const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
-  const showHeadline = locale !== "he" || line.showHeadlineInCatalog;
+  const generalUseCard = allInOne && locale === "he";
+  const useChecklist = allInOne && !generalUseCard;
+  const category = useChecklist ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
+  const headline = generalUseCard ? line.tag : line.headline;
+  const descriptionClass = generalUseCard ? " shop-product-card__description--usage" : "";
+  const showHeadline = locale !== "he" || line.showHeadlineInCatalog || generalUseCard;
   const description = showHeadline
-    ? `<p class="shop-product-card__description">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}`
+    ? `<p class="shop-product-card__description${descriptionClass}">${headline}</p>${useChecklist ? renderAllInOneSummary(line) : ""}`
     : "";
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
@@ -252,7 +254,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">
       <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>${cardCopy ? `\n      ${cardCopy}` : ""}
-      ${renderList(allInOne ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", limits)}
+      ${renderList(useChecklist ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;

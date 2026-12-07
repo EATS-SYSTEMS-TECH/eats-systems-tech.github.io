@@ -341,6 +341,9 @@
   margin: 0 0 22px;
   padding: 14px 0 0;
   border-block-start: 1px solid #eceef0;
+}
+.shop-product-card__facts,
+.shop-product-card__description--usage {
   color: #3b4450;
   font-size: 13px;
   font-weight: 600;
