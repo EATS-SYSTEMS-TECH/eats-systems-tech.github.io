@@ -103,6 +103,19 @@ async function assertSharedCatalog(page, locale, width, product) {
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
       const photo = card.locator(".shop-product-card__slide").first(), art = card.locator(".shop-line-art");
+      const dots = card.locator("[data-shop-slide]");
+      const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
+        const { width, height, borderRadius, backgroundColor } = getComputedStyle(button, "::before");
+        return { width, height, borderRadius, backgroundColor };
+      }));
+      const initialDots = await dotStyles();
+      assert.equal(initialDots.length, 2, `${id}: the card has two indicators`);
+      for (const dot of initialDots) {
+        assert.equal(dot.width, initialDots[0].width, `${id}: indicators have equal diameters`);
+        assert.equal(dot.height, dot.width, `${id}: each indicator is as wide as it is tall`);
+        assert.equal(dot.borderRadius, "50%", `${id}: each indicator is circular`);
+      }
+      assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${id}: selected and unselected dots are distinct`);
       assert.equal(await photo.isVisible(), true, `${id}: the product photo is shown first`);
       assert.equal(await art.isVisible(), false, `${id}: the line artwork waits behind the photo`);
       await card.locator("[data-shop-slide='1']").click();
@@ -110,6 +123,7 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       assert.equal(await photo.isVisible(), false, `${id}: the photo steps aside`);
       assert.equal(await card.locator("[data-shop-slide='1']").getAttribute("aria-pressed"), "true");
+      assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
       await card.locator("[data-shop-slide='0']").click();
       assert.equal(await photo.isVisible(), true, `${id}: the first dot brings the photo back`);
     }
