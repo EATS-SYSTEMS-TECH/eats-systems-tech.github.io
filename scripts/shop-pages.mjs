@@ -48,7 +48,8 @@ const LINES = {
       audience: "Every booking gets an entry link for its stay, with arrival directions. No key handover, no lockbox and no waiting up at night.",
       limits: ["20 admins", "30 users", "Unlimited guests"],
       benefits: ["A separate access link for each booking, from check-in to check-out.", "Private invitations use the guest’s phone number. Guests sign in to the app with Google or Apple.", "Directions, parking and unit details in the link.", "Cleaning staff use their phones, with access revocable in the app.", "One-time payment with no required subscription or per-booking fees."] },
-    generic: { tag: "For general use", headline: "All WIFIGATE capabilities in one controller.",
+    generic: { tag: "For general use", headline: "All WIFIGATE capabilities ALL IN ONE",
+      summary: "All WIFIGATE capabilities in one controller.", exception: "Except for capabilities specific to WIFIGATE Sensitive Area.",
       audience: "Manage access to compatible entrances from the WIFIGATE app, with optional subscriptions.",
       limits: ["20 admins", "999 users"],
       benefits: ["Open supported entrances from the WIFIGATE app.", "Enable Auto Open on compatible systems.", "Share scheduled guest access links with arrival directions.", "Manage your systems remotely with an optional WIFIGATE Manager subscription."],
@@ -80,7 +81,8 @@ const LINES = {
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
       limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
-    generic: { tag: "לשימוש כללי", headline: "כל יכולות WIFIGATE בבקר אחד.",
+    generic: { tag: "לשימוש כללי", headline: "כל יכולות WIFIGATE ALL IN ONE",
+      summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
       limits: ["20 מנהלים", "999 משתמשים"],
       benefits: ["פותחים כניסות תואמות מהאפליקציה של WIFIGATE.", "מפעילים Auto Open במערכות תואמות.", "משתפים קישורי גישה מתוזמנים לאורחים עם הוראות הגעה.", "מנהלים את המערכות מרחוק עם מנוי WIFIGATE Manager לבחירה."],
@@ -196,10 +198,17 @@ function renderLineArt(product, line) {
   return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span><span class="shop-line-art__tag">${line.tag}</span>`;
 }
 
+function renderAllInOneSummary(line) {
+  return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
+}
+
 // Each card shows the product photo first and the line artwork second; the
 // dots switch between them (js/shop-page.js).
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
+  const allInOne = product.line === "generic";
+  const category = allInOne ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
+  const summary = allInOne ? renderAllInOneSummary(line) : "";
   const href = productPath(locale, product.id);
   const slides = [
     { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
@@ -209,8 +218,8 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">
       <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>
-      <p class="shop-product-card__description">${line.headline}</p>
-      ${renderList("shop-product-card__facts", line.limits)}
+      ${category}<p class="shop-product-card__description">${line.headline}</p>${summary}
+      ${renderList(allInOne ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
@@ -252,7 +261,7 @@ function renderBusinessCard(copy, { id, name, href }) {
     <div class="shop-business-card__body">
       <p class="shop-business-card__description">${copy[`${id}Description`]}</p>
       ${renderList("shop-business-card__segments", copy[`${id}Segments`])}
-      <ul class="shop-business-card__features">${features}</ul>
+      <ul class="shop-business-card__features shop-checklist">${features}</ul>
       ${renderActions(copy, { href, label: `${copy.moreDetails}: ${name}`, details: copy.moreDetails, name, productId: `wifigate-${id}` })}
     </div>
   </article>`;
@@ -345,8 +354,11 @@ export function getShopPageContent(locale, productId = null) {
     };
   }
   const { shutter } = product, line = lineCopy(locale, product);
+  const allInOne = product.line === "generic";
   const soldOut = cartProduct(product.id)?.soldOut;
-  const benefits = `<ul class="shop-product-info__benefits" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  const category = `<p class="shop-product-info__category">${line.tag}</p>`;
+  const checklistClass = allInOne ? " shop-checklist" : "";
+  const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
   // An offline line takes no subscription, so it has no plan to choose.
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
   const accordions = shutter
@@ -361,8 +373,8 @@ export function getShopPageContent(locale, productId = null) {
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         <div class="shop-product-gallery"><div class="shop-product-gallery__main">${renderZoom(renderMedia(product, copy, { detail: true }), 0, copy)}${render3dButton(product, copy)}</div>${product.secondary ? `<figure class="shop-product-gallery__secondary">${renderZoom(`<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, 1, copy)}</figure>` : ""}<p class="shop-product-gallery__note">${copy.illustration}</p></div>
         ${renderViewer(product, copy, product.secondary ? 2 : 1)}
-        <div class="shop-product-info"><p class="shop-product-info__category">${line.tag}</p><h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}<p class="shop-product-info__headline">${line.headline}</p><p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
-          ${renderList("shop-product-card__facts shop-product-info__limits", line.limits)}
+        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}<p class="shop-product-info__headline">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+          ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, line.limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>

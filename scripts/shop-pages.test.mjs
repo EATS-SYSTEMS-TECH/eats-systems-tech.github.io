@@ -37,6 +37,27 @@ test("WIFIGATE 999 shows its confirmed capacity and the ordinary optional plans"
   }
 });
 
+test("WIFIGATE 999 shows its all-in-one positioning and exception in the catalog and details", () => {
+  const versions = [
+    ["en", "For general use", "All WIFIGATE capabilities ALL IN ONE", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
+    ["he", "לשימוש כללי", "כל יכולות WIFIGATE ALL IN ONE", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
+  ];
+  for (const [locale, tag, headline, summary, exception] of versions) {
+    const catalog = cheerio.load(getShopPageContent(locale).main);
+    const detail = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
+    const card = catalog('.shop-product-card[data-product="wifigate-999"]');
+    for (const category of [card.find(".shop-product-card__category"), detail(".shop-product-info__category")]) {
+      assert.equal(category.text(), tag);
+      assert.equal(category.next().text(), headline);
+      const scope = category.next().next(".shop-all-in-one-summary");
+      assert.equal(scope.clone().children().remove().end().text(), summary);
+      assert.equal(scope.children("span").text(), exception);
+    }
+    assert.equal(card.find(".shop-product-card__facts.shop-checklist > span").length, 2);
+    assert.equal(detail(".shop-product-info__benefits.shop-checklist > li").length, 4);
+  }
+});
+
 async function assertLocalTarget(reference, pageUrl, label) {
   if (!reference || reference.startsWith("#")) return;
   const url = new URL(reference, pageUrl);
