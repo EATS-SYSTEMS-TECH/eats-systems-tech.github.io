@@ -50,12 +50,21 @@ async function assertLocalTarget(reference, pageUrl, label) {
   assert.ok((await stat(target)).isFile(), `${label}: ${reference} resolves from its actual nested route`);
 }
 
-function assertUnavailable($, main, locale, product) {
+function assertOrderControls($, main, locale, product) {
+  const shutter = "wifigate-roller-shutter";
+  const soldOut = product === shutter;
+  const offerPlans = product && !soldOut && !offline.has(product);
+  const stock = main.find(".shop-sold-out");
+  assert.equal(stock.length, !product || soldOut ? 1 : 0, "Only Roller shutter is sold out");
+  if (stock.length) {
+    assert.equal(stock.text(), locale === "he" ? "אזל מהמלאי" : "Sold out");
+    assert.equal(stock.closest(`[data-product='${shutter}']`).length, 1);
+  }
   assert.equal(main.find(".shop-stock").length, 0, "No waitlist label: orders go to WhatsApp");
   assert.doesNotMatch(main.text(), /waitlist|רשימת ההמתנה/i);
   main.find(".shop-product-card__link").each((_, element) => assert.match($(element).attr("aria-label"), /WIFIGATE/, "Details links name their product"));
-  assert.equal(main.find(".shop-purchase").length, product ? 1 : 0,
-    "Catalog cards browse details; the detail has one add-to-cart control");
+  assert.equal(main.find(".shop-purchase").length, product && !soldOut ? 1 : 0,
+    "Only available details pages have an add-to-cart control");
   main.find(".shop-purchase").each((_, element) => {
     assert.equal(element.tagName, "button");
     assert.equal($(element).attr("data-shop-cart"), product, "The detail adds its own product to the cart");
@@ -65,11 +74,11 @@ function assertUnavailable($, main, locale, product) {
   assert.equal(main.find(".shop-business-card").length, product ? 0 : subscriptions.length, "The catalog presents the visible business subscriptions");
   const carts = main.find("[data-shop-cart]");
   assert.deepEqual(carts.map((_, element) => $(element).attr("data-shop-cart")).get(),
-    product ? [product] : [...products, ...subscriptions],
-    "Each product and subscription adds its own cart id");
+    product ? soldOut ? [] : [product] : [...products.filter((id) => id !== shutter), ...subscriptions],
+    "Each available product and subscription adds its own cart id");
   assert.deepEqual(main.find("input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
-    product && !offline.has(product) ? ["", ...subscriptions] : [], "The product pages offer only visible plans; the offline line offers none");
-  assert.equal(main.find(".shop-plan-picker").length, product && !offline.has(product) ? 1 : 0, "Only online product pages have a plan picker");
+    offerPlans ? ["", ...subscriptions] : [], "Available online product pages offer only visible plans");
+  assert.equal(main.find(".shop-plan-picker").length, offerPlans ? 1 : 0, "Only available online product pages have a plan picker");
   assert.equal(main.find(".shop-product-info__note").length, offline.has(product) ? 1 : 0, "The offline line explains why it has no plans");
   if (offline.has(product)) assert.match(main.find(".shop-product-info__note").text(), /Offline/);
   assert.doesNotMatch(main.text(), REMOVED_CLAIMS, "No IP67 or fingerprint claim in the shop");
@@ -94,7 +103,10 @@ function assertUnavailable($, main, locale, product) {
       assert.ok($(element).find(".shop-business-card__segments span").length >= 4, "Each subscription says who it is for");
     });
     assert.match(main.find("[data-business='manager'] .shop-business-card__segments span").last().text(), locale === "he" ? /ועוד/ : /And more/);
-    main.find(".shop-actions").each((_, element) => assert.ok($(element).children().first().is(".shop-actions__cart"), "Add to cart leads each card's actions"));
+    main.find(".shop-actions").each((_, element) => {
+      const action = $(element).children().first();
+      assert.ok(action.is($(element).closest(`[data-product='${shutter}']`).length ? ".shop-sold-out" : ".shop-actions__cart"));
+    });
   }
   assert.equal(main.find(".shop-related, .shop-contact").length, 0, "The removed related and contact sections stay removed");
   assert.equal(main.find("form, [data-add-to-cart], [data-buy-now]").length, 0,
@@ -118,7 +130,7 @@ test("shop renderer provides usable catalog and product content before any JavaS
       assert.equal(main.find("script").length, 0, "Product information and links are server-rendered HTML");
       assert.equal(main.find(".shop-product-card").length, product ? 0 : products.length);
       if (!product) assert.equal(main.find(`[data-business='manager'] a[href='${locale === "en" ? "" : `/${locale.toLowerCase()}`}/wifigate-manager/']`).length, 1);
-      assertUnavailable($, main, locale, product);
+      assertOrderControls($, main, locale, product);
     }
   }
   assert.throws(() => getShopPageContent("en", "nonexistent-product"), /Unknown shop product/);
@@ -178,7 +190,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.doesNotMatch(JSON.stringify(data), /"(?:price|lowPrice|highPrice|priceCurrency)"\s*:/,
           "Structured data does not invent a product price");
       }
-      assertUnavailable($, main, locale, product);
+      assertOrderControls($, main, locale, product);
       assert.doesNotMatch(html, REMOVED_CLAIMS, "No IP67 or fingerprint claim anywhere on the page");
       const cards = main.find(".shop-product-card");
       assert.equal(cards.length, product ? 0 : products.length);

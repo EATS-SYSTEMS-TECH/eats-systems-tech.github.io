@@ -1,6 +1,7 @@
 // The public shop is a static catalog. Availability is explicit and checkout is
 // disabled; the separately authenticated reservations workflow has its own rules.
 import { isPageHidden } from "../js/hidden-pages.js";
+import { cartProduct, soldOutLabel } from "../js/cart-cookie.js";
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
@@ -96,6 +97,7 @@ const COPY = {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
     products: "6 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
+    soldOut: soldOutLabel("en"),
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", planTitle: "Choose a plan", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
     gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
@@ -125,6 +127,7 @@ const COPY = {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
     products: "6 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
+    soldOut: soldOutLabel("he"),
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", planTitle: "בחרו מסלול", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת התצוגה בתלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
     gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
@@ -172,11 +175,14 @@ function renderCartButton(copy, productId, name, className = "shop-actions__cart
   return `<button class="${className}" type="button" data-shop-cart="${productId}" aria-label="${escapeHtml(`${copy.addToCart}: ${name}`)}">${CART_ICON}<span>${copy.addToCart}</span></button>`;
 }
 
+const renderSoldOut = (copy) => `<strong class="shop-sold-out">${copy.soldOut}</strong>`;
+
 // Add to cart leads; the details link sits beside it as quieter text.
 // Without a page to open (a hidden page, js/hidden-pages.js) only the cart button stays.
 function renderActions(copy, { href, label, details, name, productId, detailsClass = "" }) {
   const link = href ? `<a class="shop-actions__details${detailsClass}" href="${href}"${label ? ` aria-label="${escapeHtml(label)}"` : ""}>${details}</a>` : "";
-  return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${renderCartButton(copy, productId, name)}${link}</div>`;
+  const action = cartProduct(productId)?.soldOut ? renderSoldOut(copy) : renderCartButton(copy, productId, name);
+  return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${action}${link}</div>`;
 }
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
@@ -339,6 +345,7 @@ export function getShopPageContent(locale, productId = null) {
     };
   }
   const { shutter } = product, line = lineCopy(locale, product);
+  const soldOut = cartProduct(product.id)?.soldOut;
   const benefits = `<ul class="shop-product-info__benefits" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
   // An offline line takes no subscription, so it has no plan to choose.
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
@@ -347,21 +354,21 @@ export function getShopPageContent(locale, productId = null) {
     : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
     title: `${product.name} | ${locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop"}`,
-    description: `${line.audience} ${copy.stockNote}`,
+    description: `${line.audience} ${soldOut ? `${copy.soldOut}.` : copy.stockNote}`,
     contentLang,
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         <div class="shop-product-gallery"><div class="shop-product-gallery__main">${renderZoom(renderMedia(product, copy, { detail: true }), 0, copy)}${render3dButton(product, copy)}</div>${product.secondary ? `<figure class="shop-product-gallery__secondary">${renderZoom(`<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, 1, copy)}</figure>` : ""}<p class="shop-product-gallery__note">${copy.illustration}</p></div>
         ${renderViewer(product, copy, product.secondary ? 2 : 1)}
-        <div class="shop-product-info"><p class="shop-product-info__category">${line.tag}</p><h1 dir="ltr">${product.name}</h1><p class="shop-product-info__headline">${line.headline}</p><p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info"><p class="shop-product-info__category">${line.tag}</p><h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}<p class="shop-product-info__headline">${line.headline}</p><p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", line.limits)}
           ${benefits}
-          <div class="shop-availability"><p>${copy.stockNote}</p></div>
+          ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>
-          ${plans}
-          ${renderCartButton(copy, product.id, product.name, "shop-purchase")}
-          <div class="shop-product-accordions">${accordions}${renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
+          ${soldOut ? "" : plans}
+          ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
+          <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>
       </article>`,
   };

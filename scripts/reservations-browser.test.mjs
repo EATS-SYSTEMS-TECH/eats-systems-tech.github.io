@@ -105,8 +105,9 @@ test("an account without any plan signs in, reserves with a photo, follows and c
 
   await page.getByRole("button", { name: "עוד: WIFIGATE", exact: true }).click();
   await page.getByRole("button", { name: "עוד: WIFIGATE", exact: true }).click();
-  await page.getByRole("button", { name: "עוד: WIFIGATE Roller shutter" }).click();
-  assert.equal(await page.locator("#reservation-summary-total").textContent(), "סה״כ 3 מערכות");
+  await page.locator(".reservation-product").filter({ hasText: "WIFIGATE Roller shutter" }).getByText("אזל מהמלאי").waitFor();
+  assert.equal(await page.getByRole("button", { name: "עוד: WIFIGATE Roller shutter" }).count(), 0);
+  assert.equal(await page.locator("#reservation-summary-total").textContent(), "סה״כ 2 מערכות");
 
   await page.locator("input[name=fullName]").fill("דנה כהן");
   await page.locator("input[name=phone]").fill("050-123 4567");
@@ -132,10 +133,7 @@ test("an account without any plan signs in, reserves with a photo, follows and c
   const created = requests.find((entry) => entry.method === "POST" && entry.path === "/api/v1/product-reservations");
   assert.match(created.key, /^[A-Za-z0-9_-]{16,128}$/);
   assert.ok(created.appCheck);
-  assert.deepEqual(created.body.items, [
-    { productLine: "wifigate", quantity: 2 },
-    { productLine: "wifigate-roller-shutter", quantity: 1 },
-  ]);
+  assert.deepEqual(created.body.items, [{ productLine: "wifigate", quantity: 2 }]);
   assert.deepEqual(created.body.contact, { fullName: "דנה כהן", phone: "+972501234567", company: null });
   assert.deepEqual(created.body.address, { country: "IL", city: "חיפה", street: "הרצל 5", postalCode: null });
   assert.equal(created.body.language, "he");
@@ -182,7 +180,7 @@ test("the open-reservations limit and a lost response keep the same Idempotency-
 
   await page.goto(origin + "/reservations/");
   await page.locator("#reservations-workspace").waitFor();
-  await page.getByRole("button", { name: "More: WIFIGATE Roller shutter" }).click();
+  await page.getByRole("button", { name: "More: WIFIGATE", exact: true }).click();
   await page.locator("input[name=fullName]").fill("Dana Cohen");
   await page.locator("input[name=phone]").fill("+44 20 7946 0958");
   await page.locator("input[name=city]").fill("London");
@@ -203,23 +201,29 @@ test("the open-reservations limit and a lost response keep the same Idempotency-
   assert.equal(keys.length, 2);
 });
 
-test("the shop cart cookie fills the reservation and is emptied once it is sent", async (t) => {
+test("the shop cart reserves available items and preserves sold-out quantities and older history", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, noPlans);
   t.after(() => context.close());
   let created;
+  const older = reservation({ items: [{ productLine: "wifigate-roller-shutter", quantity: 3 }], language: "en" });
   await context.route("**/api/v1/product-reservations**", (route) => {
     const request = route.request();
-    if (request.method() === "GET") return route.fulfill({ json: { items: [] } });
+    if (request.method() === "GET") return route.fulfill({ json: {
+      items: [older],
+      productLines: ["wifigate", "wifigate-roller-shutter", "wifigate-999"],
+    } });
     created = request.postDataJSON();
     return route.fulfill({ status: 201, json: { reservation: reservation({ items: created.items, notes: created.notes, language: "en" }) } });
   });
-  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate-roller-shutter:1,wifigate-manager:1"), url: origin }]);
+  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate-999:2,wifigate-roller-shutter:1,wifigate-manager:1"), url: origin }]);
 
   await page.goto(origin + "/reservations/");
   await page.locator("#reservations-workspace").waitFor();
   await page.getByText("The items in your cart were added to this reservation.").waitFor();
-  assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE Roller shutter×1");
+  assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE 999×2");
+  await page.locator(".reservation-product").filter({ hasText: "WIFIGATE Roller shutter" }).getByText("Sold out").waitFor();
+  assert.equal(await page.getByRole("button", { name: "More: WIFIGATE Roller shutter" }).count(), 0);
   assert.equal(await page.locator("textarea[name=notes]").inputValue(), "Subscriptions from the shop cart: WIFIGATE Manager. Please arrange the plan with me.");
   await page.locator("input[name=fullName]").fill("Dana Cohen");
   await page.locator("input[name=phone]").fill("+44 20 7946 0958");
@@ -227,9 +231,12 @@ test("the shop cart cookie fills the reservation and is emptied once it is sent"
   await page.locator("input[name=street]").fill("1 High Street");
   await page.getByRole("button", { name: "Send reservation" }).click();
   await page.locator("#reservation-sent").waitFor();
-  assert.deepEqual(created.items, [{ productLine: "wifigate-roller-shutter", quantity: 1 }]);
+  assert.deepEqual(created.items, [{ productLine: "wifigate-999", quantity: 2 }]);
   assert.match(created.notes, /WIFIGATE Manager/);
-  assert.equal((await context.cookies()).some(({ name }) => name === "wifigate_cart"), false, "The sent cart is emptied");
+  const cookie = (await context.cookies()).find(({ name }) => name === "wifigate_cart");
+  assert.equal(decodeURIComponent(cookie.value), "wifigate-roller-shutter:1");
+  await page.getByRole("tab", { name: "My reservations" }).click();
+  assert.equal(await page.locator(".reservation-card__items li").textContent(), "WIFIGATE Roller shutter×3");
 });
 
 test("WIFIGATE 999 cart prefills only after the reservations API explicitly enables it", async (t) => {

@@ -31,7 +31,7 @@ import {
   formatDate,
 } from "./reservations-copy.js";
 import { countryCodes } from "./reservations-countries.js";
-import { CART_CATALOG, readCart, writeCart } from "./cart-cookie.js";
+import { cartProduct, readCart, soldOutLabel, writeCart } from "./cart-cookie.js";
 
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
@@ -66,7 +66,8 @@ let reservations = [];
 let supportsWifigate999 = false;
 let latestMineRequest = 0;
 const quantities = Object.fromEntries(productLines.map(({ id }) => [id, 0]));
-const availableProductLines = () => productLines.filter(({ id }) => id !== wifigate999 || supportsWifigate999);
+const visibleProductLines = () => productLines.filter(({ id }) => id !== wifigate999 || supportsWifigate999);
+const orderableProductLines = () => visibleProductLines().filter(({ id }) => !cartProduct(id)?.soldOut);
 
 document.documentElement.lang = language;
 document.documentElement.dir = language === "he" ? "rtl" : "ltr";
@@ -130,7 +131,8 @@ function renderProducts(editable) {
   const grid = $("#reservation-products");
 
   grid.replaceChildren(
-    ...availableProductLines().map((line) => {
+    ...visibleProductLines().map((line) => {
+      const soldOut = cartProduct(line.id)?.soldOut;
       const quantity = element("output", {
         className: "reservation-quantity__value",
         "aria-live": "polite",
@@ -178,7 +180,8 @@ function renderProducts(editable) {
           { className: "reservation-product__body" },
           element("h3", { dir: "ltr", text: line.name }),
           element("p", { text: line[language === "he" ? "he" : "en"] }),
-          editable
+          soldOut ? element("p", {}, element("strong", { text: soldOutLabel(language) })) : null,
+          editable && !soldOut
             ? element(
                 "div",
                 {
@@ -274,7 +277,7 @@ function buildForm() {
 }
 
 function renderSummary() {
-  const chosen = availableProductLines().filter(({ id }) => quantities[id] > 0);
+  const chosen = orderableProductLines().filter(({ id }) => quantities[id] > 0);
   const total = chosen.reduce((sum, { id }) => sum + quantities[id], 0);
   const list = $("#reservation-summary-items");
 
@@ -398,7 +401,7 @@ function fail(field, message) {
 async function collect() {
   const form = $("#reservation-form");
   const value = (name) => form.elements.namedItem(name).value.trim();
-  const items = availableProductLines()
+  const items = orderableProductLines()
     .filter(({ id }) => quantities[id] > 0)
     .map(({ id }) => ({ productLine: id, quantity: quantities[id] }));
 
@@ -464,9 +467,9 @@ async function submit() {
     if (requestGeneration !== generation) return;
 
     draftKey = undefined;
-    // An unsubmitted 999 controller remains available for a WhatsApp inquiry.
+    // Preserve sold-out items and any 999 controller not sent in the reservation.
     const orderedWifigate999 = input.items.some(({ productLine }) => productLine === wifigate999);
-    writeCart(orderedWifigate999 ? [] : readCart().filter(({ productId }) => productId === wifigate999));
+    writeCart(readCart().filter(({ productId }) => cartProduct(productId)?.soldOut || (!orderedWifigate999 && productId === wifigate999)));
     showSent(reservation);
     void loadMine();
   } catch (error) {
@@ -521,7 +524,7 @@ function prefill() {
 let cartApplied = false;
 
 function applyCart() {
-  const available = availableProductLines();
+  const available = orderableProductLines();
   if (cartApplied || available.some(({ id }) => quantities[id] > 0)) return;
   const cart = readCart();
   if (!cart.length) return;
@@ -531,8 +534,9 @@ function applyCart() {
     if (available.some(({ id }) => id === productId)) quantities[productId] = Math.min(maxQuantity, quantity);
 
   const subscriptions = cart
-    .filter(({ productId }) => CART_CATALOG.find(({ id }) => id === productId)?.kind === "subscription")
-    .map(({ productId }) => CART_CATALOG.find(({ id }) => id === productId).name);
+    .map(({ productId }) => cartProduct(productId))
+    .filter(({ kind }) => kind === "subscription")
+    .map(({ name }) => name);
   const notes = $("#reservation-form").elements.namedItem("notes");
   if (subscriptions.length && !notes.value.trim())
     notes.value = t("cartSubscriptions", { names: subscriptions.join(", ") });

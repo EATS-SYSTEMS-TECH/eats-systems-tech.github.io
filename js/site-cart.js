@@ -1,7 +1,7 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
 // Products are not on sale yet: the cart is sent as a WhatsApp message to the
 // WIFIGATE WhatsApp Business account asking for details. No online payment.
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, writeCart } from "./cart-cookie.js?v=20261207wifigate999";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261207rollersoldout1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.
@@ -40,10 +40,12 @@ if (trigger && drawer && backdrop) {
   }
 
   function getItems() { return items.map((item) => ({ ...item })); }
+  function orderableItems() { return items.filter(({ productId }) => !cartProduct(productId).soldOut); }
 
   function addItem({ productId, quantity = 1 } = {}) {
     const product = cartProduct(productId);
     if (!product || !Number.isInteger(quantity) || quantity < 1) throw new TypeError("Invalid cart item");
+    if (product.soldOut) return getItems();
     const current = items.find((item) => item.productId === productId)?.quantity ?? 0;
     return save([...items.filter((item) => item.productId !== productId), { productId, quantity: Math.min(product.max, current + quantity) }]);
   }
@@ -51,6 +53,7 @@ if (trigger && drawer && backdrop) {
   function setQuantity(productId, quantity) {
     const product = cartProduct(productId);
     if (!product || !Number.isInteger(quantity) || quantity < 0) throw new TypeError("Invalid quantity");
+    if (product.soldOut && quantity > 0) return getItems();
     const rest = items.filter((item) => item.productId !== productId);
     return save(quantity === 0 ? rest : [...rest, { productId, quantity: Math.min(product.max, quantity) }]);
   }
@@ -73,7 +76,7 @@ if (trigger && drawer && backdrop) {
     trigger.setAttribute("aria-label", count ? `${copy.trigger}, ${count} ${text.items}` : copy.trigger);
     empty.hidden = items.length > 0;
     list.hidden = items.length === 0;
-    checkout.disabled = items.length === 0;
+    checkout.disabled = orderableItems().length === 0;
     list.replaceChildren();
     for (const { productId, quantity } of items) {
       const product = cartProduct(productId);
@@ -114,7 +117,12 @@ if (trigger && drawer && backdrop) {
       name.dir = "ltr";
       name.textContent = product.name;
       details.append(kind, name);
-      if (product.max > 1) {
+      if (product.soldOut) {
+        const note = document.createElement("span");
+        note.className = "site-cart__item-note";
+        note.textContent = `${soldOutLabel(document.documentElement.lang)} · ${quantity} ${text.units}`;
+        details.append(note);
+      } else if (product.max > 1) {
         const control = document.createElement("div");
         control.className = "site-cart__quantity";
         const less = makeButton(copy.decrease, () => setQuantity(productId, quantity - 1), product, "−");
@@ -136,8 +144,8 @@ if (trigger && drawer && backdrop) {
     }
   }
 
-  function whatsappMessage() {
-    const lines = items.map(({ productId, quantity }) => {
+  function whatsappMessage(orderable) {
+    const lines = orderable.map(({ productId, quantity }) => {
       const product = cartProduct(productId);
       return product.kind === "subscription" ? `• ${product.name} (${text.subscription})` : `• ${product.name} × ${quantity} ${text.units}`;
     });
@@ -177,8 +185,9 @@ if (trigger && drawer && backdrop) {
   closeButton.addEventListener("click", closeCart);
   backdrop.addEventListener("click", closeCart);
   checkout.addEventListener("click", () => {
-    if (!items.length) return;
-    window.open(`https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(whatsappMessage())}`, "_blank", "noopener");
+    const orderable = orderableItems();
+    if (!orderable.length) return;
+    window.open(`https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(whatsappMessage(orderable))}`, "_blank", "noopener");
   });
   document.addEventListener("keydown", (event) => {
     if (drawer.hidden) return;

@@ -9,6 +9,7 @@ import { isPageHidden } from "../js/hidden-pages.js";
 // Controller products in catalog order, followed by the separate shutter section.
 const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
 const controllers = products.slice(0, -1);
+const shutter = "wifigate-roller-shutter";
 // The offline line takes no subscription and has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
@@ -47,6 +48,8 @@ async function openShop(browser, origin, locale, width, product) {
 
 async function assertSharedCatalog(page, locale, width, product) {
   const content = page.locator(product ? ".shop-product-detail" : ".shop-main");
+  const soldOut = product === shutter;
+  const offerPlans = product && !soldOut && !offline.has(product);
   assert.equal(await page.locator("html").getAttribute("lang"), locale);
   assert.equal(await page.locator("link[rel='canonical']").getAttribute("href"),
     "https://wifigate.io" + shopPath(locale === "he" ? "he" : "en", product),
@@ -57,12 +60,15 @@ async function assertSharedCatalog(page, locale, width, product) {
   const mainText = await page.locator(".shop-main").innerText();
   assert.doesNotMatch(mainText, /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is published");
   const home = locale === "he" ? "/he/" : locale === "en" ? "/" : `/${locale.toLowerCase()}/`;
-  assert.equal(await page.locator(".shop-purchase").count(), product ? 1 : 0,
-    "Catalog cards navigate to details; only the detail has a single add-to-cart control");
+  assert.equal(await page.locator(".shop-purchase").count(), product && !soldOut ? 1 : 0,
+    "Only available details pages have an add-to-cart control");
+  const stock = content.locator(".shop-sold-out");
+  assert.equal(await stock.count(), !product || soldOut ? 1 : 0);
+  if (!product || soldOut) assert.equal(await stock.textContent(), locale === "he" ? "אזל מהמלאי" : "Sold out");
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
-  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), product && !offline.has(product) && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
-  assert.equal(await page.locator(".shop-plan-picker").count(), product && !offline.has(product) ? 1 : 0, "Only online product pages offer plans");
+  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), offerPlans && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
+  assert.equal(await page.locator(".shop-plan-picker").count(), offerPlans ? 1 : 0, "Only available online product pages offer plans");
   if (offline.has(product)) assert.equal(await page.locator(".shop-product-info__note").isVisible(), true, "The offline line explains why it has no plans");
   assert.doesNotMatch(mainText, /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
   if (!product) {
@@ -210,12 +216,7 @@ test("product keyboard navigation, native accordions and deep-route header cart 
       await page.keyboard.press("Space");
       assert.equal(await summary.evaluate((element) => element.parentElement.open), before);
       assert.equal(await page.locator(".site-cart__count").isHidden(), true);
-      await page.locator(".shop-purchase").evaluate((element) => element.click());
-      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-roller-shutter", quantity: 1 }]);
-      assert.equal(await page.locator(".site-cart__count").textContent(), "1");
-      assert.equal(await page.locator(".site-cart__checkout").isDisabled(), false, "A filled cart sends the order on WhatsApp");
-      await page.keyboard.press("Escape");
-      await page.evaluate(() => window.WIFIGATE_CART.clear());
+      assert.equal(await page.locator(".shop-purchase").count(), 0);
       const cart = page.locator(".site-cart__trigger");
       await cart.focus();
       await page.keyboard.press("Enter");
@@ -261,6 +262,41 @@ test("a WIFIGATE 999-only cart opens a WhatsApp inquiry in English and Hebrew", 
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
+});
+
+test("a saved Roller shutter remains readable but is excluded from WhatsApp inquiries", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, writes } = await openShop(browser, origin, "he", 390, shutter);
+  t.after(() => context.close());
+  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent(`${shutter}:3`), url: origin }]);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
+  await page.evaluate((id) => {
+    window.inquiries = [];
+    window.open = (url) => { window.inquiries.push(url); return null; };
+    window.WIFIGATE_CART.addItem({ productId: id });
+    window.WIFIGATE_CART.setQuantity(id, 6);
+  }, shutter);
+
+  await page.locator(".site-cart__trigger").click();
+  const row = page.locator(`.site-cart__item[data-product='${shutter}']`);
+  assert.match(await row.locator(".site-cart__item-note").textContent(), /אזל מהמלאי.*3/);
+  assert.equal(await row.locator(".site-cart__quantity button").count(), 0);
+  const checkout = page.locator(".site-cart__checkout");
+  assert.equal(await checkout.isDisabled(), true);
+  await checkout.dispatchEvent("click");
+  assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+
+  await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-999" }));
+  await checkout.click();
+  const [url] = await page.evaluate(() => window.inquiries);
+  const message = new URL(url).searchParams.get("text");
+  assert.match(message, /WIFIGATE 999 × 1/);
+  assert.doesNotMatch(message, /Roller shutter/);
+  assert.ok((await context.cookies()).some(({ name, value }) => name === "wifigate_cart" && decodeURIComponent(value).includes(`${shutter}:3`)));
+  await row.locator(".site-cart__remove").click();
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-999", quantity: 1 }]);
+  assert.deepEqual(writes, []);
 });
 
 test("Arabic shop pages preserve the localized shell with explicitly English left-to-right catalog content", async (t) => {

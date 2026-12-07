@@ -1044,6 +1044,20 @@ body.shop-viewer-open {
 .shop-actions--cart-only {
   grid-template-columns: minmax(0, 1fr);
 }
+.shop-sold-out {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff0ef;
+  color: #96281e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.shop-product-info .shop-sold-out {
+  margin-block: 12px 0;
+}
 .shop-actions__details,
 .shop-actions__cart {
   display: inline-flex;
