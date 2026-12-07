@@ -143,7 +143,10 @@ export async function scenario(browser, options = {}) {
       let user = { uid: "fixture-user", email: "fixture@example.test", emailVerified: true,
         metadata: ${JSON.stringify(state.userMetadata ?? {})},
         getIdToken: async () => "isolated-token",
-        getIdTokenResult: async () => ({claims: {auth_time: ${JSON.stringify(state.authTime ?? 0)}, firebase: {sign_in_provider: "google.com"}}}) };
+        getIdTokenResult: async () => ({ claims: {
+          auth_time: ${JSON.stringify(state.authTime ?? 0)},
+          firebase: { sign_in_provider: ${JSON.stringify(state.signInProvider ?? "google.com")} },
+        } }) };
       const auth = {};
       export const getAuth = () => auth;
       // Records the storage order a page load starts Auth with (js/site-auth.js).

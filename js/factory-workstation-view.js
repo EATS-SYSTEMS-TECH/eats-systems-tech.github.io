@@ -29,6 +29,11 @@ const translations = {
     activity: "Factory activity", logSub: "Server-recorded programming jobs and outcomes.",
     copyLog: "Copy log", follow: "Follow output", copied: "Log copied", copyError: "Could not copy the log.",
     back: "Back to dashboard", signOut: "Sign out", online: "Web workstation · PROD",
+    wfbTable: "WFB Table", wfbTitle: "WIFIGATE For Business Table",
+    wfbRefresh: "Refresh table", wfbMore: "Load more systems", wfbLoading: "Loading systems…",
+    wfbEmpty: "No systems available on this page.", wfbDenied: "Sign in with an authorized WIFIGATE Founder Google account.",
+    wfbError: "Could not load the table. Refresh to retry.",
+    wfbColumns: ["System ID", "Product line", "Hardware type", "Firmware version", "Mode", "Updated"],
     busy: "Saving job…", denied: "This action is not available for this account or station.",
     conflict: "The station or job changed. Refresh and check its current state.",
     transient: "The action could not be confirmed. Retry to recover the same request.",
@@ -63,6 +68,11 @@ const translations = {
     activity: "פעילות הייצור", logSub: "עבודות צריבה ותוצאות שנשמרו בשרת.",
     copyLog: "העתקת יומן", follow: "גלילה לסוף היומן", copied: "היומן הועתק", copyError: "העתקת היומן נכשלה.",
     back: "חזרה לדשבורד", signOut: "יציאה", online: "עמדת צריבה מקוונת · PROD",
+    wfbTable: "WFB Table", wfbTitle: "טבלת WIFIGATE For Business",
+    wfbRefresh: "רענון הטבלה", wfbMore: "טעינת מערכות נוספות", wfbLoading: "טוען מערכות…",
+    wfbEmpty: "אין מערכות זמינות בעמוד הזה.", wfbDenied: "יש להתחבר באמצעות חשבון Google מורשה של מייסד WIFIGATE.",
+    wfbError: "טעינת הטבלה נכשלה. רעננו כדי לנסות שוב.",
+    wfbColumns: ["מזהה מערכת", "קו מוצר", "סוג חומרה", "גרסת קושחה", "מצב", "עדכון אחרון"],
     busy: "שומר עבודה…", denied: "הפעולה אינה זמינה לחשבון או לתחנה הזו.",
     conflict: "מצב התחנה או העבודה השתנה. רעננו את הרשימה.",
     transient: "לא התקבל אישור לפעולה. אפשר לנסות שוב כדי להשלים את אותה בקשה.",
@@ -73,7 +83,7 @@ export function workstationCopy(language) {
   return language === "he" ? translations.he : translations.en;
 }
 
-export function workstationMarkup(text, language) {
+export function workstationMarkup(text, language, showWfbTable) {
   const dashboard = language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
   return `
     <div id="factory-workstation" dir="${language === "he" ? "rtl" : "ltr"}">
@@ -95,6 +105,7 @@ export function workstationMarkup(text, language) {
             <button type="button" role="tab" id="factory-programming-tab" aria-controls="factory-programming" aria-selected="true" data-view="programming"><span aria-hidden="true">▣</span>${text.programming}</button>
             <button type="button" role="tab" id="factory-printer-tab" aria-controls="factory-printer" aria-selected="false" tabindex="-1" data-view="printer"><span aria-hidden="true">▤</span>${text.printer}</button>
             <button type="button" role="tab" id="factory-logger-tab" aria-controls="factory-logger" aria-selected="false" tabindex="-1" data-view="logger"><span aria-hidden="true">›_</span>${text.logger}</button>
+            ${showWfbTable ? `<button type="button" role="tab" id="factory-wfb-table-tab" aria-controls="factory-wfb-table" aria-selected="false" tabindex="-1" data-view="wfb-table">${text.wfbTable}</button>` : ""}
           </div>
           <div class="sidebar-bottom"><span class="sidebar-caption">${text.operator}</span><strong dir="auto" data-factory="sidebar-operator"></strong><span class="sidebar-caption">${text.distribution}</span><span>${text.cli}</span></div>
         </nav>
@@ -153,6 +164,17 @@ export function workstationMarkup(text, language) {
             <pre data-factory="log" class="terminal" tabindex="0" aria-label="${text.logger}" dir="ltr"></pre>
             <div class="job-actions"><button type="button" data-factory="earlier-jobs" hidden>${text.loadEarlier}</button><p class="caption" role="status" data-factory="copy-status"></p></div>
           </section>
+          ${showWfbTable ? `<section id="factory-wfb-table" role="tabpanel" aria-labelledby="factory-wfb-table-tab" hidden>
+            <div class="heading"><h1 id="factory-wfb-title">${text.wfbTitle}</h1><button type="button" data-factory="wfb-refresh">${text.wfbRefresh}</button></div>
+            <p role="status" data-factory="wfb-status"></p>
+            <div class="wfb-table-scroll" data-factory="wfb-table" role="region" aria-labelledby="factory-wfb-title" tabindex="0" hidden>
+              <table>
+                <thead><tr>${text.wfbColumns.map((column) => `<th scope="col">${column}</th>`).join("")}</tr></thead>
+                <tbody data-factory="wfb-rows"></tbody>
+              </table>
+            </div>
+            <div class="job-actions"><button type="button" data-factory="wfb-more" hidden>${text.wfbMore}</button></div>
+          </section>` : ""}
         </div>
       </div>
       <footer class="workstation-footer"><span dir="ltr">WIFIGATE Factory Flasher</span><div><span>${text.online}</span><a class="text-link" href="${dashboard}">${text.back}</a><button type="button" class="quiet" data-factory="sign-out">${text.signOut}</button></div></footer>

@@ -387,3 +387,101 @@ test("signing out removes the private workstation and prevents a late API respon
   assert.equal(await page.getByText("Late only data", { exact: true }).count(), 0);
   assert.equal(await page.getByText(approvedStation.label, { exact: true }).count(), 0);
 });
+
+test("Google founders can open the WFB deep link, page through results, and clear the table on sign-out", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, errors, state } = await scenario(browser, {
+    ...permissions, platformRole: "admin", factoryAccess: true, mobile: true, signedIn: false, verified: false,
+  });
+  t.after(() => context.close());
+  await mockWorkstation(context, { role: "founder" });
+  const nextCursor = "a".repeat(64);
+  const requestedCursors = [];
+  await context.route((url) => url.pathname === "/api/v1/factory/wfb-table", (route) => {
+    const request = route.request();
+    const { searchParams } = new URL(request.url());
+    const cursor = searchParams.get("cursor");
+    requestedCursors.push(cursor);
+    assert.equal(request.method(), "GET");
+    assert.equal(request.headers().authorization, "Bearer isolated-token");
+    assert.equal(request.headers()["x-firebase-appcheck"], "browser-app-check");
+    assert.equal(searchParams.get("limit"), "50");
+    return route.fulfill({ json: cursor === null ? { items: [], nextCursor } : {
+      items: [{ systemId: "17825", productLine: "WG", hardwareType: "16.1",
+        firmwareVersion: "W.12.26.4", mode: "prod", updatedAt: "2026-12-08T10:10:00Z",
+        devicePublicKey: "must-never-appear" }],
+      nextCursor: null,
+    } });
+  });
+  const deepLink = factoryRoute + "#wfb-table";
+  await page.goto(origin + deepLink);
+  await page.waitForURL((url) => url.pathname === "/he/login/" && url.searchParams.get("next") === deepLink);
+  await (await passGateGame(page, "google")).click();
+  const dialog = page.locator("#mfa-challenge");
+  await dialog.locator("input[name=code]").fill("123456");
+  await dialog.locator("button[type=submit]").click();
+  await page.waitForURL(origin + deepLink);
+  const tab = page.getByRole("tab", { name: "WFB Table", exact: true });
+  await tab.waitFor();
+  assert.equal(await tab.getAttribute("aria-selected"), "true");
+  await page.getByText("אין מערכות זמינות בעמוד הזה.", { exact: true }).waitFor();
+  await workstationField(page, "wfb-more").click();
+  const body = workstationField(page, "wfb-rows");
+  await body.getByText("17825", { exact: true }).waitFor();
+  assert.deepEqual(await body.getByRole("cell").allTextContents().then((cells) => cells.slice(0, 5)),
+    ["17825", "WIFIGATE ALL", "16.1", "W.12.26.4", "PROD"]);
+  assert.equal(await page.getByText("must-never-appear").count(), 0);
+  assert.equal(await workstationField(page, "wfb-more").isVisible(), false);
+  assert.deepEqual(requestedCursors, [null, nextCursor]);
+  await workstationField(page, "sign-out").click();
+  await page.waitForURL((url) => url.pathname === "/he/login/");
+  assert.equal(state.signedIn, false);
+  assert.equal(await body.count(), 0);
+  assert.deepEqual(errors, []);
+});
+
+test("operators and Apple founder sessions cannot open or request the WFB Table", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const account of [{ factoryAccess: true }, { platformRole: "admin", signInProvider: "apple.com" }]) {
+    const { context, page } = await scenario(browser, { ...permissions, ...account });
+    try {
+      let requests = 0;
+      await context.route((url) => url.pathname === "/api/v1/factory/wfb-table", (route) => {
+        requests += 1;
+        return route.fulfill({ status: 403 });
+      });
+      await mockWorkstation(context, { role: account.platformRole ? "founder" : "operator" });
+      await page.goto(origin + "/dashboard/factory/");
+      await page.getByRole("heading", { name: "WIFIGATE Factory", exact: true }).waitFor();
+      assert.equal(await page.getByRole("tab", { name: "WFB Table" }).count(), 0);
+      await page.goto(origin + factoryRoute + "#wfb-table");
+      await page.getByText("יש להתחבר באמצעות חשבון Google מורשה של מייסד WIFIGATE.").waitFor();
+      assert.equal(await page.locator("#factory-wfb-table").count(), 0);
+      assert.equal(requests, 0);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test("WFB access denial clears displayed systems and returns to the profile", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, state } = await scenario(browser, { ...permissions, platformRole: "admin" });
+  t.after(() => context.close());
+  await mockWorkstation(context, { role: "founder" });
+  let denied = false;
+  await context.route((url) => url.pathname === "/api/v1/factory/wfb-table", (route) => denied
+    ? route.fulfill({ status: 403, json: { error: { code: "WFB_ADMIN_REQUIRED" } } })
+    : route.fulfill({ json: { items: [{ systemId: "17825", productLine: "PH", hardwareType: "8.0",
+      firmwareVersion: "W.12.26.4", mode: "dev", updatedAt: "2026-12-08T10:10:00Z" }], nextCursor: null } }));
+  await page.goto(origin + "/dashboard/factory/#wfb-table");
+  const rows = workstationField(page, "wfb-rows");
+  await rows.getByText("17825", { exact: true }).waitFor();
+  denied = true;
+  await workstationField(page, "wfb-refresh").click();
+  await page.waitForURL((url) => url.pathname === "/dashboard/");
+  assert.equal(await rows.count(), 0);
+  assert.equal(await workstationField(page, "wfb-table").count(), 0);
+  assert.equal(state.signedIn, true);
+  assert.equal(new URL(page.url()).hash, "");
+});

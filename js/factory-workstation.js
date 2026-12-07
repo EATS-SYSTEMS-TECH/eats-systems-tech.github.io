@@ -1,4 +1,4 @@
-import { getFactoryWorkspace, getFactoryJobs, createFactoryJob, changeFactoryJob } from "../api/factory.js";
+import { getFactoryWorkspace, getFactoryJobs, createFactoryJob, changeFactoryJob, getFactoryWfbTable } from "../api/factory.js";
 import { workstationCopy, workstationMarkup } from "./factory-workstation-view.js";
 
 const niimbotService = "e7810a71-73ae-499d-8c15-faa9aef0c3f2";
@@ -7,6 +7,10 @@ const jobStatuses = new Set(["PENDING_FIXTURE", "CANCELLED", "QUARANTINED"]);
 const identifier = (value) => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(value);
 const releaseIdentifier = (value) => typeof value === "string" && /^WGREL-[A-Za-z0-9._-]{1,112}$/.test(value);
 const label = (value) => typeof value === "string" && value.length >= 1 && value.length <= 160;
+const wfbProductLines = new Map([
+  ["PH", "Private home"], ["BU", "Building"], ["WO", "Work"],
+  ["RS", "Roller shutter"], ["ST", "Stay"], ["WG", "WIFIGATE ALL"],
+]);
 
 function validWorkspace(workspace) {
   return workspace?.mode === "PROD" &&
@@ -28,14 +32,24 @@ function validHistory(history, stationId) {
     (history.nextCursor == null || (typeof history.nextCursor === "string" && history.nextCursor.length <= 1024));
 }
 
-export function mountFactoryWorkstation({ root, identity, user, language, signOut }) {
+function validWfbPage(page) {
+  return Array.isArray(page?.items) && page.items.length <= 50 &&
+    (page.nextCursor === null || (typeof page.nextCursor === "string" && /^[a-f0-9]{64}$/.test(page.nextCursor))) &&
+    page.items.every((item) => typeof item?.systemId === "string" && /^\d{1,20}$/.test(item.systemId) &&
+      wfbProductLines.has(item.productLine) && hardwareProfiles.has(item.hardwareType) &&
+      typeof item.firmwareVersion === "string" && item.firmwareVersion.length <= 64 &&
+      (item.mode === "dev" || item.mode === "prod") &&
+      typeof item.updatedAt === "string" && Number.isFinite(Date.parse(item.updatedAt)));
+}
+
+export function mountFactoryWorkstation({ root, identity, user, language, showWfbTable = false, signOut }) {
   const copy = workstationCopy(language);
   const host = document.createElement("div");
   const view = host.attachShadow({ mode: "open" });
   const style = document.getElementById("factory-workstation-style").cloneNode();
   style.removeAttribute("id");
   const template = document.createElement("template");
-  template.innerHTML = workstationMarkup(copy, language);
+  template.innerHTML = workstationMarkup(copy, language, showWfbTable);
   view.append(style, template.content);
   root.replaceChildren(host);
   const field = (name) => view.querySelector('[data-factory="' + name + '"]');
@@ -60,6 +74,9 @@ export function mountFactoryWorkstation({ root, identity, user, language, signOu
   let pendingRequest;
   let printer;
   let connectingPrinter = false;
+  let wfbCursor = null;
+  let wfbReading = false;
+  let wfbRequested = false;
 
   function showView(selectedView, focus) {
     for (const tab of tabs) {
@@ -69,6 +86,13 @@ export function mountFactoryWorkstation({ root, identity, user, language, signOu
       view.querySelector("#" + tab.getAttribute("aria-controls")).hidden = !active;
       if (active && focus) tab.focus();
     }
+    const wfbActive = selectedView === "wfb-table";
+    view.querySelector(".operation").hidden = wfbActive;
+    if (showWfbTable && (wfbActive || location.hash === "#wfb-table")) {
+      const next = location.pathname + location.search + (wfbActive ? "#wfb-table" : "");
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", next);
+    }
+    if (wfbActive && !wfbRequested) void readWfbTable();
   }
 
   for (const [index, tab] of tabs.entries()) {
@@ -94,6 +118,53 @@ export function mountFactoryWorkstation({ root, identity, user, language, signOu
   const latestJob = () => jobs[0];
   const statusName = (state) => ({ PENDING_FIXTURE: copy.queued, CANCELLED: copy.cancelled, QUARANTINED: copy.quarantined })[state];
   const formatDate = (value) => textDate.format(new Date(value));
+
+  function clearWfbRows() {
+    wfbCursor = null;
+    field("wfb-rows").replaceChildren();
+    field("wfb-table").hidden = true;
+    field("wfb-more").hidden = true;
+  }
+
+  async function readWfbTable(append = false) {
+    if (!showWfbTable || workspace?.role === "operator" || wfbReading || signal.aborted || (append && !wfbCursor)) return;
+    wfbRequested = true;
+    wfbReading = true;
+    if (!append) clearWfbRows();
+    field("wfb-refresh").disabled = true;
+    field("wfb-more").disabled = true;
+    write("wfb-status", copy.wfbLoading);
+    try {
+      const page = await getFactoryWfbTable(user, wfbCursor, signal);
+      if (signal.aborted || workspace?.role === "operator") return;
+      if (!validWfbPage(page) || (page.nextCursor && page.nextCursor === wfbCursor)) throw new Error("factory-wfb-table-contract");
+      const body = field("wfb-rows");
+      for (const system of page.items) {
+        const row = body.insertRow();
+        const values = [system.systemId, wfbProductLines.get(system.productLine), system.hardwareType,
+          system.firmwareVersion || "—", system.mode.toUpperCase(), formatDate(system.updatedAt)];
+        for (const value of values) {
+          const cell = row.insertCell();
+          cell.dir = "auto";
+          cell.textContent = value;
+        }
+      }
+      wfbCursor = page.nextCursor;
+      field("wfb-table").hidden = body.rows.length === 0;
+      field("wfb-more").hidden = wfbCursor === null;
+      write("wfb-status", body.rows.length === 0 ? copy.wfbEmpty : "");
+    } catch (error) {
+      if (signal.aborted || workspace?.role === "operator") return;
+      clearWfbRows();
+      write("wfb-status", error?.status === 401 || error?.status === 403 ? copy.wfbDenied : copy.wfbError);
+    } finally {
+      wfbReading = false;
+      if (!signal.aborted) {
+        field("wfb-refresh").disabled = workspace?.role === "operator";
+        field("wfb-more").disabled = false;
+      }
+    }
+  }
 
   function setError(message = "") {
     write("error", message);
@@ -180,6 +251,13 @@ export function mountFactoryWorkstation({ root, identity, user, language, signOu
       const previousStation = stationSelect.value;
       const previousBatch = batchSelect.value;
       workspace = reply;
+      if (showWfbTable) {
+        field("wfb-refresh").disabled = wfbReading || workspace.role !== "founder";
+        if (workspace.role !== "founder") {
+          clearWfbRows();
+          write("wfb-status", copy.wfbDenied);
+        }
+      }
       const chosen = workspace.stations.some((item) => item.id === previousStation) ? previousStation :
         workspace.stations.length === 1 ? workspace.stations[0].id : "";
       setOptions(stationSelect, workspace.stations, workspace.stations.length ? copy.selectStation : copy.noStations, chosen);
@@ -326,6 +404,13 @@ export function mountFactoryWorkstation({ root, identity, user, language, signOu
       void saveWork(() => changeFactoryJob(user, job.id, "OPERATOR_REVIEW", signal));
   });
 
+  if (showWfbTable) {
+    field("wfb-refresh").addEventListener("click", () => void readWfbTable());
+    field("wfb-more").addEventListener("click", () => void readWfbTable(true));
+    const openWfbHash = () => { if (location.hash === "#wfb-table") showView("wfb-table", false); };
+    window.addEventListener("hashchange", openWfbHash, { signal });
+    openWfbHash();
+  }
   printerStatus(navigator.bluetooth ? copy.choosePrinter : copy.notSupported);
   void refresh();
   const updateTimer = setInterval(() => {

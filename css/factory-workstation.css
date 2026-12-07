@@ -671,6 +671,12 @@ pre {
     padding: 10px 8px;
     font-size: 12px;
   }
+  .tabs:has(#factory-wfb-table-tab) {
+    flex-wrap: wrap;
+  }
+  .tabs:has(#factory-wfb-table-tab) button {
+    flex-basis: calc(50% - 7px);
+  }
   .sidebar-bottom {
     display: none;
   }
@@ -728,6 +734,21 @@ pre {
 .latest button { margin-top: 12px; }
 .job-actions { margin-top: 12px; }
 .job-actions button { white-space: normal; }
+.wfb-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.wfb-table-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wfb-table-scroll table { width: 100%; border-collapse: collapse; }
+.wfb-table-scroll thead { background: var(--soft); }
+.wfb-table-scroll :is(th, td) {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  white-space: nowrap;
+}
+.wfb-table-scroll tr:last-child td { border-bottom: 0; }
 .release-details [dir="ltr"], .latest-row [dir="ltr"], .terminal { text-align: start; }
 :scope[dir="rtl"] .operation { border-left-width: 0; border-inline-start: 3px solid var(--blue); }
 :scope[dir="rtl"] .operation[data-state="failed"] { border-inline-start-color: #ae2424; }

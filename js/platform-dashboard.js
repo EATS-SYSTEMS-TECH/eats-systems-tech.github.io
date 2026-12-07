@@ -42,6 +42,7 @@ import { isPageHidden } from "./hidden-pages.js";
 import { monthlyEstimate, monthlyTotal, revenueTotal, formatMoney, unavailableLabel } from "./profile-financials.js";
 import { createPlatformAdminDirectory } from "./platform-admin-directory.js";
 import { mountFactoryWorkstation } from "./factory-workstation.js";
+import { workstationCopy } from "./factory-workstation-view.js";
 import { renderFounderTag } from "./profile-roles.js";
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { createPlatformManagementGuide, mountRoleGuideButton, openRoleGuide } from "./role-guide.js";
@@ -563,6 +564,15 @@ async function refresh() {
         showSecurity();
         return;
       }
+      const signIn = identity.platformRole === "admin"
+        ? await user.getIdTokenResult().catch(() => null)
+        : null;
+      if (requestGeneration !== generation || currentUser !== user) return;
+      const showWfbTable = signIn?.claims?.firebase?.sign_in_provider === "google.com";
+      if (location.hash === "#wfb-table" && !showWfbTable) {
+        $("#platform-status").textContent = workstationCopy(language).wfbDenied;
+        return;
+      }
       const title = $("#platform-title");
       title.textContent = factoryName;
       title.dir = "ltr";
@@ -573,6 +583,7 @@ async function refresh() {
         identity,
         user,
         language,
+        showWfbTable,
         signOut: () => void session?.endSession(),
       });
       document.body.classList.add("factory-workstation-active");
