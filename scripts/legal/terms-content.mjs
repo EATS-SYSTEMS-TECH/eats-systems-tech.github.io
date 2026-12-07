@@ -10,7 +10,7 @@ export const terms = {
     title: "Terms & Conditions",
     subtitle:
       "These Terms & Conditions govern your use of WIFIGATE. They include important provisions on safety, on what WIFIGATE is responsible for and what it is not, and on the limitation of our liability. Please read them carefully.",
-    updated: "Effective date: December 2, 2026",
+    updated: "Effective date: December 7, 2026",
     owner: "Provider: EATS SYSTEMS TECH",
     sections: [
       {
@@ -172,7 +172,8 @@ export const terms = {
         title: "16. Intellectual property and licence",
         blocks: [
           "The Service, including the app, firmware, website, designs and the WIFIGATE name and logo, is owned by us or our licensors and protected by law.",
-          "Subject to these Terms, we grant you a personal, non-exclusive, non-transferable, revocable licence to use the app on devices you own or control, and to use the firmware only on the Controller it is provided with. Open-source components are licensed under their own terms, which prevail for those components. If you send us feedback or suggestions, we may use them without obligation to you.",
+          "Subject to these Terms, we grant you a personal, non-exclusive, non-transferable licence to use the app on devices you own or control, and to use the firmware only on the Controller it is provided with. Open-source components are licensed under their own terms, which prevail for those components. If you send us feedback or suggestions, we may use them without obligation to you.",
+          "Suspension or termination of access to the Service is subject to sections 13 and 22. Anyone who lawfully receives a Controller may use the app and firmware subject to accepting these Terms and to the permissions granted to them on the Controller.",
         ],
       },
       {
@@ -224,7 +225,7 @@ export const terms = {
         id: "force-majeure",
         title: "21. Events beyond our control",
         blocks: [
-          "We are not responsible for any failure or delay caused by events beyond our reasonable control, including power or network failures, failures of third-party services, natural disasters, fire, flood, war, terrorism, epidemics, strikes, government actions and cyber-attacks.",
+          "Subject to applicable law, we are not liable for a failure or delay directly caused by an event beyond our reasonable control to the extent that reasonable measures could not have prevented or reduced the failure or delay. Your rights under applicable law are preserved.",
         ],
       },
       {
@@ -255,7 +256,8 @@ export const terms = {
         title: "25. General",
         blocks: [
           "These Terms and our Privacy Policy are the entire agreement between you and us about the Service. A Controller's sales documents govern its sale and hardware warranty; in any other matter these Terms prevail.",
-          "If a provision of these Terms is found unenforceable, it will be enforced to the maximum extent permitted and the rest remains in effect. Our failure to enforce a provision is not a waiver. You may not transfer your rights under these Terms without our consent; we may transfer ours to a successor of our business. Nothing in these Terms creates a partnership, agency or employment relationship.",
+          "When a Controller is handed over, the transferor and recipient are responsible for ensuring that the QR label is securely handed over to the recipient and that copies of the code under their control are kept away from anyone who is not authorised. Before completing the handover, the parties must verify that the recipient or an Administrator they authorise has working administrative access and then remove all permissions that are no longer authorised. The new Administrator can review the Controller’s access history to look for unusual activity recorded in the log.",
+          "If a provision of these Terms is found unenforceable, it will be enforced to the maximum extent permitted and the rest remains in effect. Our failure to enforce a provision is not a waiver. You may not transfer your rights under these Terms without our consent. We may transfer this agreement to a successor of the WIFIGATE business provided the successor assumes our obligations to you and your rights under this agreement and applicable law are preserved. Nothing in these Terms creates a partnership, agency or employment relationship.",
           "We may send you notices in the app, by email or on the website. These Terms are published in English and Hebrew and may be shown in English on pages in other languages. If versions differ, the English version prevails.",
         ],
       },
@@ -288,7 +290,7 @@ export const terms = {
     title: "תנאי שימוש",
     subtitle:
       "תנאי שימוש אלה חלים על השימוש שלכם ב‑WIFIGATE. הם כוללים הוראות חשובות בנושא בטיחות, בנושא מה ש‑WIFIGATE אחראית לו ומה שאינה אחראית לו, ובנושא הגבלת האחריות שלנו. אנא קראו אותם בעיון.",
-    updated: "תאריך תחילה: 2 בדצמבר 2026",
+    updated: "תאריך תחילה: 7 בדצמבר 2026",
     owner: "נותנת השירות: EATS SYSTEMS TECH",
     sections: [
       {
@@ -450,7 +452,8 @@ export const terms = {
         title: "16. קניין רוחני ורישיון",
         blocks: [
           "השירות, ובכלל זה האפליקציה, הקושחה, האתר, העיצובים והשם והלוגו WIFIGATE, שייך לנו או למעניקי הרישיון שלנו ומוגן בדין.",
-          "בכפוף לתנאים, אנו מעניקים לכם רישיון אישי, לא בלעדי, שאינו ניתן להעברה וניתן לביטול, להשתמש באפליקציה במכשירים שבבעלותכם או בשליטתכם, ולהשתמש בקושחה רק בבקר שעמו היא סופקה. רכיבי קוד פתוח כפופים לרישיונות שלהם, הגוברים לגבי רכיבים אלה. אם תשלחו לנו משוב או הצעות, נוכל להשתמש בהם ללא כל התחייבות כלפיכם.",
+          "בכפוף לתנאים, אנו מעניקים לכם רישיון אישי, לא בלעדי, שאינו ניתן להעברה, להשתמש באפליקציה במכשירים שבבעלותכם או בשליטתכם, ולהשתמש בקושחה רק בבקר שעמו היא סופקה. רכיבי קוד פתוח כפופים לרישיונות שלהם, הגוברים לגבי רכיבים אלה. אם תשלחו לנו משוב או הצעות, נוכל להשתמש בהם ללא כל התחייבות כלפיכם.",
+          "השעיה או סיום של הגישה לשירות כפופים לסעיפים 13 ו־22. מי שקיבל את הבקר כדין רשאי להשתמש באפליקציה ובקושחה בכפוף לקבלת תנאים אלה ולהרשאות שניתנו לו בבקר.",
         ],
       },
       {
@@ -502,7 +505,7 @@ export const terms = {
         id: "force-majeure",
         title: "21. אירועים שאינם בשליטתנו",
         blocks: [
-          "איננו אחראים לכל כשל או עיכוב שנגרמו מאירועים שאינם בשליטתנו הסבירה, ובכלל זה תקלות חשמל או רשת, כשלים בשירותי צד שלישי, אסונות טבע, שריפה, הצפה, מלחמה, טרור, מגפות, שביתות, פעולות של רשויות ומתקפות סייבר.",
+          "בכפוף לדין, לא נישא באחריות לכשל או לעיכוב שנגרמו במישרין מאירוע מחוץ לשליטתנו הסבירה, ככל שלא ניתן היה למנוע או לצמצם את הכשל או העיכוב באמצעים סבירים. זכויותיכם לפי דין נשמרות.",
         ],
       },
       {
@@ -533,7 +536,8 @@ export const terms = {
         title: "25. כללי",
         blocks: [
           "תנאים אלה ומדיניות הפרטיות שלנו הם ההסכם המלא ביניכם לבינינו לגבי השירות. מסמכי המכירה של בקר חלים על מכירתו ועל האחריות לחומרה; בכל עניין אחר תנאים אלה גוברים.",
-          "אם הוראה בתנאים אלה תימצא בלתי אכיפה, היא תיאכף במידה המרבית המותרת ויתר ההוראות יישארו בתוקף. אי‑אכיפת הוראה אינה מהווה ויתור. אינכם רשאים להעביר את זכויותיכם לפי התנאים ללא הסכמתנו; אנו רשאים להעביר את זכויותינו לחליף של העסק. דבר בתנאים אלה אינו יוצר יחסי שותפות, שליחות או עבודה.",
+          "בעת מסירת בקר, המעביר והמקבל אחראים לוודא שמדבקת ה־QR נמסרת למקבל באופן מאובטח ושעותקים של הקוד שבשליטתם מוגנים מפני גישה של מי שאינו מורשה. לפני השלמת המסירה, הצדדים יוודאו שלמקבל, או למנהל מטעמו, יש גישת ניהול תקינה, ולאחר מכן יסירו את כל ההרשאות שכבר אינן מורשות. המנהל החדש יכול לעיין בהיסטוריית הכניסות של הבקר כדי לבדוק אם תועדה פעילות חריגה.",
+          "אם הוראה בתנאים אלה תימצא בלתי אכיפה, היא תיאכף במידה המרבית המותרת ויתר ההוראות יישארו בתוקף. אי‑אכיפת הוראה אינה מהווה ויתור. אינכם רשאים להעביר את זכויותיכם לפי התנאים ללא הסכמתנו. אנו רשאים להעביר את ההסכם לגורם שיקבל את פעילות WIFIGATE, בתנאי שהוא יקבל על עצמו את התחייבויותינו כלפיכם ושזכויותיכם לפי ההסכם ולפי דין יישמרו. דבר בתנאים אלה אינו יוצר יחסי שותפות, שליחות או עבודה.",
           "אנו רשאים לשלוח לכם הודעות באפליקציה, בדוא\"ל או באתר. תנאים אלה מתפרסמים באנגלית ובעברית, ובדפים בשפות אחרות הם עשויים להופיע באנגלית. במקרה של סתירה בין הנוסחים, הנוסח האנגלי גובר.",
         ],
       },
