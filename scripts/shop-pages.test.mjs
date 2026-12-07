@@ -26,7 +26,7 @@ const expectedName = (product) => names[product];
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
   "wifigate-building": "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
-  "wifigate-sensitive-area": "למתקנים רגישים, לחדרי שרתים או לאזורים עם דרישות אבטחה מוגברות.",
+  "wifigate-sensitive-area": "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
   "wifigate-work": "למשרדים, לכניסות לעסקים או לחניוני עובדים.",
   "wifigate-stay": "לצימרים, לדירות נופש או לבתי הארחה.",
 };
