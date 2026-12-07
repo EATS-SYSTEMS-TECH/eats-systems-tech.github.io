@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo IP67, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433,92MHz, ao lado dos recursos da plataforma: até 5000 usuários e 20 administradores, convites de visitante ilimitados, uma API de convites automáticos, sem SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de acessos, abertura automática, até 50 eventos, programação digital de controles RF, segurança e privacidade, e sem mensalidades.",
+    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433,92MHz, ao lado dos recursos da plataforma: convites de visitante ilimitados, uma API de convites automáticos, sem SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de acessos, abertura automática, até 50 eventos, programação digital de controles RF, segurança e privacidade, e sem mensalidades.",
     eyebrow: "Vídeos tutoriais",
     title: "Simples desde o primeiro dia.",
     subtitle: "Instruções claras para a instalação, o uso no dia a dia e as configurações avançadas.",
