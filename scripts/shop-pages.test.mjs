@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,11 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
+const catalogStylesheets = await Promise.all(["shop.css", "shop-catalog-covers.css"].map(async (file) => {
+  const css = await readFile(path.join(root, "css", file), "utf8");
+  const version = createHash("sha256").update(css.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
+  return "/css/" + file + "?v=" + version;
+}));
 // Controller products in catalog order, followed by the separate shutter section.
 const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
 const controllers = products.slice(0, -1);
@@ -211,8 +217,10 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const coverStyles = $("link[rel='stylesheet'][href*='shop-catalog-covers.css']");
       assert.equal(coverStyles.length, product ? 0 : 1, "Cover styles are loaded only by catalog pages");
       if (!product) {
-        const stylesheet = new URL(coverStyles.attr("href"), url);
-        assert.equal(`${stylesheet.origin}${stylesheet.pathname}`, `${origin}/css/shop-catalog-covers.css`);
+        const shopStyles = $("link[rel='stylesheet'][href*='/css/shop.css']");
+        assert.equal(shopStyles.length, 1);
+        assert.deepEqual([shopStyles, coverStyles].map((link) => new URL(link.attr("href"), url).href),
+          catalogStylesheets.map((stylesheet) => origin + stylesheet), "Both catalog stylesheets are versioned by content");
       }
       assert.equal($("html").attr("lang"), locale);
       assert.equal($("html").attr("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");

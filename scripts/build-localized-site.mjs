@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
 import { repoRoot, defaultLocale, siteOrigin, nowDate, changedFiles, COOKIE_CONSENT_VERSION, getBundle, getNestedValue, loadHomeCopy, readWindowGlobal, readHtmlTemplate, buildPagePath, buildPageUrl, buildOutputFilePath, buildAssetPrefix, rewriteStaticAssets, removeScripts, appendScripts, alternatesFor, applyDataI18nTranslations, setBodyDirection, updateFooterStaticUi, rewriteFooterLegalLinks, updateAccessibilityMarkup, insertPageDataScript, serialize } from './localized-builder-document.mjs';
 import { getNichePageContent, getNicheChrome, buildNicheContext, applyHomepageCopy, updateHomeStaticUi, updateHomeWhereLinks, fillUseCaseBody, fillLandingSections, installUseCaseShopLink, installHighlightNote } from './localized-builder-content.mjs';
@@ -418,12 +419,19 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
 // canonical instead of competing with identical product descriptions.
 async function buildShopPages(homeData) {
   const source = await readHtmlTemplate(template('shop'));
+  const [shopStylesheet, coverStylesheet] = await Promise.all(['shop.css', 'shop-catalog-covers.css'].map(async file => {
+    const css = await fs.readFile(path.join(repoRoot, 'css', file), 'utf8');
+    const version = createHash('sha256').update(css.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
+    return `../css/${file}?v=${version}`;
+  }));
   for (const { code: locale } of homeData.localeOptions) for (const key of SHOP_PAGE_KEYS) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getShopPageContent(locale, key.startsWith('shop/') ? key.slice(5) : null);
     const direction = content.contentLang === 'he' ? 'rtl' : 'ltr';
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
-    if (key === 'shop') $('head > link[href*="/css/shop.css"]').after('\n  <link rel="stylesheet" href="../css/shop-catalog-covers.css?v=20261208cream">');
+    if (key === 'shop') $('head > link[href*="/css/shop.css"]')
+      .attr('href', shopStylesheet)
+      .after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);
