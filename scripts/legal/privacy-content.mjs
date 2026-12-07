@@ -11,7 +11,7 @@ export const privacy = {
     title: "Privacy Policy",
     subtitle:
       "This Privacy Policy explains what personal data WIFIGATE processes, why, with whom it is shared, how long it is kept, and the choices and rights you have.",
-    updated: "Effective date: December 3, 2026",
+    updated: "Effective date: December 7, 2026",
     owner: "Operator: EATS SYSTEMS TECH",
     sections: [
       {
@@ -55,7 +55,7 @@ export const privacy = {
           "Contacts. If you choose a contact to invite, the app opens your phone's contact picker and reads the name, company and phone numbers of that one contact to fill in the invitation. We do not read, copy or upload your address book.",
           "Camera. The camera is used only to scan the QR code on a controller label or in the administrator panel. Images are processed on your phone and are not stored or transmitted.",
           "Bluetooth and location permission. The app communicates with controllers over Bluetooth Low Energy. Android requires a location permission for Bluetooth scanning, and iOS asks for Bluetooth and, where applicable, location permission for the same purpose. The app does not read your GPS position and does not track your location.",
-          "Auto Open. If you turn on Auto Open, your phone broadcasts a Bluetooth identifier that the gate controller recognises, including while the app is in the background, so that the gate can open when you approach it. The identifier is linked to your record on that controller only. You can turn Auto Open off at any time.",
+          "Auto Open. If you turn on Auto Open, your phone broadcasts a fixed Bluetooth identifier so the gate opens as you approach. The identifier does not include your name or phone number, and the phone's verification with the gate is encrypted. Gates where you set up Auto Open keep the identifier until the gate's administrator deletes it. You can turn off Auto Open at any time.",
           "Data stored on a gate controller. When you are enrolled on a controller, it stores your name, phone number, email address if provided, floor, apartment and parking space if provided, your permission level and, if used, your Auto Open identifier. Controllers with history storage keep an access log of who opened or held the gate, when, how, and whether a request was refused. Names and phone numbers in the log are encrypted.",
           "WIFIGATE Manager (for businesses). Manager lets an organisation manage its gates remotely. What is not stored in our cloud: the controller's list of residents and administrators (names, phone numbers, floor, apartment and parking space) and the access log. This data is stored only on the controller itself. How Manager reaches the data: Manager acts as a secure pipe. When someone the organisation has authorised views or manages the data, it travels encrypted between the controller and that person's screen and is not stored by us. What is stored in our cloud: the account details of the organisation's staff (email and role), the organisation's name and logo, and an \"access note\" for each gate if a user chose to send one from the app (for example a name, apartment and address). The organisation is responsible for this data, and we keep it only to provide the service to it. When a controller is connected to Manager, our cloud providers process its IP address and technical connection data.",
           "Usage statistics. The app uses Google Firebase Analytics with automatically collected events only, such as app opens, sessions, app version, device model, operating system and approximate country or region derived from the IP address. We do not set a user identifier, we do not log custom events, and advertising identifiers, advertising storage and ad personalisation are disabled.",
@@ -184,7 +184,7 @@ export const privacy = {
     title: "מדיניות פרטיות",
     subtitle:
       "מדיניות פרטיות זו מסבירה איזה מידע אישי WIFIGATE מעבדת, לשם מה, עם מי הוא משותף, כמה זמן הוא נשמר, ואילו בחירות וזכויות עומדות לרשותכם.",
-    updated: "תאריך תחילה: 3 בדצמבר 2026",
+    updated: "תאריך תחילה: 7 בדצמבר 2026",
     owner: "המפעילה: EATS SYSTEMS TECH",
     sections: [
       {
@@ -228,7 +228,7 @@ export const privacy = {
           "אנשי קשר. אם תבחרו איש קשר להזמנה, האפליקציה תפתח את בורר אנשי הקשר של הטלפון ותקרא את השם, החברה ומספרי הטלפון של איש קשר זה בלבד, כדי למלא את ההזמנה. איננו קוראים, מעתיקים או מעלים את פנקס הכתובות שלכם.",
           "מצלמה. המצלמה משמשת רק לסריקת קוד ה‑QR שעל מדבקת הבקר או בפאנל הניהול. התמונות מעובדות בטלפון ואינן נשמרות או נשלחות.",
           "Bluetooth והרשאת מיקום. האפליקציה מתקשרת עם הבקרים באמצעות Bluetooth Low Energy. Android מחייבת הרשאת מיקום לסריקת Bluetooth, ו‑iOS מבקשת הרשאת Bluetooth, ובמקרים הרלוונטיים גם הרשאת מיקום, לאותה מטרה. האפליקציה אינה קוראת את מיקום ה‑GPS שלכם ואינה עוקבת אחר מיקומכם.",
-          "פתיחה אוטומטית. אם תפעילו פתיחה אוטומטית, הטלפון ישדר מזהה Bluetooth שבקר השער מזהה, גם כשהאפליקציה ברקע, כדי שהשער ייפתח כשתתקרבו אליו. המזהה מקושר לרשומה שלכם באותו בקר בלבד. ניתן לכבות פתיחה אוטומטית בכל עת.",
+          "פתיחה אוטומטית. אם תפעילו פתיחה אוטומטית, הטלפון ישדר מזהה Bluetooth קבוע כדי שהשער ייפתח כשתתקרבו אליו. המזהה אינו כולל את שמכם או את מספר הטלפון שלכם, והאימות של הטלפון מול השער מוצפן. הבקרים שבהם הגדרתם פתיחה אוטומטית שומרים את המזהה עד שמנהל הבקר מוחק אותו. ניתן לכבות פתיחה אוטומטית בכל עת.",
           "מידע השמור בבקר שער. כשאתם רשומים בבקר, הוא שומר את שמכם, מספר הטלפון, כתובת הדוא\"ל אם נמסרה, קומה, דירה ומקום חניה אם נמסרו, רמת ההרשאה שלכם, ואם נעשה בה שימוש גם את מזהה הפתיחה האוטומטית. בקרים עם שמירת היסטוריה מנהלים יומן כניסות: מי פתח או החזיק את השער, מתי, באיזה אופן, והאם בקשה נדחתה. השמות ומספרי הטלפון ביומן מוצפנים.",
           "WIFIGATE Manager (לעסקים). Manager מאפשר לארגון לנהל את השערים שלו מרחוק. מה לא נשמר בענן שלנו: רשימת הדיירים והמנהלים של הבקר (שמות, טלפונים, קומה, דירה וחניה) ויומן הכניסות. המידע הזה נשמר רק בבקר עצמו. איך Manager ניגש למידע: Manager משמש כצינור מאובטח. כשמי שהארגון הרשה צופה במידע או מנהל אותו, המידע עובר מוצפן בין הבקר למסך שלו, ואינו נשמר אצלנו. מה כן נשמר בענן שלנו: פרטי החשבון של אנשי הארגון (מייל ותפקיד), שם הארגון והלוגו שלו, ו״הערת גישה״ לכל שער, אם משתמש בחר לשלוח אותה מהאפליקציה (למשל שם, דירה וכתובת). הארגון אחראי על המידע הזה, ואנחנו שומרים אותו רק כדי לתת לו את השירות. כשבקר מחובר ל‑Manager, ספקי הענן שלנו מעבדים את כתובת ה‑IP שלו ונתוני חיבור טכניים.",
           "סטטיסטיקות שימוש. האפליקציה משתמשת ב‑Google Firebase Analytics עם אירועים הנאספים אוטומטית בלבד, כגון פתיחת האפליקציה, הפעלות, גרסת האפליקציה, דגם המכשיר, מערכת ההפעלה ומדינה או אזור משוערים הנגזרים מכתובת ה‑IP. איננו מגדירים מזהה משתמש, איננו רושמים אירועים מותאמים, ומזהי פרסום, אחסון לצורכי פרסום והתאמה אישית של מודעות כבויים.",
