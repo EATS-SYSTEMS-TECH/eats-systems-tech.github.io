@@ -42,7 +42,7 @@ export default {
       "exampleF3": "1 roller shutter: $1.90 / month",
       "exampleF4": "Monthly estimate before tax",
       "planCta": "Talk to us",
-      "note": "Prices in US dollars (USD), before tax. An active subscription has a minimum of $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, by days, together with WIFIGATE Host if you use it."
+      "note": "Prices in US dollars (USD), before tax. An active subscription has a minimum of $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, by days."
     },
     "audience": {
       "label": "Built for:",

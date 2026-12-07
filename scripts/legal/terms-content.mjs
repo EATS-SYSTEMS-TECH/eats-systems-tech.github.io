@@ -164,7 +164,7 @@ export const terms = {
         id: "fees",
         title: "15. Fees and purchases",
         blocks: [
-          "The app and the features described in these Terms are currently provided without a subscription fee. Controllers and installation are sold separately under the quote, invoice or agreement of the seller or Installer, which governs price, delivery and the hardware warranty. If we introduce paid features, we will present their price and terms before you choose to buy them.",
+          "The app and the features for Controller owners are provided without a subscription fee. WIFIGATE Manager is a paid plan for businesses and organisations, and its prices are published on its page on our website. We do not currently collect payment for WIFIGATE Manager. Before we start collecting payment, we will publish subscription terms covering when you are charged, currency and VAT, invoices, price changes, cancellation and refunds, and we will ask for your explicit consent. You will not be charged without that consent. Controllers and installation are sold separately under the quote, invoice or agreement of the seller or Installer, which governs price, delivery and the hardware warranty.",
         ],
       },
       {
@@ -255,7 +255,7 @@ export const terms = {
         id: "general",
         title: "25. General",
         blocks: [
-          "These Terms and our Privacy Policy are the entire agreement between you and us about the Service. A Controller's sales documents govern its sale and hardware warranty; in any other matter these Terms prevail.",
+          "These Terms, our Privacy Policy and any subscription terms you have accepted for a paid plan are the entire agreement between you and us about the Service. A Controller's sales documents govern its sale and hardware warranty, and subscription terms govern the paid plan; in any other matter these Terms prevail.",
           "When a Controller is handed over, the transferor and recipient are responsible for ensuring that the QR label is securely handed over to the recipient and that copies of the code under their control are kept away from anyone who is not authorised. Before completing the handover, the parties must verify that the recipient or an Administrator they authorise has working administrative access and then remove all permissions that are no longer authorised. The new Administrator can review the Controller’s access history to look for unusual activity recorded in the log.",
           "If a provision of these Terms is found unenforceable, it will be enforced to the maximum extent permitted and the rest remains in effect. Our failure to enforce a provision is not a waiver. You may not transfer your rights under these Terms without our consent. We may transfer this agreement to a successor of the WIFIGATE business provided the successor assumes our obligations to you and your rights under this agreement and applicable law are preserved. Nothing in these Terms creates a partnership, agency or employment relationship.",
           "We may send you notices in the app, by email or on the website. These Terms are published in English and Hebrew and may be shown in English on pages in other languages. If versions differ, the English version prevails.",
@@ -444,7 +444,7 @@ export const terms = {
         id: "fees",
         title: "15. תשלום ורכישות",
         blocks: [
-          "האפליקציה והתכונות המתוארות בתנאים אלה ניתנות כיום ללא דמי מנוי. הבקרים וההתקנה נמכרים בנפרד לפי הצעת המחיר, החשבונית או ההסכם של המוכר או המתקין, החלים על המחיר, האספקה והאחריות לחומרה. אם נציע תכונות בתשלום, נציג את מחירן ואת תנאיהן לפני שתבחרו לרכוש אותן.",
+          "האפליקציה והתכונות לבעלי בקרים ניתנות ללא דמי מנוי. WIFIGATE Manager היא תוכנית בתשלום לעסקים ולארגונים, והמחירים שלה מפורסמים בדף שלה באתר. כרגע איננו גובים תשלום על WIFIGATE Manager. לפני שנתחיל לגבות, נפרסם תנאי מנוי שיסדירו את מועד החיוב, המטבע והמע״מ, החשבוניות, שינויי מחיר, ביטול והחזרים, ונבקש את הסכמתכם המפורשת. לא תחויבו בלי הסכמה כזאת. הבקרים וההתקנה נמכרים בנפרד לפי הצעת המחיר, החשבונית או ההסכם של המוכר או המתקין, החלים על המחיר, האספקה והאחריות לחומרה.",
         ],
       },
       {
@@ -535,7 +535,7 @@ export const terms = {
         id: "general",
         title: "25. כללי",
         blocks: [
-          "תנאים אלה ומדיניות הפרטיות שלנו הם ההסכם המלא ביניכם לבינינו לגבי השירות. מסמכי המכירה של בקר חלים על מכירתו ועל האחריות לחומרה; בכל עניין אחר תנאים אלה גוברים.",
+          "תנאים אלה, מדיניות הפרטיות שלנו ותנאי מנוי שהסכמתם להם לתוכנית בתשלום הם ההסכם המלא ביניכם לבינינו לגבי השירות. מסמכי המכירה של בקר חלים על מכירתו ועל האחריות לחומרה, ותנאי מנוי חלים על התוכנית בתשלום; בכל עניין אחר תנאים אלה גוברים.",
           "בעת מסירת בקר, המעביר והמקבל אחראים לוודא שמדבקת ה־QR נמסרת למקבל באופן מאובטח ושעותקים של הקוד שבשליטתם מוגנים מפני גישה של מי שאינו מורשה. לפני השלמת המסירה, הצדדים יוודאו שלמקבל, או למנהל מטעמו, יש גישת ניהול תקינה, ולאחר מכן יסירו את כל ההרשאות שכבר אינן מורשות. המנהל החדש יכול לעיין בהיסטוריית הכניסות של הבקר כדי לבדוק אם תועדה פעילות חריגה.",
           "אם הוראה בתנאים אלה תימצא בלתי אכיפה, היא תיאכף במידה המרבית המותרת ויתר ההוראות יישארו בתוקף. אי‑אכיפת הוראה אינה מהווה ויתור. אינכם רשאים להעביר את זכויותיכם לפי התנאים ללא הסכמתנו. אנו רשאים להעביר את ההסכם לגורם שיקבל את פעילות WIFIGATE, בתנאי שהוא יקבל על עצמו את התחייבויותינו כלפיכם ושזכויותיכם לפי ההסכם ולפי דין יישמרו. דבר בתנאים אלה אינו יוצר יחסי שותפות, שליחות או עבודה.",
           "אנו רשאים לשלוח לכם הודעות באפליקציה, בדוא\"ל או באתר. תנאים אלה מתפרסמים באנגלית ובעברית, ובדפים בשפות אחרות הם עשויים להופיע באנגלית. במקרה של סתירה בין הנוסחים, הנוסח האנגלי גובר.",
