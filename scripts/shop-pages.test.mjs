@@ -143,6 +143,12 @@ function assertOrderControls($, main, locale, product) {
       assert.equal($(element).find(".shop-business-card__media .shop-business-card__name").length, 1, "The subscription name sits on its letter mark");
       assert.ok($(element).find(".shop-business-card__segments span").length >= 4, "Each subscription says who it is for");
     });
+    if (locale === "he") {
+      const heading = main.find(".shop-business__heading");
+      assert.equal(heading.find("h2").text(), "מסלולים לעסקים");
+      assert.match(heading.find("p").first().text(), /ניתן להוסיף מסלול למערכות הקיימות\.$/);
+      assert.equal(heading.find("p + p > small").text(), "* למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.");
+    }
     assert.match(main.find("[data-business='manager'] .shop-business-card__segments span").last().text(), locale === "he" ? /ועוד/ : /And more/);
     main.find(".shop-actions").each((_, element) => {
       const action = $(element).children().first();

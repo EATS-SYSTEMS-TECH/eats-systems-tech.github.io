@@ -163,10 +163,9 @@ const COPY = {
     unavailableText: "מוסיפים את המוצר לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות חוזר אליכם שם לתאם מחיר, התקנה ומשלוח.",
     factUse: "מתאים ל", shutterUseValue: "תריסי גלילה בעסקים ובתעשייה",
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
-    businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולי מנויים.",
-    businessIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. מסלולי המנוי מוסיפים הרחבות בענן: WIFIGATE Manager לשליטה בכל המערכות מכל מקום בעולם, ו־WIFIGATE Host לניהול כניסת אורחים אוטומטית. הבחירה בידיכם, לפי הצורך.",
-    managerOnlyHeading: "מנוי לבחירה",
-    managerOnlyIntro: "WIFIGATE עובדת מקומית, ישירות מהאפליקציה ובלי שירותי ענן. אפשר להוסיף מנוי WIFIGATE Manager כדי לשלוט בכל המערכות מכל מקום בעולם.",
+    businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולים לעסקים",
+    businessIntro: "מסלולי WIFIGATE For Business מרחיבים את אפשרויות השליטה והניהול במערכות WIFIGATE שכבר מותקנות אצלכם. ניתן להוסיף מסלול למערכות הקיימות.",
+    businessNote: "למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
     managerTag: "ניהול ארגוני", managerDescription: "כל המערכות שלכם, מכל מקום בעולם: הבקרים, המשתמשים וההרשאות של הארגון בלוח בקרה אחד בדפדפן.",
@@ -309,10 +308,11 @@ function renderBusiness(locale, copy) {
     { id: "host", name: "WIFIGATE Host", page: "wifigate-host" },
   ].filter(({ id }) => showHostInShop || id !== "host")
     .map(({ page, ...card }) => ({ ...card, href: isPageHidden(page) ? null : localePath(locale, page) }));
-  const heading = showHostInShop ? copy.businessHeading : copy.managerOnlyHeading;
-  const intro = showHostInShop ? copy.businessIntro : copy.managerOnlyIntro;
+  const heading = (!showHostInShop && copy.managerOnlyHeading) || copy.businessHeading;
+  const intro = (!showHostInShop && copy.managerOnlyIntro) || copy.businessIntro;
+  const note = copy.businessNote ? `<p><small>* ${copy.businessNote}</small></p>` : "";
   return `<div class="shop-divider" aria-hidden="true"><span>${copy.businessEyebrow}</span></div>
-    <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${heading}</h2><p>${intro}</p></header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
+    <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${heading}</h2><p>${intro}</p>${note}</header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
 }
 
 // The controller never needs a subscription; Host and Manager are optional
