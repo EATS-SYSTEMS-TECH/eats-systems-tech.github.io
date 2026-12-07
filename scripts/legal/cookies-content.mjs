@@ -58,6 +58,7 @@ export const cookies = {
         blocks: [
           "Fonts. The website serves its fonts from wifigate.io itself, so no request goes to a third-party font service.",
           "Google Analytics. After you allow analytics, Google's tag measures website visits and may receive technical data such as your IP address, device and page views. We do not enable advertising features for this website tag.",
+          { link: { href: "../privacy-policy/#sharing", text: "For details about how Google processes website analytics data, international transfers and retention periods, see sections 6–8 of the Privacy Policy." } },
           "Google and Apple sign-in. When you sign in to the web portal, Google's or Apple's sign-in window may set its own cookies on its own domain, under Google's or Apple's privacy policy.",
           "Links to other services. Links to WhatsApp, social networks, app stores and navigation services take you to sites with their own cookie policies.",
         ],
@@ -152,6 +153,7 @@ export const cookies = {
         blocks: [
           "גופנים. האתר מגיש את הגופנים שלו מ‑wifigate.io עצמו, כך שאין פנייה לשירות גופנים של צד שלישי.",
           "Google Analytics. לאחר אישור המדידה, התג של Google מודד ביקורים באתר ועשוי לקבל נתונים טכניים כגון כתובת IP, סוג מכשיר וצפיות בדפים. איננו מפעילים תכונות פרסום בתג האתר.",
+          { link: { href: "../privacy-policy/#sharing", text: "לפרטים על עיבוד נתוני המדידה באתר בידי Google, העברתם למדינות אחרות ותקופות שמירתם, ראו סעיפים 6–8 במדיניות הפרטיות." } },
           "כניסה באמצעות Google ו‑Apple. כשאתם נכנסים לפורטל, חלון הכניסה של Google או של Apple עשוי לשמור עוגיות משלו בדומיין שלו, בכפוף למדיניות הפרטיות של Google או של Apple.",
           "קישורים לשירותים אחרים. קישורים ל‑WhatsApp, לרשתות חברתיות, לחנויות אפליקציות ולשירותי ניווט מובילים לאתרים שלהם מדיניות עוגיות משלהם.",
         ],

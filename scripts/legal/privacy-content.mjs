@@ -88,7 +88,7 @@ export const privacy = {
         id: "sharing",
         title: "6. When personal data is shared",
         blocks: [
-          "Service providers that process data on our behalf under contract: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage and Cloud Run), Apple (Sign in with Apple and App Attest) and GitHub (website hosting).",
+          "Service providers that process data on our behalf under contract: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage and Cloud Run), Apple (Sign in with Apple and App Attest) and GitHub (website hosting). If you consent to website analytics, Google processes the analytics data on our behalf through Google Analytics.",
           "Gate administrators. If you are enrolled on a controller, its administrators can see your enrolment details and the controller's access history in the app.",
           "WIFIGATE staff. Authorised WIFIGATE staff access data in our cloud only when this is needed for support or security.",
           "Invitation links you share. A private invitation link contains, in signed and encoded form, the phone number it is intended for, and a guest pass contains the guest's name. Anyone who holds a link can read what it contains, so share it only with the intended person. Links are shared through the app of your choice, such as WhatsApp or SMS, under that app's own terms.",
@@ -102,7 +102,7 @@ export const privacy = {
         id: "transfers",
         title: "7. International transfers",
         blocks: [
-          "Our service providers may process personal data in the United States and in other countries outside your country of residence and the European Economic Area. Where required, transfers rely on adequacy decisions or on appropriate safeguards such as the European Commission's standard contractual clauses. The data that WIFIGATE Manager keeps in our cloud is stored on Google Cloud servers in the United States.",
+          "Our service providers may process personal data in the United States and in other countries outside your country of residence and the European Economic Area. Google may process website analytics data in the United States and other countries. Where required, transfers rely on adequacy decisions or on appropriate safeguards such as the European Commission's standard contractual clauses. The data that WIFIGATE Manager keeps in our cloud is stored on Google Cloud servers in the United States.",
         ],
       },
       {
@@ -113,7 +113,8 @@ export const privacy = {
             list: [
               "Account data: until you delete your account.",
               "Data in the app: on your phone until you delete it, delete your account or uninstall the app.",
-              "Usage statistics: for the retention period set in Google Analytics, which does not exceed 14 months.",
+              "App usage statistics (Firebase Analytics): for the retention period configured for the app, which does not exceed 14 months.",
+              "In Google Analytics for the website, event-level data is retained for two months and user-level data for 14 months.",
               "Data on a gate controller: until the administrator deletes it or the controller is reset to factory settings. On systems with the WIFIGATE version, the access log keeps only the last 1,000 history points (log entries); when a new entry is added, the oldest entry is deleted automatically. Deleting a person from a controller does not erase past log entries; they expire with the log.",
               "WIFIGATE Manager data: while the organisation's account is active. An organisation can ask us to delete it, and we delete it within 60 days, including backups.",
               "Portal data: while your portal access is active, and until you ask us to delete it.",
@@ -263,7 +264,7 @@ export const privacy = {
         id: "sharing",
         title: "6. מתי מידע אישי משותף",
         blocks: [
-          "ספקי שירות המעבדים מידע מטעמנו לפי חוזה: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage ו‑Cloud Run), Apple (Sign in with Apple ו‑App Attest) ו‑GitHub (אחסון האתר).",
+          "ספקי שירות המעבדים מידע מטעמנו לפי חוזה: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage ו‑Cloud Run), Apple (Sign in with Apple ו‑App Attest) ו‑GitHub (אחסון האתר). אם תאשרו מדידה באתר, Google תעבד עבורנו את נתוני המדידה באמצעות Google Analytics.",
           "מנהלי שערים. אם אתם רשומים בבקר, המנהלים שלו יכולים לראות באפליקציה את פרטי הרישום שלכם ואת היסטוריית הכניסות של הבקר.",
           "עובדי WIFIGATE. עובדים מורשים שלנו ניגשים למידע שבענן שלנו רק כשהדבר נדרש לתמיכה או לאבטחה.",
           "קישורי הזמנה שאתם משתפים. קישור הזמנה פרטי מכיל, בצורה חתומה ומקודדת, את מספר הטלפון שאליו הוא מיועד, וכרטיס אורח מכיל את שם האורח. כל מי שמחזיק בקישור יכול לקרוא את תוכנו, ולכן שתפו אותו רק עם האדם שאליו הוא מיועד. הקישורים נשלחים באפליקציה שתבחרו, כגון WhatsApp או SMS, בכפוף לתנאים שלה.",
@@ -277,7 +278,7 @@ export const privacy = {
         id: "transfers",
         title: "7. העברת מידע בין‑לאומית",
         blocks: [
-          "ספקי השירות שלנו עשויים לעבד מידע אישי בארצות הברית ובמדינות אחרות מחוץ למדינת מגוריכם ולאזור הכלכלי האירופי. כאשר הדבר נדרש, ההעברות נשענות על החלטות הלימות או על אמצעי הגנה מתאימים, כגון הסעיפים החוזיים התקניים של הנציבות האירופית. המידע ש‑WIFIGATE Manager שומר בענן שלנו נשמר בשרתי Google Cloud בארצות הברית.",
+          "ספקי השירות שלנו עשויים לעבד מידע אישי בארצות הברית ובמדינות אחרות מחוץ למדינת מגוריכם ולאזור הכלכלי האירופי. Google עשויה לעבד את נתוני המדידה של האתר בארצות הברית ובמדינות אחרות. כאשר הדבר נדרש, ההעברות נשענות על החלטות הלימות או על אמצעי הגנה מתאימים, כגון הסעיפים החוזיים התקניים של הנציבות האירופית. המידע ש‑WIFIGATE Manager שומר בענן שלנו נשמר בשרתי Google Cloud בארצות הברית.",
         ],
       },
       {
@@ -288,7 +289,8 @@ export const privacy = {
             list: [
               "נתוני חשבון: עד למחיקת החשבון.",
               "מידע באפליקציה: בטלפון שלכם עד שתמחקו אותו, תמחקו את החשבון או תסירו את האפליקציה.",
-              "סטטיסטיקות שימוש: לתקופת השמירה המוגדרת ב‑Google Analytics, שאינה עולה על 14 חודשים.",
+              "נתוני מדידה באפליקציה (Firebase Analytics): לתקופת השמירה המוגדרת לאפליקציה, שאינה עולה על 14 חודשים.",
+              "ב־Google Analytics של האתר, תקופת השמירה של נתוני אירועים היא חודשיים ושל נתונים ברמת המשתמש היא 14 חודשים.",
               "מידע בבקר שער: עד שהמנהל ימחק אותו או שהבקר יאופס להגדרות היצרן. במערכות בגרסת WIFIGATE, יומן הכניסות שומר רק את 1,000 נקודות ההיסטוריה (רשומות היומן) האחרונות; כשנוספת רשומה חדשה, הרשומה הישנה ביותר נמחקת אוטומטית. מחיקת אדם מבקר אינה מוחקת רשומות עבר ביומן; הן פגות יחד עם היומן.",
               "מידע של WIFIGATE Manager: כל עוד חשבון הארגון פעיל. ארגון יכול לבקש שנמחק אותו, ונמחק אותו תוך 60 יום, כולל גיבויים.",
               "נתוני הפורטל: כל עוד הגישה שלכם לפורטל פעילה, ועד שתבקשו את מחיקתם.",
