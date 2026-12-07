@@ -67,7 +67,8 @@ const LINES = {
       benefits: ["Authorized staff open and close from their phones near the shutter.", "Give each employee individual access without handing out keys or tracking copies.", "Temporary access links for technicians or suppliers during chosen hours.", "Opening and closing history by name and time."] },
   },
   he: {
-    privateHome: { tag: "לבית הפרטי", headline: "מגיעים הביתה. הכניסה נפתחת לבד.",
+    privateHome: { tag: "לבית הפרטי", headline: "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
+      showHeadlineInCatalog: true,
       inUseAlt: "דייר עם שקית מצרכים עובר בשער הכניסה לבית פרטי",
       audience: "השער של הבית נפתח לבד כשאתם מגיעים, לכל בני הבית, ולאורחים ללא הגבלה, בקישור. בלי שכפול שלטים ובלי SIM בשער. דמי מנוי לא חובה.",
       limits: ["20 מנהלים", "20 משתמשים", "אורחים ללא הגבלה"],
@@ -225,8 +226,10 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
   const category = allInOne ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
-  const description = locale === "he" ? "" :
-    `<p class="shop-product-card__description">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}`;
+  const showHeadline = locale !== "he" || line.showHeadlineInCatalog;
+  const description = showHeadline
+    ? `<p class="shop-product-card__description">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}`
+    : "";
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
   const slides = [

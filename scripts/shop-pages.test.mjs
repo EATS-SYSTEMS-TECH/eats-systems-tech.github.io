@@ -23,6 +23,7 @@ const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
 const expectedName = (product) => names[product];
+const hebrewPrivateHomeLocation = "לבית הפרטי, לחצר, גינה או לחניה הפרטית.";
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 
@@ -268,7 +269,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.ok(art.find(".shop-line-art__tag").text().trim(), "The artwork names who the line is for");
         const description = card.find("p.shop-product-card__description");
-        if (locale === "he") assert.equal(description.length, 0, "Hebrew cards omit their marketing headlines");
+        if (locale === "he" && expected === "wifigate-private-home") assert.equal(description.text(), hebrewPrivateHomeLocation);
+        else if (locale === "he") assert.equal(description.length, 0, "Other Hebrew cards omit their marketing headlines");
         else assert.ok(description.text().trim(), "Other catalog cards retain their headline");
         assert.equal(card.find(".shop-product-card__facts span").length, expected === "wifigate-999" ? 2 : 3, "Each card lists the confirmed limits");
         assert.equal(card.find("a.shop-product-card__link").attr("href"), routePath(locale, expected));
@@ -279,7 +281,9 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(detail.attr("data-product"), product);
         assert.equal(detail.find("h1").text().trim(), expectedName(product));
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
-        assert.ok(detail.find(".shop-product-info__headline").text().trim(), "The product page has the line headline");
+        const headline = detail.find(".shop-product-info__headline").text().trim();
+        if (locale === "he" && product === "wifigate-private-home") assert.equal(headline, hebrewPrivateHomeLocation);
+        else assert.ok(headline, "The product page has the line headline");
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
         assert.equal(detail.find(".shop-product-info__limits span").length, product === "wifigate-999" ? 2 : 3, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
