@@ -232,18 +232,10 @@ async function assertSharedCatalog(page, locale, width, product) {
       const artStage = await art.evaluate((slide) => {
         const artwork = slide.getBoundingClientRect();
         const media = slide.parentElement.getBoundingClientRect();
-        const controls = slide.parentElement.querySelector(".shop-product-card__dots").getBoundingClientRect();
-        const tag = slide.querySelector(".shop-line-art__tag");
-        const tagGap = tag ? controls.top - tag.getBoundingClientRect().bottom : null;
-        return { artworkHeight: artwork.height, artworkWidth: artwork.width, mediaHeight: media.height, mediaWidth: media.width, tagGap };
+        return { artworkHeight: artwork.height, artworkWidth: artwork.width, mediaHeight: media.height, mediaWidth: media.width };
       });
       assert.ok(Math.abs(artStage.artworkHeight - artStage.mediaHeight) <= 1 && Math.abs(artStage.artworkWidth - artStage.mediaWidth) <= 1, `${description}: the artwork fills the same stage as the cover`);
-      if (id === shutter) {
-        assert.equal(await art.locator(".shop-line-art__tag").isVisible(), true, `${description}: Roller shutter retains its artwork tag`);
-        assert.ok(artStage.tagGap > 0, `${description}: the controls leave the shutter artwork tag visible`);
-      } else {
-        assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: controller artwork omits the usage tag`);
-      }
+      assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: the artwork omits the usage tag`);
       await assertActiveDot(2);
       assert.equal(await art.locator(".shop-line-art__label").innerText(), "WIFIGATE", `${id}: the WIFIGATE heading is shown`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);

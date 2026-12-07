@@ -245,9 +245,8 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
 // The artwork pairs the WIFIGATE label with the line's outline mark.
-function renderLineArt(product, line) {
-  const tag = product.shutter ? `<span class="shop-line-art__tag">${line.tag}</span>` : "";
-  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>${tag}`;
+function renderLineArt(product) {
+  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>`;
 }
 
 function renderAllInOneSummary(line) {
@@ -274,7 +273,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const slides = [
     { label: coverLabels.artwork, html: renderBlueCover(product, line, locale, coverLabels, first), className: " shop-product-card__slide--blue-cover" },
     { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCover(product, locale, imageAlt), className: " shop-product-card__slide--cover" },
-    { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
+    { label: copy.slideLine, html: renderLineArt(product), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
     <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>

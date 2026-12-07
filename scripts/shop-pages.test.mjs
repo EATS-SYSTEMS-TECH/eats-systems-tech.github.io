@@ -336,13 +336,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 3, "The slides have distinct accessible names");
         assert.equal(art.find(".shop-line-art__label").text(), "WIFIGATE");
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
-        const artTag = art.find(".shop-line-art__tag");
-        if (expected === "wifigate-roller-shutter") {
-          assert.equal(artTag.length, 1, "Roller shutter retains its artwork tag");
-          assert.equal(artTag.text().trim(), locale === "he" ? "לתריסי גלילה בעסקים" : "For business roller shutters");
-        } else {
-          assert.equal(artTag.length, 0, "Controller artwork omits the usage tag");
-        }
+        assert.equal(art.find(".shop-line-art__tag").length, 0, "The artwork omits the usage tag for every product");
         const description = card.find("p.shop-product-card__description");
         const location = locale === "he" ? hebrewLocationHeadlines[expected] : undefined;
         if (locale === "he" && expected === "wifigate-999") assert.equal(description.text(), "לשימוש כללי");
