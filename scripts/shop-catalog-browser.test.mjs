@@ -124,7 +124,7 @@ async function assertSharedCatalog(page, locale, width, product) {
         const stage = media.getBoundingClientRect();
         const controls = media.querySelector(".shop-product-card__dots");
         const indicators = controls.getBoundingClientRect();
-        const { backgroundColor, borderRadius, borderWidth, left, right } = getComputedStyle(controls, "::before");
+        const { backgroundColor, borderRadius, borderWidth, inset, left, right } = getComputedStyle(controls, "::before");
         return {
           path: new URL(image.currentSrc).pathname,
           pixelSize: [image.naturalWidth, image.naturalHeight],
@@ -139,6 +139,7 @@ async function assertSharedCatalog(page, locale, width, product) {
           backgroundColor,
           borderRadius,
           borderWidth,
+          inset,
         };
       });
       const description = `${locale}/${id} at ${width}px`;
@@ -153,6 +154,7 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
       assert.equal(raster.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
       assert.ok(raster.capsuleWidth <= 40, `${description}: the capsule is narrow`);
+      assert.equal(raster.inset, "4px", `${description}: the capsule has equal space around the indicators`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
         const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
         return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
