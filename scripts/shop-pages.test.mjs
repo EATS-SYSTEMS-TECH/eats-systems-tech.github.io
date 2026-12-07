@@ -26,6 +26,7 @@ const expectedName = (product) => names[product];
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
   "wifigate-building": "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
+  "wifigate-work": "למשרדים, לכניסות לעסקים או לחניוני עובדים.",
 };
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
