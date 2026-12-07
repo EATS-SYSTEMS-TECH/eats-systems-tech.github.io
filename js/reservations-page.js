@@ -39,6 +39,7 @@ const t = reservationsText(language);
 const maxQuantity = 50;
 const maxPhotos = 3;
 const maxPhotoBytes = 500 * 1024;
+const wifigate999 = "wifigate-999";
 
 const element = (tag, attributes = {}, ...children) => {
   const node = document.createElement(tag);
@@ -62,7 +63,10 @@ let busy = false;
 let draftKey;
 let photos = [];
 let reservations = [];
+let supportsWifigate999 = false;
+let latestMineRequest = 0;
 const quantities = Object.fromEntries(productLines.map(({ id }) => [id, 0]));
+const availableProductLines = () => productLines.filter(({ id }) => id !== wifigate999 || supportsWifigate999);
 
 document.documentElement.lang = language;
 document.documentElement.dir = language === "he" ? "rtl" : "ltr";
@@ -126,7 +130,7 @@ function renderProducts(editable) {
   const grid = $("#reservation-products");
 
   grid.replaceChildren(
-    ...productLines.map((line) => {
+    ...availableProductLines().map((line) => {
       const quantity = element("output", {
         className: "reservation-quantity__value",
         "aria-live": "polite",
@@ -270,7 +274,7 @@ function buildForm() {
 }
 
 function renderSummary() {
-  const chosen = productLines.filter(({ id }) => quantities[id] > 0);
+  const chosen = availableProductLines().filter(({ id }) => quantities[id] > 0);
   const total = chosen.reduce((sum, { id }) => sum + quantities[id], 0);
   const list = $("#reservation-summary-items");
 
@@ -394,7 +398,7 @@ function fail(field, message) {
 async function collect() {
   const form = $("#reservation-form");
   const value = (name) => form.elements.namedItem(name).value.trim();
-  const items = productLines
+  const items = availableProductLines()
     .filter(({ id }) => quantities[id] > 0)
     .map(({ id }) => ({ productLine: id, quantity: quantities[id] }));
 
@@ -443,7 +447,11 @@ async function submit() {
 
   setStatus(status, "");
   const input = await collect();
-  if (!input) return;
+  if (!input || requestGeneration !== generation) return;
+  if (!supportsWifigate999 && input.items.some(({ productLine }) => productLine === wifigate999)) {
+    setStatus(status, t("errorChooseProduct"), "error");
+    return;
+  }
 
   busy = true;
   button.disabled = true;
@@ -456,8 +464,9 @@ async function submit() {
     if (requestGeneration !== generation) return;
 
     draftKey = undefined;
-    // The reservation now carries the cart, so the cart starts again empty.
-    writeCart([]);
+    // An unsubmitted 999 controller remains available for a WhatsApp inquiry.
+    const orderedWifigate999 = input.items.some(({ productLine }) => productLine === wifigate999);
+    writeCart(orderedWifigate999 ? [] : readCart().filter(({ productId }) => productId === wifigate999));
     showSent(reservation);
     void loadMine();
   } catch (error) {
@@ -512,13 +521,14 @@ function prefill() {
 let cartApplied = false;
 
 function applyCart() {
-  if (cartApplied || productLines.some(({ id }) => quantities[id] > 0)) return;
+  const available = availableProductLines();
+  if (cartApplied || available.some(({ id }) => quantities[id] > 0)) return;
   const cart = readCart();
   if (!cart.length) return;
   cartApplied = true;
 
   for (const { productId, quantity } of cart)
-    if (productId in quantities) quantities[productId] = Math.min(maxQuantity, quantity);
+    if (available.some(({ id }) => id === productId)) quantities[productId] = Math.min(maxQuantity, quantity);
 
   const subscriptions = cart
     .filter(({ productId }) => CART_CATALOG.find(({ id }) => id === productId)?.kind === "subscription")
@@ -529,8 +539,21 @@ function applyCart() {
 
   renderProducts(true);
   renderSummary();
-  const controllers = productLines.some(({ id }) => quantities[id] > 0);
-  setStatus($("#reservation-status"), t(controllers ? "cartAdded" : "cartSubscriptionsOnly"));
+  if (available.some(({ id }) => quantities[id] > 0)) setStatus($("#reservation-status"), t("cartAdded"));
+  else if (subscriptions.length) setStatus($("#reservation-status"), t("cartSubscriptionsOnly"));
+}
+
+function updateProductAvailability(supportedLines) {
+  const supported = Array.isArray(supportedLines) && supportedLines.includes(wifigate999);
+  if (supported === supportsWifigate999) return;
+  supportsWifigate999 = supported;
+
+  // Load the deferred 999 item only after this backend confirms the SKU.
+  const item = supported ? readCart().find(({ productId }) => productId === wifigate999) : undefined;
+  quantities[wifigate999] = item ? Math.min(maxQuantity, item.quantity) : 0;
+  renderProducts(true);
+  renderSummary();
+  if (item) setStatus($("#reservation-status"), t("cartAdded"));
 }
 
 // ---------- My reservations ----------
@@ -685,6 +708,7 @@ async function loadMine(message = "") {
 
   const user = currentUser;
   const requestGeneration = generation;
+  const requestNumber = ++latestMineRequest;
   const list = $("#reservations-mine-list");
   const status = $("#reservations-mine-status");
   const retry = $("#reservations-mine-retry");
@@ -693,14 +717,16 @@ async function loadMine(message = "") {
   setStatus(status, reservations.length ? message : t("loading"));
 
   try {
-    ({ items: reservations } = await listMyReservations(user));
-    if (requestGeneration !== generation) return;
+    const { items, productLines: supportedLines } = await listMyReservations(user);
+    if (requestGeneration !== generation || requestNumber !== latestMineRequest) return;
+    reservations = items;
+    updateProductAvailability(supportedLines);
 
     list.replaceChildren(...reservations.map(reservationCard));
     $("#reservations-mine-count").textContent = reservations.length ? String(reservations.length) : "";
     setStatus(status, reservations.length ? message : t("emptyMine"));
   } catch (error) {
-    if (requestGeneration !== generation) return;
+    if (requestGeneration !== generation || requestNumber !== latestMineRequest) return;
     setStatus(status, errorText(error), "error");
     retry.hidden = false;
   }
@@ -715,6 +741,8 @@ function showSignedOut() {
   currentUser = undefined;
   reservations = [];
   draftKey = undefined;
+  supportsWifigate999 = false;
+  quantities[wifigate999] = 0;
   document.body.dataset.session = "signed-out";
   $("#reservations-account").hidden = true;
   $("#reservations-workspace").hidden = true;
@@ -728,6 +756,10 @@ function showSignedOut() {
 
 function showSignedIn(user) {
   ++generation;
+  if (currentUser?.uid !== user.uid) {
+    supportsWifigate999 = false;
+    quantities[wifigate999] = 0;
+  }
   currentUser = user;
   document.body.dataset.session = "signed-in";
   $("#reservations-sign-in").hidden = true;

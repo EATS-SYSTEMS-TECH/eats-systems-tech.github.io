@@ -3,7 +3,7 @@ import { authenticatedRequest, profileApi, type FirebaseUser } from "../api.js";
 // WIFIGATE Reservations. Customer routes need any verified Google/Apple
 // account; the admin routes need the global WIFIGATE Admin with TOTP. The
 // backend checks both on every request.
-export type ProductLine = "wifigate" | "wifigate-roller-shutter";
+export type ProductLine = "wifigate" | "wifigate-999" | "wifigate-roller-shutter";
 export type ReservationStatus =
   | "new"
   | "contacted"
@@ -62,7 +62,7 @@ export type ReservationSummary = Pick<
 const base = "/api/v1/product-reservations";
 
 export function listMyReservations(user: FirebaseUser) {
-  return authenticatedRequest<{ items: Reservation[] }>(profileApi, user, {
+  return authenticatedRequest<{ items: Reservation[]; productLines?: ProductLine[] }>(profileApi, user, {
     method: "GET",
     url: base,
   });

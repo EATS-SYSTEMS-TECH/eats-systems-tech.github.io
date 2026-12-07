@@ -6,9 +6,9 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-// The six product lines in catalog order; Roller shutter is last, after a divider.
-const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-roller-shutter"];
-const controllers = products.slice(0, 5);
+// Controller products in catalog order, followed by the separate shutter section.
+const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
+const controllers = products.slice(0, -1);
 // The offline line takes no subscription and has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
@@ -240,6 +240,25 @@ test("product keyboard navigation, native accordions and deep-route header cart 
       assert.deepEqual(writes, []);
       assert.deepEqual(localFailures, []);
       assert.deepEqual(pageErrors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test("a WIFIGATE 999-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const locale of ["en", "he"]) {
+    const { page, context, writes } = await openShop(browser, origin, locale, 390, "wifigate-999");
+    try {
+      await page.evaluate(() => {
+        window.open = (url) => { window.inquiryUrl = url; return null; };
+      });
+      await page.locator(".shop-purchase").click();
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-999", quantity: 1 }]);
+      await page.locator(".site-cart__checkout").click();
+      const inquiry = new URL(await page.evaluate(() => window.inquiryUrl));
+      assert.equal(inquiry.origin + inquiry.pathname, "https://wa.me/972553092029");
+      assert.match(inquiry.searchParams.get("text"), /WIFIGATE 999 × 1/);
+      assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
 });

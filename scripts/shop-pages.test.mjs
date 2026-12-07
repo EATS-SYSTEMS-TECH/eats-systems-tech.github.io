@@ -10,11 +10,11 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
-// The six product lines in catalog order; Roller shutter is last, in its own section.
-const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-roller-shutter"];
-const controllers = products.slice(0, 5);
-const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building": "WIFIGATE Building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
-const codes = { "wifigate-private-home": "PH", "wifigate-building": "BU", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-roller-shutter": "RS" };
+// Controller products in catalog order, followed by the separate shutter section.
+const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
+const controllers = products.slice(0, -1);
+const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building": "WIFIGATE Building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE 999", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
+const codes = { "wifigate-private-home": "PH", "wifigate-building": "BU", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "999", "wifigate-roller-shutter": "RS" };
 // The offline line takes no subscription, so it has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const hostHidden = isPageHidden("wifigate-host");
@@ -25,6 +25,17 @@ const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${loca
 const expectedName = (product) => names[product];
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
+
+test("WIFIGATE 999 shows its confirmed capacity and the ordinary optional plans", () => {
+  for (const [locale, limits] of [["en", ["20 admins", "999 users"]], ["he", ["20 מנהלים", "999 משתמשים"]]]) {
+    const $ = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
+    assert.equal($("h1").text(), "WIFIGATE 999");
+    assert.deepEqual($(".shop-product-info__limits span").map((_, item) => $(item).text()).get(), limits);
+    assert.deepEqual($("input[name='shop-plan']").map((_, item) => $(item).attr("value")).get(), ["", ...subscriptions]);
+    assert.equal($(".shop-product-info__note").length, 0);
+    assert.match($(".shop-product-accordions").text(), /16 MB.*16\.0.*16\.1/);
+  }
+});
 
 async function assertLocalTarget(reference, pageUrl, label) {
   if (!reference || reference.startsWith("#")) return;
@@ -172,7 +183,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const cards = main.find(".shop-product-card");
       assert.equal(cards.length, product ? 0 : products.length);
       if (!product) {
-        assert.deepEqual(cards.map((_, element) => $(element).attr("data-product")).get(), products, "Six cards in catalog order, Roller shutter last");
+        assert.deepEqual(cards.map((_, element) => $(element).attr("data-product")).get(), products, "Seven cards in catalog order, Roller shutter last");
         const grids = main.find(".shop-main__content > .shop-grid");
         assert.equal(grids.length, 1, "One main grid for the controller lines");
         assert.deepEqual(grids.children(".shop-product-card").map((_, element) => $(element).attr("data-product")).get(), controllers);
@@ -208,7 +219,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.ok(art.find(".shop-line-art__tag").text().trim(), "The artwork names who the line is for");
         assert.ok(card.find("p.shop-product-card__description").text().trim(), "Each card has its headline");
-        assert.equal(card.find(".shop-product-card__facts span").length, 3, "Admins, users and guests");
+        assert.equal(card.find(".shop-product-card__facts span").length, expected === "wifigate-999" ? 2 : 3, "Each card lists the confirmed limits");
         assert.equal(card.find("a.shop-product-card__link").attr("href"), routePath(locale, expected));
         assert.equal(card.find("a a, a button").length, 0, "Whole-card links contain no nested interactive controls");
       }
@@ -219,7 +230,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
         assert.ok(detail.find(".shop-product-info__headline").text().trim(), "The product page has the line headline");
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
-        assert.equal(detail.find(".shop-product-info__limits span").length, 3, "The product page shows the line's limits");
+        assert.equal(detail.find(".shop-product-info__limits span").length, product === "wifigate-999" ? 2 : 3, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
         if (controllers.includes(product)) {
           assert.ok(detail.find(".shop-product-gallery__main img[src$='assets/img/wifigate-product-v3.webp']").length, "Controller lines lead with the controller photo");
@@ -250,7 +261,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
   }
 }
 
-test('sitemap includes the translated catalog and six product pages and no English fallback duplicates', async () => {
+test('sitemap includes the translated catalog and all product pages without English fallback duplicates', async () => {
   const xml = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   for (const {code} of SITE_LANGUAGES) for (const product of routes) {
@@ -259,7 +270,7 @@ test('sitemap includes the translated catalog and six product pages and no Engli
   for (const {code} of SITE_LANGUAGES) assert.equal(urls.includes(origin + routePath(code, "wifigate")), false, "The retired product page leaves the sitemap");
 });
 
-test('the renderer lists exactly the six product lines and no retired product', () => {
+test('the renderer lists the current product lines and excludes retired products', () => {
   assert.deepEqual(SHOP_PRODUCTS.map(({ id }) => id), products);
   assert.deepEqual(SHOP_PRODUCTS.map(({ name }) => name), products.map(expectedName));
   assert.deepEqual(RETIRED_SHOP_PAGE_KEYS, ["shop/wifigate"]);

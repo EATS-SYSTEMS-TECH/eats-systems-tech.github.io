@@ -13,6 +13,15 @@ export const productLines = Object.freeze([
     en: "A smart controller for electric gates, garage doors and barriers. Open it from the WIFIGATE app, no remote needed.",
   },
   {
+    id: "wifigate-999",
+    name: "WIFIGATE 999",
+    image: "/assets/img/wifigate-product-v3.webp",
+    width: 1545,
+    height: 905,
+    he: "בקר לניהול גישה לדיירים, לצוותים ולאורחים. 20 מנהלים ו־999 משתמשים, עם אפשרות לצרף מנוי.",
+    en: "An access controller for residents, teams and visitors. Supports 20 admins and 999 users, with optional subscriptions.",
+  },
+  {
     id: "wifigate-roller-shutter",
     name: "WIFIGATE Roller shutter",
     image: "/assets/wifigate_niche_pages/roller-shutters-app-card.webp",

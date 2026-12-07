@@ -4,10 +4,8 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
-// The six WIFIGATE product lines, in catalog order. The five controller lines
-// share the controller photos and the 3D enclosure; Roller shutter has its own
-// panel and is listed last, after a divider. `code` is the line's two-letter
-// tag from the factory flasher; `accent` colours its line artwork.
+// Controller lines share the photos and 3D enclosure. Roller shutter has
+// its own panel and appears after a divider. `code` is the public line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
 
 export const SHOP_PRODUCTS = [
@@ -16,6 +14,7 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
   { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
+  { id: "wifigate-999", line: "generic", code: "999", name: "WIFIGATE 999", accent: "#3155a6", ...CONTROLLER_MEDIA },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
@@ -48,6 +47,11 @@ const LINES = {
       audience: "Every booking gets an entry link for its stay, with arrival directions. No key handover, no lockbox and no waiting up at night.",
       limits: ["20 admins", "30 users", "Unlimited guests"],
       benefits: ["A separate access link for each booking, from check-in to check-out.", "Private invitations use the guest’s phone number. Guests sign in to the app with Google or Apple.", "Directions, parking and unit details in the link.", "Cleaning staff use their phones, with access revocable in the app.", "One-time payment with no required subscription or per-booking fees."] },
+    generic: { tag: "For homes and organizations", headline: "One controller for shared access.",
+      audience: "Manage access for residents, teams and visitors from the WIFIGATE app, with optional WIFIGATE subscriptions.",
+      limits: ["20 admins", "999 users"],
+      benefits: ["Open supported entrances from the WIFIGATE app.", "Enable Auto Open on compatible systems.", "Share scheduled guest access links with arrival directions.", "Manage your systems remotely with an optional WIFIGATE Manager subscription."],
+      compatibility: "WIFIGATE 999 supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
     rollerShutter: { tag: "For business roller shutters", headline: "Teams change. Your shutter stays yours.",
       audience: "Your shop's roller shutter opens and closes from your team's phones. No remotes to copy, no key switch exposed outside, and a record of who opened and who closed.",
       limits: ["20 admins", "500 users", "Unlimited guests"],
@@ -75,6 +79,11 @@ const LINES = {
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
       limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
+    generic: { tag: "לבתים ולארגונים", headline: "בקר אחד לניהול הגישה שלכם.",
+      audience: "מנהלים גישה לדיירים, לצוותים ולאורחים מהאפליקציה של WIFIGATE, עם אפשרות לצרף מנוי.",
+      limits: ["20 מנהלים", "999 משתמשים"],
+      benefits: ["פותחים כניסות תואמות מהאפליקציה של WIFIGATE.", "מפעילים Auto Open במערכות תואמות.", "משתפים קישורי גישה מתוזמנים לאורחים עם הוראות הגעה.", "מנהלים את המערכות מרחוק עם מנוי WIFIGATE Manager לבחירה."],
+      compatibility: "WIFIGATE 999 תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
     rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "הצוות מתחלף. התריס נשאר שלכם.",
       audience: "התריס של העסק נפתח ונסגר מהטלפון של הצוות. בלי שלטים לשכפל, בלי מתג מפתח חשוף בחוץ, ועם תיעוד של מי פתח ומי סגר.",
       limits: ["20 מנהלים", "500 משתמשים", "אורחים ללא הגבלה"],
@@ -174,7 +183,7 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
-// The line artwork: the WIFIGATE label, the line's two-letter code as a large
+// The line artwork: the WIFIGATE label, the line mark as a large
 // outline cropped at the corner, and the line's tag. Same composition as the
 // subscription cards below.
 function renderLineArt(product, line) {
@@ -201,7 +210,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   </article>`;
 }
 
-// The five controller lines, then Roller shutter in its own section after a divider.
+// Controller lines, then Roller shutter in its own section after a divider.
 function renderCatalog(locale, copy) {
   const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
@@ -211,7 +220,10 @@ function renderCatalog(locale, copy) {
 // The controller specifications, with this line's user limits and, for an
 // offline line, no subscription.
 function lineSpecs(copy, product, line) {
-  return copy.gateSpecs.map(([label, value, ltr]) => {
+  const rows = product.line === "generic"
+    ? copy.gateSpecs.filter(([label]) => label === copy.usersLabel || label === copy.subscriptionLabel)
+    : copy.gateSpecs;
+  return rows.map(([label, value, ltr]) => {
     if (label === copy.usersLabel) return [label, copy.userLimit(line.limits[0], line.limits[1])];
     if (label === copy.subscriptionLabel && line.note) return [label, line.note];
     return [label, value, ltr];
@@ -332,7 +344,7 @@ export function getShopPageContent(locale, productId = null) {
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
   const accordions = shutter
     ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${renderAccordion(copy.specs, renderSpecs(copy.shutterSpecs), { open: true })}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
-    : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>`)}`;
+    : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
     title: `${product.name} | ${locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop"}`,
     description: `${line.audience} ${copy.stockNote}`,

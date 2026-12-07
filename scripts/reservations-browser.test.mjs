@@ -214,12 +214,12 @@ test("the shop cart cookie fills the reservation and is emptied once it is sent"
     created = request.postDataJSON();
     return route.fulfill({ status: 201, json: { reservation: reservation({ items: created.items, notes: created.notes, language: "en" }) } });
   });
-  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate:3,wifigate-roller-shutter:1,wifigate-manager:1"), url: origin }]);
+  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate-roller-shutter:1,wifigate-manager:1"), url: origin }]);
 
   await page.goto(origin + "/reservations/");
   await page.locator("#reservations-workspace").waitFor();
   await page.getByText("The items in your cart were added to this reservation.").waitFor();
-  assert.deepEqual(await page.locator("#reservation-summary-items li").evaluateAll((rows) => rows.map((row) => row.textContent)), ["WIFIGATE×3", "WIFIGATE Roller shutter×1"]);
+  assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE Roller shutter×1");
   assert.equal(await page.locator("textarea[name=notes]").inputValue(), "Subscriptions from the shop cart: WIFIGATE Manager. Please arrange the plan with me.");
   await page.locator("input[name=fullName]").fill("Dana Cohen");
   await page.locator("input[name=phone]").fill("+44 20 7946 0958");
@@ -227,12 +227,68 @@ test("the shop cart cookie fills the reservation and is emptied once it is sent"
   await page.locator("input[name=street]").fill("1 High Street");
   await page.getByRole("button", { name: "Send reservation" }).click();
   await page.locator("#reservation-sent").waitFor();
-  assert.deepEqual(created.items, [{ productLine: "wifigate", quantity: 3 }, { productLine: "wifigate-roller-shutter", quantity: 1 }]);
+  assert.deepEqual(created.items, [{ productLine: "wifigate-roller-shutter", quantity: 1 }]);
   assert.match(created.notes, /WIFIGATE Manager/);
   assert.equal((await context.cookies()).some(({ name }) => name === "wifigate_cart"), false, "The sent cart is emptied");
 });
 
-test("WIFIGATE Admin opens Reservations from the separate admin tools and moves one", async (t) => {
+test("WIFIGATE 999 cart prefills only after the reservations API explicitly enables it", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const supported of [false, true]) {
+    const { page, context } = await scenario(browser, noPlans);
+    await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate-999:2"), url: origin }]);
+    let enableResponse;
+    const pending = new Promise((resolve) => { enableResponse = resolve; });
+    let requestedMine;
+    const requested = new Promise((resolve) => { requestedMine = resolve; });
+    let created;
+    await context.route("**/api/v1/product-reservations**", async (route) => {
+      if (route.request().method() === "GET") {
+        requestedMine();
+        await pending;
+        return route.fulfill({ json: { items: [], ...(supported ? { productLines: ["wifigate-999"] } : {}) } });
+      }
+      created = route.request().postDataJSON();
+      return route.fulfill({ status: 201, json: { reservation: reservation({ items: created.items, language: "en" }) } });
+    });
+
+    try {
+      await page.goto(origin + "/reservations/?lang=en");
+      await page.locator("#reservations-workspace").waitFor();
+      await requested;
+      const product = page.getByRole("heading", { name: "WIFIGATE 999", exact: true });
+      assert.equal(await product.count(), 0, "An unconfirmed SKU is never offered");
+      assert.equal(await page.locator(".reservation-product").count(), 2);
+      enableResponse();
+
+      if (supported) {
+        await product.waitFor();
+        await page.getByText("The items in your cart were added to this reservation.").waitFor();
+        assert.equal(await page.locator(".reservation-product").count(), 3, "Legacy products remain available");
+        assert.equal(await page.locator("#reservation-summary-items li").textContent(), "WIFIGATE 999×2");
+        await page.locator("input[name=fullName]").fill("Dana Cohen");
+        await page.locator("input[name=phone]").fill("0501234567");
+        await page.locator("input[name=city]").fill("Haifa");
+        await page.locator("input[name=street]").fill("1 High Street");
+        await page.getByRole("button", { name: "Send reservation" }).click();
+        await page.locator("#reservation-sent").waitFor();
+        assert.deepEqual(created.items, [{ productLine: "wifigate-999", quantity: 2 }]);
+      } else {
+        await page.waitForFunction(() => document.querySelector("#reservations-mine-status").textContent === "No reservations yet.");
+        assert.equal(await product.count(), 0, "The legacy API keeps the existing catalog");
+        await page.getByRole("button", { name: "Send reservation" }).click();
+        assert.equal(created, undefined, "An unconfirmed item cannot be submitted");
+        const cookie = (await context.cookies()).find(({ name }) => name === "wifigate_cart");
+        assert.equal(decodeURIComponent(cookie.value), "wifigate-999:2", "The product is still available for a WhatsApp inquiry");
+      }
+    } finally {
+      enableResponse();
+      await context.close();
+    }
+  }
+});
+
+test("a Founder opens Reservations from the separate admin tools and moves one", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, {
     platformRole: "admin",
@@ -306,11 +362,11 @@ test("WIFIGATE Admin opens Reservations from the separate admin tools and moves 
   });
 
   await page.goto(origin + "/dashboard/");
-  const tools = page.getByRole("navigation", { name: "WIFIGATE Admins only" });
+  const tools = page.getByRole("navigation", { name: "Founders only" });
   const entry = tools.locator("#platform-reservations-entry");
   await entry.getByText("WIFIGATE Reservations").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
-  assert.deepEqual(await tools.locator("a").allTextContents(), ["WIFIGATE Reservations", "Platform management"]);
+  assert.deepEqual(await tools.locator("a").allTextContents(), ["WIFIGATE Reservations", "Platform management", "WIFIGATE Factory"]);
   await tools.locator("#platform-management-entry").click();
   await page.locator("#platform-admin-management").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
@@ -350,7 +406,7 @@ test("WIFIGATE Admin opens Reservations from the separate admin tools and moves 
   if(process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS)await page.locator(".reservations-admin").screenshot({path:process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS+"/detail-en-desktop.png"});
 });
 
-test("a signed-in account that is not a WIFIGATE Admin never loads reservations in the dashboard", async (t) => {
+test("a signed-in account without Founder access never loads reservations in the dashboard", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, { host: "active" });
   t.after(() => context.close());
@@ -361,7 +417,7 @@ test("a signed-in account that is not a WIFIGATE Admin never loads reservations 
   });
 
   await page.goto(origin + "/dashboard/reservations/?lang=he");
-  await page.getByText("המסך זמין למנהלי WIFIGATE בלבד.").waitFor();
+  await page.getByText("המסך זמין למייסדי WIFIGATE בלבד.").waitFor();
   assert.equal(listed, false);
   await page.goto(origin + "/dashboard/?lang=he");
   await page.locator("#product-grid").waitFor();
