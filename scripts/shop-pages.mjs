@@ -8,6 +8,7 @@ const showHostInShop = !isPageHidden("wifigate-host");
 // Controller lines share the photos and 3D enclosure. Roller shutter has
 // its own panel and appears after a divider. `code` is the public line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
+const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
 
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
@@ -28,40 +29,33 @@ export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
 const LINES = {
   en: {
     privateHome: { tag: "For private homes", headline: "Come home. Your entrance opens automatically.",
-      inUseAlt: "A resident carrying groceries through a private driveway gate",
       audience: "Your home gate opens by itself as you arrive, for everyone in the household, and for unlimited guests by link. No remote copies or SIM at the gate. No required subscription fees.",
       limits: ["20 admins", "20 users", "Unlimited guests"],
       benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "One-time payment. No required subscription fees.", "No cellular service, Wi-Fi, or reception needed at the entrance."] },
     building: { tag: "For residential buildings", headline: "The committee stops copying remotes.",
-      inUseAlt: "A resident with a phone arriving at the shared entrance to an apartment building",
       audience: "Residents can use the building’s systems from their phones. There is one payment per system, with no SIM and no per-resident charge.",
       limits: ["20 admins", "1,000 users", "Unlimited guests"],
       benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "Easy user invitations", "Invite guests in one tap."] },
     sensitiveArea: { tag: "For restricted rooms", headline: "Retire the code everyone knows.",
-      inUseAlt: "A staff member holding a phone outside a closed service-room door",
       audience: "For the room where you must know who went in: only people you approved by name, a log of openings and denials, and local access that works even when the network goes down.",
       limits: ["20 admins", "950 users", "Unlimited guests"],
       benefits: ["Seamless automatic entry with Auto Open on compatible systems, once enabled, while your phone stays in your pocket.", "Names and phone numbers on the access list stay local.", "Open doors and manage permissions over Bluetooth. App sign-in uses a Google or Apple account with a verified email.", "Encrypted access communication with replay protection.", "Filter and export logged openings and denials.", "Personal invitations tied to an authorized user’s phone number.", "Guest invitations are issued by admins.", "Scheduled or manual lockdown blocks opening from the app."],
       note: "Offline system. Subscription add-ons are unavailable." },
     work: { tag: "For offices and businesses", headline: "Interview invites in one tap. No limit.",
-      inUseAlt: "A receptionist welcoming a visitor at an office entrance",
       audience: "Staff open with their phones, and candidates, clients and couriers get a link in one tap. No fobs, no shared code and no per-employee fee.",
       limits: ["20 admins", "990 users", "Unlimited visitors"],
       benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Invite staff by link and revoke access in the app.", "Scheduled access links for interviews, clients and suppliers.", "Reception can invite visitors with guest invitation rights.", "Visitor history with visitor and inviter names."] },
     stay: { tag: "For short stays", headline: "Your guest is on the way. So is their access.",
-      inUseAlt: "A guest with a suitcase arriving at a vacation rental",
       audience: "Every booking gets an entry link for its stay, with arrival directions. No key handover, no lockbox and no waiting up at night.",
       limits: ["20 admins", "30 users", "Unlimited guests"],
       benefits: ["A separate access link for each booking, from check-in to check-out.", "Private invitations use the guest’s phone number. Guests sign in to the app with Google or Apple.", "Directions, parking and unit details in the link.", "Cleaning staff use their phones, with access revocable in the app.", "One-time payment with no required subscription or per-booking fees."] },
     generic: { tag: "For general use", headline: "All WIFIGATE capabilities ALL IN ONE",
-      inUseAlt: "A pedestrian gate, a glass entrance door and a parking barrier, with a phone in the foreground",
       summary: "All WIFIGATE capabilities in one controller.", exception: "Except for capabilities specific to WIFIGATE Sensitive Area.",
       audience: "Manage access to compatible entrances from the WIFIGATE app, with optional subscriptions.",
       limits: ["20 admins", "999 users"],
       benefits: ["Open supported entrances from the WIFIGATE app.", "Enable Auto Open on compatible systems.", "Share scheduled guest access links with arrival directions.", "Manage your systems remotely with an optional WIFIGATE Manager subscription."],
       compatibility: "WIFIGATE ALL supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
     rollerShutter: { tag: "For business roller shutters", headline: "Teams change. Your shutter stays yours.",
-      inUseAlt: "A business operator holding a phone beside a partially open workshop shutter",
       audience: "Your shop's roller shutter opens and closes from your team's phones. No remotes to copy, no key switch exposed outside, and a record of who opened and who closed.",
       limits: ["20 admins", "500 users", "Unlimited guests"],
       benefits: ["Authorized staff open and close from their phones near the shutter.", "Give each employee individual access without handing out keys or tracking copies.", "Temporary access links for technicians or suppliers during chosen hours.", "Opening and closing history by name and time."] },
@@ -69,37 +63,31 @@ const LINES = {
   he: {
     privateHome: { tag: "לבית הפרטי", headline: "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
       showHeadlineInCatalog: true,
-      inUseAlt: "דייר עם שקית מצרכים עובר בשער הכניסה לבית פרטי",
       audience: "השער של הבית נפתח לבד כשאתם מגיעים, לכל בני הבית, ולאורחים ללא הגבלה, בקישור. בלי שכפול שלטים ובלי SIM בשער. דמי מנוי לא חובה.",
       limits: ["20 מנהלים", "20 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "בלי לשתף אורחים ושליחים בקוד האינטרקום.", "קישור לאורחים ושליחים בוואטסאפ, עם הוראות הגעה ותוקף לבחירתכם.", "תשלום חד־פעמי, דמי מנוי לא חובה.", "בלי צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה."] },
     building: { tag: "לבנייני מגורים", headline: "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
       showHeadlineInCatalog: true,
-      inUseAlt: "דיירת עם טלפון מגיעה לכניסה המשותפת לבניין מגורים",
       audience: "מערכות הבניין בטלפון של הדיירים, בתשלום חד־פעמי למערכת. בלי SIM ובלי תשלום לדייר.",
       limits: ["20 מנהלים", "1,000 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "בלי לשתף אורחים ושליחים בקוד האינטרקום.", "קישור לאורחים ושליחים בוואטסאפ, עם הוראות הגעה ותוקף לבחירתכם.", "הזמנת משתמשים פשוטה", "הזמנת אורחים בלחיצת כפתור."] },
     sensitiveArea: { tag: "לחדרים מוגבלי גישה", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
       showHeadlineInCatalog: true,
-      inUseAlt: "איש צוות מחזיק טלפון ליד דלת חדר שירות סגורה",
       audience: "לחדר שבו חייבים לדעת מי נכנס: רק מי שאישרתם בשמו, יומן פתיחות וסירובים והגדרת גישה מקומית שעובדת גם כשהרשת נופלת.",
       limits: ["20 מנהלים", "950 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open במערכות תואמות, לאחר הפעלה, כשהטלפון נשאר בכיס.", "שמות ומספרי טלפון ברשימת מורשי הגישה נשמרים מקומית, ללא העלאה לענן.", "פתיחה וניהול הרשאות ב־Bluetooth. הכניסה לאפליקציה דורשת חשבון Google או Apple עם אימייל מאומת.", "תקשורת מוצפנת בפתיחה, עם הגנה מפני שידור חוזר (Replay Attack).", "יומן פתיחות וסירובים עם סינון וייצוא.", "הזמנה אישית למורשה לפי מספר הטלפון.", "רק מנהלים מזמינים אורחים.", "נעילה מתוזמנת או מיידית חוסמת פתיחה מהאפליקציה."],
       note: "מערכת מקומית (Offline), ללא אפשרות לצרף מנוי." },
     work: { tag: "למשרדים ולעסקים", headline: "למשרדים, לכניסות לעסקים או לחניוני עובדים.",
       showHeadlineInCatalog: true,
-      inUseAlt: "עובדת קבלה מקבלת מבקר בכניסה למשרד",
       audience: "העובדים נכנסים מהטלפון, ומועמדים, לקוחות ושליחים מקבלים קישור בלחיצה. בלי תגים, בלי קוד משותף ובלי תשלום לעובד.",
       limits: ["20 מנהלים", "990 משתמשים", "מבקרים ללא הגבלה"],
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "מזמינים עובדים בקישור ומסירים גישה באפליקציה.", "קישור מתוזמן לראיונות, לקוחות וספקים.", "צוות הקבלה מזמין מבקרים בהרשאת הזמנה.", "יומן מבקרים עם שם המבקר והמזמין."] },
     stay: { tag: "לאירוח: צימרים ודירות נופש", headline: "לצימרים, לדירות נופש או לבתי הארחה.",
       showHeadlineInCatalog: true,
-      inUseAlt: "אורחת עם מזוודה מגיעה לדלת של דירת נופש",
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
       limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
     generic: { tag: "לשימוש כללי",
-      inUseAlt: "שער להולכי רגל, דלת כניסה מזכוכית ומחסום חניה, עם טלפון בחזית",
       summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
       limits: ["20 מנהלים", "999 משתמשים"],
@@ -107,7 +95,6 @@ const LINES = {
       compatibility: "WIFIGATE ALL תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
     rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "לתריסי גלילה בחנויות, במחסנים או בבתי מלאכה.",
       showHeadlineInCatalog: true,
-      inUseAlt: "עובד בבית מלאכה מחזיק טלפון ליד תריס גלילה פתוח חלקית",
       audience: "התריס של העסק נפתח ונסגר מהטלפון של הצוות. בלי שלטים לשכפל, בלי מתג מפתח חשוף בחוץ, ועם תיעוד של מי פתח ומי סגר.",
       limits: ["20 מנהלים", "500 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["עובדים מורשים פותחים וסוגרים מהטלפון ליד התריס.", "גישה אישית לכל עובד, בלי לחלק מפתחות או לעקוב אחרי עותקים.", "קישור זמני לטכנאי או לספק בשעות שבחרתם.", "יומן פתיחות וסגירות לפי שם ושעה."] },
@@ -121,6 +108,7 @@ const COPY = {
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
     soldOut: soldOutLabel("en"),
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", planTitle: "Choose a plan", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
+    shutterAppAlt: "The WIFIGATE Roller shutter panel beside the WIFIGATE mobile app", coverAlt: "Illustrated product overview",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
     gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
     slidesLabel: "Product images", slideController: "Controller and app", slidePanel: "Controller panel", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
@@ -151,6 +139,7 @@ const COPY = {
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
     soldOut: soldOutLabel("he"),
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", planTitle: "בחרו מסלול", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת תצוגת תלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
+    shutterAppAlt: "לוח WIFIGATE לתריסי גלילה לצד האפליקציה בטלפון", coverAlt: "סקירה מאוירת של המוצר",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
     gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     slidesLabel: "תמונות המוצר", slideController: "בקר ואפליקציה", slidePanel: "לוח הבקרים", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
@@ -186,21 +175,14 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&"
 const localePath = (locale, suffix = "") => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/${suffix ? `${suffix}/` : ""}`;
 const productPath = (locale, id) => localePath(locale, `shop/${id}`);
 
-// The product page image and the first listing card are the largest thing in
-// the first screen, so they load at once with high priority.
-function renderMedia(product, copy, { detail = false, first = false } = {}) {
-  const alt = product.shutter ? copy.shutterAlt : copy.overviewAlt;
-  const eager = detail || first;
-  return `<img src="${product.image}" alt="${alt}" width="${product.width}" height="${product.height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
+// The main detail image and the first listing card load at high priority.
+function renderMedia({ image, width, height }, alt, eager = false) {
+  return `<img src="${image}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
 }
 
-function renderCatalogCover(product, locale, copy, first) {
+function renderCover(product, locale, alt, eager = false) {
   const image = `/assets/img/shop/covers/${locale.toLowerCase()}/${product.id}.webp`;
-  return renderMedia({ ...product, image, width: 1683, height: 934 }, copy, { first });
-}
-
-function renderInUsePhoto(product, line) {
-  return `<img src="/assets/img/shop/${product.id}-in-use.webp" alt="${escapeHtml(line.inUseAlt)}" width="1280" height="720" loading="lazy" decoding="async" data-shop-in-use /><span class="media-watermark" data-media-watermark aria-hidden="true"></span>`;
+  return renderMedia({ image, width: 1683, height: 934 }, alt, eager);
 }
 
 const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
@@ -251,8 +233,9 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     : "";
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
+  const imageAlt = product.shutter ? copy.shutterAlt : copy.overviewAlt;
   const slides = [
-    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCatalogCover(product, locale, copy, first), className: " shop-product-card__slide--cover" },
+    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCover(product, locale, imageAlt, first), className: " shop-product-card__slide--cover" },
     { label: copy.slideLine, html: renderLineArt(product, line), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
@@ -369,13 +352,18 @@ function renderViewer(product, copy, count) {
   return `<dialog class="shop-viewer" aria-label="${product.name}" data-3d-hint="${copy.view3dHint}" data-3d-loading="${copy.view3dLoading}" data-3d-error="${copy.view3dError}" data-3d-retry="${copy.view3dRetry}" data-3d-label="${copy.view3dModel}: ${product.name}" data-3d-unit="${copy.view3dUnit}"><div class="shop-viewer__stage"></div><p class="shop-viewer__note">${copy.illustration}</p><button type="button" class="shop-viewer__close" aria-label="${copy.zoomClose}">${CLOSE_ICON}</button>${nav}<div class="shop-viewer__tools">${mode}<button type="button" class="shop-viewer__dimensions" aria-pressed="true" hidden>${RULER_ICON}<span>${copy.view3dDimensions}</span></button></div><button type="button" class="shop-viewer__reset" hidden>${RESET_ICON}<span>${copy.view3dReset}</span></button><p class="shop-viewer__hint"><span class="shop-viewer__hint-text" role="status" aria-live="polite">${copy.zoomHint}</span>${count > 1 ? '<span class="shop-viewer__count-wrap"> · <span class="shop-viewer__count" dir="ltr"></span></span>' : ""}</p></dialog>`;
 }
 
-function renderGallery(product, copy) {
-  const secondary = product.secondary
-    ? `<figure class="shop-product-gallery__secondary">${renderZoom(`<img src="${product.secondary}" alt="${copy.imageAlt}" width="1254" height="1254" loading="lazy" decoding="async" />`, 1, copy.zoom)}</figure>`
-    : "";
+function renderGallery(product, locale, copy) {
+  const overview = product.shutter ? SHUTTER_APP_MEDIA : product;
+  const overviewAlt = product.shutter ? copy.shutterAppAlt : copy.overviewAlt;
+  const enclosure = product.shutter ? product : { image: product.secondary, width: 1254, height: 1254 };
+  const enclosureAlt = product.shutter ? copy.shutterAlt : copy.imageAlt;
+  const coverAlt = `${copy.coverAlt} · ${product.name}`;
   return `<div class="shop-product-gallery">
-    <div class="shop-product-gallery__main">${renderZoom(renderMedia(product, copy, { detail: true }), 0, copy.zoom)}${render3dButton(product, copy)}</div>
-    ${secondary}
+    <div class="shop-product-gallery__main">${renderZoom(renderMedia(overview, overviewAlt, true), 0, `${copy.zoom} · ${overviewAlt}`)}${render3dButton(product, copy)}</div>
+    <div class="shop-product-gallery__thumbnails">
+      <div class="shop-product-gallery__secondary">${renderZoom(renderMedia(enclosure, enclosureAlt), 1, `${copy.zoom} · ${enclosureAlt}`)}</div>
+      <div class="shop-product-gallery__secondary shop-product-gallery__secondary--cover">${renderZoom(renderCover(product, locale, coverAlt), 2, `${copy.zoom} · ${coverAlt}`)}</div>
+    </div>
     <p class="shop-product-gallery__note">${copy.illustration}</p>
   </div>`;
 }
@@ -407,7 +395,6 @@ export function getShopPageContent(locale, productId = null) {
   }
   const product = entry;
   const { shutter } = product, line = lineCopy(locale, product);
-  const inUseIndex = product.secondary ? 2 : 1;
   const allInOne = product.line === "generic";
   const usageWithLimits = allInOne && locale === "he";
   const soldOut = cartProduct(product.id)?.soldOut;
@@ -428,7 +415,7 @@ export function getShopPageContent(locale, productId = null) {
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
-        ${renderGallery(product, copy)}
+        ${renderGallery(product, locale, copy)}
         <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
           ${benefits}
@@ -438,11 +425,7 @@ export function getShopPageContent(locale, productId = null) {
           ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
           <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>
-        <figure class="shop-product-in-use">
-          ${renderZoom(renderInUsePhoto(product, line), inUseIndex, `${copy.zoom} · ${line.inUseAlt}`)}
-          <figcaption>${copy.illustration}</figcaption>
-        </figure>
-        ${renderViewer(product, copy, inUseIndex + 1)}
+        ${renderViewer(product, copy, 3)}
       </article>`,
   };
 }

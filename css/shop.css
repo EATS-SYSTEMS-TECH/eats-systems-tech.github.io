@@ -364,7 +364,6 @@
   top: calc(var(--nav-height) + 28px);
   min-width: 0;
 }
-.shop-product-gallery > img,
 .shop-product-gallery__main {
   display: grid;
   place-items: center;
@@ -625,8 +624,10 @@
   transform: scale(1.08);
 }
 .shop-product-gallery__secondary .shop-zoom__icon {
-  inset-block-end: 12px;
-  inset-inline-end: 12px;
+  inset-block-end: 4px;
+  inset-inline-end: 6px;
+  width: 28px;
+  height: 28px;
 }
 /* The viewer is a centred popup over a dimmed page. */
 .shop-viewer {
@@ -653,19 +654,12 @@
   place-items: center;
   overflow: hidden;
   padding: 64px 76px 52px;
-  container-type: size;
 }
 .shop-viewer__photo {
   position: relative;
   width: 100%;
   height: 100%;
   transition: transform 0.22s ease-out;
-}
-/* Match the in-use frame to its 16:9 photo so the mark sits on the image. */
-.shop-viewer__photo[data-shop-watermarked] {
-  width: min(100%, calc(100cqh * 16 / 9));
-  height: auto;
-  aspect-ratio: 16 / 9;
 }
 .shop-viewer__image {
   display: block;
@@ -765,8 +759,13 @@
 body.shop-viewer-open {
   overflow: hidden;
 }
+.shop-product-gallery__thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 12px;
+}
 .shop-product-gallery__secondary {
-  margin-block-start: 16px;
   border: 1px solid #eceeee;
   border-radius: 8px;
   overflow: hidden;
@@ -774,47 +773,20 @@ body.shop-viewer-open {
 }
 .shop-product-gallery__secondary .shop-zoom {
   display: block;
+  padding-block-end: 36px;
 }
 .shop-product-gallery__secondary img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 11;
-  padding: 20px;
+  aspect-ratio: 1683 / 934;
+  padding: 12px;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
-.shop-product-in-use {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: min(45%, 320px);
-  margin: 0;
-}
-.shop-product-in-use .shop-zoom,
-.shop-product-in-use img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.shop-product-in-use img {
-  border-radius: 8px;
-}
-.shop-product-in-use .shop-zoom__icon {
-  inset: auto auto 8px 8px;
-}
-.shop-product-in-use .media-watermark,
-.shop-viewer__photo[data-shop-watermarked] > .media-watermark {
-  display: block;
-}
-.shop-product-in-use .media-watermark {
-  bottom: 8px;
-  width: clamp(28px, 10%, 38px);
-}
-.shop-product-in-use figcaption {
-  margin-block-start: 6px;
-  color: #626a70;
-  font-size: 12px;
-  text-align: center;
+.shop-product-gallery__secondary--cover img {
+  padding: 0;
+  mix-blend-mode: normal;
 }
 .shop-product-info {
   min-width: 0;
@@ -1436,12 +1408,6 @@ body.shop-viewer-open {
   content: "/";
   color: #a7acb0;
 }
-.shop-product-gallery figure {
-  margin-inline: 0;
-}
-.shop-product-gallery figcaption {
-  padding: 0 16px 12px;
-}
 .shop-product-facts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
@@ -1468,7 +1434,6 @@ body.shop-viewer-open {
     gap: 32px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .shop-product-gallery > img,
   .shop-product-gallery__main {
     padding: 24px;
   }
@@ -1516,9 +1481,6 @@ body.shop-viewer-open {
   }
   .shop-product-gallery {
     position: static;
-  }
-  .shop-product-in-use {
-    width: min(80%, 320px);
   }
   .shop-product-info {
     padding: 0;

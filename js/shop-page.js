@@ -38,8 +38,6 @@ if (viewer) {
   const image = document.createElement("img");
   image.className = "shop-viewer__image";
   photoFrame.append(image);
-  const watermark = document.querySelector(".shop-product-in-use [data-media-watermark]");
-  if (watermark) photoFrame.append(watermark.cloneNode(true));
   const count = viewer.querySelector(".shop-viewer__count");
   const hint = viewer.querySelector(".shop-viewer__hint-text");
   const reset = viewer.querySelector(".shop-viewer__reset");
@@ -108,7 +106,6 @@ if (viewer) {
     unzoom();
     if (!photoFrame.isConnected) stage.append(photoFrame);
     const photo = photos[index];
-    photoFrame.toggleAttribute("data-shop-watermarked", photo.hasAttribute("data-shop-in-use"));
     image.src = photo.currentSrc || photo.src;
     image.alt = photo.alt;
     if (count) count.textContent = `${index + 1} / ${photos.length}`;

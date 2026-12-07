@@ -23,6 +23,9 @@ const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
 const coverPath = (locale, product) => `/assets/img/shop/covers/${locale.toLowerCase()}/${product}.webp`;
+const detailPhotoPaths = (locale, product) => product === "wifigate-roller-shutter"
+  ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp", coverPath(locale, product)]
+  : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp", coverPath(locale, product)];
 const factCount = (product) => product === "wifigate-999" ? 2 : 3;
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
@@ -313,7 +316,6 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const detail = main.find(".shop-product-detail");
         assert.equal(detail.attr("data-product"), product);
         assert.equal(detail.find("h1").text().trim(), names[product]);
-        assert.equal(detail.find("img[src*='/shop/covers/']").length, 0, "Detail pages retain the original product photos");
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
         const headline = detail.find(".shop-product-info__headline").text().trim();
         const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;
@@ -324,25 +326,26 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const usageFact = locale === "he" && product === "wifigate-999" ? 1 : 0;
         assert.equal(detail.find(".shop-product-info__limits span").length, factCount(product) + usageFact, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
+        const gallery = detail.find(".shop-product-gallery");
         const zoom = detail.find("[data-shop-zoom]");
-        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(),
-          controllers.includes(product) ? ["0", "1", "2"] : ["0", "1"], "The zoom indexes follow gallery order");
-        assert.ok(zoom.eq(0).closest(".shop-product-gallery__main").length, "The product photo comes first");
-        const inUse = detail.children("figure.shop-product-in-use");
-        assert.equal(inUse.length, 1);
-        assert.ok(inUse.prev().is(".shop-product-info"), "The in-use photo follows the product information and specs");
-        assert.ok(zoom.last().closest(inUse).length, "The in-use photo comes last in the viewer too");
-        const inUseImage = inUse.find("img[data-shop-in-use]");
-        assert.equal(inUseImage.length, 1);
-        assert.ok(inUseImage.attr("src")?.endsWith(`assets/img/shop/${product}-in-use.webp`));
-        assert.ok(inUseImage.attr("alt")?.trim());
-        assert.equal(inUseImage.attr("loading"), "lazy");
-        assert.equal(inUse.find("[data-media-watermark][aria-hidden='true']").length, 1);
-        assert.equal($("link[data-media-watermark-style]").length, 1, "The photo uses the shared WIFIGATE watermark stylesheet");
+        assert.equal(gallery.length, 1);
+        assert.equal(gallery.find("[data-shop-zoom]").length, 3, "All zoom controls are in the product gallery");
+        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(), ["0", "1", "2"]);
+        assert.ok(zoom.eq(0).closest(".shop-product-gallery__main").length, "The controller and app come first");
+        const thumbnails = gallery.find(".shop-product-gallery__thumbnails");
+        assert.equal(thumbnails.length, 1);
+        const secondary = thumbnails.find(".shop-product-gallery__secondary");
+        assert.equal(secondary.length, 2, "The two secondary photos share the thumbnail row");
+        assert.equal(secondary.eq(0).find("[data-shop-zoom]").attr("data-shop-zoom"), "1");
+        assert.equal(secondary.eq(1).find("[data-shop-zoom]").attr("data-shop-zoom"), "2");
+        const photos = zoom.find("img");
+        assert.deepEqual(photos.map((_, element) => new URL($(element).attr("src"), url).href).get(),
+          detailPhotoPaths(locale, product).map((imagePath) => origin + imagePath),
+          "The gallery shows the controller and app, the controller alone and the localized catalog cover in order");
+        assert.ok(photos.toArray().every((photo) => $(photo).attr("alt")?.trim()), "Every photo has alternative text");
+        assert.equal(detail.find(".shop-product-in-use, img[data-shop-in-use], img[src$='-in-use.webp'], [data-media-watermark]").length, 0,
+          "The gallery replaces the old in-use photo and its watermark");
         if (controllers.includes(product)) {
-          assert.ok(detail.find(".shop-product-gallery__main img[src$='assets/img/wifigate-product-v3.webp']").length, "Controller lines lead with the controller photo");
-          assert.ok(zoom.eq(1).closest(".shop-product-gallery__secondary").length &&
-            zoom.eq(1).find("img[src$='assets/img/shop/wifigate-enclosure.webp']").length, "Controller lines show the enclosure photo second");
           assert.deepEqual(JSON.parse(detail.find("[data-shop-3d]").attr("data-shop-3d-assets")), { label: "/assets/img/shop/3d/enclosure-label.webp" }, "Controller lines share the labelled enclosure");
         }
         detail.find("details.shop-accordion").each((_, element) => {
@@ -353,7 +356,6 @@ for (const { code: locale } of SITE_LANGUAGES) {
       }
       if (product === "wifigate-roller-shutter") {
         const roller = main.find(".shop-product-detail");
-        assert.ok(roller.find("img[src$='assets/img/shop/wifigate-roller-shutter.webp']").length, "Roller shutter shows its WIFIGATE panel photo");
         assert.equal(roller.find("img[src$='wifigate-product-v3.webp']").length, 0, "Roller shutter does not borrow the controller photo");
         assert.deepEqual(JSON.parse(roller.find("[data-shop-3d]").attr("data-shop-3d-assets")), { front: "/assets/img/shop/3d/roller-front.webp" }, "Roller shutter keeps its own 3D panel");
         assert.equal(roller.find(".shop-no-image").length, 0);

@@ -15,6 +15,9 @@ const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
 const coverPath = (locale, product) => `/assets/img/shop/covers/${locale.toLowerCase()}/${product}.webp`;
+const detailPhotoPaths = (locale, product) => product === shutter
+  ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp", coverPath(locale, product)]
+  : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp", coverPath(locale, product)];
 
 function shopPath(locale, product) {
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
@@ -180,24 +183,24 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.equal(await cover.isVisible(), true, `${id}: the first dot brings the cover back`);
     }
   }
-  if (product === "wifigate-roller-shutter")
-    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-roller-shutter.webp']").count(), "Roller shutter shows its panel photo");
-  if (controllers.includes(product)) {
-    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-product-v3.webp']").count(), "Controller lines keep the real controller photo");
-    assert.ok(await page.locator(".shop-product-detail img[src$='wifigate-enclosure.webp']").count(), "Controller lines show the enclosure photo");
-  }
   if (product) {
-    const inUse = page.locator(".shop-product-in-use");
-    const [photo, gallery, info] = await Promise.all([
-      inUse.locator("img").boundingBox(),
-      page.locator(".shop-product-gallery__main").boundingBox(),
-      page.locator(".shop-product-info").boundingBox(),
+    const gallery = page.locator(".shop-product-gallery");
+    const photos = gallery.locator("[data-shop-zoom] img");
+    assert.deepEqual(await photos.evaluateAll((images) => images.map((image) => new URL(image.currentSrc).pathname)),
+      detailPhotoPaths(locale, product), "The browser loads all three gallery photos in order");
+    const secondary = gallery.locator(".shop-product-gallery__thumbnails .shop-product-gallery__secondary");
+    assert.equal(await secondary.count(), 2);
+    const [main, first, second] = await Promise.all([
+      gallery.locator(".shop-product-gallery__main").boundingBox(),
+      secondary.nth(0).boundingBox(),
+      secondary.nth(1).boundingBox(),
     ]);
-    assert.ok(photo.y >= info.y + info.height, "The in-use photo follows the full product information");
-    assert.ok(photo.width <= 321 && photo.width < gallery.width, "The in-use photo is smaller than the product gallery");
-    const mark = inUse.locator("[data-media-watermark]");
-    assert.equal(await mark.isVisible(), true);
-    assert.match(await mark.evaluate((element) => getComputedStyle(element).backgroundImage), /wifigate-watermark\.webp/);
+    assert.ok(main && first && second, "All three gallery photos are visible");
+    assert.ok(first.y >= main.y + main.height - 1, "The thumbnails are below the main photo");
+    assert.ok(Math.abs(first.y - second.y) <= 1, "The thumbnails are aligned in one row");
+    assert.ok(first.x + first.width <= second.x + 1 || second.x + second.width <= first.x + 1,
+      "The thumbnails sit side by side in either reading direction");
+    assert.equal(await page.locator(".shop-product-in-use, [data-shop-in-use]").count(), 0);
   }
   assert.equal(await page.locator(".language-selector__option").count(), SITE_LANGUAGES.length);
   for (const { code } of SITE_LANGUAGES)
@@ -265,7 +268,7 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
   }
 });
 
-test("the detail viewer opens the watermarked in-use image last and navigates through all photos", async (t) => {
+test("the detail viewer cycles through all three gallery photos and restores keyboard focus", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     for (const product of ["wifigate-999", shutter]) {
@@ -273,31 +276,35 @@ test("the detail viewer opens the watermarked in-use image last and navigates th
       try {
         const rejectCookies = page.locator("[data-cookie-reject]");
         if (await rejectCookies.isVisible()) await rejectCookies.click();
-        const inUse = page.locator(".shop-product-in-use [data-shop-zoom]");
+        const gallery = page.locator(".shop-product-gallery");
+        const photos = gallery.locator("[data-shop-zoom]");
+        const cover = photos.nth(2);
         const viewer = page.locator(".shop-viewer");
         const image = viewer.locator(".shop-viewer__image");
         const count = viewer.locator(".shop-viewer__count");
-        const total = product === shutter ? 2 : 3;
-        const mark = viewer.locator("[data-media-watermark]");
-        await inUse.press("Enter");
+        const paths = detailPhotoPaths(locale, product);
+        const assertPhoto = async (index) => {
+          assert.equal(await count.textContent(), `${index + 1} / 3`);
+          await image.evaluate((photo) => photo.decode());
+          assert.equal(await image.getAttribute("src"), origin + paths[index]);
+          assert.equal(await image.getAttribute("alt"), await photos.nth(index).locator("img").getAttribute("alt"));
+          assert.equal(await viewer.locator("[data-media-watermark], [data-shop-watermarked]").count(), 0);
+        };
+        await cover.press("Enter");
         assert.equal(await viewer.isVisible(), true);
-        assert.equal(await count.textContent(), `${total} / ${total}`);
-        assert.ok((await image.getAttribute("src")).endsWith(`${product}-in-use.webp`));
-        assert.equal(await image.getAttribute("alt"), await inUse.locator("img").getAttribute("alt"));
-        assert.equal(await mark.isVisible(), true);
-        const [photo, logo] = await Promise.all([image.boundingBox(), mark.boundingBox()]);
-        assert.ok(logo.x >= photo.x && logo.y >= photo.y && logo.x + logo.width <= photo.x + photo.width && logo.y + logo.height <= photo.y + photo.height, "Watermark fits within the photo");
-        await page.keyboard.press(locale === "he" ? "ArrowLeft" : "ArrowRight");
-        assert.equal(await count.textContent(), `1 / ${total}`);
-        assert.ok((await image.getAttribute("src")).endsWith(product === shutter ? "wifigate-roller-shutter.webp" : "wifigate-product-v3.webp"));
-        assert.equal(await mark.isVisible(), false, "The hardware photo uses the original presentation");
+        await assertPhoto(2);
+        const forward = locale === "he" ? "ArrowLeft" : "ArrowRight";
+        await page.keyboard.press(forward);
+        await assertPhoto(0);
+        await page.keyboard.press(forward);
+        await assertPhoto(1);
+        await viewer.locator("[data-shop-viewer-step='1']").click();
+        await assertPhoto(2);
         await viewer.locator("[data-shop-viewer-step='-1']").click();
-        assert.equal(await count.textContent(), `${total} / ${total}`);
-        assert.ok((await image.getAttribute("src")).endsWith(`${product}-in-use.webp`));
-        assert.equal(await mark.isVisible(), true);
+        await assertPhoto(1);
         await page.keyboard.press("Escape");
         assert.equal(await viewer.isVisible(), false);
-        assert.equal(await inUse.evaluate((element) => element === document.activeElement), true);
+        assert.equal(await cover.evaluate((element) => element === document.activeElement), true);
       } finally {
         await context.close();
       }
