@@ -114,7 +114,7 @@
 /* Product line artwork: the WIFIGATE label, the line's two-letter code as a
    large outline cropped at the far corner, and the line's tag; same
    composition as the subscription cards. */
-/* Catalog cards: a shorter stage, the photo first and the line artwork second. */
+/* Catalog cards use a shorter stage for all three slides. */
 .shop-product-card--line .shop-product-card__media {
   aspect-ratio: 2 / 1;
   border-block-end: 1px solid #eceef0;
@@ -128,6 +128,12 @@
 .shop-product-card__slide[hidden] {
   display: none;
 }
+.shop-product-card__media .shop-product-card__slide--lifestyle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
 .shop-product-card__dots {
   position: absolute;
   z-index: 2;
@@ -136,6 +142,11 @@
   display: flex;
   gap: 2px;
   transform: translateX(-50%);
+}
+.shop-product-card__slide--lifestyle:not([hidden]) ~ .shop-product-card__dots {
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
 }
 .shop-product-card__dots button {
   display: grid;
@@ -766,6 +777,12 @@ body.shop-viewer-open {
   padding: 20px;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+.shop-product-gallery__lifestyle img {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  object-fit: cover;
+  mix-blend-mode: normal;
 }
 .shop-product-gallery figcaption {
   margin-block-start: 10px;

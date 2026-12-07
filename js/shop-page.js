@@ -14,7 +14,7 @@ document.addEventListener("click", (event) => {
   window.WIFIGATE_CART.open();
 });
 
-// A catalog card's dots switch between its product photo and its line artwork.
+// A catalog card's dots select one of its slides.
 document.addEventListener("click", (event) => {
   const dot = event.target.closest("[data-shop-slide]");
   if (!dot) return;
