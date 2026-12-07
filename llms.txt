@@ -24,7 +24,7 @@ The website is published in 40 languages; every page has a language version at /
 - [Office Buildings](https://wifigate.io/office-buildings/): WIFIGATE lets office buildings manage entry for employees, visitors, and vendors from a phone, with temporary and permanent access, managed the modern way.
 - [Entry Doors and Magnetic Locks for Businesses](https://wifigate.io/entry-doors-magnetic-locks/): WIFIGATE brings smart opening to business entry doors and magnetic locks, with phone-based permission management, temporary access, and less reliance on keypads and keys.
 - [Sports Facilities](https://wifigate.io/sports-facilities/): WIFIGATE brings smart access control to sports facilities, padel courts, gyms, and training centers, with phone-based entry and temporary or permanent access.
-- [Storage Units and Lockers](https://wifigate.io/storage-lockers/): WIFIGATE gives each storage or locker renter phone access to the gate, doors, and their locker, limited to opening hours, logged, and removed when the rental ends.
+- [Storage Units and Lockers](https://wifigate.io/storage-lockers/): WIFIGATE gives each storage or locker renter phone access to the gate, doors, and their locker, logged, and removable in the app when the rental ends.
 
 ## FAQ
 

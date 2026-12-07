@@ -155,7 +155,7 @@ export default {
         {
           "icon": "users",
           "title": "Separate access for every employee",
-          "text": "A key or remote left with a former employee keeps working. Personal access starts on day one and ends on their last day, with no locks to change and no equipment to collect."
+          "text": "A key or remote left with a former employee keeps working. With WIFIGATE each employee has their own access: you grant it on day one and revoke it on their last day, with no locks to change and no equipment to collect."
         },
         {
           "icon": "phone",
@@ -210,7 +210,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Fewer keys to copy or lose.",
-          "text": "A key left with a former employee keeps working, while phone access ends on their last day.",
+          "text": "A key can be copied, lost, or never returned. Phone access is personal, and you revoke it with a tap.",
           "tags": [
             "No lock changes",
             "No equipment to collect"
@@ -826,7 +826,7 @@ export default {
         {
           "icon": "users",
           "title": "Someone joins, someone leaves",
-          "text": "Onboarding and offboarding take one action on a list, not a round of issuing badges, collecting badges, and changing locks. Access starts and ends on the dates you set."
+          "text": "Onboarding and offboarding take one action on a list, not a round of issuing badges, collecting badges, and changing locks. Access is granted and removed in the app."
         },
         {
           "icon": "invite",
@@ -844,7 +844,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Permanent access. For every employee.",
-          "text": "Employees and teams get personal, permanent access on their phone, starting on the date you set.",
+          "text": "Employees and teams get personal, permanent access on their phone.",
           "visual": {
             "type": "roster",
             "heading": "Office team",
@@ -897,7 +897,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Users and permissions. All in order.",
-          "text": "Onboarding and offboarding take one action on the list, and access ends on the date you set.",
+          "text": "Onboarding and offboarding take one action on the list, and when someone leaves, you remove their access in the app.",
           "tags": [
             "Onboarding",
             "Offboarding"
@@ -955,7 +955,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Entry Doors and Magnetic Locks for Businesses",
       "title": "Your business door code shouldn't get passed around.",
-      "heroLead": "A permanent code given to employees, vendors, and technicians can stay with people who no longer need to get in. Give everyone personal, time-limited access through the electric or magnetic lock already on your door.",
+      "heroLead": "A permanent code given to employees, vendors, and technicians can stay with people who no longer need to get in. Give employees personal access, and vendors and technicians a time-limited invite, through the electric or magnetic lock already on your door.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +965,7 @@ export default {
         {
           "icon": "clock",
           "title": "Temporary access for a vendor or technician",
-          "text": "The vendor who unloads goods in the morning, the cleaning crew in the evening, a one-time technician, a courier who needs five minutes: each gets access for their own time window, and it closes on its own. The owner doesn't have to come in specially or take a call to open the door."
+          "text": "A technician who comes for one day, a vendor who unloads goods, a courier who needs five minutes: each gets an invite for their own time window. The owner doesn't have to come in specially or take a call to open the door."
         },
         {
           "icon": "phone",
@@ -1096,17 +1096,17 @@ export default {
     "sports-facilities": {
       "label": "Sports Facilities",
       "title": "Your facility's door code shouldn't be circulating in the WhatsApp group.",
-      "heroLead": "A shared code passed among members, coaches, and guests keeps opening the door even when it shouldn't. Give everyone personal access that matches opening hours and their membership, and ends when it's no longer needed.",
+      "heroLead": "A shared code passed among members, coaches, and guests keeps opening the door even when it shouldn't. Give each member personal access, and guests an invite for the hours you choose. When access is no longer needed, remove it in the app.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Access opens with the booking",
-          "text": "Whoever books a court for a given hour gets access that opens at that hour and closes when it ends. No one has to wait at the gate to let them in."
+          "title": "An invite for the court hours",
+          "text": "Whoever books a court for a given hour gets a guest invite for those hours. No one has to wait at the gate to let them in."
         },
         {
           "icon": "users",
-          "title": "Members, coaches, and guests aren't the same",
-          "text": "Each type of user gets their own access: a regular member, a coach who comes on set days, a one-time guest. All on one list, with no keys changing hands."
+          "title": "Members and coaches with permanent access, guests by invite",
+          "text": "Regular members, coaches, and staff are managed on one list, and guests get an invite for the hours you choose. No keys changing hands."
         },
         {
           "icon": "history",
@@ -1114,16 +1114,16 @@ export default {
           "text": "When traffic shifts throughout the day, an entry log helps operations, helps look into incidents, and confirms the facility was locked up at the end of the day."
         }
       ],
-      "paragraph": "Sports facilities, padel courts, tennis courts, gyms, and training centers need to manage access for members, coaches, teams, and guests based on opening hours, bookings, and events. WIFIGATE lets you grant temporary or permanent access from your phone, rely less on a shared key or code, and improve the entry experience for users, especially at facilities where traffic shifts throughout the day.",
+      "paragraph": "Sports facilities, padel courts, tennis courts, gyms, and training centers need to manage access for members, coaches, teams, and guests. WIFIGATE lets you grant temporary or permanent access from your phone, rely less on a shared key or code, and improve the entry experience for users, especially at facilities where traffic shifts throughout the day.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Book a court. Access opens with the booking.",
-          "text": "Whoever books a court for a given hour gets access that opens at that hour and closes when it ends.",
+          "title": "Book a court. Send an invite for its hours.",
+          "text": "Whoever books a court for a given hour gets a guest invite for those hours.",
           "tags": [
-            "Opening hours",
-            "Bookings",
-            "Permissions"
+            "Guest invites",
+            "Permissions",
+            "Scheduled events"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1136,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Member, coach, guest. Each with their own access.",
-          "text": "Members, coaches on set days, staff and one-time guests are managed on one list, with no keys changing hands.",
+          "title": "Members and coaches with permanent access. Guests by invite.",
+          "text": "Regular members, coaches, and staff are managed on one list, and guests get an invite for the hours you choose. No keys changing hands.",
           "tags": [
             "Members",
             "Coaches",
@@ -1147,7 +1147,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Fewer keys. Fewer shared codes.",
-          "text": "A shared code keeps opening the door even when it shouldn't, while personal access ends once it's no longer needed.",
+          "text": "A shared code keeps opening the door even when it shouldn't, while personal access is removed in the app once it's no longer needed.",
           "tags": [
             "Personal access"
           ]
@@ -1184,7 +1184,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Changing hours? So does access.",
-          "text": "Scheduled events can open by day and time, so access matches the facility's opening hours.",
+          "text": "Scheduled events can keep the entrance open or closed for everyone on the days and hours you set.",
           "tags": [
             "Scheduled events",
             "Weekly or one-time"
@@ -1207,11 +1207,11 @@ export default {
       "faq": [
         {
           "question": "Can access follow opening hours or bookings?",
-          "answer": "Yes. Access can be granted by opening hours, bookings, or permissions, and scheduled events can open by day and time."
+          "answer": "Yes, in two ways: scheduled events keep the entrance open or closed for everyone on the days and hours you set, and whoever books a court gets a guest invite for the booked hours. There are no separate hours for each member."
         },
         {
           "question": "Can members, coaches, and guests have different access?",
-          "answer": "Yes. Each type of user gets their own access: a regular member, a coach who comes on certain days, or a one-time guest."
+          "answer": "Yes. Members and coaches get personal, permanent access that can be removed at any time, and guests get an invite for the hours you choose."
         },
         {
           "question": "Can I see who was at the facility?",
@@ -1226,7 +1226,7 @@ export default {
     "storage-lockers": {
       "label": "Storage Units and Lockers",
       "title": "Smart Access for Storage Units and Lockers",
-      "heroLead": "Every renter opens the facility gate, the building door, and their own locker from their phone, only during the hours you allow. When the rental ends, so does their access: no keys to collect, no codes to change.",
+      "heroLead": "Every renter opens the facility gate, the building door, and their own locker from their phone. When the rental ends, you remove their access in the app: no keys to collect, no codes to change.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1235,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Access hours you set",
-          "text": "Allow entry only during the facility's opening hours, or give a renter a wider window. A mover or family member can get one-time access for a single day."
+          "title": "Facility opening hours",
+          "text": "Use scheduled events to set hours when the entrance is closed to everyone. A mover or family member can get a guest invite for a single day."
         },
         {
           "icon": "history",
@@ -1244,7 +1244,7 @@ export default {
           "text": "Every opening is logged with the user's name and the time, so questions about a visit are answered from the access history, not the security footage."
         }
       ],
-      "paragraph": "Storage facilities and locker rooms usually rely on shared codes, keypads, and physical keys that get copied, passed around, and rarely changed. WIFIGATE moves access to the phone: each renter gets personal access to the facility gate, the building entrance, and, where installed, an electrically locked storage unit or locker, limited to the hours you choose and removed the moment the rental ends. The phone communicates directly with the device on site, with no SIM card or internet connection at the door, and no monthly subscription for standard use.",
+      "paragraph": "Storage facilities and locker rooms usually rely on shared codes, keypads, and physical keys that get copied, passed around, and rarely changed. WIFIGATE moves access to the phone: each renter gets personal access to the facility gate, the building entrance, and, where installed, an electrically locked storage unit or locker. When the rental ends, you remove it in the app. The phone communicates directly with the device on site, with no SIM card or internet connection at the door, and no monthly subscription for standard use.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1272,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "The rental ends. So does access.",
+          "title": "The rental ends? Remove access.",
           "text": "Remove access the moment the lease ends or a payment is overdue, with no keys to collect.",
           "tags": [
             "Lease end",
@@ -1291,16 +1291,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Access hours you set.",
-          "text": "Allow entry only during the facility's opening hours, or give a renter a wider window.",
+          "title": "Facility opening hours.",
+          "text": "Use scheduled events to set hours when the entrance is closed to everyone.",
           "tags": [
             "Opening hours",
-            "Custom window"
+            "Scheduled events"
           ]
         },
         {
           "icon": "send",
-          "title": "One-time access. For movers and family.",
+          "title": "A one-day invite. For movers and family.",
           "text": "A mover or family member can get access for a single day, with no shared code and no key.",
           "tags": [
             "Movers",
@@ -1337,7 +1337,7 @@ export default {
         }
       ],
       "seoTitle": "Smart Access Control for Storage Units and Lockers | WIFIGATE",
-      "seoDescription": "WIFIGATE gives each storage or locker renter phone access to the gate, doors, and their locker, limited to opening hours, logged, and removed when the rental ends.",
+      "seoDescription": "WIFIGATE gives each storage or locker renter phone access to the gate, doors, and their locker, logged, and removable in the app when the rental ends.",
       "imageAlt": "Woman using her phone to open the door of a storage facility with lockers and storage units",
       "faq": [
         {
@@ -1346,7 +1346,7 @@ export default {
         },
         {
           "question": "Can access be limited to opening hours?",
-          "answer": "Yes. Allow entry only during opening hours, or give a renter a wider window; movers and family members can get one-time access."
+          "answer": "Partly. Scheduled events can set hours when the entrance is closed to everyone, but one renter can't have different hours from others. Movers and family members can get a guest invite for a single day."
         },
         {
           "question": "What happens when a rental ends?",
