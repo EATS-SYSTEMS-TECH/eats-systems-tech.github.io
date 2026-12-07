@@ -429,9 +429,8 @@ async function buildShopPages(homeData) {
     const direction = content.contentLang === 'he' ? 'rtl' : 'ltr';
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
-    if (key === 'shop') $('head > link[href*="/css/shop.css"]')
-      .attr('href', shopStylesheet)
-      .after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
+    const stylesheet = $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet);
+    if (key === 'shop') stylesheet.after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);

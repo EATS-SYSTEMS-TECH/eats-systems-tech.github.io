@@ -11,7 +11,7 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
-const catalogStylesheets = await Promise.all(["shop.css", "shop-catalog-covers.css"].map(async (file) => {
+const shopStylesheets = await Promise.all(["shop.css", "shop-catalog-covers.css"].map(async (file) => {
   const css = await readFile(path.join(root, "css", file), "utf8");
   const version = createHash("sha256").update(css.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
   return "/css/" + file + "?v=" + version;
@@ -214,13 +214,13 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const contentLang = locale === "he" ? "he" : "en";
       const contentDir = locale === "he" ? "rtl" : "ltr";
       assert.equal(main.length, 1);
+      const shopStyles = $("link[rel='stylesheet'][href*='/css/shop.css']");
+      assert.equal(shopStyles.length, 1);
+      assert.equal(new URL(shopStyles.attr("href"), url).href, origin + shopStylesheets[0], "The shop stylesheet is versioned by content");
       const coverStyles = $("link[rel='stylesheet'][href*='shop-catalog-covers.css']");
       assert.equal(coverStyles.length, product ? 0 : 1, "Cover styles are loaded only by catalog pages");
       if (!product) {
-        const shopStyles = $("link[rel='stylesheet'][href*='/css/shop.css']");
-        assert.equal(shopStyles.length, 1);
-        assert.deepEqual([shopStyles, coverStyles].map((link) => new URL(link.attr("href"), url).href),
-          catalogStylesheets.map((stylesheet) => origin + stylesheet), "Both catalog stylesheets are versioned by content");
+        assert.equal(new URL(coverStyles.attr("href"), url).href, origin + shopStylesheets[1], "The catalog cover stylesheet is versioned by content");
       }
       assert.equal($("html").attr("lang"), locale);
       assert.equal($("html").attr("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");

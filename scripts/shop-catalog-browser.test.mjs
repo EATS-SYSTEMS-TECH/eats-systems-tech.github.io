@@ -198,8 +198,13 @@ async function assertSharedCatalog(page, locale, width, product) {
     assert.ok(main && first && second, "All three gallery photos are visible");
     assert.ok(first.y >= main.y + main.height - 1, "The thumbnails are below the main photo");
     assert.ok(Math.abs(first.y - second.y) <= 1, "The thumbnails are aligned in one row");
+    assert.ok(Math.abs(first.height - second.height) <= 1, "The thumbnail frames have the same height");
     assert.ok(first.x + first.width <= second.x + 1 || second.x + second.width <= first.x + 1,
       "The thumbnails sit side by side in either reading direction");
+    const lowerGaps = await secondary.evaluateAll((frames) => frames.map((frame) =>
+      frame.getBoundingClientRect().bottom - frame.querySelector("img").getBoundingClientRect().bottom
+        - parseFloat(getComputedStyle(frame).borderBottomWidth)));
+    assert.ok(lowerGaps.every((gap) => Math.abs(gap) < 1), "Each thumbnail image meets the frame without a footer strip");
     assert.equal(await page.locator(".shop-product-in-use, [data-shop-in-use]").count(), 0);
   }
   assert.equal(await page.locator(".language-selector__option").count(), SITE_LANGUAGES.length);
