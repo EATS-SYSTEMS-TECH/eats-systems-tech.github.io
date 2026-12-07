@@ -37,7 +37,7 @@ test("WIFIGATE 999 shows its confirmed capacity and the ordinary optional plans"
   }
 });
 
-test("WIFIGATE 999 shows its all-in-one positioning and exception in the catalog and details", () => {
+test("WIFIGATE 999 shows its all-in-one details and has a shorter Hebrew catalog card", () => {
   const versions = [
     ["en", "For general use", "All WIFIGATE capabilities ALL IN ONE", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
     ["he", "לשימוש כללי", "כל יכולות WIFIGATE ALL IN ONE", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
@@ -46,7 +46,12 @@ test("WIFIGATE 999 shows its all-in-one positioning and exception in the catalog
     const catalog = cheerio.load(getShopPageContent(locale).main);
     const detail = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
     const card = catalog('.shop-product-card[data-product="wifigate-999"]');
-    for (const category of [card.find(".shop-product-card__category"), detail(".shop-product-info__category")]) {
+    const cardCategory = card.find(".shop-product-card__category");
+    assert.equal(cardCategory.text(), tag);
+    const categories = [detail(".shop-product-info__category")];
+    if (locale === "en") categories.push(cardCategory);
+    else assert.equal(card.find(".shop-product-card__description, .shop-all-in-one-summary").length, 0);
+    for (const category of categories) {
       assert.equal(category.text(), tag);
       assert.equal(category.next().text(), headline);
       const scope = category.next().next(".shop-all-in-one-summary");
@@ -262,7 +267,9 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(art.find(".shop-line-art__label").text(), "WIFIGATE");
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.ok(art.find(".shop-line-art__tag").text().trim(), "The artwork names who the line is for");
-        assert.ok(card.find("p.shop-product-card__description").text().trim(), "Each card has its headline");
+        const description = card.find("p.shop-product-card__description");
+        if (locale === "he") assert.equal(description.length, 0, "Hebrew cards omit their marketing headlines");
+        else assert.ok(description.text().trim(), "Other catalog cards retain their headline");
         assert.equal(card.find(".shop-product-card__facts span").length, expected === "wifigate-999" ? 2 : 3, "Each card lists the confirmed limits");
         assert.equal(card.find("a.shop-product-card__link").attr("href"), routePath(locale, expected));
         assert.equal(card.find("a a, a button").length, 0, "Whole-card links contain no nested interactive controls");

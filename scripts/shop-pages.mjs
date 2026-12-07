@@ -225,7 +225,9 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
   const category = allInOne ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
-  const summary = allInOne ? renderAllInOneSummary(line) : "";
+  const description = locale === "he" ? "" :
+    `<p class="shop-product-card__description">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}`;
+  const cardCopy = category + description;
   const href = productPath(locale, product.id);
   const slides = [
     { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderMedia(product, copy, { first }), className: "" },
@@ -235,8 +237,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
     <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">
-      <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>
-      ${category}<p class="shop-product-card__description">${line.headline}</p>${summary}
+      <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>${cardCopy ? `\n      ${cardCopy}` : ""}
       ${renderList(allInOne ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
