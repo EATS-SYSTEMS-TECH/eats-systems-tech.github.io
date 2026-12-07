@@ -2,17 +2,7 @@
   box-sizing: content-box;
   aspect-ratio: 1683 / 934;
   background: #f7efe6;
-}
-
-.shop-product-card__media .shop-product-card__slide--cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: normal;
-}
-
-.shop-product-card:hover .shop-product-card__slide--cover img {
-  transform: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 .shop-blue-cover {
@@ -47,12 +37,8 @@
   content: "";
   flex: 0 0 1.4cqw;
   height: 5.4cqw;
-  background: #839249;
-  transform: skewX(-14deg);
-}
-
-.shop-product-card[data-product="wifigate-building"] .shop-blue-cover__title::before {
   background: #146bff;
+  transform: skewX(-14deg);
 }
 
 .shop-product-card__media .shop-blue-cover__illustration,

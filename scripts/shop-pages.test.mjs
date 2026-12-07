@@ -12,10 +12,10 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
-const shopStylesheets = await Promise.all(["shop.css", "shop-catalog-covers.css"].map(async (file) => {
-  const css = await readFile(path.join(root, "css", file), "utf8");
-  const version = createHash("sha256").update(css.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
-  return "/css/" + file + "?v=" + version;
+const [shopStylesheet, coverStylesheet, catalogScript] = await Promise.all(["css/shop.css", "css/shop-catalog-covers.css", "js/shop-page.js"].map(async (file) => {
+  const source = await readFile(path.join(root, file), "utf8");
+  const version = createHash("sha256").update(source.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
+  return "/" + file + "?v=" + version;
 }));
 // Controller products in catalog order, followed by the separate shutter section.
 const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
@@ -151,9 +151,8 @@ function assertOrderControls($, main, locale, product) {
     const illustrations = visible.find(".shop-blue-cover__illustration");
     assert.equal(illustrations.length, products.length);
     assert.equal(new Set(illustrations.map((_, element) => $(element).attr("src")).get()).size, products.length, "Each line has its own blue illustration");
-    const covers = main.find(".shop-product-card__slide--cover[hidden] img");
-    assert.deepEqual(covers.map((_, element) => new URL($(element).attr("src"), origin + routePath(locale)).href).get(),
-      products.map((id) => origin + coverPath(locale, id)), "Each catalog card keeps its existing localized cover");
+    assert.equal(main.find(".shop-product-card img[src*='/assets/img/shop/covers/']").length, 0,
+      "The original localized covers remain in product galleries only");
     assert.equal(main.find(".shop-product-card img[src$='-in-use.webp']").length, 0,
       "In-use photos belong to the product detail pages");
     assert.equal(main.find(".shop-product-card__uses, .shop-product-card__uses-label").length, 0, "The old use-case list is gone");
@@ -224,11 +223,14 @@ for (const { code: locale } of SITE_LANGUAGES) {
       assert.equal(main.length, 1);
       const shopStyles = $("link[rel='stylesheet'][href*='/css/shop.css']");
       assert.equal(shopStyles.length, 1);
-      assert.equal(new URL(shopStyles.attr("href"), url).href, origin + shopStylesheets[0], "The shop stylesheet is versioned by content");
+      assert.equal(new URL(shopStyles.attr("href"), url).href, origin + shopStylesheet, "The shop stylesheet is versioned by content");
       const coverStyles = $("link[rel='stylesheet'][href*='shop-catalog-covers.css']");
       assert.equal(coverStyles.length, product ? 0 : 1, "Cover styles are loaded only by catalog pages");
       if (!product) {
-        assert.equal(new URL(coverStyles.attr("href"), url).href, origin + shopStylesheets[1], "The catalog cover stylesheet is versioned by content");
+        assert.equal(new URL(coverStyles.attr("href"), url).href, origin + coverStylesheet, "The catalog cover stylesheet is versioned by content");
+        const script = $("script[src*='/js/shop-page.js']");
+        assert.equal(script.length, 1);
+        assert.equal(new URL(script.attr("src"), url).href, origin + catalogScript, "The catalog loads a fresh script when swipe behavior changes");
       }
       assert.equal($("html").attr("lang"), locale);
       assert.equal($("html").attr("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
@@ -299,8 +301,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(card.find(".shop-product-card__name").text().trim(), names[expected]);
         assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
-        assert.equal(slides.length, 3, "Each card has a blue cover, its original cover, and line artwork");
-        const blue = slides.eq(0), cover = slides.eq(1), art = slides.eq(2);
+        assert.equal(slides.length, 2, "Each card has a blue cover and line artwork");
+        const blue = slides.eq(0), art = slides.eq(1);
         assert.ok(blue.hasClass("shop-product-card__slide--blue-cover"));
         assert.equal(blue.attr("hidden"), undefined, "The blue cover is shown first");
         const composition = blue.find(".shop-blue-cover");
@@ -320,20 +322,14 @@ for (const { code: locale } of SITE_LANGUAGES) {
           [20, userCapacities[products.indexOf(expected)]].map((value) => numberFormat.format(value)), "The new cover displays the approved capacities");
         assert.deepEqual(capacities.find(".shop-blue-cover__label").map((_, item) => $(item).text().trim()).get(), [labels.admins, labels.users]);
         capacities.each((_, item) => assert.equal($(item).find("svg.shop-blue-cover__role-icon").length, 1, "Each capacity has its own SVG icon"));
-        assert.ok(cover.hasClass("shop-product-card__slide--cover"));
-        const image = cover.find("img");
-        assert.equal(image.length, 1);
-        assert.equal(new URL(image.attr("src"), url).href, origin + coverPath(locale, expected));
-        assert.deepEqual([image.attr("width"), image.attr("height")], ["1683", "934"]);
-        assert.notEqual(cover.attr("hidden"), undefined, "The original cover is the middle slide and waits behind the blue cover");
-        assert.ok(art.hasClass("shop-line-art"), "The line artwork is the third slide");
+        assert.ok(art.hasClass("shop-line-art"), "The line artwork is the second slide");
         assert.notEqual(art.attr("hidden"), undefined, "The line artwork waits behind the blue cover");
         slides.each((_, slide) => assert.equal($(slide).attr("href"), routePath(locale, expected)));
         const dots = card.find(".shop-product-card__dots button[data-shop-slide]");
-        assert.deepEqual(dots.map((_, dot) => $(dot).attr("data-shop-slide")).get(), ["0", "1", "2"]);
-        assert.deepEqual(dots.map((_, dot) => $(dot).attr("aria-pressed")).get(), ["true", "false", "false"]);
+        assert.deepEqual(dots.map((_, dot) => $(dot).attr("data-shop-slide")).get(), ["0", "1"]);
+        assert.deepEqual(dots.map((_, dot) => $(dot).attr("aria-pressed")).get(), ["true", "false"]);
         const dotLabels = dots.map((_, dot) => $(dot).attr("aria-label")?.trim() || "").get();
-        assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 3, "The slides have distinct accessible names");
+        assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 2, "The slides have distinct accessible names");
         assert.equal(art.find(".shop-line-art__label").text(), "WIFIGATE");
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.equal(art.find(".shop-line-art__tag").length, 0, "The artwork omits the usage tag for every product");

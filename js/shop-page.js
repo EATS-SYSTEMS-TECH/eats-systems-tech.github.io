@@ -14,14 +14,55 @@ document.addEventListener("click", (event) => {
   window.WIFIGATE_CART.open();
 });
 
-// A catalog card's dots select one of its slides.
+function selectCatalogSlide(media, index) {
+  media.querySelectorAll(".shop-product-card__slide").forEach((slide, position) => { slide.hidden = position !== index; });
+  media.querySelectorAll("[data-shop-slide]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.shopSlide) === index));
+  });
+}
+
+// Dots and touch swipes select slides only within the current catalog card.
 document.addEventListener("click", (event) => {
   const dot = event.target.closest("[data-shop-slide]");
-  if (!dot) return;
-  const media = dot.closest(".shop-product-card__media"), index = Number(dot.dataset.shopSlide);
-  media.querySelectorAll(".shop-product-card__slide").forEach((slide, position) => { slide.hidden = position !== index; });
-  media.querySelectorAll("[data-shop-slide]").forEach((button) => button.setAttribute("aria-pressed", String(button === dot)));
+  if (dot) selectCatalogSlide(dot.closest(".shop-product-card__media"), Number(dot.dataset.shopSlide));
 });
+
+for (const media of document.querySelectorAll(".shop-product-card__media")) {
+  const dots = [...media.querySelectorAll("[data-shop-slide]")];
+  if (dots.length < 2) continue;
+  let swipe = null;
+  let suppressClick = false;
+
+  media.addEventListener("pointerdown", (event) => {
+    suppressClick = false;
+    swipe = event.pointerType === "touch" && event.isPrimary && !event.target.closest("[data-shop-slide]")
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
+  });
+  media.addEventListener("pointercancel", (event) => {
+    if (swipe?.id === event.pointerId) swipe = null;
+  });
+  media.addEventListener("pointerup", (event) => {
+    if (swipe?.id !== event.pointerId) return;
+    const horizontal = event.clientX - swipe.x;
+    const vertical = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(horizontal) < 44 || Math.abs(horizontal) < 1.4 * Math.abs(vertical)) return;
+
+    const active = dots.findIndex((button) => button.getAttribute("aria-pressed") === "true");
+    const forward = getComputedStyle(media).direction === "rtl" ? horizontal > 0 : horizontal < 0;
+    const index = (active + (forward ? 1 : dots.length - 1)) % dots.length;
+    suppressClick = true;
+    selectCatalogSlide(media, index);
+  });
+  // A tap should open the product, but the click following a swipe should not.
+  media.addEventListener("click", (event) => {
+    if (!suppressClick || event.detail === 0) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+}
 
 // The 3D view's bundle sits next to this script; it loads only on demand.
 const shop3dModule = new URL("shop-3d.bundle.js?v=20261203lines1", document.currentScript?.src || location.href);

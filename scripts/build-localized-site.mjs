@@ -419,10 +419,10 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
 // canonical instead of competing with identical product descriptions.
 async function buildShopPages(homeData) {
   const source = await readHtmlTemplate(template('shop'));
-  const [shopStylesheet, coverStylesheet] = await Promise.all(['shop.css', 'shop-catalog-covers.css'].map(async file => {
-    const css = await fs.readFile(path.join(repoRoot, 'css', file), 'utf8');
-    const version = createHash('sha256').update(css.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
-    return `../css/${file}?v=${version}`;
+  const [shopStylesheet, coverStylesheet, catalogScript] = await Promise.all(['css/shop.css', 'css/shop-catalog-covers.css', 'js/shop-page.js'].map(async file => {
+    const source = await fs.readFile(path.join(repoRoot, file), 'utf8');
+    const version = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
+    return `../${file}?v=${version}`;
   }));
   for (const { code: locale } of homeData.localeOptions) for (const key of SHOP_PAGE_KEYS) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getShopPageContent(locale, key.startsWith('shop/') ? key.slice(5) : null);
@@ -430,7 +430,10 @@ async function buildShopPages(homeData) {
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
     const stylesheet = $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet);
-    if (key === 'shop') stylesheet.after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
+    if (key === 'shop') {
+      stylesheet.after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
+      $('head > script[src*="/js/shop-page.js"]').attr('src', catalogScript);
+    }
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);

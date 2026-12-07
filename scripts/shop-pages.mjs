@@ -126,7 +126,7 @@ const COPY = {
     shutterAppAlt: "The WIFIGATE Roller shutter panel beside the WIFIGATE mobile app", coverAlt: "Illustrated product overview",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
     gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
-    slidesLabel: "Product images", slideController: "Controller and app", slidePanel: "Controller panel", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "Product images", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Press and hold the button"], ["Safety", "Open and close cannot run together; releasing the button releases the command"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
     shutterOverview: "Bring your business's electric roller shutters into the WIFIGATE app. A dedicated controller, installed inside the business, lets you open and close the shutter from your phone.",
     featureShutter1: "Open and close the electric roller shutters of shops, warehouses and industrial buildings from the WIFIGATE app.",
@@ -157,7 +157,7 @@ const COPY = {
     shutterAppAlt: "לוח WIFIGATE לתריסי גלילה לצד האפליקציה בטלפון", coverAlt: "סקירה מאוירת של המוצר",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
     gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
-    slidesLabel: "תמונות המוצר", slideController: "בקר ואפליקציה", slidePanel: "לוח הבקרים", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "תמונות המוצר", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לוחצים ומחזיקים את הלחצן"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור הלחצן משחרר את הפקודה"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     shutterOverview: "מחברים את תריסי הגלילה החשמליים של העסק לאפליקציית WIFIGATE. בקר ייעודי, שמותקן בתוך העסק, מאפשר לפתוח ולסגור את התריס מהטלפון.",
     featureShutter1: "פותחים וסוגרים תריסי גלילה חשמליים של חנויות, מחסנים ומבני תעשייה דרך אפליקציית WIFIGATE.",
@@ -195,9 +195,9 @@ function renderMedia({ image, width, height }, alt, eager = false) {
   return `<img src="${image}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
 }
 
-function renderCover(product, locale, alt, eager = false) {
+function renderCover(product, locale, alt) {
   const image = `/assets/img/shop/covers/${locale.toLowerCase()}/${product.id}.webp`;
-  return renderMedia({ image, width: 1683, height: 934 }, alt, eager);
+  return renderMedia({ image, width: 1683, height: 934 }, alt);
 }
 
 function renderBlueCover(product, line, locale, labels, first) {
@@ -253,7 +253,7 @@ function renderAllInOneSummary(line) {
   return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
 }
 
-// The blue cover leads, then the original localized cover and the line artwork.
+// The blue cover leads, followed by the product line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
@@ -268,11 +268,9 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     : "";
   const cardCopy = category + description;
   const href = productPath(locale, product.id);
-  const imageAlt = product.shutter ? copy.shutterAlt : copy.overviewAlt;
   const coverLabels = shopCoverLabels(locale);
   const slides = [
     { label: coverLabels.artwork, html: renderBlueCover(product, line, locale, coverLabels, first), className: " shop-product-card__slide--blue-cover" },
-    { label: product.shutter ? copy.slidePanel : copy.slideController, html: renderCover(product, locale, imageAlt), className: " shop-product-card__slide--cover" },
     { label: copy.slideLine, html: renderLineArt(product), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">

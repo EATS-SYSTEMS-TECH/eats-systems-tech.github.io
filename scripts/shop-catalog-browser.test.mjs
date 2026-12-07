@@ -23,8 +23,8 @@ function shopPath(locale, product) {
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
 }
 
-async function openShop(browser, origin, locale, width, product) {
-  const context = await browser.newContext({ viewport: { width, height: 920 } });
+async function openShop(browser, origin, locale, width, product, { touch = false } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 920 }, hasTouch: touch, isMobile: touch });
   const page = await context.newPage();
   const pageErrors = [];
   const localFailures = [];
@@ -110,17 +110,16 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.deepEqual(brokenImages, [], "There are no empty or broken catalog images");
   if (!product) {
     assert.equal(await page.locator(".shop-product-card__slide--blue-cover img").count(), products.length * 2, "Each new cover loads a blue illustration and the device photo");
-    assert.equal(await page.locator(".shop-product-card__slide--cover img").count(), products.length, "Each catalog card retains its original illustrated cover");
+    assert.equal(await page.locator(".shop-product-card img[src*='/assets/img/shop/covers/']").count(), 0, "Original illustrated covers stay in the detail galleries");
     assert.equal(await page.locator(".shop-product-card img[src$='-in-use.webp']").count(), 0, "The catalog has no in-use photos");
     for (const id of products) {
       const card = page.locator(`.shop-product-card[data-product='${id}']`);
       const blue = card.locator(".shop-product-card__slide--blue-cover");
-      const cover = card.locator(".shop-product-card__slide--cover");
       const art = card.locator(".shop-line-art");
       const dots = card.locator("[data-shop-slide]");
       const description = `${locale}/${id} at ${width}px`;
+      assert.equal(await card.locator(".shop-product-card__slide").count(), 2, `${description}: the card has two slides`);
       assert.equal(await blue.isVisible(), true, `${description}: the new cover is shown first`);
-      assert.equal(await cover.isVisible(), false, `${description}: the original cover starts hidden`);
       assert.equal(await art.isVisible(), false, `${description}: the line artwork starts hidden`);
       const blueLayout = await blue.locator(".shop-blue-cover").evaluate((composition) => {
         const media = composition.closest(".shop-product-card__media");
@@ -143,11 +142,17 @@ async function assertSharedCatalog(page, locale, width, product) {
           return { width, height, opacity: Number(strokeOpacity) * Number(opacity) * Number(getComputedStyle(element).opacity), stroke, strokeWidth };
         });
         const controls = media.querySelector(".shop-product-card__dots");
-        const pillTop = controls.getBoundingClientRect().top + parseFloat(getComputedStyle(controls, "::before").top);
+        const indicator = controls.getBoundingClientRect();
+        const { backgroundColor, borderRadius, borderWidth, inset, left, right, top } = getComputedStyle(controls, "::before");
+        const pill = {
+          inside: indicator.top >= box.top && indicator.bottom <= box.bottom,
+          width: indicator.width - parseFloat(left) - parseFloat(right),
+          backgroundColor, borderRadius, borderWidth, inset,
+        };
         const captions = [...composition.querySelectorAll(".shop-blue-cover__caption")];
-        const captionGap = pillTop - Math.max(...captions.map((caption) => caption.getBoundingClientRect().bottom));
+        const captionGap = indicator.top + parseFloat(top) - Math.max(...captions.map((caption) => caption.getBoundingClientRect().bottom));
         const stripe = getComputedStyle(composition.querySelector(".shop-blue-cover__title"), "::before").backgroundColor;
-        return { white, width: box.width, height: box.height, stageWidth: stage.width, stageHeight: stage.height, clipped, deviceFits, icons, captionGap, stripe };
+        return { white, width: box.width, height: box.height, stageWidth: stage.width, stageHeight: stage.height, clipped, deviceFits, icons, pill, captionGap, stripe };
       });
       assert.ok(blueLayout.white, `${description}: the new illustration has a white background`);
       assert.ok(Math.abs(blueLayout.width - blueLayout.stageWidth) <= 1 && Math.abs(blueLayout.height - blueLayout.stageHeight) <= 1, `${description}: the blue cover fills the stage`);
@@ -158,15 +163,19 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.ok(blueLayout.icons.every(({ width, height, opacity, stroke, strokeWidth }) =>
         width >= 8 && height >= 8 && opacity === 1 && stroke !== "none" && parseFloat(strokeWidth) >= 2),
       `${description}: both icons use a visible, full-opacity stroke`);
-      if (id === "wifigate-building") {
-        assert.equal(blueLayout.stripe, "rgb(20, 107, 255)", `${description}: Building uses the blue title stripe`);
-      }
+      assert.equal(blueLayout.stripe, "rgb(20, 107, 255)", `${description}: the title stripe uses the same blue on every card`);
+      assert.ok(blueLayout.pill.inside, `${description}: the carousel controls sit inside the cover`);
+      assert.match(blueLayout.pill.backgroundColor, /^rgba\(24, 26, 30, 0\.1\)$/, `${description}: the controls have a lightly tinted background`);
+      assert.equal(blueLayout.pill.borderRadius, "999px", `${description}: the controls container is rounded`);
+      assert.equal(blueLayout.pill.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
+      assert.ok(blueLayout.pill.width <= 44, `${description}: the two-dot capsule remains narrow`);
+      assert.equal(blueLayout.pill.inset, "4px 2px", `${description}: the capsule has a little more space on both sides`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
         const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
         return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
       }));
       const initialDots = await dotStyles();
-      assert.equal(initialDots.length, 3, `${description}: the card has three indicators`);
+      assert.equal(initialDots.length, 2, `${description}: the card has two indicators`);
       for (const dot of initialDots) {
         assert.equal(dot.width, initialDots[0].width, `${description}: indicators have equal diameters`);
         assert.equal(dot.height, dot.width, `${description}: each indicator is as wide as it is tall`);
@@ -175,7 +184,6 @@ async function assertSharedCatalog(page, locale, width, product) {
         assert.equal(dot.borderColor, initialDots[0].borderColor, `${description}: the indicator outlines match`);
       }
       assert.notEqual(initialDots[0].backgroundColor, initialDots[1].backgroundColor, `${description}: selected and unselected dots are distinct`);
-      assert.deepEqual(initialDots[1], initialDots[2], `${description}: both unselected dots match`);
       const assertActiveDot = async (active) => {
         assert.deepEqual(await dots.evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-pressed"))),
           initialDots.map((_, index) => String(index === active)), `${description}: only the current indicator is pressed`);
@@ -185,50 +193,7 @@ async function assertSharedCatalog(page, locale, width, product) {
       await assertActiveDot(0);
       await dots.nth(1).click();
       assert.equal(await blue.isVisible(), false, `${description}: the blue cover steps aside`);
-      assert.equal(await cover.isVisible(), true, `${description}: the middle dot shows the original cover`);
-      assert.equal(await art.isVisible(), false, `${description}: the line artwork stays hidden`);
-      await assertActiveDot(1);
-      const raster = await cover.locator("img").evaluate(async (image) => {
-        await image.decode();
-        const media = image.closest(".shop-product-card__media");
-        const box = image.getBoundingClientRect();
-        const stage = media.getBoundingClientRect();
-        const controls = media.querySelector(".shop-product-card__dots");
-        const indicators = controls.getBoundingClientRect();
-        const { backgroundColor, borderRadius, borderWidth, inset, left, right } = getComputedStyle(controls, "::before");
-        return {
-          path: new URL(image.currentSrc).pathname,
-          pixelSize: [image.naturalWidth, image.naturalHeight],
-          objectFit: getComputedStyle(image).objectFit,
-          width: box.width,
-          height: box.height,
-          stageWidth: stage.width,
-          bottomSpace: stage.bottom - box.bottom,
-          indicatorTop: indicators.top - box.top,
-          indicatorBottom: box.bottom - indicators.bottom,
-          capsuleWidth: indicators.width - parseFloat(left) - parseFloat(right),
-          backgroundColor,
-          borderRadius,
-          borderWidth,
-          inset,
-        };
-      });
-      assert.equal(raster.path, coverPath(locale, id), `${description}: the localized cover loads`);
-      assert.deepEqual(raster.pixelSize, [1683, 934], `${description}: the full raster decodes`);
-      assert.equal(raster.objectFit, "contain", `${description}: the raster cannot crop`);
-      assert.ok(Math.abs(raster.width - raster.stageWidth) <= 1, `${description}: cover uses the full card width`);
-      assert.ok(Math.abs(raster.height - raster.width * 934 / 1683) <= 1, `${description}: the raster preserves its aspect ratio`);
-      assert.ok(Math.abs(raster.bottomSpace) <= 1, `${description}: there is no strip below the cover`);
-      assert.ok(raster.indicatorTop >= 0 && raster.indicatorBottom > 0, `${description}: carousel controls are inside the cover`);
-      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.1\)$/, `${description}: the controls have a lightly tinted background`);
-      assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
-      assert.equal(raster.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
-      assert.ok(raster.capsuleWidth <= 68, `${description}: the three-dot capsule remains narrow`);
-      assert.equal(raster.inset, "4px 2px", `${description}: the capsule has a little more space on both sides`);
-      await dots.nth(2).click();
-      assert.equal(await art.isVisible(), true, `${description}: the last dot shows the line artwork`);
-      assert.equal(await cover.isVisible(), false, `${description}: the original cover steps aside`);
-      assert.equal(await blue.isVisible(), false, `${description}: the blue cover stays hidden`);
+      assert.equal(await art.isVisible(), true, `${description}: the second dot shows the line artwork`);
       const artStage = await art.evaluate((slide) => {
         const artwork = slide.getBoundingClientRect();
         const media = slide.parentElement.getBoundingClientRect();
@@ -236,12 +201,11 @@ async function assertSharedCatalog(page, locale, width, product) {
       });
       assert.ok(Math.abs(artStage.artworkHeight - artStage.mediaHeight) <= 1 && Math.abs(artStage.artworkWidth - artStage.mediaWidth) <= 1, `${description}: the artwork fills the same stage as the cover`);
       assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: the artwork omits the usage tag`);
-      await assertActiveDot(2);
+      await assertActiveDot(1);
       assert.equal(await art.locator(".shop-line-art__label").innerText(), "WIFIGATE", `${id}: the WIFIGATE heading is shown`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       await dots.nth(0).click();
       assert.equal(await blue.isVisible(), true, `${description}: the first dot brings the blue cover back`);
-      assert.equal(await cover.isVisible(), false, `${description}: the original cover is hidden again`);
       assert.equal(await art.isVisible(), false, `${description}: the line artwork is hidden again`);
       await assertActiveDot(0);
     }
@@ -332,6 +296,66 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
           assert.deepEqual(fixture.writes, []);
         } finally { await context.close(); }
       }
+    }
+  }
+});
+
+test("mobile catalog swipes change only the touched card and preserve scroll and tap", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const [product, neighbor] = products;
+  for (const locale of ["en", "he"]) {
+    const { context, page } = await openShop(browser, origin, locale, 390, undefined, { touch: true });
+    try {
+      const rejectCookies = page.locator("[data-cookie-reject]");
+      if (await rejectCookies.isVisible()) await rejectCookies.click();
+      const card = page.locator(`[data-product='${product}']`);
+      const media = card.locator(".shop-product-card__media");
+      const slides = media.locator(".shop-product-card__slide");
+      const dots = media.locator("[data-shop-slide]");
+      const untouched = page.locator(`[data-product='${neighbor}'] [data-shop-slide='0']`);
+      const catalog = origin + shopPath(locale);
+      const cdp = await context.newCDPSession(page);
+      const assertSlide = async (selected) => {
+        await slides.nth(selected).waitFor({ state: "visible" });
+        assert.equal(await slides.nth(1 - selected).isVisible(), false, `${locale}: only one slide is visible`);
+        assert.deepEqual(await dots.evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-pressed"))),
+          selected === 0 ? ["true", "false"] : ["false", "true"], `${locale}: the active indicator follows the slide`);
+        assert.equal(await untouched.getAttribute("aria-pressed"), "true", `${locale}: a swipe leaves the next card alone`);
+        assert.equal(page.url(), catalog, `${locale}: a swipe stays in the catalog`);
+      };
+      const startPoint = async () => {
+        await media.scrollIntoViewIfNeeded();
+        const box = await media.boundingBox();
+        assert.ok(box, `${locale}: the swipe target is visible`);
+        return { x: box.x + box.width / 2, y: box.y + box.height * 0.55 };
+      };
+      const swipe = async (dx, dy) => {
+        const { x, y } = await startPoint();
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        for (let step = 1; step <= 6; step++) {
+          await cdp.send("Input.dispatchTouchEvent", {
+            type: "touchMove",
+            touchPoints: [{ x: x + dx * step / 6, y: y + dy * step / 6 }],
+          });
+        }
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      };
+
+      await assertSlide(0);
+      await swipe(-96, 0);
+      await assertSlide(1);
+      await swipe(96, 0);
+      await assertSlide(0);
+      await media.scrollIntoViewIfNeeded();
+      const beforeScroll = await page.evaluate(() => scrollY);
+      await swipe(0, -108);
+      await page.waitForFunction((before) => scrollY > before, beforeScroll);
+      await assertSlide(0);
+
+      const { x, y } = await startPoint();
+      await Promise.all([page.waitForURL(origin + shopPath(locale, product)), page.touchscreen.tap(x, y)]);
+    } finally {
+      await context.close();
     }
   }
 });
