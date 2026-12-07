@@ -150,11 +150,11 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.ok(Math.abs(raster.height - raster.width * 934 / 1683) <= 1, `${description}: the raster preserves its aspect ratio`);
       assert.ok(Math.abs(raster.bottomSpace) <= 1, `${description}: there is no strip below the cover`);
       assert.ok(raster.indicatorTop >= 0 && raster.indicatorBottom > 0, `${description}: carousel controls are inside the cover`);
-      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.16\)$/, `${description}: the controls have a lightly tinted background`);
+      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.1\)$/, `${description}: the controls have a lightly tinted background`);
       assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
       assert.equal(raster.borderWidth, "1px", `${description}: the capsule has a uniform outline`);
-      assert.ok(raster.capsuleWidth <= 40, `${description}: the capsule is narrow`);
-      assert.equal(raster.inset, "4px", `${description}: the capsule has equal space around the indicators`);
+      assert.ok(raster.capsuleWidth <= 44, `${description}: the capsule is narrow`);
+      assert.equal(raster.inset, "4px 2px", `${description}: the capsule has a little more space on both sides`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
         const { width, height, borderRadius, borderWidth, borderColor, backgroundColor } = getComputedStyle(button, "::before");
         return { width, height, borderRadius, borderWidth, borderColor, backgroundColor };
