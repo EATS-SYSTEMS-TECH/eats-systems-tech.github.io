@@ -10,7 +10,7 @@ export const accessibility = {
     title: "Accessibility Statement",
     subtitle:
       "We want everyone, including people with disabilities, to be able to use the wifigate.io website independently, easily and with dignity.",
-    updated: "Last updated: October 6, 2026",
+    updated: "Last updated: December 7, 2026",
     owner: "Operator: EATS SYSTEMS TECH",
     sections: [
       {
@@ -83,7 +83,7 @@ export const accessibility = {
         id: "contact",
         title: "6. Accessibility contact",
         blocks: [
-          "If you need help, encounter an accessibility barrier or would like information in an accessible format, contact our accessibility coordinator. Please describe the problem, the page concerned and, if possible, the browser and assistive technology you use. We will reply as soon as possible and in any case within 14 days.",
+          "If you need help, encounter an accessibility barrier or would like information in an accessible format, contact us by email or WhatsApp. Please describe the problem, the page concerned and, if possible, the browser and assistive technology you use. We will reply as soon as possible and in any case within 14 days.",
           "Email: support@wifigate.io",
           { link: { href: "https://wa.me/message/NZWNMX6V2XVHJ1", text: "Message us on WhatsApp" } },
           "This statement is published in English and Hebrew and may be shown in English on pages in other languages. If versions differ, the English version prevails.",
@@ -100,7 +100,7 @@ export const accessibility = {
     title: "הצהרת נגישות",
     subtitle:
       "אנחנו רוצים שכל אדם, ובכלל זה אנשים עם מוגבלות, יוכל להשתמש באתר wifigate.io באופן עצמאי, נוח ומכבד.",
-    updated: "עודכן לאחרונה: 6 באוקטובר 2026",
+    updated: "עודכן לאחרונה: 7 בדצמבר 2026",
     owner: "המפעילה: EATS SYSTEMS TECH",
     sections: [
       {
@@ -173,7 +173,7 @@ export const accessibility = {
         id: "contact",
         title: "6. פנייה בנושא נגישות",
         blocks: [
-          "אם אתם זקוקים לעזרה, נתקלתם בחסם נגישות או מעוניינים לקבל מידע בפורמט נגיש, פנו לרכז הנגישות שלנו. אנא תארו את הבעיה, את הדף הרלוונטי, ואם אפשר גם את הדפדפן ואת הטכנולוגיה המסייעת שבה אתם משתמשים. נשיב בהקדם, ובכל מקרה בתוך 14 יום.",
+          "אם אתם זקוקים לעזרה, נתקלתם בחסם נגישות או מעוניינים לקבל מידע בפורמט נגיש, פנו אלינו בדוא\"ל או ב‑WhatsApp. אנא תארו את הבעיה, את הדף הרלוונטי, ואם אפשר גם את הדפדפן ואת הטכנולוגיה המסייעת שבה אתם משתמשים. נשיב בהקדם, ובכל מקרה בתוך 14 יום.",
           "דוא\"ל: support@wifigate.io",
           { link: { href: "https://wa.me/message/NZWNMX6V2XVHJ1", text: "שליחת הודעה ב‑WhatsApp" } },
           "הצהרה זו מתפרסמת באנגלית ובעברית, ובדפים בשפות אחרות היא עשויה להופיע באנגלית. במקרה של סתירה בין הנוסחים, הנוסח האנגלי גובר.",
