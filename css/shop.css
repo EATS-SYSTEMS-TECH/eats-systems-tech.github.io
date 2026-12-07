@@ -862,20 +862,6 @@ body.shop-viewer-open {
   font-size: 14.5px;
   line-height: 1.7;
 }
-.shop-product-info__benefits:not(.shop-checklist) li {
-  position: relative;
-  padding-inline-start: 22px;
-}
-.shop-product-info__benefits:not(.shop-checklist) li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 2px;
-  inset-block-start: 0.62em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--line-accent, #151719);
-}
 .shop-product-info__note {
   margin: 0 0 24px;
   padding: 14px 16px;
@@ -1095,8 +1081,8 @@ body.shop-viewer-open {
   text-align: right;
 }
 .shop-accordion__content ul {
-  padding-inline-start: 18px;
-  list-style: disc;
+  padding-inline-start: 0;
+  list-style: none;
 }
 .shop-accordion__content li + li {
   margin-block-start: 5px;
@@ -1399,7 +1385,9 @@ body.shop-viewer-open {
   border-block-start: 1px solid #eceef0;
   list-style: none;
 }
-.shop-checklist > :is(li, span) {
+.shop-checklist > :is(li, span),
+.shop-product-info__benefits > li,
+.shop-accordion__content ul > li {
   display: flex;
   align-items: center;
   gap: 11px;
@@ -1410,7 +1398,9 @@ body.shop-viewer-open {
   font-weight: 500;
   line-height: 1.6;
 }
-.shop-checklist > :is(li, span)::before {
+.shop-checklist > :is(li, span)::before,
+.shop-product-info__benefits > li::before,
+.shop-accordion__content ul > li::before {
   content: "✓";
   display: grid;
   flex: none;
