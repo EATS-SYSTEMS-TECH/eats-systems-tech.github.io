@@ -207,11 +207,10 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
-// The line artwork: the WIFIGATE label, the line mark as a large
-// outline cropped at the corner, and the line's tag. Same composition as the
-// subscription cards below.
+// The artwork pairs the WIFIGATE label with the line's outline mark.
 function renderLineArt(product, line) {
-  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span><span class="shop-line-art__tag">${line.tag}</span>`;
+  const tag = product.shutter ? `<span class="shop-line-art__tag">${line.tag}</span>` : "";
+  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>${tag}`;
 }
 
 function renderAllInOneSummary(line) {

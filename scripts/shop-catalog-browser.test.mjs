@@ -177,13 +177,20 @@ async function assertSharedCatalog(page, locale, width, product) {
         const artwork = slide.getBoundingClientRect();
         const media = slide.parentElement.getBoundingClientRect();
         const controls = slide.parentElement.querySelector(".shop-product-card__dots").getBoundingClientRect();
-        const tag = slide.querySelector(".shop-line-art__tag").getBoundingClientRect();
-        return { artworkHeight: artwork.height, artworkWidth: artwork.width, mediaHeight: media.height, mediaWidth: media.width, tagGap: controls.top - tag.bottom };
+        const tag = slide.querySelector(".shop-line-art__tag");
+        const tagGap = tag ? controls.top - tag.getBoundingClientRect().bottom : null;
+        return { artworkHeight: artwork.height, artworkWidth: artwork.width, mediaHeight: media.height, mediaWidth: media.width, tagGap };
       });
       assert.ok(Math.abs(artStage.artworkHeight - artStage.mediaHeight) <= 1 && Math.abs(artStage.artworkWidth - artStage.mediaWidth) <= 1, `${description}: the artwork fills the same stage as the cover`);
-      assert.ok(artStage.tagGap > 0, `${description}: the controls leave the artwork text visible`);
+      if (id === shutter) {
+        assert.equal(await art.locator(".shop-line-art__tag").isVisible(), true, `${description}: Roller shutter retains its artwork tag`);
+        assert.ok(artStage.tagGap > 0, `${description}: the controls leave the shutter artwork tag visible`);
+      } else {
+        assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: controller artwork omits the usage tag`);
+      }
       assert.equal(await dots.nth(1).getAttribute("aria-pressed"), "true");
       assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
+      assert.equal(await art.locator(".shop-line-art__label").innerText(), "WIFIGATE", `${id}: the WIFIGATE heading is shown`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       await dots.nth(0).click();
       assert.equal(await cover.isVisible(), true, `${id}: the first dot brings the cover back`);
