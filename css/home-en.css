@@ -362,7 +362,7 @@ html[lang="he"] body.home-en .hero--statement .hero__title { line-height: 1.18; 
 .home-en #advantages .section__eyebrow,
 .home-en #where .section__eyebrow {
   margin: 0 0 1.15rem;
-  color: var(--home-blue);
+  color: #1365f0;
   font-family: "Manrope", sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
@@ -579,7 +579,7 @@ html.a11y-reduced-motion .home-en .feature-card__more svg {
    but deliberately kept at a readable size and contrast rather than hidden. */
 .home-en .feature-card__note {
   margin: 0.85rem 0 0;
-  color: #7c7c7c;
+  color: #757575;
   font-size: 0.8rem;
   line-height: 1.55;
 }
@@ -587,7 +587,7 @@ html.a11y-reduced-motion .home-en .feature-card__more svg {
 /* The same small print under an answer in the questions section. */
 .home-en .seo-faq__answer .seo-faq__note {
   margin: 0.6rem 0 0;
-  color: #7c7c7c;
+  color: #757575;
   font-size: 0.8rem;
   line-height: 1.55;
 }
@@ -1367,7 +1367,7 @@ html[dir="rtl"] .home-en .business-plan__art-letter {
 
 .home-en .tutorial-card__status {
   margin: 0;
-  color: #858585;
+  color: #757575;
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;

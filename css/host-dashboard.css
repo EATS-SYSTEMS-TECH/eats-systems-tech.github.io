@@ -2240,11 +2240,11 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   gap: 8px 16px;
   margin-top: 24px;
   padding: 8px 0 28px;
-  color: #66778b;
+  color: #617184;
   font-size: 12px;
 }
 .host-app .portal-legal a {
-  color: #66778b;
+  color: #617184;
 }
 
 @media (max-width: 600px) {

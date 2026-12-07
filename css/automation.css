@@ -1635,7 +1635,7 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip.is-tapped .wa-chip__art {
 }
 
 .wa-tree__root .wa-tree__product {
-  color: var(--flow-blue);
+  color: #1365f0;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -1659,7 +1659,7 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip.is-tapped .wa-chip__art {
 }
 
 .wa-tree__branch {
-  --tree-ink: var(--flow-blue);
+  --tree-ink: #1365f0;
   --tree-fill: var(--flow-tint);
   position: relative;
   display: grid;
@@ -1693,7 +1693,7 @@ html.a11y-reduced-motion .wa-audience__list .wa-chip.is-tapped .wa-chip__art {
 }
 
 .wa-tree__branch--org-2 {
-  --tree-ink: #0f8a7e;
+  --tree-ink: #0d7b70;
   --tree-fill: #e8f6f4;
   border-color: rgba(15, 138, 126, 0.35);
 }

@@ -436,7 +436,7 @@
 /* "For illustration only" under the gallery and inside the viewer. */
 .shop-product-gallery__note {
   margin: 10px 0 0;
-  color: #7a8287;
+  color: #6e767a;
   font-size: 12px;
 }
 .shop-viewer__note {
@@ -978,7 +978,7 @@ body.shop-viewer-open {
 }
 .shop-product-facts span,
 .shop-product-facts small {
-  color: #747c82;
+  color: #6e767c;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -1037,7 +1037,7 @@ body.shop-viewer-open {
   border-block-end: 0;
 }
 .shop-specs dt {
-  color: #7a8288;
+  color: #6e767b;
   font-size: 13px;
 }
 .shop-specs dd {
@@ -1399,7 +1399,7 @@ body.shop-viewer-open {
   margin: 0;
 }
 .shop-product-facts dt {
-  color: #747c82;
+  color: #6e767c;
   font-size: 11px;
 }
 .shop-product-facts dd {

@@ -160,7 +160,7 @@ function renderBlocks(section) {
       const rows = block.table.rows.map((row, r) =>
         `                <tr>${row.map((cell, c) => `<td data-i18n="${key(`b${b}.r${r}c${c}`)}">${escapeHtml(cell)}</td>`).join("")}</tr>`);
       return [
-        `          <div class="legal-table-wrap">`,
+        `          <div class="legal-table-wrap" role="region" tabindex="0" aria-labelledby="${section.id}-title">`,
         `            <table class="legal-table">`,
         `              <thead><tr>${head}</tr></thead>`,
         `              <tbody>`,

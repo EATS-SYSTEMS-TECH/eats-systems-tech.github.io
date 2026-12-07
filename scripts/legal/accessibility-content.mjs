@@ -24,8 +24,8 @@ export const accessibility = {
         id: "standard",
         title: "2. Standard",
         blocks: [
-          "The website has been adapted to the Israeli Standard IS 5568 at level AA, which is based on the Web Content Accessibility Guidelines (WCAG) 2.0 of the W3C, in accordance with the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013. We also follow the additional success criteria of WCAG 2.1 at level AA where we can.",
-          "The website was tested with automated accessibility tools and by manual checks of keyboard navigation, focus, structure, text alternatives and colour contrast, on current versions of Chrome, Edge, Safari and Firefox, on desktop and mobile. The last accessibility review was completed on October 6, 2026.",
+          "We work to conform the website to the Israeli Standard IS 5568 at level AA, which is based on the Web Content Accessibility Guidelines (WCAG) 2.0 of the W3C, in accordance with the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and we also follow the additional success criteria of WCAG 2.1 at level AA where we can.",
+          "The website was tested with the automated testing tool axe-core and with automated browser tests of keyboard navigation and of the accessibility menu. The last test was carried out on December 7, 2026 on 123 pages in Hebrew, English and Arabic.",
         ],
       },
       {
@@ -114,8 +114,8 @@ export const accessibility = {
         id: "standard",
         title: "2. התקן",
         blocks: [
-          "האתר הותאם לתקן הישראלי ת\"י 5568 ברמה AA, המבוסס על הנחיות הנגישות לתוכן אינטרנט (WCAG) 2.0 של ארגון W3C, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג‑2013. אנו מיישמים גם את קריטריוני ההצלחה הנוספים של WCAG 2.1 ברמה AA ככל שהדבר אפשרי.",
-          "האתר נבדק בכלים אוטומטיים לבדיקת נגישות ובבדיקות ידניות של ניווט במקלדת, מיקוד, מבנה, חלופות טקסט וניגודיות צבעים, בגרסאות העדכניות של Chrome, Edge, Safari ו‑Firefox, במחשב ובנייד. סקירת הנגישות האחרונה הושלמה ב‑6 באוקטובר 2026.",
+          "אנו פועלים להתאים את האתר לתקן הישראלי ת\"י 5568 ברמה AA, המבוסס על הנחיות הנגישות לתוכן אינטרנט (WCAG) 2.0 של ארגון W3C, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג‑2013, ומיישמים גם את קריטריוני ההצלחה הנוספים של WCAG 2.1 ברמה AA ככל שהדבר אפשרי.",
+          "האתר נבדק בכלי הבדיקה האוטומטי axe-core ובבדיקות אוטומטיות בדפדפן של ניווט במקלדת ושל תפריט הנגישות. הבדיקה האחרונה בוצעה ב‑7 בדצמבר 2026 ב‑123 דפים בעברית, באנגלית ובערבית.",
         ],
       },
       {
