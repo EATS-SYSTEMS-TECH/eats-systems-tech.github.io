@@ -24,8 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host links each booking to the entrance",
-          "text": "With WIFIGATE Host, confirming a booking in your hotel or rental system automatically creates the guest's access and sends it to them. No copying details, no key cards to issue, and no manual steps along the way.",
+          "title": "A personal entry link for every guest",
+          "text": "From the WIFIGATE app, send the guest personal access for the dates and times of the stay. No key cards to issue, and no keys to hand over.",
           "ctaLabel": "Explore WIFIGATE Host",
           "ctaHref": "/automation/"
         },
@@ -39,8 +39,8 @@ export default {
       "benefits": [
         {
           "icon": "send",
-          "title": "Booking confirmed. Access on its way.",
-          "text": "With WIFIGATE Host, confirming a booking automatically creates the guest's personal access and sends it to them.",
+          "title": "Guest invite sent. Access on its way.",
+          "text": "Once the booking is confirmed, send the guest personal access straight from the WIFIGATE app.",
           "tags": [
             "Hotels",
             "Airbnb",
@@ -112,16 +112,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Full automation with WIFIGATE Host.",
-          "text": "WIFIGATE Host connects your booking system to the access system: no copying details, no key cards to issue, no manual steps.",
+          "title": "Quick guest invite, in seconds.",
+          "text": "Need to let someone in right now? A quick guest invite works from the moment you send it, for anywhere from one minute to a full day.",
           "tags": [
-            "Booking system",
-            "API connection"
+            "Starts now",
+            "Up to a day"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Digital Guest Access for Hotels, Airbnb & Resorts",
-      "seoDescription": "With WIFIGATE Host, hotels, Airbnb hosts, and resorts automate digital guest access: a personal pass for each booking, with no keys, key cards, or lockboxes.",
+      "seoDescription": "WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no keys, key cards, or lockboxes.",
       "imageAlt": "Guests opening a hotel room door with a phone in a modern hallway",
       "faq": [
         {
@@ -129,8 +129,8 @@ export default {
           "answer": "Each guest gets a time-limited invite on their phone and opens the gate, door, or parking from the WIFIGATE app. Access starts at check-in and ends automatically at checkout, so no keys, cards, or codes change hands."
         },
         {
-          "question": "Can guest access be created automatically from bookings?",
-          "answer": "Yes. With WIFIGATE Host and the WIFIGATE API, a confirmed booking can create the guest's access automatically, matched to the dates and times of the stay."
+          "question": "How do I send a guest their access?",
+          "answer": "From the WIFIGATE app: choose the entrance, set the dates and times of the stay, and send the guest a private invitation tied to their phone number, or a public link."
         },
         {
           "question": "Can housekeeping and maintenance staff get their own access?",
@@ -138,7 +138,7 @@ export default {
         },
         {
           "question": "Do hotels and rentals need a subscription?",
-          "answer": "The WIFIGATE device has no monthly subscription. WIFIGATE Host, the booking automation for hotels and rentals, is the only part offered as a subscription."
+          "answer": "No. You pay once for the WIFIGATE device, with no monthly subscription, and sending guest invitations from the app costs nothing extra."
         }
       ]
     },

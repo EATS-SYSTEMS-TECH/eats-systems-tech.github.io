@@ -15,7 +15,7 @@ The website is published in 40 languages; every page has a language version at /
 
 ## Use cases
 
-- [Hotels, Airbnb, and Vacation Rentals](https://wifigate.io/hotels-airbnb/): With WIFIGATE Host, hotels, Airbnb hosts, and resorts automate digital guest access: a personal pass for each booking, with no keys, key cards, or lockboxes.
+- [Hotels, Airbnb, and Vacation Rentals](https://wifigate.io/hotels-airbnb/): WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no keys, key cards, or lockboxes.
 - [Roller Shutters for Businesses and Shops](https://wifigate.io/roller-shutters/): WIFIGATE lets shops and businesses control roller shutters from a phone, with permission management, less reliance on keys and remotes, and fewer exposed access points.
 - [Electric Gates and Parking Barriers](https://wifigate.io/electric-gates/): WIFIGATE opens electric gates and parking barriers from your phone: Auto Open, scheduled events, existing remotes, permissions, and no subscription or recurring charges.
 - [Garage Doors and Private Parking](https://wifigate.io/garage-doors/): WIFIGATE opens garage doors and private parking entrances from your phone, with fewer physical remotes, temporary access, and convenient, private access management.
