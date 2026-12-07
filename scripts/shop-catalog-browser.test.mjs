@@ -203,6 +203,38 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
   }
 });
 
+test("the Manager card opens its localized page and keeps its cart button separate", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const locale of ["en", "he"]) {
+    for (const width of [390, 1440]) {
+      const { page, context } = await openShop(browser, origin, locale, width);
+      try {
+        const catalog = origin + shopPath(locale);
+        const managerUrl = origin + (locale === "he" ? "/he" : "") + "/wifigate-manager/";
+        const rejectCookies = page.locator("[data-cookie-reject]");
+        if (await rejectCookies.isVisible()) await rejectCookies.click();
+        const card = page.locator("[data-business='manager']");
+        const detailsLink = card.locator(".shop-actions__details");
+        await card.locator("[data-shop-cart]").click();
+        assert.equal(page.url(), catalog);
+        assert.equal(await page.locator(".site-cart__drawer").isVisible(), true);
+        assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-manager", quantity: 1 }]);
+        await page.keyboard.press("Escape");
+        for (const selector of [".shop-business-card__media", ".shop-business-card__description"]) {
+          const part = card.locator(selector);
+          await part.scrollIntoViewIfNeeded();
+          const { x, y, width: partWidth, height } = await part.boundingBox();
+          await Promise.all([page.waitForURL(managerUrl), page.mouse.click(x + partWidth / 2, y + height / 2)]);
+          await page.goto(catalog);
+        }
+        await Promise.all([page.waitForURL(managerUrl), detailsLink.press("Enter")]);
+      } finally {
+        await context.close();
+      }
+    }
+  }
+});
+
 test("product keyboard navigation, native accordions and deep-route header cart remain usable without ordering", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
