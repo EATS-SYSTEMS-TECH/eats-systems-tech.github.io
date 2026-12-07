@@ -119,7 +119,9 @@ async function assertSharedCatalog(page, locale, width, product) {
         const media = image.closest(".shop-product-card__media");
         const box = image.getBoundingClientRect();
         const stage = media.getBoundingClientRect();
-        const indicators = media.querySelector(".shop-product-card__dots").getBoundingClientRect();
+        const controls = media.querySelector(".shop-product-card__dots");
+        const indicators = controls.getBoundingClientRect();
+        const { backgroundColor, borderRadius } = getComputedStyle(controls);
         return {
           path: new URL(image.currentSrc).pathname,
           pixelSize: [image.naturalWidth, image.naturalHeight],
@@ -128,7 +130,10 @@ async function assertSharedCatalog(page, locale, width, product) {
           height: box.height,
           stageWidth: stage.width,
           bottomSpace: stage.bottom - box.bottom,
-          indicatorGap: indicators.top - box.bottom,
+          indicatorTop: indicators.top - box.top,
+          indicatorBottom: box.bottom - indicators.bottom,
+          backgroundColor,
+          borderRadius,
         };
       });
       const description = `${locale}/${id} at ${width}px`;
@@ -137,8 +142,10 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.equal(raster.objectFit, "contain", `${description}: the raster cannot crop`);
       assert.ok(Math.abs(raster.width - raster.stageWidth) <= 1, `${description}: cover uses the full card width`);
       assert.ok(Math.abs(raster.height - raster.width * 934 / 1683) <= 1, `${description}: the raster preserves its aspect ratio`);
-      assert.ok(Math.abs(raster.bottomSpace - 30) <= 1, `${description}: 30px are reserved under the cover`);
-      assert.ok(raster.indicatorGap >= -0.5, `${description}: carousel controls are below the cover`);
+      assert.ok(Math.abs(raster.bottomSpace) <= 1, `${description}: there is no strip below the cover`);
+      assert.ok(raster.indicatorTop >= 0 && raster.indicatorBottom > 0, `${description}: carousel controls are inside the cover`);
+      assert.match(raster.backgroundColor, /^rgba\(24, 26, 30, 0\.74\)$/, `${description}: the controls have a translucent dark background`);
+      assert.equal(raster.borderRadius, "999px", `${description}: the controls container is rounded`);
       const dotStyles = () => dots.evaluateAll((buttons) => buttons.map((button) => {
         const { width, height, borderRadius, backgroundColor } = getComputedStyle(button, "::before");
         return { width, height, borderRadius, backgroundColor };
@@ -155,6 +162,15 @@ async function assertSharedCatalog(page, locale, width, product) {
       await dots.nth(1).click();
       assert.equal(await art.isVisible(), true, `${id}: the second dot shows the line artwork`);
       assert.equal(await cover.isVisible(), false, `${id}: the cover steps aside`);
+      const artStage = await art.evaluate((slide) => {
+        const artwork = slide.getBoundingClientRect();
+        const media = slide.parentElement.getBoundingClientRect();
+        const controls = slide.parentElement.querySelector(".shop-product-card__dots").getBoundingClientRect();
+        const tag = slide.querySelector(".shop-line-art__tag").getBoundingClientRect();
+        return { artworkHeight: artwork.height, artworkWidth: artwork.width, mediaHeight: media.height, mediaWidth: media.width, tagGap: controls.top - tag.bottom };
+      });
+      assert.ok(Math.abs(artStage.artworkHeight - artStage.mediaHeight) <= 1 && Math.abs(artStage.artworkWidth - artStage.mediaWidth) <= 1, `${description}: the artwork fills the same stage as the cover`);
+      assert.ok(artStage.tagGap > 0, `${description}: the controls leave the artwork text visible`);
       assert.equal(await dots.nth(1).getAttribute("aria-pressed"), "true");
       assert.deepEqual(await dotStyles(), [initialDots[1], initialDots[0]], `${id}: selection changes the fill without changing the shape`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
@@ -228,7 +244,8 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
             assert.match(await page.locator("#shop-shutters-title").innerText(), locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i);
             if (width === 1440) {
               const boxes = await Promise.all(controllers.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
-              assert.ok(Math.abs(boxes[0].y - boxes[1].y) < 2 && Math.abs(boxes[2].y - boxes[3].y) < 2, "Desktop catalog has an aligned product grid");
+              assert.ok(boxes.slice(0, 3).every(({ y }) => Math.abs(y - boxes[0].y) < 2), "Three cards share the first desktop row");
+              assert.ok(boxes.slice(3).every(({ y }) => Math.abs(y - boxes[3].y) < 2) && boxes[3].y > boxes[0].y, "Three cards share the second desktop row");
             }
           } else {
             assert.equal(await page.locator(".shop-product-detail").getAttribute("data-product"), product);
