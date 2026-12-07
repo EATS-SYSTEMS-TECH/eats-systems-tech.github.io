@@ -22,7 +22,8 @@ const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "
 const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
-const expectedName = (product) => names[product];
+const expectedName = (product, locale) => product === "wifigate-999" && locale === "he" ? "WIFIGATE ALL" : names[product];
+const factCount = (product, locale) => product === "wifigate-999" && locale !== "he" ? 2 : 3;
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
   "wifigate-building": "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
@@ -33,10 +34,10 @@ const hebrewLocationHeadlines = {
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 
-test("WIFIGATE 999 shows its confirmed capacity and the ordinary optional plans", () => {
-  for (const [locale, limits] of [["en", ["20 admins", "999 users"]], ["he", ["20 מנהלים", "999 משתמשים"]]]) {
+test("The general-use controller shows its confirmed capacity and the ordinary optional plans", () => {
+  for (const [locale, limits] of [["en", ["20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
     const $ = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
-    assert.equal($("h1").text(), "WIFIGATE 999");
+    assert.equal($("h1").text(), expectedName("wifigate-999", locale));
     assert.deepEqual($(".shop-product-info__limits span").map((_, item) => $(item).text()).get(), limits);
     assert.deepEqual($("input[name='shop-plan']").map((_, item) => $(item).attr("value")).get(), ["", ...subscriptions]);
     assert.equal($(".shop-product-info__note").length, 0);
@@ -44,28 +45,30 @@ test("WIFIGATE 999 shows its confirmed capacity and the ordinary optional plans"
   }
 });
 
-test("WIFIGATE 999 shows its all-in-one details and has a shorter Hebrew catalog card", () => {
+test("The general-use controller retains its scope and labels its Hebrew card alongside capacity", () => {
   const versions = [
-    ["en", "For general use", "All WIFIGATE capabilities ALL IN ONE", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
-    ["he", "לשימוש כללי", "כל יכולות WIFIGATE ALL IN ONE", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
+    ["en", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
+    ["he", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
   ];
-  for (const [locale, tag, headline, summary, exception] of versions) {
+  for (const [locale, summary, exception] of versions) {
     const catalog = cheerio.load(getShopPageContent(locale).main);
     const detail = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
     const card = catalog('.shop-product-card[data-product="wifigate-999"]');
-    const cardCategory = card.find(".shop-product-card__category");
-    assert.equal(cardCategory.text(), tag);
-    const categories = [detail(".shop-product-info__category")];
-    if (locale === "en") categories.push(cardCategory);
-    else assert.equal(card.find(".shop-product-card__description, .shop-all-in-one-summary").length, 0);
-    for (const category of categories) {
-      assert.equal(category.text(), tag);
-      assert.equal(category.next().text(), headline);
-      const scope = category.next().next(".shop-all-in-one-summary");
+    const scopes = [detail(".shop-all-in-one-summary")];
+    if (locale === "en") {
+      assert.equal(card.find(".shop-product-card__category").text(), "For general use");
+      assert.equal(detail(".shop-product-info__category").text(), "For general use");
+      scopes.push(card.find(".shop-all-in-one-summary"));
+    } else {
+      assert.equal(card.find(".shop-product-card__category, .shop-product-card__description, .shop-all-in-one-summary").length, 0);
+      assert.deepEqual(card.find(".shop-product-card__facts.shop-checklist > span").map((_, item) => catalog(item).text()).get(), ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]);
+      assert.equal(detail(".shop-product-info__category, .shop-product-info__headline").length, 0);
+    }
+    for (const scope of scopes) {
       assert.equal(scope.clone().children().remove().end().text(), summary);
       assert.equal(scope.children("span").text(), exception);
     }
-    assert.equal(card.find(".shop-product-card__facts.shop-checklist > span").length, 2);
+    assert.equal(card.find(".shop-product-card__facts.shop-checklist > span").length, factCount("wifigate-999", locale));
     assert.equal(detail(".shop-product-info__benefits.shop-checklist > li").length, 4);
   }
 });
@@ -249,7 +252,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
       for (const expected of product ? [] : products) {
         const card = main.find(".shop-product-card[data-product='" + expected + "']");
         assert.equal(card.length, 1);
-        assert.equal(card.find(".shop-product-card__name").text().trim(), expectedName(expected));
+        assert.equal(card.find(".shop-product-card__name").text().trim(), expectedName(expected, locale));
         assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
         assert.equal(slides.length, 2, "Each card has a product photo and line artwork");
@@ -272,21 +275,22 @@ for (const { code: locale } of SITE_LANGUAGES) {
         if (location) assert.equal(description.text(), location);
         else if (locale === "he") assert.equal(description.length, 0, "Other Hebrew cards omit their marketing headlines");
         else assert.ok(description.text().trim(), "Other catalog cards retain their headline");
-        assert.equal(card.find(".shop-product-card__facts span").length, expected === "wifigate-999" ? 2 : 3, "Each card lists the confirmed limits");
+        assert.equal(card.find(".shop-product-card__facts span").length, factCount(expected, locale), "Each card lists the confirmed limits");
         assert.equal(card.find("a.shop-product-card__link").attr("href"), routePath(locale, expected));
         assert.equal(card.find("a a, a button").length, 0, "Whole-card links contain no nested interactive controls");
       }
       if (product) {
         const detail = main.find(".shop-product-detail");
         assert.equal(detail.attr("data-product"), product);
-        assert.equal(detail.find("h1").text().trim(), expectedName(product));
+        assert.equal(detail.find("h1").text().trim(), expectedName(product, locale));
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
         const headline = detail.find(".shop-product-info__headline").text().trim();
         const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;
         if (location) assert.equal(headline, location);
+        else if (locale === "he" && product === "wifigate-999") assert.equal(headline, "");
         else assert.ok(headline, "The product page has the line headline");
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
-        assert.equal(detail.find(".shop-product-info__limits span").length, product === "wifigate-999" ? 2 : 3, "The product page shows the line's confirmed limits");
+        assert.equal(detail.find(".shop-product-info__limits span").length, factCount(product, locale), "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
         const zoom = detail.find("[data-shop-zoom]");
         assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(),
@@ -344,7 +348,7 @@ test('sitemap includes the translated catalog and all product pages without Engl
 
 test('the renderer lists the current product lines and excludes retired products', () => {
   assert.deepEqual(SHOP_PRODUCTS.map(({ id }) => id), products);
-  assert.deepEqual(SHOP_PRODUCTS.map(({ name }) => name), products.map(expectedName));
+  assert.deepEqual(SHOP_PRODUCTS.map(({ name }) => name), products.map((product) => names[product]));
   assert.deepEqual(RETIRED_SHOP_PAGE_KEYS, ["shop/wifigate"]);
   assert.throws(() => getShopPageContent("en", "wifigate"), /Unknown shop product/, "The old generic product id is gone");
   assert.equal(getShopPageContent("en").main.match(/data-product="wifigate"/g), null);

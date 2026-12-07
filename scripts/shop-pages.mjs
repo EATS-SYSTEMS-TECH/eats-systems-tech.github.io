@@ -98,13 +98,13 @@ const LINES = {
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
       limits: ["20 מנהלים", "30 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["קישור גישה נפרד לכל הזמנה, מהצ׳ק־אין עד הצ׳ק־אאוט.", "הזמנה פרטית לפי מספר הטלפון של האורח. הכניסה לאפליקציה דרך Google או Apple.", "הוראות הגעה, חניה ופרטי היחידה בקישור.", "צוות הניקיון נכנס בטלפון. אפשר להסיר גישה באפליקציה.", "תשלום חד־פעמי, ללא דמי מנוי חובה וללא עמלה להזמנה."] },
-    generic: { tag: "לשימוש כללי", headline: "כל יכולות WIFIGATE ALL IN ONE",
+    generic: { name: "WIFIGATE ALL", tag: "לשימוש כללי",
       inUseAlt: "שער להולכי רגל, דלת כניסה מזכוכית ומחסום חניה, עם טלפון בחזית",
       summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
       limits: ["20 מנהלים", "999 משתמשים"],
       benefits: ["פותחים כניסות תואמות מהאפליקציה של WIFIGATE.", "מפעילים Auto Open במערכות תואמות.", "משתפים קישורי גישה מתוזמנים לאורחים עם הוראות הגעה.", "מנהלים את המערכות מרחוק עם מנוי WIFIGATE Manager לבחירה."],
-      compatibility: "WIFIGATE 999 תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
+      compatibility: "WIFIGATE ALL תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
     rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "הצוות מתחלף. התריס נשאר שלכם.",
       inUseAlt: "עובד בבית מלאכה מחזיק טלפון ליד תריס גלילה פתוח חלקית",
       audience: "התריס של העסק נפתח ונסגר מהטלפון של הצוות. בלי שלטים לשכפל, בלי מתג מפתח חשוף בחוץ, ועם תיעוד של מי פתח ומי סגר.",
@@ -214,6 +214,11 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
+function localizeProduct(locale, product) {
+  const { name } = lineCopy(locale, product);
+  return name ? { ...product, name } : product;
+}
+
 // The line artwork: the WIFIGATE label, the line mark as a large
 // outline cropped at the corner, and the line's tag. Same composition as the
 // subscription cards below.
@@ -229,7 +234,9 @@ function renderAllInOneSummary(line) {
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
-  const category = allInOne ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
+  const usageWithLimits = allInOne && locale === "he";
+  const category = allInOne && !usageWithLimits ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
+  const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
   const showHeadline = locale !== "he" || line.showHeadlineInCatalog;
   const description = showHeadline
     ? `<p class="shop-product-card__description">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}`
@@ -244,7 +251,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">
       <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>${cardCopy ? `\n      ${cardCopy}` : ""}
-      ${renderList(allInOne ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
+      ${renderList(allInOne ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
@@ -252,7 +259,8 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
 
 // Controller lines, then Roller shutter in its own section after a divider.
 function renderCatalog(locale, copy) {
-  const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
+  const products = SHOP_PRODUCTS.map((product) => localizeProduct(locale, product));
+  const main = products.filter(({ shutter }) => !shutter), shutters = products.filter(({ shutter }) => shutter);
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
     <section class="shop-shutters" aria-labelledby="shop-shutters-title"><div class="shop-divider"><h2 id="shop-shutters-title"><span>${copy.shuttersEyebrow}</span></h2></div><div class="shop-grid">${shutters.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
 }
@@ -378,10 +386,10 @@ function renderAccordion(title, content, { open = false } = {}) {
 
 export function getShopPageContent(locale, productId = null) {
   const copy = COPY[locale === "he" ? "he" : "en"];
-  const product = productId === null ? null : SHOP_PRODUCTS.find(({ id }) => id === productId);
-  if (productId !== null && !product) throw new Error(`Unknown shop product: ${productId}`);
+  const entry = productId === null ? null : SHOP_PRODUCTS.find(({ id }) => id === productId);
+  if (productId !== null && !entry) throw new Error(`Unknown shop product: ${productId}`);
   const contentLang = locale === "he" ? "he" : "en";
-  if (!product) {
+  if (!entry) {
     return {
       title: copy.catalogTitle,
       description: copy.catalogDescription,
@@ -389,11 +397,15 @@ export function getShopPageContent(locale, productId = null) {
       main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
     };
   }
+  const product = localizeProduct(locale, entry);
   const { shutter } = product, line = lineCopy(locale, product);
   const inUseIndex = product.secondary ? 2 : 1;
   const allInOne = product.line === "generic";
+  const usageWithLimits = allInOne && locale === "he";
   const soldOut = cartProduct(product.id)?.soldOut;
-  const category = `<p class="shop-product-info__category">${line.tag}</p>`;
+  const category = usageWithLimits ? "" : `<p class="shop-product-info__category">${line.tag}</p>`;
+  const headline = line.headline ? `<p class="shop-product-info__headline">${line.headline}</p>` : "";
+  const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
   const checklistClass = allInOne ? " shop-checklist" : "";
   const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
   // An offline line takes no subscription, so it has no plan to choose.
@@ -409,8 +421,8 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, copy)}
-        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}<p class="shop-product-info__headline">${line.headline}</p>${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
-          ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, line.limits)}
+        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+          ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>
