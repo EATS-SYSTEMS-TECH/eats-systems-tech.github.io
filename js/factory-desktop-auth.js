@@ -21,7 +21,7 @@ export function factoryDesktopCopy(language) {
     description: "אשרו את החיבור אם התחלתם את ההתחברות מחלון ה־Flasher.",
     connect: "חיבור ל־Flasher",
     connecting: "מחבר ל־Flasher…",
-    invalid: "בקשת החיבור אינה תקינה. התחילו שוב מלשונית Admin ב־Flasher.",
+    invalid: "בקשת החיבור אינה תקינה. התחילו שוב מלשונית WFB Table ב־Flasher.",
     unavailable: "החיבור לא הושלם. נסו שוב מחלון ה־Flasher.",
     denied: "החיבור דורש חשבון Google מאומת עם הרשאת Founder.",
   } : {
@@ -29,7 +29,7 @@ export function factoryDesktopCopy(language) {
     description: "Confirm the connection if you started signing in from the Flasher window.",
     connect: "Connect to Flasher",
     connecting: "Connecting to Flasher…",
-    invalid: "This connection request is invalid. Start again from the Flasher Admin tab.",
+    invalid: "This connection request is invalid. Start again from the WFB Table tab in Flasher.",
     unavailable: "The connection did not complete. Try again from the Flasher window.",
     denied: "Connecting requires a verified Google account with Founder access.",
   };
