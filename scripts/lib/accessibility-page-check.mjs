@@ -21,8 +21,8 @@ const SETTINGS = [
   "highContrast", "grayscale", "underlineLinks", "readableFont", "textSpacing",
   "highlightHeadings", "bigCursor", "focusHighlight", "reducedMotion",
 ];
-// Source folders, not pages.
-const SOURCE_FOLDERS = /^(templates|maintenance|scripts|node_modules)\//;
+// Jekyll excludes these source folders in _config.yml, including the QA handoff in docs/.
+const SOURCE_FOLDERS = /^(docs|templates|maintenance|scripts|node_modules)\//;
 
 const statementPath = (code) => (code === "en" ? "/accessibility/" : `/${code.toLowerCase()}/accessibility/`);
 const localeOf = (lang) =>
@@ -124,7 +124,7 @@ export function accessibilityPageProblems(html, rel, { copy, signature }) {
   return problems;
 }
 
-// Every page the repository serves: tracked or new files, not ignored ones.
+// Published candidates include tracked and unignored HTML outside the source folders.
 export function sitePages(repoRoot) {
   return execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", "*.html"], { cwd: repoRoot, encoding: "utf8" })
     .split("\n")

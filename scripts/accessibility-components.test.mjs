@@ -14,13 +14,20 @@ import {
   partialSignature,
   portalLabelProblems,
   readAccessibilityCopy,
+  sitePages,
 } from "./lib/accessibility-page-check.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFile(path.join(repoRoot, rel), "utf8");
 const context = { copy: await readAccessibilityCopy(repoRoot), signature: await partialSignature(repoRoot) };
 
-test("every page except the redirect stubs carries all three components", async () => {
+test("published page enumeration excludes the QA handoff viewer", () => {
+  const pages = sitePages(repoRoot);
+  assert.ok(pages.includes("shop/index.html"));
+  assert.ok(!pages.includes("docs/feature-requirements.html"));
+});
+
+test("every published page except the redirect stubs carries all three components", async () => {
   const { pages, stubs, problems } = await checkSiteAccessibility(repoRoot);
   assert.deepEqual(problems, []);
   assert.ok(pages > 1200, `${pages} pages checked`);
@@ -28,9 +35,17 @@ test("every page except the redirect stubs carries all three components", async 
 });
 
 test("only redirect stubs are exempt", async () => {
-  for (const rel of ["manager/index.html", "pay/index.html", "hotels/index.html", "he/automation/index.html"])
+  const redirects = [
+    "manager/index.html",
+    "pay/index.html",
+    "pay/point/index.html",
+    "dashboard/pay/index.html",
+    "hotels/index.html",
+    "he/automation/index.html",
+  ];
+  for (const rel of redirects)
     assert.equal(isRedirectStub(await read(rel)), true, rel);
-  for (const rel of ["index.html", "login/index.html", "dashboard/index.html", "pay/point/index.html", "wifigate-link/index.html", "404.html"])
+  for (const rel of ["index.html", "login/index.html", "dashboard/index.html", "wifigate-link/index.html", "404.html"])
     assert.equal(isRedirectStub(await read(rel)), false, rel);
 });
 
@@ -49,9 +64,7 @@ const samples = [
   "dashboard/platform/index.html",
   "dashboard/host/index.html",
   "dashboard/manager/index.html",
-  "dashboard/pay/index.html",
   "reservations/index.html",
-  "pay/point/index.html",
 ];
 const statementLinks = ($) =>
   $("a[href]").not("#a11y-statement").filter((_, node) => /(^|\/)accessibility\/$/.test($(node).attr("href")));
