@@ -118,7 +118,9 @@ for (const localeFile of localeFiles) {
   }
 
   if (copy.hero.statement) {
-    if (normalize($("#hero-title").text()) !== normalize(copy.hero.titleLines.join(" "))) {
+    const renderedTitle = $("#hero-title").clone();
+    renderedTitle.find("br").replaceWith(" ");
+    if (normalize(renderedTitle.text()) !== normalize(copy.hero.titleLines.join(" "))) {
       report(locale, "hero headline copy mismatch");
     }
     if (normalize($("#hero-subtitle").text()) !== normalize(copy.hero.statement)) {
