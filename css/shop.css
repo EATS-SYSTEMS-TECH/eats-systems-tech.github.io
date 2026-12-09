@@ -677,7 +677,6 @@
   cursor: zoom-out;
   touch-action: none;
 }
-.shop-viewer__close,
 .shop-viewer__nav {
   position: absolute;
   display: grid;
@@ -690,7 +689,6 @@
   color: #151719;
   cursor: pointer;
 }
-.shop-viewer__close:hover,
 .shop-viewer__nav:hover,
 .shop-viewer__dimensions:hover {
   border-color: #151719;
@@ -700,9 +698,27 @@
   outline: 2px solid #1265e8;
   outline-offset: 3px;
 }
+/* Keep the light appearance of the app's WiFiGateCloseButton. */
 .shop-viewer__close {
+  position: absolute;
   inset-block-start: 16px;
   inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #111;
+  cursor: pointer;
+}
+.shop-viewer__close:hover {
+  background: #e2e8f0;
+}
+.shop-viewer__close:active {
+  opacity: 0.8;
 }
 .shop-viewer__nav {
   inset-block-start: calc(50% - 23px);
