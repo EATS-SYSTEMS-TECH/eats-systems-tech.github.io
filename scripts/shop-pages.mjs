@@ -451,10 +451,10 @@ export function getShopPageContent(locale, productId = null) {
   const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
   const checklistClass = allInOne ? " shop-checklist" : "";
   const localOpeningBenefit = line.localOpening
-    ? `<li aria-describedby="shop-local-opening-note">${copy.localOpeningBenefit}<sup aria-hidden="true">*</sup></li>`
+    ? `<li aria-describedby="shop-local-opening-note">${copy.localOpeningBenefit}</li>`
     : "";
   const localOpeningNote = line.localOpening
-    ? `<p id="shop-local-opening-note"><small><span aria-hidden="true">*</span> ${copy.managerWifi}</small></p>`
+    ? `<p id="shop-local-opening-note"><small>${copy.managerWifi}</small></p>`
     : "";
   const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
   // An offline line takes no subscription, so it has no plan to choose.
