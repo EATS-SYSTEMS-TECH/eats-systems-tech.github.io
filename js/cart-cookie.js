@@ -7,19 +7,32 @@ const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
 // Controllers can be reserved through /reservations/; subscriptions are passed
 // to the team with the reservation.
+// A controller ordered with 433.92MHz remote support is the same product with
+// an "-rf" id: the cart marks it with an asterisk and a note on the item.
+// Sensitive area ships without remotes and Roller shutter is sold out, so
+// neither has the variant.
+const ENCLOSURE = "/assets/img/shop/wifigate-enclosure.webp";
+const controller = (id, name) => ({ id, name, kind: "controller", max: 50, image: ENCLOSURE });
+const withRf = (id, name) => [controller(id, name), { ...controller(`${id}${RF_SUFFIX}`, name), base: id, rf: true }];
+export const RF_SUFFIX = "-rf";
+
 export const CART_CATALOG = Object.freeze([
-  { id: "wifigate-private-home", name: "WIFIGATE Private home", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-building", name: "WIFIGATE Building", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-sensitive-area", name: "WIFIGATE Sensitive area", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-work", name: "WIFIGATE Work", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-stay", name: "WIFIGATE Stay", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
-  { id: "wifigate-999", name: "WIFIGATE ALL", kind: "controller", max: 50, image: "/assets/img/shop/wifigate-enclosure.webp" },
+  ...withRf("wifigate-private-home", "WIFIGATE Private home"),
+  ...withRf("wifigate-building", "WIFIGATE Building"),
+  controller("wifigate-sensitive-area", "WIFIGATE Sensitive area"),
+  ...withRf("wifigate-work", "WIFIGATE Work"),
+  ...withRf("wifigate-stay", "WIFIGATE Stay"),
+  ...withRf("wifigate-999", "WIFIGATE ALL"),
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", kind: "controller", max: 50, image: "/assets/img/shop/3d/roller-front.webp", soldOut: true },
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
 ]);
 
 export const cartProduct = (id) => CART_CATALOG.find((product) => product.id === id);
+export const hasRfVariant = (id) => Boolean(cartProduct(`${id}${RF_SUFFIX}`));
+export const rfNote = (language) => language === "he"
+  ? "עם תמיכה בשלט 433.92MHz, למידת שלטי RF דיגיטליים"
+  : "With 433.92MHz remote support: learns digital RF remotes";
 export const soldOutLabel = (language) => language === "he" ? "אזל מהמלאי" : "Sold out";
 
 // Cookie value: "wifigate-building:2,wifigate-manager:1", in catalog order.

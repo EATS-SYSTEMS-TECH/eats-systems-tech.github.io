@@ -430,10 +430,8 @@ async function buildShopPages(homeData) {
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
     const stylesheet = $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet);
-    if (key === 'shop') {
-      stylesheet.after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
-      $('head > script[src*="/js/shop-page.js"]').attr('src', catalogScript);
-    }
+    if (key === 'shop') stylesheet.after(`\n  <link rel="stylesheet" href="${coverStylesheet}">`);
+    $('head > script[src*="/js/shop-page.js"]').attr('src', catalogScript);
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);

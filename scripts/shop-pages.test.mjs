@@ -127,6 +127,13 @@ function assertOrderControls($, main, locale, product) {
   assert.deepEqual(main.find("input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
     offerPlans ? ["", ...subscriptions] : [], "Available online product pages offer only visible plans");
   assert.equal(main.find(".shop-plan-picker").length, offerPlans ? 1 : 0, "Only available online product pages have a plan picker");
+  // Sensitive area ships without remotes and Roller shutter is sold out.
+  assert.deepEqual(main.find("[data-shop-rf] input[name='shop-rf']").map((_, element) => $(element).attr("value")).get(),
+    offerPlans ? ["", "rf"] : [], "Available online product pages offer remote support, without it by default");
+  if (offerPlans) {
+    assert.equal(main.find("[data-shop-rf] input:checked").attr("value"), "", "Without remote support is chosen by default");
+    assert.match(main.find("[data-shop-rf]").text(), /433\.92MHz/);
+  }
   assert.equal(main.find(".shop-product-info__note").length, offline.has(product) ? 1 : 0, "The offline line explains why it has no plans");
   if (offline.has(product)) assert.match(main.find(".shop-product-info__note").text(), /Offline/);
   assert.doesNotMatch(main.text(), REMOVED_CLAIMS, "No IP67 or fingerprint claim in the shop");

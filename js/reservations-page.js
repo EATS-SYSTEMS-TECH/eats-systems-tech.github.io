@@ -469,7 +469,7 @@ async function submit() {
     draftKey = undefined;
     // Preserve sold-out items and any 999 controller not sent in the reservation.
     const orderedWifigate999 = input.items.some(({ productLine }) => productLine === wifigate999);
-    writeCart(readCart().filter(({ productId }) => cartProduct(productId)?.soldOut || (!orderedWifigate999 && productId === wifigate999)));
+    writeCart(readCart().filter(({ productId }) => cartProduct(productId)?.soldOut || (!orderedWifigate999 && (cartProduct(productId)?.base ?? productId) === wifigate999)));
     showSent(reservation);
     void loadMine();
   } catch (error) {
@@ -530,16 +530,27 @@ function applyCart() {
   if (!cart.length) return;
   cartApplied = true;
 
-  for (const { productId, quantity } of cart)
-    if (available.some(({ id }) => id === productId)) quantities[productId] = Math.min(maxQuantity, quantity);
+  // A controller with 433.92MHz remote support ("-rf" in the cart) counts
+  // toward its own line, and the notes tell the team which ones want it.
+  const rfLines = [];
+  for (const { productId, quantity } of cart) {
+    const product = cartProduct(productId);
+    const lineId = product?.base ?? productId;
+    if (!available.some(({ id }) => id === lineId)) continue;
+    quantities[lineId] = Math.min(maxQuantity, (quantities[lineId] ?? 0) + quantity);
+    if (product?.rf) rfLines.push(`${product.name} × ${quantity}`);
+  }
 
   const subscriptions = cart
     .map(({ productId }) => cartProduct(productId))
     .filter(({ kind }) => kind === "subscription")
     .map(({ name }) => name);
   const notes = $("#reservation-form").elements.namedItem("notes");
-  if (subscriptions.length && !notes.value.trim())
-    notes.value = t("cartSubscriptions", { names: subscriptions.join(", ") });
+  const cartNotes = [
+    rfLines.length ? t("cartRemoteSupport", { names: rfLines.join(", ") }) : "",
+    subscriptions.length ? t("cartSubscriptions", { names: subscriptions.join(", ") }) : "",
+  ].filter(Boolean);
+  if (cartNotes.length && !notes.value.trim()) notes.value = cartNotes.join("\n");
 
   renderProducts(true);
   renderSummary();
@@ -553,11 +564,16 @@ function updateProductAvailability(supportedLines) {
   supportsWifigate999 = supported;
 
   // Load the deferred 999 item only after this backend confirms the SKU.
-  const item = supported ? readCart().find(({ productId }) => productId === wifigate999) : undefined;
-  quantities[wifigate999] = item ? Math.min(maxQuantity, item.quantity) : 0;
+  // Its "-rf" variant (433.92MHz remote support) counts toward the same line.
+  const items = supported ? readCart().filter(({ productId }) => (cartProduct(productId)?.base ?? productId) === wifigate999) : [];
+  quantities[wifigate999] = Math.min(maxQuantity, items.reduce((sum, { quantity }) => sum + quantity, 0));
+  const rf = items.find(({ productId }) => cartProduct(productId)?.rf);
+  const notes = $("#reservation-form").elements.namedItem("notes");
+  const rfNoteText = rf && t("cartRemoteSupport", { names: `${cartProduct(rf.productId).name} × ${rf.quantity}` });
+  if (rfNoteText && !notes.value.includes(rfNoteText)) notes.value = [notes.value.trim(), rfNoteText].filter(Boolean).join("\n");
   renderProducts(true);
   renderSummary();
-  if (item) setStatus($("#reservation-status"), t("cartAdded"));
+  if (items.length) setStatus($("#reservation-status"), t("cartAdded"));
 }
 
 // ---------- My reservations ----------

@@ -1,7 +1,7 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
 // Products are not on sale yet: the cart is sent as a WhatsApp message to the
 // WIFIGATE WhatsApp Business account asking for details. No online payment.
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261208all";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261209rf1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.
@@ -115,8 +115,15 @@ if (trigger && drawer && backdrop) {
       const name = document.createElement("p");
       name.className = "site-cart__item-name";
       name.dir = "ltr";
-      name.textContent = product.name;
+      name.textContent = product.rf ? `${product.name} *` : product.name;
       details.append(kind, name);
+      // Remote support is part of the item: an asterisk on the name and its note.
+      if (product.rf) {
+        const rf = document.createElement("span");
+        rf.className = "site-cart__item-note site-cart__item-rf";
+        rf.textContent = `* ${rfNote(document.documentElement.lang)}`;
+        details.append(rf);
+      }
       if (product.soldOut) {
         const note = document.createElement("span");
         note.className = "site-cart__item-note";
@@ -147,7 +154,9 @@ if (trigger && drawer && backdrop) {
   function whatsappMessage(orderable) {
     const lines = orderable.map(({ productId, quantity }) => {
       const product = cartProduct(productId);
-      return product.kind === "subscription" ? `• ${product.name} (${text.subscription})` : `• ${product.name} × ${quantity} ${text.units}`;
+      if (product.kind === "subscription") return `• ${product.name} (${text.subscription})`;
+      const rf = product.rf ? ` (* ${rfNote(document.documentElement.lang)})` : "";
+      return `• ${product.name}${product.rf ? " *" : ""} × ${quantity} ${text.units}${rf}`;
     });
     return [text.greeting, ...lines].join("\n");
   }

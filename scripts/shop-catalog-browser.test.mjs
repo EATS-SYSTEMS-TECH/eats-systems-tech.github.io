@@ -72,6 +72,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
   assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), offerPlans && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
   assert.equal(await page.locator(".shop-plan-picker").count(), offerPlans ? 1 : 0, "Only available online product pages offer plans");
+  assert.equal(await page.locator("[data-shop-rf]").count(), offerPlans ? 1 : 0, "Only available online product pages offer remote support");
   if (offline.has(product)) assert.equal(await page.locator(".shop-product-info__note").isVisible(), true, "The offline line explains why it has no plans");
   assert.doesNotMatch(mainText, /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
   if (!product) {
@@ -485,6 +486,37 @@ test("a WIFIGATE ALL-only cart opens a WhatsApp inquiry in English and Hebrew", 
       const inquiry = new URL(await page.evaluate(() => window.inquiryUrl));
       assert.equal(inquiry.origin + inquiry.pathname, "https://wa.me/972553092029");
       assert.match(inquiry.searchParams.get("text"), /WIFIGATE ALL × 1/);
+      assert.deepEqual(writes, []);
+    } finally { await context.close(); }
+  }
+});
+
+test("remote support joins the controller as an asterisked cart item and WhatsApp line", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const locale of ["en", "he"]) {
+    const { page, context, writes } = await openShop(browser, origin, locale, 390, "wifigate-private-home");
+    try {
+      await page.evaluate(() => {
+        window.open = (url) => { window.inquiryUrl = url; return null; };
+      });
+      const rejectCookies = page.locator("[data-cookie-reject]");
+      if (await rejectCookies.isVisible()) await rejectCookies.click();
+      await page.locator(".shop-purchase").click();
+      await page.keyboard.press("Escape");
+      await page.locator("[data-shop-rf] input[value='rf']").check({ force: true });
+      await page.locator(".shop-purchase").click();
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [
+        { productId: "wifigate-private-home", quantity: 1 },
+        { productId: "wifigate-private-home-rf", quantity: 1 },
+      ], "With and without remote support stay separate items of the same controller");
+      const rfItem = page.locator(".site-cart__item[data-product='wifigate-private-home-rf']");
+      assert.equal(await rfItem.locator(".site-cart__item-name").textContent(), "WIFIGATE Private home *");
+      assert.match(await rfItem.locator(".site-cart__item-rf").textContent(), /^\* .*433\.92MHz/);
+      assert.equal(await page.locator(".site-cart__item[data-product='wifigate-private-home'] .site-cart__item-rf").count(), 0);
+      await page.locator(".site-cart__checkout").click();
+      const text = new URL(await page.evaluate(() => window.inquiryUrl)).searchParams.get("text");
+      assert.match(text, /• WIFIGATE Private home × 1 /);
+      assert.match(text, /• WIFIGATE Private home \* × 1 .*\(\* .*433\.92MHz.*\)/);
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }

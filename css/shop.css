@@ -899,15 +899,17 @@ body.shop-viewer-open {
 .shop-product-info .shop-purchase {
   margin-block-end: 24px;
 }
-/* Plan picker: no subscription, or with WIFIGATE Manager or WIFIGATE Host. */
-.shop-plan-picker {
+/* Plan picker (no subscription, Manager or Host) and the remote-support picker. */
+.shop-plan-picker,
+.shop-rf-picker {
   display: grid;
   gap: 10px;
   margin: 26px 0 22px;
   padding: 0;
   border: 0;
 }
-.shop-plan-picker legend {
+.shop-plan-picker legend,
+.shop-rf-picker legend {
   margin: 0 0 10px;
   padding: 0;
   font-size: 15px;
