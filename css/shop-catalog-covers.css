@@ -46,8 +46,12 @@
   padding-block-start: 16px;
 }
 
-.shop-product-card__description {
+.shop-product-card__body .shop-product-card__description {
   margin-block-start: 0;
+  color: #000;
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .shop-product-card__body .shop-product-card__facts {
