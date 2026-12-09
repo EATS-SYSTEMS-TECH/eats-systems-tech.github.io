@@ -30,10 +30,9 @@ const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "
 const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
 const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
-const coverPath = (locale, product) => `/assets/img/shop/covers/${locale.toLowerCase()}/${product}.webp`;
-const detailPhotoPaths = (locale, product) => product === "wifigate-roller-shutter"
-  ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp", coverPath(locale, product)]
-  : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp", coverPath(locale, product)];
+const detailPhotoPaths = (product) => product === "wifigate-roller-shutter"
+  ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp"]
+  : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
 const factCount = (product) => product === "wifigate-999" ? 2 : 3;
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
@@ -152,7 +151,7 @@ function assertOrderControls($, main, locale, product) {
     assert.equal(illustrations.length, products.length);
     assert.equal(new Set(illustrations.map((_, element) => $(element).attr("src")).get()).size, products.length, "Each line has its own blue illustration");
     assert.equal(main.find(".shop-product-card img[src*='/assets/img/shop/covers/']").length, 0,
-      "The original localized covers remain in product galleries only");
+      "The catalog omits the original illustrated covers");
     assert.equal(main.find(".shop-product-card img[src$='-in-use.webp']").length, 0,
       "In-use photos belong to the product detail pages");
     assert.equal(main.find(".shop-product-card__uses, .shop-product-card__uses-label").length, 0, "The old use-case list is gone");
@@ -313,7 +312,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.match(new URL(illustration.attr("src"), url).pathname, /^\/assets\/.*\.svg$/);
         const device = composition.find("img.shop-blue-cover__device");
         assert.equal(device.length, 1);
-        assert.equal(new URL(device.attr("src"), url).href, origin + detailPhotoPaths(locale, expected)[0], "The blue cover uses the existing device and app photo");
+        assert.equal(new URL(device.attr("src"), url).href, origin + detailPhotoPaths(expected)[0], "The blue cover uses the existing device and app photo");
         const capacities = composition.find(".shop-blue-cover__capacity");
         assert.deepEqual(capacities.map((_, item) => $(item).attr("data-shop-cover-role")).get(), ["admin", "user"]);
         const numberFormat = new Intl.NumberFormat(locale);
@@ -360,19 +359,18 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const gallery = detail.find(".shop-product-gallery");
         const zoom = detail.find("[data-shop-zoom]");
         assert.equal(gallery.length, 1);
-        assert.equal(gallery.find("[data-shop-zoom]").length, 3, "All zoom controls are in the product gallery");
-        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(), ["0", "1", "2"]);
+        assert.equal(gallery.find("[data-shop-zoom]").length, 2, "Both zoom controls are in the product gallery");
+        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(), ["0", "1"]);
         assert.ok(zoom.eq(0).closest(".shop-product-gallery__main").length, "The controller and app come first");
         const thumbnails = gallery.find(".shop-product-gallery__thumbnails");
         assert.equal(thumbnails.length, 1);
         const secondary = thumbnails.find(".shop-product-gallery__secondary");
-        assert.equal(secondary.length, 2, "The two secondary photos share the thumbnail row");
+        assert.equal(secondary.length, 1, "The thumbnail row shows the enclosure");
         assert.equal(secondary.eq(0).find("[data-shop-zoom]").attr("data-shop-zoom"), "1");
-        assert.equal(secondary.eq(1).find("[data-shop-zoom]").attr("data-shop-zoom"), "2");
         const photos = zoom.find("img");
         assert.deepEqual(photos.map((_, element) => new URL($(element).attr("src"), url).href).get(),
-          detailPhotoPaths(locale, product).map((imagePath) => origin + imagePath),
-          "The gallery shows the controller and app, the controller alone and the localized catalog cover in order");
+          detailPhotoPaths(product).map((imagePath) => origin + imagePath),
+          "The gallery shows the controller and app, the controller alone in order");
         assert.ok(photos.toArray().every((photo) => $(photo).attr("alt")?.trim()), "Every photo has alternative text");
         assert.equal(detail.find(".shop-product-in-use, img[data-shop-in-use], img[src$='-in-use.webp'], [data-media-watermark]").length, 0,
           "The gallery replaces the old in-use photo and its watermark");

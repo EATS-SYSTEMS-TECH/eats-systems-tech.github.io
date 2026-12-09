@@ -629,14 +629,6 @@
   width: 28px;
   height: 28px;
 }
-.shop-product-gallery__secondary--cover .shop-zoom__icon {
-  inset: 4px 6px auto auto;
-  opacity: 0;
-}
-.shop-product-gallery__secondary--cover .shop-zoom:hover .shop-zoom__icon,
-.shop-product-gallery__secondary--cover .shop-zoom:focus-visible .shop-zoom__icon {
-  opacity: 1;
-}
 /* The viewer is a centred popup over a dimmed page. */
 .shop-viewer {
   width: min(1040px, calc(100vw - 48px));
@@ -793,10 +785,6 @@ body.shop-viewer-open {
   padding: 12px;
   object-fit: contain;
   mix-blend-mode: multiply;
-}
-.shop-product-gallery__secondary--cover img {
-  padding: 0;
-  mix-blend-mode: normal;
 }
 .shop-product-info {
   min-width: 0;
