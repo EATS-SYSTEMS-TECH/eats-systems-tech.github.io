@@ -72,7 +72,7 @@ test("The general-use controller retains its scope and its Hebrew card uses the 
       scopes.push(card.find(".shop-all-in-one-summary"));
       assert.equal(card.find(".shop-product-card__facts.shop-checklist > span").length, 2);
     } else {
-      assert.equal(card.find(".shop-product-card__name + .shop-product-card__description--usage").text(), "לשימוש כללי");
+      assert.equal(card.find(".shop-product-card__description--usage + .shop-product-card__facts").prev().text(), "לשימוש כללי");
       assert.equal(card.find(".shop-product-card__category, .shop-all-in-one-summary, .shop-product-card__facts.shop-checklist").length, 0);
       assert.deepEqual(card.find(".shop-product-card__facts > span").map((_, item) => catalog(item).text()).get(), ["20 מנהלים", "999 משתמשים"]);
       assert.equal(detail(".shop-product-info__category, .shop-product-info__headline").length, 0);
@@ -304,8 +304,11 @@ for (const { code: locale } of SITE_LANGUAGES) {
       for (const expected of product ? [] : products) {
         const card = main.find(".shop-product-card[data-product='" + expected + "']");
         assert.equal(card.length, 1);
-        assert.equal(card.find(".shop-product-card__name").text().trim(), names[expected]);
-        assert.equal(card.find(".shop-product-card__name").get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
+        const heading = card.find("h2, h3");
+        assert.equal(heading.length, 1, "Each card has only one product heading");
+        assert.ok(heading.is(".shop-product-card__media > .shop-blue-cover__title"), "The heading stays with the cover across slides");
+        assert.equal(heading.text().trim(), names[expected]);
+        assert.equal(heading.get(0).tagName, expected === "wifigate-roller-shutter" ? "h3" : "h2", "The shutter card sits under its section heading");
         const slides = card.find(".shop-product-card__media > a.shop-product-card__slide");
         assert.equal(slides.length, 2, "Each card has a blue cover and line artwork");
         const blue = slides.eq(0), art = slides.eq(1);
@@ -313,7 +316,6 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(blue.attr("hidden"), undefined, "The blue cover is shown first");
         const composition = blue.find(".shop-blue-cover");
         assert.equal(composition.length, 1);
-        assert.equal(composition.find(".shop-blue-cover__title").text().trim(), names[expected]);
         const illustration = composition.find("img.shop-blue-cover__illustration");
         assert.equal(illustration.length, 1);
         assert.match(new URL(illustration.attr("src"), url).pathname, /^\/assets\/.*\.svg$/);
@@ -336,7 +338,6 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.deepEqual(dots.map((_, dot) => $(dot).attr("aria-pressed")).get(), ["true", "false"]);
         const dotLabels = dots.map((_, dot) => $(dot).attr("aria-label")?.trim() || "").get();
         assert.ok(dotLabels.every(Boolean) && new Set(dotLabels).size === 2, "The slides have distinct accessible names");
-        assert.equal(art.find(".shop-line-art__label").text(), "WIFIGATE");
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.equal(art.find(".shop-line-art__tag").length, 0, "The artwork omits the usage tag for every product");
         const description = card.find("p.shop-product-card__description");
@@ -345,6 +346,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         else if (location) assert.equal(description.text(), location);
         else if (locale === "he") assert.equal(description.length, 0, "Other Hebrew cards omit their marketing headlines");
         else assert.ok(description.text().trim(), "Other catalog cards retain their headline");
+        if (locale === "he") assert.ok(description.next().is(".shop-product-card__facts"), "The location text sits directly above the limits");
         assert.equal(card.find(".shop-product-card__facts span").length, factCount(expected), "Each card lists the confirmed limits");
         assert.equal(card.find("a.shop-product-card__link").attr("href"), routePath(locale, expected));
         assert.equal(card.find("a a, a button").length, 0, "Whole-card links contain no nested interactive controls");

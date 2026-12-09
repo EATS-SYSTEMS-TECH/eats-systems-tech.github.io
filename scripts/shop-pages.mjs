@@ -218,7 +218,6 @@ function renderBlueCover(product, line, locale, labels, first) {
   }).join("");
 
   return `<div class="shop-blue-cover" dir="ltr" lang="${locale}">
-          <span class="shop-blue-cover__title" lang="en">${escapeHtml(product.name)}</span>
           <img class="shop-blue-cover__illustration" src="${artwork}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async" />
           <img class="shop-blue-cover__device" src="${device.image}" width="${device.width}" height="${device.height}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async"${first ? ' fetchpriority="high"' : ""} />
           <div class="shop-blue-cover__capacities">${capacities}</div>
@@ -247,9 +246,8 @@ const renderList = (className, items) => `<p class="${className}">${items.map((i
 
 const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
 
-// The artwork pairs the WIFIGATE label with the line's outline mark.
 function renderLineArt(product) {
-  return `<span class="shop-line-art__label" dir="ltr">WIFIGATE</span><span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>`;
+  return `<span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>`;
 }
 
 function renderAllInOneSummary(line) {
@@ -277,9 +275,10 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     { label: copy.slideLine, html: renderLineArt(product), className: " shop-line-art" },
   ];
   return `<article class="shop-product-card shop-product-card--line" data-product="${product.id}" style="--line-accent:${product.accent}">
-    <div class="shop-product-card__media">${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
-    <div class="shop-product-card__body">
-      <${headingTag} class="shop-product-card__name" dir="ltr">${product.name}</${headingTag}>${cardCopy ? `\n      ${cardCopy}` : ""}
+    <div class="shop-product-card__media">
+      <${headingTag} class="shop-product-card__name shop-blue-cover__title" dir="ltr" lang="en">${escapeHtml(product.name)}</${headingTag}>
+      ${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
+    <div class="shop-product-card__body">${cardCopy ? `\n      ${cardCopy}` : ""}
       ${renderList(useChecklist ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>

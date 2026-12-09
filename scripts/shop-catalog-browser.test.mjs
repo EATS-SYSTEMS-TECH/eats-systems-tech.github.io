@@ -118,6 +118,10 @@ async function assertSharedCatalog(page, locale, width, product) {
       const art = card.locator(".shop-line-art");
       const dots = card.locator("[data-shop-slide]");
       const description = `${locale}/${id} at ${width}px`;
+      const heading = card.getByRole("heading");
+      assert.equal(await heading.count(), 1, `${description}: a single accessible heading names the card`);
+      const limitSeparator = await card.locator(".shop-product-card__facts").evaluate((limits) => getComputedStyle(limits).borderBlockStartWidth);
+      assert.equal(limitSeparator, "0px", `${description}: no divider separates the usage text and limits`);
       assert.equal(await card.locator(".shop-product-card__slide").count(), 2, `${description}: the card has two slides`);
       assert.equal(await blue.isVisible(), true, `${description}: the new cover is shown first`);
       assert.equal(await art.isVisible(), false, `${description}: the line artwork starts hidden`);
@@ -127,8 +131,9 @@ async function assertSharedCatalog(page, locale, width, product) {
         const box = composition.getBoundingClientRect();
         const blueSlide = composition.closest(".shop-product-card__slide--blue-cover");
         const white = [composition, blueSlide].some((element) => getComputedStyle(element).backgroundColor === "rgb(255, 255, 255)");
-        const selector = ".shop-blue-cover__title, .shop-blue-cover__illustration, .shop-blue-cover__number, .shop-blue-cover__label, .shop-blue-cover__role-icon";
-        const clipped = [...composition.querySelectorAll(selector)].filter((element) => {
+        const title = media.querySelector(".shop-blue-cover__title");
+        const selector = ".shop-blue-cover__illustration, .shop-blue-cover__number, .shop-blue-cover__label, .shop-blue-cover__role-icon";
+        const clipped = [title, ...composition.querySelectorAll(selector)].filter((element) => {
           const bounds = element.getBoundingClientRect();
           return bounds.width <= 0 || bounds.height <= 0 || bounds.left < box.left - 1 || bounds.right > box.right + 1
             || bounds.top < box.top - 1 || bounds.bottom > box.bottom + 1;
@@ -151,7 +156,7 @@ async function assertSharedCatalog(page, locale, width, product) {
         };
         const captions = [...composition.querySelectorAll(".shop-blue-cover__caption")];
         const captionGap = indicator.top + parseFloat(top) - Math.max(...captions.map((caption) => caption.getBoundingClientRect().bottom));
-        const stripe = getComputedStyle(composition.querySelector(".shop-blue-cover__title"), "::before").backgroundColor;
+        const stripe = getComputedStyle(title, "::before").backgroundColor;
         return { white, width: box.width, height: box.height, stageWidth: stage.width, stageHeight: stage.height, clipped, deviceFits, icons, pill, captionGap, stripe };
       });
       assert.ok(blueLayout.white, `${description}: the new illustration has a white background`);
@@ -202,7 +207,7 @@ async function assertSharedCatalog(page, locale, width, product) {
       assert.ok(Math.abs(artStage.artworkHeight - artStage.mediaHeight) <= 1 && Math.abs(artStage.artworkWidth - artStage.mediaWidth) <= 1, `${description}: the artwork fills the same stage as the cover`);
       assert.equal(await art.locator(".shop-line-art__tag").count(), 0, `${description}: the artwork omits the usage tag`);
       await assertActiveDot(1);
-      assert.equal(await art.locator(".shop-line-art__label").innerText(), "WIFIGATE", `${id}: the WIFIGATE heading is shown`);
+      assert.equal(await heading.isVisible(), true, `${description}: the product heading stays visible on the artwork slide`);
       assert.equal(await art.locator(".shop-line-art__code").isVisible(), true, `${id}: line code is shown`);
       await dots.nth(0).click();
       assert.equal(await blue.isVisible(), true, `${description}: the first dot brings the blue cover back`);
