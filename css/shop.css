@@ -1043,6 +1043,44 @@ body.shop-viewer-open {
   font-size: 11px;
   line-height: 1.6;
 }
+/* The footer's store badges (css/styles.css), under the app fact. */
+.shop-app-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: -12px 26px;
+}
+.shop-app-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 9.8rem;
+  min-height: 3rem;
+  padding: 0.48rem 0.78rem;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  background: #151515;
+  color: #fff;
+}
+.shop-app-store svg {
+  flex: none;
+}
+.shop-app-store__text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.shop-app-store__kicker {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.shop-app-store__name {
+  font-size: 0.9rem;
+  font-weight: 750;
+}
 .shop-accordion {
   border-block-start: 1px solid #e3e6e8;
 }

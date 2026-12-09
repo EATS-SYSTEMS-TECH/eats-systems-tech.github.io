@@ -376,6 +376,11 @@ function renderRfPicker(locale, copy) {
   return renderChoice(locale, { className: "shop-rf-picker", data: "data-shop-rf", title: copy.rfTitle, intro: copy.rfIntro, art: "remote", name: "shop-rf", details: copy.rfDetails, options });
 }
 
+// The Google Play and App Store badges of the site footer
+// (templates/partials/site-footer.template.html), under the app fact. Not links
+// yet: the store listings are not public.
+const STORE_BADGES = `<div class="shop-app-stores"><span class="shop-app-store" dir="ltr"><svg aria-hidden="true" viewBox="0 0 20 22" height="22" width="20"><path d="M1.1 1.2 12 11 1.1 20.8A2 2 0 0 1 .5 19.4V2.6c0-.55.22-1.06.6-1.4Z" fill="#34a853"/><path d="m12 11 3 2.7-11.5 6.5a2 2 0 0 1-2.4-.3L12 11Z" fill="#fbbc05"/><path d="M12 11 1.1 1.2A2 2 0 0 1 3.5.9L15 7.4 12 11Z" fill="#4285f4"/><path d="m15 7.4 3.1 1.8a2 2 0 0 1 0 3.6L15 14.6 12 11l3-3.6Z" fill="#ea4335"/></svg><span class="shop-app-store__text"><span class="shop-app-store__kicker">Get it on</span><span class="shop-app-store__name">Google Play</span></span></span><span class="shop-app-store" dir="ltr"><svg aria-hidden="true" viewBox="0 0 18 22" height="22" width="18"><path d="M14.7 11.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.4 3 2.3 1.2 0 1.7-.8 3.1-.8s1.8.8 3.1.8 2.1-1.1 2.9-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-3.2-1.2-3.2-3.5ZM12.5 5.1c.7-.8 1.1-1.9 1-3.1-1 .1-2.1.6-2.8 1.4-.6.7-1.1 1.9-1 3 1.1.1 2.1-.5 2.8-1.3Z" fill="currentColor"/></svg><span class="shop-app-store__text"><span class="shop-app-store__kicker">Download on the</span><span class="shop-app-store__name">App Store</span></span></span></div>`;
+
 const ZOOM_ICON = '<span class="shop-zoom__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg></span>';
 // Ionicons "close" matches WiFiGateCloseButton in the app. See assets/icons/IONICONS-LICENSE.txt.
 const CLOSE_ICON = '<svg viewBox="0 0 512 512" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z"/></svg>';
@@ -486,7 +491,7 @@ export function getShopPageContent(locale, productId = null) {
           ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
-          <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>
+          <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>${STORE_BADGES}
           ${soldOut || !hasRfVariant(product.id) ? "" : renderRfPicker(locale, copy)}
           ${soldOut ? "" : plans}
           ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
