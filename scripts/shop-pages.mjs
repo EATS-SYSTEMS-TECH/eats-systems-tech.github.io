@@ -25,6 +25,13 @@ const COVER_ROLE_ICONS = {
   user: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M17 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87",
 };
 
+// Lucide v1.17.0 user-lock, user-round-plus and users-round. See js/vendor/lucide.LICENSE.
+const PRODUCT_LIMIT_ICONS = [
+  '<path d="M19 16v-2a2 2 0 0 0-4 0v2"/><path d="M9.5 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><rect x="13" y="16" width="8" height="5" rx=".899"/>',
+  '<path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/>',
+  '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
+];
+
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
   { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", ...CONTROLLER_MEDIA },
@@ -481,7 +488,9 @@ export function getShopPageContent(locale, productId = null) {
   const soldOut = cartProduct(product.id)?.soldOut;
   const category = usageWithLimits ? "" : `<p class="shop-product-info__category">${line.tag}</p>`;
   const headline = line.headline ? `<p class="shop-product-info__headline">${line.headline}</p>` : "";
-  const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
+  const limits = line.limits.map((label, index) =>
+    `<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PRODUCT_LIMIT_ICONS[index]}</svg>${label}`);
+  if (usageWithLimits) limits.unshift(line.tag);
   const checklistClass = allInOne ? " shop-checklist" : "";
   const localOpeningBenefit = line.localOpening
     ? `<li aria-describedby="shop-local-opening-note">${copy.localOpeningBenefit}</li>`
@@ -504,7 +513,7 @@ export function getShopPageContent(locale, productId = null) {
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
         <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line, !exceptionNote) : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
-          ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
+          ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>${STORE_BADGES}

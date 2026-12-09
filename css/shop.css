@@ -348,7 +348,7 @@
   font-size: 13px;
   font-weight: 600;
 }
-.shop-product-card__facts:not(.shop-checklist) span + span::before {
+.shop-product-card__facts:not(.shop-checklist, .shop-product-info__limits) span + span::before {
   content: "·";
   margin-inline-end: 14px;
   color: #b5bcc4;
@@ -897,6 +897,15 @@ body.shop-viewer-open {
 }
 .shop-product-info__limits {
   margin-block: 18px 22px;
+}
+.shop-product-info__limits > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.shop-product-info__limits svg {
+  flex: none;
+  color: #000;
 }
 .shop-product-info__benefits {
   display: grid;
