@@ -930,7 +930,7 @@ body.shop-viewer-open {
   border: 1px solid #e3e6e8;
   border-radius: 14px;
   background: #fff;
-  color: var(--line-accent, #151719);
+  color: #000;
 }
 .shop-choice__art-fill {
   fill: #fff;

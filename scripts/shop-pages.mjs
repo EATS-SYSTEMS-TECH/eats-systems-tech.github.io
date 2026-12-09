@@ -341,7 +341,7 @@ function renderBusiness(locale, copy) {
     <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${heading}</h2><p>${intro}</p>${note}</header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
 }
 
-// Line drawings for the choice frames, stroked in the product line's color.
+// Line drawings for the remote and plan choice frames.
 const CHOICE_ART = {
   // A key-fob remote sending a signal.
   remote: '<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="12" height="18" rx="3.5"/><circle cx="13" cy="17" r="1.8"/><circle cx="13" cy="23" r="1.8"/><path d="M20.5 8.5a5 5 0 0 1 3.5 3.5M21 4a9.5 9.5 0 0 1 7.5 7.5"/></svg>',
