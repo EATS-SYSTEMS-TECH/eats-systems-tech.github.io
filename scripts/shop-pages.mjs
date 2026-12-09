@@ -309,7 +309,7 @@ export function businessArtworkTag(locale, id) {
 function renderBusinessCard(copy, { id, name, href }) {
   const features = copy[`${id}Features`].map((feature) => `<li>${feature}</li>`).join("");
   return `<article class="shop-business-card shop-business-card--${id}" data-business="${id}">
-    <div class="shop-business-card__media"><span class="shop-business-card__label" dir="ltr">WIFIGATE</span><span class="shop-business-card__letter" dir="ltr" aria-hidden="true">${BUSINESS_LETTERS[id]}</span>
+    <div class="shop-business-card__media">${href ? `<a class="shop-business-card__media-link" href="${href}" tabindex="-1" aria-hidden="true"></a>` : ""}<span class="shop-business-card__label" dir="ltr">WIFIGATE</span><span class="shop-business-card__letter" dir="ltr" aria-hidden="true">${BUSINESS_LETTERS[id]}</span>
       <div class="shop-business-card__title"><p class="shop-business-card__tag">${copy[`${id}ShopTag`] ?? copy[`${id}Tag`]}</p><h3 class="shop-business-card__name" dir="ltr">${name}</h3></div></div>
     <div class="shop-business-card__body">
       <p class="shop-business-card__description">${copy[`${id}Description`]}</p>

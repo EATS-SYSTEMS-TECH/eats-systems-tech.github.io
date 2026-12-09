@@ -1224,19 +1224,11 @@ body.shop-viewer-open {
   --accent-soft: #eef4ff;
   --accent-line: #c7dafe;
 }
-.shop-business-card--manager .shop-actions__details::after {
-  content: "";
+/* Like the product cards, only the artwork and the details link open the page. */
+.shop-business-card__media-link {
   position: absolute;
   inset: 0;
   z-index: 2;
-}
-.shop-business-card--manager .shop-actions__details:focus-visible::after {
-  outline: 3px solid #1265e8;
-  outline-offset: -3px;
-}
-.shop-business-card--manager .shop-actions__cart {
-  position: relative;
-  z-index: 3;
 }
 .shop-business-card__media {
   position: relative;

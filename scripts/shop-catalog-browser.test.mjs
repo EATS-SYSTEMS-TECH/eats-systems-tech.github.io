@@ -82,7 +82,7 @@ async function assertSharedCatalog(page, locale, width, product) {
     await page.evaluate(() => window.WIFIGATE_CART.clear());
     await page.keyboard.press("Escape");
   }
-  if (!product) assert.equal(await page.locator("[data-business='manager'] a[href$='/wifigate-manager/']").count(), 1, "Manager details lead to its page");
+  if (!product) assert.equal(await page.locator("[data-business='manager'] .shop-actions__details[href$='/wifigate-manager/']").count(), 1, "Manager details lead to its page");
   assert.equal(await page.locator(".shop-main a[href*='reservations']").count(), 0,
     "Unavailable products do not lead to a reservation or purchase flow");
   const geometry = await page.evaluate(() => {
@@ -411,13 +411,16 @@ test("the Manager card opens its localized page and keeps its cart button separa
         assert.equal(await page.locator(".site-cart__drawer").isVisible(), true);
         assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-manager", quantity: 1 }]);
         await page.keyboard.press("Escape");
-        for (const selector of [".shop-business-card__media", ".shop-business-card__description"]) {
-          const part = card.locator(selector);
-          await part.scrollIntoViewIfNeeded();
-          const { x, y, width: partWidth, height } = await part.boundingBox();
-          await Promise.all([page.waitForURL(managerUrl), page.mouse.click(x + partWidth / 2, y + height / 2)]);
-          await page.goto(catalog);
-        }
+        const description = card.locator(".shop-business-card__description");
+        await description.scrollIntoViewIfNeeded();
+        const text = await description.boundingBox();
+        await page.mouse.click(text.x + text.width / 2, text.y + text.height / 2);
+        assert.equal(page.url(), catalog, "Only the artwork and the details link open Manager, as on the product cards");
+        const media = card.locator(".shop-business-card__media");
+        await media.scrollIntoViewIfNeeded();
+        const art = await media.boundingBox();
+        await Promise.all([page.waitForURL(managerUrl), page.mouse.click(art.x + art.width / 2, art.y + art.height / 2)]);
+        await page.goto(catalog);
         await Promise.all([page.waitForURL(managerUrl), detailsLink.press("Enter")]);
       } finally {
         await context.close();

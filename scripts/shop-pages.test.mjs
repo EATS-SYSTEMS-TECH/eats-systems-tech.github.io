@@ -202,7 +202,7 @@ test("shop renderer provides usable catalog and product content before any JavaS
       assert.equal(main.find("h1").length, 1);
       assert.equal(main.find("script").length, 0, "Product information and links are server-rendered HTML");
       assert.equal(main.find(".shop-product-card").length, product ? 0 : products.length);
-      if (!product) assert.equal(main.find(`[data-business='manager'] a[href='${locale === "en" ? "" : `/${locale.toLowerCase()}`}/wifigate-manager/']`).length, 1);
+      if (!product) assert.equal(main.find(`[data-business='manager'] .shop-actions__details[href='${locale === "en" ? "" : `/${locale.toLowerCase()}`}/wifigate-manager/']`).length, 1);
       assertOrderControls($, main, locale, product);
     }
   }
