@@ -70,12 +70,10 @@ for (const media of document.querySelectorAll(".shop-product-card__media")) {
 // The 3D view's bundle sits next to this script; it loads only on demand.
 const shop3dModule = new URL("shop-3d.bundle.js?v=20261203lines1", document.currentScript?.src || location.href);
 
-// Product photos open in a full-screen viewer. Clicking the photo zooms in at
-// that point and moving the pointer pans across it; arrows and swipes switch
-// photos, following the page direction. The same viewer hosts the 3D view.
+// The full-screen viewer hosts photos, an illustration and the 3D view.
 const viewer = document.querySelector(".shop-viewer");
 if (viewer) {
-  const photos = [...document.querySelectorAll("[data-shop-zoom] img")];
+  const slides = [...document.querySelectorAll("[data-shop-zoom] > :first-child")];
   const stage = viewer.querySelector(".shop-viewer__stage");
   // Mount the photo frame on first open so the closed dialog holds no empty image.
   const photoFrame = Object.assign(document.createElement("div"), { className: "shop-viewer__photo" });
@@ -146,13 +144,18 @@ if (viewer) {
   const unzoom = () => { viewer.classList.remove("is-zoomed"); photoFrame.style.transformOrigin = ""; frame = null; };
   const show = (next) => {
     if (viewer.classList.contains("is-3d")) leave3d();
-    index = (next + photos.length) % photos.length;
+    index = (next + slides.length) % slides.length;
     unzoom();
     if (!photoFrame.isConnected) stage.append(photoFrame);
-    const photo = photos[index];
-    image.src = photo.currentSrc || photo.src;
-    image.alt = photo.alt;
-    if (count) count.textContent = `${index + 1} / ${photos.length}`;
+    const slide = slides[index];
+    if (slide instanceof HTMLImageElement) {
+      image.src = slide.currentSrc || slide.src;
+      image.alt = slide.alt;
+      photoFrame.replaceChildren(image);
+    } else {
+      photoFrame.replaceChildren(slide.cloneNode(true));
+    }
+    if (count) count.textContent = `${index + 1} / ${slides.length}`;
   };
   const pan = (event) => {
     if (!frame) return;
@@ -186,9 +189,9 @@ if (viewer) {
     view3d?.setDimensions(visible);
   });
   viewer.addEventListener("close", () => { leave3d(); unzoom(); document.body.classList.remove("shop-viewer-open"); });
-  image.addEventListener("click", (event) => {
+  photoFrame.addEventListener("click", (event) => {
     if (frame) { unzoom(); return; }
-    frame = image.getBoundingClientRect();
+    frame = photoFrame.getBoundingClientRect();
     pan(event);
     viewer.classList.add("is-zoomed");
   });
@@ -196,7 +199,7 @@ if (viewer) {
   stage.addEventListener("pointermove", pan);
   stage.addEventListener("pointerdown", (event) => { swipeStart = frame || viewer.classList.contains("is-3d") ? null : event.clientX; });
   stage.addEventListener("pointerup", (event) => {
-    if (swipeStart === null || photos.length < 2) return;
+    if (swipeStart === null || slides.length < 2) return;
     const distance = event.clientX - swipeStart;
     swipeStart = null;
     if (Math.abs(distance) < 60) return;
@@ -204,7 +207,7 @@ if (viewer) {
     show(index + (towardsStart ? 1 : -1));
   });
   viewer.addEventListener("keydown", (event) => {
-    if (photos.length < 2 || viewer.classList.contains("is-3d") || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    if (slides.length < 2 || viewer.classList.contains("is-3d") || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     show(index + (event.key === forward ? 1 : -1));
   });

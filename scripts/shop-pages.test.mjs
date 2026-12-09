@@ -23,6 +23,7 @@ const controllers = products.slice(0, -1);
 const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building": "WIFIGATE Building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE ALL", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
 const codes = { "wifigate-private-home": "PH", "wifigate-building": "BU", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "ALL", "wifigate-roller-shutter": "RS" };
 const userCapacities = [20, 1000, 950, 990, 30, 999, 500];
+const galleryIllustrations = ["audience/host-guesthouses.svg", "audience/manager-residential.svg", "highlight-flow/default.svg", "audience/manager-offices.svg", "audience/host-rentals.svg", "highlight-flow/gate.svg", "highlight-flow/shutter.svg"];
 // The offline line takes no subscription, so it has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const hostHidden = isPageHidden("wifigate-host");
@@ -368,19 +369,29 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const gallery = detail.find(".shop-product-gallery");
         const zoom = detail.find("[data-shop-zoom]");
         assert.equal(gallery.length, 1);
-        assert.equal(gallery.find("[data-shop-zoom]").length, 2, "Both zoom controls are in the product gallery");
-        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(), ["0", "1"]);
+        assert.equal(gallery.find("[data-shop-zoom]").length, 3, "All three media items open in the viewer");
+        assert.deepEqual(zoom.map((_, button) => $(button).attr("data-shop-zoom")).get(), ["0", "1", "2"]);
         assert.ok(zoom.eq(0).closest(".shop-product-gallery__main").length, "The controller and app come first");
         const thumbnails = gallery.find(".shop-product-gallery__thumbnails");
         assert.equal(thumbnails.length, 1);
         const secondary = thumbnails.find(".shop-product-gallery__secondary");
-        assert.equal(secondary.length, 1, "The thumbnail row shows the enclosure");
+        assert.equal(secondary.length, 2, "The thumbnail row shows the enclosure and blue illustration");
         assert.equal(secondary.eq(0).find("[data-shop-zoom]").attr("data-shop-zoom"), "1");
-        const photos = zoom.find("img");
+        const photos = zoom.slice(0, 2).find("img");
         assert.deepEqual(photos.map((_, element) => new URL($(element).attr("src"), url).href).get(),
           detailPhotoPaths(product).map((imagePath) => origin + imagePath),
           "The gallery shows the controller and app, the controller alone in order");
         assert.ok(photos.toArray().every((photo) => $(photo).attr("alt")?.trim()), "Every photo has alternative text");
+        const illustration = secondary.eq(1).find("[data-shop-zoom='2'] > .shop-gallery-illustration");
+        const productIndex = products.indexOf(product);
+        assert.equal(illustration.find("img").length, 1, "The illustration contains no controller photo");
+        assert.equal(new URL(illustration.find("img").attr("src"), url).pathname, `/assets/img/${galleryIllustrations[productIndex]}`);
+        const format = new Intl.NumberFormat(locale);
+        const { admins, users } = shopCoverLabels(locale);
+        const counts = [format.format(20), format.format(userCapacities[productIndex])];
+        assert.deepEqual(illustration.find(".shop-gallery-illustration__limits > span").map((_, item) => $(item).text()).get(),
+          [`${counts[0]} ${admins}`, `${counts[1]} ${users}`]);
+        assert.equal(illustration.text(), `${counts[0]} ${admins}${counts[1]} ${users}`, "Only capacity text appears on the illustration");
         assert.equal(detail.find(".shop-product-in-use, img[data-shop-in-use], img[src$='-in-use.webp'], [data-media-watermark]").length, 0,
           "The gallery replaces the old in-use photo and its watermark");
         if (controllers.includes(product)) {

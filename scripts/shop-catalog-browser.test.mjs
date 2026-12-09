@@ -217,17 +217,20 @@ async function assertSharedCatalog(page, locale, width, product) {
   }
   if (product) {
     const gallery = page.locator(".shop-product-gallery");
-    const photos = gallery.locator("[data-shop-zoom] img");
+    const photos = gallery.locator("[data-shop-zoom] > img");
     assert.deepEqual(await photos.evaluateAll((images) => images.map((image) => new URL(image.currentSrc).pathname)),
       detailPhotoPaths(product), "The browser loads both gallery photos in order");
     const secondary = gallery.locator(".shop-product-gallery__thumbnails .shop-product-gallery__secondary");
-    assert.equal(await secondary.count(), 1);
-    const [main, thumbnail] = await Promise.all([
+    assert.equal(await secondary.count(), 2);
+    const [main, thumbnail, illustration] = await Promise.all([
       gallery.locator(".shop-product-gallery__main").boundingBox(),
-      secondary.boundingBox(),
+      secondary.nth(0).boundingBox(),
+      secondary.nth(1).boundingBox(),
     ]);
-    assert.ok(main && thumbnail, "Both gallery photos are visible");
+    assert.ok(main && thumbnail && illustration, "The photos and illustration are visible");
     assert.ok(thumbnail.y >= main.y + main.height - 1, "The enclosure thumbnail is below the main photo");
+    assert.ok(Math.abs(thumbnail.y - illustration.y) <= 1 && Math.abs(thumbnail.height - illustration.height) <= 1,
+      "The illustration aligns with the enclosure thumbnail");
     assert.equal(await page.locator(".shop-product-in-use, [data-shop-in-use]").count(), 0);
   }
   assert.equal(await page.locator(".language-selector__option").count(), SITE_LANGUAGES.length);
@@ -356,7 +359,7 @@ test("mobile catalog swipes change only the touched card and preserve scroll and
   }
 });
 
-test("the detail viewer cycles through both gallery photos and restores keyboard focus", async (t) => {
+test("the detail viewer cycles through the photos and the illustration and restores keyboard focus", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     for (const product of ["wifigate-999", shutter]) {
@@ -365,31 +368,45 @@ test("the detail viewer cycles through both gallery photos and restores keyboard
         const rejectCookies = page.locator("[data-cookie-reject]");
         if (await rejectCookies.isVisible()) await rejectCookies.click();
         const gallery = page.locator(".shop-product-gallery");
-        const photos = gallery.locator("[data-shop-zoom]");
-        const thumbnail = photos.nth(1);
+        const slides = gallery.locator("[data-shop-zoom]");
+        const thumbnail = slides.nth(2);
         const viewer = page.locator(".shop-viewer");
         const image = viewer.locator(".shop-viewer__image");
         const count = viewer.locator(".shop-viewer__count");
         const paths = detailPhotoPaths(product);
         const assertPhoto = async (index) => {
-          assert.equal(await count.textContent(), `${index + 1} / ${paths.length}`);
+          assert.equal(await count.textContent(), `${index + 1} / 3`);
           await image.evaluate((photo) => photo.decode());
           assert.equal(await image.getAttribute("src"), origin + paths[index]);
-          assert.equal(await image.getAttribute("alt"), await photos.nth(index).locator("img").getAttribute("alt"));
+          assert.equal(await image.getAttribute("alt"), await slides.nth(index).locator("img").getAttribute("alt"));
           assert.equal(await viewer.locator("[data-media-watermark], [data-shop-watermarked]").count(), 0);
+        };
+        const assertIllustration = async () => {
+          const artwork = viewer.locator(".shop-gallery-illustration");
+          assert.equal(await count.textContent(), "3 / 3");
+          assert.equal(await artwork.isVisible(), true);
+          assert.equal(await image.count(), 0, "The illustration contains no photo");
+          assert.equal(await artwork.locator("img").getAttribute("src"), await thumbnail.locator("img").getAttribute("src"));
+          assert.equal(await artwork.innerText(), await thumbnail.locator(".shop-gallery-illustration").innerText());
         };
         await thumbnail.press("Enter");
         assert.equal(await viewer.isVisible(), true);
-        await assertPhoto(1);
+        await assertIllustration();
+        await viewer.locator(".shop-gallery-illustration").click();
+        assert.equal(await viewer.evaluate((dialog) => dialog.classList.contains("is-zoomed")), true);
+        await viewer.locator(".shop-gallery-illustration").click();
+        assert.equal(await viewer.evaluate((dialog) => dialog.classList.contains("is-zoomed")), false);
         const forward = locale === "he" ? "ArrowLeft" : "ArrowRight";
         await page.keyboard.press(forward);
         await assertPhoto(0);
         await page.keyboard.press(forward);
         await assertPhoto(1);
         await viewer.locator("[data-shop-viewer-step='1']").click();
-        await assertPhoto(0);
+        await assertIllustration();
         await viewer.locator("[data-shop-viewer-step='-1']").click();
         await assertPhoto(1);
+        await page.keyboard.press(forward);
+        await assertIllustration();
         await page.keyboard.press("Escape");
         assert.equal(await viewer.isVisible(), false);
         assert.equal(await thumbnail.evaluate((element) => element === document.activeElement), true);

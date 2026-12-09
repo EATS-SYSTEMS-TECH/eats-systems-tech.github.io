@@ -203,22 +203,30 @@ function renderMedia({ image, width, height }, alt, eager = false) {
   return `<img src="${image}" alt="${escapeHtml(alt)}" width="${width}" height="${height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} />`;
 }
 
-function renderBlueCover(product, line, locale, labels, first) {
-  const device = product.shutter ? SHUTTER_APP_MEDIA : CONTROLLER_MEDIA;
-  const artwork = `/assets/img/${BLUE_COVER_ART[product.line]}`;
+const coverArtwork = (product) => `/assets/img/${BLUE_COVER_ART[product.line]}`;
+
+function coverCapacities(line, locale, labels) {
   const numberFormat = new Intl.NumberFormat(locale);
-  const capacities = [
+  return [
     ["admin", labels.admins, line.limits[0]],
     ["user", labels.users, line.limits[1]],
-  ].map(([role, label, limit]) => {
-    const count = numberFormat.format(Number(limit.split(" ", 1)[0].replaceAll(",", "")));
+  ].map(([role, label, limit]) => ({
+    role,
+    label,
+    count: numberFormat.format(Number(limit.split(" ", 1)[0].replaceAll(",", ""))),
+  }));
+}
+
+function renderBlueCover(product, line, locale, labels, first) {
+  const device = product.shutter ? SHUTTER_APP_MEDIA : CONTROLLER_MEDIA;
+  const capacities = coverCapacities(line, locale, labels).map(({ role, label, count }) => {
     const labelClass = label.length > 13 ? " shop-blue-cover__label--long" : "";
     const icon = `<svg class="shop-blue-cover__role-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${COVER_ROLE_ICONS[role]}"/></svg>`;
     return `<span class="shop-blue-cover__capacity" data-shop-cover-role="${role}"><bdi class="shop-blue-cover__number">${count}</bdi><span class="shop-blue-cover__caption"><bdi class="shop-blue-cover__label${labelClass}">${escapeHtml(label)}</bdi>${icon}</span></span>`;
   }).join("");
 
   return `<div class="shop-blue-cover" dir="ltr" lang="${locale}">
-          <img class="shop-blue-cover__illustration" src="${artwork}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async" />
+          <img class="shop-blue-cover__illustration" src="${coverArtwork(product)}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async" />
           <img class="shop-blue-cover__device" src="${device.image}" width="${device.width}" height="${device.height}" alt="" loading="${first ? "eager" : "lazy"}" decoding="async"${first ? ' fetchpriority="high"' : ""} />
           <div class="shop-blue-cover__capacities">${capacities}</div>
         </div>`;
@@ -401,9 +409,9 @@ function render3dButton(product, copy) {
   return `<button type="button" class="shop-3d-button" data-shop-3d="${product.id}" data-shop-3d-assets='${JSON.stringify(assets)}' aria-label="${copy.view3dLabel}" aria-haspopup="dialog">${CUBE_ICON}<span>${copy.view3d}</span></button>`;
 }
 
-// Each product photo opens the full-screen viewer (js/shop-page.js).
-function renderZoom(image, index, label) {
-  return `<button type="button" class="shop-zoom" data-shop-zoom="${index}" aria-label="${escapeHtml(label)}" aria-haspopup="dialog">${image}${ZOOM_ICON}</button>`;
+// Gallery media opens in the full-screen viewer (js/shop-page.js).
+function renderZoom(media, index, label) {
+  return `<button type="button" class="shop-zoom" data-shop-zoom="${index}" aria-label="${escapeHtml(label)}" aria-haspopup="dialog">${media}${ZOOM_ICON}</button>`;
 }
 
 function renderViewer(product, copy, count) {
@@ -418,15 +426,20 @@ function renderViewer(product, copy, count) {
   return `<dialog class="shop-viewer" aria-label="${product.name}" data-3d-hint="${copy.view3dHint}" data-3d-loading="${copy.view3dLoading}" data-3d-error="${copy.view3dError}" data-3d-retry="${copy.view3dRetry}" data-3d-label="${copy.view3dModel}: ${product.name}" data-3d-unit="${copy.view3dUnit}"><div class="shop-viewer__stage"></div><p class="shop-viewer__note">${copy.illustration}</p><button type="button" class="shop-viewer__close" aria-label="${copy.zoomClose}">${CLOSE_ICON}</button>${nav}<div class="shop-viewer__tools">${mode}<button type="button" class="shop-viewer__dimensions" aria-pressed="true" hidden>${RULER_ICON}<span>${copy.view3dDimensions}</span></button></div><button type="button" class="shop-viewer__reset" hidden>${RESET_ICON}<span>${copy.view3dReset}</span></button><p class="shop-viewer__hint"><span class="shop-viewer__hint-text" role="status" aria-live="polite">${copy.zoomHint}</span>${count > 1 ? '<span class="shop-viewer__count-wrap"> · <span class="shop-viewer__count" dir="ltr"></span></span>' : ""}</p></dialog>`;
 }
 
-function renderGallery(product, copy) {
+function renderGallery(product, line, locale, copy) {
   const overview = product.shutter ? SHUTTER_APP_MEDIA : product;
   const overviewAlt = product.shutter ? copy.shutterAppAlt : copy.overviewAlt;
   const enclosure = product.shutter ? product : { image: product.secondary, width: 1254, height: 1254 };
   const enclosureAlt = product.shutter ? copy.shutterAlt : copy.imageAlt;
+  const labels = shopCoverLabels(locale);
+  const capacities = coverCapacities(line, locale, labels).map(({ label, count }) =>
+    `<span><strong>${count}</strong> <bdi>${escapeHtml(label)}</bdi></span>`).join("");
+  const artwork = `<span class="shop-gallery-illustration" dir="ltr" lang="${locale}"><img src="${coverArtwork(product)}" alt="" loading="lazy" decoding="async" /><span class="shop-gallery-illustration__limits">${capacities}</span></span>`;
   return `<div class="shop-product-gallery">
     <div class="shop-product-gallery__main">${renderZoom(renderMedia(overview, overviewAlt, true), 0, `${copy.zoom} · ${overviewAlt}`)}${render3dButton(product, copy)}</div>
     <div class="shop-product-gallery__thumbnails">
       <div class="shop-product-gallery__secondary">${renderZoom(renderMedia(enclosure, enclosureAlt), 1, `${copy.zoom} · ${enclosureAlt}`)}</div>
+      <div class="shop-product-gallery__secondary shop-product-gallery__secondary--illustration">${renderZoom(artwork, 2, `${copy.zoom} · ${labels.artwork}`)}</div>
     </div>
     <p class="shop-product-gallery__note">${copy.illustration}</p>
   </div>`;
@@ -485,7 +498,7 @@ export function getShopPageContent(locale, productId = null) {
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
-        ${renderGallery(product, copy)}
+        ${renderGallery(product, line, locale, copy)}
         <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
           ${benefits}
@@ -496,7 +509,7 @@ export function getShopPageContent(locale, productId = null) {
           ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
           <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>
-        ${renderViewer(product, copy, 2)}
+        ${renderViewer(product, copy, 3)}
       </article>`,
   };
 }
