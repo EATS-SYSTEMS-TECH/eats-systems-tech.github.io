@@ -31,11 +31,11 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
   { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
-  { id: "wifigate-999", line: "generic", code: "ALL", name: "WIFIGATE ALL", accent: "#3155a6", ...CONTROLLER_MEDIA },
+  { id: "wifigate-999", slug: "wifigate-all", line: "generic", code: "ALL", name: "WIFIGATE ALL", accent: "#3155a6", ...CONTROLLER_MEDIA },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
-export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id }) => `shop/${id}`)];
+export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) => `shop/${slug}`)];
 
 // The former generic product page; it now forwards to the shop in every language.
 export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
@@ -110,7 +110,8 @@ const LINES = {
       summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
       limits: ["20 מנהלים", "999 משתמשים"],
-      benefits: ["פותחים כניסות תואמות מהאפליקציה של WIFIGATE.", "מפעילים Auto Open במערכות תואמות.", "משתפים קישורי גישה מתוזמנים לאורחים עם הוראות הגעה.", "מנהלים את המערכות מרחוק עם מנוי WIFIGATE Manager לבחירה."],
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "תשלום חד־פעמי, דמי מנוי לא חובה."],
       compatibility: "WIFIGATE ALL תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
     rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "לתריסי גלילה בחנויות, במחסנים או בבתי מלאכה.",
       showHeadlineInCatalog: true,
@@ -196,7 +197,7 @@ const COPY = {
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const localePath = (locale, suffix = "") => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/${suffix ? `${suffix}/` : ""}`;
-const productPath = (locale, id) => localePath(locale, `shop/${id}`);
+const productPath = (locale, { id, slug = id }) => localePath(locale, `shop/${slug}`);
 
 // The main detail image and the first listing card load at high priority.
 function renderMedia({ image, width, height }, alt, eager = false) {
@@ -276,7 +277,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
     ? `<p class="shop-product-card__description${descriptionClass}">${headline}</p>${useChecklist ? renderAllInOneSummary(line) : ""}`
     : "";
   const cardCopy = category + description;
-  const href = productPath(locale, product.id);
+  const href = productPath(locale, product);
   const coverLabels = shopCoverLabels(locale);
   const slides = [
     { label: coverLabels.artwork, html: renderBlueCover(product, line, locale, coverLabels, first), className: " shop-product-card__slide--blue-cover" },
@@ -459,7 +460,7 @@ function renderAccordion(title, content, { open = false } = {}) {
 
 export function getShopPageContent(locale, productId = null) {
   const copy = COPY[locale === "he" ? "he" : "en"];
-  const entry = productId === null ? null : SHOP_PRODUCTS.find(({ id }) => id === productId);
+  const entry = productId === null ? null : SHOP_PRODUCTS.find(({ id, slug }) => id === productId || slug === productId);
   if (productId !== null && !entry) throw new Error(`Unknown shop product: ${productId}`);
   const contentLang = locale === "he" ? "he" : "en";
   if (!entry) {

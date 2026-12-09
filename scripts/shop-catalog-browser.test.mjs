@@ -19,7 +19,8 @@ const detailPhotoPaths = (product) => product === shutter
   : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
 
 function shopPath(locale, product) {
-  return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
+  const slug = product === "wifigate-999" ? "wifigate-all" : product;
+  return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${slug ? `${slug}/` : ""}`;
 }
 
 async function openShop(browser, origin, locale, width, product, { touch = false } = {}) {

@@ -30,7 +30,10 @@ const hostHidden = isPageHidden("wifigate-host");
 const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "wifigate-host"];
 const routes = [null, ...products];
 const hrefLang = (locale) => locale === "fil" ? "tl" : locale;
-const routePath = (locale, product = null) => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${product ? `${product}/` : ""}`;
+const routePath = (locale, product = null) => {
+  const slug = product === "wifigate-999" ? "wifigate-all" : product;
+  return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${slug ? `${slug}/` : ""}`;
+};
 const detailPhotoPaths = (product) => product === "wifigate-roller-shutter"
   ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp"]
   : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
@@ -84,7 +87,19 @@ test("The general-use controller retains its scope and its Hebrew card uses the 
     }
     const note = detail(".shop-product-info__description + .shop-all-in-one-exception");
     assert.equal(note.text(), locale === "he" ? `* ${exception}` : "");
-    assert.equal(detail(".shop-product-info__benefits.shop-checklist > li").length, 4);
+    const benefits = detail(".shop-product-info__benefits.shop-checklist > li");
+    if (locale === "he") {
+      assert.deepEqual(benefits.map((_, item) => detail(item).text()).get(), [
+        "חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.",
+        "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.",
+        "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.",
+        "תשלום חד־פעמי, דמי מנוי לא חובה.",
+        "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
+      ]);
+      assert.ok(detail(".shop-product-info__benefits + #shop-local-opening-note").length);
+    } else {
+      assert.equal(benefits.length, 4);
+    }
   }
 });
 
@@ -429,10 +444,12 @@ test('sitemap includes the translated catalog and all product pages without Engl
     assert.equal(urls.includes(origin + routePath(code, product)), ['en', 'he'].includes(code));
   }
   for (const {code} of SITE_LANGUAGES) assert.equal(urls.includes(origin + routePath(code, "wifigate")), false, "The retired product page leaves the sitemap");
+  assert.ok(!urls.some(url => url.endsWith("/shop/wifigate-999/")), "The old ALL address leaves the sitemap");
 });
 
 test('the renderer lists the current product lines and excludes retired products', () => {
   assert.deepEqual(SHOP_PRODUCTS.map(({ id }) => id), products);
+  assert.equal(getShopPageContent("he", "wifigate-all").product.id, "wifigate-999");
   assert.deepEqual(SHOP_PRODUCTS.map(({ name }) => name), products.map((product) => names[product]));
   assert.deepEqual(RETIRED_SHOP_PAGE_KEYS, ["shop/wifigate"]);
   assert.throws(() => getShopPageContent("en", "wifigate"), /Unknown shop product/, "The old generic product id is gone");
