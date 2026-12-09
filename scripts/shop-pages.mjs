@@ -46,7 +46,8 @@ const LINES = {
     privateHome: { tag: "For private homes", headline: "Come home. Your entrance opens automatically.",
       audience: "Your home gate opens by itself as you arrive, for everyone in the household, and for unlimited guests by link. No remote copies or SIM at the gate. No required subscription fees.",
       limits: ["20 admins", "20 users", "Unlimited guests"],
-      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "One-time payment. No required subscription fees.", "No cellular service, Wi-Fi, or reception needed at the entrance."] },
+      localOpening: true,
+      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "One-time payment. No required subscription fees."] },
     building: { tag: "For residential buildings", headline: "The committee stops copying remotes.",
       audience: "Residents can use the building’s systems from their phones. There is one payment per system, with no SIM and no per-resident charge.",
       limits: ["20 admins", "1,000 users", "Unlimited guests"],
@@ -80,12 +81,14 @@ const LINES = {
       showHeadlineInCatalog: true,
       audience: "השער של הבית נפתח לבד כשאתם מגיעים, כשהטלפון בכיס, לכל בני הבית. אורחים נכנסים בקישור, ללא הגבלה.",
       limits: ["20 מנהלים", "20 משתמשים", "אורחים ללא הגבלה"],
-      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "תשלום חד־פעמי, דמי מנוי לא חובה.", "אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה."] },
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "תשלום חד־פעמי, דמי מנוי לא חובה."] },
     building: { tag: "לבנייני מגורים", headline: "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
       showHeadlineInCatalog: true,
       audience: "הדיירים פותחים את הלובי או החניון בלחיצה בטלפון, או אוטומטית כשהוא בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
       limits: ["20 מנהלים", "1,000 משתמשים", "אורחים ללא הגבלה"],
-      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "מזמינים דיירים חדשים בקלות דרך האפליקציה.", "אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה."] },
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
     sensitiveArea: { tag: "לחדרים מוגבלי גישה", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
       showHeadlineInCatalog: true,
       audience: "לחדר שבו חייבים לדעת מי נכנס: רק מי שאישרתם בשמו, יומן פתיחות וסירובים והגדרת גישה מקומית שעובדת גם כשהרשת נופלת.",
@@ -96,7 +99,8 @@ const LINES = {
       showHeadlineInCatalog: true,
       audience: "העובדים פותחים את דלת המשרד או את שער החניון בלחיצה בטלפון, או אוטומטית כשהוא בכיס. תשלום חד־פעמי למערכת, בלי צורך בתגים וללא עלות לעובדים.",
       limits: ["20 מנהלים", "990 משתמשים", "מבקרים ללא הגבלה"],
-      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף מבקרים בקוד הכניסה לעסק.", "בלחיצת כפתור שולחים למועמדים, ללקוחות, לספקים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "מזמינים עובדים בקישור ומסירים הרשאות דרך האפליקציה.", "צוות הקבלה יכול להזמין מבקרים אם ניתנה לו הרשאה.", "ביומן המבקרים רואים מי הגיע ומי הזמין אותו.", "אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה."] },
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף מבקרים בקוד הכניסה לעסק.", "בלחיצת כפתור שולחים למועמדים, ללקוחות, לספקים ולשליחים קישור עם הוראות הגעה ותוקף לבחירתכם.", "מזמינים עובדים בקישור ומסירים הרשאות דרך האפליקציה.", "צוות הקבלה יכול להזמין מבקרים אם ניתנה לו הרשאה.", "ביומן המבקרים רואים מי הגיע ומי הזמין אותו."] },
     stay: { tag: "לאירוח: צימרים ודירות נופש", headline: "לצימרים, לדירות נופש או לבתי הארחה.",
       showHeadlineInCatalog: true,
       audience: "כל הזמנה מקבלת קישור כניסה לימי השהות שלה, עם הוראות הגעה. בלי מסירת מפתחות, בלי כספת קוד ובלי לחכות לאורח בלילה.",
@@ -122,6 +126,8 @@ const COPY = {
     products: "6 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
     soldOut: soldOutLabel("en"),
+    localOpeningBenefit: "Local opening at the entrance does not require cellular service, Wi-Fi, or reception.",
+    managerWifi: "For remote control and management through WIFIGATE Manager, connect the system to a Wi-Fi network.",
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", planTitle: "Choose a plan", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
     shutterAppAlt: "The WIFIGATE Roller shutter panel beside the WIFIGATE mobile app",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
@@ -153,6 +159,8 @@ const COPY = {
     products: "6 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
     soldOut: soldOutLabel("he"),
+    localOpeningBenefit: "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
+    managerWifi: "לשליטה ולניהול מרחוק דרך WIFIGATE Manager, יש לחבר את המערכת לרשת Wi‑Fi.",
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", planTitle: "בחרו מסלול", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת תצוגת תלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
     shutterAppAlt: "לוח WIFIGATE לתריסי גלילה לצד האפליקציה בטלפון",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
@@ -338,7 +346,7 @@ function renderBusiness(locale, copy) {
 function renderPlanPicker(locale, copy) {
   const plans = [
     { value: "", title: copy.planNone, text: copy.planNoneText },
-    { value: "wifigate-manager", title: copy.planManager, text: copy.planManagerText, page: "wifigate-manager" },
+    { value: "wifigate-manager", title: copy.planManager, text: `${copy.planManagerText} ${copy.managerWifi}`, page: "wifigate-manager" },
     { value: "wifigate-host", title: copy.planHost, text: copy.planHostText, page: "wifigate-host" },
   ].filter(({ page }) => showHostInShop || page !== "wifigate-host");
   return `<fieldset class="shop-plan-picker" data-shop-plan><legend>${copy.planTitle}</legend>${plans.map(({ value, title, text, page }, index) =>
@@ -431,7 +439,13 @@ export function getShopPageContent(locale, productId = null) {
   const headline = line.headline ? `<p class="shop-product-info__headline">${line.headline}</p>` : "";
   const limits = usageWithLimits ? [line.tag, ...line.limits] : line.limits;
   const checklistClass = allInOne ? " shop-checklist" : "";
-  const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  const localOpeningBenefit = line.localOpening
+    ? `<li aria-describedby="shop-local-opening-note">${copy.localOpeningBenefit}<sup aria-hidden="true">*</sup></li>`
+    : "";
+  const localOpeningNote = line.localOpening
+    ? `<p id="shop-local-opening-note"><small><span aria-hidden="true">*</span> ${copy.managerWifi}</small></p>`
+    : "";
+  const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
   // An offline line takes no subscription, so it has no plan to choose.
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
   const accordions = shutter
