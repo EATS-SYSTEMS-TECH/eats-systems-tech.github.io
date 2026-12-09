@@ -80,8 +80,10 @@ test("The general-use controller retains its scope and its Hebrew card uses the 
     }
     for (const scope of scopes) {
       assert.equal(scope.clone().children().remove().end().text(), summary);
-      assert.equal(scope.children("span").text(), exception);
+      assert.equal(scope.children("span").text(), locale === "en" ? exception : "");
     }
+    const note = detail(".shop-product-info__description + .shop-all-in-one-exception");
+    assert.equal(note.text(), locale === "he" ? `* ${exception}` : "");
     assert.equal(detail(".shop-product-info__benefits.shop-checklist > li").length, 4);
   }
 });

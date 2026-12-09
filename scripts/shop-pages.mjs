@@ -258,8 +258,8 @@ function renderLineArt(product) {
   return `<span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>`;
 }
 
-function renderAllInOneSummary(line) {
-  return `<p class="shop-all-in-one-summary">${line.summary}<span>${line.exception}</span></p>`;
+function renderAllInOneSummary(line, inlineException = true) {
+  return `<p class="shop-all-in-one-summary">${line.summary}${inlineException ? `<span>${line.exception}</span>` : ""}</p>`;
 }
 
 // The blue cover leads, followed by the product line artwork.
@@ -474,6 +474,9 @@ export function getShopPageContent(locale, productId = null) {
   const { shutter } = product, line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
   const usageWithLimits = allInOne && locale === "he";
+  const exceptionNote = allInOne && locale === "he"
+    ? `<p class="shop-all-in-one-exception"><small><span aria-hidden="true">*</span> ${line.exception}</small></p>`
+    : "";
   const soldOut = cartProduct(product.id)?.soldOut;
   const category = usageWithLimits ? "" : `<p class="shop-product-info__category">${line.tag}</p>`;
   const headline = line.headline ? `<p class="shop-product-info__headline">${line.headline}</p>` : "";
@@ -499,7 +502,7 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line) : ""}<p class="shop-product-info__description">${line.audience}</p>${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line, !exceptionNote) : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList(`shop-product-card__facts shop-product-info__limits${checklistClass}`, limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
