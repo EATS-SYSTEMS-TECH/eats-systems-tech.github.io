@@ -239,6 +239,7 @@ test("shop renderer provides usable catalog and product content before any JavaS
 });
 
 for (const { code: locale } of SITE_LANGUAGES) {
+  const sharedSpecs = cheerio.load(getShopPageContent(locale, "wifigate-all").main)(".shop-specs").html();
   for (const product of routes) {
     const pathname = routePath(locale, product);
     test(`generated shop contract: ${pathname}`, async () => {
@@ -375,6 +376,15 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(detail.attr("data-product"), product);
         assert.equal(detail.find("h1").text().trim(), names[product]);
         assert.ok(detail.find("details.shop-accordion").length >= 2, "Details expose meaningful native disclosure sections");
+        const specs = detail.find(".shop-specs").closest("details.shop-accordion");
+        assert.equal(specs.length, 1, "The product has a technical specifications disclosure");
+        assert.equal(specs.is("[open]"), false, "Technical specifications start collapsed");
+        if (controllers.includes(product)) {
+          assert.equal(specs.find(".shop-specs > div").length, 5);
+          assert.equal(specs.find(".shop-specs").html(), sharedSpecs, "Single-controller products share the same hardware specifications");
+        } else {
+          assert.equal(specs.find(".shop-specs > div").length, 8, "The two-controller shutter has its own specifications");
+        }
         const headline = detail.find(".shop-product-info__headline").text().trim();
         const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;
         if (location) assert.equal(headline, location);

@@ -155,8 +155,8 @@ const COPY = {
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", rfTitle: "Remote support", rfIntro: "Add RF remotes alongside the app.", rfNone: "Without remote support", rfNoneText: "The system opens from the WIFIGATE app.", rfWith: "With 433.92MHz remote support", rfWithText: "Learns digital RF remotes.", rfDetails: "About remote learning", planTitle: "Choose a plan", planIntro: "The app alone, or browser management too.", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
     shutterAppAlt: "The WIFIGATE Roller shutter panel beside the WIFIGATE mobile app",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
-    gateSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Remote receiver", "433.92MHz, digital RF remote pairing"], ["Connections", "Screw terminals · USB Type‑C"], ["Users", ""], ["Guest invites", "Unlimited"], ["History", "Latest 1,000 events"], ["Scheduled events", "Up to 50"], ["Subscription", "Not required · one-time purchase"]],
-    slidesLabel: "Product images", slideLine: "Line design", usersLabel: "Users", subscriptionLabel: "Subscription", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
+    controllerSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Connections", "Screw terminals · USB Type‑C"]],
+    slidesLabel: "Product images", slideLine: "Line design", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Press and hold the button"], ["Safety", "Open and close cannot run together; releasing the button releases the command"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
     shutterOverview: "Bring your business's electric roller shutters into the WIFIGATE app. A dedicated controller, installed inside the business, lets you open and close the shutter from your phone.",
     featureShutter1: "Open and close the electric roller shutters of shops, warehouses and industrial buildings from the WIFIGATE app.",
@@ -188,8 +188,8 @@ const COPY = {
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", rfTitle: "תמיכה בשלט", rfIntro: "אפשר להוסיף שלטי RF לצד האפליקציה.", rfNone: "בלי תמיכה בשלט", rfNoneText: "המערכת נפתחת מאפליקציית WIFIGATE.", rfWith: "עם תמיכה בשלט 433.92MHz", rfWithText: "למידת שלטי RF דיגיטליים.", rfDetails: "על למידת שלטים", planTitle: "בחרו מסלול", planIntro: "אפליקציה בלבד, או גם ניהול מהדפדפן.", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת תצוגת תלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
     shutterAppAlt: "לוח WIFIGATE לתריסי גלילה לצד האפליקציה בטלפון",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
-    gateSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["מקלט שלטים", "433.92MHz, למידת שלטי RF דיגיטליים"], ["חיבורים", "מחברי הברגה · USB Type‑C"], ["משתמשים", ""], ["הזמנות אורח", "ללא הגבלה"], ["היסטוריה", "1,000 אירועי הגישה האחרונים"], ["אירועים מתוזמנים", "עד 50"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
-    slidesLabel: "תמונות המוצר", slideLine: "עיצוב הקו", usersLabel: "משתמשים", subscriptionLabel: "מנוי", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
+    controllerSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["חיבורים", "מחברי הברגה · USB Type‑C"]],
+    slidesLabel: "תמונות המוצר", slideLine: "עיצוב הקו", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לוחצים ומחזיקים את הלחצן"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור הלחצן משחרר את הפקודה"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     shutterOverview: "מחברים את תריסי הגלילה החשמליים של העסק לאפליקציית WIFIGATE. בקר ייעודי, שמותקן בתוך העסק, מאפשר לפתוח ולסגור את התריס מהטלפון.",
     featureShutter1: "פותחים וסוגרים תריסי גלילה חשמליים של חנויות, מחסנים ומבני תעשייה דרך אפליקציית WIFIGATE.",
@@ -364,19 +364,6 @@ function renderCatalog(locale, copy) {
   const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
     <section class="shop-shutters" aria-labelledby="shop-shutters-title"><div class="shop-divider"><h2 id="shop-shutters-title"><span>${copy.shuttersEyebrow}</span></h2></div><div class="shop-grid">${shutters.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
-}
-
-// The controller specifications, with this line's user limits and, for an
-// offline line, no subscription.
-function lineSpecs(copy, product, line) {
-  const rows = product.line === "generic"
-    ? copy.gateSpecs.filter(([label]) => label === copy.usersLabel || label === copy.subscriptionLabel)
-    : copy.gateSpecs;
-  return rows.map(([label, value, ltr]) => {
-    if (label === copy.usersLabel) return [label, `${line.limits[0]} · ${line.limits[1]}`];
-    if (label === copy.subscriptionLabel && line.note) return [label, line.note];
-    return [label, value, ltr];
-  });
 }
 
 // Each subscription is marked by its initial: a large outline letter, cropped
@@ -561,9 +548,10 @@ export function getShopPageContent(locale, productId = null) {
   const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => renderProductBenefit(item, locale)).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
   // An offline line takes no subscription, so it has no plan to choose.
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
+  const specifications = renderAccordion(copy.specs, renderSpecs(shutter ? copy.shutterSpecs : copy.controllerSpecs));
   const accordions = shutter
-    ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${renderAccordion(copy.specs, renderSpecs(copy.shutterSpecs), { open: true })}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
-    : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
+    ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${specifications}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
+    : `${specifications}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
     title: `${product.name} | ${copy.productTitle || (locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop")}`,
     description: `${line.audience} ${soldOut ? `${copy.soldOut}.` : copy.stockNote}`,

@@ -461,8 +461,9 @@ test("product keyboard navigation, native accordions and deep-route header cart 
   for (const locale of ["en", "he"]) {
     const { page, context, pageErrors, localFailures, writes } = await openShop(browser, origin, locale, 390, "wifigate-roller-shutter");
     try {
-      const summary = page.locator("details.shop-accordion > summary").first();
+      const summary = page.locator("details.shop-accordion").filter({ has: page.locator(".shop-specs") }).locator("summary");
       const before = await summary.evaluate((element) => element.parentElement.open);
+      assert.equal(before, false, "Technical specifications start collapsed");
       await summary.focus();
       await page.keyboard.press("Enter");
       assert.equal(await summary.evaluate((element) => element.parentElement.open), !before);

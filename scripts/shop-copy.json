@@ -162,10 +162,10 @@
       "compatibility": "Instalación y compatibilidad",
       "availability": "Cómo ordenar",
       "specs": "especificaciones técnicas",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Enclusión",
-          "La cuenca ABS"
+          "Carcasa",
+          "Caja de ABS"
         ],
         [
           "Dimensiones",
@@ -173,7 +173,7 @@
           true
         ],
         [
-          "Introducción de potencia",
+          "Tensión de alimentación",
           "12–24V",
           true
         ],
@@ -183,38 +183,12 @@
           true
         ],
         [
-          "Remote recipientes",
-          "433.92MHz, par de RF digital a distancia"
-        ],
-        [
-          "conexiones",
-          "Los terminales de escrevo · USB Type‑C"
-        ],
-        [
-          "Usuarios",
-          ""
-        ],
-        [
-          "Invitación invitada",
-          "Inlimitado"
-        ],
-        [
-          "Historia",
-          "Últimas 1,000 eventos"
-        ],
-        [
-          "Eventos programados",
-          "Hasta el día 50"
-        ],
-        [
-          "Subscripción",
-          "No es necesario; compra de un solo tiempo"
+          "Conexiones",
+          "Bornes de tornillo · USB Type‑C"
         ]
       ],
       "slidesLabel": "Imágenes de producto",
       "slideLine": "Diseño de línea",
-      "usersLabel": "Usuarios",
-      "subscriptionLabel": "Subscripción",
       "linesHeading": "Líneas de producto",
       "shuttersEyebrow": "Para los roller business",
       "benefitsLabel": "El destacamiento",
@@ -496,18 +470,18 @@
       "compatibility": "Installation et compatibilité",
       "availability": "Comment commander",
       "specs": "spécifications techniques",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
           "Boîtier",
-          "Boîte ABS"
+          "Boîtier en ABS"
         ],
         [
-          "Dimension",
+          "Dimensions",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Introduction de puissance",
+          "Tension d’alimentation",
           "12–24V",
           true
         ],
@@ -517,38 +491,12 @@
           true
         ],
         [
-          "Remote Receiver",
-          "433.92MHz, couplage à distance RF numérique"
-        ],
-        [
           "Connexions",
-          "Les terminaux de l'escalier · USB Type‑C"
-        ],
-        [
-          "Utilisateurs",
-          ""
-        ],
-        [
-          "invités invités",
-          "Il est illimité"
-        ],
-        [
-          "Histoire",
-          "Les derniers 1,000 événements"
-        ],
-        [
-          "Evénements programmés",
-          "Jusqu’à 50"
-        ],
-        [
-          "souscription",
-          "Pas besoin d’achat à une seule fois"
+          "Bornes à vis · USB Type‑C"
         ]
       ],
       "slidesLabel": "Images de produit",
       "slideLine": "Le design de ligne",
-      "usersLabel": "Utilisateurs",
-      "subscriptionLabel": "souscription",
       "linesHeading": "Lignes de produits",
       "shuttersEyebrow": "Pour les roulettes de business",
       "benefitsLabel": "Les hauts",
@@ -830,59 +778,33 @@
       "compatibility": "Installation & Kompatibilität",
       "availability": "Wie man bestellen",
       "specs": "Technische Spezifikationen",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Inklusion",
-          "ABS Box"
+          "Gehäuse",
+          "ABS-Gehäuse"
         ],
         [
-          "Dimensionen",
+          "Abmessungen",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power Einträge",
+          "Versorgungsspannung",
           "12–24V",
           true
         ],
         [
-          "Verbindungsfähigkeit",
+          "Konnektivität",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Entfernung Empfänger",
-          "433.92MHz, digitaler RF-Remote Pairing"
-        ],
-        [
-          "Verbindungen",
-          "Schraubterminals · USB Type‑C"
-        ],
-        [
-          "Benutzer",
-          ""
-        ],
-        [
-          "Gäste eingeladen",
-          "Unbegrenzt"
-        ],
-        [
-          "Geschichte",
-          "Neueste 1,000 Ereignisse"
-        ],
-        [
-          "geplante Veranstaltungen",
-          "bis zu 50"
-        ],
-        [
-          "Unterschrift",
-          "Nicht erforderlich · Einmalige Einkauf"
+          "Anschlüsse",
+          "Schraubklemmen · USB Type‑C"
         ]
       ],
       "slidesLabel": "Produktbilder",
       "slideLine": "Line Design",
-      "usersLabel": "Benutzer",
-      "subscriptionLabel": "Unterschrift",
       "linesHeading": "Produktlinien",
       "shuttersEyebrow": "Für Business Roller Schalter",
       "benefitsLabel": "Im Überblick",
@@ -1164,59 +1086,33 @@
       "compatibility": "Installatie & compatibiliteit",
       "availability": "Hoe te bestellen",
       "specs": "Technische specificaties",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Inclusie",
-          "ABS Boek"
+          "Behuizing",
+          "ABS-behuizing"
         ],
         [
-          "Dimensies",
+          "Afmetingen",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power Input",
+          "Voedingsspanning",
           "12–24V",
           true
         ],
         [
-          "Connectiviteit",
+          "Draadloze verbindingen",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote ontvangers",
-          "433.92MHz, digitale RF afstandsbediening"
-        ],
-        [
-          "verbindingen",
-          "De afdaling van de terminals USB Type‑C"
-        ],
-        [
-          "Gebruikers",
-          ""
-        ],
-        [
-          "Gasten uitnodigen",
-          "onbeperkt"
-        ],
-        [
-          "Geschiedenis",
-          "De laatste 1,000 gebeurtenissen"
-        ],
-        [
-          "geplande gebeurtenissen",
-          "Tot op de dag van de zwangerschap 50"
-        ],
-        [
-          "ondertekening",
-          "Niet vereist; eenmalig aankoop"
+          "Aansluitingen",
+          "Schroefklemmen · USB Type‑C"
         ]
       ],
       "slidesLabel": "Product afbeeldingen",
       "slideLine": "Line Design",
-      "usersLabel": "Gebruikers",
-      "subscriptionLabel": "ondertekening",
       "linesHeading": "Productenlijnen",
       "shuttersEyebrow": "Voor business roller sluiten",
       "benefitsLabel": "In het kort",
@@ -1498,10 +1394,10 @@
       "compatibility": "Installazione e compatibilità",
       "availability": "Come ordinare",
       "specs": "Specifiche tecniche",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Chiusura",
-          "La scatola ABS"
+          "Involucro",
+          "Custodia in ABS"
         ],
         [
           "Dimensioni",
@@ -1509,48 +1405,22 @@
           true
         ],
         [
-          "Introduzione di potenza",
+          "Tensione di alimentazione",
           "12–24V",
           true
         ],
         [
-          "connettività",
+          "Connettività",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote ricevitore",
-          "433.92MHz, coppia Remote RF digitale"
-        ],
-        [
-          "connessioni",
-          "Il termine di scorrimento USB Type‑C"
-        ],
-        [
-          "Utente",
-          ""
-        ],
-        [
-          "Invito ospite",
-          "Il limite"
-        ],
-        [
-          "Storia",
-          "Ultimi 1,000 eventi"
-        ],
-        [
-          "Eventi programmati",
-          "fino a 50"
-        ],
-        [
-          "Sottoscrizione",
-          "Non richiesto · acquisto di un'unica volta"
+          "Collegamenti",
+          "Morsetti a vite · USB Type‑C"
         ]
       ],
       "slidesLabel": "Immagini di prodotto",
       "slideLine": "Linee di design",
-      "usersLabel": "Utente",
-      "subscriptionLabel": "Sottoscrizione",
       "linesHeading": "Le linee di prodotto",
       "shuttersEyebrow": "Per i business roller shutters",
       "benefitsLabel": "Alti punti",
@@ -1832,10 +1702,10 @@
       "compatibility": "Instalação e compatibilidade",
       "availability": "Como fazer a ordem",
       "specs": "especificações técnicas",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Encerramento",
-          "Caixa ABS"
+          "Caixa",
+          "Caixa em ABS"
         ],
         [
           "Dimensões",
@@ -1843,48 +1713,22 @@
           true
         ],
         [
-          "Input de potência",
+          "Tensão de alimentação",
           "12–24V",
           true
         ],
         [
-          "Conectividade",
+          "Conetividade",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remoção de receptores",
-          "433.92MHz, paragem remota digital RF"
-        ],
-        [
-          "conexões",
-          "Terminal de escavação · USB Type‑C"
-        ],
-        [
-          "Utilizadores",
-          ""
-        ],
-        [
-          "convidados convidados",
-          "Ilimitado"
-        ],
-        [
-          "História",
-          "Últimos 1,000 eventos"
-        ],
-        [
-          "Eventos programados",
-          "Até o dia 50"
-        ],
-        [
-          "Subscrição",
-          "Não é necessário · compra de uma vez"
+          "Ligações",
+          "Bornes de parafuso · USB Type‑C"
         ]
       ],
       "slidesLabel": "Imagens do produto",
       "slideLine": "Linha de Design",
-      "usersLabel": "Utilizadores",
-      "subscriptionLabel": "Subscrição",
       "linesHeading": "Linhas de Produto",
       "shuttersEyebrow": "Para os roller shutters de negócios",
       "benefitsLabel": "Alevando",
@@ -2166,10 +2010,10 @@
       "compatibility": "Instalação e compatibilidade",
       "availability": "Como fazer a ordem",
       "specs": "especificações técnicas",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Encerramento",
-          "Caixa ABS"
+          "Gabinete",
+          "Caixa de ABS"
         ],
         [
           "Dimensões",
@@ -2177,7 +2021,7 @@
           true
         ],
         [
-          "Input de potência",
+          "Tensão de alimentação",
           "12–24V",
           true
         ],
@@ -2187,38 +2031,12 @@
           true
         ],
         [
-          "Remoção de receptores",
-          "433.92MHz, paragem remota digital RF"
-        ],
-        [
-          "conexões",
-          "Terminal de escavação · USB Type‑C"
-        ],
-        [
-          "Usuários",
-          ""
-        ],
-        [
-          "convidados convidados",
-          "Ilimitado"
-        ],
-        [
-          "História",
-          "Últimos 1,000 eventos"
-        ],
-        [
-          "Eventos programados",
-          "Até o dia 50"
-        ],
-        [
-          "Subscrição",
-          "Não é necessário · compra de uma vez"
+          "Conexões",
+          "Bornes de parafuso · USB Type‑C"
         ]
       ],
       "slidesLabel": "Imagens do produto",
       "slideLine": "Linha de Design",
-      "usersLabel": "Usuários",
-      "subscriptionLabel": "Subscrição",
       "linesHeading": "Linhas de Produto",
       "shuttersEyebrow": "Para os roller shutters de negócios",
       "benefitsLabel": "Alevando",
@@ -2500,59 +2318,33 @@
       "compatibility": "Instalacja i kompatybilność",
       "availability": "Jak zamówić",
       "specs": "Specyfikacje techniczne",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Włączanie",
-          "ABS Pudełko"
+          "Obudowa",
+          "Obudowa z ABS"
         ],
         [
-          "wymiary",
+          "Wymiary",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Wkład mocy",
+          "Napięcie zasilania",
           "12–24V",
           true
         ],
         [
-          "Źródło Źródło Źródło",
+          "Łączność",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Odległy odbiorca",
-          "433.92MHz, cyfrowy RF zdalny parowanie"
-        ],
-        [
-          "połączenia",
-          "Terminal wyciekowy · USB Type‑C"
-        ],
-        [
-          "Użytkownik",
-          ""
-        ],
-        [
-          "Goście zaproszeni",
-          "Nieograniczona"
-        ],
-        [
-          "Historia",
-          "Ostatnie 1,000 wydarzenia"
-        ],
-        [
-          "Zaplanowane wydarzenia",
-          "Do 50"
-        ],
-        [
-          "subskrypcja",
-          "Nie wymagane jednorazowe zakupy"
+          "Złącza",
+          "Zaciski śrubowe · USB Type‑C"
         ]
       ],
       "slidesLabel": "Zdjęcia produktu",
       "slideLine": "Linia projektowania",
-      "usersLabel": "Użytkownik",
-      "subscriptionLabel": "subskrypcja",
       "linesHeading": "Linie produktów",
       "shuttersEyebrow": "Dla biznesowych rollerów",
       "benefitsLabel": "Podwyżki",
@@ -2834,59 +2626,33 @@
       "compatibility": "Installasjon og kompatibilitet",
       "availability": "Hvordan bestille",
       "specs": "Tekniske spesifikasjoner",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Inkludert",
-          "ABS boks"
+          "Kapsling",
+          "ABS-kapsling"
         ],
         [
-          "Dimensjoner",
+          "Mål",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power inntak",
+          "Forsyningsspenning",
           "12–24V",
           true
         ],
         [
-          "kobling",
+          "Trådløs tilkobling",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote mottagere",
-          "433.92MHz, digital RF fjernparing"
-        ],
-        [
-          "Koblinger",
-          "Skru terminal · USB Type‑C"
-        ],
-        [
-          "Brukere",
-          ""
-        ],
-        [
-          "Gjest inviterer",
-          "Ugrenset"
-        ],
-        [
-          "Historien",
-          "Siste 1,000 hendelser"
-        ],
-        [
-          "Planleggende hendelser",
-          "Opp til 50"
-        ],
-        [
-          "Abonnementsøkter",
-          "Ikke nødvendig · én gang kjøp"
+          "Tilkoblinger",
+          "Skruklemmer · USB Type‑C"
         ]
       ],
       "slidesLabel": "Produktbilder",
       "slideLine": "Utforming av produktserien",
-      "usersLabel": "Brukere",
-      "subscriptionLabel": "Abonnementsøkter",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "For forretningsrollers lukker",
       "benefitsLabel": "Høydepunkter",
@@ -3168,10 +2934,10 @@
       "compatibility": "Instalace a kompatibilita",
       "availability": "Jak objednat",
       "specs": "Technické specifikace",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Zavřít",
-          "ABS box"
+          "Kryt",
+          "Kryt z ABS"
         ],
         [
           "Rozměry",
@@ -3179,48 +2945,22 @@
           true
         ],
         [
-          "Power vstup",
+          "Napájecí napětí",
           "12–24V",
           true
         ],
         [
-          "spojení",
+          "Bezdrátové připojení",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Dálkový příjemce",
-          "433.92MHz, digitální RF vzdálené páření"
-        ],
-        [
-          "spojení",
-          "Závodní terminály · USB Type‑C"
-        ],
-        [
-          "Uživatelé",
-          ""
-        ],
-        [
-          "Hosté pozvání",
-          "neomezené"
-        ],
-        [
-          "Historie",
-          "Poslední 1,000 události"
-        ],
-        [
-          "Plánované události",
-          "Až do 50"
-        ],
-        [
-          "Podpis",
-          "Neodpovídá - jednorázová nákup"
+          "Konektory",
+          "Šroubové svorky · USB Type‑C"
         ]
       ],
       "slidesLabel": "obrázky produktu",
       "slideLine": "Vzhled produktové řady",
-      "usersLabel": "Uživatelé",
-      "subscriptionLabel": "Podpis",
       "linesHeading": "Produktové linky",
       "shuttersEyebrow": "Pro obchodní rolety",
       "benefitsLabel": "Vysvětlení",
@@ -3502,10 +3242,10 @@
       "compatibility": "Инсталляция и совместимость",
       "availability": "Как заказать",
       "specs": "Технические спецификации",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Закрытие",
-          "ABS кутия"
+          "Корпус",
+          "Корпус из ABS-пластика"
         ],
         [
           "Размеры",
@@ -3513,48 +3253,22 @@
           true
         ],
         [
-          "Вход мощности",
+          "Напряжение питания",
           "12–24V",
           true
         ],
         [
-          "соединения",
+          "Беспроводная связь",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Удаленный приемник",
-          "433.92MHz, цифровой RF удаленный парень"
-        ],
-        [
-          "связь",
-          "Скриншоты для терминалов · USB Type‑C"
-        ],
-        [
-          "Пользователи",
-          ""
-        ],
-        [
-          "Гость приглашает",
-          "Неограничен"
-        ],
-        [
-          "История",
-          "Последние 1,000 события"
-        ],
-        [
-          "Планированные события",
-          "до 50"
-        ],
-        [
-          "Подписчик",
-          "Не требуется · однократная покупка"
+          "Подключения",
+          "Винтовые клеммы · USB Type‑C"
         ]
       ],
       "slidesLabel": "Фотографии продукта",
       "slideLine": "Линия дизайн",
-      "usersLabel": "Пользователи",
-      "subscriptionLabel": "Подписчик",
       "linesHeading": "Линия продукции",
       "shuttersEyebrow": "Для бизнес-ролеров ролеры",
       "benefitsLabel": "Высокие",
@@ -3836,10 +3550,10 @@
       "compatibility": "Інсталяція та сумісність",
       "availability": "Як замовити",
       "specs": "Технічні специфікації",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Закриття",
-          "ABS коробка"
+          "Корпус",
+          "Корпус з ABS-пластику"
         ],
         [
           "Розміри",
@@ -3847,48 +3561,22 @@
           true
         ],
         [
-          "Вхідний потужність",
+          "Напруга живлення",
           "12–24V",
           true
         ],
         [
-          "Коннективізм",
+          "Бездротовий зв’язок",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Віддалений приймач",
-          "433.92MHz, цифровий RF дистанційний пара"
-        ],
-        [
-          "Зв'язки",
-          "Скріу Термінали · USB Type‑C"
-        ],
-        [
-          "Користувачі",
-          ""
-        ],
-        [
-          "Гость запрошує",
-          "Нескінченні"
-        ],
-        [
-          "Історія",
-          "Останні 1,000 події"
-        ],
-        [
-          "Програмовані події",
-          "До 50"
-        ],
-        [
-          "підписка",
-          "Не вимагається · одноразовий закупівель"
+          "Підключення",
+          "Гвинтові клеми · USB Type‑C"
         ]
       ],
       "slidesLabel": "Фотографії продукту",
       "slideLine": "Лінія дизайну",
-      "usersLabel": "Користувачі",
-      "subscriptionLabel": "підписка",
       "linesHeading": "Продукт лінії",
       "shuttersEyebrow": "для бізнесу ролера",
       "benefitsLabel": "Підвищення",
@@ -4170,59 +3858,33 @@
       "compatibility": "Yükleme & Uyumluluk",
       "availability": "Nasıl sipariş vereceğiz",
       "specs": "Teknik Özellikler",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Kapak",
-          "ABS kutusu"
+          "Muhafaza",
+          "ABS muhafaza"
         ],
         [
-          "boyutları",
+          "Boyutlar",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Güç Girişi",
+          "Besleme gerilimi",
           "12–24V",
           true
         ],
         [
-          "Bağlantı",
+          "Kablosuz bağlantı",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "uzaktan alıcı",
-          "433.92MHz, dijital RF uzaktan çiftleşme"
-        ],
-        [
           "Bağlantılar",
-          "Çıkış terminalleri · USB Type‑C"
-        ],
-        [
-          "Kullanıcılar",
-          ""
-        ],
-        [
-          "misafirler davet",
-          "Sınırsız"
-        ],
-        [
-          "Tarih",
-          "Son 1,000 etkinlikler"
-        ],
-        [
-          "Planlanan etkinlikler",
-          "50'ye kadar"
-        ],
-        [
-          "abonelik",
-          "İhtiyaçsız · Tek seferlik satın alma"
+          "Vidalı klemensler · USB Type‑C"
         ]
       ],
       "slidesLabel": "Ürün Görüntüleri",
       "slideLine": "Line Tasarım",
-      "usersLabel": "Kullanıcılar",
-      "subscriptionLabel": "abonelik",
       "linesHeading": "Ürün Çizgisi",
       "shuttersEyebrow": "İş roller kapakları için",
       "benefitsLabel": "Yükseltme",
@@ -4504,10 +4166,10 @@
       "compatibility": "التثبيت والتوافق",
       "availability": "كيفية طلب",
       "specs": "المواصفات التقنية",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "إغلاق",
-          "ABS مربع"
+          "الغلاف",
+          "علبة من بلاستيك ABS"
         ],
         [
           "الأبعاد",
@@ -4515,48 +4177,22 @@
           true
         ],
         [
-          "قوة الدخول",
+          "جهد التغذية",
           "12–24V",
           true
         ],
         [
-          "اتصال",
+          "الاتصال اللاسلكي",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "المستلم عن بعد",
-          "433.92MHz، الرقمية RF زاوية المزوجة"
-        ],
-        [
-          "اتصالات",
-          "محطات الطريق · USB Type‑C"
-        ],
-        [
-          "المستخدمين",
-          ""
-        ],
-        [
-          "دعوة الضيوف",
-          "غير محدود"
-        ],
-        [
-          "التاريخ",
-          "آخر 1,000 الأحداث"
-        ],
-        [
-          "الأحداث المقررة",
-          "وَقَالَ الْمُسْلِمُونَ 50"
-        ],
-        [
-          "الاشتراك",
-          "لا مطلوب - شراء لمرة واحدة"
+          "التوصيلات",
+          "أطراف توصيل لولبية · USB Type‑C"
         ]
       ],
       "slidesLabel": "صور المنتج",
       "slideLine": "خط التصميم",
-      "usersLabel": "المستخدمين",
-      "subscriptionLabel": "الاشتراك",
       "linesHeading": "خطوط المنتج",
       "shuttersEyebrow": "لـ Business Roller Shutters",
       "benefitsLabel": "الارتفاع",
@@ -4838,10 +4474,10 @@
       "compatibility": "स्थापना और संगतता",
       "availability": "कैसे आदेश दें",
       "specs": "तकनीकी विनिर्देश",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "कवर",
-          "ABS बॉक्स"
+          "आवरण",
+          "ABS का बॉक्स"
         ],
         [
           "आयाम",
@@ -4849,48 +4485,22 @@
           true
         ],
         [
-          "Power इनपुट",
+          "इनपुट वोल्टेज",
           "12–24V",
           true
         ],
         [
-          "कनेक्टिविटी",
+          "वायरलेस कनेक्टिविटी",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "दूरस्थ रिसेप्टर",
-          "433.92MHz, डिजिटल आरएफ रिमोट जोड़ना"
-        ],
-        [
           "कनेक्शन",
           "स्क्रू टर्मिनल · USB Type‑C"
-        ],
-        [
-          "उपयोगकर्ता",
-          ""
-        ],
-        [
-          "मेहमानों का निमंत्रण",
-          "असीमित"
-        ],
-        [
-          "इतिहास",
-          "हाल ही में 1,000 घटनाएं"
-        ],
-        [
-          "कार्यक्रमों की योजना",
-          "और फिर भी 50"
-        ],
-        [
-          "सब्सक्रिप्शन",
-          "नहीं की जरूरत · एक बार खरीद"
         ]
       ],
       "slidesLabel": "उत्पाद छवि",
       "slideLine": "लाइन डिजाइन",
-      "usersLabel": "उपयोगकर्ता",
-      "subscriptionLabel": "सब्सक्रिप्शन",
       "linesHeading": "उत्पाद लाइन",
       "shuttersEyebrow": "व्यापार रोलर स्लॉटर्स के लिए",
       "benefitsLabel": "उन्नत",
@@ -5172,59 +4782,33 @@
       "compatibility": "ইনস্টল & সমন্বয়",
       "availability": "কীভাবে আদেশ দেয়া হয়",
       "specs": "প্রযুক্তিগত বিশেষজ্ঞ",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "আক্রমণ",
-          "ABS বক্স"
+          "আবরণ",
+          "ABS বাক্স"
         ],
         [
-          "আকার",
+          "মাত্রা",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "শক্তি প্রবেশ",
+          "ইনপুট ভোল্টেজ",
           "12–24V",
           true
         ],
         [
-          "সংযোগ",
+          "তারহীন সংযোগ",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "দূরত্বের রিপোর্ট",
-          "433.92MHz, ডিজিটাল রফ ফ্রেম প্যারিিং"
-        ],
-        [
-          "সংযোগ",
-          "সার্ভিস টার্মিনাল USB Type‑C"
-        ],
-        [
-          "ব্যবহারকারী",
-          ""
-        ],
-        [
-          "গেস্টি আমানত",
-          "অসম্ভব"
-        ],
-        [
-          "ইতিহাস",
-          "সর্বশেষ 1,000 ঘটনা"
-        ],
-        [
-          "পরিকল্পিত ঘটনা",
-          "সর্বোচ্চ ৫০টি"
-        ],
-        [
-          "Subscribe →",
-          "প্রয়োজনীয় নয় · একবার ক্রয়"
+          "সংযোগ পোর্ট",
+          "স্ক্রু টার্মিনাল · USB Type‑C"
         ]
       ],
       "slidesLabel": "পণ্য ছবি",
       "slideLine": "লাইন ডিজাইন",
-      "usersLabel": "ব্যবহারকারী",
-      "subscriptionLabel": "Subscribe →",
       "linesHeading": "পণ্য লাইন",
       "shuttersEyebrow": "ব্যবসা রোলার বন্ধক",
       "benefitsLabel": "উচ্চতা",
@@ -5506,59 +5090,33 @@
       "compatibility": "स्थापना आणि संगतता",
       "availability": "कसे आदेश देणे",
       "specs": "तकनीकी विनिर्देश",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "अवरोध",
-          "एबीएस बॉक्स"
+          "आवरण",
+          "ABS बॉक्स"
         ],
         [
-          "आकार",
+          "परिमाणे",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "पाण्याची प्रवेश",
+          "इनपुट व्होल्टेज",
           "12–24V",
           true
         ],
         [
-          "कनेक्टिविटी",
+          "वायरलेस जोडणी",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "दूरस्थ रिसेप्टर",
-          "433.92MHz, डिजिटल आरएफ रिमोट पॅरिंग"
-        ],
-        [
-          "कनेक्शन",
+          "जोडण्या",
           "स्क्रू टर्मिनल · USB Type‑C"
-        ],
-        [
-          "उपयोगकर्ता",
-          ""
-        ],
-        [
-          "मेहमान आमंत्रित",
-          "असीमित"
-        ],
-        [
-          "इतिहास",
-          "नवीनतम 1,000 घटना"
-        ],
-        [
-          "कार्यक्रम घडले",
-          "यासाठी 50"
-        ],
-        [
-          "अन्न",
-          "एक-दिवस खरीद नका"
         ]
       ],
       "slidesLabel": "उत्पादनाचा चित्र",
       "slideLine": "लाइन डिझाइन",
-      "usersLabel": "उपयोगकर्ता",
-      "subscriptionLabel": "अन्न",
       "linesHeading": "उत्पाद लाइन",
       "shuttersEyebrow": "व्यावसायिक रोलर शूटर्स",
       "benefitsLabel": "उच्च",
@@ -5840,59 +5398,33 @@
       "compatibility": "స్థాపించు & అనుకూలత అనుకూలత",
       "availability": "ఆర్డర్ చేయడం ఎలా",
       "specs": "సాంకేతిక వివరాలు సాంకేతిక వివరాలు సాంకేతిక వివరాలు",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "ఎన్క్లౌజర్ ఎన్క్లౌజర్ ఎన్క్లౌజర్",
-          "ABS బాక్స్ ABS బాక్స్ బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్ ABS బాక్స్"
+          "ఆవరణ",
+          "ABS పెట్టె"
         ],
         [
-          "మందం పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణాలు పరిమాణ",
+          "కొలతలు",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "పవర్ ఇన్పుట్ పవర్ ఇన్పుట్ పవర్ ఇన్పుట్",
+          "ఇన్‌పుట్ వోల్టేజ్",
           "12–24V",
           true
         ],
         [
-          "కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ కనెక్టివిటీ",
+          "వైర్‌లెస్ కనెక్టివిటీ",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "రిమోట్ రిసీవర్ రిమోట్ రిసీవర్ రిమోట్ రిసీవర్ రిమోట్ రిసీవర్",
-          "433.92 MHz, డిజిటల్ RF రిమోట్ పేరింగ్, డిజిటల్ RF రిమోట్ పేరింగ్"
-        ],
-        [
-          "కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్స్ కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్షన్లు కనెక్",
-          "స్క్రూ టర్మినల్స్ · USB Type‑C స్క్రూ టర్మినల్స్"
-        ],
-        [
-          "యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూ",
-          ""
-        ],
-        [
-          "అతిథి ఆహ్వానించిన అతిథిని ఆహ్వానిస్తుంది.",
-          "అపరిమితమైన డేటా."
-        ],
-        [
-          "చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చరిత్ర చ",
-          "తాజా 1,000 ఘటనలు"
-        ],
-        [
-          "షెడ్యూల్డ్ ఇవెంట్స్ షెడ్యూల్డ్ ఇవెంట్స్",
-          "50 వరకు."
-        ],
-        [
-          "సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్",
-          "అవసరం లేదు · ఒకసారి కొనుగోలు అవసరం లేదు · ఒకసారి కొనుగోలు అవసరం లేదు"
+          "కనెక్షన్‌లు",
+          "స్క్రూ టర్మినల్స్ · USB Type‑C"
         ]
       ],
       "slidesLabel": "ఉత్పత్తి చిత్రాలు ఉత్పత్తి చిత్రాలు ఉత్పత్తి చిత్రాలు",
       "slideLine": "లైన్ డిజైన్ లైన్ డిజైన్",
-      "usersLabel": "యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూజర్లు యూ",
-      "subscriptionLabel": "సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్",
       "linesHeading": "ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు",
       "shuttersEyebrow": "వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం",
       "benefitsLabel": "హైలైట్లు హైలైట్లు:",
@@ -6174,10 +5706,10 @@
       "compatibility": "安装与兼容性",
       "availability": "如何订购",
       "specs": "技术规格",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "封面",
-          "ABS 盒子"
+          "外壳",
+          "ABS 塑料外壳"
         ],
         [
           "尺寸",
@@ -6185,48 +5717,22 @@
           true
         ],
         [
-          "电源入口",
+          "输入电压",
           "12–24V",
           true
         ],
         [
-          "连接性",
+          "无线连接",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "远程接收器",
-          "433.92MHz,数字RF远程配对"
-        ],
-        [
-          "连接",
-          "斯克里夫终端 · USB Type‑C"
-        ],
-        [
-          "用户",
-          ""
-        ],
-        [
-          "客人邀请",
-          "无限"
-        ],
-        [
-          "历史",
-          "最近 1,000 条事件记录"
-        ],
-        [
-          "预定活动",
-          "至50"
-        ],
-        [
-          "订阅",
-          "未要求 · 一次购买"
+          "接口",
+          "螺钉接线端子 · USB Type‑C"
         ]
       ],
       "slidesLabel": "产品图片",
       "slideLine": "线路设计",
-      "usersLabel": "用户",
-      "subscriptionLabel": "订阅",
       "linesHeading": "产品线",
       "shuttersEyebrow": "商业轮盘关闭器",
       "benefitsLabel": "突出",
@@ -6508,59 +6014,33 @@
       "compatibility": "安裝及兼容性 安裝及兼容性",
       "availability": "如何訂購?",
       "specs": "技術規格 技術規格 技術規格",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "外殼 外殼 外殼",
-          "ABS 盒子 ABS 盒子"
+          "外殼",
+          "ABS 塑膠外殼"
         ],
         [
-          "尺寸 尺寸 尺寸",
+          "尺寸",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "電源輸入",
+          "輸入電壓",
           "12–24V",
           true
         ],
         [
-          "連接性 連接性 連接性",
+          "無線連線",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "遠程接收器 遠程接收器",
-          "433.92MHz,數位射頻遠程配對"
-        ],
-        [
-          "連接 連接 連接",
-          "螺絲端子 · USB Type‑C 螺絲端子"
-        ],
-        [
-          "用戶 用戶 用戶",
-          ""
-        ],
-        [
-          "客人邀請邀請客人。",
-          "無上限"
-        ],
-        [
-          "歷史 歷史 歷史",
-          "最近 1,000 筆事件"
-        ],
-        [
-          "預定事件 預定事件",
-          "最高可達 50 元。"
-        ],
-        [
-          "訂閱 訂閱 訂閱",
-          "不需要 · 一次性購買"
+          "介面",
+          "螺絲接線端子 · USB Type‑C"
         ]
       ],
       "slidesLabel": "產品圖片 產品圖片 產品圖片",
       "slideLine": "線條設計 線條設計",
-      "usersLabel": "用戶 用戶 用戶",
-      "subscriptionLabel": "訂閱 訂閱 訂閱",
       "linesHeading": "產品線 產品線 產品線 產品線",
       "shuttersEyebrow": "商業用戶的百葉窗，則是使用卷簾。",
       "benefitsLabel": "亮點 亮點 亮點 亮點",
@@ -6842,59 +6322,33 @@
       "compatibility": "インストール&互換性",
       "availability": "どのように注文するか",
       "specs": "技術規格",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "包装",
-          "ABSボックス"
+          "筐体",
+          "ABS樹脂製ケース"
         ],
         [
-          "サイズ",
+          "寸法",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "パワー入力",
+          "入力電圧",
           "12–24V",
           true
         ],
         [
-          "接続性",
+          "無線通信",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "遠隔受信者",
-          "433.92MHz、デジタルRFリモートパイリング"
-        ],
-        [
-          "つながり",
-          "スクリウターミナル · USB Type‑C"
-        ],
-        [
-          "ユーザー",
-          ""
-        ],
-        [
-          "ゲスト 招待",
-          "無制限"
-        ],
-        [
-          "歴史",
-          "最新の1,000件"
-        ],
-        [
-          "予定イベント",
-          "50まで"
-        ],
-        [
-          "サブスクリプション",
-          "未要求・一時購入"
+          "接続端子",
+          "ねじ式端子 · USB Type‑C"
         ]
       ],
       "slidesLabel": "製品画像",
       "slideLine": "ラインデザイン",
-      "usersLabel": "ユーザー",
-      "subscriptionLabel": "サブスクリプション",
       "linesHeading": "製品ライン",
       "shuttersEyebrow": "ビジネスロラー スイッチ",
       "benefitsLabel": "ハイライト",
@@ -7176,59 +6630,33 @@
       "compatibility": "설치 및 호환성",
       "availability": "어떻게 주문할 것인가",
       "specs": "기술적 사양",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "포장",
-          "ABS 상자"
+          "외함",
+          "ABS 케이스"
         ],
         [
-          "차원",
+          "크기",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power 입력",
+          "입력 전압",
           "12–24V",
           true
         ],
         [
-          "연결성",
+          "무선 연결",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "원격 수신자",
-          "433.92MHz, 디지털 RF 원격 커버"
-        ],
-        [
-          "연결",
-          "스크레우 터미널 · USB Type‑C"
-        ],
-        [
-          "사용자",
-          ""
-        ],
-        [
-          "손님 초대",
-          "무제한"
-        ],
-        [
-          "역사",
-          "최신 1,000 이벤트"
-        ],
-        [
-          "일정한 이벤트",
-          "50에 대한 자세한 내용"
-        ],
-        [
-          "서명",
-          "필요하지 않음 · 한 번 구매"
+          "연결 단자",
+          "나사식 단자 · USB Type‑C"
         ]
       ],
       "slidesLabel": "제품 이미지",
       "slideLine": "라인 디자인",
-      "usersLabel": "사용자",
-      "subscriptionLabel": "서명",
       "linesHeading": "제품 라인",
       "shuttersEyebrow": "비즈니스 롤러 스위치",
       "benefitsLabel": "히어로",
@@ -7510,59 +6938,33 @@
       "compatibility": "Installation og kompatibilitet",
       "availability": "Hvordan man bestiller",
       "specs": "Tekniske specifikationer",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Omslutningen",
-          "ABS boks"
+          "Kabinet",
+          "ABS-kabinet"
         ],
         [
-          "Dimensioner",
+          "Mål",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power indtastning",
+          "Forsyningsspænding",
           "12–24V",
           true
         ],
         [
-          "forbindelse",
+          "Trådløs forbindelse",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Fjern modtager",
-          "433.92MHz, digital RF fjernpasning"
-        ],
-        [
-          "Forbindelser",
-          "Skrue terminaler · USB Type‑C"
-        ],
-        [
-          "Brugere",
-          ""
-        ],
-        [
-          "Gæst inviterer",
-          "Ugrænket"
-        ],
-        [
-          "Historien",
-          "Seneste 1,000 begivenheder"
-        ],
-        [
-          "Planlagte begivenheder",
-          "Og så er det 50"
-        ],
-        [
-          "Underskrift",
-          "Ikke nødvendig · én gang køb"
+          "Tilslutninger",
+          "Skrueklemmer · USB Type‑C"
         ]
       ],
       "slidesLabel": "Produktbilleder",
       "slideLine": "Produktseriens design",
-      "usersLabel": "Brugere",
-      "subscriptionLabel": "Underskrift",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "For forretnings roller lukker",
       "benefitsLabel": "Højdepunkter",
@@ -7844,59 +7246,33 @@
       "compatibility": "Installation och kompatibilitet",
       "availability": "Hur man beställer",
       "specs": "Tekniska specifikationer",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Inkludera",
-          "ABS box"
+          "Kapsling",
+          "ABS-kapsling"
         ],
         [
-          "Dimensioner",
+          "Mått",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power Inträde",
+          "Matningsspänning",
           "12–24V",
           true
         ],
         [
-          "förbindelse",
+          "Trådlös anslutning",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote mottagare",
-          "433.92MHz, digital RF fjärrparing"
-        ],
-        [
-          "Förbindelser",
-          "Skruvterminaler · USB Type‑C"
-        ],
-        [
-          "Användare",
-          ""
-        ],
-        [
-          "Gäst inviteras",
-          "obegränsad"
-        ],
-        [
-          "historia",
-          "Senaste 1,000 händelser"
-        ],
-        [
-          "Planerade evenemang",
-          "Upp till 50"
-        ],
-        [
-          "undertecknande",
-          "Ingen begäran · en gång köpt"
+          "Anslutningar",
+          "Skruvplintar · USB Type‑C"
         ]
       ],
       "slidesLabel": "Produktbilder",
       "slideLine": "Linje Design",
-      "usersLabel": "Användare",
-      "subscriptionLabel": "undertecknande",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "För affärshändare roller",
       "benefitsLabel": "höjdpunkter",
@@ -8178,59 +7554,33 @@
       "compatibility": "Εισαγωγή & Συμβατότητα",
       "availability": "Πώς να παραγγείλετε",
       "specs": "Τεχνικές προδιαγραφές",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Κλειδαριότητα",
-          "ABS Κύπελλο"
+          "Περίβλημα",
+          "Περίβλημα από ABS"
         ],
         [
-          "διαστάσεις",
+          "Διαστάσεις",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Εισαγωγή ισχύος",
+          "Τάση τροφοδοσίας",
           "12–24V",
           true
         ],
         [
-          "Συνδεσιμότητα",
+          "Ασύρματη συνδεσιμότητα",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Απομακρυσμένος παραλήπτης",
-          "433.92MHz, ψηφιακή RF απομακρυσμένη συσχετισμός"
-        ],
-        [
           "Συνδέσεις",
-          "Τερματικά Σκρουπ · USB Type‑C"
-        ],
-        [
-          "Χρήστες",
-          ""
-        ],
-        [
-          "ΔΗΜΟΣΙΟΓΡΑΦΟΣ",
-          "Απεριόριστος"
-        ],
-        [
-          "Ιστορία",
-          "Τελευταία 1,000 γεγονότα"
-        ],
-        [
-          "Προγραμματισμένα γεγονότα",
-          "Μέχρι το 50"
-        ],
-        [
-          "Υπογραφή",
-          "Δεν απαιτείται · Εναρτημένη αγορά"
+          "Βιδωτοί ακροδέκτες · USB Type‑C"
         ]
       ],
       "slidesLabel": "Εικόνες προϊόντων",
       "slideLine": "Σχεδιασμός γραμμής",
-      "usersLabel": "Χρήστες",
-      "subscriptionLabel": "Υπογραφή",
       "linesHeading": "Σημεία προϊόντων",
       "shuttersEyebrow": "Για επιχειρηματικούς σκαλοπάτια",
       "benefitsLabel": "Υψηλός",
@@ -8512,10 +7862,10 @@
       "compatibility": "Instalare și compatibilitate",
       "availability": "Cum să comandați",
       "specs": "Specificații tehnice",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Îmbunătățire",
-          "Cutia ABS"
+          "Carcasă",
+          "Carcasă din ABS"
         ],
         [
           "Dimensiuni",
@@ -8523,48 +7873,22 @@
           true
         ],
         [
-          "Inputul de putere",
+          "Tensiune de alimentare",
           "12–24V",
           true
         ],
         [
-          "Conectivitate",
+          "Conectivitate wireless",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote receptor",
-          "433.92MHz, RF digitală de la distanță"
-        ],
-        [
-          "legături",
-          "Terminale de scurgere · USB Type‑C"
-        ],
-        [
-          "Utilizatori",
-          ""
-        ],
-        [
-          "Oaspeți invitați",
-          "nelimitat"
-        ],
-        [
-          "Istorie",
-          "Ultimele evenimente 1,000"
-        ],
-        [
-          "Evenimente programate",
-          "Încă de la 50"
-        ],
-        [
-          "Subscripție",
-          "Nu este necesar; achiziție unică"
+          "Conexiuni",
+          "Borne cu șurub · USB Type‑C"
         ]
       ],
       "slidesLabel": "Imagini de produs",
       "slideLine": "Designul liniilor",
-      "usersLabel": "Utilizatori",
-      "subscriptionLabel": "Subscripție",
       "linesHeading": "Linia de produs",
       "shuttersEyebrow": "Pentru business roller închiriere",
       "benefitsLabel": "Înălțime",
@@ -8846,59 +8170,33 @@
       "compatibility": "Instalacija i kompatibilnost",
       "availability": "Kako naručiti",
       "specs": "Tehničke specifikacije",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Završetak",
-          "ABS kutija"
+          "Kućište",
+          "Kućište od ABS-a"
         ],
         [
-          "dimenzije",
+          "Dimenzije",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power ulaznica",
+          "Napon napajanja",
           "12–24V",
           true
         ],
         [
-          "povezanost",
+          "Bežično povezivanje",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Daljinski primatelj",
-          "433.92MHz, digitalni RF daljinski par"
-        ],
-        [
-          "povezanosti",
-          "Ulaznice za kućanstvo USB Type‑C"
-        ],
-        [
-          "korisnici",
-          ""
-        ],
-        [
-          "Gosti pozivaju",
-          "neograničeno"
-        ],
-        [
-          "Povijest",
-          "Najnovije 1,000 događanja"
-        ],
-        [
-          "Planirani događaji",
-          "Do sada 50"
-        ],
-        [
-          "potpisnica",
-          "Ne zahtijevaju se; Jednom kupnja"
+          "Priključci",
+          "Vijčane stezaljke · USB Type‑C"
         ]
       ],
       "slidesLabel": "Fotografije proizvoda",
       "slideLine": "Line dizajn",
-      "usersLabel": "korisnici",
-      "subscriptionLabel": "potpisnica",
       "linesHeading": "Proizvodne linije",
       "shuttersEyebrow": "Za poslovne roller zatvaranje",
       "benefitsLabel": "Visoki",
@@ -9180,59 +8478,33 @@
       "compatibility": "Asennus ja yhteensopivuus",
       "availability": "Miten tilata",
       "specs": "Teknisiä eritelmiä",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Sulkeminen",
-          "ABS laatikko"
+          "Kotelo",
+          "ABS-kotelo"
         ],
         [
-          "ulottuvuudet",
+          "Mitat",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Voiman sisäänpääsy",
+          "Syöttöjännite",
           "12–24V",
           true
         ],
         [
-          "yhteys",
+          "Langattomat yhteydet",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Etäpääpäällikkö",
-          "433.92MHz, digitaalinen RF kauko-paristo"
-        ],
-        [
-          "yhteyksiä",
-          "Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: Lähde: L"
-        ],
-        [
-          "Käyttäjät",
-          ""
-        ],
-        [
-          "Vierailijat kutsutaan",
-          "rajoittamaton"
-        ],
-        [
-          "historiaa",
-          "Viimeisimmät 1,000 tapahtumat"
-        ],
-        [
-          "Suunniteltu tapahtuma",
-          "Ja sitten 50"
-        ],
-        [
-          "allekirjoittaminen",
-          "Ei vaadittu; yhden kerran ostettu"
+          "Liitännät",
+          "Ruuviliittimet · USB Type‑C"
         ]
       ],
       "slidesLabel": "Tuotekuvaukset",
       "slideLine": "Line suunnittelu",
-      "usersLabel": "Käyttäjät",
-      "subscriptionLabel": "allekirjoittaminen",
       "linesHeading": "Tuotelinjat",
       "shuttersEyebrow": "Liiketoiminnan rullan sulkeutuminen",
       "benefitsLabel": "Korkeat",
@@ -9514,10 +8786,10 @@
       "compatibility": "Инсталация и съвместимост",
       "availability": "Как да поръчате",
       "specs": "Технически спецификации",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Закриване",
-          "ABS кутия"
+          "Корпус",
+          "Корпус от ABS пластмаса"
         ],
         [
           "Размери",
@@ -9525,48 +8797,22 @@
           true
         ],
         [
-          "Вход на мощността",
+          "Захранващо напрежение",
           "12–24V",
           true
         ],
         [
-          "свързаност",
+          "Безжична връзка",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Далечен приемник",
-          "433.92MHz, цифров RF дистанционно двойно"
-        ],
-        [
-          "връзки",
-          "Скрий терминали · USB Type‑C"
-        ],
-        [
-          "Потребители",
-          ""
-        ],
-        [
-          "Гост покани",
-          "Неограничен"
-        ],
-        [
-          "История",
-          "Последните 1,000 събития"
-        ],
-        [
-          "Планирани събития",
-          "До момента 50"
-        ],
-        [
-          "Подписване",
-          "Не е необходимо еднократна покупка"
+          "Връзки",
+          "Винтови клеми · USB Type‑C"
         ]
       ],
       "slidesLabel": "Снимки на продукта",
       "slideLine": "Линия дизайн",
-      "usersLabel": "Потребители",
-      "subscriptionLabel": "Подписване",
       "linesHeading": "Продуктни линии",
       "shuttersEyebrow": "За бизнес ролери за затваряне",
       "benefitsLabel": "Увеличение",
@@ -9848,10 +9094,10 @@
       "compatibility": "Инсталација и компатибилност",
       "availability": "Kako da naručim",
       "specs": "Техничке спецификације",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Закључак",
-          "АБС кутија"
+          "Кућиште",
+          "Кућиште од ABS пластике"
         ],
         [
           "Димензије",
@@ -9859,48 +9105,22 @@
           true
         ],
         [
-          "Power улаз",
+          "Напон напајања",
           "12–24V",
           true
         ],
         [
-          "повезивање",
+          "Бежично повезивање",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Даљински пријемник",
-          "433.92МХз, дигитални РФ удаљени паре"
-        ],
-        [
-          "повезивање",
-          "Сцрев терминали · USB Type‑C"
-        ],
-        [
-          "корисници",
-          ""
-        ],
-        [
-          "Гост позива",
-          "Неограничено"
-        ],
-        [
-          "Историја",
-          "Последњи 1,000 догађаји"
-        ],
-        [
-          "Планирани догађаји",
-          "До 50"
-        ],
-        [
-          "претплата",
-          "Неопходно · Једнократна куповина"
+          "Прикључци",
+          "Вијчане клеме · USB Type‑C"
         ]
       ],
       "slidesLabel": "Производња слике",
       "slideLine": "Линија дизајн",
-      "usersLabel": "корисници",
-      "subscriptionLabel": "претплата",
       "linesHeading": "Производне линије",
       "shuttersEyebrow": "Za poslovne roller zatvaranje",
       "benefitsLabel": "нагласак",
@@ -10182,59 +9402,33 @@
       "compatibility": "Inštalácia a kompatibilita",
       "availability": "Ako objednať",
       "specs": "Technické špecifikácie",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "uzavretie",
-          "ABS box"
+          "Kryt",
+          "Kryt z ABS"
         ],
         [
-          "rozmery",
+          "Rozmery",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power vstup",
+          "Napájacie napätie",
           "12–24V",
           true
         ],
         [
-          "konektivita",
+          "Bezdrôtové pripojenie",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote prijímač",
-          "433.92MHz, digitálne RF vzdialené párenie"
-        ],
-        [
-          "spojenia",
-          "Závodné terminály · USB Type‑C"
-        ],
-        [
-          "Používatelia",
-          ""
-        ],
-        [
-          "hosť pozýva",
-          "neobmedzený"
-        ],
-        [
-          "História",
-          "Najnovšie 1,000 udalosti"
-        ],
-        [
-          "naplánované udalosti",
-          "Až do 50"
-        ],
-        [
-          "predplatné",
-          "Nie je potrebné · Jednorazová nákup"
+          "Konektory",
+          "Skrutkové svorky · USB Type‑C"
         ]
       ],
       "slidesLabel": "obrázok produktu",
       "slideLine": "Line dizajn",
-      "usersLabel": "Používatelia",
-      "subscriptionLabel": "predplatné",
       "linesHeading": "produktové linky",
       "shuttersEyebrow": "Pre obchodné rollerové zámky",
       "benefitsLabel": "Vysoké",
@@ -10516,59 +9710,33 @@
       "compatibility": "Namestitev in združljivost",
       "availability": "Kako naročiti",
       "specs": "Tehnične specifikacije",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Vključitev",
-          "ABS škatla"
+          "Ohišje",
+          "Ohišje iz ABS-a"
         ],
         [
-          "Dimenzije",
+          "Mere",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Vnos moči",
+          "Napajalna napetost",
           "12–24V",
           true
         ],
         [
-          "povezljivost",
+          "Brezžična povezava",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Daljši sprejemnik",
-          "433.92MHz, digitalni RF daljinski par"
-        ],
-        [
-          "povezave",
-          "Začetek koncev · USB Type‑C"
-        ],
-        [
-          "uporabniki",
-          ""
-        ],
-        [
-          "Gostje povabljeni",
-          "neomejeno"
-        ],
-        [
-          "zgodovina",
-          "Najnovejši 1,000 dogodki"
-        ],
-        [
-          "Načrtovani dogodki",
-          "Začetek 50"
-        ],
-        [
-          "Podpisovanje",
-          "Ne zahteva · enkratna nakup"
+          "Priključki",
+          "Vijačne sponke · USB Type‑C"
         ]
       ],
       "slidesLabel": "Fotografije izdelka",
       "slideLine": "Line oblikovanje",
-      "usersLabel": "uporabniki",
-      "subscriptionLabel": "Podpisovanje",
       "linesHeading": "linije izdelkov",
       "shuttersEyebrow": "Za poslovne rollerje",
       "benefitsLabel": "Vrhunec",
@@ -10850,10 +10018,10 @@
       "compatibility": "Instalasi & Kompatibilitas",
       "availability": "Bagaimana untuk memesan",
       "specs": "Spesifikasi Teknik",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Penutup",
-          "Kotak ABS"
+          "Casing",
+          "Casing ABS"
         ],
         [
           "Dimensi",
@@ -10861,48 +10029,22 @@
           true
         ],
         [
-          "Masukan daya",
+          "Tegangan masukan",
           "12–24V",
           true
         ],
         [
-          "Konektivitas",
+          "Konektivitas nirkabel",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote penerima",
-          "433.92MHz, digital RF remote pair"
-        ],
-        [
-          "Koneksi",
-          "Pengaturan Terminal · USB Type‑C"
-        ],
-        [
-          "Pengguna",
-          ""
-        ],
-        [
-          "tamu yang mengundang",
-          "Tidak Terbatas"
-        ],
-        [
-          "Sejarah",
-          "Peristiwa Terakhir 1,000"
-        ],
-        [
-          "Acara yang dijadwalkan",
-          "Sehingga 50"
-        ],
-        [
-          "Subsisi",
-          "Tidak diperlukan; pembelian satu kali"
+          "Sambungan",
+          "Terminal sekrup · USB Type‑C"
         ]
       ],
       "slidesLabel": "Gambar produk",
       "slideLine": "Desain Line",
-      "usersLabel": "Pengguna",
-      "subscriptionLabel": "Subsisi",
       "linesHeading": "Produk garis",
       "shuttersEyebrow": "Untuk bisnis roller shutters",
       "benefitsLabel": "Meningkatkan",
@@ -11184,10 +10326,10 @@
       "compatibility": "การติดตั้งและความร่วมมือ",
       "availability": "วิธีการสั่งซื้อ",
       "specs": "ข้อมูลจําเพาะทางเทคนิค",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "การปิดผนึก",
-          "กล่อง ABS"
+          "ตัวเรือน",
+          "กล่องพลาสติก ABS"
         ],
         [
           "ขนาด",
@@ -11195,48 +10337,22 @@
           true
         ],
         [
-          "การเข้าสู่ระบบ",
+          "แรงดันไฟเข้า",
           "12–24V",
           true
         ],
         [
-          "การเชื่อมต่อ",
+          "การเชื่อมต่อไร้สาย",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "ผู้รับระยะไกล",
-          "433.92MHz, RF แบบดิจิตอลแบบดิจิตอล"
-        ],
-        [
-          "การเชื่อมต่อ",
-          "สกรูปลายทาง · USB Type‑C"
-        ],
-        [
-          "ผู้ใช้",
-          ""
-        ],
-        [
-          "บุคคลทั่วไป",
-          "ไม่ จํากัด"
-        ],
-        [
-          "ประวัติศาสตร์",
-          "ใหม่ล่าสุด 1,000 กิจกรรม"
-        ],
-        [
-          "การจัดงานที่กําหนด",
-          "จนถึง 50"
-        ],
-        [
-          "การสมัครสมาชิก",
-          "ไม่จําเป็น · การซื้อครั้งเดียว"
+          "ขั้วต่อ",
+          "ขั้วต่อแบบสกรู · USB Type‑C"
         ]
       ],
       "slidesLabel": "ภาพผลิตภัณฑ์",
       "slideLine": "การออกแบบสาย",
-      "usersLabel": "ผู้ใช้",
-      "subscriptionLabel": "การสมัครสมาชิก",
       "linesHeading": "สายผลิตภัณฑ์",
       "shuttersEyebrow": "สําหรับธุรกิจ Roller ปิด",
       "benefitsLabel": "ความสูง",
@@ -11518,10 +10634,10 @@
       "compatibility": "Cài đặt & tương thích",
       "availability": "Làm thế nào để đặt hàng",
       "specs": "Technical Thông số kỹ thuật",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Khung",
-          "ABS hộp"
+          "Vỏ thiết bị",
+          "Vỏ nhựa ABS"
         ],
         [
           "Kích thước",
@@ -11529,48 +10645,22 @@
           true
         ],
         [
-          "Power input năng lượng",
+          "Điện áp đầu vào",
           "12–24V",
           true
         ],
         [
-          "kết nối",
+          "Kết nối không dây",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote recipient",
-          "433.92MHz, kết nối RF từ xa kỹ thuật số"
-        ],
-        [
-          "Liên kết",
-          "Các loại máy bay USB Type‑C"
-        ],
-        [
-          "Người dùng",
-          ""
-        ],
-        [
-          "Khách mời",
-          "không giới hạn"
-        ],
-        [
-          "Lịch sử",
-          "1,000 Sự kiện mới nhất"
-        ],
-        [
-          "Các sự kiện dự kiến",
-          "Đến 50"
-        ],
-        [
-          "đăng ký",
-          "Không yêu cầu · mua một lần"
+          "Cổng kết nối",
+          "Đầu nối vít · USB Type‑C"
         ]
       ],
       "slidesLabel": "Hình ảnh sản phẩm",
       "slideLine": "Line Thiết kế",
-      "usersLabel": "Người dùng",
-      "subscriptionLabel": "đăng ký",
       "linesHeading": "dòng sản phẩm",
       "shuttersEyebrow": "Đối với doanh nghiệp roller shutters",
       "benefitsLabel": "Điểm nổi bật",
@@ -11852,10 +10942,10 @@
       "compatibility": "Pengenalan & Kompatibiliti",
       "availability": "Bagaimana untuk memesan",
       "specs": "Spesifikasi Teknikal",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "Penutup",
-          "Kotak ABS"
+          "Selongsong",
+          "Selongsong ABS"
         ],
         [
           "Dimensi",
@@ -11863,48 +10953,22 @@
           true
         ],
         [
-          "Pengenalan kuasa",
+          "Voltan bekalan",
           "12–24V",
           true
         ],
         [
-          "Penyambung",
+          "Kesambungan tanpa wayar",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Remote penerima",
-          "433.92MHz, digital RF remote pair"
-        ],
-        [
-          "sambungan",
-          "Perkhidmatan Pengangkutan · USB Type‑C"
-        ],
-        [
-          "Pengguna",
-          ""
-        ],
-        [
-          "tetamu jemputan",
-          "Tidak terhad"
-        ],
-        [
-          "Sejarah",
-          "Peristiwa Terkini 1,000"
-        ],
-        [
-          "Peristiwa yang dijadualkan",
-          "sehingga 50"
-        ],
-        [
-          "Subsidi",
-          "Tidak diperlukan · pembelian satu kali"
+          "Sambungan",
+          "Terminal skru · USB Type‑C"
         ]
       ],
       "slidesLabel": "imej produk",
       "slideLine": "Reka bentuk garis",
-      "usersLabel": "Pengguna",
-      "subscriptionLabel": "Subsidi",
       "linesHeading": "Garis produk",
       "shuttersEyebrow": "Untuk perniagaan roller shutters",
       "benefitsLabel": "Meningkatkan",
@@ -12186,59 +11250,33 @@
       "compatibility": "Mga Pag-install & Kompatibilidad",
       "availability": "Paano mag-order",
       "specs": "Mga Teknisko sa Specifications",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "ang Inklusion",
-          "Mga ABS"
+          "Kaha",
+          "Kahong ABS"
         ],
         [
-          "Mga Dimensiya",
+          "Mga sukat",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Mga Power Input",
+          "Boltahe ng suplay",
           "12–24V",
           true
         ],
         [
-          "ang Connectivity",
+          "Wireless na koneksyon",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "Mga remote recipient",
-          "433.92MHz, digital RF remote pair"
-        ],
-        [
-          "ang mga koneksyon",
-          "Mga Pinakamahusay na Mga Terminal USB Type‑C"
-        ],
-        [
-          "Mga User",
-          ""
-        ],
-        [
-          "Mga invitation",
-          "Unlimited ang"
-        ],
-        [
-          "Mga istorya",
-          "Mga Mga Mga Mga Mga Mga Mga Mga Mga 1,000"
-        ],
-        [
-          "Mga event na mag-plan",
-          "Sa pamamagitan ng 50"
-        ],
-        [
-          "Subscription sa",
-          "Hindi kailangan · isang-time purchase"
+          "Mga koneksyon",
+          "Mga terminal na may turnilyo · USB Type‑C"
         ]
       ],
       "slidesLabel": "Mga produkto ng mga larawan",
       "slideLine": "Mga Lines Design",
-      "usersLabel": "Mga User",
-      "subscriptionLabel": "Subscription sa",
       "linesHeading": "Mga produkto",
       "shuttersEyebrow": "Para sa mga business roller shutters",
       "benefitsLabel": "Mga Highlights",
@@ -12520,59 +11558,33 @@
       "compatibility": "Telepítés és kompatibilitás",
       "availability": "Hogyan rendelni",
       "specs": "Technikai specifikációk",
-      "gateSpecs": [
+      "controllerSpecs": [
         [
-          "beágyazás",
-          "ABS doboz"
+          "Burkolat",
+          "ABS burkolat"
         ],
         [
-          "Dimenziók",
+          "Méretek",
           "83 × 81 × 56 mm",
           true
         ],
         [
-          "Power beviteli",
+          "Tápfeszültség",
           "12–24V",
           true
         ],
         [
-          "Kapcsolat",
+          "Vezeték nélküli kapcsolat",
           "Wi‑Fi 6 · Bluetooth LE",
           true
         ],
         [
-          "távoli fogadó",
-          "433.92MHz, digitális RF távoli párosítás"
-        ],
-        [
-          "Kapcsolatok",
-          "A székhelyű terminálok USB Type‑C"
-        ],
-        [
-          "Felhasználók",
-          ""
-        ],
-        [
-          "Vendég meghívó",
-          "korlátlan"
-        ],
-        [
-          "Történelem",
-          "Legutóbbi 1,000 események"
-        ],
-        [
-          "Programozott események",
-          "A legfeljebb 50"
-        ],
-        [
-          "aláírás",
-          "Nem szükséges · Egyedülálló vásárlás"
+          "Csatlakozók",
+          "Csavaros sorkapcsok · USB Type‑C"
         ]
       ],
       "slidesLabel": "Termék képek",
       "slideLine": "Line tervezés",
-      "usersLabel": "Felhasználók",
-      "subscriptionLabel": "aláírás",
       "linesHeading": "Termékvonal",
       "shuttersEyebrow": "Üzleti roller zárók",
       "benefitsLabel": "Fokozott",
