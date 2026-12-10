@@ -285,14 +285,11 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.deepEqual(tokens, ["follow", "index"], "The public catalog is eligible for search while checkout stays disabled");
       }
       const alternates = $("link[rel='alternate'][hreflang]");
-      assert.equal(alternates.length, locale === "he" ? 3 : SITE_LANGUAGES.length + 1);
+      assert.equal(alternates.length, SITE_LANGUAGES.length + 1);
       assert.equal(new Set(alternates.map((_, element) => $(element).attr("hreflang")).get()).size, alternates.length);
       assert.equal($("link[hreflang='x-default']").attr("href"), origin + routePath("en", product));
-      for (const code of ['en', 'he']) assert.equal($("link[hreflang='" + code + "']").attr("href"), origin + routePath(code, product));
       for (const { code } of SITE_LANGUAGES) {
-        if (locale !== "he" || ["en","he"].includes(code)) {
-          assert.equal($("link[hreflang='" + (code === "pt" ? "pt-PT" : hrefLang(code)) + "']").attr("href"), origin + routePath(code, product));
-        }
+        assert.equal($("link[hreflang='" + (code === "pt" ? "pt-PT" : hrefLang(code)) + "']").attr("href"), origin + routePath(code, product));
         const languageLink = $(".language-selector__option[data-lang='" + code + "']");
         assert.equal(languageLink.length, 1);
         assert.equal(languageLink.attr("href"), routePath(code, product), "Changing language preserves the selected product");

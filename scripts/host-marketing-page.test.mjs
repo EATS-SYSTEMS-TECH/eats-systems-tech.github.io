@@ -69,19 +69,16 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     assert.equal(content.highlights.length, 3);
     assert.equal(content.benefits.length, 6);
     content.benefits.forEach((item) => assert.ok(BENEFIT_ICONS[item.icon], `${locale}: existing benefit icon`));
-    for (const plan of ["systems", "organizations", "example"]) {
+    for (const plan of ["systems", "organizations"]) {
       for (const key of ["Name", "Per", "Range", "Desc", "F1", "F2", "F3", "F4"]) {
-        const value = manager.marketing.pricing[`${plan}${key}`];
-        if (["he", "en"].includes(locale) && plan === "systems" && ["Desc", "F2"].includes(key)) assert.equal(value, null);
-        else if (["he", "en"].includes(locale) && plan === "organizations" && ["Desc", "F3"].includes(key)) assert.equal(value, null);
-        else if (["he", "en"].includes(locale) && plan === "example" && key === "Name") assert.equal(value, null);
-        else assert.ok(value?.trim(), `${locale}: ${plan}${key}`);
+        const value = manager.marketing.pricing[plan + key];
+        const omitted = key === "Desc" || (plan === "systems" && key === "F2") || (plan === "organizations" && key === "F3");
+        if (omitted) assert.equal(value, null, locale);
+        else assert.ok(value?.trim(), locale + ": " + plan + key);
       }
     }
-    assert.match(manager.marketing.pricing.exampleDesc, /\$1\.90/, `${locale}: the documented USD price`);
-    // At least the shared eight questions, plus any further numbered ones in the copy.
-    assert.equal(content.faq.length, Object.keys(manager.marketing.faq).filter((key) => /^q\d+$/.test(key)).length, locale);
-    assert.ok(content.faq.length >= 8, locale);
+    assert.equal(manager.marketing.pricing.exampleName, undefined, locale);
+    assert.equal(content.faq.length, 11, locale);
     content.faq.forEach((item, index) => {
       assert.equal(item.question, manager.marketing.faq[`q${index + 1}`], locale);
       // A blank line in the copy separates paragraphs; the page content keeps one line break.
@@ -101,21 +98,31 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
   }
   const $ = cheerio.load(await fs.readFile(new URL("../templates/guest-invites-api.template.html", import.meta.url), "utf8"));
   installHostDetailShells($, "manager");
-  assert.deepEqual($(".wa-plan__amount").map((_, node) => $(node).text()).get(), ["$1.90", "$1", "$21"]);
+  assert.deepEqual($(".wa-plan__amount").map((_, node) => $(node).text()).get(), ["$1.90", "$1"]);
   assert.deepEqual($(".wa-chip").map((_, node) => $(node).attr("data-i18n")).get(), ["residential", "offices", "sports", "parking"].map(key => `guestInvites.marketing.audience.${key}`));
 });
 
-test("the English Manager page includes the Hebrew hierarchy, price calculator, spotlights and questions", async () => {
-  const pages = await Promise.all(["../he/wifigate-manager/index.html", "../wifigate-manager/index.html"].map(async (file) =>
-    cheerio.load(await fs.readFile(new URL(file, import.meta.url), "utf8"))
-  ));
-  for (const $ of pages) {
-    assert.equal($(".wa-tree__branch").length, 3);
-    assert.equal($("[data-manager-calculator]").length, 1);
-    assert.equal($(".wa-spotlight").length, 3);
-    assert.equal($("#niche-faq details").length, 11);
+test("all 40 published Manager pages follow the Hebrew structure with local links and prices", async () => {
+  const pathFor = locale => locale === "en" ? "/" : "/" + locale.toLowerCase() + "/";
+  const readPage = async locale => cheerio.load(await fs.readFile(new URL(".." + pathFor(locale) + "wifigate-manager/index.html", import.meta.url), "utf8"));
+  const structure = $ => $("main section").toArray().map(section => $(section).attr("id") || $(section).attr("class"));
+  const reference = structure(await readPage("he"));
+  for (const { locale } of copies) {
+    const $ = await readPage(locale);
+    assert.deepEqual(structure($), reference, locale);
+    assert.deepEqual($(".wa-plan__amount").toArray().map(element => $(element).text()), ["$1.90", "$1"], locale);
+    assert.equal($(".wa-tree__branch").length, 3, locale);
+    assert.deepEqual($(".wa-tree__branch").toArray().map(element => $(element).find(".wa-tree__system").length), [12, 2, 3], locale);
+    assert.equal($(".wa-tree__legend li").length, 2, locale);
+    assert.equal($("[data-manager-calculator]").length, 1, locale);
+    assert.equal($("[data-calc-total]").text(), "$32.30", locale);
+    assert.match($("[data-manager-calculator]").attr("data-systems-line"), /\{n\}.*\$1\.90|\$1\.90.*\{n\}/u, locale);
+    assert.match($("[data-manager-calculator]").attr("data-paid-organizations"), /\{n\}.*\$1|\$1.*\{n\}/u, locale);
+    assert.equal($(".wa-calc__cta").attr("href"), pathFor(locale) + "#contact", locale);
+    assert.equal($(".wa-spotlight").length, 3, locale);
+    assert.equal($("#niche-faq details").length, 11, locale);
+    assert.equal($(".wa-flow__link").attr("href"), pathFor(locale) + "login/", locale);
   }
-  assert.equal(pages[1]("[data-calc-total]").text(), pages[0]("[data-calc-total]").text());
 });
 
 test("missing localized copy fails instead of publishing a partial page or a fallback", () => {

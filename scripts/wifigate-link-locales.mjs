@@ -28,7 +28,8 @@ export const wifigateLinkLocales = {
     statusFallback: "אם WIFIGATE לא נפתחה אוטומטית, השתמשו בכפתור למטה.",
     openButton: "פתח ב-WIFIGATE",
     copyButton: "העתק קישור לאפליקציה",
-    copiedButton: "קישור האפליקציה הועתק"
+    copiedButton: "קישור האפליקציה הועתק",
+    copyError: "לא הצלחנו להעתיק את הקישור. נסו שוב."
   },
   es: {
     pageTitle: "Abrir WIFIGATE",

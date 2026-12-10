@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Хто зайшов і коли? Це вже записано. Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив.">
+  <meta name="description" content="Хто і коли відкрив вхід? Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/uk/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/uk/access-history/">
   <meta property="og:title" content="Історія доступу | WIFIGATE">
-  <meta property="og:description" content="Хто зайшов і коли? Це вже записано. Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив.">
+  <meta property="og:description" content="Хто і коли відкрив вхід? Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Історія доступу | WIFIGATE">
-  <meta name="twitter:description" content="Хто зайшов і коли? Це вже записано. Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив.">
+  <meta name="twitter:description" content="Хто і коли відкрив вхід? Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/uk/access-history/#webpage",
       "url": "https://wifigate.io/uk/access-history/",
       "name": "Історія доступу | WIFIGATE",
-      "description": "Хто зайшов і коли? Це вже записано. Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив.",
+      "description": "Хто і коли відкрив вхід? Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію.",
       "inLanguage": "uk",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Історія доступу",
           "item": "https://wifigate.io/uk/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/uk/access-history/#faq",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://wifigate.io/uk/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Що зберігається в історії?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В історії видно, хто, коли і як відчинив вхід: із застосунку, через Auto Open, пультом, кнопкою на контролері або за розкладом. Відхилені спроби теж зберігаються. Для гостьового доступу також видно, хто надіслав запрошення."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи можна вимкнути історію доступу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так. Адміністратор вирішує, чи вмикати історію. Якщо її вимкнено, відкриття не реєструються."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Як довго зберігається історія?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вона зберігається в самому контролері. Поточні контролери зберігають останні 1 000 записів, зокрема відкриття й системні події. Після додавання нового запису найстаріший видаляється автоматично."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Хто може переглядати історію доступу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Лише адміністратори в застосунку. З WIFIGATE Manager вони також можуть переглядати її в браузері."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи можна фільтрувати й експортувати історію?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так. Фільтруйте за типом користувача, дією, способом відкриття або відхиленими спробами й експортуйте результати у файл CSV."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Історія доступу</p>
-          <h1 id="niche-title" class="niche-hero__title">Хто зайшов і коли? Це вже записано.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Переглядайте останні входи і чітко розумійте, як використовуються ворота і хто заходив.</p>
+          <h1 id="niche-title" class="niche-hero__title">Хто і коли відкрив вхід?</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Журнал доступу записує користувача, час і пристрій для кожного відкриття. Адміністратор вирішує, чи зберігати історію.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/uk/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Зв’язатися з нами</a><a id="niche-hero-shop" href="/uk/shop/" class="btn btn--ghost niche-hero__btn-secondary">Перейти до магазину</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Кожен вхід записується</h2><p class="niche-highlight__text">Дивіться, хто відкрив, який вхід і коли.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Недавня історія під рукою</h2><p class="niche-highlight__text">Повертайтеся до останніх входів, щойно виникає питання.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Чітка картина без здогадів</h2><p class="niche-highlight__text">Дивіться, як входом користуються насправді, від останніх входів до щоденних звичок.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Перегляньте кожне відкриття</h2><p class="niche-highlight__text">Подивіться, хто, коли і як відкрив вхід.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Доступ до історії у вашій кишені</h2><p class="niche-highlight__text">Останні вакансії доступні в додатку.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Вирішує адмін</h2><p class="niche-highlight__text">Зберігати історію доступу необов'язково. Адміністратор може будь-коли ввімкнути або вимкнути його.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Поширені запитання</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Що зберігається в історії?</summary><div class="seo-faq__answer"><p dir="ltr">В історії видно, хто, коли і як відчинив вхід: із застосунку, через Auto Open, пультом, кнопкою на контролері або за розкладом. Відхилені спроби теж зберігаються. Для гостьового доступу також видно, хто надіслав запрошення.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Чи можна вимкнути історію доступу?</summary><div class="seo-faq__answer"><p dir="ltr">Так. Адміністратор вирішує, чи вмикати історію. Якщо її вимкнено, відкриття не реєструються.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Як довго зберігається історія?</summary><div class="seo-faq__answer"><p dir="ltr">Вона зберігається в самому контролері. Поточні контролери зберігають останні 1 000 записів, зокрема відкриття й системні події. Після додавання нового запису найстаріший видаляється автоматично.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Хто може переглядати історію доступу?</summary><div class="seo-faq__answer"><p dir="ltr">Лише адміністратори в застосунку. З WIFIGATE Manager вони також можуть переглядати її в браузері.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Чи можна фільтрувати й експортувати історію?</summary><div class="seo-faq__answer"><p dir="ltr">Так. Фільтруйте за типом користувача, дією, способом відкриття або відхиленими спробами й експортуйте результати у файл CSV.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

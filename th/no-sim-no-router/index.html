@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="โทรศัพท์ของคุณสื่อสารกับประตูโดยตรง WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก">
+  <meta name="description" content="ส่งตรงจากโทรศัพท์ของคุณไปที่ประตู ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/th/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/th/no-sim-no-router/">
   <meta property="og:title" content="ไม่ต้องใช้ซิมและเราเตอร์ภายนอก | WIFIGATE">
-  <meta property="og:description" content="โทรศัพท์ของคุณสื่อสารกับประตูโดยตรง WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก">
+  <meta property="og:description" content="ส่งตรงจากโทรศัพท์ของคุณไปที่ประตู ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ไม่ต้องใช้ซิมและเราเตอร์ภายนอก | WIFIGATE">
-  <meta name="twitter:description" content="โทรศัพท์ของคุณสื่อสารกับประตูโดยตรง WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก">
+  <meta name="twitter:description" content="ส่งตรงจากโทรศัพท์ของคุณไปที่ประตู ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/th/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/th/no-sim-no-router/",
       "name": "ไม่ต้องใช้ซิมและเราเตอร์ภายนอก | WIFIGATE",
-      "description": "โทรศัพท์ของคุณสื่อสารกับประตูโดยตรง WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก",
+      "description": "ส่งตรงจากโทรศัพท์ของคุณไปที่ประตู ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม",
       "inLanguage": "th",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "ไม่ต้องใช้ซิมและเราเตอร์ภายนอก",
           "item": "https://wifigate.io/th/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/th/no-sim-no-router/#faq",
+      "inLanguage": "th",
+      "isPartOf": {
+        "@id": "https://wifigate.io/th/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "โทรศัพท์ของฉันเชื่อมต่อกับคอนโทรลเลอร์โดยไม่ใช้อินเทอร์เน็ตได้อย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เมื่อคุณอยู่ใกล้ทางเข้า โทรศัพท์ของคุณจะเชื่อมต่อโดยตรงกับตัวควบคุมผ่าน Bluetooth การเชื่อมต่อไม่ผ่านเซิร์ฟเวอร์ เครือข่ายมือถือ หรือเราเตอร์"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ผู้เข้าพักต้องใช้อินเทอร์เน็ตเพื่อเข้าที่พักหรือไม่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "พวกเขาต้องการอินเทอร์เน็ตเพื่อรับลิงก์คำเชิญและลงชื่อเข้าใช้แอป ที่ทางเข้า โทรศัพท์จะเชื่อมต่อโดยตรงกับตัวควบคุมโดยไม่ใช้อินเทอร์เน็ต"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ฉันต้องใช้ Wi-Fi เมื่อใด",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แพ็กเกจ WIFIGATE Manager ช่วยให้คุณเปิดทางเข้าจากระยะไกล จัดการผู้ใช้ และดูประวัติการเข้าออกผ่านเบราว์เซอร์ได้ หากใช้แพ็กเกจนี้ ให้เชื่อมต่อตัวควบคุมกับเครือข่าย Wi-Fi 2.4 GHz เมื่ออยู่ใกล้ทางเข้า คุณยังเปิดจากโทรศัพท์ได้โดยไม่ต้องใช้อินเทอร์เน็ต"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "มีค่าเชื่อมต่อรายเดือนหรือไม่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ไม่ ทางเข้าไม่จำเป็นต้องมีการ์ด SIM หรือแผนข้อมูล ดังนั้นจึงไม่มีค่าบริการเชื่อมต่อรายเดือน"
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">ไม่ต้องใช้ซิมและเราเตอร์ภายนอก</p>
-          <h1 id="niche-title" class="niche-hero__title">โทรศัพท์ของคุณสื่อสารกับประตูโดยตรง</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE สื่อสารกับอุปกรณ์ที่ติดตั้งโดยตรง จุดเข้าออกจึงไม่ต้องใช้ซิมการ์ด แพ็กเกจอินเทอร์เน็ต หรือเราเตอร์ WiFi ภายนอก</p>
+          <h1 id="niche-title" class="niche-hero__title">ส่งตรงจากโทรศัพท์ของคุณไปที่ประตู</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">ไม่มีการ์ด SIM, แผนข้อมูล หรือเราเตอร์ Wi-Fi โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/th/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">ติดต่อเรา</a><a id="niche-hero-shop" href="/th/shop/" class="btn btn--ghost niche-hero__btn-secondary">ไปที่ร้านค้า</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่ต้องติดตั้งอะไรเพิ่มที่ทางเข้า</h2><p class="niche-highlight__text">ไม่ต้องซื้อซิมการ์ด ไม่ต้องต่ออายุแพ็กเกจอินเทอร์เน็ต และไม่ต้องวางเราเตอร์ไว้ข้างประตู ทางเข้าต้องการเพียงอุปกรณ์ WIFIGATE เท่านั้น</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ใช้งานได้แม้สัญญาณอ่อน</h2><p class="niche-highlight__text">โทรศัพท์เชื่อมต่อกับอุปกรณ์โดยตรง ที่จอดรถใต้ดินหรือประตูที่อยู่ห่างไกลจึงเปิดได้เหมือนทางเข้าอื่น ๆ</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่มีค่าบริการรายเดือน</h2><p class="niche-highlight__text">เมื่อไม่มีซิมการ์ดและไม่มีสายอินเทอร์เน็ตที่ประตู จึงไม่มีบิลรายเดือนสำหรับทางเข้าและไม่มีอะไรต้องต่ออายุ</p></div></article></div></div><p class="niche-flow__note" dir="ltr">* ยกเว้นแพ็กเกจ WIFIGATE Manager ซึ่งต้องใช้ Wi-Fi</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่มีสัญญาณ? ประตูยังคงเปิดอยู่</h2><p class="niche-highlight__text">โทรศัพท์ของคุณเชื่อมต่อโดยตรงกับตัวควบคุม ทางเข้าเปิดตามปกติ แม้ว่าจะไม่มีสัญญาณมือถือหรืออินเทอร์เน็ตก็ตาม</p><p class="niche-flow__note niche-highlight__note">* การจัดการระยะไกลด้วย WIFIGATE Manager ต้องใช้การเชื่อมต่อ Wi-Fi</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่มีค่าบริการเชื่อมต่อรายเดือน แม้ว่าจะมีผู้ใช้จำนวนมากก็ตาม</h2><p class="niche-highlight__text">ไม่มีการ์ด SIM หรือสายอินเทอร์เน็ตที่ประตู ดังนั้นจึงไม่มีค่าบริการเชื่อมต่อรายเดือน สิทธิ์การเข้าถึงยังง่ายต่อการจัดการ แม้จะมีผู้ใช้จำนวนมากก็ตาม</p><p class="niche-flow__note niche-highlight__note">* แผน WIFIGATE For Business บางแผนมีค่าบริการรายเดือน</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไซต์ระยะไกลที่มีการรับสัญญาณไม่ดี</h2><p class="niche-highlight__text">ที่จอดรถใต้ดิน ฟาร์ม โกดัง หรือประตูที่อยู่สุดถนน โทรศัพท์ของคุณเชื่อมต่อกับตัวควบคุม ดังนั้นทางเข้าจึงเปิดได้ตามปกติ</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">คำถามที่พบบ่อย</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">โทรศัพท์ของฉันเชื่อมต่อกับคอนโทรลเลอร์โดยไม่ใช้อินเทอร์เน็ตได้อย่างไร</summary><div class="seo-faq__answer"><p dir="ltr">เมื่อคุณอยู่ใกล้ทางเข้า โทรศัพท์ของคุณจะเชื่อมต่อโดยตรงกับตัวควบคุมผ่าน Bluetooth การเชื่อมต่อไม่ผ่านเซิร์ฟเวอร์ เครือข่ายมือถือ หรือเราเตอร์</p></div></details><details class="seo-faq__item"><summary dir="ltr">ผู้เข้าพักต้องใช้อินเทอร์เน็ตเพื่อเข้าที่พักหรือไม่?</summary><div class="seo-faq__answer"><p dir="ltr">พวกเขาต้องการอินเทอร์เน็ตเพื่อรับลิงก์คำเชิญและลงชื่อเข้าใช้แอป ที่ทางเข้า โทรศัพท์จะเชื่อมต่อโดยตรงกับตัวควบคุมโดยไม่ใช้อินเทอร์เน็ต</p></div></details><details class="seo-faq__item"><summary dir="ltr">ฉันต้องใช้ Wi-Fi เมื่อใด</summary><div class="seo-faq__answer"><p dir="ltr">แพ็กเกจ WIFIGATE Manager ช่วยให้คุณเปิดทางเข้าจากระยะไกล จัดการผู้ใช้ และดูประวัติการเข้าออกผ่านเบราว์เซอร์ได้ หากใช้แพ็กเกจนี้ ให้เชื่อมต่อตัวควบคุมกับเครือข่าย Wi-Fi 2.4 GHz เมื่ออยู่ใกล้ทางเข้า คุณยังเปิดจากโทรศัพท์ได้โดยไม่ต้องใช้อินเทอร์เน็ต</p></div></details><details class="seo-faq__item"><summary dir="ltr">มีค่าเชื่อมต่อรายเดือนหรือไม่?</summary><div class="seo-faq__answer"><p dir="ltr">ไม่ ทางเข้าไม่จำเป็นต้องมีการ์ด SIM หรือแผนข้อมูล ดังนั้นจึงไม่มีค่าบริการเชื่อมต่อรายเดือน</p><p class="seo-faq__note" dir="ltr">* แผนเสริม WIFIGATE For Business แยกจากกัน</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Ki lépett be, és mikor? Már rögzítve van. Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.">
+  <meta name="description" content="Ki nyitotta be a bejáratot és mikor? A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/hu/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="fil_PH">
   <meta property="og:url" content="https://wifigate.io/hu/access-history/">
   <meta property="og:title" content="Belépési előzmények | WIFIGATE">
-  <meta property="og:description" content="Ki lépett be, és mikor? Már rögzítve van. Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.">
+  <meta property="og:description" content="Ki nyitotta be a bejáratot és mikor? A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Belépési előzmények | WIFIGATE">
-  <meta name="twitter:description" content="Ki lépett be, és mikor? Már rögzítve van. Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.">
+  <meta name="twitter:description" content="Ki nyitotta be a bejáratot és mikor? A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/hu/access-history/#webpage",
       "url": "https://wifigate.io/hu/access-history/",
       "name": "Belépési előzmények | WIFIGATE",
-      "description": "Ki lépett be, és mikor? Már rögzítve van. Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.",
+      "description": "Ki nyitotta be a bejáratot és mikor? A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket.",
       "inLanguage": "hu",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Belépési előzmények",
           "item": "https://wifigate.io/hu/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/hu/access-history/#faq",
+      "inLanguage": "hu",
+      "isPartOf": {
+        "@id": "https://wifigate.io/hu/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mit rögzít a történelem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rögzíti, hogy ki, mikor és hogyan nyitotta ki a bejáratot: alkalmazásból, Auto Open-vel, távirányítóval, a vezérlő gombjával vagy egy ütemezett eseményen keresztül. Az elutasított próbálkozások is rögzítésre kerülnek. Vendég hozzáférés esetén a rekord azt is mutatja, hogy ki küldte a meghívót."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kikapcsolhatom a hozzáférési előzményeket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. Az adminisztrátor dönti el, hogy engedélyezi-e. Ha ki van kapcsolva, a nyitásokat nem rögzíti a rendszer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Meddig őrzik a történelmet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A vezérlőben van tárolva. A jelenlegi vezérlők a legújabb 1000 rekordot vezetik, beleértve a rendszereseményeket és a megnyitásokat. Új rekord hozzáadásakor a legrégebbi rekord automatikusan törlődik."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ki tekintheti meg a hozzáférési előzményeket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Csak a rendszergazdák tekinthetik meg az alkalmazásban. A WIFIGATE Manager-vel böngészőben is megtekinthetik."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Szűrhetem és exportálhatom az előzményeket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. Szűrés felhasználói típus, művelet, megnyitási mód vagy megtagadott kísérletek szerint, és exportálja az eredményeket CSV fájlként."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Belépési előzmények</p>
-          <h1 id="niche-title" class="niche-hero__title">Ki lépett be,<br>és mikor? Már rögzítve van.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Tekintse meg a legutóbbi belépéseket, és kapjon tiszta képet a kapu használatáról és arról, ki lépett be.</p>
+          <h1 id="niche-title" class="niche-hero__title">Ki nyitotta be a bejáratot és mikor?</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">A hozzáférési előzmények minden megnyitásnál rögzítik a felhasználót, az időt és az eszközt. Az adminisztrátor dönti el, hogy megtartja-e az előzményeket.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/hu/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Kapcsolat</a><a id="niche-hero-shop" href="/hu/shop/" class="btn btn--ghost niche-hero__btn-secondary">Tovább a webáruházba</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Minden belépés rögzül</h2><p class="niche-highlight__text">Nézze meg, ki nyitott, melyik bejáratot és mikor.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">A legutóbbi előzmények kéznél</h2><p class="niche-highlight__text">Ha kérdés merül fel, tekintsen vissza a legutóbbi belépésekre.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Tiszta kép,<br>találgatás nélkül</h2><p class="niche-highlight__text">Lássa, hogyan használják valójában a bejáratot, a legutóbbi belépésektől a mindennapi szokásokig.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Lásd az egyes nyílásokat</h2><p class="niche-highlight__text">Nézze meg, ki, mikor és hogyan nyitotta ki a bejáratot.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Hozzáférés az előzményekhez a zsebében</h2><p class="niche-highlight__text">A legutóbbi megnyitások elérhetők az alkalmazásban.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Az admin dönt</h2><p class="niche-highlight__text">A hozzáférési előzmények megőrzése nem kötelező. Az adminisztrátor bármikor be- vagy kikapcsolhatja.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Gyakori kérdések</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Mit rögzít a történelem?</summary><div class="seo-faq__answer"><p dir="ltr">Rögzíti, hogy ki, mikor és hogyan nyitotta ki a bejáratot: alkalmazásból, Auto Open-vel, távirányítóval, a vezérlő gombjával vagy egy ütemezett eseményen keresztül. Az elutasított próbálkozások is rögzítésre kerülnek. Vendég hozzáférés esetén a rekord azt is mutatja, hogy ki küldte a meghívót.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kikapcsolhatom a hozzáférési előzményeket?</summary><div class="seo-faq__answer"><p dir="ltr">Igen. Az adminisztrátor dönti el, hogy engedélyezi-e. Ha ki van kapcsolva, a nyitásokat nem rögzíti a rendszer.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Meddig őrzik a történelmet?</summary><div class="seo-faq__answer"><p dir="ltr">A vezérlőben van tárolva. A jelenlegi vezérlők a legújabb 1000 rekordot vezetik, beleértve a rendszereseményeket és a megnyitásokat. Új rekord hozzáadásakor a legrégebbi rekord automatikusan törlődik.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ki tekintheti meg a hozzáférési előzményeket?</summary><div class="seo-faq__answer"><p dir="ltr">Csak a rendszergazdák tekinthetik meg az alkalmazásban. A WIFIGATE Manager-vel böngészőben is megtekinthetik.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Szűrhetem és exportálhatom az előzményeket?</summary><div class="seo-faq__answer"><p dir="ltr">Igen. Szűrés felhasználói típus, művelet, megnyitási mód vagy megtagadott kísérletek szerint, és exportálja az eredményeket CSV fájlként.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Réglez-le une fois. Le portail s’en souvient. Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site.">
+  <meta name="description" content="Gérez vos événements programmés. Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/fr/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/fr/scheduled-events/">
   <meta property="og:title" content="Jusqu'à 50 événements programmés | WIFIGATE">
-  <meta property="og:description" content="Réglez-le une fois. Le portail s’en souvient. Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site.">
+  <meta property="og:description" content="Gérez vos événements programmés. Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jusqu'à 50 événements programmés | WIFIGATE">
-  <meta name="twitter:description" content="Réglez-le une fois. Le portail s’en souvient. Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site.">
+  <meta name="twitter:description" content="Gérez vos événements programmés. Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/fr/scheduled-events/#webpage",
       "url": "https://wifigate.io/fr/scheduled-events/",
       "name": "Jusqu'à 50 événements programmés | WIFIGATE",
-      "description": "Réglez-le une fois. Le portail s’en souvient. Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site.",
+      "description": "Gérez vos événements programmés. Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Jusqu'à 50 événements programmés",
           "item": "https://wifigate.io/fr/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/fr/scheduled-events/#faq",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/fr/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "À quoi sert un événement programmé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il maintient un accès ouvert ou fermé aux heures que vous choisissez. Par exemple, une entrée peut rester ouverte pendant les heures d’activité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien d’événements puis-je programmer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jusqu’à 50. Un événement peut se répéter chaque semaine ou être prévu une fois à une date précise, jusqu’à 90 jours à l’avance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand est-ce utile ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pendant les heures d’ouverture, pour les livraisons, les jours fériés ou les événements particuliers, dès qu’un accès doit rester ouvert à des heures précises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on modifier ou annuler un événement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Vous pouvez modifier ou supprimer un événement dans l’application à tout moment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qui peut créer des événements ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les administrateurs, depuis l’application."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Jusqu'à 50 événements programmés</p>
-          <h1 id="niche-title" class="niche-hero__title">Réglez-le une fois.<br>Le portail s’en souvient.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Créez des plannings récurrents et des actions automatiques directement dans le système, au rythme de votre site.</p>
+          <h1 id="niche-title" class="niche-hero__title">Gérez vos événements programmés.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Gardez l'entrée ouverte ou fermée les jours et heures qui vous conviennent.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/fr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Nous contacter</a><a id="niche-hero-shop" href="/fr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Accéder à la boutique</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Un horaire qui se répète</h2><p class="niche-highlight__text">Choisissez les jours et les heures, et le portail s’ouvre et se ferme tout seul.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">De la place pour 50 événements</h2><p class="niche-highlight__text">Horaires d’ouverture, livraisons et jours fériés, chacun avec son propre horaire.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Tout se fait tout seul</h2><p class="niche-highlight__text">Personne n’a à y penser. Le système agit à l’heure, à chaque fois.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Un horaire qui se répète</h2><p class="niche-highlight__text">Choisissez les jours et les horaires. L'entrée s'ouvre et se ferme automatiquement.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Jusqu'à 50 événements</h2><p class="niche-highlight__text">Définissez des horaires distincts pour les heures de bureau, les livraisons et les jours fériés.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Fonctionne tout seul</h2><p class="niche-highlight__text">Vous n'avez pas besoin de penser à ouvrir ou fermer l'entrée. Il fonctionne à chaque fois dans les délais.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Questions fréquentes</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">À quoi sert un événement programmé ?</summary><div class="seo-faq__answer"><p dir="ltr">Il maintient un accès ouvert ou fermé aux heures que vous choisissez. Par exemple, une entrée peut rester ouverte pendant les heures d’activité.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Combien d’événements puis-je programmer ?</summary><div class="seo-faq__answer"><p dir="ltr">Jusqu’à 50. Un événement peut se répéter chaque semaine ou être prévu une fois à une date précise, jusqu’à 90 jours à l’avance.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Quand est-ce utile ?</summary><div class="seo-faq__answer"><p dir="ltr">Pendant les heures d’ouverture, pour les livraisons, les jours fériés ou les événements particuliers, dès qu’un accès doit rester ouvert à des heures précises.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Peut-on modifier ou annuler un événement ?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Vous pouvez modifier ou supprimer un événement dans l’application à tout moment.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Qui peut créer des événements ?</summary><div class="seo-faq__answer"><p dir="ltr">Les administrateurs, depuis l’application.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

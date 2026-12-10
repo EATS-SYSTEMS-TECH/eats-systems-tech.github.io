@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Kumandalar merdivenden değil, telefondan yönetilir. RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin.">
+  <meta name="description" content="Bir uzaktan kumandayı birkaç basit adımda eşleştirin. Uzaktan kumandayı doğrudan uygulamada kurun.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/tr/rf-remote-pairing/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/tr/rf-remote-pairing/">
   <meta property="og:title" content="Dijital RF kumanda tanıtma | WIFIGATE">
-  <meta property="og:description" content="Kumandalar merdivenden değil, telefondan yönetilir. RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin.">
+  <meta property="og:description" content="Bir uzaktan kumandayı birkaç basit adımda eşleştirin. Uzaktan kumandayı doğrudan uygulamada kurun.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dijital RF kumanda tanıtma | WIFIGATE">
-  <meta name="twitter:description" content="Kumandalar merdivenden değil, telefondan yönetilir. RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin.">
+  <meta name="twitter:description" content="Bir uzaktan kumandayı birkaç basit adımda eşleştirin. Uzaktan kumandayı doğrudan uygulamada kurun.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/tr/rf-remote-pairing/#webpage",
       "url": "https://wifigate.io/tr/rf-remote-pairing/",
       "name": "Dijital RF kumanda tanıtma | WIFIGATE",
-      "description": "Kumandalar merdivenden değil, telefondan yönetilir. RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin.",
+      "description": "Bir uzaktan kumandayı birkaç basit adımda eşleştirin. Uzaktan kumandayı doğrudan uygulamada kurun.",
       "inLanguage": "tr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "Dijital RF kumanda tanıtma",
           "item": "https://wifigate.io/tr/rf-remote-pairing/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/tr/rf-remote-pairing/#faq",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/tr/rf-remote-pairing/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Uzaktan kumandayı nasıl eşleştiririm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yönetici uygulamada 60 saniyelik eşleştirme süresini başlatır ve uzaktan kumandanın düğmesine basar. Kontrol ünitesi kumandayı kaydeder. Kumanda daha sonra girişi açabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kaç kumanda eşleştirebilirim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir tane. Yeni bir kumanda eşleştirildiğinde kayıtlı kumandanın yerini alır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi kumandalar uyumludur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "433,92 MHz frekansında çalışan kumandalar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kumandayı kaybedersem ne yapmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir yönetici kayıtlı kumandayı uygulamadan siler. Eski kumanda artık girişi açamaz."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="rf" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Uzaktan kumandayı doğrudan uygulamada kurun." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Dijital RF kumanda tanıtma</p>
-          <h1 id="niche-title" class="niche-hero__title">Kumandalar merdivenden değil,<br>telefondan yönetilir.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">RF kumandaları zahmetli elle programlama işlemlerine bağlı kalmadan platform üzerinden tanıtın ve yönetin.</p>
+          <h1 id="niche-title" class="niche-hero__title">Bir uzaktan kumandayı birkaç basit adımda eşleştirin.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Uzaktan kumandayı doğrudan uygulamada kurun.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/tr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Bize ulaşın</a><a id="niche-hero-shop" href="/tr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Mağazaya gidin</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Kumandayı telefondan eşleştirin</h2><p class="niche-highlight__text">Yeni bir RF kumandayı doğrudan uygulamadan ekleyin.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Tüm kumandalarınız tek yerde</h2><p class="niche-highlight__text">Hangi kumandaların eşleştirildiğini görün ve platform üzerinden yönetin.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/keyless.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Elle programlama yok</h2><p class="niche-highlight__text">Ezberlenecek tuş dizileri ve her yeni kumanda için zahmetli bir işlem yok.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Uygulamada eşleştirmeye başlayın</h2><p class="niche-highlight__text">Öğrenmeye başla'ya dokunun. Kontrol cihazı uzaktan kumandadan bir sinyal bekler.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Uzaktan kumandadaki düğmeye basın</h2><p class="niche-highlight__text">60 saniye içinde kumandanın yanındaki uzaktan kumandadaki düğmeye basın.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Uzaktan kumandayı kaydet</h2><p class="niche-highlight__text">Uzaktan kaydet'e dokunun. Uzaktan kumanda artık girişi açabilir.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Sık sorulan sorular</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Uzaktan kumandayı nasıl eşleştiririm?</summary><div class="seo-faq__answer"><p dir="ltr">Yönetici uygulamada 60 saniyelik eşleştirme süresini başlatır ve uzaktan kumandanın düğmesine basar. Kontrol ünitesi kumandayı kaydeder. Kumanda daha sonra girişi açabilir.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kaç kumanda eşleştirebilirim?</summary><div class="seo-faq__answer"><p dir="ltr">Bir tane. Yeni bir kumanda eşleştirildiğinde kayıtlı kumandanın yerini alır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hangi kumandalar uyumludur?</summary><div class="seo-faq__answer"><p dir="ltr">433,92 MHz frekansında çalışan kumandalar.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kumandayı kaybedersem ne yapmalıyım?</summary><div class="seo-faq__answer"><p dir="ltr">Bir yönetici kayıtlı kumandayı uygulamadan siler. Eski kumanda artık girişi açamaz.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

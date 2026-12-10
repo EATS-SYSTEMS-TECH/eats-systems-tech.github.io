@@ -20,7 +20,7 @@ export const AUDIENCE_ART_VERSION = "20261112b";
 // A plan without a fixed name or price suffix takes them from its copy.
 // `crest` names the drawing that stands on the card's top edge (scripts/plan-art.mjs):
 // centred on the Host plans, which show one plant at three ages and carry no badge;
-// at the start edge on the Manager cards, where the worked example has its label.
+// at the start edge on the Manager cards.
 const PRODUCTS = {
   host: {
     label: "WIFIGATE Host", featured: "growth", badge: null, crestAt: "center",
@@ -47,8 +47,6 @@ const PRODUCTS = {
         features: ["Each system counts once, even in several groups", "Groups are free: only their systems count", "Monthly minimum: $1.90, even with no linked system", "A system added mid-month is charged by days"] },
       { key: "organizations", crest: "organizations", name: "Organizations", amount: "$1", per: "/ extra organization / month", translated: true, description: "Run separate buildings, clients or companies under one account.", range: "First 3 organizations free",
         features: ["3 free organizations in every account", "$1 per month for each additional organization", "Organization admins do not pay", "One account, one monthly invoice"] },
-      { key: "example", name: "Example", amount: "$21", per: "/ month", translated: true, sticker: true, description: "10 systems × $1.90, plus 2 extra organizations × $1.", range: "10 systems · 5 organizations",
-        features: ["1 gate: $1.90 / month", "A group of 2 gates and 1 Dual Control: $5.70", "1 roller shutter: $1.90 / month", "Monthly estimate before tax"] },
     ],
     audience: [["residential", "Residential buildings"], ["offices", "Offices"], ["sports", "Sports facilities"], ["parking", "Parking facilities"]],
     highlights: ["gate", "roster", "phone"],
@@ -83,8 +81,7 @@ function outline($, shapes, extra = {}) {
 }
 
 // Construct one plan with the fixed translation schema; one plan per product is featured.
-// A plan marked `sticker` (a worked example, not an offer) shows its name as a label stuck over the card's top edge.
-function offerCard($, { key, name, amount, per, translated: named, description, range, features, sticker = false, crest = "" }, product, pricingCopy) {
+function offerCard($, { key, name, amount, per, translated: named, description, range, features, crest = "" }, product, pricingCopy) {
   const prefix = `${marketingKey}.pricing`;
   const featured = key === product.featured;
   const parts = [];
@@ -94,7 +91,7 @@ function offerCard($, { key, name, amount, per, translated: named, description, 
       "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" }, art.shapes.map(([tag, attributes]) => node($, tag, attributes))));
   }
   if (featured && product.badge) parts.push(translated($, "span", "wa-plan__badge", `${prefix}.badge`, product.badge));
-  const nameClass = sticker ? "wa-plan__name wa-plan__name--sticker" : "wa-plan__name";
+  const nameClass = "wa-plan__name";
   parts.push(named ? translated($, "h3", nameClass, `${prefix}.${key}Name`, name) : node($, "h3", { class: nameClass }, name));
   const price = node($, "div", { class: "wa-plan__price" }, [node($, "span", { class: "wa-plan__amount", dir: "ltr" }, amount),
     translated($, "span", "wa-plan__per", named ? `${prefix}.${key}Per` : `${prefix}.per`, per)]);
@@ -120,7 +117,7 @@ function offerCard($, { key, name, amount, per, translated: named, description, 
     class: `btn btn--${featured ? "primary" : "ghost"}`, href: "../index.html#contact", "data-i18n": `${prefix}.planCta`,
   }, "Talk to us")]));
   const crestClass = crest ? ` wa-plan--crest wa-plan--crest-${product.crestAt} wa-plan--crest-${crest}` : "";
-  return node($, "article", { class: `wa-plan${featured ? " wa-plan--featured" : ""}${sticker ? " wa-plan--sticker" : ""}${crestClass}` }, parts);
+  return node($, "article", { class: `wa-plan${featured ? " wa-plan--featured" : ""}${crestClass}` }, parts);
 }
 
 // All constructors complete before replacing the existing grid's children.
@@ -142,10 +139,7 @@ export function installHostDetailShells($, productName = "host", pricingCopy) {
   }
   const chips = [translated($, "span", "wa-audience__label", `${marketingKey}.audience.label`, "Built for:"),
     ...product.audience.map(([key, text]) => translated($, "span", "wa-chip", `${marketingKey}.audience.${key}`, text))];
-  // A locale may set a plan's Name to null to leave that plan out (the Hebrew Manager
-  // page shows its worked example in the hierarchy section instead).
-  const plans = product.offers.filter(offer => pricingCopy?.[`${offer.key}Name`] !== null)
-    .map(offer => offerCard($, offer, product, pricingCopy));
+  const plans = product.offers.map(offer => offerCard($, offer, product, pricingCopy));
   audience.empty().append(...chips);
   pricing.empty().addClass("wa-pricing__grid--crest").toggleClass("wa-pricing__grid--pair", plans.length === 2).append(...plans);
 }
@@ -161,8 +155,7 @@ const HIERARCHY_ICONS = {
 const hierarchyIcon = ($, name, className) => outline($, HIERARCHY_ICONS[name], { class: className, width: "24", height: "24", "stroke-width": "1.6", "aria-hidden": "true" });
 
 // Worked example: one account, its organizations with their own admins, and the
-// systems that belong to no organization. Locales without this copy keep the
-// example plan card instead. Systems are "b" (building entrance) or "g" (parking barrier).
+// systems that belong to no organization. Systems are "b" (building entrance) or "g" (parking barrier).
 export function installManagerHierarchy($, copy) {
   if (!copy) return;
   const text = path => localized(copy, path, `hierarchy.${path}`, "WIFIGATE Manager");

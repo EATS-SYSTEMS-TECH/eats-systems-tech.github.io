@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Telefonunuz kapıyla doğrudan konuşur. WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz.">
+  <meta name="description" content="Doğrudan telefonunuzdan kapıya. SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/tr/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/tr/no-sim-no-router/">
   <meta property="og:title" content="SIM kart ve harici modem gerekmez | WIFIGATE">
-  <meta property="og:description" content="Telefonunuz kapıyla doğrudan konuşur. WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz.">
+  <meta property="og:description" content="Doğrudan telefonunuzdan kapıya. SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SIM kart ve harici modem gerekmez | WIFIGATE">
-  <meta name="twitter:description" content="Telefonunuz kapıyla doğrudan konuşur. WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz.">
+  <meta name="twitter:description" content="Doğrudan telefonunuzdan kapıya. SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/tr/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/tr/no-sim-no-router/",
       "name": "SIM kart ve harici modem gerekmez | WIFIGATE",
-      "description": "Telefonunuz kapıyla doğrudan konuşur. WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz.",
+      "description": "Doğrudan telefonunuzdan kapıya. SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır.",
       "inLanguage": "tr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "SIM kart ve harici modem gerekmez",
           "item": "https://wifigate.io/tr/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/tr/no-sim-no-router/#faq",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/tr/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Telefonum kontrol ünitesine internet olmadan nasıl bağlanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Girişe yaklaştığınızda telefonunuz Bluetooth üzerinden doğrudan kontrol ünitesine bağlanır. Bağlantı sunucu, mobil ağ veya yönlendirici üzerinden geçmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Misafirlerimin içeri girmek için internete ihtiyacı var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yalnızca davet bağlantısını almak ve uygulamaya girmek için internet gerekir. Misafirin telefonu, girişte kontrol ünitesine internet olmadan doğrudan bağlanır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ne zaman Wi-Fi gerekir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WIFIGATE Manager planıyla girişleri uzaktan açabilir, kullanıcıları yönetebilir ve erişim geçmişini tarayıcıdan görebilirsiniz. Bu plan için kontrol ünitesini 2,4 GHz Wi-Fi ağına bağlayın. Girişin yanında telefonla açma işlemi internet olmadan da çalışır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bağlantı için aylık ücret var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Girişte SIM kart ya da veri paketi gerekmediğinden aylık bağlantı ücreti yoktur."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">SIM kart ve harici modem gerekmez</p>
-          <h1 id="niche-title" class="niche-hero__title">Telefonunuz kapıyla doğrudan konuşur.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE kurulu cihazla doğrudan iletişim kurar; bu sayede giriş noktasında SIM karta, internet paketine veya harici bir WiFi modeme gerek kalmaz.</p>
+          <h1 id="niche-title" class="niche-hero__title">Doğrudan telefonunuzdan kapıya.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">SIM kartı, veri planı veya Wi-Fi yönlendirici yok. Telefonunuz doğrudan kumandaya bağlanır.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/tr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Bize ulaşın</a><a id="niche-hero-shop" href="/tr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Mağazaya gidin</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Girişe eklenecek başka bir şey yok</h2><p class="niche-highlight__text">Satın alınacak SIM kart, yenilenecek internet paketi ve kapının yanına konacak modem yok. Girişin ihtiyacı olan tek şey WIFIGATE cihazıdır.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Çekimin zayıf olduğu yerde de çalışır</h2><p class="niche-highlight__text">Telefonunuz doğrudan cihaza bağlanır; bu yüzden kapalı bir otopark ya da uzaktaki bir kapı, diğer girişler gibi açılır.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Aylık hat ücreti yok</h2><p class="niche-highlight__text">Kapıda SIM kart ve internet hattı olmadığı için giriş için aylık fatura da yenilenecek bir şey de yoktur.</p></div></article></div></div><p class="niche-flow__note" dir="ltr">* WIFIGATE Manager planı hariç; bu plan Wi-Fi gerektirir.</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Sinyal yok mu? Kapı hâlâ açılıyor.</h2><p class="niche-highlight__text">Telefonunuz doğrudan kumandaya bağlanır. Giriş, mobil kapsama alanı veya internet olmasa bile her zamanki gibi açılıyor.</p><p class="niche-flow__note niche-highlight__note">* WIFIGATE Manager ile uzaktan yönetim, bir Wi-Fi bağlantısı gerektirir.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Çok sayıda kullanıcı olmasına rağmen aylık bağlantı faturası yok</h2><p class="niche-highlight__text">Kapıda SIM kartı veya internet hattı olmadığından aylık bağlantı faturası da yok. Erişim izinlerinin yönetimi, çok sayıda kullanıcı olsa bile kolaydır.</p><p class="niche-flow__note niche-highlight__note">* Bazı WIFIGATE For Business planlarının aylık ücreti vardır.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Zayıf sinyal alımına sahip uzak siteler</h2><p class="niche-highlight__text">Bir yer altı otoparkı, bir çiftlik, bir depo veya yolun sonundaki bir kapı. Telefonunuz kumandanın kendisine bağlanır, böylece giriş her zamanki gibi açılır.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Sık sorulan sorular</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Telefonum kontrol ünitesine internet olmadan nasıl bağlanır?</summary><div class="seo-faq__answer"><p dir="ltr">Girişe yaklaştığınızda telefonunuz Bluetooth üzerinden doğrudan kontrol ünitesine bağlanır. Bağlantı sunucu, mobil ağ veya yönlendirici üzerinden geçmez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Misafirlerimin içeri girmek için internete ihtiyacı var mı?</summary><div class="seo-faq__answer"><p dir="ltr">Yalnızca davet bağlantısını almak ve uygulamaya girmek için internet gerekir. Misafirin telefonu, girişte kontrol ünitesine internet olmadan doğrudan bağlanır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ne zaman Wi-Fi gerekir?</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE Manager planıyla girişleri uzaktan açabilir, kullanıcıları yönetebilir ve erişim geçmişini tarayıcıdan görebilirsiniz. Bu plan için kontrol ünitesini 2,4 GHz Wi-Fi ağına bağlayın. Girişin yanında telefonla açma işlemi internet olmadan da çalışır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bağlantı için aylık ücret var mı?</summary><div class="seo-faq__answer"><p dir="ltr">Hayır. Girişte SIM kart ya da veri paketi gerekmediğinden aylık bağlantı ücreti yoktur.</p><p class="seo-faq__note" dir="ltr">* İsteğe bağlı WIFIGATE For Business planları ayrıca sunulur.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

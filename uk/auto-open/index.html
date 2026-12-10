@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій.">
+  <meta name="description" content="Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/uk/auto-open/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/uk/auto-open/">
   <meta property="og:title" content="Автовідкриття | WIFIGATE">
-  <meta property="og:description" content="Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій.">
+  <meta property="og:description" content="Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Автовідкриття | WIFIGATE">
-  <meta name="twitter:description" content="Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій.">
+  <meta name="twitter:description" content="Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/uk/auto-open/#webpage",
       "url": "https://wifigate.io/uk/auto-open/",
       "name": "Автовідкриття | WIFIGATE",
-      "description": "Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій.",
+      "description": "Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно.",
       "inLanguage": "uk",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Автовідкриття",
           "item": "https://wifigate.io/uk/auto-open/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/uk/auto-open/#faq",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://wifigate.io/uk/auto-open/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чи треба діставати телефон із кишені, щоб відчинити вхід?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ні. Телефон залишається в кишені, а вхід відчиняється, коли ви наближаєтеся."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи відчиниться вхід, коли я ще далеко?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ні. Вхід відчиняється лише тоді, коли ви наблизитеся на обрану вами відстань."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Хто може користуватися Auto Open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Адміністратори та користувачі, яким адміністратор дозволив користуватися цією функцією."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи працює функція для всіх входів?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto Open працює на входах, що відчиняються одним натисканням, як-от більшість електричних воріт і паркувальних шлагбаумів."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Де це зручно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У житлових будинках, гаражах, приватних будинках, офісних будівлях і на приватних паркомісцях. Auto Open дає змогу не зупинятися перед входами, якими ви часто користуєтеся."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="autoopen" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/autoopen-still.svg?v=bde6eaa37d2c" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/autoopen-start.svg?v=091d3a993c54"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/autoopen-still.svg?v=bde6eaa37d2c" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/autoopen-start.svg?v=091d3a993c54"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">WIFIGATE · Auto Open</p>
-          <h1 id="niche-title" class="niche-hero__title">Приходьте.<br>Заходьте.<br>Продовжуйте свій день.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Дозвольте авторизованим користувачам відчиняти ворота автоматично після прибуття – зручний безконтактний вхід без зайвих дій.</p>
+          <h1 id="niche-title" class="niche-hero__title">Автоматичне відкривання для входу без зупинок</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Вхід відкривається автоматично, коли ви прибуваєте. Зупинятися й торкатися телефона не потрібно.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/uk/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Зв’язатися з нами</a><a id="niche-hero-shop" href="/uk/shop/" class="btn btn--ghost niche-hero__btn-secondary">Перейти до магазину</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Вільні руки</h2><p class="niche-highlight__text">Телефон залишається в кишені, а руки залишаються вільними.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Зручність із самого приходу</h2><p class="niche-highlight__text">Заходьте з комфортом і продовжуйте свої справи.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Для користувачів із правом входу</h2><p class="niche-highlight__text">Автоматичний вхід для людей, які мають дозвіл на вхід.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Телефон залишається в кишені</h2><p class="niche-highlight__text">Не потрібно шукати телефон чи відкривати застосунок. Вхід відкривається, коли ви підходите або під’їжджаєте.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Без зупинок</h2><p class="niche-highlight__text">Заходьте чи заїжджайте одразу, без очікування біля входу.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/weather.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Навіть у дощ і в темряві</h2><p class="niche-highlight__text">Вам не потрібно покладатися на камеру, яка зчитує номерні знаки, навіть у дощ чи в темряві.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Поширені запитання</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Чи треба діставати телефон із кишені, щоб відчинити вхід?</summary><div class="seo-faq__answer"><p dir="ltr">Ні. Телефон залишається в кишені, а вхід відчиняється, коли ви наближаєтеся.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Чи відчиниться вхід, коли я ще далеко?</summary><div class="seo-faq__answer"><p dir="ltr">Ні. Вхід відчиняється лише тоді, коли ви наблизитеся на обрану вами відстань.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Хто може користуватися Auto Open?</summary><div class="seo-faq__answer"><p dir="ltr">Адміністратори та користувачі, яким адміністратор дозволив користуватися цією функцією.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Чи працює функція для всіх входів?</summary><div class="seo-faq__answer"><p dir="ltr">Auto Open працює на входах, що відчиняються одним натисканням, як-от більшість електричних воріт і паркувальних шлагбаумів.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Де це зручно?</summary><div class="seo-faq__answer"><p dir="ltr">У житлових будинках, гаражах, приватних будинках, офісних будівлях і на приватних паркомісцях. Auto Open дає змогу не зупинятися перед входами, якими ви часто користуєтеся.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

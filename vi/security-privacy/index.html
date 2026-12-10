@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
-<link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Lối vào của bạn. Thông tin của bạn. Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư.">
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
+<link rel="stylesheet" href="../../css/security-proof.css?v=20261207a11y"><link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
+  <meta name="description" content="Lối vào của bạn. Thông tin của bạn. Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/vi/security-privacy/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/vi/security-privacy/">
   <meta property="og:title" content="Bảo mật và quyền riêng tư | WIFIGATE">
-  <meta property="og:description" content="Lối vào của bạn. Thông tin của bạn. Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư.">
+  <meta property="og:description" content="Lối vào của bạn. Thông tin của bạn. Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bảo mật và quyền riêng tư | WIFIGATE">
-  <meta name="twitter:description" content="Lối vào của bạn. Thông tin của bạn. Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư.">
+  <meta name="twitter:description" content="Lối vào của bạn. Thông tin của bạn. Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/vi/security-privacy/#webpage",
       "url": "https://wifigate.io/vi/security-privacy/",
       "name": "Bảo mật và quyền riêng tư | WIFIGATE",
-      "description": "Lối vào của bạn. Thông tin của bạn. Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư.",
+      "description": "Lối vào của bạn. Thông tin của bạn. Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư.",
       "inLanguage": "vi",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "Bảo mật và quyền riêng tư",
           "item": "https://wifigate.io/vi/security-privacy/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/vi/security-privacy/#faq",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://wifigate.io/vi/security-privacy/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Giao tiếp với bộ điều khiển được bảo vệ như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mỗi lệnh từ ứng dụng đến bộ điều khiển đều được mã hóa và xác thực bằng AES-256. Mỗi người dùng có khóa riêng của họ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ai đó có thể mở lối vào nếu họ nhận được liên kết mời của người khác không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bản thân liên kết không mở được lối vào. Nó chỉ cho phép ai đó tham gia với tư cách là người dùng.\nLời mời riêng tư được gắn với số điện thoại của người nhận. Gửi trực tiếp cho họ và yêu cầu họ không chuyển tiếp nó.\nLời mời công khai cho phép bất kỳ ai có liên kết tham gia với tư cách người dùng cho đến khi lời mời hết hạn. Chỉ chia sẻ nó với một nhóm mà bạn tin tưởng.\nQuản trị viên có thể xem mọi người dùng trong ứng dụng và xóa bất kỳ ai không có quyền truy cập."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm cách nào để thu hồi quyền truy cập của ai đó?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Loại bỏ chúng trong ứng dụng. Quyền của mỗi người, bao gồm lời mời khách và Auto Open, có thể được quản trị viên thay đổi bất kỳ lúc nào."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể thêm bao nhiêu người dùng và quản trị viên?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lên đến 20 quản trị viên. Giới hạn người dùng tùy thuộc vào sản phẩm và được liệt kê trên mỗi trang sản phẩm trong cửa hàng."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="security" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/security-still.svg?v=e43766f0969f" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/security-start.svg?v=4dbd53ac4bb7"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/security-still.svg?v=e43766f0969f" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/security-start.svg?v=4dbd53ac4bb7"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -360,7 +402,7 @@
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Bảo mật và quyền riêng tư</p>
           <h1 id="niche-title" class="niche-hero__title">Lối vào của bạn.<br>Thông tin của bạn.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Liên lạc với thiết bị và dữ liệu được lưu trữ đều được mã hóa, nhờ đó quyền ra vào tài sản của bạn và thông tin liên quan luôn được giữ riêng tư.</p>
+          <p id="niche-hero-lead" class="niche-hero__lead">Giao tiếp với bộ điều khiển và dữ liệu được lưu trữ được mã hóa để giữ quyền truy cập vào tài sản của bạn và thông tin về tài sản đó ở chế độ riêng tư.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/vi/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Liên hệ</a><a id="niche-hero-shop" href="/vi/shop/" class="btn btn--ghost niche-hero__btn-secondary">Đến cửa hàng</a></div>
 
         </div>
@@ -368,9 +410,30 @@
     <script type="application/json" data-scene-copy="">{"replay":"Phát lại video","mute":"Tắt tiếng video","unmute":"Bật tiếng video","pause":"Tạm dừng video","play":"Phát video","hideText":"Ẩn văn bản","showText":"Hiện văn bản"}</script></section>
 
     <!-- Highlights stay absent until a locale supplies complete entries. -->
-    <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
+    <section id="security-proof" class="security-proof" aria-labelledby="security-proof-title"><div class="container"><div class="security-proof__panel"><header class="security-proof__header"><p class="security-proof__eyebrow" dir="ltr">Bạn có biết?</p><h2 class="security-proof__title" dir="ltr" id="security-proof-title">WIFIGATE được thiết kế để chống lại các công cụ tấn công hiện đại.</h2></header><div class="security-proof__grid"><div class="security-proof__card security-proof__card--layers"><div class="security-proof__art-wrap"><svg class="security-proof__art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <circle cx="120" cy="120" r="112" class="security-proof__ring"></circle>
+  <circle cx="120" cy="120" r="88" class="security-proof__ring"></circle>
+  <circle cx="120" cy="120" r="64" class="security-proof__ring"></circle>
+  <circle cx="120" cy="120" r="40" class="security-proof__ring security-proof__ring--core"></circle>
+  <rect x="104" y="116" width="32" height="25" rx="4" class="security-proof__lock"></rect>
+  <path d="M111 116v-7a9 9 0 0 1 18 0v7" class="security-proof__shackle"></path>
+  <circle cx="120" cy="127" r="3" class="security-proof__keyhole"></circle>
+</svg></div><h3 class="security-proof__card-title" dir="ltr">4 lớp bảo vệ</h3><p class="security-proof__card-text" dir="ltr">Mỗi lần bạn mở thủ công từ ứng dụng, bốn lớp bảo vệ giúp ngăn lệnh bị đọc, giả mạo hoặc sao chép.</p><ol class="security-proof__layers"><li class="security-proof__layer"><span class="security-proof__number"><svg class="security-proof__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="13" height="18" rx="2"></rect><rect x="7" y="6" width="7" height="4.5" rx="0.8"></rect><circle cx="8.2" cy="14.5" r="0.9"></circle><circle cx="18" cy="17" r="4.2" class="security-proof__icon-fill"></circle><path d="M16.2 17l1.3 1.3l2.4-2.6"></path></svg></span><span class="security-proof__layer-copy"><strong class="security-proof__layer-title" dir="ltr">Xác thực bộ điều khiển</strong><span class="security-proof__layer-text" dir="ltr">Ứng dụng kiểm tra xem có đang kết nối đúng bộ điều khiển của bạn không.</span></span></li><li class="security-proof__layer"><span class="security-proof__number"><svg class="security-proof__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><path d="M12 14.5v2.5"></path></svg></span><span class="security-proof__layer-copy"><strong class="security-proof__layer-title" dir="ltr">Mã hóa</strong><span class="security-proof__layer-text" dir="ltr">Lệnh được mã hóa trong quá trình truyền.</span></span></li><li class="security-proof__layer"><span class="security-proof__number"><svg class="security-proof__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="11" height="19" rx="2.2"></rect><path d="M10 5.5h3"></path><circle cx="17.5" cy="16.5" r="4.2" class="security-proof__icon-fill"></circle><path d="M15.7 16.5l1.3 1.3l2.4-2.6"></path></svg></span><span class="security-proof__layer-copy"><strong class="security-proof__layer-title" dir="ltr">Xác thực điện thoại</strong><span class="security-proof__layer-text" dir="ltr">Bộ điều khiển chỉ chấp nhận lệnh từ điện thoại được cấp quyền.</span></span></li><li class="security-proof__layer"><span class="security-proof__number"><svg class="security-proof__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"></path><path d="M4.5 3.5v4h4"></path><path d="M5 19L19 5"></path></svg></span><span class="security-proof__layer-copy"><strong class="security-proof__layer-title" dir="ltr">Chống sao chép</strong><span class="security-proof__layer-text" dir="ltr">Lệnh mở đã bị sao chép không thể dùng lại.</span></span></li></ol><div class="security-proof__standard"><strong class="security-proof__standard-title" dir="ltr">Tiêu chuẩn mã hóa quốc tế</strong><p class="security-proof__standard-text" dir="ltr">Hệ thống sử dụng các thuật toán đã được công nhận của NIST, cũng được dùng rộng rãi trong các hệ thống tài chính và cơ quan nhà nước.</p></div></div><div class="security-proof__card security-proof__card--test"><div class="security-proof__art-wrap"><svg class="security-proof__art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  <rect x="22" y="82" width="64" height="104" rx="12" class="security-proof__device"></rect>
+  <rect x="32" y="94" width="44" height="30" rx="3" class="security-proof__screen"></rect>
+  <circle cx="54" cy="150" r="13" class="security-proof__device-ring"></circle>
+  <circle cx="54" cy="150" r="4" class="security-proof__device-dot"></circle>
+  <path d="M74 82V52" class="security-proof__antenna"></path>
+  <circle cx="74" cy="48" r="4" class="security-proof__device-dot"></circle>
+  <path d="M96 112q10 16 0 32M108 102q16 26 0 52M120 92q22 36 0 72" class="security-proof__wave"></path>
+  <path d="M150 104l20 8v14c0 13-8 22-20 27c-12-5-20-14-20-27v-14z" class="security-proof__shield"></path>
+  <path d="M141 128l6 6l12-13" class="security-proof__shield-check"></path>
+  <rect x="180" y="124" width="36" height="28" rx="4" class="security-proof__lock"></rect>
+  <path d="M188 124v-8a10 10 0 0 1 20 0v8" class="security-proof__shackle"></path>
+  <circle cx="198" cy="137" r="3.5" class="security-proof__keyhole"></circle>
+</svg></div><h3 class="security-proof__card-title" dir="ltr">Chúng tôi đã thử nghiệm cơ chế bảo vệ này.</h3><p class="security-proof__card-text" dir="ltr">Các chuyên gia của chúng tôi đã thử tính năng mở thủ công từ ứng dụng với những công cụ sao chép hoặc sửa đổi lệnh ra vào sau:</p><ul class="security-proof__tools"><li class="security-proof__tool"><span class="security-proof__tool-name"><bdi dir="ltr">Flipper Zero</bdi><span class="security-proof__tool-detail" dir="ltr">kèm mô-đun mở rộng</span></span><span class="security-proof__result"><span class="security-proof__check" aria-hidden="true">✓</span><span class="security-proof__result-text" dir="ltr">Được bảo vệ</span></span></li><li class="security-proof__tool"><span class="security-proof__tool-name"><bdi dir="ltr">HackRF One</bdi></span><span class="security-proof__result"><span class="security-proof__check" aria-hidden="true">✓</span><span class="security-proof__result-text" dir="ltr">Được bảo vệ</span></span></li><li class="security-proof__tool"><span class="security-proof__tool-name"><bdi dir="ltr">Ubertooth One</bdi></span><span class="security-proof__result"><span class="security-proof__check" aria-hidden="true">✓</span><span class="security-proof__result-text" dir="ltr">Được bảo vệ</span></span></li><li class="security-proof__tool"><span class="security-proof__tool-name"><bdi dir="ltr">nRF52840</bdi></span><span class="security-proof__result"><span class="security-proof__check" aria-hidden="true">✓</span><span class="security-proof__result-text" dir="ltr">Được bảo vệ</span></span></li></ul><p class="security-proof__outcome" dir="ltr">Tính năng mở từ ứng dụng đã chống được mọi lần thử.</p></div></div></div><p class="security-proof__note" dir="ltr">* Phần này không đề cập đến việc dùng điều khiển từ xa RF dự phòng.</p></div></section><section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/default.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Liên lạc được mã hóa</h2><p class="niche-highlight__text">Các lệnh giữa ứng dụng và thiết bị đều được mã hóa.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/private.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Dữ liệu của bạn luôn riêng tư</h2><p class="niche-highlight__text">Dữ liệu lưu trữ về cơ sở của bạn cũng được mã hóa, nên vẫn là của bạn.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Chỉ những người bạn cho phép</h2><p class="niche-highlight__text">Mỗi người có quyền riêng, và bạn có thể thu hồi bất cứ lúc nào.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/default.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Giao tiếp được mã hóa</h2><p class="niche-highlight__text">Các lệnh được gửi giữa ứng dụng và bộ điều khiển đều được mã hóa.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/private.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Dữ liệu của bạn vẫn ở chế độ riêng tư</h2><p class="niche-highlight__text">Dữ liệu được lưu trữ về tài sản của bạn cũng được mã hóa.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Quyền truy cập cho những người bạn ủy quyền</h2><p class="niche-highlight__text">Mỗi người đều có sự cho phép riêng của mình. Bạn có thể thu hồi nó bất cứ lúc nào.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +441,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Câu hỏi thường gặp</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Giao tiếp với bộ điều khiển được bảo vệ như thế nào?</summary><div class="seo-faq__answer"><p dir="ltr">Mỗi lệnh từ ứng dụng đến bộ điều khiển đều được mã hóa và xác thực bằng AES-256. Mỗi người dùng có khóa riêng của họ.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ai đó có thể mở lối vào nếu họ nhận được liên kết mời của người khác không?</summary><div class="seo-faq__answer"><ul class="seo-faq__bullets" dir="ltr"><li><p dir="ltr">Bản thân liên kết không mở được lối vào. Nó chỉ cho phép ai đó tham gia với tư cách là người dùng.</p></li><li><p dir="ltr">Lời mời riêng tư được gắn với số điện thoại của người nhận. Gửi trực tiếp cho họ và yêu cầu họ không chuyển tiếp nó.</p></li><li><p dir="ltr">Lời mời công khai cho phép bất kỳ ai có liên kết tham gia với tư cách người dùng cho đến khi lời mời hết hạn. Chỉ chia sẻ nó với một nhóm mà bạn tin tưởng.</p></li><li><p dir="ltr">Quản trị viên có thể xem mọi người dùng trong ứng dụng và xóa bất kỳ ai không có quyền truy cập.</p></li></ul></div></details><details class="seo-faq__item"><summary dir="ltr">Làm cách nào để thu hồi quyền truy cập của ai đó?</summary><div class="seo-faq__answer"><p dir="ltr">Loại bỏ chúng trong ứng dụng. Quyền của mỗi người, bao gồm lời mời khách và Auto Open, có thể được quản trị viên thay đổi bất kỳ lúc nào.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tôi có thể thêm bao nhiêu người dùng và quản trị viên?</summary><div class="seo-faq__answer"><p dir="ltr">Lên đến 20 quản trị viên. Giới hạn người dùng tùy thuộc vào sản phẩm và được liệt kê trên mỗi trang sản phẩm trong cửa hàng.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

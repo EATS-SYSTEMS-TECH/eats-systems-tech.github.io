@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="कौन अंदर आया और कब? यह पहले से दर्ज है। हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।">
+  <meta name="description" content="प्रवेश द्वार किसने और कब खोला? एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/hi/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/hi/access-history/">
   <meta property="og:title" content="एक्सेस हिस्ट्री | WIFIGATE">
-  <meta property="og:description" content="कौन अंदर आया और कब? यह पहले से दर्ज है। हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।">
+  <meta property="og:description" content="प्रवेश द्वार किसने और कब खोला? एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="एक्सेस हिस्ट्री | WIFIGATE">
-  <meta name="twitter:description" content="कौन अंदर आया और कब? यह पहले से दर्ज है। हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।">
+  <meta name="twitter:description" content="प्रवेश द्वार किसने और कब खोला? एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/hi/access-history/#webpage",
       "url": "https://wifigate.io/hi/access-history/",
       "name": "एक्सेस हिस्ट्री | WIFIGATE",
-      "description": "कौन अंदर आया और कब? यह पहले से दर्ज है। हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।",
+      "description": "प्रवेश द्वार किसने और कब खोला? एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।",
       "inLanguage": "hi",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "एक्सेस हिस्ट्री",
           "item": "https://wifigate.io/hi/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/hi/access-history/#faq",
+      "inLanguage": "hi",
+      "isPartOf": {
+        "@id": "https://wifigate.io/hi/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "इतिहास क्या दर्ज करता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यह रिकॉर्ड करता है कि प्रवेश द्वार किसने, कब और कैसे खोला: ऐप से, Auto Open के साथ, रिमोट के साथ, नियंत्रक पर बटन के साथ या एक निर्धारित कार्यक्रम के माध्यम से। अस्वीकृत प्रयासों को भी दर्ज किया जाता है। अतिथि पहुंच के लिए, रिकॉर्ड यह भी दिखाता है कि निमंत्रण किसने भेजा है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या मैं एक्सेस इतिहास बंद कर सकता हूँ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "हाँ। एक व्यवस्थापक निर्णय लेता है कि इसे सक्षम करना है या नहीं। जब यह बंद होता है, तो उद्घाटन रिकॉर्ड नहीं किए जाते हैं।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "इतिहास कब तक रखा जाता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "यह नियंत्रक पर संग्रहीत है. वर्तमान नियंत्रक नवीनतम 1,000 रिकॉर्ड रखते हैं, जिसमें सिस्टम इवेंट के साथ-साथ ओपनिंग भी शामिल हैं। जब कोई नया रिकॉर्ड जोड़ा जाता है, तो सबसे पुराना स्वचालित रूप से हटा दिया जाता है।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "एक्सेस इतिहास कौन देख सकता है?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "केवल एडमिन ही इसे ऐप में देख सकते हैं। WIFIGATE Manager के साथ, वे इसे ब्राउज़र में भी देख सकते हैं।"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "क्या मैं इतिहास को फ़िल्टर और निर्यात कर सकता हूँ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "हाँ। उपयोगकर्ता प्रकार, क्रिया, खोलने की विधि या अस्वीकृत प्रयासों के आधार पर फ़िल्टर करें और परिणामों को CSV फ़ाइल के रूप में निर्यात करें।"
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">एक्सेस हिस्ट्री</p>
-          <h1 id="niche-title" class="niche-hero__title">कौन अंदर आया और कब? यह पहले से दर्ज है।</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">हाल की एंट्री गतिविधि देखें और गेट के इस्तेमाल व किसने एंट्री की, इसकी साफ़ तस्वीर पाएँ।</p>
+          <h1 id="niche-title" class="niche-hero__title">प्रवेश द्वार किसने और कब खोला?</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">एक्सेस इतिहास प्रत्येक उद्घाटन के लिए उपयोगकर्ता, समय और डिवाइस को रिकॉर्ड करता है। व्यवस्थापक निर्णय लेता है कि इतिहास रखना है या नहीं।</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/hi/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">हमसे बात करें</a><a id="niche-hero-shop" href="/hi/shop/" class="btn btn--ghost niche-hero__btn-secondary">शॉप पर जाएँ</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">हर प्रवेश दर्ज होता है</h2><p class="niche-highlight__text">देखें किसने खोला, कौन-सा प्रवेश द्वार और कब।</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">हाल का इतिहास,<br>हमेशा हाथ में</h2><p class="niche-highlight__text">जब भी कोई सवाल उठे, हाल के प्रवेशों पर नज़र डालें।</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">साफ़ तस्वीर,<br>अंदाज़ा नहीं</h2><p class="niche-highlight__text">देखें कि प्रवेश द्वार का वास्तव में कैसे उपयोग होता है, हाल के प्रवेशों से लेकर रोज़ की आदतों तक।</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">प्रत्येक उद्घाटन देखें</h2><p class="niche-highlight__text">देखिये किसने, कब और कैसे खोला प्रवेश द्वार.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">अपनी जेब में इतिहास तक पहुँचें</h2><p class="niche-highlight__text">हालिया ओपनिंग्स ऐप में उपलब्ध हैं।</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">व्यवस्थापक निर्णय लेता है</h2><p class="niche-highlight__text">पहुंच इतिहास रखना वैकल्पिक है. व्यवस्थापक इसे किसी भी समय चालू या बंद कर सकता है.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">अक्सर पूछे जाने वाले प्रश्न</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">इतिहास क्या दर्ज करता है?</summary><div class="seo-faq__answer"><p dir="ltr">यह रिकॉर्ड करता है कि प्रवेश द्वार किसने, कब और कैसे खोला: ऐप से, Auto Open के साथ, रिमोट के साथ, नियंत्रक पर बटन के साथ या एक निर्धारित कार्यक्रम के माध्यम से। अस्वीकृत प्रयासों को भी दर्ज किया जाता है। अतिथि पहुंच के लिए, रिकॉर्ड यह भी दिखाता है कि निमंत्रण किसने भेजा है।</p></div></details><details class="seo-faq__item"><summary dir="ltr">क्या मैं एक्सेस इतिहास बंद कर सकता हूँ?</summary><div class="seo-faq__answer"><p dir="ltr">हाँ। एक व्यवस्थापक निर्णय लेता है कि इसे सक्षम करना है या नहीं। जब यह बंद होता है, तो उद्घाटन रिकॉर्ड नहीं किए जाते हैं।</p></div></details><details class="seo-faq__item"><summary dir="ltr">इतिहास कब तक रखा जाता है?</summary><div class="seo-faq__answer"><p dir="ltr">यह नियंत्रक पर संग्रहीत है. वर्तमान नियंत्रक नवीनतम 1,000 रिकॉर्ड रखते हैं, जिसमें सिस्टम इवेंट के साथ-साथ ओपनिंग भी शामिल हैं। जब कोई नया रिकॉर्ड जोड़ा जाता है, तो सबसे पुराना स्वचालित रूप से हटा दिया जाता है।</p></div></details><details class="seo-faq__item"><summary dir="ltr">एक्सेस इतिहास कौन देख सकता है?</summary><div class="seo-faq__answer"><p dir="ltr">केवल एडमिन ही इसे ऐप में देख सकते हैं। WIFIGATE Manager के साथ, वे इसे ब्राउज़र में भी देख सकते हैं।</p></div></details><details class="seo-faq__item"><summary dir="ltr">क्या मैं इतिहास को फ़िल्टर और निर्यात कर सकता हूँ?</summary><div class="seo-faq__answer"><p dir="ltr">हाँ। उपयोगकर्ता प्रकार, क्रिया, खोलने की विधि या अस्वीकृत प्रयासों के आधार पर फ़िल्टर करें और परिणामों को CSV फ़ाइल के रूप में निर्यात करें।</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

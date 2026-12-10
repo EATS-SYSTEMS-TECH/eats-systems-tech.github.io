@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Váš telefon mluví přímo s bránou. WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router.">
+  <meta name="description" content="Přímo z vašeho telefonu k bráně. Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/cs/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/cs/no-sim-no-router/">
   <meta property="og:title" content="Bez SIM karty a bez routeru | WIFIGATE">
-  <meta property="og:description" content="Váš telefon mluví přímo s bránou. WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router.">
+  <meta property="og:description" content="Přímo z vašeho telefonu k bráně. Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bez SIM karty a bez routeru | WIFIGATE">
-  <meta name="twitter:description" content="Váš telefon mluví přímo s bránou. WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router.">
+  <meta name="twitter:description" content="Přímo z vašeho telefonu k bráně. Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/cs/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/cs/no-sim-no-router/",
       "name": "Bez SIM karty a bez routeru | WIFIGATE",
-      "description": "Váš telefon mluví přímo s bránou. WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router.",
+      "description": "Přímo z vašeho telefonu k bráně. Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači.",
       "inLanguage": "cs",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "Bez SIM karty a bez routeru",
           "item": "https://wifigate.io/cs/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/cs/no-sim-no-router/#faq",
+      "inLanguage": "cs",
+      "isPartOf": {
+        "@id": "https://wifigate.io/cs/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak se telefon připojí k řídicí jednotce bez internetu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "U vstupu se telefon připojí přímo k řídicí jednotce přes Bluetooth. Spojení neprochází přes server, mobilní síť ani router."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Potřebují hosté k otevření internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jen k přijetí odkazu s pozvánkou a přístupu do aplikace. U vstupu se jejich telefon připojí přímo k řídicí jednotce bez internetu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kdy potřebuji Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "S tarifem WIFIGATE Manager můžete otevírat vstupy na dálku, spravovat uživatele a zobrazit historii přístupů v prohlížeči. Pro tento tarif připojte řídicí jednotku k síti Wi-Fi v pásmu 2,4 GHz. U vstupu dál funguje otevření telefonem bez internetu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Platí se za připojení měsíčně?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ne. U vstupu není potřeba SIM karta ani datový tarif, takže se za připojení měsíčně neplatí."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Bez SIM karty a bez routeru</p>
-          <h1 id="niche-title" class="niche-hero__title">Váš telefon mluví přímo s bránou.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE komunikuje přímo s instalovaným zařízením, takže u vstupu není potřeba SIM karta, datový tarif ani externí WiFi router.</p>
+          <h1 id="niche-title" class="niche-hero__title">Přímo z vašeho telefonu k bráně.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Žádná karta SIM, datový tarif nebo router Wi-Fi. Váš telefon se připojuje přímo k ovladači.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/cs/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Kontakt</a><a id="niche-hero-shop" href="/cs/shop/" class="btn btn--ghost niche-hero__btn-secondary">Přejít do e-shopu</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">U vstupu není potřeba nic dalšího</h2><p class="niche-highlight__text">Žádná SIM karta ke koupi, žádný datový tarif k prodlužování a žádný router u brány. Zařízení WIFIGATE je vše, co vstup potřebuje.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Funguje i při slabém signálu</h2><p class="niche-highlight__text">Telefon se připojuje přímo k zařízení, takže podzemní garáž nebo odlehlá brána se otevřou stejně jako kterýkoli jiný vstup.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Žádná měsíční linka k placení</h2><p class="niche-highlight__text">Bez SIM karty a bez internetové přípojky u brány neplatíte za vstup žádný měsíční účet a není co prodlužovat.</p></div></article></div></div><p class="niche-flow__note" dir="ltr">* Kromě tarifu WIFIGATE Manager, který vyžaduje Wi-Fi.</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Žádný signál? Brána se stále otevírá.</h2><p class="niche-highlight__text">Váš telefon se připojuje přímo k ovladači. Vchod se otevírá jako obvykle i bez mobilního pokrytí a internetu.</p><p class="niche-flow__note niche-highlight__note">* Vzdálená správa pomocí WIFIGATE Manager vyžaduje připojení Wi-Fi.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Žádný měsíční účet za připojení,<br>a to ani s mnoha uživateli</h2><p class="niche-highlight__text">Na bráně není karta SIM ani internetová linka, takže neplatíte žádný měsíční účet za připojení. Přístupová oprávnění lze snadno spravovat, a to i v případě mnoha uživatelů.</p><p class="niche-flow__note niche-highlight__note">* Některé plány WIFIGATE For Business mají měsíční poplatek.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Vzdálená místa se slabým příjmem</h2><p class="niche-highlight__text">Podzemní parkoviště, farma, sklad nebo brána na konci silnice. Váš telefon se připojí k ovladači sám, takže se vchod otevře jako obvykle.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Časté dotazy</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Jak se telefon připojí k řídicí jednotce bez internetu?</summary><div class="seo-faq__answer"><p dir="ltr">U vstupu se telefon připojí přímo k řídicí jednotce přes Bluetooth. Spojení neprochází přes server, mobilní síť ani router.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Potřebují hosté k otevření internet?</summary><div class="seo-faq__answer"><p dir="ltr">Jen k přijetí odkazu s pozvánkou a přístupu do aplikace. U vstupu se jejich telefon připojí přímo k řídicí jednotce bez internetu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kdy potřebuji Wi-Fi?</summary><div class="seo-faq__answer"><p dir="ltr">S tarifem WIFIGATE Manager můžete otevírat vstupy na dálku, spravovat uživatele a zobrazit historii přístupů v prohlížeči. Pro tento tarif připojte řídicí jednotku k síti Wi-Fi v pásmu 2,4 GHz. U vstupu dál funguje otevření telefonem bez internetu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Platí se za připojení měsíčně?</summary><div class="seo-faq__answer"><p dir="ltr">Ne. U vstupu není potřeba SIM karta ani datový tarif, takže se za připojení měsíčně neplatí.</p><p class="seo-faq__note" dir="ltr">* Volitelné tarify WIFIGATE For Business jsou k dispozici samostatně.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="手機直接與大門通訊。 WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。">
+  <meta name="description" content="從您的手機直接到登機口。 沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/zh-hant/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/zh-hant/no-sim-no-router/">
   <meta property="og:title" content="不需 SIM 卡，也不需外接路由器 | WIFIGATE">
-  <meta property="og:description" content="手機直接與大門通訊。 WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。">
+  <meta property="og:description" content="從您的手機直接到登機口。 沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="不需 SIM 卡，也不需外接路由器 | WIFIGATE">
-  <meta name="twitter:description" content="手機直接與大門通訊。 WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。">
+  <meta name="twitter:description" content="從您的手機直接到登機口。 沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/zh-hant/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/zh-hant/no-sim-no-router/",
       "name": "不需 SIM 卡，也不需外接路由器 | WIFIGATE",
-      "description": "手機直接與大門通訊。 WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。",
+      "description": "從您的手機直接到登機口。 沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "不需 SIM 卡，也不需外接路由器",
           "item": "https://wifigate.io/zh-hant/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/zh-hant/no-sim-no-router/#faq",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://wifigate.io/zh-hant/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "在沒有網路的情況下，我的手機如何連接到控制器？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "當您靠近入口時，您的手機會透過 Bluetooth 直接連接到控制器。連接不通過伺服器、行動網路或路由器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "客人需要網路才能進入嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "他們需要網路來接收邀請連結並登入應用程式。在入口處，他們的手機直接連接到控制器，無需網路。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我什麼時候需要Wi-Fi？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WIFIGATE Manager 計畫可讓您遠端開啟入口、管理使用者並在瀏覽器中查看存取記錄。對於該計劃，將控制器連接到 2.4 GHz Wi-Fi 網路。在沒有網路的情況下，在現場用手機打開入口仍然有效。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有每月的連線費用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。入口不需要 SIM 卡或數據套餐，因此沒有每月的連線費用。"
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">不需 SIM 卡，也不需外接路由器</p>
-          <h1 id="niche-title" class="niche-hero__title">手機直接與大門通訊。</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE 直接與已安裝的裝置通訊，出入口不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。</p>
+          <h1 id="niche-title" class="niche-hero__title">從您的手機直接到登機口。</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">沒有 SIM 卡、資料計畫或 Wi-Fi 路由器。您的手機直接連接到控制器。</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/zh-hant/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">聯絡我們</a><a id="niche-hero-shop" href="/zh-hant/shop/" class="btn btn--ghost niche-hero__btn-secondary">前往商店</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">入口無需額外設備</h2><p class="niche-highlight__text">不必購買 SIM 卡，不必續約行動數據方案，也不必在門口放置路由器。入口只需要 WIFIGATE 裝置。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">訊號弱的地方同樣可用</h2><p class="niche-highlight__text">手機直接連接裝置本身，因此地下停車場或偏遠的大門也能像其他入口一樣開啟。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">沒有每月線路費用</h2><p class="niche-highlight__text">門口沒有 SIM 卡，也沒有網路線路，入口不會產生每月帳單，也無需續約。</p></div></article></div></div><p class="niche-flow__note" dir="ltr">* WIFIGATE Manager 方案除外，該方案需要 Wi-Fi。</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">沒有訊號？門仍然開著。</h2><p class="niche-highlight__text">您的手機直接連接到控制器。即使沒有行動訊號覆蓋或互聯網，入口照常開放。</p><p class="niche-flow__note niche-highlight__note">* 使用 WIFIGATE Manager 進行遠端管理需要 Wi-Fi 連線。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">即使用戶眾多，也無需支付每月的連線費用</h2><p class="niche-highlight__text">門口沒有 SIM 卡或網路線路，因此沒有每月的連線費用。即使用戶眾多，存取權限也易於管理。</p><p class="niche-flow__note niche-highlight__note">* 某些 WIFIGATE For Business 計劃按月收費。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">接收訊號較弱的偏遠站點</h2><p class="niche-highlight__text">地下停車場、農場、倉庫或路盡頭的大門。您的手機連接到控制器本身，因此入口照常打開。</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">常見問題</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">在沒有網路的情況下，我的手機如何連接到控制器？</summary><div class="seo-faq__answer"><p dir="ltr">當您靠近入口時，您的手機會透過 Bluetooth 直接連接到控制器。連接不通過伺服器、行動網路或路由器。</p></div></details><details class="seo-faq__item"><summary dir="ltr">客人需要網路才能進入嗎？</summary><div class="seo-faq__answer"><p dir="ltr">他們需要網路來接收邀請連結並登入應用程式。在入口處，他們的手機直接連接到控制器，無需網路。</p></div></details><details class="seo-faq__item"><summary dir="ltr">我什麼時候需要Wi-Fi？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE Manager 計畫可讓您遠端開啟入口、管理使用者並在瀏覽器中查看存取記錄。對於該計劃，將控制器連接到 2.4 GHz Wi-Fi 網路。在沒有網路的情況下，在現場用手機打開入口仍然有效。</p></div></details><details class="seo-faq__item"><summary dir="ltr">有每月的連線費用嗎？</summary><div class="seo-faq__answer"><p dir="ltr">不需要。入口不需要 SIM 卡或數據套餐，因此沒有每月的連線費用。</p><p class="seo-faq__note" dir="ltr">* 可選的 WIFIGATE For Business 計劃是單獨的。</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

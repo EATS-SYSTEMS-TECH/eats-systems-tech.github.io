@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Votre téléphone parle directement au portail. WIFIGATE communique directement avec le boîtier installé&nbsp;: le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe.">
+  <meta name="description" content="Directement de votre téléphone au portail. Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/fr/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/fr/no-sim-no-router/">
   <meta property="og:title" content="Sans carte SIM ni routeur externe | WIFIGATE">
-  <meta property="og:description" content="Votre téléphone parle directement au portail. WIFIGATE communique directement avec le boîtier installé&nbsp;: le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe.">
+  <meta property="og:description" content="Directement de votre téléphone au portail. Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sans carte SIM ni routeur externe | WIFIGATE">
-  <meta name="twitter:description" content="Votre téléphone parle directement au portail. WIFIGATE communique directement avec le boîtier installé&nbsp;: le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe.">
+  <meta name="twitter:description" content="Directement de votre téléphone au portail. Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/fr/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/fr/no-sim-no-router/",
       "name": "Sans carte SIM ni routeur externe | WIFIGATE",
-      "description": "Votre téléphone parle directement au portail. WIFIGATE communique directement avec le boîtier installé : le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe.",
+      "description": "Directement de votre téléphone au portail. Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "Sans carte SIM ni routeur externe",
           "item": "https://wifigate.io/fr/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/fr/no-sim-no-router/#faq",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/fr/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment mon téléphone se connecte-t-il au contrôleur sans Internet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Près de l’accès, votre téléphone se connecte directement au contrôleur par Bluetooth. La connexion ne passe ni par un serveur, ni par le réseau mobile, ni par un routeur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mes invités ont-ils besoin d’Internet pour entrer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seulement pour recevoir le lien d’invitation et accéder à l’application. À l’arrivée, leur téléphone se connecte directement au contrôleur, sans Internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand faut-il du Wi-Fi ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’offre WIFIGATE Manager permet d’ouvrir les accès à distance, de gérer les utilisateurs et de consulter l’historique depuis un navigateur. Cette offre nécessite de connecter le contrôleur à un réseau Wi-Fi de 2,4 GHz. Sur place, l’ouverture avec le téléphone fonctionne toujours sans Internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Y a-t-il une facture de connexion mensuelle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. L’accès ne nécessite ni carte SIM ni forfait de données. Il n’y a donc aucune facture de connexion mensuelle."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE communique directement avec le boîtier installé&nbsp;: le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Sans carte SIM ni routeur externe</p>
-          <h1 id="niche-title" class="niche-hero__title">Votre téléphone parle directement au portail.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE communique directement avec le boîtier installé&nbsp;: le point d'accès n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur WiFi externe.</p>
+          <h1 id="niche-title" class="niche-hero__title">Directement de votre téléphone au portail.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Pas de carte SIM, de plan de données ou de routeur Wi-Fi. Votre téléphone se connecte directement au contrôleur.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/fr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Nous contacter</a><a id="niche-hero-shop" href="/fr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Accéder à la boutique</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Rien à ajouter à l’entrée</h2><p class="niche-highlight__text">Pas de carte SIM à acheter, pas de forfait à renouveler et pas de routeur à installer près du portail. Le boîtier WIFIGATE suffit à l’entrée.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Fonctionne même avec peu de réseau</h2><p class="niche-highlight__text">Votre téléphone se connecte au boîtier lui-même : un parking souterrain ou un portail isolé s’ouvre comme n’importe quelle autre entrée.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Aucune ligne mensuelle à payer</h2><p class="niche-highlight__text">Sans carte SIM ni ligne internet au portail, il n’y a ni facture mensuelle pour l’entrée ni abonnement à renouveler.</p></div></article></div></div><p class="niche-flow__note" dir="ltr">* Sauf l’offre WIFIGATE Manager, qui nécessite le Wi-Fi.</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Pas de signal ? La porte s'ouvre toujours.</h2><p class="niche-highlight__text">Votre téléphone se connecte directement au contrôleur. L'entrée ouvre comme d'habitude, même sans couverture mobile ni internet.</p><p class="niche-flow__note niche-highlight__note">* La gestion à distance avec WIFIGATE Manager nécessite une connexion Wi-Fi.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Pas de facture mensuelle de connectivité,<br>même avec de nombreux utilisateurs</h2><p class="niche-highlight__text">Il n'y a pas de carte SIM ni de ligne Internet au portail, donc il n'y a pas de facture mensuelle de connectivité. Les autorisations d'accès restent faciles à gérer, même avec de nombreux utilisateurs.</p><p class="niche-flow__note niche-highlight__note">* Certains forfaits WIFIGATE For Business comportent des frais mensuels.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Sites distants avec une réception faible</h2><p class="niche-highlight__text">Un parking souterrain, une ferme, un entrepôt ou un portail au bout d'un chemin. Votre téléphone se connecte au contrôleur lui-même, donc l'entrée s'ouvre comme d'habitude.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Questions fréquentes</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Comment mon téléphone se connecte-t-il au contrôleur sans Internet ?</summary><div class="seo-faq__answer"><p dir="ltr">Près de l’accès, votre téléphone se connecte directement au contrôleur par Bluetooth. La connexion ne passe ni par un serveur, ni par le réseau mobile, ni par un routeur.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mes invités ont-ils besoin d’Internet pour entrer ?</summary><div class="seo-faq__answer"><p dir="ltr">Seulement pour recevoir le lien d’invitation et accéder à l’application. À l’arrivée, leur téléphone se connecte directement au contrôleur, sans Internet.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Quand faut-il du Wi-Fi ?</summary><div class="seo-faq__answer"><p dir="ltr">L’offre WIFIGATE Manager permet d’ouvrir les accès à distance, de gérer les utilisateurs et de consulter l’historique depuis un navigateur. Cette offre nécessite de connecter le contrôleur à un réseau Wi-Fi de 2,4 GHz. Sur place, l’ouverture avec le téléphone fonctionne toujours sans Internet.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Y a-t-il une facture de connexion mensuelle ?</summary><div class="seo-faq__answer"><p dir="ltr">Non. L’accès ne nécessite ni carte SIM ni forfait de données. Il n’y a donc aucune facture de connexion mensuelle.</p><p class="seo-faq__note" dir="ltr">* Les offres facultatives WIFIGATE For Business sont proposées séparément.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Ai đã vào, và khi nào? Tất cả đã được ghi lại. Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào.">
+  <meta name="description" content="Ai đã mở lối vào và khi nào? Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/vi/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/vi/access-history/">
   <meta property="og:title" content="Lịch sử ra vào | WIFIGATE">
-  <meta property="og:description" content="Ai đã vào, và khi nào? Tất cả đã được ghi lại. Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào.">
+  <meta property="og:description" content="Ai đã mở lối vào và khi nào? Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lịch sử ra vào | WIFIGATE">
-  <meta name="twitter:description" content="Ai đã vào, và khi nào? Tất cả đã được ghi lại. Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào.">
+  <meta name="twitter:description" content="Ai đã mở lối vào và khi nào? Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/vi/access-history/#webpage",
       "url": "https://wifigate.io/vi/access-history/",
       "name": "Lịch sử ra vào | WIFIGATE",
-      "description": "Ai đã vào, và khi nào? Tất cả đã được ghi lại. Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào.",
+      "description": "Ai đã mở lối vào và khi nào? Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không.",
       "inLanguage": "vi",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Lịch sử ra vào",
           "item": "https://wifigate.io/vi/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/vi/access-history/#faq",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://wifigate.io/vi/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lịch sử ghi lại điều gì?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nó ghi lại ai đã mở lối vào, khi nào và như thế nào: từ ứng dụng, bằng Auto Open, bằng điều khiển từ xa, bằng nút trên bộ điều khiển hoặc thông qua một sự kiện đã lên lịch. Những nỗ lực bị từ chối cũng được ghi lại. Đối với quyền truy cập của khách, bản ghi cũng hiển thị ai đã gửi lời mời."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể tắt lịch sử truy cập được không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. Quản trị viên quyết định có bật lịch sử truy cập hay không. Khi tắt tính năng này, các lần mở lối vào sẽ không được ghi lại."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lịch sử được lưu giữ trong bao lâu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nó được lưu trữ trên bộ điều khiển. Bộ điều khiển hiện tại lưu giữ 1.000 bản ghi mới nhất, bao gồm các sự kiện hệ thống cũng như các lần mở. Khi một bản ghi mới được thêm vào, bản ghi cũ nhất sẽ tự động bị xóa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ai có thể xem lịch sử truy cập?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chỉ quản trị viên mới có thể xem nó trong ứng dụng. Với WIFIGATE Manager, họ cũng có thể xem nó trên trình duyệt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể lọc và xuất lịch sử không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Đúng. Lọc theo loại người dùng, hành động, phương thức mở hoặc các lần thử bị từ chối và xuất kết quả dưới dạng tệp CSV."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Lịch sử ra vào</p>
-          <h1 id="niche-title" class="niche-hero__title">Ai đã vào,<br>và khi nào? Tất cả đã được ghi lại.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Xem hoạt động ra vào gần đây để nắm rõ tình hình sử dụng cổng và những ai đã ra vào.</p>
+          <h1 id="niche-title" class="niche-hero__title">Ai đã mở lối vào và khi nào?</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Lịch sử truy cập ghi lại người dùng, thời gian và thiết bị cho mỗi lần mở. Quản trị viên quyết định có giữ lịch sử hay không.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/vi/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Liên hệ</a><a id="niche-hero-shop" href="/vi/shop/" class="btn btn--ghost niche-hero__btn-secondary">Đến cửa hàng</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Mọi lượt vào đều được ghi lại</h2><p class="niche-highlight__text">Xem ai đã mở, lối vào nào và khi nào.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Lịch sử gần đây trong tầm tay</h2><p class="niche-highlight__text">Xem lại các lượt vào gần đây bất cứ khi nào có thắc mắc.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Bức tranh rõ ràng,<br>không phỏng đoán</h2><p class="niche-highlight__text">Xem lối vào thực sự được sử dụng thế nào, từ những lượt vào gần đây đến thói quen hằng ngày.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Xem mỗi lần mở</h2><p class="niche-highlight__text">Xem ai đã mở lối vào, khi nào và như thế nào.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Truy cập lịch sử trong túi của bạn</h2><p class="niche-highlight__text">Các lần mở gần đây có sẵn trong ứng dụng.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Quản trị viên quyết định</h2><p class="niche-highlight__text">Giữ lịch sử truy cập là tùy chọn. Quản trị viên có thể bật hoặc tắt tính năng này bất cứ lúc nào.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Câu hỏi thường gặp</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Lịch sử ghi lại điều gì?</summary><div class="seo-faq__answer"><p dir="ltr">Nó ghi lại ai đã mở lối vào, khi nào và như thế nào: từ ứng dụng, bằng Auto Open, bằng điều khiển từ xa, bằng nút trên bộ điều khiển hoặc thông qua một sự kiện đã lên lịch. Những nỗ lực bị từ chối cũng được ghi lại. Đối với quyền truy cập của khách, bản ghi cũng hiển thị ai đã gửi lời mời.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tôi có thể tắt lịch sử truy cập được không?</summary><div class="seo-faq__answer"><p dir="ltr">Có. Quản trị viên quyết định có bật lịch sử truy cập hay không. Khi tắt tính năng này, các lần mở lối vào sẽ không được ghi lại.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Lịch sử được lưu giữ trong bao lâu?</summary><div class="seo-faq__answer"><p dir="ltr">Nó được lưu trữ trên bộ điều khiển. Bộ điều khiển hiện tại lưu giữ 1.000 bản ghi mới nhất, bao gồm các sự kiện hệ thống cũng như các lần mở. Khi một bản ghi mới được thêm vào, bản ghi cũ nhất sẽ tự động bị xóa.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ai có thể xem lịch sử truy cập?</summary><div class="seo-faq__answer"><p dir="ltr">Chỉ quản trị viên mới có thể xem nó trong ứng dụng. Với WIFIGATE Manager, họ cũng có thể xem nó trên trình duyệt.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tôi có thể lọc và xuất lịch sử không?</summary><div class="seo-faq__answer"><p dir="ltr">Đúng. Lọc theo loại người dùng, hành động, phương thức mở hoặc các lần thử bị từ chối và xuất kết quả dưới dạng tệp CSV.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

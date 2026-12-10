@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Ställ in det en gång. Grinden kommer ihåg. Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs.">
+  <meta name="description" content="Hantera dina schemalagda händelser. Håll entrén öppen eller stängd de dagar och tider som passar dig.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/sv/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/sv/scheduled-events/">
   <meta property="og:title" content="Upp till 50 schemalagda händelser | WIFIGATE">
-  <meta property="og:description" content="Ställ in det en gång. Grinden kommer ihåg. Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs.">
+  <meta property="og:description" content="Hantera dina schemalagda händelser. Håll entrén öppen eller stängd de dagar och tider som passar dig.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Upp till 50 schemalagda händelser | WIFIGATE">
-  <meta name="twitter:description" content="Ställ in det en gång. Grinden kommer ihåg. Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs.">
+  <meta name="twitter:description" content="Hantera dina schemalagda händelser. Håll entrén öppen eller stängd de dagar och tider som passar dig.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/sv/scheduled-events/#webpage",
       "url": "https://wifigate.io/sv/scheduled-events/",
       "name": "Upp till 50 schemalagda händelser | WIFIGATE",
-      "description": "Ställ in det en gång. Grinden kommer ihåg. Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs.",
+      "description": "Hantera dina schemalagda händelser. Håll entrén öppen eller stängd de dagar och tider som passar dig.",
       "inLanguage": "sv",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Upp till 50 schemalagda händelser",
           "item": "https://wifigate.io/sv/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/sv/scheduled-events/#faq",
+      "inLanguage": "sv",
+      "isPartOf": {
+        "@id": "https://wifigate.io/sv/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vad gör en planerad händelse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den håller en entré öppen eller stängd under de timmar du väljer. Du kan till exempel hålla öppet under kontorstid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur många evenemang kan jag skapa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upp till 50. En händelse kan upprepas varje vecka eller köras en gång på ett specifikt datum upp till 90 dagar framåt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "När är schemalagda händelser användbara?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Använd dem för kontorstid, leveranser, helgdagar eller speciella evenemang, närhelst en entré måste vara öppen vid bestämda tider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag ändra eller avbryta ett evenemang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Du kan redigera eller ta bort en händelse i appen när som helst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vem kan skapa evenemang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administratörer kan skapa dem i appen."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Håll entrén öppen eller stängd de dagar och tider som passar dig." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Upp till 50 schemalagda händelser</p>
-          <h1 id="niche-title" class="niche-hero__title">Ställ in det en gång.<br>Grinden kommer ihåg.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Skapa återkommande scheman och automatiska åtgärder direkt i systemet, anpassade efter hur din anläggning drivs.</p>
+          <h1 id="niche-title" class="niche-hero__title">Hantera dina schemalagda händelser.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Håll entrén öppen eller stängd de dagar och tider som passar dig.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/sv/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Kontakta oss</a><a id="niche-hero-shop" href="/sv/shop/" class="btn btn--ghost niche-hero__btn-secondary">Gå till butiken</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Ett schema som upprepas</h2><p class="niche-highlight__text">Välj dagar och tider, så öppnar och stänger grinden av sig själv.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Plats för 50 händelser</h2><p class="niche-highlight__text">Öppettider, leveranser och helgdagar, var och en med sitt eget schema.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Det sköter sig självt</h2><p class="niche-highlight__text">Ingen behöver komma ihåg. Systemet agerar i tid, varje gång.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Ett schema som upprepas</h2><p class="niche-highlight__text">Välj dagar och tider. Entrén öppnar och stänger automatiskt.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Upp till 50 evenemang</h2><p class="niche-highlight__text">Ställ in separata scheman för öppettider, leveranser och helgdagar.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Går på egen hand</h2><p class="niche-highlight__text">Du behöver inte komma ihåg att öppna eller stänga entrén. Det fungerar enligt schemat varje gång.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Vanliga frågor</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Vad gör en planerad händelse?</summary><div class="seo-faq__answer"><p dir="ltr">Den håller en entré öppen eller stängd under de timmar du väljer. Du kan till exempel hålla öppet under kontorstid.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hur många evenemang kan jag skapa?</summary><div class="seo-faq__answer"><p dir="ltr">Upp till 50. En händelse kan upprepas varje vecka eller köras en gång på ett specifikt datum upp till 90 dagar framåt.</p></div></details><details class="seo-faq__item"><summary dir="ltr">När är schemalagda händelser användbara?</summary><div class="seo-faq__answer"><p dir="ltr">Använd dem för kontorstid, leveranser, helgdagar eller speciella evenemang, närhelst en entré måste vara öppen vid bestämda tider.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jag ändra eller avbryta ett evenemang?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Du kan redigera eller ta bort en händelse i appen när som helst.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Vem kan skapa evenemang?</summary><div class="seo-faq__answer"><p dir="ltr">Administratörer kan skapa dem i appen.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

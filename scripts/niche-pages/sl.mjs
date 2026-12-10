@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host poveže rezervacijo z vhodom",
-          "text": "Z WIFIGATE Host potrditev rezervacije v hotelskem sistemu ali sistemu nastanitve samodejno ustvari dovoljenje za vstop in ga pošlje gostu. Brez prepisovanja podatkov, brez izdajanja kartic in brez ročnih korakov vmes.",
-          "ctaLabel": "Spoznajte WIFIGATE Host",
-          "ctaHref": "/sl/automation/"
+          "title": "Osebna vstopna povezava za vsakega gosta",
+          "text": "Uporabite aplikacijo WIFIGATE, da gostom pošljete povezavo do vabila za datume in ure njihovega bivanja. Ni ključev za izdajo ali ključev za predajo."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Ničesar ni treba izdati ali predati, ni kartice, ki bi ostala pri prejšnjem gostu, in ne kode skrinjice za ključe, ki bi krožila naprej. Telefon gosta je edini način vstopa."
         }
       ],
-      "paragraph": "WIFIGATE hotelom, apartmajem za goste (Airbnb) in počitniškim kompleksom omogoča, da gostom ponudijo priročen in varen digitalni vstop neposredno s telefona.\nNamesto izdajanja magnetnih kartic, predaje fizičnih ključev ali uporabe skrinjic za ključe (lockbox) nadzor dostopa poteka samodejno.\nZ WIFIGATE Host lahko svoj rezervacijski sistem povežete neposredno s sistemom za dostop.\nTako gost po potrditvi rezervacije prejme osebno dovoljenje za vstop.\nDovoljenje se aktivira točno ob prijavi in samodejno poteče ob odjavi, brez ročnega posredovanja, predaje ključev ali usklajevanja z recepcijo in gostitelji.",
+      "paragraph": "WIFIGATE hotelom, apartmajem za goste (Airbnb) in počitniškim kompleksom omogoča, da gostom ponudijo priročen in varen digitalni vstop neposredno s telefona.\nVsakemu gostu pošljite povabilo iz aplikacije WIFIGATE, namesto da izdate kartice s ključi, predate fizične ključe ali uporabite ključavnico.\nIzberite datume in ure bivanja. Dostop se začne ob načrtovanem času prijave in samodejno poteče ob odjavi.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Rezervacija potrjena. Dostop je že na poti.",
-          "text": "Z WIFIGATE Host potrditev rezervacije samodejno ustvari osebno dovoljenje za vstop in ga pošlje gostu.",
+          "title": "Povabilo gosta poslano. Dostop je na poti.",
+          "text": "Ko je rezervacija potrjena, svojemu gostu pošljite osebno vstopno povezavo iz aplikacije WIFIGATE.",
           "tags": [
             "Hoteli",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Popolna avtomatizacija z WIFIGATE Host.",
-          "text": "WIFIGATE Host poveže vaš rezervacijski sistem s sistemom za dostop, brez prepisovanja podatkov, brez izdajanja kartic in brez ročnih korakov.",
+          "title": "Hitro povabilo gosta v nekaj sekundah",
+          "text": "Morate nekoga zdaj spustiti noter? Hitro vabilo za goste velja od trenutka, ko ga pošljete in traja od 15 minut do 24 ur.",
           "tags": [
-            "Rezervacijski sistem",
-            "Povezava prek API"
+            "Začne takoj",
+            "Do 24 ur"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Digitalni dostop za hotele, Airbnb in letovišča",
-      "seoDescription": "Z WIFIGATE Host hoteli, Airbnb in počitniški kompleksi gostom samodejno izdajo osebno digitalno dovoljenje za vsako rezervacijo, brez ključev, kartic ali skrinjic.",
+      "seoDescription": "WIFIGATE omogoča hotelom, gostiteljem Airbnb in letoviščem, da vsakemu gostu omogočijo osebni digitalni dostop do telefona brez ključev, kartic ali predalov za ključe.",
       "imageAlt": "Gostje s telefonom odpirajo vrata hotelske sobe na sodobnem hodniku",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Vsak gost na telefon prejme časovno omejeno povabilo in v aplikaciji WIFIGATE odpre dvoriščna vrata, vhodna vrata ali garažo. Dostop se začne ob prijavi in samodejno konča ob odjavi, brez predaje ključev, kartic ali kod."
         },
         {
-          "question": "Ali je dostop za goste mogoče ustvariti samodejno iz rezervacij?",
-          "answer": "Da. Z WIFIGATE Host in njegovim API lahko potrjena rezervacija samodejno ustvari dostop za gosta, usklajen z datumi in urami bivanja."
+          "question": "Kako pošljem povabilo gostu?",
+          "answer": "V aplikaciji WIFIGATE izberite vhod ter nastavite datume in ure bivanja. Nato pošljite zasebno povabilo, vezano na telefonsko številko gosta, ali delite povezavo do javnega povabila."
         },
         {
           "question": "Ali lahko čistilci in vzdrževalci dobijo lasten dostop?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Ali je za hotele in apartmaje za goste potrebna naročnina?",
-          "answer": "Naprava WIFIGATE nima mesečne naročnine. WIFIGATE Host, avtomatizacija rezervacij za hotele in apartmaje za goste, je edini del, ki je na voljo z naročnino."
+          "answer": "Ne. Napravo WIFIGATE plačate enkrat. Ni mesečne naročnine in ni dodatnih stroškov za pošiljanje povabil gostom iz aplikacije."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Ločeno dovoljenje za vsakega zaposlenega",
-          "text": "Ključ ali daljinec, ki ostane nekdanjemu zaposlenemu, deluje naprej. Osebno dovoljenje začne veljati prvi dan in preneha zadnji dan, brez menjave ključavnice in brez pobiranja opreme."
+          "text": "Ključ ali daljinski upravljalnik, ki ga je pustil nekdanji zaposleni, še naprej deluje. Z WIFIGATE ima vsak zaposleni svoj dostop: odobrite ga prvi dan in prekličete zadnji dan, brez ključavnic, ki jih je treba spremeniti, in opreme, ki bi jo morali prevzeti."
         },
         {
           "icon": "phone",
-          "title": "Odpirajte, ne da bi stali ob roleti",
-          "text": "Ključ vas prisili, da stojite tik ob upravljalni točki, s polnimi rokami in slabim pogledom na roleto. S telefonom to opravite z varnejše razdalje."
+          "title": "Boljši pogled na roleto",
+          "text": "Če želite zapreti rolete s stikalom na ključ, morate stati poleg stikala in držati ključ na mestu, medtem ko preverjate, ali so otroci ali predmeti na poti. Ko uporabljate telefon, ostanite v bližini in zaprite rolete iz udobnega položaja tako, da imate pred seboj celotno območje."
         }
       ],
       "paragraph": "Rolete v podjetjih in trgovinah se pogosto upravljajo z daljinci, ključi, zunanjim ključnim stikalom ali stikali, nameščenimi zunaj prostorov. Takšne rešitve se lahko izgubijo, ostanejo nekdanjim zaposlenim, se kopirajo ali postanejo izpostavljena vstopna točka. Odpiranje ali zapiranje s ključem pomeni tudi, da stojite tik ob upravljalni točki s ključem v roki in včasih brez udobnega pogleda na območje rolete. WIFIGATE upravljanje preseli v aplikacijo in nadzor dostopa postavi na bolj zaščiteno notranjo stran, tako da lahko odpirate in zapirate udobneje, upravljate dovoljenja za zaposlene in dobavitelje ter zmanjšate odvisnost od ključev, daljincev in izpostavljenih vstopnih točk.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Manj ključev, ki jih je mogoče kopirati ali izgubiti.",
-          "text": "Ključ, ki ostane nekdanjemu zaposlenemu, deluje naprej, dovoljenje na telefonu pa preneha veljati na njegov zadnji dan.",
+          "text": "Ključ je mogoče kopirati, izgubiti ali ga nikoli več vrniti. Dostop do telefona je oseben in ga prekličete s pritiskom.",
           "tags": [
             "Brez menjave ključavnice",
             "Brez pobiranja opreme"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Udobnejše upravljanje. Boljši pogled.",
-          "text": "Roleto upravljate s telefonom z varnejše razdalje, namesto da bi stali tik ob upravljalni točki s ključem v roki.",
+          "title": "Enostavno upravljanje z jasnim pogledom",
+          "text": "Telefon uporabljajte z udobnega položaja v bližini rolete. Med upravljanjem naj bo celotno območje zaklopa vidno.",
           "tags": [
-            "Z varnejše razdalje",
+            "Udobna razdalja",
             "Brez ključa v roki"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Da. Z dobaviteljem ali začasnim zaposlenim lahko delite časovno omejen dostop, ki preneha delovati, ko se čas izteče."
         },
         {
-          "question": "Za katera podjetja je primeren?",
-          "answer": "Za trgovine, skladišča, službene vhode in vsako podjetje z električno roleto, ki želi manj ključev, daljincev in izpostavljenih vstopnih točk."
+          "question": "Ali lahko vidim kdo in kdaj je odprl roleto?",
+          "answer": "Da. Zgodovina dejavnosti prikazuje, kdo je upravljal roleto in kdaj."
+        },
+        {
+          "question": "Ali moram zamenjati roleto ali motor?",
+          "answer": "Ne. WIFIGATE se poveže z obstoječim krmilnikom rolete."
+        },
+        {
+          "question": "Ali lahko odprem roleto na daljavo?",
+          "answer": "Ne. Električno roleto lahko upravljate iz aplikacije WIFIGATE samo, ko ste blizu nje."
+        },
+        {
+          "question": "Ali moje podjetje potrebuje internetno ali Wi-Fi povezavo?",
+          "answer": "Ne. Odpiranje iz telefona v bližini rolete deluje prek Bluetootha in ni odvisno od interneta."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Manj kod. Manj daljincev.",
-          "text": "Manj odvisnosti od tipkovnic, ključev in daljincev: vhod v stavbo odprete s telefonom.",
+          "text": "Odprite vhod v zgradbo s telefonom brez tipkovnice ali ključa. Vaši obstoječi daljinski upravljalniki še naprej delujejo.",
           "tags": [
             "Odpiranje s telefonom",
             "Daljinci še delujejo"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Vsa dovoljenja stavbe, kar s telefonom",
-          "text": "S telefonom upravljate posodobljen seznam vseh dovoljenj za vstop v stavbo, vsako dovoljenje pa ima ime.",
+          "title": "Upravljajte dostop od koder koli",
+          "text": "Z WIFIGATE Manager uporabite aplikacijo ali spletno nadzorno ploščo, da dodate stanovalca, prekličete dostop ali preverite zgodovino dostopov brez obiska stavbe.",
           "tags": [
-            "Posodobljen seznam",
-            "Poimenovana dovoljenja"
+            "Iz aplikacije",
+            "S spletne nadzorne plošče"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Stanovalec pošlje časovno omejeno povabilo za gosta s podatki za prihod z enim dotikom, brez razkritja stalne kode."
         },
         {
+          "question": "Kako dolgo velDa. vabilo za goste?",
+          "answer": "Hitro povabilo za dostavljavca je lahko veljavno od 15 minut do 24 ur in samodejno poteče."
+        },
+        {
           "question": "Ali hišni svet vidi, kdo ima dostop?",
-          "answer": "Da. Hišni svet ali upravnik upravlja seznam dovoljenj, zgodovina dostopov pa zaradi preglednosti prikazuje vstope."
+          "answer": "Da. Odbor stanovalcev ali družba za upravljanje si lahko ogleda in upravlDa. posodobljen seznam dovoljenj za dostop do stavbe. Vsako dovoljenje ima ime."
+        },
+        {
+          "question": "Ali lahko vidim, kdo je vstopil v stavbo?",
+          "answer": "Da. Zgodovina dostopov prikazuje odbor stanovalcev ali družbo za upravljanje, kdo je odprl vhod in kdaj."
         },
         {
           "question": "Ali WIFIGATE nadomesti skupno vstopno kodo?",
           "answer": "Odpravi potrebo po deljenju ene kode: vsak stanovalec ima osebno dovoljenje, gostje pa namesto kode stavbe dobijo začasen dostop."
+        },
+        {
+          "question": "Bodo obstoječi daljinski upravljalniki še delovali?",
+          "answer": "Da. Vhod lahko odprete iz telefona in nadaljujete z uporabo obstoječih daljinskih upravljalnikov kot običajno."
+        },
+        {
+          "question": "Kaj se zgodi, ko se stanovalec izseli ali se vanjo vseli nov stanovalec?",
+          "answer": "Prekličite dostop prejšnjega stanovalca z enim dotikom in omogočite dostop novemu stanovalcu na dan vselitve. Ni vam treba spreminjati kode ali zbirati daljincev in ključev."
+        },
+        {
+          "question": "Ali vhod potrebuje internetno povezavo?",
+          "answer": "Ne*. Odpiranje iz telefona v bližini vhoda deluje preko Bluetootha in ni odvisno od dostopa do interneta. *Z WIFIGATE Manager se krmilnik WIFIGATE na vhodu poveže z Wi-Fi, tako da lahko upravljate stavbo s spletne nadzorne plošče. Lokalno odpiranje iz telefona še vedno deluje prek Bluetootha."
+        },
+        {
+          "question": "Ali je avtomatsko odpiranje (Auto Open) na voljo vsakemu stanovalcu?",
+          "answer": "Odbor stanovalcev, družba za upravljanje ali skrbniki odločijo, kateri stanovalci dobijo Auto Open. Prebivalci s tem dovoljenjem lahko vstopijo s telefonom še vedno v žepu."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Nekdo pride, nekdo odide",
-          "text": "Prihod in odhod zaposlenega sta eno dejanje na seznamu, ne krog izdajanja priponke, njenega pobiranja in menjave ključavnice. Dovoljenje začne in preneha veljati na datuma, ki ju določite."
+          "text": "Vkrcanje in izključitev zahtevata eno dejanje na seznamu, ne pa krog izdajanja značk, zbiranja značk in menjave ključavnic. Dostop se odobri in odstrani v aplikaciji."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Stalno dovoljenje. Za vsakega zaposlenega.",
-          "text": "Zaposleni in ekipe dobijo osebno in stalno dovoljenje na telefon, od datuma, ki ga določite.",
+          "text": "Zaposleni in ekipe dobijo oseben, stalen dostop do svojega telefona.",
           "visual": {
             "type": "roster",
             "heading": "Pisarniška ekipa",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Uporabniki in dovoljenja. Vse urejeno.",
-          "text": "Prihod in odhod zaposlenega sta eno dejanje na seznamu, dovoljenje pa preneha veljati na datum, ki ga določite.",
+          "text": "Vključevanje in izključitev izvedeta eno dejanje na seznamu in ko nekdo odide, mu odstranite dostop v aplikaciji.",
           "tags": [
             "Prihod zaposlenega",
             "Konec zaposlitve"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Vhodna vrata in magnetne ključavnice za podjetja",
       "title": "Vstopna koda vašega podjetja ne sme krožiti iz rok v roke!",
-      "heroLead": "Trajna koda, ki jo dobijo zaposleni, dobavitelji in tehniki, lahko ostane pri ljudeh, ki ne bi smeli več vstopati. Vsakemu dajte osebno, časovno omejeno dovoljenje za odpiranje prek električne ali magnetne ključavnice, ki je na vratih že nameščena.",
+      "heroLead": "Trajna koda, dana zaposlenim, prodajalcem in tehnikom, lahko ostane pri ljudeh, ki jim ni več treba vstopiti. Omogočite zaposlenim osebni dostop, prodajalcem in tehnikom pa časovno omejeno povabilo prek električne ali magnetne ključavnice, ki je že na vaših vratih.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Začasen dostop za dobavitelja ali tehnika",
-          "text": "Dobavitelj, ki zjutraj pride raztovorit blago, čistilci, ki pridejo zvečer, enkratni tehnik in kurir, ki potrebuje pet minut: vsak dobi dovoljenje za svoje časovno okno, ki se nato samo zapre. Lastniku ni treba posebej prihajati ali se oglašati na telefon, da bi odprl vrata."
+          "text": "Tehnik, ki pride za en dan, prodajalec, ki razklada blago, kurir, ki potrebuje pet minut: vsak dobi povabilo za svoje časovno okno. Lastniku ni treba posebej priti ali sprejeti klica, da odpre vrata."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Športni objekti",
       "title": "Vstopna koda objekta ne sodi v skupino na WhatsAppu!",
-      "heroLead": "Skupna koda, ki kroži med člani, trenerji in gosti, odpira še naprej, tudi ko ne bi smela več. Vsakemu dajte osebno dovoljenje, prilagojeno obratovalnemu času in obdobju članstva, ki se zapre, ko ni več potrebno.",
+      "heroLead": "Skupna koda, ki si jo izmenjujejo člani, trenerji in gosti, odpira vrata, tudi ko jih ne bi smela. Vsakemu članu omogočite osebni dostop, gostom pa povabilo za ure, ki jih izberete. Ko dostop ni več potreben, ga odstranite v aplikaciji.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Dostop se odpre z rezervacijo",
-          "text": "Kdor je rezerviral igrišče za določeno uro, dobi dovoljenje, ki se takrat odpre in ob koncu ure zapre. Nikomur ni treba čakati pri vratih, da bi odprl."
+          "title": "Vabilo na sodne ure",
+          "text": "Kdor rezervira igrišče za določeno uro, dobi vabilo za te ure. Nikomur ni treba čakati pri vratih, da bi jih spustili noter."
         },
         {
           "icon": "users",
-          "title": "Član, trener in gost niso isto",
-          "text": "Vsaka vrsta uporabnika dobi svoje dovoljenje: stalni član, trener, ki prihaja ob določenih dneh, in enkratni gost. Vsi na enem seznamu, brez ključa, ki potuje iz rok v roke."
+          "title": "Člani in trenerji s stalnim dostopom, gostje po povabilu",
+          "text": "Redni člani, trenerji in osebje se vodijo na enem seznamu, gostje pa prejmejo povabilo za ure, ki jih izberete. Ključi ne menjajo lastnika."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Ko se obisk čez dan spreminja, evidenca vstopov pomaga operativi, razjasni vprašanja o incidentih in potrdi, da je bil objekt ob koncu dneva zaklenjen."
         }
       ],
-      "paragraph": "Športni objekti, igrišča za padel in tenis, fitnes centri in vadbeni kompleksi morajo upravljati dostop za člane, trenerje, ekipe in goste glede na obratovalni čas, rezervacije in dogodke. WIFIGATE vam omogoča podeljevanje začasnega ali stalnega dostopa s telefonom, manjšo odvisnost od skupnega ključa ali kode in boljšo izkušnjo vstopa za uporabnike, zlasti v kompleksih, kjer se obisk čez dan spreminja.",
+      "paragraph": "Športni objekti, igrišča za padel, teniška igrišča, telovadnice in centri za usposabljanje morajo upravljati dostop za člane, trenerje, ekipe in goste. WIFIGATE vam omogoča, da odobrite začasen ali stalen dostop iz vašega telefona, se manj zanašate na skupni ključ ali kodo in izboljšate izkušnjo vstopa za uporabnike, zlasti na objektih, kjer se promet spreminja čez dan.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Rezervirate igrišče. Dostop se odpre z rezervacijo.",
-          "text": "Kdor rezervira igrišče za določeno uro, dobi dovoljenje, ki se ob tej uri odpre in ob njenem koncu zapre.",
+          "title": "Rezervirajte sodišče. Pošljite povabilo za njegov delovni čas.",
+          "text": "Kdor rezervira igrišče za določeno uro, dobi vabilo za te ure.",
           "tags": [
-            "Obratovalni čas",
-            "Rezervacije",
-            "Dovoljenja"
+            "Gost vabi",
+            "Dovoljenja",
+            "Načrtovani dogodki"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Član, trener in gost. Vsak s svojim dovoljenjem.",
-          "text": "Stalne člane, trenerje, ki prihajajo ob določenih dneh, zaposlene in enkratne goste upravljate na enem seznamu, brez ključa, ki potuje iz rok v roke.",
+          "title": "Člani in trenerji s stalnim dostopom. Gostje po povabilu.",
+          "text": "Redni člani, trenerji in osebje se vodijo na enem seznamu, gostje pa prejmejo povabilo za ure, ki jih izberete. Ključi ne menjajo lastnika.",
           "tags": [
             "Člani",
             "Trenerji",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Manj ključev. Manj skupnih kod.",
-          "text": "Skupna koda odpira še naprej, tudi ko ne bi smela več, osebno dovoljenje pa se zapre, ko ni več potrebno.",
+          "text": "Koda v skupni rabi odpira vrata, tudi če jih ne bi smela, medtem ko je osebni dostop v aplikaciji odstranjen, ko ni več potreben.",
           "tags": [
             "Osebno dovoljenje"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Obratovalni čas se spreminja? Tudi dostop.",
-          "text": "Načrtovani dogodki lahko odpirajo po dnevih in urah, zato se dostop ujema z obratovalnim časom objekta.",
+          "text": "Načrtovani dogodki lahko pustijo vhod odprt ali zaprt za vse ob dnevih in urah, ki jih nastavite.",
           "tags": [
             "Načrtovani dogodki",
             "Tedensko ali enkratno"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Ali lahko dostop sledi obratovalnemu času ali rezervacijam?",
-          "answer": "Da. Dostop je mogoče dodeliti glede na obratovalni čas, rezervacije ali dovoljenja, načrtovani dogodki pa lahko odpirajo po dnevih in urah."
+          "answer": "Da, na dva načina: zaradi načrtovanih dogodkov je vhod odprt ali zaprt za vse ob dnevih in urah, ki jih nastavite, in kdor rezervira dvorano, prejme povabilo za goste za rezervirane ure. Za vsakega člana ni ločenih ur."
         },
         {
           "question": "Ali imajo lahko člani, trenerji in gostje različen dostop?",
-          "answer": "Da. Vsaka vrsta uporabnika dobi lastno dovoljenje: stalni član, trener na določene dni ali enkratni gost."
+          "answer": "ja Člani in trenerji dobijo osebni stalni dostop, ki ga je mogoče kadar koli odstraniti, gostje pa povabilo za ure, ki jih izberete."
         },
         {
           "question": "Ali lahko vidim, kdo je bil v objektu?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Skladiščni boksi in omarice",
       "title": "Pameten dostop do skladiščnih boksov in omaric",
-      "heroLead": "Vsak najemnik s telefonom odpre vrata kompleksa, vrata stavbe in svojo omarico, a samo v urah, ki jih dovolite. Ko se najem konča, se konča tudi njegov dostop: brez pobiranja ključev in brez menjave kod.",
+      "heroLead": "Vsak najemnik s svojim telefonom odpre vrata objekta, vrata stavbe in svojo omarico. Ko se izposoja konča, jim onemogočite dostop v aplikaciji: ni ključev za prevzem, nobenih kod za spreminjanje.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ure dostopa določite vi",
-          "text": "Dovolite vstop samo v delovnem času kompleksa ali najemniku dajte širše časovno okno. Selitvena služba ali družinski član lahko dobi enkraten dostop za en dan."
+          "title": "Odpiralni čas objekta",
+          "text": "Z načrtovanimi dogodki nastavite ure, ko je vhod zaprt za vse. Preselilec ali družinski član lahko dobi povabilo gosta za en dan."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Vsako odpiranje se zabeleži z imenom in uro, zato na vprašanje o obisku odgovori zgodovina, ne posnetki varnostnih kamer."
         }
       ],
-      "paragraph": "Skladiščni kompleksi in prostori z omaricami se običajno zanašajo na skupne kode, tipkovnice in fizične ključe, ki se kopirajo, predajajo naprej in redko menjajo. WIFIGATE dostop preseli na telefon: vsak najemnik ima osebno dovoljenje za vrata kompleksa, vhod v stavbo in, kjer je nameščeno, za skladiščni boks ali omarico z električno ključavnico, omejeno na ure, ki jih izberete, in odstranjeno v trenutku, ko se najem konča. Telefon komunicira neposredno z napravo na kraju samem, brez kartice SIM ali internetne povezave pri vratih, za standardno uporabo pa ni mesečne naročnine.",
+      "paragraph": "Skladiščni prostori in garderobe se običajno zanašajo na skupne kode, tipkovnice in fizične ključe, ki se kopirajo, prenašajo in redko spreminjajo. WIFIGATE premakne dostop do telefona: vsak najemnik dobi osebni dostop do vrat objekta, vhoda v stavbo in, kjer je nameščen, električno zaklenjene enote za shranjevanje ali omarice. Ko se najem konča, ga odstranite v aplikaciji. Telefon komunicira neposredno z napravo na lokaciji, brez kartice SIM ali internetne povezave pred vrati in brez mesečne naročnine za standardno uporabo.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Najem se konča. Tudi dostop.",
+          "title": "Najem se konča? Odstrani dostop.",
           "text": "Dovoljenje odstranite takoj, ko se pogodba izteče ali plačilo ni poravnano, brez pobiranja ključev.",
           "tags": [
             "Konec pogodbe",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ure dostopa določite vi.",
-          "text": "Vstop dovolite samo v delovnem času kompleksa ali najemniku dajte širše časovno okno.",
+          "title": "Odpiralni čas objekta.",
+          "text": "Z načrtovanimi dogodki nastavite ure, ko je vhod zaprt za vse.",
           "tags": [
             "Delovni čas",
-            "Prilagojeno časovno okno"
+            "Načrtovani dogodki"
           ]
         },
         {
           "icon": "send",
-          "title": "Enkraten dostop. Za selitvene službe in družino.",
+          "title": "Enodnevno vabilo. Za selitve in družino.",
           "text": "Selitvena služba ali družinski član lahko dobi dostop za en dan, brez skupne kode in brez ključa.",
           "tags": [
             "Selitvene službe",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Nadzor dostopa za skladiščne bokse in omarice | WIFIGATE",
-      "seoDescription": "WIFIGATE najemniku skladiščnega boksa ali omarice da osebni dostop s telefonom, omejen na delovni čas, zabeležen v zgodovini in odstranjen ob koncu najema.",
+      "seoDescription": "WIFIGATE omogoča vsakemu telefonu najemnika shrambe ali omarice dostop do vrat, vrat in njihove omarice, zabeležen in odstranljiv v aplikaciji, ko se najem konča.",
       "imageAlt": "Ženska s telefonom odpira vrata skladiščnega kompleksa z omaricami in skladiščnimi boksi",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Ali je dostop mogoče omejiti na delovni čas?",
-          "answer": "Da. Dovolite vstop samo v delovnem času ali najemniku dajte širše časovno okno; selitvene službe in družinski člani lahko dobijo enkraten dostop."
+          "answer": "Delno. Načrtovani dogodki lahko določijo ure, ko je vhod zaprt za vse, vendar en najemnik ne more imeti drugačnega časa od drugih. Selitelji in družinski člani lahko dobijo povabilo gosta za en dan."
         },
         {
           "question": "Kaj se zgodi, ko se najem konča?",

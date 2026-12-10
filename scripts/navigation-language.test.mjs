@@ -13,14 +13,14 @@ function headerDestination(path, href = "/login/") {
     location,
     URL,
     $: () => null,
-    $$: () => [link],
+    $$: selector => selector === ".site-login__trigger[href]" ? [link] : [],
   });
   return new URL(link.href);
 }
 
 test("every published language keeps its login destination from home and nested pages", () => {
   for (const { code } of SITE_LANGUAGES) {
-    const prefix = code === "en" ? "" : `/${code}`;
+    const prefix = code === "en" ? "" : `/${code.toLowerCase()}`;
     for (const page of ["/", "/hotels-airbnb/", "/contact-us/"]) {
       assert.equal(headerDestination(prefix + page).pathname, prefix + "/login/", code + page);
     }

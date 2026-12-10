@@ -1,48 +1,180 @@
-// scripts/manager-page-copy/nl.mjs
-// The WIFIGATE Manager page (/wifigate-manager/) in Dutch: title, description and body.
-
+// WIFIGATE Manager marketing copy (nl).
 export default {
-  "metaTitle": "Beheer elke locatie vanaf één dashboard | WIFIGATE Manager",
-  "metaDescription": "Bedien elke WIFIGATE-poort, -deur en elk rolluik in je organisatie vanaf één webdashboard, waar ter wereld je ook bent. $1.90 per systeem per maand.",
+  "metaTitle": "Gemakkelijke toegang voor al uw gebouwen | WIFIGATE Manager",
+  "metaDescription": "Geef bewoners automatisch toegang en stuur gasten toegangslinks in plaats van een intercomcode te delen. Beheer elk gebouw vanuit één dashboard. $1.90 per systeem per maand.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Al je systemen, waar ter wereld je ook bent",
-      "lead": "WIFIGATE Manager brengt elke poort, deur, parkeerslagboom en elk rolluik in je organisatie samen in één webdashboard. Beheer gebruikers, rechten en geschiedenis op al je locaties, vanuit elke browser.",
+      "title": "Automatische toegang voor iedere bewoner, in al uw gebouwen",
+      "lead": "WIFIGATE Manager geeft vastgoedbeheerders en bewonersverenigingen één plek om elke gebouwingang te beheren. Bewoners stappen in zonder te stoppen en gasten krijgen in één tik een tijdelijke toegangslink in plaats van de intercomcode.",
       "ctaPrimary": "Neem contact op",
-      "note": "Voor wooncomplexen, kantoren, sportaccommodaties en parkeervoorzieningen."
+      "note": "Voor onderhoudsbedrijven, vastgoedbeheerders en bewonersverenigingen."
     },
+    "spotlights": [
+      {
+        "page": "auto-open",
+        "eyebrow": "Automatisch openen",
+        "title": "De ingang gaat open als bewoners arriveren",
+        "text": "De deur of poort gaat automatisch open. Je telefoon blijft in je zak, zonder afstandsbediening of code.",
+        "link": "Ontdek Automatisch openen"
+      },
+      {
+        "page": "quick-guest-invite",
+        "eyebrow": "Uitnodigingen voor gasten",
+        "title": "Bewaar de intercomcode bij uw bewoners",
+        "points": [
+          "Stuur koeriers en gasten met één tik een link, bijvoorbeeld op WhatsApp",
+          "De link bevat de tijdelijke toegang, routebeschrijving en locatie van het gebouw",
+          "De toegang vervalt automatisch: snelle uitnodigingen voor koeriers duren 15 minuten tot 24 uur",
+          "Het is niet nodig om de code door te geven aan koeriers, gasten of dienstverleners"
+        ],
+        "link": "Ontdek gastuitnodigingen"
+      },
+      {
+        "page": "login",
+        "eyebrow": "Duidelijk beheer",
+        "title": "Al uw gebouwen op één dashboard",
+        "points": [
+          "Beheer gebruikers, gasten, geplande evenementen en toegangsgeschiedenis op één plek",
+          "Gebruik dezelfde duidelijke, betrouwbare interface voor al uw gebouwen",
+          "Beheer de toegang veilig"
+        ],
+        "link": "Open het dashboard"
+      }
+    ],
     "pricing": {
       "eyebrow": "Prijzen",
-      "title": "Eenvoudige prijzen voor WIFIGATE Manager",
-      "subtitle": "Je betaalt voor de systemen die je beheert, met een maandelijks minimum van één systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig.",
-      "badge": "Eén eenvoudige prijs",
+      "title": "Eén prijs per toegang, voor al uw gebouwen",
+      "subtitle": "De WIFIGATE controller werkt volledig zonder abonnement. U heeft alleen een abonnement nodig voor systemen die u toevoegt aan WIFIGATE Manager.",
+      "badge": "Eén simpele prijs",
       "systemsName": "Systemen",
-      "systemsPer": "/ systeem / maand",
-      "systemsRange": "Gate, Dual Control of rolluik",
-      "systemsDesc": "Elk actief systeem op je dashboard, waar het ook staat.",
-      "systemsF1": "Elk systeem telt één keer, ook in meerdere groepen",
-      "systemsF2": "Groepen zijn gratis: alleen hun systemen tellen",
-      "systemsF3": "Maandelijks minimum: $1.90, ook zonder gekoppeld systeem",
-      "systemsF4": "Een systeem dat halverwege de maand wordt toegevoegd, wordt per dag berekend",
+      "systemsPer": "per systeem per maand*",
+      "systemsRange": "Beheer lobbydeuren, parkeerpoorten en elektrische rolluiken op één plek.",
+      "systemsDesc": null,
+      "systemsF1": "Maandelijkse prijs op basis van het aantal systemen",
+      "systemsF2": null,
+      "systemsF3": "Als u halverwege de maand een systeem toevoegt, betaalt u alleen voor de dagen waarop het gekoppeld is",
+      "systemsF4": "Geen minimale abonnementsduur",
+      "systemsFootnote": "* Maandelijks minimum: $1.90, ook als er geen systeem gekoppeld is onder Mijn systemen.",
       "organizationsName": "Organisaties",
-      "organizationsPer": "/ extra organisatie / maand",
-      "organizationsRange": "Eerste 3 organisaties gratis",
-      "organizationsDesc": "Beheer afzonderlijke gebouwen, klanten of bedrijven onder één account.",
-      "organizationsF1": "3 gratis organisaties bij elk account",
+      "organizationsPer": "per extra organisatie per maand",
+      "organizationsRange": "Meerdere gebouwen beheren? Groepeer ze per gebied of klant, met afzonderlijke beheerders die geen toegang hebben tot elkaars organisaties.",
+      "organizationsDesc": null,
+      "organizationsF1": "3 gratis organisaties in elk account",
       "organizationsF2": "$1 per maand voor elke extra organisatie",
-      "organizationsF3": "Beheerders van organisaties betalen niets",
-      "organizationsF4": "Eén account, één maandfactuur",
-      "exampleName": "Voorbeeld",
-      "examplePer": "/ maand",
-      "exampleRange": "10 systemen · 5 organisaties",
-      "exampleDesc": "10 systemen × $1.90, plus 2 extra organisaties × $1.",
-      "exampleF1": "1 poort: $1.90 / maand",
-      "exampleF2": "Een groep van 2 poorten en 1 Dual Control: $5.70",
-      "exampleF3": "1 rolluik: $1.90 / maand",
-      "exampleF4": "Maandelijkse schatting exclusief btw",
+      "organizationsF3": null,
+      "organizationsF4": "Eén account, één maandelijkse factuur",
       "planCta": "Neem contact op",
-      "note": "Prijzen in Amerikaanse dollars (USD), exclusief btw. Voor een actief abonnement geldt een minimum van $1.90 per maand, ook zonder gekoppeld systeem. Eén afschrijving aan het begin van elke maand dekt de vorige maand, per dag, samen met WIFIGATE Host als je dat gebruikt."
+      "note": "Prijzen zijn in Amerikaanse dollars (USD), exclusief BTW. Het minimum voor een actief abonnement is $1.90 per maand, zelfs zonder gekoppeld systeem. Eén afschrijving aan het begin van elke maand dekt de voorgaande maand, berekend per dag."
+    },
+    "hierarchy": {
+      "eyebrow": "Een voorbeeld van organisaties en systemen",
+      "subtitle": "Hier ziet u hoe een vastgoedbeheerbedrijf zijn gebouwen en parkeerbarrières in twee steden zou kunnen organiseren:\nElke stad is een aparte organisatie met eigen beheerders.",
+      "account": {
+        "name": "Jouw rekening",
+        "product": "WIFIGATE Manager",
+        "count": "17 systemen"
+      },
+      "branches": [
+        {
+          "kind": "organization",
+          "name": "Stad 1",
+          "tag": "Organisatie",
+          "admins": "Stad 1 beheerders",
+          "count": "12 systemen",
+          "systems": "bbbgbbbgbbbg"
+        },
+        {
+          "kind": "organization",
+          "name": "Stad 2",
+          "tag": "Organisatie",
+          "admins": "Stad 2 beheerders",
+          "count": "2 systemen",
+          "systems": "bg"
+        },
+        {
+          "kind": "none",
+          "name": "Geen organisatie",
+          "tag": "Mijn systemen",
+          "scope": "Direct door u beheerd",
+          "count": "3 systemen",
+          "systems": "bbg"
+        }
+      ],
+      "legend": {
+        "building": "Ingang gebouw",
+        "barrier": "Parkeerbarrière"
+      }
+    },
+    "calculator": {
+      "heading": "WIFIGATE Manager prijscalculator",
+      "lead": "Kies hoeveel systemen en organisaties je hebt om de maandprijs te zien.",
+      "systems": "Aantal systemen",
+      "organizations": "Aantal organisaties",
+      "organizationsNote": "De eerste 3 organisaties zijn gratis",
+      "per": "per maand, vóór BTW",
+      "systemsLine": "{n} systemen × $1.90",
+      "minimumLine": "Maandelijks minimum: $1.90",
+      "freeOrganizations": "Organisaties gratis inbegrepen",
+      "paidOrganizations": "{n} aanvullende organisaties × $1",
+      "cta": "Neem contact op"
+    },
+    "steps": {
+      "eyebrow": "Hoe het werkt",
+      "title": "Drie stappen voor elk gebouw",
+      "subtitle": "Begin met één gebouw en voeg de rest op dezelfde manier toe.",
+      "s1t": "Installeer een controller bij de ingang",
+      "s1x": "Installeer een WIFIGATE-controller bij de poort, deur of slagboom van elk gebouw en verbind deze met Wi-Fi.",
+      "s2t": "Voeg de gebouwen toe aan je dashboard",
+      "s2x": "Exporteer elk systeem vanuit de app naar [[het dashboard op de WIFIGATE-website]].",
+      "s3t": "Bewoners toevoegen",
+      "s3x": "Kies wie Auto Open kan gebruiken en wie gasten kan uitnodigen. Stel geplande evenementen in en beheer machtigingen, geschiedenis en openen op afstand vanuit een browser."
+    },
+    "benefits": {
+      "eyebrow": "Waarom onderhoudsbedrijven kiezen voor WIFIGATE Manager",
+      "title": "Gemakkelijke toegang bij elk gebouw",
+      "subtitle": "Alles wat uw team nodig heeft om de toegang voor bewoners in al uw gebouwen gemakkelijker te maken.",
+      "b1t": "Al uw gebouwen op één plek",
+      "b1x": "Bekijk elk gebouw in één oogopslag vanuit één dashboard.",
+      "b2t": "Wanneer een bewoner verhuist, verwijder dan de toegang",
+      "b2x": "Verleen of intrek toegang voor bewoners en dienstverleners in enkele seconden, zonder de code voor het hele gebouw te wijzigen.",
+      "b3t": "Weet wie er wanneer binnenkwam",
+      "b3x": "Elk gebouw heeft een volledige toegangsgeschiedenis, waarmee u incidenten en klachten kunt onderzoeken.",
+      "b4t": "Laat elk gebouw de toegang beheren zonder de controle op te geven",
+      "b4x": "Stel voor elk gebouw beheerders aan, zoals leden van de bewonersvereniging. Ze zien alleen hun gebouw, geen factuurgegevens.",
+      "b5t": "Werkt zonder internet ter plaatse",
+      "b5x": "Telefoons openen de ingang via Bluetooth, zelfs als het gebouw geen internetverbinding heeft.",
+      "b6t": "Werkt met uw bestaande apparatuur",
+      "b6x": "Sluit een WIFIGATE controller aan op bestaande poorten, toegangsdeuren, slagbomen of rolluiken. Het werkt naast uw bestaande intercom- of toegangscontrolesysteem."
+    },
+    "faq": {
+      "q1": "Hoe krijgt een bewoner Auto Open?",
+      "a1": "Een gebouwbeheerder kan Auto Open inschakelen voor een bewoner wanneer hij deze uitnodigt.",
+      "q2": "Wie kan gastuitnodigingen sturen?",
+      "a2": "Beheerders en bewoners die een beheerder heeft gemachtigd om gasten uit te nodigen\nEen snelle uitnodiging voor een koerier duurt 15 minuten tot 24 uur\nBewoners kunnen verzonden uitnodigingen intrekken; beheerders kunnen elke uitnodiging intrekken",
+      "q3": "Moet een gast de app installeren?",
+      "a3": "Ja. Gasten installeren de WIFIGATE-app, openen de ontvangen link en gebruiken hun telefoon om bij aankomst de ingang te openen.",
+      "q4": "Welke systemen kan ik beheren?",
+      "a4": "Poort-, Dual Control- en elektrische rolluiksystemen, en groepen van deze systemen. Een elektrisch rolluik bedien je alleen vanuit de app, terwijl je ernaast staat.",
+      "q5": "Kan ik meerdere gebouwen of klanten beheren?",
+      "a5": "Ja. Elk gebied of elke klant kan zijn eigen organisatie en beheerders hebben. De eerste 3 organisaties zijn gratis en elke volgende organisatie kost $1 per maand.",
+      "q6": "Hoeveel gebouwen kan een organisatie hebben?",
+      "a6": "Er is geen limiet aan het aantal gebouwen in een organisatie. U kunt op elk gewenst moment systemen toevoegen.",
+      "q7": "Wat kunnen de beheerders van een gebouw zien?",
+      "a7": "Organisatiebeheerders kunnen alleen systemen in hun eigen organisatie beheren.\n\nZe kunnen andere organisaties, uw persoonlijke systemen of uw factuurgegevens niet zien.",
+      "q8": "Wat gebeurt er als de ingang geen internetverbinding heeft?",
+      "a8": "Het openen vanaf je telefoon bij de ingang werkt via Bluetooth en is niet afhankelijk van internettoegang, de dienst of een abonnement.",
+      "q9": "Zijn opdrachten veilig?",
+      "a9": "Gegevens en opdrachten reizen via gecodeerde verbindingen tussen het dashboard, onze servers en de controller. Log in op het dashboard met Google of Apple en een verificatiecode.",
+      "q10": "Hoe wordt het maandbedrag berekend?",
+      "a10": "$1.90 per systeem per maand\nAls u halverwege de maand een systeem toevoegt of verwijdert, betaalt u alleen voor de dagen dat het op uw dashboard stond\nEén afschrijving aan het begin van elke maand dekt de voorgaande maand\nPrijzen zijn in Amerikaanse dollars, exclusief BTW",
+      "q11": "Is er een minimumbedrag?",
+      "a11": "Ja. Voor een actief abonnement is het minimum $1.90 per maand, de prijs van één systeem, ook als er geen systeem gekoppeld is. De WIFIGATE-controller zelf heeft nooit een abonnement nodig."
+    },
+    "cta": {
+      "title": "Maak de dagelijkse toegang gemakkelijker voor uw bewoners",
+      "text": "Vertel ons hoeveel gebouwen u beheert en wij helpen u op weg.",
+      "button": "Neem contact op"
     },
     "audience": {
       "label": "Gemaakt voor:",
@@ -50,34 +182,6 @@ export default {
       "offices": "Kantoren",
       "sports": "Sportaccommodaties",
       "parking": "Parkeervoorzieningen"
-    },
-    "steps": {
-      "eyebrow": "Zo werkt het",
-      "title": "Van één controller naar al je locaties",
-      "subtitle": "Drie stappen, en je beheert alles vanaf één plek.",
-      "s1t": "Koppel je systemen",
-      "s1x": "Exporteer je WIFIGATE-systemen vanuit de app naar [[het dashboard op de WIFIGATE-website]], dat aan je account is gekoppeld. De controllers maken verbinding via Wi‑Fi.",
-      "s2t": "Orden ze zoals jij wilt",
-      "s2x": "Groepeer poorten, deuren en rolluiken per gebouw, locatie of organisatie.",
-      "s3t": "Beheer vanaf elke plek",
-      "s3x": "Geef en trek toegang in, bekijk de geschiedenis en open poorten op afstand, vanuit elke browser."
-    },
-    "benefits": {
-      "eyebrow": "Waarom WIFIGATE Manager",
-      "title": "Elke ingang. Eén dashboard.",
-      "subtitle": "Alles wat een organisatie nodig heeft om haar toegang vanaf één plek te regelen.",
-      "b1t": "Alle locaties in één overzicht",
-      "b1x": "Zie al je gebouwen, poorten en deuren in één dashboard, waar ze ook staan.",
-      "b2t": "Gebruikers en rechten",
-      "b2x": "Voeg gebruikers toe, bepaal wie wat mag openen en pas het in seconden aan, voor één systeem of een hele locatie.",
-      "b3t": "Volledige toegangsgeschiedenis",
-      "b3x": "Zie wie elke ingang heeft geopend en wanneer.",
-      "b4t": "Organisaties en groepen",
-      "b4x": "Groepeer systemen per gebouw of klant en geef elke organisatie haar eigen beheerders.",
-      "b5t": "Waar ter wereld je ook bent",
-      "b5x": "Beheer vanuit elke browser op een computer, tablet of telefoon.",
-      "b6t": "Werkt met wat je al hebt",
-      "b6x": "Poorten, Dual Control-poorten, entreedeuren en rolluiken sluiten allemaal aan op hetzelfde dashboard."
     },
     "secure": {
       "eyebrow": "Beveiliging",
@@ -90,33 +194,10 @@ export default {
       "i3t": "Rollen voor elk team",
       "i3x": "De beheerders van elke organisatie beheren alleen de systemen waarvoor ze verantwoordelijk zijn."
     },
-    "faq": {
-      "q1": "Welke systemen kan ik beheren?",
-      "a1": "Systemen van het type Gate, Dual Control en rolluik, en groepen daarvan. Een rolluik bedien je alleen vanuit de app, naast het rolluik.",
-      "q2": "Hoe koppel ik mijn systemen aan het dashboard?",
-      "a2": "Log met hetzelfde account in bij de app en op de WIFIGATE-website. Exporteer in de app elk systeem naar WIFIGATE Manager terwijl je ernaast staat, en verbind de controller ervan met Wi‑Fi (2.4GHz). Daarna verschijnt het systeem op je dashboard op de website.",
-      "q3": "Kan ik afzonderlijke gebouwen of klanten beheren?",
-      "a3": "Ja. Elk gebouw, elke klant of elk bedrijf krijgt een eigen organisatie onder je account, met eigen beheerders. Drie organisaties zijn inbegrepen en elke extra organisatie kost $1 per maand.",
-      "q4": "Wie mag wat beheren?",
-      "a4": "Beheerders van een organisatie beheren alleen de systemen van hun eigen organisatie, en ze betalen niets. Ze kunnen geen andere organisaties, je privésystemen of factuurgegevens zien.",
-      "q5": "Wat gebeurt er als er bij de ingang geen internet is?",
-      "a5": "Openen met de telefoon naast de ingang werkt via Bluetooth en is niet afhankelijk van internet, de dienst of het abonnement.",
-      "q6": "Zijn opdrachten beveiligd?",
-      "a6": "Gegevens en opdrachten gaan via versleutelde verbindingen tussen het dashboard, onze servers en de controller. Je logt in op het dashboard met Google of Apple, plus een verificatiecode.",
-      "q7": "Hoe wordt de maandelijkse afschrijving berekend?",
-      "a7": "$1.90 per systeem per maand, per dag berekend: voor een systeem dat halverwege de maand is toegevoegd of verwijderd, betaal je alleen voor de dagen dat het op je dashboard stond. Eén afschrijving aan het begin van elke maand dekt de vorige maand. Prijzen zijn in Amerikaanse dollars, exclusief btw.",
-      "q8": "Geldt er een minimumbedrag?",
-      "a8": "Ja. Voor een actief abonnement geldt een minimum van $1.90 per maand, de prijs van één systeem, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
-    },
     "shop": {
       "title": "Alles begint met een WIFIGATE-controller",
       "text": "Elk systeem op je dashboard is een WIFIGATE-controller die bij de ingang is geïnstalleerd. Kies in de webshop de juiste controller voor je poort, deur of rolluik.",
       "button": "Naar de webshop"
-    },
-    "cta": {
-      "title": "Klaar om al je locaties vanaf één plek te beheren?",
-      "text": "Vertel ons over je gebouwen en systemen, dan richten wij WIFIGATE Manager in voor je organisatie.",
-      "button": "Neem contact op"
     }
   }
 };

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="هاتفك يتواصل مباشرة مع البوابة. تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي.">
+  <meta name="description" content="مباشرة من هاتفك إلى البوابة. لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ar/no-sim-no-router/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ar/no-sim-no-router/">
   <meta property="og:title" content="بلا شريحة SIM ولا راوتر خارجي | WIFIGATE">
-  <meta property="og:description" content="هاتفك يتواصل مباشرة مع البوابة. تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي.">
+  <meta property="og:description" content="مباشرة من هاتفك إلى البوابة. لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="بلا شريحة SIM ولا راوتر خارجي | WIFIGATE">
-  <meta name="twitter:description" content="هاتفك يتواصل مباشرة مع البوابة. تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي.">
+  <meta name="twitter:description" content="مباشرة من هاتفك إلى البوابة. لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ar/no-sim-no-router/#webpage",
       "url": "https://wifigate.io/ar/no-sim-no-router/",
       "name": "بلا شريحة SIM ولا راوتر خارجي | WIFIGATE",
-      "description": "هاتفك يتواصل مباشرة مع البوابة. تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي.",
+      "description": "مباشرة من هاتفك إلى البوابة. لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم.",
       "inLanguage": "ar",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "بلا شريحة SIM ولا راوتر خارجي",
           "item": "https://wifigate.io/ar/no-sim-no-router/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ar/no-sim-no-router/#faq",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ar/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كيف يتصل هاتفي بوحدة التحكم بدون الإنترنت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عندما تكون بالقرب من المدخل، يتصل هاتفك مباشرة بوحدة التحكم عبر Bluetooth. لا يمر الاتصال عبر خادم أو شبكة هاتف محمول أو جهاز توجيه."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يحتاج الضيوف إلى الإنترنت للدخول؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إنهم بحاجة إلى الإنترنت لتلقي رابط الدعوة وتسجيل الدخول إلى التطبيق. عند المدخل، يتصل هاتفهم مباشرة بوحدة التحكم دون الحاجة إلى الإنترنت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "متى أحتاج إلى Wi-Fi؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تتيح لك خطة WIFIGATE Manager فتح المداخل عن بُعد وإدارة المستخدمين ومراجعة سجل الدخول من المتصفح. لاستخدام هذه الخطة، وصّل وحدة التحكم بشبكة Wi-Fi بتردد 2.4 GHz. ويمكنك فتح المدخل من هاتفك عند وجودك بجانبه حتى من دون إنترنت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل هناك فاتورة اتصال شهرية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا، المدخل لا يحتاج إلى بطاقة SIM أو خطة بيانات، لذلك لا توجد فاتورة اتصال شهرية."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="nosim" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/nosim-still.svg?v=d6f518e5afbe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/nosim-start.svg?v=219cd606de17"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">بلا شريحة SIM ولا راوتر خارجي</p>
-          <h1 id="niche-title" class="niche-hero__title">هاتفك يتواصل مباشرة مع البوابة.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">تتواصل WIFIGATE مباشرة مع الجهاز المركّب، فلا حاجة عند نقطة الدخول إلى شريحة SIM أو باقة إنترنت أو راوتر WiFi خارجي.</p>
+          <h1 id="niche-title" class="niche-hero__title">مباشرة من هاتفك إلى البوابة.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">لا توجد بطاقة SIM أو خطة بيانات أو جهاز توجيه Wi-Fi. يتصل هاتفك مباشرة بوحدة التحكم.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ar/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">تواصل معنا</a><a id="niche-hero-shop" href="/ar/shop/" class="btn btn--ghost niche-hero__btn-secondary">انتقل إلى المتجر</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosim.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">لا شيء إضافي عند المدخل</h2><p class="niche-highlight__text">لا شريحة SIM تشتريها، ولا باقة إنترنت تجددها، ولا راوتر تضعه بجانب البوابة. جهاز WIFIGATE هو كل ما يحتاجه المدخل.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">يعمل حتى مع ضعف التغطية</h2><p class="niche-highlight__text">يتصل هاتفك بالجهاز نفسه، لذلك يُفتح موقف تحت الأرض أو بوابة بعيدة مثل أي مدخل آخر.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">لا خط شهري تدفع عنه</h2><p class="niche-highlight__text">من دون شريحة SIM ومن دون خط إنترنت عند البوابة، لا توجد فاتورة شهرية للمدخل ولا شيء للتجديد.</p></div></article></div></div><p class="niche-flow__note" dir="rtl">* باستثناء باقة WIFIGATE Manager التي تتطلب شبكة Wi-Fi.‏</p>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">لا توجد إشارة؟ البوابة لا تزال مفتوحة.</h2><p class="niche-highlight__text">يتصل هاتفك مباشرة بوحدة التحكم. يفتح المدخل كالمعتاد، حتى بدون تغطية الهاتف المحمول أو الإنترنت.</p><p class="niche-flow__note niche-highlight__note">* تتطلب الإدارة عن بعد مع WIFIGATE Manager اتصال Wi-Fi.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nobill.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">لا توجد فاتورة اتصال شهرية،<br>حتى مع وجود العديد من المستخدمين</h2><p class="niche-highlight__text">لا توجد بطاقة SIM أو خط إنترنت عند البوابة، لذلك لا توجد فاتورة اتصال شهرية. تظل أذونات الوصول سهلة الإدارة، حتى مع العديد من المستخدمين.</p><p class="niche-flow__note niche-highlight__note">* تحتوي بعض خطط WIFIGATE For Business على رسوم شهرية.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/nosignal.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">المواقع النائية ذات الاستقبال الضعيف</h2><p class="niche-highlight__text">موقف سيارات تحت الأرض أو مزرعة أو مستودع أو بوابة في نهاية الطريق. يتصل هاتفك بوحدة التحكم نفسها، وبالتالي يفتح المدخل كالمعتاد.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">الأسئلة الشائعة</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="rtl">كيف يتصل هاتفي بوحدة التحكم بدون الإنترنت؟</summary><div class="seo-faq__answer"><p dir="rtl">عندما تكون بالقرب من المدخل، يتصل هاتفك مباشرة بوحدة التحكم عبر Bluetooth. لا يمر الاتصال عبر خادم أو شبكة هاتف محمول أو جهاز توجيه.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">هل يحتاج الضيوف إلى الإنترنت للدخول؟</summary><div class="seo-faq__answer"><p dir="rtl">إنهم بحاجة إلى الإنترنت لتلقي رابط الدعوة وتسجيل الدخول إلى التطبيق. عند المدخل، يتصل هاتفهم مباشرة بوحدة التحكم دون الحاجة إلى الإنترنت.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">متى أحتاج إلى Wi-Fi؟</summary><div class="seo-faq__answer"><p dir="rtl">تتيح لك خطة WIFIGATE Manager فتح المداخل عن بُعد وإدارة المستخدمين ومراجعة سجل الدخول من المتصفح. لاستخدام هذه الخطة، وصّل وحدة التحكم بشبكة Wi-Fi بتردد 2.4 GHz. ويمكنك فتح المدخل من هاتفك عند وجودك بجانبه حتى من دون إنترنت.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">هل هناك فاتورة اتصال شهرية؟</summary><div class="seo-faq__answer"><p dir="rtl">لا، المدخل لا يحتاج إلى بطاقة SIM أو خطة بيانات، لذلك لا توجد فاتورة اتصال شهرية.‏</p><p class="seo-faq__note" dir="rtl">* خطط WIFIGATE For Business الاختيارية منفصلة.‏</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

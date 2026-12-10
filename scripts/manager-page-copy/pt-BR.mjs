@@ -1,48 +1,180 @@
-// scripts/manager-page-copy/pt-BR.mjs
-// The WIFIGATE Manager page (/wifigate-manager/) in Portuguese (Brazil): title, description and body.
-
+// WIFIGATE Manager marketing copy (pt-BR).
 export default {
-  "metaTitle": "Gerencie todos os locais em um só painel | WIFIGATE Manager",
-  "metaDescription": "Controle todos os portões, portas e persianas WIFIGATE da sua organização em um só painel web, de qualquer lugar do mundo. $1.90 por sistema por mês.",
+  "metaTitle": "Fácil acesso para todos os seus edifícios | WIFIGATE Manager",
+  "metaDescription": "Ofereça entrada automática aos residentes e envie links de acesso aos convidados em vez de compartilhar um código de intercomunicação. Gerencie todos os edifícios a partir de um painel. $1.90 por sistema por mês.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Todos os seus sistemas, de qualquer lugar do mundo",
-      "lead": "O WIFIGATE Manager reúne todos os portões, portas, cancelas de estacionamento e persianas da sua organização em um só painel web. Gerencie usuários, permissões e histórico em todos os locais, de qualquer navegador.",
+      "title": "Entrada automática para cada residente, em todos os seus edifícios",
+      "lead": "O WIFIGATE Manager oferece aos administradores de propriedades e associações de moradores um local para gerenciar cada entrada do edifício. Os residentes entram sem parar e os hóspedes recebem um link de acesso temporário com um toque, em vez do código do interfone.",
       "ctaPrimary": "Fale conosco",
-      "note": "Para prédios residenciais, escritórios, centros esportivos e estacionamentos."
+      "note": "Para empresas de manutenção, administradoras de imóveis e associações de moradores."
     },
+    "spotlights": [
+      {
+        "page": "auto-open",
+        "eyebrow": "Abertura automática",
+        "title": "A entrada abre quando os moradores chegam",
+        "text": "A porta ou portão abre automaticamente. Seu telefone permanece no seu bolso, sem controle remoto ou código para alcançar.",
+        "link": "Explorar a abertura automática"
+      },
+      {
+        "page": "quick-guest-invite",
+        "eyebrow": "Convites para convidados",
+        "title": "Mantenha o código do intercomunicador com seus residentes",
+        "points": [
+          "Envie um link para entregadores e convidados com um toque, por exemplo, no WhatsApp",
+          "O link inclui acesso temporário, instruções e localização do edifício",
+          "O acesso expira automaticamente: convites rápidos para entregadores duram de 15 minutos a 24 horas",
+          "Não há necessidade de passar o código para entregadores, hóspedes ou prestadores de serviços"
+        ],
+        "link": "Explorar convites para convidados"
+      },
+      {
+        "page": "login",
+        "eyebrow": "Gestão simples",
+        "title": "Todos os seus edifícios em um painel",
+        "points": [
+          "Gerencie usuários, convidados, eventos agendados e histórico de acesso em um só lugar",
+          "Use a mesma interface clara e confiável em todos os seus edifícios",
+          "Gerencie o acesso com segurança"
+        ],
+        "link": "Abra o painel"
+      }
+    ],
     "pricing": {
       "eyebrow": "Preços",
-      "title": "Preços simples para o WIFIGATE Manager",
-      "subtitle": "Você paga pelos sistemas que gerencia, com um mínimo mensal de um sistema. O controlador WIFIGATE em si nunca precisa de assinatura.",
+      "title": "Um preço por entrada, em todos os seus edifícios",
+      "subtitle": "O controlador WIFIGATE funciona totalmente sem assinatura. Você só precisa de uma assinatura para sistemas adicionados ao WIFIGATE Manager.",
       "badge": "Um preço simples",
       "systemsName": "Sistemas",
-      "systemsPer": "/ sistema / mês",
-      "systemsRange": "Gate, Dual Control ou persiana",
-      "systemsDesc": "Cada sistema ativo no seu painel, onde quer que esteja.",
-      "systemsF1": "Cada sistema conta uma vez, mesmo em vários grupos",
-      "systemsF2": "Os grupos são gratuitos: só os seus sistemas contam",
-      "systemsF3": "Mínimo mensal: $1.90, mesmo sem nenhum sistema vinculado",
-      "systemsF4": "Um sistema adicionado no meio do mês é cobrado proporcionalmente",
+      "systemsPer": "por sistema por mês*",
+      "systemsRange": "Gerencie portas de lobby, portões de estacionamento e persianas elétricas em um só lugar.",
+      "systemsDesc": null,
+      "systemsF1": "Preços mensais com base no número de sistemas",
+      "systemsF2": null,
+      "systemsF3": "Se você adicionar um sistema no meio do mês, pagará apenas pelos dias em que ele esteve vinculado",
+      "systemsF4": "Sem prazo mínimo de assinatura",
+      "systemsFootnote": "* Mínimo mensal: $1.90, mesmo quando nenhum sistema estiver vinculado em Meus sistemas.",
       "organizationsName": "Organizações",
-      "organizationsPer": "/ organização extra / mês",
-      "organizationsRange": "As primeiras 3 organizações são gratuitas",
-      "organizationsDesc": "Gerencie prédios, clientes ou empresas separados em uma só conta.",
+      "organizationsPer": "por organização adicional por mês",
+      "organizationsRange": "Gerenciar vários edifícios? Agrupe-os por área ou cliente, com administradores separados que não podem acessar as organizações uns dos outros.",
+      "organizationsDesc": null,
       "organizationsF1": "3 organizações gratuitas em cada conta",
       "organizationsF2": "$1 por mês para cada organização adicional",
-      "organizationsF3": "Os administradores das organizações não pagam",
+      "organizationsF3": null,
       "organizationsF4": "Uma conta, uma fatura mensal",
-      "exampleName": "Exemplo",
-      "examplePer": "/ mês",
-      "exampleRange": "10 sistemas · 5 organizações",
-      "exampleDesc": "10 sistemas × $1.90, mais 2 organizações extras × $1.",
-      "exampleF1": "1 portão: $1.90 / mês",
-      "exampleF2": "Um grupo de 2 portões e 1 Dual Control: $5.70",
-      "exampleF3": "1 persiana: $1.90 / mês",
-      "exampleF4": "Estimativa mensal sem impostos",
       "planCta": "Fale conosco",
-      "note": "Preços em dólares americanos (USD), sem impostos. Uma assinatura ativa tem um mínimo de $1.90 por mês, mesmo sem nenhum sistema vinculado. Uma única cobrança no início de cada mês cobre o mês anterior, proporcionalmente aos dias, junto com o WIFIGATE Host, se você usar."
+      "note": "Os preços estão em dólares americanos (USD), sem IVA. O mínimo para uma assinatura ativa é de $1.90 por mês, mesmo sem sistema vinculado. Uma cobrança no início de cada mês cobre o mês anterior, calculada por dia."
+    },
+    "hierarchy": {
+      "eyebrow": "Um exemplo de organizações e sistemas",
+      "subtitle": "Veja como uma empresa de administração de propriedades pode organizar seus edifícios e barreiras de estacionamento em duas cidades:\nCada cidade é uma organização separada com seus próprios administradores.",
+      "account": {
+        "name": "Sua conta",
+        "product": "WIFIGATE Manager",
+        "count": "17 sistemas"
+      },
+      "branches": [
+        {
+          "kind": "organization",
+          "name": "Cidade 1",
+          "tag": "Organização",
+          "admins": "Administradores da cidade 1",
+          "count": "12 sistemas",
+          "systems": "bbbgbbbgbbbg"
+        },
+        {
+          "kind": "organization",
+          "name": "Cidade 2",
+          "tag": "Organização",
+          "admins": "Administradores da cidade 2",
+          "count": "2 sistemas",
+          "systems": "bg"
+        },
+        {
+          "kind": "none",
+          "name": "Nenhuma organização",
+          "tag": "Meus sistemas",
+          "scope": "Gerenciado diretamente por você",
+          "count": "3 sistemas",
+          "systems": "bbg"
+        }
+      ],
+      "legend": {
+        "building": "Entrada do prédio",
+        "barrier": "Barreira de estacionamento"
+      }
+    },
+    "calculator": {
+      "heading": "Calculadora de preços do WIFIGATE Manager",
+      "lead": "Escolha quantos sistemas e organizações você possui para ver o preço mensal.",
+      "systems": "Número de sistemas",
+      "organizations": "Número de organizações",
+      "organizationsNote": "As primeiras 3 organizações são gratuitas",
+      "per": "por mês, antes do IVA",
+      "systemsLine": "{n} sistemas × $1.90",
+      "minimumLine": "Mínimo mensal: $1.90",
+      "freeOrganizations": "Organizações incluídas sem custo",
+      "paidOrganizations": "{n} organizações adicionais × $1",
+      "cta": "Fale conosco"
+    },
+    "steps": {
+      "eyebrow": "Como funciona",
+      "title": "Três etapas para cada edifício",
+      "subtitle": "Comece com um edifício e depois adicione o resto da mesma maneira.",
+      "s1t": "Instale um controlador na entrada",
+      "s1x": "Instale um controlador WIFIGATE em cada portão, porta ou barreira de cada edifício e conecte-o ao Wi-Fi.",
+      "s2t": "Adicione os edifícios ao seu painel",
+      "s2x": "Exporte cada sistema do aplicativo para [[o painel no site WIFIGATE]].",
+      "s3t": "Adicionar residentes",
+      "s3x": "Escolha quem pode usar a abertura automática e quem pode convidar pessoas. Defina eventos agendados e gerencie permissões, histórico e abertura remota a partir de um navegador."
+    },
+    "benefits": {
+      "eyebrow": "Por que as empresas de manutenção escolhem o WIFIGATE Manager",
+      "title": "Entrada fácil em todos os edifícios",
+      "subtitle": "Tudo o que sua equipe precisa para facilitar a entrada dos residentes em todos os seus edifícios.",
+      "b1t": "Todos os seus edifícios em um só lugar",
+      "b1x": "Veja cada edifício rapidamente em um painel.",
+      "b2t": "Quando um residente se mudar, remova seu acesso",
+      "b2x": "Conceda ou revogue o acesso de moradores e prestadores de serviços em segundos, sem alterar o código de todo o edifício.",
+      "b3t": "Saiba quem entrou e quando",
+      "b3x": "Cada prédio possui um histórico completo de acesso, o que ajuda a investigar incidentes e reclamações.",
+      "b4t": "Deixe cada edifício gerenciar o acesso sem abrir mão do controle",
+      "b4x": "Nomeie administradores para cada edifício, como membros da associação de moradores. Eles veem apenas o prédio, não os detalhes de faturamento.",
+      "b5t": "Funciona sem internet no local",
+      "b5x": "Os telefones abrem a entrada via Bluetooth, mesmo quando o prédio não tem conexão com a internet.",
+      "b6t": "Funciona com seu equipamento existente",
+      "b6x": "Conecte um controlador WIFIGATE a portões, portas de entrada, barreiras de estacionamento ou venezianas existentes. Ele funciona junto com seu sistema de intercomunicação ou controle de acesso existente."
+    },
+    "faq": {
+      "q1": "Como um residente consegue o Auto Open?",
+      "a1": "Um administrador de edifício pode ativar a abertura automática para um residente ao convidá-lo.",
+      "q2": "Quem pode enviar convites para convidados?",
+      "a2": "Administradores e residentes que um administrador autorizou a convidar pessoas\nUm convite rápido para um mensageiro dura de 15 minutos a 24 horas\nOs residentes podem revogar os convites que enviaram; administradores podem revogar qualquer convite",
+      "q3": "Um convidado precisa instalar o aplicativo?",
+      "a3": "Sim. Os hóspedes instalam o aplicativo WIFIGATE, abrem o link que receberam e usam o telefone para abrir a entrada quando chegam.",
+      "q4": "Quais sistemas posso gerenciar?",
+      "a4": "Sistemas de portão, duplo comando e estores eléctricos, e grupos desses sistemas. Você pode operar uma persiana elétrica apenas a partir do aplicativo, estando ao lado dela.",
+      "q5": "Posso gerir vários edifícios ou clientes?",
+      "a5": "Sim. Cada área ou cliente pode ter sua própria organização e administradores. As primeiras 3 organizações são gratuitas e cada organização adicional custa $1 por mês.",
+      "q6": "Quantos edifícios uma organização pode ter?",
+      "a6": "Não há limite para o número de edifícios em uma organização. Você pode adicionar sistemas a qualquer momento.",
+      "q7": "O que os administradores de um edifício podem ver?",
+      "a7": "Os administradores da organização só podem gerenciar sistemas na sua própria organização.\n\nEles não podem ver outras organizações, seus sistemas pessoais ou seus detalhes de cobrança.",
+      "q8": "O que acontece se a entrada não tiver conexão com a internet?",
+      "a8": "A abertura pelo celular na entrada funciona via Bluetooth e não depende de acesso à internet, serviço ou assinatura.",
+      "q9": "Os comandos são seguros?",
+      "a9": "Dados e comandos trafegam por conexões criptografadas entre o painel, nossos servidores e o controlador. Faça login no painel com Google ou Apple e um código de verificação.",
+      "q10": "Como é calculada a cobrança mensal?",
+      "a10": "$1.90 por sistema por mês\nSe você adicionar ou remover um sistema no meio do mês, pagará apenas pelos dias em que ele esteve no seu painel\nUma cobrança no início de cada mês cobre o mês anterior\nOs preços estão em dólares americanos, sem IVA",
+      "q11": "Existe uma cobrança mínima?",
+      "a11": "Sim. Para uma assinatura ativa, o mínimo é $1.90 por mês, o preço de um sistema, mesmo quando nenhum sistema está vinculado. O próprio controlador WIFIGATE nunca precisa de assinatura."
+    },
+    "cta": {
+      "title": "Facilite a entrada diária dos seus residentes",
+      "text": "Diga-nos quantos edifícios você gerencia e nós o ajudaremos a começar.",
+      "button": "Fale conosco"
     },
     "audience": {
       "label": "Para:",
@@ -50,34 +182,6 @@ export default {
       "offices": "Escritórios",
       "sports": "Centros esportivos",
       "parking": "Estacionamentos"
-    },
-    "steps": {
-      "eyebrow": "Como funciona",
-      "title": "De um controlador a todos os locais",
-      "subtitle": "Três passos e você gerencia tudo de um só lugar.",
-      "s1t": "Conecte os seus sistemas",
-      "s1x": "Exporte os seus sistemas WIFIGATE do aplicativo para [[o painel no site da WIFIGATE]], que fica vinculado à sua conta. Os controladores se conectam por Wi‑Fi.",
-      "s2t": "Organize do seu jeito",
-      "s2x": "Agrupe portões, portas e persianas por prédio, local ou organização.",
-      "s3t": "Gerencie de qualquer lugar",
-      "s3x": "Conceda e retire acessos, consulte o histórico e abra portões a distância, de qualquer navegador."
-    },
-    "benefits": {
-      "eyebrow": "Por que o WIFIGATE Manager",
-      "title": "Todas as entradas. Um só painel.",
-      "subtitle": "Tudo o que uma organização precisa para gerenciar os seus acessos de um só lugar.",
-      "b1t": "Todos os locais em uma só visão",
-      "b1x": "Veja todos os seus prédios, portões e portas em um só painel, onde quer que estejam.",
-      "b2t": "Usuários e permissões",
-      "b2x": "Adicione usuários, decida quem pode abrir o quê e mude isso em segundos, para um sistema ou um local inteiro.",
-      "b3t": "Histórico de acessos completo",
-      "b3x": "Veja quem abriu cada entrada e quando.",
-      "b4t": "Organizações e grupos",
-      "b4x": "Agrupe sistemas por prédio ou cliente e dê a cada organização os seus próprios administradores.",
-      "b5t": "De qualquer lugar do mundo",
-      "b5x": "Gerencie de qualquer navegador, no computador, tablet ou celular.",
-      "b6t": "Funciona com o que você já tem",
-      "b6x": "Portões, portões Dual Control, portas de entrada e persianas se conectam todos ao mesmo painel."
     },
     "secure": {
       "eyebrow": "Segurança",
@@ -90,33 +194,10 @@ export default {
       "i3t": "Perfis para cada equipe",
       "i3x": "Os administradores de cada organização gerenciam apenas os sistemas pelos quais são responsáveis."
     },
-    "faq": {
-      "q1": "Quais sistemas eu posso gerenciar?",
-      "a1": "Sistemas Gate, Dual Control e de persiana, e grupos desses sistemas. Uma persiana é operada apenas pelo aplicativo, perto da persiana.",
-      "q2": "Como eu conecto os meus sistemas ao painel?",
-      "a2": "Entre com a mesma conta no aplicativo e no site da WIFIGATE. No aplicativo, exporte cada sistema para o WIFIGATE Manager enquanto estiver perto dele e conecte o respectivo controlador ao Wi‑Fi (2.4GHz). Depois, o sistema aparece no seu painel no site.",
-      "q3": "Posso gerenciar prédios ou clientes separados?",
-      "a3": "Sim. Cada prédio, cliente ou empresa tem a sua própria organização na sua conta, com os seus próprios administradores. Três organizações estão incluídas e cada organização adicional custa $1 por mês.",
-      "q4": "Quem pode gerenciar o quê?",
-      "a4": "Os administradores das organizações gerenciam apenas os sistemas da organização a que pertencem e não pagam. Eles não conseguem ver outras organizações, os seus sistemas privados nem os dados de cobrança.",
-      "q5": "O que acontece quando não há internet na entrada?",
-      "a5": "A abertura pelo celular perto da entrada funciona por Bluetooth e não depende da internet, do serviço nem da assinatura.",
-      "q6": "Os comandos são seguros?",
-      "a6": "Os dados e os comandos trafegam por conexões criptografadas entre o painel, nossos servidores e o controlador. Você entra no painel com Google ou Apple, mais um código de verificação.",
-      "q7": "Como a cobrança mensal é calculada?",
-      "a7": "$1.90 por sistema por mês, proporcionalmente aos dias: um sistema adicionado ou removido no meio do mês é cobrado só pelos dias em que esteve no seu painel. Uma única cobrança no início de cada mês cobre o mês anterior. Os preços são em dólares americanos, sem impostos.",
-      "q8": "Existe uma cobrança mínima?",
-      "a8": "Sim. Uma assinatura ativa tem um mínimo de $1.90 por mês, o preço de um sistema, mesmo sem nenhum sistema vinculado. O controlador WIFIGATE em si nunca precisa de assinatura."
-    },
     "shop": {
       "title": "Tudo começa com um controlador WIFIGATE",
       "text": "Cada sistema no seu painel é um controlador WIFIGATE instalado na entrada. Escolha na loja o controlador certo para o seu portão, porta ou persiana.",
       "button": "Ir para a loja"
-    },
-    "cta": {
-      "title": "Pronto para gerenciar todos os locais de um só lugar?",
-      "text": "Conte para a gente sobre os seus prédios e sistemas, e configuramos o WIFIGATE Manager para a sua organização.",
-      "button": "Fale conosco"
     }
   }
 };

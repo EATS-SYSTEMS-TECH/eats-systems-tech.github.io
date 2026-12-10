@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host collega la prenotazione all'ingresso",
-          "text": "Con WIFIGATE Host, la conferma della prenotazione nel sistema dell'hotel o della casa vacanza crea l'autorizzazione di ingresso e la invia automaticamente all'ospite. Senza copiare dati, senza emettere tessere e senza passaggi manuali.",
-          "ctaLabel": "Scopri WIFIGATE Host",
-          "ctaHref": "/it/automation/"
+          "title": "Un link di accesso personale per ogni ospite",
+          "text": "Utilizza l'app WIFIGATE per inviare agli ospiti un collegamento di invito per le date e gli orari del loro soggiorno. Non ci sono chiavi magnetiche da emettere o chiavi da consegnare."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Niente da emettere, niente da consegnare, nessuna tessera rimasta all'ospite precedente e nessun codice della cassetta portachiavi che passa di mano. Lo smartphone dell'ospite è l'unico mezzo per entrare."
         }
       ],
-      "paragraph": "WIFIGATE permette a hotel, case vacanza (Airbnb) e resort di offrire agli ospiti un'esperienza di ingresso digitale, comoda e sicura, direttamente dallo smartphone.\nInvece di emettere tessere magnetiche, consegnare chiavi fisiche o usare cassette portachiavi (lockbox), il controllo degli accessi diventa automatico.\nCon WIFIGATE Host puoi collegare il tuo sistema di prenotazione direttamente al sistema di accesso.\nGrazie a questo collegamento, dopo la conferma della prenotazione l'ospite riceve un'autorizzazione di ingresso personale.\nL'autorizzazione si attiva esattamente all'orario del check-in e termina automaticamente al check-out, senza interventi manuali, consegna di chiavi o coordinamento da parte della reception e dei gestori.",
+      "paragraph": "WIFIGATE permette a hotel, case vacanza (Airbnb) e resort di offrire agli ospiti un'esperienza di ingresso digitale, comoda e sicura, direttamente dallo smartphone.\nInvia a ogni ospite un invito dall'app WIFIGATE invece di emettere chiavi magnetiche, consegnare chiavi fisiche o utilizzare una cassetta di sicurezza per chiavi.\nScegli le date e gli orari del soggiorno. L'accesso inizia all'orario di check-in programmato e scade automaticamente al momento del checkout.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Prenotazione confermata. L'accesso è già in arrivo.",
-          "text": "Con WIFIGATE Host, la conferma della prenotazione crea un'autorizzazione di ingresso personale e la invia automaticamente all'ospite.",
+          "title": "Invito inviato. Il link di accesso è in arrivo.",
+          "text": "Una volta confermata la prenotazione, invia un link di ingresso personale al tuo ospite dall'app WIFIGATE.",
           "tags": [
             "Hotel",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Automazione completa con WIFIGATE Host.",
-          "text": "WIFIGATE Host collega il tuo sistema di prenotazione al sistema di accesso, senza copiare dati, senza emettere tessere e senza passaggi manuali.",
+          "title": "Invito ospite rapido in pochi secondi",
+          "text": "Hai bisogno di far entrare qualcuno adesso? Un invito ospite rapido è valido dal momento in cui lo invii e dura da 15 minuti a 24 ore.",
           "tags": [
-            "Sistema di prenotazione",
-            "Integrazione API"
+            "Inizia immediatamente",
+            "Fino a 24 ore"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Accesso digitale ospiti per hotel, Airbnb e resort",
-      "seoDescription": "Con WIFIGATE Host, hotel, Airbnb e resort gestiscono l'accesso degli ospiti in automatico: autorizzazioni personali per prenotazione, senza chiavi, tessere magnetiche o lockbox.",
+      "seoDescription": "WIFIGATE consente a hotel, host Airbnb e resort di fornire a ciascun ospite un accesso digitale personale al proprio telefono senza chiavi, chiavi magnetiche o cassette di sicurezza per chiavi.",
       "imageAlt": "Ospiti che aprono la porta di una camera d'hotel con lo smartphone in un corridoio moderno",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Ogni ospite riceve sullo smartphone un invito a tempo limitato e apre il cancello, la porta o il parcheggio dall'app WIFIGATE. L'accesso inizia al check-in e termina automaticamente al check-out, senza consegnare chiavi, tessere o codici."
         },
         {
-          "question": "Si può creare automaticamente l'accesso degli ospiti dalle prenotazioni?",
-          "answer": "Sì. Con WIFIGATE Host e l'API di WIFIGATE, una prenotazione confermata può creare automaticamente l'accesso dell'ospite, in base alle date e agli orari del soggiorno."
+          "question": "Come posso inviare un invito a un ospite?",
+          "answer": "Nell'app WIFIGATE scegli l'ingresso e imposta le date e gli orari del soggiorno. Quindi invia un invito privato legato al numero di telefono dell'ospite o condividi un collegamento di invito pubblico."
         },
         {
           "question": "Il personale delle pulizie e della manutenzione può avere un accesso proprio?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Serve un abbonamento per hotel e case vacanza?",
-          "answer": "Il dispositivo WIFIGATE non ha abbonamento mensile. WIFIGATE Host, l'automazione delle prenotazioni per hotel e case vacanza, è l'unica parte offerta in abbonamento."
+          "answer": "No. Paghi una volta per il dispositivo WIFIGATE. Non è previsto alcun abbonamento mensile e non sono previsti costi aggiuntivi per inviare inviti agli ospiti dall'app."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Un'autorizzazione separata per ogni dipendente",
-          "text": "Una chiave o un telecomando rimasti a un ex dipendente continuano a funzionare. Un'autorizzazione personale si attiva il primo giorno e si disattiva l'ultimo, senza cambiare serrature né ritirare dispositivi."
+          "text": "Una chiave o un telecomando lasciato a un ex dipendente continua a funzionare. Con WIFIGATE ogni dipendente ha il proprio accesso: lo concedi il primo giorno e lo revochi l'ultimo giorno, senza serrature da cambiare e senza attrezzature da ritirare."
         },
         {
           "icon": "phone",
-          "title": "Apri senza stare davanti alla serranda",
-          "text": "Aprire con la chiave obbliga a stare attaccati al punto di comando, con le mani occupate e senza una buona visuale sulla zona della serranda. Dallo smartphone lo fai da una distanza più sicura."
+          "title": "Una migliore visione della serranda",
+          "text": "Per chiudere la serranda con un interruttore a chiave è necessario posizionarsi accanto all'interruttore e tenere la chiave in posizione controllando la presenza di bambini o oggetti che si intralciano. Quando usi il telefono, rimani nelle vicinanze e chiudi la serranda da una posizione comoda con tutta l'area in vista."
         }
       ],
       "paragraph": "Le serrande di negozi e attività commerciali vengono spesso azionate con telecomandi, chiavi, un selettore a chiave esterno o interruttori montati fuori dal locale. Soluzioni di questo tipo possono andare perse, rimanere in mano a ex dipendenti, essere duplicate o trasformarsi in un punto di accesso esposto. Aprire o chiudere con la chiave, inoltre, obbliga a stare proprio accanto al punto di comando, con la chiave in mano e a volte senza una buona visuale sulla zona della serranda. WIFIGATE sposta il controllo nell'app e porta la gestione degli accessi sul lato interno, più protetto: puoi aprire e chiudere con più comodità, gestire le autorizzazioni di dipendenti e fornitori e ridurre la dipendenza da chiavi, telecomandi e punti di accesso esposti.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Meno chiavi che si possono duplicare o perdere.",
-          "text": "Una chiave rimasta a un ex dipendente continua a funzionare, mentre un'autorizzazione sullo smartphone si disattiva il suo ultimo giorno.",
+          "text": "Una chiave può essere copiata, persa o mai restituita. L'accesso al telefono è personale e lo revochi con un tocco.",
           "tags": [
             "Senza cambiare serrature",
             "Senza ritirare dispositivi"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Controllo più comodo. Visuale migliore.",
-          "text": "Azioni la serranda dallo smartphone da una distanza più sicura, invece di stare attaccato al punto di comando con la chiave in mano.",
+          "title": "Funzionamento semplice con una visione chiara",
+          "text": "Usa il telefono da una posizione comoda vicino alla serranda. Tenere in vista l'intera area dell'otturatore mentre lo si aziona.",
           "tags": [
-            "Distanza più sicura",
+            "Distanza confortevole",
             "Senza chiave in mano"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Sì. Puoi condividere un accesso a tempo limitato con un fornitore o un dipendente temporaneo, che smette di funzionare allo scadere del tempo."
         },
         {
-          "question": "Per quali attività è adatto?",
-          "answer": "Per negozi, magazzini, ingressi di servizio e qualsiasi attività con una serranda elettrica che voglia meno chiavi, meno telecomandi e meno punti di accesso esposti."
+          "question": "Posso vedere chi ha aperto la serranda e quando?",
+          "answer": "Sì. La cronologia delle attività mostra chi ha azionato la serranda e quando."
+        },
+        {
+          "question": "Devo sostituire la serranda o il motore?",
+          "answer": "No. WIFIGATE si collega al controller della serranda esistente."
+        },
+        {
+          "question": "Posso aprire la serranda da remoto?",
+          "answer": "No. La serranda elettrica può essere azionata dall'app WIFIGATE solo quando sei nelle vicinanze."
+        },
+        {
+          "question": "La mia azienda ha bisogno di una connessione internet o Wi-Fi?",
+          "answer": "No. L'apertura dal telefono vicino alla serranda funziona tramite Bluetooth e non dipende da Internet."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Meno codici. Meno telecomandi.",
-          "text": "Meno dipendenza da tastierini, chiavi e telecomandi: l'ingresso dell'edificio si apre dallo smartphone.",
+          "text": "Apri l'ingresso dell'edificio dal tuo telefono senza tastiera o chiave. I telecomandi esistenti continuano a funzionare.",
           "tags": [
             "Apertura dallo smartphone",
             "Telecomandi ancora attivi"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Tutte le autorizzazioni dell'edificio, direttamente dallo smartphone",
-          "text": "Gestisci dallo smartphone un elenco aggiornato di tutte le autorizzazioni di ingresso all'edificio, e ogni autorizzazione ha un nome.",
+          "title": "Gestisci l'accesso da qualsiasi luogo",
+          "text": "Con WIFIGATE Manager, utilizza l'app o la dashboard web per aggiungere un residente, revocare l'accesso o controllare la cronologia degli accessi senza visitare l'edificio.",
           "tags": [
-            "Elenco aggiornato",
-            "Autorizzazioni con nome"
+            "Dall'app",
+            "Dalla dashboard web"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Un residente invia un invito ospite a tempo limitato, con le indicazioni per arrivare in un solo tocco, senza rivelare un codice fisso."
         },
         {
+          "question": "Quanto tempo è valido un invito ospite?",
+          "answer": "Un invito rapido per un corriere può essere valido da 15 minuti a 24 ore e scade automaticamente."
+        },
+        {
           "question": "L'amministratore di condominio può vedere chi ha accesso?",
-          "answer": "Sì. L'amministratore di condominio o la società di gestione tiene l'elenco delle autorizzazioni, e la cronologia degli accessi mostra gli ingressi in piena trasparenza."
+          "answer": "Sì. Il condominio o la società di gestione possono visualizzare e gestire un elenco aggiornato dei permessi di accesso all'edificio. Ogni autorizzazione ha un nome."
+        },
+        {
+          "question": "Posso vedere chi è entrato nell'edificio?",
+          "answer": "Sì. La cronologia degli accessi mostra il condominio o la società di gestione che ha aperto l'ingresso e quando."
         },
         {
           "question": "WIFIGATE sostituisce il codice condiviso del condominio?",
           "answer": "Elimina la necessità di condividere un unico codice: ogni residente ha un'autorizzazione personale e gli ospiti ricevono un accesso temporaneo al posto del codice del condominio."
+        },
+        {
+          "question": "I telecomandi esistenti funzioneranno ancora?",
+          "answer": "Sì. Puoi aprire l'ingresso dal tuo telefono e continuare a utilizzare normalmente i telecomandi esistenti."
+        },
+        {
+          "question": "Cosa succede quando un residente se ne va o un nuovo residente si trasferisce?",
+          "answer": "Revoca l'accesso dell'ex residente con un solo tocco e concedi l'accesso al nuovo residente il giorno del trasloco. Non è necessario modificare il codice o ritirare telecomandi e chiavi."
+        },
+        {
+          "question": "L'ingresso necessita di una connessione internet?",
+          "answer": "NO*. L'apertura dal telefono vicino all'ingresso funziona tramite Bluetooth e non dipende dall'accesso a Internet. *Con WIFIGATE Manager, il controller WIFIGATE all'ingresso si connette al Wi-Fi per poter gestire l'edificio dalla dashboard web. L'apertura locale dal telefono funziona ancora tramite Bluetooth."
+        },
+        {
+          "question": "L'apertura automatica (Auto Open) è disponibile per ogni residente?",
+          "answer": "Il condominio, la società di gestione o gli amministratori decidono quali residenti ottengono l'apertura automatica. I residenti con questo permesso possono entrare con il telefono ancora in tasca."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Chi arriva, chi se ne va",
-          "text": "Assunzione e fine del rapporto sono un'unica azione in un elenco, non un giro fatto di badge da emettere, badge da ritirare e serrature da cambiare. L'autorizzazione si attiva e si disattiva nelle date che stabilisci tu."
+          "text": "L'onboarding e l'offboarding eseguono un'azione su un elenco, non un ciclo di emissione di badge, raccolta di badge e modifica di serrature. L'accesso viene concesso e rimosso nell'app."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Autorizzazione permanente. Per ogni dipendente.",
-          "text": "Dipendenti e team ricevono sullo smartphone un'autorizzazione personale e permanente, a partire dalla data che stabilisci tu.",
+          "text": "I dipendenti e i team ottengono un accesso personale e permanente al proprio telefono.",
           "visual": {
             "type": "roster",
             "heading": "Team dell'ufficio",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Utenti e autorizzazioni. Tutto in ordine.",
-          "text": "Assunzione e fine del rapporto sono un'unica azione nell'elenco, e l'autorizzazione si chiude nella data che stabilisci tu.",
+          "text": "L'onboarding e l'offboarding eseguono un'azione nell'elenco e quando qualcuno se ne va, ne rimuovi l'accesso nell'app.",
           "tags": [
             "Assunzione",
             "Fine del rapporto"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Porte d'ingresso e serrature magnetiche per aziende",
       "title": "Il codice d'ingresso della tua attività non deve passare di mano in mano!",
-      "heroLead": "Un codice fisso dato a dipendenti, fornitori e tecnici può restare a chi non ha più bisogno di entrare. Dai a ognuno un'autorizzazione di apertura personale e a tempo limitato, tramite l'elettroserratura o la serratura magnetica già installata sulla porta.",
+      "heroLead": "Un codice permanente assegnato a dipendenti, venditori e tecnici può rimanere con persone che non hanno più bisogno di entrare. Dai ai dipendenti un accesso personale e ai venditori e ai tecnici un invito limitato nel tempo, attraverso la serratura elettrica o magnetica già presente sulla tua porta.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Accesso temporaneo per un fornitore o un tecnico",
-          "text": "Il fornitore che arriva la mattina a scaricare la merce, le pulizie che arrivano la sera, il tecnico che viene una volta sola e il corriere a cui servono cinque minuti: ognuno riceve un'autorizzazione per la propria fascia oraria, che poi si chiude da sola. Il titolare non deve venire apposta né ricevere una telefonata per aprire la porta."
+          "text": "Un tecnico che viene per un giorno, un venditore che scarica la merce, un corriere che impiega cinque minuti: ognuno riceve un invito per la propria finestra temporale. Il proprietario non deve entrare appositamente o rispondere a una chiamata per aprire la porta."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Impianti sportivi",
       "title": "Il codice d'ingresso dell'impianto non deve girare nel gruppo WhatsApp!",
-      "heroLead": "Un codice condiviso che passa tra soci, allenatori e ospiti continua ad aprire anche quando non dovrebbe più. Dai a ognuno un'autorizzazione personale in linea con gli orari di apertura e con la durata dell'iscrizione, che si disattiva quando non serve più.",
+      "heroLead": "Un codice condiviso trasmesso tra membri, allenatori e ospiti continua ad aprire la porta anche quando non dovrebbe. Concedi a ciascun membro un accesso personale e agli ospiti un invito per gli orari da te scelti. Quando l'accesso non è più necessario, rimuovilo nell'app.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "L'accesso si apre con la prenotazione",
-          "text": "Chi ha prenotato un campo per una certa ora riceve un'autorizzazione che si attiva in quel momento e si disattiva a fine ora. Nessuno deve aspettare al cancello per aprire."
+          "title": "Un invito per l'udienza in tribunale",
+          "text": "Chi prenota un campo per una determinata ora riceve un invito come ospite per quelle ore. Nessuno deve aspettare al cancello per farli entrare."
         },
         {
           "icon": "users",
-          "title": "Socio, allenatore e ospite non sono la stessa cosa",
-          "text": "Ogni tipo di utente ha la propria autorizzazione: il socio abituale, l'allenatore che viene in giorni fissi e l'ospite occasionale. Tutti in un unico elenco, senza chiavi che passano di mano."
+          "title": "Membri e allenatori con accesso permanente, ospiti su invito",
+          "text": "I membri abituali, gli allenatori e lo staff vengono gestiti in un unico elenco e gli ospiti ricevono un invito per le ore da te scelte. Nessuna chiave che cambia di mano."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Quando il flusso di persone cambia durante la giornata, un registro degli ingressi aiuta la gestione, aiuta a fare chiarezza in caso di problemi e conferma che la struttura è stata chiusa a fine giornata."
         }
       ],
-      "paragraph": "Impianti sportivi, campi da padel, campi da tennis, palestre e centri di allenamento devono gestire l'accesso di soci, allenatori, squadre e ospiti in base a orari di apertura, prenotazioni ed eventi. WIFIGATE permette di concedere accessi temporanei o permanenti dallo smartphone, ridurre la dipendenza da una chiave o un codice condivisi e migliorare l'esperienza d'ingresso degli utenti, soprattutto nelle strutture dove il flusso di persone cambia durante la giornata.",
+      "paragraph": "Impianti sportivi, campi da paddle, campi da tennis, palestre e centri di allenamento devono gestire l'accesso di soci, allenatori, squadre e ospiti. WIFIGATE ti consente di garantire l'accesso temporaneo o permanente dal tuo telefono, fare meno affidamento su una chiave o un codice condiviso e migliorare l'esperienza di ingresso per gli utenti, soprattutto nelle strutture in cui il traffico cambia durante il giorno.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Prenoti un campo. L'accesso si apre con la prenotazione.",
-          "text": "Chi ha prenotato un campo per una certa ora riceve un'autorizzazione che si attiva a quell'ora e si disattiva quando finisce.",
+          "title": "Prenota un tribunale. Invia un invito per i suoi orari.",
+          "text": "Chi prenota un campo per una determinata ora riceve un invito come ospite per quelle ore.",
           "tags": [
-            "Orari di apertura",
-            "Prenotazioni",
-            "Autorizzazioni"
+            "Inviti degli ospiti",
+            "Autorizzazioni",
+            "Eventi in programma"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Socio, allenatore e ospite. Ognuno con la sua autorizzazione.",
-          "text": "Soci abituali, allenatori che vengono in giorni fissi, dipendenti e ospiti occasionali si gestiscono in un unico elenco, senza chiavi che passano di mano.",
+          "title": "Membri e allenatori con accesso permanente. Ospiti su invito.",
+          "text": "I membri abituali, gli allenatori e lo staff vengono gestiti in un unico elenco e gli ospiti ricevono un invito per le ore da te scelte. Nessuna chiave che cambia di mano.",
           "tags": [
             "Soci",
             "Allenatori",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Meno chiavi. Meno codici condivisi.",
-          "text": "Un codice condiviso continua ad aprire anche quando non dovrebbe più farlo, mentre un'autorizzazione personale si disattiva quando non serve più.",
+          "text": "Un codice condiviso continua ad aprire la porta anche quando non dovrebbe, mentre l'accesso personale viene rimosso nell'app quando non è più necessario.",
           "tags": [
             "Autorizzazione personale"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Cambiano gli orari di apertura? Cambia anche l'accesso.",
-          "text": "Gli eventi programmati possono aprire in base a giorni e orari, così l'accesso segue gli orari di apertura della struttura.",
+          "text": "Gli eventi programmati possono mantenere l'ingresso aperto o chiuso per tutti nei giorni e negli orari da te stabiliti.",
           "tags": [
             "Eventi programmati",
             "Settimanali o singoli"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "L'accesso può seguire gli orari di apertura o le prenotazioni?",
-          "answer": "Sì. L'accesso si può concedere in base a orari di apertura, prenotazioni o autorizzazioni, e gli eventi programmati possono aprire in giorni e orari stabiliti."
+          "answer": "Sì, in due modi: gli eventi programmati mantengono l'ingresso aperto o chiuso per tutti nei giorni e negli orari da te stabiliti, e chi prenota un campo riceve un invito come ospite per gli orari prenotati. Non ci sono orari separati per ciascun membro."
         },
         {
           "question": "Soci, allenatori e ospiti possono avere accessi diversi?",
-          "answer": "Sì. Ogni tipo di utente riceve la propria autorizzazione: un socio abituale, un allenatore che viene in certi giorni o un ospite occasionale."
+          "answer": "SÌ. I membri e i coach ottengono un accesso personale e permanente che può essere rimosso in qualsiasi momento e gli ospiti ricevono un invito per le ore da te scelte."
         },
         {
           "question": "Posso vedere chi era presente nella struttura?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Depositi e armadietti",
       "title": "Accesso smart per depositi e armadietti",
-      "heroLead": "Ogni cliente apre il cancello del centro, la porta dell'edificio e il proprio armadietto dallo smartphone, solo negli orari che consenti tu. Quando la locazione finisce, finisce anche l'accesso: nessuna chiave da ritirare e nessun codice da cambiare.",
+      "heroLead": "Ogni affittuario apre il cancello della struttura, la porta dell'edificio e il proprio armadietto dal proprio telefono. Al termine del noleggio gli togli l'accesso nell'app: nessuna chiave da ritirare, nessun codice da modificare.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Orari di accesso decisi da te",
-          "text": "Consenti l'ingresso solo negli orari di apertura del centro oppure dai a un cliente una fascia più ampia. Un traslocatore o un familiare può ricevere un accesso una tantum valido per un solo giorno."
+          "title": "Orari di apertura della struttura",
+          "text": "Utilizza gli eventi programmati per impostare orari in cui l'ingresso è chiuso a tutti. Un traslocatore o un membro della famiglia può ricevere un invito come ospite per un solo giorno."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Ogni apertura viene registrata con il nome dell'utente e l'orario, così una domanda su una visita trova risposta nella cronologia degli accessi invece che nelle registrazioni delle telecamere."
         }
       ],
-      "paragraph": "I centri di deposito e le sale armadietti si affidano di solito a codici condivisi, tastierini e chiavi fisiche che vengono copiati, passati di mano e cambiati raramente. WIFIGATE porta l'accesso sullo smartphone: ogni cliente ha un'autorizzazione personale per il cancello del centro, l'ingresso dell'edificio e, dove installato, un box o un armadietto con serratura elettrica, limitata agli orari scelti e revocata nel momento in cui la locazione termina. Lo smartphone comunica direttamente con il dispositivo installato sul posto, senza SIM né connessione internet alla porta, e senza canone mensile per l'uso standard.",
+      "paragraph": "Le strutture di deposito e gli spogliatoi di solito si basano su codici, tastiere e chiavi fisiche condivise che vengono copiate, distribuite e raramente modificate. WIFIGATE sposta l'accesso al telefono: ogni affittuario ottiene l'accesso personale al cancello della struttura, all'ingresso dell'edificio e, se installato, a un deposito o armadietto chiuso elettricamente. Al termine del noleggio lo rimuovi nell'app. Il telefono comunica direttamente con il dispositivo in loco, senza SIM card o connessione internet alla porta e senza abbonamento mensile per l'utilizzo standard.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "La locazione finisce. Anche l'accesso.",
+          "title": "Il noleggio termina? Rimuovere l'accesso.",
           "text": "Rimuovi l'autorizzazione appena il contratto scade o un pagamento resta in sospeso, senza ritirare chiavi.",
           "tags": [
             "Fine contratto",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Orari di accesso decisi da te.",
-          "text": "Consenti l'ingresso solo negli orari di apertura del centro, oppure dai a un cliente una fascia oraria più ampia.",
+          "title": "Orari di apertura della struttura.",
+          "text": "Utilizza gli eventi programmati per impostare orari in cui l'ingresso è chiuso a tutti.",
           "tags": [
             "Orari di apertura",
-            "Fascia personalizzata"
+            "Eventi in programma"
           ]
         },
         {
           "icon": "send",
-          "title": "Accesso una tantum. Per traslocatori e familiari.",
+          "title": "Un invito per un giorno. Per traslochi e famiglia.",
           "text": "Un traslocatore o un familiare può ricevere un accesso per un solo giorno, senza codice condiviso e senza chiave.",
           "tags": [
             "Traslocatori",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Controllo accessi smart per depositi e armadietti | WIFIGATE",
-      "seoDescription": "WIFIGATE dà a ogni cliente di depositi e armadietti un accesso personale dallo smartphone, limitato agli orari di apertura, registrato nella cronologia e revocato a fine locazione.",
+      "seoDescription": "WIFIGATE offre a ciascun noleggiatore di deposito o armadietto l'accesso telefonico al cancello, alle porte e al relativo armadietto, registrato e rimovibile nell'app al termine del noleggio.",
       "imageAlt": "Donna che apre con lo smartphone la porta di un centro di deposito con armadietti e box",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Si può limitare l'accesso agli orari di apertura?",
-          "answer": "Sì. Puoi consentire l'ingresso solo negli orari di apertura oppure dare a un cliente una fascia più ampia; traslocatori e familiari possono ricevere un accesso una tantum."
+          "answer": "In parte. Gli eventi programmati possono stabilire orari in cui l'ingresso è chiuso a tutti, ma un noleggiatore non può avere orari diversi dagli altri. Traslocatori e familiari possono ricevere un invito come ospite per un solo giorno."
         },
         {
           "question": "Cosa succede quando la locazione termina?",

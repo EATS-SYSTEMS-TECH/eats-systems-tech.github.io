@@ -1,48 +1,180 @@
-// scripts/manager-page-copy/vi.mjs
-// The WIFIGATE Manager page (/wifigate-manager/) in Vietnamese: title, description and body.
-
+// WIFIGATE Manager marketing copy (vi).
 export default {
-  "metaTitle": "Quản lý mọi địa điểm trên một bảng điều khiển | WIFIGATE Manager",
-  "metaDescription": "Điều khiển mọi cổng, cửa và cửa cuốn WIFIGATE trong tổ chức của bạn từ một bảng điều khiển web, ở bất cứ đâu trên thế giới. $1.90 mỗi hệ thống mỗi tháng.",
+  "metaTitle": "Dễ dàng truy cập vào tất cả các tòa nhà của bạn | WIFIGATE Manager",
+  "metaDescription": "Cung cấp cho cư dân quyền truy cập tự động và gửi cho khách liên kết truy cập thay vì chia sẻ mã liên lạc nội bộ. Quản lý mọi tòa nhà từ một bảng điều khiển. $1.90 mỗi hệ thống mỗi tháng.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Mọi hệ thống của bạn, từ bất cứ đâu trên thế giới",
-      "lead": "WIFIGATE Manager gom mọi cổng, cửa, barie bãi xe và cửa cuốn trong tổ chức của bạn vào một bảng điều khiển web. Quản lý người dùng, quyền ra vào và lịch sử tại mọi địa điểm, từ bất kỳ trình duyệt nào.",
+      "title": "Tự động truy cập cho mọi cư dân, trên tất cả các tòa nhà của bạn",
+      "lead": "WIFIGATE Manager cung cấp cho người quản lý tài sản và hiệp hội cư dân một nơi để quản lý mọi lối vào tòa nhà. Cư dân vào nhà mà không cần dừng lại và khách sẽ nhận được liên kết truy cập tạm thời chỉ bằng một cú chạm thay vì mã liên lạc nội bộ.",
       "ctaPrimary": "Liên hệ với chúng tôi",
-      "note": "Dành cho tòa nhà dân cư, văn phòng, cơ sở thể thao và bãi xe."
+      "note": "Dành cho các công ty bảo trì, người quản lý tài sản và hiệp hội cư dân."
     },
+    "spotlights": [
+      {
+        "page": "auto-open",
+        "eyebrow": "Tự động mở",
+        "title": "Lối vào mở ra khi cư dân đến",
+        "text": "Cửa hoặc cổng tự động mở. Điện thoại của bạn vẫn ở trong túi mà không cần điều khiển từ xa hoặc mã để lấy.",
+        "link": "Khám phá tự động mở"
+      },
+      {
+        "page": "quick-guest-invite",
+        "eyebrow": "Lời mời của khách",
+        "title": "Giữ mã liên lạc nội bộ với cư dân của bạn",
+        "points": [
+          "Gửi cho người chuyển phát và khách một liên kết chỉ bằng một cú chạm, ví dụ như trên WhatsApp",
+          "Liên kết bao gồm quyền truy cập tạm thời, chỉ đường và vị trí của tòa nhà",
+          "Quyền truy cập tự động hết hạn: lời mời nhanh dành cho người chuyển phát kéo dài từ 15 phút đến 24 giờ",
+          "Không cần phải chuyển mã cho người chuyển phát, khách hoặc nhà cung cấp dịch vụ"
+        ],
+        "link": "Khám phá lời mời của khách"
+      },
+      {
+        "page": "login",
+        "eyebrow": "Quản lý đơn giản",
+        "title": "Tất cả tòa nhà của bạn trên một trang tổng quan",
+        "points": [
+          "Quản lý người dùng, khách, sự kiện đã lên lịch và lịch sử truy cập ở một nơi",
+          "Sử dụng cùng một giao diện rõ ràng, đáng tin cậy trên tất cả các tòa nhà của bạn",
+          "Quản lý quyền truy cập một cách an toàn"
+        ],
+        "link": "Mở bảng điều khiển"
+      }
+    ],
     "pricing": {
-      "eyebrow": "Bảng giá",
-      "title": "Bảng giá đơn giản cho WIFIGATE Manager",
-      "subtitle": "Bạn trả phí cho các hệ thống mình quản lý, với mức tối thiểu hằng tháng bằng một hệ thống. Riêng bộ điều khiển WIFIGATE thì không bao giờ cần thuê bao.",
+      "eyebrow": "Định giá",
+      "title": "Một mức giá cho mỗi lối vào, trên tất cả các tòa nhà của bạn",
+      "subtitle": "Bộ điều khiển WIFIGATE hoạt động hoàn toàn mà không cần đăng ký. Bạn chỉ cần đăng ký cho các hệ thống bạn thêm vào WIFIGATE Manager.",
       "badge": "Một mức giá đơn giản",
       "systemsName": "Hệ thống",
-      "systemsPer": "/ hệ thống / tháng",
-      "systemsRange": "Gate, Dual Control hoặc cửa cuốn",
-      "systemsDesc": "Mỗi hệ thống đang hoạt động trên bảng điều khiển của bạn, dù ở bất cứ đâu.",
-      "systemsF1": "Mỗi hệ thống chỉ tính một lần, kể cả khi thuộc nhiều nhóm",
-      "systemsF2": "Nhóm miễn phí: chỉ tính các hệ thống trong nhóm",
-      "systemsF3": "Mức tối thiểu hằng tháng: $1.90, kể cả khi không có hệ thống nào được liên kết",
-      "systemsF4": "Hệ thống thêm vào giữa tháng được tính phí theo ngày",
+      "systemsPer": "mỗi hệ thống mỗi tháng*",
+      "systemsRange": "Quản lý cửa sảnh, cổng đỗ xe và cửa chớp điện ở một nơi.",
+      "systemsDesc": null,
+      "systemsF1": "Định giá hàng tháng dựa trên số lượng hệ thống",
+      "systemsF2": null,
+      "systemsF3": "Nếu bạn thêm hệ thống vào giữa tháng, bạn chỉ phải trả tiền cho những ngày hệ thống được liên kết",
+      "systemsF4": "Không có thời hạn đăng ký tối thiểu",
+      "systemsFootnote": "* Tối thiểu hàng tháng: $1.90, ngay cả khi không có hệ thống nào được liên kết trong Hệ thống của tôi.",
       "organizationsName": "Tổ chức",
-      "organizationsPer": "/ tổ chức bổ sung / tháng",
-      "organizationsRange": "Miễn phí 3 tổ chức đầu tiên",
-      "organizationsDesc": "Quản lý các tòa nhà, khách hàng hoặc công ty riêng biệt trong một tài khoản.",
-      "organizationsF1": "Mỗi tài khoản có 3 tổ chức miễn phí",
+      "organizationsPer": "cho mỗi tổ chức bổ sung mỗi tháng",
+      "organizationsRange": "Quản lý một số tòa nhà? Nhóm chúng theo khu vực hoặc khách hàng, với các quản trị viên riêng biệt không thể truy cập vào tổ chức của nhau.",
+      "organizationsDesc": null,
+      "organizationsF1": "3 tổ chức miễn phí trong mỗi tài khoản",
       "organizationsF2": "$1 mỗi tháng cho mỗi tổ chức bổ sung",
-      "organizationsF3": "Quản trị viên tổ chức không phải trả phí",
-      "organizationsF4": "Một tài khoản, một hóa đơn mỗi tháng",
-      "exampleName": "Ví dụ",
-      "examplePer": "/ tháng",
-      "exampleRange": "10 hệ thống · 5 tổ chức",
-      "exampleDesc": "10 hệ thống × $1.90, cộng 2 tổ chức bổ sung × $1.",
-      "exampleF1": "1 cổng: $1.90 / tháng",
-      "exampleF2": "Một nhóm gồm 2 cổng và 1 Dual Control: $5.70",
-      "exampleF3": "1 cửa cuốn: $1.90 / tháng",
-      "exampleF4": "Ước tính hằng tháng chưa gồm thuế",
+      "organizationsF3": null,
+      "organizationsF4": "Một tài khoản, một hóa đơn hàng tháng",
       "planCta": "Liên hệ với chúng tôi",
-      "note": "Giá tính bằng đô la Mỹ (USD), chưa gồm thuế. Thuê bao đang hoạt động có mức tối thiểu $1.90 mỗi tháng, kể cả khi không có hệ thống nào được liên kết. Một lần thu phí vào đầu mỗi tháng cho tháng trước, tính theo ngày, cùng với WIFIGATE Host nếu bạn sử dụng."
+      "note": "Giá được tính bằng đô la Mỹ (USD), trước VAT. Mức tối thiểu để đăng ký đang hoạt động là $1.90 mỗi tháng, ngay cả khi không có hệ thống được liên kết. Một khoản phí vào đầu mỗi tháng sẽ bao gồm tháng trước, tính theo ngày."
+    },
+    "hierarchy": {
+      "eyebrow": "Ví dụ về tổ chức và hệ thống",
+      "subtitle": "Đây là cách một công ty quản lý tài sản có thể tổ chức các tòa nhà và rào chắn đỗ xe ở hai thành phố:\nMỗi thành phố là một tổ chức riêng biệt với các quản trị viên riêng.",
+      "account": {
+        "name": "Tài khoản của bạn",
+        "product": "WIFIGATE Manager",
+        "count": "17 hệ thống"
+      },
+      "branches": [
+        {
+          "kind": "organization",
+          "name": "Thành phố 1",
+          "tag": "Tổ chức",
+          "admins": "Quản trị viên thành phố 1",
+          "count": "12 hệ thống",
+          "systems": "bbbgbbbgbbbg"
+        },
+        {
+          "kind": "organization",
+          "name": "Thành phố 2",
+          "tag": "Tổ chức",
+          "admins": "Quản trị viên thành phố 2",
+          "count": "2 hệ thống",
+          "systems": "bg"
+        },
+        {
+          "kind": "none",
+          "name": "Không có tổ chức",
+          "tag": "Hệ thống của tôi",
+          "scope": "Do bạn trực tiếp quản lý",
+          "count": "3 hệ thống",
+          "systems": "bbg"
+        }
+      ],
+      "legend": {
+        "building": "Lối vào tòa nhà",
+        "barrier": "Rào chắn đỗ xe"
+      }
+    },
+    "calculator": {
+      "heading": "Công cụ tính giá WIFIGATE Manager",
+      "lead": "Chọn số lượng hệ thống và tổ chức bạn có để xem giá hàng tháng.",
+      "systems": "Số lượng hệ thống",
+      "organizations": "Số lượng tổ chức",
+      "organizationsNote": "3 tổ chức đầu tiên miễn phí",
+      "per": "mỗi tháng, trước VAT",
+      "systemsLine": "{n} hệ thống × $1.90",
+      "minimumLine": "Tối thiểu hàng tháng: $1.90",
+      "freeOrganizations": "Các tổ chức được bao gồm miễn phí",
+      "paidOrganizations": "{n} tổ chức bổ sung × $1",
+      "cta": "Liên hệ với chúng tôi"
+    },
+    "steps": {
+      "eyebrow": "Nó hoạt động như thế nào",
+      "title": "Ba bước cho mỗi tòa nhà",
+      "subtitle": "Bắt đầu với một tòa nhà, sau đó thêm phần còn lại theo cách tương tự.",
+      "s1t": "Cài đặt bộ điều khiển ở lối vào",
+      "s1x": "Cài đặt bộ điều khiển WIFIGATE tại cổng, cửa hoặc rào chắn của mỗi tòa nhà và kết nối nó với Wi-Fi.",
+      "s2t": "Thêm các tòa nhà vào bảng điều khiển của bạn",
+      "s2x": "Xuất từng hệ thống từ ứng dụng sang [[bảng điều khiển trên trang web WIFIGATE]].",
+      "s3t": "Thêm cư dân",
+      "s3x": "Chọn người có thể sử dụng Tự động mở và ai có thể mời khách. Đặt các sự kiện đã lên lịch và quản lý quyền, lịch sử cũng như mở từ xa từ trình duyệt."
+    },
+    "benefits": {
+      "eyebrow": "Tại sao các công ty bảo trì chọn WIFIGATE Manager",
+      "title": "Dễ dàng vào mọi tòa nhà",
+      "subtitle": "Mọi thứ mà nhóm của bạn cần để giúp cư dân vào tất cả các tòa nhà của bạn dễ dàng hơn.",
+      "b1t": "Tất cả tòa nhà của bạn ở một nơi",
+      "b1x": "Xem nhanh mọi tòa nhà từ một trang tổng quan.",
+      "b2t": "Khi một cư dân chuyển đi, hãy loại bỏ quyền truy cập của họ",
+      "b2x": "Cấp hoặc thu hồi quyền truy cập cho cư dân và nhà cung cấp dịch vụ trong vài giây mà không cần thay đổi mã cho toàn bộ tòa nhà.",
+      "b3t": "Biết ai đến và khi nào",
+      "b3x": "Mỗi tòa nhà đều có lịch sử truy cập đầy đủ, giúp bạn điều tra các sự cố và khiếu nại.",
+      "b4t": "Hãy để mỗi tòa nhà quản lý quyền truy cập mà không từ bỏ quyền kiểm soát",
+      "b4x": "Chỉ định quản trị viên cho mỗi tòa nhà, chẳng hạn như thành viên hiệp hội cư dân của tòa nhà đó. Họ chỉ nhìn thấy tòa nhà của họ chứ không nhìn thấy chi tiết thanh toán.",
+      "b5t": "Hoạt động mà không cần internet tại chỗ",
+      "b5x": "Điện thoại mở lối vào qua Bluetooth, ngay cả khi tòa nhà không có kết nối internet.",
+      "b6t": "Hoạt động với thiết bị hiện có của bạn",
+      "b6x": "Kết nối bộ điều khiển WIFIGATE với cổng, cửa ra vào, rào chắn đỗ xe hoặc cửa chớp hiện có. Nó hoạt động cùng với hệ thống liên lạc nội bộ hoặc kiểm soát truy cập hiện có của bạn."
+    },
+    "faq": {
+      "q1": "Làm thế nào để một cư dân có được Tự động mở?",
+      "a1": "Quản trị viên tòa nhà có thể bật Tự động mở cho cư dân khi mời họ.",
+      "q2": "Ai có thể gửi lời mời của khách?",
+      "a2": "Quản trị viên và cư dân được quản trị viên ủy quyền mời khách\nLời mời chuyển phát nhanh kéo dài từ 15 phút đến 24 giờ\nCư dân có thể thu hồi lời mời họ đã gửi; quản trị viên có thể thu hồi bất kỳ lời mời nào",
+      "q3": "Khách có cần cài đặt ứng dụng không?",
+      "a3": "Đúng. Khách cài đặt ứng dụng WIFIGATE, mở link nhận được và dùng điện thoại để mở lối vào khi đến nơi.",
+      "q4": "Tôi có thể quản lý những hệ thống nào?",
+      "a4": "Hệ thống cổng, điều khiển kép và cửa chớp điện, và các nhóm hệ thống đó. Bạn chỉ có thể vận hành màn trập điện từ ứng dụng khi đứng cạnh nó.",
+      "q5": "Tôi có thể quản lý nhiều tòa nhà hoặc khách hàng không?",
+      "a5": "Đúng. Mỗi khu vực hoặc khách hàng có thể có tổ chức và quản trị viên riêng. 3 tổ chức đầu tiên là miễn phí và mỗi tổ chức bổ sung có giá $1 mỗi tháng.",
+      "q6": "Một tổ chức có thể có bao nhiêu tòa nhà?",
+      "a6": "Không có giới hạn về số lượng tòa nhà trong một tổ chức. Bạn có thể thêm hệ thống bất cứ lúc nào.",
+      "q7": "Quản trị viên của tòa nhà có thể nhìn thấy gì?",
+      "a7": "Quản trị viên tổ chức chỉ có thể quản lý các hệ thống trong tổ chức của họ.\n\nHọ không thể nhìn thấy các tổ chức khác, hệ thống cá nhân của bạn hoặc chi tiết thanh toán của bạn.",
+      "q8": "Điều gì xảy ra nếu lối vào không có kết nối internet?",
+      "a8": "Việc mở từ điện thoại của bạn ở lối vào hoạt động qua Bluetooth và không phụ thuộc vào truy cập Internet, dịch vụ hoặc đăng ký.",
+      "q9": "Các lệnh có an toàn không?",
+      "a9": "Dữ liệu và lệnh di chuyển qua các kết nối được mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Đăng nhập vào trang tổng quan bằng Google hoặc Apple và mã xác minh.",
+      "q10": "Phí hàng tháng được tính như thế nào?",
+      "a10": "$1.90 mỗi hệ thống mỗi tháng\nNếu bạn thêm hoặc xóa hệ thống vào giữa tháng, bạn chỉ phải trả tiền cho những ngày hệ thống đó xuất hiện trên trang tổng quan của bạn\nMột khoản phí vào đầu mỗi tháng sẽ bao gồm tháng trước\nGiá được tính bằng đô la Mỹ, trước VAT",
+      "q11": "Có một khoản phí tối thiểu?",
+      "a11": "Đúng. Đối với đăng ký đang hoạt động, mức tối thiểu là $1.90 mỗi tháng, giá của một hệ thống, ngay cả khi không có hệ thống nào được liên kết. Bản thân bộ điều khiển WIFIGATE không bao giờ cần đăng ký."
+    },
+    "cta": {
+      "title": "Giúp cư dân của bạn ra vào hàng ngày dễ dàng hơn",
+      "text": "Hãy cho chúng tôi biết bạn quản lý bao nhiêu tòa nhà và chúng tôi sẽ giúp bạn bắt đầu.",
+      "button": "Liên hệ với chúng tôi"
     },
     "audience": {
       "label": "Dành cho:",
@@ -50,34 +182,6 @@ export default {
       "offices": "Văn phòng",
       "sports": "Cơ sở thể thao",
       "parking": "Bãi xe"
-    },
-    "steps": {
-      "eyebrow": "Cách hoạt động",
-      "title": "Từ một bộ điều khiển đến mọi địa điểm",
-      "subtitle": "Ba bước, và mọi thứ được quản lý từ một nơi.",
-      "s1t": "Kết nối hệ thống của bạn",
-      "s1x": "Xuất các hệ thống WIFIGATE từ ứng dụng sang [[bảng điều khiển trên trang web WIFIGATE]], vốn được liên kết với tài khoản của bạn. Các bộ điều khiển kết nối qua Wi‑Fi.",
-      "s2t": "Sắp xếp theo cách của bạn",
-      "s2x": "Nhóm cổng, cửa và cửa cuốn theo tòa nhà, địa điểm hoặc tổ chức.",
-      "s3t": "Quản lý từ bất cứ đâu",
-      "s3x": "Cấp và thu hồi quyền ra vào, xem lịch sử và mở cổng từ xa, từ bất kỳ trình duyệt nào."
-    },
-    "benefits": {
-      "eyebrow": "Vì sao chọn WIFIGATE Manager",
-      "title": "Mọi lối vào. Một bảng điều khiển.",
-      "subtitle": "Mọi thứ một tổ chức cần để quản lý quyền ra vào từ một nơi.",
-      "b1t": "Mọi địa điểm trên một màn hình",
-      "b1x": "Xem mọi tòa nhà, cổng và cửa của bạn trên một bảng điều khiển, dù chúng ở đâu.",
-      "b2t": "Người dùng và phân quyền",
-      "b2x": "Thêm người dùng, quyết định ai được mở gì và thay đổi chỉ trong vài giây, cho một hệ thống hay cả một địa điểm.",
-      "b3t": "Lịch sử ra vào đầy đủ",
-      "b3x": "Xem ai đã mở từng lối vào và khi nào.",
-      "b4t": "Tổ chức và nhóm",
-      "b4x": "Nhóm hệ thống theo tòa nhà hoặc khách hàng và giao cho mỗi tổ chức quản trị viên riêng.",
-      "b5t": "Từ bất cứ đâu trên thế giới",
-      "b5x": "Quản lý từ bất kỳ trình duyệt nào trên máy tính, máy tính bảng hoặc điện thoại.",
-      "b6t": "Hoạt động với những gì bạn đang có",
-      "b6x": "Cổng, cổng Dual Control, cửa ra vào và cửa cuốn đều kết nối với cùng một bảng điều khiển."
     },
     "secure": {
       "eyebrow": "Bảo mật",
@@ -90,33 +194,10 @@ export default {
       "i3t": "Vai trò cho từng nhóm",
       "i3x": "Quản trị viên của mỗi tổ chức chỉ quản lý các hệ thống thuộc trách nhiệm của mình."
     },
-    "faq": {
-      "q1": "Tôi có thể quản lý những hệ thống nào?",
-      "a1": "Các hệ thống Gate, Dual Control và cửa cuốn, cùng các nhóm gồm những hệ thống này. Cửa cuốn chỉ được vận hành từ ứng dụng, ngay cạnh cửa cuốn.",
-      "q2": "Làm thế nào để kết nối hệ thống của tôi với bảng điều khiển?",
-      "a2": "Đăng nhập bằng cùng một tài khoản trong ứng dụng và trên trang web WIFIGATE. Trong ứng dụng, hãy xuất từng hệ thống sang WIFIGATE Manager khi bạn đang ở cạnh hệ thống đó, và kết nối bộ điều khiển của nó với Wi‑Fi (2.4GHz). Sau đó hệ thống xuất hiện trên bảng điều khiển của bạn trên trang web.",
-      "q3": "Tôi có thể quản lý các tòa nhà hoặc khách hàng riêng biệt không?",
-      "a3": "Có. Mỗi tòa nhà, khách hàng hoặc công ty có một tổ chức riêng trong tài khoản của bạn, với quản trị viên riêng. Đã gồm ba tổ chức, và mỗi tổ chức bổ sung có giá $1 mỗi tháng.",
-      "q4": "Ai được quản lý những gì?",
-      "a4": "Quản trị viên tổ chức chỉ quản lý các hệ thống thuộc tổ chức của mình và không phải trả phí. Họ không thể xem các tổ chức khác, các hệ thống riêng của bạn hay thông tin thanh toán.",
-      "q5": "Điều gì xảy ra khi lối vào không có internet?",
-      "a5": "Mở bằng điện thoại ngay cạnh lối vào hoạt động qua Bluetooth và không phụ thuộc vào internet, dịch vụ hay thuê bao.",
-      "q6": "Lệnh điều khiển có được bảo mật không?",
-      "a6": "Dữ liệu và lệnh điều khiển được truyền qua các kết nối mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm một mã xác minh.",
-      "q7": "Phí hằng tháng được tính như thế nào?",
-      "a7": "$1.90 mỗi hệ thống mỗi tháng, tính theo ngày: hệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển của bạn. Một lần thu phí vào đầu mỗi tháng cho tháng trước. Giá tính bằng đô la Mỹ, chưa gồm thuế.",
-      "q8": "Có mức phí tối thiểu không?",
-      "a8": "Có. Thuê bao đang hoạt động có mức tối thiểu $1.90 mỗi tháng, bằng giá của một hệ thống, kể cả khi không có hệ thống nào được liên kết. Riêng bộ điều khiển WIFIGATE thì không bao giờ cần thuê bao."
-    },
     "shop": {
       "title": "Mọi thứ bắt đầu từ một bộ điều khiển WIFIGATE",
       "text": "Mỗi hệ thống trên bảng điều khiển của bạn là một bộ điều khiển WIFIGATE được lắp tại lối vào. Hãy chọn bộ điều khiển phù hợp với cổng, cửa hoặc cửa cuốn của bạn tại cửa hàng.",
       "button": "Đến cửa hàng"
-    },
-    "cta": {
-      "title": "Sẵn sàng quản lý mọi địa điểm từ một nơi?",
-      "text": "Hãy cho chúng tôi biết về các tòa nhà và hệ thống của bạn, chúng tôi sẽ thiết lập WIFIGATE Manager cho tổ chức của bạn.",
-      "button": "Liên hệ với chúng tôi"
     }
   }
 };

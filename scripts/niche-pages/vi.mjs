@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host kết nối đặt phòng với lối vào",
-          "text": "Với WIFIGATE Host, khi lượt đặt phòng được xác nhận trong hệ thống của khách sạn hoặc căn hộ cho thuê, quyền ra vào sẽ tự động được tạo và gửi cho khách. Không sao chép thông tin, không cấp thẻ, không có bước thủ công nào.",
-          "ctaLabel": "Khám phá WIFIGATE Host",
-          "ctaHref": "/vi/automation/"
+          "title": "Liên kết ra vào riêng cho từng khách",
+          "text": "Sử dụng ứng dụng WIFIGATE để gửi cho khách liên kết lời mời về ngày và giờ lưu trú của họ. Không có thẻ chìa khóa để phát hành hoặc chìa khóa để bàn giao."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Không có gì phải cài đặt, không có gì phải bàn giao, không có thẻ nào nằm lại chỗ khách trước và không có mã hộp chìa khóa nào bị truyền tay. Chiếc điện thoại sẵn trong túi khách chính là chìa khóa duy nhất."
         }
       ],
-      "paragraph": "WIFIGATE giúp khách sạn, căn hộ cho thuê (Airbnb) và khu nghỉ dưỡng mang đến cho khách trải nghiệm ra vào kỹ thuật số tiện lợi, bảo mật ngay trên điện thoại di động.\nThay vì bận rộn cấp thẻ từ, bàn giao chìa khóa vật lý hay dùng hộp chìa khóa (lockbox), việc kiểm soát ra vào trở nên tự động.\nVới WIFIGATE Host, bạn có thể kết nối hệ thống đặt phòng của mình trực tiếp với hệ thống ra vào.\nNhờ kết nối này, sau khi lượt đặt phòng được xác nhận, khách sẽ nhận được quyền ra vào cá nhân.\nQuyền này có hiệu lực đúng giờ nhận phòng và tự động kết thúc khi trả phòng, không cần can thiệp thủ công, bàn giao chìa khóa hay phối hợp từ lễ tân và chủ nhà.",
+      "paragraph": "WIFIGATE giúp khách sạn, căn hộ cho thuê (Airbnb) và khu nghỉ dưỡng mang đến cho khách trải nghiệm ra vào kỹ thuật số tiện lợi, bảo mật ngay trên điện thoại di động.\nGửi cho mỗi khách lời mời từ ứng dụng WIFIGATE thay vì phát thẻ chìa khóa, giao chìa khóa vật lý hoặc sử dụng hộp khóa chìa khóa.\nChọn ngày và giờ lưu trú. Quyền ra vào có hiệu lực từ giờ nhận phòng đã đặt và tự động hết hạn khi đến giờ trả phòng.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Đặt phòng được xác nhận. Quyền ra vào đang trên đường tới.",
-          "text": "Với WIFIGATE Host, khi đặt phòng được xác nhận, quyền ra vào cá nhân sẽ tự động được tạo và gửi cho khách.",
+          "title": "Đã gửi lời mời, khách sắp nhận được liên kết ra vào",
+          "text": "Sau khi xác nhận đặt phòng, hãy gửi cho khách liên kết ra vào riêng từ ứng dụng WIFIGATE.",
           "tags": [
             "Khách sạn",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Tự động hóa hoàn toàn với WIFIGATE Host.",
-          "text": "WIFIGATE Host kết nối hệ thống đặt phòng của bạn với hệ thống ra vào, không sao chép thông tin, không cấp thẻ, không có bước thủ công nào.",
+          "title": "Lời mời khách nhanh chóng trong vài giây",
+          "text": "Cần phải cho ai đó vào bây giờ? Lời mời khách nhanh có hiệu lực kể từ thời điểm bạn gửi và kéo dài từ 15 phút đến 24 giờ.",
           "tags": [
-            "Hệ thống đặt phòng",
-            "Kết nối API"
+            "Bắt đầu ngay lập tức",
+            "Lên đến 24 giờ"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Ra vào cho khách: khách sạn, Airbnb, khu nghỉ dưỡng",
-      "seoDescription": "WIFIGATE giúp khách sạn, Airbnb và khu nghỉ dưỡng tự động hóa ra vào cho khách với WIFIGATE Host: quyền riêng theo đặt phòng, không chìa khóa, thẻ từ hay lockbox.",
+      "seoDescription": "WIFIGATE giúp khách sạn, chủ nhà Airbnb và khu nghỉ dưỡng cấp quyền ra vào riêng cho từng khách qua điện thoại, không cần chìa khóa, thẻ từ hay hộp đựng chìa.",
       "imageAlt": "Khách mở cửa phòng khách sạn bằng điện thoại trong hành lang hiện đại",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Mỗi khách nhận được lời mời có thời hạn trên điện thoại và mở cổng, cửa hoặc bãi xe từ ứng dụng WIFIGATE. Quyền ra vào bắt đầu khi nhận phòng và tự động kết thúc khi trả phòng, không cần bàn giao chìa khóa, thẻ hay mã số."
         },
         {
-          "question": "Có thể tự động tạo quyền ra vào cho khách từ lượt đặt phòng không?",
-          "answer": "Có. Với WIFIGATE Host và API của WIFIGATE, một lượt đặt phòng đã xác nhận có thể tự động tạo quyền ra vào cho khách, theo đúng ngày và giờ lưu trú."
+          "question": "Làm cách nào để gửi lời mời tới khách?",
+          "answer": "Trong ứng dụng WIFIGATE, chọn lối vào và đặt ngày giờ lưu trú. Sau đó gửi lời mời riêng gắn liền với số điện thoại của khách hoặc chia sẻ liên kết lời mời công khai."
         },
         {
           "question": "Nhân viên tạp vụ và bảo trì có thể có quyền ra vào riêng không?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Khách sạn và căn hộ cho thuê có cần thuê bao không?",
-          "answer": "Thiết bị WIFIGATE không có thuê bao hằng tháng. WIFIGATE Host, giải pháp tự động hóa đặt phòng cho khách sạn và căn hộ cho thuê, là phần duy nhất được cung cấp theo thuê bao."
+          "answer": "Không. Bạn thanh toán một lần cho thiết bị WIFIGATE. Không có đăng ký hàng tháng và không phải trả thêm phí khi gửi lời mời khách từ ứng dụng."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Quyền riêng cho từng nhân viên",
-          "text": "Chìa khóa hay remote còn nằm trong tay nhân viên cũ vẫn tiếp tục mở được cửa. Quyền cá nhân mở ra từ ngày đầu tiên và đóng lại vào ngày cuối cùng, không phải thay khóa hay thu hồi thiết bị."
+          "text": "Chìa khóa hoặc điều khiển từ xa mà nhân viên cũ để lại vẫn tiếp tục hoạt động. Với WIFIGATE, mỗi nhân viên có quyền truy cập riêng: bạn cấp quyền vào ngày đầu tiên và thu hồi quyền truy cập vào ngày cuối cùng của họ, không cần thay ổ khóa và không cần thu thập thiết bị."
         },
         {
           "icon": "phone",
-          "title": "Mở cửa mà không cần đứng trước cửa cuốn",
-          "text": "Mở bằng chìa khóa buộc bạn phải đứng sát điểm điều khiển, tay bận rộn và khó quan sát khu vực cửa cuốn. Với điện thoại, việc này diễn ra từ khoảng cách an toàn hơn."
+          "title": "Một cái nhìn tốt hơn về cửa cuốn lăn",
+          "text": "Để đóng cửa cuốn bằng công tắc phím, bạn phải đứng cạnh công tắc và giữ chìa khóa tại chỗ đồng thời kiểm tra xem có trẻ em hoặc vật cản đường không. Khi bạn sử dụng điện thoại, hãy ở gần và đóng cửa cuốn từ vị trí thoải mái với toàn bộ khu vực trong tầm nhìn."
         }
       ],
       "paragraph": "Cửa cuốn tại doanh nghiệp và cửa hàng thường được điều khiển bằng remote, chìa khóa, hộp chìa khóa bên ngoài hoặc công tắc đặt ngoài cửa hàng. Những cách này có thể bị thất lạc, nằm lại trong tay nhân viên cũ, bị sao chép hoặc trở thành điểm ra vào dễ bị lộ. Ngoài ra, mở hoặc đóng bằng chìa khóa buộc bạn phải đứng gần điểm điều khiển, cầm chìa trên tay và đôi khi không quan sát rõ khu vực cửa cuốn. WIFIGATE cho phép chuyển việc điều khiển sang ứng dụng và đặt bộ điều khiển ra vào ở phía trong, an toàn hơn, nhờ đó việc mở hoặc đóng tiện lợi hơn, bạn có thể quản lý quyền cho nhân viên và nhà cung cấp, đồng thời giảm phụ thuộc vào chìa khóa, remote và các điểm ra vào dễ bị lộ.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Bớt chìa khóa dễ bị sao chép hay thất lạc.",
-          "text": "Chìa khóa còn nằm trong tay nhân viên cũ vẫn tiếp tục mở được cửa, còn quyền trên điện thoại sẽ đóng lại vào ngày làm việc cuối cùng của họ.",
+          "text": "Chìa khóa có thể bị sao chép, bị mất hoặc không bao giờ được trả lại. Quyền truy cập vào điện thoại mang tính cá nhân và bạn có thể thu hồi nó bằng một cú chạm.",
           "tags": [
             "Không phải thay khóa",
             "Không phải thu hồi thiết bị"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Điều khiển tiện hơn. Quan sát rõ hơn.",
-          "text": "Vận hành cửa cuốn bằng điện thoại từ khoảng cách an toàn hơn, thay vì đứng sát điểm điều khiển với chìa khóa trên tay.",
+          "title": "Hoạt động dễ dàng với tầm nhìn rõ ràng",
+          "text": "Sử dụng điện thoại của bạn ở vị trí thoải mái gần cửa cuốn lăn. Giữ toàn bộ khu vực cửa cuốn trong tầm nhìn trong khi vận hành nó.",
           "tags": [
-            "Khoảng cách an toàn hơn",
+            "Khoảng cách thoải mái",
             "Không cầm chìa khóa"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Có. Bạn có thể chia sẻ quyền ra vào có thời hạn với nhà cung cấp hoặc nhân viên thời vụ, và quyền này ngừng hoạt động khi hết thời gian."
         },
         {
-          "question": "Giải pháp này phù hợp với những doanh nghiệp nào?",
-          "answer": "Cửa hàng, kho hàng, lối vào phục vụ và mọi doanh nghiệp có cửa cuốn điện muốn bớt chìa khóa, remote và các điểm ra vào dễ bị lộ."
+          "question": "Tôi có thể xem ai đã mở cửa cuốn và khi nào không?",
+          "answer": "Có. Lịch sử hoạt động cho biết ai đã vận hành cửa cuốn và khi nào."
+        },
+        {
+          "question": "Tôi có cần thay thế cửa cuốn hoặc động cơ không?",
+          "answer": "Không. WIFIGATE kết nối với bộ điều khiển cửa cuốn hiện có."
+        },
+        {
+          "question": "Tôi có thể mở cửa cuốn từ xa không?",
+          "answer": "Không. Cửa cuốn điện chỉ có thể được vận hành từ ứng dụng WIFIGATE khi bạn ở gần nó."
+        },
+        {
+          "question": "Doanh nghiệp của tôi có cần kết nối Internet hoặc Wi-Fi không?",
+          "answer": "Không. Việc mở từ điện thoại gần cửa cuốn hoạt động qua Bluetooth và không phụ thuộc vào Internet."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Bớt mã số. Bớt điều khiển từ xa.",
-          "text": "Bớt phụ thuộc vào bàn phím mã, chìa khóa và điều khiển từ xa: lối vào tòa nhà mở bằng điện thoại.",
+          "text": "Mở lối vào tòa nhà từ điện thoại của bạn mà không cần bàn phím hoặc chìa khóa. Điều khiển từ xa hiện tại của bạn tiếp tục hoạt động.",
           "tags": [
             "Mở bằng điện thoại",
             "Điều khiển vẫn dùng được"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Mọi quyền ra vào tòa nhà, ngay trên điện thoại",
-          "text": "Quản lý trên điện thoại danh sách luôn cập nhật mọi quyền ra vào tòa nhà, mỗi quyền đều có tên.",
+          "title": "Quản lý quyền truy cập từ mọi nơi",
+          "text": "Với WIFIGATE Manager, hãy sử dụng ứng dụng hoặc bảng điều khiển web để thêm cư dân, thu hồi quyền truy cập hoặc kiểm tra lịch sử truy cập mà không cần đến tòa nhà.",
           "tags": [
-            "Danh sách cập nhật",
-            "Mỗi quyền một tên"
+            "Từ ứng dụng",
+            "Từ bảng điều khiển web"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Cư dân gửi lời mời khách có thời hạn, kèm chỉ dẫn đường đi, tất cả trong một chạm, không lộ mã cố định."
         },
         {
+          "question": "Lời mời của khách có hiệu lực trong bao lâu?",
+          "answer": "Lời mời nhanh cho người giao hàng có thể có hiệu lực từ 15 phút đến 24 giờ và tự động hết hạn."
+        },
+        {
           "question": "Ban quản trị có xem được ai đang có quyền ra vào không?",
-          "answer": "Có. Ban quản trị hoặc công ty quản lý quản lý danh sách quyền, và lịch sử ra vào hiển thị các lượt vào để đảm bảo minh bạch."
+          "answer": "Có. Ban quản lý tòa nhà hoặc công ty quản lý có thể xem và quản lý danh sách cập nhật các quyền truy cập vào tòa nhà. Mỗi quyền có một tên."
+        },
+        {
+          "question": "Tôi có thể xem ai đã vào tòa nhà không?",
+          "answer": "Có. Lịch sử ra vào cho thấy ban quản lý tòa nhà hoặc công ty quản lý đã mở lối vào và khi nào."
         },
         {
           "question": "WIFIGATE có thay thế mã chung của tòa nhà không?",
           "answer": "WIFIGATE loại bỏ nhu cầu chia sẻ một mã chung: mỗi cư dân có quyền cá nhân, còn khách nhận quyền tạm thời thay vì mã của tòa nhà."
+        },
+        {
+          "question": "Liệu các điều khiển từ xa hiện tại có còn hoạt động không?",
+          "answer": "Có. Bạn có thể mở lối vào từ điện thoại của mình và tiếp tục sử dụng các điều khiển từ xa hiện có như bình thường."
+        },
+        {
+          "question": "Điều gì xảy ra khi một cư dân chuyển đi hoặc một cư dân mới chuyển đến?",
+          "answer": "Thu hồi quyền truy cập của cư dân cũ chỉ bằng một cú chạm và cấp quyền truy cập cho cư dân mới vào ngày chuyển đến. Không cần phải thay đổi mã hoặc thu thập điều khiển từ xa và chìa khóa."
+        },
+        {
+          "question": "Lối vào có cần kết nối internet không?",
+          "answer": "Không*. Mở từ điện thoại của bạn gần lối vào hoạt động qua Bluetooth và không phụ thuộc vào truy cập internet. *Với WIFIGATE Manager, bộ điều khiển WIFIGATE ở lối vào kết nối với Wi-Fi để bạn có thể quản lý tòa nhà từ bảng điều khiển web. Tính năng mở cục bộ từ điện thoại vẫn hoạt động qua Bluetooth."
+        },
+        {
+          "question": "Mở cửa tự động (Auto Open) có sẵn cho mọi cư dân không?",
+          "answer": "Ban quản lý tòa nhà, công ty quản lý hoặc quản trị viên quyết định cư dân nào được tự động mở. Cư dân có quyền này có thể vào khi điện thoại vẫn còn trong túi."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Nhân viên vào làm, nhân viên nghỉ việc",
-          "text": "Nhận người mới hay tiễn người nghỉ việc chỉ là một thao tác trong danh sách, không phải cả quy trình cấp thẻ, thu thẻ và thay khóa. Quyền mở và đóng vào đúng ngày bạn đặt."
+          "text": "Việc đưa lên và đưa ra khỏi máy thực hiện một hành động trong danh sách chứ không phải một vòng cấp huy hiệu, thu thập huy hiệu và thay ổ khóa. Quyền truy cập được cấp và xóa trong ứng dụng."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Quyền cố định. Cho từng nhân viên.",
-          "text": "Nhân viên và các nhóm nhận quyền cá nhân, cố định trên điện thoại, bắt đầu từ ngày bạn đặt.",
+          "text": "Nhân viên và nhóm có quyền truy cập cá nhân, vĩnh viễn trên điện thoại của họ.",
           "visual": {
             "type": "roster",
             "heading": "Nhân sự văn phòng",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Người dùng và quyền. Mọi thứ ngăn nắp.",
-          "text": "Nhận người mới hay tiễn người nghỉ việc chỉ là một thao tác trong danh sách, và quyền đóng lại vào ngày bạn đặt.",
+          "text": "Việc tham gia và ngừng hoạt động sẽ thực hiện một hành động trong danh sách và khi ai đó rời đi, bạn sẽ xóa quyền truy cập của họ trong ứng dụng.",
           "tags": [
             "Nhân viên mới",
             "Nghỉ việc"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Cửa ra vào và khóa từ cho doanh nghiệp",
       "title": "Mã cửa của doanh nghiệp không nên bị chuyền tay!",
-      "heroLead": "Mã cố định được đưa cho nhân viên, nhà cung cấp và kỹ thuật viên có thể nằm lại với người không còn cần vào nữa. Hãy cấp cho mỗi người một quyền mở cửa cá nhân có thời hạn, thông qua khóa điện hoặc khóa từ đã lắp sẵn trên cửa.",
+      "heroLead": "Mã vĩnh viễn được cấp cho nhân viên, nhà cung cấp và kỹ thuật viên có thể được giữ lại với những người không cần vào nữa. Cấp cho nhân viên quyền truy cập cá nhân cũng như lời mời có giới hạn thời gian cho nhà cung cấp và kỹ thuật viên thông qua khóa điện hoặc khóa từ đã có trên cửa của bạn.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Quyền tạm thời cho nhà cung cấp hoặc kỹ thuật viên",
-          "text": "Nhà cung cấp đến dỡ hàng buổi sáng, đội tạp vụ đến buổi tối, kỹ thuật viên đến một lần hay người giao hàng chỉ cần năm phút: mỗi người nhận quyền trong đúng khung giờ của mình, và quyền tự đóng lại. Chủ cơ sở không phải đến tận nơi hay nghe điện thoại chỉ để mở cửa."
+          "text": "Một kỹ thuật viên đến làm việc một ngày, một người bán hàng dỡ hàng, một người chuyển phát nhanh cần năm phút: mỗi người sẽ nhận được lời mời cho khoảng thời gian riêng của mình. Chủ sở hữu không cần phải đặc biệt đến hoặc nhận cuộc gọi để mở cửa."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Cơ sở thể thao",
       "title": "Mã vào cơ sở không nên lan truyền trong nhóm chat!",
-      "heroLead": "Mã dùng chung được chuyền giữa hội viên, huấn luyện viên và khách vẫn mở được cửa ngay cả khi không còn được phép. Hãy cấp cho mỗi người một quyền cá nhân phù hợp với giờ hoạt động và thời hạn hội viên, tự đóng lại khi không còn cần thiết.",
+      "heroLead": "Một mã chung được truyền giữa các thành viên, huấn luyện viên và khách sẽ tiếp tục mở cửa ngay cả khi không nên làm như vậy. Cấp cho mỗi thành viên quyền truy cập cá nhân và lời mời cho khách vào giờ bạn chọn. Khi không còn cần quyền truy cập, hãy xóa quyền truy cập đó trong ứng dụng.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Quyền ra vào mở theo lượt đặt sân",
-          "text": "Người đặt sân vào một giờ nhất định nhận quyền mở đúng giờ đó và đóng khi hết giờ. Không ai phải chờ ở cổng để mở cửa."
+          "title": "Giấy mời vào giờ xét xử",
+          "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó. Không ai phải đợi ở cổng để cho họ vào."
         },
         {
           "icon": "users",
-          "title": "Hội viên, huấn luyện viên và khách không giống nhau",
-          "text": "Mỗi loại người dùng có quyền riêng: hội viên thường xuyên, huấn luyện viên đến vào những ngày nhất định và khách đến một lần. Tất cả trong một danh sách, không có chìa khóa nào bị chuyền tay."
+          "title": "Các thành viên và huấn luyện viên có quyền truy cập thường xuyên, khách mời",
+          "text": "Các thành viên, huấn luyện viên và nhân viên thông thường được quản lý trên một danh sách và khách sẽ nhận được lời mời theo giờ bạn chọn. Không có chìa khóa đổi tay."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Khi lượng người ra vào thay đổi trong ngày, việc ghi nhận lượt vào hỗ trợ vận hành, giúp làm rõ sự việc và xác nhận cơ sở đã đóng cửa cuối ngày."
         }
       ],
-      "paragraph": "Cơ sở thể thao, sân padel, sân tennis, phòng gym và khu tập luyện cần quản lý ra vào cho hội viên, huấn luyện viên, đội nhóm và khách theo giờ hoạt động, lượt đặt sân và sự kiện. WIFIGATE cho phép cấp quyền tạm thời hoặc cố định bằng điện thoại, giảm phụ thuộc vào chìa khóa hay mã dùng chung, và cải thiện trải nghiệm ra vào cho người dùng, nhất là ở những nơi có lượng người thay đổi trong ngày.",
+      "paragraph": "Các cơ sở thể thao, sân padel, sân tennis, phòng tập thể dục và trung tâm huấn luyện cần quản lý quyền ra vào cho các thành viên, huấn luyện viên, đội và khách. WIFIGATE cho phép bạn cấp quyền truy cập tạm thời hoặc vĩnh viễn từ điện thoại của mình, ít phụ thuộc hơn vào khóa hoặc mã chung và cải thiện trải nghiệm truy cập cho người dùng, đặc biệt là tại các cơ sở có lưu lượng truy cập thay đổi suốt cả ngày.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Đặt sân. Quyền ra vào mở theo lượt đặt.",
-          "text": "Người đặt sân vào một giờ nhất định nhận quyền mở đúng giờ đó và đóng khi hết giờ.",
+          "title": "Đặt một tòa án. Gửi lời mời trong giờ của nó.",
+          "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó.",
           "tags": [
-            "Giờ hoạt động",
-            "Lượt đặt sân",
-            "Quyền ra vào"
+            "Lời mời của khách",
+            "Quyền",
+            "Sự kiện đã lên lịch"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Hội viên, huấn luyện viên, khách. Mỗi người một quyền riêng.",
-          "text": "Hội viên thường xuyên, huấn luyện viên đến vào những ngày nhất định, nhân viên và khách đến một lần được quản lý trong một danh sách, không có chìa khóa nào bị chuyền tay.",
+          "title": "Các thành viên và huấn luyện viên có quyền truy cập vĩnh viễn. Khách theo lời mời.",
+          "text": "Các thành viên, huấn luyện viên và nhân viên thông thường được quản lý trên một danh sách và khách sẽ nhận được lời mời theo giờ bạn chọn. Không có chìa khóa đổi tay.",
           "tags": [
             "Hội viên",
             "Huấn luyện viên",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Bớt chìa khóa. Bớt mã dùng chung.",
-          "text": "Mã dùng chung vẫn mở được cửa ngay cả khi không còn được phép, còn quyền cá nhân sẽ đóng lại khi không còn cần thiết.",
+          "text": "Mã chia sẻ sẽ tiếp tục mở cửa ngay cả khi không nên, trong khi quyền truy cập cá nhân sẽ bị xóa trong ứng dụng khi không còn cần thiết nữa.",
           "tags": [
             "Quyền cá nhân"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Giờ hoạt động thay đổi? Quyền ra vào cũng vậy.",
-          "text": "Sự kiện theo lịch có thể mở cửa theo ngày và giờ, để quyền ra vào khớp với giờ hoạt động của cơ sở.",
+          "text": "Các sự kiện đã lên lịch có thể giữ cho lối vào mở hoặc đóng đối với mọi người vào ngày và giờ bạn đã đặt.",
           "tags": [
             "Sự kiện theo lịch",
             "Hằng tuần hoặc một lần"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Quyền ra vào có thể theo giờ hoạt động hoặc lượt đặt sân không?",
-          "answer": "Có. Bạn có thể cấp quyền theo giờ hoạt động, lượt đặt sân hoặc quyền được cấp, và sự kiện theo lịch có thể mở cửa theo ngày và giờ."
+          "answer": "Có, theo hai cách: các sự kiện đã lên lịch sẽ giữ cho lối vào mở hoặc đóng đối với mọi người vào ngày và giờ bạn đã đặt và bất kỳ ai đăng ký sân sẽ nhận được lời mời khách trong số giờ đã đặt trước. Không có giờ riêng cho từng thành viên."
         },
         {
           "question": "Hội viên, huấn luyện viên và khách có thể có quyền khác nhau không?",
-          "answer": "Có. Mỗi loại người dùng có quyền riêng: hội viên thường xuyên, huấn luyện viên đến vào những ngày nhất định hoặc khách đến một lần."
+          "answer": "Đúng. Các thành viên và huấn luyện viên có quyền truy cập cá nhân, vĩnh viễn, có thể bị xóa bất kỳ lúc nào và khách sẽ nhận được lời mời theo giờ bạn chọn."
         },
         {
           "question": "Có thể xem ai đã ở cơ sở không?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Kho lưu trữ và tủ khóa",
       "title": "Ra vào thông minh cho kho lưu trữ và tủ khóa",
-      "heroLead": "Mỗi người thuê mở cổng khu kho, cửa tòa nhà và tủ khóa của mình bằng điện thoại, chỉ trong khung giờ bạn cho phép. Khi hợp đồng thuê kết thúc, quyền ra vào cũng kết thúc: không phải thu chìa khóa, không phải đổi mã.",
+      "heroLead": "Mỗi người thuê nhà đều mở cổng cơ sở, cửa tòa nhà và tủ khóa riêng từ điện thoại của họ. Khi thời gian thuê kết thúc, bạn xóa quyền truy cập của họ trong ứng dụng: không cần lấy chìa khóa, không cần thay đổi mã.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Giờ ra vào do bạn quyết định",
-          "text": "Chỉ cho phép vào trong giờ hoạt động của khu kho, hoặc cấp cho người thuê một khung giờ rộng hơn. Người chuyển đồ hay người thân có thể nhận quyền một lần trong một ngày."
+          "title": "Giờ mở cửa của cơ sở",
+          "text": "Sử dụng các sự kiện đã lên lịch để đặt giờ đóng cửa cho tất cả mọi người. Người vận chuyển hoặc thành viên gia đình có thể nhận được lời mời làm khách trong một ngày."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Mỗi lần mở đều được ghi lại kèm tên người dùng và thời gian, nên câu hỏi về một lần ghé thăm được trả lời bằng lịch sử ra vào chứ không phải ngồi xem lại camera."
         }
       ],
-      "paragraph": "Kho lưu trữ và phòng tủ khóa thường dựa vào mã dùng chung, bàn phím và chìa khóa vật lý, vốn bị sao chép, chuyền tay và hiếm khi được thay. WIFIGATE chuyển quyền ra vào sang điện thoại: mỗi người thuê có quyền cá nhân cho cổng khu kho, lối vào tòa nhà, và ở nơi có lắp đặt, cho cả ô kho hoặc tủ khóa có khóa điện, giới hạn trong khung giờ bạn chọn và được thu hồi ngay khi hợp đồng thuê kết thúc. Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, không cần thẻ SIM, không cần internet ở cửa và không thuê bao hằng tháng cho nhu cầu sử dụng thông thường.",
+      "paragraph": "Các cơ sở lưu trữ và phòng thay đồ thường dựa vào mã chung, bàn phím và chìa khóa vật lý được sao chép, chuyển đi khắp nơi và hiếm khi được thay đổi. WIFIGATE di chuyển quyền truy cập vào điện thoại: mỗi người thuê nhà có quyền truy cập cá nhân vào cổng cơ sở, lối vào tòa nhà và, nếu được lắp đặt, một bộ lưu trữ hoặc tủ khóa có khóa điện. Khi thời gian thuê kết thúc, bạn xóa nó trong ứng dụng. Điện thoại liên lạc trực tiếp với thiết bị tại chỗ, không cần thẻ SIM hoặc kết nối Internet ở cửa và không cần đăng ký hàng tháng để sử dụng tiêu chuẩn.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Hợp đồng thuê kết thúc. Quyền ra vào cũng vậy.",
+          "title": "Việc thuê kết thúc? Xóa quyền truy cập.",
           "text": "Bạn gỡ quyền ngay khi hợp đồng kết thúc hoặc khi quá hạn thanh toán, không phải thu lại chìa khóa.",
           "tags": [
             "Hết hợp đồng",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Giờ ra vào do bạn quyết định.",
-          "text": "Chỉ cho phép vào trong giờ hoạt động của khu kho, hoặc cấp cho người thuê một khung giờ rộng hơn.",
+          "title": "Giờ mở cửa của cơ sở.",
+          "text": "Sử dụng các sự kiện đã lên lịch để đặt giờ đóng cửa cho tất cả mọi người.",
           "tags": [
             "Giờ hoạt động",
-            "Khung giờ tùy chỉnh"
+            "Sự kiện đã lên lịch"
           ]
         },
         {
           "icon": "send",
-          "title": "Quyền một lần. Cho người chuyển đồ và người thân.",
+          "title": "Lời mời một ngày. Dành cho người di chuyển và gia đình.",
           "text": "Người chuyển đồ hoặc người thân có thể nhận quyền ra vào trong một ngày, không cần mã dùng chung hay chìa khóa.",
           "tags": [
             "Người chuyển đồ",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Kiểm soát ra vào cho kho lưu trữ và tủ khóa | WIFIGATE",
-      "seoDescription": "WIFIGATE cấp cho mỗi người thuê kho hoặc tủ khóa quyền cá nhân trên điện thoại cho cổng, cửa và tủ khóa, giới hạn theo giờ, có lịch sử, thu hồi khi hết hạn thuê.",
+      "seoDescription": "WIFIGATE cung cấp cho mỗi người thuê kho hoặc tủ khóa quyền truy cập vào cổng, cửa ra vào và tủ khóa của họ, được ghi lại và có thể tháo rời trong ứng dụng khi thời gian thuê kết thúc.",
       "imageAlt": "Người phụ nữ mở cửa khu kho có tủ khóa và các ô kho bằng điện thoại",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Có thể giới hạn quyền ra vào trong giờ hoạt động không?",
-          "answer": "Có. Bạn chỉ cho phép vào trong giờ hoạt động hoặc cấp cho người thuê một khung giờ rộng hơn; người chuyển đồ và người thân có thể nhận quyền một lần."
+          "answer": "Một phần. Các sự kiện đã lên lịch có thể ấn định giờ đóng cửa đối với tất cả mọi người, nhưng một người thuê nhà không thể có giờ khác với những người khác. Người vận chuyển và các thành viên trong gia đình có thể nhận được lời mời làm khách trong một ngày."
         },
         {
           "question": "Chuyện gì xảy ra khi hợp đồng thuê kết thúc?",

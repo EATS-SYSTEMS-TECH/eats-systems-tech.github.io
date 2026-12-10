@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host rezervasyonu girişe bağlar",
-          "text": "WIFIGATE Host ile otel veya kiralık daire sisteminizde onaylanan bir rezervasyon, misafirin giriş yetkisini otomatik olarak oluşturur ve ona gönderir. Bilgi kopyalama, kart basma ya da araya giren manuel bir adım yok.",
-          "ctaLabel": "WIFIGATE Host'u keşfedin",
-          "ctaHref": "/tr/automation/"
+          "title": "Her misafir için kişisel bir giriş bağlantısı",
+          "text": "Konuklara konaklama tarihlerini ve saatlerini belirten bir davetiye bağlantısı göndermek için WIFIGATE uygulamasını kullanın. Verilecek anahtar kartları veya teslim edilecek anahtarlar yok."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Basılacak bir şey yok, teslim edilecek bir şey yok; önceki misafirde kalmış bir kart ya da elden ele dolaşan bir anahtar kutusu şifresi de yok. Girişin tek anahtarı misafirin telefonu."
         }
       ],
-      "paragraph": "WIFIGATE; otellerin, kiralık dairelerin (Airbnb) ve tatil köylerinin misafirlerine doğrudan cep telefonundan rahat ve güvenli bir dijital giriş deneyimi sunmasını sağlar.\nManyetik kart basmak, fiziksel anahtar teslim etmek veya anahtar kutusu (Lockbox) kullanmak yerine geçiş kontrolü otomatik hale gelir.\nWIFIGATE Host ile rezervasyon sisteminizi doğrudan geçiş sistemine bağlayabilirsiniz.\nBu bağlantı sayesinde rezervasyon onaylandıktan sonra misafir kişisel bir giriş yetkisi alır.\nYetki tam check-in saatinde etkinleşir ve check-out'ta otomatik olarak sona erer; elle müdahale, anahtar teslimi veya resepsiyon ekibinin ya da ev sahiplerinin koordinasyonu gerekmez.",
+      "paragraph": "WIFIGATE; otellerin, kiralık dairelerin (Airbnb) ve tatil köylerinin misafirlerine doğrudan cep telefonundan rahat ve güvenli bir dijital giriş deneyimi sunmasını sağlar.\nAnahtar kartları vermek, fiziksel anahtarları teslim etmek veya anahtarlı kilit kutusu kullanmak yerine her konuğa WIFIGATE uygulamasından bir davetiye gönderin.\nKonaklama tarihlerini ve saatlerini seçin. Erişim, planlanan giriş saatinde başlar ve çıkış sırasında otomatik olarak sona erer.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Rezervasyon onaylandı. Erişim şimdiden yolda.",
-          "text": "WIFIGATE Host ile rezervasyon onaylandığında kişisel bir giriş yetkisi oluşturulur ve misafire otomatik olarak gönderilir.",
+          "title": "Davet gönderildi. Erişim bağlantısı yolda.",
+          "text": "Rezervasyon onaylandıktan sonra misafirinize WIFIGATE uygulamasından kişisel bir giriş bağlantısı gönderin.",
           "tags": [
             "Oteller",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "WIFIGATE Host ile tam otomasyon.",
-          "text": "WIFIGATE Host rezervasyon sisteminizi geçiş sistemine bağlar; bilgi kopyalama, kart basma ya da manuel bir adım yok.",
+          "title": "Saniyeler içinde hızlı misafir daveti",
+          "text": "Şimdi birinin içeri girmesine mi ihtiyacınız var? Hızlı misafir daveti, gönderdiğiniz andan itibaren geçerli olur ve 15 dakikadan 24 saate kadar sürer.",
           "tags": [
-            "Rezervasyon sistemi",
-            "API bağlantısı"
+            "Hemen başlar",
+            "24 saate kadar"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Otel, Airbnb ve Tatil Köyü için Dijital Misafir Girişi",
-      "seoDescription": "WIFIGATE Host ile otel, Airbnb ve tatil köylerinde dijital ve otomatik misafir girişi: rezervasyona özel kişisel yetkiler; anahtar, manyetik kart veya Lockbox yok.",
+      "seoDescription": "WIFIGATE ile oteller, Airbnb ev sahipleri ve tatil köyleri her misafire telefonundan kişisel dijital erişim verebilir. Anahtar, giriş kartı veya anahtar kutusu gerekmez.",
       "imageAlt": "Modern bir koridorda otel odasının kapısını telefonla açan misafirler",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Her misafir telefonuna süreli bir davet alır ve kapıyı, girişi veya otoparkı WIFIGATE uygulamasından açar. Erişim check-in'de başlar ve check-out'ta otomatik olarak sona erer; anahtar, kart veya şifre teslim etmeye gerek kalmaz."
         },
         {
-          "question": "Misafir erişimi rezervasyonlardan otomatik oluşturulabilir mi?",
-          "answer": "Evet. WIFIGATE Host ve API'si sayesinde onaylanan bir rezervasyon, misafirin erişimini konaklama tarih ve saatlerine göre otomatik olarak oluşturabilir."
+          "question": "Bir misafire nasıl davetiye gönderirim?",
+          "answer": "WIFIGATE uygulamasında girişi seçin ve kalış tarihlerini ve saatlerini ayarlayın. Ardından konuğun telefon numarasına bağlı özel bir davetiye gönderin veya genel davet bağlantısını paylaşın."
         },
         {
           "question": "Temizlik ve bakım personeli kendi erişimini alabilir mi?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Oteller ve kiralık daireler için WIFIGATE abonelik gerektirir mi?",
-          "answer": "WIFIGATE cihazının aylık aboneliği yoktur. Oteller ve kiralık daireler için rezervasyon otomasyonu olan WIFIGATE Host, abonelikle sunulan tek hizmettir."
+          "answer": "Hayır. WIFIGATE cihazı için bir kez ödeme yaparsınız. Aylık abonelik yoktur ve uygulamadan misafir daveti göndermek için ekstra bir ücret alınmaz."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Her çalışana ayrı yetki",
-          "text": "Ayrılan bir çalışanda kalan anahtar veya kumanda çalışmaya devam eder. Kişisel yetki ilk gün açılır, son gün kapanır; kilit değiştirmeye ve cihaz toplamaya gerek kalmaz."
+          "text": "Eski bir çalışanın yanında bırakılan anahtar veya uzaktan kumanda çalışmaya devam ediyor. WIFIGATE ile her çalışanın kendi erişimi vardır: değiştirilecek kilitler ve toplanacak ekipman olmadan, ilk gün verirsiniz ve son gününde iptal edersiniz."
         },
         {
           "icon": "phone",
-          "title": "Kepengin başında durmadan açın",
-          "text": "Anahtar, sizi elleriniz doluyken ve kepengi iyi göremeden çalıştırma noktasının hemen yanında durmaya zorlar. Telefonla bunu daha güvenli bir mesafeden yaparsınız."
+          "title": "Panjurun daha iyi bir görünümü",
+          "text": "Panjuru anahtarla kapatmak için anahtarın yanında durmanız ve yolunuzda çocuk veya nesne olup olmadığını kontrol ederken anahtarı yerinde tutmanız gerekir. Telefonunuzu kullanırken yakınınızda durun ve panjuru rahat bir konumdan, tüm alan görülebilecek şekilde kapatın."
         }
       ],
       "paragraph": "İşyerlerinde ve mağazalarda kepenkler çoğu zaman kumandalarla, anahtarlarla, dışarıya monte edilmiş bir anahtar kutusuyla ya da işyerinin dışındaki şalterlerle çalıştırılır. Bu tür çözümler kaybolabilir, işten ayrılan çalışanlarda kalabilir, kopyalanabilir veya açıkta bir erişim noktasına dönüşebilir. Ayrıca anahtarla açıp kapatmak, çalıştırma noktasının hemen yanında durmayı, anahtarı elde tutmayı ve bazen kepenk bölgesini rahatça görememeyi de beraberinde getirir. WIFIGATE kontrolü uygulamaya taşır ve geçiş kontrolünü binanın daha korunaklı iç tarafına yerleştirir; böylece kepenkleri daha rahat açıp kapatabilir, çalışanlar ve tedarikçiler için yetkileri yönetebilir, anahtarlara, kumandalara ve açıktaki erişim noktalarına olan bağımlılığı azaltabilirsiniz.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Kopyalanabilen ya da kaybolabilen anahtarlar azalır.",
-          "text": "Ayrılan bir çalışanda kalan anahtar çalışmaya devam eder; telefondaki yetki ise onun son iş gününde kapanır.",
+          "text": "Bir anahtar kopyalanabilir, kaybolabilir veya asla iade edilemez. Telefon erişimi kişiseldir ve tek dokunuşla iptal edersiniz.",
           "tags": [
             "Kilit değişimi yok",
             "Cihaz toplama yok"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Daha rahat kontrol. Daha iyi görüş.",
-          "text": "Kepengi, elinizde anahtarla çalıştırma noktasının hemen yanında durmak yerine telefondan, daha güvenli bir mesafeden çalıştırın.",
+          "title": "Net görüşle kolay kullanım",
+          "text": "Telefonunuzu panjurun yakınında rahat bir konumda kullanın. Çalıştırırken deklanşör alanının tamamını görüş alanında tutun.",
           "tags": [
-            "Daha güvenli mesafe",
+            "Konforlu mesafe",
             "Elde anahtar yok"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Evet. Bir tedarikçi veya geçici bir çalışanla süresi sınırlı erişim paylaşabilirsiniz; süre dolduğunda erişim çalışmayı bırakır."
         },
         {
-          "question": "Hangi işletmeler için uygundur?",
-          "answer": "Mağazalar, depolar, servis girişleri ve daha az anahtar, kumanda ve açıkta erişim noktası isteyen, elektrikli kepengi olan her işletme için."
+          "question": "Kepengi kimin, ne zaman açtığını görebilir miyim?",
+          "answer": "Evet. Etkinlik geçmişi, kepengi kimin ve ne zaman çalıştırdığını gösterir."
+        },
+        {
+          "question": "Kepengi veya motoru değiştirmem gerekir mi?",
+          "answer": "Hayır. WIFIGATE mevcut kepenk denetleyicisine bağlanır."
+        },
+        {
+          "question": "Kepengi uzaktan açabilir miyim?",
+          "answer": "Hayır. Elektrikli kepenk WIFIGATE uygulamasından yalnızca siz yakınında olduğunuzda çalıştırılabilir."
+        },
+        {
+          "question": "İşletmemin internete veya Wi-Fi bağlantısına ihtiyacı var mı?",
+          "answer": "Hayır. Telefonunuzdan kepenge yakın bir yerden açma işlemi Bluetooth üzerinden çalışır ve internete bağlı değildir."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Daha az şifre. Daha az kumanda.",
-          "text": "Tuş takımlarına, anahtarlara ve kumandalara daha az bağımlılık: bina girişini telefondan açarsınız.",
+          "text": "Bina girişini tuş takımına veya tuşa gerek kalmadan telefonunuzdan açın. Mevcut uzaktan kumandalarınız çalışmaya devam eder.",
           "tags": [
             "Telefondan açma",
             "Kumandalar da çalışır"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Binanın tüm yetkileri, doğrudan telefondan",
-          "text": "Binaya ait tüm giriş yetkilerinin güncel listesini telefondan yönetin; her yetkinin bir ismi vardır.",
+          "title": "Erişimi her yerden yönetin",
+          "text": "WIFIGATE Manager ile binayı ziyaret etmeden bir sakin eklemek, erişimi iptal etmek veya erişim geçmişini kontrol etmek için uygulamayı veya web kontrol panelini kullanın.",
           "tags": [
-            "Güncel liste",
-            "Her yetkiye bir isim"
+            "Uygulamadan",
+            "Web kontrol panelinden"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Bir sakin, sabit bir şifreyi paylaşmadan, yol tarifini tek dokunuşla içeren süreli bir misafir daveti gönderir."
         },
         {
+          "question": "Misafir daveti ne kadar süreyle geçerlidir?",
+          "answer": "Hızlı kurye davetiyesi 15 dakikadan 24 saate kadar geçerli olabilir ve geçerliliği otomatik olarak sona erer."
+        },
+        {
           "question": "Apartman yönetimi kimin erişimi olduğunu görebilir mi?",
-          "answer": "Evet. Apartman yönetimi veya yönetim şirketi yetki listesini yönetir; erişim geçmişi de şeffaflık için girişleri gösterir."
+          "answer": "Evet. Bina yönetimi veya yönetim şirketi, bina erişim izinlerinin güncel bir listesini görüntüleyebilir ve yönetebilir. Her iznin bir adı vardır."
+        },
+        {
+          "question": "Binaya kimin girdiğini görebilir miyim?",
+          "answer": "Evet. Erişim geçmişi, girişi kimin ve ne zaman açtığını bina yönetimi veya yönetim şirketini gösterir."
         },
         {
           "question": "WIFIGATE ortak bina şifresinin yerini alır mı?",
           "answer": "Tek bir şifreyi paylaşma ihtiyacını ortadan kaldırır: her sakinin kişisel bir yetkisi vardır, misafirler de bina şifresi yerine geçici erişim alır."
+        },
+        {
+          "question": "Mevcut uzaktan kumandalar çalışmaya devam edecek mi?",
+          "answer": "Evet. Girişi telefonunuzdan açabilir ve mevcut uzaktan kumandaları her zamanki gibi kullanmaya devam edebilirsiniz."
+        },
+        {
+          "question": "Bir sakin taşındığında veya yeni bir sakin taşındığında ne olur?",
+          "answer": "Tek dokunuşla eski sakinin erişimini iptal edin ve yeni sakine taşınma gününde erişim izni verin. Kodu değiştirmenize veya uzaktan kumandaları ve anahtarları toplamanıza gerek yoktur."
+        },
+        {
+          "question": "Girişte internet bağlantısı gerekiyor mu?",
+          "answer": "HAYIR*. Girişe yakın telefonunuzdan açılması Bluetooth üzerinden çalışır ve internet erişimine bağlı değildir. *WIFIGATE Manager ile girişteki WIFIGATE denetleyicisi Wi-Fi'ye bağlanır, böylece binayı web panosundan yönetebilirsiniz. Telefondan yerel açma hala Bluetooth üzerinden çalışıyor."
+        },
+        {
+          "question": "Otomatik açılma (Auto Open) her konut sakininin kullanımına açık mı?",
+          "answer": "Hangi sakinlerin Auto Open iznine sahip olacağına bina yönetimi, yönetim şirketi veya yöneticiler karar verir. Bu izne sahip sakinler telefonları cebindeyken içeri girebiliyor."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Çalışan gelir, çalışan gider",
-          "text": "İşe giriş ve işten çıkış; kart verme, kart toplama ve kilit değiştirme telaşı değil, listede tek bir işlemdir. Yetki, belirlediğiniz tarihlerde açılır ve kapanır."
+          "text": "Ekleme ve çıkarma, bir dizi rozet verme, rozet toplama ve kilit değiştirme işlemini değil, listedeki tek bir eylemi gerçekleştirir. Erişim uygulamada verilir ve kaldırılır."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Kalıcı yetki. Her çalışana.",
-          "text": "Çalışanlar ve ekipler, belirlediğiniz tarihten itibaren telefonlarına kişisel ve kalıcı bir yetki alır.",
+          "text": "Çalışanlar ve ekipler telefonlarına kişisel, kalıcı erişime sahip olur.",
           "visual": {
             "type": "roster",
             "heading": "Ofis ekibi",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Kullanıcılar ve yetkiler. Her şey yerli yerinde.",
-          "text": "İşe giriş ve işten çıkış listede tek bir işlemdir; yetki de belirlediğiniz tarihte kapanır.",
+          "text": "Ekleme ve çıkarma listede tek bir işlem gerçekleştirir ve birisi ayrıldığında bu kişinin uygulamadaki erişimini kaldırırsınız.",
           "tags": [
             "İşe giriş",
             "İşten çıkış"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "İşyerleri için Giriş Kapıları ve Manyetik Kilitler",
       "title": "İşyerinizin giriş şifresi elden ele dolaşmamalı!",
-      "heroLead": "Çalışanlara, tedarikçilere ve teknisyenlere verilen sabit bir şifre, artık girmesi gerekmeyen kişilerde kalabilir. Kapıda zaten takılı olan elektrikli veya manyetik kilit üzerinden herkese kişisel ve süreli bir açma yetkisi verin.",
+      "heroLead": "Çalışanlara, satıcılara ve teknisyenlere verilen kalıcı bir kod, artık içeri girmesi gerekmeyen kişilerin yanında kalabilir. Kapınızda halihazırda bulunan elektrikli veya manyetik kilit aracılığıyla çalışanlara kişisel erişim, satıcılara ve teknisyenlere ise süresi sınırlı bir davet verin.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Tedarikçi veya teknisyen için geçici erişim",
-          "text": "Sabah mal boşaltmaya gelen tedarikçi, akşam gelen temizlik ekibi, bir kez gelen teknisyen ve beş dakikaya ihtiyacı olan kurye: her biri kendi zaman aralığı için bir yetki alır ve bu yetki kendiliğinden kapanır. İşyeri sahibinin kapıyı açmak için özellikle gelmesine veya telefona çıkmasına gerek kalmaz."
+          "text": "Bir günlüğüne gelen bir teknisyen, malları boşaltan bir satıcı, beş dakikaya ihtiyacı olan bir kurye: her biri kendi zaman aralığı için bir davet alır. Sahibinin kapıyı açmak için özel olarak içeri girmesine veya çağrı almasına gerek yoktur."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Spor Tesisleri",
       "title": "Tesisinizin giriş şifresi WhatsApp grubunda dolaşmamalı!",
-      "heroLead": "Üyeler, antrenörler ve misafirler arasında dolaşan ortak bir şifre, artık açmaması gerektiğinde bile kapıyı açmaya devam eder. Herkese çalışma saatlerine ve üyelik süresine uyan, ihtiyaç kalmadığında kapanan kişisel bir yetki verin.",
+      "heroLead": "Üyeler, koçlar ve konuklar arasında aktarılan ortak bir kod, açılmaması gerektiği halde bile kapıyı açmaya devam ediyor. Her üyeye kişisel erişim hakkı verin ve konuklara seçtiğiniz saatler için bir davet verin. Erişime artık ihtiyaç duyulmadığında uygulamayı uygulamadan kaldırın.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Erişim rezervasyonla birlikte açılır",
-          "text": "Belirli bir saat için kort ayıran kişi, o saatte açılan ve saat bitince kapanan bir yetki alır. Kimsenin onu içeri almak için kapıda beklemesi gerekmez."
+          "title": "Duruşma saatlerine davet",
+          "text": "Belirli bir saat için kort rezervasyonu yapan kişi o saatler için misafir daveti alır. Kimsenin onları içeri almak için kapıda beklemesine gerek yok."
         },
         {
           "icon": "users",
-          "title": "Üye, antrenör ve misafir aynı değil",
-          "text": "Her kullanıcı türü kendi yetkisini alır: düzenli üye, belirli günlerde gelen antrenör ve tek seferlik misafir. Hepsi tek bir listede, elden ele geçen anahtar olmadan."
+          "title": "Kalıcı erişime sahip üyeler ve koçlar, davetle gelen misafirler",
+          "text": "Düzenli üyeler, antrenörler ve personel tek bir listede yönetilir ve konuklar seçtiğiniz saatler için davet alırlar. Anahtarların el değiştirmesi yok."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Yoğunluk gün içinde değiştiğinde giriş kaydı operasyona yardımcı olur, olası olayların aydınlatılmasına katkı sağlar ve tesisin gün sonunda kilitlendiğini doğrular."
         }
       ],
-      "paragraph": "Spor tesisleri, padel kortları, tenis kortları, spor salonları ve antrenman merkezleri; üyeler, antrenörler, ekipler ve misafirler için erişimi çalışma saatlerine, rezervasyonlara ve etkinliklere göre yönetmek zorundadır. WIFIGATE telefondan geçici veya kalıcı erişim vermenizi, ortak anahtara ya da şifreye bağımlılığı azaltmanızı ve özellikle gün içinde yoğunluğun sürekli değiştiği tesislerde kullanıcıların giriş deneyimini iyileştirmenizi sağlar.",
+      "paragraph": "Spor tesisleri, padel kortları, tenis kortları, spor salonları ve eğitim merkezlerinin üyeler, antrenörler, takımlar ve misafirler için erişimi yönetmesi gerekir. WIFIGATE, telefonunuzdan geçici veya kalıcı erişim vermenizi, paylaşılan bir anahtara veya koda daha az güvenmenizi ve özellikle trafiğin gün içinde değiştiği tesislerde kullanıcılar için giriş deneyimini geliştirmenizi sağlar.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Kort ayrıldı. Erişim rezervasyona göre açılır.",
-          "text": "Belirli bir saat için kort ayıran kişi, o saatte açılan ve saat bitince kapanan bir yetki alır.",
+          "title": "Mahkeme rezervasyonu yapın. Saatleri için davetiye gönderin.",
+          "text": "Belirli bir saat için kort rezervasyonu yapan kişi o saatler için misafir daveti alır.",
           "tags": [
-            "Çalışma saatleri",
-            "Rezervasyonlar",
-            "Yetkiler"
+            "Misafir davetleri",
+            "İzinler",
+            "Planlanmış etkinlikler"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Üye, antrenör ve misafir. Her biri kendi yetkisiyle.",
-          "text": "Düzenli üyeler, belirli günlerde gelen antrenörler, çalışanlar ve tek seferlik misafirler, elden ele geçen bir anahtar olmadan tek bir listede yönetilir.",
+          "title": "Kalıcı erişime sahip üyeler ve koçlar. Davet ile misafirler.",
+          "text": "Düzenli üyeler, antrenörler ve personel tek bir listede yönetilir ve konuklar seçtiğiniz saatler için davet alırlar. Anahtarların el değiştirmesi yok.",
           "tags": [
             "Üyeler",
             "Antrenörler",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Daha az anahtar. Daha az ortak şifre.",
-          "text": "Ortak bir şifre artık açmaması gerektiğinde bile açmaya devam eder; kişisel yetki ise ihtiyaç kalmadığında kapanır.",
+          "text": "Paylaşılan bir kod, açılmaması gerektiği halde kapıyı açmaya devam ederken, artık ihtiyaç duyulmadığında uygulamada kişisel erişim kaldırılıyor.",
           "tags": [
             "Kişisel yetki"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Çalışma saatleri mi değişiyor? Erişim de değişir.",
-          "text": "Zamanlanmış görevler kapıyı gün ve saate göre açabilir; böylece erişim tesisin çalışma saatlerine uyar.",
+          "text": "Planlanan etkinlikler, belirlediğiniz gün ve saatlerde girişi herkes için açık veya kapalı tutabilir.",
           "tags": [
             "Zamanlanmış görevler",
             "Haftalık veya tek seferlik"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Erişim çalışma saatlerine veya rezervasyonlara göre ayarlanabilir mi?",
-          "answer": "Evet. Erişim çalışma saatlerine, rezervasyonlara veya yetkilere göre verilebilir; zamanlanmış görevlerle kapı belirli gün ve saatlerde açılabilir."
+          "answer": "Evet, iki şekilde: planlanmış etkinlikler, belirlediğiniz gün ve saatlerde girişi herkes için açık veya kapalı tutar ve kort için rezervasyon yaptıran kişi, rezerve edilen saatler için bir misafir daveti alır. Her üyenin ayrı çalışma saati bulunmamaktadır."
         },
         {
           "question": "Üyeler, antrenörler ve misafirler farklı erişime sahip olabilir mi?",
-          "answer": "Evet. Her kullanıcı türü kendi yetkisini alır: düzenli bir üye, belirli günlerde gelen bir antrenör veya tek seferlik bir misafir."
+          "answer": "Evet. Üyeler ve antrenörler, herhangi bir zamanda kaldırılabilecek kişisel, kalıcı erişime sahip olur ve konuklar, seçtiğiniz saatler için davet alır."
         },
         {
           "question": "Tesiste kimlerin bulunduğunu görebilir miyim?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Depolar ve Emanet Dolapları",
       "title": "Depolama Alanları ve Emanet Dolapları için Akıllı Erişim",
-      "heroLead": "Her kiracı tesis kapısını, bina kapısını ve kendi dolabını telefonundan, yalnızca sizin izin verdiğiniz saatlerde açar. Kiralama sona erdiğinde erişim de sona erer: toplanacak anahtar, değiştirilecek şifre yok.",
+      "heroLead": "Her kiracı, telefonundan tesis kapısını, bina kapısını ve kendi dolabını açar. Kiralama sona erdiğinde uygulamadaki erişimini kaldırırsınız: Toplanacak anahtarlar, değiştirilecek kodlar yoktur.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Erişim saatlerini siz belirlersiniz",
-          "text": "Girişe yalnızca tesisin çalışma saatlerinde izin verin ya da bir kiracıya daha geniş bir zaman aralığı tanıyın. Bir nakliyeciye veya aile üyesine tek bir gün için tek seferlik erişim verilebilir."
+          "title": "Tesis açılış saatleri",
+          "text": "Girişin herkese kapalı olduğu saatleri ayarlamak için planlanmış etkinlikleri kullanın. Bir nakliyeci veya aile üyesi, tek bir gün için misafir daveti alabilir."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Her açılış kişi ve saat bilgisiyle kaydedilir; böylece bir ziyaretle ilgili soru güvenlik kamerası kayıtlarından değil, erişim geçmişinden yanıtlanır."
         }
       ],
-      "paragraph": "Depolama tesisleri ve dolap odaları genellikle ortak şifrelere, tuş takımlarına ve kopyalanan, elden ele geçen ve nadiren değiştirilen fiziksel anahtarlara dayanır. WIFIGATE erişimi telefona taşır: her kiracının tesis kapısı, bina girişi ve kurulu olduğu yerlerde elektrikli kilitli deposu veya dolabı için kişisel bir yetkisi olur; bu yetki seçtiğiniz saatlerle sınırlıdır ve kiralama sona erdiği anda kaldırılır. Telefon sahadaki cihazla doğrudan iletişim kurar; kapıda SIM kart veya internet bağlantısı gerekmez ve standart kullanım için aylık abonelik yoktur.",
+      "paragraph": "Depolama tesisleri ve soyunma odaları genellikle kopyalanan, elden ele dolaşan ve nadiren değiştirilen paylaşılan kodlara, tuş takımlarına ve fiziksel anahtarlara dayanır. WIFIGATE telefona erişimi sağlar: her kiracı, tesis kapısına, bina girişine ve kurulu olduğu yerlerde elektrikle kilitlenen bir depolama ünitesine veya dolabına kişisel erişim hakkına sahiptir. Kiralama sona erdiğinde uygulamadan kaldırırsınız. Telefon, kapıda SIM kart veya internet bağlantısı olmadan ve standart kullanım için aylık abonelik gerektirmeden, doğrudan yerindeki cihazla iletişim kurar.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Kiralama biter. Erişim de biter.",
+          "title": "Kiralama biter mi? Erişimi kaldır.",
           "text": "Sözleşme sona erdiği ya da bir ödeme yapılmadığı anda yetkiyi kaldırın; toplanacak anahtar yok.",
           "tags": [
             "Sözleşme sonu",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Erişim saatlerini siz belirlersiniz.",
-          "text": "Girişe yalnızca tesisin çalışma saatlerinde izin verin ya da bir kiracıya daha geniş bir zaman aralığı tanıyın.",
+          "title": "Tesis açılış saatleri.",
+          "text": "Girişin herkese kapalı olduğu saatleri ayarlamak için planlanmış etkinlikleri kullanın.",
           "tags": [
             "Çalışma saatleri",
-            "Özel zaman aralığı"
+            "Planlanmış etkinlikler"
           ]
         },
         {
           "icon": "send",
-          "title": "Tek seferlik erişim. Nakliyecilere ve aile üyelerine.",
+          "title": "Bir günlük davet. Taşınanlar ve aile için.",
           "text": "Bir nakliyeci veya aile üyesi, ortak şifre ve anahtar olmadan tek bir gün için erişim alabilir.",
           "tags": [
             "Nakliyeciler",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Depo ve Emanet Dolapları için Akıllı Geçiş Kontrolü | WIFIGATE",
-      "seoDescription": "WIFIGATE her depo ve dolap kiracısına kapıya, girişlere ve dolabına telefondan kişisel erişim verir; çalışma saatleriyle sınırlı, kayıtlı ve kiralama bitince kaldırılır.",
+      "seoDescription": "WIFIGATE, her depo veya dolap kiracısına telefonla kapıya, kapılara ve dolaplarına erişim sağlar, kayıt altına alınır ve kiralama sona erdiğinde uygulamada çıkarılabilir.",
       "imageAlt": "Dolapların ve depo birimlerinin bulunduğu bir depolama tesisinin kapısını telefonuyla açan kadın",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Erişim çalışma saatleriyle sınırlandırılabilir mi?",
-          "answer": "Evet. Girişe yalnızca çalışma saatlerinde izin verin veya bir kiracıya daha geniş bir zaman aralığı tanıyın; nakliyeciler ve aile üyeleri tek seferlik erişim alabilir."
+          "answer": "Kısmen. Planlanan etkinlikler, girişin herkese kapalı olduğu saatleri ayarlayabilir ancak bir kiracının diğerlerinden farklı saatleri olamaz. Nakliyeciler ve aile üyeleri tek bir günlük misafir daveti alabilirler."
         },
         {
           "question": "Kiralama sona erdiğinde ne olur?",

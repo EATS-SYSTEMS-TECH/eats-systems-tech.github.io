@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Postavite jednom. Vrata pamte. Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.">
+  <meta name="description" content="Upravljajte svojim zakazanim događajima. Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/hr/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/hr/scheduled-events/">
   <meta property="og:title" content="Do 50 zakazanih događaja | WIFIGATE">
-  <meta property="og:description" content="Postavite jednom. Vrata pamte. Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.">
+  <meta property="og:description" content="Upravljajte svojim zakazanim događajima. Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Do 50 zakazanih događaja | WIFIGATE">
-  <meta name="twitter:description" content="Postavite jednom. Vrata pamte. Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.">
+  <meta name="twitter:description" content="Upravljajte svojim zakazanim događajima. Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/hr/scheduled-events/#webpage",
       "url": "https://wifigate.io/hr/scheduled-events/",
       "name": "Do 50 zakazanih događaja | WIFIGATE",
-      "description": "Postavite jednom. Vrata pamte. Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.",
+      "description": "Upravljajte svojim zakazanim događajima. Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara.",
       "inLanguage": "hr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Do 50 zakazanih događaja",
           "item": "https://wifigate.io/hr/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/hr/scheduled-events/#faq",
+      "inLanguage": "hr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/hr/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Čemu služi zakazani događaj?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drži ulaz otvoren ili zatvoren tijekom sati koje odaberete. Možete ga držati otvorenim tijekom radnog vremena, na primjer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Koliko događaja mogu postaviti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do 50. Događaj se može ponavljati tjedno ili jednom na određeni datum do 90 dana unaprijed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kada su zakazani događaji korisni?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Koristite ih za radno vrijeme, dostavu, praznike ili posebne događaje, kad god ulaz treba ostati otvoren u određeno vrijeme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mogu li promijeniti ili otkazati događaj?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Događaj u aplikaciji možete urediti ili izbrisati u bilo kojem trenutku."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tko može kreirati događaje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administratori ih mogu izraditi u aplikaciji."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Do 50 zakazanih događaja</p>
-          <h1 id="niche-title" class="niche-hero__title">Postavite jednom.<br>Vrata pamte.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.</p>
+          <h1 id="niche-title" class="niche-hero__title">Upravljajte svojim zakazanim događajima.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Neka ulaz bude otvoren ili zatvoren danima i u vrijeme koje vama odgovara.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/hr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Javite nam se</a><a id="niche-hero-shop" href="/hr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Idite u trgovinu</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Raspored koji se ponavlja</h2><p class="niche-highlight__text">Odaberite dane i sate, a vrata se sama otvaraju i zatvaraju.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Mjesta za 50 događaja</h2><p class="niche-highlight__text">Radno vrijeme, dostave i blagdani, svaki sa svojim rasporedom.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Radi samo od sebe</h2><p class="niche-highlight__text">Nitko ne mora pamtiti. Sustav djeluje na vrijeme, svaki put.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Raspored koji se ponavlja</h2><p class="niche-highlight__text">Odaberite dane i vrijeme. Ulaz se automatski otvara i zatvara.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Do 50 događaja</h2><p class="niche-highlight__text">Postavite zasebne rasporede za radno vrijeme, dostavu i praznike.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Radi samostalno</h2><p class="niche-highlight__text">Ne morate se sjetiti otvoriti ili zatvoriti ulaz. Svaki put radi prema rasporedu.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Česta pitanja</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Čemu služi zakazani događaj?</summary><div class="seo-faq__answer"><p dir="ltr">Drži ulaz otvoren ili zatvoren tijekom sati koje odaberete. Možete ga držati otvorenim tijekom radnog vremena, na primjer.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Koliko događaja mogu postaviti?</summary><div class="seo-faq__answer"><p dir="ltr">Do 50. Događaj se može ponavljati tjedno ili jednom na određeni datum do 90 dana unaprijed.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kada su zakazani događaji korisni?</summary><div class="seo-faq__answer"><p dir="ltr">Koristite ih za radno vrijeme, dostavu, praznike ili posebne događaje, kad god ulaz treba ostati otvoren u određeno vrijeme.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mogu li promijeniti ili otkazati događaj?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Događaj u aplikaciji možete urediti ili izbrisati u bilo kojem trenutku.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tko može kreirati događaje?</summary><div class="seo-faq__answer"><p dir="ltr">Administratori ih mogu izraditi u aplikaciji.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

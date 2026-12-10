@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Telecomenzile se gestionează de pe telefon, nu de pe scară. Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.">
+  <meta name="description" content="Asociați o telecomandă în câțiva pași simpli. Configurați telecomanda direct în aplicație.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ro/rf-remote-pairing/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ro/rf-remote-pairing/">
   <meta property="og:title" content="Învățare digitală a telecomenzilor RF | WIFIGATE">
-  <meta property="og:description" content="Telecomenzile se gestionează de pe telefon, nu de pe scară. Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.">
+  <meta property="og:description" content="Asociați o telecomandă în câțiva pași simpli. Configurați telecomanda direct în aplicație.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Învățare digitală a telecomenzilor RF | WIFIGATE">
-  <meta name="twitter:description" content="Telecomenzile se gestionează de pe telefon, nu de pe scară. Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.">
+  <meta name="twitter:description" content="Asociați o telecomandă în câțiva pași simpli. Configurați telecomanda direct în aplicație.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ro/rf-remote-pairing/#webpage",
       "url": "https://wifigate.io/ro/rf-remote-pairing/",
       "name": "Învățare digitală a telecomenzilor RF | WIFIGATE",
-      "description": "Telecomenzile se gestionează de pe telefon, nu de pe scară. Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.",
+      "description": "Asociați o telecomandă în câțiva pași simpli. Configurați telecomanda direct în aplicație.",
       "inLanguage": "ro",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "Învățare digitală a telecomenzilor RF",
           "item": "https://wifigate.io/ro/rf-remote-pairing/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ro/rf-remote-pairing/#faq",
+      "inLanguage": "ro",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ro/rf-remote-pairing/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Cum asociez o telecomandă?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un administrator deschide o fereastră de împerechere de 60 de secunde în aplicație și apasă butonul de pe telecomandă. Controlerul salvează telecomanda, care poate deschide apoi intrarea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Câte telecomenzi pot asocia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unul. Asocierea unei telecomenzi noi o înlocuiește pe cea deja salvată."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce telecomenzi sunt compatibile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Telecomenzi care funcționează la 433,92 MHz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dacă pierd telecomanda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un administrator șterge telecomanda salvată în aplicație. Vechea telecomandă nu mai deschide apoi intrarea."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="rf" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Configurați telecomanda direct în aplicație." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Învățare digitală a telecomenzilor RF</p>
-          <h1 id="niche-title" class="niche-hero__title">Telecomenzile se gestionează de pe telefon,<br>nu de pe scară.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.</p>
+          <h1 id="niche-title" class="niche-hero__title">Asociați o telecomandă în câțiva pași simpli.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Configurați telecomanda direct în aplicație.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ro/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Contact</a><a id="niche-hero-shop" href="/ro/shop/" class="btn btn--ghost niche-hero__btn-secondary">Accesați magazinul</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Asociați o telecomandă de pe telefon</h2><p class="niche-highlight__text">Adăugați o telecomandă RF nouă direct din aplicație.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Toate telecomenzile într-un singur loc</h2><p class="niche-highlight__text">Vedeți ce telecomenzi sunt asociate și gestionați-le din platformă.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/keyless.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Fără programare manuală</h2><p class="niche-highlight__text">Fără secvențe de butoane de ținut minte și fără proceduri greoaie pentru fiecare telecomandă nouă.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Începeți asocierea în aplicație</h2><p class="niche-highlight__text">Atingeți Începeți să învățați. Controlerul așteaptă un semnal de la telecomandă.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Apăsați butonul de pe telecomandă</h2><p class="niche-highlight__text">În 60 de secunde, apăsați butonul de pe telecomandă de lângă controler.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Salvați telecomanda</h2><p class="niche-highlight__text">Atingeți Salvați telecomanda. Telecomanda poate deschide acum intrarea.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Întrebări frecvente</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Cum asociez o telecomandă?</summary><div class="seo-faq__answer"><p dir="ltr">Un administrator deschide o fereastră de împerechere de 60 de secunde în aplicație și apasă butonul de pe telecomandă. Controlerul salvează telecomanda, care poate deschide apoi intrarea.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Câte telecomenzi pot asocia?</summary><div class="seo-faq__answer"><p dir="ltr">Unul. Asocierea unei telecomenzi noi o înlocuiește pe cea deja salvată.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ce telecomenzi sunt compatibile?</summary><div class="seo-faq__answer"><p dir="ltr">Telecomenzi care funcționează la 433,92 MHz.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Dacă pierd telecomanda?</summary><div class="seo-faq__answer"><p dir="ltr">Un administrator șterge telecomanda salvată în aplicație. Vechea telecomandă nu mai deschide apoi intrarea.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

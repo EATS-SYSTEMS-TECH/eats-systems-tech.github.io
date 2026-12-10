@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Đặt một lần. Cổng sẽ ghi nhớ. Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn.">
+  <meta name="description" content="Quản lý các sự kiện theo lịch trình của bạn. Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/vi/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/vi/scheduled-events/">
   <meta property="og:title" content="Tối đa 50 sự kiện theo lịch | WIFIGATE">
-  <meta property="og:description" content="Đặt một lần. Cổng sẽ ghi nhớ. Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn.">
+  <meta property="og:description" content="Quản lý các sự kiện theo lịch trình của bạn. Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tối đa 50 sự kiện theo lịch | WIFIGATE">
-  <meta name="twitter:description" content="Đặt một lần. Cổng sẽ ghi nhớ. Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn.">
+  <meta name="twitter:description" content="Quản lý các sự kiện theo lịch trình của bạn. Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/vi/scheduled-events/#webpage",
       "url": "https://wifigate.io/vi/scheduled-events/",
       "name": "Tối đa 50 sự kiện theo lịch | WIFIGATE",
-      "description": "Đặt một lần. Cổng sẽ ghi nhớ. Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn.",
+      "description": "Quản lý các sự kiện theo lịch trình của bạn. Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn.",
       "inLanguage": "vi",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Tối đa 50 sự kiện theo lịch",
           "item": "https://wifigate.io/vi/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/vi/scheduled-events/#faq",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://wifigate.io/vi/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Một sự kiện theo lịch trình làm gì?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nó giữ lối vào mở hoặc đóng trong thời gian bạn chọn. Ví dụ: bạn có thể mở nó trong giờ làm việc."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể thiết lập bao nhiêu sự kiện?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tối đa 50 sự kiện. Một sự kiện có thể lặp lại hằng tuần hoặc chạy một lần vào ngày bạn chọn trong vòng 90 ngày tới."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Khi nào các sự kiện được lên lịch hữu ích?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sử dụng chúng trong giờ làm việc, giao hàng, ngày lễ hoặc sự kiện đặc biệt, bất cứ khi nào lối vào cần mở vào thời gian đã định."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể thay đổi hoặc hủy bỏ một sự kiện không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Đúng. Bạn có thể chỉnh sửa hoặc xóa sự kiện trong ứng dụng bất cứ lúc nào."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ai có thể tạo sự kiện?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quản trị viên có thể tạo chúng trong ứng dụng."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Tối đa 50 sự kiện theo lịch</p>
-          <h1 id="niche-title" class="niche-hero__title">Đặt một lần.<br>Cổng sẽ ghi nhớ.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Tạo lịch định kỳ và thao tác tự động ngay trong hệ thống, phù hợp với cách vận hành tại địa điểm của bạn.</p>
+          <h1 id="niche-title" class="niche-hero__title">Quản lý các sự kiện theo lịch trình của bạn.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Giữ lối vào mở hoặc đóng vào những ngày và thời điểm phù hợp với bạn.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/vi/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Liên hệ</a><a id="niche-hero-shop" href="/vi/shop/" class="btn btn--ghost niche-hero__btn-secondary">Đến cửa hàng</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Lịch lặp lại</h2><p class="niche-highlight__text">Chọn ngày và giờ, cổng sẽ tự mở và tự đóng.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Chỗ cho 50 sự kiện</h2><p class="niche-highlight__text">Giờ mở cửa, giao hàng và ngày lễ, mỗi việc có lịch riêng.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Tự vận hành</h2><p class="niche-highlight__text">Không ai phải nhớ. Hệ thống thực hiện đúng giờ, mọi lần.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Một lịch trình lặp đi lặp lại</h2><p class="niche-highlight__text">Chọn ngày và giờ. Lối vào mở và đóng tự động.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Lên tới 50 sự kiện</h2><p class="niche-highlight__text">Đặt lịch riêng cho giờ làm việc, giao hàng và ngày lễ.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Tự chạy</h2><p class="niche-highlight__text">Bạn không cần phải nhớ mở hoặc đóng lối vào. Nó hoạt động theo lịch trình mỗi lần.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Câu hỏi thường gặp</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Một sự kiện theo lịch trình làm gì?</summary><div class="seo-faq__answer"><p dir="ltr">Nó giữ lối vào mở hoặc đóng trong thời gian bạn chọn. Ví dụ: bạn có thể mở nó trong giờ làm việc.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tôi có thể thiết lập bao nhiêu sự kiện?</summary><div class="seo-faq__answer"><p dir="ltr">Tối đa 50 sự kiện. Một sự kiện có thể lặp lại hằng tuần hoặc chạy một lần vào ngày bạn chọn trong vòng 90 ngày tới.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Khi nào các sự kiện được lên lịch hữu ích?</summary><div class="seo-faq__answer"><p dir="ltr">Sử dụng chúng trong giờ làm việc, giao hàng, ngày lễ hoặc sự kiện đặc biệt, bất cứ khi nào lối vào cần mở vào thời gian đã định.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tôi có thể thay đổi hoặc hủy bỏ một sự kiện không?</summary><div class="seo-faq__answer"><p dir="ltr">Đúng. Bạn có thể chỉnh sửa hoặc xóa sự kiện trong ứng dụng bất cứ lúc nào.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ai có thể tạo sự kiện?</summary><div class="seo-faq__answer"><p dir="ltr">Quản trị viên có thể tạo chúng trong ứng dụng.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

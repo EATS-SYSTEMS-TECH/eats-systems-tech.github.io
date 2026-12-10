@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Setați o singură dată. Poarta ține minte. Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea.">
+  <meta name="description" content="Gestionați-vă evenimentele programate. Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ro/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ro/scheduled-events/">
   <meta property="og:title" content="Până la 50 de evenimente programate | WIFIGATE">
-  <meta property="og:description" content="Setați o singură dată. Poarta ține minte. Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea.">
+  <meta property="og:description" content="Gestionați-vă evenimentele programate. Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Până la 50 de evenimente programate | WIFIGATE">
-  <meta name="twitter:description" content="Setați o singură dată. Poarta ține minte. Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea.">
+  <meta name="twitter:description" content="Gestionați-vă evenimentele programate. Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ro/scheduled-events/#webpage",
       "url": "https://wifigate.io/ro/scheduled-events/",
       "name": "Până la 50 de evenimente programate | WIFIGATE",
-      "description": "Setați o singură dată. Poarta ține minte. Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea.",
+      "description": "Gestionați-vă evenimentele programate. Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc.",
       "inLanguage": "ro",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Până la 50 de evenimente programate",
           "item": "https://wifigate.io/ro/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ro/scheduled-events/#faq",
+      "inLanguage": "ro",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ro/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ce face un eveniment programat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Păstrează o intrare deschisă sau închisă în timpul orelor pe care le alegeți. Îl puteți menține deschis în timpul programului de lucru, de exemplu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Câte evenimente pot organiza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Până la 50 de evenimente. Un eveniment se poate repeta săptămânal sau poate avea loc o singură dată, la o dată aleasă în următoarele 90 de zile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Când sunt utile evenimentele programate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Folosiți-le pentru programul de lucru, livrări, sărbători sau evenimente speciale, ori de câte ori o intrare trebuie să rămână deschisă la ore stabilite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pot schimba sau anula un eveniment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Puteți edita sau șterge oricând un eveniment din aplicație."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cine poate crea evenimente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administratorii le pot crea în aplicație."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Până la 50 de evenimente programate</p>
-          <h1 id="niche-title" class="niche-hero__title">Setați o singură dată.<br>Poarta ține minte.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Creați programe recurente și acțiuni automate direct în sistem, adaptate felului în care funcționează proprietatea.</p>
+          <h1 id="niche-title" class="niche-hero__title">Gestionați-vă evenimentele programate.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Țineți intrarea deschisă sau închisă în zilele și la orele care vi se potrivesc.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ro/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Contact</a><a id="niche-hero-shop" href="/ro/shop/" class="btn btn--ghost niche-hero__btn-secondary">Accesați magazinul</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Un program care se repetă</h2><p class="niche-highlight__text">Alegeți zilele și orele, iar poarta se deschide și se închide singură.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Loc pentru 50 de evenimente</h2><p class="niche-highlight__text">Program de lucru, livrări și sărbători, fiecare cu propriul program.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Funcționează singur</h2><p class="niche-highlight__text">Nimeni nu trebuie să își amintească. Sistemul acționează la timp, de fiecare dată.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Un program care se repetă</h2><p class="niche-highlight__text">Alegeți zilele și orele. Intrarea se deschide și se închide automat.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Până la 50 de evenimente</h2><p class="niche-highlight__text">Stabiliți programe separate pentru orele de lucru, livrări și sărbători.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Funcționează singur</h2><p class="niche-highlight__text">Nu trebuie să vă amintiți să deschideți sau să închideți intrarea. Funcționează conform programului de fiecare dată.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Întrebări frecvente</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Ce face un eveniment programat?</summary><div class="seo-faq__answer"><p dir="ltr">Păstrează o intrare deschisă sau închisă în timpul orelor pe care le alegeți. Îl puteți menține deschis în timpul programului de lucru, de exemplu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Câte evenimente pot organiza?</summary><div class="seo-faq__answer"><p dir="ltr">Până la 50 de evenimente. Un eveniment se poate repeta săptămânal sau poate avea loc o singură dată, la o dată aleasă în următoarele 90 de zile.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Când sunt utile evenimentele programate?</summary><div class="seo-faq__answer"><p dir="ltr">Folosiți-le pentru programul de lucru, livrări, sărbători sau evenimente speciale, ori de câte ori o intrare trebuie să rămână deschisă la ore stabilite.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Pot schimba sau anula un eveniment?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Puteți edita sau șterge oricând un eveniment din aplicație.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Cine poate crea evenimente?</summary><div class="seo-faq__answer"><p dir="ltr">Administratorii le pot crea în aplicație.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

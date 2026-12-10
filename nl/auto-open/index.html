@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.">
+  <meta name="description" content="De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/nl/auto-open/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/nl/auto-open/">
   <meta property="og:title" content="Automatisch openen | WIFIGATE">
-  <meta property="og:description" content="Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.">
+  <meta property="og:description" content="De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Automatisch openen | WIFIGATE">
-  <meta name="twitter:description" content="Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.">
+  <meta name="twitter:description" content="De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/nl/auto-open/#webpage",
       "url": "https://wifigate.io/nl/auto-open/",
       "name": "Automatisch openen | WIFIGATE",
-      "description": "Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.",
+      "description": "De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken.",
       "inLanguage": "nl",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Automatisch openen",
           "item": "https://wifigate.io/nl/auto-open/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/nl/auto-open/#faq",
+      "inLanguage": "nl",
+      "isPartOf": {
+        "@id": "https://wifigate.io/nl/auto-open/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Moet ik mijn telefoon pakken om te openen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Je telefoon blijft in je zak en de toegang gaat open als je aankomt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gaat de toegang al open als ik nog ver weg ben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. De toegang gaat pas open als je dichtbij bent, op de afstand die je zelf instelt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie kan Auto Open gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beheerders en gebruikers die daar van een beheerder toestemming voor hebben gekregen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werkt Auto Open bij elke toegang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto Open werkt bij toegangen die met één druk op de knop opengaan, zoals de meeste elektrische poorten en parkeerslagbomen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waar is Auto Open handig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bij appartementencomplexen, parkeergarages, woningen, kantoren en privéparkeerplaatsen. Met Auto Open hoef je niet stil te staan bij toegangen die je vaak gebruikt."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="autoopen" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/autoopen-still.svg?v=bde6eaa37d2c" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/autoopen-start.svg?v=091d3a993c54"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/autoopen-still.svg?v=bde6eaa37d2c" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/autoopen-start.svg?v=091d3a993c54"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">WIFIGATE · Auto Open</p>
-          <h1 id="niche-title" class="niche-hero__title">Aankomen.<br>Binnenkomen.<br>Verdergaan.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.</p>
+          <h1 id="niche-title" class="niche-hero__title">Vlot naar binnen met automatisch openen</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">De toegang gaat vanzelf open zodra je aankomt. Je hoeft niet te stoppen of je telefoon aan te raken.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/nl/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Contact</a><a id="niche-hero-shop" href="/nl/shop/" class="btn btn--ghost niche-hero__btn-secondary">Naar de webshop</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Je handen vrij</h2><p class="niche-highlight__text">Houd je telefoon in je zak en je handen vrij.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Prettiger aankomen</h2><p class="niche-highlight__text">Kom gemakkelijk binnen en ga verder met je dag.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Voor bevoegde gebruikers</h2><p class="niche-highlight__text">Automatische toegang voor mensen die naar binnen mogen.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Je telefoon blijft in je zak</h2><p class="niche-highlight__text">Je hoeft je telefoon niet te pakken of de app te openen. De toegang gaat open zodra je aankomt.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Zonder te stoppen</h2><p class="niche-highlight__text">Ga meteen naar binnen, zonder bij de ingang te wachten.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/weather.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Ook in de regen of in het donker</h2><p class="niche-highlight__text">Je bent ook in de regen of in het donker niet afhankelijk van een camera die je kenteken leest.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Veelgestelde vragen</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Moet ik mijn telefoon pakken om te openen?</summary><div class="seo-faq__answer"><p dir="ltr">Nee. Je telefoon blijft in je zak en de toegang gaat open als je aankomt.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Gaat de toegang al open als ik nog ver weg ben?</summary><div class="seo-faq__answer"><p dir="ltr">Nee. De toegang gaat pas open als je dichtbij bent, op de afstand die je zelf instelt.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Wie kan Auto Open gebruiken?</summary><div class="seo-faq__answer"><p dir="ltr">Beheerders en gebruikers die daar van een beheerder toestemming voor hebben gekregen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Werkt Auto Open bij elke toegang?</summary><div class="seo-faq__answer"><p dir="ltr">Auto Open werkt bij toegangen die met één druk op de knop opengaan, zoals de meeste elektrische poorten en parkeerslagbomen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Waar is Auto Open handig?</summary><div class="seo-faq__answer"><p dir="ltr">Bij appartementencomplexen, parkeergarages, woningen, kantoren en privéparkeerplaatsen. Met Auto Open hoef je niet stil te staan bij toegangen die je vaak gebruikt.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

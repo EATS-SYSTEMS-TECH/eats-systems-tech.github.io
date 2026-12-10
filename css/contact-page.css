@@ -56,12 +56,16 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.15rem, 2.8vw, 2rem);
-  /* The cards run right to left; their English text reads left to right. */
+  /* Keep the same visual card order in every language. */
   direction: rtl;
 }
 
 .contact-card {
   direction: ltr;
+}
+
+[dir="rtl"] .contact-card {
+  direction: rtl;
 }
 
 .contact-card {

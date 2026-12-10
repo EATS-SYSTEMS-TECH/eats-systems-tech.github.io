@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="ゲストはもう向かっています。入場の準備はすでに手元に。 配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。">
+  <meta name="description" content="途中のゲスト？彼らのアクセスは準備ができています。 ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ja/quick-guest-invite/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ja/quick-guest-invite/">
   <meta property="og:title" content="すばやいゲスト招待 | WIFIGATE">
-  <meta property="og:description" content="ゲストはもう向かっています。入場の準備はすでに手元に。 配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。">
+  <meta property="og:description" content="途中のゲスト？彼らのアクセスは準備ができています。 ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="すばやいゲスト招待 | WIFIGATE">
-  <meta name="twitter:description" content="ゲストはもう向かっています。入場の準備はすでに手元に。 配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。">
+  <meta name="twitter:description" content="途中のゲスト？彼らのアクセスは準備ができています。 ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ja/quick-guest-invite/#webpage",
       "url": "https://wifigate.io/ja/quick-guest-invite/",
       "name": "すばやいゲスト招待 | WIFIGATE",
-      "description": "ゲストはもう向かっています。入場の準備はすでに手元に。 配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。",
+      "description": "途中のゲスト？彼らのアクセスは準備ができています。 ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。",
       "inLanguage": "ja",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "すばやいゲスト招待",
           "item": "https://wifigate.io/ja/quick-guest-invite/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ja/quick-guest-invite/#faq",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ja/quick-guest-invite/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "招待状を送信するにはどうすればよいですか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリでゲートを右にスワイプして Quick Access を開きます。招待状をリンクとして (WhatsApp など) 送信します。ゲストは数秒でそれを受け取ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ゲストはアプリをインストールする必要がありますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。安全な暗号化通信で出入り口を開けるために、ゲストは WIFIGATE アプリをインストールします。アカウント登録は不要です。ゲストとして続行し、到着したらスマートフォンで出入り口を開けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "招待状の有効期間はどれくらいですか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通常の招待では、アクセス権限の開始時刻と終了時刻を選べます。配達員などへのクイック招待はすぐに有効になり、有効期間は 15 分から 24 時間まで設定できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "誰が招待状を送信できますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "管理者と、管理者がゲストを招待する権限を与えたユーザー。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "招待を取り消すことはできますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。ユーザーは、送信したすべての招待を一度に取り消すことができます。管理者は、ユーザーが送信した招待を取り消すことができます。"
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="guest" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">すばやいゲスト招待</p>
-          <h1 id="niche-title" class="niche-hero__title">ゲストはもう向かっています。入場の準備はすでに手元に。</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">配達員やゲストに、道案内付きの安全な入場招待を数秒で送信。電話やリモコンの貸し借り、個別のやり取りなしで、すぐに入場できます。</p>
+          <h1 id="niche-title" class="niche-hero__title">途中のゲスト？彼らのアクセスは準備ができています。</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">ワンタップでゲストや宅配業者を招待します。彼らは道順が記載された安全なアクセスの招待状を受け取り、待つことなく入場できます。</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ja/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">お問い合わせ</a><a id="niche-hero-shop" href="/ja/shop/" class="btn btn--ghost niche-hero__btn-secondary">ショップを見る</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ワンタップで招待</h2><p class="niche-highlight__text">ゲストや配達員に、道案内付きの安全な入場招待を数秒で送れます。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">設定した時間だけ有効</h2><p class="niche-highlight__text">招待は選んだ時間のあいだだけ有効で、その後は自動的に終了します。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">電話も共有リモコンも不要</h2><p class="niche-highlight__text">ゲストは自分のスマートフォンで開けます。誰もゲートまで行く必要はなく、リモコンを貸し借りすることもありません。</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">リンクを送信します (例: WhatsApp)</h2><p class="niche-highlight__text">ゲストには道順のリンクが送信されます。彼らは WIFIGATE を開き、誰もインターコム コードを共有することなく、一時的なゲスト アクセスを受け取ります。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">必要なときだけアクセス</h2><p class="niche-highlight__text">招待の開始時期と終了時期を選択します。宅配業者の場合、15 分から 24 時間有効なクイック招待状を送信できます。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">日中は中断なし</h2><p class="niche-highlight__text">会議中、運転中、または忙しいときに、ゲートを開けるように求める電話をスキップします。招待状は事前に送信してください。</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">よくある質問</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">招待状を送信するにはどうすればよいですか?</summary><div class="seo-faq__answer"><p dir="ltr">アプリでゲートを右にスワイプして Quick Access を開きます。招待状をリンクとして (WhatsApp など) 送信します。ゲストは数秒でそれを受け取ります。</p></div></details><details class="seo-faq__item"><summary dir="ltr">ゲストはアプリをインストールする必要がありますか?</summary><div class="seo-faq__answer"><p dir="ltr">はい。安全な暗号化通信で出入り口を開けるために、ゲストは WIFIGATE アプリをインストールします。アカウント登録は不要です。ゲストとして続行し、到着したらスマートフォンで出入り口を開けます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">招待状の有効期間はどれくらいですか?</summary><div class="seo-faq__answer"><p dir="ltr">通常の招待では、アクセス権限の開始時刻と終了時刻を選べます。配達員などへのクイック招待はすぐに有効になり、有効期間は 15 分から 24 時間まで設定できます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">誰が招待状を送信できますか?</summary><div class="seo-faq__answer"><p dir="ltr">管理者と、管理者がゲストを招待する権限を与えたユーザー。</p></div></details><details class="seo-faq__item"><summary dir="ltr">招待を取り消すことはできますか?</summary><div class="seo-faq__answer"><p dir="ltr">はい。ユーザーは、送信したすべての招待を一度に取り消すことができます。管理者は、ユーザーが送信した招待を取り消すことができます。</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

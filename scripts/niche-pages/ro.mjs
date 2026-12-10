@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host leagă rezervarea de intrare",
-          "text": "Cu WIFIGATE Host, confirmarea rezervării în sistemul hotelului sau al apartamentului în regim hotelier creează și trimite automat oaspetelui permisiunea de acces. Fără date copiate de mână, fără carduri de emis și fără niciun pas manual pe parcurs.",
-          "ctaLabel": "Descoperiți WIFIGATE Host",
-          "ctaHref": "/ro/automation/"
+          "title": "Un link de intrare personal pentru fiecare oaspete",
+          "text": "Utilizați aplicația WIFIGATE pentru a trimite oaspeților un link de invitație pentru datele și orele șederii lor. Nu există carduri de eliberat sau chei de predat."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Nimic de emis, nimic de predat, niciun card rămas la un oaspete anterior și niciun cod de cutie pentru chei transmis mai departe. Telefonul oaspetelui este singurul mijloc de acces."
         }
       ],
-      "paragraph": "WIFIGATE le permite hotelurilor, apartamentelor în regim hotelier (Airbnb) și complexelor de vacanță să le ofere oaspeților o experiență de intrare digitală, comodă și securizată, direct de pe telefonul mobil.\nÎn loc să vă ocupați de emiterea cardurilor magnetice, de predarea cheilor fizice sau de cutii pentru chei (lockbox), controlul accesului devine automat.\nCu WIFIGATE Host vă puteți conecta sistemul de rezervări direct la sistemul de acces.\nDatorită acestei conexiuni, după confirmarea rezervării, oaspetele primește o permisiune de acces personală.\nPermisiunea se activează exact la ora de check-in și expiră automat la check-out, fără intervenție manuală, fără predarea cheilor și fără coordonare din partea recepției sau a gazdelor.",
+      "paragraph": "WIFIGATE le permite hotelurilor, apartamentelor în regim hotelier (Airbnb) și complexelor de vacanță să le ofere oaspeților o experiență de intrare digitală, comodă și securizată, direct de pe telefonul mobil.\nTrimiteți fiecărui oaspete o invitație din aplicația WIFIGATE în loc să emiteți carduri, să predați cheile fizice sau să utilizați o cutie de blocare a cheilor.\nAlegeți datele și orele șederii. Accesul începe la ora programată de check-in și expiră automat la checkout.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Rezervare confirmată. Accesul este deja pe drum.",
-          "text": "Cu WIFIGATE Host, confirmarea rezervării creează o permisiune de acces personală și o trimite automat oaspetelui.",
+          "title": "Invitație invitată trimisă. Accesul este pe drum.",
+          "text": "Odată confirmată rezervarea, trimiteți oaspetelui dvs. un link de intrare personal din aplicația WIFIGATE.",
           "tags": [
             "Hoteluri",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Automatizare completă cu WIFIGATE Host.",
-          "text": "WIFIGATE Host vă conectează sistemul de rezervări la sistemul de acces, fără date copiate, fără carduri de emis și fără niciun pas manual.",
+          "title": "Invitație rapidă pentru oaspeți în câteva secunde",
+          "text": "Trebuie să lași pe cineva să intre acum? O invitație rapidă pentru oaspeți este valabilă din momentul în care o trimiteți și durează de la 15 minute la 24 de ore.",
           "tags": [
-            "Sistem de rezervări",
-            "Conexiune API"
+            "Începe imediat",
+            "Până la 24 de ore"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Acces digital pentru hoteluri, Airbnb și cazări",
-      "seoDescription": "Hotelurile, Airbnb și complexele de vacanță gestionează automat accesul oaspeților cu WIFIGATE Host: permisiuni personale pe rezervare, fără chei, carduri sau lockbox.",
+      "seoDescription": "WIFIGATE permite hotelurilor, gazdelor Airbnb și stațiunilor să ofere fiecărui oaspete acces digital personal pe telefonul său, fără chei, carduri sau casete de blocare cu chei.",
       "imageAlt": "Oaspeți care deschid ușa unei camere de hotel cu telefonul, într-un hol modern",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Fiecare oaspete primește pe telefon o invitație limitată în timp și deschide poarta, ușa sau parcarea din aplicația WIFIGATE. Accesul începe la check-in și expiră automat la check-out, fără predarea cheilor, a cardurilor sau a codurilor."
         },
         {
-          "question": "Poate fi creat automat accesul oaspeților din rezervări?",
-          "answer": "Da. Cu WIFIGATE Host și API-ul WIFIGATE, o rezervare confirmată poate crea automat accesul oaspetelui, în funcție de datele și orele sejurului."
+          "question": "Cum trimit o invitație unui oaspete?",
+          "answer": "În aplicația WIFIGATE, alegeți intrarea și setați datele și orele șederii. Apoi trimiteți o invitație privată legată de numărul de telefon al oaspetelui sau distribuiți un link public de invitație."
         },
         {
           "question": "Personalul de curățenie și cel de mentenanță pot avea acces propriu?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Este necesar un abonament pentru hoteluri și apartamente în regim hotelier?",
-          "answer": "Dispozitivul WIFIGATE nu are abonament lunar. WIFIGATE Host, automatizarea rezervărilor pentru hoteluri și apartamente în regim hotelier, este singura componentă oferită pe bază de abonament."
+          "answer": "Nu. Plătiți o dată pentru dispozitivul WIFIGATE. Nu există un abonament lunar și nu există nicio taxă suplimentară pentru a trimite invitații pentru oaspeți din aplicație."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "O permisiune separată pentru fiecare angajat",
-          "text": "O cheie sau o telecomandă rămasă la un fost angajat funcționează în continuare. O permisiune personală se activează în prima zi de lucru și expiră în ultima, fără încuietori de schimbat și fără echipamente de recuperat."
+          "text": "O cheie sau o telecomandă lăsată unui fost angajat continuă să funcționeze. Cu WIFIGATE, fiecare angajat are propriul acces: îl acordați în prima zi și îl revocați în ultima zi, fără încuietori de schimbat și fără echipament de colectat."
         },
         {
           "icon": "phone",
-          "title": "Deschideți fără să stați lângă rulou",
-          "text": "Deschiderea cu cheia vă obligă să stați lipit de punctul de comandă, cu mâinile ocupate și fără o vedere bună asupra zonei ruloului. Din telefon, totul se face de la o distanță mai sigură."
+          "title": "O vedere mai bună a ruloului",
+          "text": "Pentru a închide ruloul cu un comutator cu cheie, trebuie să stai lângă întrerupător și să ții cheia în loc în timp ce verifici dacă există copii sau obiecte în cale. Când folosiți telefonul, rămâneți în apropiere și închideți ruloul dintr-o poziție confortabilă, cu întreaga zonă la vedere."
         }
       ],
       "paragraph": "Rulourile firmelor și magazinelor sunt adesea acționate cu telecomenzi, chei, o cutie cu cheie exterioară sau comutatoare montate în afara spațiului. Astfel de soluții se pot pierde, pot rămâne la foști angajați, pot fi copiate sau pot deveni un punct de acces expus. În plus, deschiderea sau închiderea cu cheia vă obligă să stați aproape de punctul de comandă, cu cheia în mână și uneori fără o vedere bună asupra zonei ruloului. WIFIGATE mută controlul în aplicație și permite amplasarea controlului accesului pe o parte interioară, mai protejată, astfel încât să deschideți și să închideți mai comod, să gestionați permisiunile pentru angajați și furnizori și să depindeți mai puțin de chei, telecomenzi și puncte de acces expuse.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mai puține chei care pot fi copiate sau pierdute.",
-          "text": "O cheie rămasă la un fost angajat funcționează în continuare, în timp ce permisiunea de pe telefon expiră în ultima lui zi de lucru.",
+          "text": "O cheie poate fi copiată, pierdută sau niciodată returnată. Accesul la telefon este personal și îl revocați printr-o atingere.",
           "tags": [
             "Fără schimbarea încuietorii",
             "Nimic de recuperat"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Control mai comod. O vedere mai bună.",
-          "text": "Acționați ruloul din telefon, de la o distanță mai sigură, în loc să stați lipit de punctul de comandă cu cheia în mână.",
+          "title": "Operare ușoară cu o vedere clară",
+          "text": "Utilizați telefonul dintr-o poziție confortabilă lângă ruloul. Păstrați toată zona obturatorului la vedere în timp ce îl acționați.",
           "tags": [
-            "Distanță mai sigură",
+            "Distanta confortabila",
             "Fără cheie în mână"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Da. Puteți acorda acces limitat în timp unui furnizor sau unui angajat temporar, iar accesul nu mai funcționează când expiră timpul."
         },
         {
-          "question": "Pentru ce afaceri este potrivit?",
-          "answer": "Pentru magazine, depozite, intrări de serviciu și orice afacere cu rulou electric care vrea mai puține chei, telecomenzi și puncte de acces expuse."
+          "question": "Pot să văd cine a deschis ruloul și când?",
+          "answer": "Da. Istoricul activității arată cine a acționat ruloul și când."
+        },
+        {
+          "question": "Trebuie să schimb ruloul sau motorul?",
+          "answer": "Nu. WIFIGATE se conectează la controlerul ruloului existent."
+        },
+        {
+          "question": "Pot deschide ruloul de la distanță?",
+          "answer": "Nu. Ruloul electric poate fi acționat din aplicația WIFIGATE doar când vă aflați în apropiere."
+        },
+        {
+          "question": "Are afacerea mea nevoie de o conexiune la internet sau Wi-Fi?",
+          "answer": "Nu. Deschiderea de pe telefon lângă rulou funcționează prin Bluetooth și nu depinde de internet."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mai puține coduri. Mai puține telecomenzi.",
-          "text": "Mai puțină dependență de tastaturi cu cod, chei și telecomenzi: intrarea în clădire se deschide din telefon.",
+          "text": "Deschideți intrarea în clădire de pe telefon fără o tastatură sau o cheie. Telecomenzile tale existente continuă să funcționeze.",
           "tags": [
             "Deschidere din telefon",
             "Telecomenzile rămân active"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Toate permisiunile clădirii, direct din telefon",
-          "text": "Gestionați din telefon o listă actualizată a tuturor permisiunilor de acces în clădire, iar fiecare permisiune are un nume.",
+          "title": "Gestionați accesul de oriunde",
+          "text": "Cu WIFIGATE Manager, utilizați aplicația sau tabloul de bord web pentru a adăuga un rezident, a revoca accesul sau a verifica istoricul accesului fără a vizita clădirea.",
           "tags": [
-            "Listă actualizată",
-            "Permisiuni nominale"
+            "Din aplicație",
+            "Din tabloul de bord web"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Un locatar trimite o invitație pentru oaspeți limitată în timp, cu indicațiile de sosire dintr-o atingere, fără să dezvăluie un cod permanent."
         },
         {
+          "question": "Cât timp este valabilă o invitație de invitat?",
+          "answer": "O invitație rapidă pentru curier poate fi valabilă între 15 minute și 24 de ore și expiră automat."
+        },
+        {
           "question": "Poate asociația de proprietari să vadă cine are acces?",
-          "answer": "Da. Asociația de proprietari sau firma de administrare gestionează lista permisiunilor, iar istoricul de acces afișează intrările, pentru transparență."
+          "answer": "Da. Asociația de proprietari sau compania de management poate vizualiza și gestiona o listă actualizată a permisiunilor de acces la clădiri. Fiecare permisiune are un nume."
+        },
+        {
+          "question": "Pot să văd cine a intrat în clădire?",
+          "answer": "Da. Istoricul accesului arată asociația de proprietari sau societatea de management care a deschis intrarea și când."
         },
         {
           "question": "Înlocuiește WIFIGATE codul comun al clădirii?",
           "answer": "Elimină nevoia de a împărți un singur cod: fiecare locatar are o permisiune personală, iar oaspeții primesc acces temporar în locul codului clădirii."
+        },
+        {
+          "question": "Vor mai funcționa telecomenzile existente?",
+          "answer": "Da. Puteți deschide intrarea de pe telefon și puteți continua să utilizați telecomenzile existente ca de obicei."
+        },
+        {
+          "question": "Ce se întâmplă când un rezident se mută sau se mută un nou rezident?",
+          "answer": "Revocați accesul fostului rezident dintr-o singură apăsare și acordați acces noului rezident în ziua mutării. Nu este nevoie să schimbați codul sau să colectați telecomenzi și chei."
+        },
+        {
+          "question": "Intrarea are nevoie de conexiune la internet?",
+          "answer": "Nu*. Deschiderea de pe telefonul tău lângă intrare funcționează prin Bluetooth și nu depinde de accesul la internet. *Cu WIFIGATE Manager, controlerul WIFIGATE de la intrare se conectează la Wi-Fi, astfel încât să puteți gestiona clădirea din tabloul de bord web. Deschiderea locală de pe telefon funcționează în continuare prin Bluetooth."
+        },
+        {
+          "question": "Este deschiderea automată (Auto Open) disponibilă pentru fiecare rezident?",
+          "answer": "Asociația de proprietari, compania de management sau administratorii decid ce rezidenți primesc Auto Open. Rezidenții cu această permisiune pot intra cu telefonul încă în buzunar."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Un angajat vine, un angajat pleacă",
-          "text": "Angajarea și plecarea unui angajat înseamnă o singură acțiune în listă, nu un ciclu de ecusoane emise, ecusoane recuperate și încuietori schimbate. Permisiunea se activează și expiră la datele pe care le stabiliți."
+          "text": "Incorporarea și debarcarea efectuează o singură acțiune pe o listă, nu o rundă de emitere de insigne, colectare de insigne și schimbarea încuietorilor. Accesul este acordat și eliminat în aplicație."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Permisiune permanentă. Pentru fiecare angajat.",
-          "text": "Angajații și echipele primesc pe telefon o permisiune personală și permanentă, începând cu data pe care o stabiliți.",
+          "text": "Angajații și echipele au acces personal, permanent pe telefonul lor.",
           "visual": {
             "type": "roster",
             "heading": "Echipa biroului",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Utilizatori și permisiuni. Totul în ordine.",
-          "text": "Angajarea și plecarea unui angajat înseamnă o singură acțiune în listă, iar permisiunea expiră la data pe care o stabiliți.",
+          "text": "Onboarding și offboarding efectuează o singură acțiune pe listă, iar când cineva pleacă, îi eliminați accesul în aplicație.",
           "tags": [
             "Angajare",
             "Încetarea contractului"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Uși de intrare și încuietori magnetice pentru firme",
       "title": "Codul de intrare al firmei nu ar trebui să treacă din mână în mână!",
-      "heroLead": "Un cod fix dat angajaților, furnizorilor și tehnicienilor poate rămâne la cei care nu mai trebuie să intre. Oferiți fiecăruia o permisiune de deschidere personală, limitată în timp, prin încuietoarea electrică sau magnetică deja montată pe ușă.",
+      "heroLead": "Un cod permanent dat angajaților, vânzătorilor și tehnicienilor poate rămâne cu persoanele care nu mai trebuie să intre. Oferiți angajaților acces personal, iar vânzătorilor și tehnicienilor o invitație limitată în timp, prin încuietoarea electrică sau magnetică aflată deja pe ușa dumneavoastră.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Acces temporar pentru un furnizor sau un tehnician",
-          "text": "Pentru furnizorul care vine dimineața să descarce marfa, pentru curățenia de seară, pentru tehnicianul care vine o singură dată și pentru curierul care are nevoie de cinci minute: fiecare primește o permisiune pentru intervalul lui, care apoi se închide singură. Proprietarul nu mai trebuie să vină special sau să răspundă la telefon ca să deschidă ușa."
+          "text": "Un tehnician care vine pentru o zi, un vânzător care descarcă mărfuri, un curier care are nevoie de cinci minute: fiecare primește o invitație pentru propria fereastră de timp. Proprietarul nu trebuie să intre special sau să ia un telefon pentru a deschide ușa."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Baze sportive",
       "title": "Codul de intrare în bază nu trebuie să circule pe grupul de WhatsApp!",
-      "heroLead": "Un cod comun care trece între abonați, antrenori și oaspeți continuă să deschidă și când n-ar mai trebui. Oferiți fiecăruia o permisiune de acces personală, potrivită cu programul și cu perioada abonamentului, care se închide când nu mai este nevoie de ea.",
+      "heroLead": "Un cod partajat transmis între membri, antrenori și oaspeți continuă să deschidă ușa chiar și atunci când nu ar trebui. Oferiți fiecărui membru acces personal și invitaților o invitație pentru orele pe care le alegeți. Când accesul nu mai este necesar, eliminați-l din aplicație.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Accesul se activează odată cu rezervarea",
-          "text": "Cine a rezervat un teren pentru o anumită oră primește o permisiune care se activează la ora respectivă și se închide la final. Nimeni nu trebuie să aștepte la poartă ca să deschidă."
+          "title": "O invitație pentru orele de judecată",
+          "text": "Cine rezervă un tribunal pentru o oră dată primește o invitație pentru acele ore. Nimeni nu trebuie să aștepte la poartă pentru a le lăsa să intre."
         },
         {
           "icon": "users",
-          "title": "Abonatul, antrenorul și oaspetele nu sunt același lucru",
-          "text": "Fiecare tip de utilizator are propria permisiune: abonatul permanent, antrenorul care vine în anumite zile și oaspetele ocazional. Toți pe o singură listă, fără vreo cheie care să treacă din mână în mână."
+          "title": "Membri și antrenori cu acces permanent, invitați pe invitație",
+          "text": "Membrii obișnuiți, antrenorii și personalul sunt gestionați pe o singură listă, iar oaspeții primesc o invitație pentru orele pe care le alegeți. Fără chei schimbând mâinile."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Când fluxul de oameni se schimbă pe parcursul zilei, evidența intrărilor ajută operațiunile, contribuie la lămurirea incidentelor și confirmă că baza a fost închisă la sfârșitul zilei."
         }
       ],
-      "paragraph": "Bazele sportive, terenurile de padel și de tenis, sălile de fitness și complexele de antrenament trebuie să gestioneze accesul abonaților, antrenorilor, echipelor și oaspeților în funcție de program, rezervări și evenimente. WIFIGATE vă permite să oferiți acces temporar sau permanent din telefon, să depindeți mai puțin de o cheie sau de un cod comun și să îmbunătățiți experiența de intrare a utilizatorilor, mai ales în complexele în care fluxul de oameni se schimbă pe parcursul zilei.",
+      "paragraph": "Facilitățile sportive, terenurile de padel, terenurile de tenis, sălile de sport și centrele de antrenament trebuie să gestioneze accesul membrilor, antrenorilor, echipelor și oaspeților. WIFIGATE vă permite să acordați acces temporar sau permanent de pe telefon, să vă bazați mai puțin pe o cheie sau un cod partajat și să îmbunătățiți experiența de intrare pentru utilizatori, în special la facilitățile în care traficul se schimbă pe parcursul zilei.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Rezervați un teren. Accesul se activează odată cu rezervarea.",
-          "text": "Cine a rezervat un teren pentru o anumită oră primește o permisiune care se activează la ora respectivă și se închide la final.",
+          "title": "Rezervați un tribunal. Trimiteți o invitație pentru programul său.",
+          "text": "Cine rezervă un tribunal pentru o oră dată primește o invitație pentru acele ore.",
           "tags": [
-            "Program",
-            "Rezervări",
-            "Permisiuni"
+            "Invitații invitați",
+            "Permisiuni",
+            "Evenimente programate"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Abonat, antrenor și oaspete. Fiecare cu propria permisiune.",
-          "text": "Abonații permanenți, antrenorii care vin în anumite zile, angajații și oaspeții ocazionali sunt gestionați pe o singură listă, fără vreo cheie care să treacă din mână în mână.",
+          "title": "Membri și antrenori cu acces permanent. Invitați prin invitație.",
+          "text": "Membrii obișnuiți, antrenorii și personalul sunt gestionați pe o singură listă, iar oaspeții primesc o invitație pentru orele pe care le alegeți. Fără chei schimbând mâinile.",
           "tags": [
             "Abonați",
             "Antrenori",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mai puține chei. Mai puține coduri comune.",
-          "text": "Un cod comun continuă să deschidă și când n-ar mai trebui, iar o permisiune personală se închide când nu mai este nevoie de ea.",
+          "text": "Un cod partajat continuă să deschidă ușa chiar și atunci când nu ar trebui, în timp ce accesul personal este eliminat în aplicație odată ce nu mai este necesar.",
           "tags": [
             "Permisiune personală"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Programul se schimbă? Și accesul.",
-          "text": "Evenimentele programate pot deschide în funcție de zile și ore, astfel încât accesul să se potrivească cu programul bazei.",
+          "text": "Evenimentele programate pot menține intrarea deschisă sau închisă pentru toată lumea în zilele și orele stabilite de dvs.",
           "tags": [
             "Evenimente programate",
             "Săptămânal sau unic"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Poate accesul să urmeze programul sau rezervările?",
-          "answer": "Da. Accesul poate fi acordat în funcție de program, rezervări sau permisiuni, iar evenimentele programate pot deschide în funcție de zile și ore."
+          "answer": "Da, în două moduri: evenimentele programate țin intrarea deschisă sau închisă pentru toată lumea în zilele și orele stabilite de tine, iar cel care rezervă o instanță primește o invitație pentru orele rezervate. Nu există ore separate pentru fiecare membru."
         },
         {
           "question": "Pot abonații, antrenorii și oaspeții să aibă acces diferit?",
-          "answer": "Da. Fiecare tip de utilizator are propria permisiune: abonatul permanent, antrenorul care vine în anumite zile sau oaspetele ocazional."
+          "answer": "Da. Membrii și antrenorii beneficiază de acces personal, permanent, care poate fi eliminat în orice moment, iar oaspeții primesc o invitație pentru orele pe care le alegeți."
         },
         {
           "question": "Pot vedea cine a fost în bază?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Spații de depozitare și boxe",
       "title": "Acces inteligent pentru spații de depozitare și boxe",
-      "heroLead": "Fiecare chiriaș deschide din telefon poarta incintei, ușa clădirii și propria boxă, doar în orele pe care le permiteți. Când se încheie închirierea, se încheie și accesul: fără chei de recuperat și fără coduri de schimbat.",
+      "heroLead": "Fiecare chiriaș deschide poarta clădirii, ușa clădirii și propriul dulap din telefon. Când se termină închirierea, le eliminați accesul în aplicație: fără chei de colectat, fără coduri de schimbat.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ore de acces stabilite de dumneavoastră",
-          "text": "Permiteți intrarea doar în programul incintei sau oferiți unui chiriaș un interval mai larg. O firmă de mutări sau un membru al familiei poate primi acces unic pentru o singură zi."
+          "title": "Programul de funcționare al instalației",
+          "text": "Utilizați evenimentele programate pentru a seta ore când intrarea este închisă pentru toată lumea. O persoană care se mută sau un membru al familiei poate primi o invitație pentru o singură zi."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Fiecare deschidere este înregistrată cu numele utilizatorului și ora, astfel încât o întrebare despre o vizită primește răspuns din istoricul de acces, nu din înregistrările camerelor de supraveghere."
         }
       ],
-      "paragraph": "Spațiile de depozitare și boxele se bazează de obicei pe coduri comune, tastaturi cu cod și chei fizice care sunt copiate, transmise din mână în mână și rareori schimbate. WIFIGATE mută accesul pe telefon: fiecare chiriaș are o permisiune personală pentru poarta incintei, intrarea în clădire și, acolo unde este instalată, pentru unitatea de depozitare sau boxa cu încuietoare electrică, limitată la orele pe care le alegeți și eliminată în momentul în care închirierea se încheie. Telefonul comunică direct cu dispozitivul de la fața locului, fără cartelă SIM sau conexiune la internet la ușă și fără abonament lunar pentru utilizarea obișnuită.",
+      "paragraph": "Spațiile de depozitare și vestiarele se bazează de obicei pe coduri partajate, tastaturi și chei fizice care sunt copiate, transmise și rareori schimbate. WIFIGATE mută accesul la telefon: fiecare chiriaș are acces personal la poarta unității, la intrarea în clădire și, acolo unde este instalată, o unitate de depozitare sau dulap încuiată electric. Când se termină închirierea, îl eliminați din aplicație. Telefonul comunică direct cu dispozitivul la fața locului, fără cartelă SIM sau conexiune la internet la ușă și fără abonament lunar pentru utilizare standard.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Închirierea se încheie. Și accesul.",
+          "title": "Închirierea se termină? Eliminați accesul.",
           "text": "Eliminați permisiunea în momentul în care contractul se încheie sau când o plată rămâne neachitată, fără chei de recuperat.",
           "tags": [
             "Final de contract",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ore de acces stabilite de dumneavoastră.",
-          "text": "Permiteți intrarea doar în programul incintei sau oferiți unui chiriaș un interval mai larg.",
+          "title": "Programul de funcționare al instalației.",
+          "text": "Utilizați evenimentele programate pentru a seta ore când intrarea este închisă pentru toată lumea.",
           "tags": [
             "Program",
-            "Interval personalizat"
+            "Evenimente programate"
           ]
         },
         {
           "icon": "send",
-          "title": "Acces unic. Pentru firme de mutări și familie.",
+          "title": "O invitație de o zi. Pentru mutări și familie.",
           "text": "O firmă de mutări sau un membru al familiei poate primi acces pentru o singură zi, fără cod comun și fără cheie.",
           "tags": [
             "Firme de mutări",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Control inteligent al accesului pentru depozite și boxe | WIFIGATE",
-      "seoDescription": "WIFIGATE oferă fiecărui chiriaș acces personal din telefon la poartă, uși și boxă, limitat la program, înregistrat în istoric și eliminat la finalul închirierii.",
+      "seoDescription": "WIFIGATE oferă fiecărui telefon de închiriere de depozitare sau dulap acces la poartă, uși și dulapul lor, înregistrat și detașabil în aplicație când se termină închirierea.",
       "imageAlt": "Femeie care deschide cu telefonul ușa unui spațiu de depozitare cu boxe și unități de depozitare",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Poate fi limitat accesul la program?",
-          "answer": "Da. Permiteți intrarea doar în timpul programului sau oferiți unui chiriaș un interval mai larg; firmele de mutări și membrii familiei pot primi acces unic."
+          "answer": "Parţial. Evenimentele programate pot seta ore când intrarea este închisă pentru toată lumea, dar un închiriat nu poate avea ore diferite de ceilalți. Mutătorii și membrii familiei pot primi o invitație pentru o singură zi."
         },
         {
           "question": "Ce se întâmplă când se încheie închirierea?",

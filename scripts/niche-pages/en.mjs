@@ -25,9 +25,7 @@ export default {
         {
           "icon": "invite",
           "title": "A personal entry link for every guest",
-          "text": "From the WIFIGATE app, send the guest personal access for the dates and times of the stay. No key cards to issue, and no keys to hand over.",
-          "ctaLabel": "Explore WIFIGATE Host",
-          "ctaHref": "/automation/"
+          "text": "From the WIFIGATE app, send the guest personal access for the dates and times of the stay. No key cards to issue, and no keys to hand over."
         },
         {
           "icon": "keyless",
@@ -35,7 +33,7 @@ export default {
           "text": "Nothing to program or hand over, no card left behind by the last guest, and no lockbox code making the rounds. The phone already in your guest's pocket is the only way in."
         }
       ],
-      "paragraph": "WIFIGATE lets hotels, vacation rentals (Airbnb), and resorts give guests a convenient, secure digital entry experience right from their phone.\nInstead of issuing magnetic key cards, handing over physical keys, or using lockboxes, access control becomes automatic.\nWith WIFIGATE Host, you can connect your booking system directly to the access system.\nOnce a booking is confirmed, this connection sends the guest a personal access pass.\nAccess activates right at check-in and ends automatically at checkout, with no manual steps, key handovers, or coordination by the front desk or hosts.",
+      "paragraph": "WIFIGATE lets hotels, vacation rentals (Airbnb), and resorts give guests a convenient, secure digital entry experience right from their phone.\nSend each guest an invitation from the WIFIGATE app instead of issuing key cards, handing over physical keys or using a key lockbox.\nChoose the dates and times of the stay. Access starts at the scheduled check-in time and expires automatically at checkout.",
       "benefits": [
         {
           "icon": "send",
@@ -113,10 +111,10 @@ export default {
         {
           "icon": "zap",
           "title": "Quick guest invite, in seconds.",
-          "text": "Need to let someone in right now? A quick guest invite works from the moment you send it, for anywhere from one minute to a full day.",
+          "text": "Need to let someone in now? A quick guest invitation is valid from the moment you send it and lasts from 15 minutes to 24 hours.",
           "tags": [
             "Starts now",
-            "Up to a day"
+            "Up to 24 hours"
           ]
         }
       ],
@@ -159,8 +157,8 @@ export default {
         },
         {
           "icon": "phone",
-          "title": "Open without standing at the shutter",
-          "text": "Opening with a key means standing right at the control point, hands full, with a poor view of the shutter. With a phone, you do it from a safer distance."
+          "title": "A better view of the roller shutter",
+          "text": "To close the roller shutter with a key switch, you have to stand next to the switch and hold the key in place while checking for children or objects in the way. When you use your phone, stay nearby and close the roller shutter from a comfortable position with the whole area in sight."
         }
       ],
       "paragraph": "Roller shutters at shops and businesses are often operated with remotes, keys, an outdoor key box, or switches mounted outside the premises. These can get lost, stay with former employees, be copied, or become an exposed access point. Opening or closing with a key also means standing right at the control point, key in hand, sometimes without a clear view of the shutter. WIFIGATE moves control into the app and puts access control on the more protected inside, so you can open and close more comfortably, manage permissions for employees and vendors, and rely less on keys, remotes, and exposed access points.",
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Easier control. A better view.",
-          "text": "Operate the shutter by phone from a safer distance, not at the control point with a key in hand.",
+          "title": "Easy operation with a clear view",
+          "text": "Use your phone from a comfortable position near the roller shutter. Keep the whole shutter area in view while operating it.",
           "tags": [
-            "Safer distance",
+            "Comfortable distance",
             "No key in hand"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Yes. You can share time-limited access with a vendor or temporary employee, and it stops working when the time is up."
         },
         {
-          "question": "Which businesses is it right for?",
-          "answer": "Shops, warehouses, service entrances, and any business with an electric roller shutter that wants fewer keys, remotes, and exposed access points."
+          "question": "Can I see who opened the roller shutter and when?",
+          "answer": "Yes. The activity history shows who operated the shutter and when."
+        },
+        {
+          "question": "Do I need to replace the shutter or the motor?",
+          "answer": "No. WIFIGATE connects to the existing shutter controller."
+        },
+        {
+          "question": "Can I open the shutter remotely?",
+          "answer": "No. The electric shutter can be operated from the WIFIGATE app only when you are near it."
+        },
+        {
+          "question": "Does my business need an internet or Wi-Fi connection?",
+          "answer": "No. Opening from your phone near the shutter works over Bluetooth and does not depend on the internet."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Fewer codes. Fewer remotes.",
-          "text": "Less reliance on keypads, keys and remotes: the building entrance opens from your phone.",
+          "text": "Open the building entrance from your phone without a keypad or a key. Your existing remote controls continue to work.",
           "tags": [
             "Opens by phone",
             "Remotes still work"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "All building permissions, right from your phone",
-          "text": "From your phone, manage an up-to-date list of every entry permission in the building, each with a name.",
+          "title": "Manage access from anywhere",
+          "text": "With WIFIGATE Manager, use the app or web dashboard to add a resident, revoke access or check the access history without visiting the building.",
           "tags": [
-            "Up-to-date list",
-            "Every pass named"
+            "From the app",
+            "From the web dashboard"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "A resident sends a time-limited guest invite with the arrival directions in one tap, without exposing a permanent code."
         },
         {
+          "question": "How long is a guest invitation valid?",
+          "answer": "A quick courier invitation can be valid for 15 minutes to 24 hours and expires automatically."
+        },
+        {
           "question": "Can the HOA see who has access?",
-          "answer": "Yes. The HOA or management company manages the list of permissions, and the access history shows every entry for transparency."
+          "answer": "Yes. The building committee or management company can view and manage an up-to-date list of building access permissions. Each permission has a name."
+        },
+        {
+          "question": "Can I see who entered the building?",
+          "answer": "Yes. The access history shows the building committee or management company who opened the entrance and when."
         },
         {
           "question": "Does WIFIGATE replace the shared building code?",
           "answer": "It removes the need to share one code: each resident has personal access, and guests get temporary access instead of the building code."
+        },
+        {
+          "question": "Will the existing remote controls still work?",
+          "answer": "Yes. You can open the entrance from your phone and continue using the existing remote controls as usual."
+        },
+        {
+          "question": "What happens when a resident moves out or a new resident moves in?",
+          "answer": "Revoke the former resident's access in one tap and give the new resident access on move-in day. There is no need to change the code or collect remotes and keys."
+        },
+        {
+          "question": "Does the entrance need an internet connection?",
+          "answer": "No*. Opening from your phone near the entrance works over Bluetooth and does not depend on internet access. *With WIFIGATE Manager, the WIFIGATE controller at the entrance connects to Wi-Fi so you can manage the building from the web dashboard. Local opening from the phone still works over Bluetooth."
+        },
+        {
+          "question": "Is automatic opening (Auto Open) available to every resident?",
+          "answer": "The building committee, management company or admins decide which residents get Auto Open. Residents with this permission can enter with their phone still in their pocket."
         }
       ]
     },

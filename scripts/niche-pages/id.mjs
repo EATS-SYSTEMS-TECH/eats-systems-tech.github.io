@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host menghubungkan pemesanan dengan pintu masuk",
-          "text": "Dengan WIFIGATE Host, konfirmasi pemesanan di sistem hotel atau apartemen sewa Anda otomatis membuat izin masuk dan mengirimkannya ke tamu. Tanpa menyalin data, tanpa menerbitkan kartu, dan tanpa langkah manual di antaranya.",
-          "ctaLabel": "Jelajahi WIFIGATE Host",
-          "ctaHref": "/id/automation/"
+          "title": "Tautan entri pribadi untuk setiap tamu",
+          "text": "Gunakan aplikasi WIFIGATE untuk mengirimkan tautan undangan kepada tamu mengenai tanggal dan waktu menginap mereka. Tidak ada kartu kunci untuk dikeluarkan atau kunci untuk diserahkan."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Tidak ada yang perlu diprogram atau diserahkan, tidak ada kartu yang tertinggal dari tamu sebelumnya, dan tidak ada kode kotak kunci yang beredar. Ponsel yang sudah ada di saku tamu menjadi satu-satunya kunci masuk."
         }
       ],
-      "paragraph": "WIFIGATE memungkinkan hotel, apartemen sewa (Airbnb), dan resor memberikan pengalaman masuk digital yang praktis dan aman langsung dari ponsel tamu.\nAlih-alih repot menerbitkan kartu magnetik, menyerahkan kunci fisik, atau memakai kotak kunci (lockbox), kontrol akses berjalan otomatis.\nMelalui WIFIGATE Host, sistem pemesanan Anda dapat dihubungkan langsung ke sistem akses.\nBerkat koneksi ini, setelah pemesanan dikonfirmasi, tamu menerima izin masuk pribadi.\nIzin aktif tepat pada jam check-in dan berakhir otomatis saat check-out, tanpa campur tangan manual, serah terima kunci, atau koordinasi dari staf resepsionis maupun tuan rumah.",
+      "paragraph": "WIFIGATE memungkinkan hotel, apartemen sewa (Airbnb), dan resor memberikan pengalaman masuk digital yang praktis dan aman langsung dari ponsel tamu.\nKirimkan undangan kepada setiap tamu dari aplikasi WIFIGATE alih-alih mengeluarkan kartu kunci, menyerahkan kunci fisik, atau menggunakan kotak kunci.\nPilih tanggal dan waktu menginap. Akses dimulai pada waktu check-in yang dijadwalkan dan berakhir secara otomatis saat checkout.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Pemesanan dikonfirmasi. Akses segera menyusul.",
-          "text": "Dengan WIFIGATE Host, konfirmasi pemesanan otomatis membuat izin masuk pribadi dan mengirimkannya ke tamu.",
+          "title": "Undangan tamu terkirim. Akses sedang dalam perjalanan.",
+          "text": "Setelah pemesanan dikonfirmasi, kirimkan tautan masuk pribadi ke tamu Anda dari aplikasi WIFIGATE.",
           "tags": [
             "Hotel",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Otomatisasi penuh dengan WIFIGATE Host.",
-          "text": "WIFIGATE Host menghubungkan sistem pemesanan Anda ke sistem akses, tanpa menyalin data, tanpa menerbitkan kartu, dan tanpa langkah manual.",
+          "title": "Undangan tamu cepat dalam hitungan detik",
+          "text": "Perlu mengizinkan seseorang masuk sekarang? Undangan tamu cepat berlaku sejak Anda mengirimkannya dan berlangsung dari 15 menit hingga 24 jam.",
           "tags": [
-            "Sistem pemesanan",
-            "Koneksi API"
+            "Segera dimulai",
+            "Hingga 24 jam"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Akses Tamu Digital untuk Hotel, Airbnb, dan Resor",
-      "seoDescription": "WIFIGATE membantu hotel, Airbnb, dan resor mengelola akses tamu digital otomatis dengan WIFIGATE Host: izin pribadi per pemesanan, tanpa kunci, kartu, atau lockbox.",
+      "seoDescription": "WIFIGATE memungkinkan hotel, tuan rumah Airbnb, dan resor memberikan setiap tamu akses digital pribadi di ponsel mereka tanpa kunci, kartu kunci, atau kotak kunci.",
       "imageAlt": "Tamu membuka pintu kamar hotel dengan ponsel di lorong modern",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Setiap tamu menerima undangan berbatas waktu di ponselnya dan membuka gerbang, pintu, atau parkir dari aplikasi WIFIGATE. Akses dimulai saat check-in dan berakhir otomatis saat check-out, tanpa menyerahkan kunci, kartu, atau kode."
         },
         {
-          "question": "Apakah akses tamu bisa dibuat otomatis dari pemesanan?",
-          "answer": "Bisa. Dengan WIFIGATE Host dan API WIFIGATE, pemesanan yang dikonfirmasi dapat membuat akses tamu secara otomatis, sesuai tanggal dan jam menginap."
+          "question": "Bagaimana cara mengirim undangan ke tamu?",
+          "answer": "Di aplikasi WIFIGATE, pilih pintu masuk dan atur tanggal dan waktu menginap. Kemudian kirimkan undangan pribadi yang diikatkan ke nomor telepon tamu, atau bagikan tautan undangan publik."
         },
         {
           "question": "Apakah petugas kebersihan dan pemeliharaan bisa mendapat akses sendiri?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Apakah hotel dan apartemen sewa memerlukan langganan?",
-          "answer": "Perangkat WIFIGATE tidak memerlukan langganan bulanan. WIFIGATE Host, otomatisasi pemesanan untuk hotel dan apartemen sewa, adalah satu-satunya bagian yang ditawarkan dengan langganan."
+          "answer": "Tidak. Anda membayar satu kali untuk perangkat WIFIGATE. Tidak ada langganan bulanan dan tidak ada biaya tambahan untuk mengirim undangan tamu dari aplikasi."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Izin terpisah untuk setiap karyawan",
-          "text": "Kunci atau remote yang masih dipegang mantan karyawan tetap berfungsi. Izin pribadi aktif pada hari pertama dan berakhir pada hari terakhir, tanpa mengganti kunci dan tanpa menarik kembali perangkat."
+          "text": "Kunci atau remote yang masih dipegang mantan karyawan tetap berfungsi. Dengan WIFIGATE, setiap karyawan memiliki aksesnya sendiri: Anda memberikannya pada hari pertama dan mencabutnya pada hari terakhir, tanpa kunci yang perlu diubah dan tidak ada peralatan yang perlu diambil."
         },
         {
           "icon": "phone",
-          "title": "Buka tanpa harus berdiri di depan rolling door",
-          "text": "Membuka dengan kunci mengharuskan Anda berdiri tepat di titik kendali, dengan tangan penuh dan pandangan terbatas ke area rolling door. Dari ponsel, semuanya bisa dilakukan dari jarak yang lebih aman."
+          "title": "Tampilan rana rol yang lebih baik",
+          "text": "Untuk menutup penutup rol dengan sakelar kunci, Anda harus berdiri di samping sakelar dan menahan kunci di tempatnya sambil memeriksa apakah ada anak-anak atau benda yang menghalangi. Saat Anda menggunakan ponsel, tetaplah berada di dekatnya dan tutup penutup rol dari posisi yang nyaman dengan seluruh area terlihat."
         }
       ],
       "paragraph": "Rolling door di tempat usaha dan toko sering dioperasikan dengan remote, kunci, kotak kunci eksternal, atau sakelar yang berada di luar tempat usaha. Solusi seperti ini bisa hilang, tetap dipegang mantan karyawan, digandakan, atau menjadi titik akses yang rawan. Selain itu, membuka atau menutup dengan kunci berarti berdiri dekat titik kendali sambil memegang kunci, dan terkadang tanpa pandangan yang nyaman ke area rolling door. WIFIGATE memindahkan kendali ke aplikasi dan menempatkan kontrol akses di sisi dalam yang lebih terlindungi, sehingga Anda dapat membuka dan menutup dengan lebih nyaman, mengelola izin untuk karyawan dan pemasok, serta mengurangi ketergantungan pada kunci, remote, dan titik akses yang rawan.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Lebih sedikit kunci yang bisa digandakan atau hilang.",
-          "text": "Kunci yang masih dipegang mantan karyawan tetap berfungsi, sedangkan izin di ponsel berakhir pada hari terakhirnya bekerja.",
+          "text": "Kunci dapat disalin, hilang, atau tidak pernah dikembalikan. Akses telepon bersifat pribadi, dan Anda mencabutnya dengan satu ketukan.",
           "tags": [
             "Tanpa ganti kunci",
             "Tanpa menarik perangkat"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Kendali lebih nyaman. Pandangan lebih baik.",
-          "text": "Operasikan rolling door lewat ponsel dari jarak yang lebih aman, alih-alih berdiri tepat di titik kendali dengan kunci di tangan.",
+          "title": "Pengoperasian yang mudah dengan pandangan yang jelas",
+          "text": "Gunakan ponsel Anda dari posisi yang nyaman di dekat penutup rol. Jaga seluruh area rana tetap terlihat saat mengoperasikannya.",
           "tags": [
-            "Jarak lebih aman",
+            "Jarak yang nyaman",
             "Tanpa kunci di tangan"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Bisa. Anda dapat membagikan akses berbatas waktu kepada pemasok atau pekerja sementara, dan akses itu berhenti berfungsi saat waktunya habis."
         },
         {
-          "question": "Cocok untuk usaha apa saja?",
-          "answer": "Toko, gudang, pintu servis, dan usaha apa pun dengan rolling door listrik yang ingin mengurangi kunci, remote, dan titik akses yang rawan."
+          "question": "Dapatkah saya melihat siapa yang membuka rolling door dan kapan?",
+          "answer": "Ya. Riwayat aktivitas menunjukkan siapa yang mengoperasikan rolling door dan kapan."
+        },
+        {
+          "question": "Apakah saya perlu mengganti rolling door atau motornya?",
+          "answer": "Tidak. WIFIGATE terhubung ke pengontrol rolling door yang ada."
+        },
+        {
+          "question": "Bisakah saya membuka rolling door dari jarak jauh?",
+          "answer": "Tidak. Rolling door elektrik hanya dapat dioperasikan dari aplikasi WIFIGATE saat Anda berada di dekatnya."
+        },
+        {
+          "question": "Apakah bisnis saya memerlukan koneksi internet atau Wi-Fi?",
+          "answer": "Tidak. Pembukaan dari ponsel Anda di dekat rolling door berfungsi melalui Bluetooth dan tidak bergantung pada internet."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Lebih sedikit kode. Lebih sedikit remote.",
-          "text": "Lebih sedikit ketergantungan pada keypad, kunci, dan remote: pintu masuk gedung dibuka dari ponsel.",
+          "text": "Buka pintu masuk gedung dari ponsel Anda tanpa keypad atau kunci. Kendali jarak jauh Anda yang ada akan tetap berfungsi.",
           "tags": [
             "Dibuka dari ponsel",
             "Remote tetap berfungsi"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Semua izin gedung, langsung dari ponsel",
-          "text": "Kelola daftar terkini semua izin masuk gedung dari ponsel, dan setiap izin memiliki nama.",
+          "title": "Kelola akses dari mana saja",
+          "text": "Dengan WIFIGATE Manager, gunakan aplikasi atau dasbor web untuk menambahkan penghuni, mencabut akses, atau memeriksa riwayat akses tanpa mengunjungi gedung.",
           "tags": [
-            "Daftar terkini",
-            "Setiap izin bernama"
+            "Dari aplikasi",
+            "Dari dasbor web"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Penghuni mengirim undangan tamu berbatas waktu, lengkap dengan petunjuk arah dalam satu ketukan, tanpa membuka kode permanen."
         },
         {
+          "question": "Berapa lama berlakunya undangan tamu?",
+          "answer": "Undangan cepat untuk kurir dapat berlaku selama 15 menit hingga 24 jam dan kedaluwarsa secara otomatis."
+        },
+        {
           "question": "Apakah pengurus gedung bisa melihat siapa yang memiliki akses?",
-          "answer": "Bisa. Pengurus gedung atau perusahaan pengelola mengatur daftar izin, dan riwayat akses menampilkan setiap akses masuk demi transparansi."
+          "answer": "Ya. Komite bangunan atau perusahaan pengelola dapat melihat dan mengelola daftar izin akses gedung terkini. Setiap izin memiliki nama."
+        },
+        {
+          "question": "Bisakah saya melihat siapa yang memasuki gedung?",
+          "answer": "Ya. Riwayat akses menunjukkan panitia gedung atau perusahaan pengelola yang membuka pintu masuk dan kapan."
         },
         {
           "question": "Apakah WIFIGATE menggantikan kode bersama gedung?",
           "answer": "WIFIGATE menghilangkan kebutuhan berbagi satu kode: setiap penghuni memiliki izin pribadi, dan tamu mendapat akses sementara sebagai pengganti kode gedung."
+        },
+        {
+          "question": "Akankah kendali jarak jauh yang ada masih berfungsi?",
+          "answer": "Ya. Anda dapat membuka pintu masuk dari ponsel Anda dan terus menggunakan remote control yang ada seperti biasa."
+        },
+        {
+          "question": "Apa yang terjadi jika seorang penduduk pindah atau ada penduduk baru yang pindah?",
+          "answer": "Cabut akses mantan penghuni dalam satu ketukan dan berikan akses kepada penghuni baru pada hari pindah. Tidak perlu mengubah kode atau mengumpulkan remote dan kunci."
+        },
+        {
+          "question": "Apakah pintu masuknya memerlukan koneksi internet?",
+          "answer": "TIDAK*. Membuka dari ponsel Anda di dekat pintu masuk berfungsi melalui Bluetooth dan tidak bergantung pada akses internet. *Dengan WIFIGATE Manager, pengontrol WIFIGATE di pintu masuk terhubung ke Wi-Fi sehingga Anda dapat mengelola gedung dari dasbor web. Pembukaan lokal dari telepon masih berfungsi melalui Bluetooth."
+        },
+        {
+          "question": "Apakah pembukaan otomatis (Auto Open) tersedia untuk setiap penduduk?",
+          "answer": "Panitia gedung, perusahaan pengelola, atau admin memutuskan penghuni mana yang mendapatkan Auto Open. Warga dengan izin ini bisa masuk dengan ponsel masih di saku."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Ada yang bergabung, ada yang keluar",
-          "text": "Menambah atau melepas karyawan cukup satu tindakan di daftar, bukan urusan menerbitkan kartu, menarik kartu, dan mengganti kunci. Izin aktif dan berakhir pada tanggal yang Anda tetapkan."
+          "text": "Orientasi dan offboarding mengambil satu tindakan dalam daftar, bukan serangkaian penerbitan lencana, pengumpulan lencana, dan penggantian kunci. Akses diberikan dan dihapus di aplikasi."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Izin permanen. Untuk setiap karyawan.",
-          "text": "Karyawan dan tim mendapat izin pribadi yang permanen di ponsel, mulai dari tanggal yang Anda tetapkan.",
+          "text": "Karyawan dan tim mendapatkan akses pribadi dan permanen di ponsel mereka.",
           "visual": {
             "type": "roster",
             "heading": "Tim kantor",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Pengguna dan izin. Semuanya teratur.",
-          "text": "Menambah atau melepas karyawan cukup dengan satu tindakan di daftar, dan izin berakhir pada tanggal yang Anda tetapkan.",
+          "text": "Orientasi dan offboarding mengambil satu tindakan dalam daftar, dan ketika seseorang keluar, Anda menghapus akses mereka di aplikasi.",
           "tags": [
             "Karyawan baru",
             "Akhir masa kerja"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Pintu Masuk dan Kunci Magnetik untuk Usaha",
       "title": "Kode pintu usaha Anda tidak seharusnya berpindah dari tangan ke tangan!",
-      "heroLead": "Kode permanen yang diberikan kepada karyawan, pemasok, dan teknisi bisa tetap dipegang orang yang sudah tidak perlu masuk. Beri setiap orang izin pribadi berbatas waktu untuk membuka pintu, melalui kunci elektrik atau magnetik yang sudah terpasang.",
+      "heroLead": "Kode permanen yang diberikan kepada karyawan, vendor, dan teknisi dapat tetap dimiliki oleh orang yang tidak perlu lagi masuk. Berikan akses pribadi kepada karyawan, dan undangan terbatas waktu kepada vendor dan teknisi, melalui kunci listrik atau magnet yang sudah ada di pintu Anda.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Akses sementara untuk pemasok atau teknisi",
-          "text": "Pemasok yang datang pagi untuk membongkar barang, petugas kebersihan yang datang malam, teknisi yang datang sekali, dan kurir yang butuh lima menit: masing-masing mendapat izin untuk rentang waktunya sendiri, yang berakhir dengan sendirinya. Pemilik tidak perlu datang khusus atau menerima telepon untuk membukakan pintu."
+          "text": "Teknisi yang datang satu hari, vendor yang membongkar barang, kurir yang membutuhkan waktu lima menit: masing-masing mendapat undangan untuk jangka waktu masing-masing. Pemiliknya tidak perlu datang khusus atau menerima telepon untuk membukakan pintu."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Fasilitas Olahraga",
       "title": "Kode masuk fasilitas Anda tidak seharusnya beredar di grup WhatsApp!",
-      "heroLead": "Kode bersama yang beredar di antara anggota, pelatih, dan tamu tetap bisa membuka pintu meski seharusnya sudah tidak berlaku. Beri setiap orang izin pribadi yang sesuai dengan jam operasional dan masa keanggotaan, dan berakhir saat tidak lagi dibutuhkan.",
+      "heroLead": "Kode bersama yang disampaikan di antara anggota, pelatih, dan tamu terus membuka pintu meskipun seharusnya tidak. Berikan akses pribadi kepada setiap anggota, dan undangan kepada tamu untuk jam yang Anda pilih. Jika akses tidak lagi diperlukan, hapus akses tersebut di aplikasi.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Akses aktif sesuai pemesanan",
-          "text": "Siapa pun yang memesan lapangan untuk jam tertentu mendapat izin yang aktif pada jam itu dan berakhir saat jam itu selesai. Tidak ada yang perlu menunggu di gerbang untuk membukakan pintu."
+          "title": "Undangan untuk jam sidang",
+          "text": "Siapa pun yang memesan sidang untuk jam tertentu mendapat undangan tamu untuk jam tersebut. Tidak ada yang perlu menunggu di gerbang untuk mengizinkan mereka masuk."
         },
         {
           "icon": "users",
-          "title": "Anggota, pelatih, dan tamu itu berbeda",
-          "text": "Setiap jenis pengguna mendapat izinnya sendiri: anggota tetap, pelatih yang datang pada hari tertentu, dan tamu sekali datang. Semuanya dalam satu daftar, tanpa kunci yang berpindah tangan."
+          "title": "Anggota dan pelatih dengan akses permanen, tamu melalui undangan",
+          "text": "Anggota reguler, pelatih, dan staf dikelola dalam satu daftar, dan para tamu mendapat undangan untuk jam kerja yang Anda pilih. Tidak ada kunci yang berpindah tangan."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Saat jumlah pengunjung berubah sepanjang hari, catatan akses masuk membantu operasional, memudahkan penelusuran insiden, dan memastikan lokasi sudah terkunci di akhir hari."
         }
       ],
-      "paragraph": "Fasilitas olahraga, lapangan padel, lapangan tenis, pusat kebugaran, dan kompleks latihan perlu mengelola akses untuk anggota, pelatih, staf, dan tamu sesuai jam operasional, pemesanan, dan acara. WIFIGATE memungkinkan Anda memberikan akses sementara atau permanen dari ponsel, mengurangi ketergantungan pada kunci atau kode bersama, dan meningkatkan pengalaman masuk bagi pengguna, terutama di kompleks yang jumlah pengunjungnya berubah sepanjang hari.",
+      "paragraph": "Fasilitas olahraga, lapangan padel, lapangan tenis, pusat kebugaran, dan pusat pelatihan perlu mengelola akses bagi anggota, pelatih, tim, dan tamu. WIFIGATE memungkinkan Anda memberikan akses sementara atau permanen dari ponsel Anda, tidak terlalu bergantung pada kunci atau kode bersama, dan meningkatkan pengalaman masuk bagi pengguna, terutama di fasilitas dengan lalu lintas yang berubah-ubah sepanjang hari.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Pesan lapangan. Akses aktif sesuai pemesanan.",
-          "text": "Siapa pun yang memesan lapangan untuk jam tertentu mendapat izin yang aktif pada jam itu dan berakhir saat jam itu selesai.",
+          "title": "Pesan pengadilan. Kirim undangan untuk jam kerjanya.",
+          "text": "Siapa pun yang memesan sidang untuk jam tertentu mendapat undangan tamu untuk jam tersebut.",
           "tags": [
-            "Jam operasional",
-            "Pemesanan",
-            "Izin"
+            "Undangan tamu",
+            "Izin",
+            "Acara terjadwal"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Anggota, pelatih, dan tamu. Masing-masing dengan izinnya sendiri.",
-          "text": "Anggota tetap, pelatih yang datang pada hari tertentu, staf, dan tamu sekali datang dikelola dalam satu daftar, tanpa kunci yang berpindah tangan.",
+          "title": "Anggota dan pelatih dengan akses permanen. Tamu berdasarkan undangan.",
+          "text": "Anggota reguler, pelatih, dan staf dikelola dalam satu daftar, dan para tamu mendapat undangan untuk jam kerja yang Anda pilih. Tidak ada kunci yang berpindah tangan.",
           "tags": [
             "Anggota",
             "Pelatih",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Lebih sedikit kunci. Lebih sedikit kode bersama.",
-          "text": "Kode bersama tetap bisa membuka meski seharusnya sudah tidak berlaku, sedangkan izin pribadi berakhir saat tidak dibutuhkan lagi.",
+          "text": "Kode bersama terus membuka pintu meskipun tidak seharusnya, sementara akses pribadi dihapus di aplikasi setelah tidak diperlukan lagi.",
           "tags": [
             "Izin pribadi"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Jam operasional berubah? Akses pun ikut.",
-          "text": "Acara terjadwal bisa membuka sesuai hari dan jam, sehingga akses mengikuti jam operasional fasilitas.",
+          "text": "Acara terjadwal dapat membuat pintu masuk tetap terbuka atau tertutup untuk semua orang pada hari dan jam yang Anda tentukan.",
           "tags": [
             "Acara terjadwal",
             "Mingguan atau satu kali"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Bisakah akses disesuaikan dengan jam operasional atau pemesanan?",
-          "answer": "Bisa. Akses dapat diberikan berdasarkan jam operasional, pemesanan, atau izin, dan jadwal otomatis dapat membuka sesuai hari dan jam."
+          "answer": "Ya, dalam dua cara: acara terjadwal membuat pintu masuk tetap terbuka atau tertutup untuk semua orang pada hari dan jam yang Anda tetapkan, dan siapa pun yang memesan sidang mendapat undangan tamu untuk jam yang dipesan. Tidak ada jam terpisah untuk setiap anggota."
         },
         {
           "question": "Bisakah anggota, pelatih, dan tamu mendapat akses berbeda?",
-          "answer": "Bisa. Setiap jenis pengguna mendapat izin sendiri: anggota tetap, pelatih yang datang pada hari tertentu, atau tamu sekali datang."
+          "answer": "Ya. Anggota dan pelatih mendapatkan akses pribadi dan permanen yang dapat dihapus kapan saja, dan tamu mendapatkan undangan untuk jam yang Anda pilih."
         },
         {
           "question": "Bisakah saya melihat siapa yang berada di lokasi?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Ruang Penyimpanan dan Loker",
       "title": "Akses Cerdas untuk Ruang Penyimpanan dan Loker",
-      "heroLead": "Setiap penyewa membuka gerbang lokasi, pintu gedung, dan lokernya sendiri dari ponsel, hanya pada jam yang Anda izinkan. Saat masa sewa berakhir, aksesnya ikut berakhir: tanpa kunci yang harus ditarik dan tanpa kode yang harus diganti.",
+      "heroLead": "Setiap penyewa membuka gerbang fasilitas, pintu gedung, dan lokernya sendiri dari ponselnya. Saat masa sewa berakhir, Anda menghapus akses mereka di aplikasi: tidak ada kunci untuk diambil, tidak ada kode untuk diubah.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Jam akses yang Anda tentukan",
-          "text": "Izinkan masuk hanya selama jam operasional lokasi, atau beri penyewa rentang waktu yang lebih luas. Jasa pindahan atau anggota keluarga bisa mendapat akses sekali pakai untuk satu hari."
+          "title": "Jam buka fasilitas",
+          "text": "Gunakan acara terjadwal untuk mengatur jam kapan pintu masuk ditutup untuk semua orang. Seorang mover atau anggota keluarga bisa mendapatkan undangan tamu untuk satu hari."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Setiap pembukaan tercatat dengan nama pengguna dan waktunya, sehingga pertanyaan tentang suatu kunjungan terjawab dari riwayat akses, bukan dari rekaman CCTV."
         }
       ],
-      "paragraph": "Lokasi penyimpanan dan ruang loker biasanya mengandalkan kode bersama, keypad, dan kunci fisik yang digandakan, berpindah tangan, dan jarang diganti. WIFIGATE memindahkan akses ke ponsel: setiap penyewa memiliki izin pribadi ke gerbang lokasi, pintu masuk gedung, dan, jika terpasang, unit penyimpanan atau loker dengan kunci elektrik, terbatas pada jam yang Anda pilih dan dihapus begitu masa sewa berakhir. Ponsel berkomunikasi langsung dengan perangkat di lokasi, tanpa kartu SIM atau koneksi internet di pintu, dan tanpa langganan bulanan untuk penggunaan standar.",
+      "paragraph": "Fasilitas penyimpanan dan ruang ganti biasanya bergantung pada kode bersama, papan tombol, dan kunci fisik yang disalin, diedarkan, dan jarang diubah. WIFIGATE memindahkan akses ke telepon: setiap penyewa mendapat akses pribadi ke gerbang fasilitas, pintu masuk gedung, dan, jika dipasang, unit penyimpanan atau loker yang dikunci secara elektrik. Saat persewaan berakhir, Anda menghapusnya di aplikasi. Telepon berkomunikasi langsung dengan perangkat di lokasi, tanpa kartu SIM atau koneksi internet di depan pintu, dan tidak ada langganan bulanan untuk penggunaan standar.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Masa sewa berakhir. Akses pun berakhir.",
+          "title": "Sewanya berakhir? Hapus akses.",
           "text": "Hapus izin begitu kontrak berakhir atau pembayaran menunggak, tanpa perlu menarik kunci.",
           "tags": [
             "Kontrak berakhir",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Jam akses yang Anda tentukan.",
-          "text": "Izinkan masuk hanya selama jam operasional lokasi, atau beri penyewa rentang waktu yang lebih luas.",
+          "title": "Jam buka fasilitas.",
+          "text": "Gunakan acara terjadwal untuk mengatur jam kapan pintu masuk ditutup untuk semua orang.",
           "tags": [
             "Jam operasional",
-            "Rentang waktu khusus"
+            "Acara terjadwal"
           ]
         },
         {
           "icon": "send",
-          "title": "Akses sekali pakai. Untuk jasa pindahan dan keluarga.",
+          "title": "Undangan satu hari. Untuk mover dan keluarga.",
           "text": "Jasa pindahan atau anggota keluarga bisa mendapat akses untuk satu hari, tanpa kode bersama dan tanpa kunci.",
           "tags": [
             "Jasa pindahan",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Akses Cerdas untuk Ruang Penyimpanan dan Loker | WIFIGATE",
-      "seoDescription": "WIFIGATE memberi setiap penyewa gudang atau loker akses pribadi dari ponsel, terbatas pada jam operasional, tercatat di riwayat, dan dihapus saat sewa berakhir.",
+      "seoDescription": "WIFIGATE memberi setiap penyimpanan atau telepon penyewa loker akses ke gerbang, pintu, dan lokernya, dicatat, dan dapat dilepas di aplikasi saat masa sewa berakhir.",
       "imageAlt": "Wanita membuka pintu lokasi penyimpanan berisi loker dan unit penyimpanan dengan ponselnya",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Bisakah akses dibatasi pada jam operasional?",
-          "answer": "Bisa. Izinkan masuk hanya pada jam operasional, atau beri penyewa rentang waktu yang lebih luas; jasa pindahan dan anggota keluarga bisa mendapat akses sekali pakai."
+          "answer": "Sebagian. Acara terjadwal dapat mengatur jam kapan pintu masuk ditutup untuk semua orang, namun satu penyewa tidak boleh memiliki jam buka yang berbeda dari yang lain. Penggerak dan anggota keluarga bisa mendapatkan undangan tamu untuk satu hari."
         },
         {
           "question": "Apa yang terjadi saat masa sewa berakhir?",

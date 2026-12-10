@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host kobler bestillingen til inngangen",
-          "text": "Med WIFIGATE Host oppretter en bekreftet bestilling i hotell- eller utleiesystemet automatisk gjestens tilgang og sender den til gjesten. Ingen opplysninger å kopiere, ingen kort å utstede og ingen manuelle steg underveis.",
-          "ctaLabel": "Utforsk WIFIGATE Host",
-          "ctaHref": "/no/automation/"
+          "title": "En personlig adgangslenke til hver gjest",
+          "text": "Bruk WIFIGATE-appen til å sende gjester en invitasjonslenke for datoer og klokkeslett for oppholdet. Det er ingen nøkkelkort å utstede eller nøkler å overlevere."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Ingenting å programmere, ingenting å levere ut, ingen kort glemt av forrige gjest og ingen nøkkelbokskode som går videre. Mobilen gjesten allerede har i lommen, er den eneste nøkkelen som trengs."
         }
       ],
-      "paragraph": "WIFIGATE lar hoteller, ferieleiligheter (Airbnb) og feriesteder gi gjestene en praktisk og sikker digital adkomst rett fra mobilen.\nMagnetkort, nøkkelutlevering og nøkkelbokser blir overflødige, fordi adgangskontrollen går automatisk.\nMed WIFIGATE Host kan du koble bestillingssystemet ditt direkte til adgangssystemet.\nTakket være koblingen får gjesten en personlig tilgang når bestillingen er bekreftet.\nTilgangen aktiveres nøyaktig ved innsjekk og avsluttes automatisk ved utsjekk, uten manuelle inngrep, nøkkelutlevering eller koordinering fra resepsjonen og vertene.",
+      "paragraph": "WIFIGATE lar hoteller, ferieleiligheter (Airbnb) og feriesteder gi gjestene en praktisk og sikker digital adkomst rett fra mobilen.\nSend hver gjest en invitasjon fra WIFIGATE-appen i stedet for å utstede nøkkelkort, overlevere fysiske nøkler eller bruke en nøkkellåsboks.\nVelg datoer og klokkeslett for oppholdet. Tilgangen starter ved planlagt innsjekkingstid og utløper automatisk ved kassen.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Bestillingen er bekreftet. Tilgangen er på vei.",
-          "text": "Med WIFIGATE Host oppretter en bekreftet bestilling en personlig tilgang og sender den automatisk til gjesten.",
+          "title": "Invitasjonen er sendt. Adgangslenken er på vei.",
+          "text": "Når bestillingen er bekreftet, send en personlig inngangslenke til gjesten din fra WIFIGATE-appen.",
           "tags": [
             "Hoteller",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Full automatisering med WIFIGATE Host.",
-          "text": "WIFIGATE Host kobler bestillingssystemet ditt til adgangssystemet, uten å kopiere opplysninger, uten å utstede kort og uten manuelle steg.",
+          "title": "Rask gjesteinvitasjon på sekunder",
+          "text": "Trenger du å slippe noen inn nå? En rask gjesteinvitasjon er gyldig fra det øyeblikket du sender den og varer fra 15 minutter til 24 timer.",
           "tags": [
-            "Bestillingssystem",
-            "API-tilkobling"
+            "Starter umiddelbart",
+            "Opptil 24 timer"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Digital gjestetilgang for hoteller, Airbnb og feriesteder",
-      "seoDescription": "Med WIFIGATE Host styrer hoteller, Airbnb-verter og feriesteder gjestetilgangen digitalt og automatisk: en personlig tilgang per bestilling, uten nøkler, magnetkort eller nøkkelboks.",
+      "seoDescription": "Med WIFIGATE kan hoteller, Airbnb-verter og feriesteder gi hver gjest personlig digital adgang på telefonen, uten nøkler, nøkkelkort eller nøkkelboks.",
       "imageAlt": "Gjester åpner en hotellromdør med mobilen i en moderne korridor",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Hver gjest får en tidsbegrenset invitasjon på mobilen og åpner porten, døren eller garasjen fra WIFIGATE-appen. Tilgangen starter ved innsjekk og avsluttes automatisk ved utsjekk, så ingen nøkler, kort eller koder trenger å skifte hender."
         },
         {
-          "question": "Kan gjestetilgang opprettes automatisk fra bestillinger?",
-          "answer": "Ja. Med WIFIGATE Host og API-et kan en bekreftet bestilling automatisk opprette gjestens tilgang, tilpasset datoene og tidspunktene for oppholdet."
+          "question": "Hvordan sender jeg en invitasjon til en gjest?",
+          "answer": "I WIFIGATE-appen velger du inngangen og angir datoer og klokkeslett for oppholdet. Send deretter en privat invitasjon knyttet til gjestens telefonnummer, eller del en offentlig invitasjonslenke."
         },
         {
           "question": "Kan renholdere og vedlikeholdspersonell få egen tilgang?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Krever WIFIGATE abonnement for hoteller og utleie?",
-          "answer": "WIFIGATE-enheten har ikke noe månedsabonnement. WIFIGATE Host, bookingautomatiseringen for hoteller og utleie, er den eneste delen som tilbys som abonnement."
+          "answer": "Nei. Du betaler én gang for WIFIGATE-enheten. Det er ikke noe månedlig abonnement, og det er ingen ekstra kostnad for å sende gjesteinvitasjoner fra appen."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Egen tilgang for hver ansatt",
-          "text": "En nøkkel eller fjernkontroll som blir liggende hos en tidligere ansatt, virker fortsatt. En personlig tilgang åpner første dag og stenger siste dag, uten låsbytte og uten utstyr å samle inn."
+          "text": "En nøkkel eller fjernkontroll som er igjen hos en tidligere ansatt fortsetter å fungere. Med WIFIGATE har hver ansatt sin egen tilgang: du gir den på dag én og tilbakekaller den på deres siste dag, uten låser å skifte og uten utstyr å hente."
         },
         {
           "icon": "phone",
-          "title": "Åpne uten å stå ved gitteret",
-          "text": "En nøkkel tvinger deg til å stå helt inntil betjeningspunktet, med fulle hender og dårlig oversikt over gitteret. Fra mobilen skjer det på tryggere avstand."
+          "title": "Bedre utsikt over rulleskodderen",
+          "text": "For å lukke rullegardinet med en nøkkelbryter, må du stå ved siden av bryteren og holde nøkkelen på plass mens du ser etter barn eller gjenstander i veien. Når du bruker telefonen, hold deg i nærheten og lukk rullelukkeren fra en komfortabel posisjon med hele området i sikte."
         }
       ],
       "paragraph": "Rullegitter på butikker og bedrifter styres ofte med fjernkontroller, nøkler, en utvendig nøkkelboks eller brytere montert utenfor lokalet. Slike løsninger kan komme på avveie, bli liggende hos tidligere ansatte, kopieres eller bli et eksponert adgangspunkt. Åpning og lukking med nøkkel betyr dessuten at du må stå helt inntil betjeningspunktet, holde nøkkelen i hånden og noen ganger miste god oversikt over området rundt gitteret. WIFIGATE flytter styringen inn i appen og plasserer adgangskontrollen på den beskyttede innsiden, slik at du kan åpne og lukke mer komfortabelt, styre tilganger for ansatte og leverandører, og redusere avhengigheten av nøkler, fjernkontroller og eksponerte adgangspunkter.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Færre nøkler som kan kopieres eller mistes.",
-          "text": "En nøkkel som blir liggende hos en tidligere ansatt, virker fortsatt, mens en tilgang på mobilen stenger på den ansattes siste dag.",
+          "text": "En nøkkel kan kopieres, mistes eller aldri returneres. Telefontilgangen er personlig, og du tilbakekaller den med et trykk.",
           "tags": [
             "Ingen låsbytte",
             "Ingenting å samle inn"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Mer komfortabel betjening. Bedre oversikt.",
-          "text": "Betjen gitteret fra mobilen på tryggere avstand, i stedet for å stå helt inntil betjeningspunktet med nøkkelen i hånden.",
+          "title": "Enkel betjening med fri sikt",
+          "text": "Bruk telefonen fra en komfortabel posisjon i nærheten av rullelukkeren. Hold hele lukkerområdet i sikte mens du bruker den.",
           "tags": [
-            "Tryggere avstand",
+            "Komfortabel avstand",
             "Ingen nøkkel i hånden"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Ja. Du kan dele tidsbegrenset tilgang med en leverandør eller en midlertidig ansatt, og den slutter å virke når tiden er ute."
         },
         {
-          "question": "Hvilke bedrifter passer det for?",
-          "answer": "Butikker, lagerlokaler, vareinnganger og alle bedrifter med elektrisk rullegitter som vil ha færre nøkler, fjernkontroller og eksponerte adgangspunkter."
+          "question": "Kan jeg se hvem som åpnet rullegitteret og når?",
+          "answer": "Ja. Aktivitetshistorikken viser hvem som betjente rullegitteret og når."
+        },
+        {
+          "question": "Må jeg bytte ut rullegitteret eller motoren?",
+          "answer": "Nei. WIFIGATE kobles til den eksisterende styringen til rullegitteret."
+        },
+        {
+          "question": "Kan jeg åpne rullegitteret eksternt?",
+          "answer": "Nei. Det elektriske rullegitteret kan kun betjenes fra WIFIGATE-appen når du er i nærheten av det."
+        },
+        {
+          "question": "Trenger bedriften min internett- eller Wi-Fi-tilkobling?",
+          "answer": "Nei. Åpning fra telefonen i nærheten av rullegitteret fungerer over Bluetooth og er ikke avhengig av internett."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Færre koder. Færre fjernkontroller.",
-          "text": "Mindre avhengighet av kodelåser, nøkler og fjernkontroller: inngangen til bygget åpner du fra mobilen.",
+          "text": "Åpne bygningsinngangen fra telefonen din uten tastatur eller nøkkel. Dine eksisterende fjernkontroller fortsetter å fungere.",
           "tags": [
             "Åpning fra mobilen",
             "Fjernkontrollene virker fortsatt"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Alle byggets tilganger, rett fra mobilen",
-          "text": "Fra mobilen administrerer du en oppdatert liste over alle tilganger til bygget, og hver tilgang har et navn.",
+          "title": "Administrer tilgang fra hvor som helst",
+          "text": "Med WIFIGATE Manager kan du bruke appen eller nettdashbordet til å legge til en beboer, tilbakekalle tilgang eller sjekke tilgangshistorikken uten å besøke bygningen.",
           "tags": [
-            "Oppdatert liste",
-            "Navngitte tilganger"
+            "Fra appen",
+            "Fra nettdashbordet"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "En beboer sender en tidsbegrenset gjesteinvitasjon med veibeskrivelsen i ett trykk, uten å avsløre en fast kode."
         },
         {
+          "question": "Hvor lenge er en gjesteinvitasjon gyldig?",
+          "answer": "En hurtiginvitasjon til et bud kan være gyldig i 15 minutter til 24 timer og utløper automatisk."
+        },
+        {
           "question": "Kan styret se hvem som har tilgang?",
-          "answer": "Ja. Styret eller forvaltningsselskapet administrerer listen over tilganger, og adgangshistorikken viser inngangene for full åpenhet."
+          "answer": "Ja. Borettslagsstyret eller forvaltningsselskapet kan se og administrere en oppdatert liste over bygningsadgangstillatelser. Hver tillatelse har et navn."
+        },
+        {
+          "question": "Kan jeg se hvem som kom inn i bygningen?",
+          "answer": "Ja. Adgangshistorikken viser borettslagsstyret eller forvaltningsselskapet hvem som åpnet inngangen og når."
         },
         {
           "question": "Erstatter WIFIGATE den felles inngangskoden?",
           "answer": "Den fjerner behovet for å dele én kode: hver beboer har en personlig tilgang, og gjester får midlertidig tilgang i stedet for byggets kode."
+        },
+        {
+          "question": "Vil de eksisterende fjernkontrollene fortsatt fungere?",
+          "answer": "Ja. Du kan åpne inngangen fra telefonen og fortsette å bruke de eksisterende fjernkontrollene som vanlig."
+        },
+        {
+          "question": "Hva skjer når en beboer flytter ut eller en ny beboer flytter inn?",
+          "answer": "Oppheve tidligere beboers adgang i ett trykk og gi ny beboer tilgang på innflyttingsdagen. Det er ikke nødvendig å endre koden eller samle fjernkontroller og nøkler."
+        },
+        {
+          "question": "Trenger inngangen en internettforbindelse?",
+          "answer": "Ingen*. Åpning fra telefonen nær inngangen fungerer over Bluetooth og er ikke avhengig av internettilgang. *Med WIFIGATE Manager kobles WIFIGATE-kontrolleren ved inngangen til Wi-Fi slik at du kan administrere bygningen fra nettdashbordet. Lokal åpning fra telefonen fungerer fortsatt over Bluetooth."
+        },
+        {
+          "question": "Er automatisk åpning (Auto Open) tilgjengelig for alle beboere?",
+          "answer": "Borettslagsstyret, forvaltningsselskapet eller admins bestemmer hvilke beboere som får Auto Open. Beboere med denne tillatelsen kan komme inn med telefonen fortsatt i lommen."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Noen begynner, noen slutter",
-          "text": "Å ta inn eller avslutte en ansatt er én handling i en liste, ikke en runde med å dele ut kort, samle inn kort og bytte lås. Tilgangen åpner og stenger på datoene du setter."
+          "text": "Onboarding og offboarding tar én handling på en liste, ikke en runde med utstedelse av merker, innsamling av merker og endring av låser. Tilgang gis og fjernes i appen."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Fast tilgang. For hver ansatt.",
-          "text": "Ansatte og team får en personlig og fast tilgang på mobilen, fra datoen du bestemmer.",
+          "text": "Ansatte og team får personlig, permanent tilgang på telefonen.",
           "visual": {
             "type": "roster",
             "heading": "Kontorteamet",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Brukere og tilganger. Alt i orden.",
-          "text": "Å ta inn eller avslutte en ansatt er én handling i listen, og tilgangen stenger på datoen du bestemmer.",
+          "text": "Onboarding og offboarding tar én handling på listen, og når noen forlater, fjerner du tilgangen deres i appen.",
           "tags": [
             "Nyansettelse",
             "Fratredelse"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Inngangsdører og magnetlåser for bedrifter",
       "title": "Koden til bedriftens inngang skal ikke gå fra hånd til hånd",
-      "heroLead": "En fast kode som deles med ansatte, leverandører og teknikere, kan bli værende hos folk som ikke lenger trenger å komme inn. Gi alle en personlig, tidsbegrenset tilgang til å åpne, via den elektriske låsen eller magnetlåsen som allerede sitter på døren.",
+      "heroLead": "En permanent kode gitt til ansatte, leverandører og teknikere kan bo hos personer som ikke lenger trenger å komme inn. Gi ansatte personlig tilgang, og leverandører og teknikere en tidsbegrenset invitasjon, gjennom den elektriske eller magnetiske låsen som allerede er på døren din.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Midlertidig tilgang for leverandør eller tekniker",
-          "text": "Leverandøren som kommer om morgenen for å losse varer, renholderen som kommer om kvelden, en tekniker på engangsbesøk og et bud som trenger fem minutter: Hver får en tilgang for sitt eget tidsrom, og den stenger av seg selv. Eieren trenger verken å møte opp eller ta telefonen for å åpne døren."
+          "text": "En tekniker som kommer for en dag, en leverandør som losser varer, en kurer som trenger fem minutter: hver får en invitasjon til sitt eget tidsvindu. Eieren trenger ikke å komme spesielt inn eller ta en telefon for å åpne døren."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Idrettsanlegg",
       "title": "Inngangskoden til anlegget hører ikke hjemme i WhatsApp-gruppen",
-      "heroLead": "En delt kode som går mellom medlemmer, trenere og gjester, fortsetter å åpne selv når den ikke burde. Gi alle en personlig tilgang som følger åpningstidene og medlemskapets varighet, og som stenger når den ikke lenger trengs.",
+      "heroLead": "En delt kode som sendes mellom medlemmer, trenere og gjester fortsetter å åpne døren selv når den ikke burde. Gi hvert medlem personlig tilgang, og gjester en invitasjon til timene du velger. Når tilgang ikke lenger er nødvendig, fjern den i appen.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Tilgangen åpner med bookingen",
-          "text": "Den som har booket en bane for en bestemt time, får en tilgang som åpner da og stenger når timen er over. Ingen trenger å vente ved porten for å slippe dem inn."
+          "title": "En invitasjon til rettstimene",
+          "text": "Den som bestiller en bane for en gitt time får en gjesteinvitasjon for de timene. Ingen trenger å vente ved porten for å slippe dem inn."
         },
         {
           "icon": "users",
-          "title": "Et medlem, en trener og en gjest er ikke det samme",
-          "text": "Hver brukertype får sin egen tilgang: et fast medlem, en trener som kommer på faste dager og en engangsgjest. Alle i én liste, uten nøkler som går fra hånd til hånd."
+          "title": "Medlemmer og trenere med permanent tilgang, gjester etter invitasjon",
+          "text": "Vanlige medlemmer, trenere og ansatte administreres på én liste, og gjestene får en invitasjon til timene du velger. Ingen nøkler som skifter hender."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Når besøkstallet varierer gjennom dagen, hjelper en logg over innganger driften, avklarer spørsmål ved hendelser og bekrefter at anlegget ble låst ved dagens slutt."
         }
       ],
-      "paragraph": "Idrettsanlegg, padelbaner, tennisbaner, treningssentre og treningsanlegg må styre adgang for medlemmer, trenere, lag og gjester ut fra åpningstider, bookinger og arrangementer. Med WIFIGATE kan du gi midlertidig eller fast tilgang fra mobilen, redusere avhengigheten av delte nøkler og koder, og gi brukerne en bedre inngangsopplevelse, spesielt på anlegg der besøkstallet varierer gjennom dagen.",
+      "paragraph": "Sportsfasiliteter, padelbaner, tennisbaner, treningssentre og treningssentre må administrere tilgang for medlemmer, trenere, lag og gjester. WIFIGATE lar deg gi midlertidig eller permanent tilgang fra telefonen din, stole mindre på en delt nøkkel eller kode, og forbedre inngangsopplevelsen for brukere, spesielt på anlegg der trafikken skifter i løpet av dagen.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Book en bane. Tilgangen åpner med bookingen.",
-          "text": "Den som har booket en bane for en bestemt time, får en tilgang som åpner da og stenger når timen er over.",
+          "title": "Bestill en domstol. Send en invitasjon for åpningstidene.",
+          "text": "Den som bestiller en bane for en gitt time får en gjesteinvitasjon for de timene.",
           "tags": [
-            "Åpningstider",
-            "Bookinger",
-            "Tilganger"
+            "Gjesteinvitasjoner",
+            "Tillatelser",
+            "Planlagte arrangementer"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Medlem, trener og gjest. Hver med sin egen tilgang.",
-          "text": "Faste medlemmer, trenere som kommer på bestemte dager, ansatte og engangsgjester administreres i én liste, uten nøkler som går fra hånd til hånd.",
+          "title": "Medlemmer og trenere med permanent tilgang. Gjester etter invitasjon.",
+          "text": "Vanlige medlemmer, trenere og ansatte administreres på én liste, og gjestene får en invitasjon til timene du velger. Ingen nøkler som skifter hender.",
           "tags": [
             "Medlemmer",
             "Trenere",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Færre nøkler. Færre delte koder.",
-          "text": "En delt kode fortsetter å åpne selv når den ikke burde, mens en personlig tilgang stenger når den ikke lenger trengs.",
+          "text": "En delt kode fortsetter å åpne døren selv når den ikke burde, mens personlig tilgang fjernes i appen når den ikke lenger er nødvendig.",
           "tags": [
             "Personlig tilgang"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Endrer åpningstidene seg? Det gjør tilgangen også.",
-          "text": "Tidsstyrte hendelser kan åpne etter dager og klokkeslett, så tilgangen følger åpningstidene til anlegget.",
+          "text": "Planlagte arrangementer kan holde inngangen åpen eller stengt for alle på dagene og timene du angir.",
           "tags": [
             "Tidsstyrte hendelser",
             "Ukentlige eller engangshendelser"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Kan tilgangen følge åpningstider eller bookinger?",
-          "answer": "Ja. Adgang kan gis etter åpningstider, bookinger eller tilganger, og tidsstyrte hendelser kan åpne etter dager og klokkeslett."
+          "answer": "Ja, på to måter: planlagte arrangementer holder inngangen åpen eller stengt for alle på de dagene og timene du angir, og den som bestiller en bane får en gjesteinvitasjon for de bestilte timene. Det er ingen egne timer for hvert medlem."
         },
         {
           "question": "Kan medlemmer, trenere og gjester få ulik tilgang?",
-          "answer": "Ja. Hver brukertype får sin egen tilgang: et fast medlem, en trener på bestemte dager eller en engangsgjest."
+          "answer": "Ja. Medlemmer og trenere får personlig, permanent tilgang som kan fjernes når som helst, og gjester får en invitasjon til timene du velger."
         },
         {
           "question": "Kan jeg se hvem som var på anlegget?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Lagerboder og oppbevaringsskap",
       "title": "Smart adgang for lagerboder og oppbevaringsskap",
-      "heroLead": "Hver leietaker åpner porten til anlegget, døren til bygget og sitt eget skap fra mobilen, bare i tidsrommet du tillater. Når leieforholdet avsluttes, forsvinner også tilgangen: ingen nøkler å samle inn og ingen koder å bytte.",
+      "heroLead": "Hver leietaker åpner anleggsporten, bygningsdøren og sitt eget skap fra telefonen sin. Når leieperioden avsluttes, fjerner du tilgangen deres i appen: ingen nøkler å hente, ingen koder å endre.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Adgangstider du bestemmer",
-          "text": "Tillat adgang bare i anleggets åpningstider, eller gi en leietaker et lengre tidsvindu. Flyttefolk eller et familiemedlem kan få engangstilgang for én dag."
+          "title": "Anleggets åpningstider",
+          "text": "Bruk planlagte arrangementer til å angi åpningstider når inngangen er stengt for alle. En flytter eller et familiemedlem kan få en gjesteinvitasjon for en enkelt dag."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Hver åpning registreres med person og klokkeslett, så et spørsmål om et besøk besvares fra historikken i stedet for fra overvåkingsopptak."
         }
       ],
-      "paragraph": "Lageranlegg og skaprom er som regel avhengige av felles koder, kodetastaturer og fysiske nøkler som kopieres, gis videre og sjelden byttes. WIFIGATE flytter adgangen til mobilen: hver leietaker har en personlig tilgang til porten, inngangen til bygget og, der det er montert, en lagerbod eller et skap med elektrisk lås, begrenset til tidene du velger og fjernet i det øyeblikket leieforholdet avsluttes. Mobilen kommuniserer direkte med enheten på stedet, uten SIM-kort eller internettforbindelse ved døren, og uten månedsabonnement ved vanlig bruk.",
+      "paragraph": "Lagringsfasiliteter og garderober er vanligvis avhengige av delte koder, tastaturer og fysiske nøkler som blir kopiert, sendt rundt og sjelden endret. WIFIGATE flytter tilgang til telefonen: hver leietaker får personlig tilgang til anleggsporten, bygningsinngangen og, der installert, en elektrisk låst lagringsenhet eller skap. Når leieperioden avsluttes, fjerner du den i appen. Telefonen kommuniserer direkte med enheten på stedet, uten SIM-kort eller internettforbindelse på døren, og uten månedlig abonnement for standard bruk.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Leieforholdet avsluttes. Tilgangen også.",
+          "title": "Slutter leieperioden? Fjern tilgang.",
           "text": "Fjern tilgangen i det øyeblikket kontrakten utløper eller en betaling er forfalt, uten nøkler å samle inn.",
           "tags": [
             "Kontraktsslutt",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Adgangstider du bestemmer.",
-          "text": "Tillat inngang bare i anleggets åpningstider, eller gi en leietaker et bredere tidsvindu.",
+          "title": "Anleggets åpningstider.",
+          "text": "Bruk planlagte arrangementer til å angi åpningstider når inngangen er stengt for alle.",
           "tags": [
             "Åpningstider",
-            "Eget tidsvindu"
+            "Planlagte arrangementer"
           ]
         },
         {
           "icon": "send",
-          "title": "Engangstilgang. For flyttefolk og familie.",
+          "title": "En endagsinvitasjon. For tilflyttere og familie.",
           "text": "Flyttefolk eller et familiemedlem kan få tilgang for én dag, uten felles kode og uten nøkkel.",
           "tags": [
             "Flyttefolk",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Smart adgang for lagerboder og oppbevaringsskap | WIFIGATE",
-      "seoDescription": "WIFIGATE gir hver leietaker av lagerbod eller skap personlig tilgang fra mobilen: bare i åpningstiden, logget og fjernet når leieforholdet avsluttes.",
+      "seoDescription": "WIFIGATE gir hver lagrings- eller skapleietelefon tilgang til porten, dørene og deres skap, logget og avtakbart i appen når leieperioden avsluttes.",
       "imageAlt": "Kvinne åpner døren til et lageranlegg med skap og lagerboder med mobilen",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Kan tilgangen begrenses til åpningstidene?",
-          "answer": "Ja. Tillat adgang bare i åpningstidene, eller gi en leietaker et bredere tidsvindu; flyttefolk og familiemedlemmer kan få engangstilgang."
+          "answer": "Delvis. Planlagte arrangementer kan angi timer når inngangen er stengt for alle, men en leietaker kan ikke ha andre timer enn andre. Flyttere og familiemedlemmer kan få en gjesteinvitasjon for en enkelt dag."
         },
         {
           "question": "Hva skjer når et leieforhold avsluttes?",

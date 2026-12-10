@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host łączy rezerwację z wejściem",
-          "text": "Dzięki WIFIGATE Host potwierdzenie rezerwacji w systemie hotelu lub apartamentu automatycznie tworzy uprawnienie do wejścia i wysyła je gościowi. Bez przepisywania danych, bez wydawania karty i bez ręcznych kroków po drodze.",
-          "ctaLabel": "Poznaj WIFIGATE Host",
-          "ctaHref": "/pl/automation/"
+          "title": "Osobisty link dostępu dla każdego gościa",
+          "text": "Użyj aplikacji WIFIGATE, aby wysłać gościom link z zaproszeniem zawierający daty i godziny ich pobytu. Nie ma kart-kluczy do wydania ani kluczy do przekazania."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Nie ma czego wydawać ani przekazywać, nie ma karty, która została u poprzedniego gościa, ani kodu do sejfu, który krąży dalej. Telefon gościa jest jedynym sposobem wejścia."
         }
       ],
-      "paragraph": "WIFIGATE pozwala hotelom, apartamentom na wynajem (Airbnb) i ośrodkom wypoczynkowym zapewnić gościom wygodne i bezpieczne cyfrowe wejście prosto z telefonu.\nKontrola dostępu staje się automatyczna, bez wydawania kart magnetycznych, przekazywania fizycznych kluczy czy korzystania z sejfów na klucze (Lockbox).\nDzięki WIFIGATE Host możesz połączyć swój system rezerwacji bezpośrednio z systemem dostępu.\nDzięki temu po potwierdzeniu rezerwacji gość otrzymuje osobiste uprawnienie do wejścia.\nUprawnienie aktywuje się dokładnie o godzinie zameldowania i wygasa automatycznie przy wymeldowaniu, bez ręcznej obsługi, przekazywania kluczy i uzgodnień z recepcją czy gospodarzami.",
+      "paragraph": "WIFIGATE pozwala hotelom, apartamentom na wynajem (Airbnb) i ośrodkom wypoczynkowym zapewnić gościom wygodne i bezpieczne cyfrowe wejście prosto z telefonu.\nWyślij każdemu gościowi zaproszenie z aplikacji WIFIGATE zamiast wydawać karty-klucze, przekazywać fizyczne klucze lub korzystać ze skrytki na klucze.\nWybierz daty i godziny pobytu. Dostęp rozpoczyna się o zaplanowanej godzinie zameldowania i wygasa automatycznie w momencie wymeldowania.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Rezerwacja potwierdzona. Dostęp już w drodze.",
-          "text": "Dzięki WIFIGATE Host potwierdzenie rezerwacji tworzy osobiste uprawnienie do wejścia i automatycznie wysyła je gościowi.",
+          "title": "Zaproszenie wysłane. Link do wejścia jest w drodze.",
+          "text": "Po potwierdzeniu rezerwacji wyślij swojemu gościowi osobisty link do wpisu z aplikacji WIFIGATE.",
           "tags": [
             "Hotele",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Pełna automatyzacja z WIFIGATE Host.",
-          "text": "WIFIGATE Host łączy Twój system rezerwacji z systemem dostępu, bez przepisywania danych, bez wydawania kart i bez ręcznych kroków.",
+          "title": "Szybkie zaproszenie gości w kilka sekund",
+          "text": "Chcesz kogoś teraz wpuścić? Szybkie zaproszenie gościa jest ważne od momentu jego wysłania i trwa od 15 minut do 24 godzin.",
           "tags": [
-            "System rezerwacji",
-            "Połączenie API"
+            "Rozpoczyna się natychmiast",
+            "Do 24 godzin"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Cyfrowy dostęp gości: hotele, Airbnb, ośrodki",
-      "seoDescription": "Hotele, Airbnb i ośrodki wypoczynkowe: automatyczny, cyfrowy dostęp gości z WIFIGATE Host. Osobiste uprawnienia dla każdej rezerwacji, bez kluczy, kart i sejfów na klucze.",
+      "seoDescription": "Z WIFIGATE hotele, gospodarze Airbnb i ośrodki wypoczynkowe mogą zapewnić każdemu gościowi indywidualny dostęp przez telefon, bez kluczy, kart i skrytek na klucze.",
       "imageAlt": "Goście otwierają telefonem drzwi pokoju hotelowego w nowoczesnym korytarzu",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Każdy gość dostaje na telefon zaproszenie ograniczone czasowo i otwiera bramę, drzwi lub parking w aplikacji WIFIGATE. Dostęp zaczyna działać przy zameldowaniu i wygasa automatycznie przy wymeldowaniu, bez przekazywania kluczy, kart czy kodów."
         },
         {
-          "question": "Czy dostęp dla gości może powstawać automatycznie na podstawie rezerwacji?",
-          "answer": "Tak. Dzięki WIFIGATE Host i jego API potwierdzona rezerwacja może automatycznie utworzyć dostęp dla gościa, zgodny z datami i godzinami pobytu."
+          "question": "Jak wysłać zaproszenie gościowi?",
+          "answer": "W aplikacji WIFIGATE wybierz wejście i ustal daty i godziny pobytu. Następnie wyślij prywatne zaproszenie powiązane z numerem telefonu gościa lub udostępnij publiczny link do zaproszenia."
         },
         {
           "question": "Czy ekipa sprzątająca i serwis mogą mieć własny dostęp?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Czy hotele i apartamenty na wynajem potrzebują abonamentu?",
-          "answer": "Urządzenie WIFIGATE nie ma miesięcznego abonamentu. WIFIGATE Host, czyli automatyzacja rezerwacji dla hoteli i apartamentów na wynajem, to jedyna część oferowana w abonamencie."
+          "answer": "Nie. Za urządzenie WIFIGATE płacisz jednorazowo. Nie ma miesięcznej subskrypcji i nie ma dodatkowych opłat za wysyłanie zaproszeń gości z aplikacji."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Osobne uprawnienie dla każdego pracownika",
-          "text": "Klucz lub pilot, który został u byłego pracownika, nadal działa. Osobiste uprawnienie zaczyna działać pierwszego dnia i wygasa ostatniego, bez wymiany zamka i bez odbierania sprzętu."
+          "text": "Klucz lub pilot pozostawiony u byłego pracownika nadal działa. Dzięki WIFIGATE każdy pracownik ma swój własny dostęp: przyznajesz go pierwszego dnia i odbierasz ostatniego dnia, bez konieczności zmiany zamków i odbioru sprzętu."
         },
         {
           "icon": "phone",
-          "title": "Otwierasz, nie stojąc przy rolecie",
-          "text": "Otwieranie kluczem wymaga stania tuż przy punkcie sterowania, z zajętymi rękami i bez dobrego widoku na strefę rolety. Telefonem robisz to z bezpieczniejszej odległości."
+          "title": "Lepszy widok na roletę",
+          "text": "Aby zamknąć roletę za pomocą wyłącznika kluczykowego, należy stanąć obok wyłącznika i przytrzymać kluczyk w miejscu, sprawdzając, czy na drodze nie stoją dzieci lub przedmioty. Kiedy korzystasz z telefonu, pozostań w pobliżu i zamknij roletę z wygodnej pozycji, mając w zasięgu wzroku całą okolicę."
         }
       ],
       "paragraph": "Rolety antywłamaniowe w firmach i sklepach często obsługuje się pilotami, kluczami, zewnętrzną skrzynką na klucz lub przełącznikami umieszczonymi na zewnątrz lokalu. Takie rozwiązania mogą się zgubić, zostać u byłych pracowników, zostać skopiowane albo stać się odsłoniętym punktem dostępu. Ponadto otwieranie lub zamykanie kluczem wymaga stania blisko punktu sterowania, trzymania klucza w dłoni, a czasem także ograniczonej widoczności strefy rolety. WIFIGATE pozwala przenieść sterowanie do aplikacji i umieścić kontrolę dostępu po wewnętrznej, lepiej chronionej stronie, dzięki czemu wygodniej otwierasz i zamykasz, zarządzasz uprawnieniami pracowników i dostawców oraz ograniczasz zależność od kluczy, pilotów i odsłoniętych punktów dostępu.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mniej kluczy do skopiowania lub zgubienia.",
-          "text": "Klucz, który został u byłego pracownika, nadal działa, a uprawnienie w telefonie wygasa w jego ostatnim dniu pracy.",
+          "text": "Klucz można skopiować, zgubić lub nigdy nie zwrócić. Dostęp do telefonu jest osobisty i cofasz go jednym dotknięciem.",
           "tags": [
             "Bez wymiany zamka",
             "Bez odbierania sprzętu"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Wygodniejsze sterowanie. Lepszy widok.",
-          "text": "Sterujesz roletą telefonem z bezpieczniejszej odległości, zamiast stać tuż przy punkcie sterowania z kluczem w dłoni.",
+          "title": "Łatwa obsługa i wyraźny widok",
+          "text": "Korzystaj z telefonu z wygodnej pozycji w pobliżu rolety. Podczas obsługi należy mieć na widoku cały obszar migawki.",
           "tags": [
-            "Bezpieczniejsza odległość",
+            "Wygodna odległość",
             "Bez klucza w dłoni"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Tak. Możesz udostępnić ograniczony czasowo dostęp dostawcy lub pracownikowi tymczasowemu, a po upływie tego czasu przestaje on działać."
         },
         {
-          "question": "Dla jakich firm to rozwiązanie?",
-          "answer": "Dla sklepów, magazynów, wejść służbowych i każdej firmy z elektryczną roletą, która chce mieć mniej kluczy, pilotów i odsłoniętych punktów dostępu."
+          "question": "Czy mogę zobaczyć, kto i kiedy otworzył roletę?",
+          "answer": "Tak. Historia aktywności pokazuje, kto i kiedy obsługiwał roletę."
+        },
+        {
+          "question": "Czy muszę wymieniać roletę lub silnik?",
+          "answer": "Nie. WIFIGATE łączy się z istniejącym kontrolerem rolet."
+        },
+        {
+          "question": "Czy mogę zdalnie otworzyć roletę?",
+          "answer": "Nie. Elektryczną roletę można obsługiwać z poziomu aplikacji WIFIGATE tylko wtedy, gdy znajdujesz się w jej pobliżu."
+        },
+        {
+          "question": "Czy moja firma potrzebuje połączenia z Internetem lub Wi-Fi?",
+          "answer": "Nie. Otwieranie z telefonu w pobliżu rolety działa poprzez Bluetooth i nie jest zależne od Internetu."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mniej kodów. Mniej pilotów.",
-          "text": "Mniejsza zależność od klawiatur kodowych, kluczy i pilotów: wejście do budynku otwierasz telefonem.",
+          "text": "Otwórz wejście do budynku za pomocą telefonu, bez klawiatury i klucza. Twoje istniejące piloty nadal działają.",
           "tags": [
             "Otwieranie telefonem",
             "Piloty działają dalej"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Wszystkie uprawnienia w budynku, prosto z telefonu",
-          "text": "Z telefonu zarządzasz aktualną listą wszystkich uprawnień do wejścia do budynku, a każde z nich jest imienne.",
+          "title": "Zarządzaj dostępem z dowolnego miejsca",
+          "text": "Dzięki WIFIGATE Manager możesz użyć aplikacji lub panelu internetowego, aby dodać mieszkańca, cofnąć dostęp lub sprawdzić historię dostępu bez konieczności odwiedzania budynku.",
           "tags": [
-            "Aktualna lista",
-            "Imienne uprawnienia"
+            "Z aplikacji",
+            "Z panelu internetowego"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Mieszkaniec wysyła ograniczone czasowo zaproszenie dla gościa ze wskazówkami dojazdu wysłanymi jednym kliknięciem, bez ujawniania stałego kodu."
         },
         {
+          "question": "Jak długo ważne jest zaproszenie gościa?",
+          "answer": "Szybkie zaproszenie dla kuriera może być ważne od 15 minut do 24 godzin i wygasa automatycznie."
+        },
+        {
           "question": "Czy zarząd wspólnoty może sprawdzić, kto ma dostęp?",
-          "answer": "Tak. Zarząd wspólnoty lub zarządca prowadzi listę uprawnień, a historia wejść zapewnia pełną przejrzystość."
+          "answer": "Tak. Zarząd wspólnoty mieszkaniowej lub firma zarządzająca może przeglądać aktualną listę pozwoleń na dostęp do budynku i zarządzać nią. Każde uprawnienie ma swoją nazwę."
+        },
+        {
+          "question": "Czy mogę zobaczyć, kto wszedł do budynku?",
+          "answer": "Tak. Historia dostępu pokazuje zarząd wspólnoty mieszkaniowej lub firmę zarządzającą, kto i kiedy otworzył wejście."
         },
         {
           "question": "Czy WIFIGATE zastępuje wspólny kod do budynku?",
           "answer": "Eliminuje potrzebę dzielenia się jednym kodem: każdy mieszkaniec ma osobiste uprawnienie, a goście dostają dostęp tymczasowy zamiast kodu do budynku."
+        },
+        {
+          "question": "Czy istniejące piloty nadal będą działać?",
+          "answer": "Tak. Możesz otworzyć wejście za pomocą telefonu i nadal korzystać z dotychczasowych pilotów."
+        },
+        {
+          "question": "Co się stanie, gdy mieszkaniec się wyprowadzi lub wprowadzi się nowy mieszkaniec?",
+          "answer": "Odbierz dostęp byłemu mieszkańcowi jednym dotknięciem i przyznaj dostęp nowemu mieszkańcowi w dniu wprowadzenia się. Nie ma potrzeby zmiany kodu ani odbierania pilotów i kluczy."
+        },
+        {
+          "question": "Czy wejście wymaga połączenia z Internetem?",
+          "answer": "NIE*. Otwieranie z telefonu w pobliżu wejścia działa poprzez Bluetooth i nie jest uzależnione od dostępu do internetu. *Dzięki WIFIGATE Manager kontroler WIFIGATE przy wejściu łączy się z Wi-Fi, dzięki czemu możesz zarządzać budynkiem z poziomu panelu internetowego. Lokalne otwieranie z telefonu nadal działa poprzez Bluetooth."
+        },
+        {
+          "question": "Czy automatyczne otwieranie (Auto Open) jest dostępne dla każdego mieszkańca?",
+          "answer": "Zarząd wspólnoty mieszkaniowej, firma zarządzająca lub administratorzy decydują, którzy mieszkańcy otrzymają usługę Auto Open. Mieszkańcy posiadający to zezwolenie mogą wejść z telefonem w kieszeni."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Pracownik przychodzi, pracownik odchodzi",
-          "text": "Zatrudnienie i odejście pracownika to jedna zmiana na liście, a nie cały proces wydawania identyfikatora, jego odbierania i wymiany zamka. Uprawnienie aktywuje się i wygasa w ustalonych przez Ciebie datach."
+          "text": "Onboarding i offboarding to jedna akcja z listy, a nie runda wydawania identyfikatorów, zbierania identyfikatorów i wymiany zamków. Dostęp jest przyznawany i usuwany w aplikacji."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Stałe uprawnienie. Dla każdego pracownika.",
-          "text": "Pracownicy i zespoły dostają na telefon osobiste, stałe uprawnienie, ważne od ustalonej przez Ciebie daty.",
+          "text": "Pracownicy i zespoły uzyskują osobisty, stały dostęp do swoich telefonów.",
           "visual": {
             "type": "roster",
             "heading": "Zespół biura",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Użytkownicy i uprawnienia. Wszystko uporządkowane.",
-          "text": "Przyjęcie i odejście pracownika to jedna zmiana na liście, a uprawnienie wygasa w ustalonym przez Ciebie dniu.",
+          "text": "Onboarding i offboarding wykonują jedną akcję na liście, a gdy ktoś opuści, usuwasz mu dostęp w aplikacji.",
           "tags": [
             "Przyjęcie do pracy",
             "Odejście z pracy"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Drzwi wejściowe i zamki magnetyczne dla firm",
       "title": "Kod do drzwi firmy nie powinien przechodzić z rąk do rąk!",
-      "heroLead": "Stały kod podany pracownikom, dostawcom i technikom może zostać u osób, które nie powinny już wchodzić. Daj każdemu osobiste, ograniczone czasowo uprawnienie do otwierania przez zamek elektryczny lub magnetyczny, który już jest zamontowany w drzwiach.",
+      "heroLead": "Stały kod nadawany pracownikom, sprzedawcom i technikom może pozostać przy osobach, które nie muszą już wchodzić do środka. Zapewnij pracownikom osobisty dostęp, a sprzedawcom i technikom ograniczone czasowo zaproszenie poprzez zamek elektryczny lub magnetyczny znajdujący się już w drzwiach.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Tymczasowy dostęp dla dostawcy lub technika",
-          "text": "Dostawca, który rano rozładowuje towar, ekipa sprzątająca przychodząca wieczorem, technik na jednorazową wizytę i kurier, który potrzebuje pięciu minut: każdy dostaje uprawnienie na swój przedział czasu, które samo wygasa. Właściciel nie musi specjalnie przyjeżdżać ani odbierać telefonu, żeby otworzyć drzwi."
+          "text": "Technik przyjeżdżający na jeden dzień, sprzedawca rozładowujący towar, kurier, który potrzebuje pięciu minut: każdy otrzymuje zaproszenie na swoje własne okno czasowe. Właściciel nie musi specjalnie przychodzić ani odbierać telefonu, żeby otworzyć drzwi."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Obiekty sportowe",
       "title": "Kod do obiektu nie powinien krążyć po grupie na WhatsAppie!",
-      "heroLead": "Wspólny kod, który krąży między klubowiczami, trenerami i gośćmi, nadal otwiera drzwi, choć już nie powinien. Daj każdemu osobiste uprawnienie dopasowane do godzin otwarcia i okresu karnetu, które wygasa, gdy przestaje być potrzebne.",
+      "heroLead": "Wspólny kod przekazywany członkom, trenerom i gościom otwiera drzwi, nawet jeśli nie powinien. Daj każdemu członkowi osobisty dostęp, a gościom zaproszenie na wybrane godziny. Gdy dostęp nie jest już potrzebny, usuń go w aplikacji.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Dostęp zgodny z rezerwacją",
-          "text": "Kto zarezerwował kort na konkretną godzinę, dostaje uprawnienie, które działa dokładnie w tym czasie. Nikt nie musi czekać przy bramie, żeby wpuścić graczy."
+          "title": "Zaproszenie na godziny rozprawy",
+          "text": "Kto zarezerwuje kort na daną godzinę, otrzymuje zaproszenie gościa na tę godzinę. Nikt nie musi czekać przy bramie, żeby ich wpuścić."
         },
         {
           "icon": "users",
-          "title": "Klubowicz, trener i gość to nie to samo",
-          "text": "Każdy typ użytkownika ma własne uprawnienie: stały klubowicz, trener przychodzący w wybrane dni i jednorazowy gość. Wszyscy na jednej liście, bez klucza przechodzącego z rąk do rąk."
+          "title": "Członkowie i trenerzy ze stałym dostępem, goście za zaproszeniem",
+          "text": "Stali członkowie, trenerzy i pracownicy są zarządzani na jednej liście, a goście otrzymują zaproszenia na wybrane przez Ciebie godziny. Żadne klucze nie zmieniają rąk."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Gdy ruch zmienia się w ciągu dnia, rejestr wejść ułatwia obsługę obiektu, pomaga wyjaśniać zdarzenia i potwierdza, że obiekt został zamknięty na koniec dnia."
         }
       ],
-      "paragraph": "Obiekty sportowe, korty do padla, korty tenisowe, siłownie i strefy treningowe muszą zarządzać dostępem klubowiczów, trenerów, zespołów i gości zgodnie z godzinami otwarcia, rezerwacjami i wydarzeniami. WIFIGATE pozwala nadawać tymczasowy lub stały dostęp z telefonu, ograniczyć zależność od wspólnego klucza czy kodu i poprawić komfort wejścia, zwłaszcza w obiektach, w których ruch zmienia się w ciągu dnia.",
+      "paragraph": "Obiekty sportowe, korty do padla, korty tenisowe, siłownie i centra szkoleniowe muszą zarządzać dostępem członków, trenerów, drużyn i gości. WIFIGATE umożliwia przyznanie tymczasowego lub stałego dostępu z telefonu, mniejsze poleganie na wspólnym kluczu lub kodzie i usprawnienie dostępu użytkowników, zwłaszcza w obiektach, w których ruch zmienia się w ciągu dnia.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Rezerwujesz kort. Dostęp działa zgodnie z rezerwacją.",
-          "text": "Kto zarezerwował kort na konkretną godzinę, dostaje uprawnienie, które zaczyna działać o tej godzinie i wygasa po jej zakończeniu.",
+          "title": "Zarezerwuj sąd. Wyślij zaproszenie na swoje godziny.",
+          "text": "Kto zarezerwuje kort na daną godzinę, otrzymuje zaproszenie gościa na tę godzinę.",
           "tags": [
-            "Godziny otwarcia",
-            "Rezerwacje",
-            "Uprawnienia"
+            "Gość zaprasza",
+            "Uprawnienia",
+            "Zaplanowane wydarzenia"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Klubowicz, trener i gość. Każdy z własnym uprawnieniem.",
-          "text": "Stałymi klubowiczami, trenerami przychodzącymi w wybrane dni, pracownikami i jednorazowymi gośćmi zarządzasz na jednej liście, bez klucza przechodzącego z rąk do rąk.",
+          "title": "Członkowie i trenerzy ze stałym dostępem. Goście na zaproszenie.",
+          "text": "Stali członkowie, trenerzy i pracownicy są zarządzani na jednej liście, a goście otrzymują zaproszenia na wybrane przez Ciebie godziny. Żadne klucze nie zmieniają rąk.",
           "tags": [
             "Klubowicze",
             "Trenerzy",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mniej kluczy. Mniej wspólnych kodów.",
-          "text": "Wspólny kod nadal otwiera, choć już nie powinien, a osobiste uprawnienie wygasa, gdy przestaje być potrzebne.",
+          "text": "Udostępniony kod otwiera drzwi nawet wtedy, gdy nie powinien, a dostęp osobisty jest usuwany z aplikacji, gdy nie jest już potrzebny.",
           "tags": [
             "Osobiste uprawnienie"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Godziny otwarcia się zmieniają? Dostęp też.",
-          "text": "Zaplanowane zdarzenia mogą otwierać według dni i godzin, więc dostęp pasuje do godzin otwarcia obiektu.",
+          "text": "Zaplanowane wydarzenia mogą sprawić, że wejście będzie otwarte lub zamknięte dla wszystkich w określonych dniach i godzinach.",
           "tags": [
             "Zaplanowane zdarzenia",
             "Cotygodniowe lub jednorazowe"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Czy dostęp może zależeć od godzin otwarcia lub rezerwacji?",
-          "answer": "Tak. Dostęp można nadawać według godzin otwarcia, rezerwacji lub uprawnień, a zaplanowane zdarzenia mogą otwierać według dni i godzin."
+          "answer": "Tak, na dwa sposoby: zaplanowane wydarzenia sprawiają, że wejście jest otwarte lub zamknięte dla wszystkich w ustalonych przez Ciebie dniach i godzinach, a osoba, która zarezerwuje kort, otrzyma zaproszenie na zarezerwowane godziny. Nie ma odrębnych godzin dla każdego członka."
         },
         {
           "question": "Czy klubowicze, trenerzy i goście mogą mieć różny dostęp?",
-          "answer": "Tak. Każdy typ użytkownika dostaje własne uprawnienie: stały klubowicz, trener przychodzący w wybrane dni czy jednorazowy gość."
+          "answer": "Tak. Członkowie i trenerzy uzyskują osobisty, stały dostęp, który można usunąć w dowolnym momencie, a goście otrzymują zaproszenie na wybrane przez Ciebie godziny."
         },
         {
           "question": "Czy mogę sprawdzić, kto był na obiekcie?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Boksy magazynowe i skrytki",
       "title": "Inteligentny dostęp do boksów magazynowych i skrytek",
-      "heroLead": "Każdy najemca otwiera telefonem bramę obiektu, drzwi budynku i własną skrytkę, tylko w godzinach, na które pozwalasz. Gdy kończy się najem, kończy się też dostęp: bez odbierania kluczy i bez zmiany kodów.",
+      "heroLead": "Każdy najemca otwiera bramę obiektu, drzwi do budynku i własną szafkę ze swojego telefonu. Po zakończeniu wynajmu zablokujesz im dostęp do aplikacji: nie będziesz musiał odbierać kluczy ani zmieniać kodów.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ty ustalasz godziny dostępu",
-          "text": "Wpuszczaj tylko w godzinach otwarcia obiektu albo daj najemcy szersze okno czasowe. Firma przeprowadzkowa lub członek rodziny może dostać jednorazowy dostęp na jeden dzień."
+          "title": "Godziny otwarcia obiektu",
+          "text": "Skorzystaj z zaplanowanych wydarzeń, aby ustawić godziny, w których wejście jest zamknięte dla wszystkich. Osoba przeprowadzająca się lub członek rodziny może otrzymać zaproszenie gościa na jeden dzień."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Każde otwarcie jest zapisywane z nazwą użytkownika i godziną, więc pytanie o wizytę rozstrzyga historia wejść, a nie nagrania z monitoringu."
         }
       ],
-      "paragraph": "Boksy magazynowe i pomieszczenia ze skrytkami zwykle opierają się na wspólnych kodach, klawiaturach i fizycznych kluczach, które są kopiowane, przekazywane dalej i rzadko zmieniane. WIFIGATE przenosi dostęp do telefonu: każdy najemca ma osobiste uprawnienie do bramy obiektu, wejścia do budynku oraz, tam gdzie jest zamontowany, boksu lub skrytki z zamkiem elektrycznym, ograniczone do wybranych przez Ciebie godzin i odbierane w chwili zakończenia najmu. Telefon komunikuje się bezpośrednio z urządzeniem na miejscu, bez karty SIM i bez połączenia z internetem przy drzwiach, a przy standardowym użytkowaniu nie ma miesięcznego abonamentu.",
+      "paragraph": "Magazyny i szatnie zwykle korzystają ze wspólnych kodów, klawiatur i kluczy fizycznych, które są kopiowane, przekazywane i rzadko zmieniane. WIFIGATE przenosi dostęp do telefonu: każdy najemca otrzymuje osobisty dostęp do bramy obiektu, wejścia do budynku oraz, jeśli jest zainstalowany, do elektrycznie zamykanej komórki lub szafki. Po zakończeniu wypożyczenia usuwasz je w aplikacji. Telefon komunikuje się bezpośrednio z urządzeniem na miejscu, bez karty SIM czy łącza internetowego przy drzwiach i bez miesięcznego abonamentu na standardowe użytkowanie.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Najem się kończy. Dostęp też.",
+          "title": "Wynajem się kończy? Usuń dostęp.",
           "text": "Odbierasz uprawnienie w chwili zakończenia umowy lub gdy płatność nie została uregulowana, bez zbierania kluczy.",
           "tags": [
             "Koniec umowy",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Godziny dostępu, które Ty ustalasz.",
-          "text": "Wpuszczasz tylko w godzinach otwarcia obiektu albo dajesz najemcy szersze okno czasowe.",
+          "title": "Godziny otwarcia obiektu.",
+          "text": "Skorzystaj z zaplanowanych wydarzeń, aby ustawić godziny, w których wejście jest zamknięte dla wszystkich.",
           "tags": [
             "Godziny otwarcia",
-            "Własne okno czasowe"
+            "Zaplanowane wydarzenia"
           ]
         },
         {
           "icon": "send",
-          "title": "Jednorazowy dostęp. Dla ekipy przeprowadzkowej i rodziny.",
+          "title": "Zaproszenie na jeden dzień. Dla osób przeprowadzających się i rodziny.",
           "text": "Firma przeprowadzkowa lub członek rodziny może dostać dostęp na jeden dzień, bez wspólnego kodu i bez klucza.",
           "tags": [
             "Firmy przeprowadzkowe",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Inteligentna kontrola dostępu do boksów i skrytek | WIFIGATE",
-      "seoDescription": "WIFIGATE daje każdemu najemcy boksu lub skrytki osobisty dostęp z telefonu do bramy, drzwi i własnej skrytki, w godzinach otwarcia, z historią i do końca najmu.",
+      "seoDescription": "WIFIGATE zapewnia każdemu najemcy magazynu lub szafki dostęp telefoniczny do bramy, drzwi i szafki, zalogowany i możliwy do usunięcia w aplikacji po zakończeniu wynajmu.",
       "imageAlt": "Kobieta otwiera telefonem drzwi obiektu z boksami magazynowymi i skrytkami",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Czy można ograniczyć dostęp do godzin otwarcia?",
-          "answer": "Tak. Wpuszczaj tylko w godzinach otwarcia albo daj najemcy szersze okno czasowe; firmy przeprowadzkowe i członkowie rodziny mogą dostać jednorazowy dostęp."
+          "answer": "Częściowo. W zaplanowanych wydarzeniach można ustalić godziny, w których wejście jest zamknięte dla wszystkich, ale jeden najemca nie może mieć innych godzin niż pozostali. Osoby przeprowadzające się i członkowie rodziny mogą otrzymać zaproszenie gościa na jeden dzień."
         },
         {
           "question": "Co się dzieje, gdy najem się kończy?",

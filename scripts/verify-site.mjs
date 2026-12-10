@@ -21,6 +21,7 @@ import { NICHE_DEFINITIONS } from "./niche-pages/index.mjs";
 import { LANDING_PAGES } from "./landing-pages/index.mjs";
 import { AUTO_OPEN_PAGE_KEY } from "./auto-open-page.mjs";
 import { FEATURE_PAGES, featureCardPages } from "./feature-pages.mjs";
+import { featurePageFaq } from "./feature-page-faq.mjs";
 import { HOST_PAGE_KEY, MANAGER_PAGE_KEY } from "./host-marketing-page.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 import { SHOP_PAGE_KEYS } from "./shop-pages.mjs";
@@ -44,7 +45,7 @@ const legalPages = ["privacy-policy", "terms-and-conditions", "cookies", "access
 const landingKeys = LANDING_PAGES.map((page) => page.key);
 const featureKeys = FEATURE_PAGES.map((page) => page.key);
 // A hidden page (js/hidden-pages.js) is a redirect to the home page, checked below.
-const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys].filter((key) => !isPageHidden(key));
+const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys, "contact-us"].filter((key) => !isPageHidden(key));
 const interactivePages = [
   "home",
   HOST_PAGE_KEY,
@@ -223,6 +224,36 @@ async function main() {
       await checkResolvable($, filePath, "link[rel='stylesheet']", "href", "stylesheet");
       await checkResolvable($, filePath, "script[src]", "src", "script");
 
+      if (pageKey === AUTO_OPEN_PAGE_KEY || featureKeys.includes(pageKey)) {
+        const faq = featurePageFaq(pageKey, locale);
+        const questions = $("#niche-faq-list > details");
+        if (questions.length !== faq.length || !$("#niche-faq-title").text().trim()) {
+          problems.push(`${rel}: missing feature page questions or heading`);
+        }
+        questions.each((index, item) => {
+          const question = $(item);
+          const expected = faq[index];
+          if (!expected || !question.children("summary").text().trim() || !question.find(".seo-faq__answer p").text().trim()) {
+            problems.push(`${rel}: feature page question ${index + 1} is incomplete`);
+            return;
+          }
+          const list = question.find(".seo-faq__bullets");
+          if (expected.list && (list.children("li").length !== expected.answer.split("\n").length || list.attr("dir") !== expectedDir)) {
+            problems.push(`${rel}: feature page question ${index + 1} lost its list structure`);
+          }
+          if (Boolean(expected.note) !== (question.find(".seo-faq__note").length === 1)) {
+            problems.push(`${rel}: feature page question ${index + 1} has the wrong note structure`);
+          }
+        });
+        const feature = FEATURE_PAGES.find(({ key }) => key === pageKey);
+        if ($(".niche-highlight__note").length !== (feature?.highlightNoteCount ?? 0)) {
+          problems.push(`${rel}: feature page lost its highlight notes`);
+        }
+        if (pageKey === "security-privacy" && $("#security-proof .security-proof__layer").length !== 4) {
+          problems.push(`${rel}: the four layers of protection are missing`);
+        }
+      }
+
       if (nicheKeys.includes(pageKey) || landingKeys.includes(pageKey)) {
         // Key benefits: a bento grid of cards, each with its own icon, an h3
         // title and a supporting line; the lead card carries an illustration.
@@ -288,16 +319,12 @@ async function main() {
         }
       } else if (pageKey === AUTO_OPEN_PAGE_KEY) {
         if ($(".niche-highlight > img.niche-flow__art").length !== 3 || $(".niche-highlight__title").toArray().some(element => !$(element).text().trim())) problems.push(`${rel}: Auto Open needs three highlights with their drawings, like every feature page`);
-        // A feature page may keep the use-case questions section, but only with questions in it.
-        const emptyFaq = $("#niche-faq").length && !$("#niche-faq-list .seo-faq__item").length;
-        if ($("#niche-benefits, #niche-prev-link, #niche-next-link").length || emptyFaq) problems.push(`${rel}: Auto Open has unrelated sections or navigation`);
+        if ($("#niche-benefits, #niche-prev-link, #niche-next-link").length) problems.push(`${rel}: Auto Open has unrelated sections or navigation`);
         if ($("main video").length || $(".niche-hero--line[data-line-hero='autoopen'] [data-line-hero-stage]").length !== 1 || $(".niche-hero [data-scene-replay]").length !== 1) problems.push(`${rel}: Auto Open shows its line animation with replay, not a video`);
       } else if (featureKeys.includes(pageKey)) {
         if ($(".niche-highlight > img.niche-flow__art").length !== 3 || $(".niche-highlight__title").toArray().some(element => !$(element).text().trim())) problems.push(`${rel}: a feature page needs three highlights with their drawings`);
         if ($("main video").length || $(".niche-hero--line [data-line-hero-stage]").length !== 1) problems.push(`${rel}: a feature page shows a line animation, not a video`);
-        // A feature page may keep the use-case questions section, but only with questions in it.
-        const emptyFaq = $("#niche-faq").length && !$("#niche-faq-list .seo-faq__item").length;
-        if ($("#niche-benefits, #niche-prev-link, #niche-next-link").length || emptyFaq) problems.push(`${rel}: a feature page has unrelated sections or navigation`);
+        if ($("#niche-benefits, #niche-prev-link, #niche-next-link").length) problems.push(`${rel}: a feature page has unrelated sections or navigation`);
         if ($("#niche-hero-shop").attr("href") !== pagePath(locale, "shop")) problems.push(`${rel}: the hero must offer the localized shop`);
       } else if (pageKey === "home") {
         const autoOpenCard = $(".feature-card--auto-open");
@@ -562,11 +589,10 @@ async function main() {
       expectedUrls.add(`${siteOrigin}${pagePath(locale, pageKey)}`);
     }
   }
-  // Public legal pages are indexed in every locale; Contact Us in English.
+  // Public legal pages are indexed in every locale.
   for (const pageKey of legalPages) {
     for (const locale of localeOptions) expectedUrls.add(`${siteOrigin}${pagePath(locale, pageKey)}`);
   }
-  expectedUrls.add(`${siteOrigin}/contact-us/`);
   for (const locale of localeOptions) {
     for (const pageKey of SHOP_PAGE_KEYS) expectedUrls.add(`${siteOrigin}${pagePath(locale, pageKey)}`);
   }

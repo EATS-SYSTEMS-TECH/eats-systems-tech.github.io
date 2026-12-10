@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "A WIFIGATE Host összeköti a foglalást a bejárattal",
-          "text": "A WIFIGATE Hosttal a foglalás megerősítése a szálloda vagy az apartman rendszerében automatikusan létrehozza és elküldi a vendégnek a belépési jogosultságot. Nincs adatmásolás, nincs kártyakiadás, és nincs közbeiktatott kézi lépés.",
-          "ctaLabel": "Ismerje meg a WIFIGATE Hostot",
-          "ctaHref": "/hu/automation/"
+          "title": "Személyes belépési link minden vendég számára",
+          "text": "A WIFIGATE alkalmazás segítségével meghívó linket küldhet a vendégeknek a tartózkodásuk dátumairól és időpontjairól. Nincsenek kiadandó kulcskártyák vagy átadandó kulcsok."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Nincs mit kiadni, nincs mit átadni, nincs előző vendégnél maradt kártya, és nincs továbbadott kulcsdoboz-kód. A vendég telefonja az egyetlen belépőeszköz."
         }
       ],
-      "paragraph": "A WIFIGATE lehetővé teszi, hogy a szállodák, a vendégapartmanok (Airbnb) és az üdülőkomplexumok kényelmes, biztonságos digitális belépést kínáljanak a vendégeknek, közvetlenül a mobiltelefonjukról.\nA mágneskártyák kiadása, a fizikai kulcsok átadása és a kulcsdobozok (lockbox) helyett a beléptetés automatikussá válik.\nA WIFIGATE Hosttal foglalási rendszerét közvetlenül összekapcsolhatja a beléptetőrendszerrel.\nEnnek köszönhetően a foglalás megerősítése után a vendég személyes belépési jogosultságot kap.\nA jogosultság pontosan a check-in időpontjában lép életbe, és check-outkor automatikusan megszűnik, kézi beavatkozás, kulcsátadás és a recepció vagy a házigazdák egyeztetése nélkül.",
+      "paragraph": "A WIFIGATE lehetővé teszi, hogy a szállodák, a vendégapartmanok (Airbnb) és az üdülőkomplexumok kényelmes, biztonságos digitális belépést kínáljanak a vendégeknek, közvetlenül a mobiltelefonjukról.\nKüldjön minden vendégnek meghívót a WIFIGATE alkalmazásból a kulcskártyák kiadása, a fizikai kulcsok átadása vagy a kulcsos zárszekrény használata helyett.\nVálassza ki a tartózkodás dátumát és időpontját. A hozzáférés az ütemezett bejelentkezési időpontban kezdődik, és a fizetéskor automatikusan lejár.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Foglalás megerősítve. A hozzáférés már úton van.",
-          "text": "A WIFIGATE Hosttal a foglalás megerősítése automatikusan létrehozza a személyes belépési jogosultságot, és elküldi a vendégnek.",
+          "title": "Vendégmeghívó elküldve. A hozzáférés folyamatban van.",
+          "text": "A foglalás megerősítése után küldjön egy személyes belépési linket vendégének a WIFIGATE alkalmazásból.",
           "tags": [
             "Szállodák",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Teljes automatizálás a WIFIGATE Hosttal.",
-          "text": "A WIFIGATE Host összeköti foglalási rendszerét a beléptetőrendszerrel, adatmásolás, kártyakiadás és kézi lépés nélkül.",
+          "title": "Gyors vendégmeghívás másodpercek alatt",
+          "text": "Most be kell engedni valakit? A gyors vendégmeghívás az elküldés pillanatától érvényes, és 15 perctől 24 óráig tart.",
           "tags": [
-            "Foglalási rendszer",
-            "API-kapcsolat"
+            "Azonnal indul",
+            "Akár 24 óra"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Vendégbeléptetés szállodáknak, Airbnb-nek és üdülőknek",
-      "seoDescription": "A WIFIGATE Hosttal a szállodák, Airbnb-szállások és üdülők automatikusan, foglalásonként adnak személyes belépési jogosultságot, kulcs, mágneskártya és kulcsdoboz nélkül.",
+      "seoDescription": "A WIFIGATE lehetővé teszi, hogy a szállodák, Airbnb házigazdák és üdülőhelyek kulcsok, kulcskártyák vagy kulcstartó dobozok nélkül személyes digitális hozzáférést biztosítsanak minden vendégnek a telefonjukon.",
       "imageAlt": "Vendégek telefonnal nyitnak szállodai szobaajtót egy modern folyosón",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Minden vendég időkorlátos meghívót kap a telefonjára, és a WIFIGATE alkalmazásból nyitja a kaput, az ajtót vagy a parkolót. A hozzáférés check-inkor kezdődik és check-outkor automatikusan véget ér, kulcs, kártya és kód átadása nélkül."
         },
         {
-          "question": "Létrehozható a vendéghozzáférés automatikusan a foglalásokból?",
-          "answer": "Igen. A WIFIGATE Hosttal és a WIFIGATE API-jával a megerősített foglalás automatikusan létrehozhatja a vendég hozzáférését, a tartózkodás napjaihoz és időpontjaihoz igazítva."
+          "question": "Hogyan küldhetek meghívót egy vendégnek?",
+          "answer": "A WIFIGATE alkalmazásban válassza ki a bejáratot, és állítsa be a tartózkodás dátumát és időpontját. Ezután küldjön egy privát meghívót a vendég telefonszámához kötve, vagy ossza meg a nyilvános meghívó linkjét."
         },
         {
           "question": "Kaphat saját hozzáférést a takarító- és karbantartó személyzet?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Kell előfizetés szállodáknak és vendégapartmanoknak?",
-          "answer": "A WIFIGATE eszközhöz nem tartozik havi előfizetés. A WIFIGATE Host, a szállodák és vendégapartmanok foglalásautomatizálása az egyetlen előfizetéses rész."
+          "answer": "Nem. A WIFIGATE eszközért egyszer kell fizetni. Nincs havi előfizetés, és nincs külön díj, ha meghívókat küldhet az alkalmazásból."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Minden munkatársnak külön jogosultság",
-          "text": "A volt munkatársnál maradt kulcs vagy távirányító tovább működik. A személyes jogosultság az első napon nyílik és az utolsó napon zárul, zárcsere és eszközök visszagyűjtése nélkül."
+          "text": "A volt alkalmazottnál hagyott kulcs vagy távirányító tovább működik. A WIFIGATE segítségével minden alkalmazott saját hozzáféréssel rendelkezik: Ön az első napon megadja, az utolsó napon pedig visszavonja, anélkül, hogy zárakat kell cserélni, és nem kell beszerezni."
         },
         {
           "icon": "phone",
-          "title": "Nyitás anélkül, hogy a redőny előtt kellene állni",
-          "text": "A kulcs miatt közvetlenül a vezérlési pontnál kell állni, tele kézzel, rossz rálátással a redőnyre. Telefonról mindez biztonságosabb távolságból történik."
+          "title": "Jobb rálátás a redőnyre",
+          "text": "A redőny kulcsos kapcsolóval történő bezárásához álljon a kapcsoló mellett, és tartsa a kulcsot a helyén, miközben ellenőrzi, hogy gyerekek vagy tárgyak vannak-e útban. Amikor telefonját használja, maradjon a közelben, és kényelmes pozícióból csukja be a redőnyt úgy, hogy az egész terület látható legyen."
         }
       ],
       "paragraph": "Az üzletek és vállalkozások redőnyeit gyakran távirányítóval, kulccsal, külső kulcsdobozzal vagy az épületen kívül elhelyezett kapcsolóval működtetik. Ezek elveszhetnek, volt munkatársaknál maradhatnak, lemásolhatók, vagy kitett hozzáférési ponttá válhatnak. Ráadásul a kulcsos nyitás vagy zárás miatt közvetlenül a kezelőpont mellett kell állni, kulccsal a kézben, és néha a redőnyre sincs jó rálátás. A WIFIGATE az irányítást az alkalmazásba helyezi, a beléptetés vezérlését pedig egy védettebb, belső oldalra, így kényelmesebb a nyitás és a zárás, kezelhetők a munkatársak és beszállítók jogosultságai, és csökken a kulcsoktól, távirányítóktól és kitett hozzáférési pontoktól való függés.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Kevesebb másolható vagy elveszíthető kulcs.",
-          "text": "A volt munkatársnál maradt kulcs tovább működik, a telefonos jogosultság viszont az utolsó munkanapján lezárul.",
+          "text": "A kulcsot le lehet másolni, elveszíteni, vagy soha nem adják vissza. A telefonos hozzáférés személyes, és egy koppintással visszavonhatod.",
           "tags": [
             "Zárcsere nélkül",
             "Eszközök visszagyűjtése nélkül"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Kényelmesebb vezérlés. Jobb rálátás.",
-          "text": "A redőnyt telefonról, biztonságosabb távolságból működteti, ahelyett hogy kulccsal a kézben közvetlenül a vezérlési pont mellett kellene állnia.",
+          "title": "Könnyű kezelés tiszta kilátással",
+          "text": "Használja telefonját kényelmes pozícióból a redőny közelében. Működés közben tartsa szem előtt a teljes redőnyterületet.",
           "tags": [
-            "Biztonságosabb távolság",
+            "Kényelmes távolság",
             "Kulcs nélkül"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Igen. Időkorlátos hozzáférést oszthat meg egy beszállítóval vagy ideiglenes munkatárssal, amely az idő lejártával megszűnik."
         },
         {
-          "question": "Milyen vállalkozásoknak alkalmas?",
-          "answer": "Üzleteknek, raktáraknak, szervizbejáratoknak és minden olyan vállalkozásnak, amelynek elektromos redőnye van, és kevesebb kulcsot, távirányítót és kitett hozzáférési pontot szeretne."
+          "question": "Láthatom, hogy ki és mikor nyitotta ki a redőnyt?",
+          "answer": "Igen. A tevékenységi előzmények megmutatják, hogy ki és mikor működtette a redőnyt."
+        },
+        {
+          "question": "Ki kell cserélni a redőnyt vagy a motort?",
+          "answer": "Nem. A WIFIGATE a meglévő redőnyvezérlőhöz csatlakozik."
+        },
+        {
+          "question": "Ki tudom nyitni a redőnyt távolról?",
+          "answer": "Nem. Az elektromos redőny csak akkor működtethető a WIFIGATE alkalmazásból, ha a közelében tartózkodik."
+        },
+        {
+          "question": "A vállalkozásomnak szüksége van internet- vagy Wi-Fi-kapcsolatra?",
+          "answer": "Nem. A telefonról a redőny közelében történő nyitás Bluetooth-on keresztül működik, és nem függ az internettől."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Kevesebb kód. Kevesebb távirányító.",
-          "text": "Kevesebb függés a kódbillentyűzetektől, kulcsoktól és távirányítóktól: az épület bejárata telefonról nyílik.",
+          "text": "Nyissa ki az épület bejáratát telefonjáról billentyűzet vagy kulcs nélkül. Meglévő távirányítói továbbra is működnek.",
           "tags": [
             "Nyitás telefonról",
             "Távirányítók is működnek"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Az épület összes jogosultsága, egyenesen a telefonról",
-          "text": "Telefonról kezelheti az épület összes belépési jogosultságának naprakész listáját, ahol minden jogosultsághoz név tartozik.",
+          "title": "Bárhonnan kezelheti a hozzáférést",
+          "text": "A WIFIGATE Manager használatával az alkalmazás vagy a webes irányítópult segítségével adhat hozzá egy lakót, vonhatja vissza a hozzáférést vagy ellenőrizheti a hozzáférési előzményeket anélkül, hogy felkeresné az épületet.",
           "tags": [
-            "Naprakész lista",
-            "Név minden jogosultsághoz"
+            "Az alkalmazásból",
+            "Az internetes irányítópultról"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "A lakó időkorlátos vendégmeghívót küld, az érkezési adatokkal egyetlen koppintással, állandó kód felfedése nélkül."
         },
         {
+          "question": "Meddig érvényes a vendégmeghívás?",
+          "answer": "A gyors futármeghívás 15 perctől 24 óráig érvényes, és automatikusan lejár."
+        },
+        {
           "question": "Láthatja a közös képviselet, kinek van hozzáférése?",
-          "answer": "Igen. A közös képviselet vagy a kezelő cég kezeli a jogosultságok listáját, a belépési előzmények pedig átláthatóan mutatják a belépéseket."
+          "answer": "Igen. Az lakóközösség képviselője vagy az üzemeltető társaság megtekintheti és kezelheti az épületbe szóló belépési engedélyek naprakész listáját. Minden engedélynek neve van."
+        },
+        {
+          "question": "Láthatom, ki lépett be az épületbe?",
+          "answer": "Igen. A hozzáférési előzmények azt mutatják, hogy melyik lakóközösség képviselője vagy kezelő társaság nyitotta meg a bejáratot, és mikor."
         },
         {
           "question": "Kiváltja a WIFIGATE a közös belépőkódot?",
           "answer": "Nincs többé szükség egyetlen közös kód megosztására: minden lakónak személyes jogosultsága van, a vendégek pedig az épület kódja helyett ideiglenes hozzáférést kapnak."
+        },
+        {
+          "question": "A meglévő távirányítók továbbra is működnek?",
+          "answer": "Igen. Kinyithatja a bejáratot a telefonjáról, és a megszokott módon használhatja tovább a meglévő távirányítókat."
+        },
+        {
+          "question": "Mi történik, ha egy lakó elköltözik, vagy új lakó költözik be?",
+          "answer": "Egy érintéssel vonja vissza a korábbi lakó hozzáférését, és a beköltözés napján adjon hozzáférést az új lakónak. Nincs szükség a kód megváltoztatására vagy a távirányítók és kulcsok gyűjtésére."
+        },
+        {
+          "question": "A bejárathoz kell internet kapcsolat?",
+          "answer": "Nem*. A telefonról a bejárat közelében történő nyitás Bluetooth-on keresztül működik, és nem függ az internet-hozzáféréstől. *A WIFIGATE Manager segítségével a bejáratnál található WIFIGATE vezérlő csatlakozik a Wi-Fi-hez, így Ön a webes műszerfalról kezelheti az épületet. A telefonról történő helyi nyitás továbbra is működik Bluetoothon keresztül."
+        },
+        {
+          "question": "Az automatikus nyitás (Auto Open) minden lakó számára elérhető?",
+          "answer": "Az lakóközösség képviselője, az ingatlanüzemeltető vagy az adminisztrátorok döntik el, hogy mely lakók kapják meg az Auto Open szolgáltatást. Az ezzel az engedéllyel rendelkező lakók telefonjukkal a zsebükben léphetnek be."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Valaki érkezik, valaki távozik",
-          "text": "A be- és kiléptetés egyetlen művelet egy listán, nem pedig kártyakiadás, kártyabegyűjtés és zárcsere sorozata. A jogosultság az Ön által beállított dátumokon nyílik és zárul."
+          "text": "A be- és kiszállás egyetlen műveletet jelent a listán, nem pedig egy kört a jelvények kiadásával, a jelvények gyűjtésével és a lakatcserével. A hozzáférés megadása és eltávolítása az alkalmazásban történik."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Állandó jogosultság. Minden munkatársnak.",
-          "text": "A munkatársak és a csapatok személyes, állandó jogosultságot kapnak a telefonjukra, az Ön által beállított dátumtól.",
+          "text": "Az alkalmazottak és a csapatok személyes, állandó hozzáférést kapnak telefonjukon.",
           "visual": {
             "type": "roster",
             "heading": "Irodai csapat",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Felhasználók és jogosultságok. Minden a helyén.",
-          "text": "A be- és kiléptetés egyetlen művelet a listán, a jogosultság pedig az Ön által beállított dátumon zárul.",
+          "text": "A be- és kilépés egy műveletet hajt végre a listán, és ha valaki kilép, Ön eltávolítja a hozzáférését az alkalmazásban.",
           "tags": [
             "Munkába állás",
             "Munkaviszony vége"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Bejárati ajtók és mágneszárak vállalkozásoknak",
       "title": "A vállalkozás belépőkódja ne járjon kézről kézre!",
-      "heroLead": "A munkatársaknak, beszállítóknak és szerelőknek kiadott állandó kód olyanoknál is megmaradhat, akiknek már nem kell belépniük. Adjon mindenkinek személyes, időkorlátos nyitási jogosultságot az ajtón már meglévő elektromos zárral vagy mágneszárral.",
+      "heroLead": "Az alkalmazottaknak, szállítóknak és technikusoknak adott állandó kód azokkal az emberekkel maradhat, akiknek már nem kell bejutniuk. Biztosítson személyes hozzáférést az alkalmazottaknak, a szállítóknak és a technikusoknak pedig korlátozott időre szóló meghívást az ajtón lévő elektromos vagy mágneses záron keresztül.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Ideiglenes hozzáférés beszállítónak vagy szerelőnek",
-          "text": "A reggel árut lerakodó beszállító, az este érkező takarítók, az egyszeri szerelő és az öt percre érkező futár: mindenki a saját időablakára kap jogosultságot, amely magától lezárul. A tulajdonosnak nem kell külön bemennie vagy telefonhívást fogadnia, hogy kinyissa az ajtót."
+          "text": "Egy napra érkező technikus, árut kirakodó árus, öt percre szoruló futár: mindegyik kap meghívót a saját időablakára. A tulajdonosnak nem kell külön bejönnie vagy telefonálnia az ajtó kinyitásához."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Sportlétesítmények",
       "title": "A létesítmény belépőkódja ne a WhatsApp-csoportban keringjen!",
-      "heroLead": "A tagok, edzők és vendégek között vándorló közös kód akkor is nyit, amikor már nem kellene. Adjon mindenkinek személyes jogosultságot, amely igazodik a nyitvatartáshoz és a tagság időtartamához, és lezárul, amikor már nincs rá szükség.",
+      "heroLead": "A tagok, edzők és vendégek között átadott megosztott kód továbbra is kinyitja az ajtót, még akkor is, ha nem kellene. Adjon minden tagnak személyes hozzáférést, és a vendégeknek egy meghívót a választott órákra. Ha a hozzáférésre már nincs szükség, távolítsa el az alkalmazásból.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "A hozzáférés a foglalással nyílik",
-          "text": "Aki egy adott órára pályát foglalt, olyan jogosultságot kap, amely akkor nyílik, és az óra végén zárul. Senkinek sem kell a kapunál várnia, hogy beengedjék."
+          "title": "Meghívó a bírósági órákra",
+          "text": "Aki egy adott órára lefoglal egy udvart, azokra az órákra vendégmeghívót kap. Senkinek sem kell a kapuban várnia, hogy beengedje őket."
         },
         {
           "icon": "users",
-          "title": "A tag, az edző és a vendég nem ugyanaz",
-          "text": "Minden felhasználótípus saját jogosultságot kap: az állandó tag, a meghatározott napokon érkező edző és az egyszeri vendég. Mind egy listán, kulcsátadás nélkül."
+          "title": "Tagok és edzők állandó hozzáféréssel, vendégek meghívással",
+          "text": "A rendszeres tagokat, edzőket és személyzetet egy listán kezelik, a vendégek pedig meghívást kapnak a választott órákra. Nincs kulcscsere gazdát."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Ha a forgalom napközben változik, a belépési napló segíti az üzemeltetést, tisztázza az incidensekkel kapcsolatos kérdéseket, és megerősíti, hogy a létesítményt a nap végén bezárták."
         }
       ],
-      "paragraph": "A sportlétesítményeknek, padelpályáknak, teniszpályáknak, edzőtermeknek és edzőközpontoknak a nyitvatartás, a foglalások és az események szerint kell kezelniük a tagok, edzők, csapatok és vendégek hozzáférését. A WIFIGATE-tel telefonról adhat ideiglenes vagy állandó hozzáférést, csökkentheti a közös kulcstól vagy kódtól való függést, és javíthatja a felhasználók belépési élményét, különösen ott, ahol a forgalom napközben változik.",
+      "paragraph": "A sportlétesítményeknek, padelpályáknak, teniszpályáknak, edzőtermeknek és edzőközpontoknak kezelniük kell a tagok, edzők, csapatok és vendégek hozzáférését. A WIFIGATE lehetővé teszi, hogy ideiglenes vagy állandó hozzáférést biztosítson telefonjáról, kevésbé hagyatkozzon egy megosztott kulcsra vagy kódra, és javítsa a felhasználók belépési élményét, különösen azokban a létesítményekben, ahol a forgalom a nap folyamán eltolódik.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Pályafoglalás. A hozzáférés a foglalással nyílik.",
-          "text": "Aki egy adott órára pályát foglalt, olyan jogosultságot kap, amely akkor nyílik, és az óra végén zárul.",
+          "title": "Foglaljon bíróságot. Küldjön meghívót az órákra.",
+          "text": "Aki egy adott órára lefoglal egy udvart, azokra az órákra vendégmeghívót kap.",
           "tags": [
-            "Nyitvatartás",
-            "Foglalások",
-            "Jogosultságok"
+            "Vendégek meghívása",
+            "Engedélyek",
+            "Ütemezett események"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Tag, edző és vendég. Mindenkinek saját jogosultság.",
-          "text": "Az állandó tagokat, a meghatározott napokon érkező edzőket, a munkatársakat és az egyszeri vendégeket egyetlen listán kezelheti, kézről kézre járó kulcs nélkül.",
+          "title": "Állandó hozzáféréssel rendelkező tagok és edzők. Meghívásos vendégek.",
+          "text": "A rendszeres tagokat, edzőket és személyzetet egy listán kezelik, a vendégek pedig meghívást kapnak a választott órákra. Nincs kulcscsere gazdát.",
           "tags": [
             "Tagok",
             "Edzők",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Kevesebb kulcs. Kevesebb közös kód.",
-          "text": "A közös kód akkor is nyit, amikor már nem kellene, a személyes jogosultság viszont lezárul, amikor már nincs rá szükség.",
+          "text": "A megosztott kód akkor is kinyitja az ajtót, amikor nem kellene, a személyes hozzáférés pedig megszűnik az alkalmazásban, ha már nincs rá szükség.",
           "tags": [
             "Személyes jogosultság"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Változik a nyitvatartás? A hozzáférés is.",
-          "text": "Az ütemezett események napok és időpontok szerint nyithatnak, így a hozzáférés igazodik a létesítmény nyitvatartásához.",
+          "text": "Az ütemezett események mindenki számára nyitva vagy zárva tarthatják a bejáratot az Ön által beállított napokon és órákban.",
           "tags": [
             "Ütemezett események",
             "Heti vagy egyszeri"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Igazodhat a hozzáférés a nyitvatartáshoz vagy a foglalásokhoz?",
-          "answer": "Igen. A hozzáférés megadható nyitvatartás, foglalás vagy jogosultság szerint, az ütemezett események pedig napok és időpontok szerint nyithatnak."
+          "answer": "Igen, kétféleképpen: az ütemezett események mindenki számára nyitva vagy zárva tartják a bejáratot az Ön által megadott napokon és órákban, és aki udvart foglal, vendégmeghívást kap a lefoglalt órákra. Nincs külön óra minden tag számára."
         },
         {
           "question": "Kaphatnak a tagok, edzők és vendégek eltérő hozzáférést?",
-          "answer": "Igen. Minden felhasználótípus saját jogosultságot kap: a rendszeres tag, a bizonyos napokon érkező edző vagy az egyszeri vendég."
+          "answer": "Igen. A tagok és edzők személyes, állandó hozzáférést kapnak, amely bármikor eltávolítható, a vendégek pedig meghívót kapnak az Ön által választott órákra."
         },
         {
           "question": "Láthatom, ki járt a létesítményben?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Bérelhető tárolók és szekrények",
       "title": "Okos hozzáférés bérelhető tárolókhoz és szekrényekhez",
-      "heroLead": "Minden bérlő a telefonjáról nyitja a telephely kapuját, az épület ajtaját és a saját szekrényét, de csak az Ön által engedélyezett időszakban. Amikor a bérlet lejár, a hozzáférés is megszűnik: nincs kulcs, amit vissza kell szedni, és nincs kód, amit módosítani kell.",
+      "heroLead": "Minden bérlő a telefonjáról nyitja ki a létesítmény kapuját, az épület ajtaját és a saját szekrényét. Amikor a kölcsönzés véget ér, megszünteti a hozzáférésüket az alkalmazásban: nincs kulcsot gyűjteni, nem módosítható kódot.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ön határozza meg a belépési időt",
-          "text": "Engedélyezze a belépést csak a telephely nyitvatartási idejében, vagy adjon egy bérlőnek szélesebb időablakot. Egy költöztető vagy egy családtag egyetlen napra szóló, egyszeri hozzáférést kaphat."
+          "title": "A létesítmény nyitva tartása",
+          "text": "Az ütemezett események segítségével állítsa be az órákat, amikor a bejárat mindenki előtt zárva van. Egy beköltöző vagy családtag kaphat vendégmeghívást egyetlen napra."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Minden nyitás a személlyel és az időponttal együtt rögzül, így egy látogatással kapcsolatos kérdésre az előzmények adnak választ, nem a biztonsági kamerák felvételei."
         }
       ],
-      "paragraph": "A bérelhető tárolók és szekrénytermek általában közös kódokra, kódbillentyűzetekre és fizikai kulcsokra támaszkodnak, amelyeket lemásolnak, továbbadnak és ritkán cserélnek. A WIFIGATE a hozzáférést a telefonra helyezi: minden bérlő személyes jogosultságot kap a telephely kapujához, az épület bejáratához és – ahol telepítve van – egy elektromos zárral ellátott tárolóegységhez vagy szekrényhez, az Ön által választott időszakra korlátozva, és a bérlet lejártának pillanatában visszavonva. A telefon közvetlenül kommunikál a helyszíni eszközzel, az ajtónál nincs szükség SIM-kártyára vagy internetkapcsolatra, és normál használathoz nincs havi előfizetés.",
+      "paragraph": "A tárolóhelyek és az öltözők általában megosztott kódokra, billentyűzetekre és fizikai kulcsokra támaszkodnak, amelyeket lemásolnak, átadnak és ritkán cserélnek. A WIFIGATE áthelyezi a telefonhoz való hozzáférést: minden bérlő személyes hozzáférést kap a létesítmény kapujához, az épület bejáratához, és ahol fel van szerelve, egy elektromosan zárható tárolóegységhez vagy szekrényhez. Amikor a kölcsönzés véget ér, eltávolítja az alkalmazásban. A telefon közvetlenül a helyszínen kommunikál a készülékkel, nincs SIM-kártya vagy internetkapcsolat az ajtóban, és nincs havi előfizetés sem normál használatra.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Lejár a bérlet. A hozzáférés is.",
+          "title": "Vége a kölcsönzésnek? Távolítsa el a hozzáférést.",
           "text": "A jogosultságot visszavonhatja, amint a szerződés lejár vagy egy fizetés elmarad, kulcsok visszaszedése nélkül.",
           "tags": [
             "Szerződés vége",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Ön határozza meg a belépési időt.",
-          "text": "Engedélyezze a belépést csak a telephely nyitvatartási idejében, vagy adjon egy bérlőnek szélesebb időablakot.",
+          "title": "A létesítmény nyitva tartása.",
+          "text": "Az ütemezett események segítségével állítsa be az órákat, amikor a bejárat mindenki előtt zárva van.",
           "tags": [
             "Nyitvatartás",
-            "Egyedi időablak"
+            "Ütemezett események"
           ]
         },
         {
           "icon": "send",
-          "title": "Egyszeri hozzáférés. Költöztetőknek és családtagoknak.",
+          "title": "Egy napos meghívó. Költözőknek és családoknak.",
           "text": "Egy költöztető vagy egy családtag egyetlen napra szóló hozzáférést kaphat, közös kód és kulcs nélkül.",
           "tags": [
             "Költöztetők",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Okos beléptetés bérelhető tárolókhoz és szekrényekhez | WIFIGATE",
-      "seoDescription": "A WIFIGATE minden tároló- és szekrénybérlőnek személyes, telefonos hozzáférést ad a kapuhoz, az ajtókhoz és a saját szekrényéhez, nyitvatartási időre korlátozva, előzményekben rögzítve, és a bérlet lejártakor visszavonva.",
+      "seoDescription": "A WIFIGATE minden tárolót vagy szekrényt bérlő telefonhoz hozzáférést biztosít a kapuhoz, az ajtókhoz és a szekrényükhöz, naplózva és eltávolíthatóan az alkalmazásban, amikor a kölcsönzés véget ér.",
       "imageAlt": "Nő telefonnal nyitja egy szekrényekkel és tárolóegységekkel felszerelt tárolóépület ajtaját",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Korlátozható a hozzáférés a nyitvatartási időre?",
-          "answer": "Igen. Engedélyezze a belépést csak nyitvatartási időben, vagy adjon egy bérlőnek szélesebb időablakot; a költöztetők és a családtagok egyszeri hozzáférést kaphatnak."
+          "answer": "Részben. A tervezett események beállíthatnak olyan órákat, amikor a bejárat mindenki előtt zárva van, de egy bérlőnek nem lehet más időpontja, mint a többieknek. A költözők és a családtagok meghívást kaphatnak egyetlen napra."
         },
         {
           "question": "Mi történik, ha egy bérlet lejár?",

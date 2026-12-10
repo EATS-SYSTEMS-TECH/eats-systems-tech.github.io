@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="แขกของคุณกำลังเดินทางมา สิทธิ์เข้าออกอยู่กับเขาแล้ว ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง">
+  <meta name="description" content="แขกกำลังเดินทาง? การเข้าถึงของพวกเขาพร้อมแล้ว เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/th/quick-guest-invite/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/th/quick-guest-invite/">
   <meta property="og:title" content="เชิญผู้มาเยือนได้รวดเร็ว | WIFIGATE">
-  <meta property="og:description" content="แขกของคุณกำลังเดินทางมา สิทธิ์เข้าออกอยู่กับเขาแล้ว ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง">
+  <meta property="og:description" content="แขกกำลังเดินทาง? การเข้าถึงของพวกเขาพร้อมแล้ว เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="เชิญผู้มาเยือนได้รวดเร็ว | WIFIGATE">
-  <meta name="twitter:description" content="แขกของคุณกำลังเดินทางมา สิทธิ์เข้าออกอยู่กับเขาแล้ว ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง">
+  <meta name="twitter:description" content="แขกกำลังเดินทาง? การเข้าถึงของพวกเขาพร้อมแล้ว เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/th/quick-guest-invite/#webpage",
       "url": "https://wifigate.io/th/quick-guest-invite/",
       "name": "เชิญผู้มาเยือนได้รวดเร็ว | WIFIGATE",
-      "description": "แขกของคุณกำลังเดินทางมา สิทธิ์เข้าออกอยู่กับเขาแล้ว ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง",
+      "description": "แขกกำลังเดินทาง? การเข้าถึงของพวกเขาพร้อมแล้ว เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ",
       "inLanguage": "th",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "เชิญผู้มาเยือนได้รวดเร็ว",
           "item": "https://wifigate.io/th/quick-guest-invite/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/th/quick-guest-invite/#faq",
+      "inLanguage": "th",
+      "isPartOf": {
+        "@id": "https://wifigate.io/th/quick-guest-invite/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ฉันจะส่งคำเชิญได้อย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ในแอป ให้ปัดประตูไปทางขวาเพื่อเปิด Quick Access ส่งคำเชิญเป็นลิงก์ เช่น บน WhatsApp แขกของคุณจะได้รับมันภายในไม่กี่วินาที"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "แขกของฉันต้องติดตั้งแอพหรือไม่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ใช่. ผู้เยี่ยมชมติดตั้ง WIFIGATE เพื่อใช้โปรโตคอลการเข้าถึงที่ปลอดภัยและเข้ารหัส ไม่มีการลงทะเบียน พวกเขาดำเนินการต่อในฐานะแขกและเปิดทางเข้าจากโทรศัพท์เมื่อมาถึง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "คำเชิญใช้ได้นานแค่ไหน?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "สำหรับคำเชิญปกติ คุณจะเลือกว่าจะให้สิทธิ์เข้าถึงเริ่มต้นและสิ้นสุดเมื่อใด การเชิญด่วน เช่น บริการจัดส่ง จะเริ่มต้นทันทีและใช้ได้ภายใน 15 นาทีถึง 24 ชั่วโมง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ใครสามารถส่งคำเชิญได้บ้าง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ผู้ดูแลระบบและผู้ใช้ที่ผู้ดูแลระบบอนุญาตให้เชิญแขกได้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ฉันสามารถเพิกถอนคำเชิญได้หรือไม่?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ใช่. ผู้ใช้สามารถเพิกถอนคำเชิญทั้งหมดที่พวกเขาได้ส่งไปในคราวเดียว ผู้ดูแลระบบสามารถเพิกถอนคำเชิญที่ส่งโดยผู้ใช้คนใดก็ได้"
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="guest" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">เชิญผู้มาเยือนได้รวดเร็ว</p>
-          <h1 id="niche-title" class="niche-hero__title">แขกของคุณกำลังเดินทางมา สิทธิ์เข้าออกอยู่กับเขาแล้ว</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางการเดินทางให้พนักงานส่งของหรือผู้มาเยือนได้ในไม่กี่วินาที ให้เข้ามาได้เองโดยไม่ต้องโทรหา ไม่ต้องใช้รีโมตร่วมกัน และไม่ต้องนัดหมายกันเอง</p>
+          <h1 id="niche-title" class="niche-hero__title">แขกกำลังเดินทาง? การเข้าถึงของพวกเขาพร้อมแล้ว</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">เชิญแขกหรือผู้จัดส่งด้วยการแตะเพียงครั้งเดียว พวกเขาได้รับคำเชิญให้เข้าถึงอย่างปลอดภัยพร้อมคำแนะนำและสามารถเข้าไปได้โดยไม่ต้องรอ</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/th/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">ติดต่อเรา</a><a id="niche-hero-shop" href="/th/shop/" class="btn btn--ghost niche-hero__btn-secondary">ไปที่ร้านค้า</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ส่งคำเชิญได้ในแตะเดียว</h2><p class="niche-highlight__text">ส่งคำเชิญเข้าพื้นที่ที่ปลอดภัยพร้อมเส้นทางให้แขกหรือพนักงานส่งของได้ในไม่กี่วินาที</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">เข้าได้ตามเวลาที่คุณกำหนด</h2><p class="niche-highlight__text">คำเชิญใช้ได้เฉพาะช่วงเวลาที่คุณเลือก แล้วจะสิ้นสุดเองโดยอัตโนมัติ</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่ต้องโทร ไม่ต้องใช้รีโมตร่วมกัน</h2><p class="niche-highlight__text">แขกเปิดจากโทรศัพท์ของตัวเอง ไม่มีใครต้องลงมาที่ประตู และไม่ต้องส่งรีโมตต่อกัน</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ส่งลิงค์ เช่น บน WhatsApp</h2><p class="niche-highlight__text">ผู้เข้าพักจะได้รับลิงก์พร้อมเส้นทาง พวกเขาเปิด WIFIGATE และรับการเข้าถึงของแขกชั่วคราวโดยไม่มีใครแบ่งปันรหัสอินเตอร์คอม</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">เข้าถึงได้เมื่อจำเป็นเท่านั้น</h2><p class="niche-highlight__text">เลือกเวลาที่คำเชิญเริ่มต้นและสิ้นสุด สำหรับผู้ให้บริการจัดส่ง คุณสามารถส่งคำเชิญด่วนได้ภายใน 15 นาทีถึง 24 ชั่วโมง</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ไม่มีการหยุดชะงักในระหว่างวัน</h2><p class="niche-highlight__text">ข้ามสายที่ขอให้คุณเปิดประตูในขณะที่คุณอยู่ในการประชุม ขับรถ หรือมีงานยุ่ง ส่งคำเชิญล่วงหน้า</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">คำถามที่พบบ่อย</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">ฉันจะส่งคำเชิญได้อย่างไร</summary><div class="seo-faq__answer"><p dir="ltr">ในแอป ให้ปัดประตูไปทางขวาเพื่อเปิด Quick Access ส่งคำเชิญเป็นลิงก์ เช่น บน WhatsApp แขกของคุณจะได้รับมันภายในไม่กี่วินาที</p></div></details><details class="seo-faq__item"><summary dir="ltr">แขกของฉันต้องติดตั้งแอพหรือไม่?</summary><div class="seo-faq__answer"><p dir="ltr">ใช่. ผู้เยี่ยมชมติดตั้ง WIFIGATE เพื่อใช้โปรโตคอลการเข้าถึงที่ปลอดภัยและเข้ารหัส ไม่มีการลงทะเบียน พวกเขาดำเนินการต่อในฐานะแขกและเปิดทางเข้าจากโทรศัพท์เมื่อมาถึง</p></div></details><details class="seo-faq__item"><summary dir="ltr">คำเชิญใช้ได้นานแค่ไหน?</summary><div class="seo-faq__answer"><p dir="ltr">สำหรับคำเชิญปกติ คุณจะเลือกว่าจะให้สิทธิ์เข้าถึงเริ่มต้นและสิ้นสุดเมื่อใด การเชิญด่วน เช่น บริการจัดส่ง จะเริ่มต้นทันทีและใช้ได้ภายใน 15 นาทีถึง 24 ชั่วโมง</p></div></details><details class="seo-faq__item"><summary dir="ltr">ใครสามารถส่งคำเชิญได้บ้าง</summary><div class="seo-faq__answer"><p dir="ltr">ผู้ดูแลระบบและผู้ใช้ที่ผู้ดูแลระบบอนุญาตให้เชิญแขกได้</p></div></details><details class="seo-faq__item"><summary dir="ltr">ฉันสามารถเพิกถอนคำเชิญได้หรือไม่?</summary><div class="seo-faq__answer"><p dir="ltr">ใช่. ผู้ใช้สามารถเพิกถอนคำเชิญทั้งหมดที่พวกเขาได้ส่งไปในคราวเดียว ผู้ดูแลระบบสามารถเพิกถอนคำเชิญที่ส่งโดยผู้ใช้คนใดก็ได้</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

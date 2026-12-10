@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Налаштуйте один раз. Ворота запам’ятають. Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта.">
+  <meta name="description" content="Керуйте своїми запланованими подіями. Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/uk/scheduled-events/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/uk/scheduled-events/">
   <meta property="og:title" content="До 50 подій за розкладом | WIFIGATE">
-  <meta property="og:description" content="Налаштуйте один раз. Ворота запам’ятають. Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта.">
+  <meta property="og:description" content="Керуйте своїми запланованими подіями. Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="До 50 подій за розкладом | WIFIGATE">
-  <meta name="twitter:description" content="Налаштуйте один раз. Ворота запам’ятають. Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта.">
+  <meta name="twitter:description" content="Керуйте своїми запланованими подіями. Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/uk/scheduled-events/#webpage",
       "url": "https://wifigate.io/uk/scheduled-events/",
       "name": "До 50 подій за розкладом | WIFIGATE",
-      "description": "Налаштуйте один раз. Ворота запам’ятають. Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта.",
+      "description": "Керуйте своїми запланованими подіями. Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні.",
       "inLanguage": "uk",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "До 50 подій за розкладом",
           "item": "https://wifigate.io/uk/scheduled-events/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/uk/scheduled-events/#faq",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://wifigate.io/uk/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Що робить запланована подія?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вона залишає вхід відчиненим або зачиненим у вибрані години. Наприклад, можна залишати вхід відчиненим у робочий час."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Скільки подій можна налаштувати?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "До 50. Подія може повторюватися щотижня або відбутися одноразово в певний день протягом наступних 90 днів."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Коли заплановані події стають у пригоді?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "У години роботи, під час доставок, на свята або особливі заходи, коли вхід має залишатися відчиненим у визначені години."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чи можна змінити або скасувати подію?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Так. Подію можна змінити або видалити в застосунку в будь-який час."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Хто може створювати події?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Адміністратори, у застосунку."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="events" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/events-still.svg?v=cdf17e9b3958" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/events-start.svg?v=4a5425d5b015"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">До 50 подій за розкладом</p>
-          <h1 id="niche-title" class="niche-hero__title">Налаштуйте один раз.<br>Ворота запам’ятають.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Налаштовуйте повторювані розклади й автоматичні дії безпосередньо в системі – під режим роботи вашого об’єкта.</p>
+          <h1 id="niche-title" class="niche-hero__title">Керуйте своїми запланованими подіями.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Тримайте вхід відкритим або закритим у ті дні та час, які вам зручні.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/uk/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Зв’язатися з нами</a><a id="niche-hero-shop" href="/uk/shop/" class="btn btn--ghost niche-hero__btn-secondary">Перейти до магазину</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Розклад,<br>що повторюється</h2><p class="niche-highlight__text">Оберіть дні та години, і ворота відчинятимуться й зачинятимуться самі.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Місце для 50 подій</h2><p class="niche-highlight__text">Години роботи, доставки та свята, у кожного свій розклад.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Усе працює саме</h2><p class="niche-highlight__text">Нікому не потрібно пам’ятати. Система діє вчасно, щоразу.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Розклад,<br>який повторюється</h2><p class="niche-highlight__text">Виберіть дні та час. Вхід відкривається і закривається автоматично.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">До 50 подій</h2><p class="niche-highlight__text">Встановіть окремі графіки для робочих годин, доставки та святкових днів.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Запускається самостійно</h2><p class="niche-highlight__text">Вам не потрібно пам'ятати, щоб відкрити або закрити вхід. Він щоразу працює за графіком.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Поширені запитання</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Що робить запланована подія?</summary><div class="seo-faq__answer"><p dir="ltr">Вона залишає вхід відчиненим або зачиненим у вибрані години. Наприклад, можна залишати вхід відчиненим у робочий час.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Скільки подій можна налаштувати?</summary><div class="seo-faq__answer"><p dir="ltr">До 50. Подія може повторюватися щотижня або відбутися одноразово в певний день протягом наступних 90 днів.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Коли заплановані події стають у пригоді?</summary><div class="seo-faq__answer"><p dir="ltr">У години роботи, під час доставок, на свята або особливі заходи, коли вхід має залишатися відчиненим у визначені години.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Чи можна змінити або скасувати подію?</summary><div class="seo-faq__answer"><p dir="ltr">Так. Подію можна змінити або видалити в застосунку в будь-який час.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Хто може створювати події?</summary><div class="seo-faq__answer"><p dir="ltr">Адміністратори, у застосунку.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

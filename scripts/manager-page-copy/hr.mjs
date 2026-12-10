@@ -1,48 +1,180 @@
-// scripts/manager-page-copy/hr.mjs
-// The WIFIGATE Manager page (/wifigate-manager/) in Croatian: title, description and body.
-
+// WIFIGATE Manager marketing copy (hr).
 export default {
-  "metaTitle": "Upravljajte svim lokacijama s jedne nadzorne ploče | WIFIGATE Manager",
-  "metaDescription": "Upravljajte svim WIFIGATE dvorišnim vratima, ulaznim vratima i roletama u svojoj organizaciji s jedne web nadzorne ploče, s bilo kojeg mjesta na svijetu. $1.90 po sustavu mjesečno.",
+  "metaTitle": "Jednostavan pristup svim vašim zgradama | WIFIGATE Manager",
+  "metaDescription": "Omogućite stanarima automatski ulaz i pošaljite gostima pristupne veze umjesto dijeljenja interkom koda. Upravljajte svakom zgradom s jedne nadzorne ploče. $1.90 po sustavu mjesečno.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Svi vaši sustavi, s bilo kojeg mjesta na svijetu",
-      "lead": "WIFIGATE Manager okuplja sva dvorišna vrata, ulazna vrata, parkirne rampe i rolete vaše organizacije na jednoj web nadzornoj ploči. Upravljajte korisnicima, dozvolama i poviješću na svim lokacijama, iz bilo kojeg preglednika.",
+      "title": "Automatski ulaz za svakog stanara, u svim vašim zgradama",
+      "lead": "WIFIGATE Manager daje upraviteljima imovine i udrugama stanara jedno mjesto za upravljanje svakim ulazom u zgradu. Stanari ulaze bez zaustavljanja, a gosti dobivaju privremenu pristupnu vezu jednim dodirom umjesto šifre portafona.",
       "ctaPrimary": "Razgovarajte s nama",
-      "note": "Za stambene zgrade, urede, sportske objekte i parkirališta."
+      "note": "Za tvrtke za održavanje, upravitelje nekretnina i udruge stanara."
     },
+    "spotlights": [
+      {
+        "page": "auto-open",
+        "eyebrow": "Automatsko otvaranje",
+        "title": "Ulaz se otvara kada stanari dođu",
+        "text": "Vrata ili kapija se otvaraju automatski. Vaš telefon ostaje u vašem džepu, bez daljinskog upravljača ili koda za dohvat.",
+        "link": "Istražite automatsko otvaranje"
+      },
+      {
+        "page": "quick-guest-invite",
+        "eyebrow": "Pozivnice za goste",
+        "title": "Čuvajte šifru interkoma kod svojih stanara",
+        "points": [
+          "Pošaljite poveznicu kuririma i gostima jednim dodirom, na primjer na WhatsApp",
+          "Poveznica uključuje privremeni pristup, upute i lokaciju zgrade",
+          "Pristup istječe automatski: brze pozivnice za kurire traju od 15 minuta do 24 sata",
+          "Nema potrebe prosljeđivati kod kuririma, gostima ili pružateljima usluga"
+        ],
+        "link": "Istražite pozivnice za goste"
+      },
+      {
+        "page": "login",
+        "eyebrow": "Jednostavno upravljanje",
+        "title": "Sve vaše zgrade na jednoj nadzornoj ploči",
+        "points": [
+          "Upravljajte korisnicima, gostima, zakazanim događajima i poviješću pristupa na jednom mjestu",
+          "Koristite isto jasno, pouzdano sučelje u svim svojim zgradama",
+          "Upravljajte pristupom na siguran način"
+        ],
+        "link": "Otvori nadzornu ploču"
+      }
+    ],
     "pricing": {
       "eyebrow": "Cijene",
-      "title": "Jednostavne cijene za WIFIGATE Manager",
-      "subtitle": "Plaćate sustave kojima upravljate, uz mjesečni minimum od jednog sustava. Sam WIFIGATE kontroler nikada ne treba pretplatu.",
+      "title": "Jedna cijena po ulazu, u svim vašim zgradama",
+      "subtitle": "WIFIGATE kontroler radi u potpunosti bez pretplate. Potrebna vam je samo pretplata za sustave koje dodate u WIFIGATE Manager.",
       "badge": "Jedna jednostavna cijena",
       "systemsName": "Sustavi",
-      "systemsPer": "/ sustav / mjesečno",
-      "systemsRange": "Gate, Dual Control ili roleta",
-      "systemsDesc": "Svaki aktivni sustav na vašoj nadzornoj ploči, gdje god se nalazio.",
-      "systemsF1": "Svaki se sustav broji jednom, čak i u više grupa",
-      "systemsF2": "Grupe su besplatne: broje se samo njihovi sustavi",
-      "systemsF3": "Mjesečni minimum: $1.90, čak i bez povezanog sustava",
-      "systemsF4": "Sustav dodan usred mjeseca naplaćuje se po danima",
-      "organizationsName": "Organizacije",
-      "organizationsPer": "/ dodatna organizacija / mjesečno",
-      "organizationsRange": "Prve 3 organizacije besplatne",
-      "organizationsDesc": "Vodite odvojene zgrade, klijente ili tvrtke pod jednim računom.",
-      "organizationsF1": "3 besplatne organizacije u svakom računu",
+      "systemsPer": "po sustavu mjesečno*",
+      "systemsRange": "Upravljajte vratima predvorja, parkirnim vratima i električnim griljama na jednom mjestu.",
+      "systemsDesc": null,
+      "systemsF1": "Mjesečna cijena na temelju broja sustava",
+      "systemsF2": null,
+      "systemsF3": "Ako sustav dodate sredinom mjeseca, plaćate samo za dane kada je povezan",
+      "systemsF4": "Nema minimalnog roka pretplate",
+      "systemsFootnote": "* Mjesečni minimum: $1.90, čak i kada nijedan sustav nije povezan pod Moji sustavi.",
+      "organizationsName": "organizacije",
+      "organizationsPer": "po dodatnoj organizaciji mjesečno",
+      "organizationsRange": "Upravljati s nekoliko zgrada? Grupirajte ih po području ili klijentu, s odvojenim administratorima koji ne mogu pristupiti organizacijama drugih.",
+      "organizationsDesc": null,
+      "organizationsF1": "3 besplatne organizacije na svakom računu",
       "organizationsF2": "$1 mjesečno za svaku dodatnu organizaciju",
-      "organizationsF3": "Administratori organizacija ne plaćaju",
-      "organizationsF4": "Jedan korisnički račun, jedna mjesečna faktura",
-      "exampleName": "Primjer",
-      "examplePer": "/ mjesečno",
-      "exampleRange": "10 sustava · 5 organizacija",
-      "exampleDesc": "10 sustava × $1.90, plus 2 dodatne organizacije × $1.",
-      "exampleF1": "1 dvorišna vrata: $1.90 / mjesečno",
-      "exampleF2": "Grupa od 2 dvorišna vrata i 1 Dual Control: $5.70",
-      "exampleF3": "1 roleta: $1.90 / mjesečno",
-      "exampleF4": "Mjesečna procjena bez poreza",
+      "organizationsF3": null,
+      "organizationsF4": "Jedan račun, jedan mjesečni račun",
       "planCta": "Razgovarajte s nama",
-      "note": "Cijene su u američkim dolarima (USD), bez poreza. Aktivna pretplata ima minimum od $1.90 mjesečno, čak i bez povezanog sustava. Jedna naplata na početku svakog mjeseca pokriva prethodni mjesec, po danima, zajedno s WIFIGATE Host ako ga koristite."
+      "note": "Cijene su u američkim dolarima (USD), bez PDV-a. Minimum za aktivnu pretplatu je $1.90 mjesečno, čak i bez povezanog sustava. Jedno terećenje na početku svakog mjeseca pokriva prethodni mjesec, računajući po danima."
+    },
+    "hierarchy": {
+      "eyebrow": "Primjer organizacije i sustava",
+      "subtitle": "Evo kako tvrtka za upravljanje nekretninama može organizirati svoje zgrade i parkirne barijere u dva grada:\nSvaki grad je zasebna organizacija sa svojim administratorima.",
+      "account": {
+        "name": "Vaš račun",
+        "product": "WIFIGATE Manager",
+        "count": "17 sustava"
+      },
+      "branches": [
+        {
+          "kind": "organization",
+          "name": "Grad 1",
+          "tag": "Organizacija",
+          "admins": "Administratori grada 1",
+          "count": "12 sustava",
+          "systems": "bbbgbbbgbbbg"
+        },
+        {
+          "kind": "organization",
+          "name": "Grad 2",
+          "tag": "Organizacija",
+          "admins": "Grad 2 admina",
+          "count": "2 sustava",
+          "systems": "bg"
+        },
+        {
+          "kind": "none",
+          "name": "Nema organizacije",
+          "tag": "Moji sustavi",
+          "scope": "Upravljate izravno vi",
+          "count": "3 sustava",
+          "systems": "bbg"
+        }
+      ],
+      "legend": {
+        "building": "Ulaz u zgradu",
+        "barrier": "Parking barijera"
+      }
+    },
+    "calculator": {
+      "heading": "Kalkulator cijena WIFIGATE Manager",
+      "lead": "Odaberite koliko sustava i organizacija imate da vidite mjesečnu cijenu.",
+      "systems": "Broj sustava",
+      "organizations": "Broj organizacija",
+      "organizationsNote": "Prve 3 organizacije su besplatne",
+      "per": "mjesečno, bez PDV-a",
+      "systemsLine": "Sustavi: {n} × $1.90",
+      "minimumLine": "Mjesečni minimum: $1.90",
+      "freeOrganizations": "Organizacije uključene bez naknade",
+      "paidOrganizations": "{n} dodatne organizacije × $1",
+      "cta": "Razgovarajte s nama"
+    },
+    "steps": {
+      "eyebrow": "Kako radi",
+      "title": "Tri koraka za svaku zgradu",
+      "subtitle": "Počnite s jednom zgradom, a zatim dodajte ostale na isti način.",
+      "s1t": "Instalirajte regulator na ulazu",
+      "s1x": "Instalirajte WIFIGATE kontroler na ulazu, vratima ili barijeri svake zgrade i povežite ga na Wi-Fi.",
+      "s2t": "Dodajte zgrade na nadzornu ploču",
+      "s2x": "Izvezite svaki sustav iz aplikacije na [[nadzornu ploču na web stranici WIFIGATE]].",
+      "s3t": "Dodajte stanovnike",
+      "s3x": "Odaberite tko može koristiti automatsko otvaranje i tko može pozvati goste. Postavite zakazane događaje i upravljajte dozvolama, poviješću i daljinskim otvaranjem iz preglednika."
+    },
+    "benefits": {
+      "eyebrow": "Zašto tvrtke za održavanje biraju WIFIGATE Manager",
+      "title": "Jednostavan ulaz u svaku zgradu",
+      "subtitle": "Sve što vašem timu treba kako bi olakšao ulazak stanara u sve vaše zgrade.",
+      "b1t": "Sve vaše zgrade na jednom mjestu",
+      "b1x": "Pogledajte svaku zgradu na prvi pogled s jedne nadzorne ploče.",
+      "b2t": "Kada se stanovnik iseli, uklonite mu pristup",
+      "b2x": "Odobrite ili opozovite pristup stanarima i pružateljima usluga u nekoliko sekundi, bez promjene koda za cijelu zgradu.",
+      "b3t": "Znati tko je došao i kada",
+      "b3x": "Svaka zgrada ima potpunu povijest pristupa, što vam pomaže da istražite incidente i pritužbe.",
+      "b4t": "Neka svaka zgrada upravlja pristupom bez odricanja kontrole",
+      "b4x": "Imenujte administratore za svaku zgradu, poput članova udruge stanara. Oni vide samo svoju zgradu, a ne podatke o naplati.",
+      "b5t": "Radi bez interneta na mjestu",
+      "b5x": "Telefoni otvaraju ulaz preko Bluetootha, čak i kada zgrada nema internetsku vezu.",
+      "b6t": "Radi s vašom postojećom opremom",
+      "b6x": "Povežite WIFIGATE kontroler na postojeća vrata, ulazna vrata, parkirne barijere ili grilje. Radi uz vaš postojeći portafon ili sustav kontrole pristupa."
+    },
+    "faq": {
+      "q1": "Kako stanovnik može dobiti Auto Open?",
+      "a1": "Administrator zgrade može omogućiti automatsko otvaranje za stanara kada ga pozove.",
+      "q2": "Tko može slati pozivnice za goste?",
+      "a2": "Administratori i stanovnici koje je administrator ovlastio za pozivanje gostiju\nBrzi poziv za kurira traje od 15 minuta do 24 sata\nStanovnici mogu opozvati pozivnice koje su poslali; administratori mogu opozvati bilo koju pozivnicu",
+      "q3": "Treba li gost instalirati aplikaciju?",
+      "a3": "Da. Gosti instaliraju aplikaciju WIFIGATE, otvore link koji su dobili i koriste svoj telefon da otvore ulaz kada dođu.",
+      "q4": "Kojim sustavima mogu upravljati?",
+      "a4": "Sustavi vrata, Dual Control i električnih roleta te skupine tih sustava. Električnom roletom možete upravljati samo iz aplikacije, dok stojite pokraj nje.",
+      "q5": "Mogu li upravljati s nekoliko zgrada ili klijenata?",
+      "a5": "Da. Svako područje ili klijent može imati vlastitu organizaciju i administratore. Prve 3 organizacije su besplatne, a svaka dodatna organizacija košta $1 mjesečno.",
+      "q6": "Koliko zgrada može imati organizacija?",
+      "a6": "Ne postoji ograničenje broja zgrada u organizaciji. Sustave možete dodati u bilo kojem trenutku.",
+      "q7": "Što mogu vidjeti administratori zgrade?",
+      "a7": "Organizacijski administratori mogu upravljati samo sustavima u svojoj organizaciji.\n\nNe mogu vidjeti druge organizacije, vaše osobne sustave ili podatke o naplati.",
+      "q8": "Što se događa ako ulaz nema internetsku vezu?",
+      "a8": "Otvaranje s telefona na ulazu radi preko Bluetootha i ne ovisi o pristupu internetu, usluzi ili pretplati.",
+      "q9": "Jesu li naredbe sigurne?",
+      "a9": "Podaci i naredbe putuju preko šifriranih veza između nadzorne ploče, naših poslužitelja i kontrolera. Prijavite se na nadzornu ploču s Googleom ili Appleom i kontrolnim kodom.",
+      "q10": "Kako se izračunava mjesečna naknada?",
+      "a10": "$1.90 po sustavu mjesečno\nAko dodate ili uklonite sustav sredinom mjeseca, plaćate samo za dane kada je bio na vašoj nadzornoj ploči\nJedno terećenje na početku svakog mjeseca pokriva prethodni mjesec\nCijene su u američkim dolarima, bez PDV-a",
+      "q11": "Postoji li minimalna naknada?",
+      "a11": "Da. Za aktivnu pretplatu minimum je $1.90 mjesečno, cijena jednog sustava, čak i kada nijedan sustav nije povezan. Sam WIFIGATE kontroler nikada ne treba pretplatu."
+    },
+    "cta": {
+      "title": "Olakšajte svakodnevni ulazak svojim stanovnicima",
+      "text": "Recite nam koliko zgrada upravljate i mi ćemo vam pomoći da počnete.",
+      "button": "Razgovarajte s nama"
     },
     "audience": {
       "label": "Namijenjeno za:",
@@ -50,34 +182,6 @@ export default {
       "offices": "Urede",
       "sports": "Sportske objekte",
       "parking": "Parkirališta"
-    },
-    "steps": {
-      "eyebrow": "Kako funkcionira",
-      "title": "Od jednog kontrolera do svih lokacija",
-      "subtitle": "Tri koraka, i svime upravljate s jednog mjesta.",
-      "s1t": "Povežite svoje sustave",
-      "s1x": "Izvezite svoje WIFIGATE sustave iz aplikacije na [[nadzornu ploču na WIFIGATE web-stranici]], koja je povezana s vašim korisničkim računom. Kontroleri se povezuju preko Wi‑Fi mreže.",
-      "s2t": "Organizirajte ih po svome",
-      "s2x": "Grupirajte dvorišna vrata, ulazna vrata i rolete po zgradi, lokaciji ili organizaciji.",
-      "s3t": "Upravljajte s bilo kojeg mjesta",
-      "s3x": "Dodjeljujte i uklanjajte pristup, pregledavajte povijest i otvarajte dvorišna vrata na daljinu, iz bilo kojeg preglednika."
-    },
-    "benefits": {
-      "eyebrow": "Zašto WIFIGATE Manager",
-      "title": "Svaki ulaz. Jedna nadzorna ploča.",
-      "subtitle": "Sve što organizaciji treba za upravljanje pristupom s jednog mjesta.",
-      "b1t": "Sve lokacije na jednom pregledu",
-      "b1x": "Pogledajte sve svoje zgrade, dvorišna i ulazna vrata na jednoj nadzornoj ploči, gdje god se nalazili.",
-      "b2t": "Korisnici i dozvole",
-      "b2x": "Dodajte korisnike, odredite tko što smije otvarati i promijenite to u nekoliko sekundi, za jedan sustav ili cijelu lokaciju.",
-      "b3t": "Potpuna povijest pristupa",
-      "b3x": "Pogledajte tko je i kada otvorio svaki ulaz.",
-      "b4t": "Organizacije i grupe",
-      "b4x": "Grupirajte sustave po zgradi ili klijentu i svakoj organizaciji dodijelite vlastite administratore.",
-      "b5t": "S bilo kojeg mjesta na svijetu",
-      "b5x": "Upravljajte iz bilo kojeg preglednika na računalu, tabletu ili telefonu.",
-      "b6t": "Radi s onim što već imate",
-      "b6x": "Dvorišna vrata, Dual Control vrata, ulazna vrata i rolete povezuju se na istu nadzornu ploču."
     },
     "secure": {
       "eyebrow": "Sigurnost",
@@ -90,33 +194,10 @@ export default {
       "i3t": "Uloge za svaki tim",
       "i3x": "Administratori svake organizacije upravljaju samo sustavima za koje su odgovorni."
     },
-    "faq": {
-      "q1": "Kojim sustavima mogu upravljati?",
-      "a1": "Sustavima Gate, Dual Control i roletama te njihovim grupama. Roletom se upravlja samo iz aplikacije, pokraj same rolete.",
-      "q2": "Kako povezati svoje sustave s nadzornom pločom?",
-      "a2": "Prijavite se istim korisničkim računom u aplikaciji i na WIFIGATE web-stranici. U aplikaciji izvezite svaki sustav u WIFIGATE Manager dok ste pokraj njega i povežite njegov kontroler na Wi‑Fi (2.4GHz). Sustav se zatim pojavljuje na vašoj nadzornoj ploči na web-stranici.",
-      "q3": "Mogu li upravljati odvojenim zgradama ili klijentima?",
-      "a3": "Da. Svaka zgrada, klijent ili tvrtka dobiva vlastitu organizaciju pod vašim korisničkim računom, s vlastitim administratorima. Tri su organizacije uključene, a svaka dodatna stoji $1 mjesečno.",
-      "q4": "Tko čime može upravljati?",
-      "a4": "Administratori organizacije upravljaju samo sustavima svoje organizacije i ne plaćaju. Ne vide druge organizacije, vaše privatne sustave ni podatke o naplati.",
-      "q5": "Što se događa kad na ulazu nema interneta?",
-      "a5": "Otvaranje telefonom pokraj ulaza radi preko Bluetooth veze i ne ovisi o internetu, usluzi ni pretplati.",
-      "q6": "Jesu li naredbe sigurne?",
-      "a6": "Podaci i naredbe putuju šifriranim vezama između nadzorne ploče, naših poslužitelja i kontrolera. Na nadzornu ploču prijavljujete se Google ili Apple računom, uz kod za potvrdu.",
-      "q7": "Kako se obračunava mjesečna naplata?",
-      "a7": "$1.90 po sustavu mjesečno, po danima: sustav dodan ili uklonjen usred mjeseca naplaćuje se samo za dane u kojima je bio na vašoj nadzornoj ploči. Jedna naplata na početku svakog mjeseca pokriva prethodni mjesec. Cijene su u američkim dolarima, bez poreza.",
-      "q8": "Postoji li minimalna naplata?",
-      "a8": "Da. Aktivna pretplata ima minimum od $1.90 mjesečno, što je cijena jednog sustava, čak i bez povezanog sustava. Sam WIFIGATE kontroler nikada ne treba pretplatu."
-    },
     "shop": {
       "title": "Sve počinje od WIFIGATE kontrolera",
       "text": "Svaki sustav na vašoj nadzornoj ploči jedan je WIFIGATE kontroler ugrađen na ulazu. U trgovini odaberite kontroler koji odgovara vašim dvorišnim vratima, ulaznim vratima ili roleti.",
       "button": "Idite u trgovinu"
-    },
-    "cta": {
-      "title": "Spremni upravljati svim lokacijama s jednog mjesta?",
-      "text": "Recite nam nešto o svojim zgradama i sustavima, a mi ćemo postaviti WIFIGATE Manager za vašu organizaciju.",
-      "button": "Razgovarajte s nama"
     }
   }
 };

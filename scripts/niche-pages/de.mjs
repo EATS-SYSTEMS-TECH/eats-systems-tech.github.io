@@ -24,10 +24,8 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "WIFIGATE Host verbindet Buchung und Eingang",
-          "text": "Mit WIFIGATE Host erzeugt die Bestätigung einer Buchung im Hotel- oder Vermietungssystem automatisch die Zutrittsberechtigung des Gastes und sendet sie ihm zu. Kein Abtippen von Daten, keine Karte zum Ausstellen und kein manueller Zwischenschritt.",
-          "ctaLabel": "WIFIGATE Host entdecken",
-          "ctaHref": "/de/automation/"
+          "title": "Ein persönlicher Zugangslink für jeden Gast",
+          "text": "Verwenden Sie die WIFIGATE-App, um Gästen einen Einladungslink mit den Daten und Zeiten ihres Aufenthalts zu senden. Es müssen keine Schlüsselkarten ausgegeben oder Schlüssel abgegeben werden."
         },
         {
           "icon": "keyless",
@@ -35,12 +33,12 @@ export default {
           "text": "Nichts zu programmieren, nichts zu übergeben, keine vom Vorgast vergessene Karte und kein weitergegebener Schlüsselbox-Code. Das Smartphone, das der Gast ohnehin in der Tasche hat, ist sein einziger Schlüssel."
         }
       ],
-      "paragraph": "Mit WIFIGATE bieten Hotels, Ferienwohnungen (Airbnb) und Ferienanlagen ihren Gästen einen bequemen und sicheren digitalen Zutritt, direkt über das Smartphone.\nMagnetkarten, Schlüsselübergaben und Schlüsselboxen entfallen: Die Zutrittskontrolle läuft automatisch.\nMit WIFIGATE Host verbinden Sie Ihr Buchungssystem direkt mit dem Zutrittssystem.\nDank dieser Verbindung erhält der Gast nach Bestätigung der Buchung eine persönliche Zutrittsberechtigung.\nDie Berechtigung wird genau zur Check-in-Zeit aktiv und endet automatisch beim Check-out, ohne manuelles Eingreifen, ohne Schlüsselübergabe und ohne Abstimmung mit Rezeption oder Gastgebern.",
+      "paragraph": "Mit WIFIGATE bieten Hotels, Ferienwohnungen (Airbnb) und Ferienanlagen ihren Gästen einen bequemen und sicheren digitalen Zutritt, direkt über das Smartphone.\nSenden Sie jedem Gast eine Einladung über die WIFIGATE-App, anstatt Schlüsselkarten auszustellen, physische Schlüssel zu übergeben oder ein Schlüsselschloss zu verwenden.\nWählen Sie die Daten und Zeiten des Aufenthalts. Der Zugang beginnt zur geplanten Check-in-Zeit und endet automatisch beim Check-out.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Buchung bestätigt. Der Zutritt ist schon unterwegs.",
-          "text": "Mit WIFIGATE Host erzeugt die Bestätigung einer Buchung automatisch eine persönliche Zutrittsberechtigung und sendet sie dem Gast zu.",
+          "title": "Einladung verschickt. Der Zugangslink ist unterwegs.",
+          "text": "Sobald die Buchung bestätigt ist, senden Sie Ihrem Gast über die WIFIGATE-App einen persönlichen Eintrittslink.",
           "tags": [
             "Hotellerie",
             "Airbnb",
@@ -112,16 +110,16 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Volle Automatisierung mit WIFIGATE Host.",
-          "text": "WIFIGATE Host verbindet Ihr Buchungssystem mit dem Zutrittssystem, ohne Abtippen von Daten, ohne Karten zum Ausstellen und ohne manuellen Zwischenschritt.",
+          "title": "Schnelle Gästeeinladung in Sekundenschnelle",
+          "text": "Müssen Sie jetzt jemanden hereinlassen? Eine schnelle Gasteinladung ist ab dem Zeitpunkt des Absendens gültig und dauert zwischen 15 Minuten und 24 Stunden.",
           "tags": [
-            "Buchungssystem",
-            "API-Anbindung"
+            "Startet sofort",
+            "Bis zu 24 Stunden"
           ]
         }
       ],
       "seoTitle": "WIFIGATE | Digitaler Gastzugang für Hotels, Airbnb und Ferienanlagen",
-      "seoDescription": "WIFIGATE Host automatisiert den digitalen Gastzugang für Hotels, Airbnb und Ferienanlagen: eine persönliche Berechtigung pro Buchung, ohne Schlüssel, Magnetkarten oder Schlüsselbox.",
+      "seoDescription": "Mit WIFIGATE geben Hotels, Airbnb-Gastgeber und Ferienanlagen jedem Gast persönlichen digitalen Zugang per Smartphone. Schlüssel, Schlüsselkarten oder Schlüsselboxen sind nicht nötig.",
       "imageAlt": "Gäste öffnen eine Hotelzimmertür mit dem Smartphone in einem modernen Flur",
       "faq": [
         {
@@ -129,8 +127,8 @@ export default {
           "answer": "Jeder Gast erhält eine zeitlich begrenzte Einladung auf sein Smartphone und öffnet Tor, Tür oder Garage über die WIFIGATE-App. Der Zutritt beginnt mit dem Check-in und endet automatisch mit dem Check-out, es wechseln also keine Schlüssel, Karten oder Codes den Besitzer."
         },
         {
-          "question": "Kann der Gastzugang automatisch aus Buchungen erstellt werden?",
-          "answer": "Ja. Mit WIFIGATE Host und seiner API kann eine bestätigte Buchung den Zutritt des Gastes automatisch erstellen, abgestimmt auf Datum und Uhrzeit des Aufenthalts."
+          "question": "Wie sende ich eine Einladung an einen Gast?",
+          "answer": "Wählen Sie in der WIFIGATE-App den Eingang aus und legen Sie die Daten und Zeiten des Aufenthalts fest. Senden Sie dann eine private Einladung, die an die Telefonnummer des Gastes gebunden ist, oder teilen Sie einen öffentlichen Einladungslink."
         },
         {
           "question": "Können Reinigungskräfte und Hausmeister einen eigenen Zutritt bekommen?",
@@ -138,7 +136,7 @@ export default {
         },
         {
           "question": "Braucht WIFIGATE für Hotels und Ferienwohnungen ein Abo?",
-          "answer": "Das WIFIGATE-Gerät hat kein monatliches Abo. WIFIGATE Host, die Buchungsautomatisierung für Hotels und Ferienwohnungen, ist der einzige Teil, der im Abo angeboten wird."
+          "answer": "Nein. Sie zahlen einmalig für das WIFIGATE-Gerät. Es gibt kein monatliches Abonnement und es fallen keine zusätzlichen Kosten für das Versenden von Gasteinladungen über die App an."
         }
       ]
     },
@@ -155,12 +153,12 @@ export default {
         {
           "icon": "users",
           "title": "Eine eigene Berechtigung für jeden Mitarbeiter",
-          "text": "Ein Schlüssel oder Handsender, der bei einem ehemaligen Mitarbeiter bleibt, funktioniert weiter. Eine persönliche Berechtigung beginnt am ersten Tag und endet am letzten – ohne Schlosswechsel und ohne Hardware einzusammeln."
+          "text": "Ein Schlüssel oder eine Fernbedienung, die einem ehemaligen Mitarbeiter hinterlassen wurde, funktioniert weiterhin. Mit WIFIGATE hat jeder Mitarbeiter seinen eigenen Zugang: Sie gewähren ihn am ersten Tag und widerrufen ihn am letzten Tag, ohne dass Schlösser geändert und Geräte abgeholt werden müssen."
         },
         {
           "icon": "phone",
-          "title": "Öffnen, ohne am Rolltor zu stehen",
-          "text": "Mit einem Schlüssel müssen Sie direkt an der Bedienstelle stehen, die Hände voll und mit schlechtem Blick auf das Tor. Per Smartphone geht das aus sichererer Entfernung."
+          "title": "Eine bessere Sicht auf das Rolltor",
+          "text": "Um das Rolltor mit einem Schlüsselschalter zu schließen, müssen Sie neben dem Schalter stehen und den Schlüssel festhalten, während Sie nach Kindern oder Gegenständen im Weg suchen. Bleiben Sie bei der Bedienung per Smartphone in der Nähe und schließen Sie das Rolltor aus einer bequemen Position mit Blick auf den gesamten Bereich."
         }
       ],
       "paragraph": "Rolltore an Läden und Gewerbebetrieben werden oft mit Handsendern, Schlüsseln, einem außen angebrachten Schlüsselkasten oder Schaltern außerhalb des Gebäudes bedient. Solche Lösungen können verloren gehen, bei ehemaligen Mitarbeitern verbleiben, kopiert werden oder zum ungeschützten Zugangspunkt werden. Wer mit dem Schlüssel öffnet oder schließt, muss zudem direkt an der Bedienstelle stehen, den Schlüssel in der Hand halten und verliert dabei mitunter den freien Blick auf den Torbereich. WIFIGATE verlagert die Steuerung in die App und die Zutrittskontrolle auf die geschützte Innenseite: So öffnen und schließen Sie bequemer, verwalten Berechtigungen für Mitarbeiter und Dienstleister und sind weniger abhängig von Schlüsseln, Handsendern und ungeschützten Zugangspunkten.",
@@ -210,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Weniger Schlüssel, die kopiert werden oder verloren gehen.",
-          "text": "Ein Schlüssel, der bei einem ehemaligen Mitarbeiter bleibt, funktioniert weiter, während die Berechtigung auf dem Smartphone an seinem letzten Arbeitstag endet.",
+          "text": "Ein Schlüssel kann kopiert werden, verloren gehen oder nie zurückgegeben werden. Der Telefonzugriff ist persönlich und Sie können ihn mit einem Fingertipp widerrufen.",
           "tags": [
             "Kein Schlosswechsel",
             "Keine Geräterückgabe"
@@ -227,10 +225,10 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Bequemer bedienen. Bessere Sicht.",
-          "text": "Sie bedienen das Rolltor per Smartphone aus sichererer Entfernung, statt mit dem Schlüssel in der Hand direkt an der Bedienstelle zu stehen.",
+          "title": "Einfache Bedienung mit klarer Sicht",
+          "text": "Nutzen Sie Ihr Telefon von einer bequemen Position in der Nähe des Rolltors aus. Behalten Sie bei der Bedienung den gesamten Bereich des Rolltors im Blick.",
           "tags": [
-            "Sicherer Abstand",
+            "Bequemer Abstand",
             "Kein Schlüssel in der Hand"
           ]
         },
@@ -271,8 +269,20 @@ export default {
           "answer": "Ja. Sie können einem Dienstleister oder einer Aushilfe zeitlich begrenzten Zutritt freigeben, der nach Ablauf der Zeit nicht mehr funktioniert."
         },
         {
-          "question": "Für welche Betriebe eignet sich das?",
-          "answer": "Für Läden, Lager, Lieferanteneingänge und jeden Betrieb mit elektrischem Rolltor, der weniger Schlüssel, Handsender und ungeschützte Zugangspunkte möchte."
+          "question": "Kann ich sehen, wer wann das Rolltor geöffnet hat?",
+          "answer": "Ja. Der Aktivitätsverlauf zeigt, wer wann das Rolltor betätigt hat."
+        },
+        {
+          "question": "Muss ich das Rolltor oder den Motor austauschen?",
+          "answer": "Nein. WIFIGATE verbindet sich mit der vorhandenen Rolltorsteuerung."
+        },
+        {
+          "question": "Kann ich das Rolltor aus der Ferne öffnen?",
+          "answer": "Nein. Das elektrische Rolltor kann über die WIFIGATE-App nur bedient werden, wenn Sie sich in seiner Nähe befinden."
+        },
+        {
+          "question": "Benötigt mein Unternehmen eine Internet- oder WLAN-Verbindung?",
+          "answer": "Nein. Das Öffnen von Ihrem Telefon in der Nähe des Rolltors aus funktioniert über Bluetooth und ist nicht auf das Internet angewiesen."
         }
       ]
     },
@@ -763,7 +773,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Weniger Codes. Weniger Handsender.",
-          "text": "Weniger Abhängigkeit von Codetastaturen, Schlüsseln und Handsendern: Den Gebäudeeingang öffnen Sie per Smartphone.",
+          "text": "Öffnen Sie den Gebäudeeingang von Ihrem Telefon aus ohne Tastatur oder Schlüssel. Ihre vorhandenen Fernbedienungen funktionieren weiterhin.",
           "tags": [
             "Öffnen per Smartphone",
             "Handsender funktionieren weiter"
@@ -780,11 +790,11 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Alle Berechtigungen des Gebäudes, direkt auf dem Smartphone",
-          "text": "Sie verwalten per Smartphone eine aktuelle Liste aller Zutrittsberechtigungen des Gebäudes, und jede Berechtigung trägt einen Namen.",
+          "title": "Verwalten Sie den Zugriff von überall",
+          "text": "Mit WIFIGATE Manager können Sie über die App oder das Web-Dashboard einen Bewohner hinzufügen, den Zugang widerrufen oder den Zugangsverlauf überprüfen, ohne das Gebäude zu besuchen.",
           "tags": [
-            "Aktuelle Liste",
-            "Namentlich zugeordnet"
+            "Aus der App",
+            "Über das Web-Dashboard"
           ]
         },
         {
@@ -809,12 +819,36 @@ export default {
           "answer": "Ein Bewohner sendet eine zeitlich begrenzte Gasteinladung mit allen Anfahrtsinfos per Fingertipp, ohne einen festen Code preiszugeben."
         },
         {
+          "question": "Wie lange ist eine Gasteinladung gültig?",
+          "answer": "Eine Schnelleinladung für einen Lieferdienst kann 15 Minuten bis 24 Stunden gültig sein und läuft automatisch ab."
+        },
+        {
           "question": "Kann die Eigentümergemeinschaft sehen, wer Zutritt hat?",
-          "answer": "Ja. Die Eigentümergemeinschaft oder die Hausverwaltung verwaltet die Liste der Berechtigungen, und die Zutrittshistorie zeigt die Zutritte für mehr Transparenz."
+          "answer": "Ja. Der Verwaltungsbeirat oder die Verwaltungsgesellschaft können eine aktuelle Liste der Gebäudezugangsberechtigungen einsehen und verwalten. Jede Berechtigung hat einen Namen."
+        },
+        {
+          "question": "Kann ich sehen, wer das Gebäude betreten hat?",
+          "answer": "Ja. Die Zutrittshistorie zeigt den Verwaltungsbeirat bzw. die Verwaltungsgesellschaft, wer den Zutritt wann geöffnet hat."
         },
         {
           "question": "Ersetzt WIFIGATE den gemeinsamen Eingangscode?",
           "answer": "WIFIGATE macht einen gemeinsamen Code überflüssig: Jeder Bewohner hat eine persönliche Berechtigung, und Gäste erhalten temporären Zutritt statt des Gebäudecodes."
+        },
+        {
+          "question": "Funktionieren die vorhandenen Fernbedienungen weiterhin?",
+          "answer": "Ja. Sie können den Eingang von Ihrem Telefon aus öffnen und die vorhandenen Fernbedienungen wie gewohnt weiter nutzen."
+        },
+        {
+          "question": "Was passiert, wenn ein Bewohner auszieht oder ein neuer Bewohner einzieht?",
+          "answer": "Widerrufen Sie den Zugang des ehemaligen Bewohners mit einem Fingertipp und geben Sie dem neuen Bewohner am Tag des Einzugs Zugang. Es ist nicht erforderlich, den Code zu ändern oder Fernbedienungen und Schlüssel einzusammeln."
+        },
+        {
+          "question": "Benötigt der Eingang eine Internetverbindung?",
+          "answer": "Nein*. Die Öffnung von Ihrem Telefon aus in der Nähe des Eingangs funktioniert über Bluetooth und ist nicht auf einen Internetzugang angewiesen. *Mit WIFIGATE Manager verbindet sich der WIFIGATE-Controller am Eingang mit WLAN, sodass Sie das Gebäude über das Web-Dashboard verwalten können. Das lokale Öffnen vom Telefon aus funktioniert weiterhin über Bluetooth."
+        },
+        {
+          "question": "Steht die automatische Öffnung (Auto Open) jedem Bewohner zur Verfügung?",
+          "answer": "Der Verwaltungsbeirat, die Verwaltungsgesellschaft oder die Verwaltung entscheiden, welche Bewohner Auto Open erhalten. Bewohner mit dieser Erlaubnis können mit ihrem Telefon in der Tasche eintreten."
         }
       ]
     },
@@ -826,7 +860,7 @@ export default {
         {
           "icon": "users",
           "title": "Jemand kommt, jemand geht",
-          "text": "Ein- und Austritt sind eine einzige Aktion in einer Liste – statt Ausweis ausgeben, Ausweis einsammeln und Schloss tauschen. Die Berechtigung beginnt und endet an den Daten, die Sie festlegen."
+          "text": "Beim Onboarding und Offboarding handelt es sich um eine Aktion auf einer Liste und nicht um das Ausstellen von Ausweisen, das Einsammeln von Ausweisen und das Auswechseln von Schlössern. Der Zugriff wird in der App gewährt und entzogen."
         },
         {
           "icon": "invite",
@@ -844,7 +878,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Dauerhafte Berechtigung. Für jeden Mitarbeiter.",
-          "text": "Mitarbeiter und Teams erhalten eine persönliche, dauerhafte Berechtigung auf ihr Smartphone, ab dem Datum, das Sie festlegen.",
+          "text": "Mitarbeiter und Teams erhalten persönlichen, dauerhaften Zugriff auf ihr Telefon.",
           "visual": {
             "type": "roster",
             "heading": "Büroteam",
@@ -897,7 +931,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Nutzer und Berechtigungen. Alles geordnet.",
-          "text": "Ein- und Austritt sind eine einzige Aktion in der Liste, und die Berechtigung endet an dem Datum, das Sie festlegen.",
+          "text": "Beim Onboarding und Offboarding wird jeweils eine Aktion auf der Liste ausgeführt. Wenn jemand die Liste verlässt, entziehen Sie ihm den Zugriff in der App.",
           "tags": [
             "Eintritt",
             "Austritt"
@@ -955,7 +989,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Eingangstüren und Magnetschlösser für Unternehmen",
       "title": "Der Code für Ihren Geschäftseingang sollte nicht von Hand zu Hand gehen",
-      "heroLead": "Ein fester Code, den Mitarbeiter, Lieferanten und Techniker erhalten, bleibt womöglich bei Personen, die längst keinen Zutritt mehr brauchen. Geben Sie jedem eine persönliche, zeitlich begrenzte Öffnungsberechtigung, über den elektrischen Türöffner oder das Magnetschloss, das bereits an der Tür verbaut ist.",
+      "heroLead": "Ein dauerhafter Code, der an Mitarbeiter, Lieferanten und Techniker vergeben wird, kann bei Personen verbleiben, die keinen Zutritt mehr benötigen. Geben Sie Mitarbeitern persönlichen Zugang und laden Sie Lieferanten und Techniker zeitlich begrenzt ein – über das bereits an Ihrer Tür angebrachte elektrische oder magnetische Schloss.",
       "highlights": [
         {
           "icon": "keyless",
@@ -965,7 +999,7 @@ export default {
         {
           "icon": "clock",
           "title": "Temporärer Zutritt für Lieferanten oder Techniker",
-          "text": "Der Lieferant, der morgens Ware anliefert, die Reinigungskraft am Abend, der Techniker für einen einmaligen Einsatz und der Kurier, der fünf Minuten braucht: Jeder erhält eine Berechtigung für sein eigenes Zeitfenster, und sie erlischt von selbst. Der Inhaber muss weder extra vorbeikommen noch ans Telefon gehen, um die Tür zu öffnen."
+          "text": "Ein Techniker, der für einen Tag kommt, ein Verkäufer, der Ware auslädt, ein Kurier, der fünf Minuten braucht: Jeder bekommt eine Einladung für sein eigenes Zeitfenster. Der Eigentümer muss nicht extra hereinkommen oder einen Anruf entgegennehmen, um die Tür zu öffnen."
         },
         {
           "icon": "phone",
@@ -1096,17 +1130,17 @@ export default {
     "sports-facilities": {
       "label": "Sportanlagen",
       "title": "Der Code zu Ihrer Anlage gehört nicht in die WhatsApp-Gruppe",
-      "heroLead": "Ein gemeinsamer Code, der zwischen Mitgliedern, Trainern und Gästen weitergegeben wird, öffnet weiter, auch wenn er es längst nicht mehr sollte. Geben Sie jedem eine persönliche Berechtigung, die zu den Öffnungszeiten und zur Laufzeit der Mitgliedschaft passt und erlischt, sobald sie nicht mehr gebraucht wird.",
+      "heroLead": "Ein gemeinsamer Code, der von Mitgliedern, Trainern und Gästen weitergegeben wird, öffnet die Tür immer wieder, auch wenn dies nicht der Fall sein sollte. Gewähren Sie jedem Mitglied einen persönlichen Zugang und laden Sie Gäste zu den von Ihnen gewählten Stunden ein. Wenn der Zugriff nicht mehr benötigt wird, entfernen Sie ihn in der App.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Mit der Buchung kommt der Zutritt",
-          "text": "Wer einen Platz für eine bestimmte Stunde gebucht hat, erhält eine Berechtigung, die dann beginnt und am Ende der Stunde erlischt. Niemand muss am Tor warten, um aufzuschließen."
+          "title": "Eine Einladung zur Gerichtsstunde",
+          "text": "Wer für eine bestimmte Stunde einen Platz bucht, erhält für diese Stunde eine Gasteinladung. Niemand muss am Tor warten, um sie hereinzulassen."
         },
         {
           "icon": "users",
-          "title": "Mitglied, Trainer und Gast sind nicht dasselbe",
-          "text": "Jede Nutzergruppe erhält ihre eigene Berechtigung: das Stammmitglied, der Trainer an festen Tagen und der einmalige Gast. Alles in einer Liste, ohne dass ein Schlüssel den Besitzer wechselt."
+          "title": "Mitglieder und Trainer mit ständigem Zugang, Gäste auf Einladung",
+          "text": "Reguläre Mitglieder, Trainer und Mitarbeiter werden auf einer Liste verwaltet und Gäste erhalten eine Einladung zu den von Ihnen gewählten Stunden. Keine Schlüssel, die den Besitzer wechseln."
         },
         {
           "icon": "history",
@@ -1114,16 +1148,16 @@ export default {
           "text": "Wenn der Andrang im Tagesverlauf schwankt, hilft ein Zutrittsprotokoll dem Betrieb, klärt Fragen bei Vorfällen und bestätigt, dass die Anlage am Ende des Tages abgeschlossen war."
         }
       ],
-      "paragraph": "Sportanlagen, Padel-Plätze, Tennisplätze, Fitnessstudios und Trainingszentren müssen den Zutritt für Mitglieder, Trainer, Teams und Gäste nach Öffnungszeiten, Buchungen und Veranstaltungen steuern. Mit WIFIGATE vergeben Sie temporären oder dauerhaften Zutritt vom Smartphone aus, verringern die Abhängigkeit von einem gemeinsamen Schlüssel oder Code und verbessern das Zutrittserlebnis für die Nutzer – gerade in Anlagen, in denen der Betrieb im Tagesverlauf stark schwankt.",
+      "paragraph": "Sportanlagen, Padelplätze, Tennisplätze, Fitnessstudios und Trainingszentren müssen den Zugang für Mitglieder, Trainer, Teams und Gäste verwalten. Mit WIFIGATE können Sie temporären oder permanenten Zugang von Ihrem Telefon aus gewähren, sind weniger auf einen gemeinsamen Schlüssel oder Code angewiesen und verbessern das Zugangserlebnis für Benutzer, insbesondere in Einrichtungen, in denen sich der Verkehr im Laufe des Tages verlagert.",
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Platz buchen. Der Zutritt folgt der Buchung.",
-          "text": "Wer einen Platz für eine bestimmte Stunde bucht, erhält eine Berechtigung, die dann beginnt und am Ende der Stunde erlischt.",
+          "title": "Buchen Sie ein Gericht. Senden Sie eine Einladung zu den Öffnungszeiten.",
+          "text": "Wer für eine bestimmte Stunde einen Platz bucht, erhält für diese Stunde eine Gasteinladung.",
           "tags": [
-            "Öffnungszeiten",
-            "Buchungen",
-            "Berechtigungen"
+            "Gasteinladungen",
+            "Berechtigungen",
+            "Geplante Veranstaltungen"
           ],
           "visual": {
             "type": "invite",
@@ -1136,8 +1170,8 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Mitglied, Trainer und Gast. Jeder mit eigener Berechtigung.",
-          "text": "Stammmitglieder, Trainer an bestimmten Tagen, Mitarbeiter und einmalige Gäste werden in einer Liste verwaltet, ohne dass ein Schlüssel den Besitzer wechselt.",
+          "title": "Mitglieder und Trainer mit permanentem Zugang. Gäste auf Einladung.",
+          "text": "Reguläre Mitglieder, Trainer und Mitarbeiter werden auf einer Liste verwaltet und Gäste erhalten eine Einladung zu den von Ihnen gewählten Stunden. Keine Schlüssel, die den Besitzer wechseln.",
           "tags": [
             "Mitglieder",
             "Trainer",
@@ -1147,7 +1181,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Weniger Schlüssel. Weniger gemeinsame Codes.",
-          "text": "Ein gemeinsamer Code öffnet weiter, auch wenn er es nicht mehr sollte, während eine persönliche Berechtigung erlischt, sobald sie nicht mehr gebraucht wird.",
+          "text": "Ein gemeinsamer Code öffnet die Tür immer wieder, auch wenn dies nicht der Fall sein sollte, während der persönliche Zugang in der App entfernt wird, sobald er nicht mehr benötigt wird.",
           "tags": [
             "Persönliche Berechtigung"
           ]
@@ -1184,7 +1218,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Öffnungszeiten ändern sich? Der Zutritt auch.",
-          "text": "Zeitgesteuerte Ereignisse können nach Tagen und Uhrzeiten öffnen, sodass der Zutritt zu den Öffnungszeiten der Anlage passt.",
+          "text": "Bei geplanten Veranstaltungen kann der Eingang an den von Ihnen festgelegten Tagen und Zeiten für alle geöffnet oder geschlossen bleiben.",
           "tags": [
             "Zeitgesteuerte Ereignisse",
             "Wöchentlich oder einmalig"
@@ -1207,11 +1241,11 @@ export default {
       "faq": [
         {
           "question": "Kann sich der Zutritt nach Öffnungszeiten oder Buchungen richten?",
-          "answer": "Ja. Zutritt lässt sich nach Öffnungszeiten, Buchungen oder Berechtigungen vergeben, und zeitgesteuerte Ereignisse können nach Tagen und Uhrzeiten öffnen."
+          "answer": "Ja, und zwar auf zwei Arten: Bei geplanten Veranstaltungen bleibt der Eingang an den von Ihnen festgelegten Tagen und Stunden für alle geöffnet oder geschlossen, und wer einen Platz bucht, erhält eine Gasteinladung für die gebuchten Stunden. Es gibt keine separaten Stunden für jedes Mitglied."
         },
         {
           "question": "Können Mitglieder, Trainer und Gäste unterschiedlichen Zutritt haben?",
-          "answer": "Ja. Jede Nutzergruppe erhält ihre eigene Berechtigung: ein Stammmitglied, ein Trainer an bestimmten Tagen oder ein einmaliger Gast."
+          "answer": "Ja. Mitglieder und Trainer erhalten einen persönlichen, dauerhaften Zugang, der jederzeit entfernt werden kann, und Gäste erhalten eine Einladung zu den von Ihnen gewählten Stunden."
         },
         {
           "question": "Kann ich sehen, wer auf der Anlage war?",
@@ -1226,7 +1260,7 @@ export default {
     "storage-lockers": {
       "label": "Lagerräume und Schließfächer",
       "title": "Smarter Zutritt für Lagerräume und Schließfächer",
-      "heroLead": "Jeder Mieter öffnet das Tor der Anlage, die Gebäudetür und sein eigenes Schließfach mit dem Smartphone, nur zu den Zeiten, die Sie freigeben. Endet die Miete, endet auch der Zutritt: keine Schlüssel einsammeln, keine Codes ändern.",
+      "heroLead": "Jeder Mieter öffnet das Tor zur Anlage, die Gebäudetür und sein eigenes Schließfach über sein Telefon. Wenn die Miete endet, entziehen Sie den Zugang in der App: Es müssen keine Schlüssel abgeholt und keine Codes geändert werden.",
       "highlights": [
         {
           "icon": "users",
@@ -1235,8 +1269,8 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Zutrittszeiten, die Sie festlegen",
-          "text": "Erlauben Sie den Zutritt nur während der Öffnungszeiten der Anlage oder geben Sie einem Mieter ein größeres Zeitfenster. Umzugshelfer oder Familienmitglieder können einen einmaligen Zutritt für einen einzigen Tag erhalten."
+          "title": "Öffnungszeiten der Einrichtung",
+          "text": "Nutzen Sie geplante Ereignisse, um die Zeiten festzulegen, zu denen der Eingang für alle geschlossen ist. Ein Umzugsunternehmen oder ein Familienmitglied kann eine Gasteinladung für einen einzelnen Tag erhalten."
         },
         {
           "icon": "history",
@@ -1244,7 +1278,7 @@ export default {
           "text": "Jede Öffnung wird mit Person und Uhrzeit erfasst. Fragen zu einem Besuch beantwortet so die Zutrittshistorie, nicht erst das Videomaterial der Überwachungskamera."
         }
       ],
-      "paragraph": "Lageranlagen und Schließfachräume setzen meist auf gemeinsame Codes, Codetastaturen und physische Schlüssel, die kopiert, weitergegeben und selten geändert werden. WIFIGATE verlagert den Zutritt auf das Smartphone: Jeder Mieter hat eine persönliche Berechtigung für das Tor der Anlage, den Gebäudeeingang und, sofern vorhanden, ein elektrisch verriegeltes Lagerabteil oder Schließfach – beschränkt auf die von Ihnen gewählten Zeiten und entzogen, sobald die Miete endet. Das Smartphone kommuniziert direkt mit dem Gerät vor Ort, ohne SIM-Karte und ohne Internetverbindung an der Tür, und ohne monatliches Abo für die Standardnutzung.",
+      "paragraph": "Lagereinrichtungen und Umkleideräume sind in der Regel auf gemeinsame Codes, Tastaturen und physische Schlüssel angewiesen, die kopiert, weitergegeben und selten geändert werden. WIFIGATE verlagert den Zugang zum Telefon: Jeder Mieter erhält persönlichen Zugang zum Gebäudetor, zum Gebäudeeingang und, sofern installiert, zu einem elektrisch verschließbaren Lagerraum oder Schließfach. Wenn die Miete endet, entfernen Sie sie in der App. Das Telefon kommuniziert direkt mit dem Gerät vor Ort, ohne SIM-Karte oder Internetverbindung an der Tür und ohne monatliches Abonnement für die Standardnutzung.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1272,7 +1306,7 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Die Miete endet. Der Zutritt auch.",
+          "title": "Die Miete endet? Zugriff entfernen.",
           "text": "Sie entziehen die Berechtigung, sobald der Vertrag endet oder eine Zahlung aussteht, ohne Schlüssel einzusammeln.",
           "tags": [
             "Vertragsende",
@@ -1291,16 +1325,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Zutrittszeiten, die Sie festlegen.",
-          "text": "Erlauben Sie den Zutritt nur während der Öffnungszeiten der Anlage oder geben Sie einem Mieter ein größeres Zeitfenster.",
+          "title": "Öffnungszeiten der Einrichtung.",
+          "text": "Nutzen Sie geplante Ereignisse, um die Zeiten festzulegen, zu denen der Eingang für alle geschlossen ist.",
           "tags": [
             "Öffnungszeiten",
-            "Individuelles Zeitfenster"
+            "Geplante Veranstaltungen"
           ]
         },
         {
           "icon": "send",
-          "title": "Einmaliger Zutritt. Für Umzugshelfer und Familienmitglieder.",
+          "title": "Eine eintägige Einladung. Für Umzüge und Familie.",
           "text": "Ein Umzugshelfer oder ein Familienmitglied kann Zutritt für einen einzigen Tag erhalten, ohne gemeinsamen Code und ohne Schlüssel.",
           "tags": [
             "Umzugshelfer",
@@ -1337,7 +1371,7 @@ export default {
         }
       ],
       "seoTitle": "Smarter Zutritt für Lagerräume und Schließfächer | WIFIGATE",
-      "seoDescription": "WIFIGATE gibt jedem Mieter von Lagerraum oder Schließfach persönlichen Zutritt per Smartphone: nur zu Öffnungszeiten, protokolliert und mit Mietende entzogen.",
+      "seoDescription": "WIFIGATE ermöglicht jedem Lager- oder Schließfachmieter telefonischen Zugriff auf das Tor, die Türen und sein Schließfach, das in der App protokolliert und entfernt werden kann, wenn die Miete endet.",
       "imageAlt": "Frau öffnet mit dem Smartphone die Tür einer Lageranlage mit Schließfächern und Lagerabteilen",
       "faq": [
         {
@@ -1346,7 +1380,7 @@ export default {
         },
         {
           "question": "Lässt sich der Zutritt auf die Öffnungszeiten beschränken?",
-          "answer": "Ja. Erlauben Sie den Zutritt nur während der Öffnungszeiten oder geben Sie einem Mieter ein größeres Zeitfenster; Umzugshelfer und Familienmitglieder können einen einmaligen Zutritt erhalten."
+          "answer": "Teilweise. Bei geplanten Veranstaltungen können Zeiten festgelegt werden, zu denen der Eingang für alle geschlossen ist, aber ein Mieter kann keine anderen Öffnungszeiten haben als andere. Umzugsunternehmen und Familienangehörige können eine Gasteinladung für einen einzelnen Tag erhalten."
         },
         {
           "question": "Was passiert, wenn die Miete endet?",

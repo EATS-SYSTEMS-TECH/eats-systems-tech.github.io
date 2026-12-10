@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Ко је ушао и када? То је већ забележено. Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио.">
+  <meta name="description" content="Ко је и када отворио улаз? Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/sr/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/sr/access-history/">
   <meta property="og:title" content="Историја приступа | WIFIGATE">
-  <meta property="og:description" content="Ко је ушао и када? То је већ забележено. Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио.">
+  <meta property="og:description" content="Ко је и када отворио улаз? Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Историја приступа | WIFIGATE">
-  <meta name="twitter:description" content="Ко је ушао и када? То је већ забележено. Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио.">
+  <meta name="twitter:description" content="Ко је и када отворио улаз? Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/sr/access-history/#webpage",
       "url": "https://wifigate.io/sr/access-history/",
       "name": "Историја приступа | WIFIGATE",
-      "description": "Ко је ушао и када? То је већ забележено. Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио.",
+      "description": "Ко је и када отворио улаз? Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју.",
       "inLanguage": "sr",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Историја приступа",
           "item": "https://wifigate.io/sr/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/sr/access-history/#faq",
+      "inLanguage": "sr",
+      "isPartOf": {
+        "@id": "https://wifigate.io/sr/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Шта бележи историја?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Записује ко је отворио улаз, када и како: из апликације, са аутоматским отварањем, даљинским управљачем, дугметом на контролеру или путем заказаног догађаја. Такође се евидентирају одбијени покушаји. За приступ госту, запис показује и ко је послао позивницу."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Могу ли да искључим историју приступа?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Администратор одлучује да ли ће га омогућити. Када је искључен, отвори се не снимају."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Колико дуго се чува историја?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Чува се на контролеру. Тренутни контролори чувају најновијих 1.000 записа, укључујући системске догађаје као и отварања. Када се дода нови запис, најстарији се аутоматски брише."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ко може да види историју приступа?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Само администратори могу да га виде у апликацији. Са ВИФИГАТЕ Манагер-ом, они такође могу да га виде у претраживачу."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Могу ли да филтрирам и извезем историју?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Филтрирајте према типу корисника, радњи, методу отварања или одбијеним покушајима и извезите резултате као ЦСВ датотеку."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Историја приступа</p>
-          <h1 id="niche-title" class="niche-hero__title">Ко је ушао и када? То је већ забележено.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Прегледајте недавне уласке и јасно видите како се капија користи и ко је улазио.</p>
+          <h1 id="niche-title" class="niche-hero__title">Ко је и када отворио улаз?</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Историја приступа бележи корисника, време и уређај за свако отварање. Администратор одлучује да ли ће задржати историју.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/sr/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Контактирајте нас</a><a id="niche-hero-shop" href="/sr/shop/" class="btn btn--ghost niche-hero__btn-secondary">Идите у продавницу</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Сваки улазак се бележи</h2><p class="niche-highlight__text">Погледајте ко је отворио, који улаз и када.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Недавна историја при руци</h2><p class="niche-highlight__text">Вратите се на недавне уласке кад год се појави питање.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Јасна слика,<br>без нагађања</h2><p class="niche-highlight__text">Погледајте како се улаз заиста користи, од последњих улазака до свакодневних навика.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Погледајте сваки отвор</h2><p class="niche-highlight__text">Погледајте ко је, када и како отворио улаз.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Приступите историји у џепу</h2><p class="niche-highlight__text">Недавна отварања су доступна у апликацији.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Администратор одлучује</h2><p class="niche-highlight__text">Чување историје приступа је опционо. Администратор може да га укључи или искључи у било ком тренутку.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Честа питања</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Шта бележи историја?</summary><div class="seo-faq__answer"><p dir="ltr">Записује ко је отворио улаз, када и како: из апликације, са аутоматским отварањем, даљинским управљачем, дугметом на контролеру или путем заказаног догађаја. Такође се евидентирају одбијени покушаји. За приступ госту, запис показује и ко је послао позивницу.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да искључим историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Администратор одлучује да ли ће га омогућити. Када је искључен, отвори се не снимају.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Колико дуго се чува историја?</summary><div class="seo-faq__answer"><p dir="ltr">Чува се на контролеру. Тренутни контролори чувају најновијих 1.000 записа, укључујући системске догађаје као и отварања. Када се дода нови запис, најстарији се аутоматски брише.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ко може да види историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Само администратори могу да га виде у апликацији. Са ВИФИГАТЕ Манагер-ом, они такође могу да га виде у претраживачу.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да филтрирам и извезем историју?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Филтрирајте према типу корисника, радњи, методу отварања или одбијеним покушајима и извезите резултате као ЦСВ датотеку.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

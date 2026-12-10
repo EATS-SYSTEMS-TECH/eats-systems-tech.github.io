@@ -1,65 +1,13 @@
 // "Did you know?" panel of the security and privacy page: the four layers that
 // protect an opening from the app, and the hacking tools our experts tried
 // against manual opening from the app. The starred note excludes the backup RF remote.
-// Only the locales listed here show the panel.
 import { setLocalizedText } from "./localized-builder-document.mjs";
+import { SECURITY_PROOF_COPY } from "./security-proof-copy.mjs";
+
+export { SECURITY_PROOF_COPY } from "./security-proof-copy.mjs";
 
 export const SECURITY_PROOF_PAGE_KEY = "security-privacy";
 export const SECURITY_PROOF_STYLE_VERSION = "20261207a11y";
-
-export const SECURITY_PROOF_COPY = Object.freeze({
-  en: Object.freeze({
-    eyebrow: "Did you know?",
-    title: "WIFIGATE is designed to resist modern hacking tools.",
-    layersTitle: "4 layers of protection",
-    layersText: "Four layers protect each manual opening from the app against reading, forgery or copying.",
-    layers: Object.freeze([
-      Object.freeze({ icon: "controller", title: "Controller authentication", text: "The app checks that it's connected to your controller." }),
-      Object.freeze({ icon: "lock", title: "Encryption", text: "The command is encrypted in transit." }),
-      Object.freeze({ icon: "phone", title: "Phone authentication", text: "The controller accepts commands only from an authorized phone." }),
-      Object.freeze({ icon: "replay", title: "Protection against copying", text: "A copied opening command cannot be used again." }),
-    ]),
-    standardTitle: "International encryption standards",
-    standardText: "The system uses established NIST algorithms, which are also widely used in finance and government.",
-    testTitle: "We put that protection to the test.",
-    testText: "Our experts tested manual opening from the app against these tools used to copy or manipulate access commands:",
-    tools: Object.freeze([
-      Object.freeze({ name: "Flipper Zero", detail: "with expansion module" }),
-      Object.freeze({ name: "HackRF One", detail: "" }),
-      Object.freeze({ name: "Ubertooth One", detail: "" }),
-      Object.freeze({ name: "nRF52840", detail: "" }),
-    ]),
-    result: "Protected",
-    outcome: "Opening from the app withstood every attempt.",
-    note: "* This section does not cover use of the backup RF remote.",
-  }),
-  he: Object.freeze({
-    eyebrow: "הידעת?",
-    title: "WIFI GATE נבנה לעמוד מול כלי פריצה מודרניים.",
-    layersTitle: "4 שכבות הגנה",
-    layersText: "כל פתיחה ידנית מהאפליקציה מוגנת בארבע שכבות, שנועדו למנוע קריאה, זיוף או העתקה שלה.",
-    layers: Object.freeze([
-      Object.freeze({ icon: "controller", title: "אימות הבקר", text: "האפליקציה מוודאת שהחיבור הוא לבקר שלכם." }),
-      Object.freeze({ icon: "lock", title: "הצפנה", text: "הפקודה עוברת מוצפנת." }),
-      Object.freeze({ icon: "phone", title: "אימות הטלפון", text: "הבקר מקבל פקודה רק מטלפון מורשה." }),
-      Object.freeze({ icon: "replay", title: "הגנה מהעתקה", text: "גם אם מישהו יעתיק את פקודת הפתיחה, הוא לא יוכל להשתמש בה שוב." }),
-    ]),
-    standardTitle: "תקני הצפנה בינלאומיים",
-    standardText: "ההגנה בנויה על אלגוריתמים מוכרים של NIST, שנמצאים בשימוש נרחב גם במערכות פיננסיות וממשלתיות.",
-    testTitle: "העמדנו את ההגנה למבחן.",
-    testText: "המומחים שלנו בדקו את הפתיחה הידנית מהאפליקציה מול כלי ההעתקה והפריצה המוכרים היום:",
-    tools: Object.freeze([
-      Object.freeze({ name: "Flipper Zero", detail: "עם מודול הרחבה" }),
-      Object.freeze({ name: "HackRF One", detail: "" }),
-      Object.freeze({ name: "Ubertooth One", detail: "" }),
-      Object.freeze({ name: "nRF52840", detail: "" }),
-    ]),
-    // Stated positively: the opening withstood each tool.
-    result: "מוגן",
-    outcome: "הפתיחה מהאפליקציה עמדה בכל הניסיונות.",
-    note: "* המידע בחלק הזה לא מתייחס לשימוש בשלט RF (שלט גיבוי).",
-  }),
-});
 
 const NONEMPTY = value => typeof value === "string" && value.trim().length > 0;
 
@@ -68,7 +16,7 @@ export function securityProofCopy(pageKey, locale) {
   const copy = SECURITY_PROOF_COPY[locale];
   const texts = [copy.eyebrow, copy.title, copy.layersTitle, copy.layersText, copy.standardTitle, copy.standardText, copy.testTitle, copy.testText, copy.result, copy.outcome, copy.note];
   if (!texts.every(NONEMPTY) || copy.layers.length !== 4 || !copy.layers.every(layer => Object.hasOwn(LAYER_ICONS, layer.icon) && NONEMPTY(layer.title) && NONEMPTY(layer.text))
-    || !copy.tools.length || !copy.tools.every(tool => NONEMPTY(tool.name))) throw new Error(`Incomplete security proof copy: ${locale}`);
+    || copy.tools.length !== 4 || !NONEMPTY(copy.tools[0].detail) || !copy.tools.every(tool => NONEMPTY(tool.name))) throw new Error(`Incomplete security proof copy: ${locale}`);
   return copy;
 }
 
@@ -112,7 +60,7 @@ const TOOLS_ART = `<svg class="security-proof__art" viewBox="0 0 240 240" aria-h
   <circle cx="198" cy="137" r="3.5" class="security-proof__keyhole"/>
 </svg>`;
 
-/** Adds the panel right under the hero, above the page's three points, for the locales that have it. */
+/** Adds the panel right under the hero, above the page's three points. */
 export function installSecurityProof($, { pageKey, locale, assetPrefix }) {
   const copy = securityProofCopy(pageKey, locale);
   if (!copy) return false;

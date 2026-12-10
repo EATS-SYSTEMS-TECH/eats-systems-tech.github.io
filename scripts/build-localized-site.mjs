@@ -12,7 +12,7 @@ import { NICHE_DEFINITIONS, validateNichePageLocales } from './niche-pages/index
 import { LANDING_PAGES, LANDING_PAGE_LOCALES, validateLandingPageLocales } from './landing-pages/index.mjs';
 import { AUTO_OPEN_PAGE_KEY, getAutoOpenPageContent, validateAutoOpenPageLocales } from './auto-open-page.mjs';
 import { FEATURE_PAGES, featureCardPages, getFeaturePageContent, validateFeaturePageLocales } from './feature-pages.mjs';
-import { installSecurityProof } from './security-proof.mjs';
+import { installSecurityProof, securityProofCopy, SECURITY_PROOF_PAGE_KEY } from './security-proof.mjs';
 import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailShells, installManagerHierarchy, installManagerCalculator, installSubscriptionFlow, installAudienceList, appendHostMarketingDetails, installSpotlights } from './host-marketing-page.mjs';
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
@@ -214,12 +214,42 @@ async function buildLegalPages(homeData, legalCollections) {
   return LEGAL_PAGES.flatMap(key => homeData.localeOptions.map(({ code }) => ({ loc: buildPageUrl(code, key), changefreq: 'yearly', priority: '0.3' })));
 }
 
+async function buildContactPages(homeData) {
+  const key = 'contact-us', source = await readHtmlTemplate(template(key)), entries = [];
+  for (const { code: locale } of homeData.localeOptions) {
+    const $ = cheerio.load(source, { decodeEntities: false });
+    const { contact, footer, navigation } = homeData.homepageCopies[locale];
+    setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
+    updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale);
+    $('#contact-page-title').text(navigation.contact);
+    $('.contact-page__subtitle').text(contact.subtitle);
+    $('.contact-cards').attr('aria-label', navigation.contact);
+    $('.contact-card__title').each((index, node) => $(node).text([contact.distributorTitle, contact.supportTitle, contact.interestTitle][index]));
+    $('.contact-card__description').each((index, node) => $(node).text([contact.distributorText, contact.supportText, contact.interestText][index]));
+    $('.contact-card__action--gray').text(contact.distributorButton);
+    const legal = $('.contact-page__legal').attr('aria-label', footer.legalTitle);
+    const legalLinks = [['terms-and-conditions', footer.terms], ['privacy-policy', footer.privacy], ['cookies', footer.cookies], ['accessibility', accessibilityStatementLabel(locale)]];
+    legal.children('a').each((index, node) => {
+      const [destination, label] = legalLinks[index];
+      $(node).attr('href', buildPagePath(locale, destination)).text(label);
+    });
+    $('.contact-page__brand').attr({ href: buildPagePath(locale, 'home'), 'aria-label': getNicheChrome(locale).homeLabel });
+    const url = buildPageUrl(locale, key), title = navigation.contact + ' | WIFIGATE';
+    const description = contact.subtitle.replace(/\n/g, ' ');
+    setPageMeta($, { locale, url, title, description, alternates: alternatesFor(homeData.localeOptions, key), image: SHARE_IMAGE,
+      graph: [webPageNode({ type: 'ContactPage', url, title, description, locale })] });
+    await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
+    entries.push({ loc: url, changefreq: 'yearly', priority: '0.5' });
+  }
+  return entries;
+}
+
 // Utilities keep their existing copy JSON, metadata and exclusion from sitemap.
 async function buildUtilityPages(homeData) {
   const source = await readHtmlTemplate(template('wifigate-link'));
   for (const { code: locale } of homeData.localeOptions) {
     const copy = wifigateLinkLocales[locale];
-    const copyError = locale === 'he' ? wifigateLinkLocales.en.copyError : copy?.copyError ?? invitationCopyErrors[locale];
+    const copyError = copy?.copyError ?? invitationCopyErrors[locale];
     if (!copy || !copyError) throw Error(`Missing invitation page copy for ${locale}`);
     for (const key of ['wifigate-link', 'wifigate-api']) {
       const $ = cheerio.load(source, { decodeEntities: false });
@@ -271,12 +301,6 @@ async function buildLandingPages(homeData) {
   }
   return entries;
 }
-// A feature page keeps the use-case questions section, in the same design, when its
-// locale has questions; otherwise the section and its script and styles go.
-function removeEmptyFaq($, content) {
-  if (content.faq.length) return;
-  $('#niche-faq').remove(); $("script[src*='js/faq.js'], link[href*='css/faq.css']").remove();
-}
 async function buildAutoOpenPages(homeData) {
   const source = await readHtmlTemplate(nicheTemplatePath), scene = homeData.sceneMedia.get('auto-open-futuristic'), entries = [];
   if (!scene) throw Error('Accepted Auto Open scene is required');
@@ -286,7 +310,7 @@ async function buildAutoOpenPages(homeData) {
     prepareUseCaseShell($, locale, AUTO_OPEN_PAGE_KEY, 'auto-open-page');
     fillUseCaseBody($, { chrome, content, image, locale, pageKey: AUTO_OPEN_PAGE_KEY, accessibilityBundle: getBundle(homeData.accessibilityCopy, locale) });
     // Since 13 Nov 2026 (owner request) the page is built like every feature page: three points on the highlights wave, no Key benefits cards.
-    $('#niche-benefits, #niche-prev-link, #niche-next-link').remove(); removeEmptyFaq($, content);
+    $('#niche-benefits, #niche-prev-link, #niche-next-link').remove();
     setUseCaseNavigation($, { chrome, content });
     // Since 12 Nov 2026 (owner request) the hero is the Auto Open line animation, not a video; the accepted poster stays the share image.
     applyLineHero($, { scene: 'autoopen', frames: homeData.lineHeroFrames, assetPrefix: buildAssetPrefix(locale, AUTO_OPEN_PAGE_KEY), copy: { ...homeData.homepageCopies[locale].hero.media, hideText: homeData.homepageCopies[locale].hero.textToggle?.hide, showText: homeData.homepageCopies[locale].hero.textToggle?.show } });
@@ -311,7 +335,7 @@ async function buildFeaturePages(homeData) {
       const content = getFeaturePageContent(page, locale, homeData.homepageCopies[locale]), chrome = getNicheChrome(locale), $ = cheerio.load(source, { decodeEntities: false });
       prepareUseCaseShell($, locale, page.key, page.bodyClass);
       fillUseCaseBody($, { chrome, content, image, locale, pageKey: page.key, accessibilityBundle: getBundle(homeData.accessibilityCopy, locale) });
-      $('#niche-benefits, #niche-prev-link, #niche-next-link').remove(); removeEmptyFaq($, content);
+      $('#niche-benefits, #niche-prev-link, #niche-next-link').remove();
       installHighlightNote($, content.note, locale);
       installSecurityProof($, { pageKey: page.key, locale, assetPrefix: buildAssetPrefix(locale, page.key) });
       setUseCaseNavigation($, { chrome, content });
@@ -405,7 +429,7 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
     if (product === 'manager') installManagerHierarchy($, hostCopy.marketing?.hierarchy);
     if (product === 'manager') installManagerCalculator($, hostCopy.marketing?.calculator, { contactHref: buildPagePath(locale) + '#contact', assetPrefix: buildAssetPrefix(locale, pageKey) });
     let automationVersion = pageKey === HOST_PAGE_KEY ? '20261207a11yhost' : '20261207a11yflow';
-    if (pageKey === MANAGER_PAGE_KEY && locale === 'he') automationVersion = '20261207a11ymanager';
+    if (pageKey === MANAGER_PAGE_KEY) automationVersion = '20261207a11ymanager';
     $("link[href*='css/niche.css']").after(`<link rel="stylesheet" href="${buildAssetPrefix(locale, pageKey)}css/automation.css?v=${automationVersion}" />`);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); rewriteNicheInternalLinks($, locale);
     setUseCaseMeta($, { pageKey, content, chrome, image, locale, localeOptions: homeData.localeOptions,
@@ -439,7 +463,7 @@ async function buildShopPages(homeData) {
     if (content.product) crumbs.push({ name: content.product.name, url });
     const image = content.product?.image ? { url: siteOrigin + content.product.image, width: content.product.width, height: content.product.height, alt: content.product.name } : undefined;
     setPageMeta($, { url, title: content.title, description: content.description, locale: contentLocale, robots: 'index, follow',
-      alternates: alternatesFor(locale === 'he' ? homeData.localeOptions.filter(item => ['en', 'he'].includes(item.code)) : homeData.localeOptions, key), image,
+      alternates: alternatesFor(homeData.localeOptions, key), image,
       graph: [webPageNode({ url, title: content.title, description: content.description, locale: content.contentLang, image, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
   }
@@ -459,6 +483,9 @@ async function main() {
   for (const { code } of homeData.localeOptions) if (!homeData.cookieCopy?.[code]?.reopen) throw Error(`Missing cookie settings translation for ${code}`);
   const codes = homeData.localeOptions.map(item => item.code), problems = [...validateNichePageLocales(codes), ...validateLandingPageLocales(codes), ...validateAutoOpenPageLocales(codes, homeData.homepageCopies), ...validateFeaturePageLocales(codes, homeData.homepageCopies)];
   if (problems.length) throw Error(`Niche page content validation failed (${problems.length} problems):\n  ${problems.join('\n  ')}`);
+  for (const locale of codes) {
+    if (!securityProofCopy(SECURITY_PROOF_PAGE_KEY, locale)) throw Error(`Missing security proof copy: ${locale}`);
+  }
   validateShopLocales(codes);
   const entries = await buildHomePages(homeData);
   if (process.argv.includes('--scene-media-only')) { await buildNichePages(homeData); return; }
@@ -468,9 +495,8 @@ async function main() {
   const notFoundAccessibility = await accessibilityComponents(defaultLocale);
   const notFound = () => buildNotFoundPage({ niches: englishNiches(), pageUrl: buildPageUrl, cookieConsentVersion: COOKIE_CONSENT_VERSION, accessibility: notFoundAccessibility });
   if (process.argv.includes('--consumer-consent-only')) { await writeOutputFile(path.join(repoRoot, '404.html'), notFound()); return; }
-  entries.push(...await buildSubscriptionPages(homeData), ...await buildUtilityPages(homeData));
+  entries.push(...await buildSubscriptionPages(homeData), ...await buildUtilityPages(homeData), ...await buildContactPages(homeData));
   await buildLoginPages(writeOutputFile);
-  entries.push({ loc: siteOrigin + '/contact-us/', lastmod: execFileSync('git', ['log', '-1', '--format=%cs', '--', 'contact-us/index.html'], { cwd: repoRoot, encoding: 'utf8' }).trim() || nowDate, changefreq: 'yearly', priority: '0.5' });
   await writeOutputFile(path.join(repoRoot, 'sitemap.xml'), buildSitemap(entries, await readPreviousLastmods()));
   await writeOutputFile(path.join(repoRoot, 'llms.txt'), buildLlmsTxt({ homeCopy: homeData.homepageCopies.en, homeSeo: getNichePageContent('en').home, niches: englishNiches(), pageUrl: buildPageUrl }));
   await writeOutputFile(path.join(repoRoot, '404.html'), notFound());

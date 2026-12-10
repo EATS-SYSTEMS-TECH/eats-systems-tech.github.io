@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-stability.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="ネットワークが落ちても、出入口は開きます。 私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。">
+  <meta name="description" content="待ち時間のない確実なアクセス。 WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ja/stability/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ja/stability/">
   <meta property="og:title" content="安定した動作 | WIFIGATE">
-  <meta property="og:description" content="ネットワークが落ちても、出入口は開きます。 私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。">
+  <meta property="og:description" content="待ち時間のない確実なアクセス。 WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="安定した動作 | WIFIGATE">
-  <meta name="twitter:description" content="ネットワークが落ちても、出入口は開きます。 私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。">
+  <meta name="twitter:description" content="待ち時間のない確実なアクセス。 WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ja/stability/#webpage",
       "url": "https://wifigate.io/ja/stability/",
       "name": "安定した動作 | WIFIGATE",
-      "description": "ネットワークが落ちても、出入口は開きます。 私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。",
+      "description": "待ち時間のない確実なアクセス。 WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。",
       "inLanguage": "ja",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,40 @@
           "position": 2,
           "name": "安定した動作",
           "item": "https://wifigate.io/ja/stability/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ja/stability/#faq",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ja/stability/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "携帯電話のバッテリーが切れたらどうなりますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "コントローラーにペアリングされた RF リモコンを使用してアクセスできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コントローラーを屋外に設置できますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、保護された場所にあります。コントローラーは ABS エンクロージャに収められています。屋外に設置する場合は、雨や直射日光から保護するか、密閉された電気キャビネット内に設置してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wi-Fi ネットワークがダウンしたらどうなりますか?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wi-Fi を使用していないため、携帯電話から開くことは入り口で引き続き機能します。 WIFIGATE Manager では、複数のネットワークを保存している場合、コントローラーは自動的に次のネットワークに切り替わります。"
+          }
         }
       ]
     }
@@ -334,7 +368,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="stability" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/stability-still.svg?v=7a0dab711391" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/stability-start.svg?v=e344b7b6edc4"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/stability-still.svg?v=7a0dab711391" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/stability-start.svg?v=e344b7b6edc4"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +393,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">安定した動作</p>
-          <h1 id="niche-title" class="niche-hero__title">ネットワークが落ちても、出入口は開きます。</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">私たちは WIFIGATE を、最も安定したスマート入退室管理システムにするために作りました。機器と直接つながるため、毎回すぐに同じ速さで反応します。リモートサーバーによる遅延も、ネットワークの混雑や電波状況の影響もありません。</p>
+          <h1 id="niche-title" class="niche-hero__title">待ち時間のない確実なアクセス。</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">WIFIGATE は、便利で信頼性の高いアクセスを実現するように設計されています。入り口を開けると、リモート サーバーによる遅延や、ネットワークの混雑や信号強度に依存することなく、コントローラーがすぐに応答します。</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ja/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">お問い合わせ</a><a id="niche-hero-shop" href="/ja/shop/" class="btn btn--ghost niche-hero__btn-secondary">ショップを見る</a></div>
 
         </div>
@@ -370,7 +404,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/offline.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">ネットワークがなくても使えます</h2><p class="niche-highlight__text">スマートフォンは機器と直接つながるため、近くからの解錠はインターネットに左右されません。リモート機能はネットワークが戻るとすぐに戻ります。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/failover.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">最大 3 つのネットワークを自動で切り替え</h2><p class="niche-highlight__text">WIFIGATE Manager などのプランでは最大 3 つのネットワークを保存でき、そのうち 1 つはモバイルルーターにできます。1 つが落ちると、システムが自動で次に切り替えます。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/instant.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">毎回同じ素早い反応</h2><p class="niche-highlight__text">直接の接続はすぐに応答します。途中に遠隔サーバーはなく、混雑したネットワークを待つこともありません。</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">常にバックアップがある</h2><p class="niche-highlight__text">アプリ、Auto Open、またはペアリングされた RF リモコンを使用します。携帯電話のバッテリーが切れても、リモコンを使えばアクセスできます。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/gate.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">屋外設置</h2><p class="niche-highlight__text">コントローラーは ABS エンクロージャに収められています。屋外では、雨や直射日光を避けて設置するか、密閉された電気キャビネット内に設置してください。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/failover.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">最大 3 つの Wi-Fi ネットワーク</h2><p class="niche-highlight__text">WIFIGATE Manager を使用すると、コントローラーは最大 3 つのネットワークを保存できます。たとえば、そのうちの 1 つはモバイル ルーターです。 1 つのネットワークがダウンすると、コントローラは自動的に次のネットワークに切り替えます。</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +412,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">よくある質問</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">携帯電話のバッテリーが切れたらどうなりますか?</summary><div class="seo-faq__answer"><p dir="ltr">コントローラーにペアリングされた RF リモコンを使用してアクセスできます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">コントローラーを屋外に設置できますか?</summary><div class="seo-faq__answer"><p dir="ltr">はい、保護された場所にあります。コントローラーは ABS エンクロージャに収められています。屋外に設置する場合は、雨や直射日光から保護するか、密閉された電気キャビネット内に設置してください。</p></div></details><details class="seo-faq__item"><summary dir="ltr">Wi-Fi ネットワークがダウンしたらどうなりますか?</summary><div class="seo-faq__answer"><p dir="ltr">Wi-Fi を使用していないため、携帯電話から開くことは入り口で引き続き機能します。 WIFIGATE Manager では、複数のネットワークを保存している場合、コントローラーは自動的に次のネットワークに切り替わります。</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Гостът ви е на път. Достъпът вече е у него. За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране.">
+  <meta name="description" content="Гости на път? Достъпът им е готов. Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/bg/quick-guest-invite/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/bg/quick-guest-invite/">
   <meta property="og:title" content="Бърза покана за гост | WIFIGATE">
-  <meta property="og:description" content="Гостът ви е на път. Достъпът вече е у него. За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране.">
+  <meta property="og:description" content="Гости на път? Достъпът им е готов. Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Бърза покана за гост | WIFIGATE">
-  <meta name="twitter:description" content="Гостът ви е на път. Достъпът вече е у него. За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране.">
+  <meta name="twitter:description" content="Гости на път? Достъпът им е готов. Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/bg/quick-guest-invite/#webpage",
       "url": "https://wifigate.io/bg/quick-guest-invite/",
       "name": "Бърза покана за гост | WIFIGATE",
-      "description": "Гостът ви е на път. Достъпът вече е у него. За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране.",
+      "description": "Гости на път? Достъпът им е готов. Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат.",
       "inLanguage": "bg",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "Бърза покана за гост",
           "item": "https://wifigate.io/bg/quick-guest-invite/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/bg/quick-guest-invite/#faq",
+      "inLanguage": "bg",
+      "isPartOf": {
+        "@id": "https://wifigate.io/bg/quick-guest-invite/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как да изпратя покана?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В приложението плъзнете портата надясно, за да отворите Quick Access. Изпратете поканата като връзка, например на WhatsApp. Вашият гост го получава за секунди."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Трябва ли моят гост да инсталира приложението?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "да Гостите инсталират WIFIGATE, за да използват защитения, криптиран протокол за достъп. Няма регистрация: те продължават като гост и отварят входа от телефона си, когато пристигнат."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Колко време е валидна една покана?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "За обикновена покана вие избирате кога започва и приключва достъпът. Бърза покана, например за куриер, започва веднага и е валидна от 15 минути до 24 часа."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Кой може да изпраща покани?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Администратори и потребители, които администраторът е упълномощил да канят гости."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Мога ли да отменя покани?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "да Потребителят може да отмени всички покани, които е изпратил наведнъж. Администраторът може да отмени поканите, изпратени от всеки потребител."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="guest" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Бърза покана за гост</p>
-          <h1 id="niche-title" class="niche-hero__title">Гостът ви е на път.<br>Достъпът вече е у него.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">За секунди изпратете на куриер или гост защитена покана за вход с упътване – и посетителите влизат без обаждания, общи дистанционни и излишно координиране.</p>
+          <h1 id="niche-title" class="niche-hero__title">Гости на път? Достъпът им е готов.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Поканете гост или куриер с едно докосване. Те получават покана за защитен достъп с указания и могат да влязат без да чакат.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/bg/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Свържете се с нас</a><a id="niche-hero-shop" href="/bg/shop/" class="btn btn--ghost niche-hero__btn-secondary">Към магазина</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Покана с едно докосване</h2><p class="niche-highlight__text">За секунди изпратете на гост или куриер защитена покана за вход с указания как да стигне.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Достъп за времето,<br>което определите</h2><p class="niche-highlight__text">Поканата работи само за избраното от вас време и след това приключва сама.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Без обаждания и без споделени дистанционни</h2><p class="niche-highlight__text">Гостът отваря от собствения си телефон. Никой не слиза до портата и нито едно дистанционно не минава от ръка на ръка.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Изпратете линк,<br>например на WhatsApp</h2><p class="niche-highlight__text">Гостите получават връзка с указания. Те отварят WIFIGATE и получават временен достъп за гости, без никой да споделя кода на интеркома.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Достъп само когато е необходимо</h2><p class="niche-highlight__text">Изберете кога започва и свършва поканата. За куриер можете да изпратите бърза покана с валидност от 15 минути до 24 часа.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Без прекъсвания през деня</h2><p class="niche-highlight__text">Пропуснете обажданията с молба да отворите портата, докато сте на среща, шофирате или сте заети. Изпратете поканата предварително.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Често задавани въпроси</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Как да изпратя покана?</summary><div class="seo-faq__answer"><p dir="ltr">В приложението плъзнете портата надясно, за да отворите Quick Access. Изпратете поканата като връзка, например на WhatsApp. Вашият гост го получава за секунди.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Трябва ли моят гост да инсталира приложението?</summary><div class="seo-faq__answer"><p dir="ltr">да Гостите инсталират WIFIGATE, за да използват защитения, криптиран протокол за достъп. Няма регистрация: те продължават като гост и отварят входа от телефона си, когато пристигнат.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Колко време е валидна една покана?</summary><div class="seo-faq__answer"><p dir="ltr">За обикновена покана вие избирате кога започва и приключва достъпът. Бърза покана, например за куриер, започва веднага и е валидна от 15 минути до 24 часа.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Кой може да изпраща покани?</summary><div class="seo-faq__answer"><p dir="ltr">Администратори и потребители, които администраторът е упълномощил да канят гости.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Мога ли да отменя покани?</summary><div class="seo-faq__answer"><p dir="ltr">да Потребителят може да отмени всички покани, които е изпратил наведнъж. Администраторът може да отмени поканите, изпратени от всеки потребител.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

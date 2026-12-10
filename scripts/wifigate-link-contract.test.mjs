@@ -60,7 +60,7 @@ test("missing or damaged locale JSON retains every English fallback field", () =
 });
 
 test("both invitation page variants render localized actions and copy errors in every target language", () => {
-  for (const { code } of SITE_LANGUAGES.filter(({ code }) => !["en", "he"].includes(code))) {
+  for (const { code } of SITE_LANGUAGES.filter(({ code }) => code !== "en")) {
     const copy = wifigateLinkLocales[code];
     for (const route of ["wifigate-link", "wifigate-api"]) {
       const html = readFileSync(new URL(`../${code.toLowerCase()}/${route}/index.html`, import.meta.url), "utf8");
@@ -68,7 +68,7 @@ test("both invitation page variants render localized actions and copy errors in 
       assert.ok(match, `${code}/${route}: the page has a locale dictionary`);
       const data = JSON.parse(match[1]);
       assert.equal(data.copyButton, copy.copyButton, `${code}/${route}: the share action uses local copy`);
-      assert.equal(data.copyError, invitationCopyErrors[code], `${code}/${route}: failures use local copy`);
+      assert.equal(data.copyError, copy.copyError ?? invitationCopyErrors[code], `${code}/${route}: failures use local copy`);
       assert.notEqual(data.statusMissing, wifigateLinkLocales.en.statusMissing, `${code}/${route}: missing details do not fall back to English`);
     }
   }

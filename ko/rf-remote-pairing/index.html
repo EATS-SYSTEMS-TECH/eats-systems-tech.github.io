@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="리모컨은 사다리가 아니라 휴대폰에서 관리합니다. 번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요.">
+  <meta name="description" content="몇 가지 간단한 단계를 통해 리모컨을 페어링하세요. 앱에서 직접 리모컨을 설정하세요.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ko/rf-remote-pairing/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ko/rf-remote-pairing/">
   <meta property="og:title" content="RF 리모컨 디지털 등록 | WIFIGATE">
-  <meta property="og:description" content="리모컨은 사다리가 아니라 휴대폰에서 관리합니다. 번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요.">
+  <meta property="og:description" content="몇 가지 간단한 단계를 통해 리모컨을 페어링하세요. 앱에서 직접 리모컨을 설정하세요.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RF 리모컨 디지털 등록 | WIFIGATE">
-  <meta name="twitter:description" content="리모컨은 사다리가 아니라 휴대폰에서 관리합니다. 번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요.">
+  <meta name="twitter:description" content="몇 가지 간단한 단계를 통해 리모컨을 페어링하세요. 앱에서 직접 리모컨을 설정하세요.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ko/rf-remote-pairing/#webpage",
       "url": "https://wifigate.io/ko/rf-remote-pairing/",
       "name": "RF 리모컨 디지털 등록 | WIFIGATE",
-      "description": "리모컨은 사다리가 아니라 휴대폰에서 관리합니다. 번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요.",
+      "description": "몇 가지 간단한 단계를 통해 리모컨을 페어링하세요. 앱에서 직접 리모컨을 설정하세요.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,48 @@
           "position": 2,
           "name": "RF 리모컨 디지털 등록",
           "item": "https://wifigate.io/ko/rf-remote-pairing/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ko/rf-remote-pairing/#faq",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ko/rf-remote-pairing/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "리모컨을 어떻게 페어링하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리자가 앱에서 60초 동안 페어링 창을 열고 리모컨의 버튼을 누릅니다. 컨트롤러에 리모컨이 등록되면 그 리모컨으로 출입구를 열 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리모컨은 몇 개까지 페어링할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하나. 새 리모컨을 페어링하면 이미 저장된 리모컨이 대체됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 리모컨이 호환되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "433.92MHz에서 작동하는 리모컨."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리모컨을 분실하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리자가 앱에서 등록된 리모컨을 삭제합니다. 삭제 후에는 기존 리모컨으로 출입구를 열 수 없습니다."
+          }
         }
       ]
     }
@@ -334,7 +376,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="rf" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/rf-still.svg?v=7faa43fb1628" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="앱에서 직접 리모컨을 설정하세요." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/rf-start.svg?v=b11c9819c1da"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +401,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">RF 리모컨 디지털 등록</p>
-          <h1 id="niche-title" class="niche-hero__title">리모컨은 사다리가 아니라 휴대폰에서 관리합니다.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">번거로운 수동 등록 작업 없이 플랫폼에서 RF 리모컨을 설정하고 관리하세요.</p>
+          <h1 id="niche-title" class="niche-hero__title">몇 가지 간단한 단계를 통해 리모컨을 페어링하세요.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">앱에서 직접 리모컨을 설정하세요.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ko/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">문의하기</a><a id="niche-hero-shop" href="/ko/shop/" class="btn btn--ghost niche-hero__btn-secondary">스토어로 이동</a></div>
 
         </div>
@@ -370,7 +412,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">휴대폰에서 리모컨 등록</h2><p class="niche-highlight__text">새 RF 리모컨을 앱에서 바로 추가하세요.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">모든 리모컨을 한곳에서</h2><p class="niche-highlight__text">어떤 리모컨이 등록되어 있는지 확인하고 플랫폼에서 관리하세요.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/keyless.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">수동 프로그래밍이 필요 없습니다</h2><p class="niche-highlight__text">외워야 할 버튼 순서도, 새 리모컨마다 반복하는 번거로운 절차도 없습니다.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">앱에서 페어링 시작</h2><p class="niche-highlight__text">학습 시작을 탭하세요. 컨트롤러는 리모콘의 신호를 기다립니다.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/remote.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">리모컨의 버튼을 누르세요</h2><p class="niche-highlight__text">60초 이내에 컨트롤러 근처에 있는 리모컨의 버튼을 누르세요.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">리모컨 저장</h2><p class="niche-highlight__text">원격 저장을 탭하세요. 이제 리모컨으로 입구를 열 수 있습니다.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">자주 묻는 질문</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">리모컨을 어떻게 페어링하나요?</summary><div class="seo-faq__answer"><p dir="ltr">관리자가 앱에서 60초 동안 페어링 창을 열고 리모컨의 버튼을 누릅니다. 컨트롤러에 리모컨이 등록되면 그 리모컨으로 출입구를 열 수 있습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">리모컨은 몇 개까지 페어링할 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">하나. 새 리모컨을 페어링하면 이미 저장된 리모컨이 대체됩니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">어떤 리모컨이 호환되나요?</summary><div class="seo-faq__answer"><p dir="ltr">433.92MHz에서 작동하는 리모컨.</p></div></details><details class="seo-faq__item"><summary dir="ltr">리모컨을 분실하면 어떻게 되나요?</summary><div class="seo-faq__answer"><p dir="ltr">관리자가 앱에서 등록된 리모컨을 삭제합니다. 삭제 후에는 기존 리모컨으로 출입구를 열 수 없습니다.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

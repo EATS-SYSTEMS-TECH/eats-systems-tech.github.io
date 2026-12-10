@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="손님이 오는 중입니다. 출입 권한은 이미 손님에게 있습니다. 택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다.">
+  <meta name="description" content="손님이 오시나요? 액세스가 준비되었습니다. 탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ko/quick-guest-invite/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ko/quick-guest-invite/">
   <meta property="og:title" content="빠른 게스트 초대 | WIFIGATE">
-  <meta property="og:description" content="손님이 오는 중입니다. 출입 권한은 이미 손님에게 있습니다. 택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다.">
+  <meta property="og:description" content="손님이 오시나요? 액세스가 준비되었습니다. 탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="빠른 게스트 초대 | WIFIGATE">
-  <meta name="twitter:description" content="손님이 오는 중입니다. 출입 권한은 이미 손님에게 있습니다. 택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다.">
+  <meta name="twitter:description" content="손님이 오시나요? 액세스가 준비되었습니다. 탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ko/quick-guest-invite/#webpage",
       "url": "https://wifigate.io/ko/quick-guest-invite/",
       "name": "빠른 게스트 초대 | WIFIGATE",
-      "description": "손님이 오는 중입니다. 출입 권한은 이미 손님에게 있습니다. 택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다.",
+      "description": "손님이 오시나요? 액세스가 준비되었습니다. 탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "빠른 게스트 초대",
           "item": "https://wifigate.io/ko/quick-guest-invite/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ko/quick-guest-invite/#faq",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ko/quick-guest-invite/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "초대장을 어떻게 보내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "앱에서 게이트를 오른쪽으로 스와이프하여 Quick Access를 엽니다. 예를 들어 WhatsApp에서 링크로 초대를 보냅니다. 귀하의 손님은 몇 초 안에 그것을 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "게스트가 앱을 설치해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 게스트는 안전하게 암호화된 통신을 사용하기 위해 WIFIGATE 앱을 설치합니다. 회원 가입 없이 게스트로 진행한 뒤, 도착하면 휴대폰으로 출입구를 열 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초대장은 언제까지 유효합니까?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 초대의 경우 액세스 시작 및 종료 시기를 선택합니다. 예를 들어 택배를 위한 빠른 초대는 즉시 시작되며 15분에서 24시간 동안 유효합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "누가 초대장을 보낼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리자 및 관리자가 게스트를 초대할 권한을 부여한 사용자입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초대를 취소할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예. 사용자는 자신이 보낸 모든 초대를 한 번에 취소할 수 있습니다. 관리자는 모든 사용자가 보낸 초대를 취소할 수 있습니다."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="guest" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/guest-still.svg?v=cb907636fe1a" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/guest-start.svg?v=0a0dda424655"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">빠른 게스트 초대</p>
-          <h1 id="niche-title" class="niche-hero__title">손님이 오는 중입니다.<br>출입 권한은 이미 손님에게 있습니다.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">택배 기사나 게스트에게 길 안내가 담긴 안전한 출입 초대를 몇 초 만에 보내세요. 전화하거나 리모컨을 빌려줄 필요도, 일일이 시간을 맞출 필요도 없습니다.</p>
+          <h1 id="niche-title" class="niche-hero__title">손님이 오시나요? 액세스가 준비되었습니다.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">탭 한 번으로 손님이나 택배기사를 초대하세요. 안내가 포함된 보안 액세스 초대를 받고 기다리지 않고 입장할 수 있습니다.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ko/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">문의하기</a><a id="niche-hero-shop" href="/ko/shop/" class="btn btn--ghost niche-hero__btn-secondary">스토어로 이동</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">한 번의 탭으로 초대</h2><p class="niche-highlight__text">손님이나 배달원에게 길 안내가 포함된 안전한 출입 초대를 몇 초 만에 보내세요.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">정해 둔 시간 동안만 출입</h2><p class="niche-highlight__text">초대는 선택한 시간 동안만 작동하고 이후에는 스스로 종료됩니다.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">전화도,<br>함께 쓰는 리모컨도 필요 없습니다</h2><p class="niche-highlight__text">손님은 자신의 휴대폰으로 엽니다. 아무도 게이트까지 내려갈 필요가 없고 리모컨을 주고받을 일도 없습니다.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/invite.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">예를 들어 WhatsApp에서 링크 보내기</h2><p class="niche-highlight__text">투숙객에게는 길 안내 링크가 제공됩니다. 그들은 WIFIGATE를 열고 인터콤 코드를 공유하는 사람 없이 임시 게스트 액세스를 받습니다.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">필요할 때만 액세스</h2><p class="niche-highlight__text">초대 시작 및 종료 시간을 선택합니다. 택배의 경우 15분~24시간 동안 유효한 빠른 초대장을 보낼 수 있습니다.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/phone.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">낮에는 방해가 되지 않습니다.</h2><p class="niche-highlight__text">회의 중이거나 운전 중이거나 바쁜 중에 문을 열어달라는 전화를 건너뛰세요. 초대장을 미리 보내세요.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">자주 묻는 질문</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">초대장을 어떻게 보내나요?</summary><div class="seo-faq__answer"><p dir="ltr">앱에서 게이트를 오른쪽으로 스와이프하여 Quick Access를 엽니다. 예를 들어 WhatsApp에서 링크로 초대를 보냅니다. 귀하의 손님은 몇 초 안에 그것을 받습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">게스트가 앱을 설치해야 하나요?</summary><div class="seo-faq__answer"><p dir="ltr">네. 게스트는 안전하게 암호화된 통신을 사용하기 위해 WIFIGATE 앱을 설치합니다. 회원 가입 없이 게스트로 진행한 뒤, 도착하면 휴대폰으로 출입구를 열 수 있습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">초대장은 언제까지 유효합니까?</summary><div class="seo-faq__answer"><p dir="ltr">일반 초대의 경우 액세스 시작 및 종료 시기를 선택합니다. 예를 들어 택배를 위한 빠른 초대는 즉시 시작되며 15분에서 24시간 동안 유효합니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">누가 초대장을 보낼 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">관리자 및 관리자가 게스트를 초대할 권한을 부여한 사용자입니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">초대를 취소할 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">예. 사용자는 자신이 보낸 모든 초대를 한 번에 취소할 수 있습니다. 관리자는 모든 사용자가 보낸 초대를 취소할 수 있습니다.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

@@ -34,7 +34,7 @@
   <link href="../../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../../js/utils.js?v=20260402a"></script>
@@ -44,9 +44,9 @@
 
   <script src="../../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="من دخل، ومتى؟ الجواب مسجَّل بالفعل. اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها.">
+  <meta name="description" content="من فتح المدخل ومتى؟ يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/ar/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/ar/access-history/">
   <meta property="og:title" content="سجل الوصول | WIFIGATE">
-  <meta property="og:description" content="من دخل، ومتى؟ الجواب مسجَّل بالفعل. اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها.">
+  <meta property="og:description" content="من فتح المدخل ومتى؟ يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="سجل الوصول | WIFIGATE">
-  <meta name="twitter:description" content="من دخل، ومتى؟ الجواب مسجَّل بالفعل. اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها.">
+  <meta name="twitter:description" content="من فتح المدخل ومتى؟ يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -221,7 +221,7 @@
       "@id": "https://wifigate.io/ar/access-history/#webpage",
       "url": "https://wifigate.io/ar/access-history/",
       "name": "سجل الوصول | WIFIGATE",
-      "description": "من دخل، ومتى؟ الجواب مسجَّل بالفعل. اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها.",
+      "description": "من فتح المدخل ومتى؟ يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا.",
       "inLanguage": "ar",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -255,6 +255,56 @@
           "position": 2,
           "name": "سجل الوصول",
           "item": "https://wifigate.io/ar/access-history/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/ar/access-history/#faq",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://wifigate.io/ar/access-history/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ماذا يسجل التاريخ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فهو يسجل من فتح المدخل ومتى وكيف: من التطبيق، باستخدام Auto Open، باستخدام جهاز التحكم عن بعد، باستخدام الزر الموجود على وحدة التحكم أو من خلال حدث مجدول. يتم تسجيل المحاولات المرفوضة أيضًا. بالنسبة لوصول الضيف، يعرض السجل أيضًا من أرسل الدعوة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني إيقاف سجل الوصول؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. يقرر المسؤول ما إذا كان سيُفعّل سجل الدخول. لا تُسجَّل عمليات الفتح عند إيقافه."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم من الوقت يتم الاحتفاظ بالتاريخ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يُحفَظ السجل في وحدة التحكم. تحتفظ وحدات التحكم الحالية بآخر 1,000 سجل، بما في ذلك أحداث النظام وعمليات الفتح. عند إضافة سجل جديد، يُحذف أقدم سجل تلقائياً."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "من يمكنه عرض سجل الوصول؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يمكن للمسؤولين فقط مشاهدته في التطبيق. باستخدام WIFIGATE Manager، يمكنهم أيضًا مشاهدته في المتصفح."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني تصفية السجل وتصديره؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. قم بالتصفية حسب نوع المستخدم أو الإجراء أو طريقة الفتح أو المحاولات المرفوضة، وقم بتصدير النتائج كملف CSV."
+          }
         }
       ]
     }
@@ -334,7 +384,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -359,8 +409,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">سجل الوصول</p>
-          <h1 id="niche-title" class="niche-hero__title">من دخل،<br>ومتى؟ الجواب مسجَّل بالفعل.</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">اطّلع على آخر عمليات الدخول، واحصل على صورة واضحة لاستخدام البوابة ومن دخل إليها.</p>
+          <h1 id="niche-title" class="niche-hero__title">من فتح المدخل ومتى؟</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">يسجل سجل الوصول المستخدم والوقت والجهاز لكل عملية فتح. يقرر المسؤول ما إذا كان سيتم الاحتفاظ بالسجل أم لا.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/ar/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">تواصل معنا</a><a id="niche-hero-shop" href="/ar/shop/" class="btn btn--ghost niche-hero__btn-secondary">انتقل إلى المتجر</a></div>
 
         </div>
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">كل دخول يُسجَّل</h2><p class="niche-highlight__text">اعرف من فتح، وأي مدخل، ومتى.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">السجل الحديث في متناول يدك</h2><p class="niche-highlight__text">ارجع إلى آخر عمليات الدخول كلما ظهر سؤال.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">صورة واضحة بلا تخمين</h2><p class="niche-highlight__text">اعرف كيف يُستخدم المدخل فعلًا، من آخر مرات الدخول إلى العادات اليومية.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">انظر كل افتتاح</h2><p class="niche-highlight__text">انظر من فتح المدخل ومتى وكيف.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">الوصول إلى التاريخ في جيبك</h2><p class="niche-highlight__text">الفتحات الأخيرة متوفرة في التطبيق.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">المشرف يقرر</h2><p class="niche-highlight__text">يعد الاحتفاظ بسجل الوصول أمرًا اختياريًا. ويمكن للمسؤول تشغيلها أو إيقاف تشغيلها في أي وقت.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">الأسئلة الشائعة</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="rtl">ماذا يسجل التاريخ؟</summary><div class="seo-faq__answer"><p dir="rtl">فهو يسجل من فتح المدخل ومتى وكيف: من التطبيق، باستخدام Auto Open، باستخدام جهاز التحكم عن بعد، باستخدام الزر الموجود على وحدة التحكم أو من خلال حدث مجدول. يتم تسجيل المحاولات المرفوضة أيضًا. بالنسبة لوصول الضيف، يعرض السجل أيضًا من أرسل الدعوة.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">هل يمكنني إيقاف سجل الوصول؟</summary><div class="seo-faq__answer"><p dir="rtl">نعم. يقرر المسؤول ما إذا كان سيُفعّل سجل الدخول. لا تُسجَّل عمليات الفتح عند إيقافه.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">كم من الوقت يتم الاحتفاظ بالتاريخ؟</summary><div class="seo-faq__answer"><p dir="rtl">يُحفَظ السجل في وحدة التحكم. تحتفظ وحدات التحكم الحالية بآخر 1,000 سجل، بما في ذلك أحداث النظام وعمليات الفتح. عند إضافة سجل جديد، يُحذف أقدم سجل تلقائياً.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">من يمكنه عرض سجل الوصول؟</summary><div class="seo-faq__answer"><p dir="rtl">يمكن للمسؤولين فقط مشاهدته في التطبيق. باستخدام WIFIGATE Manager، يمكنهم أيضًا مشاهدته في المتصفح.‏</p></div></details><details class="seo-faq__item"><summary dir="rtl">هل يمكنني تصفية السجل وتصديره؟</summary><div class="seo-faq__answer"><p dir="rtl">نعم. قم بالتصفية حسب نوع المستخدم أو الإجراء أو طريقة الفتح أو المحاولات المرفوضة، وقم بتصدير النتائج كملف CSV.‏</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->
