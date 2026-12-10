@@ -2,6 +2,8 @@
 // (/reservations/) and the Founder page (/dashboard/reservations/).
 // Product names stay in English in both languages.
 
+import { workspaceDictionary } from "./workspace-copy.js";
+
 export const productLines = Object.freeze([
   {
     id: "wifigate",
@@ -291,7 +293,7 @@ const copy = {
 };
 
 export function reservationsText(language) {
-  const text = copy[language === "he" ? "he" : "en"];
+  const text = workspaceDictionary(language, copy.he, copy.en);
 
   return (key, values = {}) =>
     text[key].replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ""));
@@ -319,7 +321,7 @@ export function formatDate(value, language) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return new Intl.DateTimeFormat(language === "he" ? "he-IL" : "en-GB", {
+  return new Intl.DateTimeFormat(({ he: "he-IL", en: "en-GB" })[language] ?? language, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);

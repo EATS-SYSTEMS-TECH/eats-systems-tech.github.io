@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // WIFIGATE's AutoOpenArt.tsx visual vocabulary: #146BFF, rounded 3px
 // strokes, pale pulse areas and context lines. Drawn as native SVG for web.
 const ns = "http://www.w3.org/2000/svg";
@@ -8,7 +9,7 @@ function svgNode(tag, attrs = {}, text) {
   return node;
 }
 export function managerTimingArt(method, values, language = "en") {
-  const he = language === "he", t = (h,e) => he ? h : e;
+  const he = language === "he", t = (h,e) => workspaceText(language, h, e);
   const svg = svgNode("svg", {viewBox:"0 0 420 132", role:"img", "aria-label":t("תרשים תזמון הפתיחה", "Opening timing diagram"), class:"manager-timing-art"});
   svg.append(svgNode("path", {d:"M20 94H400", fill:"none",stroke:"#cbd5e1","stroke-width":1.5,"stroke-dasharray":"3 6"}));
   const label = (x,y,text,blue=false) => svgNode("text", {x,y,"text-anchor":"middle",fill:blue?"#146BFF":"#64748b","font-size":12,"font-family":"Arial, sans-serif"},text);

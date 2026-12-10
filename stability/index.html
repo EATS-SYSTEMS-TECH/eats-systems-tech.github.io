@@ -34,7 +34,7 @@
   <link href="../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../js/utils.js?v=20260402a"></script>
@@ -44,7 +44,7 @@
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../js/line-hero-stability.js?v=20261116lh14"><script type="module" src="../js/line-hero.js?v=20261116lh14"></script>
   <meta name="description" content="When the network drops, the entrance still opens. We built WIFIGATE to be the most stable smart access control system. The direct connection to the device responds instantly and just as fast every time, with no remote-server lag and no dependence on network congestion or weak reception.">
   <meta name="robots" content="index, follow">
@@ -257,6 +257,40 @@
           "item": "https://wifigate.io/stability/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/stability/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wifigate.io/stability/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if my phone battery dies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can get in with an RF remote paired to the controller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I install the controller outdoors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in a sheltered location. The controller comes in an ABS enclosure. For outdoor installation, protect it from rain and direct sunlight or place it inside a sealed electrical cabinet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the Wi-Fi network goes down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opening from your phone still works at the entrance because it doesn't use Wi-Fi. On WIFIGATE Manager, if you've saved more than one network, the controller switches to the next one automatically."
+          }
+        }
+      ]
     }
   ]
 }
@@ -378,7 +412,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Frequently asked questions</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">What if my phone battery dies?</summary><div class="seo-faq__answer"><p dir="ltr">You can get in with an RF remote paired to the controller.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Can I install the controller outdoors?</summary><div class="seo-faq__answer"><p dir="ltr">Yes, in a sheltered location. The controller comes in an ABS enclosure. For outdoor installation, protect it from rain and direct sunlight or place it inside a sealed electrical cabinet.</p></div></details><details class="seo-faq__item"><summary dir="ltr">What if the Wi-Fi network goes down?</summary><div class="seo-faq__answer"><p dir="ltr">Opening from your phone still works at the entrance because it doesn't use Wi-Fi. On WIFIGATE Manager, if you've saved more than one network, the controller switches to the next one automatically.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

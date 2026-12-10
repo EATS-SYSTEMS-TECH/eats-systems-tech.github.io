@@ -50,7 +50,7 @@ const hebrewLocationHeadlines = {
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 
 test("The general-use controller shows its confirmed capacity and the ordinary optional plans", () => {
-  for (const [locale, limits] of [["en", ["20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
+  for (const [locale, limits] of [["en", ["For general use", "20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
     const $ = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
     assert.equal($("h1").text(), names["wifigate-999"]);
     assert.deepEqual($(".shop-product-info__limits span").map((_, item) => $(item).text()).get(), limits);
@@ -60,33 +60,24 @@ test("The general-use controller shows its confirmed capacity and the ordinary o
   }
 });
 
-test("The general-use controller retains its scope and its Hebrew card uses the shared line layout", () => {
+test("The general-use controller retains its scope and shares the Hebrew layout in English", () => {
   const versions = [
-    ["en", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
-    ["he", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
+    ["en", "For general use", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
+    ["he", "לשימוש כללי", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
   ];
-  for (const [locale, summary, exception] of versions) {
+  for (const [locale, usage, summary, exception] of versions) {
     const catalog = cheerio.load(getShopPageContent(locale).main);
     const detail = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
     const card = catalog('.shop-product-card[data-product="wifigate-999"]');
-    const scopes = [detail(".shop-all-in-one-summary")];
-    if (locale === "en") {
-      assert.equal(card.find(".shop-product-card__category").text(), "For general use");
-      assert.equal(detail(".shop-product-info__category").text(), "For general use");
-      scopes.push(card.find(".shop-all-in-one-summary"));
-      assert.equal(card.find(".shop-product-card__facts.shop-checklist > span").length, 2);
-    } else {
-      assert.equal(card.find(".shop-product-card__description--usage + .shop-product-card__facts").prev().text(), "לשימוש כללי");
-      assert.equal(card.find(".shop-product-card__category, .shop-all-in-one-summary, .shop-product-card__facts.shop-checklist").length, 0);
+    assert.equal(card.find(".shop-product-card__description--usage + .shop-product-card__facts").prev().text(), usage);
+    assert.equal(card.find(".shop-product-card__category, .shop-all-in-one-summary, .shop-product-card__facts.shop-checklist").length, 0);
+    if (locale === "he") {
       assert.deepEqual(card.find(".shop-product-card__facts > span").map((_, item) => catalog(item).text()).get(), ["20 מנהלים", "999 משתמשים"]);
-      assert.equal(detail(".shop-product-info__category, .shop-product-info__headline").length, 0);
     }
-    for (const scope of scopes) {
-      assert.equal(scope.clone().children().remove().end().text(), summary);
-      assert.equal(scope.children("span").text(), locale === "en" ? exception : "");
-    }
+    assert.equal(detail(".shop-product-info__category, .shop-product-info__headline").length, 0);
+    assert.equal(detail(".shop-all-in-one-summary").text(), summary);
     const note = detail(".shop-product-info__description + .shop-all-in-one-exception");
-    assert.equal(note.text(), locale === "he" ? `* ${exception}` : "");
+    assert.equal(note.text(), `* ${exception}`);
     const benefits = detail(".shop-product-info__benefits.shop-checklist > li");
     if (locale === "he") {
       assert.deepEqual(benefits.map((_, item) => detail(item).text()).get(), [
@@ -96,11 +87,19 @@ test("The general-use controller retains its scope and its Hebrew card uses the 
         "תשלום חד־פעמי, דמי מנוי לא חובה.",
         "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
       ]);
-      assert.ok(detail(".shop-product-info__benefits + #shop-local-opening-note").length);
     } else {
-      assert.equal(benefits.length, 4);
+      assert.equal(benefits.length, 5);
     }
+    assert.ok(detail(".shop-product-info__benefits + #shop-local-opening-note").length);
   }
+});
+
+test("The English Sensitive area description preserves the Hebrew qualifications and uses a same-language security link", () => {
+  const $ = cheerio.load(getShopPageContent("en", "wifigate-sensitive-area").main);
+  const benefits = $(".shop-product-info__benefits");
+  assert.match(benefits.text(), /without cloud services, apart from a one-time account verification/);
+  assert.match(benefits.text(), /Scheduled locking prevents opening from the app/);
+  assert.equal(benefits.find("a").attr("href"), "/security-privacy/");
 });
 
 async function assertLocalTarget(reference, pageUrl, label) {
@@ -123,7 +122,9 @@ function assertOrderControls($, main, locale, product) {
   const stock = main.find(".shop-sold-out");
   assert.equal(stock.length, !product || soldOut ? 1 : 0, "Only Roller shutter is sold out");
   if (stock.length) {
-    assert.equal(stock.text(), locale === "he" ? "אזל מהמלאי" : "Sold out");
+    assert.ok(stock.text().trim());
+    if (locale === "he" || locale === "en") assert.equal(stock.text(), locale === "he" ? "אזל מהמלאי" : "Sold out");
+    else assert.notEqual(stock.text(), "Sold out");
     assert.equal(stock.closest(`[data-product='${shutter}']`).length, 1);
   }
   assert.equal(main.find(".shop-stock").length, 0, "No waitlist label: orders go to WhatsApp");
@@ -150,10 +151,10 @@ function assertOrderControls($, main, locale, product) {
     offerPlans ? ["", "rf"] : [], "Available online product pages offer remote support, without it by default");
   if (offerPlans) {
     assert.equal(main.find("[data-shop-rf] input:checked").attr("value"), "", "Without remote support is chosen by default");
-    assert.match(main.find("[data-shop-rf]").text(), /433\.92MHz/);
+    assert.match(main.find("[data-shop-rf]").text(), /433\.92/);
   }
   assert.equal(main.find(".shop-product-info__note").length, offline.has(product) ? 1 : 0, "The offline line explains why it has no plans");
-  if (offline.has(product)) assert.match(main.find(".shop-product-info__note").text(), /Offline/);
+  if (offline.has(product)) assert.ok(main.find(".shop-product-info__note").text().trim());
   assert.doesNotMatch(main.text(), REMOVED_CLAIMS, "No IP67 or fingerprint claim in the shop");
   if (hostHidden) assert.doesNotMatch(main.text(), /WIFIGATE Host/, "The hidden plan is absent from shop copy");
   carts.each((_, element) => {
@@ -200,7 +201,7 @@ function assertOrderControls($, main, locale, product) {
         "ניהול אירועים ואוטומציות",
       ]);
     }
-    assert.match(main.find("[data-business='manager'] .shop-business-card__segments span").last().text(), locale === "he" ? /ועוד/ : /And more/);
+    assert.ok(main.find("[data-business='manager'] .shop-business-card__segments span").last().text().trim());
     main.find(".shop-actions").each((_, element) => {
       const action = $(element).children().first();
       assert.ok(action.is($(element).closest(`[data-product='${shutter}']`).length ? ".shop-sold-out" : ".shop-actions__cart"));
@@ -222,10 +223,13 @@ test("shop renderer provides usable catalog and product content before any JavaS
       const content = getShopPageContent(locale, product);
       const $ = cheerio.load(`<main>${content.main}</main>`);
       const main = $("main");
-      assert.equal(content.contentLang, locale === "he" ? "he" : "en");
+      assert.equal(content.contentLang, locale);
       assert.ok(content.title.trim() && content.description.trim());
       assert.equal(main.find("h1").length, 1);
       assert.equal(main.find("script").length, 0, "Product information and links are server-rendered HTML");
+      if (!["en", "he"].includes(locale)) {
+        assert.notEqual(content.description, getShopPageContent("en", product).description, `${locale}: body and metadata must not fall back to English`);
+      }
       assert.equal(main.find(".shop-product-card").length, product ? 0 : products.length);
       if (!product) assert.equal(main.find(`[data-business='manager'] .shop-actions__details[href='${locale === "en" ? "" : `/${locale.toLowerCase()}`}/wifigate-manager/']`).length, 1);
       assertOrderControls($, main, locale, product);
@@ -242,8 +246,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const html = await readFile(path.join(root, pathname.slice(1), "index.html"), "utf8");
       const $ = cheerio.load(html);
       const main = $("main.shop-main");
-      const contentLang = locale === "he" ? "he" : "en";
-      const contentDir = locale === "he" ? "rtl" : "ltr";
+      const contentDir = ["he", "ar"].includes(locale) ? "rtl" : "ltr";
       assert.equal(main.length, 1);
       const shopStyles = $("link[rel='stylesheet'][href*='/css/shop.css']");
       assert.equal(shopStyles.length, 1);
@@ -260,8 +263,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
       assert.equal($("html").attr("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
       for (const content of [main, main.find(".shop-main__content"), ...(product ? [main.find(".shop-product-detail")] : [])]) {
         assert.equal(content.length, 1);
-        assert.equal(content.attr("lang"), contentLang, "Fallback content declares its actual language");
-        assert.equal(content.attr("dir"), contentDir, "English fallback retains readable LTR layout inside RTL pages");
+        assert.equal(content.attr("lang"), locale, "Product content declares its own locale");
+        assert.equal(content.attr("dir"), contentDir, "Product content follows the direction of its language");
       }
       assert.equal($("h1").length, 1);
       assert.ok(main.find("h1").text().trim());
@@ -276,19 +279,20 @@ for (const { code: locale } of SITE_LANGUAGES) {
       assert.ok($("title").text().trim());
       assert.ok($("meta[name='description']").attr("content")?.trim());
       assert.equal($("link[rel='canonical']").length, 1);
-      assert.equal($("link[rel='canonical']").attr("href"), origin + routePath(contentLang, product),
-        "Untranslated catalog variants consolidate into the actual English content");
+      assert.equal($("link[rel='canonical']").attr("href"), origin + routePath(locale, product));
       for (const name of ["robots", "googlebot"]) {
         const tokens = $("meta[name='" + name + "']").attr("content")?.split(/\s*,\s*/).sort();
         assert.deepEqual(tokens, ["follow", "index"], "The public catalog is eligible for search while checkout stays disabled");
       }
       const alternates = $("link[rel='alternate'][hreflang]");
-      assert.equal(alternates.length, 3, "Only translated English and Hebrew content participates in hreflang");
+      assert.equal(alternates.length, locale === "he" ? 3 : SITE_LANGUAGES.length + 1);
       assert.equal(new Set(alternates.map((_, element) => $(element).attr("hreflang")).get()).size, alternates.length);
       assert.equal($("link[hreflang='x-default']").attr("href"), origin + routePath("en", product));
       for (const code of ['en', 'he']) assert.equal($("link[hreflang='" + code + "']").attr("href"), origin + routePath(code, product));
       for (const { code } of SITE_LANGUAGES) {
-        if (!['en', 'he'].includes(code)) assert.equal($("link[hreflang='" + hrefLang(code) + "']").length, 0);
+        if (locale !== "he" || ["en","he"].includes(code)) {
+          assert.equal($("link[hreflang='" + (code === "pt" ? "pt-PT" : hrefLang(code)) + "']").attr("href"), origin + routePath(code, product));
+        }
         const languageLink = $(".language-selector__option[data-lang='" + code + "']");
         assert.equal(languageLink.length, 1);
         assert.equal(languageLink.attr("href"), routePath(code, product), "Changing language preserves the selected product");
@@ -315,7 +319,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const divider = shutters.children().first();
         assert.ok(divider.is(".shop-divider"), "A divider opens the shutter section");
         assert.equal(divider.find("h2#shop-shutters-title").length, 1);
-        assert.match(divider.find("h2").text(), locale === "he" ? /לתריסי גלילה בעסקים/ : /For business roller shutters/);
+        assert.ok(divider.find("h2").text().trim());
         assert.deepEqual(shutters.find(".shop-product-card").map((_, element) => $(element).attr("data-product")).get(), ["wifigate-roller-shutter"]);
         assert.ok(shutters.nextAll("section.shop-business").length, "The subscriptions follow the shutter section");
       }
@@ -377,12 +381,16 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const headline = detail.find(".shop-product-info__headline").text().trim();
         const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;
         if (location) assert.equal(headline, location);
-        else if (locale === "he" && product === "wifigate-999") assert.equal(headline, "");
+        else if (product === "wifigate-999") assert.equal(headline, "");
         else assert.ok(headline, "The product page has the line headline");
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
-        const usageFact = locale === "he" && product === "wifigate-999" ? 1 : 0;
+        const usageFact = product === "wifigate-999" ? 1 : 0;
         assert.equal(detail.find(".shop-product-info__limits span").length, factCount(product) + usageFact, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
+        if (product === "wifigate-sensitive-area") {
+          assert.equal(detail.find(".shop-product-info__benefits a").attr("href"),
+            `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/security-privacy/`);
+        }
         const gallery = detail.find(".shop-product-gallery");
         const zoom = detail.find("[data-shop-zoom]");
         assert.equal(gallery.length, 1);
@@ -437,11 +445,11 @@ for (const { code: locale } of SITE_LANGUAGES) {
   }
 }
 
-test('sitemap includes the translated catalog and all product pages without English fallback duplicates', async () => {
+test('sitemap includes every translated catalog and product page', async () => {
   const xml = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   for (const {code} of SITE_LANGUAGES) for (const product of routes) {
-    assert.equal(urls.includes(origin + routePath(code, product)), ['en', 'he'].includes(code));
+    assert.ok(urls.includes(origin + routePath(code, product)));
   }
   for (const {code} of SITE_LANGUAGES) assert.equal(urls.includes(origin + routePath(code, "wifigate")), false, "The retired product page leaves the sitemap");
   assert.ok(!urls.some(url => url.endsWith("/shop/wifigate-999/")), "The old ALL address leaves the sitemap");

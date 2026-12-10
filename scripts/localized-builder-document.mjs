@@ -204,13 +204,14 @@ function setLanguageSelector($, options, locale, key) {
 export function updateSharedHeader($, data, locale, key) {
   if (!$('.site-header').length) return;
   const copy = data.homepageCopies[locale].navigation, home = buildPagePath(locale), prefix = buildAssetPrefix(locale, key);
+  const translatedCart = !data.protectedLocaleRoutes?.has(key) ? data.shopHeader?.(locale) : undefined;
   const menu = $('.topbar-nav').empty();
   for (const item of SITE_NAVIGATION) {
     const link = $('<a>').addClass('nav-link nav__link').attr('href', item.pageKey ? buildPagePath(locale, item.pageKey) : home + '#' + item.hash);
     if (item.key === 'contact') link.addClass('nav__contact-link');
     if (item.key === 'shop') link.addClass('nav__shop-link');
-    setLocalizedText($, link, item.key === 'shop' ? locale === 'he' ? 'חנות' : 'Shop' : copy[item.key], locale);
-    if (item.key === 'shop' && locale !== 'he') link.attr('lang', 'en');
+    setLocalizedText($, link, item.key === 'shop' ? translatedCart?.shop ?? (locale === 'he' ? 'חנות' : 'Shop') : copy[item.key], locale);
+    if (item.key === 'shop' && locale !== 'he' && !translatedCart) link.attr('lang', 'en');
     if (!item.children) { menu.append(link); continue; }
     // A disclosure group, not an ARIA menu: the product links follow the
     // section link in the tab order and the panel opens while the group is
@@ -250,18 +251,23 @@ export function updateSharedHeader($, data, locale, key) {
   $('#account-button').attr('aria-label', account.menu);
   $('.site-account__identity, .site-account__menu').attr('dir', isRtl(locale) ? 'rtl' : 'ltr');
   for (const [selector, value] of [['.site-account__label', account.signedInAs], ['[data-account-dashboard]', account.dashboard], ['[data-account-sign-out]', account.signOut]]) setLocalizedText($, $(selector), value, locale);
-  $('[data-account-dashboard]').attr('href', locale === 'he' ? '/dashboard/?lang=he' : '/dashboard/');
+  $('[data-account-dashboard]').attr('href', locale === 'en' || !translatedCart && locale !== 'he' ? '/dashboard/' : `/dashboard/?lang=${locale}`);
   const hebrew = locale === 'he';
-  const cart = hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'אשמח לשמוע פרטים ב־WhatsApp', 'פרטי העגלה יישלחו כהודעה ל־WhatsApp Business שלנו, והצוות ימשיך איתכם את ההזמנה.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', "I'd like to hear more on WhatsApp", 'Your cart is sent as a message to our WhatsApp Business, and our team continues your order there.', 'Confirmed with our team'];
+  const cart = translatedCart?.cart ?? (hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'אשמח לשמוע פרטים ב־WhatsApp', 'פרטי העגלה יישלחו כהודעה ל־WhatsApp Business שלנו, והצוות ימשיך איתכם את ההזמנה.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', "I'd like to hear more on WhatsApp", 'Your cart is sent as a message to our WhatsApp Business, and our team continues your order there.', 'Confirmed with our team']);
   $('.site-cart__trigger').attr('aria-label', cart[0]);
   $('#site-cart-title').text(cart[1]); $('.site-cart__close').attr('aria-label', cart[2]);
   ['.site-cart__empty', '.site-cart__subtotal span', '.site-cart__checkout', '.site-cart__note'].forEach((selector, index) => $(selector).text(cart[index + 3])); $('.site-cart__subtotal strong').text(cart[7]);
-  $('.site-cart__drawer').attr('data-cart-copy', JSON.stringify({ trigger: cart[0], remove: hebrew ? 'הסרת פריט' : 'Remove item', decrease: hebrew ? 'הפחתת כמות' : 'Decrease quantity', increase: hebrew ? 'הגדלת כמות' : 'Increase quantity' }));
-  if (!hebrew) $('.site-cart__drawer').attr('lang', 'en');
+  $('.site-cart__drawer').attr('data-cart-copy', JSON.stringify({ trigger: cart[0],
+    remove: translatedCart?.remove ?? (hebrew ? 'הסרת פריט' : 'Remove item'),
+    decrease: translatedCart?.decrease ?? (hebrew ? 'הפחתת כמות' : 'Decrease quantity'),
+    increase: translatedCart?.increase ?? (hebrew ? 'הגדלת כמות' : 'Increase quantity'),
+    ...(translatedCart ? { runtime: translatedCart.runtime } : {}),
+  }));
+  if (!hebrew && !translatedCart) $('.site-cart__drawer').attr('lang', 'en');
   $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261118uniform1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=20261114hover1">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);
-  const cartVersion = '20261209rf1';
+  const cartVersion = translatedCart ? '20261210locales1' : '20261209rf1';
   $('body').append(`<script type="module" src="${prefix}js/site-cart.js?v=${cartVersion}"></script>`);
 }
 

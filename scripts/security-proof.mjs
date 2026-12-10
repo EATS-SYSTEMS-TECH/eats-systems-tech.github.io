@@ -8,6 +8,31 @@ export const SECURITY_PROOF_PAGE_KEY = "security-privacy";
 export const SECURITY_PROOF_STYLE_VERSION = "20261207a11y";
 
 export const SECURITY_PROOF_COPY = Object.freeze({
+  en: Object.freeze({
+    eyebrow: "Did you know?",
+    title: "WIFIGATE is designed to resist modern hacking tools.",
+    layersTitle: "4 layers of protection",
+    layersText: "Four layers protect each manual opening from the app against reading, forgery or copying.",
+    layers: Object.freeze([
+      Object.freeze({ icon: "controller", title: "Controller authentication", text: "The app checks that it's connected to your controller." }),
+      Object.freeze({ icon: "lock", title: "Encryption", text: "The command is encrypted in transit." }),
+      Object.freeze({ icon: "phone", title: "Phone authentication", text: "The controller accepts commands only from an authorized phone." }),
+      Object.freeze({ icon: "replay", title: "Protection against copying", text: "A copied opening command cannot be used again." }),
+    ]),
+    standardTitle: "International encryption standards",
+    standardText: "The system uses established NIST algorithms, which are also widely used in finance and government.",
+    testTitle: "We put that protection to the test.",
+    testText: "Our experts tested manual opening from the app against these tools used to copy or manipulate access commands:",
+    tools: Object.freeze([
+      Object.freeze({ name: "Flipper Zero", detail: "with expansion module" }),
+      Object.freeze({ name: "HackRF One", detail: "" }),
+      Object.freeze({ name: "Ubertooth One", detail: "" }),
+      Object.freeze({ name: "nRF52840", detail: "" }),
+    ]),
+    result: "Protected",
+    outcome: "Opening from the app withstood every attempt.",
+    note: "* This section does not cover use of the backup RF remote.",
+  }),
   he: Object.freeze({
     eyebrow: "הידעת?",
     title: "WIFI GATE נבנה לעמוד מול כלי פריצה מודרניים.",

@@ -2,47 +2,104 @@
 // The WIFIGATE Manager page (/wifigate-manager/) in English: title, description and body.
 
 export default {
-  "metaTitle": "Manage Every Site From One Dashboard | WIFIGATE Manager",
-  "metaDescription": "Control every WIFIGATE gate, door and roller shutter in your organization from one web dashboard, from anywhere in the world. $1.90 per system per month.",
+  "metaTitle": "Easy Access for All Your Buildings | WIFIGATE Manager",
+  "metaDescription": "Give residents automatic entry and send guests access links instead of sharing an intercom code. Manage every building from one dashboard. $1.90 per system per month.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "All your systems, from anywhere in the world",
-      "lead": "WIFIGATE Manager brings every gate, door, parking barrier and roller shutter in your organization into one web dashboard. Manage users, permissions and history across all your sites, from any browser.",
+      "title": "Automatic entry for every resident, across all your buildings",
+      "lead": "WIFIGATE Manager gives property managers and residents' associations one place to manage every building entrance. Residents get in without stopping, and guests get a temporary access link in one tap instead of the intercom code.",
       "ctaPrimary": "Talk to us",
-      "note": "For residential buildings, offices, sports facilities and parking facilities."
+      "note": "For maintenance companies, property managers and residents' associations."
     },
+    "spotlights": [
+      {
+        "page": "auto-open",
+        "eyebrow": "Auto Open",
+        "title": "The entrance opens when residents arrive",
+        "text": "The door or gate opens automatically. Your phone stays in your pocket, with no remote or code to reach for.",
+        "link": "Explore Auto Open"
+      },
+      {
+        "page": "quick-guest-invite",
+        "eyebrow": "Guest invitations",
+        "title": "Keep the intercom code with your residents",
+        "points": [
+          "Send couriers and guests a link in one tap, for example on WhatsApp",
+          "The link includes temporary access, directions and the building's location",
+          "Access expires automatically: quick invitations for couriers last from 15 minutes to 24 hours",
+          "There is no need to pass the code around to couriers, guests or service providers"
+        ],
+        "link": "Explore guest invitations"
+      },
+      {
+        "page": "login",
+        "eyebrow": "Straightforward management",
+        "title": "All your buildings on one dashboard",
+        "points": [
+          "Manage users, guests, scheduled events and access history in one place",
+          "Use the same clear, reliable interface across all your buildings",
+          "Manage access securely"
+        ],
+        "link": "Open the dashboard"
+      }
+    ],
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "Simple pricing for WIFIGATE Manager",
-      "subtitle": "Pay for the systems you manage, with a monthly minimum of one system. The WIFIGATE controller itself never needs a subscription.",
+      "title": "One price per entrance, across all your buildings",
+      "subtitle": "The WIFIGATE controller works fully without a subscription. You only need a subscription for systems you add to WIFIGATE Manager.",
       "badge": "One simple price",
       "systemsName": "Systems",
-      "systemsPer": "/ system / month",
-      "systemsRange": "Gate, Dual Control or roller shutter",
-      "systemsDesc": "Every active system on your dashboard, wherever it is.",
-      "systemsF1": "Each system counts once, even in several groups",
-      "systemsF2": "Groups are free: only their systems count",
-      "systemsF3": "Monthly minimum: $1.90, even with no linked system",
-      "systemsF4": "A system added mid-month is charged by days",
+      "systemsPer": "per system per month*",
+      "systemsRange": "Manage lobby doors, parking gates and electric shutters in one place.",
+      "systemsDesc": null,
+      "systemsF1": "Monthly pricing based on the number of systems",
+      "systemsF2": null,
+      "systemsF3": "If you add a system mid-month, you pay only for the days it was linked",
+      "systemsF4": "No minimum subscription term",
+      "systemsFootnote": "* Monthly minimum: $1.90, even when no system is linked under My systems.",
       "organizationsName": "Organizations",
-      "organizationsPer": "/ extra organization / month",
-      "organizationsRange": "First 3 organizations free",
-      "organizationsDesc": "Run separate buildings, clients or companies under one account.",
+      "organizationsPer": "per additional organization per month",
+      "organizationsRange": "Manage several buildings? Group them by area or client, with separate admins who can't access one another's organizations.",
+      "organizationsDesc": null,
       "organizationsF1": "3 free organizations in every account",
       "organizationsF2": "$1 per month for each additional organization",
-      "organizationsF3": "Organization admins do not pay",
+      "organizationsF3": null,
       "organizationsF4": "One account, one monthly invoice",
-      "exampleName": "Example",
+      "exampleName": null,
       "examplePer": "/ month",
-      "exampleRange": "10 systems · 5 organizations",
-      "exampleDesc": "10 systems × $1.90, plus 2 extra organizations × $1.",
+      "exampleRange": "10 buildings · 5 organizations",
+      "exampleDesc": "10 buildings with one entrance each × $1.90, plus 2 extra organizations × $1.",
       "exampleF1": "1 gate: $1.90 / month",
       "exampleF2": "A group of 2 gates and 1 Dual Control: $5.70",
       "exampleF3": "1 roller shutter: $1.90 / month",
-      "exampleF4": "Monthly estimate before tax",
+      "exampleF4": "Monthly estimate before VAT",
       "planCta": "Talk to us",
-      "note": "Prices in US dollars (USD), before tax. An active subscription has a minimum of $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, by days."
+      "note": "Prices are in US dollars (USD), before VAT. The minimum for an active subscription is $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, calculated by day."
+    },
+    "hierarchy": {
+      "eyebrow": "An example of organizations and systems",
+      "subtitle": "Here's how a property management company might organize its buildings and parking barriers in two cities:\nEach city is a separate organization with its own admins.",
+      "account": { "name": "Your account", "product": "WIFIGATE Manager", "count": "17 systems" },
+      "branches": [
+        { "kind": "organization", "name": "City 1", "tag": "Organization", "admins": "City 1 admins", "count": "12 systems", "systems": "bbbgbbbgbbbg" },
+        { "kind": "organization", "name": "City 2", "tag": "Organization", "admins": "City 2 admins", "count": "2 systems", "systems": "bg" },
+        { "kind": "none", "name": "No organization", "tag": "My systems", "scope": "Managed directly by you", "count": "3 systems", "systems": "bbg" }
+      ],
+      "legend": { "building": "Building entrance", "barrier": "Parking barrier" }
+    },
+    "calculator": {
+      "heading": "WIFIGATE Manager price calculator",
+      "lead": "Choose how many systems and organizations you have to see the monthly price.",
+      "systems": "Number of systems",
+      "organizations": "Number of organizations",
+      "organizationsNote": "The first 3 organizations are free",
+      "per": "per month, before VAT",
+      "systemsLine": "{n} systems × $1.90",
+      "minimumLine": "Monthly minimum: $1.90",
+      "freeOrganizations": "Organizations included at no charge",
+      "paidOrganizations": "{n} additional organizations × $1",
+      "cta": "Talk to us"
     },
     "audience": {
       "label": "Built for:",
@@ -53,31 +110,31 @@ export default {
     },
     "steps": {
       "eyebrow": "How it works",
-      "title": "From one controller to every site",
-      "subtitle": "Three steps, and everything is managed from one place.",
-      "s1t": "Connect your systems",
-      "s1x": "Export your WIFIGATE systems from the app to [[the dashboard on the WIFIGATE website]], which is linked to your account. The controllers connect over Wi‑Fi.",
-      "s2t": "Organize them your way",
-      "s2x": "Group gates, doors and roller shutters by building, site or organization.",
-      "s3t": "Manage from anywhere",
-      "s3x": "Grant and remove access, see history and open gates remotely, from any browser."
+      "title": "Three steps for each building",
+      "subtitle": "Start with one building, then add the rest the same way.",
+      "s1t": "Install a controller at the entrance",
+      "s1x": "Install a WIFIGATE controller at each building's gate, door or barrier and connect it to Wi-Fi.",
+      "s2t": "Add the buildings to your dashboard",
+      "s2x": "Export each system from the app to [[the dashboard on the WIFIGATE website]].",
+      "s3t": "Add residents",
+      "s3x": "Choose who can use Auto Open and who can invite guests. Set scheduled events and manage permissions, history and remote opening from a browser."
     },
     "benefits": {
-      "eyebrow": "Why WIFIGATE Manager",
-      "title": "Every entrance. One dashboard.",
-      "subtitle": "Everything an organization needs to run its access from one place.",
-      "b1t": "Every site in one view",
-      "b1x": "See all your buildings, gates and doors in one dashboard, wherever they are.",
-      "b2t": "Users and permissions",
-      "b2x": "Add users, decide who can open what and change it in seconds, for one system or a whole site.",
-      "b3t": "Full access history",
-      "b3x": "See who opened each entrance and when.",
-      "b4t": "Organizations and groups",
-      "b4x": "Group systems by building or client and give each organization its own admins.",
-      "b5t": "From anywhere in the world",
-      "b5x": "Manage from any browser on a computer, tablet or phone.",
-      "b6t": "Works with what you have",
-      "b6x": "Gates, Dual Control gates, entrance doors and roller shutters all connect to the same dashboard."
+      "eyebrow": "Why maintenance companies choose WIFIGATE Manager",
+      "title": "Easy entry at every building",
+      "subtitle": "Everything your team needs to make entry easier for residents across all your buildings.",
+      "b1t": "All your buildings in one place",
+      "b1x": "See every building at a glance from one dashboard.",
+      "b2t": "When a resident moves out, remove their access",
+      "b2x": "Grant or revoke access for residents and service providers in seconds, without changing the code for the whole building.",
+      "b3t": "Know who came in and when",
+      "b3x": "Each building has a full access history, which helps you investigate incidents and complaints.",
+      "b4t": "Let each building manage access without giving up control",
+      "b4x": "Appoint admins for each building, such as members of its residents' association. They see only their building, not billing details.",
+      "b5t": "Works without internet on site",
+      "b5x": "Phones open the entrance over Bluetooth, even when the building has no internet connection.",
+      "b6t": "Works with your existing equipment",
+      "b6x": "Connect a WIFIGATE controller to existing gates, entrance doors, parking barriers or shutters. It works alongside your existing intercom or access control system."
     },
     "secure": {
       "eyebrow": "Security",
@@ -91,22 +148,28 @@ export default {
       "i3x": "Each organization's admins manage only the systems they are responsible for."
     },
     "faq": {
-      "q1": "Which systems can I manage?",
-      "a1": "Gate, Dual Control and roller shutter systems, and groups of them. A roller shutter is operated only from the app, next to the shutter.",
-      "q2": "How do I connect my systems to the dashboard?",
-      "a2": "Sign in with the same account in the app and on the WIFIGATE website. In the app, export each system to WIFIGATE Manager while you are next to it, and connect its controller to Wi‑Fi (2.4GHz). The system then appears on your dashboard on the website.",
-      "q3": "Can I manage separate buildings or clients?",
-      "a3": "Yes. Each building, client or company gets its own organization under your account, with its own admins. Three organizations are included, and each additional one costs $1 per month.",
-      "q4": "Who can manage what?",
-      "a4": "Organization admins manage only the systems of their own organization, and they do not pay. They cannot see other organizations, your private systems or billing details.",
-      "q5": "What happens when there is no internet at the entrance?",
-      "a5": "Opening from the phone next to the entrance works over Bluetooth and does not depend on the internet, the service or the subscription.",
-      "q6": "Are commands secure?",
-      "a6": "Data and commands travel over encrypted connections between the dashboard, our servers and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
-      "q7": "How is the monthly charge calculated?",
-      "a7": "$1.90 per system per month, by days: a system added or removed mid-month is charged only for the days it was on your dashboard. One charge at the start of each month covers the previous month. Prices are in US dollars, before tax.",
-      "q8": "Is there a minimum charge?",
-      "a8": "Yes. An active subscription has a minimum of $1.90 per month, the price of one system, even with no linked system. The WIFIGATE controller itself never needs a subscription."
+      "q1": "How does a resident get Auto Open?",
+      "a1": "A building admin can enable Auto Open for a resident when inviting them.",
+      "q2": "Who can send guest invitations?",
+      "a2": "Admins and residents an admin has authorized to invite guests\nA quick invitation for a courier lasts from 15 minutes to 24 hours\nResidents can revoke invitations they sent; admins can revoke any invitation",
+      "q3": "Does a guest need to install the app?",
+      "a3": "Yes. Guests install the WIFIGATE app, open the link they received and use their phone to open the entrance when they arrive.",
+      "q4": "Which systems can I manage?",
+      "a4": "Gate, Dual Control and electric shutter systems, and groups of those systems. You can operate an electric shutter only from the app, while standing next to it.",
+      "q5": "Can I manage several buildings or clients?",
+      "a5": "Yes. Each area or client can have its own organization and admins. The first 3 organizations are free, and each additional organization costs $1 per month.",
+      "q6": "How many buildings can an organization have?",
+      "a6": "There's no limit to the number of buildings in an organization. You can add systems at any time.",
+      "q7": "What can a building's admins see?",
+      "a7": "Organization admins can only manage systems in their own organization.\n\nThey cannot see other organizations, your personal systems or your billing details.",
+      "q8": "What happens if the entrance has no internet connection?",
+      "a8": "Opening from your phone at the entrance works over Bluetooth and does not depend on internet access, the service or a subscription.",
+      "q9": "Are commands secure?",
+      "a9": "Data and commands travel over encrypted connections between the dashboard, our servers and the controller. Sign in to the dashboard with Google or Apple and a verification code.",
+      "q10": "How is the monthly charge calculated?",
+      "a10": "$1.90 per system per month\nIf you add or remove a system mid-month, you pay only for the days it was on your dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars, before VAT",
+      "q11": "Is there a minimum charge?",
+      "a11": "Yes. For an active subscription, the minimum is $1.90 per month, the price of one system, even when no system is linked. The WIFIGATE controller itself never needs a subscription."
     },
     "shop": {
       "title": "Everything starts with a WIFIGATE controller",
@@ -114,8 +177,8 @@ export default {
       "button": "Go to the shop"
     },
     "cta": {
-      "title": "Ready to manage every site from one place?",
-      "text": "Tell us about your buildings and systems, and we'll set up WIFIGATE Manager for your organization.",
+      "title": "Make everyday entry easier for your residents",
+      "text": "Tell us how many buildings you manage and we'll help you get started.",
       "button": "Talk to us"
     }
   }

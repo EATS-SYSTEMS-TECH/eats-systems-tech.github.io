@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createPlatformOrganization, managerRequest } from "./api/index.js";
 
 export function createPlatformOrganizationActions({
@@ -6,7 +7,7 @@ export function createPlatformOrganizationActions({
   ensureRecent,
   onChanged,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   let dialog,
     closed = false;
   const node = (tag, text) => {

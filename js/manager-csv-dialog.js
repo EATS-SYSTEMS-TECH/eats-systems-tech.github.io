@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import {
   managerCsvHeader,
   managerCsvExampleRows,
@@ -16,7 +17,7 @@ export function createManagerCsvDialog({
   errorText,
 } = {}) {
   const he = language === "he";
-  const t = (h, e) => (he ? h : e);
+  const t = (h, e) => (workspaceText(language, h, e));
   let active;
   const element = (tag, text, className) => {
     const item = document.createElement(tag);

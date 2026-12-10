@@ -34,7 +34,7 @@
   <link href="../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../js/utils.js?v=20260402a"></script>
@@ -44,7 +44,7 @@
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../js/line-hero.js?v=20261116lh14"></script>
   <meta name="description" content="Set it once. The gate remembers. Create recurring schedules and automated actions right in the system, to fit the way your property runs.">
   <meta name="robots" content="index, follow">
@@ -257,6 +257,56 @@
           "item": "https://wifigate.io/scheduled-events/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/scheduled-events/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wifigate.io/scheduled-events/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a scheduled event do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It keeps an entrance open or closed during the hours you choose. You can keep it open during business hours, for example."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many events can I set up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 50. An event can repeat weekly or run once on a specific date up to 90 days ahead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When are scheduled events useful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use them for business hours, deliveries, holidays or special events, whenever an entrance needs to stay open at set times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change or cancel an event?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can edit or delete an event in the app at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can create events?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Admins can create them in the app."
+          }
+        }
+      ]
     }
   ]
 }
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Frequently asked questions</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">What does a scheduled event do?</summary><div class="seo-faq__answer"><p dir="ltr">It keeps an entrance open or closed during the hours you choose. You can keep it open during business hours, for example.</p></div></details><details class="seo-faq__item"><summary dir="ltr">How many events can I set up?</summary><div class="seo-faq__answer"><p dir="ltr">Up to 50. An event can repeat weekly or run once on a specific date up to 90 days ahead.</p></div></details><details class="seo-faq__item"><summary dir="ltr">When are scheduled events useful?</summary><div class="seo-faq__answer"><p dir="ltr">Use them for business hours, deliveries, holidays or special events, whenever an entrance needs to stay open at set times.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Can I change or cancel an event?</summary><div class="seo-faq__answer"><p dir="ltr">Yes. You can edit or delete an event in the app at any time.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Who can create events?</summary><div class="seo-faq__answer"><p dir="ltr">Admins can create them in the app.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

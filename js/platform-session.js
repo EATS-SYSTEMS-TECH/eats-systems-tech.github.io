@@ -1,5 +1,6 @@
 import { signOut } from "./site-auth.js";
 import { loginPath, pageLanguage } from "./platform-model.js";
+import { localeQuery } from "./site-locale.js";
 
 export const idleTimeoutMs = 24 * 60 * 60 * 1000;
 // Owner decision 2026-11-21 (docs/WIFIGATE_BUSINESS_SIGN_IN.html in the
@@ -83,7 +84,7 @@ export function watchSession({
       clear();
       if (location.pathname !== "/dashboard/") {
         location.replace(
-          language === "he" ? "/dashboard/?lang=he" : "/dashboard/",
+          "/dashboard/" + localeQuery(language),
         );
       } else {
         window.dispatchEvent(new Event("platform:refresh"));

@@ -1,5 +1,6 @@
+import { workspaceText } from "./workspace-copy.js";
 export function createManagerConnectionNotifications({ language = "en" } = {}) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   let baseTitle = document.title, appliedTitle, current, notice;
   const supported = () => typeof Notification === "function";
   function restoreTitle() {

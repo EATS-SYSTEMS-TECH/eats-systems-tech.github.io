@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // System clock: the last card of the Settings tab, like the app's Settings.
 // It shows the gate's date and time in the gate's time zone, the time zone and
 // whether the clock is set. Every command already carries this computer's UTC
@@ -35,7 +36,7 @@ export function managerComputerOffset(date = new Date()) {
 
 export function renderManagerSystemClock({ root, language = "en", connection, confirm, errorText, isCurrent = () => true, now = () => Date.now(), computerOffset = managerComputerOffset }) {
   const he = language === "he";
-  const t = (hebrew, english) => (he ? hebrew : english);
+  const t = (hebrew, english) => (workspaceText(language, hebrew, english));
   const card = node("section", undefined, "manager-device-card manager-system-clock");
   card.dataset.systemClock = "";
   card.append(node("h3", t("שעון מערכת", "System clock")));

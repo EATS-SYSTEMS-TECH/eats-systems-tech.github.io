@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { previewPlatformAccountDeletion, deletePlatformAccount } from "./api/index.js";
 
 const node = (tag, text, className) => {
@@ -8,7 +9,7 @@ const node = (tag, text, className) => {
 };
 
 export function createPlatformAccountDeletion({user, language, ensureRecent, onChanged}) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   let dialog, closed = false;
   const errorMessage = error => ({
     SELF_ACCESS_PROTECTED: t("אי אפשר למחוק את החשבון שממנו אתם מנהלים את הפלטפורמה.", "You cannot delete the account you are using to manage the platform."),

@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 const CONNECTION_SOFT_WAIT_MS = 120000;
 
@@ -15,7 +16,7 @@ export function createManagerConnectionDialog({
   onClose = () => {},
   notifications,
 } = {}) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const stages = [
     [
       t("ממתינים למערכת", "Waiting for your system"),

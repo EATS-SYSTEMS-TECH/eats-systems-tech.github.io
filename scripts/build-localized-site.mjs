@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
-import { repoRoot, defaultLocale, siteOrigin, nowDate, changedFiles, COOKIE_CONSENT_VERSION, getBundle, getNestedValue, loadHomeCopy, readWindowGlobal, readHtmlTemplate, buildPagePath, buildPageUrl, buildOutputFilePath, buildAssetPrefix, rewriteStaticAssets, removeScripts, appendScripts, alternatesFor, applyDataI18nTranslations, setBodyDirection, updateFooterStaticUi, rewriteFooterLegalLinks, updateAccessibilityMarkup, insertPageDataScript, serialize } from './localized-builder-document.mjs';
+import { repoRoot, defaultLocale, siteOrigin, nowDate, changedFiles, COOKIE_CONSENT_VERSION, getBundle, getNestedValue, loadHomeCopy, readWindowGlobal, readHtmlTemplate, buildPagePath, buildPageUrl, buildOutputFilePath, buildAssetPrefix, rewriteStaticAssets, removeScripts, appendScripts, alternatesFor, applyDataI18nTranslations, setBodyDirection, updateFooterStaticUi, rewriteFooterLegalLinks, updateAccessibilityMarkup, insertPageDataScript, isRtl, serialize } from './localized-builder-document.mjs';
 import { getNichePageContent, getNicheChrome, buildNicheContext, applyHomepageCopy, updateHomeStaticUi, updateHomeWhereLinks, fillUseCaseBody, fillLandingSections, installUseCaseShopLink, installHighlightNote } from './localized-builder-content.mjs';
 import { SITE_LANGUAGES } from './site-languages.mjs';
 import { LOCAL_CURRENCY, VISIBLE_CURRENCIES, defaultPricingCurrency } from './pricing-currencies.mjs';
@@ -16,8 +16,8 @@ import { installSecurityProof } from './security-proof.mjs';
 import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailShells, installManagerHierarchy, installManagerCalculator, installSubscriptionFlow, installAudienceList, appendHostMarketingDetails, installSpotlights } from './host-marketing-page.mjs';
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
-import { wifigateLinkLocales } from './wifigate-link-locales.mjs';
-import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, getShopPageContent, businessArtworkTag } from './shop-pages.mjs';
+import { wifigateLinkLocales, invitationCopyErrors } from './wifigate-link-locales.mjs';
+import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, getShopPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales } from './shop-pages.mjs';
 import { BRAND_ID, ORGANIZATION_ID, SHARE_IMAGE, setPageMeta, webPageNode, breadcrumbNode, faqNode } from './seo.mjs';
 import { readSceneManifest, applyHomeSceneMedia, applyNicheSceneMedia } from './scene-media.mjs';
 import { readLineHeroFrames } from './line-hero-frames.mjs';
@@ -218,14 +218,16 @@ async function buildLegalPages(homeData, legalCollections) {
 async function buildUtilityPages(homeData) {
   const source = await readHtmlTemplate(template('wifigate-link'));
   for (const { code: locale } of homeData.localeOptions) {
-    const copy = wifigateLinkLocales[locale] || wifigateLinkLocales.en;
+    const copy = wifigateLinkLocales[locale];
+    const copyError = locale === 'he' ? wifigateLinkLocales.en.copyError : copy?.copyError ?? invitationCopyErrors[locale];
+    if (!copy || !copyError) throw Error(`Missing invitation page copy for ${locale}`);
     for (const key of ['wifigate-link', 'wifigate-api']) {
       const $ = cheerio.load(source, { decodeEntities: false });
       setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
       for (const [selector, value] of [['#page-title', copy.heading], ['#status', copy.statusOpening], ['#open-app', copy.openButton], ['#copy-link', copy.copyButton]]) $(selector).text(value);
       updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale);
       $('#accessibility-statement-link').attr('href', accessibilityStatementPath(locale)).text(accessibilityStatementLabel(locale));
-      $('#wifigate-link-copy').text(JSON.stringify({ headingFallback: copy.headingFallback || copy.openButton, headingMissing: copy.headingMissing || copy.openButton, statusMissing: copy.statusMissing, statusFallback: copy.statusFallback, copyButton: copy.copyButton, copiedButton: copy.copiedButton, copyError: copy.copyError || wifigateLinkLocales.en.copyError }));
+      $('#wifigate-link-copy').text(JSON.stringify({ headingFallback: copy.headingFallback || copy.openButton, headingMissing: copy.headingMissing || copy.openButton, statusMissing: copy.statusMissing, statusFallback: copy.statusFallback, copyButton: copy.copyButton, copiedButton: copy.copiedButton, copyError }));
       const url = buildPageUrl(locale, key), title = copy.socialTitle || copy.pageTitle;
       setPageMeta($, { locale, url, title, description: copy.description, robots: 'noindex, follow', image: SHARE_IMAGE, graph: [webPageNode({ url, title, description: copy.description, locale })] });
       await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
@@ -414,9 +416,7 @@ async function buildSubscriptionPage(homeData, { product, pageKey, copyDir, scen
   return entries;
 }
 
-// The catalog is public even while checkout is unavailable. Only English and
-// Hebrew have translated catalog content; other UI locales use its English
-// canonical instead of competing with identical product descriptions.
+// Each translated shop document is canonical in its own language.
 async function buildShopPages(homeData) {
   const source = await readHtmlTemplate(template('shop'));
   const [shopStylesheet, coverStylesheet, catalogScript] = await Promise.all(['css/shop.css', 'css/shop-catalog-covers.css', 'js/shop-page.js'].map(async file => {
@@ -426,7 +426,7 @@ async function buildShopPages(homeData) {
   }));
   for (const { code: locale } of homeData.localeOptions) for (const key of SHOP_PAGE_KEYS) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getShopPageContent(locale, key.startsWith('shop/') ? key.slice(5) : null);
-    const direction = content.contentLang === 'he' ? 'rtl' : 'ltr';
+    const direction = isRtl(content.contentLang) ? 'rtl' : 'ltr';
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main, .shop-product-detail').attr({ lang: content.contentLang, dir: direction });
     const stylesheet = $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet);
@@ -435,10 +435,11 @@ async function buildShopPages(homeData) {
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const contentLocale = content.contentLang, url = buildPageUrl(contentLocale, key);
-    const crumbs = [{ name: contentLocale === 'he' ? 'בית' : 'Home', url: buildPageUrl(contentLocale) }, { name: contentLocale === 'he' ? 'חנות' : 'Shop', url: buildPageUrl(contentLocale, 'shop') }];
+    const crumbs = [{ name: content.breadcrumbs[0], url: buildPageUrl(contentLocale) }, { name: content.breadcrumbs[1], url: buildPageUrl(contentLocale, 'shop') }];
     if (content.product) crumbs.push({ name: content.product.name, url });
     const image = content.product?.image ? { url: siteOrigin + content.product.image, width: content.product.width, height: content.product.height, alt: content.product.name } : undefined;
-    setPageMeta($, { url, title: content.title, description: content.description, locale: contentLocale, robots: 'index, follow', alternates: alternatesFor(homeData.localeOptions.filter(item => ['en', 'he'].includes(item.code)), key), image,
+    setPageMeta($, { url, title: content.title, description: content.description, locale: contentLocale, robots: 'index, follow',
+      alternates: alternatesFor(locale === 'he' ? homeData.localeOptions.filter(item => ['en', 'he'].includes(item.code)) : homeData.localeOptions, key), image,
       graph: [webPageNode({ url, title: content.title, description: content.description, locale: content.contentLang, image, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
   }
@@ -446,17 +447,19 @@ async function buildShopPages(homeData) {
   for (const { code: locale } of homeData.localeOptions) for (const key of RETIRED_SHOP_PAGE_KEYS) {
     await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, 'shop'), buildPageUrl(locale, 'shop')));
   }
-  return ['en', 'he'].flatMap(locale => SHOP_PAGE_KEYS.map(key => ({ loc: buildPageUrl(locale, key), changefreq: 'monthly', priority: '0.6' })));
+  return homeData.localeOptions.flatMap(({ code }) => SHOP_PAGE_KEYS.map(key => ({ loc: buildPageUrl(code, key), changefreq: 'monthly', priority: '0.6' })));
 }
 
 // Validate the entire input collection before the first generated document write.
 async function main() {
   const legalCollections = Object.fromEntries(LEGAL_PAGES.map(key => [key, Object.fromEntries(Object.entries(legalBundles(key)).map(([locale, legal]) => [locale, { legal }]))]));
   const homeData = { sceneMedia: await readSceneManifest(repoRoot), lineHeroFrames: await readLineHeroFrames(repoRoot), localeOptions: SITE_LANGUAGES,
-    accessibilityCopy: await readWindowGlobal('accessibility-copy.js', 'accessibilityCopy'), homepageCopies: await loadHomeCopy(SITE_LANGUAGES), cookieCopy: await readWindowGlobal('cookie-consent-copy.js', 'WIFIGATE_COOKIE_COPY') };
+    accessibilityCopy: await readWindowGlobal('accessibility-copy.js', 'accessibilityCopy'), homepageCopies: await loadHomeCopy(SITE_LANGUAGES), cookieCopy: await readWindowGlobal('cookie-consent-copy.js', 'WIFIGATE_COOKIE_COPY'),
+    protectedLocaleRoutes: new Set(NICHE_DEFINITIONS.map(({ key }) => key)), shopHeader: shopHeaderCopy };
   for (const { code } of homeData.localeOptions) if (!homeData.cookieCopy?.[code]?.reopen) throw Error(`Missing cookie settings translation for ${code}`);
   const codes = homeData.localeOptions.map(item => item.code), problems = [...validateNichePageLocales(codes), ...validateLandingPageLocales(codes), ...validateAutoOpenPageLocales(codes, homeData.homepageCopies), ...validateFeaturePageLocales(codes, homeData.homepageCopies)];
   if (problems.length) throw Error(`Niche page content validation failed (${problems.length} problems):\n  ${problems.join('\n  ')}`);
+  validateShopLocales(codes);
   const entries = await buildHomePages(homeData);
   if (process.argv.includes('--scene-media-only')) { await buildNichePages(homeData); return; }
   entries.push(...await buildShopPages(homeData));

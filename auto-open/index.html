@@ -34,7 +34,7 @@
   <link href="../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../js/utils.js?v=20260402a"></script>
@@ -44,7 +44,7 @@
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../js/line-hero.js?v=20261116lh14"></script>
   <meta name="description" content="Let authorized users open the gate automatically as they arrive, for smooth, convenient, hands-free entry.">
   <meta name="robots" content="index, follow">
@@ -257,6 +257,56 @@
           "item": "https://wifigate.io/auto-open/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/auto-open/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wifigate.io/auto-open/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to take my phone out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Leave it in your pocket. The entrance opens when you arrive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the entrance open while I'm still far away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It opens only when you're nearby, at the distance you choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can use Auto Open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Admins and users an admin has authorized to use it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work at every entrance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto Open works at entrances that open with one press, such as most electric gates and parking barriers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is it useful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At apartment buildings, parking garages, private homes, office buildings and private parking spaces. Auto Open saves you a stop at entrances you use regularly."
+          }
+        }
+      ]
     }
   ]
 }
@@ -359,7 +409,7 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">WIFIGATE · Auto Open</p>
-          <h1 id="niche-title" class="niche-hero__title">Arrive.<br>Enter.<br>Carry on.</h1>
+          <h1 id="niche-title" class="niche-hero__title">Come straight in with Auto Open</h1>
           <p id="niche-hero-lead" class="niche-hero__lead">Let authorized users open the gate automatically as they arrive, for smooth, convenient, hands-free entry.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Get in touch</a><a id="niche-hero-shop" href="/shop/" class="btn btn--ghost niche-hero__btn-secondary">Go to the shop</a></div>
 
@@ -370,7 +420,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Hands free</h2><p class="niche-highlight__text">Keep your phone in your pocket and your hands free.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">A smoother arrival</h2><p class="niche-highlight__text">Come in comfortably and get on with your day.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">For authorized users</h2><p class="niche-highlight__text">Automatic entry for people with permission to enter.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/handsfree.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Your phone stays in your pocket</h2><p class="niche-highlight__text">No need to find your phone or open the app. The entrance opens when you arrive.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/arrival.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">No need to stop</h2><p class="niche-highlight__text">Go straight in without waiting at the entrance.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">In the rain or after dark</h2><p class="niche-highlight__text">There's no license plate camera to rely on, even in the rain or after dark.</p></div></article></div></div>
       </div>
     </section>
 
@@ -378,7 +428,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Frequently asked questions</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Do I need to take my phone out?</summary><div class="seo-faq__answer"><p dir="ltr">No. Leave it in your pocket. The entrance opens when you arrive.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Will the entrance open while I'm still far away?</summary><div class="seo-faq__answer"><p dir="ltr">No. It opens only when you're nearby, at the distance you choose.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Who can use Auto Open?</summary><div class="seo-faq__answer"><p dir="ltr">Admins and users an admin has authorized to use it.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Does it work at every entrance?</summary><div class="seo-faq__answer"><p dir="ltr">Auto Open works at entrances that open with one press, such as most electric gates and parking barriers.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Where is it useful?</summary><div class="seo-faq__answer"><p dir="ltr">At apartment buildings, parking garages, private homes, office buildings and private parking spaces. Auto Open saves you a stop at entrances you use regularly.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

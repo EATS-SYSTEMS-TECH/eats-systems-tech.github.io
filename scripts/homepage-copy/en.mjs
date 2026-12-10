@@ -18,7 +18,7 @@ const copy = {
   hero: {
     media: {"replay":"Replay video","mute":"Mute video","unmute":"Unmute video","pause":"Pause video","play":"Play video"},
     textToggle: {"hide":"Hide text","show":"Show text"},
-    statement: "WIFI GATE is a smart access system for opening and managing gates, doors, electric shutters, and parking barriers from your phone with a dedicated controller.",
+    statement: "WIFIGATE is a smart access control system. Open and manage gates, doors, electric shutters, parking barriers and more straight from your phone.",
     titleLines: ["One app.", "All your entrances."],
     subtitle: "Smart access and control for homes, buildings, businesses, and hospitality venues. All in one simple, effortless platform.",
     primaryCta: "How it works",
@@ -28,8 +28,8 @@ const copy = {
   },
   platform: {
     eyebrow: "What is WIFIGATE?",
-    title: "Access without the usual hassle.",
-    subtitle: "WIFIGATE is an encrypted access control system that combines WiFi and Bluetooth to open gates, doors, parking barriers, garage doors, and electric roller shutters from your phone. It brings everyday access and guest access together in one secure platform.",
+    title: "Simple access to every entrance.",
+    subtitle: "Open gates, doors, parking barriers, garage doors, electric shutters and more straight from your phone. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, so you and your guests can use one platform.",
     features: [
       {
         title: "No SIM, No Router",
@@ -41,11 +41,11 @@ const copy = {
       },
       {
         title: "Quick Guest Invite",
-        text: "Send a courier or guest a secure entry invite with arrival directions in seconds, so visitors get in without calls, shared remotes, or back-and-forth coordination.",
+        text: "Invite a guest or courier in one tap. They get a secure access link with directions, so they can get in without waiting.",
       },
       {
         title: "Access History",
-        text: "See recent entry activity and get a clear picture of how the gate is used and who came in.",
+        text: "See recent openings: who opened the entrance, when they did it and which device they used.",
       },
       {
         title: "Auto Open",
@@ -57,7 +57,7 @@ const copy = {
       },
       {
         title: "Digital RF Remote Pairing",
-        text: "Pair and manage RF remotes through the platform instead of relying on clunky manual programming.",
+        text: "Pair a digital remote straight from the app in one tap.",
       },
       {
         title: "Security & Privacy",
@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "No Subscription Fees",
-        text: "Pay once for the WIFIGATE device and installation, with no monthly subscription, renewals, or ongoing platform fees.",
+        text: "Pay once for the WIFIGATE device. There are no monthly subscription fees, renewals or ongoing platform fees.",
       },
     ],
     subscriptionNote: "* Except WIFIGATE For Business plans.",
@@ -80,13 +80,13 @@ const copy = {
   solutions: {
     eyebrow: "Built for every entrance",
     titleLines: ["One system.", "Every way in."],
-    subtitle: "Open the app, give access to whoever needs it, and decide when it ends.",
+    subtitle: "WIFIGATE fits a wide range of locations and uses.",
     imageAlt: "The WIFIGATE app on a phone, listing a home gate, a workplace, and a time-limited guest pass",
   },
   automation: {
     eyebrow: "WIFIGATE For Business",
     titleLines: ["Local or cloud.", "Your choice."],
-    subtitle: "WIFIGATE works locally, straight from the app, with no cloud services. Subscription plans add cloud extensions for businesses that need more. The choice is yours, depending on your needs.",
+    subtitle: "WIFIGATE runs locally, straight from the app, without cloud services. Optional plans add cloud features for businesses that need them.\nChoose what works for you.",
     audienceLabel: "Made for",
     promise: "Automated guest access management for every booking.",
     text: "Access starts at check-in and expires at checkout. No keys, no codes and no key boxes.",
@@ -119,17 +119,16 @@ const copy = {
   oneTapInvite: {
     imageAlt: "A dotted blue route leads from the street to a location pin at an apartment building entrance.",
     eyebrow: "One tap. Everything they need.",
-    title: "Stop repeating directions.\nSend one complete invite.",
-    description: "WIFIGATE lets you share arrival directions, the address, floor,\napartment number, extra details, and time-limited access in one tap.",
+    title: "Put everything in one invitation.\nNo need to explain the way each time.",
+    description: "With WIFIGATE, a single invitation gives guests directions, the address, the floor and apartment number, any extra details and time-limited access.",
   },
   faq: {
-    eyebrow: "WiFi gate basics",
-    title: "WiFi gate access, minus the guesswork.",
-    subtitle: "Straight answers about installation, connectivity, costs, and guest access.",
+    eyebrow: "What to know about WIFIGATE",
+    title: "Frequently asked questions",
     items: [
       {
-        question: "What is a WiFi gate access control system?",
-        answer: "A WiFi gate access control system lets authorized users open gates, doors, parking barriers, garage doors, and electric roller shutters from a phone. WIFIGATE brings these access points into one secure platform.",
+        question: "What is WIFIGATE?",
+        answer: "WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors and electric roller shutters from their phones. It brings all these entrances together in one secure platform.",
       },
       {
         question: "Does WIFIGATE need a SIM card or external Wi-Fi router?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Does WIFIGATE require a monthly subscription?",
-        answer: "No. You pay once for the WIFIGATE device and installation, with no monthly subscription, renewals, or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.",
+        answer: "No. You pay once for the WIFIGATE device, with no monthly fees, renewals or ongoing platform fees. Only WIFIGATE For Business plans require a subscription.",
       },
       {
         question: "Can WIFIGATE provide temporary guest access?",
@@ -147,7 +146,7 @@ const copy = {
   },
   why: {
     eyebrow: "Why WIFIGATE",
-    title: "Global IoT experience, built into every entrance.",
+    title: "Global IoT experience,\nbuilt into every entrance.",
     description: "Our team brings deep experience developing and deploying IoT systems around the world. We apply that expertise to make WIFIGATE secure, dependable, and simple to install, manage, and use.",
     points: ["Door", "Gate", "Parking barrier", "Cantilever gate", "Electromagnetic lock", "Electric roller shutter", "Lighting", "Pump"],
     pointsNote: "And more, whatever you need to operate.",
@@ -155,7 +154,7 @@ const copy = {
   contact: {
     eyebrow: "Start a conversation",
     title: "Make every arrival simpler.",
-    subtitle: "Tell us what you want to open: a gate, a door, an electric shutter...\nOur team will help you find the right solution.",
+    subtitle: "Our team can help you find the right solution.",
     distributorTitle: "Distributor program",
     distributorText: "You know the market and the customers. We bring the product, the training, and the support.",
     distributorButton: "Become a distributor",

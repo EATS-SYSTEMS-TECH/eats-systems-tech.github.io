@@ -17,7 +17,7 @@ import {
   loginPath,
   signInRefusal,
   signInRefusals,
-} from "./platform-model.js?v=20261126factory1";
+} from "./platform-model.js?v=20261210locales1";
 import { watchSession } from "./platform-session.js?v=20261121remember30";
 import { requestMfaChallenge } from "./host-mfa-challenge.js?v=20261119remember1";
 import { requestHumanCheck } from "./login-gate-game.js?v=20261109gate2";

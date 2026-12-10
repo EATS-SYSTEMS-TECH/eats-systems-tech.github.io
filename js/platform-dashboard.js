@@ -1,3 +1,4 @@
+import { workspaceDictionary } from "./workspace-copy.js";
 import {
   getPlatformProfile,
   getAccountDeletion,
@@ -22,6 +23,8 @@ import {
   canOpenFactory,
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
+import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
+import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
@@ -53,6 +56,8 @@ import {
 
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
+await loadWorkspaceCopy(language);
+const pageText = (hebrew, english) => workspaceText(language, hebrew, english);
 const copy = platformText(language);
 const selectedProduct = document.body.dataset.product;
 const managerLoading = selectedProduct === "manager" ? window.wifigateManagerLoading : undefined;
@@ -65,11 +70,11 @@ const factoryPage = document.body.dataset.platformView === "factory";
 const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
 const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
-const languageQuery = language === "he" ? "?lang=he" : "";
+const languageQuery = localeQuery(language);
 const factoryPath = "/dashboard/factory/" + languageQuery;
 const adminPage = managementPage || reservationsPage;
 const managerTitle = enabled => enabled
-  ? (language === "he" ? "ניהול פלטפורמה · Manager | WIFIGATE" : "Platform management · Manager | WIFIGATE")
+  ? `${pageText("ניהול פלטפורמה", "Platform management")} · Manager | WIFIGATE`
   : "Manager | WIFIGATE";
 if (selectedProduct === "manager") window.addEventListener("popstate", () => {
   const enabled = location.pathname === "/dashboard/manager/platform/";
@@ -96,7 +101,7 @@ directoryRoot.hidden = true;
 const managementEntry = document.createElement("a");
 managementEntry.id = "platform-management-entry";
 managementEntry.className = "platform-management-entry";
-managementEntry.href = language === "he" ? "/dashboard/platform/?lang=he" : "/dashboard/platform/";
+managementEntry.href = "/dashboard/platform/" + languageQuery;
 managementEntry.hidden = true;
 const entryIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 entryIcon.setAttribute("viewBox", "0 0 24 24");
@@ -105,7 +110,7 @@ const entryShape = document.createElementNS("http://www.w3.org/2000/svg", "path"
 entryShape.setAttribute("d", "M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-3 9 2 2 4-4");
 entryIcon.append(entryShape);
 const entryLabel = document.createElement("span");
-entryLabel.textContent = language === "he" ? "ניהול פלטפורמה" : "Platform management";
+entryLabel.textContent = pageText("ניהול פלטפורמה", "Platform management");
 managementEntry.append(entryIcon, entryLabel);
 const adminTools = document.createElement("nav");
 adminTools.className = "platform-admin-tools";
@@ -118,7 +123,7 @@ adminToolsTitle.textContent = language === "he" ? "למייסדים בלבד" : 
 const reservationsLink = document.createElement("a");
 reservationsLink.id = "platform-reservations-entry";
 reservationsLink.className = "platform-management-entry";
-reservationsLink.href = "/dashboard/reservations/" + (language === "he" ? "?lang=he" : "");
+reservationsLink.href = "/dashboard/reservations/" + languageQuery;
 const reservationsIcon = entryIcon.cloneNode(true);
 reservationsIcon.querySelector("path").setAttribute("d", "M8 3v4m8-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm3 9h3m-3 3h6");
 const reservationsLabel = document.createElement("span");
@@ -189,7 +194,7 @@ let accountDeleted = false;
 let deletionKey;
 
 document.documentElement.lang = language;
-document.documentElement.dir = language === "he" ? "rtl" : "ltr";
+document.documentElement.dir = localeDirection(language);
 document.title = selectedProduct === "manager" ? managerTitle(location.pathname === "/dashboard/manager/platform/") : `${copy.title} | WIFIGATE`;
 $("#product-grid").setAttribute("aria-label", copy.products);
 for (const node of document.querySelectorAll("[data-copy]"))
@@ -200,16 +205,15 @@ for (const node of document.querySelectorAll("[data-copy-label]"))
 for (const node of document.querySelectorAll("[data-copy-alt]"))
   node.setAttribute("alt", copy[node.dataset.copyAlt]);
 for (const node of document.querySelectorAll("[data-profile-en]"))
-  node.textContent =
-    language === "he" ? node.dataset.profileHe : node.dataset.profileEn;
+  node.textContent = workspaceText(language, node.dataset.profileHe, node.dataset.profileEn);
 if (!selectedProduct) {
   const title = factoryPage
-    ? language === "he" ? "הדשבורד" : "Dashboard"
+    ? pageText("הדשבורד", "Dashboard")
     : reservationsPage
     ? "WIFIGATE Reservations"
     : managementPage
-    ? language === "he" ? "ניהול פלטפורמה" : "Platform management"
-    : language === "he" ? "הפרופיל שלי" : "My profile";
+    ? pageText("ניהול פלטפורמה", "Platform management")
+    : pageText("הפרופיל שלי", "My profile");
   $("#platform-title").textContent = title;
   document.title = `${title} | WIFIGATE`;
   $(".platform-eyebrow").textContent = managementPage ? "WIFIGATE FOR BUSINESS" : adminPage ? "WIFIGATE ADMIN" : "MY WIFIGATE";
@@ -227,9 +231,7 @@ if (adminPage) {
   document.body.classList.add("platform-management-page");
   const back = document.createElement("a");
   back.className = "platform-management-back";
-  back.href = reservationsPage
-    ? language === "he" ? "/dashboard/platform/?lang=he" : "/dashboard/platform/"
-    : language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
+  back.href = (reservationsPage ? "/dashboard/platform/" : "/dashboard/") + languageQuery;
   back.textContent = reservationsPage
     ? language === "he" ? "חזרה לניהול הפלטפורמה" : "Back to platform management"
     : language === "he" ? "חזרה לדשבורד" : "Back to dashboard";
@@ -242,17 +244,15 @@ renderPlatformLanguage(
 );
 const dashboardHome = selectedProduct
   ? productLink(selectedProduct, language)
-  : language === "he"
-    ? "/dashboard/?lang=he"
-    : "/dashboard/";
+  : "/dashboard/" + languageQuery;
 $(".platform-header .brand").href = dashboardHome;
 $(".platform-header .brand").setAttribute(
   "aria-label",
   language === "he" ? "דף הבית של הדשבורד" : "Dashboard home",
 );
-if (language === "he") {
+if (language !== "en") {
   const home = $("#account-deleted-home");
-  if (home) home.href = "/he/";
+  if (home) home.href = localePrefix(language) + "/";
 }
 if (language === "he") {
   const translations = {
@@ -292,7 +292,7 @@ function clearPrivate() {
     factoryWorkstation = undefined;
     document.body.classList.remove("factory-workstation-active");
     const title = $("#platform-title");
-    title.textContent = language === "he" ? "הדשבורד" : "Dashboard";
+    title.textContent = pageText("הדשבורד", "Dashboard");
     title.removeAttribute("dir");
     document.title = title.textContent + " | WIFIGATE";
     $("#product-workspace").replaceChildren();
@@ -460,7 +460,7 @@ function renderProducts() {
     // which exists in every language.
     const informationUrl = id !== "host" ? `/contact-us/?product=${id}`
       : isPageHidden("wifigate-host") ? "/#wifigate-for-business" : "/automation/";
-    const prefix = language === "he" ? "/he" : "";
+    const prefix = localePrefix(language);
     actions.append(
       open,
       link(copy.learn, prefix + informationUrl, true),
@@ -629,7 +629,7 @@ async function refresh() {
       if (!canOpenProduct(identity, selectedProduct)) {
         revealWorkspace = false;
         location.replace(
-          language === "he" ? "/dashboard/?lang=he" : "/dashboard/",
+          "/dashboard/" + languageQuery,
         );
         return;
       }
@@ -638,7 +638,7 @@ async function refresh() {
       $("#platform-title").textContent = $("#product-title").textContent;
       $("#product-workspace").hidden = false;
       if (selectedProduct === "pay") {
-        const suffix = language === "he" ? "?lang=he" : "";
+        const suffix = languageQuery;
         if (payManagementPage) {
           $("#product-workspace").hidden = true;
           if (identity.platformRole !== "admin" || !identity.mfa.verified) {
@@ -665,7 +665,7 @@ async function refresh() {
           language,
           management: location.pathname === "/dashboard/manager/platform/",
           onManagementChange: enabled => {
-            const next = "/dashboard/manager/" + (enabled ? "platform/" : "") + (language === "he" ? "?lang=he" : "");
+            const next = "/dashboard/manager/" + (enabled ? "platform/" : "") + languageQuery;
             if (location.pathname + location.search !== next) history.pushState({}, "", next);
             document.title = managerTitle(enabled);
           },
@@ -903,7 +903,7 @@ function pricingExplanation(product, category) {
       },
     },
   };
-  const detail = text[language === "he" ? "he" : "en"][product][category];
+  const detail = workspaceDictionary(language, text.he, text.en)[product][category];
   const explanation = language === "he"
     ? detail.replace(/\$\d+(?:\.\d+)?|\d+–\d+/g, value => `\u2066${value}\u2069`)
     : detail;

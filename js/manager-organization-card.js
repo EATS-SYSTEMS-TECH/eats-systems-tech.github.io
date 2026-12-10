@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 const node = (tag, text, className) => {
   const value = document.createElement(tag);
   if (text !== undefined) value.textContent = text;
@@ -39,7 +40,7 @@ export function createManagerOrganizationCard({
   actions,
   example = false,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const card = node("article", undefined, "manager-card manager-org-column");
   actions.firstElementChild?.classList.add("primary");
   if (example) card.dataset.exampleOrganization = "true";

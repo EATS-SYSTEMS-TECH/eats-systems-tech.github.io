@@ -56,10 +56,9 @@ async function assertSharedCatalog(page, locale, width, product) {
   const offerPlans = product && !soldOut && !offline.has(product);
   assert.equal(await page.locator("html").getAttribute("lang"), locale);
   assert.equal(await page.locator("link[rel='canonical']").getAttribute("href"),
-    "https://wifigate.io" + shopPath(locale === "he" ? "he" : "en", product),
-    "Untranslated catalog variants consolidate into the actual English content");
-  assert.equal(await content.getAttribute("lang"), locale === "he" ? "he" : "en");
-  assert.equal(await content.getAttribute("dir"), locale === "he" ? "rtl" : "ltr");
+    "https://wifigate.io" + shopPath(locale, product));
+  assert.equal(await content.getAttribute("lang"), locale);
+  assert.equal(await content.getAttribute("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
   assert.equal(await page.locator(".shop-main h1").count(), 1);
   const mainText = await page.locator(".shop-main").innerText();
   assert.doesNotMatch(mainText, /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is published");
@@ -68,7 +67,11 @@ async function assertSharedCatalog(page, locale, width, product) {
     "Only available details pages have an add-to-cart control");
   const stock = content.locator(".shop-sold-out");
   assert.equal(await stock.count(), !product || soldOut ? 1 : 0);
-  if (!product || soldOut) assert.equal(await stock.textContent(), locale === "he" ? "אזל מהמלאי" : "Sold out");
+  if (!product || soldOut) {
+    const text = await stock.textContent();
+    if (locale === "ar") assert.notEqual(text, "Sold out");
+    else assert.equal(text, locale === "he" ? "אזל מהמלאי" : "Sold out");
+  }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
   assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), offerPlans && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
@@ -580,14 +583,14 @@ test("a saved Roller shutter remains readable but is excluded from WhatsApp inqu
   assert.deepEqual(writes, []);
 });
 
-test("Arabic shop pages preserve the localized shell with explicitly English left-to-right catalog content", async (t) => {
+test("Arabic shop pages use localized right-to-left product content", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const product of [undefined, ...products]) {
     const { page, context, pageErrors, localFailures, writes } = await openShop(browser, origin, "ar", 390, product);
     try {
       await assertSharedCatalog(page, "ar", 390, product);
       assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
-      assert.equal(await page.locator(product ? ".shop-product-detail" : ".shop-main").evaluate((element) => getComputedStyle(element).direction), "ltr");
+      assert.equal(await page.locator(product ? ".shop-product-detail" : ".shop-main").evaluate((element) => getComputedStyle(element).direction), "rtl");
       assert.deepEqual(pageErrors, []);
       assert.deepEqual(localFailures, []);
       assert.deepEqual(writes, []);

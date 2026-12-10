@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerFeatureArt } from "./manager-art.js";
 import qrcode from "./vendor/qrcode-generator.js";
 import { managerRfDetails, managerHardwareType } from "./manager-device-details.js";
@@ -59,7 +60,7 @@ export async function renderManagerDeviceControls({
   firmwareSource,
   qrSource,
 }) {
-  const t = (he, en) => (language === "he" ? he : en),
+  const t = (he, en) => (workspaceText(language, he, en)),
     spec = definitions[kind];
   let disposed = false,
     timer,

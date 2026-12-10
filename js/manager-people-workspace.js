@@ -1,8 +1,9 @@
+import { workspaceText } from "./workspace-copy.js";
 // Presentation only: existing row actions, CSV flows and gate writes are reused.
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { managerLocationArt } from "./manager-art.js";
 export function organizeManagerPeople(content, { language, tab, rows, editor, status }) {
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   const el = (tag, text, cls) => {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = text;

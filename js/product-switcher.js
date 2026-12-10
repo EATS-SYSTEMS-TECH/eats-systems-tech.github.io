@@ -1,4 +1,6 @@
 import { visibleProductIds, canOpenProduct } from "./platform-model.js";
+import { localeQuery } from "./site-locale.js";
+import { workspaceText } from "./workspace-copy.js";
 import { platformText } from "./platform-copy.js";
 import { attachPopover } from "./popover.js";
 
@@ -41,7 +43,7 @@ function element(tag, className, text) {
 }
 
 export function productLink(id, language = "en") {
-  return `/dashboard/${id}/${language === "he" ? "?lang=he" : ""}`;
+  return `/dashboard/${id}/` + localeQuery(language);
 }
 
 export function renderProductSwitcher(
@@ -58,8 +60,8 @@ export function renderProductSwitcher(
   button.id = "product-switcher-button";
   button.dataset.currentProduct = selected || context || "all";
   const contextLabel = context === "management"
-    ? language === "he" ? "ניהול פלטפורמה" : "Platform management"
-    : language === "he" ? "הפרופיל שלי" : "My profile";
+    ? workspaceText(language, "ניהול פלטפורמה", "Platform management")
+    : workspaceText(language, "הפרופיל שלי", "My profile");
   button.setAttribute("aria-haspopup", "listbox");
   button.setAttribute("aria-controls", "product-switcher-list");
   button.setAttribute(
@@ -126,7 +128,7 @@ export function renderProductSwitcher(
     "product-switcher__all",
     language === "he" ? "הפרופיל שלי" : "My profile",
   );
-  all.href = language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
+  all.href = "/dashboard/" + localeQuery(language);
   if (!selected && !context) all.setAttribute("aria-current", "page");
   popover.append(list, all);
 

@@ -1,3 +1,5 @@
+import { localePrefix, localeQuery, siteLocale, withSiteLocale } from "./site-locale.js";
+
 export const productIds = Object.freeze(["host", "pay", "manager"]);
 // WIFIGATE Pay is hidden from the website for now (owner decision,
 // 20 November 2026): it is not listed, offered or opened anywhere. The
@@ -121,28 +123,30 @@ export function safeDashboardPath(value) {
 export function loginDestination(identity, next, language = "en") {
   const safeNext = safeDashboardPath(next);
   const product = safeNext?.split(/[/?#]/)[2];
-  if (product === "factory" && hasFactoryAccess(identity)) return safeNext;
-  if (["platform", "reservations"].includes(product) && identity.platformRole === "admin") return safeNext;
-  if (product && canOpenProduct(identity, product)) return safeNext;
-  return language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
+  const allowed =
+    product === "factory" && hasFactoryAccess(identity) ||
+    ["platform", "reservations"].includes(product) && identity.platformRole === "admin" ||
+    product && canOpenProduct(identity, product);
+  if (allowed) {
+    if (language === "en" || language === "he") return safeNext;
+    const nextUrl = withSiteLocale(new URL(safeNext, "https://wifigate.io"), language);
+    return nextUrl.pathname + nextUrl.search + nextUrl.hash;
+  }
+  return "/dashboard/" + localeQuery(language);
 }
 
 export function pageLanguage(location = globalThis.location) {
-  if (location?.pathname === "/login/") return "en";
-  return location?.pathname.startsWith("/he/") ||
-    new URLSearchParams(location?.search).get("lang") === "he"
-    ? "he"
-    : "en";
+  const pathname = location?.pathname ?? "/";
+  if (pathname === "/login/") return "en";
+  const prefix = siteLocale(pathname.split("/")[1]);
+  return prefix ?? siteLocale(new URLSearchParams(location?.search).get("lang")) ?? "en";
 }
 
 // The sign-in page exists in every site language: /login/ for English and
 // /<code>/login/ (lower case) for the rest. A refused session goes back there
 // with ?reason= so the page can say why.
 export function loginPath(next, language = "en", reason) {
-  const path =
-    language !== "en" && /^[a-z]{2,3}(-[A-Za-z]{4})?$/.test(language)
-      ? `/${language.toLowerCase()}/login/`
-      : "/login/";
+  const path = localePrefix(siteLocale(language) ?? "en") + "/login/";
   const safeNext = safeDashboardPath(next);
   const query = [
     safeNext && `next=${encodeURIComponent(safeNext)}`,

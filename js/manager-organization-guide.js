@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 const node = (tag, text, className) => {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
@@ -19,7 +20,7 @@ const benefitIcon = (kind) => {
 
 /** Read-only introduction to the existing organization and membership model. */
 export function createManagerOrganizationGuide(language = "en") {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const guide = node(
     "details",
     undefined,

@@ -76,10 +76,14 @@ The My profile product cards show personal totals instead of subscription on/off
 - Rebuild all localized pages with `npm run build:locales`.
 - Regenerate optimized niche images (hero/card webp + og jpg) with `npm run build:images` after replacing a source PNG in `assets/wifigate_niche_pages/`.
 - Verify the generated site (SEO metadata, links, redirects, sitemap) with `node scripts/verify-site.mjs`.
-- The public shop and product pages are indexable in English and Hebrew even while products are out of stock. Catalog pages in other UI languages use the English canonical and advertise only the two translated content versions in hreflang. The sitemap includes those six canonical catalog URLs; sign-in, dashboards and app invitation utilities remain outside search.
+- The public shop and its seven product pages have a local body and canonical URL in each site language, including when a product is out of stock. Shop labels are built from `scripts/shop-copy.json`; product URLs, cart identifiers and capacity figures are shared across languages. Sign-in, dashboards and app invitation utilities remain outside search.
+- The workspace language selector uses the site's locale inventory and preserves the current route, query and fragment. Per-locale workspace dictionaries contain the translated navigation labels; missing workspace messages still use the English copy.
 - Run local hero playback, accessibility presentation and niche rendering/link contracts with `npm run test:presentation`. These use deterministic fixtures and headless Chrome; they do not deploy or validate physical mobile devices.
 
 ## WiFiGate Invitation Redirect Contract
+
+Both invitation landing routes have local interface copy in all 40 site
+languages. The localized UI does not change how invitation links are handled.
 
 `templates/wifigate-link.template.html` treats the encrypted `ep` invitation
 payload as opaque and forwards the complete query string to the mobile deep

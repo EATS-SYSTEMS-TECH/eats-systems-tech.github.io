@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createSystemIcon } from "./wifigate-system-icons.js";
 
 const node = (tag, text, className) => {
@@ -10,7 +11,7 @@ let dialogId = 0;
 
 // Presentation only. The caller alone sends a command and settles its result.
 export function createManagerGateActionDialog({ language = "en", host = document.body } = {}) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   let active;
   function cancel() { active?.close(); }
   function open({ systemName, system, gate, simulation = false }) {

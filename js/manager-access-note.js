@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerAccessNoteArt } from "./manager-art.js";
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -31,7 +32,7 @@ export function arrivalLinks(note = {}) {
   ];
 }
 export function accessNoteContent(note = {}, language = "en") {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const content = element("div", undefined, "manager-access-note");
   content.append(managerAccessNoteArt());
   const row = (parent, label, value) => {

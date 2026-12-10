@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { createManagerAssignmentGuide } from "./manager-assignment-guide.js";
@@ -74,7 +75,7 @@ export function createManagerDashboard({
   onManagementChange = () => {},
 }) {
   const he = language === "he",
-    t = (h, e) => (he ? h : e);
+    t = (h, e) => (workspaceText(language, h, e));
   const request =
     customApi ??
     ((path, method = "GET", body) =>

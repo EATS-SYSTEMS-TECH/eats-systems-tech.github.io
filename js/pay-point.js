@@ -1,10 +1,14 @@
 import { getPayPoint } from "./api/index.js";
 import { payMoney } from "./pay-dashboard.js";
+import { pageLanguage } from "./platform-model.js";
+import { localeDirection } from "./site-locale.js";
+import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 
-const language = new URLSearchParams(location.search).get("lang") === "he" ? "he" : "en";
-const t = (he, en) => language === "he" ? he : en;
+const language = pageLanguage();
+await loadWorkspaceCopy(language);
+const t = (he, en) => workspaceText(language, he, en);
 document.documentElement.lang = language;
-document.documentElement.dir = language === "he" ? "rtl" : "ltr";
+document.documentElement.dir = localeDirection(language);
 document.title = t("תצוגת נקודת תשלום | WIFIGATE", "Payment point preview | WIFIGATE");
 const root = document.querySelector("#pay-point");
 const text = (tag, value, cls) => {

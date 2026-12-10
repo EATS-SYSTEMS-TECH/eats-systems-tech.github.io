@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // The History master switch at the top of the History tab: whether the gate
 // records new History at all. It reads and writes the gate itself
 // (ADMIN_GET/SET_HISTORY_CONFIG, feature HISTORY_SWITCH, firmware 11.26.29+)
@@ -17,7 +18,7 @@ export function validManagerHistoryConfig(value) {
 }
 
 export async function renderManagerHistorySwitch({ root, connection, language = "en", confirm, isCurrent, errorText }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   if (!connection.capabilities?.data?.features?.includes("HISTORY_SWITCH")) return null;
   const card = el("section", undefined, "manager-history-switch manager-settings-card");
   const label = el("label", undefined, "manager-control-switch");

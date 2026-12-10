@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
@@ -11,7 +12,7 @@ const node = (tag, text, className) => {
 
 /** Static help for the app's existing first-export flow; performs no actions. */
 export function createManagerSetupGuide(language = "en") {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const imageDialog = createManagerDialog({ language });
   const screenshots = [
     [

@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createSystemIcon } from "./wifigate-system-icons.js";
 import { isRollerShutter, systemKindLabel } from "./wifigate-objects.js";
 
@@ -8,7 +9,7 @@ export function createManagerSystemCard({
   actions,
   example = false,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const card = document.createElement("article");
   card.className = "manager-card manager-system";
   card.dataset.objectKind = isRollerShutter(system) ? "roller-shutter" : system.type || "system";

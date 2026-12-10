@@ -1,15 +1,18 @@
 import { pageLanguage } from "./platform-model.js";
 import { hostHebrew } from "./host-locale-he.js";
 import { renderPlatformLanguage } from "./platform-language.js";
+import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
+import { workspaceText } from "./workspace-copy.js";
 
 export const hostLanguage = pageLanguage();
-export const hostLocale = hostLanguage === "he" ? "he-IL" : "en-US";
+export const hostLocale = ({ he: "he-IL", en: "en-US" })[hostLanguage] ?? hostLanguage;
 const hebrew = {
   "Platform management": "ניהול פלטפורמה",
   "Open workspace": "פתיחת סביבת ניהול",
   "End and return": "סיום וחזרה",
   "How do I add a system?": "איך מוסיפים מערכת?",
   "Loading your workspace…": "טוען את סביבת העבודה…",
+  "WIFIGATE Host dashboard home": "דף הבית של WIFIGATE Host",
   "Loading this view…": "טוען את המסך…",
   "My profile": "הפרופיל שלי",
   Calendar: "לוח שנה",
@@ -112,10 +115,7 @@ const hebrew = {
 // Only explicitly marked interface copy is translated. User-entered names and
 // API values remain unchanged; interpolation is assigned through textContent.
 export function hostText(message, values = {}, language = hostLanguage) {
-  const copy =
-    language === "he"
-      ? (hebrew[message] ?? hostHebrew[message] ?? message)
-      : message;
+  const copy = workspaceText(language, hebrew[message] ?? hostHebrew[message] ?? message, message);
   return copy.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, (match, key) =>
     Object.hasOwn(values, key) ? String(values[key]) : match,
   );
@@ -123,24 +123,18 @@ export function hostText(message, values = {}, language = hostLanguage) {
 
 export function initializeHostLocale() {
   document.documentElement.lang = hostLanguage;
-  document.documentElement.dir = hostLanguage === "he" ? "rtl" : "ltr";
+  document.documentElement.dir = localeDirection(hostLanguage);
   for (const element of document.querySelectorAll("[data-host-copy]"))
     element.textContent = hostText(element.dataset.hostCopy);
   for (const element of document.querySelectorAll("[data-host-label]"))
     element.setAttribute("aria-label", hostText(element.dataset.hostLabel));
   for (const link of document.querySelectorAll("a.brand")) {
-    link.href =
-      hostLanguage === "he" ? "/dashboard/host/?lang=he" : "/dashboard/host/";
-    link.setAttribute(
-      "aria-label",
-      hostLanguage === "he"
-        ? "דף הבית של WIFIGATE Host"
-        : "WIFIGATE Host dashboard home",
-    );
+    link.href = "/dashboard/host/" + localeQuery(hostLanguage);
+    link.setAttribute("aria-label", hostText("WIFIGATE Host dashboard home"));
   }
   for (const link of document.querySelectorAll(".portal-legal a")) {
-    if (hostLanguage === "he")
-      link.setAttribute("href", "/he" + link.getAttribute("href"));
+    if (hostLanguage !== "en")
+      link.setAttribute("href", localePrefix(hostLanguage) + link.getAttribute("href"));
   }
 }
 

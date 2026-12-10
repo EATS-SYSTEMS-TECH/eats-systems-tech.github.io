@@ -72,9 +72,9 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
     for (const plan of ["systems", "organizations", "example"]) {
       for (const key of ["Name", "Per", "Range", "Desc", "F1", "F2", "F3", "F4"]) {
         const value = manager.marketing.pricing[`${plan}${key}`];
-        if (locale === "he" && plan === "systems" && ["Desc", "F2"].includes(key)) assert.equal(value, null);
-        else if (locale === "he" && plan === "organizations" && ["Desc", "F3"].includes(key)) assert.equal(value, null);
-        else if (locale === "he" && plan === "example" && key === "Name") assert.equal(value, null);
+        if (["he", "en"].includes(locale) && plan === "systems" && ["Desc", "F2"].includes(key)) assert.equal(value, null);
+        else if (["he", "en"].includes(locale) && plan === "organizations" && ["Desc", "F3"].includes(key)) assert.equal(value, null);
+        else if (["he", "en"].includes(locale) && plan === "example" && key === "Name") assert.equal(value, null);
         else assert.ok(value?.trim(), `${locale}: ${plan}${key}`);
       }
     }
@@ -103,6 +103,19 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
   installHostDetailShells($, "manager");
   assert.deepEqual($(".wa-plan__amount").map((_, node) => $(node).text()).get(), ["$1.90", "$1", "$21"]);
   assert.deepEqual($(".wa-chip").map((_, node) => $(node).attr("data-i18n")).get(), ["residential", "offices", "sports", "parking"].map(key => `guestInvites.marketing.audience.${key}`));
+});
+
+test("the English Manager page includes the Hebrew hierarchy, price calculator, spotlights and questions", async () => {
+  const pages = await Promise.all(["../he/wifigate-manager/index.html", "../wifigate-manager/index.html"].map(async (file) =>
+    cheerio.load(await fs.readFile(new URL(file, import.meta.url), "utf8"))
+  ));
+  for (const $ of pages) {
+    assert.equal($(".wa-tree__branch").length, 3);
+    assert.equal($("[data-manager-calculator]").length, 1);
+    assert.equal($(".wa-spotlight").length, 3);
+    assert.equal($("#niche-faq details").length, 11);
+  }
+  assert.equal(pages[1]("[data-calc-total]").text(), pages[0]("[data-calc-total]").text());
 });
 
 test("missing localized copy fails instead of publishing a partial page or a fallback", () => {

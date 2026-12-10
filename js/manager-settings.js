@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { managerTimingArt } from "./manager-art.js";
 
@@ -40,7 +41,7 @@ export function managerSettingsPayload(saved, draft, revision) {
 }
 export function renderManagerSettings({ root, language = "en", config, revision, onSave, confirm, errorText, isCurrent = () => true, commandLocked = false, rollerShutter = false }) {
   config = {command:"PULSE",...managerDefaultTimings,...config};
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   root.append(createManagerSectionHeading({title:t("הגדרות המערכת", "System settings"),description:t("התאימו את אופן הפתיחה ואת תזמון הפעולה לשער שלכם.", "Adjust the opening method and action timing for your gate."),icon:"settings"}));
   const form = node("form", undefined, "manager-form manager-settings-form");
   const methodCard = node("section", undefined, "manager-settings-card");

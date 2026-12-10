@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 
 const node = (tag, text, cls) => {
@@ -33,7 +34,7 @@ export function createMySystemsRows({
   language = "en",
 }) {
   const he = language === "he";
-  const t = (hebrew, english) => (he ? hebrew : english);
+  const t = (hebrew, english) => (workspaceText(language, hebrew, english));
   const count = (n, unlinked) =>
     n === 0
       ? unlinked

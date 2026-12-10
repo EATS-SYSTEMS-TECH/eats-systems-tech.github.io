@@ -21,6 +21,8 @@ import { requestMfaChallenge } from "./host-mfa-challenge.js";
 import { authErrorMessage } from "./host-auth-errors.js";
 import { pageLanguage } from "./platform-model.js";
 import { renderPlatformLanguage } from "./platform-language.js";
+import { localeDirection, localePrefix } from "./site-locale.js";
+import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import {
   productLines,
   statusOrder,
@@ -35,6 +37,7 @@ import { cartProduct, readCart, soldOutLabel, writeCart } from "./cart-cookie.js
 
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
+await loadWorkspaceCopy(language);
 const t = reservationsText(language);
 const maxQuantity = 50;
 const maxPhotos = 3;
@@ -70,16 +73,16 @@ const visibleProductLines = () => productLines.filter(({ id }) => id !== wifigat
 const orderableProductLines = () => visibleProductLines().filter(({ id }) => !cartProduct(id)?.soldOut);
 
 document.documentElement.lang = language;
-document.documentElement.dir = language === "he" ? "rtl" : "ltr";
+document.documentElement.dir = localeDirection(language);
 document.title = `${t("pageTitle")} | WIFIGATE Reservations`;
 
 for (const node of document.querySelectorAll("[data-text]"))
   node.textContent = t(node.dataset.text);
 
 renderPlatformLanguage($("#platform-language"), language, t("language"));
-if (language === "he") {
-  document.querySelector('a[href="/privacy-policy/"]').href = "/he/privacy-policy/";
-  document.querySelector(".platform-header .brand").href = "/he/";
+if (language !== "en") {
+  document.querySelector('a[href="/privacy-policy/"]').href = localePrefix(language) + "/privacy-policy/";
+  document.querySelector(".platform-header .brand").href = localePrefix(language) + "/";
 }
 
 if (language === "he") {
@@ -179,7 +182,7 @@ function renderProducts(editable) {
           "div",
           { className: "reservation-product__body" },
           element("h3", { dir: "ltr", text: line.name }),
-          element("p", { text: line[language === "he" ? "he" : "en"] }),
+          element("p", { text: workspaceText(language, line.he, line.en) }),
           soldOut ? element("p", {}, element("strong", { text: soldOutLabel(language) })) : null,
           editable && !soldOut
             ? element(

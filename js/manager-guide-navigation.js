@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 
 const node = (tag, text, className) => {
@@ -9,7 +10,7 @@ const node = (tag, text, className) => {
 
 /** Reading a guide never executes the operation it describes. */
 export function attachManagerGuideNavigation({ guide, steps, language, labels, completionText }) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   const count = steps.children.length;
   const journey = node("section", undefined, "manager-setup-journey");
   journey.setAttribute("aria-label", t("התקדמות במדריך", "Guide progress"));

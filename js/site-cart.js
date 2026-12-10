@@ -21,9 +21,11 @@ if (trigger && drawer && backdrop) {
   const checkout = drawer.querySelector(".site-cart__checkout");
   const copy = JSON.parse(drawer.dataset.cartCopy || "{}");
   const isHebrew = document.documentElement.lang === "he";
-  const text = isHebrew
+  const text = copy.runtime ?? (isHebrew
     ? { items: "פריטים", controller: "בקר", subscription: "מנוי", subscriptionNote: "הצוות יתאם איתכם את המסלול", greeting: "שלום WIFIGATE, אשמח לשמוע פרטים על:", units: "יח׳" }
-    : { items: "items", controller: "Controller", subscription: "Subscription", subscriptionNote: "Our team will arrange the plan with you", greeting: "Hi WIFIGATE, I'd like to hear more about:", units: "units" };
+    : { items: "items", controller: "Controller", subscription: "Subscription", subscriptionNote: "Our team will arrange the plan with you", greeting: "Hi WIFIGATE, I'd like to hear more about:", units: "units" });
+  const remoteNote = text.rfNote ?? rfNote(document.documentElement.lang);
+  const outOfStock = text.soldOut ?? soldOutLabel(document.documentElement.lang);
   // Earlier preview builds kept a priced test cart in local storage.
   try { localStorage.removeItem("wifigate-cart-v1"); } catch { /* Storage may be disabled. */ }
   // The cookie is the source of truth; memory keeps the cart usable when cookies are blocked.
@@ -121,13 +123,13 @@ if (trigger && drawer && backdrop) {
       if (product.rf) {
         const rf = document.createElement("span");
         rf.className = "site-cart__item-note site-cart__item-rf";
-        rf.textContent = `* ${rfNote(document.documentElement.lang)}`;
+        rf.textContent = `* ${remoteNote}`;
         details.append(rf);
       }
       if (product.soldOut) {
         const note = document.createElement("span");
         note.className = "site-cart__item-note";
-        note.textContent = `${soldOutLabel(document.documentElement.lang)} · ${quantity} ${text.units}`;
+        note.textContent = `${outOfStock} · ${quantity} ${text.units}`;
         details.append(note);
       } else if (product.max > 1) {
         const control = document.createElement("div");
@@ -155,7 +157,7 @@ if (trigger && drawer && backdrop) {
     const lines = orderable.map(({ productId, quantity }) => {
       const product = cartProduct(productId);
       if (product.kind === "subscription") return `• ${product.name} (${text.subscription})`;
-      const rf = product.rf ? ` (* ${rfNote(document.documentElement.lang)})` : "";
+      const rf = product.rf ? ` (* ${remoteNote})` : "";
       return `• ${product.name}${product.rf ? " *" : ""} × ${quantity} ${text.units}${rf}`;
     });
     return [text.greeting, ...lines].join("\n");

@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // Display codes follow WG_HistoryManager.hpp; transport and CSV rows stay intact.
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
@@ -8,7 +9,7 @@ const node = (tag, text, cls) => {
   return element;
 };
 export function managerHistoryRecord(row, language = "en") {
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   const events = he ? ["", "פתיחה", "הפעלה", "כיבוי", "החזקה", "שחרור", "פתוח מאולץ", "סגור מאולץ", "מצב רגיל", "הפעלה מחדש", "ניקוי היסטוריה"]
     : ["", "Open", "On", "Off", "Hold", "Release", "Held open", "Held closed", "Normal mode", "Restart", "History cleared"];
   const sources = he ? ["מערכת", "אפליקציית WIFIGATE", "Auto Open", "לחצן טכנאי", "לחצן שער", "שלט", "אירוע מתוזמן", "עקיפה", "שירות", "WIFIGATE Manager"]
@@ -44,7 +45,7 @@ function heading(language, guests, subtitle) {
   return createManagerSectionHeading({title:guests ? (he ? "פעילות אורחים" : "Guest activity") : (he ? "היסטוריית המערכת" : "System history"),description:subtitle,icon:guests ? "account" : "history",level:"h4",className:"manager-history-header"});
 }
 export function renderManagerHistoryDays(content, { days, noClockDay, language, guests, more, createButton, onDay, moreButton, systemName }) {
-  const he = language === "he", t = (h,e) => he ? h : e;
+  const he = language === "he", t = (h,e) => workspaceText(language, h, e);
   let workspace = more ? content.querySelector(".manager-history-workspace") : null;
   if (!workspace) {
     workspace = node("section", undefined, "manager-history-workspace");
@@ -75,7 +76,7 @@ export function renderManagerHistoryDays(content, { days, noClockDay, language, 
   if (moreButton) { moreButton.classList.add("manager-history-more-days"); workspace.append(moreButton); }
 }
 export function renderManagerHistoryRecords(content, { rows, language, guests, day, noClock = false, backButton, moreButton, exportButton, undecryptable = 0, systemName }) {
-  const he = language === "he", t = (h,e) => he ? h : e;
+  const he = language === "he", t = (h,e) => workspaceText(language, h, e);
   const workspace = node("section", undefined, "manager-history-workspace");
   if (systemName) workspace.append(node("p", t(`מערכת: ${systemName}`, `System: ${systemName}`), "manager-history-system"));
   const header = heading(language, guests, noClock ? t("לפני כיוון השעון: רשומות שנכתבו לפני שהמערכת קיבלה שעה, למשל מיד אחרי הפעלה מחדש", "Before the clock was set: records written before the system had the time, for example right after a restart") : managerHistoryDay(day, language));

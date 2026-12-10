@@ -1,3 +1,7 @@
+const additionalCopy = ([openButton, socialTitle, description, heading, statusOpening, statusMissing, statusFallback, copyButton, copiedButton]) => ({
+  pageTitle: openButton, socialTitle, description, heading, statusOpening, statusMissing, statusFallback, openButton, copyButton, copiedButton,
+});
+
 export const wifigateLinkLocales = {
   en: {
     pageTitle: "Open WIFIGATE",
@@ -325,5 +329,124 @@ export const wifigateLinkLocales = {
     openButton: "Megnyitás a WIFIGATE-ben",
     copyButton: "Alkalmazáshivatkozás másolása",
     copiedButton: "Az alkalmazáshivatkozás másolva"
-  }
+  },
+  el: additionalCopy([
+    "Άνοιγμα στο WIFIGATE", "Πρόσκληση WIFIGATE", "Ανοίξτε με ασφάλεια την πρόσκλησή σας στην εφαρμογή WIFIGATE.",
+    "Άνοιγμα του WIFIGATE…", "Προσπαθούμε να ανοίξουμε την πρόσκλησή σας στην εφαρμογή.",
+    "Από αυτόν τον σύνδεσμο πρόσκλησης λείπουν τα στοιχεία πρόσβασης. Ζητήστε από τον αποστολέα να σας τον στείλει ξανά.",
+    "Αν το WIFIGATE δεν άνοιξε αυτόματα, πατήστε το παρακάτω κουμπί.", "Αντιγραφή συνδέσμου εφαρμογής", "Ο σύνδεσμος της εφαρμογής αντιγράφηκε.",
+  ]),
+  ro: additionalCopy([
+    "Deschide în WIFIGATE", "Invitație WIFIGATE", "Deschide în siguranță invitația WIFIGATE în aplicație.",
+    "Se deschide WIFIGATE…", "Încercăm să deschidem invitația ta în aplicație.",
+    "Acest link de invitație nu conține datele de acces. Roagă expeditorul să ți-l trimită din nou.",
+    "Dacă WIFIGATE nu s-a deschis automat, apasă butonul de mai jos.", "Copiază linkul către aplicație", "Linkul către aplicație a fost copiat.",
+  ]),
+  hr: additionalCopy([
+    "Otvori u aplikaciji WIFIGATE", "Pozivnica za WIFIGATE", "Sigurno otvorite pozivnicu u aplikaciji WIFIGATE.",
+    "Otvaramo WIFIGATE…", "Pokušavamo otvoriti vašu pozivnicu u aplikaciji.",
+    "U ovoj poveznici za pozivnicu nedostaju podaci za pristup. Zamolite pošiljatelja da vam je ponovno pošalje.",
+    "Ako se WIFIGATE nije automatski otvorio, pritisnite gumb u nastavku.", "Kopiraj poveznicu za aplikaciju", "Poveznica za aplikaciju je kopirana.",
+  ]),
+  fi: additionalCopy([
+    "Avaa WIFIGATE-sovelluksessa", "WIFIGATE-kutsu", "Avaa WIFIGATE-kutsusi turvallisesti sovelluksessa.",
+    "Avataan WIFIGATE-sovellusta…", "Yritämme avata kutsusi sovelluksessa.",
+    "Kutsulinkistä puuttuvat kulkutiedot. Pyydä lähettäjää lähettämään linkki uudelleen.",
+    "Jos WIFIGATE ei avautunut automaattisesti, paina alla olevaa painiketta.", "Kopioi sovelluslinkki", "Sovelluslinkki kopioitu.",
+  ]),
+  bg: additionalCopy([
+    "Отворете в WIFIGATE", "Покана за WIFIGATE", "Отворете безопасно поканата си в приложението WIFIGATE.",
+    "Отваряме WIFIGATE…", "Опитваме се да отворим поканата ви в приложението.",
+    "В тази връзка за покана липсват данните за достъп. Помолете изпращача да ви я изпрати отново.",
+    "Ако WIFIGATE не се отвори автоматично, натиснете бутона по-долу.", "Копирайте връзката към приложението", "Връзката към приложението е копирана.",
+  ]),
+  sr: additionalCopy([
+    "Отворите у апликацији WIFIGATE", "Позивница за WIFIGATE", "Безбедно отворите позивницу у апликацији WIFIGATE.",
+    "Отварамо WIFIGATE…", "Покушавамо да отворимо вашу позивницу у апликацији.",
+    "У овој вези за позивницу недостају подаци за приступ. Замолите пошиљаоца да вам је поново пошаље.",
+    "Ако се WIFIGATE није аутоматски отворио, притисните дугме испод.", "Копирајте везу до апликације", "Веза до апликације је копирана.",
+  ]),
+  sk: additionalCopy([
+    "Otvoriť v aplikácii WIFIGATE", "Pozvánka do WIFIGATE", "Otvorte pozvánku bezpečne v aplikácii WIFIGATE.",
+    "Otvárame WIFIGATE…", "Pokúšame sa otvoriť vašu pozvánku v aplikácii.",
+    "V odkaze na pozvánku chýbajú prístupové údaje. Požiadajte odosielateľa, aby vám ho poslal znova.",
+    "Ak sa aplikácia WIFIGATE neotvorila automaticky, použite tlačidlo nižšie.", "Kopírovať odkaz do aplikácie", "Odkaz do aplikácie bol skopírovaný.",
+  ]),
+  sl: additionalCopy([
+    "Odpri v aplikaciji WIFIGATE", "Povabilo WIFIGATE", "Varno odprite povabilo v aplikaciji WIFIGATE.",
+    "Odpiramo WIFIGATE…", "Poskušamo odpreti vaše povabilo v aplikaciji.",
+    "V povezavi do povabila manjkajo podatki za dostop. Prosite pošiljatelja, da vam jo pošlje znova.",
+    "Če se WIFIGATE ni odprl samodejno, pritisnite spodnji gumb.", "Kopiraj povezavo do aplikacije", "Povezava do aplikacije je kopirana.",
+  ]),
+  id: additionalCopy([
+    "Buka di WIFIGATE", "Undangan WIFIGATE", "Buka undangan WIFIGATE Anda dengan aman di aplikasi.",
+    "Membuka WIFIGATE…", "Kami sedang mencoba membuka undangan Anda di aplikasi.",
+    "Tautan undangan ini tidak memuat informasi akses. Minta pengirim untuk mengirimkannya kembali.",
+    "Jika WIFIGATE tidak terbuka secara otomatis, tekan tombol di bawah.", "Salin tautan aplikasi", "Tautan aplikasi disalin.",
+  ]),
+  th: additionalCopy([
+    "เปิดใน WIFIGATE", "คำเชิญจาก WIFIGATE", "เปิดคำเชิญ WIFIGATE ของคุณในแอปอย่างปลอดภัย",
+    "กำลังเปิด WIFIGATE…", "เรากำลังพยายามเปิดคำเชิญของคุณในแอป",
+    "ลิงก์คำเชิญนี้ไม่มีข้อมูลการเข้าถึง ขอให้ผู้ส่งส่งลิงก์ให้อีกครั้ง",
+    "หาก WIFIGATE ไม่เปิดโดยอัตโนมัติ ให้แตะปุ่มด้านล่าง", "คัดลอกลิงก์แอป", "คัดลอกลิงก์แอปแล้ว",
+  ]),
+  vi: additionalCopy([
+    "Mở trong WIFIGATE", "Lời mời WIFIGATE", "Mở an toàn lời mời WIFIGATE của bạn trong ứng dụng.",
+    "Đang mở WIFIGATE…", "Chúng tôi đang thử mở lời mời của bạn trong ứng dụng.",
+    "Liên kết mời này thiếu thông tin truy cập. Hãy nhờ người gửi gửi lại liên kết.",
+    "Nếu WIFIGATE không tự mở, hãy nhấn nút bên dưới.", "Sao chép liên kết ứng dụng", "Đã sao chép liên kết ứng dụng.",
+  ]),
+  ms: additionalCopy([
+    "Buka dalam WIFIGATE", "Jemputan WIFIGATE", "Buka jemputan WIFIGATE anda dengan selamat dalam aplikasi.",
+    "WIFIGATE sedang dibuka…", "Kami sedang cuba membuka jemputan anda dalam aplikasi.",
+    "Pautan jemputan ini tidak mengandungi maklumat akses. Minta pengirim menghantarnya semula.",
+    "Jika WIFIGATE tidak dibuka secara automatik, tekan butang di bawah.", "Salin pautan aplikasi", "Pautan aplikasi telah disalin.",
+  ]),
+  fil: additionalCopy([
+    "Buksan sa WIFIGATE", "Imbitasyon sa WIFIGATE", "Ligtas na buksan ang imbitasyon mo sa WIFIGATE app.",
+    "Binubuksan ang WIFIGATE…", "Sinusubukan naming buksan ang imbitasyon mo sa app.",
+    "Walang detalye sa pag-access ang link ng imbitasyong ito. Hilingin sa nagpadala na ipadala itong muli.",
+    "Kung hindi awtomatikong bumukas ang WIFIGATE, pindutin ang button sa ibaba.", "Kopyahin ang link ng app", "Nakopya na ang link ng app.",
+  ]),
+};
+
+export const invitationCopyErrors = {
+  es: "No se pudo copiar el enlace. Inténtalo de nuevo.",
+  fr: "Impossible de copier le lien. Réessayez.",
+  de: "Der Link konnte nicht kopiert werden. Versuchen Sie es erneut.",
+  nl: "De link kon niet worden gekopieerd. Probeer het opnieuw.",
+  it: "Impossibile copiare il link. Riprova.",
+  pt: "Não foi possível copiar a ligação. Tente novamente.",
+  "pt-BR": "Não foi possível copiar o link. Tente novamente.",
+  pl: "Nie udało się skopiować linku. Spróbuj ponownie.",
+  no: "Kunne ikke kopiere lenken. Prøv igjen.",
+  cs: "Odkaz se nepodařilo zkopírovat. Zkuste to znovu.",
+  ru: "Не удалось скопировать ссылку. Попробуйте ещё раз.",
+  uk: "Не вдалося скопіювати посилання. Спробуйте ще раз.",
+  tr: "Bağlantı kopyalanamadı. Lütfen tekrar deneyin.",
+  ar: "تعذّر نسخ الرابط. يُرجى المحاولة مرة أخرى.",
+  hi: "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
+  bn: "লিঙ্কটি কপি করা যায়নি। আবার চেষ্টা করুন।",
+  mr: "दुवा कॉपी करता आला नाही. पुन्हा प्रयत्न करा.",
+  te: "లింక్‌ను కాపీ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+  "zh-Hans": "无法复制链接，请重试。",
+  "zh-Hant": "無法複製連結，請再試一次。",
+  ja: "リンクをコピーできませんでした。もう一度お試しください。",
+  ko: "링크를 복사하지 못했습니다. 다시 시도해 주세요.",
+  da: "Linket kunne ikke kopieres. Prøv igen.",
+  sv: "Det gick inte att kopiera länken. Försök igen.",
+  hu: "Nem sikerült másolni a hivatkozást. Próbálkozzon újra.",
+  el: "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Δοκιμάστε ξανά.",
+  ro: "Nu am putut copia linkul. Încearcă din nou.",
+  hr: "Poveznicu nije bilo moguće kopirati. Pokušajte ponovno.",
+  fi: "Linkkiä ei voitu kopioida. Yritä uudelleen.",
+  bg: "Връзката не можа да бъде копирана. Опитайте отново.",
+  sr: "Веза није могла да се копира. Покушајте поново.",
+  sk: "Odkaz sa nepodarilo skopírovať. Skúste to znova.",
+  sl: "Povezave ni bilo mogoče kopirati. Poskusite znova.",
+  id: "Tautan tidak dapat disalin. Coba lagi.",
+  th: "คัดลอกลิงก์ไม่ได้ โปรดลองอีกครั้ง",
+  vi: "Không thể sao chép liên kết. Vui lòng thử lại.",
+  ms: "Pautan tidak dapat disalin. Cuba lagi.",
+  fil: "Hindi nakopya ang link. Subukan ulit.",
 };

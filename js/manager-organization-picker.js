@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { attachPopover, placeFloating } from "./popover.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 import { sharedOrganizationRole } from "./role-guide.js";
@@ -17,7 +18,7 @@ export function createManagerOrganizationPicker({
   language = "en",
   onSelect,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const root = node("div", undefined, "manager-organization-picker");
   const selected = organizations.find((org) => org.id === selectedId);
   const trigger = node(

@@ -55,6 +55,17 @@ test("management deep links survive sign-in only for global administrators", () 
   assert.equal(loginDestination(admin, path, "he"), path);
 });
 
+test("workspace locales preserve existing paths and permissions through sign-in", () => {
+  const path = "/dashboard/platform/?tab=accounts#people";
+  const member = parsePlatformIdentity(profile());
+  const admin = parsePlatformIdentity({ ...profile(), platformRole: "admin" });
+  assert.equal(loginPath(path, "pt-br"), `/pt-br/login/?next=${encodeURIComponent(path)}`);
+  assert.equal(pageLanguage({ pathname: "/zh-hant/login/", search: "?lang=ar" }), "zh-Hant");
+  assert.equal(pageLanguage({ pathname: "/dashboard/", search: "?lang=pt-br" }), "pt-BR");
+  assert.equal(loginDestination(admin, path, "ar"), "/dashboard/platform/?tab=accounts&lang=ar#people");
+  assert.equal(loginDestination(member, path, "ar"), "/dashboard/?lang=ar");
+});
+
 test("platform identity requires all server states and matches the signed-in account", () => {
   assert.equal(
     parsePlatformIdentity(profile(), "test-user").products.manager.state,

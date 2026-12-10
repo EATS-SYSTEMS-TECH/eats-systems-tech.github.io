@@ -1,15 +1,14 @@
 import { attachPopover } from "./popover.js";
+import { SITE_LANGUAGES } from "./site-languages.js";
+import { localePrefix, withSiteLocale } from "./site-locale.js";
 
 // Match the public site's flag, language name and compact dropdown while
 // retaining the current dashboard route, query parameters and fragment.
 export function renderPlatformLanguage(select, language, label) {
   if (!select) return;
   const website = select.closest("header")?.querySelector(".dashboard-website-link");
-  if (website) website.href = language === "he" ? "/he/" : "/";
-  const choices = [
-    { code: "en", name: "English", flag: "flag-us.webp" },
-    { code: "he", name: "עברית", flag: "flag-il.svg" },
-  ];
+  if (website) website.href = localePrefix(language) + "/";
+  const choices = SITE_LANGUAGES;
   const wrapper = document.createElement("div");
   wrapper.className = "platform-language";
   const button = document.createElement("button");
@@ -26,26 +25,23 @@ export function renderPlatformLanguage(select, language, label) {
   panel.hidden = true;
   function flag(choice) {
     const image = document.createElement("img");
-    image.src = `/assets/img/flags/${choice.flag}`;
+    image.src = `/assets/img/flags/${choice.flagSrc}`;
     image.alt = "";
     image.width = 30;
     image.height = 20;
     return image;
   }
-  const selected = choices.find((choice) => choice.code === language);
-  button.title = `${label}: ${selected.name}`;
-  button.setAttribute("aria-label", `${label}: ${selected.name}`);
+  const selected = choices.find((choice) => choice.code === language) ?? choices[0];
+  button.title = `${label}: ${selected.label}`;
+  button.setAttribute("aria-label", `${label}: ${selected.label}`);
   button.append(flag(selected));
   for (const choice of choices) {
     const link = document.createElement("a");
-    const url = new URL(location.href);
-    if (choice.code === "he") url.searchParams.set("lang", "he");
-    else url.searchParams.delete("lang");
-    link.href = url.href;
+    link.href = withSiteLocale(new URL(location.href), choice.code).href;
     link.lang = choice.code;
     link.hreflang = choice.code;
     if (choice.code === language) link.setAttribute("aria-current", "true");
-    link.append(flag(choice), document.createTextNode(choice.name));
+    link.append(flag(choice), document.createTextNode(choice.label));
     panel.append(link);
   }
   wrapper.append(button, panel);
@@ -57,10 +53,7 @@ export function renderPlatformLanguage(select, language, label) {
       // Host changes views with history.pushState, after this menu is mounted.
       // Resolve the links when opened so switching language keeps that view.
       for (const link of panel.querySelectorAll("a[lang]")) {
-        const url = new URL(location.href);
-        if (link.lang === "he") url.searchParams.set("lang", "he");
-        else url.searchParams.delete("lang");
-        link.href = url.href;
+        link.href = withSiteLocale(new URL(location.href), link.lang).href;
       }
     },
   });

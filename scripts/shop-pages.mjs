@@ -3,6 +3,7 @@
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
+import translations from "./shop-copy.json" with { type: "json" };
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
@@ -50,38 +51,53 @@ export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
 // Per-line copy. Limits are shown as facts; benefits as the product page list.
 const LINES = {
   en: {
-    privateHome: { tag: "For private homes", headline: "Come home. Your entrance opens automatically.",
-      audience: "Your home gate opens by itself as you arrive, for everyone in the household, and for unlimited guests by link. No remote copies or SIM at the gate. No required subscription fees.",
+    privateHome: { tag: "For private homes", headline: "For private homes, yards, gardens or private parking spaces.",
+      audience: "Your gate opens as you arrive, with your phone still in your pocket. It works for everyone in the household, and you can share access links with as many guests as you like.",
       limits: ["20 admins", "20 users", "Unlimited guests"],
       localOpening: true,
-      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "One-time payment. No required subscription fees."] },
-    building: { tag: "For residential buildings", headline: "The committee stops copying remotes.",
-      audience: "Residents can use the building’s systems from their phones. There is one payment per system, with no SIM and no per-resident charge.",
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Pay once; a subscription is optional."] },
+    building: { tag: "For residential buildings", headline: "For apartment buildings, lobby doors or shared garages.",
+      audience: "Residents can open the lobby door or garage with a tap, or automatically with their phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
       limits: ["20 admins", "1,000 users", "Unlimited guests"],
-      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "WhatsApp links for guests and couriers, with directions and a time window you choose.", "Easy user invitations", "Invite guests in one tap."] },
-    sensitiveArea: { tag: "For restricted rooms", headline: "Retire the code everyone knows.",
-      audience: "For the room where you must know who went in: only people you approved by name, a log of openings and denials, and local access that works even when the network goes down.",
+      localOpening: true,
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Invite new residents in the app."] },
+    sensitiveArea: { tag: "For restricted rooms", headline: "For sensitive facilities or areas with heightened security requirements.",
+      audience: "You decide who can enter. The log shows who opened the entrance and whose access was denied. The system runs locally over Bluetooth, with encrypted access even without a network connection.",
       limits: ["20 admins", "950 users", "Unlimited guests"],
-      benefits: ["Seamless automatic entry with Auto Open on compatible systems, once enabled, while your phone stays in your pocket.", "Names and phone numbers on the access list stay local.", "Open doors and manage permissions over Bluetooth. App sign-in uses a Google or Apple account with a verified email.", "Encrypted access communication with replay protection.", "Filter and export logged openings and denials.", "Personal invitations tied to an authorized user’s phone number.", "Guest invitations are issued by admins.", "Scheduled or manual lockdown blocks opening from the app."],
+      benefits: [
+        "Once Auto Open is enabled on a compatible system, you can enter automatically with your phone in your pocket.",
+        "The system works without cloud services, apart from a one-time account verification when you sign in to the app.",
+        "Open doors and manage access over Bluetooth. To sign in, use a Google or Apple account with a verified email address.",
+        "Each command from the app to the controller is encrypted and authenticated using AES-256. Each user has their own key.",
+        "Every opening from the app has four layers of protection: controller authentication, encryption, phone authentication, and protection against copying and replay attacks.",
+        "The system uses established NIST algorithms, which are also widely used in finance and government.",
+        { text: "Opening from the app was tested against Flipper Zero, HackRF One, Ubertooth One and nRF52840 and withstood every attempt.", securityLink: "Security details" },
+        "Filter and export the log of openings and denied attempts.",
+        "Send a personal invitation tied to the authorized user's phone number.",
+        "Only admins can invite guests.",
+        "Scheduled locking prevents opening from the app.",
+      ],
       note: "Offline system. Subscription add-ons are unavailable." },
-    work: { tag: "For offices and businesses", headline: "Interview invites in one tap. No limit.",
-      audience: "Staff open with their phones, and candidates, clients and couriers get a link in one tap. No fobs, no shared code and no per-employee fee.",
+    work: { tag: "For offices and businesses", headline: "For offices, business entrances or employee parking.",
+      audience: "Send new employees an access link and revoke access in the app when someone leaves. No badges to collect or codes to change. Pay once per system, not per employee.",
+      localOpening: true,
       limits: ["20 admins", "990 users", "Unlimited visitors"],
-      benefits: ["Seamless automatic entry with Auto Open, while your phone stays in your pocket.", "Invite staff by link and revoke access in the app.", "Scheduled access links for interviews, clients and suppliers.", "Reception can invite visitors with guest invitation rights.", "Visitor history with visitor and inviter names."] },
-    stay: { tag: "For short stays", headline: "Your guest is on the way. So is their access.",
-      audience: "Every booking gets an entry link for its stay, with arrival directions. No key handover, no lockbox and no waiting up at night.",
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let visitors in without sharing the business's entry code.", "In one tap, send candidates, clients, suppliers and couriers a link with directions and temporary access.", "Give each employee access on their own phone, without cards that can get lost.", "Reception staff can invite visitors if they have permission.", "See who arrived and who invited them in the visitor log.", "The access history shows who opened the entrance and when."] },
+    stay: { tag: "For vacation rentals and guest accommodations", headline: "For cabins, vacation rentals or guesthouses.",
+      audience: "Every booking gets an access link for the duration of the stay, with directions. There are no keys to hand over, no lockbox, and no need to wait for guests to arrive.",
       limits: ["20 admins", "30 users", "Unlimited guests"],
-      benefits: ["A separate access link for each booking, from check-in to check-out.", "Private invitations use the guest’s phone number. Guests sign in to the app with Google or Apple.", "Directions, parking and unit details in the link.", "Cleaning staff use their phones, with access revocable in the app.", "One-time payment with no required subscription or per-booking fees."] },
-    generic: { tag: "For general use", headline: "All WIFIGATE capabilities ALL IN ONE",
+      benefits: ["A separate access link for each booking, from check-in to checkout.", "Private invitations use the guest's phone number. Guests sign in to the app with Google or Apple.", "The link includes directions, parking information and location details.", "Cleaning staff use their phones to enter. You can revoke access in the app.", "Pay once, with no required subscription and no fee for inviting guests."] },
+    generic: { tag: "For general use",
       summary: "All WIFIGATE capabilities in one controller.", exception: "Except for capabilities specific to WIFIGATE Sensitive Area.",
       audience: "Manage access to compatible entrances from the WIFIGATE app, with optional subscriptions.",
       limits: ["20 admins", "999 users"],
-      benefits: ["Open supported entrances from the WIFIGATE app.", "Enable Auto Open on compatible systems.", "Share scheduled guest access links with arrival directions.", "Manage your systems remotely with an optional WIFIGATE Manager subscription."],
+      localOpening: true,
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Pay once; a subscription is optional."],
       compatibility: "WIFIGATE ALL supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
-    rollerShutter: { tag: "For business roller shutters", headline: "Teams change. Your shutter stays yours.",
-      audience: "Your shop's roller shutter opens and closes from your team's phones. No remotes to copy, no key switch exposed outside, and a record of who opened and who closed.",
+    rollerShutter: { tag: "For business roller shutters", headline: "For roller shutters in shops, warehouses or workshops.",
+      audience: "Your team can open and close the business's roller shutter from their phones. There's no need to copy remotes or install an exposed key switch outside. Each opening and closing is logged with the name of the person who operated it.",
       limits: ["20 admins", "500 users", "Unlimited guests"],
-      benefits: ["Authorized staff open and close from their phones near the shutter.", "Give each employee individual access without handing out keys or tracking copies.", "Temporary access links for technicians or suppliers during chosen hours.", "Opening and closing history by name and time."] },
+      benefits: ["Stand in front of the shutter when operating it from your phone so you can see the shutter and its surroundings.", "There's no need to copy keys or track copies, reducing the risk of keys falling into the wrong hands.", "When an employee leaves, revoke their access in the app.", "Send technicians and suppliers a link with directions and temporary access in one tap.", "See who opened or closed the shutter and when.", "Give each employee individual access."] },
   },
   he: {
     privateHome: { tag: "לבית הפרטי", headline: "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
@@ -150,15 +166,15 @@ const COPY = {
     unavailableText: "Add the product to your cart and send the order to our WhatsApp Business. Our team gets back to you there about price, installation and delivery.",
     factUse: "Made for", shutterUseValue: "Business and industrial roller shutters",
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
-    businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Subscription plans.",
-    businessIntro: "WIFIGATE works locally, straight from the app, with no cloud services. Subscription plans add cloud extensions: WIFIGATE Manager to control all your systems from anywhere in the world, and WIFIGATE Host for automated guest access management. The choice is yours, depending on your needs.",
-    managerOnlyHeading: "Optional subscription",
-    managerOnlyIntro: "WIFIGATE works locally, straight from the app, with no cloud services. With an optional WIFIGATE Manager subscription, you can control all your systems from anywhere in the world.",
+    businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Plans for businesses",
+    businessIntro: "WIFIGATE For Business plans give you more ways to control and manage the WIFIGATE systems you already have. You can add a plan to your existing systems.",
+    businessNote: "WIFIGATE Sensitive area is not supported by WIFIGATE For Business.",
         hostTag: "Guest access automation", hostDescription: "Automated guest access management for every booking: access starts at check-in and expires at checkout, with no keys or codes.",
             hostFeatures: ["Automatic access for every booking", "Access ends on its own at checkout", "Plans from a single property to large portfolios"],
-    managerTag: "Organization management", managerDescription: "All your systems, from anywhere in the world: your organization's controllers, users and permissions in one browser dashboard.",
-    hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Residential buildings", "Offices", "Sports facilities", "Parking facilities", "And more…"],
-    managerFeatures: ["All your systems in one place", "People and permissions management", "Complete access history"],
+    managerTag: "Organization management", managerShopTag: "Organization or <strong>property management.</strong>",
+    managerDescription: "Manage entrance systems remotely across the buildings you look after, from one dashboard in your browser.",
+    hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared garages", "And more…"],
+    managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
     catalogDescription: "Explore the six WIFIGATE product lines: private homes, residential buildings, restricted rooms, offices, short stays and business roller shutters. Add them to your cart and send your order on WhatsApp.",
   },
@@ -202,6 +218,44 @@ const COPY = {
   },
 };
 
+
+export function validateShopLocales(locales) {
+  const problems = [];
+  function check(value, source, key) {
+    if (typeof source === "function" || value === source && typeof source !== "object") return;
+    if (typeof source === "string") {
+      if (typeof value !== "string" || !value.trim() || /[\u0590-\u05ff\u2047]|\[7\d\d\]/u.test(value)) problems.push(key);
+    } else if (Array.isArray(source)) {
+      if (!Array.isArray(value) || value.length !== source.length) problems.push(key);
+      else source.forEach((item, i) => check(value[i], item, `${key}.${i}`));
+    } else if (source && typeof source === "object") {
+      if (!value || typeof value !== "object") problems.push(key);
+      else Object.entries(source).forEach(([name, item]) => check(value[name], item, `${key}.${name}`));
+    } else problems.push(key);
+  }
+  for (const locale of locales.filter(locale => !Object.hasOwn(COPY, locale))) {
+    const bundle = translations[locale];
+    if (!bundle) { problems.push(locale); continue; }
+    check(bundle.copy, COPY.en, `${locale}.copy`);
+    for (const [line, { limits, ...source }] of Object.entries(LINES.en)) check(bundle.lines?.[line], source, `${locale}.${line}`);
+    for (const key of ["breadcrumb", "productTitle", "unlimitedGuests", "unlimitedVisitors"]) check(bundle.copy?.[key], key, `${locale}.copy.${key}`);
+    check(bundle.copy?.header, { cart: ["cart", "title", "close", "empty", "price", "checkout", "note", "subtotal"], remove: "remove", increase: "increase", decrease: "decrease" }, `${locale}.copy.header`);
+    check(bundle.copy?.cart, { items: "items", controller: "controller", subscription: "subscription", subscriptionNote: "note", greeting: "greeting", units: "units", rfNote: "remote" }, `${locale}.copy.cart`);
+  }
+  if (problems.length) throw new Error(`Missing or invalid shop copy: ${problems.join(", ")}`);
+}
+
+function shopCopy(locale) {
+  const copy = COPY[locale] || translations[locale]?.copy;
+  if (!copy) throw new Error(`Missing shop copy: ${locale}`);
+  return copy;
+}
+
+export function shopHeaderCopy(locale) {
+  const copy = translations[locale]?.copy;
+  return copy ? { ...copy.header, shop: copy.shop, runtime: { ...copy.cart, soldOut: copy.soldOut } } : undefined;
+}
+
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const localePath = (locale, suffix = "") => `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/${suffix ? `${suffix}/` : ""}`;
 const productPath = (locale, { id, slug = id }) => localePath(locale, `shop/${slug}`);
@@ -216,12 +270,12 @@ const coverArtwork = (product) => `/assets/img/${BLUE_COVER_ART[product.line]}`;
 function coverCapacities(line, locale, labels) {
   const numberFormat = new Intl.NumberFormat(locale);
   return [
-    ["admin", labels.admins, line.limits[0]],
-    ["user", labels.users, line.limits[1]],
-  ].map(([role, label, limit]) => ({
+    ["admin", labels.admins, line.capacities?.[0] ?? Number(line.limits[0].split(" ", 1)[0].replaceAll(",", ""))],
+    ["user", labels.users, line.capacities?.[1] ?? Number(line.limits[1].split(" ", 1)[0].replaceAll(",", ""))],
+  ].map(([role, label, count]) => ({
     role,
     label,
-    count: numberFormat.format(Number(limit.split(" ", 1)[0].replaceAll(",", ""))),
+    count: numberFormat.format(count),
   }));
 }
 
@@ -260,30 +314,34 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
 
-const lineCopy = (locale, product) => LINES[locale === "he" ? "he" : "en"][product.line];
+function lineCopy(locale, { line }) {
+  if (Object.hasOwn(LINES, locale)) return LINES[locale][line];
+  const copy = shopCopy(locale);
+  const base = LINES.en[line];
+  const capacities = base.limits.slice(0, 2).map(limit => Number(limit.split(" ", 1)[0].replaceAll(",", "")));
+  const localized = translations[locale].lines[line];
+  const limits = coverCapacities({ capacities }, locale, shopCoverLabels(locale)).map(({ count, label }) => `${count} ${label}`);
+  if (base.limits.length === 3) limits.push(line === "work" ? copy.unlimitedVisitors : copy.unlimitedGuests);
+  return { ...localized, limits, capacities };
+}
 
 function renderLineArt(product) {
   return `<span class="shop-line-art__code" dir="ltr" aria-hidden="true">${product.code}</span>`;
 }
 
-function renderAllInOneSummary(line, inlineException = true) {
-  return `<p class="shop-all-in-one-summary">${line.summary}${inlineException ? `<span>${line.exception}</span>` : ""}</p>`;
+function renderProductBenefit(benefit, locale) {
+  if (typeof benefit === "string") return `<li>${benefit}</li>`;
+  return `<li><span>${escapeHtml(benefit.text)} <a class="shop-plan__details" href="${localePath(locale, "security-privacy")}">${escapeHtml(benefit.securityLink)}</a></span></li>`;
 }
 
 // The blue cover leads, followed by the product line artwork.
 function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   const line = lineCopy(locale, product);
-  const allInOne = product.line === "generic";
-  const generalUseCard = allInOne && locale === "he";
-  const useChecklist = allInOne && !generalUseCard;
-  const category = useChecklist ? `<p class="shop-product-card__category">${line.tag}</p>` : "";
+  const generalUseCard = product.line === "generic";
   const headline = generalUseCard ? line.tag : line.headline;
   const descriptionClass = generalUseCard ? " shop-product-card__description--usage" : "";
   const showHeadline = locale !== "he" || line.showHeadlineInCatalog || generalUseCard;
-  const description = showHeadline
-    ? `<p class="shop-product-card__description${descriptionClass}">${headline}</p>${useChecklist ? renderAllInOneSummary(line) : ""}`
-    : "";
-  const cardCopy = category + description;
+  const cardCopy = showHeadline ? `<p class="shop-product-card__description${descriptionClass}">${headline}</p>` : "";
   const href = productPath(locale, product);
   const coverLabels = shopCoverLabels(locale);
   const slides = [
@@ -295,7 +353,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
       <${headingTag} class="shop-product-card__name shop-blue-cover__title" dir="ltr" lang="en">${escapeHtml(product.name)}</${headingTag}>
       ${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">${cardCopy ? `\n      ${cardCopy}` : ""}
-      ${renderList(useChecklist ? "shop-product-card__facts shop-checklist" : "shop-product-card__facts", line.limits)}
+      ${renderList("shop-product-card__facts", line.limits)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
@@ -315,7 +373,7 @@ function lineSpecs(copy, product, line) {
     ? copy.gateSpecs.filter(([label]) => label === copy.usersLabel || label === copy.subscriptionLabel)
     : copy.gateSpecs;
   return rows.map(([label, value, ltr]) => {
-    if (label === copy.usersLabel) return [label, copy.userLimit(line.limits[0], line.limits[1])];
+    if (label === copy.usersLabel) return [label, `${line.limits[0]} · ${line.limits[1]}`];
     if (label === copy.subscriptionLabel && line.note) return [label, line.note];
     return [label, value, ltr];
   });
@@ -349,8 +407,8 @@ function renderBusiness(locale, copy) {
     { id: "host", name: "WIFIGATE Host", page: "wifigate-host" },
   ].filter(({ id }) => showHostInShop || id !== "host")
     .map(({ page, ...card }) => ({ ...card, href: isPageHidden(page) ? null : localePath(locale, page) }));
-  const heading = (!showHostInShop && copy.managerOnlyHeading) || copy.businessHeading;
-  const intro = (!showHostInShop && copy.managerOnlyIntro) || copy.businessIntro;
+  const heading = copy.businessHeading;
+  const intro = copy.businessIntro;
   const note = copy.businessNote ? `<p><small>* ${copy.businessNote}</small></p>` : "";
   return `<div class="shop-divider" aria-hidden="true"><span>${copy.businessEyebrow}</span></div>
     <section class="shop-business" id="for-business" aria-labelledby="shop-business-title"><header class="shop-business__heading"><h2 id="shop-business-title">${heading}</h2><p>${intro}</p>${note}</header><div class="shop-business__grid">${cards.map((card) => renderBusinessCard(copy, card)).join("\n")}</div></section>`;
@@ -454,7 +512,7 @@ function renderGallery(product, line, locale, copy) {
 }
 
 function renderBreadcrumb(locale, copy, product) {
-  return `<nav class="shop-breadcrumb" aria-label="${locale === "he" ? "מיקום באתר" : "Breadcrumb"}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li>${product ? `<a href="${localePath(locale, "shop")}">${copy.shop}</a>` : `<span aria-current="page">${copy.shop}</span>`}</li>${product ? `<li><span aria-current="page" dir="ltr">${product.name}</span></li>` : ""}</ol></nav>`;
+  return `<nav class="shop-breadcrumb" aria-label="${escapeHtml(copy.breadcrumb || (locale === "he" ? "מיקום באתר" : "Breadcrumb"))}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li>${product ? `<a href="${localePath(locale, "shop")}">${copy.shop}</a>` : `<span aria-current="page">${copy.shop}</span>`}</li>${product ? `<li><span aria-current="page" dir="ltr">${product.name}</span></li>` : ""}</ol></nav>`;
 }
 
 function renderSpecs(rows) {
@@ -466,23 +524,25 @@ function renderAccordion(title, content, { open = false } = {}) {
 }
 
 export function getShopPageContent(locale, productId = null) {
-  const copy = COPY[locale === "he" ? "he" : "en"];
+  const copy = shopCopy(locale);
   const entry = productId === null ? null : SHOP_PRODUCTS.find(({ id, slug }) => id === productId || slug === productId);
   if (productId !== null && !entry) throw new Error(`Unknown shop product: ${productId}`);
-  const contentLang = locale === "he" ? "he" : "en";
+  const contentLang = locale;
+  const breadcrumbs = [copy.home, copy.shop];
   if (!entry) {
     return {
       title: copy.catalogTitle,
       description: copy.catalogDescription,
       contentLang,
+      breadcrumbs,
       main: `${renderBreadcrumb(locale, copy)}<header class="shop-heading"><p class="shop-eyebrow">${copy.eyebrow}</p><h1 class="shop-heading__title">${copy.heading.map((line) => `<span>${line}</span>`).join(" ")}</h1></header><div class="shop-catalog-meta"><span>${copy.allProducts}</span><span>${copy.products}</span></div>${renderCatalog(locale, copy)}${renderBusiness(locale, copy)}`,
     };
   }
   const product = entry;
   const { shutter } = product, line = lineCopy(locale, product);
   const allInOne = product.line === "generic";
-  const usageWithLimits = allInOne && locale === "he";
-  const exceptionNote = allInOne && locale === "he"
+  const usageWithLimits = allInOne;
+  const exceptionNote = allInOne
     ? `<p class="shop-all-in-one-exception"><small><span aria-hidden="true">*</span> ${line.exception}</small></p>`
     : "";
   const soldOut = cartProduct(product.id)?.soldOut;
@@ -498,21 +558,22 @@ export function getShopPageContent(locale, productId = null) {
   const localOpeningNote = line.localOpening
     ? `<p id="shop-local-opening-note"><small><span aria-hidden="true">*</span> ${copy.managerWifi}</small></p>`
     : "";
-  const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => `<li>${item}</li>`).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
+  const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => renderProductBenefit(item, locale)).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
   // An offline line takes no subscription, so it has no plan to choose.
   const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
   const accordions = shutter
     ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${renderAccordion(copy.specs, renderSpecs(copy.shutterSpecs), { open: true })}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
     : `${renderAccordion(copy.specs, renderSpecs(lineSpecs(copy, product, line)), { open: true })}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
-    title: `${product.name} | ${locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop"}`,
+    title: `${product.name} | ${copy.productTitle || (locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop")}`,
     description: `${line.audience} ${soldOut ? `${copy.soldOut}.` : copy.stockNote}`,
     contentLang,
+    breadcrumbs,
     product,
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${allInOne ? "" : category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${allInOne ? category : ""}${headline}${allInOne ? renderAllInOneSummary(line, !exceptionNote) : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}

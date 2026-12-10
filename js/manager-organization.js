@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import {
   createOrganizationLogo,
   hasOrganizationLogo,
@@ -77,7 +78,7 @@ export async function renderManagerOrganization({
   errorText,
   isCurrent,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const detail = await api(path);
   if (!isCurrent()) return null;
   const { organization: org, permissions, owner } = detail;

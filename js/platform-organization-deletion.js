@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { deletePlatformOrganization } from "./api/index.js";
 export function createPlatformOrganizationDeletion({
   user,
@@ -5,7 +6,7 @@ export function createPlatformOrganizationDeletion({
   ensureRecent,
   onChanged,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const node = (tag, text) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;

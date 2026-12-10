@@ -6,7 +6,7 @@ export const AUTO_OPEN_PAGE_KEY = "auto-open";
 
 // headline, then three title/text pairs for the highlights: hands free, arrival, permission.
 const COPY = {
-  en: ["Arrive. Enter. Carry on.", "Hands free", "Keep your phone in your pocket and your hands free.", "A smoother arrival", "Come in comfortably and get on with your day.", "For authorized users", "Automatic entry for people with permission to enter."],
+  en: ["Come straight in with Auto Open", "Your phone stays in your pocket", "No need to find your phone or open the app. The entrance opens when you arrive.", "No need to stop", "Go straight in without waiting at the entrance.", "In the rain or after dark", "There's no license plate camera to rely on, even in the rain or after dark."],
   he: ["פתיחה אוטומטית, חוויית כניסה חלקה", "הטלפון נשאר בכיס", "לא מחפשים אותו ולא פותחים אפליקציה. מגיעים, והכניסה נפתחת.", "בלי לעצור בדרך", "לא מחכים מול הכניסה. נכנסים וממשיכים ביום.", "גם בגשם, גם בחושך", "בלי מצלמה שצריכה לזהות לוחית רישוי, ובלי תקלות בגלל מזג האוויר."],
   es: ["Llega. Entra. Sigue con tu día.", "Manos libres", "Deja el teléfono en el bolsillo y mantén las manos libres.", "Una llegada más cómoda", "Entra con comodidad y sigue con tu día.", "Para usuarios autorizados", "Entrada automática para las personas que tienen permiso para entrar."],
   fr: ["Arrivez. Entrez. Poursuivez votre journée.", "Les mains libres", "Gardez votre téléphone dans votre poche et les mains libres.", "Une arrivée plus agréable", "Entrez en toute simplicité et poursuivez votre journée.", "Pour les utilisateurs autorisés", "Une entrée automatique pour les personnes autorisées à entrer."],

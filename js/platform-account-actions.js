@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { visibleProductIds } from "./platform-model.js";
 import {
   changePlatformProductAccess,
@@ -19,7 +20,7 @@ export function createPlatformAccountActions({
   ensureRecent,
   onChanged,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   let dialog,
     closed = false;
   const message = (error) =>

@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { payRequest } from "./api/index.js";
 import qrcode from "./vendor/qrcode-generator.js";
 import { createManagerSystemCard } from "./manager-system-card.js";
@@ -59,7 +60,7 @@ export function payTariff(config, language = "en") {
 }
 
 export function createPayDashboard({ root, user, language = "en", api, onProfile = () => {} }) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   const rawRequest = api ?? ((path, method = "GET", body, key) => payRequest(user, path, method, body, key));
   const request = (path, method = "GET", body, key) => activity.track(
     method !== "GET" ? t("מעדכן את הנתונים…", "Updating data…") : path.endsWith("/me") ? t("טוען את סביבת העבודה…", "Loading your workspace…") : t("טוען מערכות…", "Loading systems…"),

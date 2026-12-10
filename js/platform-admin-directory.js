@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import {
   getPlatformDirectory,
   getPlatformOrganizationOverview,
@@ -55,7 +56,7 @@ export function createPlatformAdminDirectory({
   standalone = false,
   ensureRecent,
 }) {
-  const t = (he, en) => (language === "he" ? he : en);
+  const t = (he, en) => (workspaceText(language, he, en));
   const organizationView = () => ["organizations", "organization-users"].includes(selected);
   const directorySearch = createDirectorySearchLoader(user);
   let searchTimer, organizationId = "", organizationItems = [], selectedOrganizationRole = "all";

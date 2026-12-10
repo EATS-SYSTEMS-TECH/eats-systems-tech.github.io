@@ -34,7 +34,7 @@
   <link href="../css/styles.css?v=20261114hover1" rel="stylesheet">
   <link href="../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
   <link href="../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../css/niche-flow.css?v=20261207a11y">
-
+  <link href="../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
   <script defer="" src="../js/utils.js?v=20260402a"></script>
@@ -44,7 +44,7 @@
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script><script defer="" src="../js/accessibility.js?v=20261027d"></script>
   <script defer="" src="../js/niche-page.js?v=20260708a"></script>
-
+  <script defer="" src="../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../js/line-hero-nosim.js?v=20261116lh14"><script type="module" src="../js/line-hero.js?v=20261116lh14"></script>
   <meta name="description" content="Your phone talks straight to the gate. WIFIGATE talks directly to the installed device, so the entrance needs no SIM card, data plan, or external Wi-Fi router.">
   <meta name="robots" content="index, follow">
@@ -257,6 +257,48 @@
           "item": "https://wifigate.io/no-sim-no-router/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wifigate.io/no-sim-no-router/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://wifigate.io/no-sim-no-router/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does my phone connect to the controller without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, mobile network or router."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do guests need internet to get in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They need internet to receive the invitation link and sign in to the app. At the entrance, their phone connects directly to the controller without internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When do I need Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The WIFIGATE Manager plan lets you open entrances remotely, manage users and see access history in a browser. For that plan, connect the controller to a 2.4 GHz Wi-Fi network. Opening the entrance from your phone on site still works without internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a monthly connectivity bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The entrance doesn't need a SIM card or data plan, so there's no monthly connectivity bill."
+          }
+        }
+      ]
     }
   ]
 }
@@ -378,7 +420,14 @@
 
 
     <!-- The existing FAQ behavior receives localized details in this list. -->
-
+    <section aria-labelledby="niche-faq-title" id="niche-faq" class="niche-section seo-faq">
+      <div class="container seo-faq__layout">
+        <div class="niche-section__header">
+          <h2 id="niche-faq-title" class="niche-section__title">Frequently asked questions</h2>
+        </div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">How does my phone connect to the controller without internet?</summary><div class="seo-faq__answer"><p dir="ltr">When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, mobile network or router.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Do guests need internet to get in?</summary><div class="seo-faq__answer"><p dir="ltr">They need internet to receive the invitation link and sign in to the app. At the entrance, their phone connects directly to the controller without internet.</p></div></details><details class="seo-faq__item"><summary dir="ltr">When do I need Wi-Fi?</summary><div class="seo-faq__answer"><p dir="ltr">The WIFIGATE Manager plan lets you open entrances remotely, manage users and see access history in a browser. For that plan, connect the controller to a 2.4 GHz Wi-Fi network. Opening the entrance from your phone on site still works without internet.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Is there a monthly connectivity bill?</summary><div class="seo-faq__answer"><p dir="ltr">No. The entrance doesn't need a SIM card or data plan, so there's no monthly connectivity bill.</p><p class="seo-faq__note" dir="ltr">* Optional WIFIGATE For Business plans are separate.</p></div></details></div>
+      </div>
+    </section>
   </main>
 
   <!-- Preserve the exact placeholder syntax consumed by shared partial injection. -->

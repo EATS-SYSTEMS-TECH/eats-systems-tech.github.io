@@ -1,3 +1,5 @@
+import { workspaceDictionary } from "./workspace-copy.js";
+
 const english = {
   title: "Choose your product",
   subtitle: "Your access is checked separately for each WIFIGATE product.",
@@ -223,5 +225,5 @@ const hebrew = {
 };
 
 export function platformText(language = "en") {
-  return language === "he" ? hebrew : english;
+  return workspaceDictionary(language, hebrew, english);
 }

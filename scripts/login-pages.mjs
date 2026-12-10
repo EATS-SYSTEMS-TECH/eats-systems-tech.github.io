@@ -140,6 +140,7 @@ export function renderLoginPage(template, locale, copy) {
   ).replace(/</g, "\\u003c");
   const values = {
     lang: locale,
+    loginScriptVersion: locale === "he" || locale === "en" ? "20261126factory1" : "20261210locales1",
     dir: RTL_LANGUAGES.has(locale) ? "rtl" : "ltr",
     homeHref: `${base}/`,
     currentFlag: language.flagSrc,

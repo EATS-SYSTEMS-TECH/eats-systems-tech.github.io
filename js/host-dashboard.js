@@ -19,6 +19,8 @@ import { getPlatformProfile } from "./api/index.js";
 import { parsePlatformIdentity, loginPath } from "./platform-model.js";
 import { renderProductSwitcher } from "./product-switcher.js";
 import { watchSession } from "./platform-session.js";
+import { localeQuery } from "./site-locale.js";
+import { loadWorkspaceCopy } from "./workspace-copy.js";
 import {
   hostIdentity,
   portalState,
@@ -41,7 +43,8 @@ import { mountRoleGuideButton } from "./role-guide.js";
 //   holds authenticator setup.
 const $ = (selector) => document.querySelector(selector);
 const language = hostLanguage;
-const pickerPath = language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
+await loadWorkspaceCopy(language);
+const pickerPath = "/dashboard/" + localeQuery(language);
 let currentUser;
 let identity;
 let generation = 0;

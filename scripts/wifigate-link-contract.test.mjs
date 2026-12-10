@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { invitationCopyErrors, wifigateLinkLocales } from "./wifigate-link-locales.mjs";
 
 // Execute the actual template controller, preserving opaque protocol fields.
 // This is a source contract; browser and phone handoffs have separate evidence.
 const template = readFileSync(new URL("../templates/wifigate-link.template.html", import.meta.url), "utf8");
 const controller = [...template.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
-  .map(match => match[1]).find(script => script.includes("function buildDeepLink("));
+  .map(match => match[1]).find(script => script.includes("const buildDeepLink ="));
 assert.ok(controller, "the utility template supplies its invitation controller");
 
 const cases = [
@@ -49,11 +51,25 @@ test("missing or damaged locale JSON retains every English fallback field", () =
       document: { addEventListener() {}, getElementById: () => dictionary },
     });
     const copy = JSON.parse(result);
-    assert.equal(copy.headingMissing, "Unable to open WIFIGATE");
     assert.equal(copy.headingFallback, "Continue in WIFIGATE");
     assert.equal(copy.copyButton, "Copy link");
     assert.equal(copy.copiedButton, "Link copied!");
     assert.equal(copy.copyError, "Couldn't copy link. Please try again.");
     assert.ok(copy.statusMissing && copy.statusFallback);
+  }
+});
+
+test("both invitation page variants render localized actions and copy errors in every target language", () => {
+  for (const { code } of SITE_LANGUAGES.filter(({ code }) => !["en", "he"].includes(code))) {
+    const copy = wifigateLinkLocales[code];
+    for (const route of ["wifigate-link", "wifigate-api"]) {
+      const html = readFileSync(new URL(`../${code.toLowerCase()}/${route}/index.html`, import.meta.url), "utf8");
+      const match = html.match(/<script[^>]+\bid="wifigate-link-copy"[^>]*>([^<]+)<\/script>/);
+      assert.ok(match, `${code}/${route}: the page has a locale dictionary`);
+      const data = JSON.parse(match[1]);
+      assert.equal(data.copyButton, copy.copyButton, `${code}/${route}: the share action uses local copy`);
+      assert.equal(data.copyError, invitationCopyErrors[code], `${code}/${route}: failures use local copy`);
+      assert.notEqual(data.statusMissing, wifigateLinkLocales.en.statusMissing, `${code}/${route}: missing details do not fall back to English`);
+    }
   }
 });

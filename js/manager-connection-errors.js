@@ -1,7 +1,8 @@
+import { workspaceText } from "./workspace-copy.js";
 // Only public, allowlisted error codes reach diagnostics. Server messages,
 // credentials, request payloads and cryptographic material are never displayed.
 export function managerConnectionError(error, language = "en", fallback = false) {
-  const t = (he, en) => language === "he" ? he : en;
+  const t = (he, en) => workspaceText(language, he, en);
   const original = typeof error === "string" ? error : error?.code ?? error?.message;
   const aliases = {
     "storage is busy - try again in a moment": "STORAGE_BUSY",

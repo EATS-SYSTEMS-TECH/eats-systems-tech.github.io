@@ -567,7 +567,7 @@ async function main() {
     for (const locale of localeOptions) expectedUrls.add(`${siteOrigin}${pagePath(locale, pageKey)}`);
   }
   expectedUrls.add(`${siteOrigin}/contact-us/`);
-  for (const locale of ['en', 'he']) {
+  for (const locale of localeOptions) {
     for (const pageKey of SHOP_PAGE_KEYS) expectedUrls.add(`${siteOrigin}${pagePath(locale, pageKey)}`);
   }
   for (const url of sitemapUrls) {

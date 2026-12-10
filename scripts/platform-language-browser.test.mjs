@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 test("dashboard language menu supports keyboard use and keeps the current route", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const mobile of [false, true]) {
-    for (const language of ["he", "en"]) {
+    for (const language of ["he", "en", "ar", "pt-BR"]) {
       const fixture = await scenario(browser, { mobile, enrolled: true, verified: true });
       const { page, context, errors } = fixture;
       try {
@@ -19,13 +20,19 @@ test("dashboard language menu supports keyboard use and keeps the current route"
         const selected = menu.locator('[aria-current="true"]');
         assert.equal(await selected.getAttribute("lang"), language);
         assert.equal(await selected.evaluate((node) => node === document.activeElement), true);
-        for (const lang of ["he", "en"]) {
+        assert.equal(await menu.locator("a").count(), SITE_LANGUAGES.length);
+        for (const lang of ["he", "en", "ar", "pt-BR", "zh-Hant"]) {
           const url = new URL(await menu.locator(`[lang="${lang}"]`).getAttribute("href"));
           assert.equal(url.pathname, "/dashboard/");
           assert.equal(url.searchParams.get("view"), "products");
-          assert.equal(url.searchParams.get("lang"), lang === "he" ? "he" : null);
+          assert.equal(url.searchParams.get("lang"), lang === "en" ? null : lang);
           assert.equal(url.hash, "#workspaces");
         }
+        if (language === "ar") {
+          assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+          assert.equal(await page.locator("#platform-title").innerText(), "ملفي الشخصي");
+        }
+        if (language === "pt-BR") assert.equal(await page.locator("#platform-title").innerText(), "Meu perfil");
         const bounds = await menu.boundingBox();
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
         if (process.env.DASHBOARD_PREVIEW_DIR) {

@@ -1,10 +1,11 @@
+import { workspaceText } from "./workspace-copy.js";
 // DOM dialogs keep confirmations within the workspace and cancel on navigation.
 export function createManagerDialog({
   language = "en",
   host = document.body,
 } = {}) {
   const he = language === "he";
-  const t = (h, e) => (he ? h : e);
+  const t = (h, e) => (workspaceText(language, h, e));
   let active;
   function cancel() {
     active?.(null);

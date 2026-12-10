@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { createManagerSystemCard } from "./manager-system-card.js";
 import { ManagerExampleConnection } from "./manager-example-connection.js";
 import {
@@ -28,7 +29,7 @@ export function createManagerExamples({
   renderSystemActions,
 }) {
   const he = language === "he",
-    t = (h, e) => (he ? h : e);
+    t = (h, e) => (workspaceText(language, h, e));
   const data = createManagerExampleData();
   const organizations = managerExampleOrganizations.map((definition, index) => {
     const assignments = index === 0 ? data.assignments : new Set();

@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // Guest invitation from a Manager workspace. The gate signs the pass for the
 // administrator behind the Manager delegation (ADMIN_ISSUE_GUEST_PASS) and the
 // Manager API seals it into the link the WIFIGATE app opens. The browser holds
@@ -35,7 +36,7 @@ export function managerGuestWindow({ name, phone, from, until, now = Date.now() 
 
 // The text of the e-mail and share sheet, in the app's guest-link style.
 export function managerGuestMessage({ language, gateName, guestName, notBefore, notAfter, url }) {
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   const format = new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { dateStyle: "short", timeStyle: "short" });
   return [
     t("WIFIGATE · גישת אורח", "WIFIGATE · Guest access"),
@@ -49,7 +50,7 @@ export function managerGuestMessage({ language, gateName, guestName, notBefore, 
 }
 
 export function renderManagerGuestInvite(content, { language, gateName, supported, issue, now = () => Date.now() }) {
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   const el = (tag, text, cls) => {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = text;

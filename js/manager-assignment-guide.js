@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
@@ -7,7 +8,7 @@ let guideId = 0;
 
 /** Illustrated help only. Advancing a step never assigns a system. */
 export function createManagerAssignmentGuide(language = "en") {
-  const he = language === "he", t = (h, e) => he ? h : e;
+  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
   const node = (tag, text, cls) => {
     const element = document.createElement(tag);
     if (text) element.textContent = text;
