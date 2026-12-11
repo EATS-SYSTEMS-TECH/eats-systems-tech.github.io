@@ -1,6 +1,6 @@
 // scripts/benefit-cards.mjs
 // The shape of the benefit cards of a use-case or landing page, checked
-// against the Hebrew source: { icon, title, text, tags?, visual? } per card,
+// against the Hebrew source: { icon, title, text, tags?, note?, visual? } per card,
 // with the visual of the lead card in one of the types setNicheBenefits draws.
 // Every locale keeps the Hebrew's cards, icons, tags, visual and numbers.
 
@@ -34,6 +34,7 @@ export function benefitCardProblems(at, cards, source) {
       if (!filled(card?.[field])) problems.push(`${path}.${field} is missing`);
       else sameNumbers(`${path}.${field}`, card[field], from[field]);
     }
+    if (card?.note !== undefined && !filled(card.note)) problems.push(path + ".note must be nonempty text");
     const tags = card?.tags || [];
     const sourceTags = from.tags || [];
     if (tags.length !== sourceTags.length || !tags.every(filled)) problems.push(`${path}.tags needs ${sourceTags.length} labels`);

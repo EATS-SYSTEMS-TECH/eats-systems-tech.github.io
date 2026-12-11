@@ -228,6 +228,13 @@ function setNicheBenefits($, benefits, locale, { art = false, assetPrefix = '' }
       for (const value of benefit.tags) { const tag = $('<li>').addClass('bento-tag'); setLocalizedText($, tag, value, locale); tags.append(tag); }
       body.append(tags);
     }
+    if (benefit.note) {
+      const noteId = 'niche-benefit-note-' + (index + 1);
+      const small = $('<small>');
+      setLocalizedText($, small, benefit.note, locale);
+      title.attr('aria-describedby', noteId);
+      body.append($('<p>').attr({ id: noteId, role: 'note' }).append(small));
+    }
     card.append(top, body);
     if (benefit.visual) card.addClass('bento-card--with-visual').append(renderBenefitVisual($, benefit.visual, locale));
     list.append(card);
