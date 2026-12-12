@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Mas kaunting remote. Mas kaunting abala.",
           "text": "Mas kaunting remote na bibilhin, ipo-program, iaabot, at pamamahalaan, sa halip na may remote para sa bawat sasakyan at bawat user.",
           "tags": [
-            "Kasabay ng kasalukuyang remote"
+            "Kasabay ng kasalukuyang remote",
+            "Walang subscription"
           ]
         },
         {

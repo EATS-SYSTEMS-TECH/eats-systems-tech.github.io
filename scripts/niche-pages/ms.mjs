@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Kurang alat kawalan jauh. Kurang kerumitan.",
           "text": "Kurang alat kawalan jauh untuk dibeli, dikod, diserahkan dan diurus, bukannya satu untuk setiap kenderaan dan setiap pengguna.",
           "tags": [
-            "Bersama kawalan jauh sedia ada"
+            "Bersama kawalan jauh sedia ada",
+            "Tanpa langganan"
           ]
         },
         {

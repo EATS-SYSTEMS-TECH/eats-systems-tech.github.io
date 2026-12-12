@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Moins de télécommandes. Moins de tracas.",
           "text": "Moins de télécommandes à acheter, programmer, remettre et gérer, au lieu d'une par voiture et par utilisateur.",
           "tags": [
-            "Avec vos télécommandes"
+            "Avec vos télécommandes",
+            "Sans abonnement"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Menos comandos. Menos complicações.",
           "text": "Menos comandos para comprar, programar, entregar e gerir, em vez de um comando para cada carro e cada utilizador.",
           "tags": [
-            "Com os comandos existentes"
+            "Com os comandos existentes",
+            "Sem subscrição"
           ]
         },
         {

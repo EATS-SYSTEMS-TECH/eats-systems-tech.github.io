@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Menos controles. Menos dor de cabeça.",
           "text": "Menos controles para comprar, programar, entregar e gerenciar, em vez de um controle para cada carro e cada usuário.",
           "tags": [
-            "Com os controles existentes"
+            "Com os controles existentes",
+            "Sem assinatura"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Bớt điều khiển từ xa. Bớt phiền toái.",
           "text": "Bớt điều khiển từ xa phải mua, cài đặt, bàn giao và quản lý, thay vì mỗi xe và mỗi người một chiếc.",
           "tags": [
-            "Cùng điều khiển hiện có"
+            "Cùng điều khiển hiện có",
+            "Không thuê bao"
           ]
         },
         {

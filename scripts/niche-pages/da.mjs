@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Færre fjernbetjeninger. Mindre besvær.",
           "text": "Færre fjernbetjeninger at købe, kode, udlevere og administrere i stedet for én til hver bil og hver bruger.",
           "tags": [
-            "Med eksisterende fjernbetjeninger"
+            "Med eksisterende fjernbetjeninger",
+            "Uden abonnement"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Manj daljincev. Manj sitnosti.",
           "text": "Manj daljincev za nakup, programiranje, predajo in upravljanje, namesto daljinca za vsak avto in vsakega uporabnika.",
           "tags": [
-            "Ob obstoječih daljincih"
+            "Ob obstoječih daljincih",
+            "Brez naročnine"
           ]
         },
         {

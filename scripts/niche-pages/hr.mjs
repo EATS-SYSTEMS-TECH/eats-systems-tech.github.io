@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Manje daljinskih upravljača. Manje gnjavaže.",
           "text": "Manje upravljača za kupnju, programiranje, predaju i održavanje, umjesto jednog za svaki automobil i svakog korisnika.",
           "tags": [
-            "Uz postojeće upravljače"
+            "Uz postojeće upravljače",
+            "Bez pretplate"
           ]
         },
         {

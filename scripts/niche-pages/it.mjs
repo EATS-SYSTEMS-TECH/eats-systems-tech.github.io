@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Meno telecomandi. Meno pensieri.",
           "text": "Meno telecomandi da comprare, programmare, consegnare e gestire, invece di uno per ogni auto e ogni utente.",
           "tags": [
-            "Con i telecomandi esistenti"
+            "Con i telecomandi esistenti",
+            "Senza abbonamento"
           ]
         },
         {

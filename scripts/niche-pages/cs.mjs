@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Méně ovladačů. Méně starostí.",
           "text": "Méně ovladačů ke koupi, programování, předávání a správě, místo ovladače pro každé auto a každého uživatele.",
           "tags": [
-            "Vedle stávajících ovladačů"
+            "Vedle stávajících ovladačů",
+            "Bez předplatného"
           ]
         },
         {

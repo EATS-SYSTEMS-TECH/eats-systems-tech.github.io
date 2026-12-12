@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Kevesebb távirányító. Kevesebb bajlódás.",
           "text": "Kevesebb távirányítót kell megvenni, kódolni, átadni és kezelni, ahelyett hogy minden autóhoz és minden felhasználóhoz külön távirányító kellene.",
           "tags": [
-            "Meglévő távirányítók mellett"
+            "Meglévő távirányítók mellett",
+            "Előfizetés nélkül"
           ]
         },
         {

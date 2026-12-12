@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Mai puține telecomenzi. Mai puține bătăi de cap.",
           "text": "Mai puține telecomenzi de cumpărat, de programat, de predat și de gestionat, în locul unei telecomenzi pentru fiecare mașină și fiecare utilizator.",
           "tags": [
-            "Cu telecomenzile existente"
+            "Cu telecomenzile existente",
+            "Fără abonament"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Minder afstandsbedieningen. Minder gedoe.",
           "text": "Minder afstandsbedieningen om te kopen, te programmeren, uit te delen en te beheren, in plaats van één voor elke auto en elke gebruiker.",
           "tags": [
-            "Naast bestaande afstandsbedieningen"
+            "Naast bestaande afstandsbedieningen",
+            "Geen abonnement"
           ]
         },
         {

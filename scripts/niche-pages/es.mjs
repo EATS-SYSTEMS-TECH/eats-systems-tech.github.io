@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Menos controles. Menos complicaciones.",
           "text": "Menos controles remotos que comprar, programar, entregar y gestionar, en lugar de uno para cada vehículo y cada usuario.",
           "tags": [
-            "Junto a tus controles"
+            "Junto a tus controles",
+            "Sin suscripción"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Färre fjärrkontroller. Mindre krångel.",
           "text": "Färre fjärrkontroller att köpa, koda, lämna över och hantera, i stället för en till varje bil och varje användare.",
           "tags": [
-            "Parallellt med fjärrkontrollerna"
+            "Parallellt med fjärrkontrollerna",
+            "Utan abonnemang"
           ]
         },
         {

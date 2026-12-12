@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Mniej pilotów. Mniej zachodu.",
           "text": "Mniej pilotów do kupowania, programowania, przekazywania i zarządzania, zamiast jednego dla każdego samochodu i każdego użytkownika.",
           "tags": [
-            "Obok dotychczasowych pilotów"
+            "Obok dotychczasowych pilotów",
+            "Bez abonamentu"
           ]
         },
         {

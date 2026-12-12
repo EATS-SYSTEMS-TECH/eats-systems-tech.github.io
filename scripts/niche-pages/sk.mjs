@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Menej ovládačov. Menej starostí.",
           "text": "Menej ovládačov na kúpu, programovanie, odovzdávanie a správu, namiesto ovládača pre každé auto a každého používateľa.",
           "tags": [
-            "Popri existujúcich ovládačoch"
+            "Popri existujúcich ovládačoch",
+            "Bez predplatného"
           ]
         },
         {

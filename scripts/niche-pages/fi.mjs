@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Vähemmän kaukosäätimiä. Vähemmän vaivaa.",
           "text": "Vähemmän kaukosäätimiä ostettavaksi, koodattavaksi, luovutettavaksi ja hallittavaksi, kun jokaiselle autolle ja käyttäjälle ei tarvita omaansa.",
           "tags": [
-            "Nykyisten kaukosäätimien rinnalla"
+            "Nykyisten kaukosäätimien rinnalla",
+            "Ei tilausta"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Daha az kumanda. Daha az uğraş.",
           "text": "Her araç ve her kullanıcı için ayrı kumanda yerine satın alınacak, kodlanacak, teslim edilecek ve yönetilecek daha az kumanda.",
           "tags": [
-            "Mevcut kumandalarla birlikte"
+            "Mevcut kumandalarla birlikte",
+            "Abonelik yok"
           ]
         },
         {

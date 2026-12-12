@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Fewer remotes. Less hassle.",
           "text": "Fewer remotes to buy, program, hand out, and manage, instead of one for every car and every user.",
           "tags": [
-            "Alongside existing remotes"
+            "Alongside existing remotes",
+            "No subscription"
           ]
         },
         {

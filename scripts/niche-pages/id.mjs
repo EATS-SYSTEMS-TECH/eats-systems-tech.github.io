@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Lebih sedikit remote. Lebih sedikit kerepotan.",
           "text": "Lebih sedikit remote yang harus dibeli, diprogram, diserahkan, dan dikelola, alih-alih satu remote untuk setiap mobil dan setiap pengguna.",
           "tags": [
-            "Bersama remote yang ada"
+            "Bersama remote yang ada",
+            "Tanpa langganan"
           ]
         },
         {

@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Weniger Handsender. Weniger Aufwand.",
           "text": "Weniger Handsender, die gekauft, angelernt, übergeben und verwaltet werden müssen, statt eines Handsenders für jedes Auto und jeden Nutzer.",
           "tags": [
-            "Neben vorhandenen Handsendern"
+            "Neben vorhandenen Handsendern",
+            "Ohne Abo"
           ]
         },
         {

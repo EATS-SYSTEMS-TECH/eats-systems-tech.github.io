@@ -513,11 +513,12 @@ export default {
           ]
         },
         {
-          "icon": "remote",
+          "icon": "card-off",
           "title": "Færre fjernkontroller. Mindre styr.",
           "text": "Færre fjernkontroller å kjøpe, kode, dele ut og administrere, i stedet for én til hver bil og hver bruker.",
           "tags": [
-            "Med eksisterende fjernkontroller"
+            "Med eksisterende fjernkontroller",
+            "Uten abonnement"
           ]
         },
         {
