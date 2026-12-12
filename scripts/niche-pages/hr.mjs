@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Vozač telefonom otvara parkirnu rampu i električna dvorišna vrata",
       "faq": [
         {
-          "question": "Mogu li telefonom otvoriti električna dvorišna vrata ili parkirnu rampu?",
-          "answer": "Da. WIFIGATE se spaja na vrata ili rampu, a ovlašteni korisnici otvaraju ih iz aplikacije WIFIGATE, s trajnim ili privremenim dozvolama."
-        },
-        {
-          "question": "Trebaju li vrata SIM karticu ili internetsku vezu?",
-          "answer": "Ne. Telefon komunicira izravno s uređajem WIFIGATE, pa vratima ne treba SIM kartica, internetski paket ni vanjski Wi-Fi usmjerivač."
+          "question": "Trebaju li vratima SIM kartica ili internet?",
+          "answer": "Ne*. Otvaranje telefonom kod vrata radi preko Bluetooth veze, bez SIM kartice, internetskog paketa ili Wi-Fi usmjerivača.",
+          "note": "* Za daljinsko upravljanje s nadzorne ploče WIFIGATE Manager povežite kontroler na Wi-Fi. I tada otvaranje telefonom kod vrata i dalje radi preko Bluetooth veze."
         },
         {
           "question": "Mogu li i dalje koristiti postojeće daljinske upravljače?",
-          "answer": "Da. Postojeći daljinski upravljači i dalje rade uz upravljanje iz aplikacije, pa ništa ne treba bacati."
+          "answer": "Da*. Daljinski upravljači kompatibilni sa sustavom i dalje rade uz upravljanje iz aplikacije.",
+          "note": "* Na modelima s podrškom za daljinski upravljač, nakon provjere kompatibilnosti."
         },
         {
           "question": "Postoji li mjesečna naknada?",
-          "answer": "Ne. Uređaj i ugradnju plaćate samo jednom, bez mjesečne pretplate i bez periodičnih plaćanja."
+          "answer": "Ne*. Uređaj i ugradnju plaćate jednom, a otvaranje telefonom dostupno je bez pretplate i bez trajnog naloga.",
+          "note": "* Daljinsko upravljanje uz WIFIGATE Manager zasebna je usluga."
+        },
+        {
+          "question": "Kako dobavljaču ili gostu dati privremeni pristup?",
+          "answer": "Unaprijed iz aplikacije WIFIGATE pošaljite dozvolu za razdoblje u kojem je potrebna, a ona se sama zatvara.*",
+          "note": "* Dobavljač ili gost mora instalirati aplikaciju WIFIGATE da bi otvorio vrata."
+        },
+        {
+          "question": "Kako radi automatsko otvaranje (Auto Open)?",
+          "answer": "Administratori sustava odlučuju tko dobiva automatsko otvaranje. Oni koji ga imaju ulaze dok se vrata sama otvaraju, bez vađenja telefona iz džepa."
+        },
+        {
+          "question": "Mogu li vidjeti tko je i kada otvorio vrata?",
+          "answer": "Da*. Kad je povijest ulazaka uključena, u aplikaciji vidite tko je i kada otvorio vrata.",
+          "note": "* Uz WIFIGATE Manager i kontroler povezan na Wi-Fi, povijest možete pregledavati i upravljati dozvolama s bilo kojeg mjesta putem web nadzorne ploče."
         }
       ]
     },

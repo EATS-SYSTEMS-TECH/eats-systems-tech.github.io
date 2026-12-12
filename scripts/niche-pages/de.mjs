@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Autofahrer öffnet eine Parkschranke und ein elektrisches Tor mit dem Smartphone",
       "faq": [
         {
-          "question": "Kann ich ein elektrisches Tor oder eine Parkschranke mit dem Smartphone öffnen?",
-          "answer": "Ja. WIFIGATE wird an das Tor oder die Schranke angeschlossen, und berechtigte Nutzer öffnen über die WIFIGATE-App, mit dauerhaften oder temporären Berechtigungen."
-        },
-        {
-          "question": "Braucht das Tor eine SIM-Karte oder eine Internetverbindung?",
-          "answer": "Nein. Das Smartphone kommuniziert direkt mit dem WIFIGATE-Gerät, daher braucht das Tor keine SIM-Karte, keinen Internettarif und keinen externen Wi‑Fi-Router."
+          "question": "Braucht das Tor eine SIM-Karte oder Internet?",
+          "answer": "Nein*. Das Öffnen per Smartphone am Tor funktioniert über Bluetooth, ohne SIM-Karte, Internettarif oder Wi‑Fi-Router.",
+          "note": "* Für die Fernverwaltung über das Dashboard von WIFIGATE Manager verbinden Sie den Controller mit einem Wi‑Fi-Netz. Auch dann funktioniert das Öffnen per Smartphone am Tor weiterhin über Bluetooth."
         },
         {
           "question": "Kann ich meine vorhandenen Handsender weiter nutzen?",
-          "answer": "Ja. Vorhandene Handsender funktionieren parallel zur Steuerung über die App weiter, es muss also nichts weggeworfen werden."
+          "answer": "Ja*. Mit dem System kompatible Handsender funktionieren parallel zur Steuerung über die App weiter.",
+          "note": "* Bei Modellen mit Handsender-Unterstützung, nach einer Kompatibilitätsprüfung."
         },
         {
           "question": "Gibt es eine monatliche Gebühr?",
-          "answer": "Nein. Sie zahlen einmal für Gerät und Installation – ohne monatliches Abo und ohne laufende Gebühren."
+          "answer": "Nein*. Sie zahlen einmal für Gerät und Installation, und das Öffnen per Smartphone ist ohne Abo und ohne wiederkehrende Zahlung verfügbar.",
+          "note": "* Die Fernverwaltung über WIFIGATE Manager ist ein separater Dienst."
+        },
+        {
+          "question": "Wie gebe ich einem Dienstleister oder Gast temporären Zutritt?",
+          "answer": "Senden Sie vorab aus der WIFIGATE-App eine Berechtigung für das Zeitfenster, in dem sie benötigt wird, und sie erlischt von selbst.*",
+          "note": "* Der Dienstleister oder Gast muss die WIFIGATE-App installieren, um das Tor zu öffnen."
+        },
+        {
+          "question": "Wie funktioniert das automatische Öffnen (Auto Open)?",
+          "answer": "Die Administratoren des Systems entscheiden, wer das automatische Öffnen erhält. Wer es hat, kommt herein, während sich das Tor von selbst öffnet, ohne das Smartphone aus der Tasche zu nehmen."
+        },
+        {
+          "question": "Kann ich sehen, wer das Tor wann geöffnet hat?",
+          "answer": "Ja*. Wenn die Zutrittshistorie aktiviert ist, sehen Sie in der App, wer das Tor wann geöffnet hat.",
+          "note": "* Mit WIFIGATE Manager und einem Controller, der mit Wi‑Fi verbunden ist, können Sie die Historie von überall über das Web-Dashboard einsehen und Berechtigungen verwalten."
         }
       ]
     },

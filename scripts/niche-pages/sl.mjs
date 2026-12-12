@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Voznik s telefonom odpira parkirno zapornico in električna dvoriščna vrata",
       "faq": [
         {
-          "question": "Ali lahko električna dvoriščna vrata ali parkirno zapornico odprem s telefonom?",
-          "answer": "Da. WIFIGATE se poveže z dvoriščnimi vrati ali zapornico, pooblaščeni uporabniki pa jih odpirajo v aplikaciji WIFIGATE s stalnimi ali začasnimi dovoljenji."
-        },
-        {
-          "question": "Ali dvoriščna vrata potrebujejo kartico SIM ali internetno povezavo?",
-          "answer": "Ne. Telefon komunicira neposredno z napravo WIFIGATE, zato vrata ne potrebujejo kartice SIM, internetnega paketa ali zunanjega usmerjevalnika Wi‑Fi."
+          "question": "Ali dvoriščna vrata potrebujejo kartico SIM ali internet?",
+          "answer": "Ne*. Odpiranje s telefonom pri vratih deluje prek povezave Bluetooth, brez kartice SIM, internetnega paketa ali usmerjevalnika Wi‑Fi.",
+          "note": "* Za upravljanje na daljavo z nadzorne plošče WIFIGATE Manager povežite krmilnik z omrežjem Wi‑Fi. Tudi takrat odpiranje s telefonom pri vratih še naprej deluje prek povezave Bluetooth."
         },
         {
           "question": "Ali lahko še naprej uporabljam obstoječe daljince?",
-          "answer": "Da. Obstoječi daljinci še naprej delujejo ob upravljanju iz aplikacije, zato vam ni treba ničesar zavreči."
+          "answer": "Da*. Daljinci, združljivi s sistemom, še naprej delujejo ob upravljanju iz aplikacije.",
+          "note": "* Pri modelih s podporo za daljinec, po preverjanju združljivosti."
         },
         {
           "question": "Ali je treba plačevati mesečno naročnino?",
-          "answer": "Ne. Za napravo in namestitev plačate enkrat, brez mesečne naročnine in brez ponavljajočih se plačil."
+          "answer": "Ne*. Za napravo in namestitev plačate enkrat, odpiranje s telefonom pa je na voljo brez naročnine in brez trajnika.",
+          "note": "* Upravljanje na daljavo prek WIFIGATE Manager je ločena storitev."
+        },
+        {
+          "question": "Kako dobavitelju ali gostu dam začasen dostop?",
+          "answer": "Vnaprej pošljite dovoljenje iz aplikacije WIFIGATE za časovno okno, ko je potrebno, nato pa samo poteče.*",
+          "note": "* Dobavitelj ali gost mora za odpiranje vrat namestiti aplikacijo WIFIGATE."
+        },
+        {
+          "question": "Kako deluje samodejno odpiranje (Auto Open)?",
+          "answer": "Skrbniki sistema odločijo, kdo dobi Auto Open. Kdor ga ima, vstopi, ko se vrata odprejo sama, ne da bi telefon vzel iz žepa."
+        },
+        {
+          "question": "Ali lahko vidim, kdo je odprl vrata in kdaj?",
+          "answer": "Da*. Ko je zgodovina vstopov vklopljena, v aplikaciji vidite, kdo je odprl vrata in kdaj.",
+          "note": "* Z WIFIGATE Manager in krmilnikom, povezanim z omrežjem Wi‑Fi, lahko zgodovino pregledujete in upravljate dovoljenja od koder koli prek spletne nadzorne plošče."
         }
       ]
     },

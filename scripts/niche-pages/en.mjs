@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Driver opening a parking barrier and electric gate with a phone",
       "faq": [
         {
-          "question": "Can I open an electric gate or parking barrier from my phone?",
-          "answer": "Yes. WIFIGATE connects to the gate or barrier, and authorized users open it from the WIFIGATE app with permanent or temporary access."
-        },
-        {
-          "question": "Does the gate need a SIM card or internet connection?",
-          "answer": "No. The phone communicates directly with the WIFIGATE device, so the gate needs no SIM card, data plan, or external Wi-Fi router."
+          "question": "Does the gate need a SIM card or internet?",
+          "answer": "No*. Opening from your phone at the gate works over Bluetooth, with no SIM card, data plan or Wi-Fi router.",
+          "note": "* For remote management from the WIFIGATE Manager dashboard, connect the controller to Wi-Fi. Even then, opening from your phone at the gate keeps working over Bluetooth."
         },
         {
           "question": "Can I keep using my existing remotes?",
-          "answer": "Yes. Your existing remotes keep working alongside the app, so there's nothing to throw away."
+          "answer": "Yes*. Remotes that are compatible with the system keep working alongside control from the app.",
+          "note": "* On models with remote support, after a compatibility check."
         },
         {
           "question": "Is there a monthly fee?",
-          "answer": "No. You pay once for the device and installation, with no monthly subscription or recurring charges."
+          "answer": "No*. You pay once for the device and installation, and opening from your phone is available with no subscription or recurring payment.",
+          "note": "* Remote management through WIFIGATE Manager is a separate service."
+        },
+        {
+          "question": "How do I give a vendor or guest temporary access?",
+          "answer": "Send a permission in advance from the WIFIGATE app for the time window when it's needed, and it closes on its own.*",
+          "note": "* The vendor or guest needs to install the WIFIGATE app to open the gate."
+        },
+        {
+          "question": "How does Auto Open work?",
+          "answer": "The system's admins decide who gets Auto Open. People who have it get in as the gate opens on its own, without taking their phone out of their pocket."
+        },
+        {
+          "question": "Can I see who opened the gate and when?",
+          "answer": "Yes*. When entry history is turned on, you can see in the app who opened the gate and when.",
+          "note": "* With WIFIGATE Manager and a controller connected to Wi-Fi, you can view the history and manage permissions from anywhere through the web dashboard."
         }
       ]
     },

@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Tài xế mở barie bãi xe và cổng tự động bằng điện thoại",
       "faq": [
         {
-          "question": "Có thể mở cổng tự động hoặc barie bãi xe bằng điện thoại không?",
-          "answer": "Có. WIFIGATE được kết nối với cổng hoặc barie, và người có quyền mở từ ứng dụng WIFIGATE, với quyền cố định hoặc tạm thời."
-        },
-        {
-          "question": "Cổng có cần thẻ SIM hay kết nối internet không?",
-          "answer": "Không. Điện thoại giao tiếp trực tiếp với thiết bị WIFIGATE, nên cổng không cần thẻ SIM, gói cước internet hay router Wi‑Fi bên ngoài."
+          "question": "Cổng có cần thẻ SIM hay internet không?",
+          "answer": "Không*. Việc mở cổng bằng điện thoại ngay tại cổng hoạt động qua Bluetooth, không cần thẻ SIM, gói cước internet hay router Wi‑Fi.",
+          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, hãy kết nối bộ điều khiển với Wi‑Fi. Ngay cả khi đó, việc mở cổng bằng điện thoại tại cổng vẫn hoạt động qua Bluetooth."
         },
         {
           "question": "Có thể tiếp tục dùng remote hiện có không?",
-          "answer": "Có. Remote hiện có vẫn hoạt động song song với điều khiển từ ứng dụng, nên bạn không phải bỏ đi thứ gì."
+          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với điều khiển từ ứng dụng.",
+          "note": "* Với các mẫu có hỗ trợ remote, sau khi kiểm tra tương thích."
         },
         {
           "question": "Có phải trả phí hằng tháng không?",
-          "answer": "Không. Bạn chỉ thanh toán một lần cho thiết bị và chi phí lắp đặt, không thuê bao hằng tháng, không phí định kỳ."
+          "answer": "Không*. Bạn thanh toán một lần cho thiết bị và lắp đặt, và việc mở cổng bằng điện thoại không cần thuê bao hay phí định kỳ.",
+          "note": "* Quản lý từ xa qua WIFIGATE Manager là một dịch vụ riêng."
+        },
+        {
+          "question": "Làm sao để cấp quyền tạm thời cho nhà cung cấp hoặc khách?",
+          "answer": "Gửi trước một quyền từ ứng dụng WIFIGATE cho đúng khung giờ cần thiết, và quyền sẽ tự động đóng lại.*",
+          "note": "* Nhà cung cấp hoặc khách cần cài ứng dụng WIFIGATE để mở cổng."
+        },
+        {
+          "question": "Tự động mở (Auto Open) hoạt động thế nào?",
+          "answer": "Quản trị viên của hệ thống quyết định ai được dùng Auto Open. Người có Auto Open sẽ vào khi cổng tự mở, không cần lấy điện thoại ra khỏi túi."
+        },
+        {
+          "question": "Có thể xem ai đã mở cổng và vào lúc nào không?",
+          "answer": "Có*. Khi bật lịch sử ra vào, bạn có thể xem trong ứng dụng ai đã mở cổng và vào lúc nào.",
+          "note": "* Với WIFIGATE Manager và bộ điều khiển kết nối Wi‑Fi, bạn có thể xem lịch sử và quản lý quyền từ bất cứ đâu qua bảng điều khiển web."
         }
       ]
     },

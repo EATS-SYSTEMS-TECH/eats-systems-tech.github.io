@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Förare öppnar en parkeringsbom och elektrisk grind med mobilen",
       "faq": [
         {
-          "question": "Kan jag öppna en elektrisk grind eller parkeringsbom från mobilen?",
-          "answer": "Ja. WIFIGATE ansluts till grinden eller bommen, och behöriga användare öppnar den från WIFIGATE-appen med permanenta eller tillfälliga behörigheter."
-        },
-        {
-          "question": "Behöver grinden ett SIM-kort eller en internetanslutning?",
-          "answer": "Nej. Mobilen kommunicerar direkt med WIFIGATE-enheten, så grinden behöver varken SIM-kort, internetabonnemang eller en extern Wi-Fi-router."
+          "question": "Behöver grinden ett SIM-kort eller internet?",
+          "answer": "Nej*. Öppning från mobilen vid grinden fungerar via Bluetooth, utan SIM-kort, internetabonnemang eller Wi-Fi-router.",
+          "note": "* För fjärrhantering från instrumentpanelen i WIFIGATE Manager ansluter du kontrollern till Wi-Fi. Även då fortsätter öppning från mobilen vid grinden att fungera via Bluetooth."
         },
         {
           "question": "Kan jag fortsätta använda mina befintliga fjärrkontroller?",
-          "answer": "Ja. Befintliga fjärrkontroller fortsätter att fungera parallellt med styrningen via appen, så ingenting behöver slängas."
+          "answer": "Ja*. Fjärrkontroller som är kompatibla med systemet fortsätter att fungera parallellt med styrningen via appen.",
+          "note": "* På modeller med stöd för fjärrkontroll, efter en kompatibilitetskontroll."
         },
         {
           "question": "Finns det en månadsavgift?",
-          "answer": "Nej. Du betalar en gång för enheten och installationen, utan månadsabonnemang eller återkommande betalning."
+          "answer": "Nej*. Du betalar en gång för enheten och installationen, och öppning från mobilen är tillgänglig utan abonnemang eller återkommande betalning.",
+          "note": "* Fjärrhantering via WIFIGATE Manager är en separat tjänst."
+        },
+        {
+          "question": "Hur ger jag en leverantör eller gäst tillfällig åtkomst?",
+          "answer": "Skicka i förväg en behörighet från WIFIGATE-appen för det tidsfönster då den behövs, så stänger den av sig själv.*",
+          "note": "* Leverantören eller gästen behöver installera WIFIGATE-appen för att öppna grinden."
+        },
+        {
+          "question": "Hur fungerar automatisk öppning (Auto Open)?",
+          "answer": "Systemets administratörer bestämmer vem som får Auto Open. Den som har det kommer in när grinden öppnas av sig själv, utan att ta upp mobilen ur fickan."
+        },
+        {
+          "question": "Kan jag se vem som öppnade grinden och när?",
+          "answer": "Ja*. När åtkomsthistoriken är aktiverad ser du i appen vem som öppnade grinden och när.",
+          "note": "* Med WIFIGATE Manager och en kontroller ansluten till Wi-Fi kan du se historiken och hantera behörigheter var som helst via webbinstrumentpanelen."
         }
       ]
     },

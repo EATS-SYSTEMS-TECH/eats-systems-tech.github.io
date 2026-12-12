@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Sofőr telefonnal nyit parkolósorompót és elektromos kaput",
       "faq": [
         {
-          "question": "Nyithatok elektromos kaput vagy parkolósorompót a telefonomról?",
-          "answer": "Igen. A WIFIGATE a kapuhoz vagy sorompóhoz csatlakozik, a jogosult felhasználók pedig a WIFIGATE alkalmazásból nyitják, állandó vagy ideiglenes jogosultsággal."
-        },
-        {
-          "question": "Kell a kapuhoz SIM-kártya vagy internetkapcsolat?",
-          "answer": "Nem. A telefon közvetlenül a WIFIGATE eszközzel kommunikál, így a kapunak nincs szüksége SIM-kártyára, internetcsomagra vagy külső Wi-Fi-routerre."
+          "question": "Kell a kapuhoz SIM-kártya vagy internet?",
+          "answer": "Nem*. A kapunál a telefonról történő nyitás Bluetooth-on keresztül működik, SIM-kártya, internetcsomag és Wi-Fi-router nélkül.",
+          "note": "* A WIFIGATE Manager irányítópultjáról történő távoli kezeléshez csatlakoztassa a vezérlőt a Wi-Fi-hez. A kapunál a telefonról történő nyitás ekkor is tovább működik Bluetooth-on keresztül."
         },
         {
           "question": "Használhatom továbbra is a meglévő távirányítóimat?",
-          "answer": "Igen. A meglévő távirányítók az alkalmazásos vezérlés mellett továbbra is működnek, így semmit sem kell kidobni."
+          "answer": "Igen*. A rendszerrel kompatibilis távirányítók az alkalmazásos vezérlés mellett is tovább működnek.",
+          "note": "* Távirányító-támogatással rendelkező modelleknél, kompatibilitás-ellenőrzés után."
         },
         {
           "question": "Van havidíj?",
-          "answer": "Nincs. Egyszer fizet az eszközért és a telepítésért, havi előfizetés és rendszeres terhelés nélkül."
+          "answer": "Nincs*. Egyszer fizet az eszközért és a telepítésért, a telefonról történő nyitás pedig előfizetés és rendszeres terhelés nélkül érhető el.",
+          "note": "* A WIFIGATE Manager segítségével végzett távoli kezelés külön szolgáltatás."
+        },
+        {
+          "question": "Hogyan adhatok ideiglenes hozzáférést egy beszállítónak vagy vendégnek?",
+          "answer": "Küldjön előre jogosultságot a WIFIGATE alkalmazásból arra az időablakra, amikor szükség van rá, és az magától lezárul.*",
+          "note": "* A beszállítónak vagy a vendégnek telepítenie kell a WIFIGATE alkalmazást a kapu nyitásához."
+        },
+        {
+          "question": "Hogyan működik az automatikus nyitás (Auto Open)?",
+          "answer": "A rendszer adminisztrátorai döntik el, ki kap automatikus nyitást. Akinek van, úgy jut be, hogy a kapu magától kinyílik, és elő sem kell vennie a telefonját a zsebéből."
+        },
+        {
+          "question": "Láthatom, ki és mikor nyitotta ki a kaput?",
+          "answer": "Igen*. Ha a belépési előzmények be vannak kapcsolva, az alkalmazásban láthatja, ki és mikor nyitotta ki a kaput.",
+          "note": "* A WIFIGATE Manager segítségével és egy Wi-Fi-hez csatlakoztatott vezérlővel bárhonnan megtekintheti az előzményeket és kezelheti a jogosultságokat a webes irányítópulton."
         }
       ]
     },

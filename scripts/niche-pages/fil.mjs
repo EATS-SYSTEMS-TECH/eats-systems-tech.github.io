@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Drayber na nagbubukas ng harang sa paradahan at awtomatikong gate gamit ang telepono",
       "faq": [
         {
-          "question": "Puwede bang buksan ang awtomatikong gate o harang sa paradahan gamit ang telepono?",
-          "answer": "Oo. Nakakonekta ang WIFIGATE sa gate o harang, at binubuksan ito ng mga awtorisadong user mula sa WIFIGATE app, gamit ang permanente o pansamantalang pahintulot."
-        },
-        {
-          "question": "Kailangan ba ng gate ng SIM card o koneksyon sa internet?",
-          "answer": "Hindi. Direktang nakikipag-ugnayan ang telepono sa WIFIGATE device, kaya hindi kailangan ng gate ng SIM card, internet plan, o external Wi‑Fi router."
+          "question": "Kailangan ba ng gate ng SIM card o internet?",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate, nang walang SIM card, internet plan, o Wi‑Fi router.",
+          "note": "* Para sa remote na pamamahala mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa Wi‑Fi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate."
         },
         {
           "question": "Puwede pa bang gamitin ang mga kasalukuyang remote?",
-          "answer": "Oo. Patuloy na gumagana ang mga kasalukuyang remote kasabay ng kontrol mula sa app, kaya walang kailangang itapon."
+          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system kasabay ng kontrol mula sa app.",
+          "note": "* Sa mga modelong may suporta sa remote, pagkatapos ng compatibility check."
         },
         {
           "question": "May buwanang bayad ba?",
-          "answer": "Wala. Isang beses lang ang bayad para sa device at installation, walang buwanang subscription at walang paulit-ulit na singil."
+          "answer": "Wala*. Isang beses lang ang bayad para sa device at pagkakabit, at available ang pagbukas mula sa telepono nang walang subscription o paulit-ulit na singil.",
+          "note": "* Hiwalay na serbisyo ang remote na pamamahala sa pamamagitan ng WIFIGATE Manager."
+        },
+        {
+          "question": "Paano magbigay ng pansamantalang access sa supplier o bisita?",
+          "answer": "Magpadala nang maaga mula sa WIFIGATE app ng pahintulot para sa oras na kailangan ito, at kusa itong magsasara.*",
+          "note": "* Kailangang i-install ng supplier o bisita ang WIFIGATE app para mabuksan ang gate."
+        },
+        {
+          "question": "Paano gumagana ang awtomatikong pagbukas (Auto Open)?",
+          "answer": "Ang mga admin ng system ang nagpapasya kung sino ang makakakuha ng awtomatikong pagbukas. Ang mga mayroon nito ay nakakapasok habang kusang bumubukas ang gate, nang hindi inilalabas ang telepono sa bulsa."
+        },
+        {
+          "question": "Makikita ba kung sino ang nagbukas ng gate at kailan?",
+          "answer": "Oo*. Kapag naka-on ang kasaysayan ng mga pagpasok, makikita ninyo sa app kung sino ang nagbukas ng gate at kailan.",
+          "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa Wi‑Fi, makikita ninyo ang kasaysayan at mapapamahalaan ang mga pahintulot mula saanman sa pamamagitan ng web dashboard."
         }
       ]
     },

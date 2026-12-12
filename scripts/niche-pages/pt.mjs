@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Condutor a abrir uma barreira de estacionamento e um portão elétrico com o telemóvel",
       "faq": [
         {
-          "question": "Posso abrir um portão elétrico ou uma barreira de estacionamento pelo telemóvel?",
-          "answer": "Sim. A WIFIGATE liga-se ao portão ou à barreira, e os utilizadores autorizados abrem-nos pela aplicação WIFIGATE, com uma permissão permanente ou temporária."
-        },
-        {
-          "question": "O portão precisa de um cartão SIM ou de ligação à internet?",
-          "answer": "Não. O telemóvel comunica diretamente com o dispositivo WIFIGATE, por isso o portão não precisa de cartão SIM, de tarifário de internet nem de um router Wi‑Fi externo."
+          "question": "O portão precisa de cartão SIM ou de internet?",
+          "answer": "Não*. A abertura pelo telemóvel junto ao portão funciona por Bluetooth, sem cartão SIM, tarifário de internet ou router Wi‑Fi.",
+          "note": "* Para a gestão remota a partir do painel do WIFIGATE Manager, ligue o controlador ao Wi‑Fi. Mesmo assim, a abertura pelo telemóvel junto ao portão continua a funcionar por Bluetooth."
         },
         {
           "question": "Posso continuar a usar os comandos que já tenho?",
-          "answer": "Sim. Os comandos existentes continuam a funcionar em paralelo com o controlo pela aplicação, por isso não é preciso deitar nada fora."
+          "answer": "Sim*. Os comandos compatíveis com o sistema continuam a funcionar em paralelo com o controlo pela aplicação.",
+          "note": "* Em modelos com suporte para comando, após uma verificação de compatibilidade."
         },
         {
           "question": "Há alguma mensalidade?",
-          "answer": "Não. Paga uma única vez pelo dispositivo e pela instalação, sem mensalidades nem pagamentos recorrentes."
+          "answer": "Não*. Paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo telemóvel está disponível sem subscrição nem débito direto.",
+          "note": "* A gestão remota através do WIFIGATE Manager é um serviço à parte."
+        },
+        {
+          "question": "Como dou acesso temporário a um fornecedor ou a uma visita?",
+          "answer": "Envie antecipadamente, pela aplicação WIFIGATE, uma permissão para o período em que é necessária, e ela fecha-se sozinha.*",
+          "note": "* O fornecedor ou a visita tem de instalar a aplicação WIFIGATE para abrir o portão."
+        },
+        {
+          "question": "Como funciona a abertura automática (Auto Open)?",
+          "answer": "Os administradores do sistema decidem quem recebe o Auto Open. Quem o tem entra enquanto o portão se abre por si, sem tirar o telemóvel do bolso."
+        },
+        {
+          "question": "Posso ver quem abriu o portão e quando?",
+          "answer": "Sim*. Com o histórico de entradas ativado, vê na aplicação quem abriu o portão e quando.",
+          "note": "* Com o WIFIGATE Manager e um controlador ligado ao Wi‑Fi, pode consultar o histórico e gerir as permissões a partir de qualquer lugar através do painel web."
         }
       ]
     },

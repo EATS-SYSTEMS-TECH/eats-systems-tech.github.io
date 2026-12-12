@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Automobilist opent een slagboom en elektrische poort met de telefoon",
       "faq": [
         {
-          "question": "Kan ik een elektrische poort of slagboom met mijn telefoon openen?",
-          "answer": "Ja. WIFIGATE wordt aangesloten op de poort of slagboom, en bevoegde gebruikers openen die met de WIFIGATE-app, met vaste of tijdelijke toegangsrechten."
-        },
-        {
-          "question": "Heeft de poort een simkaart of internetverbinding nodig?",
-          "answer": "Nee. De telefoon communiceert rechtstreeks met het WIFIGATE-apparaat, dus de poort heeft geen simkaart, internetabonnement of externe Wi‑Fi-router nodig."
+          "question": "Heeft de poort een simkaart of internet nodig?",
+          "answer": "Nee*. Openen vanaf je telefoon bij de poort werkt via Bluetooth, zonder simkaart, internetabonnement of Wi‑Fi-router.",
+          "note": "* Voor beheer op afstand via het dashboard van WIFIGATE Manager verbind je de controller met Wi‑Fi. Ook dan blijft openen vanaf je telefoon bij de poort via Bluetooth werken."
         },
         {
           "question": "Kan ik mijn bestaande afstandsbedieningen blijven gebruiken?",
-          "answer": "Ja. Bestaande afstandsbedieningen blijven gewoon werken naast de bediening via de app, dus er hoeft niets weg."
+          "answer": "Ja*. Afstandsbedieningen die compatibel zijn met het systeem, blijven werken naast de bediening via de app.",
+          "note": "* Bij modellen met ondersteuning voor afstandsbedieningen, na een compatibiliteitscontrole."
         },
         {
           "question": "Zijn er maandelijkse kosten?",
-          "answer": "Nee. Je betaalt één keer voor het apparaat en de installatie, zonder maandelijks abonnement of doorlopende kosten."
+          "answer": "Nee*. Je betaalt één keer voor het apparaat en de installatie, en openen vanaf je telefoon is beschikbaar zonder abonnement of automatische incasso.",
+          "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
+        },
+        {
+          "question": "Hoe geef ik een leverancier of gast tijdelijke toegang?",
+          "answer": "Stuur vooraf vanuit de WIFIGATE-app een toegangsrecht voor het tijdvak waarin het nodig is, en het sluit vanzelf.*",
+          "note": "* De leverancier of gast moet de WIFIGATE-app installeren om de poort te openen."
+        },
+        {
+          "question": "Hoe werkt automatisch openen (Auto Open)?",
+          "answer": "De beheerders van het systeem bepalen wie Auto Open krijgt. Wie het heeft, komt binnen terwijl de poort vanzelf opengaat, zonder de telefoon uit de zak te halen."
+        },
+        {
+          "question": "Kan ik zien wie de poort heeft geopend en wanneer?",
+          "answer": "Ja*. Als de toegangsgeschiedenis is ingeschakeld, zie je in de app wie de poort heeft geopend en wanneer.",
+          "note": "* Met WIFIGATE Manager en een controller die met Wi‑Fi is verbonden, bekijk je de geschiedenis en beheer je toegangsrechten overal vandaan via het webdashboard."
         }
       ]
     },

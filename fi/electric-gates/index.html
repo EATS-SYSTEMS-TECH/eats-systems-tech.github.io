@@ -268,18 +268,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Voinko avata sähköportin tai pysäköintipuomin puhelimella?",
+          "name": "Tarvitseeko portti SIM-kortin tai internetin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kyllä. WIFIGATE kytketään porttiin tai puomiin, ja valtuutetut käyttäjät avaavat sen WIFIGATE-sovelluksesta pysyvällä tai väliaikaisella kulkuoikeudella."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Tarvitseeko portti SIM-kortin tai internetyhteyden?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ei. Puhelin on suoraan yhteydessä WIFIGATE-laitteeseen, joten portti ei tarvitse SIM-korttia, internet-liittymää eikä ulkoista Wi-Fi-reititintä."
+            "text": "Ei*. Avaaminen puhelimella portilla toimii Bluetoothin kautta ilman SIM-korttia, internet-liittymää tai Wi-Fi-reititintä."
           }
         },
         {
@@ -287,7 +279,7 @@
           "name": "Voinko jatkaa nykyisten kaukosäätimieni käyttöä?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kyllä. Nykyiset kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla, joten mitään ei tarvitse heittää pois."
+            "text": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla."
           }
         },
         {
@@ -295,7 +287,31 @@
           "name": "Onko kuukausimaksua?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ei. Maksat laitteesta ja asennuksesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta."
+            "text": "Ei*. Maksat laitteesta ja asennuksesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta tai toistuvaa veloitusta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Miten annan toimittajalle tai vieraalle väliaikaisen kulkuoikeuden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lähetä WIFIGATE-sovelluksesta etukäteen kulkuoikeus sille aikavälille, jolloin sitä tarvitaan, ja se sulkeutuu itsestään.*"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Miten automaattinen avaus (Auto Open) toimii?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Järjestelmän ylläpitäjät päättävät, kuka saa automaattisen avauksen. Ne, joilla se on, pääsevät sisään portin avautuessa itsestään, ottamatta puhelinta taskusta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Näenkö, kuka avasi portin ja milloin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä*. Kun kulkuhistoria on käytössä, näet sovelluksesta, kuka avasi portin ja milloin."
           }
         }
       ]
@@ -440,7 +456,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Usein kysytyt kysymykset</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Voinko avata sähköportin tai pysäköintipuomin puhelimella?</summary><div class="seo-faq__answer"><p dir="ltr">Kyllä. WIFIGATE kytketään porttiin tai puomiin, ja valtuutetut käyttäjät avaavat sen WIFIGATE-sovelluksesta pysyvällä tai väliaikaisella kulkuoikeudella.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tarvitseeko portti SIM-kortin tai internetyhteyden?</summary><div class="seo-faq__answer"><p dir="ltr">Ei. Puhelin on suoraan yhteydessä WIFIGATE-laitteeseen, joten portti ei tarvitse SIM-korttia, internet-liittymää eikä ulkoista Wi-Fi-reititintä.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Voinko jatkaa nykyisten kaukosäätimieni käyttöä?</summary><div class="seo-faq__answer"><p dir="ltr">Kyllä. Nykyiset kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla, joten mitään ei tarvitse heittää pois.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Onko kuukausimaksua?</summary><div class="seo-faq__answer"><p dir="ltr">Ei. Maksat laitteesta ja asennuksesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Tarvitseeko portti SIM-kortin tai internetin?</summary><div class="seo-faq__answer"><p dir="ltr">Ei*. Avaaminen puhelimella portilla toimii Bluetoothin kautta ilman SIM-korttia, internet-liittymää tai Wi-Fi-reititintä.</p><p class="seo-faq__note" dir="ltr">* Kun haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain Wi-Fi-verkkoon. Silloinkin avaaminen puhelimella portilla toimii edelleen Bluetoothin kautta.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Voinko jatkaa nykyisten kaukosäätimieni käyttöä?</summary><div class="seo-faq__answer"><p dir="ltr">Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla.</p><p class="seo-faq__note" dir="ltr">* Malleissa, joissa on kaukosäädintuki, yhteensopivuuden tarkistuksen jälkeen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Onko kuukausimaksua?</summary><div class="seo-faq__answer"><p dir="ltr">Ei*. Maksat laitteesta ja asennuksesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta tai toistuvaa veloitusta.</p><p class="seo-faq__note" dir="ltr">* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Miten annan toimittajalle tai vieraalle väliaikaisen kulkuoikeuden?</summary><div class="seo-faq__answer"><p dir="ltr">Lähetä WIFIGATE-sovelluksesta etukäteen kulkuoikeus sille aikavälille, jolloin sitä tarvitaan, ja se sulkeutuu itsestään.*</p><p class="seo-faq__note" dir="ltr">* Toimittajan tai vieraan on asennettava WIFIGATE-sovellus voidakseen avata portin.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Miten automaattinen avaus (Auto Open) toimii?</summary><div class="seo-faq__answer"><p dir="ltr">Järjestelmän ylläpitäjät päättävät, kuka saa automaattisen avauksen. Ne, joilla se on, pääsevät sisään portin avautuessa itsestään, ottamatta puhelinta taskusta.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Näenkö, kuka avasi portin ja milloin?</summary><div class="seo-faq__answer"><p dir="ltr">Kyllä*. Kun kulkuhistoria on käytössä, näet sovelluksesta, kuka avasi portin ja milloin.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Managerin ja Wi-Fi-verkkoon yhdistetyn ohjaimen avulla voit katsoa historiaa ja hallita kulkuoikeuksia mistä tahansa verkkohallintapaneelin kautta.</p></div></details></div>
       </div>
     </section>
   </main>

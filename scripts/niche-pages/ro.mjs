@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Șofer care deschide o barieră de parcare și o poartă electrică cu telefonul",
       "faq": [
         {
-          "question": "Pot deschide o poartă electrică sau o barieră de parcare din telefon?",
-          "answer": "Da. WIFIGATE se conectează la poartă sau la barieră, iar utilizatorii autorizați o deschid din aplicația WIFIGATE, cu permisiune permanentă sau temporară."
-        },
-        {
-          "question": "Poarta are nevoie de cartelă SIM sau de conexiune la internet?",
-          "answer": "Nu. Telefonul comunică direct cu dispozitivul WIFIGATE, așa că poarta nu are nevoie de cartelă SIM, abonament de internet sau router Wi-Fi extern."
+          "question": "Poarta are nevoie de cartelă SIM sau de internet?",
+          "answer": "Nu*. Deschiderea din telefon lângă poartă funcționează prin Bluetooth, fără cartelă SIM, abonament de internet sau router Wi-Fi.",
+          "note": "* Pentru gestionarea de la distanță din tabloul de bord WIFIGATE Manager, conectați controlerul la Wi-Fi. Chiar și așa, deschiderea din telefon lângă poartă funcționează în continuare prin Bluetooth."
         },
         {
           "question": "Pot folosi în continuare telecomenzile existente?",
-          "answer": "Da. Telecomenzile existente funcționează în continuare, alături de controlul din aplicație, așa că nu trebuie să aruncați nimic."
+          "answer": "Da*. Telecomenzile compatibile cu sistemul funcționează în continuare, alături de controlul din aplicație.",
+          "note": "* La modelele cu suport pentru telecomandă, după o verificare a compatibilității."
         },
         {
           "question": "Există o plată lunară?",
-          "answer": "Nu. Plătiți o singură dată pentru dispozitiv și instalare, fără abonament lunar și fără plăți recurente."
+          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv și instalare, iar deschiderea din telefon este disponibilă fără abonament și fără debit direct.",
+          "note": "* Gestionarea de la distanță prin WIFIGATE Manager este un serviciu separat."
+        },
+        {
+          "question": "Cum ofer acces temporar unui furnizor sau unui oaspete?",
+          "answer": "Trimiteți din timp, din aplicația WIFIGATE, o permisiune pentru intervalul în care este necesară, iar aceasta se închide singură.*",
+          "note": "* Furnizorul sau oaspetele trebuie să instaleze aplicația WIFIGATE pentru a deschide poarta."
+        },
+        {
+          "question": "Cum funcționează deschiderea automată (Auto Open)?",
+          "answer": "Administratorii sistemului decid cine primește Auto Open. Cei care o au intră în timp ce poarta se deschide singură, fără să scoată telefonul din buzunar."
+        },
+        {
+          "question": "Pot vedea cine a deschis poarta și când?",
+          "answer": "Da*. Când istoricul intrărilor este activat, vedeți în aplicație cine a deschis poarta și când.",
+          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți vedea istoricul și gestiona permisiunile de oriunde, din tabloul de bord web."
         }
       ]
     },

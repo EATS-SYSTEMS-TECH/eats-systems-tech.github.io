@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Kierowca otwiera telefonem szlaban parkingowy i bramę automatyczną",
       "faq": [
         {
-          "question": "Czy mogę otworzyć bramę automatyczną lub szlaban parkingowy telefonem?",
-          "answer": "Tak. WIFIGATE podłącza się do bramy lub szlabanu, a uprawnieni użytkownicy otwierają je w aplikacji WIFIGATE, ze stałym lub tymczasowym uprawnieniem."
-        },
-        {
-          "question": "Czy brama potrzebuje karty SIM albo połączenia z internetem?",
-          "answer": "Nie. Telefon komunikuje się bezpośrednio z urządzeniem WIFIGATE, więc brama nie potrzebuje karty SIM, pakietu internetowego ani zewnętrznego routera Wi‑Fi."
+          "question": "Czy brama potrzebuje karty SIM albo internetu?",
+          "answer": "Nie*. Otwieranie telefonem przy bramie działa przez Bluetooth, bez karty SIM, pakietu internetowego i routera Wi‑Fi.",
+          "note": "* Do zdalnego zarządzania z panelu WIFIGATE Manager podłącz kontroler do Wi‑Fi. Nawet wtedy otwieranie telefonem przy bramie nadal działa przez Bluetooth."
         },
         {
           "question": "Czy mogę dalej używać dotychczasowych pilotów?",
-          "answer": "Tak. Dotychczasowe piloty działają dalej równolegle ze sterowaniem z aplikacji, więc nic nie trzeba wyrzucać."
+          "answer": "Tak*. Piloty zgodne z systemem działają dalej równolegle ze sterowaniem z aplikacji.",
+          "note": "* W modelach z obsługą pilotów, po sprawdzeniu zgodności."
         },
         {
           "question": "Czy jest jakaś opłata miesięczna?",
-          "answer": "Nie. Płacisz jednorazowo za urządzenie i instalację, bez miesięcznego abonamentu i bez płatności cyklicznych."
+          "answer": "Nie*. Płacisz jednorazowo za urządzenie i instalację, a otwieranie telefonem jest dostępne bez abonamentu i bez płatności cyklicznych.",
+          "note": "* Zdalne zarządzanie przez WIFIGATE Manager to osobna usługa."
+        },
+        {
+          "question": "Jak dać dostawcy lub gościowi tymczasowy dostęp?",
+          "answer": "Wyślij z wyprzedzeniem w aplikacji WIFIGATE uprawnienie na przedział czasu, w którym jest potrzebne, a potem samo wygaśnie.*",
+          "note": "* Aby otworzyć bramę, dostawca lub gość musi zainstalować aplikację WIFIGATE."
+        },
+        {
+          "question": "Jak działa automatyczne otwieranie (Auto Open)?",
+          "answer": "Administratorzy systemu decydują, kto otrzyma Auto Open. Osoby, które je mają, wjeżdżają, gdy brama otwiera się sama, bez wyjmowania telefonu z kieszeni."
+        },
+        {
+          "question": "Czy mogę zobaczyć, kto i kiedy otworzył bramę?",
+          "answer": "Tak*. Gdy historia wejść jest włączona, w aplikacji widzisz, kto i kiedy otworzył bramę.",
+          "note": "* Z WIFIGATE Manager i kontrolerem podłączonym do Wi‑Fi możesz przeglądać historię i zarządzać uprawnieniami z dowolnego miejsca przez panel internetowy."
         }
       ]
     },

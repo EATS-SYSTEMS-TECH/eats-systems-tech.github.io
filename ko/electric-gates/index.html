@@ -268,18 +268,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "스마트폰으로 자동대문이나 주차 차단기를 열 수 있나요?",
+          "name": "대문에 SIM 카드나 인터넷이 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. WIFIGATE를 대문이나 차단기에 연결하면 권한이 있는 사람이 상시 또는 임시 권한으로 WIFIGATE 앱에서 열 수 있습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "대문에 SIM 카드나 인터넷 연결이 필요한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아니요. 스마트폰이 WIFIGATE 기기와 직접 통신하므로 대문에 SIM 카드, 인터넷 요금제, 외부 Wi-Fi 공유기가 필요하지 않습니다."
+            "text": "아니요*. 대문 근처에서 스마트폰으로 여는 기능은 Bluetooth로 작동하며, SIM 카드, 인터넷 요금제, Wi-Fi 공유기가 필요 없습니다."
           }
         },
         {
@@ -287,7 +279,7 @@
           "name": "기존 리모컨을 계속 사용할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 기존 리모컨은 앱 제어와 함께 계속 작동하므로 버릴 것이 없습니다."
+            "text": "네*. 시스템과 호환되는 리모컨은 앱 제어와 함께 계속 작동합니다."
           }
         },
         {
@@ -295,7 +287,31 @@
           "name": "월 요금이 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 기기와 설치 비용을 한 번만 결제하면 되며, 월 구독이나 반복 결제가 없습니다."
+            "text": "아니요*. 기기와 설치 비용을 한 번만 결제하면 되며, 스마트폰으로 여는 기능은 구독이나 자동이체 없이 이용할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "협력업체나 게스트에게 임시 출입 권한을 주려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WIFIGATE 앱에서 필요한 시간대의 권한을 미리 보내면, 그 권한은 저절로 닫힙니다.*"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동 열림(Auto Open)은 어떻게 작동하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동 열림을 누구에게 줄지는 시스템 관리자가 결정합니다. 자동 열림을 받은 사람은 스마트폰을 주머니에서 꺼내지 않고도 대문이 저절로 열리는 동안 들어갈 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "누가 언제 대문을 열었는지 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네*. 출입 기록이 켜져 있으면 앱에서 누가 언제 대문을 열었는지 볼 수 있습니다."
           }
         }
       ]
@@ -440,7 +456,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">자주 묻는 질문</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">스마트폰으로 자동대문이나 주차 차단기를 열 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">네. WIFIGATE를 대문이나 차단기에 연결하면 권한이 있는 사람이 상시 또는 임시 권한으로 WIFIGATE 앱에서 열 수 있습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">대문에 SIM 카드나 인터넷 연결이 필요한가요?</summary><div class="seo-faq__answer"><p dir="ltr">아니요. 스마트폰이 WIFIGATE 기기와 직접 통신하므로 대문에 SIM 카드, 인터넷 요금제, 외부 Wi-Fi 공유기가 필요하지 않습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">기존 리모컨을 계속 사용할 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">네. 기존 리모컨은 앱 제어와 함께 계속 작동하므로 버릴 것이 없습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">월 요금이 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">아니요. 기기와 설치 비용을 한 번만 결제하면 되며, 월 구독이나 반복 결제가 없습니다.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">대문에 SIM 카드나 인터넷이 필요한가요?</summary><div class="seo-faq__answer"><p dir="ltr">아니요*. 대문 근처에서 스마트폰으로 여는 기능은 Bluetooth로 작동하며, SIM 카드, 인터넷 요금제, Wi-Fi 공유기가 필요 없습니다.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager 대시보드에서 원격으로 관리하려면 컨트롤러를 Wi-Fi에 연결하세요. 이 경우에도 대문 근처에서 스마트폰으로 여는 기능은 계속 Bluetooth로 작동합니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">기존 리모컨을 계속 사용할 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">네*. 시스템과 호환되는 리모컨은 앱 제어와 함께 계속 작동합니다.</p><p class="seo-faq__note" dir="ltr">* 리모컨을 지원하는 모델에서, 호환성 확인 후 사용할 수 있습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">월 요금이 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">아니요*. 기기와 설치 비용을 한 번만 결제하면 되며, 스마트폰으로 여는 기능은 구독이나 자동이체 없이 이용할 수 있습니다.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager를 통한 원격 관리는 별도 서비스입니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">협력업체나 게스트에게 임시 출입 권한을 주려면 어떻게 하나요?</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE 앱에서 필요한 시간대의 권한을 미리 보내면, 그 권한은 저절로 닫힙니다.*</p><p class="seo-faq__note" dir="ltr">* 협력업체나 게스트가 대문을 열려면 WIFIGATE 앱을 설치해야 합니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">자동 열림(Auto Open)은 어떻게 작동하나요?</summary><div class="seo-faq__answer"><p dir="ltr">자동 열림을 누구에게 줄지는 시스템 관리자가 결정합니다. 자동 열림을 받은 사람은 스마트폰을 주머니에서 꺼내지 않고도 대문이 저절로 열리는 동안 들어갈 수 있습니다.</p></div></details><details class="seo-faq__item"><summary dir="ltr">누가 언제 대문을 열었는지 볼 수 있나요?</summary><div class="seo-faq__answer"><p dir="ltr">네*. 출입 기록이 켜져 있으면 앱에서 누가 언제 대문을 열었는지 볼 수 있습니다.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager와 Wi-Fi에 연결된 컨트롤러가 있으면 웹 대시보드를 통해 어디서나 기록을 보고 권한을 관리할 수 있습니다.</p></div></details></div>
       </div>
     </section>
   </main>

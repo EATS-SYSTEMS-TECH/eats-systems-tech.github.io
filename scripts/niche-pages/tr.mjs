@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Otopark bariyerini ve otomatik kapıyı telefonuyla açan sürücü",
       "faq": [
         {
-          "question": "Otomatik kapıyı veya otopark bariyerini telefondan açabilir miyim?",
-          "answer": "Evet. WIFIGATE kapıya veya bariyere bağlanır ve yetkili kullanıcılar onu kalıcı ya da geçici yetkilerle WIFIGATE uygulamasından açar."
-        },
-        {
-          "question": "Kapının SIM karta veya internet bağlantısına ihtiyacı var mı?",
-          "answer": "Hayır. Telefon doğrudan WIFIGATE cihazıyla iletişim kurar; bu yüzden kapının SIM karta, internet paketine veya harici bir Wi‑Fi modeme ihtiyacı yoktur."
+          "question": "Kapının SIM karta veya internete ihtiyacı var mı?",
+          "answer": "Hayır*. Kapının yanında telefondan açma Bluetooth üzerinden çalışır; SIM kart, internet paketi veya Wi‑Fi modem gerekmez.",
+          "note": "* WIFIGATE Manager kontrol panelinden uzaktan yönetim için denetleyiciyi Wi‑Fi'ye bağlayın. Bu durumda bile kapının yanında telefondan açma Bluetooth üzerinden çalışmaya devam eder."
         },
         {
           "question": "Mevcut kumandalarımı kullanmaya devam edebilir miyim?",
-          "answer": "Evet. Mevcut kumandalar uygulamadan kontrolle birlikte çalışmaya devam eder; hiçbir şeyi atmanız gerekmez."
+          "answer": "Evet*. Sistemle uyumlu kumandalar, uygulamadan kontrolle birlikte çalışmaya devam eder.",
+          "note": "* Kumanda desteği olan modellerde, uyumluluk kontrolünden sonra."
         },
         {
           "question": "Aylık bir ücret var mı?",
-          "answer": "Hayır. Cihaz ve kurulum için bir kez ödersiniz; aylık abonelik veya tekrarlayan ödeme yoktur."
+          "answer": "Hayır*. Cihaz ve kurulum için bir kez ödersiniz; telefondan açma abonelik veya tekrarlayan ödeme olmadan kullanılabilir.",
+          "note": "* WIFIGATE Manager üzerinden uzaktan yönetim ayrı bir hizmettir."
+        },
+        {
+          "question": "Bir tedarikçiye veya misafire nasıl geçici erişim veririm?",
+          "answer": "WIFIGATE uygulamasından, gerektiği zaman aralığı için önceden bir yetki gönderin; yetki kendiliğinden kapanır.*",
+          "note": "* Tedarikçinin veya misafirin kapıyı açmak için WIFIGATE uygulamasını yüklemesi gerekir."
+        },
+        {
+          "question": "Otomatik açılış (Auto Open) nasıl çalışır?",
+          "answer": "Kimin Auto Open alacağına sistemin yöneticileri karar verir. Buna sahip olanlar, telefonlarını cebinden çıkarmadan, kapı kendiliğinden açılırken içeri girer."
+        },
+        {
+          "question": "Kapıyı kimin ne zaman açtığını görebilir miyim?",
+          "answer": "Evet*. Giriş geçmişi açık olduğunda, kapıyı kimin ne zaman açtığını uygulamada görebilirsiniz.",
+          "note": "* WIFIGATE Manager ve Wi‑Fi'ye bağlı bir denetleyiciyle geçmişi görüntüleyebilir ve yetkileri her yerden web kontrol paneli üzerinden yönetebilirsiniz."
         }
       ]
     },

@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Pemandu membuka palang letak kereta dan pintu pagar automatik dengan telefon",
       "faq": [
         {
-          "question": "Bolehkah saya membuka pintu pagar automatik atau palang letak kereta melalui telefon?",
-          "answer": "Boleh. WIFIGATE disambungkan ke pintu pagar atau palang, dan pemegang kebenaran membukanya melalui aplikasi WIFIGATE, dengan kebenaran tetap atau sementara."
-        },
-        {
-          "question": "Adakah pintu pagar memerlukan kad SIM atau sambungan internet?",
-          "answer": "Tidak. Telefon berkomunikasi terus dengan peranti WIFIGATE, jadi pintu pagar tidak memerlukan kad SIM, pelan internet atau penghala Wi‑Fi luaran."
+          "question": "Adakah pintu pagar memerlukan kad SIM atau internet?",
+          "answer": "Tidak*. Membuka melalui telefon berhampiran pintu pagar berfungsi melalui Bluetooth, tanpa kad SIM, pelan internet atau penghala Wi‑Fi.",
+          "note": "* Untuk pengurusan jarak jauh dari papan pemuka WIFIGATE Manager, sambungkan pengawal ke Wi‑Fi. Walaupun begitu, membuka melalui telefon berhampiran pintu pagar terus berfungsi melalui Bluetooth."
         },
         {
           "question": "Bolehkah saya terus menggunakan alat kawalan jauh sedia ada?",
-          "answer": "Boleh. Alat kawalan jauh sedia ada terus berfungsi bersama kawalan melalui aplikasi, jadi tiada apa yang perlu dibuang."
+          "answer": "Boleh*. Alat kawalan jauh yang serasi dengan sistem terus berfungsi bersama kawalan melalui aplikasi.",
+          "note": "* Pada model yang menyokong alat kawalan jauh, selepas semakan keserasian."
         },
         {
           "question": "Adakah terdapat bayaran bulanan?",
-          "answer": "Tiada. Anda bayar sekali untuk peranti dan pemasangan, tanpa langganan bulanan dan tanpa bayaran berulang."
+          "answer": "Tiada*. Anda bayar sekali untuk peranti dan pemasangan, dan pembukaan melalui telefon tersedia tanpa langganan dan tanpa potongan automatik.",
+          "note": "* Pengurusan jarak jauh melalui WIFIGATE Manager ialah perkhidmatan berasingan."
+        },
+        {
+          "question": "Bagaimanakah cara memberi akses sementara kepada pembekal atau tetamu?",
+          "answer": "Hantar kebenaran terlebih dahulu dari aplikasi WIFIGATE untuk tempoh masa ia diperlukan, dan ia tamat dengan sendirinya.*",
+          "note": "* Pembekal atau tetamu perlu memasang aplikasi WIFIGATE untuk membuka pintu pagar."
+        },
+        {
+          "question": "Bagaimanakah Buka Automatik (Auto Open) berfungsi?",
+          "answer": "Pentadbir sistem menentukan siapa yang mendapat Buka Automatik. Mereka yang mendapatnya masuk sambil pintu pagar terbuka dengan sendirinya, tanpa perlu mengeluarkan telefon dari poket."
+        },
+        {
+          "question": "Bolehkah saya melihat siapa yang membuka pintu pagar dan bila?",
+          "answer": "Boleh*. Apabila sejarah kemasukan diaktifkan, anda boleh melihat dalam aplikasi siapa yang membuka pintu pagar dan bila.",
+          "note": "* Dengan WIFIGATE Manager dan pengawal yang bersambung ke Wi‑Fi, anda boleh melihat sejarah dan mengurus kebenaran dari mana-mana sahaja melalui papan pemuka web."
         }
       ]
     },

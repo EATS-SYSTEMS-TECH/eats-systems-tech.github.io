@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Řidič otevírá parkovací závoru a elektrickou bránu telefonem",
       "faq": [
         {
-          "question": "Mohu otevřít elektrickou bránu nebo parkovací závoru z telefonu?",
-          "answer": "Ano. WIFIGATE se připojí k bráně nebo závoře a oprávnění uživatelé ji otevírají v aplikaci WIFIGATE, s trvalým nebo dočasným oprávněním."
-        },
-        {
-          "question": "Potřebuje brána SIM kartu nebo připojení k internetu?",
-          "answer": "Ne. Telefon komunikuje přímo se zařízením WIFIGATE, takže brána nepotřebuje SIM kartu, datový tarif ani externí Wi‑Fi router."
+          "question": "Potřebuje brána SIM kartu nebo internet?",
+          "answer": "Ne*. Otevírání z telefonu u brány funguje přes Bluetooth, bez SIM karty, datového tarifu i Wi‑Fi routeru.",
+          "note": "* Pro vzdálenou správu z panelu WIFIGATE Manager připojte řídicí jednotku k Wi‑Fi. I pak otevírání z telefonu u brány dál funguje přes Bluetooth."
         },
         {
           "question": "Mohu dál používat své stávající ovladače?",
-          "answer": "Ano. Stávající ovladače fungují dál vedle ovládání z aplikace, takže nic nemusíte vyhazovat."
+          "answer": "Ano*. Ovladače kompatibilní se systémem fungují dál vedle ovládání z aplikace.",
+          "note": "* U modelů s podporou ovladače, po ověření kompatibility."
         },
         {
           "question": "Platí se měsíční poplatek?",
-          "answer": "Ne. Za zařízení a instalaci zaplatíte jednou, bez měsíčního předplatného a bez pravidelných plateb."
+          "answer": "Ne*. Za zařízení a instalaci zaplatíte jednou a otevírání z telefonu je k dispozici bez předplatného a bez pravidelných plateb.",
+          "note": "* Vzdálená správa přes WIFIGATE Manager je samostatná služba."
+        },
+        {
+          "question": "Jak dát dodavateli nebo hostovi dočasný přístup?",
+          "answer": "Pošlete předem z aplikace WIFIGATE oprávnění na časové okno, kdy je potřeba, a pak samo vyprší.*",
+          "note": "* Dodavatel nebo host si musí nainstalovat aplikaci WIFIGATE, aby mohl bránu otevřít."
+        },
+        {
+          "question": "Jak funguje automatické otevírání (Auto Open)?",
+          "answer": "O tom, kdo dostane automatické otevírání, rozhodují správci systému. Kdo ho má, dostane se dovnitř, zatímco se brána sama otevře, a telefon přitom nemusí vytahovat z kapsy."
+        },
+        {
+          "question": "Mohu vidět, kdo a kdy otevřel bránu?",
+          "answer": "Ano*. Když je historie vstupů zapnutá, vidíte v aplikaci, kdo a kdy otevřel bránu.",
+          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k Wi‑Fi můžete odkudkoli prohlížet historii a spravovat oprávnění přes webový panel."
         }
       ]
     },

@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Pengemudi membuka palang parkir dan gerbang otomatis dengan ponsel",
       "faq": [
         {
-          "question": "Bisakah gerbang otomatis atau palang parkir dibuka dari ponsel?",
-          "answer": "Bisa. WIFIGATE terhubung ke gerbang atau palang, dan pemegang izin membukanya dari aplikasi WIFIGATE, dengan izin permanen atau sementara."
-        },
-        {
-          "question": "Apakah gerbang memerlukan kartu SIM atau koneksi internet?",
-          "answer": "Tidak. Ponsel berkomunikasi langsung dengan perangkat WIFIGATE, jadi gerbang tidak memerlukan kartu SIM, paket internet, atau router Wi‑Fi eksternal."
+          "question": "Apakah gerbang memerlukan kartu SIM atau internet?",
+          "answer": "Tidak*. Pembukaan dari ponsel di dekat gerbang berfungsi melalui Bluetooth, tanpa kartu SIM, paket internet, atau router Wi‑Fi.",
+          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke Wi‑Fi. Meski begitu, pembukaan dari ponsel di dekat gerbang tetap berfungsi melalui Bluetooth."
         },
         {
           "question": "Apakah remote yang sudah ada tetap bisa dipakai?",
-          "answer": "Bisa. Remote yang sudah ada tetap berfungsi berdampingan dengan kendali dari aplikasi, jadi tidak ada yang perlu dibuang."
+          "answer": "Bisa*. Remote yang kompatibel dengan sistem tetap berfungsi berdampingan dengan kendali dari aplikasi.",
+          "note": "* Pada model yang mendukung remote, setelah pemeriksaan kompatibilitas."
         },
         {
           "question": "Apakah ada biaya bulanan?",
-          "answer": "Tidak. Anda membayar sekali untuk perangkat dan instalasinya, tanpa langganan bulanan dan tanpa tagihan berulang."
+          "answer": "Tidak*. Anda membayar sekali untuk perangkat dan instalasinya, dan pembukaan dari ponsel tersedia tanpa langganan dan tanpa tagihan rutin.",
+          "note": "* Pengelolaan jarak jauh melalui WIFIGATE Manager merupakan layanan terpisah."
+        },
+        {
+          "question": "Bagaimana cara memberi pemasok atau tamu akses sementara?",
+          "answer": "Kirim izin lebih dulu dari aplikasi WIFIGATE untuk rentang waktu saat izin itu dibutuhkan, lalu izin itu berakhir dengan sendirinya.*",
+          "note": "* Pemasok atau tamu perlu memasang aplikasi WIFIGATE untuk membuka gerbang."
+        },
+        {
+          "question": "Bagaimana cara kerja Buka Otomatis (Auto Open)?",
+          "answer": "Admin sistem yang menentukan siapa yang mendapat Buka Otomatis. Mereka yang mendapatkannya bisa masuk saat gerbang terbuka dengan sendirinya, tanpa mengeluarkan ponsel dari saku."
+        },
+        {
+          "question": "Bisakah saya melihat siapa yang membuka gerbang dan kapan?",
+          "answer": "Bisa*. Saat riwayat akses diaktifkan, Anda dapat melihat di aplikasi siapa yang membuka gerbang dan kapan.",
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke Wi‑Fi, Anda dapat melihat riwayat dan mengelola izin dari mana saja melalui dasbor web."
         }
       ]
     },

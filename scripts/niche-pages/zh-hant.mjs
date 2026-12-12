@@ -411,20 +411,33 @@ export default {
       "imageAlt": "駕駛用手機開啟停車柵欄機和電動大門",
       "faq": [
         {
-          "question": "可以用手機開啟電動大門或停車柵欄機嗎？",
-          "answer": "可以。WIFIGATE 連接大門或柵欄機，有權限的人可以透過 WIFIGATE App 以長期或臨時權限開啟。"
-        },
-        {
           "question": "大門需要 SIM 卡或連網嗎？",
-          "answer": "不需要。手機直接與 WIFIGATE 裝置通訊，因此大門不需要 SIM 卡、行動數據方案或外接 Wi-Fi 路由器。"
+          "answer": "不需要*。在大門旁用手機開門是透過 Bluetooth 運作，不需要 SIM 卡、行動數據方案或 Wi-Fi 路由器。",
+          "note": "* 若要透過 WIFIGATE Manager 儀表板遠端管理，請將控制器連接至 Wi-Fi。即使如此，在大門旁用手機開門仍會透過 Bluetooth 照常運作。"
         },
         {
           "question": "還能繼續使用現有遙控器嗎？",
-          "answer": "可以。現有遙控器可與 App 控制同時使用，什麼都不必丟掉。"
+          "answer": "可以*。與系統相容的遙控器可繼續與 App 控制同時使用。",
+          "note": "* 限支援遙控器的機型，且需先通過相容性檢查。"
         },
         {
           "question": "有月費嗎？",
-          "answer": "沒有。裝置與安裝只需一次付費，沒有按月訂閱，也沒有重複扣款。"
+          "answer": "沒有*。裝置與安裝只需一次付費，用手機開門不需訂閱，也沒有重複扣款。",
+          "note": "* 透過 WIFIGATE Manager 遠端管理是一項獨立的服務。"
+        },
+        {
+          "question": "如何為廠商或訪客開通臨時通行？",
+          "answer": "事先透過 WIFIGATE App 傳送適用於所需時段的權限，到時會自動關閉。*",
+          "note": "* 廠商或訪客需要安裝 WIFIGATE App 才能開門。"
+        },
+        {
+          "question": "自動開門（Auto Open）如何運作？",
+          "answer": "由系統管理員決定誰可以使用 Auto Open。獲得此功能的人進入時，大門會自動打開，不必從口袋裡拿出手機。"
+        },
+        {
+          "question": "可以看到誰在何時開過大門嗎？",
+          "answer": "可以*。開啟通行紀錄後，您可以在 App 中查看誰在何時開過大門。",
+          "note": "* 搭配 WIFIGATE Manager 與連接 Wi-Fi 的控制器，您可以透過 Web 儀表板隨時隨地查看紀錄並管理權限。"
         }
       ]
     },

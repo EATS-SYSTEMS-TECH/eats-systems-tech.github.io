@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Un conducteur ouvre une barrière de parking et un portail électrique avec son téléphone",
       "faq": [
         {
-          "question": "Puis-je ouvrir un portail électrique ou une barrière de parking depuis mon téléphone ?",
-          "answer": "Oui. WIFIGATE est relié au portail ou à la barrière, et les utilisateurs autorisés l'ouvrent depuis l'application WIFIGATE, avec une autorisation permanente ou temporaire."
-        },
-        {
-          "question": "Le portail a-t-il besoin d'une carte SIM ou d'une connexion internet ?",
-          "answer": "Non. Le téléphone communique directement avec le boîtier WIFIGATE : le portail n'a besoin ni de carte SIM, ni de forfait internet, ni de routeur Wi‑Fi externe."
+          "question": "Le portail a-t-il besoin d'une carte SIM ou d'internet ?",
+          "answer": "Non*. L'ouverture depuis votre téléphone près du portail fonctionne en Bluetooth, sans carte SIM, ni forfait internet, ni routeur Wi‑Fi.",
+          "note": "* Pour la gestion à distance depuis le tableau de bord WIFIGATE Manager, connectez le contrôleur au Wi‑Fi. Même dans ce cas, l'ouverture depuis votre téléphone près du portail continue de fonctionner en Bluetooth."
         },
         {
           "question": "Puis-je continuer à utiliser mes télécommandes existantes ?",
-          "answer": "Oui. Les télécommandes existantes continuent de fonctionner en parallèle de l'application : rien n'est à jeter."
+          "answer": "Oui*. Les télécommandes compatibles avec le système continuent de fonctionner en parallèle de la commande depuis l'application.",
+          "note": "* Sur les modèles prenant en charge les télécommandes, après vérification de la compatibilité."
         },
         {
           "question": "Y a-t-il des frais mensuels ?",
-          "answer": "Non. Vous payez une seule fois le boîtier et l'installation, sans abonnement mensuel ni paiement récurrent."
+          "answer": "Non*. Vous payez une seule fois le boîtier et l'installation, et l'ouverture depuis votre téléphone est disponible sans abonnement ni prélèvement automatique.",
+          "note": "* La gestion à distance via WIFIGATE Manager est un service distinct."
+        },
+        {
+          "question": "Comment donner un accès temporaire à un prestataire ou à un invité ?",
+          "answer": "Envoyez à l'avance, depuis l'application WIFIGATE, une autorisation pour le créneau où elle est utile : elle expire ensuite d'elle-même.*",
+          "note": "* Le prestataire ou l'invité doit installer l'application WIFIGATE pour ouvrir le portail."
+        },
+        {
+          "question": "Comment fonctionne l'ouverture automatique (Auto Open) ?",
+          "answer": "Les administrateurs du système décident qui bénéficie de l'ouverture automatique. Ceux qui en bénéficient entrent pendant que le portail s'ouvre de lui-même, sans sortir leur téléphone de leur poche."
+        },
+        {
+          "question": "Puis-je voir qui a ouvert le portail et quand ?",
+          "answer": "Oui*. Lorsque l'historique des entrées est activé, vous voyez dans l'application qui a ouvert le portail et quand.",
+          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi‑Fi, vous pouvez consulter l'historique et gérer les autorisations depuis n'importe où, via le tableau de bord web."
         }
       ]
     },

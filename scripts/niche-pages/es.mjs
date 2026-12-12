@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Conductor abre una barrera vehicular y un portón eléctrico con el teléfono",
       "faq": [
         {
-          "question": "¿Puedo abrir un portón eléctrico o una barrera vehicular desde el teléfono?",
-          "answer": "Sí. WIFIGATE se conecta al portón o a la barrera, y los usuarios autorizados lo abren desde la aplicación WIFIGATE, con un permiso permanente o temporal."
-        },
-        {
-          "question": "¿El portón necesita una tarjeta SIM o conexión a internet?",
-          "answer": "No. El teléfono se comunica directamente con el dispositivo WIFIGATE, así que el portón no necesita tarjeta SIM, plan de datos ni router Wi‑Fi externo."
+          "question": "¿El portón necesita una tarjeta SIM o internet?",
+          "answer": "No*. La apertura desde el teléfono junto al portón funciona por Bluetooth, sin tarjeta SIM, plan de datos ni router Wi‑Fi.",
+          "note": "* Para la gestión remota desde el panel de WIFIGATE Manager, conecta el controlador a Wi‑Fi. Incluso entonces, la apertura desde el teléfono junto al portón sigue funcionando por Bluetooth."
         },
         {
           "question": "¿Puedo seguir usando mis controles remotos actuales?",
-          "answer": "Sí. Los controles remotos existentes siguen funcionando junto con el control desde la aplicación, así que no hay que tirar nada."
+          "answer": "Sí*. Los controles remotos compatibles con el sistema siguen funcionando junto con el control desde la aplicación.",
+          "note": "* En modelos con soporte para control remoto, tras comprobar la compatibilidad."
         },
         {
           "question": "¿Hay que pagar una cuota mensual?",
-          "answer": "No. Pagas una sola vez por el dispositivo y la instalación, sin suscripción mensual ni pagos recurrentes."
+          "answer": "No*. Pagas una sola vez por el dispositivo y la instalación, y la apertura desde el teléfono está disponible sin suscripción ni pagos recurrentes.",
+          "note": "* La gestión remota a través de WIFIGATE Manager es un servicio aparte."
+        },
+        {
+          "question": "¿Cómo doy acceso temporal a un proveedor o a un invitado?",
+          "answer": "Envía con antelación desde la aplicación WIFIGATE un permiso para el período en que hace falta, y se cierra solo.*",
+          "note": "* El proveedor o el invitado necesita instalar la aplicación WIFIGATE para abrir el portón."
+        },
+        {
+          "question": "¿Cómo funciona la apertura automática (Auto Open)?",
+          "answer": "Los administradores del sistema deciden quién obtiene la apertura automática. Quienes la tienen entran mientras el portón se abre solo, sin sacar el teléfono del bolsillo."
+        },
+        {
+          "question": "¿Puedo ver quién abrió el portón y cuándo?",
+          "answer": "Sí*. Cuando el historial de entradas está activado, ves en la aplicación quién abrió el portón y cuándo.",
+          "note": "* Con WIFIGATE Manager y un controlador conectado a Wi‑Fi, puedes ver el historial y gestionar los permisos desde cualquier lugar a través del panel web."
         }
       ]
     },

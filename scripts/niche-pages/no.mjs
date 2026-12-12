@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Sjåfør åpner en parkeringsbom og elektrisk port med mobilen",
       "faq": [
         {
-          "question": "Kan jeg åpne en elektrisk port eller parkeringsbom fra mobilen?",
-          "answer": "Ja. WIFIGATE kobles til porten eller bommen, og brukere med tilgang åpner den fra WIFIGATE-appen, med faste eller midlertidige tilganger."
-        },
-        {
-          "question": "Trenger porten SIM-kort eller internettforbindelse?",
-          "answer": "Nei. Mobilen kommuniserer direkte med WIFIGATE-enheten, så porten trenger verken SIM-kort, internettabonnement eller en ekstern Wi‑Fi-ruter."
+          "question": "Trenger porten SIM-kort eller internett?",
+          "answer": "Nei*. Åpning fra mobilen ved porten fungerer over Bluetooth, uten SIM-kort, internettabonnement eller Wi‑Fi-ruter.",
+          "note": "* For fjernadministrasjon fra dashbordet i WIFIGATE Manager kobler du kontrolleren til Wi‑Fi. Selv da fungerer åpning fra mobilen ved porten fortsatt over Bluetooth."
         },
         {
           "question": "Kan jeg fortsatt bruke fjernkontrollene jeg har?",
-          "answer": "Ja. Eksisterende fjernkontroller virker videre ved siden av styringen fra appen, så ingenting trenger å kastes."
+          "answer": "Ja*. Fjernkontroller som er kompatible med systemet, virker videre ved siden av styringen fra appen.",
+          "note": "* På modeller med støtte for fjernkontroll, etter en kompatibilitetssjekk."
         },
         {
           "question": "Er det en månedlig avgift?",
-          "answer": "Nei. Du betaler én gang for enheten og installasjonen, uten månedsabonnement eller faste trekk."
+          "answer": "Nei*. Du betaler én gang for enheten og installasjonen, og åpning fra mobilen er tilgjengelig uten abonnement og uten faste trekk.",
+          "note": "* Fjernadministrasjon via WIFIGATE Manager er en egen tjeneste."
+        },
+        {
+          "question": "Hvordan gir jeg en leverandør eller gjest midlertidig tilgang?",
+          "answer": "Send en tilgang på forhånd fra WIFIGATE-appen for tidsrommet den trengs, så stenger den av seg selv.*",
+          "note": "* Leverandøren eller gjesten må installere WIFIGATE-appen for å åpne porten."
+        },
+        {
+          "question": "Hvordan fungerer automatisk åpning (Auto Open)?",
+          "answer": "Administratorene av systemet bestemmer hvem som får Auto Open. De som har det, kommer inn mens porten åpnes av seg selv, uten å ta mobilen opp av lommen."
+        },
+        {
+          "question": "Kan jeg se hvem som åpnet porten og når?",
+          "answer": "Ja*. Når adgangshistorikken er slått på, ser du i appen hvem som åpnet porten og når.",
+          "note": "* Med WIFIGATE Manager og en kontroller koblet til Wi‑Fi kan du se historikken og administrere tilganger fra hvor som helst via nettdashbordet."
         }
       ]
     },

@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Motorista abrindo uma cancela de estacionamento e um portão eletrônico com o celular",
       "faq": [
         {
-          "question": "Posso abrir um portão eletrônico ou uma cancela de estacionamento pelo celular?",
-          "answer": "Sim. A WIFIGATE se conecta ao portão ou à cancela, e os usuários autorizados abrem pelo aplicativo WIFIGATE, com uma permissão permanente ou temporária."
-        },
-        {
-          "question": "O portão precisa de chip SIM ou de conexão com a internet?",
-          "answer": "Não. O celular se comunica diretamente com o dispositivo WIFIGATE, então o portão não precisa de chip SIM, de plano de internet nem de um roteador Wi‑Fi externo."
+          "question": "O portão precisa de chip SIM ou de internet?",
+          "answer": "Não*. A abertura pelo celular junto ao portão funciona via Bluetooth, sem chip SIM, plano de internet ou roteador Wi‑Fi.",
+          "note": "* Para o gerenciamento remoto pelo painel do WIFIGATE Manager, conecte o controlador ao Wi‑Fi. Mesmo assim, a abertura pelo celular junto ao portão continua funcionando via Bluetooth."
         },
         {
           "question": "Posso continuar usando os controles que já tenho?",
-          "answer": "Sim. Os controles existentes continuam funcionando em paralelo com o controle pelo aplicativo, então não é preciso jogar nada fora."
+          "answer": "Sim*. Os controles compatíveis com o sistema continuam funcionando em paralelo com o controle pelo aplicativo.",
+          "note": "* Em modelos com suporte a controle remoto, após uma verificação de compatibilidade."
         },
         {
           "question": "Tem alguma mensalidade?",
-          "answer": "Não. Você paga uma única vez pelo dispositivo e pela instalação, sem mensalidade nem pagamentos recorrentes."
+          "answer": "Não*. Você paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
+          "note": "* O gerenciamento remoto pelo WIFIGATE Manager é um serviço à parte."
+        },
+        {
+          "question": "Como dou acesso temporário a um fornecedor ou a uma visita?",
+          "answer": "Envie com antecedência, pelo aplicativo WIFIGATE, uma permissão para o período em que ela é necessária, e ela se encerra sozinha.*",
+          "note": "* O fornecedor ou a visita precisa instalar o aplicativo WIFIGATE para abrir o portão."
+        },
+        {
+          "question": "Como funciona a abertura automática (Auto Open)?",
+          "answer": "Os administradores do sistema decidem quem recebe o Auto Open. Quem tem o recurso entra enquanto o portão se abre sozinho, sem tirar o celular do bolso."
+        },
+        {
+          "question": "Posso ver quem abriu o portão e quando?",
+          "answer": "Sim*. Com o histórico de entradas ativado, você vê no aplicativo quem abriu o portão e quando.",
+          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi‑Fi, você pode ver o histórico e gerenciar as permissões de qualquer lugar pelo painel da web."
         }
       ]
     },

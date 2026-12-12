@@ -411,20 +411,33 @@ export default {
       "imageAlt": "司机用手机打开停车道闸和电动大门",
       "faq": [
         {
-          "question": "能用手机开启电动大门或停车道闸吗？",
-          "answer": "可以。WIFIGATE 连接大门或道闸，有权限的人可以通过 WIFIGATE App 以长期或临时权限开启。"
-        },
-        {
           "question": "大门需要 SIM 卡或联网吗？",
-          "answer": "不需要。手机与 WIFIGATE 设备直接通信，因此大门无需 SIM 卡、流量套餐或外接 Wi-Fi 路由器。"
+          "answer": "不需要*。在大门旁用手机开门通过 Bluetooth 实现，无需 SIM 卡、流量套餐或 Wi-Fi 路由器。",
+          "note": "* 如需通过 WIFIGATE Manager 仪表板进行远程管理，请将控制器连接到 Wi-Fi。即便如此，在大门旁用手机开门仍可通过 Bluetooth 照常使用。"
         },
         {
           "question": "还能继续使用现有遥控器吗？",
-          "answer": "可以。现有遥控器可与 App 控制同时使用，什么都不必扔掉。"
+          "answer": "可以*。与系统兼容的遥控器可继续与 App 控制同时使用。",
+          "note": "* 限支持遥控器的型号，且需先通过兼容性检查。"
         },
         {
           "question": "有月费吗？",
-          "answer": "没有。设备和安装只需一次性付费，无按月订阅，也无重复扣费。"
+          "answer": "没有*。设备和安装只需一次性付费，手机开门无需订阅，也无重复扣费。",
+          "note": "* 通过 WIFIGATE Manager 进行远程管理是一项单独的服务。"
+        },
+        {
+          "question": "如何为供应商或访客开通临时通行？",
+          "answer": "提前通过 WIFIGATE App 发送适用于所需时段的权限，到时会自动关闭。*",
+          "note": "* 供应商或访客需要安装 WIFIGATE App 才能开门。"
+        },
+        {
+          "question": "自动开门（Auto Open）如何运作？",
+          "answer": "由系统管理员决定谁可以使用 Auto Open。获得该功能的人进入时，大门会自动打开，无需从口袋里掏出手机。"
+        },
+        {
+          "question": "能看到谁在何时打开过大门吗？",
+          "answer": "可以*。开启通行记录后，您可以在 App 中查看谁在何时打开过大门。",
+          "note": "* 借助 WIFIGATE Manager 和连接 Wi-Fi 的控制器，您可以通过 Web 仪表板随时随地查看记录并管理权限。"
         }
       ]
     },

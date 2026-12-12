@@ -411,20 +411,33 @@ export default {
       "imageAlt": "Automobilista che apre una barriera del parcheggio e un cancello elettrico con lo smartphone",
       "faq": [
         {
-          "question": "Posso aprire un cancello elettrico o una barriera del parcheggio dallo smartphone?",
-          "answer": "Sì. WIFIGATE si collega al cancello o alla barriera e gli utenti autorizzati lo aprono dall'app WIFIGATE, con un'autorizzazione permanente o temporanea."
-        },
-        {
-          "question": "Il cancello ha bisogno di una SIM o di una connessione internet?",
-          "answer": "No. Lo smartphone comunica direttamente con il dispositivo WIFIGATE, quindi il cancello non ha bisogno di una SIM, di un piano dati o di un router Wi‑Fi esterno."
+          "question": "Il cancello ha bisogno di una SIM o di internet?",
+          "answer": "No*. L'apertura dallo smartphone vicino al cancello funziona tramite Bluetooth, senza SIM, piano dati o router Wi‑Fi.",
+          "note": "* Per la gestione da remoto dalla dashboard di WIFIGATE Manager, collega il controller al Wi‑Fi. Anche in questo caso, l'apertura dallo smartphone vicino al cancello continua a funzionare tramite Bluetooth."
         },
         {
           "question": "Posso continuare a usare i telecomandi che ho già?",
-          "answer": "Sì. I telecomandi esistenti continuano a funzionare insieme al controllo dall'app, quindi non devi buttare via niente."
+          "answer": "Sì*. I telecomandi compatibili con il sistema continuano a funzionare insieme al controllo dall'app.",
+          "note": "* Sui modelli con supporto per telecomando, dopo una verifica di compatibilità."
         },
         {
           "question": "Ci sono costi mensili?",
-          "answer": "No. Paghi una sola volta il dispositivo e l'installazione, senza abbonamento mensile né pagamenti ricorrenti."
+          "answer": "No*. Paghi una sola volta il dispositivo e l'installazione, e l'apertura dallo smartphone è disponibile senza abbonamento né addebiti ricorrenti.",
+          "note": "* La gestione da remoto tramite WIFIGATE Manager è un servizio separato."
+        },
+        {
+          "question": "Come do un accesso temporaneo a un fornitore o a un ospite?",
+          "answer": "Invia in anticipo dall'app WIFIGATE un'autorizzazione per la fascia oraria in cui serve, e si chiude da sola.*",
+          "note": "* Il fornitore o l'ospite deve installare l'app WIFIGATE per aprire il cancello."
+        },
+        {
+          "question": "Come funziona l'apertura automatica (Auto Open)?",
+          "answer": "Sono gli amministratori del sistema a decidere chi riceve l'apertura automatica. Chi ce l'ha entra mentre il cancello si apre da solo, senza tirare fuori lo smartphone dalla tasca."
+        },
+        {
+          "question": "Posso vedere chi ha aperto il cancello e quando?",
+          "answer": "Sì*. Quando la cronologia degli ingressi è attiva, vedi nell'app chi ha aperto il cancello e quando.",
+          "note": "* Con WIFIGATE Manager e un controller connesso al Wi‑Fi, puoi consultare la cronologia e gestire le autorizzazioni da qualsiasi luogo tramite la dashboard web."
         }
       ]
     },
