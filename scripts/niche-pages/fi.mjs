@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Ei tilausta. Ei toistuvaa veloitusta.",
           "text": "Maksat kerran laitteesta ja asennuksesta, ilman kuukausitilausta ja toistuvaa veloitusta.",
           "tags": [

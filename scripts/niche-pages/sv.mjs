@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Inget abonnemang. Inget autogiro.",
           "text": "Du betalar en gång för enheten och installationen, utan månadsabonnemang och utan återkommande betalning.",
           "tags": [

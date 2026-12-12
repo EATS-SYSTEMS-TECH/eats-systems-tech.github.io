@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Abonelik yok. Otomatik ödeme talimatı yok.",
           "text": "Cihaz ve kurulum için bir kez ödersiniz; aylık abonelik veya tekrarlayan ödeme yoktur.",
           "tags": [

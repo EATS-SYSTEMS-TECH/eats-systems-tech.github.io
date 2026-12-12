@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Bez predplatného. Bez trvalého príkazu.",
           "text": "Za zariadenie a inštaláciu zaplatíte raz, bez mesačného predplatného a bez opakovaných platieb.",
           "tags": [

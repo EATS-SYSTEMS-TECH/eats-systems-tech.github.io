@@ -343,7 +343,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "אמינות ופרטיות.",
           "text": "שמות ומספרי טלפון הם מידע רגיש, במיוחד בעידן ה-AI. ב-WIFIGATE הם נשמרים מוצפנים ומאובטחים.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "구독 없음. 자동이체 없음.",
           "text": "기기와 설치 비용을 한 번만 결제하면 되며, 월 구독도 반복 결제도 없습니다.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "No subscription. No recurring charges.",
           "text": "You pay once for the device and installation, with no monthly subscription or recurring charges.",
           "tags": [

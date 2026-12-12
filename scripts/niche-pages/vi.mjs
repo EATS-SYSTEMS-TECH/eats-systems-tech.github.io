@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Không thuê bao. Không trừ tiền tự động.",
           "text": "Bạn thanh toán một lần cho thiết bị và lắp đặt, không thuê bao hằng tháng, không phí định kỳ.",
           "tags": [

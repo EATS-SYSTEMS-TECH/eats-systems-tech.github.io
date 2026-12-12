@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Bez abonamentu. Bez płatności cyklicznych.",
           "text": "Płacisz jednorazowo za urządzenie i instalację, bez miesięcznego abonamentu i bez płatności cyklicznych.",
           "tags": [

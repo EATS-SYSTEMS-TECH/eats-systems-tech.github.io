@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Bez pretplate. Bez trajnog naloga.",
           "text": "Uređaj i ugradnju plaćate jednom, bez mjesečne pretplate i bez periodičnih plaćanja.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Nincs előfizetés. Nincs rendszeres terhelés.",
           "text": "Egyszer fizet az eszközért és a telepítésért, havi előfizetés és rendszeres terhelés nélkül.",
           "tags": [

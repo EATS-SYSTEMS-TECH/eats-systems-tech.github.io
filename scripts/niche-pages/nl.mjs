@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Geen abonnement. Geen automatische incasso.",
           "text": "Je betaalt één keer voor het apparaat en de installatie, zonder maandabonnement en zonder terugkerende betaling.",
           "tags": [

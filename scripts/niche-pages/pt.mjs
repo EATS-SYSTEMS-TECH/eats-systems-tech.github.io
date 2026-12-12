@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Sem subscrição. Sem débito direto.",
           "text": "Paga uma única vez pelo dispositivo e pela instalação, sem subscrição mensal nem pagamentos recorrentes.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Kein Abo. Keine laufende Abbuchung.",
           "text": "Sie zahlen einmal für Gerät und Installation, ohne monatliches Abo und ohne wiederkehrende Zahlung.",
           "tags": [

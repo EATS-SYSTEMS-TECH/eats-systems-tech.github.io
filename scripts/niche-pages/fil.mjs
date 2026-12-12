@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Walang subscription. Walang auto-debit.",
           "text": "Isang beses lang ang bayad para sa device at pagkakabit, walang buwanang subscription at walang paulit-ulit na singil.",
           "tags": [

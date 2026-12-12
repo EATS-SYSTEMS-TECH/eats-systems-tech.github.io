@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Intet abonnement. Ingen faste betalinger.",
           "text": "Du betaler én gang for enheden og installationen, uden månedligt abonnement eller løbende betaling.",
           "tags": [

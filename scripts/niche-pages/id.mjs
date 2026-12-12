@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Tanpa langganan. Tanpa tagihan rutin.",
           "text": "Anda membayar sekali untuk perangkat dan instalasinya, tanpa langganan bulanan dan tanpa pembayaran berulang.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "サブスクなし。自動引き落としなし。",
           "text": "お支払いは機器と設置費用の一度だけで、月額サブスクリプションも継続的な支払いもありません。",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "沒有訂閱。沒有自動扣款。",
           "text": "裝置與安裝只需一次付費，沒有按月訂閱，也沒有重複扣款。",
           "tags": [

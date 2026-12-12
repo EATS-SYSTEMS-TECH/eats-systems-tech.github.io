@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Uten abonnement. Uten faste trekk.",
           "text": "Du betaler én gang for enheten og installasjonen, uten månedsabonnement og uten løpende betalinger.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Senza abbonamento. Senza addebiti ricorrenti.",
           "text": "Paghi una sola volta il dispositivo e l'installazione, senza abbonamento mensile né pagamenti ricorrenti.",
           "tags": [

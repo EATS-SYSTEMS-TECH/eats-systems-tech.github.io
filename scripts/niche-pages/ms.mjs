@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Tanpa langganan. Tanpa potongan automatik.",
           "text": "Bayar sekali untuk peranti dan pemasangan, tanpa langganan bulanan dan tanpa bayaran berulang.",
           "tags": [

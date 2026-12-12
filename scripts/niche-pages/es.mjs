@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Sin suscripción. Sin cobros automáticos.",
           "text": "Pagas una sola vez por el dispositivo y la instalación, sin suscripción mensual ni pagos recurrentes.",
           "tags": [

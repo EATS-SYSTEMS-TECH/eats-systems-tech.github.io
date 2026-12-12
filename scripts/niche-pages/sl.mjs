@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Brez naročnine. Brez trajnika.",
           "text": "Za napravo in namestitev plačate enkrat, brez mesečne naročnine in brez ponavljajočih se plačil.",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "无需订阅。没有自动扣款。",
           "text": "设备和安装只需一次性付费，无按月订阅，也无重复扣费。",
           "tags": [

@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Fără abonament. Fără debit direct.",
           "text": "Plătiți o singură dată pentru dispozitiv și instalare, fără abonament lunar și fără plăți recurente.",
           "tags": [

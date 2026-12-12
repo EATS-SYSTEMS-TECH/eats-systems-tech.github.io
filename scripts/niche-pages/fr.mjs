@@ -342,7 +342,7 @@ export default {
           }
         },
         {
-          "icon": "card-off",
+          "icon": "shield-check",
           "title": "Sans abonnement. Sans prélèvement automatique.",
           "text": "Vous payez une seule fois le boîtier et l'installation, sans abonnement mensuel ni paiement récurrent.",
           "tags": [
