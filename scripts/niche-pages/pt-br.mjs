@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Homem abrindo o portão de uma garagem privativa com o celular em uma casa moderna",
       "faq": [
         {
-          "question": "Como abro o portão da garagem com o celular?",
-          "answer": "A WIFIGATE se conecta ao portão da garagem e abre pelo aplicativo WIFIGATE. Cada pessoa da casa recebe sua própria permissão no próprio celular."
+          "question": "Como abro o portão da garagem pelo celular?",
+          "answer": "A WIFIGATE se conecta à central do portão da garagem, e quem tem permissão abre com um toque no aplicativo WIFIGATE via Bluetooth."
         },
         {
-          "question": "O que acontece quando alguém perde um controle?",
-          "answer": "Um controle perdido continua funcionando até os controles serem reprogramados. Uma permissão no celular é removida pelo aplicativo na hora, sem nada para substituir nem reprogramar."
+          "question": "Preciso trocar o portão da garagem ou o motor?",
+          "answer": "Não. A WIFIGATE é instalada na central já existente do portão da garagem ou da entrada do estacionamento."
         },
         {
-          "question": "Posso deixar um técnico entrar sem dar um controle a ele?",
-          "answer": "Sim. Envie uma permissão temporária que termina quando você decidir, sem entregar um controle nem um código."
+          "question": "Posso continuar usando os controles que já tenho?",
+          "answer": "Sim*. Os controles compatíveis com o sistema continuam funcionando em paralelo com o controle pelo aplicativo.",
+          "note": "* Em modelos com suporte a controle remoto, após uma verificação de compatibilidade."
         },
         {
-          "question": "Onde dá para usar a WIFIGATE em estacionamentos?",
-          "answer": "Em garagens privativas, entradas de estacionamentos privativos, casas e apartamentos térreos com jardim."
+          "question": "Como dou acesso temporário a um técnico ou a uma visita?",
+          "answer": "Envie com antecedência, pelo aplicativo WIFIGATE, uma permissão temporária, e ela se encerra sozinha quando você decidir.*",
+          "note": "* O técnico ou a visita precisa instalar o aplicativo WIFIGATE para abrir a garagem."
+        },
+        {
+          "question": "A garagem precisa de internet?",
+          "answer": "Não*. A abertura pelo celular junto à garagem funciona via Bluetooth, sem chip SIM e sem roteador.",
+          "note": "* Para o gerenciamento remoto pelo painel do WIFIGATE Manager, conecte o controlador ao Wi‑Fi. Mesmo assim, a abertura pelo celular junto à garagem continua funcionando via Bluetooth."
+        },
+        {
+          "question": "Tem alguma mensalidade?",
+          "answer": "Não*. Você paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
+          "note": "* O gerenciamento remoto pelo WIFIGATE Manager é um serviço à parte."
         }
       ]
     },

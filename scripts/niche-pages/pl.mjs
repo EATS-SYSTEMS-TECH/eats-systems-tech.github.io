@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Jak otworzyć bramę garażową telefonem?",
-          "answer": "WIFIGATE podłącza się do bramy garażowej, a Ty otwierasz ją w aplikacji WIFIGATE. Każdy domownik dostaje własne uprawnienie na swoim telefonie."
+          "answer": "WIFIGATE podłącza się do sterownika bramy garażowej, a każdy, kto ma uprawnienie, otwiera ją jednym dotknięciem w aplikacji WIFIGATE przez Bluetooth."
         },
         {
-          "question": "Co się dzieje, gdy ktoś zgubi pilota?",
-          "answer": "Zgubiony pilot działa dalej, dopóki piloty nie zostaną ponownie zaprogramowane. Uprawnienie w telefonie usuwasz w aplikacji w chwilę, bez wymiany i programowania czegokolwiek."
+          "question": "Czy muszę wymienić bramę garażową lub jej napęd?",
+          "answer": "Nie. WIFIGATE montuje się na istniejącym sterowniku bramy garażowej lub wjazdu na parking."
         },
         {
-          "question": "Czy mogę wpuścić fachowca bez dawania mu pilota?",
-          "answer": "Tak. Wyślij tymczasowe uprawnienie, które wygasa wtedy, kiedy zdecydujesz, bez przekazywania pilota czy kodu."
+          "question": "Czy mogę dalej używać dotychczasowych pilotów?",
+          "answer": "Tak*. Piloty zgodne z systemem działają dalej równolegle ze sterowaniem z aplikacji.",
+          "note": "* W modelach z obsługą pilotów, po sprawdzeniu zgodności."
         },
         {
-          "question": "Gdzie WIFIGATE sprawdzi się przy parkowaniu?",
-          "answer": "W prywatnych garażach, przy wjazdach na prywatne parkingi, w domach i mieszkaniach z ogródkiem."
+          "question": "Jak dać fachowcowi lub gościowi tymczasowy dostęp?",
+          "answer": "Wyślij z wyprzedzeniem w aplikacji WIFIGATE tymczasowe uprawnienie, które samo wygaśnie wtedy, kiedy zdecydujesz.*",
+          "note": "* Aby otworzyć garaż, fachowiec lub gość musi zainstalować aplikację WIFIGATE."
+        },
+        {
+          "question": "Czy garaż potrzebuje internetu?",
+          "answer": "Nie*. Otwieranie telefonem przy garażu działa przez Bluetooth, bez karty SIM i bez routera.",
+          "note": "* Do zdalnego zarządzania z panelu WIFIGATE Manager podłącz kontroler do Wi‑Fi. Nawet wtedy otwieranie telefonem przy garażu nadal działa przez Bluetooth."
+        },
+        {
+          "question": "Czy jest jakaś opłata miesięczna?",
+          "answer": "Nie*. Płacisz jednorazowo za urządzenie i instalację, a otwieranie telefonem jest dostępne bez abonamentu i bez płatności cyklicznych.",
+          "note": "* Zdalne zarządzanie przez WIFIGATE Manager to osobna usługa."
         }
       ]
     },

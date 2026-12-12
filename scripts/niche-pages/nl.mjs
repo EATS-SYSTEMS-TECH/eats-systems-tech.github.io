@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Man opent de deur van een privégarage met de telefoon bij een modern huis",
       "faq": [
         {
-          "question": "Hoe open ik mijn garagedeur met mijn telefoon?",
-          "answer": "WIFIGATE wordt aangesloten op de garagedeur en je opent die met de WIFIGATE-app. Iedereen in huis krijgt een eigen toegangsrecht op zijn eigen telefoon."
+          "question": "Hoe open ik de garagedeur met mijn telefoon?",
+          "answer": "WIFIGATE wordt aangesloten op de besturing van de garagedeur, en iedereen met een toegangsrecht opent die met één tik in de WIFIGATE-app via Bluetooth."
         },
         {
-          "question": "Wat gebeurt er als iemand een afstandsbediening verliest?",
-          "answer": "Een verloren afstandsbediening blijft werken tot de afstandsbedieningen opnieuw worden geprogrammeerd. Een toegangsrecht op een telefoon verwijder je in een oogwenk via de app, zonder iets te vervangen of opnieuw te programmeren."
+          "question": "Moet ik de garagedeur of de motor vervangen?",
+          "answer": "Nee. WIFIGATE wordt geïnstalleerd op de bestaande besturing van de garagedeur of de toegang tot de parkeerplaats."
         },
         {
-          "question": "Kan ik een vakman binnenlaten zonder hem een afstandsbediening te geven?",
-          "answer": "Ja. Stuur een tijdelijk toegangsrecht dat stopt wanneer jij dat wilt, zonder een afstandsbediening of code af te geven."
+          "question": "Kan ik mijn bestaande afstandsbedieningen blijven gebruiken?",
+          "answer": "Ja*. Afstandsbedieningen die compatibel zijn met het systeem, blijven werken naast de bediening via de app.",
+          "note": "* Bij modellen met ondersteuning voor afstandsbedieningen, na een compatibiliteitscontrole."
         },
         {
-          "question": "Bij welke parkeerplekken kun je WIFIGATE gebruiken?",
-          "answer": "Bij privégarages, toegangen tot privéparkeerplaatsen, woonhuizen en benedenwoningen met tuin."
+          "question": "Hoe geef ik een vakman of gast tijdelijke toegang?",
+          "answer": "Stuur vooraf vanuit de WIFIGATE-app een tijdelijk toegangsrecht, en het stopt vanzelf op het moment dat jij kiest.*",
+          "note": "* De vakman of gast moet de WIFIGATE-app installeren om de garage te openen."
+        },
+        {
+          "question": "Heeft de garage internet nodig?",
+          "answer": "Nee*. Openen vanaf je telefoon bij de garage werkt via Bluetooth, zonder simkaart en zonder router.",
+          "note": "* Voor beheer op afstand via het dashboard van WIFIGATE Manager verbind je de controller met Wi‑Fi. Ook dan blijft openen vanaf je telefoon bij de garage via Bluetooth werken."
+        },
+        {
+          "question": "Zijn er maandelijkse kosten?",
+          "answer": "Nee*. Je betaalt één keer voor het apparaat en de installatie, en openen vanaf je telefoon is beschikbaar zonder abonnement of automatische incasso.",
+          "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
         }
       ]
     },

@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Cum deschid ușa de garaj din telefon?",
-          "answer": "WIFIGATE se conectează la ușa de garaj, iar dumneavoastră o deschideți din aplicația WIFIGATE. Fiecare membru al familiei primește propria permisiune, pe propriul telefon."
+          "answer": "WIFIGATE se conectează la unitatea de comandă a ușii de garaj, iar oricine are o permisiune o deschide cu o atingere în aplicația WIFIGATE, prin Bluetooth."
         },
         {
-          "question": "Ce se întâmplă când cineva pierde o telecomandă?",
-          "answer": "O telecomandă pierdută funcționează în continuare până când telecomenzile sunt reprogramate. O permisiune de pe telefon se elimină din aplicație într-o clipă, fără să înlocuiți sau să reprogramați ceva."
+          "question": "Trebuie să înlocuiesc ușa de garaj sau motorul?",
+          "answer": "Nu. WIFIGATE se instalează pe unitatea de comandă existentă a ușii de garaj sau a intrării în parcare."
         },
         {
-          "question": "Pot lăsa un meșter să intre fără să-i dau o telecomandă?",
-          "answer": "Da. Trimiteți o permisiune temporară care expiră când decideți dumneavoastră, fără să predați o telecomandă sau un cod."
+          "question": "Pot folosi în continuare telecomenzile existente?",
+          "answer": "Da*. Telecomenzile compatibile cu sistemul funcționează în continuare, alături de controlul din aplicație.",
+          "note": "* La modelele cu suport pentru telecomandă, după o verificare a compatibilității."
         },
         {
-          "question": "Unde poate fi folosit WIFIGATE pentru parcare?",
-          "answer": "În garaje private, la intrările în parcări private, la case și la apartamente la parter cu grădină."
+          "question": "Cum ofer acces temporar unui meseriaș sau unui oaspete?",
+          "answer": "Trimiteți din timp, din aplicația WIFIGATE, o permisiune temporară, iar aceasta expiră singură când alegeți dumneavoastră.*",
+          "note": "* Meseriașul sau oaspetele trebuie să instaleze aplicația WIFIGATE pentru a deschide garajul."
+        },
+        {
+          "question": "Garajul are nevoie de internet?",
+          "answer": "Nu*. Deschiderea din telefon lângă garaj funcționează prin Bluetooth, fără cartelă SIM și fără router.",
+          "note": "* Pentru gestionarea de la distanță din tabloul de bord WIFIGATE Manager, conectați controlerul la Wi-Fi. Chiar și așa, deschiderea din telefon lângă garaj funcționează în continuare prin Bluetooth."
+        },
+        {
+          "question": "Există o plată lunară?",
+          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv și instalare, iar deschiderea din telefon este disponibilă fără abonament și fără debit direct.",
+          "note": "* Gestionarea de la distanță prin WIFIGATE Manager este un serviciu separat."
         }
       ]
     },

@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Kako otvoriti garažna vrata telefonom?",
-          "answer": "WIFIGATE se spaja na garažna vrata, a vi ih otvarate iz aplikacije WIFIGATE. Svaki član kućanstva dobiva vlastitu dozvolu na vlastitom telefonu."
+          "answer": "WIFIGATE se spaja na upravljačku jedinicu garažnih vrata, a svatko s dozvolom otvara ih jednim dodirom u aplikaciji WIFIGATE preko Bluetooth veze."
         },
         {
-          "question": "Što se događa kad netko izgubi daljinski upravljač?",
-          "answer": "Izgubljeni daljinski upravljač radi sve dok se upravljači ne prekodiraju. Dozvola na telefonu uklanja se iz aplikacije u trenu, bez ičega što treba zamijeniti ili prekodirati."
+          "question": "Trebam li zamijeniti garažna vrata ili njihov motor?",
+          "answer": "Ne. WIFIGATE se ugrađuje na postojeću upravljačku jedinicu garažnih vrata ili ulaza na parkiralište."
         },
         {
-          "question": "Mogu li pustiti majstora unutra, a da mu ne dam daljinski upravljač?",
-          "answer": "Da. Pošaljite privremenu dozvolu koja istječe kad vi odlučite, bez predaje daljinskog upravljača ili koda."
+          "question": "Mogu li i dalje koristiti postojeće daljinske upravljače?",
+          "answer": "Da*. Daljinski upravljači kompatibilni sa sustavom i dalje rade uz upravljanje iz aplikacije.",
+          "note": "* Na modelima s podrškom za daljinski upravljač, nakon provjere kompatibilnosti."
         },
         {
-          "question": "Gdje se WIFIGATE može koristiti za parkiranje?",
-          "answer": "U privatnim garažama, na ulazima u privatna parkirališta, u kućama i prizemnim stanovima s vrtom."
+          "question": "Kako majstoru ili gostu dati privremeni pristup?",
+          "answer": "Unaprijed iz aplikacije WIFIGATE pošaljite privremenu dozvolu, a ona sama istječe kad vi odlučite.*",
+          "note": "* Majstor ili gost mora instalirati aplikaciju WIFIGATE da bi otvorio garažu."
+        },
+        {
+          "question": "Treba li garaži internet?",
+          "answer": "Ne*. Otvaranje telefonom kod garaže radi preko Bluetooth veze, bez SIM kartice i bez usmjerivača.",
+          "note": "* Za daljinsko upravljanje s nadzorne ploče WIFIGATE Manager povežite kontroler na Wi-Fi. I tada otvaranje telefonom kod garaže i dalje radi preko Bluetooth veze."
+        },
+        {
+          "question": "Postoji li mjesečna naknada?",
+          "answer": "Ne*. Uređaj i ugradnju plaćate jednom, a otvaranje telefonom dostupno je bez pretplate i bez trajnog naloga.",
+          "note": "* Daljinsko upravljanje uz WIFIGATE Manager zasebna je usluga."
         }
       ]
     },

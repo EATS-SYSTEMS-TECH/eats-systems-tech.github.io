@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Người đàn ông mở cửa gara nhà riêng bằng điện thoại tại một ngôi nhà hiện đại",
       "faq": [
         {
-          "question": "Mở cửa gara bằng điện thoại như thế nào?",
-          "answer": "WIFIGATE được kết nối với cửa gara, và bạn mở cửa từ ứng dụng WIFIGATE. Mỗi người trong nhà có quyền riêng trên điện thoại của mình."
+          "question": "Làm sao để mở cửa gara bằng điện thoại?",
+          "answer": "WIFIGATE kết nối với bộ điều khiển của cửa gara, và bất kỳ ai được cấp quyền đều mở cửa chỉ bằng một chạm trong ứng dụng WIFIGATE qua Bluetooth."
         },
         {
-          "question": "Chuyện gì xảy ra khi ai đó làm mất remote?",
-          "answer": "Remote bị mất vẫn hoạt động cho đến khi bạn cài lại toàn bộ remote. Quyền trên điện thoại thì thu hồi ngay từ ứng dụng, không phải thay hay cài lại gì."
+          "question": "Có cần thay cửa gara hoặc mô-tơ không?",
+          "answer": "Không. WIFIGATE được lắp trên bộ điều khiển hiện có của cửa gara hoặc lối vào chỗ đỗ xe."
         },
         {
-          "question": "Có thể cho thợ vào mà không cần đưa remote không?",
-          "answer": "Có. Bạn gửi một quyền tạm thời kết thúc vào thời điểm bạn chọn, không phải giao remote hay mã số."
+          "question": "Có thể tiếp tục dùng remote hiện có không?",
+          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với điều khiển từ ứng dụng.",
+          "note": "* Với các mẫu có hỗ trợ remote, sau khi kiểm tra tương thích."
         },
         {
-          "question": "Có thể dùng WIFIGATE cho chỗ đỗ xe ở đâu?",
-          "answer": "Gara riêng, lối vào chỗ đỗ xe riêng, nhà ở và căn hộ có sân vườn."
+          "question": "Làm sao để cấp quyền tạm thời cho thợ hoặc khách?",
+          "answer": "Gửi trước một quyền tạm thời từ ứng dụng WIFIGATE, và quyền sẽ tự kết thúc vào thời điểm bạn chọn.*",
+          "note": "* Thợ hoặc khách cần cài ứng dụng WIFIGATE để mở gara."
+        },
+        {
+          "question": "Gara có cần internet không?",
+          "answer": "Không*. Việc mở cửa bằng điện thoại ngay tại gara hoạt động qua Bluetooth, không cần thẻ SIM và không cần router.",
+          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, hãy kết nối bộ điều khiển với Wi‑Fi. Ngay cả khi đó, việc mở cửa bằng điện thoại tại gara vẫn hoạt động qua Bluetooth."
+        },
+        {
+          "question": "Có phải trả phí hằng tháng không?",
+          "answer": "Không*. Bạn thanh toán một lần cho thiết bị và lắp đặt, và việc mở cổng bằng điện thoại không cần thuê bao hay phí định kỳ.",
+          "note": "* Quản lý từ xa qua WIFIGATE Manager là một dịch vụ riêng."
         }
       ]
     },

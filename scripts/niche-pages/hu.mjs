@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Hogyan nyithatom a garázskaput a telefonommal?",
-          "answer": "A WIFIGATE a garázskapuhoz csatlakozik, Ön pedig a WIFIGATE alkalmazásból nyitja. A háztartás minden tagja saját jogosultságot kap a saját telefonjára."
+          "answer": "A WIFIGATE a garázskapu vezérlőjéhez csatlakozik, és akinek van jogosultsága, egy koppintással nyitja a WIFIGATE alkalmazásban, Bluetooth-on keresztül."
         },
         {
-          "question": "Mi történik, ha valaki elveszít egy távirányítót?",
-          "answer": "Az elveszett távirányító addig működik, amíg a távirányítókat át nem kódolják. A telefonon lévő jogosultság egy pillanat alatt törölhető az alkalmazásból, semmit sem kell cserélni vagy átkódolni."
+          "question": "Ki kell cserélni a garázskaput vagy a motorját?",
+          "answer": "Nem. A WIFIGATE-et a garázskapu vagy a parkolóbejárat meglévő vezérlőjére telepítik."
         },
         {
-          "question": "Beengedhetek egy szakembert anélkül, hogy távirányítót adnék neki?",
-          "answer": "Igen. Küldjön ideiglenes jogosultságot, amely akkor jár le, amikor Ön szeretné, távirányító vagy kód átadása nélkül."
+          "question": "Használhatom továbbra is a meglévő távirányítóimat?",
+          "answer": "Igen*. A rendszerrel kompatibilis távirányítók az alkalmazásos vezérlés mellett is tovább működnek.",
+          "note": "* Távirányító-támogatással rendelkező modelleknél, kompatibilitás-ellenőrzés után."
         },
         {
-          "question": "Hol használható a WIFIGATE parkoláshoz?",
-          "answer": "Magángarázsokban, magánparkolók bejáratainál, házaknál és kertkapcsolatos lakásoknál."
+          "question": "Hogyan adhatok ideiglenes hozzáférést egy szakembernek vagy vendégnek?",
+          "answer": "Küldjön előre ideiglenes jogosultságot a WIFIGATE alkalmazásból, és az magától lejár, amikor Ön szeretné.*",
+          "note": "* A szakembernek vagy a vendégnek telepítenie kell a WIFIGATE alkalmazást a garázs nyitásához."
+        },
+        {
+          "question": "Kell internet a garázsba?",
+          "answer": "Nem*. A garázsnál a telefonról történő nyitás Bluetooth-on keresztül működik, SIM-kártya és router nélkül.",
+          "note": "* A WIFIGATE Manager irányítópultjáról történő távoli kezeléshez csatlakoztassa a vezérlőt a Wi-Fi-hez. A garázsnál a telefonról történő nyitás ekkor is tovább működik Bluetooth-on keresztül."
+        },
+        {
+          "question": "Van havidíj?",
+          "answer": "Nincs*. Egyszer fizet az eszközért és a telepítésért, a telefonról történő nyitás pedig előfizetés és rendszeres terhelés nélkül érhető el.",
+          "note": "* A WIFIGATE Manager segítségével végzett távoli kezelés külön szolgáltatás."
         }
       ]
     },

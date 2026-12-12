@@ -565,20 +565,32 @@ export default {
       "imageAlt": "男子在現代住宅中用手機開啟私人車庫門",
       "faq": [
         {
-          "question": "如何用手機開啟車庫門？",
-          "answer": "WIFIGATE 連接車庫門，透過 WIFIGATE App 就能開啟。家裡每個人都在自己的手機上擁有專屬權限。"
+          "question": "如何用手機打開車庫門？",
+          "answer": "WIFIGATE 連接車庫門控制器，獲得權限的人只要在 WIFIGATE App 中輕點一下，就能透過 Bluetooth 開門。"
         },
         {
-          "question": "有人弄丟遙控器怎麼辦？",
-          "answer": "遺失的遙控器在重新對碼前會一直有效。手機上的權限可在 App 中立即移除，不必更換或重新對碼任何東西。"
+          "question": "需要更換車庫門或馬達嗎？",
+          "answer": "不需要。WIFIGATE 安裝在車庫門或車位入口的現有控制器上。"
         },
         {
-          "question": "不交出遙控器，也能讓師傅進來嗎？",
-          "answer": "可以。傳送一份在您選定時間結束的臨時權限即可，不必交出遙控器或密碼。"
+          "question": "還能繼續使用現有遙控器嗎？",
+          "answer": "可以*。與系統相容的遙控器可繼續與 App 控制同時使用。",
+          "note": "* 限支援遙控器的機型，且需先通過相容性檢查。"
         },
         {
-          "question": "停車相關的地方，WIFIGATE 可以用在哪裡？",
-          "answer": "私人車庫、私人車位入口、透天住宅與附花園的一樓住宅。"
+          "question": "如何為師傅或訪客開通臨時通行？",
+          "answer": "事先透過 WIFIGATE App 傳送臨時權限，它會在您選定的時間自動結束。*",
+          "note": "* 師傅或訪客需要安裝 WIFIGATE App 才能打開車庫。"
+        },
+        {
+          "question": "車庫需要連網嗎？",
+          "answer": "不需要*。在車庫旁用手機開門是透過 Bluetooth 運作，不需要 SIM 卡，也不需要路由器。",
+          "note": "* 若要透過 WIFIGATE Manager 儀表板遠端管理，請將控制器連接至 Wi-Fi。即使如此，在車庫旁用手機開門仍會透過 Bluetooth 照常運作。"
+        },
+        {
+          "question": "有月費嗎？",
+          "answer": "沒有*。裝置與安裝只需一次付費，用手機開門不需訂閱，也沒有重複扣款。",
+          "note": "* 透過 WIFIGATE Manager 遠端管理是一項獨立的服務。"
         }
       ]
     },

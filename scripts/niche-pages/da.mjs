@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Mand åbner en privat garageport med telefonen ved et moderne hus",
       "faq": [
         {
-          "question": "Hvordan åbner jeg min garageport med telefonen?",
-          "answer": "WIFIGATE tilsluttes garageporten, og du åbner den fra WIFIGATE-appen. Hvert medlem af husstanden får sin egen rettighed på sin egen telefon."
+          "question": "Hvordan åbner jeg garageporten fra telefonen?",
+          "answer": "WIFIGATE tilsluttes garageportens styring, og alle med en rettighed åbner den med et tryk i WIFIGATE-appen over Bluetooth."
         },
         {
-          "question": "Hvad sker der, når nogen mister en fjernbetjening?",
-          "answer": "En mistet fjernbetjening virker fortsat, indtil fjernbetjeningerne bliver omkodet. En rettighed på en telefon fjernes fra appen på et øjeblik, uden noget at udskifte eller omkode."
+          "question": "Skal jeg udskifte garageporten eller dens motor?",
+          "answer": "Nej. WIFIGATE installeres på den eksisterende styring til garageporten eller indkørslen til parkeringen."
         },
         {
-          "question": "Kan jeg lukke en håndværker ind uden at give vedkommende en fjernbetjening?",
-          "answer": "Ja. Send en midlertidig rettighed, der udløber, når du bestemmer det, uden at udlevere en fjernbetjening eller en kode."
+          "question": "Kan jeg fortsat bruge mine eksisterende fjernbetjeninger?",
+          "answer": "Ja*. Fjernbetjeninger, der er kompatible med systemet, virker fortsat side om side med appstyringen.",
+          "note": "* På modeller med understøttelse af fjernbetjening, efter en kompatibilitetskontrol."
         },
         {
-          "question": "Hvilke parkeringssteder passer WIFIGATE til?",
-          "answer": "Private garager, indkørsler til privat parkering, huse og stuelejligheder med have."
+          "question": "Hvordan giver jeg en håndværker eller gæst midlertidig adgang?",
+          "answer": "Send på forhånd en midlertidig rettighed fra WIFIGATE-appen, og den udløber af sig selv, når du bestemmer det.*",
+          "note": "* Håndværkeren eller gæsten skal installere WIFIGATE-appen for at åbne garagen."
+        },
+        {
+          "question": "Kræver garagen internet?",
+          "answer": "Nej*. Åbning fra telefonen ved garagen fungerer over Bluetooth, uden SIM-kort og uden router.",
+          "note": "* Til fjernadministration fra WIFIGATE Manager-dashboardet skal styringen forbindes til Wi-Fi. Også da fungerer åbning fra telefonen ved garagen fortsat over Bluetooth."
+        },
+        {
+          "question": "Er der et månedligt gebyr?",
+          "answer": "Nej*. Du betaler én gang for enheden og installationen, og åbning fra telefonen er tilgængelig uden abonnement eller løbende betaling.",
+          "note": "* Fjernadministration via WIFIGATE Manager er en separat tjeneste."
         }
       ]
     },

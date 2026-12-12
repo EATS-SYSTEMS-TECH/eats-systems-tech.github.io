@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Come apro la porta del garage dallo smartphone?",
-          "answer": "WIFIGATE si collega alla porta del garage e la apri dall'app WIFIGATE. Ognuno in casa riceve la propria autorizzazione sul proprio smartphone."
+          "answer": "WIFIGATE si collega alla centralina della porta del garage, e chiunque abbia un'autorizzazione la apre con un tocco dall'app WIFIGATE tramite Bluetooth."
         },
         {
-          "question": "Cosa succede se qualcuno perde un telecomando?",
-          "answer": "Un telecomando perso continua a funzionare finché i telecomandi non vengono riprogrammati. Un'autorizzazione sullo smartphone si rimuove dall'app in un attimo, senza nulla da sostituire o riprogrammare."
+          "question": "Devo sostituire la porta del garage o il motore?",
+          "answer": "No. WIFIGATE si installa sulla centralina esistente della porta del garage o dell'ingresso del parcheggio."
         },
         {
-          "question": "Posso far entrare un artigiano senza dargli un telecomando?",
-          "answer": "Sì. Invii un'autorizzazione temporanea che termina quando decidi tu, senza consegnare un telecomando o un codice."
+          "question": "Posso continuare a usare i telecomandi che ho già?",
+          "answer": "Sì*. I telecomandi compatibili con il sistema continuano a funzionare insieme al controllo dall'app.",
+          "note": "* Sui modelli con supporto per telecomando, dopo una verifica di compatibilità."
         },
         {
-          "question": "Dove si può usare WIFIGATE per il parcheggio?",
-          "answer": "In garage privati, ingressi di parcheggi privati, case e appartamenti con giardino."
+          "question": "Come do un accesso temporaneo a un artigiano o a un ospite?",
+          "answer": "Invia in anticipo dall'app WIFIGATE un'autorizzazione temporanea, che termina da sola quando decidi tu.*",
+          "note": "* L'artigiano o l'ospite deve installare l'app WIFIGATE per aprire il garage."
+        },
+        {
+          "question": "Il garage ha bisogno di internet?",
+          "answer": "No*. L'apertura dallo smartphone vicino al garage funziona tramite Bluetooth, senza SIM e senza router.",
+          "note": "* Per la gestione da remoto dalla dashboard di WIFIGATE Manager, collega il controller al Wi‑Fi. Anche in questo caso, l'apertura dallo smartphone vicino al garage continua a funzionare tramite Bluetooth."
+        },
+        {
+          "question": "Ci sono costi mensili?",
+          "answer": "No*. Paghi una sola volta il dispositivo e l'installazione, e l'apertura dallo smartphone è disponibile senza abbonamento né addebiti ricorrenti.",
+          "note": "* La gestione da remoto tramite WIFIGATE Manager è un servizio separato."
         }
       ]
     },

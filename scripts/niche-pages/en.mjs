@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Man opening his garage door with a phone at a modern home",
       "faq": [
         {
-          "question": "How do I open my garage door from my phone?",
-          "answer": "WIFIGATE connects to the garage door, and you open it from the WIFIGATE app. Everyone in the household gets their own access on their own phone."
+          "question": "How do I open the garage door from my phone?",
+          "answer": "WIFIGATE connects to the garage door controller, and anyone with a permission opens it with a tap in the WIFIGATE app over Bluetooth."
         },
         {
-          "question": "What happens when someone loses a remote?",
-          "answer": "A lost remote keeps working until all the remotes are reprogrammed. Access on a phone is removed from the app in seconds, with nothing to replace or reprogram."
+          "question": "Do I need to replace the garage door or its motor?",
+          "answer": "No. WIFIGATE installs on the existing controller of the garage door or parking entrance."
         },
         {
-          "question": "Can I let a contractor in without giving them a remote?",
-          "answer": "Yes. Send temporary access that ends whenever you choose, without handing over a remote or code."
+          "question": "Can I keep using my existing remotes?",
+          "answer": "Yes*. Remotes that are compatible with the system keep working alongside control from the app.",
+          "note": "* On models with remote support, after a compatibility check."
         },
         {
-          "question": "Where can I use WIFIGATE for parking?",
-          "answer": "Private garages, private parking entrances, houses, and ground-floor apartments."
+          "question": "How do I give a tradesperson or guest temporary access?",
+          "answer": "Send a temporary permission in advance from the WIFIGATE app, and it ends on its own whenever you choose.*",
+          "note": "* The tradesperson or guest needs to install the WIFIGATE app to open the garage."
+        },
+        {
+          "question": "Does the garage need internet?",
+          "answer": "No*. Opening from your phone at the garage works over Bluetooth, with no SIM card and no router.",
+          "note": "* For remote management from the WIFIGATE Manager dashboard, connect the controller to Wi-Fi. Even then, opening from your phone at the garage keeps working over Bluetooth."
+        },
+        {
+          "question": "Is there a monthly fee?",
+          "answer": "No*. You pay once for the device and installation, and opening from your phone is available with no subscription or recurring payment.",
+          "note": "* Remote management through WIFIGATE Manager is a separate service."
         }
       ]
     },

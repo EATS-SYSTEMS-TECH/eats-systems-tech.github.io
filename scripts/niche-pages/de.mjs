@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Mann öffnet ein privates Garagentor mit dem Smartphone an einem modernen Haus",
       "faq": [
         {
-          "question": "Wie öffne ich mein Garagentor mit dem Smartphone?",
-          "answer": "WIFIGATE wird an das Garagentor angeschlossen, und Sie öffnen es über die WIFIGATE-App. Jedes Haushaltsmitglied erhält seine eigene Berechtigung auf dem eigenen Smartphone."
+          "question": "Wie öffne ich das Garagentor mit dem Smartphone?",
+          "answer": "WIFIGATE wird an die Steuerung des Garagentors angeschlossen, und jeder mit einer Berechtigung öffnet es mit einem Tippen in der WIFIGATE-App über Bluetooth."
         },
         {
-          "question": "Was passiert, wenn jemand einen Handsender verliert?",
-          "answer": "Ein verlorener Handsender funktioniert weiter, bis die Handsender neu angelernt werden. Eine Berechtigung auf dem Smartphone ist im Nu über die App entfernt – nichts muss ersetzt oder neu angelernt werden."
+          "question": "Muss ich das Garagentor oder seinen Antrieb austauschen?",
+          "answer": "Nein. WIFIGATE wird an der vorhandenen Steuerung des Garagentors oder der Stellplatzzufahrt installiert."
         },
         {
-          "question": "Kann ich einen Handwerker hereinlassen, ohne ihm einen Handsender zu geben?",
-          "answer": "Ja. Senden Sie eine temporäre Berechtigung, die endet, wann Sie es festlegen – ohne Handsender oder Code weiterzugeben."
+          "question": "Kann ich meine vorhandenen Handsender weiter nutzen?",
+          "answer": "Ja*. Mit dem System kompatible Handsender funktionieren parallel zur Steuerung über die App weiter.",
+          "note": "* Bei Modellen mit Handsender-Unterstützung, nach einer Kompatibilitätsprüfung."
         },
         {
-          "question": "Wo lässt sich WIFIGATE für Stellplätze einsetzen?",
-          "answer": "In privaten Garagen, an Zufahrten zu privaten Stellplätzen, an Häusern und Erdgeschosswohnungen mit Garten."
+          "question": "Wie gebe ich einem Handwerker oder Gast temporären Zutritt?",
+          "answer": "Senden Sie vorab aus der WIFIGATE-App eine temporäre Berechtigung, und sie endet von selbst zu dem Zeitpunkt, den Sie wählen.*",
+          "note": "* Der Handwerker oder Gast muss die WIFIGATE-App installieren, um die Garage zu öffnen."
+        },
+        {
+          "question": "Braucht die Garage Internet?",
+          "answer": "Nein*. Das Öffnen per Smartphone an der Garage funktioniert über Bluetooth, ohne SIM-Karte und ohne Router.",
+          "note": "* Für die Fernverwaltung über das Dashboard von WIFIGATE Manager verbinden Sie die Steuerung mit einem Wi‑Fi-Netz. Auch dann funktioniert das Öffnen per Smartphone an der Garage weiterhin über Bluetooth."
+        },
+        {
+          "question": "Gibt es eine monatliche Gebühr?",
+          "answer": "Nein*. Sie zahlen einmal für Gerät und Installation, und das Öffnen per Smartphone ist ohne Abo und ohne wiederkehrende Zahlung verfügbar.",
+          "note": "* Die Fernverwaltung über WIFIGATE Manager ist ein separater Dienst."
         }
       ]
     },

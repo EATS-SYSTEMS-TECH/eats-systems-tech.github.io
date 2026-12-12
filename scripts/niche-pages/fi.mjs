@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Mies avaa yksityisen autotallin oven puhelimella modernin talon edessä",
       "faq": [
         {
-          "question": "Miten avaan autotallin oven puhelimellani?",
-          "answer": "WIFIGATE kytketään autotallin oveen, ja avaat sen WIFIGATE-sovelluksesta. Jokainen kotitalouden jäsen saa oman kulkuoikeutensa omaan puhelimeensa."
+          "question": "Miten avaan autotallin oven puhelimella?",
+          "answer": "WIFIGATE kytketään autotallin oven ohjaukseen, ja jokainen, jolla on kulkuoikeus, avaa oven yhdellä napautuksella WIFIGATE-sovelluksessa Bluetoothin kautta."
         },
         {
-          "question": "Mitä tapahtuu, kun joku kadottaa kaukosäätimen?",
-          "answer": "Kadonnut kaukosäädin toimii, kunnes kaukosäätimet koodataan uudelleen. Puhelimessa olevan kulkuoikeuden poistat sovelluksesta hetkessä, eikä mitään tarvitse vaihtaa tai koodata uudelleen."
+          "question": "Pitääkö autotallin ovi tai sen moottori vaihtaa?",
+          "answer": "Ei. WIFIGATE asennetaan autotallin oven tai pysäköinnin sisäänajon nykyiseen ohjaukseen."
         },
         {
-          "question": "Voinko päästää asentajan sisään antamatta hänelle kaukosäädintä?",
-          "answer": "Kyllä. Lähetä väliaikainen kulkuoikeus, joka päättyy valitsemanasi hetkenä, luovuttamatta kaukosäädintä tai koodia."
+          "question": "Voinko jatkaa nykyisten kaukosäätimieni käyttöä?",
+          "answer": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla.",
+          "note": "* Malleissa, joissa on kaukosäädintuki, yhteensopivuuden tarkistuksen jälkeen."
         },
         {
-          "question": "Missä WIFIGATEa voi käyttää pysäköintiin?",
-          "answer": "Yksityisissä autotalleissa, yksityisten pysäköintipaikkojen sisäänajoissa, omakotitaloissa ja pihallisissa asunnoissa."
+          "question": "Miten annan asentajalle tai vieraalle väliaikaisen kulkuoikeuden?",
+          "answer": "Lähetä WIFIGATE-sovelluksesta etukäteen väliaikainen kulkuoikeus, ja se päättyy itsestään valitsemanasi hetkenä.*",
+          "note": "* Asentajan tai vieraan on asennettava WIFIGATE-sovellus voidakseen avata autotallin."
+        },
+        {
+          "question": "Tarvitseeko autotalli internetin?",
+          "answer": "Ei*. Avaaminen puhelimella autotallilla toimii Bluetoothin kautta ilman SIM-korttia ja ilman reititintä.",
+          "note": "* Kun haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjaus Wi-Fi-verkkoon. Silloinkin avaaminen puhelimella autotallilla toimii edelleen Bluetoothin kautta."
+        },
+        {
+          "question": "Onko kuukausimaksua?",
+          "answer": "Ei*. Maksat laitteesta ja asennuksesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta tai toistuvaa veloitusta.",
+          "note": "* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu."
         }
       ]
     },

@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Paano bubuksan ang pinto ng garahe gamit ang telepono?",
-          "answer": "Nakakonekta ang WIFIGATE sa pinto ng garahe, at binubuksan ito mula sa WIFIGATE app. May sariling pahintulot ang bawat isa sa bahay, sa sarili niyang telepono."
+          "answer": "Kumokonekta ang WIFIGATE sa controller ng pinto ng garahe, at nabubuksan ito ng sinumang may pahintulot sa isang tap sa WIFIGATE app sa pamamagitan ng Bluetooth."
         },
         {
-          "question": "Ano ang mangyayari kapag may nawalan ng remote?",
-          "answer": "Patuloy na gumagana ang nawalang remote hangga't hindi muling ipino-program ang mga remote. Ang pahintulot sa telepono ay naaalis mula sa app sa isang iglap, nang walang papalitan o ipo-program muli."
+          "question": "Kailangan bang palitan ang pinto ng garahe o ang motor nito?",
+          "answer": "Hindi. Ikinakabit ang WIFIGATE sa kasalukuyang controller ng pinto ng garahe o ng pasukan ng paradahan."
         },
         {
-          "question": "Puwede bang papasukin ang isang technician nang hindi siya binibigyan ng remote?",
-          "answer": "Oo. Magpadala ng pansamantalang pahintulot na matatapos kung kailan ninyo gusto, nang hindi nag-aabot ng remote o code."
+          "question": "Puwede pa bang gamitin ang mga kasalukuyang remote?",
+          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system kasabay ng kontrol mula sa app.",
+          "note": "* Sa mga modelong may suporta sa remote, pagkatapos ng compatibility check."
         },
         {
-          "question": "Saan puwedeng gamitin ang WIFIGATE para sa paradahan?",
-          "answer": "Sa mga pribadong garahe, pasukan ng pribadong paradahan, bahay, at garden apartment."
+          "question": "Paano magbigay ng pansamantalang access sa teknisyan o bisita?",
+          "answer": "Magpadala nang maaga mula sa WIFIGATE app ng pansamantalang pahintulot, at kusa itong matatapos kung kailan ninyo gusto.*",
+          "note": "* Kailangang i-install ng teknisyan o bisita ang WIFIGATE app para mabuksan ang garahe."
+        },
+        {
+          "question": "Kailangan ba ng internet sa garahe?",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa garahe, nang walang SIM card at walang router.",
+          "note": "* Para sa remote na pamamahala mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa Wi‑Fi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa garahe."
+        },
+        {
+          "question": "May buwanang bayad ba?",
+          "answer": "Wala*. Isang beses lang ang bayad para sa device at pagkakabit, at available ang pagbukas mula sa telepono nang walang subscription o paulit-ulit na singil.",
+          "note": "* Hiwalay na serbisyo ang remote na pamamahala sa pamamagitan ng WIFIGATE Manager."
         }
       ]
     },

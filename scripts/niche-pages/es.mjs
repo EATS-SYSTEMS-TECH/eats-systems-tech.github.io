@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "¿Cómo abro la puerta del garaje desde el teléfono?",
-          "answer": "WIFIGATE se conecta a la puerta del garaje y la abres desde la aplicación WIFIGATE. Cada persona de la casa recibe su propio permiso en su propio teléfono."
+          "answer": "WIFIGATE se conecta al controlador de la puerta del garaje, y cualquier persona con permiso la abre con un toque en la aplicación WIFIGATE por Bluetooth."
         },
         {
-          "question": "¿Qué pasa cuando alguien pierde un control remoto?",
-          "answer": "Un control remoto perdido sigue funcionando hasta que se reprograman los controles remotos. Un permiso en el teléfono se elimina desde la aplicación al instante, sin nada que sustituir ni reprogramar."
+          "question": "¿Tengo que cambiar la puerta del garaje o su motor?",
+          "answer": "No. WIFIGATE se instala en el controlador existente de la puerta del garaje o de la entrada al estacionamiento."
         },
         {
-          "question": "¿Puedo dejar entrar a un técnico sin darle un control remoto?",
-          "answer": "Sí. Envías un permiso temporal que termina cuando tú decidas, sin entregar un control remoto ni un código."
+          "question": "¿Puedo seguir usando mis controles remotos actuales?",
+          "answer": "Sí*. Los controles remotos compatibles con el sistema siguen funcionando junto con el control desde la aplicación.",
+          "note": "* En modelos con soporte para control remoto, tras comprobar la compatibilidad."
         },
         {
-          "question": "¿Dónde se puede usar WIFIGATE en estacionamientos?",
-          "answer": "En garajes privados, entradas a estacionamientos privados, casas y apartamentos en planta baja con jardín."
+          "question": "¿Cómo doy acceso temporal a un técnico o a un invitado?",
+          "answer": "Envía con antelación desde la aplicación WIFIGATE un permiso temporal, y termina solo cuando tú decidas.*",
+          "note": "* El técnico o el invitado necesita instalar la aplicación WIFIGATE para abrir el garaje."
+        },
+        {
+          "question": "¿El garaje necesita internet?",
+          "answer": "No*. La apertura desde el teléfono junto al garaje funciona por Bluetooth, sin tarjeta SIM ni router.",
+          "note": "* Para la gestión remota desde el panel de WIFIGATE Manager, conecta el controlador a Wi‑Fi. Incluso entonces, la apertura desde el teléfono junto al garaje sigue funcionando por Bluetooth."
+        },
+        {
+          "question": "¿Hay que pagar una cuota mensual?",
+          "answer": "No*. Pagas una sola vez por el dispositivo y la instalación, y la apertura desde el teléfono está disponible sin suscripción ni pagos recurrentes.",
+          "note": "* La gestión remota a través de WIFIGATE Manager es un servicio aparte."
         }
       ]
     },

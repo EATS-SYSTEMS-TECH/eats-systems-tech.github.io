@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Hvordan åpner jeg garasjeporten med mobilen?",
-          "answer": "WIFIGATE kobles til garasjeporten, og du åpner den fra WIFIGATE-appen. Alle i husstanden får sin egen tilgang på sin egen mobil."
+          "answer": "WIFIGATE kobles til styringen til garasjeporten, og alle med tilgang åpner den med ett trykk i WIFIGATE-appen over Bluetooth."
         },
         {
-          "question": "Hva skjer når noen mister en fjernkontroll?",
-          "answer": "En mistet fjernkontroll virker fortsatt helt til fjernkontrollene omkodes. En tilgang på mobilen fjernes i appen på et øyeblikk, uten noe å bytte eller omkode."
+          "question": "Må jeg bytte garasjeporten eller motoren?",
+          "answer": "Nei. WIFIGATE monteres på den eksisterende styringen til garasjeporten eller parkeringsinngangen."
         },
         {
-          "question": "Kan jeg slippe inn en håndverker uten å gi fra meg en fjernkontroll?",
-          "answer": "Ja. Send en midlertidig tilgang som avsluttes når du vil, uten å gi fra deg fjernkontroll eller kode."
+          "question": "Kan jeg fortsatt bruke fjernkontrollene jeg har?",
+          "answer": "Ja*. Fjernkontroller som er kompatible med systemet, virker videre ved siden av styringen fra appen.",
+          "note": "* På modeller med støtte for fjernkontroll, etter en kompatibilitetssjekk."
         },
         {
-          "question": "Hvilke parkeringsplasser passer WIFIGATE for?",
-          "answer": "I private garasjer, private parkeringsinnganger, eneboliger og leiligheter på bakkeplan."
+          "question": "Hvordan gir jeg en håndverker eller gjest midlertidig tilgang?",
+          "answer": "Send en midlertidig tilgang på forhånd fra WIFIGATE-appen, så avsluttes den av seg selv når du vil.*",
+          "note": "* Håndverkeren eller gjesten må installere WIFIGATE-appen for å åpne garasjen."
+        },
+        {
+          "question": "Trenger garasjen internett?",
+          "answer": "Nei*. Åpning fra mobilen ved garasjen fungerer over Bluetooth, uten SIM-kort og uten ruter.",
+          "note": "* For fjernadministrasjon fra dashbordet i WIFIGATE Manager kobler du kontrolleren til Wi‑Fi. Selv da fungerer åpning fra mobilen ved garasjen fortsatt over Bluetooth."
+        },
+        {
+          "question": "Er det en månedlig avgift?",
+          "answer": "Nei*. Du betaler én gang for enheten og installasjonen, og åpning fra mobilen er tilgjengelig uten abonnement og uten faste trekk.",
+          "note": "* Fjernadministrasjon via WIFIGATE Manager er en egen tjeneste."
         }
       ]
     },

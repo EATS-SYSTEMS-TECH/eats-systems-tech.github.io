@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Como abro o portão da garagem com o telemóvel?",
-          "answer": "A WIFIGATE liga-se ao portão da garagem e abre-o pela aplicação WIFIGATE. Cada pessoa da casa recebe a sua própria permissão no seu próprio telemóvel."
+          "answer": "A WIFIGATE liga-se à central do portão da garagem, e quem tem permissão abre-o com um toque na aplicação WIFIGATE por Bluetooth."
         },
         {
-          "question": "O que acontece quando alguém perde um comando?",
-          "answer": "Um comando perdido continua a funcionar até os comandos serem reprogramados. Uma permissão no telemóvel remove-se pela aplicação num instante, sem nada para substituir nem reprogramar."
+          "question": "Tenho de trocar o portão da garagem ou o motor?",
+          "answer": "Não. A WIFIGATE é instalada na central existente do portão da garagem ou da entrada do estacionamento."
         },
         {
-          "question": "Posso deixar entrar um técnico sem lhe dar um comando?",
-          "answer": "Sim. Envie uma permissão temporária que termina quando decidir, sem entregar um comando nem um código."
+          "question": "Posso continuar a usar os comandos que já tenho?",
+          "answer": "Sim*. Os comandos compatíveis com o sistema continuam a funcionar em paralelo com o controlo pela aplicação.",
+          "note": "* Em modelos com suporte para comando, após uma verificação de compatibilidade."
         },
         {
-          "question": "Onde se pode usar a WIFIGATE para estacionamento?",
-          "answer": "Em garagens privadas, entradas de estacionamentos privados, moradias e rés-do-chão com jardim."
+          "question": "Como dou acesso temporário a um técnico ou a uma visita?",
+          "answer": "Envie antecipadamente, pela aplicação WIFIGATE, uma permissão temporária, e ela termina sozinha quando decidir.*",
+          "note": "* O técnico ou a visita tem de instalar a aplicação WIFIGATE para abrir a garagem."
+        },
+        {
+          "question": "A garagem precisa de internet?",
+          "answer": "Não*. A abertura pelo telemóvel junto à garagem funciona por Bluetooth, sem cartão SIM e sem router.",
+          "note": "* Para a gestão remota a partir do painel do WIFIGATE Manager, ligue o controlador ao Wi‑Fi. Mesmo assim, a abertura pelo telemóvel junto à garagem continua a funcionar por Bluetooth."
+        },
+        {
+          "question": "Há alguma mensalidade?",
+          "answer": "Não*. Paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo telemóvel está disponível sem subscrição nem débito direto.",
+          "note": "* A gestão remota através do WIFIGATE Manager é um serviço à parte."
         }
       ]
     },

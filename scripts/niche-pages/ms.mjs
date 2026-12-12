@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Bagaimana saya membuka pintu garaj melalui telefon?",
-          "answer": "WIFIGATE disambungkan ke pintu garaj, dan anda membukanya melalui aplikasi WIFIGATE. Setiap ahli isi rumah mendapat kebenaran sendiri di telefon masing-masing."
+          "answer": "WIFIGATE disambungkan ke pengawal pintu garaj, dan sesiapa yang mempunyai kebenaran membukanya dengan satu ketikan dalam aplikasi WIFIGATE melalui Bluetooth."
         },
         {
-          "question": "Apa yang berlaku apabila seseorang kehilangan alat kawalan jauh?",
-          "answer": "Alat kawalan jauh yang hilang terus berfungsi sehingga semua alat kawalan jauh dikod semula. Kebenaran di telefon boleh dibuang daripada aplikasi serta-merta, tanpa menukar atau mengekod semula apa-apa."
+          "question": "Adakah saya perlu menukar pintu garaj atau motornya?",
+          "answer": "Tidak. WIFIGATE dipasang pada pengawal pintu garaj atau pintu masuk tempat letak kereta yang sedia ada."
         },
         {
-          "question": "Bolehkah saya membenarkan tukang masuk tanpa memberinya alat kawalan jauh?",
-          "answer": "Boleh. Hantar kebenaran sementara yang tamat pada masa pilihan anda, tanpa menyerahkan alat kawalan jauh atau kod."
+          "question": "Bolehkah saya terus menggunakan alat kawalan jauh sedia ada?",
+          "answer": "Boleh*. Alat kawalan jauh yang serasi dengan sistem terus berfungsi bersama kawalan melalui aplikasi.",
+          "note": "* Pada model yang menyokong alat kawalan jauh, selepas semakan keserasian."
         },
         {
-          "question": "Di manakah WIFIGATE boleh digunakan untuk tempat letak kereta?",
-          "answer": "Di garaj persendirian, pintu masuk tempat letak kereta persendirian, rumah dan unit tingkat bawah bertaman."
+          "question": "Bagaimanakah cara memberi akses sementara kepada tukang atau tetamu?",
+          "answer": "Hantar kebenaran sementara terlebih dahulu dari aplikasi WIFIGATE, dan ia tamat dengan sendirinya pada masa pilihan anda.*",
+          "note": "* Tukang atau tetamu perlu memasang aplikasi WIFIGATE untuk membuka garaj."
+        },
+        {
+          "question": "Adakah garaj memerlukan internet?",
+          "answer": "Tidak*. Membuka melalui telefon berhampiran garaj berfungsi melalui Bluetooth, tanpa kad SIM dan tanpa penghala.",
+          "note": "* Untuk pengurusan jarak jauh dari papan pemuka WIFIGATE Manager, sambungkan pengawal ke Wi‑Fi. Walaupun begitu, membuka melalui telefon berhampiran garaj terus berfungsi melalui Bluetooth."
+        },
+        {
+          "question": "Adakah terdapat bayaran bulanan?",
+          "answer": "Tiada*. Anda bayar sekali untuk peranti dan pemasangan, dan pembukaan melalui telefon tersedia tanpa langganan dan tanpa potongan automatik.",
+          "note": "* Pengurusan jarak jauh melalui WIFIGATE Manager ialah perkhidmatan berasingan."
         }
       ]
     },

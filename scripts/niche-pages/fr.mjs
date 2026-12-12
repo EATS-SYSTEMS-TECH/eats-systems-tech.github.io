@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Un homme ouvre la porte de garage de sa maison moderne avec son téléphone",
       "faq": [
         {
-          "question": "Comment ouvrir ma porte de garage avec mon téléphone ?",
-          "answer": "WIFIGATE est relié à la porte de garage, et vous l'ouvrez depuis l'application WIFIGATE. Chaque membre du foyer reçoit sa propre autorisation sur son propre téléphone."
+          "question": "Comment ouvrir la porte de garage depuis mon téléphone ?",
+          "answer": "WIFIGATE se connecte à la commande de la porte de garage, et toute personne disposant d'une autorisation l'ouvre d'une simple pression dans l'application WIFIGATE, en Bluetooth."
         },
         {
-          "question": "Que se passe-t-il quand quelqu'un perd une télécommande ?",
-          "answer": "Une télécommande perdue continue de fonctionner tant que les télécommandes ne sont pas reprogrammées. Une autorisation sur un téléphone se supprime depuis l'application en un instant, sans rien à remplacer ni à reprogrammer."
+          "question": "Faut-il remplacer la porte de garage ou son moteur ?",
+          "answer": "Non. WIFIGATE s'installe sur la commande existante de la porte de garage ou de l'accès au parking."
         },
         {
-          "question": "Puis-je faire entrer un artisan sans lui donner de télécommande ?",
-          "answer": "Oui. Envoyez une autorisation temporaire qui prend fin quand vous le décidez, sans remettre de télécommande ni de code."
+          "question": "Puis-je continuer à utiliser mes télécommandes existantes ?",
+          "answer": "Oui*. Les télécommandes compatibles avec le système continuent de fonctionner en parallèle de la commande depuis l'application.",
+          "note": "* Sur les modèles prenant en charge les télécommandes, après vérification de la compatibilité."
         },
         {
-          "question": "Où peut-on utiliser WIFIGATE pour le stationnement ?",
-          "answer": "Dans les garages privés, les accès de parkings privés, les maisons et les appartements en rez-de-jardin."
+          "question": "Comment donner un accès temporaire à un artisan ou à un invité ?",
+          "answer": "Envoyez à l'avance une autorisation temporaire depuis l'application WIFIGATE : elle prend fin d'elle-même quand vous le décidez.*",
+          "note": "* L'artisan ou l'invité doit installer l'application WIFIGATE pour ouvrir le garage."
+        },
+        {
+          "question": "Le garage a-t-il besoin d'internet ?",
+          "answer": "Non*. L'ouverture depuis votre téléphone près du garage fonctionne en Bluetooth, sans carte SIM ni routeur.",
+          "note": "* Pour la gestion à distance depuis le tableau de bord WIFIGATE Manager, connectez le contrôleur au Wi‑Fi. Même dans ce cas, l'ouverture depuis votre téléphone près du garage continue de fonctionner en Bluetooth."
+        },
+        {
+          "question": "Y a-t-il des frais mensuels ?",
+          "answer": "Non*. Vous payez une seule fois le boîtier et l'installation, et l'ouverture depuis votre téléphone est disponible sans abonnement ni prélèvement automatique.",
+          "note": "* La gestion à distance via WIFIGATE Manager est un service distinct."
         }
       ]
     },

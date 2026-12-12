@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Bagaimana cara membuka pintu garasi dari ponsel?",
-          "answer": "WIFIGATE terhubung ke pintu garasi, dan Anda membukanya dari aplikasi WIFIGATE. Setiap anggota keluarga mendapat izin sendiri di ponselnya masing-masing."
+          "answer": "WIFIGATE terhubung ke unit kontrol pintu garasi, dan siapa pun yang memiliki izin bisa membukanya dengan sekali ketuk di aplikasi WIFIGATE melalui Bluetooth."
         },
         {
-          "question": "Apa yang terjadi jika seseorang kehilangan remote?",
-          "answer": "Remote yang hilang tetap berfungsi sampai semua remote diprogram ulang. Izin di ponsel dihapus dari aplikasi dalam sekejap, tanpa ada yang perlu diganti atau diprogram ulang."
+          "question": "Apakah pintu garasi atau motornya perlu diganti?",
+          "answer": "Tidak. WIFIGATE dipasang pada unit kontrol pintu garasi atau pintu masuk parkir yang sudah ada."
         },
         {
-          "question": "Bisakah tukang masuk tanpa diberi remote?",
-          "answer": "Bisa. Kirim izin sementara yang berakhir kapan pun Anda tentukan, tanpa menyerahkan remote atau kode."
+          "question": "Apakah remote yang sudah ada tetap bisa dipakai?",
+          "answer": "Bisa*. Remote yang kompatibel dengan sistem tetap berfungsi berdampingan dengan kendali dari aplikasi.",
+          "note": "* Pada model yang mendukung remote, setelah pemeriksaan kompatibilitas."
         },
         {
-          "question": "Di mana WIFIGATE bisa digunakan untuk parkir?",
-          "answer": "Di garasi pribadi, pintu masuk parkir pribadi, rumah tapak, dan apartemen lantai dasar bertaman."
+          "question": "Bagaimana cara memberi tukang atau tamu akses sementara?",
+          "answer": "Kirim izin sementara lebih dulu dari aplikasi WIFIGATE, dan izin itu berakhir dengan sendirinya kapan pun Anda tentukan.*",
+          "note": "* Tukang atau tamu perlu memasang aplikasi WIFIGATE untuk membuka garasi."
+        },
+        {
+          "question": "Apakah garasi memerlukan internet?",
+          "answer": "Tidak*. Pembukaan dari ponsel di dekat garasi berfungsi melalui Bluetooth, tanpa kartu SIM dan tanpa router.",
+          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke Wi‑Fi. Meski begitu, pembukaan dari ponsel di dekat garasi tetap berfungsi melalui Bluetooth."
+        },
+        {
+          "question": "Apakah ada biaya bulanan?",
+          "answer": "Tidak*. Anda membayar sekali untuk perangkat dan instalasinya, dan pembukaan dari ponsel tersedia tanpa langganan dan tanpa tagihan rutin.",
+          "note": "* Pengelolaan jarak jauh melalui WIFIGATE Manager merupakan layanan terpisah."
         }
       ]
     },

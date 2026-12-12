@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "Ako otvorím garážovú bránu telefónom?",
-          "answer": "WIFIGATE sa pripojí ku garážovej bráne a vy ju otvárate z aplikácie WIFIGATE. Každý člen domácnosti dostane vlastné oprávnenie vo svojom telefóne."
+          "answer": "WIFIGATE sa pripojí k riadiacej jednotke garážovej brány a každý, kto má oprávnenie, ju otvorí jedným ťuknutím v aplikácii WIFIGATE cez Bluetooth."
         },
         {
-          "question": "Čo sa stane, keď niekto stratí ovládač?",
-          "answer": "Stratený ovládač funguje, kým sa ovládače neprekódujú. Oprávnenie v telefóne sa z aplikácie odstráni okamžite, bez akejkoľvek výmeny či prekódovania."
+          "question": "Musím vymeniť garážovú bránu alebo jej pohon?",
+          "answer": "Nie. WIFIGATE sa inštaluje na existujúcu riadiacu jednotku garážovej brány alebo vjazdu na parkovanie."
         },
         {
-          "question": "Môžem pustiť remeselníka dnu bez toho, aby som mu dal ovládač?",
-          "answer": "Áno. Pošlite mu dočasné oprávnenie, ktoré skončí, kedy určíte, bez odovzdávania ovládača či kódu."
+          "question": "Môžem ďalej používať svoje existujúce ovládače?",
+          "answer": "Áno*. Ovládače kompatibilné so systémom fungujú ďalej popri ovládaní z aplikácie.",
+          "note": "* Pri modeloch s podporou ovládača, po kontrole kompatibility."
         },
         {
-          "question": "Kde sa dá WIFIGATE použiť na parkovanie?",
-          "answer": "V súkromných garážach, pri vjazdoch na súkromné parkovisko, v rodinných domoch a bytoch so záhradou."
+          "question": "Ako dám remeselníkovi alebo hosťovi dočasný prístup?",
+          "answer": "Vopred pošlite z aplikácie WIFIGATE dočasné oprávnenie, ktoré samo skončí, kedy určíte.*",
+          "note": "* Na otvorenie garáže si remeselník alebo hosť musí nainštalovať aplikáciu WIFIGATE."
+        },
+        {
+          "question": "Potrebuje garáž internet?",
+          "answer": "Nie*. Otváranie z telefónu pri garáži funguje cez Bluetooth, bez SIM karty a bez routera.",
+          "note": "* Na vzdialenú správu z ovládacieho panela WIFIGATE Manager pripojte riadiacu jednotku k Wi‑Fi. Aj vtedy otváranie z telefónu pri garáži naďalej funguje cez Bluetooth."
+        },
+        {
+          "question": "Platí sa mesačný poplatok?",
+          "answer": "Nie*. Za zariadenie a inštaláciu zaplatíte raz a otváranie z telefónu je dostupné bez predplatného a bez trvalého príkazu.",
+          "note": "* Vzdialená správa cez WIFIGATE Manager je samostatná služba."
         }
       ]
     },

@@ -566,19 +566,31 @@ export default {
       "faq": [
         {
           "question": "如何用手机打开车库门？",
-          "answer": "WIFIGATE 连接车库门，通过 WIFIGATE App 即可开启。家里每个人都在自己的手机上拥有专属权限。"
+          "answer": "WIFIGATE 连接车库门控制器，获得权限的人只需在 WIFIGATE App 中轻点一下，即可通过 Bluetooth 开门。"
         },
         {
-          "question": "有人丢了遥控器怎么办？",
-          "answer": "丢失的遥控器在重新对码前会一直有效。手机上的权限可在 App 中立即移除，无需更换或重新对码任何东西。"
+          "question": "需要更换车库门或电机吗？",
+          "answer": "不需要。WIFIGATE 安装在车库门或车位入口的现有控制器上。"
         },
         {
-          "question": "不交出遥控器，能让维修师傅进来吗？",
-          "answer": "可以。发送一份在您选定时间结束的临时权限即可，无需交出遥控器或密码。"
+          "question": "还能继续使用现有遥控器吗？",
+          "answer": "可以*。与系统兼容的遥控器可继续与 App 控制同时使用。",
+          "note": "* 限支持遥控器的型号，且需先通过兼容性检查。"
         },
         {
-          "question": "停车场景中，WIFIGATE 可以用在哪里？",
-          "answer": "私人车库、私人车位入口、独栋住宅和一楼带花园住宅。"
+          "question": "如何为维修师傅或访客开通临时通行？",
+          "answer": "提前通过 WIFIGATE App 发送临时权限，它会在您选定的时间自动结束。*",
+          "note": "* 维修师傅或访客需要安装 WIFIGATE App 才能打开车库。"
+        },
+        {
+          "question": "车库需要联网吗？",
+          "answer": "不需要*。在车库旁用手机开门通过 Bluetooth 实现，无需 SIM 卡，也无需路由器。",
+          "note": "* 如需通过 WIFIGATE Manager 仪表板进行远程管理，请将控制器连接到 Wi-Fi。即便如此，在车库旁用手机开门仍可通过 Bluetooth 照常使用。"
+        },
+        {
+          "question": "有月费吗？",
+          "answer": "没有*。设备和安装只需一次性付费，手机开门无需订阅，也无重复扣费。",
+          "note": "* 通过 WIFIGATE Manager 进行远程管理是一项单独的服务。"
         }
       ]
     },

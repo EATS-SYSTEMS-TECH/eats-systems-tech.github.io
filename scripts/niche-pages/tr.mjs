@@ -565,20 +565,32 @@ export default {
       "imageAlt": "Modern bir evde garaj kapısını telefonuyla açan adam",
       "faq": [
         {
-          "question": "Garaj kapımı telefonumla nasıl açarım?",
-          "answer": "WIFIGATE garaj kapısına bağlanır ve kapıyı WIFIGATE uygulamasından açarsınız. Hanedeki herkes kendi telefonunda kendi yetkisini alır."
+          "question": "Garaj kapısını telefondan nasıl açarım?",
+          "answer": "WIFIGATE garaj kapısının kontrol ünitesine bağlanır; yetkisi olan herkes kapıyı WIFIGATE uygulamasından Bluetooth üzerinden tek dokunuşla açar."
         },
         {
-          "question": "Biri kumandayı kaybederse ne olur?",
-          "answer": "Kaybolan bir kumanda, kumandalar yeniden kodlanana kadar çalışmaya devam eder. Telefondaki bir yetki ise uygulamadan bir anda kaldırılır; değiştirilecek veya yeniden kodlanacak hiçbir şey yoktur."
+          "question": "Garaj kapısını veya motorunu değiştirmem gerekir mi?",
+          "answer": "Hayır. WIFIGATE, garaj kapısının ya da otopark girişinin mevcut kontrol ünitesine kurulur."
         },
         {
-          "question": "Bir ustayı kumanda vermeden içeri alabilir miyim?",
-          "answer": "Evet. Kumanda veya kod vermeden, seçtiğiniz zamanda sona eren geçici bir yetki gönderebilirsiniz."
+          "question": "Mevcut kumandalarımı kullanmaya devam edebilir miyim?",
+          "answer": "Evet*. Sistemle uyumlu kumandalar, uygulamadan kontrolle birlikte çalışmaya devam eder.",
+          "note": "* Kumanda desteği olan modellerde, uyumluluk kontrolünden sonra."
         },
         {
-          "question": "WIFIGATE otopark için nerelerde kullanılabilir?",
-          "answer": "Özel garajlarda, özel otopark girişlerinde, evlerde ve bahçe katlarında."
+          "question": "Bir ustaya veya misafire nasıl geçici erişim veririm?",
+          "answer": "WIFIGATE uygulamasından önceden geçici bir yetki gönderin; yetki seçtiğiniz zamanda kendiliğinden sona erer.*",
+          "note": "* Ustanın veya misafirin garajı açmak için WIFIGATE uygulamasını yüklemesi gerekir."
+        },
+        {
+          "question": "Garajın internete ihtiyacı var mı?",
+          "answer": "Hayır*. Garajın yanında telefondan açma Bluetooth üzerinden çalışır; SIM kart da modem de gerekmez.",
+          "note": "* WIFIGATE Manager kontrol panelinden uzaktan yönetim için kontrol ünitesini Wi‑Fi'ye bağlayın. Bu durumda bile garajın yanında telefondan açma Bluetooth üzerinden çalışmaya devam eder."
+        },
+        {
+          "question": "Aylık bir ücret var mı?",
+          "answer": "Hayır*. Cihaz ve kurulum için bir kez ödersiniz; telefondan açma abonelik veya tekrarlayan ödeme olmadan kullanılabilir.",
+          "note": "* WIFIGATE Manager üzerinden uzaktan yönetim ayrı bir hizmettir."
         }
       ]
     },
