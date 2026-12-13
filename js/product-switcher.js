@@ -52,6 +52,7 @@ export function renderProductSwitcher(
   selected,
   language = "en",
   context = "",
+  products = visibleProductIds,
 ) {
   const copy = platformText(language);
   container.closeProductSwitcher?.();
@@ -62,6 +63,15 @@ export function renderProductSwitcher(
   const contextLabel = context === "management"
     ? workspaceText(language, "ניהול פלטפורמה", "Platform management")
     : workspaceText(language, "הפרופיל שלי", "My profile");
+  const markCurrent = (item) => {
+    const badge = element(
+      "span",
+      "product-switcher__current",
+      workspaceText(language, "אתם כאן", "You are here"),
+    );
+    badge.setAttribute("aria-hidden", "true");
+    item.append(badge);
+  };
   button.setAttribute("aria-haspopup", "listbox");
   button.setAttribute("aria-controls", "product-switcher-list");
   button.setAttribute(
@@ -86,7 +96,7 @@ export function renderProductSwitcher(
   list.setAttribute("role", "listbox");
   list.setAttribute("aria-label", copy.products);
   list.tabIndex = -1;
-  const options = visibleProductIds.map((id) => {
+  const options = products.map((id) => {
     const state = identity.products[id].state;
     const enabled = canOpenProduct(identity, id);
     const option = element("li", "product-switcher__option");
@@ -107,6 +117,7 @@ export function renderProductSwitcher(
         : copy[state];
     label.append(title, element("span", "product-switcher__state", stateLabel));
     option.append(icon, label);
+    if (id === selected) markCurrent(option);
     if (!enabled) {
       const tip = element("span", "product-switcher__tip", "ⓘ");
       tip.setAttribute("aria-hidden", "true");
@@ -123,13 +134,13 @@ export function renderProductSwitcher(
     return option;
   });
   list.append(...options);
-  const all = element(
-    "a",
-    "product-switcher__all",
-    language === "he" ? "הפרופיל שלי" : "My profile",
-  );
+  const all = element("a", "product-switcher__all");
   all.href = "/dashboard/" + localeQuery(language);
-  if (!selected && !context) all.setAttribute("aria-current", "page");
+  all.append(element("span", "", workspaceText(language, "הפרופיל שלי", "My profile")));
+  if (!selected && !context) {
+    all.setAttribute("aria-current", "page");
+    markCurrent(all);
+  }
   popover.append(list, all);
 
   let active = -1;

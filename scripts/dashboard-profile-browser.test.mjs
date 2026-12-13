@@ -1,24 +1,132 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
+import { isPageHidden } from "../js/hidden-pages.js";
 
 const estimate = (amounts, quantities) => ({kind: "monthly-estimate", currency: "USD", monthlyCents: amounts.reduce((a,b) => a+b,0), lines: Object.fromEntries(["gates", "dualControls", "groups", "organizations"].map((key,i) => [key,{amountCents: amounts[i], quantity: quantities[i]}]))});
 
-test("active product access summary excludes pending and blocked access", async t => {
-  const {origin,browser}=await startSite(t);
-  for(const language of ['he','en']) for(const item of [
-    {host:'active',pay:'active',manager:'active',expected:'Host, Pay, Manager'},
-    {host:'mfa-required',pay:'blocked',manager:'pending',expected:'Host'},
-    {host:'blocked',pay:'no-plan',manager:'pending',expected:language==='he'?'אין גישה פעילה למוצרים':'No active product access'},
-  ]) {
-    const f=await scenario(browser,{...item,enrolled:true,verified:true,viewport:{width:390,height:1000}});t.after(()=>f.context.close());
-    await f.page.goto(origin+'/dashboard/?lang='+language);
-    const row=f.page.locator('#profile-details > div').filter({has:f.page.getByText(language==='he'?'גישה פעילה למוצרים':'Active product access',{exact:true})});
-    await row.waitFor();
-    assert.equal(await row.locator('dd').innerText(),item.expected);
-    assert.equal(await f.page.locator('#profile-details > div').count(),8);
-    assert.equal(await f.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    assert.deepEqual(f.errors,[]);
+test("the profile follows the Host visibility switch without blocking the direct workspace", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const hostHidden = isPageHidden("wifigate-host");
+  const listed = hostHidden ? ["manager"] : ["host", "manager"];
+  for (const language of ["he", "en"]) {
+    for (const host of ["active", "pending", "no-plan"]) {
+      await t.test(`${language} ${host}`, async (t) => {
+        const fixture = await scenario(browser, {
+          host,
+          hostRole: host === "pending" ? null : undefined,
+          invited: host === "pending",
+          manager: "active",
+          managerRole: "user",
+          enrolled: true,
+          verified: true,
+          viewport: { width: 390, height: 1000 },
+          productFinancials: {
+            host: estimate([600, 0, 0, 0], [1, 0, 0, 0]),
+            manager: estimate([190, 0, 0, 0], [1, 0, 0, 0]),
+          },
+        });
+        t.after(() => fixture.context.close());
+        const { page } = fixture;
+        page.setDefaultTimeout(8000);
+        const query = `?lang=${language}`;
+        await page.goto(origin + "/dashboard/" + query + "&product=host");
+        await page.locator(".product-tile").first().waitFor();
+        assert.deepEqual(
+          await page.locator(".product-tile").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.product)),
+          listed,
+        );
+        const accessLabel = language === "he" ? "גישה פעילה למוצרים" : "Active product access";
+        const access = page.locator("#profile-details > div").filter({
+          has: page.getByText(accessLabel, { exact: true }),
+        });
+        assert.equal(await access.locator("dd").innerText(), !hostHidden && host === "active" ? "Host, Manager" : "Manager");
+        const total = !hostHidden && host === "active" ? 7.9 : 1.9;
+        const expectedTotal = new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB", {
+          style: "currency",
+          currency: "USD",
+        }).format(total);
+        assert.equal(await page.locator("#profile-subscription-total").textContent(), expectedTotal);
+        await page.locator("#product-switcher-button").click();
+        assert.deepEqual(
+          await page.locator("[data-product-option]").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
+          listed,
+        );
+        await page.keyboard.press("Escape");
+        await page.locator("[data-role-guide=open]").click();
+        assert.deepEqual(
+          await page.locator(".role-guide__tab").evaluateAll((tabs) => tabs.map((tab) => tab.dataset.product)),
+          listed,
+        );
+        assert.equal(await page.locator(".role-guide").getAttribute("data-product"), listed[0]);
+        if (host === "active" || host === "pending") {
+          await page.goto(origin + "/dashboard/host/" + query);
+          await page.locator(host === "pending" ? ".join-card" : "#host-management").waitFor({ state: "attached" });
+          await page.locator("#product-switcher-button[data-current-product=host]").waitFor();
+        }
+        assert.deepEqual(fixture.errors, []);
+      });
+    }
+  }
+});
+
+test("profile and Manager share one header and identify the current page in both menus", async (t) => {
+  const { browser, origin } = await startSite(t);
+  for (const [language, width] of [["he", 320], ["en", 1440]]) {
+    await t.test(`${language} at ${width}px`, async (t) => {
+      const { context, page, errors } = await scenario(browser, {
+        manager: "active",
+        managerRole: "admin",
+        enrolled: true,
+        verified: true,
+        viewport: { width, height: 880 },
+      });
+      t.after(() => context.close());
+      await context.route("**/api/v1/manager/**", (route) =>
+        route.fulfill({
+          json: {
+            user: { name: "Fixture User", email: "fixture@example.test" },
+            role: "admin",
+            roles: ["admin"],
+            organizations: [],
+            account: null,
+          },
+        }),
+      );
+      page.setDefaultTimeout(8000);
+      const query = language === "he" ? "?lang=he" : "";
+      const profile = language === "he" ? "הפרופיל שלי" : "My profile";
+      const current = language === "he" ? "אתם כאן" : "You are here";
+      const header = page.locator(".platform-header");
+      const appearance = () => header.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [element.offsetHeight, style.padding, style.border, style.borderRadius, style.boxShadow, style.color];
+      });
+      const currentMarker = page.locator(".product-switcher__current");
+      await page.goto(origin + "/dashboard/" + query);
+      await page.locator("#product-switcher-button").click();
+      const profileAppearance = await appearance();
+      assert.equal(await currentMarker.count(), 1);
+      assert.equal(await page.locator(".product-switcher__all[aria-current=page] .product-switcher__current").innerText(), current);
+      await page.keyboard.press("Escape");
+      await page.locator("#manager-profile-button").click();
+      assert.equal(await page.locator(".dashboard-profile-location__label").innerText(), current);
+      assert.equal(await page.locator(".dashboard-profile-location__value").innerText(), profile);
+      await page.keyboard.press("Escape");
+      await page.locator("#product-switcher-button").click();
+      await page.locator('[data-product-option="manager"]').click();
+      await page.waitForURL(origin + "/dashboard/manager/" + query);
+      await page.locator("#product-switcher-button").click();
+      assert.deepEqual(await appearance(), profileAppearance);
+      assert.equal(await currentMarker.count(), 1);
+      assert.equal(await page.locator("[data-product-option=manager][aria-selected=true] .product-switcher__current").innerText(), current);
+      assert.equal(await page.locator(".product-switcher__all").getAttribute("href"), "/dashboard/" + query);
+      await page.keyboard.press("Escape");
+      await page.locator("#manager-profile-button").click();
+      assert.equal(await page.locator(".dashboard-profile-location__label").innerText(), current);
+      assert.equal(await page.locator(".dashboard-profile-location__value").innerText(), "WIFIGATE Manager");
+      assert.deepEqual(errors, []);
+    });
   }
 });
 

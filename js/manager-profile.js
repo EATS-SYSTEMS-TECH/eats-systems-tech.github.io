@@ -1,12 +1,14 @@
 import { renderProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import { attachPopover } from "./popover.js";
+import { workspaceText } from "./workspace-copy.js";
 
 // Mounted once per page so authentication refreshes never duplicate listeners.
 export function createManagerProfile({
   root,
   language = "en",
   product = "manager",
+  locationLabel,
 }) {
   if (!root) return;
   const he = language === "he";
@@ -16,6 +18,11 @@ export function createManagerProfile({
     </button>
     <section id="manager-profile-panel" class="manager-profile-panel dashboard-profile-panel" role="dialog" tabindex="-1" hidden>
       <a class="manager-profile-identity dashboard-profile-identity"><span id="platform-avatar" class="platform-avatar" aria-hidden="true"></span><div><strong id="platform-account" dir="auto"></strong><span id="manager-profile-email" dir="ltr"></span></div></a>
+      ${locationLabel ? `
+      <p class="dashboard-profile-location">
+        <span class="dashboard-profile-location__label"></span>
+        <strong class="dashboard-profile-location__value" dir="auto"></strong>
+      </p>` : ""}
       <div id="manager-profile-roles" class="manager-profile-roles dashboard-profile-roles"></div>
       <button id="platform-sign-out" class="platform-sign-out" type="button" data-copy="signOut" disabled></button>
     </section>`;
@@ -25,6 +32,10 @@ export function createManagerProfile({
     : "/dashboard/";
   const button = find("#manager-profile-button");
   const panel = find("#manager-profile-panel");
+  if (locationLabel) {
+    find(".dashboard-profile-location__label").textContent = workspaceText(language, "אתם כאן", "You are here");
+    find(".dashboard-profile-location__value").textContent = locationLabel;
+  }
   panel.setAttribute("aria-label", he ? "הפרופיל שלי" : "My profile");
   button.setAttribute("aria-label", he ? "הפרופיל שלי" : "My profile");
   find("#platform-sign-out").textContent = he ? "התנתקות" : "Sign out";

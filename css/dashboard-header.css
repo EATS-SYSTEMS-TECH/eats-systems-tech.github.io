@@ -71,6 +71,23 @@ body[data-product=""] {
   --dashboard-accent: #475569;
   --dashboard-soft: #f8fafc;
 }
+/* Workspace themes begin below the shared platform navigation. */
+body.platform-page[data-product] .platform-header {
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: rgba(15, 23, 42, 0.08);
+  --focus: #0b63ff;
+  --dashboard-accent: #475569;
+  --dashboard-soft: #f8fafc;
+  margin-block-end: clamp(1.75rem, 5vw, 3rem);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, sans-serif;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+body.platform-page[data-product] .platform-header::before {
+  background: #fff;
+  backdrop-filter: none;
+}
 .dashboard-header-actions {
   display: flex;
   align-items: center;
@@ -645,6 +662,24 @@ html[dir="rtl"] .dashboard-profile-panel :is(#platform-sign-out, #sign-out)::bef
 .dashboard-profile-identity .dashboard-global-role { display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 13px; font-weight: 400; color: var(--muted, #64748b); overflow-wrap: anywhere; }
 html[dir="rtl"] .dashboard-profile-identity .dashboard-global-role { text-align: right; }
 html[dir="ltr"] .dashboard-profile-identity .dashboard-global-role { text-align: left; }
+
+.dashboard-profile-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 16px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+}
+.dashboard-profile-location__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 /* The verified platform role stays beside the logo across workspaces. */
 :is(.platform-header,.host-topbar) .brand:has(.dashboard-identity-tag) { display:inline-flex; align-items:center; gap:0; flex-wrap:nowrap; text-decoration:none; }

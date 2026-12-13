@@ -60,6 +60,9 @@ await loadWorkspaceCopy(language);
 const pageText = (hebrew, english) => workspaceText(language, hebrew, english);
 const copy = platformText(language);
 const selectedProduct = document.body.dataset.product;
+const dashboardProductIds = visibleProductIds.filter(
+  (id) => id !== "host" || !isPageHidden("wifigate-host"),
+);
 const managerLoading = selectedProduct === "manager" ? window.wifigateManagerLoading : undefined;
 const managementPage = document.body.dataset.platformView === "management";
 const payManagementPage = selectedProduct === "pay" && document.body.dataset.payView === "management";
@@ -85,6 +88,9 @@ const managerProfile = createManagerProfile({
   root: $("#manager-profile"),
   language,
   product: selectedProduct,
+  locationLabel: selectedProduct === "manager" ? "WIFIGATE Manager"
+    : !selectedProduct && !document.body.dataset.platformView ? pageText("הפרופיל שלי", "My profile")
+    : undefined,
 });
 let currentUser;
 let managerDashboard;
@@ -397,7 +403,7 @@ function productIcon(id) {
 }
 
 function renderProducts() {
-  const tiles = visibleProductIds.map((id) => {
+  const tiles = dashboardProductIds.map((id) => {
     const state = identity.products[id].state;
     const tile = document.createElement("article");
     tile.className = "product-tile";
@@ -455,11 +461,7 @@ function renderProducts() {
           disabled: true,
           title: guidance.textContent,
         });
-    // While the WIFIGATE Host page is hidden (js/hidden-pages.js), Host is
-    // explained by its plan card in the homepage's For Business section,
-    // which exists in every language.
-    const informationUrl = id !== "host" ? `/contact-us/?product=${id}`
-      : isPageHidden("wifigate-host") ? "/#wifigate-for-business" : "/automation/";
+    const informationUrl = id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
     const prefix = localePrefix(language);
     actions.append(
       open,
@@ -545,8 +547,9 @@ async function refresh() {
       return;
     }
     showIdentity();
-    if (!factoryPage) mountRoleGuideButton({ product: selectedProduct || "host", language, context: () => {
-      const product = selectedProduct || new URLSearchParams(location.search).get("product") || "host";
+    if (!factoryPage) mountRoleGuideButton({ language, productOptions: dashboardProductIds, context: () => {
+      const requested = selectedProduct || new URLSearchParams(location.search).get("product");
+      const product = dashboardProductIds.includes(requested) ? requested : dashboardProductIds[0];
       const role = identity?.products?.[product]?.role;
       return { product, plan: identity?.platformRole === "admin" ? "admin" : ["admin", "user"].includes(role) ? role : null, organizationRole: document.body.dataset.organizationRole };
     } });
@@ -560,6 +563,7 @@ async function refresh() {
       selectedProduct || "",
       language,
       adminPage ? "management" : "",
+      dashboardProductIds,
     );
     if (factoryPage) {
       if (!hasFactoryAccess(identity)) {
@@ -782,7 +786,7 @@ function renderProfileDetails() {
   const details = $("#profile-details");
   if (!details) return;
   details.replaceChildren();
-  const activeSubscriptions = visibleProductIds
+  const activeSubscriptions = dashboardProductIds
     .filter((id) => ["active", "mfa-required"].includes(identity.products[id].state))
     .map((id) => ({ host: "Host", pay: "Pay", manager: "Manager" })[id]);
   const accountDate = (value) => {
@@ -851,9 +855,9 @@ function renderProfileDetails() {
       language === "he" ? "גישה פעילה למוצרים" : "Active product access",
       activeSubscriptions.length
         ? activeSubscriptions.join(", ")
-        : productIds.some((id) => identity.products[id].state === "unavailable")
+        : dashboardProductIds.some((id) => identity.products[id].state === "unavailable")
           ? unavailableLabel(language)
-          : language === "he" ? "אין גישה פעילה למוצרים" : "No active product access",
+          : language === "he" ? "אין גישה פעילה למוצרים המוצגים" : "No active access to listed products",
     ],
   ]) {
     const row = document.createElement("div");
@@ -915,7 +919,7 @@ function pricingExplanation(product, category) {
 function renderSubscriptionPreview() {
   if (!$("#profile-subscriptions")) return;
   // Server estimates use owned, deduplicated physical gates; Pay is revenue only.
-  for (const id of visibleProductIds) {
+  for (const id of dashboardProductIds) {
     const card = $(`#product-grid [data-product="${id}"]`);
     if (!card) continue;
     card.dataset.subscription = id;
@@ -1024,7 +1028,7 @@ function renderSubscriptionPreview() {
   }
   $("#profile-subscription-total").textContent = identity.platformRole === "admin"
     ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder")
-    : monthlyTotal(identity.products, language);
+    : monthlyTotal(identity.products, language, dashboardProductIds);
 }
 
 // Account deletion: a preview of what is cancelled and closed, the account

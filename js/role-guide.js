@@ -119,7 +119,7 @@ const copy = {
       "One per person in each product. It is not a role in any organization, and organization members do not need one.",
     orgLevel: "Organization role",
     orgLevelNote:
-      "A separate role in every organization and in every product, so a person can be an admin in Pay and a viewer in Host.",
+      "A person's role can differ across organizations and products.",
     subscription: "Monthly subscription",
     personalAccess: "Personal access",
     billingUnchanged: "No billing change",
@@ -174,7 +174,7 @@ const copy = {
       "לכל אדם לכל היותר תוכנית אחת בכל מוצר. היא אינה תפקיד בארגון, וחבר ארגון אינו צריך אותה.",
     orgLevel: "תפקיד בארגון",
     orgLevelNote:
-      "תפקיד נפרד בכל ארגון ובכל מוצר, כך שאדם יכול להיות admin ב־Pay ו־viewer ב־Host.",
+      "התפקיד של כל אדם יכול להשתנות בין ארגונים ובין מוצרים.",
     subscription: "מנוי חודשי",
     personalAccess: "גישה אישית",
     billingUnchanged: "ללא שינוי בחיוב",
@@ -650,7 +650,7 @@ export function createPlatformManagementGuide({ language, onOpenRoles } = {}) {
 let openDialog;
 
 // `current`: {product, plan: "admin"|"user"|null, organizationRole}.
-export function openRoleGuide({ product = "host", language, current = {} } = {}) {
+export function openRoleGuide({ product, language, current = {}, productOptions = roleGuideProducts } = {}) {
   const lang = languageOf(language);
   const t = copy[lang];
   openDialog?.close();
@@ -690,7 +690,7 @@ export function openRoleGuide({ product = "host", language, current = {} } = {})
     body.replaceChildren(productPanel(id, lang, current, previewAsUser));
     body.scrollTop = 0;
   };
-  for (const id of roleGuideProducts) {
+  for (const id of productOptions) {
     const tab = element("button", "role-guide__tab");
     tab.append(svg(icons[productIcons[id]]), element("span", "", `WIFIGATE ${productNames[id]}`));
     tab.type = "button";
@@ -700,9 +700,8 @@ export function openRoleGuide({ product = "host", language, current = {} } = {})
     tab.addEventListener("click", () => select(id));
     tab.addEventListener("keydown", (event) => {
       if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      const order = roleGuideProducts;
       const step = (event.key === "ArrowRight") === (lang !== "he") ? 1 : -1;
-      const next = order[(order.indexOf(id) + step + order.length) % order.length];
+      const next = productOptions[(productOptions.indexOf(id) + step + productOptions.length) % productOptions.length];
       select(next);
       tabs.querySelector(`[data-product="${next}"]`).focus();
     });
@@ -744,7 +743,7 @@ export function openRoleGuide({ product = "host", language, current = {} } = {})
     if (openDialog === dialog) openDialog = undefined;
   });
   document.body.append(dialog);
-  select(roleGuideProducts.includes(product) ? product : "host");
+  select(productOptions.includes(product) ? product : productOptions[0]);
   openDialog = dialog;
   dialog.showModal();
   return dialog;
@@ -752,7 +751,7 @@ export function openRoleGuide({ product = "host", language, current = {} } = {})
 
 // A header button that opens the guide. `context()` returns the current
 // {product, plan, organizationRole} when it is opened.
-export function createRoleGuideButton({ product, language, context } = {}) {
+export function createRoleGuideButton({ product, language, context, productOptions } = {}) {
   const lang = languageOf(language);
   const button = element("button", "dashboard-website-link role-guide-trigger");
   button.type = "button";
@@ -762,7 +761,7 @@ export function createRoleGuideButton({ product, language, context } = {}) {
   button.append(svg(icons.guide), element("span", "", copy[lang].button));
   button.addEventListener("click", () => {
     const current = context?.() ?? {};
-    openRoleGuide({ product: current.product ?? product, language: lang, current });
+    openRoleGuide({ product: current.product ?? product, language: lang, current, productOptions });
   });
   return button;
 }

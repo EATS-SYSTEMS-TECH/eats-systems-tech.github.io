@@ -27,8 +27,10 @@ export function formatMoney(amountCents, code, language) {
   }).format(amountCents / 100);
 }
 
-export function monthlyTotal(products, language) {
-  const estimates = [products.host, products.manager]
+export function monthlyTotal(products, language, includedProducts = ["host", "manager"]) {
+  const estimates = includedProducts
+    .filter(id => id !== "pay")
+    .map(id => products[id])
     .filter(product => !["no-plan", "blocked", "pending"].includes(product?.state))
     .map(monthlyEstimate);
   if (estimates.some(value => !value)) return language === "he" ? "לא זמין" : "Unavailable";

@@ -32,18 +32,6 @@ html[lang="he"] body.platform-page[data-product="manager"] :is(h1,h2,h3,h4) {
   font-family: Arial, system-ui, sans-serif;
   letter-spacing: 0;
 }
-body.platform-page[data-product="manager"] .platform-header {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  padding-block: 16px;
-  margin-block-end: 28px;
-}
-body.platform-page[data-product="manager"] .platform-header::before {
-  background: #fff;
-  border-radius: 0;
-}
 body.platform-page[data-product="manager"] :is(#manager-root,.manager-shell) :is(.manager-nav,.manager-card,.manager-settings-card,.manager-device-card,.manager-event-card,.manager-action-panel,.manager-organization-header,.manager-workspace-head,.manager-workspace-hero,.manager-workspace-title,.manager-primary-control,.manager-overview-metric,.manager-overview-details,.manager-history-day,.manager-platform-header) {
   border-color: var(--line);
   border-radius: 6px;
