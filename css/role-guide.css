@@ -1,5 +1,5 @@
 /* Roles & access: the shared explanation of platform plans and organization
-   roles (js/role-guide.js). Each product keeps its own accent. */
+   roles (js/role-guide.js). */
 .role-guide,
 .role-guide-card,
 .role-guide-picker,
@@ -10,8 +10,8 @@
   --rg-line: #e3e8f0;
   --rg-surface: #ffffff;
   --rg-subtle: #f6f8fb;
-  --rg-accent: #0b63ff;
-  --rg-soft: #eaf2ff;
+  --rg-accent: var(--site-blue, #146bff);
+  --rg-soft: var(--site-blue-soft, #edf3ff);
   --rg-paid: #b45309;
   --rg-paid-soft: #fff4e5;
   --rg-free: #15803d;
@@ -38,13 +38,6 @@
 [data-product="pay"].role-guide-matrix-card {
   --rg-accent: #16a34a;
   --rg-soft: #e9f9ef;
-}
-[data-product="manager"].role-guide,
-[data-product="manager"].role-guide-card,
-[data-product="manager"].role-guide-picker,
-[data-product="manager"].role-guide-matrix-card {
-  --rg-accent: #ea6a0a;
-  --rg-soft: #fff1e6;
 }
 .role-guide svg,
 .role-guide-card svg,

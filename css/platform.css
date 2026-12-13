@@ -1,8 +1,5 @@
-/* /dashboard/ — the product picker and the Pay/Manager pages. The sign-in
-   card's language (Manrope, 8–14px radii, black primary, outlined
-   secondary) on the dashboard backdrop; each product keeps its own colour:
-   Host blue, Pay green, Manager orange. The Host dashboard (.host-app in
-   css/host-dashboard.css) builds on the same tokens. */
+/* Dashboard pages use the site's white surfaces, ink and blue accents.
+   The Host dashboard (.host-app in css/host-dashboard.css) shares these tokens. */
 .platform-page,
 .host-app {
   --ink: #0f172a;
@@ -12,15 +9,18 @@
   --card-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
   --card-shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.12);
   --focus: #0b63ff;
+  --site-blue: #146bff;
+  --site-blue-strong: #0757df;
+  --site-blue-soft: #edf3ff;
   --host: #0b63ff;
   --host-strong: #0a55d9;
   --host-soft: #eaf2ff;
   --pay: #16a34a;
   --pay-strong: #15803d;
   --pay-soft: #e7f6ec;
-  --manager: #f97316;
-  --manager-strong: #c2410c;
-  --manager-soft: #fff1e6;
+  --manager: var(--site-blue);
+  --manager-strong: var(--site-blue-strong);
+  --manager-soft: var(--site-blue-soft);
 }
 /* Manrope has no Hebrew letters, and at 800 the system fallback (Segoe UI
    Black on Windows) has none either, so Chrome would draw Hebrew headings in
@@ -293,9 +293,9 @@ html[lang="he"] {
   gap: 1.25rem;
 }
 .product-tile {
-  --accent: var(--host);
-  --accent-strong: var(--host-strong);
-  --accent-soft: var(--host-soft);
+  --accent: var(--site-blue);
+  --accent-strong: var(--site-blue-strong);
+  --accent-soft: var(--site-blue-soft);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -316,11 +316,6 @@ html[lang="he"] {
   --accent: var(--pay);
   --accent-strong: var(--pay-strong);
   --accent-soft: var(--pay-soft);
-}
-.product-tile[data-product="manager"] {
-  --accent: var(--manager);
-  --accent-strong: var(--manager-strong);
-  --accent-soft: var(--manager-soft);
 }
 .product-tile::before {
   content: "";
@@ -791,9 +786,6 @@ dialog.account-delete .mfa-dialog__button.account-delete__confirm:hover:not(
 .product-switcher__button[data-current-product="pay"] .product-switcher__dot {
   background: var(--pay, #16a34a);
 }
-.product-switcher__button[data-current-product="manager"] .product-switcher__dot {
-  background: var(--manager, #f97316);
-}
 .product-switcher__name {
   min-width: 0;
   overflow: hidden;
@@ -835,8 +827,8 @@ dialog.account-delete .mfa-dialog__button.account-delete__confirm:hover:not(
   outline: none;
 }
 .product-switcher__option {
-  --accent: var(--host, #0b63ff);
-  --accent-soft: var(--host-soft, #eaf2ff);
+  --accent: var(--site-blue);
+  --accent-soft: var(--site-blue-soft);
   position: relative;
   display: flex;
   align-items: center;
@@ -849,10 +841,6 @@ dialog.account-delete .mfa-dialog__button.account-delete__confirm:hover:not(
 .product-switcher__option[data-product-option="pay"] {
   --accent: var(--pay, #16a34a);
   --accent-soft: var(--pay-soft, #e7f6ec);
-}
-.product-switcher__option[data-product-option="manager"] {
-  --accent: var(--manager, #f97316);
-  --accent-soft: var(--manager-soft, #fff1e6);
 }
 .product-switcher__option:hover,
 .product-switcher__option.is-active {
@@ -1393,7 +1381,6 @@ body[data-platform-view="management"] .platform-eyebrow { color:#5d7084; font-si
 .platform-admin-product-symbol { display:grid; place-items:center; width:36px; height:36px; flex:0 0 36px; border-radius:10px; color:#537fb5; background:#edf4ff; }
 .platform-admin-product-symbol svg { width:21px; height:21px; }
 .platform-admin-management [data-product="pay"] .platform-admin-product-symbol { color:#438669; background:#eef8f2; }
-.platform-admin-management [data-product="manager"] .platform-admin-product-symbol { color:#b57a42; background:#fcf4eb; }
 .platform-admin-management .platform-admin-product-name { color:#33506c; font-size:14px; font-weight:650; }
 .platform-admin-management .platform-admin-product-count { color:#365472; font-size:28px; line-height:1.3; }
 .platform-admin-management .platform-admin-product-filter small { font-size:11px; color:#8090a2; }

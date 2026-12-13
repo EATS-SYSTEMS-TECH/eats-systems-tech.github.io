@@ -59,10 +59,6 @@ body[data-product] {
   --dashboard-soft: var(--host-soft, #eff6ff);
   --dashboard-line: #e2e8f0;
 }
-body[data-product="manager"] {
-  --dashboard-accent: #f97316;
-  --dashboard-soft: #fff1e6;
-}
 body[data-product="pay"] {
   --dashboard-accent: #16a34a;
   --dashboard-soft: #f0fdf4;
@@ -614,7 +610,8 @@ body[data-product=""] .profile-account-management {
 
 /* Product identities and financial details form one quiet, readable card. */
 #profile-subscriptions #product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; }
-#profile-subscriptions .product-tile { gap: 16px; padding: clamp(18px, 2vw, 24px); border: 1px solid #e2e8f0; border-radius: 18px; background: linear-gradient(150deg, var(--accent-soft), #fff 38%); box-shadow: 0 5px 20px #182d4808; }
+#profile-subscriptions .product-tile { gap: 16px; padding: clamp(18px, 2vw, 24px); border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; box-shadow: 0 5px 20px #182d4808; }
+#profile-subscriptions .product-tile::before { content: none; }
 #profile-subscriptions .profile-product-header { display: grid; gap: 18px; }
 #profile-subscriptions .profile-product-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
 #profile-subscriptions .product-icon { flex: 0 0 48px; width: 48px; height: 48px; border: 1px solid var(--accent-soft); border-radius: 14px; background: #fff; color: var(--accent-strong); box-shadow: 0 2px 6px #182d4807; }
@@ -635,6 +632,7 @@ html[dir="rtl"] #profile-subscriptions .product-tile h2 bdi { text-align: right;
 #profile-subscriptions .product-guidance { font-size: 12px; line-height: 1.7; }
 #profile-subscriptions .product-actions { gap: 8px; padding-top: 8px; }
 #profile-subscriptions .product-actions :is(a, button) { border-radius: 10px; min-height: 44px; font-size: 12px; }
+#profile-subscriptions .product-actions a:not(.secondary) { border-color: #151515; background: #151515; }
 #profile-subscriptions .product-actions a.secondary { color: #53677f; border-color: #e2e8f0; background: #fff; font-weight: 500; }
 #profile-subscriptions .profile-cost-basis { font-size: 10px; line-height: 1.6; }
 
