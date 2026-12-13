@@ -312,9 +312,9 @@ export function validateNichePageLocales(localeCodes) {
           if (!Array.isArray(value) || value.length < 3 || !value.every((item) => isNonEmptyString(item?.question) && isNonEmptyString(item?.answer))) {
             problems.push(`${locale}: niches["${key}"].faq needs at least 3 questions with answers`);
           }
-          const baselineCount = NICHE_PAGE_LOCALES.he.niches[key].faq.length;
-          if (Array.isArray(value) && value.length !== baselineCount) {
-            problems.push(`${locale}: niches["${key}"].faq needs ${baselineCount} questions to match the Hebrew page`);
+          const baselineCount = NICHE_PAGE_LOCALES.he.niches[key].faq.filter((item) => !item.localeOnly).length;
+          if (Array.isArray(value) && value.filter((item) => !item?.localeOnly).length !== baselineCount) {
+            problems.push(`${locale}: niches["${key}"].faq needs ${baselineCount} shared questions to match the Hebrew page`);
           }
         } else if (field === "benefits") {
           problems.push(...benefitCardProblems(`${locale}: niches["${key}"]`, value, NICHE_PAGE_LOCALES.he.niches[key].benefits));
