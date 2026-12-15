@@ -1,0 +1,362 @@
+{
+  "en": [
+    "Checking your account and access",
+    "Preparing your workspace",
+    "Finishing your workspace",
+    "Loading is taking longer than usual. Still waiting; you can also reload.",
+    "The workspace could not finish loading. Please reload.",
+    "Reload page",
+    "Workspace loading progress"
+  ],
+  "es": [
+    "Comprobando tu cuenta y tus permisos de acceso",
+    "Preparando tu espacio de trabajo",
+    "Terminando de preparar tu espacio de trabajo",
+    "La carga está tardando más de lo habitual. Puedes seguir esperando o recargar la página.",
+    "No se pudo terminar de cargar el espacio de trabajo. Recarga la página.",
+    "Recargar la página",
+    "Progreso de carga del espacio de trabajo"
+  ],
+  "fr": [
+    "Vérification de votre compte et de vos droits d’accès",
+    "Préparation de votre espace de travail",
+    "Finalisation de votre espace de travail",
+    "Le chargement prend plus de temps que d’habitude. Vous pouvez patienter ou recharger la page.",
+    "Le chargement de l’espace de travail n’a pas pu aboutir. Veuillez recharger la page.",
+    "Recharger la page",
+    "Progression du chargement de l’espace de travail"
+  ],
+  "de": [
+    "Konto und Zugriffsrechte werden geprüft",
+    "Ihr Arbeitsbereich wird vorbereitet",
+    "Ihr Arbeitsbereich wird fertig eingerichtet",
+    "Das Laden dauert länger als gewöhnlich. Sie können weiter warten oder die Seite neu laden.",
+    "Der Arbeitsbereich konnte nicht vollständig geladen werden. Bitte laden Sie die Seite neu.",
+    "Seite neu laden",
+    "Ladefortschritt des Arbeitsbereichs"
+  ],
+  "he": [
+    "בודקים את החשבון וההרשאות",
+    "מכינים את סביבת הניהול",
+    "משלימים את התצוגה",
+    "הטעינה מתארכת. ממשיכים להמתין, ואפשר לנסות לטעון מחדש.",
+    "לא ניתן להשלים את טעינת התצוגה. נסו לטעון מחדש.",
+    "טעינה מחדש",
+    "התקדמות טעינת סביבת הניהול"
+  ],
+  "nl": [
+    "Je account en toegangsrechten worden gecontroleerd",
+    "Je werkruimte wordt voorbereid",
+    "Je werkruimte wordt verder ingericht",
+    "Het laden duurt langer dan normaal. Je kunt blijven wachten of de pagina opnieuw laden.",
+    "De werkruimte kon niet volledig worden geladen. Laad de pagina opnieuw.",
+    "Pagina opnieuw laden",
+    "Voortgang van het laden van de werkruimte"
+  ],
+  "it": [
+    "Verifica del tuo account e dei permessi di accesso",
+    "Preparazione del tuo spazio di lavoro",
+    "Completamento della preparazione dello spazio di lavoro",
+    "Il caricamento richiede più tempo del solito. Puoi attendere o ricaricare la pagina.",
+    "Non è stato possibile completare il caricamento dello spazio di lavoro. Ricarica la pagina.",
+    "Ricarica la pagina",
+    "Avanzamento del caricamento dello spazio di lavoro"
+  ],
+  "pt": [
+    "A verificar a sua conta e as permissões de acesso",
+    "A preparar o seu espaço de trabalho",
+    "A concluir a preparação do espaço de trabalho",
+    "O carregamento está a demorar mais do que o habitual. Pode continuar a aguardar ou recarregar a página.",
+    "Não foi possível concluir o carregamento do espaço de trabalho. Recarregue a página.",
+    "Recarregar a página",
+    "Progresso do carregamento do espaço de trabalho"
+  ],
+  "pt-BR": [
+    "Verificando sua conta e as permissões de acesso",
+    "Preparando seu espaço de trabalho",
+    "Finalizando a preparação do espaço de trabalho",
+    "O carregamento está demorando mais do que o normal. Você pode continuar esperando ou recarregar a página.",
+    "Não foi possível concluir o carregamento do espaço de trabalho. Recarregue a página.",
+    "Recarregar página",
+    "Progresso do carregamento do espaço de trabalho"
+  ],
+  "pl": [
+    "Sprawdzanie konta i uprawnień dostępu",
+    "Przygotowywanie obszaru roboczego",
+    "Kończenie przygotowywania obszaru roboczego",
+    "Ładowanie trwa dłużej niż zwykle. Możesz jeszcze poczekać lub odświeżyć stronę.",
+    "Nie udało się w pełni załadować obszaru roboczego. Odśwież stronę.",
+    "Odśwież stronę",
+    "Postęp ładowania obszaru roboczego"
+  ],
+  "no": [
+    "Kontrollerer kontoen din og tilgangsrettighetene dine",
+    "Gjør klart arbeidsområdet ditt",
+    "Fullfører klargjøringen av arbeidsområdet ditt",
+    "Innlastingen tar lengre tid enn vanlig. Du kan vente litt til eller laste inn siden på nytt.",
+    "Arbeidsområdet kunne ikke lastes inn helt. Last inn siden på nytt.",
+    "Last inn siden på nytt",
+    "Fremdrift for innlasting av arbeidsområdet"
+  ],
+  "cs": [
+    "Ověřujeme váš účet a přístupová oprávnění",
+    "Připravujeme váš pracovní prostor",
+    "Dokončujeme přípravu pracovního prostoru",
+    "Načítání trvá déle než obvykle. Můžete ještě počkat nebo stránku načíst znovu.",
+    "Pracovní prostor se nepodařilo úplně načíst. Načtěte stránku znovu.",
+    "Načíst stránku znovu",
+    "Průběh načítání pracovního prostoru"
+  ],
+  "ru": [
+    "Проверяем ваш аккаунт и права доступа",
+    "Подготавливаем ваше рабочее пространство",
+    "Завершаем подготовку рабочего пространства",
+    "Загрузка занимает больше времени, чем обычно. Можно подождать или обновить страницу.",
+    "Не удалось завершить загрузку рабочего пространства. Обновите страницу.",
+    "Обновить страницу",
+    "Ход загрузки рабочего пространства"
+  ],
+  "uk": [
+    "Перевіряємо ваш обліковий запис і права доступу",
+    "Готуємо ваш робочий простір",
+    "Завершуємо підготовку робочого простору",
+    "Завантаження триває довше, ніж зазвичай. Можна ще трохи зачекати або оновити сторінку.",
+    "Не вдалося завершити завантаження робочого простору. Оновіть сторінку.",
+    "Оновити сторінку",
+    "Хід завантаження робочого простору"
+  ],
+  "tr": [
+    "Hesabınız ve erişim izinleriniz kontrol ediliyor",
+    "Çalışma alanınız hazırlanıyor",
+    "Çalışma alanınızın hazırlığı tamamlanıyor",
+    "Yükleme normalden uzun sürüyor. Beklemeye devam edebilir veya sayfayı yenileyebilirsiniz.",
+    "Çalışma alanının yüklenmesi tamamlanamadı. Lütfen sayfayı yenileyin.",
+    "Sayfayı yenile",
+    "Çalışma alanı yükleme ilerlemesi"
+  ],
+  "ar": [
+    "نتحقق من حسابك وصلاحيات الوصول",
+    "نجهّز مساحة عملك",
+    "نستكمل تجهيز مساحة عملك",
+    "يستغرق التحميل وقتًا أطول من المعتاد. يمكنك مواصلة الانتظار أو إعادة تحميل الصفحة.",
+    "تعذّر إكمال تحميل مساحة العمل. يُرجى إعادة تحميل الصفحة.",
+    "إعادة تحميل الصفحة",
+    "تقدّم تحميل مساحة العمل"
+  ],
+  "hi": [
+    "आपके खाते और उसकी अनुमतियों की जाँच हो रही है",
+    "आपका कार्यक्षेत्र तैयार हो रहा है",
+    "आपके कार्यक्षेत्र की तैयारी पूरी की जा रही है",
+    "लोड होने में सामान्य से ज़्यादा समय लग रहा है। आप इंतज़ार कर सकते हैं या पेज को फिर से लोड कर सकते हैं।",
+    "कार्यक्षेत्र पूरी तरह लोड नहीं हो सका। कृपया पेज को फिर से लोड करें।",
+    "पेज फिर से लोड करें",
+    "कार्यक्षेत्र लोड होने की प्रगति"
+  ],
+  "bn": [
+    "আপনার অ্যাকাউন্ট ও অ্যাক্সেসের অনুমতি যাচাই করা হচ্ছে",
+    "আপনার কর্মক্ষেত্র প্রস্তুত করা হচ্ছে",
+    "কর্মক্ষেত্র প্রস্তুত করার কাজ শেষ হচ্ছে",
+    "লোড হতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে। আপনি অপেক্ষা করতে পারেন বা পেজটি আবার লোড করতে পারেন।",
+    "কর্মক্ষেত্র পুরোপুরি লোড করা যায়নি। পেজটি আবার লোড করুন।",
+    "পেজ আবার লোড করুন",
+    "কর্মক্ষেত্র লোডের অগ্রগতি"
+  ],
+  "mr": [
+    "तुमचे खाते आणि प्रवेश परवानग्या तपासल्या जात आहेत",
+    "तुमचे कार्यक्षेत्र तयार केले जात आहे",
+    "कार्यक्षेत्राची तयारी पूर्ण केली जात आहे",
+    "लोड होण्यासाठी नेहमीपेक्षा जास्त वेळ लागत आहे. तुम्ही आणखी थांबू शकता किंवा पेज पुन्हा लोड करू शकता.",
+    "कार्यक्षेत्र पूर्णपणे लोड करता आले नाही. कृपया पेज पुन्हा लोड करा.",
+    "पेज पुन्हा लोड करा",
+    "कार्यक्षेत्र लोड होण्याची प्रगती"
+  ],
+  "te": [
+    "మీ ఖాతా, యాక్సెస్ అనుమతులను తనిఖీ చేస్తున్నాం",
+    "మీ కార్యస్థలాన్ని సిద్ధం చేస్తున్నాం",
+    "మీ కార్యస్థలం సిద్ధం చేసే పనిని పూర్తి చేస్తున్నాం",
+    "లోడ్ కావడానికి సాధారణం కంటే ఎక్కువ సమయం పడుతోంది. మీరు వేచి ఉండవచ్చు లేదా పేజీని మళ్లీ లోడ్ చేయవచ్చు.",
+    "కార్యస్థలాన్ని పూర్తిగా లోడ్ చేయలేకపోయాం. దయచేసి పేజీని మళ్లీ లోడ్ చేయండి.",
+    "పేజీని మళ్లీ లోడ్ చేయండి",
+    "కార్యస్థలం లోడ్ అవుతున్న పురోగతి"
+  ],
+  "zh-Hans": [
+    "正在检查您的账户和访问权限",
+    "正在准备您的工作区",
+    "正在完成工作区的准备",
+    "加载时间比平时更长。您可以继续等待，也可以重新加载页面。",
+    "未能完成工作区加载。请重新加载页面。",
+    "重新加载页面",
+    "工作区加载进度"
+  ],
+  "zh-Hant": [
+    "正在檢查您的帳戶與存取權限",
+    "正在準備您的工作區",
+    "正在完成工作區的準備",
+    "載入時間比平常更久。您可以繼續等待，或重新載入頁面。",
+    "未能完成工作區載入。請重新載入頁面。",
+    "重新載入頁面",
+    "工作區載入進度"
+  ],
+  "ja": [
+    "アカウントとアクセス権限を確認しています",
+    "ワークスペースを準備しています",
+    "ワークスペースの準備を仕上げています",
+    "読み込みに通常より時間がかかっています。そのまま待つか、ページを再読み込みしてください。",
+    "ワークスペースの読み込みを完了できませんでした。ページを再読み込みしてください。",
+    "ページを再読み込み",
+    "ワークスペースの読み込み状況"
+  ],
+  "ko": [
+    "계정과 접근 권한을 확인하는 중",
+    "작업 공간을 준비하는 중",
+    "작업 공간 준비를 마무리하는 중",
+    "불러오는 데 평소보다 오래 걸리고 있습니다. 조금 더 기다리거나 페이지를 새로고침할 수 있습니다.",
+    "작업 공간을 끝까지 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
+    "페이지 새로고침",
+    "작업 공간 불러오기 진행 상태"
+  ],
+  "da": [
+    "Kontrollerer din konto og dine adgangsrettigheder",
+    "Klargør dit arbejdsområde",
+    "Afslutter klargøringen af dit arbejdsområde",
+    "Indlæsningen tager længere tid end normalt. Du kan vente lidt endnu eller genindlæse siden.",
+    "Arbejdsområdet kunne ikke indlæses helt. Genindlæs siden.",
+    "Genindlæs siden",
+    "Status for indlæsning af arbejdsområdet"
+  ],
+  "sv": [
+    "Kontrollerar ditt konto och dina behörigheter",
+    "Förbereder din arbetsyta",
+    "Slutför förberedelserna för din arbetsyta",
+    "Inläsningen tar längre tid än vanligt. Du kan vänta lite till eller läsa in sidan igen.",
+    "Arbetsytan kunde inte läsas in helt. Läs in sidan igen.",
+    "Läs in sidan igen",
+    "Status för inläsning av arbetsytan"
+  ],
+  "el": [
+    "Ελέγχουμε τον λογαριασμό σας και τα δικαιώματα πρόσβασης",
+    "Προετοιμάζουμε τον χώρο εργασίας σας",
+    "Ολοκληρώνουμε την προετοιμασία του χώρου εργασίας σας",
+    "Η φόρτωση διαρκεί περισσότερο από το συνηθισμένο. Μπορείτε να περιμένετε λίγο ακόμη ή να επαναφορτώσετε τη σελίδα.",
+    "Δεν ολοκληρώθηκε η φόρτωση του χώρου εργασίας. Επαναφορτώστε τη σελίδα.",
+    "Επαναφόρτωση σελίδας",
+    "Πρόοδος φόρτωσης του χώρου εργασίας"
+  ],
+  "ro": [
+    "Verificăm contul și permisiunile tale de acces",
+    "Pregătim spațiul tău de lucru",
+    "Finalizăm pregătirea spațiului de lucru",
+    "Încărcarea durează mai mult decât de obicei. Poți aștepta în continuare sau poți reîncărca pagina.",
+    "Nu s-a putut finaliza încărcarea spațiului de lucru. Reîncarcă pagina.",
+    "Reîncarcă pagina",
+    "Progresul încărcării spațiului de lucru"
+  ],
+  "hr": [
+    "Provjeravamo tvoj račun i prava pristupa",
+    "Pripremamo tvoj radni prostor",
+    "Dovršavamo pripremu radnog prostora",
+    "Učitavanje traje dulje nego inače. Možeš još pričekati ili ponovno učitati stranicu.",
+    "Radni prostor nije se mogao učitati do kraja. Ponovno učitaj stranicu.",
+    "Ponovno učitaj stranicu",
+    "Napredak učitavanja radnog prostora"
+  ],
+  "fi": [
+    "Tarkistetaan tiliäsi ja käyttöoikeuksiasi",
+    "Valmistellaan työtilaasi",
+    "Viimeistellään työtilaasi",
+    "Lataaminen kestää tavallista kauemmin. Voit vielä odottaa tai ladata sivun uudelleen.",
+    "Työtilaa ei voitu ladata kokonaan. Lataa sivu uudelleen.",
+    "Lataa sivu uudelleen",
+    "Työtilan latauksen edistyminen"
+  ],
+  "bg": [
+    "Проверяваме профила ви и правата за достъп",
+    "Подготвяме работното ви пространство",
+    "Завършваме подготовката на работното ви пространство",
+    "Зареждането отнема повече време от обикновено. Можете да изчакате още малко или да презаредите страницата.",
+    "Работното пространство не можа да се зареди напълно. Презаредете страницата.",
+    "Презареждане на страницата",
+    "Напредък при зареждането на работното пространство"
+  ],
+  "sr": [
+    "Проверавамо ваш налог и права приступа",
+    "Припремамо ваш радни простор",
+    "Завршавамо припрему радног простора",
+    "Учитавање траје дуже него обично. Можете још да сачекате или да поново учитате страницу.",
+    "Учитавање радног простора није могло да се доврши. Поново учитајте страницу.",
+    "Поново учитај страницу",
+    "Напредак учитавања радног простора"
+  ],
+  "sk": [
+    "Kontrolujeme váš účet a prístupové oprávnenia",
+    "Pripravujeme váš pracovný priestor",
+    "Dokončujeme prípravu vášho pracovného priestoru",
+    "Načítavanie trvá dlhšie než zvyčajne. Môžete ešte počkať alebo stránku načítať znova.",
+    "Pracovný priestor sa nepodarilo načítať úplne. Načítajte stránku znova.",
+    "Načítať stránku znova",
+    "Priebeh načítavania pracovného priestoru"
+  ],
+  "sl": [
+    "Preverjamo vaš račun in pravice dostopa",
+    "Pripravljamo vaš delovni prostor",
+    "Končujemo pripravo vašega delovnega prostora",
+    "Nalaganje traja dlje kot običajno. Lahko počakate še malo ali znova naložite stran.",
+    "Delovnega prostora ni bilo mogoče naložiti do konca. Znova naložite stran.",
+    "Znova naloži stran",
+    "Napredek nalaganja delovnega prostora"
+  ],
+  "id": [
+    "Memeriksa akun dan izin akses Anda",
+    "Menyiapkan ruang kerja Anda",
+    "Menyelesaikan penyiapan ruang kerja Anda",
+    "Pemuatan membutuhkan waktu lebih lama dari biasanya. Anda dapat menunggu atau memuat ulang halaman.",
+    "Ruang kerja tidak dapat dimuat sepenuhnya. Silakan muat ulang halaman.",
+    "Muat ulang halaman",
+    "Progres pemuatan ruang kerja"
+  ],
+  "th": [
+    "กำลังตรวจสอบบัญชีและสิทธิ์การเข้าถึงของคุณ",
+    "กำลังเตรียมพื้นที่ทำงานของคุณ",
+    "กำลังเตรียมพื้นที่ทำงานในขั้นตอนสุดท้าย",
+    "การโหลดใช้เวลานานกว่าปกติ คุณสามารถรอต่อหรือโหลดหน้านี้ใหม่ได้",
+    "ไม่สามารถโหลดพื้นที่ทำงานให้เสร็จสมบูรณ์ได้ โปรดโหลดหน้านี้ใหม่",
+    "โหลดหน้าใหม่",
+    "ความคืบหน้าในการโหลดพื้นที่ทำงาน"
+  ],
+  "vi": [
+    "Đang kiểm tra tài khoản và quyền truy cập của bạn",
+    "Đang chuẩn bị không gian làm việc của bạn",
+    "Đang hoàn tất việc chuẩn bị không gian làm việc",
+    "Quá trình tải mất nhiều thời gian hơn bình thường. Bạn có thể chờ thêm hoặc tải lại trang.",
+    "Không thể tải xong không gian làm việc. Vui lòng tải lại trang.",
+    "Tải lại trang",
+    "Tiến độ tải không gian làm việc"
+  ],
+  "ms": [
+    "Menyemak akaun dan kebenaran akses anda",
+    "Menyediakan ruang kerja anda",
+    "Melengkapkan penyediaan ruang kerja anda",
+    "Pemuatan mengambil masa lebih lama daripada biasa. Anda boleh terus menunggu atau memuat semula halaman.",
+    "Ruang kerja tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman.",
+    "Muat semula halaman",
+    "Kemajuan memuatkan ruang kerja"
+  ],
+  "fil": [
+    "Sinusuri ang iyong account at mga pahintulot sa pag-access",
+    "Inihahanda ang iyong workspace",
+    "Tinatapos ang paghahanda ng iyong workspace",
+    "Mas matagal kaysa karaniwan ang pag-load. Maaari kang maghintay pa o i-reload ang pahina.",
+    "Hindi nakumpleto ang pag-load ng workspace. I-reload ang pahina.",
+    "I-reload ang pahina",
+    "Progreso ng pag-load ng workspace"
+  ],
+  "hu": [
+    "Ellenőrizzük a fiókját és a hozzáférési jogosultságait",
+    "Előkészítjük a munkaterületét",
+    "Befejezzük a munkaterület előkészítését",
+    "A betöltés a szokásosnál tovább tart. Várhat még, vagy újratöltheti az oldalt.",
+    "Nem sikerült teljesen betölteni a munkaterületet. Kérjük, töltse újra az oldalt.",
+    "Oldal újratöltése",
+    "A munkaterület betöltésének állapota"
+  ]
+}

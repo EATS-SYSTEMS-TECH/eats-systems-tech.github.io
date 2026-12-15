@@ -26,6 +26,9 @@ function sampleSweep(art, phases, resume = true) {
         stations: stations.map(center),
         gate: new DOMMatrixReadOnly(getComputedStyle(gate).transform).a,
         barrier: new DOMMatrixReadOnly(getComputedStyle(barrier).transform).b,
+        building: new DOMMatrixReadOnly(getComputedStyle(stations[2]).transform).f,
+        display: new DOMMatrixReadOnly(getComputedStyle(stations[3]).transform).f,
+        screenLines: new DOMMatrixReadOnly(getComputedStyle(node.querySelector(".manager-loading__screen-lines")).transform).a,
         windows: Number(getComputedStyle(node.querySelector(".manager-loading__windows")).opacity),
         screen: Number(getComputedStyle(node.querySelector(".manager-loading__screen-light")).fillOpacity),
       };
@@ -88,26 +91,32 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     assert.equal(await progress.evaluate(node => getComputedStyle(node).direction), language === "he" ? "rtl" : "ltr");
     assert.equal(await progress.getAttribute("value"), "1");
     const art = loader.locator(".manager-loading__art");
-    const [firstStage] = await sampleSweep(art, [.49]);
-    assert.equal(firstStage.barrier, 0, "the signal cannot lift a barrier outside the filled region");
-    bundle.release();
-    await reachedIdentity.promise;
-    assert.equal(await loader.isVisible(), true);
-    assert.equal(await progress.getAttribute("value"), "2");
-    const signalLane = loader.locator(".manager-loading__signal-lane");
-    assert.equal(await signalLane.evaluate(node => getComputedStyle(node).clipPath),
-      language === "he" ? "inset(0px 0px 0px 50%)" : "inset(0px 50% 0px 0px)");
-    const [atGate, afterGate, atBarrier, afterBarrier, end] = await sampleSweep(art, [.125, .28, .375, .55, .95]);
+    const [atGate, afterGate, atBarrier, afterBarrier, atBuilding, afterBuilding, atScreen, afterScreen] =
+      await sampleSweep(art, [.125, .28, .375, .55, .625, .74, .875, .94]);
     assert.ok(Math.abs(atGate.signal - atGate.stations[0]) < 1, "the signal reaches the gate at its opening cue");
     assert.ok(Math.abs(atBarrier.signal - atBarrier.stations[1]) < 1, "the signal reaches the barrier at its opening cue");
+    assert.ok(Math.abs(atBuilding.signal - atBuilding.stations[2]) < 1, "the signal reaches the building at its lift cue");
+    assert.ok(Math.abs(atScreen.signal - atScreen.stations[3]) < 1, "the signal reaches the monitor at its lift cue");
     assert.equal(atGate.gate, 1);
     assert.ok(afterGate.gate < .4);
     assert.ok(Math.abs(atBarrier.barrier) < .001);
     assert.ok(afterBarrier.barrier < -.6);
-    assert.equal(end.gate, 1);
-    assert.equal(end.barrier, 0);
-    assert.equal(end.screen, 0);
-    assert.equal(await progress.getAttribute("value"), "2", "decoration cannot advance the loading stage");
+    assert.ok(Math.abs(atBuilding.building) < .001);
+    assert.ok(afterBuilding.building <= -3.5);
+    assert.equal(atBuilding.windows, .55);
+    assert.equal(afterBuilding.windows, 1);
+    assert.ok(Math.abs(atScreen.display) < .001);
+    assert.ok(afterScreen.display <= -3.5);
+    assert.ok(Math.abs(atScreen.screenLines - 1) < .001);
+    assert.ok(afterScreen.screenLines < .9);
+    assert.ok(atScreen.screen < .001);
+    assert.equal(afterScreen.screen, 1);
+    assert.equal(await progress.getAttribute("value"), "1", "the four reactions work without advancing data progress");
+    bundle.release();
+    await reachedIdentity.promise;
+    assert.equal(await loader.isVisible(), true);
+    assert.equal(await progress.getAttribute("value"), "2");
+    assert.equal(await art.evaluate(node => getComputedStyle(node).getPropertyValue("--stage-width").trim()), "50%");
     identity.release();
     await reachedInventory.promise;
     assert.equal(await page.locator(".manager-shell").count(), 1, "workspace construction has started");
@@ -116,15 +125,17 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
       await mkdir(process.env.MANAGER_LOADING_SCREENSHOTS, { recursive: true });
       await sampleSweep(art, [.48], false);
       await page.screenshot({ path: `${process.env.MANAGER_LOADING_SCREENSHOTS}/loading-${language}-${width}.png` });
+      if (language === "he" && width === 1440) {
+        await sampleSweep(art, [.74], false);
+        await page.screenshot({ path: `${process.env.MANAGER_LOADING_SCREENSHOTS}/loading-building-he.png` });
+        await sampleSweep(art, [.94], false);
+        await page.screenshot({ path: `${process.env.MANAGER_LOADING_SCREENSHOTS}/loading-display-he.png` });
+      }
     }
     await art.evaluate(node => { for (const animation of node.getAnimations({ subtree: true })) animation.finish(); });
     inventory.release();
     await page.waitForFunction(() => document.querySelector("#manager-loading-progress").value === 4);
     assert.equal(await art.locator(".manager-loading__signal-runner").evaluate(node => node.getAnimations()[0].playState), "running");
-    const [atBuilding, afterBuilding] = await sampleSweep(art, [.625, .74]);
-    assert.ok(Math.abs(atBuilding.signal - atBuilding.stations[2]) < 1);
-    assert.equal(atBuilding.windows, .55);
-    assert.equal(afterBuilding.windows, 1);
     await loader.waitFor({ state: "hidden" });
     assert.ok(await page.evaluate(() => performance.now()) >= 7000, "a successful initial load is visible for at least seven seconds");
     assert.equal(await shell.isVisible(), true);

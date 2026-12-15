@@ -28,12 +28,12 @@ await copyFile(path.join(root, hostPage), path.join(root, overviewPage));
 const managementPage = path.join(root, "dashboard/platform/index.html");
 await mkdir(path.dirname(managementPage), { recursive: true });
 const profilePath = path.join(root, "dashboard/index.html");
-const managerPage = await readFile(path.join(root, "dashboard/manager/index.html"), "utf8");
-const renderedProfile = await renderDashboardLoading(
+const managerPath = path.join(root, "dashboard/manager/index.html");
+const { profile: renderedProfile, manager: managerPage } = await renderDashboardLoading(
   (await readFile(profilePath, "utf8")).replaceAll("\r\n", "\n"),
-  managerPage.replaceAll("\r\n", "\n"),
+  (await readFile(managerPath, "utf8")).replaceAll("\r\n", "\n"),
 );
-await writeFile(profilePath, renderedProfile);
+await Promise.all([writeFile(profilePath, renderedProfile), writeFile(managerPath, managerPage)]);
 const profilePage = withoutDashboardLoading(renderedProfile);
 await writeFile(
   managementPage,

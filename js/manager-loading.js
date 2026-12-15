@@ -37,8 +37,9 @@
       }
     }
     if (copy) {
-      progress.setAttribute("aria-label", copy.loading);
-      const message = fatal ? copy.failed : delayed ? copy.slow : copy.loading;
+      progress.setAttribute("aria-label", copy.progress ?? copy.loading);
+      const status = profile ? copy.loading : copy.stages[Math.max(0, Math.min(step - 1, copy.stages.length - 1))];
+      const message = fatal ? copy.failed : delayed ? copy.slow : status;
       if (label.textContent !== message) label.textContent = message;
       return;
     }
@@ -85,7 +86,7 @@
   }, true);
   // Start once the inline loader exists, even if the deferred dashboard module is still downloading.
   const observeLoader = new MutationObserver(() => {
-    if (!find(profile ? "retry" : "progress")) return;
+    if (!find(copy ? "retry" : "progress")) return;
     observeLoader.disconnect();
     if (copy) {
       find("title").textContent = copy.title;

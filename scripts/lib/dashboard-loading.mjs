@@ -2,8 +2,10 @@ import { readFile } from "node:fs/promises";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../../js/site-languages.js";
 
 const block = name => new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`);
+const loadingScript = /<script src="(\/js\/manager-loading\.js\?v=[^"]+)"(?: data-languages='[^']*')?><\/script>/;
 const renameLoader = html => html.replaceAll("manager-loading", "dashboard-loading");
 const escapeAttribute = value => value.replaceAll("&", "&amp;").replaceAll("'", "&#39;").replaceAll("<", "&lt;");
+const readJson = async url => JSON.parse(await readFile(url, "utf8"));
 
 const monochrome = `
       html[data-dashboard-loading] :is(.platform-admin-tools, .portal-a11y-footer) { visibility: hidden !important; }
@@ -29,23 +31,30 @@ const monochrome = `
         --loading-route-empty: #aaa;
         --loading-station: #585858;
         --loading-station-active: #fff;
-        --loading-signal-glow: #fff;
+        --loading-signal-outline: #303030;
         --loading-link-hover: #ededed;
       }
     </style>`;
 
-async function languageTable() {
-  const readJson = async url => JSON.parse(await readFile(url, "utf8"));
+async function localizedScript(src, loadCopy) {
+  const entries = await Promise.all(SITE_LANGUAGES.map(async ({ code }) => [
+    code.toLowerCase(),
+    { code, dir: RTL_LANGUAGES.has(code) ? "rtl" : "ltr", ...await loadCopy(code) },
+  ]));
+  const languages = escapeAttribute(JSON.stringify(Object.fromEntries(entries)));
+  return `<script src="${src}" data-languages='${languages}'></script>`;
+}
+
+async function profileScript(src) {
   const errors = await readJson(new URL("dashboard-loading-copy.json", import.meta.url));
   const builtIn = {
     en: ["Dashboard", "Loading…", "Try again"],
     he: ["לוח הבקרה", "טוענים…", "נסו שוב"],
   };
-  const entries = await Promise.all(SITE_LANGUAGES.map(async ({ code }) => {
-    const key = code.toLowerCase();
+  return localizedScript(src, async code => {
     let copy = builtIn[code];
     if (!copy) {
-      const workspace = await readJson(new URL(`../../assets/i18n/workspace/${key}.json`, import.meta.url));
+      const workspace = await readJson(new URL(`../../assets/i18n/workspace/${code.toLowerCase()}.json`, import.meta.url));
       copy = [workspace.Dashboard, workspace["Loading…"], workspace["Try again"]];
     }
     const [title, loading, retry] = copy;
@@ -53,24 +62,38 @@ async function languageTable() {
     if ([title, loading, retry, failed, slow].some(message => typeof message !== "string" || !message.trim())) {
       throw new Error(`Missing dashboard loading copy for ${code}`);
     }
-    return [key, { code, dir: RTL_LANGUAGES.has(code) ? "rtl" : "ltr", title, loading, retry, failed, slow }];
-  }));
-  return escapeAttribute(JSON.stringify(Object.fromEntries(entries)));
+    return { title, loading, retry, failed, slow };
+  });
+}
+
+async function managerScript(src) {
+  const translations = await readJson(new URL("manager-loading-copy.json", import.meta.url));
+  return localizedScript(src, code => {
+    const row = translations[code];
+    if (!Array.isArray(row) || row.length !== 7 || row.some(message => typeof message !== "string" || !message.trim())) {
+      throw new Error(`Missing Manager loading copy for ${code}`);
+    }
+    const [checking, preparing, finishing, slow, failed, retry, progress] = row;
+    return { title: "WIFIGATE Manager", stages: [checking, preparing, finishing], slow, failed, retry, progress };
+  });
 }
 
 export async function renderDashboardLoading(profile, manager) {
   // Keep the first-paint CSS and line art inline, sourced from the Manager loader.
   const style = manager.match(/<style id="manager-loading-styles">[\s\S]*?<\/style>/)?.[0];
   const art = manager.match(block("loading art"))?.[0];
-  const script = manager.match(/<script src="\/js\/manager-loading\.js\?v=[^"]+"><\/script>/)?.[0];
-  if (!style || !art || !script || !block("dashboard loader head").test(profile) || !block("loading art").test(profile)) {
+  const src = manager.match(loadingScript)?.[1];
+  if (!style || !art || !src || !block("dashboard loader head").test(profile) || !block("loading art").test(profile)) {
     throw new Error("Missing shared dashboard loading markup");
   }
   const head = renameLoader(style).replace("    </style>", monochrome);
-  const localizedScript = script.replace("></script>", ` data-languages='${await languageTable()}'></script>`);
-  return profile
-    .replace(block("dashboard loader head"), (_, start, end) => `${start}\n    ${head}\n    ${localizedScript}\n    ${end}`)
-    .replace(block("loading art"), () => renameLoader(art));
+  const [profileLoader, managerLoader] = await Promise.all([profileScript(src), managerScript(src)]);
+  return {
+    profile: profile
+      .replace(block("dashboard loader head"), (_, start, end) => `${start}\n    ${head}\n    ${profileLoader}\n    ${end}`)
+      .replace(block("loading art"), () => renameLoader(art)),
+    manager: manager.replace(loadingScript, () => managerLoader),
+  };
 }
 
 export function withoutDashboardLoading(profile) {

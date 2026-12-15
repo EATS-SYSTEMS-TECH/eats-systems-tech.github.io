@@ -12,16 +12,34 @@ const builtIn = {
   he: ["לוח הבקרה", "טוענים…", "נסו שוב"],
 };
 
-test("the dashboard's first-paint loader and failure state use all published languages", async (t) => {
-  const statuses = await readJson("./lib/dashboard-loading-copy.json");
-  assert.deepEqual(Object.keys(statuses).sort(), SITE_LANGUAGES.map(({ code }) => code).sort());
+const managerBuiltIn = {
+  en: [
+    "Checking your account and access",
+    "Preparing your workspace",
+    "Finishing your workspace",
+    "Loading is taking longer than usual. Still waiting; you can also reload.",
+    "The workspace could not finish loading. Please reload.",
+    "Reload page",
+    "Workspace loading progress",
+  ],
+  he: [
+    "בודקים את החשבון וההרשאות",
+    "מכינים את סביבת הניהול",
+    "משלימים את התצוגה",
+    "הטעינה מתארכת. ממשיכים להמתין, ואפשר לנסות לטעון מחדש.",
+    "לא ניתן להשלים את טעינת התצוגה. נסו לטעון מחדש.",
+    "טעינה מחדש",
+    "התקדמות טעינת סביבת הניהול",
+  ],
+};
 
+async function firstPaintPage(t, pathname) {
   const { browser, origin } = await startSite(t);
   const context = await browser.newContext({ reducedMotion: "reduce" });
   t.after(() => context.close());
   await context.route("**/*", async (route) => {
-    const { origin: requestOrigin, pathname } = new URL(route.request().url());
-    if (requestOrigin === origin && ["/dashboard/", "/js/manager-loading.js"].includes(pathname)) {
+    const requested = new URL(route.request().url());
+    if (requested.origin === origin && [pathname, "/js/manager-loading.js"].includes(requested.pathname)) {
       return route.continue();
     }
     // Keep the document on its first-paint screen without waiting for auth or readiness.
@@ -33,8 +51,14 @@ test("the dashboard's first-paint loader and failure state use all published lan
     }
     return route.fulfill({ status: 204 });
   });
+  return { page: await context.newPage(), url: origin + pathname };
+}
 
-  const page = await context.newPage();
+test("the dashboard's first-paint loader and failure state use all published languages", async (t) => {
+  const statuses = await readJson("./lib/dashboard-loading-copy.json");
+  assert.deepEqual(Object.keys(statuses).sort(), SITE_LANGUAGES.map(({ code }) => code).sort());
+
+  const { page, url } = await firstPaintPage(t, "/dashboard/");
   for (const { code } of SITE_LANGUAGES) {
     await t.test(code, async () => {
       let strings = builtIn[code];
@@ -49,7 +73,7 @@ test("the dashboard's first-paint loader and failure state use all published lan
       const [title, loading, retry] = strings;
       const [failed] = errors;
       const query = new URLSearchParams({ lang: code }).toString();
-      await page.goto(`${origin}/dashboard/?${query}`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${url}?${query}`, { waitUntil: "domcontentloaded" });
       assert.equal(await page.locator("html").getAttribute("lang"), code);
       assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
       assert.equal(await page.locator("#dashboard-loading").isVisible(), true);
@@ -62,6 +86,50 @@ test("the dashboard's first-paint loader and failure state use all published lan
       await page.evaluate(() => window.wifigateDashboardLoading.fail());
       assert.equal(await page.locator("#dashboard-loading-label").textContent(), failed);
       assert.equal(await page.locator("#dashboard-loading-retry").textContent(), retry);
+    });
+  }
+});
+
+test("Manager's first-paint loader, readiness stages and failure state use all published languages", async (t) => {
+  const statuses = await readJson("./lib/manager-loading-copy.json");
+  assert.deepEqual(Object.keys(statuses).sort(), SITE_LANGUAGES.map(({ code }) => code).sort());
+  for (const [code, expected] of Object.entries(managerBuiltIn)) {
+    assert.deepEqual(statuses[code], expected, code);
+  }
+
+  const { page, url } = await firstPaintPage(t, "/dashboard/manager/");
+  await page.clock.install();
+  for (const { code } of SITE_LANGUAGES) {
+    await t.test(code, async () => {
+      const strings = statuses[code];
+      assert.ok(Array.isArray(strings) && strings.length === 7);
+      assert.ok(strings.every((text) => typeof text === "string" && text.trim()));
+      const [checking, preparing, finishing, slow, failed, reload, progress] = strings;
+      const query = new URLSearchParams({ lang: code }).toString();
+      await page.goto(`${url}?${query}`, { waitUntil: "domcontentloaded" });
+      const loader = page.locator("#manager-loading");
+      const label = loader.locator("#manager-loading-label");
+      const retry = loader.locator("#manager-loading-retry");
+      assert.equal(await page.locator("html").getAttribute("lang"), code);
+      assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
+      assert.equal(await loader.isVisible(), true);
+      assert.equal(await page.locator(".platform-shell").isVisible(), false);
+      assert.equal(await loader.locator("#manager-loading-title").textContent(), "WIFIGATE Manager");
+      assert.equal(await label.textContent(), checking);
+      assert.equal(await retry.textContent(), reload);
+      assert.equal(await loader.getByRole("progressbar", { name: progress, exact: true }).count(), 1);
+
+      const ticket = await page.evaluate(() => window.wifigateManagerLoading.begin());
+      for (const [stage, expected] of [[2, preparing], [3, finishing]]) {
+        await page.evaluate(({ ticket, stage }) => window.wifigateManagerLoading.advance(ticket, stage), { ticket, stage });
+        assert.equal(await label.textContent(), expected);
+      }
+      await page.clock.fastForward(45_000);
+      assert.equal(await label.textContent(), slow);
+      await page.evaluate(() => window.wifigateManagerLoading.fail());
+      assert.equal(await label.textContent(), failed);
+      assert.equal(await retry.textContent(), reload);
+      assert.equal(await page.locator(".platform-shell").isVisible(), false);
     });
   }
 });
