@@ -39,18 +39,6 @@ const monochrome = `
       }
     </style>`;
 
-const hostTitleOnly = `
-      #host-loading:not([data-needs-attention]) #host-loading-label {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-      #host-loading:not([data-needs-attention]) #host-loading-retry { display: none; }
-    </style>`;
-
 async function localizedScript(src, loadCopy) {
   const entries = await Promise.all(SITE_LANGUAGES.map(async ({ code }) => [
     code.toLowerCase(),
@@ -104,7 +92,7 @@ export async function renderDashboardLoading(profile, manager, host) {
     throw new Error("Missing shared dashboard loading markup");
   }
   const profileStyle = renameLoader(style).replace("    </style>", monochrome);
-  const hostStyle = renameHostLoader(style).replace("    </style>", hostTitleOnly);
+  const hostStyle = renameHostLoader(style);
   const hostTitle = "WIFIGATE HOST";
   const translations = await readJson(new URL("manager-loading-copy.json", import.meta.url));
   const [profileLoader, managerLoader, hostLoader] = await Promise.all([

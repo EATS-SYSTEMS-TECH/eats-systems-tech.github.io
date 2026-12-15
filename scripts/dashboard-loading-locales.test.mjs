@@ -121,13 +121,15 @@ for (const [workspace, title, controller] of [
       assert.equal(await label.textContent(), checking);
       assert.equal(await retry.textContent(), reload);
       assert.equal(await loader.getByRole("progressbar", { name: progress, exact: true }).count(), 1);
-      assert.equal(await label.evaluate(node => getComputedStyle(node).clipPath), workspace === "host" ? "inset(50%)" : "none");
-      assert.equal(await retry.isVisible(), workspace !== "host");
+      assert.equal(await label.isVisible(), true);
+      assert.equal(await label.evaluate(node => getComputedStyle(node).clipPath), "none");
+      assert.equal(await retry.isVisible(), true);
 
       const ticket = await page.evaluate(name => window[name].begin(), controller);
       for (const [stage, expected] of [[2, preparing], [3, finishing]]) {
         await page.evaluate(({ controller, ticket, stage }) => window[controller].advance(ticket, stage), { controller, ticket, stage });
         assert.equal(await label.textContent(), expected);
+        assert.equal(await label.isVisible(), true);
       }
       await page.clock.fastForward(45_000);
       assert.equal(await label.textContent(), slow);

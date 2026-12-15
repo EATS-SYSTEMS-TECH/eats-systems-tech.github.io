@@ -35,7 +35,10 @@ test("Host stays behind a first-paint progress bar until its bundle, access and 
     assert.equal(await shell.evaluate(node => node.inert), true);
     assert.equal(await page.locator("html").getAttribute("dir"), language === "he" ? "rtl" : "ltr");
     assert.equal(await loader.locator("#host-loading-title").textContent(), "WIFIGATE HOST");
-    assert.equal(await loader.locator("#host-loading-retry").isVisible(), false);
+    const status = loader.getByText(language === "he" ? "בודקים את החשבון וההרשאות" : "Checking your account and access", { exact: true });
+    const retry = loader.getByRole("link", { name: language === "he" ? "טעינה מחדש" : "Reload page", exact: true });
+    assert.equal(await status.isVisible(), true);
+    assert.equal(await retry.isVisible(), true);
     assert.equal(await progress.evaluate(node => getComputedStyle(node).accentColor), "rgb(20, 107, 255)");
     assert.ok((await progress.boundingBox()).height >= 34);
     const animationNames = await loader.locator(".host-loading__art").evaluate(art =>
@@ -78,7 +81,16 @@ test("an aborted Host bundle keeps the shell hidden and offers reload", async t 
     await page.getByText(language === "he" ? "לא ניתן להשלים את טעינת התצוגה. נסו לטעון מחדש." : "The workspace could not finish loading. Please reload.", { exact: true }).waitFor();
     assert.equal(await page.locator(".platform-shell").isVisible(), false);
     assert.equal(await page.locator(".platform-shell").evaluate(node => node.inert), true);
-    assert.equal(await page.locator("#host-loading a").isVisible(), true);
+    const retry = page.locator("#host-loading").getByRole("link", {
+      name: language === "he" ? "טעינה מחדש" : "Reload page", exact: true,
+    });
+    const address = page.url();
+    await Promise.all([
+      page.waitForEvent("framenavigated", frame => frame === page.mainFrame()),
+      retry.click(),
+    ]);
+    assert.equal(page.url(), address);
+    await retry.waitFor();
     assert.equal(await page.locator("#account-menu").isVisible(), false);
   });
 });
