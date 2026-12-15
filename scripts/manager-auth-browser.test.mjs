@@ -38,6 +38,17 @@ test("Manager authenticator keeps site styling, RTL, keyboard focus and formatte
       await code.waitFor({ state: "visible" });
       assert.equal(await code.evaluate((el) => document.activeElement === el), true);
       assert.equal(await code.evaluate((el) => getComputedStyle(el).direction), "ltr");
+      const cells = page.locator(".mfa-dialog__cells");
+      assert.equal(await cells.locator("> span").count(), 6);
+      assert.equal(await cells.getAttribute("aria-hidden"), "true");
+      assert.equal(await cells.evaluate((el) => getComputedStyle(el).direction), "ltr");
+      assert.equal(await code.evaluate((el) => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        return document.elementFromPoint(x + width / 2, y + height / 2) === el;
+      }), true);
+      assert.equal(await page.locator(".mfa-dialog__count").innerText(), "0 / 6");
+      assert.match(await page.getByRole("timer").innerText(), /02:00|01:59/);
+      assert.equal(await page.locator('#mfa-challenge button[type="submit"]').isDisabled(), true);
       assert.equal(await page.locator('#mfa-challenge select').isVisible(), false);
       assert.equal(await page.locator('.mfa-dialog__button--primary').evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(0, 0, 0)");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -53,12 +64,60 @@ test("Manager authenticator keeps site styling, RTL, keyboard focus and formatte
         el.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
       });
       assert.equal(await code.inputValue(), "123456");
+      assert.deepEqual(await cells.locator("> span").allTextContents(), ["1", "2", "3", "4", "5", "6"]);
+      assert.equal(await page.locator(".mfa-dialog__count").innerText(), "6 / 6");
+      assert.equal(await page.locator('#mfa-challenge button[type="submit"]').isEnabled(), true);
       // Paste prepares the code; only a deliberate submit verifies it.
       assert.equal(await page.evaluate(() => window.verifications.length), 1);
       await code.press("Enter");
       await page.locator('#mfa-challenge').waitFor({ state: "hidden" });
       assert.equal(await page.evaluate(() => window.result), "verified");
       assert.equal(await code.inputValue(), "");
+      assert.equal(await page.locator(".mfa-dialog__count").innerText(), "0 / 6");
     });
   }
+});
+
+test("the generated Hebrew sign-in dialog fits a narrow screen in dark mode", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 }, colorScheme: "dark" });
+  t.after(() => page.close());
+  const source = (await readFile(new URL("../he/login/index.html", import.meta.url), "utf8"))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  await page.route(origin + "/he/login/", (route) => route.fulfill({ contentType: "text/html; charset=utf-8", body: source }));
+  await page.route(origin + "/js/site-auth.js*", (route) => route.fulfill({
+    contentType: "application/javascript",
+    body: "export const resolveTotp = () => Promise.reject(new Error('Verification is outside this display check'));",
+  }));
+  await page.goto(origin + "/he/login/");
+  await page.evaluate(async () => {
+    const { requestMfaChallenge } = await import("/js/host-mfa-challenge.js");
+    void requestMfaChallenge({ hints: [{ factorId: "totp", uid: "fixture-factor" }] }).catch(() => {});
+  });
+  const dialog = page.locator("#mfa-challenge");
+  const code = dialog.locator("input[name=code]");
+  await code.fill("123");
+  assert.equal(await dialog.evaluate((el) => getComputedStyle(el).backgroundColor), "rgb(23, 32, 51)");
+  assert.equal(await dialog.locator(".mfa-dialog__count").innerText(), "3 / 6");
+  assert.equal(await dialog.locator(".mfa-dialog__cells").evaluate((el) => {
+    const bounds = [...el.children].map((cell) => cell.getBoundingClientRect());
+    return bounds.length === 6 && bounds[0].left >= 0 && bounds.at(-1).right <= innerWidth &&
+      bounds.every((cell, index) => index === 0 || cell.left > bounds[index - 1].right);
+  }), true);
+  assert.match(await page.getByRole("timer").innerText(), /זמן להזנת הקוד:\s+0[12]:\d{2}/);
+  assert.equal(await dialog.locator('button[type="submit"]').isDisabled(), true);
+  assert.equal(await dialog.evaluate((el) => el.scrollWidth > el.clientWidth), false);
+  await dialog.locator("[data-cancel]").click();
+  await page.evaluate(async () => {
+    const { requestMfaChallenge } = await import("/js/host-mfa-challenge.js");
+    window.result = null;
+    void requestMfaChallenge({ hints: [{ factorId: "totp", uid: "fixture-factor" }] }, {}, { timeoutMs: 1000 })
+      .catch((error) => { window.result = error.code; });
+  });
+  const restart = dialog.getByRole("button", { name: "התחלת אימות חדש" });
+  await restart.waitFor();
+  assert.equal(await code.isDisabled(), true);
+  assert.equal(await restart.isEnabled(), true);
+  await restart.click();
+  assert.equal(await page.evaluate(() => window.result), "mfa-restart-required");
 });
