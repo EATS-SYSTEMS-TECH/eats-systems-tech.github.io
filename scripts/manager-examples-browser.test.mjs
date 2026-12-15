@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { startSite, scenario } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForManagerStartup } from "./platform-test-fixtures.mjs";
 import { parseManagerCsv } from "../js/manager-csv.js";
 
 test("Manager example gate, Dual Control and group use real workspace controls without physical access", async (t) => {
@@ -38,6 +38,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           });
         });
         await page.goto(origin + "/dashboard/manager/?lang=" + language);
+        await waitForManagerStartup(page);
         const reject = page.locator("[data-cookie-reject]");
         if (await reject.isVisible()) await reject.click();
         const nav = page.locator(".manager-nav"),

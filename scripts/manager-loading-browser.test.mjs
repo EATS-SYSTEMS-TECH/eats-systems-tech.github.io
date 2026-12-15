@@ -6,6 +6,35 @@ import { startSite, scenario } from "./platform-test-fixtures.mjs";
 const hold = () => { let release; const promise = new Promise(resolve => { release = resolve; }); return { promise, release }; };
 const profile = { role: "user", personalRole: "user", account: { id: "fixture-account" }, organizations: [] };
 
+function sampleSweep(art, phases, resume = true) {
+  return art.evaluate(async (node, { phases, resume }) => {
+    const runner = node.querySelector(".manager-loading__signal-runner");
+    const gate = node.querySelector(".manager-loading__gate-leaf");
+    const barrier = node.querySelector(".manager-loading__barrier-arm");
+    const stations = [...node.querySelectorAll(".manager-loading__stations svg")];
+    const animations = node.getAnimations({ subtree: true });
+    const center = element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.x + bounds.width / 2;
+    };
+    for (const animation of animations) animation.pause();
+    await Promise.all(animations.map(animation => animation.ready));
+    const samples = phases.map(phase => {
+      for (const animation of animations) animation.currentTime = phase * animation.effect.getTiming().duration;
+      return {
+        signal: center(runner.querySelector("circle")),
+        stations: stations.map(center),
+        gate: new DOMMatrixReadOnly(getComputedStyle(gate).transform).a,
+        barrier: new DOMMatrixReadOnly(getComputedStyle(barrier).transform).b,
+        windows: Number(getComputedStyle(node.querySelector(".manager-loading__windows")).opacity),
+        screen: Number(getComputedStyle(node.querySelector(".manager-loading__screen-light")).fillOpacity),
+      };
+    });
+    if (resume) for (const animation of animations) animation.play();
+    return samples;
+  }, { phases, resume });
+}
+
 test("the first connection popup waits for cold styles instead of opening unstyled above the page loader", async t => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, { manager: "active" });
@@ -57,28 +86,27 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     assert.ok(bar && bar.width >= (width < 500 ? 300 : 560) && bar.height >= 18);
     assert.ok(bar.x >= 0 && bar.x + bar.width <= width);
     assert.equal(await progress.evaluate(node => getComputedStyle(node).direction), language === "he" ? "rtl" : "ltr");
+    assert.equal(await progress.getAttribute("value"), "1");
+    const art = loader.locator(".manager-loading__art");
+    const [firstStage] = await sampleSweep(art, [.49]);
+    assert.equal(firstStage.barrier, 0, "the signal cannot lift a barrier outside the filled region");
     bundle.release();
     await reachedIdentity.promise;
     assert.equal(await loader.isVisible(), true);
     assert.equal(await progress.getAttribute("value"), "2");
     const signalLane = loader.locator(".manager-loading__signal-lane");
-    const lane = await signalLane.boundingBox();
-    assert.ok(lane && Math.abs(lane.width - bar.width / 2) < 1);
-    assert.equal(Math.round(lane.x), Math.round(language === "he" ? bar.x + bar.width / 2 : bar.x));
-    const runner = signalLane.locator(".manager-loading__signal-runner");
-    const moving = await runner.evaluate(async (node) => {
-      const animation = node.getAnimations()[0];
-      if (!animation) return null;
-      animation.pause();
-      await animation.ready;
-      animation.currentTime = 450;
-      const first = node.getBoundingClientRect().x;
-      animation.currentTime = 1050;
-      const second = node.getBoundingClientRect().x;
-      animation.play();
-      return { first, second };
-    });
-    assert.ok(moving && (language === "he" ? moving.first > moving.second : moving.first < moving.second));
+    assert.equal(await signalLane.evaluate(node => getComputedStyle(node).clipPath),
+      language === "he" ? "inset(0px 0px 0px 50%)" : "inset(0px 50% 0px 0px)");
+    const [atGate, afterGate, atBarrier, afterBarrier, end] = await sampleSweep(art, [.125, .28, .375, .55, .95]);
+    assert.ok(Math.abs(atGate.signal - atGate.stations[0]) < 1, "the signal reaches the gate at its opening cue");
+    assert.ok(Math.abs(atBarrier.signal - atBarrier.stations[1]) < 1, "the signal reaches the barrier at its opening cue");
+    assert.equal(atGate.gate, 1);
+    assert.ok(afterGate.gate < .4);
+    assert.ok(Math.abs(atBarrier.barrier) < .001);
+    assert.ok(afterBarrier.barrier < -.6);
+    assert.equal(end.gate, 1);
+    assert.equal(end.barrier, 0);
+    assert.equal(end.screen, 0);
     assert.equal(await progress.getAttribute("value"), "2", "decoration cannot advance the loading stage");
     identity.release();
     await reachedInventory.promise;
@@ -86,10 +114,19 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     assert.equal(await shell.isVisible(), false, "a half-built workspace is never exposed");
     if (process.env.MANAGER_LOADING_SCREENSHOTS) {
       await mkdir(process.env.MANAGER_LOADING_SCREENSHOTS, { recursive: true });
+      await sampleSweep(art, [.48], false);
       await page.screenshot({ path: `${process.env.MANAGER_LOADING_SCREENSHOTS}/loading-${language}-${width}.png` });
     }
+    await art.evaluate(node => { for (const animation of node.getAnimations({ subtree: true })) animation.finish(); });
     inventory.release();
+    await page.waitForFunction(() => document.querySelector("#manager-loading-progress").value === 4);
+    assert.equal(await art.locator(".manager-loading__signal-runner").evaluate(node => node.getAnimations()[0].playState), "running");
+    const [atBuilding, afterBuilding] = await sampleSweep(art, [.625, .74]);
+    assert.ok(Math.abs(atBuilding.signal - atBuilding.stations[2]) < 1);
+    assert.equal(atBuilding.windows, .55);
+    assert.equal(afterBuilding.windows, 1);
     await loader.waitFor({ state: "hidden" });
+    assert.ok(await page.evaluate(() => performance.now()) >= 7000, "a successful initial load is visible for at least seven seconds");
     assert.equal(await shell.isVisible(), true);
     assert.equal(await shell.evaluate(node => node.inert), false);
     assert.equal(await shell.getAttribute("aria-busy"), "false");
@@ -100,6 +137,34 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     if (process.env.MANAGER_LOADING_SCREENSHOTS)
       await page.screenshot({ path: `${process.env.MANAGER_LOADING_SCREENSHOTS}/ready-${language}-${width}.png` });
   });
+});
+
+test("Manager's seven-second startup deadline does not restart after sign-in", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { manager: "active" });
+  const bundle = hold();
+  t.after(() => { bundle.release(); return context.close(); });
+  await context.route("**/js/platform-dashboard.bundle.js?*", async route => { await bundle.promise; await route.continue(); });
+  await page.goto(origin + "/dashboard/manager/?lang=he", { waitUntil: "commit" });
+  const loader = page.locator("#manager-loading");
+  await loader.waitFor({ state: "visible" });
+  await page.evaluate(() => window.wifigateManagerLoading.whenStyled());
+  await page.waitForFunction(() => performance.now() >= 4000);
+  await page.evaluate(() => {
+    const loading = window.wifigateManagerLoading;
+    window.revealTime = loading.finish(loading.begin()).then(() => performance.now());
+  });
+  const art = loader.locator(".manager-loading__art");
+  const [atScreen, afterScreen] = await sampleSweep(art, [.875, .94]);
+  assert.ok(Math.abs(atScreen.signal - atScreen.stations[3]) < 1);
+  assert.ok(atScreen.screen < .001);
+  assert.equal(afterScreen.screen, 1);
+  assert.equal(await loader.isVisible(), true);
+  assert.equal(await page.locator(".platform-shell").evaluate(node => node.inert), true);
+  await loader.waitFor({ state: "hidden", timeout: 6000 });
+  assert.ok(await page.evaluate(() => window.revealTime) >= 7000);
+  assert.equal(await loader.isVisible(), false);
+  assert.equal(await page.locator(".platform-shell").evaluate(node => node.inert), false);
 });
 
 test("Manager renders an actionable access error and can retry without exposing an intermediate shell", async t => {
@@ -129,12 +194,12 @@ test("the decorative signal respects system and site motion preferences", async 
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(origin + "/dashboard/manager/?lang=he", { waitUntil: "commit" });
-  const runner = page.locator(".manager-loading__signal-runner");
-  assert.equal(await runner.evaluate(node => node.getAnimations().length), 0);
+  const art = page.locator(".manager-loading__art");
+  assert.equal(await art.evaluate(node => node.getAnimations({ subtree: true }).length), 0);
   assert.equal(await page.locator("#manager-loading-progress").isVisible(), true);
   await page.evaluate(() => document.documentElement.classList.add("a11y-reduced-motion"));
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  assert.equal(await runner.evaluate(node => node.getAnimations().length), 0);
+  assert.equal(await art.evaluate(node => node.getAnimations({ subtree: true }).length), 0);
 });
 
 test("a failed dashboard stylesheet keeps the unfinished Manager hidden and offers reload", async t => {

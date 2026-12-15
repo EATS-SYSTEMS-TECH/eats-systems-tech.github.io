@@ -55,6 +55,11 @@ export async function startSite(t) {
   return { origin: `http://127.0.0.1:${server.address().port}`, browser };
 }
 
+export function waitForManagerStartup(page) {
+  // The first-paint loader holds the shell for at least seven seconds.
+  return page.locator(".platform-shell").waitFor({ timeout: 12_000 });
+}
+
 export function fixtureProfile(state) {
   const host =
     state.host === "active" && state.admin && !state.verified

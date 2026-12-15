@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startSite, scenario } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForManagerStartup } from "./platform-test-fixtures.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
 const estimate = (amounts, quantities) => ({kind: "monthly-estimate", currency: "USD", monthlyCents: amounts.reduce((a,b) => a+b,0), lines: Object.fromEntries(["gates", "dualControls", "groups", "organizations"].map((key,i) => [key,{amountCents: amounts[i], quantity: quantities[i]}]))});
@@ -127,6 +127,7 @@ test("profile and Manager share one header and identify the current page in both
       await page.locator("#product-switcher-button").click();
       await page.locator('[data-product-option="manager"]').click();
       await page.waitForURL(origin + "/dashboard/manager/" + query);
+      await waitForManagerStartup(page);
       await page.locator("#product-switcher-button").click();
       assert.deepEqual(await appearance(), profileAppearance);
       assert.equal(await currentMarker.count(), 1);
@@ -233,6 +234,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             await page.goto(
               origin + `/dashboard/${product ? product + "/" : ""}` + query,
             );
+            if (product === "manager") await waitForManagerStartup(page);
             await page.locator("#product-switcher-button").waitFor();
             const reject = page.locator("[data-cookie-reject]");
             if (await reject.isVisible()) await reject.click();
