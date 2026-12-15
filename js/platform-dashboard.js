@@ -71,6 +71,7 @@ const copy = platformText(language);
 const dashboardProductIds = visibleProductIds.filter(
   (id) => id !== "host" || !isPageHidden("wifigate-host"),
 );
+const businessPlanOrder = ["manager", "pay", "host"];
 const managementPage = document.body.dataset.platformView === "management";
 const payManagementPage = selectedProduct === "pay" && document.body.dataset.payView === "management";
 // WIFIGATE Reservations: a Founder page of its own, apart from the
@@ -409,10 +410,18 @@ function productIcon(id) {
   return frame;
 }
 
+function profilePlanIds() {
+  if (!identity.user.emailVerified) return [];
+  if (identity.platformRole === "admin") return businessPlanOrder;
+  return businessPlanOrder.filter((id) => ["active", "mfa-required"].includes(identity.products[id].state));
+}
+
 function renderProducts() {
   const profile = $("#profile-subscriptions");
-  const tiles = dashboardProductIds.map((id) => {
-    const state = identity.products[id].state;
+  const plans = profile ? profilePlanIds() : dashboardProductIds;
+  const tiles = plans.map((id) => {
+    const workspaceAvailable = visibleProductIds.includes(id);
+    const state = workspaceAvailable ? identity.products[id].state : "unavailable";
     const tile = document.createElement("article");
     tile.className = "product-tile";
     tile.dataset.product = id;
@@ -439,18 +448,17 @@ function renderProducts() {
     actions.className = "product-actions";
     const guidance = document.createElement("p");
     guidance.className = "product-guidance";
-    guidance.textContent =
-      state === "mfa-required"
-        ? identity.mfa.enrolled
-          ? copy.verifyDetail
-          : copy.setupDetail
-        : ({
-            active: copy.readyDetail,
-            "no-plan": copy.planDetail,
-            pending: invited ? copy[`${id}PendingDetail`] : copy.pendingDetail,
-            blocked: copy.blockedDetail,
-            unavailable: copy.unavailableDetail,
-          }[state] ?? "");
+    guidance.textContent = {
+      active: copy.readyDetail,
+      "no-plan": copy.planDetail,
+      pending: invited ? copy[`${id}PendingDetail`] : copy.pendingDetail,
+      blocked: copy.blockedDetail,
+      "mfa-required": identity.mfa.enrolled ? copy.verifyDetail : copy.setupDetail,
+      unavailable: workspaceAvailable ? copy.unavailableDetail : pageText(
+        "סביבת העבודה הזו עדיין אינה זמינה באתר.",
+        "This workspace is not available on the website yet.",
+      ),
+    }[state] ?? "";
     const open = canOpenProduct(identity, id)
       ? link(copy.open, productLink(id, language))
       : Object.assign(document.createElement("button"), {
@@ -462,14 +470,13 @@ function renderProducts() {
         });
     const informationUrl = id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
     const prefix = localePrefix(language);
-    actions.append(
-      open,
-      link(copy.learn, prefix + informationUrl, true),
-      link(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch", true),
-    );
+    actions.append(open);
+    if (id !== "host" || !isPageHidden("wifigate-host"))
+      actions.append(link(copy.learn, prefix + informationUrl, true));
+    actions.append(link(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch", true));
     const recovery = document.createElement("div");
     recovery.className = "product-recovery";
-    if (state === "unavailable")
+    if (state === "unavailable" && workspaceAvailable)
       recovery.append(actionButton(copy.retry, () => void refresh()));
     if (state === "mfa-required") {
       recovery.append(
@@ -511,10 +518,10 @@ function renderProducts() {
     return tile;
   });
   $("#product-grid").replaceChildren(...tiles);
-  $("#product-grid").hidden = false;
+  $("#product-grid").hidden = tiles.length === 0;
   if (profile) {
-    renderSubscriptionPreview();
-    profile.hidden = false;
+    renderSubscriptionPreview(plans);
+    profile.hidden = tiles.length === 0;
   }
   $("#platform-retry").hidden = false;
   $("#platform-retry").textContent = copy.refresh;
@@ -794,9 +801,7 @@ function renderProfileDetails() {
   const details = $("#profile-details");
   if (!details) return;
   details.replaceChildren();
-  const activeSubscriptions = dashboardProductIds
-    .filter((id) => ["active", "mfa-required"].includes(identity.products[id].state))
-    .map((id) => ({ host: "Host", pay: "Pay", manager: "Manager" })[id]);
+  const activeSubscriptions = profilePlanIds().map((id) => id[0].toUpperCase() + id.slice(1));
   const accountDate = (value) => {
     const timestamp = typeof value === "string" ? Date.parse(value) : NaN;
     return Number.isFinite(timestamp)
@@ -924,9 +929,9 @@ function pricingExplanation(product, category) {
     : " Full-month estimate in USD before tax; no payment is collected here.");
 }
 
-function renderSubscriptionPreview() {
+function renderSubscriptionPreview(plans) {
   // Server estimates use owned, deduplicated physical gates; Pay is revenue only.
-  for (const id of dashboardProductIds) {
+  for (const id of plans) {
     const card = $(`#product-grid [data-product="${id}"]`);
     const pricing = card.querySelector(".profile-plan-pricing");
     card.dataset.subscription = id;
@@ -1033,10 +1038,10 @@ function renderSubscriptionPreview() {
     }
   }
   const total = $("#profile-subscription-total");
-  total.parentElement.hidden = dashboardProductIds.filter((id) => id !== "pay").length < 2;
+  total.parentElement.hidden = plans.filter((id) => id !== "pay").length < 2;
   total.textContent = identity.platformRole === "admin"
     ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder")
-    : monthlyTotal(identity.products, language, dashboardProductIds);
+    : monthlyTotal(identity.products, language, plans);
 }
 
 // Account deletion: a preview of what is cancelled and closed, the account

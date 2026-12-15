@@ -5,75 +5,113 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const estimate = (amounts, quantities) => ({kind: "monthly-estimate", currency: "USD", monthlyCents: amounts.reduce((a,b) => a+b,0), lines: Object.fromEntries(["gates", "dualControls", "groups", "organizations"].map((key,i) => [key,{amountCents: amounts[i], quantity: quantities[i]}]))});
 
-test("the profile follows the Host visibility switch without blocking the direct workspace", async (t) => {
+test("regular profiles list only products with access and update when permissions change", async (t) => {
   const { origin, browser } = await startSite(t);
   const hostHidden = isPageHidden("wifigate-host");
-  const listed = hostHidden ? ["manager"] : ["host", "manager"];
+  const navigationProducts = hostHidden ? ["manager"] : ["host", "manager"];
   for (const language of ["he", "en"]) {
-    for (const host of ["active", "pending", "no-plan"]) {
-      await t.test(`${language} ${host}`, async (t) => {
-        const fixture = await scenario(browser, {
-          host,
-          hostRole: host === "pending" ? null : undefined,
-          invited: host === "pending",
-          manager: "active",
-          managerRole: "user",
-          enrolled: true,
-          verified: true,
-          viewport: { width: 390, height: 1000 },
-          productFinancials: {
-            host: estimate([600, 0, 0, 0], [1, 0, 0, 0]),
-            manager: estimate([190, 0, 0, 0], [1, 0, 0, 0]),
-          },
-        });
-        t.after(() => fixture.context.close());
-        const { page } = fixture;
-        page.setDefaultTimeout(8000);
-        const query = `?lang=${language}`;
-        await page.goto(origin + "/dashboard/" + query + "&product=host");
-        await waitForDashboardStartup(page);
-        await page.locator(".product-tile").first().waitFor();
-        assert.deepEqual(
-          await page.locator(".product-tile").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.product)),
-          listed,
-        );
-        const accessLabel = language === "he" ? "גישה פעילה למוצרים" : "Active product access";
-        const access = page.locator("#profile-details > div").filter({
-          has: page.getByText(accessLabel, { exact: true }),
-        });
-        assert.equal(await access.locator("dd").innerText(), !hostHidden && host === "active" ? "Host, Manager" : "Manager");
-        const total = !hostHidden && host === "active" ? 7.9 : 1.9;
-        const expectedTotal = new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB", {
-          style: "currency",
-          currency: "USD",
-        }).format(total);
-        assert.equal(await page.locator("#profile-subscription-total").textContent(), expectedTotal);
-        assert.equal(await page.locator(".profile-subscription-total").isVisible(), !hostHidden);
-        const manager = page.locator('.product-tile[data-product="manager"]');
-        assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
-        assert.equal(await manager.locator(".product-description").isVisible(), true);
-        assert.equal(await manager.locator(".profile-plan-pricing table").isVisible(), true);
-        await page.locator("#product-switcher-button").click();
-        assert.deepEqual(
-          await page.locator("[data-product-option]").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
-          listed,
-        );
-        await page.keyboard.press("Escape");
-        await page.locator("[data-role-guide=open]").click();
-        assert.deepEqual(
-          await page.locator(".role-guide__tab").evaluateAll((tabs) => tabs.map((tab) => tab.dataset.product)),
-          listed,
-        );
-        assert.equal(await page.locator(".role-guide").getAttribute("data-product"), listed[0]);
-        if (host === "active" || host === "pending") {
-          await page.goto(origin + "/dashboard/host/" + query);
-          await page.locator(host === "pending" ? ".join-card" : "#host-management").waitFor({ state: "attached" });
-          await page.locator("#product-switcher-button[data-current-product=host]").waitFor();
-        }
-        assert.deepEqual(fixture.errors, []);
+    await t.test(language, async (t) => {
+      const fixture = await scenario(browser, {
+        host: "pending",
+        hostRole: null,
+        invited: true,
+        pay: "no-plan",
+        manager: "active",
+        managerRole: "admin",
+        enrolled: true,
+        verified: true,
+        viewport: { width: 390, height: 1000 },
+        productFinancials: {
+          host: estimate([600, 0, 0, 0], [1, 0, 0, 0]),
+          manager: estimate([190, 0, 0, 0], [1, 0, 0, 0]),
+        },
       });
-    }
+      t.after(() => fixture.context.close());
+      const { page, state } = fixture;
+      page.setDefaultTimeout(8000);
+      await page.goto(origin + `/dashboard/?lang=${language}&product=host`);
+      await waitForDashboardStartup(page);
+      const accessLabel = language === "he" ? "גישה פעילה למוצרים" : "Active product access";
+      const access = page.locator("#profile-details > div").filter({
+        has: page.getByText(accessLabel, { exact: true }),
+      });
+      const expectProducts = async (ids, summary) => {
+        await page.waitForFunction((expected) =>
+          [...document.querySelectorAll("#product-grid .product-tile")]
+            .map((tile) => tile.dataset.product).join(",") === expected.join(","),
+          ids,
+        );
+        assert.equal(await access.locator("dd").innerText(), summary);
+      };
+      await expectProducts(["manager"], "Manager");
+      assert.equal(await page.locator(".dashboard-founder-tag, .platform-management-entry:visible").count(), 0);
+      assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
+      const manager = page.locator('.product-tile[data-product="manager"]');
+      assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
+      assert.equal(await manager.locator(".profile-plan-pricing table").isVisible(), true);
+
+      await page.locator("#product-switcher-button").click();
+      assert.deepEqual(
+        await page.locator("[data-product-option]").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
+        navigationProducts,
+      );
+      await page.keyboard.press("Escape");
+      await page.locator("[data-role-guide=open]").click();
+      assert.deepEqual(
+        await page.locator(".role-guide__tab").evaluateAll((tabs) => tabs.map((tab) => tab.dataset.product)),
+        navigationProducts,
+      );
+      await page.keyboard.press("Escape");
+
+      Object.assign(state, { host: "active", hostRole: "user", pay: "active" });
+      await page.locator("#platform-retry").click();
+      await expectProducts(["manager", "pay", "host"], "Manager, Pay, Host");
+      const host = page.locator('.product-tile[data-product="host"]');
+      const pay = page.locator('.product-tile[data-product="pay"]');
+      assert.equal(await pay.getAttribute("data-state"), "unavailable");
+      assert.equal(await pay.locator("button.product-open").isDisabled(), true);
+      assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
+      assert.equal(await pay.locator(".product-guidance").innerText(), language === "he"
+        ? "סביבת העבודה הזו עדיין אינה זמינה באתר."
+        : "This workspace is not available on the website yet.");
+      const hostPath = "/dashboard/host/" + (language === "he" ? "?lang=he" : "");
+      assert.equal(await host.locator(`a[href="${hostPath}"]`).count(), 1);
+      if (hostHidden) assert.equal(await host.locator('a[href*="/automation/"], a[href*="/wifigate-host/"]').count(), 0);
+      const expectedTotal = new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB", {
+        style: "currency",
+        currency: "USD",
+      }).format(7.9);
+      assert.equal(await page.locator("#profile-subscription-total").textContent(), expectedTotal);
+      assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
+
+      Object.assign(state, { host: "blocked", pay: "unavailable", manager: "mfa-required", verified: false });
+      await page.locator("#platform-retry").click();
+      await expectProducts(["manager"], "Manager");
+      assert.equal(await manager.getAttribute("data-state"), "mfa-required");
+      assert.equal(await manager.locator("button.product-open").isDisabled(), true);
+      assert.equal(await manager.locator(".product-recovery button").isVisible(), true);
+      assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
+      assert.deepEqual(fixture.errors, []);
+    });
   }
+});
+
+test("Factory-only profiles do not show an empty business plans section", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const fixture = await scenario(browser, {
+    host: "no-plan", pay: "no-plan", manager: "no-plan",
+    factoryAccess: true, enrolled: true, verified: true,
+  });
+  t.after(() => fixture.context.close());
+  const { page } = fixture;
+  await page.goto(origin + "/dashboard/");
+  await waitForDashboardStartup(page);
+  assert.equal(await page.locator("#profile-factory").isVisible(), true);
+  assert.equal(await page.locator("#platform-account-panel").isVisible(), true);
+  assert.equal(await page.locator("#profile-subscriptions").isVisible(), false);
+  assert.equal(await page.locator("#product-grid .product-tile").count(), 0);
+  assert.equal(await page.locator(".dashboard-founder-tag").count(), 0);
+  assert.deepEqual(fixture.errors, []);
 });
 
 test("profile and Manager share one header and identify the current page in both menus", async (t) => {
@@ -81,6 +119,7 @@ test("profile and Manager share one header and identify the current page in both
   for (const [language, width] of [["he", 320], ["en", 1440]]) {
     await t.test(`${language} at ${width}px`, async (t) => {
       const { context, page, errors } = await scenario(browser, {
+        host: "no-plan",
         manager: "active",
         managerRole: "admin",
         enrolled: true,
@@ -144,7 +183,7 @@ test("profile and Manager share one header and identify the current page in both
   }
 });
 
-test("Independent subscription owners display WIFIGATE User; product-only access never grants global admin", async (t) => {
+test("product-only access does not give an account the Founder role", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["he", "en"]) for (const product of ["host", "pay", "manager"]) {
     await t.test(`${language} ${product}`, async (t) => {
@@ -161,13 +200,16 @@ test("Independent subscription owners display WIFIGATE User; product-only access
       const page = fixture.page;
       await page.goto(origin + "/dashboard/" + (language === "he" ? "?lang=he" : ""));
       const details = page.locator("#profile-details");
-      const accountRole = product === "pay" ? (language === "he" ? "חשבון ללא מנוי פעיל" : "Account without an active subscription") : "WIFIGATE User";
+      const accountRole = product === "pay"
+        ? (language === "he" ? "חשבון ללא מנוי פעיל" : "Account without an active subscription")
+        : (language === "he" ? "משתמש" : "User");
       await details.getByText(accountRole, { exact: true }).waitFor();
-      assert.equal(await details.getByText("WIFIGATE Admin", { exact: true }).count(), 0);
+      assert.equal(await details.getByText(language === "he" ? "מייסד" : "Founder", { exact: true }).count(), 0);
       assert.equal(await details.locator("dt").first().textContent(), language === "he" ? "תפקיד בחשבון WIFIGATE" : "WIFIGATE account role");
       assert.equal(await details.getByText(accountRole, { exact: true }).getAttribute("dir"), "auto");
       const subscriptions = details.locator('div').filter({has:page.getByText(language === "he" ? "גישה פעילה למוצרים" : "Active product access",{exact:true})});
       assert.equal(await subscriptions.locator('dd').innerText(), {host:'Host',pay:'Pay',manager:'Manager'}[product]);
+      assert.deepEqual(await page.locator("#product-grid .product-tile").evaluateAll((cards) => cards.map((card) => card.dataset.product)), [product]);
       assert.equal(await page.locator(".platform-management-entry:visible").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.DASHBOARD_PREVIEW_DIR) await page.screenshot({ path: `${process.env.DASHBOARD_PREVIEW_DIR}/account-role-${language}-${product}.png`, fullPage: true });
@@ -449,9 +491,11 @@ test("every dashboard shares a flag selector and profile entry into My profile",
                   assert.equal(await bubble.isVisible(), false);
                 }
               }
-              assert.equal(await card.locator(".product-actions a").count(), 3);
-              assert.equal(await card.locator(".product-actions > *").count(), 3);
-              assert.equal(await card.locator(".product-actions > button").count(), 0);
+              const actionCount = productId === "host" && isPageHidden("wifigate-host") ? 2 : 3;
+              const disabledCount = productId === "pay" ? 1 : 0;
+              assert.equal(await card.locator(".product-actions a").count(), actionCount - disabledCount);
+              assert.equal(await card.locator(".product-actions > *").count(), actionCount);
+              assert.equal(await card.locator(".product-actions > button:disabled").count(), disabledCount);
               assert.equal(await card.locator("[data-personal-cost]").count(), productId === "pay" ? 0 : 3);
               assert.equal(await card.locator(".product-actions > :first-child").textContent(), language === "he" ? "פתיחה" : "Open");
             }
@@ -475,26 +519,51 @@ test("every dashboard shares a flag selector and profile entry into My profile",
 });
 
 
-test("modern product cards preserve readable identities and inactive Pay access across phone, tablet and desktop", async (t) => {
-  const {origin,browser} = await startSite(t);
-  for (const language of ['he','en']) for (const width of [320,768,1440]) await t.test(`${language} ${width}px`,async(t) => {
-    const fixture = await scenario(browser, {admin:true,enrolled:true,verified:true,manager:'active',pay:'no-plan',viewport:{width,height:1000},productFinancials:{host:estimate([0,0,0,0],[0,0,0,0]),manager:estimate([0,0,0,0],[0,0,0,0])}});
-    t.after(()=>fixture.context.close());
-    const page = fixture.page;
-    await page.goto(origin + '/dashboard/' + (language === 'he' ? '?lang=he' : ''));
-    await page.locator('.profile-product-header').last().waitFor();
-    for (const id of ['host','pay','manager']) {
-      const card = page.locator(`#profile-subscriptions [data-product="${id}"]`);
-      await card.getByRole('heading',{name:`WIFIGATE ${id[0].toUpperCase()+id.slice(1)}`,exact:true}).waitFor();
-      assert.equal(await card.locator('.profile-product-identity .product-icon svg').count(),1);
-      assert.equal(await card.locator('.profile-product-header .product-state').isVisible(),true);
-      assert.equal(await card.evaluate(el=>el.scrollWidth <= el.clientWidth),true);
-    }
-    assert.equal(await page.locator('[data-product="pay"] .product-open').isDisabled(),true);
-    assert.equal(await page.locator('[data-product="host"] .product-actions a').count(),3);
-    assert.equal(await page.locator('[data-product="manager"] .product-actions a').count(),3);
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true);
-    if (process.env.DASHBOARD_PREVIEW_DIR) await page.screenshot({path:`${process.env.DASHBOARD_PREVIEW_DIR}/modern-products-${language}-${width}.png`,fullPage:true});
-    assert.deepEqual(fixture.errors,[]);
-  });
+test("Founders see Manager, Pay and Host in order on phones, tablets and desktop", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const language of ["he", "en"]) for (const width of [320, 768, 1440]) {
+    await t.test(`${language} ${width}px`, async (t) => {
+      const hostState = width === 768 ? "no-plan" : "active";
+      const fixture = await scenario(browser, {
+        admin: true, platformRole: "admin", enrolled: true, verified: true,
+        host: hostState, manager: "active", pay: "active",
+        viewport: { width, height: 1000 },
+      });
+      t.after(() => fixture.context.close());
+      const { page } = fixture;
+      const query = language === "he" ? "?lang=he" : "";
+      await page.goto(origin + "/dashboard/" + query);
+      await waitForDashboardStartup(page);
+      const cards = page.locator("#profile-subscriptions .product-tile");
+      assert.deepEqual(await cards.evaluateAll((nodes) => nodes.map((node) => node.dataset.product)), ["manager", "pay", "host"]);
+      for (const [index, title] of ["WIFIGATE Manager", "WIFIGATE Pay", "WIFIGATE Host"].entries()) {
+        const card = cards.nth(index);
+        assert.equal(await card.getByRole("heading", { name: title, exact: true }).isVisible(), true);
+        assert.equal(await card.locator(".profile-product-identity .product-icon svg").count(), 1);
+        assert.equal(await card.locator(".profile-product-header .product-state").isVisible(), true);
+        assert.equal(await card.evaluate((el) => el.scrollWidth <= el.clientWidth), true);
+      }
+      assert.equal(await page.locator(".dashboard-founder-tag").isVisible(), true);
+      const access = page.locator("#profile-details > div").filter({
+        has: page.getByText(language === "he" ? "גישה פעילה למוצרים" : "Active product access", { exact: true }),
+      });
+      assert.equal(await access.locator("dd").innerText(), "Manager, Pay, Host");
+      const pay = cards.nth(1);
+      const host = cards.nth(2);
+      assert.equal(await pay.getAttribute("data-state"), "unavailable");
+      assert.equal(await pay.locator("button.product-open").isDisabled(), true);
+      assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
+      assert.equal(await host.getAttribute("data-state"), hostState);
+      if (hostState === "active") {
+        assert.equal(await host.locator(`a[href="/dashboard/host/${query}"]`).count(), 1);
+      } else {
+        assert.equal(await host.locator("button.product-open").isDisabled(), true);
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (process.env.DASHBOARD_PREVIEW_DIR) {
+        await page.screenshot({ path: `${process.env.DASHBOARD_PREVIEW_DIR}/modern-products-${language}-${width}.png`, fullPage: true });
+      }
+      assert.deepEqual(fixture.errors, []);
+    });
+  }
 });

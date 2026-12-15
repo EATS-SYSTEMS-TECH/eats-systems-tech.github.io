@@ -417,7 +417,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
   );
 
   await t.test(
-    "English and Hebrew profile workspace lists keep product order and use GET after the explicit login check",
+    "English and Hebrew profiles list only entitled workspaces and use GET after the explicit login check",
     async () => {
       for (const mobile of [false, true]) {
         const fixture = await scenario(browser, {
@@ -432,20 +432,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           await fixture.page
             .locator(".product-tile")
             .evaluateAll((tiles) => tiles.map((tile) => tile.dataset.product)),
-          ["host", "pay", "manager"],
-        );
-        const positions = await fixture.page
-          .locator(".product-tile")
-          .evaluateAll((tiles) =>
-            tiles.map((tile) => ({
-              left: tile.getBoundingClientRect().left,
-              top: tile.getBoundingClientRect().top,
-            })),
-          );
-        const axis = mobile ? "top" : "left";
-        assert.ok(
-          positions[0][axis] < positions[1][axis] &&
-            positions[1][axis] < positions[2][axis],
+          ["host"],
         );
         assert.equal(
           await fixture.page.locator("html").getAttribute("dir"),
@@ -458,7 +445,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           true,
         );
         assert.equal(await fixture.page.locator('[data-product="host"] a[href^="/dashboard/host/"]').count(), 1);
-        assert.equal(await fixture.page.locator('[data-product="host"] .product-actions a').count(), 3);
+        assert.equal(await fixture.page.locator('[data-product="host"] .product-actions a').count(), isPageHidden("wifigate-host") ? 2 : 3);
         assert.equal(
           fixture.calls.filter((call) => call.path === "/api/v1/users/me")
             .length,
@@ -1399,13 +1386,9 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         t.after(() => fixture.context.close());
         const page = fixture.page;
         await page.goto(origin + "/dashboard/" + (mobile ? "?lang=he" : ""));
-        const tile = page.locator('.product-tile[data-product="host"]');
-        await tile.waitFor();
-        assert.equal(await tile.getAttribute("data-state"), "pending");
-        assert.equal(await tile.locator(".product-actions > button").count(), 0);
-        await page.locator("#product-switcher-button").click();
-        await page.locator('[data-product-option="host"]').click();
-        await page.waitForURL(
+        await waitForDashboardStartup(page);
+        assert.equal(await page.locator('.product-tile[data-product="host"]').count(), 0);
+        await page.goto(
           origin + "/dashboard/host/" + (mobile ? "?lang=he" : ""),
         );
         await page.locator("#dashboard-content").waitFor({ state: "visible" });
