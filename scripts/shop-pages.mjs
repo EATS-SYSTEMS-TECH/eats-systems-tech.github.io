@@ -196,7 +196,7 @@ const COPY = {
     featureShutter2: "מנהלים את התריסים באותה אפליקציה עם שאר מערכות WIFIGATE של העסק.",
     compatibilityText: "הבקר מותקן לצד מערכת בקרה קיימת ותואמת. צרו קשר עם הצוות כדי לבדוק התאמה להתקנה שלכם.",
     shutterCompatibility: "מיועד לתריסי גלילה חשמליים בעסקים ובתעשייה, בהתקנה בתוך העסק. צרו קשר עם הצוות כדי לבדוק התאמה לתריס ולהתקנה שלכם.",
-    unavailableText: "מוסיפים את המוצר לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות חוזר אליכם שם לתאם מחיר, התקנה ומשלוח.",
+    unavailableText: "מוסיפים את המוצר לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות חוזר אליכם שם לתאם מחיר ומשלוח.",
     factUse: "מתאים ל", shutterUseValue: "תריסי גלילה בעסקים ובתעשייה",
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולים לעסקים",

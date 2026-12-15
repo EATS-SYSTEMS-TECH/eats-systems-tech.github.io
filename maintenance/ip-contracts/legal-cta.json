@@ -174,7 +174,7 @@
     }
   },
   "originalDataSha256": "6e0ddc1a03507638cf97abb6df750bcb353bc68e2c37e01116fd255e54d34413",
-  "replacementDataSha256": "cb172b750aae998d15b821fdfb26abd0c7c76422e89dba728903198bc44321a1",
+  "replacementDataSha256": "e185df0ca99e51d0fc0e6e3c3a45501486a8999919aab9cf4ef511346db9420b",
   "normalizedBundles": {
     "privacy-policy": {
       "en": "358f5c1d47c1f5c8a7822c601e7d1eb2aea67f1e6c3992dbd75262b5f904bdff",
@@ -391,11 +391,11 @@
     "he": {
       "pricing.title": {
         "original": "cc392f8cdc39472a7ff1c9e93535329a9a2265005896840bdc465dd028b7a1c1",
-        "replacement": "fe883b9710f309a5f723e33a84541825265e86b6fb4397d7050ab451e086e43a"
+        "replacement": "6a1bfae49cbec8f3814776f863e9a6ff1500659468a1848b186d179e8d061e3d"
       },
       "pricing.text": {
         "original": "e9ea9541bbc41b4acb5ec997ee006a62ba7d4556366ddf66589db48d4926922b",
-        "replacement": "d8494c377b2660b2ee8356ba60ea9af83961d9f63122e9ad579a5d6d7aa63b5b"
+        "replacement": "4d8f8d737e3a44e146718362905d67cdc4d7b4e2e9721bc0fc60879c86f00682"
       },
       "back.title": {
         "original": "7e48f58dfc1acae47af55a0f79086efd3f96e43cc4c657cdabb5e917e2716266",
