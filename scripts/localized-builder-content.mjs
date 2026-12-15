@@ -223,9 +223,10 @@ function setNicheBenefits($, benefits, locale, { art = false, assetPrefix = '' }
     const title = $('<h3>').addClass('bento-card__title'), paragraph = $('<p>').addClass('bento-card__text');
     setLocalizedText($, title, benefit.title, locale); setLocalizedText($, paragraph, benefit.text, locale);
     const body = $('<div>').addClass('bento-card__body').append(title, paragraph);
-    if (benefit.tags?.length) {
+    const tagLabels = [...(benefit.tags ?? []), ...(benefit.localeOnlyTags ?? [])];
+    if (tagLabels.length) {
       const tags = $('<ul>').addClass('bento-card__tags');
-      for (const value of benefit.tags) { const tag = $('<li>').addClass('bento-tag'); setLocalizedText($, tag, value, locale); tags.append(tag); }
+      for (const value of tagLabels) { const tag = $('<li>').addClass('bento-tag'); setLocalizedText($, tag, value, locale); tags.append(tag); }
       body.append(tags);
     }
     if (benefit.note) {
