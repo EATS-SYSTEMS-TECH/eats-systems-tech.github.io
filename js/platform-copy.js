@@ -56,6 +56,7 @@ const english = {
   reasonBlocked: "Access is blocked. Contact your administrator.",
   reasonMfa: "Verify your authenticator on the products page first.",
   reasonUnavailable: "Can't be checked right now. Try again soon.",
+  workspaceUnavailable: "This workspace is not available on the website yet.",
   security: "Account security",
   optionalSecurity: "You can add an authenticator for extra account security.",
   requiredSecurity:
@@ -165,6 +166,7 @@ const hebrew = {
   reasonBlocked: "הגישה חסומה. פנו למנהל.",
   reasonMfa: "קודם מאמתים את אפליקציית האימות בעמוד המוצרים.",
   reasonUnavailable: "לא ניתן לבדוק כרגע. נסו שוב בעוד רגע.",
+  workspaceUnavailable: "סביבת העבודה הזו עדיין אינה זמינה באתר.",
   security: "אבטחת החשבון",
   optionalSecurity: "אפשר להוסיף אפליקציית אימות לאבטחה נוספת של החשבון.",
   requiredSecurity: "התפקיד שלכם מחייב אפליקציית אימות לפני פתיחת המוצר.",

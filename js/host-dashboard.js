@@ -17,7 +17,7 @@ import { Roles, PortalStates, HttpStatus } from "./host-constants.js";
 import { initializeSiteAuth, reauthenticate } from "./site-auth.js";
 import { getPlatformProfile } from "./api/index.js";
 import { parsePlatformIdentity, loginPath } from "./platform-model.js";
-import { renderProductSwitcher } from "./product-switcher.js";
+import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js";
 import { watchSession } from "./platform-session.js";
 import { localeQuery } from "./site-locale.js";
 import { loadWorkspaceCopy } from "./workspace-copy.js";
@@ -84,14 +84,13 @@ function hideProtected(sessionEnded = false) {
   $("#host-platform-navigation").hidden = true;
   document.body.classList.remove("host-ready");
   accountMenu.close();
+  clearProductSwitcher($("#product-switcher"));
 }
 function clearSession() {
   ++generation;
   identity = undefined;
   renderProfileRoles($("#account-plan"));
   hideProtected(true);
-  $("#product-switcher").closeProductSwitcher?.();
-  $("#product-switcher").replaceChildren();
   for (const element of document.querySelectorAll(
     "#account-name, #account-email, #account-plan",
   ))

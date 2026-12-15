@@ -19,6 +19,8 @@ import {
   loginPath,
   signInRefusal,
   canOpenProduct,
+  entitledProductIds,
+  productWorkspaceState,
   hasFactoryAccess,
   canOpenFactory,
 } from "./platform-model.js";
@@ -29,6 +31,7 @@ import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
 import {
+  clearProductSwitcher,
   renderProductSwitcher,
   productIconPaths,
   productLink,
@@ -71,7 +74,6 @@ const copy = platformText(language);
 const dashboardProductIds = visibleProductIds.filter(
   (id) => id !== "host" || !isPageHidden("wifigate-host"),
 );
-const businessPlanOrder = ["manager", "pay", "host"];
 const managementPage = document.body.dataset.platformView === "management";
 const payManagementPage = selectedProduct === "pay" && document.body.dataset.payView === "management";
 // WIFIGATE Reservations: a Founder page of its own, apart from the
@@ -330,7 +332,7 @@ function clearPrivate() {
   $("#product-grid").replaceChildren();
   $("#product-grid").hidden = true;
   $("#product-workspace").hidden = true;
-  $("#product-switcher").replaceChildren();
+  clearProductSwitcher($("#product-switcher"));
   $("#platform-security").hidden = true;
   $("#platform-account").textContent = "";
   const avatar = $("#platform-avatar");
@@ -410,18 +412,12 @@ function productIcon(id) {
   return frame;
 }
 
-function profilePlanIds() {
-  if (!identity.user.emailVerified) return [];
-  if (identity.platformRole === "admin") return businessPlanOrder;
-  return businessPlanOrder.filter((id) => ["active", "mfa-required"].includes(identity.products[id].state));
-}
-
 function renderProducts() {
   const profile = $("#profile-subscriptions");
-  const plans = profile ? profilePlanIds() : dashboardProductIds;
+  const plans = profile ? entitledProductIds(identity) : dashboardProductIds;
   const tiles = plans.map((id) => {
     const workspaceAvailable = visibleProductIds.includes(id);
-    const state = workspaceAvailable ? identity.products[id].state : "unavailable";
+    const state = productWorkspaceState(identity, id);
     const tile = document.createElement("article");
     tile.className = "product-tile";
     tile.dataset.product = id;
@@ -454,10 +450,7 @@ function renderProducts() {
       pending: invited ? copy[`${id}PendingDetail`] : copy.pendingDetail,
       blocked: copy.blockedDetail,
       "mfa-required": identity.mfa.enrolled ? copy.verifyDetail : copy.setupDetail,
-      unavailable: workspaceAvailable ? copy.unavailableDetail : pageText(
-        "סביבת העבודה הזו עדיין אינה זמינה באתר.",
-        "This workspace is not available on the website yet.",
-      ),
+      unavailable: workspaceAvailable ? copy.unavailableDetail : copy.workspaceUnavailable,
     }[state] ?? "";
     const open = canOpenProduct(identity, id)
       ? link(copy.open, productLink(id, language))
@@ -577,7 +570,6 @@ async function refresh() {
       selectedProduct || "",
       language,
       adminPage ? "management" : "",
-      dashboardProductIds,
     );
     if (factoryPage) {
       if (!hasFactoryAccess(identity)) {
@@ -801,7 +793,7 @@ function renderProfileDetails() {
   const details = $("#profile-details");
   if (!details) return;
   details.replaceChildren();
-  const activeSubscriptions = profilePlanIds().map((id) => id[0].toUpperCase() + id.slice(1));
+  const activeSubscriptions = entitledProductIds(identity).map((id) => id[0].toUpperCase() + id.slice(1));
   const accountDate = (value) => {
     const timestamp = typeof value === "string" ? Date.parse(value) : NaN;
     return Number.isFinite(timestamp)

@@ -1,13 +1,11 @@
-import { visibleProductIds, canOpenProduct } from "./platform-model.js";
+import { canOpenProduct, entitledProductIds, hiddenProductIds, productWorkspaceState } from "./platform-model.js";
 import { localeQuery } from "./site-locale.js";
 import { workspaceText } from "./workspace-copy.js";
 import { platformText } from "./platform-copy.js";
 import { attachPopover } from "./popover.js";
 
-// The product pill at the top centre of every dashboard: a button with the
-// current product and a listbox of Host | Pay | Manager. The order is fixed in
-// both directions. A product that can't open stays listed, disabled, with an
-// ⓘ that says why. States come from GET /api/v1/platform/me only.
+// The product pill shows the current page and the account's entitled workspaces.
+// Products that need another step remain disabled with an explanation.
 export const productIconPaths = Object.freeze({
   host: "M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M8 14h3m-3 4h6",
   pay: "M3 8h18M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 15h4",
@@ -46,15 +44,21 @@ export function productLink(id, language = "en") {
   return `/dashboard/${id}/` + localeQuery(language);
 }
 
+export function clearProductSwitcher(container) {
+  container.closeProductSwitcher?.();
+  container.closeProductSwitcher = undefined;
+  container.replaceChildren();
+}
+
 export function renderProductSwitcher(
   container,
   identity,
   selected,
   language = "en",
   context = "",
-  products = visibleProductIds,
 ) {
   const copy = platformText(language);
+  const products = entitledProductIds(identity);
   container.closeProductSwitcher?.();
   const button = element("button", "product-switcher__button");
   button.type = "button";
@@ -72,12 +76,8 @@ export function renderProductSwitcher(
     badge.setAttribute("aria-hidden", "true");
     item.append(badge);
   };
-  button.setAttribute("aria-haspopup", "listbox");
-  button.setAttribute("aria-controls", "product-switcher-list");
-  button.setAttribute(
-    "aria-label",
-    `${copy.switchProduct}: ${selected ? `WIFIGATE ${productName(selected)}` : contextLabel}`,
-  );
+  const currentLabel = selected ? `WIFIGATE ${productName(selected)}` : contextLabel;
+  button.setAttribute("aria-label", products.length ? `${copy.switchProduct}: ${currentLabel}` : currentLabel);
   const name = element("span", "product-switcher__name");
   if (selected) {
     name.dir = "ltr";
@@ -91,13 +91,14 @@ export function renderProductSwitcher(
   button.append(dot, name, svg("m6 9 6 6 6-6", "product-switcher__chevron"));
 
   const popover = element("div", "product-switcher__popover");
+  popover.id = "product-switcher-popover";
   const list = element("ul", "product-switcher__list");
   list.id = "product-switcher-list";
   list.setAttribute("role", "listbox");
   list.setAttribute("aria-label", copy.products);
   list.tabIndex = -1;
   const options = products.map((id) => {
-    const state = identity.products[id].state;
+    const state = productWorkspaceState(identity, id);
     const enabled = canOpenProduct(identity, id);
     const option = element("li", "product-switcher__option");
     option.id = `product-option-${id}`;
@@ -124,7 +125,7 @@ export function renderProductSwitcher(
       const reason = element(
         "span",
         "product-switcher__reason",
-        copy[reasonKeys[state]] ?? copy.reasonUnavailable,
+        hiddenProductIds.includes(id) ? copy.workspaceUnavailable : copy[reasonKeys[state]] ?? copy.reasonUnavailable,
       );
       reason.id = `product-reason-${id}`;
       reason.setAttribute("role", "tooltip");
@@ -141,10 +142,16 @@ export function renderProductSwitcher(
     all.setAttribute("aria-current", "page");
     markCurrent(all);
   }
-  popover.append(list, all);
+  if (options.length) {
+    button.setAttribute("aria-haspopup", "listbox");
+    popover.append(list);
+  }
+  button.setAttribute("aria-controls", options.length ? list.id : popover.id);
+  popover.append(all);
 
   let active = -1;
   function setActive(index) {
+    if (!options.length) return;
     active = (index + options.length) % options.length;
     options.forEach((option, position) =>
       option.classList.toggle("is-active", position === active),
@@ -153,7 +160,7 @@ export function renderProductSwitcher(
   }
   const popup = attachPopover(button, popover, {
     align: "center",
-    focus: () => list,
+    focus: () => options.length ? list : all,
     onOpen: () => {
       const current = options.findIndex(
         (option) => option.dataset.productOption === selected,

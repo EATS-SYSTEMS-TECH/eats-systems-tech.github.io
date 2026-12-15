@@ -16,8 +16,8 @@
 // The WIFIGATE Host key also hides the Host card and plan picker option in
 // the shop (scripts/shop-pages.mjs), and the Host plan card on the homepage,
 // which then shows WIFIGATE Manager alone (scripts/build-localized-site.mjs).
-// The product switcher honors this flag. The signed-in profile lists the Host
-// plan for authorized accounts and links them to the private workspace.
+// The signed-in profile and product switcher use account access to link to
+// the private Host workspace.
 export const HIDDEN_PAGE_KEYS = Object.freeze(["wifigate-host"]);
 
 export const isPageHidden = (pageKey) => HIDDEN_PAGE_KEYS.includes(pageKey);

@@ -5,10 +5,10 @@ import { isPageHidden } from "../js/hidden-pages.js";
 
 const estimate = (amounts, quantities) => ({kind: "monthly-estimate", currency: "USD", monthlyCents: amounts.reduce((a,b) => a+b,0), lines: Object.fromEntries(["gates", "dualControls", "groups", "organizations"].map((key,i) => [key,{amountCents: amounts[i], quantity: quantities[i]}]))});
 
-test("regular profiles list only products with access and update when permissions change", async (t) => {
+test("regular profiles and product switchers use the same access on each refresh", async (t) => {
   const { origin, browser } = await startSite(t);
   const hostHidden = isPageHidden("wifigate-host");
-  const navigationProducts = hostHidden ? ["manager"] : ["host", "manager"];
+  const guideProducts = hostHidden ? ["manager"] : ["host", "manager"];
   for (const language of ["he", "en"]) {
     await t.test(language, async (t) => {
       const fixture = await scenario(browser, {
@@ -35,6 +35,8 @@ test("regular profiles list only products with access and update when permission
       const access = page.locator("#profile-details > div").filter({
         has: page.getByText(accessLabel, { exact: true }),
       });
+      const switcher = page.locator("#product-switcher");
+      const switcherButton = switcher.locator("#product-switcher-button");
       const expectProducts = async (ids, summary) => {
         await page.waitForFunction((expected) =>
           [...document.querySelectorAll("#product-grid .product-tile")]
@@ -42,6 +44,12 @@ test("regular profiles list only products with access and update when permission
           ids,
         );
         assert.equal(await access.locator("dd").innerText(), summary);
+        await switcherButton.click();
+        assert.deepEqual(
+          await switcher.getByRole("option").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
+          ids,
+        );
+        await page.keyboard.press("Escape");
       };
       await expectProducts(["manager"], "Manager");
       assert.equal(await page.locator(".dashboard-founder-tag, .platform-management-entry:visible").count(), 0);
@@ -50,16 +58,10 @@ test("regular profiles list only products with access and update when permission
       assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
       assert.equal(await manager.locator(".profile-plan-pricing table").isVisible(), true);
 
-      await page.locator("#product-switcher-button").click();
-      assert.deepEqual(
-        await page.locator("[data-product-option]").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
-        navigationProducts,
-      );
-      await page.keyboard.press("Escape");
       await page.locator("[data-role-guide=open]").click();
       assert.deepEqual(
         await page.locator(".role-guide__tab").evaluateAll((tabs) => tabs.map((tab) => tab.dataset.product)),
-        navigationProducts,
+        guideProducts,
       );
       await page.keyboard.press("Escape");
 
@@ -68,6 +70,9 @@ test("regular profiles list only products with access and update when permission
       await expectProducts(["manager", "pay", "host"], "Manager, Pay, Host");
       const host = page.locator('.product-tile[data-product="host"]');
       const pay = page.locator('.product-tile[data-product="pay"]');
+      const payOption = switcher.locator('[data-product-option="pay"]');
+      assert.equal(await payOption.getAttribute("data-product-state"), "unavailable");
+      assert.equal(await payOption.getAttribute("aria-disabled"), "true");
       assert.equal(await pay.getAttribute("data-state"), "unavailable");
       assert.equal(await pay.locator("button.product-open").isDisabled(), true);
       assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
@@ -88,6 +93,7 @@ test("regular profiles list only products with access and update when permission
       await page.locator("#platform-retry").click();
       await expectProducts(["manager"], "Manager");
       assert.equal(await manager.getAttribute("data-state"), "mfa-required");
+      assert.equal(await switcher.locator('[data-product-option="manager"]').getAttribute("aria-disabled"), "true");
       assert.equal(await manager.locator("button.product-open").isDisabled(), true);
       assert.equal(await manager.locator(".product-recovery button").isVisible(), true);
       assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
@@ -96,7 +102,7 @@ test("regular profiles list only products with access and update when permission
   }
 });
 
-test("Factory-only profiles do not show an empty business plans section", async (t) => {
+test("Factory-only profiles keep the keyboard-accessible Profile link without an empty product list", async (t) => {
   const { origin, browser } = await startSite(t);
   const fixture = await scenario(browser, {
     host: "no-plan", pay: "no-plan", manager: "no-plan",
@@ -111,6 +117,21 @@ test("Factory-only profiles do not show an empty business plans section", async 
   assert.equal(await page.locator("#profile-subscriptions").isVisible(), false);
   assert.equal(await page.locator("#product-grid .product-tile").count(), 0);
   assert.equal(await page.locator(".dashboard-founder-tag").count(), 0);
+  const switcher = page.locator("#product-switcher");
+  const button = switcher.locator("#product-switcher-button");
+  await button.press("Enter");
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  assert.notEqual(await button.getAttribute("aria-haspopup"), "listbox");
+  assert.equal(await button.getAttribute("aria-controls"), "product-switcher-popover");
+  assert.equal(await switcher.locator('[role="listbox"], [role="option"]').count(), 0);
+  const profile = switcher.getByRole("link", { name: "My profile", exact: true });
+  assert.equal(await profile.isVisible(), true);
+  assert.equal(await profile.getAttribute("href"), "/dashboard/");
+  assert.equal(await profile.getAttribute("aria-current"), "page");
+  assert.equal(await profile.evaluate((node) => node === document.activeElement), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  assert.equal(await button.evaluate((node) => node === document.activeElement), true);
   assert.deepEqual(fixture.errors, []);
 });
 
@@ -171,6 +192,7 @@ test("profile and Manager share one header and identify the current page in both
       await waitForDashboardStartup(page);
       await page.locator("#product-switcher-button").click();
       assert.deepEqual(await appearance(), profileAppearance);
+      assert.equal(await page.locator("#product-switcher-list [data-product-option]").count(), 1);
       assert.equal(await currentMarker.count(), 1);
       assert.equal(await page.locator("[data-product-option=manager][aria-selected=true] .product-switcher__current").innerText(), current);
       assert.equal(await page.locator(".product-switcher__all").getAttribute("href"), "/dashboard/" + query);
@@ -553,6 +575,29 @@ test("Founders see Manager, Pay and Host in order on phones, tablets and desktop
       assert.equal(await pay.getAttribute("data-state"), "unavailable");
       assert.equal(await pay.locator("button.product-open").isDisabled(), true);
       assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
+      const switcher = page.locator("#product-switcher");
+      const button = switcher.locator("#product-switcher-button");
+      await button.press("ArrowDown");
+      assert.equal(await button.getAttribute("aria-expanded"), "true");
+      const optionList = switcher.getByRole("listbox");
+      assert.deepEqual(await optionList.getByRole("option").evaluateAll(
+        (options) => options.map((option) => option.dataset.productOption),
+      ), ["manager", "pay", "host"]);
+      assert.equal(await optionList.getAttribute("aria-activedescendant"), "product-option-manager");
+      await page.keyboard.press("ArrowDown");
+      const payOption = optionList.locator('[data-product-option="pay"]');
+      assert.equal(await optionList.getAttribute("aria-activedescendant"), "product-option-pay");
+      assert.equal(await payOption.getAttribute("data-product-state"), "unavailable");
+      assert.equal(await payOption.getAttribute("aria-disabled"), "true");
+      assert.equal(await payOption.getByRole("tooltip").innerText(), language === "he"
+        ? "סביבת העבודה הזו עדיין אינה זמינה באתר."
+        : "This workspace is not available on the website yet.");
+      await page.keyboard.press("Enter");
+      assert.equal(page.url(), origin + "/dashboard/" + query);
+      assert.equal(await button.getAttribute("aria-expanded"), "true");
+      assert.equal(await optionList.getAttribute("aria-activedescendant"), "product-option-pay");
+      await page.keyboard.press("Escape");
+      assert.equal(await button.evaluate((node) => node === document.activeElement), true);
       assert.equal(await host.getAttribute("data-state"), hostState);
       if (hostState === "active") {
         assert.equal(await host.locator(`a[href="/dashboard/host/${query}"]`).count(), 1);

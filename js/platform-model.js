@@ -1,11 +1,11 @@
 import { localePrefix, localeQuery, siteLocale, withSiteLocale } from "./site-locale.js";
 
 export const productIds = Object.freeze(["host", "pay", "manager"]);
-// WIFIGATE Pay is hidden from the website for now (owner decision,
-// 20 November 2026): it is not listed, offered or opened anywhere. The
-// identity still carries all three products, so server data stays valid.
+// The Pay workspace is closed on the website. Entitled accounts can still
+// see the plan in their profile and product switcher.
 export const hiddenProductIds = Object.freeze(["pay"]);
 export const visibleProductIds = Object.freeze(productIds.filter((id) => !hiddenProductIds.includes(id)));
+const businessPlanOrder = /* @__PURE__ */ Object.freeze(["manager", "pay", "host"]);
 const productStates = new Set([
   "active",
   "pending",
@@ -73,12 +73,21 @@ export function hasHostPlan(identity) {
   return role === "admin" || role === "user";
 }
 
+export function entitledProductIds(identity) {
+  if (identity?.user?.emailVerified !== true) return [];
+  if (identity.platformRole === "admin") return businessPlanOrder;
+  return businessPlanOrder.filter((id) => ["active", "mfa-required"].includes(identity.products[id].state));
+}
+
+export function productWorkspaceState(identity, id) {
+  return hiddenProductIds.includes(id) ? "unavailable" : identity?.products?.[id]?.state;
+}
+
 // Whether a dashboard may open for this product. Host also opens while an
 // invitation is pending, with only the join-organization view, so the
 // invitation can be accepted there.
 export function canOpenProduct(identity, id) {
-  if (hiddenProductIds.includes(id)) return false;
-  const state = identity?.products?.[id]?.state;
+  const state = productWorkspaceState(identity, id);
   return state === "active" || (["host", "manager"].includes(id) && state === "pending");
 }
 

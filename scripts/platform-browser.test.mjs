@@ -586,40 +586,28 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       await fixture.page.goto(
         origin + "/login/?next=%2Fdashboard%2Fpay%2F%3Fview%3Dtransactions",
       );
-      await fixture.page.waitForURL(
-        origin + "/dashboard/pay/?view=transactions",
-      );
-      await fixture.page
-        .locator("#product-workspace")
-        .waitFor({ state: "visible" });
-      assert.equal(
-        await fixture.page
-          .locator('#product-switcher [data-product-option="manager"]')
-          .getAttribute("aria-disabled"),
-        "true",
-      );
-      // The pill is a listbox: arrow keys reach a disabled product, whose
-      // reason shows; Enter on it does nothing; Escape returns to the pill.
+      await fixture.page.waitForURL(origin + "/dashboard/");
+      await waitForDashboardStartup(fixture.page);
       const pill = fixture.page.locator("#product-switcher-button");
       await pill.click();
       assert.equal(await pill.getAttribute("aria-expanded"), "true");
-      const manager = fixture.page.locator(
-        '#product-switcher [data-product-option="manager"]',
+      const pay = fixture.page.locator(
+        '#product-switcher [data-product-option="pay"]',
       );
-      await fixture.page.keyboard.press("ArrowDown");
       assert.equal(
         await fixture.page
           .locator("#product-switcher-list")
           .getAttribute("aria-activedescendant"),
-        "product-option-manager",
+        "product-option-pay",
       );
-      await manager.locator("[role=tooltip]").waitFor();
+      assert.equal(await pay.getAttribute("aria-disabled"), "true");
+      await pay.locator("[role=tooltip]").waitFor();
       assert.equal(
-        await manager.locator("[role=tooltip]").innerText(),
-        "Access is blocked. Contact your administrator.",
+        await pay.locator("[role=tooltip]").innerText(),
+        "This workspace is not available on the website yet.",
       );
       await fixture.page.keyboard.press("Enter");
-      assert.equal(new URL(fixture.page.url()).pathname, "/dashboard/pay/");
+      assert.equal(new URL(fixture.page.url()).pathname, "/dashboard/");
       await fixture.page.keyboard.press("Escape");
       assert.equal(await pill.getAttribute("aria-expanded"), "false");
       assert.equal(
@@ -632,7 +620,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           .evaluateAll((options) =>
             options.map((option) => option.dataset.productOption),
           ),
-        ["host", "pay", "manager"],
+        ["pay", "host"],
       );
       assert.deepEqual(fixture.errors, []);
       await fixture.context.close();
@@ -1424,7 +1412,6 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
 
   for (const [path, selected] of [
     ["/dashboard/", ""],
-    ["/dashboard/pay/", "pay"],
     ["/dashboard/manager/", "manager"],
     ["/dashboard/host/", "host"],
   ])
@@ -1474,7 +1461,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
             await options.evaluateAll((items) =>
               items.map((item) => item.dataset.productOption),
             ),
-            ["host", "pay", "manager"],
+            ["manager", "pay", "host"],
           );
           const tops = await options.evaluateAll((items) =>
             items.map((item) => item.getBoundingClientRect().top),
@@ -2084,7 +2071,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     async (t) => {
       for (const language of ["en", "he"]) {
         const fixture = await scenario(browser, {
-          manager: "blocked",
+          manager: "mfa-required",
           viewport: { width: 320, height: 800 },
         });
         t.after(() => fixture.context.close());
@@ -2104,8 +2091,8 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         assert.equal(
           reason,
           language === "he"
-            ? "הגישה חסומה. פנו למנהל."
-            : "Access is blocked. Contact your administrator.",
+            ? "קודם מאמתים את אפליקציית האימות בעמוד המוצרים."
+            : "Verify your authenticator on the products page first.",
         );
         assert.notEqual(reason.replace(/\.$/, ""), state);
         assert.deepEqual(fixture.errors, []);
