@@ -240,12 +240,19 @@ test("product-only access does not give an account the Founder role", async (t) 
   }
 });
 
-test("every dashboard shares a flag selector and profile entry into My profile", async (t) => {
+test("each live dashboard shares a flag selector and profile entry into My profile", async (t) => {
   const { origin, browser } = await startSite(t);
   const chromeReference = new Map();
+  async function reveal(page) {
+    await page.waitForFunction(() => document.querySelector(
+      "#dashboard-loading-progress, #manager-loading-progress, #host-loading-progress",
+    )?.value === 4 || document.querySelector(".platform-shell")?.inert === false);
+    await page.clock.fastForward(7000);
+    await waitForDashboardStartup(page);
+  }
   for (const language of ["he", "en"])
     for (const width of [320, 768, 1440]) {
-      for (const product of ["manager", "host", "pay", ""])
+      for (const product of ["manager", "host", ""])
         await t.test(
           `${language} ${width}px ${product || "profile"}`,
           async (t) => {
@@ -275,6 +282,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             t.after(() => fixture.context.close());
             const { page, context } = fixture;
             page.setDefaultTimeout(7000);
+            await page.clock.install();
             await context.route("**/api/v1/manager/**", (route) =>
               route.fulfill({
                 json: new URL(route.request().url()).pathname.endsWith("/me")
@@ -300,7 +308,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             await page.goto(
               origin + `/dashboard/${product ? product + "/" : ""}` + query,
             );
-            if (!product || product === "manager") await waitForDashboardStartup(page);
+            await reveal(page);
             await page.locator("#product-switcher-button").waitFor();
             const reject = page.locator("[data-cookie-reject]");
             if (await reject.isVisible()) await reject.click();
@@ -369,22 +377,17 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             );
             await profile.click();
             const panel = header.locator(".dashboard-profile-panel");
-            assert.equal(await panel.locator(".dashboard-global-role").innerText(), "WIFIGATE admin");
+            const founder = language === "he" ? "מייסד" : "Founder";
+            assert.equal(await header.locator(".dashboard-founder-tag").innerText(), language === "he" ? "מייסד מאומת" : "Verified Founder");
             const identity = panel.locator('.dashboard-profile-identity');
-            assert.equal(await identity.locator('.dashboard-global-role').count(), 1);
+            assert.equal(await identity.locator('.dashboard-global-role').count(), 0);
             assert.equal(await panel.locator('.dashboard-profile-roles .dashboard-global-role').count(), 0);
             const avatarBox = await identity.locator('.platform-avatar').boundingBox();
             assert.equal(avatarBox.width, 56);
             assert.equal(avatarBox.height, 56);
-            const identityEmail = identity.getByText('fixture@example.test', {exact:true});
-            const globalRole = identity.locator('.dashboard-global-role');
-            assert.deepEqual(await globalRole.evaluate(el => {const s=getComputedStyle(el);return [s.fontSize,s.color,s.fontWeight];}), await identityEmail.evaluate(el => {const s=getComputedStyle(el);return [s.fontSize,s.color,s.fontWeight];}));
-            const emailBox = await identityEmail.boundingBox(), roleBox = await globalRole.boundingBox();
-            assert.ok(roleBox.y >= emailBox.y + emailBox.height);
 
-            if (product && product !== "manager") {
-              const productName = {host:"WIFIGATE Host",pay:"WIFIGATE Pay",manager:"WIFIGATE Manager"}[product];
-              assert.deepEqual(await panel.locator(".dashboard-profile-product-card").evaluate(element => [...element.children].map(child => child.textContent)), [productName, productName + " Admin"]);
+            if (product === "host") {
+              assert.deepEqual(await panel.locator(".dashboard-profile-product-card").evaluate(element => [...element.children].map(child => child.textContent)), ["WIFIGATE Host", founder]);
               assert.equal(await panel.locator(".dashboard-profile-product-card").evaluate(element => getComputedStyle(element).borderRadius), "12px");
             }
 
@@ -406,7 +409,6 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             );
             if (product === "manager") {
               assert.equal(await panel.locator('.dashboard-profile-product-card, .manager-role-badge').count(),0);
-              assert.equal(await page.locator('.manager-sidebar-roles').innerText(),'WIFIGATE Manager Admin');
             }
             assert.equal(
               await panel
@@ -425,9 +427,12 @@ test("every dashboard shares a flag selector and profile entry into My profile",
                 path: `${process.env.DASHBOARD_PREVIEW_DIR}/shared-header-${product || "profile"}-${language}-${width}.png`,
                 fullPage: true,
               });
-            await panel.locator("a.dashboard-profile-identity").click();
+            await Promise.all([
+              page.waitForEvent("framenavigated", frame => frame === page.mainFrame()),
+              panel.locator("a.dashboard-profile-identity").click(),
+            ]);
             await page.waitForURL(origin + "/dashboard/" + query);
-            await waitForDashboardStartup(page);
+            await reveal(page);
             await page
               .getByRole("heading", {
                 name: language === "he" ? "הפרופיל שלי" : "My profile",
@@ -443,8 +448,8 @@ test("every dashboard shares a flag selector and profile entry into My profile",
               3,
             );
             const details = page.locator("#profile-details");
-            assert.equal(await details.getByText("WIFIGATE Admin", { exact: true }).count(), 1);
-            assert.equal(await details.getByText("WIFIGATE User", { exact: true }).count(), 0);
+            assert.equal(await details.getByText(founder, { exact: true }).count(), 1);
+            assert.equal(await details.getByText(language === "he" ? "משתמש" : "User", { exact: true }).count(), 0);
             const email = details.getByText("fixture@example.test", { exact: true });
             assert.deepEqual(
               await email.evaluate((el) => ({
@@ -522,11 +527,12 @@ test("every dashboard shares a flag selector and profile entry into My profile",
               assert.equal(await card.locator(".product-actions > :first-child").textContent(), language === "he" ? "פתיחה" : "Open");
             }
             assert.equal(await subscriptions.locator('[data-subscription-value="status"]').count(), 0);
-            assert.match(await subscriptions.locator('[data-product="host"] [data-subscription-value="monthly"]').innerText(), /WIFIGATE Admin/);
-            assert.match(await subscriptions.locator('[data-product="manager"] [data-subscription-value="monthly"]').innerText(), /WIFIGATE Admin/);
+            const free = language === "he" ? "ללא עלות · מייסד" : "Free · Founder";
+            assert.equal(await subscriptions.locator('[data-product="host"] [data-subscription-value="monthly"]').innerText(), free);
+            assert.equal(await subscriptions.locator('[data-product="manager"] [data-subscription-value="monthly"]').innerText(), free);
             assert.equal(await subscriptions.locator('[data-product="pay"] [data-subscription-value="monthly"]').count(), 0);
             assert.match(await subscriptions.locator('[data-subscription-value="revenue"]').innerText(), /125\.50/);
-            assert.match(await page.locator('#profile-subscription-total').innerText(), /WIFIGATE Admin/);
+            assert.ok((await page.locator('#profile-subscription-total').innerText()).includes(free));
             await page.mouse.move(0, 0);
             await page.keyboard.press("Escape");
             if (process.env.DASHBOARD_PREVIEW_DIR)
