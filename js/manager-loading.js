@@ -28,7 +28,6 @@
   function paint() {
     const progress = find("progress"), label = find("label");
     if (!progress || !label) return;
-    if (host) find()?.toggleAttribute("data-needs-attention", fatal || delayed);
     const advanced = step > progress.value;
     progress.value = step;
     if (advanced) {
