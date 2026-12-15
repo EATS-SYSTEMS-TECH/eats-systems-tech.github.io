@@ -53,6 +53,10 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     assert.equal(await shell.isVisible(), false, "HTML alone conceals the incomplete shell");
     assert.equal(await shell.evaluate(node => node.inert), true);
     assert.equal(await page.locator("html").getAttribute("dir"), language === "he" ? "rtl" : "ltr");
+    const bar = await progress.boundingBox();
+    assert.ok(bar && bar.width >= (width < 500 ? 300 : 560) && bar.height >= 18);
+    assert.ok(bar.x >= 0 && bar.x + bar.width <= width);
+    assert.equal(await progress.evaluate(node => getComputedStyle(node).direction), language === "he" ? "rtl" : "ltr");
     bundle.release();
     await reachedIdentity.promise;
     assert.equal(await loader.isVisible(), true);

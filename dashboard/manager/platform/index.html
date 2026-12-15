@@ -11,15 +11,85 @@
     <style>
       html[data-manager-loading] { overflow: hidden; }
       html[data-manager-loading] .platform-shell { visibility: hidden !important; }
-      #manager-loading { box-sizing: border-box; position: fixed; inset: 0; z-index: 10000; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 28px; background: #f5f7fa; color: #172b45; font: 16px/1.7 system-ui, sans-serif; text-align: center; }
+      #manager-loading {
+        box-sizing: border-box;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        align-items: safe center;
+        justify-items: center;
+        overflow: auto;
+        padding: clamp(14px, 4vw, 56px);
+        background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f1f5fc 85%);
+        color: #151515;
+        font: 16px/1.6 system-ui, sans-serif;
+        text-align: center;
+      }
       #manager-loading[hidden] { display: none !important; }
-      #manager-loading strong { font-size: clamp(23px, 5vw, 32px); letter-spacing: .03em; }
-      #manager-loading p { max-width: 38ch; margin: 0; }
-      #manager-loading progress { display: block; width: min(280px, 75vw); height: 8px; overflow: hidden; border: 0; border-radius: 8px; background: #e2e8f0; accent-color: #146bff; }
-      #manager-loading progress::-webkit-progress-bar { background: #e2e8f0; border-radius: 8px; }
-      #manager-loading progress::-webkit-progress-value { background: #146bff; border-radius: 8px; }
-      #manager-loading progress::-moz-progress-bar { background: #146bff; border-radius: 8px; }
-      #manager-loading a { color: #0757df; font-size: 13px; text-underline-offset: 4px; }
+      #manager-loading .manager-loading__panel {
+        box-sizing: border-box;
+        display: grid;
+        justify-items: center;
+        gap: clamp(14px, 2.1vw, 26px);
+        inline-size: min(100%, 730px);
+        padding-block: clamp(24px, 5vw, 46px);
+        padding-inline: clamp(16px, 4vw, 48px);
+        border: 1px solid #dce5f3;
+        border-radius: clamp(16px, 3vw, 26px);
+        background: #fff;
+        box-shadow: 0 20px 64px #152f5d12;
+      }
+      #manager-loading strong {
+        font-size: clamp(24px, 5.5vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -.035em;
+      }
+      #manager-loading p {
+        max-inline-size: 44ch;
+        margin: 0;
+        color: #475569;
+        font-size: clamp(15px, 2.2vw, 18px);
+        text-wrap: balance;
+      }
+      #manager-loading progress {
+        display: block;
+        appearance: none;
+        inline-size: 100%;
+        block-size: clamp(18px, 3.8vw, 24px);
+        overflow: hidden;
+        border: 0;
+        border-radius: 999px;
+        background: #e8eff9;
+        box-shadow: inset 0 0 0 1px #d8e3f3;
+        accent-color: #146bff;
+      }
+      #manager-loading progress::-webkit-progress-bar { background: transparent; }
+      #manager-loading progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: linear-gradient(90deg, #0757df, #146bff);
+        box-shadow: inset 0 1px 0 #ffffff52;
+      }
+      #manager-loading progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: linear-gradient(90deg, #0757df, #146bff);
+        box-shadow: inset 0 1px 0 #ffffff52;
+      }
+      #manager-loading a {
+        display: inline-grid;
+        place-items: center;
+        min-block-size: 44px;
+        padding-inline: 12px;
+        border-radius: 8px;
+        color: #0757df;
+        font-size: 14px;
+        text-underline-offset: 4px;
+      }
+      #manager-loading a:hover { background: #edf3ff; }
+      #manager-loading a:focus-visible { outline: 2px solid #0757df; outline-offset: 3px; }
+      @media (forced-colors: active) {
+        #manager-loading progress { appearance: auto; accent-color: auto; }
+      }
       #manager-loading [lang="he"] { display: none; }
       html[lang="he"] #manager-loading [lang="en"] { display: none; }
       html[lang="he"] #manager-loading [lang="he"] { display: inline; }
@@ -42,10 +112,12 @@
   <body data-product="manager" class="platform-page">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <section id="manager-loading" role="status" aria-live="polite" aria-atomic="true">
-      <strong dir="ltr">WIFIGATE Manager</strong>
-      <p id="manager-loading-label"><span lang="en">Loading your workspace…</span><span lang="he">טוענים את סביבת הניהול…</span></p>
-      <progress id="manager-loading-progress" max="4" value="0" aria-label="Workspace loading progress"></progress>
-      <a href=""><span lang="en">Reload page</span><span lang="he">טעינה מחדש</span></a>
+      <div class="manager-loading__panel">
+        <strong dir="ltr">WIFIGATE Manager</strong>
+        <p id="manager-loading-label"><span lang="en">Loading your workspace…</span><span lang="he">טוענים את סביבת הניהול…</span></p>
+        <progress id="manager-loading-progress" max="4" value="0" aria-label="Workspace loading progress"></progress>
+        <a href=""><span lang="en">Reload page</span><span lang="he">טעינה מחדש</span></a>
+      </div>
     </section>
     <noscript><style>#manager-loading { display: none; }</style><p lang="he" dir="rtl">יש להפעיל JavaScript כדי להיכנס ל־WIFIGATE Manager.</p><p lang="en">Enable JavaScript to open WIFIGATE Manager.</p></noscript>
     <main class="platform-shell" id="main-content" tabindex="-1" inert aria-busy="true">
