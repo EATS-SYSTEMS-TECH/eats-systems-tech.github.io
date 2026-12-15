@@ -61,6 +61,25 @@ test("Manager stays behind a first-paint progress bar until its bundle, identity
     await reachedIdentity.promise;
     assert.equal(await loader.isVisible(), true);
     assert.equal(await progress.getAttribute("value"), "2");
+    const signalLane = loader.locator(".manager-loading__signal-lane");
+    const lane = await signalLane.boundingBox();
+    assert.ok(lane && Math.abs(lane.width - bar.width / 2) < 1);
+    assert.equal(Math.round(lane.x), Math.round(language === "he" ? bar.x + bar.width / 2 : bar.x));
+    const runner = signalLane.locator(".manager-loading__signal-runner");
+    const moving = await runner.evaluate(async (node) => {
+      const animation = node.getAnimations()[0];
+      if (!animation) return null;
+      animation.pause();
+      await animation.ready;
+      animation.currentTime = 450;
+      const first = node.getBoundingClientRect().x;
+      animation.currentTime = 1050;
+      const second = node.getBoundingClientRect().x;
+      animation.play();
+      return { first, second };
+    });
+    assert.ok(moving && (language === "he" ? moving.first > moving.second : moving.first < moving.second));
+    assert.equal(await progress.getAttribute("value"), "2", "decoration cannot advance the loading stage");
     identity.release();
     await reachedInventory.promise;
     assert.equal(await page.locator(".manager-shell").count(), 1, "workspace construction has started");
@@ -97,6 +116,25 @@ test("Manager renders an actionable access error and can retry without exposing 
   await page.locator("#platform-retry").click();
   await page.locator(".manager-shell").waitFor({ state: "visible" });
   assert.equal(await page.locator("#manager-loading").isVisible(), false);
+});
+
+test("the decorative signal respects system and site motion preferences", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { manager: "active" });
+  const bundle = hold();
+  t.after(() => { bundle.release(); return context.close(); });
+  await context.route("**/js/platform-dashboard.bundle.js?*", async route => {
+    await bundle.promise;
+    await route.continue();
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(origin + "/dashboard/manager/?lang=he", { waitUntil: "commit" });
+  const runner = page.locator(".manager-loading__signal-runner");
+  assert.equal(await runner.evaluate(node => node.getAnimations().length), 0);
+  assert.equal(await page.locator("#manager-loading-progress").isVisible(), true);
+  await page.evaluate(() => document.documentElement.classList.add("a11y-reduced-motion"));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await runner.evaluate(node => node.getAnimations().length), 0);
 });
 
 test("a failed dashboard stylesheet keeps the unfinished Manager hidden and offers reload", async t => {
