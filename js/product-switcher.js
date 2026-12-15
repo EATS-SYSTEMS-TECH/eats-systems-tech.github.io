@@ -138,17 +138,24 @@ export function renderProductSwitcher(
   list.append(...options);
   const all = element("a", "product-switcher__all");
   all.href = profileHref;
-  all.append(element("span", "", workspaceText(language, "הפרופיל שלי", "My profile")));
+  all.append(element(
+    "span",
+    "product-switcher__profile-label",
+    workspaceText(language, "הפרופיל שלי", "My profile"),
+  ));
   if (!selected && !context) {
     all.setAttribute("aria-current", "page");
     markCurrent(all);
   }
+  all.append(svg("M5 12h14m-6-6 6 6-6 6", "product-switcher__profile-arrow"));
+  const footer = element("div", "product-switcher__footer");
+  footer.append(all);
   if (options.length) {
     button.setAttribute("aria-haspopup", "listbox");
     popover.append(list);
   }
   button.setAttribute("aria-controls", options.length ? list.id : popover.id);
-  popover.append(all);
+  popover.append(footer);
 
   let active = -1;
   function setActive(index) {
