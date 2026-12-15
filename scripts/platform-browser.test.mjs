@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { passGateGame } from "./gate-game-helper.mjs";
-import { scenario, startSite, waitForManagerStartup } from "./platform-test-fixtures.mjs";
+import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 import { workspaceFor } from "./host-test-shell.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
@@ -106,7 +106,7 @@ test("dashboard logos return to their own product home and retain the interface 
         page.setDefaultTimeout(7000);
         const query = language === "he" ? "?lang=he" : "";
         await page.goto(origin + path + query);
-        if (path === "/dashboard/manager/") await waitForManagerStartup(page);
+        if (path === "/dashboard/" || path === "/dashboard/manager/") await waitForDashboardStartup(page);
         await page.locator("#product-switcher-button").waitFor();
         const brands = page.locator("a.brand");
         assert((await brands.count()) > 0);

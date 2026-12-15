@@ -422,6 +422,7 @@ test("every page: the open menu fits a short screen", async (t) => {
 test("workspaces: the skip link leads somewhere usable while the workspace loads or failed to", async (t) => {
   const { origin, browser } = await startSite(t);
   const workspaces = [
+    { url: "/dashboard/", bundle: "**/js/platform-dashboard.bundle.js*", screen: "dashboard-loading", state: { enrolled: true, verified: true } },
     { url: "/dashboard/manager/", bundle: "**/js/platform-dashboard.bundle.js*", screen: "manager-loading", state: { enrolled: true, verified: true } },
     { url: "/dashboard/host/", bundle: "**/js/host-dashboard.bundle.js*", screen: "host-loading", state: { host: "active", enrolled: true, verified: true } },
   ];

@@ -1,10 +1,17 @@
 // Run before styles and the dashboard module: never expose a half-built shell.
 (() => {
   const html = document.documentElement;
-  if (!html.hasAttribute("data-manager-loading")) return;
-  const he = new URLSearchParams(location.search).get("lang") === "he";
-  html.lang = he ? "he" : "en";
-  html.dir = he ? "rtl" : "ltr";
+  const profile = html.hasAttribute("data-dashboard-loading");
+  const loader = profile ? "dashboard-loading" : "manager-loading";
+  const loadingAttribute = `data-${loader}`;
+  if (!html.hasAttribute(loadingAttribute)) return;
+  const styleAttribute = profile ? "data-dashboard-style" : "data-manager-style";
+  const requested = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const languages = new Map(Object.entries(JSON.parse(document.currentScript.dataset.languages ?? "{}")));
+  const copy = languages.get(location.pathname.split("/")[1].toLowerCase()) ?? languages.get(requested) ?? languages.get("en");
+  const he = requested === "he";
+  html.lang = copy?.code ?? (he ? "he" : "en");
+  html.dir = copy?.dir ?? (he ? "rtl" : "ltr");
   const labels = he
     ? ["טוענים את WIFIGATE Manager", "בודקים את החשבון וההרשאות", "מכינים את סביבת הניהול", "משלימים את התצוגה"]
     : ["Loading WIFIGATE Manager", "Checking your account and access", "Preparing your workspace", "Finishing your workspace"];
@@ -12,22 +19,28 @@
   let initialRevealAt;
   let initialRevealPending = true;
   let revision = 0, step = 0, fatal = false, delayed = false, timer;
-  const find = id => document.getElementById(id);
+  const find = part => document.getElementById(part ? `${loader}-${part}` : loader);
   function paint() {
-    const progress = find("manager-loading-progress"), label = find("manager-loading-label");
+    const progress = find("progress"), label = find("label");
     if (!progress || !label) return;
     const advanced = step > progress.value;
     progress.value = step;
     if (advanced) {
       // If a slow stage outlasted the sweep, send a fresh signal to the newly reached stations.
       const art = progress.nextElementSibling;
-      const runner = art?.querySelector(".manager-loading__signal-runner");
+      const runner = art?.querySelector(`.${loader}__signal-runner`);
       if (runner?.getAnimations?.()[0]?.playState === "finished") {
         for (const animation of art.getAnimations({ subtree: true })) {
           animation.currentTime = 0;
           animation.play();
         }
       }
+    }
+    if (copy) {
+      progress.setAttribute("aria-label", copy.loading);
+      const message = fatal ? copy.failed : delayed ? copy.slow : copy.loading;
+      if (label.textContent !== message) label.textContent = message;
+      return;
     }
     progress.setAttribute("aria-label", he ? "התקדמות טעינת סביבת הניהול" : "Workspace loading progress");
     label.textContent = fatal
@@ -37,14 +50,16 @@
         : labels[Math.min(step, labels.length - 1)];
   }
   function begin() {
+    if (profile && !initialRevealPending) return;
     const ticket = ++revision;
     clearTimeout(timer);
     step = 1;
     delayed = false;
-    html.setAttribute("data-manager-loading", "");
+    html.setAttribute(loadingAttribute, "");
     const shell = document.querySelector(".platform-shell");
     if (shell) { shell.inert = true; shell.setAttribute("aria-busy", "true"); }
-    if (find("manager-loading")) find("manager-loading").hidden = false;
+    const screen = find();
+    if (screen) screen.hidden = false;
     timer = setTimeout(() => { delayed = true; paint(); }, 45000);
     paint();
     return ticket;
@@ -55,7 +70,7 @@
     paint();
   }
   window.addEventListener("error", event => {
-    if (!html.hasAttribute("data-manager-loading")) return;
+    if (!html.hasAttribute(loadingAttribute)) return;
     const target = event.target;
     if ((target instanceof HTMLLinkElement && target.rel === "stylesheet") ||
         (target instanceof HTMLScriptElement && target.src.includes("platform-dashboard.bundle.js"))) fail();
@@ -63,15 +78,19 @@
   // Non-blocking styles let the small inline loading surface paint immediately.
   document.addEventListener("load", event => {
     const target = event.target;
-    if (target instanceof HTMLLinkElement && target.hasAttribute("data-manager-style")) {
-      target.dataset.managerStyleReady = "true";
+    if (target instanceof HTMLLinkElement && target.hasAttribute(styleAttribute)) {
+      target.dataset.loadingStyleReady = "true";
       target.media = "all";
     }
   }, true);
   // Start once the inline loader exists, even if the deferred dashboard module is still downloading.
   const observeLoader = new MutationObserver(() => {
-    if (!find("manager-loading-progress")) return;
+    if (!find(profile ? "retry" : "progress")) return;
     observeLoader.disconnect();
+    if (copy) {
+      find("title").textContent = copy.title;
+      find("retry").textContent = copy.retry;
+    }
     initialRevealAt = performance.now() + minimumLoadingTime;
     paint();
   });
@@ -80,8 +99,8 @@
   // skip link leads to the loading screen instead: its status, then its
   // reload link.
   document.addEventListener("click", event => {
-    const screen = find("manager-loading");
-    if (!html.hasAttribute("data-manager-loading") || !screen || screen.hidden) return;
+    const screen = find();
+    if (!html.hasAttribute(loadingAttribute) || !screen || screen.hidden) return;
     if (!(event.target instanceof Element) || !event.target.closest(".skip-link")) return;
     event.preventDefault();
     screen.tabIndex = -1;
@@ -91,7 +110,7 @@
   async function whenStyled(surface) {
     if (fatal) throw new Error("MANAGER_PRESENTATION_FAILED");
     await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(link =>
-      (link.hasAttribute("data-manager-style") ? link.dataset.managerStyleReady === "true" : link.sheet) ? Promise.resolve() : new Promise((resolve, reject) => {
+      (link.hasAttribute(styleAttribute) ? link.dataset.loadingStyleReady === "true" : link.sheet) ? Promise.resolve() : new Promise((resolve, reject) => {
         link.addEventListener("load", resolve, { once: true });
         link.addEventListener("error", reject, { once: true });
       })));
@@ -99,7 +118,7 @@
     await document.fonts?.ready;
     if (fatal) throw new Error("MANAGER_PRESENTATION_FAILED");
   }
-  window.wifigateManagerLoading = {
+  const controller = {
     begin,
     whenStyled,
     advance(ticket, value) {
@@ -129,11 +148,13 @@
         clearTimeout(timer);
         const shell = document.querySelector(".platform-shell");
         if (shell) { shell.inert = false; shell.setAttribute("aria-busy", "false"); }
-        html.removeAttribute("data-manager-loading");
-        find("manager-loading").hidden = true;
+        html.removeAttribute(loadingAttribute);
+        find().hidden = true;
       } catch { fail(); }
     },
     fail,
   };
+  if (profile) window.wifigateDashboardLoading = controller;
+  else window.wifigateManagerLoading = controller;
   begin();
 })();

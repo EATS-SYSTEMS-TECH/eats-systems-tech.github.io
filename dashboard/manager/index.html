@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
     <title>Manager | WIFIGATE</title>
-    <style>
+    <style id="manager-loading-styles">
       html[data-manager-loading] { overflow: hidden; }
       html[data-manager-loading] .platform-shell { visibility: hidden !important; }
       #manager-loading {
@@ -21,7 +21,7 @@
         justify-items: center;
         overflow: auto;
         padding: clamp(14px, 4vw, 56px);
-        background: radial-gradient(ellipse at 50% 38%, #fff 0%, #f1f5fc 85%);
+        background: radial-gradient(ellipse at 50% 38%, #fff 0%, var(--loading-backdrop, #f1f5fc) 85%);
         color: #151515;
         font: 16px/1.6 system-ui, sans-serif;
         text-align: center;
@@ -35,10 +35,10 @@
         inline-size: min(100%, 730px);
         padding-block: clamp(24px, 5vw, 46px);
         padding-inline: clamp(16px, 4vw, 48px);
-        border: 1px solid #dce5f3;
+        border: 1px solid var(--loading-panel-border, #dce5f3);
         border-radius: clamp(16px, 3vw, 26px);
         background: #fff;
-        box-shadow: 0 20px 64px #152f5d12;
+        box-shadow: 0 20px 64px var(--loading-panel-shadow, #152f5d12);
       }
       #manager-loading strong {
         font-size: clamp(24px, 5.5vw, 42px);
@@ -48,7 +48,7 @@
       #manager-loading p {
         max-inline-size: 44ch;
         margin: 0;
-        color: #475569;
+        color: var(--loading-text, #475569);
         font-size: clamp(15px, 2.2vw, 18px);
         text-wrap: balance;
       }
@@ -66,19 +66,19 @@
         overflow: hidden;
         border: 0;
         border-radius: inherit;
-        background: #e8eff9;
-        box-shadow: inset 0 0 0 1px #d8e3f3;
-        accent-color: #146bff;
+        background: var(--loading-track, #e8eff9);
+        box-shadow: inset 0 0 0 1px var(--loading-track-border, #d8e3f3);
+        accent-color: var(--loading-fill-end, #146bff);
       }
       #manager-loading progress::-webkit-progress-bar { background: transparent; }
       #manager-loading progress::-webkit-progress-value {
         border-radius: 12px;
-        background: linear-gradient(90deg, #0757df, #146bff);
+        background: linear-gradient(90deg, var(--loading-accent, #0757df), var(--loading-fill-end, #146bff));
         box-shadow: inset 0 1px 0 #ffffff52;
       }
       #manager-loading progress::-moz-progress-bar {
         border-radius: 12px;
-        background: linear-gradient(90deg, #0757df, #146bff);
+        background: linear-gradient(90deg, var(--loading-accent, #0757df), var(--loading-fill-end, #146bff));
         box-shadow: inset 0 1px 0 #ffffff52;
       }
       .manager-loading__art {
@@ -110,7 +110,7 @@
         inset-inline: 0;
         inset-block-end: 7px;
         block-size: 1px;
-        background: linear-gradient(var(--route-direction), #d9eaff91 var(--stage-width), #a9c0e2 0);
+        background: linear-gradient(var(--route-direction), var(--loading-route-filled, #d9eaff91) var(--stage-width), var(--loading-route-empty, #a9c0e2) 0);
         mask-image: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 9px);
       }
       .manager-loading__stations {
@@ -119,7 +119,7 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         place-items: end center;
-        color: #557eb7;
+        color: var(--loading-station, #557eb7);
       }
       .manager-loading__stations svg {
         block-size: clamp(18px, 4vw, 23px);
@@ -134,7 +134,7 @@
       #manager-loading-progress[value="2"] + .manager-loading__art .manager-loading__stations svg:nth-child(-n+2),
       #manager-loading-progress[value="3"] + .manager-loading__art .manager-loading__stations svg:nth-child(-n+3),
       #manager-loading-progress[value="4"] + .manager-loading__art .manager-loading__stations svg {
-        color: #eef6ff;
+        color: var(--loading-station-active, #eef6ff);
       }
       .manager-loading__signal-lane {
         position: absolute;
@@ -159,7 +159,7 @@
         inline-size: 27px;
         block-size: 11px;
         color: #fff;
-        filter: drop-shadow(0 0 2px #c0daff);
+        filter: drop-shadow(0 0 2px var(--loading-signal-glow, #c0daff));
       }
       html[dir="rtl"] .manager-loading__signal { transform: scaleX(-1); }
       .manager-loading__gate-leaf,
@@ -213,12 +213,12 @@
         min-block-size: 44px;
         padding-inline: 12px;
         border-radius: 8px;
-        color: #0757df;
+        color: var(--loading-accent, #0757df);
         font-size: 14px;
         text-underline-offset: 4px;
       }
-      #manager-loading a:hover { background: #edf3ff; }
-      #manager-loading a:focus-visible { outline: 2px solid #0757df; outline-offset: 3px; }
+      #manager-loading a:hover { background: var(--loading-link-hover, #edf3ff); }
+      #manager-loading a:focus-visible { outline: 2px solid var(--loading-accent, #0757df); outline-offset: 3px; }
       @media (forced-colors: active) {
         #manager-loading progress { appearance: auto; accent-color: auto; }
         .manager-loading__art { display: none; }
@@ -227,7 +227,7 @@
       html[lang="he"] #manager-loading [lang="en"] { display: none; }
       html[lang="he"] #manager-loading [lang="he"] { display: inline; }
     </style>
-    <script src="/js/manager-loading.js?v=20261215reactive1"></script>
+    <script src="/js/manager-loading.js?v=20261215dashboard1"></script>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261119remember1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/platform.css?v=20261213palette1" media="print" data-manager-style />
@@ -235,7 +235,7 @@
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261215plans1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/manager-site-theme.css?v=20261213header1" media="print" data-manager-style />
-    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261215plans1"></script>
+    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261215dashboard1"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
@@ -248,6 +248,7 @@
       <div class="manager-loading__panel">
         <strong dir="ltr">WIFIGATE Manager</strong>
         <p id="manager-loading-label"><span lang="en">Loading your workspace…</span><span lang="he">טוענים את סביבת הניהול…</span></p>
+        <!-- loading art -->
         <div class="manager-loading__track">
           <progress id="manager-loading-progress" max="4" value="0" aria-label="Workspace loading progress"></progress>
           <div class="manager-loading__art" aria-hidden="true">
@@ -281,6 +282,7 @@
             </div>
           </div>
         </div>
+        <!-- /loading art -->
         <a href=""><span lang="en">Reload page</span><span lang="he">טעינה מחדש</span></a>
       </div>
     </section>

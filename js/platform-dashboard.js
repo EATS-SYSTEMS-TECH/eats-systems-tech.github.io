@@ -56,14 +56,21 @@ import {
 
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
-await loadWorkspaceCopy(language);
+const selectedProduct = document.body.dataset.product;
+const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
+  : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
+  : undefined;
+try {
+  await loadWorkspaceCopy(language);
+} catch (error) {
+  startupLoading?.fail();
+  throw error;
+}
 const pageText = (hebrew, english) => workspaceText(language, hebrew, english);
 const copy = platformText(language);
-const selectedProduct = document.body.dataset.product;
 const dashboardProductIds = visibleProductIds.filter(
   (id) => id !== "host" || !isPageHidden("wifigate-host"),
 );
-const managerLoading = selectedProduct === "manager" ? window.wifigateManagerLoading : undefined;
 const managementPage = document.body.dataset.platformView === "management";
 const payManagementPage = selectedProduct === "pay" && document.body.dataset.payView === "management";
 // WIFIGATE Reservations: a Founder page of its own, apart from the
@@ -529,7 +536,7 @@ async function refresh() {
   clearPrivate();
   const requestGeneration = generation;
   const user = currentUser;
-  const loadingTicket = managerLoading?.begin();
+  const loadingTicket = startupLoading?.begin();
   let revealWorkspace = true, loadingFailed = false;
   $("#platform-status").textContent = copy.checking;
   $("#platform-status").dataset.state = "loading";
@@ -538,7 +545,7 @@ async function refresh() {
     const result = await getPlatformProfile(user);
     if (requestGeneration !== generation || currentUser !== user) return;
     identity = parsePlatformIdentity(result, user.uid);
-    managerLoading?.advance(loadingTicket, 2);
+    startupLoading?.advance(loadingTicket, 2);
     renderFounderTag(identity.platformRole, identity.user.emailVerified);
     const refusal = signInRefusal(identity);
     if (refusal) {
@@ -682,10 +689,11 @@ async function refresh() {
         });
         await managerDashboard.ready;
         if (requestGeneration !== generation) return;
-        managerLoading?.advance(loadingTicket, 3);
+        startupLoading?.advance(loadingTicket, 3);
       }
     } else {
       renderProducts();
+      startupLoading?.advance(loadingTicket, 3);
       if (canOpenFactory(identity)) {
         $("#profile-subscriptions").after(factoryProfileCard);
       }
@@ -710,7 +718,7 @@ async function refresh() {
     $("#platform-retry").textContent = copy.retry;
   } finally {
     if (revealWorkspace && requestGeneration === generation)
-      await managerLoading?.finish(loadingTicket, loadingFailed);
+      await startupLoading?.finish(loadingTicket, loadingFailed);
   }
 }
 
@@ -1307,5 +1315,5 @@ if (desktopRequest === null || (desktopRequest && window.top !== window)) {
   void refresh();
 }).catch((error) => {
   $("#platform-status").textContent = authErrorMessage(error, language);
-  managerLoading?.fail();
+  startupLoading?.fail();
 });

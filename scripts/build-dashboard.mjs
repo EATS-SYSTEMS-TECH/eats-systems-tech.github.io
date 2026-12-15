@@ -1,6 +1,7 @@
 import { build } from "esbuild";
 import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { renderDashboardLoading, withoutDashboardLoading } from "./lib/dashboard-loading.mjs";
 import {
   dashboardBundle,
   pickerBundle,
@@ -26,10 +27,14 @@ await copyFile(path.join(root, hostPage), path.join(root, overviewPage));
 // The global admin page shares the authenticated shell, with its own view.
 const managementPage = path.join(root, "dashboard/platform/index.html");
 await mkdir(path.dirname(managementPage), { recursive: true });
-const profilePage = await readFile(
-  path.join(root, "dashboard/index.html"),
-  "utf8",
+const profilePath = path.join(root, "dashboard/index.html");
+const managerPage = await readFile(path.join(root, "dashboard/manager/index.html"), "utf8");
+const renderedProfile = await renderDashboardLoading(
+  (await readFile(profilePath, "utf8")).replaceAll("\r\n", "\n"),
+  managerPage.replaceAll("\r\n", "\n"),
 );
+await writeFile(profilePath, renderedProfile);
+const profilePage = withoutDashboardLoading(renderedProfile);
 await writeFile(
   managementPage,
   profilePage.replace(
@@ -63,10 +68,6 @@ const managerManagementPage = path.join(
   "dashboard/manager/platform/index.html",
 );
 await mkdir(path.dirname(managerManagementPage), { recursive: true });
-const managerPage = await readFile(
-  path.join(root, "dashboard/manager/index.html"),
-  "utf8",
-);
 await writeFile(
   managerManagementPage,
   managerPage.replace(

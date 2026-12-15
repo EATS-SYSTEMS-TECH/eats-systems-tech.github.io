@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startSite, scenario, waitForManagerStartup } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
 const estimate = (amounts, quantities) => ({kind: "monthly-estimate", currency: "USD", monthlyCents: amounts.reduce((a,b) => a+b,0), lines: Object.fromEntries(["gates", "dualControls", "groups", "organizations"].map((key,i) => [key,{amountCents: amounts[i], quantity: quantities[i]}]))});
@@ -31,6 +31,7 @@ test("the profile follows the Host visibility switch without blocking the direct
         page.setDefaultTimeout(8000);
         const query = `?lang=${language}`;
         await page.goto(origin + "/dashboard/" + query + "&product=host");
+        await waitForDashboardStartup(page);
         await page.locator(".product-tile").first().waitFor();
         assert.deepEqual(
           await page.locator(".product-tile").evaluateAll((tiles) => tiles.map((tile) => tile.dataset.product)),
@@ -109,6 +110,7 @@ test("profile and Manager share one header and identify the current page in both
       });
       const currentMarker = page.locator(".product-switcher__current");
       await page.goto(origin + "/dashboard/" + query);
+      await waitForDashboardStartup(page);
       const managerCard = page.locator('.product-tile[data-product="manager"]');
       const overview = await managerCard.locator(".profile-plan-overview").boundingBox();
       const pricing = await managerCard.locator(".profile-plan-pricing").boundingBox();
@@ -127,7 +129,7 @@ test("profile and Manager share one header and identify the current page in both
       await page.locator("#product-switcher-button").click();
       await page.locator('[data-product-option="manager"]').click();
       await page.waitForURL(origin + "/dashboard/manager/" + query);
-      await waitForManagerStartup(page);
+      await waitForDashboardStartup(page);
       await page.locator("#product-switcher-button").click();
       assert.deepEqual(await appearance(), profileAppearance);
       assert.equal(await currentMarker.count(), 1);
@@ -234,7 +236,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
             await page.goto(
               origin + `/dashboard/${product ? product + "/" : ""}` + query,
             );
-            if (product === "manager") await waitForManagerStartup(page);
+            if (!product || product === "manager") await waitForDashboardStartup(page);
             await page.locator("#product-switcher-button").waitFor();
             const reject = page.locator("[data-cookie-reject]");
             if (await reject.isVisible()) await reject.click();
@@ -361,6 +363,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
               });
             await panel.locator("a.dashboard-profile-identity").click();
             await page.waitForURL(origin + "/dashboard/" + query);
+            await waitForDashboardStartup(page);
             await page
               .getByRole("heading", {
                 name: language === "he" ? "הפרופיל שלי" : "My profile",
