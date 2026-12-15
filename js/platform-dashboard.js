@@ -25,6 +25,7 @@ import {
   canOpenFactory,
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
+import { profileDashboardCopy } from "./profile-dashboard-copy.js";
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
@@ -60,6 +61,9 @@ import {
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
 const selectedProduct = document.body.dataset.product;
+const profileDashboard = document.body.hasAttribute("data-profile-dashboard");
+const [plansHeading, estimateNote, monthlyTotalLabel, refreshAccessLabel] =
+  profileDashboardCopy[language] ?? profileDashboardCopy.en;
 const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
   : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
   : undefined;
@@ -222,6 +226,12 @@ for (const node of document.querySelectorAll("[data-copy-alt]"))
   node.setAttribute("alt", copy[node.dataset.copyAlt]);
 for (const node of document.querySelectorAll("[data-profile-en]"))
   node.textContent = workspaceText(language, node.dataset.profileHe, node.dataset.profileEn);
+if (profileDashboard) {
+  $("#profile-subscriptions-title").textContent = plansHeading;
+  $(".profile-subscriptions-note").textContent = estimateNote;
+  $(".profile-subscription-total > span").textContent = monthlyTotalLabel;
+  $("#platform-account-title").textContent = pageText("פרטים אישיים ואבטחה", "Account and security");
+}
 if (!selectedProduct) {
   const title = factoryPage
     ? pageText("הדשבורד", "Dashboard")
@@ -517,7 +527,7 @@ function renderProducts() {
     profile.hidden = tiles.length === 0;
   }
   $("#platform-retry").hidden = false;
-  $("#platform-retry").textContent = copy.refresh;
+  $("#platform-retry").textContent = profileDashboard ? refreshAccessLabel : copy.refresh;
   if (
     identity.user.emailVerified &&
     (!identity.mfa.enrolled ||
@@ -693,15 +703,20 @@ async function refresh() {
     } else {
       renderProducts();
       startupLoading?.advance(loadingTicket, 3);
-      if (canOpenFactory(identity)) {
+      const factoryAvailable = canOpenFactory(identity);
+      if (factoryAvailable) {
         $("#profile-subscriptions").after(factoryProfileCard);
       }
       if (identity.platformRole === "admin" && identity.mfa.verified) {
         adminTools.hidden = false;
         managementEntry.hidden = false;
-        if (canOpenFactory(identity)) {
+        if (factoryAvailable) {
           adminToolsContent.append(factoryFounderLink);
           adminTools.dataset.factoryVisible = "true";
+        }
+        if (profileDashboard) {
+          const toolsAnchor = factoryAvailable ? factoryProfileCard : $("#profile-subscriptions");
+          toolsAnchor.after(adminTools);
         }
       }
     }

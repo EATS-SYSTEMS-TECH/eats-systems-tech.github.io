@@ -150,13 +150,17 @@ test("the management shortcut follows the interface direction and the admin page
       const entry = page.locator("#platform-management-entry");
       await entry.waitFor();
       assert.equal(requests, 0);
+      const tools = page.getByRole("navigation", { name: language === "he" ? "למייסדים בלבד" : "Founders only" });
+      assert.equal(await tools.evaluate((node) => getComputedStyle(node).position), "static");
+      await tools.scrollIntoViewIfNeeded();
       const box = await entry.boundingBox();
-      assert.ok(box.y + box.height <= 900 && box.y >= 750);
-      assert.ok(language === "he" ? box.x + box.width > width - 48 : box.x < 48);
-      const tools = page.getByRole("navigation", { name: "WIFIGATE Admins only" });
+      const toolsBox = await tools.boundingBox();
+      assert.ok(box.y >= toolsBox.y && box.y + box.height <= toolsBox.y + toolsBox.height);
       const reservations = tools.locator("#platform-reservations-entry");
       assert.equal(await reservations.getAttribute("href"), "/dashboard/reservations/" + suffix);
-      assert.ok((await reservations.boundingBox()).y < box.y);
+      assert.deepEqual(await tools.locator(".platform-management-entry").evaluateAll((items) => items.slice(0, 2).map((item) => item.id)), [
+        "platform-reservations-entry", "platform-management-entry",
+      ]);
       assert.equal(await page.locator(".reservations-entry").count(), 0);
       const toggle = tools.locator('.platform-admin-tools-toggle');
       const expandedHeight = (await tools.boundingBox()).height;
@@ -166,7 +170,7 @@ test("the management shortcut follows the interface direction and the admin page
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
       assert.equal(await entry.isVisible(),false);
       assert.equal(await reservations.isVisible(),false);
-      assert.ok((await tools.boundingBox()).height < expandedHeight - 70,'minimizing frees screen space');
+      assert.ok((await tools.boundingBox()).height < expandedHeight - 40, "minimizing frees screen space");
       await page.reload();
       await tools.waitFor();
       assert.equal(await toggle.getAttribute('aria-expanded'),'false','minimized state survives navigation in the tab');

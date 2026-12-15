@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { profileDashboardCopy } from "../js/profile-dashboard-copy.js";
+import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
+import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+
+test("the mobile profile shows localized plans above account security", { concurrency: 4 }, async (t) => {
+  const { origin, browser } = await startSite(t);
+  const languages = SITE_LANGUAGES.map(({ code }) => code);
+  assert.deepEqual(Object.keys(profileDashboardCopy).sort(), [...languages].sort());
+
+  await Promise.all(languages.map((language) => t.test(language, async (t) => {
+    const { page, context, errors } = await scenario(browser, {
+      admin: true,
+      platformRole: "admin",
+      host: "active",
+      pay: "active",
+      manager: "active",
+      enrolled: true,
+      verified: true,
+      viewport: { width: 320, height: 844 },
+    });
+    t.after(() => context.close());
+
+    await page.clock.install();
+    await page.goto(`${origin}/dashboard/?lang=${encodeURIComponent(language)}`);
+    await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
+    await page.clock.fastForward(7_000);
+    await waitForDashboardStartup(page);
+
+    const [heading, note, , refresh] = profileDashboardCopy[language];
+    const plans = page.locator("#profile-subscriptions");
+    const account = page.locator("#platform-account-panel");
+    assert.equal(await page.locator("html").getAttribute("lang"), language);
+    assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(language) ? "rtl" : "ltr");
+    assert.equal(await plans.getByRole("heading", { name: heading, exact: true }).isVisible(), true);
+    assert.equal(await plans.getByText(note, { exact: true }).isVisible(), true);
+    assert.equal(await page.getByRole("button", { name: refresh, exact: true }).isVisible(), true);
+    assert.equal(await plans.locator("#product-grid").evaluate((grid) => getComputedStyle(grid).direction),
+      RTL_LANGUAGES.has(language) ? "rtl" : "ltr");
+    assert.deepEqual(
+      await plans.locator(".product-tile:visible").evaluateAll((cards) => cards.map((card) => card.dataset.product)),
+      ["manager", "pay", "host"],
+    );
+
+    const plansBox = await plans.boundingBox();
+    const accountBox = await account.boundingBox();
+    assert.ok(plansBox && accountBox && plansBox.y + plansBox.height <= accountBox.y,
+      "Subscription plans must render entirely above account security");
+    assert.equal(await page.locator(".platform-shell > .platform-admin-tools").evaluate(
+      (tools) => getComputedStyle(tools).position), "static");
+    const viewport = await page.evaluate(() => ({
+      width: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    assert.equal(viewport.width, 320);
+    assert.ok(viewport.scrollWidth <= viewport.width,
+      `Document is ${viewport.scrollWidth}px wide at a ${viewport.width}px viewport`);
+    assert.deepEqual(errors, []);
+  })));
+});
+
+test("generated admin pages keep the profile dashboard's layout scoped to the profile", async () => {
+  for (const view of ["platform", "reservations", "factory", "manager/platform"]) {
+    const html = await readFile(new URL(`../dashboard/${view}/index.html`, import.meta.url), "utf8");
+    assert.doesNotMatch(html, /data-profile-dashboard|profile-dashboard-overview|\/css\/profile-dashboard\.css/, view);
+    if (view !== "manager/platform") {
+      const account = html.indexOf('id="platform-account-panel"');
+      const plans = html.indexOf('id="profile-subscriptions"');
+      assert.ok(account >= 0 && account < plans, `${view} retains the shared shell's account order`);
+    }
+  }
+});

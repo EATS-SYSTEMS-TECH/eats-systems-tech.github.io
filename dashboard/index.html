@@ -271,16 +271,17 @@
     <link rel="stylesheet" href="/css/host-portal.css?v=20261119remember1" media="print" data-dashboard-style />
     <link rel="stylesheet" href="/css/platform.css?v=20261213palette1" media="print" data-dashboard-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261215plans1" media="print" data-dashboard-style />
+    <link rel="stylesheet" href="/css/profile-dashboard.css?v=20261215profile1" media="print" data-dashboard-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-dashboard-style />
     <link rel="stylesheet" href="/css/reservations.css?v=20261029adminux1" media="print" data-dashboard-style />
-    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261215switcher1"></script>
+    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261215profile1"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
     <script src="/js/accessibility.js?v=20261027d" defer></script>
     <script src="/js/portal-accessibility.js?v=20261119a11y1" defer></script>
   </head>
-  <body data-product="" class="platform-page">
+  <body data-product="" class="platform-page" data-profile-dashboard>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- dashboard loader body -->
     <section id="dashboard-loading" role="status" aria-live="polite" aria-atomic="true">
@@ -346,26 +347,39 @@
           <div id="manager-profile" class="account-menu"></div>
         </div>
       </header>
-      <section class="platform-heading">
-        <p class="platform-eyebrow" data-copy="eyebrow">
-          YOUR WIFIGATE WORKSPACE
-        </p>
-        <h1 id="platform-title" data-copy="title">Choose your product</h1>
-        <p data-copy="intro">
-          Choose a workspace to continue. Your available products and the next
-          step are shown below.
-        </p>
+      <div class="profile-dashboard-overview">
+        <section class="platform-heading">
+          <p class="platform-eyebrow" data-copy="eyebrow">
+            YOUR WIFIGATE WORKSPACE
+          </p>
+          <h1 id="platform-title" data-copy="title">Choose your product</h1>
+          <p data-copy="intro">
+            Choose a workspace to continue. Your available products and the next
+            step are shown below.
+          </p>
+        </section>
+        <p id="platform-status" role="status" aria-live="polite"></p>
+        <button
+          id="platform-retry"
+          class="platform-button"
+          type="button"
+          data-copy="retry"
+          hidden
+        >
+          Try again
+        </button>
+      </div><!-- /profile-dashboard-overview -->
+      <section id="profile-subscriptions" class="profile-subscriptions portal-panel" aria-labelledby="profile-subscriptions-title" data-billing-mode="preview" hidden>
+        <header class="profile-subscriptions-heading">
+          <h2 id="profile-subscriptions-title" data-profile-en="WIFIGATE For Business plans" data-profile-he="מסלולי WIFIGATE For Business">WIFIGATE For Business plans</h2>
+          <p class="profile-subscriptions-note" data-profile-en="Monthly estimates before tax. This page does not collect payments." data-profile-he="אומדן חודשי לפני מס. בדף זה לא מתבצע חיוב.">Monthly estimates before tax. This page does not collect payments.</p>
+        </header>
+        <div id="product-grid" class="product-grid" hidden></div>
+        <div class="profile-subscription-total" hidden>
+          <span data-profile-en="Monthly total for listed plans" data-profile-he="סה״כ לחודש למסלולים המוצגים">Monthly total for listed plans</span>
+          <strong id="profile-subscription-total" dir="auto"></strong>
+        </div>
       </section>
-      <p id="platform-status" role="status" aria-live="polite"></p>
-      <button
-        id="platform-retry"
-        class="platform-button"
-        type="button"
-        data-copy="retry"
-        hidden
-      >
-        Try again
-      </button>
       <section
         id="platform-account-panel"
         class="platform-account portal-panel"
@@ -393,17 +407,6 @@
           settings belong to this account.
         </p>
         <dl id="profile-details" class="profile-details"></dl>
-      </section>
-      <section id="profile-subscriptions" class="profile-subscriptions portal-panel" aria-labelledby="profile-subscriptions-title" data-billing-mode="preview" hidden>
-        <header class="profile-subscriptions-heading">
-          <h2 id="profile-subscriptions-title" data-profile-en="WIFIGATE For Business plans" data-profile-he="מסלולי WIFIGATE For Business">WIFIGATE For Business plans</h2>
-          <p class="profile-subscriptions-note" data-profile-en="Monthly estimates before tax. This page does not collect payments." data-profile-he="אומדן חודשי לפני מס. בדף זה לא מתבצע חיוב.">Monthly estimates before tax. This page does not collect payments.</p>
-        </header>
-        <div id="product-grid" class="product-grid" hidden></div>
-        <div class="profile-subscription-total" hidden>
-          <span data-profile-en="Monthly total for listed plans" data-profile-he="סה״כ לחודש למסלולים המוצגים">Monthly total for listed plans</span>
-          <strong id="profile-subscription-total" dir="auto"></strong>
-        </div>
       </section>
       <section id="product-workspace" class="portal-panel" hidden>
         <h2 id="product-title"></h2>

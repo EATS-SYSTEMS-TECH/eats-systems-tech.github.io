@@ -211,7 +211,7 @@ test("workspaces: the button never covers the footer links at the end of the pag
       }
 });
 
-test("workspaces: the button rests above the admin tools in its corner and returns while the menu is open", async (t) => {
+test("the profile's inline founder tools keep the accessibility button in its corner", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const code of ["en", "he"])
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -219,19 +219,20 @@ test("workspaces: the button rests above the admin tools in its corner and retur
         origin + "/dashboard/" + (code === "he" ? "?lang=he" : ""), ".platform-admin-tools:not([hidden])");
       try {
         const { page } = fixture;
+        const toolsPanel = page.locator(".platform-admin-tools");
+        assert.equal(await toolsPanel.evaluate((node) => getComputedStyle(node).position), "static");
+        await toolsPanel.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
         const boxes = () => page.evaluate(() => ({
           fab: document.querySelector("#a11y-fab").getBoundingClientRect().toJSON(),
           tools: document.querySelector(".platform-admin-tools").getBoundingClientRect().toJSON(),
         }));
-        await page.waitForFunction(() => document.querySelector("#a11y-fab").style.getPropertyValue("--a11y-fab-lift"));
-        let { fab, tools } = await boxes();
+        const { fab, tools } = await boxes();
         assert.equal(overlap(fab, tools), false, `${code} ${viewport.width}: the button covers the admin tools`);
-        assert.ok(fab.bottom <= tools.top, `${code} ${viewport.width}: the button is above the tools`);
-        // Collapsing the tools brings the button down with them.
         await page.locator(".platform-admin-tools-toggle").click();
-        await page.waitForFunction((top) => document.querySelector("#a11y-fab").getBoundingClientRect().bottom > top, fab.bottom);
-        ({ fab, tools } = await boxes());
-        assert.equal(overlap(fab, tools), false, `${code} ${viewport.width}: collapsed`);
+        const collapsed = await boxes();
+        assert.equal(collapsed.fab.bottom, fab.bottom);
+        assert.ok(collapsed.tools.height < tools.height);
+        assert.equal(overlap(collapsed.fab, collapsed.tools), false, `${code} ${viewport.width}: collapsed`);
         assert.deepEqual(fixture.errors, []);
       } finally {
         await fixture.context.close();

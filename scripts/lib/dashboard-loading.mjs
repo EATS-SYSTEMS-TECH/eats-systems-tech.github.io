@@ -102,6 +102,11 @@ export function withoutDashboardLoading(profile) {
     .replace(line("dashboard loader head"), "")
     .replace(line("dashboard loader body"), "")
     .replace(" data-dashboard-loading", "")
+    .replace(" data-profile-dashboard", "")
+    .replace(/^    <link rel="stylesheet" href="\/css\/profile-dashboard\.css\?v=[^"]+" media="print" data-dashboard-style \/>\n/m, "")
+    .replace(/^      <div class="profile-dashboard-overview">\n([\s\S]*?)\n      <\/div><!-- \/profile-dashboard-overview -->\n/m,
+      (_, content) => content.replace(/^  /gm, "") + "\n")
+    .replace(/(^      <section id="profile-subscriptions"[\s\S]*?^      <\/section>\n)(^      <section\n        id="platform-account-panel"[\s\S]*?^      <\/section>\n)/m, "$2$1")
     .replaceAll(' media="print" data-dashboard-style', "")
     .replace(' inert aria-busy="true"', "");
 }
