@@ -2,6 +2,7 @@ import { renderProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import { attachPopover } from "./popover.js";
 import { workspaceText } from "./workspace-copy.js";
+import { localeQuery } from "./site-locale.js";
 
 // Mounted once per page so authentication refreshes never duplicate listeners.
 export function createManagerProfile({
@@ -27,17 +28,16 @@ export function createManagerProfile({
       <button id="platform-sign-out" class="platform-sign-out" type="button" data-copy="signOut" disabled></button>
     </section>`;
   const find = (selector) => root.querySelector(selector);
-  find(".dashboard-profile-identity").href = he
-    ? "/dashboard/?lang=he"
-    : "/dashboard/";
+  find(".dashboard-profile-identity").href = "/dashboard/" + localeQuery(language);
   const button = find("#manager-profile-button");
   const panel = find("#manager-profile-panel");
   if (locationLabel) {
     find(".dashboard-profile-location__label").textContent = workspaceText(language, "אתם כאן", "You are here");
     find(".dashboard-profile-location__value").textContent = locationLabel;
   }
-  panel.setAttribute("aria-label", he ? "הפרופיל שלי" : "My profile");
-  button.setAttribute("aria-label", he ? "הפרופיל שלי" : "My profile");
+  const profileLabel = workspaceText(language, "הפרופיל שלי", "My profile");
+  panel.setAttribute("aria-label", profileLabel);
+  button.setAttribute("aria-label", profileLabel);
   find("#platform-sign-out").textContent = he ? "התנתקות" : "Sign out";
   const popover = attachPopover(button, panel, { align: "end" });
   return {

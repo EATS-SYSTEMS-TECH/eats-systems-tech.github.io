@@ -314,7 +314,7 @@ test("every dashboard shares a flag selector and profile entry into My profile",
               return { width: Math.round(box.width), height: Math.round(box.height), radius: style.borderRadius, padding: style.padding, pillWidth: Math.round(pillBox.width), pillHeight: Math.round(pillBox.height), pillBackground: pillStyle.backgroundColor, pillBorder: pillStyle.borderColor };
             });
             const chromeKey = `${language}-${width}`;
-            const website = header.getByRole("link", {name:"WIFIGATE Website",exact:true});
+            const website = header.getByRole("link", {name: language === "he" ? "אתר WIFIGATE" : "WIFIGATE Website", exact: true});
             assert.equal(await website.count(),1);
             assert.equal(await website.getAttribute("href"),language === "he" ? "/he/" : "/");
             assert.equal(await website.isVisible(),true);

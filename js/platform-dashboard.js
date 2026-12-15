@@ -291,7 +291,7 @@ const dashboardHome = selectedProduct
 $(".platform-header .brand").href = dashboardHome;
 $(".platform-header .brand").setAttribute(
   "aria-label",
-  language === "he" ? "דף הבית של הדשבורד" : "Dashboard home",
+  pageText("דף הבית של הדשבורד", "Dashboard home"),
 );
 if (language !== "en") {
   const home = $("#account-deleted-home");
@@ -590,6 +590,25 @@ const previewWorkspaceStyles = {
 };
 const previewMounts = { manager: mountManagerPreview, host: mountHostPreview, pay: mountPayPreview };
 
+function mountDashboardRoleGuide() {
+  if (factoryPage) return;
+  mountRoleGuideButton({ language, productOptions: dashboardProductIds, context: () => {
+    if (activeFounderPreview) {
+      const products = activeFounderPreview.products;
+      const page = previewPage(activeFounderPreview);
+      return {
+        product: page === "profile" ? products[0] : page,
+        plan: products.length ? "user" : null,
+        productOptions: products.length ? products : dashboardProductIds,
+      };
+    }
+    const requested = selectedProduct || new URLSearchParams(location.search).get("product");
+    const product = dashboardProductIds.includes(requested) ? requested : dashboardProductIds[0];
+    const role = identity?.products?.[product]?.role;
+    return { product, plan: identity?.platformRole === "admin" ? "admin" : ["admin", "user"].includes(role) ? role : null, organizationRole: document.body.dataset.organizationRole };
+  } });
+}
+
 function closePreviewWorkspace() {
   previewWorkspace?.close();
   previewWorkspace = undefined;
@@ -615,6 +634,7 @@ function renderFounderUserPreview() {
   $(".dashboard-profile-identity").href = previewLink("profile", language);
   $(".platform-header .brand").href = previewLink("profile", language);
   showIdentity(sample, {});
+  mountDashboardRoleGuide();
   renderProductSwitcher($("#product-switcher"), sample, profile ? "" : page, language, "", {
     profileHref: previewLink("profile", language),
     productHref: previewLink,
@@ -696,12 +716,7 @@ async function refresh() {
     }
     renderFounderTag(identity.platformRole, identity.user.emailVerified);
     showIdentity();
-    if (!factoryPage) mountRoleGuideButton({ language, productOptions: dashboardProductIds, context: () => {
-      const requested = selectedProduct || new URLSearchParams(location.search).get("product");
-      const product = dashboardProductIds.includes(requested) ? requested : dashboardProductIds[0];
-      const role = identity?.products?.[product]?.role;
-      return { product, plan: identity?.platformRole === "admin" ? "admin" : ["admin", "user"].includes(role) ? role : null, organizationRole: document.body.dataset.organizationRole };
-    } });
+    mountDashboardRoleGuide();
     $("#platform-status").textContent = identity.user.emailVerified
       ? ""
       : copy.unverified;

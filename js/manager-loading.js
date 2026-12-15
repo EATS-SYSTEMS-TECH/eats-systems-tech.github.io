@@ -2,19 +2,24 @@
 (() => {
   const html = document.documentElement;
   const profile = html.hasAttribute("data-dashboard-loading");
-  const loader = profile ? "dashboard-loading" : "manager-loading";
+  const host = html.hasAttribute("data-host-loading");
+  const workspace = profile ? "dashboard" : host ? "host" : "manager";
+  const loader = `${workspace}-loading`;
   const loadingAttribute = `data-${loader}`;
   if (!html.hasAttribute(loadingAttribute)) return;
-  const styleAttribute = profile ? "data-dashboard-style" : "data-manager-style";
+  const styleAttribute = `data-${workspace}-style`;
+  const bundle = host ? "host-dashboard.bundle.js" : "platform-dashboard.bundle.js";
+  const presentationError = host ? "HOST_PRESENTATION_FAILED" : "MANAGER_PRESENTATION_FAILED";
   const requested = new URLSearchParams(location.search).get("lang")?.toLowerCase();
   const languages = new Map(Object.entries(JSON.parse(document.currentScript.dataset.languages ?? "{}")));
   const copy = languages.get(location.pathname.split("/")[1].toLowerCase()) ?? languages.get(requested) ?? languages.get("en");
   const he = requested === "he";
   html.lang = copy?.code ?? (he ? "he" : "en");
   html.dir = copy?.dir ?? (he ? "rtl" : "ltr");
+  const title = host ? "WIFIGATE HOST" : "WIFIGATE Manager";
   const labels = he
-    ? ["טוענים את WIFIGATE Manager", "בודקים את החשבון וההרשאות", "מכינים את סביבת הניהול", "משלימים את התצוגה"]
-    : ["Loading WIFIGATE Manager", "Checking your account and access", "Preparing your workspace", "Finishing your workspace"];
+    ? [`טוענים את ${title}`, "בודקים את החשבון וההרשאות", "מכינים את סביבת הניהול", "משלימים את התצוגה"]
+    : [`Loading ${title}`, "Checking your account and access", "Preparing your workspace", "Finishing your workspace"];
   const minimumLoadingTime = 7000;
   let initialRevealAt;
   let initialRevealPending = true;
@@ -23,6 +28,7 @@
   function paint() {
     const progress = find("progress"), label = find("label");
     if (!progress || !label) return;
+    if (host) find()?.toggleAttribute("data-needs-attention", fatal || delayed);
     const advanced = step > progress.value;
     progress.value = step;
     if (advanced) {
@@ -74,7 +80,7 @@
     if (!html.hasAttribute(loadingAttribute)) return;
     const target = event.target;
     if ((target instanceof HTMLLinkElement && target.rel === "stylesheet") ||
-        (target instanceof HTMLScriptElement && target.src.includes("platform-dashboard.bundle.js"))) fail();
+        (target instanceof HTMLScriptElement && target.src.includes(bundle))) fail();
   }, true);
   // Non-blocking styles let the small inline loading surface paint immediately.
   document.addEventListener("load", event => {
@@ -109,7 +115,7 @@
     screen.focus();
   });
   async function whenStyled(surface) {
-    if (fatal) throw new Error("MANAGER_PRESENTATION_FAILED");
+    if (fatal) throw new Error(presentationError);
     await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(link =>
       (link.hasAttribute(styleAttribute) ? link.dataset.loadingStyleReady === "true" : link.sheet) ? Promise.resolve() : new Promise((resolve, reject) => {
         link.addEventListener("load", resolve, { once: true });
@@ -117,7 +123,7 @@
       })));
     surface?.getBoundingClientRect();
     await document.fonts?.ready;
-    if (fatal) throw new Error("MANAGER_PRESENTATION_FAILED");
+    if (fatal) throw new Error(presentationError);
   }
   const controller = {
     begin,
@@ -156,6 +162,7 @@
     fail,
   };
   if (profile) window.wifigateDashboardLoading = controller;
+  else if (host) window.wifigateHostLoading = controller;
   else window.wifigateManagerLoading = controller;
   begin();
 })();

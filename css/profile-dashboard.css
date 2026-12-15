@@ -15,23 +15,38 @@ body[data-profile-dashboard] .platform-shell > :is(.portal-panel, .platform-admi
 .profile-dashboard-overview {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 29%) auto;
   align-items: center;
   gap: 0 clamp(12px, 3vw, 32px);
   margin-block-end: var(--profile-space);
   padding: clamp(18px, 3.5vw, 36px);
-  border: 1px solid #2d3136;
+  border: 1px solid #cdddf3;
   border-radius: clamp(14px, 2vw, 23px);
-  background: linear-gradient(115deg, #15171a, #272b30);
-  color: #fff;
+  background: linear-gradient(115deg, #fff 18%, #f4f8ff 58%, #e9f2ff);
+  color: #162940;
 }
 
 html[dir="rtl"] .profile-dashboard-overview {
-  background: linear-gradient(245deg, #15171a, #272b30);
+  background: linear-gradient(245deg, #fff 18%, #f4f8ff 58%, #e9f2ff);
+}
+
+.profile-dashboard-overview::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  min-block-size: clamp(54px, 7vw, 102px);
+  background:
+    url("/assets/img/subscription-flow/manager-3.svg") center / contain no-repeat,
+    radial-gradient(ellipse at center, #d9e9ff 8%, transparent 69%);
 }
 
 .profile-dashboard-overview:has(> .platform-heading[hidden]) { display: none; }
-.profile-dashboard-overview .platform-heading { margin: 0; }
+.profile-dashboard-overview .platform-heading {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
 .profile-dashboard-overview .platform-heading :is(.platform-eyebrow, [data-copy="intro"]) { display: none; }
 .profile-dashboard-overview h1 {
   margin: 0;
@@ -45,29 +60,29 @@ html[dir="rtl"] .profile-dashboard-overview {
   grid-column: 1 / -1;
   grid-row: 2;
   margin: 12px 0 0;
-  color: #e2e5e9;
+  color: #405571;
   overflow-wrap: anywhere;
 }
 
 .platform-page .profile-dashboard-overview #platform-retry {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   min-block-size: 44px;
   max-inline-size: 24ch;
   margin: 0;
   padding: 8px 15px;
-  border-color: #666d74;
+  border-color: #b9cde8;
   border-radius: 10px;
-  background: #ffffff12;
-  color: #fff;
+  background: #fff;
+  color: #23466f;
   font-size: 0.875rem;
   line-height: 1.35;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.platform-page .profile-dashboard-overview #platform-retry:hover:not(:disabled) { background: #ffffff28; }
-.profile-dashboard-overview #platform-retry:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.platform-page .profile-dashboard-overview #platform-retry:hover:not(:disabled) { background: #eaf2ff; }
+.profile-dashboard-overview #platform-retry:focus-visible { outline: 2px solid #0757df; outline-offset: 3px; }
 
 body[data-profile-dashboard] .platform-shell > .portal-panel {
   box-sizing: border-box;
@@ -116,14 +131,38 @@ body[data-profile-dashboard] #profile-subscriptions .product-tile {
   box-shadow: 0 1px 3px #1118270d;
 }
 
+body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="manager"] {
+  --profile-plan-art: url("/assets/img/audience/manager-residential.svg");
+}
+body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="pay"] {
+  --profile-plan-art: url("/assets/img/audience/manager-parking.svg");
+}
+body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="host"] {
+  --profile-plan-art: url("/assets/img/audience/host-rentals.svg");
+}
+
 body[data-profile-dashboard] #profile-subscriptions .profile-product-identity .product-icon {
-  border: 1px solid #e4e6e9;
+  border: 1px solid #d7e6fc;
   border-radius: 12px;
-  background: #f3f4f6;
-  color: #272b30;
+  background: #edf5ff;
+  color: #0757df;
 }
 
 body[data-profile-dashboard] .profile-plan-overview { gap: 9px; }
+@media (min-width: 421px) {
+  body[data-profile-dashboard] .profile-plan-overview::before {
+    content: "";
+    min-block-size: clamp(82px, 7.3vw, 114px);
+    margin-block-end: 3px;
+    border: 1px solid #deebff;
+    border-radius: 12px;
+    background:
+      var(--profile-plan-art) center / auto 96% no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 21px, #146bff0a 21px 22px),
+      repeating-linear-gradient(0deg, transparent 0 21px, #146bff0a 21px 22px),
+      radial-gradient(ellipse at 50% 100%, #ddecff, #f7fbff 78%);
+  }
+}
 body[data-profile-dashboard] .profile-plan-overview .product-actions > * { border-radius: 9px; }
 body[data-profile-dashboard] .profile-plan-pricing {
   gap: 10px;
@@ -193,14 +232,25 @@ body[data-profile-dashboard] .profile-details > div {
 }
 
 @media (max-width: 420px) {
-  .profile-dashboard-overview { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .profile-dashboard-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(58px, 31%);
+    row-gap: 12px;
+  }
+  .profile-dashboard-overview::before {
+    grid-row: 1 / 3;
+    min-block-size: 0;
+  }
   .platform-page .profile-dashboard-overview #platform-retry {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 2;
     justify-self: start;
     max-inline-size: 100%;
   }
   .profile-dashboard-overview #platform-status { grid-row: auto; margin-block-start: 0; }
+  body[data-profile-dashboard] #profile-subscriptions .profile-product-identity .product-icon {
+    background: var(--profile-plan-art) center / 39px auto no-repeat, #edf5ff;
+  }
+  body[data-profile-dashboard] #profile-subscriptions .profile-product-identity .product-icon svg { visibility: hidden; }
   body[data-profile-dashboard] .platform-account__head { align-items: start; }
   body[data-profile-dashboard] .profile-details dd { font-size: 13px; }
 }

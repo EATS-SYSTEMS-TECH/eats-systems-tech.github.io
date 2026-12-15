@@ -4,12 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta http-equiv="refresh" content="0; url=/dashboard/" />
+    <noscript><meta http-equiv="refresh" content="0; url=/dashboard/" /></noscript>
     <title>WIFIGATE</title>
-    <script type="module">
+    <script>
       // This product is not offered on the website for now.
-      const he = new URLSearchParams(location.search).get("lang") === "he";
-      location.replace("/dashboard/" + (he ? "?lang=he" : ""));
+      const destination = new URL("/dashboard/", location.origin);
+      const language = new URLSearchParams(location.search).get("lang");
+      if (language) destination.searchParams.set("lang", language);
+      location.replace(destination);
     </script>
   </head>
   <body>

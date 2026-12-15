@@ -130,7 +130,7 @@ export function initializeHostLocale() {
     element.setAttribute("aria-label", hostText(element.dataset.hostLabel));
   for (const link of document.querySelectorAll("a.brand")) {
     link.href = "/dashboard/host/" + localeQuery(hostLanguage);
-    link.setAttribute("aria-label", hostText("WIFIGATE Host dashboard home"));
+    link.setAttribute("aria-label", workspaceText(hostLanguage, "דף הבית של הדשבורד", "Dashboard home"));
   }
   for (const link of document.querySelectorAll(".portal-legal a")) {
     if (hostLanguage !== "en")

@@ -1,20 +1,39 @@
+body:has(> .founder-preview) {
+  --founder-launcher-right: max(var(--access-ui-corner, 16px), env(safe-area-inset-right));
+  --founder-launcher-bottom: max(var(--access-ui-corner, 16px), env(safe-area-inset-bottom));
+  --founder-launcher-height: var(--access-ui-fab, 60px);
+  --founder-launcher-gap: 10px;
+}
+
+body.has-cookie-banner:has(> .founder-preview) {
+  --founder-launcher-bottom: max(calc(var(--cookie-banner-height, 0px) + 1rem), env(safe-area-inset-bottom));
+}
+
+/* Keep the default launchers together in every reading direction. A user's
+   explicitly positioned accessibility button still takes its inline styles. */
+body:has(> .founder-preview) > :is(.a11y-fab, .a11y-panel) {
+  inset-inline-start: auto;
+  right: var(--founder-launcher-right);
+}
+
+body:has(> .founder-preview) > .a11y-fab {
+  bottom: var(--founder-launcher-bottom);
+}
+
+body.a11y-panel-open > .founder-preview { visibility: hidden; }
+
 .founder-preview {
   box-sizing: border-box;
   position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: var(--founder-launcher-right);
+  bottom: var(--founder-launcher-bottom);
   z-index: 75;
   display: grid;
-  justify-items: end;
-  gap: 8px;
-  inline-size: min(360px, calc(100vw - 32px));
+  gap: var(--founder-launcher-gap);
+  inline-size: min(360px, calc(100vw - var(--founder-launcher-right) - max(12px, env(safe-area-inset-left))));
   pointer-events: none;
   color: #15191f;
   font: inherit;
-}
-
-.founder-preview:dir(rtl) {
-  bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--access-ui-fab, 56px) + 8px);
 }
 
 html:is([data-dashboard-loading], [data-manager-loading], [data-host-loading]) .founder-preview { visibility: hidden; }
@@ -22,9 +41,9 @@ html:is([data-dashboard-loading], [data-manager-loading], [data-host-loading]) .
 .founder-preview__panel {
   box-sizing: border-box;
   display: grid;
-  gap: 12px;
+  gap: 14px;
   inline-size: 100%;
-  max-block-size: calc(100dvh - 170px);
+  max-block-size: max(60px, calc(100dvh - var(--founder-launcher-bottom) - var(--founder-launcher-height) - 36px));
   overflow: auto;
   overscroll-behavior: contain;
   pointer-events: auto;
@@ -43,6 +62,8 @@ html:is([data-dashboard-loading], [data-manager-loading], [data-host-loading]) .
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding-block-end: 8px;
+  border-block-end: 1px solid #e5e8eb;
 }
 
 .founder-preview__header h2 {
@@ -76,7 +97,40 @@ html:is([data-dashboard-loading], [data-manager-loading], [data-host-loading]) .
   font-weight: 700;
 }
 
-.founder-preview__toggle { justify-self: right; max-inline-size: 100%; box-shadow: 0 6px 18px #0f172a30; pointer-events: auto; }
+.founder-preview .founder-preview__toggle {
+  justify-self: right;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-block-size: var(--founder-launcher-height);
+  max-inline-size: calc(100% - var(--founder-launcher-height) - var(--founder-launcher-gap));
+  margin-right: calc(var(--founder-launcher-height) + var(--founder-launcher-gap));
+  padding: 9px 12px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px #0f172a30;
+  font-size: .875rem;
+  pointer-events: auto;
+}
+
+.founder-preview__toggle:is(:hover, [aria-expanded="true"]),
+.founder-preview__action:hover { background: #2b333e; }
+
+.founder-preview__chevron {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 150ms ease;
+}
+
+.founder-preview__toggle[aria-expanded="true"] .founder-preview__chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .founder-preview__chevron { transition: none; }
+}
+
+.founder-preview__action { inline-size: 100%; }
 .founder-preview[data-founder-preview="active"] .founder-preview__toggle { border-color: #8caccb; }
 .founder-preview__about {
   flex: 0 0 44px;

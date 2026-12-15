@@ -3,9 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
-// WIFIGATE Host uses Manager's first-paint progress screen: the shell stays
-// hidden and inert until the bundle, the access check and the workspace's
-// first load have settled, with Host blue as the only difference.
+// The animated first-paint screen keeps the shell inert until the workspace is ready.
 const hold = () => { let release; const promise = new Promise(resolve => { release = resolve; }); return { promise, release }; };
 const evidence = process.env.HOST_LOADING_SCREENSHOTS;
 
@@ -14,6 +12,17 @@ test("Host stays behind a first-paint progress bar until its bundle, access and 
   for (const language of ["he", "en"]) for (const width of [390, 1440]) await t.test(`${language} ${width}px`, async t => {
     const { page, context, errors } = await scenario(browser, { enrolled: true, verified: true, viewport: { width, height: 900 } });
     t.after(() => context.close());
+    await page.addInitScript(() => {
+      let firstPaint;
+      const observer = new MutationObserver(() => {
+        if (document.getElementById("host-loading-retry") && firstPaint === undefined) firstPaint = performance.now();
+        if (firstPaint !== undefined && !document.documentElement.hasAttribute("data-host-loading")) {
+          window.loaderDuration = performance.now() - firstPaint;
+          observer.disconnect();
+        }
+      });
+      observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-host-loading"] });
+    });
     const bundle = hold(), identity = hold(), workspace = hold(), reachedIdentity = hold(), reachedWorkspace = hold();
     t.after(() => { bundle.release(); identity.release(); workspace.release(); });
     await context.route("**/js/host-dashboard.bundle.js?*", async route => { await bundle.promise; await route.continue(); });
@@ -25,8 +34,15 @@ test("Host stays behind a first-paint progress bar until its bundle, access and 
     assert.equal(await shell.isVisible(), false, "HTML alone conceals the incomplete shell");
     assert.equal(await shell.evaluate(node => node.inert), true);
     assert.equal(await page.locator("html").getAttribute("dir"), language === "he" ? "rtl" : "ltr");
-    // Host's accent is its only difference from Manager's progress bar.
-    assert.equal(await progress.evaluate(node => getComputedStyle(node).accentColor), "rgb(11, 99, 255)");
+    assert.equal(await loader.locator("#host-loading-title").textContent(), "WIFIGATE HOST");
+    assert.equal(await loader.locator("#host-loading-retry").isVisible(), false);
+    assert.equal(await progress.evaluate(node => getComputedStyle(node).accentColor), "rgb(20, 107, 255)");
+    assert.ok((await progress.boundingBox()).height >= 34);
+    const animationNames = await loader.locator(".host-loading__art").evaluate(art =>
+      art.getAnimations({ subtree: true }).map(animation => animation.animationName));
+    for (const part of ["signal", "gate", "barrier", "building", "windows", "display", "screen-lines", "screen"]) {
+      assert.ok(animationNames.includes(`host-loading-${part}`), `the ${part} animates in the Host loader`);
+    }
     bundle.release();
     await reachedIdentity.promise;
     assert.equal(await loader.isVisible(), true);
@@ -40,7 +56,8 @@ test("Host stays behind a first-paint progress bar until its bundle, access and 
       await page.screenshot({ path: `${evidence}/host-loading-${language}-${width}.png` });
     }
     workspace.release();
-    await loader.waitFor({ state: "hidden" });
+    await loader.waitFor({ state: "hidden", timeout: 12_000 });
+    assert.ok(await page.evaluate(() => window.loaderDuration) >= 7000);
     assert.equal(await shell.isVisible(), true);
     assert.equal(await shell.evaluate(node => node.inert), false);
     assert.equal(await shell.getAttribute("aria-busy"), "false");
@@ -90,7 +107,7 @@ test("the Host progress surface paints while its stylesheets are still downloadi
   assert.equal(await page.locator(".platform-shell").isVisible(), false);
   assert.equal(await page.locator('link[data-host-style][href*="host-manager-theme.css"]').getAttribute("media"), "print");
   css.release();
-  await page.locator("#host-loading").waitFor({ state: "hidden" });
+  await page.locator("#host-loading").waitFor({ state: "hidden", timeout: 12_000 });
   assert.equal(await page.locator('link[data-host-style][href*="host-manager-theme.css"]').getAttribute("media"), "all");
   assert.equal(await page.locator(".platform-shell").isVisible(), true);
 });

@@ -53,7 +53,7 @@ let generation = 0;
 let actionBusy = false;
 let session;
 let accessCheckInProgress = false;
-// The first-paint progress screen (js/host-loading.js) keeps the shell
+// The first-paint progress screen keeps the shell
 // hidden until the access check and the workspace's first load settle.
 const hostLoading = window.wifigateHostLoading;
 initializeHostLocale();
@@ -136,7 +136,7 @@ function renderAccount(user) {
   }
   mountRoleGuideButton({
     product: "host",
-    language: hostLocale,
+    language,
     context: () => ({
       product: "host",
       plan: identity?.platformRole === "admin" ? "admin" : identity?.hasPlan ? identity.role : null,
@@ -339,7 +339,7 @@ async function recheckDashboardAccess() {
       return;
     }
     renderProductSwitcher($("#product-switcher"), platform, "host", language);
-    renderFounderPreview(platform);
+    if (Boolean(disposeFounderPreview) !== canPreviewDashboard(platform)) renderFounderPreview(platform);
   } catch (error) {
     if (requestGeneration !== generation) return;
     hideProtected();

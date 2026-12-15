@@ -8,41 +8,267 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
     <title>WIFIGATE Host</title>
-    <style>
+    <!-- host loader head -->
+    <style id="host-loading-styles">
       html[data-host-loading] { overflow: hidden; }
       html[data-host-loading] .platform-shell { visibility: hidden !important; }
-      #host-loading { box-sizing: border-box; position: fixed; inset: 0; z-index: 10000; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 28px; background: #f5f7fa; color: #172b45; font: 16px/1.7 system-ui, sans-serif; text-align: center; }
+      #host-loading {
+        box-sizing: border-box;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        align-items: safe center;
+        justify-items: center;
+        overflow: auto;
+        padding: clamp(14px, 4vw, 56px);
+        background: radial-gradient(ellipse at 50% 38%, #fff 0%, var(--loading-backdrop, #f1f5fc) 85%);
+        color: #151515;
+        font: 16px/1.6 system-ui, sans-serif;
+        text-align: center;
+      }
       #host-loading[hidden] { display: none !important; }
-      #host-loading strong { font-size: clamp(23px, 5vw, 32px); letter-spacing: .03em; }
-      #host-loading p { max-width: 38ch; margin: 0; }
-      #host-loading progress { display: block; width: min(280px, 75vw); height: 8px; overflow: hidden; border: 0; border-radius: 8px; background: #e2e8f0; accent-color: #0b63ff; }
-      #host-loading progress::-webkit-progress-bar { background: #e2e8f0; border-radius: 8px; }
-      #host-loading progress::-webkit-progress-value { background: #0b63ff; border-radius: 8px; }
-      #host-loading progress::-moz-progress-bar { background: #0b63ff; border-radius: 8px; }
-      #host-loading a { color: #0a55d9; font-size: 13px; text-underline-offset: 4px; }
+      #host-loading .host-loading__panel {
+        box-sizing: border-box;
+        display: grid;
+        justify-items: center;
+        gap: clamp(14px, 2.1vw, 26px);
+        inline-size: min(100%, 730px);
+        padding-block: clamp(24px, 5vw, 46px);
+        padding-inline: clamp(16px, 4vw, 48px);
+        border: 1px solid var(--loading-panel-border, #dce5f3);
+        border-radius: clamp(16px, 3vw, 26px);
+        background: #fff;
+        box-shadow: 0 20px 64px var(--loading-panel-shadow, #152f5d12);
+      }
+      #host-loading strong {
+        font-size: clamp(24px, 5.5vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -.035em;
+      }
+      #host-loading p {
+        max-inline-size: 44ch;
+        margin: 0;
+        color: var(--loading-text, #475569);
+        font-size: clamp(15px, 2.2vw, 18px);
+        text-wrap: balance;
+      }
+      .host-loading__track {
+        position: relative;
+        inline-size: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      #host-loading progress {
+        display: block;
+        appearance: none;
+        inline-size: 100%;
+        block-size: clamp(34px, 7vw, 42px);
+        overflow: hidden;
+        border: 0;
+        border-radius: inherit;
+        background: var(--loading-track, #e8eff9);
+        box-shadow: inset 0 0 0 1px var(--loading-track-border, #d8e3f3);
+        accent-color: var(--loading-fill-end, #146bff);
+      }
+      #host-loading progress::-webkit-progress-bar { background: transparent; }
+      #host-loading progress::-webkit-progress-value {
+        border-radius: 12px;
+        background: linear-gradient(90deg, var(--loading-accent, #0757df), var(--loading-fill-end, #146bff));
+        box-shadow: inset 0 1px 0 #ffffff52;
+      }
+      #host-loading progress::-moz-progress-bar {
+        border-radius: 12px;
+        background: linear-gradient(90deg, var(--loading-accent, #0757df), var(--loading-fill-end, #146bff));
+        box-shadow: inset 0 1px 0 #ffffff52;
+      }
+      .host-loading__art {
+        --stage-width: 0%;
+        --route-direction: to right;
+        --signal-origin: -100%;
+        --sweep: 2.3s linear 3 both;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      html[dir="rtl"] .host-loading__art {
+        --route-direction: to left;
+        --signal-origin: 100%;
+      }
+      /* The track fill follows loading progress. The signal and stations run on their own timeline. */
+      #host-loading-progress[value="1"] + .host-loading__art { --stage-width: 25%; }
+      #host-loading-progress[value="2"] + .host-loading__art { --stage-width: 50%; }
+      #host-loading-progress[value="3"] + .host-loading__art { --stage-width: 75%; }
+      #host-loading-progress[value="4"] + .host-loading__art { --stage-width: 100%; }
+      .host-loading__art::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 7px;
+        block-size: 1px;
+        background: linear-gradient(var(--route-direction), var(--loading-route-filled, #d9eaff91) var(--stage-width), var(--loading-route-empty, #a9c0e2) 0);
+        mask-image: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 9px);
+      }
+      .host-loading__stations {
+        position: absolute;
+        inset: 2px 0 10px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        place-items: end center;
+        color: var(--loading-station, #557eb7);
+      }
+      .host-loading__stations svg {
+        block-size: clamp(18px, 4vw, 23px);
+        inline-size: auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.45;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #host-loading-progress[value="1"] + .host-loading__art .host-loading__stations svg:first-child,
+      #host-loading-progress[value="2"] + .host-loading__art .host-loading__stations svg:nth-child(-n+2),
+      #host-loading-progress[value="3"] + .host-loading__art .host-loading__stations svg:nth-child(-n+3),
+      #host-loading-progress[value="4"] + .host-loading__art .host-loading__stations svg {
+        color: var(--loading-station-active, #eef6ff);
+      }
+      .host-loading__signal-lane {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 2px;
+        block-size: 11px;
+      }
+      .host-loading__signal-runner {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        animation: host-loading-signal var(--sweep);
+      }
+      .host-loading__signal {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: -13.5px;
+        inline-size: 27px;
+        block-size: 11px;
+        color: #fff;
+      }
+      .host-loading__signal-outline { stroke: var(--loading-signal-outline, #174786); }
+      html[dir="rtl"] .host-loading__signal { transform: scaleX(-1); }
+      .host-loading__gate-leaf,
+      .host-loading__barrier-arm {
+        transform-box: fill-box;
+        transform-origin: left center;
+      }
+      .host-loading__gate-leaf { animation: host-loading-gate var(--sweep); }
+      .host-loading__gate-leaf--right { transform-origin: right center; }
+      .host-loading__barrier-arm { animation: host-loading-barrier var(--sweep); }
+      .host-loading__building { animation: host-loading-building var(--sweep); }
+      .host-loading__windows {
+        opacity: .55;
+        animation: host-loading-windows var(--sweep);
+      }
+      .host-loading__display { animation: host-loading-display var(--sweep); }
+      .host-loading__screen-lines {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: host-loading-screen-lines var(--sweep);
+      }
+      .host-loading__screen-light {
+        fill: currentColor;
+        fill-opacity: 0;
+        animation: host-loading-screen var(--sweep);
+      }
+      /* The signal crosses the four grid centers at 12.5%, 37.5%, 62.5% and 87.5%. */
+      @keyframes host-loading-signal {
+        0% { transform: translateX(var(--signal-origin)); opacity: 0; }
+        8%, 95% { opacity: 1; }
+        100% { transform: translateX(0); opacity: 0; }
+      }
+      @keyframes host-loading-gate {
+        0%, 12.5%, 61%, 100% { transform: scaleX(1); }
+        25%, 48% { transform: scaleX(.24); }
+      }
+      @keyframes host-loading-barrier {
+        0%, 37.5%, 89%, 100% { transform: rotate(0); }
+        51%, 73% { transform: rotate(-47deg); }
+      }
+      @keyframes host-loading-building {
+        0%, 62.5%, 95%, 100% { transform: translateY(0); }
+        72%, 80% { transform: translateY(-4px); }
+      }
+      @keyframes host-loading-windows {
+        0%, 62.5%, 95%, 100% { opacity: .55; }
+        71%, 82% { opacity: 1; }
+      }
+      @keyframes host-loading-display {
+        0%, 87.5%, 100% { transform: translateY(0); }
+        93%, 96% { transform: translateY(-4px); }
+      }
+      @keyframes host-loading-screen-lines {
+        0%, 87.5%, 100% { transform: scaleX(1); }
+        92% { transform: scaleX(.45); }
+        96% { transform: scaleX(1.14); }
+      }
+      @keyframes host-loading-screen {
+        0%, 87.5%, 100% { fill-opacity: 0; }
+        92%, 96% { fill-opacity: 1; }
+      }
+      html.a11y-reduced-motion .host-loading__art {
+        --sweep: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .host-loading__art { --sweep: none; }
+      }
+      #host-loading a {
+        display: inline-grid;
+        place-items: center;
+        min-block-size: 44px;
+        padding-inline: 12px;
+        border-radius: 8px;
+        color: var(--loading-accent, #0757df);
+        font-size: 14px;
+        text-underline-offset: 4px;
+      }
+      #host-loading a:hover { background: var(--loading-link-hover, #edf3ff); }
+      #host-loading a:focus-visible { outline: 2px solid var(--loading-accent, #0757df); outline-offset: 3px; }
+      @media (forced-colors: active) {
+        #host-loading progress { appearance: auto; accent-color: auto; }
+        .host-loading__art { display: none; }
+      }
       #host-loading [lang="he"] { display: none; }
       html[lang="he"] #host-loading [lang="en"] { display: none; }
       html[lang="he"] #host-loading [lang="he"] { display: inline; }
+
+      #host-loading:not([data-needs-attention]) #host-loading-label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      #host-loading:not([data-needs-attention]) #host-loading-retry { display: none; }
     </style>
-    <script src="/js/host-loading.js?v=20261119a11y2"></script>
+    <script src="/js/manager-loading.js?v=20261215hostloader1" data-languages='{"en":{"code":"en","dir":"ltr","title":"WIFIGATE HOST","stages":["Checking your account and access","Preparing your workspace","Finishing your workspace"],"slow":"Loading is taking longer than usual. Still waiting; you can also reload.","failed":"The workspace could not finish loading. Please reload.","retry":"Reload page","progress":"Workspace loading progress"},"es":{"code":"es","dir":"ltr","title":"WIFIGATE HOST","stages":["Comprobando tu cuenta y tus permisos de acceso","Preparando tu espacio de trabajo","Terminando de preparar tu espacio de trabajo"],"slow":"La carga está tardando más de lo habitual. Puedes seguir esperando o recargar la página.","failed":"No se pudo terminar de cargar el espacio de trabajo. Recarga la página.","retry":"Recargar la página","progress":"Progreso de carga del espacio de trabajo"},"fr":{"code":"fr","dir":"ltr","title":"WIFIGATE HOST","stages":["Vérification de votre compte et de vos droits d’accès","Préparation de votre espace de travail","Finalisation de votre espace de travail"],"slow":"Le chargement prend plus de temps que d’habitude. Vous pouvez patienter ou recharger la page.","failed":"Le chargement de l’espace de travail n’a pas pu aboutir. Veuillez recharger la page.","retry":"Recharger la page","progress":"Progression du chargement de l’espace de travail"},"de":{"code":"de","dir":"ltr","title":"WIFIGATE HOST","stages":["Konto und Zugriffsrechte werden geprüft","Ihr Arbeitsbereich wird vorbereitet","Ihr Arbeitsbereich wird fertig eingerichtet"],"slow":"Das Laden dauert länger als gewöhnlich. Sie können weiter warten oder die Seite neu laden.","failed":"Der Arbeitsbereich konnte nicht vollständig geladen werden. Bitte laden Sie die Seite neu.","retry":"Seite neu laden","progress":"Ladefortschritt des Arbeitsbereichs"},"he":{"code":"he","dir":"rtl","title":"WIFIGATE HOST","stages":["בודקים את החשבון וההרשאות","מכינים את סביבת הניהול","משלימים את התצוגה"],"slow":"הטעינה מתארכת. ממשיכים להמתין, ואפשר לנסות לטעון מחדש.","failed":"לא ניתן להשלים את טעינת התצוגה. נסו לטעון מחדש.","retry":"טעינה מחדש","progress":"התקדמות טעינת סביבת הניהול"},"nl":{"code":"nl","dir":"ltr","title":"WIFIGATE HOST","stages":["Je account en toegangsrechten worden gecontroleerd","Je werkruimte wordt voorbereid","Je werkruimte wordt verder ingericht"],"slow":"Het laden duurt langer dan normaal. Je kunt blijven wachten of de pagina opnieuw laden.","failed":"De werkruimte kon niet volledig worden geladen. Laad de pagina opnieuw.","retry":"Pagina opnieuw laden","progress":"Voortgang van het laden van de werkruimte"},"it":{"code":"it","dir":"ltr","title":"WIFIGATE HOST","stages":["Verifica del tuo account e dei permessi di accesso","Preparazione del tuo spazio di lavoro","Completamento della preparazione dello spazio di lavoro"],"slow":"Il caricamento richiede più tempo del solito. Puoi attendere o ricaricare la pagina.","failed":"Non è stato possibile completare il caricamento dello spazio di lavoro. Ricarica la pagina.","retry":"Ricarica la pagina","progress":"Avanzamento del caricamento dello spazio di lavoro"},"pt":{"code":"pt","dir":"ltr","title":"WIFIGATE HOST","stages":["A verificar a sua conta e as permissões de acesso","A preparar o seu espaço de trabalho","A concluir a preparação do espaço de trabalho"],"slow":"O carregamento está a demorar mais do que o habitual. Pode continuar a aguardar ou recarregar a página.","failed":"Não foi possível concluir o carregamento do espaço de trabalho. Recarregue a página.","retry":"Recarregar a página","progress":"Progresso do carregamento do espaço de trabalho"},"pt-br":{"code":"pt-BR","dir":"ltr","title":"WIFIGATE HOST","stages":["Verificando sua conta e as permissões de acesso","Preparando seu espaço de trabalho","Finalizando a preparação do espaço de trabalho"],"slow":"O carregamento está demorando mais do que o normal. Você pode continuar esperando ou recarregar a página.","failed":"Não foi possível concluir o carregamento do espaço de trabalho. Recarregue a página.","retry":"Recarregar página","progress":"Progresso do carregamento do espaço de trabalho"},"pl":{"code":"pl","dir":"ltr","title":"WIFIGATE HOST","stages":["Sprawdzanie konta i uprawnień dostępu","Przygotowywanie obszaru roboczego","Kończenie przygotowywania obszaru roboczego"],"slow":"Ładowanie trwa dłużej niż zwykle. Możesz jeszcze poczekać lub odświeżyć stronę.","failed":"Nie udało się w pełni załadować obszaru roboczego. Odśwież stronę.","retry":"Odśwież stronę","progress":"Postęp ładowania obszaru roboczego"},"no":{"code":"no","dir":"ltr","title":"WIFIGATE HOST","stages":["Kontrollerer kontoen din og tilgangsrettighetene dine","Gjør klart arbeidsområdet ditt","Fullfører klargjøringen av arbeidsområdet ditt"],"slow":"Innlastingen tar lengre tid enn vanlig. Du kan vente litt til eller laste inn siden på nytt.","failed":"Arbeidsområdet kunne ikke lastes inn helt. Last inn siden på nytt.","retry":"Last inn siden på nytt","progress":"Fremdrift for innlasting av arbeidsområdet"},"cs":{"code":"cs","dir":"ltr","title":"WIFIGATE HOST","stages":["Ověřujeme váš účet a přístupová oprávnění","Připravujeme váš pracovní prostor","Dokončujeme přípravu pracovního prostoru"],"slow":"Načítání trvá déle než obvykle. Můžete ještě počkat nebo stránku načíst znovu.","failed":"Pracovní prostor se nepodařilo úplně načíst. Načtěte stránku znovu.","retry":"Načíst stránku znovu","progress":"Průběh načítání pracovního prostoru"},"ru":{"code":"ru","dir":"ltr","title":"WIFIGATE HOST","stages":["Проверяем ваш аккаунт и права доступа","Подготавливаем ваше рабочее пространство","Завершаем подготовку рабочего пространства"],"slow":"Загрузка занимает больше времени, чем обычно. Можно подождать или обновить страницу.","failed":"Не удалось завершить загрузку рабочего пространства. Обновите страницу.","retry":"Обновить страницу","progress":"Ход загрузки рабочего пространства"},"uk":{"code":"uk","dir":"ltr","title":"WIFIGATE HOST","stages":["Перевіряємо ваш обліковий запис і права доступу","Готуємо ваш робочий простір","Завершуємо підготовку робочого простору"],"slow":"Завантаження триває довше, ніж зазвичай. Можна ще трохи зачекати або оновити сторінку.","failed":"Не вдалося завершити завантаження робочого простору. Оновіть сторінку.","retry":"Оновити сторінку","progress":"Хід завантаження робочого простору"},"tr":{"code":"tr","dir":"ltr","title":"WIFIGATE HOST","stages":["Hesabınız ve erişim izinleriniz kontrol ediliyor","Çalışma alanınız hazırlanıyor","Çalışma alanınızın hazırlığı tamamlanıyor"],"slow":"Yükleme normalden uzun sürüyor. Beklemeye devam edebilir veya sayfayı yenileyebilirsiniz.","failed":"Çalışma alanının yüklenmesi tamamlanamadı. Lütfen sayfayı yenileyin.","retry":"Sayfayı yenile","progress":"Çalışma alanı yükleme ilerlemesi"},"ar":{"code":"ar","dir":"rtl","title":"WIFIGATE HOST","stages":["نتحقق من حسابك وصلاحيات الوصول","نجهّز مساحة عملك","نستكمل تجهيز مساحة عملك"],"slow":"يستغرق التحميل وقتًا أطول من المعتاد. يمكنك مواصلة الانتظار أو إعادة تحميل الصفحة.","failed":"تعذّر إكمال تحميل مساحة العمل. يُرجى إعادة تحميل الصفحة.","retry":"إعادة تحميل الصفحة","progress":"تقدّم تحميل مساحة العمل"},"hi":{"code":"hi","dir":"ltr","title":"WIFIGATE HOST","stages":["आपके खाते और उसकी अनुमतियों की जाँच हो रही है","आपका कार्यक्षेत्र तैयार हो रहा है","आपके कार्यक्षेत्र की तैयारी पूरी की जा रही है"],"slow":"लोड होने में सामान्य से ज़्यादा समय लग रहा है। आप इंतज़ार कर सकते हैं या पेज को फिर से लोड कर सकते हैं।","failed":"कार्यक्षेत्र पूरी तरह लोड नहीं हो सका। कृपया पेज को फिर से लोड करें।","retry":"पेज फिर से लोड करें","progress":"कार्यक्षेत्र लोड होने की प्रगति"},"bn":{"code":"bn","dir":"ltr","title":"WIFIGATE HOST","stages":["আপনার অ্যাকাউন্ট ও অ্যাক্সেসের অনুমতি যাচাই করা হচ্ছে","আপনার কর্মক্ষেত্র প্রস্তুত করা হচ্ছে","কর্মক্ষেত্র প্রস্তুত করার কাজ শেষ হচ্ছে"],"slow":"লোড হতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে। আপনি অপেক্ষা করতে পারেন বা পেজটি আবার লোড করতে পারেন।","failed":"কর্মক্ষেত্র পুরোপুরি লোড করা যায়নি। পেজটি আবার লোড করুন।","retry":"পেজ আবার লোড করুন","progress":"কর্মক্ষেত্র লোডের অগ্রগতি"},"mr":{"code":"mr","dir":"ltr","title":"WIFIGATE HOST","stages":["तुमचे खाते आणि प्रवेश परवानग्या तपासल्या जात आहेत","तुमचे कार्यक्षेत्र तयार केले जात आहे","कार्यक्षेत्राची तयारी पूर्ण केली जात आहे"],"slow":"लोड होण्यासाठी नेहमीपेक्षा जास्त वेळ लागत आहे. तुम्ही आणखी थांबू शकता किंवा पेज पुन्हा लोड करू शकता.","failed":"कार्यक्षेत्र पूर्णपणे लोड करता आले नाही. कृपया पेज पुन्हा लोड करा.","retry":"पेज पुन्हा लोड करा","progress":"कार्यक्षेत्र लोड होण्याची प्रगती"},"te":{"code":"te","dir":"ltr","title":"WIFIGATE HOST","stages":["మీ ఖాతా, యాక్సెస్ అనుమతులను తనిఖీ చేస్తున్నాం","మీ కార్యస్థలాన్ని సిద్ధం చేస్తున్నాం","మీ కార్యస్థలం సిద్ధం చేసే పనిని పూర్తి చేస్తున్నాం"],"slow":"లోడ్ కావడానికి సాధారణం కంటే ఎక్కువ సమయం పడుతోంది. మీరు వేచి ఉండవచ్చు లేదా పేజీని మళ్లీ లోడ్ చేయవచ్చు.","failed":"కార్యస్థలాన్ని పూర్తిగా లోడ్ చేయలేకపోయాం. దయచేసి పేజీని మళ్లీ లోడ్ చేయండి.","retry":"పేజీని మళ్లీ లోడ్ చేయండి","progress":"కార్యస్థలం లోడ్ అవుతున్న పురోగతి"},"zh-hans":{"code":"zh-Hans","dir":"ltr","title":"WIFIGATE HOST","stages":["正在检查您的账户和访问权限","正在准备您的工作区","正在完成工作区的准备"],"slow":"加载时间比平时更长。您可以继续等待，也可以重新加载页面。","failed":"未能完成工作区加载。请重新加载页面。","retry":"重新加载页面","progress":"工作区加载进度"},"zh-hant":{"code":"zh-Hant","dir":"ltr","title":"WIFIGATE HOST","stages":["正在檢查您的帳戶與存取權限","正在準備您的工作區","正在完成工作區的準備"],"slow":"載入時間比平常更久。您可以繼續等待，或重新載入頁面。","failed":"未能完成工作區載入。請重新載入頁面。","retry":"重新載入頁面","progress":"工作區載入進度"},"ja":{"code":"ja","dir":"ltr","title":"WIFIGATE HOST","stages":["アカウントとアクセス権限を確認しています","ワークスペースを準備しています","ワークスペースの準備を仕上げています"],"slow":"読み込みに通常より時間がかかっています。そのまま待つか、ページを再読み込みしてください。","failed":"ワークスペースの読み込みを完了できませんでした。ページを再読み込みしてください。","retry":"ページを再読み込み","progress":"ワークスペースの読み込み状況"},"ko":{"code":"ko","dir":"ltr","title":"WIFIGATE HOST","stages":["계정과 접근 권한을 확인하는 중","작업 공간을 준비하는 중","작업 공간 준비를 마무리하는 중"],"slow":"불러오는 데 평소보다 오래 걸리고 있습니다. 조금 더 기다리거나 페이지를 새로고침할 수 있습니다.","failed":"작업 공간을 끝까지 불러오지 못했습니다. 페이지를 새로고침해 주세요.","retry":"페이지 새로고침","progress":"작업 공간 불러오기 진행 상태"},"da":{"code":"da","dir":"ltr","title":"WIFIGATE HOST","stages":["Kontrollerer din konto og dine adgangsrettigheder","Klargør dit arbejdsområde","Afslutter klargøringen af dit arbejdsområde"],"slow":"Indlæsningen tager længere tid end normalt. Du kan vente lidt endnu eller genindlæse siden.","failed":"Arbejdsområdet kunne ikke indlæses helt. Genindlæs siden.","retry":"Genindlæs siden","progress":"Status for indlæsning af arbejdsområdet"},"sv":{"code":"sv","dir":"ltr","title":"WIFIGATE HOST","stages":["Kontrollerar ditt konto och dina behörigheter","Förbereder din arbetsyta","Slutför förberedelserna för din arbetsyta"],"slow":"Inläsningen tar längre tid än vanligt. Du kan vänta lite till eller läsa in sidan igen.","failed":"Arbetsytan kunde inte läsas in helt. Läs in sidan igen.","retry":"Läs in sidan igen","progress":"Status för inläsning av arbetsytan"},"el":{"code":"el","dir":"ltr","title":"WIFIGATE HOST","stages":["Ελέγχουμε τον λογαριασμό σας και τα δικαιώματα πρόσβασης","Προετοιμάζουμε τον χώρο εργασίας σας","Ολοκληρώνουμε την προετοιμασία του χώρου εργασίας σας"],"slow":"Η φόρτωση διαρκεί περισσότερο από το συνηθισμένο. Μπορείτε να περιμένετε λίγο ακόμη ή να επαναφορτώσετε τη σελίδα.","failed":"Δεν ολοκληρώθηκε η φόρτωση του χώρου εργασίας. Επαναφορτώστε τη σελίδα.","retry":"Επαναφόρτωση σελίδας","progress":"Πρόοδος φόρτωσης του χώρου εργασίας"},"ro":{"code":"ro","dir":"ltr","title":"WIFIGATE HOST","stages":["Verificăm contul și permisiunile tale de acces","Pregătim spațiul tău de lucru","Finalizăm pregătirea spațiului de lucru"],"slow":"Încărcarea durează mai mult decât de obicei. Poți aștepta în continuare sau poți reîncărca pagina.","failed":"Nu s-a putut finaliza încărcarea spațiului de lucru. Reîncarcă pagina.","retry":"Reîncarcă pagina","progress":"Progresul încărcării spațiului de lucru"},"hr":{"code":"hr","dir":"ltr","title":"WIFIGATE HOST","stages":["Provjeravamo tvoj račun i prava pristupa","Pripremamo tvoj radni prostor","Dovršavamo pripremu radnog prostora"],"slow":"Učitavanje traje dulje nego inače. Možeš još pričekati ili ponovno učitati stranicu.","failed":"Radni prostor nije se mogao učitati do kraja. Ponovno učitaj stranicu.","retry":"Ponovno učitaj stranicu","progress":"Napredak učitavanja radnog prostora"},"fi":{"code":"fi","dir":"ltr","title":"WIFIGATE HOST","stages":["Tarkistetaan tiliäsi ja käyttöoikeuksiasi","Valmistellaan työtilaasi","Viimeistellään työtilaasi"],"slow":"Lataaminen kestää tavallista kauemmin. Voit vielä odottaa tai ladata sivun uudelleen.","failed":"Työtilaa ei voitu ladata kokonaan. Lataa sivu uudelleen.","retry":"Lataa sivu uudelleen","progress":"Työtilan latauksen edistyminen"},"bg":{"code":"bg","dir":"ltr","title":"WIFIGATE HOST","stages":["Проверяваме профила ви и правата за достъп","Подготвяме работното ви пространство","Завършваме подготовката на работното ви пространство"],"slow":"Зареждането отнема повече време от обикновено. Можете да изчакате още малко или да презаредите страницата.","failed":"Работното пространство не можа да се зареди напълно. Презаредете страницата.","retry":"Презареждане на страницата","progress":"Напредък при зареждането на работното пространство"},"sr":{"code":"sr","dir":"ltr","title":"WIFIGATE HOST","stages":["Проверавамо ваш налог и права приступа","Припремамо ваш радни простор","Завршавамо припрему радног простора"],"slow":"Учитавање траје дуже него обично. Можете још да сачекате или да поново учитате страницу.","failed":"Учитавање радног простора није могло да се доврши. Поново учитајте страницу.","retry":"Поново учитај страницу","progress":"Напредак учитавања радног простора"},"sk":{"code":"sk","dir":"ltr","title":"WIFIGATE HOST","stages":["Kontrolujeme váš účet a prístupové oprávnenia","Pripravujeme váš pracovný priestor","Dokončujeme prípravu vášho pracovného priestoru"],"slow":"Načítavanie trvá dlhšie než zvyčajne. Môžete ešte počkať alebo stránku načítať znova.","failed":"Pracovný priestor sa nepodarilo načítať úplne. Načítajte stránku znova.","retry":"Načítať stránku znova","progress":"Priebeh načítavania pracovného priestoru"},"sl":{"code":"sl","dir":"ltr","title":"WIFIGATE HOST","stages":["Preverjamo vaš račun in pravice dostopa","Pripravljamo vaš delovni prostor","Končujemo pripravo vašega delovnega prostora"],"slow":"Nalaganje traja dlje kot običajno. Lahko počakate še malo ali znova naložite stran.","failed":"Delovnega prostora ni bilo mogoče naložiti do konca. Znova naložite stran.","retry":"Znova naloži stran","progress":"Napredek nalaganja delovnega prostora"},"id":{"code":"id","dir":"ltr","title":"WIFIGATE HOST","stages":["Memeriksa akun dan izin akses Anda","Menyiapkan ruang kerja Anda","Menyelesaikan penyiapan ruang kerja Anda"],"slow":"Pemuatan membutuhkan waktu lebih lama dari biasanya. Anda dapat menunggu atau memuat ulang halaman.","failed":"Ruang kerja tidak dapat dimuat sepenuhnya. Silakan muat ulang halaman.","retry":"Muat ulang halaman","progress":"Progres pemuatan ruang kerja"},"th":{"code":"th","dir":"ltr","title":"WIFIGATE HOST","stages":["กำลังตรวจสอบบัญชีและสิทธิ์การเข้าถึงของคุณ","กำลังเตรียมพื้นที่ทำงานของคุณ","กำลังเตรียมพื้นที่ทำงานในขั้นตอนสุดท้าย"],"slow":"การโหลดใช้เวลานานกว่าปกติ คุณสามารถรอต่อหรือโหลดหน้านี้ใหม่ได้","failed":"ไม่สามารถโหลดพื้นที่ทำงานให้เสร็จสมบูรณ์ได้ โปรดโหลดหน้านี้ใหม่","retry":"โหลดหน้าใหม่","progress":"ความคืบหน้าในการโหลดพื้นที่ทำงาน"},"vi":{"code":"vi","dir":"ltr","title":"WIFIGATE HOST","stages":["Đang kiểm tra tài khoản và quyền truy cập của bạn","Đang chuẩn bị không gian làm việc của bạn","Đang hoàn tất việc chuẩn bị không gian làm việc"],"slow":"Quá trình tải mất nhiều thời gian hơn bình thường. Bạn có thể chờ thêm hoặc tải lại trang.","failed":"Không thể tải xong không gian làm việc. Vui lòng tải lại trang.","retry":"Tải lại trang","progress":"Tiến độ tải không gian làm việc"},"ms":{"code":"ms","dir":"ltr","title":"WIFIGATE HOST","stages":["Menyemak akaun dan kebenaran akses anda","Menyediakan ruang kerja anda","Melengkapkan penyediaan ruang kerja anda"],"slow":"Pemuatan mengambil masa lebih lama daripada biasa. Anda boleh terus menunggu atau memuat semula halaman.","failed":"Ruang kerja tidak dapat dimuatkan sepenuhnya. Sila muat semula halaman.","retry":"Muat semula halaman","progress":"Kemajuan memuatkan ruang kerja"},"fil":{"code":"fil","dir":"ltr","title":"WIFIGATE HOST","stages":["Sinusuri ang iyong account at mga pahintulot sa pag-access","Inihahanda ang iyong workspace","Tinatapos ang paghahanda ng iyong workspace"],"slow":"Mas matagal kaysa karaniwan ang pag-load. Maaari kang maghintay pa o i-reload ang pahina.","failed":"Hindi nakumpleto ang pag-load ng workspace. I-reload ang pahina.","retry":"I-reload ang pahina","progress":"Progreso ng pag-load ng workspace"},"hu":{"code":"hu","dir":"ltr","title":"WIFIGATE HOST","stages":["Ellenőrizzük a fiókját és a hozzáférési jogosultságait","Előkészítjük a munkaterületét","Befejezzük a munkaterület előkészítését"],"slow":"A betöltés a szokásosnál tovább tart. Várhat még, vagy újratöltheti az oldalt.","failed":"Nem sikerült teljesen betölteni a munkaterületet. Kérjük, töltse újra az oldalt.","retry":"Oldal újratöltése","progress":"A munkaterület betöltésének állapota"}}'></script>
+    <!-- /host loader head -->
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261119remember1" media="print" data-host-style />
-    <link rel="stylesheet" href="/css/platform.css?v=20261215profilelink1" media="print" data-host-style />
+    <link rel="stylesheet" href="/css/platform.css?v=20261215shareddashboard1" media="print" data-host-style />
     <link rel="stylesheet" href="/css/host-dashboard.css?v=20261207a11y" media="print" data-host-style />
     <link rel="stylesheet" href="/css/host-admin.css?v=20261014w6" media="print" data-host-style />
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261007c" media="print" data-host-style />
     <link rel="stylesheet" href="/css/manager-dashboard.css?v=20261125ovr1" media="print" data-host-style />
-    <link rel="stylesheet" href="/css/dashboard-header.css?v=20261215plans1" media="print" data-host-style />
+    <link rel="stylesheet" href="/css/dashboard-header.css?v=20261215shareddashboard1" media="print" data-host-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-host-style />
     <link rel="stylesheet" href="/css/host-api-keys.css?v=20261109hostparity2" media="print" data-host-style />
     <link rel="stylesheet" href="/css/host-manager-theme.css?v=20261119a11y1" media="print" data-host-style />
     <script
       type="module"
-      src="/js/host-dashboard.bundle.js?v=20261215profilelink1"
+      src="/js/host-dashboard.bundle.js?v=20261215shareddashboard1"
     ></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
-    <link rel="stylesheet" href="/css/founder-preview.css?v=20261215founderpreview1" />
+    <link rel="stylesheet" href="/css/founder-preview.css?v=20261215shareddashboard1" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
     <script src="/js/accessibility.js?v=20261027d" defer></script>
     <script src="/js/portal-accessibility.js?v=20261119a11y1" defer></script>
@@ -50,12 +276,53 @@
   <body class="host-app portal-dashboard platform-page host-manager-workspace" data-product="host">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- host loader body -->
     <section id="host-loading" role="status" aria-live="polite" aria-atomic="true">
-      <strong dir="ltr">WIFIGATE Host</strong>
-      <p id="host-loading-label"><span lang="en">Loading your workspace…</span><span lang="he">טוענים את סביבת העבודה…</span></p>
-      <progress id="host-loading-progress" max="4" value="0" aria-label="Workspace loading progress"></progress>
-      <a href=""><span lang="en">Reload page</span><span lang="he">טעינה מחדש</span></a>
+      <div class="host-loading__panel">
+        <strong id="host-loading-title" dir="ltr">WIFIGATE HOST</strong>
+        <p id="host-loading-label">Loading your workspace…</p>
+        <!-- loading art -->
+        <div class="host-loading__track">
+          <progress id="host-loading-progress" max="4" value="0" aria-label="Workspace loading progress"></progress>
+          <div class="host-loading__art" aria-hidden="true">
+            <div class="host-loading__stations">
+              <svg viewBox="0 0 26 24" focusable="false">
+                <path d="M4 18V4h18v14M7 18V7h12v11M2 18h22m-11 0v4"/>
+                <path class="host-loading__gate-leaf" d="M7 7h6v11H7zm3.6 6h.1"/>
+                <path class="host-loading__gate-leaf host-loading__gate-leaf--right" d="M13 7h6v11h-6zm2.4 6h.1"/>
+              </svg>
+              <svg viewBox="0 0 26 24" focusable="false">
+                <path d="M3 18V11h4v7M2 18h22m-11 0v4"/>
+                <path class="host-loading__barrier-arm" d="M6 11h16v4H6zm5 0v4m4-4v4m4-4v4"/>
+              </svg>
+              <svg class="host-loading__building" viewBox="0 0 26 24" focusable="false">
+                <path d="m4 6 9-4 9 4v11l-9 4-9-4V6Zm0 0 9 4 9-4m-9 4v11"/>
+                <path class="host-loading__windows" d="m7 12 3 1.4m-3 2 3 1.4m6-3.4 3-1.4m-3 4.8 3-1.4"/>
+              </svg>
+              <svg class="host-loading__display" viewBox="0 0 26 24" focusable="false">
+                <rect x="3" y="4" width="20" height="14" rx="2"/>
+                <path d="M3 8h20m-10 10v4"/>
+                <path class="host-loading__screen-lines" d="M11 12h8m-8 3h5"/>
+                <circle class="host-loading__screen-light" cx="7" cy="12" r="1.3"/>
+              </svg>
+            </div>
+            <div class="host-loading__signal-lane">
+              <div class="host-loading__signal-runner">
+                <svg class="host-loading__signal" viewBox="0 0 28 12" fill="none" stroke-linecap="round" focusable="false">
+                  <defs><path id="host-loading-signal-wave" d="M2 6h10m5-2.2a3 3 0 0 1 0 4.4m3-6.2a5.4 5.4 0 0 1 0 8m3-9a7.8 7.8 0 0 1 0 10"/></defs>
+                  <use class="host-loading__signal-outline" href="#host-loading-signal-wave" stroke-width="2.5"/>
+                  <use href="#host-loading-signal-wave" stroke="currentColor" stroke-width="1.25"/>
+                  <circle class="host-loading__signal-outline" cx="14" cy="6" r="1.8" stroke-width=".8" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /loading art -->
+        <a id="host-loading-retry" href="">Reload page</a>
+      </div>
     </section>
+    <!-- /host loader body -->
     <noscript><style>#host-loading { display: none; }</style><p lang="he" dir="rtl">יש להפעיל JavaScript כדי להיכנס ל־WIFIGATE Host.</p><p lang="en">Enable JavaScript to open WIFIGATE Host.</p></noscript>
     <div class="platform-shell host-manager-page" inert aria-busy="true">
     <header class="host-topbar platform-header">

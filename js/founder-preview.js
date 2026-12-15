@@ -91,9 +91,17 @@ export function mountFounderPreview({ identity, language, product, state, onChan
   const root = element("aside", "founder-preview");
   root.dataset.founderPreview = active ? "active" : "ready";
   root.setAttribute("aria-label", text.title);
-  const toggle = element("button", "founder-preview__toggle", active ? text.active : text.title);
+  const toggle = element("button", "founder-preview__toggle");
   toggle.type = "button";
   toggle.setAttribute("aria-controls", "founder-preview-panel");
+  const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chevron.setAttribute("class", "founder-preview__chevron");
+  chevron.setAttribute("viewBox", "0 0 20 20");
+  chevron.setAttribute("aria-hidden", "true");
+  const direction = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  direction.setAttribute("d", "m5 12 5-5 5 5");
+  chevron.append(direction);
+  toggle.append(element("span", "", active ? text.active : text.title), chevron);
 
   const panel = element("div", "founder-preview__panel");
   panel.id = "founder-preview-panel";

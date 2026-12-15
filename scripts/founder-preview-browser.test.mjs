@@ -36,6 +36,21 @@ async function openPreviewControls(page) {
   if (await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
 }
 
+async function checkLauncherPosition(page, toggle) {
+  const accessibility = page.locator("#a11y-fab");
+  await accessibility.waitFor();
+  const previewBox = await toggle.boundingBox();
+  const accessibilityBox = await accessibility.boundingBox();
+  assert.ok(previewBox && accessibilityBox);
+  const gap = accessibilityBox.x - previewBox.x - previewBox.width;
+  const alignment = accessibilityBox.y + accessibilityBox.height - previewBox.y - previewBox.height;
+  assert.ok(gap >= 9 && gap <= 11 && Math.abs(alignment) <= 1,
+    "Preview and accessibility launchers share a baseline with preview on the physical left");
+  assert.ok(previewBox.x >= 10 && accessibilityBox.x + accessibilityBox.width < page.viewportSize().width,
+    "Both launchers fit the viewport without clipping");
+  return previewBox;
+}
+
 async function checkProfileProducts(page, products) {
   const cards = page.locator("#profile-subscriptions .product-tile:visible");
   assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(card => card.dataset.product)), products);
@@ -59,6 +74,7 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
     ...founder, mobile: true, hasTouch: true,
   });
   t.after(() => context.close());
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.install();
   const source = `${origin}/dashboard/?lang=he&from=preview-test#start`;
   await page.goto(source);
@@ -73,21 +89,21 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   const button = preview.locator(".founder-preview__action");
   assert.equal(await preview.getAttribute("data-founder-preview"), "ready");
   assert.equal(await page.locator(".dashboard-founder-tag").isVisible(), true);
-  await page.locator("#a11y-fab").waitFor();
-  const previewBox = await toggle.boundingBox();
-  const accessibilityBox = await page.locator("#a11y-fab").boundingBox();
-  assert.ok(previewBox && accessibilityBox);
-  const viewport = page.viewportSize();
-  const rightInset = viewport.width - previewBox.x - previewBox.width;
-  assert.ok(rightInset >= 14 && rightInset <= 20 && previewBox.y > viewport.height / 2,
-    "The Hebrew preview button stays on the physical lower right");
-  assert.ok(previewBox.y + previewBox.height <= accessibilityBox.y,
-    "The preview button sits above the accessibility button");
+  const previewBox = await checkLauncherPosition(page, toggle);
+  const chevron = toggle.locator(".founder-preview__chevron");
+  const transform = () => chevron.evaluate(node => getComputedStyle(node).transform);
+  assert.equal(await transform(), "none");
   await toggle.click();
   assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await transform(), "matrix(-1, 0, 0, -1, 0, 0)");
   const panelBox = await preview.locator(".founder-preview__panel").boundingBox();
-  assert.ok(panelBox && panelBox.y + panelBox.height <= accessibilityBox.y,
-    "The open preview panel stays clear of the accessibility button");
+  assert.ok(panelBox && panelBox.y >= 0 && panelBox.y + panelBox.height < previewBox.y,
+    "The expanded panel fits above both launchers without overlap");
+  await page.keyboard.press("Escape");
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await transform(), "none");
+  assert.equal(await toggle.evaluate(node => node === document.activeElement), true);
+  await toggle.click();
   assert.equal(await help.isVisible(), false);
   await preview.locator(".founder-preview__about").click();
   assert.equal(await help.isVisible(), true);
@@ -148,6 +164,17 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await openPreviewPage(page, "pay", choice("pay"));
   assert.equal(await page.locator(".founder-preview__page-note").isVisible(), true);
   assert.equal(await page.locator('#pay-root .pay-shell[data-mode="workspace"]').isVisible(), true);
+  const payMenu = page.locator("#product-switcher-button");
+  await payMenu.press("ArrowDown");
+  const profile = page.locator(".product-switcher__footer").getByRole("link", { name: "הפרופיל שלי" });
+  assert.equal(await profile.getAttribute("href"), "/dashboard/?lang=he&preview=profile");
+  assert.equal(await profile.locator(".product-switcher__profile-arrow").isVisible(), true);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "תפקידים והרשאות", exact: true }).click();
+  const guide = page.locator("dialog.role-guide");
+  assert.equal(await guide.getAttribute("data-product"), "pay");
+  assert.equal(await guide.locator(".role-guide__preview-toggle").count(), 0);
+  await page.keyboard.press("Escape");
   const example = page.locator('#pay-root details:has([data-system-id="example-gate"])');
   await example.locator("summary").click();
   await example.locator('[data-system-id="example-gate"] button.primary').click();
@@ -187,6 +214,8 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await page.waitForURL(`${origin}/dashboard/?lang=he`, { waitUntil: "commit" });
   await reveal(page);
   assert.equal(await page.locator("#pay-root").count(), 0);
+  await page.goto(`${origin}/dashboard/pay/?lang=fr`, { waitUntil: "commit" });
+  await page.waitForURL(`${origin}/dashboard/?lang=fr`, { waitUntil: "commit" });
   assert.deepEqual(errors, []);
 });
 
@@ -207,6 +236,7 @@ test("verified Founders can launch a product preview on Manager and Host and ret
     const rejectCookies = page.locator("[data-cookie-reject]");
     if (await rejectCookies.isVisible()) await rejectCookies.click();
     const preview = page.locator(".founder-preview");
+    await checkLauncherPosition(page, preview.locator(".founder-preview__toggle"));
     const action = preview.locator(".founder-preview__action");
     await openPreviewControls(page);
     assert.equal(await preview.locator(`input[value="${product}"]`).isChecked(), true);

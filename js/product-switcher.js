@@ -21,6 +21,7 @@ const reasonKeys = {
 };
 
 const productName = (id) => id[0].toUpperCase() + id.slice(1);
+const renderedMenus = new WeakMap();
 
 function svg(path, className) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -45,6 +46,7 @@ export function productLink(id, language = "en") {
 }
 
 export function clearProductSwitcher(container) {
+  renderedMenus.delete(container);
   container.closeProductSwitcher?.();
   container.closeProductSwitcher = undefined;
   container.replaceChildren();
@@ -59,7 +61,14 @@ export function renderProductSwitcher(
   { profileHref = "/dashboard/" + localeQuery(language), productHref = productLink } = {},
 ) {
   const copy = platformText(language);
-  const products = entitledProductIds(identity);
+  const products = entitledProductIds(identity).map(id => ({
+    id,
+    state: productWorkspaceState(identity, id),
+    href: productHref(id, language),
+  }));
+  const menu = JSON.stringify([language, selected, context, profileHref, products]);
+  // Background access checks should leave an unchanged menu and its focus in place.
+  if (renderedMenus.get(container) === menu) return;
   container.closeProductSwitcher?.();
   const button = element("button", "product-switcher__button");
   button.type = "button";
@@ -98,8 +107,7 @@ export function renderProductSwitcher(
   list.setAttribute("role", "listbox");
   list.setAttribute("aria-label", copy.products);
   list.tabIndex = -1;
-  const options = products.map((id) => {
-    const state = productWorkspaceState(identity, id);
+  const options = products.map(({ id, state }) => {
     const enabled = canOpenProduct(identity, id);
     const option = element("li", "product-switcher__option");
     option.id = `product-option-${id}`;
@@ -187,7 +195,7 @@ export function renderProductSwitcher(
     }
     popup.close(true);
     const id = option.dataset.productOption;
-    if (id !== selected) location.assign(productHref(id, language));
+    if (id !== selected) location.assign(products[options.indexOf(option)].href);
   }
   button.addEventListener("keydown", (event) => {
     if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
@@ -208,4 +216,5 @@ export function renderProductSwitcher(
     option.addEventListener("click", () => choose(option));
   container.closeProductSwitcher = () => popup.close();
   container.replaceChildren(button, popover);
+  renderedMenus.set(container, menu);
 }

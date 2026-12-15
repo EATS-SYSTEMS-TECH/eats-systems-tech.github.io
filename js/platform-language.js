@@ -1,13 +1,24 @@
 import { attachPopover } from "./popover.js";
 import { SITE_LANGUAGES } from "./site-languages.js";
 import { localePrefix, withSiteLocale } from "./site-locale.js";
+import { workspaceText } from "./workspace-copy.js";
 
 // Match the public site's flag, language name and compact dropdown while
 // retaining the current dashboard route, query parameters and fragment.
 export function renderPlatformLanguage(select, language, label) {
   if (!select) return;
   const website = select.closest("header")?.querySelector(".dashboard-website-link");
-  if (website) website.href = localePrefix(language) + "/";
+  if (website) {
+    const name = workspaceText(language, "אתר WIFIGATE", "WIFIGATE Website");
+    website.href = localePrefix(language) + "/";
+    website.setAttribute("aria-label", name);
+    website.title = name;
+    const text = website.querySelector("span");
+    if (text) {
+      text.dir = "auto";
+      text.textContent = name;
+    }
+  }
   const choices = SITE_LANGUAGES;
   const wrapper = document.createElement("div");
   wrapper.className = "platform-language";

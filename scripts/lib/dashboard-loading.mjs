@@ -4,6 +4,9 @@ import { RTL_LANGUAGES, SITE_LANGUAGES } from "../../js/site-languages.js";
 const block = name => new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`);
 const loadingScript = /<script src="(\/js\/manager-loading\.js\?v=[^"]+)"(?: data-languages='[^']*')?><\/script>/;
 const renameLoader = html => html.replaceAll("manager-loading", "dashboard-loading");
+const renameHostLoader = html => html.replaceAll("manager-loading", "host-loading");
+const fillBlock = (html, name, content) =>
+  html.replace(block(name), (_, start, end) => `${start}\n    ${content}\n    ${end}`);
 const escapeAttribute = value => value.replaceAll("&", "&amp;").replaceAll("'", "&#39;").replaceAll("<", "&lt;");
 const readJson = async url => JSON.parse(await readFile(url, "utf8"));
 
@@ -36,6 +39,18 @@ const monochrome = `
       }
     </style>`;
 
+const hostTitleOnly = `
+      #host-loading:not([data-needs-attention]) #host-loading-label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      #host-loading:not([data-needs-attention]) #host-loading-retry { display: none; }
+    </style>`;
+
 async function localizedScript(src, loadCopy) {
   const entries = await Promise.all(SITE_LANGUAGES.map(async ({ code }) => [
     code.toLowerCase(),
@@ -66,33 +81,43 @@ async function profileScript(src) {
   });
 }
 
-async function managerScript(src) {
-  const translations = await readJson(new URL("manager-loading-copy.json", import.meta.url));
+function workspaceScript(src, title, translations) {
   return localizedScript(src, code => {
     const row = translations[code];
     if (!Array.isArray(row) || row.length !== 7 || row.some(message => typeof message !== "string" || !message.trim())) {
-      throw new Error(`Missing Manager loading copy for ${code}`);
+      throw new Error(`Missing workspace loading copy for ${code}`);
     }
     const [checking, preparing, finishing, slow, failed, retry, progress] = row;
-    return { title: "WIFIGATE Manager", stages: [checking, preparing, finishing], slow, failed, retry, progress };
+    return { title, stages: [checking, preparing, finishing], slow, failed, retry, progress };
   });
 }
 
-export async function renderDashboardLoading(profile, manager) {
+export async function renderDashboardLoading(profile, manager, host) {
   // Keep the first-paint CSS and line art inline, sourced from the Manager loader.
   const style = manager.match(/<style id="manager-loading-styles">[\s\S]*?<\/style>/)?.[0];
   const art = manager.match(block("loading art"))?.[0];
+  const section = manager.match(/<section id="manager-loading"[^>]*>[\s\S]*?<\/section>/)?.[0];
   const src = manager.match(loadingScript)?.[1];
-  if (!style || !art || !src || !block("dashboard loader head").test(profile) || !block("loading art").test(profile)) {
+  if (!style || !art || !section || !src ||
+      !block("dashboard loader head").test(profile) || !block("loading art").test(profile) ||
+      !block("host loader head").test(host) || !block("host loader body").test(host)) {
     throw new Error("Missing shared dashboard loading markup");
   }
-  const head = renameLoader(style).replace("    </style>", monochrome);
-  const [profileLoader, managerLoader] = await Promise.all([profileScript(src), managerScript(src)]);
+  const profileStyle = renameLoader(style).replace("    </style>", monochrome);
+  const hostStyle = renameHostLoader(style).replace("    </style>", hostTitleOnly);
+  const hostTitle = "WIFIGATE HOST";
+  const translations = await readJson(new URL("manager-loading-copy.json", import.meta.url));
+  const [profileLoader, managerLoader, hostLoader] = await Promise.all([
+    profileScript(src),
+    workspaceScript(src, "WIFIGATE Manager", translations),
+    workspaceScript(src, hostTitle, translations),
+  ]);
   return {
-    profile: profile
-      .replace(block("dashboard loader head"), (_, start, end) => `${start}\n    ${head}\n    ${profileLoader}\n    ${end}`)
+    profile: fillBlock(profile, "dashboard loader head", `${profileStyle}\n    ${profileLoader}`)
       .replace(block("loading art"), () => renameLoader(art)),
     manager: manager.replace(loadingScript, () => managerLoader),
+    host: fillBlock(fillBlock(host, "host loader head", `${hostStyle}\n    ${hostLoader}`),
+      "host loader body", renameHostLoader(section).replace("WIFIGATE Manager", hostTitle)),
   };
 }
 

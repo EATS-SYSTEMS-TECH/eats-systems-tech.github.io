@@ -780,12 +780,6 @@ dialog.account-delete .mfa-dialog__button.account-delete__confirm:hover:not(
   border-radius: 50%;
   background: var(--ink, #0f172a);
 }
-.product-switcher__button[data-current-product="host"] .product-switcher__dot {
-  background: var(--host, #0b63ff);
-}
-.product-switcher__button[data-current-product="pay"] .product-switcher__dot {
-  background: var(--pay, #16a34a);
-}
 .product-switcher__name {
   min-width: 0;
   overflow: hidden;

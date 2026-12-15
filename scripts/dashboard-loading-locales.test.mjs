@@ -90,14 +90,17 @@ test("the dashboard's first-paint loader and failure state use all published lan
   }
 });
 
-test("Manager's first-paint loader, readiness stages and failure state use all published languages", async (t) => {
+for (const [workspace, title, controller] of [
+  ["manager", "WIFIGATE Manager", "wifigateManagerLoading"],
+  ["host", "WIFIGATE HOST", "wifigateHostLoading"],
+]) test(`${workspace}'s first-paint loader, readiness stages and failure state use all published languages`, async (t) => {
   const statuses = await readJson("./lib/manager-loading-copy.json");
   assert.deepEqual(Object.keys(statuses).sort(), SITE_LANGUAGES.map(({ code }) => code).sort());
   for (const [code, expected] of Object.entries(managerBuiltIn)) {
     assert.deepEqual(statuses[code], expected, code);
   }
 
-  const { page, url } = await firstPaintPage(t, "/dashboard/manager/");
+  const { page, url } = await firstPaintPage(t, `/dashboard/${workspace}/`);
   await page.clock.install();
   for (const { code } of SITE_LANGUAGES) {
     await t.test(code, async () => {
@@ -107,26 +110,30 @@ test("Manager's first-paint loader, readiness stages and failure state use all p
       const [checking, preparing, finishing, slow, failed, reload, progress] = strings;
       const query = new URLSearchParams({ lang: code }).toString();
       await page.goto(`${url}?${query}`, { waitUntil: "domcontentloaded" });
-      const loader = page.locator("#manager-loading");
-      const label = loader.locator("#manager-loading-label");
-      const retry = loader.locator("#manager-loading-retry");
+      const loader = page.locator(`#${workspace}-loading`);
+      const label = loader.locator(`#${workspace}-loading-label`);
+      const retry = loader.locator(`#${workspace}-loading-retry`);
       assert.equal(await page.locator("html").getAttribute("lang"), code);
       assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
       assert.equal(await loader.isVisible(), true);
       assert.equal(await page.locator(".platform-shell").isVisible(), false);
-      assert.equal(await loader.locator("#manager-loading-title").textContent(), "WIFIGATE Manager");
+      assert.equal(await loader.locator(`#${workspace}-loading-title`).textContent(), title);
       assert.equal(await label.textContent(), checking);
       assert.equal(await retry.textContent(), reload);
       assert.equal(await loader.getByRole("progressbar", { name: progress, exact: true }).count(), 1);
+      assert.equal(await label.evaluate(node => getComputedStyle(node).clipPath), workspace === "host" ? "inset(50%)" : "none");
+      assert.equal(await retry.isVisible(), workspace !== "host");
 
-      const ticket = await page.evaluate(() => window.wifigateManagerLoading.begin());
+      const ticket = await page.evaluate(name => window[name].begin(), controller);
       for (const [stage, expected] of [[2, preparing], [3, finishing]]) {
-        await page.evaluate(({ ticket, stage }) => window.wifigateManagerLoading.advance(ticket, stage), { ticket, stage });
+        await page.evaluate(({ controller, ticket, stage }) => window[controller].advance(ticket, stage), { controller, ticket, stage });
         assert.equal(await label.textContent(), expected);
       }
       await page.clock.fastForward(45_000);
       assert.equal(await label.textContent(), slow);
-      await page.evaluate(() => window.wifigateManagerLoading.fail());
+      assert.equal(await label.evaluate(node => getComputedStyle(node).clipPath), "none");
+      assert.equal(await retry.isVisible(), true);
+      await page.evaluate(name => window[name].fail(), controller);
       assert.equal(await label.textContent(), failed);
       assert.equal(await retry.textContent(), reload);
       assert.equal(await page.locator(".platform-shell").isVisible(), false);

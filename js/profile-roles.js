@@ -1,5 +1,6 @@
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
+import { workspaceText } from "./workspace-copy.js";
 let founderVisible = false;
 export const isPlatformFounder = () => founderVisible;
 
@@ -10,15 +11,15 @@ export function renderFounderTag(platformRole, verified = false) {
   if (!brand) return;
   brand.removeAttribute("aria-description");
   if (verified !== true) return;
-  const he = document.documentElement.lang.startsWith("he");
+  const language = document.documentElement.lang;
   const divider = document.createElement("span");
   divider.className = "dashboard-identity-divider";
   divider.setAttribute("aria-hidden", "true");
   const tag = document.createElement("span");
   tag.className = "dashboard-identity-tag" + (founderVisible ? " dashboard-founder-tag" : " dashboard-user-tag");
   const label = founderVisible
-    ? he ? "מייסד מאומת" : "Verified Founder"
-    : he ? "משתמש מאומת" : "Verified User";
+    ? workspaceText(language, "מייסד מאומת", "Verified Founder")
+    : workspaceText(language, "משתמש מאומת", "Verified User");
   tag.title = label;
   brand.setAttribute("aria-description", label);
   tag.append(managerUiIcon("admin"), document.createTextNode(label));

@@ -7,6 +7,8 @@
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { isPlatformFounder } from "./profile-roles.js";
 import { visibleProductIds } from "./platform-model.js";
+import { siteLocale } from "./site-locale.js";
+import { workspaceText } from "./workspace-copy.js";
 
 export const roleGuideProducts = visibleProductIds;
 const organizationRoles = ["owner", "admin", "staff", "viewer"];
@@ -753,15 +755,17 @@ export function openRoleGuide({ product, language, current = {}, productOptions 
 // {product, plan, organizationRole} when it is opened.
 export function createRoleGuideButton({ product, language, context, productOptions } = {}) {
   const lang = languageOf(language);
+  const label = workspaceText(siteLocale(language) ?? lang, copy.he.button, copy.en.button);
   const button = element("button", "dashboard-website-link role-guide-trigger");
   button.type = "button";
   button.dataset.roleGuide = "open";
-  button.setAttribute("aria-label", copy[lang].button);
-  button.title = copy[lang].button;
-  button.append(svg(icons.guide), element("span", "", copy[lang].button));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+  button.append(svg(icons.guide), element("span", "", label));
   button.addEventListener("click", () => {
     const current = context?.() ?? {};
-    openRoleGuide({ product: current.product ?? product, language: lang, current, productOptions });
+    openRoleGuide({ product: current.product ?? product, language: lang, current,
+      productOptions: current.productOptions ?? productOptions });
   });
   return button;
 }

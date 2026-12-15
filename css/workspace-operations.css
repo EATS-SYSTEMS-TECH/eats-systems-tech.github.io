@@ -28,10 +28,7 @@ body.host-app.host-manager-workspace[data-product="host"] {
 }
 
 body:is([data-product="host"], [data-product="pay"], [data-product="manager"])
-  :is(.platform-header, .host-topbar),
-body.host-app.host-manager-workspace
-  .host-manager-page:has(> #host-workspace-shell)
-  > header.host-topbar {
+  :is(.platform-header, .host-topbar) {
   margin-block-end: 24px;
   border-radius: 10px;
   box-shadow: none;

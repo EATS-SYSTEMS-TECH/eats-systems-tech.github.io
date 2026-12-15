@@ -51,6 +51,14 @@ test("the Host product menu reflects fresh access without opening an unavailable
   await switcher.click();
   assert.deepEqual(await visibleProductIds(page), ["host"]);
   assert.equal(await page.locator('[data-product-option="host"]').getAttribute("aria-selected"), "true");
+  const [access] = await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname === "/api/v1/platform/me"),
+    page.evaluate(() => window.dispatchEvent(new Event("focus"))),
+  ]);
+  await access.finished();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await switcher.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator("#product-switcher-list").evaluate(list => list === document.activeElement), true);
   await page.keyboard.press("Escape");
 
   state.manager = "active";

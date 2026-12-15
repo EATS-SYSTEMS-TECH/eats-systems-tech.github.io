@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { renderDashboardLoading, withoutDashboardLoading } from "./lib/dashboard-loading.mjs";
 import {
@@ -23,17 +23,23 @@ await Promise.all([
 
 // Static hosting needs a real document for the Platform deep link.
 await mkdir(path.join(root, path.dirname(overviewPage)), { recursive: true });
-await copyFile(path.join(root, hostPage), path.join(root, overviewPage));
 // The global admin page shares the authenticated shell, with its own view.
 const managementPage = path.join(root, "dashboard/platform/index.html");
 await mkdir(path.dirname(managementPage), { recursive: true });
 const profilePath = path.join(root, "dashboard/index.html");
 const managerPath = path.join(root, "dashboard/manager/index.html");
-const { profile: renderedProfile, manager: managerPage } = await renderDashboardLoading(
+const hostPath = path.join(root, hostPage);
+const { profile: renderedProfile, manager: managerPage, host: renderedHost } = await renderDashboardLoading(
   (await readFile(profilePath, "utf8")).replaceAll("\r\n", "\n"),
   (await readFile(managerPath, "utf8")).replaceAll("\r\n", "\n"),
+  (await readFile(hostPath, "utf8")).replaceAll("\r\n", "\n"),
 );
-await Promise.all([writeFile(profilePath, renderedProfile), writeFile(managerPath, managerPage)]);
+await Promise.all([
+  writeFile(profilePath, renderedProfile),
+  writeFile(managerPath, managerPage),
+  writeFile(hostPath, renderedHost),
+  writeFile(path.join(root, overviewPage), renderedHost),
+]);
 const profilePage = withoutDashboardLoading(renderedProfile);
 await writeFile(
   managementPage,
