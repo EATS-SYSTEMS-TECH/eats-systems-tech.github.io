@@ -56,6 +56,7 @@ export function renderProductSwitcher(
   selected,
   language = "en",
   context = "",
+  { profileHref = "/dashboard/" + localeQuery(language), productHref = productLink } = {},
 ) {
   const copy = platformText(language);
   const products = entitledProductIds(identity);
@@ -136,7 +137,7 @@ export function renderProductSwitcher(
   });
   list.append(...options);
   const all = element("a", "product-switcher__all");
-  all.href = "/dashboard/" + localeQuery(language);
+  all.href = profileHref;
   all.append(element("span", "", workspaceText(language, "הפרופיל שלי", "My profile")));
   if (!selected && !context) {
     all.setAttribute("aria-current", "page");
@@ -179,7 +180,7 @@ export function renderProductSwitcher(
     }
     popup.close(true);
     const id = option.dataset.productOption;
-    if (id !== selected) location.assign(productLink(id, language));
+    if (id !== selected) location.assign(productHref(id, language));
   }
   button.addEventListener("keydown", (event) => {
     if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;

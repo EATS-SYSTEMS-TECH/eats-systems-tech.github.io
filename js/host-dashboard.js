@@ -18,6 +18,7 @@ import { initializeSiteAuth, reauthenticate } from "./site-auth.js";
 import { getPlatformProfile } from "./api/index.js";
 import { parsePlatformIdentity, loginPath } from "./platform-model.js";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js";
+import { canPreviewDashboard, clearFounderPreview, mountFounderPreview } from "./founder-preview.js";
 import { watchSession } from "./platform-session.js";
 import { localeQuery } from "./site-locale.js";
 import { loadWorkspaceCopy } from "./workspace-copy.js";
@@ -47,6 +48,7 @@ await loadWorkspaceCopy(language);
 const pickerPath = "/dashboard/" + localeQuery(language);
 let currentUser;
 let identity;
+let disposeFounderPreview;
 let generation = 0;
 let actionBusy = false;
 let session;
@@ -73,6 +75,8 @@ const accountMenu = attachPopover($("#account-button"), $("#account-menu"), {
 });
 
 function hideProtected(sessionEnded = false) {
+  disposeFounderPreview?.();
+  disposeFounderPreview = undefined;
   clearAdminOverview();
   clearHostManagement({ sessionEnded });
   window.dispatchEvent(
@@ -97,6 +101,12 @@ function clearSession() {
     element.replaceChildren();
   $("#account-avatar").textContent = "";
   $("#host-workspace-roles")?.replaceChildren();
+}
+
+function renderFounderPreview(platform) {
+  disposeFounderPreview?.();
+  if (!canPreviewDashboard(platform)) clearFounderPreview();
+  disposeFounderPreview = mountFounderPreview({ identity: platform, language, product: "host" });
 }
 // Loading itself is shown by the first-paint progress screen.
 function showStatus(title, message, retry = true) {
@@ -176,6 +186,7 @@ async function loadDashboard(user) {
     }
     identity = fresh;
     renderProductSwitcher($("#product-switcher"), platform, "host", language);
+    renderFounderPreview(platform);
     renderAccount(user);
     $("#access-panel").hidden = true;
     $("#dashboard-content").hidden = false;
@@ -233,6 +244,7 @@ async function loadDashboard(user) {
 }
 initializeSiteAuth((user) => {
   if (!user) {
+    clearFounderPreview();
     ++generation;
     currentUser = undefined;
     identity = undefined;
@@ -244,6 +256,7 @@ initializeSiteAuth((user) => {
     );
     return;
   }
+  if (currentUser && currentUser.uid !== user.uid) clearFounderPreview();
   session?.stop();
   session = watchSession({ clear: clearSession });
   void loadDashboard(user);
@@ -326,6 +339,7 @@ async function recheckDashboardAccess() {
       return;
     }
     renderProductSwitcher($("#product-switcher"), platform, "host", language);
+    renderFounderPreview(platform);
   } catch (error) {
     if (requestGeneration !== generation) return;
     hideProtected();

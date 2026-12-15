@@ -1,0 +1,246 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+
+const storageKey = "wifigate-founder-preview";
+const founder = {
+  platformRole: "admin",
+  admin: true,
+  enrolled: true,
+  verified: true,
+  manager: "active",
+  pay: "active",
+  host: "active",
+};
+
+async function reveal(page, minimum = true) {
+  if (minimum) {
+    await page.waitForFunction(() =>
+      document.querySelector("#dashboard-loading-progress, #manager-loading-progress")?.value === 4);
+    await page.clock.fastForward(7_000);
+  }
+  await waitForDashboardStartup(page);
+}
+
+async function openPreviewPage(page, destination, action) {
+  await Promise.all([
+    page.waitForURL(url => url.pathname === "/dashboard/" && url.searchParams.get("preview") === destination,
+      { waitUntil: "commit" }),
+    action.click(),
+  ]);
+  await reveal(page);
+}
+
+async function openPreviewControls(page) {
+  const toggle = page.locator(".founder-preview__toggle");
+  if (await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+}
+
+async function checkProfileProducts(page, products) {
+  const cards = page.locator("#profile-subscriptions .product-tile:visible");
+  assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(card => card.dataset.product)), products);
+  const switcher = page.locator("#product-switcher");
+  const button = switcher.locator("#product-switcher-button");
+  await button.press("ArrowDown");
+  assert.deepEqual(await switcher.getByRole("option").evaluateAll(nodes => nodes.map(option => option.dataset.productOption)), products);
+  assert.equal(await switcher.locator('a[aria-current="page"]').isVisible(), true);
+  if (!products.length) assert.equal(await switcher.getByRole("listbox").count(), 0);
+  if (products.includes("pay")) {
+    const pay = switcher.locator('[data-product-option="pay"]');
+    assert.equal(await pay.getAttribute("aria-disabled"), "true");
+    assert.equal(await cards.filter({ hasText: "WIFIGATE Pay" }).locator("button.product-open").isDisabled(), true);
+  }
+  await page.keyboard.press("Escape");
+}
+
+test("Founders can explore regular Profile, Manager, Host and Pay with only sample data", { timeout: 75_000 }, async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, {
+    ...founder, mobile: true, hasTouch: true,
+  });
+  t.after(() => context.close());
+  await page.clock.install();
+  const source = `${origin}/dashboard/?lang=he&from=preview-test#start`;
+  await page.goto(source);
+  await reveal(page);
+
+  const preview = page.locator(".founder-preview");
+  const toggle = preview.locator(".founder-preview__toggle");
+  const help = preview.locator(".founder-preview__help");
+  const controls = id => preview.locator(`input[value="${id}"]`);
+  const previewPages = preview.locator(".founder-preview__pages");
+  const choice = id => previewPages.locator(`a[href$="preview=${id}"]`);
+  const button = preview.locator(".founder-preview__action");
+  assert.equal(await preview.getAttribute("data-founder-preview"), "ready");
+  assert.equal(await page.locator(".dashboard-founder-tag").isVisible(), true);
+  await page.locator("#a11y-fab").waitFor();
+  const previewBox = await toggle.boundingBox();
+  const accessibilityBox = await page.locator("#a11y-fab").boundingBox();
+  assert.ok(previewBox && accessibilityBox);
+  const viewport = page.viewportSize();
+  const rightInset = viewport.width - previewBox.x - previewBox.width;
+  assert.ok(rightInset >= 14 && rightInset <= 20 && previewBox.y > viewport.height / 2,
+    "The Hebrew preview button stays on the physical lower right");
+  assert.ok(previewBox.y + previewBox.height <= accessibilityBox.y,
+    "The preview button sits above the accessibility button");
+  await toggle.click();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  const panelBox = await preview.locator(".founder-preview__panel").boundingBox();
+  assert.ok(panelBox && panelBox.y + panelBox.height <= accessibilityBox.y,
+    "The open preview panel stays clear of the accessibility button");
+  assert.equal(await help.isVisible(), false);
+  await preview.locator(".founder-preview__about").click();
+  assert.equal(await help.isVisible(), true);
+  assert.equal(await controls("manager").isChecked(), true);
+  assert.equal(await controls("host").isChecked(), false);
+  assert.equal(await controls("pay").isChecked(), false);
+
+  const requests = [];
+  const sockets = [];
+  page.on("request", request => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith("/api/v1/")) requests.push([request.method(), pathname]);
+  });
+  await context.routeWebSocket("**/*", socket => {
+    sockets.push(socket.url());
+    socket.close();
+  });
+
+  await openPreviewPage(page, "profile", button);
+  assert.equal(await preview.getAttribute("data-founder-preview"), "active");
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  await openPreviewControls(page);
+  assert.equal(await choice("profile").getAttribute("aria-current"), "page");
+  assert.equal(await page.locator(".dashboard-founder-tag, .platform-admin-tools:visible").count(), 0);
+  assert.equal(await page.locator("#account-name").innerText(), "משתמש לדוגמה");
+  assert.equal(await page.locator("#account-email").innerText(), "example@example.test");
+  assert.equal(await page.locator("body").getByText("fixture@example.test", { exact: true }).count(), 0);
+  assert.equal(await page.locator("#platform-sign-out").isDisabled(), true);
+  await checkProfileProducts(page, ["manager"]);
+  assert.equal(await choice("host").count(), 0);
+  assert.equal(await choice("pay").count(), 0);
+
+  await controls("host").check();
+  await controls("pay").check();
+  await checkProfileProducts(page, ["manager", "pay", "host"]);
+  const plans = page.locator("#profile-subscriptions");
+  assert.equal(await plans.locator('a[href^="/dashboard/manager/"], a[href^="/dashboard/host/"], a[href^="/dashboard/pay/"]').count(), 0);
+  assert.equal(await plans.locator('a[aria-disabled="true"][href]').count(), 0);
+
+  await openPreviewPage(page, "manager", plans.locator('a[href$="preview=manager"]'));
+  assert.equal(await page.locator('#manager-root .manager-shell[data-mode="workspace"]').isVisible(), true);
+  assert.equal(await page.locator("#manager-root .manager-platform-entry:visible").count(), 0);
+  await page.locator("#manager-root .manager-examples > summary").click();
+  await page.locator('[data-example-system="example-manager-gate"] button.primary').click();
+  await page.locator("#manager-root .manager-simulation-note").waitFor();
+  await openPreviewControls(page);
+  assert.equal(await choice("manager").getAttribute("aria-current"), "page");
+
+  await openPreviewPage(page, "host", choice("host"));
+  assert.equal(await page.locator("#host-root .founder-preview-host").isVisible(), true);
+  const bookings = page.locator('#host-root [data-preview-section="bookings"]');
+  await bookings.click();
+  assert.equal(await bookings.getAttribute("aria-current"), "page");
+  assert.equal(await page.locator("#host-root [role=tablist]").isVisible(), true);
+  await openPreviewControls(page);
+  assert.equal(await choice("host").getAttribute("aria-current"), "page");
+
+  await openPreviewPage(page, "pay", choice("pay"));
+  assert.equal(await page.locator(".founder-preview__page-note").isVisible(), true);
+  assert.equal(await page.locator('#pay-root .pay-shell[data-mode="workspace"]').isVisible(), true);
+  const example = page.locator('#pay-root details:has([data-system-id="example-gate"])');
+  await example.locator("summary").click();
+  await example.locator('[data-system-id="example-gate"] button.primary').click();
+  assert.equal(await page.locator("#pay-root .pay-simulation").isVisible(), true);
+  await page.locator('#pay-root [data-pay-tab="settings"]').click();
+  await page.locator('#pay-root input[name="displayName"]').fill("Example tariff");
+  await page.locator('#pay-root button[type="submit"]').click();
+  await page.locator('#pay-root [data-pay-tab="overview"]').click();
+  assert.equal(await page.locator("#pay-root").getByText("Example tariff", { exact: true }).isVisible(), true);
+  await openPreviewControls(page);
+  assert.equal(await choice("pay").getAttribute("aria-current"), "page");
+  assert.equal(new URL(page.url()).searchParams.get("preview"), "pay");
+
+  // Removing the product currently open returns the preview to Profile.
+  await controls("pay").uncheck();
+  await page.locator('body[data-dashboard-preview-page="profile"]').waitFor();
+  assert.equal(await page.locator("#pay-root").count(), 0);
+  assert.equal(await choice("pay").count(), 0);
+  await checkProfileProducts(page, ["manager", "host"]);
+  await controls("host").uncheck();
+  await controls("manager").uncheck();
+  assert.equal(await page.locator("#profile-subscriptions").isVisible(), false);
+  await checkProfileProducts(page, []);
+
+  assert.ok(requests.some(([method, path]) => method === "GET" && path === "/api/v1/platform/me"));
+  assert.deepEqual(requests.filter(([method, path]) => method !== "GET" || path !== "/api/v1/platform/me"), []);
+  assert.deepEqual(sockets, []);
+
+  await Promise.all([page.waitForURL(source, { waitUntil: "commit" }), button.click()]);
+  await reveal(page);
+  assert.equal(await page.evaluate(key => sessionStorage.getItem(key), storageKey), null);
+  assert.equal(await page.locator(".dashboard-founder-tag").isVisible(), true);
+  assert.equal(await page.locator("#account-email").innerText(), "fixture@example.test");
+  assert.equal(await preview.getAttribute("data-founder-preview"), "ready");
+
+  await page.goto(`${origin}/dashboard/pay/?lang=he`, { waitUntil: "commit" });
+  await page.waitForURL(`${origin}/dashboard/?lang=he`, { waitUntil: "commit" });
+  await reveal(page);
+  assert.equal(await page.locator("#pay-root").count(), 0);
+  assert.deepEqual(errors, []);
+});
+
+test("verified Founders can launch a product preview on Manager and Host and return to the entry route", { concurrency: 2 }, async (t) => {
+  const { origin, browser } = await startSite(t);
+  await Promise.all(["manager", "host"].map(product => t.test(product, async (t) => {
+    const { page, context, errors } = await scenario(browser, founder);
+    t.after(() => context.close());
+    if (product === "manager") {
+      await context.route("**/api/v1/manager/me", route => route.fulfill({ json: {
+        role: "admin", roles: ["admin"], account: null, organizations: [],
+      } }));
+    }
+    await page.clock.install();
+    const url = `${origin}/dashboard/${product}/?from=preview-test`;
+    await page.goto(url);
+    await reveal(page, product === "manager");
+    const rejectCookies = page.locator("[data-cookie-reject]");
+    if (await rejectCookies.isVisible()) await rejectCookies.click();
+    const preview = page.locator(".founder-preview");
+    const action = preview.locator(".founder-preview__action");
+    await openPreviewControls(page);
+    assert.equal(await preview.locator(`input[value="${product}"]`).isChecked(), true);
+    await openPreviewPage(page, product, action);
+    assert.equal(await preview.getAttribute("data-founder-preview"), "active");
+    assert.equal(await page.locator(`#${product}-root`).isVisible(), true);
+    await Promise.all([page.waitForURL(url, { waitUntil: "commit" }), action.click()]);
+    await reveal(page, product === "manager");
+    assert.equal(await preview.getAttribute("data-founder-preview"), "ready");
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), storageKey), null);
+    assert.deepEqual(errors, []);
+  })));
+});
+
+test("a forged preview URL and storage grant no preview to an ineligible account", { concurrency: 3 }, async (t) => {
+  const { origin, browser } = await startSite(t);
+  const ineligible = {
+    "Manager user": { manager: "active", host: "no-plan", enrolled: true, verified: true },
+    "Factory-only user": { factoryAccess: true, manager: "no-plan", pay: "no-plan", host: "no-plan", enrolled: true, verified: true },
+    "Founder before MFA verification": { ...founder, verified: false },
+  };
+  await Promise.all(Object.entries(ineligible).map(([label, identity]) => t.test(label, async (t) => {
+    const { page, context, errors } = await scenario(browser, identity);
+    t.after(() => context.close());
+    await context.addInitScript(key => {
+      sessionStorage.setItem(key, JSON.stringify({ owner: "fixture-user", products: ["manager", "pay", "host"], returnTo: "/dashboard/" }));
+    }, storageKey);
+    await page.clock.install();
+    await page.goto(`${origin}/dashboard/?preview=pay`);
+    await reveal(page);
+    assert.equal(new URL(page.url()).searchParams.has("preview"), false);
+    assert.equal(await page.locator(".founder-preview, [data-dashboard-preview-page], #pay-root").count(), 0);
+    assert.equal(await page.locator("#account-email").innerText(), "fixture@example.test");
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), storageKey), null);
+    assert.deepEqual(errors, []);
+  })));
+});

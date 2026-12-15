@@ -26,6 +26,18 @@ import {
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
 import { profileDashboardCopy } from "./profile-dashboard-copy.js";
+import {
+  canPreviewDashboard,
+  clearFounderPreview,
+  mountFounderPreview,
+  previewCopy,
+  previewIdentity,
+  previewLink,
+  previewPage,
+  readFounderPreview,
+} from "./founder-preview.js";
+import { mountHostPreview } from "./founder-preview-host.js";
+import { mountManagerPreview, mountPayPreview } from "./founder-preview-workspaces.js";
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
@@ -206,6 +218,11 @@ adminToolsHeader.append(adminToolsTitle, adminToolsToggle);
 adminTools.append(adminToolsHeader, adminToolsContent);
 document.body.append(adminTools);
 let identity;
+let activeFounderPreview;
+let disposeFounderPreview;
+let previewWorkspace;
+let renderedPreviewPage;
+let previewStyles = [];
 let session;
 let generation = 0;
 let enrollmentSecret;
@@ -306,6 +323,19 @@ function clearSecret() {
 }
 
 function clearPrivate() {
+  disposeFounderPreview?.();
+  disposeFounderPreview = undefined;
+  if (activeFounderPreview) {
+    closePreviewWorkspace();
+    activeFounderPreview = undefined;
+    delete document.body.dataset.dashboardPreviewPage;
+    const profilePath = "/dashboard/" + languageQuery;
+    const profileTitle = pageText("הפרופיל שלי", "My profile");
+    $(".platform-header .brand").href = profilePath;
+    $(".dashboard-profile-identity").href = profilePath;
+    $("#platform-title").textContent = profileTitle;
+    $(".dashboard-profile-location__value").textContent = profileTitle;
+  }
   adminTools.hidden = true;
   managementEntry.hidden = true;
   factoryFounderLink.remove();
@@ -422,12 +452,20 @@ function productIcon(id) {
   return frame;
 }
 
-function renderProducts() {
+function renderProducts(displayIdentity = identity, preview = false) {
   const profile = $("#profile-subscriptions");
-  const plans = profile ? entitledProductIds(identity) : dashboardProductIds;
+  const plans = profile ? entitledProductIds(displayIdentity) : dashboardProductIds;
+  const secondaryLink = (label, href) => {
+    const anchor = link(label, href, true);
+    if (preview) {
+      anchor.removeAttribute("href");
+      anchor.setAttribute("aria-disabled", "true");
+    }
+    return anchor;
+  };
   const tiles = plans.map((id) => {
     const workspaceAvailable = visibleProductIds.includes(id);
-    const state = productWorkspaceState(identity, id);
+    const state = productWorkspaceState(displayIdentity, id);
     const tile = document.createElement("article");
     tile.className = "product-tile";
     tile.dataset.product = id;
@@ -459,11 +497,11 @@ function renderProducts() {
       "no-plan": copy.planDetail,
       pending: invited ? copy[`${id}PendingDetail`] : copy.pendingDetail,
       blocked: copy.blockedDetail,
-      "mfa-required": identity.mfa.enrolled ? copy.verifyDetail : copy.setupDetail,
+      "mfa-required": displayIdentity.mfa.enrolled ? copy.verifyDetail : copy.setupDetail,
       unavailable: workspaceAvailable ? copy.unavailableDetail : copy.workspaceUnavailable,
     }[state] ?? "";
-    const open = canOpenProduct(identity, id)
-      ? link(copy.open, productLink(id, language))
+    const open = canOpenProduct(displayIdentity, id)
+      ? link(copy.open, preview ? previewLink(id, language) : productLink(id, language))
       : Object.assign(document.createElement("button"), {
           type: "button",
           className: "product-open",
@@ -475,13 +513,13 @@ function renderProducts() {
     const prefix = localePrefix(language);
     actions.append(open);
     if (id !== "host" || !isPageHidden("wifigate-host"))
-      actions.append(link(copy.learn, prefix + informationUrl, true));
-    actions.append(link(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch", true));
+      actions.append(secondaryLink(copy.learn, prefix + informationUrl));
+    actions.append(secondaryLink(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch"));
     const recovery = document.createElement("div");
     recovery.className = "product-recovery";
-    if (state === "unavailable" && workspaceAvailable)
+    if (!preview && state === "unavailable" && workspaceAvailable)
       recovery.append(actionButton(copy.retry, () => void refresh()));
-    if (state === "mfa-required") {
+    if (!preview && state === "mfa-required") {
       recovery.append(
         actionButton(identity.mfa.enrolled ? copy.verify : copy.enroll, () => {
           showSecurity();
@@ -498,7 +536,7 @@ function renderProducts() {
     }
     const role = document.createElement("p");
     role.className = "profile-product-role";
-    const accessRole = identity.products[id].role;
+    const accessRole = displayIdentity.products[id].role;
     if (accessRole) {
       role.textContent = ["admin", "user"].includes(accessRole) ? planRoleName(accessRole, language) : organizationRoleName(accessRole, language);
       role.dir = "auto";
@@ -523,8 +561,12 @@ function renderProducts() {
   $("#product-grid").replaceChildren(...tiles);
   $("#product-grid").hidden = tiles.length === 0;
   if (profile) {
-    renderSubscriptionPreview(plans);
+    renderSubscriptionPreview(plans, displayIdentity);
     profile.hidden = tiles.length === 0;
+  }
+  if (preview) {
+    $("#platform-account-panel").hidden = false;
+    return;
   }
   $("#platform-retry").hidden = false;
   $("#platform-retry").textContent = profileDashboard ? refreshAccessLabel : copy.refresh;
@@ -539,6 +581,79 @@ function renderProducts() {
   if (panel) panel.hidden = false;
   const management = $(".profile-account-management");
   if (management) management.hidden = false;
+}
+
+const previewWorkspaceStyles = {
+  manager: ["/css/manager-dashboard.css?v=20261125ovr1", "/css/manager-site-theme.css?v=20261213header1"],
+  host: ["/css/manager-dashboard.css?v=20261125ovr1", "/css/host-dashboard.css?v=20261207a11y", "/css/host-manager-theme.css?v=20261119a11y1"],
+  pay: ["/css/manager-dashboard.css?v=20261125ovr1", "/css/pay-dashboard.css?v=20261030workspace2"],
+};
+const previewMounts = { manager: mountManagerPreview, host: mountHostPreview, pay: mountPayPreview };
+
+function closePreviewWorkspace() {
+  previewWorkspace?.close();
+  previewWorkspace = undefined;
+  renderedPreviewPage = undefined;
+  for (const stylesheet of previewStyles) stylesheet.remove();
+  previewStyles = [];
+  $("#product-workspace").replaceChildren();
+}
+
+function renderFounderUserPreview() {
+  const page = previewPage(activeFounderPreview);
+  const sample = previewIdentity(activeFounderPreview.products, language);
+  const text = previewCopy(language);
+  const profile = page === "profile";
+  const title = profile ? pageText("הפרופיל שלי", "My profile") : productName(page);
+  document.body.dataset.dashboardPreviewPage = page;
+  $("#platform-title").textContent = title;
+  document.title = `${title} | WIFIGATE`;
+  $(".dashboard-profile-location__value").textContent = title;
+  $("#platform-status").dataset.state = "ready";
+  $("#platform-status").textContent = text.active;
+  $("#platform-sign-out").disabled = true;
+  $(".dashboard-profile-identity").href = previewLink("profile", language);
+  $(".platform-header .brand").href = previewLink("profile", language);
+  showIdentity(sample, {});
+  renderProductSwitcher($("#product-switcher"), sample, profile ? "" : page, language, "", {
+    profileHref: previewLink("profile", language),
+    productHref: previewLink,
+  });
+
+  if (renderedPreviewPage !== page) {
+    closePreviewWorkspace();
+    renderedPreviewPage = page;
+    if (!profile) {
+      previewStyles = previewWorkspaceStyles[page].map(href => {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = href;
+        document.head.append(stylesheet);
+        return stylesheet;
+      });
+      if (page === "pay") {
+        const note = document.createElement("p");
+        note.className = "founder-preview__page-note";
+        note.textContent = text.pay;
+        $("#product-workspace").append(note);
+      }
+      const root = document.createElement("div");
+      root.id = `${page}-root`;
+      $("#product-workspace").append(root);
+      previewWorkspace = previewMounts[page]({ root, language });
+    }
+  }
+
+  $("#product-workspace").hidden = profile;
+  $("#platform-account-panel").hidden = !profile;
+  if (profile) {
+    renderProducts(sample, true);
+    if (!activeFounderPreview.products.length) $("#platform-status").textContent = text.choose;
+  } else {
+    $("#profile-subscriptions").hidden = true;
+    $("#product-grid").replaceChildren();
+  }
+  return previewWorkspace?.ready;
 }
 
 async function refresh() {
@@ -556,13 +671,30 @@ async function refresh() {
     if (requestGeneration !== generation || currentUser !== user) return;
     identity = parsePlatformIdentity(result, user.uid);
     startupLoading?.advance(loadingTicket, 2);
-    renderFounderTag(identity.platformRole, identity.user.emailVerified);
     const refusal = signInRefusal(identity);
     if (refusal) {
       revealWorkspace = false;
       void session?.endSession(refusal);
       return;
     }
+    const previewRequest = profileDashboard && new URLSearchParams(location.search).has("preview");
+    activeFounderPreview = previewRequest ? readFounderPreview(identity) : undefined;
+    if (previewRequest && !activeFounderPreview) {
+      const url = new URL(location.href);
+      url.searchParams.delete("preview");
+      history.replaceState(history.state, "", url);
+    }
+    if (!canPreviewDashboard(identity)) clearFounderPreview();
+    disposeFounderPreview = mountFounderPreview({
+      identity, language, product: selectedProduct, state: activeFounderPreview,
+      onChange: renderFounderUserPreview,
+    });
+    if (activeFounderPreview) {
+      await renderFounderUserPreview();
+      startupLoading?.advance(loadingTicket, 3);
+      return;
+    }
+    renderFounderTag(identity.platformRole, identity.user.emailVerified);
     showIdentity();
     if (!factoryPage) mountRoleGuideButton({ language, productOptions: dashboardProductIds, context: () => {
       const requested = selectedProduct || new URLSearchParams(location.search).get("product");
@@ -789,26 +921,26 @@ function initial(text) {
   return (Array.from(text.trim())[0] || "W").toLocaleUpperCase(language);
 }
 
-function showIdentity() {
-  const product = identity.products[selectedProduct];
+function showIdentity(displayIdentity = identity, account = currentUser) {
+  const product = displayIdentity.products[selectedProduct];
   managerProfile?.update(
-    { role: selectedProduct === "pay" ? null : product?.role, roles: selectedProduct === "pay" ? [] : product?.roles, platformRole: identity.platformRole },
-    { ...identity.user, photoURL: currentUser?.photoURL },
+    { role: selectedProduct === "pay" ? null : product?.role, roles: selectedProduct === "pay" ? [] : product?.roles, platformRole: displayIdentity.platformRole },
+    { ...displayIdentity.user, photoURL: account?.photoURL },
   );
-  const name = identity.user.displayName || identity.user.email || "WIFIGATE";
+  const name = displayIdentity.user.displayName || displayIdentity.user.email || "WIFIGATE";
   $("#platform-account").textContent = name;
   if (!$("#platform-account-panel")) return;
   $("#account-avatar").textContent = initial(name);
   $("#account-name").textContent = name;
-  $("#account-email").textContent = identity.user.email || "";
-  renderProfileDetails();
+  $("#account-email").textContent = displayIdentity.user.email || "";
+  renderProfileDetails(displayIdentity, account?.metadata);
 }
 
-function renderProfileDetails() {
+function renderProfileDetails(displayIdentity, metadata) {
   const details = $("#profile-details");
   if (!details) return;
   details.replaceChildren();
-  const activeSubscriptions = entitledProductIds(identity).map((id) => id[0].toUpperCase() + id.slice(1));
+  const activeSubscriptions = entitledProductIds(displayIdentity).map((id) => id[0].toUpperCase() + id.slice(1));
   const accountDate = (value) => {
     const timestamp = typeof value === "string" ? Date.parse(value) : NaN;
     return Number.isFinite(timestamp)
@@ -822,18 +954,18 @@ function renderProfileDetails() {
   for (const [label, value] of [
     [
       language === "he" ? "תפקיד בחשבון WIFIGATE" : "WIFIGATE account role",
-      identity.platformRole === "admin" ? planRoleName("admin", language) :
-        visibleProductIds.some(id => identity.products[id].state === "active" && identity.products[id].role === "user") ? planRoleName("user", language) :
-        visibleProductIds.some(id => identity.products[id].organizations > 0 || ["organization-user", "organization-admin"].includes(identity.products[id].role)) ? (language === "he" ? "משתמש ארגון" : "Organization user") :
+      displayIdentity.platformRole === "admin" ? planRoleName("admin", language) :
+        visibleProductIds.some(id => displayIdentity.products[id].state === "active" && displayIdentity.products[id].role === "user") ? planRoleName("user", language) :
+        visibleProductIds.some(id => displayIdentity.products[id].organizations > 0 || ["organization-user", "organization-admin"].includes(displayIdentity.products[id].role)) ? (language === "he" ? "משתמש ארגון" : "Organization user") :
         (language === "he" ? "חשבון ללא מנוי פעיל" : "Account without an active subscription"),
     ],
     [
       language === "he" ? "כתובת אימייל" : "Email address",
-      identity.user.email || unavailableLabel(language),
+      displayIdentity.user.email || unavailableLabel(language),
     ],
     [
       language === "he" ? "אימות אימייל" : "Email verification",
-      identity.user.emailVerified
+      displayIdentity.user.emailVerified
         ? language === "he"
           ? "מאומת"
           : "Verified"
@@ -843,15 +975,15 @@ function renderProfileDetails() {
     ],
     [
       language === "he" ? "תאריך הצטרפות" : "Joined on",
-      accountDate(currentUser?.metadata?.creationTime),
+      accountDate(metadata?.creationTime),
     ],
     [
       language === "he" ? "התחברות אחרונה" : "Last sign-in",
-      accountDate(currentUser?.metadata?.lastSignInTime),
+      accountDate(metadata?.lastSignInTime),
     ],
     [
       language === "he" ? "אפליקציית אימות" : "Authenticator",
-      identity.mfa.enrolled
+      displayIdentity.mfa.enrolled
         ? language === "he"
           ? "מוגדרת"
           : "Set up"
@@ -863,7 +995,7 @@ function renderProfileDetails() {
       language === "he"
         ? "אימות ההתחברות הנוכחית"
         : "Current sign-in verification",
-      identity.mfa.verified
+      displayIdentity.mfa.verified
         ? language === "he"
           ? "אומת באפליקציית האימות"
           : "Verified with authenticator"
@@ -875,7 +1007,7 @@ function renderProfileDetails() {
       language === "he" ? "גישה פעילה למוצרים" : "Active product access",
       activeSubscriptions.length
         ? activeSubscriptions.join(", ")
-        : dashboardProductIds.some((id) => identity.products[id].state === "unavailable")
+        : dashboardProductIds.some((id) => displayIdentity.products[id].state === "unavailable")
           ? unavailableLabel(language)
           : language === "he" ? "אין גישה פעילה למוצרים המוצגים" : "No active access to listed products",
     ],
@@ -891,8 +1023,8 @@ function renderProfileDetails() {
   }
 }
 
-function pricingExplanation(product, category) {
-  if (identity.platformRole === "admin") return language === "he"
+function pricingExplanation(product, category, exempt) {
+  if (exempt) return language === "he"
     ? "חשבונות מייסד פטורים מדמי מנוי, כולל דמי מינימום ותוספות ארגונים."
     : "Founder accounts have no subscription fees, including minimums and organization surcharges.";
   const text = {
@@ -936,14 +1068,14 @@ function pricingExplanation(product, category) {
     : " Full-month estimate in USD before tax; no payment is collected here.");
 }
 
-function renderSubscriptionPreview(plans) {
+function renderSubscriptionPreview(plans, displayIdentity) {
   // Server estimates use owned, deduplicated physical gates; Pay is revenue only.
   for (const id of plans) {
     const card = $(`#product-grid [data-product="${id}"]`);
     const pricing = card.querySelector(".profile-plan-pricing");
     card.dataset.subscription = id;
-    const exempt = identity.platformRole === "admin";
-    const estimate = monthlyEstimate({ ...identity.products[id], billingExempt: exempt });
+    const exempt = displayIdentity.platformRole === "admin";
+    const estimate = monthlyEstimate({ ...displayIdentity.products[id], billingExempt: exempt });
     const list = document.createElement("dl");
     list.className = "profile-product-billing";
     const row = document.createElement("div");
@@ -952,7 +1084,7 @@ function renderSubscriptionPreview(plans) {
     description.dir = "auto";
     if (id === "pay") {
       term.textContent = pageText("סה״כ הכנסות", "Total revenue");
-      description.textContent = revenueTotal(identity.products[id], language);
+      description.textContent = revenueTotal(displayIdentity.products[id], language);
       description.dataset.subscriptionValue = "revenue";
     } else {
       term.textContent = pageText("אומדן חודשי", "Monthly estimate");
@@ -999,7 +1131,7 @@ function renderSubscriptionPreview(plans) {
         term.textContent = language === "he" ? he : en;
         const infoCell = document.createElement("td");
         infoCell.className = "profile-cost-info";
-        const tip = infoTip(pricingExplanation(id, key));
+        const tip = infoTip(pricingExplanation(id, key, exempt));
         tip.dataset.costInfo = key;
         const infoButton = tip.querySelector("button");
         infoButton.setAttribute("aria-label", language === "he" ? `תעריף ${he}` : `${en} pricing`);
@@ -1046,9 +1178,9 @@ function renderSubscriptionPreview(plans) {
   }
   const total = $("#profile-subscription-total");
   total.parentElement.hidden = plans.filter((id) => id !== "pay").length < 2;
-  total.textContent = identity.platformRole === "admin"
+  total.textContent = displayIdentity.platformRole === "admin"
     ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder")
-    : monthlyTotal(identity.products, language, plans);
+    : monthlyTotal(displayIdentity.products, language, plans);
 }
 
 // Account deletion: a preview of what is cancelled and closed, the account
@@ -1296,9 +1428,14 @@ $("#enrollment-form").addEventListener("submit", async (event) => {
 $("#platform-retry").addEventListener("click", () => void refresh());
 $("#platform-sign-out").addEventListener(
   "click",
-  () => void session?.endSession(),
+  () => {
+    if (!activeFounderPreview) void session?.endSession();
+  },
 );
 window.addEventListener("platform:refresh", () => void refresh());
+window.addEventListener("focus", () => {
+  if (activeFounderPreview) void refresh();
+});
 window.addEventListener("pagehide", clearPrivate);
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) void refresh();
@@ -1309,6 +1446,7 @@ if (desktopRequest === null || (desktopRequest && window.top !== window)) {
   $("#platform-status").textContent = desktopCopy.invalid;
 } else initializeSiteAuth((user) => {
   if (!user) {
+    clearFounderPreview();
     if (accountDeleted) return;
     currentUser = undefined;
     clearPrivate();
@@ -1319,6 +1457,7 @@ if (desktopRequest === null || (desktopRequest && window.top !== window)) {
     );
     return;
   }
+  if (currentUser && currentUser.uid !== user.uid) clearFounderPreview();
   if (currentUser?.uid !== user.uid) clearPrivate();
   currentUser = user;
   session?.stop();
