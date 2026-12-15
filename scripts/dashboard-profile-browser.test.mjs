@@ -94,7 +94,7 @@ test("regular profiles and product switchers use the same access on each refresh
       await expectProducts(["manager"], "Manager");
       assert.equal(await manager.getAttribute("data-state"), "mfa-required");
       assert.equal(await switcher.locator('[data-product-option="manager"]').getAttribute("aria-disabled"), "true");
-      assert.equal(await manager.locator("button.product-open").isDisabled(), true);
+      assert.equal(await manager.locator(".profile-plan-footer button.product-open").isDisabled(), true);
       assert.equal(await manager.locator(".product-recovery button").isVisible(), true);
       assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
       assert.deepEqual(fixture.errors, []);
@@ -524,7 +524,8 @@ test("each live dashboard shares a flag selector and profile entry into My profi
               assert.equal(await card.locator(".product-actions > *").count(), actionCount);
               assert.equal(await card.locator(".product-actions > button:disabled").count(), disabledCount);
               assert.equal(await card.locator("[data-personal-cost]").count(), productId === "pay" ? 0 : 3);
-              assert.equal(await card.locator(".product-actions > :first-child").textContent(), language === "he" ? "פתיחה" : "Open");
+              const launch = productId === "manager" ? ".profile-plan-footer > a" : ".product-actions > :first-child";
+              assert.equal(await card.locator(launch).textContent(), language === "he" ? "פתיחה" : "Open");
             }
             assert.equal(await subscriptions.locator('[data-subscription-value="status"]').count(), 0);
             const free = language === "he" ? "ללא עלות · מייסד" : "Free · Founder";

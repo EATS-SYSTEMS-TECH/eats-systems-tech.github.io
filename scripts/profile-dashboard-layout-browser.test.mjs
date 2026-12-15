@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { profileDashboardCopy } from "../js/profile-dashboard-copy.js";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
+import { localePrefix, localeQuery } from "../js/site-locale.js";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 
 test("the mobile profile shows localized plans above account security", { concurrency: 4 }, async (t) => {
@@ -43,6 +44,19 @@ test("the mobile profile shows localized plans above account security", { concur
       await plans.locator(".product-tile:visible").evaluateAll((cards) => cards.map((card) => card.dataset.product)),
       ["manager", "pay", "host"],
     );
+
+    const manager = plans.locator('[data-product="manager"]');
+    assert.equal(await manager.locator(".profile-plan-overview a.secondary").first().getAttribute("href"),
+      localePrefix(language) + "/wifigate-manager/");
+    const footer = manager.locator(":scope > footer");
+    assert.equal(await footer.locator("a").getAttribute("href"), "/dashboard/manager/" + localeQuery(language));
+    assert.equal(await footer.evaluate((element) => getComputedStyle(element).borderBlockStartWidth), "1px");
+    const [pricingBox, footerBox] = await Promise.all([
+      manager.locator(".profile-plan-pricing").boundingBox(),
+      footer.boundingBox(),
+    ]);
+    assert.ok(pricingBox && footerBox && pricingBox.y + pricingBox.height < footerBox.y,
+      "The Manager launcher has a separate footer below pricing");
 
     const plansBox = await plans.boundingBox();
     const accountBox = await account.boundingBox();

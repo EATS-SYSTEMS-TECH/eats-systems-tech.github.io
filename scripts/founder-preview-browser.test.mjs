@@ -143,7 +143,7 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   assert.equal(await plans.locator('a[href^="/dashboard/manager/"], a[href^="/dashboard/host/"], a[href^="/dashboard/pay/"]').count(), 0);
   assert.equal(await plans.locator('a[aria-disabled="true"][href]').count(), 0);
 
-  await openPreviewPage(page, "manager", plans.locator('a[href$="preview=manager"]'));
+  await openPreviewPage(page, "manager", plans.locator('.profile-plan-footer a[href$="preview=manager"]'));
   assert.equal(await page.locator('#manager-root .manager-shell[data-mode="workspace"]').isVisible(), true);
   assert.equal(await page.locator("#manager-root .manager-platform-entry:visible").count(), 0);
   await page.locator("#manager-root .manager-examples > summary").click();

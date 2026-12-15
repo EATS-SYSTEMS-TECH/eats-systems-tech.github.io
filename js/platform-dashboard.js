@@ -464,6 +464,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
     return anchor;
   };
   const tiles = plans.map((id) => {
+    const managerPlan = profileDashboard && id === "manager";
     const workspaceAvailable = visibleProductIds.includes(id);
     const state = productWorkspaceState(displayIdentity, id);
     const tile = document.createElement("article");
@@ -509,9 +510,10 @@ function renderProducts(displayIdentity = identity, preview = false) {
           disabled: true,
           title: guidance.textContent,
         });
-    const informationUrl = id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
+    const informationUrl = managerPlan ? "/wifigate-manager/"
+      : id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
     const prefix = localePrefix(language);
-    actions.append(open);
+    if (!managerPlan) actions.append(open);
     if (id !== "host" || !isPageHidden("wifigate-host"))
       actions.append(secondaryLink(copy.learn, prefix + informationUrl));
     actions.append(secondaryLink(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch"));
@@ -555,6 +557,12 @@ function renderProducts(displayIdentity = identity, preview = false) {
       guidance.hidden = state === "active";
       overview.append(header, description, role, guidance, recovery, actions);
       tile.append(overview, pricing);
+      if (managerPlan) {
+        const footer = document.createElement("footer");
+        footer.className = "product-actions profile-plan-footer";
+        footer.append(open);
+        tile.append(footer);
+      }
     } else tile.append(icon, title, description, status, role, guidance, recovery, actions);
     return tile;
   });
@@ -1240,6 +1248,7 @@ const countOf = (value) =>
 function deletionMessage(error) {
   return (
     {
+      PRIMARY_FOUNDER_DELETION_FORBIDDEN: pageText("החשבון הזה מוגן מפני מחיקה.", "This account is protected from deletion."),
       PLATFORM_ADMIN_DELETION_FORBIDDEN: copy.deleteAdmin,
       ACCOUNT_DELETION_REVIEW_REQUIRED: copy.deleteReview,
       ACCOUNT_DELETION_INCOMPLETE: copy.deleteIncomplete,

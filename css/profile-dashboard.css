@@ -135,7 +135,8 @@ body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="
   --profile-plan-art: url("/assets/img/audience/manager-residential.svg");
 }
 body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="pay"] {
-  --profile-plan-art: url("/assets/img/audience/manager-parking.svg");
+  --profile-plan-art: url("/assets/img/dashboard/pay-secure-card.webp");
+  --profile-plan-icon-size: 62px;
 }
 body[data-profile-dashboard] #profile-subscriptions .product-tile[data-product="host"] {
   --profile-plan-art: url("/assets/img/audience/host-rentals.svg");
@@ -171,6 +172,41 @@ body[data-profile-dashboard] .profile-plan-pricing {
   background: #f6f7f9;
 }
 
+body[data-profile-dashboard] .product-tile[data-product="manager"] .product-actions > .secondary:first-child {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+body[data-profile-dashboard] .profile-plan-footer {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 0 0;
+  border-block-start: 1px solid var(--profile-panel-line);
+}
+
+body[data-profile-dashboard] .profile-plan-footer > * {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: 0 12px;
+  border-radius: 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+body[data-profile-dashboard] .profile-plan-footer > a {
+  border-color: #151515;
+  background: #151515;
+}
+
+body[data-profile-dashboard] .profile-plan-footer > button:disabled {
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+  color: #475569;
+  font: inherit;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
 body[data-profile-dashboard] .profile-subscription-total:not([hidden]) {
   padding: 12px 16px;
   border-color: var(--profile-panel-line);
@@ -181,7 +217,10 @@ body[data-profile-dashboard] .profile-subscription-total:not([hidden]) {
 
 body[data-profile-dashboard] .platform-shell > :is(.platform-factory-card, .platform-admin-tools) {
   border-color: #d5e4f8;
-  background: linear-gradient(145deg, #fff 27%, #f4f8ff);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 21px, #146bff0a 21px 22px),
+    repeating-linear-gradient(0deg, transparent 0 21px, #146bff0a 21px 22px),
+    linear-gradient(145deg, #fff 15%, #eff6ff);
 }
 
 body[data-profile-dashboard] .platform-shell > .platform-admin-tools {
@@ -213,13 +252,7 @@ body[data-profile-dashboard] :is(.platform-factory-card, .platform-admin-tools-h
   grid-column: 2;
   grid-row: 1;
   block-size: clamp(64px, 8vw, 108px);
-  border: 1px solid #deebff;
-  border-radius: 12px;
-  background:
-    var(--profile-workspace-art) center / contain no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 21px, #146bff0a 21px 22px),
-    repeating-linear-gradient(0deg, transparent 0 21px, #146bff0a 21px 22px),
-    radial-gradient(ellipse at 50% 100%, #ddecff, #f7fbff 78%);
+  background: var(--profile-workspace-art) center / contain no-repeat;
 }
 
 body[data-profile-dashboard] .platform-admin-tools[data-collapsed="true"] .platform-admin-tools-header::before {
@@ -417,7 +450,7 @@ body[data-profile-dashboard] .profile-details > div {
   }
   .profile-dashboard-overview #platform-status { grid-row: auto; margin-block-start: 0; }
   body[data-profile-dashboard] #profile-subscriptions .profile-product-identity .product-icon {
-    background: var(--profile-plan-art) center / 39px auto no-repeat, #edf5ff;
+    background: var(--profile-plan-art) center / var(--profile-plan-icon-size, 39px) auto no-repeat, #edf5ff;
   }
   body[data-profile-dashboard] #profile-subscriptions .profile-product-identity .product-icon svg { visibility: hidden; }
   body[data-profile-dashboard] #platform-account-panel .platform-account__head {

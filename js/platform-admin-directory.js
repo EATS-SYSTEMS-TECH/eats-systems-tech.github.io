@@ -11,7 +11,7 @@ import {
 } from "./profile-financials.js";
 import { productLink, productIconPaths } from "./product-switcher.js";
 import { visibleProductIds } from "./platform-model.js";
-import { createPlatformAccountDeletion } from "./platform-account-deletion.js";
+import { createPlatformAccountDeletion, protectedAccountDeletionMessage } from "./platform-account-deletion.js";
 import { createPlatformAccountActions } from "./platform-account-actions.js";
 import { createPlatformOrganizationDeletion } from "./platform-organization-deletion.js";
 import { createPlatformOrganizationActions } from "./platform-organization-actions.js";
@@ -468,6 +468,9 @@ export function createPlatformAdminDirectory({
   function personCard(person) {
     const card = element("details", null, "platform-admin-person");
     const summary = element("summary", null, "platform-admin-person-summary");
+    const deletionProtection = deletions && person.deletionProtected === true
+      ? protectedAccountDeletionMessage(language)
+      : null;
     const avatar = element(
       "span",
       (person.name || person.email)
@@ -511,16 +514,21 @@ export function createPlatformAdminDirectory({
       const remove = element("button", null, "platform-admin-delete");
       remove.type = "button";
       const self = person.email.toLowerCase() === user.email?.toLowerCase();
-      remove.disabled = self;
+      remove.disabled = self || Boolean(deletionProtection);
       remove.setAttribute("aria-label", t("מחיקת חשבון לצמיתות: ", "Permanently delete account: ") + person.email);
-      remove.title = self ? t("אי אפשר למחוק את החשבון שממנו אתם מנהלים", "You cannot delete your own administrator account here") : t("מחיקת חשבון לצמיתות", "Permanently delete account");
+      if (deletionProtection) {
+        remove.setAttribute("aria-description", deletionProtection);
+        summary.setAttribute("aria-description", deletionProtection);
+      }
+      remove.title = deletionProtection ?? (self ? t("אי אפשר למחוק את החשבון שממנו אתם מנהלים", "You cannot delete your own administrator account here") : t("מחיקת חשבון לצמיתות", "Permanently delete account"));
       remove.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';
-      remove.addEventListener("click", event => {event.preventDefault();event.stopPropagation();if (!self) deletions.open(person);});
+      remove.addEventListener("click", event => {event.preventDefault();event.stopPropagation();if (!remove.disabled) deletions.open(person);});
       summary.append(remove);
     }
     summary.append(chevron);
     card.append(summary);
     const content = element("div", null, "platform-admin-person-content");
+    if (deletionProtection) content.append(element("p", deletionProtection));
     card.append(content);
     if (actions) {
       const controls = element("div", null, "platform-admin-person-actions");

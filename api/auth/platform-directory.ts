@@ -10,6 +10,7 @@ export type PlatformDirectory = {
     role: "admin" | "user";
     identityStatus: "verified" | "unavailable";
     billingExempt?: boolean;
+    deletionProtected?: true;
     products: Partial<
       Record<
         ProductId,

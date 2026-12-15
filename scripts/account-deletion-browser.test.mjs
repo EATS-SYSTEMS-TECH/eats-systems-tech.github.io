@@ -54,7 +54,9 @@ async function scenario(browser, origin, options = {}) {
       } });
     if (url.pathname === "/api/v1/platform/account/deletion")
       return options.admin
-        ? route.fulfill({ status: 403, json: { error: { code: "PLATFORM_ADMIN_DELETION_FORBIDDEN" } } })
+        ? route.fulfill({ status: 403, json: { error: {
+            code: options.primaryFounder ? "PRIMARY_FOUNDER_DELETION_FORBIDDEN" : "PLATFORM_ADMIN_DELETION_FORBIDDEN",
+          } } })
         : route.fulfill({ json: options.onlySystems
           ? { allowed: true, subscriptions: [], closingOrganizations: [], memberships: 0, mySystems: options.mySystems }
           : { allowed: true, subscriptions: [{ organization: "Sea View Hotel", product: "host" }], closingOrganizations: [{ organization: "Sea View Hotel", otherMembers: 2 }], memberships: 1, ...(options.mySystems !== undefined ? { mySystems: options.mySystems } : {}) } });
@@ -205,6 +207,21 @@ test("account deletion from the dashboard", async (t) => {
     await page.click("#account-delete [data-cancel]");
     assert.equal(await page.isVisible("#account-delete"), false);
     await context.close();
+  });
+
+  await t.test("a protected Founder sees the specific self-deletion refusal", async () => {
+    const { context, page, calls } = await scenario(browser, origin, { admin: true, primaryFounder: true, path: "/dashboard/?lang=he" });
+    try {
+      await page.locator("#platform-account-panel").waitFor({ state: "visible" });
+      await page.click("#delete-account");
+      const status = page.locator("#account-delete [role=status][data-tone=error]");
+      await status.waitFor();
+      assert.equal(await status.textContent(), "החשבון הזה מוגן מפני מחיקה.");
+      assert.equal(await page.locator("#account-delete .account-delete__confirm").isDisabled(), true);
+      assert.equal(calls.some(call => call.path === "/api/v1/platform/account/delete"), false);
+    } finally {
+      await context.close();
+    }
   });
 
   await t.test("Hebrew at 320px: the dialog fits and the final message is Hebrew", async () => {

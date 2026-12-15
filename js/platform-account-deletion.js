@@ -1,6 +1,12 @@
 import { workspaceText } from "./workspace-copy.js";
 import { previewPlatformAccountDeletion, deletePlatformAccount } from "./api/index.js";
 
+const primaryFounderDeletionForbidden = "PRIMARY_FOUNDER_DELETION_FORBIDDEN";
+
+export function protectedAccountDeletionMessage(language) {
+  return workspaceText(language, "החשבון הזה מוגן מפני מחיקה.", "This account is protected from deletion.");
+}
+
 const node = (tag, text, className) => {
   const value = document.createElement(tag);
   if (text) value.textContent = text;
@@ -12,6 +18,7 @@ export function createPlatformAccountDeletion({user, language, ensureRecent, onC
   const t = (he, en) => workspaceText(language, he, en);
   let dialog, closed = false;
   const errorMessage = error => ({
+    [primaryFounderDeletionForbidden]: protectedAccountDeletionMessage(language),
     SELF_ACCESS_PROTECTED: t("אי אפשר למחוק את החשבון שממנו אתם מנהלים את הפלטפורמה.", "You cannot delete the account you are using to manage the platform."),
     IDENTITY_CONFLICT: t("פרטי החשבון השתנו. סגרו את החלון ורעננו את הרשימה.", "The account changed. Close this dialog and refresh the list."),
     ACCOUNT_DELETION_REVIEW_REQUIRED: t("לחשבון זה נדרשת בדיקת תמיכה לפני מחיקה. לא בוצעה מחיקה חלקית.", "This account needs a support review before deletion. No partial cleanup was performed."),
@@ -22,7 +29,7 @@ export function createPlatformAccountDeletion({user, language, ensureRecent, onC
 
   return {
     open(person) {
-      if (closed || dialog) return;
+      if (closed || dialog || person.deletionProtected === true) return;
       const opener = document.activeElement;
       const modal = node("dialog", null, "platform-access-dialog platform-account-delete-dialog");
       dialog = modal;
@@ -50,6 +57,14 @@ export function createPlatformAccountDeletion({user, language, ensureRecent, onC
       const key = crypto.randomUUID();
       const live = () => !closed && dialog === modal && modal.open;
       const update = () => submit.disabled = busy || finished || !preview || input.value.trim().toLowerCase() !== person.email.toLowerCase();
+      const showFailure = error => {
+        if (!live()) return;
+        if (error?.code === primaryFounderDeletionForbidden) {
+          preview = undefined;
+          input.disabled = true;
+        }
+        feedback.textContent = errorMessage(error);
+      };
       input.addEventListener("input",update);
       cancel.addEventListener("click", () => { if (!busy) modal.close(); });
       modal.addEventListener("cancel", event => { if (busy) event.preventDefault(); });
@@ -65,16 +80,20 @@ export function createPlatformAccountDeletion({user, language, ensureRecent, onC
           if (!live()) return;
           finished = true; busy = false; modal.close();
           onChanged(t("החשבון הוסר מכל שירותי WIFIGATE והמסלולים שלו בוטלו.", "The account was removed from WIFIGATE services and its plans were cancelled."));
-        } catch(error) { if (live()) feedback.textContent = errorMessage(error); }
-        finally { busy = false; if (live()) { modal.setAttribute("aria-busy","false"); input.disabled = false; cancel.disabled = false; update(); } }
+        } catch(error) { showFailure(error); }
+        finally { busy = false; if (live()) { modal.setAttribute("aria-busy","false"); input.disabled = !preview; cancel.disabled = false; update(); } }
       });
       modal.showModal(); modal.setAttribute("aria-busy","true"); input.focus();
       void previewPlatformAccountDeletion(user,person.email.toLowerCase()).then(value => {
         if (!live()) return;
+        if (value.allowed !== true) {
+          showFailure();
+          return;
+        }
         preview = value;
         impact.textContent = t(`ארגונים שייסגרו: ${value.closingOrganizations.length}. חברויות שיוסרו: ${value.memberships}. מערכות אישיות שיוסרו: ${value.mySystems ?? 0}.`, `Organizations closing: ${value.closingOrganizations.length}. Memberships removed: ${value.memberships}. Personal systems removed: ${value.mySystems ?? 0}.`);
         feedback.textContent = "";
-      }).catch(error => { if (live()) feedback.textContent = errorMessage(error); }).finally(() => { if (live()) {modal.setAttribute("aria-busy","false");update();} });
+      }).catch(showFailure).finally(() => { if (live()) {modal.setAttribute("aria-busy","false");update();} });
     },
     close() { closed = true; if (dialog) {dialog.close();dialog.remove();dialog = null;} },
   };
