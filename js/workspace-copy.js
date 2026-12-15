@@ -7,7 +7,7 @@ let messages;
 export async function loadWorkspaceCopy(language) {
   const locale = siteLocale(language);
   if (!locale || locale === "he" || locale === "en" || activeLanguage === locale) return;
-  const response = await fetch(`/assets/i18n/workspace/${locale.toLowerCase()}.json?v=20261215productmenu1`);
+  const response = await fetch(`/assets/i18n/workspace/${locale.toLowerCase()}.json?v=20261215profileart1`);
   if (!response.ok) throw new Error(`Workspace copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();
   if (!copy || typeof copy !== "object" || Array.isArray(copy) || typeof copy["Interface language"] !== "string") {

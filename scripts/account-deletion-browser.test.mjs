@@ -101,6 +101,12 @@ test("account deletion from the dashboard", async (t) => {
     assert.equal(await page.textContent("#account-email"), "dana.levi@example.test");
     assert.equal(await page.textContent("#platform-avatar"), "D");
 
+    const card = page.getByRole("region", { name: "Account deletion", exact: true });
+    assert.equal(await card.getByRole("heading", { name: "Account deletion", exact: true }).isVisible(), true);
+    assert.equal(await card.getByRole("button", { name: "Delete account", exact: true }).isVisible(), true);
+    assert.equal(await card.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(255, 242, 241)");
+    assert.match(await card.evaluate((node) => getComputedStyle(node, "::after").backgroundImage), /\/assets\/img\/dashboard\/account-deletion\.webp/);
+
     await page.click("#delete-account");
     await page.locator("#account-delete .account-delete__group").first().waitFor();
     assert.equal(await page.locator("#account-delete-title").innerText(), "Are you sure you want to delete your account?");
@@ -189,12 +195,12 @@ test("account deletion from the dashboard", async (t) => {
     await plain.context.close();
   });
 
-  await t.test("a WIFIGATE administrator sees why the account cannot be deleted", async () => {
+  await t.test("a Founder sees why they cannot delete their own account", async () => {
     const { context, page } = await scenario(browser, origin, { admin: true });
     await page.locator("#platform-account-panel").waitFor({ state: "visible" });
     await page.click("#delete-account");
     await page.locator("#account-delete [role=status][data-tone=error]").waitFor();
-    assert.equal(await page.textContent("#account-delete [role=status]"), "A WIFIGATE administrator account is removed by another administrator.");
+    assert.equal(await page.textContent("#account-delete [role=status]"), "A Founder account is removed by another Founder.");
     assert.equal(await page.isEnabled("#account-delete .account-delete__confirm"), false);
     await page.click("#account-delete [data-cancel]");
     assert.equal(await page.isVisible("#account-delete"), false);
@@ -204,6 +210,10 @@ test("account deletion from the dashboard", async (t) => {
   await t.test("Hebrew at 320px: the dialog fits and the final message is Hebrew", async () => {
     const { context, page, errors } = await scenario(browser, origin, { path: "/dashboard/?lang=he", viewport: { width: 320, height: 720 } });
     await page.locator("#platform-account-panel").waitFor({ state: "visible" });
+    const card = page.getByRole("region", { name: "מחיקת החשבון", exact: true });
+    assert.equal(await card.getByRole("heading", { name: "מחיקת החשבון", exact: true }).isVisible(), true);
+    const cardBox = await card.boundingBox();
+    assert.ok(cardBox && cardBox.x >= 0 && cardBox.x + cardBox.width <= 320);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.click("#delete-account");
     await page.locator("#account-delete .account-delete__group").first().waitFor();
@@ -218,11 +228,12 @@ test("account deletion from the dashboard", async (t) => {
     await context.close();
   });
 
-  await t.test("the Pay page shares the header without the account panel", async () => {
+  await t.test("the public Pay path returns to the account dashboard", async () => {
     const { context, page, errors } = await scenario(browser, origin, { path: "/dashboard/pay/", pay: "active" });
-    await page.locator("#product-workspace").waitFor({ state: "visible" });
+    await page.waitForURL(`${origin}/dashboard/`);
+    await page.locator("#platform-account-panel").waitFor({ state: "visible" });
     assert.equal(await page.textContent("#platform-avatar"), "D");
-    assert.equal(await page.locator("#platform-account-panel").count(), 0);
+    assert.equal(await page.locator("#product-workspace").isVisible(), false);
     assert.deepEqual(errors, []);
     await context.close();
   });
