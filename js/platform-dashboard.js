@@ -403,6 +403,7 @@ function productIcon(id) {
 }
 
 function renderProducts() {
+  const profile = $("#profile-subscriptions");
   const tiles = dashboardProductIds.map((id) => {
     const state = identity.products[id].state;
     const tile = document.createElement("article");
@@ -412,20 +413,11 @@ function renderProducts() {
     const icon = productIcon(id);
     // The product name keeps its Latin order inside Hebrew; the heading
     // itself aligns with the rest of the tile.
-    const title = document.createElement("h2");
+    const title = document.createElement(profile ? "h3" : "h2");
     const name = document.createElement("bdi");
     name.dir = "ltr";
-    const profileCard = Boolean($("#profile-subscriptions"));
     const productLabel = id[0].toUpperCase() + id.slice(1);
-    if (profileCard) {
-      const brand = document.createElement("span");
-      brand.className = "profile-product-brand";
-      brand.textContent = "WIFIGATE";
-      const product = document.createElement("span");
-      product.className = "profile-product-name";
-      product.textContent = productLabel;
-      name.append(brand, " ", product);
-    } else name.textContent = `WIFIGATE ${productLabel}`;
+    name.textContent = `WIFIGATE ${productLabel}`;
     title.append(name);
     const description = document.createElement("p");
     description.className = "product-description";
@@ -494,21 +486,29 @@ function renderProducts() {
       role.textContent = ["admin", "user"].includes(accessRole) ? planRoleName(accessRole, language) : organizationRoleName(accessRole, language);
       role.dir = "auto";
     }
-    if (profileCard) {
+    if (profile) {
       const header = document.createElement("header");
       header.className = "profile-product-header";
       const productIdentity = document.createElement("div");
       productIdentity.className = "profile-product-identity";
       productIdentity.append(icon, title);
       header.append(productIdentity, status);
-      tile.append(header, description, role, guidance, recovery, actions);
+      const overview = document.createElement("div");
+      overview.className = "profile-plan-overview";
+      const pricing = document.createElement("div");
+      pricing.className = "profile-plan-pricing";
+      guidance.hidden = state === "active";
+      overview.append(header, description, role, guidance, recovery, actions);
+      tile.append(overview, pricing);
     } else tile.append(icon, title, description, status, role, guidance, recovery, actions);
     return tile;
   });
   $("#product-grid").replaceChildren(...tiles);
   $("#product-grid").hidden = false;
-  renderSubscriptionPreview();
-  if ($("#profile-subscriptions")) $("#profile-subscriptions").hidden = false;
+  if (profile) {
+    renderSubscriptionPreview();
+    profile.hidden = false;
+  }
   $("#platform-retry").hidden = false;
   $("#platform-retry").textContent = copy.refresh;
   if (
@@ -917,20 +917,36 @@ function pricingExplanation(product, category) {
 }
 
 function renderSubscriptionPreview() {
-  if (!$("#profile-subscriptions")) return;
   // Server estimates use owned, deduplicated physical gates; Pay is revenue only.
   for (const id of dashboardProductIds) {
     const card = $(`#product-grid [data-product="${id}"]`);
-    if (!card) continue;
+    const pricing = card.querySelector(".profile-plan-pricing");
     card.dataset.subscription = id;
     const exempt = identity.platformRole === "admin";
     const estimate = monthlyEstimate({ ...identity.products[id], billingExempt: exempt });
+    const list = document.createElement("dl");
+    list.className = "profile-product-billing";
+    const row = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    description.dir = "auto";
+    if (id === "pay") {
+      term.textContent = pageText("סה״כ הכנסות", "Total revenue");
+      description.textContent = revenueTotal(identity.products[id], language);
+      description.dataset.subscriptionValue = "revenue";
+    } else {
+      term.textContent = pageText("אומדן חודשי", "Monthly estimate");
+      description.textContent = exempt
+        ? pageText("ללא עלות · מייסד", "Free · Founder")
+        : formatMoney(estimate?.monthlyCents, estimate?.currency, language);
+      description.dataset.subscriptionValue = "monthly";
+    }
+    row.append(term, description);
+    list.append(row);
+    pricing.append(list);
     if (id !== "pay") {
-      const totals = document.createElement("section");
+      const totals = document.createElement("div");
       totals.className = "profile-product-totals";
-      const heading = document.createElement("h3");
-      heading.textContent = language === "he" ? "סה״כ" : "Totals";
-      totals.append(heading);
       const counts = document.createElement("table");
       counts.setAttribute("aria-label", language === "he" ? "כמויות ועלויות חודשיות משוערות" : "Quantities and estimated monthly costs");
       const head = counts.createTHead().insertRow();
@@ -993,40 +1009,24 @@ function renderSubscriptionPreview() {
         row.append(infoCell, term, value, cost);
       }
       totals.append(counts);
-      card.insertBefore(totals, card.querySelector(".product-guidance"));
+      pricing.append(totals);
       const note = document.createElement("p");
       note.className = "profile-cost-basis";
-      note.textContent = language === "he"
-        ? exempt ? "ניהול ללא עלות למייסדי WIFIGATE. הכמויות מוצגות לצורכי ניהול בלבד." : "רכיבים בבעלותך · אומדן לחודש מלא לפני מס."
-        : exempt ? "Free for Founders. Quantities are shown for management only." : "Owned components · full-month estimate before tax.";
-      card.insertBefore(note, card.querySelector(".product-guidance"));
+      note.textContent = exempt
+        ? pageText("הכמויות מוצגות לצורכי ניהול בלבד.", "Quantities are shown for management only.")
+        : pageText("הפירוט כולל רכיבים בבעלותך.", "The breakdown covers components you own.");
+      pricing.append(note);
     }
-    const list = document.createElement("dl");
-    list.className = "profile-product-billing";
-    for (const [label, value, key] of [
-      [id === "pay" ? (language === "he" ? "סה״כ הכנסות" : "Total revenue") : (language === "he" ? "תשלום חודשי" : "Monthly payment"),
-       id === "pay" ? revenueTotal(identity.products[id], language) : exempt ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder") : formatMoney(estimate?.monthlyCents, estimate?.currency, language),
-       id === "pay" ? "revenue" : "monthly"],
-    ]) {
-      const row = document.createElement("div");
-      const term = document.createElement("dt");
-      term.textContent = label;
-      const description = document.createElement("dd");
-      description.textContent = value;
-      description.dir = "auto";
-      description.dataset.subscriptionValue = key;
-      row.append(term, description);
-      list.append(row);
-    }
-    card.insertBefore(list, card.querySelector(".product-guidance"));
-    if (id === "pay" && revenueTotal(identity.products[id], language) === unavailableLabel(language)) {
+    if (id === "pay" && description.textContent === unavailableLabel(language)) {
       const note = document.createElement("p");
       note.className = "profile-cost-basis";
       note.textContent = language === "he" ? "נתוני הכנסות מאומתים עדיין אינם זמינים." : "Verified revenue data is not available yet.";
-      card.insertBefore(note, card.querySelector(".product-guidance"));
+      pricing.append(note);
     }
   }
-  $("#profile-subscription-total").textContent = identity.platformRole === "admin"
+  const total = $("#profile-subscription-total");
+  total.parentElement.hidden = dashboardProductIds.filter((id) => id !== "pay").length < 2;
+  total.textContent = identity.platformRole === "admin"
     ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder")
     : monthlyTotal(identity.products, language, dashboardProductIds);
 }

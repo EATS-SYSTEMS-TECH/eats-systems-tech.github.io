@@ -47,6 +47,11 @@ test("the profile follows the Host visibility switch without blocking the direct
           currency: "USD",
         }).format(total);
         assert.equal(await page.locator("#profile-subscription-total").textContent(), expectedTotal);
+        assert.equal(await page.locator(".profile-subscription-total").isVisible(), !hostHidden);
+        const manager = page.locator('.product-tile[data-product="manager"]');
+        assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
+        assert.equal(await manager.locator(".product-description").isVisible(), true);
+        assert.equal(await manager.locator(".profile-plan-pricing table").isVisible(), true);
         await page.locator("#product-switcher-button").click();
         assert.deepEqual(
           await page.locator("[data-product-option]").evaluateAll((options) => options.map((option) => option.dataset.productOption)),
@@ -104,6 +109,12 @@ test("profile and Manager share one header and identify the current page in both
       });
       const currentMarker = page.locator(".product-switcher__current");
       await page.goto(origin + "/dashboard/" + query);
+      const managerCard = page.locator('.product-tile[data-product="manager"]');
+      const overview = await managerCard.locator(".profile-plan-overview").boundingBox();
+      const pricing = await managerCard.locator(".profile-plan-pricing").boundingBox();
+      assert.ok(overview && pricing);
+      if (width === 320) assert.ok(pricing.y >= overview.y + overview.height);
+      else if (isPageHidden("wifigate-host")) assert.ok(pricing.x >= overview.x + overview.width);
       await page.locator("#product-switcher-button").click();
       const profileAppearance = await appearance();
       assert.equal(await currentMarker.count(), 1);
