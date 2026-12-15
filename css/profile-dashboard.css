@@ -172,7 +172,7 @@ body[data-profile-dashboard] .profile-plan-pricing {
   background: #f6f7f9;
 }
 
-body[data-profile-dashboard] .product-tile[data-product="manager"] .product-actions > .secondary:first-child {
+body[data-profile-dashboard] .profile-plan-overview .product-actions > .secondary:first-child {
   flex: 0 1 auto;
   min-inline-size: 0;
 }

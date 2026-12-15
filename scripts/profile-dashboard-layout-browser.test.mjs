@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { profileDashboardCopy } from "../js/profile-dashboard-copy.js";
+import { profileDashboardCopy, profilePlanOpenLabels } from "../js/profile-dashboard-copy.js";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
 import { localePrefix, localeQuery } from "../js/site-locale.js";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
@@ -10,6 +10,7 @@ test("the mobile profile shows localized plans above account security", { concur
   const { origin, browser } = await startSite(t);
   const languages = SITE_LANGUAGES.map(({ code }) => code);
   assert.deepEqual(Object.keys(profileDashboardCopy).sort(), [...languages].sort());
+  assert.deepEqual(Object.keys(profilePlanOpenLabels).sort(), [...languages].sort());
 
   await Promise.all(languages.map((language) => t.test(language, async (t) => {
     const { page, context, errors } = await scenario(browser, {
@@ -48,15 +49,30 @@ test("the mobile profile shows localized plans above account security", { concur
     const manager = plans.locator('[data-product="manager"]');
     assert.equal(await manager.locator(".profile-plan-overview a.secondary").first().getAttribute("href"),
       localePrefix(language) + "/wifigate-manager/");
-    const footer = manager.locator(":scope > footer");
-    assert.equal(await footer.locator("a").getAttribute("href"), "/dashboard/manager/" + localeQuery(language));
-    assert.equal(await footer.evaluate((element) => getComputedStyle(element).borderBlockStartWidth), "1px");
-    const [pricingBox, footerBox] = await Promise.all([
-      manager.locator(".profile-plan-pricing").boundingBox(),
-      footer.boundingBox(),
-    ]);
-    assert.ok(pricingBox && footerBox && pricingBox.y + pricingBox.height < footerBox.y,
-      "The Manager launcher has a separate footer below pricing");
+    const openLabel = profilePlanOpenLabels[language];
+    assert.ok(openLabel && (language === "en" || openLabel !== profilePlanOpenLabels.en));
+    for (const product of ["manager", "pay", "host"]) {
+      const card = plans.locator(`[data-product="${product}"]`);
+      const footer = card.locator(":scope > footer.profile-plan-footer:last-child");
+      const open = footer.getByRole(product === "pay" ? "button" : "link");
+      assert.ok(await open.isVisible(), `${product} has a visible Open control`);
+      if (product === "pay") {
+        assert.ok(await open.isDisabled(), "Pay Open is disabled");
+      } else {
+        assert.equal(await open.getAttribute("href"), `/dashboard/${product}/` + localeQuery(language));
+      }
+      assert.equal((await open.innerText()).trim(), openLabel, `${product} uses the localized Open label`);
+      assert.deepEqual(await footer.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return [style.borderBlockStartWidth, style.borderBlockStartStyle];
+      }), ["1px", "solid"], `${product} Open footer has a divider`);
+      const [pricingBox, footerBox] = await Promise.all([
+        card.locator(".profile-plan-pricing").boundingBox(),
+        footer.boundingBox(),
+      ]);
+      assert.ok(pricingBox && footerBox && pricingBox.y + pricingBox.height < footerBox.y,
+        `${product} has a separate Open footer below pricing`);
+    }
 
     const plansBox = await plans.boundingBox();
     const accountBox = await account.boundingBox();

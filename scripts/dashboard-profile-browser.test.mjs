@@ -74,7 +74,7 @@ test("regular profiles and product switchers use the same access on each refresh
       assert.equal(await payOption.getAttribute("data-product-state"), "unavailable");
       assert.equal(await payOption.getAttribute("aria-disabled"), "true");
       assert.equal(await pay.getAttribute("data-state"), "unavailable");
-      assert.equal(await pay.locator("button.product-open").isDisabled(), true);
+      assert.equal(await pay.locator(".profile-plan-footer > button.product-open").isDisabled(), true);
       assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
       assert.equal(await pay.locator(".product-guidance").innerText(), language === "he"
         ? "סביבת העבודה הזו עדיין אינה זמינה באתר."
@@ -524,7 +524,7 @@ test("each live dashboard shares a flag selector and profile entry into My profi
               assert.equal(await card.locator(".product-actions > *").count(), actionCount);
               assert.equal(await card.locator(".product-actions > button:disabled").count(), disabledCount);
               assert.equal(await card.locator("[data-personal-cost]").count(), productId === "pay" ? 0 : 3);
-              const launch = productId === "manager" ? ".profile-plan-footer > a" : ".product-actions > :first-child";
+              const launch = ".profile-plan-footer > :only-child";
               assert.equal(await card.locator(launch).textContent(), language === "he" ? "פתיחה" : "Open");
             }
             assert.equal(await subscriptions.locator('[data-subscription-value="status"]').count(), 0);
@@ -580,7 +580,7 @@ test("Founders see Manager, Pay and Host in order on phones, tablets and desktop
       const pay = cards.nth(1);
       const host = cards.nth(2);
       assert.equal(await pay.getAttribute("data-state"), "unavailable");
-      assert.equal(await pay.locator("button.product-open").isDisabled(), true);
+      assert.equal(await pay.locator(".profile-plan-footer > button.product-open").isDisabled(), true);
       assert.equal(await pay.locator('a[href^="/dashboard/pay/"]').count(), 0);
       const switcher = page.locator("#product-switcher");
       const button = switcher.locator("#product-switcher-button");
@@ -607,9 +607,9 @@ test("Founders see Manager, Pay and Host in order on phones, tablets and desktop
       assert.equal(await button.evaluate((node) => node === document.activeElement), true);
       assert.equal(await host.getAttribute("data-state"), hostState);
       if (hostState === "active") {
-        assert.equal(await host.locator(`a[href="/dashboard/host/${query}"]`).count(), 1);
+        assert.equal(await host.locator(`.profile-plan-footer > a[href="/dashboard/host/${query}"]`).count(), 1);
       } else {
-        assert.equal(await host.locator("button.product-open").isDisabled(), true);
+        assert.equal(await host.locator(".profile-plan-footer > button.product-open").isDisabled(), true);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.DASHBOARD_PREVIEW_DIR) {

@@ -25,7 +25,7 @@ import {
   canOpenFactory,
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
-import { profileDashboardCopy } from "./profile-dashboard-copy.js";
+import { profileDashboardCopy, profilePlanOpenLabels } from "./profile-dashboard-copy.js";
 import {
   canPreviewDashboard,
   clearFounderPreview,
@@ -463,6 +463,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
     }
     return anchor;
   };
+  const openLabel = (profileDashboard ? profilePlanOpenLabels[language] : undefined) ?? copy.open;
   const tiles = plans.map((id) => {
     const managerPlan = profileDashboard && id === "manager";
     const workspaceAvailable = visibleProductIds.includes(id);
@@ -502,18 +503,18 @@ function renderProducts(displayIdentity = identity, preview = false) {
       unavailable: workspaceAvailable ? copy.unavailableDetail : copy.workspaceUnavailable,
     }[state] ?? "";
     const open = canOpenProduct(displayIdentity, id)
-      ? link(copy.open, preview ? previewLink(id, language) : productLink(id, language))
+      ? link(openLabel, preview ? previewLink(id, language) : productLink(id, language))
       : Object.assign(document.createElement("button"), {
           type: "button",
           className: "product-open",
-          textContent: copy.open,
+          textContent: openLabel,
           disabled: true,
           title: guidance.textContent,
         });
     const informationUrl = managerPlan ? "/wifigate-manager/"
       : id === "host" ? "/automation/" : `/contact-us/?product=${id}`;
     const prefix = localePrefix(language);
-    if (!managerPlan) actions.append(open);
+    if (!profileDashboard) actions.append(open);
     if (id !== "host" || !isPageHidden("wifigate-host"))
       actions.append(secondaryLink(copy.learn, prefix + informationUrl));
     actions.append(secondaryLink(language === "he" ? "צור קשר" : copy.contact, "https://wifigate.io/#get-in-touch"));
@@ -557,7 +558,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
       guidance.hidden = state === "active";
       overview.append(header, description, role, guidance, recovery, actions);
       tile.append(overview, pricing);
-      if (managerPlan) {
+      if (profileDashboard) {
         const footer = document.createElement("footer");
         footer.className = "product-actions profile-plan-footer";
         footer.append(open);

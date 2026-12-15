@@ -63,7 +63,9 @@ async function checkProfileProducts(page, products) {
   if (products.includes("pay")) {
     const pay = switcher.locator('[data-product-option="pay"]');
     assert.equal(await pay.getAttribute("aria-disabled"), "true");
-    assert.equal(await cards.filter({ hasText: "WIFIGATE Pay" }).locator("button.product-open").isDisabled(), true);
+    const payOpen = page.locator('#profile-subscriptions [data-product="pay"] > .profile-plan-footer > button.product-open');
+    assert.equal(await payOpen.isVisible(), true);
+    assert.equal(await payOpen.isDisabled(), true);
   }
   await page.keyboard.press("Escape");
 }
@@ -142,6 +144,10 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   const plans = page.locator("#profile-subscriptions");
   assert.equal(await plans.locator('a[href^="/dashboard/manager/"], a[href^="/dashboard/host/"], a[href^="/dashboard/pay/"]').count(), 0);
   assert.equal(await plans.locator('a[aria-disabled="true"][href]').count(), 0);
+  const hostOpen = plans.locator('[data-product="host"] > .profile-plan-footer')
+    .getByRole("link", { name: "פתיחה", exact: true });
+  assert.equal(await hostOpen.isVisible(), true);
+  assert.equal(await hostOpen.getAttribute("href"), "/dashboard/?lang=he&preview=host");
 
   await openPreviewPage(page, "manager", plans.locator('.profile-plan-footer a[href$="preview=manager"]'));
   assert.equal(await page.locator('#manager-root .manager-shell[data-mode="workspace"]').isVisible(), true);
@@ -152,7 +158,8 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await openPreviewControls(page);
   assert.equal(await choice("manager").getAttribute("aria-current"), "page");
 
-  await openPreviewPage(page, "host", choice("host"));
+  await openPreviewPage(page, "profile", choice("profile"));
+  await openPreviewPage(page, "host", hostOpen);
   assert.equal(await page.locator("#host-root .founder-preview-host").isVisible(), true);
   const bookings = page.locator('#host-root [data-preview-section="bookings"]');
   await bookings.click();
