@@ -10,6 +10,13 @@ const node = (tag, text, className) => {
   if (className) element.className = className;
   return element;
 };
+// Let mixed-language names choose their own reading order, while their
+// containing row remains aligned with the interface.
+function organizationName(name) {
+  const label = node("strong");
+  label.append(node("bdi", name));
+  return label;
+}
 let pickerId = 0;
 
 /** Accessible searchable navigation, backed only by already-authorized metadata. */
@@ -50,7 +57,7 @@ export function createManagerOrganizationPicker({
   );
   identity.append(
     caption,
-    node("strong", selected?.name ?? t("בחרו ארגון", "Choose organization")),
+    selected ? organizationName(selected.name) : node("strong", t("בחרו ארגון", "Choose organization")),
   );
   if (selected?.simulation) identity.append(node("span", t("סימולציה · ארגון לדוגמה", "Simulation · example organization"), "manager-organization-simulation-tag"));
   trigger.append(
@@ -151,7 +158,7 @@ export function createManagerOrganizationPicker({
       undefined,
       "manager-organization-picker-identity",
     );
-    text.append(node("strong", org.name));
+    text.append(organizationName(org.name));
     if (role) text.append(node("small", role));
     if (org.simulation) text.append(node("span", t("סימולציה", "Simulation"), "manager-organization-simulation-tag"));
     const artwork = createOrganizationLogo(

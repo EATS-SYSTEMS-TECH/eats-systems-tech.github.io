@@ -244,6 +244,9 @@ async function loadDashboard(user) {
 }
 initializeSiteAuth((user) => {
   if (!user) {
+    // A first visit may be a deep link. The workspace reset removes view and
+    // tab from the URL to protect the previous session on sign-out.
+    const requested = !currentUser && location.pathname + location.search + location.hash;
     clearFounderPreview();
     ++generation;
     currentUser = undefined;
@@ -252,7 +255,7 @@ initializeSiteAuth((user) => {
     session?.stop();
     if (session?.ended) return;
     location.replace(
-      loginPath(location.pathname + location.search + location.hash, language),
+      loginPath(requested || location.pathname + location.search + location.hash, language),
     );
     return;
   }

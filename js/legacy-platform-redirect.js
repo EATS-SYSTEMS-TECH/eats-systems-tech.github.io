@@ -5,6 +5,9 @@
  const legacy = /\/(manager|pay)\/platform\/$/.test(current.pathname) || current.pathname === "/dashboard/host/overview/" || (product === "host" && ["overview","Overview","Platform"].includes(current.searchParams.get("view")));
  if (!legacy) return;
  const query = new URLSearchParams({ product });
- if (current.searchParams.get("lang") === "he") query.set("lang", "he");
+ // The destination resolves supported locales. Forward only the language,
+ // never the old view, organization or an arbitrary product selection.
+ const language = current.searchParams.get("lang")?.toLowerCase();
+ if (language && language !== "en") query.set("lang", language);
  location.replace("/dashboard/platform/?" + query);
 })();

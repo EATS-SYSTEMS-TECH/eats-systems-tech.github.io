@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { after, before, describe } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { passGateGame } from "./gate-game-helper.mjs";
@@ -127,205 +127,189 @@ test("dashboard logos return to their own product home and retain the interface 
   }
 });
 
-test("shared login, product isolation, MFA, safe redirects and session cleanup", async (t) => {
-  const { origin, browser } = await startSite(t);
+// Each case uses an isolated browser context. Keep the server and browser alive
+// for the suite, even when an individual sign-in or workspace check fails.
+describe("shared login, product isolation, MFA, safe redirects and session cleanup", { concurrency: 3 }, () => {
+  let origin, browser;
+  const cleanup = [];
+  before(async () => {
+    ({ origin, browser } = await startSite({ after: fn => cleanup.push(fn) }));
+  });
+  after(async () => {
+    for (const close of cleanup.reverse()) await close();
+  });
 
-  await t.test(
+  // The old Host Overview now leads to the shared Founders directory. Exercise
+  // its actual Host filter and API, not the retired product-specific URLs.
+  async function hostDirectory(t, { mobile = false } = {}) {
+    const fixture = await scenario(browser, {
+      platformRole: "admin",
+      admin: true,
+      enrolled: true,
+      verified: true,
+      mobile,
+    });
+    t.after(() => fixture.context.close());
+    const { page } = fixture;
+    const organizations = [];
+    await page.route("**/api/v1/platform/directory?*", (route) =>
+      route.fulfill({
+        json: {
+          counts: { admins: 1, users: 0, total: 1 },
+          productCounts: { host: 1, manager: 1, pay: 0 },
+          items: [{
+            email: "fixture@example.test",
+            name: "Fixture User",
+            role: "admin",
+            identityStatus: "verified",
+            products: { host: { state: "active", role: "admin" } },
+          }],
+          nextCursor: null,
+          basis: "provisioned-identities",
+        },
+      }),
+    );
+    await page.route("**/api/v1/platform/directory/organization-overview?*", (route) => {
+      const params = new URL(route.request().url()).searchParams;
+      const product = params.get("product");
+      const items = organizations
+        .filter((org) => product === "all" || org.products[product])
+        .map(({ members, ...org }) => params.get("includeMembers") === "true"
+          ? { ...org, members } : org);
+      return route.fulfill({
+        json: { items, complete: true, basis: "provisioned-organizations" },
+      });
+    });
+    await page.goto(origin + "/dashboard/platform/?product=host");
+    const root = page.locator("#platform-admin-management");
+    await root.locator('button[data-product="host"][aria-pressed="true"]').waitFor();
+    return { ...fixture, root, organizations };
+  }
+
+  test(
     "returning to Overview refreshes changed memberships and removed Host users",
     async (t) => {
-      const fixture = await scenario(browser, {
-        admin: true,
-        enrolled: true,
-        verified: true,
-        directoryPersonRole: "user",
-        directoryMemberships: [
-          {
-            organizationName: "QA Organization",
-            products: { host: { role: "viewer", status: "active" } },
-          },
-        ],
-      });
-      t.after(() => fixture.context.close());
-      const page = fixture.page;
-      page.setDefaultTimeout(7000);
-      await page.goto(origin + "/dashboard/host/overview/?tab=users");
-      await page.locator("[data-cookie-reject]").click();
-      await page.locator('#admin-directory [data-role="viewer"]').waitFor();
-      await page.getByLabel("Search this directory").fill("Fixture");
-      await page
-        .locator("#admin-overview")
-        .getByRole("button", { name: "Search", exact: true })
-        .click();
-      await page.locator("#admin-directory .admin-row").waitFor();
-      const navigation = page.locator("#host-sidebar");
-      await navigation.locator('[data-view-id="settings"]').click();
-      fixture.state.directoryMemberships[0].products.host = {
-        role: "admin",
-        status: "blocked",
+      const { page, root, organizations, errors } = await hostDirectory(t);
+      const member = {
+        email: "employee@example.test",
+        subscriptionRequired: false,
+        products: { host: { role: "viewer", status: "active" } },
       };
-      await navigation.locator('[data-view-id="overview"]').click();
-      await page
-        .locator('#admin-directory [data-role="admin"]')
-        .waitFor({ timeout: 4000 });
-      assert.equal(
-        await page
-          .locator("#admin-directory")
-          .getByText("Blocked", { exact: true })
-          .count(),
-        1,
-      );
-      assert.equal(
-        await page.getByLabel("Search this directory").inputValue(),
-        "Fixture",
-      );
-      assert.equal(
-        await page.locator('[data-tab="users"]').getAttribute("aria-selected"),
-        "true",
-      );
+      const hotel = {
+        id: "fixture-org",
+        name: "Fixture Hotel",
+        status: "active",
+        products: { host: "active" },
+        members: [member],
+      };
+      organizations.push(hotel);
+      const users = root.locator('button[data-role="organization-users"]');
+      const accounts = root.locator('button[data-role="user"]');
+      const refresh = root.getByRole("button", { name: "Refresh", exact: true });
+      const viewer = root.locator('section[data-organization-role="viewer"]');
+      const admin = root.locator('section[data-organization-role="admin"]');
+      await users.click();
+      await viewer.getByText(member.email).waitFor();
+      assert.match(await viewer.innerText(), /Active/);
 
-      await navigation.locator('[data-view-id="settings"]').click();
-      fixture.state.emptyPeople = true;
-      fixture.state.directoryUsers = 0;
-      await navigation.locator('[data-view-id="overview"]').click();
-      await page
-        .locator("#admin-overview [role=status]", {
-          hasText: "No matching records.",
-        })
-        .waitFor({ timeout: 4000 });
-      assert.equal(
-        await page.locator("#admin-directory .admin-row").count(),
-        0,
-      );
-      assert.equal(
-        await page.locator('[data-tab="users"] strong').textContent(),
-        "0",
-      );
+      const search = root.getByRole("searchbox", { name: "Search organization members" });
+      await search.fill("Fixture");
+      member.products.host = { role: "admin", status: "blocked" };
+      await refresh.click();
+      await admin.getByText(member.email).waitFor();
+      assert.match(await admin.innerText(), /Blocked/);
+      assert.equal(await viewer.locator("li").count(), 0);
+      assert.equal(await search.inputValue(), "Fixture");
+      assert.equal(await users.getAttribute("aria-pressed"), "true");
 
-      // A slower directory response from the previous visit cannot reinsert a removed user.
-      let releaseLate;
-      let observeLate;
-      const lateStarted = new Promise((resolve) => {
-        observeLate = resolve;
-      });
-      const lateReleased = new Promise((resolve) => {
-        releaseLate = resolve;
-      });
-      let delayed = false;
-      await page.route("**/api/v1/admin/people?**", async (route) => {
-        if (delayed) return route.fallback();
-        delayed = true;
-        observeLate();
-        await lateReleased;
-        return route.fulfill({
+      await accounts.click();
+      hotel.members = [];
+      await users.click();
+      const count = admin.locator(".platform-admin-membership-count");
+      await count.waitFor();
+      assert.equal(await count.innerText(), "0");
+      assert.equal(await root.locator(".platform-admin-organization-members li").count(), 0);
+
+      // Returning while an older refresh is pending must invalidate that
+      // response. Wait for its body and rendering before checking the count.
+      const overview = "**/api/v1/platform/directory/organization-overview?*";
+      let release;
+      const held = new Promise((resolve) => { release = resolve; });
+      await page.route(overview, async (route) => {
+        await held;
+        await route.fulfill({
           headers: { "x-fixture-delayed": "1" },
-          json: {
-            items: [
-              {
-                uid: "removed-qa-user",
-                email: "removed@example.test",
-                name: "Removed QA user",
-                role: "user",
-                status: "active",
-                memberships: [],
-              },
-            ],
-            nextCursor: null,
-          },
+          json: { items: [{ ...hotel, members: [member] }], complete: true },
         });
-      });
-      const lateResponse = page.waitForResponse(
-        (response) => response.headers()["x-fixture-delayed"] === "1",
-      );
-      await navigation.locator('[data-view-id="settings"]').click();
-      await navigation.locator('[data-view-id="overview"]').click();
-      await lateStarted;
-      await navigation.locator('[data-view-id="settings"]').click();
-      await navigation.locator('[data-view-id="overview"]').click();
-      await page
-        .locator("#admin-overview [role=status]", {
-          hasText: "No matching records.",
-        })
-        .waitFor();
-      releaseLate();
-      await (await lateResponse).finished();
-      await page.evaluate(
-        () =>
-          new Promise((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(resolve)),
-          ),
-      );
-      assert.equal(
-        await page.locator("#admin-directory .admin-row").count(),
-        0,
-      );
-      assert.equal(
-        await page.locator('[data-tab="users"] strong').textContent(),
-        "0",
-      );
-      assert.deepEqual(fixture.errors, []);
+      }, { times: 1 });
+      const started = page.waitForRequest(overview);
+      let late;
+      try {
+        await refresh.click();
+        await started;
+        await accounts.click();
+        await users.click();
+        await count.waitFor();
+        late = page.waitForResponse(
+          (response) => response.headers()["x-fixture-delayed"] === "1",
+        );
+      } finally {
+        release();
+      }
+      await (await late).finished();
+      await page.evaluate(() => new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await count.innerText(), "0");
+      assert.equal(await root.getByText(member.email).count(), 0);
+      assert.deepEqual(errors, []);
     },
   );
 
-  await t.test(
+  test(
     "focus checks preserve the directory and detect access revocation",
     async (t) => {
       const fixture = await scenario(browser, {
         admin: true,
         enrolled: true,
         verified: true,
+        organizations: [organization("Fixture Hotel"), organization("Other Hotel")],
       });
       t.after(() => fixture.context.close());
-      const page = fixture.page;
-      await page.goto(origin + "/dashboard/host/overview/?tab=organizations");
+      const { page, calls, state } = fixture;
+      await page.goto(origin + "/dashboard/host/?view=my-organizations");
       await page.locator("[data-cookie-reject]").click();
-      await page
-        .getByRole("button", { name: "Fixture Hotel", exact: true })
-        .waitFor();
-      await page.getByLabel("Search this directory").fill("Unsaved search");
-      const initialDirectoryCalls = fixture.calls.filter(
-        (call) => call.path === "/api/v1/admin/overview",
-      ).length;
-      const response = page.waitForResponse(
-        (res) => new URL(res.url()).pathname === "/api/v1/platform/me",
-      );
+      await settled(page);
+      const adminRows = page.locator("#admin-directory .admin-row");
+      await adminRows.first().waitFor({ state: "attached" });
+      await page.locator("#workspace-org-switcher button").click();
+      const search = page.locator(".manager-organization-picker-search");
+      await search.fill("Fixture");
+      const field = await search.elementHandle();
+      const callCount = (path) => calls.filter((entry) => entry.path === path).length;
+      const initialReads = callCount("/api/v1/organizations");
+      const initialChecks = callCount("/api/v1/platform/me");
+      const response = page.waitForResponse("**/api/v1/platform/me");
       await page.evaluate(() => {
-        window.directoryBeforeFocus =
-          document.querySelector("#admin-directory");
         window.dispatchEvent(new Event("focus"));
         window.dispatchEvent(new Event("focus"));
       });
-      await response;
+      await (await response).finished();
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+      assert.equal(callCount("/api/v1/platform/me"), initialChecks + 1);
+      assert.equal(callCount("/api/v1/organizations"), initialReads);
+      assert.equal(await field.evaluate((el) => el.isConnected), true);
+      assert.equal(await search.inputValue(), "Fixture");
       assert.equal(await page.locator("#access-panel").isVisible(), false);
-      assert.equal(
-        await page.getByLabel("Search this directory").inputValue(),
-        "Unsaved search",
-      );
-      assert.equal(
-        await page.evaluate(
-          () =>
-            window.directoryBeforeFocus ===
-            document.querySelector("#admin-directory"),
-        ),
-        true,
-      );
-      assert.equal(
-        fixture.calls.filter((call) => call.path === "/api/v1/admin/overview")
-          .length,
-        initialDirectoryCalls,
-      );
 
-      fixture.state.admin = false;
+      state.admin = false;
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-      await page.locator("#admin-overview").waitFor({ state: "hidden" });
-      await page.locator("#dashboard-content").waitFor({ state: "visible" });
-      assert.equal(
-        await page
-          .locator('#host-sidebar [data-view-id="overview"]')
-          .isVisible(),
-        false,
-      );
+      await adminRows.waitFor({ state: "detached" });
+      await settled(page);
+      await page.locator("#dashboard-content").waitFor();
+      assert.equal(await page.locator("#host-platform-navigation").evaluate((el) => el.hidden), true);
+      assert.equal(await page.locator("#admin-directory").count(), 0);
 
-      fixture.state.host = "blocked";
+      state.host = "blocked";
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
       await page.waitForURL(origin + "/dashboard/");
       assert.equal(await page.locator("#host-management").count(), 0);
@@ -333,95 +317,63 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "dashboard navigation stays compact and scrollable",
     async (t) => {
       const fixture = await scenario(browser, {
         admin: true,
         enrolled: true,
         verified: true,
+        organizations: [organization("Fixture Hotel")],
       });
       t.after(() => fixture.context.close());
-      const page = fixture.page;
-      await page.goto(origin + "/dashboard/host/overview/");
+      const { page } = fixture;
+      await page.goto(origin + "/dashboard/host/");
       await page.locator("[data-cookie-reject]").click();
-      await page.locator("#admin-overview .admin-row").waitFor();
+      await settled(page);
 
       const sidebar = page.locator("#host-sidebar");
-      const overview = sidebar.locator('[data-view-id="overview"]');
-      const overviewBounds = await overview.boundingBox();
-      assert.ok(
-        overviewBounds.height <= 48,
-        "Sidebar tabs must not stretch to fill the screen",
-      );
-      const directoryTab = await page
-        .locator('[data-tab="admins"]')
-        .boundingBox();
-      assert.ok(
-        directoryTab.height <= 84,
-        "Directory tabs should stay compact",
-      );
+      const systems = sidebar.locator('[data-view-id="my-systems"]');
+      const organizations = sidebar.locator('[data-view-id="my-organizations"]');
+      const invitations = sidebar.locator('[data-view-id="invitations"]');
+      for (const button of [systems, organizations, invitations]) {
+        const box = await button.boundingBox();
+        assert.ok(box && box.height <= 48, "Host navigation items stay compact");
+      }
 
+      // Host's shared navigation scrolls with the document, including on
+      // narrow screens. Every item must be reachable without a drawer.
       await page.setViewportSize({ width: 1280, height: 240 });
-      await sidebar.hover();
+      await page.mouse.move(100, 160);
       await page.mouse.wheel(0, 600);
-      await page.waitForFunction(
-        () => document.querySelector("#host-sidebar").scrollTop > 0,
-      );
-      await overview.click();
-      const scrolledOverview = await overview.boundingBox();
-      assert.ok(
-        scrolledOverview.y >= 0 &&
-          scrolledOverview.y + scrolledOverview.height <= 240,
-        "A short screen scrolls the sidebar to every item",
-      );
+      await page.waitForFunction(() => window.scrollY > 0);
+      await invitations.scrollIntoViewIfNeeded();
+      const box = await invitations.boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= 240);
+      await invitations.click();
+      await page.waitForFunction(() => document.body.dataset.hostViewId === "invitations");
+      await organizations.click();
+      const hotel = page.locator('.host-organizations [data-organization="fixture-hotel"]');
+      await hotel.waitFor();
+      await page.goBack();
+      await page.waitForFunction(() => document.body.dataset.hostViewId === "invitations");
+      await page.goForward();
+      await hotel.waitFor();
 
       await page.setViewportSize({ width: 390, height: 420 });
-      await page.locator(".workspace-menu-toggle").click();
-      await overview.click();
+      await systems.click();
+      await page.waitForFunction(() => document.body.dataset.hostViewId === "my-systems");
       await page.mouse.move(350, 350);
       await page.mouse.wheel(0, 600);
-      await page
-        .waitForFunction(() => window.scrollY > 0, null, { timeout: 5000 })
-        .catch(async (error) => {
-          if (process.env.WIFIGATE_SCREENSHOT_DIR)
-            await page.screenshot({
-              path: path.join(
-                process.env.WIFIGATE_SCREENSHOT_DIR,
-                "navigation-scroll-failure.png",
-              ),
-            });
-          throw new Error(
-            JSON.stringify(
-              await page.evaluate(() => ({
-                scrollY,
-                height: innerHeight,
-                scrollHeight: document.documentElement.scrollHeight,
-                pointerTarget: document
-                  .elementFromPoint(350, 350)
-                  ?.outerHTML.slice(0, 600),
-                navOpen: document
-                  .querySelector(".workspace-menu-toggle")
-                  .getAttribute("aria-expanded"),
-                sidebar: document
-                  .querySelector("#host-sidebar")
-                  .getBoundingClientRect()
-                  .toJSON(),
-              })),
-            ),
-            { cause: error },
-          );
-        });
-      assert.ok(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      );
+      await page.waitForFunction(() => window.scrollY > 0);
+      await organizations.click();
+      await hotel.scrollIntoViewIfNeeded();
+      assert.ok(await noSidewaysScroll(page));
       assert.deepEqual(fixture.errors, []);
     },
   );
 
-  await t.test(
+  test(
     "English and Hebrew profiles list only entitled workspaces and use GET after the explicit login check",
     async () => {
       for (const mobile of [false, true]) {
@@ -480,7 +432,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "an account with no plan in any product is signed out and sent to support",
     async () => {
       const noPlan = { host: "no-plan", pay: "no-plan", manager: "no-plan" };
@@ -552,7 +504,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "platform failure retains authentication",
     async () => {
       const fixture = await scenario(browser);
@@ -577,7 +529,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "deep links require active product and discard external next",
     async () => {
       const fixture = await scenario(browser, { manager: "blocked" });
@@ -636,7 +588,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "admin enrolls and verifies TOTP from picker before Host calls",
     async () => {
       const fixture = await scenario(browser, { admin: true });
@@ -700,7 +652,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "switching identity clears an unfinished authenticator and permits fresh setup",
     async (t) => {
       const fixture = await scenario(browser, { admin: true });
@@ -731,7 +683,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "late enrollment completion cannot clear another identity's setup",
     async (t) => {
       const fixture = await scenario(browser, { admin: true });
@@ -784,7 +736,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
   );
 
   for (const language of ["en", "he"]) {
-    await t.test(
+    test(
       `product setup action is direct, localized and usable at 320px (${language})`,
       async (t) => {
         const fixture = await scenario(browser, { admin: true, mobile: true });
@@ -847,7 +799,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     );
   }
 
-  await t.test(
+  test(
     "cancelled provider confirmation shows feedback and restores setup actions without generating a secret",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -876,7 +828,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "recent-authentication errors keep the recovery message in the current workspace",
     async () => {
       const fixture = await scenario(browser);
@@ -936,14 +888,16 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "revoked support access clears diagnostics without leaving the workspace",
-    async () => {
+    async (t) => {
       const fixture = await scenario(browser, {
         admin: true,
         enrolled: true,
         verified: true,
+        organizations: [organization("Support Org")],
       });
+      t.after(() => fixture.context.close());
       let revoked = false;
       await fixture.context.route(
         "**/api/v1/organizations/support-org/support/grants/support-grant/diagnostics",
@@ -962,19 +916,8 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
                 },
               }),
       );
-      await fixture.page.goto(origin + "/dashboard/host/");
-      await fixture.page.waitForFunction(
-        () =>
-          document.querySelector("#host-management")?.dataset.loading ===
-          "false",
-      );
-      await fixture.page.evaluate(() => {
-        document.querySelector("#host-management").dataset.organizationId =
-          "support-org";
-      });
-      await fixture.page
-        .locator('#host-section-navigation [data-view-id="settings"]')
-        .click();
+      await fixture.page.goto(origin + "/dashboard/host/?org=support-org&view=settings");
+      await fixture.page.locator('#host-management[data-organization-id="support-org"]').waitFor();
       await fixture.page
         .getByRole("tab", { name: "Support access", exact: true })
         .click();
@@ -1009,15 +952,15 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         true,
       );
       assert.deepEqual(fixture.errors, []);
-      await fixture.context.close();
     },
   );
 
-  await t.test(
+  test(
     "a late denial from an old organization request does not clear the new workspace",
     async () => {
       const fixture = await scenario(browser);
       await fixture.page.goto(origin + "/dashboard/host/");
+      await fixture.page.locator("#dashboard-content").waitFor({ state: "visible" });
       await fixture.page.waitForFunction(
         () =>
           document.querySelector("#host-management")?.dataset.loading ===
@@ -1073,31 +1016,29 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "a supported signed-out link preserves its query and fragment through sign-in",
-    async () => {
+    async (t) => {
       const fixture = await scenario(browser, {
         signedIn: false,
-        pay: "active",
+        host: "active",
       });
-      await fixture.page.goto(
-        origin + "/dashboard/pay/?view=transactions#details",
-      );
+      t.after(() => fixture.context.close());
+      const path = "/dashboard/host/?view=settings&tab=account#details";
+      await fixture.page.goto(origin + path);
       await fixture.page.waitForURL((url) => url.pathname === "/login/");
       const next = new URL(fixture.page.url()).searchParams.get("next");
-      assert.equal(next, "/dashboard/pay/?view=transactions#details");
+      assert.equal(next, path);
       await (await passGateGame(fixture.page, "google")).click();
-      await fixture.page.waitForURL(
-        origin + "/dashboard/pay/?view=transactions#details",
-      );
-      await fixture.page
-        .locator("#product-workspace")
-        .waitFor({ state: "visible" });
-      await fixture.context.close();
+      await fixture.page.waitForURL(origin + path);
+      await fixture.page.locator("#dashboard-content").waitFor({ state: "visible" });
+      assert.equal(await fixture.page.locator("body").getAttribute("data-host-view-id"), "settings");
+      await fixture.page.locator('[data-settings-tab="account"][aria-selected="true"]').waitFor();
+      assert.deepEqual(fixture.errors, []);
     },
   );
 
-  await t.test(
+  test(
     "a restored login session gets a new idle watcher after sign-out and sign-in",
     async () => {
       const fixture = await scenario(browser, { unavailable: true });
@@ -1129,7 +1070,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "blocked Host clears workspace on403 while other product access remains",
     async () => {
       const fixture = await scenario(browser, { pay: "active" });
@@ -1157,7 +1098,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "a full idle day and401 both end the session",
     async () => {
       const idle = await scenario(browser);
@@ -1189,7 +1130,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "a missing platform endpoint keeps Host closed without the old profile read",
     async () => {
       const fixture = await scenario(browser, { legacy: true });
@@ -1214,7 +1155,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "owner invitation is reachable and accepts only after fresh authenticator verification",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -1251,7 +1192,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "unenrolled invited owner can reach authenticator setup and return",
     async (t) => {
       const fixture = await scenario(browser, { invited: true });
@@ -1280,7 +1221,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "an organization member without a Host plan reaches Host without My systems",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -1309,6 +1250,10 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       const page = fixture.page;
       await page.goto(origin + "/dashboard/host/?view=my-systems");
       await page.locator("#dashboard-content").waitFor({ state: "visible" });
+      await page.waitForFunction(() => document.body.dataset.hostViewId === "choose-organization");
+      assert.equal(fixture.calls.some(call => call.path?.startsWith("/api/v1/organizations/member-org/")), false);
+      await page.locator('[data-organization="member-org"]')
+        .getByRole("button", { name: "Open organization" }).click();
       await page.waitForFunction(
         () => document.body.dataset.hostViewId === "systems",
       );
@@ -1317,18 +1262,14 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         false,
       );
       assert.equal(await page.locator("#host-my-systems").isVisible(), false);
+      const picker = page.locator('#workspace-org-switcher .manager-organization-picker-trigger[data-organization-id="member-org"]');
+      assert.match(await picker.innerText(), /Member Hotel/);
+      await picker.click();
+      const option = page.locator('.manager-organization-option[data-organization-id="member-org"]');
+      assert.equal(await option.locator(".manager-organization-picker-identity small").innerText(), "Organization Staff");
+      await page.keyboard.press("Escape");
       assert.equal(
-        await page.locator("#workspace-org-switcher .org-card__name").innerText(),
-        "Member Hotel",
-      );
-      assert.equal(
-        await page
-          .locator("#workspace-org-switcher .host-role-badge")
-          .getAttribute("data-role"),
-        "staff",
-      );
-      assert.equal(
-        await page.locator('#host-sidebar [data-view-id="connect"]').isVisible(),
+        await page.locator('#host-sidebar [data-view-id="api-keys"]').isVisible(),
         false,
         "staff has no integrations:write",
       );
@@ -1360,7 +1301,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
   );
 
   for (const mobile of [false, true])
-    await t.test(
+    test(
       `a pending invitation opens Host with only the join view (${mobile ? "phone, Hebrew" : "desktop"})`,
       async (t) => {
         const fixture = await scenario(browser, {
@@ -1414,7 +1355,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     ["/dashboard/host/", "host"],
   ])
     for (const width of [1440, 390, 320])
-      await t.test(
+      test(
         `the product switcher is reachable in the header of ${path} at ${width}px`,
         async (t) => {
           const fixture = await scenario(browser, {
@@ -1546,15 +1487,15 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     ["he", 390],
     ["en", 390],
   ])
-    await t.test(
+    test(
       `ⓘ bubbles stay on screen and close at ${width}px (${language})`,
       async (t) => {
         const query = language === "he" ? "?lang=he" : "";
         const holder = await scenario(browser, {
           viewport: { width, height: 844 },
-          organizations: [organization("Grand Hotel")],
-          // The list toolbar explains a populated list. An empty list has
-          // its own inline instructions instead of a toolbar tooltip.
+          // A viewer can see their own systems. In the system workspace
+          // the disabled Link action has a tooltip explaining why.
+          organizations: [organization("Grand Hotel", "viewer")],
           mySystems: [{ id: "fixture-tip-system", version: 1, type: "gate", name: "Fixture gate", systemIds: ["fixture-gate"] }],
         });
         t.after(() => holder.context.close());
@@ -1564,13 +1505,15 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           () => document.body.dataset.hostViewId === "my-systems",
         );
         await settled(holder.page);
-        await checkInfoTip(
-          holder.page,
-          holder.page
-            .locator('[data-workspace-view="my-systems"] .info-tip')
-            .first(),
-          width,
+        const card = holder.page.locator(
+          '[data-workspace-view="my-systems"] .system-card[data-system-id="fixture-tip-system"]',
         );
+        await card.locator('[data-action="workspace"]').click();
+        const dialog = card.locator("dialog.system-workspace-dialog[open]");
+        const blocked = dialog.locator(".system-action-blocked");
+        assert.equal(await blocked.locator('[data-action="link"]').isDisabled(), true);
+        await checkInfoTip(holder.page, blocked.locator(".info-tip"), width);
+        assert.ok(await dialog.isVisible(), "Escape closes only the tooltip");
         assert.deepEqual(holder.errors, []);
 
         const pending = await scenario(browser, {
@@ -1593,7 +1536,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     );
 
   for (const mobile of [false, true])
-    await t.test(
+    test(
       `the account menu opens on its first action, not on the plan chip (${mobile ? "phone" : "desktop"}, Hebrew)`,
       async (t) => {
         const fixture = await scenario(browser, {
@@ -1612,7 +1555,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           "account-security",
         );
         const chip = page.locator("#account-plan .manager-role-badge");
-        assert.equal(await chip.innerText(), "WIFIGATE Host User");
+        assert.equal(await chip.innerText(), "משתמש");
         assert.equal(
           await chip.locator("[role=tooltip], .host-role-explanation").count(),
           0,
@@ -1630,7 +1573,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       },
     );
 
-  await t.test(
+  test(
     "a pending account's menu opens on its first visible action (phone, Hebrew)",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -1655,7 +1598,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "the account menu is closed before the dashboard script runs",
     async (t) => {
       const fixture = await scenario(browser, { mobile: true });
@@ -1665,7 +1608,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         route.abort(),
       );
       await page.goto(origin + "/dashboard/host/");
-      // Manager's progress screen keeps the unfinished shell hidden and
+      // Host's progress screen keeps the unfinished shell hidden and
       // inert, and says the workspace could not finish loading.
       await page
         .getByText("The workspace could not finish loading. Please reload.", { exact: true })
@@ -1678,7 +1621,19 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  // Keep the real authentication and loading stages. Only move past the
+  // minimum splash duration after the app signals it is ready.
+  async function openDashboard(page, path) {
+    await page.goto(origin + path);
+    await page.waitForFunction(() =>
+      document.querySelector("#host-loading-progress, #dashboard-loading-progress, #manager-loading-progress")?.value === 4,
+    );
+    await page.clock.fastForward(7000);
+    await waitForDashboardStartup(page);
+  }
+
+  const selectedOrganization = "#workspace-org-switcher .manager-organization-picker-trigger strong";
+  test(
     "Hebrew text never asks for a weight its fonts don't have",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -1687,12 +1642,13 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         verified: true,
         manager: "pending",
         organizations: [
-          organization("מלון גרנד"),
+          { ...organization("מלון גרנד"), id: "grand" },
           organization("Beach House", "viewer"),
         ],
       });
       t.after(() => fixture.context.close());
       const page = fixture.page;
+      await page.clock.install();
       // Manrope has no Hebrew letters; above 700 the Windows fallback has
       // none either and Chrome draws a serif.
       const heavyHebrew = () => {
@@ -1713,6 +1669,8 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         return [...found];
       };
       const fonts = async (selector) => {
+        await page.locator(selector).waitFor();
+        await page.evaluate(() => document.fonts.ready);
         const cdp = await page.context().newCDPSession(page);
         await cdp.send("DOM.enable");
         await cdp.send("CSS.enable");
@@ -1725,6 +1683,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           nodeId,
         });
         await cdp.detach();
+        assert.ok(result.fonts.length, selector);
         return result.fonts.map((font) => font.familyName).join(", ");
       };
       for (const view of [
@@ -1735,15 +1694,18 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         "&view=settings&tab=organization",
         "&view=invitations",
       ]) {
-        await page.goto(origin + "/dashboard/host/?lang=he" + view);
+        await openDashboard(page, "/dashboard/host/?lang=he" + (view ? "&org=grand" + view : ""));
         await settled(page);
+        if (view === "&view=systems") {
+          assert.equal(await page.locator(selectedOrganization).innerText(), "מלון גרנד");
+          assert.doesNotMatch(await fonts(selectedOrganization + " bdi"), /Times/);
+        }
         await page.locator("#account-button").click();
         assert.deepEqual(await page.evaluate(heavyHebrew), [], view || "home");
         await page.keyboard.press("Escape");
       }
       assert.doesNotMatch(await fonts("#workspace-current-view"), /Times/);
-      assert.doesNotMatch(await fonts(".org-card__name"), /Times/);
-      await page.goto(origin + "/dashboard/?lang=he");
+      await openDashboard(page, "/dashboard/?lang=he");
       await page.locator("#product-switcher-button").click();
       assert.deepEqual(await page.evaluate(heavyHebrew), [], "picker");
       assert.doesNotMatch(
@@ -1754,7 +1716,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "names keep their own direction but line up with the page",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -1776,9 +1738,11 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
             left: Math.round(text.left - box.left),
           };
         });
-      await page.goto(origin + "/dashboard/host/?lang=he");
+      await page.clock.install();
+      await openDashboard(page, "/dashboard/host/?lang=he&org=grand-hotel&view=systems");
       await settled(page);
-      for (const selector of [".org-card__name", "#account-name"]) {
+      assert.equal(await page.locator(selectedOrganization + " bdi").evaluate(node => getComputedStyle(node).direction), "ltr");
+      for (const selector of [selectedOrganization, "#account-name"]) {
         if (selector === "#account-name")
           await page.locator("#account-button").click();
         assert.ok((await gaps(selector)).right <= 1, `${selector} on the right`);
@@ -1798,7 +1762,8 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         invited: true,
       });
       t.after(() => pending.context.close());
-      await pending.page.goto(origin + "/dashboard/host/?lang=he");
+      await pending.page.clock.install();
+      await openDashboard(pending.page, "/dashboard/host/?lang=he");
       await pending.page.locator(".join-card").waitFor();
       const joinName = await pending.page
         .locator(".join-card__details strong")
@@ -1813,17 +1778,18 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       assert.ok(joinName <= 1, "the organization name sits over its date");
 
       const english = await scenario(browser, {
-        organizations: [organization("מלון גרנד")],
+        organizations: [{ ...organization("מלון גרנד"), id: "grand" }],
       });
       t.after(() => english.context.close());
-      await english.page.goto(origin + "/dashboard/host/");
+      await english.page.clock.install();
+      await openDashboard(english.page, "/dashboard/host/?org=grand&view=systems");
       await settled(english.page);
       assert.equal(
-        await english.page.locator(".org-card__name").getAttribute("dir"),
-        "auto",
+        await english.page.locator(selectedOrganization + " bdi").evaluate(node => getComputedStyle(node).direction),
+        "rtl",
       );
       const left = await english.page
-        .locator(".org-card__name")
+        .locator(selectedOrganization)
         .evaluate((element) => {
           const range = document.createRange();
           range.selectNodeContents(element);
@@ -1840,8 +1806,8 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
-    "the phone drawer is modal: Tab stays inside until it closes",
+  test(
+    "inline phone navigation supports keyboard access and restores focus when the organization menu closes",
     async (t) => {
       const fixture = await scenario(browser, {
         mobile: true,
@@ -1849,57 +1815,35 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       });
       t.after(() => fixture.context.close());
       const page = fixture.page;
-      await page.goto(origin + "/dashboard/host/?lang=he");
+      await page.clock.install();
+      await openDashboard(page, "/dashboard/host/?lang=he&org=grand-hotel&view=systems");
       await page.locator("[data-cookie-reject]").click();
-      await settled(page);
-      await page.locator(".workspace-menu-toggle").click();
-      await page.locator("#host-sidebar.is-open").waitFor();
-      await page.waitForFunction(() =>
-        document.querySelector("#host-sidebar").contains(document.activeElement),
-      );
-      for (const selector of [
-        ".host-topbar",
-        "#main-content",
-        "#host-tabbar",
-        ".portal-legal",
-      ])
-        assert.equal(
-          await page.locator(selector).evaluate((element) => element.inert),
-          true,
-          `${selector} is inert behind the drawer`,
-        );
-      for (let step = 0; step < 14; step += 1) {
-        await page.keyboard.press("Tab");
-        assert.equal(
-          await page.evaluate(
-            () =>
-              document.activeElement === document.body ||
-              document
-                .querySelector("#host-sidebar")
-                .contains(document.activeElement),
-          ),
-          true,
-          `Tab ${step + 1} stays in the drawer`,
-        );
-      }
+      const nav = page.locator("#host-section-navigation");
+      const picker = nav.locator(".manager-organization-picker-trigger");
+      assert.equal(await page.locator(".workspace-menu-toggle").isHidden(), true);
+      assert.equal(await page.locator("#host-tabbar").isHidden(), true);
+      await picker.focus();
+      await page.keyboard.press("Enter");
+      const option = page.locator('.manager-organization-option[data-organization-id="beach-house"]');
+      await option.waitFor();
       await page.keyboard.press("Escape");
-      await page.locator("#host-sidebar.is-open").waitFor({ state: "detached" });
-      assert.equal(
-        await page.locator("#main-content").evaluate((element) => element.inert),
-        false,
-      );
-      assert.equal(
-        await page.evaluate(() =>
-          document.activeElement?.classList.contains("workspace-menu-toggle"),
-        ),
-        true,
-      );
+      await option.waitFor({ state: "hidden" });
+      assert.equal(await picker.evaluate(node => node === document.activeElement), true);
+      const calendar = nav.locator('button[data-view-id="calendar"]');
+      await calendar.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => document.body.dataset.hostViewId === "calendar");
+      assert.equal(new URL(page.url()).searchParams.get("view"), "calendar");
+      assert.equal(await calendar.getAttribute("aria-current"), "page");
+      for (const selector of [".host-topbar", "#main-content", "#host-sidebar"])
+        assert.equal(await page.locator(selector).evaluate(node => node.inert), false, selector);
+      assert.ok(await noSidewaysScroll(page));
       assert.deepEqual(fixture.errors, []);
     },
   );
 
   for (const role of ["staff", "owner"])
-    await t.test(
+    test(
       `joining from a pending account opens the full workspace (${role})`,
       async (t) => {
         const fixture = await scenario(browser, {
@@ -1945,25 +1889,24 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           false,
         );
         await settled(page);
-        await page.waitForFunction(
-          () => document.body.dataset.hostViewId === "systems",
-        );
         assert.equal(fixture.state.accepted, true);
-        assert.equal(await page.locator("#host-tabbar").isVisible(), true);
-        await page.locator(".workspace-menu-toggle").click();
-        await page.locator("#host-sidebar.is-open").waitFor();
+        await page.waitForFunction(() => document.body.dataset.hostViewId === "choose-organization");
+        await page.locator('[data-organization="fixture-org"]').getByRole("button", { name: "Open organization" }).click();
+        await page.waitForFunction(() => document.body.dataset.hostViewId === "systems");
+        await page.locator('#host-section-navigation button[data-view-id="systems"]').waitFor();
+        assert.equal(await page.locator("#host-tabbar").isVisible(), false);
         const views = await page
           .locator("#host-section-navigation button:not([hidden])")
           .evaluateAll((items) => items.map((item) => item.dataset.viewId));
         assert.ok(views.includes("systems") && views.includes("bookings"));
         assert.equal(views.includes("my-systems"), false, "no My systems");
         assert.equal(
-          views.includes("connect"),
+          views.includes("api-keys"),
           role === "owner",
           "Connect follows integrations:write",
         );
         assert.equal(
-          await page.locator(".org-card__name").innerText(),
+          await page.locator(selectedOrganization).innerText(),
           "Invited Hotel",
         );
         assert.equal(
@@ -1974,7 +1917,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
       },
     );
 
-  await t.test(
+  test(
     "the join view speaks of joining in Hebrew and shows local time",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -2022,7 +1965,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "a request to join whose owner is no longer active says so and keeps the join view",
     async (t) => {
       const fixture = await scenario(browser, {
@@ -2069,7 +2012,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  test(
     "a disabled product's ⓘ says why, not only its state",
     async (t) => {
       for (const language of ["en", "he"]) {
@@ -2103,97 +2046,130 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
     },
   );
 
-  await t.test(
+  // The fixture keeps auth_time stale, so each write (even a retry) must
+  // prompt for fresh MFA. Reject the first code before allowing a valid one.
+  async function confirmFreshMfa(page, writes, expectedWrites = 0) {
+    const challenge = page.locator("#mfa-challenge");
+    await challenge.waitFor();
+    const code = challenge.locator('input[name="code"]');
+    const confirm = challenge.locator('button[type="submit"]');
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    if (!expectedWrites) {
+      await code.fill("000000");
+      await confirm.click();
+      await challenge.locator('[data-error-code="auth/invalid-verification-code"]').waitFor();
+    }
+    assert.equal(writes.length, expectedWrites, "No organization change before fresh MFA");
+    await code.fill("123456");
+    await confirm.click();
+    await challenge.waitFor({ state: "hidden" });
+  }
+
+  test(
     "Overview creates an owner-designated organization after fresh MFA",
     async (t) => {
-      const fixture = await scenario(browser, {
-        admin: true,
-        enrolled: true,
-        verified: true,
-      });
-      t.after(() => fixture.context.close());
-      const page = fixture.page;
-      await page.goto(origin + "/dashboard/host/overview/?tab=organizations");
-      await page.locator("[data-cookie-reject]").click();
-      await page
-        .locator("#admin-overview")
-        .getByRole("button", { name: "Create organization", exact: true })
-        .click();
-      const modal = page.locator(".admin-dialog");
-      await modal.getByLabel("Organization name").fill("New Hotel");
-      await modal.getByLabel("Time zone").fill("UTC");
-      await modal.getByLabel("Owner email").fill("new-owner@example.test");
-      await modal
-        .getByRole("button", { name: "Create organization", exact: true })
-        .click();
-      await page.locator('#mfa-challenge input[name="code"]').fill("123456");
-      await page.locator('#mfa-challenge button[type="submit"]').click();
-      await modal.waitFor({ state: "detached" });
-      const created = fixture.calls.find(
-        (call) =>
-          call.method === "POST" && call.path === "/api/v1/admin/organizations",
-      );
-      assert.deepEqual(created.body, {
+      const { page, root, calls, organizations, errors } = await hostDirectory(t);
+      const created = [];
+      // Host creates for the signed-in account. Only Manager accepts an
+      // existing owner's email, so exercise both paths from the same dialog.
+      for (const product of ["host", "manager"]) {
+        const endpoint = product === "host" ? "/api/v1/organizations"
+          : "/api/v1/manager/admin/organizations";
+        await page.route("**" + endpoint, (route) => {
+          const request = route.request();
+          const body = request.postDataJSON();
+          created.push({ method: request.method(), product, body, key: request.headers()["idempotency-key"] });
+          const org = {
+            id: "new-" + product,
+            name: body.name,
+            status: "active",
+            products: { [product]: "active" },
+          };
+          organizations.push(org);
+          return route.fulfill({ status: 201, json: { organization: org } });
+        });
+      }
+      await root.locator('button[data-role="organizations"]').click();
+      const create = root.getByRole("button", { name: "Create organization", exact: true });
+      const modal = page.locator('dialog[aria-labelledby="platform-create-organization-title"]');
+      const product = modal.locator('select[name="product"]');
+      const owner = modal.locator('input[name="email"]');
+      const submit = modal.locator('button[type="submit"]');
+      await create.click();
+      assert.equal(await product.inputValue(), "host");
+      assert.equal(await owner.isDisabled(), true);
+      await modal.locator('input[name="name"]').fill("New Hotel");
+      await submit.click();
+      await confirmFreshMfa(page, created);
+      await root.getByRole("heading", { name: "New Hotel", exact: true }).waitFor();
+      assert.equal(created.length, 1);
+      assert.equal(created[0].product, "host");
+      assert.equal(created[0].method, "POST");
+      assert.deepEqual(created[0].body, {
         name: "New Hotel",
-        timezone: "UTC",
-        ownerEmail: "new-owner@example.test",
+        timezone: await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"),
       });
-      assert.ok(created.key);
-      assert.deepEqual(fixture.errors, []);
+      assert.match(created[0].key, /^[a-f0-9-]{36}$/);
+
+      await create.click();
+      await product.selectOption("manager");
+      await modal.locator('input[name="name"]').fill("New Building");
+      assert.equal(await owner.evaluate((el) => el.required), true);
+      await owner.fill("new-owner@example.test");
+      await submit.click();
+      await confirmFreshMfa(page, created, 1);
+      await root.getByRole("heading", { name: "New Building", exact: true }).waitFor();
+      assert.equal(created.length, 2);
+      assert.equal(created[1].product, "manager");
+      assert.equal(created[1].method, "POST");
+      assert.equal(created[1].body.name, "New Building");
+      assert.equal(created[1].body.email, "new-owner@example.test");
+      assert.match(created[1].body.requestId, /^[a-f0-9-]{36}$/);
+      assert.equal(calls.filter((call) => call === "reauth").length, 2);
+      assert.deepEqual(errors, []);
     },
   );
 
   for (const mobile of [false, true])
-    await t.test(
+    test(
       `administrator Overview, fresh MFA and archive confirmation (${mobile ? "mobile" : "desktop"})`,
       async (t) => {
-        const fixture = await scenario(browser, {
-          admin: true,
-          enrolled: true,
-          verified: true,
-          mobile,
+        const { page, root, organizations, calls, errors } = await hostDirectory(t, { mobile });
+        const hotel = {
+          id: "fixture-org",
+          name: "Fixture Hotel",
+          status: "active",
+          version: 4,
+          products: { host: "active", manager: "active" },
+        };
+        organizations.push(hotel);
+        const writes = [];
+        let linkedSystems = true;
+        await page.route("**/api/v1/platform/directory/organizations/fixture-org/delete", (route) => {
+          const request = route.request();
+          writes.push({
+            method: request.method(),
+            body: request.postDataJSON(),
+            key: request.headers()["idempotency-key"],
+          });
+          if (linkedSystems)
+            return route.fulfill({
+              status: 409,
+              json: { error: { code: "ORGANIZATION_HAS_SYSTEMS" } },
+            });
+          organizations.length = 0;
+          return route.fulfill({ json: { id: hotel.id, archived: true } });
         });
-        t.after(() => fixture.context.close());
-        const page = fixture.page;
-        await page.goto(origin + "/dashboard/host/overview/?tab=admins");
-        await page.locator("[data-cookie-reject]").click();
-        await page
-          .locator("#admin-overview .admin-row")
-          .waitFor({ state: "visible" });
-        await page.getByText("Actions", { exact: true }).first().click();
-        assert.equal(
-          await page
-            .locator("#admin-overview")
-            .getByRole("button", { name: "Remove", exact: true })
-            .isDisabled(),
-          true,
-        );
-        await page.locator('[data-tab="organizations"]').click();
-        await page.locator('[data-tab="users"]').click();
-        await page.goBack();
-        await page.waitForFunction(
-          () =>
-            document
-              .querySelector('[data-tab="organizations"]')
-              .getAttribute("aria-selected") === "true",
-        );
-        await page.goBack();
-        await page.waitForFunction(
-          () =>
-            document
-              .querySelector('[data-tab="admins"]')
-              .getAttribute("aria-selected") === "true",
-        );
-        await page.goForward();
-        await page.waitForFunction(
-          () =>
-            document
-              .querySelector('[data-tab="organizations"]')
-              .getAttribute("aria-selected") === "true",
-        );
-        await page
-          .getByRole("button", { name: "Fixture Hotel", exact: true })
-          .waitFor();
+        await root.locator('button[data-role="admin"]').click();
+        assert.equal(await root.getByRole("button", {
+          name: "Permanently delete account: fixture@example.test", exact: true,
+        }).isDisabled(), true);
+        await root.locator('button[data-role="organizations"]').click();
+        const remove = root.getByRole("button", {
+          name: "Delete organization: Fixture Hotel",
+          exact: true,
+        });
+        await remove.waitFor();
         if (process.env.WIFIGATE_SCREENSHOT_DIR)
           await page.screenshot({
             path: path.join(
@@ -2202,120 +2178,47 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
             ),
             fullPage: true,
           });
-        fixture.state.gates = 1;
-        await page
-          .locator("#admin-overview")
-          .getByRole("button", { name: "Archive organization" })
-          .click();
-        await page
-          .locator(".admin-dialog")
-          .getByLabel("Type the organization name")
-          .fill("Fixture Hotel");
-        assert.equal(
-          await page
-            .locator(".admin-dialog")
-            .getByRole("button", { name: "Archive organization", exact: true })
-            .isDisabled(),
-          true,
-        );
-        // The archive impact names systems, members and bookings only; it
-        // never counts systems.
-        assert.match(
-          await page.locator(".admin-dialog").textContent(),
-          /Fixture Hotel: its systems, 1 members and 4 open bookings will become inaccessible/,
-        );
-        assert.doesNotMatch(
-          await page.locator(".admin-dialog").textContent(),
-          /propert|room/i,
-        );
-        // Gates leave an organization only when its systems are removed:
-        // there is no transfer. Without a status per system a row may be a
-        // system that was already removed, so no system is named.
-        assert.match(
-          await page.locator(".admin-dialog").textContent(),
-          /Gates still held: 1\. Remove the systems that hold them first\./,
-        );
-        assert.doesNotMatch(
-          await page.locator(".admin-dialog").textContent(),
-          /transfer|Systems to remove|Front gate/i,
-        );
-        await page
-          .locator(".admin-dialog")
-          .getByRole("button", { name: "Cancel" })
-          .click();
-        // With a status per system, only active systems are named, and a
-        // removed one is never asked to be removed again.
-        fixture.state.archiveSystems = [
-          { id: "front", name: "Front gate", status: "active" },
-          { id: "old", name: "Old gate", status: "disabled" },
-        ];
-        await page
-          .locator("#admin-overview")
-          .getByRole("button", { name: "Archive organization" })
-          .click();
-        await page
-          .locator(".admin-dialog")
-          .getByText("Systems to remove: Front gate.", { exact: false })
-          .waitFor();
-        assert.doesNotMatch(
-          await page.locator(".admin-dialog").textContent(),
-          /Old gate/,
-        );
-        await page
-          .locator(".admin-dialog")
-          .getByRole("button", { name: "Cancel" })
-          .click();
-        delete fixture.state.archiveSystems;
-        fixture.state.gates = 0;
-        await page
-          .locator("#admin-overview")
-          .getByRole("button", { name: "Archive organization" })
-          .click();
-        await page
-          .locator(".admin-dialog")
-          .getByLabel("Type the organization name")
-          .fill("Wrong name");
-        assert.equal(
-          await page
-            .locator(".admin-dialog")
-            .getByRole("button", { name: "Archive organization", exact: true })
-            .isDisabled(),
-          true,
-        );
-        await page
-          .locator(".admin-dialog")
-          .getByLabel("Type the organization name")
-          .fill("Fixture Hotel");
-        await page
-          .locator(".admin-dialog")
-          .getByRole("button", { name: "Archive organization", exact: true })
-          .click();
-        await page.locator("#mfa-challenge").waitFor({ state: "visible" });
-        await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-        await page.locator('#mfa-challenge input[name="code"]').fill("123456");
-        await page.locator('#mfa-challenge button[type="submit"]').click();
-        await page
-          .locator("#admin-overview")
-          .getByText("No matching records.", { exact: true })
-          .waitFor();
-        const archived = fixture.calls.find(
-          (call) =>
-            call.method === "DELETE" &&
-            call.path === "/api/v1/organizations/fixture-org",
-        );
-        assert.deepEqual(archived.body, {
-          confirmName: "Fixture Hotel",
-          version: 4,
+        const modal = page.locator('dialog[aria-labelledby="platform-delete-organization-title"]');
+        const name = modal.locator('input[name="confirmName"]');
+        const submit = modal.locator('button[type="submit"]');
+        await remove.click();
+        assert.match(await modal.innerText(), /every linked WIFIGATE product/);
+        assert.match(await modal.innerText(), /Linked systems must be unassigned first/);
+        await name.fill("Wrong name");
+        assert.equal(await submit.isDisabled(), true);
+        await modal.getByRole("button", { name: "Cancel", exact: true }).click();
+        await modal.waitFor({ state: "detached" });
+        assert.equal(writes.length, 0);
+        assert.equal(calls.includes("reauth"), false);
+
+        await remove.click();
+        await name.fill(hotel.name);
+        await submit.click();
+        await confirmFreshMfa(page, writes);
+        await modal.getByText(/Nothing was deleted/).waitFor();
+        assert.equal(writes.length, 1);
+        assert.equal(await remove.count(), 1);
+        assert.equal(await name.inputValue(), hotel.name);
+        assert.equal(writes[0].method, "POST");
+        assert.deepEqual(writes[0].body, {
+          confirmName: hotel.name,
+          expectedVersion: hotel.version,
         });
-        assert.ok(archived.key);
-        assert.ok(fixture.calls.includes("reauth"));
-        assert.ok(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= innerWidth,
-          ),
-        );
-        assert.deepEqual(fixture.errors, []);
-        await fixture.context.close();
+        assert.match(writes[0].key, /^[a-f0-9-]{36}$/);
+
+        // Retrying the same operation after the systems were unassigned
+        // must carry the original idempotency key, even with another MFA.
+        linkedSystems = false;
+        await submit.click();
+        await confirmFreshMfa(page, writes, 1);
+        await modal.waitFor({ state: "detached" });
+        await root.getByText("No matching results found.", { exact: true }).waitFor();
+        assert.equal(await remove.count(), 0);
+        assert.equal(writes.length, 2);
+        assert.deepEqual(writes[1], writes[0]);
+        assert.equal(calls.filter((call) => call === "reauth").length, 2);
+        assert.ok(await noSidewaysScroll(page));
+        assert.deepEqual(errors, []);
       },
     );
 });

@@ -643,6 +643,9 @@
   color: var(--muted);
   font-size: 13px;
 }
+/* dir=auto shapes the name. Align its edge with the localized date. */
+.join-card__details:dir(ltr) strong { text-align: left; }
+.join-card__details:dir(rtl) strong { text-align: right; }
 .host-app .join-card.manager-card {
   display: flex;
   flex-wrap: wrap;

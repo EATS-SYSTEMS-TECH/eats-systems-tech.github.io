@@ -281,6 +281,8 @@ html[dir=rtl] .dashboard-home-page #account-email { text-align:right; }
 .dashboard-home-page #delete-account { background:transparent; border:none; box-shadow:none; color:#ae1630; text-align:start; font:inherit; padding:0; min-height:38px; margin:0; }
 .home-cost-overview { display:grid; gap:6px; border:1px solid #d2e3ff; border-radius:17px; padding:20px 22px; }
 .home-cost-overview strong { font-size:1.9375rem; font-weight:800; }
+.dashboard-home-page #profile-subscription-total:lang(he),
+.dashboard-home-page .home-cost-overview strong:lang(he) { font-weight:700; }
 .home-cost-overview p,.home-cost-plan p { font-size:.8125rem; }
 .home-cost-plan { margin-top:18px; }
 .home-cost-plan h3 span { color:var(--home-blue); font-size:.9375rem; }

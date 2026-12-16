@@ -4,7 +4,7 @@ import {
   workspaceLocation,
   settingsTabFor,
 } from "./host-workspace-model.js";
-import { hostText } from "./host-locale.js";
+import { hostLanguage, hostText } from "./host-locale.js";
 import { confirmHostWorkspaceLeave } from "./host-workspace-drafts.js";
 import { hostUiIcon } from "./host-ui-icons.js";
 
@@ -480,6 +480,6 @@ refresh();
 
 if (workspaceLocation(new URL(location.href), "home") === "overview") {
  const query = new URLSearchParams({ product: "host" });
- if (new URLSearchParams(location.search).get("lang") === "he") query.set("lang", "he");
+ if (hostLanguage !== "en") query.set("lang", hostLanguage);
  location.replace("/dashboard/platform/?" + query);
 }
