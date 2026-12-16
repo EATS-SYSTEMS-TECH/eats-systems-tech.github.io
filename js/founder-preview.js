@@ -107,6 +107,7 @@ export function mountFounderPreview({ identity, language, product, state, onChan
   direction.setAttribute("d", "m5 12 5-5 5 5");
   chevron.append(direction);
   toggle.append(element("span", "", active ? text.active : text.title), chevron);
+  toggle.title = active ? text.active : text.title;
 
   const panel = element("div", "founder-preview__panel");
   panel.id = "founder-preview-panel";

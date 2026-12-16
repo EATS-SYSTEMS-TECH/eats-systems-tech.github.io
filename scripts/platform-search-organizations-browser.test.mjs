@@ -1,4 +1,5 @@
 import test from "node:test";
+import { usePayDirectoryFixture } from "./platform-pay-fixture.mjs";
 import assert from "node:assert/strict";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 const person = (email, name) => ({
@@ -132,7 +133,7 @@ test("account search covers older server pagination; organization selector and c
           1,
         );
         assert.equal(
-          await f.page.locator(".platform-admin-organization h4").innerText(),
+          await f.page.locator(".platform-admin-organization strong").innerText(),
           "Manager building",
         );
         await f.page
@@ -148,7 +149,7 @@ test("account search covers older server pagination; organization selector and c
         await modal.locator('button[type="submit"]').click();
         await modal.waitFor({ state: "detached" });
         await f.page
-          .getByRole("heading", { name: "Created building", exact: true })
+          .locator(".platform-admin-organization").getByText("Created building", { exact: true })
           .waitFor();
         assert.equal(creates.length, 1);
         assert.equal(creates[0].body.name, "Created building");
@@ -165,7 +166,7 @@ test("account search covers older server pagination; organization selector and c
       });
 });
 
-test("Manager creation uses its existing owner account API and unavailable Pay creation never claims success", async (t) => {
+test("Pay-enabled fixture: Manager creation uses its existing owner account API and unavailable Pay creation never claims success", async (t) => {
   const site = await startSite(t);
   const f = await scenario(site.browser, {
     platformRole: "admin",
@@ -175,6 +176,7 @@ test("Manager creation uses its existing owner account API and unavailable Pay c
     authTime: Math.floor(Date.now() / 1000),
   });
   t.after(() => f.context.close());
+  await usePayDirectoryFixture(f.page);
   let payReady = false, payCreated = false;
   await f.context.route(
     "**/api/v1/platform/directory/organization-overview?*",
@@ -211,7 +213,12 @@ test("Manager creation uses its existing owner account API and unavailable Pay c
     .getByRole("button", { name: "יצירת ארגון חדש", exact: true })
     .click();
   modal = f.page.locator("dialog[open]");
-  await modal.locator("[name=product]").selectOption("pay");
+  // Organization creation has a separate fixed list. Verify it still hides
+  // Pay, then exercise the dormant retry path only in this local fixture.
+  const product = modal.locator("[name=product]");
+  assert.equal(await product.locator("option[value=pay]").count(), 0);
+  await product.evaluate(select => select.add(new Option("WIFIGATE Pay", "pay")));
+  await product.selectOption("pay");
   await modal.locator("[name=name]").fill("Pay pending");
   await modal.locator("[type=submit]").click();
   await modal.getByText(/ממתינה לפריסת עדכון השרת/).waitFor();
@@ -224,7 +231,7 @@ test("Manager creation uses its existing owner account API and unavailable Pay c
   payReady=true;
   await modal.locator("[type=submit]").click();
   await modal.waitFor({state:"detached"});
-  await f.page.getByRole("heading",{name:"Pay pending",exact:true}).waitFor();
+  await f.page.locator(".platform-admin-organization").getByText("Pay pending",{exact:true}).waitFor();
   assert.equal(payKeys.length,3);
   assert.equal(payKeys[2],payKeys[0]);
   assert.deepEqual(f.errors, []);

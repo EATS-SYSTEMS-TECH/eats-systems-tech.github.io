@@ -7,11 +7,11 @@ import {openWorkspace, loaded} from './lib/host-booking-site.mjs';
 async function fitsWidth(page, width) {
   const boxes = await page.evaluate(() => {
     const rect = selector => { const b = document.querySelector(selector).getBoundingClientRect(); return {left:b.left,right:b.right,width:b.width}; };
-    return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,header:rect('.platform-header, .host-topbar'),shell:rect('.platform-shell'),fullWidth:document.body.matches('.dashboard-home-page, [data-product="manager"]:has(#manager-root .manager-shell)')};
+    return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,header:rect('.platform-header, .host-topbar'),shell:rect('.platform-shell'),fullWidth:document.body.matches('.dashboard-home-page, .platform-management-page, [data-product="manager"]:has(#manager-root .manager-shell)')};
   });
   assert.ok(boxes.scroll <= boxes.viewport + 1, `no page overflow at ${width}: ${JSON.stringify(boxes)}`);
   if (boxes.fullWidth) {
-    assert.ok(Math.abs(boxes.header.left) < 1 && Math.abs(boxes.viewport - boxes.header.right) < 1, 'home and Manager span the screen');
+    assert.ok(Math.abs(boxes.header.left) < 1 && Math.abs(boxes.viewport - boxes.header.right) < 1, 'home, Founder tools and Manager span the screen');
   } else {
     assert.ok(boxes.header.left >= 11 && boxes.header.left <= 25, `small leading gutter: ${JSON.stringify(boxes)}`);
     assert.ok(boxes.viewport - boxes.header.right >= 11 && boxes.viewport - boxes.header.right <= 25, 'matching trailing gutter');
@@ -61,7 +61,7 @@ test('dashboard headers and workspaces use the viewport in both languages withou
     t.after(()=>f.context.close());
     await f.page.clock.install();
     for (const product of ['manager','pay']) await f.context.route(`**/api/v1/${product}/**`,r=>r.fulfill({json:new URL(r.request().url()).pathname.endsWith('/me')?{user:{uid:'fixture-user'},role:'user',account:{id:'fixture-account'},canManageSystems:true,organizations:[]}:{items:[],nextCursor:null}}));
-    for (const path of ['/dashboard/','/dashboard/platform/','/dashboard/manager/','/dashboard/pay/']) {
+    for (const path of ['/dashboard/','/dashboard/platform/','/dashboard/reservations/','/dashboard/manager/','/dashboard/pay/']) {
       await f.page.goto(site.origin+path+'?lang='+language);
       if (path.includes('/pay/')) await f.page.waitForURL(url=>url.pathname==='/dashboard/');
       // Wait for actual data and styles. Advance only the minimum loader duration.

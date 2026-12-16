@@ -41,7 +41,8 @@ import {
 import { mountHostPreview } from "./founder-preview-host.js";
 import { mountManagerPreview, mountPayPreview } from "./founder-preview-workspaces.js";
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
-import { loadDashboardCopy, loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
+import { loadDashboardCopy, loadFounderCopy, loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
+import { prepareFounderWorkspace } from "./founder-workspace.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
@@ -52,7 +53,7 @@ import {
   productLink,
 } from "./product-switcher.js";
 import { requestMfaChallenge } from "./host-mfa-challenge.js";
-import { authErrorMessage } from "./host-auth-errors.js";
+import { authErrorMessage as authMessage } from "./host-auth-errors.js";
 import qrcode from "./vendor/qrcode-generator.js";
 import { createManagerDashboard } from "./manager-dashboard.js";
 import { createPayDashboard } from "./pay-dashboard.js";
@@ -76,6 +77,9 @@ const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
 const selectedProduct = document.body.dataset.product;
 const profileDashboard = document.body.hasAttribute("data-profile-dashboard");
+const managementPage = document.body.dataset.platformView === "management";
+const reservationsPage = document.body.dataset.platformView === "reservations";
+const adminPage = managementPage || reservationsPage;
 const [plansHeading, estimateNote, monthlyTotalLabel, refreshAccessLabel] =
   profileDashboardCopy[language] ?? profileDashboardCopy.en;
 const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
@@ -83,28 +87,28 @@ const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoa
   : undefined;
 try {
   if (profileDashboard) await loadDashboardCopy(language);
+  else if (adminPage) await loadFounderCopy(language);
   else await Promise.all([loadWorkspaceCopy(language), selectedProduct === "manager" && loadManagerCopy(language)]);
 } catch (error) {
   startupLoading?.fail();
   throw error;
 }
 const pageText = (hebrew, english) => workspaceText(language, hebrew, english);
+const authErrorMessage = (error, locale) => {
+  const message = authMessage(error, locale);
+  return adminPage ? pageText(message, message) : message;
+};
 const copy = platformText(language);
 const dashboardProductIds = visibleProductIds.filter(
   (id) => id !== "host" || !isPageHidden("wifigate-host"),
 );
-const managementPage = document.body.dataset.platformView === "management";
 const payManagementPage = selectedProduct === "pay" && document.body.dataset.payView === "management";
-// WIFIGATE Reservations: a Founder page of its own, apart from the
-// Host | Pay | Manager products (For Business).
-const reservationsPage = document.body.dataset.platformView === "reservations";
 const factoryPage = document.body.dataset.platformView === "factory";
 const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
 const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
 const languageQuery = localeQuery(language);
 const factoryPath = "/dashboard/factory/" + languageQuery;
-const adminPage = managementPage || reservationsPage;
 const managerTitle = enabled => enabled
   ? `${pageText("ניהול פלטפורמה", "Platform management")} · Manager | WIFIGATE`
   : "Manager | WIFIGATE";
@@ -154,7 +158,7 @@ adminTools.setAttribute("aria-labelledby", "platform-admin-tools-title");
 const adminToolsTitle = document.createElement("h2");
 adminToolsTitle.id = "platform-admin-tools-title";
 adminToolsTitle.dir = "ltr";
-adminToolsTitle.textContent = language === "he" ? "למייסדים בלבד" : "Founders only";
+adminToolsTitle.textContent = pageText("למייסדים בלבד", "Founders only");
 const reservationsLink = document.createElement("a");
 reservationsLink.id = "platform-reservations-entry";
 reservationsLink.className = "platform-management-entry";
@@ -263,33 +267,24 @@ if (!selectedProduct) {
   const title = factoryPage
     ? pageText("הדשבורד", "Dashboard")
     : reservationsPage
-    ? "WIFIGATE Reservations"
+    ? pageText("הזמנות מוצרים", "Product reservations")
     : managementPage
-    ? pageText("ניהול פלטפורמה", "Platform management")
+    ? pageText("ניהול הפלטפורמה", "Platform management")
     : pageText("הפרופיל שלי", "My profile");
   $("#platform-title").textContent = title;
   document.title = `${title} | WIFIGATE`;
   $(".platform-eyebrow").textContent = managementPage ? "WIFIGATE FOR BUSINESS" : adminPage ? "WIFIGATE ADMIN" : "MY WIFIGATE";
   $("[data-copy=intro]").textContent =
     reservationsPage
-      ? language === "he" ? "הזמנות שנשלחו מחשבונות WIFIGATE, מהקבלה ועד המסירה." : "Reservations sent from WIFIGATE accounts, from receipt to delivery."
+      ? pageText("הזמנות חדשות", "New reservations")
       : managementPage
-      ? language === "he" ? "מבט על המשתמשים, ההרשאות והתוכניות שלכם." : "An overview of your people, access and plans."
+      ? pageText("חשבונות, מסלולים והרשאות בארגונים", "Accounts, plans and organization permissions")
       : language === "he"
       ? "פרטים אישיים, אבטחה, מנויים ותשלומים במקום אחד."
       : "Your personal details, security, subscriptions and payments in one place.";
   if (factoryPage) $("[data-copy=intro]").hidden = true;
 }
-if (adminPage) {
-  document.body.classList.add("platform-management-page");
-  const back = document.createElement("a");
-  back.className = "platform-management-back";
-  back.href = (reservationsPage ? "/dashboard/platform/" : "/dashboard/") + languageQuery;
-  back.textContent = reservationsPage
-    ? language === "he" ? "חזרה לניהול הפלטפורמה" : "Back to platform management"
-    : language === "he" ? "חזרה לדשבורד" : "Back to dashboard";
-  $(".platform-heading").before(back);
-}
+const founders = adminPage ? prepareFounderWorkspace({ reservationsPage, directoryRoot, language }) : null;
 renderPlatformLanguage(
   $("#platform-language"),
   language,
@@ -322,7 +317,7 @@ if (language === "he") {
   };
   for (const node of document.querySelectorAll("[data-mfa-copy]"))
     node.textContent = translations[node.dataset.mfaCopy];
-} else if (profileDashboard) {
+} else if (profileDashboard || adminPage) {
   for (const node of document.querySelectorAll("[data-mfa-copy]")) {
     const key = node.textContent.trim().replace(/\s+/g, " ");
     node.textContent = pageText(key, key);
@@ -358,6 +353,7 @@ function clearPrivate() {
     deletionKey = undefined;
   }
   home?.clear();
+  founders?.clear();
   disposeFounderPreview?.();
   disposeFounderPreview = undefined;
   if (activeFounderPreview) {
@@ -818,19 +814,19 @@ async function refresh() {
       workspace.hidden = false;
     } else if (adminPage) {
       if (identity.platformRole !== "admin") {
-        $("#platform-status").textContent = language === "he" ? "המסך זמין למייסדי WIFIGATE בלבד." : "This page is available to Founders only.";
+        $("#platform-status").textContent = pageText("המסך זמין למייסדי WIFIGATE בלבד.", "This page is for WIFIGATE Founders only.");
         return;
       }
       if (!identity.mfa.verified) {
         showSecurity();
         return;
       }
+      founders.show(identity.user);
       if (reservationsPage) {
         reservationsAdmin = createReservationsAdmin({ root: directoryRoot, user, language });
         return;
       }
-      if (!document.querySelector(".role-guide-management"))
-        directoryRoot.before(createPlatformManagementGuide({ language, onOpenRoles: () => openRoleGuide({ product: new URLSearchParams(location.search).get("product") ?? "host", language, current: {} }) }));
+      founders.addGuide(createPlatformManagementGuide({ language, onOpenRoles: () => openRoleGuide({ product: new URLSearchParams(location.search).get("product") ?? "host", language, current: {} }) }));
       platformDirectory = createPlatformAdminDirectory({ root: directoryRoot, user, language, standalone: true,
         ensureRecent: async () => {
           const token = await user.getIdTokenResult();

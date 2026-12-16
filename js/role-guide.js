@@ -394,16 +394,19 @@ const products = {
 
 const fill = (text, product) => text.replaceAll("{product}", productNames[product]);
 
-// Manager uses the active workspace catalog. Other products keep their
-// existing two-language guide. Never translate role IDs, icons or ranks.
+// Only Manager and the Founder tools load full guide catalogs.
 function guideLocale(product, language) {
-  const locale = product === "manager" && siteLocale(language ?? globalThis.document?.documentElement.lang);
+  const founderPage = ["management", "reservations"].includes(globalThis.document?.body?.dataset?.platformView);
+  const locale = (product === "manager" || founderPage) && siteLocale(language ?? globalThis.document?.documentElement.lang);
   return locale || languageOf(language);
 }
 
 function guideCopy(lang) {
   if (copy[lang]) return copy[lang];
-  return workspaceDictionary(lang, copy.he, { ...copy.en, managementItems: [] });
+  const translated = workspaceDictionary(lang, copy.he, { ...copy.en, managementItems: [] });
+  translated.managementItems = copy.en.managementItems.map(([icon, name, detail]) =>
+    [icon, workspaceText(lang, name, name), workspaceText(lang, detail, detail)]);
+  return translated;
 }
 
 function guideData(product, lang) {
@@ -430,7 +433,7 @@ export function sharedOrganizationRole(role) {
 // The product is identified by its surrounding heading, independently of role.
 export function roleTitle(product, level, role, language) {
   const name = level === "plan" ? planRoleName(role, language) : organizationRoleName(role, language);
-  return product === "manager" ? workspaceText(guideLocale(product, language), name, name) : name;
+  return workspaceText(guideLocale(product, language), name, name);
 }
 
 export function organizationRoleSummary(product, role, language) {
@@ -643,8 +646,8 @@ function productPanel(product, lang, current = {}, previewAsUser = false) {
 
 // The Platform management overview: what the console does, and its boundary.
 export function createPlatformManagementGuide({ language, onOpenRoles } = {}) {
-  const lang = languageOf(language);
-  const t = copy[lang];
+  const lang = siteLocale(language) ?? languageOf(language);
+  const t = guideCopy(lang);
   const section = element("section", "role-guide-management");
   section.setAttribute("aria-labelledby", "role-guide-management-title");
   const head = element("header", "role-guide-management__head");

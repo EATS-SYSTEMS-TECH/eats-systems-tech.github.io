@@ -1,6 +1,15 @@
 import test from "node:test";
+import { usePayDirectoryFixture } from "./platform-pay-fixture.mjs";
 import assert from "node:assert/strict";
-import { startSite, scenario } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+
+async function openTools(page) {
+  await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
+  await page.clock.fastForward(7000);
+  await waitForDashboardStartup(page);
+  await page.locator(".platform-admin-tools-toggle").click();
+  await page.locator("#home-founders").waitFor();
+}
 
 const estimate = {
   kind: "monthly-estimate",
@@ -58,7 +67,9 @@ test("global admins see unique counts, estimates, product filters and pagination
     });
   });
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
   await page.goto(origin + "/dashboard/?lang=he");
+  await openTools(page);
   await page.locator("#platform-management-entry").waitFor();
   assert.equal(requests.length, 0, "the profile does not load the directory");
   assert.equal(
@@ -70,35 +81,45 @@ test("global admins see unique counts, estimates, product filters and pagination
   const root = page.locator("#platform-admin-management");
   await root.locator(".platform-admin-person").waitFor();
   await page
-    .getByRole("heading", { name: "ניהול פלטפורמה", exact: true })
+    .getByRole("heading", { name: "ניהול הפלטפורמה", exact: true })
     .waitFor();
   assert.equal(await page.locator("#platform-account-panel").isHidden(), true);
   assert.equal(await page.locator("#profile-subscriptions").isHidden(), true);
   assert.equal(
-    await root.locator(".platform-admin-person").getAttribute("open"),
-    null,
+    await root.locator(".directory-drawer").isVisible(),
+    false,
   );
   await root.locator(".platform-admin-person-summary").click();
-  await root.locator("tbody").waitFor();
+  await root.locator(".directory-drawer .platform-admin-access").first().waitFor();
   assert.match(await root.textContent(), /GROWTH/);
   assert.match(await root.textContent(), /80\.00/);
+  await root.locator(".directory-invite").click();
+  const invite = page.locator(".platform-access-dialog");
+  const address = invite.locator("input[name=email]");
+  assert.equal(await address.inputValue(), person.email);
+  assert.equal(await address.evaluate(input => input.readOnly), true);
+  assert.equal(await invite.locator("select[name=product]").inputValue(), "manager");
+  await page.keyboard.press("Escape");
+  await invite.waitFor({ state: "hidden" });
+  assert.ok(await root.locator(".directory-drawer").isVisible(), "cancelling a nested action keeps the details open");
+  await root.locator(".directory-back").click();
   assert.equal(
     await root
-      .locator(".platform-admin-counts strong")
+      .locator(".founder-metric[data-role] strong")
       .allTextContents()
       .then((x) => x.join(",")),
-    "2,11,13",
+    "13,2,11",
   );
   assert.deepEqual(
     await root
-      .locator(".platform-admin-business button")
-      .evaluateAll((nodes) => nodes.map((node) => node.dataset.product)),
-    ["host", "pay", "manager"],
+      .locator(".platform-admin-product-select option")
+      .evaluateAll((nodes) => nodes.map((node) => node.value)),
+    ["all", "host", "manager"],
   );
-  assert.equal(await root.locator(".platform-admin-business a").count(), 0);
+  assert.equal(await root.locator(".directory-finder a").count(), 0);
   assert.deepEqual(
-    await root.locator(".platform-admin-product-count").allTextContents(),
-    ["12", "3", "8"],
+    await root.locator(".platform-admin-product-select option:not([value=all])").allTextContents(),
+    ["WIFIGATE Host · 12", "WIFIGATE Manager · 8"],
   );
   assert.equal(
     await page.evaluate(
@@ -113,9 +134,7 @@ test("global admins see unique counts, estimates, product filters and pagination
     () => document.querySelectorAll(".platform-admin-person").length === 2,
   );
   assert.equal(requests.at(-1).get("after"), person.email);
-  await root
-    .getByRole("button", { name: "WIFIGATE Admins", exact: true })
-    .click();
+  await root.locator('.founder-metric[data-role="admin"]').click();
   await root.getByText("לא נמצאו חשבונות.", { exact: true }).waitFor();
   assert.equal(requests.at(-1).get("role"), "admin");
   assert.deepEqual(errors, []);
@@ -146,12 +165,14 @@ test("the management shortcut follows the interface direction and the admin page
         });
       });
       const suffix = language === "he" ? "?lang=he" : "";
+      await page.clock.install();
       await page.goto(origin + "/dashboard/" + suffix);
+      await openTools(page);
       const entry = page.locator("#platform-management-entry");
       await entry.waitFor();
       assert.equal(requests, 0);
-      const tools = page.getByRole("navigation", { name: language === "he" ? "למייסדים בלבד" : "Founders only" });
-      assert.equal(await tools.evaluate((node) => getComputedStyle(node).position), "static");
+      const tools = page.locator("#home-founders");
+      assert.equal(await tools.evaluate(node => node.matches(":modal")), true);
       await tools.scrollIntoViewIfNeeded();
       const box = await entry.boundingBox();
       const toolsBox = await tools.boundingBox();
@@ -162,18 +183,14 @@ test("the management shortcut follows the interface direction and the admin page
         "platform-reservations-entry", "platform-management-entry",
       ]);
       assert.equal(await page.locator(".reservations-entry").count(), 0);
-      const toggle = tools.locator('.platform-admin-tools-toggle');
-      const expandedHeight = (await tools.boundingBox()).height;
+      const toggle = page.locator('.platform-admin-tools-toggle');
       assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-      await toggle.focus();
-      await toggle.press('Enter');
+      await page.keyboard.press("Escape");
+      await tools.waitFor({state: "hidden"});
+      await page.waitForFunction(() => document.querySelector(".platform-admin-tools-toggle").getAttribute("aria-expanded") === "false");
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
       assert.equal(await entry.isVisible(),false);
       assert.equal(await reservations.isVisible(),false);
-      assert.ok((await tools.boundingBox()).height < expandedHeight - 40, "minimizing frees screen space");
-      await page.reload();
-      await tools.waitFor();
-      assert.equal(await toggle.getAttribute('aria-expanded'),'false','minimized state survives navigation in the tab');
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-expanded'),'true');
       assert.equal(await entry.isVisible(),true);
@@ -189,19 +206,19 @@ test("the management shortcut follows the interface direction and the admin page
       await page.locator(".platform-admin-person-summary").waitFor();
       assert.equal(
         await page
-          .locator("#product-switcher-button .product-switcher__name")
+          .locator(".founder-nav [aria-current=page]")
           .textContent(),
-        language === "he" ? "ניהול פלטפורמה" : "Platform management",
+        language === "he" ? "ניהול הפלטפורמה" : "Platform management",
       );
       assert.equal(requests, 1);
       assert.equal(await entry.isHidden(), true);
       const summary = page.locator(".platform-admin-person-summary");
       await summary.focus();
       await page.keyboard.press("Enter");
-      assert.equal(
-        await page.locator(".platform-admin-person").getAttribute("open"),
-        "",
-      );
+      await page.locator("dialog.directory-drawer[open]").waitFor();
+      await page.keyboard.press("Escape");
+      await page.locator("dialog.directory-drawer").waitFor({state:"hidden"});
+      assert.equal(await summary.evaluate(el => document.activeElement === el), true);
       assert.equal(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -215,6 +232,7 @@ test("the management shortcut follows the interface direction and the admin page
         });
       await page.locator(".platform-management-back").click();
       await page.waitForURL(origin + "/dashboard/" + suffix);
+      await openTools(page);
       await page.locator("#platform-management-entry").waitFor();
       assert.equal(
         requests,
@@ -257,7 +275,7 @@ test("a direct management URL stays closed for members and unverified admin sess
     else
       assert.match(
         await fixture.page.locator("#platform-status").textContent(),
-        /מנהלי WIFIGATE/,
+        /מייסדי WIFIGATE/,
       );
   }
 });
@@ -284,7 +302,7 @@ test("members and admins without verified MFA never load the directory", async (
   }
 });
 
-test("Pay management keeps Pay account rows while loading overview counts and shows unavailable billing without a false zero", async (t) => {
+test("Pay-enabled fixture: Pay management keeps Pay account rows while loading overview counts and shows unavailable billing without a false zero", async (t) => {
   const { origin, browser } = await startSite(t);
   const fixture = await scenario(browser, {
     platformRole: "admin",
@@ -305,14 +323,16 @@ test("Pay management keeps Pay account rows while loading overview counts and sh
       },
     });
   });
+  await usePayDirectoryFixture(fixture.page);
   await fixture.page.goto(origin + "/dashboard/platform/?product=pay");
   const root = fixture.page.locator("#platform-admin-management");
   await root.locator(".platform-admin-person").waitFor();
   assert.deepEqual(products, ["pay", "all"]);
   await root.locator(".platform-admin-person-summary").click();
-  assert.equal(await root.locator("tbody tr").count(), 1);
-  assert.match(await root.locator("tbody").textContent(), /Unavailable/);
-  assert.doesNotMatch(await root.locator("tbody").textContent(), /0\.00/);
+  const access = fixture.page.locator(".directory-drawer .platform-admin-access");
+  assert.equal(await access.count(), 1);
+  assert.match(await access.textContent(), /Excluded from estimate/);
+  assert.doesNotMatch(await fixture.page.locator(".directory-drawer").textContent(), /0\.00/);
 });
 
 test("Host administration uses the central directory with Host selected", async (t) => {
@@ -320,10 +340,10 @@ test("Host administration uses the central directory with Host selected", async 
  const products=[];await f.context.route("**/api/v1/platform/directory?*",r=>{products.push(new URL(r.request().url()).searchParams.get("product"));return r.fulfill({json:{counts:{admins:1,users:1,total:2},items:[{...person,products:{host:person.products.host}}],nextCursor:null}});});
  await f.page.goto(origin+"/dashboard/host/overview/?lang=he");await f.page.locator(".platform-admin-person").waitFor();
  assert.deepEqual(products,["host","all"]);assert.equal(new URL(f.page.url()).pathname,"/dashboard/platform/");
- await f.page.locator(".platform-admin-person-summary").click();assert.match(await f.page.locator("tbody").innerText(),/80\.00/);
+ await f.page.locator(".platform-admin-person-summary").click();assert.match(await f.page.locator(".directory-drawer .platform-admin-access").innerText(),/80\.00/);
 });
 
-test("For Business cards filter in place, retain the role and reset pagination", async (t) => {
+test("For Business filters in place, retains the role and resets pagination", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["he", "en"]) {
     const { page, context, errors } = await scenario(browser, {
@@ -361,20 +381,16 @@ test("For Business cards filter in place, retain the role and reset pagination",
     await page.goto(url);
     const root = page.locator("#platform-admin-management");
     await root.locator(".platform-admin-person").waitFor();
-    assert.equal(
-      await root
-        .locator('[data-product="host"]')
-        .evaluate((node) => getComputedStyle(node).backgroundColor),
-      "rgb(255, 255, 255)",
-    );
+    const products = root.locator(".platform-admin-product-select");
+    assert.equal(await products.inputValue(), "all");
     assert.equal(
       requests.length,
       1,
       "overview totals use the single initial request",
     );
     assert.deepEqual(
-      await root.locator(".platform-admin-product-count").allTextContents(),
-      ["21", "0", "7"],
+      await products.locator("option:not([value=all])").allTextContents(),
+      ["WIFIGATE Host · 21", "WIFIGATE Manager · 7"],
     );
     await root
       .getByRole("button", {
@@ -385,64 +401,39 @@ test("For Business cards filter in place, retain the role and reset pagination",
     await page.waitForFunction(
       () => document.querySelectorAll(".platform-admin-person").length === 2,
     );
-    const host = root.locator('[data-product="host"]');
-    await host.focus();
-    await page.keyboard.press("Enter");
+    await products.focus();
+    await page.keyboard.press("ArrowDown");
     await root.getByText("host customer", { exact: true }).waitFor();
     assert.equal(page.url(), url);
-    assert.equal(await host.getAttribute("aria-pressed"), "true");
+    assert.equal(await products.inputValue(), "host");
     if (process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS)
       await page.screenshot({
         path: `${process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS}/product-filter-selected-${language}-390.png`,
         fullPage: true,
       });
-    await page.waitForFunction(() => {
-      const selected = document.querySelector('.platform-admin-business [data-product="host"]');
-      return selected && getComputedStyle(selected).backgroundColor !== "rgb(255, 255, 255)";
-    });
-    assert.notEqual(
-      await host.evaluate((node) => getComputedStyle(node).backgroundColor),
-      "rgb(255, 255, 255)",
-    );
+    assert.equal(await products.locator("option:checked").textContent(), "WIFIGATE Host · 21");
     assert.equal(requests.at(-1).get("product"), "host");
     assert.equal(requests.at(-1).has("after"), false);
     assert.equal(await root.locator(".platform-admin-person").count(), 1);
     assert.equal(
-      await root.locator(".platform-admin-counts strong").last().textContent(),
+      await root.locator(".founder-metric[data-role=all] strong").textContent(),
       "21",
     );
-    await root
-      .getByRole("button", { name: "WIFIGATE Host Users", exact: true })
-      .click();
+    await root.locator(".platform-admin-role-select").selectOption("user");
     await page.waitForFunction(() =>
       document.querySelector('#platform-admin-management[aria-busy="false"]'),
     );
-    await root.locator('[data-product="manager"]').click();
+    await products.selectOption("manager");
     await root.getByText("manager customer", { exact: true }).waitFor();
     assert.equal(requests.at(-1).get("role"), "user");
     assert.equal(requests.at(-1).get("product"), "manager");
-    await root.locator('[data-product="pay"]').click();
-    await root
-      .getByText(
-        language === "he" ? "לא נמצאו חשבונות." : "No accounts found.",
-        { exact: true },
-      )
-      .waitFor();
-    assert.equal(requests.at(-1).get("role"), "user");
-    assert.equal(
-      await root.locator('[data-product="pay"]').getAttribute("aria-pressed"),
-      "true",
-    );
+    assert.equal(await products.locator("option[value=pay]").count(), 0);
+    assert.equal(await root.locator(".platform-admin-role-select").inputValue(), "user");
     assert.deepEqual(
-      await root.locator(".platform-admin-product-count").allTextContents(),
-      ["21", "0", "7"],
+      await products.locator("option:not([value=all])").allTextContents(),
+      ["WIFIGATE Host · 21", "WIFIGATE Manager · 7"],
     );
-    await root
-      .getByRole("button", {
-        name: language === "he" ? "כל המסלולים" : "All plans",
-        exact: true,
-      })
-      .click();
+    await products.selectOption("all");
     await root.getByText("all customer", { exact: true }).waitFor();
     assert.equal(requests.at(-1).get("product"), "all");
     assert.equal(requests.at(-1).has("after"), false);
@@ -501,11 +492,9 @@ test("a late product response cannot replace the latest filter or its counts", a
   const hostRequest = page.waitForRequest((request) =>
     request.url().includes("product=host"),
   );
-  await page.locator('.platform-admin-business [data-product="host"]').click();
+  await page.locator(".platform-admin-product-select").selectOption("host");
   await hostRequest;
-  await page
-    .locator('.platform-admin-business [data-product="manager"]')
-    .click();
+  await page.locator(".platform-admin-product-select").selectOption("manager");
   await page.getByText("manager customer", { exact: true }).waitFor();
   assert.ok(releaseHost);
   const oldResponse = page.waitForResponse((response) =>
@@ -518,13 +507,11 @@ test("a late product response cannot replace the latest filter or its counts", a
     "manager customer",
   );
   assert.equal(
-    await page
-      .locator('.platform-admin-business [aria-pressed="true"]')
-      .getAttribute("data-product"),
+    await page.locator(".platform-admin-product-select").inputValue(),
     "manager",
   );
   assert.equal(
-    await page.locator(".platform-admin-counts strong").last().textContent(),
+    await page.locator(".founder-metric[data-role=all] strong").textContent(),
     "7",
   );
 });
@@ -555,25 +542,25 @@ test("a failed product filter shows unavailable counts and can return to the ove
   await page.goto(origin + "/dashboard/platform/");
   await page.locator(".platform-admin-person").waitFor();
   assert.deepEqual(
-    await page.locator(".platform-admin-product-count").allTextContents(),
-    ["Unavailable", "Unavailable", "Unavailable"],
+    await page.locator(".platform-admin-product-select option:not([value=all])").allTextContents(),
+    ["WIFIGATE Host · Unavailable", "WIFIGATE Manager · Unavailable"],
     "missing product totals are never shown as zero",
   );
-  await page.locator('.platform-admin-business [data-product="host"]').click();
+  await page.locator(".platform-admin-product-select").selectOption("host");
   await page
     .getByText("Data is currently unavailable. Try refreshing.", {
       exact: true,
     })
     .waitFor();
   assert.deepEqual(
-    await page.locator(".platform-admin-counts strong").allTextContents(),
-    ["Unavailable", "Unavailable", "Unavailable"],
+    await page.locator(".founder-metric[data-role] strong").allTextContents(),
+    ["—", "—", "—"],
   );
   assert.equal(await page.locator(".platform-admin-person").count(), 0);
-  await page.getByRole("button", { name: "All plans", exact: true }).click();
+  await page.locator(".platform-admin-product-select").selectOption("all");
   await page.locator(".platform-admin-person").waitFor();
   assert.equal(
-    await page.locator(".platform-admin-counts strong").last().textContent(),
+    await page.locator(".founder-metric[data-role=all] strong").textContent(),
     "3",
   );
 });

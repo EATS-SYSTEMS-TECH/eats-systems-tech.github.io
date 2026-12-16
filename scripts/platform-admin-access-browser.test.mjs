@@ -1,4 +1,5 @@
 import test from "node:test";
+import { usePayDirectoryFixture } from "./platform-pay-fixture.mjs";
 import assert from "node:assert/strict";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
@@ -41,9 +42,9 @@ test("explicit global admin exemption is free even in Manager filtering, while l
  await f.page.locator('.platform-admin-person-summary').waitFor();
  assert.match(await f.page.locator('.platform-admin-person-price').innerText(),/ללא עלות/);
  await f.page.locator('.platform-admin-person-summary').click();
- assert.match(await f.page.locator('tbody').innerText(),/ללא עלות/);
+ assert.match(await f.page.locator('.directory-drawer .platform-admin-access').innerText(),/ללא עלות/);
  await f.page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
- assert.match(await f.page.locator('.platform-admin-revenue').innerText(),/ממתין לעדכון/);
+ assert.match(await f.page.locator('.directory-revenue-status').innerText(),/ממתין לעדכון/);
  assert.deepEqual(f.errors,[]);
 });
 
@@ -120,11 +121,9 @@ test("a delayed revenue response cannot overwrite the newest product filter", as
       request.url().includes("/directory/financials?") &&
       request.url().includes("product=host"),
   );
-  await page.locator('.platform-admin-business [data-product="host"]').click();
+  await page.locator(".platform-admin-product-select").selectOption("host");
   await hostRequest;
-  await page
-    .locator('.platform-admin-business [data-product="manager"]')
-    .click();
+  await page.locator(".platform-admin-product-select").selectOption("manager");
   await page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
   const oldResponse = page.waitForResponse(
     (response) =>
@@ -134,7 +133,7 @@ test("a delayed revenue response cannot overwrite the newest product filter", as
   release();
   await oldResponse;
   assert.match(
-    await page.locator(".platform-admin-revenue > strong").textContent(),
+    await page.locator(".platform-admin-revenue .founder-value").textContent(),
     /1\.90/,
   );
 });
@@ -185,12 +184,12 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
     /1\.90/,
   );
   assert.equal(
-    await page.locator(".platform-admin-person").getAttribute("open"),
-    null,
+    await page.locator(".directory-drawer").isVisible(),
+    false,
   );
   await page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
   assert.match(
-    await page.locator(".platform-admin-revenue > strong").textContent(),
+    await page.locator(".platform-admin-revenue .founder-value").textContent(),
     /22\.80/,
   );
   if (process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS) {
@@ -211,11 +210,11 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
     1,
     "pagination does not trigger another full revenue scan",
   );
-  await page.locator('.platform-admin-business [data-product="host"]').click();
+  await page.locator(".platform-admin-product-select").selectOption("host");
   await page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
   assert.equal(financialRequests.at(-1).get("product"), "host");
   assert.match(
-    await page.locator(".platform-admin-revenue > strong").textContent(),
+    await page.locator(".platform-admin-revenue .founder-value").textContent(),
     /0\.00/,
   );
   assert.deepEqual(errors, []);
@@ -243,6 +242,7 @@ test("removal requires an explicit popup confirmation, targets one product and r
     );
     await page.goto(origin + `/dashboard/platform/?lang=${language}`);
     await page.locator(".platform-admin-person-summary").click();
+    await page.locator(".directory-sensitive summary").click();
     await page.locator(".platform-admin-remove").click();
     const modal = page.locator(".platform-access-dialog");
     await modal.waitFor();
@@ -275,10 +275,11 @@ test("removal requires an explicit popup confirmation, targets one product and r
   }
 });
 
-test("invitation chooses a Pay organization, never grants admin and offers a link without claiming email delivery", async (t) => {
+test("Pay-enabled fixture: invitation chooses a Pay organization, never grants admin and offers a link without claiming email delivery", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context, errors } = await scenario(browser, admin);
   t.after(() => context.close());
+  await usePayDirectoryFixture(page);
   await directory(context);
   await context.route("**/api/v1/platform/directory/organizations", (route) =>
     route.fulfill({
@@ -354,11 +355,11 @@ test("incomplete revenue is never shown as a full total and retry keeps the same
   await page.goto(origin + "/dashboard/platform/");
   await page.locator('.platform-admin-revenue[aria-busy="false"]').waitFor();
   assert.equal(
-    await page.locator(".platform-admin-revenue > strong").textContent(),
+    await page.locator(".platform-admin-revenue .founder-value").textContent(),
     "Unavailable",
   );
   assert.match(
-    await page.locator(".platform-admin-revenue p").textContent(),
+    await page.locator(".directory-revenue-status").textContent(),
     /1\.90.*1 accounts/,
   );
   await page.locator(".platform-admin-invite").click();

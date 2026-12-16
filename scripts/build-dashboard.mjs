@@ -41,23 +41,25 @@ await Promise.all([
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
+function founderPage(view, stylesheet) {
+  return profilePage
+    .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
+    .replace("  </head>", [
+      '    <link rel="stylesheet" href="/css/founder-workspace.css?v=20261216founder1" />',
+      `    <link rel="stylesheet" href="/css/founder-${stylesheet}.css?v=20261216founder1" />`,
+      "  </head>",
+    ].join("\n"));
+}
 await writeFile(
   managementPage,
-  profilePage.replace(
-    'data-product=""',
-    'data-product="" data-platform-view="management"',
-  ),
+  founderPage("management", "directory"),
 );
 // WIFIGATE Reservations for WIFIGATE Admins shares the same shell.
 const reservationsPage = path.join(root, "dashboard/reservations/index.html");
 await mkdir(path.dirname(reservationsPage), { recursive: true });
 await writeFile(
   reservationsPage,
-  profilePage
-    .replace(
-      'data-product=""',
-      'data-product="" data-platform-view="reservations"',
-    )
+  founderPage("reservations", "orders")
     .replace(
       "<title>Products | WIFIGATE</title>",
       "<title>WIFIGATE Reservations</title>",

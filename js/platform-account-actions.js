@@ -1,4 +1,5 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
+import { localeQuery } from "./site-locale.js";
 import { visibleProductIds } from "./platform-model.js";
 import {
   changePlatformProductAccess,
@@ -210,19 +211,13 @@ export function createPlatformAccountActions({
       organization.required = payOrganization;
       scope.textContent = product.value
         ? action === "remove"
-          ? t(
-              `הסרת ${email.value} מ־${nameFor(product.value)} בלבד.`,
-              `Remove ${email.value} from ${nameFor(product.value)} only.`,
-            )
+          ? ""
           : product.value === "pay"
             ? t(
                 "משתמש חדש יקבל גישת צפייה בארגון. למשתמש קיים תישמר ההרשאה שלו.",
                 "A new member receives viewer access. An existing member keeps their role.",
               )
-            : t(
-                `גישה כמשתמש ב־${nameFor(product.value)}.`,
-                `User access to ${nameFor(product.value)}.`,
-              )
+            : workspaceFormat(language, `גישה כמשתמש ב־${nameFor(product.value)}.`, "User access to {0}.", nameFor(product.value))
         : "";
       if (personalPay) {
         intro.textContent = action === "remove"
@@ -241,13 +236,9 @@ export function createPlatformAccountActions({
           plan = node("bdi", nameFor(product.value));
         address.dir = "ltr";
         plan.dir = "ltr";
-        scope.replaceChildren(
-          document.createTextNode(t("הסרת ", "Remove ")),
-          address,
-          document.createTextNode(t(" מ־", " from ")),
-          plan,
-          document.createTextNode(t(" בלבד.", " only.")),
-        );
+        const sentence = t("הסרת {0} מ־{1} בלבד.", "Remove {0} from {1} only.");
+        scope.replaceChildren(...sentence.split(/(\{[01]\})/).map(part =>
+          part === "{0}" ? address : part === "{1}" ? plan : part));
       }
       if (!payOrganization) {
         submit.disabled = false;
@@ -332,8 +323,7 @@ export function createPlatformAccountActions({
           modal.close();
           return;
         }
-        const url = new URL(`/dashboard/${input.product}/`, location.origin);
-        if (language === "he") url.searchParams.set("lang", "he");
+        const url = new URL(`/dashboard/${input.product}/${localeQuery(language)}`, location.origin);
         const link = node("input");
         link.value = url.href;
         link.readOnly = true;
@@ -377,8 +367,8 @@ export function createPlatformAccountActions({
     (person ? product : email).focus();
   }
   return {
-    invite(product) {
-      open("invite", product);
+    invite(product, person) {
+      open("invite", product, person);
     },
     remove(person, product) {
       open("remove", product, person);

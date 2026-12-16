@@ -182,7 +182,8 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
     });
     await page.goto(origin + "/dashboard/platform/?product=host");
     const root = page.locator("#platform-admin-management");
-    await root.locator('button[data-product="host"][aria-pressed="true"]').waitFor();
+    await root.locator(".platform-admin-product-select").waitFor();
+    assert.equal(await root.locator(".platform-admin-product-select").inputValue(), "host");
     return { ...fixture, root, organizations };
   }
 
@@ -206,8 +207,8 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       const users = root.locator('button[data-role="organization-users"]');
       const accounts = root.locator('button[data-role="user"]');
       const refresh = root.getByRole("button", { name: "Refresh", exact: true });
-      const viewer = root.locator('section[data-organization-role="viewer"]');
-      const admin = root.locator('section[data-organization-role="admin"]');
+      const viewer = root.locator('.directory-member[data-organization-role="viewer"]');
+      const admin = root.locator('.directory-member[data-organization-role="admin"]');
       await users.click();
       await viewer.getByText(member.email).waitFor();
       assert.match(await viewer.innerText(), /Active/);
@@ -218,17 +219,17 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await refresh.click();
       await admin.getByText(member.email).waitFor();
       assert.match(await admin.innerText(), /Blocked/);
-      assert.equal(await viewer.locator("li").count(), 0);
+      assert.equal(await viewer.count(), 0);
       assert.equal(await search.inputValue(), "Fixture");
       assert.equal(await users.getAttribute("aria-pressed"), "true");
 
       await accounts.click();
       hotel.members = [];
       await users.click();
-      const count = admin.locator(".platform-admin-membership-count");
-      await count.waitFor();
-      assert.equal(await count.innerText(), "0");
-      assert.equal(await root.locator(".platform-admin-organization-members li").count(), 0);
+      const settledDirectory = page.locator('#platform-admin-management[aria-busy="false"]');
+      await settledDirectory.waitFor();
+      assert.equal(await admin.count(), 0);
+      assert.equal(await root.locator(".directory-member").count(), 0);
 
       // Returning while an older refresh is pending must invalidate that
       // response. Wait for its body and rendering before checking the count.
@@ -249,7 +250,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
         await started;
         await accounts.click();
         await users.click();
-        await count.waitFor();
+        await settledDirectory.waitFor();
         late = page.waitForResponse(
           (response) => response.headers()["x-fixture-delayed"] === "1",
         );
@@ -259,7 +260,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await (await late).finished();
       await page.evaluate(() => new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      assert.equal(await count.innerText(), "0");
+      assert.equal(await admin.count(), 0);
       assert.equal(await root.getByText(member.email).count(), 0);
       assert.deepEqual(errors, []);
     },
@@ -2101,7 +2102,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await modal.locator('input[name="name"]').fill("New Hotel");
       await submit.click();
       await confirmFreshMfa(page, created);
-      await root.getByRole("heading", { name: "New Hotel", exact: true }).waitFor();
+      await root.locator(".platform-admin-organization").getByText("New Hotel", { exact: true }).waitFor();
       assert.equal(created.length, 1);
       assert.equal(created[0].product, "host");
       assert.equal(created[0].method, "POST");
@@ -2118,7 +2119,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await owner.fill("new-owner@example.test");
       await submit.click();
       await confirmFreshMfa(page, created, 1);
-      await root.getByRole("heading", { name: "New Building", exact: true }).waitFor();
+      await root.locator(".platform-admin-organization").getByText("New Building", { exact: true }).waitFor();
       assert.equal(created.length, 2);
       assert.equal(created[1].product, "manager");
       assert.equal(created[1].method, "POST");
@@ -2161,14 +2162,16 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
           return route.fulfill({ json: { id: hotel.id, archived: true } });
         });
         await root.locator('button[data-role="admin"]').click();
+        await root.locator(".platform-admin-person-summary").click();
+        await root.locator(".directory-sensitive summary").click();
         assert.equal(await root.getByRole("button", {
           name: "Permanently delete account: fixture@example.test", exact: true,
         }).isDisabled(), true);
+        await root.locator(".directory-dismiss").click();
         await root.locator('button[data-role="organizations"]').click();
-        const remove = root.getByRole("button", {
-          name: "Delete organization: Fixture Hotel",
-          exact: true,
-        });
+        await root.locator(".platform-admin-organization").click();
+        await root.locator(".directory-sensitive summary").click();
+        const remove = root.locator('.platform-admin-organization-delete[aria-label="Delete organization: Fixture Hotel"]');
         await remove.waitFor();
         if (process.env.WIFIGATE_SCREENSHOT_DIR)
           await page.screenshot({

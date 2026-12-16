@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150"  fill="none" stroke="#105cf6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .motion { stroke-dasharray: 4 6 }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion { animation: trail 6s linear infinite }
+      .pulse { animation: pulse 3.6s ease-in-out infinite }
+    }
+    @keyframes trail { to { stroke-dashoffset: -80 } }
+    @keyframes pulse { 0%,70%,100% { opacity:1 } 35% { opacity:.38 } }
+  </style>
+  <path d="M16 126h410m-394 8h60m16 0h29m112 0h107m16 0h17" stroke-width="1.1"/>
+  <g stroke-width="1.2" opacity=".5"><path d="M16 44h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6m268-13h63m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6M29 125V85l37-10v49m-29-32h20m-20 8h20m-20 8h20m322 16V76h21v48m-16-41h9m-9 8h9m-9 8h9m-9 8h9M278 124V70h37v54m0-57h25v58"/></g>
+  <path d="M75 70Q90 3 183 19m72 3q67-28 110 33m-3 42q1 30-61 19M124 50Q55 66 89 119" stroke-width="1.4" class="motion"/>
+  <g fill="#fafdff">
+   <rect x="119" y="21" width="173" height="96" rx="10" fill="#c9e0ff"/>
+   <rect x="124" y="21" width="174" height="96" rx="10" fill="#fff"/>
+   <path d="M124 39h174M136 30h1m6 0h1m6 0h1" stroke-width="2.5"/>
+   <rect x="139" y="50" width="50" height="54" rx="6" fill="#edf4ff"/>
+   <circle cx="164" cy="67" r="8" fill="#fff"/>
+   <path d="M150 93q0-13 14-13t14 13z" fill="#fff"/>
+   <g stroke-width="2"><path d="M202 56h48m-48 9h33M202 80h54m-54 9h33" stroke-width="1.5"/><circle cx="271" cy="60" r="7" fill="#c9e0ff"/><path d="m268 60 2 2 4-4"/></g>
+   <path d="M105 116h202v4q-5 6-14 6H118q-10 0-13-6z" fill="#fafdff"/><path d="M185 116h41v4h-41z"/>
+   <circle cx="82" cy="69" r="25" fill="#fff"/>
+   <circle cx="82" cy="63" r="7" fill="#e1edff"/><path d="M69 82q2-9 13-9t13 9" fill="#e1edff"/>
+   <circle cx="353" cy="65" r="22" fill="#fff"/>
+   <circle cx="353" cy="60" r="6" fill="#c9e0ff"/><path d="M341 77q2-9 12-9t12 9" fill="#c9e0ff"/>
+   <path d="M45 125v-8c-15-2-10-33 0-33s15 31 0 33m0-18v18l5-10m331 18v-8c-16-2-10-26 0-26s16 24 0 26m0-13v13l-5-7"/>
+   <g transform="translate(67 99)"><rect width="41" height="26" rx="4" fill="#fff"/><path d="M6 8h29m-29 6h18m-18 5h9"/></g>
+   <circle cx="101" cy="31" r="4" fill="#155ffe"/><circle cx="322" cy="20" r="4" fill="#155ffe"/>
+   <path d="M277 79q17-2 30-13 12 11 30 13v13q0 25-30 38-30-13-30-38z" stroke-width="2.4" fill="#fff"/>
+   <path d="M284 85q12-2 23-10 11 8 23 10v7q0 19-23 30-23-11-23-30z" fill="#c9e0ff"/>
+   <path class="pulse" d="m297 97 7 7 14-15" stroke-width="4"/>
+  </g>
+ </svg>

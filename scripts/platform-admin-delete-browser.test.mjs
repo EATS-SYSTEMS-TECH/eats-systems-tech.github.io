@@ -9,7 +9,7 @@ const people = [
 ];
 const admin={platformRole:"admin",admin:true,enrolled:true,verified:true,authTime:Math.floor(Date.now()/1000)};
 
-test("account deletion is visible on admin/user rows, readable on hover, confirmed explicitly and retryable",async t=>{
+test("account deletion is available in admin/user details, readable on hover, confirmed explicitly and retryable",async t=>{
   const {origin,browser}=await startSite(t);
   for (const language of ["he","en"]) for (const width of [390,1440]) {
     const {page,context,errors}=await scenario(browser,admin);t.after(()=>context.close());
@@ -29,16 +29,35 @@ test("account deletion is visible on admin/user rows, readable on hover, confirm
       return route.fulfill(changes.length===1?{status:503,json:{error:{code:"ACCOUNT_DELETION_INCOMPLETE"}}}:{json:{deleted:true}});
     });
     await page.goto(origin+"/dashboard/platform/"+(language==="he"?"?lang=he":""));
-    const root=page.locator("#platform-admin-management");await root.locator(".platform-admin-delete").first().waitFor();
-    assert.equal(await root.locator(".platform-admin-delete").count(),3);
-    assert.equal(await root.locator(".platform-admin-delete").last().isDisabled(),true);
-    const row=root.locator(".platform-admin-person-summary").first();await row.hover();
-    assert.equal(await row.getByText("admin@example.test", { exact: true }).isVisible(), true);
-    const colors=await row.evaluate(el=>({background:getComputedStyle(el).backgroundColor,text:[...el.querySelectorAll("strong,.platform-admin-person-identity>span,.platform-admin-person-price small,.platform-admin-role")].map(n=>getComputedStyle(n).color)}));
-    assert.equal(colors.background,"rgb(245, 249, 255)");
-    assert.ok(colors.text.every(color => ["rgb(66, 99, 132)", "rgb(82, 119, 159)"].includes(color)), JSON.stringify(colors));
-    await row.locator(".platform-admin-delete").click();
-    assert.equal(await root.locator(".platform-admin-person").first().getAttribute("open"),null,"trash never expands a row");
+    const root=page.locator("#platform-admin-management");
+    const rows = root.locator(".platform-admin-person-summary");
+    await rows.first().waitFor();
+    assert.equal(await rows.count(), 3);
+    const drawer = root.locator(".directory-drawer");
+    const trash = drawer.locator(".platform-admin-delete");
+    for (const index of [2, 1, 0]) {
+      const row = rows.nth(index);
+      await row.hover();
+      const readable = await row.evaluate(el => {
+        const luminance = color => color.match(/\d+/g).slice(0, 3).reduce((sum, channel, i) => {
+          const v = Number(channel) / 255;
+          return sum + [0.2126, 0.7152, 0.0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+        }, 0);
+        const bg = luminance(getComputedStyle(el).backgroundColor);
+        return [...el.querySelectorAll("strong, small, .directory-role, .platform-admin-person-price")].every(node => {
+          const fg = luminance(getComputedStyle(node).color);
+          return (Math.max(bg, fg) + .05) / (Math.min(bg, fg) + .05) >= 4.5;
+        });
+      });
+      assert.ok(readable, "identity, role and price are readable on hover");
+      await row.click();
+      assert.equal(await trash.isVisible(),false, "sensitive actions are collapsed");
+      await drawer.locator(".directory-sensitive summary").click();
+      assert.equal(await trash.isDisabled(), index === 2);
+      if (index !== 0) await drawer.locator(".directory-dismiss").click();
+    }
+    assert.ok(await drawer.getByText("admin@example.test", { exact: true }).isVisible());
+    await trash.click();
     const modal=page.locator(".platform-account-delete-dialog");await modal.waitFor();
     const submit=modal.locator("button[type=submit]");assert.equal(await submit.isDisabled(),true);
     await modal.locator("input[name=confirmEmail]").fill("admin@example.test");
@@ -48,7 +67,7 @@ test("account deletion is visible on admin/user rows, readable on hover, confirm
     assert.match(await modal.textContent(),language==="he"?/המנויים השייכים לו יבוטלו/:/subscriptions will be cancelled/);
     await modal.locator("input[name=confirmEmail]").fill("wrong@example.test");assert.equal(await submit.isDisabled(),true);
     await modal.getByRole("button",{name:language==="he"?"ביטול":"Cancel",exact:true}).click();assert.equal(changes.length,0);
-    await row.locator(".platform-admin-delete").click();await modal.waitFor();
+    await trash.click();await modal.waitFor();
     await modal.locator("input[name=confirmEmail]").fill("admin@example.test");
     await page.waitForFunction(()=>!document.querySelector(".platform-account-delete-dialog button[type=submit]").disabled);
     if(process.env.WIFIGATE_DELETE_SCREENSHOT_PREFIX) await page.screenshot({path:`${process.env.WIFIGATE_DELETE_SCREENSHOT_PREFIX}-${language}-${width}.png`,fullPage:true});
@@ -66,7 +85,7 @@ test("product administrators have no global account deletion action",async t=>{
   const {origin,browser}=await startSite(t);
   const {page,context}=await scenario(browser,{...admin,platformRole:null});t.after(()=>context.close());
   await page.goto(origin+"/dashboard/platform/");
-  await page.getByText("This page is available to Founders only.",{exact:true}).waitFor();
+  await page.getByText("This page is for WIFIGATE Founders only.",{exact:true}).waitFor();
   assert.equal(await page.locator(".platform-admin-delete").count(),0);
 });
 
@@ -109,25 +128,33 @@ test("a protected account cannot be deleted from current or stale directory rows
 
     await page.goto(origin + "/dashboard/platform/?lang=" + language);
     const row = email => page.locator(".platform-admin-person-summary").filter({ hasText: email });
-    const deleteButton = email => row(email).locator(".platform-admin-delete");
-    await deleteButton(protectedEmail).waitFor();
-    assert.equal(await deleteButton(protectedEmail).isDisabled(), true);
+    const drawer = page.locator(".directory-drawer");
+    const trash = drawer.locator(".platform-admin-delete");
+    async function openSensitive(email) {
+      await row(email).press("Enter");
+      await drawer.locator(".directory-sensitive summary").click();
+      assert.ok(await drawer.getByText(email, { exact: true }).isVisible());
+    }
+    await openSensitive(protectedEmail);
+    assert.equal(await trash.isDisabled(), true);
     assert.equal(await row(protectedEmail).getAttribute("aria-description"), reason);
-    assert.equal(await deleteButton(protectedEmail).getAttribute("title"), reason);
-    const protectedRow = page.locator(".platform-admin-person").filter({ hasText: protectedEmail });
-    await row(protectedEmail).press("Enter");
-    assert.equal(await protectedRow.getByText(reason, { exact: true }).isVisible(), true);
+    assert.equal(await trash.getAttribute("title"), reason);
+    assert.ok(await drawer.getByText(reason, { exact: true }).isVisible());
+    await drawer.locator(".directory-dismiss").click();
 
     const modal = page.locator(".platform-account-delete-dialog");
     const submit = modal.locator("button[type=submit]");
     const input = modal.locator("input[name=confirmEmail]");
-    await deleteButton(previewDeniedEmail).click();
+    await openSensitive(previewDeniedEmail);
+    await trash.click();
     await modal.getByText(reason, { exact: true }).waitFor();
     assert.equal(await input.isDisabled(), true);
     assert.equal(await submit.isDisabled(), true);
     await modal.locator("button[type=button]").click();
 
-    await deleteButton(commitDeniedEmail).click();
+    await drawer.locator(".directory-dismiss").click();
+    await openSensitive(commitDeniedEmail);
+    await trash.click();
     await input.fill(commitDeniedEmail);
     await submit.click();
     await modal.getByText(reason, { exact: true }).waitFor();

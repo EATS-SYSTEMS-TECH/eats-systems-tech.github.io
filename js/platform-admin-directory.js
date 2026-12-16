@@ -43,6 +43,13 @@ const directoryIcon = key => {
     add: "M12 5v14M5 12h14",
     search: "M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15",
     refresh: "M20 7V3l-4 4M4 17v4l4-4M20 7a9 9 0 0 0-15-2M4 17a9 9 0 0 0 15 2",
+    wallet: "M20 8V5a2 2 0 0 0-2-2L5 6a3 3 0 0 0-2 3v9a3 3 0 0 0 3 3h14V8H5m15 4h-5a2 2 0 1 0 0 4h5m-4-2h.2",
+    person: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM5 21a7 7 0 0 1 14 0",
+    invite: "M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21a7 7 0 0 1 14 0m0-12h6m-3-3v6",
+    close: "m6 6 12 12M18 6 6 18",
+    arrow: "m9 6 6 6-6 6",
+    down: "m6 9 6 6 6-6",
+    back: "M20 12H4m7-7-7 7 7 7",
   }[key] ?? "M4 6h16M4 12h16M4 18h16");
   icon.append(path);
   return icon;
@@ -57,6 +64,15 @@ export function createPlatformAdminDirectory({
   ensureRecent,
 }) {
   const t = (he, en) => (workspaceText(language, he, en));
+  const copy = label => t(label, label);
+  const format = (he, en, ...args) => t(he, en).replace(/\{(\d+)\}/g, (_, i) => String(args[i]));
+  const unavailable = () => t("לא זמין", "Unavailable");
+  const amount = value => value === "Unavailable" ? unavailable() : value;
+  const accountRoles = [
+    ["all", t("כל החשבונות", "All accounts")],
+    ["admin", t("מייסדים", "Founders")],
+    ["user", t("משתמשים", "Users")],
+  ];
   const organizationView = () => ["organizations", "organization-users"].includes(selected);
   const directorySearch = createDirectorySearchLoader(user);
   let searchTimer, organizationId = "", organizationItems = [], selectedOrganizationRole = "all";
@@ -97,7 +113,7 @@ export function createPlatformAdminDirectory({
   const counts = element("div", null, "platform-admin-counts");
   const filters = element("nav", null, "platform-admin-filters");
   filters.setAttribute("aria-label", t("סינון משתמשים", "Filter people"));
-  for (const [key, label, description, choices] of [
+  if (!standalone) for (const [key, label, description, choices] of [
     ["overview", t("סקירה כללית", "Overview"), t("כל החשבונות במקום אחד", "Every account, one view"), [["all", t("כל החשבונות", "All accounts")]]],
     ["accounts", t("חשבונות פלטפורמה", "Platform accounts"), t("גישה אישית למוצרי WIFIGATE", "Personal access to WIFIGATE products"), [["admin", t("מייסדים", "Founders")], ["user", t("משתמשים", "Users")]]],
     ["organizations", t("ארגונים וחברות בארגון", "Organizations and membership"), t("ארגונים, צוותים ותפקידים", "Workspaces, teams and roles"), [["organizations", t("ארגונים", "Organizations")], ["organization-users", t("משתמשי ארגון", "Organization users")]]],
@@ -126,7 +142,7 @@ export function createPlatformAdminDirectory({
   const membershipFilters = element("nav", null, "platform-admin-membership-filters");
   membershipFilters.setAttribute("aria-label", t("סינון לפי תפקיד בארגון", "Filter by organization role"));
   membershipFilters.append(element("span", t("תפקיד בארגון", "Organization role"), "platform-admin-membership-label"));
-  for (const role of ["all", ...organizationRoles]) {
+  if (!standalone) for (const role of ["all", ...organizationRoles]) {
     const button = element("button", null, "platform-button");
     button.append(directoryIcon(role === "all" ? "overview" : role), element("span", role === "all" ? t("כל התפקידים", "All roles") : roleHeading(role)));
     button.type = "button";
@@ -144,7 +160,7 @@ export function createPlatformAdminDirectory({
   resetProduct.addEventListener("click", () => selectProduct("all"));
   const business = element("nav", null, "platform-admin-business");
   business.setAttribute("aria-label", t("סינון לפי מסלול", "Filter by plan"));
-  for (const id of visibleProductIds) {
+  if (!standalone) for (const id of visibleProductIds) {
     if (product === "all") {
       const button = element("button", null, "platform-admin-product-filter");
       button.type = "button";
@@ -216,11 +232,12 @@ export function createPlatformAdminDirectory({
   createOrganization.addEventListener("click",()=>organizationActions?.open(selectedProduct));
   if(organizationActions)listToolbar.append(createOrganization);
   const searchTools=element("div",null,"platform-admin-search-tools");
-  const searchLabel=element("label",t("חיפוש חשבון","Search accounts"));
+  const searchLabel=element("label");
+  const searchTitle = element("span", t("חיפוש חשבון","Search accounts"));
   const search=element("input");search.type="search";search.maxLength=254;search.autocomplete="off";search.placeholder=t("שם או כתובת אימייל","Name or email address");
   const searchField = element("span", null, "platform-admin-search-field");
   searchField.append(directoryIcon("search"), search);
-  searchLabel.append(searchField);
+  searchLabel.append(searchTitle, searchField);
   const organizationLabel=element("label",t("בחירת ארגון","Choose organization"));
   const organizationSelect=element("select");organizationLabel.hidden=true;organizationLabel.append(organizationSelect);
   searchTools.append(searchLabel,organizationLabel);
@@ -250,18 +267,19 @@ export function createPlatformAdminDirectory({
           },
         })
       : null;
+  let invite;
   if (actions) {
-    const invite = element(
+    invite = element(
       "button",
       t("הזמנת משתמש", "Invite a person"),
       "platform-button platform-admin-invite",
     );
     invite.type = "button";
-    invite.prepend(directoryIcon("add"));
+    invite.prepend(directoryIcon("invite"));
     invite.addEventListener("click", () => actions.invite(selectedProduct));
     listToolbar.append(invite);
   }
-  const revenue = element("section", null, "platform-admin-revenue");
+  const revenue = element(standalone ? "button" : "section", null, "platform-admin-revenue");
   const revenueValue = element("strong", t("לא זמין", "Unavailable"));
   const revenueStatus = element("p");
   revenueStatus.setAttribute("role", "status");
@@ -295,7 +313,193 @@ export function createPlatformAdminDirectory({
   workbench.append(listToolbar,filters,membershipFilters,hint,searchTools,status,actionStatus,rows,more);
   const explanation = element("details",null,"platform-admin-explanation");
   explanation.append(element("summary",t("על הספירה והחיוב", "About account counts and billing")),note,footnote);
-  root.replaceChildren(header,overview,products,workbench,explanation);
+  const directory = standalone ? mountDirectory() : null;
+  if (!standalone) root.replaceChildren(header,overview,products,workbench,explanation);
+
+  function control(label, className, handler, icon) {
+    const button = element("button", label, className);
+    button.type = "button";
+    if (icon) button.prepend(directoryIcon(icon));
+    button.addEventListener("click", handler);
+    return button;
+  }
+
+  function selector(label, className, options, changed) {
+    const select = element("select", null, className);
+    select.setAttribute("aria-label", label);
+    for (const [value, text] of options) select.append(new Option(text, value));
+    select.addEventListener("change", () => changed(select.value));
+    return select;
+  }
+
+  function picker(select) {
+    const shell = element("span", null, "directory-picker");
+    shell.append(select, directoryIcon("down"));
+    return shell;
+  }
+
+  // A single drawer belongs to the authenticated directory. Existing mutation
+  // dialogs keep their own focus, confirmation and reauthentication flows.
+  function openDrawer(title, content, backLabel) {
+    const drawer = directory.drawer;
+    const head = element("div", null, "directory-drawer-head");
+    const heading = element("h2", title);
+    heading.id = "directory-drawer-title";
+    const close = () => drawer.close();
+    const dismiss = control(null, "directory-dismiss", close, "close");
+    dismiss.setAttribute("aria-label", t("סגירה", "Close"));
+    dismiss.autofocus = true;
+    head.append(heading, dismiss);
+    drawer.replaceChildren(head, ...content, control(backLabel, "directory-back", close, "back"));
+    drawer.showModal();
+    drawer.scrollTop = 0;
+  }
+
+  function metric(button, icon, label, value = element("strong")) {
+    const symbol = element("span", null, "founder-metric-icon");
+    if (icon === "wallet") symbol.classList.add("mint");
+    symbol.append(directoryIcon(icon));
+    const text = element("span");
+    value.classList.add("founder-value");
+    text.append(value, element("span", label, "founder-caption"));
+    button.classList.add("founder-metric");
+    button.replaceChildren(symbol, text);
+    return value;
+  }
+
+  function mountDirectory() {
+    function changeView(role, org = "") {
+      selected = role;
+      selectedOrganizationRole = "all";
+      organizationId = org;
+      search.value = "";
+      clearTimeout(searchTimer);
+      void load();
+    }
+    const overview = element("div", null, "founder-metrics four");
+    const metrics = accountRoles.map(([role, label], i) => {
+      const button = control(null, null, () => changeView(selected === role ? "all" : role));
+      button.dataset.role = role;
+      const value = metric(button, ["accounts", "admin", "person"][i],
+        i === 0 ? t("סה״כ חשבונות", "Total accounts") : label);
+      overview.append(button);
+      return { button, value, key: ["total", "admins", "users"][i] };
+    });
+    revenue.type = "button";
+    revenue.setAttribute("aria-haspopup", "dialog");
+    metric(revenue, "wallet", t("אומדן חודשי", "Monthly estimate"), revenueValue);
+    revenue.addEventListener("click", () => {
+      const total = element("strong", revenueValue.textContent, "directory-sum");
+      total.dir = "auto";
+      openDrawer(t("סה״כ הכנסות חודשיות (אומדן)", "Total monthly revenue (estimate)"),
+        [total, element("p", revenueStatus.textContent), note.cloneNode(true), footnote.cloneNode(true)],
+        t("חזרה לחשבונות", "Back to accounts"));
+    });
+    revenueStatus.className = "directory-revenue-status";
+    overview.append(revenue);
+
+    const panel = element("section", null, "founder-panel directory-panel");
+    const toolbar = element("div", null, "founder-toolbar");
+    const tabs = element("nav", null, "directory-tabs");
+    tabs.setAttribute("aria-label", t("סינון משתמשים", "Filter people"));
+    for (const [role, label] of [
+      ["all", t("חשבונות", "Accounts")],
+      ["organizations", t("ארגונים", "Organizations")],
+      ["organization-users", t("משתמשי ארגון", "Organization users")],
+    ]) {
+      const button = control(label, null, () => changeView(role));
+      button.dataset.role = role;
+      tabs.append(button);
+    }
+    const tools = element("div", null, "directory-actions");
+    refresh.className = "directory-refresh";
+    refresh.setAttribute("aria-label", t("רענון", "Refresh"));
+    refresh.replaceChildren(directoryIcon("refresh"));
+    tools.append(refresh);
+    if (invite) tools.append(invite);
+    if (organizationActions) tools.append(createOrganization);
+    toolbar.append(tabs, tools);
+    const finder = element("div", null, "directory-finder");
+    const plan = selector(t("סינון לפי מסלול", "Filter by plan"), "platform-admin-product-select",
+      [["all", t("כל המסלולים", "All plans")], ...visibleProductIds.map(id => [id, nameFor(id)])], selectProduct);
+    const role = selector(t("סוג חשבון", "Account type"), "platform-admin-role-select", accountRoles, changeView);
+    const membership = selector(t("תפקיד בארגון", "Organization role"), "directory-member-select",
+      [["all", t("כל התפקידים", "All roles")], ...organizationRoles.map(id => [id, roleHeading(id)])],
+      value => { selectedOrganizationRole = value; renderOrganizations(); });
+    organizationSelect.setAttribute("aria-label", t("בחירת ארגון", "Choose organization"));
+    searchTitle.className = "directory-sr";
+    searchField.className = "directory-search";
+    searchLabel.className = "directory-search-label";
+    finder.append(searchLabel, picker(plan), picker(role), picker(organizationSelect), picker(membership));
+    const columnNames = element("div", null, "directory-columns directory-row");
+    columnNames.setAttribute("aria-hidden", "true");
+    const footer = element("div", null, "directory-footer");
+    const resultCount = element("span");
+    resultCount.setAttribute("role", "status");
+    more.className = "directory-more";
+    more.append(directoryIcon("down"));
+    footer.append(resultCount, more);
+    hint.className = "directory-hint";
+    rows.className = "directory-rows";
+    status.className = actionStatus.className = "directory-feedback";
+    explanation.className = "directory-notes";
+    panel.append(toolbar, finder, hint, status, actionStatus, columnNames, rows, footer);
+    const drawer = element("dialog", null, "founder-drawer directory-drawer");
+    drawer.setAttribute("aria-labelledby", "directory-drawer-title");
+    drawer.addEventListener("close", () => { if (!drawer.open) drawer.replaceChildren(); });
+    drawer.addEventListener("click", event => {
+      if (event.target !== drawer) return;
+      const box = drawer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) drawer.close();
+    });
+    root.replaceChildren(overview, revenueStatus, panel, explanation, drawer);
+    return {
+      drawer, changeView,
+      counts(values) {
+        for (const { button, value, key } of metrics) {
+          value.textContent = values[key] ?? "—";
+          button.setAttribute("aria-pressed", String(selected === button.dataset.role));
+        }
+      },
+      results(total) {
+        const n = rows.childElementCount;
+        resultCount.textContent = !n ? "" : !search.value.trim() && Number.isInteger(total) && total >= n
+          ? format("מוצגים {0} מתוך {1}", "Showing {0} of {1}", n, total)
+          : format("מוצגים {0}", "{0} shown", n);
+        footer.hidden = !n;
+      },
+      sync() {
+        const orgs = selected === "organizations", members = selected === "organization-users";
+        const people = !organizationView();
+        overview.classList.toggle("four", people);
+        if (!people) revenueStatus.hidden = true;
+        role.parentElement.hidden = !people;
+        membership.parentElement.hidden = !members;
+        organizationSelect.parentElement.hidden = people;
+        if (!organizationActions) createOrganization.hidden = true;
+        panel.dataset.view = people ? "accounts" : selected;
+        for (const tab of tabs.children)
+          tab.setAttribute("aria-pressed", String(tab.dataset.role === (people ? "all" : selected)));
+        search.placeholder = members ? t("שם ארגון או כתובת אימייל", "Organization name or email address")
+          : orgs ? t("חיפוש לפי שם הארגון", "Search by organization name")
+          : t("חיפוש לפי שם או אימייל", "Search by name or email");
+        for (const option of plan.options) {
+          if (option.value === "all") continue;
+          const count = productCounts[option.value];
+          option.textContent = nameFor(option.value) + " · " + (Number.isInteger(count) ? count : unavailable());
+        }
+        plan.value = selectedProduct;
+        role.value = people ? selected : "all";
+        membership.value = selectedOrganizationRole;
+        hint.hidden = !people || !search.value.trim();
+        const labels = orgs ? [t("שם הארגון", "Organization name"), t("מסלולים", "Plans"), t("סטטוס", "Status")]
+          : members ? [t("כתובת דוא״ל", "Email address"), t("תפקיד", "Role"), t("ארגון", "Organization"), t("מסלולים", "Plans")]
+          : [t("שם ואימייל", "Name and email"), t("סוג חשבון", "Account type"), t("מסלולים", "Plans"), t("אומדן חודשי", "Monthly estimate")];
+        columnNames.replaceChildren(...labels.map(label => element("span", label)));
+      },
+    };
+  }
 
   function selectProduct(id) {
     if (selectedProduct === id) return;
@@ -305,6 +509,7 @@ export function createPlatformAdminDirectory({
   }
 
   function renderProductFilters() {
+    if (directory) return directory.sync();
     listSymbol.replaceChildren(directoryIcon(organizationView() ? "organizations" : "accounts"));
     resetProduct.setAttribute(
       "aria-pressed",
@@ -355,6 +560,129 @@ export function createPlatformAdminDirectory({
       artwork.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1.1-1.3 2v.5"/><circle cx="12" cy="17.6" r=".5" fill="currentColor"/></svg>';
     }
     return artwork;
+  }
+
+  function identityLabel(person) {
+    const identity = element("span", null, "directory-who");
+    // The directory does not expose the private profile artwork preference.
+    const face = element("span", null, "directory-face");
+    const image = element("img");
+    image.src = "/assets/img/dashboard/profile-neutral.webp?v=20261216avatar1";
+    image.alt = "";
+    face.append(image);
+    const label = element("span", null, "platform-admin-person-identity");
+    const title = element("strong", person.name || person.email);
+    title.dir = person.name ? "auto" : "ltr";
+    label.append(title);
+    if (person.name && person.name !== person.email) {
+      const email = element("small", person.email);
+      email.dir = "ltr";
+      label.append(email);
+    }
+    identity.append(face, label);
+    return identity;
+  }
+
+  function badges(ids) {
+    const tags = element("span", null, "directory-tags");
+    for (const id of ids) {
+      const tag = element("bdi", nameFor(id).replace("WIFIGATE ", ""));
+      tag.dir = "ltr";
+      tags.append(tag);
+    }
+    if (!ids.length) tags.textContent = "—";
+    return tags;
+  }
+
+  function statusText(value) {
+    return ({
+      active: t("פעיל", "Active"),
+      pending: t("ממתין", "Pending"),
+      blocked: t("חסום", "Blocked"),
+      expired: t("פג תוקף", "Expired"),
+      "no-plan": t("ללא תוכנית", "No plan"),
+      "mfa-required": t("נדרש אימות", "Verification required"),
+    })[value] ?? unavailable();
+  }
+  function stateBadge(state) {
+    const label = element("span", statusText(state), "directory-state");
+    label.dataset.state = state;
+    return label;
+  }
+  function detailLine(name, value, description) {
+    const row = element("div", null, "directory-detail");
+    const text = element("div");
+    const title = element("strong", name);
+    title.dir = "auto";
+    text.append(title);
+    if (description) text.append(element("small", description));
+    row.append(text, value);
+    return row;
+  }
+  function sensitive(...items) {
+    const details = element("details", null, "directory-sensitive");
+    details.append(element("summary", t("פעולות רגישות", "Sensitive actions")), ...items);
+    return details;
+  }
+  function drawerRow(type, handler, ...items) {
+    const button = control(null, "directory-row " + type, handler);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.append(...items, directoryIcon("arrow"));
+    return button;
+  }
+  function organizationRow(org) {
+    const identity = element("span", null, "directory-who");
+    const name = element("strong", org.name);
+    name.dir = "auto";
+    identity.append(organizationArtwork(org), name);
+    const row = drawerRow("platform-admin-organization", () => {
+      const header = element("div", null, "directory-summary");
+      header.append(identity.cloneNode(true), stateBadge(org.status));
+      const members = control(t("צפייה בחברי הארגון", "View members"), "directory-primary", () => {
+        directory.drawer.close();
+        directory.changeView("organization-users", org.id);
+      }, "accounts");
+      const content = [header, ...Object.entries(org.products).map(([id, state]) =>
+        detailLine(nameFor(id), stateBadge(state))), members];
+      if (organizationDeletion) {
+        const remove = control(t("מחיקת ארגון", "Delete organization"), "platform-admin-organization-delete",
+          () => organizationDeletion.open(org));
+        remove.setAttribute("aria-label", t("מחיקת ארגון: ", "Delete organization: ") + org.name);
+        content.push(sensitive(remove));
+      }
+      openDrawer(t("פרטי הארגון", "Organization details"), content, t("חזרה לארגונים", "Back to organizations"));
+    }, identity, badges(Object.keys(org.products)), stateBadge(org.status));
+    return row;
+  }
+
+  function membershipRow(org, person, role) {
+    const roleLabel = copy(organizationRoleName(role, language));
+    const badge = element("span", roleLabel, "directory-role");
+    badge.prepend(directoryIcon(role));
+    const orgName = element("bdi", org.name, "directory-org-name");
+    const plans = badges(person.accesses.map(([id]) => id));
+    person.accesses.forEach(([id, access], index) => {
+      const state = access.status ?? org.products[id];
+      if (state) plans.children[index].append(" · " + statusText(state));
+    });
+    const row = drawerRow("directory-member", () => {
+      const header = element("div", null, "directory-summary");
+      header.append(identityLabel(person), badge.cloneNode(true));
+      const content = [header, element("h3", org.name)];
+      for (const [id, access] of person.accesses) {
+        content.push(detailLine(nameFor(id), stateBadge(access.status || org.products[id]), roleLabel));
+      }
+      if (person.owner) {
+        const total = person.billingExempt ? t("מייסד · ללא עלות", "Founder · Free") : person.subscriptionStatus === "active"
+          ? amount(monthlyTotal({host:{state:"no-plan"},manager:{state:"no-plan"},...person.products}, language))
+          : t("נתוני המנוי אינם זמינים", "Subscription data unavailable");
+        content.push(detailLine(t("אומדן חודשי", "Monthly estimate"), element("bdi", total)),
+          element("p", t("אומדן המנוי הכולל של הבעלים; אינו חיוב עבור התפקיד בארגון.", "Owner's total subscription estimate; not a fee for this organization role.")));
+      } else content.push(element("p", t("חברות בארגון · ללא דמי מנוי", "Organization membership · No subscription fee")));
+      openDrawer(t("פרטי חברות בארגון", "Membership details"), content, t("חזרה למשתמשי ארגון", "Back to organization users"));
+    }, identityLabel(person), badge, orgName, plans);
+    row.dataset.organizationRole = role;
+    return row;
   }
 
   function organizationCard(organization) {
@@ -409,10 +737,24 @@ export function createPlatformAdminDirectory({
       }
       return searchText(`${org.name} ${org.id}`).includes(q);
     });
+    if (directory) {
+      const members = selected === "organization-users";
+      const missing = new Set();
+      const entries = members ? matches.flatMap(org => visibleRoles.flatMap(role => {
+        if ((role === "owner" && !org.owner) || (role !== "owner" && !org.members)) missing.add(org.name);
+        return peopleForRole(org, role).map(person => membershipRow(org, person, role));
+      })) : matches.map(organizationRow);
+      rows.replaceChildren(...entries);
+      directory.results();
+      status.textContent = missing.size
+        ? t("נתוני התפקיד אינם זמינים.", "Role data unavailable.") + " " + [...missing].join(", ")
+        : entries.length ? "" : t("לא נמצאו תוצאות תואמות.", "No matching results found.");
+      return;
+    }
     rows.classList.toggle("platform-admin-organization-columns", selected === "organization-users");
     rows.replaceChildren(...matches.map(selected === "organization-users" ? organizationPeopleCard : organizationCard));
     status.textContent = matches.length
-      ? t(`${matches.length} ארגונים מוצגים`, `${matches.length} organizations shown`)
+      ? format("{0} ארגונים מוצגים", "{0} organizations shown", matches.length)
       : t("לא נמצאו תוצאות תואמות.", "No matching results found.");
   }
 
@@ -465,12 +807,99 @@ export function createPlatformAdminDirectory({
     return card;
   }
 
+  function openAccount(person, founder, exempt, total, role) {
+    const self = person.email.toLowerCase() === user.email?.toLowerCase();
+    const summary = element("div", null, "directory-summary");
+    summary.append(identityLabel(person), role.cloneNode(true));
+    const content = [summary];
+    if (person.identityStatus === "verified") {
+      content.push(element("h3", t("מסלולים והרשאות", "Plans and permissions")));
+      for (const id of selectedProduct === "all" ? visibleProductIds : [selectedProduct]) {
+        const plan = person.products[id];
+        const estimate = monthlyEstimate({ ...plan, billingExempt: exempt });
+        const details = [plan?.plan];
+        let action = stateBadge(plan?.state);
+        if (plan?.state === "no-plan" && !founder && !self && actions) {
+          details.push(t("ללא הרשאה", "No access"));
+          action = control(t("הזמנה", "Invite"), "directory-invite",
+            () => actions.invite(id, person), "invite");
+        } else {
+          if (plan?.state === "active" && id === "host" && !plan.role)
+            details.push(t("גישה דרך ארגון", "Organization access"));
+          if (id === "pay") {
+            if (plan?.personalRole) details.push(copy(planRoleName(plan.personalRole, language)));
+            else if (plan?.personalAccessState === "blocked")
+              details.push(t("גישה אישית חסומה", "Personal access blocked"));
+            if (plan?.state === "active" && plan.personalRole === null)
+              details.push(t("גישה דרך ארגון", "Organization access"));
+          }
+          if (plan?.state !== "no-plan") {
+            if (Number.isInteger(estimate?.physicalGates))
+              details.push(t("שערים לחיוב", "Billable physical gates") + " " + estimate.physicalGates);
+            details.push(exempt ? t("ללא עלות", "Free") : id === "pay" ? t("מחוץ לאומדן", "Excluded from estimate")
+              : amount(formatMoney(estimate?.monthlyCents, estimate?.currency, language)));
+          }
+        }
+        const item = detailLine(nameFor(id), action, details.filter(Boolean).join(" · "));
+        item.classList.add("platform-admin-access");
+        content.push(item);
+      }
+      const sum = detailLine(t("אומדן חודשי לפני מס", "Monthly estimate before tax"), element("bdi", total));
+      sum.classList.add("directory-total");
+      content.push(sum, element("p", founder
+        ? t("הרשאות מנהלים מוגנות מפעולות למסלול יחיד.", "Administrator roles are protected from single-product actions.")
+        : t("האומדן כולל את Manager ואת Host. חברות בארגון אינה כרוכה בתשלום.", "The estimate includes Manager and Host. Organization membership is free."), "directory-note"));
+    } else content.push(element("p", t("זהות לא זמינה או טרם אומתה. נתוני תוכניות אינם זמינים.", "Identity unavailable or not verified. Plan details are unavailable.")));
+    const controls = [];
+    if (actions && !founder) {
+      const remove = control(t("הסרה ממסלול…", "Remove product access…"), "platform-admin-remove",
+        () => actions.remove(person, selectedProduct));
+      remove.disabled = self;
+      controls.push(remove);
+    }
+    if (deletions) {
+      const protect = person.deletionProtected === true
+        ? protectedAccountDeletionMessage(language)
+        : self ? t("אי אפשר למחוק את החשבון שממנו אתם מנהלים", "You cannot delete your own administrator account here") : "";
+      const remove = control(t("מחיקת החשבון לצמיתות", "Delete account permanently"), "platform-admin-delete",
+        () => { if (!remove.disabled) deletions.open(person); });
+      remove.setAttribute("aria-label", t("מחיקת חשבון לצמיתות: ", "Permanently delete account: ") + person.email);
+      remove.disabled = self || person.deletionProtected === true;
+      if (protect) {
+        remove.title = protect;
+        remove.setAttribute("aria-description", protect);
+        controls.push(element("p", protect));
+      }
+      controls.push(remove);
+    }
+    if (controls.length) content.push(sensitive(...controls));
+    openDrawer(t("פרטי חשבון", "Account details"), content, t("חזרה לחשבונות", "Back to accounts"));
+  }
+
   function personCard(person) {
+    const founder = person.role === "admin";
+    const exempt = person.billingExempt === true || (person.products.host?.role === "admin" && person.products.host?.state === "active");
+    const estimate = monthlyEstimate(person.products[selectedProduct]);
+    const total = person.identityStatus !== "verified" ? unavailable()
+      : exempt ? (directory ? t("ללא עלות", "Free") : t("ללא עלות · מייסד", "Free · Founder"))
+      : amount(selectedProduct === "all" ? monthlyTotal(person.products, language)
+        : formatMoney(estimate?.monthlyCents, estimate?.currency, language));
+    if (directory) {
+      const role = element("span", copy(planRoleName(person.role, language)), "directory-role");
+      if (founder) {
+        role.classList.add("directory-founder");
+        role.prepend(directoryIcon("admin"));
+      }
+      const access = person.identityStatus !== "verified" ? [] :
+        visibleProductIds.filter(id => founder || person.products[id]?.state === "active").reverse();
+      const price = element("bdi", total, "platform-admin-person-price");
+      const row = drawerRow("platform-admin-person platform-admin-person-summary",
+        () => openAccount(person, founder, exempt, total, role), identityLabel(person), role, badges(access), price);
+      if (person.deletionProtected === true) row.setAttribute("aria-description", protectedAccountDeletionMessage(language));
+      return row;
+    }
     const card = element("details", null, "platform-admin-person");
     const summary = element("summary", null, "platform-admin-person-summary");
-    const deletionProtection = deletions && person.deletionProtected === true
-      ? protectedAccountDeletionMessage(language)
-      : null;
     const avatar = element(
       "span",
       (person.name || person.email)
@@ -491,15 +920,6 @@ export function createPlatformAdminDirectory({
       "platform-admin-role",
     );
     badge.dataset.role = person.role;
-    const exempt = person.billingExempt === true || (person.products.host?.role === "admin" && person.products.host?.state === "active");
-    const total = exempt ? t("ללא עלות · מייסד", "Free · Founder") :
-      selectedProduct === "all"
-        ? monthlyTotal(person.products, language)
-        : formatMoney(
-            monthlyEstimate(person.products[selectedProduct])?.monthlyCents,
-            monthlyEstimate(person.products[selectedProduct])?.currency,
-            language,
-          );
     const price = element("span", null, "platform-admin-person-price");
     const value = element(
       "strong",
@@ -509,55 +929,9 @@ export function createPlatformAdminDirectory({
     price.append(element("small", t("אומדן לחודש", "Monthly estimate")), value);
     const chevron = element("span", "⌄", "platform-admin-chevron");
     chevron.setAttribute("aria-hidden", "true");
-    summary.append(avatar, identity, badge, price);
-    if (deletions) {
-      const remove = element("button", null, "platform-admin-delete");
-      remove.type = "button";
-      const self = person.email.toLowerCase() === user.email?.toLowerCase();
-      remove.disabled = self || Boolean(deletionProtection);
-      remove.setAttribute("aria-label", t("מחיקת חשבון לצמיתות: ", "Permanently delete account: ") + person.email);
-      if (deletionProtection) {
-        remove.setAttribute("aria-description", deletionProtection);
-        summary.setAttribute("aria-description", deletionProtection);
-      }
-      remove.title = deletionProtection ?? (self ? t("אי אפשר למחוק את החשבון שממנו אתם מנהלים", "You cannot delete your own administrator account here") : t("מחיקת חשבון לצמיתות", "Permanently delete account"));
-      remove.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';
-      remove.addEventListener("click", event => {event.preventDefault();event.stopPropagation();if (!remove.disabled) deletions.open(person);});
-      summary.append(remove);
-    }
-    summary.append(chevron);
-    card.append(summary);
+    summary.append(avatar, identity, badge, price, chevron);
     const content = element("div", null, "platform-admin-person-content");
-    if (deletionProtection) content.append(element("p", deletionProtection));
-    card.append(content);
-    if (actions) {
-      const controls = element("div", null, "platform-admin-person-actions");
-      if (person.role === "admin")
-        controls.append(
-          element(
-            "small",
-            t(
-              "הרשאות מנהלים מוגנות מפעולות למסלול יחיד.",
-              "Administrator roles are protected from single-product actions.",
-            ),
-          ),
-        );
-      else {
-        const remove = element(
-          "button",
-          t("הסרה ממסלול…", "Remove product access…"),
-          "platform-admin-remove",
-        );
-        remove.type = "button";
-        remove.disabled =
-          person.email.toLowerCase() === user.email?.toLowerCase();
-        remove.addEventListener("click", () =>
-          actions.remove(person, selectedProduct),
-        );
-        controls.append(remove);
-      }
-      content.append(controls);
-    }
+    card.append(summary, content);
     if (person.identityStatus !== "verified") {
       content.append(
         element(
@@ -651,6 +1025,7 @@ export function createPlatformAdminDirectory({
   }
 
   function renderCounts(values = {}) {
+    if (directory) return directory.counts(values);
     counts.replaceChildren(
       ...[
         [t("מייסדים", "Founders"), values.admins,"owner"],
@@ -672,6 +1047,10 @@ export function createPlatformAdminDirectory({
 
   async function loadFinancials() {
     const epoch = ++financialGeneration;
+    if (directory) {
+      revenue.disabled = true;
+      revenueStatus.hidden = true;
+    }
     revenue.setAttribute("aria-busy", "true");
     revenueValue.textContent = t("לא זמין", "Unavailable");
     revenueValue.classList.add("platform-admin-unavailable");
@@ -693,14 +1072,17 @@ export function createPlatformAdminDirectory({
           )
           .join(" + ") || formatMoney(0, "USD", language);
       const policyReady = data.billingPolicy === "subscription-owners-v2";
+      if (directory) revenueStatus.hidden = Boolean(data.complete && policyReady && !data.unknownAccounts);
       revenueValue.textContent = data.complete && policyReady ? total : t("לא זמין", "Unavailable");
+      revenueValue.classList.toggle("directory-long", total.length > 10);
       revenueValue.classList.toggle("platform-admin-unavailable", !data.complete || !policyReady);
       revenueStatus.textContent = !policyReady
         ? t("אומדן ההכנסות ממתין לעדכון הפרדת בעלי מנויים ומשתמשי ארגון בשרת.", "The revenue estimate awaits the server update separating subscription owners from organization users.")
         : data.unknownAccounts
-        ? t(
-            `סכום ידוע: ${total}. חסרים נתונים עבור ${data.unknownAccounts} חשבונות.`,
-            `Known amount: ${total}. Data is missing for ${data.unknownAccounts} accounts.`,
+        ? format(
+            "סכום ידוע: {0}. חסרים נתונים עבור {1} חשבונות.",
+            "Known amount: {0}. Data is missing for {1} accounts.",
+            total, data.unknownAccounts,
           )
         : selectedProduct === "pay"
           ? t(
@@ -712,14 +1094,17 @@ export function createPlatformAdminDirectory({
               "Full-month estimate before tax for Host and Manager, matching the current filters. Pay revenue and collected payments are excluded.",
             );
     } catch {
+      if (directory && !closed && epoch === financialGeneration) revenueStatus.hidden = false;
       if (!closed && epoch === financialGeneration)
         revenueStatus.textContent = t(
           "אומדן ההכנסות אינו זמין כרגע. אפשר לנסות לרענן.",
           "The revenue estimate is currently unavailable. Try refreshing.",
         );
     } finally {
-      if (!closed && epoch === financialGeneration)
+      if (!closed && epoch === financialGeneration) {
+        if (directory) revenue.disabled = false;
         revenue.setAttribute("aria-busy", "false");
+      }
     }
   }
 
@@ -729,19 +1114,21 @@ export function createPlatformAdminDirectory({
     renderProductFilters();
     rows.classList.remove("platform-admin-organization-columns");
     organizationLabel.hidden=!organizationView();
-    createOrganization.hidden=!organizationView();
+    createOrganization.hidden=!organizationView() || !organizationActions;
     searchLabel.firstChild.textContent = selected === "organization-users" ? t("חיפוש חברי ארגון", "Search organization members") : organizationView() ? t("חיפוש ארגון", "Search organizations") : t("חיפוש חשבון", "Search accounts");
-    search.placeholder = selected === "organization-users" ? t("שם ארגון או כתובת אימייל", "Organization name or email address") : organizationView() ? t("שם ארגון", "Organization name") : t("שם או כתובת אימייל", "Name or email address");
+    if (!directory) search.placeholder = selected === "organization-users" ? t("שם ארגון או כתובת אימייל", "Organization name or email address") : organizationView() ? t("שם ארגון", "Organization name") : t("שם או כתובת אימייל", "Name or email address");
     hint.textContent=search.value.trim()?t("החיפוש מסנן את הרשימה בלבד; סיכום ההכנסות נשאר לפי המסלול והתפקיד שנבחרו.","Search filters the list only; revenue totals still follow the selected product and role."):t("הרחיבו כרטיס חשבון כדי לראות תוכניות ועלויות לפי מוצר.","Expand an account to see plans and costs by product.");
     refresh.disabled = true;
     if (!append) {
+      if (directory?.drawer.open) directory.drawer.close();
       rows.replaceChildren();
+      directory?.results();
       organizationItems = [];
       renderCounts();
       revenue.hidden = organizationView();
-      hint.hidden = organizationView();
+      hint.hidden = organizationView() || Boolean(directory && !search.value.trim());
       footnote.hidden = organizationView();
-      listToolbar.querySelector(".platform-admin-invite")?.toggleAttribute("hidden", organizationView());
+      if (invite) invite.hidden = organizationView();
       if (product === "all" && !organizationView()) void loadFinancials();
       else financialGeneration++;
       next = null;
@@ -787,6 +1174,7 @@ export function createPlatformAdminDirectory({
       rows.append(...data.items.map(personCard));
       next = data.nextCursor;
       more.hidden = !next;
+      directory?.results(data.counts?.[selected === "all" ? "total" : selected + "s"]);
       status.textContent = rows.childElementCount
         ? ""
         : t("לא נמצאו חשבונות.", "No accounts found.");
@@ -819,6 +1207,7 @@ export function createPlatformAdminDirectory({
   return {
     close() {
       closed = true;
+      if (directory?.drawer.open) directory.drawer.close();
       clearTimeout(searchTimer);directorySearch.clear();organizationActions?.destroy();organizationDeletion?.destroy();
       generation++;
       financialGeneration++;

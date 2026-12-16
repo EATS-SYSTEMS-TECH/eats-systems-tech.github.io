@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { usePayDirectoryFixture } from "./platform-pay-fixture.mjs";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 const administrator = {
@@ -13,6 +14,7 @@ const email = "reception@example.test";
 
 async function setup(browser, origin, language = "en") {
   const fixture = await scenario(browser, administrator);
+  await usePayDirectoryFixture(fixture.page);
   const access = {
     state: "active",
     personalRole: null,
@@ -61,7 +63,7 @@ async function setup(browser, origin, language = "en") {
   };
 }
 
-test("personal Pay User grants and revokes stay separate from organization membership in both languages", async (t) => {
+test("Pay-enabled fixture: personal Pay User grants and revokes stay separate from organization membership in both languages", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["en", "he"]) {
     const fixture = await setup(browser, origin, language);
@@ -92,6 +94,7 @@ test("personal Pay User grants and revokes stay separate from organization membe
       await page.locator(".platform-admin-access").innerText(),
       /Organization access|גישה דרך ארגון/,
     );
+    await page.keyboard.press("Escape");
     await page.locator(".platform-admin-invite").click();
     const modal = page.locator(".platform-access-dialog");
     await modal.locator("input[name=email]").fill(email);
@@ -129,8 +132,9 @@ test("personal Pay User grants and revokes stay separate from organization membe
     await page.locator(".platform-admin-person-summary").click();
     assert.match(
       await page.locator(".platform-admin-access").innerText(),
-      /Pay User/,
+      /WIFIGATE Pay\s+(User|משתמש)/,
     );
+    await page.locator(".directory-sensitive summary").click();
     await page.locator(".platform-admin-remove").click();
     assert.equal(
       await modal.locator("select[name=scope]").inputValue(),
@@ -158,7 +162,7 @@ test("personal Pay User grants and revokes stay separate from organization membe
   }
 });
 
-test("personal Pay access never reports success for denied, conflicting, unavailable or incomplete responses", async (t) => {
+test("Pay-enabled fixture: personal Pay access never reports success for denied, conflicting, unavailable or incomplete responses", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const response of [
     { status: 403, json: { error: { code: "TOTP_REQUIRED" } } },
@@ -211,7 +215,7 @@ test("personal Pay access never reports success for denied, conflicting, unavail
   }
 });
 
-test("a full Pay removal remains an explicit separate choice and the Pay role guide does not promise a subscription", async (t) => {
+test("Pay-enabled fixture: a full Pay removal remains an explicit separate choice and the Pay role guide does not promise a subscription", async (t) => {
   const { origin, browser } = await startSite(t);
   const fixture = await setup(browser, origin);
   t.after(() => fixture.context.close());
@@ -231,6 +235,7 @@ test("a full Pay removal remains an explicit separate choice and the Pay role gu
     },
   );
   await fixture.page.locator(".platform-admin-person-summary").click();
+  await fixture.page.locator(".directory-sensitive summary").click();
   await fixture.page.locator(".platform-admin-remove").click();
   const modal = fixture.page.locator(".platform-access-dialog");
   await modal.locator("select[name=scope]").selectOption("all");
@@ -240,6 +245,7 @@ test("a full Pay removal remains an explicit separate choice and the Pay role gu
   await fixture.page.evaluate(async () =>
     (await import("/js/role-guide.js")).openRoleGuide({
       product: "pay",
+      productOptions: ["pay"],
       language: "en",
     }),
   );

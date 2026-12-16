@@ -1,4 +1,4 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { previewPlatformAccountDeletion, deletePlatformAccount } from "./api/index.js";
 
 const primaryFounderDeletionForbidden = "PRIMARY_FOUNDER_DELETION_FORBIDDEN";
@@ -91,7 +91,10 @@ export function createPlatformAccountDeletion({user, language, ensureRecent, onC
           return;
         }
         preview = value;
-        impact.textContent = t(`ארגונים שייסגרו: ${value.closingOrganizations.length}. חברויות שיוסרו: ${value.memberships}. מערכות אישיות שיוסרו: ${value.mySystems ?? 0}.`, `Organizations closing: ${value.closingOrganizations.length}. Memberships removed: ${value.memberships}. Personal systems removed: ${value.mySystems ?? 0}.`);
+        impact.textContent = workspaceFormat(language,
+          `ארגונים שייסגרו: ${value.closingOrganizations.length}. חברויות שיוסרו: ${value.memberships}. מערכות אישיות שיוסרו: ${value.mySystems ?? 0}.`,
+          "Organizations closing: {0}. Memberships removed: {1}. Personal systems removed: {2}.",
+          value.closingOrganizations.length, value.memberships, value.mySystems ?? 0);
         feedback.textContent = "";
       }).catch(showFailure).finally(() => { if (live()) {modal.setAttribute("aria-busy","false");update();} });
     },

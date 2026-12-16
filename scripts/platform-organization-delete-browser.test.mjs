@@ -63,15 +63,17 @@ test("organization deletion confirms the exact target, preserves failures and re
           site.origin + "/dashboard/platform/?lang=" + language,
         );
         await f.page.locator('[data-role="organizations"]').click();
+        await f.page.locator(".platform-admin-organization").click();
+        await f.page.locator(".directory-sensitive summary").click();
         const remove = f.page.getByRole("button", {
           name:
             (he ? "מחיקת ארגון: " : "Delete organization: ") +
             "Test organization",
           exact: true,
         });
-        assert.equal(await remove.evaluate(el=>getComputedStyle(el).color), "rgb(180, 35, 24)");
+        assert.equal(await remove.evaluate(el=>getComputedStyle(el).color), "rgb(188, 53, 75)");
         await remove.click();
-        let dialog = f.page.locator("dialog[open]");
+        let dialog = f.page.locator("dialog.platform-account-delete-dialog[open]");
         const submit = dialog.locator('button[type="submit"]');
         assert.equal(await submit.isDisabled(), true);
         await dialog.locator('input[name="confirmName"]').fill("Wrong");
@@ -81,7 +83,7 @@ test("organization deletion confirms the exact target, preserves failures and re
           .click();
         assert.equal(writes.length, 0);
         await remove.click();
-        dialog = f.page.locator("dialog[open]");
+        dialog = f.page.locator("dialog.platform-account-delete-dialog[open]");
         await dialog
           .locator('input[name="confirmName"]')
           .fill("Test organization");

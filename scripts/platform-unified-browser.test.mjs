@@ -37,37 +37,31 @@ test("central management shows product filters before the list and keeps the org
     await page.goto(origin + "/dashboard/platform/?product=manager" + (language === "he" ? "&lang=he" : ""));
     const root = page.locator("#platform-admin-management");
     await page.locator('#platform-admin-management[aria-busy="false"]').waitFor();
-    assert.deepEqual(await root.locator(".platform-admin-counts strong").allTextContents(), ["1", "2", "3"]);
-    const products = root.locator(".platform-admin-products");
-    const list = root.locator(".platform-admin-workbench");
+    assert.deepEqual(await root.locator(".founder-metric[data-role] strong").allTextContents(), ["3", "1", "2"]);
+    const products = root.locator(".platform-admin-product-select");
+    const list = root.locator(".directory-rows");
     assert.ok((await products.boundingBox()).y < (await list.boundingBox()).y);
 
     // The profile can list an entitled Pay plan. Its workspace is closed, so a
     // Pay count from the directory must not create a selectable product here.
-    const filters = products.locator("button[data-product]");
-    assert.deepEqual(await filters.evaluateAll(nodes => nodes.map(n => n.dataset.product)), ["host", "manager"]);
-    assert.deepEqual(await filters.locator(".platform-admin-product-count").allTextContents(), ["2", "3"]);
-    assert.equal(await products.locator('[data-product="manager"]').getAttribute("aria-pressed"), "true");
-    assert.equal(await products.locator('[data-product="host"]').getAttribute("aria-pressed"), "false");
-    const [host, manager] = await Promise.all([filters.nth(0).boundingBox(), filters.nth(1).boundingBox()]);
-    if (width > 600) {
-      assert.ok(host.x + host.width <= manager.x, "Host precedes Manager from the left in both directions");
-    } else {
-      assert.ok(host.y + host.height <= manager.y, "Product filters stack on narrow screens");
-    }
+    const filters = products.locator("option:not([value=all])");
+    assert.deepEqual(await filters.evaluateAll(nodes => nodes.map(n => n.value)), ["host", "manager"]);
+    assert.deepEqual(await filters.allTextContents(), ["WIFIGATE Host · 2", "WIFIGATE Manager · 3"]);
+    assert.equal(await products.inputValue(), "manager");
+    const selector = await products.boundingBox();
+    assert.ok(selector.x >= 0 && selector.x + selector.width <= width);
 
     const orgFilter = root.locator('[data-role="organizations"]');
     await orgFilter.click();
     for (const [index, product] of ["manager", "host", "manager"].entries()) {
-      const filter = products.locator(`button[data-product="${product}"]`);
-      if (index) await filter.click();
-      await root.getByRole("heading", { name: "Example " + product, exact: true }).waitFor();
+      if (index) await products.selectOption(product);
+      await root.locator(".platform-admin-organization").getByText("Example " + product, { exact: true }).waitFor();
       assert.equal(await root.locator(".platform-admin-organization").count(), 1);
       assert.equal(await root.locator(".platform-admin-revenue").isVisible(), false);
-      assert.equal(await filter.getAttribute("aria-pressed"), "true");
+      assert.equal(await products.inputValue(), product);
       assert.equal(await orgFilter.getAttribute("aria-pressed"), "true");
       // Founder status is platform-wide, not a role granted by a product.
-      assert.equal(await root.locator('[data-role="admin"]').innerText(), language === "he" ? "מייסדים" : "Founders");
+      assert.equal(await root.locator('[data-role="admin"] .founder-caption').innerText(), language === "he" ? "מייסדים" : "Founders");
     }
     assert.deepEqual(requests, ["manager", "host", "manager"]);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -99,7 +93,8 @@ test("legacy Host and Manager links keep the requested product and locale in cen
     assert.equal(destination.searchParams.get("product"), product);
     assert.equal(destination.searchParams.get("lang")?.toLowerCase() ?? "en", language);
     assert.equal(destination.searchParams.has("view"), false);
-    await page.locator(`#platform-admin-management button[data-product="${product}"][aria-pressed="true"]`).waitFor();
+    await page.locator("#platform-admin-management .platform-admin-product-select").waitFor();
+    assert.equal(await page.locator(".platform-admin-product-select").inputValue(), product);
     assert.equal(await page.locator("html").getAttribute("lang"), language === "pt-br" ? "pt-BR" : language);
   }
   assert.deepEqual(errors, []);
@@ -138,7 +133,7 @@ test("legacy management links cannot grant platform access or bypass founder ver
         if (state.platformRole) {
           await page.locator("#platform-security #verify-session").waitFor();
         } else {
-          await page.locator("#platform-status").filter({ hasText: "This page is available to Founders only." }).waitFor();
+          await page.locator("#platform-status").filter({ hasText: "This page is for WIFIGATE Founders only." }).waitFor();
         }
         assert.equal(await page.locator("#platform-admin-management").isVisible(), false);
       }

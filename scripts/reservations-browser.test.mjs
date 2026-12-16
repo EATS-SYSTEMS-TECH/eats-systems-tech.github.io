@@ -369,34 +369,41 @@ test("a Founder opens Reservations from the separate admin tools and moves one",
   });
 
   await page.goto(origin + "/dashboard/");
-  const tools = page.getByRole("navigation", { name: "Founders only" });
+  const tools = page.locator("#home-founders");
+  await page.locator(".platform-admin-tools-toggle").click();
   const entry = tools.locator("#platform-reservations-entry");
   await entry.getByText("WIFIGATE Reservations").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
-  assert.deepEqual(await tools.locator("a").allTextContents(), ["WIFIGATE Reservations", "Platform management", "WIFIGATE Factory"]);
+  assert.deepEqual(await tools.locator("a").evaluateAll(links => links.map(link => link.pathname)), [
+    "/dashboard/reservations/", "/dashboard/platform/", "/dashboard/factory/",
+  ]);
   await tools.locator("#platform-management-entry").click();
   await page.locator("#platform-admin-management").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
   assert.equal(await tools.isHidden(), true);
   assert.equal(adminRequests, 0, "profile and platform management never preload reservations");
   await page.goto(origin + "/dashboard/");
+  await page.locator(".platform-admin-tools-toggle").click();
   await entry.click();
   await page.waitForURL(origin + "/dashboard/reservations/");
-  await page.getByRole("heading", { name: "WIFIGATE Reservations", level: 1 }).waitFor();
+  await page.getByRole("heading", { name: "Product reservations", level: 1 }).waitFor();
   const row = page.locator(".reservations-admin-row");
   await row.waitFor();
   assert.equal(
     await page.locator(".reservations-filters button[aria-pressed=true]").textContent(),
     "All9",
   );
-  await row.locator("summary").click();
-  await row.locator(".reservations-admin-form").waitFor();
-  await row.locator(".reservations-admin-photos img").waitFor();
-  await row.locator("select[name=status]").selectOption("contacted");
-  await row.locator("textarea[name=customerNote]").fill("We'll call on Sunday");
-  await row.locator("textarea[name=adminNote]").fill("Prefers mornings");
-  await row.getByRole("button", { name: "Save" }).click();
-  await row.getByText("Saved.").waitFor();
+  await row.click();
+  const drawer = page.getByRole("dialog", { name: new RegExp(current.id) });
+  await drawer.locator(".reservations-admin-form").waitFor();
+  await drawer.locator(".reservations-admin-photos img").waitFor();
+  assert.deepEqual(await drawer.locator("select[name=status] option").evaluateAll(options => options.map(o => o.value)),
+    ["new", "contacted", "confirmed", "cancelled"]);
+  await drawer.locator("select[name=status]").selectOption("contacted");
+  await drawer.locator("textarea[name=customerNote]").fill("We'll call on Sunday");
+  await drawer.locator("textarea[name=adminNote]").fill("Prefers mornings");
+  await drawer.getByRole("button", { name: "Save update" }).click();
+  await drawer.getByText("Saved.").waitFor();
   assert.deepEqual(posted, [
     {
       version: 1,
@@ -406,11 +413,16 @@ test("a Founder opens Reservations from the separate admin tools and moves one",
       trackingNumber: null,
     },
   ]);
-  await row.locator("summary .reservation-pill", { hasText: "Contacted" }).waitFor();
-  await row.getByText("fixture@example.test").first().waitFor();
+  await row.locator(".reservation-pill", { hasText: "Contacted" }).waitFor();
+  await drawer.locator(".order-history > summary").click();
+  await drawer.locator(".order-history").getByText("fixture@example.test").waitFor();
   assert.equal(await page.locator("[data-stage=new] b").textContent(),"1");
   assert.equal(await page.locator("[data-stage=contacted] b").textContent(),"2");
-  if(process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS)await page.locator(".reservations-admin").screenshot({path:process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS+"/detail-en-desktop.png"});
+  if (process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS)
+    await page.screenshot({ path: process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS + "/detail-en-desktop.png" });
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "hidden" });
+  assert.ok(await row.evaluate(node => node === document.activeElement));
 });
 
 test("a signed-in account without Founder access never loads reservations in the dashboard", async (t) => {
