@@ -22,7 +22,8 @@ export function monthlyEstimate(product) {
 
 export function formatMoney(amountCents, code, language) {
   if (!money(amountCents) || !currency(code)) return language === "he" ? "לא זמין" : "Unavailable";
-  return new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB", {
+  const locale = language === "he" ? "he-IL" : !language || language === "en" ? "en-GB" : language;
+  return new Intl.NumberFormat(locale, {
     style: "currency", currency: code,
   }).format(amountCents / 100);
 }

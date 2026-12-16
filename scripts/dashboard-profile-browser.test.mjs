@@ -31,7 +31,7 @@ test("regular profiles and product switchers use the same access on each refresh
       page.setDefaultTimeout(8000);
       await page.goto(origin + `/dashboard/?lang=${language}&product=host`);
       await waitForDashboardStartup(page);
-      const accessLabel = language === "he" ? "גישה פעילה למוצרים" : "Active product access";
+      const accessLabel = language === "he" ? "מוצרים" : "Products";
       const access = page.locator("#profile-details > div").filter({
         has: page.getByText(accessLabel, { exact: true }),
       });
@@ -53,10 +53,13 @@ test("regular profiles and product switchers use the same access on each refresh
       };
       await expectProducts(["manager"], "Manager");
       assert.equal(await page.locator(".dashboard-founder-tag, .platform-management-entry:visible").count(), 0);
-      assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
+      assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
       const manager = page.locator('.product-tile[data-product="manager"]');
       assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
-      assert.equal(await manager.locator(".profile-plan-pricing table").isVisible(), true);
+      assert.equal(await manager.locator(".home-quantities strong").first().innerText(), "1");
+      await page.locator("#home-costs").click();
+      assert.ok(await page.locator("#home-billing [data-plan=manager] table").isVisible());
+      await page.keyboard.press("Escape");
 
       await page.locator("[data-role-guide=open]").click();
       assert.deepEqual(
@@ -96,7 +99,7 @@ test("regular profiles and product switchers use the same access on each refresh
       assert.equal(await switcher.locator('[data-product-option="manager"]').getAttribute("aria-disabled"), "true");
       assert.equal(await manager.locator(".profile-plan-footer button.product-open").isDisabled(), true);
       assert.equal(await manager.locator(".product-recovery button").isVisible(), true);
-      assert.equal(await page.locator(".profile-subscription-total").isVisible(), false);
+      assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
       assert.deepEqual(fixture.errors, []);
     });
   }
@@ -113,7 +116,9 @@ test("Factory-only profiles keep the keyboard-accessible Profile link without an
   await page.goto(origin + "/dashboard/");
   await waitForDashboardStartup(page);
   assert.equal(await page.locator("#profile-factory").isVisible(), true);
+  await page.locator("#home-profile").click();
   assert.equal(await page.locator("#platform-account-panel").isVisible(), true);
+  await page.keyboard.press("Escape");
   assert.equal(await page.locator("#profile-subscriptions").isVisible(), false);
   assert.equal(await page.locator("#product-grid .product-tile").count(), 0);
   assert.equal(await page.locator(".dashboard-founder-tag").count(), 0);
@@ -135,7 +140,7 @@ test("Factory-only profiles keep the keyboard-accessible Profile link without an
   assert.deepEqual(fixture.errors, []);
 });
 
-test("profile and Manager share one header and identify the current page in both menus", async (t) => {
+test("profile and Manager identify the current page in both menus beside the brand", async (t) => {
   const { browser, origin } = await startSite(t);
   for (const [language, width] of [["he", 320], ["en", 1440]]) {
     await t.test(`${language} at ${width}px`, async (t) => {
@@ -164,9 +169,11 @@ test("profile and Manager share one header and identify the current page in both
       const profile = language === "he" ? "הפרופיל שלי" : "My profile";
       const current = language === "he" ? "אתם כאן" : "You are here";
       const header = page.locator(".platform-header");
-      const appearance = () => header.evaluate((element) => {
-        const style = getComputedStyle(element);
-        return [element.offsetHeight, style.padding, style.border, style.borderRadius, style.boxShadow, style.color];
+      const checkHeader = () => header.evaluate((element) => {
+        const brand = element.querySelector(".brand img").getBoundingClientRect();
+        const button = element.querySelector("#product-switcher-button").getBoundingClientRect();
+        const gap = document.documentElement.dir === "rtl" ? brand.left - button.right : button.left - brand.right;
+        return gap >= 0 && gap <= 60 && Math.abs(brand.top + brand.height / 2 - button.top - button.height / 2) <= 2;
       });
       const currentMarker = page.locator(".product-switcher__current");
       await page.goto(origin + "/dashboard/" + query);
@@ -175,10 +182,9 @@ test("profile and Manager share one header and identify the current page in both
       const overview = await managerCard.locator(".profile-plan-overview").boundingBox();
       const pricing = await managerCard.locator(".profile-plan-pricing").boundingBox();
       assert.ok(overview && pricing);
-      if (width === 320) assert.ok(pricing.y >= overview.y + overview.height);
-      else if (isPageHidden("wifigate-host")) assert.ok(pricing.x >= overview.x + overview.width);
+      assert.ok(pricing.y >= overview.y + overview.height - 1, "The plan estimate follows its description");
       await page.locator("#product-switcher-button").click();
-      const profileAppearance = await appearance();
+      assert.ok(await checkHeader(), "dashboard switcher is beside the logo");
       assert.equal(await currentMarker.count(), 1);
       assert.equal(await page.locator(".product-switcher__all[aria-current=page] .product-switcher__current").innerText(), current);
       await page.keyboard.press("Escape");
@@ -191,7 +197,7 @@ test("profile and Manager share one header and identify the current page in both
       await page.waitForURL(origin + "/dashboard/manager/" + query);
       await waitForDashboardStartup(page);
       await page.locator("#product-switcher-button").click();
-      assert.deepEqual(await appearance(), profileAppearance);
+      assert.ok(await checkHeader(), "Manager switcher is beside the logo");
       assert.equal(await page.locator("#product-switcher-list [data-product-option]").count(), 1);
       assert.equal(await currentMarker.count(), 1);
       assert.equal(await page.locator("[data-product-option=manager][aria-selected=true] .product-switcher__current").innerText(), current);
@@ -222,14 +228,15 @@ test("product-only access does not give an account the Founder role", async (t) 
       const page = fixture.page;
       await page.goto(origin + "/dashboard/" + (language === "he" ? "?lang=he" : ""));
       const details = page.locator("#profile-details");
+      await page.locator("#home-profile").click();
       const accountRole = product === "pay"
-        ? (language === "he" ? "חשבון ללא מנוי פעיל" : "Account without an active subscription")
+        ? (language === "he" ? "ללא מנוי פעיל" : "No active subscription")
         : (language === "he" ? "משתמש" : "User");
       await details.getByText(accountRole, { exact: true }).waitFor();
       assert.equal(await details.getByText(language === "he" ? "מייסד" : "Founder", { exact: true }).count(), 0);
-      assert.equal(await details.locator("dt").first().textContent(), language === "he" ? "תפקיד בחשבון WIFIGATE" : "WIFIGATE account role");
+      assert.equal(await details.locator("dt").first().textContent(), language === "he" ? "תפקיד בחשבון" : "Account role");
       assert.equal(await details.getByText(accountRole, { exact: true }).getAttribute("dir"), "auto");
-      const subscriptions = details.locator('div').filter({has:page.getByText(language === "he" ? "גישה פעילה למוצרים" : "Active product access",{exact:true})});
+      const subscriptions = details.locator('div').filter({has:page.getByText(language === "he" ? "מוצרים" : "Products",{exact:true})});
       assert.equal(await subscriptions.locator('dd').innerText(), {host:'Host',pay:'Pay',manager:'Manager'}[product]);
       assert.deepEqual(await page.locator("#product-grid .product-tile").evaluateAll((cards) => cards.map((card) => card.dataset.product)), [product]);
       assert.equal(await page.locator(".platform-management-entry:visible").count(), 0);
@@ -240,9 +247,8 @@ test("product-only access does not give an account the Founder role", async (t) 
   }
 });
 
-test("each live dashboard shares a flag selector and profile entry into My profile", async (t) => {
+test("each dashboard offers localized language and account menus and opens the personal profile", async (t) => {
   const { origin, browser } = await startSite(t);
-  const chromeReference = new Map();
   async function reveal(page) {
     await page.waitForFunction(() => document.querySelector(
       "#dashboard-loading-progress, #manager-loading-progress, #host-loading-progress",
@@ -316,43 +322,47 @@ test("each live dashboard shares a flag selector and profile entry into My profi
               product === "host" ? ".host-topbar" : ".platform-header",
             );
             assert.equal(await header.locator("a.brand").isVisible(), true);
-            const chrome = await header.evaluate((el) => {
-              const style = getComputedStyle(el), box = el.getBoundingClientRect();
-              const pill = el.querySelector("#product-switcher-button"), pillStyle = getComputedStyle(pill), pillBox = pill.getBoundingClientRect();
-              return { width: Math.round(box.width), height: Math.round(box.height), radius: style.borderRadius, padding: style.padding, pillWidth: Math.round(pillBox.width), pillHeight: Math.round(pillBox.height), pillBackground: pillStyle.backgroundColor, pillBorder: pillStyle.borderColor };
-            });
-            const chromeKey = `${language}-${width}`;
-            const website = header.getByRole("link", {name: language === "he" ? "אתר WIFIGATE" : "WIFIGATE Website", exact: true});
+            const website = header.locator("a.dashboard-website-link");
             assert.equal(await website.count(),1);
+            assert.equal(await website.getAttribute("aria-label"), language === "he" ? "אתר WIFIGATE" : "WIFIGATE Website");
             assert.equal(await website.getAttribute("href"),language === "he" ? "/he/" : "/");
-            assert.equal(await website.isVisible(),true);
-            const websiteBox = await website.boundingBox();
-            assert.ok(websiteBox.width >= 44 && websiteBox.height >= 44);
-            const headerControls = [website,header.locator('.platform-language__button'),header.locator('.dashboard-profile-button')];
+            const websiteVisible = product !== "manager" || width > 550;
+            assert.equal(await website.isVisible(), websiteVisible);
+            const headerControls = [header.locator('.platform-language__button'), header.locator('.dashboard-profile-button')];
+            if (websiteVisible) headerControls.push(website);
+            if (!product) headerControls.push(header.locator(".role-guide-trigger"));
             const controlBoxes = await Promise.all(headerControls.map(control=>control.boundingBox()));
+            assert.ok(controlBoxes.every(b => b && b.width >= 44 && b.height >= 44));
             for(let i=0;i<controlBoxes.length;i++)for(let j=i+1;j<controlBoxes.length;j++){
               const a=controlBoxes[i],b=controlBoxes[j];
               assert.ok(a.x+a.width<=b.x+1 || b.x+b.width<=a.x+1 || a.y+a.height<=b.y+1 || b.y+b.height<=a.y+1,'website, language and profile controls do not overlap');
             }
-            if (!chromeReference.has(chromeKey)) chromeReference.set(chromeKey, chrome);
-            else assert.deepEqual(chrome, chromeReference.get(chromeKey), `${product || "profile"} shares dashboard chrome dimensions and styling`);
-
-            if (!product && width >= 651) {
+            if (!product) {
+              const headerBox = await header.boundingBox();
+              assert.equal(headerBox.height, width <= 740 ? 62 : 74);
+              assert.ok(Math.abs(headerBox.width - await page.evaluate(() => document.documentElement.clientWidth)) <= 1);
               const switcher = header.locator("#product-switcher-button");
               await switcher.click();
               const switcherBox = await switcher.boundingBox();
               const menuBox = await page.locator(".product-switcher__popover").boundingBox();
-              assert.equal(switcherBox.width, menuBox.width);
-              assert.ok(Math.abs(switcherBox.x - menuBox.x) < 1);
+              assert.ok(menuBox.x >= 0 && menuBox.x + menuBox.width <= width);
+              assert.ok(menuBox.y >= switcherBox.y + switcherBox.height - 1);
+              assert.ok(menuBox.x <= switcherBox.x && menuBox.x + menuBox.width >= switcherBox.x + switcherBox.width);
               await page.keyboard.press("Escape");
             }
             const flag = header.locator(".platform-language__button");
-            assert.equal(await flag.innerText(), "");
-            assert.equal(await flag.locator("img").isVisible(), true);
-            const flagButtonBox = await flag.boundingBox();
-            const flagImageBox = await flag.locator("img").boundingBox();
-            assert.ok(Math.abs(flagButtonBox.x + flagButtonBox.width / 2 - flagImageBox.x - flagImageBox.width / 2) < 1);
-            assert.ok(Math.abs(flagButtonBox.y + flagButtonBox.height / 2 - flagImageBox.y - flagImageBox.height / 2) < 1);
+            if (product) {
+              assert.equal(await flag.innerText(), "");
+              assert.equal(await flag.locator("img").isVisible(), true);
+              const flagButtonBox = await flag.boundingBox();
+              const flagImageBox = await flag.locator("img").boundingBox();
+              assert.ok(Math.abs(flagButtonBox.x + flagButtonBox.width / 2 - flagImageBox.x - flagImageBox.width / 2) < 1);
+              assert.ok(Math.abs(flagButtonBox.y + flagButtonBox.height / 2 - flagImageBox.y - flagImageBox.height / 2) < 1);
+            } else {
+              assert.equal(await flag.locator(".home-language-name").isVisible(), width > 740);
+              assert.equal(await flag.innerText(), width > 740 ? (language === "he" ? "עברית" : "English") : "");
+              if (width <= 740) assert.notEqual(await flag.evaluate(el => getComputedStyle(el, "::before").maskImage), "none");
+            }
             assert.match(
               await flag.getAttribute("aria-label"),
               language === "he" ? /עברית/ : /English/,
@@ -369,12 +379,13 @@ test("each live dashboard shares a flag selector and profile entry into My profi
             );
             await page.keyboard.press("Escape");
             const profile = header.locator(".dashboard-profile-button");
-            assert.deepEqual(
-              await profile
-                .boundingBox()
-                .then(({ width, height }) => [width, height]),
-              [44, 44],
-            );
+            if (!product) {
+              assert.equal(await profile.locator(".home-account-initials").isVisible(), true);
+              assert.equal(await profile.locator(".home-account-name").textContent(), "Fixture User");
+              assert.equal(await profile.locator(".home-account-name").isVisible(), width > 930);
+            } else {
+              assert.deepEqual(await profile.boundingBox().then(({ width, height }) => [width, height]), [44, 44]);
+            }
             await profile.click();
             const panel = header.locator(".dashboard-profile-panel");
             const founder = language === "he" ? "מייסד" : "Founder";
@@ -427,20 +438,24 @@ test("each live dashboard shares a flag selector and profile entry into My profi
                 path: `${process.env.DASHBOARD_PREVIEW_DIR}/shared-header-${product || "profile"}-${language}-${width}.png`,
                 fullPage: true,
               });
-            await Promise.all([
-              page.waitForEvent("framenavigated", frame => frame === page.mainFrame()),
-              panel.locator("a.dashboard-profile-identity").click(),
-            ]);
-            await page.waitForURL(origin + "/dashboard/" + query);
-            await reveal(page);
+            if (product) {
+              await Promise.all([
+                page.waitForEvent("framenavigated", frame => frame === page.mainFrame()),
+                panel.locator("a.dashboard-profile-identity").click(),
+              ]);
+              await page.waitForURL(origin + "/dashboard/" + query);
+              await reveal(page);
+            } else {
+              await panel.locator("a.dashboard-profile-identity").click();
+              await page.locator("#home-account[open]").waitFor();
+            }
+            if (product) await page.locator("#home-profile").click();
+            await page.locator("#home-account[open]").getByRole("heading", {
+              name: language === "he" ? "פרטים אישיים ואבטחה" : "Personal details and security",
+              exact: true,
+            }).waitFor();
             await page
-              .getByRole("heading", {
-                name: language === "he" ? "הפרופיל שלי" : "My profile",
-                exact: true,
-              })
-              .waitFor();
-            await page
-              .locator("#profile-details")
+              .locator("#platform-account-panel")
               .getByText("fixture@example.test", { exact: true })
               .waitFor();
             assert.equal(
@@ -450,7 +465,7 @@ test("each live dashboard shares a flag selector and profile entry into My profi
             const details = page.locator("#profile-details");
             assert.equal(await details.getByText(founder, { exact: true }).count(), 1);
             assert.equal(await details.getByText(language === "he" ? "משתמש" : "User", { exact: true }).count(), 0);
-            const email = details.getByText("fixture@example.test", { exact: true });
+            const email = page.locator("#account-email");
             assert.deepEqual(
               await email.evaluate((el) => ({
                 align: getComputedStyle(el).textAlign,
@@ -461,8 +476,10 @@ test("each live dashboard shares a flag selector and profile entry into My profi
             assert.match(await details.innerText(), /2024/);
             assert.match(
               await details.innerText(),
-              language === "he" ? /לא זמין כרגע/ : /Not available/,
+              language === "he" ? /לא זמין כעת/ : /Unavailable now/,
             );
+            await page.keyboard.press("Escape");
+            await page.locator("#home-costs").click();
             const subscriptions = page.locator("#profile-subscriptions");
             assert.equal(
               await subscriptions.getAttribute("data-billing-mode"),
@@ -474,27 +491,28 @@ test("each live dashboard shares a flag selector and profile entry into My profi
             );
             for (const productId of ["host", "pay", "manager"]) {
               const card = subscriptions.locator(`[data-product="${productId}"]`);
+              const detail = page.locator(`#home-billing [data-plan="${productId}"]`);
               assert.equal(await card.locator(".product-state").count(), 1);
-              assert.equal(await card.locator(".profile-product-role").count(), 1);
+              assert.equal(await detail.locator(".profile-product-role").count(), 1);
               assert.equal(await card.locator(".profile-product-billing").count(), 1);
               assert.deepEqual(
-                await card.locator("[data-personal-count]").allTextContents(),
+                await detail.locator("[data-personal-count]").allTextContents(),
                 productId === "host" ? ["16", "2", "1"]
                   : productId === "manager" ? ["26", "4", "2"]
                   : [],
               );
-              assert.equal(await card.locator('[data-personal-count="groups"]').count(), 0);
+              assert.equal(await detail.locator('[data-personal-count="groups"]').count(), 0);
               if (productId !== "pay") {
-                assert.equal(await card.locator('.info-tip__button').count(), 3);
-                const icons = await card.locator('.info-tip__button').evaluateAll(buttons => buttons.map(button => ({x:button.getBoundingClientRect().x, center:button.getBoundingClientRect().y + button.getBoundingClientRect().height / 2, rowCenter:button.closest('tr').getBoundingClientRect().y + button.closest('tr').getBoundingClientRect().height / 2})));
+                assert.equal(await detail.locator('.info-tip__button').count(), 3);
+                const icons = await detail.locator('.info-tip__button').evaluateAll(buttons => buttons.map(button => ({x:button.getBoundingClientRect().x, center:button.getBoundingClientRect().y + button.getBoundingClientRect().height / 2, rowCenter:button.closest('tr').getBoundingClientRect().y + button.closest('tr').getBoundingClientRect().height / 2})));
                 for (const icon of icons) {
                   assert.ok(Math.abs(icon.x - icons[0].x) < 0.5);
                   assert.ok(Math.abs(icon.center - icon.rowCenter) < 1);
                 }
-                assert.equal(await card.locator('thead th').count(), 4);
-                assert.equal(await card.locator('h3 .info-tip').count(), 0);
+                assert.equal(await detail.locator('thead th').count(), 4);
+                assert.equal(await detail.locator('h3 .info-tip').count(), 0);
                 for (const key of ['gates', 'dualControls', 'organizations']) {
-                  const tip = card.locator(`[data-cost-info="${key}"]`);
+                  const tip = detail.locator(`[data-cost-info="${key}"]`);
                   const info = tip.locator('button');
                   assert.equal(await info.locator('svg').count(), 1);
                   assert.equal(await info.innerText(), '');
@@ -509,7 +527,7 @@ test("each live dashboard shares a flag selector and profile entry into My profi
                   assert.ok(box.x >= 0 && box.x + box.width <= width);
                   if (process.env.DASHBOARD_PREVIEW_DIR && !product && key === 'dualControls') await page.screenshot({path:`${process.env.DASHBOARD_PREVIEW_DIR}/row-tooltip-${productId}-${language}-${width}.png`});
                   if (width === 320) {
-                    await card.locator('.product-state').tap();
+                    await detail.locator('h3').tap();
                     assert.equal(await bubble.isVisible(), false);
                     await info.tap();
                     assert.equal(await bubble.isVisible(), true);
@@ -520,10 +538,10 @@ test("each live dashboard shares a flag selector and profile entry into My profi
               }
               const actionCount = productId === "host" && isPageHidden("wifigate-host") ? 2 : 3;
               const disabledCount = productId === "pay" ? 1 : 0;
-              assert.equal(await card.locator(".product-actions a").count(), actionCount - disabledCount);
-              assert.equal(await card.locator(".product-actions > *").count(), actionCount);
+              const actions = card.locator("a, .product-open").or(detail.locator(".product-actions > *"));
+              assert.equal(await actions.count(), actionCount);
               assert.equal(await card.locator(".product-actions > button:disabled").count(), disabledCount);
-              assert.equal(await card.locator("[data-personal-cost]").count(), productId === "pay" ? 0 : 3);
+              assert.equal(await detail.locator("[data-personal-cost]").count(), productId === "pay" ? 0 : 3);
               const launch = ".profile-plan-footer > :only-child";
               assert.equal(await card.locator(launch).textContent(), language === "he" ? "פתיחה" : "Open");
             }
@@ -533,7 +551,7 @@ test("each live dashboard shares a flag selector and profile entry into My profi
             assert.equal(await subscriptions.locator('[data-product="manager"] [data-subscription-value="monthly"]').innerText(), free);
             assert.equal(await subscriptions.locator('[data-product="pay"] [data-subscription-value="monthly"]').count(), 0);
             assert.match(await subscriptions.locator('[data-subscription-value="revenue"]').innerText(), /125\.50/);
-            assert.ok((await page.locator('#profile-subscription-total').innerText()).includes(free));
+            assert.match(await page.locator('#profile-subscription-total').innerText(), /0\.00/);
             await page.mouse.move(0, 0);
             await page.keyboard.press("Escape");
             if (process.env.DASHBOARD_PREVIEW_DIR)
@@ -568,13 +586,13 @@ test("Founders see Manager, Pay and Host in order on phones, tablets and desktop
       for (const [index, title] of ["WIFIGATE Manager", "WIFIGATE Pay", "WIFIGATE Host"].entries()) {
         const card = cards.nth(index);
         assert.equal(await card.getByRole("heading", { name: title, exact: true }).isVisible(), true);
-        assert.equal(await card.locator(".profile-product-identity .product-icon svg").count(), 1);
-        assert.equal(await card.locator(".profile-product-header .product-state").isVisible(), true);
+        assert.ok(await card.locator(".home-illustration").isVisible());
+        assert.equal(await card.locator(".home-picture .product-state").isVisible(), true);
         assert.equal(await card.evaluate((el) => el.scrollWidth <= el.clientWidth), true);
       }
       assert.equal(await page.locator(".dashboard-founder-tag").isVisible(), true);
       const access = page.locator("#profile-details > div").filter({
-        has: page.getByText(language === "he" ? "גישה פעילה למוצרים" : "Active product access", { exact: true }),
+        has: page.getByText(language === "he" ? "מוצרים" : "Products", { exact: true }),
       });
       assert.equal(await access.locator("dd").innerText(), "Manager, Pay, Host");
       const pay = cards.nth(1);

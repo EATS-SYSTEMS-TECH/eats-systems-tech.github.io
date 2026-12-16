@@ -71,7 +71,13 @@ async function scenario(browser, origin, options = {}) {
   });
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
+  await page.clock.install();
   await page.goto(`${origin}${options.path ?? "/dashboard/"}`);
+  await page.waitForURL(url => url.pathname === "/dashboard/");
+  await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
+  await page.clock.fastForward(7000);
+  await page.locator("#home-profile").click();
+  assert.equal(await page.locator("dialog#home-account[open] #platform-account-panel").isVisible(), true);
   return { context, page, events, calls, errors };
 }
 
@@ -106,8 +112,8 @@ test("account deletion from the dashboard", async (t) => {
     const card = page.getByRole("region", { name: "Account deletion", exact: true });
     assert.equal(await card.getByRole("heading", { name: "Account deletion", exact: true }).isVisible(), true);
     assert.equal(await card.getByRole("button", { name: "Delete account", exact: true }).isVisible(), true);
-    assert.equal(await card.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(255, 242, 241)");
-    assert.match(await card.evaluate((node) => getComputedStyle(node, "::after").backgroundImage), /\/assets\/img\/dashboard\/account-deletion\.webp/);
+    assert.equal(await card.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(255, 243, 244)");
+    assert.match(await card.evaluate((node) => getComputedStyle(node, "::before").backgroundImage), /\/assets\/img\/dashboard\/account-deletion\.webp/);
 
     await page.click("#delete-account");
     await page.locator("#account-delete .account-delete__group").first().waitFor();
@@ -115,6 +121,7 @@ test("account deletion from the dashboard", async (t) => {
     assert.equal(calls.filter((call) => call.method === "POST").length, 0);
     await page.click("#account-delete [data-cancel]");
     assert.equal(await page.locator("#account-delete").isVisible(), false);
+    assert.equal(await page.locator("dialog#home-account").isVisible(), true);
     assert.equal(calls.filter((call) => call.method === "POST").length, 0);
     await page.click("#delete-account");
     await page.locator("#account-delete .account-delete__group").first().waitFor();
@@ -142,6 +149,7 @@ test("account deletion from the dashboard", async (t) => {
     assert.deepEqual(await page.locator("#account-deleted-list li").allTextContents(), ["Sea View Hotel · WIFIGATE Host"]);
     assert.equal(await page.isVisible(".platform-heading"), false);
     assert.equal(await page.isVisible("#product-grid"), false);
+    assert.equal(await page.isVisible("dialog#home-account"), false);
     await page.waitForTimeout(300);
     assert.ok(events.includes("signout"));
     assert.match(page.url(), /\/dashboard\/$/);

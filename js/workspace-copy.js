@@ -32,6 +32,20 @@ export async function loadWorkspaceCopy(language) {
   activeLanguage = locale;
 }
 
+// The profile has additional billing, security, and account deletion text.
+export async function loadDashboardCopy(language) {
+  const locale = siteLocale(language);
+  if (!locale || locale === "he" || locale === "en") return;
+  const [, extra] = await Promise.all([
+    loadWorkspaceCopy(locale),
+    fetch(`/assets/i18n/dashboard/${locale.toLowerCase()}.json?v=20261216home1`),
+  ]);
+  if (!extra.ok) throw new Error(`Dashboard copy could not load for ${locale} (HTTP ${extra.status})`);
+  const home = await extra.json();
+  if (typeof home?.["Confirm your identity"] !== "string") throw new Error(`Invalid dashboard copy for ${locale}`);
+  if (activeLanguage === locale) Object.assign(messages, home);
+}
+
 export function workspaceText(language, hebrew, english) {
   if (language === "he") return hebrew;
   if (language === "en" || typeof english !== "string" || !english) return english;

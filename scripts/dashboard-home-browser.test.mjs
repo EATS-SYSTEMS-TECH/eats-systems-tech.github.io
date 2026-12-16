@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+
+const estimate = {
+  kind: "monthly-estimate", monthlyCents: 380, currency: "USD",
+  lines: {
+    gates: { amountCents: 190, quantity: 1 },
+    dualControls: { amountCents: 0, quantity: 0 },
+    groups: { amountCents: 0, quantity: 0 },
+    rollerShutters: { amountCents: 190, quantity: 1 },
+    organizations: { amountCents: 0, quantity: 0 },
+  },
+};
+const founder = {
+  admin: true, platformRole: "admin", manager: "active", pay: "active", host: "active",
+};
+
+async function reveal(page) {
+  await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
+  await page.clock.fastForward(7000);
+  await waitForDashboardStartup(page);
+}
+
+async function dashboard(t, options = {}, language = "en") {
+  const { origin, browser } = await startSite(t);
+  const fixture = await scenario(browser, {
+    host: "no-plan", manager: "active", enrolled: true, verified: true,
+    productFinancials: { manager: estimate }, ...options,
+  });
+  t.after(() => fixture.context.close());
+  const { page } = fixture;
+  page.setDefaultTimeout(7500);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.goto(origin + "/dashboard/?lang=" + language);
+  await reveal(page);
+  return fixture;
+}
+
+async function openDrawer(page, trigger, id) {
+  await page.locator(trigger).click();
+  const drawer = page.locator("dialog" + id);
+  await drawer.waitFor();
+  assert.ok(await drawer.evaluate(node => node.matches(":modal")));
+  assert.ok(await drawer.evaluate(node => node.contains(document.activeElement)));
+  return drawer;
+}
+
+test("A member can inspect itemized costs and account details, dismiss each drawer and return to the launcher", async t => {
+  const { page, calls, errors } = await dashboard(t);
+  assert.equal(await page.locator("#home-account, #home-billing").filter({ visible: true }).count(), 0);
+  assert.equal(await page.locator(".founder-preview, #profile-factory").count(), 0);
+  const account = await openDrawer(page, "#home-profile", "#home-account");
+  assert.equal(await account.locator("#account-email").innerText(), "fixture@example.test");
+  assert.ok(await account.locator("#delete-account").isVisible());
+  await page.keyboard.press("Escape");
+  await account.waitFor({ state: "hidden" });
+  assert.equal(await page.locator("#home-profile:focus").count(), 1);
+
+  const costs = await openDrawer(page, "#home-costs", "#home-billing");
+  const rows = costs.locator(".profile-product-totals tbody tr");
+  assert.equal(await rows.count(), 4);
+  const shutter = rows.filter({ hasText: /roller shutters/i });
+  assert.equal(await shutter.isVisible(), true);
+  assert.equal(await shutter.locator('[data-personal-count="rollerShutters"]').innerText(), "1");
+  assert.match(await shutter.locator('[data-personal-cost="rollerShutters"]').innerText(), /1\.90/);
+  assert.match(await page.locator("#profile-subscription-total").textContent(), /3\.80/);
+  await costs.locator(".home-drawer-close").click();
+  assert.ok(await costs.isHidden());
+  await page.locator("#product-switcher-button").click();
+  await openDrawer(page, ".product-switcher__all", "#home-account");
+  const bounds = await account.boundingBox();
+  const x = bounds.x > 0 ? bounds.x / 2 : (bounds.width + page.viewportSize().width) / 2;
+  await page.mouse.click(x, 120);
+  await account.waitFor({ state: "hidden" });
+  assert.deepEqual(calls.filter(call => call.method && call.method !== "GET"), []);
+  assert.deepEqual(errors, []);
+});
+
+test("A role change closes a live costs drawer and discards founder controls and stale prices", async t => {
+  const { page, state, errors } = await dashboard(t, founder);
+  assert.equal(await page.locator("#profile-factory").isVisible(), true);
+  assert.equal(await page.locator(".platform-admin-tools").isVisible(), true);
+  const tools = await openDrawer(page, ".platform-admin-tools-toggle", "#home-founders");
+  assert.equal(await tools.locator("#platform-management-entry").isVisible(), true);
+  await tools.locator(".home-drawer-close").click();
+  const costs = await openDrawer(page, "#home-costs", "#home-billing");
+  assert.equal(await costs.locator(".profile-product-totals").count(), 2);
+  Object.assign(state, {
+    admin: false, platformRole: null, manager: "blocked", host: "no-plan", pay: "active",
+    productFinancials: { pay: { kind: "revenue", revenue: { currency: "USD", amountCents: 4567 } } },
+  });
+  await page.evaluate(() => window.fixtureChangeUser("another-dashboard-member"));
+  await costs.waitFor({ state: "hidden" });
+  await page.locator('#product-grid [data-product="pay"] [data-subscription-value="revenue"]').waitFor();
+  assert.deepEqual(await page.locator("#product-grid .product-tile").evaluateAll(nodes => nodes.map(n => n.dataset.product)), ["pay"]);
+  assert.equal(await page.locator("#home-billing .profile-product-totals").count(), 0);
+  assert.equal(await page.locator(".platform-admin-tools:visible, #profile-factory, .founder-preview").count(), 0);
+  assert.match(await page.locator('#product-grid [data-subscription-value="revenue"]').innerText(), /45\.67/);
+  assert.equal(await page.locator(".product-open").isDisabled(), true);
+  assert.deepEqual(errors, []);
+});
+
+test("A founder's Hebrew mobile preview only exposes sample profile and prices, without account actions", async t => {
+  const { page, calls, errors } = await dashboard(t, { ...founder, viewport: { width: 320, height: 740 } }, "he");
+  await page.locator(".founder-preview__toggle").click();
+  await Promise.all([
+    page.waitForURL(url => url.searchParams.get("preview") === "profile"),
+    page.locator(".founder-preview__action").click(),
+  ]);
+  await reveal(page);
+  const account = await openDrawer(page, "#home-profile", "#home-account");
+  assert.equal(await account.locator("#account-email").innerText(), "example@example.test");
+  assert.doesNotMatch(await page.locator("body").textContent(), /fixture@example\.test/);
+  assert.equal(await account.locator("#delete-account:visible, #start-enrollment:visible, #verify-session:visible").count(), 0);
+  // A stale handler cannot use the real founder account while the sample is active.
+  await page.evaluate(() => document.getElementById("delete-account")?.click());
+  assert.equal(await page.locator("#account-delete").isVisible(), false);
+  assert.ok(await page.locator("#platform-sign-out").isDisabled());
+  assert.equal(await account.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true);
+  await account.locator(".home-drawer-close").click();
+  const costs = await openDrawer(page, "#home-costs", "#home-billing");
+  assert.equal(await costs.locator(".profile-product-totals").count(), 1);
+  assert.match(await costs.innerText(), /1\.90/);
+  assert.equal(await costs.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true);
+  assert.equal(calls.some(call => call.path?.startsWith("/api/v1/platform/account/")), false);
+  assert.deepEqual(calls.filter(call => call.method && call.method !== "GET"), []);
+  assert.deepEqual(errors, []);
+});
+
+test("Changing accounts with a deletion confirmation open clears both dialogs and the typed email", async t => {
+  const { page, context, calls, errors } = await dashboard(t);
+  await context.route("**/api/v1/platform/account/deletion", route => route.fulfill({
+    json: {
+      allowed: true, subscriptions: [{ organization: "Previous Company", product: "manager" }],
+      closingOrganizations: [], memberships: 0,
+    },
+  }));
+  const account = await openDrawer(page, "#home-profile", "#home-account");
+  await account.locator("#delete-account").click();
+  const confirmation = page.locator("#account-delete");
+  await confirmation.getByText(/Previous Company/).waitFor();
+  const email = confirmation.locator("input[name=confirmEmail]");
+  await email.fill("fixture@example.test");
+  await page.evaluate(() => window.fixtureChangeUser("replacement-dashboard-member"));
+  await confirmation.waitFor({ state: "hidden" });
+  assert.equal(await account.isHidden(), true);
+  assert.equal(await email.inputValue(), "");
+  assert.equal(await confirmation.locator("#account-delete-plan").textContent(), "");
+  assert.equal(calls.some(call => call.method === "POST"), false);
+  assert.deepEqual(errors, []);
+});
+
+test("Signing out clears the profile, plan details and privileged actions before the browser leaves the dashboard", async t => {
+  const { page, context, calls, errors } = await dashboard(t, founder);
+  // A 204 leaves the outgoing document available for inspection after sign-out.
+  await context.route("**/login/**", route => route.fulfill({ status: 204 }));
+  const account = await openDrawer(page, "#home-profile", "#home-account");
+  assert.equal(await account.locator("#account-name").innerText(), "Fixture User");
+  await account.locator(".home-drawer-close").click();
+  await page.locator("#manager-profile-button").click();
+  await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname === "/login/" && response.status() === 204),
+    page.locator("#platform-sign-out").click(),
+  ]);
+  assert.ok(calls.includes("signout"));
+  assert.equal(new URL(page.url()).pathname, "/dashboard/");
+  assert.doesNotMatch(await page.locator("body").textContent(), /Fixture User|fixture@example\.test/);
+  assert.equal(await page.locator("#profile-details > *, .profile-product-totals, #product-grid > *").count(), 0);
+  assert.equal(await page.locator("#profile-factory, .founder-preview, .platform-admin-tools:visible, #home-profile:visible, #home-costs:visible, dialog[open]").count(), 0);
+  assert.deepEqual(errors, []);
+});

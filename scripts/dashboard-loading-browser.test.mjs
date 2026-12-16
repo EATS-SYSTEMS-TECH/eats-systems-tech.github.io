@@ -25,6 +25,19 @@ test("the dashboard uses the Manager illustrations in monochrome and waits at le
   assert.equal(await shell.evaluate(node => node.inert), true);
   assert.equal(await page.locator(".platform-admin-tools").isVisible(), false);
   assert.equal(await loader.locator("strong").textContent(), "לוח הבקרה");
+  const panorama = await loader.locator(".dashboard-loading__panel").evaluate(panel => {
+    const art = getComputedStyle(panel, "::after");
+    return {
+      logo: getComputedStyle(panel, "::before").backgroundImage,
+      image: art.backgroundImage,
+      filter: art.filter,
+      overflow: panel.scrollWidth > panel.clientWidth,
+    };
+  });
+  assert.match(panorama.logo, /wifigate-horizontal-logo\.webp/);
+  assert.match(panorama.image, /dashboard\/welcome\.svg"/);
+  assert.equal(panorama.filter, "grayscale(1)");
+  assert.equal(panorama.overflow, false);
 
   const animation = await loader.locator(".dashboard-loading__art").evaluate(async art => {
     const stations = art.querySelectorAll(".dashboard-loading__stations svg");
@@ -95,6 +108,8 @@ test("the dashboard remains hidden after seven seconds if account access is stil
   assert.equal(await loader.isVisible(), true);
   assert.equal(await shell.evaluate(node => node.inert), true);
   assert.equal(await loader.locator(".dashboard-loading__art").evaluate(node => node.getAnimations({ subtree: true }).length), 0);
+  const still = await loader.locator(".dashboard-loading__panel").evaluate(panel => getComputedStyle(panel, "::after").backgroundImage);
+  assert.match(still, /welcome\.svg\?motion=off#still/);
   release();
   await loader.waitFor({ state: "hidden" });
   assert.equal(await shell.isVisible(), true);

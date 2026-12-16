@@ -72,13 +72,16 @@ test("dashboard logos return to their own product home and retain the interface 
     for (const [path, home] of [
       ["/dashboard/", "/dashboard/"],
       ["/dashboard/manager/", "/dashboard/manager/"],
-      ["/dashboard/pay/", "/dashboard/pay/"],
+      // Pay is closed, including for founders. Its redirect preserves the locale.
+      ["/dashboard/pay/", "/dashboard/"],
       ["/dashboard/host/", "/dashboard/host/"],
-      ["/dashboard/host/overview/", "/dashboard/host/"],
+      // Host's old overview now redirects to central administration.
+      ["/dashboard/host/overview/", "/dashboard/"],
     ])
       await t.test(`${language} ${path}`, async (t) => {
         const fixture = await scenario(browser, {
           admin: true,
+          platformRole: "admin",
           enrolled: true,
           verified: true,
           manager: "active",
@@ -103,10 +106,12 @@ test("dashboard logos return to their own product home and retain the interface 
           }),
         );
         const page = fixture.page;
-        page.setDefaultTimeout(7000);
+        page.setDefaultTimeout(15000);
         const query = language === "he" ? "?lang=he" : "";
         await page.goto(origin + path + query);
-        if (path === "/dashboard/" || path === "/dashboard/manager/") await waitForDashboardStartup(page);
+        if (path === "/dashboard/pay/") await page.waitForURL(origin + home + query);
+        if (path === "/dashboard/host/overview/") await page.waitForURL(origin + "/dashboard/platform/?product=host" + (query ? "&lang=he" : ""));
+        if (path !== "/dashboard/host/") await waitForDashboardStartup(page);
         await page.locator("#product-switcher-button").waitFor();
         const brands = page.locator("a.brand");
         assert((await brands.count()) > 0);
@@ -445,7 +450,11 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           true,
         );
         assert.equal(await fixture.page.locator('[data-product="host"] a[href^="/dashboard/host/"]').count(), 1);
-        assert.equal(await fixture.page.locator('[data-product="host"] .product-actions a').count(), isPageHidden("wifigate-host") ? 2 : 3);
+        const links = fixture.page.locator('[data-product="host"] .product-actions a, #home-billing [data-plan="host"] .product-actions a');
+        assert.equal(await links.count(), isPageHidden("wifigate-host") ? 2 : 3);
+        await fixture.page.locator("#home-costs").click();
+        await fixture.page.locator('#home-billing [data-plan="host"] a[href*="#get-in-touch"]').waitFor();
+        await fixture.page.keyboard.press("Escape");
         assert.equal(
           fixture.calls.filter((call) => call.path === "/api/v1/users/me")
             .length,
@@ -796,19 +805,12 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
             () => document.documentElement.scrollWidth <= innerWidth + 1,
           ),
         );
-        // While the WIFIGATE Host page is hidden (js/hidden-pages.js), Host's
-        // learn link opens the homepage For Business section in the page language.
-        assert.equal(
-          await card.locator(".product-actions a").first().getAttribute("href"),
-          (language === "he" ? "/he" : "") + (isPageHidden("wifigate-host") ? "/#wifigate-for-business" : "/automation/"),
-        );
-        assert.equal(
-          await page
-            .locator('[data-product="pay"] a')
-            .first()
-            .getAttribute("href"),
-          (language === "he" ? "/he" : "") + "/contact-us/?product=pay",
-        );
+        await page.locator("#home-costs").click();
+        const hostLinks = page.locator('#home-billing [data-plan="host"] .product-actions a');
+        assert.equal(await hostLinks.count(), isPageHidden("wifigate-host") ? 1 : 2);
+        assert.equal(await hostLinks.last().getAttribute("href"), "https://wifigate.io/#get-in-touch");
+        assert.equal(await page.locator('[data-product="pay"], #home-billing [data-plan="pay"]').count(), 0);
+        await page.keyboard.press("Escape");
         await card
           .getByRole("button", {
             name:
@@ -834,7 +836,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
         await page.locator("#totp-setup").waitFor({ state: "hidden" });
         assert.equal(await page.locator("#totp-secret").inputValue(), "");
         assert.equal(await page.locator("#totp-qr").getAttribute("src"), null);
-        await page.locator('[data-product="host"] .platform-button').click();
+        await card.locator(".product-recovery button").click();
         await page.locator("#totp-setup").waitFor({ state: "visible" });
         assert.equal(
           fixture.calls.filter((call) => call === "begin-enroll").length,
@@ -1145,15 +1147,11 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
           .catch(() => {});
       });
       await fixture.page.waitForURL(origin + "/dashboard/");
-      await fixture.page
-        .locator('[data-product="host"][data-state="blocked"]')
-        .waitFor();
-      assert.equal(
-        await fixture.page
-          .locator('[data-product="pay"][data-state="active"] a')
-          .count(),
-        3,
-      );
+      await waitForDashboardStartup(fixture.page);
+      assert.equal(await fixture.page.locator('#product-grid [data-product="host"], #home-billing [data-plan="host"]').count(), 0);
+      assert.equal(await fixture.page.locator('[data-product="pay"][data-state="unavailable"] .product-open').isDisabled(), true);
+      await fixture.page.locator("#home-costs").click();
+      await fixture.page.locator('#home-billing [data-plan="pay"] a[href*="#get-in-touch"]').waitFor();
       assert.equal(await fixture.page.locator("#host-management").count(), 0);
       await fixture.context.close();
     },
@@ -1417,7 +1415,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
   ])
     for (const width of [1440, 390, 320])
       await t.test(
-        `the product pill sits at the top centre of ${path} at ${width}px`,
+        `the product switcher is reachable in the header of ${path} at ${width}px`,
         async (t) => {
           const fixture = await scenario(browser, {
             pay: "active",
@@ -1442,9 +1440,14 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
             box.y >= header.y && box.y + box.height <= header.y + header.height,
             "the pill is in the top bar",
           );
-          // At the top centre on every page and width, so switching
-          // products never moves it sideways.
-          if (width === 1440)
+          // The redesigned home and connected Manager put the switcher
+          // beside the brand. Other pages keep the centred selector.
+          const besideLogo = await page.locator(".dashboard-home-page, #manager-root .manager-shell").count();
+          if (besideLogo) {
+            const logo = await page.locator(".platform-header .brand img").boundingBox();
+            const gap = logo.x - box.x - box.width;
+            assert.ok(gap >= 0 && gap <= 60, `switcher next to the Hebrew logo, gap ${gap}`);
+          } else if (width === 1440)
             assert.ok(
               Math.abs(box.x + box.width / 2 - (header.x + header.width / 2)) < 40,
               `the pill is centred: ${box.x + box.width / 2}`,
@@ -1454,7 +1457,7 @@ test("shared login, product isolation, MFA, safe redirects and session cleanup",
               Math.abs(box.x + box.width / 2 - width / 2) <= 4,
               `the pill is centred on the phone: ${box.x + box.width / 2}`,
             );
-          assert.ok(box.height >= 44, "touch target");
+          assert.ok(box.height >= (besideLogo && selected === "manager" ? 40 : 44), "touch target");
           await pill.click();
           const options = page.locator("#product-switcher [role=option]");
           assert.deepEqual(

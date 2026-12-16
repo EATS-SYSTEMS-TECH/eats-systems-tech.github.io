@@ -25,6 +25,8 @@ import {
   canOpenFactory,
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
+import { createDashboardHome } from "./dashboard-home.js";
+import { updateHomeBars } from "./dashboard-home-bars.js";
 import { profileDashboardCopy, profilePlanOpenLabels } from "./profile-dashboard-copy.js";
 import {
   canPreviewDashboard,
@@ -39,7 +41,7 @@ import {
 import { mountHostPreview } from "./founder-preview-host.js";
 import { mountManagerPreview, mountPayPreview } from "./founder-preview-workspaces.js";
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
-import { loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
+import { loadDashboardCopy, loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
@@ -80,7 +82,8 @@ const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoa
   : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
   : undefined;
 try {
-  await Promise.all([loadWorkspaceCopy(language), selectedProduct === "manager" && loadManagerCopy(language)]);
+  if (profileDashboard) await loadDashboardCopy(language);
+  else await Promise.all([loadWorkspaceCopy(language), selectedProduct === "manager" && loadManagerCopy(language)]);
 } catch (error) {
   startupLoading?.fail();
   throw error;
@@ -200,6 +203,7 @@ function setAdminToolsCollapsed(collapsed) {
   adminTools.dataset.collapsed = String(collapsed);
   adminToolsContent.hidden = collapsed;
   adminToolsToggle.setAttribute("aria-expanded", String(!collapsed));
+  if (profileDashboard) return;
   adminToolsToggle.setAttribute("aria-label", language === "he"
     ? collapsed ? "פתיחת כלי ניהול WIFIGATE" : "מזעור כלי ניהול WIFIGATE"
     : collapsed ? "Expand Founder tools" : "Minimize Founder tools");
@@ -210,6 +214,12 @@ let adminToolsCollapsed = false;
 try { adminToolsCollapsed = sessionStorage.getItem(adminToolsPreference) === "true"; } catch { /* Layout remains usable when storage is disabled. */ }
 setAdminToolsCollapsed(adminToolsCollapsed);
 adminToolsToggle.addEventListener("click", () => {
+  if (profileDashboard) {
+    if (adminTools.hidden || activeFounderPreview) return;
+    setAdminToolsCollapsed(false);
+    home.founders.showModal();
+    return;
+  }
   const collapsed = adminTools.dataset.collapsed !== "true";
   setAdminToolsCollapsed(collapsed);
   try { sessionStorage.setItem(adminToolsPreference, String(collapsed)); } catch { /* Retain the current page preference in memory. */ }
@@ -312,6 +322,23 @@ if (language === "he") {
   };
   for (const node of document.querySelectorAll("[data-mfa-copy]"))
     node.textContent = translations[node.dataset.mfaCopy];
+} else if (profileDashboard) {
+  for (const node of document.querySelectorAll("[data-mfa-copy]")) {
+    const key = node.textContent.trim().replace(/\s+/g, " ");
+    node.textContent = pageText(key, key);
+  }
+}
+
+const home = profileDashboard ? createDashboardHome({
+  language, factory: factoryProfileCard, tools: adminTools,
+  toolButton: adminToolsToggle, toolContent: adminToolsContent, refreshLabel: refreshAccessLabel,
+}) : null;
+if (home) {
+  setAdminToolsCollapsed(true);
+  for (const action of [reservationsLink, managementEntry, factoryFounderLink]) action.append(home.icon("arrow"));
+  adminToolsToggle.replaceChildren(home.t("founderTools"), home.icon("arrow"));
+  home.founders.addEventListener("close", () => setAdminToolsCollapsed(true));
+  home.clear();
 }
 
 function clearSecret() {
@@ -323,6 +350,14 @@ function clearSecret() {
 }
 
 function clearPrivate() {
+  if (deletion) {
+    if (deletion.open) deletion.close();
+    deletion.querySelector("form").reset();
+    $("#account-delete-plan").replaceChildren();
+    deletionStatus("");
+    deletionKey = undefined;
+  }
+  home?.clear();
   disposeFounderPreview?.();
   disposeFounderPreview = undefined;
   if (activeFounderPreview) {
@@ -358,6 +393,7 @@ function clearPrivate() {
   reservationsAdmin?.close();
   reservationsAdmin = undefined;
   managerProfile?.clear();
+  if (home) updateHomeBars(language);
   managerDashboard?.close();
   managerDashboard = undefined;
   payDashboard?.close();
@@ -541,7 +577,11 @@ function renderProducts(displayIdentity = identity, preview = false) {
     role.className = "profile-product-role";
     const accessRole = displayIdentity.products[id].role;
     if (accessRole) {
-      role.textContent = ["admin", "user"].includes(accessRole) ? planRoleName(accessRole, language) : organizationRoleName(accessRole, language);
+      if (["admin", "user"].includes(accessRole)) {
+        role.textContent = home ? home.t(accessRole === "admin" ? "founder" : "user") : planRoleName(accessRole, language);
+      } else {
+        role.textContent = pageText(organizationRoleName(accessRole, "he"), organizationRoleName(accessRole, "en"));
+      }
       role.dir = "auto";
     }
     if (profile) {
@@ -571,6 +611,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
   $("#product-grid").hidden = tiles.length === 0;
   if (profile) {
     renderSubscriptionPreview(plans, displayIdentity);
+    home?.updateProducts(plans, preview);
     profile.hidden = tiles.length === 0;
   }
   if (preview) {
@@ -578,7 +619,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
     return;
   }
   $("#platform-retry").hidden = false;
-  $("#platform-retry").textContent = profileDashboard ? refreshAccessLabel : copy.refresh;
+  if (!profileDashboard) $("#platform-retry").textContent = copy.refresh;
   if (
     identity.user.emailVerified &&
     (!identity.mfa.enrolled ||
@@ -632,6 +673,7 @@ function renderFounderUserPreview() {
   const sample = previewIdentity(activeFounderPreview.products, language);
   const text = previewCopy(language);
   const profile = page === "profile";
+  document.body.classList.toggle("dashboard-home-page", profile);
   const title = profile ? pageText("הפרופיל שלי", "My profile") : productName(page);
   document.body.dataset.dashboardPreviewPage = page;
   $("#platform-title").textContent = title;
@@ -886,6 +928,8 @@ async function refresh() {
         : copy.accessUnavailable;
     $("#platform-retry").hidden = false;
     $("#platform-retry").textContent = copy.retry;
+    $("#platform-retry").removeAttribute("aria-label");
+    $("#platform-retry").removeAttribute("title");
   } finally {
     if (revealWorkspace && requestGeneration === generation)
       await startupLoading?.finish(loadingTicket, loadingFailed);
@@ -953,11 +997,13 @@ function showIdentity(displayIdentity = identity, account = currentUser) {
   );
   const name = displayIdentity.user.displayName || displayIdentity.user.email || "WIFIGATE";
   $("#platform-account").textContent = name;
+  if (home) updateHomeBars(language);
   if (!$("#platform-account-panel")) return;
   $("#account-avatar").textContent = initial(name);
   $("#account-name").textContent = name;
   $("#account-email").textContent = displayIdentity.user.email || "";
-  renderProfileDetails(displayIdentity, account?.metadata);
+  if (home) home.updateAccount(displayIdentity, account?.metadata);
+  else renderProfileDetails(displayIdentity, account?.metadata);
 }
 
 function renderProfileDetails(displayIdentity, metadata) {
@@ -1048,9 +1094,8 @@ function renderProfileDetails(displayIdentity, metadata) {
 }
 
 function pricingExplanation(product, category, exempt) {
-  if (exempt) return language === "he"
-    ? "חשבונות מייסד פטורים מדמי מנוי, כולל דמי מינימום ותוספות ארגונים."
-    : "Founder accounts have no subscription fees, including minimums and organization surcharges.";
+  if (exempt) return pageText("חשבונות מייסד פטורים מדמי מנוי, כולל דמי מינימום ותוספות ארגונים.",
+    "Founder accounts have no subscription fees, including minimums and organization surcharges.");
   const text = {
     he: {
       host: {
@@ -1089,7 +1134,7 @@ function pricingExplanation(product, category, exempt) {
     : detail;
   return explanation + (language === "he"
     ? " אומדן לחודש מלא בדולר, לפני מס; ללא גבייה כאן."
-    : " Full-month estimate in USD before tax; no payment is collected here.");
+    : " " + pageText("", "Full-month estimate in USD before tax; no payment is collected here."));
 }
 
 function renderSubscriptionPreview(plans, displayIdentity) {
@@ -1107,16 +1152,17 @@ function renderSubscriptionPreview(plans, displayIdentity) {
     const description = document.createElement("dd");
     description.dir = "auto";
     if (id === "pay") {
-      term.textContent = pageText("סה״כ הכנסות", "Total revenue");
+      term.textContent = home?.t("revenue") ?? pageText("סה״כ הכנסות", "Total revenue");
       description.textContent = revenueTotal(displayIdentity.products[id], language);
       description.dataset.subscriptionValue = "revenue";
     } else {
-      term.textContent = pageText("אומדן חודשי", "Monthly estimate");
+      term.textContent = home?.t("monthly") ?? pageText("אומדן חודשי", "Monthly estimate");
       description.textContent = exempt
-        ? pageText("ללא עלות · מייסד", "Free · Founder")
+        ? home?.t("free") ?? pageText("ללא עלות · מייסד", "Free · Founder")
         : formatMoney(estimate?.monthlyCents, estimate?.currency, language);
       description.dataset.subscriptionValue = "monthly";
     }
+    if (home && description.textContent === unavailableLabel(language)) description.textContent = home.t("unavailable");
     row.append(term, description);
     list.append(row);
     pricing.append(list);
@@ -1124,17 +1170,17 @@ function renderSubscriptionPreview(plans, displayIdentity) {
       const totals = document.createElement("div");
       totals.className = "profile-product-totals";
       const counts = document.createElement("table");
-      counts.setAttribute("aria-label", language === "he" ? "כמויות ועלויות חודשיות משוערות" : "Quantities and estimated monthly costs");
+      counts.setAttribute("aria-label", pageText("כמויות ועלויות חודשיות משוערות", "Quantities and estimated monthly costs"));
       const head = counts.createTHead().insertRow();
       const infoHeading = document.createElement("th");
       infoHeading.scope = "col";
       infoHeading.className = "profile-cost-info";
       const infoTitle = document.createElement("span");
       infoTitle.className = "visually-hidden";
-      infoTitle.textContent = language === "he" ? "מידע על התעריף" : "Pricing information";
+      infoTitle.textContent = home?.t("costInfo") ?? pageText("מידע על התעריף", "Pricing information");
       infoHeading.append(infoTitle);
       head.append(infoHeading);
-      for (const label of language === "he" ? ["סוג", "כמות", "עלות חודשית"] : ["Type", "Quantity", "Monthly cost"]) {
+      for (const label of home ? [home.t("type"), home.t("quantity"), pageText("עלות חודשית", "Monthly cost")] : language === "he" ? ["סוג", "כמות", "עלות חודשית"] : ["Type", "Quantity", "Monthly cost"]) {
         const cell = document.createElement("th");
         cell.scope = "col";
         cell.textContent = label;
@@ -1152,13 +1198,13 @@ function renderSubscriptionPreview(plans, displayIdentity) {
         const row = body.insertRow();
         const term = document.createElement("th");
         term.scope = "row";
-        term.textContent = language === "he" ? he : en;
+        term.textContent = home?.t(key) ?? pageText(he, en);
         const infoCell = document.createElement("td");
         infoCell.className = "profile-cost-info";
         const tip = infoTip(pricingExplanation(id, key, exempt));
         tip.dataset.costInfo = key;
         const infoButton = tip.querySelector("button");
-        infoButton.setAttribute("aria-label", language === "he" ? `תעריף ${he}` : `${en} pricing`);
+        infoButton.setAttribute("aria-label", home ? `${home.t("costInfo")} · ${term.textContent}` : language === "he" ? `תעריף ${he}` : `${en} pricing`);
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("viewBox", "0 0 16 16");
         svg.setAttribute("aria-hidden", "true");
@@ -1174,7 +1220,7 @@ function renderSubscriptionPreview(plans, displayIdentity) {
         value.dataset.personalCount = key;
         const quantity = estimate?.lines[key]?.quantity;
         value.textContent = Number.isSafeInteger(quantity) && quantity >= 0
-          ? new Intl.NumberFormat(language === "he" ? "he-IL" : "en-GB").format(quantity)
+          ? new Intl.NumberFormat(language).format(quantity)
           : unavailableLabel(language);
         if (value.textContent === unavailableLabel(language)) value.setAttribute("aria-label", language === "he" ? "לא זמין כרגע" : "Not available");
         const cost = document.createElement("td");
@@ -1182,6 +1228,12 @@ function renderSubscriptionPreview(plans, displayIdentity) {
         cost.dir = "auto";
         const amount = estimate ? estimate.lines[key].amountCents + (id === "host" && key === "gates" ? estimate.lines.groups.amountCents : 0) : undefined;
         cost.textContent = formatMoney(amount, estimate?.currency, language);
+        if (home) {
+          for (const cell of [cost, value]) if (cell.textContent === unavailableLabel(language)) {
+            cell.textContent = home.t("unavailable");
+            cell.removeAttribute("aria-label");
+          }
+        }
         row.append(infoCell, term, value, cost);
       }
       totals.append(counts);
@@ -1193,18 +1245,19 @@ function renderSubscriptionPreview(plans, displayIdentity) {
         : pageText("הפירוט כולל רכיבים בבעלותך.", "The breakdown covers components you own.");
       pricing.append(note);
     }
-    if (id === "pay" && description.textContent === unavailableLabel(language)) {
+    if (id === "pay" && description.textContent === (home?.t("unavailable") ?? unavailableLabel(language))) {
       const note = document.createElement("p");
       note.className = "profile-cost-basis";
-      note.textContent = language === "he" ? "נתוני הכנסות מאומתים עדיין אינם זמינים." : "Verified revenue data is not available yet.";
+      note.textContent = pageText("נתוני הכנסות מאומתים עדיין אינם זמינים.", "Verified revenue data is not available yet.");
       pricing.append(note);
     }
   }
   const total = $("#profile-subscription-total");
   total.parentElement.hidden = plans.filter((id) => id !== "pay").length < 2;
   total.textContent = displayIdentity.platformRole === "admin"
-    ? (language === "he" ? "ללא עלות · מייסד" : "Free · Founder")
+    ? (home ? formatMoney(0, "USD", language) : pageText("ללא עלות · מייסד", "Free · Founder"))
     : monthlyTotal(displayIdentity.products, language, plans);
+  if (home && total.textContent === unavailableLabel(language)) total.textContent = home.t("unavailable");
 }
 
 // Account deletion: a preview of what is cancelled and closed, the account
@@ -1268,7 +1321,7 @@ function setDeletionBusy(busy) {
 }
 
 async function openDeletion() {
-  if (!deletion || actionBusy || !currentUser || !identity) return;
+  if (!deletion || activeFounderPreview || actionBusy || !currentUser || !identity) return;
   const user = currentUser;
   const requestGeneration = generation;
   deletionKey = crypto.randomUUID();
@@ -1362,7 +1415,7 @@ function finishDeletion(result) {
 
 async function confirmDeletion(event) {
   event.preventDefault();
-  if (actionBusy || !currentUser || !identity) return;
+  if (activeFounderPreview || !deletion?.open || actionBusy || !currentUser || !identity) return;
   const typed = deletion
     .querySelector("input[name=confirmEmail]")
     .value.trim()

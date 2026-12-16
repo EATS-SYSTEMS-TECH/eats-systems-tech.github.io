@@ -30,9 +30,11 @@ test("dashboard language menu supports keyboard use and keeps the current route"
         }
         if (language === "ar") {
           assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
-          assert.equal(await page.locator("#platform-title").innerText(), "ملفي الشخصي");
+          assert.equal(await page.locator("#product-switcher-button .product-switcher__name").innerText(), "ملفي الشخصي");
         }
-        if (language === "pt-BR") assert.equal(await page.locator("#platform-title").innerText(), "Meu perfil");
+        if (language === "pt-BR") assert.equal(await page.locator("#product-switcher-button .product-switcher__name").innerText(), "Meu perfil");
+        assert.equal(await button.locator(".home-language-name").textContent(), await selected.textContent());
+        assert.equal(await button.locator(".home-language-name").isVisible(), !mobile);
         const bounds = await menu.boundingBox();
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
         if (process.env.DASHBOARD_PREVIEW_DIR) {
@@ -42,7 +44,7 @@ test("dashboard language menu supports keyboard use and keeps the current route"
         assert.equal(await menu.isVisible(), false);
         assert.equal(await button.evaluate((node) => node === document.activeElement), true);
         await button.click();
-        await page.locator(".platform-heading h1").click();
+        await page.locator(".platform-header").click({ position: { x: 4, y: 4 } });
         assert.equal(await menu.isVisible(), false);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         assert.deepEqual(errors, []);

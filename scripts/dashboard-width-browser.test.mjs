@@ -7,11 +7,15 @@ import {openWorkspace, loaded} from './lib/host-booking-site.mjs';
 async function fitsWidth(page, width) {
   const boxes = await page.evaluate(() => {
     const rect = selector => { const b = document.querySelector(selector).getBoundingClientRect(); return {left:b.left,right:b.right,width:b.width}; };
-    return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,header:rect('.platform-header, .host-topbar'),shell:rect('.platform-shell')};
+    return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,header:rect('.platform-header, .host-topbar'),shell:rect('.platform-shell'),fullWidth:document.body.matches('.dashboard-home-page, [data-product="manager"]:has(#manager-root .manager-shell)')};
   });
   assert.ok(boxes.scroll <= boxes.viewport + 1, `no page overflow at ${width}: ${JSON.stringify(boxes)}`);
-  assert.ok(boxes.header.left >= 11 && boxes.header.left <= 25, `small leading gutter: ${JSON.stringify(boxes)}`);
-  assert.ok(boxes.viewport - boxes.header.right >= 11 && boxes.viewport - boxes.header.right <= 25, 'matching trailing gutter');
+  if (boxes.fullWidth) {
+    assert.ok(Math.abs(boxes.header.left) < 1 && Math.abs(boxes.viewport - boxes.header.right) < 1, 'home and Manager span the screen');
+  } else {
+    assert.ok(boxes.header.left >= 11 && boxes.header.left <= 25, `small leading gutter: ${JSON.stringify(boxes)}`);
+    assert.ok(boxes.viewport - boxes.header.right >= 11 && boxes.viewport - boxes.header.right <= 25, 'matching trailing gutter');
+  }
   assert.ok(boxes.header.width >= boxes.viewport - 50, 'header fills available width');
   assert.ok(Math.abs(boxes.shell.width - boxes.viewport) <= 1, 'page shell fills available width');
 }
@@ -25,8 +29,12 @@ test('dashboard headers and workspaces use the viewport in both languages withou
     for (const path of ['/dashboard/','/dashboard/platform/','/dashboard/manager/','/dashboard/pay/']) {
       await f.page.goto(site.origin+path+'?lang='+language);
       await f.page.locator('.platform-header').waitFor();
-      if(path.includes('/manager/')) await f.page.locator('.manager-sidebar-roles').waitFor();
-      if(path.includes('/pay/')) await f.page.locator('.manager-shell').waitFor();
+      if(path.includes('/manager/')) await f.page.locator('#manager-root .manager-shell').waitFor();
+      if(path.includes('/pay/')) {
+        // Pay is currently closed. Its entry point returns to the localized dashboard.
+        await f.page.waitForURL(url=>url.pathname==='/dashboard/');
+        await f.page.locator('.dashboard-home-page #product-switcher-button').waitFor();
+      }
       await fitsWidth(f.page,width);
       if(path.includes('/manager/') && width===2560) {
         await f.page.locator('.manager-examples > summary').click();

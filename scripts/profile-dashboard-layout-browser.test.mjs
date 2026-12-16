@@ -6,7 +6,7 @@ import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
 import { localePrefix, localeQuery } from "../js/site-locale.js";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 
-test("the mobile profile shows localized plans above account security", { concurrency: 4 }, async (t) => {
+test("localized dashboard cards and the account drawer fit phones and desktops", { concurrency: 4 }, async (t) => {
   const { origin, browser } = await startSite(t);
   const languages = SITE_LANGUAGES.map(({ code }) => code);
   assert.deepEqual(Object.keys(profileDashboardCopy).sort(), [...languages].sort());
@@ -74,12 +74,12 @@ test("the mobile profile shows localized plans above account security", { concur
         `${product} has a separate Open footer below pricing`);
     }
 
-    const plansBox = await plans.boundingBox();
-    const accountBox = await account.boundingBox();
-    assert.ok(plansBox && accountBox && plansBox.y + plansBox.height <= accountBox.y,
-      "Subscription plans must render entirely above account security");
-    assert.equal(await page.locator(".platform-shell > .platform-admin-tools").evaluate(
-      (tools) => getComputedStyle(tools).position), "static");
+    assert.equal(await account.isVisible(), false);
+    await page.locator("#home-profile").click();
+    assert.ok(await account.isVisible());
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".dashboard-home > .platform-admin-tools").evaluate(
+      (tools) => getComputedStyle(tools).position), "relative");
     const viewport = await page.evaluate(() => ({
       width: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -87,6 +87,16 @@ test("the mobile profile shows localized plans above account security", { concur
     assert.equal(viewport.width, 320);
     assert.ok(viewport.scrollWidth <= viewport.width,
       `Document is ${viewport.scrollWidth}px wide at a ${viewport.width}px viewport`);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const cards = await plans.locator(".product-tile").evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect();
+      return [box.top, node.querySelector(".profile-plan-footer").getBoundingClientRect().top, node.scrollWidth <= node.clientWidth + 1];
+    }));
+    assert.equal(cards.length, 3);
+    assert.ok(cards.every(([y, footer, fits]) => fits && y === cards[0][0] && footer === cards[0][1]));
+    await page.locator("#home-costs").click();
+    assert.equal(await page.locator("#home-billing[open] table").count(), 2);
+    await page.keyboard.press("Escape");
     assert.deepEqual(errors, []);
   })));
 });

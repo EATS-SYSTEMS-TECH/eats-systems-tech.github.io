@@ -37,6 +37,49 @@ const monochrome = `
         --loading-signal-outline: #303030;
         --loading-link-hover: #ededed;
       }
+      #dashboard-loading { font-family: Manrope, Rubik, Arial, sans-serif; }
+      #dashboard-loading .dashboard-loading__panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+      #dashboard-loading .dashboard-loading__panel::before,
+      #dashboard-loading .dashboard-loading__panel::after {
+        content: "";
+        display: block;
+        background: center / contain no-repeat;
+      }
+      #dashboard-loading .dashboard-loading__panel::before {
+        inline-size: min(146px, 60%);
+        aspect-ratio: 416 / 96;
+        background-image: url("/assets/img/wifigate-horizontal-logo.webp");
+      }
+      #dashboard-loading .dashboard-loading__panel::after {
+        grid-row: 2;
+        inline-size: 88%;
+        aspect-ratio: 716 / 237;
+        background-image: url("/assets/img/dashboard/welcome.svg");
+        filter: grayscale(100%);
+      }
+      html.a11y-reduced-motion #dashboard-loading .dashboard-loading__panel::after {
+        background-image: url("/assets/img/dashboard/welcome.svg?motion=off#still");
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #dashboard-loading .dashboard-loading__panel::after {
+          background-image: url("/assets/img/dashboard/welcome.svg?motion=off#still");
+        }
+      }
+      #dashboard-loading strong { font-size: 29px; overflow-wrap: anywhere; }
+      #dashboard-loading :is(p, a) { overflow-wrap: anywhere; }
+      @media (max-width: 740px) {
+        #dashboard-loading .dashboard-loading__panel::before { inline-size: min(132px, 60%); }
+        #dashboard-loading .dashboard-loading__panel::after { inline-size: 100%; }
+        #dashboard-loading strong { font-size: 22px; }
+      }
+      @media (max-height: 560px) {
+        #dashboard-loading { padding-block: 12px; }
+        #dashboard-loading .dashboard-loading__panel { gap: 10px; padding-block: 14px; }
+        #dashboard-loading .dashboard-loading__panel::after { display: none; }
+      }
     </style>`;
 
 async function localizedScript(src, loadCopy) {
@@ -116,7 +159,7 @@ export function withoutDashboardLoading(profile) {
     .replace(line("dashboard loader body"), "")
     .replace(" data-dashboard-loading", "")
     .replace(" data-profile-dashboard", "")
-    .replace(/^    <link rel="stylesheet" href="\/css\/profile-dashboard\.css\?v=[^"]+" media="print" data-dashboard-style \/>\n/m, "")
+    .replace(/^    <link rel="stylesheet" href="\/css\/(?:profile-dashboard|dashboard-home-bars)\.css\?v=[^"]+" media="print" data-dashboard-style \/>\n/gm, "")
     .replace(/^      <div class="profile-dashboard-overview">\n([\s\S]*?)\n      <\/div><!-- \/profile-dashboard-overview -->\n/m,
       (_, content) => content.replace(/^  /gm, "") + "\n")
     .replace(/(^      <section id="profile-subscriptions"[\s\S]*?^      <\/section>\n)(^      <section\n        id="platform-account-panel"[\s\S]*?^      <\/section>\n)/m, "$2$1")
