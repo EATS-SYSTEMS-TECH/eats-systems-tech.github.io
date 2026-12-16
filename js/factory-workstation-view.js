@@ -97,6 +97,7 @@ export function workstationMarkup(text, language, showWfbTable) {
             <span class="dot" aria-hidden="true" data-factory="printer-dot"></span><span data-factory="printer-status">${text.printerShortcut}</span>
           </button>
           <span id="factory-operator" dir="auto"></span>
+          <slot name="operator-portrait"></slot>
         </div>
       </header>
       <div class="workspace">

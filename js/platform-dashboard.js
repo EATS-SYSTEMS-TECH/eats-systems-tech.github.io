@@ -330,7 +330,7 @@ if (language === "he") {
 }
 
 const home = profileDashboard ? createDashboardHome({
-  language, factory: factoryProfileCard, tools: adminTools,
+  language, avatar: managerProfile.avatar, factory: factoryProfileCard, tools: adminTools,
   toolButton: adminToolsToggle, toolContent: adminToolsContent, refreshLabel: refreshAccessLabel,
 }) : null;
 if (home) {
@@ -393,7 +393,7 @@ function clearPrivate() {
   reservationsAdmin?.close();
   reservationsAdmin = undefined;
   managerProfile?.clear();
-  if (home) updateHomeBars(language);
+  if (home) updateHomeBars();
   managerDashboard?.close();
   managerDashboard = undefined;
   payDashboard?.close();
@@ -411,8 +411,6 @@ function clearPrivate() {
   clearProductSwitcher($("#product-switcher"));
   $("#platform-security").hidden = true;
   $("#platform-account").textContent = "";
-  const avatar = $("#platform-avatar");
-  if (avatar) avatar.textContent = "";
   const panel = $("#platform-account-panel");
   if (panel) panel.hidden = true;
   const management = $(".profile-account-management");
@@ -809,6 +807,7 @@ async function refresh() {
       }
       factoryWorkstation = mountFactoryWorkstation({
         root: workspace,
+        operatorPortrait: managerProfile.avatar.art,
         identity,
         user,
         language,
@@ -993,16 +992,17 @@ function showIdentity(displayIdentity = identity, account = currentUser) {
   const product = displayIdentity.products[selectedProduct];
   managerProfile?.update(
     { role: selectedProduct === "pay" ? null : product?.role, roles: selectedProduct === "pay" ? [] : product?.roles, platformRole: displayIdentity.platformRole },
-    { ...displayIdentity.user, photoURL: account?.photoURL },
+    displayIdentity.user,
   );
   const name = displayIdentity.user.displayName || displayIdentity.user.email || "WIFIGATE";
   $("#platform-account").textContent = name;
-  if (home) updateHomeBars(language);
+  if (home) updateHomeBars();
+  else managerProfile?.avatar.bind(account);
   if (!$("#platform-account-panel")) return;
   $("#account-avatar").textContent = initial(name);
   $("#account-name").textContent = name;
   $("#account-email").textContent = displayIdentity.user.email || "";
-  if (home) home.updateAccount(displayIdentity, activeFounderPreview ? null : account);
+  if (home) home.updateAccount(displayIdentity, activeFounderPreview ? null : account, activeFounderPreview);
   else renderProfileDetails(displayIdentity, account?.metadata);
 }
 

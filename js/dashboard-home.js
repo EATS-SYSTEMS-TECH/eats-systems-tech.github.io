@@ -63,7 +63,7 @@ function drawer(id, title, closeLabel) {
 
 // This module arranges the existing authorized controls. It never decides which
 // links to create, initiates a controller request or copies account data to storage.
-export function createDashboardHome({ language, factory, tools, toolButton, toolContent, refreshLabel }) {
+export function createDashboardHome({ language, avatar, factory, tools, toolButton, toolContent, refreshLabel }) {
   const t = key => homeCopy(language, key);
   const welcome = $(".profile-dashboard-overview");
   const heading = $(".platform-heading");
@@ -110,7 +110,7 @@ export function createDashboardHome({ language, factory, tools, toolButton, tool
   total.append(note, costsButton);
   billing.append(overview, cards);
   profile.append(account, deletion);
-  const illustration = createIllustrationPicker(profile, accountHead, language);
+  const illustration = createIllustrationPicker(profile, accountHead, language, avatar);
   deletion.querySelector("#profile-account-management-title").textContent = t("accountDelete");
   document.body.append(profile, billing);
   factory.classList.add("home-tiled");
@@ -149,9 +149,9 @@ export function createDashboardHome({ language, factory, tools, toolButton, tool
     document.body.classList.add("dashboard-home-page");
   }
 
-  function updateAccount(data, account) {
+  function updateAccount(data, account, preview) {
     const metadata = account?.metadata;
-    illustration.bind(account);
+    illustration.bind(account, preview);
     const { user, mfa } = data;
     const plans = entitledProductIds(data);
     const isFounder = data.platformRole === "admin";

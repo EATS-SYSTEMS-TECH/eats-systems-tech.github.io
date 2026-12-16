@@ -107,7 +107,7 @@ test("account deletion from the dashboard", async (t) => {
     await page.locator("#platform-account-panel").waitFor({ state: "visible" });
     assert.equal(await page.textContent("#account-name"), "Dana Levi");
     assert.equal(await page.textContent("#account-email"), "dana.levi@example.test");
-    assert.equal(await page.textContent("#platform-avatar"), "D");
+    assert.equal(await page.locator('#platform-avatar img[data-profile-illustration="neutral"]').count(), 1);
 
     const card = page.getByRole("region", { name: "Account deletion", exact: true });
     assert.equal(await card.getByRole("heading", { name: "Account deletion", exact: true }).isVisible(), true);
@@ -257,7 +257,7 @@ test("account deletion from the dashboard", async (t) => {
     const { context, page, errors } = await scenario(browser, origin, { path: "/dashboard/pay/", pay: "active" });
     await page.waitForURL(`${origin}/dashboard/`);
     await page.locator("#platform-account-panel").waitFor({ state: "visible" });
-    assert.equal(await page.textContent("#platform-avatar"), "D");
+    assert.equal(await page.locator('#platform-avatar img[data-profile-illustration="neutral"]').count(), 1);
     assert.equal(await page.locator("#product-workspace").isVisible(), false);
     assert.deepEqual(errors, []);
     await context.close();

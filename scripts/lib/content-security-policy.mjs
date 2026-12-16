@@ -54,7 +54,7 @@ const DIRECTIVES = Object.freeze({
     // Locally generated QR codes (data:) and selected photos (blob:).
     "data:",
     "blob:",
-    // Google account profile photos (js/profile-avatar.js).
+    // Google account profile photos outside the dashboard (js/site-account.js).
     "https://*.googleusercontent.com",
     "https://*.google-analytics.com",
     "https://*.googletagmanager.com",

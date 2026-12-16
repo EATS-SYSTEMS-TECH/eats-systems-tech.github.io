@@ -1,4 +1,4 @@
-import { renderProfileAvatar } from "./profile-avatar.js";
+import { createProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import { attachPopover } from "./popover.js";
 import { workspaceText } from "./workspace-copy.js";
@@ -15,7 +15,6 @@ export function createManagerProfile({
   const he = language === "he";
   root.innerHTML = `
     <button id="manager-profile-button" class="manager-profile-button dashboard-profile-button" type="button" aria-haspopup="dialog" aria-controls="manager-profile-panel" disabled>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
     </button>
     <section id="manager-profile-panel" class="manager-profile-panel dashboard-profile-panel" role="dialog" tabindex="-1" hidden>
       <a class="manager-profile-identity dashboard-profile-identity"><span id="platform-avatar" class="platform-avatar" aria-hidden="true"></span><div><strong id="platform-account" dir="auto"></strong><span id="manager-profile-email" dir="ltr"></span></div></a>
@@ -30,6 +29,7 @@ export function createManagerProfile({
   const find = (selector) => root.querySelector(selector);
   find(".dashboard-profile-identity").href = "/dashboard/" + localeQuery(language);
   const button = find("#manager-profile-button");
+  const avatar = createProfileAvatar(button, find("#platform-avatar"));
   const panel = find("#manager-profile-panel");
   if (locationLabel) {
     find(".dashboard-profile-location__label").textContent = workspaceText(language, "אתם כאן", "You are here");
@@ -41,6 +41,7 @@ export function createManagerProfile({
   find("#platform-sign-out").textContent = he ? "התנתקות" : "Sign out";
   const popover = attachPopover(button, panel, { align: "end" });
   return {
+    avatar,
     update(profile, user = {}) {
       const name =
         profile.user?.name ||
@@ -49,7 +50,6 @@ export function createManagerProfile({
         user.email ||
         "WIFIGATE";
       find("#platform-account").textContent = name;
-      renderProfileAvatar(find("#platform-avatar"), name, user.photoURL, language);
       find("#manager-profile-email").textContent =
         profile.user?.email || user.email || "";
       const roles = find("#manager-profile-roles");
@@ -60,12 +60,12 @@ export function createManagerProfile({
       if (popover.isOpen) popover.place();
     },
     clear() {
+      avatar.clear();
       renderProfileRoles(find("#manager-profile-roles"));
       popover.close();
       button.disabled = true;
       for (const selector of [
         "#platform-account",
-        "#platform-avatar",
         "#manager-profile-email",
         "#manager-profile-roles",
       ])

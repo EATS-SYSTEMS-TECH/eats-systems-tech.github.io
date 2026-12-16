@@ -97,7 +97,7 @@ body.dashboard-home-page :is(#manager-profile-button, #platform-language)::after
   mask: var(--home-icon) center / contain no-repeat;
 }
 body.dashboard-home-page :is(#manager-profile-button, #platform-language)[aria-expanded=true]::after { transform: rotate(180deg); }
-body.dashboard-home-page :is(#manager-profile-button:has(.home-account-initials) > svg, #platform-language:has(.home-language-name) img) {
+body.dashboard-home-page #platform-language:has(.home-language-name) img {
   display: none;
 }
 body.dashboard-home-page .home-account-name {
@@ -108,19 +108,7 @@ body.dashboard-home-page .home-account-name {
   text-overflow: ellipsis;
   overflow: hidden;
 }
-body.dashboard-home-page .home-account-initials {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #e0ebff;
-  color: var(--home-blue);
-  font-size: 14px;
-  font-weight: 600;
-}
-body.dashboard-home-page .home-account-initials .dashboard-identity-tag {
+body.dashboard-home-page .dashboard-profile-art .dashboard-identity-tag {
   position: absolute;
   inset-inline-end: -3px;
   bottom: -1px;
@@ -134,7 +122,7 @@ body.dashboard-home-page .home-account-initials .dashboard-identity-tag {
   border: 0;
   border-radius: 50%;
 }
-body.dashboard-home-page .home-account-initials .dashboard-identity-tag svg { color: var(--home-blue); }
+body.dashboard-home-page .dashboard-profile-art .dashboard-identity-tag svg { color: var(--home-blue); }
 body.dashboard-home-page .platform-header :is(.product-switcher__popover, .platform-language__dropdown, .dashboard-profile-panel) {
   border-radius: 17px;
   border: 1px solid var(--home-line);
@@ -303,7 +291,7 @@ body.dashboard-home-page .founder-preview__about { border-radius: 50%; backgroun
     background: currentColor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/contain;
   }
-  body.dashboard-home-page .home-account-initials { width: 33px; height: 33px; font-size: 13px; }
+  body.dashboard-home-page .dashboard-profile-art { width: 33px; height: 33px; }
   body.dashboard-home-page > .portal-a11y-footer a {
     position: static;
     z-index: auto;

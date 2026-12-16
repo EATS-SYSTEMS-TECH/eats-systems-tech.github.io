@@ -306,6 +306,7 @@ html[dir="ltr"]
 }
 .dashboard-profile-identity .platform-avatar {
   display: grid;
+  position: relative;
 }
 body[data-product] .dashboard-profile-panel #platform-account {
   display: block;
@@ -683,7 +684,36 @@ body[data-product] .product-switcher__button:is(:hover, [aria-expanded="true"]) 
 body[data-product] .dashboard-profile-panel { padding: 20px; border-radius: 16px; }
 body[data-product] a.dashboard-profile-identity { border-radius: 10px; }
 .dashboard-profile-identity .platform-avatar { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; place-items: center; background: #f1f5f9; color: #182d48; }
-.dashboard-profile-identity .platform-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.dashboard-profile-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eef5ff;
+}
+:is(.dashboard-profile-art, .dashboard-profile-identity) img[data-profile-illustration] {
+  position: absolute;
+  max-width: none;
+  width: 125%;
+  height: 125%;
+  object-fit: contain;
+  clip-path: ellipse(40% 40%);
+  pointer-events: none;
+}
+/* The man's artwork has a 4:3 canvas. Keep the full image when downsampling
+   its fine lines and clip only the transparent margins to the circular badge. */
+:is(.dashboard-profile-art, .dashboard-profile-identity) img[data-profile-illustration="man"] {
+  width: 166.667%;
+  clip-path: ellipse(30% 40%);
+}
+:is(.dashboard-profile-art, .dashboard-profile-identity) img[data-profile-illustration="neutral"] {
+  width: 70%;
+  height: 70%;
+  clip-path: none;
+}
 .dashboard-profile-panel .dashboard-profile-roles { gap: 14px; margin: 20px 0 12px; }
 .dashboard-profile-roles .dashboard-global-role { display: inline-flex; justify-self: center; padding: 5px 10px; border: 1px solid #dce5f0; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 600; }
 .dashboard-profile-product-card { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--dashboard-line); border-radius: 12px; background: var(--dashboard-soft); text-align: center; }

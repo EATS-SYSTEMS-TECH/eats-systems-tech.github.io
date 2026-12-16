@@ -37,6 +37,11 @@ export function readFounderPreview(identity) {
       owner: state.owner,
       products: products.filter(id => state.products.includes(id)),
       returnTo: safeDashboardPath(state.returnTo),
+      illustration: state.illustration,
+      setIllustration(choice) {
+        this.illustration = choice;
+        remember(this);
+      },
     };
   } catch { return null; }
 }

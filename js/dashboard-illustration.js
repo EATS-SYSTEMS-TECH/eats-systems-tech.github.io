@@ -1,11 +1,6 @@
-import { getProfileIllustration, setProfileIllustration } from "./api/index.js";
+import { setProfileIllustration } from "./api/index.js";
+import { illustrationIds, paintPortrait, portrait } from "./profile-avatar.js";
 import { illustrationCopy } from "./dashboard-illustration-copy.js";
-
-const artwork = {
-  neutral: "/assets/img/dashboard/profile-neutral.webp",
-  man: "/assets/img/dashboard/profile-security.webp",
-  woman: "/assets/img/dashboard/profile-woman.webp",
-};
 
 function node(tag, id, text) {
   const element = document.createElement(tag);
@@ -20,15 +15,7 @@ function button(id, title) {
   return element;
 }
 
-function portrait(choice) {
-  const img = node("img");
-  img.src = artwork[choice];
-  img.alt = "";
-  img.decoding = "async";
-  return img;
-}
-
-export function createIllustrationPicker(dialog, head, language) {
+export function createIllustrationPicker(dialog, head, language, avatar) {
   const t = illustrationCopy(language);
   const edit = button("edit");
   const picture = portrait("neutral");
@@ -64,7 +51,7 @@ export function createIllustrationPicker(dialog, head, language) {
   let dirty = false;
   let busy = false;
   const radios = new Map();
-  for (const id of Object.keys(artwork)) {
+  for (const id of illustrationIds) {
     const label = node("label");
     const input = node("input");
     input.type = "radio";
@@ -85,7 +72,7 @@ export function createIllustrationPicker(dialog, head, language) {
     selected = id;
     edit.dataset.illustration = id;
     edit.setAttribute("aria-label", t.edit + " · " + t[id]);
-    picture.src = artwork[id];
+    paintPortrait(picture, id);
     radios.get(id).checked = true;
   }
   function setBusy(value) {
@@ -123,16 +110,16 @@ export function createIllustrationPicker(dialog, head, language) {
     if (!session || busy || picker.hidden) return;
     const current = session;
     const choice = selected;
-    current.read.abort();
     setBusy(true);
     status.textContent = "";
     try {
       if (current.user) {
         const result = await setProfileIllustration(current.user, choice, current.write.signal);
         if (result?.illustration !== choice) throw new Error("invalid illustration response");
-      }
+      } else current.preview?.setIllustration(choice);
       if (session !== current) return;
       saved = choice;
+      avatar.commit(choice);
       setBusy(false);
       close(dialog.open);
       if (dialog.open) {
@@ -149,7 +136,6 @@ export function createIllustrationPicker(dialog, head, language) {
   });
 
   function clear() {
-    session?.read.abort();
     session?.write.abort();
     session = null;
     saved = "neutral";
@@ -159,21 +145,23 @@ export function createIllustrationPicker(dialog, head, language) {
 
   // A null account is the founder's simulated profile. It never loads or
   // changes the real account's selection. Optional artwork cannot delay login.
-  function bind(user) {
-    if (session && session.user === user) return;
+  function bind(user, preview) {
+    if (session && session.user === user && session.preview === preview) return;
     clear();
     hint.textContent = user ? t.hint : t.preview;
-    const current = { user, read: new AbortController(), write: new AbortController() };
+    const current = { user, preview, write: new AbortController() };
     session = current;
-    if (!user) return;
-    getProfileIllustration(user, current.read.signal).then(result => {
-      if (session !== current || current.read.signal.aborted) return;
-      const choice = result?.illustration;
-      if (!radios.has(choice)) return;
+    if (!user) {
+      // Keep the sample portrait across preview pages only in this tab.
+      saved = illustrationIds.includes(preview?.illustration) ? preview.illustration : "neutral";
+      avatar.commit(saved);
+      render(saved);
+      return;
+    }
+    avatar.bind(user, choice => {
+      if (session !== current) return;
       saved = choice;
       if (!dirty) render(saved);
-    }).catch(() => {
-      // No fallback write. A missing or unreachable preference stays neutral.
     });
   }
   return { bind, clear };

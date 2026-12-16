@@ -1,10 +1,10 @@
 // Keep the existing sign-in, language and permission-aware menus. Only their
 // triggers change on the account home. Never show an email in the top bar.
-export function updateHomeBars(language) {
+export function updateHomeBars() {
   const header = document.querySelector(".platform-header");
   const profile = header?.querySelector("#manager-profile-button");
   if (!profile) return;
-  profile.querySelectorAll(".home-account-initials, .home-account-name").forEach(node => node.remove());
+  profile.querySelector(".home-account-name")?.remove();
   if (!document.body.classList.contains("dashboard-home-page")) {
     header.querySelector(".home-language-name")?.remove();
     return;
@@ -22,14 +22,6 @@ export function updateHomeBars(language) {
   if (profile.disabled) return;
   const account = header.querySelector("#platform-account")?.textContent.trim() || "";
   const name = account.includes("@") ? "" : account;
-  const parts = name.split(/\s+/u);
-  const initials = document.createElement("span");
-  initials.className = "home-account-initials";
-  initials.setAttribute("aria-hidden", "true");
-  const initial = part => [...part][0] || "";
-  initials.textContent = (initial(parts[0]) + (parts.length > 1 ? initial(parts.at(-1)) : ""))
-    .toLocaleUpperCase(language) || initial(account).toLocaleUpperCase(language) || "W";
-  profile.append(initials);
   if (name) {
     const label = document.createElement("bdi");
     label.className = "home-account-name";
@@ -41,6 +33,6 @@ export function updateHomeBars(language) {
   const verified = header.querySelector(".brand .dashboard-identity-tag");
   if (verified) {
     header.querySelector(".brand .dashboard-identity-divider")?.remove();
-    initials.append(verified);
+    profile.querySelector(".dashboard-profile-art").append(verified);
   }
 }

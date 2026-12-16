@@ -1,8 +1,7 @@
-import { renderProfileAvatar } from "./profile-avatar.js";
+import { createProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import {
   hostText,
-  hostLocale,
   hostLanguage,
   initializeHostLocale,
   installHostLanguageSelector,
@@ -66,6 +65,7 @@ if (isLocalStaging) {
 // The account menu opens on its first item a keyboard can reach at this
 // width (the language item shows only on phones; a pending account has no
 // Account and security).
+const avatar = createProfileAvatar($("#account-button"), $("#account-avatar"));
 const accountMenu = attachPopover($("#account-button"), $("#account-menu"), {
   align: "end",
   focus: () =>
@@ -75,6 +75,7 @@ const accountMenu = attachPopover($("#account-button"), $("#account-menu"), {
 });
 
 function hideProtected(sessionEnded = false) {
+  avatar.clear();
   disposeFounderPreview?.();
   disposeFounderPreview = undefined;
   clearAdminOverview();
@@ -99,7 +100,6 @@ function clearSession() {
     "#account-name, #account-email, #account-plan",
   ))
     element.replaceChildren();
-  $("#account-avatar").textContent = "";
   $("#host-workspace-roles")?.replaceChildren();
 }
 
@@ -115,15 +115,9 @@ function showStatus(title, message, retry = true) {
   $("#dashboard-status").textContent = hostText(message);
   $("#refresh-access").hidden = !retry;
 }
-function initial(text) {
-  return (Array.from(String(text ?? "").trim())[0] || "W").toLocaleUpperCase(
-    hostLocale,
-  );
-}
 function renderAccount(user) {
   const profile = identity?.user ?? {};
   const name = profile.displayName || profile.email || user?.email || "";
-  renderProfileAvatar($("#account-avatar"), name, user?.photoURL, language);
   $("#account-name").textContent = name;
   $("#account-email").textContent = profile.email || "";
   renderProfileRoles($("#account-plan"), { platformRole: identity?.platformRole, product: "host", role: identity?.hasPlan ? identity.role : null, verified: identity?.user?.emailVerified === true });
@@ -185,6 +179,7 @@ async function loadDashboard(user) {
       return;
     }
     identity = fresh;
+    avatar.bind(user);
     renderProductSwitcher($("#product-switcher"), platform, "host", language);
     renderFounderPreview(platform);
     renderAccount(user);

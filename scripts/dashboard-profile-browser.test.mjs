@@ -380,7 +380,7 @@ test("each dashboard offers localized language and account menus and opens the p
             await page.keyboard.press("Escape");
             const profile = header.locator(".dashboard-profile-button");
             if (!product) {
-              assert.equal(await profile.locator(".home-account-initials").isVisible(), true);
+              assert.equal(await profile.locator('img[data-profile-illustration="neutral"]').isVisible(), true);
               assert.equal(await profile.locator(".home-account-name").textContent(), "Fixture User");
               assert.equal(await profile.locator(".home-account-name").isVisible(), width > 930);
             } else {

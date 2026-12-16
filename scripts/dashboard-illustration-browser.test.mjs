@@ -69,6 +69,11 @@ async function image(page, id) {
   });
 }
 
+async function checkHeader(page, id) {
+  const images = page.locator("#manager-profile img[data-profile-illustration]");
+  assert.deepEqual(await images.evaluateAll(nodes => nodes.map(img => img.dataset.profileIllustration)), [id, id]);
+}
+
 async function choose(page, id) {
   // Select via the visible label so this also exercises the mobile hit target.
   const copy = illustrationCopy(await page.locator("html").getAttribute("lang"));
@@ -88,6 +93,7 @@ test("Account illustrations preview inline, cancel without a write and persist a
   assert.equal(await page.locator("dialog[open]").count(), 1);
   assert.ok(await page.locator(radio("neutral")).isChecked());
   const man = await choose(page, "man");
+  await checkHeader(page, "neutral");
   await page.locator(cancel).click();
   assert.ok(await page.locator(picker).isHidden());
   assert.equal(await image(page, "neutral"), neutral);
@@ -100,16 +106,19 @@ test("Account illustrations preview inline, cancel without a write and persist a
   await page.locator(save).click();
   await page.locator(picker).waitFor({ state: "hidden" });
   assert.equal(await image(page, "woman"), woman);
+  await checkHeader(page, "woman");
   assert.deepEqual(api.calls, ["GET", { illustration: "woman" }]);
 
   const next = await session(t, browser, api, { mobile: true });
   await openAccount(next, origin, "he");
   assert.equal(await image(next, "woman"), woman);
+  await checkHeader(next, "woman");
   await next.locator(edit).click();
   assert.ok(await next.locator(radio("woman")).isChecked());
   await choose(next, "neutral");
   await next.locator(save).click();
   await next.locator(picker).waitFor({ state: "hidden" });
+  await checkHeader(next, "neutral");
   assert.deepEqual(api.calls, ["GET", { illustration: "woman" }, "GET", { illustration: "neutral" }]);
 });
 
@@ -151,6 +160,7 @@ test("A failed or malformed save keeps the selection and allows retry", async t 
     await page.locator(status).filter({ hasText: illustrationCopy("he").failed }).waitFor();
     assert.ok(await page.locator(radio("woman")).isChecked());
     assert.ok(await page.locator(save).isEnabled());
+    await checkHeader(page, "neutral");
   }
   await page.locator(save).click();
   await page.locator(picker).waitFor({ state: "hidden" });
@@ -187,6 +197,7 @@ for (const method of ["GET", "PUT"]) test(`Switching accounts discards a late il
   if (response) await response.finished();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await image(page, "woman"), replacement);
+  await checkHeader(page, "woman");
   assert.ok(await page.locator(picker).isVisible());
   assert.ok(await page.locator(radio("woman")).isChecked());
   assert.deepEqual(api.calls, method === "GET" ? ["GET", "GET"] : ["GET", { illustration: "man" }, "GET"]);
@@ -200,6 +211,7 @@ test("Founder preview uses only a sample illustration without reading or writing
   await image(page, "woman");
   await page.locator("#home-account .home-drawer-close").click();
   await page.locator(".founder-preview__toggle").click();
+  await page.locator('.founder-preview__option input[value="pay"]').check();
   await Promise.all([
     page.waitForURL(url => url.searchParams.get("preview") === "profile"),
     page.locator(".founder-preview__action").click(),
@@ -212,6 +224,14 @@ test("Founder preview uses only a sample illustration without reading or writing
   await page.locator(save).click();
   await page.locator(picker).waitFor({ state: "hidden" });
   await image(page, "man");
+  await checkHeader(page, "man");
+  await page.locator("#home-account .home-drawer-close").click();
+  const pay = page.locator('.founder-preview__pages a[href*="preview=pay"]');
+  if (!await pay.isVisible()) await page.locator(".founder-preview__toggle").click();
+  await pay.click();
+  await reveal(page);
+  await page.locator('#pay-root .pay-shell[data-mode="workspace"]').waitFor();
+  await checkHeader(page, "man");
   assert.deepEqual(api.calls, ["GET"]);
 });
 

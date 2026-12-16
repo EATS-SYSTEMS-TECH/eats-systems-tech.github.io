@@ -256,8 +256,18 @@ body.dashboard-home-page:has(.home-drawer[open]) { overflow:hidden; }
   pointer-events:none;
 }
 #profile-illustration-edit img { position:absolute; max-width:126px; max-height:100%; width:auto; height:auto; }
+#profile-illustration-edit img[data-profile-illustration="man"] {
+  object-fit:contain; transform:scale(1.78);
+}
+#profile-illustration-choices img[data-profile-illustration="man"] {
+  object-fit:contain; transform:scale(1.4);
+}
+#profile-illustration-edit img[data-profile-illustration="neutral"],
+#profile-illustration-choices img[data-profile-illustration="neutral"] {
+  object-fit:contain; transform:scale(.82);
+}
 #profile-illustration-edit span {
-  /* The shield sits on the right in every illustration, even in RTL. */
+  /* Keep the pencil clear of the shield, including in RTL. */
   position:absolute; left:0; bottom:0; height:32px; width:32px; border-radius:50%;
   background:white; color:var(--home-blue); display:grid; place-items:center;
   border:1px solid #bdd4ff; box-shadow:0 2px 7px #063eab1c;
