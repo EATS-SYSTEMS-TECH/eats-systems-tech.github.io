@@ -11,21 +11,24 @@ import {
 } from "./lib/content-security-policy.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 
-// Every sign-in page and every signed-in workspace document. The legacy /pay/
-// and /manager/ aliases only redirect and load nothing else.
+// Include the closed Pay routes themselves, even though each only redirects.
+const payRedirects = [
+  ["/dashboard/pay/", "/dashboard/"],
+  ["/dashboard/pay/platform/", "/dashboard/"],
+  ["/pay/", "/"],
+  ["/pay/point/", "/"],
+];
 const workspacePages = [
   "dashboard/index.html",
   "dashboard/host/index.html",
   "dashboard/host/overview/index.html",
   "dashboard/manager/index.html",
   "dashboard/manager/platform/index.html",
-  "dashboard/pay/index.html",
-  "dashboard/pay/platform/index.html",
   "dashboard/platform/index.html",
   "dashboard/reservations/index.html",
   "dashboard/factory/index.html",
   "reservations/index.html",
-  "pay/point/index.html",
+  ...payRedirects.map(([path]) => path.slice(1) + "index.html"),
 ];
 const loginPages = SITE_LANGUAGES.map(({ code }) =>
   code === "en" ? "login/index.html" : `${code.toLowerCase()}/login/index.html`,
@@ -89,17 +92,31 @@ test("covered pages load without policy violations and the policy blocks injecte
       window.cspViolations.push(`${event.effectiveDirective} ${event.blockedURI}`);
     });
   });
-  for (const path of ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/pay/", "/dashboard/platform/", "/dashboard/factory/", "/reservations/", "/pay/point/?id=" + "a".repeat(64)]) {
-    await t.test(path, async () => {
+  const pages = ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/platform/", "/dashboard/reservations/", "/dashboard/factory/", "/reservations/"];
+  for (const path of [...pages, ...payRedirects.map(([path]) => path)]) {
+    await t.test(path, async t => {
       const page = await context.newPage();
       t.after(() => page.close());
       const messages = [];
       page.on("console", (message) => {
         if (/Content Security Policy/i.test(message.text())) messages.push(message.text());
       });
-      await page.goto(origin + path, { waitUntil: "load" });
-      await page.waitForTimeout(500);
-      assert.equal(await page.evaluate(() => typeof window.cspViolations), "object", "the page under test was not replaced");
+      if (!pages.includes(path)) {
+        // Hold the parser-blocking script until we check the original document.
+        // Otherwise we would inspect the policy of the next page instead.
+        const held = Promise.withResolvers();
+        t.after(() => held.resolve());
+        await page.route("**/js/pay-redirect.js*", async route => {
+          await held.promise;
+          await route.continue();
+        });
+        await page.goto(origin + path, { waitUntil: "commit" });
+        await page.locator('script[src^="/js/pay-redirect.js"]').waitFor({ state: "attached" });
+        assert.equal(page.url(), origin + path);
+      } else {
+        await page.goto(origin + path, { waitUntil: "load" });
+        await page.waitForTimeout(500);
+      }
       assert.deepEqual(await page.evaluate(() => window.cspViolations), [], path);
       assert.deepEqual(messages, [], path);
       const blocked = await page.evaluate(async () => {
@@ -112,5 +129,43 @@ test("covered pages load without policy violations and the policy blocks injecte
       assert.equal(blocked.ran, false, `${path} blocks an injected inline script`);
       assert.ok(blocked.violations.some((entry) => entry.startsWith("script-src-elem inline")), path);
     });
+  }
+});
+
+test("closed Pay links reach only the intended destination with and without JavaScript", async t => {
+  const { origin, browser } = await startSite(t);
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({ javaScriptEnabled });
+    t.after(() => context.close());
+    for (const [path, fallback] of payRedirects) {
+      await t.test(path + (javaScriptEnabled ? " redirect" : " fallback"), async t => {
+        const page = await context.newPage();
+        t.after(() => page.close());
+        const unexpected = [];
+        // Stop at the destination without loading accounts or marketing code.
+        await page.route("**/*", route => {
+          const request = route.request();
+          const url = new URL(request.url());
+          if (url.origin === origin && (url.pathname === path || url.pathname === "/js/pay-redirect.js"))
+            return route.continue();
+          if (url.origin === origin && request.isNavigationRequest() && ["/dashboard/", "/", "/he/"].includes(url.pathname))
+            return route.fulfill({ contentType: "text/html", body: "<title>Destination</title>" });
+          if (url.pathname !== "/favicon.ico") unexpected.push(request.url());
+          return route.abort();
+        });
+        for (const lang of javaScriptEnabled ? ["", "he", "pt-br"] : ["he"]) {
+          const params = new URLSearchParams({ id: "a".repeat(64), next: "/dashboard/pay/" });
+          if (lang) params.set("lang", lang);
+          const target = !javaScriptEnabled || !lang ? fallback
+            : fallback === "/dashboard/" ? fallback + "?lang=" + lang
+            : lang === "he" ? "/he/" : "/";
+          await page.goto(origin + path + "?" + params + "#payment", { waitUntil: "commit" });
+          await page.waitForURL(origin + target, { timeout: 5000 });
+          assert.equal(page.url(), origin + target);
+          assert.equal(await page.evaluate(() => document.referrer), "");
+        }
+        assert.deepEqual(unexpected, []);
+      });
+    }
   }
 });

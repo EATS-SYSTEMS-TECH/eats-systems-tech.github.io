@@ -40,6 +40,7 @@ test("only redirect stubs are exempt", async () => {
     "pay/index.html",
     "pay/point/index.html",
     "dashboard/pay/index.html",
+    "dashboard/pay/platform/index.html",
     "hotels/index.html",
     "he/automation/index.html",
   ];
@@ -47,6 +48,8 @@ test("only redirect stubs are exempt", async () => {
     assert.equal(isRedirectStub(await read(rel)), true, rel);
   for (const rel of ["index.html", "login/index.html", "dashboard/index.html", "wifigate-link/index.html", "404.html"])
     assert.equal(isRedirectStub(await read(rel)), false, rel);
+  const fallback = '<noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>';
+  assert.equal(isRedirectStub(fallback + '<script src="/app.js"></script><main>Content</main>'), false);
 });
 
 // Each page kind: generated (public, sign-in, invitation, 404), hand-written

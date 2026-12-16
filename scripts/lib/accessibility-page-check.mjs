@@ -29,12 +29,14 @@ const localeOf = (lang) =>
   Object.keys(accessibilityLinkLabels).find((code) => code.toLowerCase() === String(lang).toLowerCase());
 const urlPath = (rel) => "/" + rel.replace(/(^|\/)index\.html$/, "$1");
 
-// A meta refresh, or a script-only page that replaces the location and has
-// no content of its own (/manager/, /pay/).
+// Read noscript fallbacks too. A fallback on a content page does not make
+// the page a redirect, even if it loads an external script.
 export function isRedirectStub(html) {
-  const $ = cheerio.load(html);
-  if ($("meta[http-equiv]").filter((_, node) => /refresh/i.test($(node).attr("http-equiv"))).length) return true;
-  return /location\.replace\(/.test(html) && !$("main").length;
+  const $ = cheerio.load(html, { scriptingEnabled: false });
+  const refresh = $('meta[http-equiv="refresh" i]');
+  if (refresh.not("noscript meta").length) return true;
+  if ($("main").length) return false;
+  return /location\.replace\(/.test(html) || (refresh.length > 0 && $("script[src]").length > 0);
 }
 
 // The partial's element structure (tags, ids, classes, settings), which a
