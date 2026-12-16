@@ -1002,7 +1002,7 @@ function showIdentity(displayIdentity = identity, account = currentUser) {
   $("#account-avatar").textContent = initial(name);
   $("#account-name").textContent = name;
   $("#account-email").textContent = displayIdentity.user.email || "";
-  if (home) home.updateAccount(displayIdentity, account?.metadata);
+  if (home) home.updateAccount(displayIdentity, activeFounderPreview ? null : account);
   else renderProfileDetails(displayIdentity, account?.metadata);
 }
 

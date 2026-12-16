@@ -1,4 +1,5 @@
 import { homeCopy, homeGreeting } from "./dashboard-home-copy.js";
+import { createIllustrationPicker } from "./dashboard-illustration.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { entitledProductIds, visibleProductIds } from "./platform-model.js";
 
@@ -109,6 +110,7 @@ export function createDashboardHome({ language, factory, tools, toolButton, tool
   total.append(note, costsButton);
   billing.append(overview, cards);
   profile.append(account, deletion);
+  const illustration = createIllustrationPicker(profile, accountHead, language);
   deletion.querySelector("#profile-account-management-title").textContent = t("accountDelete");
   document.body.append(profile, billing);
   factory.classList.add("home-tiled");
@@ -139,6 +141,7 @@ export function createDashboardHome({ language, factory, tools, toolButton, tool
   });
 
   function clear() {
+    illustration.clear();
     for (const dialog of [profile, billing, founders]) if (dialog.open) dialog.close();
     for (const el of [title, identity, security, cards, overview, emailState]) el.replaceChildren();
     welcome.hidden = true;
@@ -146,7 +149,9 @@ export function createDashboardHome({ language, factory, tools, toolButton, tool
     document.body.classList.add("dashboard-home-page");
   }
 
-  function updateAccount(data, metadata) {
+  function updateAccount(data, account) {
+    const metadata = account?.metadata;
+    illustration.bind(account);
     const { user, mfa } = data;
     const plans = entitledProductIds(data);
     const isFounder = data.platformRole === "admin";

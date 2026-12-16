@@ -1,6 +1,7 @@
 export { createProfile } from "./auth/create-profile.js";
 export { getProfile } from "./auth/get-profile.js";
 export { getPlatformProfile } from "./auth/get-platform-profile.js";
+export { getProfileIllustration, setProfileIllustration } from "./auth/profile-illustration.js";
 export { portalLogin } from "./auth/portal-login.js";
 export { deletePlatformOrganization, createPlatformOrganization, getPlatformOrganizationOverview, getPlatformDirectory, getPlatformDirectoryFinancials, getPayAccessOrganizations, changePlatformProductAccess } from "./auth/platform-directory.js";
 export { managerRequest } from "./manager.js";
