@@ -1,0 +1,269 @@
+/* Native dialogs keep their own focus, cancel and progress handlers. */
+body.platform-page[data-product="manager"] {
+  :is(.manager-confirm-dialog,.manager-connection-dialog,.manager-gate-action-dialog) {
+    font-family: var(--wm-font);
+    color: var(--wm-ink);
+    border: 1px solid var(--wm-line);
+    border-radius: 24px;
+    box-shadow: 0 18px 70px #20335425;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    &::backdrop { background: #10213e47; backdrop-filter: blur(6px); }
+    & :focus-visible { outline-color: var(--wm-blue); }
+    & :is(h2,h3) { color: var(--wm-ink); line-height: 1.35; }
+    .manager-button > svg { width: 18px; height: 18px; flex-shrink: 0; }
+    :is(.manager-confirm-actions,.manager-gate-action-footer,.manager-connection-dialog__actions) {
+      gap: 9px;
+      flex-wrap: wrap;
+      .manager-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        max-width: 100%;
+        height: auto;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+        line-height: 1.4;
+      }
+    }
+  }
+  :is(.manager-connection-dialog__close,.manager-gate-action-close) {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    color: var(--wm-ink);
+    font: 300 24px/1 var(--wm-font);
+    background: white;
+    border: 0;
+    border-radius: 50%;
+    &:hover:not(:disabled) { color: var(--wm-blue); background: var(--wm-bg); }
+  }
+  .manager-confirm-dialog:not(.manager-guide-image-dialog) {
+    padding: clamp(19px,4vw,28px);
+    #manager-confirm-title {
+      margin: 0 0 14px;
+      font-size: clamp(21px,2vw,24px);
+      font-weight: 700;
+    }
+    #manager-confirm-message { color: var(--wm-muted); font-size: 15px; white-space: pre-line; }
+    #manager-confirm-message:empty { display: none; }
+    .manager-confirm-actions { margin-top: 21px; }
+    .manager-confirm-symbol {
+      display: block;
+      color: var(--wm-blue);
+      background: var(--wm-soft);
+      width: 56px;
+      height: 56px;
+      box-sizing: border-box;
+      padding: 14px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+    }
+    &[data-intent] {
+      & > :is(#manager-confirm-title,#manager-confirm-message) { text-align: center; }
+      .manager-confirm-actions { justify-content: center; }
+    }
+    &[data-intent="danger"] .manager-confirm-symbol { color: #b8283a; background: #fff0f1; }
+    .manager-dialog-progress { color: var(--wm-blue); }
+    .manager-dialog-error { color: #a02333; }
+  }
+
+  /* The user sees the selected system and gate together throughout a request. */
+  .manager-gate-action-dialog {
+    --action-ink: var(--wm-blue);
+    --action-soft: var(--wm-soft);
+    padding: 24px clamp(17px,4vw,28px);
+    .manager-gate-action-header {
+      padding: 0 32px;
+      justify-content: center;
+      text-align: center;
+      border: 0;
+      strong { color: var(--wm-muted); font-weight: 500; font-size: 14px; }
+    }
+    .manager-gate-action-status {
+      padding: 14px 0 0;
+      h2 { font-size: 22px; }
+      p { color: var(--wm-muted); margin-top: 10px; line-height: 1.55; }
+    }
+    .manager-gate-action-art {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 14px;
+      svg { width: 37px; height: 37px; }
+    }
+    &[data-state="confirm"] .manager-gate-action-art {
+      background: transparent;
+      width: min(212px,100%);
+      height: auto;
+      .manager-gate-action-object { display: block; width: 100%; height: auto; }
+    }
+    &[data-state="success"] {
+      --action-ink: #007b62;
+      --action-soft: #e4f8f1;
+      .manager-gate-action-ring { opacity: 0; }
+    }
+    &[data-state="failure"] { --action-ink: #b42336; --action-soft: #ffedef; }
+    &[data-state="uncertain"] { --action-ink: #955609; --action-soft: #fff3d8; }
+    .manager-gate-action-target { margin: 8px 0 0; color: var(--wm-muted); font-size: 13px; }
+    .manager-gate-action-choices {
+      margin: 16px 0 0;
+      input { accent-color: var(--wm-blue); }
+      label:has(:checked) { color: var(--wm-blue); background: var(--wm-soft); border-color: var(--wm-blue); }
+    }
+    .manager-gate-action-simulation { margin-inline: 0; }
+    .manager-gate-action-footer {
+      flex-direction: row-reverse;
+      background: transparent;
+      padding: 0;
+      margin: 20px 0 0;
+      border: 0;
+      .manager-button { flex: none; min-width: min(80px,100%); }
+    }
+  }
+
+  /* The rail advances only at stages reported by the connection. */
+  .manager-connection-dialog {
+    --connection-accent: var(--wm-blue);
+    --connection-pad: clamp(16px,4vw,28px);
+    width: min(540px,calc(100vw - 28px));
+    box-sizing: border-box;
+    border-color: #d4e3ff;
+    box-shadow: 0 18px 80px #17336712;
+    &::backdrop { background: #f1f6fff5; backdrop-filter: blur(12px); }
+    &[open] { display: block; }
+    &[data-state="complete"] { --connection-accent: #007b62; }
+    &[data-state="error"] { --connection-accent: #ad2436; }
+    .manager-connection-dialog__header {
+      padding: 23px var(--connection-pad) 0;
+      background: white;
+      border: 0;
+      gap: 7px;
+      h2 { font-size: clamp(21px,3.5vw,25px); font-weight: 750; }
+    }
+    .manager-connection-dialog__logo { width: min(142px,65%); height: auto; }
+    .manager-connection-dialog__art {
+      display: block;
+      width: min(382px,100%);
+      height: clamp(76px,15vh,130px);
+      margin: 8px 0;
+      object-fit: contain;
+    }
+    .manager-connection-dialog__identity { color: var(--wm-muted); font-size: 14px; }
+    .manager-connection-dialog__body {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      gap: 14px;
+      padding: 18px var(--connection-pad);
+      text-align: center;
+    }
+    .manager-connection-dialog__live {
+      min-height: 0;
+      h3 { font-size: 16px; margin-bottom: 4px; }
+      p { color: var(--wm-muted); font-size: 14px; line-height: 1.55; }
+    }
+    .manager-connection-dialog__rail {
+      order: -2;
+      height: 42px;
+      background: #e8f0fc;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px #d5e4fb;
+    }
+    .manager-connection-dialog__rail::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 7px;
+      border-bottom: 1px dashed #a5c4f0;
+      z-index: 1;
+    }
+    .manager-connection-dialog__fill {
+      background: linear-gradient(105deg, #0b59df, #176bff);
+      box-shadow: none;
+    }
+    &[data-state="pending"] .manager-connection-dialog__rail::after {
+      background: linear-gradient(90deg,transparent 25%,#73b1ff70 47%,#ffffffa8 50%,#73b1ff70 53%,transparent 75%);
+    }
+    .manager-connection-dialog__icons {
+      position: absolute;
+      inset: 0 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 1;
+      color: #557bba;
+      svg { width: 19px; height: 19px; }
+    }
+    &[data-stage="connecting"] .manager-connection-dialog__icons svg:first-child,
+    &[data-stage="loading"] .manager-connection-dialog__icons svg:nth-child(-n+3),
+    &[data-state="complete"] .manager-connection-dialog__icons svg { color: white; }
+    .manager-connection-dialog__meta {
+      order: -1;
+      margin: -6px 0 0;
+      color: var(--wm-muted);
+      font-size: 12px;
+    }
+    .manager-connection-dialog__steps {
+      margin: 0 auto;
+      gap: 8px;
+      text-align: start;
+      li { color: var(--wm-muted); font-size: 14px; gap: 10px; }
+      [data-state="current"] { color: var(--wm-blue); }
+      [data-state="error"] { color: #a12334; }
+    }
+    .manager-connection-dialog__step { width: 24px; height: 24px; flex-basis: 24px; border-radius: 50%; }
+    [data-state="current"] .manager-connection-dialog__step {
+      color: white;
+      background: var(--wm-blue);
+      border-color: var(--wm-blue);
+      box-shadow: none;
+    }
+    .manager-supporting-copy { margin: 0; color: var(--wm-muted); line-height: 1.5; font-size: 13px; }
+    .manager-connection-dialog__simulation { margin: 0; }
+    .manager-connection-dialog__actions {
+      justify-content: center;
+      flex-direction: row;
+      padding: 0 var(--connection-pad) 24px;
+      .manager-button { flex: 0 1 auto; }
+    }
+    &[data-state="error"] {
+      .manager-connection-dialog__art { height: 82px; }
+      .manager-connection-dialog__live { text-align: start; }
+      .manager-connection-dialog__live h3 { color: #9d2133; }
+      .manager-connection-dialog__live p { color: #704046; }
+      .manager-connection-dialog__recovery { margin-block: 0; text-align: start; }
+    }
+    &[data-state="complete"] .manager-connection-dialog__fill { background: #007b62; }
+    &[data-state="error"] .manager-connection-dialog__fill { background: #b33143; }
+    @media (max-height: 690px) {
+      .manager-connection-dialog__header { padding-block-start: 16px; }
+      .manager-connection-dialog__art { height: 65px; margin: 1px; }
+      .manager-connection-dialog__body { padding-block: 13px; gap: 12px; }
+    }
+  }
+
+  #manager-root .manager-progress.is-page {
+    background: white;
+    border: 1px solid var(--wm-line);
+    border-radius: 22px;
+    color: var(--wm-ink);
+    .manager-page-loading-emblem {
+      width: min(300px,100%);
+      height: auto;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      img { width: 100%; height: auto; }
+    }
+    .manager-page-loading-hint { color: var(--wm-muted); font-size: 14px; }
+    .manager-page-loading-track { height: 9px; background: var(--wm-soft); }
+    .manager-page-loading-track i { background: linear-gradient(90deg,#75a8ff,var(--wm-blue)); }
+  }
+}

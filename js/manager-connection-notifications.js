@@ -1,4 +1,5 @@
 import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
 export function createManagerConnectionNotifications({ language = "en" } = {}) {
   const t = (he, en) => workspaceText(language, he, en);
   let baseTitle = document.title, appliedTitle, current, notice;
@@ -56,10 +57,12 @@ export function createManagerConnectionNotifications({ language = "en" } = {}) {
       if (!supported() || Notification.permission !== "granted") return;
       try {
         notice = new Notification(title, {
+          lang: language,
+          dir: localeDirection(language),
           body: `${current.systemName} · ${success
             ? t("אפשר לחזור לסביבת הניהול.", "Your management workspace is ready.")
             : t("חזרו לטאב לפרטי החיבור ולניסיון נוסף.", "Return to this tab for details and retry options.")}`,
-          icon: "/assets/wifigate-logo.png",
+          icon: "/assets/img/wifigate-login-logo.webp",
           tag: "wifigate-manager-connection",
         });
         const sent = notice;

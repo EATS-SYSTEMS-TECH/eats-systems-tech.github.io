@@ -1,4 +1,4 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 
 const node = (tag, text, className) => {
@@ -24,7 +24,7 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
   const buttons = [...steps.children].map((step, index) => {
     const button = node("button");
     button.type = "button";
-    button.setAttribute("aria-label", t(`שלב ${index + 1}: `, `Step ${index + 1}: `) + step.querySelector(".manager-setup-step-copy strong").textContent);
+    button.setAttribute("aria-label", workspaceFormat(language, `שלב ${index + 1}: `, "Step {0}: ", index + 1) + step.querySelector(".manager-setup-step-copy strong").textContent);
     button.append(node("span", String(index + 1), "manager-setup-marker-number"), node("span", labels[index], "manager-setup-marker-label"));
     button.addEventListener("click", () => select(index, true));
     markers.append(button);
@@ -62,9 +62,9 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
     const finished = index === count - 1;
     guide.dataset.guideComplete = String(finished);
     meter.value = index + 1;
-    const text = t(`שלב ${index + 1} מתוך ${count}`, `Step ${index + 1} of ${count}`);
+    const text = workspaceFormat(language, `שלב ${index + 1} מתוך ${count}`, "Step {0} of {1}", index + 1, count);
     meter.setAttribute("aria-valuetext", text);
-    status.textContent = finished ? t(`${count} מתוך ${count} · השלב האחרון`, `${count} of ${count} · Final step`) : text;
+    status.textContent = finished ? workspaceFormat(language, `${count} מתוך ${count} · השלב האחרון`, "{0} of {1} · Final step", count, count) : text;
     progress.textContent = text;
     buttons.forEach((button, i) => {
       if (i === index) button.setAttribute("aria-current", "step"); else button.removeAttribute("aria-current");

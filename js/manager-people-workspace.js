@@ -2,8 +2,18 @@ import { workspaceText } from "./workspace-copy.js";
 // Presentation only: existing row actions, CSV flows and gate writes are reused.
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { managerLocationArt } from "./manager-art.js";
-export function organizeManagerPeople(content, { language, tab, rows, editor, status }) {
-  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
+import { managerUiIcon } from "./manager-ui-icons.js";
+import { localeDirection } from "./site-locale.js";
+
+export function managerPersonInitials(name) {
+  const words = String(name || "").trim().split(/\s+/);
+  const initials = [words[0], words.length > 1 ? words.at(-1) : ""]
+    .map(word => Array.from(word)[0] || "").join("");
+  return initials.toUpperCase() || "?";
+}
+
+export function organizeManagerPeople(content, { language, tab, rows, editor, status, count: total, capacity, gateName }) {
+  const t = (h, e) => workspaceText(language, h, e);
   const el = (tag, text, cls) => {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = text;
@@ -20,13 +30,24 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   const wrap = content.querySelector(".manager-table-wrap");
   const table = wrap?.querySelector("table");
   const workspace = el("section", undefined, "manager-people-workspace");
-  const header = createManagerSectionHeading({title:tab === "users" ? t("משתמשי המערכת", "System users") : t("מנהלי המערכת", "System administrators"),description:t("ניהול פרטי הקשר והגישה לשער הנבחר", "Manage contact details and access to the selected gate"),icon:tab === "users" ? "people" : "admin",level:"h4",className:"manager-people-header"});
+  const used = more ? total : rows.length;
+  const format = new Intl.NumberFormat(language);
+  const usage = Number.isInteger(used) && used >= rows.length && capacity >= used && capacity > 0
+    ? `${format.format(used)} / ${format.format(capacity)}`
+    : "";
+  const header = createManagerSectionHeading({
+    title: tab === "users" ? t("משתמשים", "Users") : t("מנהלים", "Administrators"),
+    description: [gateName, usage].filter(Boolean).join(" · ") ||
+      t("ניהול פרטי הקשר והגישה לשער הנבחר", "Manage contact details and access to the selected gate"),
+    icon: tab === "users" ? "people" : "admin", level: "h4", className: "manager-people-header",
+  });
   const tools = el("div", undefined, "manager-people-tools");
   const add = el("button", tab === "users" ? t("הוספת משתמש", "Add user") : t("הוספת מנהל", "Add administrator"), "manager-button primary");
   add.type = "button";
+  add.prepend(managerUiIcon("add"));
   // Add and edit open the same gate form in a modal dialog.
   const dialog = el("dialog", undefined, "manager-people-editor manager-people-dialog");
-  dialog.dir = he ? "rtl" : "ltr";
+  dialog.dir = localeDirection(language);
   dialog.id = `manager-people-dialog-${tab}`;
   dialog.setAttribute("aria-labelledby", `${dialog.id}-title`);
   dialog.setAttribute("aria-describedby", `${dialog.id}-note`);
@@ -96,6 +117,7 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   });
   const exports = el("details", undefined, "manager-people-exports");
   const exportLabel = el("summary", t("ייצוא CSV", "Export CSV"), "manager-button");
+  exportLabel.prepend(managerUiIcon("export"));
   exports.append(exportLabel);
   const exportOptions = el("div", undefined, "manager-people-export-options");
   for (const button of [displayed, all]) if (button) exportOptions.append(button);
@@ -108,21 +130,40 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   workspace.addEventListener("click", event => {
     if (!exports.contains(event.target) || event.target.closest("button")) exports.open = false;
   });
-  tools.append(add);
-  if (importButton) tools.append(importButton);
+  header.append(add);
+  if (importButton) {
+    const download = managerUiIcon("export");
+    download.classList.add("manager-import-icon");
+    importButton.prepend(download);
+    tools.append(importButton);
+  }
   tools.append(exports);
-  header.append(tools);
   const filter = el("div", undefined, "manager-people-filter");
-  const searchLabel = el("label", t("חיפוש ברשומות שנטענו", "Search loaded records"));
+  const searchLabel = el("label", undefined, "manager-people-search-field");
   const search = el("input");
   search.type = "search";
+  search.setAttribute("aria-label", t("חיפוש ברשומות שנטענו", "Search loaded records"));
   search.placeholder = t("שם, טלפון או אימייל", "Name, phone or email");
   search.autocomplete = "off";
-  searchLabel.append(search);
+  searchLabel.append(managerUiIcon("search"), search);
   // Floor, apartment and parking each have their own exact-match search.
   const locationSearch = el("div", undefined, "manager-people-location-search");
   locationSearch.setAttribute("role", "group");
-  locationSearch.setAttribute("aria-label", t("חיפוש לפי מיקום", "Search by location"));
+  const locationLabel = t("חיפוש לפי מיקום", "Search by location");
+  locationSearch.setAttribute("aria-label", locationLabel);
+  locationSearch.id = `manager-location-search-${tab}`;
+  const locationToggle = el("button", undefined, "manager-button manager-location-toggle");
+  locationToggle.type = "button";
+  locationToggle.title = locationLabel;
+  locationToggle.setAttribute("aria-label", locationLabel);
+  locationToggle.setAttribute("aria-expanded", "false");
+  locationToggle.setAttribute("aria-controls", locationSearch.id);
+  locationToggle.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6h5m4 0h11M2 18h11m4 0h5"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>';
+  locationToggle.addEventListener("click", () => {
+    const expanded = locationToggle.getAttribute("aria-expanded") === "true";
+    locationToggle.setAttribute("aria-expanded", String(!expanded));
+  });
+  tools.append(locationToggle);
   const locationInputs = [["floorNumber", "floor", t("קומה", "Floor")], ["apartmentNumber", "apartment", t("דירה", "Apartment")], ["parkingNumber", "parking", t("חניה", "Parking")]].map(([key, art, label]) => {
     const card = el("label", undefined, "manager-people-location-filter");
     const input = el("input");
@@ -136,7 +177,7 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   });
   const count = el("p", "", "manager-people-count");
   count.setAttribute("role", "status");
-  filter.append(searchLabel, locationSearch, count);
+  filter.append(searchLabel, tools, locationSearch);
   const noMatches = el("p", t("לא נמצאו רשומות מתאימות בחיפוש. נסו שם או מספר אחר.", "No matching loaded records. Try another name or number."), "manager-people-no-matches");
   noMatches.hidden = true;
   const rendered = [];
@@ -155,9 +196,12 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
       for (const [i, button] of [...actions.querySelectorAll("button")].entries()) {
         button.classList.add(i ? "manager-people-delete" : "manager-people-edit");
         button.title = `${button.textContent}: ${data.name || data.localNumber}`;
+        const label = el("span", button.textContent);
+        const glyph = managerUiIcon(i ? "remove" : "edit");
+        button.replaceChildren(glyph, label);
       }
       const person = el("td", undefined, "manager-people-person");
-      const avatar = el("span", String(data.name || "?").trim().slice(0, 1).toUpperCase(), "manager-people-avatar");
+      const avatar = el("span", managerPersonInitials(data.name), "manager-people-avatar");
       avatar.setAttribute("aria-hidden", "true");
       const contact = el("div");
       contact.append(el("strong", data.name || t("ללא שם", "Unnamed")));
@@ -183,23 +227,36 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
     const query = search.value.trim().toLocaleLowerCase();
     const exact = locationInputs.map(({ key, input }) => [key, input.value.trim().toLocaleLowerCase()]).filter(([, value]) => value);
     const filtering = Boolean(query || exact.length);
+    locationToggle.classList.toggle("is-active", Boolean(exact.length));
     let visible = 0;
     for (const item of rendered) {
       item.row.hidden = !item.text.includes(query) || exact.some(([key, value]) => String(item.data[key] ?? "").trim().toLocaleLowerCase() !== value);
       if (!item.row.hidden) visible++;
     }
-    count.textContent = filtering
-      ? t(`${visible} מתוך ${rows.length === 1 ? "רשומה אחת שנטענה" : `${rows.length} רשומות שנטענו`}`, `${visible} of ${rows.length} loaded ${rows.length === 1 ? "record" : "records"}`)
-      : rows.length === 1 ? t("רשומה אחת נטענה", "1 loaded record") : t(`${rows.length} רשומות שנטענו`, `${rows.length} loaded records`);
+    const loaded = rows.length === 1 ? t("רשומה אחת נטענה", "1 loaded record")
+      : t("{count} רשומות שנטענו", "{count} loaded records").replace("{count}", format.format(rows.length));
+    count.textContent = filtering ? `${format.format(visible)} / ${loaded}` : loaded;
     noMatches.hidden = !filtering || visible > 0;
   };
   for (const input of [search, ...locationInputs.map(item => item.input)]) input.addEventListener("input", update);
   update();
-  workspace.append(header, dialog, filter);
-  if (wrap) workspace.append(wrap);
-  else workspace.append(el("p", t("אין עדיין רשומות. הוסיפו אדם ראשון או ייבאו קובץ CSV.", "No records yet. Add the first person or import a CSV file."), "manager-people-empty"));
-  workspace.append(noMatches);
-  if (more || loadAll) { const footer = el("footer", undefined, "manager-people-footer"); footer.append(el("span", t("טענו רשומות נוספות כדי להרחיב את הרשימה והחיפוש", "Load more records to extend the list and search"))); if (more) footer.append(more); if (loadAll) footer.append(loadAll); workspace.append(footer); }
+  const list = el("div", undefined, "manager-access-list");
+  list.append(filter);
+  if (wrap) list.append(wrap);
+  else list.append(el("p", t("אין עדיין רשומות. הוסיפו אדם ראשון או ייבאו קובץ CSV.", "No records yet. Add the first person or import a CSV file."), "manager-people-empty"));
+  list.append(noMatches);
+  const footer = el("footer", undefined, "manager-people-footer");
+  footer.append(count);
+  if (more || loadAll) {
+    const pages = el("div", undefined, "manager-people-pages");
+    pages.setAttribute("role", "group");
+    pages.setAttribute("aria-label", t("טענו רשומות נוספות כדי להרחיב את הרשימה והחיפוש", "Load more records to extend the list and search"));
+    if (more) pages.append(more);
+    if (loadAll) pages.append(loadAll);
+    footer.append(pages);
+  }
+  list.append(footer);
+  workspace.append(header, dialog, list);
   // All controls have been moved before discarding the generic action container.
   panel?.remove();
   content.replaceChildren(workspace);

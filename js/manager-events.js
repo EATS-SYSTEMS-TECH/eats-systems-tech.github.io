@@ -1,14 +1,18 @@
 import {
-  DEFAULT_MAX_EVENTS, EVENT_MINUTE_STEP, MINUTES_PER_DAY, absoluteRows,
+  DEFAULT_MAX_EVENTS, EVENT_MINUTE_STEP, MINUTES_PER_DAY, ONE_TIME_MAX_DAYS_AHEAD, absoluteRows,
   addedBlocks, applyDayEdit, blocksEqual, decodeEventWeek, formatDuration,
-  formatEpochDay, formatMinutes, gateLocalDayMinute, insertBlock, moveBlock,
-  replaceAll, resizeBlock, setBlockTimes, toWireRows, upcomingDates,
+  formatMinutes, gateLocalDayMinute, insertBlock, moveBlock,
+  replaceAll, resizeBlock, setBlockTimes, toWireRows, upcomingDates, weekdayOfEpochDay,
 } from "./manager-events-model.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
+import { workspaceDictionary } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
 
 const COPY = {
   he: {
     title: "אירועים מתוזמנים", days: ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"],
+    add: "הוספת אירוע", weeklyPlanner: "תכנון שבועי", previous: "השבוע הקודם", next: "השבוע הבא",
+    all: "הגדרות לכל האירועים", clearHelp: "מחיקה מסירה את כל האירועים השמורים. נבקש אישור לפני ביצוע.",
     short: ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"], open: "שער פתוח", close: "שער סגור",
     help: "לוח שבועי: בשעות האירוע השער פתוח בירוק או סגור באדום. אירוע חד־פעמי של השבוע הקרוב מסומן במסגרת מקווקוות. הקו הכחול עם המשולש מציין את הזמן הנוכחי באזור הזמן של השער. בחרו יום לעריכה.",
     editHelp: "בחרו צבע ולחצו על הציר כדי להוסיף אירוע. גררו את האירוע להזזה או את קצותיו לשינוי השעות. כפתורי מינוס ופלוס מדייקים ב־10 דקות.",
@@ -26,6 +30,8 @@ const COPY = {
   },
   en: {
     title: "Scheduled events", days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    add: "Add event", weeklyPlanner: "Weekly planner", previous: "Previous week", next: "Next week",
+    all: "All-event settings", clearHelp: "Remove every saved event. Confirmation is required before deletion.",
     short: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], open: "Gate open", close: "Gate closed",
     help: "A weekly plan: during an event the gate is open in green or closed in red. A one-time event in the coming week has a dashed outline. The blue line and triangle mark the current time in the gate's time zone. Choose a day to edit it.",
     editHelp: "Pick a color and tap the timeline to add an event. Drag the event to move it or an edge to change its hours. Minus and plus fine-tune by 10 minutes.",
@@ -67,14 +73,29 @@ export function createManagerEvents({
   maxEvents = DEFAULT_MAX_EVENTS, clock, confirm = async (message) => window.confirm(message),
   onTableChanged = () => {}, isCurrent = () => true, errorText,
 }) {
-  const lang = language === "he" ? "he" : "en", copy = COPY[lang];
+  const copy = workspaceDictionary(language, COPY.he, COPY.en);
+  const dateFormat = options => new Intl.DateTimeFormat(language, { timeZone:"UTC", ...options });
+  const dayDate = day => new Date(day * 86_400_000);
+  const weekFormat = dateFormat({ day:"numeric", month:"long", year:"numeric" });
+  const compactDate = dateFormat({ day:"numeric", month:"short" });
+  const weekday = dateFormat({ weekday:"long" });
+  const hours = new Intl.NumberFormat(language, { style:"unit", unit:"hour" });
+  const minutes = new Intl.NumberFormat(language, { style:"unit", unit:"minute" });
+  const selectionLabel = block => {
+    const length = block.end - block.start;
+    const duration = language === "en" || language === "he" ? formatDuration(length, language) :
+      [length >= 60 && hours.format(Math.floor(length / 60)), length % 60 && minutes.format(length % 60)].filter(Boolean).join(" ");
+    return `${block.action === "OPEN" ? copy.open : copy.close} · ${duration}`;
+  };
+  // 1970-01-04 is Sunday, index zero in the controller's event protocol.
+  const dayNames = language === "he" ? copy.days : Array.from({ length:7 }, (_, index) => weekday.format(dayDate(3 + index)));
   const limit = Number.isInteger(maxEvents) && maxEvents > 0 ? maxEvents : DEFAULT_MAX_EVENTS;
   const countLabel = (count) => `\u2066${count} / ${limit}\u2069 ${copy.count}`;
-  let table = initialTable, busy = false, disposed = false, notice = "", noticeDanger = false;
+  let table = initialTable, busy = false, disposed = false, notice = "", noticeDanger = false, weekOffset = 0;
   let dialog, editor, returnFocus, pendingFocus, timer;
   const alive = () => !disposed && isCurrent();
   const section = el("section", undefined, "manager-events");
-  section.dir = lang === "he" ? "rtl" : "ltr";
+  section.dir = localeDirection(language);
   root.append(section);
 
   function rows() { return absoluteRows(table.items, table.today); }
@@ -88,7 +109,7 @@ export function createManagerEvents({
     onTableChanged(candidate);
   }
   const now = () => clock?.set && Number.isInteger(clock.tz) ? gateLocalDayMinute(Date.now(), clock.tz) : undefined;
-  const describe = (block) => `${block.action === "OPEN" ? copy.open : copy.close} ${formatMinutes(block.start)}–${formatMinutes(block.end)}${block.date ? ` (${formatEpochDay(block.date)})` : ""}`;
+  const describe = (block) => `${block.action === "OPEN" ? copy.open : copy.close} ${formatMinutes(block.start)}–${formatMinutes(block.end)}${block.date ? ` (${compactDate.format(dayDate(block.date))})` : ""}`;
   const feedback = (text, danger = true) => {
     notice = text; noticeDanger = danger;
     if (editor) renderEditor(); else renderWeek();
@@ -196,7 +217,7 @@ export function createManagerEvents({
       const startX = bounds.left + block.start / 1440 * bounds.width;
       const endX = bounds.left + block.end / 1440 * bounds.width;
       const edge = Math.abs(event.clientX - startX) <= 10 ? "start" : Math.abs(event.clientX - endX) <= 10 ? "end" : "move";
-      drag = { id: event.pointerId, x: event.clientX, minute, initial: blocks.map((item) => ({ ...item })), index, edge, moved: false };
+      drag = { id: event.pointerId, x: event.clientX, initial: blocks.map((item) => ({ ...item })), index, edge };
       track.setPointerCapture(event.pointerId);
       selected = index; paint(); renderSelected();
     });
@@ -204,12 +225,20 @@ export function createManagerEvents({
       if (!drag || drag.id !== event.pointerId || busy) return;
       const width = track.getBoundingClientRect().width;
       const delta = (event.clientX - drag.x) / width * 1440;
-      if (Math.abs(event.clientX - drag.x) > 3) drag.moved = true;
       const original = drag.initial[drag.index];
-      blocks = drag.edge === "move"
+      const next = drag.edge === "move"
         ? moveBlock(drag.initial, drag.index, original.start + delta, locked)
         : resizeBlock(drag.initial, drag.index, drag.edge, original[drag.edge] + delta, locked);
-      setDraft(blocks); notice = ""; paint(); renderSelected(); updateSave();
+      if (blocksEqual(blocks, next)) return;
+      blocks = next;
+      setDraft(blocks); notice = ""; paint(); updateSave();
+      // Keep native selects in place during a drag. Rebuild their bounds on release.
+      const block = blocks[drag.index];
+      const panel = dialog.querySelector("[data-event-selected]");
+      panel.querySelector("strong").textContent = selectionLabel(block);
+      for (const input of panel.querySelectorAll(".manager-event-time")) {
+        input.value = String(block[input.dataset.eventFocus]);
+      }
     });
     const finish = (event) => {
       if (!drag || drag.id !== event.pointerId) return;
@@ -242,51 +271,109 @@ export function createManagerEvents({
     if (!validTable(table)) {
       section.append(el("h3", copy.title), el("p", copy.failed, "manager-event-notice is-error"), action(copy.retry, refresh)); return;
     }
+    const current = now();
+    const weekStart = table.today ? table.today - weekdayOfEpochDay(table.today) + weekOffset : 0;
+    const week = decodeEventWeek(rows().filter(row => row.length < 5 || (weekStart && row[4] >= weekStart && row[4] < weekStart + 7)));
+    const top = el("header", undefined, "manager-event-header manager-event-title");
+    const add = action(copy.add, () => openEditor(table.today && !weekOffset ? weekdayOfEpochDay(table.today) : 0), "is-primary");
+    add.prepend(managerUiIcon("add"));
+    add.disabled = busy;
+    add.dataset.eventFocus = "add";
+    top.append(el("h3", copy.title), add);
+    section.append(top);
     const card = el("div", undefined, "manager-event-card");
     const head = el("div", undefined, "manager-event-header");
-    const heading = el("div", undefined, "manager-event-heading");
-    heading.append(el("span", lang === "he" ? "תכנון שבועי" : "Weekly planner", "manager-event-eyebrow"), el("h3", copy.title));
-    heading.prepend(managerUiIcon("calendar"));
+    const range = el("div", undefined, "manager-event-range");
+    const title = weekStart ? weekFormat.formatRange(dayDate(weekStart), dayDate(weekStart + 6)) : copy.weeklyPlanner;
+    range.append(el("h4", title));
+    if (weekStart) {
+      for (const delta of [-7, 7]) {
+        const change = action("", () => { weekOffset += delta; renderWeek(); }, "manager-week-jump");
+        change.dataset.eventFocus = delta < 0 ? "previous" : "next";
+        change.setAttribute("aria-label", delta < 0 ? copy.previous : copy.next);
+        change.append(managerUiIcon(delta < 0 ? "previous" : "next"));
+        change.disabled = busy || weekOffset + delta < 0 || weekStart + delta > table.today + ONE_TIME_MAX_DAYS_AHEAD;
+        range.append(change);
+      }
+    }
     const capacity = el("div", undefined, "manager-event-capacity");
     const meter = el("meter"); meter.min = 0; meter.max = limit; meter.value = table.items.length;
     meter.setAttribute("aria-label", countLabel(table.items.length));
     capacity.append(el("span", countLabel(table.items.length), "manager-event-count"), meter);
-    head.append(heading, capacity);
-    card.append(head, el("p", copy.help, "manager-event-help"));
+    range.append(capacity);
     const legend = el("div", undefined, "manager-event-legend");
-    for (const [type, label] of [["open", copy.open], ["close", copy.close]]) legend.append(el("span", label, `is-${type}`));
-    const once = el("span", copy.once, "is-once"); legend.append(once, el("span", copy.currentTime, "is-now"));
-    card.append(legend);
-    const week = decodeEventWeek(rows().filter((row) => row.length < 5 || row[4] < table.today + 7));
+    for (const [type, label] of [["open", copy.open], ["close", copy.close], ["once", copy.once]]) {
+      legend.append(el("span", label, `is-${type}`));
+    }
+    head.append(range, legend);
+    card.append(head);
     const chart = el("div", undefined, "manager-event-week");
-    const axisRow = el("div", undefined, "manager-event-day"); axisRow.append(el("span"), axis(), el("span")); chart.append(axisRow);
+    // Expand the daytime window for early, late and overnight schedules.
+    const visible = week.flat();
+    const minute = weekOffset ? undefined : current?.minute;
+    const first = Math.floor(Math.min(360, minute ?? 360, ...visible.map(block => block.start)) / 120) * 120;
+    const last = Math.ceil(Math.max(1200, minute ?? 1200, ...visible.map(block => block.end)) / 120) * 120;
+    const position = value => `${100 * (value - first) / (last - first)}%`;
+    chart.style.setProperty("--wm-calendar-rows", String((last - first) / 120));
+    const scale = el("div", undefined, "manager-calendar-hours");
+    scale.setAttribute("aria-hidden", "true");
+    for (let tick = first; tick <= last; tick += 120) {
+      if (minute !== undefined && Math.abs(tick - minute) < 45) continue;
+      const label = el("div", formatMinutes(tick));
+      label.style.top = position(tick);
+      scale.append(label);
+    }
+    if (minute !== undefined) {
+      const nowLine = el("span", formatMinutes(minute), "manager-calendar-current");
+      nowLine.style.top = position(minute);
+      nowLine.title = copy.currentTime;
+      scale.append(nowLine);
+    }
+    chart.append(scale);
     week.forEach((blocks, day) => {
-      const row = el("div", undefined, "manager-event-day");
-      const dayLabel = el("span", undefined, "manager-event-day-label");
-      dayLabel.append(el("span", copy.short[day], "manager-event-day-short"), el("span", copy.days[day], "manager-event-day-full"));
-      const open = action("", () => openEditor(day), "manager-event-day-track");
-      open.dataset.eventFocus = `day-track-${day}`;
-      open.setAttribute("aria-label", `${copy.edit} ${copy.days[day]}${blocks.length ? ": " + blocks.map(describe).join(", ") : ". " + copy.empty}`);
-      open.append(timeline(blocks, { day })); open.disabled = busy;
+      const row = el("div", undefined, "manager-calendar-day");
+      const date = weekStart ? weekStart + day : undefined;
+      if (date && date === table.today) row.classList.add("is-today");
       const edit = action("", () => openEditor(day), "manager-event-edit");
-      const pencil = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      pencil.setAttribute("viewBox", "0 0 24 24"); pencil.setAttribute("width", "18"); pencil.setAttribute("height", "18");
-      pencil.setAttribute("fill", "none"); pencil.setAttribute("stroke", "currentColor"); pencil.setAttribute("stroke-width", "1.7"); pencil.setAttribute("aria-hidden", "true");
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("d", "m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"); pencil.append(path); edit.append(pencil);
+      edit.append(el("span", dayNames[day]));
+      if (date) edit.append(el("span", compactDate.format(dayDate(date))));
       edit.dataset.eventFocus = `day-edit-${day}`;
-      edit.setAttribute("aria-label", `${copy.edit} ${copy.days[day]}`); edit.disabled = busy;
-      row.append(dayLabel, open, edit); chart.append(row);
+      edit.setAttribute("aria-label", `${copy.edit} ${dayNames[day]} ${date ? compactDate.format(dayDate(date)) : ""}`);
+      edit.disabled = busy;
+      const open = action("", event => {
+        const target = event.target.closest("[data-week-block]");
+        openEditor(day, target && blocks[Number(target.dataset.weekBlock)]);
+      }, "manager-event-day-track");
+      open.dataset.eventFocus = `day-track-${day}`;
+      open.setAttribute("aria-label", `${copy.edit} ${dayNames[day]}${blocks.length ? ": " + blocks.map(describe).join(", ") : ". " + copy.empty}`);
+      open.disabled = busy;
+      for (const [index, block] of blocks.entries()) {
+        const entry = el("span", undefined, `manager-calendar-entry is-${block.action.toLowerCase()}${block.date ? " is-once" : ""}`);
+        entry.dataset.weekBlock = String(index);
+        entry.title = describe(block);
+        entry.style.top = position(block.start);
+        entry.style.height = `${100 * (block.end - block.start) / (last - first)}%`;
+        if (block.end - block.start < 100) entry.classList.add("is-compact");
+        const duration = el("bdi", `${formatMinutes(block.start)}–${formatMinutes(block.end)}`);
+        duration.dir = "ltr";
+        entry.append(el("strong", block.action === "OPEN" ? copy.open : copy.close), duration);
+        open.append(entry);
+        open.append(el("wbr"));
+      }
+      if (!blocks.length) open.append(el("span", copy.empty, "manager-calendar-empty"));
+      row.append(edit, open); chart.append(row);
     });
-    card.append(chart); section.append(card);
+    card.append(chart, el("p", copy.help, "manager-event-help"));
+    section.append(card);
     const controls = el("div", undefined, "manager-event-global-actions");
-    controls.append(el("h4", lang === "he" ? "הגדרות לכל האירועים" : "All-event settings"));
+    controls.append(el("h4", copy.all));
     const clear = action(copy.clear, async () => {
       if (!busy && await confirm(copy.clearConfirm) && alive()) await mutate("ADMIN_CLEAR_EVENTS", {});
     }, "is-danger");
     clear.disabled = busy || table.items.length === 0;
     clear.dataset.eventFocus = "clear";
     const danger = el("div", undefined, "manager-event-clear-row");
-    danger.append(el("p", lang === "he" ? "מחיקה מסירה את כל האירועים השמורים. נבקש אישור לפני ביצוע." : "Remove every saved event. Confirmation is required before deletion.", "manager-event-help"), clear);
+    danger.append(el("p", copy.clearHelp, "manager-event-help"), clear);
     controls.append(danger); section.append(controls); renderNotice(section);
     if (focus) section.querySelector(`[data-event-focus='${focus}']`)?.focus();
   }
@@ -323,15 +410,19 @@ export function createManagerEvents({
     if (busy || !editor) return;
     if (!dirty() || await confirm(copy.discard)) { closeEditor(); renderWeek(); }
   }
-  function openEditor(day) {
+  function openEditor(day, block) {
     if (busy || !alive()) return;
     notice = ""; returnFocus = document.activeElement;
     editor = { day, mode: 0, initial: decodeEventWeek(rows())[day], drafts: new Map(), selected: undefined, color: undefined, copyDays: new Set() };
+    if (block) {
+      editor.mode = block.date || 0;
+      editor.selected = draftFor(editor.mode).findIndex(item => item.start === block.start);
+    }
     dialog = el("dialog", undefined, "manager-events-dialog");
     dialog.dir = section.dir; dialog.setAttribute("aria-labelledby", "manager-event-editor-title");
     dialog.addEventListener("cancel", (event) => { event.preventDefault(); void cancelEditor(); });
     document.body.append(dialog); renderEditor(); dialog.showModal();
-    dialog.querySelector("[data-event-mode='0']")?.focus();
+    dialog.querySelector("[data-event-mode][aria-pressed='true']")?.focus();
   }
   function updateSave() {
     if (!dialog || !editor) return;
@@ -346,10 +437,13 @@ export function createManagerEvents({
     if (!panel || !editor) return;
     panel.replaceChildren();
     const blocks = draftFor(editor.mode), block = blocks[editor.selected];
+    for (const choice of dialog.querySelectorAll("[data-event-palette]")) {
+      choice.setAttribute("aria-pressed", String(choice.dataset.eventPalette === (block?.action ?? editor.color)));
+    }
     if (!block) { panel.append(el("p", copy.choose, "manager-event-help")); return; }
     panel.className = `manager-event-selected is-${block.action.toLowerCase()}`;
     const head = el("div", undefined, "manager-event-header");
-    head.append(el("strong", `${block.action === "OPEN" ? copy.open : copy.close} · ${formatDuration(block.end - block.start, lang)}`));
+    head.append(el("strong", selectionLabel(block)));
     const remove = action("", () => { setDraft(blocks.filter((_, index) => index !== editor.selected)); editor.selected = undefined; renderEditor(); }, "is-danger manager-event-trash");
     const trash = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     trash.setAttribute("viewBox", "0 0 24 24"); trash.setAttribute("width", "19"); trash.setAttribute("height", "19");
@@ -364,7 +458,26 @@ export function createManagerEvents({
       const group = el("div", undefined, "manager-event-stepper-controls"); group.dir = "ltr";
       for (const delta of [-EVENT_MINUTE_STEP, EVENT_MINUTE_STEP]) {
         if (delta > 0) {
-          const time = el("output", formatMinutes(block[edge])); time.setAttribute("aria-label", label); group.append(time);
+          const time = el("select", undefined, "manager-event-time");
+          time.setAttribute("aria-label", label);
+          time.dataset.eventFocus = edge;
+          time.disabled = busy;
+          const earliest = edge === "start" ? 0 : block.start + EVENT_MINUTE_STEP;
+          const latest = edge === "start" ? block.end - EVENT_MINUTE_STEP : MINUTES_PER_DAY;
+          for (let minute = 0; minute <= MINUTES_PER_DAY; minute += EVENT_MINUTE_STEP) {
+            const option = el("option", formatMinutes(minute));
+            option.value = String(minute);
+            option.disabled = option.hidden = minute < earliest || minute > latest;
+            time.append(option);
+          }
+          time.value = String(block[edge]);
+          time.addEventListener("change", () => {
+            const minute = Number(time.value);
+            const result = setBlockTimes(blocks, editor.selected, edge === "start" ? minute : block.start, edge === "end" ? minute : block.end, lockedBlocks());
+            if (typeof result === "string") { feedback(result === "overlap" ? copy.overlap : copy.invalid); return; }
+            setDraft(result); notice = ""; renderEditor();
+          });
+          group.append(time);
         }
         const next = setBlockTimes(blocks, editor.selected, edge === "start" ? block.start + delta : block.start, edge === "end" ? block.end + delta : block.end, lockedBlocks());
         const step = action(delta < 0 ? "−" : "+", () => {
@@ -384,19 +497,61 @@ export function createManagerEvents({
     dialog.replaceChildren(); dialog.setAttribute("aria-busy", String(busy));
     const body = el("div", undefined, "manager-event-editor");
     const head = el("div", undefined, "manager-event-header");
-    const title = el("h3", `${copy.edit} ${copy.days[editor.day]}`); title.id = "manager-event-editor-title";
+    const title = el("h3", `${copy.edit} ${dayNames[editor.day]}`); title.id = "manager-event-editor-title";
     const count = el("span", "", "manager-event-count"); count.dataset.eventCount = "true";
-    head.append(title, count); body.append(head, el("p", copy.editHelp, "manager-event-help"));
+    head.append(title, count);
+    const form = el("div", undefined, "manager-day-form");
+    const schedule = el("div", undefined, "manager-day-summary");
+    body.append(head, form, schedule);
+    const daySelect = el("select", undefined, "manager-event-picker");
+    daySelect.dataset.eventFocus = "day-select";
+    daySelect.setAttribute("aria-label", copy.edit);
+    dayNames.forEach((day, index) => {
+      const option = el("option", day);
+      option.value = String(index);
+      daySelect.append(option);
+    });
+    daySelect.value = String(editor.day);
+    daySelect.disabled = busy;
+    daySelect.addEventListener("change", async () => {
+      const day = Number(daySelect.value);
+      if (dirty() && !await confirm(copy.discard)) { daySelect.value = String(editor.day); return; }
+      if (!alive() || !editor || busy) return;
+      editor = { day, mode: 0, initial: decodeEventWeek(rows())[day], drafts: new Map(), copyDays: new Set() };
+      notice = "";
+      renderEditor();
+    });
+    form.append(daySelect);
     const modes = el("div", undefined, "manager-event-modes"); modes.setAttribute("role", "group"); modes.setAttribute("aria-label", `${copy.weekly} / ${copy.once}`);
-    for (const mode of [0, ...upcomingDates(editor.day, table.today)]) {
-      const label = mode ? `${copy.once} ${formatEpochDay(mode)}` : copy.weekly;
-      const chip = action(label, () => { editor.mode = mode; editor.selected = undefined; notice = ""; renderEditor(); });
+    const dates = upcomingDates(editor.day, table.today);
+    const targetDate = table.today - weekdayOfEpochDay(table.today) + weekOffset + editor.day;
+    const chooseMode = mode => {
+      editor.mode = mode; editor.selected = undefined; editor.color = undefined;
+      notice = ""; renderEditor();
+    };
+    for (const mode of dates.length ? [0, dates[0]] : [0]) {
+      const chip = action(mode ? copy.once : copy.weekly, () => chooseMode(mode ? (dates.includes(targetDate) ? targetDate : dates[0]) : 0));
       chip.dataset.eventFocus = `mode-${mode}`;
-      chip.dataset.eventMode = String(mode); chip.setAttribute("aria-pressed", String(editor.mode === mode));
+      chip.dataset.eventMode = String(mode); chip.setAttribute("aria-pressed", String(Boolean(editor.mode) === Boolean(mode)));
       chip.disabled = busy; modes.append(chip);
     }
-    body.append(modes);
-    if (!table.today) body.append(el("p", copy.clock, "manager-event-help"));
+    form.append(modes);
+    if (dates.length) {
+      const select = el("select", undefined, "manager-event-picker");
+      select.hidden = !editor.mode;
+      select.disabled = busy;
+      select.dataset.eventFocus = "date";
+      select.setAttribute("aria-label", copy.once);
+      for (const [index, date] of dates.entries()) {
+        const option = el("option", weekFormat.format(dayDate(date)));
+        option.value = String(date);
+        if (index) option.dataset.eventMode = String(date);
+        select.append(option);
+      }
+      select.value = String(editor.mode || dates[0]);
+      select.addEventListener("change", () => chooseMode(Number(select.value)));
+      form.append(select);
+    } else form.append(el("p", copy.clock, "manager-event-help"));
     const palette = el("div", undefined, "manager-event-palette");
     for (const type of ["OPEN", "CLOSE"]) {
       const pick = action(type === "OPEN" ? copy.open : copy.close, () => {
@@ -410,14 +565,34 @@ export function createManagerEvents({
       pick.dataset.eventPalette = type; pick.setAttribute("aria-pressed", String(editor.color === type)); pick.disabled = busy; palette.append(pick);
       pick.dataset.eventFocus = `palette-${type}`;
     }
-    body.append(palette);
-    body.append(timeline(draftFor(editor.mode), { editable: true, locked: lockedBlocks(), selected: editor.selected, day: editor.day }), axis([0, 3, 6, 9, 12, 15, 18, 21, 24]));
-    const selected = el("div", undefined, "manager-event-selected"); selected.dataset.eventSelected = "true"; body.append(selected);
+    form.append(palette);
+    const selected = el("div", undefined, "manager-event-selected"); selected.dataset.eventSelected = "true"; form.append(selected);
+    schedule.append(el("h4", dayNames[editor.day]), timeline(draftFor(editor.mode), { editable: true, locked: lockedBlocks(), selected: editor.selected, day: editor.day }), axis([0, 3, 6, 9, 12, 15, 18, 21, 24]), el("p", copy.editHelp, "manager-event-help"));
+    const summary = el("div", undefined, "manager-day-entries");
+    const activeDate = editor.mode || (dates.includes(targetDate) ? targetDate : dates[0]);
+    const dailyBlocks = [...draftFor(0), ...(activeDate ? draftFor(activeDate) : [])].sort((a, b) => a.start - b.start);
+    dailyBlocks.forEach(block => {
+      const mode = block.date || 0;
+      const index = draftFor(mode).findIndex(item => item.start === block.start);
+      const entry = action("", () => {
+        editor.mode = mode; editor.selected = index; editor.color = undefined;
+        notice = ""; renderEditor();
+      }, "manager-day-entry");
+      entry.dataset.eventFocus = `entry-${mode}-${index}`;
+      entry.disabled = busy;
+      entry.setAttribute("aria-pressed", String(editor.mode === mode && editor.selected === index));
+      const hours = el("bdi", `${formatMinutes(block.start)}–${formatMinutes(block.end)}`);
+      hours.dir = "ltr";
+      entry.append(hours, el("small", mode ? `${copy.once} · ${compactDate.format(dayDate(mode))}` : copy.weekly),
+        el("strong", block.action === "OPEN" ? copy.open : copy.close, `is-${block.action.toLowerCase()}`));
+      summary.append(entry);
+    });
+    schedule.append(summary);
     if (!editor.mode) {
       const copyCard = el("fieldset", undefined, "manager-event-copy"); copyCard.append(el("legend", copy.copy), el("p", copy.copyHelp, "manager-event-help"));
       const changed = addedBlocks(initialFor(0), draftFor(0)).length > 0;
       const choices = el("div", undefined, "manager-event-copy-days");
-      copy.days.forEach((name, day) => {
+      dayNames.forEach((name, day) => {
         if (day === editor.day) return;
         const label = el("label"), input = el("input"); input.type = "checkbox"; input.value = String(day);
         input.dataset.eventCopyDay = String(day); input.checked = editor.copyDays.has(day); input.disabled = busy || !changed;
@@ -427,9 +602,9 @@ export function createManagerEvents({
       });
       copyCard.append(choices);
       if (!changed) copyCard.append(el("p", copy.copyEmpty, "manager-event-help"));
-      body.append(copyCard);
+      schedule.append(copyCard);
     }
-    renderNotice(body);
+    renderNotice(form);
     const footer = el("div", undefined, "manager-event-footer");
     const save = action(busy ? copy.saving : copy.save, async () => {
       const check = replaceAll(candidateRows(), table.today, limit);
@@ -441,7 +616,7 @@ export function createManagerEvents({
     save.dataset.eventFocus = "save";
     const cancel = action(copy.cancel, cancelEditor); cancel.disabled = busy;
     cancel.dataset.eventFocus = "cancel";
-    footer.append(save, cancel); body.append(footer); dialog.append(body);
+    footer.append(save, cancel); form.append(footer); dialog.append(body);
     renderSelected(); updateSave();
     if (focus) dialog.querySelector(`[data-event-focus='${focus}']`)?.focus();
   }

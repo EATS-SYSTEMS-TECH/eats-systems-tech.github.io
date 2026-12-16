@@ -1,9 +1,11 @@
-import { managerUiIcon } from "./manager-ui-icons.js";
+import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
 
 // Visible, request-scoped feedback. Resetting a view fences late completions.
 export function createManagerActivity({ main, view, language }) {
-  const he = language === "he";
+  const t = (he, en) => workspaceText(language, he, en);
   const progress = document.createElement("div");
+  progress.dir = localeDirection(language);
   progress.className = "manager-progress";
   progress.hidden = true;
   progress.setAttribute("role", "status");
@@ -18,13 +20,18 @@ export function createManagerActivity({ main, view, language }) {
   const emblem = document.createElement("span");
   emblem.className = "manager-page-loading-emblem";
   emblem.setAttribute("aria-hidden", "true");
-  emblem.append(managerUiIcon("systems"));
+  const skyline = document.createElement("img");
+  skyline.alt = "";
+  skyline.width = 260;
+  skyline.height = 92;
+  skyline.src = "/assets/img/manager/city.svg";
+  emblem.append(skyline);
   const title = document.createElement("strong");
   title.className = "manager-page-loading-title";
-  title.textContent = he ? "מכינים את התצוגה שלכם" : "Getting your workspace ready";
+  title.textContent = t("מכינים את התצוגה שלכם", "Getting your workspace ready");
   const hint = document.createElement("span");
   hint.className = "manager-page-loading-hint";
-  hint.textContent = he ? "רק רגע, הנתונים יופיעו מיד בסיום הטעינה." : "Just a moment. Your data will appear as soon as it's ready.";
+  hint.textContent = t("רק רגע, הנתונים יופיעו מיד בסיום הטעינה.", "Just a moment. Your data will appear as soon as it's ready.");
   const track = document.createElement("span");
   track.className = "manager-page-loading-track";
   track.setAttribute("aria-hidden", "true");
@@ -63,7 +70,7 @@ export function createManagerActivity({ main, view, language }) {
     async track(text, run) {
       const token = {},
         epoch = revision;
-      pending.set(token, text || (he ? "טוען נתונים…" : "Loading data…"));
+      pending.set(token, text || t("טוען נתונים…", "Loading data…"));
       render();
       try {
         return await run();

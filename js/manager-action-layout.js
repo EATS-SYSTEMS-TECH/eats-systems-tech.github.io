@@ -1,3 +1,4 @@
+import { workspaceText } from "./workspace-copy.js";
 // Organize controls once during rendering. Record-specific buttons remain
 // attached to their rows; no observers or visual-only CSS reordering are used.
 export function placeManagerActions(container, language = "en") {
@@ -13,7 +14,7 @@ export function placeManagerActions(container, language = "en") {
   if (!panel) {
     panel = document.createElement("section");
     panel.className = "manager-action-panel";
-    const label = language === "he" ? "פעולות ניהול" : "Management actions";
+    const label = workspaceText(language, "פעולות ניהול", "Management actions");
     panel.setAttribute("aria-label", label);
     const title = document.createElement("h4");
     title.className = "manager-actions-title";

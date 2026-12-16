@@ -1,4 +1,5 @@
 import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
 import { attachPopover, placeFloating } from "./popover.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 import { sharedOrganizationRole } from "./role-guide.js";
@@ -64,7 +65,7 @@ export function createManagerOrganizationPicker({
   identity.id = panel.id + "-selection";
   trigger.setAttribute("aria-describedby", identity.id);
   if (selected) trigger.title = selected.name;
-  panel.dir = language === "he" ? "rtl" : "ltr";
+  panel.dir = localeDirection(language);
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", t("בחירת ארגון", "Choose organization"));
   trigger.setAttribute("aria-controls", panel.id);
@@ -224,9 +225,9 @@ export function createManagerOrganizationPicker({
     });
     empty.hidden = rows.length > 0;
     status.textContent = t(
-      `${rows.length} מתוך ${organizations.length} ארגונים`,
-      `${rows.length} of ${organizations.length} organizations`,
-    );
+      "{count} מתוך {total} ארגונים",
+      "{count} of {total} organizations",
+    ).replace("{count}", rows.length).replace("{total}", organizations.length);
     position();
   }
   search.addEventListener("input", filter);

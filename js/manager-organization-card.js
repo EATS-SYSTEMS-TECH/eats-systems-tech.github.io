@@ -1,4 +1,6 @@
 import { workspaceText } from "./workspace-copy.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
+import { sharedOrganizationRole } from "./role-guide.js";
 const node = (tag, text, className) => {
   const value = document.createElement(tag);
   if (text !== undefined) value.textContent = text;
@@ -23,7 +25,7 @@ export function createOrganizationLogo(org, language, className) {
     image.src = validOrganizationLogo(org.logoDataUrl)
       ? org.logoDataUrl
       : org.logoAsset;
-    image.alt = (language === "he" ? "לוגו של " : "Logo of ") + org.name;
+    image.alt = workspaceText(language, "לוגו של {organization}", "Logo of {organization}").replace("{organization}", () => org.name);
     image.decoding = "async";
     artwork.append(image);
   } else {
@@ -38,6 +40,7 @@ export function createManagerOrganizationCard({
   organization: org,
   language = "en",
   actions,
+  onPeople,
   example = false,
 }) {
   const t = (he, en) => (workspaceText(language, he, en));
@@ -67,6 +70,29 @@ export function createManagerOrganizationCard({
     node("b", String(org.linkedSystemCount)),
     node("span", t("מערכות מקושרות", "Linked systems")),
   );
+  // Host and Pay also render this card. A Manager workspace provides both
+  // destinations; preserve the shared card when the caller has only one.
+  if (onPeople) {
+    const role = sharedOrganizationRole(org.role);
+    if (!example && role) {
+      const roleName = {
+        owner: t("בעל הארגון", "Organization owner"),
+        admin: t("מנהל ארגון", "Organization admin"),
+        staff: t("צוות ארגון", "Organization staff"),
+        viewer: t("צופה בארגון", "Organization viewer"),
+      }[role];
+      identity.append(node("span", roleName, "manager-org-role"));
+    }
+    count.prepend(managerUiIcon("systems"));
+    owner.prepend(managerUiIcon("founder"));
+    const open = actions.firstElementChild;
+    open.prepend(managerUiIcon("systems"));
+    const people = node("button", t("אנשי הארגון", "Organization people"), "manager-button manager-org-people");
+    people.type = "button";
+    people.prepend(managerUiIcon("people"));
+    people.addEventListener("click", onPeople);
+    open.after(people);
+  }
   card.append(count, actions);
   return card;
 }

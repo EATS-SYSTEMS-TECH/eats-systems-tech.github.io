@@ -1,5 +1,7 @@
 import { workspaceText } from "./workspace-copy.js";
-import { createSystemIcon } from "./wifigate-system-icons.js";
+import { localeDirection } from "./site-locale.js";
+import { managerSystemArt } from "./manager-system-card.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 
 const node = (tag, text, className) => {
   const element = document.createElement(tag);
@@ -20,12 +22,14 @@ export function createManagerGateActionDialog({ language = "en", host = document
     const dialog = node("dialog", undefined, "manager-gate-action-dialog");
     dialog.tabIndex = -1;
     const id = `manager-gate-action-${++dialogId}`;
-    dialog.dir = language === "he" ? "rtl" : "ltr";
+    dialog.dir = localeDirection(language);
     dialog.setAttribute("aria-labelledby", id + "-title");
     dialog.setAttribute("aria-describedby", id + "-detail");
     const header = node("header", undefined, "manager-gate-action-header");
     const identity = node("div");
-    identity.append(node("span", "WIFIGATE MANAGER", "manager-gate-action-brand"), node("strong", systemName));
+    const name = node("strong", systemName);
+    name.dir = "auto";
+    identity.append(name);
     const closeButton = node("button", "×", "manager-gate-action-close");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", t("סגירה", "Close"));
@@ -41,7 +45,10 @@ export function createManagerGateActionDialog({ language = "en", host = document
     const detail = node("p");
     detail.id = id + "-detail";
     status.append(art, title, detail);
-    const target = node("p", `${t("השער הנבחר", "Selected gate")} · ${gate}`, "manager-gate-action-target");
+    const target = node("p", undefined, "manager-gate-action-target");
+    const reference = node("bdi", gate);
+    reference.dir = "ltr";
+    target.append(t("השער הנבחר", "Selected gate"), " · ", reference);
     const choices = node("fieldset", undefined, "manager-gate-action-choices");
     choices.hidden = true;
     const footer = node("footer", undefined, "manager-gate-action-footer");
@@ -72,6 +79,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
         confirm.hidden = false;
         confirm.disabled = toggle;
         confirm.textContent = toggle ? t("אישור ושליחה", "Confirm and send") : t("אישור פתיחה", "Confirm opening");
+        if (!toggle) confirm.prepend(managerUiIcon("gate"));
         if (toggle) {
           choices.hidden = false;
           choices.append(node("legend", t("מצב מבוקש", "Requested state")));
@@ -113,6 +121,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
       confirm.hidden = choices.hidden = true;
       dismiss.disabled = closeButton.disabled = false;
       dismiss.textContent = t("סגירה", "Close");
+      dismiss.classList.toggle("primary", dialog.dataset.state === "success");
       dismiss.focus({ preventScroll: true });
     }
     function setState(state, heading, description) {
@@ -120,7 +129,12 @@ export function createManagerGateActionDialog({ language = "en", host = document
       title.textContent = heading;
       detail.textContent = description;
       if (state === "confirm") {
-        art.replaceChildren(createSystemIcon(system, "manager-gate-action-object"));
+        const image = node("img", undefined, "manager-gate-action-object");
+        image.src = managerSystemArt(system);
+        image.alt = "";
+        image.width = 206;
+        image.height = 108;
+        art.replaceChildren(image);
         return;
       }
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

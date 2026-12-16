@@ -39,7 +39,7 @@ import {
 import { mountHostPreview } from "./founder-preview-host.js";
 import { mountManagerPreview, mountPayPreview } from "./founder-preview-workspaces.js";
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
-import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
+import { loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
@@ -80,7 +80,7 @@ const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoa
   : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
   : undefined;
 try {
-  await loadWorkspaceCopy(language);
+  await Promise.all([loadWorkspaceCopy(language), selectedProduct === "manager" && loadManagerCopy(language)]);
 } catch (error) {
   startupLoading?.fail();
   throw error;

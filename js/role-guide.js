@@ -7,15 +7,15 @@
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { isPlatformFounder } from "./profile-roles.js";
 import { visibleProductIds } from "./platform-model.js";
-import { siteLocale } from "./site-locale.js";
-import { workspaceText } from "./workspace-copy.js";
+import { localeDirection, siteLocale } from "./site-locale.js";
+import { workspaceDictionary, workspaceText } from "./workspace-copy.js";
 
 export const roleGuideProducts = visibleProductIds;
 const organizationRoles = ["owner", "admin", "staff", "viewer"];
 const productNames = { host: "Host", pay: "Pay", manager: "Manager" };
 
 const languageOf = (language) =>
-  (language ?? document.documentElement.lang ?? "en").startsWith("he")
+  (language ?? globalThis.document?.documentElement.lang ?? "en").startsWith("he")
     ? "he"
     : "en";
 
@@ -394,6 +394,27 @@ const products = {
 
 const fill = (text, product) => text.replaceAll("{product}", productNames[product]);
 
+// Manager uses the active workspace catalog. Other products keep their
+// existing two-language guide. Never translate role IDs, icons or ranks.
+function guideLocale(product, language) {
+  const locale = product === "manager" && siteLocale(language ?? globalThis.document?.documentElement.lang);
+  return locale || languageOf(language);
+}
+
+function guideCopy(lang) {
+  if (copy[lang]) return copy[lang];
+  return workspaceDictionary(lang, copy.he, { ...copy.en, managementItems: [] });
+}
+
+function guideData(product, lang) {
+  const data = products[product];
+  if (data[lang]) return data[lang];
+  return {
+    roles: workspaceDictionary(lang, data.he.roles, data.en.roles),
+    rows: data.en.rows.map(([label, rank, icon]) => [workspaceText(lang, label, label), rank, icon]),
+  };
+}
+
 // Legacy Manager role names read as the shared organization roles.
 export function sharedOrganizationRole(role) {
   return (
@@ -408,15 +429,16 @@ export function sharedOrganizationRole(role) {
 
 // The product is identified by its surrounding heading, independently of role.
 export function roleTitle(product, level, role, language) {
-  return level === "plan" ? planRoleName(role, language) : organizationRoleName(role, language);
+  const name = level === "plan" ? planRoleName(role, language) : organizationRoleName(role, language);
+  return product === "manager" ? workspaceText(guideLocale(product, language), name, name) : name;
 }
 
 export function organizationRoleSummary(product, role, language) {
   const shared = sharedOrganizationRole(role);
-  return shared ? products[product][languageOf(language)].roles[shared] : "";
+  return shared ? guideData(product, guideLocale(product, language)).roles[shared] : "";
 }
 
-function roleCard(product, level, role, text, lang, current) {
+function roleCard(product, level, role, text, lang, current, t) {
   const card = element("article", "role-guide-role");
   card.dataset.level = level;
   card.dataset.role = role;
@@ -425,7 +447,6 @@ function roleCard(product, level, role, text, lang, current) {
   const name = element("h4", "role-guide-role__name", roleTitle(product, level, role, lang));
   name.dir = "auto";
   const tags = element("div", "role-guide-role__tags");
-  const t = copy[lang];
   const price =
     level === "plan"
       ? role === "user"
@@ -448,8 +469,8 @@ function roleCard(product, level, role, text, lang, current) {
 }
 
 function matrix(product, lang, currentRole) {
-  const t = copy[lang];
-  const data = products[product][lang];
+  const t = guideCopy(lang);
+  const data = guideData(product, lang);
   const wrap = element("div", "role-guide-matrix");
   const table = element("table");
   const caption = element("caption", "", t.matrix);
@@ -461,7 +482,7 @@ function matrix(product, lang, currentRole) {
     cell.scope = "col";
     cell.dir = "auto";
     const label = element("span", "role-guide-matrix__role");
-    label.append(roleBadge("organization", role, "role-guide-avatar role-guide-avatar--small"), element("span", "", organizationRoleName(role, lang)));
+    label.append(roleBadge("organization", role, "role-guide-avatar role-guide-avatar--small"), element("span", "", roleTitle(product, "organization", role, lang)));
     cell.append(label);
     if (role === currentRole) cell.dataset.current = "true";
     head.append(cell);
@@ -500,26 +521,28 @@ function matrix(product, lang, currentRole) {
 // The permission table on its own, for the bottom of an organization's people
 // view: one product's rows, with the signed-in person's own role highlighted.
 export function createOrganizationRoleMatrix({ product, language, role } = {}) {
-  const lang = languageOf(language);
+  const lang = guideLocale(product, language);
   const card = element("section", "role-guide-matrix-card");
   card.dataset.product = product;
-  card.setAttribute("aria-label", copy[lang].matrix);
+  card.setAttribute("aria-label", guideCopy(lang).matrix);
   card.append(matrix(product, lang, sharedOrganizationRole(role)));
   return card;
 }
 
 function productPanel(product, lang, current = {}, previewAsUser = false) {
-  const t = copy[lang];
+  const t = guideCopy(lang);
+  const productRoles = guideData(product, lang).roles;
+  const productPlans = workspaceDictionary(lang, plans.he, plans.en);
   const founder = isPlatformFounder() && !previewAsUser;
   const panel = element("section", "role-guide-panel");
   panel.dataset.product = product;
   const navigation = element("nav", "role-guide-sections");
-  navigation.setAttribute("aria-label", lang === "he" ? "ניווט בתפקידים והרשאות" : "Roles and permissions sections");
+  navigation.setAttribute("aria-label", workspaceText(lang, "ניווט בתפקידים והרשאות", "Roles and permissions sections"));
   const sections = [
     ["plan", product === "pay" ? t.personalAccess : t.planLevel, "layers"],
     ["organization", t.orgLevel, "building"],
     ["billing", t.billingTitle, "card"],
-    ["matrix", lang === "he" ? "טבלת הרשאות" : "Permissions table", "shield"],
+    ["matrix", workspaceText(lang, "טבלת הרשאות", "Permissions table"), "shield"],
   ];
   for (const [key, label, icon] of sections) {
     const link = element("a", "role-guide-sections__link");
@@ -551,13 +574,13 @@ function productPanel(product, lang, current = {}, previewAsUser = false) {
     levelHeading("layers", product === "pay" ? t.personalAccess : t.planLevel),
     element("p", "role-guide-level__note", t.planLevelNote),
   );
-  const personalPayPlan = founder ? payUserPlan[lang] : [
+  const personalPayPlan = product !== "pay" ? null : founder ? payUserPlan[lang] : [
     lang === "he" ? "גישה אישית ל־Pay: המערכות שלי והארגונים שלי." : "Personal Pay access: My systems and My organizations.",
     payUserPlan[lang][1],
   ];
   for (const role of founder ? ["admin", "user"] : ["user"]) {
-    const description = product === "pay" && role === "user" ? personalPayPlan : plans[lang][role];
-    planLevel.append(roleCard(product, "plan", role, description, lang, own.plan === role));
+    const description = product === "pay" && role === "user" ? personalPayPlan : productPlans[role];
+    planLevel.append(roleCard(product, "plan", role, description, lang, own.plan === role, t));
   }
 
   const orgLevel = element("section", "role-guide-level");
@@ -570,7 +593,7 @@ function productPanel(product, lang, current = {}, previewAsUser = false) {
   const orgRole = sharedOrganizationRole(own.organizationRole);
   for (const role of organizationRoles)
     orgLevel.append(
-      roleCard(product, "organization", role, products[product][lang].roles[role], lang, orgRole === role),
+      roleCard(product, "organization", role, productRoles[role], lang, orgRole === role, t),
     );
   const access = element("div", "role-guide-access");
   const states = element("div", "role-guide-access__states");
@@ -588,9 +611,9 @@ function productPanel(product, lang, current = {}, previewAsUser = false) {
   billing.id = `role-guide-${product}-billing`;
   billing.append(svg(icons.card));
   const billingText = element("div");
-  const memberBilling = lang === "he"
-    ? "רק משתמש בעל מנוי משלם על המערכות שבתוכנית שלו. תפקידי ארגון, כולל בעל הארגון, אינם מוסיפים מנוי או גישה לחיוב. בעל הארגון רואה את החיוב רק אם הוא גם בעל המנוי שלו."
-    : "A subscribing User pays for the systems in their plan. Organization roles, including Organization Owner, do not add a subscription or grant billing access. An owner sees billing only when they also hold the subscription.";
+  const memberBilling = workspaceText(lang,
+    "רק משתמש בעל מנוי משלם על המערכות שבתוכנית שלו. תפקידי ארגון, כולל בעל הארגון, אינם מוסיפים מנוי או גישה לחיוב. בעל הארגון רואה את החיוב רק אם הוא גם בעל המנוי שלו.",
+    "A subscribing User pays for the systems in their plan. Organization roles, including Organization Owner, do not add a subscription or grant billing access. An owner sees billing only when they also hold the subscription.");
   const memberPayBilling = lang === "he"
     ? "גישת משתמש ב־Pay פותחת את המערכות שלי והארגונים שלי, בלי ליצור מנוי או לשנות חיוב. תפקידים בארגון ניתנים בנפרד."
     : "Pay User access opens My systems and My organizations without creating a subscription or changing billing. Organization roles are assigned separately.";
@@ -599,7 +622,7 @@ function productPanel(product, lang, current = {}, previewAsUser = false) {
   for (const [icon, name, price, kind] of [
     ["card", roleTitle(product, "plan", "user", lang), product === "pay" ? t.billingUnchanged : t.subscription, product === "pay" ? "access" : "paid"],
     ...(founder ? [["shield", roleTitle(product, "plan", "admin", lang), t.noSubscription, "exempt"]] : []),
-    ["building", lang === "he" ? "תפקידים בארגון" : "Organization roles", t.free, "free"],
+    ["building", workspaceText(lang, "תפקידים בארגון", "Organization roles"), t.free, "free"],
   ]) {
     const payer = element("div", "role-guide-billing__payer");
     payer.dataset.kind = kind;
@@ -653,11 +676,12 @@ let openDialog;
 
 // `current`: {product, plan: "admin"|"user"|null, organizationRole}.
 export function openRoleGuide({ product, language, current = {}, productOptions = roleGuideProducts } = {}) {
-  const lang = languageOf(language);
-  const t = copy[lang];
+  const initialProduct = productOptions.includes(product) ? product : productOptions[0];
+  const lang = guideLocale(initialProduct, language);
+  const t = guideCopy(lang);
   openDialog?.close();
   const dialog = element("dialog", "role-guide");
-  dialog.dir = lang === "he" ? "rtl" : "ltr";
+  dialog.dir = localeDirection(lang);
   dialog.lang = lang;
   dialog.setAttribute("aria-labelledby", "role-guide-title");
   const header = element("header", "role-guide__header");
@@ -689,7 +713,10 @@ export function openRoleGuide({ product, language, current = {}, productOptions 
       tab.tabIndex = on ? 0 : -1;
     }
     dialog.dataset.product = id;
-    body.replaceChildren(productPanel(id, lang, current, previewAsUser));
+    const panelLanguage = guideLocale(id, language);
+    body.lang = panelLanguage;
+    body.dir = localeDirection(panelLanguage);
+    body.replaceChildren(productPanel(id, panelLanguage, current, previewAsUser));
     body.scrollTop = 0;
   };
   for (const id of productOptions) {
@@ -702,7 +729,7 @@ export function openRoleGuide({ product, language, current = {}, productOptions 
     tab.addEventListener("click", () => select(id));
     tab.addEventListener("keydown", (event) => {
       if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      const step = (event.key === "ArrowRight") === (lang !== "he") ? 1 : -1;
+      const step = (event.key === "ArrowRight") === (dialog.dir !== "rtl") ? 1 : -1;
       const next = productOptions[(productOptions.indexOf(id) + step + productOptions.length) % productOptions.length];
       select(next);
       tabs.querySelector(`[data-product="${next}"]`).focus();
@@ -721,10 +748,10 @@ export function openRoleGuide({ product, language, current = {}, productOptions 
     state.setAttribute("role","status");
     const update = () => {
       label.textContent = previewAsUser
-        ? lang === "he" ? "חזרה לתצוגת מייסד" : "Back to Founder view"
-        : lang === "he" ? "תצוגה כמשתמש מאומת" : "View as verified user";
+        ? workspaceText(lang, "חזרה לתצוגת מייסד", "Back to Founder view")
+        : workspaceText(lang, "תצוגה כמשתמש מאומת", "View as verified user");
       toggle.setAttribute("aria-pressed",String(previewAsUser));
-      state.textContent = previewAsUser ? lang === "he" ? "תצוגה מקדימה כמשתמש מאומת" : "Previewing a verified user's view" : "";
+      state.textContent = previewAsUser ? workspaceText(lang, "תצוגה מקדימה כמשתמש מאומת", "Previewing a verified user's view") : "";
       state.hidden = !previewAsUser;
       dialog.dataset.preview = previewAsUser ? "user" : "founder";
     };
@@ -745,7 +772,7 @@ export function openRoleGuide({ product, language, current = {}, productOptions 
     if (openDialog === dialog) openDialog = undefined;
   });
   document.body.append(dialog);
-  select(productOptions.includes(product) ? product : productOptions[0]);
+  select(initialProduct);
   openDialog = dialog;
   dialog.showModal();
   return dialog;
@@ -764,7 +791,7 @@ export function createRoleGuideButton({ product, language, context, productOptio
   button.append(svg(icons.guide), element("span", "", label));
   button.addEventListener("click", () => {
     const current = context?.() ?? {};
-    openRoleGuide({ product: current.product ?? product, language: lang, current,
+    openRoleGuide({ product: current.product ?? product, language, current,
       productOptions: current.productOptions ?? productOptions });
   });
   return button;
@@ -791,10 +818,11 @@ export function createRolePicker({
   value = "admin",
   unavailable = {},
 } = {}) {
-  const lang = languageOf(language);
+  const lang = guideLocale(product, language);
+  const productRoles = guideData(product, lang).roles;
   const picker = element("fieldset", "role-guide-picker");
   picker.dataset.product = product;
-  picker.append(element("legend", "", copy[lang].orgLevel));
+  picker.append(element("legend", "", guideCopy(lang).orgLevel));
   const selected = unavailable[value] ? organizationRoles.find((role) => !unavailable[role]) : value;
   for (const role of organizationRoles) {
     const choice = element("label", "role-guide-choice");
@@ -806,9 +834,9 @@ export function createRolePicker({
     input.checked = role === selected;
     input.disabled = Boolean(unavailable[role]);
     const texts = element("span", "role-guide-choice__texts");
-    const title = element("strong", "", organizationRoleName(role, lang));
+    const title = element("strong", "", roleTitle(product, "organization", role, lang));
     title.dir = "auto";
-    texts.append(title, element("small", "", products[product][lang].roles[role]));
+    texts.append(title, element("small", "", productRoles[role]));
     if (unavailable[role]) texts.append(element("small", "role-guide-choice__note", unavailable[role]));
     const mark = element("span", "role-guide-choice__mark");
     mark.append(svg(icons.check));
@@ -821,8 +849,8 @@ export function createRolePicker({
 // "Your role in this organization": who you are here, what you can do, and
 // what only higher roles can. The full guide is one click away.
 export function createOrganizationRoleCard({ product, language, role, plan, organizationName }) {
-  const lang = languageOf(language);
-  const t = copy[lang];
+  const lang = guideLocale(product, language);
+  const t = guideCopy(lang);
   const shared = sharedOrganizationRole(role);
   const card = element("section", "role-guide-card");
   card.dataset.product = product;
@@ -857,8 +885,8 @@ export function createOrganizationRoleCard({ product, language, role, plan, orga
   head.append(more);
   card.append(head);
   if (shared) {
-    card.append(element("p", "role-guide-card__summary", products[product][lang].roles[shared]));
-    const rows = products[product][lang].rows;
+    const { roles, rows } = guideData(product, lang);
+    card.append(element("p", "role-guide-card__summary", roles[shared]));
     const rank = organizationRoles.indexOf(shared);
     const can = rows.filter(([, holders]) => rank < holders).map(([label]) => label);
     const cannot = rows.filter(([, holders]) => rank >= holders).map(([label]) => label);

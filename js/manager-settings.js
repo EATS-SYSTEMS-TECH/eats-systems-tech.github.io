@@ -41,8 +41,10 @@ export function managerSettingsPayload(saved, draft, revision) {
 }
 export function renderManagerSettings({ root, language = "en", config, revision, onSave, confirm, errorText, isCurrent = () => true, commandLocked = false, rollerShutter = false }) {
   config = {command:"PULSE",...managerDefaultTimings,...config};
-  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
-  root.append(createManagerSectionHeading({title:t("הגדרות המערכת", "System settings"),description:t("התאימו את אופן הפתיחה ואת תזמון הפעולה לשער שלכם.", "Adjust the opening method and action timing for your gate."),icon:"settings"}));
+  const t = (h, e) => workspaceText(language, h, e);
+  root.append(createManagerSectionHeading({title:t("אופן פתיחה ושעון", "Opening method and clock"),description:t("התאימו את אופן הפתיחה ואת תזמון הפעולה לשער שלכם.", "Adjust the opening method and action timing for your gate."),icon:"settings"}));
+  const settings = node("div", undefined, "manager-opening-settings");
+  root.append(settings);
   const form = node("form", undefined, "manager-form manager-settings-form");
   const methodCard = node("section", undefined, "manager-settings-card");
   const heading = createManagerSectionHeading({title:t("אופן פתיחה", "Opening method"),icon:"gate",level:"h4"});
@@ -51,7 +53,7 @@ export function renderManagerSettings({ root, language = "en", config, revision,
     PULSE: [t("פולס אחד", "Single pulse"), t("פולס יחיד להפעלת המערכת.", "A single pulse activates the system.")],
     PULSE_AFTER_PULSE: [t("שני פולסים", "Two pulses"), t("שני פולסים עם השהיה ביניהם.", "Two pulses with a delay between them.")],
     PULSE_AFTER_PULSE_AFTER_PULSE: [t("שלושה פולסים", "Three pulses"), t("שלושה פולסים עם שתי השהיות.", "Three pulses with two delays.")],
-    TOGGLE: ["Toggle", t("מעבר בין מצב פעיל לכבוי. אין צורך בהגדרת פולסים.", "Switch between on and off. No pulse timings are needed.")],
+    TOGGLE: [t("Toggle", "Toggle"), t("מעבר בין מצב פעיל לכבוי. אין צורך בהגדרת פולסים.", "Switch between on and off. No pulse timings are needed.")],
     PUSH_BUTTON: [t("לחצן", "Push button"), t("הפעלה במשך הלחיצה ושחרור בסיומה. אין צורך בהגדרת פולסים.", "Activate while pressed and release afterwards. No pulse timings are needed.")],
   };
   const select = node("select");select.name="command";select.disabled=commandLocked;select.setAttribute("aria-label",t("בחירת אופן פתיחה","Choose an opening method"));
@@ -62,16 +64,15 @@ export function renderManagerSettings({ root, language = "en", config, revision,
   description.id="manager-opening-method-description";
   select.setAttribute("aria-describedby",description.id);
   description.setAttribute("aria-live", "polite");
-  methodCard.append(heading, node("p", t("בחרו כיצד המערכת מגיבה לפקודת פתיחה.", "Choose how the system responds to an opening command."), "manager-supporting-copy"), picker, description);
-  const artwork = node("div", undefined, "manager-method-artwork"); methodCard.append(artwork);
+  methodCard.append(heading, picker, description);
+  const artwork = node("div", undefined, "manager-method-artwork");
   if (commandLocked) methodCard.append(node("p", rollerShutter
     ? t("בתריס חשמלי אופן הפתיחה נקבע לפי ההגדרה המשותפת.", "In a Roller Shutter, the opening method follows the shared configuration.")
     : t("במערכת Dual Control אופן הפתיחה נקבע לפי ההגדרה המשותפת.", "In Dual Control, the opening method follows the shared configuration."), "manager-supporting-copy"));
   const preview = node("ol", undefined, "manager-method-preview");
   preview.setAttribute("aria-label", t("סדר הפעולה", "Action sequence"));
-  methodCard.append(preview);
-  const card = node("section", undefined, "manager-settings-card manager-timing-card");
-  card.append(createManagerSectionHeading({title:t("תזמון הפעולה", "Action timing"),description:t("מוצגים רק השלבים של אופן הפתיחה שבחרתם.", "Only the steps for your chosen opening method are shown."),icon:"history",level:"h4"}));
+  const card = node("section", undefined, "manager-timing-card");
+  card.setAttribute("aria-label", t("תזמון הפעולה", "Action timing"));
   const fields = node("div", undefined, "manager-timing-fields");
   const labels = {
     pulseWidth1Millis: t("משך פולס ראשון (שניות)", "First pulse (seconds)"),
@@ -80,9 +81,8 @@ export function renderManagerSettings({ root, language = "en", config, revision,
     timeBetweenPulses2Seconds: t("השהיה שנייה (שניות)", "Second delay (seconds)"),
     pulseWidth3Millis: t("משך פולס שלישי (שניות)", "Third pulse (seconds)"),
   };
-  for (const [index, key] of timing.entries()) {
+  for (const key of timing) {
     const step = node("section", undefined, "manager-timing-step");
-    step.append(node("span", t(`שלב ${index + 1}`, `Step ${index + 1}`), "manager-timing-step-number"));
     const label = node("label", labels[key]);
     const input = node("input");
     input.name = key; input.type = "number"; input.step = isPulse(key) ? "any" : "1";
@@ -102,6 +102,7 @@ export function renderManagerSettings({ root, language = "en", config, revision,
     step.append(label, help); fields.append(step);
   }
   card.append(fields);
+  methodCard.append(card, artwork, preview);
   const feedback = node("p", "", "manager-dialog-error"); feedback.setAttribute("role", "alert"); feedback.hidden = true;
   const save = node("button", t("שמירת הגדרות", "Save settings"), "manager-button primary"); save.type = "submit";
   const reset = node("button", t("ביטול שינויים", "Reset changes"), "manager-button"); reset.type = "button";
@@ -134,7 +135,7 @@ export function renderManagerSettings({ root, language = "en", config, revision,
     state.dataset.dirty = String(dirty);
     reset.disabled = busy || !dirty;
   }
-  form.append(methodCard, card, feedback, progress, footer); root.append(form);
+  form.append(methodCard, feedback, progress, footer); settings.append(form);
   form.addEventListener("input", sync);
   form.addEventListener("change", sync);
   reset.addEventListener("click", () => {

@@ -1,11 +1,12 @@
 import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 // DOM dialogs keep confirmations within the workspace and cancel on navigation.
 export function createManagerDialog({
   language = "en",
   host = document.body,
 } = {}) {
-  const he = language === "he";
-  const t = (h, e) => (workspaceText(language, h, e));
+  const t = (h, e) => workspaceText(language, h, e);
   let active;
   function cancel() {
     active?.(null);
@@ -17,12 +18,18 @@ export function createManagerDialog({
       const dialog = document.createElement("dialog");
       dialog.className = "manager-confirm-dialog";
       if (options.className) dialog.classList.add(options.className);
-      dialog.dir = he ? "rtl" : "ltr";
+      dialog.dir = localeDirection(language);
       dialog.setAttribute("aria-labelledby", "manager-confirm-title");
       dialog.setAttribute("aria-describedby", "manager-confirm-message");
       const heading = document.createElement("h2");
       heading.id = "manager-confirm-title";
       heading.textContent = options.title ?? t("אישור פעולה", "Confirm action");
+      if (choices.length) {
+        dialog.dataset.intent = options.danger ? "danger" : "confirm";
+        const icon = managerUiIcon(options.danger ? "warning" : "info");
+        icon.classList.add("manager-confirm-symbol");
+        heading.prepend(icon);
+      }
       if(options.focusHeading){heading.tabIndex=-1;heading.setAttribute("autofocus","");}
       const body = document.createElement("p");
       body.id = "manager-confirm-message";
@@ -65,6 +72,7 @@ export function createManagerDialog({
           label.textContent = text;
           input.name = name;
           input.type = type;
+          input.dir = type === "email" ? "ltr" : "auto";
           input.value = options.initialValues?.[name] ?? "";
           input.required = true;
           input.maxLength = type === "email" ? 254 : 100;
@@ -102,7 +110,7 @@ export function createManagerDialog({
           const values = Object.fromEntries(new FormData(form));
           // Only controls enabled now are locked and later released, so a
           // choice that was unavailable from the start stays unavailable.
-          const locked = [...form.querySelectorAll("input")].filter(
+          const locked = [...form.querySelectorAll("input,select")].filter(
             (input) => !input.disabled,
           );
           for (const input of locked) input.disabled = true;
@@ -131,7 +139,8 @@ export function createManagerDialog({
         if (event.key !== "Tab") return;
         const buttons = [
           ...dialog.querySelectorAll("input,button,a[href],select,textarea"),
-        ].filter((element) => !element.disabled);
+        ].filter((element) => !element.disabled && element.getClientRects().length);
+        if (!buttons.length) { event.preventDefault(); return; }
         const first = buttons[0],
           last = buttons.at(-1);
         if (event.shiftKey && document.activeElement === first) {

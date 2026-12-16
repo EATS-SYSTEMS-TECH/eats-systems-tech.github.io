@@ -36,7 +36,7 @@ export function createManagerAssignmentGuide(language = "en") {
     const symbol = node("span", null, "manager-setup-step-icon");
     symbol.append(managerUiIcon(icon));
     const stepHeading = node("div", null, "manager-assignment-step-heading");
-    stepHeading.append(symbol, node("span", t(`שלב ${index + 1}`, `Step ${index + 1}`), "manager-assignment-step-number"));
+    stepHeading.append(symbol, node("span", t("שלב {step}", "Step {step}").replace("{step}", index + 1), "manager-assignment-step-number"));
     copy.append(stepHeading, node("strong", title), node("p", description));
     const gallery = node("div", null, "manager-setup-screenshots");
     const figure = node("figure", null, "manager-setup-screenshot manager-assignment-screenshot");

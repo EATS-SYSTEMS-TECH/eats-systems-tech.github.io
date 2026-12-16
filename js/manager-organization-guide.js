@@ -60,8 +60,8 @@ export function createManagerOrganizationGuide(language = "en") {
       "roles",
       t("תפקידים ברורים", "Clear responsibilities"),
       t(
-        "מנהלי הארגון יכולים להוסיף ולהסיר מנהלים ומשתמשים. משתמשי הארגון יכולים להיכנס לסביבות הניהול, ללא ניהול אנשי הארגון.",
-        "Organization admins can add or remove admins and users. Organization users can access system workspaces without managing organization members.",
+        "מנהלי הארגון יכולים להוסיף ולהסיר מנהלים ומשתמשים. אנשי הצוות יכולים לצפות בחברי הארגון ובפרטי המערכות, ללא ניהול אנשי הארגון.",
+        "Organization admins can add or remove admins and users. Staff can view members and system details without managing organization members.",
       ),
     ],
   ]) {

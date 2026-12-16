@@ -1,4 +1,4 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 
 const node = (tag, text, cls) => {
@@ -42,7 +42,7 @@ export function createMySystemsRows({
         : t("עדיין אין מערכות בארגון", "No systems yet")
       : n === 1
         ? t("מערכת אחת", "1 system")
-        : t(`${n} מערכות`, `${n} systems`);
+        : workspaceFormat(language, `${n} מערכות`, "{0} systems", n);
   const known = new Set(organizations.map((org) => org.id));
   const lower = (text) => String(text ?? "").toLocaleLowerCase(language);
   const rtl = () => getComputedStyle(document.documentElement).direction === "rtl";
@@ -54,7 +54,7 @@ export function createMySystemsRows({
   const scroller = (track, title) => {
     const nav = node("div", undefined, "manager-systems-row-nav");
     nav.setAttribute("role", "group");
-    nav.setAttribute("aria-label", t(`גלילה בשורה ${title}`, `Scroll ${title}`));
+    nav.setAttribute("aria-label", workspaceFormat(language, `גלילה בשורה ${title}`, "Scroll {0}", title));
     const step = (direction) => {
       const card = track.querySelector(".manager-system:not([hidden])");
       const width = card ? card.getBoundingClientRect().width + 12 : track.clientWidth;
@@ -139,7 +139,7 @@ export function createMySystemsRows({
 
     // The row's own search: it looks for systems in this row only.
     const label = node("label", undefined, "manager-systems-row-search");
-    label.append(node("span", t(`חיפוש מערכת ב${title}`, `Search systems in ${title}`), "manager-systems-row-search-label"));
+    label.append(node("span", workspaceFormat(language, `חיפוש מערכת ב${title}`, "Search systems in {0}", title), "manager-systems-row-search-label"));
     const input = node("input");
     input.type = "search";
     input.maxLength = 100;
@@ -160,7 +160,7 @@ export function createMySystemsRows({
       counter.textContent =
         visible === rowSystems.length
           ? count(rowSystems.length, unlinked)
-          : t(`${visible} מתוך ${rowSystems.length}`, `${visible} of ${rowSystems.length}`);
+          : workspaceFormat(language, `${visible} מתוך ${rowSystems.length}`, "{0} of {1}", visible, rowSystems.length);
       track.scrollLeft = 0;
       update();
     });

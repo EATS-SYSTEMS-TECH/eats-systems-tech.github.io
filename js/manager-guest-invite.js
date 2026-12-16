@@ -4,6 +4,8 @@ import { workspaceText } from "./workspace-copy.js";
 // Manager API seals it into the link the WIFIGATE app opens. The browser holds
 // no issuer key; nothing about the guest is stored on the gate.
 import { createManagerSectionHeading } from "./manager-section-heading.js";
+import { localeDirection } from "./site-locale.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 
 export const MANAGER_GUEST_MAX_DAYS = 31;
 const DAY_MS = 86_400_000;
@@ -36,8 +38,8 @@ export function managerGuestWindow({ name, phone, from, until, now = Date.now() 
 
 // The text of the e-mail and share sheet, in the app's guest-link style.
 export function managerGuestMessage({ language, gateName, guestName, notBefore, notAfter, url }) {
-  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
-  const format = new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { dateStyle: "short", timeStyle: "short" });
+  const t = (h, e) => workspaceText(language, h, e);
+  const format = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, { dateStyle: "short", timeStyle: "short" });
   return [
     t("WIFIGATE · גישת אורח", "WIFIGATE · Guest access"),
     `${t("שער", "Gate")}: ${gateName}`,
@@ -50,7 +52,8 @@ export function managerGuestMessage({ language, gateName, guestName, notBefore, 
 }
 
 export function renderManagerGuestInvite(content, { language, gateName, supported, issue, now = () => Date.now() }) {
-  const he = language === "he", t = (h, e) => workspaceText(language, h, e);
+  const t = (h, e) => workspaceText(language, h, e);
+  const format = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, { dateStyle: "short", timeStyle: "short" });
   const el = (tag, text, cls) => {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = text;
@@ -67,6 +70,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
     icon: "account", level: "h4", className: "manager-people-header",
   });
   const open = el("button", t("הזמנת אורח", "Invite a guest"), "manager-button primary");
+  open.prepend(managerUiIcon("key"));
   open.type = "button";
   open.disabled = !supported;
   const tools = el("div", undefined, "manager-people-tools");
@@ -79,7 +83,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   ), "manager-note"));
 
   const dialog = el("dialog", undefined, "manager-people-dialog manager-guest-dialog");
-  dialog.dir = he ? "rtl" : "ltr";
+  dialog.dir = localeDirection(language);
   dialog.id = "manager-guest-dialog";
   dialog.setAttribute("aria-labelledby", "manager-guest-dialog-title");
   dialog.setAttribute("aria-describedby", "manager-guest-dialog-note");
@@ -91,9 +95,9 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   const title = el("h2", t("הזמנת אורח", "Invite a guest"));
   title.id = "manager-guest-dialog-title";
   const note = el("p", t(
-    `האורח יוכל לפתוח את ${gateName} באפליקציית WIFIGATE רק בטווח הזמן שתבחרו, עד ${MANAGER_GUEST_MAX_DAYS} ימים.`,
-    `The guest can open ${gateName} in the WIFIGATE app only within the time you choose, up to ${MANAGER_GUEST_MAX_DAYS} days.`,
-  ));
+    "האורח יוכל לפתוח את {gate} באפליקציית WIFIGATE רק בטווח הזמן שתבחרו, עד {days} ימים.",
+    "The guest can open {gate} in the WIFIGATE app only within the time you choose, up to {days} days.",
+  ).replace("{days}", MANAGER_GUEST_MAX_DAYS).replace("{gate}", () => gateName));
   note.id = "manager-guest-dialog-note";
   titles.append(title, note);
   const close = el("button", undefined, "manager-people-dialog-close");
@@ -156,7 +160,32 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   done.type = "button";
   resultActions.append(copy, mail, share, done);
   result.append(summary, linkLabel, signedBy, copied, resultActions);
-  dialog.append(head, form, result);
+  const preview = el("aside", undefined, "manager-guest-preview");
+  preview.setAttribute("aria-hidden", "true");
+  const ticket = el("div", undefined, "manager-guest-ticket");
+  const artwork = el("img");
+  artwork.src = "/assets/img/manager/barrier.svg";
+  artwork.alt = "";
+  const guest = el("bdi");
+  const windowStart = el("time");
+  const windowEnd = el("time");
+  const dates = el("div", undefined, "manager-ticket-dates");
+  for (const [label, time] of [[t("מ־", "From"), windowStart], [t("עד", "Until"), windowEnd]]) {
+    const detail = el("div");
+    detail.append(el("span", label), time);
+    dates.append(detail);
+  }
+  ticket.append(el("strong", "WIFIGATE"), artwork, guest, el("bdi", gateName), dates);
+  preview.append(ticket);
+  const updatePreview = () => {
+    guest.textContent = form.elements.name.value.trim() || t("אורח", "Guest");
+    for (const [value, time] of [[form.elements.from.value, windowStart], [form.elements.until.value, windowEnd]]) {
+      const date = Date.parse(value);
+      time.textContent = Number.isFinite(date) ? format.format(date) : "—";
+    }
+  };
+  form.addEventListener("input", updatePreview);
+  dialog.append(head, form, result, preview);
   section.append(dialog);
 
   const errors = {
@@ -165,7 +194,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
     phone: t("טלפון בפורמט בינלאומי, למשל ‎+972501234567.", "Use an international phone number, e.g. +972501234567."),
     order: t("שעת הסיום צריכה להיות אחרי שעת ההתחלה.", "The end must be after the start."),
     past: t("שעת הסיום כבר עברה.", "The end has already passed."),
-    length: t(`הגישה יכולה להימשך עד ${MANAGER_GUEST_MAX_DAYS} ימים.`, `Access can last up to ${MANAGER_GUEST_MAX_DAYS} days.`),
+    length: t("הגישה יכולה להימשך עד {days} ימים.", "Access can last up to {days} days.").replace("{days}", MANAGER_GUEST_MAX_DAYS),
   };
   const say = (text) => { failure.textContent = text; failure.hidden = !text; };
   let message = "";
@@ -176,6 +205,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
     const start = Math.floor(now() / 60000) * 60000;
     form.elements.from.value = managerGuestLocalInput(start);
     form.elements.until.value = managerGuestLocalInput(start + DAY_MS);
+    updatePreview();
     form.hidden = false;
     result.hidden = true;
     title.textContent = t("הזמנת אורח", "Invite a guest");
@@ -205,15 +235,18 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
       const issued = await issue(checked);
       message = managerGuestMessage({ language, gateName, guestName: issued.name, notBefore: issued.notBefore, notAfter: issued.notAfter, url: issued.url });
       link.value = issued.url;
-      const format = new Intl.DateTimeFormat(he ? "he-IL" : "en-GB", { dateStyle: "short", timeStyle: "short" });
+      guest.textContent = issued.name;
+      windowStart.textContent = format.format(issued.notBefore * 1000);
+      windowEnd.textContent = format.format(issued.notAfter * 1000);
       // The window reads left to right in both languages.
       const range = el("span", `${format.format(issued.notBefore * 1000)} – ${format.format(issued.notAfter * 1000)}`);
       range.dir = "ltr";
       summary.replaceChildren(el("strong", issued.name), range);
       signedBy.textContent = issued.issuerName
-        ? t(`נחתם בשער בשם ${issued.issuerName}. שום פרט של האורח לא נשמר בשער.`, `Signed on the gate as ${issued.issuerName}. Nothing about the guest is stored on the gate.`)
+        ? t("נחתם בשער בשם {issuer}. שום פרט של האורח לא נשמר בשער.", "Signed on the gate as {issuer}. Nothing about the guest is stored on the gate.").replace("{issuer}", () => issued.issuerName)
         : t("נחתם בשער. שום פרט של האורח לא נשמר בשער.", "Signed on the gate. Nothing about the guest is stored on the gate.");
-      mail.dataset.href = `mailto:?subject=${encodeURIComponent(t(`גישת אורח · ${gateName}`, `Guest access · ${gateName}`))}&body=${encodeURIComponent(message)}`;
+      const subject = `${t("גישת אורח", "Guest access")} · ${gateName}`;
+      mail.dataset.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
       copied.textContent = "";
       title.textContent = t("קישור האורח מוכן", "The guest link is ready");
       form.hidden = true;

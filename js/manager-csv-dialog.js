@@ -1,4 +1,6 @@
 import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 import {
   managerCsvHeader,
   managerCsvExampleRows,
@@ -16,7 +18,6 @@ export function createManagerCsvDialog({
   host = document.body,
   errorText,
 } = {}) {
-  const he = language === "he";
   const t = (h, e) => (workspaceText(language, h, e));
   let active;
   const element = (tag, text, className) => {
@@ -89,7 +90,7 @@ export function createManagerCsvDialog({
       "The import could not be completed. Check the system connection and try again.",
     );
     return Number.isInteger(error?.row)
-      ? t(`שורה ${error.row}: ${message}`, `Row ${error.row}: ${message}`)
+      ? t("שורה {row}: {message}", "Row {row}: {message}").replace("{row}", error.row).replace("{message}", () => message)
       : message;
   }
   function cancel() {
@@ -106,7 +107,7 @@ export function createManagerCsvDialog({
       const previous = document.activeElement;
       const id = `manager-csv-${++nextDialogId}`;
       const dialog = element("dialog", undefined, "manager-csv-dialog");
-      dialog.dir = he ? "rtl" : "ltr";
+      dialog.dir = localeDirection(language);
       dialog.setAttribute("aria-labelledby", `${id}-title`);
       dialog.setAttribute("aria-describedby", `${id}-description`);
       const body = element("div", undefined, "manager-csv-body");
@@ -149,11 +150,14 @@ export function createManagerCsvDialog({
       });
       format.append(guide, template);
       const controls = element("div", undefined, "manager-csv-controls");
-      const fileLabel = element("label", t("בחירת קובץ CSV", "Choose CSV file"));
+      const fileLabel = element("label", undefined, "manager-csv-upload");
+      const choose = element("span", t("בחירת קובץ CSV", "Choose CSV file"));
+      const filename = element("bdi");
+      filename.setAttribute("aria-hidden", "true");
       const upload = element("input");
       upload.type = "file";
       upload.accept = ".csv,text/csv";
-      fileLabel.append(upload);
+      fileLabel.append(managerUiIcon("export"), choose, filename, upload);
       const modeLabel = element("label", t("אופן ייבוא", "Import mode"));
       const mode = element("select");
       mode.append(new Option(t("מיזוג עם הרשומות הקיימות", "Merge with existing records"), "MERGE"), new Option(t("החלפת כל הרשומות", "Replace all records"), "REPLACE"));
@@ -208,6 +212,7 @@ export function createManagerCsvDialog({
         resolve(value);
       }
       function refreshWarning() {
+        warning.dataset.mode = mode.value;
         warning.textContent = mode.value === "REPLACE"
           ? t("החלפה מסירה את כל הרשומות הקיימות בקבוצה זו ומחליפה אותן בקובץ. לא ניתן להסיר את המנהל הפעיל באמצעות הייבוא.", "Replace removes every existing record in this collection and replaces them with the file. The active administrator cannot be removed by import.")
           : t("מיזוג מוסיף מספרים חדשים ומעדכן פרטים למספרים קיימים. רשומות שאינן בקובץ נשמרות. המערכת תבדוק גם את הקיבולת והרשאות המנהלים לפני השמירה.", "Merge adds new phone numbers and updates existing ones. Records missing from the file are preserved. The system also checks total capacity and administrator permissions before saving.");
@@ -216,7 +221,8 @@ export function createManagerCsvDialog({
         preview.replaceChildren();
         preview.hidden = !rows;
         if (!rows) return;
-        const ready = rows.length === 1 ? t("רשומה אחת מוכנה לבדיקה", "1 record ready for validation") : t(`${rows.length} רשומות מוכנות לבדיקה`, `${rows.length} records ready for validation`);
+        const ready = rows.length === 1 ? t("רשומה אחת מוכנה לבדיקה", "1 record ready for validation") :
+          t("{count} רשומות מוכנות לבדיקה", "{count} records ready for validation").replace("{count}", rows.length);
         preview.append(element("h3", capacity === undefined ? ready : `${ready} · ${t("קיבולת", "capacity")} ${capacity}`));
         if (capacity === undefined) preview.append(element("p", t("הקיבולת תיבדק במערכת לפני אישור השמירה.", "The system will check capacity before saving can be confirmed.")));
         const wrap = element("div", undefined, "manager-csv-table-wrap"), table = element("table"), head = element("thead"), tr = element("tr");
@@ -239,6 +245,7 @@ export function createManagerCsvDialog({
         const version = ++reading;
         rows = null; error.hidden = true; preview.hidden = true; start.disabled = true;
         const file = upload.files?.[0];
+        filename.textContent = file?.name ?? "";
         if (!file) return;
         status.hidden = false; progress.removeAttribute("value");
         statusText.textContent = t("קורא ובודק את הקובץ…", "Reading and checking the file…");
@@ -295,7 +302,7 @@ export function createManagerCsvDialog({
                 const percent = Math.max(0, Math.min(100, Math.round(done / total * 100)));
                 progress.value = percent;
                 statusText.textContent = percent < 100
-                  ? t(`מעביר לבדיקה במערכת: ${percent}%`, `Sending for system validation: ${percent}%`)
+                  ? t("מעביר לבדיקה במערכת: {percent}%", "Sending for system validation: {percent}%").replace("{percent}", percent)
                   : t("הקובץ הועבר. המערכת בודקת את הרשומות וההרשאות…", "File transferred. The system is checking records and permissions…");
               }
             },
@@ -305,7 +312,8 @@ export function createManagerCsvDialog({
                 throw new Error("IMPORT_REJECTED");
               statusText.textContent = t("האימות הושלם. ממתין לאישור שלכם לפני שמירה.", "Validation complete. Waiting for your approval before saving.");
               progress.value = 100;
-              const validated = validation.accepted === 1 ? t("המערכת אימתה רשומה אחת.", "The system validated 1 record.") : t(`המערכת אימתה ${validation.accepted} רשומות.`, `The system validated ${validation.accepted} records.`);
+              const validated = validation.accepted === 1 ? t("המערכת אימתה רשומה אחת.", "The system validated 1 record.") :
+                t("המערכת אימתה {count} רשומות.", "The system validated {count} records.").replace("{count}", validation.accepted);
               consentText.textContent = validated + " " + (mode.value === "REPLACE"
                 ? t("השמירה תחליף את כל הרשומות בקבוצה זו. לשמור כעת?", "Saving will replace every record in this collection. Save now?")
                 : t("לשמור את המיזוג כעת?", "Save the merge now?"));
@@ -323,7 +331,9 @@ export function createManagerCsvDialog({
           controls.hidden = true; preview.hidden = true; warning.hidden = true; format.hidden = true;
           const success = element("div", undefined, "manager-csv-success");
           success.setAttribute("role", "status");
-          success.append(element("h3", t("הייבוא הושלם בהצלחה", "Import completed")), element("p", snapshot.length === 1 ? t("רשומה אחת יובאה ונשמרה במערכת.", "1 record was imported and saved to the system.") : t(`${snapshot.length} רשומות יובאו ונשמרו במערכת.`, `${snapshot.length} records were imported and saved to the system.`)));
+          const saved = snapshot.length === 1 ? t("רשומה אחת יובאה ונשמרה במערכת.", "1 record was imported and saved to the system.") :
+            t("{count} רשומות יובאו ונשמרו במערכת.", "{count} records were imported and saved to the system.").replace("{count}", snapshot.length);
+          success.append(element("h3", t("הייבוא הושלם בהצלחה", "Import completed")), element("p", saved));
           body.insertBefore(success, actions);
           dismiss.textContent = t("סגירה", "Close");
         } catch (failure) {

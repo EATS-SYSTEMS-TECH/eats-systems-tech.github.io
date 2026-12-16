@@ -1,4 +1,9 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
+import { localeDirection, localeQuery } from "./site-locale.js";
+import {
+  addManagerMore, addManagerSummaries, managerBreadcrumb, managerSettingsLinks,
+  presentManagerSystems, tabIcons, technicalTabs,
+} from "./manager-presentation.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { createManagerAssignmentGuide } from "./manager-assignment-guide.js";
@@ -216,7 +221,7 @@ export function createManagerDashboard({
     undefined,
     "platform-management-entry manager-platform-entry",
   );
-  platformEntry.href = "/dashboard/manager/platform/" + (he ? "?lang=he" : "");
+  platformEntry.href = "/dashboard/manager/platform/" + localeQuery(language);
   platformEntry.title = t("ניהול פלטפורמה", "Platform management");
   platformEntry.append(
     overviewIcon("admins"),
@@ -501,6 +506,7 @@ export function createManagerDashboard({
     if (restoreNavigationFocus) nav.querySelector(`[data-organization-view="${key}"]`)?.focus();
   }
   function renderNav() {
+    nav.classList.remove("wm-expanded");
     organizationPicker?.destroy();
     organizationPicker = undefined;
     root.dataset.management = String(managementMode);
@@ -523,7 +529,7 @@ export function createManagerDashboard({
     )) {
       if (!["organization-admin", "organization-user", "organization-staff", "organization-viewer"].includes(role)) continue;
       const label = node("span", roleName(role));
-      label.dir = "ltr";
+      label.dir = "auto";
       roleList.append(label);
     }
     if (roleList.childElementCount) personalNavigation.append(roleList);
@@ -580,8 +586,30 @@ export function createManagerDashboard({
         }
       }
     }
-    if (profile.role !== "admin")
-      nav.append(button(t("הזמנות", "Invitations"), showInvitations));
+    if (profile.role !== "admin") {
+      const invitations = button(t("הזמנות", "Invitations"), showInvitations);
+      invitations.prepend(managerUiIcon("inbox"));
+      if (currentView === "invitations") invitations.setAttribute("aria-current", "page");
+      personalNavigation.append(invitations);
+    }
+    if (profile.account || profile.role === "admin") {
+      const reveal = async selector => {
+        if (!view.querySelector(selector)) await showSystems(null);
+        const panel = view.querySelector(selector);
+        if (!panel) return;
+        panel.open = true;
+        panel.querySelector("summary")?.focus();
+        panel.scrollIntoView({ block: "start" });
+      };
+      const samples = button(t("מערכות לדוגמה", "Example systems"), () => reveal(":scope > .manager-examples:not(.manager-organization-examples)"));
+      samples.classList.add("wm-samples");
+      samples.prepend(managerUiIcon("play"));
+      const guide = button(t("איך מוסיפים מערכת?", "How do I add a system?"), () => reveal(":scope > .manager-setup-guide"));
+      guide.classList.add("wm-guide-link");
+      guide.append(managerUiIcon("next"));
+      nav.append(samples, guide);
+    }
+    addManagerMore(nav, language);
     if (profile.role === "admin") {
       const platformViews = [
         "overview",
@@ -597,7 +625,7 @@ export function createManagerDashboard({
           t("חזרה לסביבת העבודה", "Back to workspace"),
           "manager-workspace-back",
         );
-        back.href = "/dashboard/manager/" + (he ? "?lang=he" : "");
+        back.href = "/dashboard/manager/" + localeQuery(language);
         back.addEventListener("click", (event) => {
           if (
             event.button ||
@@ -611,7 +639,7 @@ export function createManagerDashboard({
           void task(() => changeManagement(false));
         });
         const home = node("a", undefined, "manager-platform-home");
-        home.href = "/dashboard/manager/platform/" + (he ? "?lang=he" : "");
+        home.href = "/dashboard/manager/platform/" + localeQuery(language);
         home.setAttribute("aria-label", t("ניהול פלטפורמה", "Platform management"));
         home.title = t("מעבר לסקירה הכללית", "Open the platform overview");
         if (currentView === "overview") home.setAttribute("aria-current", "page");
@@ -630,7 +658,7 @@ export function createManagerDashboard({
         });
         platformHeader.append(
           back,
-          node("span", planRoleName("admin", language), "manager-role-badge"),
+          node("span", roleName("admin"), "manager-role-badge"),
           home,
           node(
             "p",
@@ -697,7 +725,7 @@ export function createManagerDashboard({
           t("חזרה לסביבת העבודה", "Back to workspace"),
           "manager-workspace-back",
         );
-        back.href = "/dashboard/manager/" + (he ? "?lang=he" : "");
+        back.href = "/dashboard/manager/" + localeQuery(language);
         back.addEventListener("click", (event) => {
           event.preventDefault();
           void task(() => changeManagement(false));
@@ -782,7 +810,8 @@ export function createManagerDashboard({
     return svg;
   }
   function roleName(role) {
-    return (["admin", "user"].includes(role) ? planRoleName(role, language) : organizationRoleName(role, language)) || t("ממתין להרשאה", "Access pending");
+    const label = ["admin", "user"].includes(role) ? planRoleName(role, language) : organizationRoleName(role, language);
+    return label ? t(label, label) : t("ממתין להרשאה", "Access pending");
   }
   function beginView(key) {
     stop();
@@ -966,10 +995,7 @@ export function createManagerDashboard({
               async () => {
                 if (
                   !(await confirmAction(
-                    t(
-                      `לעדכן את הגישה של ${row.email}?`,
-                      `Change access for ${row.email}?`,
-                    ),
+                    workspaceFormat(language, `לעדכן את הגישה של ${row.email}?`, "Change access for {0}?", row.email),
                   ))
                 )
                   return;
@@ -1144,7 +1170,7 @@ export function createManagerDashboard({
         undefined,
         "manager-empty manager-empty-systems",
       );
-      const copy = systemsEmptyCopy(he ? "he" : "en");
+      const copy = systemsEmptyCopy(language);
       empty.append(node("h4", copy.title));
       if (!scope && !operatorAccount) empty.append(node("p", copy.description));
       if (scope) empty.dataset.organizationSection = "systems";
@@ -1176,8 +1202,10 @@ export function createManagerDashboard({
       selectOrganizationSection(organizationSection);
     }
     if (!scope && !operatorAccount) {
-      view.prepend(createManagerSetupGuide(language));
-      examples.renderCards(view);
+      presentManagerSystems({
+        view, bar, guide: createManagerSetupGuide(language), examples: examples.renderCards(view),
+        count: systems.length, organizations: profile.organizations?.length ?? 0, language,
+      });
     }
     say("");
   }
@@ -1259,10 +1287,7 @@ export function createManagerDashboard({
       const removeButton = button(workspace || operatorAccount ? t("ניתוק מ־Manager", "Disconnect from Manager") : t("הסרת מערכת", "Remove system"), async () => {
             if (
               !(await confirmAction(
-                t(
-                  `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`,
-                  `Remove ${s.name} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.`,
-                ),
+                workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name),
               ))
             )
               return;
@@ -1293,7 +1318,12 @@ export function createManagerDashboard({
 });
       removeButton.classList.add("manager-button-danger");
       if(workspace || operatorAccount)secondary.append(removeButton);
-      else if(!scope && currentView !== "example-organization") {removeButton.classList.add("manager-system-remove");removeButton.prepend(managerUiIcon("remove"));removeButton.setAttribute("aria-label",t("הסרת מערכת: ","Remove system: ")+s.name);actions.append(removeButton);}
+      else if (!scope && currentView !== "example-organization") {
+        removeButton.classList.add("manager-system-remove");
+        removeButton.prepend(managerUiIcon("remove"));
+        removeButton.setAttribute("aria-label", t("הסרת מערכת: ", "Remove system: ") + s.name);
+        secondary.append(removeButton);
+      }
     }
     // A new gate needs an organization before the app can authorize Wi-Fi.
     // Keep assignment reachable on its card, before any remote connection.
@@ -1326,10 +1356,8 @@ export function createManagerDashboard({
     const epoch = generation, orgId = exampleOrganizationId || scope;
     if (!orgId || (!exampleOrganizationId && organizationDetail?.role !== "owner")) return;
     if (!(await confirmAction(exampleOrganizationId
-      ? t(`לנתק את ${system.name} מהארגון לדוגמה? השינוי יישמר בסימולציה בלבד.`,
-          `Unlink ${system.name} from the example organization? This only changes the simulation.`)
-      : t(`לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`,
-          `Unlink ${system.name} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.`)
+      ? workspaceFormat(language, `לנתק את ${system.name} מהארגון לדוגמה? השינוי יישמר בסימולציה בלבד.`, "Unlink {0} from the example organization? This only changes the simulation.", system.name)
+      : workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
     ))) return;
     if (closed || epoch !== generation) return;
     if (exampleOrganizationId) {
@@ -1352,7 +1380,7 @@ export function createManagerDashboard({
     view.replaceChildren(
       node("h3", t("שיוך מערכת לארגון", "Assign system to organization")),
     );
-    const f = node("form", undefined, "manager-form"),
+    const f = node("form", undefined, "manager-form manager-assign-card"),
       label = node("label", t("ארגון", "Organization")),
       select = node("select");
     select.setAttribute("aria-label", t("ארגון", "Organization"));
@@ -1386,10 +1414,7 @@ export function createManagerDashboard({
         if (
           (select.value || null) !== (system.orgId ?? null) &&
           !(await confirmAction(
-            t(
-              `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`,
-              `Change the organization of ${system.name}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.`,
-            ),
+            workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name),
           ))
         )
           return;
@@ -1456,13 +1481,12 @@ export function createManagerDashboard({
             button(t("הסרת ארגון", "Remove organization"), async () => {
               if (
                 !(await confirmAction(
-                  t(
+                  workspaceFormat(language,
                     'להסיר את הארגון "' +
                       org.name +
                       '" מ־Manager? יש לנתק שיוכי מערכות ומינויי מנהלים תחילה. ההיסטוריה נשמרת.',
-                    'Remove organization "' +
-                      org.name +
-                      '" from Manager? Unassign systems and revoke administrator appointments first. History is retained.',
+                    'Remove organization "{0}" from Manager? Unassign systems and revoke administrator appointments first. History is retained.',
+                    org.name,
                   ),
                 ))
               )
@@ -1476,7 +1500,11 @@ export function createManagerDashboard({
               await showOrganizations(personal);
             }),
           );
-        return createManagerOrganizationCard({ organization: org, language, actions });
+        return createManagerOrganizationCard({
+          organization: { ...org, role: profile.organizations.find(o => o.id === org.id)?.role ?? org.role },
+          language, actions,
+          onPeople: operator ? null : event => task(() => showSystems(org.id, null, "people"), event.currentTarget),
+        });
       },
       {
         onPage: renderNav,
@@ -1487,7 +1515,7 @@ export function createManagerDashboard({
           isCurrent: () => !closed && epoch === generation,
         }),
         onEmpty: () => {
-          const copy = organizationsEmptyCopy(he ? "he" : "en");
+          const copy = organizationsEmptyCopy(language);
           const empty = node(
             "section",
             undefined,
@@ -1556,10 +1584,12 @@ export function createManagerDashboard({
   }
   async function showInvitations() {
     beginView("invitations");
+    const epoch = generation;
     view.replaceChildren(
       node("h3", t("הזמנות לארגונים", "Organization invitations")),
     );
     const rows = await listAll("/invitations");
+    if (closed || generation !== epoch) return;
     if (!rows.length)
       view.append(
         node(
@@ -1569,8 +1599,11 @@ export function createManagerDashboard({
         ),
       );
     for (const inv of rows) {
-      const row = node("div", undefined, "manager-card manager-row");
-      row.append(
+      const row = node("div", undefined, "manager-card manager-row manager-inbox-card");
+      const body = node("div");
+      if (inv.organization?.name) body.append(node("h4", inv.organization.name));
+      row.append(body);
+      body.append(
         node("span", inv.email),
         button(
           t("קבלת הזמנה", "Accept invitation"),
@@ -1628,7 +1661,7 @@ export function createManagerDashboard({
         ),
       );
       card.append(
-        node("span", planRoleName("user", language), "manager-role-badge"),
+        node("span", roleName("user"), "manager-role-badge"),
         button(
           status === "active"
             ? t("ביטול גישה", "Revoke access")
@@ -1636,10 +1669,7 @@ export function createManagerDashboard({
           async () => {
             if (
               !(await confirmAction(
-                t(
-                  `לעדכן את הגישה של ${account.email}?`,
-                  `Change access for ${account.email}?`,
-                ),
+                workspaceFormat(language, `לעדכן את הגישה של ${account.email}?`, "Change access for {0}?", account.email),
               ))
             )
               return;
@@ -2091,17 +2121,41 @@ export function createManagerDashboard({
     const tabs = view.querySelector("#manager-tabs");
     if (!tabs) return;
     tabs.replaceChildren();
-    tabs.setAttribute("role", "tablist");
-    for (const [id, label] of Object.entries(tabNames)) {
+    tabs.classList.remove("wm-expanded");
+    const list = node("div", undefined, "wm-tab-list");
+    const selected = node("div", undefined, "wm-selected-system");
+    const name = node("div");
+    name.append(node("bdi", currentSystem.name));
+    const organization = profile.organizations?.find(item => item.id === (scope ?? currentSystem.orgId));
+    if (organization) name.append(node("small", organization.name));
+    selected.append(managerUiIcon(currentSystem.type === "group" ? "systems" : "gate"), name);
+    tabs.append(selected);
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-orientation", "vertical");
+    tabs.append(list);
+    const previousTrail = view.querySelector(".wm-trail");
+    const trail = managerBreadcrumb(t("המערכות שלי", "My systems"), currentSystem.name, currentTab === "overview" ? "" : t(...tabNames[currentTab]));
+    if (previousTrail) previousTrail.replaceWith(trail);
+    else view.querySelector(".manager-workspace-head")?.prepend(trail);
+    const sections = {
+      overview: t("ניהול המערכת", "System management"),
+      users: t("אנשים והרשאות", "People & permissions"),
+      events: t("תפעול", "Operations"),
+    };
+    for (const id of ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", ...technicalTabs]) {
+      const label = tabNames[id];
+      if (sections[id]) list.append(node("span", sections[id], "wm-tab-group"));
       const b = button(t(...label), async () => {
         // A message belongs to the tab it came from.
         if (id !== currentTab) say("");
         await showTab(id);
         const active = view.querySelector(`#manager-tab-${id}`);
-        if (currentTab === id && active && !active.inert) {
+        if (currentTab === id && active && !active.inert && active.getClientRects().length) {
           active.focus({ preventScroll: true });
           active.scrollIntoView({ block: "nearest", inline: "nearest" });
         }
+        if (currentTab === id && view.isConnected && !active?.getClientRects().length)
+          view.querySelector("#manager-content")?.focus();
       });
       b.id = `manager-tab-${id}`;
       if (id === "auto") {
@@ -2112,30 +2166,36 @@ export function createManagerDashboard({
         icon.width = 24;
         icon.height = 20;
         b.prepend(icon);
-      } else b.prepend(managerUiIcon({ overview: "systems", users: "people", admins: "admin", guests: "account", settings: "settings", events: "calendar", history: "history", rf: "signal", system: "storage", override:"gate",wiring:"wiring",sensor:"signal",firmware:"firmware",qr:"qr",reset:"refresh" }[id]));
+      } else b.prepend(managerUiIcon(tabIcons[id]));
+      if (technicalTabs.includes(id)) b.classList.add("wm-technical");
       b.setAttribute("role", "tab");
       b.setAttribute("aria-selected", String(id === currentTab));
       b.setAttribute("aria-controls", "manager-content");
       b.tabIndex = id === currentTab ? 0 : -1;
       b.dataset.tab = id;
       b.addEventListener("keydown", event => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
         event.preventDefault();
-        const entries = [...tabs.querySelectorAll('[role="tab"]')];
+        const entries = [...tabs.querySelectorAll('[role="tab"]')].filter(entry => entry.getClientRects().length);
         const index = entries.indexOf(b);
-        const direction = (event.key === "ArrowRight" ? 1 : -1) * (he ? -1 : 1);
+        const direction = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 :
+          (event.key === "ArrowRight" ? 1 : -1) * (localeDirection(language) === "rtl" ? -1 : 1);
         const next = event.key === "Home" ? entries[0] : event.key === "End" ? entries.at(-1) : entries[(index + direction + entries.length) % entries.length];
         entries.forEach(entry => entry.tabIndex = entry === next ? 0 : -1);
         next.focus({ preventScroll: true });
         next.scrollIntoView({ block: "nearest", inline: "nearest" });
       });
-      tabs.append(b);
+      list.append(b);
     }
+    addManagerMore(tabs, language);
     view.querySelector("#manager-content")?.setAttribute("aria-labelledby", `manager-tab-${currentTab}`);
   }
   async function showTab(tab, more = false) {
     const content = view.querySelector("#manager-content");
     if (!content) return renderTab(tab, more);
+    if (tab !== currentTab && !more && view.getBoundingClientRect().top < 0) {
+      view.querySelector(".manager-workspace-head")?.scrollIntoView({ block: "start" });
+    }
     const source = connection, epoch = generation;
     return activity.track(t("טוען נתונים מהמערכת…", "Loading system data…"), async () => {
       content.style.minHeight = `${Math.max(content.getBoundingClientRect().height, 360)}px`;
@@ -2188,6 +2248,17 @@ export function createManagerDashboard({
       });
       renderFacts(details, { ...r.data, ...(maximum !== null && maximum !== undefined ? { maxUsers: maximum } : {}) });
       details.querySelector(".manager-facts").className = "manager-detail-facts";
+      const current = () => connection === source && generation === epoch && tabGeneration === panelEpoch && Boolean(source.session);
+      addManagerSummaries({
+        content, language, button, current,
+        read: async (cmd, payload) => {
+          if (!current()) throw new Error("CANCELLED");
+          const result = await source.command(cmd, payload);
+          if (!current()) throw new Error("CANCELLED");
+          return result.data;
+        },
+        navigate: showTab, historyAvailable: r.data?.health?.historyAvailable,
+      });
       // A held gate ignores normal opening: say so on the overview, as the app
       // shows it on the Settings row. A failed read changes nothing here.
       if (source.capabilities?.data?.features?.includes("GATE_OVERRIDE")) {
@@ -2289,7 +2360,7 @@ export function createManagerDashboard({
           console.info("Manager FOTA verified",JSON.stringify(timing));
           await showTab("firmware");
           const seconds=Math.ceil(timing.totalMs/1000);
-          say(t(`העדכון הושלם בתוך ${seconds} שניות. גרסה ${version} אומתה לאחר האתחול.`,`Update complete in ${seconds} seconds. Version ${version} verified after restart.`));
+          say(workspaceFormat(language, `העדכון הושלם בתוך ${seconds} שניות. גרסה ${version} אומתה לאחר האתחול.`, "Update complete in {0} seconds. Version {1} verified after restart.", seconds, version));
         } });
       if (current()) workspacePanel = panel; else panel.dispose();
       return;
@@ -2617,10 +2688,7 @@ export function createManagerDashboard({
           button(t("מחיקה", "Delete"), async () => {
             if (
               !(await confirmAction(
-                t(
-                  `למחוק את ${r.name} מהשער?`,
-                  `Delete ${r.name} from the gate?`,
-                ),
+                workspaceFormat(language, `למחוק את ${r.name} מהשער?`, "Delete {0} from the gate?", r.name),
               ))
             )
               return;
@@ -2702,7 +2770,7 @@ export function createManagerDashboard({
   }
   async function openGateAction() {
     if (rollerShutterGate(currentGate)) {
-      say(rollerShutterAppOnlyText(language));
+      say(t(rollerShutterAppOnlyText("he"), rollerShutterAppOnlyText("en")));
       return;
     }
     if (!connection?.session || gateActionDialog.active) return;
@@ -2770,7 +2838,7 @@ export function createManagerDashboard({
   function renderPeopleActions(content, tab) {
     const collection = tab === "users" ? "USERS" : "ADMINS";
     if (cursor) {
-      const loadAll = button(t(tab === "users" ? "טעינת כל המשתמשים" : "טעינת כל המנהלים", tab === "users" ? "Load all users" : "Load all administrators"), async () => {
+      const loadAll = button(tab === "users" ? t("טעינת כל המשתמשים", "Load all users") : t("טעינת כל המנהלים", "Load all administrators"), async () => {
         const source = await freshPeopleTransferConnection(), epoch = generation, panel = tabGeneration;
         const rows = await source.exportCollection(collection);
         if (closed || connection !== source || generation !== epoch || tabGeneration !== panel || !source.session) return;
@@ -2797,11 +2865,11 @@ export function createManagerDashboard({
       button(t("ייצוא כל הרשומות", "Export all records"), async () => {
         const source = await freshPeopleTransferConnection();
         const rows = await source.exportCollection(collection, (bytes) =>
-          say(t(`התקבלו ${bytes} בתים…`, `Received ${bytes} bytes…`)),
+          say(workspaceFormat(language, `התקבלו ${bytes} בתים…`, "Received {0} bytes…", bytes)),
         );
         downloadCsv(encodeManagerCsv(rows));
         say(rows.paged
-          ? t(`יוצאו ${rows.length} רשומות מהרשימה בשער.`, `Exported ${rows.length} records from the gate's list.`)
+          ? workspaceFormat(language, `יוצאו ${rows.length} רשומות מהרשימה בשער.`, "Exported {0} records from the gate's list.", rows.length)
           : t("הייצוא אומת מול השער.", "Export verified against the gate."));
       }),
     );
@@ -2906,7 +2974,12 @@ export function createManagerDashboard({
     editor.elements.countryCode.placeholder = "972";
     editor.elements.localNumber.placeholder = "501234567";
     editor.elements.email.dir = "ltr";
-    organizeManagerPeople(content, { language, tab, rows: currentRows, editor, status });
+    organizeManagerPeople(content, {
+      language, tab, rows: currentRows, editor, status,
+      count: systemOverview?.counts?.[tab],
+      capacity: connection.capabilities?.data?.limits?.[tab === "users" ? "maxUsers" : "maxAdmins"],
+      gateName: systemOverview?.systemName || currentSystem.name,
+    });
   }
   function renderSettings(content) {
     const context = { source: connection, epoch: generation, panel: tabGeneration };
@@ -2924,6 +2997,7 @@ export function createManagerDashboard({
     });
     // System clock: the last card of Settings, as in the app.
     renderManagerSystemClock({ root: content, language, connection: context.source, confirm: confirmAction, errorText, isCurrent: alive });
+    managerSettingsLinks({ content, tabNames, t, button, navigate: showTab });
   }
   function renderEventActions(content) {
     const context = { source: connection, epoch: generation, panel: tabGeneration };
@@ -2985,7 +3059,9 @@ export function createManagerDashboard({
     const limits = connection?.capabilities?.data?.limits ?? {};
     const littleFs = data?.littleFs ?? {};
     const history = data?.history ?? {};
-    const count = (value) => (Number.isFinite(Number(value)) && value !== null && value !== "" ? Number(value).toLocaleString(language === "he" ? "he-IL" : "en-US") : null);
+    const count = (value) => (Number.isFinite(Number(value)) && value !== null && value !== "" ? Number(value).toLocaleString(language) : null);
+    const cards = node("div", undefined, "manager-storage-cards");
+    content.append(cards);
     const internalFacts = [
       [t("אמצעי אחסון", "Storage"), history.backend ? String(history.backend).replace(/^LITTLEFS$/i, "LittleFS") : littleFs.mounted === true ? "LittleFS" : null],
       [t("נפח פנימי", "Internal capacity"), count(littleFs.totalBytes) === null ? null : formatManagerBytes(littleFs.totalBytes, language)],
@@ -2996,7 +3072,13 @@ export function createManagerDashboard({
       [t("אירועים לכל היותר", "Maximum events"), count(limits.maxEvents)],
     ].filter(([, value]) => value !== null && value !== undefined && value !== "");
     if (internalFacts.length)
-      content.append(detailCard(t("אחסון פנימי ומגבלות", "Internal storage and limits"), t("הנפח והמגבלות כפי שהמערכת מדווחת עליהם.", "Capacity and limits as reported by the system."), internalFacts));
+      cards.append(detailCard(t("אחסון פנימי ומגבלות", "Internal storage and limits"), t("הנפח והמגבלות כפי שהמערכת מדווחת עליהם.", "Capacity and limits as reported by the system."), internalFacts));
+    if (Number(littleFs.totalBytes) > 0 && littleFs.usedBytes != null && Number(littleFs.usedBytes) >= 0 && Number(littleFs.usedBytes) <= Number(littleFs.totalBytes)) {
+      const pct = Math.round(100 * littleFs.usedBytes / littleFs.totalBytes);
+      const ring = node("strong", `${pct}%`, "manager-storage-gauge");
+      ring.style.setProperty("--wm-usage", `${pct}%`);
+      cards.firstElementChild?.querySelector("dl")?.before(ring);
+    }
     const sd = managerSdDetails(data, language);
     const state = sd.supported === false ? t("כרטיס SD אינו נתמך במערכת זו", "SD cards are not supported by this system")
       : sd.mounted === true ? t("כרטיס מחובר וזמין", "Card mounted and available")
@@ -3007,7 +3089,9 @@ export function createManagerDashboard({
       [t("נפח כרטיס SD", "SD card capacity"), sd.capacity],
       [t("נפח זמין לקבצים", "Filesystem capacity"), sd.total],
       [t("בשימוש", "Used"), sd.used], [t("פנוי", "Free"), sd.free]);
-    content.append(detailCard("SD Card", t("נתוני הכרטיס נפרדים מהאחסון הפנימי של המערכת.", "Card information is separate from the system's internal storage."), facts));
+    const sdCard = detailCard("SD Card", t("נתוני הכרטיס נפרדים מהאחסון הפנימי של המערכת.", "Card information is separate from the system's internal storage."), facts);
+    sdCard.dataset.storage = "sd";
+    cards.append(sdCard);
     const { sd: ignored, ...internal } = data ?? {};
     const other = node("details", undefined, "manager-storage-more");
     other.append(node("summary", t("נתוני מערכת נוספים", "More system information")));
@@ -3045,7 +3129,7 @@ export function createManagerDashboard({
     function filterUsers() {
       const query = search.value.trim().toLocaleLowerCase(); let visible = 0;
       for (const row of list.children) { row.hidden = !row.dataset.search.includes(query); if (!row.hidden) visible++; }
-      count.textContent = query ? t(`${visible} מתוך ${loaded} משתמשים שנטענו`, `${visible} of ${loaded} loaded users`) : loaded === 1 ? t("משתמש אחד נטען", "1 user loaded") : t(`${loaded} משתמשים שנטענו`, `${loaded} users loaded`);
+      count.textContent = query ? workspaceFormat(language, `${visible} מתוך ${loaded} משתמשים שנטענו`, "{0} of {1} loaded users", visible, loaded) : loaded === 1 ? t("משתמש אחד נטען", "1 user loaded") : workspaceFormat(language, `${loaded} משתמשים שנטענו`, "{0} users loaded", loaded);
       empty.hidden = !query || visible > 0;
     }
     search.addEventListener("input", filterUsers);

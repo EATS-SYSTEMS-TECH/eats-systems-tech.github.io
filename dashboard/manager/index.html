@@ -242,11 +242,27 @@
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261215otp1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/platform.css?v=20261215shareddashboard1" media="print" data-manager-style />
-    <link rel="stylesheet" href="/css/manager-dashboard.css?v=20261125ovr1" media="print" data-manager-style />
+    <link rel="stylesheet" href="/css/manager-dashboard.css?v=20261216city1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261215shareddashboard1" media="print" data-manager-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-manager-style />
-    <link rel="stylesheet" href="/css/manager-site-theme.css?v=20261213header1" media="print" data-manager-style />
-    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261215noinstall1"></script>
+    <style>
+      #manager-loading .manager-loading__panel { inline-size: min(100%, 690px); grid-template-columns: minmax(0,1fr); border-color: #d2e3ff; color: #111e35; }
+      #manager-loading .manager-loading__panel::before, #manager-loading .manager-loading__panel::after {
+        content: ""; display: block; background: center / contain no-repeat;
+      }
+      #manager-loading .manager-loading__panel::before { inline-size: min(142px,55%); aspect-ratio: 416 / 96; background-image: url("/assets/img/wifigate-horizontal-logo.webp"); }
+      #manager-loading .manager-loading__panel::after { grid-row: 2; inline-size: min(100%, 430px); aspect-ratio: 570 / 210; background-image: url("/assets/img/manager/city.svg"); }
+      #manager-loading strong { font-size: clamp(21px,5.4vw,32px); }
+      html.a11y-reduced-motion #manager-loading .manager-loading__panel::after { background-image: url("/assets/img/manager/city.svg#still"); }
+      #manager-loading p { font-size: 15px; }
+      @media (max-height: 510px) { #manager-loading .manager-loading__panel::after { display: none; } }
+    </style>
+    <link rel="stylesheet" href="/css/manager-site-theme.css?v=20261216city1" media="print" data-manager-style />
+    <link rel="stylesheet" href="/css/manager-access.css?v=20261216city1" media="print" data-manager-style />
+    <link rel="stylesheet" href="/css/manager-organizations.css?v=20261216city1" media="print" data-manager-style />
+    <link rel="stylesheet" href="/css/manager-operations.css?v=20261216city1" media="print" data-manager-style />
+    <link rel="stylesheet" href="/css/manager-dialogs.css?v=20261216city1" media="print" data-manager-style />
+    <script type="module" src="/js/platform-dashboard.bundle.js?v=20261216city1"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/founder-preview.css?v=20261215shareddashboard1" />

@@ -1,4 +1,6 @@
-import { managerTimingArt } from "./manager-art.js";
+import { managerFeatureArt, managerTimingArt } from "./manager-art.js";
+import { managerPersonInitials } from "./manager-people-workspace.js";
+import { workspaceText } from "./workspace-copy.js";
 const node = (tag, text, cls) => {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -6,7 +8,7 @@ const node = (tag, text, cls) => {
   return element;
 };
 export function createManagerAutoStatus({ config, language = "en", action }) {
-  const he=language==="he", t=(h,e)=>he?h:e;
+  const t = (h, e) => workspaceText(language, h, e);
   const enabled=config?.enabled;
   const card=node("section",undefined,"manager-auto-settings");
   const identity=node("div",undefined,"manager-auto-identity");
@@ -18,8 +20,12 @@ export function createManagerAutoStatus({ config, language = "en", action }) {
   badge.dataset.state=enabled===true?"enabled":enabled===false?"disabled":"unknown";
   const controls=node("div",undefined,"manager-auto-controls");
   controls.append(badge);
-  if(action) controls.append(action);
-  card.append(identity,controls);
+  if (action) {
+    action.setAttribute("aria-pressed", String(enabled));
+    action.title = action.textContent;
+    controls.append(action);
+  }
+  card.append(identity, controls, managerFeatureArt("auto", language));
   if(config?.command?.startsWith("PULSE")&&config.timings?.[config.command]) {
     const seconds=Object.fromEntries(Object.entries(config.timings[config.command]).map(([key,value])=>[key,key.startsWith("pulseWidth")?Number(value)/1000:value]));
     card.append(managerTimingArt(config.command,seconds,language));
@@ -27,10 +33,10 @@ export function createManagerAutoStatus({ config, language = "en", action }) {
   return card;
 }
 export function createManagerAutoPerson(person, language = "en") {
-  const he=language==="he", t=(h,e)=>he?h:e;
+  const t = (h, e) => workspaceText(language, h, e);
   const name=person.name||t("משתמש רשום","Enrolled user");
   const row=node("article",undefined,"manager-auto-user");
-  const avatar=node("span",name.trim().slice(0,1).toUpperCase(),"manager-auto-avatar");
+  const avatar = node("span", managerPersonInitials(name), "manager-auto-avatar");
   avatar.setAttribute("aria-hidden","true");
   const phone=person.localNumber ? (person.countryCode?`+${person.countryCode} ${person.localNumber}`:String(person.localNumber)) : "";
   const number=node("bdi",phone,"manager-auto-phone"); number.dir="ltr";

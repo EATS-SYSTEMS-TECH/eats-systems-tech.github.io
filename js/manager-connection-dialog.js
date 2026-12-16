@@ -1,4 +1,5 @@
 import { workspaceText } from "./workspace-copy.js";
+import { localeDirection } from "./site-locale.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 const CONNECTION_SOFT_WAIT_MS = 120000;
 
@@ -16,7 +17,7 @@ export function createManagerConnectionDialog({
   onClose = () => {},
   notifications,
 } = {}) {
-  const t = (he, en) => (workspaceText(language, he, en));
+  const t = (he, en) => workspaceText(language, he, en);
   const stages = [
     [
       t("ממתינים למערכת", "Waiting for your system"),
@@ -93,7 +94,9 @@ export function createManagerConnectionDialog({
   function tick() {
     if (!dialog) return;
     const seconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-    elapsed.textContent = t(seconds === 1 ? "חלפה שנייה אחת" : `חלפו ${seconds} שניות`, `${seconds}s elapsed`);
+    elapsed.textContent = seconds === 1 && language === "he"
+      ? "חלפה שנייה אחת"
+      : t("חלפו {seconds} שניות", "{seconds}s elapsed").replace("{seconds}", seconds);
     const extended = Date.now() - startedAt >= CONNECTION_SOFT_WAIT_MS;
     const message = options.simulation
       ? t(
@@ -128,7 +131,7 @@ export function createManagerConnectionDialog({
     dialog.dataset.stage = stage;
     title.textContent = stages[step][0];
     detail.textContent = stages[step][1];
-    phase.textContent = t(`שלב ${step + 1} מתוך 3`, `Step ${step + 1} of 3`);
+    phase.textContent = t("שלב {step} מתוך 3", "Step {step} of 3").replace("{step}", step + 1);
     progress.setAttribute("aria-valuenow", String(step));
     progress.setAttribute(
       "aria-valuetext",
@@ -159,7 +162,7 @@ export function createManagerConnectionDialog({
       dialog.inert = true;
       dialog.open = true;
     }
-    dialog.dir = language === "he" ? "rtl" : "ltr";
+    dialog.dir = localeDirection(language);
     dialog.dataset.state = "pending";
     dialog.setAttribute("aria-labelledby", "manager-connection-dialog-title");
     dialog.setAttribute(
@@ -167,16 +170,16 @@ export function createManagerConnectionDialog({
       "manager-connection-dialog-description",
     );
     const top = el("header", undefined, "manager-connection-dialog__header");
-    const icon = el("span", undefined, "manager-connection-dialog__icon");
-    icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML =
-      '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="12" width="22" height="15" rx="4"/><path d="M11 12V8a5 5 0 0 1 10 0v4M16 18v4M2 17h3m22 0h3M2 23h3m22 0h3"/></svg>';
-    const brand = el(
-      "span",
-      "WIFIGATE MANAGER",
-      "manager-connection-dialog__brand",
-    );
-    brand.dir = "ltr";
+    const brand = el("img", undefined, "manager-connection-dialog__logo");
+    brand.src = "/assets/img/wifigate-horizontal-logo.webp";
+    brand.alt = "WIFIGATE";
+    brand.width = 142;
+    brand.height = 33;
+    const artwork = el("img", undefined, "manager-connection-dialog__art");
+    artwork.alt = "";
+    artwork.src = "/assets/img/manager/city.svg";
+    artwork.width = 196;
+    artwork.height = 70;
     const heading = el(
       "h2",
       t("מתחברים למערכת שלכם", "Connecting your system"),
@@ -191,7 +194,7 @@ export function createManagerConnectionDialog({
     exit.type = "button";
     exit.setAttribute("aria-label", t("סגירה", "Close"));
     exit.addEventListener("click", cancel);
-    top.append(exit, icon, brand, heading, identity);
+    top.append(exit, brand, artwork, heading, identity);
     const body = el("div", undefined, "manager-connection-dialog__body");
     if (value.simulation)
       body.append(
@@ -222,7 +225,10 @@ export function createManagerConnectionDialog({
     progress.setAttribute("aria-valuemin", "0");
     progress.setAttribute("aria-valuemax", "3");
     fill = el("span", undefined, "manager-connection-dialog__fill");
-    progress.append(fill);
+    const icons = el("span", undefined, "manager-connection-dialog__icons");
+    icons.setAttribute("aria-hidden", "true");
+    for (const key of ["organizations", "gate", "storage", "app"]) icons.append(managerUiIcon(key));
+    progress.append(fill, icons);
     steps = el("ol", undefined, "manager-connection-dialog__steps");
     for (const [index, [label]] of stages.entries()) {
       const item = el("li");
@@ -252,6 +258,7 @@ export function createManagerConnectionDialog({
       "manager-button primary",
     );
     retry.type = "button";
+    retry.prepend(managerUiIcon("refresh"));
     retry.hidden = true;
     retry.addEventListener("click", () => {
       const action = options.onRetry;
@@ -360,13 +367,14 @@ export function createManagerConnectionDialog({
     tick();
     clearTimers();
     dialog.dataset.state = "error";
+    dialog.querySelector(".manager-connection-dialog__art").src = "/assets/img/highlight-flow/offline.svg";
     dialog.querySelector("h2").textContent = options.established
       ? t("חיבור הניהול הסתיים", "The management connection ended")
       : t("החיבור לא הושלם", "Connection did not complete");
     const explanation = typeof message === "object" && message !== null ? message : null;
     title.replaceChildren(managerUiIcon("warning"), document.createTextNode(explanation?.title ?? t("פרטי החיבור", "Connection details")));
     // A renewal that fails at once has no meaningful elapsed time.
-    elapsed.hidden = /^(חלפו 0 |0s )/.test(elapsed.textContent);
+    elapsed.hidden = Date.now() - startedAt < 1000;
     detail.textContent = explanation?.message ?? String(message ?? "");
     dialog.querySelector("[data-connection-error-actions]")?.remove();
     if (explanation?.steps?.length) {
@@ -388,7 +396,7 @@ export function createManagerConnectionDialog({
     }
     phase.textContent = options.established
       ? t("סביבת הניהול הייתה פעילה", "The workspace was previously active")
-      : t(`נעצר בשלב ${step + 1} מתוך 3`, `Stopped at step ${step + 1} of 3`);
+      : t("נעצר בשלב {step} מתוך 3", "Stopped at step {step} of 3").replace("{step}", step + 1);
     progress.hidden = steps.hidden = Boolean(options.established);
     const failed = steps.children[step];
     failed.dataset.state = "error";

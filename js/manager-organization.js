@@ -265,7 +265,7 @@ export async function renderManagerOrganization({
     nameRow.append(editName);
   }
   const ownerLine = node("p", undefined, "manager-organization-owner-line");
-  const ownerEmail = node("span", owner.email);
+  const ownerEmail = node("span", owner?.email ?? t("לא זמין", "Unavailable"));
   ownerEmail.dir = "ltr";
   ownerLine.append(
     node("span", t("בעל הארגון", "Organization owner")),
@@ -366,35 +366,46 @@ export async function renderManagerOrganization({
       );
     brandingBody.append(tools);
   }
-  section.append(header);
   if (partitioned) {
     header.classList.add("manager-settings-identity");
-    artwork.remove();
     brandingBody.prepend(artwork);
+    branding.prepend(header);
     identity.querySelector(".manager-eyebrow").textContent = t("שם הארגון", "Organization name");
     identity.querySelector("p").textContent = t("השם מוצג לכל אנשי הארגון ובכל רשימות הארגונים.", "This name appears for everyone in the organization and in organization lists.");
     const renameButton = nameRow.querySelector("button");
     if (renameButton) renameButton.append(node("span", t("עריכת שם", "Edit name")));
     else identity.append(node("small", t("לשינוי שם או לוגו, פנו לבעל הארגון או למנהל ארגון.", "Ask the owner or an organization admin to change the name or logo."), "manager-settings-readonly"));
-  }
+  } else section.append(header);
+  let peopleHeader;
   if (partitioned) {
-    const settingsHeader = createManagerSectionHeading({title:t("הגדרות הארגון", "Organization settings"),description:t("פרטי הארגון, המיתוג והתפקיד שלכם.", "Organization details, branding and your role."),icon:"settings",className:"manager-toolbar manager-people-page-heading"});
+    const settingsHeader = createManagerSectionHeading({
+      title: t("הגדרות הארגון", "Organization settings"),
+      description: org.name,
+      icon: "settings",
+      className: "manager-toolbar manager-people-page-heading",
+    });
     settingsHeader.dataset.organizationSection = "settings";
-    settingsHeader.querySelector(".manager-section-identity > div").prepend(node("span", org.name, "manager-people-eyebrow"));
     const refreshSettings = button(t("רענון", "Refresh"), onRefresh);
     refreshSettings.prepend(managerUiIcon("refresh"));
-    settingsHeader.append(refreshSettings);
+    const showPeople = button(t("אנשי הארגון", "Organization people"), () => onSectionChange("people"));
+    showPeople.prepend(managerUiIcon("people"));
+    settingsHeader.append(refreshSettings, showPeople);
     section.prepend(settingsHeader);
-    const peopleHeader = createManagerSectionHeading({title:t("אנשי הארגון", "Organization people"),description:t("האנשים שאיתכם, כל אחד והתפקיד שלו.", "Your team, with a clear role for everyone."),icon:"people",className:"manager-toolbar manager-people-page-heading"});
+    peopleHeader = createManagerSectionHeading({
+      title: t("אנשי הארגון", "Organization people"),
+      description: org.name,
+      icon: "people",
+      className: "manager-toolbar manager-people-page-heading",
+    });
     peopleHeader.dataset.organizationSection = "people";
-    peopleHeader.classList.add("manager-people-page-heading");
-    peopleHeader.querySelector(".manager-section-identity > div").prepend(node("span", org.name, "manager-people-eyebrow"));
     const refreshPeople = button(t("רענון", "Refresh"), onRefresh);
     refreshPeople.prepend(managerUiIcon("refresh"));
     peopleHeader.append(refreshPeople);
     section.append(peopleHeader);
   }
   const metrics = node("div", undefined, "manager-organization-metrics");
+  const roleTiles = new Map();
+  const metricRoles = { owners: "owner", administrators: "admin", staff: "staff", viewers: "viewer" };
   if (partitioned) metrics.classList.add("manager-people-metrics");
   if (partitioned) metrics.dataset.organizationSection = "people";
   for (const [key, label] of [
@@ -413,7 +424,7 @@ export async function renderManagerOrganization({
           key === "systems"
             ? root.querySelector('[data-organization-section="systems"]')
             : section.querySelector(
-                `[data-organization-role="${{ owners: "owner", administrators: "admin", staff: "staff", viewers: "viewer" }[key]}"]`,
+                `[data-organization-role="${metricRoles[key]}"]`,
               );
         if (target) {
           const fold = target.closest("details");
@@ -440,8 +451,11 @@ export async function renderManagerOrganization({
     if (partitioned) {
       tile.dataset.peopleRole = key;
       tile.prepend(managerUiIcon({ owners: "founder", administrators: "admin", staff: "people", viewers: "viewer" }[key]));
-    }
-    metrics.append(tile);
+      const cell = node("div", undefined, "manager-organization-metric-cell");
+      cell.append(tile);
+      roleTiles.set(metricRoles[key], cell);
+      metrics.append(cell);
+    } else metrics.append(tile);
   }
   section.append(metrics);
   const search = node("label", undefined, "manager-organization-search");
@@ -468,11 +482,42 @@ export async function renderManagerOrganization({
     staff: t("צוות הארגון", "Organization Staff"),
     viewer: t("צופה בארגון", "Organization Viewer"),
   };
+  const roleDescriptions = {
+    owner: t("כל הרשאות הארגון, כולל מערכות ובעלות.", "Full organization permissions, including systems and ownership."),
+    admin: t("ניהול אנשים, מיתוג ותפעול שוטף.", "People, branding and daily operations."),
+    staff: t("צפייה באנשי הארגון ובפרטי המערכות.", "View organization members and system details."),
+    viewer: t("צפייה בארגון, באנשים ובשערים.", "View the organization, people and gates."),
+  };
+  const inviteLabel = t("הזמנה לארגון", "Invite to organization");
   const invite = async (role) => {
-    if (!Object.hasOwn(invitationRole, role) || !isCurrent()) return;
-    const invitationTitle = {admin:t("הוספת מנהל לארגון", "Add an organization admin"),staff:t("הוספת צוות לארגון", "Add organization staff"),viewer:t("הוספת צופה לארגון", "Add an organization viewer")}[role];
-    const roleSummary = createManagerSectionHeading({title:roleNames[role],description:org.name,icon:role === "staff" ? "people" : role,level:"h4",className:"manager-invitation-role"});
-    roleSummary.dataset.role = role;
+    if (!permissions.managePeople || !isCurrent()) return;
+    const invitationTitle = {
+      admin: t("הוספת מנהל לארגון", "Add an organization admin"),
+      staff: t("הוספת צוות לארגון", "Add organization staff"),
+      viewer: t("הוספת צופה לארגון", "Add an organization viewer"),
+    }[role] ?? inviteLabel;
+    const roleSummary = createManagerSectionHeading({
+      title: roleNames[role] ?? org.name,
+      description: role ? org.name : "",
+      icon: role === "staff" || !role ? "people" : role,
+      level: "h4",
+      className: "manager-invitation-role",
+    });
+    let roleField;
+    if (role) {
+      roleSummary.dataset.role = role;
+    } else {
+      roleField = node("label", t("תפקיד בארגון", "Organization role"));
+      const select = node("select");
+      select.name = "role";
+      select.required = true;
+      const description = node("small", roleDescriptions.viewer);
+      for (const key of ["viewer", "staff", "admin"]) select.add(new Option(roleNames[key], key));
+      select.addEventListener("change", () => {
+        description.textContent = roleDescriptions[select.value];
+      });
+      roleField.append(select, description);
+    }
     const saved = await dialogs.form({
       title: invitationTitle,
       message: t(
@@ -481,20 +526,29 @@ export async function renderManagerOrganization({
       ),
       fields: [["email", t("כתובת אימייל", "Email address"), "email"]],
       content: roleSummary,
+      formContent: roleField,
       submitLabel: t("שליחת הזמנה", "Send invitation"),
       errorText,
       onSubmit: async (values) => {
         if (!isCurrent()) throw new Error("CANCELLED");
+        const selectedRole = role ?? values.role;
+        if (!Object.hasOwn(invitationRole, selectedRole)) throw new Error("INVALID_REQUEST");
         await ensureRecent();
         if (!isCurrent()) throw new Error("CANCELLED");
         await api(path + "/invitations", "POST", {
           email: values.email.trim().toLowerCase(),
-          role: invitationRole[role],
+          role: invitationRole[selectedRole],
         });
       },
     });
     if (saved && isCurrent()) await onRefresh();
   };
+  if (partitioned && permissions.managePeople) {
+    const add = button(inviteLabel, () => invite(), "primary");
+    add.prepend(managerUiIcon("add"));
+    peopleHeader.append(add);
+  }
+  const roleList = node("div", undefined, "manager-organization-permissions");
   for (const [role, label, count] of [
     ["owner", t("בעל הארגון", "Organization owner"), counts.owners],
     ["admin", t("מנהלי הארגון", "Organization admins"), counts.administrators],
@@ -517,35 +571,36 @@ export async function renderManagerOrganization({
       node("span", String(count ?? 0), "manager-organization-people-count"),
     );
     heading.append(title);
-    heading.append(node("p", {
-      owner:t("כל הרשאות הארגון, כולל מערכות ובעלות.", "Full organization permissions, including systems and ownership."),
-      admin:t("ניהול אנשים, מיתוג ותפעול שוטף.", "People, branding and daily operations."),
-      staff:t("תפעול שערים והגדרת Wi-Fi.", "Gate operation and Wi-Fi setup."),
-      viewer:t("צפייה בארגון, באנשים ובשערים.", "View the organization, people and gates."),
-    }[role], "manager-people-role-description"));
+    heading.append(node("p", roleDescriptions[role], "manager-people-role-description"));
     if (permissions.managePeople && role !== "owner") {
-        const addPerson = button(
-          { admin: t("הוספת מנהל", "Add admin"), staff: t("הוספת צוות", "Add staff"), viewer: t("הוספת צופה", "Add viewer") }[role],
-          () => invite(role),
-          "primary manager-people-add",
-        );
-        addPerson.prepend(managerUiIcon("add"));
-        heading.append(addPerson);
-      }
+      const addLabel = { admin: t("הוספת מנהל", "Add admin"), staff: t("הוספת צוות", "Add staff"), viewer: t("הוספת צופה", "Add viewer") }[role];
+      const addPerson = button(partitioned ? "" : addLabel, () => invite(role), "manager-people-add");
+      addPerson.prepend(managerUiIcon("add"));
+      if (partitioned) {
+        addPerson.setAttribute("aria-label", addLabel);
+        addPerson.title = addLabel;
+        roleTiles.get(role).append(addPerson);
+      } else heading.append(addPerson);
+    }
     if (role === "owner") {
       const protectedRole = node("span", t("בעלות הארגון", "Organization ownership"), "manager-people-owner-locked");
       protectedRole.prepend(managerUiIcon("admin"));
       heading.append(protectedRole);
     }
-    column.append(heading);
+    if (partitioned) {
+      column.setAttribute("aria-label", label);
+      if (ownRole === role) title.append(node("span", t("את/ה", "You"), "manager-people-you"));
+      roleList.append(heading);
+    } else column.append(heading);
     const rows = members.filter(
-      (m) => m.status === "active" && roleOf(m) === role && m.uid !== owner.uid,
+      (m) => m.status === "active" && roleOf(m) === role && m.uid !== owner?.uid,
     );
     if (role === "owner" && owner)
       rows.unshift({ ...owner, isOwner: true });
     if (!rows.length) {
       const empty = node("div", undefined, "manager-people-role-empty");
       empty.append(managerUiIcon(role === "staff" ? "people" : role), node("strong", t("עדיין אין אנשים בתפקיד הזה", "No people in this role yet")), node("p", permissions.managePeople ? t("כשתזמינו אנשים והם יאשרו, הם יופיעו כאן.", "Invite someone to this role. They will appear here after accepting.") : t("אנשים שיצטרפו בתפקיד הזה יופיעו כאן.", "People who join in this role will appear here.")));
+      if (partitioned) empty.prepend(node("span", label, "manager-empty-role"));
       column.append(empty);
     }
     for (const person of rows) {
@@ -561,7 +616,9 @@ export async function renderManagerOrganization({
         avatar.replaceChildren(managerUiIcon("founder"));
       }
       avatar.setAttribute("aria-hidden", "true");
-      const text = node("div");
+      const text = node("div", undefined, "manager-member-details");
+      const displayName = person.displayName || person.name;
+      if (partitioned && displayName) text.append(node("bdi", displayName, "manager-member-name"));
       const email = node("strong", person.email);
       email.dir = "ltr";
       text.append(
@@ -586,9 +643,9 @@ export async function renderManagerOrganization({
             if (
               !(await dialogs.confirm(
                 t(
-                  `להסיר את הגישה של ${person.email} לארגון הזה? החשבון והגישה לארגונים אחרים יישארו.`,
-                  `Remove ${person.email} from this organization? Their account and access to other organizations will remain.`,
-                ),
+                  "להסיר את הגישה של {email} לארגון הזה? החשבון והגישה לארגונים אחרים יישארו.",
+                  "Remove {email} from this organization? Their account and access to other organizations will remain.",
+                ).replace("{email}", () => person.email),
               ))
             )
               return;
@@ -603,7 +660,7 @@ export async function renderManagerOrganization({
           "danger manager-organization-remove",
         );
         remove.innerHTML = trash;
-        remove.setAttribute("aria-label", t("הסרת ", "Remove ") + person.email);
+        remove.setAttribute("aria-label", t("הסרת {email}", "Remove {email}").replace("{email}", () => person.email));
         row.append(remove);
       }
       column.append(row);
@@ -614,10 +671,17 @@ export async function renderManagerOrganization({
       "manager-muted manager-organization-search-empty",
     );
     noMatches.hidden = true;
+    if (partitioned) noMatches.prepend(node("strong", label + " · "));
     column.append(noMatches);
     people.append(column);
   }
-  peopleBody.append(people);
+  if (partitioned) {
+    const labels = node("div", undefined, "manager-organization-directory-head");
+    labels.append(node("span", t("כתובת אימייל", "Email address")), node("span", t("תפקיד בארגון", "Organization role")));
+    const directory = node("div", undefined, "manager-organization-directory");
+    directory.append(labels, people);
+    peopleBody.append(directory);
+  } else peopleBody.append(people);
   searchInput.addEventListener("input", () => {
     const term = searchInput.value.trim().toLowerCase();
     const rows = [...people.querySelectorAll("[data-organization-email]")];
@@ -638,24 +702,25 @@ export async function renderManagerOrganization({
     const shown = rows.filter((row) => !row.hidden).length;
     searchStatus.textContent = term
       ? t(
-          `מוצגים ${shown} מתוך ${rows.length} אנשים`,
-          `Showing ${shown} of ${rows.length} people`,
-        )
+          "מוצגים {count} מתוך {total} אנשים",
+          "Showing {count} of {total} people",
+        ).replace("{count}", shown).replace("{total}", rows.length)
       : "";
   });
   if (partitioned) {
     const settingsGrid = node("div", undefined, "manager-settings-grid");
     settingsGrid.dataset.organizationSection = "settings";
     const accessCard = node("section", undefined, "manager-settings-access-card");
+    accessCard.append(node("h4", t("תפקידים והרשאות", "Roles & access")), roleList);
     const roleCard = section.querySelector(":scope > .role-guide-card");
     if (roleCard) {
-      const roleDetails = roleCard.querySelector(".role-guide-card__details");
-      if (roleDetails) roleDetails.open = true;
+      const description = roleCard.querySelector(".role-guide-card__summary");
+      if (description) roleCard.querySelector(".role-guide-card__details > summary")?.after(description);
       accessCard.append(roleCard);
     }
     const ownerHeading = node("div", undefined, "manager-settings-card-heading");
     ownerHeading.append(managerUiIcon("founder"), node("h4", t("בעלות הארגון", "Organization ownership")));
-    accessCard.append(ownerHeading, ownerLine);
+    branding.append(ownerHeading, ownerLine);
     settingsGrid.append(branding, accessCard);
     section.append(settingsGrid, peopleDisclosure);
   } else section.append(branding, peopleDisclosure);
@@ -686,6 +751,7 @@ export async function renderManagerOrganization({
       const email = node("strong", inv.email);
       email.dir = "ltr";
       row.append(
+        managerUiIcon("history"),
         email,
         node(
           "span",

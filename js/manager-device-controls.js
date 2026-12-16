@@ -1,5 +1,7 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { managerFeatureArt } from "./manager-art.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
+import { createManagerSectionHeading } from "./manager-section-heading.js";
 import qrcode from "./vendor/qrcode-generator.js";
 import { managerRfDetails, managerHardwareType } from "./manager-device-details.js";
 
@@ -70,16 +72,33 @@ export async function renderManagerDeviceControls({
     labelEpoch = 0,
     labelAuthenticating = false;
   const alive = () => !disposed && isCurrent() && Boolean(connection.session);
-  const panel = el(
-    "section",
-    undefined,
-    "manager-device-controls manager-settings-card",
-  );
-  panel.append(managerFeatureArt(kind), el("h3", t(...spec.title)));
+  const controls = el("div", undefined, "manager-device-controls");
+  controls.dataset.deviceAction = kind;
+  const panel = el("section", undefined, "manager-settings-card manager-command-panel");
+  const preview = el("div", undefined, "manager-command-preview");
+  const actions = el("footer", undefined, "manager-command-actions");
+  const addStep = (icon, title, description) => {
+    const step = el("div", undefined, "manager-command-step");
+    step.append(managerUiIcon(icon), el("strong", title), el("p", description));
+    panel.append(step);
+  };
+  const sectionTitle = {
+    override: t("מצב השער", "Gate mode"),
+    wiring: t("מגעי הממסר", "Relay contacts"),
+    sensor: t("פעולת החיישן", "Sensor operation"),
+    rf: t("חיבור שלט", "Pair a remote"),
+    firmware: t("גרסאות הבקר", "Controller versions"),
+    reset: t("מה יימחק באיפוס?", "What will be erased?"),
+    qr: t("הצגת המדבקה", "Display the label"),
+  };
+  panel.append(el("h4", sectionTitle[kind]));
+  if (kind !== "qr") preview.append(managerFeatureArt(kind));
   const state = el("p", "", "manager-supporting-copy");
   state.setAttribute("role", "status");
+  controls.append(panel, preview);
   panel.append(state);
-  root.append(panel);
+  const icon = { rf:"signal", sensor:"signal", override:"gate", reset:"refresh" }[kind] ?? kind;
+  root.append(createManagerSectionHeading({ title:t(...spec.title), icon }), controls);
   const clearLabel = () => {
     labelEpoch++;
     clearTimeout(labelTimer);
@@ -120,7 +139,7 @@ export async function renderManagerDeviceControls({
         b.disabled = false;
       }
     });
-    panel.append(b);
+    actions.append(b);
     return b;
   };
   if (!connection.capabilities?.data?.features?.includes(spec.feature)) {
@@ -142,17 +161,9 @@ export async function renderManagerDeviceControls({
     if (alive()) await onRefresh();
   };
   if (kind === "override") {
-    panel.append(
-      el(
-        "p",
-        t(
-          "בחרו מצב רגיל או מצב קבוע שגובר על לוח האירועים והפתיחה הרגילה.",
-          "Choose normal operation or a fixed mode that overrides scheduled events and normal opening.",
-        ),
-      ),
-    );
-    const label = el("label", t("מצב השער", "Gate mode")),
-      select = el("select");
+    const select = el("select", undefined, "manager-override-picker");
+    select.setAttribute("aria-label", sectionTitle.override);
+    select.size = 3;
     for (const [value, name] of [
       ["NORMAL", t("רגיל", "Normal")],
       ["FORCE_NO", t("פתוח קבוע", "Held open")],
@@ -162,9 +173,16 @@ export async function renderManagerDeviceControls({
       option.value = value;
       select.append(option);
     }
-    select.value = data.override?.mode;
-    label.append(select);
-    panel.append(label);
+    const savedMode = data.override?.mode;
+    select.value = savedMode;
+    panel.append(select);
+    preview.append(
+      el("strong", select.selectedOptions[0]?.textContent ?? "—"),
+      el("p", t(
+        "בחרו מצב רגיל או מצב קבוע שגובר על לוח האירועים והפתיחה הרגילה.",
+        "Choose normal operation or a fixed mode that overrides scheduled events and normal opening.",
+      )),
+    );
     button(
       t("שמירת מצב השער", "Save gate mode"),
       () =>
@@ -175,6 +193,7 @@ export async function renderManagerDeviceControls({
         ),
       true,
     );
+    button(t("ביטול", "Cancel"), () => { select.value = savedMode; });
   } else if (kind === "wiring" || kind === "sensor") {
     const wiring = kind === "wiring",
       label = el("label", undefined, "manager-control-switch"),
@@ -183,6 +202,11 @@ export async function renderManagerDeviceControls({
     input.checked = wiring
       ? Boolean(data.config?.swapWiring)
       : Boolean(data.config?.enabled);
+    const savedValue = input.checked;
+    const savedState = wiring
+      ? t("החלפת מגעים", "Contact swap")
+      : t("חיישן", "Sensor");
+    preview.append(el("strong", savedState), el("p", savedValue ? t("פעיל", "Enabled") : t("כבוי", "Disabled")));
     label.append(
       input,
       el(
@@ -206,6 +230,7 @@ export async function renderManagerDeviceControls({
         ),
       true,
     );
+    button(t("ביטול", "Cancel"), () => { input.checked = savedValue; });
     if (wiring && data.legacyEventSwap) {
       panel.append(
         el(
@@ -240,10 +265,9 @@ export async function renderManagerDeviceControls({
       );
     }
   } else if (kind === "rf") {
-    state.textContent = t(
-      "לחצו על התחלת לימוד, ואז לחצו על השלט ליד הבקר. קוד שנקלט יישמר רק לאחר אישורכם.",
-      "Start learning, then press the remote near the controller. A detected code is saved only after your confirmation.",
-    );
+    addStep("signal", t("התחילו את הלימוד", "Start learning"), t("לחצו על התחלת לימוד שלט.", "Select Start remote learning."));
+    addStep("gate", t("לחצו על השלט ליד הבקר", "Press the remote near the controller"), t("המתינו להודעה שהבקר קלט את השלט.", "Wait for the controller to detect the remote."));
+    addStep("check", t("אשרו את השמירה", "Confirm to save"), t("קוד שנקלט יישמר רק לאחר אישורכם.", "A detected code is saved only after your confirmation."));
     const remote = managerRfDetails(data);
     const saved = el(
       "p",
@@ -252,7 +276,7 @@ export async function renderManagerDeviceControls({
         : t("שלט שמור במערכת: ", "Stored remote: ") +
             (remote.code || t("לא זמין", "Unavailable")),
     );
-    panel.append(saved);
+    preview.append(saved);
     const saveCode = button(
       t("שמירת השלט שנקלט", "Save detected remote"),
       async () => {
@@ -292,8 +316,9 @@ export async function renderManagerDeviceControls({
             operationId: operation,
           })
         ).data;
-        if (!alive()) return;
+        if (!alive() || !operation) return;
         saveCode.hidden = status.state !== "DETECTED";
+        preview.dataset.learning = status.state;
         state.textContent =
           status.state === "DETECTED"
             ? t(
@@ -306,19 +331,22 @@ export async function renderManagerDeviceControls({
         if (status.state === "IDLE") {
           operation = undefined;
           cancel.hidden = true;
+          start.hidden = false;
         }
         if (status.state === "LEARNING") timer = setTimeout(poll, 1000);
       } catch (error) {
         message(error);
       }
     };
-    button(t("התחלת לימוד שלט", "Start remote learning"), async () => {
+    const start = button(t("התחלת לימוד שלט", "Start remote learning"), async () => {
       if (operation) return;
       const started = (await connection.command("ADMIN_RF_LEARN_START")).data;
       operation = started.operationId;
+      start.hidden = true;
       cancel.hidden = false;
       await poll();
-    });
+    }, true);
+    start.prepend(managerUiIcon("signal"));
     if (data.rfCode?.present)
       button(t("מחיקת השלט השמור", "Remove stored remote"), () =>
         save(
@@ -328,18 +356,17 @@ export async function renderManagerDeviceControls({
         ),
       );
   } else if (kind === "qr") {
-    panel.append(
-      el(
-        "p",
-        t(
-          "המדבקה מאפשרת רישום מנהל במערכת. הציגו אותה רק למי שמורשה לקבל גישת ניהול.",
-          "The label allows administrator enrollment. Show it only to someone authorized for administration.",
-        ),
-      ),
-    );
+    addStep("account", t("אימות זהות", "Verify your identity"), t("נדרש אימות כדי להציג את המדבקה.", "Verification is required to display the label."));
+    addStep("history", t("שתי דקות לסריקה", "Two minutes to scan"), t("המדבקה תוסתר במעבר ללשונית אחרת או בתום שתי דקות.", "The label is hidden when you switch tabs or after two minutes."));
+    addStep("admin", t("גישת מנהל", "Administrator access"), t(
+      "המדבקה מאפשרת רישום מנהל במערכת. הציגו אותה רק למי שמורשה לקבל גישת ניהול.",
+      "The label allows administrator enrollment. Show it only to someone authorized for administration.",
+    ));
     const image = el("div", undefined, "manager-qr-label");
     labelImage = image;
-    panel.append(image);
+    const placeholder = el("div", undefined, "manager-qr-placeholder");
+    placeholder.append(managerUiIcon("qr"), managerUiIcon("admin"));
+    preview.append(image, placeholder);
     document.addEventListener("visibilitychange", visibility);
     button(
       t("הצגת מדבקת QR Code", "Show QR Code label"),
@@ -393,6 +420,9 @@ export async function renderManagerDeviceControls({
     );
     button(t("הסתרת המדבקה", "Hide label"), clearLabel);
   } else if (kind === "reset") {
+    addStep("people", t("מנהלים ומשתמשים", "Administrators and users"), t("כל הרשומות ומפתחות הגישה השמורים בבקר.", "All records and access keys stored on the controller."));
+    addStep("history", t("היסטוריה והגדרות", "History and settings"), t("כל הפעולות שתועדו וההגדרות שנשמרו.", "All recorded activity and saved settings."));
+    addStep("signal", t("חיבור מרחוק", "Remote access"), t("רשתות ה־Wi-Fi השמורות והרשאת החיבור ל־Manager.", "Saved Wi-Fi networks and Manager authorization."));
     panel.append(
       el(
         "p",
@@ -451,6 +481,7 @@ export async function renderManagerDeviceControls({
     const latest= fact(t("הגרסה העדכנית למערכת","Latest version for this system"),t("בודקים…","Checking…"));
     const decision=fact(t("האם נדרש עדכון?","Is an update needed?"),"—");
     panel.append(facts,el("p",t("העדכון נבחר אוטומטית לפי הבקר. החבילה מוצפנת, והבקר מאמת אותה לפני ההתקנה.","The update is selected automatically for this controller. The package stays encrypted and the controller authenticates it before installation.")));
+    preview.append(state);
     const progress=el("progress");progress.max=1;progress.value=0;progress.hidden=true;
     progress.setAttribute("aria-label",t("התקדמות עדכון קושחה","Firmware update progress"));panel.append(progress);
     let release, checking=false, updating=false, firstRead=true;
@@ -461,7 +492,7 @@ export async function renderManagerDeviceControls({
       try {
         await ensureRecent({maxAgeSeconds:240,requireTotp:true});
         if (!alive())return;
-        if (!(await confirm(t(`לעדכן לגרסה ${release.manifest.version}? הבקר יאתחל לאחר אימות והתקנה.`,`Update to ${release.manifest.version}? The controller restarts after verification and installation.`))) || !alive())return;
+        if (!(await confirm(workspaceFormat(language, `לעדכן לגרסה ${release.manifest.version}? הבקר יאתחל לאחר אימות והתקנה.`, "Update to {0}? The controller restarts after verification and installation.", release.manifest.version))) || !alive())return;
         const startedAt=performance.now();
         progress.hidden=false;progress.value=0;
         state.textContent=t("מורידים את העדכון המוצפן…","Downloading the encrypted update…");
@@ -518,8 +549,11 @@ export async function renderManagerDeviceControls({
       } finally {checking=false;if(alive())refresh.disabled=false;}
     };
     const refresh=button(t("בדיקה מחדש","Check again"),load);
+    update.prepend(managerUiIcon("firmware"));
+    refresh.prepend(managerUiIcon("refresh"));
     await load();
   }
 
+  panel.append(actions);
   return { dispose };
 }

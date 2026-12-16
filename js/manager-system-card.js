@@ -36,9 +36,9 @@ export function createManagerSystemCard({
     }) ?? "System";
   const kind = document.createElement("span");
   kind.className = "manager-system-kind-tag";
-  kind.lang = "en";
-  kind.dir = "ltr";
-  kind.textContent = type;
+  kind.lang = language === "he" ? "en" : language;
+  kind.dir = "auto";
+  kind.textContent = t(type, type);
   const gateCount = document.createElement("span");
   gateCount.className = "manager-system-gate-count";
   gateCount.textContent = `${count} ${count === 1 ? t("שער", "gate") : t("שערים", "gates")}`;
@@ -46,6 +46,21 @@ export function createManagerSystemCard({
   const identity = document.createElement("div");
   identity.className = "manager-system-card-identity";
   identity.append(heading, description);
-  card.append(header, identity, actions);
+  const illustration = document.createElement("img");
+  illustration.className = "manager-system-art";
+  illustration.alt = "";
+  illustration.loading = "lazy";
+  illustration.width = 154;
+  illustration.height = 92;
+  illustration.src = managerSystemArt(system);
+  card.append(header, identity, illustration, actions);
   return card;
+}
+
+export function managerSystemArt(system = {}) {
+  const art = system.type === "group" ? "group" : isRollerShutter(system) ? "garage"
+    : new Map([["garage-small", "garage"], ["light-small", "light"], ["door-small", "door"],
+      ["electromagnetic-lock-small", "door"], ["cantilever-gate-small", "gate"],
+      ["swing-gate-small", "gate"]]).get(system.iconId) ?? "barrier";
+  return `/assets/img/manager/${art}.svg`;
 }

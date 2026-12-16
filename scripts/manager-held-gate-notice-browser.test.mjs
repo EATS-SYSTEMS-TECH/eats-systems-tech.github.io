@@ -28,6 +28,8 @@ test("the overview warns while the gate is held open or closed", async (t) => {
     await content.locator(".manager-facts").waitFor();
     assert.equal(await content.locator(".manager-override-notice").count(), 0, "no notice in normal mode");
     const setMode = async (mode) => {
+      if (!(await workspace.locator('[data-tab="override"]').isVisible()))
+        await workspace.locator("#manager-tabs .wm-more").click();
       await workspace.locator('[data-tab="override"]').click();
       await content.locator("select").waitFor();
       await content.locator("select").selectOption(mode);

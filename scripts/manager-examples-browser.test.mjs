@@ -44,7 +44,18 @@ test("Manager example gate, Dual Control and group use real workspace controls w
         const nav = page.locator(".manager-nav"),
           workspace = page.locator('.manager-view[data-simulation="true"]');
         const content = workspace.locator("#manager-content");
+        const leaveWorkspace = async () => {
+          if (await workspace.locator("#manager-tabs").isVisible())
+            await workspace.getByRole("button", { name: copy("סיום וחזרה", "End and return"), exact: true }).click();
+        };
+        const verifyPicker = async name => {
+          const trigger = page.locator(".manager-organization-picker-trigger");
+          if (width <= 1040) await nav.locator(".wm-more").click();
+          await trigger.locator(".manager-organization-picker-identity strong").getByText(name, { exact: true }).waitFor();
+          if (width <= 1040) await nav.locator(".wm-hide").click();
+        };
         const open = async (id) => {
+          await leaveWorkspace();
           await nav
             .getByRole("button", {
               name: copy("המערכות שלי", "My systems"),
@@ -69,9 +80,11 @@ test("Manager example gate, Dual Control and group use real workspace controls w
             .click();
           await workspace.locator(".manager-simulation-note").waitFor();
           await content.locator(".manager-facts").waitFor();
-          assert.equal(await workspace.getByRole("tab").count(), 16);
+          assert.equal(await workspace.getByRole("tab", { includeHidden: true }).count(), 16);
         };
         const tab = async (key) => {
+          if (!(await workspace.locator(`[data-tab="${key}"]`).isVisible()))
+            await workspace.locator("#manager-tabs .wm-more").click();
           await workspace.locator(`[data-tab="${key}"]`).click();
           await page.waitForFunction(
             (key) =>
@@ -314,6 +327,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           ),
           true,
         );
+        await leaveWorkspace();
         await nav
           .getByRole("button", {
             name: copy("הארגונים שלי", "My organizations"),
@@ -326,7 +340,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           .first()
           .getByRole("button")
           .click();
-        await page.locator('.manager-organization-picker-trigger .manager-organization-picker-identity strong').getByText("Example WIFIGATE Organization", {exact:true}).waitFor();
+        await verifyPicker("Example WIFIGATE Organization");
         // Like real organization cards, sample organization cards offer no card-level removal.
         assert.equal(await page.locator('[data-example-system="example-manager-gate"] .manager-system-remove').count(), 0);
         await page
@@ -340,9 +354,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
             exact: true,
           })
           .click();
-        await page
-          .locator('.manager-organization-picker-trigger .manager-organization-picker-identity strong').getByText("Example WIFIGATE Organization", {exact:true})
-          .waitFor();
+        await verifyPicker("Example WIFIGATE Organization");
         await nav
           .getByRole("button", {
             name: copy("הארגונים שלי", "My organizations"),
@@ -355,9 +367,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           .nth(1)
           .getByRole("button")
           .click();
-        await page
-          .locator('.manager-organization-picker-trigger .manager-organization-picker-identity strong').getByText("Example WIFIGATE Office", {exact:true})
-          .waitFor();
+        await verifyPicker("Example WIFIGATE Office");
         await page
           .locator('.manager-organization-systems [data-example-system="example-manager-group"]')
           .locator("button.primary")
@@ -369,9 +379,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
             exact: true,
           })
           .click();
-        await page
-          .locator('.manager-organization-picker-trigger .manager-organization-picker-identity strong').getByText("Example WIFIGATE Office", {exact:true})
-          .waitFor();
+        await verifyPicker("Example WIFIGATE Office");
         assert.equal(sockets, 0);
       });
 });

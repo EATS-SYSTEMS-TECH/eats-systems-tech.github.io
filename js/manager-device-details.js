@@ -17,7 +17,7 @@ export function formatManagerBytes(value, language = "en") {
     amount /= 1024;
     index++;
   }
-  return `${new Intl.NumberFormat(language === "he" ? "he-IL" : "en-US", {
+  return `${new Intl.NumberFormat(language, {
     maximumFractionDigits: 2,
   }).format(amount)} ${units[index]}`;
 }

@@ -88,11 +88,14 @@ test("Manager keeps its workspace separate from the directional shared administr
       await page.goto(origin + "/dashboard/" + suffix);
       const entry = page.locator("#platform-management-entry");
       await entry.waitFor();
+      // The shared founder entry now lives inside the profile tools card.
+      // Check the actual path into administration, in either direction.
+      assert.ok(await entry.evaluate(node => node.closest("#platform-admin-tools-content") !== null));
+      await entry.scrollIntoViewIfNeeded();
       const box = await entry.boundingBox();
-      assert.ok(box.y + box.height <= 900 && box.y >= 750);
-      assert.ok(
-        language === "he" ? box.x + box.width > width - 48 : box.x < 48,
-      );
+      assert.ok(box.y >= 0 && box.y + box.height <= 900);
+      assert.ok(box.x >= 0 && box.x + box.width <= width);
+      assert.equal(await entry.evaluate(node => getComputedStyle(node).direction), language === "he" ? "rtl" : "ltr");
       assert.equal(
         directoryCalls.length,
         0,

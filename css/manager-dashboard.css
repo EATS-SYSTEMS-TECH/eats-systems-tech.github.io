@@ -1,6 +1,22 @@
 @import url("./manager-events.css?v=20261105now1");
 @import url("./manager-control-workspace.css?v=20261124peopleexport1");
 
+.manager-shell :is(.wm-more,.wm-hide,.wm-tab-group,.wm-selected-system) { display: none; }
+.manager-shell .wm-city { max-width: 100%; height: auto; }
+.manager-shell .wm-hero { min-width: 0; }
+.manager-shell .wm-preview-row { overflow-wrap: anywhere; }
+.manager-shell .wm-preview svg,.manager-shell .wm-trail svg { width: 18px; height: 18px; }
+.manager-shell .manager-system-art { max-width: 100%; }
+.manager-shell .wm-tab-list { display: contents; }
+.manager-shell :is(.wm-systems-tools,.wm-intro,.wm-trail,.wm-setting-links,.wm-preview header) { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.manager-shell .wm-systems-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.manager-shell .wm-systems-tools .wm-search { min-width: 0; max-width: 100%; }
+.manager-shell .wm-systems-tools input { min-width: 0; max-width: 100%; }
+.manager-shell .wm-systems-tools svg { width: 18px; height: 18px; }
+.manager-shell .wm-hero { overflow-wrap: anywhere; }
+.manager-shell .wm-setting-links { max-width: 100%; }
+.manager-shell .wm-previews { min-width: 0; }
+
 .platform-page[data-product="manager"] {
   color: var(--ink, #0f172a);
   --manager-accent: var(--manager, #f97316);

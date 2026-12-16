@@ -1,4 +1,6 @@
 import { createSystemIcon } from "./wifigate-system-icons.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
+import { managerCity } from "./manager-presentation.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { isRollerShutter, rollerShutterAppOnlyText, systemKindLabel } from "./wifigate-objects.js";
 
@@ -8,7 +10,7 @@ const node = (tag, text, className) => {
   if (className) element.className = className;
   return element;
 };
-const copy = language => (he, en) => language === "he" ? he : en;
+const copy = language => (he, en) => workspaceText(language, he, en);
 const number = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
 export function createManagerControlHeader({ system, language, returnButton, actions }) {
@@ -21,9 +23,9 @@ export function createManagerControlHeader({ system, language, returnButton, act
   const count = system.systemIds.length;
   const type = systemKindLabel(system, "en", { gate:"Gate", "dual-control":"Dual Control", group:"Group" }) ?? "System";
   const context = node("p", undefined, "manager-workspace-context");
-  const kind = node("span", type, "manager-system-kind-tag");
-  kind.lang = "en";
-  kind.dir = "ltr";
+  const kind = node("span", t(type, type), "manager-system-kind-tag");
+  kind.lang = language === "he" ? "en" : language;
+  kind.dir = "auto";
   context.append(kind, node("span", `${count} ${count === 1 ? t("שער", "gate") : t("שערים", "gates")}`, "manager-system-gate-count"));
   // One row under the name: what the system is, then its live connection
   // state and any access details.
@@ -70,7 +72,7 @@ export function createManagerGatePicker({ system, language, onChange }) {
   const select = node("select", undefined, "manager-button");
   select.id = "manager-selected-gate";
   select.setAttribute("aria-label", t("בחירת שער", "Choose gate"));
-  system.systemIds.forEach((id, index) => select.append(new Option(t(`שער ${index + 1}`, `Gate ${index + 1}`), id)));
+  system.systemIds.forEach((id, index) => select.append(new Option(workspaceFormat(language, `שער ${index + 1}`, "Gate {0}", index + 1), id)));
   select.addEventListener("change", () => onChange(select.value));
   wrapper.append(heading, select);
   return wrapper;
@@ -83,14 +85,14 @@ export function updateManagerSelectedGate(container, gate, name, language) {
   if (!name) return;
   const t = copy(language);
   [...select.options].forEach((option, index) => {
-    if (option.value === gate) option.textContent = `${t(`שער ${index + 1}`, `Gate ${index + 1}`)} · ${name}`;
+    if (option.value === gate) option.textContent = `${workspaceFormat(language, `שער ${index + 1}`, "Gate {0}", index + 1)} · ${name}`;
   });
 }
 
 // Presentation only: the caller owns the existing authenticated opening action.
 export function renderManagerControlOverview({ content, system, overview, maximum, language, openButton, appOnly = isRollerShutter(system) }) {
   const t = copy(language);
-  const format = value => number(value) ? new Intl.NumberFormat(language === "he" ? "he-IL" : "en-US").format(value) : t("לא זמין", "Unavailable");
+  const format = value => number(value) ? new Intl.NumberFormat(language).format(value) : t("לא זמין", "Unavailable");
   const layout = node("div", undefined, "manager-control-overview");
   const primary = node("section", undefined, "manager-primary-control");
   primary.setAttribute("aria-label", t("שליטה בשער", "Gate control"));
@@ -107,8 +109,9 @@ export function renderManagerControlOverview({ content, system, overview, maximu
   );
   // A Roller Shutter (or one of its sides) has no remote Open: it runs only
   // in the app.
+  openButton.prepend(managerUiIcon("gate"));
   if (appOnly) {
-    const note = node("p", rollerShutterAppOnlyText(language), "manager-note manager-roller-shutter-note");
+    const note = node("p", t(rollerShutterAppOnlyText("he"), rollerShutterAppOnlyText("en")), "manager-note manager-roller-shutter-note");
     note.dataset.rollerShutterAppOnly = "";
     primary.append(note);
   } else primary.append(
@@ -117,7 +120,12 @@ export function renderManagerControlOverview({ content, system, overview, maximu
     node("small", t("הפעולה תתבצע אחרי האישור שלכם.", "The action runs after your confirmation."), "manager-control-confirmation"),
   );
   const health = node("div", undefined, "manager-control-health");
-  if (overview?.health?.state != null) health.append(node("span", overview.health.state === "OK" ? t("מצב המערכת: תקין", "System health: OK") : `${t("מצב המערכת", "System health")}: ${String(overview.health.state)}`, "manager-control-chip"));
+  if (overview?.health?.state != null) {
+    const healthy = overview.health.state === "OK";
+    const label = healthy ? t("מצב המערכת: תקין", "System health: OK")
+      : `${t("מצב המערכת", "System health")}: ${String(overview.health.state)}`;
+    health.append(node("span", label, healthy ? "manager-control-chip wm-healthy" : "manager-control-chip wm-check-health"));
+  }
   if (typeof overview?.health?.historyAvailable === "boolean") health.append(node("span", overview.health.historyAvailable ? t("היסטוריה זמינה", "History available") : t("היסטוריה אינה זמינה", "History unavailable"), "manager-control-chip"));
   if (health.childElementCount) primary.append(health);
   const metrics = node("dl", undefined, "manager-overview-metrics manager-facts");
@@ -136,7 +144,7 @@ export function renderManagerControlOverview({ content, system, overview, maximu
     title.append(illustration, node("span", label));
     metric.append(title, node("dd", format(value)));
     if (key === "users" && number(maximum) && maximum > 0 && number(value)) {
-      metric.append(node("small", t(`מתוך ${format(maximum)} מקומות`, `of ${format(maximum)} places`)));
+      metric.append(node("small", workspaceFormat(language, `מתוך ${format(maximum)} מקומות`, "of {0} places", format(maximum))));
       const progress = node("progress");
       progress.max = maximum;
       progress.value = Math.min(value, maximum);
@@ -147,7 +155,11 @@ export function renderManagerControlOverview({ content, system, overview, maximu
   }
   layout.append(primary, metrics);
   const details = node("details", undefined, "manager-overview-details");
-  details.append(node("summary", t("פרטי המערכת", "System details")));
-  content.append(layout, details);
+  const summary = node("summary", t("פרטי המערכת", "System details"));
+  summary.prepend(managerUiIcon("info"));
+  details.append(summary);
+  primary.append(managerCity());
+  primary.append(details);
+  content.append(layout);
   return details;
 }

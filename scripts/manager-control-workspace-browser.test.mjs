@@ -6,7 +6,9 @@ import { startSite } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_MANAGER_CONTROL_EVIDENCE;
 const types = ["gate", "dual", "group"];
-const tabs = ["overview", "users", "admins", "guests", "auto", "settings", "events", "history", "rf", "system"];
+const tabs = ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", "override", "wiring", "sensor", "rf", "firmware", "system", "qr", "reset"];
+const mobileTabs = ["overview", "users", "guests", "events"];
+const styles = ["host-portal", "platform", "manager-dashboard", "dashboard-header", "role-guide", "manager-site-theme", "manager-access", "manager-organizations", "manager-operations", "manager-dialogs"];
 const styleProperties = ["display", "padding", "gap", "borderRadius", "backgroundColor", "color", "fontSize", "lineHeight", "minHeight"];
 
 async function fixture(t, browser, origin, { language, width, type, real }) {
@@ -17,7 +19,7 @@ async function fixture(t, browser, origin, { language, width, type, real }) {
   page.on("pageerror", error => errors.push(error.message));
   await page.route(origin + "/manager-control-workspace-fixture", route => route.fulfill({
     contentType: "text/html",
-    body: `<!doctype html><html lang="${language}" dir="${language === "he" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/host-portal.css"><link rel="stylesheet" href="/css/platform.css"><link rel="stylesheet" href="/css/manager-dashboard.css"><link rel="stylesheet" href="/css/dashboard-header.css"><link rel="stylesheet" href="/css/manager-site-theme.css"></head><body data-product="manager" class="platform-page"><main class="platform-shell"><section class="portal-panel"><div id="root"></div></section></main></body></html>`,
+    body: `<!doctype html><html lang="${language}" dir="${language === "he" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${styles.map(name => `<link rel="stylesheet" href="/css/${name}.css">`).join("")}</head><body data-product="manager" class="platform-page"><main class="platform-shell"><section class="portal-panel"><div id="manager-root"></div></section></main></body></html>`,
   }));
   await page.goto(origin + "/manager-control-workspace-fixture");
   await page.evaluate(async ({ language, type, real }) => {
@@ -53,7 +55,7 @@ async function fixture(t, browser, origin, { language, width, type, real }) {
     }
     const system = { ...template, ...real, id: "fixture-real-" + type, status: "active", version: 1 };
     window.dashboard = createManagerDashboard({
-      root: document.querySelector("#root"), user: { uid: "control-fixture" }, language,
+      root: document.querySelector("#manager-root"), user: { uid: "control-fixture" }, language,
       Connection: FixtureConnection,
       ensureRecent: async () => { window.controlEvidence.authentications++; },
       api: async (route, method = "GET") => {
@@ -76,7 +78,7 @@ test("Factory reset ends management after acknowledgement or an uncertain reply 
     const he=language==='he',copy=(h,e)=>he?h:e;
     await page.locator(':is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system').getByRole('button',{name:copy('פתיחת סביבת ניהול','Open workspace'),exact:true}).click();
     await ready(page);
-    await page.locator('[data-tab="reset"]').click();await ready(page,'reset');
+    await activateTab(page, "reset");
     const reset=page.getByRole('button',{name:copy('איפוס להגדרות יצרן','Factory reset'),exact:true});
     await page.mouse.move(0,0);
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.manager-reset-button')).backgroundColor==='rgb(180, 35, 24)');
@@ -104,12 +106,31 @@ test("Factory reset ends management after acknowledgement or an uncertain reply 
 });
 
 async function ready(page, tab = "overview") {
-  await page.locator(`[data-tab="${tab}"][aria-selected="true"]`).waitFor();
+  // A mobile destination in More stays selected after the sheet closes.
+  await page.locator(`#manager-tabs [data-tab="${tab}"][aria-selected="true"]`).waitFor({ state: "attached" });
   await page.waitForFunction(() =>
     document.querySelector(".manager-view")?.getAttribute("aria-busy") === "false" &&
+    document.querySelector("#manager-content")?.getAttribute("aria-busy") !== "true" &&
     document.querySelector("#manager-content")?.childElementCount > 0 &&
     !document.querySelector(".manager-connection-dialog"),
   );
+}
+
+async function showAllTabs(page) {
+  const rail = page.locator("#manager-tabs");
+  const more = rail.locator(".wm-more");
+  await more.click();
+  assert.equal(await more.getAttribute("aria-expanded"), "true");
+  assert.deepEqual(await rail.getByRole("tab").evaluateAll(nodes => nodes.map(node => node.dataset.tab)), tabs);
+  await noPageOverflow(page, "the expanded navigation sheet fits");
+}
+
+async function activateTab(page, tab) {
+  const target = page.locator(`#manager-tabs [data-tab="${tab}"]`);
+  if (!await target.isVisible()) await showAllTabs(page);
+  await target.click();
+  await ready(page, tab);
+  assert.equal(await page.locator("#manager-tabs .wm-more").getAttribute("aria-expanded"), "false");
 }
 
 async function noPageOverflow(page, label) {
@@ -149,8 +170,18 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       const content = page.locator("#manager-content");
       const finish = page.getByRole("button", { name: copy("סיום וחזרה", "End and return"), exact: true });
       const open = content.getByRole("button", { name: copy("פתיחת שער", "Open gate"), exact: true });
-      assert.equal(await workspace.getByRole("tab").count(), 16);
-      if (width >= 851) {
+      const mobile = width <= 1040;
+      const more = workspace.locator("#manager-tabs .wm-more");
+      assert.equal(await workspace.evaluate(element => getComputedStyle(element).direction), he ? "rtl" : "ltr");
+      assert.deepEqual(await workspace.getByRole("tab").evaluateAll(nodes => nodes.map(node => node.dataset.tab)), mobile ? mobileTabs : tabs);
+      assert.equal(await more.isVisible(), mobile);
+      if (mobile) {
+        await touchControl(more, width, "More");
+        await showAllTabs(page);
+        await page.keyboard.press("Escape");
+        assert.equal(await more.getAttribute("aria-expanded"), "false");
+        assert.equal(await more.evaluate(element => element === document.activeElement), true);
+      } else {
         assert.equal(await page.locator("#manager-tabs").evaluate(element => element.scrollWidth <= element.clientWidth), true, "desktop shows every section without horizontal clipping");
         const navigation = await page.locator("#manager-tabs").boundingBox();
         for (const tab of tabs) {
@@ -204,6 +235,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       assert.equal(await page.evaluate(() => window.controlEvidence.commands.filter(call => call.command === "ADMIN_REMOTE_OPEN").length), 0);
       if (type === "gate") {
         const overview = page.locator('[data-tab="overview"]');
+        if (mobile) await showAllTabs(page);
         assert.equal(await page.locator('[role="tab"][tabindex="0"]').count(), 1, "tabs provide a single keyboard entry point");
         await overview.focus();
         await page.keyboard.press("End");
@@ -211,23 +243,27 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
         assert.equal(await overview.getAttribute("aria-selected"), "true", "moving tab focus does not fetch or activate a tab");
         await page.keyboard.press("Enter");
         await ready(page, "reset");
-        assert.equal(await page.locator(":focus").getAttribute("data-tab"), "reset", "activation restores focus after rendering");
+        if (mobile) {
+          assert.equal(await content.evaluate(element => element === document.activeElement), true, "activation focuses the panel when its tab is hidden");
+          await showAllTabs(page);
+          await page.locator('[data-tab="reset"]').focus();
+        } else {
+          assert.equal(await page.locator(":focus").getAttribute("data-tab"), "reset", "activation restores focus after rendering");
+        }
         await page.keyboard.press("Home");
         assert.equal(await page.locator(":focus").getAttribute("data-tab"), "overview");
         await page.keyboard.press("Space");
         await ready(page);
         await page.keyboard.press("ArrowRight");
-        assert.ok(["users","reset"].includes(await page.locator(":focus").getAttribute("data-tab")), "arrow navigation works in both reading directions");
+        assert.equal(await page.locator(":focus").getAttribute("data-tab"), he ? (mobile ? "events" : "reset") : "users", "arrow navigation follows the reading direction and visible tabs");
         assert.equal(await overview.getAttribute("aria-selected"), "true");
       }
       // Reaching and leaving every data tab cannot issue a physical operation.
       for (const tab of tabs) {
-        await page.locator(`[data-tab="${tab}"]`).click();
-        await ready(page, tab);
+        await activateTab(page, tab);
         await noPageOverflow(page, `${type} ${language} ${width}: ${tab} stays within the page`);
       }
-      await page.locator('[data-tab="overview"]').click();
-      await ready(page);
+      await activateTab(page, "overview");
       assert.equal(await page.evaluate(() => window.controlEvidence.commands.filter(call => call.command === "ADMIN_REMOTE_OPEN").length), 0);
       if (counts > 1) {
         await gatePicker.selectOption(await gatePicker.locator("option").last().getAttribute("value"));
@@ -275,9 +311,9 @@ test("a Roller Shutter, or a Gate that is one of its sides, has no remote Open b
       await page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system").getByRole("button", { name: copy("פתיחת סביבת ניהול", "Open workspace"), exact: true }).click();
       await ready(page);
       const content = page.locator("#manager-content");
-      assert.equal(
-        await page.locator(".manager-workspace-context").innerText(),
-        variant === "roller" ? "Roller Shutter\n" + copy("2 שערים", "2 gates") : "Gate\n" + copy("1 שער", "1 gate"),
+      assert.deepEqual(
+        await page.locator(".manager-workspace-context > span").allTextContents(),
+        variant === "roller" ? ["Roller Shutter", copy("2 שערים", "2 gates")] : ["Gate", copy("1 שער", "1 gate")],
       );
       if (variant === "roller")
         assert.equal(await page.locator(".manager-workspace-icon img").getAttribute("src"), "/assets/host-icons/dual-control-roller-shutter-small.svg");
@@ -288,12 +324,8 @@ test("a Roller Shutter, or a Gate that is one of its sides, has no remote Open b
       );
       // The rest of the remote workspace stays: every tab still loads.
       assert.equal(await page.getByRole("tab").count(), 16);
-      for (const tab of tabs) {
-        await page.locator(`[data-tab="${tab}"]`).click();
-        await ready(page, tab);
-      }
-      await page.locator('[data-tab="settings"]').click();
-      await ready(page, "settings");
+      for (const tab of tabs) await activateTab(page, tab);
+      await activateTab(page, "settings");
       if (variant === "roller")
         assert.match(await content.innerText(), copy(/בתריס חשמלי אופן הפתיחה נקבע לפי ההגדרה המשותפת\./, /In a Roller Shutter, the opening method follows the shared configuration\./));
       assert.equal(await page.evaluate(() => window.controlEvidence.commands.filter(call => call.command === "ADMIN_REMOTE_OPEN").length), 0);

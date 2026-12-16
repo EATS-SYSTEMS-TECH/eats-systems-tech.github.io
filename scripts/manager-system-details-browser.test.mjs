@@ -68,7 +68,7 @@ async function assertDetails(page, language) {
   assert.equal(await content.getByRole("button",{name:he?"התחלת לימוד שלט":"Start remote learning",exact:true}).count(), 1, "RF learning is available alongside the stored-code summary");
   assert.equal(await content.locator("input,select").count(), 0);
   await tab(page, "system");
-  const sd = content.locator(".manager-device-card").first();
+  const sd = content.locator('.manager-device-card[data-storage="sd"]');
   assert.match(await sd.textContent(), /32 GB/);
   assert.match(await sd.textContent(), he ? /פורמט תואם למערכת/ : /Compatible with the system/);
   assert.match(await sd.textContent(), /128 MB/);
@@ -134,7 +134,7 @@ test("older firmware exposes unavailable Auto Open/SD facts without inventing en
       assert.equal(await content.locator(".manager-auto-user").count(), 0);
       assert.equal(await page.evaluate(() => window.managerDetailCommands.filter((call) => call.name === "ADMIN_LIST_AUTO_OPEN_USERS").length), 0);
       await tab(page, "system");
-      const sd = content.locator(".manager-device-card").first();
+      const sd = content.locator('.manager-device-card[data-storage="sd"]');
       assert.match(await sd.textContent(), language === "he" ? /לא ניתן לאמת את הפורמט/ : /Format could not be verified/);
       assert.match(await sd.textContent(), language === "he" ? /לא דווח על ידי המערכת/ : /Not reported by the system/);
       assert.doesNotMatch(await sd.textContent(), /\b(?:32|2|3456) (?:GB|MB|KB|B)\b/);

@@ -1,4 +1,5 @@
-import { workspaceText } from "./workspace-copy.js";
+import { workspaceFormat, workspaceText } from "./workspace-copy.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 // System clock: the last card of the Settings tab, like the app's Settings.
 // It shows the gate's date and time in the gate's time zone, the time zone and
 // whether the clock is set. Every command already carries this computer's UTC
@@ -20,13 +21,17 @@ export function managerClockOffset(tzMinutes) {
 }
 
 /** The gate's local date and time for a clock reading, ticking from its arrival. */
-export function managerClockLocalTime(clock, nowMs, language = "en") {
+function gateDate(clock, nowMs) {
   const utc = clock.utc + Math.max(0, Math.floor((nowMs - clock.receivedAtMs) / 1000));
-  return new Intl.DateTimeFormat(language === "he" ? "he-IL" : "en-GB", {
+  return new Date((utc + clock.tz * 60) * 1000);
+}
+
+export function managerClockLocalTime(clock, nowMs, language = "en") {
+  return new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, {
     day: "2-digit", month: "2-digit", year: "numeric",
     hour: "2-digit", minute: "2-digit", second: "2-digit",
     hourCycle: "h23", timeZone: "UTC",
-  }).format(new Date((utc + clock.tz * 60) * 1000));
+  }).format(gateDate(clock, nowMs));
 }
 
 /** This computer's offset in minutes east of UTC. */
@@ -35,7 +40,6 @@ export function managerComputerOffset(date = new Date()) {
 }
 
 export function renderManagerSystemClock({ root, language = "en", connection, confirm, errorText, isCurrent = () => true, now = () => Date.now(), computerOffset = managerComputerOffset }) {
-  const he = language === "he";
   const t = (hebrew, english) => (workspaceText(language, hebrew, english));
   const card = node("section", undefined, "manager-device-card manager-system-clock");
   card.dataset.systemClock = "";
@@ -51,19 +55,36 @@ export function renderManagerSystemClock({ root, language = "en", connection, co
   const zone = value(t("אזור זמן", "Time zone"));
   const state = value(t("מצב השעון", "Clock status"));
   const computer = value(t("אזור הזמן של המחשב", "This computer's time zone"));
-  time.dir = "ltr"; zone.dir = "ltr"; computer.dir = "ltr";
+  zone.dir = "ltr"; computer.dir = "ltr";
+  const hour = node("strong");
+  hour.dir = "ltr";
+  const date = node("span");
+  const locale = language === "en" ? "en-GB" : language;
+  const dateFormat = new Intl.DateTimeFormat(locale, { weekday:"long", day:"2-digit", month:"2-digit", year:"numeric", timeZone:"UTC" });
+  const timeFormat = new Intl.DateTimeFormat(locale, { hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23", timeZone:"UTC" });
+  time.className = "manager-clock-time";
+  time.replaceChildren(hour, date);
+  state.className = "manager-clock-set";
   const status = node("p", "", "manager-system-clock-status");
   status.setAttribute("role", "status");
   const update = node("button", t("עדכון השעון לפי המחשב", "Update clock from this computer"), "manager-button");
   update.type = "button";
+  update.prepend(managerUiIcon("refresh"));
   card.append(facts, status, update);
-  root.append(card);
+  (root.querySelector(".manager-opening-settings") ?? root).append(card);
 
   const paint = () => {
     const clock = connection?.lastClock;
     computer.textContent = managerClockOffset(computerOffset());
     if (!clock) return;
-    time.textContent = clock.set ? managerClockLocalTime(clock, now(), language) : t("עדיין לא מכוון", "Not set yet");
+    if (clock.set) {
+      const current = gateDate(clock, now());
+      hour.textContent = timeFormat.format(current);
+      date.textContent = dateFormat.format(current);
+    } else {
+      hour.textContent = "—";
+      date.textContent = t("עדיין לא מכוון", "Not set yet");
+    }
     zone.textContent = managerClockOffset(clock.tz);
     state.textContent = clock.set ? t("מכוון", "Set") : t("לא מכוון – יכוון בפעולה הבאה", "Not set – the next action sets it");
     card.dataset.clockSet = String(clock.set);
@@ -83,10 +104,7 @@ export function renderManagerSystemClock({ root, language = "en", connection, co
     const target = computerOffset();
     const current = connection?.lastClock?.tz;
     if (Number.isInteger(current) && current !== target) {
-      const ok = await confirm(t(
-        `אזור הזמן של המחשב (${managerClockOffset(target)}) שונה מזה של המערכת (${managerClockOffset(current)}). לעדכן את המערכת לשעה ולאזור הזמן של המחשב?`,
-        `This computer's time zone (${managerClockOffset(target)}) differs from the system's (${managerClockOffset(current)}). Update the system to this computer's time and time zone?`,
-      ));
+      const ok = await confirm(workspaceFormat(language, `אזור הזמן של המחשב (${managerClockOffset(target)}) שונה מזה של המערכת (${managerClockOffset(current)}). לעדכן את המערכת לשעה ולאזור הזמן של המחשב?`, "This computer's time zone ({0}) differs from the system's ({1}). Update the system to this computer's time and time zone?", managerClockOffset(target), managerClockOffset(current)));
       if (!ok || !isCurrent()) return;
     }
     update.disabled = true;
