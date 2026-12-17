@@ -153,7 +153,7 @@ html[lang="he"] {
 .platform-language__dropdown {
   position: fixed;
   z-index: 80;
-  width: min(200px, calc(100vw - 32px));
+  width: min(260px, calc(100vw - 32px));
   padding: 6px;
   overflow-y: auto;
   border: 1px solid #e2e8f0;
@@ -184,6 +184,39 @@ html[lang="he"] {
 .platform-language__dropdown a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
+}
+/* As in the app's language picker: the language's own name, then its name in
+   the page language in parentheses on a smaller, muted line. */
+.platform-language__names {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+/* Both lines line up on the page's reading side, whatever each name's own
+   direction, as in the app (right in Hebrew and Arabic, left elsewhere). */
+.platform-language__native,
+.platform-language__local {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+:root[dir="rtl"] .platform-language__native,
+:root[dir="rtl"] .platform-language__local {
+  text-align: right;
+}
+/* A long name in the page language wraps instead of losing its end, so the
+   whole name stays readable (the app shrinks it to fit instead). */
+.platform-language__local {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.platform-language__dropdown a[aria-current="true"] .platform-language__local {
+  color: #475569;
 }
 .platform-account-chip {
   display: inline-flex;

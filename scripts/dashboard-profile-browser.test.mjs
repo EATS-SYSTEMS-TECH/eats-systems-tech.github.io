@@ -371,7 +371,7 @@ test("each dashboard offers localized language and account menus and opens the p
             const languages = page.locator("#platform-language-options");
             await languages.waitFor();
             const other = languages.locator(
-              `[lang="${language === "he" ? "en" : "he"}"]`,
+              `a[lang="${language === "he" ? "en" : "he"}"]`,
             );
             assert.equal(
               new URL(await other.getAttribute("href")).pathname,

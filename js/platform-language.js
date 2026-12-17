@@ -1,10 +1,13 @@
+import { languageNameIn } from "./language-names.js";
 import { attachPopover } from "./popover.js";
-import { SITE_LANGUAGES } from "./site-languages.js";
+import { RTL_LANGUAGES, SITE_LANGUAGES } from "./site-languages.js";
 import { localePrefix, withSiteLocale } from "./site-locale.js";
 import { workspaceText } from "./workspace-copy.js";
 
-// Match the public site's flag, language name and compact dropdown while
-// retaining the current dashboard route, query parameters and fragment.
+// Match the public site's flag and compact dropdown while retaining the
+// current dashboard route, query parameters and fragment. As in the WIFIGATE
+// app, each option shows the language's own name and, in parentheses, its name
+// in the current dashboard language ("Deutsch (גרמנית)" in Hebrew).
 export function renderPlatformLanguage(select, language, label) {
   if (!select) return;
   const website = select.closest("header")?.querySelector(".dashboard-website-link");
@@ -52,7 +55,19 @@ export function renderPlatformLanguage(select, language, label) {
     link.lang = choice.code;
     link.hreflang = choice.code;
     if (choice.code === language) link.setAttribute("aria-current", "true");
-    link.append(flag(choice), document.createTextNode(choice.label));
+    const names = document.createElement("span");
+    names.className = "platform-language__names";
+    const native = document.createElement("span");
+    native.className = "platform-language__native";
+    native.dir = RTL_LANGUAGES.has(choice.code) ? "rtl" : "ltr";
+    native.textContent = choice.label;
+    const local = document.createElement("span");
+    local.className = "platform-language__local";
+    local.lang = language;
+    local.dir = RTL_LANGUAGES.has(language) ? "rtl" : "ltr";
+    local.textContent = `(${languageNameIn(language, choice.code, choice.label)})`;
+    names.append(native, local);
+    link.append(flag(choice), names);
     panel.append(link);
   }
   wrapper.append(button, panel);

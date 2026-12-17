@@ -150,7 +150,10 @@ html:has(body.app-login) { height: 100%; overscroll-behavior: none; }
 .language-picker__names { display: grid; flex: 1; min-width: 0; gap: 2px; }
 .language-picker__native, .language-picker__local { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .language-picker__native { font-size: 1.0625rem; font-weight: 700; }
-.language-picker__native[dir="rtl"] { text-align: right; }
+/* As in the app, both names line up on the page's reading side, whatever each
+   name's own direction (right in Hebrew and Arabic, left elsewhere). */
+.language-picker__native, .language-picker__local { text-align: left; }
+:root[dir="rtl"] .language-picker__native, :root[dir="rtl"] .language-picker__local { text-align: right; }
 .language-picker__local { color: #64748b; font-size: 0.75rem; font-weight: 500; }
 .language-picker__check { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border-radius: 50%; background: #2563eb; color: #ffffff; font-size: 0.75rem; font-weight: 800; visibility: hidden; }
 .language-picker__option[aria-current="page"] .language-picker__check { visibility: visible; }

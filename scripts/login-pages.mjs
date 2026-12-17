@@ -9,6 +9,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "./site-languages.mjs";
+import { languageNameIn } from "../js/language-names.js";
 import { COOKIE_CONSENT_VERSION, readWindowGlobal } from "./localized-builder-document.mjs";
 import { INLINE_SCRIPT, dashboardContentSecurityPolicy, inlineScriptHash } from "./lib/content-security-policy.mjs";
 import { ACCESSIBILITY_ASSETS, accessibilityComponents, indent } from "./lib/accessibility-components.mjs";
@@ -110,10 +111,9 @@ export function validateLoginCopy(copies) {
 }
 
 function languageOptions(locale) {
-  const names = new Intl.DisplayNames([locale], { type: "language" });
   return SITE_LANGUAGES.map((option) => {
     const current = option.code === locale;
-    const localName = names.of(option.code) ?? option.label;
+    const localName = languageNameIn(locale, option.code, option.label);
     const dir = RTL_LANGUAGES.has(option.code) ? "rtl" : "ltr";
     return `          <li>
             <a class="language-picker__option" href="${segment(option.code)}/login/" hreflang="${option.code}"${current ? ' aria-current="page"' : ""}>

@@ -15,7 +15,9 @@ export function updateHomeBars() {
   if (picker && selected && !picker.querySelector(".home-language-name")) {
     const label = document.createElement("bdi");
     label.className = "home-language-name";
-    label.textContent = selected.textContent;
+    // The trigger shows only the language's own name, not the parenthetical
+    // name in the page language that each menu option adds.
+    label.textContent = (selected.querySelector(".platform-language__native") ?? selected).textContent;
     picker.append(label);
   }
 

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
+import { languageNameIn } from "../js/language-names.js";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 test("dashboard language menu supports keyboard use and keeps the current route", async (t) => {
@@ -22,7 +23,7 @@ test("dashboard language menu supports keyboard use and keeps the current route"
         assert.equal(await selected.evaluate((node) => node === document.activeElement), true);
         assert.equal(await menu.locator("a").count(), SITE_LANGUAGES.length);
         for (const lang of ["he", "en", "ar", "pt-BR", "zh-Hant"]) {
-          const url = new URL(await menu.locator(`[lang="${lang}"]`).getAttribute("href"));
+          const url = new URL(await menu.locator(`a[lang="${lang}"]`).getAttribute("href"));
           assert.equal(url.pathname, "/dashboard/");
           assert.equal(url.searchParams.get("view"), "products");
           assert.equal(url.searchParams.get("lang"), lang === "en" ? null : lang);
@@ -33,7 +34,14 @@ test("dashboard language menu supports keyboard use and keeps the current route"
           assert.equal(await page.locator("#product-switcher-button .product-switcher__name").innerText(), "ملفي الشخصي");
         }
         if (language === "pt-BR") assert.equal(await page.locator("#product-switcher-button .product-switcher__name").innerText(), "Meu perfil");
-        assert.equal(await button.locator(".home-language-name").textContent(), await selected.textContent());
+        // As in the app: each option shows its own name, then its name in the
+        // page language in parentheses; the trigger shows the own name only.
+        const german = menu.locator('a[lang="de"]');
+        assert.equal(await german.locator(".platform-language__native").textContent(), "Deutsch");
+        assert.equal(await german.locator(".platform-language__local").textContent(), `(${languageNameIn(language, "de")})`);
+        if (language === "he") assert.equal(await german.locator(".platform-language__local").textContent(), "(גרמנית)");
+        assert.equal(await menu.locator(".platform-language__local").count(), SITE_LANGUAGES.length);
+        assert.equal(await button.locator(".home-language-name").textContent(), await selected.locator(".platform-language__native").textContent());
         assert.equal(await button.locator(".home-language-name").isVisible(), !mobile);
         const bounds = await menu.boundingBox();
         assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= page.viewportSize().width);
