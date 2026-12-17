@@ -9,8 +9,8 @@ const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 // to the team with the reservation.
 // A controller ordered with 433.92MHz remote support is the same product with
 // an "-rf" id: the cart marks it with an asterisk and a note on the item.
-// Sensitive area ships without remotes and Roller shutter is sold out, so
-// neither has the variant.
+// Sensitive area ships without remotes, and Large building and Roller shutter
+// are sold out, so none of them has the variant.
 const ENCLOSURE = "/assets/img/shop/wifigate-enclosure.webp";
 const controller = (id, name) => ({ id, name, kind: "controller", max: 50, image: ENCLOSURE });
 const withRf = (id, name) => [controller(id, name), { ...controller(`${id}${RF_SUFFIX}`, name), base: id, rf: true }];
@@ -18,7 +18,9 @@ export const RF_SUFFIX = "-rf";
 
 export const CART_CATALOG = Object.freeze([
   ...withRf("wifigate-private-home", "WIFIGATE Private home"),
+  ...withRf("wifigate-building-small", "WIFIGATE Small building"),
   ...withRf("wifigate-building", "WIFIGATE Building"),
+  { ...controller("wifigate-building-large", "WIFIGATE Large building"), soldOut: true },
   controller("wifigate-sensitive-area", "WIFIGATE Sensitive area"),
   ...withRf("wifigate-work", "WIFIGATE Work"),
   ...withRf("wifigate-stay", "WIFIGATE Stay"),

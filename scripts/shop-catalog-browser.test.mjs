@@ -6,10 +6,12 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-// Controller products in catalog order, followed by the separate shutter section.
-const products = ["wifigate-private-home", "wifigate-building", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-roller-shutter"];
-const controllers = products.slice(0, -1);
+// Products in catalog order: the main grid, the buildings section, then the shutter section.
+const products = ["wifigate-private-home", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-building-small", "wifigate-building", "wifigate-building-large", "wifigate-roller-shutter"];
+const mainLines = products.slice(0, 5);
+const buildings = ["wifigate-building-small", "wifigate-building", "wifigate-building-large"];
 const shutter = "wifigate-roller-shutter";
+const soldOutProducts = new Set(["wifigate-building-large", shutter]);
 // The offline line takes no subscription and has no plan picker.
 const offline = new Set(["wifigate-sensitive-area"]);
 const widths = [360, 390, 1440];
@@ -52,7 +54,7 @@ async function openShop(browser, origin, locale, width, product, { touch = false
 
 async function assertSharedCatalog(page, locale, width, product) {
   const content = page.locator(product ? ".shop-product-detail" : ".shop-main");
-  const soldOut = product === shutter;
+  const soldOut = soldOutProducts.has(product);
   const offerPlans = product && !soldOut && !offline.has(product);
   assert.equal(await page.locator("html").getAttribute("lang"), locale);
   assert.equal(await page.locator("link[rel='canonical']").getAttribute("href"),
@@ -66,11 +68,14 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await page.locator(".shop-purchase").count(), product && !soldOut ? 1 : 0,
     "Only available details pages have an add-to-cart control");
   const stock = content.locator(".shop-sold-out");
-  assert.equal(await stock.count(), !product || soldOut ? 1 : 0);
-  if (!product || soldOut) {
-    const text = await stock.textContent();
+  assert.equal(await stock.count(), !product ? soldOutProducts.size : soldOut ? 1 : 0);
+  for (const text of await stock.allTextContents()) {
     if (locale === "ar") assert.notEqual(text, "Sold out");
     else assert.equal(text, locale === "he" ? "אזל מהמלאי" : "Sold out");
+  }
+  if (!product) {
+    assert.deepEqual(await content.locator(".shop-sold-out").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
+      [...soldOutProducts], "Large building and Roller shutter are the sold-out cards");
   }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
@@ -257,7 +262,8 @@ async function screenshot(page, name) {
   await page.screenshot({ path: path.join(process.env.SHOP_SCREENSHOTS, `${name}-clean.png`), fullPage: true, animations: "disabled" });
 }
 
-test("English and Hebrew shop catalog and details are responsive and consistently unavailable", async (t) => {
+// Ten routes in two languages at three widths take longer than the suite's default timeout.
+test("English and Hebrew shop catalog and details are responsive and consistently unavailable", { timeout: 360000 }, async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     for (const width of widths) {
@@ -267,26 +273,36 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
         try {
           await assertSharedCatalog(page, locale, width, product);
           if (!product) {
-            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Six cards in catalog order");
-            assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), controllers);
+            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Nine cards in catalog order");
+            assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), mainLines);
+            assert.deepEqual(await page.locator(".shop-buildings .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), buildings, "The building lines sit in their own section");
             assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), ["wifigate-roller-shutter"], "Roller shutter sits in its own section");
             for (const id of products) {
               const card = page.locator(`.shop-product-card[data-product='${id}']`);
               assert.ok(await card.locator(`a[href='${shopPath(locale, id)}']`).count(), "Cards lead to their dedicated product details");
             }
-            // The divider heading sits between the last controller line and Roller shutter.
-            const [lastController, divider, shutter] = await Promise.all([
-              page.locator(".shop-product-card[data-product='wifigate-stay']").boundingBox(),
-              page.locator(".shop-shutters .shop-divider #shop-shutters-title").boundingBox(),
-              page.locator(".shop-product-card[data-product='wifigate-roller-shutter']").boundingBox(),
-            ]);
-            assert.ok(lastController.y + lastController.height <= divider.y && divider.y + divider.height <= shutter.y, "The divider separates Roller shutter from the controller lines");
-            assert.match(await page.locator("#shop-shutters-title").innerText(), locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i);
+            // Each divider heading sits between the cards before it and its own section.
+            const box = (selector) => page.locator(selector).boundingBox();
+            for (const [before, title, first, label] of [
+              ["wifigate-999", "#shop-buildings-title", "wifigate-building-small", locale === "he" ? /^לבניינים$/ : /^for buildings$/i],
+              ["wifigate-building-large", "#shop-shutters-title", shutter, locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i],
+            ]) {
+              const [previous, divider, next] = await Promise.all([box(`.shop-product-card[data-product='${before}']`), box(`.shop-divider ${title}`), box(`.shop-product-card[data-product='${first}']`)]);
+              assert.ok(previous.y + previous.height <= divider.y && divider.y + divider.height <= next.y, `The ${title} divider separates its section from the cards before it`);
+              assert.match(await page.locator(title).innerText(), label);
+            }
+            const dividerStyle = (title) => page.locator(`${title} span`).evaluate((element) => {
+              const style = getComputedStyle(element);
+              return [style.fontSize, style.fontWeight, style.textTransform, style.borderTopWidth, style.backgroundColor].join(" ");
+            });
+            assert.equal(await dividerStyle("#shop-buildings-title"), await dividerStyle("#shop-shutters-title"), "The buildings divider matches the shutter divider");
             if (width === 1440) {
-              const boxes = await Promise.all(controllers.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
-              for (let index = 0; index < boxes.length; index += 2) {
-                assert.ok(Math.abs(boxes[index].y - boxes[index + 1].y) < 2, "Two cards share each desktop row");
-                if (index > 0) assert.ok(boxes[index].y > boxes[index - 2].y, "Each pair starts a new row");
+              for (const group of [mainLines, buildings]) {
+                const boxes = await Promise.all(group.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
+                for (let index = 0; index < boxes.length; index += 2) {
+                  if (boxes[index + 1]) assert.ok(Math.abs(boxes[index].y - boxes[index + 1].y) < 2, "Two cards share each desktop row");
+                  if (index > 0) assert.ok(boxes[index].y > boxes[index - 2].y, "Each pair starts a new row");
+                }
               }
             }
           } else {

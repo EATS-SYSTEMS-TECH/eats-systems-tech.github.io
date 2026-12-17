@@ -7,13 +7,17 @@ import translations from "./shop-copy.json" with { type: "json" };
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
-// Controller lines share the photos and 3D enclosure. Roller shutter has
-// its own panel and appears after a divider. `code` is the public line mark.
+// Controller lines share the photos and 3D enclosure. The building lines and
+// Roller shutter each appear in their own section after a divider (`section`
+// and `shutter`); Roller shutter also has its own panel. `code` is the public
+// line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
 const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
 const BLUE_COVER_ART = {
   privateHome: "audience/host-guesthouses.svg",
+  buildingSmall: "highlight-flow/arrival.svg",
   building: "audience/manager-residential.svg",
+  buildingLarge: "audience/host-hotels.svg",
   sensitiveArea: "highlight-flow/default.svg",
   work: "audience/manager-offices.svg",
   stay: "audience/host-rentals.svg",
@@ -33,13 +37,16 @@ const PRODUCT_LIMIT_ICONS = [
   '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
 ];
 
+// In catalog order: the main grid, the buildings section, then Roller shutter.
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
-  { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", ...CONTROLLER_MEDIA },
   { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
   { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
   { id: "wifigate-999", slug: "wifigate-all", line: "generic", code: "ALL", name: "WIFIGATE ALL", accent: "#3155a6", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building-small", line: "buildingSmall", code: "BS", name: "WIFIGATE Small building", accent: "#7a5ce6", section: "buildings", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", section: "buildings", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Large building", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
@@ -56,9 +63,19 @@ const LINES = {
       limits: ["20 admins", "20 users", "Unlimited guests"],
       localOpening: true,
       benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Pay once; a subscription is optional."] },
-    building: { tag: "For residential buildings", headline: "For apartment buildings, lobby doors or shared garages.",
+    buildingSmall: { tag: "For small residential buildings", headline: "For small apartment buildings, front doors or parking gates.",
+      audience: "Every resident can open the front door or parking gate with a tap, or automatically with their phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
+      limits: ["20 admins", "500 users", "Unlimited guests"],
+      localOpening: true,
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Invite new residents in the app."] },
+    building: { tag: "For residential buildings", headline: "For mid-size apartment buildings, lobby doors or shared garages.",
       audience: "Residents can open the lobby door or garage with a tap, or automatically with their phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
       limits: ["20 admins", "1,000 users", "Unlimited guests"],
+      localOpening: true,
+      benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Invite new residents in the app."] },
+    buildingLarge: { tag: "For large buildings and complexes", headline: "For large buildings, residential towers or housing complexes.",
+      audience: "Even in a tower with hundreds of apartments, every resident can open the lobby door or garage with a tap, or automatically with their phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
+      limits: ["20 admins", "5,000 users", "Unlimited guests"],
       localOpening: true,
       benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Invite new residents in the app."] },
     sensitiveArea: { tag: "For restricted rooms", headline: "For sensitive facilities or areas with heightened security requirements.",
@@ -106,10 +123,22 @@ const LINES = {
       limits: ["20 מנהלים", "20 משתמשים", "אורחים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "תשלום חד־פעמי, דמי מנוי לא חובה."] },
-    building: { tag: "לבנייני מגורים", headline: "לבנייני מגורים, לדלת הלובי או לחניון המשותף.",
+    buildingSmall: { tag: "לבנייני מגורים קטנים", headline: "לבתים משותפים קטנים, לדלת הכניסה או לשער החניה.",
+      showHeadlineInCatalog: true,
+      audience: "כל דייר פותח את דלת הכניסה או את שער החניה בלחיצה בטלפון, או אוטומטית כשהטלפון בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
+      limits: ["20 מנהלים", "500 משתמשים", "אורחים ללא הגבלה"],
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
+    building: { tag: "לבנייני מגורים", headline: "לבנייני מגורים בינוניים, לדלת הלובי או לחניון המשותף.",
       showHeadlineInCatalog: true,
       audience: "הדיירים פותחים את הלובי או החניון בלחיצה בטלפון, או אוטומטית כשהוא בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
       limits: ["20 מנהלים", "1,000 משתמשים", "אורחים ללא הגבלה"],
+      localOpening: true,
+      benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
+    buildingLarge: { tag: "לבניינים גדולים ולמתחמים", headline: "לבניינים גדולים, למגדלי מגורים או למתחמים.",
+      showHeadlineInCatalog: true,
+      audience: "גם במגדל עם מאות דירות, כל דייר פותח את הלובי או את החניון בלחיצה בטלפון, או אוטומטית כשהטלפון בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
+      limits: ["20 מנהלים", "5,000 משתמשים", "אורחים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
     sensitiveArea: { tag: "לחדרים מוגבלי גישה", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
@@ -147,7 +176,7 @@ const LINES = {
 const COPY = {
   en: {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
-    products: "6 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
+    products: "9 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
     soldOut: soldOutLabel("en"),
     localOpeningBenefit: "Local opening at the entrance does not require cellular service, Wi-Fi, or reception.",
@@ -156,7 +185,7 @@ const COPY = {
     shutterAppAlt: "The WIFIGATE Roller shutter panel beside the WIFIGATE mobile app",
     overview: "Product overview", features: "Everyday use", compatibility: "Installation & compatibility", availability: "How to order", specs: "Technical specifications",
     controllerSpecs: [["Enclosure", "ABS box"], ["Dimensions", "83 × 81 × 56 mm", true], ["Power input", "12–24V", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Connections", "Screw terminals · USB Type‑C"]],
-    slidesLabel: "Product images", slideLine: "Line design", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "Product images", slideLine: "Line design", linesHeading: "Product lines", shuttersEyebrow: "For business roller shutters", buildingsEyebrow: "For buildings", benefitsLabel: "Highlights", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["Controllers", "2 WIFIGATE controllers, one to open and one to close"], ["Operation", "Press and hold the button"], ["Safety", "Open and close cannot run together; releasing the button releases the command"], ["Enclosure", "Surface-mounted 18-module panel, white polycarbonate"], ["Dimensions", "370 × 155 × 70 mm", true], ["Connectivity", "Wi‑Fi 6 · Bluetooth LE", true], ["Installation", "Indoor installation, inside the business"], ["Subscription", "Not required · one-time purchase"]],
     shutterOverview: "Bring your business's electric roller shutters into the WIFIGATE app. A dedicated controller, installed inside the business, lets you open and close the shutter from your phone.",
     featureShutter1: "Open and close the electric roller shutters of shops, warehouses and industrial buildings from the WIFIGATE app.",
@@ -176,11 +205,11 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared garages", "And more…"],
     managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore the six WIFIGATE product lines: private homes, residential buildings, restricted rooms, offices, short stays and business roller shutters. Add them to your cart and send your order on WhatsApp.",
+    catalogDescription: "Explore the nine WIFIGATE product lines: private homes, residential buildings in three sizes, restricted rooms, offices, short stays, general use and business roller shutters. Add them to your cart and send your order on WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
-    products: "6 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
+    products: "9 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
     soldOut: soldOutLabel("he"),
     localOpeningBenefit: "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
@@ -189,7 +218,7 @@ const COPY = {
     shutterAppAlt: "לוח WIFIGATE לתריסי גלילה לצד האפליקציה בטלפון",
     overview: "על המוצר", features: "בשימוש היומיומי", compatibility: "התקנה והתאמה", availability: "איך מזמינים", specs: "מפרט טכני",
     controllerSpecs: [["מארז", "קופסת ABS"], ["מידות", "83 × 81 × 56 מ״מ"], ["מתח הזנה", "12–24V", true], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["חיבורים", "מחברי הברגה · USB Type‑C"]],
-    slidesLabel: "תמונות המוצר", slideLine: "עיצוב הקו", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
+    slidesLabel: "תמונות המוצר", slideLine: "עיצוב הקו", linesHeading: "קווי המוצר", shuttersEyebrow: "לתריסי גלילה בעסקים", buildingsEyebrow: "לבניינים", benefitsLabel: "בקצרה", userLimit: (admins, users) => `${admins} · ${users}`,
     shutterSpecs: [["בקרים", "2 בקרי WIFIGATE, אחד לפתיחה ואחד לסגירה"], ["הפעלה", "לוחצים ומחזיקים את הלחצן"], ["בטיחות", "אי אפשר להפעיל פתיחה וסגירה יחד; שחרור הלחצן משחרר את הפקודה"], ["מארז", "לוח עה״ט 18 מודולים, פוליקרבונט לבן"], ["מידות", "370 × 155 × 70 מ״מ"], ["תקשורת", "Wi‑Fi 6 · Bluetooth LE", true], ["התקנה", "התקנה פנימית, בתוך העסק"], ["מנוי", "לא נדרש · תשלום חד־פעמי"]],
     shutterOverview: "מחברים את תריסי הגלילה החשמליים של העסק לאפליקציית WIFIGATE. בקר ייעודי, שמותקן בתוך העסק, מאפשר לפתוח ולסגור את התריס מהטלפון.",
     featureShutter1: "פותחים וסוגרים תריסי גלילה חשמליים של חנויות, מחסנים ומבני תעשייה דרך אפליקציית WIFIGATE.",
@@ -214,7 +243,7 @@ const COPY = {
       "ניהול אירועים ואוטומציות",
     ],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים את שישה קווי המוצר של WIFIGATE: לבית הפרטי, לבנייני מגורים, לחדרים מוגבלי גישה, למשרדים, לאירוח ולתריסי גלילה בעסקים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
+    catalogDescription: "מגלים את תשעת קווי המוצר של WIFIGATE: לבית הפרטי, לבנייני מגורים בשלושה גדלים, לחדרים מוגבלי גישה, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
   },
 };
 
@@ -359,11 +388,19 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   </article>`;
 }
 
-// Controller lines, then Roller shutter in its own section after a divider.
+// Controller lines, then the building lines and Roller shutter, each in its
+// own section after a divider.
+function renderSection(name, title, products, locale, copy) {
+  return `<section class="shop-${name}" aria-labelledby="shop-${name}-title"><div class="shop-divider"><h2 id="shop-${name}-title"><span>${title}</span></h2></div><div class="shop-grid">${products.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
+}
+
 function renderCatalog(locale, copy) {
-  const main = SHOP_PRODUCTS.filter(({ shutter }) => !shutter), shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
+  const main = SHOP_PRODUCTS.filter(({ shutter, section }) => !shutter && !section);
+  const buildings = SHOP_PRODUCTS.filter(({ section }) => section === "buildings");
+  const shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
-    <section class="shop-shutters" aria-labelledby="shop-shutters-title"><div class="shop-divider"><h2 id="shop-shutters-title"><span>${copy.shuttersEyebrow}</span></h2></div><div class="shop-grid">${shutters.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
+    ${renderSection("buildings", copy.buildingsEyebrow, buildings, locale, copy)}
+    ${renderSection("shutters", copy.shuttersEyebrow, shutters, locale, copy)}`;
 }
 
 // Each subscription is marked by its initial: a large outline letter, cropped

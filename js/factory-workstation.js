@@ -8,8 +8,9 @@ const identifier = (value) => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0
 const releaseIdentifier = (value) => typeof value === "string" && /^WGREL-[A-Za-z0-9._-]{1,112}$/.test(value);
 const label = (value) => typeof value === "string" && value.length >= 1 && value.length <= 160;
 const wfbProductLines = new Map([
-  ["PH", "Private home"], ["BU", "Building"], ["WO", "Work"],
-  ["RS", "Roller shutter"], ["ST", "Stay"], ["WG", "WIFIGATE ALL"],
+  ["PH", "Private home"], ["BS", "Small building"], ["BU", "Building"],
+  ["BL", "Large building"], ["WO", "Work"], ["RS", "Roller shutter"],
+  ["ST", "Stay"], ["WG", "WIFIGATE ALL"],
 ]);
 
 function validWorkspace(workspace) {

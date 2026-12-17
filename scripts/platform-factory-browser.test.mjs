@@ -409,7 +409,11 @@ test("Google founders can open the WFB deep link, page through results, and clea
     return route.fulfill({ json: cursor === null ? { items: [], nextCursor } : {
       items: [{ systemId: "17825", productLine: "WG", hardwareType: "16.1",
         firmwareVersion: "W.12.26.4", mode: "prod", updatedAt: "2026-12-08T10:10:00Z",
-        devicePublicKey: "must-never-appear" }],
+        devicePublicKey: "must-never-appear" },
+      { systemId: "17826", productLine: "BS", hardwareType: "8.0",
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:10:00Z" },
+      { systemId: "17827", productLine: "BL", hardwareType: "16.1",
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:11:00Z" }],
       nextCursor: null,
     } });
   });
@@ -430,6 +434,8 @@ test("Google founders can open the WFB deep link, page through results, and clea
   await body.getByText("17825", { exact: true }).waitFor();
   assert.deepEqual(await body.getByRole("cell").allTextContents().then((cells) => cells.slice(0, 5)),
     ["17825", "WIFIGATE ALL", "16.1", "W.12.26.4", "PROD"]);
+  assert.deepEqual(await body.getByRole("row").evaluateAll((rows) => rows.map((row) => row.cells[1].textContent)),
+    ["WIFIGATE ALL", "Small building", "Large building"], "The WFB Table names the building lines");
   assert.equal(await page.getByText("must-never-appear").count(), 0);
   assert.equal(await workstationField(page, "wfb-more").isVisible(), false);
   assert.deepEqual(requestedCursors, [null, nextCursor]);

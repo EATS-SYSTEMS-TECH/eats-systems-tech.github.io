@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
-// The 3D product view on all six product pages: three.js loads only on demand,
+// The 3D product view on every product page: three.js loads only on demand,
 // the model mounts and closes cleanly, the keyboard can turn it, and a failed
 // download offers a retry without holding a WebGL context.
 const origin = process.env.SITE_URL || "http://127.0.0.1:8000";
@@ -13,8 +13,8 @@ const browser = await chromium.launch({
 const ready = (page) => page.waitForFunction(() => !document.querySelector(".shop-viewer__reset").hidden, null, { timeout: 60000 });
 
 try {
-  // The five controller lines share the enclosure model; Roller shutter has its own panel.
-  for (const path of ["/he/shop/wifigate-private-home/", "/shop/wifigate-building/", "/he/shop/wifigate-sensitive-area/", "/shop/wifigate-work/", "/he/shop/wifigate-stay/", "/shop/wifigate-roller-shutter/"]) {
+  // The controller lines share the enclosure model; Roller shutter has its own panel.
+  for (const path of ["/he/shop/wifigate-private-home/", "/shop/wifigate-sensitive-area/", "/he/shop/wifigate-work/", "/shop/wifigate-stay/", "/he/shop/wifigate-all/", "/shop/wifigate-building-small/", "/he/shop/wifigate-building/", "/shop/wifigate-building-large/", "/shop/wifigate-roller-shutter/"]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
     const errors = [], bundles = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -24,7 +24,7 @@ try {
     await page.locator("[data-shop-3d]").click();
     await ready(page);
     assert.equal(bundles.length, 1, `${path}: the 3D bundle loads on demand`);
-    assert.equal(new URL(bundles[0]).searchParams.get("v"), "20261203lines1", `${path}: the page asks for the current 3D bundle`);
+    assert.equal(new URL(bundles[0]).searchParams.get("v"), "20261217buildings1", `${path}: the page asks for the current 3D bundle`);
     const canvas = page.locator(".shop-3d__canvas");
     assert.equal(await canvas.count(), 1);
     assert.equal(await canvas.getAttribute("tabindex"), "0");
@@ -93,7 +93,7 @@ try {
   await page.locator("[data-shop-3d]").click();
   await ready(page);
   await page.close();
-  console.log("Shop 3D: on-demand three.js, all six product models with dimensions and toggle, illustration notes, keyboard turning, ten clean open/close rounds, close while loading, retry after a failed download.");
+  console.log("Shop 3D: on-demand three.js, every product model with dimensions and toggle, illustration notes, keyboard turning, ten clean open/close rounds, close while loading, retry after a failed download.");
 } finally {
   await browser.close();
 }

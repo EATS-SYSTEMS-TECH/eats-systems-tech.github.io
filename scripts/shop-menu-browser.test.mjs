@@ -42,9 +42,9 @@ try {
       assert.ok(shop.headingText, "Shop has a clear catalog heading");
       assert.deepEqual(shop.cards, SHOP_PRODUCTS.map(({ id }) => ({
         id,
-        available: id !== "wifigate-roller-shutter",
-        soldOut: id === "wifigate-roller-shutter",
-      })), `${path}: the catalog offers each in-stock line and shows Roller shutter as sold out`);
+        available: !["wifigate-building-large", "wifigate-roller-shutter"].includes(id),
+        soldOut: ["wifigate-building-large", "wifigate-roller-shutter"].includes(id),
+      })), `${path}: the catalog offers each in-stock line and shows Large building and Roller shutter as sold out`);
       assert.equal(shop.stock, 0, "No waitlist labels: orders go to WhatsApp");
     }
     const header = await page.evaluate(() => {

@@ -68,7 +68,7 @@ for (const media of document.querySelectorAll(".shop-product-card__media")) {
 }
 
 // The 3D view's bundle sits next to this script; it loads only on demand.
-const shop3dModule = new URL("shop-3d.bundle.js?v=20261203lines1", document.currentScript?.src || location.href);
+const shop3dModule = new URL("shop-3d.bundle.js?v=20261217buildings1", document.currentScript?.src || location.href);
 
 // The full-screen viewer hosts photos, an illustration and the 3D view.
 const viewer = document.querySelector(".shop-viewer");

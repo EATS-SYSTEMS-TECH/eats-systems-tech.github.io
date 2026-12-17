@@ -253,12 +253,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wifigate.io/shop/wifigate-building/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://wifigate.io/shop/wifigate-sensitive-area/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -283,6 +277,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -296,12 +308,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/es/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/es/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -331,6 +337,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/es/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/es/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/es/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/es/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -344,12 +368,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/fr/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/fr/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -379,6 +397,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/fr/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fr/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fr/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/fr/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -392,12 +428,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/de/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/de/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -427,6 +457,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/de/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/de/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/de/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/de/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -440,12 +488,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/he/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/he/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -475,6 +517,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/he/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/he/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/he/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/he/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -488,12 +548,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/nl/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/nl/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -523,6 +577,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/nl/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/nl/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/nl/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/nl/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -536,12 +608,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/it/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/it/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -571,6 +637,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/it/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/it/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/it/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/it/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -584,12 +668,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/pt/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/pt/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -619,6 +697,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/pt/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pt/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pt/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/pt/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -632,12 +728,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/pt-br/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/pt-br/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -667,6 +757,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/pt-br/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pt-br/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pt-br/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/pt-br/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -680,12 +788,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/pl/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/pl/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -715,6 +817,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/pl/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pl/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/pl/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/pl/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -728,12 +848,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/no/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/no/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -763,6 +877,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/no/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/no/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/no/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/no/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -776,12 +908,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/cs/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/cs/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -811,6 +937,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/cs/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/cs/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/cs/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/cs/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -824,12 +968,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ru/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ru/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -859,6 +997,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ru/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ru/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ru/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ru/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -872,12 +1028,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/uk/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/uk/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -907,6 +1057,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/uk/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/uk/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/uk/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/uk/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -920,12 +1088,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/tr/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/tr/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -955,6 +1117,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/tr/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/tr/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/tr/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/tr/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -968,12 +1148,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ar/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ar/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1003,6 +1177,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ar/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ar/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ar/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ar/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1016,12 +1208,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/hi/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/hi/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1051,6 +1237,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/hi/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hi/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hi/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/hi/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1064,12 +1268,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/bn/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/bn/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1099,6 +1297,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/bn/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/bn/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/bn/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/bn/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1112,12 +1328,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/mr/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/mr/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1147,6 +1357,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/mr/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/mr/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/mr/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/mr/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1160,12 +1388,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/te/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/te/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1195,6 +1417,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/te/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/te/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/te/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/te/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1208,12 +1448,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/zh-hans/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/zh-hans/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1243,6 +1477,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/zh-hans/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/zh-hans/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/zh-hans/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/zh-hans/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1256,12 +1508,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/zh-hant/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/zh-hant/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1291,6 +1537,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/zh-hant/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/zh-hant/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/zh-hant/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/zh-hant/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1304,12 +1568,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ja/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ja/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1339,6 +1597,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ja/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ja/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ja/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ja/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1352,12 +1628,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ko/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ko/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1387,6 +1657,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ko/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ko/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ko/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ko/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1400,12 +1688,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/da/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/da/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1435,6 +1717,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/da/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/da/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/da/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/da/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1448,12 +1748,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/sv/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/sv/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1483,6 +1777,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/sv/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sv/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sv/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/sv/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1496,12 +1808,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/el/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/el/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1531,6 +1837,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/el/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/el/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/el/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/el/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1544,12 +1868,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ro/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ro/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1579,6 +1897,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ro/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ro/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ro/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ro/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1592,12 +1928,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/hr/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/hr/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1627,6 +1957,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/hr/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hr/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hr/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/hr/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1640,12 +1988,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/fi/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/fi/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1675,6 +2017,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/fi/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fi/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fi/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/fi/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1688,12 +2048,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/bg/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/bg/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1723,6 +2077,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/bg/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/bg/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/bg/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/bg/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1736,12 +2108,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/sr/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/sr/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1771,6 +2137,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/sr/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sr/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sr/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/sr/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1784,12 +2168,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/sk/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/sk/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1819,6 +2197,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/sk/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sk/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sk/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/sk/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1832,12 +2228,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/sl/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/sl/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1867,6 +2257,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/sl/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sl/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/sl/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/sl/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1880,12 +2288,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/id/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/id/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1915,6 +2317,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/id/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/id/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/id/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/id/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1928,12 +2348,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/th/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/th/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1963,6 +2377,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/th/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/th/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/th/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/th/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -1976,12 +2408,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/vi/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/vi/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2011,6 +2437,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/vi/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/vi/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/vi/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/vi/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -2024,12 +2468,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/ms/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/ms/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2059,6 +2497,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/ms/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ms/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/ms/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/ms/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -2072,12 +2528,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/fil/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/fil/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2107,6 +2557,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://wifigate.io/fil/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fil/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/fil/shop/wifigate-building-large/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wifigate.io/fil/shop/wifigate-roller-shutter/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -2120,12 +2588,6 @@
   </url>
   <url>
     <loc>https://wifigate.io/hu/shop/wifigate-private-home/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://wifigate.io/hu/shop/wifigate-building/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2150,6 +2612,24 @@
   </url>
   <url>
     <loc>https://wifigate.io/hu/shop/wifigate-all/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hu/shop/wifigate-building-small/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hu/shop/wifigate-building/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wifigate.io/hu/shop/wifigate-building-large/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

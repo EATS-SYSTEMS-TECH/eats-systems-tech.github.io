@@ -13,10 +13,34 @@
           "Pagar una vez; una suscripción es opcional."
         ]
       },
+      "buildingSmall": {
+        "tag": "Para edificios residenciales pequeños",
+        "headline": "Para edificios de viviendas pequeños, puertas de entrada o puertas de garaje.",
+        "audience": "Cada vecino puede abrir la puerta de entrada o la del garaje con un toque, o automáticamente con el teléfono en el bolsillo. Se paga una sola vez por sistema, sin tarjeta SIM y sin coste para los vecinos.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open te permite entrar automáticamente con tu teléfono en tu bolsillo.",
+          "Deja a los huéspedes y los corredores entrar sin compartir el código intercom del edificio.",
+          "Envíe a los huéspedes y corredores un enlace con direcciones y acceso temporal en un solo toque.",
+          "Invitamos a nuevos residentes en la app."
+        ]
+      },
       "building": {
         "tag": "Para los edificios residenciales",
-        "headline": "Para edificios de apartamentos, puertas de lobby o garajes compartidos.",
+        "headline": "Para edificios de viviendas medianos, puertas de portal o garajes comunitarios.",
         "audience": "Los vecinos pueden abrir la puerta del portal o del garaje con un toque, o automáticamente con el teléfono en el bolsillo. Se paga una sola vez por sistema, sin tarjeta SIM y sin coste para los vecinos.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open te permite entrar automáticamente con tu teléfono en tu bolsillo.",
+          "Deja a los huéspedes y los corredores entrar sin compartir el código intercom del edificio.",
+          "Envíe a los huéspedes y corredores un enlace con direcciones y acceso temporal en un solo toque.",
+          "Invitamos a nuevos residentes en la app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Para grandes edificios y complejos",
+        "headline": "Para grandes edificios, torres residenciales o complejos de viviendas.",
+        "audience": "Incluso en una torre con cientos de viviendas, cada vecino puede abrir la puerta del portal o del garaje con un toque, o automáticamente con el teléfono en el bolsillo. Se paga una sola vez por sistema, sin tarjeta SIM y sin coste para los vecinos.",
         "localOpening": true,
         "benefits": [
           "Auto Open te permite entrar automáticamente con tu teléfono en tu bolsillo.",
@@ -110,7 +134,7 @@
         "Una aplicación.",
         "Todas sus entradas."
       ],
-      "products": "6 Productos",
+      "products": "9 productos",
       "view": "Detalles del producto",
       "moreDetails": "Más detalles",
       "addToCart": "Añadir a la cesta",
@@ -191,6 +215,7 @@
       "slideLine": "Diseño de línea",
       "linesHeading": "Líneas de producto",
       "shuttersEyebrow": "Para los roller business",
+      "buildingsEyebrow": "Para edificios",
       "benefitsLabel": "El destacamiento",
       "shutterSpecs": [
         [
@@ -276,7 +301,7 @@
         "Gestión de eventos y automatizaciones"
       ],
       "catalogTitle": "Tienda WIFIGATE | Controladores de acceso inteligentes",
-      "catalogDescription": "Explora las seis líneas de productos WIFIGATE: casas privadas, edificios residenciales, habitaciones restringidas, oficinas, estantes cortos y cortinas de roller de negocios. Añade a su carro y envíe su pedido en WhatsApp.",
+      "catalogDescription": "Descubre las nueve líneas de productos WIFIGATE: viviendas particulares, edificios residenciales en tres tamaños, salas de acceso restringido, oficinas, alojamientos de corta estancia, uso general y persianas enrollables para negocios. Añádelas al carrito y envía tu pedido por WhatsApp.",
       "breadcrumb": "El Breadcrumb",
       "productTitle": "Tienda WIFIGATE",
       "cart": {
@@ -321,10 +346,34 @@
           "Payez une fois, une souscription est facultative."
         ]
       },
+      "buildingSmall": {
+        "tag": "Pour les petits immeubles résidentiels",
+        "headline": "Pour les petits immeubles, les portes d’entrée ou les portails de parking.",
+        "audience": "Chaque résident peut ouvrir la porte d’entrée ou le portail du parking d’un geste, ou automatiquement avec son téléphone dans la poche. Un seul paiement par système, sans carte SIM et sans frais pour les résidents.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open vous permet d’entrer automatiquement avec votre téléphone dans votre poche.",
+          "Laissez les invités et les courriers entrer sans partager le code intercom de l'édifice.",
+          "Envoyez aux invités et aux courriers un lien avec des directions et un accès temporaire en un seul tap.",
+          "Appelez les nouveaux résidents dans l’application."
+        ]
+      },
       "building": {
         "tag": "Pour les bâtiments résidentiels",
-        "headline": "Pour les bâtiments d'appartement, les portes de lobby ou les garages partagés.",
+        "headline": "Pour les immeubles de taille moyenne, les portes de hall ou les parkings partagés.",
         "audience": "Les résidents peuvent ouvrir la porte du hall ou du parking d’un geste, ou automatiquement avec leur téléphone dans la poche. Un seul paiement par système, sans carte SIM et sans frais pour les résidents.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open vous permet d’entrer automatiquement avec votre téléphone dans votre poche.",
+          "Laissez les invités et les courriers entrer sans partager le code intercom de l'édifice.",
+          "Envoyez aux invités et aux courriers un lien avec des directions et un accès temporaire en un seul tap.",
+          "Appelez les nouveaux résidents dans l’application."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Pour les grands immeubles et les résidences",
+        "headline": "Pour les grands immeubles, les tours d’habitation ou les ensembles résidentiels.",
+        "audience": "Même dans une tour de plusieurs centaines de logements, chaque résident peut ouvrir la porte du hall ou du parking d’un geste, ou automatiquement avec son téléphone dans la poche. Un seul paiement par système, sans carte SIM et sans frais pour les résidents.",
         "localOpening": true,
         "benefits": [
           "Auto Open vous permet d’entrer automatiquement avec votre téléphone dans votre poche.",
@@ -418,7 +467,7 @@
         "Une app !",
         "Toutes vos entrées."
       ],
-      "products": "6 Produits",
+      "products": "9 produits",
       "view": "détails de produit",
       "moreDetails": "Plus de détails",
       "addToCart": "Ajouter au panier",
@@ -499,6 +548,7 @@
       "slideLine": "Le design de ligne",
       "linesHeading": "Lignes de produits",
       "shuttersEyebrow": "Pour les roulettes de business",
+      "buildingsEyebrow": "Pour les immeubles",
       "benefitsLabel": "Les hauts",
       "shutterSpecs": [
         [
@@ -584,7 +634,7 @@
         "Gestion des événements et des automatisations"
       ],
       "catalogTitle": "Boutique WIFIGATE | Contrôleurs d’accès intelligents",
-      "catalogDescription": "Explorez les six lignes de produits WIFIGATE : maisons privées, bâtiments résidentiels, chambres restreintes, bureaux, courts séjours et boutiques de roulements d'affaires. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
+      "catalogDescription": "Découvrez les neuf gammes de produits WIFIGATE : maisons individuelles, immeubles résidentiels en trois tailles, locaux à accès restreint, bureaux, locations de courte durée, usage général et rideaux métalliques pour commerces. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
       "breadcrumb": "Fil d’Ariane",
       "productTitle": "Boutique WIFIGATE",
       "cart": {
@@ -629,10 +679,34 @@
           "Einmal bezahlen; eine Abonnement ist optionell."
         ]
       },
+      "buildingSmall": {
+        "tag": "Für kleine Wohngebäude",
+        "headline": "Für kleine Mehrfamilienhäuser, Haustüren oder Einfahrtstore.",
+        "audience": "Jeder Bewohner kann die Haustür oder das Einfahrtstor per Fingertipp oder automatisch öffnen, während das Handy in der Tasche bleibt. Einmalzahlung pro System, ohne SIM-Karte und ohne Kosten für die Bewohner.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Sie können automatisch mit Ihrem Telefon in Ihre Tasche eintreten.",
+          "Lassen Sie Gäste und Kurier in, ohne den intercom-Code des Gebäudes zu teilen.",
+          "Senden Sie Gästen und Kurier einen Link mit Anweisungen und vorübergehenden Zugang in einem einzigen Taste.",
+          "Einladen Sie neue Bewohner in die App."
+        ]
+      },
       "building": {
         "tag": "Für Wohngebäude",
-        "headline": "Für Wohnungen, Lobby-Dörter oder gemeinsame Garagen.",
+        "headline": "Für mittelgroße Wohngebäude, Eingangstüren oder Gemeinschaftsgaragen.",
         "audience": "Bewohner können die Eingangstür oder das Garagentor per Fingertipp oder automatisch öffnen, während das Handy in der Tasche bleibt. Einmalzahlung pro System, ohne SIM-Karte und ohne Kosten für die Bewohner.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Sie können automatisch mit Ihrem Telefon in Ihre Tasche eintreten.",
+          "Lassen Sie Gäste und Kurier in, ohne den intercom-Code des Gebäudes zu teilen.",
+          "Senden Sie Gästen und Kurier einen Link mit Anweisungen und vorübergehenden Zugang in einem einzigen Taste.",
+          "Einladen Sie neue Bewohner in die App."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Für große Gebäude und Wohnanlagen",
+        "headline": "Für große Gebäude, Wohntürme oder Wohnanlagen.",
+        "audience": "Selbst in einem Wohnturm mit Hunderten Wohnungen kann jeder Bewohner die Eingangstür oder das Garagentor per Fingertipp oder automatisch öffnen, während das Handy in der Tasche bleibt. Einmalzahlung pro System, ohne SIM-Karte und ohne Kosten für die Bewohner.",
         "localOpening": true,
         "benefits": [
           "Auto Open Sie können automatisch mit Ihrem Telefon in Ihre Tasche eintreten.",
@@ -726,7 +800,7 @@
         "Eine App",
         "Alle Ihre Einträge."
       ],
-      "products": "6 Produkte",
+      "products": "9 Produkte",
       "view": "Produktdetails",
       "moreDetails": "Mehr Details",
       "addToCart": "In den Warenkorb",
@@ -807,6 +881,7 @@
       "slideLine": "Line Design",
       "linesHeading": "Produktlinien",
       "shuttersEyebrow": "Für Business Roller Schalter",
+      "buildingsEyebrow": "Für Gebäude",
       "benefitsLabel": "Im Überblick",
       "shutterSpecs": [
         [
@@ -892,7 +967,7 @@
         "Veranstaltungen und Automatisierung verwalten"
       ],
       "catalogTitle": "Shop WIFIGATE | Smarte Zutrittscontroller",
-      "catalogDescription": "Entdecken Sie die sechs WIFIGATE Produktlinien: private Häuser, Wohnungen, beschränkte Räume, Büro, Kurzverwohnungen und Geschäfts-Roller-Schalter. Nehmen Sie sie in Ihre Karte und senden Sie Ihre Bestellung auf WhatsApp.",
+      "catalogDescription": "Entdecken Sie die neun WIFIGATE Produktlinien: Privathäuser, Wohngebäude in drei Größen, Räume mit Zutrittsbeschränkung, Büros, Kurzzeitunterkünfte, allgemeine Nutzung und Rolltore für Geschäfte. Legen Sie sie in den Warenkorb und senden Sie Ihre Bestellung per WhatsApp.",
       "breadcrumb": "Seitennavigation",
       "productTitle": "Shop WIFIGATE",
       "cart": {
@@ -937,10 +1012,34 @@
           "Betalen één keer; een abonnement is optioneel."
         ]
       },
+      "buildingSmall": {
+        "tag": "Voor kleine appartementsgebouwen",
+        "headline": "Voor kleine appartementsgebouwen, voordeuren of parkeerpoorten.",
+        "audience": "Elke bewoner opent de voordeur of de parkeerpoort met een tik, of automatisch met de telefoon op zak. Eén betaling per systeem, zonder simkaart en zonder kosten voor bewoners.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open laat u automatisch met uw telefoon in uw tas.",
+          "Laat gasten en courier in zonder de intercomcode van het gebouw te delen.",
+          "Stuur gasten en courier een link met richtingen en tijdelijke toegang in één keer.",
+          "Bezoek nieuwe inwoners in de app."
+        ]
+      },
       "building": {
         "tag": "Voor woonbouw",
-        "headline": "Voor appartementen, lobby-doren of gedeelde garage's.",
+        "headline": "Voor middelgrote appartementsgebouwen, haldeuren of gedeelde parkeergarages.",
         "audience": "Bewoners openen de deur van de hal of de parkeergarage met een tik, of automatisch met hun telefoon op zak. Eén betaling per systeem, zonder simkaart en zonder kosten voor bewoners.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open laat u automatisch met uw telefoon in uw tas.",
+          "Laat gasten en courier in zonder de intercomcode van het gebouw te delen.",
+          "Stuur gasten en courier een link met richtingen en tijdelijke toegang in één keer.",
+          "Bezoek nieuwe inwoners in de app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Voor grote gebouwen en wooncomplexen",
+        "headline": "Voor grote gebouwen, woontorens of wooncomplexen.",
+        "audience": "Zelfs in een woontoren met honderden appartementen opent elke bewoner de deur van de hal of de parkeergarage met een tik, of automatisch met de telefoon op zak. Eén betaling per systeem, zonder simkaart en zonder kosten voor bewoners.",
         "localOpening": true,
         "benefits": [
           "Auto Open laat u automatisch met uw telefoon in uw tas.",
@@ -1034,7 +1133,7 @@
         "Een app.",
         "Al uw ingang."
       ],
-      "products": "6 Producten",
+      "products": "9 producten",
       "view": "Productinformatie",
       "moreDetails": "Meer details",
       "addToCart": "In winkelwagen",
@@ -1115,6 +1214,7 @@
       "slideLine": "Line Design",
       "linesHeading": "Productenlijnen",
       "shuttersEyebrow": "Voor business roller sluiten",
+      "buildingsEyebrow": "Voor gebouwen",
       "benefitsLabel": "In het kort",
       "shutterSpecs": [
         [
@@ -1200,7 +1300,7 @@
         "Eventmanagement en automatisering"
       ],
       "catalogTitle": "Winkel WIFIGATE | Slimme toegangscontrollers",
-      "catalogDescription": "Ontdek de zes WIFIGATE productlijnen: particuliere huizen, woonbureaus, beperkte kamers, kantoren, korte verblijven en zakelijke roller-schuiten. Voeg ze toe aan je koffer en stuur je bestelling naar WhatsApp.",
+      "catalogDescription": "Ontdek de negen WIFIGATE productlijnen: particuliere woningen, appartementsgebouwen in drie formaten, ruimtes met beperkte toegang, kantoren, kortverblijf, algemeen gebruik en rolluiken voor bedrijven. Voeg ze toe aan je winkelwagen en stuur je bestelling via WhatsApp.",
       "breadcrumb": "Broodkruimelpad",
       "productTitle": "Winkel WIFIGATE",
       "cart": {
@@ -1245,10 +1345,34 @@
           "Pagare una volta; un abbonamento è facoltativo."
         ]
       },
+      "buildingSmall": {
+        "tag": "Per piccoli edifici residenziali",
+        "headline": "Per piccoli condomini, portoni d’ingresso o cancelli del parcheggio.",
+        "audience": "Ogni residente apre il portone o il cancello del parcheggio con un tocco, oppure automaticamente con il telefono in tasca. Si paga una sola volta per sistema, senza SIM e senza costi per i residenti.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open ti consente di entrare automaticamente con il tuo telefono nella tasca.",
+          "Lascia che gli ospiti e i corriere entrano senza condividere il codice intercom dell'edificio.",
+          "Invia agli ospiti e ai corriere un link con le direzioni e l'accesso temporaneo in un'unica tappa.",
+          "Invia nuovi residenti nell’app."
+        ]
+      },
       "building": {
         "tag": "Per gli edifici residenziali",
-        "headline": "Per edifici appartamenti, porte di lobby o garage condivisi.",
+        "headline": "Per condomini di medie dimensioni, porte d’ingresso o garage condominiali.",
         "audience": "I residenti aprono la porta dell’atrio o del garage con un tocco, oppure automaticamente con il telefono in tasca. Si paga una sola volta per sistema, senza SIM e senza costi per i residenti.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open ti consente di entrare automaticamente con il tuo telefono nella tasca.",
+          "Lascia che gli ospiti e i corriere entrano senza condividere il codice intercom dell'edificio.",
+          "Invia agli ospiti e ai corriere un link con le direzioni e l'accesso temporaneo in un'unica tappa.",
+          "Invia nuovi residenti nell’app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Per grandi edifici e complessi",
+        "headline": "Per grandi edifici, torri residenziali o complessi abitativi.",
+        "audience": "Anche in una torre con centinaia di appartamenti, ogni residente apre la porta dell’atrio o del garage con un tocco, oppure automaticamente con il telefono in tasca. Si paga una sola volta per sistema, senza SIM e senza costi per i residenti.",
         "localOpening": true,
         "benefits": [
           "Auto Open ti consente di entrare automaticamente con il tuo telefono nella tasca.",
@@ -1342,7 +1466,7 @@
         "Una app",
         "Tutti i tuoi ingressi."
       ],
-      "products": "6 Prodotti",
+      "products": "9 prodotti",
       "view": "Dettagli del prodotto",
       "moreDetails": "Più dettagli",
       "addToCart": "Aggiungi al carrello",
@@ -1423,6 +1547,7 @@
       "slideLine": "Linee di design",
       "linesHeading": "Le linee di prodotto",
       "shuttersEyebrow": "Per i business roller shutters",
+      "buildingsEyebrow": "Per gli edifici",
       "benefitsLabel": "Alti punti",
       "shutterSpecs": [
         [
@@ -1508,7 +1633,7 @@
         "Gestione degli eventi e delle automazioni"
       ],
       "catalogTitle": "Negozio WIFIGATE | Centraline intelligenti per il controllo degli accessi",
-      "catalogDescription": "Esplora le sei linee di prodotti WIFIGATE: case private, edifici residenziali, camere limitate, uffici, soggiorni brevi e blocchi di roller aziendali. Aggiungete loro alla vostra carrello e inviate la vostra ordinanza WhatsApp.",
+      "catalogDescription": "Scopri le nove linee di prodotti WIFIGATE: case private, condomini in tre dimensioni, locali ad accesso riservato, uffici, affitti brevi, uso generale e serrande avvolgibili per attività commerciali. Aggiungile al carrello e invia l’ordine su WhatsApp.",
       "breadcrumb": "Il Breadcrumb",
       "productTitle": "Negozio WIFIGATE",
       "cart": {
@@ -1553,10 +1678,34 @@
           "Pague uma vez; uma assinatura é opcional."
         ]
       },
+      "buildingSmall": {
+        "tag": "Para pequenos edifícios residenciais",
+        "headline": "Para pequenos prédios, portas de entrada ou portões de garagem.",
+        "audience": "Cada morador pode abrir a porta de entrada ou o portão da garagem com um toque, ou automaticamente com o telemóvel no bolso. Há um único pagamento por sistema, sem cartão SIM e sem custos para os moradores.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
+          "Deixe os hóspedes e os correios entrar sem compartilhar o código intercom do edifício.",
+          "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
+          "Convidar novos residentes na app."
+        ]
+      },
       "building": {
         "tag": "Para edifícios residenciais",
-        "headline": "Para edifícios de apartamentos, portas de lobby ou garagens compartilhadas.",
+        "headline": "Para edifícios de apartamentos de dimensão média, portas de átrio ou garagens partilhadas.",
         "audience": "Os moradores podem abrir a porta do átrio ou da garagem com um toque, ou automaticamente com o telemóvel no bolso. Há um único pagamento por sistema, sem cartão SIM e sem custos para os moradores.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
+          "Deixe os hóspedes e os correios entrar sem compartilhar o código intercom do edifício.",
+          "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
+          "Convidar novos residentes na app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Para grandes edifícios e condomínios",
+        "headline": "Para grandes edifícios, torres residenciais ou condomínios.",
+        "audience": "Mesmo numa torre com centenas de apartamentos, cada morador pode abrir a porta do átrio ou da garagem com um toque, ou automaticamente com o telemóvel no bolso. Há um único pagamento por sistema, sem cartão SIM e sem custos para os moradores.",
         "localOpening": true,
         "benefits": [
           "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
@@ -1650,7 +1799,7 @@
         "Uma aplicação.",
         "Todas as suas entradas."
       ],
-      "products": "6 Produtos",
+      "products": "9 produtos",
       "view": "Detalhes do Produto",
       "moreDetails": "Mais detalhes",
       "addToCart": "Adicionar ao carrinho",
@@ -1731,6 +1880,7 @@
       "slideLine": "Linha de Design",
       "linesHeading": "Linhas de Produto",
       "shuttersEyebrow": "Para os roller shutters de negócios",
+      "buildingsEyebrow": "Para edifícios",
       "benefitsLabel": "Alevando",
       "shutterSpecs": [
         [
@@ -1816,7 +1966,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Explore as seis linhas de produtos WIFIGATE: casas privadas, edifícios residenciais, quartos restritos, escritórios, alojamentos curtos e fechadores de rolos de negócios. Adicione-os à sua cesta e envia a sua encomenda WhatsApp.",
+      "catalogDescription": "Descubra as nove linhas de produtos WIFIGATE: moradias, edifícios residenciais em três dimensões, espaços de acesso restrito, escritórios, alojamento de curta duração, uso geral e portas de enrolar para comércio. Adicione-as ao carrinho e envie a sua encomenda pelo WhatsApp.",
       "breadcrumb": "Percurso de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -1861,10 +2011,34 @@
           "Pague uma vez; uma assinatura é opcional."
         ]
       },
+      "buildingSmall": {
+        "tag": "Para prédios residenciais pequenos",
+        "headline": "Para prédios pequenos, portas de entrada ou portões de garagem.",
+        "audience": "Cada morador pode abrir a porta de entrada ou o portão da garagem com um toque ou automaticamente, com o celular no bolso. O pagamento é feito uma única vez por sistema, sem chip e sem custo para os moradores.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
+          "Deixe os hóspedes e os correios entrar sem compartilhar o código intercom do edifício.",
+          "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
+          "Convidar novos residentes na app."
+        ]
+      },
       "building": {
         "tag": "Para edifícios residenciais",
-        "headline": "Para edifícios de apartamentos, portas de lobby ou garagens compartilhadas.",
+        "headline": "Para prédios residenciais de porte médio, portas do hall ou garagens compartilhadas.",
         "audience": "Os moradores podem abrir a porta do hall ou da garagem com um toque ou automaticamente, com o celular no bolso. O pagamento é feito uma única vez por sistema, sem chip e sem custo para os moradores.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
+          "Deixe os hóspedes e os correios entrar sem compartilhar o código intercom do edifício.",
+          "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
+          "Convidar novos residentes na app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Para prédios grandes e condomínios",
+        "headline": "Para prédios grandes, torres residenciais ou condomínios.",
+        "audience": "Mesmo em uma torre com centenas de apartamentos, cada morador pode abrir a porta do hall ou da garagem com um toque ou automaticamente, com o celular no bolso. O pagamento é feito uma única vez por sistema, sem chip e sem custo para os moradores.",
         "localOpening": true,
         "benefits": [
           "Auto Open permite que você entre automaticamente com o seu telefone em sua bolsa.",
@@ -1958,7 +2132,7 @@
         "Uma aplicativo.",
         "Todas as suas entradas."
       ],
-      "products": "6 Produtos",
+      "products": "9 produtos",
       "view": "Detalhes do Produto",
       "moreDetails": "Mais detalhes",
       "addToCart": "Adicionar ao carrinho",
@@ -2039,6 +2213,7 @@
       "slideLine": "Linha de Design",
       "linesHeading": "Linhas de Produto",
       "shuttersEyebrow": "Para os roller shutters de negócios",
+      "buildingsEyebrow": "Para prédios",
       "benefitsLabel": "Alevando",
       "shutterSpecs": [
         [
@@ -2124,7 +2299,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Explore as seis linhas de produtos WIFIGATE: casas privadas, edifícios residenciais, quartos restritos, escritórios, alojamentos curtos e fechadores de rolos de negócios. Adicione-os à sua cesta e envia a sua encomenda WhatsApp.",
+      "catalogDescription": "Conheça as nove linhas de produtos WIFIGATE: casas, prédios residenciais em três tamanhos, áreas de acesso restrito, escritórios, hospedagem de curta duração, uso geral e portas de enrolar para comércio. Adicione ao carrinho e envie seu pedido pelo WhatsApp.",
       "breadcrumb": "Caminho de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -2169,10 +2344,34 @@
           "Płac raz, subskrypcja jest opcjonalna."
         ]
       },
+      "buildingSmall": {
+        "tag": "Dla małych budynków mieszkalnych",
+        "headline": "Do małych budynków mieszkalnych, drzwi wejściowych lub bram parkingowych.",
+        "audience": "Każdy mieszkaniec otworzy drzwi wejściowe lub bramę parkingu dotknięciem ekranu albo automatycznie, z telefonem w kieszeni. Jedna opłata za system, bez karty SIM i bez opłat dla mieszkańców.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open pozwala automatycznie wchodzić z telefonem w kieszeni.",
+          "Pozwól gościom i kurierom wejść bez udostępniania kodu intercom budynku.",
+          "Wyślij gościom i kurierom link z adresami i dostępem tymczasowym w jednym przyciskie.",
+          "Zapraszam nowych mieszkańców do aplikacji."
+        ]
+      },
       "building": {
         "tag": "Dla budynków mieszkalnych",
-        "headline": "W budynkach mieszkalnych, lobby lub garażach udostępnionych.",
+        "headline": "Do średnich budynków mieszkalnych, drzwi do holu lub wspólnych garaży.",
         "audience": "Mieszkańcy mogą otwierać drzwi wejściowe lub bramę garażową dotknięciem ekranu albo automatycznie, z telefonem w kieszeni. Jedna opłata za system, bez karty SIM i bez opłat dla mieszkańców.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open pozwala automatycznie wchodzić z telefonem w kieszeni.",
+          "Pozwól gościom i kurierom wejść bez udostępniania kodu intercom budynku.",
+          "Wyślij gościom i kurierom link z adresami i dostępem tymczasowym w jednym przyciskie.",
+          "Zapraszam nowych mieszkańców do aplikacji."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Dla dużych budynków i osiedli",
+        "headline": "Do dużych budynków, wieżowców mieszkalnych lub osiedli.",
+        "audience": "Nawet w wieżowcu z setkami mieszkań każdy mieszkaniec otworzy drzwi do holu lub bramę garażu dotknięciem ekranu albo automatycznie, z telefonem w kieszeni. Jedna opłata za system, bez karty SIM i bez opłat dla mieszkańców.",
         "localOpening": true,
         "benefits": [
           "Auto Open pozwala automatycznie wchodzić z telefonem w kieszeni.",
@@ -2266,7 +2465,7 @@
         "Jedna aplikacja",
         "Wszystkie Twoje wejścia."
       ],
-      "products": "6 Produkty",
+      "products": "9 produktów",
       "view": "Szczegóły produktu",
       "moreDetails": "Więcej szczegółów",
       "addToCart": "Dodaj do koszyka",
@@ -2347,6 +2546,7 @@
       "slideLine": "Linia projektowania",
       "linesHeading": "Linie produktów",
       "shuttersEyebrow": "Dla biznesowych rollerów",
+      "buildingsEyebrow": "Dla budynków",
       "benefitsLabel": "Podwyżki",
       "shutterSpecs": [
         [
@@ -2432,7 +2632,7 @@
         "Zarządzanie wydarzeniami i automatyzacją"
       ],
       "catalogTitle": "Sklep WIFIGATE | Inteligentne sterowniki dostępu",
-      "catalogDescription": "Odkryj sześć linii produktów WIFIGATE: domy prywatne, budynki mieszkalne, ograniczone pokoje, biura, krótkie zakwaterowanie i zamki rolkowe biznesowe. Dodaj je do koszyka i wysyłaj swoje zamówienie na WhatsApp.",
+      "catalogDescription": "Poznaj dziewięć linii produktów WIFIGATE: domy prywatne, budynki mieszkalne w trzech rozmiarach, pomieszczenia o ograniczonym dostępie, biura, najem krótkoterminowy, zastosowanie ogólne i rolety dla firm. Dodaj je do koszyka i wyślij zamówienie przez WhatsApp.",
       "breadcrumb": "Ścieżka nawigacji",
       "productTitle": "Sklep WIFIGATE",
       "cart": {
@@ -2477,10 +2677,34 @@
           "Betal én gang; en abonnement er valgfritt."
         ]
       },
+      "buildingSmall": {
+        "tag": "For små boligbygg",
+        "headline": "For små boligbygg, inngangsdører eller parkeringsporter.",
+        "audience": "Hver beboer kan åpne inngangsdøren eller parkeringsporten med et trykk eller automatisk med telefonen i lomma. Én betaling per system, uten SIM-kort og uten kostnad for beboerne.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open La deg automatisk komme inn med telefonen din i lomma.",
+          "La gjester og kurier inn uten å dele bygningens intercom-kode.",
+          "Send gjester og kurier en lenke med retninger og midlertidig tilgang i ett trykk.",
+          "Inviter nye innbyggere i appen."
+        ]
+      },
       "building": {
         "tag": "For boligbygg",
-        "headline": "For leilighetene, lobbydørene eller delte garasje.",
+        "headline": "For mellomstore boligbygg, inngangsdører eller felles garasjer.",
         "audience": "Beboerne kan åpne inngangsdøren eller garasjeporten med et trykk eller automatisk med telefonen i lomma. Én betaling per system, uten SIM-kort og uten kostnad for beboerne.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open La deg automatisk komme inn med telefonen din i lomma.",
+          "La gjester og kurier inn uten å dele bygningens intercom-kode.",
+          "Send gjester og kurier en lenke med retninger og midlertidig tilgang i ett trykk.",
+          "Inviter nye innbyggere i appen."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "For store bygg og boligkomplekser",
+        "headline": "For store bygg, boligtårn eller boligkomplekser.",
+        "audience": "Selv i et boligtårn med hundrevis av leiligheter kan hver beboer åpne inngangsdøren eller garasjeporten med et trykk eller automatisk med telefonen i lomma. Én betaling per system, uten SIM-kort og uten kostnad for beboerne.",
         "localOpening": true,
         "benefits": [
           "Auto Open La deg automatisk komme inn med telefonen din i lomma.",
@@ -2574,7 +2798,7 @@
         "En app av.",
         "Alle dine inngangshjelp."
       ],
-      "products": "6 Produkter",
+      "products": "9 produkter",
       "view": "Produktsinformasjon",
       "moreDetails": "Mer detaljer",
       "addToCart": "Legg i handlekurven",
@@ -2655,6 +2879,7 @@
       "slideLine": "Utforming av produktserien",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "For forretningsrollers lukker",
+      "buildingsEyebrow": "For bygninger",
       "benefitsLabel": "Høydepunkter",
       "shutterSpecs": [
         [
@@ -2740,7 +2965,7 @@
         "Administrer hendelser og automatisering"
       ],
       "catalogTitle": "Butikk WIFIGATE | Smarte adgangskontrollere",
-      "catalogDescription": "Utforsk de seks WIFIGATE produktlinjene: private boliger, boligbygg, begrensede rom, kontorer, korte opphold og forretnings roller-shutters. Legg dem til din kjøretur og send bestillingen din på WhatsApp.",
+      "catalogDescription": "Utforsk de ni WIFIGATE-produktlinjene: private boliger, boligbygg i tre størrelser, rom med begrenset tilgang, kontorer, korttidsutleie, generell bruk og rullegitter for bedrifter. Legg dem i handlekurven og send bestillingen på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butikk WIFIGATE",
       "cart": {
@@ -2785,10 +3010,34 @@
           "Platit jednou; předplatné je volitelné."
         ]
       },
+      "buildingSmall": {
+        "tag": "Pro menší bytové domy",
+        "headline": "Pro menší bytové domy, vchodové dveře nebo vjezdové brány.",
+        "audience": "Každý obyvatel otevře vchodové dveře nebo vjezdovou bránu klepnutím na telefon, případně automaticky s telefonem v kapse. Platí se jednou za systém, bez SIM karty a bez poplatků pro obyvatele.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Umožňuje vám automaticky zadat telefon do vaší kapsy.",
+          "Nechte hosty a kurýry, aniž by sdíleli intercom kód budovy.",
+          "Poslat hostům a kurýrům odkaz s adresami a dočasným přístupem v jednom tlačítku.",
+          "Pozve nové obyvatele do aplikace."
+        ]
+      },
       "building": {
         "tag": "Pro rezidenční budovy",
-        "headline": "Pro bytové budovy, lobby dveře nebo sdílené garáže.",
+        "headline": "Pro středně velké bytové domy, vstupní dveře nebo společné garáže.",
         "audience": "Obyvatelé otevřou vstupní dveře nebo vrata garáže klepnutím na telefon, případně automaticky s telefonem v kapse. Platí se jednou za systém, bez SIM karty a bez poplatků pro obyvatele.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Umožňuje vám automaticky zadat telefon do vaší kapsy.",
+          "Nechte hosty a kurýry, aniž by sdíleli intercom kód budovy.",
+          "Poslat hostům a kurýrům odkaz s adresami a dočasným přístupem v jednom tlačítku.",
+          "Pozve nové obyvatele do aplikace."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Pro velké budovy a obytné komplexy",
+        "headline": "Pro velké budovy, obytné věže nebo obytné komplexy.",
+        "audience": "I ve věžovém domě se stovkami bytů otevře každý obyvatel vstupní dveře nebo vrata garáže klepnutím na telefon, případně automaticky s telefonem v kapse. Platí se jednou za systém, bez SIM karty a bez poplatků pro obyvatele.",
         "localOpening": true,
         "benefits": [
           "Auto Open Umožňuje vám automaticky zadat telefon do vaší kapsy.",
@@ -2882,7 +3131,7 @@
         "Jedna aplikace",
         "Všechny vaše vstupy."
       ],
-      "products": "6 Výrobky",
+      "products": "9 produktů",
       "view": "Detailní produkt",
       "moreDetails": "Více detailů",
       "addToCart": "Přidat do košíku",
@@ -2963,6 +3212,7 @@
       "slideLine": "Vzhled produktové řady",
       "linesHeading": "Produktové linky",
       "shuttersEyebrow": "Pro obchodní rolety",
+      "buildingsEyebrow": "Pro budovy",
       "benefitsLabel": "Vysvětlení",
       "shutterSpecs": [
         [
@@ -3048,7 +3298,7 @@
         "Řízení událostí a automatizace"
       ],
       "catalogTitle": "Obchod WIFIGATE | Chytré jednotky pro řízení přístupu",
-      "catalogDescription": "Prozkoumejte šest produktových řádků WIFIGATE: soukromé domy, obytné budovy, omezené pokoje, kanceláře, krátké pobyty a obchodní rolety. Přidejte je do vaší košíku a pošlete svou objednávku na WhatsApp.",
+      "catalogDescription": "Prozkoumejte devět produktových řad WIFIGATE: rodinné domy, bytové domy ve třech velikostech, místnosti s omezeným přístupem, kanceláře, krátkodobé ubytování, obecné použití a rolety pro firmy. Přidejte je do košíku a pošlete objednávku přes WhatsApp.",
       "breadcrumb": "Breadcrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -3093,10 +3343,34 @@
           "Платить один раз; подпись является факультативной."
         ]
       },
+      "buildingSmall": {
+        "tag": "Для небольших жилых домов",
+        "headline": "Для небольших многоквартирных домов, входных дверей или ворот парковки.",
+        "audience": "Каждый жилец может открыть входную дверь или ворота парковки одним нажатием либо автоматически, не доставая телефон из кармана. Разовый платёж за систему, без SIM-карты и без платы для жильцов.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open позволяет автоматически входить с телефоном в карман.",
+          "Пусть гостей и курьеры входят без обмена интерком-кодом здания.",
+          "Посылайте гостям и курьерам ссылку с направлениями и временным доступом в одном удалении.",
+          "Запросите новых жителей в приложении."
+        ]
+      },
       "building": {
         "tag": "Для жилых зданий",
-        "headline": "Для квартир, лобби или парковки.",
+        "headline": "Для жилых домов среднего размера, дверей подъезда или общих гаражей.",
         "audience": "Жильцы могут открывать дверь в подъезд или ворота гаража одним нажатием либо автоматически, не доставая телефон из кармана. Разовый платёж за систему, без SIM-карты и без платы для жильцов.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open позволяет автоматически входить с телефоном в карман.",
+          "Пусть гостей и курьеры входят без обмена интерком-кодом здания.",
+          "Посылайте гостям и курьерам ссылку с направлениями и временным доступом в одном удалении.",
+          "Запросите новых жителей в приложении."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Для больших зданий и жилых комплексов",
+        "headline": "Для больших зданий, жилых башен или жилых комплексов.",
+        "audience": "Даже в башне на сотни квартир каждый жилец может открыть дверь подъезда или ворота гаража одним нажатием либо автоматически, не доставая телефон из кармана. Разовый платёж за систему, без SIM-карты и без платы для жильцов.",
         "localOpening": true,
         "benefits": [
           "Auto Open позволяет автоматически входить с телефоном в карман.",
@@ -3190,7 +3464,7 @@
         "Один из приложений.",
         "Все ваши входы."
       ],
-      "products": "6 Продукты",
+      "products": "9 продуктов",
       "view": "Подробности продукта",
       "moreDetails": "Более подробности",
       "addToCart": "В корзину",
@@ -3271,6 +3545,7 @@
       "slideLine": "Линия дизайн",
       "linesHeading": "Линия продукции",
       "shuttersEyebrow": "Для бизнес-ролеров ролеры",
+      "buildingsEyebrow": "Для зданий",
       "benefitsLabel": "Высокие",
       "shutterSpecs": [
         [
@@ -3356,7 +3631,7 @@
         "Управление событиями и автоматизацией"
       ],
       "catalogTitle": "Магазин WIFIGATE | Умные контроллеры доступа",
-      "catalogDescription": "Исследуйте шесть производных линий WIFIGATE: частные дома, жилые здания, ограниченные комнаты, офисы, короткие места жительства и бизнес-заключители. Добавьте их в вашу коробку и отправьте свой заказ на WhatsApp.",
+      "catalogDescription": "Познакомьтесь с девятью линейками продуктов WIFIGATE: частные дома, жилые здания трёх размеров, помещения с ограниченным доступом, офисы, краткосрочная аренда, общее назначение и рольставни для бизнеса. Добавьте их в корзину и отправьте заказ в WhatsApp.",
       "breadcrumb": "Брэдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -3401,10 +3676,34 @@
           "Виплатити один раз; абонентство є факультативним."
         ]
       },
+      "buildingSmall": {
+        "tag": "Для невеликих житлових будинків",
+        "headline": "Для невеликих багатоквартирних будинків, вхідних дверей або воріт паркування.",
+        "audience": "Кожен мешканець може відчинити вхідні двері або ворота паркування дотиком до екрана або автоматично, не дістаючи телефон із кишені. Оплата один раз за систему, без SIM-картки й без плати для мешканців.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open дозволяє автоматично ввійти з телефоном у кишеню.",
+          "Дозвольте гостям і кур'єрам входити без обміну кодом інтеркому будівлі.",
+          "Надіслати гостям та кур'єрам посилання з напрямками та тимчасовим доступом в одному натисканні.",
+          "Запрошуємо нових мешканців в додаток."
+        ]
+      },
       "building": {
         "tag": "Для житлових будівель",
-        "headline": "Для квартирних будівель, лобійних дверей або спільних гаражів.",
+        "headline": "Для житлових будинків середнього розміру, дверей під’їзду або спільних гаражів.",
         "audience": "Мешканці можуть відчиняти двері під’їзду або ворота гаража дотиком до екрана або автоматично, не дістаючи телефон із кишені. Оплата один раз за систему, без SIM-картки й без плати для мешканців.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open дозволяє автоматично ввійти з телефоном у кишеню.",
+          "Дозвольте гостям і кур'єрам входити без обміну кодом інтеркому будівлі.",
+          "Надіслати гостям та кур'єрам посилання з напрямками та тимчасовим доступом в одному натисканні.",
+          "Запрошуємо нових мешканців в додаток."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Для великих будівель і житлових комплексів",
+        "headline": "Для великих будівель, житлових веж або житлових комплексів.",
+        "audience": "Навіть у вежі на сотні квартир кожен мешканець може відчинити двері під’їзду або ворота гаража дотиком до екрана або автоматично, не дістаючи телефон із кишені. Оплата один раз за систему, без SIM-картки й без плати для мешканців.",
         "localOpening": true,
         "benefits": [
           "Auto Open дозволяє автоматично ввійти з телефоном у кишеню.",
@@ -3498,7 +3797,7 @@
         "Один з додатків.",
         "Всі ваші входи."
       ],
-      "products": "6 Продукція",
+      "products": "9 продуктів",
       "view": "Детальніше про продукцію",
       "moreDetails": "Більше деталей",
       "addToCart": "Додати в кошик",
@@ -3579,6 +3878,7 @@
       "slideLine": "Лінія дизайну",
       "linesHeading": "Продукт лінії",
       "shuttersEyebrow": "для бізнесу ролера",
+      "buildingsEyebrow": "Для будівель",
       "benefitsLabel": "Підвищення",
       "shutterSpecs": [
         [
@@ -3664,7 +3964,7 @@
         "Управління подіями та автоматизаціями"
       ],
       "catalogTitle": "Магазин WIFIGATE | Розумні контролери доступу",
-      "catalogDescription": "Вивчайте шість ліній продукту WIFIGATE: приватні будинки, житлові будівлі, обмежені кімнати, офіси, короткі перебування та бізнес-залишки. Додайте їх до вашого кошика і відправляйте замовлення на WhatsApp.",
+      "catalogDescription": "Ознайомтеся з дев’ятьма лінійками продуктів WIFIGATE: приватні будинки, житлові будинки трьох розмірів, приміщення з обмеженим доступом, офіси, короткострокова оренда, загальне призначення та ролети для бізнесу. Додайте їх до кошика й надішліть замовлення у WhatsApp.",
       "breadcrumb": "Брейдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -3709,10 +4009,34 @@
           "Tek seferlik ödeme yaparsınız. Abonelik isteğe bağlıdır."
         ]
       },
+      "buildingSmall": {
+        "tag": "Küçük konut binaları için",
+        "headline": "Küçük apartmanlar, giriş kapıları veya otopark kapıları için.",
+        "audience": "Her bina sakini giriş kapısını veya otopark kapısını bir dokunuşla ya da telefonu cebindeyken otomatik olarak açabilir. Her sistem için tek sefer ödeme yapılır; SIM kart gerekmez ve sakinlerden ücret alınmaz.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Telefonunuzla çantanızda otomatik olarak girmenizi sağlar.",
+          "Konukları ve kuryeri binanın intercom kodunu paylaşmadan içeri bırakın.",
+          "Misafirlere ve kuryere bir tek tıklama ile yönlendirme ve geçici erişim ile bir bağlantı gönderin.",
+          "Yeni vatandaşları uygulama içine davet edin."
+        ]
+      },
       "building": {
         "tag": "Konut binaları için",
-        "headline": "Daire binaları, lobisi kapıları veya paylaşılan garajlar için.",
+        "headline": "Orta büyüklükteki apartmanlar, lobi kapıları veya ortak otoparklar için.",
         "audience": "Bina sakinleri giriş kapısını veya otopark kapısını bir dokunuşla ya da telefonları ceplerindeyken otomatik olarak açabilir. Her sistem için tek sefer ödeme yapılır; SIM kart gerekmez ve sakinlerden ücret alınmaz.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Telefonunuzla çantanızda otomatik olarak girmenizi sağlar.",
+          "Konukları ve kuryeri binanın intercom kodunu paylaşmadan içeri bırakın.",
+          "Misafirlere ve kuryere bir tek tıklama ile yönlendirme ve geçici erişim ile bir bağlantı gönderin.",
+          "Yeni vatandaşları uygulama içine davet edin."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Büyük binalar ve siteler için",
+        "headline": "Büyük binalar, konut kuleleri veya konut siteleri için.",
+        "audience": "Yüzlerce dairesi olan bir kulede bile her bina sakini lobi kapısını veya otopark kapısını bir dokunuşla ya da telefonu cebindeyken otomatik olarak açabilir. Her sistem için tek sefer ödeme yapılır; SIM kart gerekmez ve sakinlerden ücret alınmaz.",
         "localOpening": true,
         "benefits": [
           "Auto Open Telefonunuzla çantanızda otomatik olarak girmenizi sağlar.",
@@ -3806,7 +4130,7 @@
         "Bir uygulama.",
         "Tüm girişleriniz için."
       ],
-      "products": "6 Ürünler",
+      "products": "9 ürün",
       "view": "Ürün Detayları",
       "moreDetails": "Daha fazla ayrıntı",
       "addToCart": "Sepete ekle",
@@ -3887,6 +4211,7 @@
       "slideLine": "Line Tasarım",
       "linesHeading": "Ürün Çizgisi",
       "shuttersEyebrow": "İş roller kapakları için",
+      "buildingsEyebrow": "Binalar için",
       "benefitsLabel": "Yükseltme",
       "shutterSpecs": [
         [
@@ -3972,7 +4297,7 @@
         "Evlilikler ve Otomatikler Yönetimi"
       ],
       "catalogTitle": "Mağaza WIFIGATE | Akıllı geçiş kontrol cihazları",
-      "catalogDescription": "WIFIGATE altı ürün hattını keşfedin: özel evler, konut binaları, sınırlı odalar, ofisler, kısa konaklama yerleri ve iş roller kapakları. Onları çantasına ekleyin ve siparişinizi gönderin WhatsApp.",
+      "catalogDescription": "Dokuz WIFIGATE ürün serisini keşfedin: müstakil evler, üç farklı boyutta konut binaları, erişimi kısıtlı alanlar, ofisler, kısa süreli konaklama, genel kullanım ve işletmeler için kepenkler. Sepetinize ekleyin ve siparişinizi WhatsApp üzerinden gönderin.",
       "breadcrumb": "Breadcrumb İle",
       "productTitle": "Mağaza WIFIGATE",
       "cart": {
@@ -4017,10 +4342,34 @@
           "دفع مرة واحدة؛ الاشتراك اختياري."
         ]
       },
+      "buildingSmall": {
+        "tag": "للمباني السكنية الصغيرة",
+        "headline": "للعمارات السكنية الصغيرة أو أبواب المدخل أو بوابات مواقف السيارات.",
+        "audience": "يمكن لكل ساكن فتح باب المدخل أو بوابة موقف السيارات بلمسة واحدة، أو تلقائيًا والهاتف في جيبه. يُدفع ثمن النظام مرة واحدة، دون بطاقة SIM ودون رسوم على السكان.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open يسمح لك بالدخول تلقائيًا مع هاتفك في جيبك.",
+          "دع الضيوف والدوائر تدخل دون مشاركة رمز intercom للمبنى.",
+          "إرسال الضيوف والرسائل إلى الرابط مع الإرشادات والوصول المؤقت في نقطة واحدة.",
+          "دعوة المستوطنين الجدد في التطبيق."
+        ]
+      },
       "building": {
         "tag": "للمباني السكنية",
-        "headline": "للمباني الشقة أو أبواب الملاحة أو المرآب المشترك.",
+        "headline": "للمباني السكنية متوسطة الحجم أو أبواب الردهة أو المرائب المشتركة.",
         "audience": "يمكن للسكان فتح باب المدخل أو المرأب بلمسة واحدة، أو تلقائيًا والهاتف في جيوبهم. يُدفع ثمن النظام مرة واحدة، دون بطاقة SIM ودون رسوم على السكان.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open يسمح لك بالدخول تلقائيًا مع هاتفك في جيبك.",
+          "دع الضيوف والدوائر تدخل دون مشاركة رمز intercom للمبنى.",
+          "إرسال الضيوف والرسائل إلى الرابط مع الإرشادات والوصول المؤقت في نقطة واحدة.",
+          "دعوة المستوطنين الجدد في التطبيق."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "للمباني الكبيرة والمجمعات",
+        "headline": "للمباني الكبيرة أو الأبراج السكنية أو المجمعات السكنية.",
+        "audience": "حتى في برج يضم مئات الشقق، يمكن لكل ساكن فتح باب الردهة أو المرأب بلمسة واحدة، أو تلقائيًا والهاتف في جيبه. يُدفع ثمن النظام مرة واحدة، دون بطاقة SIM ودون رسوم على السكان.",
         "localOpening": true,
         "benefits": [
           "Auto Open يسمح لك بالدخول تلقائيًا مع هاتفك في جيبك.",
@@ -4114,7 +4463,7 @@
         "واحد التطبيق",
         "كل مدخلاتك"
       ],
-      "products": "6 المنتجات",
+      "products": "9 منتجات",
       "view": "تفاصيل المنتج",
       "moreDetails": "المزيد من التفاصيل",
       "addToCart": "أضف إلى السلة",
@@ -4195,6 +4544,7 @@
       "slideLine": "خط التصميم",
       "linesHeading": "خطوط المنتج",
       "shuttersEyebrow": "لـ Business Roller Shutters",
+      "buildingsEyebrow": "للمباني",
       "benefitsLabel": "الارتفاع",
       "shutterSpecs": [
         [
@@ -4280,7 +4630,7 @@
         "إدارة الأحداث والأتمتة"
       ],
       "catalogTitle": "المتجر WIFIGATE | وحدات التحكم الذكية في الدخول",
-      "catalogDescription": "استكشاف ستة خطوط منتجات WIFIGATE: المنازل الخاصة، المباني السكنية، الغرف المحدودة، المكاتب، الإقامة القصيرة، ومنازل الأعمال. أضفها إلى سلة و أرسل أمرك إلى WhatsApp.",
+      "catalogDescription": "اكتشف خطوط منتجات WIFIGATE التسعة: المنازل الخاصة، والمباني السكنية بثلاثة أحجام، والغرف ذات الوصول المقيّد، والمكاتب، والإقامات القصيرة، والاستخدام العام، وأبواب الرول للمحلات التجارية. أضفها إلى سلة التسوق وأرسل طلبك عبر WhatsApp.",
       "breadcrumb": "مسار التنقل",
       "productTitle": "المتجر WIFIGATE",
       "cart": {
@@ -4325,10 +4675,34 @@
           "एक बार भुगतान करें; एक सदस्यता वैकल्पिक है।"
         ]
       },
+      "buildingSmall": {
+        "tag": "छोटी आवासीय इमारतों के लिए",
+        "headline": "छोटी अपार्टमेंट इमारतों, मुख्य दरवाज़ों या पार्किंग गेट के लिए।",
+        "audience": "हर निवासी मुख्य दरवाज़ा या पार्किंग गेट एक टैप से खोल सकता है, या फ़ोन जेब में रहते हुए अपने-आप खुलवा सकता है। हर सिस्टम के लिए एक बार भुगतान करें। SIM कार्ड की ज़रूरत नहीं और निवासियों से कोई शुल्क नहीं लिया जाता।",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open आप अपने फोन के साथ अपने जेब में स्वचालित रूप से प्रवेश करने की अनुमति देते हैं।",
+          "मेहमानों और कोर को बिना इमारत के इंटरकॉम कोड साझा किए प्रवेश करने दें।",
+          "मेहमानों और कोरर्स को एक टैप में निर्देशों और अस्थायी पहुंच के साथ एक लिंक भेजें।",
+          "नए निवासियों को ऐप में आमंत्रित करें।"
+        ]
+      },
       "building": {
         "tag": "आवासीय इमारतों के लिए",
-        "headline": "अपार्टमेंट इमारतों, लॉबी दरवाजे या साझा गार्ज के लिए।",
+        "headline": "मध्यम आकार की अपार्टमेंट इमारतों, लॉबी के दरवाज़ों या साझा गैराज के लिए।",
         "audience": "निवासी लॉबी या गैराज का दरवाज़ा एक टैप से खोल सकते हैं, या फ़ोन जेब में रहते हुए अपने-आप खुलवा सकते हैं। हर सिस्टम के लिए एक बार भुगतान करें। SIM कार्ड की ज़रूरत नहीं और निवासियों से कोई शुल्क नहीं लिया जाता।",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open आप अपने फोन के साथ अपने जेब में स्वचालित रूप से प्रवेश करने की अनुमति देते हैं।",
+          "मेहमानों और कोर को बिना इमारत के इंटरकॉम कोड साझा किए प्रवेश करने दें।",
+          "मेहमानों और कोरर्स को एक टैप में निर्देशों और अस्थायी पहुंच के साथ एक लिंक भेजें।",
+          "नए निवासियों को ऐप में आमंत्रित करें।"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "बड़ी इमारतों और परिसरों के लिए",
+        "headline": "बड़ी इमारतों, आवासीय टावरों या आवासीय परिसरों के लिए।",
+        "audience": "सैकड़ों अपार्टमेंट वाले टावर में भी हर निवासी लॉबी या गैराज का दरवाज़ा एक टैप से खोल सकता है, या फ़ोन जेब में रहते हुए अपने-आप खुलवा सकता है। हर सिस्टम के लिए एक बार भुगतान करें। SIM कार्ड की ज़रूरत नहीं और निवासियों से कोई शुल्क नहीं लिया जाता।",
         "localOpening": true,
         "benefits": [
           "Auto Open आप अपने फोन के साथ अपने जेब में स्वचालित रूप से प्रवेश करने की अनुमति देते हैं।",
@@ -4422,7 +4796,7 @@
         "एक ऐप",
         "आपके सभी प्रवेश"
       ],
-      "products": "6 उत्पादों के लिए",
+      "products": "9 उत्पाद",
       "view": "उत्पाद विवरण",
       "moreDetails": "अधिक विवरण",
       "addToCart": "कार्ट में डालें",
@@ -4503,6 +4877,7 @@
       "slideLine": "लाइन डिजाइन",
       "linesHeading": "उत्पाद लाइन",
       "shuttersEyebrow": "व्यापार रोलर स्लॉटर्स के लिए",
+      "buildingsEyebrow": "इमारतों के लिए",
       "benefitsLabel": "उन्नत",
       "shutterSpecs": [
         [
@@ -4588,7 +4963,7 @@
         "घटनाओं और स्वचालन का प्रबंधन"
       ],
       "catalogTitle": "स्टोर WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "छह WIFIGATE उत्पाद लाइनों का पता लगाएं: निजी घर, आवासीय इमारतें, सीमित कमरे, कार्यालय, छोटे निवास और व्यापार रोलर बंदरगाह। उन्हें अपने कार्ट में जोड़ें और WhatsApp पर अपना आदेश भेजें।",
+      "catalogDescription": "WIFIGATE की नौ उत्पाद लाइनें देखें: निजी घर, तीन आकारों में आवासीय इमारतें, सीमित पहुँच वाले कमरे, दफ़्तर, अल्पकालिक ठहराव, सामान्य उपयोग और व्यवसायों के रोलर शटर। उन्हें कार्ट में जोड़ें और अपना ऑर्डर WhatsApp पर भेजें।",
       "breadcrumb": "ब्रेडक्रूब",
       "productTitle": "स्टोर WIFIGATE",
       "cart": {
@@ -4633,10 +5008,34 @@
           "একবার টাকা দেয়া হয়; একটি অ্যাকাউন্ট অপশনীয়।"
         ]
       },
+      "buildingSmall": {
+        "tag": "ছোট আবাসিক ভবনের জন্য",
+        "headline": "ছোট অ্যাপার্টমেন্ট ভবন, প্রবেশদ্বার বা পার্কিং গেটের জন্য।",
+        "audience": "প্রত্যেক বাসিন্দা এক ট্যাপে প্রবেশদ্বার বা পার্কিং গেট খুলতে পারেন, অথবা ফোন পকেটে রেখেই স্বয়ংক্রিয়ভাবে খুলতে পারেন। প্রতিটি সিস্টেমের জন্য একবার টাকা দিতে হয়। SIM কার্ড লাগে না, বাসিন্দাদেরও কোনো ফি দিতে হয় না।",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open আপনার জগতে আপনার ফোনের সাথে স্বয়ংক্রিয়ভাবে প্রবেশ করতে পারেন।",
+          "ভ্রমণকারী এবং কোর্িয়ারদের ভেতরে থাকুন, ভবনের ইন্টারকোম কোড শেয়ার করবেন না।",
+          "দর্শকদের এবং কোর্িয়ারদের একটি পথের সাথে একটি লিঙ্ক পাঠান এবং এক ট্যাপে অতিথি অ্যাক্সেস।",
+          "নতুন বাসিন্দাদের অ্যাপে প্রবেশ করুন।"
+        ]
+      },
       "building": {
         "tag": "বাসিন্দা ভবনগুলির জন্য",
-        "headline": "বিতর্ক ভবন, লবাই দরজা বা শেয়ার গার্জার জন্য।",
+        "headline": "মাঝারি আকারের অ্যাপার্টমেন্ট ভবন, লবির দরজা বা শেয়ার করা গ্যারেজের জন্য।",
         "audience": "বাসিন্দারা এক ট্যাপে লবির দরজা বা গ্যারেজের গেট খুলতে পারেন, অথবা ফোন পকেটে রেখেই স্বয়ংক্রিয়ভাবে খুলতে পারেন। প্রতিটি সিস্টেমের জন্য একবার টাকা দিতে হয়। SIM কার্ড লাগে না, বাসিন্দাদেরও কোনো ফি দিতে হয় না।",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open আপনার জগতে আপনার ফোনের সাথে স্বয়ংক্রিয়ভাবে প্রবেশ করতে পারেন।",
+          "ভ্রমণকারী এবং কোর্িয়ারদের ভেতরে থাকুন, ভবনের ইন্টারকোম কোড শেয়ার করবেন না।",
+          "দর্শকদের এবং কোর্িয়ারদের একটি পথের সাথে একটি লিঙ্ক পাঠান এবং এক ট্যাপে অতিথি অ্যাক্সেস।",
+          "নতুন বাসিন্দাদের অ্যাপে প্রবেশ করুন।"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "বড় ভবন ও কমপ্লেক্সের জন্য",
+        "headline": "বড় ভবন, আবাসিক টাওয়ার বা আবাসিক কমপ্লেক্সের জন্য।",
+        "audience": "শত শত অ্যাপার্টমেন্টের টাওয়ারেও প্রত্যেক বাসিন্দা এক ট্যাপে লবির দরজা বা গ্যারেজের গেট খুলতে পারেন, অথবা ফোন পকেটে রেখেই স্বয়ংক্রিয়ভাবে খুলতে পারেন। প্রতিটি সিস্টেমের জন্য একবার টাকা দিতে হয়। SIM কার্ড লাগে না, বাসিন্দাদেরও কোনো ফি দিতে হয় না।",
         "localOpening": true,
         "benefits": [
           "Auto Open আপনার জগতে আপনার ফোনের সাথে স্বয়ংক্রিয়ভাবে প্রবেশ করতে পারেন।",
@@ -4730,7 +5129,7 @@
         "এক অ্যাপ",
         "আপনার সকল প্রবেশ"
       ],
-      "products": "6 পণ্য",
+      "products": "9টি পণ্য",
       "view": "পণ্য বিস্তারিত",
       "moreDetails": "আরও বিস্তারিত",
       "addToCart": "কার্টে যোগ করুন",
@@ -4811,6 +5210,7 @@
       "slideLine": "লাইন ডিজাইন",
       "linesHeading": "পণ্য লাইন",
       "shuttersEyebrow": "ব্যবসা রোলার বন্ধক",
+      "buildingsEyebrow": "ভবনের জন্য",
       "benefitsLabel": "উচ্চতা",
       "shutterSpecs": [
         [
@@ -4896,7 +5296,7 @@
         "ঘটনা ও অটোমেশন পরিচালনা"
       ],
       "catalogTitle": "দোকান WIFIGATE | স্মার্ট প্রবেশ নিয়ন্ত্রক",
-      "catalogDescription": "ছয় WIFIGATE পণ্য লাইনগুলি খুঁজে পেতে: ব্যক্তিগত বাড়ি, বাসিন্দা ভবন, সীমিত রুম, অফিস, ছোট রেস্টুরেন্ট এবং ব্যবসা রোলার স্টুয়েট। তাদেরকে আপনার ক্যাগে যোগ করুন এবং আপনার আদেশ পাঠান WhatsApp।",
+      "catalogDescription": "WIFIGATE-এর নয়টি পণ্য লাইন দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, সীমিত প্রবেশাধিকারের কক্ষ, অফিস, স্বল্পমেয়াদি থাকার জায়গা, সাধারণ ব্যবহার এবং ব্যবসার রোলার শাটার। কার্টে যোগ করুন এবং WhatsApp-এ আপনার অর্ডার পাঠান।",
       "breadcrumb": "Breadcrumbের",
       "productTitle": "দোকান WIFIGATE",
       "cart": {
@@ -4941,10 +5341,34 @@
           "एक वेळी भुगतान करा; एक सदस्यता वैकल्पिक आहे."
         ]
       },
+      "buildingSmall": {
+        "tag": "लहान निवासी इमारतींसाठी",
+        "headline": "लहान अपार्टमेंट इमारती, मुख्य दरवाजे किंवा पार्किंग गेटसाठी.",
+        "audience": "प्रत्येक रहिवासी मुख्य दार किंवा पार्किंग गेट एका टॅपने उघडू शकतो; फोन खिशात असतानाही ते आपोआप उघडू शकते. प्रत्येक यंत्रणेसाठी एकदाच पैसे द्यावे लागतात. SIM कार्ड लागत नाही आणि रहिवाशांना शुल्क नाही.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open तुम्ही स्वतः फोनवर आपल्या जेबमध्ये प्रवेश करू शकता.",
+          "यासाठी मेहमान आणि कोर्यांना इमारतीच्या इंटरकॉम कोड साझा करण्यास नका.",
+          "यासाठी यात्रे आणि पाठकर्त्यांना एक लिंक पाठविणे आणि एकच टॅपमध्ये अस्थायी प्रवेश देणे.",
+          "नवीन निवासी ऐपमध्ये आमंत्रित करा."
+        ]
+      },
       "building": {
         "tag": "आवासीय इमारत",
-        "headline": "अपार्टमेंट इमारत, लॉबी दरवाजे किंवा साझा गॅरेजसाठी.",
+        "headline": "मध्यम आकाराच्या अपार्टमेंट इमारती, लॉबीचे दरवाजे किंवा सामायिक गॅरेजसाठी.",
         "audience": "रहिवासी लॉबीचे दार किंवा गॅरेजचे गेट एका टॅपने उघडू शकतात; फोन खिशात असतानाही ते आपोआप उघडू शकते. प्रत्येक यंत्रणेसाठी एकदाच पैसे द्यावे लागतात. SIM कार्ड लागत नाही आणि रहिवाशांना शुल्क नाही.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open तुम्ही स्वतः फोनवर आपल्या जेबमध्ये प्रवेश करू शकता.",
+          "यासाठी मेहमान आणि कोर्यांना इमारतीच्या इंटरकॉम कोड साझा करण्यास नका.",
+          "यासाठी यात्रे आणि पाठकर्त्यांना एक लिंक पाठविणे आणि एकच टॅपमध्ये अस्थायी प्रवेश देणे.",
+          "नवीन निवासी ऐपमध्ये आमंत्रित करा."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "मोठ्या इमारती आणि संकुलांसाठी",
+        "headline": "मोठ्या इमारती, निवासी टॉवर किंवा निवासी संकुलांसाठी.",
+        "audience": "शेकडो सदनिका असलेल्या टॉवरमध्येही प्रत्येक रहिवासी लॉबीचे दार किंवा गॅरेजचे गेट एका टॅपने उघडू शकतो; फोन खिशात असतानाही ते आपोआप उघडू शकते. प्रत्येक यंत्रणेसाठी एकदाच पैसे द्यावे लागतात. SIM कार्ड लागत नाही आणि रहिवाशांना शुल्क नाही.",
         "localOpening": true,
         "benefits": [
           "Auto Open तुम्ही स्वतः फोनवर आपल्या जेबमध्ये प्रवेश करू शकता.",
@@ -5038,7 +5462,7 @@
         "एक ऐप",
         "तुमच्या सर्व प्रवेश"
       ],
-      "products": "6 उत्पादनांची संख्या",
+      "products": "9 उत्पादने",
       "view": "उत्पादनाचे विवरण",
       "moreDetails": "अधिक माहिती",
       "addToCart": "कार्टमध्ये घाला",
@@ -5119,6 +5543,7 @@
       "slideLine": "लाइन डिझाइन",
       "linesHeading": "उत्पाद लाइन",
       "shuttersEyebrow": "व्यावसायिक रोलर शूटर्स",
+      "buildingsEyebrow": "इमारतींसाठी",
       "benefitsLabel": "उच्च",
       "shutterSpecs": [
         [
@@ -5204,7 +5629,7 @@
         "घटना आणि स्वचाल व्यवस्था"
       ],
       "catalogTitle": "दुकान WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "खासगी घरे, निवासी इमारती, प्रतिबंधित खोल्या, कार्यालये, अल्पकालीन निवास आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे सहा उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
+      "catalogDescription": "खासगी घरे, तीन आकारांतील निवासी इमारती, प्रतिबंधित खोल्या, कार्यालये, अल्पकालीन निवास, सामान्य वापर आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे नऊ उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
       "breadcrumb": "ब्रेडक्रॉब",
       "productTitle": "दुकान WIFIGATE",
       "cart": {
@@ -5249,10 +5674,34 @@
           "ఒకసారి చెల్లించండి; సబ్‌స్క్రిప్షన్ ఐచ్ఛికం."
         ]
       },
+      "buildingSmall": {
+        "tag": "చిన్న నివాస భవనాల కోసం",
+        "headline": "చిన్న అపార్ట్‌మెంట్ భవనాలు, ప్రధాన తలుపులు లేదా పార్కింగ్ గేట్ల కోసం.",
+        "audience": "ప్రతి నివాసి ప్రధాన తలుపును లేదా పార్కింగ్ గేటును ఒక ట్యాప్‌తో తెరవవచ్చు. ఫోన్ జేబులోనే ఉన్నా అది స్వయంచాలకంగా తెరుచుకోగలదు. ఒక్కో సిస్టమ్‌కు ఒక్కసారే చెల్లించాలి. SIM అవసరం లేదు, నివాసితులకు ఎలాంటి రుసుమూ లేదు.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open మీ ఫోన్ మీ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు. మీ ఫోన్ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు.",
+          "భవనం యొక్క ఇంటర్కామ్ కోడ్‌ను పంచుకోకుండా అతిథులను మరియు ఖాతాదారులను లోపలికి అనుమతించండి.",
+          "ఒక క్లిక్ ద్వారా దిశలు మరియు తాత్కాలిక అనుమతితో ఒక లింక్‌ను అతిథులు మరియు డ్రైవర్లకు పంపండి. ఒక క్లిక్ ద్వారా తాత్కాలిక అనుమతితో ఒక లింక్‌ను పంపండి.",
+          "కొత్త నివాసులను ఆప్‌లోకి ఆహ్వానించండి."
+        ]
+      },
       "building": {
         "tag": "నివాస భవనాల కోసం",
-        "headline": "అపార్ట్‌మెంట్ భవనాలు, లాబి తలుపులు లేదా భాగస్వామ్య గ్యారేజ్‌లకు.",
+        "headline": "మధ్యస్థ పరిమాణ అపార్ట్‌మెంట్ భవనాలు, లాబీ తలుపులు లేదా ఉమ్మడి గ్యారేజ్‌ల కోసం.",
         "audience": "నివాసితులు లాబీ తలుపును లేదా గ్యారేజ్ గేటును ఒక ట్యాప్‌తో తెరవవచ్చు. ఫోన్ జేబులోనే ఉన్నా అది స్వయంచాలకంగా తెరుచుకోగలదు. ఒక్కో సిస్టమ్‌కు ఒక్కసారే చెల్లించాలి. SIM అవసరం లేదు, నివాసితులకు ఎలాంటి రుసుమూ లేదు.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open మీ ఫోన్ మీ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు. మీ ఫోన్ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు.",
+          "భవనం యొక్క ఇంటర్కామ్ కోడ్‌ను పంచుకోకుండా అతిథులను మరియు ఖాతాదారులను లోపలికి అనుమతించండి.",
+          "ఒక క్లిక్ ద్వారా దిశలు మరియు తాత్కాలిక అనుమతితో ఒక లింక్‌ను అతిథులు మరియు డ్రైవర్లకు పంపండి. ఒక క్లిక్ ద్వారా తాత్కాలిక అనుమతితో ఒక లింక్‌ను పంపండి.",
+          "కొత్త నివాసులను ఆప్‌లోకి ఆహ్వానించండి."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "పెద్ద భవనాలు మరియు సముదాయాల కోసం",
+        "headline": "పెద్ద భవనాలు, నివాస టవర్లు లేదా నివాస సముదాయాల కోసం.",
+        "audience": "వందలాది అపార్ట్‌మెంట్లు ఉన్న టవర్‌లో కూడా ప్రతి నివాసి లాబీ తలుపును లేదా గ్యారేజ్ గేటును ఒక ట్యాప్‌తో తెరవవచ్చు. ఫోన్ జేబులోనే ఉన్నా అది స్వయంచాలకంగా తెరుచుకోగలదు. ఒక్కో సిస్టమ్‌కు ఒక్కసారే చెల్లించాలి. SIM అవసరం లేదు, నివాసితులకు ఎలాంటి రుసుమూ లేదు.",
         "localOpening": true,
         "benefits": [
           "Auto Open మీ ఫోన్ మీ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు. మీ ఫోన్ జేబులో ఉన్నప్పుడు మీరు స్వయంచాలకంగా ప్రవేశించవచ్చు.",
@@ -5346,7 +5795,7 @@
         "ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒ",
         "మీ అన్ని ప్రవేశాలు."
       ],
-      "products": "6 ఉత్పత్తులు",
+      "products": "9 ఉత్పత్తులు",
       "view": "ఉత్పత్తి వివరాలు ఉత్పత్తి వివరాలు ఉత్పత్తి వివరాలు",
       "moreDetails": "మరిన్ని వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు",
       "addToCart": "కార్ట్‌లో వేయండి",
@@ -5427,6 +5876,7 @@
       "slideLine": "లైన్ డిజైన్ లైన్ డిజైన్",
       "linesHeading": "ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు ఉత్పత్తి లైన్లు",
       "shuttersEyebrow": "వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం వ్యాపార రోలర్ షట్టర్లు కోసం",
+      "buildingsEyebrow": "భవనాల కోసం",
       "benefitsLabel": "హైలైట్లు హైలైట్లు:",
       "shutterSpecs": [
         [
@@ -5512,7 +5962,7 @@
         "ఘటనలు మరియు ఆటోమేషన్‌లను నిర్వహించండి."
       ],
       "catalogTitle": "స్టోర్ WIFIGATE | స్మార్ట్ ప్రవేశ నియంత్రకాలు",
-      "catalogDescription": "ఆరు WIFIGATE ఉత్పత్తి శ్రేణులను పరిశీలించండి: ప్రైవేట్ ఇళ్ళు, నివాస భవనాలు, నిషేధిత గదులు, కార్యాలయాలు, శీఘ్ర నివాసాలు మరియు వ్యాపార రోలర్ షట్టర్లు. వాటిని మీ కార్ట్ లో జోడించి, WhatsApp లో మీ ఆదేశాన్ని పంపండి.",
+      "catalogDescription": "WIFIGATE తొమ్మిది ఉత్పత్తి శ్రేణులను చూడండి: ప్రైవేట్ ఇళ్లు, మూడు పరిమాణాల్లో నివాస భవనాలు, పరిమిత ప్రవేశ గదులు, కార్యాలయాలు, స్వల్పకాలిక బసలు, సాధారణ వినియోగం మరియు వ్యాపారాల రోలర్ షట్టర్లు. వాటిని కార్ట్‌లో చేర్చి, మీ ఆర్డర్‌ను WhatsAppలో పంపండి.",
       "breadcrumb": "నావిగేషన్ మార్గం",
       "productTitle": "స్టోర్ WIFIGATE",
       "cart": {
@@ -5557,10 +6007,34 @@
           "付款一次;订阅是可选的。"
         ]
       },
+      "buildingSmall": {
+        "tag": "适用于小型住宅楼",
+        "headline": "适用于小型公寓楼、单元门或停车场大门。",
+        "audience": "每位住户都可以轻点手机打开单元门或停车场大门，也可以把手机放在口袋里自动开门。每套系统只需付费一次，无需 SIM 卡，也不向住户收费。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 让您自动与手机进入口袋。",
+          "让客人和邮政人员进入,而不分享建筑物的intercom代码。",
+          "将客人和邮件邮件发送一个链接,指示和临时访问在一个单击。",
+          "邀请新居民加入应用程序。"
+        ]
+      },
       "building": {
         "tag": "对于住宅建筑",
-        "headline": "公寓建筑、游乐场门或共享车库。",
+        "headline": "适用于中型公寓楼、大堂门或共用车库。",
         "audience": "住户可以轻点手机打开大堂门或车库门，也可以把手机放在口袋里自动开门。每套系统只需付费一次，无需 SIM 卡，也不向住户收费。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 让您自动与手机进入口袋。",
+          "让客人和邮政人员进入,而不分享建筑物的intercom代码。",
+          "将客人和邮件邮件发送一个链接,指示和临时访问在一个单击。",
+          "邀请新居民加入应用程序。"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "适用于大型楼宇和住宅区",
+        "headline": "适用于大型楼宇、住宅塔楼或住宅小区。",
+        "audience": "即使是拥有数百套公寓的塔楼，每位住户也可以轻点手机打开大堂门或车库门，或者把手机放在口袋里自动开门。每套系统只需付费一次，无需 SIM 卡，也不向住户收费。",
         "localOpening": true,
         "benefits": [
           "Auto Open 让您自动与手机进入口袋。",
@@ -5654,7 +6128,7 @@
         "一个应用程序。",
         "所有的入口"
       ],
-      "products": "6 产品",
+      "products": "9 款产品",
       "view": "产品细节",
       "moreDetails": "更多细节",
       "addToCart": "加入购物车",
@@ -5735,6 +6209,7 @@
       "slideLine": "线路设计",
       "linesHeading": "产品线",
       "shuttersEyebrow": "商业轮盘关闭器",
+      "buildingsEyebrow": "适用于楼宇",
       "benefitsLabel": "突出",
       "shutterSpecs": [
         [
@@ -5820,7 +6295,7 @@
         "管理活动和自动化"
       ],
       "catalogTitle": "商店 WIFIGATE | 智能门禁控制器",
-      "catalogDescription": "探索六条WIFIGATE产品线:私人住宅、住宅建筑、有限的房间、办公室、短期住宿和商用轮子停车场。 把它們加入你的車庫,並將你的訂單發送到 WhatsApp.",
+      "catalogDescription": "探索 WIFIGATE 九大产品系列：私人住宅、三种规模的住宅楼、限制进入区域、办公室、短租住宿、通用场景和商铺卷帘门。加入购物车后，即可通过 WhatsApp 发送订单。",
       "breadcrumb": "布莱德克鲁姆",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -5865,10 +6340,34 @@
           "一次付費；訂閱是可選的。 支付一次；訂閱是可選的。"
         ]
       },
+      "buildingSmall": {
+        "tag": "適用於小型住宅大樓",
+        "headline": "適用於小型公寓大樓、大門或停車場鐵門。",
+        "audience": "每位住戶都可輕觸手機開啟大門或停車場鐵門，也可把手機留在口袋裡，讓門自動開啟。每套系統只需付費一次，不需要 SIM 卡，住戶也不必付費。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 使您可以在手機在口袋裡時自動進入。",
+          "允許客人和信使進入，而不分享大樓對講碼。",
+          "只需一點點，就可以將路線和臨時存取權限的連結發送給客人和快遞員。",
+          "在應用程式中邀請新居民。 邀請新居民。"
+        ]
+      },
       "building": {
         "tag": "住宅建築物的電氣設備，應用於住宅建築物。",
-        "headline": "適用於公寓大樓、大堂門或共用車庫。",
+        "headline": "適用於中型公寓大樓、大廳門或共用車庫。",
         "audience": "住戶可輕觸手機開啟大廳門或車庫門，也可把手機留在口袋裡，讓門自動開啟。每套系統只需付費一次，不需要 SIM 卡，住戶也不必付費。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 使您可以在手機在口袋裡時自動進入。",
+          "允許客人和信使進入，而不分享大樓對講碼。",
+          "只需一點點，就可以將路線和臨時存取權限的連結發送給客人和快遞員。",
+          "在應用程式中邀請新居民。 邀請新居民。"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "適用於大型建築與社區",
+        "headline": "適用於大型建築、住宅高樓或集合住宅社區。",
+        "audience": "即使是擁有數百戶的高樓，每位住戶都可輕觸手機開啟大廳門或車庫門，也可把手機留在口袋裡，讓門自動開啟。每套系統只需付費一次，不需要 SIM 卡，住戶也不必付費。",
         "localOpening": true,
         "benefits": [
           "Auto Open 使您可以在手機在口袋裡時自動進入。",
@@ -5962,7 +6461,7 @@
         "只需一個應用程式，就能夠完成所有的工作。",
         "所有的入口，所有的入口，所有的入口。"
       ],
-      "products": "6 產品 產品",
+      "products": "9 款產品",
       "view": "產品詳細 產品詳細 產品詳細",
       "moreDetails": "更多詳細資料請參閱 更多詳細資料請參閱",
       "addToCart": "加入購物車",
@@ -6043,6 +6542,7 @@
       "slideLine": "線條設計 線條設計",
       "linesHeading": "產品線 產品線 產品線 產品線",
       "shuttersEyebrow": "商業用戶的百葉窗，則是使用卷簾。",
+      "buildingsEyebrow": "適用於大樓",
       "benefitsLabel": "亮點 亮點 亮點 亮點",
       "shutterSpecs": [
         [
@@ -6128,7 +6628,7 @@
         "管理事件和自動化，並且管理事件和自動化。"
       ],
       "catalogTitle": "商店 WIFIGATE | 智慧門禁控制器",
-      "catalogDescription": "探索 WIFIGATE 六大產品系列，適用於私人住宅、集合住宅、門禁管制區、辦公室、短期住宿及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
+      "catalogDescription": "探索 WIFIGATE 九大產品系列，適用於私人住宅、三種規模的集合住宅、門禁管制區、辦公室、短期住宿、一般用途及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
       "breadcrumb": "麵包屑 麵包屑是一種在麵包中加入麵包粉的材料。",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -6173,10 +6673,34 @@
           "支払いは初回のみ。サブスクリプションは任意です。"
         ]
       },
+      "buildingSmall": {
+        "tag": "小規模な集合住宅向け",
+        "headline": "小規模なアパート・マンション、玄関ドア、駐車場ゲートに。",
+        "audience": "居住者はそれぞれ、玄関ドアや駐車場のゲートをスマートフォンで開けられます。タップで開けることも、スマートフォンをポケットに入れたまま自動で開けることもできます。お支払いはシステムごとに一度だけ。SIMカードは不要で、居住者の費用負担もありません。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open あなたは自動的にあなたのポケットに携帯電話を持って入ることを許可します。",
+          "ゲストやクリーアーは、建物のインターコードを共有せずに入場させます。",
+          "ゲストやクリーアーに、一つのタップで指示と一時的なアクセスを含むリンクを送信します。",
+          "新しい住民をアプリに招待します。"
+        ]
+      },
       "building": {
         "tag": "住宅建物について",
-        "headline": "住宅、ロビードア、または共有ガレージのための。",
+        "headline": "中規模のマンション、エントランスドア、共用駐車場に。",
         "audience": "居住者は、ロビーのドアや駐車場のゲートをスマートフォンで開けられます。タップで開けることも、スマートフォンをポケットに入れたまま自動で開けることもできます。お支払いはシステムごとに一度だけ。SIMカードは不要で、居住者の費用負担もありません。",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open あなたは自動的にあなたのポケットに携帯電話を持って入ることを許可します。",
+          "ゲストやクリーアーは、建物のインターコードを共有せずに入場させます。",
+          "ゲストやクリーアーに、一つのタップで指示と一時的なアクセスを含むリンクを送信します。",
+          "新しい住民をアプリに招待します。"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "大規模な建物・住宅団地向け",
+        "headline": "大規模な建物、タワーマンション、住宅団地に。",
+        "audience": "数百戸のタワーマンションでも、居住者はそれぞれ、ロビーのドアや駐車場のゲートをスマートフォンで開けられます。タップで開けることも、スマートフォンをポケットに入れたまま自動で開けることもできます。お支払いはシステムごとに一度だけ。SIMカードは不要で、居住者の費用負担もありません。",
         "localOpening": true,
         "benefits": [
           "Auto Open あなたは自動的にあなたのポケットに携帯電話を持って入ることを許可します。",
@@ -6270,7 +6794,7 @@
         "ひとつのアプリで。",
         "すべての入り口"
       ],
-      "products": "6 製品",
+      "products": "9 製品",
       "view": "製品詳細",
       "moreDetails": "詳細はもっと",
       "addToCart": "カートに追加",
@@ -6351,6 +6875,7 @@
       "slideLine": "ラインデザイン",
       "linesHeading": "製品ライン",
       "shuttersEyebrow": "ビジネスロラー スイッチ",
+      "buildingsEyebrow": "建物向け",
       "benefitsLabel": "ハイライト",
       "shutterSpecs": [
         [
@@ -6436,7 +6961,7 @@
         "イベント・自動化管理"
       ],
       "catalogTitle": "ショップ WIFIGATE | スマート入退室コントローラー",
-      "catalogDescription": "戸建て、集合住宅、立入制限区域、オフィス、短期宿泊施設、業務用シャッター向けの WIFIGATE 製品をご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
+      "catalogDescription": "戸建て、3つの規模の集合住宅、立入制限区域、オフィス、短期宿泊施設、汎用、業務用シャッター向けの WIFIGATE 製品9ラインをご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
       "breadcrumb": "ブレイクロム",
       "productTitle": "ショップ WIFIGATE",
       "cart": {
@@ -6481,10 +7006,34 @@
           "한 번 지불하십시오; 가입은 선택적입니다."
         ]
       },
+      "buildingSmall": {
+        "tag": "소형 주거용 건물용",
+        "headline": "소형 빌라·아파트, 공동 현관문 또는 주차장 출입문에 적합합니다.",
+        "audience": "입주민 누구나 휴대폰을 한 번 터치해 공동 현관문이나 주차장 출입구를 열 수 있습니다. 휴대폰을 주머니에 둔 채 자동으로 열 수도 있습니다. 시스템당 한 번만 결제하면 되며, SIM 카드나 입주민 부담금은 없습니다.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 당신은 자동으로 당신의 지갑에 당신의 휴대 전화와 함께 입력 할 수 있습니다.",
+          "손님과 코어가 건물의 intercom 코드를 공유하지 않고 들어가도록하십시오.",
+          "손님과 코어에 대한 링크를 보내 주목 및 일시적인 액세스를 하나의 탭으로.",
+          "앱에 새로 입원한 주민들을 초대합니다."
+        ]
+      },
       "building": {
         "tag": "주거용 건물에 대하여",
-        "headline": "아파트 건물, 로비 문 또는 공유 차고에 대 한.",
+        "headline": "중형 공동주택, 로비 출입문 또는 공용 주차장에 적합합니다.",
         "audience": "입주민은 휴대폰을 한 번 터치해 로비 문이나 주차장 출입구를 열 수 있습니다. 휴대폰을 주머니에 둔 채 자동으로 열 수도 있습니다. 시스템당 한 번만 결제하면 되며, SIM 카드나 입주민 부담금은 없습니다.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open 당신은 자동으로 당신의 지갑에 당신의 휴대 전화와 함께 입력 할 수 있습니다.",
+          "손님과 코어가 건물의 intercom 코드를 공유하지 않고 들어가도록하십시오.",
+          "손님과 코어에 대한 링크를 보내 주목 및 일시적인 액세스를 하나의 탭으로.",
+          "앱에 새로 입원한 주민들을 초대합니다."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "대형 건물 및 단지용",
+        "headline": "대형 건물, 주상복합 타워 또는 대단지 아파트에 적합합니다.",
+        "audience": "수백 세대가 사는 타워에서도 입주민 누구나 휴대폰을 한 번 터치해 로비 문이나 주차장 출입구를 열 수 있습니다. 휴대폰을 주머니에 둔 채 자동으로 열 수도 있습니다. 시스템당 한 번만 결제하면 되며, SIM 카드나 입주민 부담금은 없습니다.",
         "localOpening": true,
         "benefits": [
           "Auto Open 당신은 자동으로 당신의 지갑에 당신의 휴대 전화와 함께 입력 할 수 있습니다.",
@@ -6578,7 +7127,7 @@
         "하나의 앱",
         "모든 입구를"
       ],
-      "products": "6 제품",
+      "products": "9개 제품",
       "view": "제품 세부 사항",
       "moreDetails": "더 자세한 내용",
       "addToCart": "장바구니에 담기",
@@ -6659,6 +7208,7 @@
       "slideLine": "라인 디자인",
       "linesHeading": "제품 라인",
       "shuttersEyebrow": "비즈니스 롤러 스위치",
+      "buildingsEyebrow": "건물용",
       "benefitsLabel": "히어로",
       "shutterSpecs": [
         [
@@ -6744,7 +7294,7 @@
         "이벤트 및 자동화 관리"
       ],
       "catalogTitle": "스토어 WIFIGATE | 스마트 출입 제어기",
-      "catalogDescription": "단독주택, 공동주택, 출입 제한 구역, 사무실, 단기 숙소, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 여섯 가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
+      "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 출입 제한 구역, 사무실, 단기 숙소, 일반 용도, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 아홉 가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
       "breadcrumb": "브레이크크럼",
       "productTitle": "스토어 WIFIGATE",
       "cart": {
@@ -6789,10 +7339,34 @@
           "Betal én gang; et abonnement er valgfrit."
         ]
       },
+      "buildingSmall": {
+        "tag": "Til mindre boligbygninger",
+        "headline": "Til mindre boligbygninger, hoveddøre eller parkeringsporte.",
+        "audience": "Hver beboer kan åbne hoveddøren eller parkeringsporten med et tryk eller automatisk med telefonen i lommen. Betal én gang pr. system, uden SIM-kort og uden omkostninger for beboerne.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Lader dig automatisk med din telefon ind i din taske.",
+          "Lad gæsterne og kurierne ind uden at dele bygningens intercom-kode.",
+          "Send gæster og courier en link med retninger og midlertidig adgang i én klik.",
+          "Indbyd nye indbyggere i appen."
+        ]
+      },
       "building": {
         "tag": "For boligbygninger",
-        "headline": "For lejlighedsbygninger, lobbydøre eller delte garager.",
+        "headline": "Til mellemstore boligbygninger, opgangsdøre eller fælles garager.",
         "audience": "Beboerne kan åbne indgangsdøren eller garageporten med et tryk eller automatisk med telefonen i lommen. Betal én gang pr. system, uden SIM-kort og uden omkostninger for beboerne.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Lader dig automatisk med din telefon ind i din taske.",
+          "Lad gæsterne og kurierne ind uden at dele bygningens intercom-kode.",
+          "Send gæster og courier en link med retninger og midlertidig adgang i én klik.",
+          "Indbyd nye indbyggere i appen."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Til store bygninger og boligkomplekser",
+        "headline": "Til store bygninger, boligtårne eller boligkomplekser.",
+        "audience": "Selv i et boligtårn med hundredvis af lejligheder kan hver beboer åbne indgangsdøren eller garageporten med et tryk eller automatisk med telefonen i lommen. Betal én gang pr. system, uden SIM-kort og uden omkostninger for beboerne.",
         "localOpening": true,
         "benefits": [
           "Auto Open Lader dig automatisk med din telefon ind i din taske.",
@@ -6886,7 +7460,7 @@
         "En app til.",
         "Alle dine indtægter."
       ],
-      "products": "6 Produkter",
+      "products": "9 produkter",
       "view": "Produktdetaljer",
       "moreDetails": "Mere detaljer",
       "addToCart": "Læg i kurv",
@@ -6967,6 +7541,7 @@
       "slideLine": "Produktseriens design",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "For forretnings roller lukker",
+      "buildingsEyebrow": "Til bygninger",
       "benefitsLabel": "Højdepunkter",
       "shutterSpecs": [
         [
@@ -7052,7 +7627,7 @@
         "Styring af arrangementer og automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarte adgangscontrollere",
-      "catalogDescription": "Udforsk de seks WIFIGATE produktlinjer: private huse, boligbygninger, begrænsede værelser, kontorer, korte ophold og forretnings roller lukker. Tilføj dem til din kiste og send din ordre på WhatsApp.",
+      "catalogDescription": "Udforsk de ni WIFIGATE-produktlinjer: private boliger, boligbygninger i tre størrelser, rum med begrænset adgang, kontorer, korttidsudlejning, generel brug og rulleporte til virksomheder. Læg dem i kurven, og send din ordre på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -7097,10 +7672,34 @@
           "Betala en gång; ett abonnemang är valfritt."
         ]
       },
+      "buildingSmall": {
+        "tag": "För mindre flerbostadshus",
+        "headline": "För mindre flerbostadshus, entrédörrar eller parkeringsgrindar.",
+        "audience": "Varje boende kan öppna entrédörren eller parkeringsgrinden med ett tryck, eller automatiskt med mobilen i fickan. En engångsbetalning per system, utan SIM-kort och utan avgift för de boende.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open låter dig automatiskt komma in med din telefon i fickan.",
+          "Låt gäster och kurier in utan att dela byggnadens intercom-kod.",
+          "Skicka gäster och kurier en länk med riktningar och tillfällig åtkomst i ett enda tryck.",
+          "Inbjud nya invånare i appen."
+        ]
+      },
       "building": {
         "tag": "För bostadsbyggnader",
-        "headline": "För lägenhetsbyggnader, lobby dörrar eller delade garage.",
+        "headline": "För medelstora flerbostadshus, entrédörrar eller gemensamma garage.",
         "audience": "Boende kan öppna entrédörren eller garageporten med ett tryck, eller automatiskt med mobilen i fickan. En engångsbetalning per system, utan SIM-kort och utan avgift för de boende.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open låter dig automatiskt komma in med din telefon i fickan.",
+          "Låt gäster och kurier in utan att dela byggnadens intercom-kod.",
+          "Skicka gäster och kurier en länk med riktningar och tillfällig åtkomst i ett enda tryck.",
+          "Inbjud nya invånare i appen."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "För stora byggnader och bostadsområden",
+        "headline": "För stora byggnader, bostadstorn eller bostadsområden.",
+        "audience": "Även i ett bostadstorn med hundratals lägenheter kan varje boende öppna entrédörren eller garageporten med ett tryck, eller automatiskt med mobilen i fickan. En engångsbetalning per system, utan SIM-kort och utan avgift för de boende.",
         "localOpening": true,
         "benefits": [
           "Auto Open låter dig automatiskt komma in med din telefon i fickan.",
@@ -7194,7 +7793,7 @@
         "En app .",
         "Alla dina ingångar."
       ],
-      "products": "6 Produkter",
+      "products": "9 produkter",
       "view": "Produktdetaljer",
       "moreDetails": "Mer detaljer",
       "addToCart": "Lägg i varukorgen",
@@ -7275,6 +7874,7 @@
       "slideLine": "Linje Design",
       "linesHeading": "Produktlinjer",
       "shuttersEyebrow": "För affärshändare roller",
+      "buildingsEyebrow": "För byggnader",
       "benefitsLabel": "höjdpunkter",
       "shutterSpecs": [
         [
@@ -7360,7 +7960,7 @@
         "Hantera händelser och automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarta styrenheter för passerkontroll",
-      "catalogDescription": "Utforska de sex WIFIGATE produktlinjerna: privata hus, bostadsbyggnader, begränsade rum, kontor, korta vistelser och affärshus. Lägg dem till din väska och skicka din beställning på WhatsApp.",
+      "catalogDescription": "Utforska WIFIGATE:s nio produktlinjer: villor, flerbostadshus i tre storlekar, rum med begränsad åtkomst, kontor, korttidsuthyrning, allmän användning och rullportar för företag. Lägg dem i varukorgen och skicka din beställning via WhatsApp.",
       "breadcrumb": "Breadkrum",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -7405,10 +8005,34 @@
           "Πληρώστε μία φορά, η συνδρομή είναι προαιρετική."
         ]
       },
+      "buildingSmall": {
+        "tag": "Για μικρές πολυκατοικίες",
+        "headline": "Για μικρές πολυκατοικίες, εξώπορτες ή αυλόπορτες στάθμευσης.",
+        "audience": "Κάθε ένοικος ανοίγει την εξώπορτα ή την πόρτα του πάρκινγκ με ένα άγγιγμα ή αυτόματα με το κινητό στην τσέπη. Πληρώνετε μία φορά ανά σύστημα, χωρίς κάρτα SIM και χωρίς επιβάρυνση των ενοίκων.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Σας επιτρέπει να εισέλθετε αυτόματα με το τηλέφωνό σας στην τσέπη σας.",
+          "Αφήστε τους επισκέπτες και τους κουριέρους να εισέλθουν χωρίς να μοιράζονται τον κωδικό intercom του κτιρίου.",
+          "Στείλτε στους επισκέπτες και τους courier ένα σύνδεσμο με διευθύνσεις και προσωρινή πρόσβαση σε ένα πλήκτρο.",
+          "Καλέστε νέους κατοίκους στην εφαρμογή."
+        ]
+      },
       "building": {
         "tag": "Για τα κατοικημένα κτίρια",
-        "headline": "Για κτίρια διαμερίσματος, πόρτες λόμπι ή κοινές γκαράζ.",
+        "headline": "Για μεσαίου μεγέθους πολυκατοικίες, πόρτες εισόδου ή κοινόχρηστα γκαράζ.",
         "audience": "Οι ένοικοι ανοίγουν την είσοδο ή το γκαράζ με ένα άγγιγμα ή αυτόματα με το κινητό στην τσέπη. Πληρώνετε μία φορά ανά σύστημα, χωρίς κάρτα SIM και χωρίς επιβάρυνση των ενοίκων.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Σας επιτρέπει να εισέλθετε αυτόματα με το τηλέφωνό σας στην τσέπη σας.",
+          "Αφήστε τους επισκέπτες και τους κουριέρους να εισέλθουν χωρίς να μοιράζονται τον κωδικό intercom του κτιρίου.",
+          "Στείλτε στους επισκέπτες και τους courier ένα σύνδεσμο με διευθύνσεις και προσωρινή πρόσβαση σε ένα πλήκτρο.",
+          "Καλέστε νέους κατοίκους στην εφαρμογή."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Για μεγάλα κτίρια και συγκροτήματα",
+        "headline": "Για μεγάλα κτίρια, πύργους κατοικιών ή οικιστικά συγκροτήματα.",
+        "audience": "Ακόμη και σε πύργο με εκατοντάδες διαμερίσματα, κάθε ένοικος ανοίγει την είσοδο ή το γκαράζ με ένα άγγιγμα ή αυτόματα με το κινητό στην τσέπη. Πληρώνετε μία φορά ανά σύστημα, χωρίς κάρτα SIM και χωρίς επιβάρυνση των ενοίκων.",
         "localOpening": true,
         "benefits": [
           "Auto Open Σας επιτρέπει να εισέλθετε αυτόματα με το τηλέφωνό σας στην τσέπη σας.",
@@ -7502,7 +8126,7 @@
         "Μια εφαρμογή",
         "Όλες οι εισόδους σας."
       ],
-      "products": "6 Προϊόντα",
+      "products": "9 προϊόντα",
       "view": "Λεπτομέρειες προϊόντος",
       "moreDetails": "Περισσότερες λεπτομέρειες",
       "addToCart": "Προσθήκη στο καλάθι",
@@ -7583,6 +8207,7 @@
       "slideLine": "Σχεδιασμός γραμμής",
       "linesHeading": "Σημεία προϊόντων",
       "shuttersEyebrow": "Για επιχειρηματικούς σκαλοπάτια",
+      "buildingsEyebrow": "Για κτίρια",
       "benefitsLabel": "Υψηλός",
       "shutterSpecs": [
         [
@@ -7668,7 +8293,7 @@
         "Διαχείριση γεγονότων και αυτοματισμού"
       ],
       "catalogTitle": "Κατάστημα WIFIGATE | Έξυπνοι ελεγκτές πρόσβασης",
-      "catalogDescription": "Εξερευνήστε τις έξι γραμμές προϊόντων WIFIGATE: ιδιωτικά σπίτια, κατοικημένα κτίρια, περιορισμένα δωμάτια, γραφεία, σύντομες διαμονή και εμπορικά σκάφη. Προσθέστε τα στο καλάθι σας και στείλτε την παραγγελία σας WhatsApp.",
+      "catalogDescription": "Εξερευνήστε τις εννέα σειρές προϊόντων WIFIGATE: ιδιωτικές κατοικίες, πολυκατοικίες σε τρία μεγέθη, χώροι περιορισμένης πρόσβασης, γραφεία, βραχυχρόνια μίσθωση, γενική χρήση και ρολά καταστημάτων. Προσθέστε τα στο καλάθι και στείλτε την παραγγελία σας μέσω WhatsApp.",
       "breadcrumb": "Μπρετκρούμπ",
       "productTitle": "Κατάστημα WIFIGATE",
       "cart": {
@@ -7713,10 +8338,34 @@
           "Plătiți o dată; o abonamentă este opțională."
         ]
       },
+      "buildingSmall": {
+        "tag": "Pentru clădiri rezidențiale mici",
+        "headline": "Pentru blocuri mici, uși de intrare sau porți de parcare.",
+        "audience": "Fiecare locatar poate deschide ușa de la intrare sau poarta parcării cu o atingere ori automat, cu telefonul în buzunar. Plătești o singură dată pentru fiecare sistem, fără cartelă SIM și fără costuri pentru locatari.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Vă permite să intrați automat cu telefonul în buzunar.",
+          "Lasă oaspeții și curierii să intre fără a împărtăși codul intercom al clădirii.",
+          "Trimiteți oaspeților și curierilor un link cu direcții și acces temporar într-un singur clic.",
+          "Invitați noii rezidenți în aplicație."
+        ]
+      },
       "building": {
         "tag": "Pentru clădirile rezidențiale",
-        "headline": "Pentru clădiri de apartamente, uși de lobby sau garaje partajate.",
+        "headline": "Pentru blocuri de apartamente de dimensiuni medii, uși de hol sau garaje comune.",
         "audience": "Locatarii pot deschide ușa de la intrare sau poarta garajului cu o atingere ori automat, cu telefonul în buzunar. Plătești o singură dată pentru fiecare sistem, fără cartelă SIM și fără costuri pentru locatari.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Vă permite să intrați automat cu telefonul în buzunar.",
+          "Lasă oaspeții și curierii să intre fără a împărtăși codul intercom al clădirii.",
+          "Trimiteți oaspeților și curierilor un link cu direcții și acces temporar într-un singur clic.",
+          "Invitați noii rezidenți în aplicație."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Pentru clădiri mari și ansambluri",
+        "headline": "Pentru clădiri mari, turnuri rezidențiale sau ansambluri rezidențiale.",
+        "audience": "Chiar și într-un turn cu sute de apartamente, fiecare locatar poate deschide ușa de la intrare sau poarta garajului cu o atingere ori automat, cu telefonul în buzunar. Plătești o singură dată pentru fiecare sistem, fără cartelă SIM și fără costuri pentru locatari.",
         "localOpening": true,
         "benefits": [
           "Auto Open Vă permite să intrați automat cu telefonul în buzunar.",
@@ -7810,7 +8459,7 @@
         "O aplicație",
         "Toate intrările tale."
       ],
-      "products": "6 Produsele",
+      "products": "9 produse",
       "view": "Detalii despre produs",
       "moreDetails": "Mai multe detalii",
       "addToCart": "Adaugă în coș",
@@ -7891,6 +8540,7 @@
       "slideLine": "Designul liniilor",
       "linesHeading": "Linia de produs",
       "shuttersEyebrow": "Pentru business roller închiriere",
+      "buildingsEyebrow": "Pentru clădiri",
       "benefitsLabel": "Înălțime",
       "shutterSpecs": [
         [
@@ -7976,7 +8626,7 @@
         "Gestionarea evenimentelor și a automatizărilor"
       ],
       "catalogTitle": "Magazin WIFIGATE | Controlere inteligente de acces",
-      "catalogDescription": "Explorați cele șase linii de produse WIFIGATE: case private, clădiri rezidențiale, camere restricționate, birouri, stații scurte și închisori de rulouri de afaceri. Adăugaţi-le în carcasă şi trimiteţi comanda WhatsApp.",
+      "catalogDescription": "Descoperă cele nouă linii de produse WIFIGATE: case private, clădiri rezidențiale în trei dimensiuni, încăperi cu acces restricționat, birouri, cazare pe termen scurt, utilizare generală și rulouri pentru afaceri. Adaugă-le în coș și trimite comanda pe WhatsApp.",
       "breadcrumb": "Breadcrumbă",
       "productTitle": "Magazin WIFIGATE",
       "cart": {
@@ -8021,10 +8671,34 @@
           "Plaćanje jednom; pretplata je opcionalna."
         ]
       },
+      "buildingSmall": {
+        "tag": "Za manje stambene zgrade",
+        "headline": "Za manje stambene zgrade, ulazna vrata ili vrata parkirališta.",
+        "audience": "Svaki stanar može otvoriti ulazna vrata ili vrata parkirališta dodirom, odnosno automatski dok mu je telefon u džepu. Plaća se jednom po sustavu, bez SIM kartice i bez troška za stanare.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open omogućuje vam da automatski uđete sa svojim telefonom u džep.",
+          "Pustite goste i kuririma da uđu bez dijeljenja interkom koda zgrade.",
+          "Pošaljite gostima i kuririma link s smjernicama i privremenim pristupom u jednom kliku.",
+          "Pozivajte nove stanovnike u aplikaciji."
+        ]
+      },
       "building": {
         "tag": "Za stambene zgrade",
-        "headline": "Za stanove, lobijske vrata ili zajedničke garaže.",
+        "headline": "Za stambene zgrade srednje veličine, ulazna vrata ili zajedničke garaže.",
         "audience": "Stanari mogu otvoriti ulazna ili garažna vrata dodirom, odnosno automatski dok im je telefon u džepu. Plaća se jednom po sustavu, bez SIM kartice i bez troška za stanare.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open omogućuje vam da automatski uđete sa svojim telefonom u džep.",
+          "Pustite goste i kuririma da uđu bez dijeljenja interkom koda zgrade.",
+          "Pošaljite gostima i kuririma link s smjernicama i privremenim pristupom u jednom kliku.",
+          "Pozivajte nove stanovnike u aplikaciji."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Za velike zgrade i stambene komplekse",
+        "headline": "Za velike zgrade, stambene nebodere ili stambene komplekse.",
+        "audience": "Čak i u neboderu sa stotinama stanova svaki stanar može otvoriti ulazna ili garažna vrata dodirom, odnosno automatski dok mu je telefon u džepu. Plaća se jednom po sustavu, bez SIM kartice i bez troška za stanare.",
         "localOpening": true,
         "benefits": [
           "Auto Open omogućuje vam da automatski uđete sa svojim telefonom u džep.",
@@ -8118,7 +8792,7 @@
         "Jedna aplikacija",
         "Sve vaše ulaznice."
       ],
-      "products": "6 Proizvodi",
+      "products": "9 proizvoda",
       "view": "Detalji proizvoda",
       "moreDetails": "Više detalja",
       "addToCart": "Dodaj u košaricu",
@@ -8199,6 +8873,7 @@
       "slideLine": "Line dizajn",
       "linesHeading": "Proizvodne linije",
       "shuttersEyebrow": "Za poslovne roller zatvaranje",
+      "buildingsEyebrow": "Za zgrade",
       "benefitsLabel": "Visoki",
       "shutterSpecs": [
         [
@@ -8284,7 +8959,7 @@
         "Upravljanje događajima i automatizacijama"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni kontroleri pristupa",
-      "catalogDescription": "Istražite šest WIFIGATE proizvodnih linija: privatne kuće, stambene zgrade, ograničene sobe, urede, kratke boravke i poslovne zamke za ručnike. Dodajte ih u svoj koš i pošaljite svoj narudžbinu na WhatsApp.",
+      "catalogDescription": "Istražite devet WIFIGATE linija proizvoda: obiteljske kuće, stambene zgrade u tri veličine, prostorije s ograničenim pristupom, urede, kratkoročni smještaj, opću namjenu i rolo vrata za poslovne prostore. Dodajte ih u košaricu i pošaljite narudžbu putem WhatsAppa.",
       "breadcrumb": "Putanja navigacije",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -8329,10 +9004,34 @@
           "Maksu kerran; tilaus on valinnaista."
         ]
       },
+      "buildingSmall": {
+        "tag": "Pieniin asuinrakennuksiin",
+        "headline": "Pieniin kerrostaloihin, ulko-oviin tai pysäköintialueen portteihin.",
+        "audience": "Jokainen asukas voi avata ulko-oven tai pysäköintialueen portin napauttamalla tai automaattisesti puhelimen pysyessä taskussa. Kertamaksu järjestelmästä, ei SIM-korttia eikä maksuja asukkaille.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Anna puhelimen automaattisesti päästä taskuun.",
+          "Anna vieraat ja kurierit osallistuvat ilman rakennuksen intercom-koodia.",
+          "Lähetä vieraille ja kurierille linkki, jossa on ohjeita ja väliaikainen pääsy yhdellä painikkeella.",
+          "Pyydä uusia asukkaita sovellukseen."
+        ]
+      },
       "building": {
         "tag": "Asuinrakennuksiin",
-        "headline": "Asuntojen rakennuksiin, loobi-oville tai yhteisiin autotalliin.",
+        "headline": "Keskikokoisiin kerrostaloihin, porraskäytävien oviin tai yhteisiin pysäköintihalleihin.",
         "audience": "Asukkaat voivat avata alaoven tai autotallin oven napauttamalla tai automaattisesti puhelimen pysyessä taskussa. Kertamaksu järjestelmästä, ei SIM-korttia eikä maksuja asukkaille.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Anna puhelimen automaattisesti päästä taskuun.",
+          "Anna vieraat ja kurierit osallistuvat ilman rakennuksen intercom-koodia.",
+          "Lähetä vieraille ja kurierille linkki, jossa on ohjeita ja väliaikainen pääsy yhdellä painikkeella.",
+          "Pyydä uusia asukkaita sovellukseen."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Suuriin rakennuksiin ja asuinalueisiin",
+        "headline": "Suuriin rakennuksiin, asuintorneihin tai asuinkortteleihin.",
+        "audience": "Myös satojen asuntojen tornitalossa jokainen asukas voi avata alaoven tai autotallin oven napauttamalla tai automaattisesti puhelimen pysyessä taskussa. Kertamaksu järjestelmästä, ei SIM-korttia eikä maksuja asukkaille.",
         "localOpening": true,
         "benefits": [
           "Auto Open Anna puhelimen automaattisesti päästä taskuun.",
@@ -8426,7 +9125,7 @@
         "Yksi app",
         "Kaikki sisäänkäynnit"
       ],
-      "products": "6 Tuotteet",
+      "products": "9 tuotetta",
       "view": "Tuote yksityiskohdat",
       "moreDetails": "Lisää yksityiskohtia",
       "addToCart": "Lisää ostoskoriin",
@@ -8507,6 +9206,7 @@
       "slideLine": "Line suunnittelu",
       "linesHeading": "Tuotelinjat",
       "shuttersEyebrow": "Liiketoiminnan rullan sulkeutuminen",
+      "buildingsEyebrow": "Rakennuksiin",
       "benefitsLabel": "Korkeat",
       "shutterSpecs": [
         [
@@ -8592,7 +9292,7 @@
         "Tapahtumien ja automaatioiden hallinta"
       ],
       "catalogTitle": "Kauppa WIFIGATE | Älykkäät kulunohjaimet",
-      "catalogDescription": "Tutustu kuuteen WIFIGATE-tuotelinjaan: yksityisiin taloihin, asuinrakenteisiin, rajoitettuihin huoneisiin, toimistoihin, lyhyen oleskelun ja liiketoiminnan rullalaatikkoihin. Lisää ne kaappiisi ja lähetä tilauksesi WhatsApp.",
+      "catalogDescription": "Tutustu WIFIGATEn yhdeksään tuotelinjaan: omakotitalot, kolmen kokoiset asuinrakennukset, kulunvalvotut tilat, toimistot, lyhytaikainen majoitus, yleiskäyttö ja yritysten rullaovet. Lisää ne ostoskoriin ja lähetä tilaus WhatsAppissa.",
       "breadcrumb": "Breadcrumbin",
       "productTitle": "Kauppa WIFIGATE",
       "cart": {
@@ -8637,10 +9337,34 @@
           "Платете веднъж; абонаментът е опционен."
         ]
       },
+      "buildingSmall": {
+        "tag": "За малки жилищни сгради",
+        "headline": "За малки жилищни сгради, входни врати или портали на паркинги.",
+        "audience": "Всеки живущ може да отвори входната врата или портала на паркинга с едно докосване или автоматично, докато телефонът е в джоба му. Плаща се еднократно за система, без SIM карта и без такса за живущите.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open позволява ви да влезете автоматично с телефона си в джоба си.",
+          "Нека гостите и курьорите да влизат без да споделят кода на интерком на сградата.",
+          "Подайте на гостите и курьорите връзка с насоки и временни достъпи в един натиск.",
+          "Покана за нови жители в приложението."
+        ]
+      },
       "building": {
         "tag": "За жилищни сгради",
-        "headline": "За апартаменти, лоби или паркиране на парки.",
+        "headline": "За жилищни сгради със среден размер, входни врати или общи гаражи.",
         "audience": "Живущите могат да отворят входната или гаражната врата с едно докосване или автоматично, докато телефонът е в джоба им. Плаща се еднократно за система, без SIM карта и без такса за живущите.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open позволява ви да влезете автоматично с телефона си в джоба си.",
+          "Нека гостите и курьорите да влизат без да споделят кода на интерком на сградата.",
+          "Подайте на гостите и курьорите връзка с насоки и временни достъпи в един натиск.",
+          "Покана за нови жители в приложението."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "За големи сгради и комплекси",
+        "headline": "За големи сгради, жилищни кули или жилищни комплекси.",
+        "audience": "Дори в кула със стотици апартаменти всеки живущ може да отвори входната или гаражната врата с едно докосване или автоматично, докато телефонът е в джоба му. Плаща се еднократно за система, без SIM карта и без такса за живущите.",
         "localOpening": true,
         "benefits": [
           "Auto Open позволява ви да влезете автоматично с телефона си в джоба си.",
@@ -8734,7 +9458,7 @@
         "Една приложението.",
         "Всичките ви входни"
       ],
-      "products": "6 Продукти",
+      "products": "9 продукта",
       "view": "Подробности за продукта",
       "moreDetails": "Повече подробности",
       "addToCart": "Добави в количката",
@@ -8815,6 +9539,7 @@
       "slideLine": "Линия дизайн",
       "linesHeading": "Продуктни линии",
       "shuttersEyebrow": "За бизнес ролери за затваряне",
+      "buildingsEyebrow": "За сгради",
       "benefitsLabel": "Увеличение",
       "shutterSpecs": [
         [
@@ -8900,7 +9625,7 @@
         "Управление на събития и автоматизация"
       ],
       "catalogTitle": "Магазин WIFIGATE | Интелигентни контролери за достъп",
-      "catalogDescription": "Разгледайте шестте WIFIGATE продуктови линии: частни домове, жилищни сгради, ограничени стаи, офиси, къси настаняване и бизнес ролери. Добавете ги в колата си и изпратете поръчката си на WhatsApp.",
+      "catalogDescription": "Разгледайте деветте продуктови линии на WIFIGATE: частни домове, жилищни сгради в три размера, помещения с ограничен достъп, офиси, краткосрочно настаняване, обща употреба и ролетни врати за бизнеса. Добавете ги в количката и изпратете поръчката си през WhatsApp.",
       "breadcrumb": "Брадкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -8945,10 +9670,34 @@
           "Плаћајте једном; претплата је опционална."
         ]
       },
+      "buildingSmall": {
+        "tag": "За мање стамбене зграде",
+        "headline": "За мање стамбене зграде, улазна врата или капије паркинга.",
+        "audience": "Сваки станар може да отвори улазна врата или капију паркинга једним додиром, или аутоматски док му је телефон у џепу. Систем се плаћа једном, без SIM картице и без трошкова за станаре.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Омогућава вам да се аутоматски уђете са телефоном у џеп.",
+          "Оставите госте и курјере да уђу без дељења интерком кода зграде.",
+          "Пошаљите госте и курјере линк са упутствима и привременим приступом у једном тапу.",
+          "Позивајте нове становнике у апликацији."
+        ]
+      },
       "building": {
         "tag": "За стамбене зграде",
-        "headline": "За стамбене зграде, лобијске врата или заједничке гараже.",
+        "headline": "За стамбене зграде средње величине, улазна врата или заједничке гараже.",
         "audience": "Станари могу да отворе улазна или гаражна врата једним додиром, или аутоматски док им је телефон у џепу. Систем се плаћа једном, без SIM картице и без трошкова за станаре.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Омогућава вам да се аутоматски уђете са телефоном у џеп.",
+          "Оставите госте и курјере да уђу без дељења интерком кода зграде.",
+          "Пошаљите госте и курјере линк са упутствима и привременим приступом у једном тапу.",
+          "Позивајте нове становнике у апликацији."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "За велике зграде и стамбене комплексе",
+        "headline": "За велике зграде, стамбене куле или стамбене комплексе.",
+        "audience": "Чак и у кули са стотинама станова сваки станар може да отвори улазна или гаражна врата једним додиром, или аутоматски док му је телефон у џепу. Систем се плаћа једном, без SIM картице и без трошкова за станаре.",
         "localOpening": true,
         "benefits": [
           "Auto Open Омогућава вам да се аутоматски уђете са телефоном у џеп.",
@@ -9042,7 +9791,7 @@
         "Једна апликација",
         "Све ваше улазе."
       ],
-      "products": "6 Производи",
+      "products": "9 производа",
       "view": "Детаљи производа",
       "moreDetails": "Више детаља",
       "addToCart": "Додај у корпу",
@@ -9123,6 +9872,7 @@
       "slideLine": "Линија дизајн",
       "linesHeading": "Производне линије",
       "shuttersEyebrow": "Za poslovne roller zatvaranje",
+      "buildingsEyebrow": "За зграде",
       "benefitsLabel": "нагласак",
       "shutterSpecs": [
         [
@@ -9208,7 +9958,7 @@
         "Управљање догађајима и аутоматизацијама"
       ],
       "catalogTitle": "Продавница WIFIGATE | Паметни контролери приступа",
-      "catalogDescription": "Истражите шест WIFIGATE линија производа: приватне куће, стамбене зграде, ограничене собе, канцеларије, кратке бораве и пословне ролере. Додајте их у вашу торбу и пошаљите своју наруџбину на WhatsApp.",
+      "catalogDescription": "Истражите девет WIFIGATE линија производа: приватне куће, стамбене зграде у три величине, просторије са ограниченим приступом, канцеларије, краткорочни смештај, општу намену и ролетне за пословне просторе. Додајте их у корпу и пошаљите поруџбину преко WhatsApp-а.",
       "breadcrumb": "Путања навигације",
       "productTitle": "Продавница WIFIGATE",
       "cart": {
@@ -9253,10 +10003,34 @@
           "Platíte raz, predplatné je voľné."
         ]
       },
+      "buildingSmall": {
+        "tag": "Pre menšie bytové domy",
+        "headline": "Pre menšie bytové domy, vchodové dvere alebo vjazdové brány.",
+        "audience": "Každý obyvateľ môže otvoriť vchodové dvere alebo vjazdovú bránu dotykom či automaticky s telefónom vo vrecku. Za systém zaplatíte raz. Netreba SIM kartu a obyvatelia nič neplatia.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Umožňuje vám automaticky vstúpiť so svojím telefónom do vrecka.",
+          "Nechajte hostí a kurierov vziať bez zdieľania intercom kódu budovy.",
+          "Poslať hostí a kurierov odkaz s smermi a dočasný prístup v jednom tlačidle.",
+          "Pozývame nových obyvateľov do aplikácie."
+        ]
+      },
       "building": {
         "tag": "pre obytné budovy",
-        "headline": "Pre bytové budovy, lobby dvere alebo zdieľané garáže.",
+        "headline": "Pre stredne veľké bytové domy, vchodové dvere alebo spoločné garáže.",
         "audience": "Obyvatelia môžu otvoriť vstupné dvere alebo garážovú bránu dotykom či automaticky s telefónom vo vrecku. Za systém zaplatíte raz. Netreba SIM kartu a obyvatelia nič neplatia.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Umožňuje vám automaticky vstúpiť so svojím telefónom do vrecka.",
+          "Nechajte hostí a kurierov vziať bez zdieľania intercom kódu budovy.",
+          "Poslať hostí a kurierov odkaz s smermi a dočasný prístup v jednom tlačidle.",
+          "Pozývame nových obyvateľov do aplikácie."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Pre veľké budovy a obytné komplexy",
+        "headline": "Pre veľké budovy, obytné veže alebo obytné komplexy.",
+        "audience": "Aj vo vežovom dome so stovkami bytov môže každý obyvateľ otvoriť vstupné dvere alebo garážovú bránu dotykom či automaticky s telefónom vo vrecku. Za systém zaplatíte raz. Netreba SIM kartu a obyvatelia nič neplatia.",
         "localOpening": true,
         "benefits": [
           "Auto Open Umožňuje vám automaticky vstúpiť so svojím telefónom do vrecka.",
@@ -9350,7 +10124,7 @@
         "Jedna aplikácia",
         "Všetky vaše vstupy."
       ],
-      "products": "6 Výrobky",
+      "products": "9 produktov",
       "view": "Podrobnosti o produkte",
       "moreDetails": "Viac detailov",
       "addToCart": "Pridať do košíka",
@@ -9431,6 +10205,7 @@
       "slideLine": "Line dizajn",
       "linesHeading": "produktové linky",
       "shuttersEyebrow": "Pre obchodné rollerové zámky",
+      "buildingsEyebrow": "Pre budovy",
       "benefitsLabel": "Vysoké",
       "shutterSpecs": [
         [
@@ -9516,7 +10291,7 @@
         "Správa udalostí a automatizácie"
       ],
       "catalogTitle": "Obchod WIFIGATE | Inteligentné jednotky na riadenie prístupu",
-      "catalogDescription": "Preskúmajte šesť produktových línií WIFIGATE: súkromné domy, obytné budovy, obmedzené izby, kancelárie, krátke pobyty a obchodné rolety. Pridajte ich do košíka a pošlite si objednávku WhatsApp.",
+      "catalogDescription": "Preskúmajte deväť produktových radov WIFIGATE: rodinné domy, bytové domy v troch veľkostiach, miestnosti s obmedzeným prístupom, kancelárie, krátkodobé ubytovanie, všeobecné použitie a rolety pre firmy. Pridajte ich do košíka a pošlite objednávku cez WhatsApp.",
       "breadcrumb": "Breadkrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -9561,10 +10336,34 @@
           "Plačajte enkrat; naročnina je opcijska."
         ]
       },
+      "buildingSmall": {
+        "tag": "Za manjše stanovanjske stavbe",
+        "headline": "Za manjše stanovanjske stavbe, vhodna vrata ali vrata parkirišč.",
+        "audience": "Vsak stanovalec lahko odpre vhodna vrata ali vrata parkirišča z dotikom ali samodejno, ko je telefon v žepu. Plačilo je enkratno za vsak sistem, brez kartice SIM in brez stroškov za stanovalce.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open vam omogoča, da samodejno vstopite s telefonom v žep.",
+          "Pustite goste in kurirje, ne da bi delili interkom kodo stavbe.",
+          "Gostom in kurirjem pošljite povezavo z naslovi in začasnim dostopom v enem tipku.",
+          "V aplikacijo povabite nove prebivalce."
+        ]
+      },
       "building": {
         "tag": "Za stanovanjske stavbe",
-        "headline": "Za stanovanjske stavbe, lobijske vrata ali skupne garaže.",
+        "headline": "Za srednje velike stanovanjske stavbe, vhodna vrata ali skupne garaže.",
         "audience": "Stanovalci lahko odprejo vhodna ali garažna vrata z dotikom ali samodejno, ko je telefon v žepu. Plačilo je enkratno za vsak sistem, brez kartice SIM in brez stroškov za stanovalce.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open vam omogoča, da samodejno vstopite s telefonom v žep.",
+          "Pustite goste in kurirje, ne da bi delili interkom kodo stavbe.",
+          "Gostom in kurirjem pošljite povezavo z naslovi in začasnim dostopom v enem tipku.",
+          "V aplikacijo povabite nove prebivalce."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Za velike stavbe in stanovanjske komplekse",
+        "headline": "Za velike stavbe, stanovanjske stolpnice ali stanovanjske komplekse.",
+        "audience": "Tudi v stolpnici s stotinami stanovanj lahko vsak stanovalec odpre vhodna ali garažna vrata z dotikom ali samodejno, ko je telefon v žepu. Plačilo je enkratno za vsak sistem, brez kartice SIM in brez stroškov za stanovalce.",
         "localOpening": true,
         "benefits": [
           "Auto Open vam omogoča, da samodejno vstopite s telefonom v žep.",
@@ -9658,7 +10457,7 @@
         "Enega od aplikacij.",
         "Vsi vaši vstopniki."
       ],
-      "products": "6 Izdelki",
+      "products": "9 izdelkov",
       "view": "Podrobnosti o izdelku",
       "moreDetails": "Več podrobnosti",
       "addToCart": "Dodaj v košarico",
@@ -9739,6 +10538,7 @@
       "slideLine": "Line oblikovanje",
       "linesHeading": "linije izdelkov",
       "shuttersEyebrow": "Za poslovne rollerje",
+      "buildingsEyebrow": "Za stavbe",
       "benefitsLabel": "Vrhunec",
       "shutterSpecs": [
         [
@@ -9824,7 +10624,7 @@
         "Upravljanje dogodkov in avtomatizacije"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni krmilniki dostopa",
-      "catalogDescription": "Raziskujte šest WIFIGATE proizvodnih linij: zasebne hiše, stanovanjske zgradbe, omejene sobe, pisarne, kratke nastanitve in poslovne obrti. Dodajte jih v vašo kočo in pošljite naročilo na WhatsApp.",
+      "catalogDescription": "Raziščite devet linij izdelkov WIFIGATE: zasebne hiše, stanovanjske stavbe v treh velikostih, prostori z omejenim dostopom, pisarne, kratkoročne nastanitve, splošna raba in rolo vrata za podjetja. Dodajte jih v košarico in naročilo pošljite prek WhatsAppa.",
       "breadcrumb": "Navigacijska pot",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -9869,10 +10669,34 @@
           "Bayar sekali; langganan adalah opsi."
         ]
       },
+      "buildingSmall": {
+        "tag": "Untuk gedung hunian kecil",
+        "headline": "Untuk gedung apartemen kecil, pintu masuk, atau gerbang parkir.",
+        "audience": "Setiap penghuni dapat membuka pintu masuk atau gerbang parkir dengan satu ketukan, atau secara otomatis saat ponsel masih di saku. Pembayaran satu kali per sistem, tanpa kartu SIM dan tanpa biaya bagi penghuni.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Biarkan Anda masuk secara otomatis dengan ponsel Anda di tas Anda.",
+          "Biarkan tamu dan kurier masuk tanpa berbagi kode intercom bangunan.",
+          "Hantar tamu dan kurier link dengan arah dan akses sementara dalam satu tombol.",
+          "Mengundang warga baru ke aplikasi."
+        ]
+      },
       "building": {
         "tag": "Untuk bangunan perumahan",
-        "headline": "Untuk bangunan apartemen, pintu lobi atau garaj bersama.",
+        "headline": "Untuk gedung apartemen berukuran sedang, pintu lobi, atau garasi bersama.",
         "audience": "Penghuni dapat membuka pintu lobi atau garasi dengan satu ketukan, atau secara otomatis saat ponsel masih di saku. Pembayaran satu kali per sistem, tanpa kartu SIM dan tanpa biaya bagi penghuni.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Biarkan Anda masuk secara otomatis dengan ponsel Anda di tas Anda.",
+          "Biarkan tamu dan kurier masuk tanpa berbagi kode intercom bangunan.",
+          "Hantar tamu dan kurier link dengan arah dan akses sementara dalam satu tombol.",
+          "Mengundang warga baru ke aplikasi."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Untuk gedung besar dan kompleks hunian",
+        "headline": "Untuk gedung besar, menara hunian, atau kompleks hunian.",
+        "audience": "Bahkan di menara dengan ratusan unit apartemen, setiap penghuni dapat membuka pintu lobi atau garasi dengan satu ketukan, atau secara otomatis saat ponsel masih di saku. Pembayaran satu kali per sistem, tanpa kartu SIM dan tanpa biaya bagi penghuni.",
         "localOpening": true,
         "benefits": [
           "Auto Open Biarkan Anda masuk secara otomatis dengan ponsel Anda di tas Anda.",
@@ -9966,7 +10790,7 @@
         "Satu aplikasi",
         "Semua entri Anda."
       ],
-      "products": "6 Produk yang",
+      "products": "9 produk",
       "view": "Detail Produk",
       "moreDetails": "Lebih detail",
       "addToCart": "Masukkan ke keranjang",
@@ -10047,6 +10871,7 @@
       "slideLine": "Desain Line",
       "linesHeading": "Produk garis",
       "shuttersEyebrow": "Untuk bisnis roller shutters",
+      "buildingsEyebrow": "Untuk gedung",
       "benefitsLabel": "Meningkatkan",
       "shutterSpecs": [
         [
@@ -10132,7 +10957,7 @@
         "Mengelola acara dan otomatisasi"
       ],
       "catalogTitle": "Toko WIFIGATE | Pengontrol akses pintar",
-      "catalogDescription": "Mengeksplorasi enam baris produk WIFIGATE: rumah pribadi, bangunan perumahan, kamar terbatas, kantor, penginapan singkat dan penghalang roller bisnis. Kemudian masukkanlah mereka ke dalam keranjangmu dan kirimkan pesananmu ke WhatsApp.",
+      "catalogDescription": "Jelajahi sembilan lini produk WIFIGATE: rumah pribadi, gedung hunian dalam tiga ukuran, ruangan dengan akses terbatas, kantor, penginapan jangka pendek, penggunaan umum, dan rolling door untuk bisnis. Masukkan ke keranjang dan kirim pesanan Anda melalui WhatsApp.",
       "breadcrumb": "Jejak navigasi",
       "productTitle": "Toko WIFIGATE",
       "cart": {
@@ -10177,10 +11002,34 @@
           "การชําระเงินครั้งเดียว; การสมัครสมาชิกเป็นตัวเลือก"
         ]
       },
+      "buildingSmall": {
+        "tag": "สำหรับอาคารที่พักอาศัยขนาดเล็ก",
+        "headline": "สำหรับอาคารอพาร์ตเมนต์ขนาดเล็ก ประตูทางเข้า หรือประตูลานจอดรถ",
+        "audience": "ผู้อยู่อาศัยทุกคนเปิดประตูทางเข้าหรือประตูลานจอดรถได้ด้วยการแตะ หรือให้เปิดอัตโนมัติขณะที่โทรศัพท์ยังอยู่ในกระเป๋า จ่ายครั้งเดียวต่อระบบ ไม่ต้องใช้ซิมและไม่มีค่าใช้จ่ายสำหรับผู้อยู่อาศัย",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open ให้คุณเข้าสู่ระบบโดยอัตโนมัติด้วยโทรศัพท์ของคุณในกระเป๋าของคุณ",
+          "ให้ผู้เข้าพักและผู้เข้าร่วมโดยไม่ต้องแบ่งปันรหัส intercom ของอาคาร",
+          "ส่งให้ผู้เข้าชมและผู้เข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วม",
+          "ยินดีต้อนรับผู้เข้าพักใหม่ลงในแอป"
+        ]
+      },
       "building": {
         "tag": "สําหรับอาคารที่อยู่อาศัย",
-        "headline": "สําหรับอาคารอพาร์ทเมนท์ประตูลบหรือรถบรรทุกที่แบ่งปัน",
+        "headline": "สำหรับอาคารอพาร์ตเมนต์ขนาดกลาง ประตูล็อบบี้ หรือที่จอดรถส่วนกลาง",
         "audience": "ผู้อยู่อาศัยเปิดประตูโถงอาคารหรือประตูโรงรถได้ด้วยการแตะ หรือให้เปิดอัตโนมัติขณะที่โทรศัพท์ยังอยู่ในกระเป๋า จ่ายครั้งเดียวต่อระบบ ไม่ต้องใช้ซิมและไม่มีค่าใช้จ่ายสำหรับผู้อยู่อาศัย",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open ให้คุณเข้าสู่ระบบโดยอัตโนมัติด้วยโทรศัพท์ของคุณในกระเป๋าของคุณ",
+          "ให้ผู้เข้าพักและผู้เข้าร่วมโดยไม่ต้องแบ่งปันรหัส intercom ของอาคาร",
+          "ส่งให้ผู้เข้าชมและผู้เข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วมการเข้าร่วม",
+          "ยินดีต้อนรับผู้เข้าพักใหม่ลงในแอป"
+        ]
+      },
+      "buildingLarge": {
+        "tag": "สำหรับอาคารขนาดใหญ่และโครงการที่พักอาศัย",
+        "headline": "สำหรับอาคารขนาดใหญ่ อาคารที่พักอาศัยสูง หรือโครงการที่พักอาศัย",
+        "audience": "แม้ในอาคารสูงที่มีหลายร้อยห้อง ผู้อยู่อาศัยทุกคนก็เปิดประตูโถงอาคารหรือประตูโรงรถได้ด้วยการแตะ หรือให้เปิดอัตโนมัติขณะที่โทรศัพท์ยังอยู่ในกระเป๋า จ่ายครั้งเดียวต่อระบบ ไม่ต้องใช้ซิมและไม่มีค่าใช้จ่ายสำหรับผู้อยู่อาศัย",
         "localOpening": true,
         "benefits": [
           "Auto Open ให้คุณเข้าสู่ระบบโดยอัตโนมัติด้วยโทรศัพท์ของคุณในกระเป๋าของคุณ",
@@ -10274,7 +11123,7 @@
         "แอป",
         "ทั้งหมดการเข้า"
       ],
-      "products": "6 ผลิตภัณฑ์",
+      "products": "9 ผลิตภัณฑ์",
       "view": "รายละเอียดผลิตภัณฑ์",
       "moreDetails": "รายละเอียดเพิ่มเติม",
       "addToCart": "เพิ่มลงตะกร้า",
@@ -10355,6 +11204,7 @@
       "slideLine": "การออกแบบสาย",
       "linesHeading": "สายผลิตภัณฑ์",
       "shuttersEyebrow": "สําหรับธุรกิจ Roller ปิด",
+      "buildingsEyebrow": "สำหรับอาคาร",
       "benefitsLabel": "ความสูง",
       "shutterSpecs": [
         [
@@ -10440,7 +11290,7 @@
         "การจัดการเหตุการณ์และอัตโนมัติ"
       ],
       "catalogTitle": "ร้านค้า WIFIGATE | ตัวควบคุมการเข้าออกอัจฉริยะ",
-      "catalogDescription": "ค้นหาหกสายผลิตภัณฑ์ WIFIGATE: บ้านส่วนตัวอาคารที่อยู่อาศัยห้องที่ จํากัด ออฟฟิศที่พักสั้นและร้านค้าธุรกิจ เพิ่มพวกเขาไปยังถุงของคุณและส่งคําสั่งซื้อของคุณ WhatsApp.",
+      "catalogDescription": "สำรวจผลิตภัณฑ์ WIFIGATE ทั้งเก้าสาย: บ้านส่วนตัว อาคารที่พักอาศัยสามขนาด ห้องที่จำกัดการเข้าถึง สำนักงาน ที่พักระยะสั้น การใช้งานทั่วไป และประตูม้วนสำหรับธุรกิจ เพิ่มลงในตะกร้าแล้วส่งคำสั่งซื้อทาง WhatsApp",
       "breadcrumb": "บราเรด",
       "productTitle": "ร้านค้า WIFIGATE",
       "cart": {
@@ -10485,10 +11335,34 @@
           "Thanh toán một lần; đăng ký là tùy chọn."
         ]
       },
+      "buildingSmall": {
+        "tag": "Dành cho tòa nhà dân cư nhỏ",
+        "headline": "Dành cho tòa chung cư nhỏ, cửa ra vào hoặc cổng bãi đỗ xe.",
+        "audience": "Mỗi cư dân có thể mở cửa ra vào hoặc cổng bãi đỗ xe chỉ với một lần chạm, hoặc mở tự động khi điện thoại vẫn ở trong túi. Chỉ thanh toán một lần cho mỗi hệ thống, không cần SIM và không thu phí cư dân.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open cho phép bạn tự động nhập với điện thoại của bạn trong túi của bạn.",
+          "Hãy để khách và người tham gia vào mà không chia sẻ mã intercom của tòa nhà.",
+          "Gửi khách và người đi du lịch một liên kết với các hướng dẫn và truy cập tạm thời trong một nút.",
+          "mời người dân mới vào ứng dụng."
+        ]
+      },
       "building": {
         "tag": "Đối với các tòa nhà cư trú",
-        "headline": "Đối với các tòa nhà căn hộ, cửa phòng khách hoặc các nhà xe chung.",
+        "headline": "Dành cho tòa chung cư quy mô vừa, cửa sảnh hoặc nhà xe chung.",
         "audience": "Cư dân có thể mở cửa sảnh hoặc cổng nhà xe chỉ với một lần chạm, hoặc mở tự động khi điện thoại vẫn ở trong túi. Chỉ thanh toán một lần cho mỗi hệ thống, không cần SIM và không thu phí cư dân.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open cho phép bạn tự động nhập với điện thoại của bạn trong túi của bạn.",
+          "Hãy để khách và người tham gia vào mà không chia sẻ mã intercom của tòa nhà.",
+          "Gửi khách và người đi du lịch một liên kết với các hướng dẫn và truy cập tạm thời trong một nút.",
+          "mời người dân mới vào ứng dụng."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Dành cho tòa nhà lớn và khu dân cư",
+        "headline": "Dành cho tòa nhà lớn, tòa tháp dân cư hoặc khu dân cư phức hợp.",
+        "audience": "Ngay cả trong tòa tháp có hàng trăm căn hộ, mỗi cư dân có thể mở cửa sảnh hoặc cổng nhà xe chỉ với một lần chạm, hoặc mở tự động khi điện thoại vẫn ở trong túi. Chỉ thanh toán một lần cho mỗi hệ thống, không cần SIM và không thu phí cư dân.",
         "localOpening": true,
         "benefits": [
           "Auto Open cho phép bạn tự động nhập với điện thoại của bạn trong túi của bạn.",
@@ -10582,7 +11456,7 @@
         "Một ứng dụng.",
         "Tất cả các bước vào"
       ],
-      "products": "6 Sản phẩm",
+      "products": "9 sản phẩm",
       "view": "Thông tin sản phẩm",
       "moreDetails": "thêm chi tiết",
       "addToCart": "Thêm vào giỏ hàng",
@@ -10663,6 +11537,7 @@
       "slideLine": "Line Thiết kế",
       "linesHeading": "dòng sản phẩm",
       "shuttersEyebrow": "Đối với doanh nghiệp roller shutters",
+      "buildingsEyebrow": "Dành cho tòa nhà",
       "benefitsLabel": "Điểm nổi bật",
       "shutterSpecs": [
         [
@@ -10748,7 +11623,7 @@
         "Quản lý sự kiện và tự động hóa"
       ],
       "catalogTitle": "Cửa hàng WIFIGATE | Bộ điều khiển ra vào thông minh",
-      "catalogDescription": "Khám phá sáu dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà cư trú, phòng bị hạn chế, văn phòng, chỗ nghỉ ngắn và cửa sổ bánh xe kinh doanh. Hãy thêm chúng vào chiếc xe của bạn và gửi đơn hàng của bạn vào WhatsApp.",
+      "catalogDescription": "Khám phá chín dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà chung cư với ba quy mô, khu vực hạn chế ra vào, văn phòng, chỗ lưu trú ngắn ngày, sử dụng chung và cửa cuốn cho doanh nghiệp. Thêm vào giỏ hàng và gửi đơn hàng qua WhatsApp.",
       "breadcrumb": "Bánh mì",
       "productTitle": "Cửa hàng WIFIGATE",
       "cart": {
@@ -10793,10 +11668,34 @@
           "Bayar sekali; langganan adalah opsional."
         ]
       },
+      "buildingSmall": {
+        "tag": "Untuk bangunan kediaman kecil",
+        "headline": "Untuk bangunan apartmen kecil, pintu masuk atau pintu pagar tempat letak kereta.",
+        "audience": "Setiap penghuni boleh membuka pintu masuk atau pintu pagar tempat letak kereta dengan satu sentuhan, atau secara automatik apabila telefon masih di dalam poket. Bayaran dibuat sekali bagi setiap sistem, tanpa kad SIM dan tanpa caj kepada penghuni.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open membolehkan anda masuk secara automatik dengan telefon anda dalam poket anda.",
+          "Biarkan tetamu dan kurier masuk tanpa berkongsi kod intercom bangunan.",
+          "Hantar tetamu dan kurier pautan dengan arahan dan akses sementara dalam satu tetapan.",
+          "Mengundang penduduk baru ke dalam aplikasi."
+        ]
+      },
       "building": {
         "tag": "untuk bangunan kediaman",
-        "headline": "Untuk bangunan apartmen, pintu lobby atau garaj berkongsi.",
+        "headline": "Untuk bangunan apartmen bersaiz sederhana, pintu lobi atau garaj bersama.",
         "audience": "Penghuni boleh membuka pintu lobi atau garaj dengan satu sentuhan, atau secara automatik apabila telefon masih di dalam poket. Bayaran dibuat sekali bagi setiap sistem, tanpa kad SIM dan tanpa caj kepada penghuni.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open membolehkan anda masuk secara automatik dengan telefon anda dalam poket anda.",
+          "Biarkan tetamu dan kurier masuk tanpa berkongsi kod intercom bangunan.",
+          "Hantar tetamu dan kurier pautan dengan arahan dan akses sementara dalam satu tetapan.",
+          "Mengundang penduduk baru ke dalam aplikasi."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Untuk bangunan besar dan kompleks kediaman",
+        "headline": "Untuk bangunan besar, menara kediaman atau kompleks kediaman.",
+        "audience": "Malah di menara dengan ratusan unit, setiap penghuni boleh membuka pintu lobi atau garaj dengan satu sentuhan, atau secara automatik apabila telefon masih di dalam poket. Bayaran dibuat sekali bagi setiap sistem, tanpa kad SIM dan tanpa caj kepada penghuni.",
         "localOpening": true,
         "benefits": [
           "Auto Open membolehkan anda masuk secara automatik dengan telefon anda dalam poket anda.",
@@ -10890,7 +11789,7 @@
         "satu aplikasi",
         "Semua kemasukan anda."
       ],
-      "products": "6 Produk yang",
+      "products": "9 produk",
       "view": "Maklumat produk",
       "moreDetails": "Lebih banyak butiran",
       "addToCart": "Tambah ke troli",
@@ -10971,6 +11870,7 @@
       "slideLine": "Reka bentuk garis",
       "linesHeading": "Garis produk",
       "shuttersEyebrow": "Untuk perniagaan roller shutters",
+      "buildingsEyebrow": "Untuk bangunan",
       "benefitsLabel": "Meningkatkan",
       "shutterSpecs": [
         [
@@ -11056,7 +11956,7 @@
         "Menguruskan peristiwa dan automatik"
       ],
       "catalogTitle": "Kedai WIFIGATE | Pengawal akses pintar",
-      "catalogDescription": "Menjelajahi enam barisan produk WIFIGATE: rumah peribadi, bangunan kediaman, bilik terhad, pejabat, penginapan pendek dan penghalang roller perniagaan. Kemudian masukkanlah mereka ke dalam keranjang anda dan hantar pesanan anda ke WhatsApp.",
+      "catalogDescription": "Terokai sembilan barisan produk WIFIGATE: rumah persendirian, bangunan kediaman dalam tiga saiz, bilik akses terhad, pejabat, penginapan jangka pendek, kegunaan umum dan pintu gulung untuk perniagaan. Masukkan ke dalam troli dan hantar pesanan anda melalui WhatsApp.",
       "breadcrumb": "Peti sejuk",
       "productTitle": "Kedai WIFIGATE",
       "cart": {
@@ -11101,10 +12001,34 @@
           "Pag-aalis sa isang taon; isang subscription ay optional."
         ]
       },
+      "buildingSmall": {
+        "tag": "Para sa maliliit na residential building",
+        "headline": "Para sa maliliit na apartment building, pangunahing pinto o gate ng paradahan.",
+        "audience": "Puwedeng buksan ng bawat residente ang pangunahing pinto o gate ng paradahan sa isang tap, o awtomatiko habang nasa bulsa ang telepono. Isang bayad lang bawat sistema, walang SIM at walang singil sa mga residente.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Ipinagpuan mo sa iyong telepono sa iyong pocket.",
+          "Mag-aalok ng mga gesto at mga kuryers sa walang pag-aalok ng mga kod ng intercom ng bahay.",
+          "I-send ang mga guests at mga kuryers ang isang link na may mga directions at temporary access sa isang tap.",
+          "Ang mga bagong residente ay mag-invit sa app."
+        ]
+      },
       "building": {
         "tag": "Para sa mga residential building",
-        "headline": "Para sa mga apartment na mga bahay, lobby mga kapo o mga partikular na garaj.",
+        "headline": "Para sa mga katamtamang laking apartment building, pinto ng lobby o shared na garahe.",
         "audience": "Puwedeng buksan ng mga residente ang pinto ng lobby o garahe sa isang tap, o awtomatiko habang nasa bulsa ang telepono. Isang bayad lang bawat sistema, walang SIM at walang singil sa mga residente.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open Ipinagpuan mo sa iyong telepono sa iyong pocket.",
+          "Mag-aalok ng mga gesto at mga kuryers sa walang pag-aalok ng mga kod ng intercom ng bahay.",
+          "I-send ang mga guests at mga kuryers ang isang link na may mga directions at temporary access sa isang tap.",
+          "Ang mga bagong residente ay mag-invit sa app."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Para sa malalaking gusali at complex",
+        "headline": "Para sa malalaking gusali, residential tower o residential complex.",
+        "audience": "Kahit sa tower na may daan-daang unit, puwedeng buksan ng bawat residente ang pinto ng lobby o garahe sa isang tap, o awtomatiko habang nasa bulsa ang telepono. Isang bayad lang bawat sistema, walang SIM at walang singil sa mga residente.",
         "localOpening": true,
         "benefits": [
           "Auto Open Ipinagpuan mo sa iyong telepono sa iyong pocket.",
@@ -11198,7 +12122,7 @@
         "isang app.",
         "lahat ng mga input."
       ],
-      "products": "6 Mga produkto",
+      "products": "9 na produkto",
       "view": "Mga detalye ng produkto",
       "moreDetails": "Mga detalye",
       "addToCart": "Idagdag sa cart",
@@ -11279,6 +12203,7 @@
       "slideLine": "Mga Lines Design",
       "linesHeading": "Mga produkto",
       "shuttersEyebrow": "Para sa mga business roller shutters",
+      "buildingsEyebrow": "Para sa mga gusali",
       "benefitsLabel": "Mga Highlights",
       "shutterSpecs": [
         [
@@ -11364,7 +12289,7 @@
         "Mga Mga Mga Mga Mga Mga Mga Koneksyon at Automation"
       ],
       "catalogTitle": "Tindahan WIFIGATE | Mga smart controller para sa pagpasok",
-      "catalogDescription": "I-explore ang mga WIFIGATE mga line ng produkto: private houses, residential buildings, limitasyon ng mga room, mga office, short stay at business roller shutters. Ikaw ay nag-aalis sa iyong karagdagang at i-send ang iyong order sa WhatsApp.",
+      "catalogDescription": "Tuklasin ang siyam na product line ng WIFIGATE: mga pribadong bahay, mga residential building sa tatlong laki, mga kuwartong may limitadong access, mga opisina, mga short stay, pangkalahatang gamit at mga roller shutter ng negosyo. Idagdag ang mga ito sa cart at ipadala ang iyong order sa WhatsApp.",
       "breadcrumb": "ang Breadcrumb",
       "productTitle": "Tindahan WIFIGATE",
       "cart": {
@@ -11409,10 +12334,34 @@
           "Fizessen egyszer; az előfizetés opcionális."
         ]
       },
+      "buildingSmall": {
+        "tag": "Kisebb lakóépületekhez",
+        "headline": "Kisebb társasházakhoz, bejárati ajtókhoz vagy parkolókapukhoz.",
+        "audience": "Minden lakó egy érintéssel nyithatja a bejárati ajtót vagy a parkolókaput, de a telefon a zsebében is maradhat automatikus nyitáskor. Rendszerenként egyszer kell fizetni, SIM-kártya és lakói díj nélkül.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open A telefon automatikusan bejuthat a zsebébe.",
+          "Hagyja a vendégeket és a kuriereket, anélkül, hogy megosztaná az épület intercom kódját.",
+          "Küldje el a vendégeket és a kuriereket egy linket az irányokkal és az ideiglenes hozzáféréssel egy kattintással.",
+          "Új lakosokat hív az alkalmazásban."
+        ]
+      },
       "building": {
         "tag": "lakóépületekhez",
-        "headline": "A lakóépületek, lobby ajtók vagy közös garázsok esetében.",
+        "headline": "Közepes méretű társasházakhoz, lépcsőházi ajtókhoz vagy közös garázsokhoz.",
         "audience": "A lakók egy érintéssel nyithatják a bejárati ajtót vagy a garázskaput, de a telefon a zsebükben is maradhat automatikus nyitáskor. Rendszerenként egyszer kell fizetni, SIM-kártya és lakói díj nélkül.",
+        "localOpening": true,
+        "benefits": [
+          "Auto Open A telefon automatikusan bejuthat a zsebébe.",
+          "Hagyja a vendégeket és a kuriereket, anélkül, hogy megosztaná az épület intercom kódját.",
+          "Küldje el a vendégeket és a kuriereket egy linket az irányokkal és az ideiglenes hozzáféréssel egy kattintással.",
+          "Új lakosokat hív az alkalmazásban."
+        ]
+      },
+      "buildingLarge": {
+        "tag": "Nagy épületekhez és lakóparkokhoz",
+        "headline": "Nagy épületekhez, lakótornyokhoz vagy lakóparkokhoz.",
+        "audience": "Akár egy több száz lakásos toronyházban is minden lakó egy érintéssel nyithatja a bejárati ajtót vagy a garázskaput, de a telefon a zsebében is maradhat automatikus nyitáskor. Rendszerenként egyszer kell fizetni, SIM-kártya és lakói díj nélkül.",
         "localOpening": true,
         "benefits": [
           "Auto Open A telefon automatikusan bejuthat a zsebébe.",
@@ -11506,7 +12455,7 @@
         "Egy app",
         "Minden bejáratod."
       ],
-      "products": "6 Termékek",
+      "products": "9 termék",
       "view": "Termékrészletek",
       "moreDetails": "További részletek",
       "addToCart": "Kosárba teszem",
@@ -11587,6 +12536,7 @@
       "slideLine": "Line tervezés",
       "linesHeading": "Termékvonal",
       "shuttersEyebrow": "Üzleti roller zárók",
+      "buildingsEyebrow": "Épületekhez",
       "benefitsLabel": "Fokozott",
       "shutterSpecs": [
         [
@@ -11672,7 +12622,7 @@
         "események és automatizálás kezelése"
       ],
       "catalogTitle": "Áruház WIFIGATE | Intelligens beléptetővezérlők",
-      "catalogDescription": "Fedezze fel a hat WIFIGATE termékvonalat: magánlakások, lakóépületek, korlátozott szobák, irodák, rövid tartózkodás és üzleti kerékpárosok. Adja hozzá őket a kocsiban, és küldje el a megrendelést WhatsApp.",
+      "catalogDescription": "Fedezze fel a WIFIGATE kilenc termékcsaládját: családi házak, háromféle méretű lakóépületek, korlátozott hozzáférésű helyiségek, irodák, rövid távú szálláshelyek, általános felhasználás és üzleti redőnyök. Tegye őket a kosárba, és küldje el rendelését WhatsAppon.",
       "breadcrumb": "Navigációs útvonal",
       "productTitle": "Áruház WIFIGATE",
       "cart": {
