@@ -73,8 +73,27 @@
 }
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+/* Three cards share a row on wide screens, two on tablets, one on phones. */
+@media (max-width: 1100px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* In the catalog the cart button keeps its label on one line; when the card
+   is too narrow for both actions, the details link moves below it. */
+.shop-grid .shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.shop-grid .shop-actions__cart,
+.shop-grid .shop-actions__details {
+  flex: 1 0 auto;
+  white-space: nowrap;
 }
 .shop-product-card {
   display: flex;
@@ -233,7 +252,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 24px 26px 26px;
+  padding: 22px 22px 24px;
 }
 .shop-product-card__category {
   margin-block-end: 7px;

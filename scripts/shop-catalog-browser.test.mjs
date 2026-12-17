@@ -299,9 +299,9 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
             if (width === 1440) {
               for (const group of [mainLines, buildings]) {
                 const boxes = await Promise.all(group.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
-                for (let index = 0; index < boxes.length; index += 2) {
-                  if (boxes[index + 1]) assert.ok(Math.abs(boxes[index].y - boxes[index + 1].y) < 2, "Two cards share each desktop row");
-                  if (index > 0) assert.ok(boxes[index].y > boxes[index - 2].y, "Each pair starts a new row");
+                for (let index = 0; index < boxes.length; index += 3) {
+                  for (const next of [index + 1, index + 2]) if (boxes[next]) assert.ok(Math.abs(boxes[index].y - boxes[next].y) < 2, "Three cards share each desktop row");
+                  if (index > 0) assert.ok(boxes[index].y > boxes[index - 3].y, "Each group of three starts a new row");
                 }
               }
             }
