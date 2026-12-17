@@ -46,7 +46,10 @@ preserve `lang` and recheck current membership before loading inventory. Leaving
 an edited tariff through workspace navigation or browser history asks before
 discarding it; identity/access refreshes clear private drafts without a prompt.
 
-Deploy the compatible backend before the frontend. Explicitly assign Pay User
+Deploy the compatible backend before the frontend. Every website checkpoint
+publishes at once (Git workflow in `AGENTS.md`), so frontend code that needs a
+newer backend must work with the deployed backend or stay hidden behind a switch
+until the backend is deployed manually. Explicitly assign Pay User
 access to personal operators; organization membership alone is not that grant.
 No automatic entitlement migration or data backfill is performed. Keep the
 calendar-field preservation code in any server rollback so re-imports do not

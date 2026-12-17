@@ -1,9 +1,8 @@
 # Owner workflow: source cleanup, 30 October 2026
 
 Keep only local and remote `main` and `develop` and one canonical checkout at
-`C:\eats-systems-tech.github.io`. Do not create additional branches or worktrees
-unless the owner changes this direction. Preserve recoverable backups before
-removing old refs or checkouts.
+`C:\eats-systems-tech.github.io`. The Git rules are in the Git workflow section
+below.
 
 Finish independent source replacement before new software or physical-device
 acceptance. The owner deferred those tests in this phase. Preserve product
@@ -31,11 +30,52 @@ QA; a checked documentation Task may close as completed. QA writes test cases
 and results in its own repository using the Requirement URL. Documentary
 readiness is not functional QA approval or release acceptance.
 
-Use the existing `main` and `develop` branches only; do not create a worktree
-or extra branch. Preserve the source-cleanup and deferred-acceptance direction
-above. Work in the canonical checkout at `C:\eats-systems-tech.github.io`,
-review the diff, run document/link validation, and sync to `main` only for the
-requested documentation workflow. Do not deploy runtime changes as part of it.
+Preserve the source-cleanup and deferred-acceptance direction above. Work in
+the canonical checkout on `develop`, review the diff, run document/link
+validation and follow the Git workflow section below. Do not deploy runtime
+changes as part of it.
+
+## Git workflow (owner decisions, consolidated 2026-12-18)
+
+The owner's Git rules for the five WIFIGATE repositories are kept in one place:
+the "Git workflow" section of `C:\wifigate_mobile\AGENTS.md` and the
+step-by-step guide `C:\wifigate_mobile\docs\WIFIGATE_GIT_SYNC.html` (GitHub:
+`EATS-SYSTEMS-TECH/wifigate_mobile`, branch `develop`). They take precedence
+over any other Git or branch wording in this repository. For this repository:
+
+- Work and commit on `develop`. At every checkpoint update `main` to the same
+  commit, so that `main` equals `develop` locally and on GitHub. Leave the
+  checkout on `develop`. Do not create topic branches, worktrees, or copies of
+  checkouts or repositories (scratch or backup).
+- Every push to `main` publishes the public website immediately through GitHub
+  Pages. The owner accepts that and fixes a mistake with another push. Review
+  every file that will be published first; a published private file cannot be
+  taken back.
+- Because every checkpoint publishes, frontend code that needs a backend change
+  not yet deployed must work with the deployed backend or stay hidden behind a
+  switch until the backend is deployed manually. As part of that review,
+  generated site output is committed only after its specification's checks
+  pass.
+- The `maintenance/IP_*.md` specifications record completed rewrite steps.
+  Their wording about keeping `main` or hosting untouched, separate scratch
+  directories or copies kept outside the repository describes the former
+  candidate workflow and is historical; follow this section instead.
+- Pull at the start of work and before every push. The agent performs the
+  pull, merge and push and resolves merge conflicts itself, keeping the changes
+  of both sides and checking the merged result. When both changes cannot be
+  kept, stop and ask the owner. Never force-push, rebase pushed commits or
+  discard another person's work.
+- Make frequent, coherent commits and push all current task changes, including
+  reviewed changes already present when resuming a task. Commits,
+  pushes and the branch updates above need no QA PASS, new QA run or further
+  publication approval, and a push never establishes QA PASS or release
+  approval.
+- Review each diff before pushing for secrets and private evidence; credentials,
+  personal raw evidence and local-only documents stay out of Git.
+- A Git sync never includes firmware flashing, FOTA, store releases or backend
+  runtime deployment.
+- End each sync with the read-only table from
+  `C:\wifigate_mobile\scripts\git-sync-status.ps1`.
 
 ## Owner decision: WIFIGATE Host page and shop offer hidden (1–2 December 2026)
 
