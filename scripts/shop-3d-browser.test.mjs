@@ -14,7 +14,8 @@ const ready = (page) => page.waitForFunction(() => !document.querySelector(".sho
 
 try {
   // The controller lines share the enclosure model; Roller shutter has its own panel.
-  for (const path of ["/he/shop/wifigate-private-home/", "/shop/wifigate-sensitive-area/", "/he/shop/wifigate-work/", "/shop/wifigate-stay/", "/he/shop/wifigate-all/", "/shop/wifigate-building-small/", "/he/shop/wifigate-building/", "/shop/wifigate-building-large/", "/shop/wifigate-roller-shutter/"]) {
+  for (const path of ["/he/shop/wifigate-private-home/", "/shop/wifigate-sensitive-area/", "/he/shop/wifigate-work/", "/shop/wifigate-stay/", "/he/shop/wifigate-all/", "/shop/wifigate-building-small/", "/he/shop/wifigate-building/", "/shop/wifigate-building-large/", "/shop/wifigate-roller-shutter/",
+    "/shop/wifigate-sensitive-area-large/", "/he/shop/wifigate-work-large/", "/shop/wifigate-all-large/", "/he/shop/wifigate-roller-shutter-large/"]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
     const errors = [], bundles = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -24,7 +25,7 @@ try {
     await page.locator("[data-shop-3d]").click();
     await ready(page);
     assert.equal(bundles.length, 1, `${path}: the 3D bundle loads on demand`);
-    assert.equal(new URL(bundles[0]).searchParams.get("v"), "20261217buildings1", `${path}: the page asks for the current 3D bundle`);
+    assert.equal(new URL(bundles[0]).searchParams.get("v"), "20261217large1", `${path}: the page asks for the current 3D bundle`);
     const canvas = page.locator(".shop-3d__canvas");
     assert.equal(await canvas.count(), 1);
     assert.equal(await canvas.getAttribute("tabindex"), "0");

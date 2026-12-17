@@ -9,10 +9,12 @@ const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 // to the team with the reservation.
 // A controller ordered with 433.92MHz remote support is the same product with
 // an "-rf" id: the cart marks it with an asterisk and a note on the item.
-// Sensitive area ships without remotes, and Large building and Roller shutter
-// are sold out, so none of them has the variant.
+// Neither the offline line nor a sold-out product has a remote variant.
 const ENCLOSURE = "/assets/img/shop/wifigate-enclosure.webp";
 const controller = (id, name) => ({ id, name, kind: "controller", max: 50, image: ENCLOSURE });
+const futureController = (id, name, image = ENCLOSURE) => ({
+  ...controller(id, name), image, soldOut: true, futureHardware: "16.1",
+});
 const withRf = (id, name) => [controller(id, name), { ...controller(`${id}${RF_SUFFIX}`, name), base: id, rf: true }];
 export const RF_SUFFIX = "-rf";
 
@@ -20,12 +22,16 @@ export const CART_CATALOG = Object.freeze([
   ...withRf("wifigate-private-home", "WIFIGATE Private home"),
   ...withRf("wifigate-building-small", "WIFIGATE Small building"),
   ...withRf("wifigate-building", "WIFIGATE Building"),
-  { ...controller("wifigate-building-large", "WIFIGATE Large building"), soldOut: true },
+  futureController("wifigate-building-large", "WIFIGATE Large building"),
   controller("wifigate-sensitive-area", "WIFIGATE Sensitive area"),
+  futureController("wifigate-sensitive-area-large", "WIFIGATE Sensitive area Large"),
   ...withRf("wifigate-work", "WIFIGATE Work"),
+  futureController("wifigate-work-large", "WIFIGATE Work Large"),
   ...withRf("wifigate-stay", "WIFIGATE Stay"),
   ...withRf("wifigate-999", "WIFIGATE ALL"),
+  futureController("wifigate-all-large", "WIFIGATE ALL Large"),
   { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", kind: "controller", max: 50, image: "/assets/img/shop/3d/roller-front.webp", soldOut: true },
+  futureController("wifigate-roller-shutter-large", "WIFIGATE Roller shutter Large", "/assets/img/shop/3d/roller-front.webp"),
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
 ]);
@@ -51,7 +57,9 @@ export function normalizeCart(items) {
   for (const item of Array.isArray(items) ? items : []) {
     const product = cartProduct(item?.productId);
     const quantity = Number(item?.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1) continue;
+    // Future hardware is never a cart item, even in a previously saved cookie.
+    // A regular sold-out shutter may still appear in a historical cart.
+    if (!product || product.futureHardware || !Number.isInteger(quantity) || quantity < 1) continue;
     quantities.set(product.id, Math.min(product.max, (quantities.get(product.id) ?? 0) + quantity));
   }
   return CART_CATALOG.filter(({ id }) => quantities.has(id)).map(({ id }) => ({ productId: id, quantity: quantities.get(id) }));

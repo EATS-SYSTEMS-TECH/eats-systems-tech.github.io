@@ -7,10 +7,8 @@ import translations from "./shop-copy.json" with { type: "json" };
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
-// Controller lines share the photos and 3D enclosure. The building lines and
-// Roller shutter each appear in their own section after a divider (`section`
-// and `shutter`); Roller shutter also has its own panel. `code` is the public
-// line mark.
+// Controller lines share the photos and 3D enclosure except for the two
+// shutter models, which have their own panel. `code` is the public line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
 const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
 const BLUE_COVER_ART = {
@@ -37,17 +35,26 @@ const PRODUCT_LIMIT_ICONS = [
   '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
 ];
 
-// In catalog order: the main grid, the buildings section, then Roller shutter.
+// Each family shares its translated content, capabilities and artwork.
+// The Large variants have distinct cart identifiers, line marks and quotas.
+const sensitive = { line: "sensitiveArea", section: "sensitive", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA };
+const work = { line: "work", section: "work", accent: "#0a0a0a", ...CONTROLLER_MEDIA };
+const all = { line: "generic", section: "all", accent: "#3155a6", ...CONTROLLER_MEDIA };
+const shutter = { line: "rollerShutter", section: "shutters", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 };
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
-  { id: "wifigate-sensitive-area", line: "sensitiveArea", code: "SA", name: "WIFIGATE Sensitive area", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA },
-  { id: "wifigate-work", line: "work", code: "WO", name: "WIFIGATE Work", accent: "#0a0a0a", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
-  { id: "wifigate-999", slug: "wifigate-all", line: "generic", code: "ALL", name: "WIFIGATE ALL", accent: "#3155a6", ...CONTROLLER_MEDIA },
   { id: "wifigate-building-small", line: "buildingSmall", code: "BS", name: "WIFIGATE Small building", accent: "#7a5ce6", section: "buildings", ...CONTROLLER_MEDIA },
   { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", section: "buildings", ...CONTROLLER_MEDIA },
   { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Large building", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
-  { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
+  { ...sensitive, id: "wifigate-sensitive-area", code: "SA", name: "WIFIGATE Sensitive area" },
+  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area Large", users: 4950 },
+  { ...work, id: "wifigate-work", code: "WO", name: "WIFIGATE Work" },
+  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work Large", users: 4990 },
+  { ...all, id: "wifigate-999", slug: "wifigate-all", code: "ALL", name: "WIFIGATE ALL" },
+  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL Large", users: 4999 },
+  { ...shutter, id: "wifigate-roller-shutter", code: "RS", name: "WIFIGATE Roller shutter" },
+  { ...shutter, id: "wifigate-roller-shutter-large", code: "RL", name: "WIFIGATE Roller shutter Large", users: 5000 },
 ];
 
 export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) => `shop/${slug}`)];
@@ -176,9 +183,9 @@ const LINES = {
 const COPY = {
   en: {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
-    products: "9 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
+    products: "13 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
-    soldOut: soldOutLabel("en"),
+    soldOut: soldOutLabel("en"), largeHardware: "Designed for the upcoming 16.1 board only.",
     localOpeningBenefit: "Local opening at the entrance does not require cellular service, Wi-Fi, or reception.",
     managerWifi: "For remote control and management through WIFIGATE Manager, connect the system to a Wi-Fi network.",
     imageAlt: "WIFIGATE controller enclosure", overviewAlt: "The WIFIGATE controller beside the WIFIGATE mobile app", shutterAlt: "The WIFIGATE Roller shutter wall panel", shutterMore: "Everything about WIFIGATE for electric roller shutters", rfTitle: "Remote support", rfIntro: "Add RF remotes alongside the app.", rfNone: "Without remote support", rfNoneText: "The system opens from the WIFIGATE app.", rfWith: "With 433.92MHz remote support", rfWithText: "Learns digital RF remotes.", rfDetails: "About remote learning", planTitle: "Choose a plan", planIntro: "The app alone, or browser management too.", planNone: "No subscription fee", planNoneText: "One-time purchase of the controller. Full control from the WIFIGATE app on your phone.", planManager: "With WIFIGATE Manager", planManagerText: "Web control of all your systems, from anywhere in the world.", planHost: "With WIFIGATE Host", planHostText: "Automated guest access management for every booking.", planDetails: "Plan details and prices", zoom: "Enlarge image", zoomClose: "Close", zoomPrevious: "Previous image", zoomNext: "Next image", zoomHint: "Click the image to zoom in", view3d: "3D view", view3dLabel: "Open the 3D view", view3dHint: "Drag or use the arrow keys to rotate · scroll, pinch or +/− to zoom", view3dReset: "Reset view", view3dPhotos: "Photos", view3dPhotosLabel: "Back to the photos", view3dLoading: "Loading the 3D view…", view3dError: "The 3D view is not supported in this browser.", view3dRetry: "The 3D view could not load. Please try again.", view3dModel: "3D model", view3dDimensions: "Dimensions", view3dUnit: "mm", illustration: "Images and the 3D view are for illustration only.",
@@ -197,7 +204,7 @@ const COPY = {
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
     businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Plans for businesses",
     businessIntro: "WIFIGATE For Business plans give you more ways to control and manage the WIFIGATE systems you already have. You can add a plan to your existing systems.",
-    businessNote: "WIFIGATE Sensitive area is not supported by WIFIGATE For Business.",
+    businessNote: "WIFIGATE For Business does not support either Sensitive area model.",
         hostTag: "Guest access automation", hostDescription: "Automated guest access management for every booking: access starts at check-in and expires at checkout, with no keys or codes.",
             hostFeatures: ["Automatic access for every booking", "Access ends on its own at checkout", "Plans from a single property to large portfolios"],
     managerTag: "Organization management", managerShopTag: "Organization or <strong>property management.</strong>",
@@ -205,13 +212,13 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared garages", "And more…"],
     managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore the nine WIFIGATE product lines: private homes, residential buildings in three sizes, restricted rooms, offices, short stays, general use and business roller shutters. Add them to your cart and send your order on WhatsApp.",
+    catalogDescription: "Explore 13 WIFIGATE models for private homes, residential buildings in three sizes, restricted rooms, offices, short stays, general use and business roller shutters. Order available models via WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
-    products: "9 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
+    products: "13 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
-    soldOut: soldOutLabel("he"),
+    soldOut: soldOutLabel("he"), largeHardware: "מיועד רק ללוח 16.1 העתידי.",
     localOpeningBenefit: "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
     managerWifi: "לשליטה ולניהול מרחוק דרך WIFIGATE Manager, יש לחבר את המערכת לרשת Wi‑Fi.",
     imageAlt: "מארז בקר WIFIGATE", overviewAlt: "בקר WIFIGATE לצד אפליקציית WIFIGATE בטלפון", shutterAlt: "לוח עה״ט של WIFIGATE Roller shutter", shutterMore: "כל המידע על WIFIGATE לתריסים חשמליים", rfTitle: "תמיכה בשלט", rfIntro: "אפשר להוסיף שלטי RF לצד האפליקציה.", rfNone: "בלי תמיכה בשלט", rfNoneText: "המערכת נפתחת מאפליקציית WIFIGATE.", rfWith: "עם תמיכה בשלט 433.92MHz", rfWithText: "למידת שלטי RF דיגיטליים.", rfDetails: "על למידת שלטים", planTitle: "בחרו מסלול", planIntro: "אפליקציה בלבד, או גם ניהול מהדפדפן.", planNone: "ללא דמי מנוי", planNoneText: "תשלום חד־פעמי על הבקר. שליטה מלאה מאפליקציית WIFIGATE בטלפון.", planManager: "כולל WIFIGATE Manager", planManagerText: "שליטה וובית בכל המערכות שלכם, מכל מקום בעולם.", planHost: "כולל WIFIGATE Host", planHostText: "ניהול כניסת אורחים אוטומטית לכל הזמנה.", planDetails: "פרטים ומחירים על המסלול", zoom: "הגדלת התמונה", zoomClose: "סגירה", zoomPrevious: "התמונה הקודמת", zoomNext: "התמונה הבאה", zoomHint: "לחצו על התמונה כדי להתקרב", view3d: "תלת־ממד", view3dLabel: "פתיחת תצוגת תלת־ממד", view3dHint: "גררו או השתמשו בחצים כדי לסובב · גללו, צבטו או +/− כדי להתקרב", view3dReset: "איפוס התצוגה", view3dPhotos: "תמונות", view3dPhotosLabel: "חזרה לתמונות", view3dLoading: "טוען את התצוגה בתלת־ממד…", view3dError: "התצוגה בתלת־ממד לא נתמכת בדפדפן הזה.", view3dRetry: "לא הצלחנו לטעון את התצוגה בתלת־ממד. נסו שוב.", view3dModel: "דגם בתלת־ממד", view3dDimensions: "מידות", view3dUnit: "מ״מ", illustration: "התמונות והתצוגה בתלת־ממד להמחשה בלבד.",
@@ -230,7 +237,7 @@ const COPY = {
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולים לעסקים",
     businessIntro: "מסלולי WIFIGATE For Business מרחיבים את אפשרויות השליטה והניהול במערכות WIFIGATE שכבר מותקנות אצלכם. ניתן להוסיף מסלול למערכות הקיימות.",
-    businessNote: "למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.",
+    businessNote: "שני דגמי WIFIGATE Sensitive area אינם תומכים ב־WIFIGATE For Business.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
     managerTag: "ניהול ארגוני", managerShopTag: "ניהול ארגוני או <strong>אחזקת בניינים.</strong>",
@@ -243,7 +250,7 @@ const COPY = {
       "ניהול אירועים ואוטומציות",
     ],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים את תשעת קווי המוצר של WIFIGATE: לבית הפרטי, לבנייני מגורים בשלושה גדלים, לחדרים מוגבלי גישה, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. מוסיפים לסל ושולחים את ההזמנה ב־WhatsApp.",
+    catalogDescription: "מגלים 13 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לחדרים מוגבלי גישה, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
   },
 };
 
@@ -343,11 +350,18 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
 
-function lineCopy(locale, { line }) {
-  if (Object.hasOwn(LINES, locale)) return LINES[locale][line];
+function lineCopy(locale, { line, users }) {
+  if (Object.hasOwn(LINES, locale)) {
+    const source = LINES[locale][line];
+    if (users === undefined) return source;
+    const limits = [...source.limits];
+    limits[1] = limits[1].replace(/^[0-9,]+/, new Intl.NumberFormat(locale).format(users));
+    return { ...source, limits };
+  }
   const copy = shopCopy(locale);
   const base = LINES.en[line];
   const capacities = base.limits.slice(0, 2).map(limit => Number(limit.split(" ", 1)[0].replaceAll(",", "")));
+  if (users !== undefined) capacities[1] = users;
   const localized = translations[locale].lines[line];
   const limits = coverCapacities({ capacities }, locale, shopCoverLabels(locale)).map(({ count, label }) => `${count} ${label}`);
   if (base.limits.length === 3) limits.push(line === "work" ? copy.unlimitedVisitors : copy.unlimitedGuests);
@@ -388,19 +402,20 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   </article>`;
 }
 
-// Controller lines, then the building lines and Roller shutter, each in its
-// own section after a divider.
+// Each family gets one translated divider above its regular and Large options.
 function renderSection(name, title, products, locale, copy) {
   return `<section class="shop-${name}" aria-labelledby="shop-${name}-title"><div class="shop-divider"><h2 id="shop-${name}-title"><span>${title}</span></h2></div><div class="shop-grid">${products.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
 }
 
 function renderCatalog(locale, copy) {
-  const main = SHOP_PRODUCTS.filter(({ shutter, section }) => !shutter && !section);
-  const buildings = SHOP_PRODUCTS.filter(({ section }) => section === "buildings");
-  const shutters = SHOP_PRODUCTS.filter(({ shutter }) => shutter);
+  const main = SHOP_PRODUCTS.filter(({ section }) => !section);
+  const sections = [...new Set(SHOP_PRODUCTS.map(({ section }) => section).filter(Boolean))];
+  const headings = { buildings: copy.buildingsEyebrow, shutters: copy.shuttersEyebrow };
   return `<div class="shop-grid">${main.map((item, index) => renderCard(item, locale, copy, "h2", index === 0)).join("\n")}</div>
-    ${renderSection("buildings", copy.buildingsEyebrow, buildings, locale, copy)}
-    ${renderSection("shutters", copy.shuttersEyebrow, shutters, locale, copy)}`;
+    ${sections.map((section) => {
+      const family = SHOP_PRODUCTS.filter((item) => item.section === section);
+      return renderSection(section, headings[section] ?? lineCopy(locale, family[0]).tag, family, locale, copy);
+    }).join("\n")}`;
 }
 
 // Each subscription is marked by its initial: a large outline letter, cropped
@@ -569,7 +584,7 @@ export function getShopPageContent(locale, productId = null) {
   const exceptionNote = allInOne
     ? `<p class="shop-all-in-one-exception"><small><span aria-hidden="true">*</span> ${line.exception}</small></p>`
     : "";
-  const soldOut = cartProduct(product.id)?.soldOut;
+  const { soldOut, futureHardware } = cartProduct(product.id);
   const category = usageWithLimits ? "" : `<p class="shop-product-info__category">${line.tag}</p>`;
   const headline = line.headline ? `<p class="shop-product-info__headline">${line.headline}</p>` : "";
   const limits = line.limits.map((label, index) =>
@@ -588,7 +603,7 @@ export function getShopPageContent(locale, productId = null) {
   const specifications = renderAccordion(copy.specs, renderSpecs(shutter ? copy.shutterSpecs : copy.controllerSpecs));
   const accordions = shutter
     ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${specifications}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
-    : `${specifications}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
+    : `${specifications}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${!futureHardware && line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
     title: `${product.name} | ${copy.productTitle || (locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop")}`,
     description: `${line.audience} ${soldOut ? `${copy.soldOut}.` : copy.stockNote}`,
@@ -598,13 +613,13 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
           ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>${STORE_BADGES}
           ${soldOut || !hasRfVariant(product.id) ? "" : renderRfPicker(locale, copy)}
-          ${soldOut ? "" : plans}
+          ${soldOut && !line.note ? "" : plans}
           ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
           <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
         </div>

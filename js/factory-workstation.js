@@ -9,8 +9,9 @@ const releaseIdentifier = (value) => typeof value === "string" && /^WGREL-[A-Za-
 const label = (value) => typeof value === "string" && value.length >= 1 && value.length <= 160;
 const wfbProductLines = new Map([
   ["PH", "Private home"], ["BS", "Small building"], ["BU", "Building"],
-  ["BL", "Large building"], ["WO", "Work"], ["RS", "Roller shutter"],
-  ["ST", "Stay"], ["WG", "WIFIGATE ALL"],
+  ["BL", "Large building"], ["WO", "Work"], ["WL", "Work Large"],
+  ["RS", "Roller shutter"], ["RL", "Roller shutter Large"],
+  ["ST", "Stay"], ["WG", "WIFIGATE ALL"], ["AL", "WIFIGATE ALL Large"],
 ]);
 
 function validWorkspace(workspace) {

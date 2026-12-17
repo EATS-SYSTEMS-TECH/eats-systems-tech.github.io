@@ -9,7 +9,8 @@ import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { getShopPageContent, SHOP_PRODUCTS, RETIRED_SHOP_PAGE_KEYS } from "./shop-pages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
-import { cartProduct, hasRfVariant } from "../js/cart-cookie.js";
+import { cartProduct, hasRfVariant, normalizeCart, readCart } from "../js/cart-cookie.js";
+import { buildings, families, large, mainLines, offline, products, soldOutProducts } from "./shop-catalog-fixture.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
@@ -18,19 +19,19 @@ const [shopStylesheet, coverStylesheet, catalogScript] = await Promise.all(["css
   const version = createHash("sha256").update(source.replace(/\r\n/g, "\n")).digest("hex").slice(0, 12);
   return "/" + file + "?v=" + version;
 }));
-// Products in catalog order: the main grid, the buildings section, then the shutter section.
-const products = ["wifigate-private-home", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-building-small", "wifigate-building", "wifigate-building-large", "wifigate-roller-shutter"];
-const mainLines = products.slice(0, 5);
-const buildings = ["wifigate-building-small", "wifigate-building", "wifigate-building-large"];
-const controllers = products.slice(0, -1);
-// Out of stock: no cart button, plans or remote support.
-const soldOutProducts = new Set(["wifigate-building-large", "wifigate-roller-shutter"]);
-const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building-small": "WIFIGATE Small building", "wifigate-building": "WIFIGATE Building", "wifigate-building-large": "WIFIGATE Large building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE ALL", "wifigate-roller-shutter": "WIFIGATE Roller shutter" };
-const codes = { "wifigate-private-home": "PH", "wifigate-building-small": "BS", "wifigate-building": "BU", "wifigate-building-large": "BL", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "ALL", "wifigate-roller-shutter": "RS" };
-const userCapacities = [20, 950, 990, 30, 999, 500, 1000, 5000, 500];
-const galleryIllustrations = ["audience/host-guesthouses.svg", "highlight-flow/default.svg", "audience/manager-offices.svg", "audience/host-rentals.svg", "highlight-flow/gate.svg", "highlight-flow/arrival.svg", "audience/manager-residential.svg", "audience/host-hotels.svg", "highlight-flow/shutter.svg"];
-// The offline line takes no subscription, so it has no plan picker.
-const offline = new Set(["wifigate-sensitive-area"]);
+const controllers = products.filter((product) => !families.shutters.includes(product));
+const names = { "wifigate-private-home": "WIFIGATE Private home", "wifigate-building-small": "WIFIGATE Small building", "wifigate-building": "WIFIGATE Building", "wifigate-building-large": "WIFIGATE Large building", "wifigate-sensitive-area": "WIFIGATE Sensitive area", "wifigate-work": "WIFIGATE Work", "wifigate-stay": "WIFIGATE Stay", "wifigate-999": "WIFIGATE ALL", "wifigate-roller-shutter": "WIFIGATE Roller shutter",
+  "wifigate-sensitive-area-large": "WIFIGATE Sensitive area Large", "wifigate-work-large": "WIFIGATE Work Large",
+  "wifigate-roller-shutter-large": "WIFIGATE Roller shutter Large", "wifigate-all-large": "WIFIGATE ALL Large" };
+const codes = { "wifigate-private-home": "PH", "wifigate-building-small": "BS", "wifigate-building": "BU", "wifigate-building-large": "BL", "wifigate-sensitive-area": "SA", "wifigate-work": "WO", "wifigate-stay": "ST", "wifigate-999": "ALL", "wifigate-roller-shutter": "RS",
+  "wifigate-sensitive-area-large": "SL", "wifigate-work-large": "WL", "wifigate-roller-shutter-large": "RL", "wifigate-all-large": "AL" };
+const userCapacities = [20, 30, 500, 1000, 5000, 950, 4950, 990, 4990, 999, 4999, 500, 5000];
+const galleryIllustrations = [
+  "audience/host-guesthouses.svg", "audience/host-rentals.svg",
+  "highlight-flow/arrival.svg", "audience/manager-residential.svg", "audience/host-hotels.svg",
+  "highlight-flow/default.svg", "highlight-flow/default.svg", "audience/manager-offices.svg", "audience/manager-offices.svg",
+  "highlight-flow/gate.svg", "highlight-flow/gate.svg", "highlight-flow/shutter.svg", "highlight-flow/shutter.svg",
+];
 const hostHidden = isPageHidden("wifigate-host");
 const subscriptions = hostHidden ? ["wifigate-manager"] : ["wifigate-manager", "wifigate-host"];
 const routes = [null, ...products];
@@ -39,10 +40,10 @@ const routePath = (locale, product = null) => {
   const slug = product === "wifigate-999" ? "wifigate-all" : product;
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${slug ? `${slug}/` : ""}`;
 };
-const detailPhotoPaths = (product) => product === "wifigate-roller-shutter"
+const detailPhotoPaths = (product) => families.shutters.includes(product)
   ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp"]
   : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
-const factCount = (product) => product === "wifigate-999" ? 2 : 3;
+const factCount = (product) => families.all.includes(product) ? 2 : 3;
 const hebrewLocationHeadlines = {
   "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
   "wifigate-building-small": "לבתים משותפים קטנים, לדלת הכניסה או לשער החניה.",
@@ -55,6 +56,17 @@ const hebrewLocationHeadlines = {
 };
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
+
+test("all five future models are display-only even in saved cookies and remote variants", () => {
+  for (const productId of large) {
+    assert.equal(cartProduct(productId).futureHardware, "16.1");
+    assert.equal(cartProduct(productId).soldOut, true);
+    assert.equal(hasRfVariant(productId), false);
+    assert.deepEqual(normalizeCart([{ productId, quantity: 1 }]), []);
+    assert.deepEqual(readCart(`wifigate_cart=${productId}:1,${productId}-rf:2`), []);
+  }
+  for (const id of products) assert.equal(cartProduct(id).name, names[id]);
+});
 
 test("The general-use controller shows its confirmed capacity and the ordinary optional plans", () => {
   for (const [locale, limits] of [["en", ["For general use", "20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
@@ -150,7 +162,17 @@ function assertOrderControls($, main, locale, product) {
   const soldOut = soldOutProducts.has(product);
   const offerPlans = product && !soldOut && !offline.has(product);
   const stock = main.find(".shop-sold-out");
-  assert.equal(stock.length, !product ? soldOutProducts.size : soldOut ? 1 : 0, "Only Large building and Roller shutter are sold out");
+  if (product) {
+    const hardware = main.find(".shop-product-info__hardware");
+    assert.equal(hardware.length, large.includes(product) ? 1 : 0);
+    if (large.includes(product)) {
+      assert.match(hardware.text(), /16\.1/);
+      assert.doesNotMatch(main.find(".shop-product-accordions").text(), /16\.0/);
+      assert.ok(main.find(".shop-product-info__limits").text().includes(
+        new Intl.NumberFormat(locale).format(userCapacities[products.indexOf(product)])));
+    }
+  }
+  assert.equal(stock.length, !product ? soldOutProducts.size : soldOut ? 1 : 0, "Large models and the regular Roller shutter are sold out");
   stock.each((_, element) => {
     const label = $(element);
     assert.ok(label.text().trim());
@@ -177,7 +199,7 @@ function assertOrderControls($, main, locale, product) {
   assert.deepEqual(main.find("input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
     offerPlans ? ["", ...subscriptions] : [], "Available online product pages offer only visible plans");
   assert.equal(main.find(".shop-plan-picker").length, offerPlans ? 1 : 0, "Only available online product pages have a plan picker");
-  // Sensitive area ships without remotes; Large building and Roller shutter are sold out.
+  // Sensitive area ships without remotes; all Large models and Roller shutter are sold out.
   assert.deepEqual(main.find("[data-shop-rf] input[name='shop-rf']").map((_, element) => $(element).attr("value")).get(),
     offerPlans ? ["", "rf"] : [], "Available online product pages offer remote support, without it by default");
   if (offerPlans) {
@@ -206,7 +228,7 @@ function assertOrderControls($, main, locale, product) {
     assert.equal(visible.length, products.length, "Each card initially shows exactly one slide");
     const illustrations = visible.find(".shop-blue-cover__illustration");
     assert.equal(illustrations.length, products.length);
-    assert.equal(new Set(illustrations.map((_, element) => $(element).attr("src")).get()).size, products.length, "Each line has its own blue illustration");
+    assert.equal(new Set(illustrations.map((_, element) => $(element).attr("src")).get()).size, new Set(galleryIllustrations).size, "Each product family shares its blue illustration");
     assert.equal(main.find(".shop-product-card img[src*='/assets/img/shop/covers/']").length, 0,
       "The catalog omits the original illustrated covers");
     assert.equal(main.find(".shop-product-card img[src$='-in-use.webp']").length, 0,
@@ -220,7 +242,7 @@ function assertOrderControls($, main, locale, product) {
       const heading = main.find(".shop-business__heading");
       assert.equal(heading.find("h2").text(), "מסלולים לעסקים");
       assert.match(heading.find("p").first().text(), /ניתן להוסיף מסלול למערכות הקיימות\.$/);
-      assert.equal(heading.find("p + p > small").text(), "* למעט WIFIGATE Sensitive area, שלא נתמך ב־WIFIGATE For Business.");
+      assert.equal(heading.find("p + p > small").text(), "* שני דגמי WIFIGATE Sensitive area אינם תומכים ב־WIFIGATE For Business.");
       const manager = main.find("[data-business='manager']");
       assert.equal(manager.find(".shop-business-card__tag").text(), "ניהול ארגוני או אחזקת בניינים.");
       assert.equal(manager.find(".shop-business-card__tag strong").text(), "אחזקת בניינים.");
@@ -337,13 +359,14 @@ for (const { code: locale } of SITE_LANGUAGES) {
       const cards = main.find(".shop-product-card");
       assert.equal(cards.length, product ? 0 : products.length);
       if (!product) {
-        assert.deepEqual(cards.map((_, element) => $(element).attr("data-product")).get(), products, "Nine cards in catalog order, Roller shutter last");
+        assert.deepEqual(cards.map((_, element) => $(element).attr("data-product")).get(), products, "Thirteen cards in catalog order, Roller shutter last");
         const grids = main.find(".shop-main__content > .shop-grid");
         assert.equal(grids.length, 1, "One main grid for the controller lines");
         assert.deepEqual(grids.children(".shop-product-card").map((_, element) => $(element).attr("data-product")).get(), mainLines);
-        const sections = main.find(".shop-main__content > section.shop-buildings, .shop-main__content > section.shop-shutters");
-        assert.deepEqual(sections.map((_, element) => $(element).attr("class")).get(), ["shop-buildings", "shop-shutters"], "The buildings section comes before the shutter section");
-        for (const [name, ids, eyebrow] of [["buildings", buildings, { en: "For buildings", he: "לבניינים" }], ["shutters", ["wifigate-roller-shutter"], { en: "For business roller shutters", he: "לתריסי גלילה בעסקים" }]]) {
+        const sections = main.find(".shop-main__content > section:has(.shop-product-card)");
+        assert.deepEqual(sections.map((_, element) => $(element).attr("class")).get(), Object.keys(families).map((family) => "shop-" + family), "Family sections follow the approved order");
+        for (const [name, ids] of Object.entries(families)) {
+          const eyebrow = { buildings: { en: "For buildings", he: "לבניינים" }, shutters: { en: "For business roller shutters", he: "לתריסי גלילה בעסקים" } }[name] ?? {};
           const section = main.find(`.shop-main__content > section.shop-${name}`);
           assert.equal(section.length, 1, `${name} have their own section`);
           assert.ok(grids.nextAll(`section.shop-${name}`).length, `The ${name} section follows the main grid`);
@@ -357,7 +380,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         }
         assert.ok(main.find(".shop-main__content > section.shop-shutters").nextAll("section.shop-business").length, "The subscriptions follow the shutter section");
         assert.match(main.find(".shop-catalog-meta span").last().text(), new RegExp(`(^|\\D)${products.length}(\\D|$)`), "The product count matches the cards");
-        if (locale === "en" || locale === "he") assert.equal(main.find(".shop-catalog-meta span").last().text(), locale === "he" ? "9 מוצרים" : "9 products", "The product count matches the cards");
+        if (locale === "en" || locale === "he") assert.equal(main.find(".shop-catalog-meta span").last().text(), locale === "he" ? "13 מוצרים" : "13 products", "The product count matches the cards");
       }
       for (const expected of product ? [] : products) {
         const card = main.find(".shop-product-card[data-product='" + expected + "']");
@@ -399,8 +422,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(art.find(".shop-line-art__code").text(), codes[expected]);
         assert.equal(art.find(".shop-line-art__tag").length, 0, "The artwork omits the usage tag for every product");
         const description = card.find("p.shop-product-card__description");
-        const location = locale === "he" ? hebrewLocationHeadlines[expected] : undefined;
-        if (locale === "he" && expected === "wifigate-999") assert.equal(description.text(), "לשימוש כללי");
+        const location = locale === "he" ? hebrewLocationHeadlines[expected] ?? hebrewLocationHeadlines[expected.replace(/-large$/, "")] : undefined;
+        if (locale === "he" && families.all.includes(expected)) assert.equal(description.text(), "לשימוש כללי");
         else if (location) assert.equal(description.text(), location);
         else if (locale === "he") assert.equal(description.length, 0, "Other Hebrew cards omit their marketing headlines");
         else assert.ok(description.text().trim(), "Other catalog cards retain their headline");
@@ -424,15 +447,15 @@ for (const { code: locale } of SITE_LANGUAGES) {
           assert.equal(specs.find(".shop-specs > div").length, 8, "The two-controller shutter has its own specifications");
         }
         const headline = detail.find(".shop-product-info__headline").text().trim();
-        const location = locale === "he" ? hebrewLocationHeadlines[product] : undefined;
+        const location = locale === "he" ? hebrewLocationHeadlines[product] ?? hebrewLocationHeadlines[product.replace(/-large$/, "")] : undefined;
         if (location) assert.equal(headline, location);
-        else if (product === "wifigate-999") assert.equal(headline, "");
+        else if (families.all.includes(product)) assert.equal(headline, "");
         else assert.ok(headline, "The product page has the line headline");
         assert.ok(detail.find("ul.shop-product-info__benefits li").length >= 4, "The product page lists the line's benefits");
-        const usageFact = product === "wifigate-999" ? 1 : 0;
+        const usageFact = families.all.includes(product) ? 1 : 0;
         assert.equal(detail.find(".shop-product-info__limits span").length, factCount(product) + usageFact, "The product page shows the line's confirmed limits");
         assert.equal(detail.find("[data-shop-3d]").attr("data-shop-3d"), product, "Every product page has its 3D view");
-        if (product === "wifigate-sensitive-area") {
+        if (offline.has(product)) {
           assert.equal(detail.find(".shop-product-info__benefits a").attr("href"),
             `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/security-privacy/`);
         }
@@ -473,7 +496,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
           assert.ok($(element).find(".shop-accordion__content").text().trim());
         });
       }
-      if (product === "wifigate-roller-shutter") {
+      if (families.shutters.includes(product)) {
         const roller = main.find(".shop-product-detail");
         assert.equal(roller.find("img[src$='wifigate-product-v3.webp']").length, 0, "Roller shutter does not borrow the controller photo");
         assert.deepEqual(JSON.parse(roller.find("[data-shop-3d]").attr("data-shop-3d-assets")), { front: "/assets/img/shop/3d/roller-front.webp" }, "Roller shutter keeps its own 3D panel");

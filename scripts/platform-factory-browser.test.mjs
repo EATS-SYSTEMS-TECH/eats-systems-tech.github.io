@@ -413,7 +413,11 @@ test("Google founders can open the WFB deep link, page through results, and clea
       { systemId: "17826", productLine: "BS", hardwareType: "8.0",
         firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:10:00Z" },
       { systemId: "17827", productLine: "BL", hardwareType: "16.1",
-        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:11:00Z" }],
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:11:00Z" },
+      ...["WL", "RL", "AL"].map((productLine, index) => ({
+        systemId: String(17828 + index), productLine, hardwareType: "16.1",
+        firmwareVersion: "W.12.26.9", mode: "dev", updatedAt: "2026-12-17T10:12:00Z",
+      }))],
       nextCursor: null,
     } });
   });
@@ -435,7 +439,8 @@ test("Google founders can open the WFB deep link, page through results, and clea
   assert.deepEqual(await body.getByRole("cell").allTextContents().then((cells) => cells.slice(0, 5)),
     ["17825", "WIFIGATE ALL", "16.1", "W.12.26.4", "PROD"]);
   assert.deepEqual(await body.getByRole("row").evaluateAll((rows) => rows.map((row) => row.cells[1].textContent)),
-    ["WIFIGATE ALL", "Small building", "Large building"], "The WFB Table names the building lines");
+    ["WIFIGATE ALL", "Small building", "Large building", "Work Large", "Roller shutter Large", "WIFIGATE ALL Large"],
+    "The WFB table identifies eligible Large lines");
   assert.equal(await page.getByText("must-never-appear").count(), 0);
   assert.equal(await workstationField(page, "wfb-more").isVisible(), false);
   assert.deepEqual(requestedCursors, [null, nextCursor]);

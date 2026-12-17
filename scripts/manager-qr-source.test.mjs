@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createManagerQrSource} from '../js/manager-qr-source.js';
 
+test('Manager preserves each online Large model code when requesting a QR label',async()=>{
+  for (const p of ['BL','WL','RL','AL']) {
+    const payload={i:'12345',n:'WIFIGATE_12345',p};
+    const source=createManagerQrSource({gateId:payload.i,isCurrent:()=>true,request:async(path,method,body)=>{
+      assert.equal(path,'/gates/12345/qr-label');
+      assert.equal(method,'POST');
+      assert.deepEqual(body,{payload});
+      return {token:'WGQ.'+'a'.repeat(100)};
+    }});
+    assert.match(await source(payload),/^WGQ\./);
+  }
+});
+
 test('QR label requests only its live gate through the authenticated API and refuses raw JSON or stale responses',async()=>{
   let current=true,calls=0,response={token:'WGQ.'+'a'.repeat(100)},pause;
   const payload={i:'12345',n:'WIFIGATE_12345'};

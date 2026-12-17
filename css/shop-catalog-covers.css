@@ -81,7 +81,7 @@
   mix-blend-mode: multiply;
 }
 
-.shop-product-card[data-product="wifigate-roller-shutter"] .shop-blue-cover__device {
+.shop-product-card[data-product^="wifigate-roller-shutter"] .shop-blue-cover__device {
   inset-block-start: 17%;
   inset-inline-start: 39%;
   width: 61%;
@@ -122,6 +122,12 @@
 
 .shop-blue-cover__capacity[data-shop-cover-role="user"] .shop-blue-cover__number {
   font-size: 8cqw;
+}
+
+/* Four digits plus the localized grouping mark must clear the device photo. */
+.shop-product-card:is([data-product="wifigate-building"], [data-product$="-large"])
+  .shop-blue-cover__capacity[data-shop-cover-role="user"] .shop-blue-cover__number {
+  font-size: 6.5cqw;
 }
 
 .shop-blue-cover__caption {

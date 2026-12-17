@@ -6,17 +6,10 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-// Products in catalog order: the main grid, the buildings section, then the shutter section.
-const products = ["wifigate-private-home", "wifigate-sensitive-area", "wifigate-work", "wifigate-stay", "wifigate-999", "wifigate-building-small", "wifigate-building", "wifigate-building-large", "wifigate-roller-shutter"];
-const mainLines = products.slice(0, 5);
-const buildings = ["wifigate-building-small", "wifigate-building", "wifigate-building-large"];
-const shutter = "wifigate-roller-shutter";
-const soldOutProducts = new Set(["wifigate-building-large", shutter]);
-// The offline line takes no subscription and has no plan picker.
-const offline = new Set(["wifigate-sensitive-area"]);
+import { buildings, families, large, mainLines, offline, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
-const detailPhotoPaths = (product) => product === shutter
+const detailPhotoPaths = (product) => families.shutters.includes(product)
   ? ["/assets/img/shop/wifigate-roller-shutter-with-app.webp", "/assets/img/shop/wifigate-roller-shutter.webp"]
   : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
 
@@ -75,7 +68,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   }
   if (!product) {
     assert.deepEqual(await content.locator(".shop-sold-out").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
-      [...soldOutProducts], "Large building and Roller shutter are the sold-out cards");
+      [...soldOutProducts], "Only Large models and the regular Roller shutter are sold out");
   }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
@@ -262,7 +255,7 @@ async function screenshot(page, name) {
   await page.screenshot({ path: path.join(process.env.SHOP_SCREENSHOTS, `${name}-clean.png`), fullPage: true, animations: "disabled" });
 }
 
-// Ten routes in two languages at three widths take longer than the suite's default timeout.
+// Fourteen routes in two languages at three widths take longer than the suite's default timeout.
 test("English and Hebrew shop catalog and details are responsive and consistently unavailable", { timeout: 360000 }, async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
@@ -273,21 +266,29 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
         try {
           await assertSharedCatalog(page, locale, width, product);
           if (!product) {
-            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Nine cards in catalog order");
+            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Thirteen cards in catalog order");
             assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), mainLines);
             assert.deepEqual(await page.locator(".shop-buildings .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), buildings, "The building lines sit in their own section");
-            assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), ["wifigate-roller-shutter"], "Roller shutter sits in its own section");
+            assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), families.shutters, "Both shutters sit together");
             for (const id of products) {
               const card = page.locator(`.shop-product-card[data-product='${id}']`);
               assert.ok(await card.locator(`a[href='${shopPath(locale, id)}']`).count(), "Cards lead to their dedicated product details");
             }
-            // Each divider heading sits between the cards before it and its own section.
-            const box = (selector) => page.locator(selector).boundingBox();
+            // Read every box in the same animation frame. The last carousel
+            // interaction can still be scrolling the page on a tall catalog.
+            const layout = await page.evaluate(() => Object.fromEntries(
+              Array.from(document.querySelectorAll(".shop-product-card, .shop-divider h2"), (element) => {
+                const { y, height, x, width } = element.getBoundingClientRect();
+                return [element.dataset.product ?? "#" + element.id, { y, height, x, width, rowTop: element.offsetTop }];
+              })));
             for (const [before, title, first, label] of [
-              ["wifigate-999", "#shop-buildings-title", "wifigate-building-small", locale === "he" ? /^לבניינים$/ : /^for buildings$/i],
-              ["wifigate-building-large", "#shop-shutters-title", shutter, locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i],
+              ["wifigate-stay", "#shop-buildings-title", "wifigate-building-small", locale === "he" ? /^לבניינים$/ : /^for buildings$/i],
+              ["wifigate-building-large", "#shop-sensitive-title", "wifigate-sensitive-area", /\S/],
+              ["wifigate-sensitive-area-large", "#shop-work-title", "wifigate-work", /\S/],
+              ["wifigate-work-large", "#shop-all-title", "wifigate-999", /\S/],
+              ["wifigate-all-large", "#shop-shutters-title", shutter, locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i],
             ]) {
-              const [previous, divider, next] = await Promise.all([box(`.shop-product-card[data-product='${before}']`), box(`.shop-divider ${title}`), box(`.shop-product-card[data-product='${first}']`)]);
+              const [previous, divider, next] = [layout[before], layout[title], layout[first]];
               assert.ok(previous.y + previous.height <= divider.y && divider.y + divider.height <= next.y, `The ${title} divider separates its section from the cards before it`);
               assert.match(await page.locator(title).innerText(), label);
             }
@@ -297,12 +298,14 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
             });
             assert.equal(await dividerStyle("#shop-buildings-title"), await dividerStyle("#shop-shutters-title"), "The buildings divider matches the shutter divider");
             if (width === 1440) {
-              for (const group of [mainLines, buildings]) {
-                const boxes = await Promise.all(group.map((id) => page.locator(`.shop-product-card[data-product='${id}']`).boundingBox()));
-                for (let index = 0; index < boxes.length; index += 3) {
-                  for (const next of [index + 1, index + 2]) if (boxes[next]) assert.ok(Math.abs(boxes[index].y - boxes[next].y) < 2, "Three cards share each desktop row");
-                  if (index > 0) assert.ok(boxes[index].y > boxes[index - 3].y, "Each group of three starts a new row");
-                }
+              for (const group of [mainLines, ...Object.values(families)]) {
+                const boxes = group.map((id) => layout[id]);
+                // Hover intentionally translates a card by 4px after the
+                // carousel clicks. Check its actual grid position.
+                assert.ok(boxes.every(({ rowTop }) => rowTop === boxes[0].rowTop), `${group.join(", ")} share a desktop row`);
+                const left = Math.min(...boxes.map((box) => box.x));
+                const right = Math.max(...boxes.map((box) => box.x + box.width));
+                assert.ok(Math.abs(left + right - width) < 2, `${group.join(", ")} are centered in the catalog`);
               }
             }
           } else {
@@ -371,8 +374,13 @@ test("mobile catalog swipes change only the touched card and preserve scroll and
       await page.waitForFunction((before) => scrollY > before, beforeScroll);
       await assertSlide(0);
 
-      const { x, y } = await startPoint();
-      await Promise.all([page.waitForURL(origin + shopPath(locale, product)), page.touchscreen.tap(x, y)]);
+      // Wait for the vertical swipe to finish. A tap during momentum
+      // scrolling can stop the scroll without activating the link.
+      await page.waitForFunction(() => new Promise((resolve) => {
+        const y = scrollY;
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY === y)));
+      }));
+      await Promise.all([page.waitForURL(origin + shopPath(locale, product)), slides.nth(0).tap()]);
     } finally {
       await context.close();
     }
@@ -454,15 +462,12 @@ test("the Manager card opens its localized page and keeps its cart button separa
         assert.equal(await page.locator(".site-cart__drawer").isVisible(), true);
         assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-manager", quantity: 1 }]);
         await page.keyboard.press("Escape");
-        const description = card.locator(".shop-business-card__description");
-        await description.scrollIntoViewIfNeeded();
-        const text = await description.boundingBox();
-        await page.mouse.click(text.x + text.width / 2, text.y + text.height / 2);
+        // Locator clicks wait for the element to stop moving and verify
+        // that the drawer or a sticky header is not covering the target.
+        await card.locator(".shop-business-card__description").click();
         assert.equal(page.url(), catalog, "Only the artwork and the details link open Manager, as on the product cards");
-        const media = card.locator(".shop-business-card__media");
-        await media.scrollIntoViewIfNeeded();
-        const art = await media.boundingBox();
-        await Promise.all([page.waitForURL(managerUrl), page.mouse.click(art.x + art.width / 2, art.y + art.height / 2)]);
+        const media = card.locator(".shop-business-card__media-link");
+        await Promise.all([page.waitForURL(managerUrl), media.click()]);
         await page.goto(catalog);
         await Promise.all([page.waitForURL(managerUrl), detailsLink.press("Enter")]);
       } finally {
@@ -563,6 +568,33 @@ test("remote support joins the controller as an asterisked cart item and WhatsAp
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
+});
+
+test("Large models cannot be restored, added, resized or included in a WhatsApp order", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, writes } = await openShop(browser, origin, "he", 390);
+  t.after(() => context.close());
+  const saved = [...large.flatMap((id) => [`${id}:3`, `${id}-rf:5`]), "wifigate-work:2"];
+  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent(saved.join(",")), url: origin }]);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
+  const expected = [{ productId: "wifigate-work", quantity: 2 }];
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
+  await page.evaluate((ids) => {
+    window.inquiries = [];
+    window.open = (url) => { window.inquiries.push(url); return null; };
+    for (const productId of ids) {
+      window.WIFIGATE_CART.addItem({ productId });
+      window.WIFIGATE_CART.setQuantity(productId, 7);
+    }
+  }, large);
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
+  await page.locator(".site-cart__trigger").click();
+  await page.locator(".site-cart__checkout").click();
+  const message = new URL(await page.evaluate(() => window.inquiries[0])).searchParams.get("text");
+  assert.match(message, /WIFIGATE Work/);
+  assert.doesNotMatch(message, /Large/);
+  assert.deepEqual(writes, []);
 });
 
 test("a saved Roller shutter remains readable but is excluded from WhatsApp inquiries", async (t) => {
