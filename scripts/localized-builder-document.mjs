@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import { SITE_ORIGIN, hreflangCode } from './seo.mjs';
 import { RTL_LANGUAGES } from './site-languages.mjs';
+import { languageNameIn } from '../js/language-names.js';
 import { SITE_NAVIGATION, SITE_LOGIN_LABELS } from './site-navigation.mjs';
 import { NICHE_PAGE_LOCALES } from './niche-pages/index.mjs';
 import { accessibilityLinkLabels } from './legal/footer-labels.mjs';
@@ -194,12 +195,14 @@ export function updateAccessibilityMarkup($, copy, locale) {
 }
 
 // Construct real navigation nodes in canonical order with the current page URLs.
+// As in the app, each option shows the language's own name and, in parentheses,
+// its name in the page language ("Deutsch (גרמנית)" on a Hebrew page).
 function setLanguageSelector($, options, locale, key) {
   const current = options.find(option => option.code === locale) || options[0], prefix = buildAssetPrefix(locale, key);
   $('#language-button').attr({ 'aria-controls': 'language-dropdown', 'aria-haspopup': 'true', 'aria-expanded': 'false' });
   $('#selected-flag').html(`<img src="${toStaticAssetPath(`assets/img/flags/${current.flagSrc}`, prefix)}" alt="${current.flagAlt}" width="50" height="33" />`);
   $('.language-selector__selected').text(current.label);
-  $('#language-dropdown').html(options.map(option => `<a class="language-selector__option${option.code === locale ? ' is-selected' : ''}" href="${buildPagePath(option.code, key)}" data-lang="${option.code}"${option.code === locale ? ' aria-current="true"' : ''}><span class="language-selector__flag"><img data-src="${toStaticAssetPath(`assets/img/flags/${option.flagSrc}`, prefix)}" alt="${option.flagAlt}" width="50" height="33" decoding="async"></span><span class="language-selector__label" dir="${isRtl(option.code) ? 'rtl' : 'auto'}">${option.label}</span></a>`).join(''));
+  $('#language-dropdown').html(options.map(option => `<a class="language-selector__option${option.code === locale ? ' is-selected' : ''}" href="${buildPagePath(option.code, key)}" data-lang="${option.code}"${option.code === locale ? ' aria-current="true"' : ''}><span class="language-selector__flag"><img data-src="${toStaticAssetPath(`assets/img/flags/${option.flagSrc}`, prefix)}" alt="${option.flagAlt}" width="50" height="33" decoding="async"></span><span class="language-selector__names"><span class="language-selector__label" lang="${option.code}" dir="${isRtl(option.code) ? 'rtl' : 'ltr'}">${option.label}</span><span class="language-selector__local" dir="${isRtl(locale) ? 'rtl' : 'ltr'}">(${languageNameIn(locale, option.code, option.label)})</span></span></a>`).join(''));
 }
 export function updateSharedHeader($, data, locale, key) {
   if (!$('.site-header').length) return;
@@ -264,7 +267,7 @@ export function updateSharedHeader($, data, locale, key) {
     ...(translatedCart ? { runtime: translatedCart.runtime } : {}),
   }));
   if (!hebrew && !translatedCart) $('.site-cart__drawer').attr('lang', 'en');
-  $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261118uniform1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=20261114hover1">`);
+  $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=20261114hover1">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);
   const cartVersion = translatedCart ? '20261210locales1' : '20261209rf1';
