@@ -417,7 +417,14 @@ test("Google founders can open the WFB deep link, page through results, and clea
       ...["WL", "RL", "AL"].map((productLine, index) => ({
         systemId: String(17828 + index), productLine, hardwareType: "16.1",
         firmwareVersion: "W.12.26.9", mode: "dev", updatedAt: "2026-12-17T10:12:00Z",
-      }))],
+      })),
+      // Lines the board cannot carry: Large lines before 16.1, 16.0 lines on 8.0.
+      ...[["BL", "16.0"], ["AL", "16.0"], ["WG", "8.0"], ["BU", "8.0"], ["WO", "8.0"]].map(([productLine, hardwareType], index) => ({
+        systemId: String(17840 + index), productLine, hardwareType,
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:13:00Z",
+      })),
+      { systemId: "17850", productLine: "WO", hardwareType: "16.0",
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:14:00Z" }],
       nextCursor: null,
     } });
   });
@@ -439,8 +446,10 @@ test("Google founders can open the WFB deep link, page through results, and clea
   assert.deepEqual(await body.getByRole("cell").allTextContents().then((cells) => cells.slice(0, 5)),
     ["17825", "WIFIGATE ALL", "16.1", "W.12.26.4", "PROD"]);
   assert.deepEqual(await body.getByRole("row").evaluateAll((rows) => rows.map((row) => row.cells[1].textContent)),
-    ["WIFIGATE ALL", "Small building", "Large building", "Work Large", "Roller shutter Large", "WIFIGATE ALL Large"],
-    "The WFB table identifies eligible Large lines");
+    ["WIFIGATE ALL", "Small building", "Large building", "Work Large", "Roller shutter Large", "WIFIGATE ALL Large", "Work"],
+    "The WFB table identifies eligible Large lines and leaves out lines the board cannot carry");
+  for (const systemId of ["17840", "17841", "17842", "17843", "17844"])
+    assert.equal(await body.getByText(systemId, { exact: true }).count(), 0, `${systemId} is not eligible on its board`);
   assert.equal(await page.getByText("must-never-appear").count(), 0);
   assert.equal(await workstationField(page, "wfb-more").isVisible(), false);
   assert.deepEqual(requestedCursors, [null, nextCursor]);

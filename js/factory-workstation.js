@@ -13,6 +13,15 @@ const wfbProductLines = new Map([
   ["RS", "Roller shutter"], ["RL", "Roller shutter Large"],
   ["ST", "Stay"], ["WG", "WIFIGATE ALL"], ["AL", "WIFIGATE ALL Large"],
 ]);
+// Product lines each board may carry, as in product_lines_v1.json. The backend
+// already filters the WFB table; a row outside this list is not shown.
+const standardBoardLines = ["PH", "BS", "RS", "ST"];
+const boardLines = new Map([
+  ["8.0", new Set(standardBoardLines)],
+  ["16.0", new Set([...standardBoardLines, "BU", "SA", "WO", "WG"])],
+  ["16.1", new Set([...standardBoardLines, "BU", "SA", "WO", "WG", "BL", "SL", "WL", "RL", "AL"])],
+]);
+const boardEligible = (system) => boardLines.get(system.hardwareType)?.has(system.productLine) === true;
 
 function validWorkspace(workspace) {
   return workspace?.mode === "PROD" &&
@@ -145,7 +154,7 @@ export function mountFactoryWorkstation({ root, identity, user, language, operat
       if (signal.aborted || workspace?.role === "operator") return;
       if (!validWfbPage(page) || (page.nextCursor && page.nextCursor === wfbCursor)) throw new Error("factory-wfb-table-contract");
       const body = field("wfb-rows");
-      for (const system of page.items) {
+      for (const system of page.items.filter(boardEligible)) {
         const row = body.insertRow();
         const values = [system.systemId, wfbProductLines.get(system.productLine), system.hardwareType,
           system.firmwareVersion || "—", system.mode.toUpperCase(), formatDate(system.updatedAt)];
