@@ -52,20 +52,25 @@ function serialize(items) {
     .join(",");
 }
 
-export function normalizeCart(items) {
+// A saved item stays in the cookie by default, sold out or not: a sold-out item
+// is shown as such and never ordered. The cart drawer passes a drop rule that
+// removes future hardware only when live availability of a configured
+// inventory (js/shop-stock.js) says it is sold out, so a missing or
+// undeployed API never deletes a saved Large model.
+const keepAll = () => false;
+
+export function normalizeCart(items, { drop = keepAll } = {}) {
   const quantities = new Map();
   for (const item of Array.isArray(items) ? items : []) {
     const product = cartProduct(item?.productId);
     const quantity = Number(item?.quantity);
-    // Future hardware is never a cart item, even in a previously saved cookie.
-    // A regular sold-out shutter may still appear in a historical cart.
-    if (!product || product.futureHardware || !Number.isInteger(quantity) || quantity < 1) continue;
+    if (!product || drop(product) || !Number.isInteger(quantity) || quantity < 1) continue;
     quantities.set(product.id, Math.min(product.max, (quantities.get(product.id) ?? 0) + quantity));
   }
   return CART_CATALOG.filter(({ id }) => quantities.has(id)).map(({ id }) => ({ productId: id, quantity: quantities.get(id) }));
 }
 
-export function readCart(cookies = globalThis.document?.cookie ?? "") {
+export function readCart(cookies = globalThis.document?.cookie ?? "", options) {
   const entry = cookies.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${CART_COOKIE}=`));
   if (!entry) return [];
   let value;
@@ -73,14 +78,14 @@ export function readCart(cookies = globalThis.document?.cookie ?? "") {
   return normalizeCart(value.split(",").map((pair) => {
     const [productId, quantity] = pair.split(":");
     return { productId, quantity: Number(quantity) };
-  }));
+  }), options);
 }
 
-export function writeCart(items) {
-  const value = serialize(normalizeCart(items));
+export function writeCart(items, options) {
+  const value = serialize(normalizeCart(items, options));
   const secure = globalThis.location?.protocol === "https:" ? "; Secure" : "";
   document.cookie = value
     ? `${CART_COOKIE}=${encodeURIComponent(value)}; Path=/; Max-Age=${MAX_AGE_SECONDS}; SameSite=Lax${secure}`
     : `${CART_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
-  return readCart();
+  return readCart(undefined, options);
 }

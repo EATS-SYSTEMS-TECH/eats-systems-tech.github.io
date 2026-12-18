@@ -18,12 +18,16 @@ function shopPath(locale, product) {
   return `${locale === "en" ? "" : `/${locale.toLowerCase()}`}/shop/${slug ? `${slug}/` : ""}`;
 }
 
-async function openShop(browser, origin, locale, width, product, { touch = false } = {}) {
+// A stand-in for the WIFIGATE API answering the shop's cross-origin requests.
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST" };
+
+async function openShop(browser, origin, locale, width, product, { touch = false, api } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 920 }, hasTouch: touch, isMobile: touch });
   const page = await context.newPage();
   const pageErrors = [];
   const localFailures = [];
   const writes = [];
+  const shopApi = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("response", (response) => {
     if (response.url().startsWith(origin) && response.status() >= 400)
@@ -33,6 +37,14 @@ async function openShop(browser, origin, locale, width, product, { touch = false
   // any prospective purchase endpoint out of the isolated browser session.
   await context.route("**/*", async (route) => {
     const request = route.request();
+    // The shop availability and order API (js/shop-stock.js) is unreachable
+    // here, as before its deployment: the shop keeps its static state.
+    if (new URL(request.url()).pathname.startsWith("/api/v1/shop/")) {
+      if (request.method() === "OPTIONS") return api ? route.fulfill({ status: 204, headers: CORS }) : route.abort();
+      shopApi.push({ method: request.method(), path: new URL(request.url()).pathname, body: request.postDataJSON?.() ?? null });
+      const reply = api?.(request);
+      return reply ? route.fulfill({ contentType: "application/json", headers: CORS, ...reply, body: JSON.stringify(reply.body ?? {}) }) : route.abort();
+    }
     if (!["GET", "HEAD"].includes(request.method())) {
       writes.push({ method: request.method(), url: request.url() });
       return route.abort();
@@ -42,7 +54,7 @@ async function openShop(browser, origin, locale, width, product, { touch = false
   });
   await page.goto(origin + shopPath(locale, product), { waitUntil: "load" });
   await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
-  return { context, page, pageErrors, localFailures, writes };
+  return { context, page, pageErrors, localFailures, writes, shopApi };
 }
 
 async function assertSharedCatalog(page, locale, width, product) {
@@ -58,23 +70,23 @@ async function assertSharedCatalog(page, locale, width, product) {
   const mainText = await page.locator(".shop-main").innerText();
   assert.doesNotMatch(mainText, /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is published");
   const home = locale === "he" ? "/he/" : locale === "en" ? "/" : `/${locale.toLowerCase()}/`;
-  assert.equal(await page.locator(".shop-purchase").count(), product && !soldOut ? 1 : 0,
-    "Only available details pages have an add-to-cart control");
-  const stock = content.locator(".shop-sold-out");
+  assert.equal(await page.locator(".shop-purchase:visible").count(), product && !soldOut ? 1 : 0,
+    "Only available details pages show an add-to-cart control");
+  const stock = content.locator(".shop-sold-out:visible");
   assert.equal(await stock.count(), !product ? soldOutProducts.size : soldOut ? 1 : 0);
   for (const text of await stock.allTextContents()) {
     if (locale === "ar") assert.notEqual(text, "Sold out");
     else assert.equal(text, locale === "he" ? "אזל מהמלאי" : "Sold out");
   }
   if (!product) {
-    assert.deepEqual(await content.locator(".shop-sold-out").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
+    assert.deepEqual(await content.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
       [...soldOutProducts], "Only Large models and the regular Roller shutter are sold out");
   }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
-  assert.equal(await page.locator("input[name='shop-plan'][value='wifigate-host']").count(), offerPlans && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
-  assert.equal(await page.locator(".shop-plan-picker").count(), offerPlans ? 1 : 0, "Only available online product pages offer plans");
-  assert.equal(await page.locator("[data-shop-rf]").count(), offerPlans ? 1 : 0, "Only available online product pages offer remote support");
+  assert.equal(await page.locator(".shop-plan-picker:visible input[name='shop-plan'][value='wifigate-host']").count(), offerPlans && !hostHidden ? 1 : 0, "The shop only offers Host when it is visible");
+  assert.equal(await page.locator(".shop-plan-picker:visible").count(), offerPlans ? 1 : 0, "Only available online product pages offer plans");
+  assert.equal(await page.locator("[data-shop-rf]:visible").count(), offerPlans ? 1 : 0, "Only available online product pages offer remote support");
   if (offline.has(product)) assert.equal(await page.locator(".shop-product-info__note").isVisible(), true, "The offline line explains why it has no plans");
   assert.doesNotMatch(mainText, /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
   if (!product) {
@@ -491,7 +503,7 @@ test("product keyboard navigation, native accordions and deep-route header cart 
       await page.keyboard.press("Space");
       assert.equal(await summary.evaluate((element) => element.parentElement.open), before);
       assert.equal(await page.locator(".site-cart__count").isHidden(), true);
-      assert.equal(await page.locator(".shop-purchase").count(), 0);
+      assert.equal(await page.locator(".shop-purchase:visible").count(), 0);
       const cart = page.locator(".site-cart__trigger");
       await cart.focus();
       await page.keyboard.press("Enter");
@@ -523,17 +535,22 @@ test("product keyboard navigation, native accordions and deep-route header cart 
 test("a WIFIGATE ALL-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
-    const { page, context, writes } = await openShop(browser, origin, locale, 390, "wifigate-999");
+    const { page, context, writes, shopApi } = await openShop(browser, origin, locale, 390, "wifigate-999");
     try {
       await page.evaluate(() => {
-        window.open = (url) => { window.inquiryUrl = url; return null; };
+        window.opened = [];
+        window.open = (url, target, features) => { window.opened.push({ url, target, features }); if (url) window.inquiryUrl = url; return null; };
       });
       await page.locator(".shop-purchase").click();
       assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-999", quantity: 1 }]);
       await page.locator(".site-cart__checkout").click();
-      const inquiry = new URL(await page.evaluate(() => window.inquiryUrl));
+      const inquiry = new URL(await page.waitForFunction(() => window.inquiryUrl).then((handle) => handle.jsonValue()));
       assert.equal(inquiry.origin + inquiry.pathname, "https://wa.me/972553092029");
       assert.match(inquiry.searchParams.get("text"), /WIFIGATE ALL × 1/);
+      assert.doesNotMatch(inquiry.searchParams.get("text"), /S[0-9A-HJKMNP-TV-Z]{11}/, "Without a recorded order there is no order number");
+      assert.deepEqual(shopApi.filter(({ method }) => method === "POST"), [], "Without the shop API checkout records nothing");
+      assert.deepEqual(await page.evaluate(() => window.opened.map(({ target, features }) => [target, features])), [["_blank", "noopener"]], "Only the plain WhatsApp link opens");
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-999", quantity: 1 }], "The cart stays until an order is recorded");
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
@@ -545,7 +562,7 @@ test("remote support joins the controller as an asterisked cart item and WhatsAp
     const { page, context, writes } = await openShop(browser, origin, locale, 390, "wifigate-private-home");
     try {
       await page.evaluate(() => {
-        window.open = (url) => { window.inquiryUrl = url; return null; };
+        window.open = (url) => { if (url) window.inquiryUrl = url; return null; };
       });
       const rejectCookies = page.locator("[data-cookie-reject]");
       if (await rejectCookies.isVisible()) await rejectCookies.click();
@@ -562,7 +579,7 @@ test("remote support joins the controller as an asterisked cart item and WhatsAp
       assert.match(await rfItem.locator(".site-cart__item-rf").textContent(), /^\* .*433\.92MHz/);
       assert.equal(await page.locator(".site-cart__item[data-product='wifigate-private-home'] .site-cart__item-rf").count(), 0);
       await page.locator(".site-cart__checkout").click();
-      const text = new URL(await page.evaluate(() => window.inquiryUrl)).searchParams.get("text");
+      const text = new URL(await page.waitForFunction(() => window.inquiryUrl).then((handle) => handle.jsonValue())).searchParams.get("text");
       assert.match(text, /• WIFIGATE Private home × 1 /);
       assert.match(text, /• WIFIGATE Private home \* × 1 .*\(\* .*433\.92MHz.*\)/);
       assert.deepEqual(writes, []);
@@ -570,7 +587,7 @@ test("remote support joins the controller as an asterisked cart item and WhatsAp
   }
 });
 
-test("Large models cannot be restored, added, resized or included in a WhatsApp order", async (t) => {
+test("saved Large models stay sold out without live stock and are never added, resized or ordered", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context, writes } = await openShop(browser, origin, "he", 390);
   t.after(() => context.close());
@@ -578,11 +595,15 @@ test("Large models cannot be restored, added, resized or included in a WhatsApp 
   await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent(saved.join(",")), url: origin }]);
   await page.reload();
   await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
-  const expected = [{ productId: "wifigate-work", quantity: 2 }];
+  // Without live availability a saved Large model is kept (no remote variant
+  // exists) and shown as sold out; only live stock may remove it.
+  const catalogOrder = await page.evaluate(() => window.WIFIGATE_CART.products.map(({ id }) => id));
+  const expected = [...large.map((productId) => ({ productId, quantity: 3 })), { productId: "wifigate-work", quantity: 2 }]
+    .sort((a, b) => catalogOrder.indexOf(a.productId) - catalogOrder.indexOf(b.productId));
   assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
   await page.evaluate((ids) => {
     window.inquiries = [];
-    window.open = (url) => { window.inquiries.push(url); return null; };
+    window.open = (url) => { if (url) window.inquiries.push(url); return null; };
     for (const productId of ids) {
       window.WIFIGATE_CART.addItem({ productId });
       window.WIFIGATE_CART.setQuantity(productId, 7);
@@ -590,11 +611,32 @@ test("Large models cannot be restored, added, resized or included in a WhatsApp 
   }, large);
   assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
   await page.locator(".site-cart__trigger").click();
+  for (const productId of large) {
+    const row = page.locator(`.site-cart__item[data-product='${productId}']`);
+    assert.match(await row.locator(".site-cart__item-note").textContent(), /אזל מהמלאי.*3/);
+    assert.equal(await row.locator(".site-cart__quantity").count(), 0);
+  }
   await page.locator(".site-cart__checkout").click();
-  const message = new URL(await page.evaluate(() => window.inquiries[0])).searchParams.get("text");
+  const message = new URL(await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue())).searchParams.get("text");
   assert.match(message, /WIFIGATE Work/);
   assert.doesNotMatch(message, /Large/);
+  const cookie = decodeURIComponent((await context.cookies()).find(({ name }) => name === "wifigate_cart").value);
+  for (const productId of large) assert.match(cookie, new RegExp(`(^|,)${productId}:3(,|$)`), "The cookie keeps saved Large models");
   assert.deepEqual(writes, []);
+});
+
+test("live stock removes a sold-out saved Large model from the cookie and keeps one in stock", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = availabilityReply(liveStock({ "wifigate-building-large": { available: false, max: 0 }, "wifigate-work-large": { available: true, max: 5 } }));
+  const { page, context, shopApi } = await openShop(browser, origin, "en", 390, undefined, { api });
+  t.after(() => context.close());
+  await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate-building-large:3,wifigate-work:1,wifigate-work-large:2"), url: origin }]);
+  await page.reload();
+  await page.waitForFunction(() => window.WIFIGATE_CART?.getItems().length === 2);
+  assert.ok(shopApi.some(({ method }) => method === "GET"));
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-work", quantity: 1 }, { productId: "wifigate-work-large", quantity: 2 }]);
+  const cookie = decodeURIComponent((await context.cookies()).find(({ name }) => name === "wifigate_cart").value);
+  assert.equal(cookie, "wifigate-work:1,wifigate-work-large:2");
 });
 
 test("a saved Roller shutter remains readable but is excluded from WhatsApp inquiries", async (t) => {
@@ -606,7 +648,7 @@ test("a saved Roller shutter remains readable but is excluded from WhatsApp inqu
   await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
   await page.evaluate((id) => {
     window.inquiries = [];
-    window.open = (url) => { window.inquiries.push(url); return null; };
+    window.open = (url) => { if (url) window.inquiries.push(url); return null; };
     window.WIFIGATE_CART.addItem({ productId: id });
     window.WIFIGATE_CART.setQuantity(id, 6);
   }, shutter);
@@ -622,7 +664,7 @@ test("a saved Roller shutter remains readable but is excluded from WhatsApp inqu
 
   await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-999" }));
   await checkout.click();
-  const [url] = await page.evaluate(() => window.inquiries);
+  const url = await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue());
   const message = new URL(url).searchParams.get("text");
   assert.match(message, /WIFIGATE ALL × 1/);
   assert.doesNotMatch(message, /Roller shutter/);
@@ -645,4 +687,168 @@ test("Arabic shop pages use localized right-to-left product content", async (t) 
       assert.deepEqual(writes, []);
     } finally { await context.close(); }
   }
+});
+
+// Live availability from /api/v1/shop/availability (js/shop-stock.js).
+const liveStock = (overrides = {}) => ({
+  configured: true,
+  products: { ...Object.fromEntries(products.flatMap((id) => [id, `${id}-rf`]).map((id) => [id, { available: true, max: 50 }])), ...overrides },
+});
+const availabilityReply = (body, status = 200) => (request) => (request.method() === "GET" ? { status, body } : undefined);
+// Records the blank WhatsApp tab opened in the click and where it is sent.
+function capturePopup() {
+  window.inquiries = [];
+  window.open = (url) => {
+    if (url) { window.inquiries.push(url); return null; }
+    window.popup = { closed: false, opener: {}, close() { this.closed = true; }, location: { set href(value) { window.inquiries.push(value); } } };
+    return window.popup;
+  };
+}
+
+test("live availability swaps sold-out badges and cart controls in the catalog and on product pages", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = availabilityReply(liveStock({ "wifigate-private-home": { available: false, max: 0 }, "wifigate-private-home-rf": { available: false, max: 0 }, "wifigate-building-large": { available: true, max: 3 } }));
+  {
+    const { page, context, shopApi, pageErrors } = await openShop(browser, origin, "en", 1440, undefined, { api });
+    try {
+      const large = page.locator(".shop-product-card[data-product='wifigate-building-large']");
+      await large.locator("[data-shop-cart]").waitFor({ state: "visible" });
+      assert.equal(await large.locator(".shop-sold-out").isVisible(), false);
+      const home = page.locator(".shop-product-card[data-product='wifigate-private-home']");
+      assert.equal(await home.locator(".shop-sold-out").isVisible(), true);
+      assert.equal(await home.locator("[data-shop-cart]").isVisible(), false);
+      assert.equal(await page.locator(".shop-product-card[data-product='wifigate-roller-shutter'] [data-shop-cart]").isVisible(), true, "Live stock overrides the static shutter flag");
+      assert.equal(await page.locator("[data-business='manager'] [data-shop-cart]").isVisible(), true, "Subscriptions are never sold out");
+      await large.locator("[data-shop-cart]").click();
+      await page.evaluate(() => { window.WIFIGATE_CART.setQuantity("wifigate-building-large", 7); window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home" }); });
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-building-large", quantity: 3 }], "The cart caps a product at its live maximum and refuses sold-out products");
+      assert.equal(await page.locator(".site-cart__item[data-product='wifigate-building-large'] .site-cart__quantity button").last().isDisabled(), true);
+      assert.equal(shopApi.filter(({ method }) => method === "GET").length, 1, "One availability request per page view");
+      // A saved Large model survives a reload while 16.1 stock exists.
+      await page.reload();
+      await page.waitForFunction(() => window.WIFIGATE_CART?.getItems().length === 1);
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-building-large", quantity: 3 }]);
+      assert.deepEqual(pageErrors, []);
+    } finally { await context.close(); }
+  }
+  {
+    const { page, context } = await openShop(browser, origin, "he", 390, "wifigate-building-large", { api });
+    try {
+      await page.locator(".shop-purchase").waitFor({ state: "visible" });
+      assert.equal(await page.locator(".shop-product-info .shop-sold-out").isVisible(), false);
+      assert.equal(await page.locator(".shop-plan-picker").isVisible(), true);
+      assert.equal(await page.locator(".shop-availability").isVisible(), true);
+      assert.match(await page.locator(".shop-product-info__hardware").textContent(), /16\.1/, "The 16.1 note stays");
+      await page.locator(".shop-plan-picker input[value='wifigate-manager']").check({ force: true });
+      await page.locator(".shop-purchase").click();
+      assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-building-large", quantity: 1 }, { productId: "wifigate-manager", quantity: 1 }]);
+    } finally { await context.close(); }
+  }
+  {
+    const { page, context } = await openShop(browser, origin, "en", 390, "wifigate-private-home", { api });
+    try {
+      await page.locator(".shop-product-info .shop-sold-out").waitFor({ state: "visible" });
+      assert.equal(await page.locator(".shop-purchase, [data-shop-rf], .shop-plan-picker, .shop-availability").evaluateAll((elements) => elements.filter((element) => !element.hidden).length), 0);
+    } finally { await context.close(); }
+  }
+});
+
+test("an unconfigured inventory or a missing API keeps the static sold-out state", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const api of [availabilityReply({ configured: false }), availabilityReply({ error: { code: "NOT_FOUND" } }, 404)]) {
+    const { page, context, shopApi } = await openShop(browser, origin, "en", 1440, undefined, { api });
+    try {
+      await page.waitForFunction(() => document.readyState === "complete");
+      await expectEventually(() => shopApi.length === 1);
+      await page.waitForTimeout(100);
+      assert.deepEqual(await page.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)), [...soldOutProducts]);
+      assert.equal(await page.evaluate(() => { window.WIFIGATE_CART.addItem({ productId: "wifigate-building-large" }); return window.WIFIGATE_CART.getItems().length; }), 0);
+      // An answered but unconfigured inventory still records the order
+      // (untracked); a missing API keeps the plain WhatsApp link.
+      const answered = api({ method: () => "GET" }).status === 200;
+      await page.evaluate(capturePopup);
+      await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-999" }));
+      await page.locator(".site-cart__trigger").click();
+      await page.locator(".site-cart__checkout").click();
+      const url = await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue());
+      assert.match(new URL(url).searchParams.get("text"), /WIFIGATE ALL × 1/);
+      assert.equal(shopApi.filter(({ method }) => method === "POST").length, answered ? 1 : 0);
+      assert.equal(await page.evaluate(() => Boolean(window.popup)), answered, "A blank tab opens only when the order is recorded");
+    } finally { await context.close(); }
+  }
+});
+
+async function expectEventually(check, timeout = 5000) {
+  const end = Date.now() + timeout;
+  while (!check()) {
+    if (Date.now() > end) throw new Error("Condition not met");
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
+test("a recorded shop order adds its number to the WhatsApp message and empties the cart", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const locale of ["en", "he"]) {
+    const api = (request) => {
+      if (request.method() === "GET") return { body: liveStock() };
+      const body = request.postDataJSON();
+      return { status: 201, body: { order: { id: body.orderId, status: "new", items: body.items.map((item) => ({ ...item, allocation: { "8.0": item.quantity } })), stockTracked: true, createdAt: "2026-12-18T10:00:00.000Z" } } };
+    };
+    const { page, context, shopApi } = await openShop(browser, origin, locale, 390, "wifigate-private-home", { api });
+    try {
+      // Orders are recorded only after the availability endpoint answered.
+      await expectEventually(() => shopApi.some(({ method }) => method === "GET"));
+      await page.waitForTimeout(100);
+      await page.evaluate(capturePopup);
+      await page.locator(".shop-purchase").click();
+      await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" }));
+      await page.locator(".site-cart__checkout").click();
+      const url = await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue());
+      const lines = new URL(url).searchParams.get("text").split("\n");
+      const order = shopApi.find(({ method }) => method === "POST").body;
+      assert.match(order.orderId, /^S[0-9A-HJKMNP-TV-Z]{11}$/);
+      assert.deepEqual(order.items, [{ product: "wifigate-private-home", quantity: 1 }, { product: "wifigate-manager", quantity: 1 }]);
+      assert.equal(order.language, locale);
+      assert.equal(lines.at(-1), `${locale === "he" ? "מספר הזמנה" : "Order number"}: ${order.orderId}`);
+      assert.equal(await page.evaluate(() => window.popup.opener), null, "The WhatsApp tab cannot reach the shop");
+      await page.waitForFunction(() => window.WIFIGATE_CART.getItems().length === 0);
+      assert.equal(await page.evaluate(() => window.inquiries.length), 1);
+    } finally { await context.close(); }
+  }
+});
+
+for (const sharedPool of [false, true]) test(`an order refused as out of stock keeps the cart, closes the tab and says so politely${sharedPool ? " (shared board pool still looks available)" : ""}`, async (t) => {
+  const { origin, browser } = await startSite(t);
+  let stock = liveStock();
+  const api = (request) => {
+    if (request.method() === "GET") return { body: stock };
+    // Products share board pools: the refreshed per-product answer may still
+    // look available, yet the refused product must show as sold out.
+    if (!sharedPool) stock = liveStock({ "wifigate-work": { available: false, max: 0 } });
+    return { status: 409, body: { error: { code: "OUT_OF_STOCK", message: "Out of stock", details: { products: ["wifigate-work"] } } } };
+  };
+  const { page, context, shopApi } = await openShop(browser, origin, "he", 390, "wifigate-work", { api });
+  t.after(() => context.close());
+  await expectEventually(() => shopApi.some(({ method }) => method === "GET"));
+  await page.waitForTimeout(100);
+  await page.evaluate(capturePopup);
+  await page.locator(".shop-purchase").click();
+  await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-999" }));
+  await page.locator(".site-cart__checkout").click();
+  const status = page.locator(".site-cart__status");
+  await status.waitFor({ state: "visible" });
+  assert.equal(await status.getAttribute("role"), "status");
+  assert.match(await status.textContent(), /אזלו הרגע/);
+  assert.equal(await page.evaluate(() => window.popup.closed), true);
+  assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-work", quantity: 1 }, { productId: "wifigate-999", quantity: 1 }]);
+  assert.match(await page.locator(".site-cart__item[data-product='wifigate-work'] .site-cart__item-note").textContent(), /אזל מהמלאי/);
+  assert.equal(shopApi.filter(({ method }) => method === "GET").length, 2, "Availability is refreshed after the refusal");
+  assert.equal(await page.locator(".shop-product-info .shop-sold-out").isVisible(), true, "The product page shows the new state");
+  // Retrying sends only what is still available, under a new order number.
+  await page.locator(".site-cart__checkout").click();
+  await expectEventually(() => shopApi.filter(({ method }) => method === "POST").length === 2);
+  const [first, second] = shopApi.filter(({ method }) => method === "POST").map(({ body }) => body);
+  assert.deepEqual(second.items, [{ product: "wifigate-999", quantity: 1 }]);
+  assert.notEqual(second.orderId, first.orderId);
 });

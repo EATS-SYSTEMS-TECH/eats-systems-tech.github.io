@@ -46,19 +46,54 @@ try {
     await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate:3,wifigate-building:999,unknown:3,wifigate-manager:4"), url: origin }]);
     await page.reload({ waitUntil: "networkidle" });
     assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), [{ productId: "wifigate-building", quantity: 50 }, { productId: "wifigate-manager", quantity: 1 }]);
-    await page.evaluate(() => { window.__opened = []; window.open = (url, target, features) => { window.__opened.push({ url, target, features }); return null; }; });
+    // Without the shop API (not deployed here) checkout is the plain WhatsApp
+    // link: no blank tab, no order request.
+    const shopRequests = [];
+    page.on("request", (request) => { if (request.method() === "POST" && new URL(request.url()).pathname === "/api/v1/shop/orders") shopRequests.push(request.method()); });
+    const captureOpen = () => page.evaluate(() => { window.__opened = []; window.open = (url, target, features) => { window.__opened.push({ url, target, features }); return null; }; });
+    await captureOpen();
     await page.locator(".site-cart__trigger").click();
     assert.equal(await page.locator(".site-cart__checkout").textContent(), locale === "he" ? "אשמח לשמוע פרטים ב־WhatsApp" : "I'd like to hear more on WhatsApp");
     assert.equal(await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__tile").textContent(), "", "Subscriptions show only the WIFIGATE logo");
     assert.match(await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__tile img").getAttribute("src"), /wifigate-stacked-logo\.webp$/);
     await page.locator(".site-cart__checkout").click();
-    const [opened] = await page.evaluate(() => window.__opened);
+    await page.waitForFunction(() => window.__opened.length === 1);
+    await page.waitForTimeout(200);
+    const [opened, ...extra] = await page.evaluate(() => window.__opened);
+    assert.deepEqual(extra, [], "Only the WhatsApp tab opens");
     const whatsapp = new URL(opened.url);
     assert.equal(whatsapp.origin + whatsapp.pathname, "https://wa.me/972553092029", "The cart goes to the WIFIGATE WhatsApp Business number");
-    assert.equal(opened.target, "_blank");
+    assert.deepEqual([opened.target, opened.features], ["_blank", "noopener"]);
+    assert.deepEqual(shopRequests, [], "No order request without the shop API");
+    assert.equal(await page.evaluate(() => typeof window.firebase === "undefined" && !performance.getEntriesByType("resource").some(({ name }) => /firebasejs|recaptcha/.test(name))), true, "Firebase and App Check are not loaded");
     assert.deepEqual(whatsapp.searchParams.get("text").split("\n"), locale === "he"
       ? ["שלום WIFIGATE, אשמח לשמוע פרטים על:", "• WIFIGATE Building × 50 יח׳", "• WIFIGATE Manager (מנוי)"]
-      : ["Hi WIFIGATE, I'd like to hear more about:", "• WIFIGATE Building × 50 units", "• WIFIGATE Manager (Subscription)"]);
+      : ["Hi WIFIGATE, I'd like to hear more about:", "• WIFIGATE Building × 50 units", "• WIFIGATE Manager (Subscription)"],
+      "Without a recorded order (no API here) the message has no order number");
+    assert.equal(await page.locator(".site-cart__count").textContent(), "51", "An unrecorded order keeps the cart");
+    // Once the API answers (here with an unconfigured inventory) checkout opens
+    // a blank tab within the click, records the order and names its number.
+    await page.route("**/api/v1/shop/**", (route) => {
+      const request = route.request();
+      const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST" };
+      if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+      if (request.method() === "GET") return route.fulfill({ status: 200, headers: cors, contentType: "application/json", body: JSON.stringify({ configured: false }) });
+      const { orderId, items } = request.postDataJSON();
+      return route.fulfill({ status: 201, headers: cors, contentType: "application/json", body: JSON.stringify({ order: { id: orderId, status: "new", items, stockTracked: false, createdAt: "2026-12-18T10:00:00.000Z" } }) });
+    });
+    await page.reload({ waitUntil: "networkidle" });
+    await captureOpen();
+    await page.locator(".site-cart__trigger").click();
+    await page.locator(".site-cart__checkout").click();
+    await page.waitForFunction(() => window.__opened.length === 2);
+    const [blank, sent] = await page.evaluate(() => window.__opened);
+    assert.deepEqual([blank.url, blank.target], ["", "_blank"], "The tab opens within the click, before the order request");
+    assert.equal(sent.target, "_blank");
+    assert.deepEqual(shopRequests, ["POST"], "An unconfigured inventory still records the order");
+    const recorded = new URL(sent.url).searchParams.get("text").split("\n");
+    assert.match(recorded.at(-1), locale === "he" ? /^מספר הזמנה: S[0-9A-HJKMNP-TV-Z]{11}$/ : /^Order number: S[0-9A-HJKMNP-TV-Z]{11}$/);
+    await page.waitForFunction(() => window.WIFIGATE_CART.getItems().length === 0);
+    await page.unroute("**/api/v1/shop/**");
     await page.keyboard.press("Escape");
     await page.evaluate(() => window.WIFIGATE_CART.clear());
     assert.equal(await page.locator(".site-cart__count").isHidden(), true);

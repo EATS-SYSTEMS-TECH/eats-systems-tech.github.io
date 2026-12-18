@@ -34,8 +34,8 @@ try {
           headingText: main.querySelector("h1").textContent.trim(),
           cards: [...main.querySelectorAll(".shop-product-card")].map((card) => ({
             id: card.dataset.product,
-            available: Boolean(card.querySelector("button[data-shop-cart]:enabled")),
-            soldOut: Boolean(card.querySelector(".shop-sold-out")),
+            available: Boolean(card.querySelector("button[data-shop-cart]:enabled:not([hidden])")),
+            soldOut: Boolean(card.querySelector(".shop-sold-out:not([hidden])")),
           })),
           stock: main.querySelectorAll(".shop-stock, .shop-waitlist").length,
         };

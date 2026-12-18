@@ -311,7 +311,9 @@
         "subscriptionNote": "Nuestro equipo hará el plan con usted",
         "greeting": "Hola WIFIGATE, me gustaría saber más sobre:",
         "units": "Unidades",
-        "rfNote": "Con mando a distancia de 433.92MHz"
+        "rfNote": "Con mando a distancia de 433.92MHz",
+        "orderNumber": "Número de pedido",
+        "soldOutNow": "Algunos productos de tu cesta se acaban de agotar. Revisa tu cesta y vuelve a intentarlo."
       },
       "unlimitedGuests": "Infinito invitados",
       "unlimitedVisitors": "Visitantes ilimitados",
@@ -645,7 +647,9 @@
         "subscriptionNote": "Notre équipe va organiser le plan avec vous",
         "greeting": "Bonjour WIFIGATE, je voudrais en savoir plus sur :",
         "units": "Unités",
-        "rfNote": "Avec prise en charge d’une télécommande 433.92MHz"
+        "rfNote": "Avec prise en charge d’une télécommande 433.92MHz",
+        "orderNumber": "Numéro de commande",
+        "soldOutNow": "Certains articles de votre panier viennent d’être épuisés. Vérifiez votre panier et réessayez."
       },
       "unlimitedGuests": "Les invités illimité",
       "unlimitedVisitors": "Visiteurs illimitées",
@@ -979,7 +983,9 @@
         "subscriptionNote": "Unser Team wird den Plan mit Ihnen organisieren",
         "greeting": "Hallo WIFIGATE, ich möchte mehr über:",
         "units": "Einheiten",
-        "rfNote": "Mit Unterstützung für 433.92MHz-Fernbedienungen"
+        "rfNote": "Mit Unterstützung für 433.92MHz-Fernbedienungen",
+        "orderNumber": "Bestellnummer",
+        "soldOutNow": "Einige Artikel in Ihrem Warenkorb sind gerade ausverkauft. Bitte prüfen Sie Ihren Warenkorb und versuchen Sie es erneut."
       },
       "unlimitedGuests": "Unbegrenzte Gäste",
       "unlimitedVisitors": "Unbegrenzte Besucher",
@@ -1313,7 +1319,9 @@
         "subscriptionNote": "Ons team zal het plan met u opstellen",
         "greeting": "Hallo WIFIGATE, ik wil graag meer over:",
         "units": "eenheden",
-        "rfNote": "Met ondersteuning voor een afstandsbediening van 433.92MHz"
+        "rfNote": "Met ondersteuning voor een afstandsbediening van 433.92MHz",
+        "orderNumber": "Bestelnummer",
+        "soldOutNow": "Sommige artikelen in je winkelwagen zijn net uitverkocht. Controleer je winkelwagen en probeer het opnieuw."
       },
       "unlimitedGuests": "Onbeperkt gasten",
       "unlimitedVisitors": "Onbeperkt bezoekers",
@@ -1647,7 +1655,9 @@
         "subscriptionNote": "Il nostro team si arrenderà il piano con voi",
         "greeting": "Ciao WIFIGATE, vorrei sapere di più su:",
         "units": "Unità",
-        "rfNote": "Con supporto per telecomandi a 433.92MHz"
+        "rfNote": "Con supporto per telecomandi a 433.92MHz",
+        "orderNumber": "Numero d’ordine",
+        "soldOutNow": "Alcuni articoli del tuo carrello sono appena esauriti. Controlla il carrello e riprova."
       },
       "unlimitedGuests": "Gli ospiti illimitati",
       "unlimitedVisitors": "Visitatori illimitati",
@@ -1981,7 +1991,9 @@
         "subscriptionNote": "Nossa equipe irá organizar o plano com você",
         "greeting": "Olá WIFIGATE, gostaria de saber mais sobre:",
         "units": "Unidades",
-        "rfNote": "Com suporte para comandos de 433.92MHz"
+        "rfNote": "Com suporte para comandos de 433.92MHz",
+        "orderNumber": "Número da encomenda",
+        "soldOutNow": "Alguns artigos do seu carrinho acabaram de esgotar. Reveja o carrinho e tente novamente."
       },
       "unlimitedGuests": "Infinito convidado",
       "unlimitedVisitors": "Visitantes ilimitados",
@@ -2315,7 +2327,9 @@
         "subscriptionNote": "Nossa equipe irá organizar o plano com você",
         "greeting": "Olá WIFIGATE, gostaria de saber mais sobre:",
         "units": "Unidades",
-        "rfNote": "Com suporte a controles remotos de 433.92MHz"
+        "rfNote": "Com suporte a controles remotos de 433.92MHz",
+        "orderNumber": "Número do pedido",
+        "soldOutNow": "Alguns itens do seu carrinho acabaram de esgotar. Revise o carrinho e tente novamente."
       },
       "unlimitedGuests": "Infinito convidado",
       "unlimitedVisitors": "Visitantes ilimitados",
@@ -2649,7 +2663,9 @@
         "subscriptionNote": "Nasz zespół przygotuje z Tobą plan",
         "greeting": "Cześć WIFIGATE, chciałbym usłyszeć więcej o:",
         "units": "Jednostki",
-        "rfNote": "Z obsługą pilotów 433.92MHz"
+        "rfNote": "Z obsługą pilotów 433.92MHz",
+        "orderNumber": "Numer zamówienia",
+        "soldOutNow": "Niektóre produkty z Twojego koszyka właśnie się wyprzedały. Sprawdź koszyk i spróbuj ponownie."
       },
       "unlimitedGuests": "Nieograniczeni goście",
       "unlimitedVisitors": "Nieograniczeni odwiedzający",
@@ -2983,7 +2999,9 @@
         "subscriptionNote": "Vi vil arrangere planen sammen med deg.",
         "greeting": "Hei WIFIGATE, jeg vil gjerne høre mer om:",
         "units": "Enheter",
-        "rfNote": "Med støtte for fjernkontroll på 433.92MHz"
+        "rfNote": "Med støtte for fjernkontroll på 433.92MHz",
+        "orderNumber": "Ordrenummer",
+        "soldOutNow": "Noen varer i handlekurven din ble nettopp utsolgt. Se over handlekurven og prøv igjen."
       },
       "unlimitedGuests": "Unlimited gjester",
       "unlimitedVisitors": "Unlimited besøkende",
@@ -3317,7 +3335,9 @@
         "subscriptionNote": "Náš tým s vámi vyřeší plán",
         "greeting": "Ahoj WIFIGATE, rád bych slyšel více o:",
         "units": "jednotky",
-        "rfNote": "S podporou ovladačů 433.92MHz"
+        "rfNote": "S podporou ovladačů 433.92MHz",
+        "orderNumber": "Číslo objednávky",
+        "soldOutNow": "Některé položky ve vašem košíku byly právě vyprodány. Zkontrolujte košík a zkuste to znovu."
       },
       "unlimitedGuests": "Neomezení hosté",
       "unlimitedVisitors": "Neomezení návštěvníci",
@@ -3651,7 +3671,9 @@
         "subscriptionNote": "Наша команда будет организовывать план с вами.",
         "greeting": "Здравствуйте WIFIGATE, я бы хотел узнать больше о:",
         "units": "единица",
-        "rfNote": "С поддержкой пультов 433.92MHz"
+        "rfNote": "С поддержкой пультов 433.92MHz",
+        "orderNumber": "Номер заказа",
+        "soldOutNow": "Некоторые товары в вашей корзине только что закончились. Проверьте корзину и попробуйте ещё раз."
       },
       "unlimitedGuests": "Неограниченные гостевые",
       "unlimitedVisitors": "Неограниченные посетители",
@@ -3985,7 +4007,9 @@
         "subscriptionNote": "Наша команда буде організовувати план з вами.",
         "greeting": "Здоров'я WIFIGATE, я хотів би почути більше про:",
         "units": "Одиниці",
-        "rfNote": "З підтримкою пультів 433.92MHz"
+        "rfNote": "З підтримкою пультів 433.92MHz",
+        "orderNumber": "Номер замовлення",
+        "soldOutNow": "Деякі товари у вашому кошику щойно закінчилися. Перевірте кошик і спробуйте ще раз."
       },
       "unlimitedGuests": "Нескінченні гості",
       "unlimitedVisitors": "Нескінченні відвідувачі",
@@ -4319,7 +4343,9 @@
         "subscriptionNote": "Ekibimiz sizinle planı düzenleyecek.",
         "greeting": "Merhaba WIFIGATE, daha fazlasını duymak isterdim:",
         "units": "Birimler",
-        "rfNote": "433.92MHz uzaktan kumanda desteğiyle"
+        "rfNote": "433.92MHz uzaktan kumanda desteğiyle",
+        "orderNumber": "Sipariş numarası",
+        "soldOutNow": "Sepetinizdeki bazı ürünler az önce tükendi. Lütfen sepetinizi kontrol edip tekrar deneyin."
       },
       "unlimitedGuests": "Sınırsız misafirler",
       "unlimitedVisitors": "Sınırsız Ziyaretçi",
@@ -4653,7 +4679,9 @@
         "subscriptionNote": "فريقنا سوف يقدم خطة معك",
         "greeting": "مرحبا WIFIGATE، أود أن أسمع المزيد عن:",
         "units": "الوحدات",
-        "rfNote": "مع دعم أجهزة التحكم بتردد 433.92MHz"
+        "rfNote": "مع دعم أجهزة التحكم بتردد 433.92MHz",
+        "orderNumber": "رقم الطلب",
+        "soldOutNow": "نفدت للتو بعض المنتجات الموجودة في سلتك. يُرجى مراجعة السلة والمحاولة مرة أخرى."
       },
       "unlimitedGuests": "ضيوف غير محدودين",
       "unlimitedVisitors": "زوار غير محدودين",
@@ -4987,7 +5015,9 @@
         "subscriptionNote": "हमारी टीम आपके साथ योजना तैयार करेगी",
         "greeting": "हाय WIFIGATE, मैं इसके बारे में और अधिक सुनना चाहता हूं:",
         "units": "इकाइयों",
-        "rfNote": "433.92MHz रिमोट के समर्थन के साथ"
+        "rfNote": "433.92MHz रिमोट के समर्थन के साथ",
+        "orderNumber": "ऑर्डर नंबर",
+        "soldOutNow": "आपके कार्ट के कुछ आइटम अभी-अभी स्टॉक से खत्म हो गए हैं। कृपया अपना कार्ट देखें और फिर से कोशिश करें।"
       },
       "unlimitedGuests": "अनगिनत मेहमान",
       "unlimitedVisitors": "अनगिनत आगंतुकों",
@@ -5321,7 +5351,9 @@
         "subscriptionNote": "আমাদের দল আপনার সাথে পরিকল্পনা করে দেবে।",
         "greeting": "হাই WIFIGATE, আমি আরও জানতে চাই:",
         "units": "ইউনিট",
-        "rfNote": "433.92MHz রিমোটের সমর্থনসহ"
+        "rfNote": "433.92MHz রিমোটের সমর্থনসহ",
+        "orderNumber": "অর্ডার নম্বর",
+        "soldOutNow": "আপনার কার্টের কিছু পণ্যের স্টক এইমাত্র শেষ হয়ে গেছে। অনুগ্রহ করে কার্টটি দেখে আবার চেষ্টা করুন।"
       },
       "unlimitedGuests": "অসম্ভব গতি",
       "unlimitedVisitors": "অসম্ভব দর্শক",
@@ -5655,7 +5687,9 @@
         "subscriptionNote": "आमच्या टीम तुमच्याबरोबर योजना तयार करणार आहे.",
         "greeting": "हे WIFIGATE, मी अधिक माहिती घेण्यासाठी आवडेल:",
         "units": "इकाई",
-        "rfNote": "433.92MHz रिमोटच्या समर्थनासह"
+        "rfNote": "433.92MHz रिमोटच्या समर्थनासह",
+        "orderNumber": "ऑर्डर क्रमांक",
+        "soldOutNow": "तुमच्या कार्टमधील काही वस्तूंचा साठा नुकताच संपला आहे. कृपया कार्ट तपासा आणि पुन्हा प्रयत्न करा."
       },
       "unlimitedGuests": "असीमित मेहमान",
       "unlimitedVisitors": "अनंतही विवाहित",
@@ -5989,7 +6023,9 @@
         "subscriptionNote": "మా బృందం మీతో కలిసి ప్రణాళికను సిద్ధం చేయడానికి మీకు సహాయపడుతుంది.",
         "greeting": "హలో WIFIGATE, నేను గురించి మరింత వినాలని కోరుకుంటున్నాను:",
         "units": "యూనిట్లు",
-        "rfNote": "433.92MHz రిమోట్‌కు మద్దతుతో"
+        "rfNote": "433.92MHz రిమోట్‌కు మద్దతుతో",
+        "orderNumber": "ఆర్డర్ నంబర్",
+        "soldOutNow": "మీ కార్ట్‌లోని కొన్ని వస్తువులు ఇప్పుడే స్టాక్ అయిపోయాయి. దయచేసి మీ కార్ట్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి."
       },
       "unlimitedGuests": "అపరిమితమైన అతిథులు.",
       "unlimitedVisitors": "అపరిమిత సంఖ్యలో సందర్శకులు.",
@@ -6323,7 +6359,9 @@
         "subscriptionNote": "我们的团队将与您一起安排计划",
         "greeting": "您好,WIFIGATE,我希望能听到更多:",
         "units": "单位",
-        "rfNote": "支持 433.92MHz 遥控器"
+        "rfNote": "支持 433.92MHz 遥控器",
+        "orderNumber": "订单号",
+        "soldOutNow": "购物车中的部分商品刚刚售罄。请检查购物车后重试。"
       },
       "unlimitedGuests": "无限客人",
       "unlimitedVisitors": "无限访问者",
@@ -6657,7 +6695,9 @@
         "subscriptionNote": "我們的團隊將與您一起安排計畫。",
         "greeting": "嗨 WIFIGATE, 我想聽更多關於: 的消息。",
         "units": "units 單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位單位",
-        "rfNote": "支援 433.92MHz 遙控器"
+        "rfNote": "支援 433.92MHz 遙控器",
+        "orderNumber": "訂單編號",
+        "soldOutNow": "購物車中的部分商品剛剛售罄。請檢查購物車後再試一次。"
       },
       "unlimitedGuests": "客人數量不限，不限人數。",
       "unlimitedVisitors": "訪客數量不限，不限次數。",
@@ -6991,7 +7031,9 @@
         "subscriptionNote": "チームはあなたの計画を整理します。",
         "greeting": "こんにちはWIFIGATE、もっと聞きたいと思います:",
         "units": "ユニット",
-        "rfNote": "433.92MHz リモコン対応"
+        "rfNote": "433.92MHz リモコン対応",
+        "orderNumber": "注文番号",
+        "soldOutNow": "カート内の一部の商品がたった今在庫切れになりました。カートを確認して、もう一度お試しください。"
       },
       "unlimitedGuests": "無制限のゲスト",
       "unlimitedVisitors": "無制限の訪問者",
@@ -7325,7 +7367,9 @@
         "subscriptionNote": "우리 팀은 당신과 함께 계획을 세울 것입니다.",
         "greeting": "안녕하세요 WIFIGATE, 나는 더 많은 것을 듣고 싶습니다 :",
         "units": "단위",
-        "rfNote": "433.92MHz 리모컨 지원"
+        "rfNote": "433.92MHz 리모컨 지원",
+        "orderNumber": "주문 번호",
+        "soldOutNow": "장바구니에 담긴 일부 상품이 방금 품절되었습니다. 장바구니를 확인한 후 다시 시도해 주세요."
       },
       "unlimitedGuests": "무제한 손님",
       "unlimitedVisitors": "무제한 방문자",
@@ -7659,7 +7703,9 @@
         "subscriptionNote": "Vores team vil udarbejde planen med dig",
         "greeting": "Hej WIFIGATE, jeg vil gerne høre mere om:",
         "units": "Enheder",
-        "rfNote": "Med understøttelse af fjernbetjening på 433.92MHz"
+        "rfNote": "Med understøttelse af fjernbetjening på 433.92MHz",
+        "orderNumber": "Ordrenummer",
+        "soldOutNow": "Nogle varer i din kurv er netop blevet udsolgt. Gennemgå din kurv, og prøv igen."
       },
       "unlimitedGuests": "Ubegrænset gæster",
       "unlimitedVisitors": "Ubegrænset besøgende",
@@ -7993,7 +8039,9 @@
         "subscriptionNote": "Vårt team kommer att ordna planen med dig",
         "greeting": "Hej WIFIGATE, jag skulle vilja höra mer om:",
         "units": "Enheter",
-        "rfNote": "Med stöd för fjärrkontroller på 433.92MHz"
+        "rfNote": "Med stöd för fjärrkontroller på 433.92MHz",
+        "orderNumber": "Ordernummer",
+        "soldOutNow": "Några varor i din varukorg har precis tagit slut. Gå igenom varukorgen och försök igen."
       },
       "unlimitedGuests": "Ogränta gäster",
       "unlimitedVisitors": "Ogränslösa besökare",
@@ -8327,7 +8375,9 @@
         "subscriptionNote": "Η ομάδα μας θα οργανώσει το σχέδιο μαζί σας",
         "greeting": "Γεια WIFIGATE, θα ήθελα να ακούσω περισσότερα για:",
         "units": "Μονάδες",
-        "rfNote": "Με υποστήριξη τηλεχειριστηρίων 433.92MHz"
+        "rfNote": "Με υποστήριξη τηλεχειριστηρίων 433.92MHz",
+        "orderNumber": "Αριθμός παραγγελίας",
+        "soldOutNow": "Ορισμένα προϊόντα στο καλάθι σας μόλις εξαντλήθηκαν. Ελέγξτε το καλάθι σας και δοκιμάστε ξανά."
       },
       "unlimitedGuests": "Ανεπίσημοι επισκέπτες",
       "unlimitedVisitors": "Απεριόριστοι επισκέπτες",
@@ -8661,7 +8711,9 @@
         "subscriptionNote": "Echipa noastră va organiza planul cu tine",
         "greeting": "Bună ziua WIFIGATE, aș dori să aud mai multe despre:",
         "units": "Unitățile",
-        "rfNote": "Cu suport pentru telecomenzi de 433.92MHz"
+        "rfNote": "Cu suport pentru telecomenzi de 433.92MHz",
+        "orderNumber": "Număr comandă",
+        "soldOutNow": "Unele produse din coșul tău tocmai s-au epuizat. Verifică coșul și încearcă din nou."
       },
       "unlimitedGuests": "Oaspeți nelimitat",
       "unlimitedVisitors": "Vizitatori nelimitat",
@@ -8995,7 +9047,9 @@
         "subscriptionNote": "Naš tim će s vama urediti plan.",
         "greeting": "Pozdrav WIFIGATE, volio bih čuti više o:",
         "units": "Jedinstvo",
-        "rfNote": "S podrškom za daljinske upravljače na 433.92MHz"
+        "rfNote": "S podrškom za daljinske upravljače na 433.92MHz",
+        "orderNumber": "Broj narudžbe",
+        "soldOutNow": "Neki artikli u vašoj košarici upravo su rasprodani. Provjerite košaricu i pokušajte ponovno."
       },
       "unlimitedGuests": "Neograničeni gosti",
       "unlimitedVisitors": "Neograničeni posjetitelji",
@@ -9329,7 +9383,9 @@
         "subscriptionNote": "Tiimimme järjestää suunnitelman kanssasi.",
         "greeting": "Hei WIFIGATE, haluan kuulla lisää tästä:",
         "units": "yksiköt",
-        "rfNote": "Tukee 433.92MHz:n kauko-ohjaimia"
+        "rfNote": "Tukee 433.92MHz:n kauko-ohjaimia",
+        "orderNumber": "Tilausnumero",
+        "soldOutNow": "Osa ostoskorisi tuotteista myytiin juuri loppuun. Tarkista ostoskori ja yritä uudelleen."
       },
       "unlimitedGuests": "rajoittamaton vierailija",
       "unlimitedVisitors": "rajoittamaton vierailija",
@@ -9663,7 +9719,9 @@
         "subscriptionNote": "Нашият екип ще организира плана с вас",
         "greeting": "Здравейте WIFIGATE, бих искал да чуя повече за:",
         "units": "единици",
-        "rfNote": "С поддръжка на дистанционни на 433.92MHz"
+        "rfNote": "С поддръжка на дистанционни на 433.92MHz",
+        "orderNumber": "Номер на поръчка",
+        "soldOutNow": "Някои продукти в количката ви току-що се изчерпаха. Прегледайте количката и опитайте отново."
       },
       "unlimitedGuests": "Неограничени гости",
       "unlimitedVisitors": "Неограничени посетители",
@@ -9997,7 +10055,9 @@
         "subscriptionNote": "Naš tim će sa vama organizovati plan.",
         "greeting": "Здраво WIFIGATE, волео бих да сазнам више о:",
         "units": "јединица",
-        "rfNote": "С подршком за даљинске управљаче на 433.92MHz"
+        "rfNote": "С подршком за даљинске управљаче на 433.92MHz",
+        "orderNumber": "Број поруџбине",
+        "soldOutNow": "Неки артикли у вашој корпи су управо распродати. Проверите корпу и покушајте поново."
       },
       "unlimitedGuests": "Неограничени гости",
       "unlimitedVisitors": "Неограничени посетиоци",
@@ -10331,7 +10391,9 @@
         "subscriptionNote": "Náš tím s vami vypracuje plán",
         "greeting": "Dobrý deň WIFIGATE, chcel by som počuť viac o:",
         "units": "jednotky",
-        "rfNote": "S podporou ovládačov 433.92MHz"
+        "rfNote": "S podporou ovládačov 433.92MHz",
+        "orderNumber": "Číslo objednávky",
+        "soldOutNow": "Niektoré položky vo vašom košíku sa práve vypredali. Skontrolujte košík a skúste to znova."
       },
       "unlimitedGuests": "Neobmedzený hosť",
       "unlimitedVisitors": "Neobmedzený návštevník",
@@ -10665,7 +10727,9 @@
         "subscriptionNote": "Naša ekipa bo z vami pripravila načrt",
         "greeting": "Hi WIFIGATE, rad bi slišal več o:",
         "units": "enote",
-        "rfNote": "S podporo za daljinske upravljalnike 433.92MHz"
+        "rfNote": "S podporo za daljinske upravljalnike 433.92MHz",
+        "orderNumber": "Številka naročila",
+        "soldOutNow": "Nekateri izdelki v vaši košarici so pravkar razprodani. Preglejte košarico in poskusite znova."
       },
       "unlimitedGuests": "Neomejeni gostje",
       "unlimitedVisitors": "Neomejeni obiskovalci",
@@ -10999,7 +11063,9 @@
         "subscriptionNote": "Tim kami akan menyelesaikan rencana dengan Anda.",
         "greeting": "Hi WIFIGATE, saya ingin mendengar lebih banyak tentang:",
         "units": "Unit",
-        "rfNote": "Mendukung remot 433.92MHz"
+        "rfNote": "Mendukung remot 433.92MHz",
+        "orderNumber": "Nomor pesanan",
+        "soldOutNow": "Beberapa item di keranjang Anda baru saja habis. Silakan periksa keranjang Anda dan coba lagi."
       },
       "unlimitedGuests": "tamu tak terbatas",
       "unlimitedVisitors": "Pengunjung Tak Terbatas",
@@ -11333,7 +11399,9 @@
         "subscriptionNote": "ทีมงานของเราจะจัดแผนกับคุณ",
         "greeting": "สวัสดี WIFIGATE, ฉันต้องการที่จะยินเพิ่มเติมเกี่ยวกับ:",
         "units": "หน่วย",
-        "rfNote": "รองรับรีโมต 433.92MHz"
+        "rfNote": "รองรับรีโมต 433.92MHz",
+        "orderNumber": "หมายเลขคำสั่งซื้อ",
+        "soldOutNow": "สินค้าบางรายการในรถเข็นของคุณเพิ่งหมด โปรดตรวจสอบรถเข็นแล้วลองอีกครั้ง"
       },
       "unlimitedGuests": "ผู้เข้าพักไม่ จํากัด",
       "unlimitedVisitors": "ผู้เข้าชมไม่ จํากัด",
@@ -11667,7 +11735,9 @@
         "subscriptionNote": "Nhóm của chúng tôi sẽ sắp xếp kế hoạch với bạn",
         "greeting": "Hi WIFIGATE, tôi muốn nghe thêm về:",
         "units": "đơn vị",
-        "rfNote": "Hỗ trợ điều khiển từ xa 433.92MHz"
+        "rfNote": "Hỗ trợ điều khiển từ xa 433.92MHz",
+        "orderNumber": "Mã đơn hàng",
+        "soldOutNow": "Một số sản phẩm trong giỏ hàng của bạn vừa hết hàng. Vui lòng kiểm tra lại giỏ hàng và thử lại."
       },
       "unlimitedGuests": "Khách không giới hạn",
       "unlimitedVisitors": "Khách không giới hạn",
@@ -12001,7 +12071,9 @@
         "subscriptionNote": "Pasukan kami akan menyelesaikan rancangan dengan anda.",
         "greeting": "Hi WIFIGATE, saya ingin mendengar lebih banyak tentang:",
         "units": "Unit",
-        "rfNote": "Dengan sokongan alat kawalan jauh 433.92MHz"
+        "rfNote": "Dengan sokongan alat kawalan jauh 433.92MHz",
+        "orderNumber": "Nombor pesanan",
+        "soldOutNow": "Sesetengah item dalam troli anda baru sahaja kehabisan stok. Sila semak troli anda dan cuba lagi."
       },
       "unlimitedGuests": "Pengunjung Tak Terbatas",
       "unlimitedVisitors": "Pengunjung Tak Terbatas",
@@ -12335,7 +12407,9 @@
         "subscriptionNote": "Ang aming team ay mag-aralan ng plano sa iyo",
         "greeting": "Hi WIFIGATE, gusto ko na mag-aalok sa mga bagay:",
         "units": "Mga Unit",
-        "rfNote": "May suporta sa 433.92MHz na remote control"
+        "rfNote": "May suporta sa 433.92MHz na remote control",
+        "orderNumber": "Numero ng order",
+        "soldOutNow": "Naubos na ang ilang item sa iyong cart. Pakisuri ang iyong cart at subukang muli."
       },
       "unlimitedGuests": "Mga Unlimited Guest",
       "unlimitedVisitors": "Unlimited mga turista",
@@ -12669,7 +12743,9 @@
         "subscriptionNote": "Csapatunk Önnel rendezi a tervet",
         "greeting": "Hi WIFIGATE, szeretnék többet megtudni a következőről:",
         "units": "egységek",
-        "rfNote": "433.92MHz-es távirányító támogatásával"
+        "rfNote": "433.92MHz-es távirányító támogatásával",
+        "orderNumber": "Rendelésszám",
+        "soldOutNow": "A kosarad néhány terméke épp most elfogyott. Nézd át a kosarad, és próbáld újra."
       },
       "unlimitedGuests": "Korlátlan vendégek",
       "unlimitedVisitors": "Korlátlan látogatók",

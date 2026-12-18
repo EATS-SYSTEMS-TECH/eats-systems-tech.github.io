@@ -28,4 +28,6 @@ export {
   adminListReservations,
   adminGetReservation,
   adminChangeReservationStatus,
+  adminGetInventory,
+  adminUpdateInventory,
 } from "./reservations/product-reservations.js";

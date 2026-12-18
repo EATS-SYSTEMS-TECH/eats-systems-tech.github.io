@@ -57,13 +57,18 @@ const hebrewLocationHeadlines = {
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 
-test("all five future models are display-only even in saved cookies and remote variants", () => {
+test("all five future models are sold out by default, have no remote variant and stay saved until live stock drops them", () => {
   for (const productId of large) {
     assert.equal(cartProduct(productId).futureHardware, "16.1");
     assert.equal(cartProduct(productId).soldOut, true);
     assert.equal(hasRfVariant(productId), false);
-    assert.deepEqual(normalizeCart([{ productId, quantity: 1 }]), []);
-    assert.deepEqual(readCart(`wifigate_cart=${productId}:1,${productId}-rf:2`), []);
+    // Without live data a saved Large model stays in the cookie (shown sold out).
+    assert.deepEqual(normalizeCart([{ productId, quantity: 2 }]), [{ productId, quantity: 2 }]);
+    assert.deepEqual(readCart(`wifigate_cart=${productId}:1,${productId}-rf:2`), [{ productId, quantity: 1 }]);
+    // The cart drops it only when live stock (js/shop-stock.js) says sold out.
+    const drop = (product) => product.id === productId;
+    assert.deepEqual(normalizeCart([{ productId, quantity: 1 }], { drop }), []);
+    assert.deepEqual(readCart(`wifigate_cart=${productId}:3`, { drop }), []);
   }
   for (const id of products) assert.equal(cartProduct(id).name, names[id]);
 });
@@ -126,8 +131,11 @@ test("The building lines show their sizes, and Large building is out of stock", 
         locale === "he" ? ["20 מנהלים", limits.he[product], "אורחים ללא הגבלה"] : ["20 admins", limits.en[product], "Unlimited guests"]);
       assert.ok($("#shop-local-opening-note").length, "Building lines open locally without a network");
       const soldOut = product === "wifigate-building-large";
-      assert.equal($(".shop-sold-out").length, soldOut ? 1 : 0);
-      assert.equal($(".shop-purchase, [data-shop-plan], [data-shop-rf]").length, soldOut ? 0 : 3);
+      assert.equal($(".shop-sold-out:not([hidden])").length, soldOut ? 1 : 0);
+      assert.equal($(".shop-purchase:not([hidden]), [data-shop-plan]:not([hidden]), [data-shop-rf]:not([hidden])").length, soldOut ? 0 : 3);
+      // Live availability can swap them: both states are in the page.
+      assert.equal($(`.shop-sold-out[data-shop-stock='${product}']`).length, 1);
+      assert.equal($(`.shop-purchase[data-shop-stock='${product}'], [data-shop-plan][data-shop-stock='${product}']`).length, 2);
       assert.doesNotMatch($.root().text(), /WIFIGATE (Pay|Host)|Shabbat|שבת/);
     }
   }
@@ -161,7 +169,7 @@ async function assertLocalTarget(reference, pageUrl, label) {
 function assertOrderControls($, main, locale, product) {
   const soldOut = soldOutProducts.has(product);
   const offerPlans = product && !soldOut && !offline.has(product);
-  const stock = main.find(".shop-sold-out");
+  const stock = main.find(".shop-sold-out:not([hidden])");
   if (product) {
     const hardware = main.find(".shop-product-info__hardware");
     assert.equal(hardware.length, large.includes(product) ? 1 : 0);
@@ -183,8 +191,19 @@ function assertOrderControls($, main, locale, product) {
   assert.equal(main.find(".shop-stock").length, 0, "No waitlist label: orders go to WhatsApp");
   assert.doesNotMatch(main.text(), /waitlist|רשימת ההמתנה/i);
   main.find(".shop-product-card__link").each((_, element) => assert.match($(element).attr("aria-label"), /WIFIGATE/, "Details links name their product"));
-  assert.equal(main.find(".shop-purchase").length, product && !soldOut ? 1 : 0,
-    "Only available details pages have an add-to-cart control");
+  assert.equal(main.find(".shop-purchase:not([hidden])").length, product && !soldOut ? 1 : 0,
+    "Only available details pages show an add-to-cart control");
+  // Every hardware control and badge carries its product and state for
+  // js/shop-page.js; the static flag shows exactly one of each pair.
+  main.find("[data-shop-when]").each((_, element) => {
+    const id = $(element).attr("data-shop-stock");
+    assert.ok(products.includes(id));
+    assert.equal($(element).is("[hidden]"), ($(element).attr("data-shop-when") === "sold-out") !== soldOutProducts.has(id));
+  });
+  for (const id of product ? [product] : products) {
+    assert.equal(main.find(`.shop-sold-out[data-shop-stock='${id}']`).length, 1, `${id} has a sold-out badge`);
+    assert.equal(main.find(`[data-shop-cart='${id}'][data-shop-when='available']`).length, 1, `${id} has a cart button`);
+  }
   main.find(".shop-purchase").each((_, element) => {
     assert.equal(element.tagName, "button");
     assert.equal($(element).attr("data-shop-cart"), product, "The detail adds its own product to the cart");
@@ -192,15 +211,15 @@ function assertOrderControls($, main, locale, product) {
   });
   assert.equal(main.find(".shop-waitlist").length, 0);
   assert.equal(main.find(".shop-business-card").length, product ? 0 : subscriptions.length, "The catalog presents the visible business subscriptions");
-  const carts = main.find("[data-shop-cart]");
+  const carts = main.find("[data-shop-cart]:not([hidden])");
   assert.deepEqual(carts.map((_, element) => $(element).attr("data-shop-cart")).get(),
     product ? soldOut ? [] : [product] : [...products.filter((id) => !soldOutProducts.has(id)), ...subscriptions],
     "Each available product and subscription adds its own cart id");
-  assert.deepEqual(main.find("input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
+  assert.deepEqual(main.find(".shop-plan-picker:not([hidden]) input[name='shop-plan']").map((_, element) => $(element).attr("value")).get(),
     offerPlans ? ["", ...subscriptions] : [], "Available online product pages offer only visible plans");
-  assert.equal(main.find(".shop-plan-picker").length, offerPlans ? 1 : 0, "Only available online product pages have a plan picker");
+  assert.equal(main.find(".shop-plan-picker:not([hidden])").length, offerPlans ? 1 : 0, "Only available online product pages show a plan picker");
   // Sensitive area ships without remotes; all Large models and Roller shutter are sold out.
-  assert.deepEqual(main.find("[data-shop-rf] input[name='shop-rf']").map((_, element) => $(element).attr("value")).get(),
+  assert.deepEqual(main.find("[data-shop-rf]:not([hidden]) input[name='shop-rf']").map((_, element) => $(element).attr("value")).get(),
     offerPlans ? ["", "rf"] : [], "Available online product pages offer remote support, without it by default");
   if (offerPlans) {
     assert.equal(main.find("[data-shop-rf] input:checked").attr("value"), "", "Without remote support is chosen by default");
@@ -256,7 +275,7 @@ function assertOrderControls($, main, locale, product) {
     }
     assert.ok(main.find("[data-business='manager'] .shop-business-card__segments span").last().text().trim());
     main.find(".shop-actions").each((_, element) => {
-      const action = $(element).children().first();
+      const action = $(element).children(":not([hidden])").first();
       assert.ok(action.is(soldOutProducts.has($(element).closest("[data-product]").attr("data-product")) ? ".shop-sold-out" : ".shop-actions__cart"));
     });
   }

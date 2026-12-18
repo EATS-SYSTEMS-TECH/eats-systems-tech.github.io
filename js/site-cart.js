@@ -1,7 +1,10 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
 // Products are not on sale yet: the cart is sent as a WhatsApp message to the
 // WIFIGATE WhatsApp Business account asking for details. No online payment.
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261217large1";
+// Availability is live when founders configured the inventory (shop-stock.js);
+// checkout then records the order first and adds its number to the message.
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261218stock1";
+import { STOCK_EVENT, canRecordOrders, fetchAvailability, isSoldOut, liveSoldOut, markSoldOut, maxQuantity, newOrderId, recordShopOrder, warmOrderIntegrity } from "./shop-stock.js?v=20261218stock1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.
@@ -26,15 +29,32 @@ if (trigger && drawer && backdrop) {
     : { items: "items", controller: "Controller", subscription: "Subscription", subscriptionNote: "Our team will arrange the plan with you", greeting: "Hi WIFIGATE, I'd like to hear more about:", units: "units" });
   const remoteNote = text.rfNote ?? rfNote(document.documentElement.lang);
   const outOfStock = text.soldOut ?? soldOutLabel(document.documentElement.lang);
+  const orderNumber = text.orderNumber ?? (isHebrew ? "מספר הזמנה" : "Order number");
+  const soldOutNow = text.soldOutNow ?? (isHebrew
+    ? "חלק מהפריטים בסל אזלו הרגע מהמלאי. כדאי לעבור על הסל ולנסות שוב."
+    : "Some items in your cart have just sold out. Please review your cart and try again.");
+  // Announces checkout problems politely inside the drawer. The live region
+  // stays rendered; only its text changes (CSS hides it while empty).
+  const status = Object.assign(document.createElement("p"), { className: "site-cart__status" });
+  status.setAttribute("role", "status");
+  checkout.before(status);
+  // Future hardware leaves the cookie only when live stock says it is sold out;
+  // without live data it stays saved and is shown as sold out.
+  const cartOptions = { drop: (product) => Boolean(product.futureHardware) && liveSoldOut(product.id) };
   // Earlier preview builds kept a priced test cart in local storage.
   try { localStorage.removeItem("wifigate-cart-v1"); } catch { /* Storage may be disabled. */ }
   // The cookie is the source of truth; memory keeps the cart usable when cookies are blocked.
-  let items = readCart();
+  let items = readCart(undefined, cartOptions);
   let focusBeforeOpen = null;
+  let ordering = false;
+  // A retry of the same cart reuses its order number (the API is idempotent).
+  let lastOrder = null;
+  // What the item list shows, so stock updates rebuild it only on a change.
+  let listKey = null;
 
   function save(next) {
-    const wanted = normalizeCart(next);
-    const stored = writeCart(wanted);
+    const wanted = normalizeCart(next, cartOptions);
+    const stored = writeCart(wanted, cartOptions);
     items = stored.length === wanted.length ? stored : wanted;
     render();
     window.dispatchEvent(new CustomEvent("wifigate:cart-change", { detail: { items: getItems() } }));
@@ -42,29 +62,33 @@ if (trigger && drawer && backdrop) {
   }
 
   function getItems() { return items.map((item) => ({ ...item })); }
-  function orderableItems() { return items.filter(({ productId }) => !cartProduct(productId).soldOut); }
+  function orderableItems() { return items.filter(({ productId }) => !isSoldOut(productId)); }
 
   function addItem({ productId, quantity = 1 } = {}) {
     const product = cartProduct(productId);
     if (!product || !Number.isInteger(quantity) || quantity < 1) throw new TypeError("Invalid cart item");
-    if (product.soldOut) return getItems();
+    if (isSoldOut(productId)) return getItems();
+    warmOrderIntegrity();
     const current = items.find((item) => item.productId === productId)?.quantity ?? 0;
-    return save([...items.filter((item) => item.productId !== productId), { productId, quantity: Math.min(product.max, current + quantity) }]);
+    return save([...items.filter((item) => item.productId !== productId), { productId, quantity: Math.max(current, Math.min(maxQuantity(productId), current + quantity)) }]);
   }
 
   function setQuantity(productId, quantity) {
     const product = cartProduct(productId);
     if (!product || !Number.isInteger(quantity) || quantity < 0) throw new TypeError("Invalid quantity");
-    if (product.soldOut && quantity > 0) return getItems();
+    if (isSoldOut(productId) && quantity > 0) return getItems();
+    const current = items.find((item) => item.productId === productId)?.quantity ?? 0;
+    const capped = quantity > current ? Math.max(current, Math.min(maxQuantity(productId), quantity)) : quantity;
     const rest = items.filter((item) => item.productId !== productId);
-    return save(quantity === 0 ? rest : [...rest, { productId, quantity: Math.min(product.max, quantity) }]);
+    return save(quantity === 0 ? rest : [...rest, { productId, quantity: capped }]);
   }
 
   function clear() { return save([]); }
 
-  function makeButton(label, action, product, content) {
+  function makeButton(label, action, product, content, role) {
     const button = document.createElement("button");
     button.type = "button";
+    button.dataset.action = role;
     button.textContent = content;
     button.setAttribute("aria-label", `${label}: ${product.name}`);
     button.addEventListener("click", action);
@@ -78,7 +102,14 @@ if (trigger && drawer && backdrop) {
     trigger.setAttribute("aria-label", count ? `${copy.trigger}, ${count} ${text.items}` : copy.trigger);
     empty.hidden = items.length > 0;
     list.hidden = items.length === 0;
-    checkout.disabled = orderableItems().length === 0;
+    checkout.disabled = ordering || orderableItems().length === 0;
+    const key = JSON.stringify(items.map(({ productId, quantity }) => [productId, quantity, isSoldOut(productId), maxQuantity(productId)]));
+    if (key === listKey) return;
+    listKey = key;
+    // Keep keyboard users on the same control when the list is rebuilt.
+    const focused = list.contains(document.activeElement) ? document.activeElement : null;
+    const focusRow = focused?.closest(".site-cart__item")?.dataset.product;
+    const focusAction = focused?.dataset.action;
     list.replaceChildren();
     for (const { productId, quantity } of items) {
       const product = cartProduct(productId);
@@ -126,7 +157,7 @@ if (trigger && drawer && backdrop) {
         rf.textContent = `* ${remoteNote}`;
         details.append(rf);
       }
-      if (product.soldOut) {
+      if (isSoldOut(productId)) {
         const note = document.createElement("span");
         note.className = "site-cart__item-note";
         note.textContent = `${outOfStock} · ${quantity} ${text.units}`;
@@ -134,9 +165,9 @@ if (trigger && drawer && backdrop) {
       } else if (product.max > 1) {
         const control = document.createElement("div");
         control.className = "site-cart__quantity";
-        const less = makeButton(copy.decrease, () => setQuantity(productId, quantity - 1), product, "−");
-        const more = makeButton(copy.increase, () => setQuantity(productId, quantity + 1), product, "+");
-        more.disabled = quantity >= product.max;
+        const less = makeButton(copy.decrease, () => setQuantity(productId, quantity - 1), product, "−", "decrease");
+        const more = makeButton(copy.increase, () => setQuantity(productId, quantity + 1), product, "+", "increase");
+        more.disabled = quantity >= maxQuantity(productId);
         control.append(less, Object.assign(document.createElement("output"), { textContent: String(quantity) }), more);
         details.append(control);
       } else {
@@ -145,22 +176,80 @@ if (trigger && drawer && backdrop) {
         note.textContent = text.subscriptionNote;
         details.append(note);
       }
-      const remove = makeButton(copy.remove, () => setQuantity(productId, 0), product, "");
+      const remove = makeButton(copy.remove, () => setQuantity(productId, 0), product, "", "remove");
       remove.className = "site-cart__remove";
       remove.insertAdjacentHTML("beforeend", TRASH_ICON);
       row.append(details, remove);
       list.append(row);
     }
+    if (focused && !focused.isConnected) {
+      const row = [...list.children].find((item) => item.dataset.product === focusRow);
+      const target = [row?.querySelector(`[data-action="${focusAction}"]:not(:disabled)`), row?.querySelector(".site-cart__remove"), list.querySelector(".site-cart__remove"), closeButton].find(Boolean);
+      target.focus();
+    }
   }
 
-  function whatsappMessage(orderable) {
+  // The order number appears only when the API recorded the order, so the
+  // team can match the chat to the pending order.
+  function whatsappMessage(orderable, orderId) {
     const lines = orderable.map(({ productId, quantity }) => {
       const product = cartProduct(productId);
       if (product.kind === "subscription") return `• ${product.name} (${text.subscription})`;
       const rf = product.rf ? ` (* ${remoteNote})` : "";
       return `• ${product.name}${product.rf ? " *" : ""} × ${quantity} ${text.units}${rf}`;
     });
-    return [text.greeting, ...lines].join("\n");
+    return [text.greeting, ...lines, ...(orderId ? [`${orderNumber}: ${orderId}`] : [])].join("\n");
+  }
+
+  function showStatus(message) {
+    if (status.textContent !== message) status.textContent = message;
+  }
+
+  const whatsappUrl = (orderable, orderId) => `https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(whatsappMessage(orderable, orderId))}`;
+
+  async function sendOrder() {
+    const orderable = orderableItems();
+    if (!orderable.length || ordering) return;
+    // Where the order API has not answered (not deployed, offline, not checked
+    // yet) checkout is the plain WhatsApp link: no Firebase, no blank tab.
+    if (!canRecordOrders()) {
+      window.open(whatsappUrl(orderable), "_blank", "noopener");
+      return;
+    }
+    // Open the WhatsApp tab within the click, before any network wait, so
+    // pop-up blockers allow it; it is pointed at WhatsApp once the order is in.
+    const popup = window.open("", "_blank");
+    if (popup) popup.opener = null;
+    ordering = true;
+    checkout.disabled = true;
+    checkout.setAttribute("aria-busy", "true");
+    showStatus("");
+    const signature = orderable.map(({ productId, quantity }) => `${productId}:${quantity}`).join(",");
+    if (lastOrder?.signature !== signature) lastOrder = { signature, id: newOrderId() };
+    const result = await recordShopOrder({
+      orderId: lastOrder.id,
+      items: orderable.map(({ productId, quantity }) => ({ product: productId, quantity })),
+      language: document.documentElement.lang,
+    });
+    ordering = false;
+    checkout.removeAttribute("aria-busy");
+    if (result.soldOut) {
+      // Nothing was ordered: keep the cart and show what is left.
+      popup?.close();
+      // Products share board pools, so a refreshed per-product maximum may
+      // still look available: mark the refused products after the refresh.
+      await fetchAvailability({ force: true });
+      markSoldOut(result.soldOut);
+      // Fewer units left than the cart holds: keep what can still be ordered.
+      save(items.map((item) => (isSoldOut(item.productId) ? item : { ...item, quantity: Math.min(item.quantity, maxQuantity(item.productId)) })));
+      showStatus(soldOutNow);
+      return;
+    }
+    const url = whatsappUrl(orderable, result.order?.id);
+    if (popup && !popup.closed) popup.location.href = url;
+    else window.open(url, "_blank", "noopener");
+    if (result.order) { lastOrder = null; clear(); }
+    else render();
   }
 
   function closeCart() {
@@ -175,6 +264,8 @@ if (trigger && drawer && backdrop) {
 
   function openCart() {
     focusBeforeOpen = document.activeElement;
+    showStatus("");
+    fetchAvailability().then(warmOrderIntegrity);
     const nav = document.querySelector(".nav__links-wrapper");
     nav?.classList.remove("is-open");
     document.querySelector(".nav__toggle")?.setAttribute("aria-expanded", "false");
@@ -195,11 +286,7 @@ if (trigger && drawer && backdrop) {
   trigger.addEventListener("click", () => drawer.hidden ? openCart() : closeCart());
   closeButton.addEventListener("click", closeCart);
   backdrop.addEventListener("click", closeCart);
-  checkout.addEventListener("click", () => {
-    const orderable = orderableItems();
-    if (!orderable.length) return;
-    window.open(`https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(whatsappMessage(orderable))}`, "_blank", "noopener");
-  });
+  checkout.addEventListener("click", sendOrder);
   document.addEventListener("keydown", (event) => {
     if (drawer.hidden) return;
     if (event.key === "Escape") { event.preventDefault(); closeCart(); return; }
@@ -214,9 +301,20 @@ if (trigger && drawer && backdrop) {
     if (!drawer.hidden && event.target.closest(".nav__toggle, .site-account__button, .language-selector__button")) closeCart();
   }, true);
   // Cookies raise no storage event: pick up changes from other tabs on return.
-  const refresh = () => { if (navigator.cookieEnabled && document.visibilityState === "visible") { items = readCart(); render(); } };
+  const refresh = () => { if (navigator.cookieEnabled && document.visibilityState === "visible") { items = readCart(undefined, cartOptions); render(); } };
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pageshow", refresh);
+  // Live availability may drop sold-out future hardware from the cookie.
+  window.addEventListener(STOCK_EVENT, () => {
+    if (navigator.cookieEnabled) {
+      const saved = readCart();
+      const kept = normalizeCart(saved, cartOptions);
+      if (kept.length !== saved.length) writeCart(kept, cartOptions);
+      items = kept;
+    } else items = normalizeCart(items, cartOptions);
+    render();
+  });
+  if (document.body.classList.contains("shop-page")) fetchAvailability();
   window.WIFIGATE_CART = Object.freeze({ addItem, setQuantity, clear, getItems, products: CART_CATALOG, open: openCart, close: closeCart });
   render();
 }

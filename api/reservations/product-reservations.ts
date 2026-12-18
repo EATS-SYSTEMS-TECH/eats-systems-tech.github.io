@@ -12,6 +12,29 @@ export type ReservationStatus =
   | "delivered"
   | "cancelled";
 
+// Hardware boards the shop draws its stock from. Founders set an absolute
+// count per board; the backend allocates each shop order across them.
+export type HardwareBoard = "8.0" | "16.0" | "16.1";
+export type BoardStock = Record<HardwareBoard, number>;
+export type ProductInventory = {
+  configured: boolean;
+  version: number;
+  stock: BoardStock;
+  updatedAt: string | null;
+  updatedBy: string | null;
+};
+
+// Account reservations list product lines. Shop orders (source "shop",
+// placed anonymously before the WhatsApp chat) list the shop's cart ids and
+// the boards their stock came from, and have no contact or address.
+export type AccountReservationItem = { productLine: ProductLine; quantity: number };
+export type ShopOrderItem = {
+  product: string;
+  quantity: number;
+  allocation?: Partial<BoardStock> | null;
+};
+export type ReservationSource = "shop" | "account";
+
 export type ReservationInput = {
   items: { productLine: ProductLine; quantity: number }[];
   contact: { fullName: string; phone: string; company: string | null };
@@ -28,17 +51,19 @@ export type ReservationInput = {
 
 export type Reservation = {
   id: string;
+  source?: ReservationSource;
   status: ReservationStatus;
   version: number;
-  items: { productLine: ProductLine; quantity: number }[];
-  contact: { fullName: string | null; phone: string | null; company: string | null };
+  items: AccountReservationItem[] | ShopOrderItem[];
+  // Null for a shop order: its contact continues on WhatsApp.
+  contact: { fullName: string | null; phone: string | null; company: string | null } | null;
   email: string | null;
   address: {
     country: string;
     city: string | null;
     street: string | null;
     postalCode: string | null;
-  };
+  } | null;
   notes: string | null;
   language: "he" | "en";
   photoCount: number;
@@ -56,7 +81,7 @@ export type Reservation = {
 
 export type ReservationSummary = Pick<
   Reservation,
-  "id" | "status" | "items" | "email" | "photoCount" | "createdAt" | "updatedAt"
+  "id" | "source" | "status" | "items" | "email" | "photoCount" | "createdAt" | "updatedAt"
 > & { fullName: string | null; country: string | null; city: string | null };
 
 const base = "/api/v1/product-reservations";
@@ -143,6 +168,26 @@ export function adminChangeReservationStatus(
   return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
     method: "POST",
     url: `${base}/admin/${encodeURIComponent(id)}/status`,
+    data: input,
+  });
+}
+
+// Founders only: the board inventory the shop's availability comes from.
+// version is 0 until the first save; a stale version gets VERSION_CONFLICT.
+export function adminGetInventory(user: FirebaseUser) {
+  return authenticatedRequest<{ inventory: ProductInventory }>(profileApi, user, {
+    method: "GET",
+    url: `${base}/admin/inventory`,
+  });
+}
+
+export function adminUpdateInventory(
+  user: FirebaseUser,
+  input: { version: number; stock: BoardStock },
+) {
+  return authenticatedRequest<{ inventory: ProductInventory }>(profileApi, user, {
+    method: "PUT",
+    url: `${base}/admin/inventory`,
     data: input,
   });
 }

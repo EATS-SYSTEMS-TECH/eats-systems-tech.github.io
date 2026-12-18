@@ -373,6 +373,92 @@
 .reservations-admin .order-history li + li { margin-block-start: 7px; }
 .reservations-admin .order-drawer .reservation-status { border-radius: 10px; }
 
+/* Shop orders arrive before the WhatsApp chat, without an account or address. */
+.reservations-admin .order-source {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+.reservations-admin .order-party .order-source { margin-block-end: 6px; }
+.reservations-admin .order-party .order-source + strong { display: block; font-size: 14px; font-weight: 520; }
+.reservations-admin .order-product small.order-allocation { color: var(--ink); }
+
+/* Hardware inventory: one absolute count per board. */
+.founder-workspace .reservations-admin .inventory-panel .founder-toolbar { border-bottom: 1px solid var(--rule); }
+.reservations-admin .inventory-body {
+  display: grid;
+  gap: 12px;
+  padding: 15px 19px 17px;
+  min-width: 0;
+  font-size: 13px;
+}
+.reservations-admin .inventory-body p { margin: 0; color: var(--sub); line-height: 1.5; overflow-wrap: anywhere; }
+.reservations-admin .inventory-body .inventory-note { color: var(--amber); }
+.founder-workspace .reservations-admin .inventory-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  min-width: 0;
+}
+.reservations-admin .inventory-fields {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.founder-workspace .reservations-admin .inventory-fields label {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  min-width: 0;
+  font: 650 12px Manrope, Arial, sans-serif;
+  color: var(--ink);
+}
+.founder-workspace .reservations-admin .inventory-fields input {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.founder-workspace .reservations-admin .inventory-form .order-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 3px 16px;
+  border: 1px solid var(--bright);
+  border-radius: 10px;
+  color: var(--solid);
+  background: var(--bright);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.reservations-admin .inventory-form :disabled { opacity: .68; cursor: wait; }
+.founder-workspace .reservations-admin .inventory-panel > .reservation-status { border-top: 1px solid var(--rule); }
+
 @media (max-width: 920px) {
   .reservations-admin .order-grid {
     grid-template-columns: minmax(95px,1fr) minmax(0,1.22fr) minmax(0,1.33fr) minmax(0,.8fr) minmax(0,1fr) 14px;
@@ -384,6 +470,8 @@
 }
 
 @media (max-width: 730px) {
+  .reservations-admin .inventory-body { padding-inline: 13px; }
+  .founder-workspace .reservations-admin .inventory-form { grid-template-columns: minmax(0,1fr); }
   .founder-workspace .reservations-admin .founder-toolbar h2 { font-size: 17px; }
   .reservations-admin .order-tools { gap: 5px; }
   .reservations-admin .order-refresh span:not(.reservation-admin-icon) { display: none; }
@@ -429,6 +517,8 @@
   .reservations-admin .order-grid .reservation-pill { padding-inline: 6px; }
 }
 @media (pointer: coarse) {
+  .founder-workspace .reservations-admin .inventory-fields input { font-size: 16px; min-height: 44px; }
+  .founder-workspace .reservations-admin .inventory-form .order-save { min-height: 44px; }
   .reservations-admin :is(.order-tools,.order-footer,.order-drawer,.reservations-filters) button,
   .reservations-admin .order-heading .order-close { min-height: 44px; }
   .reservations-admin .order-heading .order-close, .reservations-admin .order-tools .order-refresh { min-width: 44px; }

@@ -152,6 +152,149 @@ test("A late detail cannot replace the next order and a stale update reloads the
   assert.deepEqual(errors, []);
 });
 
+const shopOrder = {
+  id: "S7K3M9Q2DXHA", source: "shop", status: "new", fullName: null, email: null, city: null, country: null, photoCount: 0,
+  items: [{ product: "wifigate-private-home-rf", quantity: 2 }, { product: "wifigate-building-large", quantity: 1 }],
+  createdAt: "2026-12-18T09:00:00.000Z", updatedAt: "2026-12-18T09:00:00.000Z",
+};
+const inventoryRecord = (version, stock, extra = {}) => ({
+  configured: version > 0, version, stock, updatedAt: version ? "2026-12-18T10:00:00.000Z" : null,
+  updatedBy: version ? "founder@example.test" : null, ...extra,
+});
+
+test("Founders set the board inventory, a stale save reloads it and shop orders show their boards", async t => {
+  const { browser, origin } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, { ...founder, viewport: { width: 390, height: 900 } });
+  t.after(() => context.close());
+  let stored = inventoryRecord(0, { "8.0": 0, "16.0": 0, "16.1": 0 });
+  const puts = [];
+  let gets = 0;
+  let heldPut;
+  let failInventory = false;
+  const detail = {
+    ...shopOrder, version: 1, contact: null, address: null, notes: null, customerNote: null, adminNote: null,
+    trackingNumber: null, history: [{ status: "new", at: shopOrder.createdAt, by: "customer" }],
+    nextStatuses: ["contacted", "confirmed", "cancelled"],
+    items: [{ ...shopOrder.items[0], allocation: { "8.0": 2 } }, { ...shopOrder.items[1], allocation: { "16.1": 1 } }],
+  };
+  await context.route("**" + base + "**", async route => {
+    const req = route.request(), path = new URL(req.url()).pathname;
+    if (path === base) return route.fulfill({ json: { ...list, items: [shopOrder, row(1)], counts: { ...counts, new: 2 } } });
+    if (path === base + "/inventory" && req.method() === "GET") {
+      gets++;
+      if (failInventory) return route.fulfill({ status: 500, json: { error: { code: "INTERNAL" } } });
+      return route.fulfill({ json: { inventory: stored } });
+    }
+    if (path === base + "/inventory" && req.method() === "PUT") {
+      const body = req.postDataJSON();
+      puts.push(body);
+      if (heldPut) await heldPut.promise;
+      if (body.version !== stored.version) return route.fulfill({ status: 409, json: { error: { code: "VERSION_CONFLICT" } } });
+      stored = inventoryRecord(stored.version + 1, body.stock);
+      return route.fulfill({ json: { inventory: stored } });
+    }
+    if (path === base + "/" + shopOrder.id + "/status") {
+      Object.assign(detail, { status: req.postDataJSON().status, version: 2, nextStatuses: [] });
+      stored = inventoryRecord(stored.version + 1, { ...stored.stock, "8.0": stored.stock["8.0"] + 2 });
+      return route.fulfill({ json: { reservation: detail } });
+    }
+    return route.fulfill({ json: { reservation: detail } });
+  });
+  await page.goto(origin + "/dashboard/reservations/?lang=en");
+  const panel = page.locator(".inventory-panel");
+  const inputs = panel.locator("input[type=number]");
+  const save = panel.locator(".order-save");
+  const status = panel.locator(".reservation-status");
+  await panel.getByText("Inventory is not set yet — the shop shows its fixed availability.").waitFor();
+  assert.equal(await panel.locator("h2").textContent(), "Hardware inventory");
+  assert.deepEqual(await panel.locator("label bdi").allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
+  assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.value)), ["0", "0", "0"]);
+  assert.ok(await panel.locator(".inventory-updated").isHidden());
+
+  // The first save creates the document (version 0) and disables the form while it runs.
+  heldPut = Promise.withResolvers();
+  for (const [index, value] of ["5", "3", "1"].entries()) await inputs.nth(index).fill(value);
+  await save.click();
+  await page.waitForFunction(() => document.querySelector(".inventory-panel .order-save").disabled);
+  assert.ok(await inputs.first().isDisabled());
+  heldPut.resolve();
+  heldPut = undefined;
+  await status.filter({ hasText: "Inventory saved." }).waitFor();
+  assert.deepEqual(puts[0], { version: 0, stock: { "8.0": 5, "16.0": 3, "16.1": 1 } });
+  assert.ok(await panel.locator(".inventory-note").isHidden());
+  assert.match(await panel.locator(".inventory-updated").textContent(), /^Updated .+ by founder@example\.test$/);
+  assert.equal(await save.textContent(), "Save inventory");
+
+  // A shop order took a board meanwhile: the stale save reloads the server counts.
+  stored = inventoryRecord(2, { "8.0": 4, "16.0": 3, "16.1": 1 });
+  await inputs.first().fill("9");
+  await save.click();
+  await status.filter({ hasText: "The inventory changed in the meantime." }).waitFor();
+  assert.equal(puts.at(-1).version, 1);
+  assert.equal(await status.getAttribute("data-tone"), "error");
+  assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.value)), ["4", "3", "1"]);
+  assert.ok(await save.isEnabled());
+
+  // Shop orders: source badge, cart names with RF, no contact fields.
+  const shopRow = page.locator(".reservations-admin-row").first();
+  assert.equal(await shopRow.locator(".order-source").textContent(), "Shop · WhatsApp");
+  assert.equal(await shopRow.locator(".order-customer small").textContent(), "Contact details are in the WhatsApp chat");
+  assert.deepEqual(await shopRow.locator(".order-products > span > bdi:first-child").allTextContents(),
+    ["WIFIGATE Private home · RF", "WIFIGATE Large building"]);
+  await shopRow.click();
+  const drawer = page.locator(".order-drawer");
+  await drawer.locator(".order-save").waitFor();
+  assert.equal(await drawer.locator(".order-party strong").textContent(), "Contact details are in the WhatsApp chat");
+  assert.deepEqual(await drawer.locator(".order-allocation bdi").allTextContents(), ["HW 8.0 × 2", "HW 16.1 × 1"]);
+  assert.equal(await drawer.locator(".reservations-admin-photos").count(), 0);
+  assert.ok(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+
+  // Cancelling returns the boards: the inventory reloads after the status change.
+  const before = gets;
+  await drawer.locator('select[name="status"]').selectOption("cancelled");
+  await drawer.locator(".order-save").click();
+  await drawer.locator('[data-tone="success"]').waitFor();
+  await page.waitForFunction(() => document.querySelector('.inventory-panel input[name="stock-8.0"]').value === "6");
+  assert.ok(gets > before);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  // A failed refresh reports the error and keeps the loaded counts editable.
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "hidden" });
+  failInventory = true;
+  const failedBefore = gets;
+  await page.locator(".order-refresh").click();
+  await page.waitForFunction(() => document.querySelector(".inventory-panel .reservation-status")?.dataset.tone === "error");
+  assert.ok(gets > failedBefore);
+  assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.disabled)), [false, false, false]);
+  assert.ok(await save.isEnabled());
+  assert.equal(await inputs.first().inputValue(), "6");
+  assert.deepEqual(errors, []);
+});
+
+test("Before the server update the inventory explains itself and the orders keep working", async t => {
+  const { browser, origin } = await startSite(t);
+  for (const language of ["he", "en"]) await t.test(language, async () => {
+    const { page, context, errors } = await scenario(browser, founder);
+    t.after(() => context.close());
+    await context.route("**" + base + "**", route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === base) return route.fulfill({ json: { ...list, items: [row(1)], counts: { ...counts, new: 1 } } });
+      return route.fulfill({ status: 404, json: { error: { code: "RESERVATION_NOT_FOUND" } } });
+    });
+    await page.goto(origin + "/dashboard/reservations/?lang=" + language);
+    const panel = page.locator(".inventory-panel");
+    await panel.getByText(language === "he"
+      ? "ניהול המלאי יהיה זמין אחרי עדכון השרת. שאר הדף ממשיך לעבוד כרגיל."
+      : "Inventory management needs the server update. The rest of this page works as usual.").waitFor();
+    assert.ok(await panel.locator(".inventory-form").isHidden());
+    assert.notEqual(await panel.locator(".reservation-status").getAttribute("data-tone"), "error");
+    assert.equal(await page.locator(".reservations-admin-row").count(), 1);
+    assert.equal(await page.locator(".founder-panel:not(.inventory-panel) .reservation-status").textContent(), "");
+    assert.deepEqual(errors, []);
+  });
+});
+
 async function dictionary(language) {
   if (language === "en" || language === "he") return {};
   const files = ["workspace", "dashboard", "founders"].map(dir =>

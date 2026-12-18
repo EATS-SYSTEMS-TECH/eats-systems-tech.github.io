@@ -470,7 +470,8 @@ async function submit() {
     if (requestGeneration !== generation) return;
 
     draftKey = undefined;
-    // Preserve sold-out items and any 999 controller not sent in the reservation.
+    // Preserve sold-out items (saved Large models included: the cookie keeps
+    // them unless live stock says otherwise) and any 999 controller not sent.
     const orderedWifigate999 = input.items.some(({ productLine }) => productLine === wifigate999);
     writeCart(readCart().filter(({ productId }) => cartProduct(productId)?.soldOut || (!orderedWifigate999 && (cartProduct(productId)?.base ?? productId) === wifigate999)));
     showSent(reservation);

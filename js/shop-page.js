@@ -17,6 +17,17 @@ document.addEventListener("click", (event) => {
   window.WIFIGATE_CART.open();
 });
 
+// Live availability (js/shop-stock.js, through js/site-cart.js) swaps each
+// product's cart controls and sold-out badge; without it the static state stays.
+window.addEventListener("wifigate:stock-change", (event) => {
+  const soldOut = event.detail?.soldOut;
+  if (!soldOut) return;
+  for (const element of document.querySelectorAll("[data-shop-stock][data-shop-when]")) {
+    const state = soldOut[element.dataset.shopStock];
+    if (typeof state === "boolean") element.hidden = (element.dataset.shopWhen === "sold-out") !== state;
+  }
+});
+
 function selectCatalogSlide(media, index) {
   media.querySelectorAll(".shop-product-card__slide").forEach((slide, position) => { slide.hidden = position !== index; });
   media.querySelectorAll("[data-shop-slide]").forEach((button) => {

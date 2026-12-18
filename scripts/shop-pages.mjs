@@ -1,5 +1,8 @@
 // The public shop is a static catalog. Availability is explicit and checkout is
 // disabled; the separately authenticated reservations workflow has its own rules.
+// Each hardware product carries both its cart controls and its sold-out badge;
+// the static flag (js/cart-cookie.js) hides one, and js/shop-page.js swaps them
+// when live availability (js/shop-stock.js) says otherwise.
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
@@ -276,7 +279,7 @@ export function validateShopLocales(locales) {
     for (const [line, { limits, ...source }] of Object.entries(LINES.en)) check(bundle.lines?.[line], source, `${locale}.${line}`);
     for (const key of ["breadcrumb", "productTitle", "unlimitedGuests", "unlimitedVisitors"]) check(bundle.copy?.[key], key, `${locale}.copy.${key}`);
     check(bundle.copy?.header, { cart: ["cart", "title", "close", "empty", "price", "checkout", "note", "subtotal"], remove: "remove", increase: "increase", decrease: "decrease" }, `${locale}.copy.header`);
-    check(bundle.copy?.cart, { items: "items", controller: "controller", subscription: "subscription", subscriptionNote: "note", greeting: "greeting", units: "units", rfNote: "remote" }, `${locale}.copy.cart`);
+    check(bundle.copy?.cart, { items: "items", controller: "controller", subscription: "subscription", subscriptionNote: "note", greeting: "greeting", units: "units", rfNote: "remote", orderNumber: "order", soldOutNow: "sold out" }, `${locale}.copy.cart`);
   }
   if (problems.length) throw new Error(`Missing or invalid shop copy: ${problems.join(", ")}`);
 }
@@ -334,18 +337,27 @@ const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 // Add to cart puts the product in the wifigate_cart cookie (js/site-cart.js);
 // the cart is then sent to WIFIGATE on WhatsApp for our team to continue the order.
-function renderCartButton(copy, productId, name, className = "shop-actions__cart") {
-  return `<button class="${className}" type="button" data-shop-cart="${productId}" aria-label="${escapeHtml(`${copy.addToCart}: ${name}`)}">${CART_ICON}<span>${copy.addToCart}</span></button>`;
+// Marks content shown only while a product is available or only while it is
+// sold out; the static state decides which starts hidden.
+function stockAttributes(productId, when) {
+  const product = cartProduct(productId);
+  if (product?.kind !== "controller") return "";
+  const hidden = when === "sold-out" ? !product.soldOut : product.soldOut;
+  return ` data-shop-stock="${productId}" data-shop-when="${when}"${hidden ? " hidden" : ""}`;
 }
 
-const renderSoldOut = (copy) => `<strong class="shop-sold-out">${copy.soldOut}</strong>`;
+function renderCartButton(copy, productId, name, className = "shop-actions__cart") {
+  return `<button class="${className}" type="button" data-shop-cart="${productId}"${stockAttributes(productId, "available")} aria-label="${escapeHtml(`${copy.addToCart}: ${name}`)}">${CART_ICON}<span>${copy.addToCart}</span></button>`;
+}
+
+const renderSoldOut = (copy, productId) => `<strong class="shop-sold-out"${stockAttributes(productId, "sold-out")}>${copy.soldOut}</strong>`;
 
 // Add to cart leads; the details link sits beside it as quieter text.
 // Without a page to open (a hidden page, js/hidden-pages.js) only the cart button stays.
 function renderActions(copy, { href, label, details, name, productId, detailsClass = "" }) {
   const link = href ? `<a class="shop-actions__details${detailsClass}" href="${href}"${label ? ` aria-label="${escapeHtml(label)}"` : ""}>${details}</a>` : "";
-  const action = cartProduct(productId)?.soldOut ? renderSoldOut(copy) : renderCartButton(copy, productId, name);
-  return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${action}${link}</div>`;
+  const soldOut = cartProduct(productId)?.kind === "controller" ? renderSoldOut(copy, productId) : "";
+  return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${renderCartButton(copy, productId, name)}${soldOut}${link}</div>`;
 }
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
@@ -469,23 +481,23 @@ function renderChoice(locale, { className, data, title, intro, art, name, detail
 
 // The controller never needs a subscription; Host and Manager are optional
 // add-ons. The chosen plan joins the controller in the cart (js/shop-page.js).
-function renderPlanPicker(locale, copy) {
+function renderPlanPicker(locale, copy, attributes = "") {
   const options = [
     { value: "", title: copy.planNone, text: copy.planNoneText },
     { value: "wifigate-manager", title: copy.planManager, text: `${copy.planManagerText} ${copy.managerWifi}`, page: "wifigate-manager" },
     { value: "wifigate-host", title: copy.planHost, text: copy.planHostText, page: "wifigate-host" },
   ].filter(({ page }) => showHostInShop || page !== "wifigate-host");
-  return renderChoice(locale, { className: "shop-plan-picker", data: "data-shop-plan", title: copy.planTitle, intro: copy.planIntro, art: "plan", name: "shop-plan", details: copy.planDetails, options });
+  return renderChoice(locale, { className: "shop-plan-picker", data: `data-shop-plan${attributes}`, title: copy.planTitle, intro: copy.planIntro, art: "plan", name: "shop-plan", details: copy.planDetails, options });
 }
 
 // Controllers with an "-rf" cart variant (js/cart-cookie.js) offer 433.92MHz
 // remote support. Without is the default; js/shop-page.js adds the chosen one.
-function renderRfPicker(locale, copy) {
+function renderRfPicker(locale, copy, attributes = "") {
   const options = [
     { value: "", title: copy.rfNone, text: copy.rfNoneText },
     { value: "rf", title: copy.rfWith, text: copy.rfWithText, page: "rf-remote-pairing" },
   ];
-  return renderChoice(locale, { className: "shop-rf-picker", data: "data-shop-rf", title: copy.rfTitle, intro: copy.rfIntro, art: "remote", name: "shop-rf", details: copy.rfDetails, options });
+  return renderChoice(locale, { className: "shop-rf-picker", data: `data-shop-rf${attributes}`, title: copy.rfTitle, intro: copy.rfIntro, art: "remote", name: "shop-rf", details: copy.rfDetails, options });
 }
 
 // The Google Play and App Store badges of the site footer
@@ -558,8 +570,8 @@ function renderSpecs(rows) {
   return `<dl class="shop-specs">${rows.map(([label, value, ltr]) => `<div><dt>${label}</dt><dd${ltr ? ' dir="ltr"' : ""}>${value}</dd></div>`).join("")}</dl>`;
 }
 
-function renderAccordion(title, content, { open = false } = {}) {
-  return `<details class="shop-accordion"${open ? " open" : ""}><summary>${title}</summary><div class="shop-accordion__content">${content}</div></details>`;
+function renderAccordion(title, content, { open = false, attributes = "" } = {}) {
+  return `<details class="shop-accordion"${attributes}${open ? " open" : ""}><summary>${title}</summary><div class="shop-accordion__content">${content}</div></details>`;
 }
 
 export function getShopPageContent(locale, productId = null) {
@@ -598,8 +610,10 @@ export function getShopPageContent(locale, productId = null) {
     ? `<p id="shop-local-opening-note"><small><span aria-hidden="true">*</span> ${copy.managerWifi}</small></p>`
     : "";
   const benefits = `<ul class="shop-product-info__benefits${checklistClass}" aria-label="${copy.benefitsLabel}">${line.benefits.map((item) => renderProductBenefit(item, locale)).join("")}${localOpeningBenefit}</ul>${localOpeningNote}`;
+  // Controls that only make sense while the product can be ordered.
+  const whenAvailable = stockAttributes(product.id, "available");
   // An offline line takes no subscription, so it has no plan to choose.
-  const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy);
+  const plans = line.note ? `<p class="shop-product-info__note">${line.note}</p>` : renderPlanPicker(locale, copy, whenAvailable);
   const specifications = renderAccordion(copy.specs, renderSpecs(shutter ? copy.shutterSpecs : copy.controllerSpecs));
   const accordions = shutter
     ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${specifications}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
@@ -613,15 +627,15 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${soldOut ? renderSoldOut(copy) : ""}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
-          ${soldOut ? "" : `<div class="shop-availability"><p>${copy.stockNote}</p></div>`}
+          <div class="shop-availability"${whenAvailable}><p>${copy.stockNote}</p></div>
           <dl class="shop-product-facts">${shutter ? `<div><dt>${copy.factUse}</dt><dd>${copy.shutterUseValue}</dd></div>` : ""}<div><dt>${copy.factControl}</dt><dd>${copy.factControlValue}</dd></div></dl>${STORE_BADGES}
-          ${soldOut || !hasRfVariant(product.id) ? "" : renderRfPicker(locale, copy)}
-          ${soldOut && !line.note ? "" : plans}
-          ${soldOut ? "" : renderCartButton(copy, product.id, product.name, "shop-purchase")}
-          <div class="shop-product-accordions">${accordions}${soldOut ? "" : renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`)}</div>
+          ${hasRfVariant(product.id) ? renderRfPicker(locale, copy, whenAvailable) : ""}
+          ${plans}
+          ${renderCartButton(copy, product.id, product.name, "shop-purchase")}
+          <div class="shop-product-accordions">${accordions}${renderAccordion(copy.availability, `<p>${copy.unavailableText}</p>`, { attributes: whenAvailable })}</div>
         </div>
         ${renderViewer(product, copy, 3)}
       </article>`,

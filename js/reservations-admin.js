@@ -5,8 +5,11 @@ import {
   adminListReservations,
   adminGetReservation,
   adminChangeReservationStatus,
+  adminGetInventory,
+  adminUpdateInventory,
   reservationPhoto,
 } from "./api/index.js";
+import { cartProduct } from "./cart-cookie.js";
 import {
   reservationsText,
   statusKey,
@@ -16,6 +19,9 @@ import {
 } from "./reservations-copy.js";
 
 const statuses = ["new", "contacted", "confirmed", "shipped", "delivered", "cancelled"];
+const boards = ["8.0", "16.0", "16.1"];
+// Orders placed in the shop before the WhatsApp chat: no account, contact or address.
+const isShop = reservation => reservation.source === "shop";
 
 const element = (tag, attributes = {}, ...children) => {
   const node = document.createElement(tag);
@@ -78,6 +84,18 @@ export function createReservationsAdmin({ root, user, language }) {
   const format = value => number.format(value);
   const statusName = stage => stage === "all" ? t("all") : t(statusKey(stage));
   const unavailable = text("פרטים לא זמינים", "Details unavailable");
+  const inChat = text("פרטי הקשר בשיחת WhatsApp", "Contact details are in the WhatsApp chat");
+  const sourceBadge = () => element("span", { className: "order-source", text: text("חנות · WhatsApp", "Shop · WhatsApp") });
+  // Shop items are cart ids; an "-rf" id is the same product with remote support.
+  const itemName = item => {
+    if (!item.product) return productName(item.productLine);
+    const product = cartProduct(item.product);
+    return (product?.name ?? item.product) + (product?.rf ? " · RF" : "");
+  };
+  const allocationText = allocation => boards
+    .filter(board => allocation?.[board] > 0)
+    .map(board => "HW " + board + " × " + format(allocation[board]))
+    .join(" · ");
   const notice = () => element("p", { className: "reservation-status", role: "status", "aria-live": "polite" });
   const intro = document.getElementById("founder-intro-detail");
   const initialIntro = intro?.textContent;
@@ -150,9 +168,44 @@ export function createReservationsAdmin({ root, user, language }) {
     className: "founder-drawer order-drawer", "aria-labelledby": title.id, closedby: "any",
   }, element("div", { className: "order-heading" }, title, dismiss), content);
   const panel = element("section", { className: "founder-panel" }, toolbar, status, columns, empty, list, truncated, footer);
+
+  // Hardware inventory: the shop shows OUT OF STOCK from these counts, and
+  // each shop order takes its boards from them (a cancelled order returns them).
+  let stockVersion = 0;
+  // Set once an inventory version is shown: a failed refresh keeps it editable.
+  let stockLoaded = false;
+  let stockGeneration = 0;
+  let stockSaving = false;
+  let stockDirty = false;
+  const stockInputs = boards.map(board => element("input", {
+    type: "number", name: "stock-" + board, inputmode: "numeric", min: "0", max: "100000", step: "1",
+    dir: "ltr", required: true, disabled: true, oninput: () => { stockDirty = true; },
+  }));
+  const stockSaveLabel = () => [icon("check"), text("שמירת מלאי", "Save inventory")];
+  const stockSave = element("button", { type: "submit", className: "order-save", disabled: true }, ...stockSaveLabel());
+  const stockForm = element("form", { className: "inventory-form" },
+    element("div", { className: "inventory-fields" }, ...boards.map((board, index) =>
+      element("label", {}, element("bdi", { dir: "ltr", text: "HW " + board }), stockInputs[index]))),
+    stockSave);
+  const stockStatus = notice();
+  const stockNote = element("p", {
+    className: "inventory-note", hidden: true,
+    text: text("המלאי עוד לא הוגדר — החנות מציגה את הזמינות הקבועה שלה.", "Inventory is not set yet — the shop shows its fixed availability."),
+  });
+  const stockUpdated = element("p", { className: "inventory-updated", hidden: true });
+  const inventory = element("section", { className: "founder-panel inventory-panel", "aria-labelledby": "inventory-title" },
+    element("div", { className: "founder-toolbar" },
+      element("h2", { id: "inventory-title" }, icon("box"), text("מלאי חומרה", "Hardware inventory"))),
+    element("div", { className: "inventory-body" },
+      element("p", { className: "inventory-hint", text: text(
+        "החנות מסמנת מוצרים שאזלו מהמלאי לפי הכמויות האלה, והזמנות מהחנות מורידות מהן.",
+        "The shop marks products as out of stock from these counts, and shop orders deduct from them.") }),
+      stockNote, stockForm, stockUpdated),
+    stockStatus);
+
   root.hidden = false;
   root.className = "reservations-admin";
-  root.replaceChildren(overview, panel, filters, drawer);
+  root.replaceChildren(overview, panel, inventory, filters, drawer);
 
   function choose(stage) {
     popup.close(true);
@@ -198,12 +251,14 @@ export function createReservationsAdmin({ root, user, language }) {
     element("span", { className: "order-code" },
       element("bdi", { dir: "ltr", text: item.id }),
       element("small", { text: Number.isNaN(date.getTime()) ? "—" : day.format(date) })),
-    element("span", { className: "order-customer" },
-      element("bdi", { dir: "auto", text: item.fullName || unavailable }),
-      item.email && element("small", { dir: "ltr", text: item.email })),
-    element("span", { className: "order-products" }, ...item.items.map(({ productLine, quantity }) =>
-      element("span", {}, element("bdi", { dir: "ltr", text: productName(productLine) }),
-        element("bdi", { dir: "ltr", text: t("unitSuffix", { n: quantity }) })))),
+    isShop(item)
+      ? element("span", { className: "order-customer" }, sourceBadge(), element("small", { text: inChat }))
+      : element("span", { className: "order-customer" },
+        element("bdi", { dir: "auto", text: item.fullName || unavailable }),
+        item.email && element("small", { dir: "ltr", text: item.email })),
+    element("span", { className: "order-products" }, ...item.items.map(entry =>
+      element("span", {}, element("bdi", { dir: "ltr", text: itemName(entry) }),
+        element("bdi", { dir: "ltr", text: t("unitSuffix", { n: entry.quantity }) })))),
     element("span", { className: "order-city" },
       element("bdi", { dir: "auto", text: item.city || "—" }),
       item.country && element("small", { text: countryName(item.country, language) })),
@@ -258,6 +313,7 @@ export function createReservationsAdmin({ root, user, language }) {
         more.hidden = !queues.some(q => q.nextCursor);
         refresh.disabled = false;
         root.setAttribute("aria-busy", "false");
+        if (!append) void loadInventory();
       }
     }
   }
@@ -284,8 +340,18 @@ export function createReservationsAdmin({ root, user, language }) {
   }
 
   function customer(reservation) {
-    const { contact, address } = reservation;
     const info = element("dl");
+    if (isShop(reservation)) {
+      info.append(element("dt", { text: text("התקבלה", "Received") }),
+        element("dd", {}, element("bdi", { dir: "auto", text: formatDate(reservation.createdAt, language) })));
+      return element("section", { className: "order-summary", "aria-label": t("customer") },
+        element("div", { className: "order-party" },
+          element("div", {}, sourceBadge(), element("strong", { text: inChat })),
+          pill(reservation.status)),
+        info);
+    }
+    const contact = reservation.contact ?? {};
+    const address = reservation.address ?? {};
     for (const [label, value, dir] of [
       [text("חברה", "Company"), contact.company],
       [t("phone"), contact.phone, "ltr"],
@@ -358,6 +424,8 @@ export function createReservationsAdmin({ root, user, language }) {
         }
         syncStage(record, updated);
         renderDetail(record, updated, t("saved"), "success");
+        // Cancelling a shop order returns its boards to the inventory.
+        void loadInventory();
       } catch (error) {
         if (closed) return;
         if (!isCurrent(record)) {
@@ -388,15 +456,17 @@ export function createReservationsAdmin({ root, user, language }) {
       const image = icon("box");
       image.className = "founder-metric-icon";
       return element("div", { className: "order-product" }, image,
-        element("div", {}, element("strong", { dir: "ltr", text: productName(item.productLine) }),
-          element("small", { text: text("כמות", "Quantity") + " · " + format(item.quantity) })));
+        element("div", {}, element("strong", { dir: "ltr", text: itemName(item) }),
+          element("small", { text: text("כמות", "Quantity") + " · " + format(item.quantity) }),
+          allocationText(item.allocation) ? element("small", { className: "order-allocation" },
+            text("מלוחות", "From boards") + " · ", element("bdi", { dir: "ltr", text: allocationText(item.allocation) })) : null));
     });
     const children = [
       reservation.erased ? element("p", { className: "reservations-admin-erased", text: t("erased") }) : null,
       customer(reservation), ...items,
       reservation.notes ? element("div", { className: "order-note" }, text("הערת הלקוח", "Customer note"), " · ",
         element("bdi", { dir: "auto", text: reservation.notes })) : null,
-      gallery,
+      isShop(reservation) ? null : gallery,
       ...(editable ? [editForm(record, reservation, timeline, result)] : [timeline, result]),
     ];
     content.replaceChildren(...children.filter(Boolean));
@@ -448,6 +518,94 @@ export function createReservationsAdmin({ root, user, language }) {
     void read(active);
   }
 
+  function setStockBusy(busy) {
+    for (const control of [...stockInputs, stockSave]) control.disabled = busy;
+  }
+
+  function renderInventory(current) {
+    stockVersion = current.version;
+    stockLoaded = true;
+    stockDirty = false;
+    boards.forEach((board, index) => { stockInputs[index].value = String(current.stock[board] ?? 0); });
+    stockForm.hidden = false;
+    stockNote.hidden = current.configured;
+    stockUpdated.hidden = !current.updatedAt;
+    stockUpdated.replaceChildren();
+    if (current.updatedAt) {
+      const when = formatDate(current.updatedAt, language);
+      if (current.updatedBy) {
+        const [before, after = ""] = text("עודכן {time} על ידי {email}", "Updated {time} by {email}")
+          .replace("{time}", when).split("{email}");
+        stockUpdated.append(before, element("bdi", { dir: "ltr", text: current.updatedBy }), after);
+      } else stockUpdated.textContent = text("עודכן {time}", "Updated {time}").replace("{time}", when);
+    }
+    setStockBusy(false);
+  }
+
+  function inventoryFailed(error) {
+    // Before the server update the route does not exist; the orders keep working.
+    if (error?.status === 404) {
+      stockForm.hidden = stockNote.hidden = stockUpdated.hidden = true;
+      message(stockStatus, text("ניהול המלאי יהיה זמין אחרי עדכון השרת. שאר הדף ממשיך לעבוד כרגיל.",
+        "Inventory management needs the server update. The rest of this page works as usual."));
+      return;
+    }
+    message(stockStatus, errorText(t, error), "error");
+  }
+
+  async function loadInventory(feedback = "", tone = "") {
+    // A save returns the newest counts itself, and a refresh keeps a draft.
+    if (stockSaving || (stockDirty && !feedback)) return;
+    const request = ++stockGeneration;
+    setStockBusy(true);
+    try {
+      const { inventory: current } = await adminGetInventory(user);
+      if (closed || request !== stockGeneration) return;
+      if (!current?.stock) throw new Error("Invalid inventory response");
+      renderInventory(current);
+      message(stockStatus, feedback, tone);
+    } catch (error) {
+      if (closed || request !== stockGeneration) return;
+      // A failed refresh keeps the counts already loaded editable.
+      if (stockLoaded && error?.status !== 404) setStockBusy(false);
+      inventoryFailed(error);
+    }
+  }
+
+  stockForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (stockSaving || closed) return;
+    const stock = Object.fromEntries(boards.map((board, index) => [board, Number(stockInputs[index].value)]));
+    const request = ++stockGeneration;
+    stockSaving = true;
+    setStockBusy(true);
+    stockSave.textContent = t("saving");
+    message(stockStatus, "");
+    try {
+      const { inventory: current } = await adminUpdateInventory(user, { version: stockVersion, stock });
+      if (closed || request !== stockGeneration) return;
+      stockSaving = false;
+      renderInventory(current);
+      message(stockStatus, text("המלאי נשמר.", "Inventory saved."), "success");
+    } catch (error) {
+      if (closed || request !== stockGeneration) return;
+      stockSaving = false;
+      if (error?.code === "VERSION_CONFLICT") {
+        stockDirty = false;
+        void loadInventory(text("המלאי השתנה בינתיים. נטענו הכמויות העדכניות; בדקו ושמרו שוב.",
+          "The inventory changed in the meantime. The latest counts are loaded; check them and save again."), "error");
+        return;
+      }
+      setStockBusy(false);
+      inventoryFailed(error);
+    } finally {
+      if (!closed) {
+        stockSaving = false;
+        stockSave.replaceChildren(...stockSaveLabel());
+      }
+    }
+  });
+
   drawer.addEventListener("close", () => {
     if (drawer.open || closed) return;
     const reload = active?.refreshList;
@@ -466,6 +624,7 @@ export function createReservationsAdmin({ root, user, language }) {
     close() {
       closed = true;
       ++generation;
+      ++stockGeneration;
       active = undefined;
       popup.close();
       drawer.close();

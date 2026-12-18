@@ -53,7 +53,7 @@ export async function loadFounderCopy(language) {
   if (!locale || locale === "he" || locale === "en") return;
   const [, response] = await Promise.all([
     loadDashboardCopy(locale),
-    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261216founder1`),
+    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261218stock1`),
   ]);
   if (!response.ok) throw new Error(`Founder copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();
