@@ -1237,8 +1237,7 @@ export default {
           "title": "Masuk dari ponsel. Cepat dan praktis.",
           "text": "Setiap pengguna membuka sendiri dari aplikasi, tanpa perlu ada orang yang menunggu di gerbang untuk membukakan pintu.",
           "tags": [
-            "Koneksi langsung",
-            "Tanpa SIM"
+            "Tanpa menunggu"
           ]
         },
         {

@@ -1237,8 +1237,7 @@ export default {
           "title": "Pumasok gamit ang telepono. Mabilis at maginhawa.",
           "text": "Ang bawat user mismo ang nagbubukas mula sa app, kaya walang kailangang maghintay sa gate para magbukas para sa kanya.",
           "tags": [
-            "Direktang koneksyon",
-            "Walang SIM"
+            "Walang paghihintay"
           ]
         },
         {

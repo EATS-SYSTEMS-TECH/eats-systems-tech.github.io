@@ -1237,8 +1237,7 @@ export default {
           "title": "Entry from your phone. Fast and easy.",
           "text": "Every user opens from the app on their own, so no one has to wait at the gate to let them in.",
           "tags": [
-            "Direct connection",
-            "No SIM"
+            "No waiting"
           ]
         },
         {

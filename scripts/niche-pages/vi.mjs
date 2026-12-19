@@ -1237,8 +1237,7 @@ export default {
           "title": "Vào bằng điện thoại. Nhanh và tiện.",
           "text": "Mỗi người dùng tự mở từ ứng dụng, nên không ai phải chờ ở cổng để mở cho họ.",
           "tags": [
-            "Kết nối trực tiếp",
-            "Không cần SIM"
+            "Không phải chờ"
           ]
         },
         {

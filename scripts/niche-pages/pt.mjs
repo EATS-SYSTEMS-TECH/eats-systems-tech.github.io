@@ -1237,8 +1237,7 @@ export default {
           "title": "Entrada pelo telemóvel. Rápida e cómoda.",
           "text": "Cada utilizador abre sozinho pela aplicação, sem que alguém tenha de esperar ao portão para lhe abrir.",
           "tags": [
-            "Ligação direta",
-            "Sem SIM"
+            "Sem esperas"
           ]
         },
         {

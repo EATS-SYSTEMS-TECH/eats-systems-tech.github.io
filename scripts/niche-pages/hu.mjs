@@ -1237,8 +1237,7 @@ export default {
           "title": "Belépés telefonról. Gyorsan és kényelmesen.",
           "text": "Minden felhasználó maga nyit az alkalmazásból, így senkinek sem kell a kapunál várnia, hogy beengedje.",
           "tags": [
-            "Közvetlen kapcsolat",
-            "SIM nélkül"
+            "Várakozás nélkül"
           ]
         },
         {

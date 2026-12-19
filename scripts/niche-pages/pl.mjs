@@ -1237,8 +1237,7 @@ export default {
           "title": "Wejście z telefonu. Szybko i wygodnie.",
           "text": "Każdy użytkownik sam otwiera w aplikacji, więc nikt nie musi czekać przy bramie, żeby go wpuścić.",
           "tags": [
-            "Bezpośrednie połączenie",
-            "Bez karty SIM"
+            "Bez czekania"
           ]
         },
         {

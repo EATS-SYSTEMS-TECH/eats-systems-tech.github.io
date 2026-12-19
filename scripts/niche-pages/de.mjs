@@ -1237,8 +1237,7 @@ export default {
           "title": "Zutritt per Smartphone. Schnell und bequem.",
           "text": "Jeder Nutzer öffnet selbst über die App, ohne dass jemand am Tor warten muss, um ihm aufzumachen.",
           "tags": [
-            "Direkte Verbindung",
-            "Ohne SIM"
+            "Ohne Warten"
           ]
         },
         {

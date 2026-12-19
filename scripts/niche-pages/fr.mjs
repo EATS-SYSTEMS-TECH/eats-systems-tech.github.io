@@ -1237,8 +1237,7 @@ export default {
           "title": "Entrée par téléphone. Rapide et pratique.",
           "text": "Chaque utilisateur ouvre lui-même depuis l'application, sans que personne ait à attendre au portail pour lui ouvrir.",
           "tags": [
-            "Connexion directe",
-            "Sans SIM"
+            "Sans attente"
           ]
         },
         {

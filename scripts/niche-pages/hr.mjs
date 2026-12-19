@@ -1237,8 +1237,7 @@ export default {
           "title": "Ulazak telefonom. Brzo i praktično.",
           "text": "Svaki korisnik sam otvara iz aplikacije, pa nitko ne mora dežurati na ulazu da bi ga pustio unutra.",
           "tags": [
-            "Izravna veza",
-            "Bez SIM kartice"
+            "Bez čekanja"
           ]
         },
         {

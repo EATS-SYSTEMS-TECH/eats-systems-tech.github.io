@@ -1237,8 +1237,7 @@ export default {
           "title": "Vstop s telefonom. Hitro in udobno.",
           "text": "Vsak uporabnik si sam odpre v aplikaciji, zato nikomur ni treba čakati pri vratih, da bi mu odprl.",
           "tags": [
-            "Neposredna povezava",
-            "Brez kartice SIM"
+            "Brez čakanja"
           ]
         },
         {

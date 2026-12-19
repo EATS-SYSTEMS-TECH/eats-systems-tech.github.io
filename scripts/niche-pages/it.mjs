@@ -1237,8 +1237,7 @@ export default {
           "title": "Si entra con lo smartphone. Rapido e comodo.",
           "text": "Ogni utente apre da solo dall'app, senza che qualcuno debba aspettare al cancello per aprirgli.",
           "tags": [
-            "Connessione diretta",
-            "Senza SIM"
+            "Senza attese"
           ]
         },
         {

@@ -1237,8 +1237,7 @@ export default {
           "title": "Intrare din telefon. Rapid și comod.",
           "text": "Fiecare utilizator deschide singur din aplicație, fără ca cineva să fie nevoit să aștepte la poartă ca să-i deschidă.",
           "tags": [
-            "Conexiune directă",
-            "Fără SIM"
+            "Fără așteptare"
           ]
         },
         {

@@ -1237,8 +1237,7 @@ export default {
           "title": "Telefonla giriş. Hızlı ve pratik.",
           "text": "Her kullanıcı uygulamadan kendisi açar; kimsenin onu içeri almak için kapıda beklemesi gerekmez.",
           "tags": [
-            "Doğrudan bağlantı",
-            "SIM gerekmez"
+            "Beklemeden"
           ]
         },
         {

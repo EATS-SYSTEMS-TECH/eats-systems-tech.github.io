@@ -1237,8 +1237,7 @@ export default {
           "title": "Sisään puhelimella. Nopeasti ja kätevästi.",
           "text": "Jokainen käyttäjä avaa itse sovelluksesta, eikä kenenkään tarvitse odottaa portilla päästämässä häntä sisään.",
           "tags": [
-            "Suora yhteys",
-            "Ei SIM-korttia"
+            "Ei odottelua"
           ]
         },
         {

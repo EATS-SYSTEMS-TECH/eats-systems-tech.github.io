@@ -1237,8 +1237,7 @@ export default {
           "title": "Adgang fra telefonen. Hurtigt og nemt.",
           "text": "Hver bruger åbner selv fra appen, uden at nogen skal vente ved porten for at lukke vedkommende ind.",
           "tags": [
-            "Direkte forbindelse",
-            "Intet SIM"
+            "Ingen ventetid"
           ]
         },
         {

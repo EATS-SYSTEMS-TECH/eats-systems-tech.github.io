@@ -1237,8 +1237,7 @@ export default {
           "title": "Vstup z telefónu. Rýchlo a pohodlne.",
           "text": "Každý používateľ si otvorí sám z aplikácie, takže nikto nemusí čakať pri bráne, aby ho pustil dnu.",
           "tags": [
-            "Priame pripojenie",
-            "Bez SIM karty"
+            "Bez čakania"
           ]
         },
         {

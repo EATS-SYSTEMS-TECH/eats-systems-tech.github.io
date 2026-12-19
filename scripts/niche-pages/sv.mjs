@@ -1237,8 +1237,7 @@ export default {
           "title": "In med mobilen. Snabbt och bekvämt.",
           "text": "Varje användare öppnar själv från appen, utan att någon behöver vänta vid grinden för att släppa in dem.",
           "tags": [
-            "Direktanslutning",
-            "Inget SIM"
+            "Ingen väntan"
           ]
         },
         {

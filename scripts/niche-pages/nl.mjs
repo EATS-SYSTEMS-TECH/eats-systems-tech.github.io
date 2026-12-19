@@ -1237,8 +1237,7 @@ export default {
           "title": "Naar binnen met je telefoon. Snel en makkelijk.",
           "text": "Elke gebruiker opent zelf vanuit de app, zonder dat iemand bij de poort hoeft te wachten om hem binnen te laten.",
           "tags": [
-            "Directe verbinding",
-            "Geen simkaart"
+            "Niet wachten"
           ]
         },
         {

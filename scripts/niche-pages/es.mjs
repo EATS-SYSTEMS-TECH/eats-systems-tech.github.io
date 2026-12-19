@@ -1237,8 +1237,7 @@ export default {
           "title": "Entras desde el teléfono. Rápido y cómodo.",
           "text": "Cada usuario abre por sí mismo desde la aplicación, sin que nadie tenga que esperar en la entrada para abrirle.",
           "tags": [
-            "Conexión directa",
-            "Sin SIM"
+            "Sin esperas"
           ]
         },
         {

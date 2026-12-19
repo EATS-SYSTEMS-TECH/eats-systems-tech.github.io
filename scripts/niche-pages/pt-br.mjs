@@ -1237,8 +1237,7 @@ export default {
           "title": "Entrada pelo celular. Rápida e prática.",
           "text": "Cada usuário abre sozinho pelo aplicativo, sem que alguém precise esperar no portão para abrir.",
           "tags": [
-            "Conexão direta",
-            "Sem SIM"
+            "Sem espera"
           ]
         },
         {
