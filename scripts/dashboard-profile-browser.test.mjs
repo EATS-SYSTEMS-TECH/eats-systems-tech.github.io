@@ -339,7 +339,7 @@ test("each dashboard offers localized language and account menus and opens the p
             }
             if (!product) {
               const headerBox = await header.boundingBox();
-              assert.equal(headerBox.height, width <= 740 ? 62 : 74);
+              assert.equal(headerBox.height, width <= 740 ? 56 : 64);
               assert.ok(Math.abs(headerBox.width - await page.evaluate(() => document.documentElement.clientWidth)) <= 1);
               const switcher = header.locator("#product-switcher-button");
               await switcher.click();

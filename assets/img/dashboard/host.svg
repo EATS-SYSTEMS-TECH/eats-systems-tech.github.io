@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" color="#1568ff" viewBox="0 0 276 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<g stroke-width="1.7"><path d="M3 130h268m-235 8h68m8 0h8m32 0h76" stroke="#80b2ff" stroke-width="1.25"/>
- <g stroke-width="1.1" stroke="#c0daff" fill="#ebf4ff"><path d="M19 129V88h13V65h25v64ZM181 129V74h44v23h23v32Z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" color="#363940" viewBox="0 0 276 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke-width="1.7"><path d="M3 130h268m-235 8h68m8 0h8m32 0h76" stroke="#858b94" stroke-width="1.25"/>
+ <g stroke-width="1.1" stroke="#bec3cb" fill="#f2f3f5"><path d="M19 129V88h13V65h25v64ZM181 129V74h44v23h23v32Z"/></g>
  <path d="M-25 1a7 7 0 0 1 9-8c4-15 24-14 26 0q10-3 13 8h-53m-8 0h-6m68 0h13" transform="translate(31 56) scale(0.54)" opacity=".42"/>
  <path d="M-25 1a7 7 0 0 1 9-8c4-15 24-14 26 0q10-3 13 8h-53m-8 0h-6m68 0h13" transform="translate(225 39) scale(0.54)" opacity=".42"/>
- <g transform="translate(60 130) scale(1.01)"><path d="M0 0v-69h52v-36h96V0Z" fill="#f9fcff"/>
- <path d="M52-105h96v47H52Z" fill="#e0eeff"/>
+ <g transform="translate(60 130) scale(1.01)"><path d="M0 0v-69h52v-36h96V0Z" fill="#f2f3f5"/>
+ <path d="M52-105h96v47H52Z" fill="#e0e3e7"/>
  <path d="M48-106h105v7H48zM-4-69h125v7H-4z" fill="#fff"/>
  <path d="M62-92h62v23H62zM62-69v-23m20 1v22m22 0v-22M133-97v39m4-39v39m4-39v39" fill="#fff"/>
  <path d="M0-62h117V0H0Z" fill="#fff"/>
- <path d="M9-51h45V0H9Zm58 0h37V0H67Z" fill="#deecff"/>
+ <path d="M9-51h45V0H9Zm58 0h37V0H67Z" fill="#e0e3e7"/>
  <path d="M24-51v51m15 0v-51M85-51V0m5-20v-6M123-39h17v22h-17z"/>
  <path d="M11-18l11-14m7 0 8-11m33 12 9-12" opacity=".5"/>
  </g>
- <g transform="translate(47 130) scale(0.78)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#e6f3ff"/>
+ <g transform="translate(47 130) scale(0.78)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#f2f3f5"/>
  <path d="M0 0V-41m0 17 6-6m-6 10-5-6"/></g>
- <g transform="translate(67 130) scale(0.5)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#e6f3ff"/>
+ <g transform="translate(67 130) scale(0.5)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#f2f3f5"/>
  <path d="M0 0V-41m0 17 6-6m-6 10-5-6"/></g>
- <g transform="translate(241 130) scale(0.68)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#e6f3ff"/>
+ <g transform="translate(241 130) scale(0.68)"><path d="M0-11C-24-10-10-56 0-56S24-10 0-11Z" fill="#f2f3f5"/>
  <path d="M0 0V-41m0 17 6-6m-6 10-5-6"/></g>
  <g transform="translate(157 59)">
- <rect x="4" y="4" width="68" height="64" rx="9" fill="#bbd9ff"/>
+ <rect x="4" y="4" width="68" height="64" rx="9" fill="#e0e3e7"/>
  <rect width="68" height="64" rx="8" fill="white"/>
  <path d="M0 17h68M16-5v12m36-12v12" stroke-width="2.6"/>
- <rect x="10" y="25" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <rect x="28" y="25" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <rect x="46" y="25" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <rect x="10" y="42" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <rect x="28" y="42" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <rect x="46" y="42" rx="2.5" width="11" height="10" fill="#eaf3ff"/>
- <circle cx="59" cy="53" r="16" fill="#146bff"/>
+ <rect x="10" y="25" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <rect x="28" y="25" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <rect x="46" y="25" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <rect x="10" y="42" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <rect x="28" y="42" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <rect x="46" y="42" rx="2.5" width="11" height="10" fill="#f2f3f5"/>
+ <circle cx="59" cy="53" r="16" fill="#105ff1" stroke="none"/>
  <path d="m51 53 5 5 11-11" stroke="white" stroke-width="3"/></g>
- <g transform="translate(70 48) scale(0.72)" stroke-width="3.5"><path d="M-18-14Q0-30 18-14M-12-8Q0-19 12-8M-6-2Q0-7 6-2"/><circle cx="0" cy="4" r="2.5" fill="currentColor" stroke="none"/></g></g>
+ <g transform="translate(70 48) scale(0.72)" stroke-width="3.5" color="#105ff1" stroke="currentColor"><path d="M-18-14Q0-30 18-14M-12-8Q0-19 12-8M-6-2Q0-7 6-2"/><circle cx="0" cy="4" r="2.5" fill="currentColor" stroke="none"/></g></g>
 </svg>

@@ -47,6 +47,55 @@ async function openDrawer(page, trigger, id) {
   return drawer;
 }
 
+test("The graphite home bar keeps its white controls separate from the light mobile dock and menus", async t => {
+  const { page, errors } = await dashboard(t, founder, "he");
+  const graphite = "rgb(23, 24, 27)";
+  const white = "rgb(255, 255, 255)";
+  const blue = "rgb(16, 95, 241)";
+  const color = (selector, property = "color") =>
+    page.locator(selector).evaluate((el, key) => getComputedStyle(el)[key], property);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1440, 1024, 390, 320]) {
+    await page.setViewportSize({ width, height: width <= 740 ? 844 : 1000 });
+    await page.mouse.click(1, 1);
+    assert.equal(await color(".platform-header", "backgroundColor"), graphite);
+    assert.equal(await page.locator(".platform-header").evaluate(el => getComputedStyle(el, "::before").content), "none");
+    assert.equal(await color(".platform-header .brand img", "filter"), "brightness(0) invert(1)");
+    for (const selector of ["#platform-language", "#manager-profile-button", "#product-switcher-button"]) {
+      assert.equal(await color(selector), white, selector);
+    }
+    assert.equal(await color("a.dashboard-website-link"), width <= 740 ? graphite : white);
+    assert.equal(await color(".role-guide-trigger"), blue);
+    assert.equal(await color("#home-profile", "backgroundColor"), graphite);
+    assert.equal(await color("#home-costs"), blue);
+    assert.equal(await color('#product-grid [data-product="manager"] .profile-plan-footer a'), blue);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    if (process.env.DASHBOARD_PREVIEW_DIR) {
+      await page.screenshot({ path: `${process.env.DASHBOARD_PREVIEW_DIR}/home-he-${width}.png` });
+    }
+    await page.locator("#platform-language").click();
+    await page.locator("#platform-language-options").waitFor();
+    assert.equal(await color("#platform-language-options", "backgroundColor"), white);
+    assert.equal(await color('#platform-language-options a[lang="en"]'), graphite);
+    await page.keyboard.press("Escape");
+  }
+  assert.deepEqual(errors, []);
+});
+
+test("A single product keeps its full-height illustration beside the details on tablets", async t => {
+  const { page } = await dashboard(t, { viewport: { width: 768, height: 1024 } });
+  const tile = page.locator("#product-grid .product-tile");
+  const picture = await tile.locator(".home-picture").boundingBox();
+  const art = await tile.locator(".home-illustration").boundingBox();
+  const badge = await tile.locator(".product-state").boundingBox();
+  assert.ok(Math.abs(picture.height - (await tile.boundingBox()).height) <= 2);
+  assert.ok(art.y >= picture.y && art.y + art.height <= picture.y + picture.height);
+  assert.ok(badge.width < picture.width / 2 && badge.y + badge.height <= art.y);
+  if (process.env.DASHBOARD_PREVIEW_DIR) {
+    await page.screenshot({ path: `${process.env.DASHBOARD_PREVIEW_DIR}/home-single-en-768.png` });
+  }
+});
+
 test("A member can inspect itemized costs and account details, dismiss each drawer and return to the launcher", async t => {
   const { page, calls, errors } = await dashboard(t);
   assert.equal(await page.locator("#home-account, #home-billing").filter({ visible: true }).count(), 0);
