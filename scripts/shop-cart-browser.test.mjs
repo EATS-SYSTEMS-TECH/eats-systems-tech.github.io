@@ -67,8 +67,8 @@ try {
     assert.deepEqual(shopRequests, [], "No order request without the shop API");
     assert.equal(await page.evaluate(() => typeof window.firebase === "undefined" && !performance.getEntriesByType("resource").some(({ name }) => /firebasejs|recaptcha/.test(name))), true, "Firebase and App Check are not loaded");
     assert.deepEqual(whatsapp.searchParams.get("text").split("\n"), locale === "he"
-      ? ["שלום WIFIGATE, אשמח לשמוע פרטים על:", "• WIFIGATE Building × 50 יח׳", "• WIFIGATE Manager (מנוי)"]
-      : ["Hi WIFIGATE, I'd like to hear more about:", "• WIFIGATE Building × 50 units", "• WIFIGATE Manager (Subscription)"],
+      ? ["שלום WIFIGATE, אשמח לשמוע פרטים על:", "• WIFIGATE Building M × 50 יח׳", "• WIFIGATE Manager (מנוי)"]
+      : ["Hi WIFIGATE, I'd like to hear more about:", "• WIFIGATE Building M × 50 units", "• WIFIGATE Manager (Subscription)"],
       "Without a recorded order (no API here) the message has no order number");
     assert.equal(await page.locator(".site-cart__count").textContent(), "51", "An unrecorded order keeps the cart");
     // Once the API answers (here with an unconfigured inventory) checkout opens

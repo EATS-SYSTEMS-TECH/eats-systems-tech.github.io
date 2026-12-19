@@ -7,21 +7,30 @@ const jobStatuses = new Set(["PENDING_FIXTURE", "CANCELLED", "QUARANTINED"]);
 const identifier = (value) => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(value);
 const releaseIdentifier = (value) => typeof value === "string" && /^WGREL-[A-Za-z0-9._-]{1,112}$/.test(value);
 const label = (value) => typeof value === "string" && value.length >= 1 && value.length <= 160;
+// WFB-eligible product lines and their labels, as in product_lines_v1.json
+// (S, M and L lines, owner decision 2026-12-19). Sensitive lines never reach
+// the WFB table.
 const wfbProductLines = new Map([
-  ["PH", "Private home"], ["BS", "Small building"], ["BU", "Building"],
-  ["BL", "Large building"], ["WO", "Work"], ["WL", "Work Large"],
-  ["RS", "Roller shutter"], ["RL", "Roller shutter Large"],
-  ["ST", "Stay"], ["WG", "WIFIGATE ALL"], ["AL", "WIFIGATE ALL Large"],
+  ["PH", "Private home"], ["ST", "Stay"],
+  ["BS", "Building S"], ["BM", "Building M"], ["BL", "Building L"],
+  ["WS", "Work S"], ["WM", "Work M"], ["WL", "Work L"],
+  ["AS", "ALL S"], ["AM", "ALL M"], ["AL", "ALL L"],
+  ["RS", "Roller shutter S"], ["RM", "Roller shutter M"], ["RL", "Roller shutter L"],
 ]);
+// Systems flashed before 2026-12-19 may still carry a legacy code; it reads
+// exactly as its current line. A legacy code is never reused for another line.
+const legacyProductLines = new Map([["BU", "BM"], ["WO", "WM"], ["SA", "SM"], ["WG", "AM"]]);
+const currentProductLine = (code) => legacyProductLines.get(code) ?? code;
 // Product lines each board may carry, as in product_lines_v1.json. The backend
 // already filters the WFB table; a row outside this list is not shown.
-const standardBoardLines = ["PH", "BS", "RS", "ST"];
+const smallBoardLines = ["PH", "ST", "BS", "WS", "SS", "AS", "RS"];
+const mediumBoardLines = [...smallBoardLines, "BM", "WM", "SM", "AM", "RM"];
 const boardLines = new Map([
-  ["8.0", new Set(standardBoardLines)],
-  ["16.0", new Set([...standardBoardLines, "BU", "SA", "WO", "WG"])],
-  ["16.1", new Set([...standardBoardLines, "BU", "SA", "WO", "WG", "BL", "SL", "WL", "RL", "AL"])],
+  ["8.0", new Set(smallBoardLines)],
+  ["16.0", new Set(mediumBoardLines)],
+  ["16.1", new Set([...mediumBoardLines, "BL", "WL", "SL", "AL", "RL"])],
 ]);
-const boardEligible = (system) => boardLines.get(system.hardwareType)?.has(system.productLine) === true;
+const boardEligible = (system) => boardLines.get(system.hardwareType)?.has(currentProductLine(system.productLine)) === true;
 
 function validWorkspace(workspace) {
   return workspace?.mode === "PROD" &&
@@ -47,7 +56,7 @@ function validWfbPage(page) {
   return Array.isArray(page?.items) && page.items.length <= 50 &&
     (page.nextCursor === null || (typeof page.nextCursor === "string" && /^[a-f0-9]{64}$/.test(page.nextCursor))) &&
     page.items.every((item) => typeof item?.systemId === "string" && /^\d{1,20}$/.test(item.systemId) &&
-      wfbProductLines.has(item.productLine) && hardwareProfiles.has(item.hardwareType) &&
+      wfbProductLines.has(currentProductLine(item.productLine)) && hardwareProfiles.has(item.hardwareType) &&
       typeof item.firmwareVersion === "string" && item.firmwareVersion.length <= 64 &&
       (item.mode === "dev" || item.mode === "prod") &&
       typeof item.updatedAt === "string" && Number.isFinite(Date.parse(item.updatedAt)));
@@ -156,7 +165,7 @@ export function mountFactoryWorkstation({ root, identity, user, language, operat
       const body = field("wfb-rows");
       for (const system of page.items.filter(boardEligible)) {
         const row = body.insertRow();
-        const values = [system.systemId, wfbProductLines.get(system.productLine), system.hardwareType,
+        const values = [system.systemId, wfbProductLines.get(currentProductLine(system.productLine)), system.hardwareType,
           system.firmwareVersion || "—", system.mode.toUpperCase(), formatDate(system.updatedAt)];
         for (const value of values) {
           const cell = row.insertCell();

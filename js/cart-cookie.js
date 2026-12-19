@@ -18,20 +18,29 @@ const futureController = (id, name, image = ENCLOSURE) => ({
 const withRf = (id, name) => [controller(id, name), { ...controller(`${id}${RF_SUFFIX}`, name), base: id, rf: true }];
 export const RF_SUFFIX = "-rf";
 
+// Names follow the S, M and L product lines (owner decision, 2026-12-19); the
+// cart ids kept their earlier names, so saved carts stay valid.
+const SHUTTER_IMAGE = "/assets/img/shop/3d/roller-front.webp";
+const shutterController = (id, name) => ({ ...controller(id, name), image: SHUTTER_IMAGE, soldOut: true });
+
 export const CART_CATALOG = Object.freeze([
   ...withRf("wifigate-private-home", "WIFIGATE Private home"),
-  ...withRf("wifigate-building-small", "WIFIGATE Small building"),
-  ...withRf("wifigate-building", "WIFIGATE Building"),
-  futureController("wifigate-building-large", "WIFIGATE Large building"),
-  controller("wifigate-sensitive-area", "WIFIGATE Sensitive area"),
-  futureController("wifigate-sensitive-area-large", "WIFIGATE Sensitive area Large"),
-  ...withRf("wifigate-work", "WIFIGATE Work"),
-  futureController("wifigate-work-large", "WIFIGATE Work Large"),
+  ...withRf("wifigate-building-small", "WIFIGATE Building S"),
+  ...withRf("wifigate-building", "WIFIGATE Building M"),
+  futureController("wifigate-building-large", "WIFIGATE Building L"),
+  controller("wifigate-sensitive-area-small", "WIFIGATE Sensitive area S"),
+  controller("wifigate-sensitive-area", "WIFIGATE Sensitive area M"),
+  futureController("wifigate-sensitive-area-large", "WIFIGATE Sensitive area L"),
+  ...withRf("wifigate-work-small", "WIFIGATE Work S"),
+  ...withRf("wifigate-work", "WIFIGATE Work M"),
+  futureController("wifigate-work-large", "WIFIGATE Work L"),
   ...withRf("wifigate-stay", "WIFIGATE Stay"),
-  ...withRf("wifigate-999", "WIFIGATE ALL"),
-  futureController("wifigate-all-large", "WIFIGATE ALL Large"),
-  { id: "wifigate-roller-shutter", name: "WIFIGATE Roller shutter", kind: "controller", max: 50, image: "/assets/img/shop/3d/roller-front.webp", soldOut: true },
-  futureController("wifigate-roller-shutter-large", "WIFIGATE Roller shutter Large", "/assets/img/shop/3d/roller-front.webp"),
+  ...withRf("wifigate-all-small", "WIFIGATE ALL S"),
+  ...withRf("wifigate-999", "WIFIGATE ALL M"),
+  futureController("wifigate-all-large", "WIFIGATE ALL L"),
+  shutterController("wifigate-roller-shutter", "WIFIGATE Roller shutter S"),
+  shutterController("wifigate-roller-shutter-medium", "WIFIGATE Roller shutter M"),
+  futureController("wifigate-roller-shutter-large", "WIFIGATE Roller shutter L", SHUTTER_IMAGE),
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
 ]);

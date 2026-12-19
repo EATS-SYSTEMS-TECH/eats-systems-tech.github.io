@@ -3,7 +3,7 @@
 // only whether each cart product is available and how many may be ordered.
 // Until the inventory is configured (or the API cannot be reached) the shop
 // keeps the static sold-out flags of js/cart-cookie.js, exactly as before.
-import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261218stock1";
+import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261219lines1";
 import { firebaseConfig } from "./firebase-config.js";
 import { hostApiBaseUrl } from "./host-api-config.js";
 

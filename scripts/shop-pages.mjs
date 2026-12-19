@@ -39,7 +39,11 @@ const PRODUCT_LIMIT_ICONS = [
 ];
 
 // Each family shares its translated content, capabilities and artwork.
-// The Large variants have distinct cart identifiers, line marks and quotas.
+// Every sized line comes in S, M and L (owner decision, 2026-12-19); `code` is
+// the current two-letter line code of the shared product line contract
+// (tests/vectors/product_lines_v1.json in the firmware, app and backend). Each
+// size has its own cart identifier, line mark and user quota. Product ids and
+// addresses kept their names when the lines were renamed.
 const sensitive = { line: "sensitiveArea", section: "sensitive", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA };
 const work = { line: "work", section: "work", accent: "#0a0a0a", ...CONTROLLER_MEDIA };
 const all = { line: "generic", section: "all", accent: "#3155a6", ...CONTROLLER_MEDIA };
@@ -47,17 +51,23 @@ const shutter = { line: "rollerShutter", section: "shutters", accent: "#8a5a00",
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
-  { id: "wifigate-building-small", line: "buildingSmall", code: "BS", name: "WIFIGATE Small building", accent: "#7a5ce6", section: "buildings", ...CONTROLLER_MEDIA },
-  { id: "wifigate-building", line: "building", code: "BU", name: "WIFIGATE Building", accent: "#5b3fd1", section: "buildings", ...CONTROLLER_MEDIA },
-  { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Large building", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
-  { ...sensitive, id: "wifigate-sensitive-area", code: "SA", name: "WIFIGATE Sensitive area" },
-  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area Large", users: 4950 },
-  { ...work, id: "wifigate-work", code: "WO", name: "WIFIGATE Work" },
-  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work Large", users: 4990 },
-  { ...all, id: "wifigate-999", slug: "wifigate-all", code: "ALL", name: "WIFIGATE ALL" },
-  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL Large", users: 4999 },
-  { ...shutter, id: "wifigate-roller-shutter", code: "RS", name: "WIFIGATE Roller shutter" },
-  { ...shutter, id: "wifigate-roller-shutter-large", code: "RL", name: "WIFIGATE Roller shutter Large", users: 5000 },
+  { id: "wifigate-building-small", line: "buildingSmall", code: "BS", name: "WIFIGATE Building S", accent: "#7a5ce6", section: "buildings", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building", line: "building", code: "BM", name: "WIFIGATE Building M", accent: "#5b3fd1", section: "buildings", ...CONTROLLER_MEDIA },
+  { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Building L", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
+  { ...sensitive, id: "wifigate-sensitive-area-small", code: "SS", name: "WIFIGATE Sensitive area S", users: 450 },
+  { ...sensitive, id: "wifigate-sensitive-area", code: "SM", name: "WIFIGATE Sensitive area M" },
+  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 4950 },
+  { ...work, id: "wifigate-work-small", code: "WS", name: "WIFIGATE Work S", users: 490 },
+  { ...work, id: "wifigate-work", code: "WM", name: "WIFIGATE Work M" },
+  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 4990 },
+  // ALL S also fits the 8 MB board, so the 16 MB compatibility note of the
+  // ALL family does not apply to it.
+  { ...all, id: "wifigate-all-small", code: "AS", name: "WIFIGATE ALL S", users: 499, familyCompatibility: false },
+  { ...all, id: "wifigate-999", slug: "wifigate-all", code: "AM", name: "WIFIGATE ALL M" },
+  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 4999 },
+  { ...shutter, id: "wifigate-roller-shutter", code: "RS", name: "WIFIGATE Roller shutter S" },
+  { ...shutter, id: "wifigate-roller-shutter-medium", code: "RM", name: "WIFIGATE Roller shutter M", users: 1000 },
+  { ...shutter, id: "wifigate-roller-shutter-large", code: "RL", name: "WIFIGATE Roller shutter L", users: 5000 },
 ];
 
 export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) => `shop/${slug}`)];
@@ -120,7 +130,7 @@ const LINES = {
       limits: ["20 admins", "999 users"],
       localOpening: true,
       benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Pay once; a subscription is optional."],
-      compatibility: "WIFIGATE ALL supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
+      compatibility: "WIFIGATE ALL M supports the WIFIGATE 16 MB controller on hardware revisions 16.0 and 16.1." },
     rollerShutter: { tag: "For business roller shutters", headline: "For roller shutters in shops, warehouses or workshops.",
       audience: "Your team can open and close the business's roller shutter from their phones. There's no need to copy remotes or install an exposed key switch outside. Each opening and closing is logged with the name of the person who operated it.",
       limits: ["20 admins", "500 users", "Unlimited guests"],
@@ -174,7 +184,7 @@ const LINES = {
       limits: ["20 מנהלים", "999 משתמשים"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "תשלום חד־פעמי, דמי מנוי לא חובה."],
-      compatibility: "WIFIGATE ALL תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
+      compatibility: "WIFIGATE ALL M תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },
     rollerShutter: { tag: "לתריסי גלילה בעסקים", headline: "לתריסי גלילה בחנויות, במחסנים או בבתי מלאכה.",
       showHeadlineInCatalog: true,
       audience: "התריס של העסק נפתח ונסגר מהטלפונים של הצוות. אין צורך לשכפל שלטים, ואין צורך במתג מפתח חשוף בחוץ. כל פתיחה וסגירה מתועדת, עם מי שביצע אותה.",
@@ -186,7 +196,7 @@ const LINES = {
 const COPY = {
   en: {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
-    products: "13 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
+    products: "17 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send your order to our WhatsApp Business. Our team takes it from there.",
     soldOut: soldOutLabel("en"), largeHardware: "Designed for the upcoming 16.1 board only.",
     localOpeningBenefit: "Local opening at the entrance does not require cellular service, Wi-Fi, or reception.",
@@ -207,7 +217,7 @@ const COPY = {
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
     businessEyebrow: "WIFIGATE for Business", subscription: "Subscription", businessHeading: "Plans for businesses",
     businessIntro: "WIFIGATE For Business plans give you more ways to control and manage the WIFIGATE systems you already have. You can add a plan to your existing systems.",
-    businessNote: "WIFIGATE For Business does not support either Sensitive area model.",
+    businessNote: "WIFIGATE For Business does not support any Sensitive area model (S, M or L).",
         hostTag: "Guest access automation", hostDescription: "Automated guest access management for every booking: access starts at check-in and expires at checkout, with no keys or codes.",
             hostFeatures: ["Automatic access for every booking", "Access ends on its own at checkout", "Plans from a single property to large portfolios"],
     managerTag: "Organization management", managerShopTag: "Organization or <strong>property management.</strong>",
@@ -215,11 +225,11 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared garages", "And more…"],
     managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore 13 WIFIGATE models for private homes, residential buildings in three sizes, high-security sites, offices, short stays, general use and business roller shutters. Order available models via WhatsApp.",
+    catalogDescription: "Explore 17 WIFIGATE models for private homes, residential buildings in three sizes, high-security sites, offices, short stays, general use and business roller shutters. Order available models via WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
-    products: "13 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
+    products: "17 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
     soldOut: soldOutLabel("he"), largeHardware: "מיועד רק ללוח 16.1 העתידי.",
     localOpeningBenefit: "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
@@ -240,7 +250,7 @@ const COPY = {
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולים לעסקים",
     businessIntro: "מסלולי WIFIGATE For Business מרחיבים את אפשרויות השליטה והניהול במערכות WIFIGATE שכבר מותקנות אצלכם. ניתן להוסיף מסלול למערכות הקיימות.",
-    businessNote: "שני דגמי WIFIGATE Sensitive area אינם תומכים ב־WIFIGATE For Business.",
+    businessNote: "דגמי WIFIGATE Sensitive area (S, M ו־L) אינם תומכים ב־WIFIGATE For Business.",
         hostTag: "אוטומציה לגישת אורחים", hostDescription: "ניהול כניסת אורחים אוטומטית לכל הזמנה: ההרשאה נכנסת לתוקף בצ׳ק־אין ופגה בצ׳ק־אאוט, בלי מפתחות ובלי קודים.",
             hostFeatures: ["גישה אוטומטית לכל הזמנה", "הגישה מסתיימת לבד בצ'ק-אאוט", "מסלולים מנכס יחיד ועד תיקי נכסים גדולים"],
     managerTag: "ניהול ארגוני", managerShopTag: "ניהול ארגוני או <strong>אחזקת בניינים.</strong>",
@@ -253,7 +263,7 @@ const COPY = {
       "ניהול אירועים ואוטומציות",
     ],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים 13 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לאתרים בדרישות אבטחה גבוהות, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
+    catalogDescription: "מגלים 17 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לאתרים בדרישות אבטחה גבוהות, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
   },
 };
 
@@ -414,7 +424,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
   </article>`;
 }
 
-// Each family gets one translated divider above its regular and Large options.
+// Each family gets one translated divider above its S, M and L options.
 function renderSection(name, title, products, locale, copy) {
   return `<section class="shop-${name}" aria-labelledby="shop-${name}-title"><div class="shop-divider"><h2 id="shop-${name}-title"><span>${title}</span></h2></div><div class="shop-grid">${products.map((item) => renderCard(item, locale, copy, "h3")).join("\n")}</div></section>`;
 }
@@ -618,7 +628,7 @@ export function getShopPageContent(locale, productId = null) {
   const specifications = renderAccordion(copy.specs, renderSpecs(shutter ? copy.shutterSpecs : copy.controllerSpecs));
   const accordions = shutter
     ? `${renderAccordion(copy.overview, `<p>${copy.shutterOverview}</p>`, { open: true })}${specifications}${renderAccordion(copy.features, `<ul><li>${copy.featureShutter1}</li><li>${copy.featureShutter2}</li></ul>`)}${renderAccordion(copy.compatibility, `<p>${copy.shutterCompatibility}</p>`)}`
-    : `${specifications}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${!futureHardware && line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
+    : `${specifications}${renderAccordion(copy.compatibility, `<p>${copy.compatibilityText}</p>${!futureHardware && product.familyCompatibility !== false && line.compatibility ? `<p>${line.compatibility}</p>` : ""}`)}`;
   return {
     title: `${product.name} | ${copy.productTitle || (locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop")}`,
     description: `${line.audience} ${soldOut ? `${copy.soldOut}.` : copy.stockNote}`,

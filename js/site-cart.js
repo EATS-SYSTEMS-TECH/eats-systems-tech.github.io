@@ -3,8 +3,8 @@
 // WIFIGATE WhatsApp Business account asking for details. No online payment.
 // Availability is live when founders configured the inventory (shop-stock.js);
 // checkout then records the order first and adds its number to the message.
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261218stock1";
-import { STOCK_EVENT, canRecordOrders, fetchAvailability, isSoldOut, liveSoldOut, markSoldOut, maxQuantity, newOrderId, recordShopOrder, warmOrderIntegrity } from "./shop-stock.js?v=20261218stock1";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261219lines1";
+import { STOCK_EVENT, canRecordOrders, fetchAvailability, isSoldOut, liveSoldOut, markSoldOut, maxQuantity, newOrderId, recordShopOrder, warmOrderIntegrity } from "./shop-stock.js?v=20261219lines1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.

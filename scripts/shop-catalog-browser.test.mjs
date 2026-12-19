@@ -80,7 +80,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   }
   if (!product) {
     assert.deepEqual(await content.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
-      [...soldOutProducts], "Only Large models and the regular Roller shutter are sold out");
+      [...soldOutProducts], "Only L models and Roller shutter S and M are sold out");
   }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
@@ -267,7 +267,7 @@ async function screenshot(page, name) {
   await page.screenshot({ path: path.join(process.env.SHOP_SCREENSHOTS, `${name}-clean.png`), fullPage: true, animations: "disabled" });
 }
 
-// Fourteen routes in two languages at three widths take longer than the suite's default timeout.
+// Eighteen routes in two languages at three widths take longer than the suite's default timeout.
 test("English and Hebrew shop catalog and details are responsive and consistently unavailable", { timeout: 360000 }, async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
@@ -278,10 +278,10 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
         try {
           await assertSharedCatalog(page, locale, width, product);
           if (!product) {
-            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Thirteen cards in catalog order");
+            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Seventeen cards in catalog order");
             assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), mainLines);
             assert.deepEqual(await page.locator(".shop-buildings .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), buildings, "The building lines sit in their own section");
-            assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), families.shutters, "Both shutters sit together");
+            assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), families.shutters, "The three shutters sit together");
             for (const id of products) {
               const card = page.locator(`.shop-product-card[data-product='${id}']`);
               assert.ok(await card.locator(`a[href='${shopPath(locale, id)}']`).count(), "Cards lead to their dedicated product details");
@@ -295,9 +295,9 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
               })));
             for (const [before, title, first, label] of [
               ["wifigate-stay", "#shop-buildings-title", "wifigate-building-small", locale === "he" ? /^לבניינים$/ : /^for buildings$/i],
-              ["wifigate-building-large", "#shop-sensitive-title", "wifigate-sensitive-area", /\S/],
-              ["wifigate-sensitive-area-large", "#shop-work-title", "wifigate-work", /\S/],
-              ["wifigate-work-large", "#shop-all-title", "wifigate-999", /\S/],
+              ["wifigate-building-large", "#shop-sensitive-title", "wifigate-sensitive-area-small", /\S/],
+              ["wifigate-sensitive-area-large", "#shop-work-title", "wifigate-work-small", /\S/],
+              ["wifigate-work-large", "#shop-all-title", "wifigate-all-small", /\S/],
               ["wifigate-all-large", "#shop-shutters-title", shutter, locale === "he" ? /לתריסי גלילה בעסקים/ : /for business roller shutters/i],
             ]) {
               const [previous, divider, next] = [layout[before], layout[title], layout[first]];
@@ -532,7 +532,7 @@ test("product keyboard navigation, native accordions and deep-route header cart 
   }
 });
 
-test("a WIFIGATE ALL-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
+test("a WIFIGATE ALL M-only cart opens a WhatsApp inquiry in English and Hebrew", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {
     const { page, context, writes, shopApi } = await openShop(browser, origin, locale, 390, "wifigate-999");
@@ -546,7 +546,7 @@ test("a WIFIGATE ALL-only cart opens a WhatsApp inquiry in English and Hebrew", 
       await page.locator(".site-cart__checkout").click();
       const inquiry = new URL(await page.waitForFunction(() => window.inquiryUrl).then((handle) => handle.jsonValue()));
       assert.equal(inquiry.origin + inquiry.pathname, "https://wa.me/972553092029");
-      assert.match(inquiry.searchParams.get("text"), /WIFIGATE ALL × 1/);
+      assert.match(inquiry.searchParams.get("text"), /WIFIGATE ALL M × 1/);
       assert.doesNotMatch(inquiry.searchParams.get("text"), /S[0-9A-HJKMNP-TV-Z]{11}/, "Without a recorded order there is no order number");
       assert.deepEqual(shopApi.filter(({ method }) => method === "POST"), [], "Without the shop API checkout records nothing");
       assert.deepEqual(await page.evaluate(() => window.opened.map(({ target, features }) => [target, features])), [["_blank", "noopener"]], "Only the plain WhatsApp link opens");
@@ -618,8 +618,8 @@ test("saved Large models stay sold out without live stock and are never added, r
   }
   await page.locator(".site-cart__checkout").click();
   const message = new URL(await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue())).searchParams.get("text");
-  assert.match(message, /WIFIGATE Work/);
-  assert.doesNotMatch(message, /Large/);
+  assert.match(message, /WIFIGATE Work M × 2/);
+  assert.doesNotMatch(message, / L × /, "No L model is ordered");
   const cookie = decodeURIComponent((await context.cookies()).find(({ name }) => name === "wifigate_cart").value);
   for (const productId of large) assert.match(cookie, new RegExp(`(^|,)${productId}:3(,|$)`), "The cookie keeps saved Large models");
   assert.deepEqual(writes, []);
@@ -666,7 +666,7 @@ test("a saved Roller shutter remains readable but is excluded from WhatsApp inqu
   await checkout.click();
   const url = await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue());
   const message = new URL(url).searchParams.get("text");
-  assert.match(message, /WIFIGATE ALL × 1/);
+  assert.match(message, /WIFIGATE ALL M × 1/);
   assert.doesNotMatch(message, /Roller shutter/);
   assert.ok((await context.cookies()).some(({ name, value }) => name === "wifigate_cart" && decodeURIComponent(value).includes(`${shutter}:3`)));
   await row.locator(".site-cart__remove").click();
@@ -771,7 +771,7 @@ test("an unconfigured inventory or a missing API keeps the static sold-out state
       await page.locator(".site-cart__trigger").click();
       await page.locator(".site-cart__checkout").click();
       const url = await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue());
-      assert.match(new URL(url).searchParams.get("text"), /WIFIGATE ALL × 1/);
+      assert.match(new URL(url).searchParams.get("text"), /WIFIGATE ALL M × 1/);
       assert.equal(shopApi.filter(({ method }) => method === "POST").length, answered ? 1 : 0);
       assert.equal(await page.evaluate(() => Boolean(window.popup)), answered, "A blank tab opens only when the order is recorded");
     } finally { await context.close(); }

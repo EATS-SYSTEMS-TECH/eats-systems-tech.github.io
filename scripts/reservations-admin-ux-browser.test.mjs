@@ -216,7 +216,7 @@ test("Founders set the board and roller shutter inventories, a stale save reload
   assert.deepEqual(await panel.locator('[data-pool="shutter"] label bdi').allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
   assert.equal(await panel.locator('[data-pool="shutter"] legend').textContent(), "Roller shutter inventory");
   assert.match(await panel.locator(".inventory-hint").textContent(),
-    /Roller shutter products \(Roller shutter, Roller shutter Large\) use only the roller shutter inventory; all other products use only the hardware inventory\./);
+    /Roller shutter products \(Roller shutter S, Roller shutter M, Roller shutter L\) use only the roller shutter inventory; all other products use only the hardware inventory\./);
   assert.deepEqual(await shutterInputs.evaluateAll(nodes => nodes.map(node => [node.name, node.min, node.max, node.step, node.required])), [
     ["shutter-stock-8.0", "0", "100000", "1", true], ["shutter-stock-16.0", "0", "100000", "1", true], ["shutter-stock-16.1", "0", "100000", "1", true]]);
   // A document saved before the roller shutter pool has no shutterStock: zeros.
@@ -260,7 +260,7 @@ test("Founders set the board and roller shutter inventories, a stale save reload
   assert.equal(await shopRow.locator(".order-source").textContent(), "Shop · WhatsApp");
   assert.equal(await shopRow.locator(".order-customer small").textContent(), "Contact details are in the WhatsApp chat");
   assert.deepEqual(await shopRow.locator(".order-products > span > bdi:first-child").allTextContents(),
-    ["WIFIGATE Private home · RF", "WIFIGATE Large building"]);
+    ["WIFIGATE Private home · RF", "WIFIGATE Building L"]);
   await shopRow.click();
   const drawer = page.locator(".order-drawer");
   await drawer.locator(".order-save").waitFor();

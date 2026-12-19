@@ -110,7 +110,7 @@
           "Envíe a los huéspedes y corredores un enlace con direcciones y acceso temporal en un solo toque.",
           "Pagar una vez; una suscripción es opcional."
         ],
-        "compatibility": "WIFIGATE ALL soporta el controlador WIFIGATE 16 MB en las revisiones de hardware 16.0 y 16.1."
+        "compatibility": "WIFIGATE ALL M soporta el controlador WIFIGATE 16 MB en las revisiones de hardware 16.0 y 16.1."
       },
       "rollerShutter": {
         "tag": "Para los roller business",
@@ -134,7 +134,7 @@
         "Una aplicación.",
         "Todas sus entradas."
       ],
-      "products": "13 productos",
+      "products": "17 productos",
       "view": "Detalles del producto",
       "moreDetails": "Más detalles",
       "addToCart": "Añadir a la cesta",
@@ -268,7 +268,7 @@
       "subscription": "Subscripción",
       "businessHeading": "Planes para empresas",
       "businessIntro": "Los planes WIFIGATE For Business amplían las opciones de control y gestión de tus sistemas WIFIGATE. Puedes añadir un plan a las instalaciones que ya tienes.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) no es compatible con WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) no es compatible con WIFIGATE For Business.",
       "hostTag": "Acceso al invitado automático",
       "hostDescription": "Gestión de acceso automática de los huéspedes para cada reserva: el acceso comienza al check-in y expira al checkout, sin chaves ni códigos.",
       "hostFeatures": [
@@ -301,7 +301,7 @@
         "Gestión de eventos y automatizaciones"
       ],
       "catalogTitle": "Tienda WIFIGATE | Controladores de acceso inteligentes",
-      "catalogDescription": "Descubre las 13 líneas de productos WIFIGATE: viviendas particulares, edificios residenciales en tres tamaños, instalaciones de alta seguridad, oficinas, alojamientos de corta estancia, uso general y persianas enrollables para negocios. Añádelas al carrito y envía tu pedido por WhatsApp.",
+      "catalogDescription": "Descubre las 17 líneas de productos WIFIGATE: viviendas particulares, edificios residenciales en tres tamaños, instalaciones de alta seguridad, oficinas, alojamientos de corta estancia, uso general y persianas enrollables para negocios. Añádelas al carrito y envía tu pedido por WhatsApp.",
       "breadcrumb": "El Breadcrumb",
       "productTitle": "Tienda WIFIGATE",
       "cart": {
@@ -446,7 +446,7 @@
           "Envoyez aux invités et aux courriers un lien avec des directions et un accès temporaire en un seul tap.",
           "Payez une fois, une souscription est facultative."
         ],
-        "compatibility": "WIFIGATE ALL prend en charge le contrôleur WIFIGATE 16 MB sur les révisions matérielles 16.0 et 16.1."
+        "compatibility": "WIFIGATE ALL M prend en charge le contrôleur WIFIGATE 16 MB sur les révisions matérielles 16.0 et 16.1."
       },
       "rollerShutter": {
         "tag": "Pour les roulettes de business",
@@ -470,7 +470,7 @@
         "Une app !",
         "Toutes vos entrées."
       ],
-      "products": "13 produits",
+      "products": "17 produits",
       "view": "détails de produit",
       "moreDetails": "Plus de détails",
       "addToCart": "Ajouter au panier",
@@ -604,7 +604,7 @@
       "subscription": "souscription",
       "businessHeading": "Offres pour les entreprises",
       "businessIntro": "Les offres WIFIGATE For Business vous donnent plus de possibilités pour piloter et gérer vos systèmes WIFIGATE. Vous pouvez ajouter une offre à vos installations existantes.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) n’est pas compatible avec WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) n’est pas compatible avec WIFIGATE For Business.",
       "hostTag": "Automatisation de l’accès à l’hôte",
       "hostDescription": "Gestion automatique de l'accès aux clients pour chaque réservation : l'accès commence à l'entrée et expire à la chèque, sans clés ni codes.",
       "hostFeatures": [
@@ -637,7 +637,7 @@
         "Gestion des événements et des automatisations"
       ],
       "catalogTitle": "Boutique WIFIGATE | Contrôleurs d’accès intelligents",
-      "catalogDescription": "Découvrez les 13 gammes de produits WIFIGATE : maisons individuelles, immeubles résidentiels en trois tailles, sites à haute sécurité, bureaux, locations de courte durée, usage général et rideaux métalliques pour commerces. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
+      "catalogDescription": "Découvrez les 17 gammes de produits WIFIGATE : maisons individuelles, immeubles résidentiels en trois tailles, sites à haute sécurité, bureaux, locations de courte durée, usage général et rideaux métalliques pour commerces. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
       "breadcrumb": "Fil d’Ariane",
       "productTitle": "Boutique WIFIGATE",
       "cart": {
@@ -782,7 +782,7 @@
           "Senden Sie Gästen und Kurier einen Link mit Anweisungen und vorübergehenden Zugang in einem einzigen Taste.",
           "Einmal bezahlen; eine Abonnement ist optionell."
         ],
-        "compatibility": "WIFIGATE ALL unterstützt den WIFIGATE 16 MB-Controller auf Hardware-Reviews 16.0 und 16.1."
+        "compatibility": "WIFIGATE ALL M unterstützt den WIFIGATE 16 MB-Controller auf Hardware-Reviews 16.0 und 16.1."
       },
       "rollerShutter": {
         "tag": "Für Business Roller Schalter",
@@ -806,7 +806,7 @@
         "Eine App",
         "Alle Ihre Einträge."
       ],
-      "products": "13 Produkte",
+      "products": "17 Produkte",
       "view": "Produktdetails",
       "moreDetails": "Mehr Details",
       "addToCart": "In den Warenkorb",
@@ -940,7 +940,7 @@
       "subscription": "Unterschrift",
       "businessHeading": "Tarife für Unternehmen",
       "businessIntro": "Mit den Tarifen von WIFIGATE For Business können Sie Ihre vorhandenen WIFIGATE-Systeme umfassender steuern und verwalten. Sie können einen Tarif zu Ihren bestehenden Systemen hinzufügen.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) ist nicht kompatibel mit WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) ist nicht kompatibel mit WIFIGATE For Business.",
       "hostTag": "Gästes Zugang Automatisierung",
       "hostDescription": "Automatischer Gästenzugang für jede Buchung: Der Zugang beginnt bei Check-in und endet bei Checkout, ohne Schlüssel oder Codes.",
       "hostFeatures": [
@@ -973,7 +973,7 @@
         "Veranstaltungen und Automatisierung verwalten"
       ],
       "catalogTitle": "Shop WIFIGATE | Smarte Zutrittscontroller",
-      "catalogDescription": "Entdecken Sie die 13 WIFIGATE Produktlinien: Privathäuser, Wohngebäude in drei Größen, Standorte mit hohen Sicherheitsanforderungen, Büros, Kurzzeitunterkünfte, allgemeine Nutzung und Rolltore für Geschäfte. Legen Sie sie in den Warenkorb und senden Sie Ihre Bestellung per WhatsApp.",
+      "catalogDescription": "Entdecken Sie die 17 WIFIGATE Produktlinien: Privathäuser, Wohngebäude in drei Größen, Standorte mit hohen Sicherheitsanforderungen, Büros, Kurzzeitunterkünfte, allgemeine Nutzung und Rolltore für Geschäfte. Legen Sie sie in den Warenkorb und senden Sie Ihre Bestellung per WhatsApp.",
       "breadcrumb": "Seitennavigation",
       "productTitle": "Shop WIFIGATE",
       "cart": {
@@ -1118,7 +1118,7 @@
           "Stuur gasten en courier een link met richtingen en tijdelijke toegang in één keer.",
           "Betalen één keer; een abonnement is optioneel."
         ],
-        "compatibility": "WIFIGATE ALL ondersteunt de WIFIGATE 16 MB-controleer op hardware-revisies 16.0 en 16.1."
+        "compatibility": "WIFIGATE ALL M ondersteunt de WIFIGATE 16 MB-controleer op hardware-revisies 16.0 en 16.1."
       },
       "rollerShutter": {
         "tag": "Voor business roller sluiten",
@@ -1142,7 +1142,7 @@
         "Een app.",
         "Al uw ingang."
       ],
-      "products": "13 producten",
+      "products": "17 producten",
       "view": "Productinformatie",
       "moreDetails": "Meer details",
       "addToCart": "In winkelwagen",
@@ -1276,7 +1276,7 @@
       "subscription": "ondertekening",
       "businessHeading": "Abonnementen voor bedrijven",
       "businessIntro": "Met de abonnementen van WIFIGATE For Business kun je je huidige WIFIGATE-systemen uitgebreider bedienen en beheren. Voeg een abonnement toe aan je bestaande systemen.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) is niet compatibel met WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) is niet compatibel met WIFIGATE For Business.",
       "hostTag": "Gasten toegang automatisering",
       "hostDescription": "Automatische toegangsbeheer voor elke reservering: toegang begint bij het inloggen en eindigt bij de checkout, zonder sleutels of codes.",
       "hostFeatures": [
@@ -1309,7 +1309,7 @@
         "Eventmanagement en automatisering"
       ],
       "catalogTitle": "Winkel WIFIGATE | Slimme toegangscontrollers",
-      "catalogDescription": "Ontdek de 13 WIFIGATE productlijnen: particuliere woningen, appartementsgebouwen in drie formaten, zwaarbeveiligde locaties, kantoren, kortverblijf, algemeen gebruik en rolluiken voor bedrijven. Voeg ze toe aan je winkelwagen en stuur je bestelling via WhatsApp.",
+      "catalogDescription": "Ontdek de 17 WIFIGATE productlijnen: particuliere woningen, appartementsgebouwen in drie formaten, zwaarbeveiligde locaties, kantoren, kortverblijf, algemeen gebruik en rolluiken voor bedrijven. Voeg ze toe aan je winkelwagen en stuur je bestelling via WhatsApp.",
       "breadcrumb": "Broodkruimelpad",
       "productTitle": "Winkel WIFIGATE",
       "cart": {
@@ -1454,7 +1454,7 @@
           "Invia agli ospiti e ai corriere un link con le direzioni e l'accesso temporaneo in un'unica tappa.",
           "Pagare una volta; un abbonamento è facoltativo."
         ],
-        "compatibility": "WIFIGATE ALL supporta il WIFIGATE 16 MB controller sulle revisioni hardware 16.0 e 16.1."
+        "compatibility": "WIFIGATE ALL M supporta il WIFIGATE 16 MB controller sulle revisioni hardware 16.0 e 16.1."
       },
       "rollerShutter": {
         "tag": "Per i business roller shutters",
@@ -1478,7 +1478,7 @@
         "Una app",
         "Tutti i tuoi ingressi."
       ],
-      "products": "13 prodotti",
+      "products": "17 prodotti",
       "view": "Dettagli del prodotto",
       "moreDetails": "Più dettagli",
       "addToCart": "Aggiungi al carrello",
@@ -1612,7 +1612,7 @@
       "subscription": "Sottoscrizione",
       "businessHeading": "Piani per le imprese",
       "businessIntro": "I piani WIFIGATE For Business ampliano le possibilità di controllo e gestione dei sistemi WIFIGATE già installati. Puoi aggiungere un piano ai sistemi esistenti.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) non è compatibile con WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) non è compatibile con WIFIGATE For Business.",
       "hostTag": "Automatizzazione di accesso ospite",
       "hostDescription": "Gestione automatica dell’accesso agli ospiti per ogni prenotazione: l’accesso inizia al check-in e scade al check-in, senza chiavi o codici.",
       "hostFeatures": [
@@ -1645,7 +1645,7 @@
         "Gestione degli eventi e delle automazioni"
       ],
       "catalogTitle": "Negozio WIFIGATE | Centraline intelligenti per il controllo degli accessi",
-      "catalogDescription": "Scopri le 13 linee di prodotti WIFIGATE: case private, condomini in tre dimensioni, siti ad alta sicurezza, uffici, affitti brevi, uso generale e serrande avvolgibili per attività commerciali. Aggiungile al carrello e invia l’ordine su WhatsApp.",
+      "catalogDescription": "Scopri le 17 linee di prodotti WIFIGATE: case private, condomini in tre dimensioni, siti ad alta sicurezza, uffici, affitti brevi, uso generale e serrande avvolgibili per attività commerciali. Aggiungile al carrello e invia l’ordine su WhatsApp.",
       "breadcrumb": "Il Breadcrumb",
       "productTitle": "Negozio WIFIGATE",
       "cart": {
@@ -1790,7 +1790,7 @@
           "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
           "Pague uma vez; uma assinatura é opcional."
         ],
-        "compatibility": "WIFIGATE ALL suporta o controlador WIFIGATE 16 MB em revisões de hardware 16.0 e 16.1."
+        "compatibility": "WIFIGATE ALL M suporta o controlador WIFIGATE 16 MB em revisões de hardware 16.0 e 16.1."
       },
       "rollerShutter": {
         "tag": "Para os roller shutters de negócios",
@@ -1814,7 +1814,7 @@
         "Uma aplicação.",
         "Todas as suas entradas."
       ],
-      "products": "13 produtos",
+      "products": "17 produtos",
       "view": "Detalhes do Produto",
       "moreDetails": "Mais detalhes",
       "addToCart": "Adicionar ao carrinho",
@@ -1948,7 +1948,7 @@
       "subscription": "Subscrição",
       "businessHeading": "Planos para empresas",
       "businessIntro": "Os planos WIFIGATE For Business dão-lhe mais opções para controlar e gerir os sistemas WIFIGATE que já utiliza. Pode adicionar um plano aos sistemas existentes.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) não é compatível com WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) não é compatível com WIFIGATE For Business.",
       "hostTag": "Atualização de acesso ao hóspede",
       "hostDescription": "Gestão de acesso automatizado para cada reserva: o acesso começa no check-in e expira no checkout, sem chaves ou códigos.",
       "hostFeatures": [
@@ -1981,7 +1981,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Descubra as 13 linhas de produtos WIFIGATE: moradias, edifícios residenciais em três dimensões, locais de alta segurança, escritórios, alojamento de curta duração, uso geral e portas de enrolar para comércio. Adicione-as ao carrinho e envie a sua encomenda pelo WhatsApp.",
+      "catalogDescription": "Descubra as 17 linhas de produtos WIFIGATE: moradias, edifícios residenciais em três dimensões, locais de alta segurança, escritórios, alojamento de curta duração, uso geral e portas de enrolar para comércio. Adicione-as ao carrinho e envie a sua encomenda pelo WhatsApp.",
       "breadcrumb": "Percurso de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -2126,7 +2126,7 @@
           "Envie convidados e correios um link com direcções e acesso temporário em um toque.",
           "Pague uma vez; uma assinatura é opcional."
         ],
-        "compatibility": "WIFIGATE ALL suporta o controlador WIFIGATE 16 MB em revisões de hardware 16.0 e 16.1."
+        "compatibility": "WIFIGATE ALL M suporta o controlador WIFIGATE 16 MB em revisões de hardware 16.0 e 16.1."
       },
       "rollerShutter": {
         "tag": "Para os roller shutters de negócios",
@@ -2150,7 +2150,7 @@
         "Uma aplicativo.",
         "Todas as suas entradas."
       ],
-      "products": "13 produtos",
+      "products": "17 produtos",
       "view": "Detalhes do Produto",
       "moreDetails": "Mais detalhes",
       "addToCart": "Adicionar ao carrinho",
@@ -2284,7 +2284,7 @@
       "subscription": "Subscrição",
       "businessHeading": "Planos para empresas",
       "businessIntro": "Os planos WIFIGATE For Business ampliam as opções de controle e gerenciamento dos sistemas WIFIGATE que você já tem. Você pode adicionar um plano aos sistemas existentes.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) não é compatível com WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) não é compatível com WIFIGATE For Business.",
       "hostTag": "Atualização de acesso ao hóspede",
       "hostDescription": "Gestão de acesso automatizado para cada reserva: o acesso começa no check-in e expira no checkout, sem chaves ou códigos.",
       "hostFeatures": [
@@ -2317,7 +2317,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Conheça as 13 linhas de produtos WIFIGATE: casas, prédios residenciais em três tamanhos, locais de alta segurança, escritórios, hospedagem de curta duração, uso geral e portas de enrolar para comércio. Adicione ao carrinho e envie seu pedido pelo WhatsApp.",
+      "catalogDescription": "Conheça as 17 linhas de produtos WIFIGATE: casas, prédios residenciais em três tamanhos, locais de alta segurança, escritórios, hospedagem de curta duração, uso geral e portas de enrolar para comércio. Adicione ao carrinho e envie seu pedido pelo WhatsApp.",
       "breadcrumb": "Caminho de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -2462,7 +2462,7 @@
           "Wyślij gościom i kurierom link z adresami i dostępem tymczasowym w jednym przyciskie.",
           "Płac raz, subskrypcja jest opcjonalna."
         ],
-        "compatibility": "WIFIGATE ALL obsługuje sterownik WIFIGATE 16 MB w przeglądach sprzętowych 16.0 i 16.1."
+        "compatibility": "WIFIGATE ALL M obsługuje sterownik WIFIGATE 16 MB w przeglądach sprzętowych 16.0 i 16.1."
       },
       "rollerShutter": {
         "tag": "Dla biznesowych rollerów",
@@ -2486,7 +2486,7 @@
         "Jedna aplikacja",
         "Wszystkie Twoje wejścia."
       ],
-      "products": "13 produktów",
+      "products": "17 produktów",
       "view": "Szczegóły produktu",
       "moreDetails": "Więcej szczegółów",
       "addToCart": "Dodaj do koszyka",
@@ -2620,7 +2620,7 @@
       "subscription": "subskrypcja",
       "businessHeading": "Plany dla firm",
       "businessIntro": "Plany WIFIGATE For Business rozszerzają możliwości sterowania i zarządzania posiadanymi systemami WIFIGATE. Plan można dodać do już zainstalowanych systemów.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) nie jest zgodny z WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) nie jest zgodny z WIFIGATE For Business.",
       "hostTag": "Automatyzacja dostępu gości",
       "hostDescription": "Automatyczne zarządzanie dostępem gości dla każdej rezerwacji: dostęp rozpoczyna się przy zalogowaniu i kończy się przy wypłacie, bez kluczy ani kodów.",
       "hostFeatures": [
@@ -2653,7 +2653,7 @@
         "Zarządzanie wydarzeniami i automatyzacją"
       ],
       "catalogTitle": "Sklep WIFIGATE | Inteligentne sterowniki dostępu",
-      "catalogDescription": "Poznaj 13 linii produktów WIFIGATE: domy prywatne, budynki mieszkalne w trzech rozmiarach, obiekty o wysokich wymaganiach bezpieczeństwa, biura, najem krótkoterminowy, zastosowanie ogólne i rolety dla firm. Dodaj je do koszyka i wyślij zamówienie przez WhatsApp.",
+      "catalogDescription": "Poznaj 17 linii produktów WIFIGATE: domy prywatne, budynki mieszkalne w trzech rozmiarach, obiekty o wysokich wymaganiach bezpieczeństwa, biura, najem krótkoterminowy, zastosowanie ogólne i rolety dla firm. Dodaj je do koszyka i wyślij zamówienie przez WhatsApp.",
       "breadcrumb": "Ścieżka nawigacji",
       "productTitle": "Sklep WIFIGATE",
       "cart": {
@@ -2798,7 +2798,7 @@
           "Send gjester og kurier en lenke med retninger og midlertidig tilgang i ett trykk.",
           "Betal én gang; en abonnement er valgfritt."
         ],
-        "compatibility": "WIFIGATE ALL støtter WIFIGATE 16 MB-kontroller på maskinvarebehandlinger 16.0 og 16.1."
+        "compatibility": "WIFIGATE ALL M støtter WIFIGATE 16 MB-kontroller på maskinvarebehandlinger 16.0 og 16.1."
       },
       "rollerShutter": {
         "tag": "For forretningsrollers lukker",
@@ -2822,7 +2822,7 @@
         "En app av.",
         "Alle dine inngangshjelp."
       ],
-      "products": "13 produkter",
+      "products": "17 produkter",
       "view": "Produktsinformasjon",
       "moreDetails": "Mer detaljer",
       "addToCart": "Legg i handlekurven",
@@ -2956,7 +2956,7 @@
       "subscription": "Abonnementsøkter",
       "businessHeading": "Abonnementer for bedrifter",
       "businessIntro": "WIFIGATE For Business-planer gir deg flere måter å kontrollere og administrere de WIFIGATE-systemene du allerede har. Du kan legge til en plan til eksisterende systemer.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) er ikke kompatibel med WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) er ikke kompatibel med WIFIGATE For Business.",
       "hostTag": "Gjest tilgang automatisering",
       "hostDescription": "Automatisk gjesttilgangsstyring for hver bestilling: tilgang starter ved check-in og utløper ved checkout, uten nøkler eller koder.",
       "hostFeatures": [
@@ -2989,7 +2989,7 @@
         "Administrer hendelser og automatisering"
       ],
       "catalogTitle": "Butikk WIFIGATE | Smarte adgangskontrollere",
-      "catalogDescription": "Utforsk de 13 WIFIGATE-produktlinjene: private boliger, boligbygg i tre størrelser, anlegg med høye sikkerhetskrav, kontorer, korttidsutleie, generell bruk og rullegitter for bedrifter. Legg dem i handlekurven og send bestillingen på WhatsApp.",
+      "catalogDescription": "Utforsk de 17 WIFIGATE-produktlinjene: private boliger, boligbygg i tre størrelser, anlegg med høye sikkerhetskrav, kontorer, korttidsutleie, generell bruk og rullegitter for bedrifter. Legg dem i handlekurven og send bestillingen på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butikk WIFIGATE",
       "cart": {
@@ -3134,7 +3134,7 @@
           "Poslat hostům a kurýrům odkaz s adresami a dočasným přístupem v jednom tlačítku.",
           "Platit jednou; předplatné je volitelné."
         ],
-        "compatibility": "WIFIGATE ALL podporuje WIFIGATE 16 MB ovladač na hardware revize 16.0 a 16.1."
+        "compatibility": "WIFIGATE ALL M podporuje WIFIGATE 16 MB ovladač na hardware revize 16.0 a 16.1."
       },
       "rollerShutter": {
         "tag": "Pro obchodní rolety",
@@ -3158,7 +3158,7 @@
         "Jedna aplikace",
         "Všechny vaše vstupy."
       ],
-      "products": "13 produktů",
+      "products": "17 produktů",
       "view": "Detailní produkt",
       "moreDetails": "Více detailů",
       "addToCart": "Přidat do košíku",
@@ -3292,7 +3292,7 @@
       "subscription": "Podpis",
       "businessHeading": "Tarify pro firmy",
       "businessIntro": "Tarify WIFIGATE For Business rozšiřují možnosti ovládání a správy systémů WIFIGATE, které už používáte. Tarif lze přidat ke stávajícím systémům.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) není kompatibilní s WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) není kompatibilní s WIFIGATE For Business.",
       "hostTag": "Automatizace přístupu hostů",
       "hostDescription": "Automatizované řízení přístupu hostů pro každou rezervaci: přístup začíná při check-in a vyprší při check-in, bez klíčů nebo kódů.",
       "hostFeatures": [
@@ -3325,7 +3325,7 @@
         "Řízení událostí a automatizace"
       ],
       "catalogTitle": "Obchod WIFIGATE | Chytré jednotky pro řízení přístupu",
-      "catalogDescription": "Prozkoumejte 13 produktových řad WIFIGATE: rodinné domy, bytové domy ve třech velikostech, vysoce zabezpečené objekty, kanceláře, krátkodobé ubytování, obecné použití a rolety pro firmy. Přidejte je do košíku a pošlete objednávku přes WhatsApp.",
+      "catalogDescription": "Prozkoumejte 17 produktových řad WIFIGATE: rodinné domy, bytové domy ve třech velikostech, vysoce zabezpečené objekty, kanceláře, krátkodobé ubytování, obecné použití a rolety pro firmy. Přidejte je do košíku a pošlete objednávku přes WhatsApp.",
       "breadcrumb": "Breadcrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -3470,7 +3470,7 @@
           "Посылайте гостям и курьерам ссылку с направлениями и временным доступом в одном удалении.",
           "Платить один раз; подпись является факультативной."
         ],
-        "compatibility": "WIFIGATE ALL поддерживает WIFIGATE 16 Мб-контролер на рецензиях оборудования 16.0 и 16.1."
+        "compatibility": "WIFIGATE ALL M поддерживает WIFIGATE 16 Мб-контролер на рецензиях оборудования 16.0 и 16.1."
       },
       "rollerShutter": {
         "tag": "Для бизнес-ролеров ролеры",
@@ -3494,7 +3494,7 @@
         "Один из приложений.",
         "Все ваши входы."
       ],
-      "products": "13 продуктов",
+      "products": "17 продуктов",
       "view": "Подробности продукта",
       "moreDetails": "Более подробности",
       "addToCart": "В корзину",
@@ -3628,7 +3628,7 @@
       "subscription": "Подписчик",
       "businessHeading": "Тарифы для бизнеса",
       "businessIntro": "Тарифы WIFIGATE For Business расширяют возможности управления установленными системами WIFIGATE. Тариф можно подключить к имеющимся системам.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) не поддерживается в WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) не поддерживается в WIFIGATE For Business.",
       "hostTag": "Автоматизация гостевого доступа",
       "hostDescription": "Автоматизированное управление доступом гостей для каждой резервации: доступ начинается при входе и истекает при закупке, без ключей или кодов.",
       "hostFeatures": [
@@ -3661,7 +3661,7 @@
         "Управление событиями и автоматизацией"
       ],
       "catalogTitle": "Магазин WIFIGATE | Умные контроллеры доступа",
-      "catalogDescription": "Познакомьтесь с 13 линейками продуктов WIFIGATE: частные дома, жилые здания трёх размеров, объекты с высокими требованиями безопасности, офисы, краткосрочная аренда, общее назначение и рольставни для бизнеса. Добавьте их в корзину и отправьте заказ в WhatsApp.",
+      "catalogDescription": "Познакомьтесь с 17 линейками продуктов WIFIGATE: частные дома, жилые здания трёх размеров, объекты с высокими требованиями безопасности, офисы, краткосрочная аренда, общее назначение и рольставни для бизнеса. Добавьте их в корзину и отправьте заказ в WhatsApp.",
       "breadcrumb": "Брэдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -3806,7 +3806,7 @@
           "Надіслати гостям та кур'єрам посилання з напрямками та тимчасовим доступом в одному натисканні.",
           "Виплатити один раз; абонентство є факультативним."
         ],
-        "compatibility": "WIFIGATE ALL підтримує 16 МБ контролера WIFIGATE на сервісних переглядах 16.0 і 16.1."
+        "compatibility": "WIFIGATE ALL M підтримує 16 МБ контролера WIFIGATE на сервісних переглядах 16.0 і 16.1."
       },
       "rollerShutter": {
         "tag": "для бізнесу ролера",
@@ -3830,7 +3830,7 @@
         "Один з додатків.",
         "Всі ваші входи."
       ],
-      "products": "13 продуктів",
+      "products": "17 продуктів",
       "view": "Детальніше про продукцію",
       "moreDetails": "Більше деталей",
       "addToCart": "Додати в кошик",
@@ -3964,7 +3964,7 @@
       "subscription": "підписка",
       "businessHeading": "Тарифи для бізнесу",
       "businessIntro": "Тарифи WIFIGATE For Business розширюють можливості керування наявними системами WIFIGATE. Тариф можна підключити до вже встановлених систем.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) не підтримується в WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) не підтримується в WIFIGATE For Business.",
       "hostTag": "Автоматизація гостей",
       "hostDescription": "Автоматичне управління доступом гостей для кожної бронювання: доступ починається при вході і закінчується при перерахунку, без ключів або кодів.",
       "hostFeatures": [
@@ -3997,7 +3997,7 @@
         "Управління подіями та автоматизаціями"
       ],
       "catalogTitle": "Магазин WIFIGATE | Розумні контролери доступу",
-      "catalogDescription": "Ознайомтеся з 13 лінійками продуктів WIFIGATE: приватні будинки, житлові будинки трьох розмірів, об'єкти з високими вимогами безпеки, офіси, короткострокова оренда, загальне призначення та ролети для бізнесу. Додайте їх до кошика й надішліть замовлення у WhatsApp.",
+      "catalogDescription": "Ознайомтеся з 17 лінійками продуктів WIFIGATE: приватні будинки, житлові будинки трьох розмірів, об'єкти з високими вимогами безпеки, офіси, короткострокова оренда, загальне призначення та ролети для бізнесу. Додайте їх до кошика й надішліть замовлення у WhatsApp.",
       "breadcrumb": "Брейдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -4142,7 +4142,7 @@
           "Misafirlere ve kuryere bir tek tıklama ile yönlendirme ve geçici erişim ile bir bağlantı gönderin.",
           "Tek seferlik ödeme yaparsınız. Abonelik isteğe bağlıdır."
         ],
-        "compatibility": "WIFIGATE ALL, 16.0 ve 16.1 donanım revizyonlarında WIFIGATE 16 MB denetleyicisini destekler."
+        "compatibility": "WIFIGATE ALL M, 16.0 ve 16.1 donanım revizyonlarında WIFIGATE 16 MB denetleyicisini destekler."
       },
       "rollerShutter": {
         "tag": "İş roller kapakları için",
@@ -4166,7 +4166,7 @@
         "Bir uygulama.",
         "Tüm girişleriniz için."
       ],
-      "products": "13 ürün",
+      "products": "17 ürün",
       "view": "Ürün Detayları",
       "moreDetails": "Daha fazla ayrıntı",
       "addToCart": "Sepete ekle",
@@ -4300,7 +4300,7 @@
       "subscription": "abonelik",
       "businessHeading": "İşletme planları",
       "businessIntro": "WIFIGATE For Business planları, zaten sahip olduğunuz WIFIGATE sistemlerini kontrol etmenin ve yönetmenin daha fazla yolunu sunar. Mevcut sistemlerinize bir plan ekleyebilirsiniz.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL), WIFIGATE For Business tarafından desteklenmez.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL), WIFIGATE For Business tarafından desteklenmez.",
       "hostTag": "Misafir erişim otomatik",
       "hostDescription": "Her rezervasyon için otomatik misafir erişim yönetimi: erişim check-in sırasında başlar ve check-in sırasında sona erer, anahtarlar veya kodlar yoktur.",
       "hostFeatures": [
@@ -4333,7 +4333,7 @@
         "Evlilikler ve Otomatikler Yönetimi"
       ],
       "catalogTitle": "Mağaza WIFIGATE | Akıllı geçiş kontrol cihazları",
-      "catalogDescription": "13 WIFIGATE ürün serisini keşfedin: müstakil evler, üç farklı boyutta konut binaları, yüksek güvenlikli tesisler, ofisler, kısa süreli konaklama, genel kullanım ve işletmeler için kepenkler. Sepetinize ekleyin ve siparişinizi WhatsApp üzerinden gönderin.",
+      "catalogDescription": "17 WIFIGATE ürün serisini keşfedin: müstakil evler, üç farklı boyutta konut binaları, yüksek güvenlikli tesisler, ofisler, kısa süreli konaklama, genel kullanım ve işletmeler için kepenkler. Sepetinize ekleyin ve siparişinizi WhatsApp üzerinden gönderin.",
       "breadcrumb": "Breadcrumb İle",
       "productTitle": "Mağaza WIFIGATE",
       "cart": {
@@ -4478,7 +4478,7 @@
           "إرسال الضيوف والرسائل إلى الرابط مع الإرشادات والوصول المؤقت في نقطة واحدة.",
           "دفع مرة واحدة؛ الاشتراك اختياري."
         ],
-        "compatibility": "يدعم WIFIGATE ALL وحدة التحكم WIFIGATE 16 ميغابايت على مراجعات الأجهزة 16.0 و 16.1."
+        "compatibility": "يدعم WIFIGATE ALL M وحدة التحكم WIFIGATE 16 ميغابايت على مراجعات الأجهزة 16.0 و 16.1."
       },
       "rollerShutter": {
         "tag": "لـ Business Roller Shutters",
@@ -4502,7 +4502,7 @@
         "واحد التطبيق",
         "كل مدخلاتك"
       ],
-      "products": "13 منتجًا",
+      "products": "17 منتجًا",
       "view": "تفاصيل المنتج",
       "moreDetails": "المزيد من التفاصيل",
       "addToCart": "أضف إلى السلة",
@@ -4636,7 +4636,7 @@
       "subscription": "الاشتراك",
       "businessHeading": "خطط الأعمال",
       "businessIntro": "تمنحك خطط WIFIGATE For Business خيارات إضافية للتحكم في أنظمة WIFIGATE الموجودة لديك وإدارتها. يمكنك إضافة خطة إلى أنظمتك الحالية.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) غير مدعوم ضمن WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) غير مدعوم ضمن WIFIGATE For Business.",
       "hostTag": "أوتوماتيك الوصول الضيف",
       "hostDescription": "إدارة الوصول الآلي للضيوف لكل حجز: يبدأ الوصول عند تسجيل الدخول وينتهي عند تسجيل الدخول، دون مفتاح أو رموز.",
       "hostFeatures": [
@@ -4669,7 +4669,7 @@
         "إدارة الأحداث والأتمتة"
       ],
       "catalogTitle": "المتجر WIFIGATE | وحدات التحكم الذكية في الدخول",
-      "catalogDescription": "اكتشف 13 طرازًا من WIFIGATE: المنازل الخاصة، والمباني السكنية بثلاثة أحجام، والمواقع ذات المتطلبات الأمنية العالية، والمكاتب، والإقامات القصيرة، والاستخدام العام، وأبواب الرول للمحلات التجارية. أضفها إلى سلة التسوق وأرسل طلبك عبر WhatsApp.",
+      "catalogDescription": "اكتشف 17 طرازًا من WIFIGATE: المنازل الخاصة، والمباني السكنية بثلاثة أحجام، والمواقع ذات المتطلبات الأمنية العالية، والمكاتب، والإقامات القصيرة، والاستخدام العام، وأبواب الرول للمحلات التجارية. أضفها إلى سلة التسوق وأرسل طلبك عبر WhatsApp.",
       "breadcrumb": "مسار التنقل",
       "productTitle": "المتجر WIFIGATE",
       "cart": {
@@ -4814,7 +4814,7 @@
           "मेहमानों और कोरर्स को एक टैप में निर्देशों और अस्थायी पहुंच के साथ एक लिंक भेजें।",
           "एक बार भुगतान करें; एक सदस्यता वैकल्पिक है।"
         ],
-        "compatibility": "WIFIGATE ALL 16.0 और 16.1 हार्डवेयर समीक्षाओं पर WIFIGATE 16 MB नियंत्रक का समर्थन करता है।"
+        "compatibility": "WIFIGATE ALL M 16.0 और 16.1 हार्डवेयर समीक्षाओं पर WIFIGATE 16 MB नियंत्रक का समर्थन करता है।"
       },
       "rollerShutter": {
         "tag": "व्यापार रोलर स्लॉटर्स के लिए",
@@ -4838,7 +4838,7 @@
         "एक ऐप",
         "आपके सभी प्रवेश"
       ],
-      "products": "13 उत्पाद",
+      "products": "17 उत्पाद",
       "view": "उत्पाद विवरण",
       "moreDetails": "अधिक विवरण",
       "addToCart": "कार्ट में डालें",
@@ -4972,7 +4972,7 @@
       "subscription": "सब्सक्रिप्शन",
       "businessHeading": "व्यवसाय के लिए प्लान",
       "businessIntro": "WIFIGATE For Business योजनाएं आपको पहले से ही आपके WIFIGATE सिस्टम को नियंत्रित करने और प्रबंधित करने के लिए अधिक तरीके प्रदान करती हैं। आप अपने मौजूदा प्रणालियों में एक योजना जोड़ सकते हैं।",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL), WIFIGATE For Business में समर्थित नहीं है।",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL), WIFIGATE For Business में समर्थित नहीं है।",
       "hostTag": "मेहमानों के लिए आंतरिक आंतरिक आंतरिक आंतरिक आंतरिक आंतरिक",
       "hostDescription": "प्रत्येक आरक्षण के लिए स्वचालित मेहमान पहुंच प्रबंधन: पहुंच चेक-इन पर शुरू होती है और चेक-अप पर समाप्त होती है, कोई कुंजी या कोड नहीं।",
       "hostFeatures": [
@@ -5005,7 +5005,7 @@
         "घटनाओं और स्वचालन का प्रबंधन"
       ],
       "catalogTitle": "स्टोर WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "WIFIGATE की 13 उत्पाद लाइनें देखें: निजी घर, तीन आकारों में आवासीय इमारतें, उच्च सुरक्षा वाले स्थल, दफ़्तर, अल्पकालिक ठहराव, सामान्य उपयोग और व्यवसायों के रोलर शटर। उन्हें कार्ट में जोड़ें और अपना ऑर्डर WhatsApp पर भेजें।",
+      "catalogDescription": "WIFIGATE की 17 उत्पाद लाइनें देखें: निजी घर, तीन आकारों में आवासीय इमारतें, उच्च सुरक्षा वाले स्थल, दफ़्तर, अल्पकालिक ठहराव, सामान्य उपयोग और व्यवसायों के रोलर शटर। उन्हें कार्ट में जोड़ें और अपना ऑर्डर WhatsApp पर भेजें।",
       "breadcrumb": "ब्रेडक्रूब",
       "productTitle": "स्टोर WIFIGATE",
       "cart": {
@@ -5150,7 +5150,7 @@
           "দর্শকদের এবং কোর্িয়ারদের একটি পথের সাথে একটি লিঙ্ক পাঠান এবং এক ট্যাপে অতিথি অ্যাক্সেস।",
           "একবার টাকা দেয়া হয়; একটি অ্যাকাউন্ট অপশনীয়।"
         ],
-        "compatibility": "WIFIGATE ALL 16.0 এবং 16.1 হার্ডওয়্যার সংশোধনগুলিতে WIFIGATE 16 MB ড্রাইভার সমর্থন করে।"
+        "compatibility": "WIFIGATE ALL M 16.0 এবং 16.1 হার্ডওয়্যার সংশোধনগুলিতে WIFIGATE 16 MB ড্রাইভার সমর্থন করে।"
       },
       "rollerShutter": {
         "tag": "ব্যবসা রোলার বন্ধক",
@@ -5174,7 +5174,7 @@
         "এক অ্যাপ",
         "আপনার সকল প্রবেশ"
       ],
-      "products": "13টি পণ্য",
+      "products": "17টি পণ্য",
       "view": "পণ্য বিস্তারিত",
       "moreDetails": "আরও বিস্তারিত",
       "addToCart": "কার্টে যোগ করুন",
@@ -5308,7 +5308,7 @@
       "subscription": "Subscribe →",
       "businessHeading": "ব্যবসার জন্য প্ল্যান",
       "businessIntro": "WIFIGATE For Business প্ল্যান দিয়ে আপনার বিদ্যমান WIFIGATE সিস্টেম নিয়ন্ত্রণ ও পরিচালনার আরও সুবিধা পাবেন। আগে থেকে বসানো সিস্টেমেও প্ল্যান যোগ করা যায়।",
-      "businessNote": "WIFIGATE For Business-এ WIFIGATE Sensitive area (SA / SL) সমর্থিত নয়।",
+      "businessNote": "WIFIGATE For Business-এ WIFIGATE Sensitive area (SS / SM / SL) সমর্থিত নয়।",
       "hostTag": "গেস্ট অ্যাক্সেস অটোমেশন",
       "hostDescription": "প্রতিটি রেকর্ডের জন্য স্বয়ংক্রিয় গেস্ট অ্যাক্সেস ম্যানেজমেন্ট: অ্যাক্সেস চেক-ইন থেকে শুরু হয় এবং চেক-ইন থেকে শেষ হয়, কোন চিঠি বা কোড নেই।",
       "hostFeatures": [
@@ -5341,7 +5341,7 @@
         "ঘটনা ও অটোমেশন পরিচালনা"
       ],
       "catalogTitle": "দোকান WIFIGATE | স্মার্ট প্রবেশ নিয়ন্ত্রক",
-      "catalogDescription": "WIFIGATE-এর 13টি পণ্য লাইন দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, উচ্চ নিরাপত্তাসম্পন্ন স্থাপনা, অফিস, স্বল্পমেয়াদি থাকার জায়গা, সাধারণ ব্যবহার এবং ব্যবসার রোলার শাটার। কার্টে যোগ করুন এবং WhatsApp-এ আপনার অর্ডার পাঠান।",
+      "catalogDescription": "WIFIGATE-এর 17টি পণ্য লাইন দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, উচ্চ নিরাপত্তাসম্পন্ন স্থাপনা, অফিস, স্বল্পমেয়াদি থাকার জায়গা, সাধারণ ব্যবহার এবং ব্যবসার রোলার শাটার। কার্টে যোগ করুন এবং WhatsApp-এ আপনার অর্ডার পাঠান।",
       "breadcrumb": "Breadcrumbের",
       "productTitle": "দোকান WIFIGATE",
       "cart": {
@@ -5486,7 +5486,7 @@
           "यासाठी यात्रे आणि पाठकर्त्यांना एक लिंक पाठविणे आणि एकच टॅपमध्ये अस्थायी प्रवेश देणे.",
           "एक वेळी भुगतान करा; एक सदस्यता वैकल्पिक आहे."
         ],
-        "compatibility": "WIFIGATE ALL 16.0 आणि 16.1 हार्डवेअर संशोधनांमध्ये WIFIGATE 16 MB नियंत्रक समर्थित आहे."
+        "compatibility": "WIFIGATE ALL M 16.0 आणि 16.1 हार्डवेअर संशोधनांमध्ये WIFIGATE 16 MB नियंत्रक समर्थित आहे."
       },
       "rollerShutter": {
         "tag": "व्यावसायिक रोलर शूटर्स",
@@ -5510,7 +5510,7 @@
         "एक ऐप",
         "तुमच्या सर्व प्रवेश"
       ],
-      "products": "13 उत्पादने",
+      "products": "17 उत्पादने",
       "view": "उत्पादनाचे विवरण",
       "moreDetails": "अधिक माहिती",
       "addToCart": "कार्टमध्ये घाला",
@@ -5644,7 +5644,7 @@
       "subscription": "अन्न",
       "businessHeading": "व्यवसायासाठी योजना",
       "businessIntro": "WIFIGATE For Business योजना तुम्हाला WIFIGATE प्रणालीचे नियंत्रण आणि प्रबंधन करण्याचे अधिक मार्ग प्रदान करते. तुम्ही आपल्या अस्तित्ववादी प्रणालीला एक योजना जोडी शकता.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL), WIFIGATE For Business मध्ये समर्थित नाही.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL), WIFIGATE For Business मध्ये समर्थित नाही.",
       "hostTag": "मेहमान आंतरिक आंतरिक आंतरिक आंतरिक",
       "hostDescription": "प्रत्येक आरक्षणसाठी स्वचालित मेहमान प्रवेश प्रबंधन: प्रवेश चेक-इनवर सुरू आहे आणि चेक-ऑटमध्ये समाप्त आहे, कुंजी किंवा कोड नाही.",
       "hostFeatures": [
@@ -5677,7 +5677,7 @@
         "घटना आणि स्वचाल व्यवस्था"
       ],
       "catalogTitle": "दुकान WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "खासगी घरे, तीन आकारांतील निवासी इमारती, उच्च सुरक्षेची ठिकाणे, कार्यालये, अल्पकालीन निवास, सामान्य वापर आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे 13 उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
+      "catalogDescription": "खासगी घरे, तीन आकारांतील निवासी इमारती, उच्च सुरक्षेची ठिकाणे, कार्यालये, अल्पकालीन निवास, सामान्य वापर आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे 17 उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
       "breadcrumb": "ब्रेडक्रॉब",
       "productTitle": "दुकान WIFIGATE",
       "cart": {
@@ -5822,7 +5822,7 @@
           "ఒక క్లిక్ ద్వారా దిశలు మరియు తాత్కాలిక అనుమతితో ఒక లింక్‌ను అతిథులు మరియు డ్రైవర్లకు పంపండి. ఒక క్లిక్ ద్వారా తాత్కాలిక అనుమతితో ఒక లింక్‌ను పంపండి.",
           "ఒకసారి చెల్లించండి; సబ్‌స్క్రిప్షన్ ఐచ్ఛికం."
         ],
-        "compatibility": "WIFIGATE ALL హార్డ్వేర్ రివిజన్లలో WIFIGATE 16 MB కంట్రోలర్ కు మద్దతు ఇస్తుంది 16.0 మరియు 16.1."
+        "compatibility": "WIFIGATE ALL M హార్డ్వేర్ రివిజన్లలో WIFIGATE 16 MB కంట్రోలర్ కు మద్దతు ఇస్తుంది 16.0 మరియు 16.1."
       },
       "rollerShutter": {
         "tag": "వ్యాపారాల రోలర్ షట్టర్ల కోసం",
@@ -5846,7 +5846,7 @@
         "ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒక యాప్.ఒ",
         "మీ అన్ని ప్రవేశాలు."
       ],
-      "products": "13 ఉత్పత్తులు",
+      "products": "17 ఉత్పత్తులు",
       "view": "ఉత్పత్తి వివరాలు ఉత్పత్తి వివరాలు ఉత్పత్తి వివరాలు",
       "moreDetails": "మరిన్ని వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు మరింత వివరాలు",
       "addToCart": "కార్ట్‌లో వేయండి",
@@ -5980,7 +5980,7 @@
       "subscription": "సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్ సబ్‌స్క్రిప్షన్",
       "businessHeading": "వ్యాపార ప్లాన్‌లు",
       "businessIntro": "మీ దగ్గర ఇప్పటికే ఉన్న WIFIGATE సిస్టమ్‌లను నియంత్రించడానికి, నిర్వహించడానికి WIFIGATE For Business ప్లాన్‌లు మరిన్ని మార్గాలను అందిస్తాయి. ఇప్పటికే అమర్చిన సిస్టమ్‌లకు ప్లాన్‌ను జోడించవచ్చు.",
-      "businessNote": "WIFIGATE For Business లో మద్దతు లేదు: WIFIGATE Sensitive area (SA / SL).",
+      "businessNote": "WIFIGATE For Business లో మద్దతు లేదు: WIFIGATE Sensitive area (SS / SM / SL).",
       "hostTag": "గెస్టు యాక్సెస్ ఆటోమేటిక్ ఆటోమేటిక్ గెస్టు యాక్సెస్ ఆటోమేటిక్",
       "hostDescription": "ప్రతి బుకింగ్ కోసం స్వయంచాలక గెస్ట్‌ యాక్సెస్ మేనేజ్‌మెంట్: చెక్-ఇన్ సమయంలో యాక్సెస్ ప్రారంభమవుతుంది మరియు చెక్-అవుట్ సమయంలో ముగుస్తుంది, కీలు లేదా కోడ్‌లు లేకుండా.",
       "hostFeatures": [
@@ -6013,7 +6013,7 @@
         "ఘటనలు మరియు ఆటోమేషన్‌లను నిర్వహించండి."
       ],
       "catalogTitle": "స్టోర్ WIFIGATE | స్మార్ట్ ప్రవేశ నియంత్రకాలు",
-      "catalogDescription": "WIFIGATE 13 ఉత్పత్తి శ్రేణులను చూడండి: ప్రైవేట్ ఇళ్లు, మూడు పరిమాణాల్లో నివాస భవనాలు, అధిక భద్రత అవసరమైన ప్రదేశాలు, కార్యాలయాలు, స్వల్పకాలిక బసలు, సాధారణ వినియోగం మరియు వ్యాపారాల రోలర్ షట్టర్లు. వాటిని కార్ట్‌లో చేర్చి, మీ ఆర్డర్‌ను WhatsAppలో పంపండి.",
+      "catalogDescription": "WIFIGATE 17 ఉత్పత్తి శ్రేణులను చూడండి: ప్రైవేట్ ఇళ్లు, మూడు పరిమాణాల్లో నివాస భవనాలు, అధిక భద్రత అవసరమైన ప్రదేశాలు, కార్యాలయాలు, స్వల్పకాలిక బసలు, సాధారణ వినియోగం మరియు వ్యాపారాల రోలర్ షట్టర్లు. వాటిని కార్ట్‌లో చేర్చి, మీ ఆర్డర్‌ను WhatsAppలో పంపండి.",
       "breadcrumb": "నావిగేషన్ మార్గం",
       "productTitle": "స్టోర్ WIFIGATE",
       "cart": {
@@ -6158,7 +6158,7 @@
           "将客人和邮件邮件发送一个链接,指示和临时访问在一个单击。",
           "付款一次;订阅是可选的。"
         ],
-        "compatibility": "WIFIGATE ALL 支持 WIFIGATE 16 MB 控制器在 16.0 和 16.1 硬件修订中。"
+        "compatibility": "WIFIGATE ALL M 支持 WIFIGATE 16 MB 控制器在 16.0 和 16.1 硬件修订中。"
       },
       "rollerShutter": {
         "tag": "商业轮盘关闭器",
@@ -6182,7 +6182,7 @@
         "一个应用程序。",
         "所有的入口"
       ],
-      "products": "13 款产品",
+      "products": "17 款产品",
       "view": "产品细节",
       "moreDetails": "更多细节",
       "addToCart": "加入购物车",
@@ -6316,7 +6316,7 @@
       "subscription": "订阅",
       "businessHeading": "企业套餐",
       "businessIntro": "WIFIGATE For Business 计划为您提供更多控制和管理您已经拥有的 WIFIGATE 系统的方式。 您可以将计划添加到您现有系统中。",
-      "businessNote": "WIFIGATE For Business 不支持 WIFIGATE Sensitive area (SA / SL)。",
+      "businessNote": "WIFIGATE For Business 不支持 WIFIGATE Sensitive area (SS / SM / SL)。",
       "hostTag": "客人接入自动化",
       "hostDescription": "每個預訂的客戶接入管理:接入開始於登入時,並在支票時終止,沒有鍵或代碼。",
       "hostFeatures": [
@@ -6349,7 +6349,7 @@
         "管理活动和自动化"
       ],
       "catalogTitle": "商店 WIFIGATE | 智能门禁控制器",
-      "catalogDescription": "探索 WIFIGATE 13 个产品系列：私人住宅、三种规模的住宅楼、高安全级别场所、办公室、短租住宿、通用场景和商铺卷帘门。加入购物车后，即可通过 WhatsApp 发送订单。",
+      "catalogDescription": "探索 WIFIGATE 17 个产品系列：私人住宅、三种规模的住宅楼、高安全级别场所、办公室、短租住宿、通用场景和商铺卷帘门。加入购物车后，即可通过 WhatsApp 发送订单。",
       "breadcrumb": "布莱德克鲁姆",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -6494,7 +6494,7 @@
           "只需一點點，就可以將路線和臨時存取權限的連結發送給客人和快遞員。",
           "一次付費；訂閱是可選的。 支付一次；訂閱是可選的。"
         ],
-        "compatibility": "WIFIGATE ALL 支持硬體版本 16.0 和 16.1 上的 WIFIGATE 16 MB 控制器。"
+        "compatibility": "WIFIGATE ALL M 支持硬體版本 16.0 和 16.1 上的 WIFIGATE 16 MB 控制器。"
       },
       "rollerShutter": {
         "tag": "商業用戶的百葉窗，則是使用卷簾。",
@@ -6518,7 +6518,7 @@
         "只需一個應用程式，就能夠完成所有的工作。",
         "所有的入口，所有的入口，所有的入口。"
       ],
-      "products": "13 款產品",
+      "products": "17 款產品",
       "view": "產品詳細 產品詳細 產品詳細",
       "moreDetails": "更多詳細資料請參閱 更多詳細資料請參閱",
       "addToCart": "加入購物車",
@@ -6652,7 +6652,7 @@
       "subscription": "訂閱 訂閱 訂閱",
       "businessHeading": "企業方案",
       "businessIntro": "WIFIGATE For Business 方案可擴充現有 WIFIGATE 系統的控制與管理功能。您可以直接為已安裝的系統加購方案。",
-      "businessNote": "WIFIGATE For Business 不支援 WIFIGATE Sensitive area (SA / SL)。",
+      "businessNote": "WIFIGATE For Business 不支援 WIFIGATE Sensitive area (SS / SM / SL)。",
       "hostTag": "賓客訪問自動化 賓客訪問自動化",
       "hostDescription": "每次預訂的自動化客人入住管理：入住開始於登記入住時，結帳時過期，無需鑰匙或密碼。",
       "hostFeatures": [
@@ -6685,7 +6685,7 @@
         "管理事件和自動化，並且管理事件和自動化。"
       ],
       "catalogTitle": "商店 WIFIGATE | 智慧門禁控制器",
-      "catalogDescription": "探索 WIFIGATE 13 個產品系列，適用於私人住宅、三種規模的集合住宅、高安全需求場所、辦公室、短期住宿、一般用途及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
+      "catalogDescription": "探索 WIFIGATE 17 個產品系列，適用於私人住宅、三種規模的集合住宅、高安全需求場所、辦公室、短期住宿、一般用途及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
       "breadcrumb": "麵包屑 麵包屑是一種在麵包中加入麵包粉的材料。",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -6830,7 +6830,7 @@
           "ゲストやクリーアーに、一つのタップで指示と一時的なアクセスを含むリンクを送信します。",
           "支払いは初回のみ。サブスクリプションは任意です。"
         ],
-        "compatibility": "WIFIGATE ALL は、ハードウェア レビュー 16.0 および 16.1 で WIFIGATE 16 MB コントローラーをサポートします。"
+        "compatibility": "WIFIGATE ALL M は、ハードウェア レビュー 16.0 および 16.1 で WIFIGATE 16 MB コントローラーをサポートします。"
       },
       "rollerShutter": {
         "tag": "ビジネスロラー スイッチ",
@@ -6854,7 +6854,7 @@
         "ひとつのアプリで。",
         "すべての入り口"
       ],
-      "products": "13 製品",
+      "products": "17 製品",
       "view": "製品詳細",
       "moreDetails": "詳細はもっと",
       "addToCart": "カートに追加",
@@ -6988,7 +6988,7 @@
       "subscription": "サブスクリプション",
       "businessHeading": "法人向けプラン",
       "businessIntro": "WIFIGATE For Business のプランを追加すると、すでにお使いの WIFIGATE システムの操作・管理機能が広がります。既存のシステムに追加できます。",
-      "businessNote": "WIFIGATE For Business は WIFIGATE Sensitive area (SA / SL) には対応していません。",
+      "businessNote": "WIFIGATE For Business は WIFIGATE Sensitive area (SS / SM / SL) には対応していません。",
       "hostTag": "ゲストアクセス自動化",
       "hostDescription": "各予約のゲストアクセス管理:アクセスはチェックイン時に開始され、チェックイン時に終了し、キーやコードがありません。",
       "hostFeatures": [
@@ -7021,7 +7021,7 @@
         "イベント・自動化管理"
       ],
       "catalogTitle": "ショップ WIFIGATE | スマート入退室コントローラー",
-      "catalogDescription": "戸建て、3つの規模の集合住宅、高セキュリティ施設、オフィス、短期宿泊施設、汎用、業務用シャッター向けの WIFIGATE 製品13ラインをご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
+      "catalogDescription": "戸建て、3つの規模の集合住宅、高セキュリティ施設、オフィス、短期宿泊施設、汎用、業務用シャッター向けの WIFIGATE 製品17ラインをご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
       "breadcrumb": "ブレイクロム",
       "productTitle": "ショップ WIFIGATE",
       "cart": {
@@ -7166,7 +7166,7 @@
           "손님과 코어에 대한 링크를 보내 주목 및 일시적인 액세스를 하나의 탭으로.",
           "한 번 지불하십시오; 가입은 선택적입니다."
         ],
-        "compatibility": "WIFIGATE ALL은 WIFIGATE 16 MB 컨트롤러를 16.0 및 16.1 하드웨어 검토에 지원합니다."
+        "compatibility": "WIFIGATE ALL M은 WIFIGATE 16 MB 컨트롤러를 16.0 및 16.1 하드웨어 검토에 지원합니다."
       },
       "rollerShutter": {
         "tag": "비즈니스 롤러 스위치",
@@ -7190,7 +7190,7 @@
         "하나의 앱",
         "모든 입구를"
       ],
-      "products": "13개 제품",
+      "products": "17개 제품",
       "view": "제품 세부 사항",
       "moreDetails": "더 자세한 내용",
       "addToCart": "장바구니에 담기",
@@ -7324,7 +7324,7 @@
       "subscription": "서명",
       "businessHeading": "비즈니스 요금제",
       "businessIntro": "WIFIGATE For Business 계획은 이미 가지고 있는 WIFIGATE 시스템을 통제하고 관리하는 더 많은 방법을 제공합니다. 기존 시스템에 계획을 추가할 수 있습니다.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL)는 WIFIGATE For Business에서 지원되지 않습니다.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL)는 WIFIGATE For Business에서 지원되지 않습니다.",
       "hostTag": "손님 접근 자동화",
       "hostDescription": "각 예약에 대한 자동 게스트 액세스 관리: 액세스는 체크인에서 시작하고 체크인에서 만료되며 키나 코드가 없습니다.",
       "hostFeatures": [
@@ -7357,7 +7357,7 @@
         "이벤트 및 자동화 관리"
       ],
       "catalogTitle": "스토어 WIFIGATE | 스마트 출입 제어기",
-      "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 고보안 시설, 사무실, 단기 숙소, 일반 용도, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 13가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
+      "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 고보안 시설, 사무실, 단기 숙소, 일반 용도, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 17가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
       "breadcrumb": "브레이크크럼",
       "productTitle": "스토어 WIFIGATE",
       "cart": {
@@ -7502,7 +7502,7 @@
           "Send gæster og courier en link med retninger og midlertidig adgang i én klik.",
           "Betal én gang; et abonnement er valgfrit."
         ],
-        "compatibility": "WIFIGATE ALL understøtter WIFIGATE 16 MB-kontroller på hardware-revisioner 16.0 og 16.1."
+        "compatibility": "WIFIGATE ALL M understøtter WIFIGATE 16 MB-kontroller på hardware-revisioner 16.0 og 16.1."
       },
       "rollerShutter": {
         "tag": "For forretnings roller lukker",
@@ -7526,7 +7526,7 @@
         "En app til.",
         "Alle dine indtægter."
       ],
-      "products": "13 produkter",
+      "products": "17 produkter",
       "view": "Produktdetaljer",
       "moreDetails": "Mere detaljer",
       "addToCart": "Læg i kurv",
@@ -7660,7 +7660,7 @@
       "subscription": "Underskrift",
       "businessHeading": "Abonnementer til virksomheder",
       "businessIntro": "WIFIGATE For Business-planer giver dig flere måder at kontrollere og administrere de WIFIGATE-systemer, du allerede har. Du kan tilføje en plan til dine eksisterende systemer.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) er ikke kompatibel med WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) er ikke kompatibel med WIFIGATE For Business.",
       "hostTag": "Gæst adgang automatisering",
       "hostDescription": "Automatisk gæstadgang for hver booking: adgang starter ved check-in og udløber ved check-in, uden nøgler eller koder.",
       "hostFeatures": [
@@ -7693,7 +7693,7 @@
         "Styring af arrangementer og automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarte adgangscontrollere",
-      "catalogDescription": "Udforsk de 13 WIFIGATE-produktlinjer: private boliger, boligbygninger i tre størrelser, steder med høje sikkerhedskrav, kontorer, korttidsudlejning, generel brug og rulleporte til virksomheder. Læg dem i kurven, og send din ordre på WhatsApp.",
+      "catalogDescription": "Udforsk de 17 WIFIGATE-produktlinjer: private boliger, boligbygninger i tre størrelser, steder med høje sikkerhedskrav, kontorer, korttidsudlejning, generel brug og rulleporte til virksomheder. Læg dem i kurven, og send din ordre på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -7838,7 +7838,7 @@
           "Skicka gäster och kurier en länk med riktningar och tillfällig åtkomst i ett enda tryck.",
           "Betala en gång; ett abonnemang är valfritt."
         ],
-        "compatibility": "WIFIGATE ALL stöder WIFIGATE 16 MB-kontrollen på maskinvarurevisioner 16.0 och 16.1."
+        "compatibility": "WIFIGATE ALL M stöder WIFIGATE 16 MB-kontrollen på maskinvarurevisioner 16.0 och 16.1."
       },
       "rollerShutter": {
         "tag": "För affärshändare roller",
@@ -7862,7 +7862,7 @@
         "En app .",
         "Alla dina ingångar."
       ],
-      "products": "13 produkter",
+      "products": "17 produkter",
       "view": "Produktdetaljer",
       "moreDetails": "Mer detaljer",
       "addToCart": "Lägg i varukorgen",
@@ -7996,7 +7996,7 @@
       "subscription": "undertecknande",
       "businessHeading": "Abonnemang för företag",
       "businessIntro": "Abonnemang från WIFIGATE For Business ger fler sätt att styra och hantera de WIFIGATE-system du redan använder. Du kan lägga till ett abonnemang i dina befintliga system.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) stöds inte av WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) stöds inte av WIFIGATE For Business.",
       "hostTag": "Gäståtkomstautomation",
       "hostDescription": "Automatisk guest access management för varje bokning: Access börjar vid check-in och löper ut vid check-in, utan nycklar eller koder.",
       "hostFeatures": [
@@ -8029,7 +8029,7 @@
         "Hantera händelser och automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarta styrenheter för passerkontroll",
-      "catalogDescription": "Utforska WIFIGATE:s 13 produktlinjer: villor, flerbostadshus i tre storlekar, anläggningar med höga säkerhetskrav, kontor, korttidsuthyrning, allmän användning och rullportar för företag. Lägg dem i varukorgen och skicka din beställning via WhatsApp.",
+      "catalogDescription": "Utforska WIFIGATE:s 17 produktlinjer: villor, flerbostadshus i tre storlekar, anläggningar med höga säkerhetskrav, kontor, korttidsuthyrning, allmän användning och rullportar för företag. Lägg dem i varukorgen och skicka din beställning via WhatsApp.",
       "breadcrumb": "Breadkrum",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -8174,7 +8174,7 @@
           "Στείλτε στους επισκέπτες και τους courier ένα σύνδεσμο με διευθύνσεις και προσωρινή πρόσβαση σε ένα πλήκτρο.",
           "Πληρώστε μία φορά, η συνδρομή είναι προαιρετική."
         ],
-        "compatibility": "Το WIFIGATE ALL υποστηρίζει τον διαχειριστή WIFIGATE 16 MB στις αναθεωρήσεις υλικού 16.0 και 16.1."
+        "compatibility": "Το WIFIGATE ALL M υποστηρίζει τον διαχειριστή WIFIGATE 16 MB στις αναθεωρήσεις υλικού 16.0 και 16.1."
       },
       "rollerShutter": {
         "tag": "Για επιχειρηματικούς σκαλοπάτια",
@@ -8198,7 +8198,7 @@
         "Μια εφαρμογή",
         "Όλες οι εισόδους σας."
       ],
-      "products": "13 προϊόντα",
+      "products": "17 προϊόντα",
       "view": "Λεπτομέρειες προϊόντος",
       "moreDetails": "Περισσότερες λεπτομέρειες",
       "addToCart": "Προσθήκη στο καλάθι",
@@ -8332,7 +8332,7 @@
       "subscription": "Υπογραφή",
       "businessHeading": "Προγράμματα για επιχειρήσεις",
       "businessIntro": "Τα προγράμματα WIFIGATE For Business προσφέρουν περισσότερες δυνατότητες ελέγχου και διαχείρισης των συστημάτων WIFIGATE που έχετε ήδη εγκαταστήσει. Μπορείτε να προσθέσετε πρόγραμμα στα υπάρχοντα συστήματα.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) δεν είναι συμβατό με το WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) δεν είναι συμβατό με το WIFIGATE For Business.",
       "hostTag": "Αυτοματισμός πρόσβασης προσκεκλημένων",
       "hostDescription": "Αυτόματη διαχείριση πρόσβασης των επισκεπτών για κάθε κράτηση: η πρόσβαση ξεκινά κατά την είσοδο και λήγει κατά την είσοδο, χωρίς κλειδιά ή κωδικούς.",
       "hostFeatures": [
@@ -8365,7 +8365,7 @@
         "Διαχείριση γεγονότων και αυτοματισμού"
       ],
       "catalogTitle": "Κατάστημα WIFIGATE | Έξυπνοι ελεγκτές πρόσβασης",
-      "catalogDescription": "Εξερευνήστε τις 13 σειρές προϊόντων WIFIGATE: ιδιωτικές κατοικίες, πολυκατοικίες σε τρία μεγέθη, χώροι υψηλής ασφαλείας, γραφεία, βραχυχρόνια μίσθωση, γενική χρήση και ρολά καταστημάτων. Προσθέστε τα στο καλάθι και στείλτε την παραγγελία σας μέσω WhatsApp.",
+      "catalogDescription": "Εξερευνήστε τις 17 σειρές προϊόντων WIFIGATE: ιδιωτικές κατοικίες, πολυκατοικίες σε τρία μεγέθη, χώροι υψηλής ασφαλείας, γραφεία, βραχυχρόνια μίσθωση, γενική χρήση και ρολά καταστημάτων. Προσθέστε τα στο καλάθι και στείλτε την παραγγελία σας μέσω WhatsApp.",
       "breadcrumb": "Μπρετκρούμπ",
       "productTitle": "Κατάστημα WIFIGATE",
       "cart": {
@@ -8510,7 +8510,7 @@
           "Trimiteți oaspeților și curierilor un link cu direcții și acces temporar într-un singur clic.",
           "Plătiți o dată; o abonamentă este opțională."
         ],
-        "compatibility": "WIFIGATE ALL susține controlorul WIFIGATE 16 MB pe revizuirile hardware 16.0 și 16.1."
+        "compatibility": "WIFIGATE ALL M susține controlorul WIFIGATE 16 MB pe revizuirile hardware 16.0 și 16.1."
       },
       "rollerShutter": {
         "tag": "Pentru business roller închiriere",
@@ -8534,7 +8534,7 @@
         "O aplicație",
         "Toate intrările tale."
       ],
-      "products": "13 produse",
+      "products": "17 produse",
       "view": "Detalii despre produs",
       "moreDetails": "Mai multe detalii",
       "addToCart": "Adaugă în coș",
@@ -8668,7 +8668,7 @@
       "subscription": "Subscripție",
       "businessHeading": "Planuri pentru companii",
       "businessIntro": "Planurile WIFIGATE For Business extind opțiunile de control și administrare a sistemelor WIFIGATE pe care le folosești deja. Poți adăuga un plan la sistemele existente.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) nu este compatibil cu WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) nu este compatibil cu WIFIGATE For Business.",
       "hostTag": "Automatizarea accesului la oaspeți",
       "hostDescription": "Management automat de acces la oaspeți pentru fiecare rezervare: accesul începe la check-in și expiră la checkout, fără chei sau coduri.",
       "hostFeatures": [
@@ -8701,7 +8701,7 @@
         "Gestionarea evenimentelor și a automatizărilor"
       ],
       "catalogTitle": "Magazin WIFIGATE | Controlere inteligente de acces",
-      "catalogDescription": "Descoperă cele 13 linii de produse WIFIGATE: case private, clădiri rezidențiale în trei dimensiuni, locații cu securitate ridicată, birouri, cazare pe termen scurt, utilizare generală și rulouri pentru afaceri. Adaugă-le în coș și trimite comanda pe WhatsApp.",
+      "catalogDescription": "Descoperă cele 17 linii de produse WIFIGATE: case private, clădiri rezidențiale în trei dimensiuni, locații cu securitate ridicată, birouri, cazare pe termen scurt, utilizare generală și rulouri pentru afaceri. Adaugă-le în coș și trimite comanda pe WhatsApp.",
       "breadcrumb": "Breadcrumbă",
       "productTitle": "Magazin WIFIGATE",
       "cart": {
@@ -8846,7 +8846,7 @@
           "Pošaljite gostima i kuririma link s smjernicama i privremenim pristupom u jednom kliku.",
           "Plaćanje jednom; pretplata je opcionalna."
         ],
-        "compatibility": "WIFIGATE ALL podržava WIFIGATE 16 MB kontrolor na hardverskim revizijama 16.0 i 16.1."
+        "compatibility": "WIFIGATE ALL M podržava WIFIGATE 16 MB kontrolor na hardverskim revizijama 16.0 i 16.1."
       },
       "rollerShutter": {
         "tag": "Za poslovne roller zatvaranje",
@@ -8870,7 +8870,7 @@
         "Jedna aplikacija",
         "Sve vaše ulaznice."
       ],
-      "products": "13 proizvoda",
+      "products": "17 proizvoda",
       "view": "Detalji proizvoda",
       "moreDetails": "Više detalja",
       "addToCart": "Dodaj u košaricu",
@@ -9004,7 +9004,7 @@
       "subscription": "potpisnica",
       "businessHeading": "Paketi za tvrtke",
       "businessIntro": "Paketi WIFIGATE For Business proširuju mogućnosti upravljanja sustavima WIFIGATE koje već koristite. Paket možete dodati postojećim sustavima.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) nije kompatibilan s WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) nije kompatibilan s WIFIGATE For Business.",
       "hostTag": "Automatizacija pristupa gostima",
       "hostDescription": "Automatizirano upravljanje pristupom gostiju za svaku rezervaciju: pristup počinje na check-in i istekne na checkout, bez ključa ili koda.",
       "hostFeatures": [
@@ -9037,7 +9037,7 @@
         "Upravljanje događajima i automatizacijama"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni kontroleri pristupa",
-      "catalogDescription": "Istražite 13 WIFIGATE linija proizvoda: obiteljske kuće, stambene zgrade u tri veličine, objekte s visokim sigurnosnim zahtjevima, urede, kratkoročni smještaj, opću namjenu i rolo vrata za poslovne prostore. Dodajte ih u košaricu i pošaljite narudžbu putem WhatsAppa.",
+      "catalogDescription": "Istražite 17 WIFIGATE linija proizvoda: obiteljske kuće, stambene zgrade u tri veličine, objekte s visokim sigurnosnim zahtjevima, urede, kratkoročni smještaj, opću namjenu i rolo vrata za poslovne prostore. Dodajte ih u košaricu i pošaljite narudžbu putem WhatsAppa.",
       "breadcrumb": "Putanja navigacije",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -9182,7 +9182,7 @@
           "Lähetä vieraille ja kurierille linkki, jossa on ohjeita ja väliaikainen pääsy yhdellä painikkeella.",
           "Maksu kerran; tilaus on valinnaista."
         ],
-        "compatibility": "WIFIGATE ALL tukee WIFIGATE 16 MB -ohjainta 16.0 ja 16.1 laitteiston tarkistuksissa."
+        "compatibility": "WIFIGATE ALL M tukee WIFIGATE 16 MB -ohjainta 16.0 ja 16.1 laitteiston tarkistuksissa."
       },
       "rollerShutter": {
         "tag": "Liiketoiminnan rullan sulkeutuminen",
@@ -9206,7 +9206,7 @@
         "Yksi app",
         "Kaikki sisäänkäynnit"
       ],
-      "products": "13 tuotetta",
+      "products": "17 tuotetta",
       "view": "Tuote yksityiskohdat",
       "moreDetails": "Lisää yksityiskohtia",
       "addToCart": "Lisää ostoskoriin",
@@ -9340,7 +9340,7 @@
       "subscription": "allekirjoittaminen",
       "businessHeading": "Yritystason tilaukset",
       "businessIntro": "WIFIGATE For Business -suunnitelmat antavat sinulle enemmän tapoja hallita ja hallita WIFIGATE-järjestelmiä, joita sinulla on jo. Voit lisätä suunnitelman olemassa oleviin järjestelmiisi.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) ei ole yhteensopiva seuraavan kanssa: WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) ei ole yhteensopiva seuraavan kanssa: WIFIGATE For Business.",
       "hostTag": "Kävijöiden automaatio",
       "hostDescription": "Automaattinen vieraan pääsy hallinta jokaiselle varaukselle: pääsy alkaa kirjautumisen yhteydessä ja päättyy checkoutissa, ilman avaimia tai koodeja.",
       "hostFeatures": [
@@ -9373,7 +9373,7 @@
         "Tapahtumien ja automaatioiden hallinta"
       ],
       "catalogTitle": "Kauppa WIFIGATE | Älykkäät kulunohjaimet",
-      "catalogDescription": "Tutustu WIFIGATEn 13 tuotelinjaan: omakotitalot, kolmen kokoiset asuinrakennukset, korkean turvallisuustason kohteet, toimistot, lyhytaikainen majoitus, yleiskäyttö ja yritysten rullaovet. Lisää ne ostoskoriin ja lähetä tilaus WhatsAppissa.",
+      "catalogDescription": "Tutustu WIFIGATEn 17 tuotelinjaan: omakotitalot, kolmen kokoiset asuinrakennukset, korkean turvallisuustason kohteet, toimistot, lyhytaikainen majoitus, yleiskäyttö ja yritysten rullaovet. Lisää ne ostoskoriin ja lähetä tilaus WhatsAppissa.",
       "breadcrumb": "Breadcrumbin",
       "productTitle": "Kauppa WIFIGATE",
       "cart": {
@@ -9518,7 +9518,7 @@
           "Подайте на гостите и курьорите връзка с насоки и временни достъпи в един натиск.",
           "Платете веднъж; абонаментът е опционен."
         ],
-        "compatibility": "WIFIGATE ALL поддържа контролера WIFIGATE 16 MB на хардуерните прегледи 16.0 и 16.1."
+        "compatibility": "WIFIGATE ALL M поддържа контролера WIFIGATE 16 MB на хардуерните прегледи 16.0 и 16.1."
       },
       "rollerShutter": {
         "tag": "За бизнес ролери за затваряне",
@@ -9542,7 +9542,7 @@
         "Една приложението.",
         "Всичките ви входни"
       ],
-      "products": "13 продукта",
+      "products": "17 продукта",
       "view": "Подробности за продукта",
       "moreDetails": "Повече подробности",
       "addToCart": "Добави в количката",
@@ -9676,7 +9676,7 @@
       "subscription": "Подписване",
       "businessHeading": "Планове за бизнеса",
       "businessIntro": "Плановете WIFIGATE For Business разширяват възможностите за контрол и управление на системите WIFIGATE, които вече използвате. Можете да добавите план към съществуващите системи.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) не се поддържа от WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) не се поддържа от WIFIGATE For Business.",
       "hostTag": "Автоматизиране на гостите",
       "hostDescription": "Автоматизиран мениджмънт на достъпа до гости за всяка резервация: достъпът започва при влизане и изтича при налагане, без ключове или кодове.",
       "hostFeatures": [
@@ -9709,7 +9709,7 @@
         "Управление на събития и автоматизация"
       ],
       "catalogTitle": "Магазин WIFIGATE | Интелигентни контролери за достъп",
-      "catalogDescription": "Разгледайте 13-те продуктови линии на WIFIGATE: частни домове, жилищни сгради в три размера, обекти с висока степен на сигурност, офиси, краткосрочно настаняване, обща употреба и ролетни врати за бизнеса. Добавете ги в количката и изпратете поръчката си през WhatsApp.",
+      "catalogDescription": "Разгледайте 17-те продуктови линии на WIFIGATE: частни домове, жилищни сгради в три размера, обекти с висока степен на сигурност, офиси, краткосрочно настаняване, обща употреба и ролетни врати за бизнеса. Добавете ги в количката и изпратете поръчката си през WhatsApp.",
       "breadcrumb": "Брадкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -9854,7 +9854,7 @@
           "Пошаљите госте и курјере линк са упутствима и привременим приступом у једном тапу.",
           "Плаћајте једном; претплата је опционална."
         ],
-        "compatibility": "WIFIGATE ALL подржава WIFIGATE 16 МБ контролер на хардверским ревизијама 16.0 и 16.1."
+        "compatibility": "WIFIGATE ALL M подржава WIFIGATE 16 МБ контролер на хардверским ревизијама 16.0 и 16.1."
       },
       "rollerShutter": {
         "tag": "Za poslovne roller zatvaranje",
@@ -9878,7 +9878,7 @@
         "Једна апликација",
         "Све ваше улазе."
       ],
-      "products": "13 производа",
+      "products": "17 производа",
       "view": "Детаљи производа",
       "moreDetails": "Више детаља",
       "addToCart": "Додај у корпу",
@@ -10012,7 +10012,7 @@
       "subscription": "претплата",
       "businessHeading": "Пакети за предузећа",
       "businessIntro": "WIFIGATE For Business planovi vam daju više načina za kontrolu i upravljanje WIFIGATE sistemima koje već imate. Можете додати план на своје постојеће системе.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) није подржан у пакету WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) није подржан у пакету WIFIGATE For Business.",
       "hostTag": "Аутоматизација госта",
       "hostDescription": "Аутоматско управљање приступом госта за сваку резервацију: приступ почиње на чецк-ин и истече на чецк-уту, без кључева или кодова.",
       "hostFeatures": [
@@ -10045,7 +10045,7 @@
         "Управљање догађајима и аутоматизацијама"
       ],
       "catalogTitle": "Продавница WIFIGATE | Паметни контролери приступа",
-      "catalogDescription": "Истражите 13 WIFIGATE линија производа: приватне куће, стамбене зграде у три величине, објекте високе безбедности, канцеларије, краткорочни смештај, општу намену и ролетне за пословне просторе. Додајте их у корпу и пошаљите поруџбину преко WhatsApp-а.",
+      "catalogDescription": "Истражите 17 WIFIGATE линија производа: приватне куће, стамбене зграде у три величине, објекте високе безбедности, канцеларије, краткорочни смештај, општу намену и ролетне за пословне просторе. Додајте их у корпу и пошаљите поруџбину преко WhatsApp-а.",
       "breadcrumb": "Путања навигације",
       "productTitle": "Продавница WIFIGATE",
       "cart": {
@@ -10190,7 +10190,7 @@
           "Poslať hostí a kurierov odkaz s smermi a dočasný prístup v jednom tlačidle.",
           "Platíte raz, predplatné je voľné."
         ],
-        "compatibility": "WIFIGATE ALL podporuje ovládač WIFIGATE 16 MB na hardvérových revíziách 16.0 a 16.1."
+        "compatibility": "WIFIGATE ALL M podporuje ovládač WIFIGATE 16 MB na hardvérových revíziách 16.0 a 16.1."
       },
       "rollerShutter": {
         "tag": "Pre obchodné rollerové zámky",
@@ -10214,7 +10214,7 @@
         "Jedna aplikácia",
         "Všetky vaše vstupy."
       ],
-      "products": "13 produktov",
+      "products": "17 produktov",
       "view": "Podrobnosti o produkte",
       "moreDetails": "Viac detailov",
       "addToCart": "Pridať do košíka",
@@ -10348,7 +10348,7 @@
       "subscription": "predplatné",
       "businessHeading": "Programy pre firmy",
       "businessIntro": "Programy WIFIGATE For Business rozširujú možnosti ovládania a správy už nainštalovaných systémov WIFIGATE. Program môžete pridať k existujúcim systémom.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) nie je kompatibilný s WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) nie je kompatibilný s WIFIGATE For Business.",
       "hostTag": "Automatizácia prístupu hosťom",
       "hostDescription": "Automatické riadenie prístupu k hosťom pre každú rezerváciu: prístup začína pri check-in a vyprší pri check-in, bez kľúča alebo kódov.",
       "hostFeatures": [
@@ -10381,7 +10381,7 @@
         "Správa udalostí a automatizácie"
       ],
       "catalogTitle": "Obchod WIFIGATE | Inteligentné jednotky na riadenie prístupu",
-      "catalogDescription": "Preskúmajte 13 produktových radov WIFIGATE: rodinné domy, bytové domy v troch veľkostiach, objekty s vysokými bezpečnostnými požiadavkami, kancelárie, krátkodobé ubytovanie, všeobecné použitie a rolety pre firmy. Pridajte ich do košíka a pošlite objednávku cez WhatsApp.",
+      "catalogDescription": "Preskúmajte 17 produktových radov WIFIGATE: rodinné domy, bytové domy v troch veľkostiach, objekty s vysokými bezpečnostnými požiadavkami, kancelárie, krátkodobé ubytovanie, všeobecné použitie a rolety pre firmy. Pridajte ich do košíka a pošlite objednávku cez WhatsApp.",
       "breadcrumb": "Breadkrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -10526,7 +10526,7 @@
           "Gostom in kurirjem pošljite povezavo z naslovi in začasnim dostopom v enem tipku.",
           "Plačajte enkrat; naročnina je opcijska."
         ],
-        "compatibility": "WIFIGATE ALL podpira WIFIGATE 16 MB upravljavec na strojnih revizijah 16.0 in 16.1."
+        "compatibility": "WIFIGATE ALL M podpira WIFIGATE 16 MB upravljavec na strojnih revizijah 16.0 in 16.1."
       },
       "rollerShutter": {
         "tag": "Za poslovne rollerje",
@@ -10550,7 +10550,7 @@
         "Enega od aplikacij.",
         "Vsi vaši vstopniki."
       ],
-      "products": "13 izdelkov",
+      "products": "17 izdelkov",
       "view": "Podrobnosti o izdelku",
       "moreDetails": "Več podrobnosti",
       "addToCart": "Dodaj v košarico",
@@ -10684,7 +10684,7 @@
       "subscription": "Podpisovanje",
       "businessHeading": "Paketi za podjetja",
       "businessIntro": "Paketi WIFIGATE For Business razširjajo možnosti za upravljanje sistemov WIFIGATE, ki jih že uporabljate. Paket lahko dodate obstoječim sistemom.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) ni združljiv z WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) ni združljiv z WIFIGATE For Business.",
       "hostTag": "Gostov dostop avtomatizacija",
       "hostDescription": "Avtomatizirano upravljanje dostopa gostov za vsako rezervacijo: dostop se začne ob vstopu in izteka ob vstopu, brez ključev ali kod.",
       "hostFeatures": [
@@ -10717,7 +10717,7 @@
         "Upravljanje dogodkov in avtomatizacije"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni krmilniki dostopa",
-      "catalogDescription": "Raziščite 13 linij izdelkov WIFIGATE: zasebne hiše, stanovanjske stavbe v treh velikostih, objekti z visokimi varnostnimi zahtevami, pisarne, kratkoročne nastanitve, splošna raba in rolo vrata za podjetja. Dodajte jih v košarico in naročilo pošljite prek WhatsAppa.",
+      "catalogDescription": "Raziščite 17 linij izdelkov WIFIGATE: zasebne hiše, stanovanjske stavbe v treh velikostih, objekti z visokimi varnostnimi zahtevami, pisarne, kratkoročne nastanitve, splošna raba in rolo vrata za podjetja. Dodajte jih v košarico in naročilo pošljite prek WhatsAppa.",
       "breadcrumb": "Navigacijska pot",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -10862,7 +10862,7 @@
           "Hantar tamu dan kurier link dengan arah dan akses sementara dalam satu tombol.",
           "Bayar sekali; langganan adalah opsi."
         ],
-        "compatibility": "WIFIGATE ALL mendukung kontrol WIFIGATE 16 MB pada pemeriksaan perangkat keras 16.0 dan 16.1."
+        "compatibility": "WIFIGATE ALL M mendukung kontrol WIFIGATE 16 MB pada pemeriksaan perangkat keras 16.0 dan 16.1."
       },
       "rollerShutter": {
         "tag": "Untuk bisnis roller shutters",
@@ -10886,7 +10886,7 @@
         "Satu aplikasi",
         "Semua entri Anda."
       ],
-      "products": "13 produk",
+      "products": "17 produk",
       "view": "Detail Produk",
       "moreDetails": "Lebih detail",
       "addToCart": "Masukkan ke keranjang",
@@ -11020,7 +11020,7 @@
       "subscription": "Subsisi",
       "businessHeading": "Paket bisnis",
       "businessIntro": "Paket WIFIGATE For Business menambah opsi untuk mengontrol dan mengelola sistem WIFIGATE yang sudah Anda miliki. Anda dapat menambahkan paket ke sistem yang telah terpasang.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) tidak didukung oleh WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) tidak didukung oleh WIFIGATE For Business.",
       "hostTag": "Pengaturan Akses Tetamu",
       "hostDescription": "Manajemen akses tamu otomatis untuk setiap pemesanan: akses dimulai pada check-in dan berakhir pada check-out, tanpa kunci atau kode.",
       "hostFeatures": [
@@ -11053,7 +11053,7 @@
         "Mengelola acara dan otomatisasi"
       ],
       "catalogTitle": "Toko WIFIGATE | Pengontrol akses pintar",
-      "catalogDescription": "Jelajahi 13 lini produk WIFIGATE: rumah pribadi, gedung hunian dalam tiga ukuran, lokasi dengan keamanan tinggi, kantor, penginapan jangka pendek, penggunaan umum, dan rolling door untuk bisnis. Masukkan ke keranjang dan kirim pesanan Anda melalui WhatsApp.",
+      "catalogDescription": "Jelajahi 17 lini produk WIFIGATE: rumah pribadi, gedung hunian dalam tiga ukuran, lokasi dengan keamanan tinggi, kantor, penginapan jangka pendek, penggunaan umum, dan rolling door untuk bisnis. Masukkan ke keranjang dan kirim pesanan Anda melalui WhatsApp.",
       "breadcrumb": "Jejak navigasi",
       "productTitle": "Toko WIFIGATE",
       "cart": {
@@ -11198,7 +11198,7 @@
           "ส่งลิงก์พร้อมเส้นทางและสิทธิ์เข้าใช้งานชั่วคราวให้ผู้มาติดต่อและพนักงานส่งของได้ในครั้งเดียว",
           "การชําระเงินครั้งเดียว; การสมัครสมาชิกเป็นตัวเลือก"
         ],
-        "compatibility": "WIFIGATE ALL สนับสนุนตัวควบคุม WIFIGATE 16 MB สําหรับการตรวจสอบฮาร์ดแวร์ 16.0 และ 16.1"
+        "compatibility": "WIFIGATE ALL M สนับสนุนตัวควบคุม WIFIGATE 16 MB สําหรับการตรวจสอบฮาร์ดแวร์ 16.0 และ 16.1"
       },
       "rollerShutter": {
         "tag": "สําหรับธุรกิจ Roller ปิด",
@@ -11222,7 +11222,7 @@
         "แอป",
         "ทั้งหมดการเข้า"
       ],
-      "products": "13 ผลิตภัณฑ์",
+      "products": "17 ผลิตภัณฑ์",
       "view": "รายละเอียดผลิตภัณฑ์",
       "moreDetails": "รายละเอียดเพิ่มเติม",
       "addToCart": "เพิ่มลงตะกร้า",
@@ -11356,7 +11356,7 @@
       "subscription": "การสมัครสมาชิก",
       "businessHeading": "แพ็กเกจสำหรับธุรกิจ",
       "businessIntro": "แพ็กเกจ WIFIGATE For Business เพิ่มทางเลือกในการควบคุมและจัดการระบบ WIFIGATE ที่คุณใช้อยู่ คุณเพิ่มแพ็กเกจให้ระบบเดิมได้",
-      "businessNote": "WIFIGATE For Business ไม่รองรับ WIFIGATE Sensitive area (SA / SL)",
+      "businessNote": "WIFIGATE For Business ไม่รองรับ WIFIGATE Sensitive area (SS / SM / SL)",
       "hostTag": "การเข้าถึงผู้เข้าพักอัตโนมัติ",
       "hostDescription": "การจัดการการเข้าถึงผู้เข้าชมอัตโนมัติสําหรับแต่ละจอง: การเข้าถึงเริ่มต้นเมื่อการเข้าสู่ระบบและสิ้นสุดเมื่อการเช็คคูทไม่มีคีย์หรือรหัส",
       "hostFeatures": [
@@ -11389,7 +11389,7 @@
         "การจัดการเหตุการณ์และอัตโนมัติ"
       ],
       "catalogTitle": "ร้านค้า WIFIGATE | ตัวควบคุมการเข้าออกอัจฉริยะ",
-      "catalogDescription": "สำรวจผลิตภัณฑ์ WIFIGATE ทั้ง 13 รุ่น: บ้านส่วนตัว อาคารที่พักอาศัยสามขนาด สถานที่ที่ต้องการความปลอดภัยสูง สำนักงาน ที่พักระยะสั้น การใช้งานทั่วไป และประตูม้วนสำหรับธุรกิจ เพิ่มลงในตะกร้าแล้วส่งคำสั่งซื้อทาง WhatsApp",
+      "catalogDescription": "สำรวจผลิตภัณฑ์ WIFIGATE ทั้ง 17 รุ่น: บ้านส่วนตัว อาคารที่พักอาศัยสามขนาด สถานที่ที่ต้องการความปลอดภัยสูง สำนักงาน ที่พักระยะสั้น การใช้งานทั่วไป และประตูม้วนสำหรับธุรกิจ เพิ่มลงในตะกร้าแล้วส่งคำสั่งซื้อทาง WhatsApp",
       "breadcrumb": "บราเรด",
       "productTitle": "ร้านค้า WIFIGATE",
       "cart": {
@@ -11534,7 +11534,7 @@
           "Gửi khách và người đi du lịch một liên kết với các hướng dẫn và truy cập tạm thời trong một nút.",
           "Thanh toán một lần; đăng ký là tùy chọn."
         ],
-        "compatibility": "WIFIGATE ALL hỗ trợ bộ điều khiển WIFIGATE 16 MB trên các bản sửa đổi phần cứng 16.0 và 16.1."
+        "compatibility": "WIFIGATE ALL M hỗ trợ bộ điều khiển WIFIGATE 16 MB trên các bản sửa đổi phần cứng 16.0 và 16.1."
       },
       "rollerShutter": {
         "tag": "Đối với doanh nghiệp roller shutters",
@@ -11558,7 +11558,7 @@
         "Một ứng dụng.",
         "Tất cả các bước vào"
       ],
-      "products": "13 sản phẩm",
+      "products": "17 sản phẩm",
       "view": "Thông tin sản phẩm",
       "moreDetails": "thêm chi tiết",
       "addToCart": "Thêm vào giỏ hàng",
@@ -11692,7 +11692,7 @@
       "subscription": "đăng ký",
       "businessHeading": "Gói dành cho doanh nghiệp",
       "businessIntro": "Các kế hoạch WIFIGATE For Business cung cấp cho bạn nhiều cách hơn để kiểm soát và quản lý các hệ thống WIFIGATE mà bạn đã có. Bạn có thể thêm một kế hoạch vào các hệ thống hiện có của bạn.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) không được hỗ trợ trong WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) không được hỗ trợ trong WIFIGATE For Business.",
       "hostTag": "Khách truy cập tự động",
       "hostDescription": "Quản lý quyền truy cập khách tự động cho mỗi đặt phòng: quyền truy cập bắt đầu khi đăng nhập và hết hạn khi thanh toán, không có khóa hoặc mã.",
       "hostFeatures": [
@@ -11725,7 +11725,7 @@
         "Quản lý sự kiện và tự động hóa"
       ],
       "catalogTitle": "Cửa hàng WIFIGATE | Bộ điều khiển ra vào thông minh",
-      "catalogDescription": "Khám phá 13 dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà chung cư với ba quy mô, địa điểm yêu cầu an ninh cao, văn phòng, chỗ lưu trú ngắn ngày, sử dụng chung và cửa cuốn cho doanh nghiệp. Thêm vào giỏ hàng và gửi đơn hàng qua WhatsApp.",
+      "catalogDescription": "Khám phá 17 dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà chung cư với ba quy mô, địa điểm yêu cầu an ninh cao, văn phòng, chỗ lưu trú ngắn ngày, sử dụng chung và cửa cuốn cho doanh nghiệp. Thêm vào giỏ hàng và gửi đơn hàng qua WhatsApp.",
       "breadcrumb": "Bánh mì",
       "productTitle": "Cửa hàng WIFIGATE",
       "cart": {
@@ -11870,7 +11870,7 @@
           "Hantar tetamu dan kurier pautan dengan arahan dan akses sementara dalam satu tetapan.",
           "Bayar sekali; langganan adalah opsional."
         ],
-        "compatibility": "WIFIGATE ALL menyokong kawalan WIFIGATE 16 MB pada pemeriksaan perkakasan 16.0 dan 16.1."
+        "compatibility": "WIFIGATE ALL M menyokong kawalan WIFIGATE 16 MB pada pemeriksaan perkakasan 16.0 dan 16.1."
       },
       "rollerShutter": {
         "tag": "Untuk perniagaan roller shutters",
@@ -11894,7 +11894,7 @@
         "satu aplikasi",
         "Semua kemasukan anda."
       ],
-      "products": "13 produk",
+      "products": "17 produk",
       "view": "Maklumat produk",
       "moreDetails": "Lebih banyak butiran",
       "addToCart": "Tambah ke troli",
@@ -12028,7 +12028,7 @@
       "subscription": "Subsidi",
       "businessHeading": "Pelan untuk perniagaan",
       "businessIntro": "Pelan WIFIGATE For Business menambah pilihan untuk mengawal dan mengurus sistem WIFIGATE yang sudah anda gunakan. Anda boleh menambah pelan pada sistem sedia ada.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) tidak disokong oleh WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) tidak disokong oleh WIFIGATE For Business.",
       "hostTag": "Pengenalan kepada akses tetamu",
       "hostDescription": "Pengurusan akses tetamu automatik untuk setiap tempahan: akses bermula pada check-in dan tamat pada checkout, tanpa kunci atau kod.",
       "hostFeatures": [
@@ -12061,7 +12061,7 @@
         "Menguruskan peristiwa dan automatik"
       ],
       "catalogTitle": "Kedai WIFIGATE | Pengawal akses pintar",
-      "catalogDescription": "Terokai 13 barisan produk WIFIGATE: rumah persendirian, bangunan kediaman dalam tiga saiz, premis berkeselamatan tinggi, pejabat, penginapan jangka pendek, kegunaan umum dan pintu gulung untuk perniagaan. Masukkan ke dalam troli dan hantar pesanan anda melalui WhatsApp.",
+      "catalogDescription": "Terokai 17 barisan produk WIFIGATE: rumah persendirian, bangunan kediaman dalam tiga saiz, premis berkeselamatan tinggi, pejabat, penginapan jangka pendek, kegunaan umum dan pintu gulung untuk perniagaan. Masukkan ke dalam troli dan hantar pesanan anda melalui WhatsApp.",
       "breadcrumb": "Peti sejuk",
       "productTitle": "Kedai WIFIGATE",
       "cart": {
@@ -12206,7 +12206,7 @@
           "I-send ang mga guests at mga kuryers ang isang link na may mga directions at temporary access sa isang tap.",
           "Pag-aalis sa isang taon; isang subscription ay optional."
         ],
-        "compatibility": "WIFIGATE ALL ay nag-support ang WIFIGATE 16 MB controller sa mga hardware revision 16.0 at 16.1."
+        "compatibility": "WIFIGATE ALL M ay nag-support ang WIFIGATE 16 MB controller sa mga hardware revision 16.0 at 16.1."
       },
       "rollerShutter": {
         "tag": "Para sa mga business roller shutters",
@@ -12230,7 +12230,7 @@
         "isang app.",
         "lahat ng mga input."
       ],
-      "products": "13 na produkto",
+      "products": "17 na produkto",
       "view": "Mga detalye ng produkto",
       "moreDetails": "Mga detalye",
       "addToCart": "Idagdag sa cart",
@@ -12364,7 +12364,7 @@
       "subscription": "Subscription sa",
       "businessHeading": "Mga planong pangnegosyo",
       "businessIntro": "WIFIGATE For Business mga plano ay nagbibigay sa iyo ng higit sa mga paraan upang i-control at magagamit ang WIFIGATE mga sistema na ikaw ay may. Dapat ay mag-add a plan sa iyong mga sistema.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) ay hindi sinusuportahan ng WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) ay hindi sinusuportahan ng WIFIGATE For Business.",
       "hostTag": "Mga Mga Mga Automasyon ng Access",
       "hostDescription": "Automated guest access management for every booking: ang access ay nagsisimula sa check-in at mag-success sa check-out, walang mga key o mga code.",
       "hostFeatures": [
@@ -12397,7 +12397,7 @@
         "Mga Mga Mga Mga Mga Mga Mga Koneksyon at Automation"
       ],
       "catalogTitle": "Tindahan WIFIGATE | Mga smart controller para sa pagpasok",
-      "catalogDescription": "Tuklasin ang 13 na product line ng WIFIGATE: mga pribadong bahay, mga residential building sa tatlong laki, mga lugar na may mataas na seguridad, mga opisina, mga short stay, pangkalahatang gamit at mga roller shutter ng negosyo. Idagdag ang mga ito sa cart at ipadala ang iyong order sa WhatsApp.",
+      "catalogDescription": "Tuklasin ang 17 na product line ng WIFIGATE: mga pribadong bahay, mga residential building sa tatlong laki, mga lugar na may mataas na seguridad, mga opisina, mga short stay, pangkalahatang gamit at mga roller shutter ng negosyo. Idagdag ang mga ito sa cart at ipadala ang iyong order sa WhatsApp.",
       "breadcrumb": "ang Breadcrumb",
       "productTitle": "Tindahan WIFIGATE",
       "cart": {
@@ -12542,7 +12542,7 @@
           "Küldje el a vendégeket és a kuriereket egy linket az irányokkal és az ideiglenes hozzáféréssel egy kattintással.",
           "Fizessen egyszer; az előfizetés opcionális."
         ],
-        "compatibility": "A WIFIGATE ALL támogatja a WIFIGATE 16 MB-os vezérlőt a hardver felülvizsgálatokon 16.0 és 16.1."
+        "compatibility": "A WIFIGATE ALL M támogatja a WIFIGATE 16 MB-os vezérlőt a hardver felülvizsgálatokon 16.0 és 16.1."
       },
       "rollerShutter": {
         "tag": "Üzleti roller zárók",
@@ -12566,7 +12566,7 @@
         "Egy app",
         "Minden bejáratod."
       ],
-      "products": "13 termék",
+      "products": "17 termék",
       "view": "Termékrészletek",
       "moreDetails": "További részletek",
       "addToCart": "Kosárba teszem",
@@ -12700,7 +12700,7 @@
       "subscription": "aláírás",
       "businessHeading": "Üzleti csomagok",
       "businessIntro": "A WIFIGATE For Business tervek több módot biztosítanak a WIFIGATE rendszerek ellenőrzésére és kezelésére, amelyeket már rendelkezik. A meglévő rendszerekhez hozzáadhat egy tervet.",
-      "businessNote": "WIFIGATE Sensitive area (SA / SL) nem kompatibilis ezzel: WIFIGATE For Business.",
+      "businessNote": "WIFIGATE Sensitive area (SS / SM / SL) nem kompatibilis ezzel: WIFIGATE For Business.",
       "hostTag": "Vendég hozzáférés automatizálás",
       "hostDescription": "Automatizált vendéglátás menedzsment minden foglalás: a hozzáférés a bejelentkezésnél kezdődik, és a csekketelésnél végződik, kulcsok és kódok nélkül.",
       "hostFeatures": [
@@ -12733,7 +12733,7 @@
         "események és automatizálás kezelése"
       ],
       "catalogTitle": "Áruház WIFIGATE | Intelligens beléptetővezérlők",
-      "catalogDescription": "Fedezze fel a WIFIGATE 13 termékcsaládját: családi házak, háromféle méretű lakóépületek, kiemelt biztonságú helyszínek, irodák, rövid távú szálláshelyek, általános felhasználás és üzleti redőnyök. Tegye őket a kosárba, és küldje el rendelését WhatsAppon.",
+      "catalogDescription": "Fedezze fel a WIFIGATE 17 termékcsaládját: családi házak, háromféle méretű lakóépületek, kiemelt biztonságú helyszínek, irodák, rövid távú szálláshelyek, általános felhasználás és üzleti redőnyök. Tegye őket a kosárba, és küldje el rendelését WhatsAppon.",
       "breadcrumb": "Navigációs útvonal",
       "productTitle": "Áruház WIFIGATE",
       "cart": {

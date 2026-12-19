@@ -407,6 +407,7 @@ test("Google founders can open the WFB deep link, page through results, and clea
     assert.equal(request.headers()["x-firebase-appcheck"], "browser-app-check");
     assert.equal(searchParams.get("limit"), "50");
     return route.fulfill({ json: cursor === null ? { items: [], nextCursor } : {
+      // A legacy code (WG, BU, WO) reads exactly as its current line.
       items: [{ systemId: "17825", productLine: "WG", hardwareType: "16.1",
         firmwareVersion: "W.12.26.4", mode: "prod", updatedAt: "2026-12-08T10:10:00Z",
         devicePublicKey: "must-never-appear" },
@@ -418,8 +419,14 @@ test("Google founders can open the WFB deep link, page through results, and clea
         systemId: String(17828 + index), productLine, hardwareType: "16.1",
         firmwareVersion: "W.12.26.9", mode: "dev", updatedAt: "2026-12-17T10:12:00Z",
       })),
-      // Lines the board cannot carry: Large lines before 16.1, 16.0 lines on 8.0.
-      ...[["BL", "16.0"], ["AL", "16.0"], ["WG", "8.0"], ["BU", "8.0"], ["WO", "8.0"]].map(([productLine, hardwareType], index) => ({
+      // The new S lines fit the 8 MB board; Roller shutter M needs 16 MB.
+      ...[["WS", "8.0"], ["AS", "8.0"], ["RM", "16.0"], ["AM", "16.0"]].map(([productLine, hardwareType], index) => ({
+        systemId: String(17860 + index), productLine, hardwareType,
+        firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-19T10:10:00Z",
+      })),
+      // Lines the board cannot carry: L lines before 16.1, M lines on 8.0
+      // (also under a legacy code).
+      ...[["BL", "16.0"], ["AL", "16.0"], ["WG", "8.0"], ["BU", "8.0"], ["WO", "8.0"], ["RM", "8.0"], ["BM", "8.0"]].map(([productLine, hardwareType], index) => ({
         systemId: String(17840 + index), productLine, hardwareType,
         firmwareVersion: "W.12.26.9", mode: "prod", updatedAt: "2026-12-17T10:13:00Z",
       })),
@@ -444,11 +451,11 @@ test("Google founders can open the WFB deep link, page through results, and clea
   const body = workstationField(page, "wfb-rows");
   await body.getByText("17825", { exact: true }).waitFor();
   assert.deepEqual(await body.getByRole("cell").allTextContents().then((cells) => cells.slice(0, 5)),
-    ["17825", "WIFIGATE ALL", "16.1", "W.12.26.4", "PROD"]);
+    ["17825", "ALL M", "16.1", "W.12.26.4", "PROD"]);
   assert.deepEqual(await body.getByRole("row").evaluateAll((rows) => rows.map((row) => row.cells[1].textContent)),
-    ["WIFIGATE ALL", "Small building", "Large building", "Work Large", "Roller shutter Large", "WIFIGATE ALL Large", "Work"],
-    "The WFB table identifies eligible Large lines and leaves out lines the board cannot carry");
-  for (const systemId of ["17840", "17841", "17842", "17843", "17844"])
+    ["ALL M", "Building S", "Building L", "Work L", "Roller shutter L", "ALL L", "Work S", "ALL S", "Roller shutter M", "ALL M", "Work M"],
+    "The WFB table names current lines, reads legacy codes as their line and leaves out lines the board cannot carry");
+  for (const systemId of ["17840", "17841", "17842", "17843", "17844", "17845", "17846"])
     assert.equal(await body.getByText(systemId, { exact: true }).count(), 0, `${systemId} is not eligible on its board`);
   assert.equal(await page.getByText("must-never-appear").count(), 0);
   assert.equal(await workstationField(page, "wfb-more").isVisible(), false);

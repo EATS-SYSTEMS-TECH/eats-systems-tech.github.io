@@ -270,7 +270,7 @@ export function updateSharedHeader($, data, locale, key) {
   $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=20261218stock1">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);
-  const cartVersion = '20261218stock1';
+  const cartVersion = '20261219lines1';
   $('body').append(`<script type="module" src="${prefix}js/site-cart.js?v=${cartVersion}"></script>`);
 }
 
