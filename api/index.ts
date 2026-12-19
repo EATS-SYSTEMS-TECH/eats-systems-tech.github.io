@@ -21,10 +21,7 @@ export {
 } from "./host/membership-invitations.js";
 export { adminRequest } from "./host/admin-request.js";
 export {
-  listMyReservations,
-  createReservation,
-  cancelReservation,
-  reservationPhoto,
+  adminReservationPhoto,
   adminListReservations,
   adminGetReservation,
   adminChangeReservationStatus,

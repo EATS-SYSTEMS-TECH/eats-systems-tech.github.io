@@ -1,8 +1,9 @@
 import { authenticatedRequest, profileApi, type FirebaseUser } from "../api.js";
 
-// WIFIGATE Reservations. Customer routes need any verified Google/Apple
-// account; the admin routes need the global WIFIGATE Admin with TOTP. The
-// backend checks both on every request.
+// The founders' WIFIGATE orders workspace (/dashboard/reservations/): shop
+// orders and the account reservations placed before the customer page was
+// removed (2026-12-19). Every route needs the global WIFIGATE Admin with TOTP;
+// the backend checks it on every request.
 export type ProductLine = "wifigate" | "wifigate-999" | "wifigate-roller-shutter";
 export type ReservationStatus =
   | "new"
@@ -39,20 +40,6 @@ export type ShopOrderItem = {
   stockPool?: "main" | "shutter";
 };
 export type ReservationSource = "shop" | "account";
-
-export type ReservationInput = {
-  items: { productLine: ProductLine; quantity: number }[];
-  contact: { fullName: string; phone: string; company: string | null };
-  address: {
-    country: string;
-    city: string;
-    street: string;
-    postalCode: string | null;
-  };
-  notes: string | null;
-  language: "he" | "en";
-  photos: { contentType: "image/jpeg"; data: string }[];
-};
 
 export type Reservation = {
   id: string;
@@ -91,45 +78,11 @@ export type ReservationSummary = Pick<
 
 const base = "/api/v1/product-reservations";
 
-export function listMyReservations(user: FirebaseUser) {
-  return authenticatedRequest<{ items: Reservation[]; productLines?: ProductLine[] }>(profileApi, user, {
-    method: "GET",
-    url: base,
-  });
-}
-
-export function createReservation(
-  user: FirebaseUser,
-  input: ReservationInput,
-  idempotencyKey: string,
-) {
-  return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
-    method: "POST",
-    url: base,
-    data: input,
-    // Up to three photos: allow the upload more time than a plain request.
-    timeout: 60_000,
-    headers: { "Idempotency-Key": idempotencyKey },
-  });
-}
-
-export function cancelReservation(user: FirebaseUser, id: string, version: number) {
-  return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
-    method: "POST",
-    url: `${base}/${encodeURIComponent(id)}/cancel`,
-    data: { version },
-  });
-}
-
-export function reservationPhoto(
-  user: FirebaseUser,
-  id: string,
-  index: number,
-  admin = false,
-) {
+// Founders only: one photo attached to an existing account reservation.
+export function adminReservationPhoto(user: FirebaseUser, id: string, index: number) {
   return authenticatedRequest<Blob>(profileApi, user, {
     method: "GET",
-    url: `${base}${admin ? "/admin" : ""}/${encodeURIComponent(id)}/photos/${index}`,
+    url: `${base}/admin/${encodeURIComponent(id)}/photos/${index}`,
     responseType: "blob",
   });
 }

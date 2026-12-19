@@ -154,7 +154,6 @@ const pages = [
   { name: "home", url: "/index.html", state: { signedIn: false }, ready: "main" },
   { name: "products", url: "/dashboard/", state: { enrolled: true, verified: true }, ready: ".product-tile" },
   { name: "host", url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])" },
-  { name: "reservations", url: "/reservations/", state: { signedIn: false }, ready: "#reservations-sign-in" },
   { name: "pay point", url: "/pay/point/", state: { signedIn: false }, ready: "#pay-point" },
   { name: "invitation", url: "/wifigate-link/", state: { signedIn: false }, ready: "#page-title", locales: ["en", "ar", "ja"] },
   // An invalid invitation shows no control in main: the skip link still lands there.
@@ -186,7 +185,6 @@ test("workspaces: the button never covers the footer links at the end of the pag
   const footers = [
     { url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])", links: ".portal-legal a" },
     { url: "/dashboard/", state: { enrolled: true, verified: true }, ready: ".product-tile", links: ".portal-a11y-footer a" },
-    { url: "/reservations/", state: { signedIn: false }, ready: "#reservations-sign-in", links: ".portal-a11y-footer a" },
   ];
   for (const { url, state, ready, links } of footers)
     for (const code of ["en", "he"])
@@ -288,7 +286,6 @@ test("every page: the button never covers a focused control on a small phone", a
     { url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])" },
     { url: "/dashboard/pay/", state: { pay: "active", enrolled: true, verified: true }, ready: "main" },
     { url: "/dashboard/manager/", state: { enrolled: true, verified: true }, ready: ".manager-retry, .manager-view:not([hidden])" },
-    { url: "/reservations/", state: { signedIn: false }, ready: "#reservations-sign-in" },
   ];
   for (const viewport of [{ width: 320, height: 640 }, { width: 375, height: 667 }, { width: 390, height: 844 }])
     for (const { url, state, ready } of list) {

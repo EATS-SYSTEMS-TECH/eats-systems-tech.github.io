@@ -1,12 +1,12 @@
-// The WIFIGATE shop cart, kept in one first-party cookie so the shop, the cart
-// drawer and /reservations/ share it. It holds product ids and quantities only:
+// The WIFIGATE shop cart, kept in one first-party cookie so the shop pages and
+// the cart drawer share it. It holds product ids and quantities only:
 // no prices, names or account data. Strictly necessary for the cart, so it does
 // not wait for analytics consent; see the Cookie Policy.
 export const CART_COOKIE = "wifigate_cart";
 const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 
-// Controllers can be reserved through /reservations/; subscriptions are passed
-// to the team with the reservation.
+// The cart is ordered through the shop's WhatsApp checkout (js/site-cart.js);
+// subscriptions are passed to the team with the order.
 // A controller ordered with 433.92MHz remote support is the same product with
 // an "-rf" id: the cart marks it with an asterisk and a note on the item.
 // Neither the offline line nor a sold-out product has a remote variant.

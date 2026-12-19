@@ -1,4 +1,4 @@
-// Workspaces (the dashboards, /reservations/ and the Pay point) choose English
+// Workspaces (the dashboards and the Pay point) choose English
 // or Hebrew at run time and set <html lang> from their module script. The
 // shared accessibility menu (js/accessibility.js) and the links to the
 // accessibility statement follow <html lang>: this script keeps the links

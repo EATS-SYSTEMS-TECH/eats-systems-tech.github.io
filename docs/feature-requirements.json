@@ -367,11 +367,11 @@
     {
       "id": "WEB-14",
       "area": "Reservations",
-      "name": "Use the reservations browser workspace",
-      "outcome": "An authorized user can open the reservations workspace and inspect role-appropriate reservation information.",
-      "flow": "Open the reservations route from an authorized entry, review available reservations, and use permitted administration controls.",
+      "name": "Use the founders reservations workspace",
+      "outcome": "A WIFIGATE Founder can open the reservations workspace on /dashboard/reservations/ and inspect shop orders and existing account reservations.",
+      "flow": "Open /dashboard/reservations/ from the Founder navigation, review the orders, and use permitted administration controls. The customer page /reservations/ was removed on 2026-12-19 and redirects to /shop/.",
       "criteria": [
-        "The reservations page loads its dedicated workspace bundle.",
+        "The founders reservations page loads the shared dashboard bundle.",
         "Reservation information follows the selected language and available access.",
         "Administration controls are limited to authorized users.",
         "An unavailable service is reported rather than displayed as confirmed data."
@@ -380,7 +380,6 @@
       "integrations": "Reservations product API and platform session.",
       "regression": "Routing, language, authorization and data loading affect the same workspace.",
       "sources": [
-        "js/reservations-page.js",
         "js/reservations-admin.js",
         "api/reservations/product-reservations.ts",
         "scripts/reservations-browser.test.mjs"

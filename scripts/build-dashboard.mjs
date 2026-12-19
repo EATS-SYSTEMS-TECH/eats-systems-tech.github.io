@@ -5,7 +5,6 @@ import { renderDashboardLoading, withoutDashboardLoading } from "./lib/dashboard
 import {
   dashboardBundle,
   pickerBundle,
-  reservationsBundle,
   payPointBundle,
   shop3dBundle,
   hostPage,
@@ -16,7 +15,6 @@ import {
 await Promise.all([
   build(dashboardBundle),
   build(pickerBundle),
-  build(reservationsBundle),
   build(payPointBundle),
   build(shop3dBundle),
 ]);

@@ -4,8 +4,8 @@ import { initializeSiteAppCheck } from "./site-app-check.js";
 let auth;
 let authApi;
 let initialization;
-// Where a sign-in is kept ("Remember me on this device" on /login/ and
-// /reservations/, cookie policy section 3): by default only for this tab
+// Where a sign-in is kept ("Remember me on this device" on /login/, cookie
+// policy section 3): by default only for this tab
 // (session storage), until sign-out or closing the tab; when the person asks
 // to be remembered, in local storage until sign-out or clearing site data. The
 // choice is made at sign-in. A page load never moves a signed-in account

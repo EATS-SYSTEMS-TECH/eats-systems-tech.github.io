@@ -7,7 +7,7 @@ import {
   adminChangeReservationStatus,
   adminGetInventory,
   adminUpdateInventory,
-  reservationPhoto,
+  adminReservationPhoto,
 } from "./api/index.js";
 import { cartProduct } from "./cart-cookie.js";
 import {
@@ -337,7 +337,7 @@ export function createReservationsAdmin({ root, user, language }) {
   async function loadPhotos(gallery, reservation) {
     for (let index = 0; index < reservation.photoCount; index++) {
       try {
-        const blob = await reservationPhoto(user, reservation.id, index, true);
+        const blob = await adminReservationPhoto(user, reservation.id, index);
         if (!gallery.isConnected || closed) return;
         const url = URL.createObjectURL(blob);
         photoUrls.add(url);

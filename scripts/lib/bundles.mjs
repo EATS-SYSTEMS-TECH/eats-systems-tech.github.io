@@ -71,15 +71,6 @@ export const pickerBundle = {
   logOverride: { "commonjs-variable-in-esm": "silent" },
 };
 
-// js/reservations.bundle.js: the WIFIGATE Reservations page (/reservations/),
-// open to every signed-in WIFIGATE account.
-export const reservationsBundle = {
-  ...common,
-  entryPoints: ["js/reservations-page.js"],
-  outfile: "js/reservations.bundle.js",
-  plugins: [publicHostConfig("./host-api-config.js")],
-};
-
 export const payPointBundle = {
   ...common,
   entryPoints: ["js/pay-point.js"],

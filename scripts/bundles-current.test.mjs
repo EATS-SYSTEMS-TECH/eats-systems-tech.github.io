@@ -14,7 +14,6 @@ import {
   apiBundle,
   dashboardBundle,
   pickerBundle,
-  reservationsBundle,
   payPointBundle,
   shop3dBundle,
   pickerPages,
@@ -26,7 +25,7 @@ import {
 // A Windows checkout may hold the committed files with CRLF line endings.
 const text = (value) => value.replace(/\r\n/g, "\n");
 
-for (const options of [apiBundle, dashboardBundle, pickerBundle, reservationsBundle, payPointBundle, shop3dBundle])
+for (const options of [apiBundle, dashboardBundle, pickerBundle, payPointBundle, shop3dBundle])
   test(`${options.outfile} matches its sources`, async () => {
     const result = await build({ ...options, write: false });
     assert.equal(result.outputFiles.length, 1);
@@ -85,7 +84,7 @@ test("a rebuilt bundle is loaded under a new version on every page", async () =>
       return null;
     }
   };
-  for (const { outfile } of [dashboardBundle, pickerBundle, reservationsBundle, payPointBundle, shop3dBundle]) {
+  for (const { outfile } of [dashboardBundle, pickerBundle, payPointBundle, shop3dBundle]) {
     const before = git("show", `HEAD:${outfile}`);
     if (before === null) continue;
     const now = await readFile(path.join(root, outfile), "utf8");

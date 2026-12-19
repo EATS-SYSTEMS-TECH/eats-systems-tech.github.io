@@ -1,5 +1,5 @@
-// "Remember me on this device" on /login/ and /reservations/
-// (js/host-login.js, js/reservations-page.js, js/site-auth.js). Unchecked, a
+// "Remember me on this device" on /login/ (js/host-login.js,
+// js/site-auth.js). Unchecked, a
 // sign-in is kept in session storage (until the tab closes); checked, in local
 // storage. Page loads never choose: Auth starts with session storage first,
 // so a restored account stays where it was saved. A redirect sign-in carries
@@ -150,30 +150,6 @@ test("going back from an abandoned redirect forgets the choice", async (t) => {
   }, REMEMBER_KEY);
   assert.equal(await page.evaluate((key) => sessionStorage.getItem(key), REMEMBER_KEY), null);
   assert.deepEqual(fixture.errors, []);
-});
-
-test("the /reservations/ sign-in offers the same choice", async (t) => {
-  const { origin, browser } = await startSite(t);
-  for (const remember of [false, true]) {
-    await t.test(remember ? "remembered" : "tab only", async (t) => {
-      const fixture = await scenario(browser, { signedIn: false });
-      t.after(() => fixture.context.close());
-      const { page, calls } = fixture;
-      await page.goto(origin + "/reservations/");
-      const box = page.getByRole("checkbox", { name: "Remember me on this device" });
-      await box.waitFor();
-      assert.equal(await box.isChecked(), false);
-      if (remember) await box.check();
-      await page.locator('#reservations-sign-in [data-provider="google"]').click();
-      for (let wait = 0; !calls.includes("signin"); wait++) {
-        assert.ok(wait < 100, "the sign-in completes");
-        await page.waitForTimeout(50);
-      }
-      assert.deepEqual(choices(calls), [remember ? "local" : "session"]);
-      for (const start of starts(calls)) assert.deepEqual(start, ORDER);
-      assert.deepEqual(fixture.errors, []);
-    });
-  }
 });
 
 const pagePath = (code) => (code === "en" ? "" : `/${code.toLowerCase()}`) + "/login/";
