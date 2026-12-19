@@ -37,7 +37,7 @@ changes as part of it.
 
 ## Git workflow (owner decisions, consolidated 2026-12-18)
 
-The owner's Git rules for the five WIFIGATE repositories are kept in one place:
+The owner's Git rules for the six WIFIGATE repositories are kept in one place:
 the "Git workflow" section of `C:\wifigate_mobile\AGENTS.md` and the
 step-by-step guide `C:\wifigate_mobile\docs\WIFIGATE_GIT_SYNC.html` (GitHub:
 `EATS-SYSTEMS-TECH/wifigate_mobile`, branch `develop`). They take precedence
