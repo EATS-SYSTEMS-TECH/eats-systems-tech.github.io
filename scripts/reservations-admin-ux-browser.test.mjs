@@ -162,7 +162,7 @@ const inventoryRecord = (version, stock, extra = {}) => ({
   updatedBy: version ? "founder@example.test" : null, ...extra,
 });
 
-test("Founders set the board inventory, a stale save reloads it and shop orders show their boards", async t => {
+test("Founders set the board and roller shutter inventories, a stale save reloads them and shop orders show their pools", async t => {
   const { browser, origin } = await startSite(t);
   const { page, context, errors } = await scenario(browser, { ...founder, viewport: { width: 390, height: 900 } });
   t.after(() => context.close());
@@ -175,7 +175,8 @@ test("Founders set the board inventory, a stale save reloads it and shop orders 
     ...shopOrder, version: 1, contact: null, address: null, notes: null, customerNote: null, adminNote: null,
     trackingNumber: null, history: [{ status: "new", at: shopOrder.createdAt, by: "customer" }],
     nextStatuses: ["contacted", "confirmed", "cancelled"],
-    items: [{ ...shopOrder.items[0], allocation: { "8.0": 2 } }, { ...shopOrder.items[1], allocation: { "16.1": 1 } }],
+    items: [{ ...shopOrder.items[0], allocation: { "8.0": 2 } }, { ...shopOrder.items[1], allocation: { "16.1": 1 } },
+      { product: "wifigate-roller-shutter", quantity: 1, allocation: { "16.0": 1 }, stockPool: "shutter" }],
   };
   await context.route("**" + base + "**", async route => {
     const req = route.request(), path = new URL(req.url()).pathname;
@@ -190,49 +191,68 @@ test("Founders set the board inventory, a stale save reloads it and shop orders 
       puts.push(body);
       if (heldPut) await heldPut.promise;
       if (body.version !== stored.version) return route.fulfill({ status: 409, json: { error: { code: "VERSION_CONFLICT" } } });
-      stored = inventoryRecord(stored.version + 1, body.stock);
+      // A body without shutterStock keeps the stored roller shutter counts.
+      stored = inventoryRecord(stored.version + 1, body.stock, { shutterStock: body.shutterStock ?? stored.shutterStock });
       return route.fulfill({ json: { inventory: stored } });
     }
     if (path === base + "/" + shopOrder.id + "/status") {
       Object.assign(detail, { status: req.postDataJSON().status, version: 2, nextStatuses: [] });
-      stored = inventoryRecord(stored.version + 1, { ...stored.stock, "8.0": stored.stock["8.0"] + 2 });
+      stored = inventoryRecord(stored.version + 1, { ...stored.stock, "8.0": stored.stock["8.0"] + 2 },
+        { shutterStock: { ...stored.shutterStock, "16.0": stored.shutterStock["16.0"] + 1 } });
       return route.fulfill({ json: { reservation: detail } });
     }
     return route.fulfill({ json: { reservation: detail } });
   });
   await page.goto(origin + "/dashboard/reservations/?lang=en");
   const panel = page.locator(".inventory-panel");
-  const inputs = panel.locator("input[type=number]");
+  const inputs = panel.locator('[data-pool="main"] input[type=number]');
+  const shutterInputs = panel.locator('[data-pool="shutter"] input[type=number]');
+  const values = locator => locator.evaluateAll(nodes => nodes.map(node => node.value));
   const save = panel.locator(".order-save");
   const status = panel.locator(".reservation-status");
   await panel.getByText("Inventory is not set yet — the shop shows its fixed availability.").waitFor();
   assert.equal(await panel.locator("h2").textContent(), "Hardware inventory");
-  assert.deepEqual(await panel.locator("label bdi").allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
-  assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.value)), ["0", "0", "0"]);
+  assert.deepEqual(await panel.locator('[data-pool="main"] label bdi').allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
+  assert.deepEqual(await panel.locator('[data-pool="shutter"] label bdi').allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
+  assert.equal(await panel.locator('[data-pool="shutter"] legend').textContent(), "Roller shutter inventory");
+  assert.match(await panel.locator(".inventory-hint").textContent(),
+    /Roller shutter products \(Roller shutter, Roller shutter Large\) use only the roller shutter inventory; all other products use only the hardware inventory\./);
+  assert.deepEqual(await shutterInputs.evaluateAll(nodes => nodes.map(node => [node.name, node.min, node.max, node.step, node.required])), [
+    ["shutter-stock-8.0", "0", "100000", "1", true], ["shutter-stock-16.0", "0", "100000", "1", true], ["shutter-stock-16.1", "0", "100000", "1", true]]);
+  // A document saved before the roller shutter pool has no shutterStock: zeros.
+  assert.deepEqual(await values(inputs), ["0", "0", "0"]);
+  assert.deepEqual(await values(shutterInputs), ["0", "0", "0"]);
   assert.ok(await panel.locator(".inventory-updated").isHidden());
 
   // The first save creates the document (version 0) and disables the form while it runs.
   heldPut = Promise.withResolvers();
   for (const [index, value] of ["5", "3", "1"].entries()) await inputs.nth(index).fill(value);
+  await shutterInputs.nth(1).fill("2");
   await save.click();
   await page.waitForFunction(() => document.querySelector(".inventory-panel .order-save").disabled);
   assert.ok(await inputs.first().isDisabled());
+  assert.ok(await shutterInputs.first().isDisabled());
   heldPut.resolve();
   heldPut = undefined;
   await status.filter({ hasText: "Inventory saved." }).waitFor();
-  assert.deepEqual(puts[0], { version: 0, stock: { "8.0": 5, "16.0": 3, "16.1": 1 } });
+  assert.deepEqual(puts[0], {
+    version: 0, stock: { "8.0": 5, "16.0": 3, "16.1": 1 }, shutterStock: { "8.0": 0, "16.0": 2, "16.1": 0 },
+  });
+  assert.deepEqual(await values(shutterInputs), ["0", "2", "0"]);
   assert.ok(await panel.locator(".inventory-note").isHidden());
   assert.match(await panel.locator(".inventory-updated").textContent(), /^Updated .+ by founder@example\.test$/);
   assert.equal(await save.textContent(), "Save inventory");
 
   // A shop order took a board meanwhile: the stale save reloads the server counts.
-  stored = inventoryRecord(2, { "8.0": 4, "16.0": 3, "16.1": 1 });
+  stored = inventoryRecord(2, { "8.0": 4, "16.0": 3, "16.1": 1 }, { shutterStock: { "8.0": 0, "16.0": 1, "16.1": 0 } });
   await inputs.first().fill("9");
+  await shutterInputs.last().fill("7");
   await save.click();
   await status.filter({ hasText: "The inventory changed in the meantime." }).waitFor();
   assert.equal(puts.at(-1).version, 1);
   assert.equal(await status.getAttribute("data-tone"), "error");
-  assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.value)), ["4", "3", "1"]);
+  assert.deepEqual(await values(inputs), ["4", "3", "1"]);
+  assert.deepEqual(await values(shutterInputs), ["0", "1", "0"]);
   assert.ok(await save.isEnabled());
 
   // Shop orders: source badge, cart names with RF, no contact fields.
@@ -245,7 +265,9 @@ test("Founders set the board inventory, a stale save reloads it and shop orders 
   const drawer = page.locator(".order-drawer");
   await drawer.locator(".order-save").waitFor();
   assert.equal(await drawer.locator(".order-party strong").textContent(), "Contact details are in the WhatsApp chat");
-  assert.deepEqual(await drawer.locator(".order-allocation bdi").allTextContents(), ["HW 8.0 × 2", "HW 16.1 × 1"]);
+  assert.deepEqual(await drawer.locator(".order-allocation bdi").allTextContents(), ["HW 8.0 × 2", "HW 16.1 × 1", "HW 16.0 × 1"]);
+  assert.deepEqual(await drawer.locator(".order-allocation").evaluateAll(nodes => nodes.map(node => [node.dataset.pool, node.firstChild.textContent])),
+    [["main", "From boards · "], ["main", "From boards · "], ["shutter", "From roller shutter inventory · "]]);
   assert.equal(await drawer.locator(".reservations-admin-photos").count(), 0);
   assert.ok(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
 
@@ -255,6 +277,7 @@ test("Founders set the board inventory, a stale save reloads it and shop orders 
   await drawer.locator(".order-save").click();
   await drawer.locator('[data-tone="success"]').waitFor();
   await page.waitForFunction(() => document.querySelector('.inventory-panel input[name="stock-8.0"]').value === "6");
+  assert.equal(await page.locator('.inventory-panel input[name="shutter-stock-16.0"]').inputValue(), "2");
   assert.ok(gets > before);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
@@ -267,6 +290,7 @@ test("Founders set the board inventory, a stale save reloads it and shop orders 
   await page.waitForFunction(() => document.querySelector(".inventory-panel .reservation-status")?.dataset.tone === "error");
   assert.ok(gets > failedBefore);
   assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(node => node.disabled)), [false, false, false]);
+  assert.deepEqual(await shutterInputs.evaluateAll(nodes => nodes.map(node => node.disabled)), [false, false, false]);
   assert.ok(await save.isEnabled());
   assert.equal(await inputs.first().inputValue(), "6");
   assert.deepEqual(errors, []);

@@ -171,21 +171,30 @@ export function createReservationsAdmin({ root, user, language }) {
 
   // Hardware inventory: the shop shows OUT OF STOCK from these counts, and
   // each shop order takes its boards from them (a cancelled order returns them).
+  // Roller shutters draw only from their own pool (shutterStock); every other
+  // product draws only from the hardware pool (stock).
   let stockVersion = 0;
   // Set once an inventory version is shown: a failed refresh keeps it editable.
   let stockLoaded = false;
   let stockGeneration = 0;
   let stockSaving = false;
   let stockDirty = false;
-  const stockInputs = boards.map(board => element("input", {
-    type: "number", name: "stock-" + board, inputmode: "numeric", min: "0", max: "100000", step: "1",
+  const boardInputs = prefix => boards.map(board => element("input", {
+    type: "number", name: prefix + board, inputmode: "numeric", min: "0", max: "100000", step: "1",
     dir: "ltr", required: true, disabled: true, oninput: () => { stockDirty = true; },
   }));
+  const stockInputs = boardInputs("stock-");
+  const shutterInputs = boardInputs("shutter-stock-");
+  const stockGroup = (pool, legend, inputs) => element("fieldset", { className: "inventory-group", "data-pool": pool },
+    element("legend", { text: legend }),
+    element("div", { className: "inventory-fields" }, ...boards.map((board, index) =>
+      element("label", {}, element("bdi", { dir: "ltr", text: "HW " + board }), inputs[index]))));
   const stockSaveLabel = () => [icon("check"), text("שמירת מלאי", "Save inventory")];
   const stockSave = element("button", { type: "submit", className: "order-save", disabled: true }, ...stockSaveLabel());
   const stockForm = element("form", { className: "inventory-form" },
-    element("div", { className: "inventory-fields" }, ...boards.map((board, index) =>
-      element("label", {}, element("bdi", { dir: "ltr", text: "HW " + board }), stockInputs[index]))),
+    element("div", { className: "inventory-groups" },
+      stockGroup("main", text("כל המוצרים מלבד תריסי גלילה", "All products except roller shutters"), stockInputs),
+      stockGroup("shutter", text("מלאי תריסי גלילה", "Roller shutter inventory"), shutterInputs)),
     stockSave);
   const stockStatus = notice();
   const stockNote = element("p", {
@@ -199,7 +208,9 @@ export function createReservationsAdmin({ root, user, language }) {
     element("div", { className: "inventory-body" },
       element("p", { className: "inventory-hint", text: text(
         "החנות מסמנת מוצרים שאזלו מהמלאי לפי הכמויות האלה, והזמנות מהחנות מורידות מהן.",
-        "The shop marks products as out of stock from these counts, and shop orders deduct from them.") }),
+        "The shop marks products as out of stock from these counts, and shop orders deduct from them.") + " " + text(
+        "מוצרי תריסי הגלילה (Roller shutter ו-Roller shutter Large) לוקחים רק ממלאי תריסי הגלילה; כל שאר המוצרים לוקחים רק ממלאי החומרה.",
+        "Roller shutter products (Roller shutter, Roller shutter Large) use only the roller shutter inventory; all other products use only the hardware inventory.") }),
       stockNote, stockForm, stockUpdated),
     stockStatus);
 
@@ -458,8 +469,11 @@ export function createReservationsAdmin({ root, user, language }) {
       return element("div", { className: "order-product" }, image,
         element("div", {}, element("strong", { dir: "ltr", text: itemName(item) }),
           element("small", { text: text("כמות", "Quantity") + " · " + format(item.quantity) }),
-          allocationText(item.allocation) ? element("small", { className: "order-allocation" },
-            text("מלוחות", "From boards") + " · ", element("bdi", { dir: "ltr", text: allocationText(item.allocation) })) : null));
+          allocationText(item.allocation) ? element("small", {
+            className: "order-allocation", "data-pool": item.stockPool === "shutter" ? "shutter" : "main",
+          },
+          (item.stockPool === "shutter" ? text("ממלאי תריסי הגלילה", "From roller shutter inventory") : text("מלוחות", "From boards")) + " · ",
+          element("bdi", { dir: "ltr", text: allocationText(item.allocation) })) : null));
     });
     const children = [
       reservation.erased ? element("p", { className: "reservations-admin-erased", text: t("erased") }) : null,
@@ -519,14 +533,18 @@ export function createReservationsAdmin({ root, user, language }) {
   }
 
   function setStockBusy(busy) {
-    for (const control of [...stockInputs, stockSave]) control.disabled = busy;
+    for (const control of [...stockInputs, ...shutterInputs, stockSave]) control.disabled = busy;
   }
 
   function renderInventory(current) {
     stockVersion = current.version;
     stockLoaded = true;
     stockDirty = false;
-    boards.forEach((board, index) => { stockInputs[index].value = String(current.stock[board] ?? 0); });
+    boards.forEach((board, index) => {
+      stockInputs[index].value = String(current.stock[board] ?? 0);
+      // A server without the roller shutter pool, or a document saved before it, means zero.
+      shutterInputs[index].value = String(current.shutterStock?.[board] ?? 0);
+    });
     stockForm.hidden = false;
     stockNote.hidden = current.configured;
     stockUpdated.hidden = !current.updatedAt;
@@ -575,14 +593,16 @@ export function createReservationsAdmin({ root, user, language }) {
   stockForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (stockSaving || closed) return;
-    const stock = Object.fromEntries(boards.map((board, index) => [board, Number(stockInputs[index].value)]));
+    const boardCounts = inputs => Object.fromEntries(boards.map((board, index) => [board, Number(inputs[index].value)]));
+    const stock = boardCounts(stockInputs);
+    const shutterStock = boardCounts(shutterInputs);
     const request = ++stockGeneration;
     stockSaving = true;
     setStockBusy(true);
     stockSave.textContent = t("saving");
     message(stockStatus, "");
     try {
-      const { inventory: current } = await adminUpdateInventory(user, { version: stockVersion, stock });
+      const { inventory: current } = await adminUpdateInventory(user, { version: stockVersion, stock, shutterStock });
       if (closed || request !== stockGeneration) return;
       stockSaving = false;
       renderInventory(current);

@@ -16,10 +16,13 @@ export type ReservationStatus =
 // count per board; the backend allocates each shop order across them.
 export type HardwareBoard = "8.0" | "16.0" | "16.1";
 export type BoardStock = Record<HardwareBoard, number>;
+// Roller shutters draw only from shutterStock; every other product draws only
+// from stock. A server or document without shutterStock means all zeros.
 export type ProductInventory = {
   configured: boolean;
   version: number;
   stock: BoardStock;
+  shutterStock?: BoardStock;
   updatedAt: string | null;
   updatedBy: string | null;
 };
@@ -32,6 +35,8 @@ export type ShopOrderItem = {
   product: string;
   quantity: number;
   allocation?: Partial<BoardStock> | null;
+  // "shutter" when the allocation came from shutterStock; absent means stock.
+  stockPool?: "main" | "shutter";
 };
 export type ReservationSource = "shop" | "account";
 
@@ -183,7 +188,7 @@ export function adminGetInventory(user: FirebaseUser) {
 
 export function adminUpdateInventory(
   user: FirebaseUser,
-  input: { version: number; stock: BoardStock },
+  input: { version: number; stock: BoardStock; shutterStock?: BoardStock },
 ) {
   return authenticatedRequest<{ inventory: ProductInventory }>(profileApi, user, {
     method: "PUT",

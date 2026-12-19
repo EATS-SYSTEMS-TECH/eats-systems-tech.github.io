@@ -412,6 +412,24 @@
   border: 0;
   min-width: 0;
 }
+.reservations-admin .inventory-groups {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.founder-workspace .reservations-admin .inventory-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.founder-workspace .reservations-admin .inventory-group legend {
+  margin: 0 0 7px;
+  padding: 0;
+  font: 650 12px Manrope, Arial, sans-serif;
+  color: var(--sub);
+}
+.founder-workspace .reservations-admin .inventory-group[data-pool="shutter"] legend { color: var(--ink); }
 .reservations-admin .inventory-fields {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
