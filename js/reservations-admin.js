@@ -405,7 +405,7 @@ export function createReservationsAdmin({ root, user, language }) {
       element("div", { className: "order-fields" },
         element("label", {}, text("סטטוס ההזמנה", "Reservation status"), statusSelect),
         element("label", {}, t("trackingNumber"), tracking)),
-      element("label", {}, t("customerNote"), customerNote, element("small", { text: t("customerNoteHint") })),
+      element("label", {}, t("customerNote"), customerNote),
       element("label", {}, text("הערה פנימית למייסדים", "Internal note for Founders"), adminNote,
         element("small", { text: t("adminNoteHint") })),
       timeline, save, result);
