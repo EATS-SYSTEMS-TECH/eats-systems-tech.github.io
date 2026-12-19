@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Başlarken",
       "QR kodla bağlanma",
-      "Misafir davet etme",
+      "Erişim geçmişini görüntüleme",
       "Giriş noktasını açma",
       "RF kumanda tanıtma",
       "Erişim modlarını ayarlama",

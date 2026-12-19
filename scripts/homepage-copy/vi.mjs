@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Bắt đầu sử dụng",
       "Kết nối bằng mã QR",
-      "Mời khách",
+      "Xem lịch sử ra vào",
       "Mở một điểm ra vào",
       "Học mã remote RF",
       "Cài đặt chế độ ra vào",

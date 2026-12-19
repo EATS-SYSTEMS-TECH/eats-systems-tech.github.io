@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Aan de slag",
       "Verbinden met een QR-code",
-      "Een gast uitnodigen",
+      "De toegangsgeschiedenis bekijken",
       "Een ingang openen",
       "Een RF-afstandsbediening inleren",
       "Toegangsmodi instellen",

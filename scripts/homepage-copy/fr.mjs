@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Premiers pas",
       "Se connecter avec un code QR",
-      "Inviter un visiteur",
+      "Consulter l'historique des accès",
       "Ouvrir un point d'accès",
       "Enregistrer une télécommande RF",
       "Configurer les modes d'accès",

@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Első lépések",
       "Csatlakozás QR-kóddal",
-      "Vendég meghívása",
+      "Hozzáférési előzmények megtekintése",
       "Bejárat nyitása",
       "RF-távirányító betanítása",
       "Hozzáférési módok beállítása",

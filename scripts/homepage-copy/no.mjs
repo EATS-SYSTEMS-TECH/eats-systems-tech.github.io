@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Kom i gang",
       "Koble til med QR-kode",
-      "Inviter en gjest",
+      "Se tilgangsloggen",
       "Åpne en inngang",
       "Lær inn en RF-fjernkontroll",
       "Konfigurer tilgangsmoduser",

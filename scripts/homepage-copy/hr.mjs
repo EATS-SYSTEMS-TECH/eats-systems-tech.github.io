@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Prvi koraci",
       "Povezivanje QR kodom",
-      "Pozivnica za gosta",
+      "Pregledavanje povijesti pristupa",
       "Otvaranje ulaza",
       "Uparivanje RF daljinskog upravljača",
       "Postavljanje načina pristupa",

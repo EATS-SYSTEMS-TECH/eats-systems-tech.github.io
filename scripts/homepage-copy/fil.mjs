@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Pagsisimula",
       "Pagkonekta gamit ang QR code",
-      "Pag-imbita ng bisita",
+      "Pagtingin sa kasaysayan ng pag-access",
       "Pagbukas ng pasukan",
       "Pagrehistro ng RF remote",
       "Pag-set up ng mga access mode",

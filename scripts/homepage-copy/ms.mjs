@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Bermula",
       "Sambung dengan kod QR",
-      "Jemput tetamu",
+      "Lihat sejarah akses",
       "Buka titik masuk",
       "Daftar alat kawalan jauh RF",
       "Tetapkan mod akses",

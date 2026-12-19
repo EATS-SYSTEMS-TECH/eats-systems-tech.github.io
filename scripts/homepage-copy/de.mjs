@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Erste Schritte",
       "Mit QR-Code verbinden",
-      "Gast einladen",
+      "Zutrittshistorie ansehen",
       "Eingang öffnen",
       "Funk-Handsender einlernen",
       "Zutrittsmodi konfigurieren",

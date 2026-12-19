@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Primii pași",
       "Conectare prin cod QR",
-      "Invitarea unui oaspete",
+      "Vizualizarea istoricului de acces",
       "Deschiderea unui punct de acces",
       "Învățarea unei telecomenzi RF",
       "Configurarea modurilor de acces",

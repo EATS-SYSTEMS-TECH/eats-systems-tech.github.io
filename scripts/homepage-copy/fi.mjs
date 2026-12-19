@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Aloittaminen",
       "Yhdistä QR-koodilla",
-      "Kutsu vieras",
+      "Katso käyttöhistoria",
       "Avaa kulkupiste",
       "Ohjelmoi RF-kaukosäädin",
       "Määritä kulkutilat",
