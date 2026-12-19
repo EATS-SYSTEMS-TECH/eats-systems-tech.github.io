@@ -88,7 +88,7 @@ const LINES = {
       limits: ["20 admins", "5,000 users", "Unlimited guests"],
       localOpening: true,
       benefits: ["Auto Open lets you enter automatically with your phone in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Invite new residents in the app."] },
-    sensitiveArea: { tag: "For restricted rooms", headline: "For sensitive facilities or areas with heightened security requirements.",
+    sensitiveArea: { tag: "For high-security sites", headline: "For sensitive facilities or areas with heightened security requirements.",
       audience: "You decide who can enter. The log shows who opened the entrance and whose access was denied. The system runs locally over Bluetooth, with encrypted access even without a network connection.",
       limits: ["20 admins", "950 users", "Unlimited guests"],
       benefits: [
@@ -151,7 +151,7 @@ const LINES = {
       limits: ["20 מנהלים", "5,000 משתמשים", "אורחים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
-    sensitiveArea: { tag: "לחדרים מוגבלי גישה", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
+    sensitiveArea: { tag: "לאתרים בדרישות אבטחה גבוהות", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
       showHeadlineInCatalog: true,
       audience: "אתם מחליטים מי נכנס, והיומן מראה מי פתח ומי נדחה. מערכת מקומית, מאובטחת ומוצפנת, שעובדת ב־Bluetooth גם בלי רשת.",
       limits: ["20 מנהלים", "950 משתמשים", "אורחים ללא הגבלה"],
@@ -215,7 +215,7 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared garages", "And more…"],
     managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore 13 WIFIGATE models for private homes, residential buildings in three sizes, restricted rooms, offices, short stays, general use and business roller shutters. Order available models via WhatsApp.",
+    catalogDescription: "Explore 13 WIFIGATE models for private homes, residential buildings in three sizes, high-security sites, offices, short stays, general use and business roller shutters. Order available models via WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
@@ -253,7 +253,7 @@ const COPY = {
       "ניהול אירועים ואוטומציות",
     ],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים 13 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לחדרים מוגבלי גישה, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
+    catalogDescription: "מגלים 13 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לאתרים בדרישות אבטחה גבוהות, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
   },
 };
 

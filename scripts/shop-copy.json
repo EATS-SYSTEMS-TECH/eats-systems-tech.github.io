@@ -50,7 +50,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Para habitaciones restringidas",
+        "tag": "Para instalaciones de alta seguridad",
         "headline": "Para instalaciones sensibles o áreas con requisitos de seguridad elevados.",
         "audience": "Decide quién puede entrar. El log muestra quién abrió la entrada y cuyo acceso fue rechazado. El sistema funciona localmente a través de Bluetooth, con acceso cifrado incluso sin una conexión de red.",
         "benefits": [
@@ -301,7 +301,7 @@
         "Gestión de eventos y automatizaciones"
       ],
       "catalogTitle": "Tienda WIFIGATE | Controladores de acceso inteligentes",
-      "catalogDescription": "Descubre las 13 líneas de productos WIFIGATE: viviendas particulares, edificios residenciales en tres tamaños, salas de acceso restringido, oficinas, alojamientos de corta estancia, uso general y persianas enrollables para negocios. Añádelas al carrito y envía tu pedido por WhatsApp.",
+      "catalogDescription": "Descubre las 13 líneas de productos WIFIGATE: viviendas particulares, edificios residenciales en tres tamaños, instalaciones de alta seguridad, oficinas, alojamientos de corta estancia, uso general y persianas enrollables para negocios. Añádelas al carrito y envía tu pedido por WhatsApp.",
       "breadcrumb": "El Breadcrumb",
       "productTitle": "Tienda WIFIGATE",
       "cart": {
@@ -386,7 +386,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Pour les chambres restreintes",
+        "tag": "Pour les sites à haute sécurité",
         "headline": "Pour les installations sensibles ou les zones avec des exigences de sécurité élevées.",
         "audience": "Vous décidez qui peut entrer. Le log montre qui a ouvert l’entrée et dont l’accès a été refusé. Le système fonctionne localement sur Bluetooth, avec un accès crypté même sans connexion réseau.",
         "benefits": [
@@ -637,7 +637,7 @@
         "Gestion des événements et des automatisations"
       ],
       "catalogTitle": "Boutique WIFIGATE | Contrôleurs d’accès intelligents",
-      "catalogDescription": "Découvrez les 13 gammes de produits WIFIGATE : maisons individuelles, immeubles résidentiels en trois tailles, locaux à accès restreint, bureaux, locations de courte durée, usage général et rideaux métalliques pour commerces. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
+      "catalogDescription": "Découvrez les 13 gammes de produits WIFIGATE : maisons individuelles, immeubles résidentiels en trois tailles, sites à haute sécurité, bureaux, locations de courte durée, usage général et rideaux métalliques pour commerces. Ajoutez-les à votre panier et envoyez votre commande sur WhatsApp.",
       "breadcrumb": "Fil d’Ariane",
       "productTitle": "Boutique WIFIGATE",
       "cart": {
@@ -722,7 +722,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Für begrenzte Zimmer",
+        "tag": "Für Standorte mit hohen Sicherheitsanforderungen",
         "headline": "Für sensible Einrichtungen oder Bereiche mit erhöhten Sicherheitsanforderungen.",
         "audience": "Sie entscheiden, wer eingehen kann. Der Log zeigt, wer die Eingabe geöffnet hat und deren Zugang abgelehnt wurde. Das System läuft lokal über Bluetooth, mit verschlüsseltem Zugang auch ohne Netzwerkverbindung.",
         "benefits": [
@@ -973,7 +973,7 @@
         "Veranstaltungen und Automatisierung verwalten"
       ],
       "catalogTitle": "Shop WIFIGATE | Smarte Zutrittscontroller",
-      "catalogDescription": "Entdecken Sie die 13 WIFIGATE Produktlinien: Privathäuser, Wohngebäude in drei Größen, Räume mit Zutrittsbeschränkung, Büros, Kurzzeitunterkünfte, allgemeine Nutzung und Rolltore für Geschäfte. Legen Sie sie in den Warenkorb und senden Sie Ihre Bestellung per WhatsApp.",
+      "catalogDescription": "Entdecken Sie die 13 WIFIGATE Produktlinien: Privathäuser, Wohngebäude in drei Größen, Standorte mit hohen Sicherheitsanforderungen, Büros, Kurzzeitunterkünfte, allgemeine Nutzung und Rolltore für Geschäfte. Legen Sie sie in den Warenkorb und senden Sie Ihre Bestellung per WhatsApp.",
       "breadcrumb": "Seitennavigation",
       "productTitle": "Shop WIFIGATE",
       "cart": {
@@ -1058,7 +1058,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Voor beperkte kamers",
+        "tag": "Voor zwaarbeveiligde locaties",
         "headline": "Voor gevoelige faciliteiten of gebieden met verhoogde veiligheidseisen.",
         "audience": "Je bepaalt wie er binnen kan komen. De log toont wie de toegang heeft geopend en wiens toegang is geweigerd. Het systeem loopt lokaal over Bluetooth, met versleutelde toegang zelfs zonder een netwerkverbinding.",
         "benefits": [
@@ -1309,7 +1309,7 @@
         "Eventmanagement en automatisering"
       ],
       "catalogTitle": "Winkel WIFIGATE | Slimme toegangscontrollers",
-      "catalogDescription": "Ontdek de 13 WIFIGATE productlijnen: particuliere woningen, appartementsgebouwen in drie formaten, ruimtes met beperkte toegang, kantoren, kortverblijf, algemeen gebruik en rolluiken voor bedrijven. Voeg ze toe aan je winkelwagen en stuur je bestelling via WhatsApp.",
+      "catalogDescription": "Ontdek de 13 WIFIGATE productlijnen: particuliere woningen, appartementsgebouwen in drie formaten, zwaarbeveiligde locaties, kantoren, kortverblijf, algemeen gebruik en rolluiken voor bedrijven. Voeg ze toe aan je winkelwagen en stuur je bestelling via WhatsApp.",
       "breadcrumb": "Broodkruimelpad",
       "productTitle": "Winkel WIFIGATE",
       "cart": {
@@ -1394,7 +1394,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "per le camere limitate",
+        "tag": "Per siti ad alta sicurezza",
         "headline": "Per le strutture sensibili o le aree con elevati requisiti di sicurezza.",
         "audience": "Decidi chi può entrare. Il log mostra chi ha aperto l'ingresso e il cui accesso è stato negato. Il sistema funziona localmente su Bluetooth, con accesso crittografato anche senza una connessione di rete.",
         "benefits": [
@@ -1645,7 +1645,7 @@
         "Gestione degli eventi e delle automazioni"
       ],
       "catalogTitle": "Negozio WIFIGATE | Centraline intelligenti per il controllo degli accessi",
-      "catalogDescription": "Scopri le 13 linee di prodotti WIFIGATE: case private, condomini in tre dimensioni, locali ad accesso riservato, uffici, affitti brevi, uso generale e serrande avvolgibili per attività commerciali. Aggiungile al carrello e invia l’ordine su WhatsApp.",
+      "catalogDescription": "Scopri le 13 linee di prodotti WIFIGATE: case private, condomini in tre dimensioni, siti ad alta sicurezza, uffici, affitti brevi, uso generale e serrande avvolgibili per attività commerciali. Aggiungile al carrello e invia l’ordine su WhatsApp.",
       "breadcrumb": "Il Breadcrumb",
       "productTitle": "Negozio WIFIGATE",
       "cart": {
@@ -1730,7 +1730,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Para quartos restritos",
+        "tag": "Para locais de alta segurança",
         "headline": "Para instalações sensíveis ou áreas com requisitos de segurança elevados.",
         "audience": "Você decide quem pode entrar. O log mostra quem abriu a entrada e cujo acesso foi negado. O sistema funciona localmente em Bluetooth, com acesso encriptado mesmo sem uma conexão de rede.",
         "benefits": [
@@ -1981,7 +1981,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Descubra as 13 linhas de produtos WIFIGATE: moradias, edifícios residenciais em três dimensões, espaços de acesso restrito, escritórios, alojamento de curta duração, uso geral e portas de enrolar para comércio. Adicione-as ao carrinho e envie a sua encomenda pelo WhatsApp.",
+      "catalogDescription": "Descubra as 13 linhas de produtos WIFIGATE: moradias, edifícios residenciais em três dimensões, locais de alta segurança, escritórios, alojamento de curta duração, uso geral e portas de enrolar para comércio. Adicione-as ao carrinho e envie a sua encomenda pelo WhatsApp.",
       "breadcrumb": "Percurso de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -2066,7 +2066,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Para quartos restritos",
+        "tag": "Para locais de alta segurança",
         "headline": "Para instalações sensíveis ou áreas com requisitos de segurança elevados.",
         "audience": "Você decide quem pode entrar. O log mostra quem abriu a entrada e cujo acesso foi negado. O sistema funciona localmente em Bluetooth, com acesso criptografado mesmo sem uma conexão de rede.",
         "benefits": [
@@ -2317,7 +2317,7 @@
         "Gestão de eventos e automação"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores inteligentes de acesso",
-      "catalogDescription": "Conheça as 13 linhas de produtos WIFIGATE: casas, prédios residenciais em três tamanhos, áreas de acesso restrito, escritórios, hospedagem de curta duração, uso geral e portas de enrolar para comércio. Adicione ao carrinho e envie seu pedido pelo WhatsApp.",
+      "catalogDescription": "Conheça as 13 linhas de produtos WIFIGATE: casas, prédios residenciais em três tamanhos, locais de alta segurança, escritórios, hospedagem de curta duração, uso geral e portas de enrolar para comércio. Adicione ao carrinho e envie seu pedido pelo WhatsApp.",
       "breadcrumb": "Caminho de navegação",
       "productTitle": "Loja WIFIGATE",
       "cart": {
@@ -2402,7 +2402,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Dla ograniczonych pomieszczeń",
+        "tag": "Dla obiektów o wysokich wymaganiach bezpieczeństwa",
         "headline": "W przypadku wrażliwych obiektów lub obszarów o podwyższonych wymaganiach bezpieczeństwa.",
         "audience": "Zdecydujesz, kto może wejść. W logach wyświetlane są osoby, które otworzyły wejście i których dostęp został odrzucony. System działa lokalnie w Bluetooth, z szyfrowanym dostępem nawet bez połączenia sieciowego.",
         "benefits": [
@@ -2653,7 +2653,7 @@
         "Zarządzanie wydarzeniami i automatyzacją"
       ],
       "catalogTitle": "Sklep WIFIGATE | Inteligentne sterowniki dostępu",
-      "catalogDescription": "Poznaj 13 linii produktów WIFIGATE: domy prywatne, budynki mieszkalne w trzech rozmiarach, pomieszczenia o ograniczonym dostępie, biura, najem krótkoterminowy, zastosowanie ogólne i rolety dla firm. Dodaj je do koszyka i wyślij zamówienie przez WhatsApp.",
+      "catalogDescription": "Poznaj 13 linii produktów WIFIGATE: domy prywatne, budynki mieszkalne w trzech rozmiarach, obiekty o wysokich wymaganiach bezpieczeństwa, biura, najem krótkoterminowy, zastosowanie ogólne i rolety dla firm. Dodaj je do koszyka i wyślij zamówienie przez WhatsApp.",
       "breadcrumb": "Ścieżka nawigacji",
       "productTitle": "Sklep WIFIGATE",
       "cart": {
@@ -2738,7 +2738,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "For begrensede rom",
+        "tag": "For anlegg med høye sikkerhetskrav",
         "headline": "For sensitive anlegg eller områder med økte sikkerhetskrav.",
         "audience": "Du bestemmer hvem som kan komme inn. Loggen viser hvem som åpnet inngangen og hvis tilgang ble nektet. Systemet kjører lokalt over Bluetooth, med kryptert tilgang selv uten nettverksforbindelse.",
         "benefits": [
@@ -2989,7 +2989,7 @@
         "Administrer hendelser og automatisering"
       ],
       "catalogTitle": "Butikk WIFIGATE | Smarte adgangskontrollere",
-      "catalogDescription": "Utforsk de 13 WIFIGATE-produktlinjene: private boliger, boligbygg i tre størrelser, rom med begrenset tilgang, kontorer, korttidsutleie, generell bruk og rullegitter for bedrifter. Legg dem i handlekurven og send bestillingen på WhatsApp.",
+      "catalogDescription": "Utforsk de 13 WIFIGATE-produktlinjene: private boliger, boligbygg i tre størrelser, anlegg med høye sikkerhetskrav, kontorer, korttidsutleie, generell bruk og rullegitter for bedrifter. Legg dem i handlekurven og send bestillingen på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butikk WIFIGATE",
       "cart": {
@@ -3074,7 +3074,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Pro omezené pokoje",
+        "tag": "Pro vysoce zabezpečené objekty",
         "headline": "- pro citlivé zařízení nebo oblasti s zvýšenými bezpečnostními požadavky.",
         "audience": "Rozhodnete se, kdo může vstoupit. Záznam ukazuje, kdo otevřel vstup a jehož přístup byl odmítnut. Systém běží lokálně přes Bluetooth, s šifrovaným přístupem i bez připojení k síti.",
         "benefits": [
@@ -3325,7 +3325,7 @@
         "Řízení událostí a automatizace"
       ],
       "catalogTitle": "Obchod WIFIGATE | Chytré jednotky pro řízení přístupu",
-      "catalogDescription": "Prozkoumejte 13 produktových řad WIFIGATE: rodinné domy, bytové domy ve třech velikostech, místnosti s omezeným přístupem, kanceláře, krátkodobé ubytování, obecné použití a rolety pro firmy. Přidejte je do košíku a pošlete objednávku přes WhatsApp.",
+      "catalogDescription": "Prozkoumejte 13 produktových řad WIFIGATE: rodinné domy, bytové domy ve třech velikostech, vysoce zabezpečené objekty, kanceláře, krátkodobé ubytování, obecné použití a rolety pro firmy. Přidejte je do košíku a pošlete objednávku přes WhatsApp.",
       "breadcrumb": "Breadcrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -3410,7 +3410,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Для ограниченных комнат",
+        "tag": "Для объектов с высокими требованиями безопасности",
         "headline": "Для чувствительных объектов или областей с повышенными требованиями безопасности.",
         "audience": "Вы решаете, кто может вступить. В журнале показывается, кто открыл вход и чьи доступ были отказаны. Система работает локально через Bluetooth, с шифрованным доступом даже без подключения к сети.",
         "benefits": [
@@ -3661,7 +3661,7 @@
         "Управление событиями и автоматизацией"
       ],
       "catalogTitle": "Магазин WIFIGATE | Умные контроллеры доступа",
-      "catalogDescription": "Познакомьтесь с 13 линейками продуктов WIFIGATE: частные дома, жилые здания трёх размеров, помещения с ограниченным доступом, офисы, краткосрочная аренда, общее назначение и рольставни для бизнеса. Добавьте их в корзину и отправьте заказ в WhatsApp.",
+      "catalogDescription": "Познакомьтесь с 13 линейками продуктов WIFIGATE: частные дома, жилые здания трёх размеров, объекты с высокими требованиями безопасности, офисы, краткосрочная аренда, общее назначение и рольставни для бизнеса. Добавьте их в корзину и отправьте заказ в WhatsApp.",
       "breadcrumb": "Брэдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -3746,7 +3746,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Для обмежених кімнат",
+        "tag": "Для об'єктів з високими вимогами безпеки",
         "headline": "Для чутливих об'єктів або областей з підвищеними вимогами безпеки.",
         "audience": "Ви вирішуєте, хто може ввійти. У записі відображається, хто відкрив вхід і чий доступ відмовляється. Система працює локально за Bluetooth, з шифрованим доступом навіть без мережевого зв'язку.",
         "benefits": [
@@ -3997,7 +3997,7 @@
         "Управління подіями та автоматизаціями"
       ],
       "catalogTitle": "Магазин WIFIGATE | Розумні контролери доступу",
-      "catalogDescription": "Ознайомтеся з 13 лінійками продуктів WIFIGATE: приватні будинки, житлові будинки трьох розмірів, приміщення з обмеженим доступом, офіси, короткострокова оренда, загальне призначення та ролети для бізнесу. Додайте їх до кошика й надішліть замовлення у WhatsApp.",
+      "catalogDescription": "Ознайомтеся з 13 лінійками продуктів WIFIGATE: приватні будинки, житлові будинки трьох розмірів, об'єкти з високими вимогами безпеки, офіси, короткострокова оренда, загальне призначення та ролети для бізнесу. Додайте їх до кошика й надішліть замовлення у WhatsApp.",
       "breadcrumb": "Брейдкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -4082,7 +4082,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Sınırlı odalar için",
+        "tag": "Yüksek güvenlikli tesisler için",
         "headline": "Hassas tesisler veya güvenlik gereksinimleri ile bölgeler için.",
         "audience": "Kimlerin girebileceğine karar verin. Kimin girişini açtığını ve kimlere erişimi reddettiğini gösterir. Sistem yerel olarak Bluetooth üzerinde çalışır, şifreli erişim ile bir ağ bağlantısı olmadan bile.",
         "benefits": [
@@ -4333,7 +4333,7 @@
         "Evlilikler ve Otomatikler Yönetimi"
       ],
       "catalogTitle": "Mağaza WIFIGATE | Akıllı geçiş kontrol cihazları",
-      "catalogDescription": "13 WIFIGATE ürün serisini keşfedin: müstakil evler, üç farklı boyutta konut binaları, erişimi kısıtlı alanlar, ofisler, kısa süreli konaklama, genel kullanım ve işletmeler için kepenkler. Sepetinize ekleyin ve siparişinizi WhatsApp üzerinden gönderin.",
+      "catalogDescription": "13 WIFIGATE ürün serisini keşfedin: müstakil evler, üç farklı boyutta konut binaları, yüksek güvenlikli tesisler, ofisler, kısa süreli konaklama, genel kullanım ve işletmeler için kepenkler. Sepetinize ekleyin ve siparişinizi WhatsApp üzerinden gönderin.",
       "breadcrumb": "Breadcrumb İle",
       "productTitle": "Mağaza WIFIGATE",
       "cart": {
@@ -4418,7 +4418,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "الغرف المحدودة",
+        "tag": "للمواقع ذات المتطلبات الأمنية العالية",
         "headline": "للمرافق الحساسة أو المناطق ذات المتطلبات الأمنية المرتفعة.",
         "audience": "أنت تقرر من يدخل. يظهر السجل من فتح المدخل ومن تم رفض الوصول إليه. يعمل النظام محليًا عبر Bluetooth ، مع الوصول المشفر حتى بدون اتصال شبكي.",
         "benefits": [
@@ -4669,7 +4669,7 @@
         "إدارة الأحداث والأتمتة"
       ],
       "catalogTitle": "المتجر WIFIGATE | وحدات التحكم الذكية في الدخول",
-      "catalogDescription": "اكتشف 13 طرازًا من WIFIGATE: المنازل الخاصة، والمباني السكنية بثلاثة أحجام، والغرف ذات الوصول المقيّد، والمكاتب، والإقامات القصيرة، والاستخدام العام، وأبواب الرول للمحلات التجارية. أضفها إلى سلة التسوق وأرسل طلبك عبر WhatsApp.",
+      "catalogDescription": "اكتشف 13 طرازًا من WIFIGATE: المنازل الخاصة، والمباني السكنية بثلاثة أحجام، والمواقع ذات المتطلبات الأمنية العالية، والمكاتب، والإقامات القصيرة، والاستخدام العام، وأبواب الرول للمحلات التجارية. أضفها إلى سلة التسوق وأرسل طلبك عبر WhatsApp.",
       "breadcrumb": "مسار التنقل",
       "productTitle": "المتجر WIFIGATE",
       "cart": {
@@ -4754,7 +4754,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "सीमित कमरे के लिए",
+        "tag": "उच्च सुरक्षा वाले स्थलों के लिए",
         "headline": "संवेदनशील सुविधाओं या सुरक्षा आवश्यकताओं में वृद्धि वाले क्षेत्रों के लिए।",
         "audience": "आप तय कर सकते हैं कि कौन प्रवेश कर सकता है। लॉग में दिखाया गया है कि कौन प्रवेश द्वार खोलता है और जिसके प्रवेश को अस्वीकार कर दिया गया है। सिस्टम स्थानीय रूप से Bluetooth पर चलता है, जिसमें एक नेटवर्क कनेक्शन के बिना भी एन्क्रिप्टेड पहुंच होती है।",
         "benefits": [
@@ -5005,7 +5005,7 @@
         "घटनाओं और स्वचालन का प्रबंधन"
       ],
       "catalogTitle": "स्टोर WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "WIFIGATE की 13 उत्पाद लाइनें देखें: निजी घर, तीन आकारों में आवासीय इमारतें, सीमित पहुँच वाले कमरे, दफ़्तर, अल्पकालिक ठहराव, सामान्य उपयोग और व्यवसायों के रोलर शटर। उन्हें कार्ट में जोड़ें और अपना ऑर्डर WhatsApp पर भेजें।",
+      "catalogDescription": "WIFIGATE की 13 उत्पाद लाइनें देखें: निजी घर, तीन आकारों में आवासीय इमारतें, उच्च सुरक्षा वाले स्थल, दफ़्तर, अल्पकालिक ठहराव, सामान्य उपयोग और व्यवसायों के रोलर शटर। उन्हें कार्ट में जोड़ें और अपना ऑर्डर WhatsApp पर भेजें।",
       "breadcrumb": "ब्रेडक्रूब",
       "productTitle": "स्टोर WIFIGATE",
       "cart": {
@@ -5090,7 +5090,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "সীমিত রুমের জন্য",
+        "tag": "উচ্চ নিরাপত্তাসম্পন্ন স্থাপনার জন্য",
         "headline": "নিরাপত্তা প্রয়োজনীয়তা বৃদ্ধি দিয়ে সঠিক স্থানে বা এলাকায়।",
         "audience": "আপনি সিদ্ধান্ত নিতে পারেন যে কে প্রবেশ করতে পারে। লগটি দেখায় যে কে প্রবেশটি খুলেছিল এবং যার প্রবেশটি বাতিল করা হয়। সিস্টেমটি স্থানীয়ভাবে Bluetooth এর উপর চালু হয়, একটি নেটওয়ার্ক সংযোগ ছাড়াও সংক্রিপ্ট অ্যাক্সেসের সাথে।",
         "benefits": [
@@ -5341,7 +5341,7 @@
         "ঘটনা ও অটোমেশন পরিচালনা"
       ],
       "catalogTitle": "দোকান WIFIGATE | স্মার্ট প্রবেশ নিয়ন্ত্রক",
-      "catalogDescription": "WIFIGATE-এর 13টি পণ্য লাইন দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, সীমিত প্রবেশাধিকারের কক্ষ, অফিস, স্বল্পমেয়াদি থাকার জায়গা, সাধারণ ব্যবহার এবং ব্যবসার রোলার শাটার। কার্টে যোগ করুন এবং WhatsApp-এ আপনার অর্ডার পাঠান।",
+      "catalogDescription": "WIFIGATE-এর 13টি পণ্য লাইন দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, উচ্চ নিরাপত্তাসম্পন্ন স্থাপনা, অফিস, স্বল্পমেয়াদি থাকার জায়গা, সাধারণ ব্যবহার এবং ব্যবসার রোলার শাটার। কার্টে যোগ করুন এবং WhatsApp-এ আপনার অর্ডার পাঠান।",
       "breadcrumb": "Breadcrumbের",
       "productTitle": "দোকান WIFIGATE",
       "cart": {
@@ -5426,7 +5426,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "मर्यादित प्रवेश असलेल्या खोल्यांसाठी",
+        "tag": "उच्च सुरक्षा आवश्यक असलेल्या ठिकाणांसाठी",
         "headline": "संवेदनशील सुविधा किंवा सुरक्षा आवश्यकता वाढलेल्या क्षेत्रांसाठी.",
         "audience": "तुम्ही कोण प्रवेश करणार हे निर्णय घेतो. लॉग हे दाखवतात की कोण प्रवेश द्वार खोलला आणि कोणते प्रवेश अस्वीकार केले गेले. प्रणाली स्थानिकपणे Bluetoothवर चालत आहे, आणि नेटवर्क कनेक्शन नसल्याशिवायही संक्रिप्टेड एक्सेस आहे.",
         "benefits": [
@@ -5677,7 +5677,7 @@
         "घटना आणि स्वचाल व्यवस्था"
       ],
       "catalogTitle": "दुकान WIFIGATE | स्मार्ट प्रवेश नियंत्रक",
-      "catalogDescription": "खासगी घरे, तीन आकारांतील निवासी इमारती, प्रतिबंधित खोल्या, कार्यालये, अल्पकालीन निवास, सामान्य वापर आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे 13 उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
+      "catalogDescription": "खासगी घरे, तीन आकारांतील निवासी इमारती, उच्च सुरक्षेची ठिकाणे, कार्यालये, अल्पकालीन निवास, सामान्य वापर आणि व्यावसायिक रोलर शटर यांसाठी WIFIGATE चे 13 उत्पादन प्रकार पाहा. कार्टमध्ये घाला आणि WhatsApp वर ऑर्डर पाठवा.",
       "breadcrumb": "ब्रेडक्रॉब",
       "productTitle": "दुकान WIFIGATE",
       "cart": {
@@ -5762,7 +5762,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "పరిమిత ప్రవేశం ఉన్న గదులకు",
+        "tag": "అధిక భద్రత అవసరమైన ప్రదేశాల కోసం",
         "headline": "అధిక భద్రతా అవసరాలున్న సంవేదక వసతులు లేదా ప్రాంతాలకు.",
         "audience": "ఎవరు లోపలికి వెళ్లవచ్చో మీరు నిర్ణయించవచ్చు. ఎవరు తలుపు తెరిచారో, ఎవరికి ప్రవేశం నిరాకరించారో లాగ్‌లో చూడవచ్చు. నెట్‌వర్క్ కనెక్షన్ లేకపోయినా బ్లూటూత్ ద్వారా స్థానికంగా ఎన్‌క్రిప్ట్ చేసిన యాక్సెస్ లభిస్తుంది.",
         "benefits": [
@@ -6013,7 +6013,7 @@
         "ఘటనలు మరియు ఆటోమేషన్‌లను నిర్వహించండి."
       ],
       "catalogTitle": "స్టోర్ WIFIGATE | స్మార్ట్ ప్రవేశ నియంత్రకాలు",
-      "catalogDescription": "WIFIGATE 13 ఉత్పత్తి శ్రేణులను చూడండి: ప్రైవేట్ ఇళ్లు, మూడు పరిమాణాల్లో నివాస భవనాలు, పరిమిత ప్రవేశ గదులు, కార్యాలయాలు, స్వల్పకాలిక బసలు, సాధారణ వినియోగం మరియు వ్యాపారాల రోలర్ షట్టర్లు. వాటిని కార్ట్‌లో చేర్చి, మీ ఆర్డర్‌ను WhatsAppలో పంపండి.",
+      "catalogDescription": "WIFIGATE 13 ఉత్పత్తి శ్రేణులను చూడండి: ప్రైవేట్ ఇళ్లు, మూడు పరిమాణాల్లో నివాస భవనాలు, అధిక భద్రత అవసరమైన ప్రదేశాలు, కార్యాలయాలు, స్వల్పకాలిక బసలు, సాధారణ వినియోగం మరియు వ్యాపారాల రోలర్ షట్టర్లు. వాటిని కార్ట్‌లో చేర్చి, మీ ఆర్డర్‌ను WhatsAppలో పంపండి.",
       "breadcrumb": "నావిగేషన్ మార్గం",
       "productTitle": "స్టోర్ WIFIGATE",
       "cart": {
@@ -6098,7 +6098,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "限制房间",
+        "tag": "适用于高安全级别场所",
         "headline": "对于敏感设施或具有安全要求的区域。",
         "audience": "你决定谁可以进去。 记录显示谁打开了入口,谁被拒绝访问。 系统运行本地,通过 Bluetooth,即使没有网络连接,也可加密访问。",
         "benefits": [
@@ -6349,7 +6349,7 @@
         "管理活动和自动化"
       ],
       "catalogTitle": "商店 WIFIGATE | 智能门禁控制器",
-      "catalogDescription": "探索 WIFIGATE 13 个产品系列：私人住宅、三种规模的住宅楼、限制进入区域、办公室、短租住宿、通用场景和商铺卷帘门。加入购物车后，即可通过 WhatsApp 发送订单。",
+      "catalogDescription": "探索 WIFIGATE 13 个产品系列：私人住宅、三种规模的住宅楼、高安全级别场所、办公室、短租住宿、通用场景和商铺卷帘门。加入购物车后，即可通过 WhatsApp 发送订单。",
       "breadcrumb": "布莱德克鲁姆",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -6434,7 +6434,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "適用於有限的房間，如小房間。",
+        "tag": "適用於高安全需求場所",
         "headline": "適用於敏感設施或安全要求高的區域。 適用於敏感設施或安全要求高的區域。",
         "audience": "由你決定誰可以進來，你決定誰可以進來。 日誌顯示了誰開了入口，誰被拒絕進入。 系統在本地運行在Bluetooth上，即使沒有網路連接也可以加密存取。",
         "benefits": [
@@ -6685,7 +6685,7 @@
         "管理事件和自動化，並且管理事件和自動化。"
       ],
       "catalogTitle": "商店 WIFIGATE | 智慧門禁控制器",
-      "catalogDescription": "探索 WIFIGATE 13 個產品系列，適用於私人住宅、三種規模的集合住宅、門禁管制區、辦公室、短期住宿、一般用途及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
+      "catalogDescription": "探索 WIFIGATE 13 個產品系列，適用於私人住宅、三種規模的集合住宅、高安全需求場所、辦公室、短期住宿、一般用途及商用電動捲門。加入購物車後，可透過 WhatsApp 傳送訂單。",
       "breadcrumb": "麵包屑 麵包屑是一種在麵包中加入麵包粉的材料。",
       "productTitle": "商店 WIFIGATE",
       "cart": {
@@ -6770,7 +6770,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "限定部屋",
+        "tag": "高セキュリティ施設向け",
         "headline": "敏感な施設や安全性の要件を高める地域の場合。",
         "audience": "誰が入るかを決める。 ログは、誰が入り口を開いたか、誰のアクセスが拒否されたかを示しています。 システムはローカルで動作する Bluetooth, ネットワーク接続なしでも暗号化されたアクセス。",
         "benefits": [
@@ -7021,7 +7021,7 @@
         "イベント・自動化管理"
       ],
       "catalogTitle": "ショップ WIFIGATE | スマート入退室コントローラー",
-      "catalogDescription": "戸建て、3つの規模の集合住宅、立入制限区域、オフィス、短期宿泊施設、汎用、業務用シャッター向けの WIFIGATE 製品13ラインをご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
+      "catalogDescription": "戸建て、3つの規模の集合住宅、高セキュリティ施設、オフィス、短期宿泊施設、汎用、業務用シャッター向けの WIFIGATE 製品13ラインをご覧ください。カートに追加し、WhatsApp でご注文内容を送信できます。",
       "breadcrumb": "ブレイクロム",
       "productTitle": "ショップ WIFIGATE",
       "cart": {
@@ -7106,7 +7106,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "제한된 방에 대하여",
+        "tag": "고보안 시설용",
         "headline": "민감한 시설 또는 안전 요구 사항이 높은 지역에 대 한.",
         "audience": "누가 들어갈 수 있는지 결정하십시오. 로그는 누가 입구를 열었는지, 누구의 접근이 거부되었는지 보여줍니다. 시스템은 Bluetooth을 통해 현지적으로 실행되며, 네트워크 연결 없이도 암호화된 액세스가 있습니다.",
         "benefits": [
@@ -7357,7 +7357,7 @@
         "이벤트 및 자동화 관리"
       ],
       "catalogTitle": "스토어 WIFIGATE | 스마트 출입 제어기",
-      "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 출입 제한 구역, 사무실, 단기 숙소, 일반 용도, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 13가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
+      "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 고보안 시설, 사무실, 단기 숙소, 일반 용도, 사업장용 롤러 셔터를 위한 WIFIGATE 제품군 13가지를 살펴보세요. 장바구니에 담고 WhatsApp으로 주문 내용을 보내실 수 있습니다.",
       "breadcrumb": "브레이크크럼",
       "productTitle": "스토어 WIFIGATE",
       "cart": {
@@ -7442,7 +7442,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "For begrænsede værelser",
+        "tag": "Til steder med høje sikkerhedskrav",
         "headline": "For sensitive anlæg eller områder med øgede sikkerhedsbehov.",
         "audience": "Du bestemmer, hvem der kan komme ind. Logen viser, hvem der åbnede indgangen og hvis adgang blev nægtet. Systemet kører lokalt over Bluetooth, med krypteret adgang, selv uden en netværksforbindelse.",
         "benefits": [
@@ -7693,7 +7693,7 @@
         "Styring af arrangementer og automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarte adgangscontrollere",
-      "catalogDescription": "Udforsk de 13 WIFIGATE-produktlinjer: private boliger, boligbygninger i tre størrelser, rum med begrænset adgang, kontorer, korttidsudlejning, generel brug og rulleporte til virksomheder. Læg dem i kurven, og send din ordre på WhatsApp.",
+      "catalogDescription": "Udforsk de 13 WIFIGATE-produktlinjer: private boliger, boligbygninger i tre størrelser, steder med høje sikkerhedskrav, kontorer, korttidsudlejning, generel brug og rulleporte til virksomheder. Læg dem i kurven, og send din ordre på WhatsApp.",
       "breadcrumb": "Breadkrumb",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -7778,7 +7778,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "För begränsade rum",
+        "tag": "För anläggningar med höga säkerhetskrav",
         "headline": "För känsliga anläggningar eller områden med ökade säkerhetsbehov.",
         "audience": "Du bestämmer vem som kan komma in. Loggen visar vem som öppnade ingången och vars åtkomst har avvisats. Systemet körs lokalt över Bluetooth, med krypterad åtkomst även utan nätverksanslutning.",
         "benefits": [
@@ -8029,7 +8029,7 @@
         "Hantera händelser och automatisering"
       ],
       "catalogTitle": "Butik WIFIGATE | Smarta styrenheter för passerkontroll",
-      "catalogDescription": "Utforska WIFIGATE:s 13 produktlinjer: villor, flerbostadshus i tre storlekar, rum med begränsad åtkomst, kontor, korttidsuthyrning, allmän användning och rullportar för företag. Lägg dem i varukorgen och skicka din beställning via WhatsApp.",
+      "catalogDescription": "Utforska WIFIGATE:s 13 produktlinjer: villor, flerbostadshus i tre storlekar, anläggningar med höga säkerhetskrav, kontor, korttidsuthyrning, allmän användning och rullportar för företag. Lägg dem i varukorgen och skicka din beställning via WhatsApp.",
       "breadcrumb": "Breadkrum",
       "productTitle": "Butik WIFIGATE",
       "cart": {
@@ -8114,7 +8114,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Για περιορισμένα δωμάτια",
+        "tag": "Για χώρους υψηλής ασφαλείας",
         "headline": "Για ευαίσθητες εγκαταστάσεις ή περιοχές με αυξημένες απαιτήσεις ασφάλειας.",
         "audience": "Εσείς αποφασίσετε ποιος μπορεί να εισέλθει. Το λογότυπο δείχνει ποιος άνοιξε την είσοδο και η πρόσβαση του οποίου αρνήθηκε. Το σύστημα λειτουργεί τοπικά πάνω από Bluetooth, με κρυπτογραφημένη πρόσβαση ακόμη και χωρίς σύνδεση δικτύου.",
         "benefits": [
@@ -8365,7 +8365,7 @@
         "Διαχείριση γεγονότων και αυτοματισμού"
       ],
       "catalogTitle": "Κατάστημα WIFIGATE | Έξυπνοι ελεγκτές πρόσβασης",
-      "catalogDescription": "Εξερευνήστε τις 13 σειρές προϊόντων WIFIGATE: ιδιωτικές κατοικίες, πολυκατοικίες σε τρία μεγέθη, χώροι περιορισμένης πρόσβασης, γραφεία, βραχυχρόνια μίσθωση, γενική χρήση και ρολά καταστημάτων. Προσθέστε τα στο καλάθι και στείλτε την παραγγελία σας μέσω WhatsApp.",
+      "catalogDescription": "Εξερευνήστε τις 13 σειρές προϊόντων WIFIGATE: ιδιωτικές κατοικίες, πολυκατοικίες σε τρία μεγέθη, χώροι υψηλής ασφαλείας, γραφεία, βραχυχρόνια μίσθωση, γενική χρήση και ρολά καταστημάτων. Προσθέστε τα στο καλάθι και στείλτε την παραγγελία σας μέσω WhatsApp.",
       "breadcrumb": "Μπρετκρούμπ",
       "productTitle": "Κατάστημα WIFIGATE",
       "cart": {
@@ -8450,7 +8450,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Pentru camere restricționate",
+        "tag": "Pentru locații cu securitate ridicată",
         "headline": "Pentru facilități sau zone sensibile cu cerințe de securitate ridicate.",
         "audience": "Deci, decide cine poate intra. În jurnal se arată cine a deschis intrarea și a cărui acces a fost refuzat. Sistemul funcționează local peste Bluetooth, cu acces criptat chiar și fără o conexiune de rețea.",
         "benefits": [
@@ -8701,7 +8701,7 @@
         "Gestionarea evenimentelor și a automatizărilor"
       ],
       "catalogTitle": "Magazin WIFIGATE | Controlere inteligente de acces",
-      "catalogDescription": "Descoperă cele 13 linii de produse WIFIGATE: case private, clădiri rezidențiale în trei dimensiuni, încăperi cu acces restricționat, birouri, cazare pe termen scurt, utilizare generală și rulouri pentru afaceri. Adaugă-le în coș și trimite comanda pe WhatsApp.",
+      "catalogDescription": "Descoperă cele 13 linii de produse WIFIGATE: case private, clădiri rezidențiale în trei dimensiuni, locații cu securitate ridicată, birouri, cazare pe termen scurt, utilizare generală și rulouri pentru afaceri. Adaugă-le în coș și trimite comanda pe WhatsApp.",
       "breadcrumb": "Breadcrumbă",
       "productTitle": "Magazin WIFIGATE",
       "cart": {
@@ -8786,7 +8786,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Za ograničene prostorije",
+        "tag": "Za objekte s visokim sigurnosnim zahtjevima",
         "headline": "Za osjetljive objekte ili područja s povećanim sigurnosnim zahtjevima.",
         "audience": "Odlučili ste tko može ući. U dnevniku se prikazuje tko je otvorio ulaz i čiji je pristup odbijen. Sistem radi lokalno preko Bluetooth, s šifriranim pristupom čak i bez mrežnog povezivanja.",
         "benefits": [
@@ -9037,7 +9037,7 @@
         "Upravljanje događajima i automatizacijama"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni kontroleri pristupa",
-      "catalogDescription": "Istražite 13 WIFIGATE linija proizvoda: obiteljske kuće, stambene zgrade u tri veličine, prostorije s ograničenim pristupom, urede, kratkoročni smještaj, opću namjenu i rolo vrata za poslovne prostore. Dodajte ih u košaricu i pošaljite narudžbu putem WhatsAppa.",
+      "catalogDescription": "Istražite 13 WIFIGATE linija proizvoda: obiteljske kuće, stambene zgrade u tri veličine, objekte s visokim sigurnosnim zahtjevima, urede, kratkoročni smještaj, opću namjenu i rolo vrata za poslovne prostore. Dodajte ih u košaricu i pošaljite narudžbu putem WhatsAppa.",
       "breadcrumb": "Putanja navigacije",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -9122,7 +9122,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "rajoitetuille huoneille",
+        "tag": "Korkean turvallisuustason kohteisiin",
         "headline": "Alueilla tai alueilla, joilla on turvallisuusvaatimuksia.",
         "audience": "Päätät, kuka voi tulla sisään. Logissa näkyy, kuka avasi sisäänkäynnin ja ketä pääsy kiellettiin. Järjestelmä toimii paikallisesti yli Bluetooth, jossa salattu pääsy jopa ilman verkkoyhteyttä.",
         "benefits": [
@@ -9373,7 +9373,7 @@
         "Tapahtumien ja automaatioiden hallinta"
       ],
       "catalogTitle": "Kauppa WIFIGATE | Älykkäät kulunohjaimet",
-      "catalogDescription": "Tutustu WIFIGATEn 13 tuotelinjaan: omakotitalot, kolmen kokoiset asuinrakennukset, kulunvalvotut tilat, toimistot, lyhytaikainen majoitus, yleiskäyttö ja yritysten rullaovet. Lisää ne ostoskoriin ja lähetä tilaus WhatsAppissa.",
+      "catalogDescription": "Tutustu WIFIGATEn 13 tuotelinjaan: omakotitalot, kolmen kokoiset asuinrakennukset, korkean turvallisuustason kohteet, toimistot, lyhytaikainen majoitus, yleiskäyttö ja yritysten rullaovet. Lisää ne ostoskoriin ja lähetä tilaus WhatsAppissa.",
       "breadcrumb": "Breadcrumbin",
       "productTitle": "Kauppa WIFIGATE",
       "cart": {
@@ -9458,7 +9458,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "За ограничени стаи",
+        "tag": "За обекти с висока степен на сигурност",
         "headline": "За чувствителни съоръжения или зони с повишени изисквания за сигурност.",
         "audience": "Вие решавате кой може да влезе. В дневника се показва кой е отворил входа и чийто достъп е отказано. Системата работи локално над Bluetooth, с криптиран достъп дори без мрежова връзка.",
         "benefits": [
@@ -9709,7 +9709,7 @@
         "Управление на събития и автоматизация"
       ],
       "catalogTitle": "Магазин WIFIGATE | Интелигентни контролери за достъп",
-      "catalogDescription": "Разгледайте 13-те продуктови линии на WIFIGATE: частни домове, жилищни сгради в три размера, помещения с ограничен достъп, офиси, краткосрочно настаняване, обща употреба и ролетни врати за бизнеса. Добавете ги в количката и изпратете поръчката си през WhatsApp.",
+      "catalogDescription": "Разгледайте 13-те продуктови линии на WIFIGATE: частни домове, жилищни сгради в три размера, обекти с висока степен на сигурност, офиси, краткосрочно настаняване, обща употреба и ролетни врати за бизнеса. Добавете ги в количката и изпратете поръчката си през WhatsApp.",
       "breadcrumb": "Брадкрам",
       "productTitle": "Магазин WIFIGATE",
       "cart": {
@@ -9794,7 +9794,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "За ограничене собе",
+        "tag": "За објекте високе безбедности",
         "headline": "За осетљиве објекте или подручја са повећаним безбедносним захтевима.",
         "audience": "Odlučite ko može da uđe. У логору се показује ко је отворио улаз и чији је приступ одбијен. Систем ради локално преко Bluetooth, са шифрованим приступом чак и без мрежне везе.",
         "benefits": [
@@ -10045,7 +10045,7 @@
         "Управљање догађајима и аутоматизацијама"
       ],
       "catalogTitle": "Продавница WIFIGATE | Паметни контролери приступа",
-      "catalogDescription": "Истражите 13 WIFIGATE линија производа: приватне куће, стамбене зграде у три величине, просторије са ограниченим приступом, канцеларије, краткорочни смештај, општу намену и ролетне за пословне просторе. Додајте их у корпу и пошаљите поруџбину преко WhatsApp-а.",
+      "catalogDescription": "Истражите 13 WIFIGATE линија производа: приватне куће, стамбене зграде у три величине, објекте високе безбедности, канцеларије, краткорочни смештај, општу намену и ролетне за пословне просторе. Додајте их у корпу и пошаљите поруџбину преко WhatsApp-а.",
       "breadcrumb": "Путања навигације",
       "productTitle": "Продавница WIFIGATE",
       "cart": {
@@ -10130,7 +10130,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "- obmedzené izby",
+        "tag": "Pre objekty s vysokými bezpečnostnými požiadavkami",
         "headline": "Pre citlivé zariadenia alebo oblasti s zvýšenými bezpečnostnými požiadavkami.",
         "audience": "Rozhodnete sa, kto môže vstúpiť. Záznam zobrazuje, kto otvoril vstup a ktorého prístup bol odmietnutý. Systém beží lokálne cez Bluetooth, s šifrovaným prístupom aj bez pripojenia k sieti.",
         "benefits": [
@@ -10381,7 +10381,7 @@
         "Správa udalostí a automatizácie"
       ],
       "catalogTitle": "Obchod WIFIGATE | Inteligentné jednotky na riadenie prístupu",
-      "catalogDescription": "Preskúmajte 13 produktových radov WIFIGATE: rodinné domy, bytové domy v troch veľkostiach, miestnosti s obmedzeným prístupom, kancelárie, krátkodobé ubytovanie, všeobecné použitie a rolety pre firmy. Pridajte ich do košíka a pošlite objednávku cez WhatsApp.",
+      "catalogDescription": "Preskúmajte 13 produktových radov WIFIGATE: rodinné domy, bytové domy v troch veľkostiach, objekty s vysokými bezpečnostnými požiadavkami, kancelárie, krátkodobé ubytovanie, všeobecné použitie a rolety pre firmy. Pridajte ich do košíka a pošlite objednávku cez WhatsApp.",
       "breadcrumb": "Breadkrumbová",
       "productTitle": "Obchod WIFIGATE",
       "cart": {
@@ -10466,7 +10466,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Za omejene sobe",
+        "tag": "Za objekte z visokimi varnostnimi zahtevami",
         "headline": "Za občutljive objekte ali območja z večjimi varnostnimi zahtevami.",
         "audience": "Odločite se, kdo lahko vstopi. V dnevniku je prikazana, kdo je odprl vhod in katerega dostop je bil zavržen. Sistem deluje lokalno preko Bluetooth, s šifriranim dostopom tudi brez omrežnega povezovanja.",
         "benefits": [
@@ -10717,7 +10717,7 @@
         "Upravljanje dogodkov in avtomatizacije"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni krmilniki dostopa",
-      "catalogDescription": "Raziščite 13 linij izdelkov WIFIGATE: zasebne hiše, stanovanjske stavbe v treh velikostih, prostori z omejenim dostopom, pisarne, kratkoročne nastanitve, splošna raba in rolo vrata za podjetja. Dodajte jih v košarico in naročilo pošljite prek WhatsAppa.",
+      "catalogDescription": "Raziščite 13 linij izdelkov WIFIGATE: zasebne hiše, stanovanjske stavbe v treh velikostih, objekti z visokimi varnostnimi zahtevami, pisarne, kratkoročne nastanitve, splošna raba in rolo vrata za podjetja. Dodajte jih v košarico in naročilo pošljite prek WhatsAppa.",
       "breadcrumb": "Navigacijska pot",
       "productTitle": "Trgovina WIFIGATE",
       "cart": {
@@ -10802,7 +10802,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Untuk kamar terbatas",
+        "tag": "Untuk lokasi dengan keamanan tinggi",
         "headline": "Untuk fasilitas atau area sensitif dengan persyaratan keamanan yang lebih tinggi.",
         "audience": "Anda memutuskan siapa yang bisa masuk. Log menunjukkan siapa yang membuka pintu masuk dan akses yang ditolak. Sistem berjalan secara lokal di atas Bluetooth, dengan akses tersulit bahkan tanpa koneksi jaringan.",
         "benefits": [
@@ -11053,7 +11053,7 @@
         "Mengelola acara dan otomatisasi"
       ],
       "catalogTitle": "Toko WIFIGATE | Pengontrol akses pintar",
-      "catalogDescription": "Jelajahi 13 lini produk WIFIGATE: rumah pribadi, gedung hunian dalam tiga ukuran, ruangan dengan akses terbatas, kantor, penginapan jangka pendek, penggunaan umum, dan rolling door untuk bisnis. Masukkan ke keranjang dan kirim pesanan Anda melalui WhatsApp.",
+      "catalogDescription": "Jelajahi 13 lini produk WIFIGATE: rumah pribadi, gedung hunian dalam tiga ukuran, lokasi dengan keamanan tinggi, kantor, penginapan jangka pendek, penggunaan umum, dan rolling door untuk bisnis. Masukkan ke keranjang dan kirim pesanan Anda melalui WhatsApp.",
       "breadcrumb": "Jejak navigasi",
       "productTitle": "Toko WIFIGATE",
       "cart": {
@@ -11138,7 +11138,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "สําหรับห้องที่ จํากัด",
+        "tag": "สำหรับสถานที่ที่ต้องการความปลอดภัยสูง",
         "headline": "สําหรับสถานที่ที่ไวหรือพื้นที่ที่มีความต้องการความปลอดภัยที่เพิ่มขึ้น",
         "audience": "คุณตัดสินใจว่าใครสามารถเข้า บันทึกแสดงว่าผู้ที่เปิดการเข้าถึงและผู้ที่ได้รับอนุญาตเข้าถึง ระบบทํางานในท้องถิ่นผ่าน Bluetooth, ด้วยการเข้าถึงที่เข้ารหัสแม้แต่ไม่มีการเชื่อมต่อเครือข่าย",
         "benefits": [
@@ -11389,7 +11389,7 @@
         "การจัดการเหตุการณ์และอัตโนมัติ"
       ],
       "catalogTitle": "ร้านค้า WIFIGATE | ตัวควบคุมการเข้าออกอัจฉริยะ",
-      "catalogDescription": "สำรวจผลิตภัณฑ์ WIFIGATE ทั้ง 13 รุ่น: บ้านส่วนตัว อาคารที่พักอาศัยสามขนาด ห้องที่จำกัดการเข้าถึง สำนักงาน ที่พักระยะสั้น การใช้งานทั่วไป และประตูม้วนสำหรับธุรกิจ เพิ่มลงในตะกร้าแล้วส่งคำสั่งซื้อทาง WhatsApp",
+      "catalogDescription": "สำรวจผลิตภัณฑ์ WIFIGATE ทั้ง 13 รุ่น: บ้านส่วนตัว อาคารที่พักอาศัยสามขนาด สถานที่ที่ต้องการความปลอดภัยสูง สำนักงาน ที่พักระยะสั้น การใช้งานทั่วไป และประตูม้วนสำหรับธุรกิจ เพิ่มลงในตะกร้าแล้วส่งคำสั่งซื้อทาง WhatsApp",
       "breadcrumb": "บราเรด",
       "productTitle": "ร้านค้า WIFIGATE",
       "cart": {
@@ -11474,7 +11474,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Đối với phòng bị hạn chế",
+        "tag": "Dành cho các địa điểm yêu cầu an ninh cao",
         "headline": "Đối với các cơ sở nhạy cảm hoặc khu vực với các yêu cầu an ninh cao hơn.",
         "audience": "Bạn quyết định ai có thể vào. Danh sách hiển thị ai đã mở cửa và ai bị từ chối truy cập. Hệ thống chạy địa phương qua Bluetooth, với truy cập mã hóa ngay cả khi không có kết nối mạng.",
         "benefits": [
@@ -11725,7 +11725,7 @@
         "Quản lý sự kiện và tự động hóa"
       ],
       "catalogTitle": "Cửa hàng WIFIGATE | Bộ điều khiển ra vào thông minh",
-      "catalogDescription": "Khám phá 13 dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà chung cư với ba quy mô, khu vực hạn chế ra vào, văn phòng, chỗ lưu trú ngắn ngày, sử dụng chung và cửa cuốn cho doanh nghiệp. Thêm vào giỏ hàng và gửi đơn hàng qua WhatsApp.",
+      "catalogDescription": "Khám phá 13 dòng sản phẩm WIFIGATE: nhà riêng, tòa nhà chung cư với ba quy mô, địa điểm yêu cầu an ninh cao, văn phòng, chỗ lưu trú ngắn ngày, sử dụng chung và cửa cuốn cho doanh nghiệp. Thêm vào giỏ hàng và gửi đơn hàng qua WhatsApp.",
       "breadcrumb": "Bánh mì",
       "productTitle": "Cửa hàng WIFIGATE",
       "cart": {
@@ -11810,7 +11810,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "untuk bilik terhad",
+        "tag": "Untuk premis berkeselamatan tinggi",
         "headline": "Untuk kemudahan atau kawasan sensitif dengan keperluan keselamatan yang meningkat.",
         "audience": "Anda boleh menentukan siapa yang boleh masuk. Log menunjukkan siapa yang membuka pintu masuk dan akses yang ditolak. Sistem ini berjalan secara tempatan di atas Bluetooth, dengan akses tersulit walaupun tanpa sambungan rangkaian.",
         "benefits": [
@@ -12061,7 +12061,7 @@
         "Menguruskan peristiwa dan automatik"
       ],
       "catalogTitle": "Kedai WIFIGATE | Pengawal akses pintar",
-      "catalogDescription": "Terokai 13 barisan produk WIFIGATE: rumah persendirian, bangunan kediaman dalam tiga saiz, bilik akses terhad, pejabat, penginapan jangka pendek, kegunaan umum dan pintu gulung untuk perniagaan. Masukkan ke dalam troli dan hantar pesanan anda melalui WhatsApp.",
+      "catalogDescription": "Terokai 13 barisan produk WIFIGATE: rumah persendirian, bangunan kediaman dalam tiga saiz, premis berkeselamatan tinggi, pejabat, penginapan jangka pendek, kegunaan umum dan pintu gulung untuk perniagaan. Masukkan ke dalam troli dan hantar pesanan anda melalui WhatsApp.",
       "breadcrumb": "Peti sejuk",
       "productTitle": "Kedai WIFIGATE",
       "cart": {
@@ -12146,7 +12146,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Para sa limitasyon ng mga room",
+        "tag": "Para sa mga lugar na may mataas na seguridad",
         "headline": "Para sa mga sensitive na mga objekto o mga area na may mga higit na mga mas mahusay na seguridad na mga kondisyon.",
         "audience": "Ikaw ay nagsisimula kung ano ang dapat magsisimula. Ang log ay nagbibigay ng mga taong nagbibigay ng entry at ang mga access ay hindi magbibigay. Ang sistema ay lumikha lokal sa Bluetooth, na may mga encrypted access sa loob ng isang network connection.",
         "benefits": [
@@ -12397,7 +12397,7 @@
         "Mga Mga Mga Mga Mga Mga Mga Koneksyon at Automation"
       ],
       "catalogTitle": "Tindahan WIFIGATE | Mga smart controller para sa pagpasok",
-      "catalogDescription": "Tuklasin ang 13 na product line ng WIFIGATE: mga pribadong bahay, mga residential building sa tatlong laki, mga kuwartong may limitadong access, mga opisina, mga short stay, pangkalahatang gamit at mga roller shutter ng negosyo. Idagdag ang mga ito sa cart at ipadala ang iyong order sa WhatsApp.",
+      "catalogDescription": "Tuklasin ang 13 na product line ng WIFIGATE: mga pribadong bahay, mga residential building sa tatlong laki, mga lugar na may mataas na seguridad, mga opisina, mga short stay, pangkalahatang gamit at mga roller shutter ng negosyo. Idagdag ang mga ito sa cart at ipadala ang iyong order sa WhatsApp.",
       "breadcrumb": "ang Breadcrumb",
       "productTitle": "Tindahan WIFIGATE",
       "cart": {
@@ -12482,7 +12482,7 @@
         ]
       },
       "sensitiveArea": {
-        "tag": "Korlátozott szobák",
+        "tag": "Kiemelt biztonságú helyszínekhez",
         "headline": "érzékeny létesítmények vagy területek, amelyek fokozott biztonsági követelményekkel rendelkeznek.",
         "audience": "Ön dönt, ki léphet be. A napló azt mutatja, ki nyitotta meg a bejáratot, és akinek a hozzáférését elutasították. A rendszer helyi úton fut Bluetooth, titkosított hozzáféréssel, még hálózati kapcsolat nélkül is.",
         "benefits": [
@@ -12733,7 +12733,7 @@
         "események és automatizálás kezelése"
       ],
       "catalogTitle": "Áruház WIFIGATE | Intelligens beléptetővezérlők",
-      "catalogDescription": "Fedezze fel a WIFIGATE 13 termékcsaládját: családi házak, háromféle méretű lakóépületek, korlátozott hozzáférésű helyiségek, irodák, rövid távú szálláshelyek, általános felhasználás és üzleti redőnyök. Tegye őket a kosárba, és küldje el rendelését WhatsAppon.",
+      "catalogDescription": "Fedezze fel a WIFIGATE 13 termékcsaládját: családi házak, háromféle méretű lakóépületek, kiemelt biztonságú helyszínek, irodák, rövid távú szálláshelyek, általános felhasználás és üzleti redőnyök. Tegye őket a kosárba, és küldje el rendelését WhatsAppon.",
       "breadcrumb": "Navigációs útvonal",
       "productTitle": "Áruház WIFIGATE",
       "cart": {
