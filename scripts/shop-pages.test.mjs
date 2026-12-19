@@ -566,3 +566,23 @@ for (const { code: locale } of SITE_LANGUAGES) {
     assert.equal($(".shop-main, [data-shop-cart], [data-product]").length, 0, "The redirect carries no product content");
   });
 }
+
+test("every translated shop product page links Google Play to the official WIFIGATE listing", async () => {
+  const play = "https://play.google.com/store/apps/details?id=io.wifigate.app";
+  let checked = 0;
+  for (const { code } of SITE_LANGUAGES) for (const product of products) {
+    const file = path.join(root, code === "en" ? "" : code, "shop", product, "index.html");
+    let html;
+    try { html = await readFile(file, "utf8"); } catch { continue; }
+    const $ = cheerio.load(html);
+    const badge = $(".shop-app-stores > a.shop-app-store");
+    assert.equal(badge.length, 1, file);
+    assert.equal(badge.attr("href"), play, file);
+    assert.equal(badge.attr("target"), "_blank", file);
+    assert.deepEqual(badge.attr("rel").split(/\s+/).sort(), ["noopener", "noreferrer"], file);
+    assert.match(badge.text(), /Google Play/, file);
+    assert.equal($(`.site-footer__stores > a[href="${play}"]`).length, 1, file);
+    checked++;
+  }
+  assert.ok(checked >= SITE_LANGUAGES.length * (products.length - 1), `checked ${checked} product pages`);
+});

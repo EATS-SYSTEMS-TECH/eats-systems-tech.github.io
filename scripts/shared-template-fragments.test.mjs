@@ -41,6 +41,7 @@ test('footer translation positions and cookie action stay stable', () => {
 test('footer external destinations retain safe opener policy and native contact routes', () => {
   const $ = fragments.get('templates/partials/site-footer.template.html');
   assert.equal($('.site-footer__stores > a').length, 2);
+  assert.equal($('.site-footer__stores > a').first().attr('href'), 'https://play.google.com/store/apps/details?id=io.wifigate.app', 'Google Play opens the official listing');
   assert.equal($('a[href="mailto:support@wifigate.io"]').length, 1);
   assert.deepEqual($('.site-footer__social-link').map((_, node) => $(node).attr('aria-label')).get(), ['Facebook', 'YouTube', 'LinkedIn', 'Instagram', 'WhatsApp']);
   $('a[target="_blank"]').each((_, node) => { const rel = $(node).attr('rel').split(/\s+/); assert.ok(rel.includes('noopener')); assert.ok(rel.includes('noreferrer')); });

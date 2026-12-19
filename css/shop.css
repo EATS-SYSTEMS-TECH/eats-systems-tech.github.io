@@ -1174,6 +1174,13 @@ body.shop-viewer-open {
 .shop-app-store svg {
   flex: none;
 }
+a.shop-app-store {
+  text-decoration: none;
+}
+a.shop-app-store:is(:hover, :focus-visible) {
+  border-color: #146bff;
+  background: #146bff;
+}
 .shop-app-store__text {
   display: grid;
   gap: 1px;
