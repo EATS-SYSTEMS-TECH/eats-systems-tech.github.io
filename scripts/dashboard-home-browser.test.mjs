@@ -47,9 +47,10 @@ async function openDrawer(page, trigger, id) {
   return drawer;
 }
 
-test("The graphite home bar keeps its white controls separate from the light mobile dock and menus", async t => {
+test("The dashboard keeps the light header and blue actions on desktop and mobile", async t => {
   const { page, errors } = await dashboard(t, founder, "he");
-  const graphite = "rgb(23, 24, 27)";
+  const navy = "rgb(16, 31, 56)";
+  const menuInk = "rgb(15, 23, 42)";
   const white = "rgb(255, 255, 255)";
   const blue = "rgb(16, 95, 241)";
   const color = (selector, property = "color") =>
@@ -58,15 +59,14 @@ test("The graphite home bar keeps its white controls separate from the light mob
   for (const width of [1440, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: width <= 740 ? 844 : 1000 });
     await page.mouse.click(1, 1);
-    assert.equal(await color(".platform-header", "backgroundColor"), graphite);
-    assert.equal(await page.locator(".platform-header").evaluate(el => getComputedStyle(el, "::before").content), "none");
-    assert.equal(await color(".platform-header .brand img", "filter"), "brightness(0) invert(1)");
-    for (const selector of ["#platform-language", "#manager-profile-button", "#product-switcher-button"]) {
-      assert.equal(await color(selector), white, selector);
+    assert.equal(await color(".platform-header", "backgroundColor"), white);
+    assert.equal(await color("body", "backgroundColor"), "rgb(245, 248, 253)");
+    assert.equal(await color(".platform-header .brand img", "filter"), "none");
+    for (const selector of ["#platform-language", "#product-switcher-button", "a.dashboard-website-link", ".role-guide-trigger"]) {
+      assert.equal(await color(selector), navy, selector);
     }
-    assert.equal(await color("a.dashboard-website-link"), width <= 740 ? graphite : white);
-    assert.equal(await color(".role-guide-trigger"), blue);
-    assert.equal(await color("#home-profile", "backgroundColor"), graphite);
+    assert.equal(await color("#manager-profile-button"), menuInk);
+    assert.equal(await color("#home-profile", "backgroundColor"), blue);
     assert.equal(await color("#home-costs"), blue);
     assert.equal(await color('#product-grid [data-product="manager"] .profile-plan-footer a'), blue);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -76,7 +76,7 @@ test("The graphite home bar keeps its white controls separate from the light mob
     await page.locator("#platform-language").click();
     await page.locator("#platform-language-options").waitFor();
     assert.equal(await color("#platform-language-options", "backgroundColor"), white);
-    assert.equal(await color('#platform-language-options a[lang="en"]'), graphite);
+    assert.equal(await color('#platform-language-options a[lang="en"]'), menuInk);
     await page.keyboard.press("Escape");
   }
   assert.deepEqual(errors, []);
