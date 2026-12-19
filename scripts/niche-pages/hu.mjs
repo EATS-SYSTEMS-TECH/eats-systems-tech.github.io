@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Állandó hozzáféréssel rendelkező tagok és edzők. Meghívásos vendégek.",
-          "text": "A rendszeres tagokat, edzőket és személyzetet egy listán kezelik, a vendégek pedig meghívást kapnak a választott órákra. Nincs kulcscsere gazdát.",
+          "title": "Közös adminisztrátori csapat.",
+          "text": "Több adminisztrátor együtt kezeli a létesítményt, mindenki a saját telefonjáról.",
           "tags": [
-            "Tagok",
-            "Edzők",
-            "Munkatársak és vendégek"
+            "Akár 20 adminisztrátor",
+            "Kezelés telefonról",
+            "Csapatmunka"
           ]
         },
         {

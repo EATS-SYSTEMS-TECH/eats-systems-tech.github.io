@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Leden en coaches met permanente toegang. Gasten op uitnodiging.",
-          "text": "Vaste leden, coaches en staf worden op één lijst beheerd en gasten krijgen een uitnodiging voor de uren die jij kiest. Geen sleutels die van eigenaar veranderen.",
+          "title": "Een gedeeld beheerteam.",
+          "text": "Meerdere beheerders runnen de locatie samen, ieder via de eigen telefoon.",
           "tags": [
-            "Leden",
-            "Trainers",
-            "Medewerkers en gasten"
+            "Tot 20 beheerders",
+            "Beheer via je telefoon",
+            "Samenwerken"
           ]
         },
         {

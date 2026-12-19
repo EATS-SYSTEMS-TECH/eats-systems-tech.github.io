@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Ahli dan jurulatih dengan akses tetap. Tetamu dengan jemputan.",
-          "text": "Ahli tetap, jurulatih dan kakitangan diuruskan dalam satu senarai dan tetamu mendapat jemputan untuk waktu yang anda pilih. Tiada kunci bertukar tangan.",
+          "title": "Pasukan pengurusan bersama.",
+          "text": "Beberapa pentadbir menguruskan fasiliti bersama-sama, masing-masing dari telefon sendiri.",
           "tags": [
-            "Ahli",
-            "Jurulatih",
-            "Pekerja dan tetamu"
+            "Sehingga 20 pentadbir",
+            "Urus dari telefon",
+            "Kerja berpasukan"
           ]
         },
         {

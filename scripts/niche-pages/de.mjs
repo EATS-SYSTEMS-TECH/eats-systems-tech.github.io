@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Mitglieder und Trainer mit permanentem Zugang. Gäste auf Einladung.",
-          "text": "Reguläre Mitglieder, Trainer und Mitarbeiter werden auf einer Liste verwaltet und Gäste erhalten eine Einladung zu den von Ihnen gewählten Stunden. Keine Schlüssel, die den Besitzer wechseln.",
+          "title": "Ein gemeinsames Admin-Team.",
+          "text": "Mehrere Admins verwalten die Anlage gemeinsam, jeweils vom eigenen Smartphone aus.",
           "tags": [
-            "Mitglieder",
-            "Trainer",
-            "Mitarbeiter und Gäste"
+            "Bis zu 20 Admins",
+            "Verwaltung per Smartphone",
+            "Teamarbeit"
           ]
         },
         {

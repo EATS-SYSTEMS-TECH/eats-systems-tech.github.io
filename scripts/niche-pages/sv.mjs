@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Medlemmar och tränare med permanent tillgång. Gäster genom inbjudan.",
-          "text": "Ordinarie medlemmar, tränare och personal hanteras på en lista och gästerna får en inbjudan för de timmar du väljer. Inga nycklar byter ägare.",
+          "title": "Ett gemensamt administratörsteam.",
+          "text": "Flera administratörer sköter anläggningen tillsammans, var och en från sin egen mobil.",
           "tags": [
-            "Medlemmar",
-            "Tränare",
-            "Anställda och gäster"
+            "Upp till 20 administratörer",
+            "Hantering från mobilen",
+            "Teamarbete"
           ]
         },
         {

@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Membri și antrenori cu acces permanent. Invitați prin invitație.",
-          "text": "Membrii obișnuiți, antrenorii și personalul sunt gestionați pe o singură listă, iar oaspeții primesc o invitație pentru orele pe care le alegeți. Fără chei schimbând mâinile.",
+          "title": "O echipă de administrare comună.",
+          "text": "Mai mulți administratori gestionează împreună baza sportivă, fiecare de pe propriul telefon.",
           "tags": [
-            "Abonați",
-            "Antrenori",
-            "Angajați și oaspeți"
+            "Până la 20 de administratori",
+            "Administrare de pe telefon",
+            "Lucru în echipă"
           ]
         },
         {

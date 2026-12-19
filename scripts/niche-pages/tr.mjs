@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Kalıcı erişime sahip üyeler ve koçlar. Davet ile misafirler.",
-          "text": "Düzenli üyeler, antrenörler ve personel tek bir listede yönetilir ve konuklar seçtiğiniz saatler için davet alırlar. Anahtarların el değiştirmesi yok.",
+          "title": "Ortak bir yönetim ekibi.",
+          "text": "Birden fazla yönetici tesisi birlikte yönetir, her biri kendi telefonundan.",
           "tags": [
-            "Üyeler",
-            "Antrenörler",
-            "Çalışanlar ve misafirler"
+            "20 yöneticiye kadar",
+            "Telefondan yönetim",
+            "Ekip çalışması"
           ]
         },
         {

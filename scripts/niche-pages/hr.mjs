@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Članovi i treneri sa stalnim pristupom. Gosti po pozivu.",
-          "text": "Redovni članovi, treneri i osoblje vode se na jednom popisu, a gosti dobivaju pozivnice za sate koje odaberete. Nema ključeva koji mijenjaju ruke.",
+          "title": "Zajednički tim za upravljanje.",
+          "text": "Više administratora zajedno upravlja objektom, svatko sa svog telefona.",
           "tags": [
-            "Članovi",
-            "Treneri",
-            "Zaposlenici i gosti"
+            "Do 20 administratora",
+            "Upravljanje s telefona",
+            "Timski rad"
           ]
         },
         {

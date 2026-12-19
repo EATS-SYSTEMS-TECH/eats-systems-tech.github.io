@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Mga miyembro at coach na may permanenteng access. Mga bisita sa pamamagitan ng imbitasyon.",
-          "text": "Ang mga regular na miyembro, coach, at staff ay pinamamahalaan sa isang listahan, at ang mga bisita ay nakakakuha ng imbitasyon para sa mga oras na pipiliin mo. Walang susi na nagpapalit ng kamay.",
+          "title": "Isang shared na management team.",
+          "text": "Ilang admin ang sabay-sabay na namamahala sa pasilidad, bawat isa mula sa sarili niyang telepono.",
           "tags": [
-            "Mga miyembro",
-            "Mga coach",
-            "Empleyado at bisita"
+            "Hanggang 20 admin",
+            "Pamamahala mula sa telepono",
+            "Pagtutulungan"
           ]
         },
         {

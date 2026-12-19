@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Člani in trenerji s stalnim dostopom. Gostje po povabilu.",
-          "text": "Redni člani, trenerji in osebje se vodijo na enem seznamu, gostje pa prejmejo povabilo za ure, ki jih izberete. Ključi ne menjajo lastnika.",
+          "title": "Skupna ekipa skrbnikov.",
+          "text": "Več skrbnikov skupaj upravlja objekt, vsak s svojega telefona.",
           "tags": [
-            "Člani",
-            "Trenerji",
-            "Zaposleni in gostje"
+            "Do 20 skrbnikov",
+            "Upravljanje s telefonom",
+            "Timsko delo"
           ]
         },
         {

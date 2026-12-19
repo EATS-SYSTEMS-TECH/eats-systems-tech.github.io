@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Členové a trenéři s trvalým přístupem. Hosté na pozvání.",
-          "text": "Řádní členové, trenéři a zaměstnanci jsou vedeni na jednom seznamu a hosté dostanou pozvánku na hodiny, které si zvolíte. Žádné klíče k výměně rukou.",
+          "title": "Společný tým správců.",
+          "text": "Sportoviště spravuje několik správců společně, každý ze svého telefonu.",
           "tags": [
-            "Členové",
-            "Trenéři",
-            "Zaměstnanci a hosté"
+            "Až 20 správců",
+            "Správa z telefonu",
+            "Týmová práce"
           ]
         },
         {

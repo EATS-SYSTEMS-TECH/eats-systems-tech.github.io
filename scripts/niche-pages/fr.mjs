@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Membres et coachs avec accès permanent. Invités sur invitation.",
-          "text": "Les membres réguliers, les entraîneurs et le personnel sont gérés sur une seule liste et les invités reçoivent une invitation pour les heures que vous choisissez. Aucune clé ne change de main.",
+          "title": "Une équipe de gestion partagée.",
+          "text": "Plusieurs administrateurs gèrent l'établissement ensemble, chacun depuis son propre téléphone.",
           "tags": [
-            "Abonnés",
-            "Coachs",
-            "Employés et visiteurs"
+            "Jusqu'à 20 administrateurs",
+            "Gestion depuis le téléphone",
+            "Travail d'équipe"
           ]
         },
         {

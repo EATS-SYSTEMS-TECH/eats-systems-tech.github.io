@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Membri e allenatori con accesso permanente. Ospiti su invito.",
-          "text": "I membri abituali, gli allenatori e lo staff vengono gestiti in un unico elenco e gli ospiti ricevono un invito per le ore da te scelte. Nessuna chiave che cambia di mano.",
+          "title": "Un team di gestione condiviso.",
+          "text": "Più amministratori gestiscono la struttura insieme, ciascuno dal proprio smartphone.",
           "tags": [
-            "Soci",
-            "Allenatori",
-            "Dipendenti e ospiti"
+            "Fino a 20 amministratori",
+            "Gestione da smartphone",
+            "Lavoro di squadra"
           ]
         },
         {

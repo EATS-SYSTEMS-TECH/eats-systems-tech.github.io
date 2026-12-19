@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Socios y entrenadores con acceso permanente. Invitados por invitación.",
-          "text": "Los miembros habituales, los entrenadores y el personal se administran en una lista, y los invitados reciben una invitación para el horario que usted elija. No hay llaves que cambien de manos.",
+          "title": "Un equipo de administración compartido.",
+          "text": "Varios administradores gestionan la instalación juntos, cada uno desde su propio teléfono.",
           "tags": [
-            "Socios",
-            "Entrenadores",
-            "Empleados e invitados"
+            "Hasta 20 administradores",
+            "Gestión desde el teléfono",
+            "Trabajo en equipo"
           ]
         },
         {

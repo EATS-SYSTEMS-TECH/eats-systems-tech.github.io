@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Anggota dan pelatih dengan akses permanen. Tamu berdasarkan undangan.",
-          "text": "Anggota reguler, pelatih, dan staf dikelola dalam satu daftar, dan para tamu mendapat undangan untuk jam kerja yang Anda pilih. Tidak ada kunci yang berpindah tangan.",
+          "title": "Tim pengelola bersama.",
+          "text": "Beberapa admin mengelola fasilitas bersama-sama, masing-masing dari ponselnya sendiri.",
           "tags": [
-            "Anggota",
-            "Pelatih",
-            "Staf dan tamu"
+            "Hingga 20 admin",
+            "Kelola dari ponsel",
+            "Kerja tim"
           ]
         },
         {

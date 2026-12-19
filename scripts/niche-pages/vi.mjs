@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Các thành viên và huấn luyện viên có quyền truy cập vĩnh viễn. Khách theo lời mời.",
-          "text": "Các thành viên, huấn luyện viên và nhân viên thông thường được quản lý trên một danh sách và khách sẽ nhận được lời mời theo giờ bạn chọn. Không có chìa khóa đổi tay.",
+          "title": "Đội ngũ quản lý chung.",
+          "text": "Nhiều quản trị viên cùng quản lý cơ sở, mỗi người từ điện thoại của mình.",
           "tags": [
-            "Hội viên",
-            "Huấn luyện viên",
-            "Nhân viên và khách"
+            "Tối đa 20 quản trị viên",
+            "Quản lý bằng điện thoại",
+            "Làm việc nhóm"
           ]
         },
         {

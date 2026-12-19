@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Członkowie i trenerzy ze stałym dostępem. Goście na zaproszenie.",
-          "text": "Stali członkowie, trenerzy i pracownicy są zarządzani na jednej liście, a goście otrzymują zaproszenia na wybrane przez Ciebie godziny. Żadne klucze nie zmieniają rąk.",
+          "title": "Wspólny zespół administratorów.",
+          "text": "Kilku administratorów wspólnie zarządza obiektem, każdy ze swojego telefonu.",
           "tags": [
-            "Klubowicze",
-            "Trenerzy",
-            "Pracownicy i goście"
+            "Do 20 administratorów",
+            "Zarządzanie z telefonu",
+            "Praca zespołowa"
           ]
         },
         {

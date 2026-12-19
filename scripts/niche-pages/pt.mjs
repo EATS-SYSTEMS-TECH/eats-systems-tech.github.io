@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Sócios e treinadores com acesso permanente. Convidados por convite.",
-          "text": "Os membros regulares, treinadores e funcionários são geridos numa lista, e os convidados recebem um convite para o horário que escolher. Não há chaves a mudar de mãos.",
+          "title": "Uma equipa de gestão partilhada.",
+          "text": "Vários administradores gerem o espaço em conjunto, cada um a partir do seu telemóvel.",
           "tags": [
-            "Sócios",
-            "Treinadores",
-            "Funcionários e visitas"
+            "Até 20 administradores",
+            "Gestão pelo telemóvel",
+            "Trabalho de equipa"
           ]
         },
         {

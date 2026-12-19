@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Jäsenet ja valmentajat, joilla on pysyvä pääsy. Vieraita kutsusta.",
-          "text": "Vakiojäseniä, valmentajia ja henkilökuntaa hallitaan yhdellä listalla, ja vieraat saavat kutsun valitsemillesi tunneille. Ei avaimia vaihtamassa omistajaa.",
+          "title": "Yhteinen ylläpitotiimi.",
+          "text": "Useampi ylläpitäjä hallinnoi tiloja yhdessä, kukin omalla puhelimellaan.",
           "tags": [
-            "Jäsenet",
-            "Valmentajat",
-            "Työntekijät ja vieraat"
+            "Jopa 20 ylläpitäjää",
+            "Hallinta puhelimella",
+            "Tiimityö"
           ]
         },
         {

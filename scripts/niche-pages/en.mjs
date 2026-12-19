@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Members and coaches with permanent access. Guests by invite.",
-          "text": "Regular members, coaches, and staff are managed on one list, and guests get an invite for the hours you choose. No keys changing hands.",
+          "title": "A shared management team.",
+          "text": "Several admins run the facility together, each from their own phone.",
           "tags": [
-            "Members",
-            "Coaches",
-            "Staff and guests"
+            "Up to 20 admins",
+            "Managed from your phone",
+            "Teamwork"
           ]
         },
         {

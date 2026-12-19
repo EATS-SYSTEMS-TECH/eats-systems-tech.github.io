@@ -1196,12 +1196,12 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Medlemmer og trenere med permanent tilgang. Gjester etter invitasjon.",
-          "text": "Vanlige medlemmer, trenere og ansatte administreres på én liste, og gjestene får en invitasjon til timene du velger. Ingen nøkler som skifter hender.",
+          "title": "Et felles administrasjonsteam.",
+          "text": "Flere administratorer styrer anlegget sammen, hver fra sin egen mobil.",
           "tags": [
-            "Medlemmer",
-            "Trenere",
-            "Ansatte og gjester"
+            "Opptil 20 administratorer",
+            "Styring fra mobilen",
+            "Teamarbeid"
           ]
         },
         {
