@@ -1293,6 +1293,9 @@ export default {
             "Padel",
             "טניס",
             "חדרי כושר"
+          ],
+          "localeOnlyTags": [
+            "ועוד..."
           ]
         }
       ],
