@@ -1277,6 +1277,11 @@ export default {
           "answer": "Kontroler WIFIGATE ALL M podržava do 999 korisnika i do 20 administratora. Gosti koji dobiju pozivnicu ne računaju se u to ograničenje."
         },
         {
+          "question": "Može li teretana raditi 24/7 bez osoblja na ulazu?",
+          "answer": "Što se tiče ulaza, da. Svaki član dobiva osobnu pozivnicu za korisnika, bez dozvole za pozivanje gostiju, i otvara telefonom u bilo koje doba, osim kad zakazani događaj drži ulaz zatvorenim. Kad članstvo završi, člana uklanjate u aplikaciji*, a nema čipa ni privjeska koji treba vratiti. Ako je uključeno spremanje povijesti, bilježi se tko je otvorio i kada.",
+          "note": "* Uz WIFIGATE Manager i kontroler povezan na Wi-Fi, članove možete ukloniti i na daljinu, u pregledniku."
+        },
+        {
           "question": "Mogu li vidjeti tko je ušao u objekt i kada?",
           "answer": "Da, ako su administratori sustava uključili spremanje povijesti. Povijest ulazaka pokazuje tko je otvorio ulaz i kada, uključujući odbijene pokušaje. Ne pokazuje tko je trenutačno u objektu."
         },

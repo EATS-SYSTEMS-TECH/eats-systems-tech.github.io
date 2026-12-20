@@ -1277,6 +1277,11 @@ export default {
           "answer": "Der WIFIGATE ALL M Controller unterstützt bis zu 999 Benutzer und bis zu 20 Administratoren. Gäste, die eine Einladung erhalten, werden auf dieses Limit nicht angerechnet."
         },
         {
+          "question": "Kann ein Fitnessstudio 24/7 ohne Personal am Eingang betrieben werden?",
+          "answer": "Was den Zutritt angeht, ja. Jedes Mitglied erhält eine persönliche Einladung als Nutzer, ohne die Berechtigung, Gäste einzuladen, und öffnet mit dem Smartphone zu jeder Uhrzeit, außer während einer geplanten Veranstaltung, bei der der Eingang geschlossen bleibt. Endet die Mitgliedschaft, entfernen Sie das Mitglied in der App*, und es muss kein Chip oder Transponder zurückgegeben werden. Ist das Speichern der Historie aktiviert, wird festgehalten, wer wann geöffnet hat.",
+          "note": "* Mit WIFIGATE Manager und einem Controller, der mit Wi‑Fi verbunden ist, können Sie Mitglieder auch aus der Ferne über den Browser entfernen."
+        },
+        {
           "question": "Kann ich sehen, wer wann die Anlage betreten hat?",
           "answer": "Ja, wenn die Systemadministratoren das Speichern der Historie aktiviert haben. Die Zutrittshistorie zeigt, wer den Eingang wann geöffnet hat, einschließlich abgelehnter Versuche. Sie zeigt nicht, wer sich gerade auf der Anlage befindet."
         },

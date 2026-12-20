@@ -1277,6 +1277,11 @@ export default {
           "answer": "WIFIGATE ALL M -ohjain tukee enintään 999 käyttäjää ja enintään 20 ylläpitäjää. Kutsun saaneita vieraita ei lasketa tähän rajaan."
         },
         {
+          "question": "Voiko kuntosali olla auki 24/7 ilman henkilökuntaa sisäänkäynnillä?",
+          "answer": "Kulun osalta kyllä. Jokainen jäsen saa henkilökohtaisen käyttäjäkutsun ilman oikeutta kutsua vieraita ja avaa puhelimella mihin aikaan tahansa, paitsi silloin, kun aikataulun mukainen tapahtuma pitää sisäänkäynnin kiinni. Kun jäsenyys päättyy, poistat jäsenen sovelluksesta*, eikä sirua tai avainnappia tarvitse palauttaa. Jos historian tallennus on käytössä, historiaan kirjautuu, kuka avasi ja milloin.",
+          "note": "* WIFIGATE Managerin ja Wi-Fi-verkkoon yhdistetyn ohjaimen avulla voit poistaa jäseniä myös etänä selaimella."
+        },
+        {
           "question": "Näenkö, kuka tuli tiloihin ja milloin?",
           "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat ottaneet historian tallennuksen käyttöön. Kulkuhistoria näyttää, kuka avasi sisäänkäynnin ja milloin, myös hylätyt kulkuyritykset. Se ei näytä, kuka on tiloissa juuri nyt."
         },

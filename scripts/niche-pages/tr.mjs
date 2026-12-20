@@ -1277,6 +1277,11 @@ export default {
           "answer": "WIFIGATE ALL M denetleyicisi en fazla 999 kullanıcıyı ve en fazla 20 yöneticiyi destekler. Davet alan misafirler bu sınıra dahil edilmez."
         },
         {
+          "question": "Bir spor salonu girişte personel olmadan 24/7 çalışabilir mi?",
+          "answer": "Giriş açısından evet. Her üye, misafir davet etme yetkisi olmayan kişisel bir kullanıcı daveti alır ve planlanmış bir etkinliğin girişi kapalı tuttuğu saatler dışında, günün her saatinde telefonuyla açar. Üyelik sona erdiğinde üyeyi uygulamadan* kaldırırsınız ve iade edilecek bir çip ya da anahtarlık yoktur. Geçmiş kaydı etkinse kimin ne zaman açtığı kaydedilir.",
+          "note": "* WIFIGATE Manager ve Wi‑Fi'ye bağlı bir denetleyiciyle üyeleri tarayıcınızdan uzaktan da kaldırabilirsiniz."
+        },
+        {
           "question": "Tesise kimin ne zaman girdiğini görebilir miyim?",
           "answer": "Evet, sistem yöneticileri geçmiş kaydını etkinleştirdiyse. Giriş geçmişi, reddedilen denemeler dahil girişi kimin ne zaman açtığını gösterir. Şu anda tesiste kimin bulunduğunu göstermez."
         },

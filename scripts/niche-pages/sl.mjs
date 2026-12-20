@@ -1277,6 +1277,11 @@ export default {
           "answer": "Krmilnik WIFIGATE ALL M podpira do 999 uporabnikov in do 20 skrbnikov. Gostje, ki prejmejo povabilo, se v to omejitev ne štejejo."
         },
         {
+          "question": "Ali lahko fitnes center deluje 24/7 brez osebja na vhodu?",
+          "answer": "Kar zadeva vstop, da. Vsak član dobi osebno povabilo za uporabnika, brez dovoljenja za vabljenje gostov, in s telefonom odpira ob kateri koli uri, razen kadar je vhod zaradi načrtovanega dogodka zaprt. Ko se članstvo konča, člana odstranite v aplikaciji*, čipa ali obeska pa ni treba vračati. Če je vklopljeno shranjevanje zgodovine, se beleži, kdo je odprl in kdaj.",
+          "note": "* Z WIFIGATE Manager in krmilnikom, povezanim z omrežjem Wi‑Fi, lahko člane odstranite tudi na daljavo, prek brskalnika."
+        },
+        {
           "question": "Ali lahko vidim, kdo je vstopil v objekt in kdaj?",
           "answer": "Da, če so skrbniki sistema vklopili shranjevanje zgodovine. Zgodovina vstopov pokaže, kdo je odprl vhod in kdaj, vključno z zavrnjenimi poskusi. Ne pokaže, kdo je trenutno v objektu."
         },

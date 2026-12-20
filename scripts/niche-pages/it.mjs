@@ -1277,6 +1277,11 @@ export default {
           "answer": "Il controller WIFIGATE ALL M supporta fino a 999 utenti e fino a 20 amministratori. Gli ospiti che ricevono un invito non rientrano in questo limite."
         },
         {
+          "question": "Una palestra può funzionare 24/7 senza personale all'ingresso?",
+          "answer": "Per quanto riguarda l'accesso, sì. Ogni membro riceve un invito personale come utente, senza il permesso di invitare ospiti, e apre dallo smartphone a qualsiasi ora, tranne durante un evento programmato che tiene chiuso l'ingresso. Quando l'abbonamento termina, rimuovi il membro dall'app* e non ci sono chip né tag da restituire. Se il salvataggio della cronologia è attivo, viene registrato chi ha aperto e quando.",
+          "note": "* Con WIFIGATE Manager e un controller connesso al Wi‑Fi, puoi rimuovere i membri anche da remoto, dal browser."
+        },
+        {
           "question": "Posso vedere chi è entrato nella struttura e quando?",
           "answer": "Sì, se gli amministratori del sistema hanno attivato il salvataggio della cronologia. La cronologia degli accessi mostra chi ha aperto l'ingresso e quando, compresi i tentativi rifiutati. Non mostra chi si trova nella struttura in questo momento."
         },

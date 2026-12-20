@@ -1277,6 +1277,11 @@ export default {
           "answer": "Un contrôleur WIFIGATE ALL M prend en charge jusqu'à 999 utilisateurs et jusqu'à 20 administrateurs. Les invités ayant reçu une invitation ne sont pas comptés dans cette limite."
         },
         {
+          "question": "Une salle de sport peut-elle fonctionner 24/7 sans personnel à l'entrée ?",
+          "answer": "Pour ce qui est de l'accès, oui. Chaque membre reçoit une invitation personnelle en tant qu'utilisateur, sans autorisation d'ajouter des invités, et ouvre depuis son téléphone à toute heure, sauf pendant un événement programmé qui maintient l'entrée fermée. À la fin de l'abonnement, vous retirez le membre de l'application*, et il n'y a ni puce ni badge à rendre. Si l'enregistrement de l'historique est activé, le système garde une trace de qui a ouvert et quand.",
+          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi‑Fi, vous pouvez aussi retirer des membres à distance, depuis votre navigateur."
+        },
+        {
           "question": "Puis-je voir qui est entré sur le site, et quand ?",
           "answer": "Oui, si les administrateurs du système ont activé l'enregistrement de l'historique. L'historique des accès indique qui a ouvert l'accès et quand, y compris les tentatives refusées. Il n'indique pas qui se trouve actuellement sur place."
         },

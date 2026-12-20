@@ -1277,6 +1277,11 @@ export default {
           "answer": "A WIFIGATE ALL M vezérlő legfeljebb 999 felhasználót és legfeljebb 20 adminisztrátort támogat. A meghívót kapó vendégek nem számítanak bele ebbe a keretbe."
         },
         {
+          "question": "Működhet egy edzőterem 24/7 személyzet nélkül a bejáratnál?",
+          "answer": "Ami a belépést illeti, igen. Minden tag személyes felhasználói meghívót kap, vendégmeghívási jogosultság nélkül, és a nap bármely órájában a telefonjáról nyithat, kivéve, amikor egy ütemezett esemény zárva tartja a bejáratot. Amikor a tagság véget ér, Ön eltávolítja a tagot az alkalmazásban*, és nincs visszaadandó chip vagy címke. Ha az előzmények mentése be van kapcsolva, a rendszer rögzíti, ki és mikor nyitott.",
+          "note": "* A WIFIGATE Manager segítségével és egy Wi-Fi-hez csatlakoztatott vezérlővel a tagokat távolról, a böngészőből is eltávolíthatja."
+        },
+        {
           "question": "Láthatom, ki és mikor lépett be a létesítménybe?",
           "answer": "Igen, ha a rendszer adminisztrátorai bekapcsolták az előzmények mentését. A belépési előzmények megmutatják, ki és mikor nyitotta ki a bejáratot, beleértve az elutasított próbálkozásokat is. Azt nem mutatják, hogy éppen ki tartózkodik a létesítményben."
         },

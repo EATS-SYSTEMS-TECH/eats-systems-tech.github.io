@@ -1277,6 +1277,11 @@ export default {
           "answer": "Pengawal WIFIGATE ALL M menyokong sehingga 999 pengguna dan sehingga 20 pentadbir. Tetamu yang menerima jemputan tidak dikira dalam had ini."
         },
         {
+          "question": "Bolehkah gimnasium beroperasi 24/7 tanpa kakitangan di pintu masuk?",
+          "answer": "Dari segi kemasukan, boleh. Setiap ahli mendapat jemputan pengguna peribadi tanpa kebenaran untuk menjemput tetamu, dan membuka dari telefon mereka pada bila-bila masa kecuali ketika ada acara berjadual yang menutup pintu masuk. Apabila keahlian tamat, anda mengalih keluar ahli itu dalam apl*, dan tiada cip atau tag yang perlu dipulangkan. Jika penyimpanan sejarah dihidupkan, sistem merekodkan siapa yang membuka dan bila.",
+          "note": "* Dengan WIFIGATE Manager dan pengawal yang bersambung ke Wi‑Fi, anda juga boleh mengalih keluar ahli dari jauh melalui pelayar."
+        },
+        {
           "question": "Bolehkah saya melihat siapa yang masuk ke kompleks dan bila?",
           "answer": "Boleh, jika pentadbir sistem telah menghidupkan penyimpanan sejarah. Sejarah kemasukan menunjukkan siapa yang membuka pintu masuk dan bila, termasuk percubaan yang ditolak. Ia tidak menunjukkan siapa yang berada di dalam kompleks sekarang."
         },

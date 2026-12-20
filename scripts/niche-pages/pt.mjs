@@ -1277,6 +1277,11 @@ export default {
           "answer": "O controlador WIFIGATE ALL M suporta até 999 utilizadores e até 20 administradores. Os convidados que recebem um convite não contam para este limite."
         },
         {
+          "question": "Um ginásio pode funcionar 24/7 sem pessoal na entrada?",
+          "answer": "No que diz respeito à entrada, sim. Cada membro recebe um convite pessoal como utilizador, sem permissão para adicionar convidados, e abre pelo telemóvel a qualquer hora, exceto durante um evento programado que mantenha a entrada fechada. Quando a inscrição termina, remove o membro da aplicação*, e não há chip nem tag para devolver. Se a gravação do histórico estiver ativada, fica registado quem abriu e quando.",
+          "note": "* Com o WIFIGATE Manager e um controlador ligado ao Wi‑Fi, também pode remover membros à distância, a partir do navegador."
+        },
+        {
           "question": "Posso ver quem entrou nas instalações e quando?",
           "answer": "Sim, se os administradores do sistema tiverem ativado a gravação do histórico. O histórico de acessos mostra quem abriu a entrada e quando, incluindo tentativas recusadas. Não mostra quem está no espaço neste momento."
         },

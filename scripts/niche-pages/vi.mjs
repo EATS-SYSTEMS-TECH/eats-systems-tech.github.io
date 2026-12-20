@@ -1277,6 +1277,11 @@ export default {
           "answer": "Bộ điều khiển WIFIGATE ALL M hỗ trợ tối đa 999 người dùng và tối đa 20 quản trị viên. Khách nhận lời mời không được tính vào giới hạn này."
         },
         {
+          "question": "Phòng gym có thể hoạt động 24/7 mà không cần nhân viên ở lối vào không?",
+          "answer": "Xét về việc ra vào thì có. Mỗi hội viên nhận một lời mời người dùng cá nhân, không có quyền mời khách, và mở bằng điện thoại vào bất kỳ giờ nào, trừ những khung giờ có sự kiện đã lên lịch giữ lối vào đóng. Khi gói hội viên kết thúc, bạn xóa hội viên đó trong ứng dụng*, và không có chip hay thẻ nào phải trả lại. Nếu bật lưu lịch sử, hệ thống sẽ ghi lại ai đã mở và vào lúc nào.",
+          "note": "* Với WIFIGATE Manager và bộ điều khiển kết nối Wi‑Fi, bạn cũng có thể xóa hội viên từ xa qua trình duyệt."
+        },
+        {
           "question": "Có thể xem ai đã vào cơ sở và vào lúc nào không?",
           "answer": "Có, nếu quản trị viên hệ thống đã bật lưu lịch sử. Lịch sử ra vào cho biết ai đã mở lối vào và vào lúc nào, kể cả các lần thử mở bị từ chối. Lịch sử không cho biết hiện ai đang ở trong cơ sở."
         },

@@ -1277,6 +1277,11 @@ export default {
           "answer": "A WIFIGATE ALL M controller supports up to 999 users and up to 20 admins. Guests who receive an invite don't count toward this limit."
         },
         {
+          "question": "Can a gym run 24/7 without staff at the entrance?",
+          "answer": "As far as entry goes, yes. Each member gets a personal user invitation without permission to invite guests, and opens from their phone at any hour, except during a scheduled event that keeps the entrance closed. When a membership ends, you remove the member in the app*, and there's no chip or tag to hand back. If history saving is on, it records who opened and when.",
+          "note": "* With WIFIGATE Manager and a controller connected to Wi-Fi, you can also remove members remotely from your browser."
+        },
+        {
           "question": "Can I see who entered the facility and when?",
           "answer": "Yes, if the system admins turned on history saving. The access history shows who opened the entrance and when, including refused attempts. It does not show who is inside right now."
         },

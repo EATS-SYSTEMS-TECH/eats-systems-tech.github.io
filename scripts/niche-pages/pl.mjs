@@ -1277,6 +1277,11 @@ export default {
           "answer": "Kontroler WIFIGATE ALL M obsługuje do 999 użytkowników i do 20 administratorów. Goście, którzy otrzymują zaproszenie, nie są wliczani do tego limitu."
         },
         {
+          "question": "Czy siłownia może działać 24/7 bez obsługi przy wejściu?",
+          "answer": "Jeśli chodzi o samo wejście, tak. Każda osoba z karnetem otrzymuje osobiste zaproszenie użytkownika, bez uprawnienia do zapraszania gości, i otwiera wejście telefonem o każdej porze, z wyjątkiem zaplanowanego wydarzenia, podczas którego wejście jest zamknięte. Gdy karnet się kończy, usuwasz tę osobę z aplikacji* i nie trzeba zwracać chipa ani breloka. Jeśli zapisywanie historii jest włączone, zostaje zapisane, kto otworzył i kiedy.",
+          "note": "* Z WIFIGATE Manager i kontrolerem podłączonym do Wi‑Fi możesz też zdalnie usuwać osoby z karnetem, przez przeglądarkę."
+        },
+        {
           "question": "Czy mogę sprawdzić, kto i kiedy wszedł na obiekt?",
           "answer": "Tak, jeśli administratorzy systemu włączyli zapisywanie historii. Historia wejść pokazuje, kto otworzył wejście i kiedy, łącznie z odrzuconymi próbami. Nie pokazuje, kto jest w tej chwili na obiekcie."
         },

@@ -1277,6 +1277,11 @@ export default {
           "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 999 user at hanggang 20 admin. Hindi kasama sa limitasyong ito ang mga bisitang nakatanggap ng imbitasyon."
         },
         {
+          "question": "Puwede bang mag-operate nang 24/7 ang isang gym nang walang staff sa pasukan?",
+          "answer": "Pagdating sa pagpasok, oo. Bawat miyembro ay nakakakuha ng personal na imbitasyon bilang user, nang walang pahintulot na mag-imbita ng bisita, at nagbubukas mula sa kanilang telepono anumang oras, maliban kapag may nakaiskedyul na kaganapan na nagpapanatiling sarado ang pasukan. Kapag natapos ang membership, aalisin mo ang miyembro sa app*, at walang chip o tag na kailangang ibalik. Kung pinagana ang pag-save ng kasaysayan, naitatala kung sino ang nagbukas at kailan.",
+          "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa Wi‑Fi, maaari rin ninyong alisin ang mga miyembro nang remote mula sa inyong browser."
+        },
+        {
           "question": "Makikita ba kung sino ang pumasok sa pasilidad at kailan?",
           "answer": "Oo, kung pinagana ng mga admin ng system ang pag-save ng kasaysayan. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan, kasama ang mga tinanggihang pagtatangka. Hindi nito ipinapakita kung sino ang nasa loob ngayon."
         },

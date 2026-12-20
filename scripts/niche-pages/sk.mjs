@@ -1277,6 +1277,11 @@ export default {
           "answer": "Kontrolér WIFIGATE ALL M podporuje až 999 používateľov a až 20 správcov. Hostia, ktorí dostanú pozvánku, sa do tohto limitu nezapočítavajú."
         },
         {
+          "question": "Môže posilňovňa fungovať 24/7 bez personálu pri vstupe?",
+          "answer": "Čo sa týka vstupu, áno. Každý člen dostane osobnú pozvánku pre používateľa, bez oprávnenia pozývať hostí, a z telefónu otvára kedykoľvek, okrem času, keď plánovaná udalosť ponecháva vstup zatvorený. Keď sa členstvo skončí, člena odstránite v aplikácii* a netreba vracať žiadny čip ani prívesok. Ak je zapnuté ukladanie histórie, zaznamenáva sa, kto otvoril a kedy.",
+          "note": "* S WIFIGATE Manager a riadiacou jednotkou pripojenou k Wi‑Fi môžete členov odstraňovať aj na diaľku, cez prehliadač."
+        },
+        {
           "question": "Môžem vidieť, kto vošiel do areálu a kedy?",
           "answer": "Áno, ak správcovia systému zapli ukladanie histórie. História prístupov ukazuje, kto otvoril vstup a kedy, vrátane odmietnutých pokusov. Neukazuje, kto je práve v areáli."
         },

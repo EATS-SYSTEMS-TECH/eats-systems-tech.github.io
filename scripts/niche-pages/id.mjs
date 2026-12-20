@@ -1277,6 +1277,11 @@ export default {
           "answer": "Pengontrol WIFIGATE ALL M mendukung hingga 999 pengguna dan hingga 20 admin. Tamu yang menerima undangan tidak dihitung dalam batas ini."
         },
         {
+          "question": "Bisakah pusat kebugaran beroperasi 24/7 tanpa staf di pintu masuk?",
+          "answer": "Untuk urusan masuk, bisa. Setiap anggota mendapat undangan pengguna pribadi tanpa izin mengundang tamu, lalu membuka dari ponselnya kapan saja, kecuali saat ada acara terjadwal yang menutup pintu masuk. Saat keanggotaan berakhir, Anda menghapus anggota tersebut di aplikasi*, dan tidak ada chip atau tag yang perlu dikembalikan. Jika penyimpanan riwayat diaktifkan, sistem mencatat siapa yang membuka dan kapan.",
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke Wi‑Fi, Anda juga dapat menghapus anggota dari jarak jauh melalui browser."
+        },
+        {
           "question": "Bisakah saya melihat siapa yang masuk ke lokasi dan kapan?",
           "answer": "Ya, jika admin sistem mengaktifkan penyimpanan riwayat. Riwayat akses menunjukkan siapa yang membuka pintu masuk dan kapan, termasuk upaya yang ditolak. Riwayat ini tidak menunjukkan siapa yang saat ini berada di lokasi."
         },

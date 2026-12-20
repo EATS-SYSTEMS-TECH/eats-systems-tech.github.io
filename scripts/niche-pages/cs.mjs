@@ -1277,6 +1277,11 @@ export default {
           "answer": "Řídicí jednotka WIFIGATE ALL M podporuje až 999 uživatelů a až 20 správců. Hosté, kteří dostanou pozvánku, se do tohoto limitu nepočítají."
         },
         {
+          "question": "Může posilovna fungovat 24/7 bez obsluhy u vstupu?",
+          "answer": "Co se týče vstupu, ano. Každý člen dostane osobní pozvánku pro uživatele bez oprávnění zvát hosty a otevírá si telefonem kdykoli, kromě doby, kdy naplánovaná událost udržuje vstup zavřený. Když členství skončí, odeberete člena z aplikace* a nevrací se žádný čip ani přívěsek. Pokud je zapnuté ukládání historie, zaznamená se, kdo a kdy otevřel.",
+          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k Wi‑Fi můžete členy odebírat i na dálku z webového prohlížeče."
+        },
+        {
           "question": "Mohu vidět, kdo a kdy vstoupil do areálu?",
           "answer": "Ano, pokud správci systému zapnuli ukládání historie. Historie vstupů ukazuje, kdo a kdy otevřel vstup, včetně odmítnutých pokusů. Neukazuje, kdo je právě v areálu."
         },

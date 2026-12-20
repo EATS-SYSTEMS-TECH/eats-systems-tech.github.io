@@ -1277,6 +1277,11 @@ export default {
           "answer": "O controlador WIFIGATE ALL M suporta até 999 usuários e até 20 administradores. Convidados que recebem um convite não contam para esse limite."
         },
         {
+          "question": "Uma academia pode funcionar 24/7 sem equipe na entrada?",
+          "answer": "No que diz respeito à entrada, sim. Cada membro recebe um convite pessoal como usuário, sem permissão para adicionar convidados, e abre pelo celular a qualquer hora, exceto durante um evento programado que mantenha a entrada fechada. Quando o plano termina, você remove o membro do app*, e não há chip nem tag para devolver. Se o salvamento do histórico estiver ativado, fica registrado quem abriu e quando.",
+          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi‑Fi, você também pode remover membros remotamente, pelo navegador."
+        },
+        {
           "question": "Consigo ver quem entrou nas instalações e quando?",
           "answer": "Sim, se os administradores do sistema ativaram o salvamento do histórico. O histórico de acessos mostra quem abriu a entrada e quando, incluindo tentativas recusadas. Ele não mostra quem está no local neste momento."
         },

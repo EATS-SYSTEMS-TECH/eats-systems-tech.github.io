@@ -1277,6 +1277,11 @@ export default {
           "answer": "Un controler WIFIGATE ALL M acceptă până la 999 de utilizatori și până la 20 de administratori. Oaspeții care primesc o invitație nu sunt incluși în această limită."
         },
         {
+          "question": "Poate funcționa o sală de fitness 24/7 fără personal la intrare?",
+          "answer": "În ceea ce privește intrarea, da. Fiecare abonat primește o invitație personală de utilizator, fără permisiunea de a invita oaspeți, și deschide de pe telefon la orice oră, cu excepția intervalelor în care un eveniment programat ține intrarea închisă. Când abonamentul se încheie, eliminați abonatul din aplicație* și nu există niciun cip sau breloc de returnat. Dacă salvarea istoricului este activată, se înregistrează cine a deschis și când.",
+          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți elimina abonații și de la distanță, din browser."
+        },
+        {
           "question": "Pot vedea cine a intrat în baza sportivă și când?",
           "answer": "Da, dacă administratorii sistemului au activat salvarea istoricului. Istoricul de acces arată cine a deschis intrarea și când, inclusiv încercările refuzate. Nu arată cine se află acum în baza sportivă."
         },

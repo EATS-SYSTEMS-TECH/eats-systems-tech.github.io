@@ -1277,6 +1277,11 @@ export default {
           "answer": "Un controlador WIFIGATE ALL M admite hasta 999 usuarios y hasta 20 administradores. Los invitados que reciben una invitación no cuentan para este límite."
         },
         {
+          "question": "¿Puede un gimnasio funcionar 24/7 sin personal en la entrada?",
+          "answer": "En lo que respecta al acceso, sí. Cada miembro recibe una invitación personal como usuario, sin permiso para añadir invitados, y abre desde su teléfono a cualquier hora, salvo durante un evento programado que mantenga la entrada cerrada. Cuando termina la membresía, se elimina al miembro de la aplicación*, y no hay chip ni llavero que devolver. Si el guardado del historial está activado, queda registrado quién abrió y cuándo.",
+          "note": "* Con WIFIGATE Manager y un controlador conectado a Wi‑Fi, también puedes eliminar miembros de forma remota, desde el navegador."
+        },
+        {
           "question": "¿Puedo ver quién entró en las instalaciones y cuándo?",
           "answer": "Sí, si los administradores del sistema activaron el guardado del historial. El historial de accesos muestra quién abrió el acceso y cuándo, incluidos los intentos rechazados. No muestra quién está en las instalaciones en este momento."
         },

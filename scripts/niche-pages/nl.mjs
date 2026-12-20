@@ -1277,6 +1277,11 @@ export default {
           "answer": "Een WIFIGATE ALL M-controller ondersteunt tot 999 gebruikers en tot 20 beheerders. Gasten die een uitnodiging ontvangen, tellen niet mee voor deze limiet."
         },
         {
+          "question": "Kan een sportschool 24/7 draaien zonder personeel bij de ingang?",
+          "answer": "Wat de toegang betreft, ja. Elk lid krijgt een persoonlijke uitnodiging als gebruiker, zonder recht om gasten uit te nodigen, en opent op elk gewenst moment met de eigen telefoon, behalve tijdens een gepland evenement dat de ingang gesloten houdt. Loopt het lidmaatschap af, dan verwijder je het lid in de app*, en er hoeft geen chip of tag te worden ingeleverd. Als het opslaan van de geschiedenis is ingeschakeld, wordt vastgelegd wie wanneer heeft geopend.",
+          "note": "* Met WIFIGATE Manager en een controller die met Wi‑Fi is verbonden, kun je leden ook op afstand verwijderen via je browser."
+        },
+        {
           "question": "Kan ik zien wie wanneer de locatie is binnengekomen?",
           "answer": "Ja, als de systeembeheerders het opslaan van de geschiedenis hebben ingeschakeld. De toegangsgeschiedenis laat zien wie de ingang wanneer heeft geopend, inclusief geweigerde pogingen. Ze laat niet zien wie er nu op de locatie is."
         },

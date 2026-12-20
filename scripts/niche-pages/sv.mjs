@@ -1277,6 +1277,11 @@ export default {
           "answer": "En WIFIGATE ALL M-styrenhet stöder upp till 999 användare och upp till 20 administratörer. Gäster som får en inbjudan räknas inte in i den här gränsen."
         },
         {
+          "question": "Kan ett gym hålla öppet 24/7 utan personal vid entrén?",
+          "answer": "När det gäller inpasseringen, ja. Varje medlem får en personlig inbjudan som användare utan behörighet att bjuda in gäster och kan öppna med mobilen när som helst, utom när ett schemalagt evenemang håller entrén stängd. När medlemskapet upphör tar du bort medlemmen i appen*, och det finns varken chip eller bricka att lämna tillbaka. Om historiken sparas registreras vem som öppnade och när.",
+          "note": "* Med WIFIGATE Manager och en kontroller ansluten till Wi-Fi kan du också ta bort medlemmar på distans via webbläsaren."
+        },
+        {
           "question": "Kan jag se vem som kom in på anläggningen och när?",
           "answer": "Ja, om systemets administratörer har aktiverat sparande av historik. Åtkomsthistoriken visar vem som öppnade entrén och när, inklusive nekade försök. Den visar inte vem som är på anläggningen just nu."
         },

@@ -1277,6 +1277,11 @@ export default {
           "answer": "En WIFIGATE ALL M-controller understøtter op til 999 brugere og op til 20 administratorer. Gæster, der modtager en invitation, tæller ikke med i denne grænse."
         },
         {
+          "question": "Kan et fitnesscenter holde åbent 24/7 uden personale ved indgangen?",
+          "answer": "Hvad angår adgangen, ja. Hvert medlem får en personlig invitation som bruger uden ret til at invitere gæster og kan åbne med sin telefon når som helst, undtagen når et planlagt arrangement holder indgangen lukket. Når et medlemskab ophører, fjerner du medlemmet i appen*, og der er ingen chip eller brik, der skal afleveres. Hvis historikken gemmes, registreres det, hvem der åbnede, og hvornår.",
+          "note": "* Med WIFIGATE Manager og en controller forbundet til Wi-Fi kan du også fjerne medlemmer på afstand via din browser."
+        },
+        {
           "question": "Kan jeg se, hvem der kom ind i anlægget, og hvornår?",
           "answer": "Ja, hvis systemets administratorer har slået lagring af historik til. Adgangshistorikken viser, hvem der åbnede indgangen og hvornår, inklusive afviste forsøg. Den viser ikke, hvem der er i anlægget lige nu."
         },
