@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vid hvem der var på stedet, og hvornår",
-          "text": "Når besøgstallet svinger i løbet af dagen, hjælper en adgangslog driften, afklarer spørgsmål om hændelser og bekræfter, at stedet blev låst ved dagens slutning."
+          "title": "Vid hvem der kom ind, og hvornår",
+          "text": "Når besøgstallet svinger i løbet af dagen, viser adgangsloggen, hvem der åbnede indgangen, og hvornår."
         }
       ],
       "paragraph": "Sportsfaciliteter, padelbaner, tennisbaner, fitnesscentre og træningscentre skal administrere adgangen for medlemmer, trænere, hold og gæster. WIFIGATE giver dig mulighed for at give midlertidig eller permanent adgang fra din telefon, stole mindre på en delt nøgle eller kode og forbedre adgangsoplevelsen for brugere, især på faciliteter, hvor trafikken skifter i løbet af dagen.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vid, hvem der var på stedet, og hvornår.",
-          "text": "Adgangshistorikken viser, hvem der åbnede og hvornår, hjælper driften og bekræfter, at stedet blev låst ved dagens slutning.",
+          "title": "Vid, hvem der kom ind, og hvornår.",
+          "text": "Adgangshistorikken viser, hvem der åbnede og hvornår, inklusive afviste forsøg, og hjælper med driften og med at undersøge hændelser.",
           "tags": [
             "Kontrol",
             "Drift",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ja. Medlemmer og trænere får personlig, permanent adgang, der kan fjernes til enhver tid, og gæster får en invitation til de timer, du vælger."
         },
         {
-          "question": "Kan jeg se, hvem der har været i anlægget?",
-          "answer": "Ja. Adgangshistorikken viser, hvem der åbnede og hvornår, hvilket hjælper driften og bekræfter, at stedet var lukket ved dagens slutning."
+          "question": "Hvor mange medlemmer kan én controller rumme?",
+          "answer": "En WIFIGATE ALL M-controller understøtter op til 999 brugere og op til 20 administratorer. Gæster, der modtager en invitation, tæller ikke med i denne grænse."
+        },
+        {
+          "question": "Kan jeg se, hvem der kom ind i anlægget, og hvornår?",
+          "answer": "Ja, hvis systemets administratorer har slået lagring af historik til. Adgangshistorikken viser, hvem der åbnede indgangen og hvornår, inklusive afviste forsøg. Den viser ikke, hvem der er i anlægget lige nu."
         },
         {
           "question": "Hvilke sportsfaciliteter passer WIFIGATE til?",

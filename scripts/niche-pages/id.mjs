@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tahu siapa yang berada di lokasi dan kapan",
-          "text": "Saat jumlah pengunjung berubah sepanjang hari, catatan akses masuk membantu operasional, memudahkan penelusuran insiden, dan memastikan lokasi sudah terkunci di akhir hari."
+          "title": "Tahu siapa yang masuk dan kapan",
+          "text": "Saat jumlah pengunjung berubah sepanjang hari, catatan akses masuk menunjukkan siapa yang membuka pintu masuk dan kapan."
         }
       ],
       "paragraph": "Fasilitas olahraga, lapangan padel, lapangan tenis, pusat kebugaran, dan pusat pelatihan perlu mengelola akses bagi anggota, pelatih, tim, dan tamu. WIFIGATE memungkinkan Anda memberikan akses sementara atau permanen dari ponsel Anda, tidak terlalu bergantung pada kunci atau kode bersama, dan meningkatkan pengalaman masuk bagi pengguna, terutama di fasilitas dengan lalu lintas yang berubah-ubah sepanjang hari.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tahu siapa yang berada di lokasi dan kapan.",
-          "text": "Riwayat akses menunjukkan siapa yang membuka dan kapan, membantu operasional, dan memastikan lokasi sudah terkunci di akhir hari.",
+          "title": "Tahu siapa yang masuk dan kapan.",
+          "text": "Riwayat akses menunjukkan siapa yang membuka dan kapan, termasuk upaya yang ditolak, serta membantu operasional dan penelusuran insiden.",
           "tags": [
             "Kontrol",
             "Operasional",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ya. Anggota dan pelatih mendapatkan akses pribadi dan permanen yang dapat dihapus kapan saja, dan tamu mendapatkan undangan untuk jam yang Anda pilih."
         },
         {
-          "question": "Bisakah saya melihat siapa yang berada di lokasi?",
-          "answer": "Bisa. Riwayat akses menunjukkan siapa yang membuka dan kapan, yang membantu operasional dan memastikan lokasi sudah terkunci di akhir hari."
+          "question": "Berapa banyak anggota yang dapat ditambahkan ke satu pengontrol?",
+          "answer": "Pengontrol WIFIGATE ALL M mendukung hingga 999 pengguna dan hingga 20 admin. Tamu yang menerima undangan tidak dihitung dalam batas ini."
+        },
+        {
+          "question": "Bisakah saya melihat siapa yang masuk ke lokasi dan kapan?",
+          "answer": "Ya, jika admin sistem mengaktifkan penyimpanan riwayat. Riwayat akses menunjukkan siapa yang membuka pintu masuk dan kapan, termasuk upaya yang ditolak. Riwayat ini tidak menunjukkan siapa yang saat ini berada di lokasi."
         },
         {
           "question": "Fasilitas olahraga apa saja yang cocok untuk WIFIGATE?",

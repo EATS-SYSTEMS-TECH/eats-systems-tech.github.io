@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Wiesz, kto był na obiekcie i kiedy",
-          "text": "Gdy ruch zmienia się w ciągu dnia, rejestr wejść ułatwia obsługę obiektu, pomaga wyjaśniać zdarzenia i potwierdza, że obiekt został zamknięty na koniec dnia."
+          "title": "Wiesz, kto wszedł i kiedy",
+          "text": "Gdy ruch zmienia się w ciągu dnia, rejestr wejść pokazuje, kto otworzył wejście i kiedy."
         }
       ],
       "paragraph": "Obiekty sportowe, korty do padla, korty tenisowe, siłownie i centra szkoleniowe muszą zarządzać dostępem członków, trenerów, drużyn i gości. WIFIGATE umożliwia przyznanie tymczasowego lub stałego dostępu z telefonu, mniejsze poleganie na wspólnym kluczu lub kodzie i usprawnienie dostępu użytkowników, zwłaszcza w obiektach, w których ruch zmienia się w ciągu dnia.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Wiesz, kto był na obiekcie i kiedy.",
-          "text": "Historia wejść pokazuje, kto otworzył i kiedy, ułatwia obsługę i potwierdza, że obiekt został zamknięty na koniec dnia.",
+          "title": "Wiesz, kto wszedł i kiedy.",
+          "text": "Historia wejść pokazuje, kto otworzył i kiedy, łącznie z odrzuconymi próbami, oraz ułatwia obsługę i wyjaśnianie zdarzeń.",
           "tags": [
             "Kontrola",
             "Obsługa obiektu",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Tak. Członkowie i trenerzy uzyskują osobisty, stały dostęp, który można usunąć w dowolnym momencie, a goście otrzymują zaproszenie na wybrane przez Ciebie godziny."
         },
         {
-          "question": "Czy mogę sprawdzić, kto był na obiekcie?",
-          "answer": "Tak. Historia wejść pokazuje, kto otworzył i kiedy, co ułatwia obsługę i potwierdza, że obiekt został zamknięty na koniec dnia."
+          "question": "Ilu klubowiczów można dodać do jednego kontrolera?",
+          "answer": "Kontroler WIFIGATE ALL M obsługuje do 999 użytkowników i do 20 administratorów. Goście, którzy otrzymują zaproszenie, nie są wliczani do tego limitu."
+        },
+        {
+          "question": "Czy mogę sprawdzić, kto i kiedy wszedł na obiekt?",
+          "answer": "Tak, jeśli administratorzy systemu włączyli zapisywanie historii. Historia wejść pokazuje, kto otworzył wejście i kiedy, łącznie z odrzuconymi próbami. Nie pokazuje, kto jest w tej chwili na obiekcie."
         },
         {
           "question": "Do jakich obiektów sportowych pasuje WIFIGATE?",

@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Saber quem esteve no local e quando",
-          "text": "Quando o movimento varia ao longo do dia, um registo de entradas ajuda a operação, esclarece dúvidas em caso de incidente e confirma que o espaço ficou fechado ao fim do dia."
+          "title": "Saber quem entrou e quando",
+          "text": "Quando o movimento varia ao longo do dia, o registo de entradas mostra quem abriu a entrada e quando."
         }
       ],
       "paragraph": "As instalações desportivas, os campos de padel, os campos de ténis, os ginásios e os centros de treino precisam de gerir o acesso de membros, treinadores, equipas e convidados. O WIFIGATE permite conceder acesso temporário ou permanente a partir do seu telefone, depender menos de uma chave ou código partilhado e melhorar a experiência de entrada dos utilizadores, especialmente em instalações onde o tráfego muda ao longo do dia.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Saber quem esteve no espaço e quando.",
-          "text": "O histórico de acessos mostra quem abriu e quando, ajuda a operação e confirma que o espaço ficou fechado ao fim do dia.",
+          "title": "Saber quem entrou e quando.",
+          "text": "O histórico de acessos mostra quem abriu e quando, incluindo tentativas recusadas, e ajuda a operação e o esclarecimento de incidentes.",
           "tags": [
             "Controlo",
             "Operação",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Sim. Os membros e treinadores obtêm acesso pessoal e permanente que pode ser removido a qualquer momento, e os convidados recebem um convite para o horário que escolher."
         },
         {
-          "question": "Posso ver quem esteve nas instalações?",
-          "answer": "Sim. O histórico de acessos mostra quem abriu e quando, o que ajuda a operação e confirma que o espaço ficou fechado ao fim do dia."
+          "question": "Quantos sócios é possível adicionar a um controlador?",
+          "answer": "O controlador WIFIGATE ALL M suporta até 999 utilizadores e até 20 administradores. Os convidados que recebem um convite não contam para este limite."
+        },
+        {
+          "question": "Posso ver quem entrou nas instalações e quando?",
+          "answer": "Sim, se os administradores do sistema tiverem ativado a gravação do histórico. O histórico de acessos mostra quem abriu a entrada e quando, incluindo tentativas recusadas. Não mostra quem está no espaço neste momento."
         },
         {
           "question": "Para que instalações desportivas é indicada a WIFIGATE?",

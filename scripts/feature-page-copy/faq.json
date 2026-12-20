@@ -13,7 +13,7 @@
     ],
     "quick-guest-invite": [
       ["How do I send an invitation?","In the app, swipe the gate to the right to open Quick Access. Send the invitation as a link, for example on WhatsApp. Your guest receives it in seconds."],
-      ["Does my guest need to install the app?","Yes. Guests install WIFIGATE to use the secure, encrypted access protocol. There's no registration: they continue as a guest and open the entrance from their phone when they arrive."],
+      ["Does my guest need to install the app?","Yes. Guests install WIFIGATE to use the secure, encrypted access protocol, and sign in with a Google or Apple account and their phone number. When they arrive, they open the entrance from their phone."],
       ["How long is an invitation valid?","For a regular invitation, you choose when access starts and ends. A quick invitation, for example for a courier, starts immediately and is valid for 15 minutes to 24 hours."],
       ["Who can send invitations?","Admins and users an admin has authorized to invite guests."],
       ["Can I revoke invitations?","Yes. A user can revoke all the invitations they've sent at once. An admin can revoke the invitations sent by any user."]
@@ -71,7 +71,7 @@
     ],
     "quick-guest-invite": [
       ["¿Cómo envío una invitación?","En la aplicación, desliza el acceso hacia la derecha para abrir Quick Access. Envía la invitación como enlace, por ejemplo por WhatsApp. Tu invitado la recibe en segundos."],
-      ["¿El invitado necesita instalar la aplicación?","Sí. El invitado instala WIFIGATE para utilizar el protocolo de acceso seguro y cifrado. No tiene que registrarse: continúa como invitado y abre el acceso con su teléfono al llegar."],
+      ["¿El invitado necesita instalar la aplicación?","Sí. El invitado instala WIFIGATE para utilizar el protocolo de acceso seguro y cifrado, e inicia sesión con una cuenta de Google o Apple y su número de teléfono. Al llegar, abre el acceso con su teléfono."],
       ["¿Cuánto tiempo es válida la invitación?","En una invitación normal, tú eliges cuándo empieza y termina el acceso. Una invitación rápida, por ejemplo para un repartidor, se activa de inmediato y dura entre 15 minutos y 24 horas."],
       ["¿Quién puede enviar invitaciones?","Los administradores y los usuarios a los que un administrador haya autorizado a invitar."],
       ["¿Puedo anular invitaciones?","Sí. Un usuario puede anular de una vez todas las invitaciones que haya enviado. Un administrador puede anular las de cualquier usuario."]
@@ -129,7 +129,7 @@
     ],
     "quick-guest-invite": [
       ["Comment envoyer une invitation ?","Dans l’application, balayez l’accès vers la droite pour ouvrir Quick Access. Envoyez le lien d’invitation, par exemple via WhatsApp. Votre invité le reçoit en quelques secondes."],
-      ["Mon invité doit-il installer l’application ?","Oui. L’invité installe WIFIGATE pour utiliser le protocole d’accès sécurisé et chiffré. Sans inscription, il continue en tant qu’invité et ouvre l’accès avec son téléphone à l’arrivée."],
+      ["Mon invité doit-il installer l’application ?","Oui. L’invité installe WIFIGATE pour utiliser le protocole d’accès sécurisé et chiffré, et se connecte avec un compte Google ou Apple et son numéro de téléphone. À l’arrivée, il ouvre l’accès avec son téléphone."],
       ["Combien de temps une invitation est-elle valable ?","Pour une invitation classique, vous choisissez le début et la fin de l’accès. Une invitation rapide, pour un livreur par exemple, s’active immédiatement et dure de 15 minutes à 24 heures."],
       ["Qui peut envoyer des invitations ?","Les administrateurs et les utilisateurs qu’un administrateur a autorisés à inviter."],
       ["Peut-on annuler des invitations ?","Oui. Un utilisateur peut annuler en une fois toutes les invitations qu’il a envoyées. Un administrateur peut annuler les invitations de n’importe quel utilisateur."]
@@ -187,7 +187,7 @@
     ],
     "quick-guest-invite": [
       ["Wie verschicke ich eine Einladung?","Wische den Zugang in der App nach rechts, um Quick Access zu öffnen. Sende den Einladungslink zum Beispiel über WhatsApp. Dein Gast erhält ihn in wenigen Sekunden."],
-      ["Muss mein Gast die App installieren?","Ja. Der Gast installiert WIFIGATE für das sichere, verschlüsselte Zugangsprotokoll. Er fährt ohne Registrierung als Gast fort und öffnet den Zugang vor Ort mit seinem Smartphone."],
+      ["Muss mein Gast die App installieren?","Ja. Der Gast installiert WIFIGATE für das sichere, verschlüsselte Zugangsprotokoll und meldet sich mit einem Google- oder Apple-Konto und der eigenen Telefonnummer an. Vor Ort öffnet er den Zugang mit dem Smartphone."],
       ["Wie lange gilt eine Einladung?","Bei einer normalen Einladung legst du Beginn und Ende des Zugangs fest. Eine Schnelleinladung, etwa für einen Lieferdienst, gilt sofort und läuft nach 15 Minuten bis 24 Stunden ab."],
       ["Wer kann Einladungen verschicken?","Administratoren und Nutzer, denen ein Administrator das Einladen von Gästen erlaubt hat."],
       ["Kann ich Einladungen widerrufen?","Ja. Nutzer können alle selbst verschickten Einladungen auf einmal widerrufen. Administratoren können die Einladungen beliebiger Nutzer widerrufen."]
@@ -245,7 +245,7 @@
     ],
     "quick-guest-invite": [
       ["איך שולחים הזמנה?","באפליקציה מחליקים את השער ימינה, ל-Quick Access. ההזמנה נשלחת כקישור, למשל בוואטסאפ, ומגיעה לאורח תוך שניות."],
-      ["האורח צריך להתקין את האפליקציה?","כן. כדי להבטיח בטיחות ופרוטוקול מוגן ומוצפן, האורח מתקין את WIFIGATE. זו התקנה פשוטה, בלי תהליך הרשמה: ממשיכים כאורח, ופותחים את הכניסה מהטלפון כשמגיעים לשער."],
+      ["האורח צריך להתקין את האפליקציה?","כן. כדי להבטיח בטיחות ופרוטוקול מוגן ומוצפן, האורח מתקין את WIFIGATE ומתחבר עם חשבון Google או Apple ומספר הטלפון שלו. כשמגיעים לשער, פותחים את הכניסה מהטלפון."],
       ["לכמה זמן ההזמנה תקפה?","בהזמנה רגילה בוחרים מתי היא מתחילה ומתי היא מסתיימת. הזמנה מהירה, למשל לשליח, מתחילה מיד ותקפה בין 15 דקות ל-24 שעות."],
       ["מי יכול לשלוח הזמנות?","המנהלים, ומשתמשים שהמנהל אישר להם להזמין אורחים."],
       ["אפשר לבטל הזמנות?","כן. כל משתמש יכול לבטל בבת אחת את כל ההזמנות ששלח, והמנהל יכול לבטל את ההזמנות של כל משתמש."]
@@ -303,7 +303,7 @@
     ],
     "quick-guest-invite": [
       ["Hoe verstuur ik een uitnodiging?","Veeg in de app de toegang naar rechts om Quick Access te openen. Stuur de uitnodigingslink bijvoorbeeld via WhatsApp. Je gast ontvangt de link binnen enkele seconden."],
-      ["Moet mijn gast de app installeren?","Ja. Je gast installeert WIFIGATE voor het beveiligde en versleutelde toegangsprotocol. Registreren is niet nodig. Bij aankomst opent de gast de toegang met de telefoon."],
+      ["Moet mijn gast de app installeren?","Ja. Je gast installeert WIFIGATE voor het beveiligde en versleutelde toegangsprotocol en logt in met een Google- of Apple-account en het eigen telefoonnummer. Bij aankomst opent de gast de toegang met de telefoon."],
       ["Hoe lang is een uitnodiging geldig?","Bij een gewone uitnodiging bepaal je wanneer de toegang begint en eindigt. Een snelle uitnodiging, bijvoorbeeld voor een bezorger, gaat meteen in en is 15 minuten tot 24 uur geldig."],
       ["Wie kan uitnodigingen versturen?","Beheerders en gebruikers die van een beheerder toestemming hebben gekregen om gasten uit te nodigen."],
       ["Kan ik uitnodigingen intrekken?","Ja. Een gebruiker kan alle eigen uitnodigingen in één keer intrekken. Een beheerder kan uitnodigingen van elke gebruiker intrekken."]
@@ -361,7 +361,7 @@
     ],
     "quick-guest-invite": [
       ["Come invio un invito?","Nell’app, scorri l’ingresso verso destra per aprire Quick Access. Invia il link, per esempio tramite WhatsApp. L’ospite lo riceve in pochi secondi."],
-      ["L’ospite deve installare l’app?","Sì. L’ospite installa WIFIGATE per usare il protocollo di accesso sicuro e cifrato. Non serve registrarsi: può continuare come ospite e aprire l’ingresso con il proprio telefono all’arrivo."],
+      ["L’ospite deve installare l’app?","Sì. L’ospite installa WIFIGATE per usare il protocollo di accesso sicuro e cifrato e accede con un account Google o Apple e il proprio numero di telefono. All’arrivo, apre l’ingresso con il telefono."],
       ["Quanto dura l’invito?","Per un invito normale decidi quando inizia e termina l’accesso. Un invito rapido, per esempio per un corriere, si attiva subito e dura da 15 minuti a 24 ore."],
       ["Chi può inviare inviti?","Gli amministratori e gli utenti che un amministratore ha autorizzato a invitare ospiti."],
       ["Posso revocare gli inviti?","Sì. Un utente può revocare in una volta tutti gli inviti che ha inviato. Un amministratore può revocare gli inviti di qualsiasi utente."]
@@ -419,7 +419,7 @@
     ],
     "quick-guest-invite": [
       ["Como envio um convite?","Na aplicação, deslize a entrada para a direita para abrir o Quick Access. Envie a ligação do convite, por exemplo pelo WhatsApp. O convidado recebe-a em segundos."],
-      ["O convidado precisa de instalar a aplicação?","Sim. O convidado instala o WIFIGATE para usar o protocolo de acesso seguro e encriptado. Não precisa de se registar: avança como convidado e abre a entrada com o telemóvel à chegada."],
+      ["O convidado precisa de instalar a aplicação?","Sim. O convidado instala o WIFIGATE para usar o protocolo de acesso seguro e encriptado e inicia sessão com uma conta Google ou Apple e o seu número de telemóvel. À chegada, abre a entrada com o telemóvel."],
       ["Durante quanto tempo é válido um convite?","Num convite normal, define quando o acesso começa e termina. Um convite rápido, por exemplo para um estafeta, fica ativo de imediato e é válido durante 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os utilizadores autorizados por um administrador a convidar pessoas."],
       ["Posso anular convites?","Sim. Um utilizador pode anular de uma só vez todos os convites que enviou. Um administrador pode anular os convites de qualquer utilizador."]
@@ -477,7 +477,7 @@
     ],
     "quick-guest-invite": [
       ["Como envio um convite?","No aplicativo, deslize o portão para a direita para abrir o Quick Access. Envie o convite como link, por exemplo pelo WhatsApp. Seu convidado recebe o link em segundos."],
-      ["Meu convidado precisa instalar o aplicativo?","Sim. O convidado instala o WIFIGATE para usar o protocolo de acesso seguro e criptografado. Não precisa se cadastrar: basta continuar como convidado e abrir a entrada pelo celular ao chegar."],
+      ["Meu convidado precisa instalar o aplicativo?","Sim. O convidado instala o WIFIGATE para usar o protocolo de acesso seguro e criptografado e faz login com uma conta Google ou Apple e o número de celular. Ao chegar, abre a entrada pelo celular."],
       ["Por quanto tempo o convite é válido?","No convite comum, você escolhe o início e o fim do acesso. O convite rápido, por exemplo para um entregador, vale imediatamente e dura de 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os usuários que um administrador autorizou a convidar pessoas."],
       ["Posso cancelar convites?","Sim. Um usuário pode cancelar de uma vez todos os convites que enviou. Um administrador pode cancelar os convites de qualquer usuário."]
@@ -535,7 +535,7 @@
     ],
     "quick-guest-invite": [
       ["Jak wysłać zaproszenie?","W aplikacji przesuń wejście w prawo, aby otworzyć Quick Access. Wyślij link do zaproszenia, na przykład przez WhatsApp. Gość otrzyma go w kilka sekund."],
-      ["Czy gość musi zainstalować aplikację?","Tak. Gość instaluje WIFIGATE, by korzystać z bezpiecznego, szyfrowanego protokołu dostępu. Rejestracja nie jest potrzebna. Wystarczy wybrać dostęp gościnny, a na miejscu otworzyć wejście telefonem."],
+      ["Czy gość musi zainstalować aplikację?","Tak. Gość instaluje WIFIGATE, by korzystać z bezpiecznego, szyfrowanego protokołu dostępu, i loguje się za pomocą konta Google lub Apple oraz swojego numeru telefonu. Na miejscu otwiera wejście telefonem."],
       ["Jak długo zaproszenie jest ważne?","W zwykłym zaproszeniu określasz początek i koniec dostępu. Szybkie zaproszenie, na przykład dla kuriera, działa od razu i jest ważne od 15 minut do 24 godzin."],
       ["Kto może wysyłać zaproszenia?","Administratorzy oraz użytkownicy, którym administrator zezwolił na zapraszanie gości."],
       ["Czy można cofnąć zaproszenia?","Tak. Użytkownik może cofnąć wszystkie wysłane przez siebie zaproszenia naraz. Administrator może cofnąć zaproszenia dowolnego użytkownika."]
@@ -593,7 +593,7 @@
     ],
     "quick-guest-invite": [
       ["Hvordan sender jeg en invitasjon?","Sveip porten mot høyre i appen for å åpne Quick Access. Send invitasjonslenken, for eksempel på WhatsApp. Gjesten får den i løpet av sekunder."],
-      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE for å bruke den sikre og krypterte adgangsprotokollen. Registrering er ikke nødvendig. Gjesten fortsetter som gjest og åpner inngangen med telefonen ved ankomst."],
+      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE for å bruke den sikre og krypterte adgangsprotokollen, og logger på med en Google- eller Apple-konto og telefonnummeret sitt. Ved ankomst åpner gjesten inngangen med telefonen."],
       ["Hvor lenge er en invitasjon gyldig?","Med en vanlig invitasjon velger du når adgangen starter og slutter. En hurtiginvitasjon, for eksempel til et bud, starter med en gang og varer fra 15 minutter til 24 timer."],
       ["Hvem kan sende invitasjoner?","Administratorer og brukere som har fått tillatelse av en administrator til å invitere gjester."],
       ["Kan invitasjoner trekkes tilbake?","Ja. Brukere kan trekke tilbake alle sine egne invitasjoner på én gang. En administrator kan trekke tilbake invitasjonene til en hvilken som helst bruker."]
@@ -651,7 +651,7 @@
     ],
     "quick-guest-invite": [
       ["Jak pošlu pozvánku?","V aplikaci přejeďte po vstupu doprava a otevřete Quick Access. Pošlete odkaz s pozvánkou, třeba přes WhatsApp. Host ho dostane během několika sekund."],
-      ["Musí si host nainstalovat aplikaci?","Ano. Host si nainstaluje WIFIGATE, aby mohl použít zabezpečený šifrovaný protokol přístupu. Nemusí se registrovat. Pokračuje jako host a u vstupu otevře telefonem."],
+      ["Musí si host nainstalovat aplikaci?","Ano. Host si nainstaluje WIFIGATE, aby mohl použít zabezpečený šifrovaný protokol přístupu, a přihlásí se účtem Google nebo Apple a svým telefonním číslem. Po příchodu otevře vstup telefonem."],
       ["Jak dlouho pozvánka platí?","U běžné pozvánky nastavíte začátek a konec přístupu. Rychlá pozvánka, například pro kurýra, platí ihned a může trvat od 15 minut do 24 hodin."],
       ["Kdo může posílat pozvánky?","Správci a uživatelé, kterým správce povolil zvát hosty."],
       ["Mohu pozvánky zrušit?","Ano. Uživatel může najednou zrušit všechny pozvánky, které poslal. Správce může zrušit pozvánky kteréhokoli uživatele."]
@@ -709,7 +709,7 @@
     ],
     "quick-guest-invite": [
       ["Как отправить приглашение?","В приложении смахните карточку входа вправо, чтобы открыть Quick Access. Отправьте ссылку, например через WhatsApp. Гость получит её за несколько секунд."],
-      ["Гостю нужно устанавливать приложение?","Да. Гость устанавливает WIFIGATE, чтобы воспользоваться защищённым протоколом доступа с шифрованием. Регистрироваться не нужно: он продолжает как гость, а по прибытии открывает вход с телефона."],
+      ["Гостю нужно устанавливать приложение?","Да. Гость устанавливает WIFIGATE, чтобы воспользоваться защищённым протоколом доступа с шифрованием, и входит с помощью аккаунта Google или Apple и своего номера телефона. По прибытии вход открывается с телефона."],
       ["Сколько действует приглашение?","В обычном приглашении вы выбираете начало и конец доступа. Быстрое приглашение, например для курьера, активируется сразу и действует от 15 минут до 24 часов."],
       ["Кто может отправлять приглашения?","Администраторы и пользователи, которым администратор разрешил приглашать гостей."],
       ["Можно ли отменить приглашения?","Да. Пользователь может разом отменить все отправленные им приглашения. Администратор может отменить приглашения любого пользователя."]
@@ -767,7 +767,7 @@
     ],
     "quick-guest-invite": [
       ["Як надіслати запрошення?","У застосунку проведіть по картці входу праворуч, щоб відкрити Quick Access. Надішліть посилання із запрошенням, наприклад через WhatsApp. Гість отримає його за кілька секунд."],
-      ["Чи має гість установити застосунок?","Так. Гість установлює WIFIGATE, щоб скористатися захищеним зашифрованим протоколом доступу. Реєструватися не потрібно. Він продовжує як гість і на місці відчиняє вхід телефоном."],
+      ["Чи має гість установити застосунок?","Так. Гість установлює WIFIGATE, щоб скористатися захищеним зашифрованим протоколом доступу, і входить за допомогою облікового запису Google або Apple та свого номера телефону. На місці гість відчиняє вхід телефоном."],
       ["Скільки діє запрошення?","Для звичайного запрошення ви визначаєте час початку та завершення доступу. Швидке запрошення, наприклад для кур’єра, починає діяти відразу й дійсне від 15 хвилин до 24 годин."],
       ["Хто може надсилати запрошення?","Адміністратори та користувачі, яким адміністратор дозволив запрошувати гостей."],
       ["Чи можна скасувати запрошення?","Так. Користувач може скасувати всі надіслані ним запрошення одночасно. Адміністратор може скасувати запрошення будь-якого користувача."]
@@ -825,7 +825,7 @@
     ],
     "quick-guest-invite": [
       ["Nasıl davet gönderirim?","Quick Access’i açmak için uygulamadaki giriş kartını sağa kaydırın. Davet bağlantısını örneğin WhatsApp üzerinden gönderin. Misafiriniz daveti saniyeler içinde alır."],
-      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Misafir, güvenli ve şifreli erişim protokolünü kullanmak için WIFIGATE’i yükler. Kayıt olması gerekmez. Misafir olarak devam eder ve geldiğinde girişi telefonuyla açar."],
+      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Misafir, güvenli ve şifreli erişim protokolünü kullanmak için WIFIGATE’i yükler ve Google veya Apple hesabı ve telefon numarasıyla oturum açar. Geldiğinde girişi telefonuyla açar."],
       ["Davet ne kadar süreyle geçerlidir?","Normal davette erişimin ne zaman başlayıp biteceğini siz seçersiniz. Hızlı davet, örneğin bir kurye için, hemen başlar ve 15 dakika ile 24 saat arasında geçerlidir."],
       ["Kimler davet gönderebilir?","Yöneticiler ve bir yöneticinin misafir davet etmesine izin verdiği kullanıcılar."],
       ["Davetleri iptal edebilir miyim?","Evet. Kullanıcı, gönderdiği tüm davetleri tek seferde iptal edebilir. Yönetici herhangi bir kullanıcının davetlerini iptal edebilir."]
@@ -883,7 +883,7 @@
     ],
     "quick-guest-invite": [
       ["كيف أرسل دعوة؟","في التطبيق، اسحب البوابة إلى اليمين لفتح Quick Access. أرسل الدعوة كرابط، مثلاً عبر WhatsApp، وستصل إلى ضيفك خلال ثوانٍ."],
-      ["هل يحتاج ضيفي إلى تثبيت التطبيق؟","نعم. يثبّت الضيوف تطبيق WIFIGATE لاستخدام بروتوكول الدخول الآمن والمشفّر. لا حاجة إلى تسجيل حساب. يتابعون بصفتهم ضيوفاً ويفتحون المدخل من هواتفهم عند وصولهم."],
+      ["هل يحتاج ضيفي إلى تثبيت التطبيق؟","نعم. يثبّت الضيوف تطبيق WIFIGATE لاستخدام بروتوكول الدخول الآمن والمشفّر، ويسجّلون الدخول بحساب Google أو Apple وبرقم الهاتف. وعند وصولهم يفتحون المدخل من هواتفهم."],
       ["ما هي مدة صلاحية الدعوة؟","في الدعوة العادية تختار وقت بدء صلاحية الدخول وانتهائها. أما الدعوة السريعة، مثلاً لعامل توصيل، فتبدأ فوراً وتمتد صلاحيتها من 15 دقيقة إلى 24 ساعة."],
       ["من يمكنه إرسال الدعوات؟","المسؤولون والمستخدمون الذين سمح لهم المسؤول بدعوة الضيوف."],
       ["هل يمكنني إلغاء الدعوات؟","نعم. يمكن للمستخدم إلغاء جميع الدعوات التي أرسلها مرة واحدة. يمكن للمسؤول إلغاء الدعوات المرسلة من قبل أي مستخدم."]
@@ -941,7 +941,7 @@
     ],
     "quick-guest-invite": [
       ["मैं निमंत्रण कैसे भेजूं?","ऐप में, Quick Access खोलने के लिए गेट को दाईं ओर स्वाइप करें। निमंत्रण को एक लिंक के रूप में भेजें, उदाहरण के लिए WhatsApp पर। आपका मेहमान इसे कुछ ही सेकंड में प्राप्त कर लेता है।"],
-      ["क्या मेरे अतिथि को ऐप इंस्टॉल करने की आवश्यकता है?","हाँ। सुरक्षित, एन्क्रिप्टेड एक्सेस प्रोटोकॉल का उपयोग करने के लिए मेहमान WIFIGATE इंस्टॉल करते हैं। कोई पंजीकरण नहीं है: वे अतिथि के रूप में बने रहते हैं और आने पर अपने फोन से प्रवेश द्वार खोलते हैं।"],
+      ["क्या मेरे अतिथि को ऐप इंस्टॉल करने की आवश्यकता है?","हाँ। सुरक्षित, एन्क्रिप्टेड एक्सेस प्रोटोकॉल का उपयोग करने के लिए मेहमान WIFIGATE इंस्टॉल करते हैं और Google या Apple खाते और अपने फ़ोन नंबर से साइन इन करते हैं। पहुँचने पर वे अपने फ़ोन से प्रवेश द्वार खोलते हैं।"],
       ["निमंत्रण कितने समय तक वैध होता है?","नियमित आमंत्रण के लिए, आप चुनते हैं कि पहुंच कब प्रारंभ और समाप्त होगी। एक त्वरित निमंत्रण, उदाहरण के लिए एक कूरियर के लिए, तुरंत शुरू होता है और 15 मिनट से 24 घंटे तक वैध होता है।"],
       ["निमंत्रण कौन भेज सकता है?","व्यवस्थापक और उपयोगकर्ता जिन्हें व्यवस्थापक ने मेहमानों को आमंत्रित करने के लिए अधिकृत किया है।"],
       ["क्या मैं निमंत्रण रद्द कर सकता हूँ?","हाँ। कोई उपयोगकर्ता अपने द्वारा भेजे गए सभी आमंत्रणों को एक साथ रद्द कर सकता है। एक व्यवस्थापक किसी भी उपयोगकर्ता द्वारा भेजे गए निमंत्रण को रद्द कर सकता है।"]
@@ -999,7 +999,7 @@
     ],
     "quick-guest-invite": [
       ["আমি কিভাবে একটি আমন্ত্রণ পাঠাতে পারি?","অ্যাপে, Quick Access খুলতে ডানদিকে গেটটি সোয়াইপ করুন। একটি লিঙ্ক হিসাবে আমন্ত্রণ পাঠান, উদাহরণস্বরূপ WhatsApp. আপনার অতিথি কয়েক সেকেন্ডের মধ্যে এটি গ্রহণ করে।"],
-      ["আমার অতিথিকে কি অ্যাপটি ইনস্টল করতে হবে?","হ্যাঁ। অতিথিরা নিরাপদ, এনক্রিপ্ট করা অ্যাক্সেস প্রোটোকল ব্যবহার করতে WIFIGATE ইনস্টল করে৷ কোন রেজিস্ট্রেশন নেই: তারা অতিথি হিসাবে চালিয়ে যান এবং যখন তারা পৌঁছান তখন তাদের ফোন থেকে প্রবেশদ্বার খোলেন।"],
+      ["আমার অতিথিকে কি অ্যাপটি ইনস্টল করতে হবে?","হ্যাঁ। অতিথিরা নিরাপদ, এনক্রিপ্ট করা অ্যাক্সেস প্রোটোকল ব্যবহার করতে WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। পৌঁছে তাঁরা নিজের ফোন থেকে প্রবেশদ্বার খোলেন।"],
       ["একটি আমন্ত্রণ কতক্ষণ বৈধ?","একটি নিয়মিত আমন্ত্রণের জন্য, আপনি কখন অ্যাক্সেস শুরু এবং শেষ হবে তা চয়ন করুন৷ একটি দ্রুত আমন্ত্রণ, উদাহরণস্বরূপ একটি কুরিয়ার, অবিলম্বে শুরু হয় এবং 15 মিনিট থেকে 24 ঘন্টার জন্য বৈধ।"],
       ["কে আমন্ত্রণ পাঠাতে পারে?","প্রশাসক এবং ব্যবহারকারীরা একজন প্রশাসক অতিথিদের আমন্ত্রণ জানানোর জন্য অনুমোদিত৷"],
       ["আমি কি আমন্ত্রণ প্রত্যাহার করতে পারি?","হ্যাঁ। একজন ব্যবহারকারী তাদের পাঠানো সমস্ত আমন্ত্রণ একবারে প্রত্যাহার করতে পারেন৷ একজন প্রশাসক যেকোনো ব্যবহারকারীর পাঠানো আমন্ত্রণ প্রত্যাহার করতে পারেন।"]
@@ -1057,7 +1057,7 @@
     ],
     "quick-guest-invite": [
       ["मी आमंत्रण कसे पाठवू?","ॲपमध्ये, Quick Access उघडण्यासाठी गेट उजवीकडे स्वाइप करा. आमंत्रण लिंक म्हणून पाठवा, उदाहरणार्थ WhatsApp वर. तुमच्या अतिथीला ते काही सेकंदात मिळते."],
-      ["माझ्या अतिथीला ॲप स्थापित करण्याची आवश्यकता आहे का?","होय. सुरक्षित, एनक्रिप्टेड ऍक्सेस प्रोटोकॉल वापरण्यासाठी अतिथी WIFIGATE इंस्टॉल करतात. कोणतीही नोंदणी नाही: ते पाहुणे म्हणून सुरू ठेवतात आणि जेव्हा ते येतात तेव्हा त्यांच्या फोनवरून प्रवेशद्वार उघडतात."],
+      ["माझ्या अतिथीला ॲप स्थापित करण्याची आवश्यकता आहे का?","होय. सुरक्षित, एनक्रिप्टेड ऍक्सेस प्रोटोकॉल वापरण्यासाठी अतिथी WIFIGATE इंस्टॉल करतात आणि Google किंवा Apple खाते व त्यांच्या फोन नंबरने साइन इन करतात. ते आल्यावर त्यांच्या फोनवरून प्रवेशद्वार उघडतात."],
       ["आमंत्रण किती काळ वैध आहे?","नियमित आमंत्रणासाठी, प्रवेश कधी सुरू होतो आणि कधी संपतो हे तुम्ही निवडता. एक द्रुत आमंत्रण, उदाहरणार्थ कुरिअरसाठी, त्वरित सुरू होते आणि 15 मिनिटे ते 24 तासांसाठी वैध असते."],
       ["कोण आमंत्रणे पाठवू शकते?","प्रशासक आणि वापरकर्ते ज्यांना प्रशासकाने अतिथींना आमंत्रित करण्यासाठी अधिकृत केले आहे."],
       ["मी आमंत्रणे मागे घेऊ शकतो का?","होय. वापरकर्ता त्याने एकाच वेळी पाठवलेली सर्व आमंत्रणे मागे घेऊ शकतो. प्रशासक कोणत्याही वापरकर्त्याने पाठविलेली आमंत्रणे मागे घेऊ शकतो."]
@@ -1115,7 +1115,7 @@
     ],
     "quick-guest-invite": [
       ["నేను ఆహ్వానాన్ని ఎలా పంపగలను?","యాప్‌లో, Quick Accessని తెరవడానికి గేట్‌ను కుడివైపుకు స్వైప్ చేయండి. ఆహ్వానాన్ని లింక్‌గా పంపండి, ఉదాహరణకు WhatsAppలో. మీ అతిథి దానిని సెకన్లలో స్వీకరిస్తారు."],
-      ["నా అతిథి యాప్‌ని ఇన్‌స్టాల్ చేయాలా?","అవును. సురక్షితమైన, ఎన్‌క్రిప్టెడ్ యాక్సెస్ ప్రోటోకాల్‌ను ఉపయోగించడానికి అతిథులు WIFIGATEని ఇన్‌స్టాల్ చేస్తారు. రిజిస్ట్రేషన్ లేదు: వారు అతిథిగా కొనసాగుతారు మరియు వారు వచ్చినప్పుడు వారి ఫోన్ నుండి ప్రవేశాన్ని తెరుస్తారు."],
+      ["నా అతిథి యాప్‌ని ఇన్‌స్టాల్ చేయాలా?","అవును. సురక్షితమైన, ఎన్‌క్రిప్టెడ్ యాక్సెస్ ప్రోటోకాల్‌ను ఉపయోగించడానికి అతిథులు WIFIGATEని ఇన్‌స్టాల్ చేసి, Google లేదా Apple ఖాతా మరియు వారి ఫోన్ నంబర్‌తో సైన్ ఇన్ చేస్తారు. వారు వచ్చినప్పుడు వారి ఫోన్ నుండి ప్రవేశాన్ని తెరుస్తారు."],
       ["ఆహ్వానం ఎంతకాలం చెల్లుబాటు అవుతుంది?","సాధారణ ఆహ్వానం కోసం, యాక్సెస్ ఎప్పుడు మొదలవుతుంది మరియు ఎప్పుడు ముగుస్తుంది అని మీరు ఎంచుకుంటారు. శీఘ్ర ఆహ్వానం, ఉదాహరణకు కొరియర్ కోసం, వెంటనే ప్రారంభమవుతుంది మరియు 15 నిమిషాల నుండి 24 గంటల వరకు చెల్లుబాటు అవుతుంది."],
       ["ఎవరు ఆహ్వానాలను పంపగలరు?","నిర్వాహకులు మరియు వినియోగదారులు అతిథులను ఆహ్వానించడానికి అడ్మిన్ అధికారం ఇచ్చారు."],
       ["నేను ఆహ్వానాలను ఉపసంహరించుకోవచ్చా?","అవును. ఒక వినియోగదారు వారు పంపిన అన్ని ఆహ్వానాలను ఒకేసారి ఉపసంహరించుకోవచ్చు. అడ్మిన్ ఎవరైనా వినియోగదారు పంపిన ఆహ్వానాలను ఉపసంహరించుకోవచ్చు."]
@@ -1173,7 +1173,7 @@
     ],
     "quick-guest-invite": [
       ["我如何发送邀请？","在应用中向右滑动对应的门禁，打开 Quick Access。以链接形式发送邀请，例如通过 WhatsApp 发送。访客几秒钟内就能收到邀请。"],
-      ["我的客人需要安装该应用程序吗？","是的。访客需要安装 WIFIGATE 应用，才能使用安全加密的通行协议。无需注册账号。访客以访客身份继续操作，到达时用手机打开入口。"],
+      ["我的客人需要安装该应用程序吗？","是的。访客需要安装 WIFIGATE 应用，才能使用安全加密的通行协议。访客使用 Google 或 Apple 账号及本人手机号码登录，到达时用手机打开入口。"],
       ["邀请函的有效期是多长？","对于普通邀请，您可以选择通行权限的开始和结束时间。快速邀请（例如发给快递员）会立即生效，有效期可设为 15 分钟至 24 小时。"],
       ["谁可以发送邀请函？","管理员，以及获得管理员授权的用户。"],
       ["我可以撤销邀请吗？","可以。用户可以一次性撤销自己发出的所有邀请。管理员可以撤销任何用户发出的邀请。"]
@@ -1231,7 +1231,7 @@
     ],
     "quick-guest-invite": [
       ["我如何發送邀請？","在應用程式中向右滑動對應的門禁，開啟 Quick Access。以連結形式傳送邀請，例如透過 WhatsApp 傳送。訪客幾秒鐘內就能收到邀請。"],
-      ["我的客人需要安裝應用程式嗎？","是的。訪客需要安裝 WIFIGATE 應用程式，才能使用安全加密的通行協定。無須註冊帳號。訪客可直接以訪客身分繼續操作，抵達時用手機開啟入口。"],
+      ["我的客人需要安裝應用程式嗎？","是的。訪客需要安裝 WIFIGATE 應用程式，才能使用安全加密的通行協定。訪客以 Google 或 Apple 帳號及本人手機號碼登入，抵達時用手機開啟入口。"],
       ["邀請函的有效期限是多久？","一般邀請可自行設定通行權限的開始與結束時間。快速邀請（例如發給外送員）會立刻生效，有效期限可設定為 15 分鐘至 24 小時。"],
       ["誰可以發送邀請函？","管理員與獲得管理員授權的使用者。"],
       ["我可以撤銷邀請嗎？","可以。使用者可一次撤銷自己發出的所有邀請。管理員則可撤銷任何使用者發出的邀請。"]
@@ -1289,7 +1289,7 @@
     ],
     "quick-guest-invite": [
       ["招待状を送信するにはどうすればよいですか?","アプリでゲートを右にスワイプして Quick Access を開きます。招待状をリンクとして (WhatsApp など) 送信します。ゲストは数秒でそれを受け取ります。"],
-      ["ゲストはアプリをインストールする必要がありますか?","はい。安全な暗号化通信で出入り口を開けるために、ゲストは WIFIGATE アプリをインストールします。アカウント登録は不要です。ゲストとして続行し、到着したらスマートフォンで出入り口を開けます。"],
+      ["ゲストはアプリをインストールする必要がありますか?","はい。安全な暗号化通信で出入り口を開けるために、ゲストは WIFIGATE アプリをインストールし、Google または Apple のアカウントと自分の電話番号でサインインします。到着したらスマートフォンで出入り口を開けます。"],
       ["招待状の有効期間はどれくらいですか?","通常の招待では、アクセス権限の開始時刻と終了時刻を選べます。配達員などへのクイック招待はすぐに有効になり、有効期間は 15 分から 24 時間まで設定できます。"],
       ["誰が招待状を送信できますか?","管理者と、管理者がゲストを招待する権限を与えたユーザー。"],
       ["招待を取り消すことはできますか?","はい。ユーザーは、送信したすべての招待を一度に取り消すことができます。管理者は、ユーザーが送信した招待を取り消すことができます。"]
@@ -1347,7 +1347,7 @@
     ],
     "quick-guest-invite": [
       ["초대장을 어떻게 보내나요?","앱에서 게이트를 오른쪽으로 스와이프하여 Quick Access를 엽니다. 예를 들어 WhatsApp에서 링크로 초대를 보냅니다. 귀하의 손님은 몇 초 안에 그것을 받습니다."],
-      ["게스트가 앱을 설치해야 하나요?","네. 게스트는 안전하게 암호화된 통신을 사용하기 위해 WIFIGATE 앱을 설치합니다. 회원 가입 없이 게스트로 진행한 뒤, 도착하면 휴대폰으로 출입구를 열 수 있습니다."],
+      ["게스트가 앱을 설치해야 하나요?","네. 게스트는 안전하게 암호화된 통신을 사용하기 위해 WIFIGATE 앱을 설치하고, Google 또는 Apple 계정과 본인 휴대폰 번호로 로그인합니다. 도착하면 휴대폰으로 출입구를 열 수 있습니다."],
       ["초대장은 언제까지 유효합니까?","일반 초대의 경우 액세스 시작 및 종료 시기를 선택합니다. 예를 들어 택배를 위한 빠른 초대는 즉시 시작되며 15분에서 24시간 동안 유효합니다."],
       ["누가 초대장을 보낼 수 있나요?","관리자 및 관리자가 게스트를 초대할 권한을 부여한 사용자입니다."],
       ["초대를 취소할 수 있나요?","예. 사용자는 자신이 보낸 모든 초대를 한 번에 취소할 수 있습니다. 관리자는 모든 사용자가 보낸 초대를 취소할 수 있습니다."]
@@ -1405,7 +1405,7 @@
     ],
     "quick-guest-invite": [
       ["Hvordan sender jeg en invitation?","I appen skal du stryge porten til højre for at åbne Quick Access. Send invitationen som et link, fx på WhatsApp. Din gæst modtager den på få sekunder."],
-      ["Skal min gæst installere appen?","Ja. Gæster installerer WIFIGATE for at bruge den sikre, krypterede adgangsprotokol. Der er ingen tilmelding: de fortsætter som gæst og åbner indgangen fra deres telefon, når de ankommer."],
+      ["Skal min gæst installere appen?","Ja. Gæster installerer WIFIGATE for at bruge den sikre, krypterede adgangsprotokol og logger ind med en Google- eller Apple-konto og deres telefonnummer. Når de ankommer, åbner de indgangen fra deres telefon."],
       ["Hvor længe er en invitation gyldig?","For en almindelig invitation vælger du, hvornår adgangen starter og slutter. En hurtig invitation, for eksempel til en kurer, starter med det samme og er gyldig i 15 minutter til 24 timer."],
       ["Hvem kan sende invitationer?","Administratorer og brugere, som en administrator har autoriseret til at invitere gæster."],
       ["Kan jeg tilbagekalde invitationer?","Ja. En bruger kan tilbagekalde alle de invitationer, de har sendt på én gang. En administrator kan tilbagekalde invitationer sendt af enhver bruger."]
@@ -1463,7 +1463,7 @@
     ],
     "quick-guest-invite": [
       ["Hur skickar jag en inbjudan?","Svep porten åt höger i appen för att öppna Quick Access. Skicka inbjudan som länk, till exempel på WhatsApp. Din gäst tar emot det på några sekunder."],
-      ["Behöver min gäst installera appen?","Ja. Gäster installerar WIFIGATE för att använda det säkra, krypterade åtkomstprotokollet. Det finns ingen registrering: de fortsätter som gäst och öppnar entrén från sin telefon när de kommer."],
+      ["Behöver min gäst installera appen?","Ja. Gäster installerar WIFIGATE för att använda det säkra, krypterade åtkomstprotokollet och loggar in med ett Google- eller Apple-konto och sitt telefonnummer. När de kommer öppnar de entrén från sin telefon."],
       ["Hur länge är en inbjudan giltig?","För en vanlig inbjudan väljer du när åtkomsten börjar och slutar. En snabbinbjudan, till exempel för en kurir, startar omedelbart och gäller i 15 minuter till 24 timmar."],
       ["Vem kan skicka inbjudningar?","Administratörer och användare som en administratör har auktoriserat att bjuda in gäster."],
       ["Kan jag återkalla inbjudningar?","Ja. En användare kan återkalla alla inbjudningar de har skickat på en gång. En administratör kan återkalla inbjudningar som skickas av vilken användare som helst."]
@@ -1521,7 +1521,7 @@
     ],
     "quick-guest-invite": [
       ["Πώς μπορώ να στείλω μια πρόσκληση;","Στην εφαρμογή, σύρετε την πύλη προς τα δεξιά για να ανοίξετε το Quick Access. Στείλτε την πρόσκληση ως σύνδεσμο, για παράδειγμα στο WhatsApp. Ο καλεσμένος σας το λαμβάνει σε δευτερόλεπτα."],
-      ["Χρειάζεται ο επισκέπτης μου να εγκαταστήσει την εφαρμογή;","Ναί. Οι επισκέπτες εγκαθιστούν το WIFIGATE για να χρησιμοποιήσουν το ασφαλές, κρυπτογραφημένο πρωτόκολλο πρόσβασης. Δεν υπάρχει εγγραφή: συνεχίζουν ως επισκέπτης και ανοίγουν την είσοδο από το τηλέφωνό τους όταν φτάσουν."],
+      ["Χρειάζεται ο επισκέπτης μου να εγκαταστήσει την εφαρμογή;","Ναι. Οι επισκέπτες εγκαθιστούν το WIFIGATE για να χρησιμοποιήσουν το ασφαλές, κρυπτογραφημένο πρωτόκολλο πρόσβασης και συνδέονται με λογαριασμό Google ή Apple και τον αριθμό τηλεφώνου τους. Όταν φτάσουν, ανοίγουν την είσοδο από το τηλέφωνό τους."],
       ["Πόσο καιρό ισχύει μια πρόσκληση;","Για μια κανονική πρόσκληση, επιλέγετε πότε ξεκινά και πότε τελειώνει η πρόσβαση. Μια γρήγορη πρόσκληση, για παράδειγμα για κούριερ, ξεκινά αμέσως και ισχύει για 15 λεπτά έως 24 ώρες."],
       ["Ποιος μπορεί να στείλει προσκλήσεις;","Διαχειριστές και χρήστες που ένας διαχειριστής έχει εξουσιοδοτήσει να προσκαλεί επισκέπτες."],
       ["Μπορώ να ανακαλέσω τις προσκλήσεις;","Ναί. Ένας χρήστης μπορεί να ανακαλέσει όλες τις προσκλήσεις που έχει στείλει ταυτόχρονα. Ένας διαχειριστής μπορεί να ανακαλέσει τις προσκλήσεις που αποστέλλονται από οποιονδήποτε χρήστη."]
@@ -1579,7 +1579,7 @@
     ],
     "quick-guest-invite": [
       ["Cum trimit o invitație?","În aplicație, glisați poarta spre dreapta pentru a deschide Quick Access. Trimite invitația ca link, de exemplu pe WhatsApp. Oaspetele tău îl primește în câteva secunde."],
-      ["Oaspetele meu trebuie să instaleze aplicația?","Da. Oaspeții instalează WIFIGATE pentru a utiliza protocolul de acces securizat, criptat. Nu există înregistrare: ei continuă ca oaspeți și deschid intrarea de pe telefon când sosesc."],
+      ["Oaspetele meu trebuie să instaleze aplicația?","Da. Oaspeții instalează WIFIGATE pentru a utiliza protocolul de acces securizat, criptat, și se conectează cu un cont Google sau Apple și cu numărul lor de telefon. Când sosesc, deschid intrarea de pe telefon."],
       ["Cât timp este valabilă o invitație?","Pentru o invitație obișnuită, alegeți când începe și când se termină accesul. O invitație rapidă, de exemplu pentru un curier, începe imediat și este valabilă între 15 minute și 24 de ore."],
       ["Cine poate trimite invitații?","Administratorii și utilizatorii pe care un administrator i-a autorizat să invite oaspeți."],
       ["Pot revoca invitațiile?","Da. Un utilizator poate revoca toate invitațiile pe care le-a trimis simultan. Un administrator poate revoca invitațiile trimise de orice utilizator."]
@@ -1637,7 +1637,7 @@
     ],
     "quick-guest-invite": [
       ["Kako mogu poslati pozivnicu?","U aplikaciji povucite vrata udesno da biste otvorili Quick Access. Pošaljite pozivnicu kao poveznicu, na primjer na WhatsApp. Vaš gost to prima za nekoliko sekundi."],
-      ["Treba li moj gost instalirati aplikaciju?","Da. Gosti instaliraju WIFIGATE za korištenje sigurnog, šifriranog pristupnog protokola. Nema prijave: nastavljaju kao gosti i otvaraju ulaz s telefona kad dođu."],
+      ["Treba li moj gost instalirati aplikaciju?","Da. Gosti instaliraju WIFIGATE za korištenje sigurnog, šifriranog pristupnog protokola i prijavljuju se Google ili Apple računom i svojim brojem telefona. Kad dođu, otvaraju ulaz s telefona."],
       ["Koliko dugo vrijedi pozivnica?","Za običnu pozivnicu sami birate kada pristup počinje i završava. Brza pozivnica, primjerice za kurira, počinje odmah i vrijedi od 15 minuta do 24 sata."],
       ["Tko može poslati pozivnice?","Administratori i korisnici koje je administrator ovlastio za pozivanje gostiju."],
       ["Mogu li opozvati pozivnice?","Da. Korisnik može opozvati sve pozivnice koje je poslao odjednom. Administrator može opozvati pozivnice koje je poslao bilo koji korisnik."]
@@ -1695,7 +1695,7 @@
     ],
     "quick-guest-invite": [
       ["Kuinka lähetän kutsun?","Avaa Quick Access pyyhkäisemällä sovelluksessa porttia oikealle. Lähetä kutsu linkkinä, esimerkiksi WhatsApp. Vieraasi saa sen sekunneissa."],
-      ["Pitääkö vieraani asentaa sovellus?","Kyllä. Vieraat asentavat WIFIGATE:n käyttääkseen suojattua, salattua pääsyprotokollaa. Ei rekisteröintiä: he jatkavat vieraana ja avaavat sisäänkäynnin puhelimellaan saapuessaan."],
+      ["Pitääkö vieraani asentaa sovellus?","Kyllä. Vieraat asentavat WIFIGATE:n käyttääkseen suojattua, salattua pääsyprotokollaa ja kirjautuvat sisään Google- tai Apple-tilillään ja puhelinnumerollaan. Saapuessaan he avaavat sisäänkäynnin puhelimellaan."],
       ["Kuinka kauan kutsu on voimassa?","Tavallisessa kutsussa voit valita, milloin käyttöoikeus alkaa ja päättyy. Pikakutsu esimerkiksi kuriirille alkaa heti ja on voimassa 15 minuutista 24 tuntiin."],
       ["Kuka voi lähettää kutsuja?","Järjestelmänvalvojat ja käyttäjät, joilla järjestelmänvalvoja on valtuuttanut kutsumaan vieraita."],
       ["Voinko peruuttaa kutsut?","Kyllä. Käyttäjä voi peruuttaa kaikki lähettämänsä kutsut kerralla. Järjestelmänvalvoja voi peruuttaa kenen tahansa käyttäjän lähettämät kutsut."]
@@ -1753,7 +1753,7 @@
     ],
     "quick-guest-invite": [
       ["Как да изпратя покана?","В приложението плъзнете портата надясно, за да отворите Quick Access. Изпратете поканата като връзка, например на WhatsApp. Вашият гост го получава за секунди."],
-      ["Трябва ли моят гост да инсталира приложението?","да Гостите инсталират WIFIGATE, за да използват защитения, криптиран протокол за достъп. Няма регистрация: те продължават като гост и отварят входа от телефона си, когато пристигнат."],
+      ["Трябва ли моят гост да инсталира приложението?","Да. Гостите инсталират WIFIGATE, за да използват защитения, криптиран протокол за достъп, и се вписват с акаунт в Google или Apple и с телефонния си номер. Когато пристигнат, отварят входа от телефона си."],
       ["Колко време е валидна една покана?","За обикновена покана вие избирате кога започва и приключва достъпът. Бърза покана, например за куриер, започва веднага и е валидна от 15 минути до 24 часа."],
       ["Кой може да изпраща покани?","Администратори и потребители, които администраторът е упълномощил да канят гости."],
       ["Мога ли да отменя покани?","да Потребителят може да отмени всички покани, които е изпратил наведнъж. Администраторът може да отмени поканите, изпратени от всеки потребител."]
@@ -1811,7 +1811,7 @@
     ],
     "quick-guest-invite": [
       ["Како да пошаљем позивницу?","У апликацији превуците капију удесно да бисте отворили брзи приступ. Пошаљите позивницу као везу, на пример на ВхатсАпп. Ваш гост је прими за неколико секунди."],
-      ["Да ли мој гост треба да инсталира апликацију?","Да. Гости инсталирају ВИФИГАТЕ да користе безбедни, шифровани приступни протокол. Нема регистрације: настављају као гост и отварају улаз са телефона када стигну."],
+      ["Да ли мој гост треба да инсталира апликацију?","Да. Гости инсталирају WIFIGATE да би користили безбедни, шифровани приступни протокол, а пријављују се Google или Apple налогом и својим бројем телефона. Када стигну, отварају улаз са телефона."],
       ["Колико дуго важи позивница?","За редовну позивницу, бирате када приступ почиње и када се завршава. Брзи позив, на пример за курира, почиње одмах и важи од 15 минута до 24 сата."],
       ["Ко може да шаље позивнице?","Администратори и корисници које је администратор овластио да позивају госте."],
       ["Могу ли да опозовем позиве?","Да. Корисник може одједном опозвати све позиве које је послао. Администратор може да опозове позиве које шаље било који корисник."]
@@ -1869,7 +1869,7 @@
     ],
     "quick-guest-invite": [
       ["Ako môžem poslať pozvánku?","V aplikácii potiahnite bránu doprava a otvorte Quick Access. Pošlite pozvánku ako odkaz, napríklad na WhatsApp. Váš hosť to dostane za pár sekúnd."],
-      ["Musí si môj hosť nainštalovať aplikáciu?","áno. Hostia si nainštalujú WIFIGATE, aby mohli používať bezpečný, šifrovaný prístupový protokol. Neexistuje žiadna registrácia: pokračujú ako hosť a po príchode otvoria vchod zo svojho telefónu."],
+      ["Musí si môj hosť nainštalovať aplikáciu?","Áno. Hostia si nainštalujú WIFIGATE, aby mohli používať bezpečný, šifrovaný prístupový protokol, a prihlásia sa účtom Google alebo Apple a svojím telefónnym číslom. Po príchode otvoria vchod zo svojho telefónu."],
       ["Ako dlho platí pozvánka?","Pri bežnej pozvánke si vyberiete, kedy sa prístup začína a končí. Rýchla pozvánka, napríklad pre kuriéra, začína okamžite a platí 15 minút až 24 hodín."],
       ["Kto môže posielať pozvánky?","Správcovia a používatelia, ktorých správca oprávnil pozývať hostí."],
       ["Môžem odvolať pozvánky?","áno. Používateľ môže naraz odvolať všetky odoslané pozvánky. Správca môže odvolať pozvánky zaslané ktorýmkoľvek používateľom."]
@@ -1927,7 +1927,7 @@
     ],
     "quick-guest-invite": [
       ["Kako pošljem povabilo?","V aplikaciji povlecite vrata v desno, da odprete Quick Access. Pošljite vabilo kot povezavo, na primer na WhatsApp. Vaš gost ga prejme v nekaj sekundah."],
-      ["Ali mora moj gost namestiti aplikacijo?","ja Gostje namestijo WIFIGATE za uporabo varnega, šifriranega protokola za dostop. Ni registracije: nadaljujejo kot gostje in ob prihodu odprejo vhod s telefona."],
+      ["Ali mora moj gost namestiti aplikacijo?","Da. Gostje namestijo WIFIGATE za uporabo varnega, šifriranega protokola za dostop in se prijavijo z računom Google ali Apple ter svojo telefonsko številko. Ob prihodu odprejo vhod s telefona."],
       ["Koliko časa velja vabilo?","Za običajno povabilo izberete, kdaj se dostop začne in konča. Hitro vabilo, na primer za kurirja, se začne takoj in velja od 15 minut do 24 ur."],
       ["Kdo lahko pošilja vabila?","Skrbniki in uporabniki, ki jih je skrbnik pooblastil za povabilo gostov."],
       ["Ali lahko prekličem povabila?","ja Uporabnik lahko prekliče vsa povabila, ki jih je poslal naenkrat. Administrator lahko prekliče povabila, ki jih pošlje kateri koli uporabnik."]
@@ -1985,7 +1985,7 @@
     ],
     "quick-guest-invite": [
       ["Bagaimana cara mengirim undangan?","Di aplikasi, geser gerbang ke kanan untuk membuka Quick Access. Kirim undangan sebagai link, misalnya di WhatsApp. Tamu Anda menerimanya dalam hitungan detik."],
-      ["Apakah tamu saya perlu menginstal aplikasi?","Ya. Para tamu menginstal WIFIGATE untuk menggunakan protokol akses terenkripsi yang aman. Tidak ada registrasi: mereka melanjutkan sebagai tamu dan membuka pintu masuk dari ponsel mereka ketika mereka tiba."],
+      ["Apakah tamu saya perlu menginstal aplikasi?","Ya. Para tamu menginstal WIFIGATE untuk menggunakan protokol akses terenkripsi yang aman, lalu masuk dengan akun Google atau Apple dan nomor telepon mereka. Saat tiba, mereka membuka pintu masuk dari ponsel mereka."],
       ["Berapa lama suatu undangan berlaku?","Untuk undangan reguler, Anda memilih kapan akses dimulai dan berakhir. Undangan cepat, misalnya untuk kurir, langsung dimulai dan berlaku selama 15 menit hingga 24 jam."],
       ["Siapa yang dapat mengirim undangan?","Admin dan pengguna yang diberi wewenang oleh admin untuk mengundang tamu."],
       ["Bisakah saya membatalkan undangan?","Ya. Pengguna dapat membatalkan semua undangan yang dikirimkannya sekaligus. Admin dapat membatalkan undangan yang dikirim oleh pengguna mana pun."]
@@ -2043,7 +2043,7 @@
     ],
     "quick-guest-invite": [
       ["ฉันจะส่งคำเชิญได้อย่างไร","ในแอป ให้ปัดประตูไปทางขวาเพื่อเปิด Quick Access ส่งคำเชิญเป็นลิงก์ เช่น บน WhatsApp แขกของคุณจะได้รับมันภายในไม่กี่วินาที"],
-      ["แขกของฉันต้องติดตั้งแอพหรือไม่?","ใช่. ผู้เยี่ยมชมติดตั้ง WIFIGATE เพื่อใช้โปรโตคอลการเข้าถึงที่ปลอดภัยและเข้ารหัส ไม่มีการลงทะเบียน พวกเขาดำเนินการต่อในฐานะแขกและเปิดทางเข้าจากโทรศัพท์เมื่อมาถึง"],
+      ["แขกของฉันต้องติดตั้งแอพหรือไม่?","ใช่ แขกติดตั้ง WIFIGATE เพื่อใช้โปรโตคอลการเข้าถึงที่ปลอดภัยและเข้ารหัส แล้วลงชื่อเข้าใช้ด้วยบัญชี Google หรือ Apple และหมายเลขโทรศัพท์ของตนเอง เมื่อมาถึงก็เปิดทางเข้าจากโทรศัพท์ได้เลย"],
       ["คำเชิญใช้ได้นานแค่ไหน?","สำหรับคำเชิญปกติ คุณจะเลือกว่าจะให้สิทธิ์เข้าถึงเริ่มต้นและสิ้นสุดเมื่อใด การเชิญด่วน เช่น บริการจัดส่ง จะเริ่มต้นทันทีและใช้ได้ภายใน 15 นาทีถึง 24 ชั่วโมง"],
       ["ใครสามารถส่งคำเชิญได้บ้าง","ผู้ดูแลระบบและผู้ใช้ที่ผู้ดูแลระบบอนุญาตให้เชิญแขกได้"],
       ["ฉันสามารถเพิกถอนคำเชิญได้หรือไม่?","ใช่. ผู้ใช้สามารถเพิกถอนคำเชิญทั้งหมดที่พวกเขาได้ส่งไปในคราวเดียว ผู้ดูแลระบบสามารถเพิกถอนคำเชิญที่ส่งโดยผู้ใช้คนใดก็ได้"]
@@ -2101,7 +2101,7 @@
     ],
     "quick-guest-invite": [
       ["Làm cách nào để gửi lời mời?","Trong ứng dụng, vuốt cổng sang phải để mở Quick Access. Gửi lời mời dưới dạng liên kết, ví dụ trên WhatsApp. Khách của bạn nhận được nó trong vài giây."],
-      ["Khách của tôi có cần cài đặt ứng dụng không?","Đúng. Khách cài đặt WIFIGATE để sử dụng giao thức truy cập được mã hóa, an toàn. Không cần đăng ký: họ tiếp tục với tư cách là khách và mở lối vào từ điện thoại khi đến nơi."],
+      ["Khách của tôi có cần cài đặt ứng dụng không?","Có. Khách cài đặt WIFIGATE để sử dụng giao thức truy cập được mã hóa, an toàn, và đăng nhập bằng tài khoản Google hoặc Apple cùng số điện thoại của mình. Khi đến nơi, họ mở lối vào từ điện thoại."],
       ["Lời mời có hiệu lực trong bao lâu?","Đối với lời mời thông thường, bạn chọn thời điểm bắt đầu và kết thúc quyền truy cập. Lời mời nhanh, chẳng hạn như dành cho người chuyển phát nhanh, sẽ bắt đầu ngay lập tức và có hiệu lực trong vòng 15 phút đến 24 giờ."],
       ["Ai có thể gửi lời mời?","Quản trị viên và người dùng được quản trị viên ủy quyền mời khách."],
       ["Tôi có thể thu hồi lời mời không?","Đúng. Người dùng có thể thu hồi tất cả lời mời họ đã gửi cùng một lúc. Quản trị viên có thể thu hồi lời mời được gửi bởi bất kỳ người dùng nào."]
@@ -2159,7 +2159,7 @@
     ],
     "quick-guest-invite": [
       ["Bagaimanakah saya menghantar jemputan?","Dalam apl, leret pintu masuk ke kanan untuk membuka Quick Access. Hantar jemputan sebagai pautan, contohnya pada WhatsApp. Tetamu anda menerimanya dalam beberapa saat."],
-      ["Adakah tetamu saya perlu memasang apl itu?","ya. Tetamu memasang WIFIGATE untuk menggunakan protokol akses yang disulitkan yang selamat. Tiada pendaftaran: mereka meneruskan sebagai tetamu dan membuka pintu masuk dari telefon mereka apabila mereka tiba."],
+      ["Adakah tetamu saya perlu memasang apl itu?","Ya. Tetamu memasang WIFIGATE untuk menggunakan protokol akses yang selamat dan disulitkan, dan log masuk dengan akaun Google atau Apple serta nombor telefon mereka. Apabila tiba, mereka membuka pintu masuk dari telefon mereka."],
       ["Berapa lama jemputan sah?","Untuk jemputan biasa, anda pilih bila akses bermula dan tamat. Jemputan cepat, contohnya untuk kurier, bermula serta-merta dan sah selama 15 minit hingga 24 jam."],
       ["Siapa yang boleh menghantar jemputan?","Pentadbir dan pengguna telah diberi kuasa oleh pentadbir untuk menjemput tetamu."],
       ["Bolehkah saya membatalkan jemputan?","ya. Pengguna boleh membatalkan semua jemputan yang telah mereka hantar sekaligus. Pentadbir boleh membatalkan jemputan yang dihantar oleh mana-mana pengguna."]
@@ -2217,7 +2217,7 @@
     ],
     "quick-guest-invite": [
       ["Paano ako magpapadala ng imbitasyon?","Sa app, i-swipe ang gate pakanan para buksan ang Quick Access. Ipadala ang imbitasyon bilang isang link, halimbawa sa WhatsApp. Matatanggap ito ng iyong bisita sa ilang segundo."],
-      ["Kailangan bang i-install ng aking bisita ang app?","Oo. Ini-install ng mga bisita ang WIFIGATE para magamit ang secure at naka-encrypt na access protocol. Walang pagpaparehistro: nagpapatuloy sila bilang bisita at binubuksan ang pasukan mula sa kanilang telepono pagdating nila."],
+      ["Kailangan bang i-install ng aking bisita ang app?","Oo. Ini-install ng mga bisita ang WIFIGATE para magamit ang secure at naka-encrypt na access protocol, at nagsa-sign in sila gamit ang Google o Apple account at ang kanilang numero ng telepono. Pagdating nila, binubuksan nila ang pasukan mula sa kanilang telepono."],
       ["Gaano katagal valid ang isang imbitasyon?","Para sa isang regular na imbitasyon, pipiliin mo kung kailan magsisimula at matatapos ang pag-access. Ang isang mabilis na imbitasyon, halimbawa para sa isang courier, ay magsisimula kaagad at may bisa sa loob ng 15 minuto hanggang 24 na oras."],
       ["Sino ang maaaring magpadala ng mga imbitasyon?","Mga admin at user na pinahintulutan ng isang admin na mag-imbita ng mga bisita."],
       ["Maaari ko bang bawiin ang mga imbitasyon?","Oo. Maaaring bawiin ng isang user ang lahat ng mga imbitasyon na ipinadala nila nang sabay-sabay. Maaaring bawiin ng isang admin ang mga imbitasyon na ipinadala ng sinumang user."]
@@ -2275,7 +2275,7 @@
     ],
     "quick-guest-invite": [
       ["Hogyan küldhetek meghívót?","Az alkalmazásban húzza jobbra a kaput a Quick Access megnyitásához. Küldje el a meghívót linkként, például a WhatsApp-n. Vendége másodpercek alatt megkapja."],
-      ["A vendégemnek telepítenie kell az alkalmazást?","Igen. A vendégek telepítik a WIFIGATE-t a biztonságos, titkosított hozzáférési protokoll használatához. Nincs regisztráció: vendégként folytatják, és amikor megérkeznek, telefonjukról nyitják ki a bejáratot."],
+      ["A vendégemnek telepítenie kell az alkalmazást?","Igen. A vendégek telepítik a WIFIGATE-t a biztonságos, titkosított hozzáférési protokoll használatához, és Google- vagy Apple-fiókkal, valamint a telefonszámukkal jelentkeznek be. Amikor megérkeznek, a telefonjukról nyitják ki a bejáratot."],
       ["Meddig érvényes egy meghívás?","Normál meghívó esetén Ön választhatja ki, hogy a hozzáférés mikor kezdődik és mikor ér véget. Egy gyors meghívás, például futárnak, azonnal indul, és 15 perctől 24 óráig érvényes."],
       ["Ki küldhet meghívót?","Adminisztrátorok és felhasználók, akiket az adminisztrátor feljogosított vendégek meghívására."],
       ["Visszavonhatom a meghívásokat?","Igen. A felhasználó egyszerre visszavonhatja az összes elküldött meghívót. Az adminisztrátor bármely felhasználó által küldött meghívást visszavonhatja."]

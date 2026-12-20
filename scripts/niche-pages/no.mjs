@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vit hvem som var på anlegget, og når",
-          "text": "Når besøkstallet varierer gjennom dagen, hjelper en logg over innganger driften, avklarer spørsmål ved hendelser og bekrefter at anlegget ble låst ved dagens slutt."
+          "title": "Vit hvem som kom inn, og når",
+          "text": "Når besøkstallet varierer gjennom dagen, viser inngangsloggen hvem som åpnet inngangen og når."
         }
       ],
       "paragraph": "Sportsfasiliteter, padelbaner, tennisbaner, treningssentre og treningssentre må administrere tilgang for medlemmer, trenere, lag og gjester. WIFIGATE lar deg gi midlertidig eller permanent tilgang fra telefonen din, stole mindre på en delt nøkkel eller kode, og forbedre inngangsopplevelsen for brukere, spesielt på anlegg der trafikken skifter i løpet av dagen.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vit hvem som var på anlegget, og når.",
-          "text": "Adgangshistorikken viser hvem som åpnet og når, hjelper driften og bekrefter at anlegget ble låst ved dagens slutt.",
+          "title": "Vit hvem som kom inn, og når.",
+          "text": "Adgangshistorikken viser hvem som åpnet og når, inkludert avviste forsøk, og er til hjelp i driften og ved avklaring av hendelser.",
           "tags": [
             "Kontroll",
             "Drift",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ja. Medlemmer og trenere får personlig, permanent tilgang som kan fjernes når som helst, og gjester får en invitasjon til timene du velger."
         },
         {
-          "question": "Kan jeg se hvem som var på anlegget?",
-          "answer": "Ja. Adgangshistorikken viser hvem som åpnet og når, noe som hjelper driften og bekrefter at anlegget ble låst ved dagens slutt."
+          "question": "Hvor mange medlemmer kan legges til i én kontroller?",
+          "answer": "En WIFIGATE ALL M-kontroller støtter opptil 999 brukere og opptil 20 administratorer. Gjester som mottar en invitasjon, regnes ikke med i denne grensen."
+        },
+        {
+          "question": "Kan jeg se hvem som kom inn på anlegget, og når?",
+          "answer": "Ja, hvis systemadministratorene har slått på lagring av historikk. Adgangshistorikken viser hvem som åpnet inngangen og når, inkludert avviste forsøk. Den viser ikke hvem som er på anlegget akkurat nå."
         },
         {
           "question": "Hvilke idrettsanlegg passer WIFIGATE for?",

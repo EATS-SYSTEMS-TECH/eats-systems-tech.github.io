@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Sapere chi era presente e quando",
-          "text": "Quando il flusso di persone cambia durante la giornata, un registro degli ingressi aiuta la gestione, aiuta a fare chiarezza in caso di problemi e conferma che la struttura è stata chiusa a fine giornata."
+          "title": "Sapere chi è entrato e quando",
+          "text": "Quando il flusso di persone cambia durante la giornata, il registro degli ingressi mostra chi ha aperto l'ingresso e quando."
         }
       ],
       "paragraph": "Impianti sportivi, campi da paddle, campi da tennis, palestre e centri di allenamento devono gestire l'accesso di soci, allenatori, squadre e ospiti. WIFIGATE ti consente di garantire l'accesso temporaneo o permanente dal tuo telefono, fare meno affidamento su una chiave o un codice condiviso e migliorare l'esperienza di ingresso per gli utenti, soprattutto nelle strutture in cui il traffico cambia durante il giorno.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Sapere chi era nella struttura e quando.",
-          "text": "La cronologia degli accessi mostra chi ha aperto e quando, aiuta la gestione e conferma che la struttura è stata chiusa a fine giornata.",
+          "title": "Sapere chi è entrato e quando.",
+          "text": "La cronologia degli accessi mostra chi ha aperto e quando, compresi i tentativi rifiutati, e aiuta la gestione e a fare chiarezza in caso di problemi.",
           "tags": [
             "Controllo",
             "Gestione",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "SÌ. I membri e i coach ottengono un accesso personale e permanente che può essere rimosso in qualsiasi momento e gli ospiti ricevono un invito per le ore da te scelte."
         },
         {
-          "question": "Posso vedere chi era presente nella struttura?",
-          "answer": "Sì. La cronologia degli accessi mostra chi ha aperto e quando, il che aiuta la gestione e conferma che la struttura è stata chiusa a fine giornata."
+          "question": "Quanti soci si possono aggiungere a un controller?",
+          "answer": "Il controller WIFIGATE ALL M supporta fino a 999 utenti e fino a 20 amministratori. Gli ospiti che ricevono un invito non rientrano in questo limite."
+        },
+        {
+          "question": "Posso vedere chi è entrato nella struttura e quando?",
+          "answer": "Sì, se gli amministratori del sistema hanno attivato il salvataggio della cronologia. La cronologia degli accessi mostra chi ha aperto l'ingresso e quando, compresi i tentativi rifiutati. Non mostra chi si trova nella struttura in questo momento."
         },
         {
           "question": "Per quali impianti sportivi è adatto WIFIGATE?",

@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Alamin kung sino ang nasa pasilidad at kailan",
-          "text": "Kapag nagbabago ang dami ng tao sa buong araw, nakakatulong ang tala ng mga pagpasok sa operasyon, sa pag-alam kung ano ang nangyari sa isang insidente, at sa pagpapatunay na nakasara ang pasilidad sa pagtatapos ng araw."
+          "title": "Alamin kung sino ang pumasok at kailan",
+          "text": "Kapag nagbabago ang dami ng tao sa buong araw, ipinapakita ng tala ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan."
         }
       ],
       "paragraph": "Kailangang pamahalaan ng mga pasilidad ng sports, padel court, tennis court, gym, at training center ang access para sa mga miyembro, coach, team, at bisita. Hinahayaan ka ng WIFIGATE na magbigay ng pansamantala o permanenteng pag-access mula sa iyong telepono, mas kaunting umasa sa isang nakabahaging key o code, at pagbutihin ang karanasan sa pagpasok para sa mga user, lalo na sa mga pasilidad kung saan nagbabago ang trapiko sa buong araw.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Alamin kung sino ang nasa pasilidad at kailan.",
-          "text": "Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, na nakakatulong sa operasyon at nagpapatunay na nakasara ang pasilidad sa pagtatapos ng araw.",
+          "title": "Alamin kung sino ang pumasok at kailan.",
+          "text": "Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, kasama ang mga tinanggihang pagtatangka, at nakakatulong ito sa operasyon at sa pagsisiyasat ng mga insidente.",
           "tags": [
             "Kontrol",
             "Operasyon",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Oo. Ang mga miyembro at coach ay nakakakuha ng personal, permanenteng access na maaaring alisin anumang oras, at ang mga bisita ay makakakuha ng imbitasyon para sa mga oras na pipiliin mo."
         },
         {
-          "question": "Makikita ba kung sino ang nasa pasilidad?",
-          "answer": "Oo. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, na nakakatulong sa operasyon at nagpapatunay na nakasara ang pasilidad sa pagtatapos ng araw."
+          "question": "Ilang miyembro ang puwedeng idagdag sa isang controller?",
+          "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 999 user at hanggang 20 admin. Hindi kasama sa limitasyong ito ang mga bisitang nakatanggap ng imbitasyon."
+        },
+        {
+          "question": "Makikita ba kung sino ang pumasok sa pasilidad at kailan?",
+          "answer": "Oo, kung pinagana ng mga admin ng system ang pag-save ng kasaysayan. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan, kasama ang mga tinanggihang pagtatangka. Hindi nito ipinapakita kung sino ang nasa loob ngayon."
         },
         {
           "question": "Para sa anong mga pasilidad sa sports angkop ang WIFIGATE?",

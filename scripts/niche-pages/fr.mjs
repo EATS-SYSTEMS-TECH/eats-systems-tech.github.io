@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Savoir qui était sur place, et quand",
-          "text": "Quand la fréquentation varie au fil de la journée, l'historique des entrées aide l'exploitation, aide à tirer au clair les incidents et confirme que le site a bien été fermé en fin de journée."
+          "title": "Savoir qui est entré, et quand",
+          "text": "Quand la fréquentation varie au fil de la journée, l'historique des entrées indique qui a ouvert l'accès et quand."
         }
       ],
       "paragraph": "Les installations sportives, les courts de padel, les courts de tennis, les gymnases et les centres de formation doivent gérer l’accès des membres, des entraîneurs, des équipes et des invités. WIFIGATE vous permet d'accorder un accès temporaire ou permanent depuis votre téléphone, de moins compter sur une clé ou un code partagé et d'améliorer l'expérience d'entrée des utilisateurs, en particulier dans les installations où le trafic change tout au long de la journée.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Savoir qui était sur place, et quand.",
-          "text": "L'historique des accès indique qui a ouvert et quand, aide l'exploitation et confirme que le site a bien été fermé en fin de journée.",
+          "title": "Savoir qui est entré, et quand.",
+          "text": "L'historique des accès indique qui a ouvert et quand, y compris les tentatives refusées, et facilite l'exploitation comme l'élucidation des incidents.",
           "tags": [
             "Contrôle",
             "Exploitation",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Oui. Les membres et les coachs bénéficient d'un accès personnel et permanent qui peut être supprimé à tout moment, et les invités reçoivent une invitation pour les heures que vous choisissez."
         },
         {
-          "question": "Puis-je voir qui était sur le site ?",
-          "answer": "Oui. L'historique des accès indique qui a ouvert et quand, ce qui aide l'exploitation et confirme que le site a bien été fermé en fin de journée."
+          "question": "Combien d'abonnés peut-on ajouter à un contrôleur ?",
+          "answer": "Un contrôleur WIFIGATE ALL M prend en charge jusqu'à 999 utilisateurs et jusqu'à 20 administrateurs. Les invités ayant reçu une invitation ne sont pas comptés dans cette limite."
+        },
+        {
+          "question": "Puis-je voir qui est entré sur le site, et quand ?",
+          "answer": "Oui, si les administrateurs du système ont activé l'enregistrement de l'historique. L'historique des accès indique qui a ouvert l'accès et quand, y compris les tentatives refusées. Il n'indique pas qui se trouve actuellement sur place."
         },
         {
           "question": "À quelles installations sportives WIFIGATE convient-il ?",

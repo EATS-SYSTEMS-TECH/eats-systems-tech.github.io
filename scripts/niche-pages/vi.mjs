@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Biết ai đã ở cơ sở và vào lúc nào",
-          "text": "Khi lượng người ra vào thay đổi trong ngày, việc ghi nhận lượt vào hỗ trợ vận hành, giúp làm rõ sự việc và xác nhận cơ sở đã đóng cửa cuối ngày."
+          "title": "Biết ai đã vào và vào lúc nào",
+          "text": "Khi lượng người ra vào thay đổi trong ngày, nhật ký ra vào cho biết ai đã mở lối vào và vào lúc nào."
         }
       ],
       "paragraph": "Các cơ sở thể thao, sân padel, sân tennis, phòng tập thể dục và trung tâm huấn luyện cần quản lý quyền ra vào cho các thành viên, huấn luyện viên, đội và khách. WIFIGATE cho phép bạn cấp quyền truy cập tạm thời hoặc vĩnh viễn từ điện thoại của mình, ít phụ thuộc hơn vào khóa hoặc mã chung và cải thiện trải nghiệm truy cập cho người dùng, đặc biệt là tại các cơ sở có lưu lượng truy cập thay đổi suốt cả ngày.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Biết ai đã ở cơ sở và vào lúc nào.",
-          "text": "Lịch sử ra vào cho biết ai đã mở và vào lúc nào, hỗ trợ vận hành và xác nhận cơ sở đã đóng cửa cuối ngày.",
+          "title": "Biết ai đã vào và vào lúc nào.",
+          "text": "Lịch sử ra vào cho biết ai đã mở và vào lúc nào, kể cả các lần thử mở bị từ chối, đồng thời hỗ trợ vận hành và làm rõ sự việc.",
           "tags": [
             "Kiểm soát",
             "Vận hành",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Đúng. Các thành viên và huấn luyện viên có quyền truy cập cá nhân, vĩnh viễn, có thể bị xóa bất kỳ lúc nào và khách sẽ nhận được lời mời theo giờ bạn chọn."
         },
         {
-          "question": "Có thể xem ai đã ở cơ sở không?",
-          "answer": "Có. Lịch sử ra vào cho biết ai đã mở và vào lúc nào, hỗ trợ vận hành và xác nhận cơ sở đã đóng cửa cuối ngày."
+          "question": "Có thể thêm bao nhiêu hội viên vào một bộ điều khiển?",
+          "answer": "Bộ điều khiển WIFIGATE ALL M hỗ trợ tối đa 999 người dùng và tối đa 20 quản trị viên. Khách nhận lời mời không được tính vào giới hạn này."
+        },
+        {
+          "question": "Có thể xem ai đã vào cơ sở và vào lúc nào không?",
+          "answer": "Có, nếu quản trị viên hệ thống đã bật lưu lịch sử. Lịch sử ra vào cho biết ai đã mở lối vào và vào lúc nào, kể cả các lần thử mở bị từ chối. Lịch sử không cho biết hiện ai đang ở trong cơ sở."
         },
         {
           "question": "WIFIGATE phù hợp với những cơ sở thể thao nào?",

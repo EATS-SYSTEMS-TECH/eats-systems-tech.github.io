@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Know who was on site and when",
-          "text": "When traffic shifts throughout the day, an entry log helps operations, helps look into incidents, and confirms the facility was locked up at the end of the day."
+          "title": "Know who came in and when",
+          "text": "When traffic shifts throughout the day, the entry log shows who opened the entrance and when."
         }
       ],
       "paragraph": "Sports facilities, padel courts, tennis courts, gyms, and training centers need to manage access for members, coaches, teams, and guests. WIFIGATE lets you grant temporary or permanent access from your phone, rely less on a shared key or code, and improve the entry experience for users, especially at facilities where traffic shifts throughout the day.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Know who was on site and when.",
-          "text": "The access history shows who opened and when, helps operations and confirms the facility was locked up at day's end.",
+          "title": "Know who came in and when.",
+          "text": "The access history shows who opened and when, including refused attempts, and helps with operations and looking into incidents.",
           "tags": [
             "Oversight",
             "Operations",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Yes. Members and coaches get personal, permanent access that can be removed at any time, and guests get an invite for the hours you choose."
         },
         {
-          "question": "Can I see who was at the facility?",
-          "answer": "Yes. The access history shows who opened and when, which helps operations and confirms the facility was locked up at the end of the day."
+          "question": "How many members can one controller hold?",
+          "answer": "A WIFIGATE ALL M controller supports up to 999 users and up to 20 admins. Guests who receive an invite don't count toward this limit."
+        },
+        {
+          "question": "Can I see who entered the facility and when?",
+          "answer": "Yes, if the system admins turned on history saving. The access history shows who opened the entrance and when, including refused attempts. It does not show who is inside right now."
         },
         {
           "question": "Which sports facilities is WIFIGATE right for?",

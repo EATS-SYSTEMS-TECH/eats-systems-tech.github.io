@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Víte, kdo byl v areálu a kdy",
-          "text": "Když se provoz během dne mění, záznam vstupů pomáhá provozu, usnadní vyjasnění případných incidentů a potvrdí, že areál byl na konci dne zamčený."
+          "title": "Víte, kdo vstoupil a kdy",
+          "text": "Když se provoz během dne mění, záznam vstupů ukazuje, kdo a kdy otevřel vstup."
         }
       ],
       "paragraph": "Sportovní zařízení, kurty na padel, tenisové kurty, tělocvičny a tréninková centra musí spravovat přístup pro členy, trenéry, týmy a hosty. WIFIGATE vám umožňuje udělit dočasný nebo trvalý přístup z vašeho telefonu, méně se spoléhat na sdílený klíč nebo kód a zlepšit vstupní zážitek pro uživatele, zejména v zařízeních, kde se provoz během dne přesouvá.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Víte, kdo byl v areálu a kdy.",
-          "text": "Historie vstupů ukazuje, kdo a kdy otevřel, pomáhá provozu a potvrzuje, že byl areál na konci dne zavřený.",
+          "title": "Víte, kdo vstoupil a kdy.",
+          "text": "Historie vstupů ukazuje, kdo a kdy otevřel, včetně odmítnutých pokusů, a pomáhá provozu i při vyjasňování incidentů.",
           "tags": [
             "Kontrola",
             "Provoz",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ano. Členové a trenéři získají osobní, trvalý přístup, který lze kdykoli odebrat, a hosté dostanou pozvánku na hodiny, které si zvolíte."
         },
         {
-          "question": "Mohu vidět, kdo byl v areálu?",
-          "answer": "Ano. Historie vstupů ukazuje, kdo a kdy otevřel, což pomáhá provozu a potvrzuje, že byl areál na konci dne zavřený."
+          "question": "Kolik členů lze přidat do jedné řídicí jednotky?",
+          "answer": "Řídicí jednotka WIFIGATE ALL M podporuje až 999 uživatelů a až 20 správců. Hosté, kteří dostanou pozvánku, se do tohoto limitu nepočítají."
+        },
+        {
+          "question": "Mohu vidět, kdo a kdy vstoupil do areálu?",
+          "answer": "Ano, pokud správci systému zapnuli ukládání historie. Historie vstupů ukazuje, kdo a kdy otevřel vstup, včetně odmítnutých pokusů. Neukazuje, kdo je právě v areálu."
         },
         {
           "question": "Pro které sportovní areály se WIFIGATE hodí?",

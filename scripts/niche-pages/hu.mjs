@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tudja, ki és mikor volt a helyszínen",
-          "text": "Ha a forgalom napközben változik, a belépési napló segíti az üzemeltetést, tisztázza az incidensekkel kapcsolatos kérdéseket, és megerősíti, hogy a létesítményt a nap végén bezárták."
+          "title": "Tudja, ki és mikor lépett be",
+          "text": "Ha a forgalom napközben változik, a belépési napló megmutatja, ki és mikor nyitotta ki a bejáratot."
         }
       ],
       "paragraph": "A sportlétesítményeknek, padelpályáknak, teniszpályáknak, edzőtermeknek és edzőközpontoknak kezelniük kell a tagok, edzők, csapatok és vendégek hozzáférését. A WIFIGATE lehetővé teszi, hogy ideiglenes vagy állandó hozzáférést biztosítson telefonjáról, kevésbé hagyatkozzon egy megosztott kulcsra vagy kódra, és javítsa a felhasználók belépési élményét, különösen azokban a létesítményekben, ahol a forgalom a nap folyamán eltolódik.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tudja, ki és mikor volt a létesítményben.",
-          "text": "A belépési előzményekből látható, ki és mikor nyitott, ami segíti az üzemeltetést, és igazolja, hogy a létesítményt a nap végén bezárták.",
+          "title": "Tudja, ki és mikor lépett be.",
+          "text": "A belépési előzményekből látható, ki és mikor nyitott, beleértve az elutasított próbálkozásokat is, ami segíti az üzemeltetést és az incidensek kivizsgálását.",
           "tags": [
             "Ellenőrzés",
             "Üzemeltetés",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Igen. A tagok és edzők személyes, állandó hozzáférést kapnak, amely bármikor eltávolítható, a vendégek pedig meghívót kapnak az Ön által választott órákra."
         },
         {
-          "question": "Láthatom, ki járt a létesítményben?",
-          "answer": "Igen. A hozzáférési előzmények megmutatják, ki és mikor nyitott, ami segíti az üzemeltetést, és igazolja, hogy a helyszín a nap végén zárva volt."
+          "question": "Hány tag adható hozzá egy vezérlőhöz?",
+          "answer": "A WIFIGATE ALL M vezérlő legfeljebb 999 felhasználót és legfeljebb 20 adminisztrátort támogat. A meghívót kapó vendégek nem számítanak bele ebbe a keretbe."
+        },
+        {
+          "question": "Láthatom, ki és mikor lépett be a létesítménybe?",
+          "answer": "Igen, ha a rendszer adminisztrátorai bekapcsolták az előzmények mentését. A belépési előzmények megmutatják, ki és mikor nyitotta ki a bejáratot, beleértve az elutasított próbálkozásokat is. Azt nem mutatják, hogy éppen ki tartózkodik a létesítményben."
         },
         {
           "question": "Milyen sportlétesítményekhez alkalmas a WIFIGATE?",

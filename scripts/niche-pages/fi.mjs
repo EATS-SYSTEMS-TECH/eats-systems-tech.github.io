@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tiedä, kuka oli paikalla ja milloin",
-          "text": "Kun kävijämäärät vaihtelevat päivän mittaan, kulkuloki tukee toimintaa, auttaa selvittämään sattuneita tilanteita ja vahvistaa, että paikat suljettiin päivän päätteeksi."
+          "title": "Tiedä, kuka tuli sisään ja milloin",
+          "text": "Kun kävijämäärät vaihtelevat päivän mittaan, kulkuloki näyttää, kuka avasi sisäänkäynnin ja milloin."
         }
       ],
       "paragraph": "Urheilutilojen, padel-kenttien, tenniskenttien, kuntosalien ja koulutuskeskusten on hallinnoitava jäsenten, valmentajien, joukkueiden ja vieraiden pääsyä. WIFIGATE antaa sinun myöntää väliaikaisen tai pysyvän pääsyn puhelimestasi, luottaa vähemmän jaettuun avaimeen tai koodiin ja parantaa käyttäjien sisääntulokokemusta erityisesti tiloissa, joissa liikenne vaihtuu pitkin päivää.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tiedä, kuka oli paikalla ja milloin.",
-          "text": "Kulkuhistoria näyttää, kuka avasi ja milloin, tukee toimintaa ja vahvistaa, että paikat suljettiin päivän päätteeksi.",
+          "title": "Tiedä, kuka tuli sisään ja milloin.",
+          "text": "Kulkuhistoria näyttää, kuka avasi ja milloin, myös hylätyt kulkuyritykset, ja tukee toimintaa ja sattuneiden tilanteiden selvittämistä.",
           "tags": [
             "Valvonta",
             "Toiminta",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Kyllä. Jäsenet ja valmentajat saavat henkilökohtaisen, pysyvän käyttöoikeuden, joka voidaan poistaa milloin tahansa, ja vieraat saavat kutsun valitsemillesi tunneille."
         },
         {
-          "question": "Näenkö, kuka on käynyt tiloissa?",
-          "answer": "Kyllä. Kulkuhistoria näyttää, kuka avasi ja milloin, mikä helpottaa toimintaa ja vahvistaa, että paikka suljettiin päivän päätteeksi."
+          "question": "Montako jäsentä yhteen ohjaimeen voi lisätä?",
+          "answer": "WIFIGATE ALL M -ohjain tukee enintään 999 käyttäjää ja enintään 20 ylläpitäjää. Kutsun saaneita vieraita ei lasketa tähän rajaan."
+        },
+        {
+          "question": "Näenkö, kuka tuli tiloihin ja milloin?",
+          "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat ottaneet historian tallennuksen käyttöön. Kulkuhistoria näyttää, kuka avasi sisäänkäynnin ja milloin, myös hylätyt kulkuyritykset. Se ei näytä, kuka on tiloissa juuri nyt."
         },
         {
           "question": "Mihin urheilutiloihin WIFIGATE sopii?",

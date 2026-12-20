@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tesiste kimin ne zaman olduğunu bilin",
-          "text": "Yoğunluk gün içinde değiştiğinde giriş kaydı operasyona yardımcı olur, olası olayların aydınlatılmasına katkı sağlar ve tesisin gün sonunda kilitlendiğini doğrular."
+          "title": "Kimin ne zaman girdiğini bilin",
+          "text": "Yoğunluk gün içinde değiştiğinde giriş kaydı, girişi kimin ne zaman açtığını gösterir."
         }
       ],
       "paragraph": "Spor tesisleri, padel kortları, tenis kortları, spor salonları ve eğitim merkezlerinin üyeler, antrenörler, takımlar ve misafirler için erişimi yönetmesi gerekir. WIFIGATE, telefonunuzdan geçici veya kalıcı erişim vermenizi, paylaşılan bir anahtara veya koda daha az güvenmenizi ve özellikle trafiğin gün içinde değiştiği tesislerde kullanıcılar için giriş deneyimini geliştirmenizi sağlar.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Tesiste kimin ne zaman olduğunu bilin.",
-          "text": "Giriş geçmişi kimin ne zaman açtığını gösterir, operasyona yardımcı olur ve tesisin gün sonunda kapatıldığını doğrular.",
+          "title": "Kimin ne zaman girdiğini bilin.",
+          "text": "Giriş geçmişi, reddedilen denemeler dahil kimin ne zaman açtığını gösterir; operasyona ve olayların incelenmesine yardımcı olur.",
           "tags": [
             "Denetim",
             "Operasyon",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Evet. Üyeler ve antrenörler, herhangi bir zamanda kaldırılabilecek kişisel, kalıcı erişime sahip olur ve konuklar, seçtiğiniz saatler için davet alır."
         },
         {
-          "question": "Tesiste kimlerin bulunduğunu görebilir miyim?",
-          "answer": "Evet. Erişim geçmişi kimin ne zaman açtığını gösterir; bu da operasyona yardımcı olur ve gün sonunda tesisin kapatıldığını doğrular."
+          "question": "Bir denetleyiciye kaç üye eklenebilir?",
+          "answer": "WIFIGATE ALL M denetleyicisi en fazla 999 kullanıcıyı ve en fazla 20 yöneticiyi destekler. Davet alan misafirler bu sınıra dahil edilmez."
+        },
+        {
+          "question": "Tesise kimin ne zaman girdiğini görebilir miyim?",
+          "answer": "Evet, sistem yöneticileri geçmiş kaydını etkinleştirdiyse. Giriş geçmişi, reddedilen denemeler dahil girişi kimin ne zaman açtığını gösterir. Şu anda tesiste kimin bulunduğunu göstermez."
         },
         {
           "question": "WIFIGATE hangi spor tesisleri için uygundur?",

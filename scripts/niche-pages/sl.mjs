@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Veste, kdo je bil v objektu in kdaj",
-          "text": "Ko se obisk čez dan spreminja, evidenca vstopov pomaga operativi, razjasni vprašanja o incidentih in potrdi, da je bil objekt ob koncu dneva zaklenjen."
+          "title": "Veste, kdo je vstopil in kdaj",
+          "text": "Ko se obisk čez dan spreminja, evidenca vstopov pokaže, kdo je odprl vhod in kdaj."
         }
       ],
       "paragraph": "Športni objekti, igrišča za padel, teniška igrišča, telovadnice in centri za usposabljanje morajo upravljati dostop za člane, trenerje, ekipe in goste. WIFIGATE vam omogoča, da odobrite začasen ali stalen dostop iz vašega telefona, se manj zanašate na skupni ključ ali kodo in izboljšate izkušnjo vstopa za uporabnike, zlasti na objektih, kjer se promet spreminja čez dan.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Veste, kdo je bil v objektu in kdaj.",
-          "text": "Zgodovina vstopov pokaže, kdo je odprl in kdaj, pomaga operativi in potrdi, da je bil objekt ob koncu dneva zaprt.",
+          "title": "Veste, kdo je vstopil in kdaj.",
+          "text": "Zgodovina vstopov pokaže, kdo je odprl in kdaj, vključno z zavrnjenimi poskusi, ter pomaga operativi in pri razjasnjevanju incidentov.",
           "tags": [
             "Nadzor",
             "Operativa",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "ja Člani in trenerji dobijo osebni stalni dostop, ki ga je mogoče kadar koli odstraniti, gostje pa povabilo za ure, ki jih izberete."
         },
         {
-          "question": "Ali lahko vidim, kdo je bil v objektu?",
-          "answer": "Da. Zgodovina dostopov pokaže, kdo je odprl in kdaj, kar pomaga pri operativi in potrdi, da je bil objekt ob koncu dneva zaprt."
+          "question": "Koliko članov lahko dodate enemu krmilniku?",
+          "answer": "Krmilnik WIFIGATE ALL M podpira do 999 uporabnikov in do 20 skrbnikov. Gostje, ki prejmejo povabilo, se v to omejitev ne štejejo."
+        },
+        {
+          "question": "Ali lahko vidim, kdo je vstopil v objekt in kdaj?",
+          "answer": "Da, če so skrbniki sistema vklopili shranjevanje zgodovine. Zgodovina vstopov pokaže, kdo je odprl vhod in kdaj, vključno z zavrnjenimi poskusi. Ne pokaže, kdo je trenutno v objektu."
         },
         {
           "question": "Za katere športne objekte je WIFIGATE primeren?",

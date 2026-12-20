@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vet vem som var på plats och när",
-          "text": "När flödet av besökare förändras under dagen hjälper en inpasseringslogg driften, reder ut frågor kring incidenter och bekräftar att anläggningen låstes vid dagens slut."
+          "title": "Vet vem som kom in och när",
+          "text": "När flödet av besökare förändras under dagen visar inpasseringsloggen vem som öppnade entrén och när."
         }
       ],
       "paragraph": "Idrottsanläggningar, padelbanor, tennisbanor, gym och träningscenter måste hantera tillgången för medlemmar, tränare, lag och gäster. WIFIGATE låter dig ge tillfällig eller permanent åtkomst från din telefon, lita mindre på en delad nyckel eller kod och förbättra inträdesupplevelsen för användare, särskilt vid anläggningar där trafiken skiftar under dagen.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vet vem som var på plats och när.",
-          "text": "Åtkomsthistoriken visar vem som öppnade och när, underlättar driften och bekräftar att anläggningen stängdes vid dagens slut.",
+          "title": "Vet vem som kom in och när.",
+          "text": "Åtkomsthistoriken visar vem som öppnade och när, inklusive nekade försök, och underlättar driften och utredning av incidenter.",
           "tags": [
             "Kontroll",
             "Drift",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ja. Medlemmar och tränare får personlig, permanent åtkomst som kan tas bort när som helst, och gäster får en inbjudan för de timmar du väljer."
         },
         {
-          "question": "Kan jag se vem som har varit på anläggningen?",
-          "answer": "Ja. Åtkomsthistoriken visar vem som öppnade och när, vilket underlättar driften och bekräftar att anläggningen var stängd vid dagens slut."
+          "question": "Hur många medlemmar kan en styrenhet hantera?",
+          "answer": "En WIFIGATE ALL M-styrenhet stöder upp till 999 användare och upp till 20 administratörer. Gäster som får en inbjudan räknas inte in i den här gränsen."
+        },
+        {
+          "question": "Kan jag se vem som kom in på anläggningen och när?",
+          "answer": "Ja, om systemets administratörer har aktiverat sparande av historik. Åtkomsthistoriken visar vem som öppnade entrén och när, inklusive nekade försök. Den visar inte vem som är på anläggningen just nu."
         },
         {
           "question": "Vilka idrottsanläggningar passar WIFIGATE för?",

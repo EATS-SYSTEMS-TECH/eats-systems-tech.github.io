@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Weten wie er wanneer was",
-          "text": "Als de drukte gedurende de dag wisselt, helpt een overzicht van binnenkomsten het beheer, beantwoordt het vragen bij incidenten en bevestigt het dat de locatie aan het eind van de dag was afgesloten."
+          "title": "Weten wie er wanneer binnenkwam",
+          "text": "Als de drukte gedurende de dag wisselt, laat het overzicht van binnenkomsten zien wie de ingang wanneer heeft geopend."
         }
       ],
       "paragraph": "Sportfaciliteiten, padelbanen, tennisbanen, sportscholen en trainingscentra moeten de toegang voor leden, coaches, teams en gasten beheren. Met WIFIGATE kunt u tijdelijke of permanente toegang verlenen vanaf uw telefoon, minder afhankelijk zijn van een gedeelde sleutel of code, en de toegangservaring voor gebruikers verbeteren, vooral bij faciliteiten waar het verkeer de hele dag verandert.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Weten wie er wanneer op de locatie was.",
-          "text": "De toegangsgeschiedenis laat zien wie wanneer opende, helpt het beheer en bevestigt dat de locatie aan het einde van de dag was afgesloten.",
+          "title": "Weten wie er wanneer binnenkwam.",
+          "text": "De toegangsgeschiedenis laat zien wie wanneer opende, inclusief geweigerde pogingen, en helpt bij het beheer en bij het uitzoeken van incidenten.",
           "tags": [
             "Controle",
             "Beheer",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Ja. Leden en coaches krijgen persoonlijke, permanente toegang die op elk moment kan worden verwijderd, en gasten krijgen een uitnodiging voor de door jou gekozen uren."
         },
         {
-          "question": "Kan ik zien wie er op de locatie was?",
-          "answer": "Ja. De toegangsgeschiedenis laat zien wie wanneer heeft geopend. Dat helpt het beheer en bevestigt dat de locatie aan het eind van de dag was afgesloten."
+          "question": "Hoeveel leden kun je aan één controller toevoegen?",
+          "answer": "Een WIFIGATE ALL M-controller ondersteunt tot 999 gebruikers en tot 20 beheerders. Gasten die een uitnodiging ontvangen, tellen niet mee voor deze limiet."
+        },
+        {
+          "question": "Kan ik zien wie wanneer de locatie is binnengekomen?",
+          "answer": "Ja, als de systeembeheerders het opslaan van de geschiedenis hebben ingeschakeld. De toegangsgeschiedenis laat zien wie de ingang wanneer heeft geopend, inclusief geweigerde pogingen. Ze laat niet zien wie er nu op de locatie is."
         },
         {
           "question": "Voor welke sportaccommodaties is WIFIGATE geschikt?",

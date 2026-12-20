@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Știți cine a fost în bază și când",
-          "text": "Când fluxul de oameni se schimbă pe parcursul zilei, evidența intrărilor ajută operațiunile, contribuie la lămurirea incidentelor și confirmă că baza a fost închisă la sfârșitul zilei."
+          "title": "Știți cine a intrat și când",
+          "text": "Când fluxul de oameni se schimbă pe parcursul zilei, evidența intrărilor arată cine a deschis intrarea și când."
         }
       ],
       "paragraph": "Facilitățile sportive, terenurile de padel, terenurile de tenis, sălile de sport și centrele de antrenament trebuie să gestioneze accesul membrilor, antrenorilor, echipelor și oaspeților. WIFIGATE vă permite să acordați acces temporar sau permanent de pe telefon, să vă bazați mai puțin pe o cheie sau un cod partajat și să îmbunătățiți experiența de intrare pentru utilizatori, în special la facilitățile în care traficul se schimbă pe parcursul zilei.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Știți cine a fost în bază și când.",
-          "text": "Istoricul de acces arată cine a deschis și când, ajută operațiunile și confirmă că baza a fost închisă la sfârșitul zilei.",
+          "title": "Știți cine a intrat și când.",
+          "text": "Istoricul de acces arată cine a deschis și când, inclusiv încercările refuzate, și ajută la operare și la lămurirea incidentelor.",
           "tags": [
             "Control",
             "Operațiuni",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Da. Membrii și antrenorii beneficiază de acces personal, permanent, care poate fi eliminat în orice moment, iar oaspeții primesc o invitație pentru orele pe care le alegeți."
         },
         {
-          "question": "Pot vedea cine a fost în bază?",
-          "answer": "Da. Istoricul de acces arată cine a deschis și când, ceea ce ajută operațiunile și confirmă că baza a fost închisă la sfârșitul zilei."
+          "question": "Câți abonați se pot adăuga la un controler?",
+          "answer": "Un controler WIFIGATE ALL M acceptă până la 999 de utilizatori și până la 20 de administratori. Oaspeții care primesc o invitație nu sunt incluși în această limită."
+        },
+        {
+          "question": "Pot vedea cine a intrat în baza sportivă și când?",
+          "answer": "Da, dacă administratorii sistemului au activat salvarea istoricului. Istoricul de acces arată cine a deschis intrarea și când, inclusiv încercările refuzate. Nu arată cine se află acum în baza sportivă."
         },
         {
           "question": "Pentru ce baze sportive este potrivit WIFIGATE?",

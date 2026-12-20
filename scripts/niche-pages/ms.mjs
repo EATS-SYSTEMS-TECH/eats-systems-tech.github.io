@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Ketahui siapa yang berada di kompleks dan bila",
-          "text": "Apabila kunjungan berubah-ubah sepanjang hari, rekod kemasukan membantu operasi, menjawab persoalan tentang insiden dan mengesahkan bahawa kompleks dikunci pada penghujung hari."
+          "title": "Ketahui siapa yang masuk dan bila",
+          "text": "Apabila kunjungan berubah-ubah sepanjang hari, rekod kemasukan menunjukkan siapa yang membuka pintu masuk dan bila."
         }
       ],
       "paragraph": "Kemudahan sukan, gelanggang padel, gelanggang tenis, gim dan pusat latihan perlu mengurus akses untuk ahli, jurulatih, pasukan dan tetamu. WIFIGATE membolehkan anda memberikan akses sementara atau kekal daripada telefon anda, kurang bergantung pada kunci atau kod yang dikongsi dan menambah baik pengalaman kemasukan untuk pengguna, terutamanya di kemudahan tempat trafik berubah sepanjang hari.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Ketahui siapa yang berada di kompleks dan bila.",
-          "text": "Sejarah kemasukan menunjukkan siapa yang membuka dan bila, membantu operasi dan mengesahkan bahawa kompleks ditutup pada penghujung hari.",
+          "title": "Ketahui siapa yang masuk dan bila.",
+          "text": "Sejarah kemasukan menunjukkan siapa yang membuka dan bila, termasuk percubaan yang ditolak, serta membantu operasi dan siasatan insiden.",
           "tags": [
             "Kawalan",
             "Operasi",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "ya. Ahli dan jurulatih mendapat akses tetap peribadi yang boleh dialih keluar pada bila-bila masa dan tetamu mendapat jemputan untuk waktu yang anda pilih."
         },
         {
-          "question": "Bolehkah saya melihat siapa yang berada di kompleks?",
-          "answer": "Boleh. Sejarah kemasukan menunjukkan siapa yang membuka dan bila, yang membantu operasi dan mengesahkan kompleks ditutup pada penghujung hari."
+          "question": "Berapa ramai ahli yang boleh ditambahkan pada satu pengawal?",
+          "answer": "Pengawal WIFIGATE ALL M menyokong sehingga 999 pengguna dan sehingga 20 pentadbir. Tetamu yang menerima jemputan tidak dikira dalam had ini."
+        },
+        {
+          "question": "Bolehkah saya melihat siapa yang masuk ke kompleks dan bila?",
+          "answer": "Boleh, jika pentadbir sistem telah menghidupkan penyimpanan sejarah. Sejarah kemasukan menunjukkan siapa yang membuka pintu masuk dan bila, termasuk percubaan yang ditolak. Ia tidak menunjukkan siapa yang berada di dalam kompleks sekarang."
         },
         {
           "question": "Kemudahan sukan apakah yang sesuai untuk WIFIGATE?",

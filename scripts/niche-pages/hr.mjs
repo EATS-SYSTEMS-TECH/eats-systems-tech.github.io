@@ -1170,8 +1170,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Znajte tko je bio u objektu i kada",
-          "text": "Kad se promet mijenja tijekom dana, evidencija ulazaka pomaže u radu, razjašnjava pitanja o incidentima i potvrđuje da je objekt na kraju dana zaključan."
+          "title": "Znajte tko je ušao i kada",
+          "text": "Kad se promet mijenja tijekom dana, evidencija ulazaka pokazuje tko je otvorio ulaz i kada."
         }
       ],
       "paragraph": "Sportski objekti, tereni za padel padel, teniski tereni, teretane i centri za obuku trebaju upravljati pristupom za članove, trenere, timove i goste. WIFIGATE vam omogućuje da odobrite privremeni ili trajni pristup sa svog telefona, manje se oslanjate na dijeljeni ključ ili kod i poboljšate iskustvo ulaska za korisnike, posebno na objektima gdje se promet pomjera tijekom dana.",
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Znajte tko je bio u objektu i kada.",
-          "text": "Povijest ulazaka pokazuje tko je otvorio i kada, pomaže u radu i potvrđuje da je objekt na kraju dana zatvoren.",
+          "title": "Znajte tko je ušao i kada.",
+          "text": "Povijest ulazaka pokazuje tko je otvorio i kada, uključujući odbijene pokušaje, te pomaže u radu i razjašnjavanju incidenata.",
           "tags": [
             "Kontrola",
             "Operativa",
@@ -1273,8 +1273,12 @@ export default {
           "answer": "Da. Članovi i treneri dobivaju osobni, stalni pristup koji se može ukloniti u bilo kojem trenutku, a gosti dobivaju pozivnicu za sate koje odaberete."
         },
         {
-          "question": "Mogu li vidjeti tko je bio u objektu?",
-          "answer": "Da. Povijest pristupa pokazuje tko je otvarao i kada, što pomaže u radu i potvrđuje da je objekt bio zatvoren na kraju dana."
+          "question": "Koliko se članova može dodati na jedan kontroler?",
+          "answer": "Kontroler WIFIGATE ALL M podržava do 999 korisnika i do 20 administratora. Gosti koji dobiju pozivnicu ne računaju se u to ograničenje."
+        },
+        {
+          "question": "Mogu li vidjeti tko je ušao u objekt i kada?",
+          "answer": "Da, ako su administratori sustava uključili spremanje povijesti. Povijest ulazaka pokazuje tko je otvorio ulaz i kada, uključujući odbijene pokušaje. Ne pokazuje tko je trenutačno u objektu."
         },
         {
           "question": "Za koje je sportske objekte WIFIGATE prikladan?",
