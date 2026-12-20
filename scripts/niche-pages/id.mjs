@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Pemain padel membuka pintu masuk lapangan olahraga berlampu dengan ponsel",
       "faq": [
         {
-          "question": "Bisakah akses disesuaikan dengan jam operasional atau pemesanan?",
-          "answer": "Ya, dalam dua cara: acara terjadwal membuat pintu masuk tetap terbuka atau tertutup untuk semua orang pada hari dan jam yang Anda tetapkan, dan siapa pun yang memesan sidang mendapat undangan tamu untuk jam yang dipesan. Tidak ada jam terpisah untuk setiap anggota."
+          "question": "Bisakah masuk pusat kebugaran pakai ponsel, bukan chip atau kartu?",
+          "answer": "Bisa. Setiap anggota mendapat izin pribadi di aplikasi WIFIGATE, dan ponsel terhubung langsung ke pengontrol melalui Bluetooth untuk membuka pintu masuk. Tidak ada chip atau kartu yang perlu dibagikan lalu dikumpulkan kembali."
+        },
+        {
+          "question": "Bagaimana cara memberi pemain akses lapangan hanya untuk jam yang dipesannya?",
+          "answer": "Kirimkan undangan tamu dari aplikasi kepada pemain dengan jam mulai dan jam selesai, misalnya lewat WhatsApp. Undangan juga dapat menyertakan petunjuk arah."
+        },
+        {
+          "question": "Bisakah fasilitas terbuka dan terkunci otomatis sesuai jam operasional?",
+          "answer": "Bisa, untuk semua orang sekaligus. Admin sistem mengatur acara terjadwal di aplikasi yang membuat pintu masuk tetap terbuka atau tertutup, setiap minggu atau pada tanggal tertentu hingga 90 hari ke depan. Selama acara terjadwal membuat pintu masuk tetap tertutup, pintu tidak bisa dibuka dari aplikasi. Tidak ada jam terpisah untuk setiap anggota."
+        },
+        {
+          "question": "Apakah pemain yang memesan lapangan harus mengunduh aplikasi untuk masuk?",
+          "answer": "Ya. Pemain memasang aplikasi WIFIGATE, login dengan akun Google atau Apple dan nomor ponselnya, lalu membuka pintu masuk dari aplikasi. Internet hanya diperlukan untuk menerima undangan dan login. Di pintu masuk itu sendiri, ponsel terhubung ke pengontrol melalui Bluetooth."
+        },
+        {
+          "question": "Apakah pintu masuk lapangan tetap bisa dibuka tanpa sinyal atau internet?",
+          "answer": "Bisa. Ponsel terhubung langsung ke pengontrol melalui Bluetooth, jadi di pintu masuk tidak diperlukan sinyal, internet, kartu SIM, maupun router. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan Wi‑Fi hanya diperlukan untuk WIFIGATE Manager."
         },
         {
           "question": "Bisakah anggota, pelatih, dan tamu mendapat akses berbeda?",
           "answer": "Ya. Anggota dan pelatih mendapatkan akses pribadi dan permanen yang dapat dihapus kapan saja, dan tamu mendapatkan undangan untuk jam yang Anda pilih."
+        },
+        {
+          "question": "Bisakah pelatih mengirim undangan masuk ke peserta latihannya?",
+          "answer": "Bisa, jika admin sistem mengizinkan mereka mengundang tamu. Pelatih mengirim undangan dari aplikasi untuk jam latihan. Pelatih dapat membatalkan sekaligus semua undangan yang telah dikirimnya, dan admin sistem juga dapat membatalkannya."
         },
         {
           "question": "Berapa banyak anggota yang dapat ditambahkan ke satu pengontrol?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke Wi‑Fi, Anda juga dapat menghapus anggota dari jarak jauh melalui browser."
         },
         {
-          "question": "Bisakah saya melihat siapa yang masuk ke lokasi dan kapan?",
-          "answer": "Ya, jika admin sistem mengaktifkan penyimpanan riwayat. Riwayat akses menunjukkan siapa yang membuka pintu masuk dan kapan, termasuk upaya yang ditolak. Riwayat ini tidak menunjukkan siapa yang saat ini berada di lokasi."
+          "question": "Bisakah saya melihat siapa yang membuka pintu masuk pusat kebugaran dan mengekspor daftarnya ke Excel?",
+          "answer": "Bisa, selama penyimpanan riwayat aktif. Fitur ini aktif secara default, dan admin sistem dapat menonaktifkannya. Setiap pembukaan dicatat beserta siapa yang membuka, kapan, dan bagaimana, termasuk upaya yang ditolak dan siapa yang mengundang setiap tamu. Riwayat tidak menunjukkan siapa yang saat ini berada di lokasi, dan hanya admin sistem yang dapat melihatnya. Pengontrol generasi saat ini menyimpan 1.000 catatan terakhir, termasuk peristiwa sistem, dan Anda dapat mengekspornya ke file CSV yang bisa dibuka di Excel."
+        },
+        {
+          "question": "Bisakah saya mencegah anggota meminjamkan aksesnya kepada teman?",
+          "answer": "Izinnya bersifat pribadi: kunci anggota hanya tersimpan di ponsel yang didaftarkan, dan pindah ke ponsel lain memerlukan undangan pribadi baru dari admin. Agar anggota tidak mengundang temannya sebagai tamu, kirimkan undangan tanpa izin mengundang tamu. Admin sistem dapat menghapus pengguna mana pun, dan jika penyimpanan riwayat aktif, mereka dapat melihat siapa yang membuka dan kapan."
+        },
+        {
+          "question": "Bisakah beberapa cabang pusat kebugaran dikelola dari satu dasbor?",
+          "answer": "Bisa. Dengan WIFIGATE Manager, pintu masuk semua cabang dapat dikumpulkan dalam satu dasbor di browser, dan setiap cabang dapat diberi pengelola dengan akses ke pintu masuknya. Manager adalah layanan berbayar, dan pengontrol memerlukan koneksi Wi‑Fi."
         },
         {
           "question": "Fasilitas olahraga apa saja yang cocok untuk WIFIGATE?",

@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padel-Spielerin öffnet den Zugang zu einem beleuchteten Sportplatz mit dem Smartphone",
       "faq": [
         {
-          "question": "Kann sich der Zutritt nach Öffnungszeiten oder Buchungen richten?",
-          "answer": "Ja, und zwar auf zwei Arten: Bei geplanten Veranstaltungen bleibt der Eingang an den von Ihnen festgelegten Tagen und Stunden für alle geöffnet oder geschlossen, und wer einen Platz bucht, erhält eine Gasteinladung für die gebuchten Stunden. Es gibt keine separaten Stunden für jedes Mitglied."
+          "question": "Kann man ein Fitnessstudio mit dem Smartphone statt mit Chip oder Karte betreten?",
+          "answer": "Ja. Jedes Mitglied erhält eine persönliche Berechtigung in der WIFIGATE-App, und das Smartphone verbindet sich direkt per Bluetooth mit dem Controller und öffnet den Eingang. Es müssen keine Chips oder Karten ausgegeben und wieder eingesammelt werden."
+        },
+        {
+          "question": "Wie gebe ich einem Spieler nur für die gebuchten Stunden Zugang zum Platz?",
+          "answer": "Senden Sie ihm aus der App eine Gasteinladung mit Start- und Endzeit, zum Beispiel per WhatsApp. Die Einladung kann auch eine Anfahrtsbeschreibung enthalten."
+        },
+        {
+          "question": "Kann die Anlage automatisch nach den Öffnungszeiten auf- und zugeschlossen werden?",
+          "answer": "Ja, für alle gleichzeitig. Die Systemadministratoren richten in der App eine geplante Veranstaltung ein, die den Eingang geöffnet oder geschlossen hält, wöchentlich oder an einem bestimmten Datum bis zu 90 Tage im Voraus. Solange eine Veranstaltung den Eingang geschlossen hält, lässt er sich nicht über die App öffnen. Individuelle Zeitbeschränkungen für einzelne Mitglieder gibt es nicht."
+        },
+        {
+          "question": "Muss ein Spieler, der einen Platz gebucht hat, eine App herunterladen, um hineinzukommen?",
+          "answer": "Ja. Der Spieler installiert die WIFIGATE-App, meldet sich mit seinem Google- oder Apple-Konto und seiner Telefonnummer an und öffnet den Eingang über die App. Internet wird nur benötigt, um die Einladung zu erhalten und sich anzumelden. Am Eingang selbst verbindet sich das Smartphone per Bluetooth mit dem Controller."
+        },
+        {
+          "question": "Öffnet sich der Eingang zum Platz auch ohne Handyempfang oder Internet?",
+          "answer": "Ja. Das Smartphone verbindet sich direkt per Bluetooth mit dem Controller, sodass am Eingang selbst weder Mobilfunkempfang noch Internet, SIM-Karte oder Router nötig sind. Internet wird nur benötigt, um eine Einladung zu erhalten und sich in der App anzumelden, und Wi‑Fi nur für WIFIGATE Manager."
         },
         {
           "question": "Können Mitglieder, Trainer und Gäste unterschiedlichen Zutritt haben?",
           "answer": "Ja. Mitglieder und Trainer erhalten einen persönlichen, dauerhaften Zugang, der jederzeit entfernt werden kann, und Gäste erhalten eine Einladung zu den von Ihnen gewählten Stunden."
+        },
+        {
+          "question": "Können Trainer Zutrittseinladungen an ihre Trainingsteilnehmer senden?",
+          "answer": "Ja, wenn die Systemadministratoren ihnen erlaubt haben, Gäste einzuladen. Der Trainer sendet aus der App eine Einladung für die Trainingszeiten. Er kann alle von ihm gesendeten Einladungen auf einmal widerrufen, und auch die Systemadministratoren können sie widerrufen."
         },
         {
           "question": "Wie viele Mitglieder kann man einem Controller hinzufügen?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Mit WIFIGATE Manager und einem Controller, der mit Wi‑Fi verbunden ist, können Sie Mitglieder auch aus der Ferne über den Browser entfernen."
         },
         {
-          "question": "Kann ich sehen, wer wann die Anlage betreten hat?",
-          "answer": "Ja, wenn die Systemadministratoren das Speichern der Historie aktiviert haben. Die Zutrittshistorie zeigt, wer den Eingang wann geöffnet hat, einschließlich abgelehnter Versuche. Sie zeigt nicht, wer sich gerade auf der Anlage befindet."
+          "question": "Kann ich sehen, wer den Eingang zum Fitnessstudio geöffnet hat, und die Liste nach Excel exportieren?",
+          "answer": "Ja, solange das Speichern der Historie aktiviert ist. Es ist standardmäßig aktiviert, und die Systemadministratoren können es deaktivieren. Jede Öffnung wird mit Person, Zeitpunkt und Art der Öffnung gespeichert, einschließlich abgelehnter Versuche und der Angabe, wer welchen Gast eingeladen hat. Die Historie zeigt nicht, wer sich gerade auf der Anlage befindet, und nur die Systemadministratoren können sie sehen. Aktuelle Controller speichern die letzten 1.000 Einträge, einschließlich Systemereignissen, und Sie können sie als CSV-Datei exportieren, die sich in Excel öffnen lässt."
+        },
+        {
+          "question": "Kann ich verhindern, dass ein Mitglied seinen Zugang an einen Freund weitergibt?",
+          "answer": "Die Berechtigung ist persönlich: Der Schlüssel des Mitglieds wird nur auf dem registrierten Smartphone gespeichert, und für einen Wechsel auf ein anderes Smartphone ist eine neue private Einladung vom Administrator nötig. Damit ein Mitglied keine Freunde als Gäste einlädt, senden Sie ihm eine Einladung ohne die Berechtigung, Gäste einzuladen. Die Systemadministratoren können jeden Nutzer entfernen, und ist das Speichern der Historie aktiviert, sehen sie, wer wann geöffnet hat."
+        },
+        {
+          "question": "Kann ich mehrere Fitnessstudio-Standorte über ein einziges Dashboard verwalten?",
+          "answer": "Ja. Mit WIFIGATE Manager können Sie die Eingänge aller Standorte in einem Dashboard im Browser bündeln und jedem Standort eigene Verwalter mit Zugriff auf seine Eingänge zuweisen. Manager ist ein kostenpflichtiger Dienst, und der Controller benötigt eine Wi‑Fi-Verbindung."
         },
         {
           "question": "Für welche Sportanlagen eignet sich WIFIGATE?",

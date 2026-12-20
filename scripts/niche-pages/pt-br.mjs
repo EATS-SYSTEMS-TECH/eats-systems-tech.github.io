@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Jogadora de padel abrindo a entrada de uma quadra iluminada com o celular",
       "faq": [
         {
-          "question": "Dá para o acesso seguir o horário de funcionamento ou as reservas?",
-          "answer": "Sim, de duas formas: os eventos programados mantêm a entrada aberta ou fechada para todos nos dias e horários que você definir, e quem agendar uma quadra ganha um convite para os horários reservados. Não há horários separados para cada membro."
+          "question": "Dá para entrar na academia com o celular em vez de chip ou cartão?",
+          "answer": "Sim. Cada membro recebe um acesso pessoal no aplicativo WIFIGATE, e o celular se conecta diretamente ao controlador via Bluetooth e abre a entrada. Não há chips nem cartões para distribuir e recolher."
+        },
+        {
+          "question": "Como liberar o acesso à quadra para um jogador só no horário que ele reservou?",
+          "answer": "Envie a ele um convite para convidado pelo aplicativo, com horário de início e de término, por exemplo via WhatsApp. O convite também pode incluir instruções de chegada."
+        },
+        {
+          "question": "Dá para abrir e trancar o espaço automaticamente conforme o horário de funcionamento?",
+          "answer": "Sim, para todos de uma vez. Os administradores do sistema definem no aplicativo um evento programado que mantém a entrada aberta ou fechada, toda semana ou em uma data específica com até 90 dias de antecedência. Durante um evento que mantém a entrada fechada, não é possível abri-la pelo aplicativo. Não há horários separados para cada membro."
+        },
+        {
+          "question": "O jogador que reservou a quadra precisa baixar um aplicativo para entrar?",
+          "answer": "Sim. O jogador instala o aplicativo WIFIGATE, entra com uma conta Google ou Apple e o número de celular dele e abre a entrada pelo aplicativo. A internet só é necessária para receber o convite e fazer login. Na entrada em si, o celular se conecta ao controlador via Bluetooth."
+        },
+        {
+          "question": "A entrada da quadra abre sem sinal de celular ou internet?",
+          "answer": "Sim. O celular se conecta diretamente ao controlador via Bluetooth, então na entrada em si não é preciso sinal de celular, internet, chip SIM nem roteador. A internet só é necessária para receber um convite e fazer login no aplicativo, e o Wi‑Fi só é necessário para o WIFIGATE Manager."
         },
         {
           "question": "Sócios, treinadores e visitantes podem ter acessos diferentes?",
           "answer": "Sim. Membros e treinadores obtêm acesso pessoal e permanente que pode ser removido a qualquer momento, e os convidados recebem um convite para o horário que você escolher."
+        },
+        {
+          "question": "Treinadores podem enviar convites de entrada para os alunos?",
+          "answer": "Sim, se os administradores do sistema tiverem dado a eles permissão para adicionar convidados. O treinador envia pelo aplicativo um convite para o horário do treino. Ele pode cancelar de uma só vez todos os convites que enviou, e os administradores do sistema também podem cancelá-los."
         },
         {
           "question": "Quantos sócios dá para adicionar a um controlador?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi‑Fi, você também pode remover membros remotamente, pelo navegador."
         },
         {
-          "question": "Consigo ver quem entrou nas instalações e quando?",
-          "answer": "Sim, se os administradores do sistema ativaram o salvamento do histórico. O histórico de acessos mostra quem abriu a entrada e quando, incluindo tentativas recusadas. Ele não mostra quem está no local neste momento."
+          "question": "Dá para ver quem abriu a entrada da academia e exportar a lista para o Excel?",
+          "answer": "Sim, desde que o salvamento do histórico esteja ativado. Ele vem ativado por padrão, e os administradores do sistema podem desativá-lo. Cada abertura fica registrada com quem abriu, quando e como, incluindo tentativas recusadas e quem convidou cada convidado. O histórico não mostra quem está no local neste momento, e só os administradores do sistema podem vê-lo. Os controladores atuais guardam os últimos 1.000 registros, incluindo eventos do sistema, e você pode exportá-los para um arquivo CSV que abre no Excel."
+        },
+        {
+          "question": "Dá para impedir que um membro passe o acesso dele para um amigo?",
+          "answer": "O acesso é pessoal: a chave do membro fica salva só no celular cadastrado, e trocar de celular exige um novo convite privado do administrador. Para impedir que um membro adicione amigos como convidados, envie a ele um convite sem permissão para adicionar convidados. Os administradores do sistema podem remover qualquer usuário e, se o salvamento do histórico estiver ativado, veem quem abriu e quando."
+        },
+        {
+          "question": "Dá para gerenciar várias unidades da academia em um só painel?",
+          "answer": "Sim. Com o WIFIGATE Manager, você reúne as entradas de todas as unidades em um único painel no navegador e define para cada unidade administradores com acesso às entradas dela. O Manager é um serviço pago, e o controlador precisa de conexão Wi‑Fi."
         },
         {
           "question": "Para quais instalações esportivas a WIFIGATE é indicada?",

@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "営業時間や予約に合わせてアクセスを設定できますか？",
+          "name": "ジムにチップやカードではなくスマートフォンで入れますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい、2 つの方法で可能です。スケジュールされたイベントにより、設定した曜日と時間に全員が入場できるか閉まります。コートを予約した人には、予約した時間にゲストが招待されます。メンバーごとに個別の時間はありません。"
+            "text": "はい。会員一人ひとりが WIFIGATE アプリで個人用の権限を受け取り、スマートフォンが Bluetooth でコントローラーに直接接続して入口を開けます。配布や回収が必要なチップやカードはありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "予約した時間だけプレーヤーがコートに入れるようにするには？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アプリから、開始時刻と終了時刻を指定したゲスト招待を、たとえば WhatsApp で送ります。招待には道案内を含めることもできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "営業時間に合わせて施設を自動で解錠・施錠できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、全員に対して一括で可能です。システム管理者がアプリでスケジュールされたイベントを設定し、入口を開いたまま、または閉じたままにします。毎週、または 90 日先までの特定の日付に設定できます。入口を閉じるイベントの間は、アプリから開けることはできません。会員ごとに別々の時間設定はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コートを予約したプレーヤーは、入るためにアプリをダウンロードする必要がありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。プレーヤーは WIFIGATE アプリをインストールし、Google または Apple のアカウントと自分の電話番号でサインインして、アプリから入口を開けます。インターネットが必要なのは、招待を受け取るときとサインインするときだけです。入口では、スマートフォンが Bluetooth でコントローラーに接続します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電波やインターネットがなくてもコートの入口は開きますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。スマートフォンが Bluetooth でコントローラーに直接接続するため、入口では電波、インターネット、SIM、ルーターは不要です。インターネットが必要なのは招待の受け取りとアプリへのサインインのときだけで、Wi-Fi が必要なのは WIFIGATE Manager を使う場合だけです。"
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "はい。メンバーとコーチは、いつでも削除できる個人用の永続的なアクセス権を取得し、ゲストは選択した時間帯への招待状を受け取ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コーチが生徒に入場の招待を送ることはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、システム管理者がコーチにゲストの招待を許可している場合は可能です。コーチはアプリからトレーニングの時間帯に合わせた招待を送ります。コーチは自分が送った招待をまとめて一度に取り消すことができ、システム管理者も取り消せます。"
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "誰がいつ施設に入ったかを確認できますか？",
+          "name": "ジムの入口を誰が開けたかを確認して、一覧を Excel に書き出せますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい、システム管理者が履歴の保存を有効にしている場合は確認できます。入退室履歴には、拒否された試みも含め、誰がいつ出入り口を開けたかが表示されます。現在誰が施設内にいるかは表示されません。"
+            "text": "はい、履歴の保存がオンになっている間は可能です。履歴の保存は初期設定でオンになっており、システム管理者がオフにできます。開けるたびに、誰が、いつ、どの方法で開けたかが保存され、拒否された試みや、各ゲストを誰が招待したかも記録されます。履歴には現在誰が施設内にいるかは表示されず、閲覧できるのはシステム管理者だけです。現在のコントローラーには、システムイベントを含む直近 1,000 件の記録が保存され、Excel で開ける CSV ファイルに書き出せます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会員が自分のアクセス権を友人に渡すのを防げますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "権限は個人用です。会員のキーは登録したスマートフォンにのみ保存され、別のスマートフォンに移すには管理者から新しいプライベート招待を受け取る必要があります。会員が友人をゲストとして招待できないようにするには、ゲストの招待を許可しない招待を送ります。システム管理者はどのユーザーでも削除でき、履歴の保存がオンなら、誰がいつ開けたかも確認できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "複数のジム店舗を 1 つのダッシュボードで管理できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。WIFIGATE Manager なら、すべての店舗の入口をブラウザー上の 1 つのダッシュボードにまとめ、店舗ごとにその入口へのアクセス権を持つ管理者を設定できます。Manager は有料サービスで、コントローラーには Wi-Fi 接続が必要です。"
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">よくある質問</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">営業時間や予約に合わせてアクセスを設定できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい、2 つの方法で可能です。スケジュールされたイベントにより、設定した曜日と時間に全員が入場できるか閉まります。コートを予約した人には、予約した時間にゲストが招待されます。メンバーごとに個別の時間はありません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">会員、コーチ、ゲストに異なるアクセスを付与できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。メンバーとコーチは、いつでも削除できる個人用の永続的なアクセス権を取得し、ゲストは選択した時間帯への招待状を受け取ります。</p></div></details><details class="seo-faq__item"><summary dir="ltr">1 台のコントローラーに何人の会員を登録できますか？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M コントローラーは、最大 999 人のユーザーと最大 20 人の管理者に対応しています。招待を受けたゲストはこの上限に含まれません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">入口にスタッフを置かずに、ジムを 24/7 で運営できますか？</summary><div class="seo-faq__answer"><p dir="ltr">入場に関しては、できます。会員一人ひとりに、ゲストの招待を許可しない個人用のユーザー招待を送ります。スケジュールされたイベントで入口を閉じている時間帯を除き、会員はいつでもスマートフォンで開けられます。会員契約が終わったら、その会員をアプリから削除します*。返却してもらうチップやタグもありません。履歴の保存がオンなら、誰がいつ開けたかが記録されます。</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager と Wi-Fi に接続したコントローラーがあれば、ブラウザーから遠隔で会員を削除することもできます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">誰がいつ施設に入ったかを確認できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい、システム管理者が履歴の保存を有効にしている場合は確認できます。入退室履歴には、拒否された試みも含め、誰がいつ出入り口を開けたかが表示されます。現在誰が施設内にいるかは表示されません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE はどのようなスポーツ施設に向いていますか？</summary><div class="seo-faq__answer"><p dir="ltr">パデルコート、テニスコート、ジム、トレーニング施設に向いています。</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">ジムにチップやカードではなくスマートフォンで入れますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。会員一人ひとりが WIFIGATE アプリで個人用の権限を受け取り、スマートフォンが Bluetooth でコントローラーに直接接続して入口を開けます。配布や回収が必要なチップやカードはありません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">予約した時間だけプレーヤーがコートに入れるようにするには？</summary><div class="seo-faq__answer"><p dir="ltr">アプリから、開始時刻と終了時刻を指定したゲスト招待を、たとえば WhatsApp で送ります。招待には道案内を含めることもできます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">営業時間に合わせて施設を自動で解錠・施錠できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい、全員に対して一括で可能です。システム管理者がアプリでスケジュールされたイベントを設定し、入口を開いたまま、または閉じたままにします。毎週、または 90 日先までの特定の日付に設定できます。入口を閉じるイベントの間は、アプリから開けることはできません。会員ごとに別々の時間設定はありません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">コートを予約したプレーヤーは、入るためにアプリをダウンロードする必要がありますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。プレーヤーは WIFIGATE アプリをインストールし、Google または Apple のアカウントと自分の電話番号でサインインして、アプリから入口を開けます。インターネットが必要なのは、招待を受け取るときとサインインするときだけです。入口では、スマートフォンが Bluetooth でコントローラーに接続します。</p></div></details><details class="seo-faq__item"><summary dir="ltr">電波やインターネットがなくてもコートの入口は開きますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。スマートフォンが Bluetooth でコントローラーに直接接続するため、入口では電波、インターネット、SIM、ルーターは不要です。インターネットが必要なのは招待の受け取りとアプリへのサインインのときだけで、Wi-Fi が必要なのは WIFIGATE Manager を使う場合だけです。</p></div></details><details class="seo-faq__item"><summary dir="ltr">会員、コーチ、ゲストに異なるアクセスを付与できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。メンバーとコーチは、いつでも削除できる個人用の永続的なアクセス権を取得し、ゲストは選択した時間帯への招待状を受け取ります。</p></div></details><details class="seo-faq__item"><summary dir="ltr">コーチが生徒に入場の招待を送ることはできますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい、システム管理者がコーチにゲストの招待を許可している場合は可能です。コーチはアプリからトレーニングの時間帯に合わせた招待を送ります。コーチは自分が送った招待をまとめて一度に取り消すことができ、システム管理者も取り消せます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">1 台のコントローラーに何人の会員を登録できますか？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M コントローラーは、最大 999 人のユーザーと最大 20 人の管理者に対応しています。招待を受けたゲストはこの上限に含まれません。</p></div></details><details class="seo-faq__item"><summary dir="ltr">入口にスタッフを置かずに、ジムを 24/7 で運営できますか？</summary><div class="seo-faq__answer"><p dir="ltr">入場に関しては、できます。会員一人ひとりに、ゲストの招待を許可しない個人用のユーザー招待を送ります。スケジュールされたイベントで入口を閉じている時間帯を除き、会員はいつでもスマートフォンで開けられます。会員契約が終わったら、その会員をアプリから削除します*。返却してもらうチップやタグもありません。履歴の保存がオンなら、誰がいつ開けたかが記録されます。</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager と Wi-Fi に接続したコントローラーがあれば、ブラウザーから遠隔で会員を削除することもできます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">ジムの入口を誰が開けたかを確認して、一覧を Excel に書き出せますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい、履歴の保存がオンになっている間は可能です。履歴の保存は初期設定でオンになっており、システム管理者がオフにできます。開けるたびに、誰が、いつ、どの方法で開けたかが保存され、拒否された試みや、各ゲストを誰が招待したかも記録されます。履歴には現在誰が施設内にいるかは表示されず、閲覧できるのはシステム管理者だけです。現在のコントローラーには、システムイベントを含む直近 1,000 件の記録が保存され、Excel で開ける CSV ファイルに書き出せます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">会員が自分のアクセス権を友人に渡すのを防げますか？</summary><div class="seo-faq__answer"><p dir="ltr">権限は個人用です。会員のキーは登録したスマートフォンにのみ保存され、別のスマートフォンに移すには管理者から新しいプライベート招待を受け取る必要があります。会員が友人をゲストとして招待できないようにするには、ゲストの招待を許可しない招待を送ります。システム管理者はどのユーザーでも削除でき、履歴の保存がオンなら、誰がいつ開けたかも確認できます。</p></div></details><details class="seo-faq__item"><summary dir="ltr">複数のジム店舗を 1 つのダッシュボードで管理できますか？</summary><div class="seo-faq__answer"><p dir="ltr">はい。WIFIGATE Manager なら、すべての店舗の入口をブラウザー上の 1 つのダッシュボードにまとめ、店舗ごとにその入口へのアクセス権を持つ管理者を設定できます。Manager は有料サービスで、コントローラーには Wi-Fi 接続が必要です。</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE はどのようなスポーツ施設に向いていますか？</summary><div class="seo-faq__answer"><p dir="ltr">パデルコート、テニスコート、ジム、トレーニング施設に向いています。</p></div></details></div>
       </div>
     </section>
   </main>

@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Jucătoare de padel care deschide cu telefonul intrarea unui teren sportiv iluminat",
       "faq": [
         {
-          "question": "Poate accesul să urmeze programul sau rezervările?",
-          "answer": "Da, în două moduri: evenimentele programate țin intrarea deschisă sau închisă pentru toată lumea în zilele și orele stabilite de tine, iar cel care rezervă o instanță primește o invitație pentru orele rezervate. Nu există ore separate pentru fiecare membru."
+          "question": "Se poate intra în sala de fitness cu telefonul în loc de cip sau card?",
+          "answer": "Da. Fiecare abonat primește o permisiune personală în aplicația WIFIGATE, iar telefonul se conectează direct la controler prin Bluetooth și deschide intrarea. Nu există cipuri sau carduri de împărțit și de strâns înapoi."
+        },
+        {
+          "question": "Cum îi dau unui jucător acces la teren doar pentru orele rezervate?",
+          "answer": "Îi trimiteți din aplicație o invitație pentru oaspeți cu ora de început și ora de sfârșit, de exemplu pe WhatsApp. Invitația poate include și indicații de sosire."
+        },
+        {
+          "question": "Se poate deschide și încuia baza sportivă automat, după programul de funcționare?",
+          "answer": "Da, pentru toată lumea deodată. Administratorii sistemului setează în aplicație un eveniment programat care ține intrarea deschisă sau închisă, săptămânal sau la o anumită dată, cu până la 90 de zile înainte. Cât timp un eveniment ține intrarea închisă, aceasta nu poate fi deschisă din aplicație. Nu există ore separate pentru fiecare abonat."
+        },
+        {
+          "question": "Un jucător care a rezervat terenul trebuie să descarce o aplicație ca să intre?",
+          "answer": "Da. Jucătorul instalează aplicația WIFIGATE, se conectează cu contul Google sau Apple și cu numărul său de telefon și deschide intrarea din aplicație. Internetul este necesar doar pentru a primi invitația și pentru conectare. La intrarea propriu-zisă, telefonul se conectează la controler prin Bluetooth."
+        },
+        {
+          "question": "Se deschide intrarea pe teren și fără semnal la telefon sau internet?",
+          "answer": "Da. Telefonul se conectează direct la controler prin Bluetooth, așa că la intrarea propriu-zisă nu este nevoie de semnal, internet, cartelă SIM sau router. Internetul este necesar doar pentru a primi o invitație și pentru a vă conecta în aplicație, iar Wi-Fi este necesar doar pentru WIFIGATE Manager."
         },
         {
           "question": "Pot abonații, antrenorii și oaspeții să aibă acces diferit?",
           "answer": "Da. Membrii și antrenorii beneficiază de acces personal, permanent, care poate fi eliminat în orice moment, iar oaspeții primesc o invitație pentru orele pe care le alegeți."
+        },
+        {
+          "question": "Pot antrenorii să le trimită sportivilor invitații de intrare?",
+          "answer": "Da, dacă administratorii sistemului le-au permis să invite oaspeți. Antrenorul trimite din aplicație o invitație pentru orele de antrenament. Poate anula dintr-odată toate invitațiile pe care le-a trimis, iar administratorii sistemului le pot anula și ei."
         },
         {
           "question": "Câți abonați se pot adăuga la un controler?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți elimina abonații și de la distanță, din browser."
         },
         {
-          "question": "Pot vedea cine a intrat în baza sportivă și când?",
-          "answer": "Da, dacă administratorii sistemului au activat salvarea istoricului. Istoricul de acces arată cine a deschis intrarea și când, inclusiv încercările refuzate. Nu arată cine se află acum în baza sportivă."
+          "question": "Pot vedea cine a deschis intrarea în sala de fitness și pot exporta lista în Excel?",
+          "answer": "Da, cât timp salvarea istoricului este activată. Este activată implicit, iar administratorii sistemului o pot dezactiva. Fiecare deschidere se salvează cu cine a deschis, când și cum, inclusiv încercările refuzate și cine a invitat fiecare oaspete. Istoricul nu arată cine se află acum în baza sportivă și doar administratorii sistemului îl pot vedea. Controlerele actuale păstrează ultimele 1.000 de înregistrări, inclusiv evenimentele de sistem, iar acestea pot fi exportate într-un fișier CSV care se deschide în Excel."
+        },
+        {
+          "question": "Pot împiedica un abonat să-și dea accesul unui prieten?",
+          "answer": "Permisiunea este personală: cheia abonatului este salvată doar pe telefonul de pe care s-a înregistrat, iar trecerea pe alt telefon necesită o nouă invitație privată de la administrator. Pentru ca un abonat să nu-și invite prietenii ca oaspeți, îi trimiteți o invitație fără permisiunea de a invita oaspeți. Administratorii sistemului pot elimina orice utilizator, iar dacă salvarea istoricului este activată, văd cine a deschis și când."
+        },
+        {
+          "question": "Pot gestiona mai multe locații ale sălii de fitness dintr-un singur tablou de bord?",
+          "answer": "Da. În WIFIGATE Manager puteți aduna intrările tuturor locațiilor într-un singur tablou de bord în browser și puteți desemna pentru fiecare locație administratori cu acces la intrările ei. Manager este un serviciu cu plată, iar controlerul are nevoie de conexiune Wi-Fi."
         },
         {
           "question": "Pentru ce baze sportive este potrivit WIFIGATE?",

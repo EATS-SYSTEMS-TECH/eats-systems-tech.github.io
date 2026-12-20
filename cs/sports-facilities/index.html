@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Může se přístup řídit provozní dobou nebo rezervacemi?",
+          "name": "Dá se do posilovny vstupovat telefonem místo čipu nebo karty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ano, dvěma způsoby: plánované události udržují vstup otevřený nebo zavřený pro všechny ve vámi nastavené dny a hodiny, a kdokoli si zarezervuje kurt, dostane pozvání hosta na rezervované hodiny. Neexistují žádné samostatné hodiny pro každého člena."
+            "text": "Ano. Každý člen dostane osobní přístup v aplikaci WIFIGATE a telefon se připojí přímo k řídicí jednotce přes Bluetooth a otevře vstup. Nejsou žádné čipy ani karty, které by se musely rozdávat a vybírat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak dát hráči přístup na kurt jen na hodiny, které si zarezervoval?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pošlete mu z aplikace pozvánku pro hosta s časem začátku a konce, například přes WhatsApp. Pozvánka může obsahovat i pokyny, jak se na místo dostat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Může se areál automaticky odemykat a zamykat podle provozní doby?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano, pro všechny najednou. Správci systému nastaví v aplikaci plánovanou událost, která udržuje vstup otevřený nebo zavřený, každý týden nebo na konkrétní datum až 90 dní dopředu. Během události se zavřeným vstupem ho nelze otevřít z aplikace. Vlastní časové omezení pro jednotlivé členy nastavit nelze."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Musí si hráč, který si zarezervoval kurt, stáhnout aplikaci, aby se dostal dovnitř?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Hráč si nainstaluje aplikaci WIFIGATE, přihlásí se účtem Google nebo Apple a svým telefonním číslem a vstup otevírá z aplikace. Internet je potřeba jen k přijetí pozvánky a přihlášení. U samotného vstupu se telefon připojuje k řídicí jednotce přes Bluetooth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Otevře se vstup na kurt i bez signálu nebo internetu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Telefon se připojuje přímo k řídicí jednotce přes Bluetooth, takže samotný vstup nepotřebuje signál, internet, SIM kartu ani router. Internet je potřeba jen k přijetí pozvánky a přihlášení do aplikace a Wi‑Fi jen pro WIFIGATE Manager."
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ano. Členové a trenéři získají osobní, trvalý přístup, který lze kdykoli odebrat, a hosté dostanou pozvánku na hodiny, které si zvolíte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mohou trenéři posílat svým svěřencům pozvánky ke vstupu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano, pokud jim správci systému povolili zvát hosty. Trenér pošle z aplikace pozvánku na dobu tréninku. Všechny pozvánky, které odeslal, může zrušit najednou a zrušit je mohou i správci systému."
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "Mohu vidět, kdo a kdy vstoupil do areálu?",
+          "name": "Lze zjistit, kdo otevřel vstup do posilovny, a exportovat seznam do Excelu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ano, pokud správci systému zapnuli ukládání historie. Historie vstupů ukazuje, kdo a kdy otevřel vstup, včetně odmítnutých pokusů. Neukazuje, kdo je právě v areálu."
+            "text": "Ano, pokud je zapnuté ukládání historie. Ve výchozím nastavení je zapnuté a správci systému ho mohou vypnout. Každé otevření se uloží s tím, kdo otevřel, kdy a jak, včetně odmítnutých pokusů a toho, kdo pozval kterého hosta. Historie neukazuje, kdo je právě v areálu, a vidí ji jen správci systému. Současné řídicí jednotky uchovávají posledních 1 000 záznamů včetně systémových událostí a můžete je exportovat do souboru CSV, který se otevře v Excelu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dá se zabránit tomu, aby člen předal svůj přístup kamarádovi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Přístup je osobní: klíč člena je uložený jen v telefonu, který byl zaregistrován, a přechod na jiný telefon vyžaduje novou soukromou pozvánku od správce. Aby člen nemohl zvát kamarády jako hosty, pošlete mu pozvánku bez oprávnění zvát hosty. Správci systému mohou odebrat kteréhokoli uživatele, a pokud je zapnuté ukládání historie, vidí, kdo a kdy otevřel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lze spravovat více poboček posilovny z jednoho panelu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. S WIFIGATE Manager můžete soustředit vstupy všech poboček do jednoho panelu ve webovém prohlížeči a každé pobočce nastavit správce s přístupem k jejím vstupům. Manager je placená služba a řídicí jednotka potřebuje připojení k Wi‑Fi."
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Časté dotazy</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Může se přístup řídit provozní dobou nebo rezervacemi?</summary><div class="seo-faq__answer"><p dir="ltr">Ano, dvěma způsoby: plánované události udržují vstup otevřený nebo zavřený pro všechny ve vámi nastavené dny a hodiny, a kdokoli si zarezervuje kurt, dostane pozvání hosta na rezervované hodiny. Neexistují žádné samostatné hodiny pro každého člena.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mohou mít členové, trenéři a hosté různý přístup?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. Členové a trenéři získají osobní, trvalý přístup, který lze kdykoli odebrat, a hosté dostanou pozvánku na hodiny, které si zvolíte.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kolik členů lze přidat do jedné řídicí jednotky?</summary><div class="seo-faq__answer"><p dir="ltr">Řídicí jednotka WIFIGATE ALL M podporuje až 999 uživatelů a až 20 správců. Hosté, kteří dostanou pozvánku, se do tohoto limitu nepočítají.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Může posilovna fungovat 24/7 bez obsluhy u vstupu?</summary><div class="seo-faq__answer"><p dir="ltr">Co se týče vstupu, ano. Každý člen dostane osobní pozvánku pro uživatele bez oprávnění zvát hosty a otevírá si telefonem kdykoli, kromě doby, kdy naplánovaná událost udržuje vstup zavřený. Když členství skončí, odeberete člena z aplikace* a nevrací se žádný čip ani přívěsek. Pokud je zapnuté ukládání historie, zaznamená se, kdo a kdy otevřel.</p><p class="seo-faq__note" dir="ltr">* S WIFIGATE Manager a řídicí jednotkou připojenou k Wi‑Fi můžete členy odebírat i na dálku z webového prohlížeče.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mohu vidět, kdo a kdy vstoupil do areálu?</summary><div class="seo-faq__answer"><p dir="ltr">Ano, pokud správci systému zapnuli ukládání historie. Historie vstupů ukazuje, kdo a kdy otevřel vstup, včetně odmítnutých pokusů. Neukazuje, kdo je právě v areálu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Pro které sportovní areály se WIFIGATE hodí?</summary><div class="seo-faq__answer"><p dir="ltr">Pro padelové a tenisové kurty, posilovny a tréninková centra.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Dá se do posilovny vstupovat telefonem místo čipu nebo karty?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. Každý člen dostane osobní přístup v aplikaci WIFIGATE a telefon se připojí přímo k řídicí jednotce přes Bluetooth a otevře vstup. Nejsou žádné čipy ani karty, které by se musely rozdávat a vybírat.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Jak dát hráči přístup na kurt jen na hodiny, které si zarezervoval?</summary><div class="seo-faq__answer"><p dir="ltr">Pošlete mu z aplikace pozvánku pro hosta s časem začátku a konce, například přes WhatsApp. Pozvánka může obsahovat i pokyny, jak se na místo dostat.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Může se areál automaticky odemykat a zamykat podle provozní doby?</summary><div class="seo-faq__answer"><p dir="ltr">Ano, pro všechny najednou. Správci systému nastaví v aplikaci plánovanou událost, která udržuje vstup otevřený nebo zavřený, každý týden nebo na konkrétní datum až 90 dní dopředu. Během události se zavřeným vstupem ho nelze otevřít z aplikace. Vlastní časové omezení pro jednotlivé členy nastavit nelze.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Musí si hráč, který si zarezervoval kurt, stáhnout aplikaci, aby se dostal dovnitř?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. Hráč si nainstaluje aplikaci WIFIGATE, přihlásí se účtem Google nebo Apple a svým telefonním číslem a vstup otevírá z aplikace. Internet je potřeba jen k přijetí pozvánky a přihlášení. U samotného vstupu se telefon připojuje k řídicí jednotce přes Bluetooth.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Otevře se vstup na kurt i bez signálu nebo internetu?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. Telefon se připojuje přímo k řídicí jednotce přes Bluetooth, takže samotný vstup nepotřebuje signál, internet, SIM kartu ani router. Internet je potřeba jen k přijetí pozvánky a přihlášení do aplikace a Wi‑Fi jen pro WIFIGATE Manager.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mohou mít členové, trenéři a hosté různý přístup?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. Členové a trenéři získají osobní, trvalý přístup, který lze kdykoli odebrat, a hosté dostanou pozvánku na hodiny, které si zvolíte.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mohou trenéři posílat svým svěřencům pozvánky ke vstupu?</summary><div class="seo-faq__answer"><p dir="ltr">Ano, pokud jim správci systému povolili zvát hosty. Trenér pošle z aplikace pozvánku na dobu tréninku. Všechny pozvánky, které odeslal, může zrušit najednou a zrušit je mohou i správci systému.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kolik členů lze přidat do jedné řídicí jednotky?</summary><div class="seo-faq__answer"><p dir="ltr">Řídicí jednotka WIFIGATE ALL M podporuje až 999 uživatelů a až 20 správců. Hosté, kteří dostanou pozvánku, se do tohoto limitu nepočítají.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Může posilovna fungovat 24/7 bez obsluhy u vstupu?</summary><div class="seo-faq__answer"><p dir="ltr">Co se týče vstupu, ano. Každý člen dostane osobní pozvánku pro uživatele bez oprávnění zvát hosty a otevírá si telefonem kdykoli, kromě doby, kdy naplánovaná událost udržuje vstup zavřený. Když členství skončí, odeberete člena z aplikace* a nevrací se žádný čip ani přívěsek. Pokud je zapnuté ukládání historie, zaznamená se, kdo a kdy otevřel.</p><p class="seo-faq__note" dir="ltr">* S WIFIGATE Manager a řídicí jednotkou připojenou k Wi‑Fi můžete členy odebírat i na dálku z webového prohlížeče.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Lze zjistit, kdo otevřel vstup do posilovny, a exportovat seznam do Excelu?</summary><div class="seo-faq__answer"><p dir="ltr">Ano, pokud je zapnuté ukládání historie. Ve výchozím nastavení je zapnuté a správci systému ho mohou vypnout. Každé otevření se uloží s tím, kdo otevřel, kdy a jak, včetně odmítnutých pokusů a toho, kdo pozval kterého hosta. Historie neukazuje, kdo je právě v areálu, a vidí ji jen správci systému. Současné řídicí jednotky uchovávají posledních 1 000 záznamů včetně systémových událostí a můžete je exportovat do souboru CSV, který se otevře v Excelu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Dá se zabránit tomu, aby člen předal svůj přístup kamarádovi?</summary><div class="seo-faq__answer"><p dir="ltr">Přístup je osobní: klíč člena je uložený jen v telefonu, který byl zaregistrován, a přechod na jiný telefon vyžaduje novou soukromou pozvánku od správce. Aby člen nemohl zvát kamarády jako hosty, pošlete mu pozvánku bez oprávnění zvát hosty. Správci systému mohou odebrat kteréhokoli uživatele, a pokud je zapnuté ukládání historie, vidí, kdo a kdy otevřel.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Lze spravovat více poboček posilovny z jednoho panelu?</summary><div class="seo-faq__answer"><p dir="ltr">Ano. S WIFIGATE Manager můžete soustředit vstupy všech poboček do jednoho panelu ve webovém prohlížeči a každé pobočce nastavit správce s přístupem k jejím vstupům. Manager je placená služba a řídicí jednotka potřebuje připojení k Wi‑Fi.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Pro které sportovní areály se WIFIGATE hodí?</summary><div class="seo-faq__answer"><p dir="ltr">Pro padelové a tenisové kurty, posilovny a tréninková centra.</p></div></details></div>
       </div>
     </section>
   </main>

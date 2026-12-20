@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padelspelare öppnar entrén till en upplyst idrottsanläggning med mobilen",
       "faq": [
         {
-          "question": "Kan åtkomsten följa öppettider eller bokningar?",
-          "answer": "Ja, på två sätt: schemalagda evenemang håller entrén öppen eller stängd för alla de dagar och timmar du anger, och den som bokar en bana får en gästinbjudan för de bokade timmarna. Det finns inga separata timmar för varje medlem."
+          "question": "Kan man komma in på gymmet med mobilen i stället för chip eller kort?",
+          "answer": "Ja. Varje medlem får en personlig behörighet i WIFIGATE-appen, och mobilen ansluter direkt till kontrollern via Bluetooth och öppnar entrén. Det finns inga chip eller kort att dela ut och samla in."
+        },
+        {
+          "question": "Hur ger man en spelare tillgång till banan bara under de bokade timmarna?",
+          "answer": "Skicka en gästinbjudan från appen med start- och sluttid, till exempel via WhatsApp. Inbjudan kan också innehålla en vägbeskrivning."
+        },
+        {
+          "question": "Kan anläggningen låsas upp och låsas igen automatiskt enligt öppettiderna?",
+          "answer": "Ja, för alla samtidigt. Systemets administratörer ställer in ett schemalagt evenemang i appen som håller entrén öppen eller stängd, varje vecka eller på ett visst datum upp till 90 dagar framåt. Under ett stängt evenemang går det inte att öppna från appen. Det finns inga separata tider för varje medlem."
+        },
+        {
+          "question": "Måste en spelare som bokat bana ladda ner en app för att komma in?",
+          "answer": "Ja. Spelaren installerar WIFIGATE-appen, loggar in med sitt Google- eller Apple-konto och sitt telefonnummer och öppnar entrén från appen. Internet behövs bara för att ta emot inbjudan och logga in. Vid själva entrén ansluter mobilen till kontrollern via Bluetooth."
+        },
+        {
+          "question": "Öppnas entrén till banan även utan täckning eller internet?",
+          "answer": "Ja. Mobilen ansluter direkt till kontrollern via Bluetooth, så vid själva entrén behövs varken täckning, internet, SIM-kort eller router. Internet behövs bara för att ta emot en inbjudan och logga in i appen, och Wi-Fi behövs bara för WIFIGATE Manager."
         },
         {
           "question": "Kan medlemmar, tränare och gäster ha olika åtkomst?",
           "answer": "Ja. Medlemmar och tränare får personlig, permanent åtkomst som kan tas bort när som helst, och gäster får en inbjudan för de timmar du väljer."
+        },
+        {
+          "question": "Kan tränare skicka entréinbjudningar till sina adepter?",
+          "answer": "Ja, om systemets administratörer har gett dem behörighet att bjuda in gäster. Tränaren skickar en inbjudan från appen för träningstiderna. Tränaren kan återkalla alla inbjudningar hen har skickat på en gång, och systemets administratörer kan också återkalla dem."
         },
         {
           "question": "Hur många medlemmar kan en styrenhet hantera?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Med WIFIGATE Manager och en kontroller ansluten till Wi-Fi kan du också ta bort medlemmar på distans via webbläsaren."
         },
         {
-          "question": "Kan jag se vem som kom in på anläggningen och när?",
-          "answer": "Ja, om systemets administratörer har aktiverat sparande av historik. Åtkomsthistoriken visar vem som öppnade entrén och när, inklusive nekade försök. Den visar inte vem som är på anläggningen just nu."
+          "question": "Kan jag se vem som öppnade entrén till gymmet och exportera listan till Excel?",
+          "answer": "Ja, så länge sparande av historik är aktiverat. Det är aktiverat som standard, och systemets administratörer kan stänga av det. Varje öppning sparas med vem som öppnade, när och hur, inklusive nekade försök och vem som bjöd in varje gäst. Historiken visar inte vem som är på anläggningen just nu, och bara systemets administratörer kan se den. Nuvarande kontroller sparar de senaste 1 000 posterna, inklusive systemhändelser, och du kan exportera dem till en CSV-fil som öppnas i Excel."
+        },
+        {
+          "question": "Kan man hindra att en medlem lånar ut sin åtkomst till en kompis?",
+          "answer": "Behörigheten är personlig: medlemmens nyckel sparas bara i den mobil som registrerades, och byte till en annan mobil kräver en ny privat inbjudan från administratören. För att en medlem inte ska bjuda in vänner som gäster skickar du medlemmen en inbjudan utan behörighet att bjuda in gäster. Systemets administratörer kan ta bort vilken användare som helst, och om historiken sparas ser de vem som öppnade och när."
+        },
+        {
+          "question": "Kan man hantera flera gymfilialer från en och samma instrumentpanel?",
+          "answer": "Ja. Med WIFIGATE Manager samlar du entréerna för alla filialer i en instrumentpanel i webbläsaren och kan ge varje filial egna administratörer med åtkomst till dess entréer. Manager är en betaltjänst, och kontrollern behöver en Wi-Fi-anslutning."
         },
         {
           "question": "Vilka idrottsanläggningar passar WIFIGATE för?",

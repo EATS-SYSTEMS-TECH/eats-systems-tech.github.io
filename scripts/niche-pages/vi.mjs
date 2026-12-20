@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Nữ vận động viên padel mở lối vào sân thể thao có đèn chiếu sáng bằng điện thoại",
       "faq": [
         {
-          "question": "Quyền ra vào có thể theo giờ hoạt động hoặc lượt đặt sân không?",
-          "answer": "Có, theo hai cách: các sự kiện đã lên lịch sẽ giữ cho lối vào mở hoặc đóng đối với mọi người vào ngày và giờ bạn đã đặt và bất kỳ ai đăng ký sân sẽ nhận được lời mời khách trong số giờ đã đặt trước. Không có giờ riêng cho từng thành viên."
+          "question": "Có thể vào phòng gym bằng điện thoại thay cho chip hoặc thẻ không?",
+          "answer": "Có. Mỗi hội viên nhận quyền ra vào cá nhân trong ứng dụng WIFIGATE, và điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth để mở lối vào. Không còn chip hay thẻ nào phải phát ra rồi thu hồi."
+        },
+        {
+          "question": "Làm sao cấp quyền vào sân cho người chơi chỉ trong những giờ họ đã đặt?",
+          "answer": "Bạn gửi cho họ một lời mời khách từ ứng dụng, có giờ bắt đầu và giờ kết thúc, chẳng hạn qua WhatsApp. Lời mời cũng có thể kèm chỉ dẫn đường đi."
+        },
+        {
+          "question": "Có thể tự động mở và khóa cơ sở theo giờ hoạt động không?",
+          "answer": "Có, áp dụng cho tất cả mọi người cùng lúc. Quản trị viên hệ thống đặt trong ứng dụng một sự kiện đã lên lịch giữ cho lối vào mở hoặc đóng, hằng tuần hoặc vào một ngày cụ thể trong vòng 90 ngày tới. Trong khung giờ có sự kiện giữ lối vào đóng, không thể mở lối vào từ ứng dụng. Không có giới hạn giờ riêng cho từng hội viên."
+        },
+        {
+          "question": "Người chơi đã đặt sân có cần tải ứng dụng để vào không?",
+          "answer": "Có. Người chơi cài ứng dụng WIFIGATE, đăng nhập bằng tài khoản Google hoặc Apple cùng số điện thoại của mình, rồi mở lối vào từ ứng dụng. Chỉ cần internet để nhận lời mời và đăng nhập. Còn tại lối vào, điện thoại kết nối với bộ điều khiển qua Bluetooth."
+        },
+        {
+          "question": "Lối vào sân có mở được khi không có sóng điện thoại hay internet không?",
+          "answer": "Có. Điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth, nên tại lối vào không cần sóng điện thoại, internet, SIM hay router. Chỉ cần internet để nhận lời mời và đăng nhập ứng dụng, và Wi‑Fi chỉ cần cho WIFIGATE Manager."
         },
         {
           "question": "Hội viên, huấn luyện viên và khách có thể có quyền khác nhau không?",
           "answer": "Đúng. Các thành viên và huấn luyện viên có quyền truy cập cá nhân, vĩnh viễn, có thể bị xóa bất kỳ lúc nào và khách sẽ nhận được lời mời theo giờ bạn chọn."
+        },
+        {
+          "question": "Huấn luyện viên có thể gửi lời mời ra vào cho học viên không?",
+          "answer": "Có, nếu quản trị viên hệ thống đã cho phép họ mời khách. Huấn luyện viên gửi lời mời từ ứng dụng cho khung giờ tập. Họ có thể hủy cùng lúc tất cả lời mời mình đã gửi, và quản trị viên hệ thống cũng có thể hủy các lời mời đó."
         },
         {
           "question": "Có thể thêm bao nhiêu hội viên vào một bộ điều khiển?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Với WIFIGATE Manager và bộ điều khiển kết nối Wi‑Fi, bạn cũng có thể xóa hội viên từ xa qua trình duyệt."
         },
         {
-          "question": "Có thể xem ai đã vào cơ sở và vào lúc nào không?",
-          "answer": "Có, nếu quản trị viên hệ thống đã bật lưu lịch sử. Lịch sử ra vào cho biết ai đã mở lối vào và vào lúc nào, kể cả các lần thử mở bị từ chối. Lịch sử không cho biết hiện ai đang ở trong cơ sở."
+          "question": "Có thể xem ai đã mở lối vào phòng gym và xuất danh sách ra Excel không?",
+          "answer": "Có, miễn là tính năng lưu lịch sử đang bật. Tính năng này được bật theo mặc định, và quản trị viên hệ thống có thể tắt nó. Mỗi lần mở được lưu lại kèm thông tin ai đã mở, lúc nào và bằng cách nào, kể cả các lần thử mở bị từ chối và ai đã mời từng khách. Lịch sử không cho biết hiện ai đang ở trong cơ sở, và chỉ quản trị viên hệ thống mới xem được. Các bộ điều khiển hiện tại lưu 1.000 bản ghi gần nhất, kể cả sự kiện hệ thống, và bạn có thể xuất chúng ra tệp CSV mở được bằng Excel."
+        },
+        {
+          "question": "Có thể ngăn hội viên chuyển quyền ra vào của mình cho bạn bè không?",
+          "answer": "Quyền ra vào mang tính cá nhân: khóa của hội viên chỉ được lưu trên điện thoại đã đăng ký, và muốn chuyển sang điện thoại khác thì cần một lời mời riêng mới từ quản trị viên. Để hội viên không mời bạn bè làm khách, hãy gửi cho họ lời mời không có quyền mời khách. Quản trị viên hệ thống có thể xóa bất kỳ người dùng nào, và nếu tính năng lưu lịch sử đang bật, họ có thể xem ai đã mở và lúc nào."
+        },
+        {
+          "question": "Có thể quản lý nhiều chi nhánh phòng gym trên một bảng điều khiển không?",
+          "answer": "Có. Với WIFIGATE Manager, bạn có thể gom các lối vào của mọi chi nhánh vào một bảng điều khiển trên trình duyệt và chỉ định cho từng chi nhánh những người quản lý có quyền truy cập các lối vào của chi nhánh đó. Manager là dịch vụ trả phí, và bộ điều khiển cần kết nối Wi‑Fi."
         },
         {
           "question": "WIFIGATE phù hợp với những cơ sở thể thao nào?",

@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Erişim çalışma saatlerine veya rezervasyonlara göre ayarlanabilir mi?",
+          "name": "Spor salonuna çip veya kart yerine telefonla girilebilir mi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet, iki şekilde: planlanmış etkinlikler, belirlediğiniz gün ve saatlerde girişi herkes için açık veya kapalı tutar ve kort için rezervasyon yaptıran kişi, rezerve edilen saatler için bir misafir daveti alır. Her üyenin ayrı çalışma saati bulunmamaktadır."
+            "text": "Evet. Her üye WIFIGATE uygulamasında kişisel bir yetki alır; telefon Bluetooth üzerinden doğrudan denetleyiciye bağlanır ve girişi açar. Dağıtılacak ve geri toplanacak çip veya kart yoktur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Oyuncuya sadece rezervasyon yaptığı saatlerde kort erişimi nasıl verilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uygulamadan ona başlangıç ve bitiş saati olan bir misafir daveti gönderin, örneğin WhatsApp üzerinden. Davete yol tarifi de eklenebilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tesis çalışma saatlerine göre otomatik olarak açılıp kilitlenebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, herkes için aynı anda. Sistem yöneticileri uygulamada girişi açık veya kapalı tutan planlanmış bir etkinlik ayarlar; her hafta tekrarlanan ya da en fazla 90 gün sonrasına kadar belirli bir tarih için. Kapalı bir etkinlik sırasında giriş uygulamadan açılamaz. Her üye için ayrı saat kısıtlaması yoktur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kort rezervasyonu yapan oyuncunun girmek için uygulama indirmesi gerekir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Oyuncu WIFIGATE uygulamasını yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar ve girişi uygulamadan açar. İnternet yalnızca daveti almak ve oturum açmak için gerekir. Girişte ise telefon denetleyiciye Bluetooth üzerinden bağlanır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kort girişi şebeke veya internet olmadan da açılır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Telefon Bluetooth üzerinden doğrudan denetleyiciye bağlanır; bu yüzden girişte şebeke, internet, SIM kart veya modem gerekmez. İnternet yalnızca davet almak ve uygulamada oturum açmak için, Wi‑Fi ise yalnızca WIFIGATE Manager için gerekir."
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Evet. Üyeler ve antrenörler, herhangi bir zamanda kaldırılabilecek kişisel, kalıcı erişime sahip olur ve konuklar, seçtiğiniz saatler için davet alır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Antrenörler, çalıştırdıkları sporculara giriş daveti gönderebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, sistem yöneticileri onlara misafir davet etme izni verdiyse. Antrenör, antrenman saatleri için uygulamadan bir davet gönderir. Gönderdiği tüm davetleri tek seferde iptal edebilir; sistem yöneticileri de bu davetleri iptal edebilir."
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "Tesise kimin ne zaman girdiğini görebilir miyim?",
+          "name": "Spor salonunun girişini kimin açtığını görüp listeyi Excel'e aktarabilir miyim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet, sistem yöneticileri geçmiş kaydını etkinleştirdiyse. Giriş geçmişi, reddedilen denemeler dahil girişi kimin ne zaman açtığını gösterir. Şu anda tesiste kimin bulunduğunu göstermez."
+            "text": "Evet, geçmiş kaydı etkin olduğu sürece. Varsayılan olarak etkindir ve sistem yöneticileri bunu kapatabilir. Her açılış kimin, ne zaman ve nasıl açtığıyla birlikte kaydedilir; reddedilen denemeler ve her misafiri kimin davet ettiği de dahildir. Geçmiş, şu anda tesiste kimin bulunduğunu göstermez ve yalnızca sistem yöneticileri tarafından görülebilir. Mevcut denetleyiciler, sistem olayları dahil son 1.000 kaydı saklar; bunları Excel'de açılan bir CSV dosyasına aktarabilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bir üyenin erişimini bir arkadaşına devretmesi engellenebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yetki kişiseldir: üyenin anahtarı yalnızca kayıtlı telefonda saklanır ve başka bir telefona geçmek için yöneticiden yeni bir özel davet gerekir. Üyenin arkadaşlarını misafir olarak davet etmemesi için ona misafir davet etme yetkisi olmayan bir davet gönderin. Sistem yöneticileri herhangi bir kullanıcıyı kaldırabilir ve geçmiş kaydı etkinse kimin ne zaman açtığını görür."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Birden fazla spor salonu şubesi tek bir panelden yönetilebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. WIFIGATE Manager ile tüm şubelerin girişlerini tarayıcıda tek bir kontrol panelinde toplayabilir ve her şubeye kendi girişlerine erişimi olan yöneticiler atayabilirsiniz. Manager ücretli bir hizmettir ve denetleyicinin Wi‑Fi bağlantısı olması gerekir."
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Sık sorulan sorular</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Erişim çalışma saatlerine veya rezervasyonlara göre ayarlanabilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet, iki şekilde: planlanmış etkinlikler, belirlediğiniz gün ve saatlerde girişi herkes için açık veya kapalı tutar ve kort için rezervasyon yaptıran kişi, rezerve edilen saatler için bir misafir daveti alır. Her üyenin ayrı çalışma saati bulunmamaktadır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Üyeler, antrenörler ve misafirler farklı erişime sahip olabilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. Üyeler ve antrenörler, herhangi bir zamanda kaldırılabilecek kişisel, kalıcı erişime sahip olur ve konuklar, seçtiğiniz saatler için davet alır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bir denetleyiciye kaç üye eklenebilir?</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M denetleyicisi en fazla 999 kullanıcıyı ve en fazla 20 yöneticiyi destekler. Davet alan misafirler bu sınıra dahil edilmez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bir spor salonu girişte personel olmadan 24/7 çalışabilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Giriş açısından evet. Her üye, misafir davet etme yetkisi olmayan kişisel bir kullanıcı daveti alır ve planlanmış bir etkinliğin girişi kapalı tuttuğu saatler dışında, günün her saatinde telefonuyla açar. Üyelik sona erdiğinde üyeyi uygulamadan* kaldırırsınız ve iade edilecek bir çip ya da anahtarlık yoktur. Geçmiş kaydı etkinse kimin ne zaman açtığı kaydedilir.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager ve Wi‑Fi'ye bağlı bir denetleyiciyle üyeleri tarayıcınızdan uzaktan da kaldırabilirsiniz.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tesise kimin ne zaman girdiğini görebilir miyim?</summary><div class="seo-faq__answer"><p dir="ltr">Evet, sistem yöneticileri geçmiş kaydını etkinleştirdiyse. Giriş geçmişi, reddedilen denemeler dahil girişi kimin ne zaman açtığını gösterir. Şu anda tesiste kimin bulunduğunu göstermez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE hangi spor tesisleri için uygundur?</summary><div class="seo-faq__answer"><p dir="ltr">Padel kortları, tenis kortları, spor salonları ve antrenman merkezleri için.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Spor salonuna çip veya kart yerine telefonla girilebilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. Her üye WIFIGATE uygulamasında kişisel bir yetki alır; telefon Bluetooth üzerinden doğrudan denetleyiciye bağlanır ve girişi açar. Dağıtılacak ve geri toplanacak çip veya kart yoktur.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Oyuncuya sadece rezervasyon yaptığı saatlerde kort erişimi nasıl verilir?</summary><div class="seo-faq__answer"><p dir="ltr">Uygulamadan ona başlangıç ve bitiş saati olan bir misafir daveti gönderin, örneğin WhatsApp üzerinden. Davete yol tarifi de eklenebilir.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tesis çalışma saatlerine göre otomatik olarak açılıp kilitlenebilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet, herkes için aynı anda. Sistem yöneticileri uygulamada girişi açık veya kapalı tutan planlanmış bir etkinlik ayarlar; her hafta tekrarlanan ya da en fazla 90 gün sonrasına kadar belirli bir tarih için. Kapalı bir etkinlik sırasında giriş uygulamadan açılamaz. Her üye için ayrı saat kısıtlaması yoktur.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kort rezervasyonu yapan oyuncunun girmek için uygulama indirmesi gerekir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. Oyuncu WIFIGATE uygulamasını yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar ve girişi uygulamadan açar. İnternet yalnızca daveti almak ve oturum açmak için gerekir. Girişte ise telefon denetleyiciye Bluetooth üzerinden bağlanır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kort girişi şebeke veya internet olmadan da açılır mı?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. Telefon Bluetooth üzerinden doğrudan denetleyiciye bağlanır; bu yüzden girişte şebeke, internet, SIM kart veya modem gerekmez. İnternet yalnızca davet almak ve uygulamada oturum açmak için, Wi‑Fi ise yalnızca WIFIGATE Manager için gerekir.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Üyeler, antrenörler ve misafirler farklı erişime sahip olabilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. Üyeler ve antrenörler, herhangi bir zamanda kaldırılabilecek kişisel, kalıcı erişime sahip olur ve konuklar, seçtiğiniz saatler için davet alır.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Antrenörler, çalıştırdıkları sporculara giriş daveti gönderebilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet, sistem yöneticileri onlara misafir davet etme izni verdiyse. Antrenör, antrenman saatleri için uygulamadan bir davet gönderir. Gönderdiği tüm davetleri tek seferde iptal edebilir; sistem yöneticileri de bu davetleri iptal edebilir.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bir denetleyiciye kaç üye eklenebilir?</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M denetleyicisi en fazla 999 kullanıcıyı ve en fazla 20 yöneticiyi destekler. Davet alan misafirler bu sınıra dahil edilmez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bir spor salonu girişte personel olmadan 24/7 çalışabilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Giriş açısından evet. Her üye, misafir davet etme yetkisi olmayan kişisel bir kullanıcı daveti alır ve planlanmış bir etkinliğin girişi kapalı tuttuğu saatler dışında, günün her saatinde telefonuyla açar. Üyelik sona erdiğinde üyeyi uygulamadan* kaldırırsınız ve iade edilecek bir çip ya da anahtarlık yoktur. Geçmiş kaydı etkinse kimin ne zaman açtığı kaydedilir.</p><p class="seo-faq__note" dir="ltr">* WIFIGATE Manager ve Wi‑Fi'ye bağlı bir denetleyiciyle üyeleri tarayıcınızdan uzaktan da kaldırabilirsiniz.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Spor salonunun girişini kimin açtığını görüp listeyi Excel'e aktarabilir miyim?</summary><div class="seo-faq__answer"><p dir="ltr">Evet, geçmiş kaydı etkin olduğu sürece. Varsayılan olarak etkindir ve sistem yöneticileri bunu kapatabilir. Her açılış kimin, ne zaman ve nasıl açtığıyla birlikte kaydedilir; reddedilen denemeler ve her misafiri kimin davet ettiği de dahildir. Geçmiş, şu anda tesiste kimin bulunduğunu göstermez ve yalnızca sistem yöneticileri tarafından görülebilir. Mevcut denetleyiciler, sistem olayları dahil son 1.000 kaydı saklar; bunları Excel'de açılan bir CSV dosyasına aktarabilirsiniz.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Bir üyenin erişimini bir arkadaşına devretmesi engellenebilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Yetki kişiseldir: üyenin anahtarı yalnızca kayıtlı telefonda saklanır ve başka bir telefona geçmek için yöneticiden yeni bir özel davet gerekir. Üyenin arkadaşlarını misafir olarak davet etmemesi için ona misafir davet etme yetkisi olmayan bir davet gönderin. Sistem yöneticileri herhangi bir kullanıcıyı kaldırabilir ve geçmiş kaydı etkinse kimin ne zaman açtığını görür.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Birden fazla spor salonu şubesi tek bir panelden yönetilebilir mi?</summary><div class="seo-faq__answer"><p dir="ltr">Evet. WIFIGATE Manager ile tüm şubelerin girişlerini tarayıcıda tek bir kontrol panelinde toplayabilir ve her şubeye kendi girişlerine erişimi olan yöneticiler atayabilirsiniz. Manager ücretli bir hizmettir ve denetleyicinin Wi‑Fi bağlantısı olması gerekir.</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE hangi spor tesisleri için uygundur?</summary><div class="seo-faq__answer"><p dir="ltr">Padel kortları, tenis kortları, spor salonları ve antrenman merkezleri için.</p></div></details></div>
       </div>
     </section>
   </main>

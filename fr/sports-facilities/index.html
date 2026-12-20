@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "L'accès peut-il suivre les horaires d'ouverture ou les réservations ?",
+          "name": "Peut-on entrer dans une salle de sport avec son téléphone au lieu d'un badge ou d'une carte ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, de deux manières : les événements programmés maintiennent l'entrée ouverte ou fermée pour tout le monde aux jours et aux heures que vous définissez, et quiconque réserve un court reçoit une invitation pour les heures réservées. Il n'y a pas d'horaires distincts pour chaque membre."
+            "text": "Oui. Chaque membre reçoit une autorisation personnelle dans l'application WIFIGATE, et son téléphone se connecte directement au contrôleur en Bluetooth pour ouvrir l'entrée. Il n'y a ni badge ni carte à distribuer puis à récupérer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment donner à un joueur l'accès au terrain uniquement pour les heures qu'il a réservées ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Envoyez-lui depuis l'application une invitation d'invité avec une heure de début et une heure de fin, par exemple sur WhatsApp. L'invitation peut aussi inclure les indications d'arrivée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on ouvrir et verrouiller automatiquement le site selon les horaires d'ouverture ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, pour tout le monde à la fois. Les administrateurs du système définissent dans l'application un événement programmé qui maintient l'entrée ouverte ou fermée, chaque semaine ou à une date précise jusqu'à 90 jours à l'avance. Pendant un événement qui maintient l'entrée fermée, elle ne peut pas être ouverte depuis l'application. Il n'y a pas d'horaires distincts pour chaque membre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un joueur qui a réservé un terrain doit-il télécharger une application pour entrer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le joueur installe l'application WIFIGATE, se connecte avec un compte Google ou Apple et son numéro de téléphone, puis ouvre l'entrée depuis l'application. Internet n'est nécessaire que pour recevoir l'invitation et se connecter. À l'entrée même, le téléphone se connecte au contrôleur en Bluetooth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L'entrée du terrain s'ouvre-t-elle sans réseau mobile ni Internet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le téléphone se connecte directement au contrôleur en Bluetooth : à l'entrée même, il n'y a besoin ni de réseau mobile, ni d'Internet, ni de carte SIM, ni de routeur. Internet n'est nécessaire que pour recevoir une invitation et se connecter à l'application, et le Wi‑Fi uniquement pour WIFIGATE Manager."
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Oui. Les membres et les coachs bénéficient d'un accès personnel et permanent qui peut être supprimé à tout moment, et les invités reçoivent une invitation pour les heures que vous choisissez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les coachs peuvent-ils envoyer des invitations d'accès à leurs élèves ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si les administrateurs du système les ont autorisés à ajouter des invités. Le coach envoie depuis l'application une invitation pour les heures d'entraînement. Il peut annuler en une seule fois toutes les invitations qu'il a envoyées, et les administrateurs du système peuvent aussi les annuler."
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "Puis-je voir qui est entré sur le site, et quand ?",
+          "name": "Peut-on voir qui a ouvert l'entrée de la salle de sport et exporter la liste vers Excel ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, si les administrateurs du système ont activé l'enregistrement de l'historique. L'historique des accès indique qui a ouvert l'accès et quand, y compris les tentatives refusées. Il n'indique pas qui se trouve actuellement sur place."
+            "text": "Oui, tant que l'enregistrement de l'historique est activé. Il l'est par défaut, et les administrateurs du système peuvent le désactiver. Chaque ouverture est enregistrée avec qui a ouvert, quand et comment, y compris les tentatives refusées et, pour chaque invité, qui l'a invité. L'historique n'indique pas qui se trouve actuellement sur place, et seuls les administrateurs du système peuvent le consulter. Les contrôleurs actuels conservent les 1 000 derniers enregistrements, événements système compris, et vous pouvez les exporter dans un fichier CSV qui s'ouvre dans Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on empêcher un membre de prêter son accès à un ami ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'autorisation est personnelle : la clé du membre n'est enregistrée que sur le téléphone avec lequel il s'est inscrit, et pour passer à un autre téléphone, il lui faut une nouvelle invitation privée de l'administrateur. Pour qu'un membre ne puisse pas ajouter ses amis comme invités, envoyez-lui une invitation sans autorisation d'ajouter des invités. Les administrateurs du système peuvent retirer n'importe quel utilisateur et, si l'enregistrement de l'historique est activé, ils voient qui a ouvert et quand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on gérer plusieurs salles de sport d'une même enseigne depuis un seul tableau de bord ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. WIFIGATE Manager permet de regrouper les entrées de toutes vos salles dans un seul tableau de bord, dans le navigateur, et d'attribuer à chaque salle ses propres gestionnaires ayant accès à ses entrées. Manager est un service payant, et le contrôleur a besoin d'une connexion Wi‑Fi."
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Questions fréquentes</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">L'accès peut-il suivre les horaires d'ouverture ou les réservations&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui, de deux manières&nbsp;: les événements programmés maintiennent l'entrée ouverte ou fermée pour tout le monde aux jours et aux heures que vous définissez, et quiconque réserve un court reçoit une invitation pour les heures réservées. Il n'y a pas d'horaires distincts pour chaque membre.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Abonnés, coachs et visiteurs peuvent-ils avoir des accès différents&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Les membres et les coachs bénéficient d'un accès personnel et permanent qui peut être supprimé à tout moment, et les invités reçoivent une invitation pour les heures que vous choisissez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Combien d'abonnés peut-on ajouter à un contrôleur ?</summary><div class="seo-faq__answer"><p dir="ltr">Un contrôleur WIFIGATE ALL M prend en charge jusqu'à 999 utilisateurs et jusqu'à 20 administrateurs. Les invités ayant reçu une invitation ne sont pas comptés dans cette limite.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Une salle de sport peut-elle fonctionner 24/7 sans personnel à l'entrée ?</summary><div class="seo-faq__answer"><p dir="ltr">Pour ce qui est de l'accès, oui. Chaque membre reçoit une invitation personnelle en tant qu'utilisateur, sans autorisation d'ajouter des invités, et ouvre depuis son téléphone à toute heure, sauf pendant un événement programmé qui maintient l'entrée fermée. À la fin de l'abonnement, vous retirez le membre de l'application*, et il n'y a ni puce ni badge à rendre. Si l'enregistrement de l'historique est activé, le système garde une trace de qui a ouvert et quand.</p><p class="seo-faq__note" dir="ltr">* Avec WIFIGATE Manager et un contrôleur connecté au Wi‑Fi, vous pouvez aussi retirer des membres à distance, depuis votre navigateur.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Puis-je voir qui est entré sur le site, et quand ?</summary><div class="seo-faq__answer"><p dir="ltr">Oui, si les administrateurs du système ont activé l'enregistrement de l'historique. L'historique des accès indique qui a ouvert l'accès et quand, y compris les tentatives refusées. Il n'indique pas qui se trouve actuellement sur place.</p></div></details><details class="seo-faq__item"><summary dir="ltr">À quelles installations sportives WIFIGATE convient-il&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Aux terrains de padel et courts de tennis, aux salles de sport et aux centres d'entraînement.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Peut-on entrer dans une salle de sport avec son téléphone au lieu d'un badge ou d'une carte&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Chaque membre reçoit une autorisation personnelle dans l'application WIFIGATE, et son téléphone se connecte directement au contrôleur en Bluetooth pour ouvrir l'entrée. Il n'y a ni badge ni carte à distribuer puis à récupérer.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Comment donner à un joueur l'accès au terrain uniquement pour les heures qu'il a réservées&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Envoyez-lui depuis l'application une invitation d'invité avec une heure de début et une heure de fin, par exemple sur WhatsApp. L'invitation peut aussi inclure les indications d'arrivée.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Peut-on ouvrir et verrouiller automatiquement le site selon les horaires d'ouverture&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui, pour tout le monde à la fois. Les administrateurs du système définissent dans l'application un événement programmé qui maintient l'entrée ouverte ou fermée, chaque semaine ou à une date précise jusqu'à 90 jours à l'avance. Pendant un événement qui maintient l'entrée fermée, elle ne peut pas être ouverte depuis l'application. Il n'y a pas d'horaires distincts pour chaque membre.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Un joueur qui a réservé un terrain doit-il télécharger une application pour entrer&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Le joueur installe l'application WIFIGATE, se connecte avec un compte Google ou Apple et son numéro de téléphone, puis ouvre l'entrée depuis l'application. Internet n'est nécessaire que pour recevoir l'invitation et se connecter. À l'entrée même, le téléphone se connecte au contrôleur en Bluetooth.</p></div></details><details class="seo-faq__item"><summary dir="ltr">L'entrée du terrain s'ouvre-t-elle sans réseau mobile ni Internet&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Le téléphone se connecte directement au contrôleur en Bluetooth&nbsp;: à l'entrée même, il n'y a besoin ni de réseau mobile, ni d'Internet, ni de carte SIM, ni de routeur. Internet n'est nécessaire que pour recevoir une invitation et se connecter à l'application, et le Wi‑Fi uniquement pour WIFIGATE Manager.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Abonnés, coachs et visiteurs peuvent-ils avoir des accès différents&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. Les membres et les coachs bénéficient d'un accès personnel et permanent qui peut être supprimé à tout moment, et les invités reçoivent une invitation pour les heures que vous choisissez.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Les coachs peuvent-ils envoyer des invitations d'accès à leurs élèves&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui, si les administrateurs du système les ont autorisés à ajouter des invités. Le coach envoie depuis l'application une invitation pour les heures d'entraînement. Il peut annuler en une seule fois toutes les invitations qu'il a envoyées, et les administrateurs du système peuvent aussi les annuler.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Combien d'abonnés peut-on ajouter à un contrôleur ?</summary><div class="seo-faq__answer"><p dir="ltr">Un contrôleur WIFIGATE ALL M prend en charge jusqu'à 999 utilisateurs et jusqu'à 20 administrateurs. Les invités ayant reçu une invitation ne sont pas comptés dans cette limite.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Une salle de sport peut-elle fonctionner 24/7 sans personnel à l'entrée ?</summary><div class="seo-faq__answer"><p dir="ltr">Pour ce qui est de l'accès, oui. Chaque membre reçoit une invitation personnelle en tant qu'utilisateur, sans autorisation d'ajouter des invités, et ouvre depuis son téléphone à toute heure, sauf pendant un événement programmé qui maintient l'entrée fermée. À la fin de l'abonnement, vous retirez le membre de l'application*, et il n'y a ni puce ni badge à rendre. Si l'enregistrement de l'historique est activé, le système garde une trace de qui a ouvert et quand.</p><p class="seo-faq__note" dir="ltr">* Avec WIFIGATE Manager et un contrôleur connecté au Wi‑Fi, vous pouvez aussi retirer des membres à distance, depuis votre navigateur.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Peut-on voir qui a ouvert l'entrée de la salle de sport et exporter la liste vers Excel&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui, tant que l'enregistrement de l'historique est activé. Il l'est par défaut, et les administrateurs du système peuvent le désactiver. Chaque ouverture est enregistrée avec qui a ouvert, quand et comment, y compris les tentatives refusées et, pour chaque invité, qui l'a invité. L'historique n'indique pas qui se trouve actuellement sur place, et seuls les administrateurs du système peuvent le consulter. Les contrôleurs actuels conservent les 1 000 derniers enregistrements, événements système compris, et vous pouvez les exporter dans un fichier CSV qui s'ouvre dans Excel.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Peut-on empêcher un membre de prêter son accès à un ami&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">L'autorisation est personnelle&nbsp;: la clé du membre n'est enregistrée que sur le téléphone avec lequel il s'est inscrit, et pour passer à un autre téléphone, il lui faut une nouvelle invitation privée de l'administrateur. Pour qu'un membre ne puisse pas ajouter ses amis comme invités, envoyez-lui une invitation sans autorisation d'ajouter des invités. Les administrateurs du système peuvent retirer n'importe quel utilisateur et, si l'enregistrement de l'historique est activé, ils voient qui a ouvert et quand.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Peut-on gérer plusieurs salles de sport d'une même enseigne depuis un seul tableau de bord&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Oui. WIFIGATE Manager permet de regrouper les entrées de toutes vos salles dans un seul tableau de bord, dans le navigateur, et d'attribuer à chaque salle ses propres gestionnaires ayant accès à ses entrées. Manager est un service payant, et le contrôleur a besoin d'une connexion Wi‑Fi.</p></div></details><details class="seo-faq__item"><summary dir="ltr">À quelles installations sportives WIFIGATE convient-il&nbsp;?</summary><div class="seo-faq__answer"><p dir="ltr">Aux terrains de padel et courts de tennis, aux salles de sport et aux centres d'entraînement.</p></div></details></div>
       </div>
     </section>
   </main>

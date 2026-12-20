@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Manlalaro ng padel na nagbubukas ng pasukan ng maliwanag na sports court gamit ang telepono",
       "faq": [
         {
-          "question": "Puwede bang sumunod ang access sa oras ng operasyon o sa mga booking?",
-          "answer": "Oo, sa dalawang paraan: ang mga nakaiskedyul na kaganapan ay nagpapanatiling bukas o sarado ang pasukan para sa lahat sa mga araw at oras na itinakda mo, at sinumang mag-book ng korte ay makakakuha ng imbitasyon ng bisita para sa mga oras na naka-book. Walang hiwalay na oras para sa bawat miyembro."
+          "question": "Puwede bang pumasok sa gym gamit ang telepono sa halip na chip o card?",
+          "answer": "Oo. Bawat miyembro ay nakakakuha ng personal na access sa WIFIGATE app, at direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth para buksan ang pasukan. Walang chip o card na kailangang ipamigay at kolektahin."
+        },
+        {
+          "question": "Paano bigyan ang player ng access sa korte para lang sa mga oras na na-book niya?",
+          "answer": "Padalhan siya mula sa app ng imbitasyon ng bisita na may oras ng simula at oras ng pagtatapos, halimbawa sa WhatsApp. Puwede ring may kasamang direksyon papunta sa lugar ang imbitasyon."
+        },
+        {
+          "question": "Puwede bang awtomatikong ma-unlock at ma-lock ang pasilidad ayon sa oras ng operasyon?",
+          "answer": "Oo, para sa lahat nang sabay-sabay. Nagtatakda ang mga admin ng system sa app ng nakaiskedyul na kaganapan na nagpapanatiling bukas o sarado ang pasukan, linggo-linggo o sa partikular na petsa hanggang 90 araw nang maaga. Habang pinapanatiling sarado ng kaganapan ang pasukan, hindi ito mabubuksan mula sa app. Walang hiwalay na limitasyon sa oras para sa bawat miyembro."
+        },
+        {
+          "question": "Kailangan bang mag-download ng app ang player na nag-book ng korte para makapasok?",
+          "answer": "Oo. Ini-install ng player ang WIFIGATE app, nagsa-sign in gamit ang Google o Apple account at ang kanyang numero ng telepono, at binubuksan ang pasukan mula sa app. Kailangan lang ng internet para matanggap ang imbitasyon at makapag-sign in. Sa mismong pasukan, kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth."
+        },
+        {
+          "question": "Bubukas ba ang pasukan ng korte kahit walang signal o internet?",
+          "answer": "Oo. Direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal, internet, SIM, o router. Kailangan lang ng internet para makatanggap ng imbitasyon at makapag-sign in sa app, at kailangan lang ang Wi‑Fi para sa WIFIGATE Manager."
         },
         {
           "question": "Puwede bang magkakaiba ang access ng mga miyembro, coach, at bisita?",
           "answer": "Oo. Ang mga miyembro at coach ay nakakakuha ng personal, permanenteng access na maaaring alisin anumang oras, at ang mga bisita ay makakakuha ng imbitasyon para sa mga oras na pipiliin mo."
+        },
+        {
+          "question": "Puwede bang magpadala ang mga coach ng imbitasyon sa pagpasok sa kanilang mga trainee?",
+          "answer": "Oo, kung pinayagan sila ng mga admin ng system na mag-imbita ng bisita. Nagpapadala ang coach mula sa app ng imbitasyon para sa oras ng training. Puwede niyang kanselahin nang sabay-sabay ang lahat ng imbitasyong ipinadala niya, at puwede rin itong kanselahin ng mga admin ng system."
         },
         {
           "question": "Ilang miyembro ang puwedeng idagdag sa isang controller?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa Wi‑Fi, maaari rin ninyong alisin ang mga miyembro nang remote mula sa inyong browser."
         },
         {
-          "question": "Makikita ba kung sino ang pumasok sa pasilidad at kailan?",
-          "answer": "Oo, kung pinagana ng mga admin ng system ang pag-save ng kasaysayan. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan, kasama ang mga tinanggihang pagtatangka. Hindi nito ipinapakita kung sino ang nasa loob ngayon."
+          "question": "Puwede bang makita kung sino ang nagbukas ng pasukan ng gym at i-export ang listahan sa Excel?",
+          "answer": "Oo, basta pinagana ang pag-save ng kasaysayan. Pinagana ito bilang default, at puwede itong i-off ng mga admin ng system. Bawat pagbukas ay nase-save kasama kung sino ang nagbukas, kailan, at paano, pati ang mga tinanggihang pagtatangka at kung sino ang nag-imbita sa bawat bisita. Hindi ipinapakita ng kasaysayan kung sino ang nasa loob ngayon, at ang mga admin ng system lang ang nakakakita nito. Sa kasalukuyang mga controller, nase-save ang huling 1,000 record, kasama ang mga event ng system, at puwede mo itong i-export sa CSV file na nabubuksan sa Excel."
+        },
+        {
+          "question": "Puwede bang pigilan ang miyembro na ipasa ang access niya sa kaibigan?",
+          "answer": "Personal ang access: naka-save lang ang key ng miyembro sa teleponong ginamit sa pag-enroll, at kailangan ng bagong pribadong imbitasyon mula sa admin para lumipat sa ibang telepono. Para hindi makapag-imbita ang miyembro ng mga kaibigan bilang bisita, padalhan siya ng imbitasyon nang walang pahintulot na mag-imbita ng bisita. Puwedeng alisin ng mga admin ng system ang kahit sinong user, at kung pinagana ang pag-save ng kasaysayan, nakikita nila kung sino ang nagbukas at kailan."
+        },
+        {
+          "question": "Puwede bang i-manage ang ilang branch ng gym mula sa iisang dashboard?",
+          "answer": "Oo. Sa WIFIGATE Manager, puwede mong pagsamahin ang mga pasukan ng lahat ng branch sa iisang dashboard sa browser at magtakda para sa bawat branch ng sarili nitong mga tagapamahala na may access sa mga pasukan nito. May bayad na serbisyo ang Manager, at kailangan ng controller ng koneksyon sa Wi‑Fi."
         },
         {
           "question": "Para sa anong mga pasilidad sa sports angkop ang WIFIGATE?",

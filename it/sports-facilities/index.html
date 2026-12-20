@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "L'accesso può seguire gli orari di apertura o le prenotazioni?",
+          "name": "Si può entrare in palestra con lo smartphone invece del chip o della tessera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, in due modi: gli eventi programmati mantengono l'ingresso aperto o chiuso per tutti nei giorni e negli orari da te stabiliti, e chi prenota un campo riceve un invito come ospite per gli orari prenotati. Non ci sono orari separati per ciascun membro."
+            "text": "Sì. Ogni membro riceve un accesso personale nell'app WIFIGATE e lo smartphone si collega direttamente al controller tramite Bluetooth per aprire l'ingresso. Non ci sono chip o tessere da distribuire e ritirare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come faccio a dare a un giocatore l'accesso al campo solo negli orari che ha prenotato?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inviagli dall'app un invito come ospite con orario di inizio e di fine, ad esempio su WhatsApp. L'invito può includere anche le indicazioni per arrivare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Si può aprire e chiudere automaticamente la struttura in base agli orari di apertura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, per tutti insieme. Gli amministratori del sistema impostano nell'app un evento programmato che mantiene l'ingresso aperto o chiuso, ogni settimana o in una data specifica fino a 90 giorni in anticipo. Durante un evento che tiene chiuso l'ingresso, non è possibile aprirlo dall'app. Non ci sono orari separati per ciascun membro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Chi prenota un campo deve scaricare un'app per entrare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Il giocatore installa l'app WIFIGATE, accede con un account Google o Apple e il proprio numero di telefono, e apre l'ingresso dall'app. Internet serve solo per ricevere l'invito e accedere. All'ingresso, lo smartphone si collega al controller tramite Bluetooth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L'ingresso del campo si apre anche senza segnale telefonico o internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Lo smartphone si collega direttamente al controller tramite Bluetooth, quindi all'ingresso non servono segnale, internet, SIM o router. Internet serve solo per ricevere un invito e accedere all'app, e il Wi‑Fi serve solo per WIFIGATE Manager."
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "SÌ. I membri e i coach ottengono un accesso personale e permanente che può essere rimosso in qualsiasi momento e gli ospiti ricevono un invito per le ore da te scelte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gli allenatori possono inviare inviti d'ingresso ai loro allievi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, se gli amministratori del sistema hanno dato loro il permesso di invitare ospiti. L'allenatore invia dall'app un invito per gli orari dell'allenamento. Può annullare in una volta sola tutti gli inviti che ha inviato, e anche gli amministratori del sistema possono annullarli."
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "Posso vedere chi è entrato nella struttura e quando?",
+          "name": "Posso vedere chi ha aperto l'ingresso della palestra ed esportare l'elenco in Excel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, se gli amministratori del sistema hanno attivato il salvataggio della cronologia. La cronologia degli accessi mostra chi ha aperto l'ingresso e quando, compresi i tentativi rifiutati. Non mostra chi si trova nella struttura in questo momento."
+            "text": "Sì, finché il salvataggio della cronologia è attivo. È attivo per impostazione predefinita e gli amministratori del sistema possono disattivarlo. Ogni apertura viene registrata con chi ha aperto, quando e come, compresi i tentativi rifiutati e chi ha invitato ciascun ospite. La cronologia non mostra chi si trova nella struttura in questo momento e solo gli amministratori del sistema possono vederla. I controller attuali conservano gli ultimi 1.000 record, compresi gli eventi di sistema, e puoi esportarli in un file CSV che si apre in Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Si può impedire a un membro di cedere il proprio accesso a un amico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'accesso è personale: la chiave del membro è salvata solo sullo smartphone registrato, e per passare a un altro smartphone serve un nuovo invito privato dall'amministratore. Perché un membro non possa invitare amici come ospiti, inviagli un invito senza il permesso di invitare ospiti. Gli amministratori del sistema possono rimuovere qualsiasi utente e, se il salvataggio della cronologia è attivo, vedono chi ha aperto e quando."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Si possono gestire più sedi di una palestra da un'unica dashboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Con WIFIGATE Manager puoi riunire gli ingressi di tutte le sedi in un'unica dashboard nel browser e assegnare a ogni sede degli amministratori con accesso ai suoi ingressi. Manager è un servizio a pagamento e il controller ha bisogno di una connessione Wi‑Fi."
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Domande frequenti</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">L'accesso può seguire gli orari di apertura o le prenotazioni?</summary><div class="seo-faq__answer"><p dir="ltr">Sì, in due modi: gli eventi programmati mantengono l'ingresso aperto o chiuso per tutti nei giorni e negli orari da te stabiliti, e chi prenota un campo riceve un invito come ospite per gli orari prenotati. Non ci sono orari separati per ciascun membro.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Soci, allenatori e ospiti possono avere accessi diversi?</summary><div class="seo-faq__answer"><p dir="ltr">SÌ. I membri e i coach ottengono un accesso personale e permanente che può essere rimosso in qualsiasi momento e gli ospiti ricevono un invito per le ore da te scelte.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Quanti soci si possono aggiungere a un controller?</summary><div class="seo-faq__answer"><p dir="ltr">Il controller WIFIGATE ALL M supporta fino a 999 utenti e fino a 20 amministratori. Gli ospiti che ricevono un invito non rientrano in questo limite.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Una palestra può funzionare 24/7 senza personale all'ingresso?</summary><div class="seo-faq__answer"><p dir="ltr">Per quanto riguarda l'accesso, sì. Ogni membro riceve un invito personale come utente, senza il permesso di invitare ospiti, e apre dallo smartphone a qualsiasi ora, tranne durante un evento programmato che tiene chiuso l'ingresso. Quando l'abbonamento termina, rimuovi il membro dall'app* e non ci sono chip né tag da restituire. Se il salvataggio della cronologia è attivo, viene registrato chi ha aperto e quando.</p><p class="seo-faq__note" dir="ltr">* Con WIFIGATE Manager e un controller connesso al Wi‑Fi, puoi rimuovere i membri anche da remoto, dal browser.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Posso vedere chi è entrato nella struttura e quando?</summary><div class="seo-faq__answer"><p dir="ltr">Sì, se gli amministratori del sistema hanno attivato il salvataggio della cronologia. La cronologia degli accessi mostra chi ha aperto l'ingresso e quando, compresi i tentativi rifiutati. Non mostra chi si trova nella struttura in questo momento.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Per quali impianti sportivi è adatto WIFIGATE?</summary><div class="seo-faq__answer"><p dir="ltr">Per campi da padel e da tennis, palestre e centri di allenamento.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Si può entrare in palestra con lo smartphone invece del chip o della tessera?</summary><div class="seo-faq__answer"><p dir="ltr">Sì. Ogni membro riceve un accesso personale nell'app WIFIGATE e lo smartphone si collega direttamente al controller tramite Bluetooth per aprire l'ingresso. Non ci sono chip o tessere da distribuire e ritirare.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Come faccio a dare a un giocatore l'accesso al campo solo negli orari che ha prenotato?</summary><div class="seo-faq__answer"><p dir="ltr">Inviagli dall'app un invito come ospite con orario di inizio e di fine, ad esempio su WhatsApp. L'invito può includere anche le indicazioni per arrivare.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Si può aprire e chiudere automaticamente la struttura in base agli orari di apertura?</summary><div class="seo-faq__answer"><p dir="ltr">Sì, per tutti insieme. Gli amministratori del sistema impostano nell'app un evento programmato che mantiene l'ingresso aperto o chiuso, ogni settimana o in una data specifica fino a 90 giorni in anticipo. Durante un evento che tiene chiuso l'ingresso, non è possibile aprirlo dall'app. Non ci sono orari separati per ciascun membro.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Chi prenota un campo deve scaricare un'app per entrare?</summary><div class="seo-faq__answer"><p dir="ltr">Sì. Il giocatore installa l'app WIFIGATE, accede con un account Google o Apple e il proprio numero di telefono, e apre l'ingresso dall'app. Internet serve solo per ricevere l'invito e accedere. All'ingresso, lo smartphone si collega al controller tramite Bluetooth.</p></div></details><details class="seo-faq__item"><summary dir="ltr">L'ingresso del campo si apre anche senza segnale telefonico o internet?</summary><div class="seo-faq__answer"><p dir="ltr">Sì. Lo smartphone si collega direttamente al controller tramite Bluetooth, quindi all'ingresso non servono segnale, internet, SIM o router. Internet serve solo per ricevere un invito e accedere all'app, e il Wi‑Fi serve solo per WIFIGATE Manager.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Soci, allenatori e ospiti possono avere accessi diversi?</summary><div class="seo-faq__answer"><p dir="ltr">SÌ. I membri e i coach ottengono un accesso personale e permanente che può essere rimosso in qualsiasi momento e gli ospiti ricevono un invito per le ore da te scelte.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Gli allenatori possono inviare inviti d'ingresso ai loro allievi?</summary><div class="seo-faq__answer"><p dir="ltr">Sì, se gli amministratori del sistema hanno dato loro il permesso di invitare ospiti. L'allenatore invia dall'app un invito per gli orari dell'allenamento. Può annullare in una volta sola tutti gli inviti che ha inviato, e anche gli amministratori del sistema possono annullarli.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Quanti soci si possono aggiungere a un controller?</summary><div class="seo-faq__answer"><p dir="ltr">Il controller WIFIGATE ALL M supporta fino a 999 utenti e fino a 20 amministratori. Gli ospiti che ricevono un invito non rientrano in questo limite.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Una palestra può funzionare 24/7 senza personale all'ingresso?</summary><div class="seo-faq__answer"><p dir="ltr">Per quanto riguarda l'accesso, sì. Ogni membro riceve un invito personale come utente, senza il permesso di invitare ospiti, e apre dallo smartphone a qualsiasi ora, tranne durante un evento programmato che tiene chiuso l'ingresso. Quando l'abbonamento termina, rimuovi il membro dall'app* e non ci sono chip né tag da restituire. Se il salvataggio della cronologia è attivo, viene registrato chi ha aperto e quando.</p><p class="seo-faq__note" dir="ltr">* Con WIFIGATE Manager e un controller connesso al Wi‑Fi, puoi rimuovere i membri anche da remoto, dal browser.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Posso vedere chi ha aperto l'ingresso della palestra ed esportare l'elenco in Excel?</summary><div class="seo-faq__answer"><p dir="ltr">Sì, finché il salvataggio della cronologia è attivo. È attivo per impostazione predefinita e gli amministratori del sistema possono disattivarlo. Ogni apertura viene registrata con chi ha aperto, quando e come, compresi i tentativi rifiutati e chi ha invitato ciascun ospite. La cronologia non mostra chi si trova nella struttura in questo momento e solo gli amministratori del sistema possono vederla. I controller attuali conservano gli ultimi 1.000 record, compresi gli eventi di sistema, e puoi esportarli in un file CSV che si apre in Excel.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Si può impedire a un membro di cedere il proprio accesso a un amico?</summary><div class="seo-faq__answer"><p dir="ltr">L'accesso è personale: la chiave del membro è salvata solo sullo smartphone registrato, e per passare a un altro smartphone serve un nuovo invito privato dall'amministratore. Perché un membro non possa invitare amici come ospiti, inviagli un invito senza il permesso di invitare ospiti. Gli amministratori del sistema possono rimuovere qualsiasi utente e, se il salvataggio della cronologia è attivo, vedono chi ha aperto e quando.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Si possono gestire più sedi di una palestra da un'unica dashboard?</summary><div class="seo-faq__answer"><p dir="ltr">Sì. Con WIFIGATE Manager puoi riunire gli ingressi di tutte le sedi in un'unica dashboard nel browser e assegnare a ogni sede degli amministratori con accesso ai suoi ingressi. Manager è un servizio a pagamento e il controller ha bisogno di una connessione Wi‑Fi.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Per quali impianti sportivi è adatto WIFIGATE?</summary><div class="seo-faq__answer"><p dir="ltr">Per campi da padel e da tennis, palestre e centri di allenamento.</p></div></details></div>
       </div>
     </section>
   </main>

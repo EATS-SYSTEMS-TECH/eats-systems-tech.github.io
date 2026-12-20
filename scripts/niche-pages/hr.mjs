@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Igračica padela telefonom otvara ulaz na osvijetljeni sportski teren",
       "faq": [
         {
-          "question": "Može li pristup pratiti radno vrijeme ili rezervacije?",
-          "answer": "Da, na dva načina: zakazani događaji ostavljaju ulaz otvorenim ili zatvorenim za sve u dane i sate koje ste postavili, a tko god rezervira teren, dobiva pozivnicu za goste za rezervirane sate. Ne postoje posebni sati za svakog člana."
+          "question": "Može li se u teretanu ući telefonom umjesto čipom ili karticom?",
+          "answer": "Da. Svaki član dobiva osobnu dozvolu u aplikaciji WIFIGATE, a telefon se izravno povezuje s kontrolerom preko Bluetootha i otvara ulaz. Nema čipova ni kartica koje treba dijeliti i ponovno skupljati."
+        },
+        {
+          "question": "Kako igraču dati pristup terenu samo za sate koje je rezervirao?",
+          "answer": "Pošaljite mu iz aplikacije pozivnicu za goste s vremenom početka i završetka, primjerice putem WhatsAppa. Pozivnica može sadržavati i upute za dolazak."
+        },
+        {
+          "question": "Može li se objekt automatski otključavati i zaključavati prema radnom vremenu?",
+          "answer": "Da, za sve istodobno. Administratori sustava u aplikaciji postavljaju zakazani događaj koji drži ulaz otvorenim ili zatvorenim, svaki tjedan ili na određeni datum do 90 dana unaprijed. Dok zakazani događaj drži ulaz zatvorenim, ulaz se ne može otvoriti iz aplikacije. Ne postoje posebni sati za svakog člana."
+        },
+        {
+          "question": "Mora li igrač koji je rezervirao teren preuzeti aplikaciju da bi ušao?",
+          "answer": "Da. Igrač instalira aplikaciju WIFIGATE, prijavljuje se Google ili Apple računom i svojim brojem telefona te iz aplikacije otvara ulaz. Internet je potreban samo za primanje pozivnice i prijavu. Na samom ulazu telefon se s kontrolerom povezuje preko Bluetootha."
+        },
+        {
+          "question": "Hoće li se ulaz na teren otvoriti i bez signala ili interneta?",
+          "answer": "Da. Telefon se izravno povezuje s kontrolerom preko Bluetootha, pa na samom ulazu nisu potrebni signal, internet, SIM kartica ni router. Internet je potreban samo za primanje pozivnice i prijavu u aplikaciju, a Wi-Fi samo za WIFIGATE Manager."
         },
         {
           "question": "Mogu li članovi, treneri i gosti imati različit pristup?",
           "answer": "Da. Članovi i treneri dobivaju osobni, stalni pristup koji se može ukloniti u bilo kojem trenutku, a gosti dobivaju pozivnicu za sate koje odaberete."
+        },
+        {
+          "question": "Mogu li treneri slati pozivnice za ulaz svojim vježbačima?",
+          "answer": "Da, ako su im administratori sustava dopustili pozivanje gostiju. Trener iz aplikacije šalje pozivnicu za vrijeme treninga. Može odjednom otkazati sve pozivnice koje je poslao, a mogu ih otkazati i administratori sustava."
         },
         {
           "question": "Koliko se članova može dodati na jedan kontroler?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Uz WIFIGATE Manager i kontroler povezan na Wi-Fi, članove možete ukloniti i na daljinu, u pregledniku."
         },
         {
-          "question": "Mogu li vidjeti tko je ušao u objekt i kada?",
-          "answer": "Da, ako su administratori sustava uključili spremanje povijesti. Povijest ulazaka pokazuje tko je otvorio ulaz i kada, uključujući odbijene pokušaje. Ne pokazuje tko je trenutačno u objektu."
+          "question": "Mogu li vidjeti tko je otvorio ulaz u teretanu i izvesti popis u Excel?",
+          "answer": "Da, dok god je uključeno spremanje povijesti. Ono je uključeno prema zadanim postavkama, a administratori sustava mogu ga isključiti. Svako otvaranje bilježi se s podacima tko je otvorio, kada i kako, uključujući odbijene pokušaje i tko je pozvao kojeg gosta. Povijest ne pokazuje tko je trenutačno u objektu i vide je samo administratori sustava. Sadašnji kontroleri čuvaju posljednjih 1.000 zapisa, uključujući događaje sustava, a možete ih izvesti u CSV datoteku koja se otvara u programu Excel."
+        },
+        {
+          "question": "Mogu li spriječiti člana da svoj pristup prepusti prijatelju?",
+          "answer": "Dozvola je osobna: ključ člana sprema se samo na telefonu s kojim se registrirao, a za prelazak na drugi telefon potrebna je nova privatna pozivnica od administratora. Da član ne bi pozivao prijatelje kao goste, pošaljite mu pozivnicu bez dozvole za pozivanje gostiju. Administratori sustava mogu ukloniti bilo kojeg korisnika, a ako je uključeno spremanje povijesti, vide tko je otvorio i kada."
+        },
+        {
+          "question": "Može li se više poslovnica teretane voditi s jedne nadzorne ploče?",
+          "answer": "Da. Uz WIFIGATE Manager možete ulaze svih poslovnica okupiti na jednoj nadzornoj ploči u pregledniku i svakoj poslovnici dodijeliti upravitelje s pristupom njezinim ulazima. Manager je plaćena usluga, a kontroler mora biti povezan na Wi-Fi."
         },
         {
           "question": "Za koje je sportske objekte WIFIGATE prikladan?",

@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Pemain padel membuka pintu masuk gelanggang sukan berlampu dengan telefon",
       "faq": [
         {
-          "question": "Bolehkah akses disesuaikan dengan waktu operasi atau tempahan?",
-          "answer": "Ya, dalam dua cara: acara berjadual memastikan pintu masuk dibuka atau ditutup untuk semua orang pada hari dan waktu yang anda tetapkan, dan sesiapa yang menempah mahkamah mendapat jemputan tetamu untuk waktu yang ditempah. Tiada waktu yang berasingan untuk setiap ahli."
+          "question": "Bolehkah masuk ke gimnasium menggunakan telefon dan bukannya cip atau kad?",
+          "answer": "Boleh. Setiap ahli mendapat akses peribadi dalam apl WIFIGATE, dan telefon bersambung terus ke pengawal melalui Bluetooth untuk membuka pintu masuk. Tiada cip atau kad yang perlu diedarkan dan dikutip semula."
+        },
+        {
+          "question": "Bagaimanakah cara memberi pemain akses ke gelanggang hanya untuk waktu yang ditempahnya?",
+          "answer": "Hantar jemputan tetamu kepadanya daripada apl dengan masa mula dan masa tamat, contohnya melalui WhatsApp. Anda juga boleh menyertakan panduan arah ke lokasi dalam jemputan itu."
+        },
+        {
+          "question": "Bolehkah kompleks dibuka dan dikunci secara automatik mengikut waktu operasi?",
+          "answer": "Boleh, untuk semua orang serentak. Pentadbir sistem menetapkan acara berjadual dalam apl yang memastikan pintu masuk dibuka atau ditutup, setiap minggu atau pada tarikh tertentu sehingga 90 hari ke hadapan. Semasa acara berjadual menutup pintu masuk, pintu masuk tidak boleh dibuka daripada apl. Tiada waktu berasingan untuk setiap ahli."
+        },
+        {
+          "question": "Adakah pemain yang menempah gelanggang perlu memuat turun apl untuk masuk?",
+          "answer": "Ya. Pemain memasang apl WIFIGATE, log masuk dengan akaun Google atau Apple dan nombor telefonnya, kemudian membuka pintu masuk daripada apl. Internet hanya diperlukan untuk menerima jemputan dan log masuk. Di pintu masuk, telefon bersambung ke pengawal melalui Bluetooth."
+        },
+        {
+          "question": "Adakah pintu masuk gelanggang akan terbuka tanpa liputan rangkaian atau internet?",
+          "answer": "Ya. Telefon bersambung terus ke pengawal melalui Bluetooth, jadi di pintu masuk tidak perlu liputan rangkaian, internet, SIM atau penghala. Internet hanya diperlukan untuk menerima jemputan dan log masuk ke apl, dan Wi‑Fi hanya diperlukan untuk WIFIGATE Manager."
         },
         {
           "question": "Bolehkah ahli, jurulatih dan tetamu mendapat akses yang berbeza?",
           "answer": "ya. Ahli dan jurulatih mendapat akses tetap peribadi yang boleh dialih keluar pada bila-bila masa dan tetamu mendapat jemputan untuk waktu yang anda pilih."
+        },
+        {
+          "question": "Bolehkah jurulatih menghantar jemputan masuk kepada pelatih mereka?",
+          "answer": "Boleh, jika pentadbir sistem membenarkan mereka menjemput tetamu. Jurulatih menghantar jemputan daripada apl untuk waktu latihan. Jurulatih boleh membatalkan sekali gus semua jemputan yang telah dihantarnya, dan pentadbir sistem juga boleh membatalkannya."
         },
         {
           "question": "Berapa ramai ahli yang boleh ditambahkan pada satu pengawal?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Dengan WIFIGATE Manager dan pengawal yang bersambung ke Wi‑Fi, anda juga boleh mengalih keluar ahli dari jauh melalui pelayar."
         },
         {
-          "question": "Bolehkah saya melihat siapa yang masuk ke kompleks dan bila?",
-          "answer": "Boleh, jika pentadbir sistem telah menghidupkan penyimpanan sejarah. Sejarah kemasukan menunjukkan siapa yang membuka pintu masuk dan bila, termasuk percubaan yang ditolak. Ia tidak menunjukkan siapa yang berada di dalam kompleks sekarang."
+          "question": "Bolehkah saya melihat siapa yang membuka pintu masuk gimnasium dan mengeksport senarai ke Excel?",
+          "answer": "Boleh, selagi penyimpanan sejarah dihidupkan. Ia dihidupkan secara lalai, dan pentadbir sistem boleh mematikannya. Setiap kali pintu masuk dibuka, sistem menyimpan siapa yang membuka, bila dan bagaimana, termasuk percubaan yang ditolak dan siapa yang menjemput setiap tetamu. Sejarah tidak menunjukkan siapa yang berada di dalam kompleks sekarang, dan hanya pentadbir sistem boleh melihatnya. Pengawal semasa menyimpan 1,000 rekod terkini, termasuk acara sistem, dan anda boleh mengeksportnya ke fail CSV yang boleh dibuka dalam Excel."
+        },
+        {
+          "question": "Bolehkah saya menghalang ahli daripada memberikan akses mereka kepada rakan?",
+          "answer": "Akses bersifat peribadi: kunci ahli disimpan hanya pada telefon yang didaftarkan, dan untuk beralih ke telefon lain, ahli memerlukan jemputan peribadi baharu daripada pentadbir. Supaya ahli tidak boleh menjemput rakan sebagai tetamu, hantar kepadanya jemputan tanpa kebenaran untuk menjemput tetamu. Pentadbir sistem boleh mengalih keluar mana-mana pengguna, dan jika penyimpanan sejarah dihidupkan, mereka boleh melihat siapa yang membuka dan bila."
+        },
+        {
+          "question": "Bolehkah beberapa cawangan gimnasium diurus dari satu papan pemuka?",
+          "answer": "Boleh. Dengan WIFIGATE Manager, anda boleh menghimpunkan pintu masuk semua cawangan dalam satu papan pemuka di pelayar dan menetapkan pentadbir bagi setiap cawangan dengan akses ke pintu masuknya. Manager ialah perkhidmatan berbayar, dan pengawal memerlukan sambungan Wi‑Fi."
         },
         {
           "question": "Kemudahan sukan apakah yang sesuai untuk WIFIGATE?",

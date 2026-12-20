@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Zawodniczka padla otwiera telefonem wejście na oświetlony kort",
       "faq": [
         {
-          "question": "Czy dostęp może zależeć od godzin otwarcia lub rezerwacji?",
-          "answer": "Tak, na dwa sposoby: zaplanowane wydarzenia sprawiają, że wejście jest otwarte lub zamknięte dla wszystkich w ustalonych przez Ciebie dniach i godzinach, a osoba, która zarezerwuje kort, otrzyma zaproszenie na zarezerwowane godziny. Nie ma odrębnych godzin dla każdego członka."
+          "question": "Czy można wejść na siłownię telefonem zamiast chipem lub kartą?",
+          "answer": "Tak. Każdy członek dostaje osobisty dostęp w aplikacji WIFIGATE, a telefon łączy się bezpośrednio z kontrolerem przez Bluetooth i otwiera wejście. Nie trzeba wydawać ani odbierać chipów czy kart."
+        },
+        {
+          "question": "Jak dać graczowi dostęp do kortu tylko na zarezerwowane godziny?",
+          "answer": "Wyślij mu z aplikacji zaproszenie gościa z godziną rozpoczęcia i zakończenia, na przykład przez WhatsApp. Zaproszenie może też zawierać wskazówki dojazdu."
+        },
+        {
+          "question": "Czy obiekt może się automatycznie otwierać i zamykać według godzin otwarcia?",
+          "answer": "Tak, dla wszystkich naraz. Administratorzy systemu ustawiają w aplikacji zaplanowane wydarzenie, które utrzymuje wejście otwarte lub zamknięte, co tydzień albo w konkretnym dniu z wyprzedzeniem do 90 dni. Podczas wydarzenia, które utrzymuje wejście zamknięte, nie można go otworzyć z aplikacji. Nie ma odrębnych godzin dla każdego członka."
+        },
+        {
+          "question": "Czy gracz, który zarezerwował kort, musi pobrać aplikację, żeby wejść?",
+          "answer": "Tak. Gracz instaluje aplikację WIFIGATE, loguje się kontem Google lub Apple i swoim numerem telefonu, a następnie otwiera w niej wejście. Internet jest potrzebny tylko do odebrania zaproszenia i zalogowania się. Przy samym wejściu telefon łączy się z kontrolerem przez Bluetooth."
+        },
+        {
+          "question": "Czy wejście na kort otworzy się bez zasięgu lub internetu?",
+          "answer": "Tak. Telefon łączy się bezpośrednio z kontrolerem przez Bluetooth, więc przy samym wejściu nie potrzeba zasięgu, internetu, karty SIM ani routera. Internet jest potrzebny tylko do odebrania zaproszenia i zalogowania się w aplikacji, a Wi‑Fi jest potrzebne tylko do WIFIGATE Manager."
         },
         {
           "question": "Czy klubowicze, trenerzy i goście mogą mieć różny dostęp?",
           "answer": "Tak. Członkowie i trenerzy uzyskują osobisty, stały dostęp, który można usunąć w dowolnym momencie, a goście otrzymują zaproszenie na wybrane przez Ciebie godziny."
+        },
+        {
+          "question": "Czy trenerzy mogą wysyłać podopiecznym zaproszenia do wejścia?",
+          "answer": "Tak, jeśli administratorzy systemu pozwolili im zapraszać gości. Trener wysyła z aplikacji zaproszenie na godziny treningu. Może naraz anulować wszystkie wysłane przez siebie zaproszenia, a administratorzy systemu również mogą je anulować."
         },
         {
           "question": "Ilu klubowiczów można dodać do jednego kontrolera?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Z WIFIGATE Manager i kontrolerem podłączonym do Wi‑Fi możesz też zdalnie usuwać osoby z karnetem, przez przeglądarkę."
         },
         {
-          "question": "Czy mogę sprawdzić, kto i kiedy wszedł na obiekt?",
-          "answer": "Tak, jeśli administratorzy systemu włączyli zapisywanie historii. Historia wejść pokazuje, kto otworzył wejście i kiedy, łącznie z odrzuconymi próbami. Nie pokazuje, kto jest w tej chwili na obiekcie."
+          "question": "Czy mogę sprawdzić, kto otworzył wejście na siłownię, i wyeksportować listę do Excela?",
+          "answer": "Tak, dopóki zapisywanie historii jest włączone. Jest ono domyślnie włączone, a administratorzy systemu mogą je wyłączyć. Każde otwarcie jest zapisywane wraz z informacją, kto otworzył, kiedy i w jaki sposób, łącznie z odrzuconymi próbami i tym, kto zaprosił każdego gościa. Historia nie pokazuje, kto jest w tej chwili na obiekcie, i widzą ją tylko administratorzy systemu. Obecne kontrolery przechowują 1000 ostatnich wpisów, łącznie ze zdarzeniami systemowymi, i można je wyeksportować do pliku CSV, który otwiera się w programie Excel."
+        },
+        {
+          "question": "Czy mogę uniemożliwić członkowi przekazanie dostępu znajomemu?",
+          "answer": "Dostęp jest osobisty: klucz członka jest zapisany tylko na zarejestrowanym telefonie, a przejście na inny telefon wymaga nowego prywatnego zaproszenia od administratora. Aby członek nie zapraszał znajomych jako gości, wyślij mu zaproszenie bez uprawnienia do zapraszania gości. Administratorzy systemu mogą usunąć każdego użytkownika, a jeśli zapisywanie historii jest włączone, widzą, kto otworzył i kiedy."
+        },
+        {
+          "question": "Czy można zarządzać kilkoma oddziałami siłowni z jednego panelu?",
+          "answer": "Tak. W WIFIGATE Manager możesz zebrać wejścia wszystkich oddziałów w jednym panelu w przeglądarce i przypisać każdemu oddziałowi administratorów z dostępem do jego wejść. Manager to płatna usługa, a kontroler potrzebuje połączenia z Wi‑Fi."
         },
         {
           "question": "Do jakich obiektów sportowych pasuje WIFIGATE?",

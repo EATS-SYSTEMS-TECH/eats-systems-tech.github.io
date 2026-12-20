@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padelpelaaja avaa valaistun urheilukentän sisäänkäynnin puhelimella",
       "faq": [
         {
-          "question": "Voiko kulku noudattaa aukioloaikoja tai varauksia?",
-          "answer": "Kyllä, kahdella tavalla: aikataulun mukaiset tapahtumat pitävät sisäänkäynnin auki tai kiinni kaikille asettamina päivinä ja kellonaikoina, ja kenelle tahansa, joka varaa oikeuden, saa vieraskutsun varatuille tunneille. Jokaiselle jäsenelle ei ole erillisiä tunteja."
+          "question": "Voiko kuntosalille kulkea puhelimella sirun tai kortin sijaan?",
+          "answer": "Kyllä. Jokainen jäsen saa henkilökohtaisen kulkuoikeuden WIFIGATE-sovelluksessa, ja puhelin muodostaa suoraan Bluetooth-yhteyden ohjaimeen ja avaa sisäänkäynnin. Siruja tai kortteja ei tarvitse jakaa eikä kerätä takaisin."
+        },
+        {
+          "question": "Miten annan pelaajalle pääsyn kentälle vain varatuiksi tunneiksi?",
+          "answer": "Lähetä hänelle sovelluksesta vieraskutsu, jossa on alkamis- ja päättymisaika, esimerkiksi WhatsAppissa. Kutsuun voi liittää myös saapumisohjeet."
+        },
+        {
+          "question": "Voiko urheilutilan sisäänkäynti avautua ja lukittua automaattisesti aukioloaikojen mukaan?",
+          "answer": "Kyllä, kaikille kerralla. Järjestelmän ylläpitäjät luovat sovelluksessa aikataulun mukaisen tapahtuman, joka pitää sisäänkäynnin auki tai kiinni joka viikko tai tiettynä päivänä enintään 90 päivää etukäteen. Kun tapahtuma pitää sisäänkäynnin kiinni, sitä ei voi avata sovelluksesta. Jäsenkohtaisia aikarajoituksia ei ole."
+        },
+        {
+          "question": "Pitääkö kentän varanneen pelaajan ladata sovellus päästäkseen sisään?",
+          "answer": "Kyllä. Pelaaja asentaa WIFIGATE-sovelluksen, kirjautuu Google- tai Apple-tilillä ja puhelinnumerollaan ja avaa sisäänkäynnin sovelluksesta. Internetiä tarvitaan vain kutsun vastaanottamiseen ja kirjautumiseen. Itse sisäänkäynnillä puhelin muodostaa Bluetooth-yhteyden ohjaimeen."
+        },
+        {
+          "question": "Avautuuko kentän sisäänkäynti ilman kuuluvuutta tai internetiä?",
+          "answer": "Kyllä. Puhelin muodostaa suoraan Bluetooth-yhteyden ohjaimeen, joten itse sisäänkäynnillä ei tarvita kuuluvuutta, internetiä, SIM-korttia eikä reititintä. Internetiä tarvitaan vain kutsun vastaanottamiseen ja sovellukseen kirjautumiseen, ja Wi-Fiä vain WIFIGATE Manageria varten."
         },
         {
           "question": "Voiko jäsenillä, valmentajilla ja vierailla olla eri kulkuoikeudet?",
           "answer": "Kyllä. Jäsenet ja valmentajat saavat henkilökohtaisen, pysyvän käyttöoikeuden, joka voidaan poistaa milloin tahansa, ja vieraat saavat kutsun valitsemillesi tunneille."
+        },
+        {
+          "question": "Voivatko valmentajat lähettää kulkukutsuja valmennettavilleen?",
+          "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat antaneet heille oikeuden kutsua vieraita. Valmentaja lähettää sovelluksesta kutsun harjoitusajoille. Hän voi perua kerralla kaikki lähettämänsä kutsut, ja myös järjestelmän ylläpitäjät voivat perua ne."
         },
         {
           "question": "Montako jäsentä yhteen ohjaimeen voi lisätä?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* WIFIGATE Managerin ja Wi-Fi-verkkoon yhdistetyn ohjaimen avulla voit poistaa jäseniä myös etänä selaimella."
         },
         {
-          "question": "Näenkö, kuka tuli tiloihin ja milloin?",
-          "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat ottaneet historian tallennuksen käyttöön. Kulkuhistoria näyttää, kuka avasi sisäänkäynnin ja milloin, myös hylätyt kulkuyritykset. Se ei näytä, kuka on tiloissa juuri nyt."
+          "question": "Voiko nähdä, kuka avasi kuntosalin sisäänkäynnin, ja viedä listan Exceliin?",
+          "answer": "Kyllä, kunhan historian tallennus on käytössä. Se on oletuksena käytössä, ja järjestelmän ylläpitäjät voivat poistaa sen käytöstä. Jokaisesta avauksesta tallentuu, kuka avasi, milloin ja miten, myös hylätyt kulkuyritykset ja tieto siitä, kuka kutsui kunkin vieraan. Historia ei näytä, kuka on tiloissa juuri nyt, ja vain järjestelmän ylläpitäjät näkevät sen. Nykyiset ohjaimet säilyttävät viimeisimmät 1 000 merkintää järjestelmätapahtumat mukaan lukien, ja voit viedä ne CSV-tiedostoon, joka aukeaa Excelissä."
+        },
+        {
+          "question": "Voiko jäsenen estää antamasta kulkuoikeuttaan kaverille?",
+          "answer": "Kulkuoikeus on henkilökohtainen: jäsenen avain tallentuu vain puhelimeen, jolla hän rekisteröityi, ja siirtyminen toiseen puhelimeen vaatii ylläpitäjältä uuden yksityisen kutsun. Jotta jäsen ei voisi kutsua kavereitaan vieraiksi, lähetä hänelle kutsu ilman oikeutta kutsua vieraita. Järjestelmän ylläpitäjät voivat poistaa minkä tahansa käyttäjän, ja jos historian tallennus on käytössä, he näkevät, kuka avasi ja milloin."
+        },
+        {
+          "question": "Voiko useampaa kuntosalin toimipistettä hallita yhdestä hallintapaneelista?",
+          "answer": "Kyllä. WIFIGATE Managerissa voit koota kaikkien toimipisteiden sisäänkäynnit yhteen hallintapaneeliin selaimessa ja määrittää jokaiselle toimipisteelle omat vastuuhenkilöt, joilla on pääsy sen sisäänkäynteihin. Manager on maksullinen palvelu, ja ohjain tarvitsee Wi-Fi-yhteyden."
         },
         {
           "question": "Mihin urheilutiloihin WIFIGATE sopii?",

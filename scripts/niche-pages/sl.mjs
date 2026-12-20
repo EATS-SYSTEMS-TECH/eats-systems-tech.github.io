@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Igralka padel tenisa s telefonom odpira vhod na osvetljeno igrišče",
       "faq": [
         {
-          "question": "Ali lahko dostop sledi obratovalnemu času ali rezervacijam?",
-          "answer": "Da, na dva načina: zaradi načrtovanih dogodkov je vhod odprt ali zaprt za vse ob dnevih in urah, ki jih nastavite, in kdor rezervira dvorano, prejme povabilo za goste za rezervirane ure. Za vsakega člana ni ločenih ur."
+          "question": "Ali lahko v fitnes vstopim s telefonom namesto s čipom ali kartico?",
+          "answer": "Da. Vsak član dobi osebno dovoljenje v aplikaciji WIFIGATE, telefon pa se neposredno poveže s krmilnikom prek povezave Bluetooth in odpre vhod. Čipov ali kartic ni treba deliti in pobirati."
+        },
+        {
+          "question": "Kako igralcu omogočim dostop do igrišča samo za ure, ki jih je rezerviral?",
+          "answer": "Iz aplikacije mu pošljite povabilo za gosta z začetnim in končnim časom, na primer prek WhatsAppa. Povabilo lahko vsebuje tudi navodila za prihod."
+        },
+        {
+          "question": "Ali se lahko objekt samodejno odklepa in zaklepa glede na obratovalni čas?",
+          "answer": "Da, za vse hkrati. Skrbniki sistema v aplikaciji nastavijo načrtovani dogodek, ki pusti vhod odprt ali zaprt, vsak teden ali na določen datum do 90 dni vnaprej. Med dogodkom, ko je vhod zaprt, ga ni mogoče odpreti iz aplikacije. Ločenih ur za posameznega člana ni."
+        },
+        {
+          "question": "Ali mora igralec, ki je rezerviral igrišče, prenesti aplikacijo, da lahko vstopi?",
+          "answer": "Da. Igralec namesti aplikacijo WIFIGATE, se prijavi z računom Google ali Apple in svojo telefonsko številko ter iz nje odpre vhod. Internet je potreben samo za prejem povabila in prijavo. Pri samem vhodu se telefon s krmilnikom poveže prek povezave Bluetooth."
+        },
+        {
+          "question": "Ali se vhod na igrišče odpre tudi brez signala ali interneta?",
+          "answer": "Da. Telefon se s krmilnikom poveže neposredno prek povezave Bluetooth, zato pri samem vhodu ne potrebujete signala, interneta, kartice SIM ali usmerjevalnika. Internet je potreben samo za prejem povabila in prijavo v aplikacijo, omrežje Wi‑Fi pa samo za WIFIGATE Manager."
         },
         {
           "question": "Ali imajo lahko člani, trenerji in gostje različen dostop?",
           "answer": "ja Člani in trenerji dobijo osebni stalni dostop, ki ga je mogoče kadar koli odstraniti, gostje pa povabilo za ure, ki jih izberete."
+        },
+        {
+          "question": "Ali lahko trenerji svojim varovancem pošiljajo povabila za vstop?",
+          "answer": "Da, če so jim skrbniki sistema dovolili vabiti goste. Trener iz aplikacije pošlje povabilo za čas treninga. Vsa povabila, ki jih je poslal, lahko prekliče naenkrat, prekličejo pa jih lahko tudi skrbniki sistema."
         },
         {
           "question": "Koliko članov lahko dodate enemu krmilniku?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Z WIFIGATE Manager in krmilnikom, povezanim z omrežjem Wi‑Fi, lahko člane odstranite tudi na daljavo, prek brskalnika."
         },
         {
-          "question": "Ali lahko vidim, kdo je vstopil v objekt in kdaj?",
-          "answer": "Da, če so skrbniki sistema vklopili shranjevanje zgodovine. Zgodovina vstopov pokaže, kdo je odprl vhod in kdaj, vključno z zavrnjenimi poskusi. Ne pokaže, kdo je trenutno v objektu."
+          "question": "Ali lahko vidim, kdo je odprl vhod v fitnes, in seznam izvozim v Excel?",
+          "answer": "Da, dokler je shranjevanje zgodovine vklopljeno. Privzeto je vklopljeno, skrbniki sistema pa ga lahko izklopijo. Vsako odpiranje se shrani s podatki o tem, kdo je odprl, kdaj in kako, vključno z zavrnjenimi poskusi in tem, kdo je povabil posameznega gosta. Zgodovina ne pokaže, kdo je trenutno v objektu, vidijo pa jo samo skrbniki sistema. Trenutni krmilniki hranijo zadnjih 1.000 zapisov, vključno s sistemskimi dogodki, vi pa jih lahko izvozite v datoteko CSV, ki jo odprete v Excelu."
+        },
+        {
+          "question": "Ali lahko članu preprečim, da bi svoj dostop dal prijatelju?",
+          "answer": "Dovoljenje je osebno: ključ člana je shranjen samo v telefonu, s katerim se je registriral, za prehod na drug telefon pa je potrebno novo zasebno povabilo skrbnika. Če ne želite, da član vabi prijatelje kot goste, mu pošljite povabilo brez dovoljenja za vabljenje gostov. Skrbniki sistema lahko odstranijo katerega koli uporabnika, in če je shranjevanje zgodovine vklopljeno, vidijo, kdo je odprl in kdaj."
+        },
+        {
+          "question": "Ali lahko več poslovalnic fitnesa upravljam z ene nadzorne plošče?",
+          "answer": "Da. V storitvi WIFIGATE Manager lahko vhode vseh poslovalnic združite na eni nadzorni plošči v brskalniku in vsaki poslovalnici določite skrbnike z dostopom do njenih vhodov. Manager je plačljiva storitev, krmilnik pa potrebuje povezavo Wi‑Fi."
         },
         {
           "question": "Za katere športne objekte je WIFIGATE primeren?",

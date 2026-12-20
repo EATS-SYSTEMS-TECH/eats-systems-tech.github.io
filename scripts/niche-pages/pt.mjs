@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Jogadora de padel a abrir a entrada de um campo desportivo iluminado com o telemóvel",
       "faq": [
         {
-          "question": "O acesso pode seguir o horário de funcionamento ou as reservas?",
-          "answer": "Sim, de duas formas: os eventos programados mantêm a entrada aberta ou fechada a todos nos dias e horários que definir, e quem agendar um court ganha um convite para os horários reservados. Não existem horários separados para cada membro."
+          "question": "É possível entrar no ginásio com o telemóvel em vez de chip ou cartão?",
+          "answer": "Sim. Cada membro recebe um acesso pessoal na aplicação WIFIGATE, e o telemóvel liga-se diretamente ao controlador por Bluetooth e abre a entrada. Não há chips nem cartões para distribuir e recolher."
+        },
+        {
+          "question": "Como dar a um jogador acesso ao campo só nas horas que reservou?",
+          "answer": "Envie-lhe, a partir da aplicação, um convite para convidado com hora de início e de fim, por exemplo pelo WhatsApp. O convite também pode incluir indicações de chegada."
+        },
+        {
+          "question": "É possível abrir e trancar o espaço automaticamente de acordo com o horário de funcionamento?",
+          "answer": "Sim, para todos ao mesmo tempo. Os administradores do sistema definem na aplicação um evento programado que mantém a entrada aberta ou fechada, todas as semanas ou numa data específica com até 90 dias de antecedência. Durante um evento que mantenha a entrada fechada, não é possível abri-la a partir da aplicação. Não existem horários separados para cada membro."
+        },
+        {
+          "question": "Um jogador que reservou um campo tem de descarregar uma aplicação para entrar?",
+          "answer": "Sim. O jogador instala a aplicação WIFIGATE, inicia sessão com uma conta Google ou Apple e o seu número de telemóvel, e abre a entrada a partir da aplicação. A internet só é necessária para receber o convite e iniciar sessão. Na própria entrada, o telemóvel liga-se ao controlador por Bluetooth."
+        },
+        {
+          "question": "A entrada do campo abre sem rede móvel nem internet?",
+          "answer": "Sim. O telemóvel liga-se diretamente ao controlador por Bluetooth, por isso a entrada em si não precisa de rede móvel, internet, cartão SIM nem router. A internet só é necessária para receber um convite e iniciar sessão na aplicação, e o Wi‑Fi só é necessário para o WIFIGATE Manager."
         },
         {
           "question": "Sócios, treinadores e visitas podem ter acessos diferentes?",
           "answer": "Sim. Os membros e treinadores obtêm acesso pessoal e permanente que pode ser removido a qualquer momento, e os convidados recebem um convite para o horário que escolher."
+        },
+        {
+          "question": "Os treinadores podem enviar convites de entrada aos seus alunos?",
+          "answer": "Sim, se os administradores do sistema lhes tiverem dado permissão para adicionar convidados. O treinador envia, a partir da aplicação, um convite para as horas do treino. Pode cancelar de uma só vez todos os convites que enviou, e os administradores do sistema também os podem cancelar."
         },
         {
           "question": "Quantos sócios é possível adicionar a um controlador?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Com o WIFIGATE Manager e um controlador ligado ao Wi‑Fi, também pode remover membros à distância, a partir do navegador."
         },
         {
-          "question": "Posso ver quem entrou nas instalações e quando?",
-          "answer": "Sim, se os administradores do sistema tiverem ativado a gravação do histórico. O histórico de acessos mostra quem abriu a entrada e quando, incluindo tentativas recusadas. Não mostra quem está no espaço neste momento."
+          "question": "É possível ver quem abriu a entrada do ginásio e exportar a lista para Excel?",
+          "answer": "Sim, desde que a gravação do histórico esteja ativada. Está ativada por predefinição, e os administradores do sistema podem desativá-la. Cada abertura fica registada com quem abriu, quando e como, incluindo tentativas recusadas e quem convidou cada convidado. O histórico não mostra quem está no espaço neste momento, e só os administradores do sistema o podem ver. Os controladores atuais guardam os últimos 1000 registos, incluindo eventos do sistema, e pode exportá-los para um ficheiro CSV que abre no Excel."
+        },
+        {
+          "question": "É possível impedir que um sócio passe o seu acesso a um amigo?",
+          "answer": "O acesso é pessoal: a chave do membro fica guardada apenas no telemóvel que foi registado, e mudar para outro telemóvel exige um novo convite privado do administrador. Para impedir que um membro adicione amigos como convidados, envie-lhe um convite sem permissão para adicionar convidados. Os administradores do sistema podem remover qualquer utilizador e, se a gravação do histórico estiver ativada, veem quem abriu e quando."
+        },
+        {
+          "question": "É possível gerir várias filiais de um ginásio a partir de um único painel?",
+          "answer": "Sim. Com o WIFIGATE Manager, pode reunir as entradas de todas as filiais num único painel no navegador e definir para cada filial administradores com acesso às respetivas entradas. O Manager é um serviço pago, e o controlador precisa de uma ligação Wi‑Fi."
         },
         {
           "question": "Para que instalações desportivas é indicada a WIFIGATE?",

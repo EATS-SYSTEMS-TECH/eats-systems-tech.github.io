@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padelspeelster opent de toegang tot een verlichte sportbaan met de telefoon",
       "faq": [
         {
-          "question": "Kan de toegang de openingstijden of reserveringen volgen?",
-          "answer": "Ja, op twee manieren: geplande evenementen houden de ingang voor iedereen open of gesloten op de dagen en uren die u instelt, en degene die een baan boekt, krijgt een gastuitnodiging voor de geboekte uren. Er zijn geen aparte uren voor ieder lid."
+          "question": "Kunnen leden de sportschool binnenkomen met hun telefoon in plaats van een chip of pasje?",
+          "answer": "Ja. Elk lid krijgt persoonlijke toegang in de WIFIGATE-app, en de telefoon maakt via Bluetooth direct verbinding met de controller en opent de ingang. Er zijn geen chips of pasjes om uit te delen en weer in te nemen."
+        },
+        {
+          "question": "Hoe geef ik een speler alleen toegang tot de baan tijdens de uren die hij heeft geboekt?",
+          "answer": "Stuur hem vanuit de app een gastuitnodiging met een begin- en eindtijd, bijvoorbeeld via WhatsApp. De uitnodiging kan ook een routebeschrijving bevatten."
+        },
+        {
+          "question": "Kan de sportlocatie automatisch open en op slot gaan volgens de openingstijden?",
+          "answer": "Ja, voor iedereen tegelijk. Systeembeheerders stellen in de app een gepland evenement in dat de ingang open of gesloten houdt, elke week of op een bepaalde datum tot 90 dagen vooruit. Zolang een evenement de ingang gesloten houdt, kan die niet vanuit de app worden geopend. Er zijn geen aparte uren voor ieder lid."
+        },
+        {
+          "question": "Moet een speler die een baan heeft geboekt een app downloaden om binnen te komen?",
+          "answer": "Ja. De speler installeert de WIFIGATE-app, logt in met een Google- of Apple-account en zijn telefoonnummer, en opent de ingang vanuit de app. Internet is alleen nodig om de uitnodiging te ontvangen en in te loggen. Bij de ingang zelf maakt de telefoon via Bluetooth verbinding met de controller."
+        },
+        {
+          "question": "Gaat de ingang van de baan ook open zonder bereik of internet?",
+          "answer": "Ja. De telefoon maakt via Bluetooth direct verbinding met de controller, dus bij de ingang zelf heb je geen bereik, internet, simkaart of router nodig. Internet is alleen nodig om een uitnodiging te ontvangen en in te loggen in de app, en Wi‑Fi is alleen nodig voor WIFIGATE Manager."
         },
         {
           "question": "Kunnen leden, trainers en gasten verschillende toegang krijgen?",
           "answer": "Ja. Leden en coaches krijgen persoonlijke, permanente toegang die op elk moment kan worden verwijderd, en gasten krijgen een uitnodiging voor de door jou gekozen uren."
+        },
+        {
+          "question": "Kunnen coaches toegangsuitnodigingen sturen naar hun sporters?",
+          "answer": "Ja, als de systeembeheerders hun toestemming hebben gegeven om gasten uit te nodigen. De coach stuurt vanuit de app een uitnodiging voor de trainingsuren. Hij kan alle uitnodigingen die hij heeft verstuurd in één keer intrekken, en ook de systeembeheerders kunnen ze intrekken."
         },
         {
           "question": "Hoeveel leden kun je aan één controller toevoegen?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* Met WIFIGATE Manager en een controller die met Wi‑Fi is verbonden, kun je leden ook op afstand verwijderen via je browser."
         },
         {
-          "question": "Kan ik zien wie wanneer de locatie is binnengekomen?",
-          "answer": "Ja, als de systeembeheerders het opslaan van de geschiedenis hebben ingeschakeld. De toegangsgeschiedenis laat zien wie de ingang wanneer heeft geopend, inclusief geweigerde pogingen. Ze laat niet zien wie er nu op de locatie is."
+          "question": "Kan ik zien wie de ingang van de sportschool heeft geopend en de lijst naar Excel exporteren?",
+          "answer": "Ja, zolang het opslaan van de geschiedenis is ingeschakeld. Dat staat standaard aan, en systeembeheerders kunnen het uitschakelen. Elke opening wordt vastgelegd met wie opende, wanneer en hoe, inclusief geweigerde pogingen en wie elke gast heeft uitgenodigd. De geschiedenis laat niet zien wie er nu binnen is, en alleen systeembeheerders kunnen haar bekijken. Huidige controllers bewaren de laatste 1.000 registraties, inclusief systeemgebeurtenissen, en je kunt ze exporteren naar een CSV-bestand dat je in Excel kunt openen."
+        },
+        {
+          "question": "Kan ik voorkomen dat een lid zijn toegang aan een vriend doorgeeft?",
+          "answer": "De toegang is persoonlijk: de sleutel van het lid staat alleen op de geregistreerde telefoon, en overstappen naar een andere telefoon vereist een nieuwe privé-uitnodiging van de beheerder. Wil je niet dat een lid vrienden als gast uitnodigt, stuur hem dan een uitnodiging zonder het recht om gasten uit te nodigen. Systeembeheerders kunnen elke gebruiker verwijderen, en als het opslaan van de geschiedenis is ingeschakeld, zien ze wie wanneer heeft geopend."
+        },
+        {
+          "question": "Kan ik meerdere vestigingen van mijn sportschool vanuit één dashboard beheren?",
+          "answer": "Ja. Met WIFIGATE Manager breng je de ingangen van al je vestigingen samen in één dashboard in de browser, en wijs je per vestiging beheerders aan met toegang tot de ingangen van die vestiging. Manager is een betaalde dienst en de controller heeft een Wi‑Fi-verbinding nodig."
         },
         {
           "question": "Voor welke sportaccommodaties is WIFIGATE geschikt?",

@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padel player opening the entrance to a floodlit sports court with a phone",
       "faq": [
         {
-          "question": "Can access follow opening hours or bookings?",
-          "answer": "Yes, in two ways: scheduled events keep the entrance open or closed for everyone on the days and hours you set, and whoever books a court gets a guest invite for the booked hours. There are no separate hours for each member."
+          "question": "Can members enter a gym with their phone instead of a chip or card?",
+          "answer": "Yes. Each member gets personal access in the WIFIGATE app, and the phone connects directly to the controller over Bluetooth to open the entrance. There are no chips or cards to hand out and collect."
+        },
+        {
+          "question": "How do I give a player court access only for the hours they booked?",
+          "answer": "Send them a guest invite from the app with a start and end time, for example on WhatsApp. The invite can also include directions for getting there."
+        },
+        {
+          "question": "Can the facility unlock and lock automatically according to opening hours?",
+          "answer": "Yes, for everyone at once. System admins set a scheduled event in the app that keeps the entrance open or closed, every week or on a specific date up to 90 days ahead. While a scheduled event keeps the entrance closed, it can't be opened from the app. There are no separate hours for each member."
+        },
+        {
+          "question": "Does a player who booked a court need to download an app to get in?",
+          "answer": "Yes. The player installs the WIFIGATE app, signs in with a Google or Apple account and their phone number, and opens the entrance from the app. Internet is needed only to receive the invite and sign in. At the entrance itself, the phone connects to the controller over Bluetooth."
+        },
+        {
+          "question": "Will the court entrance open without cell signal or internet?",
+          "answer": "Yes. The phone connects directly to the controller over Bluetooth, so the entrance itself needs no cell signal, internet, SIM, or router. Internet is needed only to receive an invite and sign in to the app, and Wi‑Fi is needed only for WIFIGATE Manager."
         },
         {
           "question": "Can members, coaches, and guests have different access?",
           "answer": "Yes. Members and coaches get personal, permanent access that can be removed at any time, and guests get an invite for the hours you choose."
+        },
+        {
+          "question": "Can coaches send entry invites to their trainees?",
+          "answer": "Yes, if the system admins allowed them to invite guests. The coach sends an invite from the app for the training hours. They can cancel all the invites they sent at once, and system admins can cancel them too."
         },
         {
           "question": "How many members can one controller hold?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* With WIFIGATE Manager and a controller connected to Wi-Fi, you can also remove members remotely from your browser."
         },
         {
-          "question": "Can I see who entered the facility and when?",
-          "answer": "Yes, if the system admins turned on history saving. The access history shows who opened the entrance and when, including refused attempts. It does not show who is inside right now."
+          "question": "Can I see who opened the gym entrance and export the list to Excel?",
+          "answer": "Yes, as long as history saving is on. It's on by default, and system admins can turn it off. Each opening is saved with who opened, when, and how, including refused attempts and who invited each guest. The history doesn't show who is inside right now, and only system admins can see it. Current controllers keep the latest 1,000 records, including system events, and you can export them to a CSV file that opens in Excel."
+        },
+        {
+          "question": "Can I stop a member from passing their access to a friend?",
+          "answer": "Access is personal: the member's key is stored only on the phone that enrolled, and moving to another phone requires a new private invite from the admin. To keep a member from inviting friends as guests, send them an invite without permission to invite guests. System admins can remove any user, and if history saving is on, they can see who opened and when."
+        },
+        {
+          "question": "Can I manage several gym branches from one dashboard?",
+          "answer": "Yes. WIFIGATE Manager brings the entrances of all your branches into one dashboard in the browser, and you can give each branch its own managers with access to its entrances. Manager is a paid service, and the controller needs a Wi‑Fi connection."
         },
         {
           "question": "Which sports facilities is WIFIGATE right for?",

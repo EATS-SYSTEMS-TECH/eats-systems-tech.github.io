@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "通行能否匹配营业时间或预订？",
+          "name": "可以用手机代替芯片或门禁卡进健身房吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "是的，有两种方式：预定的活动让入口在您设定的日期和时间对每个人开放或关闭，并且无论谁预订了球场，都会在预订的时间内收到宾客邀请。每个成员没有单独的工作时间。"
+            "text": "可以。每位会员都会在 WIFIGATE 应用中获得个人通行权限，手机通过 Bluetooth 直接连接控制器并打开入口，无需再发放和回收芯片或门禁卡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎样让球员只在预订的时段内进入球场？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在应用中给对方发送一份宾客邀请，设定开始和结束时间，例如通过 WhatsApp 发送。邀请中还可以附上路线指引。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "场馆能按营业时间自动开门和锁门吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，对所有人同时生效。系统管理员在应用中设置预定活动，让入口保持开放或关闭，可以每周重复，也可以设在某个具体日期，最多提前 90 天。在设为关闭的预定活动期间，无法通过应用开门。不能为每位会员单独限制时段。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "预订了球场的球员需要下载应用才能进场吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要。球员安装 WIFIGATE 应用，用 Google 或 Apple 账号及本人手机号登录，然后在应用中打开入口。只有接收邀请和登录时需要联网。到了入口，手机通过 Bluetooth 连接控制器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "没有手机信号或网络，球场入口也能打开吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。手机通过 Bluetooth 直接连接控制器，因此在入口处无需手机信号、网络、SIM 卡或路由器。只有接收邀请和登录应用时需要联网，只有使用 WIFIGATE Manager 时才需要 Wi-Fi。"
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "是的。会员和教练可以获得个人的、永久的访问权限，并且可以随时删除，并且客人会在您选择的时间内收到邀请。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "教练可以给学员发送入场邀请吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，前提是系统管理员已允许其邀请访客。教练在应用中发送训练时段的邀请，可以一次性取消自己发出的全部邀请，系统管理员也可以取消这些邀请。"
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "能看到谁在何时进入场馆吗？",
+          "name": "能查看谁开过健身房入口并把记录导出到 Excel 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以，前提是系统管理员已开启历史记录保存。通行记录显示谁在何时打开了入口，包括被拒绝的尝试，但不会显示当前谁在场馆内。"
+            "text": "可以，前提是历史记录保存处于开启状态。该功能默认开启，系统管理员可以将其关闭。每次开门都会记录是谁、何时以及以何种方式开门，包括被拒绝的尝试，以及每位访客由谁邀请。历史记录不会显示当前谁在场馆内，且只有系统管理员可以查看。目前的控制器保存最近 1,000 条记录（含系统事件），并可导出为能用 Excel 打开的 CSV 文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能防止会员把自己的通行权限转给朋友吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "权限是个人专属的：会员的密钥只保存在注册时使用的手机上，换到另一部手机需要管理员发送新的私人邀请。如果不想让会员邀请朋友作为访客，可以给他发送不含邀请访客权限的邀请。系统管理员可以移除任何用户；如果开启了历史记录保存，他们还能看到谁在何时开过门。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能在一个仪表板上管理多家健身房分店吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。借助 WIFIGATE Manager，您可以在浏览器中的一个仪表板上集中管理所有分店的入口，并为每家分店设置有权访问该店入口的管理员。Manager 是付费服务，控制器需要连接 Wi-Fi。"
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">常见问题</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">通行能否匹配营业时间或预订？</summary><div class="seo-faq__answer"><p dir="ltr">是的，有两种方式：预定的活动让入口在您设定的日期和时间对每个人开放或关闭，并且无论谁预订了球场，都会在预订的时间内收到宾客邀请。每个成员没有单独的工作时间。</p></div></details><details class="seo-faq__item"><summary dir="ltr">会员、教练和访客能获得不同的通行权限吗？</summary><div class="seo-faq__answer"><p dir="ltr">是的。会员和教练可以获得个人的、永久的访问权限，并且可以随时删除，并且客人会在您选择的时间内收到邀请。</p></div></details><details class="seo-faq__item"><summary dir="ltr">一台控制器可以添加多少会员？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M 控制器最多支持 999 名用户和 20 名管理员。收到邀请的访客不计入此限额。</p></div></details><details class="seo-faq__item"><summary dir="ltr">健身房入口不安排人员值守，也能 24/7 运营吗？</summary><div class="seo-faq__answer"><p dir="ltr">就入场而言，可以。每位会员都会收到一份个人用户邀请，不含邀请访客的权限；只要当时没有设为关闭的预定活动，任何时段都能用手机开门。会员到期时，您只需在应用中移除该会员*，也无需收回芯片或感应标签。如果开启了保存历史记录，系统会记录谁在何时开过门。</p><p class="seo-faq__note" dir="ltr">* 借助 WIFIGATE Manager 和连接 Wi-Fi 的控制器，您还可以通过浏览器远程移除会员。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能看到谁在何时进入场馆吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以，前提是系统管理员已开启历史记录保存。通行记录显示谁在何时打开了入口，包括被拒绝的尝试，但不会显示当前谁在场馆内。</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE 适用于哪些体育设施？</summary><div class="seo-faq__answer"><p dir="ltr">Padel 球场、网球场、健身房和训练场馆。</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">可以用手机代替芯片或门禁卡进健身房吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。每位会员都会在 WIFIGATE 应用中获得个人通行权限，手机通过 Bluetooth 直接连接控制器并打开入口，无需再发放和回收芯片或门禁卡。</p></div></details><details class="seo-faq__item"><summary dir="ltr">怎样让球员只在预订的时段内进入球场？</summary><div class="seo-faq__answer"><p dir="ltr">在应用中给对方发送一份宾客邀请，设定开始和结束时间，例如通过 WhatsApp 发送。邀请中还可以附上路线指引。</p></div></details><details class="seo-faq__item"><summary dir="ltr">场馆能按营业时间自动开门和锁门吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以，对所有人同时生效。系统管理员在应用中设置预定活动，让入口保持开放或关闭，可以每周重复，也可以设在某个具体日期，最多提前 90 天。在设为关闭的预定活动期间，无法通过应用开门。不能为每位会员单独限制时段。</p></div></details><details class="seo-faq__item"><summary dir="ltr">预订了球场的球员需要下载应用才能进场吗？</summary><div class="seo-faq__answer"><p dir="ltr">需要。球员安装 WIFIGATE 应用，用 Google 或 Apple 账号及本人手机号登录，然后在应用中打开入口。只有接收邀请和登录时需要联网。到了入口，手机通过 Bluetooth 连接控制器。</p></div></details><details class="seo-faq__item"><summary dir="ltr">没有手机信号或网络，球场入口也能打开吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。手机通过 Bluetooth 直接连接控制器，因此在入口处无需手机信号、网络、SIM 卡或路由器。只有接收邀请和登录应用时需要联网，只有使用 WIFIGATE Manager 时才需要 Wi-Fi。</p></div></details><details class="seo-faq__item"><summary dir="ltr">会员、教练和访客能获得不同的通行权限吗？</summary><div class="seo-faq__answer"><p dir="ltr">是的。会员和教练可以获得个人的、永久的访问权限，并且可以随时删除，并且客人会在您选择的时间内收到邀请。</p></div></details><details class="seo-faq__item"><summary dir="ltr">教练可以给学员发送入场邀请吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以，前提是系统管理员已允许其邀请访客。教练在应用中发送训练时段的邀请，可以一次性取消自己发出的全部邀请，系统管理员也可以取消这些邀请。</p></div></details><details class="seo-faq__item"><summary dir="ltr">一台控制器可以添加多少会员？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE ALL M 控制器最多支持 999 名用户和 20 名管理员。收到邀请的访客不计入此限额。</p></div></details><details class="seo-faq__item"><summary dir="ltr">健身房入口不安排人员值守，也能 24/7 运营吗？</summary><div class="seo-faq__answer"><p dir="ltr">就入场而言，可以。每位会员都会收到一份个人用户邀请，不含邀请访客的权限；只要当时没有设为关闭的预定活动，任何时段都能用手机开门。会员到期时，您只需在应用中移除该会员*，也无需收回芯片或感应标签。如果开启了保存历史记录，系统会记录谁在何时开过门。</p><p class="seo-faq__note" dir="ltr">* 借助 WIFIGATE Manager 和连接 Wi-Fi 的控制器，您还可以通过浏览器远程移除会员。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能查看谁开过健身房入口并把记录导出到 Excel 吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以，前提是历史记录保存处于开启状态。该功能默认开启，系统管理员可以将其关闭。每次开门都会记录是谁、何时以及以何种方式开门，包括被拒绝的尝试，以及每位访客由谁邀请。历史记录不会显示当前谁在场馆内，且只有系统管理员可以查看。目前的控制器保存最近 1,000 条记录（含系统事件），并可导出为能用 Excel 打开的 CSV 文件。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能防止会员把自己的通行权限转给朋友吗？</summary><div class="seo-faq__answer"><p dir="ltr">权限是个人专属的：会员的密钥只保存在注册时使用的手机上，换到另一部手机需要管理员发送新的私人邀请。如果不想让会员邀请朋友作为访客，可以给他发送不含邀请访客权限的邀请。系统管理员可以移除任何用户；如果开启了历史记录保存，他们还能看到谁在何时开过门。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能在一个仪表板上管理多家健身房分店吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。借助 WIFIGATE Manager，您可以在浏览器中的一个仪表板上集中管理所有分店的入口，并为每家分店设置有权访问该店入口的管理员。Manager 是付费服务，控制器需要连接 Wi-Fi。</p></div></details><details class="seo-faq__item"><summary dir="ltr">WIFIGATE 适用于哪些体育设施？</summary><div class="seo-faq__answer"><p dir="ltr">Padel 球场、网球场、健身房和训练场馆。</p></div></details></div>
       </div>
     </section>
   </main>

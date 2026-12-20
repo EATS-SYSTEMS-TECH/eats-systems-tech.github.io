@@ -268,10 +268,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Kan tilgangen følge åpningstider eller bookinger?",
+          "name": "Kan man komme inn på treningssenteret med mobilen i stedet for brikke eller kort?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, på to måter: planlagte arrangementer holder inngangen åpen eller stengt for alle på de dagene og timene du angir, og den som bestiller en bane får en gjesteinvitasjon for de bestilte timene. Det er ingen egne timer for hvert medlem."
+            "text": "Ja. Hvert medlem får personlig tilgang i WIFIGATE-appen, og telefonen kobler seg direkte til kontrolleren over Bluetooth og åpner inngangen. Det er ingen brikker eller kort å dele ut og samle inn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan gir jeg en spiller tilgang til banen bare i timene spilleren har booket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send spilleren en gjesteinvitasjon fra appen med start- og sluttidspunkt, for eksempel på WhatsApp. Invitasjonen kan også inneholde veibeskrivelse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan anlegget åpnes og låses automatisk etter åpningstidene?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, for alle samtidig. Systemadministratorene setter opp et planlagt arrangement i appen som holder inngangen åpen eller stengt, hver uke eller på en bestemt dato opptil 90 dager frem i tid. Mens et arrangement holder inngangen stengt, kan den ikke åpnes fra appen. Det er ingen egne timer for hvert medlem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Må en spiller som har booket bane, laste ned en app for å komme inn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Spilleren installerer WIFIGATE-appen, logger på med en Google- eller Apple-konto og telefonnummeret sitt, og åpner inngangen fra appen. Internett trengs bare for å motta invitasjonen og logge på. Ved selve inngangen kobler telefonen seg til kontrolleren over Bluetooth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan inngangen til banen åpnes uten mobildekning eller internett?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Telefonen kobler seg direkte til kontrolleren over Bluetooth, så selve inngangen krever ingen mobildekning, internett, SIM-kort eller ruter. Internett trengs bare for å motta en invitasjon og logge på appen, og Wi‑Fi trengs bare for WIFIGATE Manager."
           }
         },
         {
@@ -280,6 +312,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ja. Medlemmer og trenere får personlig, permanent tilgang som kan fjernes når som helst, og gjester får en invitasjon til timene du velger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan trenere sende adgangsinvitasjoner til dem de trener?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, hvis systemadministratorene har gitt dem lov til å invitere gjester. Treneren sender en invitasjon fra appen for treningstimene. Treneren kan trekke tilbake alle invitasjonene han eller hun har sendt, på én gang, og systemadministratorene kan også trekke dem tilbake."
           }
         },
         {
@@ -300,10 +340,26 @@
         },
         {
           "@type": "Question",
-          "name": "Kan jeg se hvem som kom inn på anlegget, og når?",
+          "name": "Kan jeg se hvem som åpnet inngangen til treningssenteret og eksportere listen til Excel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, hvis systemadministratorene har slått på lagring av historikk. Adgangshistorikken viser hvem som åpnet inngangen og når, inkludert avviste forsøk. Den viser ikke hvem som er på anlegget akkurat nå."
+            "text": "Ja, så lenge lagring av historikk er slått på. Den er slått på som standard, og systemadministratorene kan slå den av. Hver åpning lagres med hvem som åpnet, når og hvordan, inkludert avviste forsøk og hvem som inviterte hver gjest. Historikken viser ikke hvem som er inne akkurat nå, og bare systemadministratorene kan se den. Dagens kontrollere lagrer de siste 1000 registreringene, inkludert systemhendelser, og du kan eksportere dem til en CSV-fil som åpnes i Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg hindre at et medlem gir tilgangen sin videre til en venn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tilgangen er personlig: medlemmets nøkkel lagres bare på telefonen som ble registrert, og bytte til en annen telefon krever en ny privat invitasjon fra administratoren. For at et medlem ikke skal invitere venner som gjester, sender du medlemmet en invitasjon uten tillatelse til å invitere gjester. Systemadministratorene kan fjerne hvilken som helst bruker, og hvis lagring av historikk er slått på, ser de hvem som åpnet og når."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg administrere flere avdelinger av treningssenteret fra ett dashbord?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. I WIFIGATE Manager kan du samle inngangene til alle avdelingene i ett dashbord i nettleseren og gi hver avdeling egne administratorer med tilgang til avdelingens innganger. Manager er en betalt tjeneste, og kontrolleren trenger en Wi‑Fi-tilkobling."
           }
         },
         {
@@ -456,7 +512,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Ofte stilte spørsmål</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Kan tilgangen følge åpningstider eller bookinger?</summary><div class="seo-faq__answer"><p dir="ltr">Ja, på to måter: planlagte arrangementer holder inngangen åpen eller stengt for alle på de dagene og timene du angir, og den som bestiller en bane får en gjesteinvitasjon for de bestilte timene. Det er ingen egne timer for hvert medlem.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan medlemmer, trenere og gjester få ulik tilgang?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Medlemmer og trenere får personlig, permanent tilgang som kan fjernes når som helst, og gjester får en invitasjon til timene du velger.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvor mange medlemmer kan legges til i én kontroller?</summary><div class="seo-faq__answer"><p dir="ltr">En WIFIGATE ALL M-kontroller støtter opptil 999 brukere og opptil 20 administratorer. Gjester som mottar en invitasjon, regnes ikke med i denne grensen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan et treningssenter drives 24/7 uten bemanning ved inngangen?</summary><div class="seo-faq__answer"><p dir="ltr">Når det gjelder inngangen, ja. Hvert medlem får en personlig invitasjon som bruker, uten tillatelse til å invitere gjester, og åpner med telefonen når som helst, unntatt når et planlagt arrangement holder inngangen stengt. Når medlemskapet avsluttes, fjerner du medlemmet fra appen*, og det er ingen brikke eller tagg å levere tilbake. Hvis lagring av historikk er slått på, registreres hvem som åpnet og når.</p><p class="seo-faq__note" dir="ltr">* Med WIFIGATE Manager og en kontroller koblet til Wi‑Fi kan du også fjerne medlemmer på avstand fra nettleseren.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg se hvem som kom inn på anlegget, og når?</summary><div class="seo-faq__answer"><p dir="ltr">Ja, hvis systemadministratorene har slått på lagring av historikk. Adgangshistorikken viser hvem som åpnet inngangen og når, inkludert avviste forsøk. Den viser ikke hvem som er på anlegget akkurat nå.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvilke idrettsanlegg passer WIFIGATE for?</summary><div class="seo-faq__answer"><p dir="ltr">Padelbaner, tennisbaner, treningssentre og treningsanlegg.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Kan man komme inn på treningssenteret med mobilen i stedet for brikke eller kort?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Hvert medlem får personlig tilgang i WIFIGATE-appen, og telefonen kobler seg direkte til kontrolleren over Bluetooth og åpner inngangen. Det er ingen brikker eller kort å dele ut og samle inn.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvordan gir jeg en spiller tilgang til banen bare i timene spilleren har booket?</summary><div class="seo-faq__answer"><p dir="ltr">Send spilleren en gjesteinvitasjon fra appen med start- og sluttidspunkt, for eksempel på WhatsApp. Invitasjonen kan også inneholde veibeskrivelse.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan anlegget åpnes og låses automatisk etter åpningstidene?</summary><div class="seo-faq__answer"><p dir="ltr">Ja, for alle samtidig. Systemadministratorene setter opp et planlagt arrangement i appen som holder inngangen åpen eller stengt, hver uke eller på en bestemt dato opptil 90 dager frem i tid. Mens et arrangement holder inngangen stengt, kan den ikke åpnes fra appen. Det er ingen egne timer for hvert medlem.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Må en spiller som har booket bane, laste ned en app for å komme inn?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Spilleren installerer WIFIGATE-appen, logger på med en Google- eller Apple-konto og telefonnummeret sitt, og åpner inngangen fra appen. Internett trengs bare for å motta invitasjonen og logge på. Ved selve inngangen kobler telefonen seg til kontrolleren over Bluetooth.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan inngangen til banen åpnes uten mobildekning eller internett?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Telefonen kobler seg direkte til kontrolleren over Bluetooth, så selve inngangen krever ingen mobildekning, internett, SIM-kort eller ruter. Internett trengs bare for å motta en invitasjon og logge på appen, og Wi‑Fi trengs bare for WIFIGATE Manager.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan medlemmer, trenere og gjester få ulik tilgang?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Medlemmer og trenere får personlig, permanent tilgang som kan fjernes når som helst, og gjester får en invitasjon til timene du velger.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan trenere sende adgangsinvitasjoner til dem de trener?</summary><div class="seo-faq__answer"><p dir="ltr">Ja, hvis systemadministratorene har gitt dem lov til å invitere gjester. Treneren sender en invitasjon fra appen for treningstimene. Treneren kan trekke tilbake alle invitasjonene han eller hun har sendt, på én gang, og systemadministratorene kan også trekke dem tilbake.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvor mange medlemmer kan legges til i én kontroller?</summary><div class="seo-faq__answer"><p dir="ltr">En WIFIGATE ALL M-kontroller støtter opptil 999 brukere og opptil 20 administratorer. Gjester som mottar en invitasjon, regnes ikke med i denne grensen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan et treningssenter drives 24/7 uten bemanning ved inngangen?</summary><div class="seo-faq__answer"><p dir="ltr">Når det gjelder inngangen, ja. Hvert medlem får en personlig invitasjon som bruker, uten tillatelse til å invitere gjester, og åpner med telefonen når som helst, unntatt når et planlagt arrangement holder inngangen stengt. Når medlemskapet avsluttes, fjerner du medlemmet fra appen*, og det er ingen brikke eller tagg å levere tilbake. Hvis lagring av historikk er slått på, registreres hvem som åpnet og når.</p><p class="seo-faq__note" dir="ltr">* Med WIFIGATE Manager og en kontroller koblet til Wi‑Fi kan du også fjerne medlemmer på avstand fra nettleseren.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg se hvem som åpnet inngangen til treningssenteret og eksportere listen til Excel?</summary><div class="seo-faq__answer"><p dir="ltr">Ja, så lenge lagring av historikk er slått på. Den er slått på som standard, og systemadministratorene kan slå den av. Hver åpning lagres med hvem som åpnet, når og hvordan, inkludert avviste forsøk og hvem som inviterte hver gjest. Historikken viser ikke hvem som er inne akkurat nå, og bare systemadministratorene kan se den. Dagens kontrollere lagrer de siste 1000 registreringene, inkludert systemhendelser, og du kan eksportere dem til en CSV-fil som åpnes i Excel.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg hindre at et medlem gir tilgangen sin videre til en venn?</summary><div class="seo-faq__answer"><p dir="ltr">Tilgangen er personlig: medlemmets nøkkel lagres bare på telefonen som ble registrert, og bytte til en annen telefon krever en ny privat invitasjon fra administratoren. For at et medlem ikke skal invitere venner som gjester, sender du medlemmet en invitasjon uten tillatelse til å invitere gjester. Systemadministratorene kan fjerne hvilken som helst bruker, og hvis lagring av historikk er slått på, ser de hvem som åpnet og når.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg administrere flere avdelinger av treningssenteret fra ett dashbord?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. I WIFIGATE Manager kan du samle inngangene til alle avdelingene i ett dashbord i nettleseren og gi hver avdeling egne administratorer med tilgang til avdelingens innganger. Manager er en betalt tjeneste, og kontrolleren trenger en Wi‑Fi-tilkobling.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvilke idrettsanlegg passer WIFIGATE for?</summary><div class="seo-faq__answer"><p dir="ltr">Padelbaner, tennisbaner, treningssentre og treningsanlegg.</p></div></details></div>
       </div>
     </section>
   </main>

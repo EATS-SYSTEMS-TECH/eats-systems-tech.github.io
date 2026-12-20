@@ -1265,12 +1265,32 @@ export default {
       "imageAlt": "Padeljátékos telefonnal nyitja egy kivilágított sportpálya bejáratát",
       "faq": [
         {
-          "question": "Igazodhat a hozzáférés a nyitvatartáshoz vagy a foglalásokhoz?",
-          "answer": "Igen, kétféleképpen: az ütemezett események mindenki számára nyitva vagy zárva tartják a bejáratot az Ön által megadott napokon és órákban, és aki udvart foglal, vendégmeghívást kap a lefoglalt órákra. Nincs külön óra minden tag számára."
+          "question": "Be lehet lépni az edzőterembe telefonnal chip vagy kártya helyett?",
+          "answer": "Igen. Minden tag személyes jogosultságot kap a WIFIGATE alkalmazásban, a telefon pedig közvetlenül, Bluetooth-on keresztül csatlakozik a vezérlőhöz, és kinyitja a bejáratot. Nincs kiosztandó és visszagyűjtendő chip vagy kártya."
+        },
+        {
+          "question": "Hogyan adhatok egy játékosnak hozzáférést a pályához csak a lefoglalt órákra?",
+          "answer": "Küldjön neki az alkalmazásból vendégmeghívót kezdési és befejezési időponttal, például WhatsAppon. A meghívó érkezési útmutatót is tartalmazhat."
+        },
+        {
+          "question": "Nyitható és zárható automatikusan a létesítmény a nyitvatartás szerint?",
+          "answer": "Igen, mindenki számára egyszerre. A rendszer adminisztrátorai az alkalmazásban ütemezett eseményt állítanak be, amely nyitva vagy zárva tartja a bejáratot, hetente vagy egy adott dátumon, legfeljebb 90 nappal előre. Amíg egy ütemezett esemény zárva tartja a bejáratot, az alkalmazásból nem lehet kinyitni. Tagonként külön időkorlátozás nem állítható be."
+        },
+        {
+          "question": "Le kell töltenie egy alkalmazást a pályát foglaló játékosnak a belépéshez?",
+          "answer": "Igen. A játékos telepíti a WIFIGATE alkalmazást, bejelentkezik Google- vagy Apple-fiókjával és a telefonszámával, majd az alkalmazásból nyitja ki a bejáratot. Internet csak a meghívó fogadásához és a bejelentkezéshez kell. Magánál a bejáratnál a telefon Bluetooth-on keresztül csatlakozik a vezérlőhöz."
+        },
+        {
+          "question": "Kinyílik a pálya bejárata térerő vagy internet nélkül is?",
+          "answer": "Igen. A telefon közvetlenül, Bluetooth-on keresztül csatlakozik a vezérlőhöz, így magánál a bejáratnál nincs szükség térerőre, internetre, SIM-kártyára vagy routerre. Internet csak a meghívó fogadásához és az alkalmazásba való bejelentkezéshez kell, Wi-Fi pedig csak a WIFIGATE Manager használatához."
         },
         {
           "question": "Kaphatnak a tagok, edzők és vendégek eltérő hozzáférést?",
           "answer": "Igen. A tagok és edzők személyes, állandó hozzáférést kapnak, amely bármikor eltávolítható, a vendégek pedig meghívót kapnak az Ön által választott órákra."
+        },
+        {
+          "question": "Küldhetnek az edzők belépési meghívót a tanítványaiknak?",
+          "answer": "Igen, ha a rendszer adminisztrátorai engedélyezték számukra a vendégek meghívását. Az edző az alkalmazásból küld meghívót az edzés idejére. Az összes általa küldött meghívót egyszerre visszavonhatja, és a rendszer adminisztrátorai is visszavonhatják azokat."
         },
         {
           "question": "Hány tag adható hozzá egy vezérlőhöz?",
@@ -1282,8 +1302,16 @@ export default {
           "note": "* A WIFIGATE Manager segítségével és egy Wi-Fi-hez csatlakoztatott vezérlővel a tagokat távolról, a böngészőből is eltávolíthatja."
         },
         {
-          "question": "Láthatom, ki és mikor lépett be a létesítménybe?",
-          "answer": "Igen, ha a rendszer adminisztrátorai bekapcsolták az előzmények mentését. A belépési előzmények megmutatják, ki és mikor nyitotta ki a bejáratot, beleértve az elutasított próbálkozásokat is. Azt nem mutatják, hogy éppen ki tartózkodik a létesítményben."
+          "question": "Látható, ki nyitotta ki az edzőterem bejáratát, és exportálható a lista Excelbe?",
+          "answer": "Igen, amíg az előzmények mentése be van kapcsolva. Alapértelmezés szerint be van kapcsolva, és a rendszer adminisztrátorai kikapcsolhatják. Minden nyitásnál rögzül, ki, mikor és hogyan nyitott, beleértve az elutasított próbálkozásokat és azt is, ki hívta meg az egyes vendégeket. Az előzmények nem mutatják, ki tartózkodik éppen a létesítményben, és csak a rendszer adminisztrátorai láthatják őket. A jelenlegi vezérlők az utolsó 1000 bejegyzést őrzik meg, a rendszereseményekkel együtt, és ezeket CSV-fájlba exportálhatja, amely Excelben is megnyílik."
+        },
+        {
+          "question": "Meg lehet akadályozni, hogy egy tag továbbadja a hozzáférését egy barátjának?",
+          "answer": "A jogosultság személyes: a tag kulcsa csak azon a telefonon tárolódik, amellyel regisztrált, és másik telefonra váltáshoz új privát meghívó kell az adminisztrátortól. Ha nem szeretné, hogy egy tag vendégként hívja meg a barátait, küldjön neki vendégmeghívási jogosultság nélküli meghívót. A rendszer adminisztrátorai bármelyik felhasználót eltávolíthatják, és ha az előzmények mentése be van kapcsolva, látják, ki és mikor nyitott."
+        },
+        {
+          "question": "Kezelhető egy edzőterem több telephelye egyetlen irányítópultról?",
+          "answer": "Igen. A WIFIGATE Manager segítségével az összes telephely bejáratát egyetlen böngészős irányítópulton foghatja össze, és minden telephelyhez saját kezelőket rendelhet, akik hozzáférnek az adott telephely bejárataihoz. A Manager fizetős szolgáltatás, és a vezérlőnek Wi-Fi-kapcsolat kell."
         },
         {
           "question": "Milyen sportlétesítményekhez alkalmas a WIFIGATE?",
