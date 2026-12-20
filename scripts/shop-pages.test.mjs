@@ -38,7 +38,7 @@ const codes = { "wifigate-private-home": "PH", "wifigate-stay": "ST",
 const userCapacities = [20, 30, 500, 1000, 5000, 450, 950, 4950, 490, 990, 4990, 499, 999, 4999, 500, 1000, 5000];
 const galleryIllustrations = [
   "audience/host-guesthouses.svg", "audience/host-rentals.svg",
-  "highlight-flow/arrival.svg", "audience/manager-residential.svg", "audience/host-hotels.svg",
+  "audience/shop-building-small.svg", "audience/manager-residential.svg", "audience/host-hotels.svg",
   "highlight-flow/default.svg", "highlight-flow/default.svg", "highlight-flow/default.svg",
   "audience/manager-offices.svg", "audience/manager-offices.svg", "audience/manager-offices.svg",
   "highlight-flow/gate.svg", "highlight-flow/gate.svg", "highlight-flow/gate.svg",
@@ -480,7 +480,7 @@ for (const { code: locale } of SITE_LANGUAGES) {
         assert.equal(composition.length, 1);
         const illustration = composition.find("img.shop-blue-cover__illustration");
         assert.equal(illustration.length, 1);
-        assert.match(new URL(illustration.attr("src"), url).pathname, /^\/assets\/.*\.svg$/);
+        assert.equal(new URL(illustration.attr("src"), url).pathname, `/assets/img/${galleryIllustrations[products.indexOf(expected)]}`);
         const device = composition.find("img.shop-blue-cover__device");
         assert.equal(device.length, 1);
         assert.equal(new URL(device.attr("src"), url).href, origin + detailPhotoPaths(expected)[0], "The blue cover uses the existing device and app photo");

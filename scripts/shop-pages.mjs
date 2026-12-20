@@ -16,7 +16,7 @@ const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width:
 const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
 const BLUE_COVER_ART = {
   privateHome: "audience/host-guesthouses.svg",
-  buildingSmall: "highlight-flow/arrival.svg",
+  buildingSmall: "audience/shop-building-small.svg",
   building: "audience/manager-residential.svg",
   buildingLarge: "audience/host-hotels.svg",
   sensitiveArea: "highlight-flow/default.svg",

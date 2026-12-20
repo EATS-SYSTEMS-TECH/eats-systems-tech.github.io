@@ -133,6 +133,29 @@ function tree(s, x, y, h = 16, r = 8) {
 
 // The drawings ----------------------------------------------------------------
 const DRAWINGS = {
+  // Shop: a single low-rise apartment block for the Building S cover and gallery.
+  "shop-building-small": s => {
+    s.plate(102, 84);
+    s.line([[23, 54, 0], [23, 84, 0]]);
+    s.line([[41, 54, 0], [41, 84, 0]]);
+    s.box3(14, 10, 0, 66, 44, 72);
+    s.face([[19, 15, 72], [75, 15, 72], [75, 49, 72], [19, 49, 72]]);
+    s.box3(26, 21, 72, 17, 13, 7);
+    // Two residential floors above the shared entrance, each with a balcony.
+    for (const z of [0, 22, 44]) {
+      s.front(61, 74, 54, z + 7, z + 19);
+      for (const y of [16, 35]) s.side(80, y, y + 12, z + 7, z + 19);
+    }
+    doubleDoor(s, 23, 41, 54, 20);
+    for (const z of [26, 48]) {
+      s.front(24, 44, 54, z, z + 16);
+      s.line([[34, 54, z + 7], [34, 54, z + 16]]);
+      s.box3(20, 54, z, 28, 8, 7);
+    }
+    tree(s, 10, 69, 18, 9);
+    tree(s, 93, 66, 12, 7);
+    s.light(51, 54, 11);
+  },
   // Manager ---------------------------------------------------------------
   "manager-residential": s => {
     s.plate(106, 88);
