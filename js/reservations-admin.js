@@ -20,7 +20,6 @@ import {
 
 const statuses = ["new", "contacted", "confirmed", "shipped", "delivered", "cancelled"];
 const boards = ["8.0", "16.0", "16.1"];
-// Orders placed in the shop before the WhatsApp chat: no account, contact or address.
 const isShop = reservation => reservation.source === "shop";
 
 const element = (tag, attributes = {}, ...children) => {
@@ -45,6 +44,7 @@ function errorText(t, error) {
   if (["VERSION_CONFLICT", "INVALID_STATUS_TRANSITION", "RESERVATION_ERASED"].includes(error?.code))
     return t("errorConflict");
   if (error?.code === "HOST_API_UNAVAILABLE") return t("errorNetwork");
+  if (error?.code === "OUT_OF_STOCK") return t("errorStock");
   if (error?.status === 401) return t("errorSession");
   return t("errorGeneric");
 }
@@ -68,16 +68,19 @@ async function nextPage(user, streams) {
     const firstWins = !b || a.createdAt > b.createdAt || (a.createdAt === b.createdAt && a.id > b.id);
     items.push((firstWins ? first : second).items.shift());
   }
-  return { counts, queues, items };
+  return { counts, queues, items, canMoveOrders: pages.every(page => page.canMoveOrders === true) };
 }
 
 export function createReservationsAdmin({ root, user, language }) {
   const t = reservationsText(language);
   const text = (he, en) => workspaceText(language, he, en);
+  // The first status of each group is its drop destination. A drop in
+  // the current group keeps the more specific Contacted or Shipped status.
   const queueTypes = {
     waiting: { stages: ["new", "contacted"], label: text("ממתינות לטיפול", "Awaiting follow-up"), icon: "waiting", tone: "amber" },
     shipping: { stages: ["confirmed", "shipped"], label: text("בהכנה ובמשלוח", "Preparing & shipping"), icon: "shipped" },
     delivered: { stages: ["delivered"], label: text("נמסרו בהצלחה", "Delivered"), icon: "delivered", tone: "mint" },
+    cancelled: { stages: ["cancelled"], label: text("בוטל", "Cancelled"), icon: "cancelled", tone: "rose" },
   };
   const day = new Intl.DateTimeFormat(language, { day: "2-digit", month: "2-digit", year: "numeric" });
   const number = new Intl.NumberFormat(language);
@@ -87,10 +90,14 @@ export function createReservationsAdmin({ root, user, language }) {
   const inChat = text("פרטי הקשר בשיחת WhatsApp", "Contact details are in the WhatsApp chat");
   const sourceBadge = () => element("span", { className: "order-source", text: text("חנות · WhatsApp", "Shop · WhatsApp") });
   // Shop items are cart ids; an "-rf" id is the same product with remote support.
-  const itemName = item => {
-    if (!item.product) return productName(item.productLine);
-    const product = cartProduct(item.product);
-    return (product?.name ?? item.product) + (product?.rf ? " · RF" : "");
+  const productTag = item => {
+    const product = item.product && (cartProduct(item.product) ?? cartProduct(item.product.replace(/-rf$/, "")));
+    const name = item.product
+      ? (product?.name ?? item.product) + (product && item.product.endsWith("-rf") ? " · RF" : "")
+      : productName(item.productLine);
+    return element("span", { className: "order-product-tag", dir: "ltr" },
+      item.line ? element("bdi", { className: "order-line", text: item.line }) : null,
+      element("bdi", { className: "order-model", text: name }));
   };
   const allocationText = allocation => boards
     .filter(board => allocation?.[board] > 0)
@@ -104,10 +111,13 @@ export function createReservationsAdmin({ root, user, language }) {
   let closed = false;
   let generation = 0;
   let selected = "all";
+  let moving = false;
+  let cancelDrag;
+  let suppressClick;
   const displayed = new Set();
   const photoUrls = new Set();
 
-  const overview = element("div", { className: "founder-metrics" });
+  const overview = element("div", { className: "founder-metrics four" });
   const metrics = Object.entries(queueTypes).map(([key, queue]) => {
     const image = icon(queue.icon);
     image.className = "founder-metric-icon" + (queue.tone ? " " + queue.tone : "");
@@ -146,6 +156,8 @@ export function createReservationsAdmin({ root, user, language }) {
     element("div", { className: "order-tools" }, toggle, refresh),
   );
   const status = notice();
+  const moveHint = element("p", { className: "order-move-hint", id: "order-move-hint", hidden: true },
+    icon("grip"), t("moveHint"));
   const columns = element("div", { className: "order-grid order-columns", hidden: true },
     ...[text("הזמנה ותאריך", "Reservation and date"), t("customer"), t("items"), text("יעד", "Destination"), t("newStatus")]
       .map(label => element("span", { text: label })),
@@ -167,7 +179,7 @@ export function createReservationsAdmin({ root, user, language }) {
   const drawer = element("dialog", {
     className: "founder-drawer order-drawer", "aria-labelledby": title.id, closedby: "any",
   }, element("div", { className: "order-heading" }, title, dismiss), content);
-  const panel = element("section", { className: "founder-panel" }, toolbar, status, columns, empty, list, truncated, footer);
+  const panel = element("section", { className: "founder-panel" }, toolbar, moveHint, status, columns, empty, list, truncated, footer);
 
   // Hardware inventory: the shop shows OUT OF STOCK from these counts, and
   // each shop order takes its boards from them (a cancelled order returns them).
@@ -219,6 +231,7 @@ export function createReservationsAdmin({ root, user, language }) {
   root.replaceChildren(overview, panel, inventory, filters, drawer);
 
   function choose(stage) {
+    if (moving) return;
     popup.close(true);
     selected = stage;
     void load();
@@ -243,37 +256,45 @@ export function createReservationsAdmin({ root, user, language }) {
       : statuses.includes(selected) ? statusName(selected) : queueTypes[selected].label;
     count.textContent = value(selected);
     if (intro && counts) intro.textContent = text("הזמנות חדשות", "New reservations") + " · " + value("new");
-    shown.textContent = text("מוצגים {shown} מתוך {total} הזמנות", "Showing {shown} of {total} reservations")
+    shown.textContent = text("הזמנות בתצוגה · {shown} מתוך {total}", "Showing {shown} of {total} reservations")
       .replace("{shown}", format(displayed.size)).replace("{total}", value(selected));
   }
 
-  function pill(stage) {
-    return element("span", { className: "reservation-pill", "data-status": stage, text: statusName(stage) });
+  function pill(stage, movable = false) {
+    return element("span", { className: "reservation-pill", "data-status": stage },
+      movable ? icon("grip") : null, statusName(stage));
   }
 
-  function rowFor(item) {
+  function rowFor(item, canMoveOrders) {
     const date = new Date(item.createdAt);
     const arrow = icon("arrow");
     arrow.classList.add("order-arrow");
+    const movable = canMoveOrders && !item.erased && Number.isInteger(item.version) && item.version > 0;
+    const legacyShop = isShop(item) && !item.fullName && !item.phone && !item.email;
     const button = element("button", {
       type: "button", className: "order-grid reservations-admin-row", "aria-haspopup": "dialog",
-      onclick: () => void open(button, item.id),
+      "aria-describedby": movable ? moveHint.id : null,
+      "data-version": movable ? item.version : null,
+      onpointerdown: movable ? event => beginDrag(event, button, item.id) : null,
+      onclick: event => {
+        if (!moving && !(event.detail && suppressClick === button)) open(button, item.id);
+      },
     },
     element("span", { className: "order-code" },
       element("bdi", { dir: "ltr", text: item.id }),
       element("small", { text: Number.isNaN(date.getTime()) ? "—" : day.format(date) })),
-    isShop(item)
-      ? element("span", { className: "order-customer" }, sourceBadge(), element("small", { text: inChat }))
-      : element("span", { className: "order-customer" },
-        element("bdi", { dir: "auto", text: item.fullName || unavailable }),
-        item.email && element("small", { dir: "ltr", text: item.email })),
+    element("span", { className: "order-customer" },
+      isShop(item) ? sourceBadge() : null,
+      legacyShop ? element("small", { text: inChat }) : element("bdi", { dir: "auto", text: item.fullName || unavailable }),
+      item.phone && element("small", { dir: "ltr", text: item.phone }),
+      item.email && element("small", { dir: "ltr", text: item.email })),
     element("span", { className: "order-products" }, ...item.items.map(entry =>
-      element("span", {}, element("bdi", { dir: "ltr", text: itemName(entry) }),
-        element("bdi", { dir: "ltr", text: t("unitSuffix", { n: entry.quantity }) })))),
+      element("span", {}, productTag(entry),
+        element("bdi", { className: "order-quantity", dir: "ltr", text: t("unitSuffix", { n: entry.quantity }) })))),
     element("span", { className: "order-city" },
       element("bdi", { dir: "auto", text: item.city || "—" }),
       item.country && element("small", { text: countryName(item.country, language) })),
-    pill(item.status), arrow);
+    pill(item.status, movable), arrow);
     return button;
   }
 
@@ -282,13 +303,107 @@ export function createReservationsAdmin({ root, user, language }) {
     node.dataset.tone = tone;
   }
 
+  // A mouse can lift the entire order. On touch screens only the status
+  // grip captures a drag, leaving the rest of the row available for scrolling.
+  function beginDrag(event, row, id) {
+    suppressClick = null;
+    if (!event.isPrimary || event.button !== 0 || cancelDrag || refresh.disabled || !row.dataset.version) return;
+    if (event.pointerType !== "mouse" && !event.target.closest(".reservation-pill")) return;
+    const { pointerId, clientX, clientY } = event;
+    const previous = row.querySelector(".reservation-pill").dataset.status;
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    let preview, target;
+    const destination = point => {
+      const node = document.elementFromPoint(point.clientX, point.clientY);
+      return metrics.find(({ key, button }) => button.contains(node) && !queueTypes[key].stages.includes(previous));
+    };
+    const stop = () => {
+      controller.abort();
+      cancelDrag = undefined;
+      if (row.hasPointerCapture(pointerId)) row.releasePointerCapture(pointerId);
+      if (!preview) return;
+      suppressClick = row;
+      preview.remove();
+      row.classList.remove("order-lifted");
+      overview.classList.remove("order-dropping");
+      target?.button.classList.remove("order-target");
+    };
+    cancelDrag = stop;
+    row.setPointerCapture(pointerId);
+    row.addEventListener("pointermove", point => {
+      if (point.pointerId !== pointerId) return;
+      if (!preview) {
+        if (Math.hypot(point.clientX - clientX, point.clientY - clientY) < 6) return;
+        preview = element("span", { className: "order-drag", "aria-hidden": "true", dir: "ltr" }, icon("box"), id);
+        root.append(preview);
+        overview.classList.add("order-dropping");
+        row.classList.add("order-lifted");
+      }
+      preview.style.left = Math.min(point.clientX + 12, innerWidth - preview.offsetWidth - 6) + "px";
+      preview.style.top = Math.max(4, point.clientY - preview.offsetHeight - 10) + "px";
+      target?.button.classList.remove("order-target");
+      target = destination(point);
+      target?.button.classList.add("order-target");
+    }, options);
+    row.addEventListener("pointerup", point => {
+      if (point.pointerId !== pointerId) return;
+      const drop = preview && destination(point);
+      stop();
+      if (drop) void moveOrder(row, id, queueTypes[drop.key].stages[0]);
+    }, options);
+    row.addEventListener("lostpointercapture", stop, options);
+    row.addEventListener("pointercancel", stop, options);
+    window.addEventListener("blur", stop, options);
+    window.addEventListener("keydown", key => { if (key.key === "Escape") stop(); }, options);
+  }
+
+  async function moveOrder(row, id, stage) {
+    // Commit the pill and counters only after the versioned server update.
+    // Omit the three editable fields so dragging cannot overwrite any notes.
+    const controls = [toggle, refresh, more, ...metrics.map(metric => metric.button)];
+    const record = { row, id };
+    moving = true;
+    for (const control of controls) control.disabled = true;
+    row.setAttribute("aria-busy", "true");
+    message(status, t("saving"));
+    let feedback, tone;
+    try {
+      const { reservation } = await adminChangeReservationStatus(user, id, {
+        version: Number(row.dataset.version), status: stage,
+      });
+      if (closed) return;
+      syncStage(record, reservation);
+      feedback = t("saved") + " " + statusName(reservation.status);
+      tone = "success";
+    } catch (error) {
+      if (closed) return;
+      record.refreshList = ["VERSION_CONFLICT", "INVALID_STATUS_TRANSITION", "RESERVATION_ERASED", "RESERVATION_NOT_FOUND"].includes(error?.code);
+      if (error?.code === "OUT_OF_STOCK") void loadInventory();
+      feedback = errorText(t, error);
+      tone = "error";
+    } finally {
+      moving = false;
+      row.removeAttribute("aria-busy");
+      for (const control of controls) control.disabled = false;
+    }
+    if (record.refreshList) {
+      const request = generation + 1;
+      await load();
+      if (closed || generation !== request || status.dataset.tone === "error") return;
+    } else if (tone === "success") void loadInventory();
+    message(status, feedback, tone);
+  }
+
   async function load(append = false) {
+    if (moving) return;
+    cancelDrag?.();
     const request = ++generation;
     if (!append) {
       queues = (queueTypes[selected]?.stages ?? [selected]).map(stage => ({ stage, items: [] }));
       list.replaceChildren();
       displayed.clear();
-      columns.hidden = footer.hidden = truncated.hidden = true;
+      columns.hidden = footer.hidden = truncated.hidden = moveHint.hidden = true;
       renderCounts();
     }
     more.hidden = empty.hidden = refresh.disabled = true;
@@ -302,8 +417,9 @@ export function createReservationsAdmin({ root, user, language }) {
       for (const item of page.items) {
         if (displayed.has(item.id)) continue;
         displayed.add(item.id);
-        list.append(rowFor(item));
+        list.append(rowFor(item, page.canMoveOrders));
       }
+      moveHint.hidden = !list.querySelector("[data-version]");
       renderCounts();
       message(status, "");
       footer.hidden = columns.hidden = !displayed.size;
@@ -352,21 +468,16 @@ export function createReservationsAdmin({ root, user, language }) {
 
   function customer(reservation) {
     const info = element("dl");
-    if (isShop(reservation)) {
-      info.append(element("dt", { text: text("התקבלה", "Received") }),
-        element("dd", {}, element("bdi", { dir: "auto", text: formatDate(reservation.createdAt, language) })));
-      return element("section", { className: "order-summary", "aria-label": t("customer") },
-        element("div", { className: "order-party" },
-          element("div", {}, sourceBadge(), element("strong", { text: inChat })),
-          pill(reservation.status)),
-        info);
-    }
     const contact = reservation.contact ?? {};
     const address = reservation.address ?? {};
+    const name = contact.fullName || [contact.firstName, contact.lastName].filter(Boolean).join(" ");
+    const legacyShop = isShop(reservation) && !name && !contact.phone && !reservation.email;
+    const destination = [address.street, address.addressLine2, address.city, address.region,
+      address.country && countryName(address.country, language)].filter(Boolean).join(", ");
     for (const [label, value, dir] of [
       [text("חברה", "Company"), contact.company],
       [t("phone"), contact.phone, "ltr"],
-      [text("כתובת", "Address"), [address.street, address.city, address.country && countryName(address.country, language)].filter(Boolean).join(", ")],
+      [text("כתובת", "Address"), destination],
       [text("מיקוד", "Postal code"), address.postalCode, "ltr"],
       [text("התקבלה", "Received"), formatDate(reservation.createdAt, language)],
     ]) {
@@ -374,7 +485,8 @@ export function createReservationsAdmin({ root, user, language }) {
     }
     return element("section", { className: "order-summary", "aria-label": t("customer") },
       element("div", { className: "order-party" },
-        element("div", {}, element("strong", { dir: "auto", text: contact.fullName || unavailable }),
+        element("div", {}, isShop(reservation) ? sourceBadge() : null,
+          element("strong", { dir: "auto", text: name || (legacyShop ? inChat : unavailable) }),
           reservation.email && element("small", { dir: "ltr", text: reservation.email })),
         pill(reservation.status)),
       info);
@@ -435,7 +547,7 @@ export function createReservationsAdmin({ root, user, language }) {
         }
         syncStage(record, updated);
         renderDetail(record, updated, t("saved"), "success");
-        // Cancelling a shop order returns its boards to the inventory.
+        // Cancelling or reopening a shop order may change either stock pool.
         void loadInventory();
       } catch (error) {
         if (closed) return;
@@ -447,6 +559,7 @@ export function createReservationsAdmin({ root, user, language }) {
           await read(record, t("errorConflict"));
           return;
         }
+        if (error?.code === "OUT_OF_STOCK") void loadInventory();
         for (const control of controls) control.disabled = false;
         save.replaceChildren(icon("check"), text("שמירת עדכון", "Save update"));
         message(result, errorText(t, error), "error");
@@ -467,7 +580,7 @@ export function createReservationsAdmin({ root, user, language }) {
       const image = icon("box");
       image.className = "founder-metric-icon";
       return element("div", { className: "order-product" }, image,
-        element("div", {}, element("strong", { dir: "ltr", text: itemName(item) }),
+        element("div", {}, productTag(item),
           element("small", { text: text("כמות", "Quantity") + " · " + format(item.quantity) }),
           allocationText(item.allocation) ? element("small", {
             className: "order-allocation", "data-pool": item.stockPool === "shutter" ? "shutter" : "main",
@@ -495,10 +608,13 @@ export function createReservationsAdmin({ root, user, language }) {
   function syncStage(record, reservation) {
     const marker = record.row.querySelector(".reservation-pill");
     const old = marker.dataset.status;
+    const movable = record.row.hasAttribute("data-version") && !reservation.erased;
+    if (movable) record.row.dataset.version = reservation.version;
+    else record.row.removeAttribute("data-version");
     if (old !== reservation.status) {
       counts[old] = Math.max(0, (counts[old] ?? 0) - 1);
       counts[reservation.status] = (counts[reservation.status] ?? 0) + 1;
-      marker.replaceWith(pill(reservation.status));
+      marker.replaceWith(pill(reservation.status, movable));
       renderCounts();
       // A change can invalidate either cursor even within the same queue.
       if (selected !== "all") record.refreshList = true;
@@ -643,6 +759,7 @@ export function createReservationsAdmin({ root, user, language }) {
   return {
     close() {
       closed = true;
+      cancelDrag?.();
       ++generation;
       ++stockGeneration;
       active = undefined;

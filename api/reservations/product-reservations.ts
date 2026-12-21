@@ -28,12 +28,12 @@ export type ProductInventory = {
   updatedBy: string | null;
 };
 
-// Account reservations list product lines. Shop orders (source "shop",
-// placed anonymously before the WhatsApp chat) list the shop's cart ids and
-// the boards their stock came from, and have no contact or address.
+// Account reservations list product lines. Shop orders list the shop's cart
+// ids and the boards their stock came from. Older orders lack shipping data.
 export type AccountReservationItem = { productLine: ProductLine; quantity: number };
 export type ShopOrderItem = {
   product: string;
+  line?: string | null;
   quantity: number;
   allocation?: Partial<BoardStock> | null;
   // "shutter" when the allocation came from shutterStock; absent means stock.
@@ -47,17 +47,24 @@ export type Reservation = {
   status: ReservationStatus;
   version: number;
   items: AccountReservationItem[] | ShopOrderItem[];
-  // Null for a shop order: its contact continues on WhatsApp.
-  contact: { fullName: string | null; phone: string | null; company: string | null } | null;
+  contact: {
+    fullName: string | null;
+    firstName?: string | null;
+    lastName?: string | null;
+    phone: string | null;
+    company?: string | null;
+  } | null;
   email: string | null;
   address: {
     country: string;
     city: string | null;
     street: string | null;
+    addressLine2?: string | null;
+    region?: string | null;
     postalCode: string | null;
   } | null;
   notes: string | null;
-  language: "he" | "en";
+  language: string;
   photoCount: number;
   customerNote: string | null;
   trackingNumber: string | null;
@@ -74,7 +81,14 @@ export type Reservation = {
 export type ReservationSummary = Pick<
   Reservation,
   "id" | "source" | "status" | "items" | "email" | "photoCount" | "createdAt" | "updatedAt"
-> & { fullName: string | null; country: string | null; city: string | null };
+> & {
+  fullName: string | null;
+  country: string | null;
+  city: string | null;
+  phone?: string | null;
+  version?: number;
+  erased?: boolean;
+};
 
 const base = "/api/v1/product-reservations";
 
@@ -93,6 +107,8 @@ export function adminListReservations(
 ) {
   return authenticatedRequest<{
     counts: Record<ReservationStatus, number>;
+    // Omitted by servers that require a complete status form.
+    canMoveOrders?: boolean;
     items: ReservationSummary[];
     nextCursor: string | null;
     truncated: boolean;
@@ -118,9 +134,10 @@ export function adminChangeReservationStatus(
   input: {
     version: number;
     status: ReservationStatus;
-    customerNote: string | null;
-    adminNote: string | null;
-    trackingNumber: string | null;
+    // On servers with canMoveOrders, omitted fields are preserved.
+    customerNote?: string | null;
+    adminNote?: string | null;
+    trackingNumber?: string | null;
   },
 ) {
   return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {

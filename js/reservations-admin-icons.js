@@ -10,6 +10,7 @@ const paths = {
   waiting: '<rect x="7" y="2" width="8" height="4" rx="1"/><path d="M7 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M15 3h2a2 2 0 0 1 2 2v3M7 10h4m-4 4h1"/><circle cx="17" cy="16.5" r="5.5"/><path d="M17 14v3l2 1"/>',
   box: '<path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5V14"/>',
   arrow: '<path d="m9 5 7 7-7 7"/>',
+  grip: '<path stroke-width="3.5" d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01"/>',
   close: '<path d="M6 6l12 12M6 18 18 6"/>',
   down: '<path d="m5 9 7 7 7-7"/>',
   check: '<path d="m4 12 5 5L20 6"/>',

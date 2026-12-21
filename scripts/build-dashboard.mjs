@@ -57,7 +57,7 @@ const reservationsPage = path.join(root, "dashboard/reservations/index.html");
 await mkdir(path.dirname(reservationsPage), { recursive: true });
 await writeFile(
   reservationsPage,
-  founderPage("reservations", "orders", "20261219shutter1")
+  founderPage("reservations", "orders", "20261221shipping1")
     .replace(
       "<title>Products | WIFIGATE</title>",
       "<title>WIFIGATE Reservations</title>",

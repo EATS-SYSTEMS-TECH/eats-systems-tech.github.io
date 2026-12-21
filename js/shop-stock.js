@@ -16,6 +16,7 @@ let live = null; // { products: { [cartId]: { available, max } } } when configur
 // not). Until then the backend is not deployed here: checkout stays the plain
 // WhatsApp link and records nothing.
 let answered = false;
+let shippingSupported = false;
 let fetchedAt = 0;
 let pending = null;
 const justSoldOut = new Set();
@@ -62,6 +63,8 @@ export function liveSoldOut(id) {
 
 /** Orders are recorded only where the availability endpoint answered 200. */
 export const canRecordOrders = () => answered;
+// Older servers reject extra order fields, even for an untracked inventory.
+export const canRecordShipping = () => shippingSupported;
 
 function announce() {
   const soldOut = Object.fromEntries(CART_CATALOG.map(({ id }) => [id, isSoldOut(id)]));
@@ -83,7 +86,10 @@ export function fetchAvailability({ force = false } = {}) {
     .catch(() => null)
     .then((body) => {
       clearTimeout(timer);
-      if (typeof body?.configured === "boolean") answered = true;
+      if (typeof body?.configured === "boolean") {
+        answered = true;
+        shippingSupported = body.shippingVersion === 1;
+      }
       const snapshot = parse(body);
       fetchedAt = Date.now();
       // A failed refresh keeps the last good answer of this page.
@@ -147,10 +153,10 @@ const withTimeout = (promise, ms, fallback) => Promise.race([promise, new Promis
 /**
  * Returns { order } when the API recorded the order, { soldOut: [cartIds] } when
  * it refused items as out of stock, and {} for any other outcome (the API not
- * deployed, App Check refused, offline): checkout then continues as before.
+ * deployed, App Check refused, offline). Shipments require confirmation.
  */
-export async function recordShopOrder({ orderId, items, language }) {
-  if (!answered) return {};
+export async function recordShopOrder({ orderId, items, language, shipping }) {
+  if (!answered || (shipping && !shippingSupported)) return {};
   const controller = new AbortController();
   let timer;
   const lang = String(language || "").toLowerCase();
@@ -159,8 +165,8 @@ export async function recordShopOrder({ orderId, items, language }) {
     // The request gets its own time once the App Check token is ready.
     timer = setTimeout(() => controller.abort(), ORDER_TIMEOUT_MS);
     const response = await fetch(`${hostApiBaseUrl}/api/v1/shop/orders`, {
-      method: "POST", headers, credentials: "omit", cache: "no-store", signal: controller.signal,
-      body: JSON.stringify({ orderId, items, language: /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(lang) ? lang : "en" }),
+      method: "POST", headers, credentials: "omit", cache: "no-store", redirect: "error", signal: controller.signal,
+      body: JSON.stringify({ orderId, items, language: /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(lang) ? lang : "en", shipping }),
     });
     const body = await response.json().catch(() => null);
     if ((response.status === 201 || response.status === 200) && body?.order?.id === orderId) return { order: body.order };

@@ -99,6 +99,56 @@
 }
 .reservations-admin .reservations-filters button:focus-visible { outline-offset: -3px; }
 
+/* Keep the four destinations in reach even when dragging from a long list. */
+.reservations-admin .founder-metric-icon.rose { color: var(--hot); background: var(--rose); }
+.reservations-admin .order-move-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0 18px 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.reservations-admin .order-dropping {
+  position: sticky;
+  top: 5px;
+  z-index: 15;
+  background: var(--bg);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.founder-workspace .reservations-admin .order-dropping button.order-target {
+  border-color: var(--blue);
+  background: var(--sky);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.reservations-admin .order-drag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  position: fixed;
+  z-index: 16;
+  padding: 9px 13px;
+  color: var(--solid);
+  background: var(--blue);
+  border-radius: 10px;
+  box-shadow: 0 7px 15px color-mix(in srgb, var(--ink) 16%, transparent);
+  font-weight: 700;
+}
+.reservations-admin .order-lifted,
+.reservations-admin .reservations-admin-row[aria-busy="true"] { opacity: .6; }
+.reservations-admin [data-version] .reservation-pill {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+  padding-inline-start: 6px;
+}
+.reservations-admin [data-version] .reservation-pill::before { display: none; }
+.founder-workspace .reservations-admin .order-lifted,
+.reservations-admin .order-lifted .reservation-pill { cursor: grabbing; }
+
 /* Align each order with the same headings, then rearrange on small screens. */
 #platform-admin-management.reservations-admin .reservations-list { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
 .reservations-admin .order-grid {
@@ -142,8 +192,27 @@
   gap: 3px 6px;
   min-width: 0;
 }
-.reservations-admin .order-products bdi:first-child { font: 730 12px Manrope, Arial, sans-serif; }
-.reservations-admin .order-products bdi:last-child { color: var(--sub); }
+.reservations-admin .order-product-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: var(--sky);
+  color: var(--ink);
+  font: 700 12px/1.45 Manrope, Arial, sans-serif;
+  text-align: start;
+}
+.reservations-admin .order-line {
+  border-radius: 5px;
+  background: var(--blue);
+  color: var(--solid);
+  padding: 2px 4px;
+  font-size: 11px;
+  flex: none;
+}
+.reservations-admin .order-quantity { color: var(--sub); font-weight: 650; }
 .reservations-admin .order-products > span + span { margin-block-start: 5px; }
 .reservations-admin :is(.order-grid,.order-summary,.order-product) small {
   display: block;
@@ -231,6 +300,11 @@
   background: var(--mint);
   color: var(--green);
 }
+.reservations-admin .founder-panel:not(.inventory-panel) > .reservation-status[data-tone="error"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 .founder-workspace .reservations-admin :is(.reservation-status[data-tone="error"],.reservations-admin-erased) {
   background: var(--rose);
   color: var(--hot);
@@ -287,6 +361,7 @@
 .reservations-admin .order-summary dt { color: var(--sub); }
 .reservations-admin .order-summary dd { margin: 0; }
 .reservations-admin .order-product { display: flex; gap: 10px; align-items: center; }
+.reservations-admin .order-product > div { min-width: 0; }
 .reservations-admin .order-note {
   background: var(--sky);
   color: var(--ink);
@@ -373,7 +448,7 @@
 .reservations-admin .order-history li + li { margin-block-start: 7px; }
 .reservations-admin .order-drawer .reservation-status { border-radius: 10px; }
 
-/* Shop orders arrive before the WhatsApp chat, without an account or address. */
+/* Keep the shop source visible alongside shipping and legacy chat details. */
 .reservations-admin .order-source {
   display: inline-flex;
   align-items: center;
@@ -387,6 +462,7 @@
   font-weight: 600;
 }
 .reservations-admin .order-party .order-source { margin-block-end: 6px; }
+.reservations-admin .order-customer .order-source + bdi { display: block; margin-top: 4px; }
 .reservations-admin .order-party .order-source + strong { display: block; font-size: 14px; font-weight: 520; }
 .reservations-admin .order-product small.order-allocation { color: var(--ink); }
 
@@ -515,7 +591,6 @@
   .reservations-admin .order-arrow { grid-area: 2/3; }
   .reservations-admin .order-products { grid-area: 3/1; }
   .reservations-admin .order-city { grid-area: 3/2/4/4; text-align: end; }
-  .reservations-admin .order-city small { display: none; }
   .reservations-admin :is(.order-products,.order-city) {
     border-top: 1px solid var(--rule);
     padding-top: 9px;
@@ -535,6 +610,7 @@
   .reservations-admin .order-grid .reservation-pill { padding-inline: 6px; }
 }
 @media (pointer: coarse) {
+  .reservations-admin [data-version] .reservation-pill { min-height: 44px; }
   .founder-workspace .reservations-admin .inventory-fields input { font-size: 16px; min-height: 44px; }
   .founder-workspace .reservations-admin .inventory-form .order-save { min-height: 44px; }
   .reservations-admin :is(.order-tools,.order-footer,.order-drawer,.reservations-filters) button,

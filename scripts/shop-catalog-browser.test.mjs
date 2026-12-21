@@ -797,6 +797,164 @@ async function expectEventually(check, timeout = 5000) {
   }
 }
 
+test("opening the cart outside the shop waits for shipping support before checkout", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, shopApi } = await openShop(browser, origin, "he", 390);
+  t.after(() => context.close());
+  await page.goto(origin + "/he/");
+  await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
+  await page.evaluate(capturePopup);
+  let finish;
+  const delayed = new Promise((resolve) => { finish = resolve; });
+  await page.route("**/api/v1/shop/availability", async (route) => {
+    await delayed;
+    await route.fulfill({ headers: CORS, json: { configured: false, shippingVersion: 1 } });
+  });
+  await page.evaluate(() => {
+    window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" });
+    window.WIFIGATE_CART.open();
+  });
+  const checkout = page.locator(".site-cart__checkout");
+  assert.equal(await checkout.isDisabled(), true);
+  await checkout.evaluate((button) => button.click());
+  assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+  finish();
+  await checkout.click();
+  assert.equal(await page.locator("#site-cart-shipping").isVisible(), true);
+  assert.equal(shopApi.some(({ method }) => method === "POST"), false);
+});
+
+test("shipping is collected before the order, kept private and retried with the same order number", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const locale of ["he", "en"]) {
+    let attempts = 0;
+    const api = (request) => {
+      if (request.method() === "GET") return { body: { ...liveStock(), shippingVersion: 1 } };
+      if (++attempts === 1) return { status: 503 };
+      return { status: 200, body: { order: { id: request.postDataJSON().orderId } } };
+    };
+    const { page, context, shopApi, pageErrors } = await openShop(browser, origin, locale, locale === "he" ? 320 : 1440, undefined, { api });
+    try {
+      const orders = () => shopApi.filter(({ method }) => method === "POST").map(({ body }) => body);
+      const checkout = page.locator(".site-cart__checkout");
+      const form = page.locator("#site-cart-shipping");
+      const field = (name) => form.locator(`[name="${name}"]`);
+      await page.evaluate(capturePopup);
+      await page.locator("[data-shop-cart=wifigate-stay]").click();
+      await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" }));
+      await checkout.click();
+      assert.equal(await form.isVisible(), true);
+      assert.equal(await field("country").locator("option").count(), 250, "249 countries and an empty choice");
+      assert.equal(await field("firstName").evaluate((input) => document.activeElement === input), true);
+      assert.equal(await form.evaluate((element) => element.scrollWidth <= element.clientWidth + 1), true);
+      await checkout.click();
+      assert.equal(await field("firstName").evaluate((input) => input.validity.valueMissing), true);
+      await field("firstName").fill("  Sample  ");
+      await form.locator(".site-cart__back").click();
+      assert.equal(await page.locator(".site-cart__items").isVisible(), true);
+      await checkout.click();
+      assert.equal(await field("firstName").inputValue(), "  Sample  ");
+      await field("country").selectOption("IL");
+      await field("phone").fill("555");
+      for (const invalid of ["test@example", "test@example.c", "test..sample@example.org", ".test@example.org"]) {
+        await field("email").fill(invalid);
+        assert.equal(await field("email").evaluate((input) => input.validity.patternMismatch), true);
+      }
+      await field("city").fill("Example Town");
+      await field("street").fill("Test Street 12");
+      await checkout.click();
+      assert.equal(await field("phone").evaluate((input) => input.validity.patternMismatch), true);
+      assert.equal(await page.evaluate(() => Boolean(window.popup)), false, "Validation precedes popup and POST");
+      assert.equal(orders().length, 0);
+      await field("phone").fill("+1 (202) 555-0123");
+      await field("email").fill("test@example.org");
+      await field("addressLine2").fill("Unit 2");
+      await field("notes").fill("Ring once");
+      await checkout.click();
+      await page.locator(".site-cart__status").waitFor({ state: "visible" });
+      assert.equal(await page.evaluate(() => window.popup.closed), true);
+      assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+      assert.equal(await field("notes").inputValue(), "Ring once", "A failed POST preserves the form");
+      assert.deepEqual(orders()[0].shipping, {
+        firstName: "Sample", lastName: "", phone: "+1 (202) 555-0123", email: "test@example.org", country: "IL",
+        city: "Example Town", street: "Test Street 12", addressLine2: "Unit 2", region: "", postalCode: "", notes: "Ring once",
+      });
+      assert.equal(orders()[0].items.length, 2);
+      const stored = await page.evaluate(() => [document.cookie, JSON.stringify(localStorage), JSON.stringify(sessionStorage)].join(" "));
+      assert.doesNotMatch(decodeURIComponent(stored), /Sample|555-0123|test@example|Test Street|Ring once/);
+      if (locale === "he") {
+        await page.keyboard.press("Escape");
+        await page.locator(".site-cart__trigger").click();
+        await checkout.click();
+        assert.equal(await field("email").inputValue(), "", "Closing the cart clears personal data");
+        for (const [name, value] of Object.entries(orders()[0].shipping)) {
+          if (name === "country") await field(name).selectOption(value);
+          else if (value) await field(name).fill(value);
+        }
+      }
+      await field("email").press("Enter");
+      const url = new URL(await page.waitForFunction(() => window.inquiries[0]).then((handle) => handle.jsonValue()));
+      assert.deepEqual(orders()[1], orders()[0]);
+      assert.ok(url.searchParams.get("text").includes(orders()[0].orderId));
+      assert.doesNotMatch(url.searchParams.get("text"), /Sample|555-0123|test@example|Test Street|Ring once/);
+      assert.equal(await page.evaluate(() => window.WIFIGATE_CART.getItems().length), 0);
+      assert.equal(await form.isHidden(), true);
+      assert.equal(await field("email").inputValue(), "");
+      assert.deepEqual(pageErrors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test("clearing the cart or submitting twice cannot change a shipment already in flight", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = availabilityReply({ ...liveStock(), shippingVersion: 1 });
+  const { page, context } = await openShop(browser, origin, "en", 390, undefined, { api });
+  t.after(() => context.close());
+  await page.evaluate(capturePopup);
+  let posts = 0;
+  let finish;
+  const delayed = new Promise((resolve) => { finish = resolve; });
+  await page.route("**/api/v1/shop/orders", async (route) => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
+    posts++;
+    await delayed;
+    await route.fulfill({ status: 201, headers: CORS, json: { order: { id: route.request().postDataJSON().orderId } } });
+  });
+  await page.locator("[data-shop-cart=wifigate-stay]").click();
+  const checkout = page.locator(".site-cart__checkout");
+  await checkout.click();
+  const form = page.locator("#site-cart-shipping");
+  await form.locator("[name=country]").selectOption("US");
+  for (const [name, value] of Object.entries({ firstName: "Test", phone: "2025550123", email: "test@example.org", city: "Sample", street: "Test 1" })) {
+    await form.locator(`[name="${name}"]`).fill(value);
+  }
+  await checkout.click();
+  await expectEventually(() => posts === 1);
+  assert.equal(await checkout.isDisabled(), true);
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.clear()), [{ productId: "wifigate-stay", quantity: 1 }]);
+  await form.evaluate((element) => element.requestSubmit());
+  finish();
+  await page.waitForFunction(() => window.inquiries.length === 1);
+  assert.equal(posts, 1);
+  assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), []);
+});
+
+test("a subscription alone still skips shipping after the new checkout is enabled", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = (request) => request.method() === "GET"
+    ? { body: { configured: false, shippingVersion: 1 } }
+    : { status: 201, body: { order: { id: request.postDataJSON().orderId } } };
+  const { page, context, shopApi } = await openShop(browser, origin, "he", 390, undefined, { api });
+  t.after(() => context.close());
+  await page.evaluate(capturePopup);
+  await page.locator("[data-shop-cart=wifigate-manager]").click();
+  await page.locator(".site-cart__checkout").click();
+  await page.waitForFunction(() => window.inquiries.length === 1);
+  const order = shopApi.find(({ method }) => method === "POST").body;
+  assert.equal("shipping" in order, false);
+  assert.deepEqual(order.items, [{ product: "wifigate-manager", quantity: 1 }]);
+});
+
 test("a recorded shop order adds its number to the WhatsApp message and empties the cart", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["en", "he"]) {

@@ -28,7 +28,7 @@ test("Founder queues, seven stage choices and empty states work at phone and des
       });
       await page.goto(site.origin + "/dashboard/reservations/?lang=" + language);
       await page.locator(".reservations-admin-empty").waitFor();
-      assert.equal(await page.locator(".reservations-admin .founder-metric").count(), 3);
+      assert.equal(await page.locator(".reservations-admin .founder-metric").count(), 4);
       assert.equal(await page.locator(".reservations-filters button .reservation-admin-icon svg").count(), 7);
       const trigger = page.locator(".order-filter");
       await trigger.click();
@@ -79,7 +79,7 @@ test("Merged queues page each stage independently and retain newest-first order 
   const ids = page.locator(".order-code bdi");
   const ready = () => page.locator('.reservations-admin[aria-busy="false"]').waitFor();
   await ready();
-  assert.deepEqual(await page.locator(".reservations-admin .founder-value").allTextContents(), ["8", "1", "1"]);
+  assert.deepEqual(await page.locator(".reservations-admin .founder-value").allTextContents(), ["8", "1", "1", "0"]);
   assert.deepEqual(requests, [["all", null]]);
   await page.locator('[data-queue="waiting"]').click();
   await ready();
@@ -160,6 +160,147 @@ const shopOrder = {
 const inventoryRecord = (version, stock, extra = {}) => ({
   configured: version > 0, version, stock, updatedAt: version ? "2026-12-18T10:00:00.000Z" : null,
   updatedBy: version ? "founder@example.test" : null, ...extra,
+});
+
+test("Founders drag between all four groups, retain shipping and RF tags and keep rejected moves out of the counts", async t => {
+  const { browser, origin } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, founder);
+  t.after(() => context.close());
+  page.setDefaultTimeout(6000);
+  const shipment = {
+    ...shopOrder, version: 3, status: "contacted", fullName: "Dana Sample", phone: "+972500000000",
+    email: "dana@example.test", country: "IL", city: "Haifa",
+    items: [{ ...shopOrder.items[0], line: "PH" }, { ...shopOrder.items[1], line: "BL" }],
+    contact: { firstName: "Dana", lastName: "Sample", phone: "+972500000000" },
+    address: { country: "IL", city: "Haifa", region: "North", street: "14 Example Road", addressLine2: "Unit 5", postalCode: "3100000" },
+    notes: "Ring the bell", customerNote: "Call tomorrow", adminNote: "Internal", trackingNumber: "S1234", history: [],
+  };
+  const moves = [];
+  let reject;
+  await context.route("**" + base + "**", route => {
+    const req = route.request(), url = new URL(req.url());
+    if (url.pathname === base) {
+      const stage = url.searchParams.get("status");
+      const items = stage === "all" || stage === shipment.status ? [shipment] : [];
+      return route.fulfill({ json: { ...list, canMoveOrders: true, counts: { ...counts, [shipment.status]: 1 }, items } });
+    }
+    if (url.pathname === base + "/inventory") return route.fulfill({ json: { inventory: inventoryRecord(1, {}) } });
+    if (req.method() === "POST") {
+      const move = req.postDataJSON();
+      moves.push(move);
+      if (reject) return route.fulfill({ status: 409, json: { error: { code: reject } } });
+      shipment.status = move.status;
+      shipment.version++;
+    }
+    return route.fulfill({ json: { reservation: { ...shipment,
+      nextStatuses: Object.keys(counts).filter(key => key !== shipment.status) } } });
+  });
+  await page.goto(origin + "/dashboard/reservations/?lang=en");
+  const row = page.locator(".reservations-admin-row");
+  const group = key => page.locator(`[data-queue="${key}"]`);
+  const feedback = page.locator(".founder-panel:not(.inventory-panel) > .reservation-status");
+  await row.waitFor();
+  for (const value of [shipment.fullName, shipment.phone, shipment.email, shipment.city, "Israel"])
+    assert.ok((await row.textContent()).includes(value), value);
+  assert.deepEqual(await row.locator(".order-line").allTextContents(), ["PH", "BL"]);
+  assert.deepEqual(await row.locator(".order-model").allTextContents(), ["WIFIGATE Private home · RF", "WIFIGATE Building L"]);
+  await row.dragTo(group("waiting"));
+  assert.equal(moves.length, 0, "Dropping Contacted on its own group keeps its substatus");
+  assert.ok(await page.locator(".order-drawer").isHidden());
+
+  // Traverse every directed pair of groups exactly once.
+  const destination = { waiting: "new", shipping: "confirmed", delivered: "delivered", cancelled: "cancelled" };
+  for (const key of ["shipping", "waiting", "delivered", "waiting", "cancelled", "shipping",
+    "delivered", "shipping", "cancelled", "delivered", "cancelled", "waiting"]) {
+    const version = shipment.version;
+    await row.dragTo(group(key));
+    await page.locator(`.reservations-admin-row[data-version="${version + 1}"]`).waitFor();
+    assert.deepEqual(moves.at(-1), { version, status: destination[key] });
+    assert.equal(await row.locator(".reservation-pill").getAttribute("data-status"), destination[key]);
+    assert.equal(await group(key).locator(".founder-value").textContent(), "1");
+    assert.equal(await page.locator(".order-count").textContent(), "1");
+    assert.ok(await page.locator(".order-drawer").isHidden());
+  }
+  assert.equal(moves.length, 12);
+  await row.dragTo(group("cancelled"));
+  await row.locator('[data-status="cancelled"]').waitFor();
+  reject = "OUT_OF_STOCK";
+  await row.dragTo(group("waiting"));
+  await feedback.getByText(reservationsText("en")("errorStock")).waitFor();
+  assert.equal(await group("cancelled").locator(".founder-value").textContent(), "1");
+  assert.equal(await row.locator(".reservation-pill").getAttribute("data-status"), "cancelled");
+  reject = "VERSION_CONFLICT";
+  shipment.version++;
+  shipment.status = "shipped";
+  await row.dragTo(group("delivered"));
+  await feedback.getByText(reservationsText("en")("errorConflict")).waitFor();
+  assert.equal(await row.locator(".reservation-pill").getAttribute("data-status"), "shipped");
+  assert.equal(await group("shipping").locator(".founder-value").textContent(), "1");
+  // Keyboard and tap continue to use the drawer, including the two substatuses.
+  await row.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.locator(".order-drawer");
+  await drawer.locator(".order-save").waitFor();
+  for (const value of [shipment.fullName, shipment.email, shipment.phone, shipment.notes, "14 Example Road", "Unit 5", "North", "3100000"])
+    assert.ok((await drawer.textContent()).includes(value), value);
+  assert.deepEqual(await drawer.locator(".order-line").allTextContents(), ["PH", "BL"]);
+  assert.equal(await drawer.locator("select[name=status] option").count(), 6);
+  assert.equal(await drawer.locator("textarea[name=adminNote]").inputValue(), shipment.adminNote);
+  assert.equal(await drawer.locator("input[name=trackingNumber]").inputValue(), shipment.trackingNumber);
+  await checkLayout(page, true);
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "hidden" });
+  reject = null;
+  await group("shipping").click();
+  await page.locator('.reservations-admin[aria-busy="false"]').waitFor();
+  await row.dragTo(group("waiting"));
+  await page.locator(".reservations-admin-empty").waitFor();
+  assert.equal(await group("shipping").locator(".founder-value").textContent(), "0");
+  assert.equal(await group("waiting").locator(".founder-value").textContent(), "1");
+  assert.deepEqual(errors, []);
+});
+
+test("A Founder can drag a status from a scrolled phone list, while erased orders remain read-only", async t => {
+  const { browser, origin } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, { ...founder, mobile: true, hasTouch: true });
+  t.after(() => context.close());
+  page.setDefaultTimeout(6000);
+  const items = Array.from({ length: 10 }, (_, rank) => ({ ...row(rank), version: 1, erased: rank === 0 }));
+  const moves = [];
+  await context.route("**" + base + "**", route => {
+    const req = route.request(), path = new URL(req.url()).pathname;
+    if (path === base) return route.fulfill({ json: { ...list, items, counts: { ...counts, new: 10 }, canMoveOrders: true } });
+    if (path === base + "/inventory") return route.fulfill({ json: { inventory: inventoryRecord(1, {}) } });
+    moves.push([path, req.postDataJSON()]);
+    return route.fulfill({ json: { reservation: { ...items.at(-1), version: 2, status: "delivered" } } });
+  });
+  await page.goto(origin + "/dashboard/reservations/?lang=he");
+  const rows = page.locator(".reservations-admin-row");
+  await rows.last().waitFor();
+  assert.equal(await page.locator(".order-footer > span").textContent(), "הזמנות בתצוגה · 10 מתוך 10");
+  assert.equal(await rows.first().getAttribute("data-version"), null);
+  const grip = rows.last().locator(".reservation-pill");
+  const target = page.locator('[data-queue="delivered"]');
+  await grip.evaluate(el => el.scrollIntoView({ block: "center" }));
+  const center = async node => {
+    const box = await node.boundingBox();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  const touch = await context.newCDPSession(page);
+  const send = (type, point) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: point ? [point] : [] });
+  const start = await center(grip);
+  await send("touchStart", start);
+  await send("touchMove", { x: start.x, y: start.y - 28 });
+  await page.locator(".order-drag").waitFor();
+  const end = await center(target);
+  assert.ok(end.y > 0 && end.y < start.y);
+  await send("touchMove", end);
+  await send("touchEnd");
+  await rows.last().locator('[data-status="delivered"]').waitFor();
+  assert.deepEqual(moves, [[base + "/" + items.at(-1).id + "/status", { version: 1, status: "delivered" }]]);
+  assert.ok(await page.locator(".order-drawer").isHidden());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.deepEqual(errors, []);
 });
 
 test("Founders set the board and roller shutter inventories, a stale save reloads them and shop orders show their pools", async t => {
@@ -259,8 +400,10 @@ test("Founders set the board and roller shutter inventories, a stale save reload
   const shopRow = page.locator(".reservations-admin-row").first();
   assert.equal(await shopRow.locator(".order-source").textContent(), "Shop · WhatsApp");
   assert.equal(await shopRow.locator(".order-customer small").textContent(), "Contact details are in the WhatsApp chat");
-  assert.deepEqual(await shopRow.locator(".order-products > span > bdi:first-child").allTextContents(),
+  assert.deepEqual(await shopRow.locator(".order-products .order-model").allTextContents(),
     ["WIFIGATE Private home · RF", "WIFIGATE Building L"]);
+  assert.ok(await page.locator(".order-move-hint").isHidden(), "Old servers do not offer drag updates");
+  assert.equal(await shopRow.getAttribute("data-version"), null);
   await shopRow.click();
   const drawer = page.locator(".order-drawer");
   await drawer.locator(".order-save").waitFor();
@@ -347,7 +490,7 @@ test("Populated orders, statuses and the edit drawer use each published locale a
   const { page, context, errors } = await scenario(browser, founder);
   t.after(() => context.close());
   const stages = Object.keys(counts);
-  const items = stages.map((stage, index) => row(index, stage));
+  const items = stages.map((stage, index) => ({ ...row(index, stage), version: 1 }));
   items[0].email = "customer-with-a-long-test-address@example.test";
   items[0].city = "Saint-Jean-Baptiste-de-la-Salle";
   items[0].items.push({ productLine: "wifigate-roller-shutter", quantity: 1 });
@@ -359,7 +502,7 @@ test("Populated orders, statuses and the edit drawer use each published locale a
   };
   const totals = Object.fromEntries(stages.map(key => [key, 1]));
   await context.route("**" + base + "**", route => route.fulfill({
-    json: new URL(route.request().url()).pathname === base ? { ...list, counts: totals, items } : { reservation },
+    json: new URL(route.request().url()).pathname === base ? { ...list, counts: totals, items, canMoveOrders: true } : { reservation },
   }));
   page.setDefaultTimeout(15000);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -379,6 +522,8 @@ test("Populated orders, statuses and the edit drawer use each published locale a
     assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
     assert.equal(await page.locator("#platform-title").textContent(), title);
     assert.equal(await page.locator(".order-filter").textContent(), translate("All statuses", "כל הסטטוסים"));
+    assert.equal(await page.locator(".order-move-hint").textContent(), orderText("moveHint"));
+    assert.ok(orderText("errorStock"));
     assert.deepEqual(await rows.locator(".reservation-pill").allTextContents(), stages.map(stage => orderText(statusKey(stage))));
     assert.doesNotMatch(await page.locator(".order-footer").textContent(), /\{(?:shown|total)\}/);
     await checkLayout(page, false);
