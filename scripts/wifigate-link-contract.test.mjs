@@ -12,6 +12,30 @@ const controller = [...template.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/scrip
   .map(match => match[1]).find(script => script.includes("const buildDeepLink ="));
 assert.ok(controller, "the utility template supplies its invitation controller");
 
+test("Apple associates only the app and API invitation pages, leaving example links on the web", () => {
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const canonical = read(".well-known/apple-app-site-association");
+  assert.equal(read("apple-app-site-association"), canonical);
+  assert.match(read("_config.yml"), /^include:\s*\n\s*- \.well-known\s*$/m);
+  const pages = ["wifigate-link", "wifigate-api"].flatMap(route => [
+    { "/": "/" + route, "?": "?*" },
+    { "/": "/" + route + "/", "?": "?*" },
+  ]);
+  // Apple's first matching rule wins. The example exclusions must come first.
+  assert.deepEqual(JSON.parse(canonical), {
+    applinks: {
+      details: [{
+        appIDs: ["V6959B6NBH.io.wifigate.app"],
+        components: [
+          { "?": { ep: "v1.demo_*" }, exclude: true },
+          { "?": { link: "*v1.demo_*" }, exclude: true },
+          ...pages,
+        ],
+      }],
+    },
+  });
+});
+
 const cases = [
   ["missing", "/wifigate-link/", ""],
   ["unknown fields alone", "/wifigate-link/?unknown=retained", ""],

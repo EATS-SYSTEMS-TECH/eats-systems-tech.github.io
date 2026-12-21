@@ -106,7 +106,9 @@ const server = createServer(async (request, response) => {
         response.writeHead(200, {
             "Cache-Control": cacheControl,
             "Content-Length": servedHtml?.length ?? fileStats.size,
-            "Content-Type": contentTypes.get(path.extname(filePath).toLowerCase()) ?? "application/octet-stream",
+            "Content-Type": path.basename(filePath) === "apple-app-site-association"
+                ? contentTypes.get(".json")
+                : contentTypes.get(path.extname(filePath).toLowerCase()) ?? "application/octet-stream",
         });
 
         if (request.method === "HEAD") {

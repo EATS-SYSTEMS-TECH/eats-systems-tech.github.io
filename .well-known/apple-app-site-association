@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["V6959B6NBH.io.wifigate.app"],
+        "components": [
+          { "?": { "ep": "v1.demo_*" }, "exclude": true },
+          { "?": { "link": "*v1.demo_*" }, "exclude": true },
+          { "/": "/wifigate-link", "?": "?*" },
+          { "/": "/wifigate-link/", "?": "?*" },
+          { "/": "/wifigate-api", "?": "?*" },
+          { "/": "/wifigate-api/", "?": "?*" }
+        ]
+      }
+    ]
+  }
+}
