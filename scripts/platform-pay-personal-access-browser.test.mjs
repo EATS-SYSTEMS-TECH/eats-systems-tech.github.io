@@ -194,7 +194,7 @@ test("Pay-enabled fixture: personal Pay access never reports success for denied,
       await modal
         .locator(".platform-access-feedback", {
           hasText:
-            /Sign in again|Access has changed|The action did not complete/,
+            /Sign in again|Access has changed|Could not confirm the change/,
         })
         .waitFor();
       assert.equal(

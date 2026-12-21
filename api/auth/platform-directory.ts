@@ -78,22 +78,47 @@ export type PlatformAccessChange =
   | { action: "invite"; email: string; product: "pay"; organizationId: string; scope?: "organization" }
   | { action: "invite" | "remove"; email: string; product: "pay"; scope: "personal" };
 
+type InvitationEmail = {
+  // Older servers return false on product changes and omit both fields for founders.
+  emailDelivery?: boolean;
+  emailStatus?: "sent" | "unavailable" | "failed" | "unknown" | "unchanged" | "pending";
+};
+
+export function invitePlatformFounder(
+  user: FirebaseUser,
+  email: string,
+  key: string,
+  language: string,
+): Promise<InvitationEmail & {
+  access: { email: string; status: "active"; role: "admin" };
+}> {
+  return authenticatedRequest(profileApi, user, {
+    method: "POST",
+    url: "/api/v1/admin/people",
+    data: { email, role: "admin" },
+    headers: { "Idempotency-Key": key, "Accept-Language": language },
+  });
+}
+
 export function changePlatformProductAccess(
   user: FirebaseUser,
   input: PlatformAccessChange,
   key: string,
-): Promise<{
+  language?: string,
+): Promise<InvitationEmail & {
   product: ProductId;
   state: "active" | "blocked";
   scope?: "personal";
   changed?: boolean;
-  emailDelivery: false;
 }> {
   return authenticatedRequest(profileApi, user, {
     method: "POST",
     url: "/api/v1/platform/directory/access",
     data: input,
-    headers: { "Idempotency-Key": key },
+    headers: {
+      "Idempotency-Key": key,
+      ...(input.action === "invite" && language ? { "Accept-Language": language } : {}),
+    },
   });
 }
 

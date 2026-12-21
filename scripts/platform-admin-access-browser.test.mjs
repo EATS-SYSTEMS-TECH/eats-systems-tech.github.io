@@ -59,7 +59,7 @@ test("fresh TOTP is required before a mutation and cancelling reauthentication s
   const changes = [];
   await context.route("**/api/v1/platform/directory/access", (route) => {
     changes.push(route.request().postDataJSON());
-    return route.fulfill({ json: { state: "active" } });
+    return route.fulfill({ json: { product: "host", state: "active" } });
   });
   await page.goto(origin + "/dashboard/platform/");
   await page.locator(".platform-admin-invite").click();
@@ -85,6 +85,127 @@ test("fresh TOTP is required before a mutation and cancelling reauthentication s
   assert.ok(calls.includes("reauth"));
   // Reauthentication and its second factor keep the storage the account is in.
   assert.deepEqual(calls.filter((event) => event?.type === "persistence"), []);
+});
+
+test("only the Founders filter offers platform-wide access, with confirmation and recent MFA", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, errors } = await scenario(browser, { ...admin, authTime: 0, mobile: true });
+  t.after(() => context.close());
+  await directory(context);
+  const founders = [], products = [];
+  await context.route("**/api/v1/platform/directory/access", (route) => {
+    products.push(route.request().postDataJSON());
+    return route.abort();
+  });
+  await context.route("**/api/v1/admin/people", (route) => {
+    const request = route.request();
+    const data = request.postDataJSON();
+    founders.push({ data, language: request.headers()["accept-language"], key: request.headers()["idempotency-key"] });
+    return route.fulfill({
+      status: 201,
+      json: { access: { ...data, status: "active" }, emailStatus: "sent", emailDelivery: true },
+    });
+  });
+  await page.goto(origin + "/dashboard/platform/?lang=he");
+  await page.locator(".platform-admin-invite").waitFor();
+  const founder = page.locator(".platform-admin-invite-founder");
+  assert.equal(await founder.isVisible(), false);
+  await page.locator(".founder-metric[data-role=admin]").click();
+  await founder.click();
+  assert.equal(await page.locator(".platform-admin-invite").isVisible(), false);
+  const modal = page.locator(".platform-access-dialog");
+  assert.match(await modal.innerText(), /הרשאות מייסד לניהול כל הפלטפורמה/);
+  assert.equal(await modal.locator("select").count(), 0);
+  await modal.locator("[name=email]").fill("New-Founder@example.test");
+  await modal.locator("[name=confirmEmail]").fill("other@example.test");
+  const submit = modal.locator("[type=submit]");
+  assert.equal(await submit.isDisabled(), true);
+  await modal.locator("[name=confirmEmail]").fill("new-founder@example.test");
+  await submit.click();
+  const mfa = page.locator("#mfa-challenge");
+  await mfa.waitFor();
+  assert.equal(founders.length, 0);
+  await mfa.locator("input[name=code]").fill("123456");
+  await mfa.locator("button[type=submit]").click();
+  await modal.getByText(/Gmail קיבל את ההזמנה לשליחה/).waitFor();
+  assert.equal(founders.length, 1);
+  assert.deepEqual(founders[0].data, { email: "new-founder@example.test", role: "admin" });
+  assert.equal(founders[0].language, "he");
+  assert.match(founders[0].key, /^[a-f0-9-]{36}$/);
+  assert.equal(await modal.getByLabel("קישור כניסה לשיתוף").inputValue(), origin + "/dashboard/platform/?lang=he");
+  assert.ok(await submit.isHidden());
+  assert.deepEqual(products, []);
+  assert.deepEqual(errors, []);
+});
+
+test("a Founder invitation cannot turn an existing account into a Founder or report success for an incomplete response", async t => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, errors } = await scenario(browser, admin);
+  t.after(() => context.close());
+  await directory(context);
+  const keys = [];
+  await context.route("**/api/v1/admin/people", route => {
+    keys.push(route.request().headers()["idempotency-key"]);
+    return route.fulfill(keys.length === 1
+      ? { status: 409, json: { error: { code: "PORTAL_ACCESS_EXISTS" } } }
+      : { status: 201, json: { emailStatus: "sent", emailDelivery: true } });
+  });
+  await page.goto(origin + "/dashboard/platform/");
+  await page.locator(".platform-admin-role-select").selectOption("admin");
+  await page.locator(".platform-admin-invite-founder").click();
+  const modal = page.locator(".platform-access-dialog");
+  for (const [address, warning] of [
+    [customer.email, /already registered/],
+    ["second@example.test", /Could not confirm the change/],
+  ]) {
+    await modal.locator("[name=email]").fill(address);
+    await modal.locator("[name=confirmEmail]").fill(address);
+    await modal.locator("[type=submit]").click();
+    await modal.locator(".platform-access-feedback", { hasText: warning }).waitFor();
+    assert.equal(await modal.getByLabel("Sign-in link to share").count(), 0);
+  }
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[0], keys[1]);
+  assert.deepEqual(errors, []);
+});
+
+test("new user email feedback follows the server outcome and keeps a shareable sign-in link", async t => {
+  const { origin, browser } = await startSite(t);
+  const { context, page, errors } = await scenario(browser, admin);
+  t.after(() => context.close());
+  await directory(context);
+  const changes = [];
+  let outcome;
+  await context.route("**/api/v1/platform/directory/access", route => {
+    changes.push({ input: route.request().postDataJSON(), lang: route.request().headers()["accept-language"] });
+    return route.fulfill({ json: {
+      product: "manager", state: "active", emailDelivery: outcome === "sent", emailStatus: outcome,
+    } });
+  });
+  await page.goto(origin + "/dashboard/platform/");
+  for (const [status, expected] of [
+    ["sent", /Gmail accepted/],
+    ["unknown", /unconfirmed/],
+    ["unavailable", /No email was sent/],
+    ["failed", /No email was sent/],
+    ["unchanged", /already active/],
+  ]) {
+    outcome = status;
+    await page.locator(".platform-admin-invite").click();
+    const modal = page.locator(".platform-access-dialog");
+    await modal.locator("[name=email]").fill("person@example.test");
+    await modal.locator("[name=product]").selectOption("manager");
+    await modal.locator("[type=submit]").click();
+    await modal.locator(".platform-access-feedback", { hasText: expected }).waitFor();
+    assert.equal(await modal.getByLabel("Sign-in link to share").inputValue(), origin + "/dashboard/manager/");
+    assert.deepEqual(changes.at(-1), {
+      input: { email: "person@example.test", action: "invite", product: "manager" }, lang: "en",
+    });
+    await modal.locator(".platform-access-cancel").click();
+    await modal.waitFor({ state: "detached" });
+  }
+  assert.equal(changes.length, 5);
+  assert.deepEqual(errors, []);
 });
 
 test("a delayed revenue response cannot overwrite the newest product filter", async (t) => {
@@ -346,10 +467,12 @@ test("incomplete revenue is never shown as a full total and retry keeps the same
   const keys = [];
   await context.route("**/api/v1/platform/directory/access", (route) => {
     keys.push(route.request().headers()["idempotency-key"]);
+    if (keys.length === 2) return route.abort("timedout");
+    if (keys.length === 3) return route.fulfill({ json: { state: "active" } });
     return route.fulfill(
       keys.length === 1
         ? { status: 503, json: { error: { code: "DEPENDENCY_UNAVAILABLE" } } }
-        : { json: { state: "active" } },
+        : { json: { product: "host", state: "active" } },
     );
   });
   await page.goto(origin + "/dashboard/platform/");
@@ -366,14 +489,13 @@ test("incomplete revenue is never shown as a full total and retry keeps the same
   const modal = page.locator(".platform-access-dialog");
   await modal.locator("input[name=email]").fill("new@example.test");
   await modal.locator("select[name=product]").selectOption("host");
-  await modal.locator("button[type=submit]").click();
-  await modal
-    .getByText("The action did not complete. You can try again.", {
-      exact: true,
-    })
-    .waitFor();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await modal.locator("button[type=submit]").click();
+    await modal.getByText("Could not confirm the change. Refresh and check access before trying again.", { exact: true }).waitFor();
+    assert.equal(await modal.getByLabel("Sign-in link to share").count(), 0);
+  }
   await modal.locator("button[type=submit]").click();
   await modal.getByText(/Access is ready/).waitFor();
-  assert.equal(keys.length, 2);
-  assert.equal(keys[0], keys[1]);
+  assert.equal(keys.length, 4);
+  assert.equal(new Set(keys).size, 1);
 });

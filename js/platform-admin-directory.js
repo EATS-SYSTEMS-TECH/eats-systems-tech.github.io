@@ -260,14 +260,10 @@ export function createPlatformAdminDirectory({
           user,
           language,
           ensureRecent,
-          onChanged: (message) => {
-            actionStatus.textContent = message;
-            productCounts = {};
-            void load();
-          },
+          onChanged: changed,
         })
       : null;
-  let invite;
+  let invite, inviteFounder;
   if (actions) {
     invite = element(
       "button",
@@ -278,6 +274,19 @@ export function createPlatformAdminDirectory({
     invite.prepend(directoryIcon("invite"));
     invite.addEventListener("click", () => actions.invite(selectedProduct));
     listToolbar.append(invite);
+    if (ensureRecent) {
+      inviteFounder = element(
+        "button",
+        t("הזמנת מייסד", "Invite a Founder"),
+        "platform-button platform-admin-invite-founder",
+      );
+      inviteFounder.type = "button";
+      inviteFounder.hidden = true;
+      inviteFounder.prepend(directoryIcon("admin"));
+      inviteFounder.addEventListener("click", () => {
+        if (selected === "admin") actions.inviteFounder();
+      });
+    }
   }
   const revenue = element(standalone ? "button" : "section", null, "platform-admin-revenue");
   const revenueValue = element("strong", t("לא זמין", "Unavailable"));
@@ -417,6 +426,7 @@ export function createPlatformAdminDirectory({
     refresh.replaceChildren(directoryIcon("refresh"));
     tools.append(refresh);
     if (invite) tools.append(invite);
+    if (inviteFounder) tools.append(inviteFounder);
     if (organizationActions) tools.append(createOrganization);
     toolbar.append(tabs, tools);
     const finder = element("div", null, "directory-finder");
@@ -1128,7 +1138,8 @@ export function createPlatformAdminDirectory({
       revenue.hidden = organizationView();
       hint.hidden = organizationView() || Boolean(directory && !search.value.trim());
       footnote.hidden = organizationView();
-      if (invite) invite.hidden = organizationView();
+      if (invite) invite.hidden = organizationView() || selected === "admin";
+      if (inviteFounder) inviteFounder.hidden = selected !== "admin";
       if (product === "all" && !organizationView()) void loadFinancials();
       else financialGeneration++;
       next = null;

@@ -4,6 +4,7 @@ import { visibleProductIds } from "./platform-model.js";
 import {
   changePlatformProductAccess,
   getPayAccessOrganizations,
+  invitePlatformFounder,
 } from "./api/index.js";
 
 const node = (tag, text, className) => {
@@ -42,6 +43,10 @@ export function createPlatformAccountActions({
         "הרשאות מנהלים מוגנות. אי אפשר לשנות אותן באמצעות פעולה למסלול יחיד.",
         "Administrator roles are protected from single-product access changes.",
       ),
+      PORTAL_ACCESS_EXISTS: t(
+        "הכתובת כבר רשומה. בדקו את ההרשאות בחשבון הקיים.",
+        "This address is already registered. Review the existing account.",
+      ),
       SELF_ACCESS_PROTECTED: t(
         "אי אפשר לשנות את הגישה של עצמך כאן.",
         "You cannot change your own access here.",
@@ -77,8 +82,32 @@ export function createPlatformAccountActions({
           "The action did not complete. You can try again.",
         ));
 
+  function invitationFeedback(result) {
+    if (result.emailDelivery === true && result.emailStatus === "sent")
+      return t(
+        "הגישה הוגדרה. Gmail קיבל את ההזמנה לשליחה.",
+        "Access is ready. Gmail accepted the invitation for sending.",
+      );
+    if (result.emailStatus === "unchanged")
+      return t(
+        "הגישה כבר פעילה. לא נשלחה הזמנה נוספת.",
+        "Access was already active. No new invitation was sent.",
+      );
+    if (result.emailStatus === "failed" || result.emailStatus === "unavailable"
+      || (result.emailDelivery === false && !result.emailStatus))
+      return t(
+        "הגישה הוגדרה. לא נשלחה הודעת דוא״ל. שתפו את קישור הכניסה עם המשתמש.",
+        "Access is ready. No email was sent. Share the sign-in link.",
+      );
+    return t(
+      "הגישה הוגדרה. אין אישור לשליחת המייל. אפשר לשתף את קישור הכניסה.",
+      "Access is ready. Email status is unconfirmed. You can share the sign-in link.",
+    );
+  }
+
   function open(action, selectedProduct, person) {
     if (closed || dialog) return;
+    const founder = action === "founder";
     const opener = document.activeElement;
     const modal = node("dialog", null, "platform-access-dialog");
     dialog = modal;
@@ -87,22 +116,13 @@ export function createPlatformAccountActions({
       "h2",
       action === "remove"
         ? t("הסרת גישה ממסלול", "Remove product access")
-        : t("הזמנת משתמש", "Invite a person"),
+        : founder
+          ? t("הזמנת מייסד", "Invite a Founder")
+          : t("הזמנת משתמש", "Invite a person"),
     );
     heading.id = "platform-access-dialog-title";
     modal.setAttribute("aria-labelledby", heading.id);
-    const intro = node(
-      "p",
-      action === "remove"
-        ? t(
-            "הגישה למסלול שנבחר תיחסם. החשבון והנתונים יישמרו, והגישה למסלולים האחרים תישאר כפי שהיא.",
-            "Access to the selected product will be blocked. The account and data will be kept, and other products will keep their current access.",
-          )
-        : t(
-            "הגדירו גישת משתמש למסלול ושתפו איתו קישור כניסה. הפעולה אינה שולחת הודעת דוא״ל. ל־Manager ול־Pay נדרש חשבון שכבר נכנס פעם אחת.",
-            "Set up user access and share a sign-in link. This action does not send email. Manager and Pay require an account that has signed in once.",
-          ),
-    );
+    const intro = node("p");
     const email = node("input");
     email.type = "email";
     email.name = "email";
@@ -161,23 +181,36 @@ export function createPlatformAccountActions({
       "button",
       action === "remove"
         ? t("אישור הסרה", "Confirm removal")
-        : t("הגדרת גישה", "Set up access"),
+        : founder ? heading.textContent : t("הגדרת גישה", "Set up access"),
       action === "remove" ? "platform-access-remove" : "platform-access-submit",
     );
     submit.type = "submit";
     const buttons = node("div", null, "platform-access-buttons");
     buttons.append(cancel, submit);
-    form.append(
-      heading,
-      intro,
-      emailLabel,
-      productLabel,
-      payScopeLabel,
-      organizationLabel,
-      scope,
-      feedback,
-      buttons,
-    );
+    form.append(heading, intro, emailLabel);
+    if (founder) {
+      intro.textContent = t(
+        "ההזמנה מעניקה מיד הרשאות מייסד לניהול כל הפלטפורמה, גם אם שליחת המייל נכשלת.",
+        "This immediately grants Founder access to manage the entire platform, even if the email fails.",
+      );
+      const confirm = email.cloneNode();
+      confirm.name = "confirmEmail";
+      const label = node("label", t(
+        "לאישור, הקלידו שוב את כתובת הדוא״ל",
+        "Confirm the email address",
+      ));
+      label.append(confirm);
+      form.append(label);
+      const match = () => {
+        submit.disabled = !email.value.trim()
+          || email.value.trim().toLowerCase() !== confirm.value.trim().toLowerCase();
+      };
+      form.addEventListener("input", match);
+      match();
+    } else {
+      form.append(productLabel, payScopeLabel, organizationLabel);
+    }
+    form.append(scope, feedback, buttons);
     modal.append(form);
     document.body.append(modal);
     let busy = false,
@@ -195,7 +228,8 @@ export function createPlatformAccountActions({
       orgGeneration++;
       modal.remove();
       if (dialog === modal) dialog = null;
-      if (opener?.isConnected) opener.focus();
+      // A native dialog may dispatch close after focus has moved to another tool.
+      if (opener?.isConnected && document.activeElement === document.body) opener.focus();
     });
     modal.addEventListener("cancel", (event) => {
       if (busy) event.preventDefault();
@@ -229,7 +263,10 @@ export function createPlatformAccountActions({
       } else {
         intro.textContent = action === "remove"
           ? t("הגישה למסלול שנבחר תיחסם. החשבון והנתונים יישמרו, והגישה למסלולים האחרים תישאר כפי שהיא.", "Access to the selected product will be blocked. The account and data will be kept, and other products will keep their current access.")
-          : t("הגדירו גישת משתמש ושתפו איתו קישור כניסה. הפעולה אינה שולחת דוא״ל. ל־Manager ול־Pay נדרש חשבון שכבר נכנס פעם אחת.", "Set up user access and share a sign-in link. This action does not send email. Manager and Pay require an account that has signed in once.");
+          : t(
+              "במתן גישה חדשה ננסה לשלוח קישור כניסה במייל. ל־Manager ול־Pay נדרש חשבון שכבר נכנס פעם אחת.",
+              "For new access, we’ll try to email a sign-in link. Manager and Pay require a previous sign-in.",
+            );
       }
       if (action === "remove" && product.value && !personalPay) {
         const address = node("bdi", email.value),
@@ -278,10 +315,12 @@ export function createPlatformAccountActions({
     payScope.addEventListener("change", () => void updateProduct());
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (busy || finished || !form.reportValidity()) return;
-      const input = {
+      if (busy || finished || submit.disabled || !form.reportValidity()) return;
+      const address = email.value.trim().toLowerCase();
+      if (founder && address !== form.elements.confirmEmail.value.trim().toLowerCase()) return;
+      const input = founder ? { email: address } : {
         action,
-        email: email.value.trim().toLowerCase(),
+        email: address,
         product: product.value,
         ...(product.value === "pay" && payScope.value === "personal"
           ? { scope: "personal" }
@@ -302,28 +341,39 @@ export function createPlatformAccountActions({
         "מאמת הרשאה ומעדכן גישה…",
         "Verifying permission and updating access…",
       );
+      let invitationRequested = false;
       try {
         await ensureRecent();
         if (!live()) return;
-        const result = await changePlatformProductAccess(user, input, key);
+        invitationRequested = action === "invite" || founder;
+        const result = founder
+          ? await invitePlatformFounder(user, address, key, language)
+          : await changePlatformProductAccess(user, input, key, language);
         if (!live()) return;
+        if (founder && (result?.access?.role !== "admin" || result.access.status !== "active"
+          || result.access.email !== address))
+          throw new Error("incomplete-founder-response");
+        if (action === "invite" && (result?.state !== "active" || result.product !== input.product))
+          throw new Error("incomplete-invitation-response");
         if (input.scope === "personal" && (result.scope !== "personal"
           || result.product !== "pay" || result.state !== (action === "invite" ? "active" : "blocked"))) {
           throw new Error("incomplete-access-response");
         }
         finished = true;
         busy = false;
-        onChanged(
-          t(
+        const summary = action === "remove"
+          ? t(
             "הגישה עודכנה במסלול שנבחר.",
             "Access was updated for the selected product.",
-          ),
-        );
+          )
+          : invitationFeedback(result);
+        onChanged(summary);
         if (action === "remove") {
           modal.close();
           return;
         }
-        const url = new URL(`/dashboard/${input.product}/${localeQuery(language)}`, location.origin);
+        const destination = founder ? "platform/" : products.includes(input.product) ? `${input.product}/` : "";
+        const url = new URL(`/dashboard/${destination}${localeQuery(language)}`, location.origin);
         const link = node("input");
         link.value = url.href;
         link.readOnly = true;
@@ -342,16 +392,24 @@ export function createPlatformAccountActions({
             link.select();
           }
         });
-        feedback.textContent = t(
-          "הגישה הוגדרה. שתפו את קישור הכניסה עם המשתמש; לא נשלחה הודעת דוא״ל.",
-          "Access is ready. Share the sign-in link with this person; no email was sent.",
-        );
+        feedback.textContent = summary;
+        intro.hidden = true;
         scope.replaceChildren(link, copy);
         submit.hidden = true;
         cancel.textContent = t("סגירה", "Close");
         cancel.focus();
       } catch (error) {
-        if (live()) feedback.textContent = message(error);
+        if (!live()) return;
+        // The access transaction may have committed before the response was lost.
+        // A retry with the same input reuses the original idempotency key.
+        const uncertain = invitationRequested &&
+          (!error?.status || error.status === 408 || error.status >= 500);
+        feedback.textContent = uncertain
+          ? t(
+              "לא ניתן לאשר אם הגישה הוגדרה. רעננו ובדקו את ההרשאות לפני ניסיון נוסף.",
+              "Could not confirm the change. Refresh and check access before trying again.",
+            )
+          : message(error);
       } finally {
         busy = false;
         if (live()) {
@@ -363,10 +421,13 @@ export function createPlatformAccountActions({
       }
     });
     modal.showModal();
-    void updateProduct();
+    if (!founder) void updateProduct();
     (person ? product : email).focus();
   }
   return {
+    inviteFounder() {
+      open("founder");
+    },
     invite(product, person) {
       open("invite", product, person);
     },

@@ -3,7 +3,7 @@ export { getProfile } from "./auth/get-profile.js";
 export { getPlatformProfile } from "./auth/get-platform-profile.js";
 export { getProfileIllustration, setProfileIllustration } from "./auth/profile-illustration.js";
 export { portalLogin } from "./auth/portal-login.js";
-export { deletePlatformOrganization, createPlatformOrganization, getPlatformOrganizationOverview, getPlatformDirectory, getPlatformDirectoryFinancials, getPayAccessOrganizations, changePlatformProductAccess } from "./auth/platform-directory.js";
+export { deletePlatformOrganization, createPlatformOrganization, getPlatformOrganizationOverview, getPlatformDirectory, getPlatformDirectoryFinancials, getPayAccessOrganizations, changePlatformProductAccess, invitePlatformFounder } from "./auth/platform-directory.js";
 export { managerRequest } from "./manager.js";
 export { payRequest, getPayPoint } from "./pay.js";
 export { getAccountDeletion, deleteAccount } from "./auth/account-deletion.js";
