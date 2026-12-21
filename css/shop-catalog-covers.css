@@ -1,9 +1,74 @@
+.shop-catalog-meta {
+  margin-block-end: 36px;
+}
+
+/* Leave room above the second row when three sizes wrap onto two rows. */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .shop-grid {
+    row-gap: 36px;
+  }
+}
+
+.shop-product-card {
+  position: relative;
+  container-type: inline-size;
+  overflow: visible;
+}
+
 .shop-product-card--line .shop-product-card__media {
   box-sizing: content-box;
   aspect-ratio: 1683 / 934;
   container-type: inline-size;
+  border-radius: 23px 23px 0 0;
   background: #f7efe6;
   touch-action: pan-y pinch-zoom;
+}
+
+/* The cover title stays on the left in every language. Keep the ribbon
+   on the right and above the title even on the narrowest cards. */
+.shop-product-card .shop-sold-out {
+  --ribbon-overlap: min(13px, 3cqw);
+  position: absolute;
+  z-index: 3;
+  top: var(--ribbon-overlap);
+  right: min(22px, 6cqw);
+  transform: translateY(-100%);
+  min-height: 32px;
+  max-width: calc(100% - 44px);
+  padding: 4px 17px 4px 22px;
+  background: none;
+  color: #fff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  filter: drop-shadow(0 3px 3px rgb(119 20 40 / 15%));
+  pointer-events: none;
+}
+
+.shop-product-card .shop-sold-out::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -6px;
+  bottom: calc(var(--ribbon-overlap) + 1px);
+  width: 12px;
+  border-radius: 0 12px 0 0;
+  background: #8e112b;
+}
+
+.shop-product-card .shop-sold-out::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0 7px 6px 0;
+  background: linear-gradient(112deg, #e33342, #c21734);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
+}
+
+/* Align the details link with its neighbours when the cart button is hidden. */
+.shop-product-card .shop-actions {
+  min-height: 52px;
 }
 
 .shop-blue-cover {

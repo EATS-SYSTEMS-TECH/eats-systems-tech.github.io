@@ -81,6 +81,17 @@ async function assertSharedCatalog(page, locale, width, product) {
   if (!product) {
     assert.deepEqual(await content.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
       [...soldOutProducts], "Only L models and Roller shutter S and M are sold out");
+    const misplaced = await stock.evaluateAll((labels) => labels.flatMap((label) => {
+      const card = label.closest(".shop-product-card");
+      const box = card.getBoundingClientRect();
+      const ribbon = label.getBoundingClientRect();
+      const title = card.querySelector(".shop-blue-cover__title").getBoundingClientRect();
+      const fits = getComputedStyle(card).overflowY === "visible"
+        && ribbon.top < box.top && ribbon.bottom > box.top && ribbon.bottom <= title.top
+        && ribbon.left >= box.left && ribbon.right <= box.right && box.right - ribbon.right <= 24;
+      return fits ? [] : [card.dataset.product];
+    }));
+    assert.deepEqual(misplaced, [], `${locale} at ${width}px: sold-out ribbons straddle the top right edge above the title`);
   }
   assert.equal(await page.locator(".shop-waitlist, .shop-stock").count(), 0, "No waitlist: orders go to WhatsApp");
   assert.equal(await page.locator(".shop-business-card").count(), product ? 0 : hostHidden ? 1 : 2, "The catalog presents the visible subscriptions");
