@@ -256,7 +256,7 @@ export function updateSharedHeader($, data, locale, key) {
   for (const [selector, value] of [['.site-account__label', account.signedInAs], ['[data-account-dashboard]', account.dashboard], ['[data-account-sign-out]', account.signOut]]) setLocalizedText($, $(selector), value, locale);
   $('[data-account-dashboard]').attr('href', locale === 'en' || !translatedCart && locale !== 'he' ? '/dashboard/' : `/dashboard/?lang=${locale}`);
   const hebrew = locale === 'he';
-  const cart = translatedCart?.cart ?? (hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'אשמח לשמוע פרטים ב־WhatsApp', 'פרטי העגלה יישלחו כהודעה ל־WhatsApp Business שלנו, והצוות ימשיך איתכם את ההזמנה.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', "I'd like to hear more on WhatsApp", 'Your cart is sent as a message to our WhatsApp Business, and our team continues your order there.', 'Confirmed with our team']);
+  const cart = translatedCart?.cart ?? (hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'להזמנה', 'בעמוד ההזמנה תבדקו את הסל, תשאירו פרטים ותמשיכו ל־WhatsApp.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', 'Continue to order', 'On the order page, review your cart, add your details and continue to WhatsApp.', 'Confirmed with our team']);
   $('.site-cart__trigger').attr('aria-label', cart[0]);
   $('#site-cart-title').text(cart[1]); $('.site-cart__close').attr('aria-label', cart[2]);
   ['.site-cart__empty', '.site-cart__subtotal span', '.site-cart__checkout', '.site-cart__note'].forEach((selector, index) => $(selector).text(cart[index + 3])); $('.site-cart__subtotal strong').text(cart[7]);
@@ -267,7 +267,9 @@ export function updateSharedHeader($, data, locale, key) {
     ...(translatedCart ? { runtime: translatedCart.runtime } : {}),
   }));
   if (!hebrew && !translatedCart) $('.site-cart__drawer').attr('lang', 'en');
-  const cartVersion = '20261221shipping1';
+  // The order button leads to the order page of the page's language (js/shop-order.js).
+  $('.site-cart__drawer').attr('data-order-href', locale === 'en' ? '/shop/order/' : `/${locale.toLowerCase()}/shop/order/`);
+  const cartVersion = '20261221order1';
   $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=${cartVersion}">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);

@@ -1,14 +1,11 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
-// Products are not on sale yet: the cart is sent as a WhatsApp message to the
-// WIFIGATE WhatsApp Business account asking for details. No online payment.
-// Availability is live when founders configured the inventory (shop-stock.js);
-// checkout then records the order first and adds its number to the message.
+// Products are not on sale yet. The drawer's order button leads to the order
+// page (/shop/order/, js/shop-order.js), where the customer reviews the cart,
+// adds delivery details and continues to WhatsApp. No online payment.
+// Availability is live when founders configured the inventory (shop-stock.js).
 import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261219lines1";
-import { STOCK_EVENT, canRecordOrders, canRecordShipping, fetchAvailability, isSoldOut, liveSoldOut, markSoldOut, maxQuantity, newOrderId, recordShopOrder, warmOrderIntegrity } from "./shop-stock.js?v=20261221shipping1";
+import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261221shipping1";
 
-// The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
-// number link can carry the prefilled cart text.
-const WHATSAPP_BUSINESS = "972553092029";
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 
@@ -22,11 +19,6 @@ if (trigger && drawer && backdrop) {
   const list = drawer.querySelector(".site-cart__items");
   const empty = drawer.querySelector(".site-cart__empty");
   const checkout = drawer.querySelector(".site-cart__checkout");
-  const title = drawer.querySelector("#site-cart-title");
-  const note = drawer.querySelector(".site-cart__note");
-  const cartTitle = title.textContent;
-  const cartNote = note.textContent;
-  const cartButton = checkout.textContent;
   const copy = JSON.parse(drawer.dataset.cartCopy || "{}");
   const isHebrew = document.documentElement.lang === "he";
   const text = copy.runtime ?? (isHebrew
@@ -38,11 +30,10 @@ if (trigger && drawer && backdrop) {
   const soldOutNow = text.soldOutNow ?? (isHebrew
     ? "חלק מהפריטים בסל אזלו הרגע מהמלאי. כדאי לעבור על הסל ולנסות שוב."
     : "Some items in your cart have just sold out. Please review your cart and try again.");
-  // Announces checkout problems politely inside the drawer. The live region
-  // stays rendered; only its text changes (CSS hides it while empty).
-  const status = Object.assign(document.createElement("p"), { className: "site-cart__status" });
-  status.setAttribute("role", "status");
-  checkout.before(status);
+  // The order page of this page's language; the builder sets it on the drawer.
+  const pageLanguage = document.documentElement.lang.toLowerCase();
+  const orderHref = drawer.dataset.orderHref || (pageLanguage === "en" || !pageLanguage ? "/shop/order/" : `/${pageLanguage}/shop/order/`);
+  const onOrderPage = () => location.pathname === new URL(orderHref, location.href).pathname;
   // Future hardware leaves the cookie only when live stock says it is sold out;
   // without live data it stays saved and is shown as sold out.
   const cartOptions = { drop: (product) => Boolean(product.futureHardware) && liveSoldOut(product.id) };
@@ -51,12 +42,8 @@ if (trigger && drawer && backdrop) {
   // The cookie is the source of truth; memory keeps the cart usable when cookies are blocked.
   let items = readCart(undefined, cartOptions);
   let focusBeforeOpen = null;
+  // While the order page sends an order, the cart stays as it was sent.
   let ordering = false;
-  let checking = false;
-  let loadingForm = false;
-  let delivery = null;
-  // A retry of the same cart reuses its order number (the API is idempotent).
-  let lastOrder = null;
   // What the item list shows, so stock updates rebuild it only on a change.
   let listKey = null;
 
@@ -72,41 +59,12 @@ if (trigger && drawer && backdrop) {
 
   function getItems() { return items.map((item) => ({ ...item })); }
   function orderableItems() { return items.filter(({ productId }) => !isSoldOut(productId)); }
-  function needsShipping() {
-    return canRecordShipping() && orderableItems().some(({ productId }) => cartProduct(productId).kind === "controller");
-  }
 
-  async function loadDelivery() {
-    loadingForm = true;
-    try {
-      const { createShippingForm } = await import("./shop-shipping.js?v=20261221shipping1");
-      delivery = createShippingForm({
-        language: drawer.lang || document.documentElement.lang, cartTitle,
-        onBack: () => showDelivery(false), onSubmit: sendOrder,
-      });
-      list.after(delivery.form);
-      render();
-    } catch {
-      // Never silently bypass a required shipping step if its assets are unavailable.
-      showStatus(isHebrew ? "לא ניתן לטעון את פרטי המשלוח. רעננו את הדף ונסו שוב." : "Cannot load shipping details. Reload the page and try again.");
-    } finally {
-      loadingForm = false;
-    }
-  }
-
-  function showDelivery(visible) {
-    delivery.form.hidden = !visible;
-    list.hidden = visible || !items.length;
-    title.textContent = visible ? delivery.text.title : cartTitle;
-    note.textContent = visible ? delivery.text.privacy : cartNote;
-    drawer.classList.toggle("site-cart__drawer--shipping", visible);
-    checkout.type = visible ? "submit" : "button";
-    if (visible) checkout.setAttribute("form", delivery.form.id);
-    else checkout.removeAttribute("form");
-    checkout.textContent = visible ? delivery.text.confirm : needsShipping() ? delivery.text.title : cartButton;
-    showStatus("");
-    list.parentElement.scrollTop = 0;
-    if (!drawer.hidden) (visible ? delivery.form.elements.firstName : checkout.disabled ? closeButton : checkout).focus({ preventScroll: true });
+  // The order page holds the cart while an order is on its way.
+  function hold(active) {
+    ordering = Boolean(active);
+    list.inert = ordering;
+    render();
   }
 
   function addItem({ productId, quantity = 1 } = {}) {
@@ -146,19 +104,9 @@ if (trigger && drawer && backdrop) {
     badge.textContent = count > 99 ? "99+" : String(count);
     trigger.setAttribute("aria-label", count ? `${copy.trigger}, ${count} ${text.items}` : copy.trigger);
     empty.hidden = items.length > 0;
-    const shipping = needsShipping();
-    if (shipping && !drawer.hidden && !delivery && !loadingForm) void loadDelivery();
-    checkout.disabled = checking || ordering || !orderableItems().length || (shipping && !delivery);
+    checkout.disabled = ordering || !orderableItems().length;
+    list.hidden = items.length === 0;
     const key = JSON.stringify(items.map(({ productId, quantity }) => [productId, quantity, isSoldOut(productId), maxQuantity(productId)]));
-    // A changed cart must be reviewed before its shipping details can be submitted.
-    if (delivery && !delivery.form.hidden && (key !== listKey || !shipping)) showDelivery(false);
-    const filling = delivery && !delivery.form.hidden;
-    list.hidden = items.length === 0 || filling;
-    if (!filling) checkout.textContent = shipping && delivery ? delivery.text.title : cartButton;
-    if (!items.length) {
-      delivery?.form.reset();
-      if (!ordering) lastOrder = null;
-    }
     if (key === listKey) return;
     listKey = key;
     // Keep keyboard users on the same control when the list is rebuilt.
@@ -244,100 +192,9 @@ if (trigger && drawer && backdrop) {
     }
   }
 
-  // The order number appears only when the API recorded the order, so the
-  // team can match the chat to the pending order.
-  function whatsappMessage(orderable, orderId) {
-    const lines = orderable.map(({ productId, quantity }) => {
-      const product = cartProduct(productId);
-      if (product.kind === "subscription") return `• ${product.name} (${text.subscription})`;
-      const rf = product.rf ? ` (* ${remoteNote})` : "";
-      return `• ${product.name}${product.rf ? " *" : ""} × ${quantity} ${text.units}${rf}`;
-    });
-    return [text.greeting, ...lines, ...(orderId ? [`${orderNumber}: ${orderId}`] : [])].join("\n");
-  }
-
-  function showStatus(message) {
-    if (status.textContent !== message) status.textContent = message;
-  }
-
-  const whatsappUrl = (orderable, orderId) => `https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(whatsappMessage(orderable, orderId))}`;
-
-  // Keep only a fingerprint on the secure storefront, so a lost response
-  // can be retried after closing the drawer without retaining an address.
-  async function orderSignature(orderable, shipping) {
-    const request = JSON.stringify([orderable, shipping]);
-    if (!shipping || !crypto.subtle) return request;
-    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(request));
-    return new Uint8Array(hash).join(".");
-  }
-
-  async function sendOrder(shipping) {
-    const orderable = orderableItems();
-    if (!orderable.length || ordering || checking || Boolean(shipping) !== needsShipping()) return;
-    // Where the order API has not answered (not deployed, offline, not checked
-    // yet) checkout is the plain WhatsApp link: no Firebase, no blank tab.
-    if (!canRecordOrders()) {
-      window.open(whatsappUrl(orderable), "_blank", "noopener");
-      return;
-    }
-    // Open the WhatsApp tab within the click, before any network wait, so
-    // pop-up blockers allow it; it is pointed at WhatsApp once the order is in.
-    const popup = window.open("", "_blank");
-    if (popup) popup.opener = null;
-    ordering = true;
-    list.inert = true;
-    if (shipping) delivery.form.inert = true;
-    checkout.disabled = true;
-    checkout.setAttribute("aria-busy", "true");
-    showStatus("");
-    const signature = await orderSignature(orderable, shipping);
-    if (lastOrder?.signature !== signature) lastOrder = { signature, id: newOrderId() };
-    const result = await recordShopOrder({
-      orderId: lastOrder.id,
-      items: orderable.map(({ productId, quantity }) => ({ product: productId, quantity })),
-      language: document.documentElement.lang,
-      shipping,
-    });
-    if (result.soldOut) {
-      // Nothing was ordered: keep the cart and show what is left.
-      popup?.close();
-      // Products share board pools, so a refreshed per-product maximum may
-      // still look available: mark the refused products after the refresh.
-      await fetchAvailability({ force: true });
-      markSoldOut(result.soldOut);
-    }
-    ordering = false;
-    list.inert = false;
-    if (shipping) delivery.form.inert = false;
-    checkout.removeAttribute("aria-busy");
-    if (result.soldOut) {
-      // Fewer units left than the cart holds: keep what can still be ordered.
-      save(items.map((item) => (isSoldOut(item.productId) ? item : { ...item, quantity: Math.min(item.quantity, maxQuantity(item.productId)) })));
-      showStatus(soldOutNow);
-      return;
-    }
-    // Without confirmation, the founders may not have received this shipment.
-    // Keep the entered fields and order number for an idempotent retry.
-    if (shipping && !result.order) {
-      popup?.close();
-      render();
-      showStatus(delivery.text.error);
-      return;
-    }
-    const url = whatsappUrl(orderable, result.order?.id);
-    if (popup && !popup.closed) popup.location.href = url;
-    else window.open(url, "_blank", "noopener");
-    if (result.order) { lastOrder = null; clear(); }
-    else render();
-  }
-
   function closeCart() {
     if (drawer.hidden) return;
     drawer.hidden = true;
-    if (delivery) {
-      showDelivery(false);
-      delivery.form.reset();
-    }
     backdrop.hidden = true;
     document.body.classList.remove("site-cart-open");
     trigger.setAttribute("aria-expanded", "false");
@@ -347,12 +204,8 @@ if (trigger && drawer && backdrop) {
 
   function openCart() {
     focusBeforeOpen = document.activeElement;
-    showStatus("");
-    // The availability response also selects the checkout contract. Wait on
-    // non-shop pages too, where opening the drawer starts the first request.
-    checking = true;
+    // Opening the drawer starts the first availability request on other pages.
     fetchAvailability().then(() => {
-      checking = false;
       render();
       warmOrderIntegrity();
     });
@@ -378,10 +231,12 @@ if (trigger && drawer && backdrop) {
   closeButton.addEventListener("click", closeCart);
   backdrop.addEventListener("click", closeCart);
   checkout.addEventListener("click", (event) => {
-    if (checkout.type === "submit") return; // Native form submission also handles Enter.
     event.preventDefault();
-    if (needsShipping()) showDelivery(true);
-    else void sendOrder();
+    if (checkout.disabled) return;
+    if (!onOrderPage()) { location.assign(orderHref); return; }
+    // Already on the order page: return to it.
+    closeCart();
+    window.dispatchEvent(new CustomEvent("wifigate:order-focus"));
   });
   document.addEventListener("keydown", (event) => {
     if (drawer.hidden) return;
@@ -412,6 +267,9 @@ if (trigger && drawer && backdrop) {
     render();
   });
   if (document.body.classList.contains("shop-page")) fetchAvailability();
-  window.WIFIGATE_CART = Object.freeze({ addItem, setQuantity, clear, getItems, products: CART_CATALOG, open: openCart, close: closeCart });
+  // The order page reads the cart's runtime copy for its summary and WhatsApp message.
+  const runtimeText = Object.freeze({ ...text, rfNote: remoteNote, soldOut: outOfStock, orderNumber, soldOutNow });
+  window.WIFIGATE_CART = Object.freeze({ addItem, setQuantity, clear, getItems, hold, text: runtimeText, products: CART_CATALOG, open: openCart, close: closeCart });
+  window.dispatchEvent(new CustomEvent("wifigate:cart-ready"));
   render();
 }

@@ -43,8 +43,6 @@ body.site-cart-open { overflow: hidden; }
 .site-cart__checkout { display: block; width: 100%; min-height: 3rem; border: 0; border-radius: 5px; background: #151515; color: #fff; font-weight: 700; }
 .site-cart__checkout:disabled { cursor: not-allowed; opacity: .64; }
 .site-cart__note { margin: .8rem 0 0; color: #697586; font-size: .8rem; text-align: center; }
-.site-cart__status { margin: 0 0 .8rem; padding: .65rem .8rem; border-radius: 5px; background: #fff0ef; color: #96281e; font-size: .85rem; line-height: 1.5; }
-.site-cart__status:empty { display: none; }
 .site-cart__kind { display: inline-block; margin-bottom: .35rem; padding: .15rem .55rem; border-radius: 999px; background: #f1f3f5; color: #475467; font-size: .7rem; font-weight: 700; letter-spacing: .04em; }
 .site-cart__kind--subscription { background: #eef4ff; color: #0b63ff; }
 .site-cart__item-note { display: block; margin-bottom: .55rem; color: #637080; font-size: .8rem; }
@@ -64,84 +62,3 @@ html[dir="rtl"] .site-cart__drawer:not([lang="en"]) .site-cart__item-name { text
 .site-cart__tile--wifigate-roller-shutter { background: #eef0f2; color: #1f2937; }
 .site-cart__tile--wifigate-roller-shutter b { font-size: .78rem; }
 
-/* The delivery step shares the drawer's scrollable body and sticky actions. */
-.site-cart__drawer--shipping .site-cart__body { padding-block-start: .65rem; overscroll-behavior: contain; }
-.site-cart__drawer--shipping .site-cart__footer { padding-block: 1rem max(1rem, env(safe-area-inset-bottom)); }
-.site-cart__drawer--shipping .site-cart__checkout { padding: .75rem 1rem; line-height: 1.4; border-radius: 10px; }
-.site-cart__drawer--shipping .site-cart__note { color: #515e6b; line-height: 1.5; }
-.site-cart__shipping[hidden] { display: none; }
-.site-cart__back {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  min-height: 44px;
-  margin-block-end: .5rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #0a58c4;
-  font: inherit;
-  font-size: .9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.site-cart__back::before {
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  border-inline-start: 2px solid;
-  border-block-end: 2px solid;
-  transform: rotate(45deg);
-}
-.site-cart__back:dir(rtl)::before { transform: rotate(-45deg); }
-.site-cart__shipping fieldset {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: .9rem .75rem;
-  min-width: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.site-cart__shipping fieldset + fieldset { margin-block-start: 1.65rem; }
-.site-cart__shipping legend {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  margin-block-end: .9rem;
-  padding: 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-.site-cart__shipping legend::before { content: ""; width: 4px; height: 1.1rem; transform: skew(-14deg); background: #146bff; }
-.site-cart__shipping label { display: grid; grid-column: 1 / -1; gap: .35rem; min-width: 0; color: #303944; font-size: .88rem; font-weight: 600; line-height: 1.4; }
-.site-cart__shipping .site-cart__half { grid-column: auto; }
-.site-cart__shipping label small { color: #627080; font-size: .8rem; font-weight: 400; }
-.site-cart__shipping :is(input, select, textarea) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: .65rem .75rem;
-  border: 1px solid #b7c1cd;
-  border-radius: 8px;
-  background: #fff;
-  color: #101820;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 400;
-  scroll-margin-block: 2rem;
-}
-.site-cart__shipping textarea { resize: vertical; min-height: 4.5rem; }
-.site-cart__shipping :is(input, select, textarea):focus { outline: 2px solid #146bff; outline-offset: 1px; }
-.site-cart__shipping :user-invalid { border-color: #b42318; }
-@media (max-width: 360px) {
-  .site-cart__drawer--shipping :is(.site-cart__body, .site-cart__footer, .site-cart__heading) { padding-inline: 1rem; }
-  .site-cart__shipping .site-cart__half { grid-column: 1 / -1; }
-}
-/* Keep fields reachable on short screens and with the keyboard visible. */
-@media (max-height: 550px) {
-  .site-cart__drawer--shipping { overflow-y: auto; }
-  .site-cart__drawer--shipping .site-cart__body { flex: none; overflow: visible; }
-}

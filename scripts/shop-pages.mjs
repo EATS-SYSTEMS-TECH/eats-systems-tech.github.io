@@ -6,6 +6,8 @@
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
+import { ORDER_COPY, orderCopy } from "../js/shop-order-copy.js";
+import { orderArtwork } from "./shop-order-art.mjs";
 import translations from "./shop-copy.json" with { type: "json" };
 
 const showHostInShop = !isPageHidden("wifigate-host");
@@ -71,6 +73,10 @@ export const SHOP_PRODUCTS = [
 ];
 
 export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) => `shop/${slug}`)];
+
+// The order page: the cart drawer's order button leads here (js/shop-order.js).
+// It depends on the visitor's cart, so it is not indexed or listed in the sitemap.
+export const SHOP_ORDER_PAGE_KEY = "shop/order";
 
 // The former generic product page; it now forwards to the shop in every language.
 export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
@@ -651,4 +657,89 @@ export function getShopPageContent(locale, productId = null) {
         ${renderViewer(product, copy, 3)}
       </article>`,
   };
+}
+
+const ORDER_STEP_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+
+/** The order page shell; js/shop-order.js fills it from the visitor's cart. */
+// The introduction's h1 is hidden with an empty cart or a received order;
+// those states bring their own h1, so one page heading is always exposed.
+export function getShopOrderPageContent(locale) {
+  const copy = shopCopy(locale), order = orderCopy(locale);
+  const shopHref = localePath(locale, "shop");
+  const runtime = escapeHtml(JSON.stringify({ directButton: order.directButton, allSoldOut: order.allSoldOut, loadError: order.loadError }));
+  const steps = order.steps.map((label, index) => `<li${index === 0 ? ' class="is-done"' : ""}${index === 1 ? ' aria-current="step"' : ""}><span class="shop-order__step-mark" aria-hidden="true"><span>${index + 1}</span>${ORDER_STEP_ICON}</span><span class="shop-order__step-label"${label === "WhatsApp" ? ' dir="ltr"' : ""}>${escapeHtml(label)}</span></li>`).join("");
+  const breadcrumb = `<nav class="shop-breadcrumb" aria-label="${escapeHtml(copy.breadcrumb || (locale === "he" ? "מיקום באתר" : "Breadcrumb"))}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li><a href="${shopHref}">${copy.shop}</a></li><li><span aria-current="page">${escapeHtml(order.crumb)}</span></li></ol></nav>`;
+  return {
+    title: `${order.title} | ${copy.productTitle || (locale === "he" ? "החנות של WIFIGATE" : "WIFIGATE Shop")}`,
+    description: order.description,
+    contentLang: locale,
+    breadcrumbs: [copy.home, copy.shop, order.crumb],
+    main: `${breadcrumb}
+      <div class="shop-order" data-order-copy="${runtime}">
+        <header class="shop-order__hero">
+          <div class="shop-order__intro">
+            <p class="shop-eyebrow">${escapeHtml(order.eyebrow)}</p>
+            <h1>${escapeHtml(order.heading)}</h1>
+            <p class="shop-order__lead">${escapeHtml(order.intro)}</p>
+            <ol class="shop-order__steps" aria-label="${escapeHtml(order.stepsLabel)}">${steps}</ol>
+          </div>
+          <div class="shop-order__art">${orderArtwork()}</div>
+        </header>
+        <p class="shop-order__loading" role="status">${escapeHtml(order.loading)}</p>
+        <noscript><p class="shop-order__noscript">${escapeHtml(order.noscript)}</p></noscript>
+        <div class="shop-order__layout" hidden>
+          <section class="shop-order__summary" aria-labelledby="shop-order-summary-title">
+            <div class="shop-order__summary-head">
+              <h2 id="shop-order-summary-title">${escapeHtml(order.summaryTitle)}</h2>
+              <span class="shop-order__count"></span>
+            </div>
+            <ul class="shop-order__items"></ul>
+            <div class="shop-order__price"></div>
+            <button class="shop-order__edit" type="button">${escapeHtml(order.editCart)}</button>
+          </section>
+          <section class="shop-order__details" aria-labelledby="shop-order-details-title">
+            <h2 id="shop-order-details-title">${escapeHtml(order.detailsTitle)}</h2>
+            <p class="shop-order__direct" hidden>${escapeHtml(order.directText)}</p>
+            <div class="shop-order__form" hidden></div>
+            <p class="shop-order__status" role="status"></p>
+            <button class="shop-order__submit" type="button" disabled>${escapeHtml(order.directButton)}</button>
+            <p class="shop-order__privacy" hidden></p>
+          </section>
+        </div>
+        <section class="shop-order__empty" aria-labelledby="shop-order-empty-title" hidden>
+          <div class="shop-order__done-art">${orderArtwork()}</div>
+          <h1 id="shop-order-empty-title">${escapeHtml(order.emptyTitle)}</h1>
+          <p>${escapeHtml(order.emptyText)}</p>
+          <a class="shop-order__button" href="${shopHref}">${escapeHtml(order.backToShop)}</a>
+        </section>
+        <section class="shop-order__done" aria-labelledby="shop-order-done-title" tabindex="-1" hidden>
+          <div class="shop-order__done-art">${orderArtwork({ done: true })}</div>
+          <h1 id="shop-order-done-title">${escapeHtml(order.doneTitle)}</h1>
+          <p>${escapeHtml(order.doneText)}</p>
+          <p class="shop-order__number" dir="auto"></p>
+          <div class="shop-order__done-actions">
+            <a class="shop-order__button shop-order__whatsapp" href="https://wa.me/972553092029" target="_blank" rel="noopener">${escapeHtml(order.doneWhatsapp)}</a>
+            <a class="shop-order__button shop-order__button--quiet" href="${shopHref}">${escapeHtml(order.backToShop)}</a>
+          </div>
+        </section>
+      </div>`,
+  };
+}
+
+/** Every site language needs the complete order page copy. */
+export function validateShopOrderLocales(locales) {
+  const problems = [];
+  for (const locale of locales) {
+    const entry = ORDER_COPY[locale];
+    if (!entry) { problems.push(locale); continue; }
+    for (const [key, source] of Object.entries(ORDER_COPY.en)) {
+      const value = entry[key];
+      const valid = Array.isArray(source)
+        ? Array.isArray(value) && value.length === source.length && value.every((item) => typeof item === "string" && item.trim())
+        : typeof value === "string" && value.trim();
+      if (!valid || (locale !== "he" && JSON.stringify(value).match(/[\u0590-\u05ff]/u))) problems.push(`${locale}.${key}`);
+    }
+  }
+  if (problems.length) throw new Error(`Missing or invalid order page copy: ${problems.join(", ")}`);
 }

@@ -17,7 +17,7 @@ import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailS
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
 import { wifigateLinkLocales, invitationCopyErrors } from './wifigate-link-locales.mjs';
-import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, getShopPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales } from './shop-pages.mjs';
+import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, SHOP_ORDER_PAGE_KEY, getShopPageContent, getShopOrderPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales, validateShopOrderLocales } from './shop-pages.mjs';
 import { BRAND_ID, ORGANIZATION_ID, SHARE_IMAGE, setPageMeta, webPageNode, breadcrumbNode, faqNode } from './seo.mjs';
 import { readSceneManifest, applyHomeSceneMedia, applyNicheSceneMedia } from './scene-media.mjs';
 import { readLineHeroFrames } from './line-hero-frames.mjs';
@@ -467,6 +467,29 @@ async function buildShopPages(homeData) {
       graph: [webPageNode({ url, title: content.title, description: content.description, locale: content.contentLang, image, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
   }
+  // The order page follows the visitor's cart: noindex and outside the sitemap.
+  const [orderStylesheet, orderScript] = await Promise.all(['css/shop-order.css', 'js/shop-order.js'].map(async file => {
+    const source = await fs.readFile(path.join(repoRoot, file), 'utf8');
+    return `../${file}?v=${createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12)}`;
+  }));
+  for (const { code: locale } of homeData.localeOptions) {
+    const key = SHOP_ORDER_PAGE_KEY, $ = cheerio.load(source, { decodeEntities: false }), content = getShopOrderPageContent(locale);
+    const direction = isRtl(content.contentLang) ? 'rtl' : 'ltr';
+    $('body').addClass('shop-order-page');
+    $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
+    $('.shop-main').attr({ lang: content.contentLang, dir: direction });
+    $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet).after(`\n  <link rel="stylesheet" href="${orderStylesheet}">`);
+    // The catalog script drives product cards and galleries; the order page has neither.
+    $('head > script[src*="/js/shop-page.js"]').replaceWith(`<script type="module" src="${orderScript}"></script>`);
+    setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
+    updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
+    const url = buildPageUrl(locale, key);
+    const crumbs = [{ name: content.breadcrumbs[0], url: buildPageUrl(locale) }, { name: content.breadcrumbs[1], url: buildPageUrl(locale, 'shop') }, { name: content.breadcrumbs[2], url }];
+    setPageMeta($, { url, title: content.title, description: content.description, locale, robots: 'noindex, follow',
+      alternates: alternatesFor(homeData.localeOptions, key),
+      graph: [webPageNode({ url, title: content.title, description: content.description, locale, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
+    await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
+  }
   // Retired product pages forward to the shop in the same language and leave the sitemap.
   for (const { code: locale } of homeData.localeOptions) for (const key of RETIRED_SHOP_PAGE_KEYS) {
     await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, 'shop'), buildPageUrl(locale, 'shop')));
@@ -486,7 +509,7 @@ async function main() {
   for (const locale of codes) {
     if (!securityProofCopy(SECURITY_PROOF_PAGE_KEY, locale)) throw Error(`Missing security proof copy: ${locale}`);
   }
-  validateShopLocales(codes);
+  validateShopLocales(codes); validateShopOrderLocales(codes);
   const entries = await buildHomePages(homeData);
   if (process.argv.includes('--scene-media-only')) { await buildNichePages(homeData); return; }
   entries.push(...await buildShopPages(homeData));

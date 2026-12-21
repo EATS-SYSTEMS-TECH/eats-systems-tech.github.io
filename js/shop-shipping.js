@@ -21,18 +21,14 @@ function countrySelect(language) {
   return select;
 }
 
-// Only the open cart owns these values. Never put them in the cart cookie,
-// analytics events or the WhatsApp URL.
-export function createShippingForm({ language, cartTitle, onBack, onSubmit }) {
+// The delivery form of the order page (js/shop-order.js). Only the open page
+// owns these values. Never put them in the cart cookie, analytics events or the
+// WhatsApp URL.
+export function createShippingForm({ language, onSubmit }) {
   const text = shippingCopy(language);
   const form = Object.assign(document.createElement("form"), {
-    className: "site-cart__shipping", id: "site-cart-shipping", method: "post", noValidate: true, hidden: true,
+    className: "shop-order-form", id: "shop-order-form", method: "post", noValidate: true,
   });
-  const back = Object.assign(document.createElement("button"), {
-    className: "site-cart__back", type: "button", textContent: cartTitle,
-  });
-  back.addEventListener("click", onBack);
-  form.append(back);
 
   function group(title) {
     const fieldset = document.createElement("fieldset");
@@ -43,7 +39,7 @@ export function createShippingForm({ language, cartTitle, onBack, onSubmit }) {
 
   function field(parent, name, autocomplete, maxLength, { optional = false, half = false, type = "text" } = {}) {
     const label = document.createElement("label");
-    if (half) label.className = "site-cart__half";
+    if (half) label.className = "shop-order-form__half";
     const caption = Object.assign(document.createElement("span"), { textContent: text[name] });
     if (optional) caption.append(Object.assign(document.createElement("small"), { textContent: ` (${text.optional})` }));
     const control = name === "country" ? countrySelect(language)
