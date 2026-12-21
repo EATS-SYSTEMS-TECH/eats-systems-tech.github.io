@@ -629,21 +629,25 @@ for (const { code: locale } of SITE_LANGUAGES) {
   });
 }
 
-test("every translated shop product page links Google Play to the official WIFIGATE listing", async () => {
+test("every translated shop product page links Google Play and the App Store to the official WIFIGATE listings", async () => {
   const play = "https://play.google.com/store/apps/details?id=io.wifigate.app";
+  const appStore = "https://apps.apple.com/app/wifigate/id6832944055";
   let checked = 0;
   for (const { code } of SITE_LANGUAGES) for (const product of products) {
     const file = path.join(root, code === "en" ? "" : code, "shop", product, "index.html");
     let html;
     try { html = await readFile(file, "utf8"); } catch { continue; }
     const $ = cheerio.load(html);
-    const badge = $(".shop-app-stores > a.shop-app-store");
-    assert.equal(badge.length, 1, file);
-    assert.equal(badge.attr("href"), play, file);
-    assert.equal(badge.attr("target"), "_blank", file);
-    assert.deepEqual(badge.attr("rel").split(/\s+/).sort(), ["noopener", "noreferrer"], file);
-    assert.match(badge.text(), /Google Play/, file);
-    assert.equal($(`.site-footer__stores > a[href="${play}"]`).length, 1, file);
+    const badges = $(".shop-app-stores > a.shop-app-store");
+    assert.equal(badges.length, 2, file);
+    for (const [index, href, name] of [[0, play, /Google Play/], [1, appStore, /App Store/]]) {
+      const badge = badges.eq(index);
+      assert.equal(badge.attr("href"), href, file);
+      assert.equal(badge.attr("target"), "_blank", file);
+      assert.deepEqual(badge.attr("rel").split(/\s+/).sort(), ["noopener", "noreferrer"], file);
+      assert.match(badge.text(), name, file);
+      assert.equal($(`.site-footer__stores > a[href="${href}"]`).length, 1, file);
+    }
     checked++;
   }
   assert.ok(checked >= SITE_LANGUAGES.length * (products.length - 1), `checked ${checked} product pages`);
