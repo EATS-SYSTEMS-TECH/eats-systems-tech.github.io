@@ -77,18 +77,21 @@ test('localized canonical URLs, alternate links and structured data agree with t
     assert.deepEqual(new Map(translations.get().map(el => [$(el).attr('hreflang'), $(el).attr('href')])), alternates, code);
     assert.equal($('.sm-more').length, 0, code);
     assert.deepEqual($('.sm-stops > .sm-stop').map((_, stop) => $(stop).attr('data-channel')).get(), routeKeys, code);
-    assert.deepEqual($('.sm-stop a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
+    assert.deepEqual($('.sm-town a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
     for (const { key, name, href, action } of SOCIAL_CHANNELS) {
-      const link = $(`.sm-stop[data-channel="${key}"] a`);
+      const stop = $(`.sm-stop[data-channel="${key}"]`);
+      const link = stop.find('a.sm-stop__button');
       assert.equal(link.attr('href'), href, code);
+      assert.equal(link.attr('target'), '_blank', code);
       assert.equal(link.attr('rel'), 'me noopener noreferrer', code);
-      assert.equal(link.find('svg.sm-pin').length, 1, code);
-      assert.equal(link.find('.sm-stop__name').text(), name, code);
-      assert.equal(link.find('.sm-stop__text').text(), copy[key], code);
-      assert.equal(link.find('.sm-stop__button').text(), copy[action].replace('{channel}', name), code);
+      assert.equal(link.find('.sm-pin, .sm-stop__name, .sm-stop__text').length, 0, code);
+      assert.equal(stop.find('svg.sm-pin').length, 1, code);
+      assert.equal(stop.find('.sm-stop__name').text(), name, code);
+      assert.equal(stop.find('.sm-stop__text').text(), copy[key], code);
+      assert.equal(link.text(), copy[action].replace('{channel}', name), code);
     }
     assert.equal($('.sm-question a').attr('href'), WHATSAPP_URL, code);
-    assert.equal($('.sm-gate').attr('href'), pagePath(code, ''), code);
+    assert.equal($('.sm-gate').attr('aria-hidden'), 'true', code);
     assert.equal($('.sm-motion').attr('aria-label'), copy.pause, code);
     assert.equal($('.sm-motion').attr('data-resume'), copy.resume, code);
     assert.notEqual(copy.pause, copy.resume, code);
@@ -119,7 +122,7 @@ test('localized canonical URLs, alternate links and structured data agree with t
   }
 });
 
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 let browser, server, origin;
 before(async () => {
   server = createServer(async (request, response) => {
@@ -133,8 +136,8 @@ before(async () => {
   browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
 });
 after(async () => { await browser?.close(); server?.close(); });
-async function open(width, height = 900) {
-  const context = await browser.newContext({ viewport: { width, height } });
+async function open(width, height = 900, options = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, ...options });
   await context.route(url => url.origin !== origin, route => route.abort());
   return context.newPage();
 }
@@ -181,6 +184,90 @@ for (const width of [1366, 1200, 1000, 901, 390, 320]) test(`no text overlaps in
   }
   await tab.context().close();
   assert.deepEqual(found, []);
+});
+test('a cold visit fetches one map background for the viewport and reuses the preloaded fonts', async t => {
+  for (const [locale, width, suffix] of [['he', 390, '-mobile'], ['en', 1440, '']]) {
+    const tab = await open(width);
+    t.after(() => tab.context().close());
+    const requested = [];
+    tab.on('request', request => requested.push(new URL(request.url()).pathname));
+    await tab.goto(origin + pagePath(locale, 'social-media/'));
+    await tab.evaluate(() => document.fonts.ready);
+    await tab.locator('.sm-map img').evaluate(image => image.decode());
+    assert.deepEqual(requested.filter(url => url.includes('social-neighborhood')),
+      [`/assets/img/social-neighborhood${suffix}.avif`]);
+    const fonts = await tab.locator('link[rel="preload"][as="font"]').evaluateAll(links => links.map(link => new URL(link.href).pathname));
+    assert.ok(fonts.includes('/assets/fonts/dm-sans-latin-wght-normal.woff2'));
+    assert.equal(fonts.includes('/assets/fonts/heebo-hebrew-wght-normal.woff2'), locale === 'he');
+    for (const font of fonts) assert.equal(requested.filter(url => url === font).length, 1, font);
+  }
+});
+test('only the visible profile buttons accept clicks, hover and keyboard activation', async t => {
+  const tab = await open(1366);
+  t.after(() => tab.context().close());
+  await tab.emulateMedia({ reducedMotion: 'reduce' });
+  await tab.addInitScript(() => localStorage.setItem('wifigate-cookie-consent-v1',
+    JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() })));
+  for (const [code, width, height] of [['en', 1366, 1100], ['he', 390, 1600]]) {
+    await tab.setViewportSize({ width, height });
+    await tab.goto(origin + pagePath(code, 'social-media/'));
+    await tab.evaluate(() => document.fonts.ready);
+    // Record native link activations without opening third-party tabs.
+    await tab.evaluate(() => {
+      window.profileClicks = [];
+      document.querySelector('.sm-town').addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (link) {
+          event.preventDefault();
+          window.profileClicks.push(link.href);
+        }
+      });
+    });
+    const stop = tab.locator('.sm-stop').nth(1), button = stop.locator('a.sm-stop__button');
+    const background = () => button.evaluate(el => getComputedStyle(el).backgroundColor);
+    const resting = await background();
+    for (const part of [tab.locator('.sm-gate'), stop.locator('.sm-pin'), stop.locator('.sm-stop__name'), stop.locator('.sm-stop__text')]) {
+      const box = await part.boundingBox();
+      await tab.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      assert.equal(await background(), resting, `${width}px ${part} should not highlight the button`);
+    }
+    const box = await button.boundingBox();
+    const x = box.x + box.width / 2;
+    await tab.mouse.click(x, box.y - 3);
+    assert.deepEqual(await tab.evaluate(() => window.profileClicks), []);
+    await tab.mouse.move(x, box.y + box.height / 2);
+    assert.notEqual(await background(), resting);
+    await tab.mouse.click(x, box.y + box.height / 2);
+    await tab.mouse.move(0, 0);
+    await tab.locator('.sm-stop__button').first().focus();
+    await tab.keyboard.press('Tab');
+    assert.ok(await button.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'));
+    await tab.keyboard.press('Enter');
+    assert.deepEqual(await tab.evaluate(() => window.profileClicks), [SOCIAL_CHANNELS[1].href, SOCIAL_CHANNELS[1].href]);
+  }
+});
+test('a touch just outside a button does not activate the nearby profile', async t => {
+  const tab = await open(390, 844, { isMobile: true, hasTouch: true });
+  t.after(() => tab.context().close());
+  await tab.goto(origin + '/he/social-media/#threads');
+  await tab.evaluate(async () => {
+    await document.fonts.ready;
+    window.profileClicks = [];
+    document.querySelector('.sm-town').addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link && !event.defaultPrevented) {
+        event.preventDefault();
+        window.profileClicks.push(link.href);
+      }
+    });
+  });
+  const button = tab.locator('.sm-stop__button').first();
+  const box = await button.boundingBox(), x = box.x + box.width / 2;
+  await tab.touchscreen.tap(x, box.y - 5);
+  await tab.touchscreen.tap(x, box.y + box.height + 5);
+  assert.deepEqual(await tab.evaluate(() => window.profileClicks), []);
+  await tab.touchscreen.tap(x, box.y + box.height / 2);
+  assert.deepEqual(await tab.evaluate(() => window.profileClicks), [await button.getAttribute('href')]);
 });
 test('the pressed icon puts its channel first, from another page and from this one', async t => {
   const tab = await open(1366);
@@ -316,8 +403,8 @@ test('only the reached pin jumps blue and every button keeps its resting style o
         seek(arrival);
         const progress = -parseFloat(getComputedStyle(pulse).strokeDashoffset) / Number(route.getAttribute('pathLength'));
         const dot = route.getPointAtLength(route.getTotalLength() * progress).matrixTransform(route.getScreenCTM());
-        const link = stop.querySelector('a'), box = link.getBoundingClientRect();
-        const marker = getComputedStyle(link, '::after');
+        const box = stop.getBoundingClientRect();
+        const marker = getComputedStyle(stop, '::after');
         const transform = new DOMMatrix(marker.transform);
         const x = box.left + parseFloat(marker.left) + parseFloat(marker.width) / 2 + transform.e;
         const y = box.top + parseFloat(marker.top) + parseFloat(marker.height) / 2 + transform.f;

@@ -6,6 +6,21 @@
   if (!list) return;
   const stops = [...list.children];
   const town = list.closest(".sm-town");
+  // A phone may retarget a near miss to the nearest link and move the
+  // generated click inside it. Check the original touch, leaving scrolling
+  // and keyboard or assistive activation alone.
+  let missedButton = null;
+  list.addEventListener("pointerdown", event => {
+    missedButton = null;
+    if (event.pointerType !== "touch") return;
+    const button = event.target.closest(".sm-stop__button");
+    if (button && !button.contains(document.elementFromPoint(event.clientX, event.clientY))) missedButton = button;
+  });
+  list.addEventListener("pointercancel", () => { missedButton = null; });
+  list.addEventListener("click", event => {
+    if (event.detail && missedButton?.contains(event.target)) event.preventDefault();
+    missedButton = null;
+  });
   const motion = town.querySelector(".sm-motion");
   motion.title = motion.dataset.pause;
   motion.addEventListener("click", () => {

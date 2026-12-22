@@ -260,9 +260,14 @@ async function buildSocialMediaPages(homeData) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getSocialMediaPageContent(locale), assetPrefix = buildAssetPrefix(locale, key);
     const { contact, footer } = homeData.homepageCopies[locale];
     $('head > link[href*="css/social-media.css"]').attr('href', `../${stylesheet}`);
+    const fonts = ['dm-sans-latin-wght-normal'];
+    if (locale === 'he') fonts.push('heebo-hebrew-wght-normal');
+    for (const font of fonts) {
+      $('head > link[href*="css/fonts.css"]').before(`<link rel="preload" href="../assets/fonts/${font}.woff2" as="font" type="font/woff2" crossorigin>\n  `);
+    }
     const homeLabel = getNicheChrome(locale).homeLabel;
     $('.sm').html(renderSocialMediaMain(locale, {
-      assetPrefix, script: assetPrefix + script, homePath: buildPagePath(locale), homeLabel,
+      assetPrefix, script: assetPrefix + script,
       whatsappLabel: contact.whatsappButton, whatsappIcon: $('.site-footer__social-link[aria-label="WhatsApp"]').html(),
       text: value => formatTextForLocaleDirection(value, locale),
     }));

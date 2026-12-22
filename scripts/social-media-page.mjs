@@ -1,6 +1,5 @@
 // The social media page (/social-media/, owner request 22 December 2026).
-// The channels are new, so the footer icons of Facebook, YouTube, LinkedIn and
-// Instagram lead here first: a town map whose route passes all seven channels
+// The seven footer icons lead here first, to a town map that passes the channels
 // on the way to the WIFIGATE gate. The icon's #hash puts its channel first
 // (js/social-media-page.js). WhatsApp stays a direct link everywhere, and the
 // structured data keeps naming the profiles themselves (SOCIAL_PROFILES).
@@ -71,10 +70,10 @@ const streets = artwork('social-streets.html');
 const arrow = '<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"/></svg>';
 const attribute = value => escape(value).replace(/"/g, '&quot;');
 
-export function renderSocialMediaMain(locale, { assetPrefix, script, homePath, homeLabel, whatsappLabel, whatsappIcon, text }) {
+export function renderSocialMediaMain(locale, { assetPrefix, script, whatsappLabel, whatsappIcon, text }) {
   const copy = getSocialMediaPageContent(locale), line = value => escape(text(value));
   const stop = ({ key, name, href, action, icon, stroke }) => `
-          <li class="sm-stop" data-channel="${key}"><a href="${href}" target="_blank" rel="me noopener noreferrer">
+          <li class="sm-stop" data-channel="${key}">
             <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
               <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
               <g transform="translate(38 38) scale(${['tiktok', 'threads', 'x'].includes(key) ? 1.32 : 1.6}) translate(-12 -12)" ${stroke ? 'fill="none" stroke="#fff" stroke-width="2"' : 'fill="#fff"'}>${icon}</g>
@@ -82,14 +81,18 @@ export function renderSocialMediaMain(locale, { assetPrefix, script, homePath, h
             <span class="sm-caption">
               <strong class="sm-stop__name"><bdi translate="no">${name}</bdi></strong>
               <span class="sm-stop__text">${line(copy[key])}</span>
-              <span class="sm-stop__button"><span>${line(copy[action]).replace('{channel}', `<bdi translate="no">${name}</bdi>`)}</span>${arrow}</span>
+              <a class="sm-stop__button" href="${href}" target="_blank" rel="me noopener noreferrer"><span>${line(copy[action]).replace('{channel}', `<bdi translate="no">${name}</bdi>`)}</span>${arrow}</a>
             </span>
-          </a></li>`;
+          </li>`;
   return `
     <section class="sm-town" aria-labelledby="sm-title">
       <div class="sm-stage">
         <div class="sm-map" aria-hidden="true">
-          <img src="${assetPrefix}assets/img/social-neighborhood.webp" alt="" width="1586" height="992" decoding="async" fetchpriority="high">
+          <picture>
+            <source type="image/avif" media="(max-width: 900px)" srcset="${assetPrefix}assets/img/social-neighborhood-mobile.avif" width="586" height="992">
+            <source type="image/avif" srcset="${assetPrefix}assets/img/social-neighborhood.avif">
+            <img src="${assetPrefix}assets/img/social-neighborhood.webp" alt="" width="1586" height="992" decoding="async" fetchpriority="high">
+          </picture>
           ${streets}
         </div>
         <div class="sm-copy" style="--sm-scale:${HEADLINE_SCALE[locale] ?? 1}">
@@ -100,7 +103,7 @@ export function renderSocialMediaMain(locale, { assetPrefix, script, homePath, h
         <button type="button" class="sm-motion" aria-label="${attribute(copy.pause)}" aria-pressed="false" data-pause="${attribute(copy.pause)}" data-resume="${attribute(copy.resume)}">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3 21 12 6 21Z"/></svg>
         </button>
-        <a class="sm-gate" href="${homePath}" aria-label="${attribute(homeLabel)}">${gate}</a>
+        <div class="sm-gate" aria-hidden="true">${gate}</div>
         <div class="sm-route">
           <div class="sm-origin"><p class="sm-here">${line(copy.here)}</p></div>
           <ol class="sm-stops">${SOCIAL_CHANNELS.map(stop).join('')}
