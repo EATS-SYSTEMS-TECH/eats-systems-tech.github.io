@@ -51,7 +51,16 @@ export async function measureAccessibilitySheet(sheet, onCase = () => {}) {
           document.getElementById("a11y-fab").hidden = state === "hidden";
           document.querySelector(".a11y-fab__dismiss").hidden = state === "hidden";
           document.getElementById("a11y-fab").classList.toggle("is-arranging", state === "arranging");
+          // Resolve the initial switch position before toggling. The frozen
+          // frame is the start of the knob's native pseudo-element transition.
+          void document.body.offsetHeight;
           document.querySelectorAll(".a11y-option").forEach(button => button.classList.toggle("is-active", flags.length > 0));
+          for (const animation of document.getAnimations()) {
+            if (animation.transitionProperty === "transform" && animation.effect.pseudoElement === "::before") {
+              animation.pause();
+              animation.currentTime = 0;
+            }
+          }
         }, { state, flags });
         const values = await page.evaluate(properties => {
           const nodes = [document.documentElement, document.body, ...document.querySelectorAll('[class*="a11y"],.skip-link,[data-style-probe],main h1,main p,main a,main button')];
@@ -59,7 +68,14 @@ export async function measureAccessibilitySheet(sheet, onCase = () => {}) {
           return nodes.map(element => [element.tagName, element.className.baseVal ?? element.className,
             ...[null, "::before", "::after"].map(pseudo => {
               const style = getComputedStyle(element, pseudo);
-              const values = properties.map(key => style[key]);
+              const values = properties.map(key => {
+                // Chrome 158 serializes flex-start as flow-start here. Keep
+                // the historical spelling for these flex alignment probes.
+                if (!pseudo && style[key] === "flow-start" &&
+                    ((key === "alignItems" && element.matches(".site-footer__inner,.topbar-nav")) ||
+                     (key === "justifyContent" && element.matches(".topbar-nav")))) return "flex-start";
+                return style[key];
+              });
               if ([...element.classList].some(name => fixed.has(name))) values.push(style.width, style.height);
               return values;
             })]);

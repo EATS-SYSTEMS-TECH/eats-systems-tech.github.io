@@ -18,7 +18,7 @@
   font-family: "DM Sans", "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
 }
 .sm svg { display: block; }
-.sm-town { position: relative; overflow: hidden; background: var(--sm-paper); }
+.sm-town { --sm-cycle: 13s; position: relative; overflow: hidden; background: var(--sm-paper); }
 .sm-stage { isolation: isolate; container-type: inline-size; position: relative; max-width: 1880px; height: clamp(708px,57.6vw,1083px); margin: auto; }
 .sm-map, .sm-streets, .sm-map img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sm-map { z-index: -1; direction: ltr; }
@@ -61,10 +61,12 @@
 .sm-origin::before { position: absolute; content: ""; inset: -42%; border-radius: 50%; border: 2px solid #1870ff61; }
 
 .sm-stops { margin: 0; padding: 0; list-style: none; }
-.sm-stop:nth-child(1) { inset-inline-end: 81.096%; top: 55.258%; --pin: 5.45cqw; --accent: var(--sm-blue); }
-.sm-stop:nth-child(2) { inset-inline-end: 58.356%; top: 62.768%; }
-.sm-stop:nth-child(3) { inset-inline-end: 36.233%; top: 57.725%; }
-.sm-stop:nth-child(4) { inset-inline-end: 15.616%; top: 60.62%; }
+/* Arrival = .98 × length of the route up to the marker / full SVG length.
+   Times belong to positions, even when another network moves to the front. */
+.sm-stop:nth-child(1) { --arrival: .108010; inset-inline-end: 81.096%; top: 55.258%; --pin: 5.45cqw; --accent: var(--sm-blue); }
+.sm-stop:nth-child(2) { --arrival: .317795; inset-inline-end: 58.356%; top: 62.768%; }
+.sm-stop:nth-child(3) { --arrival: .530768; inset-inline-end: 36.233%; top: 57.725%; }
+.sm-stop:nth-child(4) { --arrival: .740932; inset-inline-end: 15.616%; top: 60.62%; }
 .sm-stop { --accent: var(--sm-ink); --pin: 4.59cqw; position: absolute; transform: translateX(var(--sm-shift)); width: 18.5%; }
 .sm-stop a { position: relative; display: block; text-align: center; padding-top: 2.37cqw; color: inherit; text-decoration: none; }
 .sm-stop a::after {
@@ -131,13 +133,25 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
 .sm-motion:hover { color: var(--sm-blue); }
 @media (prefers-reduced-motion: no-preference) {
   html:not(.a11y-reduced-motion,.a11y-text-scaled) .sm-live .sm-motion { display: flex; }
-  html:not(.a11y-reduced-motion) .sm-live .sm-pulse { display: inline; animation: sm-journey 13s linear infinite; }
+  html:not(.a11y-reduced-motion,.a11y-text-scaled) .sm-live .sm-pulse { display: inline; animation: sm-journey var(--sm-cycle) linear infinite; }
   .sm-live .sm-trail { --sm-distance: -27; animation: sm-flow 1.65s linear infinite; }
   .sm-slim .sm-trail { --sm-distance: -15.6; }
   .sm-live .sm-origin::before { animation: sm-halo 2.65s ease-out infinite; }
   .sm-live .sm-gate g:last-child path { animation: sm-signal 3.2s ease-in-out infinite; }
   .sm-live .sm-gate g:last-child path:first-child { animation-delay: .24s; }
-  html:not(.a11y-text-scaled) .sm-live .sm-stop:first-child .sm-pin { animation: sm-float 3.6s ease-in-out infinite; }
+  /* Start the lift 1.5% before the dot arrives so the peak coincides with it. */
+  html:not(.a11y-reduced-motion,.a11y-text-scaled) .sm-live .sm-stop :is(.sm-pin,.sm-stop__button) {
+    animation: var(--sm-highlight) var(--sm-cycle) var(--sm-easing) calc((var(--arrival) - 1.015) * var(--sm-cycle)) infinite;
+  }
+  /* The easing returns to the real resting (or hovered) style after each visit. */
+  .sm-pin {
+    --sm-highlight: sm-hop;
+    --sm-easing: linear(0, .15 .3%, .84 1%, 1 1.5%, .9 2%, .12 3.3%, 0 3.6%, .24 4.6%, 0 6%, 0);
+  }
+  .sm-stop__button {
+    --sm-highlight: sm-highlight;
+    --sm-easing: linear(0, 1 1.5%, 1 4.8%, 0 7%, 0);
+  }
   .sm-paused *, .sm-paused .sm-origin::before { animation-play-state: paused !important; }
 }
 @keyframes sm-flow { to { stroke-dashoffset: var(--sm-distance); } }
@@ -148,7 +162,12 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
 }
 @keyframes sm-signal { 0%,46%,100% { opacity: 1; } 20% { opacity: .48; } }
 @keyframes sm-halo { 0% { transform: scale(.83); opacity: 0; } 15% { opacity: .9; } 80%,100% { transform: scale(1.85); opacity: 0; } }
-@keyframes sm-float { 50% { translate: 0 -4px; } }
+@keyframes sm-hop {
+  to { color: var(--sm-blue); transform: translate(var(--sm-shift),-112%) scale(1.09); }
+}
+@keyframes sm-highlight {
+  to { background-color: #0659e9; color: #fff; border-color: #0659e9; box-shadow: 0 7px 17px #095ade37; }
+}
 @media (prefers-reduced-motion: reduce) { .sm * { transition: none; } }
 @media (min-width: 1881px) {
   .sm-map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,var(--sm-paper),transparent 7%,transparent 94%,var(--sm-paper)); }
@@ -197,10 +216,10 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
   .sm-gate { width: 22%; inset-inline-end: 17.95%; top: 12.143%; }
   .sm-origin { inset-inline-end: 12.31%; top: 26.55%; width: 4.65cqw; border-width: 2px; box-shadow: 0 0 0 1.15cqw #1269ff26; }
   .sm-here { bottom: auto; top: 50%; inset-inline-end: calc(100% + 3.5cqw); transform: translateY(-50%); font-size: clamp(13px,3.6cqw,17px); }
-  .sm-stop:nth-child(1) { top: 42.024%; --point: 24.103%; --pin: 15.6cqw; }
-  .sm-stop:nth-child(2) { top: 58.81%; --point: 12.31%; }
-  .sm-stop:nth-child(3) { top: 75.595%; --point: 23.59%; }
-  .sm-stop:nth-child(4) { top: 92.38%; --point: 12.565%; }
+  .sm-stop:nth-child(1) { --arrival: .321122; top: 42.024%; --point: 24.103%; --pin: 15.6cqw; }
+  .sm-stop:nth-child(2) { --arrival: .503892; top: 58.81%; --point: 12.31%; }
+  .sm-stop:nth-child(3) { --arrival: .685705; top: 75.595%; --point: 23.59%; }
+  .sm-stop:nth-child(4) { --arrival: .867282; top: 92.38%; --point: 12.565%; }
   .sm-stops .sm-stop { inset-inline-end: 0; width: 100%; height: 14%; transform: translateY(-72%); }
   .sm-stop { --pin: 13.6cqw; }
   .sm-stop a { height: 100%; padding: 0; }

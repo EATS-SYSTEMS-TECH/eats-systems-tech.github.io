@@ -1,4 +1,7 @@
-/* English homepage redesign. Intentionally loaded by /index.html only. */
+/* Homepage styles shared by all locales. */
+
+/* Leave the replay control visible below the sticky header after a skip. */
+.home-en #main-content { scroll-margin-block-start: var(--nav-height); }
 
 body.home-en {
   --home-black: #0a0a0a;

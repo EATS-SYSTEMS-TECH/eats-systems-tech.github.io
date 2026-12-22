@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import * as cheerio from "cheerio";
 import { isPageHidden } from "../js/hidden-pages.js";
+import { shopHeaderCopy } from "./shop-pages.mjs";
 
 const repoRoot = process.cwd();
 const copyDirectory = path.join(repoRoot, "scripts", "homepage-copy");
@@ -87,7 +88,7 @@ for (const localeFile of localeFiles) {
     copy.navigation.solutions,
     copy.navigation.automation,
     copy.navigation.productGuide,
-    locale === "he" ? "חנות" : "Shop",
+    locale === "he" ? "חנות" : locale === "en" ? "Shop" : shopHeaderCopy(locale)?.shop,
     copy.navigation.contact,
   ].map(normalize);
   if (JSON.stringify(navLabels) !== JSON.stringify(expectedNavLabels)) report(locale, "navigation copy mismatch");

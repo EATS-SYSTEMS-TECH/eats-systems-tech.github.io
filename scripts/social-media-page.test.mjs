@@ -227,6 +227,56 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
   assert.equal((await animation()).name, 'none');
   assert.equal(await button.isVisible(), false);
 });
+test('each pin and button light up as the dot reaches them on both routes', async t => {
+  const tab = await open(1366);
+  t.after(() => tab.context().close());
+  for (const [locale, width] of [['he', 1366], ['en', 390]]) {
+    await tab.emulateMedia({ reducedMotion: 'no-preference' });
+    await tab.setViewportSize({ width, height: 900 });
+    await tab.goto(origin + pagePath(locale, 'social-media/#facebook'));
+    await tab.locator('.sm-motion').click();
+    const results = await tab.evaluate(async () => {
+      const town = document.querySelector('.sm-town');
+      const route = [...town.querySelectorAll('path[pathLength]')].find(el => el.closest('svg').getBoundingClientRect().width);
+      const pulse = route.closest('svg').querySelector('.sm-pulse');
+      const journey = pulse.getAnimations()[0], cycle = journey.effect.getTiming().duration;
+      const stops = [...document.querySelectorAll('.sm-stop')];
+      const animations = town.getAnimations({ subtree: true }).filter(a => a.animationName?.startsWith('sm-'));
+      await Promise.all(animations.map(a => a.ready));
+      const seek = fraction => { for (const a of animations) a.currentTime = cycle * fraction; };
+      const pinStyles = () => stops.map(stop => {
+        const pin = stop.querySelector('.sm-pin'), style = getComputedStyle(pin);
+        return { height: pin.getBoundingClientRect().height, color: style.color,
+          background: getComputedStyle(stop.querySelector('.sm-stop__button')).backgroundColor };
+      });
+      seek(0);
+      const rest = pinStyles();
+      return stops.map((stop, i) => {
+        seek(Number(getComputedStyle(stop).getPropertyValue('--arrival')));
+        const progress = -parseFloat(getComputedStyle(pulse).strokeDashoffset) / Number(route.getAttribute('pathLength'));
+        const dot = route.getPointAtLength(route.getTotalLength() * progress).matrixTransform(route.getScreenCTM());
+        const link = stop.querySelector('a'), box = link.getBoundingClientRect();
+        const marker = getComputedStyle(link, '::after');
+        const x = box.left + parseFloat(marker.left) + parseFloat(marker.width) / 2 + new DOMMatrix(marker.transform).e;
+        const y = box.top + parseFloat(marker.top);
+        const at = pinStyles();
+        seek(Number(getComputedStyle(stop).getPropertyValue('--arrival')) + .08);
+        return { distance: Math.hypot(dot.x - x, dot.y - y), active: at[i],
+          jumps: at.map((s,j) => s.height > rest[j].height * 1.06), settled: pinStyles()[i].height === rest[i].height };
+      });
+    });
+    assert.equal(results.length, 4);
+    results.forEach(({ distance, active, jumps, settled }, i) => {
+      assert.ok(distance < 2, `${width}px pin ${i} missed the dot by ${distance}px`);
+      assert.deepEqual(jumps, results.map((_, j) => j === i));
+      assert.equal(active.color, 'rgb(9, 95, 246)');
+      assert.equal(active.background, 'rgb(6, 89, 233)');
+      assert.ok(settled);
+    });
+    await tab.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(await tab.locator('.sm-pin,.sm-stop__button').evaluateAll(nodes => nodes.flatMap(n => n.getAnimations()).length), 0);
+  }
+});
 test('the map gives way to a plain list with enlarged text', async () => {
   const tab = await open(390);
   await tab.goto(origin + '/de/social-media/');

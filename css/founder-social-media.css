@@ -10,3 +10,18 @@
 .social-drop[data-dragging] { border-color: #153855; background: #eaf1fb; }
 #social-preview:empty { display: none; }
 #social-preview :is(img, video) { display: block; max-width: 100%; max-height: 18rem; border-radius: 8px; }
+
+/* On phones the open dialog occupies the launcher's corner. */
+@media (max-width: 768px) {
+  .a11y-fab[aria-expanded="true"] { visibility: hidden; }
+}
+
+/* Keep the menu's text controls and switches usable on narrow screens at 150%. */
+@media (max-width: 520px) {
+  .a11y-panel .a11y-panel__header { flex-wrap: wrap; }
+  .a11y-panel .a11y-text-size { flex-direction: column; padding-inline: .25rem; }
+  .a11y-panel .a11y-option { flex-wrap: wrap; }
+  .a11y-option .a11y-option__copy { flex: 1 1 6rem; }
+  .social-media .portal-panel { padding-inline: .75rem; }
+  .social-drop, .social-drop input { padding-inline: .4rem; }
+}

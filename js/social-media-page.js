@@ -14,15 +14,31 @@
     motion.title = paused ? motion.dataset.resume : motion.dataset.pause;
     motion.setAttribute("aria-label", motion.title);
   });
-  town.classList.add("sm-live");
+  // Reordering links or switching between the two SVGs can restart only part
+  // of the animation. Keep all stops on the visible dot's clock, even paused.
+  const syncStops = () => {
+    const animations = town.getAnimations({ subtree: true });
+    const journey = animations.find(animation => animation.animationName === "sm-journey");
+    if (journey?.currentTime == null) return;
+    for (const animation of animations) {
+      if (["sm-hop", "sm-highlight"].includes(animation.animationName)) animation.currentTime = journey.currentTime;
+    }
+  };
+  town.addEventListener("animationstart", event => {
+    if (event.animationName === "sm-journey") syncStops();
+  });
 
   const showPicked = () => {
     const picked = stops.find((stop) => stop.dataset.channel === location.hash.slice(1)) || stops[0];
-    if (list.firstElementChild !== picked) list.replaceChildren(picked, ...stops.filter((stop) => stop !== picked));
+    if (list.firstElementChild !== picked) {
+      list.replaceChildren(picked, ...stops.filter((stop) => stop !== picked));
+      if (town.classList.contains("sm-live")) syncStops();
+    }
     return true;
   };
 
   showPicked();
+  town.classList.add("sm-live");
   // The footer of this page leads back to the top of its own map.
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.(".site-footer__social-link");

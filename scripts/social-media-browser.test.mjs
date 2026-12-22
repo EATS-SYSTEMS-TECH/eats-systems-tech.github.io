@@ -40,6 +40,11 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   const form = page.locator("#social-form");
   await form.waitFor();
   assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
+  assert.equal(await page.locator(".skip-link").textContent(), "דילוג לתוכן הראשי");
+  assert.equal(await page.locator("#a11y-title").textContent(), "תפריט נגישות");
+  for (const link of ["#a11y-statement", "[data-accessibility-statement]"]) {
+    assert.equal(await page.locator(link).getAttribute("href"), "/he/accessibility/");
+  }
   const approve = page.locator("#social-approve");
   assert.equal(await approve.isDisabled(), true);
   const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jPF8AAAAASUVORK5CYII=", "base64");
@@ -69,4 +74,38 @@ test("an account without founder access cannot open the direct page", async (t) 
   await page.goto(origin + "/dashboard/social-media/");
   await page.getByText("Access is restricted to authorized founders.").waitFor();
   assert.equal(await page.locator("#social-form").isHidden(), true);
+});
+
+test("the signed-out social dashboard supports keyboard navigation and enlarged text on a phone", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page } = await scenario(browser, { signedIn: false, viewport: { width: 320, height: 700 } });
+  const blockedImages = [];
+  page.on("console", message => {
+    if (message.type() === "error" && message.text().includes("img-src")) blockedImages.push(message.text());
+  });
+  await page.goto(origin + "/dashboard/social-media/");
+  await page.getByText("Sign in from the dashboard to continue.").waitFor();
+  const focused = (selector) => page.locator(selector + ":focus").waitFor();
+  await page.keyboard.press("Tab");
+  await focused(".skip-link");
+  await page.keyboard.press("Enter");
+  await focused("main#main-content");
+  await page.keyboard.press("Tab");
+  await focused("[data-accessibility-statement]");
+  await page.keyboard.press("Tab");
+  await focused("#a11y-fab");
+  await page.keyboard.press("Enter");
+  await focused("#a11y-close");
+  assert.equal(await page.locator("#a11y-fab").isHidden(), true);
+  await page.keyboard.press("Shift+Tab");
+  await focused("#a11y-statement");
+  await page.locator('[data-a11y-setting="bigCursor"]').click();
+  for (let i = 0; i < 3; i++) await page.locator("#a11y-text-larger").click();
+  assert.equal(await page.locator("#a11y-text-size-value").textContent(), "150%");
+  assert.equal(await page.locator("#a11y-panel").evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  await page.keyboard.press("Escape");
+  await focused("#a11y-fab");
+  assert.equal(await page.locator("#a11y-panel").getAttribute("aria-hidden"), "true");
+  assert.equal(await page.locator("#social-form").isHidden(), true);
+  assert.deepEqual(blockedImages, []);
 });

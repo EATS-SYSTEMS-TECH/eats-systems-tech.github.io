@@ -139,11 +139,18 @@ function buildSitemap(urlEntries, previousLastmods) {
   return sitemapDocument(urlEntries, previousLastmods, { repoRoot, changedFiles, nowDate });
 }
 
+async function versionedPageAsset(file) {
+  const content = await fs.readFile(path.join(repoRoot, file), 'utf8');
+  return `${file}?v=${createHash('sha256').update(content.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12)}`;
+}
+
 // Home translations run after their feature shells and before scene/SEO assembly.
 async function buildHomePages(homeData) {
   const source = await readHtmlTemplate(template('index')), entries = [];
+  const stylesheet = await versionedPageAsset('css/home-en.css');
   for (const { code: locale } of homeData.localeOptions) {
     const $ = cheerio.load(source, { decodeEntities: false }), copy = homeData.homepageCopies[locale];
+    $('head > link[href*="css/home-en.css"]').attr('href', stylesheet);
     installHomeFeatureCards($);
     setBodyDirection($, locale); rewriteStaticAssets($, locale, 'home');
     removeScripts($, ['js/language-selector.js']); appendScripts($, nicheRuntimeScriptsToAdd, "script[src*='js/main.js']", locale, 'home');
@@ -248,10 +255,7 @@ async function buildContactPages(homeData) {
 // The footer's channel icons lead to this page; it links to the profiles.
 async function buildSocialMediaPages(homeData) {
   const key = SOCIAL_MEDIA_PAGE_KEY, source = await readHtmlTemplate(template(key)), entries = [];
-  const [stylesheet, script] = await Promise.all(['css/social-media.css', 'js/social-media-page.js'].map(async file => {
-    const content = await fs.readFile(path.join(repoRoot, file), 'utf8');
-    return `${file}?v=${createHash('sha256').update(content.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12)}`;
-  }));
+  const [stylesheet, script] = await Promise.all(['css/social-media.css', 'js/social-media-page.js'].map(versionedPageAsset));
   for (const { code: locale } of homeData.localeOptions) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getSocialMediaPageContent(locale), assetPrefix = buildAssetPrefix(locale, key);
     const { contact, footer } = homeData.homepageCopies[locale];
