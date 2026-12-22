@@ -49,6 +49,7 @@ const localRejectionCodes = new Set([
   "PAY_PERMISSION_REQUIRED",
   "APP_CHECK_REQUIRED",
   "TOTP_REQUIRED",
+  "SOCIAL_MEDIA_FOUNDER_REQUIRED",
 ]);
 
 // On the signed-in person's own routes (My systems), an organization named in

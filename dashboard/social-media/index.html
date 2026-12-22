@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://api.wifigate.io https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; img-src 'self' blob:; media-src blob:; style-src 'self' 'unsafe-inline'; frame-src https://eats-wifigate.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <title>Social Media | WIFIGATE</title>
+    <link rel="stylesheet" href="/css/host-portal.css" />
+    <link rel="stylesheet" href="/css/founder-social-media.css" />
+    <script type="module" src="/js/social-media.js?v=20261222stage1"></script>
+  </head>
+  <body>
+    <main class="social-media">
+      <header class="social-media-header">
+        <a id="dashboard-link" href="/dashboard/"><img src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" /></a>
+        <a id="dashboard-back" href="/dashboard/">Back to dashboard</a>
+      </header>
+      <section class="portal-panel">
+        <h1 id="social-title">Social Media</h1>
+        <p id="social-status" role="status" aria-live="polite">Checking access…</p>
+        <form id="social-form" hidden>
+          <p id="social-mode">Approval saves the post. Social publishing is pending platform approval.</p>
+          <label id="social-drop" class="social-drop">
+            <span id="social-file-label">Drop media here or choose a file</span>
+            <input id="social-file" type="file" required aria-describedby="social-limits" />
+          </label>
+          <p id="social-limits"></p>
+          <div id="social-preview"></div>
+          <label for="social-caption" id="social-caption-label">Post text</label>
+          <textarea id="social-caption" required rows="5"></textarea>
+          <button id="social-approve" type="submit" disabled>Approve post</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 import { workspaceDictionary } from "./workspace-copy.js";
 import {
   getPlatformProfile,
+  socialMediaAvailability,
   getAccountDeletion,
   deleteAccount,
 } from "./api/index.js";
@@ -179,6 +180,11 @@ const adminToolsContent = document.createElement("div");
 adminToolsContent.id = "platform-admin-tools-content";
 adminToolsContent.className = "platform-admin-tools-content";
 adminToolsContent.append(reservationsLink, managementEntry);
+const socialMediaEntry = document.createElement("a");
+socialMediaEntry.id = "platform-social-media-entry";
+socialMediaEntry.className = "platform-management-entry";
+socialMediaEntry.href = "/dashboard/social-media/" + languageQuery;
+socialMediaEntry.append(entryIcon.cloneNode(true), pageText("מדיה חברתית", "Social Media"));
 const factoryFounderLink = document.createElement("a");
 factoryFounderLink.id = "platform-factory-founder-entry";
 factoryFounderLink.className = "platform-management-entry";
@@ -369,6 +375,7 @@ function clearPrivate() {
   }
   adminTools.hidden = true;
   managementEntry.hidden = true;
+  socialMediaEntry.remove();
   factoryFounderLink.remove();
   factoryProfileCard.remove();
   delete adminTools.dataset.factoryVisible;
@@ -903,6 +910,13 @@ async function refresh() {
       if (identity.platformRole === "admin" && identity.mfa.verified) {
         adminTools.hidden = false;
         managementEntry.hidden = false;
+        if (profileDashboard) {
+          socialMediaAvailability(user).then((access) => {
+            if (requestGeneration === generation && access.stagingEnabled) {
+              adminToolsContent.append(socialMediaEntry);
+            }
+          }).catch(() => { /* Keep the entry hidden when access is unavailable. */ });
+        }
         if (factoryAvailable) {
           adminToolsContent.append(factoryFounderLink);
           adminTools.dataset.factoryVisible = "true";
