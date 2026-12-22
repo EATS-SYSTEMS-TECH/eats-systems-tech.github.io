@@ -10,14 +10,17 @@ import { chromium } from 'playwright-core';
 import { sitePages } from './lib/accessibility-page-check.mjs';
 import { RTL_LANGUAGES, SITE_LANGUAGES } from './site-languages.mjs';
 import { hreflangCode, SITE_ORIGIN, SOCIAL_PROFILES, WHATSAPP_URL } from './seo.mjs';
-import { getSocialMediaPageContent, MORE_CHANNELS, SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
+import { getSocialMediaPageContent, SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const codes = SITE_LANGUAGES.map(({ code }) => code);
 const pagePath = (code, key) => `/${code === 'en' ? '' : code.toLowerCase() + '/'}${key}`;
 const socialUrl = code => SITE_ORIGIN + pagePath(code, 'social-media/');
+const footerChannels = ['Facebook', 'YouTube', 'LinkedIn', 'Instagram'];
+const routeKeys = SOCIAL_CHANNELS.map(({ key }) => key);
 
 test('every site language has complete copy', () => {
+  assert.deepEqual(SOCIAL_CHANNELS.map(({ name }) => name).sort(), [...footerChannels, 'TikTok', 'Threads', 'X'].sort());
   assert.deepEqual(validateSocialMediaLocales(codes), []);
   assert.equal(validateSocialMediaLocales(['xx']).length, 1);
 });
@@ -36,10 +39,10 @@ test('all published footer icons select the right locale and channel, with direc
     assert.ok(footer, file);
     const $ = load(footer, null, false);
     const links = $('a.site-footer__social-link');
-    assert.deepEqual(links.get().map(link => $(link).attr('aria-label')), ['Facebook', 'YouTube', 'LinkedIn', 'Instagram', 'WhatsApp'], file);
-    for (const { name, key } of SOCIAL_CHANNELS) {
+    assert.deepEqual(links.get().map(link => $(link).attr('aria-label')), [...footerChannels, 'WhatsApp'], file);
+    for (const name of footerChannels) {
       const link = links.filter(`[aria-label="${name}"]`);
-      assert.equal(link.attr('href'), `${pagePath(code, 'social-media/')}#${key}`, `${file}: ${name}`);
+      assert.equal(link.attr('href'), `${pagePath(code, 'social-media/')}#${name.toLowerCase()}`, `${file}: ${name}`);
       assert.equal(link.find('svg').length, 1, file);
     }
     assert.equal(links.filter('[target="_blank"]').length, 1, file);
@@ -72,13 +75,17 @@ test('localized canonical URLs, alternate links and structured data agree with t
     const translations = $('link[rel="alternate"][hreflang]');
     assert.equal(translations.length, alternates.size, code);
     assert.deepEqual(new Map(translations.get().map(el => [$(el).attr('hreflang'), $(el).attr('href')])), alternates, code);
-    assert.deepEqual($('.sm-stop a, .sm-more a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
-    assert.ok($('.sm-stop a, .sm-more a').get().every(node => $(node).attr('rel') === 'me noopener noreferrer'), code);
-    for (const { key, href } of SOCIAL_CHANNELS) assert.equal($(`.sm-stop[data-channel="${key}"] a`).attr('href'), href, code);
-    for (const { key, name, href } of MORE_CHANNELS) {
-      const link = $(`.sm-more a[data-channel="${key}"]`);
+    assert.equal($('.sm-more').length, 0, code);
+    assert.deepEqual($('.sm-stops > .sm-stop').map((_, stop) => $(stop).attr('data-channel')).get(), routeKeys, code);
+    assert.deepEqual($('.sm-stop a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
+    for (const { key, name, href, action } of SOCIAL_CHANNELS) {
+      const link = $(`.sm-stop[data-channel="${key}"] a`);
       assert.equal(link.attr('href'), href, code);
-      assert.equal(link.text(), copy.follow.replace('{channel}', name), code);
+      assert.equal(link.attr('rel'), 'me noopener noreferrer', code);
+      assert.equal(link.find('svg.sm-pin').length, 1, code);
+      assert.equal(link.find('.sm-stop__name').text(), name, code);
+      assert.equal(link.find('.sm-stop__text').text(), copy[key], code);
+      assert.equal(link.find('.sm-stop__button').text(), copy[action].replace('{channel}', name), code);
     }
     assert.equal($('.sm-question a').attr('href'), WHATSAPP_URL, code);
     assert.equal($('.sm-gate').attr('href'), pagePath(code, ''), code);
@@ -99,7 +106,6 @@ test('localized canonical URLs, alternate links and structured data agree with t
     assert.equal(list['@type'], 'ItemList', code);
     assert.equal(list.numberOfItems, SOCIAL_PROFILES.length, code);
     assert.deepEqual(list.itemListElement.map(item => item.url).sort(), [...SOCIAL_PROFILES].sort(), code);
-    for (const { name, href } of MORE_CHANNELS) assert.equal(list.itemListElement.find(entry => entry.url === href).name, name, code);
     for (const { name, key, href } of SOCIAL_CHANNELS) {
       const item = list.itemListElement.find(entry => entry.url === href);
       assert.equal(item.name, name, code);
@@ -134,7 +140,14 @@ async function open(width, height = 900) {
 }
 
 // Runs in the page: every text and control of the map must keep clear of the others and of the screen's edges.
-function layoutProblems() {
+function layoutProblems(atPeak = false) {
+  // Sample every pin at its own peak to catch clipped jumps, even in locales
+  // where multi-line captions leave less vertical clearance.
+  if (atPeak) for (const pin of document.querySelectorAll('.sm-pin')) {
+    const hop = pin.getAnimations().find(a => a.animationName === 'sm-hop');
+    hop.pause();
+    hop.currentTime = hop.effect.getTiming().duration * Number(getComputedStyle(pin).getPropertyValue('--arrival'));
+  }
   const problems = [], boxes = [];
   const add = (name, node) => {
     const range = document.createRange();
@@ -151,23 +164,20 @@ function layoutProblems() {
   if (document.documentElement.scrollWidth > width) problems.push(`page is ${document.documentElement.scrollWidth} px wide`);
   boxes.forEach((a, i) => {
     if (a.left < 0 || a.right > width + .5) problems.push(`${a.name} leaves the screen (${Math.round(a.left)} to ${Math.round(a.right)})`);
-    if (a.bottom > town.bottom) problems.push(`${a.name} leaves the map`);
+    if (a.top < town.top - .5 || a.bottom > town.bottom) problems.push(`${a.name} leaves the map`);
     for (const b of boxes.slice(i + 1)) if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) problems.push(`${a.name} meets ${b.name}`);
   });
-  const rows = [...document.querySelectorAll('.sm-more a')].map(link => ({ link, box: link.getBoundingClientRect() }));
-  rows.forEach(({ link, box }, i) => {
-    if (box.left < 0 || box.right > width + .5 || box.top < town.bottom) problems.push(`${link.dataset.channel} leaves its row`);
-    if (rows.slice(i + 1).some(({ box: b }) => box.left < b.right && b.left < box.right && box.top < b.bottom && b.top < box.bottom)) problems.push(`${link.dataset.channel} meets another link`);
-  });
-  document.querySelectorAll('.sm-stop__button, .sm-more a').forEach(button => { if (button.scrollWidth > button.clientWidth + 1) problems.push(`button text is cut: ${button.textContent}`); });
+  document.querySelectorAll('.sm-stop__button').forEach(button => { if (button.scrollWidth > button.clientWidth + 1) problems.push(`button text is cut: ${button.textContent}`); });
   return problems;
 }
 for (const width of [1366, 1200, 1000, 901, 390, 320]) test(`no text overlaps in any language at ${width} px`, async () => {
   const tab = await open(width), found = [];
+  await tab.emulateMedia({ reducedMotion: 'no-preference' });
   for (const code of codes) {
     await tab.goto(origin + pagePath(code, 'social-media/'), { waitUntil: 'load' });
     await tab.evaluate(() => document.fonts.ready);
     for (const problem of await tab.evaluate(layoutProblems)) found.push(`${code}: ${problem}`);
+    for (const problem of await tab.evaluate(layoutProblems, true)) found.push(`${code} at peak: ${problem}`);
   }
   await tab.context().close();
   assert.deepEqual(found, []);
@@ -185,10 +195,16 @@ test('the pressed icon puts its channel first, from another page and from this o
   assert.equal(await first(), 'linkedin');
   assert.equal(new URL(tab.url()).hash, '#linkedin');
   await tab.waitForFunction(() => scrollY === 0);
-  assert.deepEqual(await tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel)), ['linkedin', ...SOCIAL_CHANNELS.map(({ key }) => key).filter(key => key !== 'linkedin')]);
+  const order = () => tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel));
+  assert.deepEqual(await order(), ['linkedin', ...routeKeys.filter(key => key !== 'linkedin')]);
+  for (const picked of ['tiktok', 'threads', 'x']) {
+    await tab.evaluate(key => { location.hash = key; }, picked);
+    await tab.waitForFunction(key => document.querySelector('.sm-stop').dataset.channel === key, picked);
+    assert.deepEqual(await order(), [picked, ...routeKeys.filter(key => key !== picked)]);
+  }
   await tab.evaluate(() => { location.hash = ''; });
   await tab.waitForFunction(() => document.querySelector('.sm-stop').dataset.channel === 'instagram');
-  assert.deepEqual(await tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel)), SOCIAL_CHANNELS.map(({ key }) => key));
+  assert.deepEqual(await order(), routeKeys);
   await tab.context().close();
 });
 for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation can be paused, resumed and disabled at ${width} px`, async t => {
@@ -202,6 +218,10 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
     const style = getComputedStyle(el);
     return { name: style.animationName, iterations: style.animationIterationCount, state: style.animationPlayState };
   });
+  const highlights = () => tab.locator('.sm-town').evaluate(town =>
+    town.getAnimations({ subtree: true })
+      .filter(a => ['sm-hop', 'sm-highlight', 'sm-journey'].includes(a.animationName))
+      .map(a => ({ name: a.animationName, state: a.playState, duration: a.effect.getTiming().duration })));
   const checkPlayback = async paused => {
     assert.equal(await button.isVisible(), true);
     assert.equal(await button.getAttribute('aria-pressed'), String(paused));
@@ -211,6 +231,11 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
     assert.notEqual(name, 'none');
     assert.equal(iterations, 'infinite');
     assert.equal(state, paused ? 'paused' : 'running');
+    const tracks = await highlights();
+    assert.equal(tracks.filter(a => a.name === 'sm-journey').length, 1);
+    assert.equal(tracks.filter(a => a.name === 'sm-hop').length, routeKeys.length);
+    assert.equal(tracks.filter(a => a.name === 'sm-highlight').length, routeKeys.length);
+    assert.ok(tracks.every(a => a.state === state && a.duration === tracks[0].duration));
   };
   await checkPlayback(false);
   await button.click();
@@ -220,20 +245,23 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
 
   await tab.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal((await animation()).name, 'none');
+  assert.deepEqual(await highlights(), []);
   assert.equal(await button.isVisible(), false);
   await tab.emulateMedia({ reducedMotion: 'no-preference' });
   await checkPlayback(false);
   await tab.evaluate(() => document.documentElement.classList.add('a11y-reduced-motion'));
   assert.equal((await animation()).name, 'none');
+  assert.deepEqual(await highlights(), []);
   assert.equal(await button.isVisible(), false);
 });
 test('each pin and button light up as the dot reaches them on both routes', async t => {
   const tab = await open(1366);
   t.after(() => tab.context().close());
-  for (const [locale, width] of [['he', 1366], ['en', 390]]) {
+  for (const [locale, width, first] of [['he', 1366, 'facebook'], ['en', 390, 'tiktok'], ['en', 901, 'threads'], ['he', 900, 'x']]) {
     await tab.emulateMedia({ reducedMotion: 'no-preference' });
     await tab.setViewportSize({ width, height: 900 });
-    await tab.goto(origin + pagePath(locale, 'social-media/#facebook'));
+    await tab.goto(origin + pagePath(locale, 'social-media/#' + first));
+    assert.equal(await tab.locator('.sm-stop').first().getAttribute('data-channel'), first);
     await tab.locator('.sm-motion').click();
     const results = await tab.evaluate(async () => {
       const town = document.querySelector('.sm-town');
@@ -252,21 +280,24 @@ test('each pin and button light up as the dot reaches them on both routes', asyn
       seek(0);
       const rest = pinStyles();
       return stops.map((stop, i) => {
-        seek(Number(getComputedStyle(stop).getPropertyValue('--arrival')));
+        const arrival = Number(getComputedStyle(stop).getPropertyValue('--arrival'));
+        seek(arrival);
         const progress = -parseFloat(getComputedStyle(pulse).strokeDashoffset) / Number(route.getAttribute('pathLength'));
         const dot = route.getPointAtLength(route.getTotalLength() * progress).matrixTransform(route.getScreenCTM());
         const link = stop.querySelector('a'), box = link.getBoundingClientRect();
         const marker = getComputedStyle(link, '::after');
-        const x = box.left + parseFloat(marker.left) + parseFloat(marker.width) / 2 + new DOMMatrix(marker.transform).e;
-        const y = box.top + parseFloat(marker.top);
+        const transform = new DOMMatrix(marker.transform);
+        const x = box.left + parseFloat(marker.left) + parseFloat(marker.width) / 2 + transform.e;
+        const y = box.top + parseFloat(marker.top) + parseFloat(marker.height) / 2 + transform.f;
         const at = pinStyles();
-        seek(Number(getComputedStyle(stop).getPropertyValue('--arrival')) + .08);
-        return { distance: Math.hypot(dot.x - x, dot.y - y), active: at[i],
+        seek(arrival + .08);
+        return { arrival, distance: Math.hypot(dot.x - x, dot.y - y), active: at[i],
           jumps: at.map((s,j) => s.height > rest[j].height * 1.06), settled: pinStyles()[i].height === rest[i].height };
       });
     });
-    assert.equal(results.length, 4);
-    results.forEach(({ distance, active, jumps, settled }, i) => {
+    assert.equal(results.length, routeKeys.length);
+    results.forEach(({ arrival, distance, active, jumps, settled }, i) => {
+      assert.ok(arrival > (results[i - 1]?.arrival ?? 0) && arrival < 1, `${width}px pin ${i} out of route order`);
       assert.ok(distance < 2, `${width}px pin ${i} missed the dot by ${distance}px`);
       assert.deepEqual(jumps, results.map((_, j) => j === i));
       assert.equal(active.color, 'rgb(9, 95, 246)');

@@ -18,7 +18,7 @@
   font-family: "DM Sans", "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
 }
 .sm svg { display: block; }
-.sm-town { --sm-cycle: 13s; position: relative; overflow: hidden; background: var(--sm-paper); }
+.sm-town { --sm-cycle: 15s; position: relative; overflow: hidden; background: var(--sm-paper); }
 .sm-stage { isolation: isolate; container-type: inline-size; position: relative; max-width: 1880px; height: clamp(708px,57.6vw,1083px); margin: auto; }
 .sm-map, .sm-streets, .sm-map img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sm-map { z-index: -1; direction: ltr; }
@@ -63,11 +63,14 @@
 .sm-stops { margin: 0; padding: 0; list-style: none; }
 /* Arrival = .98 × length of the route up to the marker / full SVG length.
    Times belong to positions, even when another network moves to the front. */
-.sm-stop:nth-child(1) { --arrival: .108010; inset-inline-end: 81.096%; top: 55.258%; --pin: 5.45cqw; --accent: var(--sm-blue); }
-.sm-stop:nth-child(2) { --arrival: .317795; inset-inline-end: 58.356%; top: 62.768%; }
-.sm-stop:nth-child(3) { --arrival: .530768; inset-inline-end: 36.233%; top: 57.725%; }
-.sm-stop:nth-child(4) { --arrival: .740932; inset-inline-end: 15.616%; top: 60.62%; }
-.sm-stop { --accent: var(--sm-ink); --pin: 4.59cqw; position: absolute; transform: translateX(var(--sm-shift)); width: 18.5%; }
+.sm-stop:nth-child(1) { --arrival: .080438; inset-inline-end: 86.0274%; top: 56.7597%; --pin: 5.2cqw; --accent: var(--sm-blue); }
+.sm-stop:nth-child(2) { --arrival: .190645; inset-inline-end: 73.5616%; top: 62.6609%; }
+.sm-stop:nth-child(3) { --arrival: .30234; inset-inline-end: 61.0959%; top: 56.1159%; }
+.sm-stop:nth-child(4) { --arrival: .414964; inset-inline-end: 48.6301%; top: 63.1974%; }
+.sm-stop:nth-child(5) { --arrival: .532104; inset-inline-end: 36.1644%; top: 54.2918%; }
+.sm-stop:nth-child(6) { --arrival: .644885; inset-inline-end: 23.6986%; top: 61.3734%; }
+.sm-stop:nth-child(7) { --arrival: .755482; inset-inline-end: 11.2329%; top: 55.2575%; }
+.sm-stop { --accent: var(--sm-ink); --pin: 4.36cqw; position: absolute; transform: translateX(var(--sm-shift)); width: 11.75%; }
 .sm-stop a { position: relative; display: block; text-align: center; padding-top: 2.37cqw; color: inherit; text-decoration: none; }
 .sm-stop a::after {
   content: ""; position: absolute; inset-inline-end: 50%; top: 0; transform: translate(var(--sm-shift),-50%);
@@ -82,15 +85,15 @@
 }
 .sm-stop:first-child .sm-pin { filter: drop-shadow(0 4px 2px #14307916) drop-shadow(0 8px 8px #0059ff32); }
 .sm-caption { display: flex; flex-direction: column; align-items: center; }
-.sm-stop__name { font-size: clamp(21px,2.08cqw,39px); font-weight: 780; letter-spacing: -.041em; line-height: 1.13; }
-.sm-stop__text { font-size: clamp(14px,1.16cqw,22px); line-height: 1.38; color: var(--sm-text); margin: .36em 0 .94em; text-wrap: balance; font-weight: 455; }
+.sm-stop__name { font-size: clamp(18px,1.79cqw,33px); font-weight: 780; letter-spacing: -.041em; line-height: 1.13; }
+.sm-stop__text { font-size: clamp(13px,1.04cqw,19px); line-height: 1.38; color: var(--sm-text); margin: .34em 0 .8em; text-wrap: balance; font-weight: 455; }
 .sm-stop__button, .sm-question a {
   display: flex; align-items: center; justify-content: center; gap: .7em; background: #fff;
   font-size: clamp(14px,1.13cqw,21px); font-weight: 650; line-height: 1.22; text-align: center;
   transition: color .18s,border-color .18s,box-shadow .18s,background-color .18s;
 }
 .sm-stop__button {
-  width: 96%; max-width: 16.7cqw; min-height: max(46px,3.63cqw); padding: .42em .55em;
+  width: 100%; max-width: 16.7cqw; min-height: max(46px,3.63cqw); padding: .5em .4em;
   border: 1.25px solid #74808f; border-radius: 12px; box-shadow: 0 3px 5px #0e253809;
 }
 .sm-stop__button span { text-wrap: balance; overflow-wrap: anywhere; }
@@ -100,18 +103,6 @@
 .sm-stop a:focus-visible .sm-stop__button, .sm-gate:focus-visible, .sm-question a:focus-visible, .sm-motion:focus-visible { outline: 3px solid #0050be; outline-offset: 4px; }
 html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color: var(--sm-blue); transform: translate(var(--sm-shift),-106%) scale(1.06); }
 .sm-stop a:is(:hover,:focus-visible) .sm-stop__button { background: #0659e9; color: #fff; border-color: #0659e9; box-shadow: 0 7px 17px #095ade37; }
-
-/* TikTok, Threads and X: a plain row between the map and the question. */
-.sm-more { width: min(100%,1880px); margin: auto; padding: clamp(18px,1.9vw,34px) 6.9%; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px,1.2vw,22px); }
-.sm-more a {
-  display: flex; align-items: center; justify-content: center; gap: .65em; min-height: 48px; padding: .6em 1.25em;
-  color: var(--sm-ink); background: #fff; border: 1.25px solid #74808f; border-radius: 12px; text-decoration: none;
-  font-size: clamp(14px,1.13vw,20px); font-weight: 650; line-height: 1.22;
-  transition: color .18s,border-color .18s,background-color .18s;
-}
-.sm-more svg { width: 1.25em; height: 1.25em; flex: none; }
-.sm-more a:is(:hover,:focus-visible) { background: #0659e9; border-color: #0659e9; color: #fff; }
-.sm-more a:focus-visible { outline: 3px solid #0050be; outline-offset: 4px; }
 
 .sm-question__inner { width: min(100%,1880px); margin: auto; min-height: clamp(85px,6.8vw,124px); padding: 18px 6.9%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .sm-question p { font-size: clamp(17px,1.34vw,24px); margin: 0; color: var(--sm-text); }
@@ -173,19 +164,25 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
   .sm-map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,var(--sm-paper),transparent 7%,transparent 94%,var(--sm-paper)); }
 }
 @media (min-width: 901px) {
-  .sm-here { max-width: 12.5cqw; white-space: normal; text-align: center; text-wrap: balance; }
+  html:not(.a11y-text-scaled) .sm-stop__text { min-height: 2lh; display: grid; align-items: center; hyphens: auto; overflow-wrap: anywhere; }
+  .sm-stop__button { font-size: clamp(13px,1.01cqw,18px); gap: .35em; }
+  /* Keep the full label outside the first pin's arc, including at peak scale. */
+  .sm-here { inset-inline-end: calc(50% + 1.15cqw); max-width: 9.2cqw; white-space: normal; text-align: center; text-wrap: balance; }
 }
 @media (max-width: 1120px) {
-  .sm-stop { width: 19.5%; --pin: 5.6cqw; }
-  .sm-stop:first-child { --pin: 6.6cqw; }
+  .sm-stop { --pin: 5.2cqw; }
+  .sm-stop:first-child { --pin: 5.95cqw; }
   .sm-stop a { padding-top: 26px; }
-  .sm-stop__button { max-width: 18cqw; gap: .55em; }
+  .sm-stop__button { gap: .3em; }
   .sm-stop__text { font-size: clamp(13px,1.44cqw,16px); }
   .sm-gate { width: 18.6%; }
   .sm-here { font-size: 13px; }
 }
 
-/* On narrow screens the road runs along the outside of the four links. */
+@media (min-width: 901px) and (max-width: 1230px) {
+  .sm-stop__button svg { display: none; }
+}
+/* On narrow screens the road runs alongside all seven links. */
 @media (max-width: 900px) {
   /* Leave the captions clear. The accessibility controller avoids each pin
      and respects a position explicitly chosen by a visitor. */
@@ -195,32 +192,35 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
   }
   .sm .sm-wide { display: none; }
   .sm .sm-slim { display: block; }
-  .sm-stage { height: clamp(925px,222vw,1150px); max-width: 526px; }
-  .sm:lang(he) .sm-stage { height: clamp(819px,215.385vw,1040px); }
+  .sm-stage { height: clamp(1391px,333.79vw,1729px); max-width: 526px; }
+  .sm:lang(he) .sm-stage { height: clamp(1231px,323.846vw,1564px); }
   .sm-map img { opacity: .57; width: max(100vw,100%); height: 100%; left: 50%; transform: translateX(-50%); object-fit: cover; object-position: 44.8% 50%; }
   .sm-map::before {
     content: ""; position: absolute; z-index: 1; inset: 0;
-    background: radial-gradient(ellipse 23% 9.4% at 18% 9%,#fafaf6 20%,#fafaf6f0 54%,transparent),
-      radial-gradient(ellipse 52% 19% at 75% 12%,#fafaf6 44%,#fafaf6f0 71%,transparent),
+    background: radial-gradient(ellipse 23% 6.25% at 18% 6%,#fafaf6 20%,#fafaf6f0 54%,transparent),
+      radial-gradient(ellipse 52% 12.65% at 75% 8%,#fafaf6 44%,#fafaf6f0 71%,transparent),
       linear-gradient(90deg,transparent 6%,#f8f8f3b0 31%,#f8f8f3 43%,#f8f8f3fa 89%,#f8f8f345);
     mask-image: linear-gradient(transparent,#000 4%,#000 94%,transparent);
   }
   .sm-slim { z-index: 2; }
   .sm-motion { top: 6px; inset-inline-end: 8px; }
-  .sm-copy { inset-inline-start: 5.4%; width: 62.8%; top: 3%; min-height: 21%; }
+  .sm-copy { inset-inline-start: 5.4%; width: 62.8%; top: 2%; min-height: 13.97%; }
   .sm-eyebrow { font-size: clamp(12px,3.25cqw,16px); }
   .sm-eyebrow::before { width: 1.32em; }
   .sm h1 { font-size: max(18px,calc(7.72cqw * var(--sm-scale,1))); margin: .33em 0 .3em; line-height: 1.1; }
   .sm:lang(he) .sm-copy h1 { font-size: 9.32cqw; line-height: 1.045; }
   .sm .sm-stage .sm-copy .sm-lead { font-size: clamp(14px,3.93cqw,19px); line-height: 1.4; }
-  .sm-gate { width: 22%; inset-inline-end: 17.95%; top: 12.143%; }
-  .sm-origin { inset-inline-end: 12.31%; top: 26.55%; width: 4.65cqw; border-width: 2px; box-shadow: 0 0 0 1.15cqw #1269ff26; }
+  .sm-gate { width: 22%; inset-inline-end: 17.95%; top: 8.076%; }
+  .sm-origin { inset-inline-end: 12.31%; top: 17.656%; width: 4.65cqw; border-width: 2px; box-shadow: 0 0 0 1.15cqw #1269ff26; }
   .sm-here { bottom: auto; top: 50%; inset-inline-end: calc(100% + 3.5cqw); transform: translateY(-50%); font-size: clamp(13px,3.6cqw,17px); }
-  .sm-stop:nth-child(1) { --arrival: .321122; top: 42.024%; --point: 24.103%; --pin: 15.6cqw; }
-  .sm-stop:nth-child(2) { --arrival: .503892; top: 58.81%; --point: 12.31%; }
-  .sm-stop:nth-child(3) { --arrival: .685705; top: 75.595%; --point: 23.59%; }
-  .sm-stop:nth-child(4) { --arrival: .867282; top: 92.38%; --point: 12.565%; }
-  .sm-stops .sm-stop { inset-inline-end: 0; width: 100%; height: 14%; transform: translateY(-72%); }
+  .sm-stop:nth-child(1) { --arrival: .206124; --point: 24.1026%; top: 27.9493%; --pin: 15.6cqw; }
+  .sm-stop:nth-child(2) { --arrival: .323441; --point: 12.3077%; top: 39.1132%; }
+  .sm-stop:nth-child(3) { --arrival: .440144; --point: 23.5897%; top: 50.2771%; }
+  .sm-stop:nth-child(4) { --arrival: .556695; --point: 12.5641%; top: 61.441%; }
+  .sm-stop:nth-child(5) { --arrival: .673724; --point: 24.1026%; top: 72.6049%; }
+  .sm-stop:nth-child(6) { --arrival: .791316; --point: 12.3077%; top: 83.7688%; }
+  .sm-stop:nth-child(7) { --arrival: .90809; --point: 23.5897%; top: 94.9327%; }
+  .sm-stops .sm-stop { inset-inline-end: 0; width: 100%; height: 9.31%; transform: translateY(-72%); }
   .sm-stop { --pin: 13.6cqw; }
   .sm-stop a { height: 100%; padding: 0; }
   .sm-pin { top: calc(72% - 1.63cqw); inset-inline-end: var(--point); }
@@ -230,8 +230,6 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
   .sm-stop__text { font-size: clamp(14px,3.82cqw,19px); margin: .19em 0 .55em; }
   .sm-stop__button { min-height: clamp(44px,11.28cqw,55px); width: 100%; max-width: none; font-size: clamp(14px,3.7cqw,19px); gap: .55em; border-radius: 10px; }
   .sm-stop:first-child .sm-stop__button { box-shadow: 0 6px 12px #0063ff24; }
-  .sm-more { padding: 18px 5.4%; }
-  .sm-more li { flex: 1 1 100%; max-width: 420px; }
   .sm-question__inner { min-height: 84px; gap: 10px; padding: 14px 4%; justify-content: center; flex-wrap: wrap; }
   .sm-question p { font-size: clamp(15px,4vw,19px); }
   .sm-question a { font-size: clamp(14px,3.62vw,17px); gap: .45em; min-height: 44px; padding: .65em .78em; }
@@ -253,7 +251,7 @@ html.a11y-text-scaled .sm :is(.sm-stage,.sm-copy,.sm-stop,.sm-caption,.sm-pin) {
 }
 html.a11y-text-scaled .sm .sm-stage { width: min(1170px,100% - 40px); margin-inline: auto; padding-block: 2rem; }
 html.a11y-text-scaled .sm .sm-copy h1 { font-size: 2.2rem; }
-html.a11y-text-scaled .sm :is(.sm-more a,.sm-copy .sm-lead,.sm-eyebrow,.sm-stop__text,.sm-stop__button,.sm-question a,.sm-question p) { font-size: 1rem; }
+html.a11y-text-scaled .sm :is(.sm-copy .sm-lead,.sm-eyebrow,.sm-stop__text,.sm-stop__button,.sm-question a,.sm-question p) { font-size: 1rem; }
 html.a11y-text-scaled .sm .sm-stops { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 2rem; margin-top: 2rem; }
 html.a11y-text-scaled .sm .sm-stop a { padding: 0; }
 html.a11y-text-scaled .sm .sm-pin { width: 58px; height: 74px; margin: 0 auto .75rem; }
