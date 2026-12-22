@@ -14,6 +14,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     selectablePlatforms?: string[];
     destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
+    metaConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
     delivery?: {mode: DeliveryMode; platforms: string[]};
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
@@ -32,6 +33,18 @@ export function getYoutubeConnection(user: FirebaseUser) {
 export function changeYoutubeConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
   return authenticatedRequest<YoutubeConnection>(profileApi, user, {
     url: action === "disconnect" ? youtubeAccountPath : youtubeAccountPath + "/" + action,
+    method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
+  });
+}
+
+export type MetaConnection = Pick<YoutubeConnection, "status" | "version" | "verifiedAt">;
+const metaAccountPath = base + "/accounts/meta";
+export function getMetaConnection(user: FirebaseUser) {
+  return authenticatedRequest<MetaConnection & {appId: string; configId: string; graphVersion: string}>(profileApi, user, { method: "GET", url: metaAccountPath });
+}
+export function changeMetaConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
+  return authenticatedRequest<MetaConnection>(profileApi, user, {
+    url: action === "disconnect" ? metaAccountPath : metaAccountPath + "/" + action,
     method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
   });
 }

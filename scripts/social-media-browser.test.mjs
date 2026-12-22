@@ -212,6 +212,35 @@ test("founder consents to the designated YouTube channel, verifies and disconnec
   assert.deepEqual(writes, [["POST",base+"/connect",{version:0,code:"simulated-consent"}],["POST",base+"/verify",{version:1}],["DELETE",base,{version:2}]]);
 });
 
+test("founder connects both linked Meta assets with a one-use code and can verify and disconnect without publishing", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { admin:true, platformRole:"admin", enrolled:true, verified:true });
+  let version = 0;
+  const writes = [];
+  await context.route("https://connect.facebook.net/en_US/sdk.js", route => route.fulfill({
+    contentType: "application/javascript", body: `window.FB={init(){},login(cb,options){if(options.response_type==="code"&&options.config_id==="22") cb({authResponse:{code:"fixture-code"}})}};`,
+  }));
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    const headers = {"access-control-allow-origin":"*","access-control-allow-methods":"GET, POST, DELETE, OPTIONS","access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if(req.method()==="OPTIONS") return route.fulfill({status:204,headers});
+    const path = new URL(req.url()).pathname;
+    if(path.endsWith("/availability")) return route.fulfill({headers,json:{stagingEnabled:true,publishingEnabled:false,metaConnectionEnabled:true,selectablePlatforms:["facebook","instagram"],mediaTypes:["image/jpeg"],uploadLimit:12582912,captionLimit:2200}});
+    if(req.method()==="GET") return route.fulfill({headers,json:{status:"disconnected",version,appId:"11",configId:"22",graphVersion:"v24.0"}});
+    writes.push([req.method(),path,req.postDataJSON()]);
+    return route.fulfill({headers,json:{status:req.method()==="DELETE"?"disconnected":"connected",version:++version}});
+  });
+  await page.goto(origin+"/dashboard/social-media/?lang=he");
+  await page.getByRole("button",{name:"חיבור עם Meta"}).click();
+  await page.getByRole("button",{name:"המשך ל־Meta"}).click();
+  await page.getByText("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.").waitFor();
+  await page.getByRole("button",{name:"בדיקת חיבור Meta"}).click();
+  await page.getByRole("button",{name:"ניתוק Meta מהדשבורד"}).click();
+  await page.getByRole("button",{name:"המשך ל־Meta"}).waitFor();
+  const path = "/api/v1/social-media/accounts/meta";
+  assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/verify",{version:1}],["DELETE",path,{version:2}]]);
+});
+
 test("live approval requires the connected brand, a caption and approved visibility, then sends explicit live consent", async (t) => {
   const { origin, browser } = await startSite(t);
   const {page, context} = await scenario(browser, {admin:true,platformRole:"admin",enrolled:true,verified:true});

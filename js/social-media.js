@@ -9,6 +9,7 @@ import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
+import { mountMetaConnection } from "./social-meta.js?v=20261222meta1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -33,6 +34,7 @@ let sending = false;
 let generation = 0;
 let historyView;
 let youtubeStatus;
+let metaStatus;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
 const videoPrivacy = byId("social-video-privacy");
@@ -105,6 +107,9 @@ function showDestinationReadiness(platforms, simulation) {
     else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
+    else if (["facebook", "instagram"].includes(platform) && access?.metaConnectionEnabled) reason = metaStatus === "connected"
+      ? copy("היעד אומת מול Meta. הפרסום כבוי.", "Destination verified with Meta. Publishing is off.")
+      : copy("נדרש אישור בחיבור Meta.", "Consent is required in the Meta connection panel.");
     else if (platform === "facebook") reason = copy("נדרש חיבור אפליקציית Meta לדף לצורך פרסום.", "Publishing requires a Meta app connected to this Page.");
     else if (platform === "instagram") reason = copy("נדרש חיבור אפליקציית Meta לחשבון המקצועי לצורך פרסום.", "Publishing requires a Meta app connected to this professional account.");
     else reason = copy("מסירת טיוטה דורשת אישור TikTok.", "Draft upload requires TikTok approval.");
@@ -287,9 +292,11 @@ initializeSiteAuth(async (identity) => {
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
   youtubeStatus = undefined;
+  metaStatus = undefined;
   historyView?.dispose();
   historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
+  byId("social-meta-connection").replaceChildren();
   form.hidden = true;
   form.reset();
   clearSelection();
@@ -317,6 +324,9 @@ initializeSiteAuth(async (identity) => {
     byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
     const youtubeDestination = result.destinations?.find(d => d.platform === "youtube");
+    if (result.metaConnectionEnabled) mountMetaConnection(byId("social-meta-connection"), user, copy, state => {
+      if (ticket === generation) { metaStatus = state; updateForm(); }
+    });
     for (const option of videoPrivacy.options) {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
