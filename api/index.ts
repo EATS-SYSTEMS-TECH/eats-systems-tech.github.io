@@ -14,7 +14,7 @@ export {
   deletePortalAccess,
 } from "./auth/approve-email.js";
 export { profileApi } from "./api.js";
-export { socialMediaAvailability, uploadSocialMedia, approveSocialMedia } from "./social-media.js";
+export { socialMediaAvailability, uploadSocialMedia, approveSocialMedia, getYoutubeConnection, changeYoutubeConnection } from "./social-media.js";
 export { portalRequest, portalExport } from "./host/portal-request.js";
 export {
   pendingMembershipInvitations,

@@ -24,6 +24,11 @@ body[data-product="social-media"] .platform-shell { padding: 0; }
 .social-heading .social-icon { width: 1.65rem; height: 1.65rem; color: #47556e; }
 .social-media form:not([hidden]) { display: grid; gap: 1.5rem; margin-block-start: .6rem; }
 .social-media form p { margin: 0; }
+.youtube-connection:empty { display: none; }
+.youtube-connection section { padding: 1rem; border: 1px solid #dce3eb; border-radius: 10px; }
+.youtube-connection h2 { margin: 0 0 .35rem; font-size: 1rem; }
+.youtube-connection section > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
+.youtube-connection button { min-height: 44px; }
 .social-media #social-mode, .social-media #platforms-help { color: #526177; }
 .social-media #social-mode { line-height: 1.5; }
 #social-status { color: #30476a; margin-block: .65rem; }

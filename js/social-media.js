@@ -7,6 +7,7 @@ import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
+import { mountYoutubeConnection } from "./social-youtube.js?v=20261222youtube1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -213,6 +214,7 @@ initializeSiteAuth(async (identity) => {
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
+  byId("social-youtube-connection").replaceChildren();
   form.hidden = true;
   form.reset();
   clearSelection();
@@ -232,6 +234,7 @@ initializeSiteAuth(async (identity) => {
       return;
     }
     access = result;
+    if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy);
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
     for (const option of platformInputs) {

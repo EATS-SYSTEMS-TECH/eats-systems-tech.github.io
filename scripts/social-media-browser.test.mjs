@@ -128,6 +128,38 @@ test("an older staging service keeps the composer usable without a platform pick
   await page.goto(origin + "/dashboard/social-media/");
   await page.locator("#social-form").waitFor();
   assert.equal(await page.locator("#social-platforms").isHidden(), true);
+  assert.equal(await page.locator("#social-youtube-connection").isHidden(), true);
+});
+
+test("founder consents to the designated YouTube channel, verifies and disconnects without publishing", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });
+  const writes = [];
+  let version = 0;
+  const scope = ["https://www.googleapis.com/auth/youtube.readonly", "https://www.googleapis.com/auth/youtube.upload"];
+  await context.route("https://accounts.google.com/gsi/client", route => route.fulfill({
+    contentType:"application/javascript", body: `window.google={accounts:{oauth2:{initCodeClient:options=>({requestCode(){options.callback({code:"simulated-consent"})}})}}};`,
+  }));
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    const headers = {"access-control-allow-origin":"*", "access-control-allow-methods":"GET, POST, DELETE, OPTIONS", "access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if(req.method()==="OPTIONS") return route.fulfill({status:204, headers});
+    if(path.endsWith("/availability")) return route.fulfill({headers,json:{stagingEnabled:true, publishingEnabled:false, youtubeConnectionEnabled:true, selectablePlatforms:["youtube"], uploadLimit:12582912,captionLimit:2200,mediaTypes:["video/mp4"]}});
+    const account = {status:"disconnected", version, handle:"@WIFIGATE", channelId:"UCE6XUdZRZKTpu8fXTiU6vMw"};
+    if(req.method()==="GET") return route.fulfill({headers,json:{...account,clientId:"test.apps.googleusercontent.com",scopes:scope}});
+    writes.push([req.method(),path,req.postDataJSON()]);
+    version++;
+    return route.fulfill({headers,json:{...account,version,status:req.method()==="DELETE"?"disconnected":"connected"}});
+  });
+  await page.goto(origin + "/dashboard/social-media/?lang=he");
+  await page.getByRole("button",{name:"חיבור עם Google"}).click();
+  await page.getByText("ערוץ @WIFIGATE מחובר. הפרסום כבוי.").waitFor();
+  await page.getByRole("button",{name:"בדיקת החיבור"}).click();
+  await page.getByRole("button",{name:"ניתוק מהדשבורד"}).click();
+  await page.getByRole("button",{name:"חיבור עם Google"}).waitFor();
+  const base = "/api/v1/social-media/accounts/youtube";
+  assert.deepEqual(writes, [["POST",base+"/connect",{version:0,code:"simulated-consent"}],["POST",base+"/verify",{version:1}],["DELETE",base,{version:2}]]);
 });
 
 test("an account without founder access cannot open the direct page", async (t) => {
