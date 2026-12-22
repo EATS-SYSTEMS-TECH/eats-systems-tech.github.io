@@ -45,7 +45,7 @@ const legalPages = ["privacy-policy", "terms-and-conditions", "cookies", "access
 const landingKeys = LANDING_PAGES.map((page) => page.key);
 const featureKeys = FEATURE_PAGES.map((page) => page.key);
 // A hidden page (js/hidden-pages.js) is a redirect to the home page, checked below.
-const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys, "contact-us"].filter((key) => !isPageHidden(key));
+const indexablePages = ["home", HOST_PAGE_KEY, MANAGER_PAGE_KEY, AUTO_OPEN_PAGE_KEY, ...featureKeys, ...nicheKeys, ...landingKeys, "contact-us", "social-media"].filter((key) => !isPageHidden(key));
 const interactivePages = [
   "home",
   HOST_PAGE_KEY,

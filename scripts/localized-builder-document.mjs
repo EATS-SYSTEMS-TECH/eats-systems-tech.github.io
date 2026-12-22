@@ -178,6 +178,8 @@ export function updateFooterStaticUi($, locale, footer) {
 }
 export function rewriteFooterLegalLinks($, locale) {
   for (const key of ['terms-and-conditions', 'privacy-policy', 'cookies', 'accessibility']) $('.site-footer__link[href*=\'' + key + '/\']').attr('href', buildPagePath(locale, key));
+  // A channel icon opens the social media page in this language with that channel first.
+  $('.site-footer__social-link[href*=\'social-media/#\']').each((_, node) => $(node).attr('href', buildPagePath(locale, 'social-media') + new URL($(node).attr('href'), siteOrigin).hash));
   $('.site-footer__link[href*=\'accessibility/\']').text(accessibilityLinkLabels[locale] || accessibilityLinkLabels.en);
 }
 export function updateAccessibilityMarkup($, copy, locale) {

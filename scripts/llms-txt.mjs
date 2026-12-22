@@ -36,6 +36,7 @@ export function buildLlmsTxt({ homeCopy, homeSeo, niches, pageUrl }) {
     "",
     `- Operator: EATS SYSTEMS TECH, Israel. Email: ${SUPPORT_EMAIL}. WhatsApp: ${WHATSAPP_URL}`,
     `- [Contact us](${SITE_ORIGIN}/contact-us/)`,
+    `- [WIFIGATE Social Media](${pageUrl("en", "social-media")}): follow the official channels.`,
     ...SOCIAL_PROFILES.map((profile) => `- ${profile}`),
     "",
     "## Optional",

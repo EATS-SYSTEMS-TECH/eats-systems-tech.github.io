@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as cheerio from 'cheerio';
-import { repoRoot, defaultLocale, siteOrigin, nowDate, changedFiles, COOKIE_CONSENT_VERSION, getBundle, getNestedValue, loadHomeCopy, readWindowGlobal, readHtmlTemplate, buildPagePath, buildPageUrl, buildOutputFilePath, buildAssetPrefix, rewriteStaticAssets, removeScripts, appendScripts, alternatesFor, applyDataI18nTranslations, setBodyDirection, updateFooterStaticUi, rewriteFooterLegalLinks, updateAccessibilityMarkup, insertPageDataScript, isRtl, serialize } from './localized-builder-document.mjs';
+import { repoRoot, defaultLocale, siteOrigin, nowDate, changedFiles, COOKIE_CONSENT_VERSION, getBundle, getNestedValue, loadHomeCopy, readWindowGlobal, readHtmlTemplate, buildPagePath, buildPageUrl, buildOutputFilePath, buildAssetPrefix, rewriteStaticAssets, removeScripts, appendScripts, alternatesFor, applyDataI18nTranslations, setBodyDirection, updateFooterStaticUi, rewriteFooterLegalLinks, updateAccessibilityMarkup, insertPageDataScript, formatTextForLocaleDirection, isRtl, serialize } from './localized-builder-document.mjs';
 import { getNichePageContent, getNicheChrome, buildNicheContext, applyHomepageCopy, updateHomeStaticUi, updateHomeWhereLinks, fillUseCaseBody, fillLandingSections, installUseCaseShopLink, installHighlightNote } from './localized-builder-content.mjs';
 import { SITE_LANGUAGES } from './site-languages.mjs';
 import { LOCAL_CURRENCY, VISIBLE_CURRENCIES, defaultPricingCurrency } from './pricing-currencies.mjs';
@@ -27,6 +27,7 @@ import { circularNiches, setNichePager, installUseCasePagerShells } from "./nich
 import { publishNicheVariant } from "./niche-publication.mjs";
 import { buildRedirectPage } from "./redirect-page.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
+import { SOCIAL_MEDIA_PAGE_KEY, getSocialMediaPageContent, renderSocialMediaMain, validateSocialMediaLocales } from './social-media-page.mjs';
 import { previousSitemapDates, sitemapDocument } from "./sitemap.mjs";
 import { buildLlmsTxt } from './llms-txt.mjs';
 import { buildNotFoundPage } from './not-found-page.mjs';
@@ -240,6 +241,30 @@ async function buildContactPages(homeData) {
       graph: [webPageNode({ type: 'ContactPage', url, title, description, locale })] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
     entries.push({ loc: url, changefreq: 'yearly', priority: '0.5' });
+  }
+  return entries;
+}
+
+// The footer's channel icons lead to this page; it links to the profiles.
+async function buildSocialMediaPages(homeData) {
+  const key = SOCIAL_MEDIA_PAGE_KEY, source = await readHtmlTemplate(template(key)), entries = [];
+  const [stylesheet, script] = await Promise.all(['css/social-media.css', 'js/social-media-page.js'].map(async file => {
+    const content = await fs.readFile(path.join(repoRoot, file), 'utf8');
+    return `${file}?v=${createHash('sha256').update(content.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12)}`;
+  }));
+  for (const { code: locale } of homeData.localeOptions) {
+    const $ = cheerio.load(source, { decodeEntities: false }), content = getSocialMediaPageContent(locale), assetPrefix = buildAssetPrefix(locale, key);
+    const { contact, footer } = homeData.homepageCopies[locale];
+    $('head > link[href*="css/social-media.css"]').attr('href', `../${stylesheet}`);
+    $('.sm').html(renderSocialMediaMain(locale, { assetPrefix, script: assetPrefix + script, whatsappLabel: contact.whatsappButton, text: value => formatTextForLocaleDirection(value, locale) }));
+    setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
+    updateFooterStaticUi($, locale, footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
+    const url = buildPageUrl(locale, key), title = content.seoTitle, description = content.seoDescription;
+    setPageMeta($, { locale, url, title, description, alternates: alternatesFor(homeData.localeOptions, key), image: SHARE_IMAGE,
+      graph: [webPageNode({ type: 'CollectionPage', url, title, description, locale, breadcrumbId: url + '#breadcrumb' }),
+        breadcrumbNode(url, [{ name: getNicheChrome(locale).homeLabel, url: buildPageUrl(locale) }, { name: 'WIFIGATE Social Media', url }])] });
+    await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
+    entries.push({ loc: url, changefreq: 'monthly', priority: '0.5' });
   }
   return entries;
 }
@@ -504,7 +529,7 @@ async function main() {
     accessibilityCopy: await readWindowGlobal('accessibility-copy.js', 'accessibilityCopy'), homepageCopies: await loadHomeCopy(SITE_LANGUAGES), cookieCopy: await readWindowGlobal('cookie-consent-copy.js', 'WIFIGATE_COOKIE_COPY'),
     protectedLocaleRoutes: new Set(NICHE_DEFINITIONS.map(({ key }) => key)), shopHeader: shopHeaderCopy };
   for (const { code } of homeData.localeOptions) if (!homeData.cookieCopy?.[code]?.reopen) throw Error(`Missing cookie settings translation for ${code}`);
-  const codes = homeData.localeOptions.map(item => item.code), problems = [...validateNichePageLocales(codes), ...validateLandingPageLocales(codes), ...validateAutoOpenPageLocales(codes, homeData.homepageCopies), ...validateFeaturePageLocales(codes, homeData.homepageCopies)];
+  const codes = homeData.localeOptions.map(item => item.code), problems = [...validateNichePageLocales(codes), ...validateLandingPageLocales(codes), ...validateAutoOpenPageLocales(codes, homeData.homepageCopies), ...validateFeaturePageLocales(codes, homeData.homepageCopies), ...validateSocialMediaLocales(codes)];
   if (problems.length) throw Error(`Niche page content validation failed (${problems.length} problems):\n  ${problems.join('\n  ')}`);
   for (const locale of codes) {
     if (!securityProofCopy(SECURITY_PROOF_PAGE_KEY, locale)) throw Error(`Missing security proof copy: ${locale}`);
@@ -518,7 +543,7 @@ async function main() {
   const notFoundAccessibility = await accessibilityComponents(defaultLocale);
   const notFound = () => buildNotFoundPage({ niches: englishNiches(), pageUrl: buildPageUrl, cookieConsentVersion: COOKIE_CONSENT_VERSION, accessibility: notFoundAccessibility });
   if (process.argv.includes('--consumer-consent-only')) { await writeOutputFile(path.join(repoRoot, '404.html'), notFound()); return; }
-  entries.push(...await buildSubscriptionPages(homeData), ...await buildUtilityPages(homeData), ...await buildContactPages(homeData));
+  entries.push(...await buildSubscriptionPages(homeData), ...await buildUtilityPages(homeData), ...await buildContactPages(homeData), ...await buildSocialMediaPages(homeData));
   await buildLoginPages(writeOutputFile);
   await writeOutputFile(path.join(repoRoot, 'sitemap.xml'), buildSitemap(entries, await readPreviousLastmods()));
   await writeOutputFile(path.join(repoRoot, 'llms.txt'), buildLlmsTxt({ homeCopy: homeData.homepageCopies.en, homeSeo: getNichePageContent('en').home, niches: englishNiches(), pageUrl: buildPageUrl }));

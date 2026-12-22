@@ -16,7 +16,7 @@ export const SHARE_IMAGE = { url: `${SITE_ORIGIN}/assets/img/wifigate-logo-share
 // to the same WIFIGATE entity.
 export const BRAND_ALTERNATE_NAMES = ["WiFi Gate", "Wi-Fi Gate", "Wifigate", "WiFiGate"];
 
-// The profiles the footer links to; they identify the company (sameAs).
+// The profiles /social-media/ links to; they identify the company (sameAs).
 export const SOCIAL_PROFILES = [
   "https://www.facebook.com/WIFIGATE.io",
   "https://www.youtube.com/@WIFIGATE",

@@ -1,0 +1,87 @@
+/* The social media page: a town map with the four channels as stops on the way
+   to the gate. The maps come from scripts/generate-social-media-map.py; the
+   stop positions below match its route. Every position is measured from the
+   side where the page's language starts, and the map is mirrored for
+   left-to-right languages. */
+.sm { --sm-ink: #0a0a0a; --sm-blue: #146bff; --sm-link: #0a55d9; --sm-text: #3f4240; background: #fff; color: var(--sm-ink); font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+.sm :is(h1, strong), .sm-eyebrow, .sm-here, .sm-stop__button, .sm-question a { font-family: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-weight: 700; }
+.sm-town { position: relative; height: 900px; overflow: hidden; border-bottom: 1px solid #dcddd8; background: #f2f2ee; }
+.sm-map img { position: absolute; top: 0; left: 50%; display: block; width: 2566px; max-width: none; height: 900px; margin-left: -1283px; }
+[dir="ltr"] .sm-map img { transform: scaleX(-1); }
+.sm-stage { position: absolute; top: 0; left: 50%; width: 1366px; height: 100%; margin-left: -683px; }
+.sm-copy { position: absolute; top: 48px; inset-inline-start: 98px; width: 545px; }
+.sm-eyebrow { margin: 0 0 .7rem; color: var(--sm-link); font-size: 1.05rem; }
+.sm h1 { margin: 0 0 1.1rem; color: var(--sm-ink); font-size: calc(4.25rem * var(--sm-scale, 1)); letter-spacing: -.02em; line-height: 1.1; }
+.sm h1 span { color: #0b60f2; }
+.sm-lead { max-width: 34rem; margin: 0; color: var(--sm-text); font-size: 1.16rem; line-height: 1.6; }
+.sm-here { position: absolute; top: 366px; inset-inline-start: 98px; margin: 0; color: var(--sm-link); font-size: .98rem; line-height: 1.3; }
+
+.sm-stops { margin: 0; padding: 0; list-style: none; }
+.sm-stop { position: absolute; top: var(--sm-y); inset-inline-start: calc(var(--sm-x) - 32px); width: 222px; }
+.sm-stop:nth-child(1) { --sm-x: 236px; --sm-y: 512px; }
+.sm-stop:nth-child(2) { --sm-x: 531px; --sm-y: 592px; }
+.sm-stop:nth-child(3) { --sm-x: 806px; --sm-y: 522px; }
+.sm-stop:nth-child(4) { --sm-x: 1076px; --sm-y: 592px; }
+.sm-stop a { position: relative; display: block; padding-top: 32px; color: var(--sm-ink); text-align: start; text-decoration: none; }
+.sm-pin { position: absolute; top: -80px; inset-inline-start: 0; display: block; width: 64px; height: 80px; }
+.sm-pin__body { fill: var(--sm-ink); stroke: #fff; stroke-width: 3; }
+.sm-stop__name { display: block; font-size: 1.45rem; line-height: 1.2; }
+.sm-stop__text { display: block; margin: .2rem 0 .8rem; color: var(--sm-text); font-size: 1rem; line-height: 1.4; }
+.sm-stop__button { display: flex; min-height: 48px; box-sizing: border-box; flex-wrap: wrap; align-items: center; justify-content: center; padding: .4rem .6rem; border: 1.5px solid var(--sm-ink); border-radius: 4px; background: #fff; font-size: 1rem; line-height: 1.25; text-align: center; white-space: pre-wrap; transition: background-color 160ms ease, color 160ms ease; }
+.sm-stop a:hover .sm-stop__button { background: var(--sm-ink); color: #fff; }
+.sm-stop a:focus-visible { outline: 3px solid var(--sm-blue); outline-offset: 6px; border-radius: 4px; }
+.sm-stop:first-child { inset-inline-start: calc(var(--sm-x) - 42px); width: 240px; }
+.sm-stop:first-child .sm-pin { top: -105px; width: 84px; height: 105px; }
+.sm-stop:first-child .sm-pin__body { fill: var(--sm-blue); }
+.sm-stop:first-child .sm-stop__name { font-size: 1.75rem; }
+.sm-stop:first-child .sm-stop__button { min-height: 52px; border-color: var(--sm-blue); background: var(--sm-blue); color: #fff; font-size: 1.08rem; }
+.sm-stop:first-child a:hover .sm-stop__button { border-color: #0a55d9; background: #0a55d9; }
+
+.sm-question { padding: 1.9rem 0; }
+.sm-question__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; width: min(1170px, 100% - 40px); margin-inline: auto; }
+.sm-question p { margin: 0; color: var(--sm-text); font-size: 1.05rem; line-height: 1.5; }
+.sm-question strong { color: var(--sm-ink); }
+.sm-question a { display: inline-flex; min-height: 44px; align-items: center; color: var(--sm-link); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Up to 1199 px the route runs down the page. The introduction may be as tall
+   as its language needs: the map is anchored to the bottom, under the stops. */
+@media (max-width: 1199px) {
+  .sm-town { height: auto; }
+  .sm-map img { top: auto; bottom: 0; left: auto; width: 1200px; height: 1750px; margin: 0; }
+  [dir="rtl"] .sm-map img { right: 0; }
+  [dir="ltr"] .sm-map img { left: 0; }
+  .sm-stage { position: relative; left: 0; width: 100%; height: auto; margin: 0; }
+  .sm-copy { position: relative; top: auto; inset-inline-start: auto; width: auto; max-width: 600px; padding: 28px 20px 0; }
+  .sm-eyebrow { margin-bottom: .5rem; font-size: 1rem; }
+  .sm h1 { margin-bottom: .8rem; font-size: calc(clamp(2.2rem, 11.4vw, 3.4rem) * var(--sm-scale, 1)); }
+  .sm-lead { max-width: 26rem; font-size: 1.03rem; }
+  .sm-route { position: relative; height: 1180px; }
+  .sm-here { top: 38px; inset-inline-start: 96px; font-size: 1rem; }
+  .sm-stop, .sm-stop:first-child { top: calc(var(--sm-y) - 58px); inset-inline-start: 0; width: 306px; }
+  .sm-stop:nth-child(1) { --sm-y: 184px; }
+  .sm-stop:nth-child(2) { --sm-y: 384px; }
+  .sm-stop:nth-child(3) { --sm-y: 584px; }
+  .sm-stop:nth-child(4) { --sm-y: 784px; }
+  .sm-stop a { padding: 0; padding-inline-start: 100px; }
+  .sm-pin { top: -22px; inset-inline-start: 20px; }
+  .sm-stop:first-child .sm-pin { top: -37px; inset-inline-start: 14px; width: 76px; height: 95px; }
+  .sm-stop__name { font-size: 1.35rem; }
+  .sm-stop:first-child .sm-stop__name { font-size: 1.5rem; }
+  .sm-stop__text { margin: .1rem 0 .5rem; font-size: .98rem; }
+  .sm-question { padding: 1.4rem 0; }
+}
+
+/* With enlarged text the stops leave the drawing and follow each other. */
+html.a11y-text-scaled .sm-map { display: none; }
+html.a11y-text-scaled .sm-town { height: auto; }
+html.a11y-text-scaled :is(.sm-stage, .sm-copy, .sm-route, .sm-here, .sm-stop, .sm-stop:first-child) { position: static; width: auto; max-width: none; height: auto; margin: 0; }
+html.a11y-text-scaled .sm-stage { width: min(1170px, 100% - 40px); margin-inline: auto; padding-block: 2rem; }
+html.a11y-text-scaled .sm-copy { padding: 0; }
+html.a11y-text-scaled .sm h1 { font-size: 2.2rem; }
+html.a11y-text-scaled .sm-here { display: none; }
+html.a11y-text-scaled .sm-stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-top: 2rem; }
+html.a11y-text-scaled .sm-stop a { display: flex; height: 100%; flex-direction: column; align-items: flex-start; padding: 0; }
+html.a11y-text-scaled .sm-stop .sm-pin { position: static; width: 64px; height: 80px; margin-bottom: .75rem; }
+html.a11y-text-scaled .sm-stop__button { width: 100%; margin-top: auto; }
+
+@media (prefers-reduced-motion: reduce) { .sm-stop__button { transition: none; } }
