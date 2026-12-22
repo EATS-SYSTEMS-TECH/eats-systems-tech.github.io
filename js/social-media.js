@@ -87,6 +87,31 @@ function selectedPlatforms() {
   return platformInputs.filter((option) => option.checked && !option.disabled && !option.closest("label").hidden).map((option) => option.value);
 }
 
+function showDestinationReadiness(platforms, simulation) {
+  const list = byId("social-brand-accounts");
+  const rows = [];
+  for (const option of platformInputs.filter(item => platforms.includes(item.value))) {
+    const platform = option.value;
+    const destination = access?.destinations?.find(item => item.platform === platform);
+    const account = document.createElement("bdi");
+    account.dir = "ltr";
+    account.textContent = option.closest("label").textContent.trim() + " " + (destination?.account || option.dataset.brandAccount);
+    let reason;
+    if (simulation) reason = copy("השליחה מתבצעת בהדמיה.", "Delivery is simulated.");
+    else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
+      ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
+      : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
+    else if (platform === "facebook") reason = copy("נדרש חיבור אפליקציית Meta לדף לצורך פרסום.", "Publishing requires a Meta app connected to this Page.");
+    else if (platform === "instagram") reason = copy("נדרש חיבור אפליקציית Meta לחשבון המקצועי לצורך פרסום.", "Publishing requires a Meta app connected to this professional account.");
+    else reason = copy("מסירת טיוטה דורשת אישור TikTok.", "Draft upload requires TikTok approval.");
+    const row = document.createElement("li");
+    row.append(account, " · " + reason);
+    rows.push(row);
+  }
+  list.replaceChildren(...rows);
+  list.hidden = !rows.length;
+}
+
 function updateForm() {
   input.disabled = sending;
   caption.disabled = sending;
@@ -94,15 +119,12 @@ function updateForm() {
   platformField.disabled = sending;
   byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
   const platforms = platformField.hidden ? [] : selectedPlatforms();
-  const accountNote = byId("social-brand-accounts");
-  const accounts = platformInputs.filter((option) => platforms.includes(option.value)).map((option) => {
-    const name = option.closest("label").textContent.trim();
-    return "\u2066" + name + " " + option.dataset.brandAccount + "\u2069";
-  });
-  accountNote.hidden = accounts.length === 0;
   const simulation = access?.delivery?.mode === "simulation";
-  accountNote.textContent = accounts.length ? (simulation ? copy("יעדים להדמיה: ", "Simulation destinations: ") : copy("יעדי המותג להכנה בלבד: ", "Brand destinations for staging only: ")) + accounts.join(" · ") : "";
-  const videoOnly = platforms.filter(p => p === "youtube" || (p === "tiktok" && simulation));
+  showDestinationReadiness(platforms, simulation);
+  const videoOnly = platforms.filter(p => {
+    const formats = access?.destinations?.find(item => item.platform === p)?.mediaTypes;
+    return formats ? formats.length === 1 && formats[0] === "video/mp4" : p === "youtube" || (p === "tiktok" && simulation);
+  });
   const incompatible = Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
@@ -271,7 +293,7 @@ initializeSiteAuth(async (identity) => {
       ? copy("בחרו יעדים לבדיקה. היעדים הזמינים מודגשים.", "Select destinations to test. Only configured simulators are available.")
       : copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
     byId("social-mode").textContent = simulation ? copy("סביבת בדיקה. האישור שולח את המדיה לספקים מדומים בלבד.", "Test environment. Approval sends the media to simulated providers only.") : stagingNotice;
-    byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ופרסום הפוסט", "Approve and publish post");
+    byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
     if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery);
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy);

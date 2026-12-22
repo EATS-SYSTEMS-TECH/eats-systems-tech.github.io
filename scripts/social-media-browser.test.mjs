@@ -75,6 +75,10 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   await page.locator("dialog[open]").waitFor();
   await page.keyboard.press("Escape");
   const approve = page.locator("#social-approve");
+  assert.match(await approve.innerText(), /אישור ושמירת הפוסט/);
+  const readiness = page.locator("#social-brand-accounts li");
+  assert.equal(await readiness.count(), 3);
+  assert.match(await readiness.filter({hasText:"YouTube"}).innerText(), /@WIFIGATE.*טרם הופעל/);
   const platforms = page.getByRole("checkbox");
   assert.equal(await platforms.count(), 4);
   assert.equal(await page.locator("#social-platforms input:checked").count(), 3);
@@ -105,6 +109,8 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   }
   assert.equal(await approve.isDisabled(), true);
   await page.getByText("Instagram", { exact: true }).click();
+  assert.equal(await readiness.count(), 1);
+  assert.match(await readiness.innerText(), /Instagram @wifigate.io.*Meta/);
   await page.getByLabel("טקסט לפרסום (רשות)").fill("");
   assert.equal(await approve.isEnabled(), true);
   await approve.click();

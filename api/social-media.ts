@@ -11,6 +11,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: false}[];
     youtubeConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
     delivery?: {mode: "simulation"; platforms: string[]};
