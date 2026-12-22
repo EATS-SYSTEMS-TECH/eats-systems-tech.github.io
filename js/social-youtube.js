@@ -23,7 +23,7 @@ function loadGoogle() {
   return googleLibrary;
 }
 
-export function mountYoutubeConnection(container, user, copy) {
+export function mountYoutubeConnection(container, user, copy, publishingEnabled = false, onState = () => {}) {
   const section = document.createElement("section");
   const title = document.createElement("h2");
   const status = document.createElement("p");
@@ -46,9 +46,10 @@ export function mountYoutubeConnection(container, user, copy) {
   }
   function render(message) {
     if (!active()) return;
+    onState(busy ? undefined : current?.status);
     actions.replaceChildren();
     status.textContent = message || (current?.status === "connected"
-      ? copy("ערוץ @WIFIGATE מחובר. הפרסום כבוי.", "Channel @WIFIGATE is connected. Publishing is off.")
+      ? (publishingEnabled ? copy("ערוץ @WIFIGATE מחובר.", "Channel @WIFIGATE is connected.") : copy("ערוץ @WIFIGATE מחובר. הפרסום כבוי.", "Channel @WIFIGATE is connected. Publishing is off."))
       : copy("נדרש אישור מבעל הערוץ @WIFIGATE.", "Consent from the owner of @WIFIGATE is required."));
     if (!current) {
       button(copy("טעינה מחדש", "Reload"), refresh);

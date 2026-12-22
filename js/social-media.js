@@ -1,5 +1,5 @@
-import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222delivery1";
-import { mountSocialHistory } from "./social-history.js?v=20261222delivery1";
+import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222ytupload1";
+import { mountSocialHistory } from "./social-history.js?v=20261222ytupload1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -8,7 +8,7 @@ import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
-import { mountYoutubeConnection } from "./social-youtube.js?v=20261222youtube1";
+import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -32,6 +32,7 @@ let previewUrl;
 let sending = false;
 let generation = 0;
 let historyView;
+let youtubeStatus;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
 const videoPrivacy = byId("social-video-privacy");
@@ -98,6 +99,9 @@ function showDestinationReadiness(platforms, simulation) {
     account.textContent = option.closest("label").textContent.trim() + " " + (destination?.account || option.dataset.brandAccount);
     let reason;
     if (simulation) reason = copy("השליחה מתבצעת בהדמיה.", "Delivery is simulated.");
+    else if (platform === "youtube" && destination?.publishingEnabled) reason = youtubeStatus === "connected"
+      ? copy("הערוץ מחובר וניתן להעלות אליו סרטון בחשיפה המאושרת.", "Channel connected. You can upload a video at the approved visibility.")
+      : copy("נדרש חיבור פעיל מבעל הערוץ לפני העלאה.", "An active channel owner connection is required to upload.");
     else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
@@ -112,6 +116,11 @@ function showDestinationReadiness(platforms, simulation) {
   list.hidden = !rows.length;
 }
 
+function canSendLive(platforms) {
+  return access?.delivery?.mode === "live" && platforms.length > 0 &&
+    platforms.every(p => p === "youtube" && youtubeStatus === "connected" && access.destinations?.some(d => d.platform === p && d.publishingEnabled));
+}
+
 function updateForm() {
   input.disabled = sending;
   caption.disabled = sending;
@@ -121,6 +130,14 @@ function updateForm() {
   const platforms = platformField.hidden ? [] : selectedPlatforms();
   const simulation = access?.delivery?.mode === "simulation";
   showDestinationReadiness(platforms, simulation);
+  if (access?.delivery?.mode === "live") {
+    const live = canSendLive(platforms);
+    byId("approve-label").textContent = live ? copy("אישור והעלאה ל־YouTube", "Approve and upload to YouTube") : copy("אישור ושמירת הפוסט", "Approve and save post");
+    byId("social-mode").textContent = live ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.")
+      : copy("הבחירה הנוכחית זמינה להכנה. האישור ישמור את הפוסט.", "This selection is available for staging. Approval saves the post.");
+    caption.required = live || access.captionRequired === true;
+    byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
+  }
   const videoOnly = platforms.filter(p => {
     const formats = access?.destinations?.find(item => item.platform === p)?.mediaTypes;
     return formats ? formats.length === 1 && formats[0] === "video/mp4" : p === "youtube" || (p === "tiktok" && simulation);
@@ -212,22 +229,25 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (approve.disabled) return;
   const current = selection;
+  const destinations = platformField.hidden ? undefined : selectedPlatforms();
+  const deliveryMode = canSendLive(destinations ?? []) ? "live" : access.delivery?.mode === "simulation" ? "simulation" : undefined;
   sending = true;
   updateForm();
   status.textContent = copy("שומר את האישור…", "Saving approval…");
   try {
-    const platforms = platformField.hidden ? undefined : selectedPlatforms();
+    const platforms = destinations;
     const details = videoOptions.hidden ? undefined : {title: videoTitle.value.trim(), privacy: videoPrivacy.value};
     await approveSocialMedia(user, current.id, caption.value, platforms, details);
     if (selection !== current) return;
     let message = copy("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.", "Post approved and saved. It has not been sent to social platforms.");
-    if (access.delivery?.mode === "simulation") {
-      status.textContent = copy("שולח לספקי הבדיקה שנבחרו…", "Sending to the selected simulated providers…");
+    if (deliveryMode) {
+      const live = deliveryMode === "live";
+      status.textContent = live ? copy("מעלה את הסרטון…", "Uploading the video…") : copy("שולח לספקי הבדיקה שנבחרו…", "Sending to the selected simulated providers…");
       try {
-        await dispatchSocialPost(user, current.id, platforms);
-        message = copy("תוצאות ההדמיה מופיעות בהיסטוריה לפי יעד.", "Simulation results are shown by destination in history.");
+        await dispatchSocialPost(user, current.id, platforms, deliveryMode);
+        message = live ? copy("תוצאת ההעלאה מופיעה בהיסטוריה.", "The upload outcome is shown in history.") : copy("תוצאות ההדמיה מופיעות בהיסטוריה לפי יעד.", "Simulation results are shown by destination in history.");
       } catch {
-        message = copy("הפוסט נשמר. בדקו בהיסטוריה את תוצאת ההדמיה.", "Post saved. Check history for the simulation result.");
+        message = copy("הפוסט נשמר. בדקו את תוצאת השליחה בהיסטוריה.", "Post saved. Check history for the delivery result.");
       }
       if (selection !== current) return;
     }
@@ -266,6 +286,7 @@ initializeSiteAuth(async (identity) => {
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
+  youtubeStatus = undefined;
   historyView?.dispose();
   historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
@@ -295,8 +316,14 @@ initializeSiteAuth(async (identity) => {
     byId("social-mode").textContent = simulation ? copy("סביבת בדיקה. האישור שולח את המדיה לספקים מדומים בלבד.", "Test environment. Approval sends the media to simulated providers only.") : stagingNotice;
     byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
-    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery);
-    if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy);
+    const youtubeDestination = result.destinations?.find(d => d.platform === "youtube");
+    for (const option of videoPrivacy.options) {
+      option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
+    }
+    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy);
+    if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy, youtubeDestination?.publishingEnabled, state => {
+      if (ticket === generation) { youtubeStatus = state; updateForm(); }
+    });
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
     for (const option of platformInputs) {

@@ -3,7 +3,7 @@ import {
   dispatchSocialPost,
   actOnSocialTarget,
   recentSocialPosts,
-} from "./api/index.js?v=20261222delivery1";
+} from "./api/index.js?v=20261222ytupload1";
 
 const names = {
   youtube: "YouTube",
@@ -12,7 +12,7 @@ const names = {
   tiktok: "TikTok",
 };
 
-export function mountSocialHistory(section, user, language, copy, delivery) {
+export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy) {
   const list = section.querySelector("[data-history-list]");
   const detail = section.querySelector("[data-history-detail]");
   const status = section.querySelector("[data-history-status]");
@@ -40,6 +40,8 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
   const states = {
     staged: copy("נשמר להכנה", "Staged"),
     processing: copy("השליחה בטיפול", "Processing"),
+    provider_processing: copy("הסרטון בעיבוד ב־YouTube", "YouTube is processing the video"),
+    needs_attention: copy("נדרשת בדיקה ב־YouTube Studio", "Review in YouTube Studio"),
     published: copy("פורסם", "Published"),
     failed: copy("השליחה נכשלה", "Delivery failed"),
     unknown: copy("תוצאת השליחה דורשת בירור", "Delivery outcome unknown"),
@@ -99,6 +101,9 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
         row.append(" · " + state);
         if (target.receipt)
           row.append(" · ", textElement("bdi", target.receipt));
+        if (target.reason === "video_rejected") row.append(" · " + copy("הסרטון נדחה או הוסר", "Video rejected or removed"));
+        if (target.reason === "session_expired") row.append(" · " + copy("פג תוקף ההעלאה. בדקו בערוץ אם הסרטון התקבל.", "Upload session expired. Check the channel for the video."));
+        if (target.reason === "visibility_mismatch") row.append(" · " + copy("החשיפה שונה מזו שאושרה", "Visibility differs from the approved setting"));
         if (target.reason === "needs_reconnect")
           row.append(
             " · " + copy("נדרש חידוש הרשאה", "Authorization must be renewed"),
@@ -117,7 +122,7 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
               " · " +
               privacy[target.youtubeDetails.privacy],
           );
-        if (simulated && delivery?.platforms.includes(target.platform)) {
+        if (delivery && target.deliveryMode === delivery.mode && delivery.platforms.includes(target.platform)) {
           if (
             target.status === "failed" &&
             Date.parse(target.retryAt) > Date.now()
@@ -131,15 +136,15 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
                 target.platform,
                 "retry",
                 target.attempt,
+                delivery.mode,
               ),
             );
           } else if (
-            ["unknown", "awaiting_completion", "processing"].includes(
+            ["unknown", "awaiting_completion", "processing", "provider_processing"].includes(
               target.status,
             )
           ) {
             actionButton(row, copy("בדיקת מצב", "Check status"), id, () =>
-              target.status === "processing" &&
               Date.parse(target.checkAfter) > Date.now()
                 ? getSocialPost(user, id)
                 : actOnSocialTarget(
@@ -148,6 +153,7 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
                     target.platform,
                     "reconcile",
                     target.attempt,
+                    delivery.mode,
                   ),
             );
           }
@@ -156,33 +162,34 @@ export function mountSocialHistory(section, user, language, copy, delivery) {
       }
       detail.append(rows);
       if (
-        delivery?.mode === "simulation" &&
+        delivery &&
         post.targets.every((t) => t.status === "staged")
       ) {
-        const ready = post.targets.every(
+        const live = delivery.mode === "live";
+        const ready = (!live || post.caption.trim()) && post.targets.every(
           (t) =>
             t.account &&
             delivery.platforms.includes(t.platform) &&
             (t.platform !== "youtube" ||
-              (post.mediaType === "video/mp4" && t.youtubeDetails?.title)) &&
+              (post.mediaType === "video/mp4" && t.youtubeDetails?.title && (!live || youtubePrivacy?.includes(t.youtubeDetails.privacy)))) &&
             (t.platform !== "tiktok" || post.mediaType === "video/mp4"),
         );
         if (ready) {
           actionButton(
             detail,
-            copy(
+            live ? copy("אישור העלאת הסרטון לערוץ בחשיפה הרשומה", "Confirm upload to the listed channel at the shown visibility") : copy(
               "אישור שליחה בהדמיה ליעדים הרשומים",
               "Confirm simulated delivery to listed destinations",
             ),
             id,
-            () => dispatchSocialPost(user, id, post.platforms),
+            () => dispatchSocialPost(user, id, post.platforms, delivery.mode),
           );
         } else {
           detail.append(
             textElement(
               "p",
               copy(
-                "להדמיה נדרש פוסט עם חשבונות זמינים ופרטי מדיה מתאימים. אפשר להכין פוסט חדש.",
+                "נדרש פוסט עם חשבונות זמינים ופרטי מדיה מתאימים. אפשר להכין פוסט חדש.",
                 "This approval needs available accounts and compatible media details. You can prepare a new post.",
               ),
             ),

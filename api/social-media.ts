@@ -1,6 +1,7 @@
 import { authenticatedRequest, profileApi, type FirebaseUser } from "./api.js";
 
 const base = "/api/v1/social-media";
+type DeliveryMode = "simulation" | "live";
 
 export function socialMediaAvailability(user: FirebaseUser) {
   return authenticatedRequest<{
@@ -11,10 +12,10 @@ export function socialMediaAvailability(user: FirebaseUser) {
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
-    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: false}[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
-    delivery?: {mode: "simulation"; platforms: string[]};
+    delivery?: {mode: DeliveryMode; platforms: string[]};
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
 }
 
@@ -52,11 +53,11 @@ type PostTarget = {
   account: string | null;
   status: string;
   youtubeDetails?: YoutubeDetails;
-  deliveryMode?: "simulation";
+  deliveryMode?: DeliveryMode;
   attempt?: number;
   receipt?: string | null;
   checkAfter?: string | null;
-  reason?: "rate_limited" | "needs_reconnect" | null;
+  reason?: "rate_limited" | "needs_reconnect" | "video_rejected" | "visibility_mismatch" | "session_expired" | null;
   retryAt?: string | null;
 };
 type DetailedPost = { post: PostSummary & { targets: PostTarget[] } };
@@ -65,11 +66,12 @@ export function dispatchSocialPost(
   user: FirebaseUser,
   id: string,
   platforms: string[],
+  mode: DeliveryMode = "simulation",
 ) {
   return authenticatedRequest<DetailedPost>(profileApi, user, {
     method: "POST",
     url: base + "/posts/" + encodeURIComponent(id) + "/publish",
-    data: { mode: "simulation", platforms },
+    data: { mode, platforms },
     timeout: 90_000,
   });
 }
@@ -80,6 +82,7 @@ export function actOnSocialTarget(
   platform: string,
   action: "retry" | "reconcile",
   attempt: number,
+  mode: DeliveryMode = "simulation",
 ) {
   return authenticatedRequest<DetailedPost>(profileApi, user, {
     method: "POST",
@@ -91,7 +94,7 @@ export function actOnSocialTarget(
       encodeURIComponent(platform) +
       "/" +
       action,
-    data: { mode: "simulation", attempt },
+    data: { mode, attempt },
     timeout: 90_000,
   });
 }

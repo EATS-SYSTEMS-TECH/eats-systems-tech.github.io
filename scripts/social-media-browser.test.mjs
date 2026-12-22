@@ -212,6 +212,45 @@ test("founder consents to the designated YouTube channel, verifies and disconnec
   assert.deepEqual(writes, [["POST",base+"/connect",{version:0,code:"simulated-consent"}],["POST",base+"/verify",{version:1}],["DELETE",base,{version:2}]]);
 });
 
+test("live approval requires the connected brand, a caption and approved visibility, then sends explicit live consent", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const {page, context} = await scenario(browser, {admin:true,platformRole:"admin",enrolled:true,verified:true});
+  const writes = [];
+  const headers = {"access-control-allow-origin":"*", "access-control-allow-methods":"GET, PUT, POST, OPTIONS", "access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    if (req.method() === "OPTIONS") return route.fulfill({status:204, headers});
+    const path = new URL(req.url()).pathname;
+    let json;
+    if (path.endsWith("/availability")) json = {stagingEnabled:true,publishingEnabled:true,captionRequired:false,postHistoryEnabled:true,youtubeConnectionEnabled:true,
+      selectablePlatforms:["youtube"],mediaTypes:["video/mp4"],captionLimit:2200,uploadLimit:12582912,
+      destinations:[{platform:"youtube",account:"@WIFIGATE",mediaTypes:["video/mp4"],publishingEnabled:true,privacy:["private"]}],delivery:{mode:"live",platforms:["youtube"]}};
+    else if (path.endsWith("/accounts/youtube")) json = {status:"connected",version:1};
+    else if (req.method() === "PUT") json = {uploadId:path.split("/").at(-1)};
+    else if (req.method() === "POST") {
+      writes.push([path,req.postDataJSON()]);
+      json = {post:{id:"fixture",status:"staged",publishingEnabled:false}};
+    } else if (path.endsWith("/posts")) json = {items:[],nextCursor:null};
+    else json = {post:{targets:[],platforms:[]}};
+    await route.fulfill({headers,json});
+  });
+  await page.goto(origin+"/dashboard/social-media/?lang=he");
+  const approve = page.getByRole("button",{name:"אישור והעלאה ל־YouTube"});
+  await approve.waitFor();
+  await page.locator("#social-file").setInputFiles({name:"video.mp4",mimeType:"video/mp4",buffer:Buffer.from("0000ftypisom0000")});
+  await page.getByText("המדיה הועלתה.").waitFor();
+  await page.locator("#social-video-title").fill("Brand video");
+  assert.deepEqual(await page.locator("#social-video-privacy option:enabled").evaluateAll(options => options.map(o => o.value)), ["private"]);
+  assert.equal(await approve.isDisabled(),true);
+  await page.locator("#social-caption").fill("Description");
+  assert.deepEqual(writes,[]);
+  await approve.click();
+  await page.getByText("תוצאת ההעלאה מופיעה בהיסטוריה.").waitFor();
+  assert.equal(writes.length,2);
+  assert.deepEqual(writes[0][1].youtubeDetails,{title:"Brand video",privacy:"private"});
+  assert.deepEqual(writes[1],[writes[0][0]+"/"+writes[0][1].uploadId+"/publish",{mode:"live",platforms:["youtube"]}]);
+});
+
 test("an account without founder access cannot open the direct page", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });
