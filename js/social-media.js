@@ -60,6 +60,7 @@ byId("dashboard-back").textContent = copy("חזרה לדשבורד", "Back to da
 byId("dashboard-back").href = dashboardHref;
 byId("social-file-label").textContent = copy("גררו לכאן מדיה או לחצו להעלאה", "Drop media here or click to upload");
 byId("social-choose").textContent = copy("בחירת קובץ", "Choose file");
+byId("social-channels-link").textContent = copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)");
 byId("platforms-label").textContent = copy("בחרו פלטפורמות לפרסום:", "Select publishing platforms:");
 byId("platforms-help").textContent = copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
 byId("social-caption-label").textContent = copy("טקסט לפרסום", "Post text");

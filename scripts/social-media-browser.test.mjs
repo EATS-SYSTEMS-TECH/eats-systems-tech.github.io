@@ -88,6 +88,13 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   await page.locator("#social-status").getByText("המדיה הועלתה.").waitFor();
   assert.equal(await approve.isDisabled(), true);
   await page.locator("#social-caption").fill("Test caption");
+  const channels = form.getByRole("link", { name: "ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)" });
+  const opened = page.waitForEvent("popup");
+  await channels.click();
+  const channelsPage = await opened;
+  await channelsPage.waitForURL(origin + "/he/social-media/");
+  await channelsPage.close();
+  assert.equal(await page.locator("#social-caption").inputValue(), "Test caption");
   assert.equal(await page.locator("#social-count").textContent(), "12 / 2,200");
   for (const option of await platforms.all()) {
     await option.focus();
