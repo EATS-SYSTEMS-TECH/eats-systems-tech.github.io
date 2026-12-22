@@ -4,7 +4,6 @@ import { workspaceText } from "./workspace-copy.js";
 const icons = {
   reservations: "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5v4",
   platform: "M12 2q4 3 9 4v5q0 7-9 11-9-4-9-11V6q5-1 9-4Zm-4 10 3 3 5-6",
-  products: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
 };
 
 function icon(name) {
@@ -60,30 +59,12 @@ export function prepareFounderWorkspace({ reservationsPage, directoryRoot, langu
     : t("חזרה לדשבורד", "Back to dashboard");
   directoryRoot.after(back);
 
-  const account = document.createElement("span");
-  account.className = "founder-identity";
   const guide = document.createElement("details");
   guide.className = "founder-guide";
   return {
-    show(user) {
+    show() {
       document.body.classList.add("founder-workspace");
-      find(".platform-header .brand").after(nav);
-      const switcher = find("#product-switcher-button");
-      if (switcher) {
-        switcher.prepend(icon("products"));
-        switcher.title = switcher.getAttribute("aria-label");
-      }
-      const profile = find("#manager-profile-button");
-      const label = document.createElement("bdi");
-      label.textContent = user.displayName || "";
-      account.replaceChildren(label);
-      const tag = find(".brand .dashboard-identity-tag");
-      if (tag) {
-        find(".brand .dashboard-identity-divider")?.remove();
-        account.append(tag);
-        profile.setAttribute("aria-description", tag.title);
-      }
-      profile.append(account);
+      heading.before(nav);
     },
     addGuide(section) {
       const summary = document.createElement("summary");
@@ -94,9 +75,6 @@ export function prepareFounderWorkspace({ reservationsPage, directoryRoot, langu
     clear() {
       document.body.classList.remove("founder-workspace");
       nav.remove();
-      account.remove();
-      account.replaceChildren();
-      find("#manager-profile-button").removeAttribute("aria-description");
       guide.remove();
       guide.open = false;
       guide.replaceChildren();

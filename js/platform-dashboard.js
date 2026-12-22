@@ -27,7 +27,6 @@ import {
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
 import { createDashboardHome } from "./dashboard-home.js";
-import { updateHomeBars } from "./dashboard-home-bars.js";
 import { profileDashboardCopy, profilePlanOpenLabels } from "./profile-dashboard-copy.js";
 import {
   canPreviewDashboard,
@@ -396,7 +395,6 @@ function clearPrivate() {
   reservationsAdmin?.close();
   reservationsAdmin = undefined;
   managerProfile?.clear();
-  if (home) updateHomeBars();
   managerDashboard?.close();
   managerDashboard = undefined;
   payDashboard?.close();
@@ -828,7 +826,7 @@ async function refresh() {
         showSecurity();
         return;
       }
-      founders.show(identity.user);
+      founders.show();
       if (reservationsPage) {
         reservationsAdmin = createReservationsAdmin({ root: directoryRoot, user, language });
         return;
@@ -1007,8 +1005,7 @@ function showIdentity(displayIdentity = identity, account = currentUser) {
   );
   const name = displayIdentity.user.displayName || displayIdentity.user.email || "WIFIGATE";
   $("#platform-account").textContent = name;
-  if (home) updateHomeBars();
-  else managerProfile?.avatar.bind(account);
+  if (!home) managerProfile?.avatar.bind(account);
   if (!$("#platform-account-panel")) return;
   $("#account-avatar").textContent = initial(name);
   $("#account-name").textContent = name;

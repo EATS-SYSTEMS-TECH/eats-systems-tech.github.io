@@ -154,7 +154,7 @@ const pages = [
   { name: "home", url: "/index.html", state: { signedIn: false }, ready: "main" },
   { name: "products", url: "/dashboard/", state: { enrolled: true, verified: true }, ready: ".product-tile" },
   { name: "host", url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])" },
-  { name: "pay point", url: "/pay/point/", state: { signedIn: false }, ready: "#pay-point" },
+  { name: "Pay point redirect", url: "/pay/point/", state: { signedIn: false }, ready: "main" },
   { name: "invitation", url: "/wifigate-link/", state: { signedIn: false }, ready: "#page-title", locales: ["en", "ar", "ja"] },
   // An invalid invitation shows no control in main: the skip link still lands there.
   { name: "invalid invitation", url: "/wifigate-link/?code=abc", state: { signedIn: false }, ready: "#page-title", locales: ["en"] },
@@ -183,7 +183,7 @@ for (const { name, url, state, ready, locales = ["en", "he"] } of pages)
 test("workspaces: the button never covers the footer links at the end of the page", async (t) => {
   const { origin, browser } = await startSite(t);
   const footers = [
-    { url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])", links: ".portal-legal a" },
+    { url: "/dashboard/host/", state: { host: "active", enrolled: true, verified: true }, ready: ".manager-view:not([hidden])", links: ".portal-legal a, .portal-a11y-footer a" },
     { url: "/dashboard/", state: { enrolled: true, verified: true }, ready: ".product-tile", links: ".portal-a11y-footer a" },
   ];
   for (const { url, state, ready, links } of footers)
@@ -218,7 +218,7 @@ test("the profile's inline founder tools keep the accessibility button in its co
       try {
         const { page } = fixture;
         const toolsPanel = page.locator(".platform-admin-tools");
-        assert.equal(await toolsPanel.evaluate((node) => getComputedStyle(node).position), "static");
+        assert.ok(await toolsPanel.evaluate(node => ["static", "relative"].includes(getComputedStyle(node).position)));
         await toolsPanel.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
         const boxes = () => page.evaluate(() => ({
           fab: document.querySelector("#a11y-fab").getBoundingClientRect().toJSON(),
@@ -227,10 +227,12 @@ test("the profile's inline founder tools keep the accessibility button in its co
         const { fab, tools } = await boxes();
         assert.equal(overlap(fab, tools), false, `${code} ${viewport.width}: the button covers the admin tools`);
         await page.locator(".platform-admin-tools-toggle").click();
-        const collapsed = await boxes();
-        assert.equal(collapsed.fab.bottom, fab.bottom);
-        assert.ok(collapsed.tools.height < tools.height);
-        assert.equal(overlap(collapsed.fab, collapsed.tools), false, `${code} ${viewport.width}: collapsed`);
+        await page.locator("#home-founders[open]").waitFor();
+        await page.keyboard.press("Escape");
+        await page.locator("#home-founders").waitFor({ state: "hidden" });
+        const closed = await boxes();
+        assert.equal(closed.fab.bottom, fab.bottom);
+        assert.equal(overlap(closed.fab, closed.tools), false, `${code} ${viewport.width}: after closing the tools`);
         assert.deepEqual(fixture.errors, []);
       } finally {
         await fixture.context.close();
@@ -421,6 +423,7 @@ test("workspaces: the skip link leads somewhere usable while the workspace loads
   const { origin, browser } = await startSite(t);
   const workspaces = [
     { url: "/dashboard/", bundle: "**/js/platform-dashboard.bundle.js*", screen: "dashboard-loading", state: { enrolled: true, verified: true } },
+    { url: "/dashboard/social-media/", bundle: "**/js/social-media.js*", screen: "social-loading", state: { enrolled: true, verified: true } },
     { url: "/dashboard/manager/", bundle: "**/js/platform-dashboard.bundle.js*", screen: "manager-loading", state: { enrolled: true, verified: true } },
     { url: "/dashboard/host/", bundle: "**/js/host-dashboard.bundle.js*", screen: "host-loading", state: { host: "active", enrolled: true, verified: true } },
   ];

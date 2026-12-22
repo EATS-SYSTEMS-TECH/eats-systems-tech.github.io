@@ -1,3 +1,4 @@
+import { updateDashboardAccount } from "./dashboard-home-bars.js";
 import { createProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import {
@@ -100,6 +101,7 @@ function clearSession() {
     "#account-name, #account-email, #account-plan",
   ))
     element.replaceChildren();
+  updateDashboardAccount();
   $("#host-workspace-roles")?.replaceChildren();
 }
 
@@ -121,6 +123,7 @@ function renderAccount(user) {
   $("#account-name").textContent = name;
   $("#account-email").textContent = profile.email || "";
   renderProfileRoles($("#account-plan"), { platformRole: identity?.platformRole, product: "host", role: identity?.hasPlan ? identity.role : null, verified: identity?.user?.emailVerified === true });
+  updateDashboardAccount();
   // Manager's sidebar lists organization roles only, never the plan role;
   // the plan role stays in the profile menu.
   const workspaceRoles = $("#host-workspace-roles");

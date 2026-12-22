@@ -1,3 +1,4 @@
+import { updateDashboardAccount } from "./dashboard-home-bars.js?v=20261222bars1";
 import { createProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
 import { attachPopover } from "./popover.js";
@@ -55,6 +56,7 @@ export function createManagerProfile({
       const roles = find("#manager-profile-roles");
       renderProfileRoles(roles, { ...profile, product, verified: profile.user?.emailVerified ?? user.emailVerified ?? false });
       button.disabled = false;
+      updateDashboardAccount();
       if (product === "manager" && "role" in profile)
         document.body.classList.add("manager-ready");
       if (popover.isOpen) popover.place();
@@ -70,6 +72,7 @@ export function createManagerProfile({
         "#manager-profile-roles",
       ])
         find(selector).replaceChildren();
+      updateDashboardAccount();
       document.body.classList.remove("manager-ready");
     },
   };

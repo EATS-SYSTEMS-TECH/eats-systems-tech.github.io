@@ -326,11 +326,8 @@ test("each dashboard offers localized language and account menus and opens the p
             assert.equal(await website.count(),1);
             assert.equal(await website.getAttribute("aria-label"), language === "he" ? "אתר WIFIGATE" : "WIFIGATE Website");
             assert.equal(await website.getAttribute("href"),language === "he" ? "/he/" : "/");
-            const websiteVisible = product !== "manager" || width > 550;
-            assert.equal(await website.isVisible(), websiteVisible);
-            const headerControls = [header.locator('.platform-language__button'), header.locator('.dashboard-profile-button')];
-            if (websiteVisible) headerControls.push(website);
-            if (!product) headerControls.push(header.locator(".role-guide-trigger"));
+            assert.equal(await website.isVisible(), true);
+            const headerControls = [header.locator(".platform-language__button"), header.locator(".dashboard-profile-button"), website, header.locator(".role-guide-trigger")];
             const controlBoxes = await Promise.all(headerControls.map(control=>control.boundingBox()));
             assert.ok(controlBoxes.every(b => b && b.width >= 44 && b.height >= 44));
             for(let i=0;i<controlBoxes.length;i++)for(let j=i+1;j<controlBoxes.length;j++){
@@ -351,18 +348,9 @@ test("each dashboard offers localized language and account menus and opens the p
               await page.keyboard.press("Escape");
             }
             const flag = header.locator(".platform-language__button");
-            if (product) {
-              assert.equal(await flag.innerText(), "");
-              assert.equal(await flag.locator("img").isVisible(), true);
-              const flagButtonBox = await flag.boundingBox();
-              const flagImageBox = await flag.locator("img").boundingBox();
-              assert.ok(Math.abs(flagButtonBox.x + flagButtonBox.width / 2 - flagImageBox.x - flagImageBox.width / 2) < 1);
-              assert.ok(Math.abs(flagButtonBox.y + flagButtonBox.height / 2 - flagImageBox.y - flagImageBox.height / 2) < 1);
-            } else {
-              assert.equal(await flag.locator(".home-language-name").isVisible(), width > 740);
-              assert.equal(await flag.innerText(), width > 740 ? (language === "he" ? "עברית" : "English") : "");
-              if (width <= 740) assert.notEqual(await flag.evaluate(el => getComputedStyle(el, "::before").maskImage), "none");
-            }
+            assert.equal(await flag.locator(".home-language-name").isVisible(), width > 740);
+            assert.equal(await flag.innerText(), width > 740 ? (language === "he" ? "עברית" : "English") : "");
+            if (width <= 740) assert.notEqual(await flag.evaluate(el => getComputedStyle(el, "::before").maskImage), "none");
             assert.match(
               await flag.getAttribute("aria-label"),
               language === "he" ? /עברית/ : /English/,
@@ -379,13 +367,9 @@ test("each dashboard offers localized language and account menus and opens the p
             );
             await page.keyboard.press("Escape");
             const profile = header.locator(".dashboard-profile-button");
-            if (!product) {
-              assert.equal(await profile.locator('img[data-profile-illustration="neutral"]').isVisible(), true);
-              assert.equal(await profile.locator(".home-account-name").textContent(), "Fixture User");
-              assert.equal(await profile.locator(".home-account-name").isVisible(), width > 930);
-            } else {
-              assert.deepEqual(await profile.boundingBox().then(({ width, height }) => [width, height]), [44, 44]);
-            }
+            assert.equal(await profile.locator('img[data-profile-illustration="neutral"]').isVisible(), true);
+            assert.equal(await profile.locator(".home-account-name").textContent(), "Fixture User");
+            assert.equal(await profile.locator(".home-account-name").isVisible(), width > 930);
             await profile.click();
             const panel = header.locator(".dashboard-profile-panel");
             const founder = language === "he" ? "מייסד" : "Founder";

@@ -3,12 +3,13 @@
   const html = document.documentElement;
   const profile = html.hasAttribute("data-dashboard-loading");
   const host = html.hasAttribute("data-host-loading");
-  const workspace = profile ? "dashboard" : host ? "host" : "manager";
+  const social = html.hasAttribute("data-social-loading");
+  const workspace = profile ? "dashboard" : host ? "host" : social ? "social" : "manager";
   const loader = `${workspace}-loading`;
   const loadingAttribute = `data-${loader}`;
   if (!html.hasAttribute(loadingAttribute)) return;
   const styleAttribute = `data-${workspace}-style`;
-  const bundle = host ? "host-dashboard.bundle.js" : "platform-dashboard.bundle.js";
+  const bundle = social ? "/js/social-media.js" : host ? "host-dashboard.bundle.js" : "platform-dashboard.bundle.js";
   const presentationError = host ? "HOST_PRESENTATION_FAILED" : "MANAGER_PRESENTATION_FAILED";
   const requested = new URLSearchParams(location.search).get("lang")?.toLowerCase();
   const languages = new Map(Object.entries(JSON.parse(document.currentScript.dataset.languages ?? "{}")));
@@ -161,6 +162,7 @@
     fail,
   };
   if (profile) window.wifigateDashboardLoading = controller;
+  else if (social) window.wifigateSocialLoading = controller;
   else if (host) window.wifigateHostLoading = controller;
   else window.wifigateManagerLoading = controller;
   begin();

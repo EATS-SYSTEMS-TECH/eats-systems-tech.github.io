@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
-test("the dashboard uses the Manager illustrations in monochrome and waits at least seven seconds", async t => {
+test("the dashboard uses the Manager illustrations in the shared blue palette and waits at least seven seconds", async t => {
   const { origin, browser } = await startSite(t);
   const { context, page, errors } = await scenario(browser, { admin: true, enrolled: true, verified: true, manager: "active", viewport: { width: 390, height: 844 } });
   t.after(() => context.close());
@@ -36,7 +36,7 @@ test("the dashboard uses the Manager illustrations in monochrome and waits at le
   });
   assert.match(panorama.logo, /wifigate-horizontal-logo\.webp/);
   assert.match(panorama.image, /dashboard\/welcome\.svg"/);
-  assert.equal(panorama.filter, "grayscale(1)");
+  assert.equal(panorama.filter, "none");
   assert.equal(panorama.overflow, false);
 
   const animation = await loader.locator(".dashboard-loading__art").evaluate(async art => {
@@ -60,19 +60,18 @@ test("the dashboard uses the Manager illustrations in monochrome and waits at le
       };
     };
     const atGate = sample(.125), atBarrier = sample(.375), open = sample(.48);
-    const palette = getComputedStyle(art);
     return {
       atGate, atBarrier, open,
       gateCenter: center(stations[0]),
       barrierCenter: center(stations[1]),
-      track: palette.getPropertyValue("--loading-track").trim(),
-      fill: palette.getPropertyValue("--loading-accent").trim(),
+      track: getComputedStyle(document.getElementById("dashboard-loading-progress")).backgroundColor,
+      fill: getComputedStyle(document.getElementById("dashboard-loading-progress")).accentColor,
       stationColor: getComputedStyle(stations[0]).color,
     };
   });
-  assert.equal(animation.track, "#ebebeb");
-  assert.equal(animation.fill, "#111");
-  assert.equal(animation.stationColor, "rgb(255, 255, 255)");
+  assert.equal(animation.track, "rgb(232, 239, 249)");
+  assert.equal(animation.fill, "rgb(20, 107, 255)");
+  assert.equal(animation.stationColor, "rgb(238, 246, 255)");
   assert.ok(Math.abs(animation.atGate.signal - animation.gateCenter) < 1);
   assert.ok(Math.abs(animation.atBarrier.signal - animation.barrierCenter) < 1);
   assert.equal(animation.atGate.gate, 1);

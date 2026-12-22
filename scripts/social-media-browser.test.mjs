@@ -44,7 +44,14 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.equal(await columns(), 4);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await columns(), 1);
+  await page.locator("#a11y-fab").click();
+  await page.locator('[data-a11y-setting="underlineLinks"]').click();
+  await page.keyboard.press("Escape");
   await tile.getByRole("link", { name: "פתיחת מדיה חברתית" }).click();
+  await page.locator("#social-loading").waitFor();
+  assert.equal(await page.locator("#social-loading-progress").evaluate(el => getComputedStyle(el).accentColor), "rgb(20, 107, 255)");
+  await page.waitForFunction(() => document.getElementById("social-loading-progress").value === 4);
+  await page.clock.fastForward(7000);
   const form = page.locator("#social-form");
   await form.waitFor();
   assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
@@ -53,6 +60,20 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   for (const link of ["#a11y-statement", "[data-accessibility-statement]"]) {
     assert.equal(await page.locator(link).getAttribute("href"), "/he/accessibility/");
   }
+  assert.equal(await page.locator('[data-a11y-setting="underlineLinks"]').getAttribute("aria-pressed"), "true");
+  const header = page.locator(".platform-header");
+  await header.locator("#product-switcher-button").waitFor();
+  assert.equal(await header.locator(".product-switcher__name").textContent(), "WIFIGATE Social Media");
+  await header.locator("#platform-language").click();
+  assert.equal(new URL(await header.locator('a[lang="en"]').getAttribute("href")).pathname, "/dashboard/social-media/");
+  await page.keyboard.press("Escape");
+  await header.locator("#manager-profile-button").click();
+  await header.getByRole("dialog").waitFor();
+  assert.ok(await header.locator("#platform-sign-out").isEnabled());
+  await page.keyboard.press("Escape");
+  await header.locator(".role-guide-trigger").click();
+  await page.locator("dialog[open]").waitFor();
+  await page.keyboard.press("Escape");
   const approve = page.locator("#social-approve");
   const platforms = page.getByRole("checkbox");
   assert.equal(await platforms.count(), 4);

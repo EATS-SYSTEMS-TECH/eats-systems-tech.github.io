@@ -4,8 +4,8 @@
   padding: clamp(1rem, 3vw, 2.25rem);
   color: #17233c;
 }
-.social-media-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.social-media-header img { display: block; width: 9rem; height: auto; }
+body[data-product="social-media"] { background: #f8fafc; }
+body[data-product="social-media"] .platform-shell { padding: 0; }
 .social-media .portal-panel {
   margin-block-start: 1.5rem;
   padding: clamp(1.15rem, 3.6vw, 2.25rem);
@@ -90,16 +90,6 @@
   .social-drop { border: 1px solid CanvasText; }
 }
 
-/* On phones the open dialog occupies the launcher's corner. */
-@media (max-width: 768px) {
-  .a11y-fab[aria-expanded="true"] { visibility: hidden; }
-}
-
-/* Keep the menu's text controls and switches usable on narrow screens at 150%. */
 @media (max-width: 520px) {
-  .a11y-panel .a11y-panel__header { flex-wrap: wrap; }
-  .a11y-panel .a11y-text-size { flex-direction: column; padding-inline: .25rem; }
-  .a11y-panel .a11y-option { flex-wrap: wrap; }
-  .a11y-option .a11y-option__copy { flex: 1 1 6rem; }
   .social-media .portal-panel { padding-inline: .75rem; }
 }

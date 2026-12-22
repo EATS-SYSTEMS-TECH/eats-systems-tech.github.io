@@ -49,6 +49,12 @@ export function renderPlatformLanguage(select, language, label) {
   button.title = `${label}: ${selected.label}`;
   button.setAttribute("aria-label", `${label}: ${selected.label}`);
   button.append(flag(selected));
+  if (document.body.classList.contains("dashboard-bars")) {
+    const native = document.createElement("bdi");
+    native.className = "home-language-name";
+    native.textContent = selected.label;
+    button.append(native);
+  }
   for (const choice of choices) {
     const link = document.createElement("a");
     link.href = withSiteLocale(new URL(location.href), choice.code).href;

@@ -74,7 +74,7 @@ export function renderProductSwitcher(
   button.type = "button";
   button.id = "product-switcher-button";
   button.dataset.currentProduct = selected || context || "all";
-  const contextLabel = context === "management"
+  const contextLabel = context === "social-media" ? "WIFIGATE Social Media" : context === "management"
     ? workspaceText(language, "ניהול פלטפורמה", "Platform management")
     : workspaceText(language, "הפרופיל שלי", "My profile");
   const markCurrent = (item) => {

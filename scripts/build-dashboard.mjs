@@ -27,15 +27,18 @@ await mkdir(path.dirname(managementPage), { recursive: true });
 const profilePath = path.join(root, "dashboard/index.html");
 const managerPath = path.join(root, "dashboard/manager/index.html");
 const hostPath = path.join(root, hostPage);
-const { profile: renderedProfile, manager: managerPage, host: renderedHost } = await renderDashboardLoading(
+const socialPath = path.join(root, "dashboard/social-media/index.html");
+const { profile: renderedProfile, manager: managerPage, host: renderedHost, social: renderedSocial } = await renderDashboardLoading(
   (await readFile(profilePath, "utf8")).replaceAll("\r\n", "\n"),
   (await readFile(managerPath, "utf8")).replaceAll("\r\n", "\n"),
   (await readFile(hostPath, "utf8")).replaceAll("\r\n", "\n"),
+  (await readFile(socialPath, "utf8")).replaceAll("\r\n", "\n"),
 );
 await Promise.all([
   writeFile(profilePath, renderedProfile),
   writeFile(managerPath, managerPage),
   writeFile(hostPath, renderedHost),
+  writeFile(socialPath, renderedSocial),
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
@@ -43,7 +46,7 @@ function founderPage(view, stylesheet, version = "20261216founder1") {
   return profilePage
     .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
     .replace("  </head>", [
-      '    <link rel="stylesheet" href="/css/founder-workspace.css?v=20261216founder1" />',
+      '    <link rel="stylesheet" href="/css/founder-workspace.css?v=20261222bars1" />',
       `    <link rel="stylesheet" href="/css/founder-${stylesheet}.css?v=${version}" />`,
       "  </head>",
     ].join("\n"));

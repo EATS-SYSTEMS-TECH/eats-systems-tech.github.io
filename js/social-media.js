@@ -1,6 +1,12 @@
-import { approveSocialMedia, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222targets";
-import { initializeSiteAuth } from "./site-auth.js";
-import { pageLanguage } from "./platform-model.js";
+import { approveSocialMedia, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222targets";
+import { initializeSiteAuth, signOut } from "./site-auth.js";
+import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
+import { localeDirection, localeQuery } from "./site-locale.js";
+import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
+import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
+import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
+import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
+import { mountRoleGuideButton } from "./role-guide.js";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -24,14 +30,34 @@ let previewUrl;
 let sending = false;
 let generation = 0;
 
-document.documentElement.lang = hebrew ? "he" : "en";
-document.documentElement.dir = hebrew ? "rtl" : "ltr";
+document.documentElement.lang = language;
+document.documentElement.dir = localeDirection(language);
+const loading = window.wifigateSocialLoading;
+try {
+  await loadWorkspaceCopy(language);
+} catch {
+  loading?.fail();
+  throw new Error("Workspace language is unavailable");
+}
+const title = copy("מדיה חברתית", "Social Media");
+const dashboardHref = "/dashboard/" + localeQuery(language);
+const brand = document.querySelector(".platform-header .brand");
+brand.href = dashboardHref;
+brand.setAttribute("aria-label", workspaceText(language, "דף הבית של הדשבורד", "Dashboard home"));
+renderPlatformLanguage(byId("platform-language"), language, workspaceText(language, "שפת ממשק", "Interface language"));
+const profile = createManagerProfile({ root: byId("manager-profile"), language, product: "", locationLabel: title });
+const signOutButton = byId("platform-sign-out");
+signOutButton.textContent = workspaceText(language, "התנתקות", "Sign out");
+signOutButton.addEventListener("click", async () => {
+  signOutButton.disabled = true;
+  try { await signOut(); location.assign(dashboardHref); }
+  catch { signOutButton.disabled = !user; status.textContent = copy("ההתנתקות נכשלה. נסו שוב.", "Sign-out failed. Please try again."); }
+});
+if (!hebrew && language !== "en") byId("main-content").lang = "en";
 document.title = copy("מדיה חברתית | WIFIGATE", document.title);
 byId("social-title").textContent = copy("מדיה חברתית", "Social Media");
 byId("dashboard-back").textContent = copy("חזרה לדשבורד", "Back to dashboard");
-for (const id of ["dashboard-link", "dashboard-back"]) {
-  if (hebrew) byId(id).href = "/dashboard/?lang=he";
-}
+byId("dashboard-back").href = dashboardHref;
 byId("social-file-label").textContent = copy("גררו לכאן מדיה או לחצו להעלאה", "Drop media here or click to upload");
 byId("social-choose").textContent = copy("בחירת קובץ", "Choose file");
 byId("platforms-label").textContent = copy("בחרו פלטפורמות לפרסום:", "Select publishing platforms:");
@@ -150,20 +176,44 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+async function showAccount(identity, ticket) {
+  const account = parsePlatformIdentity(await getPlatformProfile(identity), identity.uid);
+  if (ticket !== generation) return;
+  profile.update({ platformRole: account.platformRole }, account.user);
+  profile.avatar.bind(identity);
+  renderProductSwitcher(byId("product-switcher"), account, "", language, "social-media");
+  mountRoleGuideButton({ language, productOptions: visibleProductIds, context: () => ({
+    product: "manager", plan: account.platformRole === "admin" ? "admin" : account.products.manager?.role,
+  }) });
+}
+
 initializeSiteAuth(async (identity) => {
+  const loadingTicket = loading?.begin();
   const ticket = ++generation;
   user = identity;
+  profile.clear();
+  signOutButton.disabled = !identity;
+  clearProductSwitcher(byId("product-switcher"));
+  document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
   form.hidden = true;
   form.reset();
   clearSelection();
   if (!user) {
     status.textContent = copy("התחברו דרך הדשבורד כדי להמשיך.", "Sign in from the dashboard to continue.");
+    await loading?.finish(loadingTicket, true);
     return;
   }
+  // Permission to stage a post is checked independently of the navigation profile.
+  void showAccount(identity, ticket).catch(() => {});
   try {
+    loading?.advance(loadingTicket, 2);
     const result = await socialMediaAvailability(user);
-    if (ticket !== generation || !result.stagingEnabled) return;
+    if (ticket !== generation) return;
+    if (!result.stagingEnabled) {
+      status.textContent = copy("מדיה חברתית אינה זמינה כרגע.", "Social Media is currently unavailable.");
+      return;
+    }
     access = result;
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
@@ -180,12 +230,16 @@ initializeSiteAuth(async (identity) => {
     status.textContent = "";
     updateForm();
     form.hidden = false;
+    loading?.advance(loadingTicket, 3);
   } catch (error) {
     if (ticket !== generation) return;
     status.textContent = error.status === 403
       ? copy("הגישה זמינה למייסדים מורשים בלבד.", "Access is restricted to authorized founders.")
       : copy("מדיה חברתית אינה זמינה כרגע.", "Social Media is currently unavailable.");
+  } finally {
+    if (ticket === generation) await loading?.finish(loadingTicket, !access);
   }
 }).catch(() => {
+  void loading?.finish(loading?.begin(), true);
   status.textContent = copy("אימות ההתחברות לא זמין כרגע.", "Sign-in verification is currently unavailable.");
 });

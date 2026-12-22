@@ -4,39 +4,13 @@ import { RTL_LANGUAGES, SITE_LANGUAGES } from "../../js/site-languages.js";
 const block = name => new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`);
 const loadingScript = /<script src="(\/js\/manager-loading\.js\?v=[^"]+)"(?: data-languages='[^']*')?><\/script>/;
 const renameLoader = html => html.replaceAll("manager-loading", "dashboard-loading");
-const renameHostLoader = html => html.replaceAll("manager-loading", "host-loading");
 const fillBlock = (html, name, content) =>
   html.replace(block(name), (_, start, end) => `${start}\n    ${content}\n    ${end}`);
 const escapeAttribute = value => value.replaceAll("&", "&amp;").replaceAll("'", "&#39;").replaceAll("<", "&lt;");
 const readJson = async url => JSON.parse(await readFile(url, "utf8"));
 
-const monochrome = `
-      html[data-dashboard-loading] :is(.platform-admin-tools, .portal-a11y-footer) { visibility: hidden !important; }
-      html[data-dashboard-loading] .a11y-backdrop { z-index: 10001; }
-      html[data-dashboard-loading] .a11y-panel { z-index: 10002; }
-      html[data-dashboard-loading] .a11y-fab {
-        z-index: 10003;
-        background: linear-gradient(150deg, #424242, #171717 65%, #000);
-        box-shadow: 0 5px 18px #0003;
-      }
-      html[data-dashboard-loading] .a11y-fab:focus-visible { box-shadow: 0 0 0 6px #222, 0 5px 18px #0003; }
-      html[data-dashboard-loading] :is(.a11y-fab__dismiss, .skip-link) { z-index: 10004; }
-      #dashboard-loading {
-        --loading-backdrop: #f2f2f2;
-        --loading-panel-border: #dedede;
-        --loading-panel-shadow: #00000014;
-        --loading-text: #484848;
-        --loading-track: #ebebeb;
-        --loading-track-border: #d6d6d6;
-        --loading-accent: #111;
-        --loading-fill-end: #363636;
-        --loading-route-filled: #ffffff91;
-        --loading-route-empty: #aaa;
-        --loading-station: #585858;
-        --loading-station-active: #fff;
-        --loading-signal-outline: #303030;
-        --loading-link-hover: #ededed;
-      }
+const profileArtwork = `
+      html[data-dashboard-loading] .platform-admin-tools { visibility: hidden !important; }
       #dashboard-loading { font-family: Manrope, Rubik, Arial, sans-serif; }
       #dashboard-loading .dashboard-loading__panel {
         grid-template-columns: minmax(0, 1fr);
@@ -58,7 +32,6 @@ const monochrome = `
         inline-size: 88%;
         aspect-ratio: 716 / 237;
         background-image: url("/assets/img/dashboard/welcome.svg");
-        filter: grayscale(100%);
       }
       html.a11y-reduced-motion #dashboard-loading .dashboard-loading__panel::after {
         background-image: url("/assets/img/dashboard/welcome.svg?motion=off#still");
@@ -123,32 +96,37 @@ function workspaceScript(src, title, translations) {
   });
 }
 
-export async function renderDashboardLoading(profile, manager, host) {
+export async function renderDashboardLoading(profile, manager, host, social) {
   // Keep the first-paint CSS and line art inline, sourced from the Manager loader.
   const style = manager.match(/<style id="manager-loading-styles">[\s\S]*?<\/style>/)?.[0];
   const art = manager.match(block("loading art"))?.[0];
   const section = manager.match(/<section id="manager-loading"[^>]*>[\s\S]*?<\/section>/)?.[0];
   const src = manager.match(loadingScript)?.[1];
-  if (!style || !art || !section || !src ||
+  const header = profile.match(/<header class="platform-header">[\s\S]*?<\/header>/)?.[0];
+  if (!header || !["social loader head", "social loader body", "shared dashboard header"].every(name => block(name).test(social)) ||
+      !style || !art || !section || !src ||
       !block("dashboard loader head").test(profile) || !block("loading art").test(profile) ||
       !block("host loader head").test(host) || !block("host loader body").test(host)) {
     throw new Error("Missing shared dashboard loading markup");
   }
-  const profileStyle = renameLoader(style).replace("    </style>", monochrome);
-  const hostStyle = renameHostLoader(style);
-  const hostTitle = "WIFIGATE HOST";
+  const profileStyle = renameLoader(style).replace("    </style>", profileArtwork);
   const translations = await readJson(new URL("manager-loading-copy.json", import.meta.url));
-  const [profileLoader, managerLoader, hostLoader] = await Promise.all([
-    profileScript(src),
-    workspaceScript(src, "WIFIGATE Manager", translations),
-    workspaceScript(src, hostTitle, translations),
+  async function renderWorkspace(html, name, title) {
+    const rename = markup => markup.replaceAll("manager-loading", name + "-loading");
+    const script = await workspaceScript(src, title, translations);
+    return fillBlock(fillBlock(html, name + " loader head", rename(style) + "\n    " + script),
+      name + " loader body", rename(section).replace("WIFIGATE Manager", title));
+  }
+  const [profileLoader, managerLoader, renderedHost, renderedSocial] = await Promise.all([
+    profileScript(src), workspaceScript(src, "WIFIGATE Manager", translations),
+    renderWorkspace(host, "host", "WIFIGATE HOST"), renderWorkspace(social, "social", "WIFIGATE Social Media"),
   ]);
   return {
     profile: fillBlock(profile, "dashboard loader head", `${profileStyle}\n    ${profileLoader}`)
       .replace(block("loading art"), () => renameLoader(art)),
     manager: manager.replace(loadingScript, () => managerLoader),
-    host: fillBlock(fillBlock(host, "host loader head", `${hostStyle}\n    ${hostLoader}`),
-      "host loader body", renameHostLoader(section).replace("WIFIGATE Manager", hostTitle)),
+    host: renderedHost,
+    social: fillBlock(renderedSocial, "shared dashboard header", header),
   };
 }
 
@@ -159,7 +137,7 @@ export function withoutDashboardLoading(profile) {
     .replace(line("dashboard loader body"), "")
     .replace(" data-dashboard-loading", "")
     .replace(" data-profile-dashboard", "")
-    .replace(/^    <link rel="stylesheet" href="\/css\/(?:profile-dashboard|dashboard-home-bars)\.css\?v=[^"]+" media="print" data-dashboard-style \/>\n/gm, "")
+    .replace(/^    <link rel="stylesheet" href="\/css\/profile-dashboard\.css\?v=[^"]+" media="print" data-dashboard-style \/>\n/gm, "")
     .replace(/^      <div class="profile-dashboard-overview">\n([\s\S]*?)\n      <\/div><!-- \/profile-dashboard-overview -->\n/m,
       (_, content) => content.replace(/^  /gm, "") + "\n")
     .replace(/(^      <section id="profile-subscriptions"[\s\S]*?^      <\/section>\n)(^      <section\n        id="platform-account-panel"[\s\S]*?^      <\/section>\n)/m, "$2$1")
