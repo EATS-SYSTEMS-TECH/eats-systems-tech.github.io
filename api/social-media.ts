@@ -9,6 +9,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     uploadLimit: number;
     captionLimit: number;
     mediaTypes: string[];
+    selectablePlatforms?: string[];
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
 }
 
@@ -22,10 +23,10 @@ export function uploadSocialMedia(user: FirebaseUser, id: string, file: File) {
   });
 }
 
-export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption: string) {
+export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption: string, platforms?: string[]) {
   return authenticatedRequest<{ post: { id: string; status: "staged"; publishingEnabled: false } }>(
     profileApi,
     user,
-    { method: "POST", url: base + "/posts", data: { uploadId, caption } },
+    { method: "POST", url: base + "/posts", data: { uploadId, caption, platforms } },
   );
 }

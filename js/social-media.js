@@ -1,4 +1,4 @@
-import { approveSocialMedia, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222social1";
+import { approveSocialMedia, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222targets";
 import { initializeSiteAuth } from "./site-auth.js";
 import { pageLanguage } from "./platform-model.js";
 
@@ -14,6 +14,9 @@ const preview = byId("social-preview");
 const approve = byId("social-approve");
 const status = byId("social-status");
 const limitNotice = byId("social-limits");
+const platformField = byId("social-platforms");
+const platformInputs = [...platformField.querySelectorAll("input")];
+const cancel = byId("social-cancel");
 let user;
 let access;
 let selection;
@@ -29,19 +32,32 @@ byId("dashboard-back").textContent = copy("חזרה לדשבורד", "Back to da
 for (const id of ["dashboard-link", "dashboard-back"]) {
   if (hebrew) byId(id).href = "/dashboard/?lang=he";
 }
-byId("social-file-label").textContent = copy("גררו מדיה לכאן או בחרו קובץ", "Drop media here or choose a file");
+byId("social-file-label").textContent = copy("גררו לכאן מדיה או לחצו להעלאה", "Drop media here or click to upload");
+byId("social-choose").textContent = copy("בחירת קובץ", "Choose file");
+byId("platforms-label").textContent = copy("בחרו פלטפורמות לפרסום:", "Select publishing platforms:");
+byId("platforms-help").textContent = copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
 byId("social-caption-label").textContent = copy("טקסט לפרסום", "Post text");
+caption.placeholder = copy("כתבו כאן את תוכן הפוסט שיפורסם...", "Write your post here…");
+cancel.textContent = copy("ביטול", "Cancel");
 byId("social-mode").textContent = copy(
   "האישור שומר את הפוסט. השליחה לרשתות ממתינה לאישורי הפלטפורמות.",
   "Approval saves the post. Social publishing is pending platform approval.",
 );
-approve.textContent = copy("אישור הפוסט", "Approve post");
+byId("approve-label").textContent = copy("אישור ופרסום הפוסט", "Approve and publish post");
 status.textContent = copy("בודקים הרשאה…", "Checking access…");
+
+function selectedPlatforms() {
+  return platformInputs.filter((option) => option.checked && !option.closest("label").hidden).map((option) => option.value);
+}
 
 function updateForm() {
   input.disabled = sending;
   caption.disabled = sending;
-  approve.disabled = sending || !selection?.uploaded || !caption.value.trim();
+  cancel.disabled = sending;
+  platformField.disabled = sending;
+  byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
+  approve.disabled = sending || !selection?.uploaded || !caption.value.trim() ||
+    (!platformField.hidden && selectedPlatforms().length === 0);
 }
 
 function clearSelection() {
@@ -90,6 +106,12 @@ async function selectFile(files) {
 
 input.addEventListener("change", () => void selectFile(input.files));
 caption.addEventListener("input", updateForm);
+platformField.addEventListener("change", updateForm);
+cancel.addEventListener("click", () => {
+  form.reset();
+  clearSelection();
+  status.textContent = copy("הטופס נוקה.", "Form cleared.");
+});
 for (const eventName of ["dragover", "dragleave", "drop"]) {
   drop.addEventListener(eventName, (event) => {
     event.preventDefault();
@@ -111,7 +133,8 @@ form.addEventListener("submit", async (event) => {
   updateForm();
   status.textContent = copy("שומר את האישור…", "Saving approval…");
   try {
-    await approveSocialMedia(user, current.id, caption.value);
+    const platforms = platformField.hidden ? undefined : selectedPlatforms();
+    await approveSocialMedia(user, current.id, caption.value, platforms);
     if (selection !== current) return;
     clearSelection();
     form.reset();
@@ -119,7 +142,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     if (selection !== current) return;
     status.textContent = error.status === 409
-      ? copy("הקובץ כבר אושר עם טקסט אחר.", "This upload was already approved with different text.")
+      ? copy("הקובץ כבר אושר עם טקסט או פלטפורמות אחרים.", "This upload was already approved with different text or platforms.")
       : copy("לא ניתן לאשר כעת. אפשר לנסות שוב.", "Approval failed. You can try again.");
   } finally {
     sending = false;
@@ -142,6 +165,11 @@ initializeSiteAuth(async (identity) => {
     const result = await socialMediaAvailability(user);
     if (ticket !== generation || !result.stagingEnabled) return;
     access = result;
+    // Older servers accept only media and text. Reveal the picker once the server can save it.
+    platformField.hidden = !Array.isArray(access.selectablePlatforms);
+    for (const option of platformInputs) {
+      option.closest("label").hidden = !access.selectablePlatforms?.includes(option.value);
+    }
     input.accept = access.mediaTypes.join(",");
     caption.maxLength = access.captionLimit;
     const maxMiB = access.uploadLimit / (1024 * 1024);
@@ -150,6 +178,7 @@ initializeSiteAuth(async (identity) => {
       `JPEG, PNG or MP4 · up to ${maxMiB} MB`,
     );
     status.textContent = "";
+    updateForm();
     form.hidden = false;
   } catch (error) {
     if (ticket !== generation) return;

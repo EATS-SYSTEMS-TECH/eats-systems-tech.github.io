@@ -23,6 +23,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
       return route.fulfill({ headers, json: {
         stagingEnabled: true, publishingEnabled: false, uploadLimit: 12582912, captionLimit: 2200,
         mediaTypes: ["image/jpeg", "image/png", "video/mp4"],
+        selectablePlatforms: ["youtube", "facebook", "instagram", "tiktok"],
       } });
     }
     calls.push({ path, method: request.method(), body: request.postDataBuffer() });
@@ -53,12 +54,27 @@ test("founder opens Social Media and approves a staged image from the dashboard"
     assert.equal(await page.locator(link).getAttribute("href"), "/he/accessibility/");
   }
   const approve = page.locator("#social-approve");
+  const platforms = page.getByRole("checkbox");
+  assert.equal(await platforms.count(), 4);
+  assert.equal(await page.locator("#social-platforms input:checked").count(), 4);
+  await page.locator("#social-caption").fill("Reset me");
+  await page.locator("#social-cancel").click();
+  assert.equal(await page.locator("#social-caption").inputValue(), "");
+  assert.equal(await page.locator("#social-count").textContent(), "0 / 2,200");
   assert.equal(await approve.isDisabled(), true);
   const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jPF8AAAAASUVORK5CYII=", "base64");
   await page.locator("#social-file").setInputFiles({ name: "test.png", mimeType: "image/png", buffer: image });
   await page.locator("#social-status").getByText("המדיה הועלתה.").waitFor();
   assert.equal(await approve.isDisabled(), true);
   await page.locator("#social-caption").fill("Test caption");
+  assert.equal(await page.locator("#social-count").textContent(), "12 / 2,200");
+  for (const option of await platforms.all()) {
+    await option.focus();
+    await option.press("Space");
+  }
+  assert.equal(await approve.isDisabled(), true);
+  await page.getByText("Instagram", { exact: true }).click();
+  assert.equal(await approve.isEnabled(), true);
   await approve.click();
   await page.getByText("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.").waitFor();
   assert.equal(calls.length, 2);
@@ -67,7 +83,20 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.deepEqual(JSON.parse(calls[1].body), {
     uploadId: calls[0].path.split("/").at(-1),
     caption: "Test caption",
+    platforms: ["instagram"],
   });
+});
+
+test("an older staging service keeps the composer usable without a platform picker", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });
+  await context.route("**/api/v1/social-media/**", route => route.fulfill({
+    headers: { "access-control-allow-origin": "*" },
+    json: { stagingEnabled: true, publishingEnabled: false, uploadLimit: 12582912, captionLimit: 2200, mediaTypes: ["image/png"] },
+  }));
+  await page.goto(origin + "/dashboard/social-media/");
+  await page.locator("#social-form").waitFor();
+  assert.equal(await page.locator("#social-platforms").isHidden(), true);
 });
 
 test("an account without founder access cannot open the direct page", async (t) => {
