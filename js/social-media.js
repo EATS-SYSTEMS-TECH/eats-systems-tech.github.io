@@ -1,4 +1,5 @@
-import { approveSocialMedia, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222targets";
+import { approveSocialMedia, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222posts1";
+import { mountSocialHistory } from "./social-history.js?v=20261222posts1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -30,6 +31,10 @@ let selection;
 let previewUrl;
 let sending = false;
 let generation = 0;
+let historyView;
+const videoOptions = byId("social-video-options");
+const videoTitle = byId("social-video-title");
+const videoPrivacy = byId("social-video-privacy");
 
 document.documentElement.lang = language;
 document.documentElement.dir = localeDirection(language);
@@ -73,6 +78,9 @@ byId("social-mode").textContent = copy(
   "Approval saves the post. Social publishing is pending platform approval.",
 );
 byId("approve-label").textContent = copy("אישור ופרסום הפוסט", "Approve and publish post");
+byId("social-video-title-label").textContent = copy("כותרת הסרטון", "Video title");
+byId("social-video-privacy-label").textContent = copy("רמת חשיפה", "Visibility");
+if (hebrew) ["פרטי", "לא רשום", "ציבורי"].forEach((label, index) => { videoPrivacy.options[index].textContent = label; });
 status.textContent = copy("בודקים הרשאה…", "Checking access…");
 
 function selectedPlatforms() {
@@ -94,13 +102,16 @@ function updateForm() {
   accountNote.hidden = accounts.length === 0;
   accountNote.textContent = accounts.length ? copy("יעדי המותג להכנה בלבד: ", "Brand destinations for staging only: ") + accounts.join(" · ") : "";
   const incompatible = Boolean(selection && platforms.includes("youtube") && selection.type !== "video/mp4");
+  videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
+  videoOptions.disabled = sending;
+  videoTitle.required = !videoOptions.hidden;
   const formatNote = byId("social-format-note");
   formatNote.hidden = !incompatible;
   formatNote.textContent = incompatible ? copy(
     "YouTube מקבל סרטוני MP4. בחרו סרטון או הסירו את YouTube כדי לאשר את התמונה ליעדים האחרים.",
     "YouTube requires an MP4 video. Choose a video or deselect YouTube to approve this image for the other destinations.",
   ) : "";
-  approve.disabled = sending || incompatible || !selection?.uploaded || !caption.value.trim() ||
+  approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || !caption.value.trim() ||
     (!platformField.hidden && platforms.length === 0);
 }
 
@@ -150,6 +161,7 @@ async function selectFile(files) {
 
 input.addEventListener("change", () => void selectFile(input.files));
 caption.addEventListener("input", updateForm);
+videoTitle.addEventListener("input", updateForm);
 platformField.addEventListener("change", updateForm);
 cancel.addEventListener("click", () => {
   form.reset();
@@ -178,10 +190,12 @@ form.addEventListener("submit", async (event) => {
   status.textContent = copy("שומר את האישור…", "Saving approval…");
   try {
     const platforms = platformField.hidden ? undefined : selectedPlatforms();
-    await approveSocialMedia(user, current.id, caption.value, platforms);
+    const details = videoOptions.hidden ? undefined : {title: videoTitle.value.trim(), privacy: videoPrivacy.value};
+    await approveSocialMedia(user, current.id, caption.value, platforms, details);
     if (selection !== current) return;
     clearSelection();
     form.reset();
+    void historyView?.showApproved(current.id);
     status.textContent = copy("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.", "Post approved and saved. It has not been sent to social platforms.");
   } catch (error) {
     if (selection !== current) return;
@@ -214,6 +228,8 @@ initializeSiteAuth(async (identity) => {
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
+  historyView?.dispose();
+  historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
   form.hidden = true;
   form.reset();
@@ -234,6 +250,7 @@ initializeSiteAuth(async (identity) => {
       return;
     }
     access = result;
+    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy);
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy);
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);

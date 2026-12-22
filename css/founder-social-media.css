@@ -29,6 +29,13 @@ body[data-product="social-media"] .platform-shell { padding: 0; }
 .youtube-connection h2 { margin: 0 0 .35rem; font-size: 1rem; }
 .youtube-connection section > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
 .youtube-connection button { min-height: 44px; }
+#social-history { margin-block-start: 2rem; border-block-start: 1px solid #dce3eb; padding-block-start: 1rem; }
+#social-history button { min-height: 44px; }
+#social-history ul { padding-inline-start: 1.4rem; }
+#social-history li { overflow-wrap: anywhere; margin-block-end: .35rem; }
+#social-history [data-history-list] button { text-align: start; }
+#social-video-options { border: 1px solid #dce3eb; border-radius: 10px; padding: .8rem 1rem; }
+#social-video-options label { display: grid; gap: .25rem; margin-block: .5rem; }
 .social-media #social-mode, .social-media #platforms-help { color: #526177; }
 .social-media #social-mode { line-height: 1.5; }
 #social-status { color: #30476a; margin-block: .65rem; }

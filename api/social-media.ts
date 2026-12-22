@@ -11,6 +11,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     mediaTypes: string[];
     selectablePlatforms?: string[];
     youtubeConnectionEnabled?: boolean;
+    postHistoryEnabled?: boolean;
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
 }
 
@@ -41,10 +42,26 @@ export function uploadSocialMedia(user: FirebaseUser, id: string, file: File) {
   });
 }
 
-export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption: string, platforms?: string[]) {
+export type YoutubeDetails = { title: string; privacy: "private" | "unlisted" | "public" };
+type PostSummary = { id: string; caption: string; mediaType: string; approvedAt: string | null; platforms: string[] };
+type PostTarget = { platform: string; account: string | null; status: string; youtubeDetails?: YoutubeDetails };
+
+export function recentSocialPosts(user: FirebaseUser, cursor?: string) {
+  return authenticatedRequest<{ items: PostSummary[]; nextCursor: string | null }>(profileApi, user, {
+    method: "GET", url: base + "/posts", params: {limit: 10, cursor},
+  });
+}
+
+export function getSocialPost(user: FirebaseUser, id: string) {
+  return authenticatedRequest<{ post: PostSummary & {targets: PostTarget[]} }>(profileApi, user, {
+    method: "GET", url: base + "/posts/" + encodeURIComponent(id),
+  });
+}
+
+export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption: string, platforms?: string[], youtubeDetails?: YoutubeDetails) {
   return authenticatedRequest<{ post: { id: string; status: "staged"; publishingEnabled: false } }>(
     profileApi,
     user,
-    { method: "POST", url: base + "/posts", data: { uploadId, caption, platforms } },
+    { method: "POST", url: base + "/posts", data: { uploadId, caption, platforms, youtubeDetails } },
   );
 }

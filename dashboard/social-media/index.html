@@ -248,8 +248,8 @@
     <link rel="stylesheet" href="/css/platform.css?v=20261217langnames1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261216avatar1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-social-style />
-    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261222youtube1" media="print" data-social-style />
-    <script type="module" src="/js/social-media.js?v=20261222youtube1"></script>
+    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261222posts1" media="print" data-social-style />
+    <script type="module" src="/js/social-media.js?v=20261222posts1"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
@@ -384,11 +384,25 @@
           <p><a id="social-channels-link" href="/he/social-media/" hreflang="he" target="_blank" rel="noopener">WIFIGATE social channels (opens in a new tab)</a></p>
           <div id="social-preview"></div>
           <p id="social-format-note" role="status" hidden></p>
+          <fieldset id="social-video-options" hidden>
+            <legend>YouTube</legend>
+            <label><span id="social-video-title-label">Video title</span><input type="text" id="social-video-title" maxlength="100" /></label>
+            <label><span id="social-video-privacy-label">Visibility</span><select id="social-video-privacy">
+              <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
+            </select></label>
+          </fieldset>
           <div class="social-actions">
             <button id="social-approve" type="submit" disabled><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 3-7 18-4-8-8-4 19-6Zm-11 10L21 3"/></svg><span id="approve-label">Approve and publish post</span></button>
             <button id="social-cancel" type="button">Cancel</button>
           </div>
         </form>
+        <section id="social-history" hidden aria-labelledby="social-history-title">
+          <h2 id="social-history-title">My approved posts</h2>
+          <p role="status" data-history-status></p>
+          <ul data-history-list></ul>
+          <button type="button" data-history-more hidden>More posts</button>
+          <div data-history-detail aria-live="polite"></div>
+        </section>
       </main>
       </div>
     </div>

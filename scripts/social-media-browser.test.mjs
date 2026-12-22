@@ -129,6 +129,48 @@ test("an older staging service keeps the composer usable without a platform pick
   await page.locator("#social-form").waitFor();
   assert.equal(await page.locator("#social-platforms").isHidden(), true);
   assert.equal(await page.locator("#social-youtube-connection").isHidden(), true);
+  assert.equal(await page.locator("#social-history").isHidden(), true);
+});
+
+test("founder reviews YouTube metadata and sees the approved destinations after reload", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });
+  let saved;
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    const headers = {"access-control-allow-origin":"*", "access-control-allow-methods":"GET, PUT, POST, OPTIONS", "access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if (req.method() === "OPTIONS") return route.fulfill({status:204,headers});
+    let json;
+    if (path.endsWith("/availability")) json = {stagingEnabled:true,publishingEnabled:false,postHistoryEnabled:true,selectablePlatforms:["youtube","instagram"],uploadLimit:12582912,captionLimit:2200,mediaTypes:["video/mp4"]};
+    else if (req.method()==="PUT") json={uploadId:path.split("/").at(-1)};
+    else if (req.method()==="POST") {
+      const input=req.postDataJSON();
+      saved={id:input.uploadId,caption:input.caption,mediaType:"video/mp4",approvedAt:"2026-12-22T10:00:00Z",platforms:input.platforms,
+        targets: [{platform:"youtube",account:"@WIFIGATE",status:"staged",youtubeDetails:input.youtubeDetails},{platform:"instagram",account:"@wifigate.io",status:"staged"}]};
+      json={post:{id:saved.id,status:"staged",publishingEnabled:false}};
+    } else if (path.endsWith("/posts")) json={items:saved?[saved]:[],nextCursor:null};
+    else if (path.endsWith("/"+saved?.id)) json={post:saved};
+    else throw new Error("Unexpected social-media request");
+    await route.fulfill({headers,json});
+  });
+  await page.goto(origin+"/dashboard/social-media/?lang=he");
+  await page.getByText("טרם אושרו פוסטים.").waitFor();
+  await page.locator("#social-file").setInputFiles({name:"brand.mp4",mimeType:"video/mp4",buffer:Buffer.from("0000ftypisom0000")});
+  await page.locator("#social-caption").fill("Brand clip");
+  await page.getByText("המדיה הועלתה.").waitFor();
+  assert.equal(await page.locator("#social-approve").isDisabled(),true);
+  await page.getByLabel("כותרת הסרטון").fill("WIFIGATE video");
+  await page.getByLabel("רמת חשיפה").selectOption("unlisted");
+  await page.locator("#social-approve").click();
+  const detail=page.locator("[data-history-detail]");
+  await detail.getByText(/WIFIGATE video/).waitFor();
+  assert.deepEqual(saved.targets[0].youtubeDetails,{title:"WIFIGATE video",privacy:"unlisted"});
+  assert.deepEqual(saved.platforms,["youtube","instagram"]);
+  await page.reload();
+  await page.getByRole("button",{name:/Brand clip/}).click();
+  await detail.getByText(/לא רשום/).waitFor();
+  assert.equal(await detail.locator("li").count(),2);
 });
 
 test("founder consents to the designated YouTube channel, verifies and disconnects without publishing", async (t) => {
