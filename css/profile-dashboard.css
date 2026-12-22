@@ -141,6 +141,14 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 .dashboard-home-page [data-product="manager"] { --home-illustration:url("/assets/img/dashboard/manager.svg?v=20261219blue1"); }
 .dashboard-home-page [data-product="host"] { --home-illustration:url("/assets/img/dashboard/host.svg?v=20261219blue1"); }
 .dashboard-home-page [data-product="pay"] { --home-illustration:url("/assets/img/dashboard/pay-background.svg?v=20261219blue1"); }
+.dashboard-home-page [data-product="social-media"] { --home-illustration:url("/assets/img/dashboard/founder-platform.svg"); }
+.dashboard-home-page [data-product="social-media"] .profile-plan-footer { margin-block-start:auto; }
+@media (min-width:741px) {
+  .dashboard-home-page #profile-subscriptions #product-grid:has([data-product="social-media"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1200px) {
+  .dashboard-home-page #profile-subscriptions #product-grid:has([data-product="social-media"]) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 .dashboard-home-page [data-product="pay"] .home-illustration::after {
   content:""; position:absolute; inset:-17.5% 0; background:url("/assets/img/dashboard/pay-secure-card.webp") center/contain no-repeat;
 }

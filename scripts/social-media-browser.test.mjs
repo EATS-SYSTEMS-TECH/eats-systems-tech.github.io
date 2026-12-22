@@ -35,8 +35,15 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   await page.goto(origin + "/dashboard/?lang=he");
   await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
   await page.clock.fastForward(7000);
-  await page.locator(".platform-admin-tools-toggle").click();
-  await page.locator("#platform-social-media-entry").click();
+  const tile = page.locator('#product-grid [data-product="social-media"]');
+  await tile.getByRole("heading", { name: "WIFIGATE Social Media" }).waitFor();
+  assert.equal(await page.locator("#platform-social-media-entry").isVisible(), false);
+  assert.equal(await page.locator('.home-cost-plan[data-plan="social-media"]').count(), 0);
+  const columns = () => page.locator("#product-grid").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
+  assert.equal(await columns(), 4);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await columns(), 1);
+  await tile.getByRole("link", { name: "פתיחת מדיה חברתית" }).click();
   const form = page.locator("#social-form");
   await form.waitFor();
   assert.equal(await page.locator("html").getAttribute("dir"), "rtl");
@@ -65,12 +72,18 @@ test("founder opens Social Media and approves a staged image from the dashboard"
 
 test("an account without founder access cannot open the direct page", async (t) => {
   const { origin, browser } = await startSite(t);
-  const { page, context } = await scenario(browser, { admin: true, enrolled: true, verified: true });
+  const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });
   await context.route("**/api/v1/social-media/availability", (route) => route.fulfill({
     status: 403,
     headers: { "access-control-allow-origin": "*" },
     json: { error: { code: "SOCIAL_MEDIA_FOUNDER_REQUIRED" } },
   }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  const denied = page.waitForResponse((response) => response.url().endsWith("/social-media/availability"));
+  await page.goto(origin + "/dashboard/");
+  assert.equal((await denied).status(), 403);
+  assert.equal(await page.locator('#product-grid [data-product="social-media"]').count(), 0);
   await page.goto(origin + "/dashboard/social-media/");
   await page.getByText("Access is restricted to authorized founders.").waitFor();
   assert.equal(await page.locator("#social-form").isHidden(), true);

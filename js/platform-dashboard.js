@@ -914,6 +914,7 @@ async function refresh() {
           socialMediaAvailability(user).then((access) => {
             if (requestGeneration === generation && access.stagingEnabled) {
               adminToolsContent.append(socialMediaEntry);
+              home.showSocialMedia(socialMediaEntry.href, profilePlanOpenLabels[language] ?? copy.open);
             }
           }).catch(() => { /* Keep the entry hidden when access is unavailable. */ });
         }

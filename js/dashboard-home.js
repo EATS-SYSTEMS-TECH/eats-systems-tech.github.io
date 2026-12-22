@@ -277,5 +277,35 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
     overview.replaceChildren(node("span", null, t("total")),
       node("strong", null, subscriptionAmount.textContent), node("p", null, note.textContent));
   }
-  return { clear, updateAccount, updateProducts, founders, t, icon };
+  function showSocialMedia(href, openLabel) {
+    const grid = $("#product-grid");
+    const tile = node("article", "product-tile");
+    tile.dataset.product = "social-media";
+    const picture = node("div", "home-picture home-tiled");
+    const illustration = node("div", "home-illustration");
+    illustration.setAttribute("aria-hidden", "true");
+    picture.append(illustration, node("span", "product-state", t("founder")));
+
+    const overview = node("div", "profile-plan-overview");
+    const heading = node("div", "profile-product-identity");
+    const name = node("bdi", null, "WIFIGATE Social Media");
+    name.dir = "ltr";
+    const title = node("h3");
+    title.append(name);
+    heading.append(title);
+    overview.append(heading, node("p", "product-description", language === "he"
+      ? "העלאת מדיה ואישור פוסטים"
+      : "Upload media and approve posts"));
+
+    const footer = node("footer", "product-actions profile-plan-footer");
+    const open = node("a", null, openLabel);
+    open.href = href;
+    open.setAttribute("aria-label", language === "he" ? "פתיחת מדיה חברתית" : "Open Social Media");
+    open.append(icon("arrow"));
+    footer.append(open);
+    tile.append(picture, overview, footer);
+    grid.append(tile);
+  }
+
+  return { clear, updateAccount, updateProducts, showSocialMedia, founders, t, icon };
 }
