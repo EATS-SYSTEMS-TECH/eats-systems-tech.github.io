@@ -43,33 +43,59 @@ export function getSocialMediaPageContent(locale) {
 }
 
 const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// Headline size per language, measured so that each of its two lines fits the
-// map's open ground (545 px at 1366 px); the languages not listed use full size.
+// Keep each translated headline in the clearing above the first stop.
 const HEADLINE_SCALE = { es: .82, fr: .75, de: .69, nl: .9, it: .89, pt: .79, 'pt-BR': .79, pl: .84, no: .9, cs: .89,
   ru: .68, uk: .66, tr: .64, hi: .88, bn: .67, mr: .78, te: .56, ja: .67, ko: .68, da: .72, sv: .92, el: .74, ro: .73,
   hr: .84, fi: .71, bg: .6, sr: .61, sk: .89, sl: .79, id: .82, vi: .66, ms: .66, fil: .65, hu: .83 };
 
-// text: applies the site's direction marks to one line of copy in this locale.
-export function renderSocialMediaMain(locale, { assetPrefix, script, whatsappLabel, text }) {
+// This list has no fixed order. A link from the footer moves one profile first.
+export function socialMediaList(content) {
+  return {
+    '@type': 'ItemList', numberOfItems: SOCIAL_CHANNELS.length,
+    itemListElement: SOCIAL_CHANNELS.map(({ key, name, href }) => ({
+      '@type': 'WebPage', name, url: href, description: content[key],
+    })),
+  };
+}
+
+const artwork = file => readFileSync(new URL('../templates/partials/' + file, import.meta.url), 'utf8').trim();
+const gate = artwork('social-gate.svg');
+const streets = artwork('social-streets.html');
+const arrow = '<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"/></svg>';
+const attribute = value => escape(value).replace(/"/g, '&quot;');
+
+export function renderSocialMediaMain(locale, { assetPrefix, script, homePath, homeLabel, whatsappLabel, whatsappIcon, text }) {
   const copy = getSocialMediaPageContent(locale), line = value => escape(text(value));
   const stop = ({ key, name, href, action, icon, stroke }) => `
           <li class="sm-stop" data-channel="${key}"><a href="${href}" target="_blank" rel="me noopener noreferrer">
-            <svg class="sm-pin" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="sm-pin__body" d="M32 78C27 66 3 52 3 31a29 29 0 0 1 58 0c0 21-24 35-29 47z"/><g transform="translate(17 16) scale(1.25)" ${stroke ? 'fill="none" stroke="#fff" stroke-width="2"' : 'fill="#fff"'}>${icon}</g></svg>
-            <strong class="sm-stop__name"><bdi translate="no">${name}</bdi></strong>
-            <span class="sm-stop__text">${line(copy[key])}</span>
-            <span class="sm-stop__button">${line(copy[action]).replace('{channel}', `<bdi translate="no">${name}</bdi>`)}</span>
+            <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
+              <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
+              <g transform="translate(18.8 18.8) scale(1.6)" ${stroke ? 'fill="none" stroke="#fff" stroke-width="2"' : 'fill="#fff"'}>${icon}</g>
+            </svg>
+            <span class="sm-caption">
+              <strong class="sm-stop__name"><bdi translate="no">${name}</bdi></strong>
+              <span class="sm-stop__text">${line(copy[key])}</span>
+              <span class="sm-stop__button"><span>${line(copy[action]).replace('{channel}', `<bdi translate="no">${name}</bdi>`)}</span>${arrow}</span>
+            </span>
           </a></li>`;
   return `
     <section class="sm-town" aria-labelledby="sm-title">
-      <picture class="sm-map"><source media="(max-width: 1199px)" srcset="${assetPrefix}assets/img/social-media-map-mobile.svg" width="1200" height="1750"><img src="${assetPrefix}assets/img/social-media-map.svg" alt="" width="2566" height="900" decoding="async" fetchpriority="high"></picture>
       <div class="sm-stage">
+        <div class="sm-map" aria-hidden="true">
+          <img src="${assetPrefix}assets/img/social-neighborhood.webp" alt="" width="1586" height="992" decoding="async" fetchpriority="high">
+          ${streets}
+        </div>
         <div class="sm-copy" style="--sm-scale:${HEADLINE_SCALE[locale] ?? 1}">
-          <p class="sm-eyebrow"><bdi translate="no">WIFIGATE Social Media</bdi></p>
+          <p class="sm-eyebrow"><bdi translate="no"><b>WIFIGATE</b> Social Media</bdi></p>
           <h1 id="sm-title">${line(copy.h1a)}<br><span>${line(copy.h1b)}</span></h1>
           <p class="sm-lead">${line(copy.lead)}</p>
         </div>
+        <button type="button" class="sm-motion" aria-label="${attribute(copy.pause)}" aria-pressed="false" data-pause="${attribute(copy.pause)}" data-resume="${attribute(copy.resume)}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3 21 12 6 21Z"/></svg>
+        </button>
+        <a class="sm-gate" href="${homePath}" aria-label="${attribute(homeLabel)}">${gate}</a>
         <div class="sm-route">
-          <p class="sm-here">${line(copy.here)}</p>
+          <div class="sm-origin"><p class="sm-here">${line(copy.here)}</p></div>
           <ol class="sm-stops">${SOCIAL_CHANNELS.map(stop).join('')}
           </ol>
           <script src="${script}"></script>
@@ -77,8 +103,8 @@ export function renderSocialMediaMain(locale, { assetPrefix, script, whatsappLab
       </div>
     </section>
     <section class="sm-question"><div class="sm-question__inner">
-      <p><strong>${line(copy.question)}</strong> ${line(copy.whatsapp)}</p>
-      <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">${line(whatsappLabel)}</a>
+      <p><strong>${line(copy.question)}</strong> <span>${line(copy.whatsapp)}</span></p>
+      <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">${whatsappIcon}<span>${line(whatsappLabel)}</span>${arrow}</a>
     </div></section>
   `;
 }

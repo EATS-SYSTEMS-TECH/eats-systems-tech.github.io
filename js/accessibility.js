@@ -294,10 +294,12 @@ const siteAccessibility = (() => {
       });
       this.revealDismiss();
     }
-    // Default corner placement clears existing hero controls without moving a
+    // Default corner placement clears hero and map controls without moving a
     // visitor-arranged button. Observer work shares a single animation frame.
     watchClearance() {
-      const targets = [...document.querySelectorAll(".hero__actions, #hero-replay, [data-scene-replay]")];
+      const targets = [...document.querySelectorAll(
+        ".hero__actions, #hero-replay, [data-scene-replay], .sm-gate, .sm-motion, .sm-pin, .sm-stop__button, .sm-question a"
+      )];
       if (!targets.length) return;
       let scheduled = false;
       const fab = this.fab;

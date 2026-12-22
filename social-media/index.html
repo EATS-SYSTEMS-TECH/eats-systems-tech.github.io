@@ -9,13 +9,13 @@
   <link rel="stylesheet" href="../css/fonts.css?v=20261004a">
   <link rel="stylesheet" href="../css/styles.css?v=20261222footer1">
   <link rel="stylesheet" href="../css/accessibility.css?v=20261119a11y2">
-  <link rel="stylesheet" href="../css/social-media.css?v=4b62d0629705">
+  <link rel="stylesheet" href="../css/social-media.css?v=524c4a0f4485">
   <script src="../js/utils.js?v=20260402a" defer=""></script>
   <script src="../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../js/site-account.js?v=20261119remember1" defer=""></script>
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"en":{"skipLink":"Skip to main content","eyebrow":"Accessibility","openButton":"Open accessibility menu","closeButton":"Close accessibility menu","title":"Accessibility menu","description":"Adjust the site to the way you read and navigate. Your choices are kept on this device.","reset":"Reset all","statusDefault":"Standard site view","statusActive":"{count} adjustments active","hideButton":"Hide the accessibility button until the page is reloaded","statementLink":"Accessibility statement","textSize":{"label":"Text size","description":"Enlarge the text across the site.","decrease":"Smaller text","increase":"Larger text","level":"Text size {percent}%"},"options":{"highContrast":{"label":"High contrast","description":"Dark text on a light background with strong borders."},"grayscale":{"label":"Grayscale","description":"Show the site without colors."},"underlineLinks":{"label":"Highlight links","description":"Underline and mark every link."},"readableFont":{"label":"Readable font","description":"A plain, highly legible font."},"textSpacing":{"label":"Text spacing","description":"More space between lines, words and letters."},"highlightHeadings":{"label":"Highlight headings","description":"Mark the headings to show the page structure."},"bigCursor":{"label":"Large cursor","description":"A larger mouse pointer."},"focusHighlight":{"label":"Strong focus indicator","description":"A thick outline around the element in keyboard focus."},"reducedMotion":{"label":"Stop animations","description":"Stop animations, transitions and the background video."}}}};</script>
-  <script src="../js/accessibility.js?v=20261027d" defer=""></script>
+  <script src="../js/accessibility.js?v=20261222map" defer=""></script>
 
   <meta name="description" content="Follow WIFIGATE on Instagram, Facebook, YouTube and LinkedIn for launch news, product demos and how-to videos about opening gates and doors from your phone.">
   <meta name="robots" content="index, follow">
@@ -205,6 +205,36 @@
       },
       "breadcrumb": {
         "@id": "https://wifigate.io/social-media/#breadcrumb"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 4,
+        "itemListElement": [
+          {
+            "@type": "WebPage",
+            "name": "Instagram",
+            "url": "https://www.instagram.com/wifigate.io/",
+            "description": "Behind the scenes"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Facebook",
+            "url": "https://www.facebook.com/WIFIGATE.io",
+            "description": "Community news and updates"
+          },
+          {
+            "@type": "WebPage",
+            "name": "YouTube",
+            "url": "https://www.youtube.com/@WIFIGATE",
+            "description": "Demos and how-to videos"
+          },
+          {
+            "@type": "WebPage",
+            "name": "LinkedIn",
+            "url": "https://www.linkedin.com/company/wifigate/",
+            "description": "Technology and partnerships"
+          }
+        ]
       }
     },
     {
@@ -297,48 +327,154 @@
   </aside>
   <main id="main-content" tabindex="-1" class="sm">
     <section class="sm-town" aria-labelledby="sm-title">
-      <picture class="sm-map"><source media="(max-width: 1199px)" srcset="../assets/img/social-media-map-mobile.svg" width="1200" height="1750"><img src="../assets/img/social-media-map.svg" alt="" width="2566" height="900" decoding="async" fetchpriority="high"></picture>
       <div class="sm-stage">
-        <div class="sm-copy" style="--sm-scale:1">
-          <p class="sm-eyebrow"><bdi translate="no">WIFIGATE Social Media</bdi></p>
-          <h1 id="sm-title">We're launching.<br><span>Help us grow!</span></h1>
-          <p class="sm-lead">WIFIGATE is just getting started, and our channels are new. Every follower helps us reach more people. Pick a channel and join us from the start.</p>
+        <div class="sm-map" aria-hidden="true">
+          <img src="../assets/img/social-neighborhood.webp" alt="" width="1586" height="992" decoding="async" fetchpriority="high">
+          <svg class="sm-streets sm-wide" viewBox="0 0 1460 932" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="sm-route" pathLength="1640" d="M1358 444C1295 447 1284 515 1184 515C1116 515 1110 469 1050 478C978 489 959 585 852 585C783 585 794 481 715 481C641 481 615 538 529 538C458 538 461 454 400 454C328 454 316 565 228 565C160 565 98 516 111 448C124 380 231 380 231 308L231 265"></path>
+    <path id="sm-lanes" d="M350 482L389 909M692 486L691 911M1008 506L1001 896M1374 439L1360 905M1373 439Q1424 406 1490 412"></path>
+    <linearGradient id="sm-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white"></stop><stop offset=".7" stop-color="white"></stop>
+      <stop offset="1" stop-color="white" stop-opacity="0"></stop>
+    </linearGradient>
+    <mask id="sm-blend"><rect x="0" y="380" width="1500" height="535" fill="url(#sm-fade)"></rect></mask>
+    <path id="sm-cross" d="M-12 0H12" fill="none" stroke="#cecec3" stroke-width="14" stroke-dasharray="3 2.25" stroke-linecap="butt"></path>
+    <linearGradient id="sm-plot" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8f8f3"></stop>
+      <stop offset=".6" stop-color="#f8f8f3"></stop>
+      <stop offset=".8" stop-color="#f8f8f3" stop-opacity=".97"></stop>
+      <stop offset="1" stop-color="#f8f8f3" stop-opacity="0"></stop>
+    </linearGradient>
+    <linearGradient id="sm-north" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#f9f9f6"></stop><stop offset=".78" stop-color="#f9f9f6"></stop>
+      <stop offset="1" stop-color="#f9f9f6" stop-opacity="0"></stop>
+    </linearGradient>
+    <radialGradient id="sm-square">
+      <stop stop-color="#fbfbf8"></stop><stop offset=".62" stop-color="#fbfbf8" stop-opacity=".99"></stop>
+      <stop offset="1" stop-color="#fbfbf8" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sm-north)" d="M816 -5H1556V511Q1350 415 1180 452T824 482Q800 232 816 -5"></path>
+  <path fill="none" d="M816 -5Q800 212 814 433" stroke="url(#sm-fade)" stroke-width="20" opacity=".84"></path>
+  <ellipse cx="231" cy="202" rx="220" ry="184" fill="url(#sm-square)"></ellipse>
+  <g fill="url(#sm-plot)">
+    <path d="M98 496Q198 559 253 545L356 473 378 860H88Z"></path>
+    <path d="M350 474L405 452Q493 546 536 538Q606 535 699 474L687 841H377Z"></path>
+    <path d="M692 488L743 479Q834 630 1008 503L997 879H696Z"></path>
+    <path d="M1011 492Q1066 456 1132 500T1375 433L1359 829H1005Z"></path>
+  </g>
+  <g mask="url(#sm-blend)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-lanes" stroke="#d8d9ce" stroke-width="34"></use>
+    <use href="#sm-lanes" stroke="#fff" stroke-width="31"></use>
+    <use href="#sm-cross" transform="translate(356 546) rotate(-5)"></use>
+    <use href="#sm-cross" transform="translate(692 531)"></use>
+    <use href="#sm-cross" transform="translate(1007 556)"></use>
+    <use href="#sm-cross" transform="translate(1371 491)"></use>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-route" stroke="#abae9e" stroke-opacity=".32" stroke-width="47"></use>
+    <use href="#sm-route" stroke="#fff" stroke-width="44"></use>
+    <path d="M1358 444L1399 423M350 480L353 511M692 485V511M1008 501V529" stroke="white" stroke-width="30"></path>
+    <use href="#sm-route" class="sm-trail" stroke="#1266fc" stroke-width="7.5" stroke-dasharray="12 15"></use>
+    <g class="sm-pulse" stroke-dasharray=".1 1640" style="--sm-distance:-1640">
+      <use href="#sm-route" stroke="#0d64fc" stroke-width="32" opacity=".24"></use>
+      <use href="#sm-route" stroke="white" stroke-width="21"></use>
+      <use href="#sm-route" stroke="#105af5" stroke-width="14"></use>
+    </g>
+  </g>
+</svg>
+<svg class="sm-streets sm-slim" viewBox="0 0 390 840" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="sm-way" pathLength="795" d="M70 102C70 158 48 181 48 223C48 276 94 290 94 353C94 401 48 430 48 494C48 540 92 571 92 635C92 694 49 717 49 776Q49 820 91 855"></path>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-way" stroke="#a8b1b0" stroke-opacity=".31" stroke-width="25"></use>
+    <use href="#sm-way" stroke="white" stroke-width="23"></use>
+    <use href="#sm-way" class="sm-trail" stroke="#1064ff" stroke-width="4" stroke-dasharray="6.6 9"></use>
+    <g class="sm-pulse" stroke-dasharray=".1 795" style="--sm-distance:-795">
+      <use href="#sm-way" stroke="#0d64fc" stroke-width="19" opacity=".24"></use>
+      <use href="#sm-way" stroke="white" stroke-width="13"></use>
+      <use href="#sm-way" stroke="#105af5" stroke-width="9"></use>
+    </g>
+  </g>
+</svg>
         </div>
+        <div class="sm-copy" style="--sm-scale:1">
+          <p class="sm-eyebrow"><bdi translate="no"><b>WIFIGATE</b> Social Media</bdi></p>
+          <h1 id="sm-title">We're launching.<br><span>Help us grow!</span></h1>
+          <p class="sm-lead">Our channels are live. Choose where to follow us and join us from day one.</p>
+        </div>
+        <button type="button" class="sm-motion" aria-label="Pause animation" aria-pressed="false" data-pause="Pause animation" data-resume="Resume animation">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"></path><path d="M6 3 21 12 6 21Z"></path></svg>
+        </button>
+        <a class="sm-gate" href="/" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 96" role="img" aria-label="WIFIGATE">
+  <g fill="#101925" fill-rule="evenodd">
+    <path d="M0 12.1C0 9.74 2.28 8.22 4.42 9.26L31.54 22.42Q33.71 23.46 32.75 25.84A47 47 0 0 0 29.8 42.8V82Q29.8 83.86 28.14 84.64L4.47 95.69C2.37 96.67 0 95.21 0 92.9ZM8.8 21V84.76L13.8 82.46V23.4ZM19 26.06V79.93L23.8 77.66V28.4Z"></path>
+    <path transform="translate(152 0) scale(-1 1)" d="M0 12.1C0 9.74 2.28 8.22 4.42 9.26L31.54 22.42Q33.71 23.46 32.75 25.84A47 47 0 0 0 29.8 42.8V82Q29.8 83.86 28.14 84.64L4.47 95.69C2.37 96.67 0 95.21 0 92.9ZM8.8 21V84.76L13.8 82.46V23.4ZM19 26.06V79.93L23.8 77.66V28.4Z"></path>
+    <path d="M32.2 43.8a43.8 43.8 0 0 1 87.6 0v46.8a2.6 2.6 0 0 1-2.6 2.6H95.3a2.3 2.3 0 0 1-2.3-2.3v-4.4a2.3 2.3 0 0 1 2.3-2.3h15.5V43.8a34.8 34.8 0 0 0-69.6 0v40.4h15.5a2.3 2.3 0 0 1 2.3 2.3v4.4a2.3 2.3 0 0 1-2.3 2.3H34.8a2.6 2.6 0 0 1-2.6-2.6Z"></path>
+  </g>
+  <g fill="#1064ff">
+    <path d="M47.34 37.42a42.5 42.5 0 0 1 57.32 0q1.92 1.76.21 3.75l-2.45 2.82q-1.58 1.84-3.55.12a33.75 33.75 0 0 0-45.74 0q-1.97 1.72-3.55-.12l-2.45-2.82q-1.71-1.99.21-3.75Z"></path>
+    <path d="M56.02 50.12a28.62 28.62 0 0 1 39.96 0q1.85 1.81.04 3.65l-2.41 2.45q-1.72 1.76-3.72.04a20.47 20.47 0 0 0-27.78 0q-2 1.72-3.72-.04l-2.41-2.45q-1.81-1.84.04-3.65Z"></path>
+    <circle cx="76" cy="68.7" r="10.45"></circle>
+  </g>
+</svg></a>
         <div class="sm-route">
-          <p class="sm-here">You are here</p>
+          <div class="sm-origin"><p class="sm-here">You are here</p></div>
           <ol class="sm-stops">
           <li class="sm-stop" data-channel="instagram"><a href="https://www.instagram.com/wifigate.io/" target="_blank" rel="me noopener noreferrer">
-            <svg class="sm-pin" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="sm-pin__body" d="M32 78C27 66 3 52 3 31a29 29 0 0 1 58 0c0 21-24 35-29 47z"></path><g transform="translate(17 16) scale(1.25)" fill="none" stroke="#fff" stroke-width="2"><rect rx="5" height="18" width="18" y="3" x="3"></rect><circle r="4" cy="12" cx="12"></circle><circle stroke="none" fill="#fff" r="1" cy="6.5" cx="17.5"></circle></g></svg>
-            <strong class="sm-stop__name"><bdi translate="no">Instagram</bdi></strong>
-            <span class="sm-stop__text">Photos and short videos from the field</span>
-            <span class="sm-stop__button">Follow on <bdi translate="no">Instagram</bdi></span>
+            <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
+              <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"></path>
+              <g transform="translate(18.8 18.8) scale(1.6)" fill="none" stroke="#fff" stroke-width="2"><rect rx="5" height="18" width="18" y="3" x="3"></rect><circle r="4" cy="12" cx="12"></circle><circle stroke="none" fill="#fff" r="1" cy="6.5" cx="17.5"></circle></g>
+            </svg>
+            <span class="sm-caption">
+              <strong class="sm-stop__name"><bdi translate="no">Instagram</bdi></strong>
+              <span class="sm-stop__text">Behind the scenes</span>
+              <span class="sm-stop__button"><span>Follow on <bdi translate="no">Instagram</bdi></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"></path></svg></span>
+            </span>
           </a></li>
           <li class="sm-stop" data-channel="facebook"><a href="https://www.facebook.com/WIFIGATE.io" target="_blank" rel="me noopener noreferrer">
-            <svg class="sm-pin" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="sm-pin__body" d="M32 78C27 66 3 52 3 31a29 29 0 0 1 58 0c0 21-24 35-29 47z"></path><g transform="translate(17 16) scale(1.25)" fill="#fff"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.7.3-1 1-1Z"></path></g></svg>
-            <strong class="sm-stop__name"><bdi translate="no">Facebook</bdi></strong>
-            <span class="sm-stop__text">Launch news and updates</span>
-            <span class="sm-stop__button">Follow on <bdi translate="no">Facebook</bdi></span>
+            <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
+              <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"></path>
+              <g transform="translate(18.8 18.8) scale(1.6)" fill="#fff"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.7.3-1 1-1Z"></path></g>
+            </svg>
+            <span class="sm-caption">
+              <strong class="sm-stop__name"><bdi translate="no">Facebook</bdi></strong>
+              <span class="sm-stop__text">Community news and updates</span>
+              <span class="sm-stop__button"><span>Follow on <bdi translate="no">Facebook</bdi></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"></path></svg></span>
+            </span>
           </a></li>
           <li class="sm-stop" data-channel="youtube"><a href="https://www.youtube.com/@WIFIGATE" target="_blank" rel="me noopener noreferrer">
-            <svg class="sm-pin" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="sm-pin__body" d="M32 78C27 66 3 52 3 31a29 29 0 0 1 58 0c0 21-24 35-29 47z"></path><g transform="translate(17 16) scale(1.25)" fill="#fff"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1C2 9.1 2 12 2 12s0 2.9.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.4-1.9.4-4.8.4-4.8s0-2.9-.4-4.8ZM10 15.4V8.6l6 3.4-6 3.4Z"></path></g></svg>
-            <strong class="sm-stop__name"><bdi translate="no">YouTube</bdi></strong>
-            <span class="sm-stop__text">Demos and how-to videos</span>
-            <span class="sm-stop__button">Subscribe on <bdi translate="no">YouTube</bdi></span>
+            <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
+              <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"></path>
+              <g transform="translate(18.8 18.8) scale(1.6)" fill="#fff"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1C2 9.1 2 12 2 12s0 2.9.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.4-1.9.4-4.8.4-4.8s0-2.9-.4-4.8ZM10 15.4V8.6l6 3.4-6 3.4Z"></path></g>
+            </svg>
+            <span class="sm-caption">
+              <strong class="sm-stop__name"><bdi translate="no">YouTube</bdi></strong>
+              <span class="sm-stop__text">Demos and how-to videos</span>
+              <span class="sm-stop__button"><span>Subscribe on <bdi translate="no">YouTube</bdi></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"></path></svg></span>
+            </span>
           </a></li>
           <li class="sm-stop" data-channel="linkedin"><a href="https://www.linkedin.com/company/wifigate/" target="_blank" rel="me noopener noreferrer">
-            <svg class="sm-pin" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="sm-pin__body" d="M32 78C27 66 3 52 3 31a29 29 0 0 1 58 0c0 21-24 35-29 47z"></path><g transform="translate(17 16) scale(1.25)" fill="#fff"><path d="M6.9 8.8H3.1V21h3.8V8.8ZM5 3a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 3Zm16 10.9c0-3.3-1.8-5.4-4.6-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.5V21h3.8v-6.1c0-1.6.3-3.1 2.2-3.1 1.9 0 1.9 1.8 1.9 3.2v6H21v-7.1Z"></path></g></svg>
-            <strong class="sm-stop__name"><bdi translate="no">LinkedIn</bdi></strong>
-            <span class="sm-stop__text">Our business, technology and partners</span>
-            <span class="sm-stop__button">Follow on <bdi translate="no">LinkedIn</bdi></span>
+            <svg class="sm-pin" viewBox="0 0 76 96" aria-hidden="true" focusable="false">
+              <path d="M38 92C32 82 3 63 3 38a35 35 0 0 1 70 0c0 25-29 44-35 54Z" fill="currentColor" stroke="white" stroke-width="4.5" stroke-linejoin="round"></path>
+              <g transform="translate(18.8 18.8) scale(1.6)" fill="#fff"><path d="M6.9 8.8H3.1V21h3.8V8.8ZM5 3a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 3Zm16 10.9c0-3.3-1.8-5.4-4.6-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.5V21h3.8v-6.1c0-1.6.3-3.1 2.2-3.1 1.9 0 1.9 1.8 1.9 3.2v6H21v-7.1Z"></path></g>
+            </svg>
+            <span class="sm-caption">
+              <strong class="sm-stop__name"><bdi translate="no">LinkedIn</bdi></strong>
+              <span class="sm-stop__text">Technology and partnerships</span>
+              <span class="sm-stop__button"><span>Follow on <bdi translate="no">LinkedIn</bdi></span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"></path></svg></span>
+            </span>
           </a></li>
           </ol>
-          <script src="../js/social-media-page.js?v=7b9eb1804d3d"></script>
+          <script src="../js/social-media-page.js?v=d3ad53ef2e5c"></script>
         </div>
       </div>
     </section>
     <section class="sm-question"><div class="sm-question__inner">
-      <p><strong>Have a question?</strong> We're on WhatsApp too.</p>
-      <a href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      <p><strong>Have a question?</strong> <span>Our team is here to help.</span></p>
+      <a href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" height="18" width="18"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.12-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"></path></svg><span>Chat on WhatsApp</span><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 19 5 5M5 17V5h12"></path></svg></a>
     </div></section>
   </main>
   <footer class="site-footer" dir="ltr">

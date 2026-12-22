@@ -1,0 +1,69 @@
+<svg class="sm-streets sm-wide" viewBox="0 0 1460 932" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="sm-route" pathLength="1640" d="M1358 444C1295 447 1284 515 1184 515C1116 515 1110 469 1050 478C978 489 959 585 852 585C783 585 794 481 715 481C641 481 615 538 529 538C458 538 461 454 400 454C328 454 316 565 228 565C160 565 98 516 111 448C124 380 231 380 231 308L231 265"/>
+    <path id="sm-lanes" d="M350 482L389 909M692 486L691 911M1008 506L1001 896M1374 439L1360 905M1373 439Q1424 406 1490 412"/>
+    <linearGradient id="sm-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".7" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sm-blend"><rect x="0" y="380" width="1500" height="535" fill="url(#sm-fade)"/></mask>
+    <path id="sm-cross" d="M-12 0H12" fill="none" stroke="#cecec3" stroke-width="14" stroke-dasharray="3 2.25" stroke-linecap="butt"/>
+    <linearGradient id="sm-plot" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8f8f3"/>
+      <stop offset=".6" stop-color="#f8f8f3"/>
+      <stop offset=".8" stop-color="#f8f8f3" stop-opacity=".97"/>
+      <stop offset="1" stop-color="#f8f8f3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sm-north" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#f9f9f6"/><stop offset=".78" stop-color="#f9f9f6"/>
+      <stop offset="1" stop-color="#f9f9f6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sm-square">
+      <stop stop-color="#fbfbf8"/><stop offset=".62" stop-color="#fbfbf8" stop-opacity=".99"/>
+      <stop offset="1" stop-color="#fbfbf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sm-north)" d="M816 -5H1556V511Q1350 415 1180 452T824 482Q800 232 816 -5"/>
+  <path fill="none" d="M816 -5Q800 212 814 433" stroke="url(#sm-fade)" stroke-width="20" opacity=".84"/>
+  <ellipse cx="231" cy="202" rx="220" ry="184" fill="url(#sm-square)"/>
+  <g fill="url(#sm-plot)">
+    <path d="M98 496Q198 559 253 545L356 473 378 860H88Z"/>
+    <path d="M350 474L405 452Q493 546 536 538Q606 535 699 474L687 841H377Z"/>
+    <path d="M692 488L743 479Q834 630 1008 503L997 879H696Z"/>
+    <path d="M1011 492Q1066 456 1132 500T1375 433L1359 829H1005Z"/>
+  </g>
+  <g mask="url(#sm-blend)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-lanes" stroke="#d8d9ce" stroke-width="34"/>
+    <use href="#sm-lanes" stroke="#fff" stroke-width="31"/>
+    <use href="#sm-cross" transform="translate(356 546) rotate(-5)"/>
+    <use href="#sm-cross" transform="translate(692 531)"/>
+    <use href="#sm-cross" transform="translate(1007 556)"/>
+    <use href="#sm-cross" transform="translate(1371 491)"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-route" stroke="#abae9e" stroke-opacity=".32" stroke-width="47"/>
+    <use href="#sm-route" stroke="#fff" stroke-width="44"/>
+    <path d="M1358 444L1399 423M350 480L353 511M692 485V511M1008 501V529" stroke="white" stroke-width="30"/>
+    <use href="#sm-route" class="sm-trail" stroke="#1266fc" stroke-width="7.5" stroke-dasharray="12 15"/>
+    <g class="sm-pulse" stroke-dasharray=".1 1640" style="--sm-distance:-1640">
+      <use href="#sm-route" stroke="#0d64fc" stroke-width="32" opacity=".24"/>
+      <use href="#sm-route" stroke="white" stroke-width="21"/>
+      <use href="#sm-route" stroke="#105af5" stroke-width="14"/>
+    </g>
+  </g>
+</svg>
+<svg class="sm-streets sm-slim" viewBox="0 0 390 840" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="sm-way" pathLength="795" d="M70 102C70 158 48 181 48 223C48 276 94 290 94 353C94 401 48 430 48 494C48 540 92 571 92 635C92 694 49 717 49 776Q49 820 91 855"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-way" stroke="#a8b1b0" stroke-opacity=".31" stroke-width="25"/>
+    <use href="#sm-way" stroke="white" stroke-width="23"/>
+    <use href="#sm-way" class="sm-trail" stroke="#1064ff" stroke-width="4" stroke-dasharray="6.6 9"/>
+    <g class="sm-pulse" stroke-dasharray=".1 795" style="--sm-distance:-795">
+      <use href="#sm-way" stroke="#0d64fc" stroke-width="19" opacity=".24"/>
+      <use href="#sm-way" stroke="white" stroke-width="13"/>
+      <use href="#sm-way" stroke="#105af5" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

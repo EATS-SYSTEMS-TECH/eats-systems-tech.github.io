@@ -27,7 +27,7 @@ import { circularNiches, setNichePager, installUseCasePagerShells } from "./nich
 import { publishNicheVariant } from "./niche-publication.mjs";
 import { buildRedirectPage } from "./redirect-page.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
-import { SOCIAL_MEDIA_PAGE_KEY, getSocialMediaPageContent, renderSocialMediaMain, validateSocialMediaLocales } from './social-media-page.mjs';
+import { SOCIAL_MEDIA_PAGE_KEY, getSocialMediaPageContent, renderSocialMediaMain, socialMediaList, validateSocialMediaLocales } from './social-media-page.mjs';
 import { previousSitemapDates, sitemapDocument } from "./sitemap.mjs";
 import { buildLlmsTxt } from './llms-txt.mjs';
 import { buildNotFoundPage } from './not-found-page.mjs';
@@ -256,13 +256,19 @@ async function buildSocialMediaPages(homeData) {
     const $ = cheerio.load(source, { decodeEntities: false }), content = getSocialMediaPageContent(locale), assetPrefix = buildAssetPrefix(locale, key);
     const { contact, footer } = homeData.homepageCopies[locale];
     $('head > link[href*="css/social-media.css"]').attr('href', `../${stylesheet}`);
-    $('.sm').html(renderSocialMediaMain(locale, { assetPrefix, script: assetPrefix + script, whatsappLabel: contact.whatsappButton, text: value => formatTextForLocaleDirection(value, locale) }));
+    const homeLabel = getNicheChrome(locale).homeLabel;
+    $('.sm').html(renderSocialMediaMain(locale, {
+      assetPrefix, script: assetPrefix + script, homePath: buildPagePath(locale), homeLabel,
+      whatsappLabel: contact.whatsappButton, whatsappIcon: $('.site-footer__social-link[aria-label="WhatsApp"]').html(),
+      text: value => formatTextForLocaleDirection(value, locale),
+    }));
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const url = buildPageUrl(locale, key), title = content.seoTitle, description = content.seoDescription;
     setPageMeta($, { locale, url, title, description, alternates: alternatesFor(homeData.localeOptions, key), image: SHARE_IMAGE,
-      graph: [webPageNode({ type: 'CollectionPage', url, title, description, locale, breadcrumbId: url + '#breadcrumb' }),
-        breadcrumbNode(url, [{ name: getNicheChrome(locale).homeLabel, url: buildPageUrl(locale) }, { name: 'WIFIGATE Social Media', url }])] });
+      graph: [{ ...webPageNode({ type: 'CollectionPage', url, title, description, locale, breadcrumbId: url + '#breadcrumb' }),
+        mainEntity: socialMediaList(content) },
+        breadcrumbNode(url, [{ name: homeLabel, url: buildPageUrl(locale) }, { name: 'WIFIGATE Social Media', url }])] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
     entries.push({ loc: url, changefreq: 'monthly', priority: '0.5' });
   }

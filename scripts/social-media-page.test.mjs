@@ -7,39 +7,104 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { load } from 'cheerio';
 import { chromium } from 'playwright-core';
-import { SITE_LANGUAGES } from './site-languages.mjs';
-import { SOCIAL_PROFILES, WHATSAPP_URL } from './seo.mjs';
-import { SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
+import { sitePages } from './lib/accessibility-page-check.mjs';
+import { RTL_LANGUAGES, SITE_LANGUAGES } from './site-languages.mjs';
+import { hreflangCode, SITE_ORIGIN, SOCIAL_PROFILES, WHATSAPP_URL } from './seo.mjs';
+import { getSocialMediaPageContent, SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const codes = SITE_LANGUAGES.map(({ code }) => code);
 const pagePath = (code, key) => `/${code === 'en' ? '' : code.toLowerCase() + '/'}${key}`;
-const page = async (code, key = 'social-media/') => load(await readFile(path.join(root, pagePath(code, key), 'index.html'), 'utf8'));
+const socialUrl = code => SITE_ORIGIN + pagePath(code, 'social-media/');
 
 test('every site language has complete copy', () => {
   assert.deepEqual(validateSocialMediaLocales(codes), []);
   assert.equal(validateSocialMediaLocales(['xx']).length, 1);
 });
-test('the footer icons lead to the page in the same language and WhatsApp stays direct', async () => {
-  for (const code of codes) for (const key of ['', 'shop/', 'cookies/', 'private-homes/', 'social-media/']) {
-    const $ = await page(code, key), links = $('.site-footer__social-link');
-    assert.deepEqual(links.map((_, node) => $(node).attr('href')).get(), [
-      ...['facebook', 'youtube', 'linkedin', 'instagram'].map(channel => `${pagePath(code, 'social-media/')}#${channel}`), WHATSAPP_URL], `${code} ${key}`);
-    assert.equal(links.filter('[target="_blank"]').length, 1);
+
+test('all published footer icons select the right locale and channel, with direct WhatsApp links', async t => {
+  const locales = new Map(codes.map(code => [code.toLowerCase(), code]));
+  const routes = new Map(codes.map(code => [code, new Set()]));
+  const files = sitePages(root);
+  const check = async file => {
+    const html = await readFile(path.join(root, file), 'utf8');
+    if (!html.includes('class="site-footer"') && !html.includes('site-footer__social-link')) return;
+    const code = locales.get(file.split('/')[0]) || 'en';
+    routes.get(code).add(code === 'en' ? file : file.slice(file.indexOf('/') + 1));
+    // Only parse the shared footer, not thousands of whole pages with embedded data.
+    const footer = html.match(/<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, file);
+    const $ = load(footer, null, false);
+    const links = $('a.site-footer__social-link');
+    assert.deepEqual(links.get().map(link => $(link).attr('aria-label')), ['Facebook', 'YouTube', 'LinkedIn', 'Instagram', 'WhatsApp'], file);
+    for (const { name, key } of SOCIAL_CHANNELS) {
+      const link = links.filter(`[aria-label="${name}"]`);
+      assert.equal(link.attr('href'), `${pagePath(code, 'social-media/')}#${key}`, `${file}: ${name}`);
+      assert.equal(link.find('svg').length, 1, file);
+    }
+    assert.equal(links.filter('[target="_blank"]').length, 1, file);
+    assert.equal(links.filter('[aria-label="WhatsApp"][target="_blank"]').attr('href'), WHATSAPP_URL, file);
+  };
+  for (let i = 0; i < files.length; i += 16) await Promise.all(files.slice(i, i + 16).map(check));
+  for (const key of ['', 'shop/', 'cookies/', 'private-homes/', 'social-media/']) {
+    assert.ok(routes.get('en').has(key + 'index.html'), key);
   }
+  for (const code of codes) assert.deepEqual(routes.get(code), routes.get('en'), code);
+  t.diagnostic(`Checked ${routes.get('en').size} routes in ${codes.length} languages.`);
 });
-test('the page links to the profiles and the structured data still names them', async () => {
-  for (const code of codes) {
-    const $ = await page(code);
-    assert.deepEqual($('.sm-stop a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort());
-    assert.ok($('.sm-stop a').get().every(node => $(node).attr('rel') === 'me noopener noreferrer'));
-    const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
-    assert.deepEqual(graph.find(node => node['@type'] === 'Organization').sameAs, SOCIAL_PROFILES);
-    assert.equal($('h1').length, 1);
-    assert.equal($('meta[name="robots"]').attr('content'), 'index, follow');
-  }
+
+test('localized canonical URLs, alternate links and structured data agree with the rendered page', async () => {
+  const alternates = new Map(codes.map(code => [hreflangCode(code), socialUrl(code)]));
+  alternates.set('x-default', socialUrl('en'));
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
-  for (const code of codes) assert.ok(sitemap.includes(`<loc>https://wifigate.io${pagePath(code, 'social-media/')}</loc>`), code);
+  const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes(socialUrl('en')));
+  for (const code of codes) {
+    const file = path.join(root, pagePath(code, 'social-media/'), 'index.html');
+    const $ = load(await readFile(file, 'utf8')), url = socialUrl(code), copy = getSocialMediaPageContent(code);
+    assert.equal($('html').attr('lang'), code);
+    assert.equal($('html').attr('dir'), RTL_LANGUAGES.has(code) ? 'rtl' : 'ltr', code);
+    assert.equal($('title').text(), copy.seoTitle, code);
+    assert.equal($('meta[name="description"]').attr('content'), copy.seoDescription, code);
+    assert.equal($('link[rel="canonical"]').length, 1, code);
+    assert.equal($('link[rel="canonical"]').attr('href'), url, code);
+    assert.equal($('meta[property="og:url"]').attr('content'), url, code);
+    const translations = $('link[rel="alternate"][hreflang]');
+    assert.equal(translations.length, alternates.size, code);
+    assert.deepEqual(new Map(translations.get().map(el => [$(el).attr('hreflang'), $(el).attr('href')])), alternates, code);
+    assert.deepEqual($('.sm-stop a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
+    assert.ok($('.sm-stop a').get().every(node => $(node).attr('rel') === 'me noopener noreferrer'), code);
+    for (const { key, href } of SOCIAL_CHANNELS) assert.equal($(`.sm-stop[data-channel="${key}"] a`).attr('href'), href, code);
+    assert.equal($('.sm-question a').attr('href'), WHATSAPP_URL, code);
+    assert.equal($('.sm-gate').attr('href'), pagePath(code, ''), code);
+    assert.equal($('.sm-motion').attr('aria-label'), copy.pause, code);
+    assert.equal($('.sm-motion').attr('data-resume'), copy.resume, code);
+    assert.notEqual(copy.pause, copy.resume, code);
+    const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
+    const organization = graph.find(node => node['@type'] === 'Organization');
+    const collection = graph.find(node => node['@type'] === 'CollectionPage');
+    const breadcrumb = graph.find(node => node['@type'] === 'BreadcrumbList');
+    assert.deepEqual(organization.sameAs, SOCIAL_PROFILES, code);
+    assert.equal(collection.publisher['@id'], organization['@id'], code);
+    assert.equal(collection.url, url, code);
+    assert.equal(collection.inLanguage, code, code);
+    assert.equal(collection.name, copy.seoTitle, code);
+    assert.equal(collection.description, copy.seoDescription, code);
+    const list = collection.mainEntity;
+    assert.equal(list['@type'], 'ItemList', code);
+    assert.equal(list.numberOfItems, SOCIAL_PROFILES.length, code);
+    assert.deepEqual(list.itemListElement.map(item => item.url).sort(), [...SOCIAL_PROFILES].sort(), code);
+    for (const { name, key, href } of SOCIAL_CHANNELS) {
+      const item = list.itemListElement.find(entry => entry.url === href);
+      assert.equal(item.name, name, code);
+      assert.equal(item.description, copy[key], code);
+    }
+    assert.equal(collection.breadcrumb['@id'], breadcrumb['@id'], code);
+    assert.equal(breadcrumb.itemListElement.at(-1).item, url, code);
+    assert.equal($('h1').length, 1, code);
+    for (const name of ['robots', 'googlebot']) assert.equal($(`meta[name="${name}"]`).attr('content'), 'index, follow', code);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), code);
+  }
 });
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -65,8 +130,16 @@ async function open(width, height = 900) {
 // Runs in the page: every text and control of the map must keep clear of the others and of the screen's edges.
 function layoutProblems() {
   const problems = [], boxes = [];
-  const add = (name, node) => { const range = document.createRange(); range.selectNodeContents(node); const box = node.matches('.sm-stop__button, .sm-pin') ? node.getBoundingClientRect() : range.getBoundingClientRect(); boxes.push({ name, left: box.left, right: box.right, top: box.top, bottom: box.bottom }); };
+  const add = (name, node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const box = node.matches('.sm-stop__button, .sm-pin, .sm-gate, .sm-motion') ? node.getBoundingClientRect() : range.getBoundingClientRect();
+    boxes.push({ name, left: box.left, right: box.right, top: box.top, bottom: box.bottom });
+  };
   add('copy', document.querySelector('.sm-copy')); add('here', document.querySelector('.sm-here'));
+  for (const control of document.querySelectorAll('.sm-gate, .sm-motion')) {
+    if (control.getClientRects().length) add(control.className, control);
+  }
   document.querySelectorAll('.sm-stop').forEach((stop, index) => { for (const part of ['.sm-pin', '.sm-stop__name', '.sm-stop__text', '.sm-stop__button']) add(`stop ${index + 1} ${part}`, stop.querySelector(part)); });
   const width = document.documentElement.clientWidth, town = document.querySelector('.sm-town').getBoundingClientRect();
   if (document.documentElement.scrollWidth > width) problems.push(`page is ${document.documentElement.scrollWidth} px wide`);
@@ -78,7 +151,7 @@ function layoutProblems() {
   document.querySelectorAll('.sm-stop__button').forEach(button => { if (button.scrollWidth > button.clientWidth + 1) problems.push(`button text is cut: ${button.textContent}`); });
   return problems;
 }
-for (const width of [1366, 1200, 1000, 390, 320]) test(`no text overlaps in any language at ${width} px`, async () => {
+for (const width of [1366, 1200, 1000, 901, 390, 320]) test(`no text overlaps in any language at ${width} px`, async () => {
   const tab = await open(width), found = [];
   for (const code of codes) {
     await tab.goto(origin + pagePath(code, 'social-media/'), { waitUntil: 'load' });
@@ -102,13 +175,58 @@ test('the pressed icon puts its channel first, from another page and from this o
   assert.equal(new URL(tab.url()).hash, '#linkedin');
   await tab.waitForFunction(() => scrollY === 0);
   assert.deepEqual(await tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel)), ['linkedin', ...SOCIAL_CHANNELS.map(({ key }) => key).filter(key => key !== 'linkedin')]);
+  await tab.evaluate(() => { location.hash = ''; });
+  await tab.waitForFunction(() => document.querySelector('.sm-stop').dataset.channel === 'instagram');
+  assert.deepEqual(await tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel)), SOCIAL_CHANNELS.map(({ key }) => key));
   await tab.context().close();
+});
+for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation can be paused, resumed and disabled at ${width} px`, async t => {
+  const tab = await open(width), copy = getSocialMediaPageContent(locale);
+  t.after(() => tab.context().close());
+  await tab.emulateMedia({ reducedMotion: 'no-preference' });
+  await tab.goto(origin + pagePath(locale, 'social-media/'));
+  const button = tab.locator('.sm-motion'), trail = tab.locator('.sm-trail:visible');
+  assert.equal(await trail.count(), 1);
+  const animation = () => trail.evaluate(el => {
+    const style = getComputedStyle(el);
+    return { name: style.animationName, iterations: style.animationIterationCount, state: style.animationPlayState };
+  });
+  const checkPlayback = async paused => {
+    assert.equal(await button.isVisible(), true);
+    assert.equal(await button.getAttribute('aria-pressed'), String(paused));
+    assert.equal(await button.getAttribute('aria-label'), paused ? copy.resume : copy.pause);
+    assert.equal(await tab.locator('.sm-town.sm-paused').count(), Number(paused));
+    const { name, iterations, state } = await animation();
+    assert.notEqual(name, 'none');
+    assert.equal(iterations, 'infinite');
+    assert.equal(state, paused ? 'paused' : 'running');
+  };
+  await checkPlayback(false);
+  await button.click();
+  await checkPlayback(true);
+  await button.press('Enter');
+  await checkPlayback(false);
+
+  await tab.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal((await animation()).name, 'none');
+  assert.equal(await button.isVisible(), false);
+  await tab.emulateMedia({ reducedMotion: 'no-preference' });
+  await checkPlayback(false);
+  await tab.evaluate(() => document.documentElement.classList.add('a11y-reduced-motion'));
+  assert.equal((await animation()).name, 'none');
+  assert.equal(await button.isVisible(), false);
 });
 test('the map gives way to a plain list with enlarged text', async () => {
   const tab = await open(390);
   await tab.goto(origin + '/de/social-media/');
   await tab.evaluate(() => { document.documentElement.classList.add('a11y-text-scaled'); document.documentElement.style.setProperty('--a11y-text-scale', '1.6'); });
   assert.equal(await tab.locator('.sm-map').isVisible(), false);
+  assert.equal(await tab.locator('.sm-motion').isVisible(), false);
+  await tab.locator('.sm-stop a').first().focus();
+  assert.deepEqual(await tab.locator('.sm-pin').first().evaluate(node => {
+    const style = getComputedStyle(node);
+    return [style.animationName, style.transform];
+  }), ['none', 'none']);
   assert.deepEqual((await tab.evaluate(layoutProblems)).filter(problem => !problem.includes('here')), []);
   await tab.context().close();
 });

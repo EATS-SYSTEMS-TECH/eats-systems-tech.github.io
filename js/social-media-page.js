@@ -5,11 +5,20 @@
   const list = document.querySelector(".sm-stops");
   if (!list) return;
   const stops = [...list.children];
+  const town = list.closest(".sm-town");
+  const motion = town.querySelector(".sm-motion");
+  motion.title = motion.dataset.pause;
+  motion.addEventListener("click", () => {
+    const paused = town.classList.toggle("sm-paused");
+    motion.setAttribute("aria-pressed", String(paused));
+    motion.title = paused ? motion.dataset.resume : motion.dataset.pause;
+    motion.setAttribute("aria-label", motion.title);
+  });
+  town.classList.add("sm-live");
 
   const showPicked = () => {
-    const picked = stops.find((stop) => stop.dataset.channel === location.hash.slice(1));
-    if (!picked) return false;
-    list.replaceChildren(picked, ...stops.filter((stop) => stop !== picked));
+    const picked = stops.find((stop) => stop.dataset.channel === location.hash.slice(1)) || stops[0];
+    if (list.firstElementChild !== picked) list.replaceChildren(picked, ...stops.filter((stop) => stop !== picked));
     return true;
   };
 

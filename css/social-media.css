@@ -1,87 +1,228 @@
-/* The social media page: a town map with the four channels as stops on the way
-   to the gate. The maps come from scripts/generate-social-media-map.py; the
-   stop positions below match its route. Every position is measured from the
-   side where the page's language starts, and the map is mirrored for
-   left-to-right languages. */
-.sm { --sm-ink: #0a0a0a; --sm-blue: #146bff; --sm-link: #0a55d9; --sm-text: #3f4240; background: #fff; color: var(--sm-ink); font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-.sm :is(h1, strong), .sm-eyebrow, .sm-here, .sm-stop__button, .sm-question a { font-family: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-weight: 700; }
-.sm-town { position: relative; height: 900px; overflow: hidden; border-bottom: 1px solid #dcddd8; background: #f2f2ee; }
-.sm-map img { position: absolute; top: 0; left: 50%; display: block; width: 2566px; max-width: none; height: 900px; margin-left: -1283px; }
-[dir="ltr"] .sm-map img { transform: scaleX(-1); }
-.sm-stage { position: absolute; top: 0; left: 50%; width: 1366px; height: 100%; margin-left: -683px; }
-.sm-copy { position: absolute; top: 48px; inset-inline-start: 98px; width: 545px; }
-.sm-eyebrow { margin: 0 0 .7rem; color: var(--sm-link); font-size: 1.05rem; }
-.sm h1 { margin: 0 0 1.1rem; color: var(--sm-ink); font-size: calc(4.25rem * var(--sm-scale, 1)); letter-spacing: -.02em; line-height: 1.1; }
-.sm h1 span { color: #0b60f2; }
-.sm-lead { max-width: 34rem; margin: 0; color: var(--sm-text); font-size: 1.16rem; line-height: 1.6; }
-.sm-here { position: absolute; top: 366px; inset-inline-start: 98px; margin: 0; color: var(--sm-link); font-size: .98rem; line-height: 1.3; }
+/* The background is decorative. Text and all profile links are HTML even
+   without JavaScript. Positions correspond to the paths in social-streets.html. */
+@font-face {
+  font-family: "Heebo";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/heebo-hebrew-wght-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF,U+FB1D-FB4F;
+}
+.sm {
+  --sm-ink: #101925;
+  --sm-blue: #095ff6;
+  --sm-text: #3c4b5a;
+  --sm-paper: #f6f6ef;
+  --sm-shift: -50%;
+  background: #fff;
+  color: var(--sm-ink);
+  font-family: "DM Sans", "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
+}
+.sm svg { display: block; }
+.sm-town { position: relative; overflow: hidden; background: var(--sm-paper); }
+.sm-stage { isolation: isolate; container-type: inline-size; position: relative; max-width: 1880px; height: clamp(708px,57.6vw,1083px); margin: auto; }
+.sm-map, .sm-streets, .sm-map img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sm-map { z-index: -1; direction: ltr; }
+.sm-map img { width: 108.63%; max-width: none; height: 106.44%; filter: saturate(.74); opacity: .64; }
+.sm .sm-slim, .sm-pulse { display: none; }
+
+/* Reflect only the illustration and arrows. Logical insets place the labels
+   beside their stops, while the channel marks always keep their orientation. */
+[dir="ltr"] .sm { --sm-shift: 50%; }
+[dir="ltr"] .sm-map, [dir="ltr"] .sm-stop__button svg, [dir="ltr"] .sm-question svg:last-child { transform: scaleX(-1); }
+
+.sm-copy { position: absolute; top: 4%; inset-inline-start: 6.9%; width: 38%; min-height: 35.5%; display: flex; flex-flow: column; justify-content: center; }
+.sm-eyebrow {
+  display: flex; align-items: center; gap: .6em; margin: 0;
+  color: #0658de; font-size: clamp(14px,1.24cqw,22px); font-weight: 630; letter-spacing: -.025em; line-height: 1.22;
+}
+.sm-eyebrow b { font-weight: 845; letter-spacing: -.04em; }
+.sm-eyebrow::before { content: ""; width: 1.9em; height: .17em; background: #1266ff; border-radius: 2px; }
+.sm h1 {
+  font-size: calc(4.68cqw * var(--sm-scale,1)); line-height: 1.075; font-weight: 810;
+  margin: .22em 0 .23em; letter-spacing: -.035em; color: var(--sm-ink); text-wrap: balance;
+}
+.sm h1 span { color: var(--sm-blue); }
+.sm-lead { font-size: clamp(16px,1.35cqw,25px); line-height: 1.4; color: #34404f; margin: 0; text-wrap: balance; font-weight: 430; }
+.sm:lang(he) .sm-copy h1 { font-size: 5.46cqw; line-height: 1.028; font-weight: 825; }
+.sm:lang(he) .sm-copy .sm-lead { font-size: clamp(16px,1.43cqw,26px); line-height: 1.46; }
+.sm:lang(ar) h1 { letter-spacing: normal; line-height: 1.32; }
+.sm-gate { position: absolute; width: 16.2%; inset-inline-end: 15.822%; top: 28.43%; transform: translate(var(--sm-shift),-89.6%); filter: drop-shadow(0 5px 0 #fbfcf7) drop-shadow(0 8px 7px #34342e19); }
+.sm-gate svg { width: 100%; height: auto; }
+.sm-origin {
+  position: absolute; top: 47.64%; inset-inline-end: 93.014%; transform: translate(var(--sm-shift),-50%);
+  width: clamp(19px,1.67cqw,32px); aspect-ratio: 1; border-radius: 50%;
+  background: #0566ff; border: 3px solid white; box-shadow: 0 0 0 .49cqw #0c6fff2e,0 3px 6px #0354c334;
+}
+.sm-here {
+  position: absolute; font-size: clamp(14px,1.12cqw,21px); font-weight: 715; color: #075adb; white-space: nowrap;
+  inset-inline-end: 50%; bottom: calc(100% + .9em); transform: translateX(var(--sm-shift)); line-height: 1.25; margin: 0; width: max-content;
+  text-shadow: 0 1px 4px white,0 1px 8px white,0 0 12px white;
+}
+.sm-origin::before { position: absolute; content: ""; inset: -42%; border-radius: 50%; border: 2px solid #1870ff61; }
 
 .sm-stops { margin: 0; padding: 0; list-style: none; }
-.sm-stop { position: absolute; top: var(--sm-y); inset-inline-start: calc(var(--sm-x) - 32px); width: 222px; }
-.sm-stop:nth-child(1) { --sm-x: 236px; --sm-y: 512px; }
-.sm-stop:nth-child(2) { --sm-x: 531px; --sm-y: 592px; }
-.sm-stop:nth-child(3) { --sm-x: 806px; --sm-y: 522px; }
-.sm-stop:nth-child(4) { --sm-x: 1076px; --sm-y: 592px; }
-.sm-stop a { position: relative; display: block; padding-top: 32px; color: var(--sm-ink); text-align: start; text-decoration: none; }
-.sm-pin { position: absolute; top: -80px; inset-inline-start: 0; display: block; width: 64px; height: 80px; }
-.sm-pin__body { fill: var(--sm-ink); stroke: #fff; stroke-width: 3; }
-.sm-stop__name { display: block; font-size: 1.45rem; line-height: 1.2; }
-.sm-stop__text { display: block; margin: .2rem 0 .8rem; color: var(--sm-text); font-size: 1rem; line-height: 1.4; }
-.sm-stop__button { display: flex; min-height: 48px; box-sizing: border-box; flex-wrap: wrap; align-items: center; justify-content: center; padding: .4rem .6rem; border: 1.5px solid var(--sm-ink); border-radius: 4px; background: #fff; font-size: 1rem; line-height: 1.25; text-align: center; white-space: pre-wrap; transition: background-color 160ms ease, color 160ms ease; }
-.sm-stop a:hover .sm-stop__button { background: var(--sm-ink); color: #fff; }
-.sm-stop a:focus-visible { outline: 3px solid var(--sm-blue); outline-offset: 6px; border-radius: 4px; }
-.sm-stop:first-child { inset-inline-start: calc(var(--sm-x) - 42px); width: 240px; }
-.sm-stop:first-child .sm-pin { top: -105px; width: 84px; height: 105px; }
-.sm-stop:first-child .sm-pin__body { fill: var(--sm-blue); }
-.sm-stop:first-child .sm-stop__name { font-size: 1.75rem; }
-.sm-stop:first-child .sm-stop__button { min-height: 52px; border-color: var(--sm-blue); background: var(--sm-blue); color: #fff; font-size: 1.08rem; }
-.sm-stop:first-child a:hover .sm-stop__button { border-color: #0a55d9; background: #0a55d9; }
+.sm-stop:nth-child(1) { inset-inline-end: 81.096%; top: 55.258%; --pin: 5.45cqw; --accent: var(--sm-blue); }
+.sm-stop:nth-child(2) { inset-inline-end: 58.356%; top: 62.768%; }
+.sm-stop:nth-child(3) { inset-inline-end: 36.233%; top: 57.725%; }
+.sm-stop:nth-child(4) { inset-inline-end: 15.616%; top: 60.62%; }
+.sm-stop { --accent: var(--sm-ink); --pin: 4.59cqw; position: absolute; transform: translateX(var(--sm-shift)); width: 18.5%; }
+.sm-stop a { position: relative; display: block; text-align: center; padding-top: 2.37cqw; color: inherit; text-decoration: none; }
+.sm-stop a::after {
+  content: ""; position: absolute; inset-inline-end: 50%; top: 0; transform: translate(var(--sm-shift),-50%);
+  background: var(--sm-blue); height: 1.26cqw; width: 1.26cqw; border: 3px solid #fff; border-radius: 50%;
+  box-shadow: 0 0 0 1px #1480fe23,0 2px 5px #0b51bb2b;
+}
+.sm-pin {
+  position: absolute; z-index: 1; inset-inline-end: 50%; top: -.57cqw; transform: translate(var(--sm-shift),-100%);
+  width: var(--pin); height: auto; aspect-ratio: 76/96; color: var(--accent);
+  filter: drop-shadow(0 .26cqw .15cqw #0e263619) drop-shadow(0 .46cqw .5cqw #0e263624);
+  transition: color .2s,transform .22s ease; transform-origin: bottom center;
+}
+.sm-stop:first-child .sm-pin { filter: drop-shadow(0 4px 2px #14307916) drop-shadow(0 8px 8px #0059ff32); }
+.sm-caption { display: flex; flex-direction: column; align-items: center; }
+.sm-stop__name { font-size: clamp(21px,2.08cqw,39px); font-weight: 780; letter-spacing: -.041em; line-height: 1.13; }
+.sm-stop__text { font-size: clamp(14px,1.16cqw,22px); line-height: 1.38; color: var(--sm-text); margin: .36em 0 .94em; text-wrap: balance; font-weight: 455; }
+.sm-stop__button, .sm-question a {
+  display: flex; align-items: center; justify-content: center; gap: .7em; background: #fff;
+  font-size: clamp(14px,1.13cqw,21px); font-weight: 650; line-height: 1.22; text-align: center;
+  transition: color .18s,border-color .18s,box-shadow .18s,background-color .18s;
+}
+.sm-stop__button {
+  width: 96%; max-width: 16.7cqw; min-height: max(46px,3.63cqw); padding: .42em .55em;
+  border: 1.25px solid #74808f; border-radius: 12px; box-shadow: 0 3px 5px #0e253809;
+}
+.sm-stop__button span { text-wrap: balance; overflow-wrap: anywhere; }
+.sm-stop__button svg, .sm-question svg:last-child { width: 1.1em; height: 1.1em; flex: none; }
+.sm-stop:first-child .sm-stop__button { background: var(--sm-blue); color: white; border-color: var(--sm-blue); box-shadow: 0 8px 16px #0063ff38; }
+.sm-stop a:focus-visible { outline: none; }
+.sm-stop a:focus-visible .sm-stop__button, .sm-gate:focus-visible, .sm-question a:focus-visible, .sm-motion:focus-visible { outline: 3px solid #0050be; outline-offset: 4px; }
+html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color: var(--sm-blue); transform: translate(var(--sm-shift),-106%) scale(1.06); }
+.sm-stop a:is(:hover,:focus-visible) .sm-stop__button { background: #0659e9; color: #fff; border-color: #0659e9; box-shadow: 0 7px 17px #095ade37; }
 
-.sm-question { padding: 1.9rem 0; }
-.sm-question__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; width: min(1170px, 100% - 40px); margin-inline: auto; }
-.sm-question p { margin: 0; color: var(--sm-text); font-size: 1.05rem; line-height: 1.5; }
-.sm-question strong { color: var(--sm-ink); }
-.sm-question a { display: inline-flex; min-height: 44px; align-items: center; color: var(--sm-link); text-decoration: underline; text-underline-offset: 4px; }
+.sm-question__inner { width: min(100%,1880px); margin: auto; min-height: clamp(85px,6.8vw,124px); padding: 18px 6.9%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sm-question p { font-size: clamp(17px,1.34vw,24px); margin: 0; color: var(--sm-text); }
+.sm-question strong { font-weight: 750; color: var(--sm-ink); margin-inline-end: .25em; }
+.sm-question a { color: #067241; min-height: 47px; padding: .67em 1.18em; border-radius: 12px; background: #e9f9ef; border: 1px solid #bfead0; }
+.sm-question svg:first-child { color: #08954f; width: 1.42em; height: 1.42em; flex: none; }
+.sm-question a:hover { background: #d8f6e2; border-color: #6bce97; }
 
-/* Up to 1199 px the route runs down the page. The introduction may be as tall
-   as its language needs: the map is anchored to the bottom, under the stops. */
-@media (max-width: 1199px) {
-  .sm-town { height: auto; }
-  .sm-map img { top: auto; bottom: 0; left: auto; width: 1200px; height: 1750px; margin: 0; }
-  [dir="rtl"] .sm-map img { right: 0; }
-  [dir="ltr"] .sm-map img { left: 0; }
-  .sm-stage { position: relative; left: 0; width: 100%; height: auto; margin: 0; }
-  .sm-copy { position: relative; top: auto; inset-inline-start: auto; width: auto; max-width: 600px; padding: 28px 20px 0; }
-  .sm-eyebrow { margin-bottom: .5rem; font-size: 1rem; }
-  .sm h1 { margin-bottom: .8rem; font-size: calc(clamp(2.2rem, 11.4vw, 3.4rem) * var(--sm-scale, 1)); }
-  .sm-lead { max-width: 26rem; font-size: 1.03rem; }
-  .sm-route { position: relative; height: 1180px; }
-  .sm-here { top: 38px; inset-inline-start: 96px; font-size: 1rem; }
-  .sm-stop, .sm-stop:first-child { top: calc(var(--sm-y) - 58px); inset-inline-start: 0; width: 306px; }
-  .sm-stop:nth-child(1) { --sm-y: 184px; }
-  .sm-stop:nth-child(2) { --sm-y: 384px; }
-  .sm-stop:nth-child(3) { --sm-y: 584px; }
-  .sm-stop:nth-child(4) { --sm-y: 784px; }
-  .sm-stop a { padding: 0; padding-inline-start: 100px; }
-  .sm-pin { top: -22px; inset-inline-start: 20px; }
-  .sm-stop:first-child .sm-pin { top: -37px; inset-inline-start: 14px; width: 76px; height: 95px; }
-  .sm-stop__name { font-size: 1.35rem; }
-  .sm-stop:first-child .sm-stop__name { font-size: 1.5rem; }
-  .sm-stop__text { margin: .1rem 0 .5rem; font-size: .98rem; }
-  .sm-question { padding: 1.4rem 0; }
+/* Use CSS for every moving part, including the travelling dot on the SVG
+   route. Pausing freezes the current frame. Without JS the map stays still. */
+.sm-motion {
+  display: none; position: absolute; z-index: 2; top: 1.4cqw; inset-inline-end: 1.5cqw;
+  width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%;
+  color: var(--sm-ink); border: 1px solid #d5dddf; background: #ffffffeb; padding: 0;
+  box-shadow: 0 2px 10px #18232a12; cursor: pointer;
+}
+.sm-motion svg { width: 20px; height: 20px; }
+.sm-motion[aria-pressed=false] path:last-child, .sm-motion[aria-pressed=true] path:first-child { display: none; }
+.sm-motion:hover { color: var(--sm-blue); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-reduced-motion,.a11y-text-scaled) .sm-live .sm-motion { display: flex; }
+  html:not(.a11y-reduced-motion) .sm-live .sm-pulse { display: inline; animation: sm-journey 13s linear infinite; }
+  .sm-live .sm-trail { --sm-distance: -27; animation: sm-flow 1.65s linear infinite; }
+  .sm-slim .sm-trail { --sm-distance: -15.6; }
+  .sm-live .sm-origin::before { animation: sm-halo 2.65s ease-out infinite; }
+  .sm-live .sm-gate g:last-child path { animation: sm-signal 3.2s ease-in-out infinite; }
+  .sm-live .sm-gate g:last-child path:first-child { animation-delay: .24s; }
+  html:not(.a11y-text-scaled) .sm-live .sm-stop:first-child .sm-pin { animation: sm-float 3.6s ease-in-out infinite; }
+  .sm-paused *, .sm-paused .sm-origin::before { animation-play-state: paused !important; }
+}
+@keyframes sm-flow { to { stroke-dashoffset: var(--sm-distance); } }
+@keyframes sm-journey {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  3%,93% { opacity: 1; }
+  98%,100% { opacity: 0; stroke-dashoffset: var(--sm-distance); }
+}
+@keyframes sm-signal { 0%,46%,100% { opacity: 1; } 20% { opacity: .48; } }
+@keyframes sm-halo { 0% { transform: scale(.83); opacity: 0; } 15% { opacity: .9; } 80%,100% { transform: scale(1.85); opacity: 0; } }
+@keyframes sm-float { 50% { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .sm * { transition: none; } }
+@media (min-width: 1881px) {
+  .sm-map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,var(--sm-paper),transparent 7%,transparent 94%,var(--sm-paper)); }
+}
+@media (min-width: 901px) {
+  .sm-here { max-width: 12.5cqw; white-space: normal; text-align: center; text-wrap: balance; }
+}
+@media (max-width: 1120px) {
+  .sm-stop { width: 19.5%; --pin: 5.6cqw; }
+  .sm-stop:first-child { --pin: 6.6cqw; }
+  .sm-stop a { padding-top: 26px; }
+  .sm-stop__button { max-width: 18cqw; gap: .55em; }
+  .sm-stop__text { font-size: clamp(13px,1.44cqw,16px); }
+  .sm-gate { width: 18.6%; }
+  .sm-here { font-size: 13px; }
 }
 
-/* With enlarged text the stops leave the drawing and follow each other. */
-html.a11y-text-scaled .sm-map { display: none; }
-html.a11y-text-scaled .sm-town { height: auto; }
-html.a11y-text-scaled :is(.sm-stage, .sm-copy, .sm-route, .sm-here, .sm-stop, .sm-stop:first-child) { position: static; width: auto; max-width: none; height: auto; margin: 0; }
-html.a11y-text-scaled .sm-stage { width: min(1170px, 100% - 40px); margin-inline: auto; padding-block: 2rem; }
-html.a11y-text-scaled .sm-copy { padding: 0; }
-html.a11y-text-scaled .sm h1 { font-size: 2.2rem; }
-html.a11y-text-scaled .sm-here { display: none; }
-html.a11y-text-scaled .sm-stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-top: 2rem; }
-html.a11y-text-scaled .sm-stop a { display: flex; height: 100%; flex-direction: column; align-items: flex-start; padding: 0; }
-html.a11y-text-scaled .sm-stop .sm-pin { position: static; width: 64px; height: 80px; margin-bottom: .75rem; }
-html.a11y-text-scaled .sm-stop__button { width: 100%; margin-top: auto; }
+/* On narrow screens the road runs along the outside of the four links. */
+@media (max-width: 900px) {
+  /* Leave the captions clear. The accessibility controller avoids each pin
+     and respects a position explicitly chosen by a visitor. */
+  .social-media-page .a11y-fab {
+    inset-inline-start: auto; inset-inline-end: 8px;
+    --access-ui-fab: 48px; --access-ui-glyph: 32px;
+  }
+  .sm .sm-wide { display: none; }
+  .sm .sm-slim { display: block; }
+  .sm-stage { height: clamp(925px,222vw,1150px); max-width: 526px; }
+  .sm:lang(he) .sm-stage { height: clamp(819px,215.385vw,1040px); }
+  .sm-map img { opacity: .57; width: max(100vw,100%); height: 100%; left: 50%; transform: translateX(-50%); object-fit: cover; object-position: 44.8% 50%; }
+  .sm-map::before {
+    content: ""; position: absolute; z-index: 1; inset: 0;
+    background: radial-gradient(ellipse 23% 9.4% at 18% 9%,#fafaf6 20%,#fafaf6f0 54%,transparent),
+      radial-gradient(ellipse 52% 19% at 75% 12%,#fafaf6 44%,#fafaf6f0 71%,transparent),
+      linear-gradient(90deg,transparent 6%,#f8f8f3b0 31%,#f8f8f3 43%,#f8f8f3fa 89%,#f8f8f345);
+    mask-image: linear-gradient(transparent,#000 4%,#000 94%,transparent);
+  }
+  .sm-slim { z-index: 2; }
+  .sm-motion { top: 6px; inset-inline-end: 8px; }
+  .sm-copy { inset-inline-start: 5.4%; width: 62.8%; top: 3%; min-height: 21%; }
+  .sm-eyebrow { font-size: clamp(12px,3.25cqw,16px); }
+  .sm-eyebrow::before { width: 1.32em; }
+  .sm h1 { font-size: max(18px,calc(7.72cqw * var(--sm-scale,1))); margin: .33em 0 .3em; line-height: 1.1; }
+  .sm:lang(he) .sm-copy h1 { font-size: 9.32cqw; line-height: 1.045; }
+  .sm .sm-stage .sm-copy .sm-lead { font-size: clamp(14px,3.93cqw,19px); line-height: 1.4; }
+  .sm-gate { width: 22%; inset-inline-end: 17.95%; top: 12.143%; }
+  .sm-origin { inset-inline-end: 12.31%; top: 26.55%; width: 4.65cqw; border-width: 2px; box-shadow: 0 0 0 1.15cqw #1269ff26; }
+  .sm-here { bottom: auto; top: 50%; inset-inline-end: calc(100% + 3.5cqw); transform: translateY(-50%); font-size: clamp(13px,3.6cqw,17px); }
+  .sm-stop:nth-child(1) { top: 42.024%; --point: 24.103%; --pin: 15.6cqw; }
+  .sm-stop:nth-child(2) { top: 58.81%; --point: 12.31%; }
+  .sm-stop:nth-child(3) { top: 75.595%; --point: 23.59%; }
+  .sm-stop:nth-child(4) { top: 92.38%; --point: 12.565%; }
+  .sm-stops .sm-stop { inset-inline-end: 0; width: 100%; height: 14%; transform: translateY(-72%); }
+  .sm-stop { --pin: 13.6cqw; }
+  .sm-stop a { height: 100%; padding: 0; }
+  .sm-pin { top: calc(72% - 1.63cqw); inset-inline-end: var(--point); }
+  .sm-stop a::after { top: 72%; inset-inline-end: var(--point); width: 3.15cqw; height: 3.15cqw; border-width: 2px; }
+  .sm-caption { width: 57%; position: absolute; inset-inline-start: 6%; top: 72%; transform: translateY(-72%); }
+  .sm-stop__name { font-size: clamp(22px,6.3cqw,31px); }
+  .sm-stop__text { font-size: clamp(14px,3.82cqw,19px); margin: .19em 0 .55em; }
+  .sm-stop__button { min-height: clamp(44px,11.28cqw,55px); width: 100%; max-width: none; font-size: clamp(14px,3.7cqw,19px); gap: .55em; border-radius: 10px; }
+  .sm-stop:first-child .sm-stop__button { box-shadow: 0 6px 12px #0063ff24; }
+  .sm-question__inner { min-height: 84px; gap: 10px; padding: 14px 4%; justify-content: center; flex-wrap: wrap; }
+  .sm-question p { font-size: clamp(15px,4vw,19px); }
+  .sm-question a { font-size: clamp(14px,3.62vw,17px); gap: .45em; min-height: 44px; padding: .65em .78em; }
+  .sm-question svg:last-child { display: none; }
+  .sm-question p span { display: none; }
+}
+@media (max-width: 360px) {
+  .sm-gate { width: 23.5%; }
+  .sm-caption { width: 59%; }
+  .sm-question__inner { gap: 7px; padding-inline: 9px; }
+  .sm-question p { font-size: 14px; }
+  .sm-question a { font-size: 13px; }
+}
 
-@media (prefers-reduced-motion: reduce) { .sm-stop__button { transition: none; } }
+/* Keep the zoomed layout independent of the illustration and its coordinates. */
+html.a11y-text-scaled .sm :is(.sm-map,.sm-gate,.sm-origin,.sm-stop a::after) { display: none; }
+html.a11y-text-scaled .sm :is(.sm-stage,.sm-copy,.sm-stop,.sm-caption,.sm-pin) {
+  position: static; transform: none; width: auto; max-width: none; margin: 0; min-height: 0; height: auto; animation: none; transition: none;
+}
+html.a11y-text-scaled .sm .sm-stage { width: min(1170px,100% - 40px); margin-inline: auto; padding-block: 2rem; }
+html.a11y-text-scaled .sm .sm-copy h1 { font-size: 2.2rem; }
+html.a11y-text-scaled .sm :is(.sm-copy .sm-lead,.sm-eyebrow,.sm-stop__text,.sm-stop__button,.sm-question a,.sm-question p) { font-size: 1rem; }
+html.a11y-text-scaled .sm .sm-stops { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 2rem; margin-top: 2rem; }
+html.a11y-text-scaled .sm .sm-stop a { padding: 0; }
+html.a11y-text-scaled .sm .sm-pin { width: 58px; height: 74px; margin: 0 auto .75rem; }
+html.a11y-text-scaled .sm .sm-stop__name { font-size: 1.4rem; }
+html.a11y-text-scaled .sm .sm-stop__button { width: 100%; max-width: none; }
