@@ -1,5 +1,5 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222ytupload1";
-import { mountSocialHistory } from "./social-history.js?v=20261222fb1";
+import { mountSocialHistory } from "./social-history.js?v=20261222ig2";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -130,6 +130,11 @@ function canSendLive(platforms) {
     platforms.every(p => (p === "youtube" ? youtubeStatus === "connected" : ["facebook","instagram"].includes(p) && metaStatus === "connected") && access.destinations?.some(d => d.platform === p && d.publishingEnabled));
 }
 
+function requiresLiveCaption(platforms) {
+  return platforms.some(platform =>
+    access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired !== false);
+}
+
 function updateForm() {
   input.disabled = sending;
   caption.disabled = sending;
@@ -145,7 +150,7 @@ function updateForm() {
     byId("approve-label").textContent = live ? (youtubeOnly ? copy("אישור והעלאה ל־YouTube", "Approve and upload to YouTube") : copy("אישור ופרסום ליעדים שנבחרו", "Approve and publish to selected destinations")) : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("social-mode").textContent = live ? (youtubeOnly ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.") : copy("האישור ישלח את המדיה לחשבונות שנבחרו. התוצאה תופיע בנפרד לכל חשבון.", "Approval sends the media to the selected accounts. Each account has its own delivery result."))
       : copy("הבחירה הנוכחית זמינה להכנה. האישור ישמור את הפוסט.", "This selection is available for staging. Approval saves the post.");
-    caption.required = live || access.captionRequired === true;
+    caption.required = live ? requiresLiveCaption(platforms) : access.captionRequired === true;
     byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
   }
   const videoOnly = platforms.filter(p => {
@@ -342,7 +347,7 @@ initializeSiteAuth(async (identity) => {
     for (const option of videoPrivacy.options) {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
-    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy, canSendLive, result.destinations);
+    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy, canSendLive, result.destinations, requiresLiveCaption);
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy, youtubeDestination?.publishingEnabled, state => {
       if (ticket === generation) { youtubeStatus = state; updateForm(); }
     });

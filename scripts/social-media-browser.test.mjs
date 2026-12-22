@@ -280,7 +280,7 @@ test("live approval requires the connected brand, a caption and approved visibil
   assert.deepEqual(writes[1],[writes[0][0]+"/"+writes[0][1].uploadId+"/publish",{mode:"live",platforms:["youtube"]}]);
 });
 
-test("Instagram live approval checks brand consent, JPEG compatibility and caption, and dispatches only Instagram", async(t)=>{
+test("Instagram live approval allows a captionless JPEG and dispatches only the selected Instagram account", async(t)=>{
   const {origin,browser}=await startSite(t);
   const {page,context}=await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true});
   const writes=[];
@@ -290,7 +290,7 @@ test("Instagram live approval checks brand consent, JPEG compatibility and capti
     if(req.method()==="OPTIONS") return route.fulfill({status:204,headers});
     let json;
     if(path.endsWith("/availability")) json={stagingEnabled:true,publishingEnabled:true,metaConnectionEnabled:true,postHistoryEnabled:true,mediaTypes:["image/jpeg","image/png","video/mp4"],uploadLimit:12582912,captionLimit:2200,
-      selectablePlatforms:["instagram"],destinations:[{platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"],photoLimit:8388608}],delivery:{mode:"live",platforms:["instagram"]}};
+      selectablePlatforms:["instagram"],destinations:[{platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"],photoLimit:8388608,liveCaptionRequired:false}],delivery:{mode:"live",platforms:["instagram"]}};
     else if(path.endsWith("/accounts/meta")) json={status:"connected",version:1};
     else if(req.method()==="PUT") json={uploadId:path.split("/").at(-1)};
     else if(req.method()==="POST"){writes.push(req.postDataJSON());json={post:{id:"fixture",targets:[]}};}
@@ -306,10 +306,11 @@ test("Instagram live approval checks brand consent, JPEG compatibility and capti
   assert.equal(await approve.isDisabled(),true);
   await file.setInputFiles({name:"photo.jpg",mimeType:"image/jpeg",buffer:Buffer.from([255,216,255,217])});
   await page.getByText("המדיה הועלתה.").waitFor();
-  assert.equal(await approve.isDisabled(),true);
-  await page.locator("#social-caption").fill("Brand photo");
+  assert.equal(await page.locator("#social-caption").evaluate(el => el.required),false);
+  assert.equal(await approve.isEnabled(),true);
   await approve.click();
   await page.getByText("תוצאת ההעלאה מופיעה בהיסטוריה.").waitFor();
+  assert.equal(writes[0].caption,"");
   assert.deepEqual(writes.map(r=>r.platforms),[["instagram"],["instagram"]]);
   assert.equal(writes[1].mode,"live");
 });

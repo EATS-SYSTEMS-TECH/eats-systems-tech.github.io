@@ -12,7 +12,7 @@ const names = {
   tiktok: "TikTok",
 };
 
-export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy, canSendLive, destinations) {
+export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy, canSendLive, destinations, requiresLiveCaption) {
   const list = section.querySelector("[data-history-list]");
   const detail = section.querySelector("[data-history-detail]");
   const status = section.querySelector("[data-history-status]");
@@ -168,7 +168,8 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         post.targets.every((t) => t.status === "staged")
       ) {
         const live = delivery.mode === "live";
-        const ready = (!live || (post.caption.trim() && canSendLive(post.platforms))) && post.targets.every(
+        const captionReady = !live || !requiresLiveCaption(post.platforms) || Boolean(post.caption?.trim());
+        const ready = captionReady && (!live || canSendLive(post.platforms)) && post.targets.every(
           (t) =>
             t.account &&
             delivery.platforms.includes(t.platform) &&

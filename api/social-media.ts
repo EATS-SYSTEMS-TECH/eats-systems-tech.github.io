@@ -12,7 +12,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
-    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; photoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; photoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     metaConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
