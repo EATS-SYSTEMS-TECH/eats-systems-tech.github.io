@@ -77,7 +77,8 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   const approve = page.locator("#social-approve");
   const platforms = page.getByRole("checkbox");
   assert.equal(await platforms.count(), 4);
-  assert.equal(await page.locator("#social-platforms input:checked").count(), 4);
+  assert.equal(await page.locator("#social-platforms input:checked").count(), 3);
+  assert.equal(await page.getByRole("checkbox", { name: "TikTok" }).isDisabled(), true);
   await page.locator("#social-caption").fill("Reset me");
   await page.locator("#social-cancel").click();
   assert.equal(await page.locator("#social-caption").inputValue(), "");
@@ -88,6 +89,8 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   await page.locator("#social-status").getByText("המדיה הועלתה.").waitFor();
   assert.equal(await approve.isDisabled(), true);
   await page.locator("#social-caption").fill("Test caption");
+  await page.locator("#social-format-note").getByText(/YouTube מקבל סרטוני MP4/).waitFor();
+  assert.equal(await approve.isDisabled(), true);
   const channels = form.getByRole("link", { name: "ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)" });
   const opened = page.waitForEvent("popup");
   await channels.click();
@@ -96,7 +99,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   await channelsPage.close();
   assert.equal(await page.locator("#social-caption").inputValue(), "Test caption");
   assert.equal(await page.locator("#social-count").textContent(), "12 / 2,200");
-  for (const option of await platforms.all()) {
+  for (const option of await page.locator("#social-platforms input:enabled").all()) {
     await option.focus();
     await option.press("Space");
   }

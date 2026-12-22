@@ -63,6 +63,7 @@ byId("social-choose").textContent = copy("בחירת קובץ", "Choose file");
 byId("social-channels-link").textContent = copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)");
 byId("platforms-label").textContent = copy("בחרו פלטפורמות לפרסום:", "Select publishing platforms:");
 byId("platforms-help").textContent = copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
+byId("tiktok-availability").textContent = copy("TikTok (@wifigate.io) ממתין לאישור מסלול העלאה עבור חשבון המותג.", "TikTok (@wifigate.io) is awaiting approval for a supported upload workflow.");
 byId("social-caption-label").textContent = copy("טקסט לפרסום", "Post text");
 caption.placeholder = copy("כתבו כאן את תוכן הפוסט שיפורסם...", "Write your post here…");
 cancel.textContent = copy("ביטול", "Cancel");
@@ -74,7 +75,7 @@ byId("approve-label").textContent = copy("אישור ופרסום הפוסט", "
 status.textContent = copy("בודקים הרשאה…", "Checking access…");
 
 function selectedPlatforms() {
-  return platformInputs.filter((option) => option.checked && !option.closest("label").hidden).map((option) => option.value);
+  return platformInputs.filter((option) => option.checked && !option.disabled && !option.closest("label").hidden).map((option) => option.value);
 }
 
 function updateForm() {
@@ -83,8 +84,23 @@ function updateForm() {
   cancel.disabled = sending;
   platformField.disabled = sending;
   byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
-  approve.disabled = sending || !selection?.uploaded || !caption.value.trim() ||
-    (!platformField.hidden && selectedPlatforms().length === 0);
+  const platforms = platformField.hidden ? [] : selectedPlatforms();
+  const accountNote = byId("social-brand-accounts");
+  const accounts = platformInputs.filter((option) => platforms.includes(option.value)).map((option) => {
+    const name = option.closest("label").textContent.trim();
+    return "\u2066" + name + " " + option.dataset.brandAccount + "\u2069";
+  });
+  accountNote.hidden = accounts.length === 0;
+  accountNote.textContent = accounts.length ? copy("יעדי המותג להכנה בלבד: ", "Brand destinations for staging only: ") + accounts.join(" · ") : "";
+  const incompatible = Boolean(selection && platforms.includes("youtube") && selection.type !== "video/mp4");
+  const formatNote = byId("social-format-note");
+  formatNote.hidden = !incompatible;
+  formatNote.textContent = incompatible ? copy(
+    "YouTube מקבל סרטוני MP4. בחרו סרטון או הסירו את YouTube כדי לאשר את התמונה ליעדים האחרים.",
+    "YouTube requires an MP4 video. Choose a video or deselect YouTube to approve this image for the other destinations.",
+  ) : "";
+  approve.disabled = sending || incompatible || !selection?.uploaded || !caption.value.trim() ||
+    (!platformField.hidden && platforms.length === 0);
 }
 
 function clearSelection() {
@@ -106,7 +122,7 @@ async function selectFile(files) {
     input.value = "";
     return;
   }
-  const current = { id: crypto.randomUUID(), uploaded: false };
+  const current = { id: crypto.randomUUID(), type: file.type, uploaded: false };
   selection = current;
   previewUrl = URL.createObjectURL(file);
   const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
