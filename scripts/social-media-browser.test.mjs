@@ -21,7 +21,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
     }
     if (path.endsWith("/availability")) {
       return route.fulfill({ headers, json: {
-        stagingEnabled: true, publishingEnabled: false, uploadLimit: 12582912, captionLimit: 2200,
+        stagingEnabled: true, publishingEnabled: false, uploadLimit: 12582912, captionLimit: 2200, captionRequired: false,
         mediaTypes: ["image/jpeg", "image/png", "video/mp4"],
         selectablePlatforms: ["youtube", "facebook", "instagram", "tiktok"],
       } });
@@ -105,6 +105,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   }
   assert.equal(await approve.isDisabled(), true);
   await page.getByText("Instagram", { exact: true }).click();
+  await page.getByLabel("טקסט לפרסום (רשות)").fill("");
   assert.equal(await approve.isEnabled(), true);
   await approve.click();
   await page.getByText("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.").waitFor();
@@ -113,7 +114,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.deepEqual(calls[0].body, image);
   assert.deepEqual(JSON.parse(calls[1].body), {
     uploadId: calls[0].path.split("/").at(-1),
-    caption: "Test caption",
+    caption: "",
     platforms: ["instagram"],
   });
 });
@@ -128,6 +129,7 @@ test("an older staging service keeps the composer usable without a platform pick
   await page.goto(origin + "/dashboard/social-media/");
   await page.locator("#social-form").waitFor();
   assert.equal(await page.locator("#social-platforms").isHidden(), true);
+  assert.equal(await page.locator("#social-caption").evaluate(el => el.required), true);
   assert.equal(await page.locator("#social-youtube-connection").isHidden(), true);
   assert.equal(await page.locator("#social-history").isHidden(), true);
 });

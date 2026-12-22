@@ -8,6 +8,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     publishingEnabled: boolean;
     uploadLimit: number;
     captionLimit: number;
+    captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
     youtubeConnectionEnabled?: boolean;
@@ -58,7 +59,7 @@ export function getSocialPost(user: FirebaseUser, id: string) {
   });
 }
 
-export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption: string, platforms?: string[], youtubeDetails?: YoutubeDetails) {
+export function approveSocialMedia(user: FirebaseUser, uploadId: string, caption?: string, platforms?: string[], youtubeDetails?: YoutubeDetails) {
   return authenticatedRequest<{ post: { id: string; status: "staged"; publishingEnabled: false } }>(
     profileApi,
     user,

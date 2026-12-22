@@ -45,7 +45,8 @@ export function mountSocialHistory(section, user, language, copy) {
         "h3",
         copy("תוצאות לפי יעד", "Status by destination"),
       );
-      detail.replaceChildren(heading, textElement("p", post.caption));
+      detail.replaceChildren(heading);
+      if (post.caption) detail.append(textElement("p", post.caption));
       if (!post.targets.length) {
         detail.append(
           textElement(
@@ -103,7 +104,7 @@ export function mountSocialHistory(section, user, language, copy) {
         const date = post.approvedAt
           ? dates.format(new Date(post.approvedAt)) + " · "
           : "";
-        const button = textElement("button", date + post.caption);
+        const button = textElement("button", date + (post.caption || copy("ללא כיתוב", "No caption")));
         button.type = "button";
         button.addEventListener("click", () => void show(post.id));
         const item = document.createElement("li");

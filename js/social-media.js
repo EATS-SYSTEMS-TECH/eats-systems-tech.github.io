@@ -1,5 +1,5 @@
 import { approveSocialMedia, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222posts1";
-import { mountSocialHistory } from "./social-history.js?v=20261222posts1";
+import { mountSocialHistory } from "./social-history.js?v=20261222caption1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -111,7 +111,7 @@ function updateForm() {
     "YouTube מקבל סרטוני MP4. בחרו סרטון או הסירו את YouTube כדי לאשר את התמונה ליעדים האחרים.",
     "YouTube requires an MP4 video. Choose a video or deselect YouTube to approve this image for the other destinations.",
   ) : "";
-  approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || !caption.value.trim() ||
+  approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
 }
 
@@ -259,6 +259,10 @@ initializeSiteAuth(async (identity) => {
     }
     input.accept = access.mediaTypes.join(",");
     caption.maxLength = access.captionLimit;
+    caption.required = access.captionRequired !== false;
+    byId("social-caption-label").textContent = caption.required
+      ? copy("טקסט לפרסום", "Post text")
+      : copy("טקסט לפרסום (רשות)", "Post text (optional)");
     const maxMiB = access.uploadLimit / (1024 * 1024);
     limitNotice.textContent = copy(
       `JPEG, PNG או MP4 · עד ${maxMiB} MB`,
