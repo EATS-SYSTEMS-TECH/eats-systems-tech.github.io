@@ -19,7 +19,7 @@ function loadFacebook() {
   return library;
 }
 
-export function mountMetaConnection(container, user, copy, onState) {
+export function mountMetaConnection(container, user, copy, onState, publishingEnabled = false) {
   const section = document.createElement("section");
   const heading = document.createElement("h2");
   const status = document.createElement("p");
@@ -44,7 +44,7 @@ export function mountMetaConnection(container, user, copy, onState) {
     if (!section.isConnected) return;
     onState(current?.status);
     message(problem || (current?.status === "connected"
-      ? copy("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.", "WIFIGATE and @wifigate.io are connected. Publishing is off.")
+      ? (publishingEnabled ? copy("דף WIFIGATE וחשבון @wifigate.io מחוברים. זמינות הפרסום מוצגת ליד כל יעד.", "WIFIGATE and @wifigate.io are connected. See publishing availability for each destination.") : copy("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.", "WIFIGATE and @wifigate.io are connected. Publishing is off."))
       : copy("כדי לחבר את דף WIFIGATE ואת @wifigate.io, בחרו את שני הנכסים בחלון של Meta.", "Select the WIFIGATE Page and @wifigate.io in the Meta window.")));
     if (!current) button(copy("טעינה מחדש", "Reload"), refresh);
     else if (current.status === "connected") {

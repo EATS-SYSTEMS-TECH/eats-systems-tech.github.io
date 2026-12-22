@@ -1,5 +1,5 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222ytupload1";
-import { mountSocialHistory } from "./social-history.js?v=20261222ytupload1";
+import { mountSocialHistory } from "./social-history.js?v=20261222ig1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -9,7 +9,7 @@ import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
-import { mountMetaConnection } from "./social-meta.js?v=20261222meta1";
+import { mountMetaConnection } from "./social-meta.js?v=20261222ig1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -108,7 +108,9 @@ function showDestinationReadiness(platforms, simulation) {
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
     else if (["facebook", "instagram"].includes(platform) && access?.metaConnectionEnabled) reason = metaStatus === "connected"
-      ? copy("היעד אומת מול Meta. הפרסום כבוי.", "Destination verified with Meta. Publishing is off.")
+      ? destination?.publishingEnabled
+        ? copy("ניתן לפרסם JPEG עד 8MB או סרטון MP4 כ־Reel.", "Publish a JPEG up to 8 MB or an MP4 as a Reel.")
+        : copy("היעד אומת מול Meta. הפרסום כבוי.", "Destination verified with Meta. Publishing is off.")
       : copy("נדרש אישור בחיבור Meta.", "Consent is required in the Meta connection panel.");
     else if (platform === "facebook") reason = copy("נדרש חיבור אפליקציית Meta לדף לצורך פרסום.", "Publishing requires a Meta app connected to this Page.");
     else if (platform === "instagram") reason = copy("נדרש חיבור אפליקציית Meta לחשבון המקצועי לצורך פרסום.", "Publishing requires a Meta app connected to this professional account.");
@@ -123,7 +125,7 @@ function showDestinationReadiness(platforms, simulation) {
 
 function canSendLive(platforms) {
   return access?.delivery?.mode === "live" && platforms.length > 0 &&
-    platforms.every(p => p === "youtube" && youtubeStatus === "connected" && access.destinations?.some(d => d.platform === p && d.publishingEnabled));
+    platforms.every(p => (p === "youtube" ? youtubeStatus === "connected" : p === "instagram" && metaStatus === "connected") && access.destinations?.some(d => d.platform === p && d.publishingEnabled));
 }
 
 function updateForm() {
@@ -137,8 +139,9 @@ function updateForm() {
   showDestinationReadiness(platforms, simulation);
   if (access?.delivery?.mode === "live") {
     const live = canSendLive(platforms);
-    byId("approve-label").textContent = live ? copy("אישור והעלאה ל־YouTube", "Approve and upload to YouTube") : copy("אישור ושמירת הפוסט", "Approve and save post");
-    byId("social-mode").textContent = live ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.")
+    const youtubeOnly = platforms.length === 1 && platforms[0] === "youtube";
+    byId("approve-label").textContent = live ? (youtubeOnly ? copy("אישור והעלאה ל־YouTube", "Approve and upload to YouTube") : copy("אישור ופרסום ליעדים שנבחרו", "Approve and publish to selected destinations")) : copy("אישור ושמירת הפוסט", "Approve and save post");
+    byId("social-mode").textContent = live ? (youtubeOnly ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.") : copy("האישור ישלח את המדיה לחשבונות שנבחרו. סרטון ב־Instagram יפורסם כ־Reel בפיד.", "Approval sends the media to the selected accounts. Instagram videos are published as Reels shared to the feed."))
       : copy("הבחירה הנוכחית זמינה להכנה. האישור ישמור את הפוסט.", "This selection is available for staging. Approval saves the post.");
     caption.required = live || access.captionRequired === true;
     byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
@@ -147,7 +150,9 @@ function updateForm() {
     const formats = access?.destinations?.find(item => item.platform === p)?.mediaTypes;
     return formats ? formats.length === 1 && formats[0] === "video/mp4" : p === "youtube" || (p === "tiktok" && simulation);
   });
-  const incompatible = Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const ig = platforms.includes("instagram") && access?.destinations?.find(d => d.platform === "instagram" && d.publishingEnabled);
+  const igIncompatible = Boolean(ig && selection && (!ig.mediaTypes.includes(selection.type) || (selection.type === "image/jpeg" && selection.size > ig.photoLimit)));
+  const incompatible = igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -160,6 +165,7 @@ function updateForm() {
   if (incompatible && videoOnly.includes("tiktok")) {
     formatNote.textContent = copy("נדרש קובץ MP4 ליעדי הווידאו שנבחרו.", "The selected video destinations require an MP4 file.");
   }
+  if (igIncompatible) formatNote.textContent = copy("ל־Instagram בחרו JPEG עד 8MB או סרטון MP4, או הסירו את Instagram מרשימת היעדים.", "Choose a JPEG up to 8 MB or an MP4 for Instagram, or deselect Instagram.");
   approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
 }
@@ -183,7 +189,7 @@ async function selectFile(files) {
     input.value = "";
     return;
   }
-  const current = { id: crypto.randomUUID(), type: file.type, uploaded: false };
+  const current = { id: crypto.randomUUID(), type: file.type, size:file.size, uploaded: false };
   selection = current;
   previewUrl = URL.createObjectURL(file);
   const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
@@ -326,11 +332,11 @@ initializeSiteAuth(async (identity) => {
     const youtubeDestination = result.destinations?.find(d => d.platform === "youtube");
     if (result.metaConnectionEnabled) mountMetaConnection(byId("social-meta-connection"), user, copy, state => {
       if (ticket === generation) { metaStatus = state; updateForm(); }
-    });
+    }, result.destinations?.some(d=>["facebook","instagram"].includes(d.platform) && d.publishingEnabled));
     for (const option of videoPrivacy.options) {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
-    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy);
+    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy, canSendLive, result.destinations?.find(d => d.platform === "instagram")?.photoLimit);
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy, youtubeDestination?.publishingEnabled, state => {
       if (ticket === generation) { youtubeStatus = state; updateForm(); }
     });

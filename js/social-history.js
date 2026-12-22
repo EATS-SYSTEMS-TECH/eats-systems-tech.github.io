@@ -12,7 +12,7 @@ const names = {
   tiktok: "TikTok",
 };
 
-export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy) {
+export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy, canSendLive, instagramPhotoLimit) {
   const list = section.querySelector("[data-history-list]");
   const detail = section.querySelector("[data-history-detail]");
   const status = section.querySelector("[data-history-status]");
@@ -96,11 +96,12 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         const simulated = target.deliveryMode === "simulation";
         const state =
           (simulated ? copy("הדמיה · ", "Simulation · ") : "") +
-          (states[target.status] ??
+          ((target.platform === "instagram" && target.status === "provider_processing") ? copy("המדיה בעיבוד ב־Instagram", "Instagram is processing the media") : states[target.status] ??
             copy("הסטטוס אינו זמין", "Status unavailable"));
         row.append(" · " + state);
         if (target.receipt)
-          row.append(" · ", textElement("bdi", target.receipt));
+          row.append(" · ", target.receipt.startsWith("container.") ? copy("מזהה מכולה ", "Container ID ") : "", textElement("bdi", target.receipt.replace(/^container\./,"")));
+        if (target.reason === "incompatible_media") row.append(" · " + copy("נדרש JPEG עד 8MB או MP4", "Requires a JPEG up to 8 MB or an MP4"));
         if (target.reason === "video_rejected") row.append(" · " + copy("הסרטון נדחה או הוסר", "Video rejected or removed"));
         if (target.reason === "session_expired") row.append(" · " + copy("פג תוקף ההעלאה. בדקו בערוץ אם הסרטון התקבל.", "Upload session expired. Check the channel for the video."));
         if (target.reason === "visibility_mismatch") row.append(" · " + copy("החשיפה שונה מזו שאושרה", "Visibility differs from the approved setting"));
@@ -166,10 +167,11 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         post.targets.every((t) => t.status === "staged")
       ) {
         const live = delivery.mode === "live";
-        const ready = (!live || post.caption.trim()) && post.targets.every(
+        const ready = (!live || (post.caption.trim() && canSendLive(post.platforms))) && post.targets.every(
           (t) =>
             t.account &&
             delivery.platforms.includes(t.platform) &&
+            (!live || t.platform !== "instagram" || (t.assetId && ["image/jpeg","video/mp4"].includes(post.mediaType) && !(post.mediaType === "image/jpeg" && post.mediaSize > instagramPhotoLimit))) &&
             (t.platform !== "youtube" ||
               (post.mediaType === "video/mp4" && t.youtubeDetails?.title && (!live || youtubePrivacy?.includes(t.youtubeDetails.privacy)))) &&
             (t.platform !== "tiktok" || post.mediaType === "video/mp4"),
@@ -177,12 +179,12 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         if (ready) {
           actionButton(
             detail,
-            live ? copy("אישור העלאת הסרטון לערוץ בחשיפה הרשומה", "Confirm upload to the listed channel at the shown visibility") : copy(
+            live ? (post.platforms.includes("instagram") ? copy("אישור פרסום לחשבונות הרשומים", "Confirm publishing to the listed accounts") : copy("אישור העלאת הסרטון לערוץ בחשיפה הרשומה", "Confirm upload to the listed channel at the shown visibility")) : copy(
               "אישור שליחה בהדמיה ליעדים הרשומים",
               "Confirm simulated delivery to listed destinations",
             ),
             id,
-            () => dispatchSocialPost(user, id, post.platforms, delivery.mode),
+            () => live && !canSendLive(post.platforms) ? getSocialPost(user,id) : dispatchSocialPost(user, id, post.platforms, delivery.mode),
           );
         } else {
           detail.append(

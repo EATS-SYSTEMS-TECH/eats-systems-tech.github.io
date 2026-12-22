@@ -280,6 +280,40 @@ test("live approval requires the connected brand, a caption and approved visibil
   assert.deepEqual(writes[1],[writes[0][0]+"/"+writes[0][1].uploadId+"/publish",{mode:"live",platforms:["youtube"]}]);
 });
 
+test("Instagram live approval checks brand consent, JPEG compatibility and caption, and dispatches only Instagram", async(t)=>{
+  const {origin,browser}=await startSite(t);
+  const {page,context}=await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true});
+  const writes=[];
+  await context.route("**/api/v1/social-media/**",async route=>{
+    const req=route.request(),path=new URL(req.url()).pathname;
+    const headers={"access-control-allow-origin":"*","access-control-allow-methods":"GET, PUT, POST, OPTIONS","access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if(req.method()==="OPTIONS") return route.fulfill({status:204,headers});
+    let json;
+    if(path.endsWith("/availability")) json={stagingEnabled:true,publishingEnabled:true,metaConnectionEnabled:true,postHistoryEnabled:true,mediaTypes:["image/jpeg","image/png","video/mp4"],uploadLimit:12582912,captionLimit:2200,
+      selectablePlatforms:["instagram"],destinations:[{platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"],photoLimit:8388608}],delivery:{mode:"live",platforms:["instagram"]}};
+    else if(path.endsWith("/accounts/meta")) json={status:"connected",version:1};
+    else if(req.method()==="PUT") json={uploadId:path.split("/").at(-1)};
+    else if(req.method()==="POST"){writes.push(req.postDataJSON());json={post:{id:"fixture",targets:[]}};}
+    else json={items:[],nextCursor:null};
+    await route.fulfill({headers,json});
+  });
+  await page.goto(origin+"/dashboard/social-media/?lang=he");
+  const approve=page.getByRole("button",{name:"אישור ופרסום ליעדים שנבחרו"});
+  await approve.waitFor();
+  const file=page.locator("#social-file");
+  await file.setInputFiles({name:"preview.png",mimeType:"image/png",buffer:Buffer.from("preview")});
+  await page.getByText(/ל־Instagram בחרו JPEG/).waitFor();
+  assert.equal(await approve.isDisabled(),true);
+  await file.setInputFiles({name:"photo.jpg",mimeType:"image/jpeg",buffer:Buffer.from([255,216,255,217])});
+  await page.getByText("המדיה הועלתה.").waitFor();
+  assert.equal(await approve.isDisabled(),true);
+  await page.locator("#social-caption").fill("Brand photo");
+  await approve.click();
+  await page.getByText("תוצאת ההעלאה מופיעה בהיסטוריה.").waitFor();
+  assert.deepEqual(writes.map(r=>r.platforms),[["instagram"],["instagram"]]);
+  assert.equal(writes[1].mode,"live");
+});
+
 test("an account without founder access cannot open the direct page", async (t) => {
   const { origin, browser } = await startSite(t);
   const { page, context } = await scenario(browser, { admin: true, platformRole: "admin", enrolled: true, verified: true });

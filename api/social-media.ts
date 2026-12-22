@@ -12,7 +12,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
-    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; privacy?: YoutubeDetails["privacy"][]}[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; photoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     metaConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
@@ -60,8 +60,9 @@ export function uploadSocialMedia(user: FirebaseUser, id: string, file: File) {
 }
 
 export type YoutubeDetails = { title: string; privacy: "private" | "unlisted" | "public" };
-type PostSummary = { id: string; caption: string; mediaType: string; approvedAt: string | null; platforms: string[] };
+type PostSummary = { id: string; caption: string; mediaType: string; mediaSize?: number; approvedAt: string | null; platforms: string[] };
 type PostTarget = {
+  assetId?: string;
   platform: string;
   account: string | null;
   status: string;
@@ -70,7 +71,7 @@ type PostTarget = {
   attempt?: number;
   receipt?: string | null;
   checkAfter?: string | null;
-  reason?: "rate_limited" | "needs_reconnect" | "video_rejected" | "visibility_mismatch" | "session_expired" | null;
+  reason?: "rate_limited" | "needs_reconnect" | "incompatible_media" | "video_rejected" | "visibility_mismatch" | "session_expired" | null;
   retryAt?: string | null;
 };
 type DetailedPost = { post: PostSummary & { targets: PostTarget[] } };
