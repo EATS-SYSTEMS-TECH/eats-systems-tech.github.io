@@ -22,6 +22,9 @@ export const SOCIAL_PROFILES = [
   "https://www.youtube.com/@WIFIGATE",
   "https://www.linkedin.com/company/wifigate/",
   "https://www.instagram.com/wifigate.io/",
+  "https://www.tiktok.com/@wifigate.io",
+  "https://www.threads.com/@wifigate.io",
+  "https://x.com/wifigate_io",
 ];
 export const SUPPORT_EMAIL = "support@wifigate.io";
 export const WHATSAPP_URL = "https://wa.me/message/NZWNMX6V2XVHJ1";

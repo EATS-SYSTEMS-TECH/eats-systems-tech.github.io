@@ -10,7 +10,7 @@ import { chromium } from 'playwright-core';
 import { sitePages } from './lib/accessibility-page-check.mjs';
 import { RTL_LANGUAGES, SITE_LANGUAGES } from './site-languages.mjs';
 import { hreflangCode, SITE_ORIGIN, SOCIAL_PROFILES, WHATSAPP_URL } from './seo.mjs';
-import { getSocialMediaPageContent, SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
+import { getSocialMediaPageContent, MORE_CHANNELS, SOCIAL_CHANNELS, validateSocialMediaLocales } from './social-media-page.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const codes = SITE_LANGUAGES.map(({ code }) => code);
@@ -72,9 +72,14 @@ test('localized canonical URLs, alternate links and structured data agree with t
     const translations = $('link[rel="alternate"][hreflang]');
     assert.equal(translations.length, alternates.size, code);
     assert.deepEqual(new Map(translations.get().map(el => [$(el).attr('hreflang'), $(el).attr('href')])), alternates, code);
-    assert.deepEqual($('.sm-stop a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
-    assert.ok($('.sm-stop a').get().every(node => $(node).attr('rel') === 'me noopener noreferrer'), code);
+    assert.deepEqual($('.sm-stop a, .sm-more a').map((_, node) => $(node).attr('href')).get().sort(), [...SOCIAL_PROFILES].sort(), code);
+    assert.ok($('.sm-stop a, .sm-more a').get().every(node => $(node).attr('rel') === 'me noopener noreferrer'), code);
     for (const { key, href } of SOCIAL_CHANNELS) assert.equal($(`.sm-stop[data-channel="${key}"] a`).attr('href'), href, code);
+    for (const { key, name, href } of MORE_CHANNELS) {
+      const link = $(`.sm-more a[data-channel="${key}"]`);
+      assert.equal(link.attr('href'), href, code);
+      assert.equal(link.text(), copy.follow.replace('{channel}', name), code);
+    }
     assert.equal($('.sm-question a').attr('href'), WHATSAPP_URL, code);
     assert.equal($('.sm-gate').attr('href'), pagePath(code, ''), code);
     assert.equal($('.sm-motion').attr('aria-label'), copy.pause, code);
@@ -94,6 +99,7 @@ test('localized canonical URLs, alternate links and structured data agree with t
     assert.equal(list['@type'], 'ItemList', code);
     assert.equal(list.numberOfItems, SOCIAL_PROFILES.length, code);
     assert.deepEqual(list.itemListElement.map(item => item.url).sort(), [...SOCIAL_PROFILES].sort(), code);
+    for (const { name, href } of MORE_CHANNELS) assert.equal(list.itemListElement.find(entry => entry.url === href).name, name, code);
     for (const { name, key, href } of SOCIAL_CHANNELS) {
       const item = list.itemListElement.find(entry => entry.url === href);
       assert.equal(item.name, name, code);
@@ -148,7 +154,12 @@ function layoutProblems() {
     if (a.bottom > town.bottom) problems.push(`${a.name} leaves the map`);
     for (const b of boxes.slice(i + 1)) if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) problems.push(`${a.name} meets ${b.name}`);
   });
-  document.querySelectorAll('.sm-stop__button').forEach(button => { if (button.scrollWidth > button.clientWidth + 1) problems.push(`button text is cut: ${button.textContent}`); });
+  const rows = [...document.querySelectorAll('.sm-more a')].map(link => ({ link, box: link.getBoundingClientRect() }));
+  rows.forEach(({ link, box }, i) => {
+    if (box.left < 0 || box.right > width + .5 || box.top < town.bottom) problems.push(`${link.dataset.channel} leaves its row`);
+    if (rows.slice(i + 1).some(({ box: b }) => box.left < b.right && b.left < box.right && box.top < b.bottom && b.top < box.bottom)) problems.push(`${link.dataset.channel} meets another link`);
+  });
+  document.querySelectorAll('.sm-stop__button, .sm-more a').forEach(button => { if (button.scrollWidth > button.clientWidth + 1) problems.push(`button text is cut: ${button.textContent}`); });
   return problems;
 }
 for (const width of [1366, 1200, 1000, 901, 390, 320]) test(`no text overlaps in any language at ${width} px`, async () => {

@@ -99,6 +99,18 @@
 html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color: var(--sm-blue); transform: translate(var(--sm-shift),-106%) scale(1.06); }
 .sm-stop a:is(:hover,:focus-visible) .sm-stop__button { background: #0659e9; color: #fff; border-color: #0659e9; box-shadow: 0 7px 17px #095ade37; }
 
+/* TikTok, Threads and X: a plain row between the map and the question. */
+.sm-more { width: min(100%,1880px); margin: auto; padding: clamp(18px,1.9vw,34px) 6.9%; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px,1.2vw,22px); }
+.sm-more a {
+  display: flex; align-items: center; justify-content: center; gap: .65em; min-height: 48px; padding: .6em 1.25em;
+  color: var(--sm-ink); background: #fff; border: 1.25px solid #74808f; border-radius: 12px; text-decoration: none;
+  font-size: clamp(14px,1.13vw,20px); font-weight: 650; line-height: 1.22;
+  transition: color .18s,border-color .18s,background-color .18s;
+}
+.sm-more svg { width: 1.25em; height: 1.25em; flex: none; }
+.sm-more a:is(:hover,:focus-visible) { background: #0659e9; border-color: #0659e9; color: #fff; }
+.sm-more a:focus-visible { outline: 3px solid #0050be; outline-offset: 4px; }
+
 .sm-question__inner { width: min(100%,1880px); margin: auto; min-height: clamp(85px,6.8vw,124px); padding: 18px 6.9%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .sm-question p { font-size: clamp(17px,1.34vw,24px); margin: 0; color: var(--sm-text); }
 .sm-question strong { font-weight: 750; color: var(--sm-ink); margin-inline-end: .25em; }
@@ -199,6 +211,8 @@ html:not(.a11y-text-scaled) .sm-stop a:is(:hover,:focus-visible) .sm-pin { color
   .sm-stop__text { font-size: clamp(14px,3.82cqw,19px); margin: .19em 0 .55em; }
   .sm-stop__button { min-height: clamp(44px,11.28cqw,55px); width: 100%; max-width: none; font-size: clamp(14px,3.7cqw,19px); gap: .55em; border-radius: 10px; }
   .sm-stop:first-child .sm-stop__button { box-shadow: 0 6px 12px #0063ff24; }
+  .sm-more { padding: 18px 5.4%; }
+  .sm-more li { flex: 1 1 100%; max-width: 420px; }
   .sm-question__inner { min-height: 84px; gap: 10px; padding: 14px 4%; justify-content: center; flex-wrap: wrap; }
   .sm-question p { font-size: clamp(15px,4vw,19px); }
   .sm-question a { font-size: clamp(14px,3.62vw,17px); gap: .45em; min-height: 44px; padding: .65em .78em; }
@@ -220,7 +234,7 @@ html.a11y-text-scaled .sm :is(.sm-stage,.sm-copy,.sm-stop,.sm-caption,.sm-pin) {
 }
 html.a11y-text-scaled .sm .sm-stage { width: min(1170px,100% - 40px); margin-inline: auto; padding-block: 2rem; }
 html.a11y-text-scaled .sm .sm-copy h1 { font-size: 2.2rem; }
-html.a11y-text-scaled .sm :is(.sm-copy .sm-lead,.sm-eyebrow,.sm-stop__text,.sm-stop__button,.sm-question a,.sm-question p) { font-size: 1rem; }
+html.a11y-text-scaled .sm :is(.sm-more a,.sm-copy .sm-lead,.sm-eyebrow,.sm-stop__text,.sm-stop__button,.sm-question a,.sm-question p) { font-size: 1rem; }
 html.a11y-text-scaled .sm .sm-stops { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 2rem; margin-top: 2rem; }
 html.a11y-text-scaled .sm .sm-stop a { padding: 0; }
 html.a11y-text-scaled .sm .sm-pin { width: 58px; height: 74px; margin: 0 auto .75rem; }
