@@ -1,18 +1,17 @@
-<svg class="sm-streets sm-wide" viewBox="0 0 1460 932" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<svg class="sm-streets sm-wide" viewBox="0 0 1460 1020" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <defs>
-    <path id="sm-route" pathLength="1640" d="M1358 444C1310 452 1322 529 1256 529C1180 529 1154 584 1074 584C990 584 974 523 892 523C810 523 781 589 710 589C628 589 601 506 528 506C449 506 428 572 346 572C266 572 238 515 164 515C93 515 56 457 93 400C126 349 231 377 231 308L231 265"/>
-    <path id="sm-lanes" d="M255 541L252 909M437 531L441 894M619 542L616 908M801 548L807 900M983 550L981 897M1165 553L1169 909M1374 439L1360 905M1373 439Q1424 406 1490 412"/>
+    <path id="sm-route" pathLength="2240" d="M1366 414C1310 424 1330 510 1264 510C1089 510 1178 715 1074 715C970 715 1059 495 884 495C709 495 798 733 694 733C590 733 679 470 504 470C329 470 418 700 314 700C210 700 299 487 124 487C54 487 30 422 70 377C119 321 231 389 231 298L231 265"/>
+    <path id="sm-lanes" d="M1365 417Q1400 372 1494 369C1640 365 1640 305 1830 305H4380"/>
     <linearGradient id="sm-fade" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="white"/><stop offset=".7" stop-color="white"/>
       <stop offset="1" stop-color="white" stop-opacity="0"/>
     </linearGradient>
-    <mask id="sm-blend"><rect x="0" y="380" width="1500" height="535" fill="url(#sm-fade)"/></mask>
     <path id="sm-cross" d="M-12 0H12" fill="none" stroke="#cecec3" stroke-width="14" stroke-dasharray="3 2.25" stroke-linecap="butt"/>
     <linearGradient id="sm-plot" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#f8f8f3"/>
-      <stop offset=".6" stop-color="#f8f8f3"/>
-      <stop offset=".8" stop-color="#f8f8f3" stop-opacity=".97"/>
-      <stop offset="1" stop-color="#f8f8f3" stop-opacity="0"/>
+      <stop stop-color="#f8f8f3" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#f8f8f3" stop-opacity=".89"/>
+      <stop offset=".75" stop-color="#f8f8f3" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#f8f8f3" stop-opacity=".12"/>
     </linearGradient>
     <linearGradient id="sm-north" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="#f9f9f6"/><stop offset=".78" stop-color="#f9f9f6"/>
@@ -23,27 +22,21 @@
       <stop offset="1" stop-color="#fbfbf8" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <path fill="url(#sm-north)" d="M816 -5H1556V511Q1350 415 1180 452T824 482Q800 232 816 -5"/>
+  <path fill="url(#sm-north)" d="M816 -5H4380V511H1556Q1350 415 1180 452T824 482Q800 232 816 -5"/>
   <path fill="none" d="M816 -5Q800 212 814 433" stroke="url(#sm-fade)" stroke-width="20" opacity=".84"/>
   <ellipse cx="231" cy="202" rx="220" ry="184" fill="url(#sm-square)"/>
-  <path fill="url(#sm-plot)" d="M63 436Q142 468 250 493T457 476Q540 441 635 502T820 492Q892 454 994 507T1170 502L1340 439H1405V892H63Z"/>
-  <g mask="url(#sm-blend)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <use href="#sm-lanes" stroke="#d8d9ce" stroke-width="34"/>
-    <use href="#sm-lanes" stroke="#fff" stroke-width="31"/>
-    <use href="#sm-cross" transform="translate(255 592)"/>
-    <use href="#sm-cross" transform="translate(437 588)"/>
-    <use href="#sm-cross" transform="translate(619 596)"/>
-    <use href="#sm-cross" transform="translate(801 604)"/>
-    <use href="#sm-cross" transform="translate(983 602)"/>
-    <use href="#sm-cross" transform="translate(1165 606)"/>
-    <use href="#sm-cross" transform="translate(1371 491)"/>
+  <rect x="-2920" y="356" width="7300" height="664" fill="url(#sm-plot)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#sm-lanes" stroke="#d8d9ce" stroke-width="32"/>
+    <use href="#sm-lanes" stroke="#fff" stroke-width="29"/>
+    <use href="#sm-cross" transform="translate(1399 389) rotate(64)"/>
   </g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <use href="#sm-route" stroke="#abae9e" stroke-opacity=".32" stroke-width="47"/>
-    <use href="#sm-route" stroke="#fff" stroke-width="44"/>
-    <path d="M1358 444L1399 423" stroke="white" stroke-width="30"/>
-    <use href="#sm-route" class="sm-trail" stroke="#1266fc" stroke-width="7.5" stroke-dasharray="12 15"/>
-    <g class="sm-pulse" stroke-dasharray=".1 1640" style="--sm-distance:-1640">
+    <use href="#sm-route" stroke="#abae9e" stroke-opacity=".32" stroke-width="41"/>
+    <use href="#sm-route" stroke="#fff" stroke-width="38"/>
+    <path d="M1366 414L1395 391" stroke="white" stroke-width="30"/>
+    <use href="#sm-route" class="sm-trail" stroke="#1266fc" stroke-width="7" stroke-dasharray="12 15"/>
+    <g class="sm-pulse" stroke-dasharray=".1 2240" style="--sm-distance:-2240">
       <use href="#sm-route" stroke="#0d64fc" stroke-width="32" opacity=".24"/>
       <use href="#sm-route" stroke="white" stroke-width="21"/>
       <use href="#sm-route" stroke="#105af5" stroke-width="14"/>

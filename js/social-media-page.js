@@ -21,7 +21,7 @@
     const journey = animations.find(animation => animation.animationName === "sm-journey");
     if (journey?.currentTime == null) return;
     for (const animation of animations) {
-      if (["sm-hop", "sm-highlight"].includes(animation.animationName)) animation.currentTime = journey.currentTime;
+      if (animation.animationName === "sm-hop") animation.currentTime = journey.currentTime;
     }
   };
   town.addEventListener("animationstart", event => {

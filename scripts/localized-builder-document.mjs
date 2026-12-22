@@ -6,6 +6,7 @@ import { SITE_ORIGIN, hreflangCode } from './seo.mjs';
 import { RTL_LANGUAGES } from './site-languages.mjs';
 import { languageNameIn } from '../js/language-names.js';
 import { SITE_NAVIGATION, SITE_LOGIN_LABELS } from './site-navigation.mjs';
+import { SOCIAL_CHANNELS } from './social-media-page.mjs';
 import { NICHE_PAGE_LOCALES } from './niche-pages/index.mjs';
 import { accessibilityLinkLabels } from './legal/footer-labels.mjs';
 import { applyMediaWatermarks } from './media-watermark.mjs';
@@ -178,8 +179,22 @@ export function updateFooterStaticUi($, locale, footer) {
 }
 export function rewriteFooterLegalLinks($, locale) {
   for (const key of ['terms-and-conditions', 'privacy-policy', 'cookies', 'accessibility']) $('.site-footer__link[href*=\'' + key + '/\']').attr('href', buildPagePath(locale, key));
-  // A channel icon opens the social media page in this language with that channel first.
-  $('.site-footer__social-link[href*=\'social-media/#\']').each((_, node) => $(node).attr('href', buildPagePath(locale, 'social-media') + new URL($(node).attr('href'), siteOrigin).hash));
+  // Preserve the original footer order and add new map channels before the
+  // direct chat link. Reuse the actual pin artwork and emit native links.
+  const socials = $('.site-footer__socials');
+  const chat = socials.find('[aria-label="WhatsApp"]');
+  if (chat.length) {
+    const map = buildPagePath(locale, 'social-media');
+    const separator = chat[0].prev?.data?.match(/\n[ \t]*$/)?.[0] ?? '';
+    // Two aligned rows of four at the regular icon size, still free to wrap.
+    socials.css('max-inline-size', '12rem');
+    for (const { key, name, icon } of SOCIAL_CHANNELS) {
+      const link = socials.find(`a[aria-label="${name}"]`);
+      const href = `${map}#${key}`;
+      if (link.length) link.attr('href', href);
+      else chat.before(`<a aria-label="${name}" class="site-footer__social-link" href="${href}"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" height="18" width="18">${icon}</svg></a>${separator}`);
+    }
+  }
   $('.site-footer__link[href*=\'accessibility/\']').text(accessibilityLinkLabels[locale] || accessibilityLinkLabels.en);
 }
 export function updateAccessibilityMarkup($, copy, locale) {

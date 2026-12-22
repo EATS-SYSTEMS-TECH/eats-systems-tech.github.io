@@ -16,11 +16,11 @@ const root = path.resolve(import.meta.dirname, '..');
 const codes = SITE_LANGUAGES.map(({ code }) => code);
 const pagePath = (code, key) => `/${code === 'en' ? '' : code.toLowerCase() + '/'}${key}`;
 const socialUrl = code => SITE_ORIGIN + pagePath(code, 'social-media/');
-const footerChannels = ['Facebook', 'YouTube', 'LinkedIn', 'Instagram'];
+const footerChannels = ['Facebook', 'YouTube', 'LinkedIn', 'Instagram', 'TikTok', 'Threads', 'X'];
 const routeKeys = SOCIAL_CHANNELS.map(({ key }) => key);
 
 test('every site language has complete copy', () => {
-  assert.deepEqual(SOCIAL_CHANNELS.map(({ name }) => name).sort(), [...footerChannels, 'TikTok', 'Threads', 'X'].sort());
+  assert.deepEqual(SOCIAL_CHANNELS.map(({ name }) => name).sort(), [...footerChannels].sort());
   assert.deepEqual(validateSocialMediaLocales(codes), []);
   assert.equal(validateSocialMediaLocales(['xx']).length, 1);
 });
@@ -38,7 +38,7 @@ test('all published footer icons select the right locale and channel, with direc
     const footer = html.match(/<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer, file);
     const $ = load(footer, null, false);
-    const links = $('a.site-footer__social-link');
+    const links = $('.site-footer__socials a.site-footer__social-link');
     assert.deepEqual(links.get().map(link => $(link).attr('aria-label')), [...footerChannels, 'WhatsApp'], file);
     for (const name of footerChannels) {
       const link = links.filter(`[aria-label="${name}"]`);
@@ -182,22 +182,38 @@ for (const width of [1366, 1200, 1000, 901, 390, 320]) test(`no text overlaps in
   await tab.context().close();
   assert.deepEqual(found, []);
 });
-test('the pressed icon puts its channel first, from another page and from this one', async () => {
-  const tab = await open(1366), first = () => tab.locator('.sm-stop').first().getAttribute('data-channel');
-  await tab.goto(origin + '/he/social-media/');
-  assert.equal(await first(), 'instagram');
-  await tab.goto(origin + '/he/cookies/');
-  await tab.locator('.site-footer__social-link[aria-label="YouTube"]').click();
-  await tab.waitForURL('**/he/social-media/#youtube');
-  assert.equal(await first(), 'youtube');
-  assert.equal(await tab.evaluate(() => scrollY), 0);
-  await tab.locator('.site-footer__social-link[aria-label="LinkedIn"]').click();
-  assert.equal(await first(), 'linkedin');
-  assert.equal(new URL(tab.url()).hash, '#linkedin');
-  await tab.waitForFunction(() => scrollY === 0);
+test('the pressed icon puts its channel first, from another page and from this one', async t => {
+  const tab = await open(1366);
+  t.after(() => tab.context().close());
+  await tab.emulateMedia({ reducedMotion: 'reduce' });
+  await tab.addInitScript(() => localStorage.setItem('wifigate-cookie-consent-v1',
+    JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() })));
   const order = () => tab.locator('.sm-stop').evaluateAll(stops => stops.map(stop => stop.dataset.channel));
-  assert.deepEqual(await order(), ['linkedin', ...routeKeys.filter(key => key !== 'linkedin')]);
-  for (const picked of ['tiktok', 'threads', 'x']) {
+  const selectFromFooter = async (code, name) => {
+    const picked = name.toLowerCase();
+    await tab.locator(`.site-footer__social-link[aria-label="${name}"]`).click();
+    await tab.waitForURL(origin + pagePath(code, 'social-media/#' + picked));
+    await tab.mouse.move(0, 0);
+    await tab.waitForFunction(() => scrollY === 0);
+    assert.deepEqual(await order(), [picked, ...routeKeys.filter(key => key !== picked)]);
+    assert.equal(await tab.locator('.sm-pin').first().evaluate(el => getComputedStyle(el).color), 'rgb(9, 95, 246)');
+  };
+  await tab.goto(origin + '/he/social-media/');
+  assert.equal((await order())[0], 'instagram');
+  await tab.goto(origin + '/he/cookies/');
+  await selectFromFooter('he', 'YouTube');
+  await selectFromFooter('he', 'LinkedIn');
+  // Exercise real links in each direction, including the map's own footer
+  // which reorders existing nodes rather than navigating to another document.
+  for (const [code, width] of [['en', 1366], ['he', 390]]) {
+    await tab.setViewportSize({ width, height: 900 });
+    for (const [fromPage, fromMap] of [['TikTok', 'Threads'], ['Threads', 'X'], ['X', 'TikTok']]) {
+      await tab.goto(origin + pagePath(code, 'cookies/'));
+      await selectFromFooter(code, fromPage);
+      await selectFromFooter(code, fromMap);
+    }
+  }
+  for (const picked of ['threads', 'x', 'tiktok']) {
     await tab.evaluate(key => { location.hash = key; }, picked);
     await tab.waitForFunction(key => document.querySelector('.sm-stop').dataset.channel === key, picked);
     assert.deepEqual(await order(), [picked, ...routeKeys.filter(key => key !== picked)]);
@@ -205,7 +221,6 @@ test('the pressed icon puts its channel first, from another page and from this o
   await tab.evaluate(() => { location.hash = ''; });
   await tab.waitForFunction(() => document.querySelector('.sm-stop').dataset.channel === 'instagram');
   assert.deepEqual(await order(), routeKeys);
-  await tab.context().close();
 });
 for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation can be paused, resumed and disabled at ${width} px`, async t => {
   const tab = await open(width), copy = getSocialMediaPageContent(locale);
@@ -234,7 +249,7 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
     const tracks = await highlights();
     assert.equal(tracks.filter(a => a.name === 'sm-journey').length, 1);
     assert.equal(tracks.filter(a => a.name === 'sm-hop').length, routeKeys.length);
-    assert.equal(tracks.filter(a => a.name === 'sm-highlight').length, routeKeys.length);
+    assert.equal(tracks.filter(a => a.name === 'sm-highlight').length, 0);
     assert.ok(tracks.every(a => a.state === state && a.duration === tracks[0].duration));
   };
   await checkPlayback(false);
@@ -254,14 +269,30 @@ for (const [locale, width] of [['he', 1366], ['en', 390]]) test(`route animation
   assert.deepEqual(await highlights(), []);
   assert.equal(await button.isVisible(), false);
 });
-test('each pin and button light up as the dot reaches them on both routes', async t => {
+test('only the reached pin jumps blue and every button keeps its resting style on both routes', async t => {
   const tab = await open(1366);
   t.after(() => tab.context().close());
-  for (const [locale, width, first] of [['he', 1366, 'facebook'], ['en', 390, 'tiktok'], ['en', 901, 'threads'], ['he', 900, 'x']]) {
+  for (const [locale, width, first] of [
+    ['he', 1366, 'facebook'], ['en', 390, 'tiktok'], ['en', 901, 'threads'], ['he', 900, 'x'],
+    ['he', 2256, 'threads'], ['en', 2560, 'x'],
+  ]) {
     await tab.emulateMedia({ reducedMotion: 'no-preference' });
     await tab.setViewportSize({ width, height: 900 });
     await tab.goto(origin + pagePath(locale, 'social-media/#' + first));
     assert.equal(await tab.locator('.sm-stop').first().getAttribute('data-channel'), first);
+    if (width > 1880) {
+      const fullWidth = await tab.evaluate(() => {
+        const viewport = document.documentElement.clientWidth;
+        const coversScreen = selector => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return box.left <= 0 && box.right >= viewport;
+        };
+        return document.documentElement.scrollWidth === viewport &&
+          ['.sm-map', '.sm-map img', '.sm-wide rect[fill="url(#sm-plot)"]'].every(coversScreen) &&
+          getComputedStyle(document.querySelector('.sm-wide')).overflow === 'visible';
+      });
+      assert.ok(fullWidth, `${width}px neighborhood and backdrop must reach both edges without scrolling`);
+    }
     await tab.locator('.sm-motion').click();
     const results = await tab.evaluate(async () => {
       const town = document.querySelector('.sm-town');
@@ -274,8 +305,9 @@ test('each pin and button light up as the dot reaches them on both routes', asyn
       const seek = fraction => { for (const a of animations) a.currentTime = cycle * fraction; };
       const pinStyles = () => stops.map(stop => {
         const pin = stop.querySelector('.sm-pin'), style = getComputedStyle(pin);
+        const button = getComputedStyle(stop.querySelector('.sm-stop__button'));
         return { height: pin.getBoundingClientRect().height, color: style.color,
-          background: getComputedStyle(stop.querySelector('.sm-stop__button')).backgroundColor };
+          button: [button.color, button.backgroundColor, button.borderTopColor, button.boxShadow, button.transform] };
       });
       seek(0);
       const rest = pinStyles();
@@ -292,16 +324,17 @@ test('each pin and button light up as the dot reaches them on both routes', asyn
         const at = pinStyles();
         seek(arrival + .08);
         return { arrival, distance: Math.hypot(dot.x - x, dot.y - y), active: at[i],
+          buttonChanges: at.flatMap((s, j) => s.button.some((v, k) => v !== rest[j].button[k]) ? [stops[j].dataset.channel] : []),
           jumps: at.map((s,j) => s.height > rest[j].height * 1.06), settled: pinStyles()[i].height === rest[i].height };
       });
     });
     assert.equal(results.length, routeKeys.length);
-    results.forEach(({ arrival, distance, active, jumps, settled }, i) => {
+    results.forEach(({ arrival, distance, active, jumps, settled, buttonChanges }, i) => {
       assert.ok(arrival > (results[i - 1]?.arrival ?? 0) && arrival < 1, `${width}px pin ${i} out of route order`);
       assert.ok(distance < 2, `${width}px pin ${i} missed the dot by ${distance}px`);
       assert.deepEqual(jumps, results.map((_, j) => j === i));
       assert.equal(active.color, 'rgb(9, 95, 246)');
-      assert.equal(active.background, 'rgb(6, 89, 233)');
+      assert.deepEqual(buttonChanges, [], `${width}px button style changed at stop ${i + 1}`);
       assert.ok(settled);
     });
     await tab.emulateMedia({ reducedMotion: 'reduce' });
