@@ -19,7 +19,7 @@ export async function startSite(t) {
         root,
         "." + new URL(request.url, "http://localhost").pathname,
       );
-      if (!file.startsWith(root)) {
+      if (file !== path.resolve(root) && !file.startsWith(root)) {
         response.writeHead(403).end();
         return;
       }
