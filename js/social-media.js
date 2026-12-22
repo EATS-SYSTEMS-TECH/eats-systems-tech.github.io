@@ -1,5 +1,5 @@
-import { approveSocialMedia, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222posts1";
-import { mountSocialHistory } from "./social-history.js?v=20261222caption1";
+import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222delivery1";
+import { mountSocialHistory } from "./social-history.js?v=20261222delivery1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -73,11 +73,11 @@ byId("tiktok-availability").textContent = copy("TikTok (@wifigate.io) ממתין
 byId("social-caption-label").textContent = copy("טקסט לפרסום", "Post text");
 caption.placeholder = copy("כתבו כאן את תוכן הפוסט שיפורסם...", "Write your post here…");
 cancel.textContent = copy("ביטול", "Cancel");
-byId("social-mode").textContent = copy(
+const stagingNotice = copy(
   "האישור שומר את הפוסט. השליחה לרשתות ממתינה לאישורי הפלטפורמות.",
   "Approval saves the post. Social publishing is pending platform approval.",
 );
-byId("approve-label").textContent = copy("אישור ופרסום הפוסט", "Approve and publish post");
+byId("social-mode").textContent = stagingNotice;
 byId("social-video-title-label").textContent = copy("כותרת הסרטון", "Video title");
 byId("social-video-privacy-label").textContent = copy("רמת חשיפה", "Visibility");
 if (hebrew) ["פרטי", "לא רשום", "ציבורי"].forEach((label, index) => { videoPrivacy.options[index].textContent = label; });
@@ -100,8 +100,10 @@ function updateForm() {
     return "\u2066" + name + " " + option.dataset.brandAccount + "\u2069";
   });
   accountNote.hidden = accounts.length === 0;
-  accountNote.textContent = accounts.length ? copy("יעדי המותג להכנה בלבד: ", "Brand destinations for staging only: ") + accounts.join(" · ") : "";
-  const incompatible = Boolean(selection && platforms.includes("youtube") && selection.type !== "video/mp4");
+  const simulation = access?.delivery?.mode === "simulation";
+  accountNote.textContent = accounts.length ? (simulation ? copy("יעדים להדמיה: ", "Simulation destinations: ") : copy("יעדי המותג להכנה בלבד: ", "Brand destinations for staging only: ")) + accounts.join(" · ") : "";
+  const videoOnly = platforms.filter(p => p === "youtube" || (p === "tiktok" && simulation));
+  const incompatible = Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -111,6 +113,9 @@ function updateForm() {
     "YouTube מקבל סרטוני MP4. בחרו סרטון או הסירו את YouTube כדי לאשר את התמונה ליעדים האחרים.",
     "YouTube requires an MP4 video. Choose a video or deselect YouTube to approve this image for the other destinations.",
   ) : "";
+  if (incompatible && videoOnly.includes("tiktok")) {
+    formatNote.textContent = copy("נדרש קובץ MP4 ליעדי הווידאו שנבחרו.", "The selected video destinations require an MP4 file.");
+  }
   approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
 }
@@ -193,10 +198,21 @@ form.addEventListener("submit", async (event) => {
     const details = videoOptions.hidden ? undefined : {title: videoTitle.value.trim(), privacy: videoPrivacy.value};
     await approveSocialMedia(user, current.id, caption.value, platforms, details);
     if (selection !== current) return;
+    let message = copy("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.", "Post approved and saved. It has not been sent to social platforms.");
+    if (access.delivery?.mode === "simulation") {
+      status.textContent = copy("שולח לספקי הבדיקה שנבחרו…", "Sending to the selected simulated providers…");
+      try {
+        await dispatchSocialPost(user, current.id, platforms);
+        message = copy("תוצאות ההדמיה מופיעות בהיסטוריה לפי יעד.", "Simulation results are shown by destination in history.");
+      } catch {
+        message = copy("הפוסט נשמר. בדקו בהיסטוריה את תוצאת ההדמיה.", "Post saved. Check history for the simulation result.");
+      }
+      if (selection !== current) return;
+    }
     clearSelection();
     form.reset();
     void historyView?.showApproved(current.id);
-    status.textContent = copy("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.", "Post approved and saved. It has not been sent to social platforms.");
+    status.textContent = message;
   } catch (error) {
     if (selection !== current) return;
     status.textContent = error.status === 409
@@ -250,12 +266,21 @@ initializeSiteAuth(async (identity) => {
       return;
     }
     access = result;
-    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy);
+    const simulation = result.delivery?.mode === "simulation";
+    byId("platforms-help").textContent = simulation
+      ? copy("בחרו יעדים לבדיקה. היעדים הזמינים מודגשים.", "Select destinations to test. Only configured simulators are available.")
+      : copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
+    byId("social-mode").textContent = simulation ? copy("סביבת בדיקה. האישור שולח את המדיה לספקים מדומים בלבד.", "Test environment. Approval sends the media to simulated providers only.") : stagingNotice;
+    byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ופרסום הפוסט", "Approve and publish post");
+    byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
+    if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery);
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy);
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
     for (const option of platformInputs) {
       option.closest("label").hidden = !access.selectablePlatforms?.includes(option.value);
+      option.disabled = simulation ? !result.delivery.platforms.includes(option.value) : option.value === "tiktok";
+      if (option.disabled) option.checked = false;
     }
     input.accept = access.mediaTypes.join(",");
     caption.maxLength = access.captionLimit;

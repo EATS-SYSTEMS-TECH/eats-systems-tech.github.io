@@ -1,7 +1,9 @@
 import {
   getSocialPost,
+  dispatchSocialPost,
+  actOnSocialTarget,
   recentSocialPosts,
-} from "./api/index.js?v=20261222posts1";
+} from "./api/index.js?v=20261222delivery1";
 
 const names = {
   youtube: "YouTube",
@@ -10,7 +12,7 @@ const names = {
   tiktok: "TikTok",
 };
 
-export function mountSocialHistory(section, user, language, copy) {
+export function mountSocialHistory(section, user, language, copy, delivery) {
   const list = section.querySelector("[data-history-list]");
   const detail = section.querySelector("[data-history-detail]");
   const status = section.querySelector("[data-history-status]");
@@ -35,11 +37,32 @@ export function mountSocialHistory(section, user, language, copy) {
     return el;
   }
 
-  async function show(id) {
+  const states = {
+    staged: copy("נשמר להכנה", "Staged"),
+    processing: copy("השליחה בטיפול", "Processing"),
+    published: copy("פורסם", "Published"),
+    failed: copy("השליחה נכשלה", "Delivery failed"),
+    unknown: copy("תוצאת השליחה דורשת בירור", "Delivery outcome unknown"),
+    awaiting_completion: copy(
+      "ממתין להשלמה ב־TikTok",
+      "Awaiting completion in TikTok",
+    ),
+  };
+
+  function actionButton(parent, label, id, action) {
+    const button = textElement("button", label);
+    button.type = "button";
+    button.onclick = () => void show(id, action);
+    parent.append(" ", button);
+  }
+
+  async function show(id, action) {
     const ticket = ++views;
-    detail.textContent = copy("טוען את פרטי הפוסט…", "Loading post details…");
+    detail.textContent = action
+      ? copy("הבקשה בטיפול…", "Working…")
+      : copy("טוען את פרטי הפוסט…", "Loading post details…");
     try {
-      const { post } = await getSocialPost(user, id);
+      const { post } = await (action ? action() : getSocialPost(user, id));
       if (disposed || ticket !== views) return;
       const heading = textElement(
         "h3",
@@ -68,11 +91,25 @@ export function mountSocialHistory(section, user, language, copy) {
             [names[target.platform], target.account].filter(Boolean).join(" "),
           ),
         );
+        const simulated = target.deliveryMode === "simulation";
         const state =
-          target.status === "staged"
-            ? copy("נשמר להכנה", "Staged")
-            : copy("הסטטוס אינו זמין", "Status unavailable");
+          (simulated ? copy("הדמיה · ", "Simulation · ") : "") +
+          (states[target.status] ??
+            copy("הסטטוס אינו זמין", "Status unavailable"));
         row.append(" · " + state);
+        if (target.receipt)
+          row.append(" · ", textElement("bdi", target.receipt));
+        if (target.reason === "needs_reconnect")
+          row.append(
+            " · " + copy("נדרש חידוש הרשאה", "Authorization must be renewed"),
+          );
+        if (target.reason === "rate_limited" && target.retryAt) {
+          row.append(
+            " · " +
+              copy("אפשר לנסות שוב מ־", "Retry after ") +
+              new Date(target.retryAt).toLocaleTimeString(language),
+          );
+        }
         if (target.youtubeDetails)
           row.append(
             " · " +
@@ -80,15 +117,88 @@ export function mountSocialHistory(section, user, language, copy) {
               " · " +
               privacy[target.youtubeDetails.privacy],
           );
+        if (simulated && delivery?.platforms.includes(target.platform)) {
+          if (
+            target.status === "failed" &&
+            Date.parse(target.retryAt) > Date.now()
+          ) {
+            actionButton(row, copy("רענון", "Refresh"), id);
+          } else if (target.status === "failed") {
+            actionButton(row, copy("ניסיון חוזר", "Retry"), id, () =>
+              actOnSocialTarget(
+                user,
+                id,
+                target.platform,
+                "retry",
+                target.attempt,
+              ),
+            );
+          } else if (
+            ["unknown", "awaiting_completion", "processing"].includes(
+              target.status,
+            )
+          ) {
+            actionButton(row, copy("בדיקת מצב", "Check status"), id, () =>
+              target.status === "processing" &&
+              Date.parse(target.checkAfter) > Date.now()
+                ? getSocialPost(user, id)
+                : actOnSocialTarget(
+                    user,
+                    id,
+                    target.platform,
+                    "reconcile",
+                    target.attempt,
+                  ),
+            );
+          }
+        }
         rows.append(row);
       }
       detail.append(rows);
-    } catch {
-      if (!disposed && ticket === views)
-        detail.textContent = copy(
-          "טעינת הפוסט נכשלה. בחרו אותו שוב.",
-          "Could not load the post. Select it again.",
+      if (
+        delivery?.mode === "simulation" &&
+        post.targets.every((t) => t.status === "staged")
+      ) {
+        const ready = post.targets.every(
+          (t) =>
+            t.account &&
+            delivery.platforms.includes(t.platform) &&
+            (t.platform !== "youtube" ||
+              (post.mediaType === "video/mp4" && t.youtubeDetails?.title)) &&
+            (t.platform !== "tiktok" || post.mediaType === "video/mp4"),
         );
+        if (ready) {
+          actionButton(
+            detail,
+            copy(
+              "אישור שליחה בהדמיה ליעדים הרשומים",
+              "Confirm simulated delivery to listed destinations",
+            ),
+            id,
+            () => dispatchSocialPost(user, id, post.platforms),
+          );
+        } else {
+          detail.append(
+            textElement(
+              "p",
+              copy(
+                "להדמיה נדרש פוסט עם חשבונות זמינים ופרטי מדיה מתאימים. אפשר להכין פוסט חדש.",
+                "This approval needs available accounts and compatible media details. You can prepare a new post.",
+              ),
+            ),
+          );
+        }
+      }
+    } catch {
+      if (!disposed && ticket === views) {
+        detail.textContent = action
+          ? copy("יש לרענן את תוצאת הפעולה.", "Refresh to see the outcome.")
+          : copy(
+              "טעינת הפוסט נכשלה. בחרו אותו שוב.",
+              "Could not load the post. Select it again.",
+            );
+        actionButton(detail, copy("רענון", "Refresh"), id);
+      }
     }
   }
 

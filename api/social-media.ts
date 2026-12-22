@@ -13,6 +13,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     selectablePlatforms?: string[];
     youtubeConnectionEnabled?: boolean;
     postHistoryEnabled?: boolean;
+    delivery?: {mode: "simulation"; platforms: string[]};
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
 }
 
@@ -45,7 +46,54 @@ export function uploadSocialMedia(user: FirebaseUser, id: string, file: File) {
 
 export type YoutubeDetails = { title: string; privacy: "private" | "unlisted" | "public" };
 type PostSummary = { id: string; caption: string; mediaType: string; approvedAt: string | null; platforms: string[] };
-type PostTarget = { platform: string; account: string | null; status: string; youtubeDetails?: YoutubeDetails };
+type PostTarget = {
+  platform: string;
+  account: string | null;
+  status: string;
+  youtubeDetails?: YoutubeDetails;
+  deliveryMode?: "simulation";
+  attempt?: number;
+  receipt?: string | null;
+  checkAfter?: string | null;
+  reason?: "rate_limited" | "needs_reconnect" | null;
+  retryAt?: string | null;
+};
+type DetailedPost = { post: PostSummary & { targets: PostTarget[] } };
+
+export function dispatchSocialPost(
+  user: FirebaseUser,
+  id: string,
+  platforms: string[],
+) {
+  return authenticatedRequest<DetailedPost>(profileApi, user, {
+    method: "POST",
+    url: base + "/posts/" + encodeURIComponent(id) + "/publish",
+    data: { mode: "simulation", platforms },
+    timeout: 90_000,
+  });
+}
+
+export function actOnSocialTarget(
+  user: FirebaseUser,
+  id: string,
+  platform: string,
+  action: "retry" | "reconcile",
+  attempt: number,
+) {
+  return authenticatedRequest<DetailedPost>(profileApi, user, {
+    method: "POST",
+    url:
+      base +
+      "/posts/" +
+      encodeURIComponent(id) +
+      "/targets/" +
+      encodeURIComponent(platform) +
+      "/" +
+      action,
+    data: { mode: "simulation", attempt },
+    timeout: 90_000,
+  });
+}
 
 export function recentSocialPosts(user: FirebaseUser, cursor?: string) {
   return authenticatedRequest<{ items: PostSummary[]; nextCursor: string | null }>(profileApi, user, {
