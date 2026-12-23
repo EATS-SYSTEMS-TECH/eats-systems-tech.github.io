@@ -8,7 +8,7 @@ import { createManagerOrganizationPicker } from "./manager-organization-picker.j
 import { createManagerActivity } from "./manager-activity.js";
 import { createOrganizationRoleCard } from "./role-guide.js";
 import { planRoleName, organizationRoleName } from "./role-names.js";
-import { isRollerShutter, ROLLER_SHUTTER_CATEGORY } from "./wifigate-objects.js";
+import { isRollerShutter } from "./wifigate-objects.js";
 
 const BASE = "/api/v1/pay";
 const el = (tag, text, cls) => {
@@ -66,7 +66,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     method !== "GET" ? t("מעדכן את הנתונים…", "Updating data…") : path.endsWith("/me") ? t("טוען את סביבת העבודה…", "Loading your workspace…") : t("טוען מערכות…", "Loading systems…"),
     () => rawRequest(path, method, body, key),
   );
-  let closed = false, generation = 0, profile, items = [], nextCursor = null, selected, demo = false, tab = "overview", busy = false, organizationId = null, listView = "systems";
+  let closed = false, generation = 0, profile, items = [], nextCursor = null, selected, tab = "overview", busy = false, organizationId = null, listView = "systems";
   let activeDialog, organizationPicker;
   let lastFocus;
   let draft;
@@ -118,12 +118,6 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     if (!hasDraft()) return;
     event.preventDefault(); event.returnValue = "";
   };
-  const examples = [
-    { id: "example-gate", name: t("שער החניון", "Car park gate"), type: "gate", targetId: "DEMO-GATE", systemIds: ["DEMO-GATE"], version: 1 },
-    { id: "example-dual", name: t("כניסה ויציאה", "Entry and exit"), type: "dual-control", targetId: "DEMO-DUAL", systemIds: ["DEMO-DUAL"], version: 1 },
-    { id: "example-roller-shutter", name: t("תריס המשרד", "Office shutter"), type: "dual-control", category: ROLLER_SHUTTER_CATEGORY, targetId: "DEMO-ROLLER", systemIds: ["DEMO-ROLLER-UP", "DEMO-ROLLER-DOWN"], version: 1 },
-    { id: "example-group", name: t("מתחם העסקים", "Business campus"), type: "group", targetId: "DEMO-GROUP", systemIds: ["DEMO-1", "DEMO-2", "DEMO-3"], version: 1 },
-  ].map((system, index) => ({ ...system, capabilities: { paymentModes: isRollerShutter(system) ? [] : ["single-entry", "metered", "timed"], paymentsEnabled: false, physicalOpening: false }, config: { displayName: system.name, description: t("נקודת תשלום לדוגמה בחניון.", "An example car park payment point."), currency: "ILS", priceMinor: 1200 + Math.min(index, 2) * 300, graceMinutes: 10, maxSessionMinutes: 1440, accessMode: "single-entry", validityMin: 15, windowMin: 60, hourlyRateMinor: 0, dailyCap: null, enabled: false }, publicPoint: { status: "preview_only" } }));
   root.className = "pay-dashboard";
   root.replaceChildren();
   const shell = el("div", undefined, "manager-shell pay-shell");
@@ -253,10 +247,10 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       content.append(empty);
     }
   }
-  function card(system, isDemo) {
+  function card(system) {
     const actions = el("div", undefined, "manager-system-actions");
-    actions.append(button(t("פתיחת סביבת ניהול", "Open workspace"), () => void openSystem(system, isDemo), "primary"));
-    const value = createManagerSystemCard({ system: { ...system, name: system.name || system.config?.displayName || t("מערכת", "System"), systemIds: system.systemIds || [system.targetId] }, language, actions, example: isDemo });
+    actions.append(button(t("פתיחת סביבת ניהול", "Open workspace"), () => void openSystem(system), "primary"));
+    const value = createManagerSystemCard({ system: { ...system, name: system.name || system.config?.displayName || t("מערכת", "System"), systemIds: system.systemIds || [system.targetId] }, language, actions });
     value.classList.add("pay-system-card");
     value.dataset.systemId = system.id;
     return value;
@@ -308,11 +302,6 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       document.body.dataset.organizationRole = organization.role;
       content.append(createOrganizationRoleCard({ product: "pay", language, role: organization.role, plan: hasPersonalWorkspace() ? profile.personalRole : null, organizationName: organization.name }));
     } else delete document.body.dataset.organizationRole;
-    if (!organizationId) {
-      const examplesGrid = el("div", undefined, "manager-grid manager-example-grid pay-system-grid");
-      for (const system of examples) examplesGrid.append(card(system, true));
-      content.append(fold(t("דוגמאות", "Examples"), t("אפשר לנסות את מסכי Pay על נתוני דוגמה. סליקה ופתיחת מערכות אינן פעילות.", "Explore Pay screens using sample data. Payments and system opening are not active."), examplesGrid), setupGuide());
-    }
     const bar = el("div", undefined, "manager-toolbar pay-list-toolbar");
     bar.append(el("h3", organizationId ? t("מערכות הארגון", "Organization systems") : t("המערכות שלי", "My systems")), button(t("רענון", "Refresh"), () => void load()));
     content.append(bar);
@@ -336,7 +325,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     search.addEventListener("input", paint); paint(); content.append(organizationId ? grid : rows, emptySearch);
     if (!items.length) {
       const empty = el("section", undefined, "manager-empty manager-empty-systems pay-empty");
-      empty.append(icon("systems"), el("h3", organizationId ? t("עדיין אין מערכות בארגון הזה", "No systems in this organization yet") : t("המערכת הראשונה שלכם מתחילה כאן", "Your first system starts here")), el("p", organizationId ? t("בעל מערכת יכול לשייך אותה לארגון מתוך סביבת הניהול האישית שלו, אם הוא מנהל בארגון.", "A system owner who administers this organization can assign a system from their personal workspace.") : t("מערכות שקושרו לחשבון שלכם יוצגו כאן. בינתיים אפשר להתנסות בדוגמאות ולבדוק את סביבת הניהול.", "Systems linked to your account will appear here. Meanwhile, explore the examples and try the management workspace.")));
+      empty.append(icon("systems"), el("h3", organizationId ? t("עדיין אין מערכות בארגון הזה", "No systems in this organization yet") : t("המערכת הראשונה שלכם מתחילה כאן", "Your first system starts here")), el("p", organizationId ? t("בעל מערכת יכול לשייך אותה לארגון מתוך סביבת הניהול האישית שלו, אם הוא מנהל בארגון.", "A system owner who administers this organization can assign a system from their personal workspace.") : t("מערכות שקושרו לחשבון שלכם יוצגו כאן. חברו מערכת דרך האפליקציה.", "Systems linked to your account will appear here. Connect a system in the app.")));
       content.append(empty);
     }
     if (nextCursor) {
@@ -386,10 +375,9 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       }
     }
   }
-  async function openSystem(system, isDemo = false) {
+  async function openSystem(system) {
     cancelDialog(); activity.reset(); const guard = ++generation;
-    demo = isDemo; selected = system; tab = "overview"; busy = false;
-    if (demo) { renderSystem(); return; }
+    selected = system; tab = "overview"; busy = false;
     loading();
     try {
       const result = await request(`${BASE}/systems/${encodeURIComponent(system.id)}`);
@@ -402,10 +390,9 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
   function renderSystem() {
     content.setAttribute("aria-busy", "false"); content.replaceChildren();
     renderNavigation();
-    if (demo) content.append(el("section", t("סימולציה למערכת לדוגמה. השינויים כאן זמניים ואינם משפיעים על מערכת אמיתית.", "Example system simulation. Changes here are temporary and do not affect a real system."), "manager-note manager-simulation-note pay-simulation"));
     const header = el("header", undefined, "manager-workspace-head pay-detail-header");
     header.append(el("h3", selected.name || selected.config?.displayName || t("מערכת", "System")), button(t("סיום וחזרה", "End and return"), back, "pay-back"));
-    if (!demo && (selected.permissions?.canRemove || selected.permissions?.canAssignOrganization)) {
+    if ((selected.permissions?.canRemove || selected.permissions?.canAssignOrganization)) {
       const menu = el("details", undefined, "manager-system-menu pay-system-actions");
       const trigger = el("summary"); trigger.setAttribute("aria-label", t("פעולות מערכת", "System actions"));
       trigger.title = t("פעולות מערכת", "System actions");
@@ -421,14 +408,67 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const navigation = el("nav", undefined, "manager-tabs pay-tabs");
     navigation.setAttribute("aria-label", t("סביבת ניהול Pay", "Pay management workspace"));
     navigation.setAttribute("role", "tablist");
-    for (const [id, label, glyph] of [["overview", t("סקירה", "Overview"), "systems"], ["settings", t("נקודה ותעריף", "Point and tariff"), "tune"], ["preview", t("תצוגת לקוח", "Customer preview"), "qr"]]) {
+    for (const [id, label, glyph] of [["overview", t("סקירה", "Overview"), "systems"], ["settings", t("נקודה ותעריף", "Point and tariff"), "tune"], ["activity", t("כרטיסים ותשלומים", "Tickets and payments"), "info"], ["preview", t("תצוגת לקוח", "Customer preview"), "qr"]]) {
       const b = button(label, () => { if (!busy && id !== tab && canLeave()) { tab = id; renderSystem(); } }); b.dataset.payTab = id; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === id));
       if (tab === id) b.setAttribute("aria-current", "page"); navigation.append(b);
     }
     content.append(navigation);
     if (tab === "settings") renderSettings();
+    else if (tab === "activity") renderActivity();
     else if (tab === "preview") renderPreview();
     else renderOverview();
+  }
+  function renderActivity() {
+    const panel = el("section", undefined, "manager-settings-card pay-panel");
+    const items = Array.isArray(selected.paymentActivity) ? selected.paymentActivity : null;
+    panel.append(el("h3", t("כרטיסים ותשלומים", "Tickets and payments")));
+    if (!items) {
+      panel.append(el("p", t("דיווח העסקאות עדיין לא זמין בשרת המחובר.", "Transaction reporting is not available on this server.")));
+    } else if (!items.length) {
+      panel.append(el("p", t("אין עסקאות במערכת זו.", "No transactions on this system.")));
+    } else {
+      const search = el("input");
+      search.type = "search";
+      search.placeholder = t("חיפוש לפי מספר כרטיס", "Search by ticket number");
+      search.setAttribute("aria-label", search.placeholder);
+      const rows = el("div", undefined, "manager-grid");
+      const names = { payment_verified: t("אושר", "Verified"), expired: t("פג תוקף", "Expired"), refunded: t("זוכה", "Refunded") };
+      const result = () => items.filter(item => item.paymentMode === "mock" && item.number.toLowerCase().includes(search.value.trim().toLowerCase()));
+      const paint = () => {
+        rows.replaceChildren();
+        for (const item of result()) {
+          const card = el("article", undefined, "manager-settings-card pay-panel");
+          const time = new Date(item.verifiedAt).toLocaleString(language === "he" ? "he-IL" : "en-GB");
+          card.append(el("strong", item.number), el("p", names[item.status] ?? "—"),
+            el("p", time + " · " + payMoney(item.priceMinor, item.currency, language)),
+            el("small", t("סליקת דמה בלבד. לא נגבה כסף.", "Mock payment only. No money collected.")));
+          rows.append(card);
+        }
+        if (!rows.childElementCount) rows.append(el("p", t("אין תוצאות","No matching tickets")));
+      };
+      search.oninput = paint;
+      panel.append(search, rows);
+      paint();
+      const download = button(t("הורדת CSV", "Download CSV"), () => {
+        const lines = ["number,verifiedAt,status,paymentMode,priceMinor,chargedMinor,currency"];
+        for (const row of result()) {
+          if (!/^WGT-[A-F0-9]{4}-[A-F0-9]{4}$/.test(row.number) || !Object.hasOwn(names, row.status) ||
+              !Number.isSafeInteger(row.priceMinor) || row.currency !== "ILS" || row.chargedMinor !== 0) continue;
+          lines.push([row.number, new Date(row.verifiedAt).toISOString(), row.status, "mock", row.priceMinor, 0, "ILS"].join(","));
+        }
+        const a = el("a");
+        a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+        a.download = "pay-receipts.csv"; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      });
+      panel.append(download);
+    }
+    panel.append(button(t("רענון", "Refresh"), async () => {
+      const id = selected.id;
+      await openSystem(selected);
+      if (!closed && selected?.id === id && !busy) { tab = "activity"; renderSystem(); }
+    }));
+    content.append(panel);
   }
   function renderOverview() {
     const grid = el("dl", undefined, "manager-facts pay-overview-grid");
@@ -441,7 +481,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const panel = el("section", undefined, "manager-action-panel pay-panel pay-next");
     const supportedModes = Array.isArray(selected.capabilities?.paymentModes) ? selected.capabilities.paymentModes.filter(mode => ["single-entry", "metered", "timed"].includes(mode)) : [];
     const unsupported = supportedModes.length === 0;
-    const readOnly = unsupported || (!demo && selected.permissions?.canConfigure !== true);
+    const readOnly = unsupported || (selected.permissions?.canConfigure !== true);
     panel.append(el("h2", readOnly ? t("פרטי הנקודה של הארגון", "Organization point details") : t("השלב הבא שלכם", "Your next step")), el("p", readOnly ? t("אפשר לצפות בפרטי הנקודה, בתעריף המתוכנן ובתצוגת הלקוח. עדכון ההגדרות זמין למנהלי הארגון.", "View point details, the planned tariff and the customer preview. Organization administrators can update the settings.") : t("הגדירו שם, הסבר ותעריף מתוכנן. לאחר השמירה אפשר לבדוק כיצד הנקודה תיראה למבקר, ולפתוח את קישור התצוגה המקדימה.", "Set a name, description and planned tariff. After saving, review how the point will look to a visitor and open its preview link.")), button(readOnly ? t("פרטי נקודה ותעריף", "Point and tariff details") : t("הגדרת נקודה ותעריף", "Configure point and tariff"), () => { tab = "settings"; renderSystem(); }, "primary"));
     content.append(panel);
   }
@@ -460,7 +500,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     let saveAttempt;
     const supportedModes = Array.isArray(selected.capabilities?.paymentModes) ? selected.capabilities.paymentModes.filter(mode => ["single-entry", "metered", "timed"].includes(mode)) : [];
     const unsupported = supportedModes.length === 0;
-    const readOnly = unsupported || (!demo && selected.permissions?.canConfigure !== true);
+    const readOnly = unsupported || (selected.permissions?.canConfigure !== true);
     function field(name, label, value, options = {}) {
       const wrapper = el("label", undefined, options.wide ? "wide" : "");
       const caption = el("span", label); caption.id = `pay-field-${name}-label`; wrapper.append(caption);
@@ -504,8 +544,8 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     fields.get("accessMode").addEventListener("change", conditional); conditional();
     const notice = el("p", "", "pay-form-message"); notice.setAttribute("role", "status"); notice.setAttribute("aria-live", "polite");
     const actions = el("div", undefined, "manager-confirm-actions pay-form-actions");
-    const save = el("button", demo ? t("שמירה בסימולציה", "Save in simulation") : t("שמירת ההגדרות", "Save settings"), "manager-button pay-button primary"); save.type = "submit";
-    const reload = button(t("טעינת הפרטים העדכניים", "Load latest details"), () => void openSystem(selected, demo)); reload.hidden = true;
+    const save = el("button", t("שמירת ההגדרות", "Save settings"), "manager-button pay-button primary"); save.type = "submit";
+    const reload = button(t("טעינת הפרטים העדכניים", "Load latest details"), () => void openSystem(selected)); reload.hidden = true;
     if (readOnly) { save.hidden = true; notice.textContent = unsupported ? unsupportedReason() : t("לחשבון שלכם יש הרשאת צפייה. מנהל הארגון יכול לעדכן את ההגדרות.", "Your account has view access. An organization administrator can update these settings."); notice.classList.add("pay-read-only"); }
     actions.append(save, reload); form.append(notice, actions);
     form.addEventListener("submit", async event => {
@@ -531,17 +571,16 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         if (!next.displayName) throw new Error("empty-name");
         const data = { version: selected.version, config: next }, fingerprint = JSON.stringify(data);
         if (saveAttempt?.fingerprint !== fingerprint) saveAttempt = { fingerprint, key: crypto.randomUUID() };
-        const result = demo ? { system: { ...selected, version: selected.version + 1, config: next }, paymentsEnabled: false } : await request(`${BASE}/systems/${encodeURIComponent(selected.id)}/config`, "PATCH", data, saveAttempt.key);
+        const result = await request(`${BASE}/systems/${encodeURIComponent(selected.id)}/config`, "PATCH", data, saveAttempt.key);
         if (closed || guard !== generation) return;
         if (!result.system || result.system.id !== selected.id || result.paymentsEnabled !== false) throw new Error("invalid-response");
         selected = result.system;
-        if (demo) { const at = examples.findIndex(system => system.id === selected.id); examples[at] = selected; }
-        else { const at = items.findIndex(system => system.id === selected.id); if (at >= 0) items[at] = selected; }
+        { const at = items.findIndex(system => system.id === selected.id); if (at >= 0) items[at] = selected; }
         busy = false; renderSystem(); announce(t("ההגדרות נשמרו. סליקה אינה פעילה.", "Settings saved. Payments are not active."));
       } catch (error) {
         if (!closed && guard === generation) { notice.textContent = errorText(error); notice.setAttribute("role", "alert"); reload.hidden = !(error?.status === 409 || error?.code === "VERSION_CONFLICT"); }
       } finally {
-        if (!closed && guard === generation) { busy = false; form.removeAttribute("aria-busy"); save.disabled = false; save.textContent = demo ? t("שמירה בסימולציה", "Save in simulation") : t("שמירת ההגדרות", "Save settings"); for (const input of fields.values()) input.disabled = false; conditional(); }
+        if (!closed && guard === generation) { busy = false; form.removeAttribute("aria-busy"); save.disabled = false; save.textContent = t("שמירת ההגדרות", "Save settings"); for (const input of fields.values()) input.disabled = false; conditional(); }
       }
     });
     fields.get("displayName").addEventListener("input", () => fields.get("displayName").setCustomValidity(""));
@@ -555,7 +594,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     customer.append(el("p", selected.config?.accessMode === "metered" ? t("לשעה, לפי התעריף המתוכנן", "Per hour at the planned tariff") : selected.config?.accessMode === "timed" ? t(`חלון גישה: ${selected.config.windowMin} דקות`, `Access window: ${selected.config.windowMin} minutes`) : t("עבור כניסה בודדת", "For a single entry"), "pay-muted"));
     const disabled = el("div", t("התשלום אינו פעיל כרגע", "Payments are not active"), "pay-unavailable"); customer.append(disabled, el("small", t("זוהי תצוגה בלבד. לא מתבצע חיוב ולא נשלחת פקודת פתיחה.", "This is a preview. No charge or opening command is sent.")));
     const sharing = el("section", undefined, "pay-sharing"); sharing.append(el("h2", t("קישור ו־QR לנקודה", "Point link and QR")));
-    const baseUrl = demo ? null : safePayPointUrl(selected.publicPoint?.url);
+    const baseUrl = safePayPointUrl(selected.publicPoint?.url);
     const url = baseUrl ? baseUrl + (language === "he" ? "&lang=he" : "") : null;
     if (url) {
       const qr = qrcode(0, "M"); qr.addData(url); qr.make();
@@ -567,12 +606,12 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       });
       const open = el("a", t("פתיחת תצוגה מקדימה", "Open preview"), "manager-button pay-button"); open.href = url; open.target = "_blank"; open.rel = "noopener noreferrer";
       sharing.append(image, input, copy, open);
-    } else sharing.append(icon("qr"), el("p", demo ? t("בסימולציה מוצגת דוגמת העמוד. קישור ציבורי ו־QR נוצרים רק למערכת מקושרת.", "The simulation shows the page design. Public links and QR codes are created for linked systems only.") : t("הקישור עדיין לא זמין. טענו מחדש את פרטי המערכת.", "The link is not available yet. Reload system details.")));
+    } else sharing.append(icon("qr"), el("p", t("הקישור עדיין לא זמין. טענו מחדש את פרטי המערכת.", "The link is not available yet. Reload system details.")));
     sharing.append(el("small", t("אפשר לשתף תצוגה מקדימה. אין להפיץ אותה כנקודת תשלום פעילה.", "You can share the preview. Do not present it as an active payment point.")));
     panel.append(customer, sharing); content.append(panel);
   }
   function showAssignment() {
-    if (demo || selected.permissions?.canAssignOrganization !== true || busy) return;
+    if (selected.permissions?.canAssignOrganization !== true || busy) return;
     cancelDialog(); lastFocus = document.activeElement?.closest(".pay-system-actions")?.querySelector("summary") || document.activeElement;
     const dialog = el("dialog", undefined, "manager-confirm-dialog pay-dialog"); dialog.dir = language === "he" ? "rtl" : "ltr";
     dialog.setAttribute("aria-labelledby", "pay-assign-title"); dialog.setAttribute("aria-describedby", "pay-assign-description");
@@ -620,7 +659,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     activeDialog = dialog; root.append(dialog); activity.pause(true); dialog.showModal(); select.focus();
   }
   function showRemoval() {
-    if (demo || selected.permissions?.canRemove !== true || busy) return;
+    if (selected.permissions?.canRemove !== true || busy) return;
     cancelDialog(); lastFocus = document.activeElement?.closest(".pay-system-actions")?.querySelector("summary") || document.activeElement;
     const dialog = el("dialog", undefined, "manager-confirm-dialog pay-dialog"); dialog.dir = language === "he" ? "rtl" : "ltr";
     dialog.setAttribute("aria-labelledby", "pay-remove-title"); dialog.setAttribute("aria-describedby", "pay-remove-description");
