@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WIFIGATE Pay · Local</title>
+    <link rel="stylesheet" href="/css/host-portal.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+    <link rel="stylesheet" href="/css/pay-dashboard.css" />
+    <link rel="stylesheet" href="/pay-lab.css" />
+  </head>
+  <body class="platform-page" data-product="pay">
+    <header class="lab-bar">
+      <img src="/assets/img/wifigate-horizontal-logo.png" alt="WIFIGATE" /><b
+        >Pay</b
+      ><span class="lab-badge">DEMO</span><a id="mobile" target="_blank"></a
+      ><a id="lang"></a><button id="theme" aria-label="Dark / light">◑</button
+      ><select id="role" aria-label="Test role">
+        <option>owner</option>
+        <option>admin</option>
+        <option>staff</option>
+        <option>viewer</option>
+      </select>
+    </header>
+    <div class="pay-dashboard" id="workspace">
+      <div class="manager-shell">
+        <aside>
+          <div class="lab-org">
+            <strong>Gefen Parking</strong>
+            <div id="time"></div>
+          </div>
+          <nav class="manager-nav" id="nav"></nav>
+        </aside>
+        <div class="lab-body">
+          <div id="message" role="status"></div>
+          <main id="main"></main>
+        </div>
+      </div>
+    </div>
+    <dialog id="dialog"></dialog>
+    <div id="print"></div>
+    <script type="module" src="/pay-lab.js"></script>
+  </body>
+</html>

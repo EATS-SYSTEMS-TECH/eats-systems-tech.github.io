@@ -1,0 +1,457 @@
+body.platform-page {
+  background: #f5f7fa;
+  color: #13243c;
+  min-height: 100vh;
+  font-family: Manrope, Arial, sans-serif;
+}
+#workspace {
+  width: min(1440px, 96%);
+  margin: 26px auto;
+  display: block;
+}
+.lab-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 4%;
+  border-bottom: 1px solid #e0e6eb;
+  background: white;
+}
+.lab-bar img {
+  width: 152px;
+  height: 40px;
+  object-fit: contain;
+}
+.lab-bar b {
+  color: var(--pay-accent);
+  font-size: 23px;
+}
+.lab-bar a {
+  font-size: 15px;
+  color: #174f42;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lab-bar a#mobile {
+  margin-inline-start: auto;
+}
+.lab-bar button {
+  font-size: 24px;
+  border: none;
+  background: none;
+}
+#workspace .manager-shell {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+#workspace .manager-nav {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  position: static;
+  max-height: none;
+  box-shadow: none;
+  border: 1px solid #dfe6ed;
+}
+#workspace .manager-nav button.manager-button {
+  height: auto;
+  min-height: 36px;
+  justify-content: flex-start;
+  padding: 6px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+#workspace .manager-nav button.manager-button[aria-current="page"] {
+  background: #e1f4e9;
+  color: #105639;
+}
+.lab-org {
+  padding: 8px 15px 16px;
+}
+.lab-org strong {
+  font-size: 17px;
+}
+#time,
+.lab-muted {
+  font-size: 14px;
+  color: #586c7b;
+  line-height: 1.7;
+}
+.lab-body,
+#main,
+#dialog {
+  min-width: 0;
+}
+#main {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+#main h2,
+#main h3,
+dialog h2 {
+  margin: 0;
+  margin-inline-end: auto;
+  color: #11263e;
+  letter-spacing: 0;
+}
+#main h2 {
+  font-size: 28px;
+}
+#main h3 {
+  font-size: 19px;
+}
+#workspace .lab-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px;
+  min-width: 0;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #e0e8ef;
+  box-shadow: 0 3px 7px #17243905;
+}
+.lab-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.lab-row > * {
+  max-width: 100%;
+}
+.lab-grid,
+.lab-points,
+.lab-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab-points,
+.lab-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lab-value {
+  font-size: clamp(20px, 2.2vw, 32px);
+  direction: ltr;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+html[dir="rtl"] .lab-value {
+  text-align: right;
+}
+.lab-badge,
+#message:not(:empty) {
+  padding: 6px 10px;
+  color: #125d3c;
+  background: #eaf8f0;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  width: fit-content;
+}
+.lab-link {
+  color: #126542;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14px;
+}
+.lab-table {
+  border: 1px solid #dfe7ec;
+  border-radius: 16px;
+  overflow: auto;
+  background: white;
+}
+.lab-table table {
+  width: 100%;
+  text-align: start;
+  font-size: 14px;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.lab-table th,
+.lab-table td {
+  padding: 12px 14px;
+  text-align: start;
+  border-bottom: 1px solid #edf1f4;
+}
+.lab-table th {
+  background: #f9fafc;
+  color: #566879;
+}
+.lab-table tr:last-child td {
+  border: none;
+}
+#workspace .lab-primary,
+dialog .lab-primary {
+  background: #13734a;
+  color: white;
+  border-color: #13734a;
+}
+dialog {
+  padding: 22px;
+  border: none;
+  border-radius: 20px;
+  width: min(94vw, 670px);
+  color: inherit;
+}
+dialog[open] {
+  display: grid;
+  gap: 16px;
+}
+dialog::backdrop {
+  background: #0f1a3380;
+}
+dialog button,
+.lab-bar select,
+#workspace input,
+#workspace select,
+dialog input {
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: white;
+  color: #192e46;
+  border: 1px solid #cad7e0;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  font-size: 14px;
+}
+.lab-fields label {
+  display: grid;
+  gap: 7px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lab-fields input[type="checkbox"] {
+  height: 20px;
+  width: 20px;
+  accent-color: #157347;
+}
+.lab-fields :disabled {
+  opacity: 0.75;
+}
+#message:not(:empty) {
+  margin-bottom: 12px;
+}
+#print {
+  display: none;
+}
+@media screen {
+  body.night.platform-page {
+    color-scheme: dark;
+    background: #0e1724;
+    color: #e3ebf5;
+  }
+  body.night .lab-bar,
+  body.night #workspace .manager-nav,
+  body.night #workspace .lab-card,
+  body.night .lab-table,
+  body.night dialog {
+    background: #162537;
+    color: #e9f0f9;
+    border-color: #33465e;
+  }
+  body.night #main :is(h2, h3, strong, b),
+  body.night dialog :is(h2, h3),
+  body.night .lab-org,
+  body.night .lab-table td,
+  body.night #workspace label {
+    color: #e5edf7;
+  }
+  body.night #workspace :is(select, input, button.manager-button),
+  body.night .lab-table th,
+  body.night .lab-bar select,
+  body.night dialog :is(input, button) {
+    background: #22364b;
+    color: #e2ebf6;
+    border-color: #405874;
+  }
+  body.night
+    #workspace
+    button.manager-button:is([aria-current="page"], .lab-primary) {
+    color: #e7fff3;
+    background: #136443;
+  }
+  body.night :is(.lab-link, .lab-bar a, .lab-bar b) {
+    color: #7ee8b0;
+  }
+  body.night :is(.lab-muted, #time) {
+    color: #b0c4d8;
+  }
+  body.night .lab-bar img {
+    background: #fff;
+    padding: 4px;
+    border-radius: 7px;
+  }
+  body.night .lab-table td {
+    border-color: #31455d;
+  }
+  body.night .lab-table table,
+  body.night #workspace .manager-shell {
+    background: transparent;
+  }
+}
+#workspace [hidden] {
+  display: none !important;
+}
+.lab-row input[type="checkbox"] {
+  width: 22px !important;
+  min-width: 0 !important;
+  height: 22px;
+  accent-color: #13734a;
+}
+.lab-table {
+  max-width: 100%;
+  min-width: 0;
+}
+#workspace aside {
+  min-width: 0;
+}
+#workspace .manager-nav button.manager-button:hover {
+  background: #ccead9;
+  color: #0e4129;
+}
+#workspace :focus-visible,
+dialog :focus-visible {
+  outline: 3px solid #2786df;
+  outline-offset: 1px;
+}
+@media (max-width: 1000px) {
+  .lab-grid,
+  .lab-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #workspace .manager-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace .manager-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  #workspace .manager-nav button.manager-button {
+    flex-shrink: 0;
+    width: auto;
+  }
+  .lab-org {
+    display: flex;
+    justify-content: space-between;
+  }
+  .lab-bar {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lab-bar img {
+    width: 112px;
+  }
+  .lab-bar a#mobile {
+    margin: 0;
+  }
+  #workspace {
+    margin: 12px auto;
+    width: 94%;
+  }
+}
+@media (max-width: 630px) {
+  .lab-points,
+  .lab-fields {
+    grid-template-columns: 1fr;
+  }
+  .lab-grid {
+    gap: 8px;
+  }
+  #workspace .lab-card {
+    padding: 14px;
+  }
+  .lab-row {
+    gap: 8px;
+  }
+}
+@page {
+  size: A6;
+  margin: 7mm;
+}
+@media print {
+  body > *:not(#print) {
+    display: none !important;
+  }
+  #print {
+    display: block;
+  }
+  #print section {
+    text-align: center;
+    break-after: page;
+  }
+  #print section:last-child {
+    break-after: auto;
+  }
+  #print img {
+    width: 42mm;
+  }
+  body.night {
+    filter: none;
+  }
+}
+.lab-bar select#role {
+  width: 130px;
+}
+.lab-bar #mobile {
+  white-space: nowrap;
+}
+#workspace .lab-row > select,
+#workspace .lab-row > input {
+  width: auto;
+  min-width: 138px;
+}
+.lab-fields label input:not([type="checkbox"]),
+.lab-fields label select {
+  width: 100%;
+}
+#workspace #main > select {
+  width: min(100%, 340px);
+}
+#dialog button {
+  cursor: pointer;
+}
+.lab-card .lab-sticker:empty {
+  display: none;
+}
+.lab-table td {
+  font-variant-numeric: tabular-nums;
+}
+.lab-table button.manager-button {
+  min-height: 34px;
+}
+@media (max-width: 630px) {
+  .lab-bar select#role {
+    width: 105px;
+  }
+  #workspace .lab-row > select {
+    min-width: 110px;
+  }
+  .lab-bar {
+    padding: 10px 14px;
+  }
+  #workspace .manager-nav button.manager-button {
+    min-height: 44px;
+  }
+  #workspace .manager-nav {
+    padding: 4px;
+  }
+  .lab-table td {
+    padding: 10px 8px;
+  }
+  .lab-org {
+    padding-bottom: 6px;
+  }
+}
