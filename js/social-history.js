@@ -10,7 +10,11 @@ const names = {
   instagram: "Instagram",
   facebook: "Facebook",
   tiktok: "TikTok",
+  linkedin: "LinkedIn",
+  threads: "Threads",
+  x: "X",
 };
+const deliveryPlatforms = new Set(["facebook", "instagram", "youtube", "tiktok"]);
 
 export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy, canSendLive, destinations, requiresLiveCaption) {
   const list = section.querySelector("[data-history-list]");
@@ -71,6 +75,10 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         copy("תוצאות לפי יעד", "Status by destination"),
       );
       detail.replaceChildren(heading);
+      if (post.scheduledAt && post.scheduleStatus === "scheduled") {
+        detail.append(textElement("p",copy("מתוזמן לפרסום ב־", "Scheduled for ") +
+          new Date(post.scheduledAt).toLocaleString(language, {timeZone: "Asia/Jerusalem"}) + " · Asia/Jerusalem"));
+      }
       if (post.caption) detail.append(textElement("p", post.caption));
       if (!post.targets.length) {
         detail.append(
@@ -94,13 +102,26 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
           ),
         );
         const simulated = target.deliveryMode === "simulation";
+        const external = target.platform === "facebook" && !simulated && target.publishedExternally === true;
+        row.dataset.outcome = target.status;
         const state =
           (simulated ? copy("הדמיה · ", "Simulation · ") : "") +
           ((target.platform === "facebook" && target.status === "needs_attention") ? copy("נדרשת בדיקה בדף הפייסבוק", "Review the Facebook Page") :
             (["facebook","instagram"].includes(target.platform) && target.status === "provider_processing") ? copy("המדיה בעיבוד ב־" + names[target.platform], names[target.platform] + " is processing the media") : states[target.status] ??
             copy("הסטטוס אינו זמין", "Status unavailable"));
         row.append(" · " + state);
-        if (target.receipt)
+        if (external && target.status === "published") {
+          const badge = textElement("span", copy("פורסם מחוץ לדשבורד", "Published outside the dashboard"));
+          badge.className = "external-publication";
+          row.append(" ", badge);
+          if (typeof target.permalink === "string" && /^https:\/\/www\.facebook\.com\/reel\/[0-9]+\/$/.test(target.permalink)) {
+            const link = textElement("a", copy("צפייה ב־Facebook", "View on Facebook"));
+            link.href = target.permalink;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            row.append(" ", link);
+          }
+        } else if (target.receipt)
           row.append(" · ", target.receipt.startsWith("container.") ? copy("מזהה מכולה ", "Container ID ") : "", textElement("bdi", target.receipt.replace(/^container\./,"")));
         if (target.reason === "incompatible_media") row.append(" · " + (target.platform === "facebook" ? copy("נדרשת תמונת JPEG או PNG עד 10MB או סרטון MP4", "Requires a JPEG or PNG up to 10 MB, or an MP4") : copy("נדרש JPEG עד 8MB או MP4", "Requires a JPEG up to 8 MB or an MP4")));
         if (target.reason === "video_rejected") row.append(" · " + copy("הסרטון נדחה או הוסר", "Video rejected or removed"));
@@ -124,7 +145,7 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
               " · " +
               privacy[target.youtubeDetails.privacy],
           );
-        if (delivery && target.deliveryMode === delivery.mode && delivery.platforms.includes(target.platform)) {
+        if (!external && deliveryPlatforms.has(target.platform) && delivery && target.deliveryMode === delivery.mode && delivery.platforms.includes(target.platform)) {
           const needsPagePermission = () => delivery.mode === "live" && target.platform === "facebook" && !canSendLive(["facebook"]);
           if (
             target.status === "failed" && (Date.parse(target.retryAt) > Date.now() || needsPagePermission())
@@ -164,8 +185,8 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
       }
       detail.append(rows);
       if (
-        delivery &&
-        post.targets.every((t) => t.status === "staged")
+        delivery && !post.scheduledAt && post.platforms.every(p => deliveryPlatforms.has(p)) &&
+        post.targets.every(t => t.status === "staged" && deliveryPlatforms.has(t.platform) && !t.publishedExternally)
       ) {
         const live = delivery.mode === "live";
         const captionReady = !live || !requiresLiveCaption(post.platforms) || Boolean(post.caption?.trim());
@@ -261,6 +282,11 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
   void load();
 
   return {
+    refresh() {
+      ++views;
+      detail.replaceChildren();
+      void load();
+    },
     async showApproved(id) {
       await Promise.all([load(), show(id)]);
     },

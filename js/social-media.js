@@ -1,5 +1,8 @@
-import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222ytupload1";
-import { mountSocialHistory } from "./social-history.js?v=20261223fb1";
+import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
+import { mountSocialCalendar } from "./social-calendar.js?v=20261224composer1";
+import { mountSocialHistory } from "./social-history.js?v=20261224composer1";
+import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224composer1";
+import { resumeSocialVideo } from "./social-resumable.js?v=20261224composer1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -13,26 +16,28 @@ import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
-const copy = (he, en) => hebrew ? he : en;
+const copy = (he, en) => workspaceText(language, he, en);
 const byId = (id) => document.getElementById(id);
 const form = byId("social-form");
 const input = byId("social-file");
-const drop = byId("social-drop");
+const drop = byId("media-surface");
 const caption = byId("social-caption");
-const preview = byId("social-preview");
+const remove = byId("social-remove");
 const approve = byId("social-approve");
 const status = byId("social-status");
 const limitNotice = byId("social-limits");
 const platformField = byId("social-platforms");
-const platformInputs = [...platformField.querySelectorAll("input")];
+const channelTiles = [...platformField.querySelectorAll("input")];
+// Profile-only tiles are never part of an approval, even on a newer server.
+const platformInputs = channelTiles.filter(input => input.name === "platform");
 const cancel = byId("social-cancel");
 let user;
 let access;
 let selection;
-let previewUrl;
 let sending = false;
 let generation = 0;
 let historyView;
+let calendar;
 let youtubeStatus;
 let metaConnection;
 const videoOptions = byId("social-video-options");
@@ -49,6 +54,7 @@ try {
   throw new Error("Workspace language is unavailable");
 }
 const title = copy("מדיה חברתית", "Social Media");
+const preview = mountMediaPreview({ language, copy });
 const dashboardHref = "/dashboard/" + localeQuery(language);
 const brand = document.querySelector(".platform-header .brand");
 brand.href = dashboardHref;
@@ -67,11 +73,14 @@ document.title = copy("מדיה חברתית | WIFIGATE", document.title);
 byId("social-title").textContent = copy("מדיה חברתית", "Social Media");
 byId("dashboard-back").textContent = copy("חזרה לדשבורד", "Back to dashboard");
 byId("dashboard-back").href = dashboardHref;
-byId("social-file-label").textContent = copy("גררו לכאן מדיה או לחצו להעלאה", "Drop media here or click to upload");
-byId("social-choose").textContent = copy("בחירת קובץ", "Choose file");
-byId("social-channels-link").textContent = copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)");
-byId("platforms-label").textContent = copy("בחרו פלטפורמות לפרסום:", "Select publishing platforms:");
-byId("platforms-help").textContent = copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
+byId("social-file-label").textContent = copy("גררו לכאן תמונה או סרטון", "Drop a photo or video here");
+byId("social-channels-link").querySelector("span").textContent = copy("ערוצי הסושיאל של WIFIGATE", "WIFIGATE social channels");
+byId("social-channels-link").setAttribute("aria-label", copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)"));
+byId("platforms-label").textContent = copy("יעדים לפרסום", "Publishing destinations");
+byId("social-media-label").textContent = copy("מדיה לפוסט", "Post media");
+byId("social-review-title").textContent = copy("החשבונות שנבחרו", "Selected accounts");
+byId("social-empty-selection").textContent = copy("בחרו לפחות יעד אחד כדי להמשיך.", "Choose at least one destination to continue.");
+remove.querySelector("span").textContent = copy("הסרה", "Remove");
 byId("tiktok-availability").textContent = copy("TikTok (@wifigate.io) ממתין לאישור מסלול העלאה עבור חשבון המותג.", "TikTok (@wifigate.io) is awaiting approval for a supported upload workflow.");
 byId("social-caption-label").textContent = copy("טקסט לפרסום", "Post text");
 caption.placeholder = copy("כתבו כאן את תוכן הפוסט שיפורסם...", "Write your post here…");
@@ -87,10 +96,27 @@ if (hebrew) ["פרטי", "לא רשום", "ציבורי"].forEach((label, index)
 status.textContent = copy("בודקים הרשאה…", "Checking access…");
 
 function selectedPlatforms() {
-  return platformInputs.filter((option) => option.checked && !option.disabled && !option.closest("label").hidden).map((option) => option.value);
+  return platformInputs.filter(option => option.checked && !option.disabled &&
+    access?.selectablePlatforms?.includes(option.value)).map(option => option.value);
 }
 
 function showDestinationReadiness(platforms, simulation) {
+  for (const option of channelTiles) {
+    const platform = option.value;
+    const label = byId("availability-" + platform);
+    const connection = platform === "youtube" ? youtubeStatus : metaConnection?.status;
+    const pending = platform === "tiktok" && !simulation;
+    const available = !option.disabled && canSendLive([platform]);
+    const needsConsent = connection === "needs_reconnect" || connection === "disconnected" ||
+      (platform === "facebook" && connection === "connected" && metaConnection?.facebookPublishingReady !== true);
+    label.dataset.state = available ? "live" : option.disabled ? "off" : "staged";
+    label.textContent = pending ? copy("ממתין לאישור", "Pending approval")
+      : option.disabled ? copy("פרסום כבוי", "Publishing off")
+      : simulation ? copy("הדמיה", "Simulation")
+      : available ? copy("מוכן לפרסום", "Ready to publish")
+      : needsConsent ? copy("נדרש אישור", "Needs consent")
+      : copy("שמירה בלבד", "Save only");
+  }
   const list = byId("social-brand-accounts");
   const rows = [];
   for (const option of platformInputs.filter(item => platforms.includes(item.value))) {
@@ -98,7 +124,7 @@ function showDestinationReadiness(platforms, simulation) {
     const destination = access?.destinations?.find(item => item.platform === platform);
     const account = document.createElement("bdi");
     account.dir = "ltr";
-    account.textContent = option.closest("label").textContent.trim() + " " + (destination?.account || option.dataset.brandAccount);
+    account.textContent = byId("channel-" + platform).textContent + " " + (destination?.account || option.dataset.brandAccount);
     let reason;
     if (simulation) reason = copy("השליחה מתבצעת בהדמיה.", "Delivery is simulated.");
     else if (platform === "youtube" && destination?.publishingEnabled) reason = youtubeStatus === "connected"
@@ -114,24 +140,32 @@ function showDestinationReadiness(platforms, simulation) {
     } else if (["facebook", "instagram"].includes(platform) && access?.metaConnectionEnabled) reason = metaConnection?.status === "connected"
       ? destination?.publishingEnabled
         ? platform === "facebook"
-          ? copy("ניתן לפרסם JPEG או PNG עד 10MB, או סרטון MP4 אנכי כ־Reel בדף.", "Publish a JPEG or PNG up to 10 MB, or a vertical MP4 as a Page Reel.")
+          ? copy("תמונת JPEG או PNG עד 10MB. סרטון MP4 אנכי יפורסם כ־Reel ציבורי בדף.", "JPEG or PNG up to 10 MB. Vertical MP4 videos are posted as public Page Reels.")
           : copy("ניתן לפרסם JPEG עד 8MB או סרטון MP4 כ־Reel.", "Publish a JPEG up to 8 MB or an MP4 as a Reel.")
         : copy("היעד אומת מול Meta. הפרסום כבוי.", "Destination verified with Meta. Publishing is off.")
       : copy("נדרש אישור בחיבור Meta.", "Consent is required in the Meta connection panel.");
     else if (platform === "facebook") reason = copy("נדרש חיבור אפליקציית Meta לדף לצורך פרסום.", "Publishing requires a Meta app connected to this Page.");
     else if (platform === "instagram") reason = copy("נדרש חיבור אפליקציית Meta לחשבון המקצועי לצורך פרסום.", "Publishing requires a Meta app connected to this professional account.");
     else reason = copy("מסירת טיוטה דורשת אישור TikTok.", "Draft upload requires TikTok approval.");
+    if (destination?.videoLimit && destination.publishingEnabled && !simulation) {
+      reason += copy(" מגבלת וידאו ", " Video limit ") + formatMediaBytes(destination.videoLimit, language) + ".";
+    }
     const row = document.createElement("li");
-    row.append(account, " · " + reason);
+    const note = document.createElement("span");
+    note.textContent = reason;
+    row.append(account, note);
     rows.push(row);
   }
   list.replaceChildren(...rows);
   list.hidden = !rows.length;
+  byId("social-empty-selection").hidden = rows.length > 0;
+  list.closest(".destination-summary").hidden = platformField.hidden;
 }
 
 function canSendLive(platforms) {
   if (access?.delivery?.mode !== "live" || !platforms.length) return false;
   return platforms.every(platform => {
+    if (!access.delivery.platforms.includes(platform)) return false;
     if (!access.destinations?.some(d => d.platform === platform && d.publishingEnabled)) return false;
     if (platform === "youtube") return youtubeStatus === "connected";
     if (metaConnection?.status !== "connected") return false;
@@ -144,15 +178,16 @@ function requiresLiveCaption(platforms) {
     access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired !== false);
 }
 
-function updateForm() {
+function updateForm(refreshAccounts = true) {
   input.disabled = sending;
   caption.disabled = sending;
   cancel.disabled = sending;
+  remove.disabled = sending;
   platformField.disabled = sending;
   byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
   const platforms = platformField.hidden ? [] : selectedPlatforms();
   const simulation = access?.delivery?.mode === "simulation";
-  showDestinationReadiness(platforms, simulation);
+  if (refreshAccounts) showDestinationReadiness(platforms, simulation);
   if (access?.delivery?.mode === "live") {
     const live = canSendLive(platforms);
     const youtubeOnly = platforms.length === 1 && platforms[0] === "youtube";
@@ -170,7 +205,10 @@ function updateForm() {
   const igIncompatible = Boolean(ig && selection && (!ig.mediaTypes.includes(selection.type) || (selection.type === "image/jpeg" && selection.size > ig.photoLimit)));
   const fb = platforms.includes("facebook") && access?.destinations?.find(d => d.platform === "facebook" && d.publishingEnabled);
   const fbIncompatible = Boolean(fb && selection?.type.startsWith("image/") && selection.size > fb.photoLimit);
-  const incompatible = fbIncompatible || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const oversized = selection?.type === "video/mp4"
+    ? platformInputs.filter(option => platforms.includes(option.value) &&
+      selection.size > access.destinations?.find(d => d.platform === option.value)?.videoLimit) : [];
+  const incompatible = oversized.length || fbIncompatible || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -186,15 +224,26 @@ function updateForm() {
   if (igIncompatible) formatNote.textContent = copy("ל־Instagram בחרו JPEG עד 8MB או סרטון MP4, או הסירו את Instagram מרשימת היעדים.", "Choose a JPEG up to 8 MB or an MP4 for Instagram, or deselect Instagram.");
   if (fbIncompatible) formatNote.textContent = (igIncompatible ? formatNote.textContent + " " : "") +
     copy("ל־Facebook בחרו תמונה עד 10MB או הסירו את Facebook מרשימת היעדים.", "Choose an image up to 10 MB for Facebook or deselect Facebook.");
+  if (oversized.length) {
+    const limits = oversized.map(({value}) => byId("channel-" + value).textContent + " · " +
+      formatMediaBytes(access.destinations.find(d => d.platform === value).videoLimit, language));
+    formatNote.textContent = copy("הסרטון חורג מהמגבלה של היעדים הבאים. ", "The video exceeds the limit for ") + limits.join(", ");
+  }
   approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
+  const when = calendar?.sync(canSendLive(platforms), sending);
+  if (when === null) approve.disabled = true;
+  if (selection?.type === "video/mp4" && platforms.includes("facebook") && canSendLive(platforms)) {
+    byId("social-mode").append(" ", copy("ה־Reel בדף Facebook יהיה ציבורי.", "The Facebook Page Reel will be public."));
+  }
+  return when;
 }
 
 function clearSelection() {
+  const previous = selection;
   selection = undefined;
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = undefined;
-  preview.replaceChildren();
+  previous?.controller.abort();
+  preview.reset();
   updateForm();
 }
 
@@ -204,24 +253,35 @@ async function selectFile(files) {
   status.textContent = "";
   if (!files.length) return;
   const file = files[0];
-  if (files.length !== 1 || !access.mediaTypes.includes(file.type) || !file.size || file.size > access.uploadLimit) {
+  const large = file.size > (access.directUploadThreshold ?? access.uploadLimit);
+  if (files.length !== 1 || !access.mediaTypes.includes(file.type) || !file.size || file.size > access.uploadLimit ||
+      (large && (!access.resumableUploadsEnabled || file.type !== "video/mp4"))) {
     status.textContent = copy("בחרו קובץ אחד מסוג JPEG, PNG או MP4 בגודל המותר.", "Choose one JPEG, PNG or MP4 file within the size limit.");
     input.value = "";
     return;
   }
-  const current = { id: crypto.randomUUID(), type: file.type, size:file.size, uploaded: false };
+  const current = { id: crypto.randomUUID(), type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
   selection = current;
-  previewUrl = URL.createObjectURL(file);
-  const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
-  media.src = previewUrl;
-  if (media instanceof HTMLVideoElement) media.controls = true;
-  else media.alt = copy("תצוגה מקדימה של המדיה", "Media preview");
-  preview.replaceChildren(media);
-  status.textContent = copy("מעלה מדיה…", "Uploading media…");
+  preview.show(file);
+  updateForm();
   try {
-    await uploadSocialMedia(user, current.id, file);
+    const transfer = {
+      signal: current.controller.signal,
+      onRecover() { if (selection === current) preview.recovering(); },
+      onUploadProgress(event) {
+        if (selection === current && !current.uploaded) preview.update(event);
+      },
+    };
+    if (large) {
+      const { uploadUrl } = await startResumableSocialUpload(user, current.id, current.size);
+      if (selection !== current) return;
+      await resumeSocialVideo(uploadUrl, file, transfer);
+    } else {
+      await uploadSocialMedia(user, current.id, file, transfer);
+    }
     if (selection !== current) return;
     current.uploaded = true;
+    preview.finish();
     status.textContent = copy("המדיה הועלתה.", "Media uploaded.");
   } catch (error) {
     if (selection !== current) return;
@@ -235,9 +295,16 @@ async function selectFile(files) {
 }
 
 input.addEventListener("change", () => void selectFile(input.files));
-caption.addEventListener("input", updateForm);
-videoTitle.addEventListener("input", updateForm);
+caption.addEventListener("input", () => updateForm(false));
+videoTitle.addEventListener("input", () => updateForm(false));
 platformField.addEventListener("change", updateForm);
+remove.addEventListener("click", () => {
+  if (sending) return;
+  input.value = "";
+  clearSelection();
+  status.textContent = copy("הקובץ הוסר מהפוסט.", "File removed from the post.");
+  input.focus();
+});
 cancel.addEventListener("click", () => {
   form.reset();
   clearSelection();
@@ -255,11 +322,27 @@ for (const eventName of ["dragover", "dragleave", "drop"]) {
 }
 
 // The server validates the uploaded object for both browse and drop.
+function deliverySummary(targets, platforms) {
+  const results = platforms.map(platform => targets?.find(target => target.platform === platform)?.status);
+  if (results.every(state => state === "published")) {
+    return copy("הפרסום הושלם בכל היעדים שנבחרו.", "Published to all selected destinations.");
+  }
+  if (results.some(state => ["unknown", "failed", "needs_attention"].includes(state))) {
+    return copy("חלק מהיעדים דורשים בדיקה. התוצאות מופיעות בהיסטוריה.", "Some destinations need attention. See history for delivery results.");
+  }
+  if (results.some(state => ["processing", "provider_processing"].includes(state))) {
+    return copy("המדיה עדיין בעיבוד. אפשר לבדוק את המצב בהיסטוריה.", "Media is still processing. Check the latest status in history.");
+  }
+  return copy("תוצאת ההעלאה מופיעה בהיסטוריה.", "The upload outcome is shown in history.");
+}
+
 form.noValidate = true;
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const scheduledAt = updateForm();
   if (approve.disabled) return;
   const current = selection;
+  const ticket = generation;
   const destinations = platformField.hidden ? undefined : selectedPlatforms();
   const deliveryMode = canSendLive(destinations ?? []) ? "live" : access.delivery?.mode === "simulation" ? "simulation" : undefined;
   sending = true;
@@ -271,12 +354,22 @@ form.addEventListener("submit", async (event) => {
     await approveSocialMedia(user, current.id, caption.value, platforms, details);
     if (selection !== current) return;
     let message = copy("הפוסט אושר ונשמר. הוא עדיין לא נשלח לסושיאל.", "Post approved and saved. It has not been sent to social platforms.");
-    if (deliveryMode) {
-      const live = deliveryMode === "live";
-      status.textContent = live ? copy("מעלה את הסרטון…", "Uploading the video…") : copy("שולח לספקי הבדיקה שנבחרו…", "Sending to the selected simulated providers…");
+    if (scheduledAt) {
+      status.textContent = copy("מתזמנים את הפרסום…", "Scheduling the post…");
       try {
-        await dispatchSocialPost(user, current.id, platforms, deliveryMode);
-        message = live ? copy("תוצאת ההעלאה מופיעה בהיסטוריה.", "The upload outcome is shown in history.") : copy("תוצאות ההדמיה מופיעות בהיסטוריה לפי יעד.", "Simulation results are shown by destination in history.");
+        await scheduleSocialPost(user, current.id, platforms, scheduledAt);
+        message = copy("הפוסט תוזמן. אפשר לשנות את המועד בלוח הפרסומים.", "Post scheduled. You can edit the time in the calendar.");
+      } catch {
+        message = copy("הפוסט נשמר. לא ניתן לאמת את התזמון. בדקו בלוח לפני פעולה נוספת.", "Post saved. Schedule unconfirmed. Check the calendar before taking another action.");
+      }
+      if (selection !== current) return;
+      calendar.showScheduled(scheduledAt);
+    } else if (deliveryMode) {
+      const live = deliveryMode === "live";
+      status.textContent = live ? copy("שולחים לחשבונות שנבחרו…", "Sending to the selected accounts…") : copy("שולח לספקי הבדיקה שנבחרו…", "Sending to the selected simulated providers…");
+      try {
+        const result = await dispatchSocialPost(user, current.id, platforms, deliveryMode);
+        message = live ? deliverySummary(result?.post?.targets, platforms) : copy("תוצאות ההדמיה מופיעות בהיסטוריה לפי יעד.", "Simulation results are shown by destination in history.");
       } catch {
         message = copy("הפוסט נשמר. בדקו את תוצאת השליחה בהיסטוריה.", "Post saved. Check history for the delivery result.");
       }
@@ -292,8 +385,10 @@ form.addEventListener("submit", async (event) => {
       ? copy("הקובץ כבר אושר עם טקסט או פלטפורמות אחרים.", "This upload was already approved with different text or platforms.")
       : copy("לא ניתן לאשר כעת. אפשר לנסות שוב.", "Approval failed. You can try again.");
   } finally {
-    sending = false;
-    updateForm();
+    if (ticket === generation) {
+      sending = false;
+      updateForm();
+    }
   }
 });
 
@@ -317,6 +412,11 @@ initializeSiteAuth(async (identity) => {
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
+  sending = false;
+  byId("social-access-status").append(status);
+  document.querySelector(".social-connections").hidden = true;
+  calendar?.dispose();
+  calendar = undefined;
   youtubeStatus = undefined;
   metaConnection = undefined;
   historyView?.dispose();
@@ -342,10 +442,11 @@ initializeSiteAuth(async (identity) => {
       return;
     }
     access = result;
+    byId("social-feedback").append(status);
     const simulation = result.delivery?.mode === "simulation";
     byId("platforms-help").textContent = simulation
       ? copy("בחרו יעדים לבדיקה. היעדים הזמינים מודגשים.", "Select destinations to test. Only configured simulators are available.")
-      : copy("בחרו את הרשתות החברתיות שאליהן תרצו להעלות:", "Choose the social networks for this post.");
+      : copy("בחרו רשת אחת או יותר לפוסט הזה.", "Choose one or more networks for this post.");
     byId("social-mode").textContent = simulation ? copy("סביבת בדיקה. האישור שולח את המדיה לספקים מדומים בלבד.", "Test environment. Approval sends the media to simulated providers only.") : stagingNotice;
     byId("approve-label").textContent = simulation ? copy("אישור ושליחה בהדמיה", "Approve simulated delivery") : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
@@ -357,15 +458,20 @@ initializeSiteAuth(async (identity) => {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
     if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy, canSendLive, result.destinations, requiresLiveCaption);
+    document.querySelector(".social-connections").hidden = !(result.metaConnectionEnabled || result.youtubeConnectionEnabled);
+    if (result.schedulingEnabled === true && result.delivery?.mode === "live" && Array.isArray(result.selectablePlatforms)) {
+      calendar = mountSocialCalendar(user, language, copy, updateForm, () => historyView?.refresh());
+    }
     if (result.youtubeConnectionEnabled) mountYoutubeConnection(byId("social-youtube-connection"), user, copy, youtubeDestination?.publishingEnabled, state => {
       if (ticket === generation) { youtubeStatus = state; updateForm(); }
     });
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
-    for (const option of platformInputs) {
-      option.closest("label").hidden = !access.selectablePlatforms?.includes(option.value);
-      option.disabled = simulation ? !result.delivery.platforms.includes(option.value) : option.value === "tiktok";
-      if (option.disabled) option.checked = false;
+    for (const option of channelTiles) {
+      option.disabled = !platformInputs.includes(option) || !access.selectablePlatforms?.includes(option.value) ||
+        (simulation ? !result.delivery.platforms.includes(option.value) : option.value === "tiktok");
+      option.defaultChecked = !option.disabled && option.value !== "tiktok";
+      option.checked = option.defaultChecked;
     }
     input.accept = access.mediaTypes.join(",");
     caption.maxLength = access.captionLimit;
@@ -373,17 +479,20 @@ initializeSiteAuth(async (identity) => {
     byId("social-caption-label").textContent = caption.required
       ? copy("טקסט לפרסום", "Post text")
       : copy("טקסט לפרסום (רשות)", "Post text (optional)");
-    const maxMiB = access.uploadLimit / (1024 * 1024);
-    limitNotice.textContent = copy(
-      `JPEG, PNG או MP4 · עד ${maxMiB} MB`,
-      `JPEG, PNG or MP4 · up to ${maxMiB} MB`,
-    );
+    const direct = access.directUploadThreshold ?? access.uploadLimit;
+    const video = access.resumableUploadsEnabled ? access.uploadLimit : direct;
+    limitNotice.textContent = access.mediaTypes.map(type => {
+      const name = type.split("/")[1].toUpperCase();
+      return name + " " + formatMediaBytes(type === "video/mp4" ? video : direct, language);
+    }).join(" · ");
+    limitNotice.dir = "ltr";
     status.textContent = "";
     updateForm();
     form.hidden = false;
     loading?.advance(loadingTicket, 3);
   } catch (error) {
     if (ticket !== generation) return;
+    byId("social-access-status").append(status);
     status.textContent = error.status === 403
       ? copy("הגישה זמינה למייסדים מורשים בלבד.", "Access is restricted to authorized founders.")
       : copy("מדיה חברתית אינה זמינה כרגע.", "Social Media is currently unavailable.");
