@@ -2,7 +2,9 @@ import { getMetaConnection, changeMetaConnection } from "./api/index.js?v=202612
 
 const callbackUrl = "https://wifigate.io/dashboard/social-media/meta-callback/";
 
-export function mountMetaConnection(container, user, copy, onState, publishingEnabled = false) {
+export function mountMetaConnection(container, user, copy, onState, destinations = []) {
+  const facebookEnabled = destinations.some(d => d.platform === "facebook" && d.publishingEnabled);
+  const publishingEnabled = facebookEnabled || destinations.some(d => d.platform === "instagram" && d.publishingEnabled);
   const section = document.createElement("section");
   const heading = document.createElement("h2");
   const status = document.createElement("p");
@@ -25,13 +27,23 @@ export function mountMetaConnection(container, user, copy, onState, publishingEn
   }
   function render(problem) {
     if (!section.isConnected) return;
-    onState(current?.status);
+    onState(current);
     message(problem || (current?.status === "connected"
-      ? (publishingEnabled ? copy("דף WIFIGATE וחשבון @wifigate.io מחוברים. זמינות הפרסום מוצגת ליד כל יעד.", "WIFIGATE and @wifigate.io are connected. See publishing availability for each destination.") : copy("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.", "WIFIGATE and @wifigate.io are connected. Publishing is off."))
+      ? copy("דף WIFIGATE וחשבון @wifigate.io מחוברים.", "WIFIGATE and @wifigate.io are connected.")
       : copy("כדי לחבר את דף WIFIGATE ואת @wifigate.io, בחרו את שני הנכסים בחלון של Meta.", "Select the WIFIGATE Page and @wifigate.io in the Meta window.")));
     if (!current) button(copy("טעינה מחדש", "Reload"), refresh);
     else if (current.status === "connected") {
+      if (!problem && !facebookEnabled && current.facebookPublishingReady === true) {
+        status.append(" " + copy("הרשאת הפרסום בדף Facebook אומתה. הפרסום בדף כבוי.", "Facebook Page publishing permission verified. Publishing is off."));
+      } else if (!problem && facebookEnabled && current.facebookPublishingReady !== true) {
+        status.append(" " + copy("כדי לפרסם בדף Facebook, עדכנו את הרשאות Meta ובדקו את החיבור.", "Update Meta permissions and verify the connection to publish to the Facebook Page."));
+      } else if (!problem) {
+        status.append(" " + (publishingEnabled
+          ? copy("זמינות הפרסום מוצגת ליד כל יעד.", "See publishing availability for each destination.")
+          : copy("הפרסום כבוי.", "Publishing is off.")));
+      }
       button(copy("בדיקת חיבור Meta", "Verify Meta connection"), () => change("verify"));
+      button(copy("עדכון הרשאות Meta", "Update Meta permissions"), authorize);
       button(copy("ניתוק Meta מהדשבורד", "Disconnect Meta from dashboard"), () => change("disconnect"));
     } else button(copy("חיבור עם Meta", "Connect with Meta"), authorize);
   }
@@ -53,6 +65,7 @@ export function mountMetaConnection(container, user, copy, onState, publishingEn
       client_id: appId, config_id: configId, response_type: "code",
       redirect_uri: callbackUrl, state, display: "popup",
     });
+    if (current.status === "connected") url.searchParams.set("auth_type", "rerequest");
     const popup = window.open("", "_blank", "popup,width=720,height=800");
     if (!popup) return render(copy("אפשרו חלונות קופצים ונסו שוב.", "Allow pop-ups and try again."));
     // Meta may detach its popup via COOP, making popup.closed unreliable.
@@ -81,7 +94,8 @@ export function mountMetaConnection(container, user, copy, onState, publishingEn
   async function change(action, code) {
     message(copy("מעדכן את החיבור…", "Updating connection…"));
     try {
-      current = { ...current, ...await changeMetaConnection(user, action, current.version, code) };
+      const result = await changeMetaConnection(user, action, current.version, code);
+      current = { ...current, ...result, facebookPublishingReady: result.facebookPublishingReady === true };
       render();
     } catch (error) {
       if (!section.isConnected) return;

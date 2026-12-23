@@ -37,7 +37,9 @@ export function changeYoutubeConnection(user: FirebaseUser, action: "connect" | 
   });
 }
 
-export type MetaConnection = Pick<YoutubeConnection, "status" | "version" | "verifiedAt">;
+export type MetaConnection = Pick<YoutubeConnection, "status" | "version" | "verifiedAt"> & {
+  facebookPublishingReady?: boolean;
+};
 const metaAccountPath = base + "/accounts/meta";
 export function getMetaConnection(user: FirebaseUser) {
   return authenticatedRequest<MetaConnection & {appId: string; configId: string; graphVersion: string}>(profileApi, user, { method: "GET", url: metaAccountPath });

@@ -125,14 +125,14 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
               privacy[target.youtubeDetails.privacy],
           );
         if (delivery && target.deliveryMode === delivery.mode && delivery.platforms.includes(target.platform)) {
+          const needsPagePermission = () => delivery.mode === "live" && target.platform === "facebook" && !canSendLive(["facebook"]);
           if (
-            target.status === "failed" &&
-            Date.parse(target.retryAt) > Date.now()
+            target.status === "failed" && (Date.parse(target.retryAt) > Date.now() || needsPagePermission())
           ) {
             actionButton(row, copy("רענון", "Refresh"), id);
           } else if (target.status === "failed") {
             actionButton(row, copy("ניסיון חוזר", "Retry"), id, () =>
-              actOnSocialTarget(
+              needsPagePermission() ? getSocialPost(user, id) : actOnSocialTarget(
                 user,
                 id,
                 target.platform,
@@ -147,7 +147,7 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
             )
           ) {
             actionButton(row, copy("בדיקת מצב", "Check status"), id, () =>
-              Date.parse(target.checkAfter) > Date.now()
+              needsPagePermission() || Date.parse(target.checkAfter) > Date.now()
                 ? getSocialPost(user, id)
                 : actOnSocialTarget(
                     user,

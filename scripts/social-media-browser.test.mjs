@@ -235,16 +235,17 @@ test("founder connects both linked Meta assets with a one-use code and can verif
     if(req.method()==="OPTIONS") return route.fulfill({status:204,headers});
     const path = new URL(req.url()).pathname;
     if(path.endsWith("/availability")) return route.fulfill({headers,json:{stagingEnabled:true,publishingEnabled:false,metaConnectionEnabled:true,selectablePlatforms:["facebook","instagram"],mediaTypes:["image/jpeg"],uploadLimit:12582912,captionLimit:2200}});
-    if(req.method()==="GET") return route.fulfill({headers,json:{status:"disconnected",version,appId:"11",configId:"22",graphVersion:"v24.0"}});
+    if(req.method()==="GET") return route.fulfill({headers,json:{status:version ? "connected" : "disconnected",version,appId:"11",configId:"22",graphVersion:"v24.0",facebookPublishingReady:version >= 2}});
     writes.push([req.method(),path,req.postDataJSON()]);
-    return route.fulfill({headers,json:{status:req.method()==="DELETE"?"disconnected":"connected",version:++version}});
+    version++;
+    return route.fulfill({headers,json:{status:req.method()==="DELETE"?"disconnected":"connected",version,facebookPublishingReady:version >= 2}});
   });
   await page.goto(site + "/dashboard/social-media/?lang=he");
   const connect = page.getByRole("button",{name:"חיבור עם Meta"});
   const states = new Set();
-  async function consent() {
+  async function consent(button = connect) {
     const opened = context.waitForEvent("page");
-    await connect.click();
+    await button.click();
     const popup = await opened;
     await popup.waitForURL("https://www.facebook.com/v24.0/dialog/oauth?*");
     const params = new URL(popup.url()).searchParams;
@@ -252,6 +253,7 @@ test("founder connects both linked Meta assets with a one-use code and can verif
     assert.equal(params.get("config_id"), "22");
     assert.equal(params.get("response_type"), "code");
     assert.equal(params.get("redirect_uri"), callback);
+    assert.equal(params.get("auth_type"), button === connect ? null : "rerequest");
     assert.equal(await popup.evaluate(() => window.opener), null);
     const state = params.get("state");
     assert.match(state, /^[a-f0-9-]{36}$/);
@@ -273,11 +275,23 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   const accepted = await consent();
   await accepted.popup.goto(callback + "?state=" + accepted.state + "&code=fixture-code", {waitUntil:"commit"});
   await page.getByText("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.").waitFor();
+  const update = page.getByRole("button",{name:"עדכון הרשאות Meta"});
+  const cancelled = await consent(update);
+  await cancelled.popup.goto(callback + "?state=" + cancelled.state + "&error=access_denied", {waitUntil:"commit"});
+  await update.waitFor();
+  assert.equal(writes.length, 1);
+  const renewed = await consent(update);
+  await renewed.popup.goto(callback + "?state=" + renewed.state + "&code=renewed-code", {waitUntil:"commit"});
+  const verifiedOff = page.getByText(/הרשאת הפרסום בדף Facebook אומתה. הפרסום בדף כבוי/);
+  await verifiedOff.waitFor();
   await page.getByRole("button",{name:"בדיקת חיבור Meta"}).click();
+  await verifiedOff.waitFor();
+  await page.reload();
+  await verifiedOff.waitFor();
   await page.getByRole("button",{name:"ניתוק Meta מהדשבורד"}).click();
   await connect.waitFor();
   const path = "/api/v1/social-media/accounts/meta";
-  assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/verify",{version:1}],["DELETE",path,{version:2}]]);
+  assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/connect",{version:1,code:"renewed-code"}],["POST",path+"/verify",{version:2}],["DELETE",path,{version:3}]]);
 });
 
 test("live approval requires the connected brand, a caption and approved visibility, then sends explicit live consent", async (t) => {
@@ -366,16 +380,26 @@ test("Facebook Page publishing accepts PNG, applies the Page photo limit and sen
     if(path.endsWith("/availability")) json={stagingEnabled:true,publishingEnabled:true,metaConnectionEnabled:true,postHistoryEnabled:true,mediaTypes:["image/jpeg","image/png","video/mp4"],uploadLimit:12582912,captionLimit:2200,
       selectablePlatforms:["facebook","instagram"],destinations:[
         {platform:"facebook",account:"WIFIGATE.io",publishingEnabled:true,mediaTypes:["image/jpeg","image/png","video/mp4"],photoLimit:10},
-        {platform:"instagram",account:"@wifigate.io",publishingEnabled:false,mediaTypes:["image/jpeg","image/png","video/mp4"]}],delivery:{mode:"live",platforms:["facebook"]}};
+        {platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"]}],delivery:{mode:"live",platforms:["facebook","instagram"]}};
     else if(path.endsWith("/accounts/meta")) json={status:"connected",version:1};
+    else if(path.endsWith("/accounts/meta/verify")) json={status:"connected",version:2,facebookPublishingReady:true};
     else if(req.method()==="PUT") json={uploadId:path.split("/").at(-1)};
     else if(req.method()==="POST"){writes.push(req.postDataJSON());json={post:{id:"fixture",targets:[]}};}
     else json={items:[],nextCursor:null};
     await route.fulfill({headers,json});
   });
   await page.goto(origin+"/dashboard/social-media/?lang=he");
-  await page.locator('label:has(input[value="instagram"])').click();
+  await page.getByText(/הרשאת הפרסום בדף טרם אומתה/).waitFor();
+  const save=page.getByRole("button",{name:"אישור ושמירת הפוסט"});
+  await save.waitFor();
   const approve=page.getByRole("button",{name:"אישור ופרסום ליעדים שנבחרו"});
+  const facebook=page.locator('label:has(input[value="facebook"])');
+  await facebook.click();
+  await approve.waitFor();
+  await facebook.click();
+  await page.locator('label:has(input[value="instagram"])').click();
+  await save.waitFor();
+  await page.getByRole("button",{name:"בדיקת חיבור Meta"}).click();
   await approve.waitFor();
   const file=page.locator("#social-file");
   await file.setInputFiles({name:"large.png",mimeType:"image/png",buffer:Buffer.alloc(11)});

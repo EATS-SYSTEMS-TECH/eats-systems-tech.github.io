@@ -1,5 +1,5 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, socialMediaAvailability, uploadSocialMedia } from "./api/index.js?v=20261222ytupload1";
-import { mountSocialHistory } from "./social-history.js?v=20261222ig2";
+import { mountSocialHistory } from "./social-history.js?v=20261223fb1";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -9,7 +9,7 @@ import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
-import { mountMetaConnection } from "./social-meta.js?v=20261223oauth1";
+import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -34,7 +34,7 @@ let sending = false;
 let generation = 0;
 let historyView;
 let youtubeStatus;
-let metaStatus;
+let metaConnection;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
 const videoPrivacy = byId("social-video-privacy");
@@ -107,7 +107,11 @@ function showDestinationReadiness(platforms, simulation) {
     else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
-    else if (["facebook", "instagram"].includes(platform) && access?.metaConnectionEnabled) reason = metaStatus === "connected"
+    else if (platform === "facebook" && metaConnection?.status === "connected" && metaConnection.facebookPublishingReady !== true) {
+      reason = destination?.publishingEnabled
+        ? copy("הרשאת הפרסום בדף טרם אומתה. אפשר לשמור את הפוסט להכנה.", "Page publishing permission is unverified. You can save the post for staging.")
+        : copy("הפרסום בדף כבוי.", "Page publishing is off.");
+    } else if (["facebook", "instagram"].includes(platform) && access?.metaConnectionEnabled) reason = metaConnection?.status === "connected"
       ? destination?.publishingEnabled
         ? platform === "facebook"
           ? copy("ניתן לפרסם JPEG או PNG עד 10MB, או סרטון MP4 אנכי כ־Reel בדף.", "Publish a JPEG or PNG up to 10 MB, or a vertical MP4 as a Page Reel.")
@@ -126,8 +130,13 @@ function showDestinationReadiness(platforms, simulation) {
 }
 
 function canSendLive(platforms) {
-  return access?.delivery?.mode === "live" && platforms.length > 0 &&
-    platforms.every(p => (p === "youtube" ? youtubeStatus === "connected" : ["facebook","instagram"].includes(p) && metaStatus === "connected") && access.destinations?.some(d => d.platform === p && d.publishingEnabled));
+  if (access?.delivery?.mode !== "live" || !platforms.length) return false;
+  return platforms.every(platform => {
+    if (!access.destinations?.some(d => d.platform === platform && d.publishingEnabled)) return false;
+    if (platform === "youtube") return youtubeStatus === "connected";
+    if (metaConnection?.status !== "connected") return false;
+    return platform === "instagram" || (platform === "facebook" && metaConnection.facebookPublishingReady === true);
+  });
 }
 
 function requiresLiveCaption(platforms) {
@@ -309,7 +318,7 @@ initializeSiteAuth(async (identity) => {
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
   youtubeStatus = undefined;
-  metaStatus = undefined;
+  metaConnection = undefined;
   historyView?.dispose();
   historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
@@ -342,8 +351,8 @@ initializeSiteAuth(async (identity) => {
     byId("tiktok-availability").hidden = simulation && result.delivery.platforms.includes("tiktok");
     const youtubeDestination = result.destinations?.find(d => d.platform === "youtube");
     if (result.metaConnectionEnabled) mountMetaConnection(byId("social-meta-connection"), user, copy, state => {
-      if (ticket === generation) { metaStatus = state; updateForm(); }
-    }, result.destinations?.some(d=>["facebook","instagram"].includes(d.platform) && d.publishingEnabled));
+      if (ticket === generation) { metaConnection = state; updateForm(); }
+    }, result.destinations);
     for (const option of videoPrivacy.options) {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
