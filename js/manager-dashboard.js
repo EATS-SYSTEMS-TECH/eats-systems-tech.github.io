@@ -23,7 +23,7 @@ import {
 import { attachPopover } from "./popover.js";
 import { accessNoteContent } from "./manager-access-note.js";
 import { createSystemIcon } from "./wifigate-system-icons.js";
-import { isRollerShutter, rollerShutterAppOnlyText } from "./wifigate-objects.js";
+import { isRollerShutter, rollerShutterAppOnlyText, rollerShutterSides } from "./wifigate-objects.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { createManagerGateActionDialog } from "./manager-gate-action-dialog.js";
 import { placeManagerActions } from "./manager-action-layout.js";
@@ -2765,8 +2765,8 @@ export function createManagerDashboard({
   // rest of the remote workspace (history, settings, network) stays.
   function rollerShutterGate(gate) {
     return isRollerShutter(currentSystem) ||
-      [...systems, ...managerExampleSystems].some((system) =>
-        isRollerShutter(system) && Array.isArray(system.systemIds) && system.systemIds.includes(gate));
+      [currentSystem, ...systems, ...managerExampleSystems].some((system) =>
+        rollerShutterSides(system).includes(gate));
   }
   async function openGateAction() {
     if (rollerShutterGate(currentGate)) {

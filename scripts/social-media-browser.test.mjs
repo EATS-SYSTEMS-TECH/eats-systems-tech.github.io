@@ -78,9 +78,16 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.match(await approve.innerText(), /אישור ושמירת הפוסט/);
   const readiness = page.locator("#social-brand-accounts li");
   assert.equal(await readiness.count(), 3);
-  assert.match(await readiness.filter({hasText:"YouTube"}).innerText(), /@WIFIGATE.*טרם הופעל/);
+  assert.match(await readiness.filter({hasText:"YouTube"}).innerText(), /@WIFIGATE.*טרם הופעל/s);
   const platforms = page.getByRole("checkbox");
-  assert.equal(await platforms.count(), 4);
+  assert.equal(await platforms.count(), 7);
+  for (const name of ["LinkedIn", "Threads", "X"]) {
+    const channel = page.getByRole("checkbox", { name, exact: true });
+    assert.equal(await channel.isDisabled(), true);
+    assert.equal(await channel.isChecked(), false);
+  }
+  assert.equal(await page.locator("#social-time").isHidden(), true);
+  assert.equal(await page.locator("#social-agenda").isHidden(), true);
   assert.equal(await page.locator("#social-platforms input:checked").count(), 3);
   assert.equal(await page.getByRole("checkbox", { name: "TikTok" }).isDisabled(), true);
   await page.locator("#social-caption").fill("Reset me");
@@ -110,7 +117,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.equal(await approve.isDisabled(), true);
   await page.getByText("Instagram", { exact: true }).click();
   assert.equal(await readiness.count(), 1);
-  assert.match(await readiness.innerText(), /Instagram @wifigate.io.*Meta/);
+  assert.match(await readiness.innerText(), /Instagram @wifigate.io.*Meta/s);
   await page.getByLabel("טקסט לפרסום (רשות)").fill("");
   assert.equal(await approve.isEnabled(), true);
   await approve.click();

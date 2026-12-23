@@ -9,6 +9,18 @@ export const isRollerShutter = (system) =>
   system?.type === "dual-control" &&
   system?.category === ROLLER_SHUTTER_CATEGORY;
 
+// A Roller Shutter exported only as part of a Group has no system of its own:
+// its two sides are listed in the Group's structure or in a nested Group's.
+export const rollerShutterSides = (system) => {
+  if (isRollerShutter(system)) return Array.isArray(system.systemIds) ? system.systemIds : [];
+  const list = (value) => Array.isArray(value) ? value : [];
+  const structure = system?.type === "group" ? system.structure : null;
+  return [structure, ...list(structure?.groups)]
+    .flatMap((part) => list(part?.duals))
+    .filter((dual) => dual?.category === ROLLER_SHUTTER_CATEGORY)
+    .flatMap((dual) => list(dual.gates));
+};
+
 export const rollerShutterLabel = (language = "en") =>
   language === "he" ? "תריס חשמלי" : "Roller Shutter";
 

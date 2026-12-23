@@ -333,3 +333,24 @@ test("a Roller Shutter, or a Gate that is one of its sides, has no remote Open b
     });
   }
 });
+
+test("a Roller Shutter exported only inside a Group has no remote Open on its sides", async t => {
+  const { origin, browser } = await startSite(t);
+  const gates = ["DEMO-24981", "DEMO-24982"];
+  const dual = category => ({ id: "local-dual", gates, ...(category ? { category } : {}) });
+  const empty = { direct: [], duals: [], groups: [] };
+  for (const [name, structure, locked] of [
+    ["direct", { ...empty, duals: [dual("ROLLER_SHUTTER")] }, true],
+    ["nested", { ...empty, groups: [{ id: "floor", gates: [], duals: [dual("ROLLER_SHUTTER")] }] }, true],
+    ["ordinary Dual Control", { ...empty, duals: [dual()] }, false],
+  ]) await t.test(name, async t => {
+    const real = { type: "group", category: undefined, name: "Building", systemIds: gates, structure };
+    const { page, errors } = await fixture(t, browser, origin, { language: "en", width: 1440, type: "group", real });
+    await page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system").getByRole("button", { name: "Open workspace", exact: true }).click();
+    await ready(page);
+    const content = page.locator("#manager-content");
+    assert.equal(await content.getByRole("button", { name: "Open gate", exact: true }).count(), locked ? 0 : 1);
+    assert.equal(await content.locator("[data-roller-shutter-app-only]").count(), locked ? 1 : 0);
+    assert.deepEqual(errors, []);
+  });
+});

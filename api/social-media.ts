@@ -1,4 +1,5 @@
 import { authenticatedRequest, profileApi, type FirebaseUser } from "./api.js";
+import type { AxiosProgressEvent } from "axios";
 
 const base = "/api/v1/social-media";
 type DeliveryMode = "simulation" | "live";
@@ -8,13 +9,16 @@ export function socialMediaAvailability(user: FirebaseUser) {
     stagingEnabled: boolean;
     publishingEnabled: boolean;
     uploadLimit: number;
+    resumableUploadsEnabled?: boolean;
+    directUploadThreshold?: number;
     captionLimit: number;
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
-    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; photoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; photoLimit?: number; videoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     metaConnectionEnabled?: boolean;
+    schedulingEnabled?: boolean;
     postHistoryEnabled?: boolean;
     delivery?: {mode: DeliveryMode; platforms: string[]};
   }>(profileApi, user, { method: "GET", url: base + "/availability" });
@@ -51,18 +55,33 @@ export function changeMetaConnection(user: FirebaseUser, action: "connect" | "ve
   });
 }
 
-export function uploadSocialMedia(user: FirebaseUser, id: string, file: File) {
+export function startResumableSocialUpload(user: FirebaseUser, id: string, size: number) {
+  return authenticatedRequest<{ uploadUrl: string }>(profileApi, user, {
+    method: "POST",
+    url: base + "/uploads/" + encodeURIComponent(id) + "/resumable",
+    data: { mediaType: "video/mp4", size },
+  });
+}
+
+export function uploadSocialMedia(
+  user: FirebaseUser,
+  id: string,
+  file: File,
+  transfer?: { signal: AbortSignal; onUploadProgress: (event: AxiosProgressEvent) => void },
+) {
   return authenticatedRequest<{ uploadId: string }>(profileApi, user, {
     method: "PUT",
     url: base + "/uploads/" + encodeURIComponent(id),
     headers: { "Content-Type": file.type },
     data: file,
+    signal: transfer?.signal,
+    onUploadProgress: transfer?.onUploadProgress,
     timeout: 90_000,
   });
 }
 
 export type YoutubeDetails = { title: string; privacy: "private" | "unlisted" | "public" };
-type PostSummary = { id: string; caption: string; mediaType: string; mediaSize?: number; approvedAt: string | null; platforms: string[] };
+type PostSummary = { id: string; caption: string; mediaType: string; mediaSize?: number; approvedAt: string | null; platforms: string[]; scheduledAt?: string | null; timeZone?: string; scheduleStatus?: ScheduleStatus };
 type PostTarget = {
   assetId?: string;
   platform: string;
@@ -72,11 +91,40 @@ type PostTarget = {
   deliveryMode?: DeliveryMode;
   attempt?: number;
   receipt?: string | null;
+  publishedExternally?: true;
+  permalink?: string;
   checkAfter?: string | null;
   reason?: "rate_limited" | "needs_reconnect" | "incompatible_media" | "video_rejected" | "visibility_mismatch" | "session_expired" | null;
   retryAt?: string | null;
 };
 type DetailedPost = { post: PostSummary & { targets: PostTarget[] } };
+
+type ScheduleStatus = "scheduled" | "dispatching" | "completed" | "needs_attention";
+type Schedule = Pick<PostSummary, "id" | "platforms" | "caption"> & {
+  scheduledAt: string;
+  timeZone: string;
+  status: ScheduleStatus;
+};
+
+export function socialSchedules(user: FirebaseUser, from: string, to: string) {
+  return authenticatedRequest<{ items: Schedule[] }>(profileApi, user, {
+    method: "GET", url: base + "/schedules", params: { from, to },
+  });
+}
+
+export function scheduleSocialPost(user: FirebaseUser, id: string, platforms: string[], scheduledAt: string, expectedScheduledAt?: string) {
+  return authenticatedRequest<DetailedPost>(profileApi, user, {
+    method: "POST", url: base + "/posts/" + encodeURIComponent(id) + "/schedule",
+    data: { mode: "live", platforms, scheduledAt, timeZone: "Asia/Jerusalem", expectedScheduledAt },
+  });
+}
+
+export function cancelSocialSchedule(user: FirebaseUser, id: string, expectedScheduledAt: string) {
+  return authenticatedRequest<DetailedPost>(profileApi, user, {
+    method: "DELETE", url: base + "/posts/" + encodeURIComponent(id) + "/schedule",
+    data: { expectedScheduledAt },
+  });
+}
 
 export function dispatchSocialPost(
   user: FirebaseUser,

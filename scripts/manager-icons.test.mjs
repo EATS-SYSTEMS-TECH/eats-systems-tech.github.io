@@ -45,3 +45,20 @@ test("a Roller Shutter is named and drawn by its category, never by its icon", a
   assert.equal(systemKindLabel({ type: "dual-control" }, "en", labels), "Dual Control");
   assert.equal(systemKindLabel({ type: "group", category: "ROLLER_SHUTTER" }, "en", labels), "Group");
 });
+
+test("the sides of a Roller Shutter are found on its own system, in a Group and in a nested Group", async () => {
+  const { rollerShutterSides } = await import("../js/wifigate-objects.js");
+  const dual = (gates, category) => ({ id: gates.join(), gates, ...(category ? { category } : {}) });
+  assert.deepEqual(rollerShutterSides({ type: "dual-control", category: "ROLLER_SHUTTER", systemIds: ["1", "2"] }), ["1", "2"]);
+  assert.deepEqual(rollerShutterSides({
+    type: "group", systemIds: ["1", "2", "3", "4", "5", "6", "7"],
+    structure: {
+      direct: ["1"],
+      duals: [dual(["2", "3"], "ROLLER_SHUTTER")],
+      groups: [{ id: "g", gates: [], duals: [dual(["4", "5"], "ROLLER_SHUTTER"), dual(["6", "7"])] }],
+    },
+  }), ["2", "3", "4", "5"]);
+  for (const system of [null, undefined, {}, { type: "group" }, { type: "group", structure: { duals: "x", groups: [null] } },
+    { type: "gate", structure: { duals: [dual(["1", "2"], "ROLLER_SHUTTER")] } }, { type: "dual-control", systemIds: ["1", "2"] }])
+    assert.deepEqual(rollerShutterSides(system), []);
+});

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.gstatic.com/firebasejs/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://accounts.google.com/gsi/ https://api.wifigate.io https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; img-src 'self' data: blob:; media-src blob:; style-src 'self' https://accounts.google.com/gsi/style 'unsafe-inline'; frame-src https://accounts.google.com/gsi/ https://eats-wifigate.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client https://www.gstatic.com/firebasejs/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://storage.googleapis.com https://accounts.google.com/gsi/ https://api.wifigate.io https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; img-src 'self' data: blob:; media-src blob:; style-src 'self' https://accounts.google.com/gsi/style 'unsafe-inline'; frame-src https://accounts.google.com/gsi/ https://eats-wifigate.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Social Media | WIFIGATE</title>
     <!-- social loader head -->
     <style id="social-loading-styles">
@@ -248,8 +248,8 @@
     <link rel="stylesheet" href="/css/platform.css?v=20261217langnames1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261216avatar1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-social-style />
-    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261222posts1" media="print" data-social-style />
-    <script type="module" src="/js/social-media.js?v=20261223fb1"></script>
+    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261224composer1" media="print" data-social-style />
+    <script type="module" src="/js/social-media.js?v=20261224composer2"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
@@ -332,77 +332,160 @@
           <svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a3 3 0 0 1-3 3h-2l-3 3v-3h-1a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3z"/><path d="M5 9a3 3 0 0 0-2 3v4a3 3 0 0 0 3 3h1v2l3-2h2"/></svg>
           <h1 id="social-title">Social Media</h1>
         </div>
-        <p id="social-status" role="status" aria-live="polite">Checking access…</p>
+        <div id="social-access-status">
+          <p id="social-status" role="status" aria-live="polite" aria-atomic="true">Checking access…</p>
+        </div>
         <form id="social-form" hidden>
-          <p id="social-mode">Approval saves the post. Social publishing is pending platform approval.</p>
-          <div id="social-youtube-connection" class="youtube-connection"></div>
-          <div id="social-meta-connection" class="youtube-connection"></div>
           <fieldset id="social-platforms" hidden aria-describedby="platforms-help">
-            <legend id="platforms-label">Select publishing platforms:</legend>
-            <p id="platforms-help">Choose the social networks for this post.</p>
-            <div class="platform-options" dir="ltr">
-              <label class="platform-chip" dir="ltr">
-                <input type="checkbox" name="platform" value="youtube" data-brand-account="@WIFIGATE" checked />
+            <legend id="platforms-label">Publishing platforms</legend>
+            <p id="platforms-help"></p>
+            <div class="platform-options">
+              <label class="platform-chip">
+                <input type="checkbox" value="youtube" name="platform" checked data-brand-account="@WIFIGATE" aria-labelledby="channel-youtube" aria-describedby="availability-youtube" />
                 <svg class="platform-logo youtube" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1C2 9.1 2 12 2 12s0 2.9.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.4-1.9.4-4.8.4-4.8s0-2.9-.4-4.8ZM10 15.4V8.6l6 3.4-6 3.4Z"/></svg>
-                <span>YouTube</span><span class="chip-check" aria-hidden="true"></span>
+                <span id="channel-youtube" class="platform-name" dir="ltr" translate="no">YouTube</span>
+                <span id="availability-youtube" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
               </label>
-              <label class="platform-chip" dir="ltr">
-                <input type="checkbox" name="platform" value="facebook" data-brand-account="WIFIGATE.io" checked />
+              <label class="platform-chip">
+                <input type="checkbox" value="facebook" name="platform" checked data-brand-account="WIFIGATE.io" aria-labelledby="channel-facebook" aria-describedby="availability-facebook" />
                 <svg class="platform-logo facebook" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.7.3-1 1-1Z"/></svg>
-                <span>Facebook</span><span class="chip-check" aria-hidden="true"></span>
+                <span id="channel-facebook" class="platform-name" dir="ltr" translate="no">Facebook</span>
+                <span id="availability-facebook" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
               </label>
-              <label class="platform-chip" dir="ltr">
-                <input type="checkbox" name="platform" value="instagram" data-brand-account="@wifigate.io" checked />
+              <label class="platform-chip">
+                <input type="checkbox" value="instagram" name="platform" checked data-brand-account="@wifigate.io" aria-labelledby="channel-instagram" aria-describedby="availability-instagram" />
                 <svg class="platform-logo instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect rx="5" height="18" width="18" y="3" x="3"/><circle r="4" cy="12" cx="12"/><circle stroke="none" fill="#fff" r="1" cy="6.5" cx="17.5"/></svg>
-                <span>Instagram</span><span class="chip-check" aria-hidden="true"></span>
+                <span id="channel-instagram" class="platform-name" dir="ltr" translate="no">Instagram</span>
+                <span id="availability-instagram" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
               </label>
-              <label class="platform-chip" dir="ltr">
-                <input type="checkbox" name="platform" value="tiktok" data-brand-account="@wifigate.io" disabled aria-describedby="tiktok-availability" />
+              <label class="platform-chip">
+                <input type="checkbox" value="tiktok" name="platform" disabled data-brand-account="@wifigate.io" aria-labelledby="channel-tiktok" aria-describedby="availability-tiktok tiktok-availability" />
                 <svg class="platform-logo tiktok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-                <span>TikTok</span><span class="chip-check" aria-hidden="true"></span>
+                <span id="channel-tiktok" class="platform-name" dir="ltr" translate="no">TikTok</span>
+                <span id="availability-tiktok" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
+              </label>
+              <label class="platform-chip">
+                <input type="checkbox" value="linkedin" data-display-only disabled data-brand-account="WIFIGATE" aria-labelledby="channel-linkedin" aria-describedby="availability-linkedin" />
+                <svg class="platform-logo linkedin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 8.8H3.1V21h3.8V8.8ZM5 3a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 3Zm16 10.9c0-3.3-1.8-5.4-4.6-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.5V21h3.8v-6.1c0-1.6.3-3.1 2.2-3.1 1.9 0 1.9 1.8 1.9 3.2v6H21v-7.1Z"/></svg>
+                <span id="channel-linkedin" class="platform-name" dir="ltr" translate="no">LinkedIn</span>
+                <span id="availability-linkedin" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
+              </label>
+              <label class="platform-chip">
+                <input type="checkbox" value="threads" data-display-only disabled data-brand-account="@wifigate.io" aria-labelledby="channel-threads" aria-describedby="availability-threads" />
+                <svg class="platform-logo threads" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+                <span id="channel-threads" class="platform-name" dir="ltr" translate="no">Threads</span>
+                <span id="availability-threads" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
+              </label>
+              <label class="platform-chip">
+                <input type="checkbox" value="x" data-display-only disabled data-brand-account="@wifigate_io" aria-labelledby="channel-x" aria-describedby="availability-x" />
+                <svg class="platform-logo x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span id="channel-x" class="platform-name" dir="ltr" translate="no">X</span>
+                <span id="availability-x" class="platform-state"></span>
+                <span class="chip-check" aria-hidden="true"></span>
               </label>
             </div>
-            <ul id="social-brand-accounts" hidden></ul>
-            <p id="tiktok-availability">TikTok (@wifigate.io) is awaiting approval for a supported upload workflow.</p>
+            <p id="tiktok-availability" class="social-sr"></p>
           </fieldset>
-          <div class="caption-field">
-            <div class="caption-header">
-              <label for="social-caption"><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M8.7 9h.2m6.2 0h.2"/></svg><span id="social-caption-label">Post text</span></label>
-              <span id="social-count" dir="ltr">0 / 2,200</span>
+          <div class="social-editor">
+            <div class="post-fields">
+              <div class="caption-field">
+                <div class="caption-header">
+                  <label for="social-caption"><span id="social-caption-label">Post text</span></label>
+                  <span id="social-count" dir="ltr">0 / 2,200</span>
+                </div>
+                <div class="caption-editor">
+                  <textarea id="social-caption" required rows="5" dir="auto" aria-describedby="social-count" placeholder="Write your post here…"></textarea>
+                </div>
+              </div>
+              <fieldset id="social-video-options" hidden>
+                <legend>YouTube</legend>
+                <label><span id="social-video-title-label">Video title</span><input type="text" id="social-video-title" maxlength="100" /></label>
+                <label><span id="social-video-privacy-label">Visibility</span><select id="social-video-privacy">
+                  <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
+                </select></label>
+              </fieldset>
+              <div class="destination-summary">
+                <h2 id="social-review-title">Selected accounts</h2>
+                <ul id="social-brand-accounts" hidden></ul>
+                <p id="social-empty-selection" hidden></p>
+              </div>
             </div>
-            <div class="caption-editor">
-              <textarea id="social-caption" required rows="4" aria-describedby="social-count" placeholder="Write your post here…"></textarea>
-              <svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M8.7 9h.2m6.2 0h.2"/></svg>
+            <div class="media-field">
+              <div class="media-heading">
+                <h2 id="social-media-label">Media</h2>
+                <div id="media-actions" hidden>
+                  <button id="social-remove" type="button"><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg><span></span></button>
+                </div>
+              </div>
+              <div id="media-surface">
+                <div id="social-preview" hidden></div>
+                <label id="social-drop" class="social-drop" for="social-file">
+                  <input id="social-file" type="file" required aria-labelledby="social-choose" aria-describedby="social-limits" />
+                  <svg class="social-icon cloud-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17H6a4.5 4.5 0 0 1-.6-9 6.5 6.5 0 0 1 12.6-.9A5 5 0 0 1 18 17h-1"/><path d="M12 21V10m-4 4 4-4 4 4"/></svg>
+                  <strong id="social-file-label">Drop media here or click to upload</strong>
+                  <span class="file-pill"><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V3m-4 4 4-4 4 4M4 15v5h16v-5"/></svg><span id="social-choose">Choose file</span></span>
+                  <span id="social-limits"></span>
+                </label>
+              </div>
+              <div id="media-info" hidden>
+                <div class="media-description">
+                  <bdi id="media-name"></bdi>
+                  <bdi id="media-facts" dir="ltr"></bdi>
+                </div>
+                <p id="media-warning" role="status" hidden></p>
+                <div id="transfer" hidden>
+                  <span id="transfer-label" role="status"></span>
+                  <bdi id="transfer-amount" dir="ltr"></bdi>
+                  <progress id="transfer-bar" aria-labelledby="transfer-label"></progress>
+                </div>
+              </div>
+              <p id="social-format-note" role="status" hidden></p>
+              <a id="social-channels-link" href="/he/social-media/" hreflang="he" target="_blank" rel="noopener noreferrer"><span></span><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 18 6M8 6h10v10"/></svg></a>
             </div>
           </div>
-          <label id="social-drop" class="social-drop" for="social-file">
-            <input id="social-file" type="file" required aria-labelledby="social-choose" aria-describedby="social-limits" />
-            <svg class="social-icon cloud-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17H6a4.5 4.5 0 0 1-.6-9 6.5 6.5 0 0 1 12.6-.9A5 5 0 0 1 18 17h-1"/><path d="M12 21V10m-4 4 4-4 4 4"/></svg>
-            <strong id="social-file-label">Drop media here or click to upload</strong>
-            <span class="file-pill"><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V3m-4 4 4-4 4 4M4 15v5h16v-5"/></svg><span id="social-choose">Choose file</span></span>
-            <span id="social-limits"></span>
-          </label>
-          <p><a id="social-channels-link" href="/he/social-media/" hreflang="he" target="_blank" rel="noopener">WIFIGATE social channels (opens in a new tab)</a></p>
-          <div id="social-preview"></div>
-          <p id="social-format-note" role="status" hidden></p>
-          <fieldset id="social-video-options" hidden>
-            <legend>YouTube</legend>
-            <label><span id="social-video-title-label">Video title</span><input type="text" id="social-video-title" maxlength="100" /></label>
-            <label><span id="social-video-privacy-label">Visibility</span><select id="social-video-privacy">
-              <option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option>
-            </select></label>
+          <fieldset id="social-time" hidden>
+            <legend id="social-time-label">Publication time</legend>
+            <div class="publication-controls">
+              <div class="time-picker">
+                <label><input name="when" type="radio" value="now" checked /><span id="social-now">Now</span></label>
+                <label><input name="when" type="radio" value="later" /><span id="social-later">Schedule</span></label>
+              </div>
+              <div id="publish-at" class="date-fields" hidden>
+                <label><span id="schedule-day-label">Date</span><input id="schedule-day" type="date" aria-describedby="schedule-zone schedule-warning" /></label>
+                <label><span id="schedule-hour-label">Time</span><input id="schedule-hour" type="time" aria-describedby="schedule-zone schedule-warning" /></label>
+                <span id="schedule-zone" dir="ltr">Asia/Jerusalem</span>
+              </div>
+            </div>
+            <p id="schedule-warning" role="status" hidden></p>
           </fieldset>
-          <div class="social-actions">
-            <button id="social-approve" type="submit" disabled><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 3-7 18-4-8-8-4 19-6Zm-11 10L21 3"/></svg><span id="approve-label">Approve and save post</span></button>
-            <button id="social-cancel" type="button">Cancel</button>
+          <div class="social-confirm">
+            <div class="confirmation-copy">
+              <p id="social-mode"></p>
+              <div id="social-feedback"></div>
+            </div>
+            <div class="social-actions">
+              <button id="social-approve" type="submit" disabled><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 3-7 18-4-8-8-4 19-6Zm-11 10L21 3"/></svg><span id="approve-label">Approve and save post</span></button>
+              <button id="social-cancel" type="button">Cancel</button>
+            </div>
           </div>
         </form>
+        <section id="social-agenda" hidden aria-labelledby="agenda-title"></section>
+        <div class="social-connections" hidden>
+          <div id="social-youtube-connection" class="youtube-connection"></div>
+          <div id="social-meta-connection" class="youtube-connection"></div>
+        </div>
         <section id="social-history" hidden aria-labelledby="social-history-title">
           <h2 id="social-history-title">My approved posts</h2>
           <p role="status" data-history-status></p>
+          <div data-history-detail aria-live="polite"></div>
           <ul data-history-list></ul>
           <button type="button" data-history-more hidden>More posts</button>
-          <div data-history-detail aria-live="polite"></div>
         </section>
       </main>
       </div>
