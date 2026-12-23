@@ -231,11 +231,15 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   }));
   await context.route("https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture", route => route.fulfill({
     contentType: "application/javascript", body: `
-      window.simulateMetaConsent = (callback, options) => {
-        if (options.response_type === "code" && options.config_id === "22") {
+      window.simulateMetaConsent = async (callback, options) => {
+        const config = await fetch("https://connect.facebook.net/app_config/json/11/");
+        if (config.ok && options.response_type === "code" && options.config_id === "22") {
           callback({ authResponse: { code: "fixture-code" } });
         }
       };`,
+  }));
+  await context.route("https://connect.facebook.net/app_config/json/11/", route => route.fulfill({
+    headers: { "access-control-allow-origin": "*" }, json: {},
   }));
   await context.route("**/api/v1/social-media/**", async route => {
     const req = route.request();
