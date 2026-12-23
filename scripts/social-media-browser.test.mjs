@@ -219,25 +219,28 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   const writes = [];
   await context.route("https://connect.facebook.net/en_US/sdk.js", route => route.fulfill({
     contentType: "application/javascript", body: `
+      window.FB = { init() {}, login() {} };
+      const bundle = document.createElement("script");
+      bundle.src = "https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture";
+      document.head.append(bundle);`,
+  }));
+  const bundleRequested = Promise.withResolvers();
+  const releaseBundle = Promise.withResolvers();
+  await context.route("https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture", async route => {
+    bundleRequested.resolve();
+    await releaseBundle.promise;
+    await route.fulfill({ contentType: "application/javascript", body: `
       window.FB = {
         init() {},
-        login(callback, options) {
-          const bundle = document.createElement("script");
-          bundle.src = "https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture";
-          bundle.onload = () => window.simulateMetaConsent(callback, options);
-          document.head.append(bundle);
+        async login(callback, options) {
+          const config = await fetch("https://connect.facebook.net/app_config/json/11/");
+          if (config.ok && options.response_type === "code" && options.config_id === "22") {
+            callback({ authResponse: { code: "fixture-code" } });
+          }
         }
-      };`,
-  }));
-  await context.route("https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture", route => route.fulfill({
-    contentType: "application/javascript", body: `
-      window.simulateMetaConsent = async (callback, options) => {
-        const config = await fetch("https://connect.facebook.net/app_config/json/11/");
-        if (config.ok && options.response_type === "code" && options.config_id === "22") {
-          callback({ authResponse: { code: "fixture-code" } });
-        }
-      };`,
-  }));
+      };
+      window.fbAsyncInit?.();` });
+  });
   await context.route("https://connect.facebook.net/app_config/json/11/", route => route.fulfill({
     headers: { "access-control-allow-origin": "*" }, json: {},
   }));
@@ -253,7 +256,14 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   });
   await page.goto(origin+"/dashboard/social-media/?lang=he");
   await page.getByRole("button",{name:"חיבור עם Meta"}).click();
-  await page.getByRole("button",{name:"המשך ל־Meta"}).click();
+  const consent = page.getByRole("button",{name:"המשך ל־Meta"});
+  try {
+    await bundleRequested.promise;
+    assert.equal(await consent.count(), 0, "Meta consent must wait for the full SDK");
+  } finally {
+    releaseBundle.resolve();
+  }
+  await consent.click();
   await page.getByText("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.").waitFor();
   await page.getByRole("button",{name:"בדיקת חיבור Meta"}).click();
   await page.getByRole("button",{name:"ניתוק Meta מהדשבורד"}).click();

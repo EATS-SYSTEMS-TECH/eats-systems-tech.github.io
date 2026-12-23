@@ -1,7 +1,7 @@
 import { getMetaConnection, changeMetaConnection } from "./api/index.js?v=20261222meta1";
 
 let library;
-function loadFacebook() {
+async function loadFacebook() {
   if (!library) {
     library = new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -11,12 +11,20 @@ function loadFacebook() {
         script.remove();
         reject(new Error("Meta SDK unavailable"));
       }
-      script.onload = () => window.FB?.login ? resolve(window.FB) : failed();
+      // The bootstrap exposes a temporary FB object before the full SDK is ready.
+      window.fbAsyncInit = () => window.FB?.login ? resolve(window.FB) : failed();
       script.onerror = failed;
       document.head.append(script);
     });
   }
-  return library;
+  let timeout;
+  try {
+    return await Promise.race([library, new Promise((_, reject) => {
+      timeout = setTimeout(() => reject(new Error("Meta SDK timed out")), 15000);
+    })]);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 export function mountMetaConnection(container, user, copy, onState, publishingEnabled = false) {
