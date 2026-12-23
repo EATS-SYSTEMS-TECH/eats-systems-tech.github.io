@@ -18,6 +18,7 @@ export function socialMediaAvailability(user: FirebaseUser) {
     destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; photoLimit?: number; videoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     metaConnectionEnabled?: boolean;
+    linkedinConnectionEnabled?: boolean;
     schedulingEnabled?: boolean;
     postHistoryEnabled?: boolean;
     delivery?: {mode: DeliveryMode; platforms: string[]};
@@ -51,6 +52,25 @@ export function getMetaConnection(user: FirebaseUser) {
 export function changeMetaConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
   return authenticatedRequest<MetaConnection>(profileApi, user, {
     url: action === "disconnect" ? metaAccountPath : metaAccountPath + "/" + action,
+    method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
+  });
+}
+
+export type LinkedInConnection = Pick<YoutubeConnection, "status" | "version" | "verifiedAt"> & {
+  account: "WIFIGATE";
+  expiresAt: string | null;
+};
+const linkedinAccountPath = "/api/v1/social-media/accounts/linkedin";
+
+export function getLinkedInConnection(user: FirebaseUser) {
+  return authenticatedRequest<LinkedInConnection & {clientId: string; redirectUri: string; scopes: string[]}>(profileApi, user, {
+    method: "GET", url: linkedinAccountPath,
+  });
+}
+
+export function changeLinkedInConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
+  return authenticatedRequest<LinkedInConnection>(profileApi, user, {
+    url: action === "disconnect" ? linkedinAccountPath : linkedinAccountPath + "/" + action,
     method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
   });
 }

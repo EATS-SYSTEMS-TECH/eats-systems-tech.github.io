@@ -188,8 +188,7 @@ body[data-product="social-media"] .platform-shell { padding: 0; }
 .agenda-day article small { margin-inline-start: .7rem; font-weight: 700; }
 #main-content .agenda-day p { font-size: .9rem; margin-block-start: .45rem; }
 .agenda-actions { margin-block-start: .6rem; flex-wrap: wrap; }
-.social-connections { gap: 1rem; }
-.social-connections:has(.youtube-connection:empty) { grid-template-columns: 1fr; }
+.social-connections { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .youtube-connection section { height: 100%; padding: 1.05rem; border: 1px solid var(--social-line); border-radius: 13px; }
 .youtube-connection section > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .85rem; }
 #main-content .youtube-connection p { font-size: .88rem; margin-block-start: .3rem; }

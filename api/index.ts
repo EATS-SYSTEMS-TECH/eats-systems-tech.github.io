@@ -15,6 +15,7 @@ export {
 } from "./auth/approve-email.js";
 export { profileApi } from "./api.js";
 export { startResumableSocialUpload, socialSchedules, scheduleSocialPost, cancelSocialSchedule } from "./social-media.js";
+export { getLinkedInConnection, changeLinkedInConnection } from "./social-media.js";
 export { socialMediaAvailability, uploadSocialMedia, approveSocialMedia, getYoutubeConnection, changeYoutubeConnection, getMetaConnection, changeMetaConnection, recentSocialPosts, getSocialPost, dispatchSocialPost, actOnSocialTarget } from "./social-media.js";
 export { portalRequest, portalExport } from "./host/portal-request.js";
 export {

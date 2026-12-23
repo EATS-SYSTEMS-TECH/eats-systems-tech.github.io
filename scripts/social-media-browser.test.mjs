@@ -301,6 +301,86 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/connect",{version:1,code:"renewed-code"}],["POST",path+"/verify",{version:2}],["DELETE",path,{version:3}]]);
 });
 
+test("LinkedIn Page consent is versioned, scoped to the organization and never selects or dispatches a post", async t => {
+  const {origin,browser} = await startSite(t);
+  const {page,context} = await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true,mobile:true});
+  const site = "https://wifigate.io";
+  const redirectUri = site + "/dashboard/social-media/linkedin-callback/";
+  const scopes = ["w_organization_social","r_organization_social","rw_organization_admin"];
+  const writes = [];
+  const path = "/api/v1/social-media/accounts/linkedin";
+  let version = 0;
+  let account = "WIFIGATE";
+  // Both origins are intercepted. Only the local static site and fixtures are used.
+  await context.route(site + "/**", async route => {
+    const url = new URL(route.request().url());
+    await route.fulfill({response:await context.request.get(origin + url.pathname + url.search)});
+  });
+  await context.route("https://www.linkedin.com/**", route => route.fulfill({
+    headers:{"cross-origin-opener-policy":"same-origin"},
+    contentType:"text/html",body:"<title>Simulated consent</title>",
+  }));
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    const target = new URL(req.url()).pathname;
+    const headers = {"access-control-allow-origin":"*","access-control-allow-methods":"GET, POST, DELETE, OPTIONS","access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if (req.method() === "OPTIONS") return route.fulfill({status:204,headers});
+    if (target.endsWith("/availability")) return route.fulfill({headers,json:{
+      stagingEnabled:true,publishingEnabled:true,linkedinConnectionEnabled:true,mediaTypes:["video/mp4"],uploadLimit:12582912,captionLimit:2200,
+      selectablePlatforms:["facebook","instagram","linkedin"],delivery:{mode:"live",platforms:["facebook","instagram","linkedin"]},
+      destinations:[{platform:"linkedin",account:"WIFIGATE",publishingEnabled:true,mediaTypes:["video/mp4"]}],
+    }});
+    if (req.method() === "GET" && target === path) return route.fulfill({headers,json:{account,version,status:"disconnected",clientId:"example-client",redirectUri,scopes}});
+    writes.push([req.method(),target,req.postDataJSON()]);
+    return route.fulfill({headers,json:{version:++version,account,status:req.method()==="DELETE"?"disconnected":"connected"}});
+  });
+  await page.goto(site + "/dashboard/social-media/?lang=he");
+  const connect = page.getByRole("button",{name:"חיבור עם LinkedIn"});
+  const states = new Set();
+  async function consent() {
+    const opened = context.waitForEvent("page");
+    await connect.click();
+    const popup = await opened;
+    await popup.waitForURL("https://www.linkedin.com/oauth/v2/authorization?*");
+    const params = new URL(popup.url()).searchParams;
+    assert.equal(params.get("response_type"),"code");
+    assert.equal(params.get("redirect_uri"),redirectUri);
+    assert.equal(params.get("client_id"),"example-client");
+    assert.equal(params.get("scope"),scopes.join(" "));
+    assert.equal(await popup.evaluate(() => window.opener),null);
+    const state = params.get("state");
+    assert.match(state,/^[a-f0-9-]{36}$/);
+    assert.equal(states.has(state),false);
+    states.add(state);
+    return {state,popup};
+  }
+  const wrong = await consent();
+  await wrong.popup.goto(redirectUri+"?state=bad&code=wrong");
+  assert.equal(wrong.popup.url(),redirectUri);
+  await wrong.popup.goto(redirectUri+"?state=00000000-0000-4000-8000-000000000000&code=wrong",{waitUntil:"commit"});
+  await page.getByRole("button",{name:"ביטול החיבור"}).click();
+  for (const suffix of ["&error=access_denied","&code=a&code=b"]) {
+    const denied = await consent();
+    await denied.popup.goto(redirectUri+"?state="+denied.state+suffix,{waitUntil:"commit"});
+    await connect.waitFor();
+  }
+  assert.deepEqual(writes,[]);
+  const accepted = await consent();
+  await accepted.popup.goto(redirectUri+"?state="+accepted.state+"&code=example-code",{waitUntil:"commit"});
+  await page.getByText(/עמוד WIFIGATE מחובר/).waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.getByRole("button",{name:"בדיקת חיבור LinkedIn"}).click();
+  await page.getByRole("button",{name:"ניתוק LinkedIn מהדשבורד"}).click();
+  await connect.waitFor();
+  assert.deepEqual(writes,[["POST",path+"/connect",{code:"example-code",version:0}],["POST",path+"/verify",{version:1}],["DELETE",path,{version:2}]]);
+  account = "Personal profile";
+  await page.reload();
+  await page.getByText(/לא ניתן לאמת את עמוד החברה/).waitFor();
+  assert.equal(await connect.count(),0);
+  assert.equal(await page.locator("#availability-linkedin").getAttribute("data-state"),"staged");
+});
+
 test("live approval requires the connected brand, a caption and approved visibility, then sends explicit live consent", async (t) => {
   const { origin, browser } = await startSite(t);
   const {page, context} = await scenario(browser, {admin:true,platformRole:"admin",enrolled:true,verified:true});

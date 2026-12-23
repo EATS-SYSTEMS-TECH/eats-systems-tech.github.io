@@ -34,7 +34,7 @@ function problem(date, time, copy) {
   return "";
 }
 
-const names = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube" };
+const names = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn" };
 const byId = id => document.getElementById(id);
 const element = (tag, text) => {
   const item = document.createElement(tag);

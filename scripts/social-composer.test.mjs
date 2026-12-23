@@ -62,6 +62,8 @@ test("preflight respects exact decimal Meta limits, tighter server caps and sepa
   assert.deepEqual(check("image/jpeg",12*MiB+1),[{platform:null,limit:12*MiB}]);
   caps.destinations[1].videoLimit = 200_000_000;
   assert.deepEqual(check("video/mp4",200_000_001,"instagram"),[{platform:"instagram",limit:200_000_000}]);
+  assert.deepEqual(check("video/mp4",500_000_000,"linkedin"),[]);
+  assert.deepEqual(check("video/mp4",500_000_001,"linkedin"),[{platform:"linkedin",limit:500_000_000}]);
   assert.deepEqual(check("video/mp4",1_000_000_001,"threads","linkedin","x"),[
     {platform:"threads",limit:1_000_000_000},{platform:"linkedin",limit:500_000_000},{platform:"x",limit:512_000_000},
   ]);
@@ -241,6 +243,100 @@ test("founder schedules only live destinations, edits by expected timestamp, the
     await page.setViewportSize({width,height:860});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"no overflow at "+width);
   }
+});
+
+test("LinkedIn is opt-in, gates MP4 size, duration and caption, then publishes and retries only the company Page", async t => {
+  const writes = [];
+  let post;
+  const {page,context} = await fixture(t,{
+    linkedinConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
+    destinations:[...availability.destinations,{platform:"linkedin",account:"WIFIGATE",publishingEnabled:true,mediaTypes:["video/mp4"],videoLimit:500_000_000}],
+  },({req,path,reply}) => {
+    if (path.endsWith("/accounts/linkedin")) return reply({status:"connected",account:"WIFIGATE",version:3});
+    if (path.endsWith("/schedules")) return reply({items:post?.scheduledAt ? [{...post,status:"scheduled"}] : []});
+    if (req.method()==="GET") return reply(path.endsWith("/posts") ? {items:post ? [post] : [],nextCursor:null} : {post});
+    const data = req.postDataJSON();
+    writes.push({path,data});
+    if (path.endsWith("/posts")) {
+      post = {id:data.uploadId,platforms:data.platforms,caption:data.caption,mediaType:"video/mp4",mediaSize:75_000,
+        targets:[{platform:"linkedin",account:"WIFIGATE",assetId:"90936313",status:"staged"}]};
+    } else if (path.endsWith("/publish")) {
+      Object.assign(post.targets[0],{status:"failed",deliveryMode:"live",attempt:1});
+    } else if (path.endsWith("/retry")) post.targets[0].status = "published";
+    else if (path.endsWith("/schedule")) {
+      post.scheduledAt = data.scheduledAt;
+      post.scheduleStatus = "scheduled";
+    }
+    return reply({post});
+  });
+  let uploads = 0;
+  await context.route("**/api/v1/social-media/uploads/**", route => {
+    if (route.request().method() === "PUT") uploads++;
+    return route.fallback();
+  });
+  await page.locator("#availability-linkedin").getByText("Ready to publish").waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  const select = () => page.locator("label:has(input[value=linkedin])").click();
+  await select();
+  const approve = page.locator("#social-approve");
+  const file = page.locator("#social-file");
+  const note = page.locator("#social-format-note");
+  assert.match(await page.locator("#social-mode").textContent(),/public on the WIFIGATE company Page/);
+  await file.setInputFiles(image);
+  assert.match(await note.textContent(),/MP4.*LinkedIn/);
+  const video = async (size,duration) => {
+    await file.setInputFiles({name:"fixture.mp4",mimeType:"video/mp4",buffer:Buffer.alloc(size)});
+    await page.locator("#social-preview video").evaluate((el,duration) => {
+      Object.defineProperty(el,"duration",{value:duration});
+      el.dispatchEvent(new Event("loadedmetadata"));
+    },duration);
+  };
+  await video(74_999,3);
+  assert.match(await note.textContent(),/at least 75 KB/);
+  for (const duration of [2.99,1800.01]) {
+    await video(75_000,duration);
+    assert.match(await note.textContent(),/3 seconds and 30 minutes/);
+  }
+  assert.equal(uploads,0);
+  assert.equal(await approve.isDisabled(),true);
+  await video(75_000,3);
+  await page.getByText("Media uploaded.").waitFor();
+  assert.equal(uploads,1);
+  await page.locator("#social-caption").fill("   ");
+  assert.equal(await approve.isDisabled(),true);
+  await page.locator("#social-caption").fill("Page update");
+  await approve.click();
+  const detail = page.locator("[data-history-detail]");
+  await detail.getByRole("button",{name:"Retry"}).click();
+  await detail.getByText(/Published/).waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  assert.deepEqual(writes[0].data.platforms,["linkedin"]);
+  assert.deepEqual(writes[1].data,{platforms:["linkedin"],mode:"live"});
+  assert.equal(writes[2].path,"/api/v1/social-media/posts/"+post.id+"/targets/linkedin/retry");
+  assert.deepEqual(writes[2].data,{mode:"live",attempt:1});
+  // A historical record without the approved company ID must never be
+  // retried or offered as a fresh publication to a member profile.
+  Object.assign(post.targets[0],{status:"failed",assetId:"urn:li:person:other"});
+  await page.locator("[data-history-list]").getByText("Page update").click();
+  await detail.getByText(/Delivery failed/).waitFor();
+  assert.equal(await detail.getByRole("button",{name:"Retry"}).count(),0);
+  post.targets[0].status = "staged";
+  await page.locator("[data-history-list]").getByText("Page update").click();
+  await detail.getByText(/compatible media details/).waitFor();
+  assert.equal(await detail.getByRole("button").count(),0);
+  await select();
+  await video(75_000,1800);
+  await page.getByText("Media uploaded.").waitFor();
+  await page.locator("#social-caption").fill("Future update");
+  await page.locator("#social-later").click();
+  await page.locator("#schedule-day").fill("2027-01-05");
+  await page.locator("#schedule-hour").fill("08:15");
+  await page.getByRole("button",{name:"Approve and schedule post"}).click();
+  await page.locator("#social-agenda").getByText(/08:15.*LinkedIn/).waitFor();
+  assert.equal(await page.locator("#social-agenda").getByText("Edit time").count(),1);
+  assert.equal(writes.length,5);
+  assert.deepEqual(writes[4].data,{mode:"live",platforms:["linkedin"],timeZone:"Asia/Jerusalem",scheduledAt:"2027-01-05T06:15:00.000Z"});
+  assert.equal(writes[4].path,"/api/v1/social-media/posts/"+post.id+"/schedule");
 });
 
 test("Instagram size preflight retains only a local file until the selected destinations are compatible", async t => {

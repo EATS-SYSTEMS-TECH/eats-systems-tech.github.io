@@ -1,7 +1,7 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
-import { mountSocialCalendar } from "./social-calendar.js?v=20261224composer1";
+import { mountSocialCalendar } from "./social-calendar.js?v=20261224linkedin1";
 import { effectiveLimit, fileSizeIssues, mountSizeDialog } from "./social-limits.js?v=20261224limits1";
-import { mountSocialHistory } from "./social-history.js?v=20261224composer1";
+import { mountSocialHistory } from "./social-history.js?v=20261224linkedin1";
 import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
 import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
@@ -14,6 +14,7 @@ import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
 import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
+import { mountLinkedInConnection } from "./social-linkedin.js?v=20261224linkedin1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -41,6 +42,8 @@ let historyView;
 let calendar;
 let youtubeStatus;
 let metaConnection;
+let linkedinStatus;
+let disposeLinkedIn;
 let untouched = true;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
@@ -103,11 +106,16 @@ function selectedPlatforms() {
     access?.selectablePlatforms?.includes(option.value)).map(option => option.value);
 }
 
+function linkedInAvailable() {
+  return access?.linkedinConnectionEnabled === true && access.selectablePlatforms?.includes("linkedin") &&
+    access.destinations?.some(d => d.platform === "linkedin" && d.account === "WIFIGATE" && d.mediaTypes?.includes("video/mp4"));
+}
+
 function showDestinationReadiness(platforms, simulation) {
   for (const option of channelTiles) {
     const platform = option.value;
     const label = byId("availability-" + platform);
-    const connection = platform === "youtube" ? youtubeStatus : metaConnection?.status;
+    const connection = platform === "youtube" ? youtubeStatus : platform === "linkedin" ? linkedinStatus : metaConnection?.status;
     const pending = platform === "tiktok" && !simulation;
     const available = !option.disabled && canSendLive([platform]);
     const needsConsent = connection === "needs_reconnect" || connection === "disconnected" ||
@@ -136,6 +144,11 @@ function showDestinationReadiness(platforms, simulation) {
     else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
+    else if (platform === "linkedin") reason = linkedinStatus !== "connected"
+      ? copy("חברו את עמוד החברה WIFIGATE כדי לפרסם סרטון MP4 עם טקסט.", "Connect the WIFIGATE company Page to publish an MP4 with post text.")
+      : destination?.publishingEnabled
+        ? copy("סרטון MP4 עם טקסט יפורסם בפומבי בעמוד החברה בלבד. גודל מינימלי 75KB, אורך 3 שניות עד 30 דקות.", "An MP4 with post text will be public on the company Page only. Minimum size 75 KB, duration 3 seconds to 30 minutes.")
+        : copy("עמוד החברה מחובר. אפשר לשמור סרטון MP4 עם טקסט. הפרסום כבוי.", "The Page is connected. You can save an MP4 with post text. Publishing is off.");
     else if (platform === "facebook" && metaConnection?.status === "connected" && metaConnection.facebookPublishingReady !== true) {
       reason = destination?.publishingEnabled
         ? copy("הרשאת הפרסום בדף טרם אומתה. אפשר לשמור את הפוסט להכנה.", "Page publishing permission is unverified. You can save the post for staging.")
@@ -174,13 +187,14 @@ function canSendLive(platforms) {
     if (!access.delivery.platforms.includes(platform)) return false;
     if (!access.destinations?.some(d => d.platform === platform && d.publishingEnabled)) return false;
     if (platform === "youtube") return youtubeStatus === "connected";
+    if (platform === "linkedin") return linkedInAvailable() && linkedinStatus === "connected";
     if (metaConnection?.status !== "connected") return false;
     return platform === "instagram" || (platform === "facebook" && metaConnection.facebookPublishingReady === true);
   });
 }
 
 function requiresLiveCaption(platforms) {
-  return platforms.some(platform =>
+  return platforms.some(platform => platform === "linkedin" ||
     access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired !== false);
 }
 
@@ -207,6 +221,15 @@ function chooseInitialDestinations() {
   }
 }
 
+function linkedInVideoIssue(platforms) {
+  if (!platforms.includes("linkedin") || selection?.type !== "video/mp4") return "";
+  if (selection.size < 75_000) return copy("ל־LinkedIn נדרש סרטון בגודל 75KB לפחות.", "LinkedIn requires a video of at least 75 KB.");
+  const video = byId("social-preview").querySelector("video");
+  if (!Number.isFinite(video?.duration)) return copy("נדרש אימות של משך הסרטון ל־LinkedIn. אם התצוגה אינה זמינה, בחרו סרטון MP4 אחר.", "LinkedIn requires a duration check. If preview is unavailable, choose another MP4.");
+  if (video.duration < 3 || video.duration > 1800) return copy("אורך הסרטון ל־LinkedIn חייב להיות בין 3 שניות ל־30 דקות.", "LinkedIn videos must be between 3 seconds and 30 minutes long.");
+  return "";
+}
+
 function updateForm(refreshAccounts = true) {
   input.disabled = sending;
   caption.disabled = sending;
@@ -224,10 +247,11 @@ function updateForm(refreshAccounts = true) {
     byId("approve-label").textContent = live ? (youtubeOnly ? copy("אישור והעלאה ל־YouTube", "Approve and upload to YouTube") : copy("אישור ופרסום ליעדים שנבחרו", "Approve and publish to selected destinations")) : copy("אישור ושמירת הפוסט", "Approve and save post");
     byId("social-mode").textContent = live ? (youtubeOnly ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.") : copy("האישור ישלח את המדיה לחשבונות שנבחרו. התוצאה תופיע בנפרד לכל חשבון.", "Approval sends the media to the selected accounts. Each account has its own delivery result."))
       : copy("הבחירה הנוכחית זמינה להכנה. האישור ישמור את הפוסט.", "This selection is available for staging. Approval saves the post.");
-    caption.required = live ? requiresLiveCaption(platforms) : access.captionRequired === true;
-    byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
   }
+  caption.required = platforms.includes("linkedin") || (canSendLive(platforms) ? requiresLiveCaption(platforms) : access?.captionRequired !== false);
+  byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
   const videoOnly = platforms.filter(p => {
+    if (p === "linkedin") return true;
     const formats = access?.destinations?.find(item => item.platform === p)?.mediaTypes;
     return formats ? formats.length === 1 && formats[0] === "video/mp4" : p === "youtube" || (p === "tiktok" && simulation);
   });
@@ -235,7 +259,8 @@ function updateForm(refreshAccounts = true) {
   const igIncompatible = Boolean(ig?.mediaTypes && selection && !ig.mediaTypes.includes(selection.type));
   const sizeIssues = fileSizeIssues(selection, platforms, access);
   const restricted = videoRestrictions(platforms);
-  const incompatible = sizeIssues.length || restricted.length || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const linkedinIssue = linkedInVideoIssue(platforms);
+  const incompatible = sizeIssues.length || restricted.length || igIncompatible || linkedinIssue || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -249,6 +274,11 @@ function updateForm(refreshAccounts = true) {
     formatNote.textContent = copy("נדרש קובץ MP4 ליעדי הווידאו שנבחרו.", "The selected video destinations require an MP4 file.");
   }
   if (igIncompatible) formatNote.textContent = copy("ל־Instagram בחרו JPEG עד 8MB או סרטון MP4, או הסירו את Instagram מרשימת היעדים.", "Choose a JPEG up to 8 MB or an MP4 for Instagram, or deselect Instagram.");
+  if (incompatible && videoOnly.includes("linkedin")) {
+    formatNote.textContent = copy("נדרש סרטון MP4 עם טקסט לפרסום ב־", "An MP4 with post text is required for ") +
+      videoOnly.map(name => byId("channel-" + name).textContent).join(", ") + ".";
+  }
+  if (linkedinIssue) formatNote.textContent = linkedinIssue;
   if (restricted.length) {
     const names = restricted.map(target => byId("channel-" + target.platform).textContent);
     formatNote.textContent = copy("הסרטון אינו מתאים ליעדים הבאים. ", "Video incompatible with ") + names.join(", ") + ".";
@@ -271,6 +301,9 @@ function updateForm(refreshAccounts = true) {
   if (when === null) approve.disabled = true;
   if (selection?.type === "video/mp4" && platforms.includes("facebook") && canSendLive(platforms)) {
     byId("social-mode").append(" ", copy("ה־Reel בדף Facebook יהיה ציבורי.", "The Facebook Page Reel will be public."));
+  }
+  if (platforms.includes("linkedin") && canSendLive(platforms)) {
+    byId("social-mode").append(" ", copy("הפרסום בעמוד החברה WIFIGATE ב־LinkedIn יהיה ציבורי.", "The LinkedIn post will be public on the WIFIGATE company Page."));
   }
   return when;
 }
@@ -308,7 +341,7 @@ function selectFile(files) {
   }
   selection = { id: crypto.randomUUID(), name: file.name, type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
   preview.show(file);
-  if (large || issues.length) {
+  if (large || issues.length || selectedPlatforms().includes("linkedin")) {
     selection.pendingFile = file;
     checkDestinations();
   } else void uploadSelection(selection, file, false);
@@ -327,10 +360,11 @@ function checkDestinations(event) {
     return;
   }
   const acceptsFormat = !file || platforms.every(platform => {
+    if (platform === "linkedin") return file.type === "video/mp4";
     const formats = access.destinations?.find(target => target.platform === platform)?.mediaTypes;
     return formats ? formats.includes(file.type) : file.type === "video/mp4" || !["youtube","tiktok"].includes(platform);
   });
-  if (file && (platformField.hidden || platforms.length) && acceptsFormat) {
+  if (file && (platformField.hidden || platforms.length) && acceptsFormat && !linkedInVideoIssue(platforms)) {
     // Consume once. A second checkbox change must not create another session.
     delete selection.pendingFile;
     void uploadSelection(selection, file, file.size > (access.directUploadThreshold ?? access.uploadLimit));
@@ -382,6 +416,9 @@ input.addEventListener("change", () => selectFile(input.files));
 caption.addEventListener("input", () => updateForm(false));
 videoTitle.addEventListener("input", () => updateForm(false));
 platformField.addEventListener("change", checkDestinations);
+byId("social-preview").addEventListener("loadedmetadata", event => {
+  if (selectedPlatforms().includes("linkedin")) checkDestinations(event);
+}, true);
 remove.addEventListener("click", () => {
   if (sending) return;
   input.value = "";
@@ -504,6 +541,9 @@ initializeSiteAuth(async (identity) => {
   calendar = undefined;
   youtubeStatus = undefined;
   metaConnection = undefined;
+  disposeLinkedIn?.();
+  disposeLinkedIn = undefined;
+  linkedinStatus = undefined;
   historyView?.dispose();
   historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
@@ -543,7 +583,14 @@ initializeSiteAuth(async (identity) => {
       option.disabled = Boolean(youtubeDestination?.privacy && !youtubeDestination.privacy.includes(option.value));
     }
     if (result.postHistoryEnabled) historyView = mountSocialHistory(byId("social-history"), user, language, copy, result.delivery, youtubeDestination?.privacy, canSendLive, result.destinations, requiresLiveCaption);
-    document.querySelector(".social-connections").hidden = !(result.metaConnectionEnabled || result.youtubeConnectionEnabled);
+    if (result.linkedinConnectionEnabled === true) {
+      const publishing = linkedInAvailable() && result.delivery?.mode === "live" && result.delivery.platforms.includes("linkedin") &&
+        result.destinations?.some(d => d.platform === "linkedin" && d.publishingEnabled);
+      disposeLinkedIn = mountLinkedInConnection(byId("social-linkedin-connection"), user, copy, publishing, state => {
+        if (ticket === generation) { linkedinStatus = state; updateForm(); }
+      });
+    }
+    document.querySelector(".social-connections").hidden = !(result.metaConnectionEnabled || result.youtubeConnectionEnabled || disposeLinkedIn);
     if (result.schedulingEnabled === true && result.delivery?.mode === "live" && Array.isArray(result.selectablePlatforms)) {
       calendar = mountSocialCalendar(user, language, copy, updateForm, () => historyView?.refresh());
     }
@@ -554,16 +601,15 @@ initializeSiteAuth(async (identity) => {
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
     for (const option of channelTiles) {
       option.disabled = !platformInputs.includes(option) || !access.selectablePlatforms?.includes(option.value) ||
+        (option.value === "linkedin" && !linkedInAvailable()) ||
         (simulation ? !result.delivery.platforms.includes(option.value) : option.value === "tiktok");
-      option.defaultChecked = !option.disabled && option.value !== "tiktok";
+      // When the company Page is configured, every network is opt-in. A
+      // LinkedIn-only approval must not inherit a previous Meta selection.
+      option.defaultChecked = !option.disabled && !linkedInAvailable() && !["tiktok", "linkedin"].includes(option.value);
       option.checked = option.defaultChecked;
     }
     input.accept = access.mediaTypes.join(",");
     caption.maxLength = access.captionLimit;
-    caption.required = access.captionRequired !== false;
-    byId("social-caption-label").textContent = caption.required
-      ? copy("טקסט לפרסום", "Post text")
-      : copy("טקסט לפרסום (רשות)", "Post text (optional)");
     const direct = access.directUploadThreshold ?? access.uploadLimit;
     const video = access.resumableUploadsEnabled ? access.uploadLimit : direct;
     limitNotice.textContent = access.mediaTypes.map(type => {

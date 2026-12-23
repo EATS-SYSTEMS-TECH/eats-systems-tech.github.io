@@ -4,6 +4,7 @@ import {
   actOnSocialTarget,
   recentSocialPosts,
 } from "./api/index.js?v=20261222ytupload1";
+import { effectiveLimit } from "./social-limits.js?v=20261224limits1";
 
 const names = {
   youtube: "YouTube",
@@ -14,7 +15,14 @@ const names = {
   threads: "Threads",
   x: "X",
 };
-const deliveryPlatforms = new Set(["facebook", "instagram", "youtube", "tiktok"]);
+const deliveryPlatforms = new Set(["facebook", "instagram", "youtube", "tiktok", "linkedin"]);
+
+function linkedInApproval(post, target, destinations) {
+  const page = destinations?.find(d => d.platform === "linkedin" && d.account === "WIFIGATE");
+  return page && target.account === page.account && target.assetId === "90936313" &&
+    post.mediaType === "video/mp4" && post.caption?.trim() && Number.isSafeInteger(post.mediaSize) &&
+    post.mediaSize >= 75_000 && post.mediaSize <= effectiveLimit("linkedin", "videoLimit", page);
+}
 
 export function mountSocialHistory(section, user, language, copy, delivery, youtubePrivacy, canSendLive, destinations, requiresLiveCaption) {
   const list = section.querySelector("[data-history-list]");
@@ -107,7 +115,8 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         const state =
           (simulated ? copy("הדמיה · ", "Simulation · ") : "") +
           ((target.platform === "facebook" && target.status === "needs_attention") ? copy("נדרשת בדיקה בדף הפייסבוק", "Review the Facebook Page") :
-            (["facebook","instagram"].includes(target.platform) && target.status === "provider_processing") ? copy("המדיה בעיבוד ב־" + names[target.platform], names[target.platform] + " is processing the media") : states[target.status] ??
+            (target.platform === "linkedin" && target.status === "needs_attention") ? copy("נדרשת בדיקה בעמוד החברה ב־LinkedIn", "Review the LinkedIn company Page") :
+            (["facebook","instagram","linkedin"].includes(target.platform) && target.status === "provider_processing") ? copy("המדיה בעיבוד ב־" + names[target.platform], names[target.platform] + " is processing the media") : states[target.status] ??
             copy("הסטטוס אינו זמין", "Status unavailable"));
         row.append(" · " + state);
         if (external && target.status === "published") {
@@ -123,7 +132,9 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
           }
         } else if (target.receipt)
           row.append(" · ", target.receipt.startsWith("container.") ? copy("מזהה מכולה ", "Container ID ") : "", textElement("bdi", target.receipt.replace(/^container\./,"")));
-        if (target.reason === "incompatible_media") row.append(" · " + (target.platform === "facebook" ? copy("נדרשת תמונת JPEG או PNG עד 10MB או סרטון MP4", "Requires a JPEG or PNG up to 10 MB, or an MP4") : copy("נדרש JPEG עד 8MB או MP4", "Requires a JPEG up to 8 MB or an MP4")));
+        if (target.reason === "incompatible_media") row.append(" · " + (target.platform === "linkedin"
+          ? copy("נדרש סרטון MP4 בגודל 75KB עד 500MB ובאורך 3 שניות עד 30 דקות.", "Requires an MP4 of 75 KB to 500 MB, lasting 3 seconds to 30 minutes.")
+          : target.platform === "facebook" ? copy("נדרשת תמונת JPEG או PNG עד 10MB או סרטון MP4", "Requires a JPEG or PNG up to 10 MB, or an MP4") : copy("נדרש JPEG עד 8MB או MP4", "Requires a JPEG up to 8 MB or an MP4")));
         if (target.reason === "video_rejected") row.append(" · " + copy("הסרטון נדחה או הוסר", "Video rejected or removed"));
         if (target.reason === "session_expired") row.append(" · " + copy("פג תוקף ההעלאה. בדקו בערוץ אם הסרטון התקבל.", "Upload session expired. Check the channel for the video."));
         if (target.reason === "visibility_mismatch") row.append(" · " + copy("החשיפה שונה מזו שאושרה", "Visibility differs from the approved setting"));
@@ -146,7 +157,9 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
               privacy[target.youtubeDetails.privacy],
           );
         if (!external && deliveryPlatforms.has(target.platform) && delivery && target.deliveryMode === delivery.mode && delivery.platforms.includes(target.platform)) {
-          const needsPagePermission = () => delivery.mode === "live" && target.platform === "facebook" && !canSendLive(["facebook"]);
+          const needsPagePermission = () => delivery.mode === "live" &&
+            ((target.platform === "facebook" && !canSendLive(["facebook"])) ||
+             (target.platform === "linkedin" && (!canSendLive(["linkedin"]) || !linkedInApproval(post, target, destinations))));
           if (
             target.status === "failed" && (Date.parse(target.retryAt) > Date.now() || needsPagePermission())
           ) {
@@ -194,6 +207,7 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
           (t) =>
             t.account &&
             delivery.platforms.includes(t.platform) &&
+            (t.platform !== "linkedin" || linkedInApproval(post, t, destinations)) &&
             (!live || !["facebook","instagram"].includes(t.platform) || (t.assetId && destinations?.some(d => d.platform === t.platform && d.mediaTypes.includes(post.mediaType) && !(post.mediaType.startsWith("image/") && post.mediaSize > d.photoLimit)))) &&
             (t.platform !== "youtube" ||
               (post.mediaType === "video/mp4" && t.youtubeDetails?.title && (!live || youtubePrivacy?.includes(t.youtubeDetails.privacy)))) &&
@@ -202,7 +216,7 @@ export function mountSocialHistory(section, user, language, copy, delivery, yout
         if (ready) {
           actionButton(
             detail,
-            live ? (post.platforms.some(p=>["facebook","instagram"].includes(p)) ? copy("אישור פרסום לחשבונות הרשומים", "Confirm publishing to the listed accounts") : copy("אישור העלאת הסרטון לערוץ בחשיפה הרשומה", "Confirm upload to the listed channel at the shown visibility")) : copy(
+            live ? (post.platforms.some(p=>["facebook","instagram","linkedin"].includes(p)) ? copy("אישור פרסום לחשבונות הרשומים", "Confirm publishing to the listed accounts") : copy("אישור העלאת הסרטון לערוץ בחשיפה הרשומה", "Confirm upload to the listed channel at the shown visibility")) : copy(
               "אישור שליחה בהדמיה ליעדים הרשומים",
               "Confirm simulated delivery to listed destinations",
             ),
