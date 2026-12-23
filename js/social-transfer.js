@@ -3,7 +3,8 @@ export function formatMediaBytes(bytes, language) {
   if (bytes < 1024) return format.format(bytes) + " B";
   if (bytes < 1024 ** 2) return format.format(bytes / 1024) + " KB";
   if (bytes >= 1e9) return format.format(bytes / 1e9) + " GB";
-  if (bytes % 1e6 === 0) return format.format(bytes / 1e6) + " MB";
+  // Large-video limits use decimal bytes. Image and direct-upload caps use MiB.
+  if (bytes > 12 * 1024 ** 2) return format.format(bytes / 1e6) + " MB";
   return format.format(bytes / 1024 ** 2) + " MB";
 }
 
@@ -78,7 +79,10 @@ export function mountMediaPreview({ language, copy }) {
     media.src = url;
     surface.setAttribute("data-preview", "");
     choose.textContent = copy("החלפת קובץ", "Replace file");
-    preview.hidden = mediaActions.hidden = info.hidden = transfer.hidden = false;
+    preview.hidden = mediaActions.hidden = info.hidden = false;
+  }
+  function start() {
+    transfer.hidden = false;
     transferLabel.textContent = uploading;
   }
   function update(event) {
@@ -103,5 +107,5 @@ export function mountMediaPreview({ language, copy }) {
     transfer.hidden = true;
     info.dataset.state = "uploaded";
   }
-  return { reset, show, update, finish, recovering };
+  return { reset, show, start, update, finish, recovering };
 }

@@ -1,8 +1,8 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
 import { mountSocialCalendar } from "./social-calendar.js?v=20261224composer1";
 import { mountSocialHistory } from "./social-history.js?v=20261224composer1";
-import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224composer1";
-import { resumeSocialVideo } from "./social-resumable.js?v=20261224composer1";
+import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224composer2";
+import { resumeSocialVideo } from "./social-resumable.js?v=20261224composer2";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -40,6 +40,7 @@ let historyView;
 let calendar;
 let youtubeStatus;
 let metaConnection;
+let untouched = true;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
 const videoPrivacy = byId("social-video-privacy");
@@ -178,12 +179,36 @@ function requiresLiveCaption(platforms) {
     access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired !== false);
 }
 
+// Use the same destination rules for the local preview and the approval gate.
+function videoRestrictions(platforms) {
+  if (selection?.type !== "video/mp4") return [];
+  return (access.destinations ?? []).filter(target => platforms.includes(target.platform) &&
+    (selection.size > target.videoLimit || (target.mediaTypes && !target.mediaTypes.includes(selection.type))));
+}
+
+function chooseInitialDestinations() {
+  if (!untouched || access?.delivery?.mode !== "live") return;
+  const youtube = platformInputs.find(input => input.value === "youtube");
+  if (!youtube.checked || youtube.disabled) return;
+  const selected = selectedPlatforms();
+  if (!selected.some(name => name !== "youtube" && canSendLive([name]))) return;
+  // Wait for a definitive result if the channel may support live uploads.
+  const channel = access.destinations?.find(item => item.platform === "youtube");
+  const saveOnly = !access.delivery.platforms.includes("youtube") || channel?.publishingEnabled === false ||
+    ["disconnected", "needs_reconnect"].includes(youtubeStatus);
+  if (saveOnly) {
+    youtube.defaultChecked = false;
+    youtube.checked = false;
+  }
+}
+
 function updateForm(refreshAccounts = true) {
   input.disabled = sending;
   caption.disabled = sending;
   cancel.disabled = sending;
   remove.disabled = sending;
   platformField.disabled = sending;
+  chooseInitialDestinations();
   byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
   const platforms = platformField.hidden ? [] : selectedPlatforms();
   const simulation = access?.delivery?.mode === "simulation";
@@ -205,10 +230,8 @@ function updateForm(refreshAccounts = true) {
   const igIncompatible = Boolean(ig && selection && (!ig.mediaTypes.includes(selection.type) || (selection.type === "image/jpeg" && selection.size > ig.photoLimit)));
   const fb = platforms.includes("facebook") && access?.destinations?.find(d => d.platform === "facebook" && d.publishingEnabled);
   const fbIncompatible = Boolean(fb && selection?.type.startsWith("image/") && selection.size > fb.photoLimit);
-  const oversized = selection?.type === "video/mp4"
-    ? platformInputs.filter(option => platforms.includes(option.value) &&
-      selection.size > access.destinations?.find(d => d.platform === option.value)?.videoLimit) : [];
-  const incompatible = oversized.length || fbIncompatible || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const restricted = videoRestrictions(platforms);
+  const incompatible = restricted.length || fbIncompatible || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -224,10 +247,19 @@ function updateForm(refreshAccounts = true) {
   if (igIncompatible) formatNote.textContent = copy("ל־Instagram בחרו JPEG עד 8MB או סרטון MP4, או הסירו את Instagram מרשימת היעדים.", "Choose a JPEG up to 8 MB or an MP4 for Instagram, or deselect Instagram.");
   if (fbIncompatible) formatNote.textContent = (igIncompatible ? formatNote.textContent + " " : "") +
     copy("ל־Facebook בחרו תמונה עד 10MB או הסירו את Facebook מרשימת היעדים.", "Choose an image up to 10 MB for Facebook or deselect Facebook.");
-  if (oversized.length) {
-    const limits = oversized.map(({value}) => byId("channel-" + value).textContent + " · " +
-      formatMediaBytes(access.destinations.find(d => d.platform === value).videoLimit, language));
-    formatNote.textContent = copy("הסרטון חורג מהמגבלה של היעדים הבאים. ", "The video exceeds the limit for ") + limits.join(", ");
+  if (restricted.length) {
+    const limits = restricted.map(target => byId("channel-" + target.platform).textContent + " · " +
+      (selection.size > target.videoLimit ? formatMediaBytes(target.videoLimit, language) : copy("ללא וידאו", "No video")));
+    const oversized = restricted.every(target => selection.size > target.videoLimit);
+    formatNote.textContent = (oversized ? copy("גודל הסרטון חורג מהמגבלה של ", "The video exceeds the limit for ")
+      : copy("הסרטון אינו מתאים ליעדים הבאים. ", "Video incompatible with ")) + limits.join(", ") + ".";
+  }
+  if (selection?.pendingFile) {
+    formatNote.hidden = false;
+    formatNote.append(" ", copy(
+      "הקובץ נשאר במכשיר. ההעלאה תתחיל אוטומטית כשתבחרו רק יעדים מתאימים.",
+      "The file is still on your device. Upload starts automatically once you select only compatible destinations.",
+    ));
   }
   approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
@@ -247,8 +279,9 @@ function clearSelection() {
   updateForm();
 }
 
-async function selectFile(files) {
+function selectFile(files) {
   if (!access || sending) return;
+  untouched = false;
   clearSelection();
   status.textContent = "";
   if (!files.length) return;
@@ -260,9 +293,26 @@ async function selectFile(files) {
     input.value = "";
     return;
   }
-  const current = { id: crypto.randomUUID(), type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
-  selection = current;
+  selection = { id: crypto.randomUUID(), type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
   preview.show(file);
+  if (large) {
+    selection.pendingFile = file;
+    checkDestinations();
+  } else void uploadSelection(selection, file, false);
+}
+
+function checkDestinations() {
+  const file = selection?.pendingFile;
+  const platforms = selectedPlatforms();
+  if (file && (platformField.hidden || platforms.length) && !videoRestrictions(platforms).length) {
+    // Consume once. A second checkbox change must not create another session.
+    delete selection.pendingFile;
+    void uploadSelection(selection, file, true);
+  } else updateForm();
+}
+
+async function uploadSelection(current, file, large) {
+  preview.start();
   updateForm();
   try {
     const transfer = {
@@ -294,10 +344,16 @@ async function selectFile(files) {
   updateForm();
 }
 
-input.addEventListener("change", () => void selectFile(input.files));
+// Asynchronous account checks must never rewrite an edited post or promote
+// an explicit save-only selection to a live delivery.
+const keepChoices = () => { untouched = false; };
+form.addEventListener("input", keepChoices, true);
+form.addEventListener("change", keepChoices, true);
+document.querySelector(".social-connections").addEventListener("click", keepChoices, true);
+input.addEventListener("change", () => selectFile(input.files));
 caption.addEventListener("input", () => updateForm(false));
 videoTitle.addEventListener("input", () => updateForm(false));
-platformField.addEventListener("change", updateForm);
+platformField.addEventListener("change", checkDestinations);
 remove.addEventListener("click", () => {
   if (sending) return;
   input.value = "";
@@ -412,6 +468,7 @@ initializeSiteAuth(async (identity) => {
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();
   access = undefined;
+  untouched = true;
   sending = false;
   byId("social-access-status").append(status);
   document.querySelector(".social-connections").hidden = true;

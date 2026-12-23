@@ -62,21 +62,26 @@ test("Israel calendar handles both offsets and rejects skipped, ambiguous and in
   assert.equal(scheduleInstant("2027-02-31","00:00"), undefined);
 });
 
-test("chunk progress uses the confirmed byte offset after network interruption and never fabricates progress", async t => {
+async function exerciseTransfer(t, responses, total = 13 * MiB) {
   const progress = [], ranges = [];
   let recoveries = 0;
-  const total = 13 * MiB;
-  const file = {size: total, type: "video/mp4", slice: (start,end) => ({size:end-start})};
+  const file = {
+    size: total, type: "video/mp4",
+    slice(start,end) {
+      assert.ok(start >= 0 && end <= total && end > start && end-start <= 8*MiB);
+      return {size:end-start};
+    },
+  };
   class ChunkRequest {
     upload = {};
     open() {}
     setRequestHeader(name, value) { if (name === "Content-Range") ranges.push(value); }
-    getResponseHeader() { return "bytes=0-6291455"; }
+    getResponseHeader() { return this.range; }
     send(chunk) {
       if (chunk) {
         this.upload.onprogress({lengthComputable:true,total:chunk.size,loaded:chunk.size});
       }
-      this.status = [0,308,201][ranges.length-1];
+      [this.status, this.range] = responses[ranges.length-1];
       this.onloadend();
     }
   }
@@ -87,15 +92,55 @@ test("chunk progress uses the confirmed byte offset after network interruption a
     onRecover() { recoveries++; },
     onUploadProgress(event) { progress.push(transferProgress(event).percent); },
   });
+  return { progress, recoveries, ranges };
+}
+
+test("chunk progress uses the confirmed byte offset after network interruption and never fabricates progress", async t => {
+  const {progress,recoveries,ranges} = await exerciseTransfer(t, [[0],[308,"bytes=0-6291455"],[201]]);
   assert.equal(recoveries,1);
   assert.deepEqual(progress,[61,100]);
   assert.deepEqual(ranges,["bytes 0-8388607/13631488","bytes */13631488","bytes 6291456-13631487/13631488"]);
 });
 
+test("the 2 GB ceiling produces 239 bounded chunks and 100% only on the last one", async t => {
+  const total = 2_000_000_000;
+  const responses = Array.from({length:239},(_,i) => i===238 ? [201] : [308,"bytes=0-"+((i+1)*8*MiB-1)]);
+  const {ranges,progress,recoveries} = await exerciseTransfer(t,responses,total);
+  assert.equal(recoveries,0);
+  assert.equal(ranges.length,239);
+  assert.equal(progress.length,239);
+  for (const [i,range] of ranges.entries()) {
+    const end = Math.min(total,(i+1)*8*MiB);
+    assert.equal(range,"bytes "+(i*8*MiB)+"-"+(end-1)+"/"+total);
+    assert.equal(progress[i],Math.floor(100*end/total));
+  }
+  assert.deepEqual(progress.slice(-2),[99,100]);
+  assert.equal(formatMediaBytes(300_000_000,"en"),"300 MB");
+});
+
+test("a bare 308 probes the offset and a status response without Range restarts at zero", async t => {
+  const {ranges} = await exerciseTransfer(t, [
+    [308,"bytes=0-8388607"], [308], [308], [308,"bytes=0-8388607"], [200],
+  ]);
+  const first = "bytes 0-8388607/13631488", last = "bytes 8388608-13631487/13631488";
+  assert.deepEqual(ranges, [first,last,"bytes */13631488",first,last]);
+});
+
+test("a lost final reply requires a terminal probe even if a 308 acknowledges all bytes", async t => {
+  const {ranges} = await exerciseTransfer(t, [
+    [308,"bytes=0-8388607"], [0], [308,"bytes=0-13631487"], [201],
+  ]);
+  assert.deepEqual(ranges,["bytes 0-8388607/13631488","bytes 8388608-13631487/13631488","bytes */13631488","bytes */13631488"]);
+});
+
 test("founder schedules only live destinations, edits by expected timestamp, then cancels with no publish call", async t => {
   const writes = [], ranges = [];
   let post;
-  const { page } = await fixture(t, {schedulingEnabled:true,postHistoryEnabled:true}, ({path,req,reply,url}) => {
+  const { page } = await fixture(t, {
+    schedulingEnabled:true,postHistoryEnabled:true,
+    selectablePlatforms:[...availability.selectablePlatforms,"youtube"],
+    destinations:[...availability.destinations,{platform:"youtube",mediaTypes:["video/mp4"],publishingEnabled:false}],
+  }, ({path,req,reply,url}) => {
     if (path.endsWith("/schedules")) {
       ranges.push(["from","to"].map(p=>url.searchParams.get(p)));
       return reply({items:post?.scheduledAt ? [{...post,status:"scheduled"}] : []});
@@ -118,6 +163,16 @@ test("founder schedules only live destinations, edits by expected timestamp, the
   for (const name of ["X","LinkedIn","Threads"]) {
     assert.equal(await page.getByRole("checkbox",{name,exact:true}).isDisabled(),true);
   }
+  await page.locator("#social-approve").getByText(/Approve and publish/).waitFor();
+  const youtube = page.getByRole("checkbox",{name:"YouTube"});
+  assert.equal(await youtube.isChecked(),false);
+  assert.equal(await page.locator("input[value=later]").isEnabled(),true);
+  await page.locator("label:has(input[value=youtube])").click();
+  await page.locator("#social-caption").fill("Save-only edit");
+  assert.equal(await youtube.isChecked(),true);
+  assert.equal(await page.locator("input[value=later]").isDisabled(),true);
+  assert.match(await page.locator("#social-approve").innerText(),/Approve and save/);
+  await page.locator("label:has(input[value=youtube])").click();
   await page.locator("#social-file").setInputFiles(image);
   await page.getByText("Media uploaded.").waitFor();
   await page.getByText(/1 × 1/).waitFor();
@@ -156,6 +211,37 @@ test("founder schedules only live destinations, edits by expected timestamp, the
     await page.setViewportSize({width,height:860});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"no overflow at "+width);
   }
+});
+
+test("Instagram size preflight retains only a local file until the selected destinations are compatible", async t => {
+  const started = [];
+  const {page} = await fixture(t, {
+    selectablePlatforms:["instagram","facebook"],
+    destinations:[availability.destinations[0],{platform:"instagram",mediaTypes:["video/mp4"],publishingEnabled:true,videoLimit:300000000}],
+    delivery:{mode:"live",platforms:["instagram","facebook"]},
+  }, ({req,reply}) => {
+    started.push(req.postDataJSON());
+    return reply({error:{code:"TEST_SESSION_REJECTED"}},409);
+  });
+  // Supply file metadata without allocating or transmitting a 300 MB payload.
+  await page.locator("#media-surface").evaluate(node => {
+    const file = new File(["test"], "local.mp4", {type:"video/mp4"});
+    Object.defineProperty(file,"size",{value:300000001});
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    node.dispatchEvent(new DragEvent("drop",{bubbles:true,dataTransfer}));
+  });
+  await page.getByText(/Instagram · 300 MB.*still on your device/).waitFor();
+  assert.equal(await page.locator("#transfer").isHidden(),true);
+  assert.equal(await page.locator("#social-status").textContent(),"");
+  assert.equal(await page.locator("#social-approve").isDisabled(),true);
+  assert.equal(await page.locator("#media-name").textContent(),"local.mp4");
+  await page.locator("label:has(input[value=facebook])").click();
+  await page.locator("label:has(input[value=instagram])").click();
+  assert.deepEqual(started,[]);
+  await page.locator("label:has(input[value=facebook])").click();
+  await page.getByText(/Upload failed/).waitFor();
+  assert.deepEqual(started,[{mediaType:"video/mp4",size:300000001}]);
 });
 
 test("private 13 MiB upload resumes from the storage offset without passing user credentials", async t => {

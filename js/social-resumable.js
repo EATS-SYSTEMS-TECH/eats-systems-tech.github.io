@@ -31,10 +31,14 @@ function put(url, file, start, end, probe, signal, onUploadProgress) {
       }
       if (xhr.status !== 308) return reject(failure());
       const range = xhr.getResponseHeader("Range");
+      // A bare 308 on a chunk needs a status check. Only a status response
+      // without Range confirms that GCS has not persisted any bytes.
+      if (!range) return resolve(probe ? 0 : null);
       const match = /^bytes=0-(\d+)$/.exec(range ?? "");
-      const offset = range == null ? 0 : match ? Number(match[1]) + 1 : NaN;
-      if (!Number.isSafeInteger(offset) || offset < start || offset > end || offset >= file.size) return reject(failure());
-      resolve(offset);
+      const offset = match ? Number(match[1]) + 1 : NaN;
+      if (!Number.isSafeInteger(offset) || offset < start || offset > end) return reject(failure());
+      // Even a full byte range is not a terminal upload acknowledgement.
+      resolve(offset === file.size ? null : offset);
     };
     xhr.send(probe ? null : file.slice(start, end, file.type));
   });
@@ -57,6 +61,7 @@ export async function resumeSocialVideo(uploadUrl, file, {signal, onUploadProgre
   const url = new URL(uploadUrl);
   if (url.origin !== "https://storage.googleapis.com" || url.hash || url.username || url.password) throw failure();
   let offset = 0;
+  let highestConfirmed = 0;
   let failures = 0;
   while (offset < file.size) {
     const end = Math.min(offset + chunkBytes, file.size);
@@ -71,7 +76,11 @@ export async function resumeSocialVideo(uploadUrl, file, {signal, onUploadProgre
         next = await put(url, file, offset, end, true, signal, onUploadProgress);
       } while (next === null);
     }
-    if (next > offset) failures = 0;
+    // Replaying a range after a restart must not reset the recovery budget.
+    if (next > highestConfirmed) {
+      failures = 0;
+      highestConfirmed = next;
+    }
     offset = next;
   }
 }
