@@ -248,8 +248,8 @@
     <link rel="stylesheet" href="/css/platform.css?v=20261217langnames1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/dashboard-header.css?v=20261216avatar1" media="print" data-social-style />
     <link rel="stylesheet" href="/css/role-guide.css?v=20261213palette1" media="print" data-social-style />
-    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261224composer1" media="print" data-social-style />
-    <script type="module" src="/js/social-media.js?v=20261224composer2"></script>
+    <link rel="stylesheet" href="/css/founder-social-media.css?v=20261224limits1" media="print" data-social-style />
+    <script type="module" src="/js/social-media.js?v=20261224limits1"></script>
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
     <script src="/js/accessibility-copy.js?v=20261007a" defer></script>
@@ -442,8 +442,14 @@
                 <div id="transfer" hidden>
                   <span id="transfer-label" role="status"></span>
                   <bdi id="transfer-amount" dir="ltr"></bdi>
+                  <button id="transfer-toggle" type="button" hidden></button>
                   <progress id="transfer-bar" aria-labelledby="transfer-label"></progress>
                 </div>
+                <span id="transfer-restart" hidden></span>
+                <details id="transfer-receipt" hidden>
+                  <summary></summary>
+                  <bdi dir="ltr"></bdi>
+                </details>
               </div>
               <p id="social-format-note" role="status" hidden></p>
               <a id="social-channels-link" href="/he/social-media/" hreflang="he" target="_blank" rel="noopener noreferrer"><span></span><svg class="social-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 18 6M8 6h10v10"/></svg></a>
@@ -475,6 +481,21 @@
             </div>
           </div>
         </form>
+        <dialog id="social-size-dialog" aria-labelledby="social-size-title" aria-describedby="social-size-file social-size-limits social-size-help">
+          <div class="size-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13.9 4 22 18a2 2 0 0 1-1.8 3H3.8A2 2 0 0 1 2 18l8.1-14a2.2 2.2 0 0 1 3.8 0Z"/><path d="M12 9v4m0 3.5v.1"/></svg>
+            <h2 id="social-size-title"></h2>
+            <button id="social-size-close" type="button" autofocus><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div id="social-size-file" class="size-row"></div>
+          <h3 id="social-size-max"></h3>
+          <ul id="social-size-limits" aria-labelledby="social-size-max"></ul>
+          <p id="social-size-help"></p>
+          <div class="size-actions">
+            <button id="social-size-choose" type="button"></button>
+            <button id="social-size-change" type="button"></button>
+          </div>
+        </dialog>
         <section id="social-agenda" hidden aria-labelledby="agenda-title"></section>
         <div class="social-connections" hidden>
           <div id="social-youtube-connection" class="youtube-connection"></div>

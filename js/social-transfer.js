@@ -1,11 +1,10 @@
 export function formatMediaBytes(bytes, language) {
   const format = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
-  if (bytes < 1024) return format.format(bytes) + " B";
-  if (bytes < 1024 ** 2) return format.format(bytes / 1024) + " KB";
+  if (bytes < 1000) return format.format(bytes) + " B";
+  if (bytes < 1e6) return format.format(bytes / 1000) + " KB";
   if (bytes >= 1e9) return format.format(bytes / 1e9) + " GB";
-  // Large-video limits use decimal bytes. Image and direct-upload caps use MiB.
-  if (bytes > 12 * 1024 ** 2) return format.format(bytes / 1e6) + " MB";
-  return format.format(bytes / 1024 ** 2) + " MB";
+  if (bytes === 12 * 1024 ** 2) return "12 MiB";
+  return format.format(bytes / 1e6) + " MB";
 }
 
 // Only the upload transport can measure bytes. A completed transfer still
@@ -26,6 +25,9 @@ export function mountMediaPreview({ language, copy }) {
   const surface = byId("media-surface");
   const transferLabel = byId("transfer-label");
   const amount = byId("transfer-amount");
+  const button = byId("transfer-toggle");
+  const restart = byId("transfer-restart");
+  const receipt = byId("transfer-receipt");
   const choose = byId("social-choose");
   const mediaActions = byId("media-actions");
   const info = byId("media-info");
@@ -34,6 +36,9 @@ export function mountMediaPreview({ language, copy }) {
   let url;
   const size = bytes => formatMediaBytes(bytes, language);
   function reset() {
+    button.hidden = restart.hidden = receipt.hidden = true;
+    button.onclick = null;
+    restart.textContent = receipt.querySelector("bdi").textContent = "";
     preview.replaceChildren();
     if (url) URL.revokeObjectURL(url);
     url = undefined;
@@ -99,13 +104,31 @@ export function mountMediaPreview({ language, copy }) {
     transferLabel.textContent = progress.complete ? validating : uploading;
   }
   function recovering() {
-    amount.textContent = "";
-    bar.removeAttribute("value");
     transferLabel.textContent = copy("החיבור נקטע. בודקים מאיפה להמשיך…", "Connection interrupted. Checking where to resume…");
   }
-  function finish() {
+  function control(toggle, reason) {
+    button.hidden = !toggle;
+    button.onclick = toggle;
+    button.textContent = reason ? copy("המשך העלאה", "Resume upload") : copy("השהיה", "Pause");
+    if (reason === "offline") transferLabel.textContent = copy("אין חיבור. נמשיך כשהרשת תחזור.", "Offline. The upload will resume when you reconnect.");
+    else if (reason === "interrupted") transferLabel.textContent = copy("החיבור נקטע. בדקו את הרשת ולחצו על המשך העלאה.", "Connection interrupted. Check your network and resume.");
+    else if (reason === "paused") transferLabel.textContent = copy("ההעלאה מושהית. השאירו את העמוד פתוח.", "Upload paused. Keep this page open.");
+  }
+  function resumed(offset, total) {
+    update({loaded:offset, total, lengthComputable:true});
+    restart.hidden = false;
+    restart.textContent = offset === total ? copy("האחסון אישר את הקובץ המלא.", "Storage confirmed the full file.")
+      : copy("ההעלאה חודשה לאחר שהאחסון אישר ", "Resumed after storage confirmed ") + offset.toLocaleString("en-US") +
+        copy(" בתים", " bytes") + " (" + Math.floor(100 * offset / total) + "%)";
+  }
+  function finish(result) {
     transfer.hidden = true;
     info.dataset.state = "uploaded";
+    if (result) {
+      receipt.hidden = false;
+      receipt.querySelector("summary").textContent = copy("פרטי ההעלאה", "Upload details") + " · 100%";
+      receipt.querySelector("bdi").textContent = result.size.toLocaleString("en-US") + " bytes · CRC32C " + result.crc32c;
+    }
   }
-  return { reset, show, start, update, finish, recovering };
+  return { reset, show, start, update, finish, recovering, control, resumed };
 }

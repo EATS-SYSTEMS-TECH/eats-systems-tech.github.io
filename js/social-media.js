@@ -1,8 +1,9 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
 import { mountSocialCalendar } from "./social-calendar.js?v=20261224composer1";
+import { effectiveLimit, fileSizeIssues, mountSizeDialog } from "./social-limits.js?v=20261224limits1";
 import { mountSocialHistory } from "./social-history.js?v=20261224composer1";
-import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224composer2";
-import { resumeSocialVideo } from "./social-resumable.js?v=20261224composer2";
+import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
+import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
@@ -56,6 +57,7 @@ try {
 }
 const title = copy("מדיה חברתית", "Social Media");
 const preview = mountMediaPreview({ language, copy });
+const sizeDialog = mountSizeDialog({ language, copy, input, platformInputs });
 const dashboardHref = "/dashboard/" + localeQuery(language);
 const brand = document.querySelector(".platform-header .brand");
 brand.href = dashboardHref;
@@ -148,8 +150,11 @@ function showDestinationReadiness(platforms, simulation) {
     else if (platform === "facebook") reason = copy("נדרש חיבור אפליקציית Meta לדף לצורך פרסום.", "Publishing requires a Meta app connected to this Page.");
     else if (platform === "instagram") reason = copy("נדרש חיבור אפליקציית Meta לחשבון המקצועי לצורך פרסום.", "Publishing requires a Meta app connected to this professional account.");
     else reason = copy("מסירת טיוטה דורשת אישור TikTok.", "Draft upload requires TikTok approval.");
-    if (destination?.videoLimit && destination.publishingEnabled && !simulation) {
-      reason += copy(" מגבלת וידאו ", " Video limit ") + formatMediaBytes(destination.videoLimit, language) + ".";
+    const videoCap = effectiveLimit(platform, "videoLimit", destination);
+    if (Number.isFinite(videoCap) && destination?.publishingEnabled && !simulation) {
+      const dashboard = videoCap >= access.uploadLimit;
+      reason += (dashboard ? copy(" מגבלת וידאו בדשבורד ", " Dashboard video limit ") : copy(" מגבלת וידאו ", " Video limit ")) +
+        formatMediaBytes(Math.min(videoCap,access.uploadLimit),language) + ".";
     }
     const row = document.createElement("li");
     const note = document.createElement("span");
@@ -183,7 +188,7 @@ function requiresLiveCaption(platforms) {
 function videoRestrictions(platforms) {
   if (selection?.type !== "video/mp4") return [];
   return (access.destinations ?? []).filter(target => platforms.includes(target.platform) &&
-    (selection.size > target.videoLimit || (target.mediaTypes && !target.mediaTypes.includes(selection.type))));
+    target.mediaTypes && !target.mediaTypes.includes(selection.type));
 }
 
 function chooseInitialDestinations() {
@@ -227,11 +232,10 @@ function updateForm(refreshAccounts = true) {
     return formats ? formats.length === 1 && formats[0] === "video/mp4" : p === "youtube" || (p === "tiktok" && simulation);
   });
   const ig = platforms.includes("instagram") && access?.destinations?.find(d => d.platform === "instagram" && d.publishingEnabled);
-  const igIncompatible = Boolean(ig && selection && (!ig.mediaTypes.includes(selection.type) || (selection.type === "image/jpeg" && selection.size > ig.photoLimit)));
-  const fb = platforms.includes("facebook") && access?.destinations?.find(d => d.platform === "facebook" && d.publishingEnabled);
-  const fbIncompatible = Boolean(fb && selection?.type.startsWith("image/") && selection.size > fb.photoLimit);
+  const igIncompatible = Boolean(ig?.mediaTypes && selection && !ig.mediaTypes.includes(selection.type));
+  const sizeIssues = fileSizeIssues(selection, platforms, access);
   const restricted = videoRestrictions(platforms);
-  const incompatible = restricted.length || fbIncompatible || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const incompatible = sizeIssues.length || restricted.length || igIncompatible || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -245,14 +249,14 @@ function updateForm(refreshAccounts = true) {
     formatNote.textContent = copy("נדרש קובץ MP4 ליעדי הווידאו שנבחרו.", "The selected video destinations require an MP4 file.");
   }
   if (igIncompatible) formatNote.textContent = copy("ל־Instagram בחרו JPEG עד 8MB או סרטון MP4, או הסירו את Instagram מרשימת היעדים.", "Choose a JPEG up to 8 MB or an MP4 for Instagram, or deselect Instagram.");
-  if (fbIncompatible) formatNote.textContent = (igIncompatible ? formatNote.textContent + " " : "") +
-    copy("ל־Facebook בחרו תמונה עד 10MB או הסירו את Facebook מרשימת היעדים.", "Choose an image up to 10 MB for Facebook or deselect Facebook.");
   if (restricted.length) {
-    const limits = restricted.map(target => byId("channel-" + target.platform).textContent + " · " +
-      (selection.size > target.videoLimit ? formatMediaBytes(target.videoLimit, language) : copy("ללא וידאו", "No video")));
-    const oversized = restricted.every(target => selection.size > target.videoLimit);
-    formatNote.textContent = (oversized ? copy("גודל הסרטון חורג מהמגבלה של ", "The video exceeds the limit for ")
-      : copy("הסרטון אינו מתאים ליעדים הבאים. ", "Video incompatible with ")) + limits.join(", ") + ".";
+    const names = restricted.map(target => byId("channel-" + target.platform).textContent);
+    formatNote.textContent = copy("הסרטון אינו מתאים ליעדים הבאים. ", "Video incompatible with ") + names.join(", ") + ".";
+  }
+  if (sizeIssues.length) {
+    const limits = sizeIssues.map(issue => (issue.platform ? byId("channel-" + issue.platform).textContent : "WIFIGATE") +
+      " · " + formatMediaBytes(issue.limit, language));
+    formatNote.textContent = copy("גודל הקובץ חורג מהמגבלה של ", "The file exceeds the limit for ") + limits.join(", ") + ".";
   }
   if (selection?.pendingFile) {
     formatNote.hidden = false;
@@ -275,6 +279,7 @@ function clearSelection() {
   const previous = selection;
   selection = undefined;
   previous?.controller.abort();
+  sizeDialog.close();
   preview.reset();
   updateForm();
 }
@@ -287,27 +292,48 @@ function selectFile(files) {
   if (!files.length) return;
   const file = files[0];
   const large = file.size > (access.directUploadThreshold ?? access.uploadLimit);
-  if (files.length !== 1 || !access.mediaTypes.includes(file.type) || !file.size || file.size > access.uploadLimit ||
-      (large && (!access.resumableUploadsEnabled || file.type !== "video/mp4"))) {
+  if (files.length !== 1 || !access.mediaTypes.includes(file.type) || !file.size) {
     status.textContent = copy("בחרו קובץ אחד מסוג JPEG, PNG או MP4 בגודל המותר.", "Choose one JPEG, PNG or MP4 file within the size limit.");
     input.value = "";
     return;
   }
-  selection = { id: crypto.randomUUID(), type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
+  const issues = fileSizeIssues(file,selectedPlatforms(),access);
+  const app = issues.find(issue => !issue.platform);
+  if (app) {
+    status.textContent = copy("הקובץ גדול ממגבלת ההעלאה של WIFIGATE. ", "The file exceeds the WIFIGATE upload limit of ") +
+      formatMediaBytes(app.limit,language) + ".";
+    input.value = "";
+    sizeDialog.show(file,issues,false);
+    return;
+  }
+  selection = { id: crypto.randomUUID(), name: file.name, type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
   preview.show(file);
-  if (large) {
+  if (large || issues.length) {
     selection.pendingFile = file;
     checkDestinations();
   } else void uploadSelection(selection, file, false);
 }
 
-function checkDestinations() {
+function checkDestinations(event) {
   const file = selection?.pendingFile;
   const platforms = selectedPlatforms();
-  if (file && (platformField.hidden || platforms.length) && !videoRestrictions(platforms).length) {
+  const issues = fileSizeIssues(selection,platforms,access);
+  if (issues.length) {
+    updateForm();
+    // Reopen only for a new file or a newly checked, incompatible destination.
+    if (!event || (event.target.checked && issues.some(issue => issue.platform === event.target.value))) {
+      sizeDialog.show(selection,issues,Boolean(file));
+    }
+    return;
+  }
+  const acceptsFormat = !file || platforms.every(platform => {
+    const formats = access.destinations?.find(target => target.platform === platform)?.mediaTypes;
+    return formats ? formats.includes(file.type) : file.type === "video/mp4" || !["youtube","tiktok"].includes(platform);
+  });
+  if (file && (platformField.hidden || platforms.length) && acceptsFormat) {
     // Consume once. A second checkbox change must not create another session.
     delete selection.pendingFile;
-    void uploadSelection(selection, file, true);
+    void uploadSelection(selection, file, file.size > (access.directUploadThreshold ?? access.uploadLimit));
   } else updateForm();
 }
 
@@ -317,6 +343,8 @@ async function uploadSelection(current, file, large) {
   try {
     const transfer = {
       signal: current.controller.signal,
+      onControl(toggle, reason) { if (selection === current) preview.control(toggle, reason); },
+      onResume(offset) { if (selection === current) preview.resumed(offset, file.size); },
       onRecover() { if (selection === current) preview.recovering(); },
       onUploadProgress(event) {
         if (selection === current && !current.uploaded) preview.update(event);
@@ -325,13 +353,13 @@ async function uploadSelection(current, file, large) {
     if (large) {
       const { uploadUrl } = await startResumableSocialUpload(user, current.id, current.size);
       if (selection !== current) return;
-      await resumeSocialVideo(uploadUrl, file, transfer);
+      current.receipt = await resumeSocialVideo(uploadUrl, file, transfer);
     } else {
       await uploadSocialMedia(user, current.id, file, transfer);
     }
     if (selection !== current) return;
     current.uploaded = true;
-    preview.finish();
+    preview.finish(current.receipt);
     status.textContent = copy("המדיה הועלתה.", "Media uploaded.");
   } catch (error) {
     if (selection !== current) return;

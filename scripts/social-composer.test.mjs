@@ -4,6 +4,7 @@ import { scenario, startSite } from "./platform-test-fixtures.mjs";
 import { scheduleInstant } from "../js/social-calendar.js";
 import { formatMediaBytes, transferProgress } from "../js/social-transfer.js";
 import { resumeSocialVideo } from "../js/social-resumable.js";
+import { fileSizeIssues } from "../js/social-limits.js";
 
 const MiB = 1024 * 1024;
 const image = { name: "preview.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jPF8AAAAASUVORK5CYII=", "base64") };
@@ -42,6 +43,35 @@ async function fixture(t, overrides, respond) {
   await page.locator("#social-form").waitFor();
   return {page, context};
 }
+
+test("preflight respects exact decimal Meta limits, tighter server caps and separate WIFIGATE limits", () => {
+  const caps = {...availability,destinations:[
+    {platform:"facebook",photoLimit:10*MiB,videoLimit:2_000_000_000},
+    {platform:"instagram",photoLimit:8*MiB,videoLimit:300_000_000},
+    {platform:"youtube",videoLimit:2_000_000_000},
+  ]};
+  const check = (type, size, ...channels) => fileSizeIssues({type,size},channels,caps);
+  assert.deepEqual(check("image/jpeg",8_000_000,"instagram"),[]);
+  assert.deepEqual(check("image/jpeg",8_000_001,"facebook","instagram"),[{platform:"instagram",limit:8_000_000}]);
+  assert.deepEqual(check("image/jpeg",10_000_000,"facebook"),[]);
+  assert.deepEqual(check("image/jpeg",10_000_001,"facebook","instagram"),[{platform:"facebook",limit:10_000_000},{platform:"instagram",limit:8_000_000}]);
+  assert.deepEqual(check("video/mp4",300_000_000,"instagram"),[]);
+  assert.deepEqual(check("video/mp4",300_000_001,"youtube","facebook"),[]);
+  assert.deepEqual(check("video/mp4",2_000_000_000,"facebook"),[]);
+  assert.deepEqual(check("video/mp4",2_000_000_001,"facebook","youtube"),[{platform:null,limit:2_000_000_000}]);
+  assert.deepEqual(check("image/jpeg",12*MiB+1),[{platform:null,limit:12*MiB}]);
+  caps.destinations[1].videoLimit = 200_000_000;
+  assert.deepEqual(check("video/mp4",200_000_001,"instagram"),[{platform:"instagram",limit:200_000_000}]);
+  assert.deepEqual(check("video/mp4",1_000_000_001,"threads","linkedin","x"),[
+    {platform:"threads",limit:1_000_000_000},{platform:"linkedin",limit:500_000_000},{platform:"x",limit:512_000_000},
+  ]);
+  assert.deepEqual(check("image/png",8_000_001,"x","threads","linkedin"),[
+    {platform:"x",limit:5_000_000},{platform:"threads",limit:8_000_000},
+  ]);
+  assert.deepEqual(check("video/mp4",2_000_000_001,"tiktok"),[{platform:null,limit:2_000_000_000}]);
+  caps.directUploadThreshold = 25_000_000;
+  assert.deepEqual(check("image/png",20_000_001,"tiktok"),[{platform:"tiktok",limit:20_000_000}]);
+});
 
 test("only known, measured transport bytes produce a percentage", async () => {
   assert.equal(transferProgress({loaded:1,total:2,lengthComputable:false}),undefined);
@@ -232,6 +262,14 @@ test("Instagram size preflight retains only a local file until the selected dest
     node.dispatchEvent(new DragEvent("drop",{bubbles:true,dataTransfer}));
   });
   await page.getByText(/Instagram · 300 MB.*still on your device/).waitFor();
+  const dialog = page.getByRole("dialog",{name:"File too large"});
+  await dialog.waitFor();
+  assert.match(await dialog.innerText(),/Meta/);
+  assert.match(await dialog.innerText(),/300,000,001 bytes/);
+  assert.match(await dialog.innerText(),/300,000,000 bytes/);
+  assert.equal(await dialog.locator("#social-size-limits li").count(),1);
+  await dialog.getByRole("button",{name:"Change destinations"}).click();
+  assert.equal(await page.locator("input[value=instagram]").evaluate(el=>el===document.activeElement),true);
   assert.equal(await page.locator("#transfer").isHidden(),true);
   assert.equal(await page.locator("#social-status").textContent(),"");
   assert.equal(await page.locator("#social-approve").isDisabled(),true);
@@ -242,6 +280,64 @@ test("Instagram size preflight retains only a local file until the selected dest
   await page.locator("label:has(input[value=facebook])").click();
   await page.getByText(/Upload failed/).waitFor();
   assert.deepEqual(started,[{mediaType:"video/mp4",size:300000001}]);
+});
+
+test("photo limits defer a direct PUT, allow keyboard recovery and reopen only for newly blocked targets", async t => {
+  const {page} = await fixture(t,{
+    selectablePlatforms:["facebook","instagram"],
+    destinations:[
+      {...availability.destinations[0],photoLimit:2048},
+      {...availability.destinations[0],platform:"instagram",photoLimit:1024},
+    ],
+    delivery:{mode:"live",platforms:["facebook","instagram"]},
+  }, () => assert.fail("No approval expected"));
+  let transfers = 0;
+  page.on("request",req=>{if (req.method()==="PUT") transfers++;});
+  const file = page.locator("#social-file");
+  const pick = size => file.setInputFiles({name:"photo.png",mimeType:"image/png",buffer:Buffer.alloc(size)});
+  const dialog = page.getByRole("dialog",{name:"File too large"});
+  const fb = page.locator("label:has(input[value=facebook])"), ig = page.locator("label:has(input[value=instagram])");
+  await pick(2049);
+  await dialog.waitFor();
+  assert.equal(await dialog.locator("#social-size-limits li").count(),2);
+  assert.equal(await dialog.locator("#social-size-close:focus").count(),1);
+  await page.setViewportSize({width:320,height:580});
+  assert.equal(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+  await page.keyboard.press("Escape");
+  await ig.click();
+  assert.equal(await dialog.isVisible(),false);
+  assert.equal(transfers,0);
+  await pick(2048);
+  await page.getByText("Media uploaded.").waitFor();
+  assert.equal(transfers,1);
+  await ig.click();
+  await dialog.waitFor();
+  assert.equal(await dialog.locator("#social-size-limits li").count(),1);
+  assert.equal(await page.locator("#social-approve").isDisabled(),true);
+  await dialog.getByRole("button",{name:"Change destinations"}).click();
+  await ig.click();
+  assert.equal(await page.locator("#social-approve").isEnabled(),true);
+  assert.equal(transfers,1);
+  await ig.click();
+  await dialog.getByRole("button",{name:"Close"}).click();
+  await pick(1025);
+  await dialog.getByRole("button",{name:"Change destinations"}).click();
+  await ig.click();
+  await page.getByText("Media uploaded.").waitFor();
+  assert.equal(transfers,2);
+  await fb.click();
+  await page.locator("#media-surface").evaluate(node=>{
+    const file = new File(["video"],"sample.mp4",{type:"video/mp4"});
+    Object.defineProperty(file,"size",{value:2_000_000_001});
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    node.dispatchEvent(new DragEvent("drop",{bubbles:true,dataTransfer}));
+  });
+  await dialog.waitFor();
+  assert.match(await dialog.innerText(),/WIFIGATE/);
+  assert.match(await dialog.innerText(),/2,000,000,001 bytes/);
+  assert.equal(await dialog.locator("#social-size-change").isHidden(),true);
+  assert.equal(transfers,2);
 });
 
 test("private 13 MiB upload resumes from the storage offset without passing user credentials", async t => {

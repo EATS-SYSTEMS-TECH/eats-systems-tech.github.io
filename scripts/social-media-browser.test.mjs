@@ -410,9 +410,16 @@ test("Facebook Page publishing accepts PNG, applies the Page photo limit and sen
   await approve.waitFor();
   const file=page.locator("#social-file");
   await file.setInputFiles({name:"large.png",mimeType:"image/png",buffer:Buffer.alloc(11)});
-  await page.getByText(/ל־Facebook בחרו תמונה/).waitFor();
+  const size = page.getByRole("dialog", {name:"הקובץ גדול מדי"});
+  await size.waitFor();
+  assert.match(await size.innerText(),/Facebook/);
+  assert.match(await size.innerText(),/Meta/);
+  assert.match(await size.innerText(),/10 B/);
+  assert.match(await size.innerText(),/11 B/);
+  await size.getByRole("button",{name:"סגירה"}).click();
   assert.equal(await approve.isDisabled(),true);
   await file.setInputFiles({name:"photo.png",mimeType:"image/png",buffer:Buffer.alloc(10)});
+  assert.equal(await size.isVisible(),false);
   await page.getByText("המדיה הועלתה.").waitFor();
   await page.locator("#social-caption").fill("Page update");
   await approve.click();
