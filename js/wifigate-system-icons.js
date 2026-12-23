@@ -7,6 +7,7 @@ export const systemIconCatalog = Object.freeze({
     "barrier-gate-small", "swing-gate-small", "cantilever-gate-small",
     "garage-small", "door-small", "electromagnetic-lock-small", "pump-small",
     "light-small", "roller-shutter-small", "home-outline", "business-outline", "bed-outline",
+    "briefcase-outline", "shield-checkmark-outline",
   ]),
   "dual-control": Object.freeze([
     "door-small", "barrier-gate-small", "swing-gate-small",
