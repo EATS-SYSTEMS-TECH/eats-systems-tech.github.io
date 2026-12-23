@@ -1,7 +1,7 @@
 import { workspaceText } from "./workspace-copy.js";
 import { payRequest } from "./api/index.js";
 import qrcode from "./vendor/qrcode-generator.js";
-import { createManagerSystemCard } from "./manager-system-card.js";
+import { createManagerSystemCard, managerSystemArt } from "./manager-system-card.js";
 import { createMySystemsRows } from "./my-systems-rows.js";
 import { createManagerOrganizationCard, createOrganizationLogo } from "./manager-organization-card.js";
 import { createManagerOrganizationPicker } from "./manager-organization-picker.js";
@@ -175,14 +175,6 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     if (lastFocus?.isConnected) lastFocus.focus();
   }
   function closeView() { ++generation; cancelDialog(); activity.reset(); selected = undefined; busy = false; }
-  function disabledBanner() {
-    const banner = el("aside", undefined, "manager-note pay-preparation");
-    banner.append(icon("info"));
-    const text = el("div");
-    text.append(el("strong", t("מכינים את סביבת התשלום", "Prepare your payment workspace")), el("p", t("אפשר להגדיר נקודות ותעריפים ולבדוק את התצוגה. סליקה ופתיחת מערכות באמצעות Pay אינן פעילות.", "Configure points and tariffs and review the customer experience. Payments and system opening through Pay are not active.")));
-    banner.append(text);
-    return banner;
-  }
   const organizationRole = role => organizationRoleName(role, language);
   function renderNavigation() {
     organizationPicker?.destroy();
@@ -253,6 +245,11 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const value = createManagerSystemCard({ system: { ...system, name: system.name || system.config?.displayName || t("מערכת", "System"), systemIds: system.systemIds || [system.targetId] }, language, actions });
     value.classList.add("pay-system-card");
     value.dataset.systemId = system.id;
+    if (system.config) {
+      const price = el("div", undefined, "pay-card-rate");
+      price.append(el("span", modeLabel(system.config.accessMode)), el("strong", payTariff(system.config, language)));
+      actions.before(price);
+    }
     return value;
   }
   function fold(title, subtitle, body, open = false) {
@@ -274,7 +271,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       [t("השלימו את הקישור המאומת", "Complete verified linking"), t("בתהליך ההפעלה המבוקר השלימו את אימות המערכת והמתינו לאישור שקושרה לחשבון.", "During controlled activation, complete system verification and wait for confirmation that it is linked to your account.")],
       [t("חזרו אל המערכות שלי באתר", "Return to My systems on the website"), t("פתחו את Pay עם אותו חשבון ולחצו רענון. בחרו את המערכת כדי להכין את הנקודה והתעריף.", "Open Pay with the same account and select Refresh. Choose your system to prepare its point and tariff.")],
     ]) { const step = el("li"); step.append(el("strong", title), el("p", description)); steps.append(step); }
-    guide.append(steps, disabledBanner());
+    guide.append(steps);
     return guide;
   }
   function organizationHeader(organization) {
@@ -285,8 +282,8 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     header.append(createOrganizationLogo({ ...organization, name }, language, "manager-organization-logo"), text, button(t("כל הארגונים", "All organizations"), () => void navigateTo(null, "organizations")));
     content.append(header);
     const details = el("div");
-    details.append(el("p", organizationRole(organization.role), "manager-note"));
-    const disclosure = fold(t("פרטי הארגון", "Organization details"), "", details);
+    details.append(createOrganizationRoleCard({ product: "pay", language, role: organization.role, plan: hasPersonalWorkspace() ? profile.personalRole : null, organizationName: organization.name }));
+    const disclosure = fold(t("התפקיד וההרשאות שלי", "My role and permissions") + " · " + organizationRole(organization.role), "", details);
     disclosure.classList.add("manager-organization-disclosure");
     content.append(disclosure);
   }
@@ -300,7 +297,6 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     if (organization) {
       organizationHeader(organization);
       document.body.dataset.organizationRole = organization.role;
-      content.append(createOrganizationRoleCard({ product: "pay", language, role: organization.role, plan: hasPersonalWorkspace() ? profile.personalRole : null, organizationName: organization.name }));
     } else delete document.body.dataset.organizationRole;
     const bar = el("div", undefined, "manager-toolbar pay-list-toolbar");
     bar.append(el("h3", organizationId ? t("מערכות הארגון", "Organization systems") : t("המערכות שלי", "My systems")), button(t("רענון", "Refresh"), () => void load()));
@@ -318,7 +314,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       grid.replaceChildren();
       const query = search.value.trim().toLocaleLowerCase(language);
       const found = items.filter(system => `${system.name || ""} ${system.targetId || ""} ${system.config?.displayName || ""}`.toLocaleLowerCase(language).includes(query));
-      if (organizationId) for (const system of found) grid.append(card(system, false));
+      if (organizationId) for (const system of found) grid.append(card(system));
       else rows.replaceChildren(...(items.length ? createMySystemsRows({ systems: items, organizations: profile?.organizations ?? [], organizationOf: system => system.organization?.id ?? null, renderCard: system => card(system, false), onOpenOrganization: org => void navigateTo(org.id), searchText: system => `${system.name || ""} ${system.targetId || ""} ${system.config?.displayName || ""}`, language }) : []));
       emptySearch.hidden = !organizationId || found.length !== 0 || items.length === 0;
     };
@@ -375,9 +371,9 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       }
     }
   }
-  async function openSystem(system) {
+  async function openSystem(system, initialTab = "overview") {
     cancelDialog(); activity.reset(); const guard = ++generation;
-    selected = system; tab = "overview"; busy = false;
+    selected = system; tab = initialTab; busy = false;
     loading();
     try {
       const result = await request(`${BASE}/systems/${encodeURIComponent(system.id)}`);
@@ -404,12 +400,12 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       menu.addEventListener("focusout", event => { if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false; });
       menu.append(trigger, actions); header.append(menu);
     }
-    content.append(header, disabledBanner());
+    content.append(header);
     const navigation = el("nav", undefined, "manager-tabs pay-tabs");
     navigation.setAttribute("aria-label", t("סביבת ניהול Pay", "Pay management workspace"));
     navigation.setAttribute("role", "tablist");
     for (const [id, label, glyph] of [["overview", t("סקירה", "Overview"), "systems"], ["settings", t("נקודה ותעריף", "Point and tariff"), "tune"], ["activity", t("כרטיסים ותשלומים", "Tickets and payments"), "info"], ["preview", t("תצוגת לקוח", "Customer preview"), "qr"]]) {
-      const b = button(label, () => { if (!busy && id !== tab && canLeave()) { tab = id; renderSystem(); } }); b.dataset.payTab = id; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === id));
+      const b = button(label, () => { if (!busy && id !== tab && canLeave()) { tab = id; renderSystem(); } }); b.prepend(icon(glyph)); b.dataset.payTab = id; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === id));
       if (tab === id) b.setAttribute("aria-current", "page"); navigation.append(b);
     }
     content.append(navigation);
@@ -418,72 +414,231 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     else if (tab === "preview") renderPreview();
     else renderOverview();
   }
+  function modeLabel(mode) {
+    return mode === "metered" ? t("לפי זמן שהייה", "Pay on exit") : mode === "timed" ? t("גישה לזמן מוגדר", "Timed access") : t("כניסה אחת", "Single entry");
+  }
+  const statusNames = {
+    payment_verified: t("בתוקף", "Valid"), expired: t("פג תוקף", "Expired"), refunded: t("זוכה", "Refunded")
+  };
+  const statusOf = row => row.status === "payment_verified" && Date.parse(row.validUntil) <= Date.now() ? "expired" : row.status;
+  function ledger() {
+    return (selected.paymentActivity || []).filter(row =>
+      row?.paymentMode === "mock" && row.chargedMinor === 0 && row.currency === "ILS" &&
+      /^[a-f0-9]{64}$/.test(row.id) && /^WGT-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(row.number) &&
+      Object.hasOwn(statusNames, row.status) && Number.isSafeInteger(row.priceMinor) && row.priceMinor >= 0 &&
+      Number.isFinite(Date.parse(row.verifiedAt)) && Number.isFinite(Date.parse(row.validUntil)));
+  }
+  function summary(rows) {
+    const line = el("dl", undefined, "pay-totals");
+    for (const [name, count] of [
+      [t("כרטיסים שהונפקו", "Tickets issued"), rows.length],
+      [t("בתוקף", "Valid now"), rows.filter(row => statusOf(row) === "payment_verified").length],
+      [t("פג תוקף", "Expired"), rows.filter(row => statusOf(row) === "expired").length],
+      [t("זיכויים", "Refunds"), rows.filter(row => row.refundedAt).length]
+    ]) {
+      const item = el("div");
+      item.append(el("dt", name), el("dd", count));
+      line.append(item);
+    }
+    if (rows.length === 101) line.append(el("small", t("לפי 101 הכרטיסים האחרונים", "Latest 101 tickets")));
+    return line;
+  }
+  function showRefund(row) {
+    if (busy || !selected.organization || !selected.permissions.canConfigure || statusOf(row) !== "payment_verified") return;
+    cancelDialog();
+    lastFocus = document.activeElement;
+    const guard = generation;
+    const dialog = el("dialog", undefined, "manager-confirm-dialog pay-dialog");
+    dialog.dir = language === "he" ? "rtl" : "ltr";
+    const title = el("h2", t("זיכוי כרטיס", "Refund ticket"));
+    title.id = "pay-refund-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const label = el("label", t("סיבת הזיכוי", "Refund reason"));
+    const form = el("form", undefined, "manager-form pay-refund-form");
+    const reason = el("textarea");
+    reason.maxLength = 120; reason.minLength = 2; reason.required = true; reason.rows = 3;
+    label.append(reason);
+    const alert = el("p"); alert.setAttribute("role", "alert");
+    const controls = el("div", undefined, "manager-confirm-actions");
+    const cancel = button(t("ביטול", "Cancel"), cancelDialog);
+    const confirm = el("button", t("אישור זיכוי", "Confirm refund"), "manager-button pay-button primary");
+    confirm.type = "submit"; controls.append(cancel, confirm);
+    form.append(label, alert, controls);
+    let attempt;
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (busy) return;
+      const value = reason.value.trim();
+      if (value.length < 2) { alert.textContent = t("יש לציין סיבה לזיכוי.", "Enter a refund reason."); reason.focus(); return; }
+      if (attempt?.reason !== value) attempt = { reason: value, key: crypto.randomUUID() };
+      busy = true; confirm.disabled = cancel.disabled = reason.disabled = true;
+      try {
+        const result = await request(BASE + "/tickets/" + row.id + "/refund", "POST", { reason: value }, attempt.key);
+        if (closed || guard !== generation || !dialog.isConnected) return;
+        if (result.ticket?.id !== row.id || result.ticket.status !== "refunded" || result.paymentsEnabled !== false) throw new Error("invalid-response");
+        Object.assign(row, result.ticket);
+        busy = false; cancelDialog(); renderSystem();
+        announce(t("הכרטיס זוכה ותוקפו בוטל.", "Ticket refunded and invalidated."));
+      } catch (error) {
+        if (closed || guard !== generation) return;
+        alert.textContent = errorText(error);
+        busy = false; confirm.disabled = cancel.disabled = reason.disabled = false;
+      }
+    };
+    const ref = el("strong", row.number + " · " + payMoney(row.priceMinor, row.currency, language)); ref.dir = "ltr";
+    dialog.append(title, ref, el("p", t("לאחר האישור הכרטיס לא יהיה תקף.", "This ticket will no longer be valid.")), form);
+    dialog.oncancel = event => { event.preventDefault(); if (!busy) cancelDialog(); };
+    activeDialog = dialog; root.append(dialog); activity.pause(true); dialog.showModal(); reason.focus();
+  }
+  function staffCheck() {
+    const scope = profile?.organizations.find(item => item.id === selected.organization?.id);
+    if (!scope || !["admin", "owner", "staff"].includes(scope.role)) return null;
+    const form = el("form", undefined, "pay-staff-form");
+    const input = el("input");
+    input.type = "password";
+    input.autocomplete = "off"; input.maxLength = 900; input.required = true;
+    input.setAttribute("aria-label", t("קוד כרטיס", "Ticket code"));
+    input.placeholder = t("סרקו את קוד הכרטיס בקורא QR", "Scan the ticket with a QR reader");
+    const submit = el("button", t("בדיקת כרטיס", "Check ticket"), "manager-button pay-button primary");
+    submit.type = "submit";
+    const output = el("output");
+    output.setAttribute("aria-live", "polite");
+    const panel = fold(t("אימות כרטיס בקורא QR", "Verify with a QR reader"), "", form);
+    let sequence = 0;
+    const clear = () => { sequence++; output.replaceChildren(); delete output.dataset.tone; };
+    input.oninput = clear;
+    panel.ontoggle = () => {
+      if (panel.open) input.focus();
+      else { clear(); input.value = ""; }
+    };
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      clear();
+      const token = input.value.trim(); input.value = "";
+      const attempt = sequence;
+      const error = t("לא ניתן לאמת את הכרטיס בנקודה זו.", "Could not verify this ticket at this point.");
+      if (!/^WGT1\.[A-Za-z0-9_-]{1,800}\.[A-Za-z0-9_-]{86}$/.test(token)) {
+        output.textContent = error; return;
+      }
+      submit.disabled = input.disabled = true;
+      try {
+        const result = await request(BASE + "/systems/" + selected.id + "/verify", "POST", { token });
+        if (!panel.isConnected || attempt !== sequence) return;
+        if (!Object.hasOwn(statusNames, result?.status) || result.canOpen !== false || !Number.isFinite(Date.parse(result.validUntil))) throw new Error("invalid-response");
+        const status = statusOf(result);
+        output.dataset.tone = status === "payment_verified" ? "valid" : "inactive";
+        output.textContent = statusNames[status] + " · " + result.number + " · " + payMoney(result.priceMinor, result.currency, language);
+        const hold = status === "payment_verified" ? Math.min(20000, Math.max(0, Date.parse(result.validUntil) - Date.now())) : 20000;
+        setTimeout(() => { if (sequence === attempt) clear(); }, hold);
+      } catch {
+        if (panel.isConnected && attempt === sequence) output.textContent = error;
+      } finally {
+        submit.disabled = input.disabled = false;
+        if (panel.isConnected && panel.open) input.focus();
+      }
+    };
+    form.append(input, submit, output);
+    panel.classList.add("pay-staff");
+    return panel;
+  }
   function renderActivity() {
-    const panel = el("section", undefined, "manager-settings-card pay-panel");
-    const items = Array.isArray(selected.paymentActivity) ? selected.paymentActivity : null;
-    panel.append(el("h3", t("כרטיסים ותשלומים", "Tickets and payments")));
-    if (!items) {
-      panel.append(el("p", t("דיווח העסקאות עדיין לא זמין בשרת המחובר.", "Transaction reporting is not available on this server.")));
-    } else if (!items.length) {
-      panel.append(el("p", t("אין עסקאות במערכת זו.", "No transactions on this system.")));
-    } else {
-      const search = el("input");
-      search.type = "search";
+    const panel = el("section", undefined, "pay-ledger");
+    const data = ledger();
+    const verification = staffCheck();
+    if (verification) panel.append(verification);
+    if (!Array.isArray(selected.paymentActivity)) panel.append(el("p", t("יש לרענן כדי לראות כרטיסים.", "Refresh to view tickets.")));
+    else {
+      panel.append(summary(data));
+      const toolbar = el("div", undefined, "pay-tools");
+      const search = el("input"); search.type = "search";
       search.placeholder = t("חיפוש לפי מספר כרטיס", "Search by ticket number");
       search.setAttribute("aria-label", search.placeholder);
-      const rows = el("div", undefined, "manager-grid");
-      const names = { payment_verified: t("אושר", "Verified"), expired: t("פג תוקף", "Expired"), refunded: t("זוכה", "Refunded") };
-      const result = () => items.filter(item => item.paymentMode === "mock" && item.number.toLowerCase().includes(search.value.trim().toLowerCase()));
+      const filter = el("select"); filter.setAttribute("aria-label", t("מצב כרטיס", "Ticket status"));
+      for (const [value, label] of Object.entries({ all: t("כל הכרטיסים", "All tickets"), ...statusNames })) {
+        const option = el("option", label); option.value = value; filter.append(option);
+      }
+      const rows = el("div", undefined, "pay-ledger-rows");
+      const result = () => data.filter(row => (filter.value === "all" || filter.value === statusOf(row)) &&
+        row.number.toLowerCase().includes(search.value.trim().toLowerCase()));
       const paint = () => {
         rows.replaceChildren();
-        for (const item of result()) {
-          const card = el("article", undefined, "manager-settings-card pay-panel");
-          const time = new Date(item.verifiedAt).toLocaleString(language === "he" ? "he-IL" : "en-GB");
-          card.append(el("strong", item.number), el("p", names[item.status] ?? "—"),
-            el("p", time + " · " + payMoney(item.priceMinor, item.currency, language)),
-            el("small", t("סליקת דמה בלבד. לא נגבה כסף.", "Mock payment only. No money collected.")));
-          rows.append(card);
-        }
-        if (!rows.childElementCount) rows.append(el("p", t("אין תוצאות","No matching tickets")));
-      };
-      search.oninput = paint;
-      panel.append(search, rows);
-      paint();
-      const download = button(t("הורדת CSV", "Download CSV"), () => {
-        const lines = ["number,verifiedAt,status,paymentMode,priceMinor,chargedMinor,currency"];
         for (const row of result()) {
-          if (!/^WGT-[A-F0-9]{4}-[A-F0-9]{4}$/.test(row.number) || !Object.hasOwn(names, row.status) ||
-              !Number.isSafeInteger(row.priceMinor) || row.currency !== "ILS" || row.chargedMinor !== 0) continue;
-          lines.push([row.number, new Date(row.verifiedAt).toISOString(), row.status, "mock", row.priceMinor, 0, "ILS"].join(","));
+          const line = el("article", undefined, "pay-ledger-row");
+          const info = el("div");
+          const code = el("strong", row.number); code.dir = "ltr";
+          info.append(code, el("small", new Date(row.verifiedAt).toLocaleString(language === "he" ? "he-IL" : "en-GB", {dateStyle:"short",timeStyle:"short"})));
+          const state = el("span", statusNames[statusOf(row)], "pay-state"); state.dataset.state = statusOf(row);
+          const details = el("div"); details.append(el("strong", payMoney(row.priceMinor, row.currency, language)), el("small", modeLabel(row.accessMode)));
+          line.append(info, details, state);
+          if (selected.organization && selected.permissions?.canConfigure && statusOf(row) === "payment_verified") {
+            line.append(button(t("זיכוי", "Refund"), () => showRefund(row)));
+          } else if (row.refundedAt) line.append(el("small", t("זוכה", "Refunded")));
+          rows.append(line);
         }
+        if (!rows.childElementCount) rows.append(el("p", data.length ? t("אין תוצאות", "No matches") : t("כרטיסים שיונפקו בנקודה יופיעו כאן.", "Tickets issued at this point will appear here.")));
+      };
+      search.oninput = filter.onchange = paint;
+      const download = button(t("הורדת CSV", "Download CSV"), () => {
+        const lines = ["number,verifiedAt,status,paymentMode,priceMinor,chargedMinor,currency,refundedAt"];
+        for (const row of result()) lines.push([row.number, new Date(row.verifiedAt).toISOString(), statusOf(row), row.paymentMode,
+          row.priceMinor, 0, "ILS", row.refundedAt ? new Date(row.refundedAt).toISOString() : ""].join(","));
         const a = el("a");
         a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
         a.download = "pay-receipts.csv"; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       });
-      panel.append(download);
+      toolbar.append(search, filter, download); panel.append(toolbar, rows); paint();
     }
-    panel.append(button(t("רענון", "Refresh"), async () => {
-      const id = selected.id;
-      await openSystem(selected);
-      if (!closed && selected?.id === id && !busy) { tab = "activity"; renderSystem(); }
-    }));
+    panel.append(button(t("רענון", "Refresh"), () => openSystem(selected, "activity")));
     content.append(panel);
   }
   function renderOverview() {
-    const grid = el("dl", undefined, "manager-facts pay-overview-grid");
-    for (const [label, value] of [
-      [t("שם נקודת התשלום", "Payment point name"), selected.config?.displayName || t("טרם הוגדר", "Not configured")],
-      [t("תעריף מתוכנן", "Planned tariff"), payTariff(selected.config, language)],
-      [t("מצב נקודה", "Point status"), t("תצוגה מקדימה בלבד", "Preview only")],
-    ]) { grid.append(el("dt", label), el("dd", value, "pay-overview-card")); }
-    content.append(grid);
-    const panel = el("section", undefined, "manager-action-panel pay-panel pay-next");
-    const supportedModes = Array.isArray(selected.capabilities?.paymentModes) ? selected.capabilities.paymentModes.filter(mode => ["single-entry", "metered", "timed"].includes(mode)) : [];
-    const unsupported = supportedModes.length === 0;
-    const readOnly = unsupported || (selected.permissions?.canConfigure !== true);
-    panel.append(el("h2", readOnly ? t("פרטי הנקודה של הארגון", "Organization point details") : t("השלב הבא שלכם", "Your next step")), el("p", readOnly ? t("אפשר לצפות בפרטי הנקודה, בתעריף המתוכנן ובתצוגת הלקוח. עדכון ההגדרות זמין למנהלי הארגון.", "View point details, the planned tariff and the customer preview. Organization administrators can update the settings.") : t("הגדירו שם, הסבר ותעריף מתוכנן. לאחר השמירה אפשר לבדוק כיצד הנקודה תיראה למבקר, ולפתוח את קישור התצוגה המקדימה.", "Set a name, description and planned tariff. After saving, review how the point will look to a visitor and open its preview link.")), button(readOnly ? t("פרטי נקודה ותעריף", "Point and tariff details") : t("הגדרת נקודה ותעריף", "Configure point and tariff"), () => { tab = "settings"; renderSystem(); }, "primary"));
-    content.append(panel);
+    const config = selected.config || {};
+    const panel = el("section", undefined, "pay-desk");
+    const detail = el("div", undefined, "pay-desk-info");
+    detail.append(el("span", modeLabel(config.accessMode), "pay-mode"), el("h2", config.displayName || selected.name),
+      el("strong", payTariff(config, language), "pay-rate"));
+    if (config.description) detail.append(el("p", config.description));
+    if (config.accessMode === "single-entry") detail.append(el("p", t("הכרטיס תקף למשך " + config.validityMin + " דקות", "Ticket valid for " + config.validityMin + " minutes")));
+    const actions = el("div", undefined, "pay-desk-actions");
+    actions.append(button(t("נקודה ותעריף", "Point and tariff"), () => { tab = "settings"; renderSystem(); }, "primary"),
+      button(t("קוד QR", "QR code"), () => { tab = "preview"; renderSystem(); }));
+    detail.append(actions);
+    const art = el("img"); art.src = managerSystemArt(selected); art.alt = "";
+    panel.append(detail, art); content.append(panel);
+    if (selected.capabilities?.physicalOpening === false)
+      content.append(el("p", t("פתיחה מהכרטיס דורשת חיבור של בקר השער.", "Connect the gate controller to enable opening with a ticket."), "pay-hardware"));
+    if (config.accessMode === "metered") renderEstimate(config);
+    if (Array.isArray(selected.paymentActivity)) {
+      const section = el("section", undefined, "pay-quick");
+      section.append(el("h3", t("פעילות בנקודה", "Point activity")), summary(ledger()),
+        button(t("לכל הכרטיסים", "View tickets"), () => { tab = "activity"; renderSystem(); }));
+      content.append(section);
+    }
+  }
+  function renderEstimate(config) {
+    const form = el("form", undefined, "pay-estimate");
+    const label = el("label", t("משך שהייה בדקות", "Duration in minutes"));
+    const minutes = el("input"); minutes.type = "number"; minutes.min = "0";
+    minutes.max = String(config.maxSessionMinutes); minutes.value = String(Math.min(60,config.maxSessionMinutes)); minutes.required = true; label.append(minutes);
+    const calculate = el("button", t("חישוב מחיר", "Calculate price"), "manager-button pay-button primary");
+    calculate.type = "submit";
+    const output = el("output");
+    minutes.oninput = () => output.replaceChildren();
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (calculate.disabled) return;
+      const duration = Number(minutes.value);
+      calculate.disabled = true;
+      try {
+        const result = await request(BASE + "/systems/" + selected.id + "/estimate", "POST", { minutes: duration, version: selected.version });
+        if (result.minutes !== duration || result.currency !== config.currency) throw new Error("invalid-response");
+        if (form.isConnected && Number(minutes.value) === duration) output.textContent = payMoney(result.amountMinor, config.currency, language);
+      } catch (error) { if (form.isConnected) output.textContent = errorText(error); }
+      finally { calculate.disabled = false; }
+    };
+    form.append(label, calculate, output); content.append(form);
   }
   // Pay's own eligibility decides; a Roller Shutter (PUSH_BUTTON sides) is
   // named in the reason.
@@ -494,7 +649,8 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
   }
   function renderSettings() {
     const config = selected.config || {};
-    const panel = el("section", undefined, "manager-settings-card pay-panel"); panel.append(el("h3", t("נקודת התשלום שלכם", "Your payment point")), el("p", t("ההגדרות נשמרות כהכנה לסליקה. הן אינן מפעילות חיוב או פותחות מערכת.", "These settings prepare the payment point. They do not enable charging or open a system."), "pay-muted"));
+    const panel = el("section", undefined, "manager-settings-card pay-panel pay-edit");
+    panel.append(el("h3", t("הגדרות נקודת תשלום", "Payment point settings")));
     const form = el("form", undefined, "manager-form manager-settings-form pay-settings-form");
     const fields = new Map();
     let saveAttempt;
@@ -521,22 +677,36 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       form.append(wrapper); fields.set(name, input);
       return wrapper;
     }
-    const publicHint = t("המידע הזה מוצג לכל מי שפותח את קישור התצוגה המקדימה.", "This information is visible to anyone who opens the public preview link.");
+    const publicHint = t("השם וההנחיות יוצגו בסריקת הקוד.", "The name and instructions appear when the code is scanned.");
     field("displayName", t("שם הנקודה שיוצג למבקר", "Point name shown to the visitor"), config.displayName || selected.name, { wide: true, maxLength: 80, hint: publicHint });
-    field("description", t("הסבר למבקר", "Visitor instructions"), config.description || "", { multiline: true, wide: true, required: false, maxLength: 300, hint: publicHint });
+    field("description", t("הסבר למבקר", "Visitor instructions"), config.description || "", { multiline: true, wide: true, required: false, maxLength: 300 });
     const modeChoices = [["single-entry", t("כניסה בודדת", "Single entry")], ["metered", t("לפי זמן", "By time")], ["timed", t("גישה לחלון זמן", "Timed access")]].filter(([mode]) => unsupported ? mode === (config.accessMode || "single-entry") : supportedModes.includes(mode));
     field("accessMode", t("סוג תעריף", "Tariff type"), config.accessMode || supportedModes[0] || "single-entry", { choices: modeChoices });
     field("currency", t("מטבע", "Currency"), config.currency || "ILS", { choices: [["ILS", "ILS · ₪"], ["USD", "USD · $"], ["EUR", "EUR · €"]] });
-    const price = field("price", t("מחיר מתוכנן", "Planned price"), ((config.priceMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
+    const price = field("price", t("מחיר", "Price"), ((config.priceMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
     const hourly = field("hourlyRate", t("תעריף לשעה", "Hourly rate"), ((config.hourlyRateMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
     const cap = field("dailyCap", t("תקרת מחיר יומית", "Daily price cap"), config.dailyCap == null ? "" : (config.dailyCap / 100).toFixed(2), { number: true, step: .01, min: .01, max: 1000, required: false, hint: t("אפשר להשאיר ריק", "Optional") });
     const window = field("windowMin", t("חלון גישה בדקות", "Access window in minutes"), config.windowMin ?? 60, { number: true, min: 15, max: 1440, step: 5 });
     const validity = field("validityMin", t("תוקף כניסה בדקות", "Entry validity in minutes"), config.validityMin ?? 15, { number: true, min: 5, max: 120 });
-    const grace = field("graceMinutes", t("דקות חסד", "Grace period in minutes"), config.graceMinutes ?? 0, { number: true, max: 120 });
+    const grace = field("graceMinutes", t("משך שהייה ללא תשלום בדקות", "Free stay in minutes"), config.graceMinutes ?? 0, { number: true, max: 120 });
     const maxSession = field("maxSessionMinutes", t("משך שהייה מרבי בדקות", "Maximum session in minutes"), config.maxSessionMinutes ?? 1440, { number: true, min: 1, max: 10080 });
-    function conditional() {
+    const rate = el("output", undefined, "pay-live-rate");
+    rate.setAttribute("aria-live", "polite");
+    form.append(rate);
+    function updateRate() {
       const mode = fields.get("accessMode").value;
-      for (const [wrapper, visible] of [[price, mode !== "metered"], [hourly, mode === "metered"], [cap, mode === "metered"], [window, mode === "timed"], [validity, mode !== "metered"], [grace, mode === "metered"], [maxSession, mode === "metered"]]) {
+      const read = name => fields.get(name).value;
+      const amount = read(mode === "metered" ? "hourlyRate" : "price");
+      rate.replaceChildren(el("span", modeLabel(mode)));
+      if (amount === "" || !Number.isFinite(Number(amount))) return;
+      const price = Math.round(Number(amount) * 100);
+      rate.append(el("strong", payTariff({ accessMode: mode, priceMinor: price, hourlyRateMinor: price, currency: read("currency"), windowMin: read("windowMin") }, language)));
+    }
+    form.addEventListener("input", updateRate);
+    function conditional() {
+      updateRate();
+      const mode = fields.get("accessMode").value;
+      for (const [wrapper, visible] of [[price, mode !== "metered"], [hourly, mode === "metered"], [cap, mode === "metered"], [window, mode === "timed"], [validity, mode === "single-entry"], [grace, mode === "metered"], [maxSession, mode === "metered"]]) {
         wrapper.hidden = !visible; wrapper.querySelector("input").disabled = readOnly || !visible;
       }
       if (readOnly) for (const input of fields.values()) input.disabled = true;
@@ -574,9 +744,9 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         const result = await request(`${BASE}/systems/${encodeURIComponent(selected.id)}/config`, "PATCH", data, saveAttempt.key);
         if (closed || guard !== generation) return;
         if (!result.system || result.system.id !== selected.id || result.paymentsEnabled !== false) throw new Error("invalid-response");
-        selected = result.system;
+        selected = { ...result.system, paymentActivity: selected.paymentActivity };
         { const at = items.findIndex(system => system.id === selected.id); if (at >= 0) items[at] = selected; }
-        busy = false; renderSystem(); announce(t("ההגדרות נשמרו. סליקה אינה פעילה.", "Settings saved. Payments are not active."));
+        busy = false; renderSystem(); announce(t("ההגדרות נשמרו.", "Settings saved."));
       } catch (error) {
         if (!closed && guard === generation) { notice.textContent = errorText(error); notice.setAttribute("role", "alert"); reload.hidden = !(error?.status === 409 || error?.code === "VERSION_CONFLICT"); }
       } finally {
@@ -591,10 +761,16 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const panel = el("section", undefined, "manager-card pay-panel pay-preview-layout");
     const customer = el("article", undefined, "pay-customer-preview");
     customer.append(el("span", "WIFIGATE PAY", "pay-eyebrow"), el("span", t("תצוגה מקדימה", "Preview"), "pay-pill"), el("h2", selected.config?.displayName || selected.name), el("p", selected.config?.description || t("פרטי נקודת התשלום", "Payment point details")), el("strong", payMoney(selected.config?.accessMode === "metered" ? selected.config.hourlyRateMinor : selected.config?.priceMinor, selected.config?.currency, language), "pay-preview-price"));
-    customer.append(el("p", selected.config?.accessMode === "metered" ? t("לשעה, לפי התעריף המתוכנן", "Per hour at the planned tariff") : selected.config?.accessMode === "timed" ? t(`חלון גישה: ${selected.config.windowMin} דקות`, `Access window: ${selected.config.windowMin} minutes`) : t("עבור כניסה בודדת", "For a single entry"), "pay-muted"));
-    const disabled = el("div", t("התשלום אינו פעיל כרגע", "Payments are not active"), "pay-unavailable"); customer.append(disabled, el("small", t("זוהי תצוגה בלבד. לא מתבצע חיוב ולא נשלחת פקודת פתיחה.", "This is a preview. No charge or opening command is sent.")));
+    customer.append(el("p", selected.config?.accessMode === "metered" ? t("לשעה, בחישוב לפי דקה", "Per hour, billed by the minute") : selected.config?.accessMode === "timed" ? t(`חלון גישה: ${selected.config.windowMin} דקות`, `Access window: ${selected.config.windowMin} minutes`) : t("עבור כניסה בודדת", "For a single entry"), "pay-muted"));
+    customer.append(el("div", modeLabel(selected.config?.accessMode), "pay-mode"));
+    if (selected.config?.accessMode === "single-entry") customer.append(el("p", selected.config.validityMin + t(" דקות למימוש הכרטיס", " minutes to use your ticket")));
+    if (selected.config?.accessMode === "metered") {
+      const cfg = selected.config;
+      if (cfg.graceMinutes) customer.append(el("p", t("שהייה ללא תשלום עד ", "Stay free up to ") + cfg.graceMinutes + t(" דקות", " minutes")));
+      if (cfg.dailyCap) customer.append(el("p", t("תקרה יומית", "Daily cap") + " · " + payMoney(cfg.dailyCap, cfg.currency, language)));
+    }
     const sharing = el("section", undefined, "pay-sharing"); sharing.append(el("h2", t("קישור ו־QR לנקודה", "Point link and QR")));
-    const baseUrl = safePayPointUrl(selected.publicPoint?.url);
+    const baseUrl = safePayPointUrl(selected.publicPoint?.url, "https://wifigate.io");
     const url = baseUrl ? baseUrl + (language === "he" ? "&lang=he" : "") : null;
     if (url) {
       const qr = qrcode(0, "M"); qr.addData(url); qr.make();
@@ -604,10 +780,11 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         try { await navigator.clipboard.writeText(url); announce(t("הקישור הועתק.", "Link copied.")); }
         catch { input.focus(); input.select(); announce(t("סמנו והעתיקו את הקישור משדה הקישור.", "Select and copy the link from the link field.")); }
       });
-      const open = el("a", t("פתיחת תצוגה מקדימה", "Open preview"), "manager-button pay-button"); open.href = url; open.target = "_blank"; open.rel = "noopener noreferrer";
-      sharing.append(image, input, copy, open);
-    } else sharing.append(icon("qr"), el("p", t("הקישור עדיין לא זמין. טענו מחדש את פרטי המערכת.", "The link is not available yet. Reload system details.")));
-    sharing.append(el("small", t("אפשר לשתף תצוגה מקדימה. אין להפיץ אותה כנקודת תשלום פעילה.", "You can share the preview. Do not present it as an active payment point.")));
+      const download = el("a", t("שמירת קוד QR", "Save QR code"), "manager-button pay-button primary");
+      download.download = "WIFIGATE-Pay.gif"; download.href = qr.createDataURL(16, 64);
+      sharing.append(image, input, copy, download);
+    } else sharing.append(icon("qr"), el("p", t("טענו מחדש את פרטי המערכת לקבלת קוד.", "Reload the system details to get a code.")));
+    sharing.append(el("small", t("סרקו באפליקציית WIFIGATE מתוך Pay בחשבון מורשה.", "Scan in WIFIGATE Pay with an authorized account.")));
     panel.append(customer, sharing); content.append(panel);
   }
   function showAssignment() {
