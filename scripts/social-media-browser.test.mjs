@@ -217,32 +217,17 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   const { page, context } = await scenario(browser, { admin:true, platformRole:"admin", enrolled:true, verified:true });
   let version = 0;
   const writes = [];
-  await context.route("https://connect.facebook.net/en_US/sdk.js", route => route.fulfill({
-    contentType: "application/javascript", body: `
-      window.FB = { init() {}, login() {} };
-      const bundle = document.createElement("script");
-      bundle.src = "https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture";
-      document.head.append(bundle);`,
-  }));
-  const bundleRequested = Promise.withResolvers();
-  const releaseBundle = Promise.withResolvers();
-  await context.route("https://connect.facebook.net/en_US/bundle/sdk.js/?version=fixture", async route => {
-    bundleRequested.resolve();
-    await releaseBundle.promise;
-    await route.fulfill({ contentType: "application/javascript", body: `
-      window.FB = {
-        init() {},
-        async login(callback, options) {
-          const config = await fetch("https://connect.facebook.net/app_config/json/11/");
-          if (config.ok && options.response_type === "code" && options.config_id === "22") {
-            callback({ authResponse: { code: "fixture-code" } });
-          }
-        }
-      };
-      window.fbAsyncInit?.();` });
+  // Run the actual callback and opener under the registered origin with local files only.
+  const site = "https://wifigate.io";
+  const callback = site + "/dashboard/social-media/meta-callback/";
+  await context.route(site + "/**", async route => {
+    const url = new URL(route.request().url());
+    const response = await context.request.get(origin + url.pathname + url.search);
+    await route.fulfill({response});
   });
-  await context.route("https://connect.facebook.net/app_config/json/11/", route => route.fulfill({
-    headers: { "access-control-allow-origin": "*" }, json: {},
+  await context.route("https://www.facebook.com/**", route => route.fulfill({
+    headers: { "cross-origin-opener-policy": "same-origin" },
+    contentType: "text/html", body: "<title>Simulated consent</title>",
   }));
   await context.route("**/api/v1/social-media/**", async route => {
     const req = route.request();
@@ -254,20 +239,43 @@ test("founder connects both linked Meta assets with a one-use code and can verif
     writes.push([req.method(),path,req.postDataJSON()]);
     return route.fulfill({headers,json:{status:req.method()==="DELETE"?"disconnected":"connected",version:++version}});
   });
-  await page.goto(origin+"/dashboard/social-media/?lang=he");
-  await page.getByRole("button",{name:"חיבור עם Meta"}).click();
-  const consent = page.getByRole("button",{name:"המשך ל־Meta"});
-  try {
-    await bundleRequested.promise;
-    assert.equal(await consent.count(), 0, "Meta consent must wait for the full SDK");
-  } finally {
-    releaseBundle.resolve();
+  await page.goto(site + "/dashboard/social-media/?lang=he");
+  const connect = page.getByRole("button",{name:"חיבור עם Meta"});
+  const states = new Set();
+  async function consent() {
+    const opened = context.waitForEvent("page");
+    await connect.click();
+    const popup = await opened;
+    await popup.waitForURL("https://www.facebook.com/v24.0/dialog/oauth?*");
+    const params = new URL(popup.url()).searchParams;
+    assert.equal(params.get("client_id"), "11");
+    assert.equal(params.get("config_id"), "22");
+    assert.equal(params.get("response_type"), "code");
+    assert.equal(params.get("redirect_uri"), callback);
+    assert.equal(await popup.evaluate(() => window.opener), null);
+    const state = params.get("state");
+    assert.match(state, /^[a-f0-9-]{36}$/);
+    assert.equal(states.has(state), false);
+    states.add(state);
+    return { popup, state };
   }
-  await consent.click();
+  const first = await consent();
+  await first.popup.goto(callback + "?state=invalid&code=untrusted#_=_");
+  assert.equal(first.popup.url(), callback);
+  const closed = first.popup.waitForEvent("close");
+  await first.popup.goto(callback + "?state=00000000-0000-4000-8000-000000000000&code=untrusted", {waitUntil:"commit"});
+  await closed;
+  await page.getByRole("button", { name: "ביטול החיבור" }).click();
+  const denied = await consent();
+  await denied.popup.goto(callback + "?state=" + denied.state + "&error=access_denied", {waitUntil:"commit"});
+  await connect.waitFor();
+  assert.deepEqual(writes, []);
+  const accepted = await consent();
+  await accepted.popup.goto(callback + "?state=" + accepted.state + "&code=fixture-code", {waitUntil:"commit"});
   await page.getByText("דף WIFIGATE וחשבון @wifigate.io מחוברים. הפרסום כבוי.").waitFor();
   await page.getByRole("button",{name:"בדיקת חיבור Meta"}).click();
   await page.getByRole("button",{name:"ניתוק Meta מהדשבורד"}).click();
-  await page.getByRole("button",{name:"המשך ל־Meta"}).waitFor();
+  await connect.waitFor();
   const path = "/api/v1/social-media/accounts/meta";
   assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/verify",{version:1}],["DELETE",path,{version:2}]]);
 });

@@ -9,7 +9,7 @@ import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
-import { mountMetaConnection } from "./social-meta.js?v=20261223sdk1";
+import { mountMetaConnection } from "./social-meta.js?v=20261223oauth1";
 
 const language = pageLanguage();
 const hebrew = language === "he";

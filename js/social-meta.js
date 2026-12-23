@@ -1,31 +1,6 @@
 import { getMetaConnection, changeMetaConnection } from "./api/index.js?v=20261222meta1";
 
-let library;
-async function loadFacebook() {
-  if (!library) {
-    library = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://connect.facebook.net/en_US/sdk.js";
-      function failed() {
-        library = undefined;
-        script.remove();
-        reject(new Error("Meta SDK unavailable"));
-      }
-      // The bootstrap exposes a temporary FB object before the full SDK is ready.
-      window.fbAsyncInit = () => window.FB?.login ? resolve(window.FB) : failed();
-      script.onerror = failed;
-      document.head.append(script);
-    });
-  }
-  let timeout;
-  try {
-    return await Promise.race([library, new Promise((_, reject) => {
-      timeout = setTimeout(() => reject(new Error("Meta SDK timed out")), 15000);
-    })]);
-  } finally {
-    clearTimeout(timeout);
-  }
-}
+const callbackUrl = "https://wifigate.io/dashboard/social-media/meta-callback/";
 
 export function mountMetaConnection(container, user, copy, onState, publishingEnabled = false) {
   const section = document.createElement("section");
@@ -36,7 +11,7 @@ export function mountMetaConnection(container, user, copy, onState, publishingEn
   status.setAttribute("role", "status");
   section.append(heading, status, actions);
   container.replaceChildren(section);
-  let current, sdk;
+  let current;
   function button(label, click) {
     const el = document.createElement("button");
     el.type = "button";
@@ -58,34 +33,50 @@ export function mountMetaConnection(container, user, copy, onState, publishingEn
     else if (current.status === "connected") {
       button(copy("בדיקת חיבור Meta", "Verify Meta connection"), () => change("verify"));
       button(copy("ניתוק Meta מהדשבורד", "Disconnect Meta from dashboard"), () => change("disconnect"));
-    } else if (!sdk) button(copy("חיבור עם Meta", "Connect with Meta"), prepare);
-    else button(copy("המשך ל־Meta", "Continue to Meta"), authorize);
+    } else button(copy("חיבור עם Meta", "Connect with Meta"), authorize);
   }
   async function refresh() {
     message(copy("בודק את חיבור Meta…", "Checking Meta connection…"));
     try { current = await getMetaConnection(user); render(); }
     catch { current = undefined; render(copy("טעינת החיבור נכשלה.", "Could not load the connection.")); }
   }
-  async function prepare() {
-    message(copy("טוען את חלון ההסכמה…", "Loading consent…"));
-    try {
-      const fb = await loadFacebook();
-      if (!section.isConnected) return;
-      fb.init({ appId: current.appId, version: current.graphVersion, cookie: false, xfbml: false, autoLogAppEvents: false });
-      sdk = fb;
-      render();
-    } catch { render(copy("טעינת Meta נכשלה. נסו שוב.", "Could not load Meta. Try again.")); }
-  }
   function authorize() {
-    message(copy("ממתין לאישור ב־Meta…", "Waiting for Meta consent…"));
     const cancel = () => render(copy("ההרשאה לא הושלמה.", "Consent was not completed."));
-    try {
-      sdk.login(response => {
-        if (!section.isConnected) return;
-        if (response?.authResponse?.code) void change("connect", response.authResponse.code);
-        else cancel();
-      }, { config_id: current.configId, response_type: "code", override_default_response_type: true });
-    } catch { cancel(); }
+    const { appId, configId, graphVersion } = current;
+    if (location.origin !== new URL(callbackUrl).origin ||
+        !/^v[1-9]\d{0,2}\.0$/.test(graphVersion) ||
+        ![appId, configId].every(id => /^[1-9]\d{0,24}$/.test(id))) return cancel();
+
+    const state = crypto.randomUUID();
+    const url = new URL(`https://www.facebook.com/${graphVersion}/dialog/oauth`);
+    url.search = new URLSearchParams({
+      client_id: appId, config_id: configId, response_type: "code",
+      redirect_uri: callbackUrl, state, display: "popup",
+    });
+    const popup = window.open("", "_blank", "popup,width=720,height=800");
+    if (!popup) return render(copy("אפשרו חלונות קופצים ונסו שוב.", "Allow pop-ups and try again."));
+    // Meta may detach its popup via COOP, making popup.closed unreliable.
+    // The callback returns through a same-origin, one-use channel instead.
+    popup.opener = null;
+    const channel = new BroadcastChannel("wifigate-meta-" + state);
+    message(copy("ממתין לאישור ב־Meta…", "Waiting for Meta consent…"));
+    button(copy("ביטול החיבור", "Cancel connection"), () => finish());
+    const timeout = setTimeout(() => finish(), 5 * 60 * 1000);
+    window.addEventListener("pagehide", abandon);
+    function abandon() { finish(); }
+    function finish(code) {
+      clearTimeout(timeout);
+      window.removeEventListener("pagehide", abandon);
+      channel.close();
+      if (!code) popup.close();
+      if (!section.isConnected) return;
+      if (typeof code === "string" && code.trim() && code.length <= 4096) void change("connect", code);
+      else cancel();
+    }
+    channel.onmessage = event => {
+      if (event.origin === location.origin && event.data?.state === state) finish(event.data.code);
+    };
+    popup.location.replace(url.href);
   }
   async function change(action, code) {
     message(copy("מעדכן את החיבור…", "Updating connection…"));
