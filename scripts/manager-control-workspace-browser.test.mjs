@@ -6,7 +6,7 @@ import { startSite } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_MANAGER_CONTROL_EVIDENCE;
 const types = ["gate", "dual", "group"];
-const tabs = ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", "override", "wiring", "sensor", "rf", "firmware", "system", "qr", "reset"];
+const tabs = ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", "override", "sensor", "rf", "firmware", "system", "qr", "reset"];
 const mobileTabs = ["overview", "users", "guests", "events"];
 const styles = ["host-portal", "platform", "manager-dashboard", "dashboard-header", "role-guide", "manager-site-theme", "manager-access", "manager-organizations", "manager-operations", "manager-dialogs"];
 const styleProperties = ["display", "padding", "gap", "borderRadius", "backgroundColor", "color", "fontSize", "lineHeight", "minHeight"];
@@ -323,7 +323,7 @@ test("a Roller Shutter, or a Gate that is one of its sides, has no remote Open b
         copy("תריס חשמלי מופעל רק באפליקציית WIFIGATE, עם Safety והחזקת אצבע.", "Roller Shutter is operated only in the WIFIGATE app, with Safety and a finger hold."),
       );
       // The rest of the remote workspace stays: every tab still loads.
-      assert.equal(await page.getByRole("tab").count(), 16);
+      assert.equal(await page.getByRole("tab").count(), tabs.length);
       for (const tab of tabs) await activateTab(page, tab);
       await activateTab(page, "settings");
       if (variant === "roller")

@@ -52,7 +52,6 @@ export function managerFeatureArt(kind, language = "en") {
   if(kind==="auto" || kind==="rf") {
     svg.append(svgNode("rect",{x:44,y:48,width:35,height:56,rx:7,fill:"white",stroke:"#146BFF","stroke-width":3}),path("M54 55H69M60 94H63"),path("M89 72Q120 40 150 72M96 82Q120 56 143 82",true));
   } else if(kind==="sensor") svg.append(path("M27 78H55L65 50L80 99L95 65H128"),path("M145 46Q116 58 145 72M151 39Q108 58 151 80",true));
-  else if(kind==="wiring") svg.append(path("M35 48H79L120 90H146M35 90H79L120 48H146"),svgNode("circle",{cx:35,cy:48,r:5,fill:"#146BFF"}),svgNode("circle",{cx:35,cy:90,r:5,fill:"#146BFF"}));
   else if(kind==="override") svg.append(path("M35 100V60H118V100M48 60V37H106V60M62 40V26H92V40"),svgNode("circle",{cx:77,cy:78,r:7,fill:"#146BFF"}));
   else if(kind==="reset") svg.append(path("M116 57A38 38 0 1 0 119 86M116 34V60H91"));
   else {

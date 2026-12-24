@@ -93,7 +93,7 @@ test("Every Manager locale renders the systems catalogue and connected overview 
     await page.locator(".manager-systems-row .manager-system-open:visible").click();
     await page.locator(".manager-overview-metrics").waitFor({ timeout: 5000 });
     await check("overview");
-    assert.equal(await page.locator("#manager-tabs [role=tab]").count(), 16, lang);
+    assert.equal(await page.locator("#manager-tabs [role=tab]").count(), 15, lang);
     assert.equal(await page.locator(".wm-preview").count(), 2, lang);
     assert.deepEqual(await page.evaluate(() => window.fixtureReads.filter(name => name.startsWith("ADMIN_LIST_"))), [], lang);
     for (const panel of await page.locator(".wm-preview").all()) {
