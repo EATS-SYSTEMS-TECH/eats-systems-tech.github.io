@@ -4,16 +4,16 @@
 // js/shop-shipping-copy.js; cart words (units, order number) in the cart copy.
 export const ORDER_COPY = {
   en: {
-    title: "Your order", description: "Review your WIFIGATE cart, add your details and continue to WhatsApp, where our team completes your order.",
+    title: "Your order", description: "Review your cart, add your details and continue to WhatsApp, where the WIFIGATE team will complete the order with you.",
     crumb: "Order", eyebrow: "Your order", heading: "Almost there. Your order is one step away.",
-    intro: "Review your cart and add your details. Our team then continues your order with you on WhatsApp.",
+    intro: "Review your cart and add your details. Our team will continue the order with you on WhatsApp.",
     stepsLabel: "Order steps", steps: ["Cart", "Details", "WhatsApp"],
     summaryTitle: "In your cart", editCart: "Edit cart", detailsTitle: "Your details",
-    directText: "We'll send the product list to WhatsApp, and our team continues your order with you there.",
+    directText: "We'll send the product list to WhatsApp, and our team will continue the order with you from there.",
     directButton: "Continue to WhatsApp", loading: "Checking availability…",
     emptyTitle: "Your cart is empty", emptyText: "Add products from the shop and come back here to complete your order.", backToShop: "Back to the shop",
-    allSoldOut: "Everything in your cart is sold out. Go back to the shop to choose another product.",
-    doneTitle: "Thank you! We received your order", doneText: "We opened WhatsApp with your order number. Our team continues with you there.", doneWhatsapp: "Open WhatsApp",
+    allSoldOut: "All the products in your cart are sold out. You can go back to the shop and choose another product.",
+    doneTitle: "Thank you! We've received your order", doneText: "We opened WhatsApp with your order number. Our team will continue with you there.", doneWhatsapp: "Open WhatsApp",
     loadError: "We couldn't load the order page. Reload the page and try again.", noscript: "Turn on JavaScript to complete your order.",
   },
   he: {

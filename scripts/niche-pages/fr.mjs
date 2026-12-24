@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Moins de clés qui se copient ou se perdent.",
-          "text": "Une clé peut être copiée, perdue ou ne jamais restituée. L'accès au téléphone est personnel et vous le révoquez d'un simple toucher.",
+          "text": "Une clé peut être copiée, perdue ou ne jamais être rendue. L’autorisation sur le téléphone est personnelle, et vous pouvez la retirer depuis l’application.",
           "tags": [
             "Serrure conservée",
             "Rien à récupérer"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Sans abonnement. Sans prélèvement automatique.",
-          "text": "Vous payez une seule fois le boîtier et l'installation, sans abonnement mensuel ni paiement récurrent.",
+          "title": "Fiabilité et confidentialité.",
+          "text": "Les noms et les numéros de téléphone sont des données sensibles, surtout à l’ère de l’IA. Chez WIFIGATE, ils sont conservés chiffrés et protégés.",
           "tags": [
-            "Paiement unique",
-            "Boîtier et installation"
+            "Données chiffrées",
+            "Confidentialité"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Y a-t-il des frais mensuels ?",
-          "answer": "Non*. Vous payez une seule fois le boîtier et l'installation, et l'ouverture depuis votre téléphone est disponible sans abonnement ni prélèvement automatique.",
+          "answer": "Non*. Vous payez une seule fois l’appareil, et l’ouverture depuis le téléphone est disponible sans abonnement ni prélèvement automatique.",
           "note": "* La gestion à distance via WIFIGATE Manager est un service distinct."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Y a-t-il des frais mensuels ?",
-          "answer": "Non*. Vous payez une seule fois le boîtier et l'installation, et l'ouverture depuis votre téléphone est disponible sans abonnement ni prélèvement automatique.",
+          "answer": "Non*. Vous payez une seule fois l’appareil, et l’ouverture depuis le téléphone est disponible sans abonnement ni prélèvement automatique.",
           "note": "* La gestion à distance via WIFIGATE Manager est un service distinct."
         }
       ]
@@ -886,7 +886,7 @@ export default {
         {
           "icon": "users",
           "title": "Arrivée ou départ d'un salarié : une seule action",
-          "text": "L'intégration et la désintégration effectuent une seule action sur une liste, et non une série d'émissions de badges, de collecte de badges et de changement de serrures. L'accès est accordé et supprimé dans l'application."
+          "text": "Vous l’ajoutez à la liste dans l’application ou l’en retirez, en une seule action. Pas de badge à créer puis à récupérer, pas de serrure à changer."
         },
         {
           "icon": "invite",
@@ -957,7 +957,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Utilisateurs et autorisations. Tout est en ordre.",
-          "text": "L'intégration et la désintégration effectuent une action sur la liste, et lorsque quelqu'un quitte, vous supprimez son accès dans l'application.",
+          "text": "Vous ajoutez le nouveau salarié à la liste dès son premier jour et retirez son autorisation le jour de son départ. Tout se fait dans l’application, et vous savez toujours qui a accès.",
           "tags": [
             "Arrivée d'un salarié",
             "Départ d'un salarié"
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Contrôle d'accès pour espaces de stockage et casiers | WIFIGATE",
-      "seoDescription": "WIFIGATE donne à chaque locataire de stockage ou de casier un accès téléphonique au portail, aux portes et à leur casier, enregistré et amovible dans l'application à la fin de la location.",
+      "seoDescription": "Avec WIFIGATE, le locataire d’un box ou d’un casier ouvre portail, portes et casier avec son téléphone. Accès dans l’historique, retiré en fin de location.",
       "imageAlt": "Une femme ouvre avec son téléphone la porte d'un site de stockage avec casiers et box",
       "faq": [
         {

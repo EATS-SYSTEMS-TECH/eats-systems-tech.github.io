@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "WiFi ゲートについて知っておきたいこと",
     title: "WiFi ゲートアクセスの疑問を、すっきり解消。",
-    subtitle: "設置、接続、費用、ゲストアクセスについて、わかりやすくお答えします。",
     items: [
       {
         question: "WiFi ゲート入退室管理システムとは何ですか？",

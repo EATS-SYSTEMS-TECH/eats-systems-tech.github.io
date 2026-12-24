@@ -7,16 +7,16 @@ export const wifigateLinkLocales = {
     pageTitle: "Open WIFIGATE",
     socialTitle: "WIFIGATE Invitation",
     description: "Open your WIFIGATE invitation securely in the app.",
-    heading: "Opening WIFIGATE…",
+    heading: "Opening WIFIGATE",
     headingFallback: "Continue in WIFIGATE",
     headingMissing: "Unable to open WIFIGATE",
-    statusOpening: "This should only take a moment.",
+    statusOpening: "We're trying to open your invitation in the app.",
     statusMissing: "This invitation link is missing the access details. Ask the sender to share it again.",
-    statusFallback: "Didn't open automatically? Tap below to try again.",
-    openButton: "Open WIFIGATE",
-    copyButton: "Copy link",
-    copiedButton: "Link copied!",
-    copyError: "Couldn't copy link. Please try again."
+    statusFallback: "If WIFIGATE didn't open automatically, use the button below.",
+    openButton: "Open in WIFIGATE",
+    copyButton: "Copy app link",
+    copiedButton: "App link copied",
+    copyError: "We couldn't copy the link. Please try again."
   },
   he: {
     pageTitle: "פתח את WIFIGATE",

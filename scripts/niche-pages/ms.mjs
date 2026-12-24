@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Bolehkah saya melihat siapa yang memasuki bangunan itu?",
-          "answer": "Ya. Sejarah akses menunjukkan jawatankuasa bangunan atau syarikat pengurusan yang membuka pintu masuk dan bila."
+          "answer": "Ya. Dalam sejarah akses, jawatankuasa pengurusan atau syarikat pengurusan boleh melihat siapa yang membuka pintu dan bila."
         },
         {
           "question": "Adakah WIFIGATE menggantikan kod bersama bangunan?",
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Jemputan untuk waktu mahkamah",
+          "title": "Jemputan mengikut waktu tempahan gelanggang",
           "text": "Sesiapa yang menempah gelanggang untuk jam tertentu akan mendapat jemputan tetamu untuk waktu tersebut. Tiada siapa yang perlu menunggu di pintu pagar untuk membenarkan mereka masuk."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Tempah mahkamah. Hantar jemputan untuk waktunya.",
+          "title": "Setiap tempahan ada akses masuknya sendiri.",
           "text": "Sesiapa yang menempah gelanggang untuk jam tertentu akan mendapat jemputan tetamu untuk waktu tersebut.",
           "tags": [
             "Jemputan tetamu",

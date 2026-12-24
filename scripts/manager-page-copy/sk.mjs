@@ -44,7 +44,7 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Stanovenie cien",
-      "title": "Jedna cena za vstup do všetkých vašich budov",
+      "title": "Jedna cena za každý vchod, vo všetkých budovách",
       "subtitle": "Ovládač WIFIGATE funguje plne bez predplatného. Potrebujete len predplatné pre systémy, ktoré pridáte do WIFIGATE Manager.",
       "badge": "Jedna jednoduchá cena",
       "systemsName": "systémy",
@@ -167,7 +167,7 @@ export default {
       "q9": "Sú príkazy bezpečné?",
       "a9": "Dáta a príkazy prechádzajú cez šifrované spojenia medzi prístrojovou doskou, našimi servermi a ovládačom. Prihláste sa do hlavného panela pomocou Google alebo Apple a overovacieho kódu.",
       "q10": "Ako sa vypočítava mesačný poplatok?",
-      "a10": "$1.90 na systém za mesiac\nAk pridáte alebo odstránite systém uprostred mesiaca, zaplatíte iba za dni, počas ktorých bol na vašom informačnom paneli\nJedno nabitie na začiatku každého mesiaca pokrýva predchádzajúci mesiac\nCeny sú v amerických dolároch bez DPH",
+      "a10": "$1.90 mesačne za každý systém\nZa systém pridaný alebo odobraný počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch, bez DPH",
       "q11": "Existuje minimálny poplatok?",
       "a11": "áno. Pre aktívne predplatné je minimum $1.90 mesačne, cena jedného systému, aj keď nie je pripojený žiadny systém. Samotný ovládač WIFIGATE nikdy nepotrebuje predplatné."
     },

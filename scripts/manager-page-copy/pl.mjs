@@ -24,7 +24,7 @@ export default {
         "title": "Zachowaj kod domofonu u swoich mieszkańców",
         "points": [
           "Wyślij kurierom i gościom link jednym dotknięciem, na przykład na WhatsApp",
-          "Link zawiera tymczasowy dojazd, wskazówki dojazdu i lokalizację budynku",
+          "Link zawiera tymczasowe uprawnienie do wejścia, wskazówki dojazdu i lokalizację budynku",
           "Dostęp wygasa automatycznie: szybkie zaproszenia dla kurierów trwają od 15 minut do 24 godzin",
           "Nie ma potrzeby przekazywania kodu kurierom, gościom ani usługodawcom"
         ],
@@ -44,7 +44,7 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Ceny",
-      "title": "Jedna cena za wejście we wszystkich budynkach",
+      "title": "Jedna cena za każdy punkt wejścia, we wszystkich budynkach",
       "subtitle": "Kontroler WIFIGATE działa w pełni bez abonamentu. Potrzebujesz jedynie subskrypcji na systemy, które dodasz do WIFIGATE Manager.",
       "badge": "Jedna prosta cena",
       "systemsName": "Systemy",
@@ -58,7 +58,7 @@ export default {
       "systemsFootnote": "* Minimum miesięczne: $1.90, nawet jeśli żaden system nie jest połączony w obszarze Moje systemy.",
       "organizationsName": "Organizacje",
       "organizationsPer": "za dodatkową organizację miesięcznie",
-      "organizationsRange": "Zarządzasz kilkoma budynkami? Pogrupuj je według obszaru lub klienta, z oddzielnymi administratorami, którzy nie mogą uzyskać dostępu do swoich organizacji.",
+      "organizationsRange": "Zarządzasz wieloma budynkami? Podziel je na organizacje według lokalizacji lub klienta. Każda organizacja ma własnych administratorów, bez dostępu do pozostałych.",
       "organizationsDesc": null,
       "organizationsF1": "3 bezpłatne organizacje na każdym koncie",
       "organizationsF2": "$1 miesięcznie dla każdej dodatkowej organizacji",

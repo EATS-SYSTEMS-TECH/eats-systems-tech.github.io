@@ -224,7 +224,7 @@ function setLanguageSelector($, options, locale, key) {
 export function updateSharedHeader($, data, locale, key) {
   if (!$('.site-header').length) return;
   const copy = data.homepageCopies[locale].navigation, home = buildPagePath(locale), prefix = buildAssetPrefix(locale, key);
-  const translatedCart = !data.protectedLocaleRoutes?.has(key) ? data.shopHeader?.(locale) : undefined;
+  const translatedCart = data.shopHeader?.(locale);
   const menu = $('.topbar-nav').empty();
   for (const item of SITE_NAVIGATION) {
     const link = $('<a>').addClass('nav-link nav__link').attr('href', item.pageKey ? buildPagePath(locale, item.pageKey) : home + '#' + item.hash);
@@ -273,7 +273,7 @@ export function updateSharedHeader($, data, locale, key) {
   for (const [selector, value] of [['.site-account__label', account.signedInAs], ['[data-account-dashboard]', account.dashboard], ['[data-account-sign-out]', account.signOut]]) setLocalizedText($, $(selector), value, locale);
   $('[data-account-dashboard]').attr('href', locale === 'en' || !translatedCart && locale !== 'he' ? '/dashboard/' : `/dashboard/?lang=${locale}`);
   const hebrew = locale === 'he';
-  const cart = translatedCart?.cart ?? (hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'להזמנה', 'בעמוד ההזמנה תבדקו את הסל, תשאירו פרטים ותמשיכו ל־WhatsApp.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', 'Continue to order', 'On the order page, review your cart, add your details and continue to WhatsApp.', 'Confirmed with our team']);
+  const cart = translatedCart?.cart ?? (hebrew ? ['סל קניות', 'סל הקניות', 'סגירת סל הקניות', 'סל הקניות ריק כרגע.', 'מחיר', 'להזמנה', 'בעמוד ההזמנה תבדקו את הסל, תשאירו פרטים ותמשיכו ל־WhatsApp.', 'יתואם מול הצוות'] : ['Shopping cart', 'Your cart', 'Close cart', 'Your cart is empty.', 'Price', 'Continue to order', 'On the order page, review your cart, add your details and continue to WhatsApp.', 'To be arranged with our team']);
   $('.site-cart__trigger').attr('aria-label', cart[0]);
   $('#site-cart-title').text(cart[1]); $('.site-cart__close').attr('aria-label', cart[2]);
   ['.site-cart__empty', '.site-cart__subtotal span', '.site-cart__checkout', '.site-cart__note'].forEach((selector, index) => $(selector).text(cart[index + 3])); $('.site-cart__subtotal strong').text(cart[7]);

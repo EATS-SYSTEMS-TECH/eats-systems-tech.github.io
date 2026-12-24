@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Maaari ko bang makita kung sino ang pumasok sa gusali?",
-          "answer": "Oo. Ipinapakita ng kasaysayan ng pag-access ang komite ng gusali o kumpanya ng pamamahala na nagbukas ng pasukan at kung kailan."
+          "answer": "Oo. Sa kasaysayan ng mga pagpasok, nakikita ng condo association o ng property management company kung sino ang nagbukas at kailan."
         },
         {
           "question": "Pinapalitan ba ng WIFIGATE ang shared na code ng gusali?",
@@ -1160,8 +1160,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Isang imbitasyon para sa oras ng hukuman",
-          "text": "Sinumang mag-book ng korte para sa isang partikular na oras ay makakakuha ng imbitasyon ng bisita para sa mga oras na iyon. Walang kailangang maghintay sa gate para makapasok sila."
+          "title": "Imbitasyong ayon sa oras ng court",
+          "text": "Sa bawat booking ng court, magpadala ng link sa pagpasok na may bisa lang sa mga itinakdang oras."
         },
         {
           "icon": "users",
@@ -1178,8 +1178,8 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Mag-book ng korte. Magpadala ng imbitasyon para sa mga oras nito.",
-          "text": "Sinumang mag-book ng korte para sa isang partikular na oras ay makakakuha ng imbitasyon ng bisita para sa mga oras na iyon.",
+          "title": "May sariling access ang bawat booking.",
+          "text": "Sa bawat booking ng court, magpadala sa mga manlalaro ng link sa pagpasok na may direksyon, para sa mga itinakdang oras.",
           "tags": [
             "Mga imbitasyon ng panauhin",
             "Mga Pahintulot",
@@ -1269,7 +1269,7 @@ export default {
           "answer": "Oo. Bawat miyembro ay nakakakuha ng personal na access sa WIFIGATE app, at direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth para buksan ang pasukan. Walang chip o card na kailangang ipamigay at kolektahin."
         },
         {
-          "question": "Paano bigyan ang player ng access sa korte para lang sa mga oras na na-book niya?",
+          "question": "Paano bibigyan ang manlalaro ng access sa court para lang sa mga oras na na-book niya?",
           "answer": "Padalhan siya mula sa app ng imbitasyon ng bisita na may oras ng simula at oras ng pagtatapos, halimbawa sa WhatsApp. Puwede ring may kasamang direksyon papunta sa lugar ang imbitasyon."
         },
         {
@@ -1277,11 +1277,11 @@ export default {
           "answer": "Oo, para sa lahat nang sabay-sabay. Nagtatakda ang mga admin ng system sa app ng nakaiskedyul na kaganapan na nagpapanatiling bukas o sarado ang pasukan, linggo-linggo o sa partikular na petsa hanggang 90 araw nang maaga. Habang pinapanatiling sarado ng kaganapan ang pasukan, hindi ito mabubuksan mula sa app. Walang hiwalay na limitasyon sa oras para sa bawat miyembro."
         },
         {
-          "question": "Kailangan bang mag-download ng app ang player na nag-book ng korte para makapasok?",
+          "question": "Kailangan bang mag-download ng app ang manlalarong nag-book ng court para makapasok?",
           "answer": "Oo. Ini-install ng player ang WIFIGATE app, nagsa-sign in gamit ang Google o Apple account at ang kanyang numero ng telepono, at binubuksan ang pasukan mula sa app. Kailangan lang ng internet para matanggap ang imbitasyon at makapag-sign in. Sa mismong pasukan, kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth."
         },
         {
-          "question": "Bubukas ba ang pasukan ng korte kahit walang signal o internet?",
+          "question": "Bubukas ba ang pasukan ng court kahit walang signal o internet?",
           "answer": "Oo. Direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal, internet, SIM, o router. Kailangan lang ng internet para makatanggap ng imbitasyon at makapag-sign in sa app, at kailangan lang ang Wi‑Fi para sa WIFIGATE Manager."
         },
         {

@@ -3,8 +3,8 @@
 const labels = {
   en: [
     "Shipping details", "Contact details", "First name", "Last name", "Phone number", "Email",
-    "Shipping address", "Country", "City", "Street and house number", "Apartment, floor or entrance", "State or region", "Postal code", "Delivery notes", "optional",
-    "Confirm order and continue to WhatsApp", "Your delivery details are saved with the order. Only the products and order number go to WhatsApp.", "We couldn't confirm your order. Please try again.",
+    "Shipping address", "Country", "City or town", "Street and house number", "Apartment, floor or entrance", "State or region", "Postal code", "Delivery notes", "optional",
+    "Confirm order and continue to WhatsApp", "Your shipping details will be saved with the order. Only the product list and order number will be sent to WhatsApp.", "We couldn't confirm your order. Please try again.",
   ],
   he: [
     "פרטי משלוח", "פרטי קשר", "שם פרטי", "שם משפחה", "מספר טלפון", "אימייל",

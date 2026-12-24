@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Geen simkaart, geen internet bij de poort en geen maandabonnement",
-        "text": "De poort heeft alleen stroom nodig, de telefoon maakt rechtstreeks verbinding met het apparaat, en je betaalt één keer voor het apparaat en de installatie.",
+        "text": "De poort heeft alleen stroom nodig, de telefoon maakt rechtstreeks verbinding met het apparaat, en je betaalt één keer voor het apparaat.",
         "tags": [
           "Alleen stroom",
           "Eenmalige betaling"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Betaling",
-          "value": "Eenmalig voor het apparaat en de installatie, zonder maandabonnement"
+          "value": "Eenmalig voor het apparaat, zonder maandabonnement"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Wat kost het? Zijn er maandelijkse kosten?",
-        "answer": "Je betaalt één keer voor het WIFIGATE-apparaat en de installatie, zonder maandabonnement en zonder automatische incasso, en de geplande acties zijn inbegrepen. Stuur ons voor een offerte een bericht via WhatsApp."
+        "answer": "Je betaalt één keer voor het WIFIGATE-apparaat, zonder maandabonnement en zonder automatische incasso, en de geplande acties zijn inbegrepen. Stuur ons voor een offerte een bericht via WhatsApp."
       }
     ]
   }

@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Geen abonnement. Geen automatische incasso.",
-          "text": "Je betaalt één keer voor het apparaat en de installatie, zonder maandabonnement en zonder terugkerende betaling.",
+          "title": "Betrouwbaarheid en privacy.",
+          "text": "Namen en telefoonnummers zijn gevoelige gegevens, zeker in het AI-tijdperk. Bij WIFIGATE worden ze versleuteld en beveiligd bewaard.",
           "tags": [
-            "Eenmalige betaling",
-            "Apparaat en installatie"
+            "Versleutelde gegevens",
+            "Privacy"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Zijn er maandelijkse kosten?",
-          "answer": "Nee*. Je betaalt één keer voor het apparaat en de installatie, en openen vanaf je telefoon is beschikbaar zonder abonnement of automatische incasso.",
+          "answer": "Nee*. Je betaalt één keer voor het apparaat, en openen vanaf je telefoon kan zonder abonnement en zonder automatische incasso.",
           "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Zijn er maandelijkse kosten?",
-          "answer": "Nee*. Je betaalt één keer voor het apparaat en de installatie, en openen vanaf je telefoon is beschikbaar zonder abonnement of automatische incasso.",
+          "answer": "Nee*. Je betaalt één keer voor het apparaat, en openen vanaf je telefoon kan zonder abonnement en zonder automatische incasso.",
           "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
         }
       ]
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Een uitnodiging voor de zitting",
+          "title": "Een uitnodiging voor de baantijd",
           "text": "Wie voor een bepaald uur een baan reserveert, krijgt voor die uren een gastuitnodiging. Niemand hoeft bij de poort te wachten om ze binnen te laten."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Boek een rechtbank. Stuur een uitnodiging voor de openingstijden.",
+          "title": "Elke reservering met eigen toegang.",
           "text": "Wie voor een bepaald uur een baan reserveert, krijgt voor die uren een gastuitnodiging.",
           "tags": [
             "Gast nodigt uit",

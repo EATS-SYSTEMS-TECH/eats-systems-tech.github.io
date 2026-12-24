@@ -1322,7 +1322,7 @@ export default {
     "storage-lockers": {
       "label": "Skladové priestory a skrinky",
       "title": "Inteligentný prístup k skladovým priestorom a skrinkám",
-      "heroLead": "Každý prenajímateľ otvára bránu objektu, dvere budovy a svoju vlastnú skrinku zo svojho telefónu. Po skončení výpožičky im odoberiete prístup v aplikácii: žiadne kľúče na vyzdvihnutie, žiadne kódy na zmenu.",
+      "heroLead": "Každý nájomca otvára telefónom bránu areálu, dvere budovy aj svoju skrinku. Keď sa nájom skončí, oprávnenie odoberiete v aplikácii. Medzi nájomcami tak netreba vyberať kľúče ani meniť kódy.",
       "highlights": [
         {
           "icon": "users",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Riadenie prístupu pre sklady a skrinky | WIFIGATE",
-      "seoDescription": "WIFIGATE poskytuje každému prenajímateľovi úložného priestoru alebo skrinky telefónny prístup k bráne, dverám a ich skrinke, ktoré sú prihlásené a odnímateľné v aplikácii, keď sa prenájom skončí.",
+      "seoDescription": "WIFIGATE dáva každému nájomcovi boxu či skrinky osobný prístup telefónom k bráne, dverám aj skrinke, so záznamom v histórii. Po nájme ho odoberiete v aplikácii.",
       "imageAlt": "Žena otvára telefónom dvere skladového areálu so skrinkami a skladovými jednotkami",
       "faq": [
         {

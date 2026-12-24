@@ -71,7 +71,7 @@ export const LANDING_PAGES = [
     key: "shabbat-clock-electric-gate",
     image: nicheImage("electric-gates"),
     published: "2026-10-16",
-    modified: "2026-10-16",
+    modified: "2026-12-24",
     about: ["https://www.wikidata.org/wiki/Q1998267", "https://he.wikipedia.org/wiki/שעון_שבת_(הלכה)"],
     mentions: ["https://www.wikidata.org/wiki/Q102477", "https://en.wikipedia.org/wiki/Shabbat", "https://he.wikipedia.org/wiki/שבת"],
   },

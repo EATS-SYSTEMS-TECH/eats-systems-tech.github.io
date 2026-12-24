@@ -21,19 +21,19 @@ function translation(
 
 export const SECURITY_PROOF_COPY = Object.freeze({
   en: translation(
-    ["Did you know?", "WIFIGATE is designed to resist modern hacking tools.", "4 layers of protection", "Four layers protect each manual opening from the app against reading, forgery or copying."],
+    ["Did you know?", "WIFIGATE is built to stand up to modern hacking tools.", "4 layers of protection", "Every manual opening from the app is protected by four layers, designed to prevent it from being read, forged or copied."],
     [
-      ["Controller authentication", "The app checks that it's connected to your controller."],
+      ["Controller authentication", "The app verifies that it's connected to your controller."],
       ["Encryption", "The command is encrypted in transit."],
       ["Phone authentication", "The controller accepts commands only from an authorized phone."],
-      ["Protection against copying", "A copied opening command cannot be used again."],
+      ["Protection against copying", "Even if someone copies the opening command, they can't use it again."],
     ],
-    ["International encryption standards", "The system uses established NIST algorithms, which are also widely used in finance and government."],
+    ["International encryption standards", "The protection is built on well-known NIST algorithms, which are also widely used in financial and government systems."],
     [
-      "We put that protection to the test.",
-      "Our experts tested manual opening from the app against these tools used to copy or manipulate access commands:",
+      "We put the protection to the test.",
+      "Our experts tested manual opening from the app against today's well-known copying and hacking tools:",
       "with expansion module", "Protected", "Opening from the app withstood every attempt.",
-      "* This section does not cover use of the backup RF remote.",
+      "* The information in this section does not apply to the use of an RF remote (backup remote).",
     ],
   ),
   he: translation(

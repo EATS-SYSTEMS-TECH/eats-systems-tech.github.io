@@ -155,7 +155,7 @@ export default {
       "q3": "Un oaspete trebuie să instaleze aplicația?",
       "a3": "Da. Oaspeții instalează aplicația WIFIGATE, deschid linkul primit și își folosesc telefonul pentru a deschide intrarea când ajung.",
       "q4": "Ce sisteme pot gestiona?",
-      "a4": "Sisteme de poartă, control dublu și obloane electrice și grupuri ale acestor sisteme. Puteți acționa un obturator electric numai din aplicație, în timp ce stați lângă el.",
+      "a4": "Sisteme Gate, Dual Control și rulouri electrice, precum și grupuri ale acestora. Rulourile electrice se acționează doar din aplicație, de lângă rulou.",
       "q5": "Pot administra mai multe clădiri sau clienți?",
       "a5": "Da. Fiecare zonă sau client poate avea propria organizație și administratori. Primele 3 organizații sunt gratuite, iar fiecare organizație suplimentară costă $1 pe lună.",
       "q6": "Câte clădiri poate avea o organizație?",

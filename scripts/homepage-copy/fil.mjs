@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tungkol sa WiFi gate",
     title: "Access gamit ang WiFi gate, malinaw at walang palaisipan.",
-    subtitle: "Malinaw na sagot tungkol sa installation, koneksyon, gastos, at access ng bisita.",
     items: [
       {
         question: "Ano ang WiFi gate access control system?",

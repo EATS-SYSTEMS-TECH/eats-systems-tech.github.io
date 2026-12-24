@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sem SIM, sem internet no portão e sem subscrição mensal",
-        "text": "O portão só precisa de eletricidade, o telemóvel liga-se diretamente ao dispositivo, e paga uma única vez pelo dispositivo e pela instalação.",
+        "text": "O portão só precisa de eletricidade e o telemóvel liga-se diretamente ao dispositivo, pelo qual paga uma única vez.",
         "tags": [
           "Só eletricidade",
           "Pagamento único"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Pagamento",
-          "value": "Uma única vez, pelo dispositivo e pela instalação, sem subscrição mensal"
+          "value": "Uma única vez pelo dispositivo, sem subscrição mensal"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quanto custa? Há alguma mensalidade?",
-        "answer": "Paga uma única vez pelo dispositivo WIFIGATE e pela instalação, sem subscrição mensal nem débito direto, e os eventos agendados estão incluídos. Para pedir um orçamento, envie-nos uma mensagem por WhatsApp."
+        "answer": "Paga uma única vez pelo dispositivo WIFIGATE, sem subscrição mensal nem débito direto, e os eventos agendados estão incluídos. Para pedir um orçamento, envie-nos uma mensagem por WhatsApp."
       }
     ]
   }

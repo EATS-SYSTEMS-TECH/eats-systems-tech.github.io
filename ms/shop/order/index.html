@@ -14,7 +14,7 @@
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=c35f6ad7d188"></script>
+  <script type="module" src="../../../js/shop-order.js?v=342c7e210725"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"ms":{"skipLink":"Langkau ke kandungan utama","eyebrow":"Kebolehcapaian","openButton":"Buka menu kebolehcapaian","closeButton":"Tutup menu kebolehcapaian","title":"Menu kebolehcapaian","description":"Laraskan laman web mengikut cara anda membaca dan menavigasi. Pilihan anda disimpan pada peranti ini.","reset":"Tetapkan semula semua","statusDefault":"Paparan laman standard","statusActive":"{count} pelarasan aktif","hideButton":"Sembunyikan butang kebolehcapaian sehingga halaman dimuat semula","statementLink":"Pernyataan kebolehcapaian","textSize":{"label":"Saiz teks","description":"Besarkan teks di seluruh laman web.","decrease":"Teks lebih kecil","increase":"Teks lebih besar","level":"Saiz teks {percent}%"},"options":{"highContrast":{"label":"Kontras tinggi","description":"Teks gelap pada latar belakang cerah dengan sempadan yang jelas."},"grayscale":{"label":"Skala kelabu","description":"Paparkan laman web tanpa warna."},"underlineLinks":{"label":"Serlahkan pautan","description":"Gariskan dan tandakan setiap pautan."},"readableFont":{"label":"Fon mudah dibaca","description":"Fon ringkas yang sangat mudah dibaca."},"textSpacing":{"label":"Jarak teks","description":"Lebih ruang antara baris, perkataan dan huruf."},"highlightHeadings":{"label":"Serlahkan tajuk","description":"Tandakan tajuk untuk menunjukkan struktur halaman."},"bigCursor":{"label":"Kursor besar","description":"Penuding tetikus yang lebih besar."},"focusHighlight":{"label":"Penanda fokus yang jelas","description":"Garis luar tebal di sekeliling elemen yang mempunyai fokus papan kekunci."},"reducedMotion":{"label":"Hentikan animasi","description":"Hentikan animasi, peralihan dan video latar belakang."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -291,10 +291,10 @@
     </nav>
   </header>
   <div class="site-cart__backdrop" hidden=""></div>
-  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Keranjang membeli-belah&quot;,&quot;remove&quot;:&quot;Menghapus item&quot;,&quot;decrease&quot;:&quot;Mengurangkan kuantiti&quot;,&quot;increase&quot;:&quot;Meningkatkan kuantiti&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;item&quot;,&quot;controller&quot;:&quot;Pengawal&quot;,&quot;subscription&quot;:&quot;Subsidi&quot;,&quot;subscriptionNote&quot;:&quot;Pasukan kami akan menyelesaikan rancangan dengan anda.&quot;,&quot;greeting&quot;:&quot;Hi WIFIGATE, saya ingin mendengar lebih banyak tentang:&quot;,&quot;units&quot;:&quot;Unit&quot;,&quot;rfNote&quot;:&quot;Dengan sokongan alat kawalan jauh 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Nombor pesanan&quot;,&quot;soldOutNow&quot;:&quot;Sesetengah item dalam troli anda baru sahaja kehabisan stok. Sila semak troli anda dan cuba lagi.&quot;,&quot;soldOut&quot;:&quot;Kehabisan stok&quot;}}" data-order-href="/ms/shop/order/">
+  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Keranjang membeli-belah&quot;,&quot;remove&quot;:&quot;Menghapus item&quot;,&quot;decrease&quot;:&quot;Mengurangkan kuantiti&quot;,&quot;increase&quot;:&quot;Meningkatkan kuantiti&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;item&quot;,&quot;controller&quot;:&quot;Pengawal&quot;,&quot;subscription&quot;:&quot;Langganan&quot;,&quot;subscriptionNote&quot;:&quot;Pasukan kami akan menyelesaikan rancangan dengan anda.&quot;,&quot;greeting&quot;:&quot;Hi WIFIGATE, saya ingin mendengar lebih banyak tentang:&quot;,&quot;units&quot;:&quot;Unit&quot;,&quot;rfNote&quot;:&quot;Dengan sokongan alat kawalan jauh 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Nombor pesanan&quot;,&quot;soldOutNow&quot;:&quot;Sesetengah item dalam troli anda baru sahaja kehabisan stok. Sila semak troli anda dan cuba lagi.&quot;,&quot;soldOut&quot;:&quot;Kehabisan stok&quot;}}" data-order-href="/ms/shop/order/">
     <div class="site-cart__heading">
       <h2 id="site-cart-title">Keranjang anda</h2>
-      <button class="site-cart__close" type="button" aria-label="Keranjang berhampiran">×</button>
+      <button class="site-cart__close" type="button" aria-label="Tutup troli">×</button>
     </div>
     <div class="site-cart__body">
       <p class="site-cart__empty">Keranjang anda kosong.</p>
@@ -307,7 +307,7 @@
     </div>
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="ms" dir="ltr">
-    <div class="shop-main__content" lang="ms" dir="ltr"><nav class="shop-breadcrumb" aria-label="Peti sejuk"><ol><li><a href="/ms/">rumah</a></li><li><a href="/ms/shop/">Kedai</a></li><li><span aria-current="page">Pesanan</span></li></ol></nav>
+    <div class="shop-main__content" lang="ms" dir="ltr"><nav class="shop-breadcrumb" aria-label="Lokasi dalam laman web"><ol><li><a href="/ms/">rumah</a></li><li><a href="/ms/shop/">Kedai</a></li><li><span aria-current="page">Pesanan</span></li></ol></nav>
       <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Teruskan ke WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Semua item dalam troli anda telah kehabisan stok. Kembali ke kedai untuk memilih produk lain.&quot;,&quot;loadError&quot;:&quot;Kami tidak dapat memuatkan halaman pesanan. Muat semula halaman dan cuba lagi.&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">

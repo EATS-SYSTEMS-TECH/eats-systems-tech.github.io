@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Fără SIM, fără internet la poartă și fără abonament lunar",
-        "text": "Poarta are nevoie doar de curent electric, telefonul se conectează direct la dispozitiv, iar plata pentru dispozitiv și instalare se face o singură dată.",
+        "text": "La poartă este nevoie doar de curent electric, telefonul se conectează direct la dispozitiv, iar dispozitivul se plătește o singură dată.",
         "tags": [
           "Doar curent electric",
           "Plată unică"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Plată",
-          "value": "O singură dată, pentru dispozitiv și instalare, fără abonament lunar"
+          "value": "O singură dată, pentru dispozitiv, fără abonament lunar"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Cât costă? Există o plată lunară?",
-        "answer": "Plătiți o singură dată pentru dispozitivul WIFIGATE și pentru instalare, fără abonament lunar și fără debit direct, iar evenimentele programate sunt incluse. Pentru o ofertă de preț, trimiteți-ne un mesaj pe WhatsApp."
+        "answer": "Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar și fără plăți recurente, iar evenimentele programate sunt incluse. Pentru o ofertă de preț, trimiteți-ne un mesaj pe WhatsApp."
       }
     ]
   }

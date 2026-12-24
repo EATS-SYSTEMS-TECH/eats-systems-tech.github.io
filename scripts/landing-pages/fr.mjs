@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sans SIM, sans internet au portail et sans abonnement mensuel",
-        "text": "Le portail n'a besoin que de l'électricité, le téléphone se connecte directement au boîtier, et vous payez une seule fois le boîtier et l'installation.",
+        "text": "Le portail n’a besoin que d’électricité, le téléphone se connecte directement au boîtier, et vous payez ce boîtier une seule fois.",
         "tags": [
           "Électricité uniquement",
           "Paiement unique"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Paiement",
-          "value": "Une seule fois, pour le boîtier et l'installation, sans abonnement mensuel"
+          "value": "Une seule fois pour le boîtier, sans abonnement mensuel"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quel est le prix ? Y a-t-il des frais mensuels ?",
-        "answer": "Vous payez une seule fois le boîtier WIFIGATE et l'installation, sans abonnement mensuel ni prélèvement automatique, et les événements programmés sont inclus. Pour un devis, envoyez-nous un message sur WhatsApp."
+        "answer": "Vous payez une seule fois le boîtier WIFIGATE, sans abonnement mensuel ni prélèvement automatique, et les événements programmés sont inclus. Pour un devis, envoyez-nous un message sur WhatsApp."
       }
     ]
   }

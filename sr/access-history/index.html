@@ -298,7 +298,7 @@
           "name": "Ко може да види историју приступа?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Само администратори могу да га виде у апликацији. Са ВИФИГАТЕ Манагер-ом, они такође могу да га виде у претраживачу."
+            "text": "Само администратори, у апликацији. У пакету WIFIGATE Manager може се видети и из било ког прегледача."
           }
         },
         {
@@ -349,7 +349,7 @@
           </div>
         </div>
       </div>
-      <button class="site-cart__trigger" type="button" aria-label="Куповина кошуља" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
+      <button class="site-cart__trigger" type="button" aria-label="Корпа" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path>
           <circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle>
@@ -367,13 +367,13 @@
     </nav>
   </header>
   <div class="site-cart__backdrop" hidden=""></div>
-  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Куповина кошуља&quot;,&quot;remove&quot;:&quot;Уклоните ставку&quot;,&quot;decrease&quot;:&quot;смањење количине&quot;,&quot;increase&quot;:&quot;повећање количине&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;предмета&quot;,&quot;controller&quot;:&quot;Контролер&quot;,&quot;subscription&quot;:&quot;претплата&quot;,&quot;subscriptionNote&quot;:&quot;Naš tim će sa vama organizovati plan.&quot;,&quot;greeting&quot;:&quot;Здраво WIFIGATE, волео бих да сазнам више о:&quot;,&quot;units&quot;:&quot;јединица&quot;,&quot;rfNote&quot;:&quot;С подршком за даљинске управљаче на 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Број поруџбине&quot;,&quot;soldOutNow&quot;:&quot;Неки артикли у вашој корпи су управо распродати. Проверите корпу и покушајте поново.&quot;,&quot;soldOut&quot;:&quot;Распродато&quot;}}" data-order-href="/sr/shop/order/">
+  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Корпа&quot;,&quot;remove&quot;:&quot;Уклоните ставку&quot;,&quot;decrease&quot;:&quot;смањење количине&quot;,&quot;increase&quot;:&quot;повећање количине&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;предмета&quot;,&quot;controller&quot;:&quot;Контролер&quot;,&quot;subscription&quot;:&quot;претплата&quot;,&quot;subscriptionNote&quot;:&quot;Naš tim će sa vama organizovati plan.&quot;,&quot;greeting&quot;:&quot;Здраво WIFIGATE, волео бих да сазнам више о:&quot;,&quot;units&quot;:&quot;јединица&quot;,&quot;rfNote&quot;:&quot;С подршком за даљинске управљаче на 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Број поруџбине&quot;,&quot;soldOutNow&quot;:&quot;Неки артикли у вашој корпи су управо распродати. Проверите корпу и покушајте поново.&quot;,&quot;soldOut&quot;:&quot;Распродато&quot;}}" data-order-href="/sr/shop/order/">
     <div class="site-cart__heading">
-      <h2 id="site-cart-title">Ваш кошуљак</h2>
-      <button class="site-cart__close" type="button" aria-label="Блиски кошуља">×</button>
+      <h2 id="site-cart-title">Корпа</h2>
+      <button class="site-cart__close" type="button" aria-label="Затварање корпе">×</button>
     </div>
     <div class="site-cart__body">
-      <p class="site-cart__empty">Vaša kočnica je prazna.</p>
+      <p class="site-cart__empty">Корпа је тренутно празна.</p>
       <ul class="site-cart__items" aria-live="polite" hidden=""></ul>
     </div>
     <div class="site-cart__footer">
@@ -436,7 +436,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Честа питања</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Шта бележи историја?</summary><div class="seo-faq__answer"><p dir="ltr">Записује ко је отворио улаз, када и како: из апликације, са аутоматским отварањем, даљинским управљачем, дугметом на контролеру или путем заказаног догађаја. Такође се евидентирају одбијени покушаји. За приступ госту, запис показује и ко је послао позивницу.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да искључим историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Администратор одлучује да ли ће га омогућити. Када је искључен, отвори се не снимају.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Колико дуго се чува историја?</summary><div class="seo-faq__answer"><p dir="ltr">Чува се на контролеру. Тренутни контролори чувају најновијих 1.000 записа, укључујући системске догађаје као и отварања. Када се дода нови запис, најстарији се аутоматски брише.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ко може да види историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Само администратори могу да га виде у апликацији. Са ВИФИГАТЕ Манагер-ом, они такође могу да га виде у претраживачу.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да филтрирам и извезем историју?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Филтрирајте према типу корисника, радњи, методу отварања или одбијеним покушајима и извезите резултате као ЦСВ датотеку.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Шта бележи историја?</summary><div class="seo-faq__answer"><p dir="ltr">Записује ко је отворио улаз, када и како: из апликације, са аутоматским отварањем, даљинским управљачем, дугметом на контролеру или путем заказаног догађаја. Такође се евидентирају одбијени покушаји. За приступ госту, запис показује и ко је послао позивницу.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да искључим историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Администратор одлучује да ли ће га омогућити. Када је искључен, отвори се не снимају.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Колико дуго се чува историја?</summary><div class="seo-faq__answer"><p dir="ltr">Чува се на контролеру. Тренутни контролори чувају најновијих 1.000 записа, укључујући системске догађаје као и отварања. Када се дода нови запис, најстарији се аутоматски брише.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Ко може да види историју приступа?</summary><div class="seo-faq__answer"><p dir="ltr">Само администратори, у апликацији. У пакету WIFIGATE Manager може се видети и из било ког прегледача.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Могу ли да филтрирам и извезем историју?</summary><div class="seo-faq__answer"><p dir="ltr">Да. Филтрирајте према типу корисника, радњи, методу отварања или одбијеним покушајима и извезите резултате као ЦСВ датотеку.</p></div></details></div>
       </div>
     </section>
   </main>

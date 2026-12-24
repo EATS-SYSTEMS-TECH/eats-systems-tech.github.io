@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Kopyalanabilen ya da kaybolabilen anahtarlar azalır.",
-          "text": "Bir anahtar kopyalanabilir, kaybolabilir veya asla iade edilemez. Telefon erişimi kişiseldir ve tek dokunuşla iptal edersiniz.",
+          "text": "Anahtar kopyalanabilir, kaybolabilir veya geri verilmesi unutulabilir. Telefondaki yetki ise kişiye özeldir ve uygulamadan iptal edilebilir.",
           "tags": [
             "Kilit değişimi yok",
             "Cihaz toplama yok"
@@ -226,7 +226,7 @@ export default {
         {
           "icon": "eye",
           "title": "Net görüşle kolay kullanım",
-          "text": "Telefonunuzu panjurun yakınında rahat bir konumda kullanın. Çalıştırırken deklanşör alanının tamamını görüş alanında tutun.",
+          "text": "Kepengi, elinizde anahtarla düğmenin dibinde durmak yerine rahat bir mesafeden telefonunuzla çalıştırırsınız.",
           "tags": [
             "Konforlu mesafe",
             "Elde anahtar yok"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Abonelik yok. Otomatik ödeme talimatı yok.",
-          "text": "Cihaz ve kurulum için bir kez ödersiniz; aylık abonelik veya tekrarlayan ödeme yoktur.",
+          "title": "Güvenilirlik ve gizlilik.",
+          "text": "İsimler ve telefon numaraları, özellikle yapay zekâ çağında hassas bilgilerdir. WIFIGATE'te bunlar şifreli ve güvenli şekilde saklanır.",
           "tags": [
-            "Tek seferlik ödeme",
-            "Cihaz ve kurulum"
+            "Şifreli bilgiler",
+            "Gizlilik"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Aylık bir ücret var mı?",
-          "answer": "Hayır*. Cihaz ve kurulum için bir kez ödersiniz; telefondan açma abonelik veya tekrarlayan ödeme olmadan kullanılabilir.",
+          "answer": "Hayır*. Cihaz için bir kez ödersiniz; telefondan açma abonelik ve düzenli ödeme olmadan kullanılabilir.",
           "note": "* WIFIGATE Manager üzerinden uzaktan yönetim ayrı bir hizmettir."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Aylık bir ücret var mı?",
-          "answer": "Hayır*. Cihaz ve kurulum için bir kez ödersiniz; telefondan açma abonelik veya tekrarlayan ödeme olmadan kullanılabilir.",
+          "answer": "Hayır*. Cihaz için bir kez ödersiniz; telefondan açma abonelik ve düzenli ödeme olmadan kullanılabilir.",
           "note": "* WIFIGATE Manager üzerinden uzaktan yönetim ayrı bir hizmettir."
         }
       ]
@@ -1156,11 +1156,11 @@ export default {
     "sports-facilities": {
       "label": "Spor Tesisleri",
       "title": "Tesisinizin giriş şifresi WhatsApp grubunda dolaşmamalı!",
-      "heroLead": "Üyeler, koçlar ve konuklar arasında aktarılan ortak bir kod, açılmaması gerektiği halde bile kapıyı açmaya devam ediyor. Her üyeye kişisel erişim hakkı verin ve konuklara seçtiğiniz saatler için bir davet verin. Erişime artık ihtiyaç duyulmadığında uygulamayı uygulamadan kaldırın.",
+      "heroLead": "Üyeler ve antrenörler kişisel yetkileriyle, telefonlarını kullanarak girer. Oyunculara ve misafirlere ise kort veya antrenman için ayrılan saatlerde geçerli bir bağlantı gönderirsiniz.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Duruşma saatlerine davet",
+          "title": "Kort saatlerine özel davet",
           "text": "Belirli bir saat için kort rezervasyonu yapan kişi o saatler için misafir daveti alır. Kimsenin onları içeri almak için kapıda beklemesine gerek yok."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Mahkeme rezervasyonu yapın. Saatleri için davetiye gönderin.",
+          "title": "Her rezervasyonun kendi girişi var.",
           "text": "Belirli bir saat için kort rezervasyonu yapan kişi o saatler için misafir daveti alır.",
           "tags": [
             "Misafir davetleri",

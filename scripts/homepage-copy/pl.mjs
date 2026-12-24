@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Wszystko, co warto wiedzieć o bramie WiFi",
     title: "Dostęp przez bramę WiFi bez tajemnic.",
-    subtitle: "Jasne odpowiedzi na pytania o instalację, łączność, koszty i dostęp dla gości.",
     items: [
       {
         question: "Czym jest system kontroli dostępu do bramy WiFi?",

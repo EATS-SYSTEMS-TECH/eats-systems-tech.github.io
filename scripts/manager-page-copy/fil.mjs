@@ -151,7 +151,7 @@ export default {
       "q1": "Paano nagkakaroon ng Auto Open ang isang residente?",
       "a1": "Maaaring paganahin ng admin ng gusali ang Auto Open para sa isang residente kapag iniimbitahan sila.",
       "q2": "Sino ang maaaring magpadala ng mga imbitasyon sa panauhin?",
-      "a2": "Ang mga admin at residente ay pinahintulutan ng isang admin na mag-imbita ng mga bisita\nAng isang mabilis na imbitasyon para sa isang courier ay tumatagal mula 15 minuto hanggang 24 na oras\nMaaaring bawiin ng mga residente ang mga imbitasyon na ipinadala nila; maaaring bawiin ng mga admin ang anumang imbitasyon",
+      "a2": "Ang mga admin, at ang mga residenteng pinayagan ng admin\nMay bisa ang mabilis na imbitasyon para sa courier mula 15 minuto hanggang 24 na oras\nPuwedeng bawiin ng residente ang mga imbitasyong ipinadala niya, at puwedeng bawiin ng admin ang anumang imbitasyon",
       "q3": "Kailangan bang i-install ng isang bisita ang app?",
       "a3": "Oo. Ini-install ng mga bisita ang WIFIGATE app, buksan ang link na natanggap nila at gamitin ang kanilang telepono upang buksan ang pasukan pagdating nila.",
       "q4": "Aling mga sistema ang maaari kong pamahalaan?",

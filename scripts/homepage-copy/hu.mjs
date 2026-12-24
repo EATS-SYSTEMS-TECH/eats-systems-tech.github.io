@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Nincs előfizetési díj",
-        text: "Egyszer fizet a WIFIGATE eszközért és a telepítésért, havi előfizetés, időszakos megújítás és folyamatos platformdíj nélkül.",
+        text: "Egyszer fizet a WIFIGATE eszközért, havi előfizetés, időszakos megújítás és folyamatos platformdíj nélkül.",
       },
     ],
     subscriptionNote: "* Kivéve a WIFIGATE For Business csomagokat.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Minden a WiFi-s kapunyitásról",
     title: "WiFi-s kapunyitás, kérdőjelek nélkül.",
-    subtitle: "Világos válaszok a telepítésről, a kapcsolódásról, a költségekről és a vendéghozzáférésről.",
     items: [
       {
         question: "Mi az a WiFi-alapú kapubeléptető rendszer?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Kell havi előfizetés a WIFIGATE-hez?",
-        answer: "Nem. Egyszer fizet a WIFIGATE eszközért és a telepítésért, havi előfizetés, időszakos megújítás és folyamatos platformdíj nélkül. Az egyetlen kivétel a WIFIGATE For Business csomagok, amelyekhez előfizetés szükséges.",
+        answer: "Nem. Egyszer fizet a WIFIGATE eszközért, havi előfizetés, időszakos megújítás és folyamatos platformdíj nélkül. Kivételt csak a WIFIGATE For Business csomagok jelentenek, amelyekhez előfizetés szükséges.",
       },
       {
         question: "Adhat a WIFIGATE ideiglenes vendéghozzáférést?",

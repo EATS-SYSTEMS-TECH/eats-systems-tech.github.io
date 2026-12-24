@@ -6,8 +6,8 @@ window.WIFIGATE_COOKIE_COPY = {
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",
     "settings": "Settings",
-    "accept": "Accept All",
-    "reject": "Reject All",
+    "accept": "Accept all",
+    "reject": "Reject all",
     "save": "Save preferences",
     "necessary": "Necessary cookies",
     "necessaryHelp": "Needed for the site to work and remember your preferences. Always active.",
@@ -16,7 +16,7 @@ window.WIFIGATE_COOKIE_COPY = {
     "analyticsHelp": "Google Analytics measures site usage only if you allow it.",
     "reopen": "Cookie settings",
     "close": "Close settings",
-    "banner": "We use cookies to analyze site traffic with Google Analytics. Analytics runs only if you agree. More information:"
+    "banner": "We use cookies to analyze site traffic with Google Analytics. Analytics runs only with your consent. More information:"
   },
   "he": {
     "title": "העדפות פרטיות ועוגיות",

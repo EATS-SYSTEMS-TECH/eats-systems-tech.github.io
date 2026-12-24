@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Intet abonnement. Ingen faste betalinger.",
-          "text": "Du betaler én gang for enheden og installationen, uden månedligt abonnement eller løbende betaling.",
+          "title": "Pålidelighed og privatliv.",
+          "text": "Navne og telefonnumre er følsomme oplysninger, især i AI-tidsalderen. Hos WIFIGATE opbevares de krypteret og sikkert.",
           "tags": [
-            "Engangsbetaling",
-            "Enhed og installation"
+            "Krypterede data",
+            "Privatliv"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Er der et månedligt gebyr?",
-          "answer": "Nej*. Du betaler én gang for enheden og installationen, og åbning fra telefonen er tilgængelig uden abonnement eller løbende betaling.",
+          "answer": "Nej*. Du betaler én gang for enheden, og du kan åbne fra telefonen uden abonnement og uden faste betalinger.",
           "note": "* Fjernadministration via WIFIGATE Manager er en separat tjeneste."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Er der et månedligt gebyr?",
-          "answer": "Nej*. Du betaler én gang for enheden og installationen, og åbning fra telefonen er tilgængelig uden abonnement eller løbende betaling.",
+          "answer": "Nej*. Du betaler én gang for enheden, og du kan åbne fra telefonen uden abonnement og uden faste betalinger.",
           "note": "* Fjernadministration via WIFIGATE Manager er en separat tjeneste."
         }
       ]
@@ -870,7 +870,7 @@ export default {
         },
         {
           "question": "Har indgangen brug for internetforbindelse?",
-          "answer": "Ingen*. Åbning fra din telefon nær indgangen fungerer over Bluetooth og afhænger ikke af internetadgang. *Med WIFIGATE Manager forbinder WIFIGATE-controlleren ved indgangen til Wi-Fi, så du kan styre bygningen fra web-dashboardet. Lokal åbning fra telefonen fungerer stadig over Bluetooth."
+          "answer": "Nej*. Når du åbner fra telefonen ved indgangen, sker det via Bluetooth og uafhængigt af internettet. Det gælder også, når controlleren er forbundet til Wi‑Fi: Åbning fra telefonen ved indgangen fungerer fortsat via Bluetooth."
         },
         {
           "question": "Er automatisk åbning (Auto Open) tilgængelig for alle beboere?",
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "En invitation til retstiden",
+          "title": "En invitation til banetiden",
           "text": "Den, der booker en bane i en given time, får en gæsteinvitation til de timer. Ingen skal vente ved porten for at lukke dem ind."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Book en domstol. Send en invitation til dens åbningstider.",
+          "title": "Hver booking får sin egen adgang.",
           "text": "Den, der booker en bane i en given time, får en gæsteinvitation til de timer.",
           "tags": [
             "Gæsteinvitationer",
@@ -1396,7 +1396,7 @@ export default {
         },
         {
           "icon": "send",
-          "title": "En endags-invitation. For tilflyttere og familie.",
+          "title": "Invitation til én dag. Til flyttefolk og familie.",
           "text": "Flyttefolk eller et familiemedlem kan få adgang for en enkelt dag, uden fælles kode og uden nøgle.",
           "tags": [
             "Flyttefolk",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Smart adgang til depotrum og opbevaringsskabe | WIFIGATE",
-      "seoDescription": "WIFIGATE giver hver lager- eller skabslejertelefon adgang til porten, dørene og deres skab, logget og aftageligt i appen, når lejemålet slutter.",
+      "seoDescription": "WIFIGATE giver hver lejer af depotrum eller skab personlig adgang fra telefonen til port, døre og skab. Den logges og kan fjernes i appen, når lejen ophører.",
       "imageAlt": "Kvinde åbner døren til et depotanlæg med skabe og depotrum med telefonen",
       "faq": [
         {

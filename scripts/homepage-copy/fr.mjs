@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Sans frais d'abonnement",
-        text: "Vous payez une seule fois le boîtier WIFIGATE et son installation, sans abonnement mensuel, renouvellement périodique ni frais de plateforme récurrents.",
+        text: "Vous payez une seule fois le boîtier WIFIGATE, sans abonnement mensuel, renouvellement périodique ni frais de plateforme récurrents.",
       },
     ],
     subscriptionNote: "* Sauf les offres WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tout savoir sur le portail WiFi",
     title: "L'accès par portail WiFi, sans zone d'ombre.",
-    subtitle: "Des réponses claires sur l'installation, la connectivité, les coûts et l'accès invité.",
     items: [
       {
         question: "Qu'est-ce qu'un système de contrôle d'accès pour portail WiFi ?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "WIFIGATE nécessite-t-il un abonnement mensuel ?",
-        answer: "Non. Vous payez une seule fois le boîtier WIFIGATE et son installation, sans abonnement mensuel, renouvellement périodique ni frais de plateforme récurrents. Les offres WIFIGATE For Business sont la seule exception et nécessitent un abonnement.",
+        answer: "Non. Vous payez une seule fois le boîtier WIFIGATE, sans abonnement mensuel, renouvellement périodique ni frais de plateforme récurrents. Les offres WIFIGATE For Business sont la seule exception et nécessitent un abonnement.",
       },
       {
         question: "WIFIGATE permet-il de donner un accès temporaire à des invités ?",

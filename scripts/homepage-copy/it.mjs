@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Nessun abbonamento",
-        text: "Paghi una sola volta il dispositivo WIFIGATE e l'installazione, senza abbonamento mensile, rinnovi periodici o costi ricorrenti per la piattaforma.",
+        text: "Paghi una sola volta il dispositivo WIFIGATE, senza abbonamento mensile, rinnovi periodici o costi ricorrenti per la piattaforma.",
       },
     ],
     subscriptionNote: "* Tranne i piani WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tutto sul cancello WiFi",
     title: "Il cancello WiFi, senza più dubbi.",
-    subtitle: "Risposte chiare su installazione, connettività, costi e accesso degli ospiti.",
     items: [
       {
         question: "Cos'è un sistema di controllo accessi per cancelli WiFi?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "WIFIGATE richiede un abbonamento mensile?",
-        answer: "No. Paghi una sola volta il dispositivo WIFIGATE e l'installazione, senza abbonamento mensile, rinnovi periodici o costi ricorrenti per la piattaforma. I piani WIFIGATE For Business sono l’unica eccezione e richiedono un abbonamento.",
+        answer: "No. Paghi una sola volta il dispositivo WIFIGATE, senza abbonamento mensile, rinnovi periodici o costi ricorrenti per la piattaforma. I piani WIFIGATE For Business sono l’unica eccezione e richiedono un abbonamento.",
       },
       {
         question: "WIFIGATE può offrire un accesso temporaneo agli ospiti?",

@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "WiFi 게이트에 대해 알아야 할 모든 것",
     title: "WiFi 게이트 출입, 궁금증을 말끔히.",
-    subtitle: "설치, 연결, 비용, 게스트 출입에 대해 명확하게 답해 드립니다.",
     items: [
       {
         question: "WiFi 게이트 출입 통제 시스템이란 무엇인가요?",

@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Chytrá kontrola přístupu pro skladové boxy a skříňky | WIFIGATE",
-      "seoDescription": "WIFIGATE poskytuje každému pronajímateli úložiště nebo skříňky telefonní přístup k bráně, dveřím a jejich skříňce, přihlášené a vyjímatelné v aplikaci, když pronájem skončí.",
+      "seoDescription": "WIFIGATE dává každému nájemci boxu či skříňky osobní přístup telefonem k bráně, dveřím i skříňce, se záznamem v historii. Po nájmu ho odeberete v aplikaci.",
       "imageAlt": "Žena otevírá telefonem dveře skladového areálu se skříňkami a boxy",
       "faq": [
         {

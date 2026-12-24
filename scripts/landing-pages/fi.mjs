@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Ei SIM-korttia, ei internetyhteyttä portilla eikä kuukausitilausta",
-        "text": "Portilla tarvitaan vain sähkö, puhelin muodostaa yhteyden suoraan laitteeseen, ja maksat laitteesta ja asennuksesta vain kerran.",
+        "text": "Portilla tarvitaan vain sähkö, puhelin muodostaa yhteyden suoraan laitteeseen, ja maksat laitteesta vain kerran.",
         "tags": [
           "Vain sähkö",
           "Kertamaksu"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Maksu",
-          "value": "Kerran laitteesta ja asennuksesta, ei kuukausitilausta"
+          "value": "Kerran laitteesta, ei kuukausitilausta"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Mitä se maksaa? Onko kuukausimaksua?",
-        "answer": "Maksat WIFIGATE-laitteesta ja asennuksesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta, ja ajastetut tapahtumat sisältyvät hintaan. Pyydä tarjous lähettämällä meille viesti WhatsAppissa."
+        "answer": "Maksat WIFIGATE-laitteesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta, ja ajastetut tapahtumat sisältyvät hintaan. Pyydä tarjous lähettämällä meille viesti WhatsAppissa."
       }
     ]
   }

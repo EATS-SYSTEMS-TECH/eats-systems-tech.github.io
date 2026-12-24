@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Inget SIM, inget internet vid grinden och inget månadsabonnemang",
-        "text": "Grinden behöver bara ström, mobilen ansluter direkt till enheten, och du betalar en gång för enheten och installationen.",
+        "text": "Grinden behöver bara ström, mobilen ansluter direkt till enheten, och du betalar en gång för enheten.",
         "tags": [
           "Bara ström",
           "Engångsbetalning"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Betalning",
-          "value": "En gång för enheten och installationen, utan månadsabonnemang"
+          "value": "En gång för enheten, utan månadsabonnemang"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Vad kostar det? Finns det en månadsavgift?",
-        "answer": "Du betalar en gång för WIFIGATE-enheten och installationen, utan månadsabonnemang och utan autogiro, och schemalagda händelser ingår. Skicka ett meddelande till oss på WhatsApp för en offert."
+        "answer": "Du betalar en gång för WIFIGATE-enheten, utan månadsabonnemang och utan autogiro, och schemalagda händelser ingår. Skicka ett meddelande till oss på WhatsApp för en offert."
       }
     ]
   }

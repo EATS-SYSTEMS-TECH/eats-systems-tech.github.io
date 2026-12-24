@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Menos chaves que se podem copiar ou perder.",
-          "text": "Uma chave pode ser copiada, perdida ou nunca mais devolvida. O acesso ao telefone é pessoal e revoga-se com um toque.",
+          "text": "Uma chave pode ser copiada, perdida ou ficar por devolver. A permissão no telemóvel é pessoal e pode ser revogada na aplicação.",
           "tags": [
             "Sem trocar fechaduras",
             "Sem recolher equipamento"
@@ -226,7 +226,7 @@ export default {
         {
           "icon": "eye",
           "title": "Operação fácil com uma visão clara",
-          "text": "Utilize o seu telefone numa posição confortável perto da persiana. Mantenha toda a área do obturador à vista enquanto o opera.",
+          "text": "Acione a porta de enrolar com o telemóvel a uma distância confortável, em vez de ficar encostado ao interruptor com a chave na mão.",
           "tags": [
             "Distância confortável",
             "Sem chave na mão"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Sem subscrição. Sem débito direto.",
-          "text": "Paga uma única vez pelo dispositivo e pela instalação, sem subscrição mensal nem pagamentos recorrentes.",
+          "title": "Fiabilidade e privacidade.",
+          "text": "Nomes e números de telefone são dados sensíveis, sobretudo na era da IA. No WIFIGATE, são guardados de forma encriptada e segura.",
           "tags": [
-            "Pagamento único",
-            "Dispositivo e instalação"
+            "Dados encriptados",
+            "Privacidade"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Há alguma mensalidade?",
-          "answer": "Não*. Paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo telemóvel está disponível sem subscrição nem débito direto.",
+          "answer": "Não*. Paga uma única vez pelo dispositivo, e a abertura com o telemóvel está disponível sem subscrição nem débito direto.",
           "note": "* A gestão remota através do WIFIGATE Manager é um serviço à parte."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Há alguma mensalidade?",
-          "answer": "Não*. Paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo telemóvel está disponível sem subscrição nem débito direto.",
+          "answer": "Não*. Paga uma única vez pelo dispositivo, e a abertura com o telemóvel está disponível sem subscrição nem débito direto.",
           "note": "* A gestão remota através do WIFIGATE Manager é um serviço à parte."
         }
       ]

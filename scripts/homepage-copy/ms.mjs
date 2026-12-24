@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Semua tentang pintu pagar WiFi",
     title: "Akses pintu pagar WiFi, tanpa tanda tanya.",
-    subtitle: "Jawapan yang jelas tentang pemasangan, ketersambungan, kos dan akses tetamu.",
     items: [
       {
         question: "Apakah sistem kawalan akses pintu pagar WiFi?",

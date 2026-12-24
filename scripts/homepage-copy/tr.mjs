@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Abonelik ücreti yok",
-        text: "WIFIGATE cihazı ve kurulumu için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur.",
+        text: "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur.",
       },
     ],
     subscriptionNote: "* WIFIGATE For Business planları hariç.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "WiFi kapı sistemi hakkında bilmeniz gereken her şey",
     title: "WiFi ile kapı erişiminde soru işaretine yer yok.",
-    subtitle: "Kurulum, bağlantı, maliyetler ve misafir erişimi hakkında net yanıtlar.",
     items: [
       {
         question: "WiFi kapı geçiş kontrol sistemi nedir?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "WIFIGATE aylık abonelik gerektirir mi?",
-        answer: "Hayır. WIFIGATE cihazı ve kurulumu için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur. Tek istisna WIFIGATE For Business planlarıdır ve bunlar abonelik gerektirir.",
+        answer: "Hayır. WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur. Tek istisna WIFIGATE For Business planlarıdır ve bunlar abonelik gerektirir.",
       },
       {
         question: "WIFIGATE geçici misafir erişimi sağlayabilir mi?",

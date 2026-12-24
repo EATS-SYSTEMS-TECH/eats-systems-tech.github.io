@@ -21,7 +21,7 @@ export default {
       {
         "page": "quick-guest-invite",
         "eyebrow": "손님 초대",
-        "title": "주민들과 인터콤 코드를 보관하세요",
+        "title": "공동현관 비밀번호는 입주민만 알도록",
         "points": [
           "예를 들어 WhatsApp에서 한 번의 탭으로 택배사와 손님에게 링크를 보냅니다.",
           "링크에는 임시 접근, 길찾기, 건물 위치가 포함됩니다.",

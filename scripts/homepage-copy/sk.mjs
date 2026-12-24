@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Všetko, čo potrebujete vedieť o WiFi bráne",
     title: "Prístup cez WiFi bránu bez otáznikov.",
-    subtitle: "Jasné odpovede o inštalácii, pripojení, nákladoch a prístupe pre hostí.",
     items: [
       {
         question: "Čo je systém riadenia prístupu pre WiFi bránu?",

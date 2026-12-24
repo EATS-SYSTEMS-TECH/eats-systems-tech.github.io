@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Ei tilausmaksuja",
-        text: "Maksat WIFIGATE-laitteesta ja asennuksesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja.",
+        text: "Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja.",
       },
     ],
     subscriptionNote: "* Paitsi WIFIGATE For Business -paketit.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Kaikki, mitä WiFi-portista tarvitsee tietää",
     title: "WiFi-portin kulunhallinta ilman epäselvyyksiä.",
-    subtitle: "Selkeät vastaukset asennuksesta, yhteyksistä, kustannuksista ja vieraiden kulusta.",
     items: [
       {
         question: "Mikä on WiFi-portin kulunhallintajärjestelmä?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Vaatiiko WIFIGATE kuukausitilauksen?",
-        answer: "Ei. Maksat WIFIGATE-laitteesta ja asennuksesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat tilauksen.",
+        answer: "Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat tilauksen.",
       },
       {
         question: "Voiko WIFIGATElla antaa vieraille tilapäisen kulkuoikeuden?",

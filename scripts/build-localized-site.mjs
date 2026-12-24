@@ -542,7 +542,7 @@ async function main() {
   const legalCollections = Object.fromEntries(LEGAL_PAGES.map(key => [key, Object.fromEntries(Object.entries(legalBundles(key)).map(([locale, legal]) => [locale, { legal }]))]));
   const homeData = { sceneMedia: await readSceneManifest(repoRoot), lineHeroFrames: await readLineHeroFrames(repoRoot), localeOptions: SITE_LANGUAGES,
     accessibilityCopy: await readWindowGlobal('accessibility-copy.js', 'accessibilityCopy'), homepageCopies: await loadHomeCopy(SITE_LANGUAGES), cookieCopy: await readWindowGlobal('cookie-consent-copy.js', 'WIFIGATE_COOKIE_COPY'),
-    protectedLocaleRoutes: new Set(NICHE_DEFINITIONS.map(({ key }) => key)), shopHeader: shopHeaderCopy };
+    shopHeader: shopHeaderCopy };
   for (const { code } of homeData.localeOptions) if (!homeData.cookieCopy?.[code]?.reopen) throw Error(`Missing cookie settings translation for ${code}`);
   const codes = homeData.localeOptions.map(item => item.code), problems = [...validateNichePageLocales(codes), ...validateLandingPageLocales(codes), ...validateAutoOpenPageLocales(codes, homeData.homepageCopies), ...validateFeaturePageLocales(codes, homeData.homepageCopies), ...validateSocialMediaLocales(codes)];
   if (problems.length) throw Error(`Niche page content validation failed (${problems.length} problems):\n  ${problems.join('\n  ')}`);

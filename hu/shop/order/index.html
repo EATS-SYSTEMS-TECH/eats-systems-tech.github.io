@@ -14,7 +14,7 @@
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=c35f6ad7d188"></script>
+  <script type="module" src="../../../js/shop-order.js?v=342c7e210725"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"hu":{"skipLink":"Ugrás a fő tartalomhoz","eyebrow":"Akadálymentesség","openButton":"Akadálymentességi menü megnyitása","closeButton":"Akadálymentességi menü bezárása","title":"Akadálymentességi menü","description":"Szabja a webhelyet a saját olvasási és böngészési szokásaihoz. A beállításokat ez az eszköz tárolja.","reset":"Minden visszaállítása","statusDefault":"Normál webhelynézet","statusActive":"{count} beállítás aktív","hideButton":"Az akadálymentességi gomb elrejtése az oldal újratöltéséig","statementLink":"Akadálymentességi nyilatkozat","textSize":{"label":"Szövegméret","description":"A szöveg nagyítása a teljes webhelyen.","decrease":"Kisebb szöveg","increase":"Nagyobb szöveg","level":"Szövegméret: {percent}%"},"options":{"highContrast":{"label":"Nagy kontraszt","description":"Sötét szöveg világos háttéren, erős keretekkel."},"grayscale":{"label":"Szürkeárnyalat","description":"A webhely megjelenítése színek nélkül."},"underlineLinks":{"label":"Hivatkozások kiemelése","description":"Minden hivatkozás aláhúzása és megjelölése."},"readableFont":{"label":"Olvasható betűtípus","description":"Egyszerű, jól olvasható betűtípus."},"textSpacing":{"label":"Szövegtérköz","description":"Több hely a sorok, szavak és betűk között."},"highlightHeadings":{"label":"Címsorok kiemelése","description":"A címsorok megjelölése az oldal szerkezetének mutatásához."},"bigCursor":{"label":"Nagy kurzor","description":"Nagyobb egérmutató."},"focusHighlight":{"label":"Jól látható fókusz","description":"Vastag keret a billentyűzetfókuszban lévő elem körül."},"reducedMotion":{"label":"Animációk leállítása","description":"Az animációk, átmenetek és a háttérvideó leállítása."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -273,7 +273,7 @@
           </div>
         </div>
       </div>
-      <button class="site-cart__trigger" type="button" aria-label="Vásárlási kocsi" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
+      <button class="site-cart__trigger" type="button" aria-label="Kosár" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path>
           <circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle>
@@ -291,13 +291,13 @@
     </nav>
   </header>
   <div class="site-cart__backdrop" hidden=""></div>
-  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Vásárlási kocsi&quot;,&quot;remove&quot;:&quot;Eltávolítsa el az elemet&quot;,&quot;decrease&quot;:&quot;Csökkenti a mennyiséget&quot;,&quot;increase&quot;:&quot;Növekedése mennyiség&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;tárgyak&quot;,&quot;controller&quot;:&quot;Ellenőrző&quot;,&quot;subscription&quot;:&quot;aláírás&quot;,&quot;subscriptionNote&quot;:&quot;Csapatunk Önnel rendezi a tervet&quot;,&quot;greeting&quot;:&quot;Hi WIFIGATE, szeretnék többet megtudni a következőről:&quot;,&quot;units&quot;:&quot;egységek&quot;,&quot;rfNote&quot;:&quot;433.92MHz-es távirányító támogatásával&quot;,&quot;orderNumber&quot;:&quot;Rendelésszám&quot;,&quot;soldOutNow&quot;:&quot;A kosarad néhány terméke épp most elfogyott. Nézd át a kosarad, és próbáld újra.&quot;,&quot;soldOut&quot;:&quot;Elfogyott&quot;}}" data-order-href="/hu/shop/order/">
+  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Kosár&quot;,&quot;remove&quot;:&quot;Eltávolítsa el az elemet&quot;,&quot;decrease&quot;:&quot;Csökkenti a mennyiséget&quot;,&quot;increase&quot;:&quot;Növekedése mennyiség&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;tárgyak&quot;,&quot;controller&quot;:&quot;Vezérlő&quot;,&quot;subscription&quot;:&quot;Előfizetés&quot;,&quot;subscriptionNote&quot;:&quot;Csapatunk Önnel rendezi a tervet&quot;,&quot;greeting&quot;:&quot;Hi WIFIGATE, szeretnék többet megtudni a következőről:&quot;,&quot;units&quot;:&quot;egységek&quot;,&quot;rfNote&quot;:&quot;433.92MHz-es távirányító támogatásával&quot;,&quot;orderNumber&quot;:&quot;Rendelésszám&quot;,&quot;soldOutNow&quot;:&quot;A kosarad néhány terméke épp most elfogyott. Nézd át a kosarad, és próbáld újra.&quot;,&quot;soldOut&quot;:&quot;Elfogyott&quot;}}" data-order-href="/hu/shop/order/">
     <div class="site-cart__heading">
-      <h2 id="site-cart-title">A kocsi</h2>
-      <button class="site-cart__close" type="button" aria-label="Közel tér">×</button>
+      <h2 id="site-cart-title">Kosár</h2>
+      <button class="site-cart__close" type="button" aria-label="Kosár bezárása">×</button>
     </div>
     <div class="site-cart__body">
-      <p class="site-cart__empty">A kocsi üres.</p>
+      <p class="site-cart__empty">A kosár jelenleg üres.</p>
       <ul class="site-cart__items" aria-live="polite" hidden=""></ul>
     </div>
     <div class="site-cart__footer">

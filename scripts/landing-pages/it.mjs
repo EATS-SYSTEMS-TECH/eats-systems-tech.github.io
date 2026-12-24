@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Senza SIM, senza internet al cancello e senza abbonamento mensile",
-        "text": "Al cancello serve solo la corrente elettrica, il telefono si collega direttamente al dispositivo, e paghi una sola volta il dispositivo e l'installazione.",
+        "text": "Al cancello serve solo la corrente elettrica, il telefono si collega direttamente al dispositivo, e il dispositivo si paga una sola volta.",
         "tags": [
           "Solo corrente elettrica",
           "Pagamento unico"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Pagamento",
-          "value": "Una sola volta per il dispositivo e l'installazione, senza abbonamento mensile"
+          "value": "Una sola volta per il dispositivo, senza abbonamento mensile"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quanto costa? C'è un costo mensile?",
-        "answer": "Paghi una sola volta il dispositivo WIFIGATE e l'installazione, senza abbonamento mensile né addebiti ricorrenti, e gli eventi programmati sono inclusi. Per un preventivo, mandaci un messaggio su WhatsApp."
+        "answer": "Paghi una sola volta il dispositivo WIFIGATE, senza abbonamento mensile né addebiti ricorrenti, e gli eventi programmati sono inclusi. Per un preventivo, mandaci un messaggio su WhatsApp."
       }
     ]
   }

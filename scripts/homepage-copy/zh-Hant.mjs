@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "關於 WiFi 門禁，您需要知道的一切",
     title: "WiFi 門禁通行，一目了然。",
-    subtitle: "關於安裝、連線、費用與訪客通行的清楚解答。",
     items: [
       {
         question: "什麼是 WiFi 門禁控制系統？",

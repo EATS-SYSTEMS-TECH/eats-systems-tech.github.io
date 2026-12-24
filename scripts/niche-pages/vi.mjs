@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Tôi có thể xem ai đã vào tòa nhà không?",
-          "answer": "Có. Lịch sử ra vào cho thấy ban quản lý tòa nhà hoặc công ty quản lý đã mở lối vào và khi nào."
+          "answer": "Có. Trong lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và vào lúc nào."
         },
         {
           "question": "WIFIGATE có thay thế mã chung của tòa nhà không?",
@@ -886,7 +886,7 @@ export default {
         {
           "icon": "users",
           "title": "Nhân viên vào làm, nhân viên nghỉ việc",
-          "text": "Việc đưa lên và đưa ra khỏi máy thực hiện một hành động trong danh sách chứ không phải một vòng cấp huy hiệu, thu thập huy hiệu và thay ổ khóa. Quyền truy cập được cấp và xóa trong ứng dụng."
+          "text": "Thêm hoặc xóa nhân viên trong danh sách trên ứng dụng chỉ bằng một thao tác. Không cần cấp thẻ, thu lại thẻ khi họ nghỉ việc hay thay ổ khóa."
         },
         {
           "icon": "invite",
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Giấy mời vào giờ xét xử",
+          "title": "Lời mời đúng theo giờ đặt sân",
           "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó. Không ai phải đợi ở cổng để cho họ vào."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Đặt một tòa án. Gửi lời mời trong giờ của nó.",
+          "title": "Mỗi lượt đặt sân, một quyền vào riêng.",
           "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó.",
           "tags": [
             "Lời mời của khách",

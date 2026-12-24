@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Menos llaves que se pueden copiar o perder.",
-          "text": "Una clave puede copiarse, perderse o no devolverse nunca. El acceso telefónico es personal y lo revocas con un toque.",
+          "text": "Una llave se puede copiar, perder o quedar sin devolver. El permiso en el teléfono es personal y se puede revocar desde la aplicación.",
           "tags": [
             "Sin cambiar cerraduras",
             "Nada que recoger"
@@ -282,7 +282,7 @@ export default {
         },
         {
           "question": "¿Mi negocio necesita una conexión a Internet o Wi-Fi?",
-          "answer": "No. La apertura desde tu teléfono cerca dla cortina metálica funciona a través de Bluetooth y no depende de Internet."
+          "answer": "No*. La apertura desde el teléfono, cerca de la cortina metálica, funciona por Bluetooth y no depende de Internet."
         }
       ]
     },
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Sin suscripción. Sin cobros automáticos.",
-          "text": "Pagas una sola vez por el dispositivo y la instalación, sin suscripción mensual ni pagos recurrentes.",
+          "title": "Fiabilidad y privacidad.",
+          "text": "Los nombres y los números de teléfono son datos sensibles, sobre todo en la era de la IA. En WIFIGATE se guardan cifrados y protegidos.",
           "tags": [
-            "Pago único",
-            "Dispositivo e instalación"
+            "Datos cifrados",
+            "Privacidad"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "¿Hay que pagar una cuota mensual?",
-          "answer": "No*. Pagas una sola vez por el dispositivo y la instalación, y la apertura desde el teléfono está disponible sin suscripción ni pagos recurrentes.",
+          "answer": "No*. Pagas una sola vez por el dispositivo, y la apertura desde el teléfono está disponible sin suscripción ni cobros automáticos.",
           "note": "* La gestión remota a través de WIFIGATE Manager es un servicio aparte."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "¿Hay que pagar una cuota mensual?",
-          "answer": "No*. Pagas una sola vez por el dispositivo y la instalación, y la apertura desde el teléfono está disponible sin suscripción ni pagos recurrentes.",
+          "answer": "No*. Pagas una sola vez por el dispositivo, y la apertura desde el teléfono está disponible sin suscripción ni cobros automáticos.",
           "note": "* La gestión remota a través de WIFIGATE Manager es un servicio aparte."
         }
       ]
@@ -1174,7 +1174,7 @@ export default {
           "text": "Cuando el movimiento cambia a lo largo del día, el registro de entradas muestra quién abrió el acceso y cuándo."
         }
       ],
-      "paragraph": "Las instalaciones deportivas, pistas de pádel, pistas de tenis, gimnasios y centros de entrenamiento necesitan gestionar el acceso de socios, entrenadores, equipos e invitados. WIFIGATE le permite otorgar acceso temporal o permanente desde su teléfono, depender menos de una clave o código compartido y mejorar la experiencia de entrada para los usuarios, especialmente en instalaciones donde el tráfico cambia a lo largo del día.",
+      "paragraph": "Las instalaciones deportivas, las pistas de pádel y de tenis, los gimnasios y los centros de entrenamiento necesitan gestionar el acceso de socios, entrenadores, personal e invitados. Con WIFIGATE das acceso temporal o permanente desde el teléfono, dependes menos de una llave o un código compartido y mejoras la experiencia de entrada, sobre todo en recintos donde la afluencia varía a lo largo del día.",
       "benefits": [
         {
           "icon": "calendar-check",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Acceso inteligente para bodegas y casilleros | WIFIGATE",
-      "seoDescription": "WIFIGATE le brinda a cada inquilino de almacenamiento o casillero acceso telefónico a la puerta, las puertas y su casillero, registrado y extraíble en la aplicación cuando finaliza el alquiler.",
+      "seoDescription": "Con WIFIGATE, quien alquila un trastero o casillero abre con su teléfono el portón, las puertas y su casillero. Con historial y acceso que se retira al terminar.",
       "imageAlt": "Mujer abre con el teléfono la puerta de un centro de almacenamiento con casilleros y bodegas",
       "faq": [
         {

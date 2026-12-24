@@ -4,7 +4,7 @@
 
 WIFIGATE is also written WiFi Gate, Wi-Fi Gate, Wifigate, WiFiGate: all of them are this product and wifigate.io.
 
-Open gates, doors, parking barriers, garage doors, electric shutters and more straight from your phone. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, so you and your guests can use one platform. It is made by EATS SYSTEMS TECH (Israel). No SIM, No Router: WIFIGATE talks directly to the installed device, so the entrance needs no SIM card, data plan, or external Wi-Fi router. Except the WIFIGATE Manager plan, which needs Wi-Fi. Stability: The direct connection to the device responds instantly and just as fast every time, with no remote-server lag and no dependence on network congestion or weak reception. Quick Guest Invite: Invite a guest or courier in one tap. They get a secure access link with directions, so they can get in without waiting. Access History: See recent openings: who opened the entrance, when they did it and which device they used. Auto Open: Let authorized users open the gate automatically as they arrive, for smooth, convenient, hands-free entry. Up to 50 Scheduled Events: Create recurring schedules and automated actions right in the system, to fit the way your property runs. Digital RF Remote Pairing: Pair a digital remote straight from the app in one tap. Security & Privacy: Communication with the device and stored data are encrypted, so access to your property, and the data about it, stays private. No Subscription Fees: Pay once for the WIFIGATE device. There are no monthly subscription fees, renewals or ongoing platform fees.
+Open any entrance straight from your phone: gates, doors, parking barriers, garage doors, electric roller shutters and more. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, and brings access for you and your guests together in one platform. It is made by EATS SYSTEMS TECH (Israel). No SIM Card, No External Router: Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection. Stability: You tap to open, and the response is instant. No remote-server lag, and no dependence on network congestion or reception. Quick Guest Invite: Invite a guest in one tap. Your guest or courier gets a secure access invitation with directions and gets in without waiting. Access History: See recent openings: who opened the entrance, when they did it and which device they used. Auto Open: Let authorized users open the entrance automatically as they arrive, for smooth, convenient, hands-free entry. Up to 50 Scheduled Events: Create recurring schedules and automated actions right in the system, to fit the way your property runs. Digital Remote Pairing: Set up the remote straight from the app in one tap. Security & Privacy: Communication with the device and the stored data are encrypted, so access to your property and the information about it stay private. No Subscription Fees: Pay once for the WIFIGATE device. There are no monthly subscription fees, renewals or ongoing platform fees.
 
 The website is published in 40 languages; every page has a language version at /<language>/ (for example https://wifigate.io/he/).
 
@@ -32,17 +32,17 @@ The website is published in 40 languages; every page has a language version at /
 
 WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors and electric roller shutters from their phones. It brings all these entrances together in one secure platform.
 
-### Does WIFIGATE need a SIM card or external Wi-Fi router?
+### Does WIFIGATE need a SIM card or an external Wi-Fi router?
 
-No. WIFIGATE communicates directly with the installed device, so the entrance needs no SIM card, data plan, or external Wi-Fi router. Except the WIFIGATE Manager plan, which needs Wi-Fi.
+No. Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.
 
 ### Does WIFIGATE require a monthly subscription?
 
-No. You pay once for the WIFIGATE device, with no monthly fees, renewals or ongoing platform fees. Only WIFIGATE For Business plans require a subscription.
+No. You pay once for the WIFIGATE device, with no monthly subscription, renewals or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.
 
 ### Can WIFIGATE provide temporary guest access?
 
-Yes. You can send a secure guest invite limited to the dates and times you choose, which makes it a fit for homes, offices, hotels, Airbnb properties, and other managed entrances.
+Yes. You can send a secure invitation limited to the dates and times you choose. It works well for homes, offices, hotels, Airbnb properties and other managed entrances.
 
 ## Company and contact
 

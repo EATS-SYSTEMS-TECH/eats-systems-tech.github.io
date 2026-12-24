@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Sve o WiFi otvaranju vrata",
     title: "Pristup putem WiFi veze, bez nedoumica.",
-    subtitle: "Jasni odgovori o instalaciji, povezivanju, troškovima i pristupu za goste.",
     items: [
       {
         question: "Što je WiFi sustav kontrole pristupa za vrata?",

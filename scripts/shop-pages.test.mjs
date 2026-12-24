@@ -98,7 +98,7 @@ test("The general-use controller shows its confirmed capacity and the ordinary o
 
 test("The general-use controller retains its scope and shares the Hebrew layout in English", () => {
   const versions = [
-    ["en", "For general use", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive Area."],
+    ["en", "For general use", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive area."],
     ["he", "לשימוש כללי", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
   ];
   for (const [locale, usage, summary, exception] of versions) {
@@ -210,7 +210,7 @@ test("Only ALL M states the 16 MB board requirement; ALL S fits every board", ()
 test("The English Sensitive area description preserves the Hebrew qualifications and uses a same-language security link", () => {
   const $ = cheerio.load(getShopPageContent("en", "wifigate-sensitive-area").main);
   const benefits = $(".shop-product-info__benefits");
-  assert.match(benefits.text(), /without cloud services, apart from a one-time account verification/);
+  assert.match(benefits.text(), /without using the cloud, apart from a one-time account verification/);
   assert.match(benefits.text(), /Scheduled locking prevents opening from the app/);
   assert.equal(benefits.find("a").attr("href"), "/security-privacy/");
 });

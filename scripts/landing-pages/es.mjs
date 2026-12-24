@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sin SIM, sin internet en el portón y sin suscripción mensual",
-        "text": "El portón solo necesita electricidad, el teléfono se conecta directamente al dispositivo y pagas una sola vez por el dispositivo y la instalación.",
+        "text": "El portón solo necesita electricidad, el teléfono se conecta directamente al dispositivo y pagas una sola vez por él.",
         "tags": [
           "Solo electricidad",
           "Pago único"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Pago",
-          "value": "Una sola vez por el dispositivo y la instalación, sin suscripción mensual"
+          "value": "Una sola vez por el dispositivo, sin suscripción mensual"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "¿Cuánto cuesta? ¿Hay un pago mensual?",
-        "answer": "Pagas una sola vez por el dispositivo WIFIGATE y la instalación, sin suscripción mensual ni cobros automáticos, y los eventos programados están incluidos. Para pedir un presupuesto, envíanos un mensaje por WhatsApp."
+        "answer": "Pagas una sola vez por el dispositivo WIFIGATE, sin suscripción mensual ni cobros automáticos, y los eventos programados están incluidos. Para pedir un presupuesto, envíanos un mensaje por WhatsApp."
       }
     ]
   }

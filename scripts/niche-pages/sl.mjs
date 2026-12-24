@@ -845,12 +845,12 @@ export default {
           "answer": "Stanovalec pošlje časovno omejeno povabilo za gosta s podatki za prihod z enim dotikom, brez razkritja stalne kode."
         },
         {
-          "question": "Kako dolgo velDa. vabilo za goste?",
+          "question": "Kako dolgo velja povabilo za gosta?",
           "answer": "Hitro povabilo za dostavljavca je lahko veljavno od 15 minut do 24 ur in samodejno poteče."
         },
         {
           "question": "Ali hišni svet vidi, kdo ima dostop?",
-          "answer": "Da. Odbor stanovalcev ali družba za upravljanje si lahko ogleda in upravlDa. posodobljen seznam dovoljenj za dostop do stavbe. Vsako dovoljenje ima ime."
+          "answer": "Da. Odbor etažnih lastnikov ali upravnik vidi in ureja posodobljen seznam vseh dovoljenj za stavbo, vsako dovoljenje pa ima ime."
         },
         {
           "question": "Ali lahko vidim, kdo je vstopil v stavbo?",
