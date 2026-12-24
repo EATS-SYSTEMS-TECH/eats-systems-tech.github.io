@@ -1,60 +1,60 @@
 {
   "en": {
     "no-sim-no-router": [
-      ["How does my phone connect to the controller without internet?","When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, mobile network or router."],
-      ["Do guests need internet to get in?","They need internet to receive the invitation link and sign in to the app. At the entrance, their phone connects directly to the controller without internet."],
-      ["When do I need Wi-Fi?","The WIFIGATE Manager plan lets you open entrances remotely, manage users and see access history in a browser. For that plan, connect the controller to a 2.4 GHz Wi-Fi network. Opening the entrance from your phone on site still works without internet."],
-      ["Is there a monthly connectivity bill?","No. The entrance doesn't need a SIM card or data plan, so there's no monthly connectivity bill.","* Optional WIFIGATE For Business plans are separate."]
+      ["How does my phone connect to the controller without internet?","When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, cellular network or router."],
+      ["Do my guests need internet to get in?","Only to receive the invitation link and sign in to the app. At the gate, their phone connects directly to the controller and opens the entrance without internet."],
+      ["So when do I need Wi-Fi?","Only on the WIFIGATE Manager plan, which lets you open the entrance remotely and manage users and history from any browser. On this plan, the controller connects to a 2.4GHz Wi-Fi network. Even then, opening from your phone near the entrance works without internet."],
+      ["Is there a monthly connectivity bill?","No. There's no SIM card or data plan at the entrance, so there's no monthly connectivity bill.","* Except WIFIGATE For Business plans, if you need one."]
     ],
     "stability": [
       ["What if my phone battery dies?","You can get in with an RF remote paired to the controller."],
-      ["Can I install the controller outdoors?","Yes, in a sheltered location. The controller comes in an ABS enclosure. For outdoor installation, protect it from rain and direct sunlight or place it inside a sealed electrical cabinet."],
-      ["What if the Wi-Fi network goes down?","Opening from your phone still works at the entrance because it doesn't use Wi-Fi. On WIFIGATE Manager, if you've saved more than one network, the controller switches to the next one automatically."]
+      ["Is the controller suitable for outdoor installation?","Yes, in a protected spot. The controller comes in an ABS enclosure. Outdoors, install it in a spot protected from rain and direct sunlight, or inside a sealed electrical cabinet."],
+      ["What happens when the Wi-Fi network goes down?","Opening from your phone near the entrance keeps working, because it doesn't go through the network. On the WIFIGATE Manager plan, if you've saved more than one network, the controller switches to the next one on its own."]
     ],
     "quick-guest-invite": [
-      ["How do I send an invitation?","In the app, swipe the gate to the right to open Quick Access. Send the invitation as a link, for example on WhatsApp. Your guest receives it in seconds."],
-      ["Does my guest need to install the app?","Yes. Guests install WIFIGATE to use the secure, encrypted access protocol, and sign in with a Google or Apple account and their phone number. When they arrive, they open the entrance from their phone."],
-      ["How long is an invitation valid?","For a regular invitation, you choose when access starts and ends. A quick invitation, for example for a courier, starts immediately and is valid for 15 minutes to 24 hours."],
-      ["Who can send invitations?","Admins and users an admin has authorized to invite guests."],
-      ["Can I revoke invitations?","Yes. A user can revoke all the invitations they've sent at once. An admin can revoke the invitations sent by any user."]
+      ["How do I send an invitation?","In the app, swipe the gate to the right to open Quick Access. The invitation is sent as a link, for example on WhatsApp, and reaches your guest within seconds."],
+      ["Does my guest need to install the app?","Yes. To keep access safe and use a secure, encrypted protocol, guests install WIFIGATE and sign in with a Google or Apple account and their phone number. When they get to the gate, they open the entrance from their phone."],
+      ["How long is an invitation valid?","For a regular invitation, you choose when it starts and when it ends. A quick invitation, for example for a courier, starts immediately and is valid for 15 minutes to 24 hours."],
+      ["Who can send invitations?","Admins, and users the admin has allowed to invite guests."],
+      ["Can I revoke invitations?","Yes. Any user can revoke all the invitations they've sent at once, and the admin can revoke any user's invitations."]
     ],
     "access-history": [
-      ["What does the history record?","It records who opened the entrance, when and how: from the app, with Auto Open, with a remote, with the button on the controller or through a scheduled event. Denied attempts are recorded too. For guest access, the record also shows who sent the invitation."],
-      ["Can I turn off access history?","Yes. An admin decides whether to enable it. When it's off, openings aren't recorded."],
-      ["How long is the history kept?","It's stored on the controller. Current controllers keep the latest 1,000 records, including system events as well as openings. When a new record is added, the oldest is deleted automatically."],
-      ["Who can view access history?","Only admins can view it in the app. With WIFIGATE Manager, they can also view it in a browser."],
-      ["Can I filter and export the history?","Yes. Filter by user type, action, opening method or denied attempts, and export the results as a CSV file."]
+      ["What does the history record?","Every opening: who opened the entrance, when and how, whether from the app, with Auto Open, with a remote, with the button on the controller or through a scheduled event. Denied attempts are saved too, and when a guest opens the entrance, you also see who invited them."],
+      ["Can I choose not to keep a history?","Yes. Keeping the history is optional, and the admin decides whether to turn it on. When it's off, openings aren't saved."],
+      ["How long is the history kept?","The history is stored on the controller itself. Current controllers keep the latest 1,000 records, which include system events as well as openings. When a new record is added, the oldest one is deleted automatically."],
+      ["Who can see the history?","Only admins, in the app. On the WIFIGATE Manager plan, they can also see it from any browser."],
+      ["Can I filter and export the history?","Yes. You can filter by user type, action, opening method and denied attempts, and export to a CSV file."]
     ],
     "auto-open": [
-      ["Do I need to take my phone out?","No. Leave it in your pocket. The entrance opens when you arrive."],
-      ["Will the entrance open while I'm still far away?","No. It opens only when you're nearby, at the distance you choose."],
-      ["Who can use Auto Open?","Admins and users an admin has authorized to use it."],
-      ["Does it work at every entrance?","Auto Open works at entrances that open with one press, such as most electric gates and parking barriers."],
-      ["Where is it useful?","At apartment buildings, parking garages, private homes, office buildings and private parking spaces. Auto Open saves you a stop at entrances you use regularly."]
+      ["Do I need to take out my phone to open the entrance?","No. Your phone stays in your pocket, and the entrance opens when you arrive."],
+      ["Will the entrance open while I'm still far away?","No. It opens only when you get close, at a distance each user sets for themselves."],
+      ["Who can use Auto Open?","Admins, and users the admin has allowed to use Auto Open."],
+      ["Does it work with every type of entrance?","Auto Open works at entrances that open with one press, such as most electric gates and parking barriers."],
+      ["What kinds of places is it good for?","Residential buildings, parking garages, private homes, office buildings, private parking spaces and more. Anywhere you come back to again and again, Auto Open saves you the stop at the entrance."]
     ],
     "scheduled-events": [
-      ["What does a scheduled event do?","It keeps an entrance open or closed during the hours you choose. You can keep it open during business hours, for example."],
-      ["How many events can I set up?","Up to 50. An event can repeat weekly or run once on a specific date up to 90 days ahead."],
-      ["When are scheduled events useful?","Use them for business hours, deliveries, holidays or special events, whenever an entrance needs to stay open at set times."],
+      ["What does a scheduled event do?","It keeps the entrance open, or closed, during the hours you set. For example, an entrance that stays open during business hours."],
+      ["How many events can I set up?","Up to 50 events. An event can repeat every week or happen once on a specific date, up to 90 days ahead."],
+      ["What is it useful for?","For business hours, receiving deliveries, holidays and special events. Any time the entrance needs to stay open at set hours."],
       ["Can I change or cancel an event?","Yes. You can edit or delete an event in the app at any time."],
-      ["Who can create events?","Admins can create them in the app."]
+      ["Who can create events?","Admins, from the app."]
     ],
     "rf-remote-pairing": [
-      ["How do I pair a remote?","An admin opens a 60-second pairing window in the app and presses the button on the remote. The controller saves the remote, which can then open the entrance."],
-      ["How many remotes can I pair?","One. Pairing a new remote replaces the one already saved."],
+      ["How do I pair a remote?","The admin opens a 60-second pairing window in the app and presses the button on the remote. The remote is saved on the controller, and from that moment it opens the entrance."],
+      ["How many remotes can I pair?","One remote. Pairing a new remote replaces the saved one."],
       ["Which remotes are compatible?","Remotes that operate at 433.92MHz."],
-      ["What if I lose the remote?","An admin deletes the saved remote in the app. The old remote then stops opening the entrance."]
+      ["What if the remote is lost?","The admin deletes the saved remote in the app, and the old remote stops opening the entrance."]
     ],
     "security-privacy": [
-      ["How is communication with the controller protected?","Each command from the app to the controller is encrypted and authenticated using AES-256. Each user has their own key."],
-      ["Can someone open the entrance if they get someone else's invitation link?",["The link itself doesn't open the entrance. It only allows someone to join as a user.","A private invitation is tied to the recipient's phone number. Send it directly to them and ask them not to forward it.","A public invitation lets anyone with the link join as a user until it expires. Share it only with a group you trust.","An admin can see every user in the app and remove anyone who shouldn't have access."]],
-      ["How do I revoke someone's access?","Remove them in the app. Each person's permissions, including guest invitations and Auto Open, can be changed by an admin at any time."],
-      ["How many users and admins can I add?","Up to 20 admins. The user limit depends on the product and is listed on each product page in the shop."]
+      ["How is communication with the controller protected?","Every command from the app to the controller is encrypted and authenticated using the AES-256 standard, and each user has their own key."],
+      ["If an invitation link reaches someone else, can it open the entrance?",["The link itself doesn't open the entrance. It only lets someone join as a user.","Private invitation: meant for the phone number of the person you invited. Send it only to them, and ask them not to forward it.","Public invitation: anyone who receives the link can join as a user until the invitation expires. It's best to send it only to a group you trust.","The admin sees all the users in the app and can remove any user who shouldn't be there."]],
+      ["How do I revoke someone's access?","Remove them in the app. Each person has their own permissions, such as inviting guests and Auto Open, and the admin can change them at any time."],
+      ["How many users and admins can I add?","Up to 20 admins. The number of users depends on the product line and is listed on each product's page in the shop."]
     ],
     "no-subscription-fees": [
-      ["What do I pay for?","You pay once for the controller. There are no monthly subscriptions, renewals or ongoing platform fees for regular use."],
-      ["Do I need to pay for a SIM card or data plan?","No. Your phone connects directly to the controller, so the entrance doesn't need a SIM card or data plan."],
-      ["What does the business plan include?","WIFIGATE Manager is a paid plan for businesses and organizations. Its browser dashboard lets you open entrances remotely, manage settings and users, and view access history. Regular WIFIGATE use doesn't require a subscription."]
+      ["What do I pay for?","You pay once, for the controller. There's no monthly subscription, no renewals and no ongoing platform fees."],
+      ["Do I need to pay for a SIM card or data plan?","No. Your phone connects directly to the controller, so there's no SIM card or data plan at the entrance."],
+      ["What does the business plan include?","WIFIGATE Manager: a browser dashboard for opening entrances remotely, managing settings and users, and viewing access history. It's a paid plan for businesses and organizations. Regular use of WIFIGATE doesn't require a subscription."]
     ]
   },
   "es": {
@@ -889,9 +889,9 @@
       ["هل يمكنني إلغاء الدعوات؟","نعم. يمكن للمستخدم إلغاء جميع الدعوات التي أرسلها مرة واحدة. يمكن للمسؤول إلغاء الدعوات المرسلة من قبل أي مستخدم."]
     ],
     "access-history": [
-      ["ماذا يسجل التاريخ؟","فهو يسجل من فتح المدخل ومتى وكيف: من التطبيق، باستخدام Auto Open، باستخدام جهاز التحكم عن بعد، باستخدام الزر الموجود على وحدة التحكم أو من خلال حدث مجدول. يتم تسجيل المحاولات المرفوضة أيضًا. بالنسبة لوصول الضيف، يعرض السجل أيضًا من أرسل الدعوة."],
+      ["ماذا يُحفظ في السجل؟","فهو يسجل من فتح المدخل ومتى وكيف: من التطبيق، باستخدام Auto Open، باستخدام جهاز التحكم عن بعد، باستخدام الزر الموجود على وحدة التحكم أو من خلال حدث مجدول. يتم تسجيل المحاولات المرفوضة أيضًا. بالنسبة لوصول الضيف، يعرض السجل أيضًا من أرسل الدعوة."],
       ["هل يمكنني إيقاف سجل الوصول؟","نعم. يقرر المسؤول ما إذا كان سيُفعّل سجل الدخول. لا تُسجَّل عمليات الفتح عند إيقافه."],
-      ["كم من الوقت يتم الاحتفاظ بالتاريخ؟","يُحفَظ السجل في وحدة التحكم. تحتفظ وحدات التحكم الحالية بآخر 1,000 سجل، بما في ذلك أحداث النظام وعمليات الفتح. عند إضافة سجل جديد، يُحذف أقدم سجل تلقائياً."],
+      ["كم من الوقت يُحتفظ بالسجل؟","يُحفَظ السجل في وحدة التحكم. تحتفظ وحدات التحكم الحالية بآخر 1,000 سجل، بما في ذلك أحداث النظام وعمليات الفتح. عند إضافة سجل جديد، يُحذف أقدم سجل تلقائياً."],
       ["من يمكنه عرض سجل الوصول؟","يمكن للمسؤولين فقط مشاهدته في التطبيق. باستخدام WIFIGATE Manager، يمكنهم أيضًا مشاهدته في المتصفح."],
       ["هل يمكنني تصفية السجل وتصديره؟","نعم. قم بالتصفية حسب نوع المستخدم أو الإجراء أو طريقة الفتح أو المحاولات المرفوضة، وقم بتصدير النتائج كملف CSV."]
     ],
@@ -924,7 +924,7 @@
     "no-subscription-fees": [
       ["ماذا أدفع مقابل؟","أنت تدفع مرة واحدة لوحدة التحكم. لا توجد اشتراكات شهرية أو تجديدات أو رسوم منصة مستمرة للاستخدام المنتظم."],
       ["هل أحتاج إلى الدفع مقابل بطاقة SIM أو خطة البيانات؟","لا. يتصل هاتفك مباشرة بوحدة التحكم، لذا لا يحتاج المدخل إلى بطاقة SIM أو خطة بيانات."],
-      ["ماذا تتضمن خطة العمل؟","WIFIGATE Manager هي خطة مدفوعة للشركات والمؤسسات. تتيح لك لوحة تحكم المتصفح فتح المداخل عن بعد وإدارة الإعدادات والمستخدمين وعرض سجل الوصول. الاستخدام العادي لـ WIFIGATE لا يتطلب اشتراكًا."]
+      ["ماذا تتضمن باقة الأعمال؟","WIFIGATE Manager هي خطة مدفوعة للشركات والمؤسسات. تتيح لك لوحة تحكم المتصفح فتح المداخل عن بعد وإدارة الإعدادات والمستخدمين وعرض سجل الوصول. الاستخدام العادي لـ WIFIGATE لا يتطلب اشتراكًا."]
     ]
   },
   "hi": {
@@ -1001,7 +1001,7 @@
       ["আমি কিভাবে একটি আমন্ত্রণ পাঠাতে পারি?","অ্যাপে, Quick Access খুলতে ডানদিকে গেটটি সোয়াইপ করুন। একটি লিঙ্ক হিসাবে আমন্ত্রণ পাঠান, উদাহরণস্বরূপ WhatsApp. আপনার অতিথি কয়েক সেকেন্ডের মধ্যে এটি গ্রহণ করে।"],
       ["আমার অতিথিকে কি অ্যাপটি ইনস্টল করতে হবে?","হ্যাঁ। অতিথিরা নিরাপদ, এনক্রিপ্ট করা অ্যাক্সেস প্রোটোকল ব্যবহার করতে WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। পৌঁছে তাঁরা নিজের ফোন থেকে প্রবেশদ্বার খোলেন।"],
       ["একটি আমন্ত্রণ কতক্ষণ বৈধ?","একটি নিয়মিত আমন্ত্রণের জন্য, আপনি কখন অ্যাক্সেস শুরু এবং শেষ হবে তা চয়ন করুন৷ একটি দ্রুত আমন্ত্রণ, উদাহরণস্বরূপ একটি কুরিয়ার, অবিলম্বে শুরু হয় এবং 15 মিনিট থেকে 24 ঘন্টার জন্য বৈধ।"],
-      ["কে আমন্ত্রণ পাঠাতে পারে?","প্রশাসক এবং ব্যবহারকারীরা একজন প্রশাসক অতিথিদের আমন্ত্রণ জানানোর জন্য অনুমোদিত৷"],
+      ["কে আমন্ত্রণ পাঠাতে পারে?","অ্যাডমিনরা, এবং যেসব ব্যবহারকারীকে অ্যাডমিন অতিথি আমন্ত্রণের অনুমতি দিয়েছেন।"],
       ["আমি কি আমন্ত্রণ প্রত্যাহার করতে পারি?","হ্যাঁ। একজন ব্যবহারকারী তাদের পাঠানো সমস্ত আমন্ত্রণ একবারে প্রত্যাহার করতে পারেন৷ একজন প্রশাসক যেকোনো ব্যবহারকারীর পাঠানো আমন্ত্রণ প্রত্যাহার করতে পারেন।"]
     ],
     "access-history": [
@@ -1014,7 +1014,7 @@
     "auto-open": [
       ["আমার কি আমার ফোন বের করতে হবে?","না। এটা আপনার পকেটে রেখে দিন। আপনি পৌঁছালে প্রবেশদ্বার খোলে।"],
       ["আমি এখনও দূরে থাকাকালীন কি প্রবেশদ্বার খুলবে?","না। এটি তখনই খোলে যখন আপনি কাছাকাছি থাকেন, আপনার পছন্দের দূরত্বে।"],
-      ["কে Auto Open ব্যবহার করতে পারে?","প্রশাসক এবং ব্যবহারকারীদের একজন প্রশাসক এটি ব্যবহার করার জন্য অনুমোদিত৷"],
+      ["কে Auto Open ব্যবহার করতে পারে?","অ্যাডমিনরা, এবং যেসব ব্যবহারকারীকে অ্যাডমিন অটো ওপেনের অনুমতি দিয়েছেন।"],
       ["এটা কি প্রতিটি প্রবেশদ্বারে কাজ করে?","Auto Open প্রবেশদ্বারগুলিতে কাজ করে যা একটি প্রেস দিয়ে খোলা হয়, যেমন বেশিরভাগ বৈদ্যুতিক গেট এবং পার্কিং বাধা।"],
       ["কোথায় এটা দরকারী?","অ্যাপার্টমেন্ট বিল্ডিং, পার্কিং গ্যারেজ, ব্যক্তিগত বাড়ি, অফিস বিল্ডিং এবং ব্যক্তিগত পার্কিং স্পেসগুলিতে। Auto Open আপনি নিয়মিত ব্যবহার করেন এমন প্রবেশপথগুলিতে আপনাকে একটি স্টপ বাঁচায়৷"]
     ],
@@ -1033,7 +1033,7 @@
     ],
     "security-privacy": [
       ["নিয়ামকের সাথে যোগাযোগ কিভাবে সুরক্ষিত?","অ্যাপ থেকে কন্ট্রোলার পর্যন্ত প্রতিটি কমান্ড AES-256 ব্যবহার করে এনক্রিপ্ট করা এবং প্রমাণীকৃত। প্রতিটি ব্যবহারকারীর নিজস্ব কী আছে।"],
-      ["অন্য কারো আমন্ত্রণ লিঙ্ক পেলে কি কেউ প্রবেশদ্বার খুলতে পারবে?",["লিঙ্কটি নিজেই প্রবেশদ্বার খোলে না। এটি শুধুমাত্র কাউকে একজন ব্যবহারকারী হিসেবে যোগদান করার অনুমতি দেয়।","একটি ব্যক্তিগত আমন্ত্রণ প্রাপকের ফোন নম্বরের সাথে সংযুক্ত থাকে। এটি সরাসরি তাদের কাছে পাঠান এবং তাদের এটি ফরওয়ার্ড না করতে বলুন।","একটি সর্বজনীন আমন্ত্রণ যার মেয়াদ শেষ না হওয়া পর্যন্ত লিঙ্ক সহ যে কাউকে ব্যবহারকারী হিসাবে যোগদান করতে দেয়৷ এটি শুধুমাত্র আপনার বিশ্বাসযোগ্য একটি গ্রুপের সাথে শেয়ার করুন।","একজন প্রশাসক অ্যাপের প্রতিটি ব্যবহারকারীকে দেখতে পারেন এবং যাদের অ্যাক্সেস নেই তাদের সরিয়ে দিতে পারেন।"]],
+      ["অন্য কারো আমন্ত্রণ লিঙ্ক পেলে কি কেউ প্রবেশদ্বার খুলতে পারবে?",["লিঙ্কটি নিজেই প্রবেশদ্বার খোলে না। এটি শুধুমাত্র কাউকে একজন ব্যবহারকারী হিসেবে যোগদান করার অনুমতি দেয়।","একটি ব্যক্তিগত আমন্ত্রণ প্রাপকের ফোন নম্বরের সাথে সংযুক্ত থাকে। এটি সরাসরি তাদের কাছে পাঠান এবং তাদের এটি ফরওয়ার্ড না করতে বলুন।","একটি সর্বজনীন আমন্ত্রণ যার মেয়াদ শেষ না হওয়া পর্যন্ত লিঙ্ক সহ যে কাউকে ব্যবহারকারী হিসাবে যোগদান করতে দেয়৷ এটি শুধুমাত্র আপনার বিশ্বাসযোগ্য একটি গ্রুপের সাথে শেয়ার করুন।","অ্যাডমিন অ্যাপে সব ব্যবহারকারীকে দেখতে পান, আর যাঁর সেখানে থাকার কথা নয়, তাঁকে সরিয়ে দিতে পারেন।"]],
       ["আমি কিভাবে কারো অ্যাক্সেস প্রত্যাহার করব?","অ্যাপে সেগুলি সরান। অতিথি আমন্ত্রণ এবং Auto Open সহ প্রতিটি ব্যক্তির অনুমতি যে কোনো সময় একজন প্রশাসক দ্বারা পরিবর্তন করা যেতে পারে৷"],
       ["আমি কতজন ব্যবহারকারী এবং প্রশাসক যোগ করতে পারি?","20 জন অ্যাডমিন পর্যন্ত। ব্যবহারকারীর সীমা পণ্যের উপর নির্ভর করে এবং দোকানের প্রতিটি পণ্যের পৃষ্ঠায় তালিকাভুক্ত করা হয়।"]
     ],
@@ -1060,7 +1060,7 @@
       ["माझ्या अतिथीला ॲप स्थापित करण्याची आवश्यकता आहे का?","होय. सुरक्षित, एनक्रिप्टेड ऍक्सेस प्रोटोकॉल वापरण्यासाठी अतिथी WIFIGATE इंस्टॉल करतात आणि Google किंवा Apple खाते व त्यांच्या फोन नंबरने साइन इन करतात. ते आल्यावर त्यांच्या फोनवरून प्रवेशद्वार उघडतात."],
       ["आमंत्रण किती काळ वैध आहे?","नियमित आमंत्रणासाठी, प्रवेश कधी सुरू होतो आणि कधी संपतो हे तुम्ही निवडता. एक द्रुत आमंत्रण, उदाहरणार्थ कुरिअरसाठी, त्वरित सुरू होते आणि 15 मिनिटे ते 24 तासांसाठी वैध असते."],
       ["कोण आमंत्रणे पाठवू शकते?","प्रशासक आणि वापरकर्ते ज्यांना प्रशासकाने अतिथींना आमंत्रित करण्यासाठी अधिकृत केले आहे."],
-      ["मी आमंत्रणे मागे घेऊ शकतो का?","होय. वापरकर्ता त्याने एकाच वेळी पाठवलेली सर्व आमंत्रणे मागे घेऊ शकतो. प्रशासक कोणत्याही वापरकर्त्याने पाठविलेली आमंत्रणे मागे घेऊ शकतो."]
+      ["मी आमंत्रणे मागे घेऊ शकतो का?","हो. प्रत्येक वापरकर्ता स्वतः पाठवलेली सर्व आमंत्रणे एका झटक्यात रद्द करू शकतो आणि ॲडमिन कोणत्याही वापरकर्त्याची आमंत्रणे रद्द करू शकतो."]
     ],
     "access-history": [
       ["इतिहासात काय नोंद आहे?","हे प्रवेशद्वार कोणी, केव्हा आणि कसे उघडले: ॲपवरून, Auto Open सह, रिमोटसह, कंट्रोलरवरील बटणासह किंवा अनुसूचित कार्यक्रमाद्वारे रेकॉर्ड करते. नाकारलेले प्रयत्न देखील रेकॉर्ड केले जातात. अतिथी प्रवेशासाठी, आमंत्रण कोणी पाठवले हे देखील रेकॉर्ड दर्शवते."],
@@ -1117,7 +1117,7 @@
       ["నేను ఆహ్వానాన్ని ఎలా పంపగలను?","యాప్‌లో, Quick Accessని తెరవడానికి గేట్‌ను కుడివైపుకు స్వైప్ చేయండి. ఆహ్వానాన్ని లింక్‌గా పంపండి, ఉదాహరణకు WhatsAppలో. మీ అతిథి దానిని సెకన్లలో స్వీకరిస్తారు."],
       ["నా అతిథి యాప్‌ని ఇన్‌స్టాల్ చేయాలా?","అవును. సురక్షితమైన, ఎన్‌క్రిప్టెడ్ యాక్సెస్ ప్రోటోకాల్‌ను ఉపయోగించడానికి అతిథులు WIFIGATEని ఇన్‌స్టాల్ చేసి, Google లేదా Apple ఖాతా మరియు వారి ఫోన్ నంబర్‌తో సైన్ ఇన్ చేస్తారు. వారు వచ్చినప్పుడు వారి ఫోన్ నుండి ప్రవేశాన్ని తెరుస్తారు."],
       ["ఆహ్వానం ఎంతకాలం చెల్లుబాటు అవుతుంది?","సాధారణ ఆహ్వానం కోసం, యాక్సెస్ ఎప్పుడు మొదలవుతుంది మరియు ఎప్పుడు ముగుస్తుంది అని మీరు ఎంచుకుంటారు. శీఘ్ర ఆహ్వానం, ఉదాహరణకు కొరియర్ కోసం, వెంటనే ప్రారంభమవుతుంది మరియు 15 నిమిషాల నుండి 24 గంటల వరకు చెల్లుబాటు అవుతుంది."],
-      ["ఎవరు ఆహ్వానాలను పంపగలరు?","నిర్వాహకులు మరియు వినియోగదారులు అతిథులను ఆహ్వానించడానికి అడ్మిన్ అధికారం ఇచ్చారు."],
+      ["ఎవరు ఆహ్వానాలను పంపగలరు?","అడ్మిన్‌లు, అలాగే అతిథులను ఆహ్వానించడానికి అడ్మిన్ అనుమతించిన యూజర్లు."],
       ["నేను ఆహ్వానాలను ఉపసంహరించుకోవచ్చా?","అవును. ఒక వినియోగదారు వారు పంపిన అన్ని ఆహ్వానాలను ఒకేసారి ఉపసంహరించుకోవచ్చు. అడ్మిన్ ఎవరైనా వినియోగదారు పంపిన ఆహ్వానాలను ఉపసంహరించుకోవచ్చు."]
     ],
     "access-history": [
@@ -1130,7 +1130,7 @@
     "auto-open": [
       ["నేను నా ఫోన్‌ని బయటకు తీయాల్సిన అవసరం ఉందా?","లేదు. మీ జేబులో వదిలేయండి. మీరు వచ్చినప్పుడు ప్రవేశ ద్వారం తెరుచుకుంటుంది."],
       ["నేను దూరంగా ఉన్నప్పుడే ప్రవేశ ద్వారం తెరవబడుతుందా?","లేదు. మీరు సమీపంలో ఉన్నప్పుడు, మీరు ఎంచుకున్న దూరం వద్ద మాత్రమే ఇది తెరవబడుతుంది."],
-      ["Auto Openని ఎవరు ఉపయోగించగలరు?","అడ్మిన్‌లు మరియు వినియోగదారులు దీన్ని ఉపయోగించడానికి అడ్మిన్ అధికారం ఇచ్చారు."],
+      ["Auto Openని ఎవరు ఉపయోగించగలరు?","అడ్మిన్‌లు, అలాగే ఆటో ఓపెన్‌కు అడ్మిన్ అనుమతించిన యూజర్లు."],
       ["ఇది ప్రతి ప్రవేశ ద్వారం వద్ద పని చేస్తుందా?","Auto Open చాలా ఎలక్ట్రిక్ గేట్లు మరియు పార్కింగ్ అడ్డంకులు వంటి ఒక ప్రెస్‌తో తెరిచే ప్రవేశాల వద్ద పని చేస్తుంది."],
       ["ఇది ఎక్కడ ఉపయోగపడుతుంది?","అపార్ట్మెంట్ భవనాలు, పార్కింగ్ గ్యారేజీలు, ప్రైవేట్ గృహాలు, కార్యాలయ భవనాలు మరియు ప్రైవేట్ పార్కింగ్ స్థలాల వద్ద. Auto Open మీరు క్రమం తప్పకుండా ఉపయోగించే ప్రవేశాల వద్ద మీకు స్టాప్‌ను ఆదా చేస్తుంది."]
     ],
@@ -1149,7 +1149,7 @@
     ],
     "security-privacy": [
       ["కంట్రోలర్‌తో కమ్యూనికేషన్ ఎలా రక్షించబడుతుంది?","యాప్ నుండి కంట్రోలర్‌కు ప్రతి ఆదేశం AES-256 ఉపయోగించి గుప్తీకరించబడింది మరియు ప్రమాణీకరించబడుతుంది. ప్రతి వినియోగదారుకు వారి స్వంత కీ ఉంటుంది."],
-      ["వేరొకరి ఆహ్వాన లింక్‌ని పొందినట్లయితే ఎవరైనా ప్రవేశాన్ని తెరవగలరా?",["లింక్ కూడా ప్రవేశాన్ని తెరవదు. ఇది ఎవరైనా వినియోగదారుగా చేరడానికి మాత్రమే అనుమతిస్తుంది.","ఒక ప్రైవేట్ ఆహ్వానం గ్రహీత ఫోన్ నంబర్‌తో ముడిపడి ఉంటుంది. నేరుగా వారికి పంపండి మరియు ఫార్వార్డ్ చేయవద్దని వారిని అడగండి.","పబ్లిక్ ఆహ్వానం గడువు ముగిసే వరకు లింక్‌ని కలిగి ఉన్న ఎవరైనా వినియోగదారుగా చేరడానికి అనుమతిస్తుంది. మీరు విశ్వసించే గ్రూప్‌తో మాత్రమే దీన్ని షేర్ చేయండి.","అడ్మిన్ యాప్‌లోని ప్రతి వినియోగదారుని చూడగలరు మరియు యాక్సెస్ లేని వారిని తీసివేయగలరు."]],
+      ["వేరొకరి ఆహ్వాన లింక్‌ని పొందినట్లయితే ఎవరైనా ప్రవేశాన్ని తెరవగలరా?",["లింక్ ఒక్కటే ప్రవేశ ద్వారాన్ని తెరవదు. అది యూజర్‌గా చేరడానికి మాత్రమే ఉపయోగపడుతుంది.","ఒక ప్రైవేట్ ఆహ్వానం గ్రహీత ఫోన్ నంబర్‌తో ముడిపడి ఉంటుంది. నేరుగా వారికి పంపండి మరియు ఫార్వార్డ్ చేయవద్దని వారిని అడగండి.","పబ్లిక్ ఆహ్వానం గడువు ముగిసే వరకు లింక్‌ని కలిగి ఉన్న ఎవరైనా వినియోగదారుగా చేరడానికి అనుమతిస్తుంది. మీరు విశ్వసించే గ్రూప్‌తో మాత్రమే దీన్ని షేర్ చేయండి.","అడ్మిన్‌కు యాప్‌లో యూజర్లందరూ కనిపిస్తారు. అక్కడ ఉండకూడని యూజర్‌ను అడ్మిన్ తీసివేయగలరు."]],
       ["ఒకరి యాక్సెస్‌ను నేను ఎలా ఉపసంహరించుకోవాలి?","వాటిని యాప్‌లో తీసివేయండి. అతిథి ఆహ్వానాలు మరియు Auto Openతో సహా ప్రతి వ్యక్తి యొక్క అనుమతులను నిర్వాహకులు ఎప్పుడైనా మార్చవచ్చు."],
       ["నేను ఎంత మంది వినియోగదారులు మరియు నిర్వాహకులను జోడించగలను?","20 మంది వరకు నిర్వాహకులు. వినియోగదారు పరిమితి ఉత్పత్తిపై ఆధారపడి ఉంటుంది మరియు షాప్‌లోని ప్రతి ఉత్పత్తి పేజీలో జాబితా చేయబడుతుంది."]
     ],
@@ -1323,7 +1323,7 @@
     ],
     "security-privacy": [
       ["コントローラーとの通信はどのように保護されていますか?","アプリからコントローラーへの各コマンドは、AES-256 を使用して暗号化され、認証されます。各ユーザーは独自のキーを持っています。"],
-      ["他の人の招待リンクを受け取ったら、誰かが入り口を開けることができますか?",["リンク自体は入り口を開きません。誰かがユーザーとして参加することのみを許可します。","プライベート招待状は受信者の電話番号に関連付けられます。直接相手に送信し、転送しないように依頼してください。","公開招待を使用すると、有効期限が切れるまで、リンクを知っている人は誰でもユーザーとして参加できます。信頼できるグループとのみ共有してください。","管理者はアプリ内のすべてのユーザーを確認し、アクセス権を持たないユーザーを削除できます。"]],
+      ["他の人の招待リンクを受け取ったら、誰かが入り口を開けることができますか?",["リンク自体は入り口を開きません。誰かがユーザーとして参加することのみを許可します。","プライベート招待状は受信者の電話番号に関連付けられます。直接相手に送信し、転送しないように依頼してください。","公開招待を使用すると、有効期限が切れるまで、リンクを知っている人は誰でもユーザーとして参加できます。信頼できるグループとのみ共有してください。","管理者はアプリですべてのユーザーを確認でき、登録されているべきではないユーザーを削除できます。"]],
       ["他の人のアクセスを取り消すにはどうすればよいですか?","アプリ内で削除してください。ゲストの招待や Auto Open を含む各ユーザーの権限は、管理者がいつでも変更できます。"],
       ["ユーザーと管理者は何人まで追加できますか?","管理者は最大 20 人。ユーザー制限は商品によって異なり、ショップ内の各商品ページに記載されております。"]
     ],
@@ -1582,12 +1582,12 @@
       ["Oaspetele meu trebuie să instaleze aplicația?","Da. Oaspeții instalează WIFIGATE pentru a utiliza protocolul de acces securizat, criptat, și se conectează cu un cont Google sau Apple și cu numărul lor de telefon. Când sosesc, deschid intrarea de pe telefon."],
       ["Cât timp este valabilă o invitație?","Pentru o invitație obișnuită, alegeți când începe și când se termină accesul. O invitație rapidă, de exemplu pentru un curier, începe imediat și este valabilă între 15 minute și 24 de ore."],
       ["Cine poate trimite invitații?","Administratorii și utilizatorii pe care un administrator i-a autorizat să invite oaspeți."],
-      ["Pot revoca invitațiile?","Da. Un utilizator poate revoca toate invitațiile pe care le-a trimis simultan. Un administrator poate revoca invitațiile trimise de orice utilizator."]
+      ["Pot revoca invitațiile?","Da. Orice utilizator poate anula printr-o singură acțiune toate invitațiile pe care le-a trimis, iar administratorul poate anula invitațiile oricărui utilizator."]
     ],
     "access-history": [
-      ["Ce consemnează istoria?","Înregistrează cine a deschis intrarea, când și cum: din aplicație, cu Auto Open, cu telecomandă, cu butonul de pe controler sau printr-un eveniment programat. Sunt înregistrate și încercările respinse. Pentru accesul oaspeților, înregistrarea arată și cine a trimis invitația."],
+      ["Ce se păstrează în istoric?","Înregistrează cine a deschis intrarea, când și cum: din aplicație, cu Auto Open, cu telecomandă, cu butonul de pe controler sau printr-un eveniment programat. Sunt înregistrate și încercările respinse. Pentru accesul oaspeților, înregistrarea arată și cine a trimis invitația."],
       ["Pot dezactiva istoricul accesului?","Da. Un administrator decide dacă îl activează. Când este oprit, deschiderile nu sunt înregistrate."],
-      ["Cât timp se păstrează istoria?","Este stocat pe controler. Controloarele actuale păstrează cele mai recente 1.000 de înregistrări, inclusiv evenimentele din sistem, precum și deschiderile. Când se adaugă o înregistrare nouă, cea mai veche este ștearsă automat."],
+      ["Cât timp se păstrează istoricul?","Este stocat pe controler. Controloarele actuale păstrează cele mai recente 1.000 de înregistrări, inclusiv evenimentele din sistem, precum și deschiderile. Când se adaugă o înregistrare nouă, cea mai veche este ștearsă automat."],
       ["Cine poate vizualiza istoricul accesului?","Numai administratorii îl pot vizualiza în aplicație. Cu WIFIGATE Manager, ei îl pot vizualiza și într-un browser."],
       ["Pot filtra și exporta istoricul?","Da. Filtrați după tipul de utilizator, acțiune, metodă de deschidere sau încercări refuzate și exportați rezultatele ca fișier CSV."]
     ],
@@ -1606,14 +1606,14 @@
       ["Cine poate crea evenimente?","Administratorii le pot crea în aplicație."]
     ],
     "rf-remote-pairing": [
-      ["Cum asociez o telecomandă?","Un administrator deschide o fereastră de împerechere de 60 de secunde în aplicație și apasă butonul de pe telecomandă. Controlerul salvează telecomanda, care poate deschide apoi intrarea."],
+      ["Cum asociez o telecomandă?","Administratorul deschide în aplicație o fereastră de asociere de 60 de secunde și apasă butonul de pe telecomandă. Telecomanda este salvată în controler și, din acel moment, deschide intrarea."],
       ["Câte telecomenzi pot asocia?","Unul. Asocierea unei telecomenzi noi o înlocuiește pe cea deja salvată."],
       ["Ce telecomenzi sunt compatibile?","Telecomenzi care funcționează la 433,92 MHz."],
       ["Dacă pierd telecomanda?","Un administrator șterge telecomanda salvată în aplicație. Vechea telecomandă nu mai deschide apoi intrarea."]
     ],
     "security-privacy": [
       ["Cum este protejată comunicarea cu controlerul?","Fiecare comandă de la aplicație către controler este criptată și autentificată folosind AES-256. Fiecare utilizator are propria sa cheie."],
-      ["Poate cineva să deschidă intrarea dacă primește linkul de invitație al altcuiva?",["Link-ul în sine nu deschide intrarea. Acesta permite doar cuiva să se alăture ca utilizator.","O invitație privată este legată de numărul de telefon al destinatarului. Trimite-le direct și roagă-le să nu-l trimită.","O invitație publică permite oricui cu linkul să se alăture ca utilizator până când acesta expiră. Distribuiți-l numai unui grup în care aveți încredere.","Un administrator poate vedea fiecare utilizator din aplicație și poate elimina pe oricine nu ar trebui să aibă acces."]],
+      ["Poate cineva să deschidă intrarea dacă primește linkul de invitație al altcuiva?",["Link-ul în sine nu deschide intrarea. Acesta permite doar cuiva să se alăture ca utilizator.","Invitația privată este destinată numărului de telefon al persoanei invitate. Trimiteți-o doar acelei persoane și rugați-o să nu o dea mai departe.","O invitație publică permite oricui cu linkul să se alăture ca utilizator până când acesta expiră. Distribuiți-l numai unui grup în care aveți încredere.","Un administrator poate vedea fiecare utilizator din aplicație și poate elimina pe oricine nu ar trebui să aibă acces."]],
       ["Cum revoc accesul cuiva?","Eliminați-le din aplicație. Permisiunile fiecărei persoane, inclusiv invitațiile pentru invitați și Auto Open, pot fi modificate de un administrator în orice moment."],
       ["Câți utilizatori și administratori pot adăuga?","Până la 20 de administratori. Limita de utilizator depinde de produs și este listată pe fiecare pagină de produs din magazin."]
     ],
@@ -1645,7 +1645,7 @@
     "access-history": [
       ["Što povijest bilježi?","Bilježi tko je, kada i kako otvorio ulaz: iz aplikacije, sa Auto Open, daljinskim upravljačem, tipkom na kontroleru ili preko zakazanog događaja. Bilježe se i odbijeni pokušaji. Za gostujući pristup zapis također pokazuje tko je poslao pozivnicu."],
       ["Mogu li isključiti povijest pristupa?","Da. Administrator odlučuje hoće li ga omogućiti. Kad je isključeno, otvaranja se ne bilježe."],
-      ["Koliko se dugo čuva povijest?","Pohranjeno je na kontroleru. Trenutačni kontrolori čuvaju zadnjih 1000 zapisa, uključujući sistemske događaje kao i otvaranja. Kada se doda novi zapis, najstariji se automatski briše."],
+      ["Koliko se dugo čuva povijest?","Povijest se čuva u samom kontroleru. Sadašnji kontroleri čuvaju zadnjih 1.000 zapisa, uključujući događaje sustava, a ne samo otvaranja. Kad se doda novi zapis, najstariji se automatski briše."],
       ["Tko može vidjeti povijest pristupa?","Samo ga administratori mogu vidjeti u aplikaciji. Uz WIFIGATE Manager, mogu ga vidjeti i u pregledniku."],
       ["Mogu li filtrirati i izvesti povijest?","Da. Filtrirajte prema vrsti korisnika, radnji, načinu otvaranja ili odbijenim pokušajima i izvezite rezultate kao CSV datoteku."]
     ],
@@ -1736,7 +1736,7 @@
     "no-subscription-fees": [
       ["Mistä maksan?","Maksat kerran ohjaimesta. Säännölliseen käyttöön ei peritä kuukausittaisia tilauksia, uusintoja tai jatkuvia alustamaksuja."],
       ["Pitääkö minun maksaa SIM-kortista tai dataliittymästä?","Ei. Puhelimesi yhdistetään suoraan ohjaimeen, joten sisäänkäynti ei vaadi SIM-korttia tai datapakettia."],
-      ["Mitä liiketoimintasuunnitelma sisältää?","WIFIGATE Manager on maksullinen suunnitelma yrityksille ja organisaatioille. Sen selaimen hallintapaneelin avulla voit avata sisäänkäynnit etänä, hallita asetuksia ja käyttäjiä sekä tarkastella käyttöhistoriaa. Säännöllinen WIFIGATE-käyttö ei vaadi tilausta."]
+      ["Mitä yrityspaketti sisältää?","WIFIGATE Manager on maksullinen suunnitelma yrityksille ja organisaatioille. Sen selaimen hallintapaneelin avulla voit avata sisäänkäynnit etänä, hallita asetuksia ja käyttäjiä sekä tarkastella käyttöhistoriaa. Säännöllinen WIFIGATE-käyttö ei vaadi tilausta."]
     ]
   },
   "bg": {
@@ -1799,18 +1799,18 @@
   },
   "sr": {
     "no-sim-no-router": [
-      ["Како се мој телефон повезује са контролером без интернета?","Када сте близу улаза, ваш телефон се повезује директно са контролером преко Блуетоотх-а. Веза не иде преко сервера, мобилне мреже или рутера."],
+      ["Како се мој телефон повезује са контролером без интернета?","Телефон се директно повезује са контролером преко Bluetooth везе када сте поред улаза. Веза не иде преко сервера, мобилне мреже или рутера."],
       ["Да ли је гостима потребан интернет да би ушли?","Потребан им је интернет да би примили везу за позивницу и пријавили се у апликацију. На улазу се њихов телефон повезује директно са контролором без интернета."],
       ["Када ми треба Ви-Фи?","План WIFIGATE Manager омогућава вам да даљински отварате улазе, управљате корисницима и прегледате историју приступа у прегледачу. За овај план повежите контролер на Wi-Fi мрежу од 2,4 GHz. Кад сте поред улаза, и даље можете да га отворите телефоном без интернета."],
-      ["Да ли постоји месечни рачун за повезивање?","Не. За улаз није потребна СИМ картица или пакет за пренос података, тако да нема месечног рачуна за повезивање.","* Опциони ВИФИГАТЕ за бизнис планови су одвојени."]
+      ["Да ли постоји месечни рачун за повезивање?","Не. За улаз није потребна СИМ картица или пакет за пренос података, тако да нема месечног рачуна за повезивање.","* Осим пакета WIFIGATE For Business, по потреби."]
     ],
     "stability": [
       ["Шта ако ми се батерија телефона испразни?","Можете ући са РФ даљинским управљачем који је упарен са контролером."],
       ["Могу ли да инсталирам контролер на отвореном?","Да, на заштићеној локацији. Контролер долази у АБС кућишту. За спољашњу инсталацију, заштитите га од кише и директне сунчеве светлости или га ставите у запечаћени електрични орман."],
-      ["Шта ако Ви-Фи мрежа нестане?","Отварање са вашег телефона и даље ради на улазу јер не користи Ви-Фи. У ВИФИГАТЕ Манагер-у, ако сте сачували више мрежа, контролер се аутоматски пребацује на следећу."]
+      ["Шта ако Ви-Фи мрежа нестане?","Отварање телефоном поред улаза ради и даље, јер не иде преко мреже. У пакету WIFIGATE Manager, ако сте сачували више мрежа, контролер сам прелази на следећу."]
     ],
     "quick-guest-invite": [
-      ["Како да пошаљем позивницу?","У апликацији превуците капију удесно да бисте отворили брзи приступ. Пошаљите позивницу као везу, на пример на ВхатсАпп. Ваш гост је прими за неколико секунди."],
+      ["Како да пошаљем позивницу?","У апликацији превуците капију удесно, до опције Quick Access. Позивница се шаље као линк, на пример преко WhatsApp-а, и стиже госту за неколико секунди."],
       ["Да ли мој гост треба да инсталира апликацију?","Да. Гости инсталирају WIFIGATE да би користили безбедни, шифровани приступни протокол, а пријављују се Google или Apple налогом и својим бројем телефона. Када стигну, отварају улаз са телефона."],
       ["Колико дуго важи позивница?","За редовну позивницу, бирате када приступ почиње и када се завршава. Брзи позив, на пример за курира, почиње одмах и важи од 15 минута до 24 сата."],
       ["Ко може да шаље позивнице?","Администратори и корисници које је администратор овластио да позивају госте."],
@@ -1820,14 +1820,14 @@
       ["Шта бележи историја?","Записује ко је отворио улаз, када и како: из апликације, са аутоматским отварањем, даљинским управљачем, дугметом на контролеру или путем заказаног догађаја. Такође се евидентирају одбијени покушаји. За приступ госту, запис показује и ко је послао позивницу."],
       ["Могу ли да искључим историју приступа?","Да. Администратор одлучује да ли ће га омогућити. Када је искључен, отвори се не снимају."],
       ["Колико дуго се чува историја?","Чува се на контролеру. Тренутни контролори чувају најновијих 1.000 записа, укључујући системске догађаје као и отварања. Када се дода нови запис, најстарији се аутоматски брише."],
-      ["Ко може да види историју приступа?","Само администратори могу да га виде у апликацији. Са ВИФИГАТЕ Манагер-ом, они такође могу да га виде у претраживачу."],
+      ["Ко може да види историју приступа?","Само администратори, у апликацији. У пакету WIFIGATE Manager може се видети и из било ког прегледача."],
       ["Могу ли да филтрирам и извезем историју?","Да. Филтрирајте према типу корисника, радњи, методу отварања или одбијеним покушајима и извезите резултате као ЦСВ датотеку."]
     ],
     "auto-open": [
       ["Да ли треба да извадим телефон?","Не. Остави то у џепу. Улаз се отвара када стигнете."],
       ["Хоће ли се улаз отворити док сам још далеко?","Не. Отвара се само када сте у близини, на удаљености коју одаберете."],
       ["Ко може да користи аутоматско отварање?","Администратори и корисници које је администратор овластио да га користе."],
-      ["Да ли ради на сваком улазу?","Ауто Опен ради на улазима који се отварају једним притиском, као што су већина електричних капија и паркинг баријера."],
+      ["Да ли ради на сваком улазу?","Аутоматско отварање ради на улазима који се отварају једним притиском, као што је већина електричних капија и паркинг рампи."],
       ["Где је то корисно?","У стамбеним зградама, гаражама, приватним кућама, пословним зградама и приватним паркинг местима. Аутоматско отварање вам штеди заустављање на улазима које редовно користите."]
     ],
     "scheduled-events": [
@@ -1852,7 +1852,7 @@
     "no-subscription-fees": [
       ["шта ја плаћам?","Контролор плаћате једном. Не постоје месечне претплате, обнове или текуће накнаде за платформу за редовно коришћење."],
       ["Да ли треба да платим СИМ картицу или пакет за пренос података?","Не. Ваш телефон се повезује директно са контролером, тако да за улаз није потребна СИМ картица или пакет за пренос података."],
-      ["Шта укључује пословни план?","ВИФИГАТЕ Манагер је плаћени план за предузећа и организације. Његова контролна табла претраживача омогућава вам да даљински отварате улазе, управљате подешавањима и корисницима и прегледате историју приступа. За редовно коришћење ВИФИГАТЕ-а није потребна претплата."]
+      ["Шта укључује пословни план?","WIFIGATE Manager: контролна табла у прегледачу за отварање на даљину, управљање подешавањима и корисницима и преглед историје приступа. То је плаћени пакет за фирме и организације. За уобичајено коришћење система WIFIGATE претплата није потребна."]
     ]
   },
   "sk": {
@@ -2281,7 +2281,7 @@
       ["Visszavonhatom a meghívásokat?","Igen. A felhasználó egyszerre visszavonhatja az összes elküldött meghívót. Az adminisztrátor bármely felhasználó által küldött meghívást visszavonhatja."]
     ],
     "access-history": [
-      ["Mit rögzít a történelem?","Rögzíti, hogy ki, mikor és hogyan nyitotta ki a bejáratot: alkalmazásból, Auto Open-vel, távirányítóval, a vezérlő gombjával vagy egy ütemezett eseményen keresztül. Az elutasított próbálkozások is rögzítésre kerülnek. Vendég hozzáférés esetén a rekord azt is mutatja, hogy ki küldte a meghívót."],
+      ["Mit rögzítenek az előzmények?","Rögzíti, hogy ki, mikor és hogyan nyitotta ki a bejáratot: alkalmazásból, Auto Open-vel, távirányítóval, a vezérlő gombjával vagy egy ütemezett eseményen keresztül. Az elutasított próbálkozások is rögzítésre kerülnek. Vendég hozzáférés esetén a rekord azt is mutatja, hogy ki küldte a meghívót."],
       ["Kikapcsolhatom a hozzáférési előzményeket?","Igen. Az adminisztrátor dönti el, hogy engedélyezi-e. Ha ki van kapcsolva, a nyitásokat nem rögzíti a rendszer."],
       ["Meddig őrzik a történelmet?","A vezérlőben van tárolva. A jelenlegi vezérlők a legújabb 1000 rekordot vezetik, beleértve a rendszereseményeket és a megnyitásokat. Új rekord hozzáadásakor a legrégebbi rekord automatikusan törlődik."],
       ["Ki tekintheti meg a hozzáférési előzményeket?","Csak a rendszergazdák tekinthetik meg az alkalmazásban. A WIFIGATE Manager-vel böngészőben is megtekinthetik."],
@@ -2309,14 +2309,14 @@
     ],
     "security-privacy": [
       ["Hogyan védett a kommunikáció a vezérlővel?","Az alkalmazásból a vezérlőnek küldött minden parancs titkosítva és hitelesítve van a AES-256 használatával. Minden felhasználónak saját kulcsa van."],
-      ["Ki tudja nyitni a bejáratot, ha valaki más meghívó linkjét kapja?",["Maga a link nem nyitja meg a bejáratot. Csak azt teszi lehetővé, hogy valaki felhasználóként csatlakozzon.","A privát meghívó a címzett telefonszámához van kötve. Közvetlenül küldje el nekik, és kérje meg, hogy ne továbbítsák.","A nyilvános meghívóval a link birtokában bárki csatlakozhat felhasználóként, amíg le nem jár. Csak olyan csoporttal ossza meg, amelyben megbízik.","Az adminisztrátor láthat minden felhasználót az alkalmazásban, és eltávolíthatja azokat, akiknek nem kellene hozzáférniük."]],
+      ["Ha a meghívólink máshoz kerül, ki lehet vele nyitni a bejáratot?",["Maga a link nem nyitja meg a bejáratot. Csak azt teszi lehetővé, hogy valaki felhasználóként csatlakozzon.","A privát meghívó a címzett telefonszámához van kötve. Közvetlenül küldje el nekik, és kérje meg, hogy ne továbbítsák.","A nyilvános meghívóval a link birtokában bárki csatlakozhat felhasználóként, amíg le nem jár. Csak olyan csoporttal ossza meg, amelyben megbízik.","Az adminisztrátor láthat minden felhasználót az alkalmazásban, és eltávolíthatja azokat, akiknek nem kellene hozzáférniük."]],
       ["Hogyan vonhatom meg valakinek a hozzáférését?","Távolítsa el őket az alkalmazásból. Az adminisztrátor bármikor módosíthatja az egyes személyek engedélyeit, beleértve a vendégmeghívásokat és a Auto Open-t."],
       ["Hány felhasználót és rendszergazdát adhatok hozzá?","Akár 20 adminisztrátor. A felhasználói limit a terméktől függ, és az üzlet minden termékoldalán fel van tüntetve."]
     ],
     "no-subscription-fees": [
       ["Mire fizetek?","Egyszer kell fizetni a vezérlőért. A rendszeres használathoz nincs havi előfizetés, megújítás vagy folyamatos platformdíj."],
       ["Fizetnem kell SIM kártyáért vagy adatcsomagért?","Nem. Telefonja közvetlenül csatlakozik a vezérlőhöz, így a bejárathoz nincs szükség SIM kártyára vagy adatcsomagra."],
-      ["Mit tartalmaz az üzleti terv?","A WIFIGATE Manager egy fizetős csomag vállalkozások és szervezetek számára. A böngésző műszerfala lehetővé teszi a bejáratok távoli megnyitását, a beállítások és a felhasználók kezelését, valamint a hozzáférési előzmények megtekintését. A WIFIGATE rendszeres használatához nem szükséges előfizetés."]
+      ["Mit tartalmaz a vállalkozásoknak szóló csomag?","A WIFIGATE Manager egy fizetős csomag vállalkozások és szervezetek számára. A böngésző műszerfala lehetővé teszi a bejáratok távoli megnyitását, a beállítások és a felhasználók kezelését, valamint a hozzáférési előzmények megtekintését. A WIFIGATE rendszeres használatához nem szükséges előfizetés."]
     ]
   }
 }

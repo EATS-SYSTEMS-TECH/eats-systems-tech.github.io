@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Inga abonnemangsavgifter",
-        text: "Du betalar en gång för WIFIGATE-enheten och installationen, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter.",
+        text: "Du betalar en gång för WIFIGATE-enheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter.",
       },
     ],
     subscriptionNote: "* Utom WIFIGATE For Business-planerna.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Allt om WiFi-grindar",
     title: "Åtkomst med WiFi-grind, utan frågetecken.",
-    subtitle: "Tydliga svar om installation, anslutning, kostnader och gäståtkomst.",
     items: [
       {
         question: "Vad är ett WiFi-baserat passersystem för grindar?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Kräver WIFIGATE ett månadsabonnemang?",
-        answer: "Nej. Du betalar en gång för WIFIGATE-enheten och installationen, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter. WIFIGATE For Business-planerna är det enda undantaget och kräver abonnemang.",
+        answer: "Nej. Du betalar en gång för WIFIGATE-enheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter. WIFIGATE For Business-planerna är det enda undantaget och kräver abonnemang.",
       },
       {
         question: "Kan WIFIGATE ge tillfällig gäståtkomst?",

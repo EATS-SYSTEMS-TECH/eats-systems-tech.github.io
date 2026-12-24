@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Menos chaves que podem ser copiadas ou perdidas.",
-          "text": "Uma chave pode ser copiada, perdida ou nunca mais devolvida. O acesso ao telefone é pessoal e você o revoga com um toque.",
+          "text": "Uma chave pode ser copiada, perdida ou nunca devolvida. A permissão no celular é pessoal e pode ser revogada pelo aplicativo.",
           "tags": [
             "Sem trocar fechaduras",
             "Sem recolher equipamentos"
@@ -226,7 +226,7 @@ export default {
         {
           "icon": "eye",
           "title": "Operação fácil com visão clara",
-          "text": "Use seu telefone em uma posição confortável perto da persiana. Mantenha toda a área do obturador à vista enquanto o opera.",
+          "text": "Acione a porta de enrolar pelo celular a uma distância confortável, em vez de ficar grudado no interruptor com a chave na mão.",
           "tags": [
             "Distância confortável",
             "Sem a chave na mão"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Sem assinatura. Sem débito automático.",
-          "text": "Você paga uma única vez pelo dispositivo e pela instalação, sem assinatura mensal nem pagamentos recorrentes.",
+          "title": "Confiabilidade e privacidade.",
+          "text": "Nomes e números de telefone são dados sensíveis, ainda mais na era da IA. Na WIFIGATE, eles ficam armazenados com criptografia e segurança.",
           "tags": [
-            "Pagamento único",
-            "Dispositivo e instalação"
+            "Dados criptografados",
+            "Privacidade"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Tem alguma mensalidade?",
-          "answer": "Não*. Você paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
+          "answer": "Não*. Você paga uma única vez pelo dispositivo, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
           "note": "* O gerenciamento remoto pelo WIFIGATE Manager é um serviço à parte."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Tem alguma mensalidade?",
-          "answer": "Não*. Você paga uma única vez pelo dispositivo e pela instalação, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
+          "answer": "Não*. Você paga uma única vez pelo dispositivo, e a abertura pelo celular fica disponível sem assinatura nem débito automático.",
           "note": "* O gerenciamento remoto pelo WIFIGATE Manager é um serviço à parte."
         }
       ]

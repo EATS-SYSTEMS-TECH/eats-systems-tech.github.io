@@ -14,7 +14,7 @@
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=c35f6ad7d188"></script>
+  <script type="module" src="../../../js/shop-order.js?v=342c7e210725"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"zh-Hans":{"skipLink":"跳到主要内容","eyebrow":"无障碍","openButton":"打开无障碍菜单","closeButton":"关闭无障碍菜单","title":"无障碍菜单","description":"按照您的阅读和浏览方式调整网站。您的选择会保存在此设备上。","reset":"全部重置","statusDefault":"网站默认显示","statusActive":"已启用 {count} 项调整","hideButton":"隐藏无障碍按钮，直到页面重新加载","statementLink":"无障碍声明","textSize":{"label":"文字大小","description":"放大整个网站的文字。","decrease":"缩小文字","increase":"放大文字","level":"文字大小 {percent}%"},"options":{"highContrast":{"label":"高对比度","description":"浅色背景上的深色文字，边框清晰。"},"grayscale":{"label":"灰度","description":"以无色彩方式显示网站。"},"underlineLinks":{"label":"突出显示链接","description":"为每个链接添加下划线和标记。"},"readableFont":{"label":"易读字体","description":"简洁、清晰易读的字体。"},"textSpacing":{"label":"文字间距","description":"加大行距、词距和字间距。"},"highlightHeadings":{"label":"突出显示标题","description":"标记标题以显示页面结构。"},"bigCursor":{"label":"大光标","description":"更大的鼠标指针。"},"focusHighlight":{"label":"突出显示焦点","description":"在键盘焦点所在元素周围显示粗边框。"},"reducedMotion":{"label":"停止动画","description":"停止动画、过渡效果和背景视频。"}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -293,11 +293,11 @@
   <div class="site-cart__backdrop" hidden=""></div>
   <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;购物车&quot;,&quot;remove&quot;:&quot;取消项目&quot;,&quot;decrease&quot;:&quot;减少数量&quot;,&quot;increase&quot;:&quot;增加量&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;物品&quot;,&quot;controller&quot;:&quot;控制者&quot;,&quot;subscription&quot;:&quot;订阅&quot;,&quot;subscriptionNote&quot;:&quot;我们的团队将与您一起安排计划&quot;,&quot;greeting&quot;:&quot;您好,WIFIGATE,我希望能听到更多:&quot;,&quot;units&quot;:&quot;单位&quot;,&quot;rfNote&quot;:&quot;支持 433.92MHz 遥控器&quot;,&quot;orderNumber&quot;:&quot;订单号&quot;,&quot;soldOutNow&quot;:&quot;购物车中的部分商品刚刚售罄。请检查购物车后重试。&quot;,&quot;soldOut&quot;:&quot;已售罄&quot;}}" data-order-href="/zh-hans/shop/order/">
     <div class="site-cart__heading">
-      <h2 id="site-cart-title">你的卡车</h2>
-      <button class="site-cart__close" type="button" aria-label="附近的卡车">×</button>
+      <h2 id="site-cart-title">购物车</h2>
+      <button class="site-cart__close" type="button" aria-label="关闭购物车">×</button>
     </div>
     <div class="site-cart__body">
-      <p class="site-cart__empty">你的车是空的。</p>
+      <p class="site-cart__empty">购物车目前是空的。</p>
       <ul class="site-cart__items" aria-live="polite" hidden=""></ul>
     </div>
     <div class="site-cart__footer">
@@ -307,7 +307,7 @@
     </div>
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="zh-Hans" dir="ltr">
-    <div class="shop-main__content" lang="zh-Hans" dir="ltr"><nav class="shop-breadcrumb" aria-label="布莱德克鲁姆"><ol><li><a href="/zh-hans/">家</a></li><li><a href="/zh-hans/shop/">商店</a></li><li><span aria-current="page">订单</span></li></ol></nav>
+    <div class="shop-main__content" lang="zh-Hans" dir="ltr"><nav class="shop-breadcrumb" aria-label="当前位置"><ol><li><a href="/zh-hans/">家</a></li><li><a href="/zh-hans/shop/">商店</a></li><li><span aria-current="page">订单</span></li></ol></nav>
       <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;前往 WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;购物车中的商品已全部售罄。请返回商店选择其他商品。&quot;,&quot;loadError&quot;:&quot;无法加载订单页面，请刷新页面后重试。&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">

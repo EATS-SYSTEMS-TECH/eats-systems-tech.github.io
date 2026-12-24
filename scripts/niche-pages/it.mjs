@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Meno chiavi che si possono duplicare o perdere.",
-          "text": "Una chiave può essere copiata, persa o mai restituita. L'accesso al telefono è personale e lo revochi con un tocco.",
+          "text": "Una chiave si può duplicare, perdere o dimenticare di restituire. L’autorizzazione sul telefono è personale e puoi revocarla dall’app.",
           "tags": [
             "Senza cambiare serrature",
             "Senza ritirare dispositivi"
@@ -226,7 +226,7 @@ export default {
         {
           "icon": "eye",
           "title": "Funzionamento semplice con una visione chiara",
-          "text": "Usa il telefono da una posizione comoda vicino alla serranda. Tenere in vista l'intera area dell'otturatore mentre lo si aziona.",
+          "text": "Aziona la serranda dal telefono da una distanza comoda, invece di restare attaccato al selettore con la chiave in mano.",
           "tags": [
             "Distanza confortevole",
             "Senza chiave in mano"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Senza abbonamento. Senza addebiti ricorrenti.",
-          "text": "Paghi una sola volta il dispositivo e l'installazione, senza abbonamento mensile né pagamenti ricorrenti.",
+          "title": "Affidabilità e privacy.",
+          "text": "Nomi e numeri di telefono sono dati delicati, soprattutto nell’era dell’IA. In WIFIGATE vengono conservati crittografati e protetti.",
           "tags": [
-            "Pagamento unico",
-            "Dispositivo e installazione"
+            "Dati crittografati",
+            "Privacy"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Ci sono costi mensili?",
-          "answer": "No*. Paghi una sola volta il dispositivo e l'installazione, e l'apertura dallo smartphone è disponibile senza abbonamento né addebiti ricorrenti.",
+          "answer": "No*. Paghi una sola volta il dispositivo, e l’apertura dal telefono è disponibile senza abbonamento né addebiti ricorrenti.",
           "note": "* La gestione da remoto tramite WIFIGATE Manager è un servizio separato."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Ci sono costi mensili?",
-          "answer": "No*. Paghi una sola volta il dispositivo e l'installazione, e l'apertura dallo smartphone è disponibile senza abbonamento né addebiti ricorrenti.",
+          "answer": "No*. Paghi una sola volta il dispositivo, e l’apertura dal telefono è disponibile senza abbonamento né addebiti ricorrenti.",
           "note": "* La gestione da remoto tramite WIFIGATE Manager è un servizio separato."
         }
       ]
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Controllo accessi smart per depositi e armadietti | WIFIGATE",
-      "seoDescription": "WIFIGATE offre a ciascun noleggiatore di deposito o armadietto l'accesso telefonico al cancello, alle porte e al relativo armadietto, registrato e rimovibile nell'app al termine del noleggio.",
+      "seoDescription": "Con WIFIGATE chi affitta un deposito o un armadietto apre cancello, porte e armadietto dal telefono. Accessi in cronologia, revocabili a fine affitto.",
       "imageAlt": "Donna che apre con lo smartphone la porta di un centro di deposito con armadietti e box",
       "faq": [
         {

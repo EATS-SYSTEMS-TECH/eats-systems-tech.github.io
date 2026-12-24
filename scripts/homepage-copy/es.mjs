@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Sin cuotas de suscripción",
-        text: "Pagas una sola vez por el dispositivo WIFIGATE y la instalación, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma.",
+        text: "Pagas una sola vez por el dispositivo WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma.",
       },
     ],
     subscriptionNote: "* Excepto los planes WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Todo lo que necesitas saber sobre un portón WiFi",
     title: "Portón WiFi: todas tus dudas, resueltas.",
-    subtitle: "Respuestas claras sobre instalación, conectividad, costos y acceso de invitados.",
     items: [
       {
         question: "¿Qué es un sistema de control de acceso para portones WiFi?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "¿WIFIGATE requiere una suscripción mensual?",
-        answer: "No. Pagas una sola vez por el dispositivo WIFIGATE y la instalación, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma. Los planes WIFIGATE For Business son la única excepción y requieren suscripción.",
+        answer: "No. Pagas una sola vez por el dispositivo WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma. Los planes WIFIGATE For Business son la única excepción y requieren suscripción.",
       },
       {
         question: "¿WIFIGATE puede dar acceso temporal a invitados?",

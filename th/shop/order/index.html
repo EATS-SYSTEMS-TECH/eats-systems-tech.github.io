@@ -14,7 +14,7 @@
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=c35f6ad7d188"></script>
+  <script type="module" src="../../../js/shop-order.js?v=342c7e210725"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"th":{"skipLink":"ข้ามไปยังเนื้อหาหลัก","eyebrow":"การเข้าถึง","openButton":"เปิดเมนูการเข้าถึง","closeButton":"ปิดเมนูการเข้าถึง","title":"เมนูการเข้าถึง","description":"ปรับเว็บไซต์ให้เหมาะกับวิธีอ่านและการใช้งานของคุณ ตัวเลือกของคุณจะถูกบันทึกไว้ในอุปกรณ์นี้","reset":"รีเซ็ตทั้งหมด","statusDefault":"มุมมองเว็บไซต์มาตรฐาน","statusActive":"เปิดใช้การปรับ {count} รายการ","hideButton":"ซ่อนปุ่มการเข้าถึงจนกว่าจะโหลดหน้าใหม่","statementLink":"คำแถลงการเข้าถึง","textSize":{"label":"ขนาดข้อความ","description":"ขยายข้อความทั่วทั้งเว็บไซต์","decrease":"ข้อความเล็กลง","increase":"ข้อความใหญ่ขึ้น","level":"ขนาดข้อความ {percent}%"},"options":{"highContrast":{"label":"ความคมชัดสูง","description":"ข้อความสีเข้มบนพื้นหลังสีอ่อนพร้อมเส้นขอบชัดเจน"},"grayscale":{"label":"โทนสีเทา","description":"แสดงเว็บไซต์โดยไม่มีสี"},"underlineLinks":{"label":"เน้นลิงก์","description":"ขีดเส้นใต้และทำเครื่องหมายทุกลิงก์"},"readableFont":{"label":"แบบอักษรอ่านง่าย","description":"แบบอักษรเรียบง่ายที่อ่านง่ายมาก"},"textSpacing":{"label":"ระยะห่างข้อความ","description":"เพิ่มระยะห่างระหว่างบรรทัด คำ และตัวอักษร"},"highlightHeadings":{"label":"เน้นหัวข้อ","description":"ทำเครื่องหมายหัวข้อเพื่อแสดงโครงสร้างของหน้า"},"bigCursor":{"label":"เคอร์เซอร์ขนาดใหญ่","description":"ตัวชี้เมาส์ที่ใหญ่ขึ้น"},"focusHighlight":{"label":"โฟกัสที่เห็นชัด","description":"เส้นขอบหนารอบองค์ประกอบที่มีโฟกัสของแป้นพิมพ์"},"reducedMotion":{"label":"หยุดภาพเคลื่อนไหว","description":"หยุดภาพเคลื่อนไหว เอฟเฟกต์การเปลี่ยนหน้า และวิดีโอพื้นหลัง"}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -273,7 +273,7 @@
           </div>
         </div>
       </div>
-      <button class="site-cart__trigger" type="button" aria-label="รถบรรทุก" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
+      <button class="site-cart__trigger" type="button" aria-label="ตะกร้าสินค้า" aria-controls="site-cart-drawer" aria-haspopup="dialog" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H6"></path>
           <circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle>
@@ -291,13 +291,13 @@
     </nav>
   </header>
   <div class="site-cart__backdrop" hidden=""></div>
-  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;รถบรรทุก&quot;,&quot;remove&quot;:&quot;หมายเลขรุ่น:&quot;,&quot;decrease&quot;:&quot;ลดปริมาณ&quot;,&quot;increase&quot;:&quot;เพิ่มปริมาณ&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;รายการ&quot;,&quot;controller&quot;:&quot;ผู้ควบคุม&quot;,&quot;subscription&quot;:&quot;การสมัครสมาชิก&quot;,&quot;subscriptionNote&quot;:&quot;ทีมงานของเราจะจัดแผนกับคุณ&quot;,&quot;greeting&quot;:&quot;สวัสดี WIFIGATE, ฉันต้องการที่จะยินเพิ่มเติมเกี่ยวกับ:&quot;,&quot;units&quot;:&quot;หน่วย&quot;,&quot;rfNote&quot;:&quot;รองรับรีโมต 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;หมายเลขคำสั่งซื้อ&quot;,&quot;soldOutNow&quot;:&quot;สินค้าบางรายการในรถเข็นของคุณเพิ่งหมด โปรดตรวจสอบรถเข็นแล้วลองอีกครั้ง&quot;,&quot;soldOut&quot;:&quot;สินค้าหมด&quot;}}" data-order-href="/th/shop/order/">
+  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;ตะกร้าสินค้า&quot;,&quot;remove&quot;:&quot;ลบสินค้า&quot;,&quot;decrease&quot;:&quot;ลดปริมาณ&quot;,&quot;increase&quot;:&quot;เพิ่มปริมาณ&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;รายการ&quot;,&quot;controller&quot;:&quot;ผู้ควบคุม&quot;,&quot;subscription&quot;:&quot;การสมัครสมาชิก&quot;,&quot;subscriptionNote&quot;:&quot;ทีมงานของเราจะจัดแผนกับคุณ&quot;,&quot;greeting&quot;:&quot;สวัสดี WIFIGATE, ฉันต้องการที่จะยินเพิ่มเติมเกี่ยวกับ:&quot;,&quot;units&quot;:&quot;หน่วย&quot;,&quot;rfNote&quot;:&quot;รองรับรีโมต 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;หมายเลขคำสั่งซื้อ&quot;,&quot;soldOutNow&quot;:&quot;สินค้าบางรายการในรถเข็นของคุณเพิ่งหมด โปรดตรวจสอบรถเข็นแล้วลองอีกครั้ง&quot;,&quot;soldOut&quot;:&quot;สินค้าหมด&quot;}}" data-order-href="/th/shop/order/">
     <div class="site-cart__heading">
-      <h2 id="site-cart-title">รถยนต์ของคุณ</h2>
-      <button class="site-cart__close" type="button" aria-label="ตู้รถ">×</button>
+      <h2 id="site-cart-title">ตะกร้าของคุณ</h2>
+      <button class="site-cart__close" type="button" aria-label="ปิดตะกร้าสินค้า">×</button>
     </div>
     <div class="site-cart__body">
-      <p class="site-cart__empty">รถตู้ของคุณว่างเปล่า</p>
+      <p class="site-cart__empty">ตอนนี้ตะกร้าสินค้ายังว่างอยู่</p>
       <ul class="site-cart__items" aria-live="polite" hidden=""></ul>
     </div>
     <div class="site-cart__footer">
@@ -307,7 +307,7 @@
     </div>
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="th" dir="ltr">
-    <div class="shop-main__content" lang="th" dir="ltr"><nav class="shop-breadcrumb" aria-label="บราเรด"><ol><li><a href="/th/">บ้าน</a></li><li><a href="/th/shop/">ร้านค้า</a></li><li><span aria-current="page">คำสั่งซื้อ</span></li></ol></nav>
+    <div class="shop-main__content" lang="th" dir="ltr"><nav class="shop-breadcrumb" aria-label="ตำแหน่งในเว็บไซต์"><ol><li><a href="/th/">บ้าน</a></li><li><a href="/th/shop/">ร้านค้า</a></li><li><span aria-current="page">คำสั่งซื้อ</span></li></ol></nav>
       <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;ไปต่อที่ WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;สินค้าทั้งหมดในรถเข็นของคุณหมดสต็อกแล้ว กลับไปที่ร้านค้าเพื่อเลือกสินค้าอื่น&quot;,&quot;loadError&quot;:&quot;ไม่สามารถโหลดหน้าคำสั่งซื้อได้ โปรดโหลดหน้านี้ใหม่แล้วลองอีกครั้ง&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">

@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Nincs SIM, nincs internet a kapunál és nincs havi előfizetés",
-        "text": "A kapunál csak áram kell, a telefon közvetlenül az eszközhöz csatlakozik, és egyszer fizet az eszközért és a telepítésért.",
+        "text": "A kapunál csak áram kell, a telefon közvetlenül az eszközhöz csatlakozik, és egyszer fizet az eszközért.",
         "tags": [
           "Csak áram",
           "Egyszeri fizetés"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Fizetés",
-          "value": "Egyszer az eszközért és a telepítésért, havi előfizetés nélkül"
+          "value": "Egyszer, az eszközért, havi előfizetés nélkül"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Mennyibe kerül? Van havi díj?",
-        "answer": "Egyszer fizet a WIFIGATE eszközért és a telepítésért, havi előfizetés és rendszeres terhelés nélkül, és az ütemezett események benne vannak az árban. Árajánlatért írjon nekünk WhatsAppon."
+        "answer": "Egyszer fizet a WIFIGATE eszközért, havi előfizetés és rendszeres terhelés nélkül, és az ütemezett események benne vannak az árban. Árajánlatért írjon nekünk WhatsAppon."
       }
     ]
   }

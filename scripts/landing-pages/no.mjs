@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Uten SIM, uten internett ved porten og uten månedsabonnement",
-        "text": "Porten trenger bare strøm, mobilen kobler seg direkte til enheten, og du betaler én gang for enheten og installasjonen.",
+        "text": "Porten trenger bare strøm, mobilen kobler seg direkte til enheten, og du betaler én gang for enheten.",
         "tags": [
           "Bare strøm",
           "Engangsbetaling"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Betaling",
-          "value": "Én gang for enheten og installasjonen, uten månedsabonnement"
+          "value": "Én gang for enheten, uten månedsabonnement"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Hva koster det? Er det en månedlig avgift?",
-        "answer": "Du betaler én gang for WIFIGATE-enheten og installasjonen, uten månedsabonnement og uten faste trekk, og tidsstyrte hendelser er inkludert. Send oss en melding på WhatsApp for et pristilbud."
+        "answer": "Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement og uten faste trekk, og planlagte hendelser er inkludert. Send oss en melding på WhatsApp for et pristilbud."
       }
     ]
   }

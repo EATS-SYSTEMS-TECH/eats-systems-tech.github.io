@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Ohne SIM, ohne Internet am Tor und ohne monatliches Abo",
-        "text": "Am Tor wird nur Strom benötigt, das Smartphone verbindet sich direkt mit dem Gerät, und Sie zahlen einmal für Gerät und Installation.",
+        "text": "Am Tor wird nur Strom benötigt, das Smartphone verbindet sich direkt mit dem Gerät, und Sie zahlen einmal für das Gerät.",
         "tags": [
           "Nur Strom",
           "Einmalzahlung"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Bezahlung",
-          "value": "Einmalig für Gerät und Installation, ohne monatliches Abo"
+          "value": "Einmalig für das Gerät, ohne monatliches Abo"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Was kostet das? Gibt es eine monatliche Gebühr?",
-        "answer": "Sie zahlen einmal für das WIFIGATE-Gerät und die Installation, ohne monatliches Abo und ohne laufende Abbuchung, und die zeitgesteuerten Ereignisse sind inbegriffen. Für ein Angebot schreiben Sie uns eine Nachricht per WhatsApp."
+        "answer": "Sie zahlen einmal für das WIFIGATE-Gerät, ohne monatliches Abo und ohne laufende Abbuchung, und die geplanten Ereignisse sind inbegriffen. Für ein Angebot schreiben Sie uns eine Nachricht per WhatsApp."
       }
     ]
   }

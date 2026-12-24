@@ -208,7 +208,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mai puține chei care pot fi copiate sau pierdute.",
-          "text": "O cheie poate fi copiată, pierdută sau niciodată returnată. Accesul la telefon este personal și îl revocați printr-o atingere.",
+          "text": "O cheie poate fi copiată sau pierdută, ori cineva poate uita să o înapoieze. Permisiunea de pe telefon este personală și poate fi anulată din aplicație.",
           "tags": [
             "Fără schimbarea încuietorii",
             "Nimic de recuperat"
@@ -226,7 +226,7 @@ export default {
         {
           "icon": "eye",
           "title": "Operare ușoară cu o vedere clară",
-          "text": "Utilizați telefonul dintr-o poziție confortabilă lângă ruloul. Păstrați toată zona obturatorului la vedere în timp ce îl acționați.",
+          "text": "Acționați ruloul de pe telefon, de la o distanță confortabilă, în loc să stați lipit de întrerupător, cu cheia în mână.",
           "tags": [
             "Distanta confortabila",
             "Fără cheie în mână"
@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Fără abonament. Fără debit direct.",
-          "text": "Plătiți o singură dată pentru dispozitiv și instalare, fără abonament lunar și fără plăți recurente.",
+          "title": "Fiabilitate și confidențialitate.",
+          "text": "Numele și numerele de telefon sunt informații sensibile, mai ales în era AI. În WIFIGATE, ele sunt păstrate criptat și în siguranță.",
           "tags": [
-            "Plată unică",
-            "Dispozitiv și instalare"
+            "Date criptate",
+            "Confidențialitate"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Există o plată lunară?",
-          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv și instalare, iar deschiderea din telefon este disponibilă fără abonament și fără debit direct.",
+          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv, iar deschiderea de pe telefon este disponibilă fără abonament și fără plăți recurente.",
           "note": "* Gestionarea de la distanță prin WIFIGATE Manager este un serviciu separat."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Există o plată lunară?",
-          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv și instalare, iar deschiderea din telefon este disponibilă fără abonament și fără debit direct.",
+          "answer": "Nu*. Plătiți o singură dată pentru dispozitiv, iar deschiderea de pe telefon este disponibilă fără abonament și fără plăți recurente.",
           "note": "* Gestionarea de la distanță prin WIFIGATE Manager este un serviciu separat."
         }
       ]
@@ -886,7 +886,7 @@ export default {
         {
           "icon": "users",
           "title": "Un angajat vine, un angajat pleacă",
-          "text": "Incorporarea și debarcarea efectuează o singură acțiune pe o listă, nu o rundă de emitere de insigne, colectare de insigne și schimbarea încuietorilor. Accesul este acordat și eliminat în aplicație."
+          "text": "Adăugați angajatul în lista din aplicație sau îl eliminați printr-o singură acțiune. Nu trebuie să emiteți un ecuson, să îl recuperați la final sau să schimbați încuietoarea."
         },
         {
           "icon": "invite",
@@ -1160,8 +1160,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "O invitație pentru orele de judecată",
-          "text": "Cine rezervă un tribunal pentru o oră dată primește o invitație pentru acele ore. Nimeni nu trebuie să aștepte la poartă pentru a le lăsa să intre."
+          "title": "Invitație pentru orele rezervate",
+          "text": "Pentru fiecare rezervare de teren trimiteți un link de acces valabil doar în orele stabilite."
         },
         {
           "icon": "users",
@@ -1178,8 +1178,8 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Rezervați un tribunal. Trimiteți o invitație pentru programul său.",
-          "text": "Cine rezervă un tribunal pentru o oră dată primește o invitație pentru acele ore.",
+          "title": "Fiecare rezervare, cu propriul acces.",
+          "text": "Pentru fiecare rezervare de teren le trimiteți jucătorilor un link de acces cu indicații de orientare, pentru orele stabilite.",
           "tags": [
             "Invitații invitați",
             "Permisiuni",

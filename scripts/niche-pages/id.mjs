@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Bisakah saya melihat siapa yang memasuki gedung?",
-          "answer": "Ya. Riwayat akses menunjukkan panitia gedung atau perusahaan pengelola yang membuka pintu masuk dan kapan."
+          "answer": "Ya. Di riwayat akses, pengurus gedung atau perusahaan pengelola dapat melihat siapa yang membuka pintu dan kapan."
         },
         {
           "question": "Apakah WIFIGATE menggantikan kode bersama gedung?",
@@ -1160,8 +1160,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Undangan untuk jam sidang",
-          "text": "Siapa pun yang memesan sidang untuk jam tertentu mendapat undangan tamu untuk jam tersebut. Tidak ada yang perlu menunggu di gerbang untuk mengizinkan mereka masuk."
+          "title": "Undangan sesuai jam sewa lapangan",
+          "text": "Untuk setiap pemesanan lapangan, kirim link masuk yang hanya berlaku pada jam yang ditentukan."
         },
         {
           "icon": "users",
@@ -1178,8 +1178,8 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Pesan pengadilan. Kirim undangan untuk jam kerjanya.",
-          "text": "Siapa pun yang memesan sidang untuk jam tertentu mendapat undangan tamu untuk jam tersebut.",
+          "title": "Setiap pemesanan punya akses masuk sendiri.",
+          "text": "Untuk setiap pemesanan lapangan, kirim link masuk beserta petunjuk arah kepada para pemain, untuk jam yang ditentukan.",
           "tags": [
             "Undangan tamu",
             "Izin",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Akses Cerdas untuk Ruang Penyimpanan dan Loker | WIFIGATE",
-      "seoDescription": "WIFIGATE memberi setiap penyimpanan atau telepon penyewa loker akses ke gerbang, pintu, dan lokernya, dicatat, dan dapat dilepas di aplikasi saat masa sewa berakhir.",
+      "seoDescription": "WIFIGATE memberi tiap penyewa gudang atau loker akses pribadi dari ponsel ke gerbang, pintu, dan lokernya: tercatat, dan bisa dihapus di aplikasi saat sewa usai.",
       "imageAlt": "Wanita membuka pintu lokasi penyimpanan berisi loker dan unit penyimpanan dengan ponselnya",
       "faq": [
         {

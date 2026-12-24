@@ -290,7 +290,7 @@
           "name": "Koliko se dugo čuva povijest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pohranjeno je na kontroleru. Trenutačni kontrolori čuvaju zadnjih 1000 zapisa, uključujući sistemske događaje kao i otvaranja. Kada se doda novi zapis, najstariji se automatski briše."
+            "text": "Povijest se čuva u samom kontroleru. Sadašnji kontroleri čuvaju zadnjih 1.000 zapisa, uključujući događaje sustava, a ne samo otvaranja. Kad se doda novi zapis, najstariji se automatski briše."
           }
         },
         {
@@ -367,13 +367,13 @@
     </nav>
   </header>
   <div class="site-cart__backdrop" hidden=""></div>
-  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Kupovina košara&quot;,&quot;remove&quot;:&quot;uklanjanje predmeta&quot;,&quot;decrease&quot;:&quot;Smanjenje količine&quot;,&quot;increase&quot;:&quot;Povećanje količine&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;Predmeti&quot;,&quot;controller&quot;:&quot;kontrolor&quot;,&quot;subscription&quot;:&quot;potpisnica&quot;,&quot;subscriptionNote&quot;:&quot;Naš tim će s vama urediti plan.&quot;,&quot;greeting&quot;:&quot;Pozdrav WIFIGATE, volio bih čuti više o:&quot;,&quot;units&quot;:&quot;Jedinstvo&quot;,&quot;rfNote&quot;:&quot;S podrškom za daljinske upravljače na 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Broj narudžbe&quot;,&quot;soldOutNow&quot;:&quot;Neki artikli u vašoj košarici upravo su rasprodani. Provjerite košaricu i pokušajte ponovno.&quot;,&quot;soldOut&quot;:&quot;Rasprodano&quot;}}" data-order-href="/hr/shop/order/">
+  <aside class="site-cart__drawer" id="site-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="site-cart-title" tabindex="-1" hidden="" data-cart-copy="{&quot;trigger&quot;:&quot;Kupovina košara&quot;,&quot;remove&quot;:&quot;uklanjanje predmeta&quot;,&quot;decrease&quot;:&quot;Smanjenje količine&quot;,&quot;increase&quot;:&quot;Povećanje količine&quot;,&quot;runtime&quot;:{&quot;items&quot;:&quot;Predmeti&quot;,&quot;controller&quot;:&quot;Kontroler&quot;,&quot;subscription&quot;:&quot;potpisnica&quot;,&quot;subscriptionNote&quot;:&quot;Naš tim će s vama urediti plan.&quot;,&quot;greeting&quot;:&quot;Pozdrav WIFIGATE, volio bih čuti više o:&quot;,&quot;units&quot;:&quot;Jedinstvo&quot;,&quot;rfNote&quot;:&quot;S podrškom za daljinske upravljače na 433.92MHz&quot;,&quot;orderNumber&quot;:&quot;Broj narudžbe&quot;,&quot;soldOutNow&quot;:&quot;Neki artikli u vašoj košarici upravo su rasprodani. Provjerite košaricu i pokušajte ponovno.&quot;,&quot;soldOut&quot;:&quot;Rasprodano&quot;}}" data-order-href="/hr/shop/order/">
     <div class="site-cart__heading">
-      <h2 id="site-cart-title">Vaša kočnica</h2>
+      <h2 id="site-cart-title">Vaša košarica</h2>
       <button class="site-cart__close" type="button" aria-label="U blizini košara">×</button>
     </div>
     <div class="site-cart__body">
-      <p class="site-cart__empty">Vaša kočnica je prazna.</p>
+      <p class="site-cart__empty">Vaša je košarica prazna.</p>
       <ul class="site-cart__items" aria-live="polite" hidden=""></ul>
     </div>
     <div class="site-cart__footer">
@@ -436,7 +436,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Česta pitanja</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Što povijest bilježi?</summary><div class="seo-faq__answer"><p dir="ltr">Bilježi tko je, kada i kako otvorio ulaz: iz aplikacije, sa Auto Open, daljinskim upravljačem, tipkom na kontroleru ili preko zakazanog događaja. Bilježe se i odbijeni pokušaji. Za gostujući pristup zapis također pokazuje tko je poslao pozivnicu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mogu li isključiti povijest pristupa?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Administrator odlučuje hoće li ga omogućiti. Kad je isključeno, otvaranja se ne bilježe.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Koliko se dugo čuva povijest?</summary><div class="seo-faq__answer"><p dir="ltr">Pohranjeno je na kontroleru. Trenutačni kontrolori čuvaju zadnjih 1000 zapisa, uključujući sistemske događaje kao i otvaranja. Kada se doda novi zapis, najstariji se automatski briše.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tko može vidjeti povijest pristupa?</summary><div class="seo-faq__answer"><p dir="ltr">Samo ga administratori mogu vidjeti u aplikaciji. Uz WIFIGATE Manager, mogu ga vidjeti i u pregledniku.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mogu li filtrirati i izvesti povijest?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Filtrirajte prema vrsti korisnika, radnji, načinu otvaranja ili odbijenim pokušajima i izvezite rezultate kao CSV datoteku.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Što povijest bilježi?</summary><div class="seo-faq__answer"><p dir="ltr">Bilježi tko je, kada i kako otvorio ulaz: iz aplikacije, sa Auto Open, daljinskim upravljačem, tipkom na kontroleru ili preko zakazanog događaja. Bilježe se i odbijeni pokušaji. Za gostujući pristup zapis također pokazuje tko je poslao pozivnicu.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mogu li isključiti povijest pristupa?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Administrator odlučuje hoće li ga omogućiti. Kad je isključeno, otvaranja se ne bilježe.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Koliko se dugo čuva povijest?</summary><div class="seo-faq__answer"><p dir="ltr">Povijest se čuva u samom kontroleru. Sadašnji kontroleri čuvaju zadnjih 1.000 zapisa, uključujući događaje sustava, a ne samo otvaranja. Kad se doda novi zapis, najstariji se automatski briše.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Tko može vidjeti povijest pristupa?</summary><div class="seo-faq__answer"><p dir="ltr">Samo ga administratori mogu vidjeti u aplikaciji. Uz WIFIGATE Manager, mogu ga vidjeti i u pregledniku.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Mogu li filtrirati i izvesti povijest?</summary><div class="seo-faq__answer"><p dir="ltr">Da. Filtrirajte prema vrsti korisnika, radnji, načinu otvaranja ili odbijenim pokušajima i izvezite rezultate kao CSV datoteku.</p></div></details></div>
       </div>
     </section>
   </main>

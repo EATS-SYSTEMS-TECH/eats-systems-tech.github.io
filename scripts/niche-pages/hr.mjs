@@ -1322,7 +1322,7 @@ export default {
     "storage-lockers": {
       "label": "Skladišni prostori i ormarići",
       "title": "Pametan pristup za skladišne prostore i ormariće",
-      "heroLead": "Svaki iznajmljivač sa svog telefona otvara kapiju objekta, vrata zgrade i vlastiti ormarić. Kada najam završi, uklanjate njihov pristup u aplikaciji: nema ključeva za preuzimanje, nema kodova za promjenu.",
+      "heroLead": "Svaki najmoprimac telefonom otvara dvorišna vrata kompleksa, vrata zgrade i svoj ormarić. Kad najam završi, dopuštenje uklanjate u aplikaciji. Tako između najmoprimaca ne treba skupljati ključeve ni mijenjati kodove.",
       "highlights": [
         {
           "icon": "users",
@@ -1340,7 +1340,7 @@ export default {
           "text": "Svako otvaranje bilježi se s osobom i vremenom, pa se na pitanje o posjetu odgovara iz povijesti umjesto iz snimki nadzornih kamera."
         }
       ],
-      "paragraph": "Skladišta i svlačionice obično se oslanjaju na zajedničke kodove, tipkovnice i fizičke ključeve koji se kopiraju, prosljeđuju i rijetko mijenjaju. WIFIGATE pomiče pristup telefonu: svaki iznajmljivač dobiva osobni pristup vratima objekta, ulazu u zgradu i, ako je instaliran, električno zaključanoj jedinici za pohranu ili ormariću. Kada najam završi, uklanjate ga u aplikaciji. Telefon komunicira izravno s uređajem na licu mjesta, bez SIM kartice ili internetske veze na vratima i bez mjesečne pretplate za standardnu upotrebu.",
+      "paragraph": "Skladišni prostori i prostorije s ormarićima obično se oslanjaju na zajedničke kodove, tipkovnice i fizičke ključeve koji se kopiraju, idu iz ruke u ruku i rijetko se mijenjaju. WIFIGATE pristup prebacuje na telefon: svaki najmoprimac dobiva osobno dopuštenje za dvorišna vrata kompleksa, ulaz u zgradu i, gdje je ugrađeno, za skladišni boks ili ormarić s električnim zaključavanjem. Kad najam završi, uklanjate ga u aplikaciji. Telefon komunicira izravno s uređajem na lokaciji, bez SIM kartice i internetske veze na vratima te bez mjesečne pretplate za uobičajeno korištenje.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Kontrola pristupa za skladišta i ormariće | WIFIGATE",
-      "seoDescription": "WIFIGATE daje svakom telefonu iznajmljivača skladišta ili ormarića pristup vratima, vratima i njihovom ormariću, evidentirano i uklonjivo u aplikaciji kada najam završi.",
+      "seoDescription": "Uz WIFIGATE svaki najmoprimac telefonom otvara dvorišna vrata, ulaz i svoj boks ili ormarić, sa zapisom u povijesti. Nakon najma pristup uklanjate u aplikaciji.",
       "imageAlt": "Žena telefonom otvara vrata skladišnog prostora s ormarićima i skladišnim jedinicama",
       "faq": [
         {

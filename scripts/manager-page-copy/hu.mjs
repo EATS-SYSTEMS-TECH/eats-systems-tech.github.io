@@ -6,7 +6,7 @@ export default {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Automatikus belépés minden lakó számára, az összes épületben",
-      "lead": "A WIFIGATE Manager egy helyet biztosít az ingatlankezelőknek és a lakóegyesületeknek minden épületbejárat kezeléséhez. A lakók megállás nélkül szállnak be, a vendégek pedig egy koppintással ideiglenes hozzáférési linket kapnak a kaputelefon kódja helyett.",
+      "lead": "A WIFIGATE Manager segítségével az ingatlankezelők és a közös képviselők egy helyről kezelhetik az összes épület bejáratait. A lakók várakozás nélkül bejutnak, a vendégek pedig a kaputelefon kódja helyett egy gombnyomásra ideiglenes jogosultságot kapnak.",
       "ctaPrimary": "Beszéljünk",
       "note": "Karbantartó cégeknek, ingatlankezelőknek és lakossági egyesületeknek."
     },
@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Egy számla, egy havi számla",
       "planCta": "Beszéljünk",
-      "note": "Az árak amerikai dollárban (USD) értendők, ÁFA nélkül. Az aktív előfizetés minimuma $1.90 havonta, még összekapcsolt rendszer nélkül is. Minden hónap elején egy töltés fedezi az előző hónapot, napra számolva."
+      "note": "Az árak amerikai dollárban (USD), áfa nélkül értendők. Aktív előfizetés esetén a minimális díj havi $1.90, összekapcsolt rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, napok szerint számolva."
     },
     "hierarchy": {
       "eyebrow": "Példa szervezetekre és rendszerekre",
@@ -108,7 +108,7 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager árkalkulátor",
-      "lead": "Válassza ki, hány rendszernek és szervezetnek kell látnia a havi árat.",
+      "lead": "Adja meg, hány rendszere és szervezete van, és azonnal látja a havi árat.",
       "systems": "A rendszerek száma",
       "organizations": "Szervezetek száma",
       "organizationsNote": "Az első 3 szervezet ingyenes",
@@ -151,7 +151,7 @@ export default {
       "q1": "Hogyan kapja meg a lakó az Automatikus nyitást?",
       "a1": "Az épület adminisztrátora engedélyezheti az Automatikus megnyitást egy lakó számára, amikor meghívja őket.",
       "q2": "Ki küldhet vendégmeghívót?",
-      "a2": "Adminisztrátorok és lakosok, akiket a rendszergazdák meghívtak\nA futár gyors meghívása 15 perctől 24 óráig tart\nA lakosok visszavonhatják az általuk küldött meghívókat; a rendszergazdák bármilyen meghívást visszavonhatnak",
+      "a2": "Az adminisztrátorok és azok a lakók, akiknek az adminisztrátor ezt engedélyezte\nA futárnak küldött gyors meghívó 15 perctől 24 óráig terjedő ideig érvényes\nA lakó visszavonhatja az általa küldött meghívókat, az adminisztrátor pedig bármelyik meghívót",
       "q3": "Egy vendégnek telepítenie kell az alkalmazást?",
       "a3": "Igen. A vendégek telepítik a WIFIGATE alkalmazást, megnyitják a kapott linket, és telefonjukkal kinyitják a bejáratot, amikor megérkeznek.",
       "q4": "Milyen rendszereket kezelhetek?",
@@ -167,7 +167,7 @@ export default {
       "q9": "Biztonságosak a parancsok?",
       "a9": "Az adatok és a parancsok titkosított kapcsolatokon haladnak át a műszerfal, a szervereink és a vezérlő között. Jelentkezzen be az irányítópultra a Google vagy az Apple segítségével és egy ellenőrző kóddal.",
       "q10": "Hogyan történik a havi díj kiszámítása?",
-      "a10": "$1.90 rendszerenként havonta\nHa a hónap közepén ad hozzá vagy eltávolít egy rendszert, akkor csak azokra a napokra kell fizetnie, amelyek az irányítópulton voltak\nMinden hónap elején egy töltés fedezi az előző hónapot\nAz árak amerikai dollárban értendők, ÁFA nélkül",
+      "a10": "Rendszerenként $1.90 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban, áfa nélkül értendők",
       "q11": "Van minimális díj?",
       "a11": "Igen. Aktív előfizetés esetén a minimum havi $1.90, egy rendszer ára, még akkor is, ha nincs rendszer összekapcsolva. Magának a WIFIGATE vezérlőnek nincs szüksége előfizetésre."
     },

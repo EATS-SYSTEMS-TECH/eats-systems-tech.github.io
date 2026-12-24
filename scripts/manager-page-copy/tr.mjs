@@ -14,7 +14,7 @@ export default {
       {
         "page": "auto-open",
         "eyebrow": "Otomatik Aç",
-        "title": "Vatandaşlar geldiğinde giriş açılıyor",
+        "title": "Kapıya gelindiğinde giriş açılır",
         "text": "Kapı veya geçit otomatik olarak açılır. Telefonunuz, uzaktan kumandaya veya erişmeniz gereken bir koda gerek kalmadan cebinizde kalır.",
         "link": "Otomatik Açılmayı Keşfedin"
       },
@@ -45,7 +45,7 @@ export default {
     "pricing": {
       "eyebrow": "Fiyatlandırma",
       "title": "Tüm binalarınızda giriş başına tek fiyat",
-      "subtitle": "WIFIGATE denetleyicisi abonelik gerektirmeden tamamen çalışır. WIFIGATE Manager'a eklediğiniz sistemler için yalnızca aboneliğe ihtiyacınız vardır.",
+      "subtitle": "WIFIGATE kontrol ünitesi abonelik olmadan da eksiksiz çalışır. Abonelik yalnızca WIFIGATE Manager'a eklediğiniz sistemler için gerekir.",
       "badge": "Basit bir fiyat",
       "systemsName": "Sistemler",
       "systemsPer": "sistem başına aylık*",
@@ -108,7 +108,7 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager fiyat hesaplayıcısı",
-      "lead": "Aylık fiyatı kaç sistem ve kuruluşu görmeniz gerektiğini seçin.",
+      "lead": "Kaç sisteminiz ve kuruluşunuz olduğunu seçin, aylık fiyatı hemen görün.",
       "systems": "Sistem sayısı",
       "organizations": "Kuruluş sayısı",
       "organizationsNote": "İlk 3 organizasyon ücretsizdir",
@@ -151,7 +151,7 @@ export default {
       "q1": "Bir sakin Otomatik Açılma özelliğini nasıl edinir?",
       "a1": "Bir bina yöneticisi, bir sakini davet ederken Otomatik Açılmayı etkinleştirebilir.",
       "q2": "Kimler misafir davetiyesi gönderebilir?",
-      "a2": "Yöneticinin konuk davet etme yetkisi verdiği yöneticiler ve sakinler\nKurye için hızlı bir davet 15 dakikadan 24 saate kadar sürer\nSakinler gönderdikleri davetiyeleri iptal edebilir; yöneticiler herhangi bir daveti iptal edebilir",
+      "a2": "Yöneticiler ve yöneticinin izin verdiği sakinler\nKurye için hızlı davet 15 dakikadan 24 saate kadar geçerlidir\nSakinler kendi gönderdikleri davetleri, yöneticiler ise her daveti iptal edebilir",
       "q3": "Misafirin uygulamayı yüklemesi gerekiyor mu?",
       "a3": "Evet. Misafirler WIFIGATE uygulamasını kuruyor, aldıkları linki açıyor ve geldiklerinde telefonlarını kullanarak girişi açıyorlar.",
       "q4": "Hangi sistemleri yönetebilirim?",

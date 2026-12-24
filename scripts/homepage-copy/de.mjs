@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Keine Abogebühren",
-        text: "Sie zahlen einmalig für das WIFIGATE-Gerät und die Installation, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren.",
+        text: "Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren.",
       },
     ],
     subscriptionNote: "* Ausgenommen sind die Tarife von WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "WiFi-Zutrittskontrolle erklärt",
     title: "WiFi-Zutritt für Tore, verständlich erklärt.",
-    subtitle: "Klare Antworten zu Installation, Konnektivität, Kosten und Gastzugang.",
     items: [
       {
         question: "Was ist ein WiFi-Zutrittskontrollsystem für Tore?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Erfordert WIFIGATE ein monatliches Abonnement?",
-        answer: "Nein. Sie zahlen einmalig für das WIFIGATE-Gerät und die Installation, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren. Einzige Ausnahme sind die Tarife von WIFIGATE For Business, die ein Abonnement erfordern.",
+        answer: "Nein. Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren. Einzige Ausnahme sind die Tarife von WIFIGATE For Business, die ein Abonnement erfordern.",
       },
       {
         question: "Kann WIFIGATE zeitlich begrenzten Gastzugang bieten?",

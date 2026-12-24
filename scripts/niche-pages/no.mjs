@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Uten abonnement. Uten faste trekk.",
-          "text": "Du betaler én gang for enheten og installasjonen, uten månedsabonnement og uten løpende betalinger.",
+          "title": "Pålitelighet og personvern.",
+          "text": "Navn og telefonnumre er sensitive opplysninger, særlig i KI-alderen. Hos WIFIGATE lagres de kryptert og sikkert.",
           "tags": [
-            "Engangsbetaling",
-            "Enhet og installasjon"
+            "Krypterte data",
+            "Personvern"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Er det en månedlig avgift?",
-          "answer": "Nei*. Du betaler én gang for enheten og installasjonen, og åpning fra mobilen er tilgjengelig uten abonnement og uten faste trekk.",
+          "answer": "Nei*. Du betaler én gang for enheten, og du kan åpne fra mobilen uten abonnement og uten faste trekk.",
           "note": "* Fjernadministrasjon via WIFIGATE Manager er en egen tjeneste."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Er det en månedlig avgift?",
-          "answer": "Nei*. Du betaler én gang for enheten og installasjonen, og åpning fra mobilen er tilgjengelig uten abonnement og uten faste trekk.",
+          "answer": "Nei*. Du betaler én gang for enheten, og du kan åpne fra mobilen uten abonnement og uten faste trekk.",
           "note": "* Fjernadministrasjon via WIFIGATE Manager er en egen tjeneste."
         }
       ]
@@ -870,7 +870,7 @@ export default {
         },
         {
           "question": "Trenger inngangen en internettforbindelse?",
-          "answer": "Ingen*. Åpning fra telefonen nær inngangen fungerer over Bluetooth og er ikke avhengig av internettilgang. *Med WIFIGATE Manager kobles WIFIGATE-kontrolleren ved inngangen til Wi-Fi slik at du kan administrere bygningen fra nettdashbordet. Lokal åpning fra telefonen fungerer fortsatt over Bluetooth."
+          "answer": "Nei*. Når du åpner fra telefonen ved inngangen, skjer det via Bluetooth og uavhengig av internett. Også når kontrolleren er koblet til Wi‑Fi, fungerer åpning fra telefonen ved inngangen fortsatt via Bluetooth."
         },
         {
           "question": "Er automatisk åpning (Auto Open) tilgjengelig for alle beboere?",
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "En invitasjon til rettstimene",
+          "title": "En invitasjon for banetiden",
           "text": "Den som bestiller en bane for en gitt time får en gjesteinvitasjon for de timene. Ingen trenger å vente ved porten for å slippe dem inn."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Bestill en domstol. Send en invitasjon for åpningstidene.",
+          "title": "Hver booking får sin egen tilgang.",
           "text": "Den som bestiller en bane for en gitt time får en gjesteinvitasjon for de timene.",
           "tags": [
             "Gjesteinvitasjoner",
@@ -1332,7 +1332,7 @@ export default {
         {
           "icon": "clock",
           "title": "Anleggets åpningstider",
-          "text": "Bruk planlagte arrangementer til å angi åpningstider når inngangen er stengt for alle. En flytter eller et familiemedlem kan få en gjesteinvitasjon for en enkelt dag."
+          "text": "Hver åpning går via kryptert og sikker kommunikasjon, og bare de som har fått tilgang, kan åpne. Du trenger ingen fjernkontroll, brikke eller kode som kan kopieres."
         },
         {
           "icon": "history",
@@ -1388,7 +1388,7 @@ export default {
         {
           "icon": "clock",
           "title": "Anleggets åpningstider.",
-          "text": "Bruk planlagte arrangementer til å angi åpningstider når inngangen er stengt for alle.",
+          "text": "Med planlagte hendelser bestemmer du når inngangen er stengt for alle.",
           "tags": [
             "Åpningstider",
             "Planlagte arrangementer"
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Smart adgang for lagerboder og oppbevaringsskap | WIFIGATE",
-      "seoDescription": "WIFIGATE gir hver lagrings- eller skapleietelefon tilgang til porten, dørene og deres skap, logget og avtakbart i appen når leieperioden avsluttes.",
+      "seoDescription": "WIFIGATE gir hver leietaker av bod eller skap personlig tilgang fra mobilen til port, dører og skap. Den loggføres og kan fjernes i appen når leien opphører.",
       "imageAlt": "Kvinne åpner døren til et lageranlegg med skap og lagerboder med mobilen",
       "faq": [
         {

@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Sem mensalidades",
-        text: "Você paga uma única vez pelo dispositivo WIFIGATE e pela instalação, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma.",
+        text: "Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma.",
       },
     ],
     subscriptionNote: "* Exceto os planos WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tudo o que você precisa saber sobre um portão WiFi",
     title: "Acesso por portão WiFi, sem mistério.",
-    subtitle: "Respostas claras sobre instalação, conectividade, custos e acesso de visitantes.",
     items: [
       {
         question: "O que é um sistema de controle de acesso para portões WiFi?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "A WIFIGATE exige assinatura mensal?",
-        answer: "Não. Você paga uma única vez pelo dispositivo WIFIGATE e pela instalação, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma. Os planos WIFIGATE For Business são a única exceção e exigem assinatura.",
+        answer: "Não. Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma. Os planos WIFIGATE For Business são a única exceção e exigem assinatura.",
       },
       {
         question: "A WIFIGATE pode dar acesso temporário a visitantes?",

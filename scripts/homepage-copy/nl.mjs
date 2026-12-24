@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Geen abonnementskosten",
-        text: "Je betaalt eenmalig voor het WIFIGATE-apparaat en de installatie, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten.",
+        text: "Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten.",
       },
     ],
     subscriptionNote: "* Behalve de WIFIGATE For Business-plannen.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Alles over de WiFi-poort",
     title: "Toegang via een WiFi-poort, zonder vraagtekens.",
-    subtitle: "Duidelijke antwoorden over installatie, connectiviteit, kosten en gasttoegang.",
     items: [
       {
         question: "Wat is een WiFi-toegangscontrolesysteem voor poorten?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Vereist WIFIGATE een maandabonnement?",
-        answer: "Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat en de installatie, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De WIFIGATE For Business-plannen zijn de enige uitzondering en vereisen een abonnement.",
+        answer: "Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De WIFIGATE For Business-plannen zijn de enige uitzondering en vereisen een abonnement.",
       },
       {
         question: "Kan WIFIGATE tijdelijke gasttoegang bieden?",

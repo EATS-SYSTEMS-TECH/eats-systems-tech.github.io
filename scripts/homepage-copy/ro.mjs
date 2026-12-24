@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Fără taxe de abonament",
-        text: "Plătiți o singură dată pentru dispozitivul WIFIGATE și instalare, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă.",
+        text: "Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă.",
       },
     ],
     subscriptionNote: "* Cu excepția planurilor WIFIGATE For Business.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tot ce trebuie să știți despre o poartă WiFi",
     title: "Acces cu poartă WiFi, fără semne de întrebare.",
-    subtitle: "Răspunsuri clare despre instalare, conectivitate, costuri și accesul oaspeților.",
     items: [
       {
         question: "Ce este un sistem de control al accesului pentru poartă WiFi?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "WIFIGATE necesită abonament lunar?",
-        answer: "Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE și instalare, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție sunt planurile WIFIGATE For Business, care necesită abonament.",
+        answer: "Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție sunt planurile WIFIGATE For Business, care necesită abonament.",
       },
       {
         question: "WIFIGATE poate oferi acces temporar oaspeților?",

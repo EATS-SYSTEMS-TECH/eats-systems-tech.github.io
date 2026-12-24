@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sem SIM, sem internet no portão e sem assinatura mensal",
-        "text": "O portão só precisa de energia elétrica, o celular se conecta direto ao dispositivo, e você paga uma única vez pelo dispositivo e pela instalação.",
+        "text": "O portão só precisa de energia elétrica, o celular se conecta direto ao dispositivo, e você paga uma única vez por ele.",
         "tags": [
           "Só energia elétrica",
           "Pagamento único"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Pagamento",
-          "value": "Uma única vez, pelo dispositivo e pela instalação, sem assinatura mensal"
+          "value": "Uma única vez pelo dispositivo, sem assinatura mensal"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quanto custa? Tem mensalidade?",
-        "answer": "Você paga uma única vez pelo dispositivo WIFIGATE e pela instalação, sem assinatura mensal nem débito automático, e os eventos agendados estão incluídos. Para pedir um orçamento, mande uma mensagem para a gente pelo WhatsApp."
+        "answer": "Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal nem débito automático, e os eventos programados estão incluídos. Para pedir um orçamento, mande uma mensagem para a gente pelo WhatsApp."
       }
     ]
   }

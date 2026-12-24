@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Seputar gerbang WiFi",
     title: "Akses gerbang WiFi, tanpa tanda tanya.",
-    subtitle: "Jawaban jelas seputar instalasi, konektivitas, biaya, dan akses tamu.",
     items: [
       {
         question: "Apa itu sistem kontrol akses gerbang WiFi?",

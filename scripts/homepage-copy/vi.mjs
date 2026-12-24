@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Tìm hiểu cổng WiFi",
     title: "Ra vào bằng cổng WiFi, không còn thắc mắc.",
-    subtitle: "Giải đáp rõ ràng về lắp đặt, kết nối, chi phí và quyền ra vào cho khách.",
     items: [
       {
         question: "Hệ thống kiểm soát ra vào cổng WiFi là gì?",

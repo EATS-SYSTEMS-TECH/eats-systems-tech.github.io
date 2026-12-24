@@ -151,7 +151,7 @@ export default {
       "q1": "Bagaimanakah pemastautin mendapat Auto Open?",
       "a1": "Pentadbir bangunan boleh mendayakan Auto Buka untuk pemastautin apabila menjemput mereka.",
       "q2": "Siapa yang boleh menghantar jemputan tetamu?",
-      "a2": "Pentadbir dan penduduk telah diberi kuasa oleh pentadbir untuk menjemput tetamu\nJemputan pantas untuk kurier berlangsung dari 15 minit hingga 24 jam\nPenduduk boleh membatalkan jemputan yang mereka hantar; pentadbir boleh membatalkan sebarang jemputan",
+      "a2": "Pentadbir, serta penghuni yang diberi kebenaran oleh pentadbir\nJemputan pantas untuk kurier sah selama 15 minit hingga 24 jam\nPenghuni boleh membatalkan jemputan yang dihantarnya sendiri, manakala pentadbir boleh membatalkan mana-mana jemputan",
       "q3": "Adakah tetamu perlu memasang apl itu?",
       "a3": "ya. Tetamu memasang apl WIFIGATE, membuka pautan yang mereka terima dan menggunakan telefon mereka untuk membuka pintu masuk apabila mereka tiba.",
       "q4": "Sistem mana yang boleh saya uruskan?",

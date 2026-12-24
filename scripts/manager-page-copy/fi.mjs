@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Yksi tili, yksi kuukausilasku",
       "planCta": "Ota yhteyttä",
-      "note": "Hinnat ovat Yhdysvaltain dollareissa (USD), ilman arvonlisäveroa. Aktiivisen tilauksen vähimmäismäärä on $1.90 kuukaudessa, vaikka järjestelmää ei olisi linkitetty. Yksi lataus kunkin kuukauden alussa kattaa edellisen kuukauden päiväkohtaisesti laskettuna."
+      "note": "Hinnat ovat Yhdysvaltain dollareina (USD) ilman arvonlisäveroa. Aktiivisen tilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty järjestelmää. Yksi veloitus kunkin kuukauden alussa edellisestä kuukaudesta, päivien mukaan laskettuna."
     },
     "hierarchy": {
       "eyebrow": "Esimerkki organisaatioista ja järjestelmistä",
@@ -155,7 +155,7 @@ export default {
       "q3": "Pitääkö vieraan asentaa sovellus?",
       "a3": "Kyllä. Vieraat asentavat WIFIGATE-sovelluksen, avaavat saamansa linkin ja avaavat sisäänkäynnin puhelimellaan saapuessaan.",
       "q4": "Mitä järjestelmiä voin hallita?",
-      "a4": "Gate-, Dual Control- ja sähköiset suljinjärjestelmät sekä näiden järjestelmien ryhmät. Voit käyttää sähköiskua vain sovelluksesta sen vieressä seisoessasi.",
+      "a4": "Gate-, Dual Control- ja sähköiset rullaovijärjestelmät sekä niiden ryhmät. Sähköistä rullaovea ohjataan vain sovelluksella, oven vierestä.",
       "q5": "Voinko hallinnoida useita rakennuksia tai asiakkaita?",
       "a5": "Kyllä. Jokaisella alueella tai asiakkaalla voi olla oma organisaatio ja ylläpitäjä. Ensimmäiset 3 organisaatiota ovat ilmaisia, ja jokainen lisäorganisaatio maksaa $1 kuukaudessa.",
       "q6": "Kuinka monta rakennusta organisaatiolla voi olla?",
@@ -167,7 +167,7 @@ export default {
       "q9": "Ovatko komennot turvallisia?",
       "a9": "Tiedot ja komennot kulkevat salattujen yhteyksien kautta kojelaudan, palvelintemme ja ohjaimen välillä. Kirjaudu sisään kojelautaan Googlella tai Applella ja vahvistuskoodilla.",
       "q10": "Miten kuukausimaksu lasketaan?",
-      "a10": "$1.90 per järjestelmä kuukaudessa\nJos lisäät tai poistat järjestelmän kuukauden puolivälissä, maksat vain niiltä päiviltä, joina se oli hallintapaneelissasi\nYksi lataus kunkin kuukauden alussa kattaa edellisen kuukauden\nHinnat ovat Yhdysvaltain dollareissa, ilman arvonlisäveroa",
+      "a10": "$1.90 kuukaudessa järjestelmää kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, jolloin se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edellisestä kuukaudesta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
       "q11": "Onko vähimmäismaksu?",
       "a11": "Kyllä. Aktiivisen tilauksen vähimmäishinta on $1.90 kuukaudessa, yhden järjestelmän hinta, vaikka järjestelmää ei olisikaan linkitetty. Itse WIFIGATE-ohjain ei koskaan tarvitse tilausta."
     },

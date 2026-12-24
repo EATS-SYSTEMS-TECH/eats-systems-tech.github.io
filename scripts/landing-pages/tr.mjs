@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "SIM yok, kapıda internet yok, aylık abonelik yok",
-        "text": "Kapıda yalnızca elektrik gerekir, telefon cihaza doğrudan bağlanır ve cihaz ile kurulum için bir kez ödersiniz.",
+        "text": "Kapıda yalnızca elektrik gerekir, telefon cihaza doğrudan bağlanır ve cihaz için bir kez ödersiniz.",
         "tags": [
           "Yalnızca elektrik",
           "Tek seferlik ödeme"
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Ödeme",
-          "value": "Cihaz ve kurulum için tek seferlik, aylık abonelik yok"
+          "value": "Cihaz için tek seferlik, aylık abonelik yok"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Ne kadar tutar? Aylık bir ücret var mı?",
-        "answer": "WIFIGATE cihazı ve kurulumu için bir kez ödeme yaparsınız; aylık abonelik veya otomatik ödeme talimatı yoktur ve zamanlanmış görevler buna dahildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
+        "answer": "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik veya otomatik ödeme talimatı yoktur ve zamanlanmış görevler buna dahildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
       }
     ]
   }

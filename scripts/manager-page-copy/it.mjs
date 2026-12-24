@@ -5,7 +5,7 @@ export default {
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Inserimento automatico per ogni residente, in tutti i tuoi edifici",
+      "title": "Un ingresso fluido e automatico per ogni residente, in tutti i tuoi edifici",
       "lead": "WIFIGATE Manager offre ai gestori di proprietà e alle associazioni di residenti un posto per gestire ogni ingresso dell'edificio. I residenti entrano senza fermarsi e gli ospiti ricevono con un solo tocco un link di accesso temporaneo al posto del codice del citofono.",
       "ctaPrimary": "Contattaci",
       "note": "Per imprese di manutenzione, amministratori di condominio e associazioni di residenti."
@@ -58,7 +58,7 @@ export default {
       "systemsFootnote": "* Minimo mensile: $1.90, anche quando nessun sistema è collegato in I miei sistemi.",
       "organizationsName": "Organizzazioni",
       "organizationsPer": "per organizzazione aggiuntiva al mese",
-      "organizationsRange": "Gestisci più edifici? Raggruppali per area o cliente, con amministratori separati che non possono accedere alle rispettive organizzazioni.",
+      "organizationsRange": "Gestisci molti edifici? Suddividili in organizzazioni per zona o per cliente: ognuna ha i propri amministratori, senza accesso alle altre.",
       "organizationsDesc": null,
       "organizationsF1": "3 organizzazioni gratuite in ogni account",
       "organizationsF2": "$1 al mese per ogni organizzazione aggiuntiva",
@@ -108,7 +108,7 @@ export default {
     },
     "calculator": {
       "heading": "Calcolatore dei prezzi di WIFIGATE Manager",
-      "lead": "Scegli quanti sistemi e organizzazioni vuoi vedere il prezzo mensile.",
+      "lead": "Scegli quanti sistemi e quante organizzazioni hai e vedi subito il prezzo mensile.",
       "systems": "Numero di sistemi",
       "organizations": "Numero di organizzazioni",
       "organizationsNote": "Le prime 3 organizzazioni sono gratuite",

@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Inget abonnemang. Inget autogiro.",
-          "text": "Du betalar en gång för enheten och installationen, utan månadsabonnemang och utan återkommande betalning.",
+          "title": "Tillförlitlighet och integritet.",
+          "text": "Namn och telefonnummer är känsliga uppgifter, särskilt i AI-tider. Hos WIFIGATE lagras de krypterat och säkert.",
           "tags": [
-            "Engångsbetalning",
-            "Enhet och installation"
+            "Krypterade uppgifter",
+            "Integritet"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Finns det en månadsavgift?",
-          "answer": "Nej*. Du betalar en gång för enheten och installationen, och öppning från mobilen är tillgänglig utan abonnemang eller återkommande betalning.",
+          "answer": "Nej*. Du betalar en gång för enheten, och du kan öppna från mobilen utan abonnemang och utan autogiro.",
           "note": "* Fjärrhantering via WIFIGATE Manager är en separat tjänst."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Finns det en månadsavgift?",
-          "answer": "Nej*. Du betalar en gång för enheten och installationen, och öppning från mobilen är tillgänglig utan abonnemang eller återkommande betalning.",
+          "answer": "Nej*. Du betalar en gång för enheten, och du kan öppna från mobilen utan abonnemang och utan autogiro.",
           "note": "* Fjärrhantering via WIFIGATE Manager är en separat tjänst."
         }
       ]
@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Kan jag se vem som gick in i byggnaden?",
-          "answer": "Ja. Tillträdeshistoriken visar byggnadsnämnden eller förvaltningsbolaget vem som öppnade entrén och när."
+          "answer": "Ja. I åtkomsthistoriken ser styrelsen eller förvaltningsbolaget vem som öppnade och när."
         },
         {
           "question": "Ersätter WIFIGATE den gemensamma portkoden?",
@@ -870,7 +870,7 @@ export default {
         },
         {
           "question": "Behöver entrén en internetanslutning?",
-          "answer": "Inga*. Att öppna från din telefon nära entrén fungerar över Bluetooth och är inte beroende av internetåtkomst. *Med WIFIGATE Manager ansluter WIFIGATE-kontrollern vid ingången till Wi-Fi så att du kan hantera byggnaden från webbinstrumentpanelen. Lokal öppning från telefonen fungerar fortfarande över Bluetooth."
+          "answer": "Nej*. När du öppnar från mobilen vid entrén sker det via Bluetooth, oberoende av internet. Även när styrenheten är ansluten till Wi‑Fi fortsätter öppningen från mobilen vid entrén att fungera via Bluetooth."
         },
         {
           "question": "Är automatisk öppning (Auto Open) tillgänglig för alla boende?",
@@ -1160,8 +1160,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "En inbjudan till domstolens öppettider",
-          "text": "Den som bokar en domstol för en viss timme får en gästinbjudan för dessa timmar. Ingen behöver vänta vid porten för att släppa in dem."
+          "title": "En inbjudan för bantiden",
+          "text": "För varje banbokning skickar du en åtkomstlänk som bara gäller under de bestämda timmarna."
         },
         {
           "icon": "users",
@@ -1178,8 +1178,8 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Boka en domstol. Skicka en inbjudan för dess öppettider.",
-          "text": "Den som bokar en domstol för en viss timme får en gästinbjudan för dessa timmar.",
+          "title": "Varje bokning får sin egen åtkomst.",
+          "text": "För varje banbokning skickar du spelarna en åtkomstlänk med vägbeskrivning, för de bestämda timmarna.",
           "tags": [
             "Gästinbjudningar",
             "Behörigheter",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Smart åtkomst för förråd och förvaringsskåp | WIFIGATE",
-      "seoDescription": "WIFIGATE ger varje förvarings- eller skåphyrestelefon åtkomst till porten, dörrarna och deras skåp, loggade och borttagbara i appen när hyrtiden upphör.",
+      "seoDescription": "WIFIGATE ger den som hyr förråd eller skåp personlig åtkomst via mobilen till grind, dörrar och skåp. Den loggas och kan tas bort i appen när hyran upphör.",
       "imageAlt": "Kvinna öppnar dörren till en förrådsanläggning med skåp och förråd med mobilen",
       "faq": [
         {

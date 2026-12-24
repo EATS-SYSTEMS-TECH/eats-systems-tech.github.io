@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Ei tilausta. Ei toistuvaa veloitusta.",
-          "text": "Maksat kerran laitteesta ja asennuksesta, ilman kuukausitilausta ja toistuvaa veloitusta.",
+          "title": "Luotettavuutta ja yksityisyyttä.",
+          "text": "Nimet ja puhelinnumerot ovat arkaluonteisia tietoja, etenkin tekoälyn aikakaudella. WIFIGATE säilyttää ne salattuina ja suojattuina.",
           "tags": [
-            "Kertamaksu",
-            "Laite ja asennus"
+            "Salatut tiedot",
+            "Yksityisyys"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Onko kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta ja asennuksesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta tai toistuvaa veloitusta.",
+          "answer": "Ei*. Maksat laitteesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta ja toistuvaa veloitusta.",
           "note": "* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Onko kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta ja asennuksesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta tai toistuvaa veloitusta.",
+          "answer": "Ei*. Maksat laitteesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta ja toistuvaa veloitusta.",
           "note": "* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu."
         }
       ]
@@ -854,7 +854,7 @@ export default {
         },
         {
           "question": "Voinko nähdä kuka tuli rakennukseen?",
-          "answer": "Kyllä. Kulkuhistoriasta näkyy taloyhtiön hallitus tai hallintoyhtiö, joka avasi sisäänkäynnin ja milloin."
+          "answer": "Kyllä. Taloyhtiön hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi sisäänkäynnin ja milloin."
         },
         {
           "question": "Korvaako WIFIGATE rakennuksen yhteisen koodin?",
@@ -886,7 +886,7 @@ export default {
         {
           "icon": "users",
           "title": "Uusi tulee, vanha lähtee",
-          "text": "Listalle siirtyminen ja poistuminen edellyttävät yhtä toimintoa luettelossa, ei merkkien myöntämistä, merkkien keräämistä ja lukkojen vaihtamista. Käyttöoikeus myönnetään ja poistetaan sovelluksessa."
+          "text": "Lisäät työntekijän sovelluksen listalle tai poistat hänet siitä yhdellä toiminnolla. Kulkukorttia ei tarvitse myöntää eikä lopuksi kerätä takaisin, eikä lukkoa tarvitse vaihtaa."
         },
         {
           "icon": "invite",
@@ -1160,8 +1160,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Kutsu oikeuteen",
-          "text": "Kuka tahansa, joka varaa tuomioistuimen tietylle tunnille, saa vierailijakutsun näiksi tunneiksi. Kenenkään ei tarvitse odottaa portilla päästäkseen sisään."
+          "title": "Kutsu kenttävuoron ajaksi",
+          "text": "Jokaisesta kenttävarauksesta lähetät kulkulinkin, joka on voimassa vain sovittuina tunteina."
         },
         {
           "icon": "users",
@@ -1178,8 +1178,8 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Varaa tuomioistuin. Lähetä kutsu sen aukioloajoille.",
-          "text": "Kuka tahansa, joka varaa tuomioistuimen tietylle tunnille, saa vierailijakutsun näiksi tunneiksi.",
+          "title": "Jokaiselle varaukselle oma sisäänpääsy.",
+          "text": "Jokaisesta kenttävarauksesta lähetät pelaajille kulkulinkin ja saapumisohjeet sovituiksi tunneiksi.",
           "tags": [
             "Vieraskutsut",
             "Käyttöoikeudet",
@@ -1433,7 +1433,7 @@ export default {
         }
       ],
       "seoTitle": "Älykäs kulunhallinta varastoihin ja lokeroihin | WIFIGATE",
-      "seoDescription": "WIFIGATE antaa jokaiselle säilytystilan tai kaapin vuokraajan puhelimelle pääsyn porttiin, oviin ja niiden kaappeihin, kirjattuina ja irrotettavina sovelluksessa vuokrauksen päätyttyä.",
+      "seoDescription": "Varaston tai lokeron vuokraaja avaa WIFIGATElla portin, ovet ja lokeronsa puhelimella. Avaukset kirjautuvat, ja oikeus poistetaan sovelluksesta vuokran päättyessä.",
       "imageAlt": "Nainen avaa varastoalueen oven puhelimellaan, taustalla lokeroita ja varastoyksiköitä",
       "faq": [
         {

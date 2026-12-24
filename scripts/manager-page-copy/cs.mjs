@@ -44,7 +44,7 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Ceny",
-      "title": "Jedna cena za vstup do všech vašich budov",
+      "title": "Jedna cena za každý vchod, ve všech budovách",
       "subtitle": "Ovladač WIFIGATE funguje plně bez předplatného. Potřebujete pouze předplatné pro systémy, které přidáte do WIFIGATE Manageru.",
       "badge": "Jedna jednoduchá cena",
       "systemsName": "Systémy",
@@ -58,7 +58,7 @@ export default {
       "systemsFootnote": "* Měsíční minimum: $1.90, i když není žádný systém propojen pod My systems.",
       "organizationsName": "Organizace",
       "organizationsPer": "za další organizaci za měsíc",
-      "organizationsRange": "Spravovat několik budov? Seskupte je podle oblasti nebo klienta se samostatnými správci, kteří nemají přístup ke svým organizacím.",
+      "organizationsRange": "Spravujete mnoho budov? Rozdělte je do organizací podle oblasti nebo klienta. Každá organizace má vlastní správce, kteří nemají přístup k ostatním.",
       "organizationsDesc": null,
       "organizationsF1": "3 bezplatné organizace v každém účtu",
       "organizationsF2": "$1 měsíčně za každou další organizaci",
@@ -167,7 +167,7 @@ export default {
       "q9": "Jsou příkazy bezpečné?",
       "a9": "Data a příkazy putují přes šifrovaná spojení mezi řídicí deskou, našimi servery a ovladačem. Přihlaste se do řídicího panelu pomocí Googlu nebo Apple a ověřovacího kódu.",
       "q10": "Jak se počítá měsíční poplatek?",
-      "a10": "$1.90 na systém za měsíc\nPokud přidáte nebo odeberete systém uprostřed měsíce, zaplatíte pouze za dny, kdy byl na vašem řídicím panelu\nJedno nabití na začátku každého měsíce pokryje předchozí měsíc\nCeny jsou uvedeny v amerických dolarech bez DPH",
+      "a10": "$1.90 měsíčně za každý systém\nZa systém přidaný nebo odebraný během měsíce platíte jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
       "q11": "Existuje minimální poplatek?",
       "a11": "Ano. Pro aktivní předplatné je minimum $1.90 za měsíc, cena jednoho systému, i když není připojen žádný systém. Samotný ovladač WIFIGATE nikdy nepotřebuje předplatné."
     },

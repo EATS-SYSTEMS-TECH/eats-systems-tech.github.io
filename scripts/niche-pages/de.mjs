@@ -343,11 +343,11 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Kein Abo. Keine laufende Abbuchung.",
-          "text": "Sie zahlen einmal für Gerät und Installation, ohne monatliches Abo und ohne wiederkehrende Zahlung.",
+          "title": "Zuverlässigkeit und Datenschutz.",
+          "text": "Namen und Telefonnummern sind sensible Daten, gerade im Zeitalter der KI. Bei WIFIGATE werden sie verschlüsselt und geschützt gespeichert.",
           "tags": [
-            "Einmalzahlung",
-            "Gerät und Installation"
+            "Verschlüsselte Daten",
+            "Datenschutz"
           ]
         },
         {
@@ -422,7 +422,7 @@ export default {
         },
         {
           "question": "Gibt es eine monatliche Gebühr?",
-          "answer": "Nein*. Sie zahlen einmal für Gerät und Installation, und das Öffnen per Smartphone ist ohne Abo und ohne wiederkehrende Zahlung verfügbar.",
+          "answer": "Nein*. Sie zahlen einmal für das Gerät, und das Öffnen per Smartphone ist ohne Abo und ohne laufende Abbuchung verfügbar.",
           "note": "* Die Fernverwaltung über WIFIGATE Manager ist ein separater Dienst."
         },
         {
@@ -589,7 +589,7 @@ export default {
         },
         {
           "question": "Gibt es eine monatliche Gebühr?",
-          "answer": "Nein*. Sie zahlen einmal für Gerät und Installation, und das Öffnen per Smartphone ist ohne Abo und ohne wiederkehrende Zahlung verfügbar.",
+          "answer": "Nein*. Sie zahlen einmal für das Gerät, und das Öffnen per Smartphone ist ohne Abo und ohne laufende Abbuchung verfügbar.",
           "note": "* Die Fernverwaltung über WIFIGATE Manager ist ein separater Dienst."
         }
       ]
@@ -1160,7 +1160,7 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Eine Einladung zur Gerichtsstunde",
+          "title": "Eine Einladung für die Platzzeit",
           "text": "Wer für eine bestimmte Stunde einen Platz bucht, erhält für diese Stunde eine Gasteinladung. Niemand muss am Tor warten, um sie hereinzulassen."
         },
         {
@@ -1178,7 +1178,7 @@ export default {
       "benefits": [
         {
           "icon": "calendar-check",
-          "title": "Buchen Sie ein Gericht. Senden Sie eine Einladung zu den Öffnungszeiten.",
+          "title": "Jede Buchung mit eigenem Zutritt.",
           "text": "Wer für eine bestimmte Stunde einen Platz bucht, erhält für diese Stunde eine Gasteinladung.",
           "tags": [
             "Gasteinladungen",

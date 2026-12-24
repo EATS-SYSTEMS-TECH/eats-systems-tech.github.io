@@ -65,7 +65,7 @@ const copy = {
       },
       {
         title: "Ingen abonnementsgebyrer",
-        text: "Du betaler én gang for WIFIGATE-enheten og installasjonen, uten månedsabonnement, periodiske fornyelser eller løpende plattformavgifter.",
+        text: "Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement, periodiske fornyelser eller løpende plattformavgifter.",
       },
     ],
     subscriptionNote: "* Unntatt WIFIGATE For Business-planene.",
@@ -125,7 +125,6 @@ const copy = {
   faq: {
     eyebrow: "Alt om WiFi-porter",
     title: "Tilgang med WiFi-port, uten spørsmålstegn.",
-    subtitle: "Tydelige svar om installasjon, tilkobling, kostnader og gjestetilgang.",
     items: [
       {
         question: "Hva er et WiFi-basert adgangskontrollsystem for porter?",
@@ -137,7 +136,7 @@ const copy = {
       },
       {
         question: "Krever WIFIGATE et månedlig abonnement?",
-        answer: "Nei. Du betaler én gang for WIFIGATE-enheten og installasjonen, uten månedsabonnement, periodiske fornyelser eller løpende plattformavgifter. WIFIGATE For Business-planene er det eneste unntaket og krever abonnement.",
+        answer: "Nei. Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement, periodiske fornyelser eller løpende plattformavgifter. WIFIGATE For Business-planene er det eneste unntaket og krever abonnement.",
       },
       {
         question: "Kan WIFIGATE gi midlertidig gjestetilgang?",
