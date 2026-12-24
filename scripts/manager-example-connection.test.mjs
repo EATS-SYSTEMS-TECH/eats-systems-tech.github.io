@@ -296,16 +296,14 @@ test("demo events keep mobile epoch-day/relative-date protocol and return full t
   await assert.rejects(connection.command("ADMIN_SET_EVENTS", {
     today: changed.today, items: [[1, 0, 600, 660, 0]], expectedRevision: changed.revision,
   }), /INVALID_EVENT/);
-  const options = (await connection.command("ADMIN_SET_EVENT_OPTIONS", {
-    swapContacts: true, expectedRevision: changed.revision,
-  })).data;
-  assert.equal(options.swapContacts, true);
-  assert.deepEqual(options.items, changed.items);
+  // Contact swapping was removed: the relay contacts are chosen by the wiring.
+  for (const command of ["ADMIN_SET_EVENT_OPTIONS", "ADMIN_GET_RELAY_WIRING", "ADMIN_SET_RELAY_WIRING"])
+    await assert.rejects(connection.command(command, { expectedRevision: changed.revision }), /EXAMPLE_UNSUPPORTED_COMMAND/);
   const cleared = (await connection.command("ADMIN_CLEAR_EVENTS", {
-    expectedRevision: options.revision,
+    expectedRevision: changed.revision,
   })).data;
   assert.deepEqual(cleared.items, []);
-  assert.ok(cleared.revision > options.revision);
+  assert.ok(cleared.revision > changed.revision);
 });
 
 test("reordering administrator CSV rows never changes the protected delegation identity", async () => {

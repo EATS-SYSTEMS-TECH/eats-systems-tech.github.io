@@ -25,7 +25,7 @@ async function setup(t, browser, origin, kind, language = "en", options = {}) {
           data: {
             features: [
               "GATE_OVERRIDE",
-              "RELAY_WIRING",
+              "RELAY_WIRING", // older firmware still reports the removed feature
               "SENSORS",
               "RF_LEARN",
               "MANAGER_QR_LABEL",
@@ -55,7 +55,7 @@ async function setup(t, browser, origin, kind, language = "en", options = {}) {
                       ? { state: "DETECTED" }
                       : {
                           override: { mode: "NORMAL" },
-                          config: { enabled: false, swapWiring: false },
+                          config: { enabled: false },
                           revision: 7,
                           rfCode: {},
                           firmwareVersion: "W.11.26.18",
@@ -103,12 +103,6 @@ test("Device settings send revisions only after confirmation", async (t) => {
       "Save gate mode",
       "ADMIN_SET_GATE_OVERRIDE",
       { mode: "NORMAL" },
-    ],
-    [
-      "wiring",
-      "Save settings",
-      "ADMIN_SET_RELAY_WIRING",
-      { swapWiring: false },
     ],
     ["sensor", "Save settings", "ADMIN_SET_SENSOR_CONFIG", { enabled: false }],
   ]) {

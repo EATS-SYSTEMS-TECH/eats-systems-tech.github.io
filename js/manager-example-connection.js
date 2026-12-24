@@ -63,7 +63,7 @@ export class ManagerExampleConnection {
     this.session = { simulation: true };
     const gate = this.data.gate(gateId);
     this.capabilities = { data: {
-      features: ["USERS", "ADMINS", "EVENTS", "AUTO_OPEN", "AUTO_OPEN_USERS", "STORAGE_HEALTH", "GUEST_PASS_ISSUE", "GATE_OVERRIDE", "RELAY_WIRING", "SENSORS", "RF_LEARN", "FOTA", "MANAGER_QR_LABEL", "MANAGER_FACTORY_RESET", "HISTORY_SWITCH"],
+      features: ["USERS", "ADMINS", "EVENTS", "AUTO_OPEN", "AUTO_OPEN_USERS", "STORAGE_HEALTH", "GUEST_PASS_ISSUE", "GATE_OVERRIDE", "SENSORS", "RF_LEARN", "FOTA", "MANAGER_QR_LABEL", "MANAGER_FACTORY_RESET", "HISTORY_SWITCH"],
       limits: { maxUsers: gate.maxUsers, maxAdmins: gate.maxAdmins, maxEvents: gate.maxEvents, maxPageItems: 20 },
     } };
     this.onState("active");
@@ -107,13 +107,6 @@ export class ManagerExampleConnection {
       case "ADMIN_SET_GATE_OVERRIDE":
         if(!["NORMAL","FORCE_NO","FORCE_NC"].includes(payload.mode))throw new Error("INVALID_CONFIG");
         gate.override=payload.mode;gate.revision++;value={revision:gate.revision};
-        break;
-      case "ADMIN_GET_RELAY_WIRING":
-        value={config:{swapWiring:Boolean(gate.swapWiring)},legacyEventSwap:gate.swapContacts,revision:gate.revision};
-        break;
-      case "ADMIN_SET_RELAY_WIRING":
-        if(typeof payload.swapWiring!=="boolean")throw new Error("INVALID_CONFIG");
-        gate.swapWiring=payload.swapWiring;gate.revision++;value={revision:gate.revision};
         break;
       case "ADMIN_GET_SENSOR_CONFIG":
         value={config:{enabled:gate.sensor},revision:gate.revision};
@@ -269,12 +262,6 @@ export class ManagerExampleConnection {
         }));
         gate.revision++;
         this.data.log(gate.id, "Events changed");
-        value = this.events(gate);
-        break;
-      case "ADMIN_SET_EVENT_OPTIONS":
-        if (typeof payload.swapContacts !== "boolean") throw new Error("INVALID_EVENT");
-        gate.swapContacts = payload.swapContacts;
-        gate.revision++;
         value = this.events(gate);
         break;
       case "ADMIN_ISSUE_GUEST_PASS":

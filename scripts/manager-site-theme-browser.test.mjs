@@ -54,12 +54,12 @@ test("Manager uses the blue workspace theme and responsive navigation across lan
     const rail = page.locator("#manager-tabs");
     await rail.locator('[data-tab="overview"][aria-selected="true"]').waitFor();
     await checkActive(rail.locator('[aria-selected="true"]'));
-    assert.equal(await rail.getByRole("tab").count(), mobile ? 4 : 16);
+    assert.equal(await rail.getByRole("tab").count(), mobile ? 4 : 15);
     assert.equal(await rail.locator(".wm-more").isVisible(), mobile);
     for (const tab of ["overview", "history", "guests"]) {
       if (mobile && tab === "history") {
         await rail.locator(".wm-more").click();
-        assert.equal(await rail.getByRole("tab").count(), 16);
+        assert.equal(await rail.getByRole("tab").count(), 15);
         await capture("more");
       }
       await rail.locator(`[data-tab="${tab}"]`).click();

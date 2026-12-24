@@ -2106,7 +2106,6 @@ export function createManagerDashboard({
     guests: ["אורחים", "Guests"],
     settings: ["הגדרות", "Settings"],
     override: ["עקיפת מצב השער", "Gate override"],
-    wiring: ["החלפת חיווט", "Swap wiring"],
     sensor: ["חיישן", "Sensor"],
     rf: ["לימוד שלט", "Remote learning"],
     auto: ["Auto Open", "Auto Open"],
@@ -2304,7 +2303,7 @@ export function createManagerDashboard({
       );
       return;
     }
-    if (["override", "wiring", "sensor", "rf", "firmware", "reset", "qr"].includes(tab)) {
+    if (["override", "sensor", "rf", "firmware", "reset", "qr"].includes(tab)) {
       const context = { source: connection, epoch: generation, panel: tabGeneration };
       workspacePanelContext = context;
       const current = () => !closed && context === workspacePanelContext && context.source === connection &&

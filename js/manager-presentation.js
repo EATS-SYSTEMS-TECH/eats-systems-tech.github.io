@@ -154,18 +154,18 @@ export function addManagerMore(rail, language) {
   }
 }
 
-export const technicalTabs = ["override", "wiring", "sensor", "rf", "firmware", "system", "qr", "reset"];
+export const technicalTabs = ["override", "sensor", "rf", "firmware", "system", "qr", "reset"];
 export const tabIcons = {
   overview: "systems", users: "people", admins: "admin", guests: "account", settings: "settings",
   events: "calendar", history: "history", rf: "signal", system: "storage", override: "gate",
-  wiring: "wiring", sensor: "signal", firmware: "firmware", qr: "qr", reset: "refresh",
+  sensor: "signal", firmware: "firmware", qr: "qr", reset: "refresh",
 };
 
 export function managerSettingsLinks({ content, tabNames, t, button, navigate }) {
   const links = element("section", "wm-setting-links");
   const heading = element("h3", "wm-settings-heading", t("הגדרות המערכת", "System settings"));
   links.setAttribute("aria-label", heading.textContent);
-  for (const key of ["settings", ...technicalTabs.slice(0, 4), "history", ...technicalTabs.slice(4)]) {
+  for (const key of ["settings", ...technicalTabs.slice(0, 3), "history", ...technicalTabs.slice(3)]) {
     const label = key === "settings" ? t("אופן פתיחה ושעון", "Opening method and clock")
       : key === "history" ? t("שמירת היסטוריה", "Keep history") : t(...tabNames[key]);
     const entry = button(label, () => {

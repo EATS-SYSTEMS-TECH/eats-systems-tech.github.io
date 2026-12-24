@@ -17,11 +17,6 @@ const definitions = {
     read: "ADMIN_GET_GATE_OVERRIDE",
     title: ["עקיפת מצב השער", "Gate override"],
   },
-  wiring: {
-    feature: "RELAY_WIRING",
-    read: "ADMIN_GET_RELAY_WIRING",
-    title: ["החלפת חיווט", "Swap wiring"],
-  },
   sensor: {
     feature: "SENSORS",
     read: "ADMIN_GET_SENSOR_CONFIG",
@@ -84,7 +79,6 @@ export async function renderManagerDeviceControls({
   };
   const sectionTitle = {
     override: t("מצב השער", "Gate mode"),
-    wiring: t("מגעי הממסר", "Relay contacts"),
     sensor: t("פעולת החיישן", "Sensor operation"),
     rf: t("חיבור שלט", "Pair a remote"),
     firmware: t("גרסאות הבקר", "Controller versions"),
@@ -194,76 +188,26 @@ export async function renderManagerDeviceControls({
       true,
     );
     button(t("ביטול", "Cancel"), () => { select.value = savedMode; });
-  } else if (kind === "wiring" || kind === "sensor") {
-    const wiring = kind === "wiring",
-      label = el("label", undefined, "manager-control-switch"),
+  } else if (kind === "sensor") {
+    const label = el("label", undefined, "manager-control-switch"),
       input = el("input");
     input.type = "checkbox";
-    input.checked = wiring
-      ? Boolean(data.config?.swapWiring)
-      : Boolean(data.config?.enabled);
+    input.checked = Boolean(data.config?.enabled);
     const savedValue = input.checked;
-    const savedState = wiring
-      ? t("החלפת מגעים", "Contact swap")
-      : t("חיישן", "Sensor");
-    preview.append(el("strong", savedState), el("p", savedValue ? t("פעיל", "Enabled") : t("כבוי", "Disabled")));
-    label.append(
-      input,
-      el(
-        "span",
-        wiring
-          ? t(
-              "החלפת מגעי NO/NC לכל פעולות השער",
-              "Swap NO/NC for all gate operations",
-            )
-          : t("הפעלת חיישן", "Enable sensor"),
-      ),
-    );
+    preview.append(el("strong", t("חיישן", "Sensor")), el("p", savedValue ? t("פעיל", "Enabled") : t("כבוי", "Disabled")));
+    label.append(input, el("span", t("הפעלת חיישן", "Enable sensor")));
     panel.append(label);
     button(
       t("שמירת הגדרות", "Save settings"),
       () =>
         save(
-          wiring ? "ADMIN_SET_RELAY_WIRING" : "ADMIN_SET_SENSOR_CONFIG",
-          wiring ? { swapWiring: input.checked } : { enabled: input.checked },
+          "ADMIN_SET_SENSOR_CONFIG",
+          { enabled: input.checked },
           t("לשמור את ההגדרה במערכת?", "Save this setting on the system?"),
         ),
       true,
     );
     button(t("ביטול", "Cancel"), () => { input.checked = savedValue; });
-    if (wiring && data.legacyEventSwap) {
-      panel.append(
-        el(
-          "p",
-          t(
-            "במערכת פעילה גם הגדרת החלפת מגעים ישנה לאירועים בלבד.",
-            "A legacy events-only contact swap is also active on this system.",
-          ),
-        ),
-      );
-      button(
-        t("ביטול ההגדרה הישנה לאירועים", "Remove legacy events-only swap"),
-        async () => {
-          const events = (await connection.command("ADMIN_LIST_EVENTS")).data;
-          if (
-            !alive() ||
-            !(await confirm(
-              t(
-                "לבטל את החלפת המגעים הישנה של האירועים?",
-                "Remove the legacy event contact swap?",
-              ),
-            )) ||
-            !alive()
-          )
-            return;
-          await connection.command("ADMIN_SET_EVENT_OPTIONS", {
-            swapContacts: false,
-            expectedRevision: events.revision,
-          });
-          if (alive()) await onRefresh();
-        },
-      );
-    }
   } else if (kind === "rf") {
     addStep("signal", t("התחילו את הלימוד", "Start learning"), t("לחצו על התחלת לימוד שלט.", "Select Start remote learning."));
     addStep("gate", t("לחצו על השלט ליד הבקר", "Press the remote near the controller"), t("המתינו להודעה שהבקר קלט את השלט.", "Wait for the controller to detect the remote."));

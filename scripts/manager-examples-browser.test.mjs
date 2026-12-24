@@ -80,7 +80,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
             .click();
           await workspace.locator(".manager-simulation-note").waitFor();
           await content.locator(".manager-facts").waitFor();
-          assert.equal(await workspace.getByRole("tab", { includeHidden: true }).count(), 16);
+          assert.equal(await workspace.getByRole("tab", { includeHidden: true }).count(), 15);
         };
         const tab = async (key) => {
           if (!(await workspace.locator(`[data-tab="${key}"]`).isVisible()))
