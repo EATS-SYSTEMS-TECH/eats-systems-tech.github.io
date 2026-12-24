@@ -33,7 +33,7 @@
   <link href="../../css/fonts.css?v=20261004a" rel="stylesheet">
   <link href="../../css/styles.css?v=20261222footer1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
-  <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
+  <link href="../../css/niche.css?v=20261224a" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
   <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
@@ -46,7 +46,7 @@
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
   <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="誰打開了入口，什麼時候打開的？ 存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。">
+  <meta name="description" content="誰在什麼時候進來？全都有紀錄。 每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/zh-hant/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/zh-hant/access-history/">
   <meta property="og:title" content="通行紀錄 | WIFIGATE">
-  <meta property="og:description" content="誰打開了入口，什麼時候打開的？ 存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。">
+  <meta property="og:description" content="誰在什麼時候進來？全都有紀錄。 每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="通行紀錄 | WIFIGATE">
-  <meta name="twitter:description" content="誰打開了入口，什麼時候打開的？ 存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。">
+  <meta name="twitter:description" content="誰在什麼時候進來？全都有紀錄。 每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -224,7 +224,7 @@
       "@id": "https://wifigate.io/zh-hant/access-history/#webpage",
       "url": "https://wifigate.io/zh-hant/access-history/",
       "name": "通行紀錄 | WIFIGATE",
-      "description": "誰打開了入口，什麼時候打開的？ 存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。",
+      "description": "誰在什麼時候進來？全都有紀錄。 每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -271,42 +271,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "歷史記錄了什麼？",
+          "name": "紀錄中會保存哪些內容？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "它記錄誰打開入口、何時以及如何打開入口：透過應用程式、使用 Auto Open、使用遙控器、使用控制器上的按鈕或透過預定的事件。被拒絕的嘗試也會被記錄下來。對於訪客訪問，記錄還顯示誰發送了邀請。"
+            "text": "每一次開門都會保存：誰開的門、何時開、怎麼開，不論是透過 App、自動開門、遙控器、控制器上的按鈕，還是排程事件。遭拒絕的嘗試也會保存；訪客開門時，還能看到是誰邀請的。"
           }
         },
         {
           "@type": "Question",
-          "name": "我可以關閉訪問記錄嗎？",
+          "name": "可以不保留紀錄嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。管理員可決定是否啟用通行紀錄。關閉後，開門紀錄將不再儲存。"
+            "text": "可以。通行紀錄是選用功能，由管理員決定是否啟用。關閉時，不會儲存開門紀錄。"
           }
         },
         {
           "@type": "Question",
-          "name": "歷史記錄保存多久？",
+          "name": "紀錄會保留多久？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "通行紀錄儲存在控制器。現行控制器會保留最新的 1,000 筆紀錄，包括系統事件和開門紀錄。新增紀錄時，最早的一筆會自動刪除。"
+            "text": "紀錄儲存在控制器本身。現行控制器會保留最近的 1,000 筆紀錄，除了開門，也包括系統事件。新增一筆紀錄時，最舊的一筆會自動刪除。"
           }
         },
         {
           "@type": "Question",
-          "name": "誰可以查看訪問記錄？",
+          "name": "誰可以查看紀錄？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "只有管理員可以在應用程式中查看通行紀錄。使用 WIFIGATE Manager 時，也可以在瀏覽器中查看。"
+            "text": "只有管理員可以在 App 中查看。使用 WIFIGATE Manager 方案時，也能從任何瀏覽器查看。"
           }
         },
         {
           "@type": "Question",
-          "name": "我可以過濾並匯出歷史記錄嗎？",
+          "name": "可以篩選和匯出紀錄嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "是的。依使用者類型、操作、開啟方法或拒絕的嘗試進行篩選，並將結果匯出為 CSV 檔案。"
+            "text": "可以。您可以依使用者類型、操作、開門方式和遭拒絕的嘗試進行篩選，並匯出成 CSV 檔案。"
           }
         }
       ]
@@ -344,7 +344,7 @@
             <span class="site-account__email" dir="ltr"></span>
           </div>
           <div class="site-account__menu" id="account-menu" role="menu" aria-labelledby="account-button" dir="ltr">
-            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=zh-Hant" data-account-dashboard="" dir="ltr">我的控制面板</a>
+            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=zh-Hant" data-account-dashboard="" dir="ltr">我的控制台</a>
             <button type="button" class="site-account__item" role="menuitem" tabindex="-1" data-account-sign-out="" dir="ltr">登出</button>
           </div>
         </div>
@@ -387,7 +387,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -412,8 +412,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">通行紀錄</p>
-          <h1 id="niche-title" class="niche-hero__title">誰打開了入口，什麼時候打開的？</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">存取記錄記錄每次開啟的使用者、時間和裝置。管理員決定是否保留歷史記錄。</p>
+          <h1 id="niche-title" class="niche-hero__title">誰在什麼時候進來？全都有紀錄。</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">每次開門都會記下使用者名稱、時間與裝置。是否保留紀錄，由管理員決定。</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/zh-hant/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">聯絡我們</a><a id="niche-hero-shop" href="/zh-hant/shop/" class="btn btn--ghost niche-hero__btn-secondary">前往商店</a></div>
 
         </div>
@@ -423,7 +423,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">每次開門都有紀錄</h2><p class="niche-highlight__text">查看誰打開入口、何時以及如何打開。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">訪問口袋裡的歷史記錄</h2><p class="niche-highlight__text">近期的開門紀錄，在 App 中就能查看。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">管理員決定</h2><p class="niche-highlight__text">保留存取歷史記錄是可選的。管理員可以隨時打開或關閉它。</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">每次開門都有紀錄</h2><p class="niche-highlight__text">誰開的門、何時開、用什麼方式開，一目了然。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">通行紀錄，隨身可查</h2><p class="niche-highlight__text">近期的開門紀錄，在 App 中就能查看。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">由管理員決定</h2><p class="niche-highlight__text">通行紀錄是選用功能：管理員可以選擇是否保留，也能隨時關閉。</p></div></article></div></div>
       </div>
     </section>
 
@@ -436,7 +436,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">常見問題</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">歷史記錄了什麼？</summary><div class="seo-faq__answer"><p dir="ltr">它記錄誰打開入口、何時以及如何打開入口：透過應用程式、使用 Auto Open、使用遙控器、使用控制器上的按鈕或透過預定的事件。被拒絕的嘗試也會被記錄下來。對於訪客訪問，記錄還顯示誰發送了邀請。</p></div></details><details class="seo-faq__item"><summary dir="ltr">我可以關閉訪問記錄嗎？</summary><div class="seo-faq__answer"><p dir="ltr">可以。管理員可決定是否啟用通行紀錄。關閉後，開門紀錄將不再儲存。</p></div></details><details class="seo-faq__item"><summary dir="ltr">歷史記錄保存多久？</summary><div class="seo-faq__answer"><p dir="ltr">通行紀錄儲存在控制器。現行控制器會保留最新的 1,000 筆紀錄，包括系統事件和開門紀錄。新增紀錄時，最早的一筆會自動刪除。</p></div></details><details class="seo-faq__item"><summary dir="ltr">誰可以查看訪問記錄？</summary><div class="seo-faq__answer"><p dir="ltr">只有管理員可以在應用程式中查看通行紀錄。使用 WIFIGATE Manager 時，也可以在瀏覽器中查看。</p></div></details><details class="seo-faq__item"><summary dir="ltr">我可以過濾並匯出歷史記錄嗎？</summary><div class="seo-faq__answer"><p dir="ltr">是的。依使用者類型、操作、開啟方法或拒絕的嘗試進行篩選，並將結果匯出為 CSV 檔案。</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">紀錄中會保存哪些內容？</summary><div class="seo-faq__answer"><p dir="ltr">每一次開門都會保存：誰開的門、何時開、怎麼開，不論是透過 App、自動開門、遙控器、控制器上的按鈕，還是排程事件。遭拒絕的嘗試也會保存；訪客開門時，還能看到是誰邀請的。</p></div></details><details class="seo-faq__item"><summary dir="ltr">可以不保留紀錄嗎？</summary><div class="seo-faq__answer"><p dir="ltr">可以。通行紀錄是選用功能，由管理員決定是否啟用。關閉時，不會儲存開門紀錄。</p></div></details><details class="seo-faq__item"><summary dir="ltr">紀錄會保留多久？</summary><div class="seo-faq__answer"><p dir="ltr">紀錄儲存在控制器本身。現行控制器會保留最近的 1,000 筆紀錄，除了開門，也包括系統事件。新增一筆紀錄時，最舊的一筆會自動刪除。</p></div></details><details class="seo-faq__item"><summary dir="ltr">誰可以查看紀錄？</summary><div class="seo-faq__answer"><p dir="ltr">只有管理員可以在 App 中查看。使用 WIFIGATE Manager 方案時，也能從任何瀏覽器查看。</p></div></details><details class="seo-faq__item"><summary dir="ltr">可以篩選和匯出紀錄嗎？</summary><div class="seo-faq__answer"><p dir="ltr">可以。您可以依使用者類型、操作、開門方式和遭拒絕的嘗試進行篩選，並匯出成 CSV 檔案。</p></div></details></div>
       </div>
     </section>
   </main>

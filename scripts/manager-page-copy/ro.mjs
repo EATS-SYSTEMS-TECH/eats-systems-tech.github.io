@@ -1,77 +1,77 @@
 // WIFIGATE Manager marketing copy (ro).
 export default {
-  "metaTitle": "Acces ușor pentru toate clădirile dvs. | WIFIGATE Manager",
-  "metaDescription": "Oferiți rezidenților intrarea automată și trimiteți oaspeților linkuri de acces în loc să partajați un cod de interfon. Gestionați fiecare clădire dintr-un singur tablou de bord. $1.90 pe sistem pe lună.",
+  "metaTitle": "Intrare fără efort în toate clădirile | WIFIGATE Manager",
+  "metaDescription": "Locatarii intră automat, oaspeții cu invitație, fără cod de interfon. Toate clădirile într-un panou. Pentru firme de mentenanță și asociații. $1.90/sistem/lună.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Intrare automată pentru fiecare rezident, în toate clădirile dvs",
-      "lead": "WIFIGATE Manager oferă administratorilor de proprietăți și asociațiilor de rezidenți un singur loc pentru a gestiona fiecare intrare în clădire. Rezidenții intră fără oprire, iar oaspeții primesc un link de acces temporar dintr-o singură apăsare în loc de codul de interfon.",
+      "title": "Intrare automată și fără efort pentru fiecare locatar, în toate clădirile dumneavoastră",
+      "lead": "Cu WIFIGATE Manager, firmele de mentenanță și asociațiile de proprietari administrează intrările tuturor clădirilor dintr-un singur loc. Locatarii intră fără întârziere, iar oaspeții primesc, cu o singură apăsare, o permisiune temporară în locul codului de interfon.",
       "ctaPrimary": "Discutați cu noi",
-      "note": "Pentru firmele de întreținere, administratorii de proprietăți și asociațiile de rezidenți."
+      "note": "Pentru firme de mentenanță, firme de administrare și asociații de proprietari."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Deschidere automată",
-        "title": "Intrarea se deschide la sosirea rezidenților",
-        "text": "Ușa sau poarta se deschide automat. Telefonul rămâne în buzunar, fără telecomandă sau cod la care să ajungi.",
-        "link": "Explorați Auto Open"
+        "eyebrow": "Auto Open",
+        "title": "Ajungeți, iar intrarea se deschide",
+        "text": "Când ajung locatarii, ușa sau poarta se deschide automat. Telefonul rămâne în buzunar, fără telecomandă și fără cod.",
+        "link": "Despre deschiderea automată"
       },
       {
         "page": "quick-guest-invite",
         "eyebrow": "Invitații pentru oaspeți",
-        "title": "Păstrați codul interfonului cu rezidenții dvs",
+        "title": "Codul de interfon rămâne la locatari",
         "points": [
-          "Trimiteți curierilor și oaspeților un link dintr-o singură apăsare, de exemplu pe WhatsApp",
-          "Linkul include acces temporar, indicații de orientare și locația clădirii",
-          "Accesul expiră automat: invitațiile rapide pentru curieri durează de la 15 minute la 24 de ore",
-          "Nu este nevoie să transmiteți codul curierilor, oaspeților sau furnizorilor de servicii"
+          "Curierii și oaspeții primesc un link cu o singură apăsare, de exemplu pe WhatsApp",
+          "Linkul include o permisiune temporară de acces, indicații de orientare și locația clădirii",
+          "Permisiunea expiră singură: o invitație rapidă pentru un curier este valabilă de la 15 minute până la 24 de ore",
+          "Codul nu mai circulă printre curieri, oaspeți și prestatori de servicii"
         ],
-        "link": "Explorați invitațiile invitaților"
+        "link": "Despre invitațiile pentru oaspeți"
       },
       {
         "page": "login",
-        "eyebrow": "Management simplu",
-        "title": "Toate clădirile dvs. într-un singur tablou de bord",
+        "eyebrow": "Administrare simplă și comodă",
+        "title": "Toate clădirile, dintr-un singur panou de control",
         "points": [
-          "Gestionați utilizatorii, invitații, evenimentele programate și accesați istoricul într-un singur loc",
-          "Utilizați aceeași interfață clară și fiabilă în toate clădirile dvs",
-          "Gestionați accesul în siguranță"
+          "Utilizatori, oaspeți, evenimente programate și istoricul accesului, toate într-un singur loc",
+          "O interfață simplă și clară, care funcționează stabil în toate clădirile dumneavoastră",
+          "Administrare securizată"
         ],
-        "link": "Deschide tabloul de bord"
+        "link": "Accesați panoul de control"
       }
     ],
     "pricing": {
       "eyebrow": "Prețuri",
-      "title": "Un preț pe intrare, în toate clădirile dvs",
-      "subtitle": "Controlerul WIFIGATE funcționează complet fără abonament. Aveți nevoie doar de un abonament pentru sistemele pe care le adăugați la WIFIGATE Manager.",
-      "badge": "Un preț simplu",
+      "title": "Un singur preț pentru fiecare intrare, în toate clădirile",
+      "subtitle": "Controlerul WIFIGATE este complet funcțional și fără abonament. Aveți nevoie de abonament doar pentru sistemele pe care le adăugați în WIFIGATE Manager.",
+      "badge": "Un singur preț, simplu",
       "systemsName": "Sisteme",
-      "systemsPer": "pe sistem pe lună*",
-      "systemsRange": "Gestionați ușile din hol, porțile de parcare și obloane electrice într-un singur loc.",
+      "systemsPer": "pe lună, pentru fiecare sistem*",
+      "systemsRange": "Ușa de la intrarea în bloc, poarta parcării sau un rulou electric: toate sistemele se administrează dintr-un singur loc.",
       "systemsDesc": null,
-      "systemsF1": "Prețul lunar în funcție de numărul de sisteme",
+      "systemsF1": "Preț lunar în funcție de numărul de sisteme",
       "systemsF2": null,
-      "systemsF3": "Dacă adăugați un sistem la mijlocul lunii, plătiți numai pentru zilele în care a fost conectat",
-      "systemsF4": "Fără termen minim de abonament",
-      "systemsFootnote": "* Minimum lunar: $1.90, chiar și atunci când niciun sistem nu este conectat sub Sistemele mele.",
+      "systemsF3": "Un sistem adăugat în cursul lunii se plătește proporțional cu numărul de zile",
+      "systemsF4": "Fără perioadă contractuală minimă",
+      "systemsFootnote": "* Minimum lunar: $1.90, chiar și fără niciun sistem adăugat în „Sistemele mele”.",
       "organizationsName": "Organizații",
-      "organizationsPer": "per organizație suplimentară pe lună",
-      "organizationsRange": "Gestionați mai multe clădiri? Grupați-le în funcție de zonă sau client, cu administratori separați care nu pot accesa unul altuia organizațiile.",
+      "organizationsPer": "pe lună, pentru fiecare organizație suplimentară",
+      "organizationsRange": "Administrați multe clădiri? Împărțiți-le în organizații, după zonă sau client. Fiecare organizație are propriii administratori, fără acces la celelalte.",
       "organizationsDesc": null,
-      "organizationsF1": "3 organizații gratuite în fiecare cont",
+      "organizationsF1": "Primele 3 organizații sunt gratuite în fiecare cont",
       "organizationsF2": "$1 pe lună pentru fiecare organizație suplimentară",
       "organizationsF3": null,
-      "organizationsF4": "Un cont, o factura lunara",
+      "organizationsF4": "Un singur cont, o singură factură pe lună",
       "planCta": "Discutați cu noi",
-      "note": "Prețurile sunt exprimate în dolari SUA (USD), fără TVA. Minimul pentru un abonament activ este $1.90 pe lună, chiar și fără un sistem conectat. O taxă la începutul fiecărei luni acoperă luna anterioară, calculată pe zi."
+      "note": "Prețurile sunt în dolari americani (USD), fără TVA. Pentru un abonament activ se percepe minimum $1.90 pe lună, chiar și fără niciun sistem adăugat. O singură plată la începutul fiecărei luni, pentru luna anterioară, calculată pe zile."
     },
     "hierarchy": {
-      "eyebrow": "Un exemplu de organizații și sisteme",
-      "subtitle": "Iată cum și-ar putea organiza o companie de administrare imobiliară clădirile și barierele de parcare în două orașe:\nFiecare oraș este o organizație separată, cu propriii administratori.",
+      "eyebrow": "Exemplu de organizații și sisteme",
+      "subtitle": "Așa poate arăta contul unei firme de administrare cu clădiri și bariere de parcare în două orașe:\nfiecare oraș este o organizație cu propriii administratori.",
       "account": {
-        "name": "Contul dvs",
+        "name": "Contul dumneavoastră",
         "product": "WIFIGATE Manager",
         "count": "17 sisteme"
       },
@@ -79,16 +79,16 @@ export default {
         {
           "kind": "organization",
           "name": "Orașul 1",
-          "tag": "Organizare",
-          "admins": "Oraș 1 administratori",
+          "tag": "Organizație",
+          "admins": "Administratori Orașul 1",
           "count": "12 sisteme",
           "systems": "bbbgbbbgbbbg"
         },
         {
           "kind": "organization",
           "name": "Orașul 2",
-          "tag": "Organizare",
-          "admins": "Oraș 2 administratori",
+          "tag": "Organizație",
+          "admins": "Administratori Orașul 2",
           "count": "2 sisteme",
           "systems": "bg"
         },
@@ -96,89 +96,89 @@ export default {
           "kind": "none",
           "name": "Fără organizație",
           "tag": "Sistemele mele",
-          "scope": "Gestionat direct de dvs",
+          "scope": "Administrate direct de dumneavoastră",
           "count": "3 sisteme",
           "systems": "bbg"
         }
       ],
       "legend": {
-        "building": "Intrarea în clădire",
-        "barrier": "Bariera de parcare"
+        "building": "Intrare în clădire",
+        "barrier": "Barieră de parcare"
       }
     },
     "calculator": {
-      "heading": "Calculator de preț WIFIGATE Manager",
-      "lead": "Alegeți câte sisteme și organizații aveți pentru a vedea prețul lunar.",
-      "systems": "Numărul de sisteme",
-      "organizations": "Numărul de organizații",
+      "heading": "Calculator WIFIGATE Manager",
+      "lead": "Alegeți câte sisteme și organizații aveți și vedeți imediat prețul lunar.",
+      "systems": "Număr de sisteme",
+      "organizations": "Număr de organizații",
       "organizationsNote": "Primele 3 organizații sunt gratuite",
-      "per": "pe lună, înainte de TVA",
-      "systemsLine": "{n} sisteme × $1.90",
-      "minimumLine": "Minim lunar: $1.90",
+      "per": "pe lună, fără TVA",
+      "systemsLine": "Sisteme: {n} × $1.90",
+      "minimumLine": "Minimum lunar: $1.90",
       "freeOrganizations": "Organizații incluse gratuit",
-      "paidOrganizations": "{n} organizații suplimentare × $1",
+      "paidOrganizations": "Organizații suplimentare: {n} × $1",
       "cta": "Discutați cu noi"
     },
     "steps": {
       "eyebrow": "Cum funcționează",
       "title": "Trei pași pentru fiecare clădire",
-      "subtitle": "Începeți cu o clădire, apoi adăugați restul în același mod.",
+      "subtitle": "Începeți cu o clădire, apoi le adăugați pe toate celelalte în același mod.",
       "s1t": "Instalați un controler la intrare",
       "s1x": "Instalați un controler WIFIGATE la poarta, ușa sau bariera fiecărei clădiri și conectați-l la Wi-Fi.",
-      "s2t": "Adăugați clădirile în tabloul de bord",
-      "s2x": "Exportați fiecare sistem din aplicație în [[tabloul de bord de pe site-ul web WIFIGATE]].",
-      "s3t": "Adăugați rezidenți",
-      "s3x": "Alege cine poate folosi Auto Open și cine poate invita invitați. Setați evenimente programate și gestionați permisiunile, istoricul și deschiderea de la distanță dintr-un browser."
+      "s2t": "Adăugați clădirile în panoul de control",
+      "s2x": "Exportați fiecare sistem din aplicație în [[panoul de control de pe site-ul WIFIGATE]].",
+      "s3t": "Adăugați locatarii",
+      "s3x": "Adăugați locatarii și alegeți cine primește deschidere automată și cine poate invita oaspeți. Stabiliți evenimente programate și gestionați permisiunile, istoricul și deschiderea de la distanță din orice browser."
     },
     "benefits": {
-      "eyebrow": "De ce companiile de întreținere aleg WIFIGATE Manager",
-      "title": "Intrare ușoară în fiecare clădire",
-      "subtitle": "Tot ce are nevoie echipa ta pentru a facilita intrarea rezidenților în toate clădirile tale.",
-      "b1t": "Toate clădirile tale într-un singur loc",
-      "b1x": "Vedeți fiecare clădire dintr-o privire dintr-un singur tablou de bord.",
-      "b2t": "Când un rezident se mută, eliminați-i accesul",
-      "b2x": "Acordați sau revocați accesul rezidenților și furnizorilor de servicii în câteva secunde, fără a schimba codul pentru întreaga clădire.",
-      "b3t": "Aflați cine a intrat și când",
-      "b3x": "Fiecare clădire are un istoric complet de acces, care vă ajută să investigați incidentele și reclamațiile.",
-      "b4t": "Lăsați fiecare clădire să gestioneze accesul fără a renunța la control",
-      "b4x": "Numiți administratori pentru fiecare clădire, cum ar fi membrii asociației de rezidenți. Ei văd doar clădirea lor, nu detaliile de facturare.",
-      "b5t": "Funcționează fără internet pe site",
-      "b5x": "Telefoanele deschid intrarea prin Bluetooth, chiar și atunci când clădirea nu are conexiune la internet.",
-      "b6t": "Funcționează cu echipamentul dvs. existent",
-      "b6x": "Conectați un controler WIFIGATE la porți, uși de intrare, bariere de parcare sau obloane existente. Funcționează împreună cu sistemul de interfon sau de control al accesului existent."
+      "eyebrow": "De ce firmele de mentenanță aleg WIFIGATE Manager",
+      "title": "Intrare fără efort. În fiecare clădire.",
+      "subtitle": "Tot ce îi trebuie unei firme de mentenanță ca să le ofere locatarilor o intrare fără efort în toate clădirile.",
+      "b1t": "Toate clădirile într-un singur loc",
+      "b1x": "Toate clădirile dumneavoastră apar într-un singur panou de control și le vedeți pe toate dintr-o privire.",
+      "b2t": "A plecat un locatar? Îi retrageți permisiunea",
+      "b2x": "Adăugați și eliminați locatari, furnizori și prestatori de servicii în câteva secunde, fără să schimbați codul pentru toată clădirea.",
+      "b3t": "Știți cine a intrat și când",
+      "b3x": "Un istoric complet al accesului pentru fiecare clădire, util când verificați reclamații și incidente.",
+      "b4t": "Asociația administrează, dumneavoastră aveți controlul",
+      "b4x": "Puteți numi administratori separați pentru fiecare clădire, de exemplu asociația de proprietari. Aceștia văd doar clădirea lor, nu și datele de facturare.",
+      "b5t": "Funcționează și fără internet",
+      "b5x": "Deschiderea de pe telefon lângă intrare funcționează prin Bluetooth, chiar și când în clădire nu există internet.",
+      "b6t": "Funcționează cu echipamentele existente",
+      "b6x": "Controlerul WIFIGATE se conectează la porțile, ușile de intrare, barierele de parcare și rulourile existente și funcționează în paralel cu interfonul sau cu sistemul de control acces deja instalat."
     },
     "faq": {
-      "q1": "Cum obține un rezident Auto Open?",
-      "a1": "Un administrator de clădire poate activa Deschiderea automată pentru un rezident atunci când îl invită.",
-      "q2": "Cine poate trimite invitații pentru invitați?",
-      "a2": "Administratorii și rezidenții pe care un administrator i-a autorizat să invite oaspeți\nO invitație rapidă pentru un curier durează de la 15 minute la 24 de ore\nRezidenții pot revoca invitațiile pe care le-au trimis; administratorii pot revoca orice invitație",
-      "q3": "Un oaspete trebuie să instaleze aplicația?",
-      "a3": "Da. Oaspeții instalează aplicația WIFIGATE, deschid linkul primit și își folosesc telefonul pentru a deschide intrarea când ajung.",
-      "q4": "Ce sisteme pot gestiona?",
-      "a4": "Sisteme Gate, Dual Control și rulouri electrice, precum și grupuri ale acestora. Rulourile electrice se acționează doar din aplicație, de lângă rulou.",
-      "q5": "Pot administra mai multe clădiri sau clienți?",
-      "a5": "Da. Fiecare zonă sau client poate avea propria organizație și administratori. Primele 3 organizații sunt gratuite, iar fiecare organizație suplimentară costă $1 pe lună.",
+      "q1": "Cum primește un locatar deschiderea automată?",
+      "a1": "Administratorul clădirii îi permite locatarului să folosească deschiderea automată atunci când îl invită.",
+      "q2": "Cine poate trimite invitații pentru oaspeți?",
+      "a2": "Administratorii și locatarii cărora administratorul le-a permis acest lucru\nO invitație rapidă pentru un curier este valabilă de la 15 minute până la 24 de ore\nLocatarul își poate anula invitațiile trimise, iar administratorul poate anula orice invitație",
+      "q3": "Oaspetele trebuie să instaleze o aplicație?",
+      "a3": "Da, aplicația WIFIGATE. Oaspetele deschide linkul primit, iar când ajunge, deschide intrarea de pe telefon.",
+      "q4": "Ce sisteme pot administra?",
+      "a4": "Sisteme Gate, Dual Control și rulouri electrice, dar și grupuri de astfel de sisteme. Un rulou electric se acționează doar din aplicație, de lângă rulou.",
+      "q5": "Pot administra mai multe clădiri sau mai mulți clienți?",
+      "a5": "Da. Fiecare zonă sau client poate fi o organizație separată, cu propriii administratori. 3 organizații sunt gratuite, iar fiecare organizație suplimentară costă $1 pe lună.",
       "q6": "Câte clădiri poate avea o organizație?",
-      "a6": "Nu există limită pentru numărul de clădiri dintr-o organizație. Puteți adăuga sisteme în orice moment.",
-      "q7": "Ce pot vedea administratorii unei clădiri?",
-      "a7": "Administratorii organizației pot gestiona numai sistemele din propria organizație.\n\nEi nu pot vedea alte organizații, sistemele dvs. personale sau detaliile dvs. de facturare.",
-      "q8": "Ce se întâmplă dacă intrarea nu are conexiune la internet?",
-      "a8": "Deschiderea de pe telefon la intrare funcționează prin Bluetooth și nu depinde de accesul la internet, serviciu sau abonament.",
-      "q9": "Comenzile sunt sigure?",
-      "a9": "Datele și comenzile circulă prin conexiuni criptate între tabloul de bord, serverele noastre și controler. Conectați-vă la tabloul de bord cu Google sau Apple și un cod de verificare.",
-      "q10": "Cum se calculează taxa lunară?",
-      "a10": "$1.90 pe sistem pe lună\nDacă adăugați sau eliminați un sistem la mijlocul lunii, plătiți numai pentru zilele în care a fost pe tabloul de bord\nO taxă la începutul fiecărei luni acoperă luna anterioară\nPreturile sunt in dolari SUA, fara TVA",
-      "q11": "Există o taxă minimă?",
-      "a11": "Da. Pentru un abonament activ, minimul este $1.90 pe lună, prețul unui sistem, chiar și atunci când niciun sistem nu este conectat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
+      "a6": "Nu există limită. O organizație poate avea oricâte clădiri doriți, iar sisteme puteți adăuga oricând.",
+      "q7": "Ce vede asociația de proprietari?",
+      "a7": "Administratorii unei organizații gestionează doar sistemele organizației lor.\n\nNu văd alte organizații, sistemele dumneavoastră private sau datele de facturare.",
+      "q8": "Ce se întâmplă când nu există internet la intrare?",
+      "a8": "Deschiderea de pe telefon lângă intrare funcționează prin Bluetooth și nu depinde de internet, de serviciul nostru sau de abonament.",
+      "q9": "Comenzile sunt securizate?",
+      "a9": "Datele și comenzile circulă prin conexiuni criptate între panoul de control, serverele noastre și controler. Conectarea la panoul de control se face cu Google sau Apple, plus un cod de verificare.",
+      "q10": "Cum se calculează plata lunară?",
+      "a10": "$1.90 pe lună pentru fiecare sistem\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani, fără TVA",
+      "q11": "Există o sumă minimă de plată?",
+      "a11": "Da. Pentru un abonament activ se percepe minimum $1.90 pe lună, adică prețul unui sistem, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
     },
     "cta": {
-      "title": "Faceți intrarea zilnică mai ușoară pentru rezidenții dvs",
-      "text": "Spuneți-ne câte clădiri gestionați și vă vom ajuta să începeți.",
+      "title": "Oferiți locatarilor o intrare care face diferența în fiecare zi",
+      "text": "Spuneți-ne câte clădiri administrați și stabilim împreună primii pași.",
       "button": "Discutați cu noi"
     },
     "audience": {
       "label": "Creat pentru:",
-      "residential": "Clădiri rezidențiale",
+      "residential": "Blocuri de locuințe",
       "offices": "Birouri",
       "sports": "Baze sportive",
       "parking": "Parcări"
@@ -186,18 +186,18 @@ export default {
     "secure": {
       "eyebrow": "Securitate",
       "title": "Control la scară mare, în siguranță",
-      "subtitle": "Creat pentru organizațiile care gestionează multe intrări.",
+      "subtitle": "Creat pentru organizații care administrează multe intrări.",
       "i1t": "Comunicare criptată",
-      "i1x": "Comenzile și permisiunile circulă printr-o conexiune criptată, concepută pentru a proteja datele de acces pe parcursul transmiterii.",
-      "i2t": "Deschiderea la fața locului funcționează în continuare",
-      "i2x": "Deschiderea din telefon lângă intrare continuă să funcționeze local, chiar și fără conexiune la internet.",
+      "i1x": "Comenzile și permisiunile circulă printr-o conexiune criptată, menită să protejeze datele de acces în timpul transmiterii.",
+      "i2t": "Deschiderea de lângă intrare funcționează în continuare",
+      "i2x": "Deschiderea de pe telefon lângă intrare continuă să funcționeze local, chiar și fără conexiune la internet.",
       "i3t": "Roluri pentru fiecare echipă",
       "i3x": "Administratorii fiecărei organizații gestionează doar sistemele de care răspund."
     },
     "shop": {
       "title": "Totul începe cu un controler WIFIGATE",
       "text": "Fiecare sistem din panoul de control este un controler WIFIGATE instalat la intrare. Alegeți din magazin controlerul potrivit pentru poarta, ușa sau ruloul dumneavoastră.",
-      "button": "Accesați magazinul"
+      "button": "Vizitați magazinul"
     }
   }
 };

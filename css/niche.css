@@ -115,7 +115,7 @@ html[dir="rtl"] .niche-hero__nav-icon { transform: scaleX(-1); }
 .niche-highlight__cta { margin-top: 1.35rem; }
 .niche-section { padding: clamp(4rem,9vw,8rem) 0; background: var(--home-soft); }
 .niche-section__header { margin-bottom: clamp(2.25rem,5vw,3.75rem); text-align: start; }
-.niche-section__title { max-width: 16ch; margin: 0; font-size: clamp(2.1rem,4.4vw,4rem); line-height: 1.02; }
+.niche-section__title { max-width: 16ch; margin: 0; font-size: clamp(2.1rem,4.4vw,4rem); line-height: 1.02; hyphens: auto; hyphenate-limit-chars: 14 5 5; overflow-wrap: break-word; }
 
 /* Benefit colors and surfaces are public tokens; structural roles consume them. */
 #niche-benefits {

@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Redă din nou videoclipul","mute":"Dezactivează sunetul videoclipului","unmute":"Activează sunetul videoclipului","pause":"Întrerupe videoclipul","play":"Redă videoclipul"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Redați din nou videoclipul","mute":"Opriți sunetul videoclipului","unmute":"Porniți sunetul videoclipului","pause":"Puneți videoclipul pe pauză","play":"Redați videoclipul"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "WIFIGATE este un sistem inteligent de control al accesului pentru porți, uși, parcări, rulouri și garaje, din telefon. Securizat, criptat, fără abonament lunar.",
-      "slogan": "O singură aplicație. Pentru toate intrările. Sigură, criptată și vă protejează confidențialitatea."
+      "slogan": "O singură aplicație. Pentru toate intrările. Sigură și criptată, vă protejează confidențialitatea."
     },
     {
       "@type": "WebSite",
@@ -332,18 +332,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Ce este un sistem de control al accesului pentru poartă WiFi?",
+          "name": "Ce este sistemul WIFIGATE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un sistem de control al accesului pentru poartă WiFi permite utilizatorilor autorizați să deschidă din telefon porți, uși, bariere de parcare, uși de garaj și rulouri electrice. WIFIGATE reunește toate aceste puncte de acces într-o singură platformă securizată."
+            "text": "Cu WIFIGATE, utilizatorii autorizați deschid de pe telefon porți, uși, bariere de parcare, uși de garaj și rulouri electrice. WIFIGATE reunește toate aceste intrări într-o singură platformă securizată."
           }
         },
         {
           "@type": "Question",
-          "name": "WIFIGATE are nevoie de cartelă SIM sau de router WiFi extern?",
+          "name": "WIFIGATE are nevoie de card SIM sau de un router Wi-Fi extern?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nu. WIFIGATE comunică direct cu dispozitivul instalat, astfel că la punctul de acces nu este nevoie de cartelă SIM, abonament de internet sau router WiFi extern. Cu excepția planului WIFIGATE Manager, care are nevoie de Wi-Fi."
+            "text": "Nu. Telefonul se conectează direct la controler, așa că la intrare nu este nevoie de card SIM, de abonament de date mobile sau de router Wi-Fi. Excepție face WIFIGATE Manager, care necesită o conexiune Wi-Fi."
           }
         },
         {
@@ -351,7 +351,7 @@
           "name": "WIFIGATE necesită abonament lunar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție sunt planurile WIFIGATE For Business, care necesită abonament."
+            "text": "Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție o reprezintă planurile WIFIGATE For Business, care necesită abonament."
           }
         },
         {
@@ -474,25 +474,25 @@
         <picture data-scene-picture=""><source type="image/avif" media="(min-width: 769px)" srcset="../assets/img/derived-posters/homepage-montage-desktop.avif?v=6bb8d58d44f5"><source media="(min-width: 769px)" srcset="../assets/img/desktop/homepage-montage-scene.webp?v=a0837d3398d6"><source media="(max-width: 480px) and (max-aspect-ratio: 2/3)" srcset="../assets/img/derived-posters/homepage-montage-portrait.webp?v=a3393bf0ba40"><source media="(max-width: 768px)" srcset="../assets/img/homepage-montage-scene.webp?v=cdb3c948e9f1"><img src="../assets/img/homepage-montage-scene.webp?v=cdb3c948e9f1" alt="" class="hero__bg hero__bg--image" fetchpriority="high" width="1280" height="720"></picture>
         <video class="hero__bg hero__bg--video" id="hero-video" muted="" playsinline="" preload="none" aria-hidden="true" data-video-src="../assets/vid/home/homepage-montage-720p.mp4?v=7b51fcdc7ddc" data-silent="true" width="1280" height="720" data-media-variants="{&quot;mobile&quot;:{&quot;src&quot;:&quot;../assets/vid/home/homepage-montage-720p.mp4?v=7b51fcdc7ddc&quot;,&quot;poster&quot;:&quot;../assets/img/homepage-montage-scene.webp?v=cdb3c948e9f1&quot;,&quot;width&quot;:1280,&quot;height&quot;:720},&quot;desktop&quot;:{&quot;src&quot;:&quot;../assets/vid/home/desktop/homepage-montage-1080p.mp4?v=5279ad535bd8&quot;,&quot;poster&quot;:&quot;../assets/img/desktop/homepage-montage-scene.webp?v=a0837d3398d6&quot;,&quot;width&quot;:1920,&quot;height&quot;:1080}}"></video>
         <div class="hero__overlay"></div>
-        <button id="hero-pause-toggle" class="hero__media-control hero__media-control--pause" type="button" aria-label="Întrerupe videoclipul" title="Întrerupe videoclipul" aria-pressed="false" data-paused="false" hidden="">
+        <button id="hero-pause-toggle" class="hero__media-control hero__media-control--pause" type="button" aria-label="Puneți videoclipul pe pauză" title="Puneți videoclipul pe pauză" aria-pressed="false" data-paused="false" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Activează sunetul videoclipului" title="Activează sunetul videoclipului" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Porniți sunetul videoclipului" title="Porniți sunetul videoclipului" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Redă din nou videoclipul" title="Redă din nou videoclipul">
+        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Redați din nou videoclipul" title="Redați din nou videoclipul">
           <svg class="hero__replay-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="white" fill-opacity=".24"></circle><path d="M9.5 6.9 17.4 12l-7.9 5.1V6.9Z" fill="white"></path></svg>
           <svg class="hero__replay-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect><rect x="14" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect></svg>
-          <span>Redă din nou videoclipul</span>
+          <span>Redați din nou videoclipul</span>
         </button>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <!-- Hero content exposes the platform promise and real in-page destinations. -->
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">O singură aplicație.</span> <span class="hero__title-line">Pentru toate intrările.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE este un sistem inteligent de acces care vă permite să deschideți și să gestionați porți, uși, obloane electrice și bariere de parcare de pe telefon, printr-un controler dedicat.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE este un sistem inteligent de control cu care deschideți și gestionați porți, uși, rulouri electrice, bariere de parcare și multe altele, direct de pe telefon.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">Cum funcționează</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Discutați cu echipa noastră</a>
@@ -504,25 +504,25 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Ce este WIFIGATE?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Acces fără complicațiile obișnuite.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">WIFIGATE este un sistem criptat de control al accesului care combină WiFi și Bluetooth pentru a deschide din telefon porți, uși, bariere de parcare, uși de garaj și rulouri electrice. Reunește accesul zilnic și accesul pentru oaspeți într-o singură platformă securizată.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Acces simplu la fiecare intrare.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Deschideți orice intrare direct de pe telefon: porți, uși, bariere de parcare, uși de garaj, rulouri electrice și multe altele. WIFIGATE îmbină Wi-Fi și Bluetooth, cu comunicare criptată, și reunește accesul dumneavoastră și pe cel al oaspeților într-o singură platformă.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Fără SIM, fără router</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">WIFIGATE comunică direct cu dispozitivul instalat, astfel că la punctul de acces nu este nevoie de cartelă SIM, abonament de internet sau router WiFi extern.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Cu excepția planului WIFIGATE Manager, care are nevoie de Wi-Fi.</p>
-          <a class="feature-card__more" href="/ro/no-sim-no-router/" aria-label="Fără SIM, fără router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Fără card SIM, fără router extern</h3>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">Telefonul se conectează direct la controler, așa că la intrare nu este nevoie de card SIM, de abonament de date mobile sau de router Wi-Fi.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* Excepție face WIFIGATE Manager, care necesită o conexiune Wi-Fi.</p>
+          <a class="feature-card__more" href="/ro/no-sim-no-router/" aria-label="Fără card SIM, fără router extern"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Stabilitate</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Conexiunea directă cu dispozitivul răspunde instantaneu, la fel de rapid de fiecare dată, fără întârzierile unui server la distanță și fără să depindă de rețele aglomerate sau de semnal slab.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Deschideți, iar răspunsul este instantaneu. Fără întârzierile unui server aflat la distanță și fără să depindeți de semnal sau de cât de aglomerată este rețeaua.</p>
           <a class="feature-card__more" href="/ro/stability/" aria-label="Stabilitate"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
@@ -530,23 +530,23 @@
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Invitație rapidă pentru oaspeți</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Trimiteți în câteva secunde unui curier sau unui oaspete o invitație securizată cu indicații de sosire, astfel încât vizitatorii să intre fără apeluri, telecomenzi împrumutate sau coordonare manuală.</p>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Invitați un oaspete dintr-o atingere. Oaspetele sau curierul primește o invitație de acces securizată, cu indicații de orientare, și intră fără să aștepte.</p>
           <a class="feature-card__more" href="/ro/quick-guest-invite/" aria-label="Invitație rapidă pentru oaspeți"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Istoric de acces</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Consultați activitatea de acces recentă și aveți o imagine clară asupra utilizării porții și a celor care au intrat.</p>
-          <a class="feature-card__more" href="/ro/access-history/" aria-label="Istoric de acces"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Istoricul deschiderilor</h3>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Vedeți cele mai recente deschideri: cine a deschis, când și de pe ce dispozitiv.</p>
+          <a class="feature-card__more" href="/ro/access-history/" aria-label="Istoricul deschiderilor"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Deschidere automată</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Permiteți utilizatorilor autorizați să deschidă automat poarta la sosire, pentru o intrare fluidă, comodă și fără atingere.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Permiteți utilizatorilor autorizați să deschidă automat intrarea la sosire, pentru un acces fluid și comod, fără să atingă nimic.</p>
           <a class="feature-card__more" href="/ro/auto-open/" aria-label="Deschidere automată"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -561,9 +561,9 @@
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Învățare digitală a telecomenzilor RF</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Configurați și gestionați telecomenzile RF din platformă, fără procese anevoioase de programare manuală.</p>
-          <a class="feature-card__more" href="/ro/rf-remote-pairing/" aria-label="Învățare digitală a telecomenzilor RF"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Asociere digitală a telecomenzii</h3>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Configurați telecomanda direct din aplicație, dintr-o atingere.</p>
+          <a class="feature-card__more" href="/ro/rf-remote-pairing/" aria-label="Asociere digitală a telecomenzii"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
             <figure class="feature-card__media">
@@ -586,18 +586,18 @@
     </section><section id="private-access" class="security-statement security-statement--media" aria-labelledby="private-access-title">
       <div class="container security-statement__inner js-reveal">
         <p class="security-statement__eyebrow" dir="ltr">Acces privat</p>
-        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Clădirile și casele private nu sunt spații publice.</h2>
+        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Blocurile și casele particulare nu sunt spații publice.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Nu mai împărțiți coduri permanente de interfon. Trimiteți dintr-o atingere o permisiune de acces limitată în timp, cu indicații de sosire, și reduceți intrările neautorizate și riscul de furt.</p>
+          <p dir="ltr">În loc să dați mai departe un cod de interfon permanent, cu WIFIGATE trimiteți dintr-o atingere o permisiune de acces limitată în timp, cu indicații de orientare. Astfel reduceți intrările neautorizate și riscul de furt.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Un curier urmează un traseu albastru punctat spre intrarea unui bloc de locuințe, în timp ce un locatar ține în mână aplicația WIFIGATE, care afișează o permisiune de acces pentru oaspeți limitată în timp." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Un curier urmează un traseu albastru punctat spre intrarea unui bloc de locuințe, în timp ce un locatar ține în mână telefonul cu aplicația WIFIGATE, care afișează o permisiune de acces pentru oaspeți limitată în timp." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Potrivit pentru orice intrare</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Un singur sistem.<br>Pentru fiecare intrare.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Deschideți aplicația, acordați acces celor care au nevoie și decideți când expiră.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">WIFIGATE se potrivește celor mai diverse locuri și utilizări</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Local sau în cloud.<br>Alegerea vă aparține.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE funcționează local, direct din aplicație și fără servicii cloud. Planurile cu abonament adaugă extensii cloud pentru afacerile care au nevoie de mai mult. Alegerea vă aparține, în funcție de nevoi.</p>
+          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE funcționează local, direct din aplicație și fără servicii cloud. Planurile cu abonament adaugă funcții în cloud pentru afacerile care au nevoie de mai mult.<br>Alegerea vă aparține, în funcție de nevoi.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -642,7 +642,7 @@
             <span class="business-plan__number" aria-hidden="true">01</span>
             <h3 class="business-plan__name" dir="ltr">WIFIGATE Manager</h3>
             <p class="business-plan__tagline" dir="ltr">Toate sistemele dumneavoastră, de oriunde din lume.</p>
-            <p class="business-plan__text" dir="ltr">Toate controlerele, utilizatorii și permisiunile organizației într-un singur panou de control în browser.</p>
+            <p class="business-plan__text" dir="ltr">Toate controlerele, toți utilizatorii și toate permisiunile organizației, într-un singur panou de control, în browser.</p>
             <ul class="business-plan__audiences" aria-label="Pentru" dir="ltr"><li>Clădiri rezidențiale</li>
 <li>Birouri</li>
 <li>Baze sportive</li>
@@ -677,17 +677,17 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Vizualizarea istoricului de acces</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Consultarea jurnalului de acces</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">În curând</p>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">04</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Deschiderea unui punct de acces</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Deschiderea unei intrări</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">În curând</p>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">05</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.learnRfRemote" dir="ltr">Învățarea unei telecomenzi RF</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.learnRfRemote" dir="ltr">Asocierea unei telecomenzi RF</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">În curând</p>
             </article>
             <article class="tutorial-card">
@@ -701,33 +701,32 @@
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">O atingere. Tot ce le trebuie oaspeților.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Nu mai repetați indicațiile de sosire.
-Trimiteți o singură invitație,<br>cu toate detaliile.</h2>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">O singură invitație,<br>cu toate detaliile.
+Fără să explicați de fiecare dată cum se ajunge.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Cu WIFIGATE trimiteți dintr-o atingere indicațiile de sosire, adresa,
-etajul, numărul apartamentului, alte detalii și permisiunea de acces limitată în timp.</p>
+          <p dir="ltr">Cu WIFIGATE, oaspeții primesc într-o singură invitație indicațiile de orientare, adresa, etajul, numărul apartamentului, alte detalii și permisiunea de acces limitată în timp.</p>
         </div>
         <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Un traseu albastru punctat duce de pe stradă până la un marcaj de locație la intrarea unui bloc de locuințe." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Tot ce trebuie să știți despre o poartă WiFi</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Acces cu poartă WiFi,<br>fără semne de întrebare.</h2>
+          <p class="section__eyebrow" dir="ltr">Tot ce trebuie să știți despre WIFIGATE</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Întrebări și răspunsuri</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">Ce este un sistem de control al accesului pentru poartă WiFi?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Un sistem de control al accesului pentru poartă WiFi permite utilizatorilor autorizați să deschidă din telefon porți, uși, bariere de parcare, uși de garaj și rulouri electrice. WIFIGATE reunește toate aceste puncte de acces într-o singură platformă securizată.</p></div>
+            <summary dir="ltr">Ce este sistemul WIFIGATE?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Cu WIFIGATE, utilizatorii autorizați deschid de pe telefon porți, uși, bariere de parcare, uși de garaj și rulouri electrice. WIFIGATE reunește toate aceste intrări într-o singură platformă securizată.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">WIFIGATE are nevoie de cartelă SIM sau de router WiFi extern?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nu. WIFIGATE comunică direct cu dispozitivul instalat, astfel că la punctul de acces nu este nevoie de cartelă SIM, abonament de internet sau router WiFi extern.</p><p class="seo-faq__note" dir="ltr">* Cu excepția planului WIFIGATE Manager, care are nevoie de Wi-Fi.</p></div>
+            <summary dir="ltr">WIFIGATE are nevoie de card SIM sau de un router Wi-Fi extern?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Nu. Telefonul se conectează direct la controler, așa că la intrare nu este nevoie de card SIM, de abonament de date mobile sau de router Wi-Fi.</p><p class="seo-faq__note" dir="ltr">* Excepție face WIFIGATE Manager, care necesită o conexiune Wi-Fi.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">WIFIGATE necesită abonament lunar?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție sunt planurile WIFIGATE For Business, care necesită abonament.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Nu. Plătiți o singură dată pentru dispozitivul WIFIGATE, fără abonament lunar, reînnoiri periodice sau taxe recurente de platformă. Singura excepție o reprezintă planurile WIFIGATE For Business, care necesită abonament.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">WIFIGATE poate oferi acces temporar oaspeților?</summary>
@@ -738,7 +737,7 @@ etajul, numărul apartamentului, alte detalii și permisiunea de acces limitată
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">De ce WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Experiență IoT globală,<br>la fiecare punct de acces.</h2>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Experiență globală în IoT,<br>la fiecare intrare.</h2>
         <div class="security-statement__copy"><p dir="ltr">Echipa noastră are o experiență bogată în dezvoltarea și implementarea sistemelor IoT în întreaga lume. Folosim această expertiză pentru ca WIFIGATE să fie sigur, fiabil și simplu de instalat, administrat și folosit.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
@@ -778,28 +777,27 @@ etajul, numărul apartamentului, alte detalii și permisiunea de acces limitată
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Prezentarea sistemului WIFIGATE: dispozitivul, aplicația mobilă și placa de control cu borne cu șurub, USB Type-C și intrare de 12-24V, Wi-Fi 6, Bluetooth LE și receptor de 433,92MHz, alături de funcțiile platformei - invitații nelimitate pentru oaspeți, API automat pentru invitațiile oaspeților, fără SIM sau router, stabilitate, invitație rapidă pentru oaspeți, istoric de acces, deschidere automată, până la 50 de evenimente, învățarea digitală a telecomenzilor RF, securitate și confidențialitate și fără taxe de abonament." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Prezentarea sistemului WIFIGATE: dispozitivul, aplicația mobilă și placa de control cu borne cu șurub, USB Type-C și intrare de 12-24V, Wi-Fi 6, Bluetooth LE și receptor de 433.92MHz, alături de funcțiile platformei: invitații nelimitate pentru oaspeți, API automat pentru invitarea oaspeților, fără SIM sau router, stabilitate, invitație rapidă pentru oaspeți, istoricul deschiderilor, deschidere automată, până la 50 de evenimente, asociere digitală a telecomenzii, securitate și confidențialitate și fără taxe de abonament." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
           <p class="section__eyebrow" dir="ltr">Să discutăm</p>
           <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Simplificați fiecare sosire.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Spuneți-ne ce doriți să deschideți: o poartă, o ușă, un rulou electric...
-Echipa noastră vă ajută să găsiți soluția potrivită.</p>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Echipa noastră vă poate ajuta să găsiți soluția potrivită.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="6"></circle><path d="M21 31c0-12 22-12 22 0M32 34v9M17 43h30M17 43v5m30-5v5"></path><circle cx="17" cy="53" r="4"></circle><circle cx="47" cy="53" r="4"></circle></svg></div>
             <h3 class="contact-option-card__title" data-i18n="contact.distributorTitle" dir="ltr">Program pentru distribuitori</h3>
-            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">Dumneavoastră cunoașteți piața și clienții, noi aducem produsul, instruirea și suportul.</p>
+            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">Dumneavoastră cunoașteți piața și clienții, noi aducem produsul, instruirea și asistența.</p>
             <a class="contact-option-card__button contact-option-card__button--muted" href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer" data-i18n="contact.distributorButton" dir="ltr">Deveniți distribuitor</a>
           </article>
           <!-- Support uses the existing native mail route rather than a replacement form. -->
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="5"></rect><path d="m10 19 22 17 22-17M10 47l14-13m30 13L40 34"></path></svg></div>
-            <h3 class="contact-option-card__title" data-i18n="contact.supportTitle" dir="ltr">Suport pentru produs</h3>
+            <h3 class="contact-option-card__title" data-i18n="contact.supportTitle" dir="ltr">Asistență pentru produs</h3>
             <p class="contact-option-card__text" data-i18n="contact.supportText" dir="ltr">Primiți ajutor practic de la o echipă care cunoaște produsul și vă înțelege instalația.</p>
             <a class="contact-option-card__email" href="mailto:support@wifigate.io"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
               support@wifigate.io
@@ -826,7 +824,7 @@ Echipa noastră vă ajută să găsiți soluția potrivită.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">O singură aplicație. Pentru toate intrările.<br>Sigură, criptată și vă protejează confidențialitatea.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">O singură aplicație. Pentru toate intrările.<br>Sigură și criptată, vă protejează confidențialitatea.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
@@ -835,7 +833,7 @@ Echipa noastră vă ajută să găsiți soluția potrivită.</p>
           <a dir="ltr" data-i18n="footer.terms" class="site-footer__link" href="/ro/terms-and-conditions/">Termeni și condiții</a>
           <a dir="ltr" data-i18n="footer.privacy" class="site-footer__link" href="/ro/privacy-policy/">Politica de confidențialitate</a>
           <a dir="ltr" data-i18n="footer.cookies" class="site-footer__link" href="/ro/cookies/">Cookie-uri</a>
-          <button data-cookie-settings="" type="button" class="site-footer__link cookie-settings-trigger" aria-label="Setări cookie" dir="ltr">Setări cookie</button>
+          <button data-cookie-settings="" type="button" class="site-footer__link cookie-settings-trigger" aria-label="Setări pentru cookie-uri" dir="ltr">Setări pentru cookie-uri</button>
           <a dir="ltr" class="site-footer__link" href="/ro/accessibility/">Declarație de accesibilitate</a>
         </div>
       </nav>
@@ -993,4 +991,4 @@ Echipa noastră vă ajută să găsiți soluția potrivită.</p>
   </div>
 
 
-<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"ro":{"title":"Confidențialitate și preferințe cookie","description":"Folosim cookie-uri necesare pentru funcționarea site-ului. Cu acordul dumneavoastră, folosim și Google Analytics pentru a înțelege cum este utilizat site-ul și pentru a-l îmbunătăți. Puteți schimba alegerea în orice moment.","privacy":"Politica de confidențialitate","cookies":"Politica de cookie-uri","settings":"Setări","accept":"Acceptați toate","reject":"Respingeți toate","save":"Salvați alegerea","necessary":"Cookie-uri necesare","necessaryHelp":"Necesare pentru funcționarea site-ului și pentru păstrarea preferințelor dumneavoastră. Întotdeauna active.","alwaysOn":"Întotdeauna activ","analytics":"Cookie-uri de analiză","analyticsHelp":"Google Analytics măsoară utilizarea site-ului numai dacă vă dați acordul.","reopen":"Setări cookie","close":"Închideți setările","banner":"Folosim cookie-uri pentru a analiza traficul site-ului cu Google Analytics. Măsurarea funcționează numai cu acordul dumneavoastră. Mai multe informații:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"ro":{"title":"Preferințe privind confidențialitatea și cookie-urile","description":"Folosim cookie-uri necesare pentru funcționarea site-ului. Cu acordul dumneavoastră, folosim și Google Analytics pentru a înțelege cum este utilizat site-ul și pentru a-l îmbunătăți. Puteți schimba alegerea în orice moment.","privacy":"Politica de confidențialitate","cookies":"Politica de cookie-uri","settings":"Setări","accept":"Acceptați toate","reject":"Respingeți toate","save":"Salvați alegerea","necessary":"Cookie-uri necesare","necessaryHelp":"Necesare pentru funcționarea site-ului și pentru păstrarea preferințelor dumneavoastră. Întotdeauna active.","alwaysOn":"Întotdeauna active","analytics":"Cookie-uri de analiză","analyticsHelp":"Google Analytics măsoară utilizarea site-ului numai dacă vă dați acordul.","reopen":"Setări pentru cookie-uri","close":"Închideți setările","banner":"Folosim cookie-uri pentru a analiza traficul site-ului cu Google Analytics. Măsurarea se face numai cu acordul dumneavoastră. Mai multe informații:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

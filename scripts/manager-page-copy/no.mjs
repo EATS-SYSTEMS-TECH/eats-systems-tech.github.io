@@ -1,77 +1,77 @@
 // WIFIGATE Manager marketing copy (no).
 export default {
-  "metaTitle": "Enkel tilgang for alle bygningene dine | WIFIGATE Manager",
-  "metaDescription": "Gi innbyggerne automatisk adgang og send gjestene tilgangslenker i stedet for å dele en intercom-kode. Administrer hver bygning fra ett dashbord. $1.90 per system per måned.",
+  "metaTitle": "Smidig inn i alle byggene dine | WIFIGATE Manager",
+  "metaDescription": "Automatisk åpning for beboere, gjestelenker i stedet for dørkode. Alle bygg i ett kontrollpanel. For vedlikeholdsselskaper, borettslag og sameier. $1.90/system/mnd.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Automatisk inngang for alle beboere, på tvers av alle bygningene dine",
-      "lead": "WIFIGATE Manager gir eiendomsforvaltere og beboerforeninger ett sted å administrere hver bygningsinngang. Beboere kommer inn uten å stoppe, og gjestene får en midlertidig tilgangslenke med ett trykk i stedet for intercom-koden.",
+      "title": "Alle beboere kommer smidig og automatisk inn, i alle byggene dine",
+      "lead": "Med WIFIGATE Manager kan vedlikeholdsselskaper, borettslag og sameier administrere inngangene til alle byggene fra ett sted. Beboerne kommer rett inn uten å bli stående ved inngangen, og gjester får midlertidig tilgang med ett trykk i stedet for dørkoden.",
       "ctaPrimary": "Snakk med oss",
-      "note": "For vedlikeholdsselskaper, eiendomsforvaltere og beboerforeninger."
+      "note": "For vedlikeholdsselskaper, forvaltningsselskaper, borettslag og sameier."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Automatisk åpen",
-        "title": "Inngangen åpner når beboerne kommer",
-        "text": "Døren eller porten åpnes automatisk. Telefonen blir værende i lommen, uten fjernkontroll eller kode å strekke seg etter.",
-        "link": "Utforsk Auto Open"
+        "eyebrow": "Auto Open",
+        "title": "Du kommer frem, og inngangen åpnes",
+        "text": "Når beboerne kommer frem, åpnes døren eller porten automatisk. Telefonen blir liggende i lomma, uten fjernkontroll og uten kode.",
+        "link": "Les om automatisk åpning"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Gjesteinvitasjoner",
-        "title": "Oppbevar intercom-koden hos beboerne",
+        "eyebrow": "Gjesteinvitasjon",
+        "title": "Dørkoden blir hos beboerne",
         "points": [
-          "Send kurerer og gjester en lenke med ett trykk, for eksempel på WhatsApp",
-          "Linken inkluderer midlertidig adkomst, veibeskrivelse og byggets plassering",
-          "Tilgangen utløper automatisk: raske invitasjoner til bud varer fra 15 minutter til 24 timer",
-          "Det er ikke nødvendig å gi koden videre til bud, gjester eller tjenesteleverandører"
+          "Bud og gjester får en lenke med ett trykk, for eksempel på WhatsApp",
+          "Lenken gir midlertidig tilgang og inneholder veibeskrivelse og byggets plassering",
+          "Tilgangen utløper av seg selv: En hurtiginvitasjon til et bud varer fra 15 minutter til 24 timer",
+          "Koden går ikke lenger på rundgang mellom bud, gjester og servicefolk"
         ],
-        "link": "Utforsk gjesteinvitasjoner"
+        "link": "Les om gjesteinvitasjoner"
       },
       {
         "page": "login",
-        "eyebrow": "Rett frem styring",
-        "title": "Alle bygningene dine på ett dashbord",
+        "eyebrow": "Enkel og praktisk administrasjon",
+        "title": "Alle byggene i ett kontrollpanel",
         "points": [
-          "Administrer brukere, gjester, planlagte hendelser og tilgangshistorikk på ett sted",
-          "Bruk det samme klare, pålitelige grensesnittet på tvers av alle bygningene dine",
-          "Administrer tilgang sikkert"
+          "Brukere, gjester, planlagte hendelser og adgangshistorikk, alt på ett sted",
+          "Et enkelt og oversiktlig grensesnitt som fungerer stabilt i alle byggene dine",
+          "Sikker administrasjon"
         ],
-        "link": "Åpne dashbordet"
+        "link": "Til kontrollpanelet"
       }
     ],
     "pricing": {
-      "eyebrow": "Prissetting",
-      "title": "Én pris per inngang, på tvers av alle bygningene dine",
-      "subtitle": "WIFIGATE-kontrolleren fungerer fullt ut uten abonnement. Du trenger kun et abonnement for systemer du legger til WIFIGATE Manager.",
-      "badge": "En enkel pris",
+      "eyebrow": "Priser",
+      "title": "Én pris per inngang, i alle byggene",
+      "subtitle": "WIFIGATE-kontrolleren fungerer fullt ut også uten abonnement. Du trenger bare abonnement for systemene du legger til i WIFIGATE Manager.",
+      "badge": "Én enkel pris",
       "systemsName": "Systemer",
       "systemsPer": "per system per måned*",
-      "systemsRange": "Administrer lobbydører, parkeringsporter og elektriske persienner på ett sted.",
+      "systemsRange": "Inngangsdør, port til parkeringen eller elektrisk rullegitter: Alle systemene administreres på ett sted.",
       "systemsDesc": null,
-      "systemsF1": "Månedlig prising basert på antall systemer",
+      "systemsF1": "Månedspris etter antall systemer",
       "systemsF2": null,
-      "systemsF3": "Hvis du legger til et system midt i måneden, betaler du kun for dagene det ble koblet til",
-      "systemsF4": "Ingen minste abonnementsperiode",
-      "systemsFootnote": "* Månedlig minimum: $1.90, selv når ingen systemer er koblet under Mine systemer.",
+      "systemsF3": "Legger du til et system midt i måneden, betaler du etter antall dager",
+      "systemsF4": "Ingen bindingstid",
+      "systemsFootnote": "* Minstebeløp per måned: $1.90, også uten tilkoblede systemer under «Mine systemer».",
       "organizationsName": "Organisasjoner",
-      "organizationsPer": "per tilleggsorganisasjon per måned",
-      "organizationsRange": "Administrere flere bygninger? Grupper dem etter område eller klient, med separate administratorer som ikke har tilgang til hverandres organisasjoner.",
+      "organizationsPer": "per ekstra organisasjon per måned",
+      "organizationsRange": "Administrerer du mange bygg? Del dem inn i organisasjoner etter område eller kunde. Hver organisasjon får sine egne administratorer, uten tilgang til de andre.",
       "organizationsDesc": null,
-      "organizationsF1": "3 gratis organisasjoner i hver konto",
+      "organizationsF1": "De 3 første organisasjonene er gratis i hver konto",
       "organizationsF2": "$1 per måned for hver ekstra organisasjon",
       "organizationsF3": null,
-      "organizationsF4": "Én konto, én månedlig faktura",
+      "organizationsF4": "Én konto, én faktura i måneden",
       "planCta": "Snakk med oss",
-      "note": "Prisene er i amerikanske dollar (USD), før mva. Minimum for et aktivt abonnement er $1.90 per måned, selv uten tilkoblet system. Én belastning ved starten av hver måned dekker forrige måned, beregnet etter dag."
+      "note": "Prisene er i amerikanske dollar (USD), ekskl. mva. Et aktivt abonnement koster minst $1.90 per måned, også uten tilkoblede systemer. Du belastes én gang i begynnelsen av hver måned for måneden før, beregnet etter antall dager."
     },
     "hierarchy": {
-      "eyebrow": "Et eksempel på organisasjoner og systemer",
-      "subtitle": "Her er hvordan et eiendomsforvaltningsselskap kan organisere sine bygninger og parkeringsbarrierer i to byer:\nHver by er en egen organisasjon med sine egne administratorer.",
+      "eyebrow": "Eksempel på organisasjoner og systemer",
+      "subtitle": "Slik kan kontoen til et forvaltningsselskap med bygg og parkeringsbommer i to byer se ut:\nHver by er en organisasjon med egne administratorer.",
       "account": {
-        "name": "Din konto",
+        "name": "Kontoen din",
         "product": "WIFIGATE Manager",
         "count": "17 systemer"
       },
@@ -80,7 +80,7 @@ export default {
           "kind": "organization",
           "name": "By 1",
           "tag": "Organisasjon",
-          "admins": "By 1 administratorer",
+          "admins": "Administratorer for By 1",
           "count": "12 systemer",
           "systems": "bbbgbbbgbbbg"
         },
@@ -88,116 +88,116 @@ export default {
           "kind": "organization",
           "name": "By 2",
           "tag": "Organisasjon",
-          "admins": "By 2 administratorer",
+          "admins": "Administratorer for By 2",
           "count": "2 systemer",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Ingen organisasjon",
-          "tag": "Systemene mine",
-          "scope": "Administrert direkte av deg",
+          "name": "Uten organisasjon",
+          "tag": "Mine systemer",
+          "scope": "Administreres direkte av deg",
           "count": "3 systemer",
           "systems": "bbg"
         }
       ],
       "legend": {
-        "building": "Bygningsinngang",
-        "barrier": "Parkeringsbarriere"
+        "building": "Inngang til bygg",
+        "barrier": "Parkeringsbom"
       }
     },
     "calculator": {
-      "heading": "WIFIGATE Manager priskalkulator",
-      "lead": "Velg hvor mange systemer og organisasjoner du har for å se den månedlige prisen.",
+      "heading": "Priskalkulator for WIFIGATE Manager",
+      "lead": "Velg hvor mange systemer og organisasjoner du har, og se månedsprisen med en gang.",
       "systems": "Antall systemer",
       "organizations": "Antall organisasjoner",
-      "organizationsNote": "De første 3 organisasjonene er gratis",
-      "per": "per måned, før mva",
+      "organizationsNote": "De 3 første organisasjonene er gratis",
+      "per": "per måned, ekskl. mva.",
       "systemsLine": "{n} systemer × $1.90",
-      "minimumLine": "Månedlig minimum: $1.90",
-      "freeOrganizations": "Organisasjoner inkludert uten kostnad",
-      "paidOrganizations": "{n} tilleggsorganisasjoner × $1",
+      "minimumLine": "Minstebeløp per måned: $1.90",
+      "freeOrganizations": "Organisasjoner inkludert gratis",
+      "paidOrganizations": "{n} ekstra organisasjoner × $1",
       "cta": "Snakk med oss"
     },
     "steps": {
-      "eyebrow": "Hvordan det fungerer",
-      "title": "Tre trinn for hver bygning",
-      "subtitle": "Start med én bygning, og legg deretter til resten på samme måte.",
-      "s1t": "Installer en kontroller ved inngangen",
-      "s1x": "Installer en WIFIGATE-kontroller ved hver bygnings port, dør eller barriere og koble den til Wi-Fi.",
-      "s2t": "Legg til bygningene på dashbordet ditt",
-      "s2x": "Eksporter hvert system fra appen til [[dashbordet på WIFIGATE-nettstedet]].",
-      "s3t": "Legg til beboere",
-      "s3x": "Velg hvem som kan bruke Auto Open og hvem som kan invitere gjester. Angi planlagte hendelser og administrer tillatelser, historikk og ekstern åpning fra en nettleser."
+      "eyebrow": "Slik fungerer det",
+      "title": "Tre steg for hvert bygg",
+      "subtitle": "Start med ett bygg, og legg til resten på samme måte.",
+      "s1t": "Monter en kontroller ved inngangen",
+      "s1x": "Monter en WIFIGATE-kontroller ved porten, døren eller bommen til hvert bygg, og koble den til Wi-Fi.",
+      "s2t": "Legg byggene til i kontrollpanelet",
+      "s2x": "Eksporter hvert system fra appen til [[kontrollpanelet på WIFIGATE-nettstedet]].",
+      "s3t": "Legg til beboerne",
+      "s3x": "Legg til beboere, og velg hvem som får automatisk åpning, og hvem som kan invitere gjester. Sett opp planlagte hendelser, og administrer tilganger, historikk og fjernåpning fra en hvilken som helst nettleser."
     },
     "benefits": {
-      "eyebrow": "Hvorfor vedlikeholdsselskaper velger WIFIGATE Manager",
-      "title": "Enkelt å komme inn i hver bygning",
-      "subtitle": "Alt teamet ditt trenger for å gjøre det enklere for beboere i alle bygningene dine.",
-      "b1t": "Alle bygningene dine på ett sted",
-      "b1x": "Se hver bygning med et øyeblikk fra ett dashbord.",
-      "b2t": "Når en beboer flytter ut, fjern adgangen",
-      "b2x": "Gi eller tilbakekall tilgang for beboere og tjenesteleverandører på sekunder, uten å endre koden for hele bygget.",
-      "b3t": "Vet hvem som kom inn og når",
-      "b3x": "Hver bygning har en full tilgangshistorikk, som hjelper deg med å undersøke hendelser og klager.",
-      "b4t": "La hver bygning administrere tilgangen uten å gi opp kontrollen",
-      "b4x": "Utnevne administratorer for hver bygning, for eksempel medlemmer av dens beboerforening. De ser bare bygningen sin, ikke faktureringsdetaljer.",
-      "b5t": "Fungerer uten internett på stedet",
-      "b5x": "Telefoner åpner inngangen over Bluetooth, selv når bygningen ikke har internettforbindelse.",
-      "b6t": "Fungerer med ditt eksisterende utstyr",
-      "b6x": "Koble en WIFIGATE-kontroller til eksisterende porter, inngangsdører, parkeringsbarrierer eller skodder. Det fungerer sammen med ditt eksisterende intercom eller tilgangskontrollsystem."
+      "eyebrow": "Derfor velger vedlikeholdsselskaper WIFIGATE Manager",
+      "title": "Smidig inn. I hvert bygg.",
+      "subtitle": "Alt et vedlikeholdsselskap trenger for at beboerne skal komme smidig inn i alle byggene.",
+      "b1t": "Alle byggene på ett sted",
+      "b1x": "Alle byggene dine ligger i ett kontrollpanel, så du ser dem alle med ett blikk.",
+      "b2t": "Har en beboer flyttet? Fjern tilgangen",
+      "b2x": "Legg til og fjern beboere, leverandører og servicefolk på sekunder, uten å bytte kode for hele bygget.",
+      "b3t": "Vit hvem som kom inn, og når",
+      "b3x": "Fullstendig adgangshistorikk for hvert bygg, nyttig når du skal undersøke klager og hendelser.",
+      "b4t": "Styret administrerer, du har kontrollen",
+      "b4x": "Du kan gi hvert bygg egne administratorer, for eksempel styret i borettslaget eller sameiet. De ser bare sitt eget bygg, ikke faktureringsopplysningene.",
+      "b5t": "Fungerer også uten internett",
+      "b5x": "Åpning med telefonen ved inngangen går via Bluetooth, også når det ikke er internett i bygget.",
+      "b6t": "Fungerer med utstyret du har",
+      "b6x": "WIFIGATE-kontrolleren kobles til eksisterende porter, inngangsdører, parkeringsbommer og rullegitter, og fungerer side om side med porttelefonen eller adgangskontrollsystemet som allerede er installert."
     },
     "faq": {
-      "q1": "Hvordan får en beboer Auto Open?",
-      "a1": "En bygningsadministrator kan aktivere Auto Open for en beboer når de inviterer dem.",
+      "q1": "Hvordan får en beboer automatisk åpning?",
+      "a1": "Byggets administrator godkjenner automatisk åpning for beboeren når invitasjonen sendes.",
       "q2": "Hvem kan sende gjesteinvitasjoner?",
-      "a2": "Administratorer og beboere en administrator har autorisert til å invitere gjester\nEn rask invitasjon til en kurer varer fra 15 minutter til 24 timer\nBeboere kan trekke tilbake invitasjoner de har sendt; administratorer kan trekke tilbake enhver invitasjon",
-      "q3": "Trenger en gjest å installere appen?",
-      "a3": "Ja. Gjester installerer WIFIGATE-appen, åpner linken de har mottatt og bruker telefonen for å åpne inngangen når de ankommer.",
-      "q4": "Hvilke systemer kan jeg administrere?",
-      "a4": "Gate-, dobbeltkontroll- og elektriske lukkersystemer, og grupper av disse systemene. Du kan betjene en elektrisk lukker kun fra appen mens du står ved siden av den.",
-      "q5": "Kan jeg administrere flere bygninger eller kunder?",
-      "a5": "Ja. Hvert område eller klient kan ha sin egen organisasjon og administratorer. De første 3 organisasjonene er gratis, og hver ekstra organisasjon koster $1 per måned.",
-      "q6": "Hvor mange bygninger kan en organisasjon ha?",
-      "a6": "Det er ingen grense for antall bygninger i en organisasjon. Du kan legge til systemer når som helst.",
-      "q7": "Hva kan en bygnings administratorer se?",
-      "a7": "Organisasjonsadministratorer kan bare administrere systemer i sin egen organisasjon.\n\nDe kan ikke se andre organisasjoner, dine personlige systemer eller faktureringsdetaljene dine.",
-      "q8": "Hva skjer hvis inngangen ikke har internettforbindelse?",
-      "a8": "Åpning fra telefonen ved inngangen fungerer over Bluetooth og er ikke avhengig av internettilgang, tjenesten eller et abonnement.",
-      "q9": "Er kommandoer sikre?",
-      "a9": "Data og kommandoer går over krypterte forbindelser mellom dashbordet, våre servere og kontrolleren. Logg på dashbordet med Google eller Apple og en bekreftelseskode.",
-      "q10": "Hvordan beregnes den månedlige kostnaden?",
-      "a10": "$1.90 per system per måned\nHvis du legger til eller fjerner et system midt i måneden, betaler du kun for dagene det var på dashbordet\nÉn belastning ved starten av hver måned dekker forrige måned\nPrisene er i amerikanske dollar, før mva",
-      "q11": "Er det et minimumsgebyr?",
-      "a11": "Ja. For et aktivt abonnement er minimum $1.90 per måned, prisen på ett system, selv når ingen system er koblet til. Selve WIFIGATE-kontrolleren trenger aldri et abonnement."
+      "a2": "Administratorer, og beboere som har fått tillatelse av administratoren\nEn hurtiginvitasjon til et bud varer fra 15 minutter til 24 timer\nBeboere kan trekke tilbake invitasjonene de har sendt, og administratoren kan trekke tilbake alle invitasjoner",
+      "q3": "Må gjesten installere en app?",
+      "a3": "Ja, WIFIGATE-appen. Gjesten trykker på lenken i invitasjonen og åpner inngangen med telefonen ved ankomst.",
+      "q4": "Hvilke systemer kan administreres?",
+      "a4": "Systemer av typen Gate, Dual Control og elektrisk rullegitter, og grupper av disse. Elektriske rullegitter kan bare betjenes fra appen, ved siden av rullegitteret.",
+      "q5": "Kan jeg administrere flere bygg eller kunder?",
+      "a5": "Ja. Hvert område eller hver kunde kan være en egen organisasjon med egne administratorer. 3 organisasjoner er gratis, og hver ekstra organisasjon koster $1 per måned.",
+      "q6": "Hvor mange bygg kan en organisasjon ha?",
+      "a6": "Det er ingen grense. En organisasjon kan ha så mange bygg du vil, og du kan legge til systemer når som helst.",
+      "q7": "Hva ser styret?",
+      "a7": "Administratorene i en organisasjon styrer bare systemene i sin egen organisasjon.\n\nDe ser verken andre organisasjoner, dine private systemer eller faktureringsopplysningene.",
+      "q8": "Hva skjer når det ikke er internett ved inngangen?",
+      "a8": "Åpning med telefonen ved inngangen går via Bluetooth og er ikke avhengig av internett, tjenesten eller abonnementet.",
+      "q9": "Er kommandoene sikret?",
+      "a9": "Data og kommandoer går over krypterte forbindelser mellom kontrollpanelet, serverne våre og kontrolleren. Du logger inn i kontrollpanelet med Google eller Apple, pluss en bekreftelseskode.",
+      "q10": "Hvordan beregnes månedsbeløpet?",
+      "a10": "$1.90 per måned for hvert system\nLegger du til eller fjerner et system midt i måneden, betaler du bare for dagene det lå i kontrollpanelet\nDu belastes én gang i begynnelsen av hver måned for måneden før\nPrisene er i amerikanske dollar, ekskl. mva.",
+      "q11": "Er det et minstebeløp?",
+      "a11": "Ja. Et aktivt abonnement koster minst $1.90 per måned, prisen for ett system, også uten tilkoblede systemer. Selve WIFIGATE-kontrolleren trenger aldri abonnement."
     },
     "cta": {
-      "title": "Gjør hverdagen enklere for beboerne dine",
-      "text": "Fortell oss hvor mange bygninger du administrerer, så hjelper vi deg i gang.",
+      "title": "La beboerne merke forskjellen ved inngangen hver dag",
+      "text": "Fortell oss hvor mange bygg du administrerer, så planlegger vi oppstarten sammen med deg.",
       "button": "Snakk med oss"
     },
     "audience": {
       "label": "Laget for:",
-      "residential": "Boligbygg",
+      "residential": "Boligblokker",
       "offices": "Kontorer",
       "sports": "Idrettsanlegg",
       "parking": "Parkeringsanlegg"
     },
     "secure": {
       "eyebrow": "Sikkerhet",
-      "title": "Kontroll i stor skala, trygt",
+      "title": "Trygg kontroll i stor skala",
       "subtitle": "Utviklet for organisasjoner som administrerer mange innganger.",
       "i1t": "Kryptert kommunikasjon",
-      "i1x": "Kommandoer og tillatelser sendes over en kryptert forbindelse som er laget for å beskytte tilgangsdetaljer underveis.",
-      "i2t": "Åpning på stedet fungerer fortsatt",
-      "i2x": "Åpning fra mobilen ved inngangen fortsetter å fungere lokalt, selv uten internettforbindelse.",
+      "i1x": "Kommandoer og tilganger sendes over en kryptert forbindelse, som skal beskytte tilgangsopplysningene underveis.",
+      "i2t": "Du kan fortsatt åpne ved inngangen",
+      "i2x": "Åpning med telefonen ved inngangen fortsetter å fungere lokalt, også uten internettforbindelse.",
       "i3t": "Roller for hvert team",
-      "i3x": "Administratorene i hver organisasjon administrerer bare systemene de har ansvar for."
+      "i3x": "Administratorene i hver organisasjon styrer bare systemene de selv har ansvar for."
     },
     "shop": {
       "title": "Alt starter med en WIFIGATE-kontroller",
-      "text": "Hvert system i dashbordet ditt er en WIFIGATE-kontroller som er installert ved inngangen. Velg riktig kontroller for porten, døren eller rullesjalusien din i nettbutikken.",
-      "button": "Gå til nettbutikken"
+      "text": "Hvert system i kontrollpanelet er en WIFIGATE-kontroller som er montert ved inngangen. Gå til butikken, og velg kontrolleren som passer til porten, døren eller rullegitteret ditt.",
+      "button": "Til butikken"
     }
   }
 };

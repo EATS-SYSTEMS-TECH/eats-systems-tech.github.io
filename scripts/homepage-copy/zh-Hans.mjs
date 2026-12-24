@@ -11,14 +11,14 @@ const copy = {
     account: {
       menu: "账户菜单",
       signedInAs: "当前登录账户",
-      dashboard: "我的控制面板",
+      dashboard: "我的控制台",
       signOut: "退出登录",
     },
   },
   hero: {
     media: {"replay":"重新播放视频","mute":"视频静音","unmute":"取消视频静音","pause":"暂停视频","play":"播放视频"},
     textToggle: {"hide":"隐藏文字","show":"显示文字"},
-    statement: "WIFIGATE 是一套智能门禁系统，通过专用控制器即可用手机开启和管理大门、房门、电动卷帘门及停车道闸。",
+    statement: "WIFIGATE 是一套智能控制系统，用手机就能直接开启和管理大门、房门、电动卷帘门、停车道闸等各类出入口。",
     titleLines: ["一个 App，", "所有出入口一手掌控。"],
     subtitle: "为住宅、楼宇、企业和酒店民宿打造的智能门禁与控制方案。一个平台全搞定，简单省心。",
     primaryCta: "了解工作原理",
@@ -28,24 +28,24 @@ const copy = {
   },
   platform: {
     eyebrow: "什么是 WIFIGATE？",
-    title: "出入管理，告别繁琐。",
-    subtitle: "WIFIGATE 是一套加密门禁控制系统，结合 WiFi 与 Bluetooth，用手机即可开启大门、各种门、停车道闸、车库门和电动卷帘门，把日常通行和访客通行统一到一个安全平台上。",
+    title: "每个入口，轻松进出。",
+    subtitle: "用手机直接开启每一个出入口：大门、房门、停车道闸、车库门、电动卷帘门等等。WIFIGATE 结合 WiFi 与 Bluetooth 进行加密通信，把您和访客的通行集中到一个平台上管理。",
     features: [
       {
         title: "无需 SIM 卡，无需外接路由器",
-        text: "WIFIGATE 与已安装的设备直接通信，出入口无需 SIM 卡、流量套餐或外接 Wi-Fi 路由器。WIFIGATE Manager 方案除外，该方案需要 Wi-Fi。",
+        text: "手机直接连接控制器，因此出入口无需 SIM 卡、流量套餐或 WiFi 路由器。WIFIGATE Manager 除外，该方案需要连接 WiFi。",
       },
       {
         title: "稳定可靠",
-        text: "与设备直接连接，每次都即时响应、速度如一，没有远程服务器带来的延迟，也不受网络拥堵或信号不佳的影响。",
+        text: "一按即开，即时响应。没有远程服务器带来的延迟，也不受网络拥堵或信号好坏的影响。",
       },
       {
         title: "快速邀请访客",
-        text: "几秒钟就能给快递员或访客发送附带路线指引的安全通行邀请。访客不用打电话、不用借遥控器，也不用人工对接，就能直接进门。",
+        text: "一键即可邀请访客。访客或快递员会收到附带路线指引的安全通行邀请，无需等待，直接进门。",
       },
       {
         title: "通行记录",
-        text: "随时查看近期通行记录，大门的使用情况和出入动态一目了然。",
+        text: "查看最近的开门记录：谁开的门、什么时候开的、用的是哪台设备。",
       },
       {
         title: "自动开门",
@@ -53,44 +53,44 @@ const copy = {
       },
       {
         title: "最多 50 个定时事件",
-        text: "直接在系统中设置周期性日程和自动化操作，贴合场所的实际运营节奏。",
+        text: "直接在系统中设置周期性时间表和自动化操作，贴合场所的实际运营节奏。",
       },
       {
-        title: "RF 遥控器数字对码",
-        text: "在平台上直接添加和管理 RF 遥控器，告别繁琐的手动对码。",
+        title: "遥控器数字对码",
+        text: "直接在 App 中一键设置遥控器。",
       },
       {
         title: "安全与隐私",
-        text: "与设备之间的通信和存储的数据全程加密，您场所的出入情况及相关信息始终私密。",
+        text: "与设备之间的通信以及存储的数据均经过加密，您场所的通行情况和相关信息始终保密。",
       },
       {
         title: "无订阅费",
-        text: "WIFIGATE 设备和安装一次付清，没有月费、没有续费，也没有持续收取的平台费用。",
+        text: "WIFIGATE 设备只需付费一次，没有月费、没有续费，也没有持续收取的平台费用。",
       },
     ],
     subscriptionNote: "* WIFIGATE For Business 方案除外。",
-    connectionNote: "* WIFIGATE Manager 方案除外，该方案需要 Wi-Fi。",
+    connectionNote: "* WIFIGATE Manager 除外，该方案需要连接 WiFi。",
   },
   privateAccess: {
     imageAlt: "快递员沿着蓝色虚线路线走向住宅楼入口，一位住户手持显示限时访客权限的 WIFIGATE App。",
     eyebrow: "私人通行",
     title: "楼宇和私人住宅，不是公共空间。",
-    description: "别再把固定不变的门禁密码告诉别人。一键发送附带路线指引的限时通行权限，降低陌生人擅自进入和失窃的风险。",
+    description: "别再把固定不变的门禁密码告诉别人。用 WIFIGATE 一键发送附带路线指引的限时通行权限，减少擅自进入的情况，降低失窃风险。",
   },
   solutions: {
     eyebrow: "适用于每一个入口",
     titleLines: ["一套系统。", "覆盖每个入口。"],
-    subtitle: "打开应用，为需要的人授予访问权限，并决定权限何时到期。",
-    imageAlt: "手机上的 WIFIGATE App，显示家门、工作场所和限时访客权限",
+    subtitle: "WIFIGATE 适用于各种场所和用途。",
+    imageAlt: "手机上的 WIFIGATE App，显示住宅大门、工作场所和限时访客权限",
   },
   automation: {
     eyebrow: "WIFIGATE For Business",
     titleLines: ["本地运行，或上云。", "由您决定。"],
-    subtitle: "WIFIGATE 无需云服务，直接通过 App 在本地运行。订阅方案为需要更多功能的企业增加云端扩展。按需选择，由您决定。",
+    subtitle: "WIFIGATE 无需云服务，直接通过 App 在本地运行。订阅方案为需要更多功能的企业增加云端扩展。\n按需选择，由您决定。",
     audienceLabel: "适用于",
     promise: "每笔预订的住客通行，全自动管理。",
-    text: "权限在入住时生效，退房时失效。无需钥匙、密码或钥匙盒。",
-    audiences: ["酒店", "度假公寓", "民宿", "车位出租", "自助仓储", "板式网球场", "更多…"],
+    text: "权限在入住时生效，退房时失效。\n无需门卡、钥匙、密码或钥匙盒。",
+    audiences: ["酒店", "度假公寓", "客栈", "车位出租", "自助仓储", "板式网球场", "更多…"],
     cta: "了解 WIFIGATE Host",
     imageAlt: "住客用手机进入住宿场所",
     manager: {
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE 系统概览：设备、手机 App，以及带接线端子、USB Type-C、12-24V 输入、Wi-Fi 6、Bluetooth LE 和 433.92MHz 接收器的控制板；平台功能包括 无限访客邀请、访客邀请自动化 API、无需 SIM 卡或路由器、稳定可靠、快速邀请访客、通行记录、自动开门、最多 50 个事件、RF 遥控器数字对码、安全与隐私以及无订阅费。",
+    imageAlt: "WIFIGATE 系统概览：设备、手机 App，以及带接线端子、USB Type-C、12-24V 输入、Wi-Fi 6、Bluetooth LE 和 433.92MHz 接收器的控制板；平台功能包括不限数量的访客邀请、访客邀请自动化 API、无需 SIM 卡或路由器、稳定可靠、快速邀请访客、通行记录、自动开门、最多 50 个事件、遥控器数字对码、安全与隐私以及无订阅费。",
     eyebrow: "教程视频",
     title: "从第一天起，轻松上手。",
     subtitle: "从安装、日常使用到高级设置，步步都有清晰指引。",
@@ -119,24 +119,24 @@ const copy = {
   oneTapInvite: {
     imageAlt: "蓝色虚线路线从街道延伸到住宅楼入口处的定位图钉。",
     eyebrow: "一键发送，访客所需一应俱全。",
-    title: "别再一遍遍解释怎么走。\n一份邀请，所有信息都在里面。",
-    description: "WIFIGATE 让您一键分享路线指引、地址、\n楼层、门牌号、其他信息以及限时通行权限。",
+    title: "一份邀请，所有信息都在里面。\n不用再一遍遍解释怎么走。",
+    description: "有了 WIFIGATE，访客只需一份邀请，就能收到路线指引、地址、楼层、房号、其他信息以及限时通行权限。",
   },
   faq: {
-    eyebrow: "关于 WiFi 门禁，您需要知道的一切",
-    title: "WiFi 门禁通行，一目了然。",
+    eyebrow: "关于 WIFIGATE，您需要知道的一切",
+    title: "常见问题",
     items: [
       {
-        question: "什么是 WiFi 门禁控制系统？",
-        answer: "WiFi 门禁控制系统让授权用户用手机开启大门、各种门、停车道闸、车库门和电动卷帘门。WIFIGATE 把所有这些出入口统一到一个安全平台上。",
+        question: "什么是 WIFIGATE 系统？",
+        answer: "WIFIGATE 让授权用户用手机开启大门、房门、停车道闸、车库门和电动卷帘门，并把所有这些出入口统一到一个安全平台上。",
       },
       {
-        question: "WIFIGATE 需要 SIM 卡或外接 Wi-Fi 路由器吗？",
-        answer: "不需要。WIFIGATE 与已安装的设备直接通信，出入口无需 SIM 卡、流量套餐或外接 Wi-Fi 路由器。WIFIGATE Manager 方案除外，该方案需要 Wi-Fi。",
+        question: "WIFIGATE 需要 SIM 卡或外接 WiFi 路由器吗？",
+        answer: "不需要。手机直接连接控制器，因此出入口无需 SIM 卡、流量套餐或 WiFi 路由器。WIFIGATE Manager 除外，该方案需要连接 WiFi。",
       },
       {
         question: "WIFIGATE 需要按月订阅吗？",
-        answer: "不需要。WIFIGATE 设备和安装一次付清，没有月费、没有续费，也没有持续收取的平台费用。唯一的例外是 WIFIGATE For Business 方案，需要订阅。",
+        answer: "不需要。WIFIGATE 设备只需付费一次，没有月费、没有续费，也没有持续收取的平台费用。唯一的例外是 WIFIGATE For Business 方案，需要订阅。",
       },
       {
         question: "WIFIGATE 能提供临时访客通行吗？",
@@ -146,15 +146,15 @@ const copy = {
   },
   why: {
     eyebrow: "为什么选择 WIFIGATE",
-    title: "全球 IoT 经验，赋能每一个入口。",
-    description: "我们的团队在全球各地开发和部署 IoT 系统，经验丰富。正是凭借这些积累，WIFIGATE 才做到安全可靠，安装、管理和使用都简单省心。",
-    points: ["门", "大门", "停车道闸", "悬浮门", "电磁锁", "电动卷帘门", "照明", "水泵"],
+    title: "把全球物联网经验，\n带到每一个入口。",
+    description: "我们的团队在全球各地开发和部署物联网系统，经验丰富。正是凭借这些积累，WIFIGATE 才做到安全可靠，安装、管理和使用都简单省心。",
+    points: ["门", "大门", "停车道闸", "悬浮门", "磁力锁", "电动卷帘门", "照明", "水泵"],
     pointsNote: "还有更多，按需接入。",
   },
   contact: {
     eyebrow: "与我们聊聊",
     title: "让每一次进门都更轻松。",
-    subtitle: "告诉我们您想开启什么：大门、各种门、电动卷帘门……\n我们的团队会帮您找到合适的方案。",
+    subtitle: "我们的团队会帮您找到合适的方案。",
     distributorTitle: "经销商计划",
     distributorText: "您了解市场和客户，我们提供产品、培训和支持。",
     distributorButton: "成为经销商",

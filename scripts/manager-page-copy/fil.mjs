@@ -1,202 +1,202 @@
 // WIFIGATE Manager marketing copy (fil).
 export default {
-  "metaTitle": "Madaling Pag-access para sa Lahat ng Iyong Mga Gusali | WIFIGATE Manager",
-  "metaDescription": "Bigyan ang mga residente ng awtomatikong pagpasok at padalhan ang mga bisita ng mga link ng access sa halip na magbahagi ng intercom code. Pamahalaan ang bawat gusali mula sa isang dashboard. $1.90 bawat system bawat buwan.",
+  "metaTitle": "Tuloy-tuloy na Pasok sa Lahat ng Gusali Ninyo | WIFIGATE Manager",
+  "metaDescription": "Awtomatikong Pagbukas at link sa bisita, hindi intercom code. Isang dashboard sa lahat ng gusali ng maintenance company o condo association. $1.90/system kada buwan.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Awtomatikong pagpasok para sa bawat residente, sa lahat ng iyong mga gusali",
-      "lead": "Ang WIFIGATE Manager ay nagbibigay sa mga property manager at mga asosasyon ng mga residente ng isang lugar upang pamahalaan ang bawat pasukan ng gusali. Ang mga residente ay pumapasok nang walang tigil, at ang mga bisita ay nakakakuha ng pansamantalang link sa pag-access sa isang tap sa halip na ang intercom code.",
+      "title": "Tuloy-tuloy at awtomatikong pagpasok para sa bawat residente, sa lahat ng gusali ninyo",
+      "lead": "Sa WIFIGATE Manager, napapamahalaan ng mga maintenance company at condo association ang mga pasukan ng lahat ng gusali mula sa iisang lugar. Nakakapasok ang mga residente nang hindi naaantala sa pasukan, at sa isang tap, pansamantalang pahintulot ang natatanggap ng mga bisita sa halip na intercom code.",
       "ctaPrimary": "Makipag-usap sa amin",
-      "note": "Para sa mga kumpanya ng pagpapanatili, mga tagapamahala ng ari-arian at mga asosasyon ng mga residente."
+      "note": "Para sa mga maintenance company, property management company at condo association."
     },
     "spotlights": [
       {
         "page": "auto-open",
         "eyebrow": "Auto Open",
-        "title": "Nagbubukas ang pasukan kapag dumating ang mga residente",
-        "text": "Awtomatikong bumukas ang pinto o gate. Ang iyong telepono ay nananatili sa iyong bulsa, na walang remote o code na maabot.",
-        "link": "I-explore ang Auto Open"
+        "title": "Pagdating, bumubukas ang pasukan",
+        "text": "Pagdating ng mga residente, awtomatikong bumubukas ang pinto o gate. Nasa bulsa lang ang telepono, walang remote at walang code.",
+        "link": "Alamin ang Awtomatikong Pagbukas"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Mga imbitasyon sa panauhin",
-        "title": "Panatilihin ang intercom code sa iyong mga residente",
+        "eyebrow": "Imbitasyon sa bisita",
+        "title": "Sa mga residente lang ang intercom code",
         "points": [
-          "Magpadala ng link sa mga courier at bisita sa isang tap, halimbawa sa WhatsApp",
-          "Kasama sa link ang pansamantalang pag-access, mga direksyon at lokasyon ng gusali",
-          "Awtomatikong mag-e-expire ang access: ang mga mabilisang imbitasyon para sa mga courier ay tumatagal mula 15 minuto hanggang 24 na oras",
-          "Hindi na kailangang ipasa ang code sa mga courier, bisita o service provider"
+          "Sa isang tap, may link na ang mga courier at bisita, halimbawa sa WhatsApp",
+          "Kasama sa link ang pansamantalang pahintulot sa pagpasok, direksyon at lokasyon ng gusali",
+          "Kusang natatapos ang pahintulot: valid nang 15 minuto hanggang 24 na oras ang mabilisang imbitasyon sa courier",
+          "Hindi na pinagpapasa-pasahan ng mga courier, bisita at service provider ang code"
         ],
-        "link": "Galugarin ang mga imbitasyon ng bisita"
+        "link": "Alamin ang imbitasyon sa bisita"
       },
       {
         "page": "login",
-        "eyebrow": "Direktang pamamahala",
-        "title": "Lahat ng iyong mga gusali sa isang dashboard",
+        "eyebrow": "Simple at madaling pamamahala",
+        "title": "Lahat ng gusali, sa isang dashboard",
         "points": [
-          "Pamahalaan ang mga user, bisita, nakaiskedyul na mga kaganapan at i-access ang kasaysayan sa isang lugar",
-          "Gamitin ang parehong malinaw, maaasahang interface sa lahat ng iyong mga gusali",
-          "Pamahalaan ang pag-access nang secure"
+          "Mga user, bisita, naka-iskedyul na event at kasaysayan ng mga pagpasok, lahat nasa iisang lugar",
+          "Simple at malinaw na interface na maaasahan sa lahat ng gusali ninyo",
+          "Secure ang pamamahala"
         ],
-        "link": "Buksan ang dashboard"
+        "link": "Pumunta sa dashboard"
       }
     ],
     "pricing": {
-      "eyebrow": "Pagpepresyo",
-      "title": "Isang presyo bawat pasukan, sa lahat ng iyong gusali",
-      "subtitle": "Ang WIFIGATE controller ay ganap na gumagana nang walang subscription. Kailangan mo lang ng subscription para sa mga system na idaragdag mo sa WIFIGATE Manager.",
+      "eyebrow": "Presyo",
+      "title": "Iisang presyo bawat pasukan, sa lahat ng gusali",
+      "subtitle": "Gumagana nang buo ang WIFIGATE controller kahit walang subscription. Kailangan lang ang subscription para sa mga system na idinadagdag sa WIFIGATE Manager.",
       "badge": "Isang simpleng presyo",
-      "systemsName": "Mga sistema",
-      "systemsPer": "bawat sistema bawat buwan*",
-      "systemsRange": "Pamahalaan ang mga pinto ng lobby, parking gate at electric shutter sa isang lugar.",
+      "systemsName": "Mga system",
+      "systemsPer": "kada buwan, bawat system*",
+      "systemsRange": "Pinto ng lobby, gate ng paradahan o electric roller shutter: sa iisang lugar pinamamahalaan ang lahat ng system.",
       "systemsDesc": null,
-      "systemsF1": "Buwanang pagpepresyo batay sa bilang ng mga system",
+      "systemsF1": "Buwanang presyo ayon sa bilang ng mga system",
       "systemsF2": null,
-      "systemsF3": "Kung magdaragdag ka ng system sa kalagitnaan ng buwan, magbabayad ka lang para sa mga araw na ito ay na-link",
-      "systemsF4": "Walang minimum na termino ng subscription",
-      "systemsFootnote": "* Buwanang minimum: $1.90, kahit na walang system na naka-link sa ilalim ng Aking mga system.",
+      "systemsF3": "Ayon sa bilang ng araw ang singil sa system na idinagdag sa kalagitnaan ng buwan",
+      "systemsF4": "Walang minimum na tagal ng kontrata",
+      "systemsFootnote": "* Buwanang minimum: $1.90, kahit walang system na naka-link sa “Aking mga system”.",
       "organizationsName": "Mga organisasyon",
-      "organizationsPer": "bawat karagdagang organisasyon bawat buwan",
-      "organizationsRange": "Pamahalaan ang ilang mga gusali? Igrupo sila ayon sa lugar o kliyente, na may hiwalay na mga admin na hindi ma-access ang mga organisasyon ng isa't isa.",
+      "organizationsPer": "kada buwan, bawat karagdagang organisasyon",
+      "organizationsRange": "Marami ba kayong pinamamahalaang gusali? Hatiin ang mga ito sa mga organisasyon ayon sa lugar o kliyente. May sariling mga admin ang bawat organisasyon, at wala silang access sa iba.",
       "organizationsDesc": null,
-      "organizationsF1": "3 libreng organisasyon sa bawat account",
-      "organizationsF2": "$1 bawat buwan para sa bawat karagdagang organisasyon",
+      "organizationsF1": "Libre ang unang 3 organisasyon sa bawat account",
+      "organizationsF2": "$1 kada buwan sa bawat karagdagang organisasyon",
       "organizationsF3": null,
-      "organizationsF4": "Isang account, isang buwanang invoice",
+      "organizationsF4": "Isang account, isang invoice kada buwan",
       "planCta": "Makipag-usap sa amin",
-      "note": "Ang mga presyo ay nasa US dollars (USD), bago ang VAT. Ang minimum para sa aktibong subscription ay $1.90 bawat buwan, kahit na walang naka-link na system. Ang isang singil sa simula ng bawat buwan ay sumasaklaw sa nakaraang buwan, na kinakalkula ayon sa araw."
+      "note": "Nasa US dollar (USD) ang mga presyo, hindi pa kasama ang VAT. May minimum na singil na $1.90 kada buwan ang aktibong subscription, kahit walang naka-link na system. Isang singil sa simula ng bawat buwan para sa nakaraang buwan, ayon sa bilang ng araw."
     },
     "hierarchy": {
-      "eyebrow": "Isang halimbawa ng mga organisasyon at sistema",
-      "subtitle": "Narito kung paano maaaring ayusin ng isang kumpanya ng pamamahala ng ari-arian ang mga gusali at mga hadlang sa paradahan nito sa dalawang lungsod:\nAng bawat lungsod ay isang hiwalay na organisasyon na may sariling mga admin.",
+      "eyebrow": "Halimbawa ng mga organisasyon at system",
+      "subtitle": "Ganito ang puwedeng maging hitsura ng account ng isang property management company na may mga gusali at parking barrier sa dalawang lungsod:\nIsang organisasyon ang bawat lungsod, na may sariling mga admin.",
       "account": {
-        "name": "Ang iyong account",
+        "name": "Ang account ninyo",
         "product": "WIFIGATE Manager",
-        "count": "17 sistema"
+        "count": "17 system"
       },
       "branches": [
         {
           "kind": "organization",
           "name": "Lungsod 1",
           "tag": "Organisasyon",
-          "admins": "Mga admin ng lungsod 1",
-          "count": "12 sistema",
+          "admins": "Mga admin ng Lungsod 1",
+          "count": "12 system",
           "systems": "bbbgbbbgbbbg"
         },
         {
           "kind": "organization",
           "name": "Lungsod 2",
           "tag": "Organisasyon",
-          "admins": "Mga admin ng lungsod 2",
-          "count": "2 sistema",
+          "admins": "Mga admin ng Lungsod 2",
+          "count": "2 system",
           "systems": "bg"
         },
         {
           "kind": "none",
           "name": "Walang organisasyon",
-          "tag": "Aking mga sistema",
-          "scope": "Direktang pinamamahalaan mo",
-          "count": "3 sistema",
+          "tag": "Aking mga system",
+          "scope": "Kayo mismo ang namamahala",
+          "count": "3 system",
           "systems": "bbg"
         }
       ],
       "legend": {
-        "building": "Pagpasok ng gusali",
-        "barrier": "Harang sa paradahan"
+        "building": "Pasukan ng gusali",
+        "barrier": "Parking barrier"
       }
     },
     "calculator": {
-      "heading": "Calculator ng presyo ng WIFIGATE Manager",
-      "lead": "Piliin kung gaano karaming mga system at organisasyon ang mayroon ka upang makita ang buwanang presyo.",
-      "systems": "Bilang ng mga sistema",
+      "heading": "WIFIGATE Manager calculator",
+      "lead": "Piliin kung ilan ang system at organisasyon ninyo, at makikita agad ang buwanang presyo.",
+      "systems": "Bilang ng mga system",
       "organizations": "Bilang ng mga organisasyon",
-      "organizationsNote": "Ang unang 3 organisasyon ay libre",
-      "per": "bawat buwan, bago ang VAT",
+      "organizationsNote": "Libre ang unang 3 organisasyon",
+      "per": "kada buwan, hindi pa kasama ang VAT",
       "systemsLine": "{n} system × $1.90",
       "minimumLine": "Buwanang minimum: $1.90",
-      "freeOrganizations": "Kasama ang mga organisasyon nang walang bayad",
-      "paidOrganizations": "{n} karagdagang mga organisasyon × $1",
+      "freeOrganizations": "Mga kasamang libreng organisasyon",
+      "paidOrganizations": "{n} karagdagang organisasyon × $1",
       "cta": "Makipag-usap sa amin"
     },
     "steps": {
       "eyebrow": "Paano ito gumagana",
-      "title": "Tatlong hakbang para sa bawat gusali",
-      "subtitle": "Magsimula sa isang gusali, pagkatapos ay idagdag ang natitira sa parehong paraan.",
+      "title": "Tatlong hakbang sa bawat gusali",
+      "subtitle": "Magsimula sa isang gusali, saka idagdag ang lahat ng iba pa sa parehong paraan.",
       "s1t": "Mag-install ng controller sa pasukan",
-      "s1x": "Mag-install ng WIFIGATE controller sa gate, pinto o hadlang ng bawat gusali at ikonekta ito sa Wi-Fi.",
-      "s2t": "Idagdag ang mga gusali sa iyong dashboard",
-      "s2x": "I-export ang bawat system mula sa app patungo sa [[dashboard sa WIFIGATE website]].",
-      "s3t": "Magdagdag ng mga residente",
-      "s3x": "Piliin kung sino ang maaaring gumamit ng Auto Open at kung sino ang maaaring mag-imbita ng mga bisita. Magtakda ng mga nakaiskedyul na kaganapan at pamahalaan ang mga pahintulot, kasaysayan at malayuang pagbubukas mula sa isang browser."
+      "s1x": "Mag-install ng WIFIGATE controller sa gate, pinto o barrier ng bawat gusali, at ikonekta ito sa WiFi.",
+      "s2t": "Idagdag ang mga gusali sa dashboard",
+      "s2x": "I-export ang bawat system mula sa app papunta sa [[dashboard sa WIFIGATE website]].",
+      "s3t": "Idagdag ang mga residente",
+      "s3x": "Magdagdag ng mga residente at piliin kung sino ang may Awtomatikong Pagbukas at kung sino ang puwedeng mag-imbita ng mga bisita. Magtakda ng mga naka-iskedyul na event, at pamahalaan ang mga pahintulot, kasaysayan at pagbukas nang malayuan mula sa anumang browser."
     },
     "benefits": {
-      "eyebrow": "Bakit pinili ng mga kumpanya ng maintenance ang WIFIGATE Manager",
-      "title": "Madaling pagpasok sa bawat gusali",
-      "subtitle": "Lahat ng kailangan ng iyong team para gawing mas madali ang pagpasok para sa mga residente sa lahat ng iyong gusali.",
-      "b1t": "Lahat ng iyong mga gusali sa isang lugar",
-      "b1x": "Tingnan ang bawat gusali sa isang sulyap mula sa isang dashboard.",
-      "b2t": "Kapag lumipat ang isang residente, alisin ang kanilang access",
-      "b2x": "Bigyan o bawiin ang access para sa mga residente at service provider sa ilang segundo, nang hindi binabago ang code para sa buong gusali.",
-      "b3t": "Alamin kung sino ang pumasok at kailan",
-      "b3x": "Ang bawat gusali ay may ganap na kasaysayan ng pag-access, na tumutulong sa iyong siyasatin ang mga insidente at reklamo.",
-      "b4t": "Hayaan ang bawat gusali na pamahalaan ang access nang hindi sumusuko sa kontrol",
-      "b4x": "Magtalaga ng mga admin para sa bawat gusali, tulad ng mga miyembro ng asosasyon ng mga residente nito. Ang nakikita lang nila ay ang kanilang gusali, hindi ang mga detalye ng pagsingil.",
-      "b5t": "Gumagana nang walang internet sa site",
-      "b5x": "Binubuksan ng mga telepono ang pasukan sa Bluetooth, kahit na walang koneksyon sa internet ang gusali.",
-      "b6t": "Gumagana sa iyong kasalukuyang kagamitan",
-      "b6x": "Ikonekta ang isang WIFIGATE controller sa mga kasalukuyang gate, entrance door, parking barrier o shutter. Gumagana ito sa tabi ng iyong kasalukuyang intercom o access control system."
+      "eyebrow": "Bakit WIFIGATE Manager ang pinipili ng mga maintenance company",
+      "title": "Tuloy-tuloy na pagpasok. Sa bawat gusali.",
+      "subtitle": "Lahat ng kailangan ng maintenance company para maging tuloy-tuloy ang pagpasok ng mga residente sa lahat ng gusali.",
+      "b1t": "Lahat ng gusali sa iisang lugar",
+      "b1x": "Nasa isang dashboard ang lahat ng gusali ninyo, at isang tingin lang, kita na ang lahat.",
+      "b2t": "Lumipat na ang residente? Alisin ang kanyang pahintulot",
+      "b2x": "Magdagdag at mag-alis ng mga residente, supplier at service provider sa loob ng ilang segundo, nang hindi pinapalitan ang code ng buong gusali.",
+      "b3t": "Alam ninyo kung sino ang pumasok at kailan",
+      "b3x": "Kumpletong kasaysayan ng mga pagpasok sa bawat gusali, magagamit sa pagsusuri ng mga reklamo at insidente.",
+      "b4t": "Condo association ang namamahala, nasa inyo ang kontrol",
+      "b4x": "Puwedeng magtalaga ng sariling mga admin sa bawat gusali, halimbawa ang condo association. Ang sarili lang nilang gusali ang nakikita nila, hindi ang mga detalye ng billing.",
+      "b5t": "Gumagana kahit walang internet",
+      "b5x": "Gumagana sa Bluetooth ang pagbukas gamit ang telepono malapit sa pasukan, kahit walang internet sa gusali.",
+      "b6t": "Gumagana sa kasalukuyan ninyong kagamitan",
+      "b6x": "Ikinakabit ang WIFIGATE controller sa mga kasalukuyang gate, pinto ng pasukan, parking barrier at roller shutter, at gumagana ito kasabay ng intercom o access control system na naka-install na."
     },
     "faq": {
-      "q1": "Paano nagkakaroon ng Auto Open ang isang residente?",
-      "a1": "Maaaring paganahin ng admin ng gusali ang Auto Open para sa isang residente kapag iniimbitahan sila.",
-      "q2": "Sino ang maaaring magpadala ng mga imbitasyon sa panauhin?",
-      "a2": "Ang mga admin, at ang mga residenteng pinayagan ng admin\nMay bisa ang mabilis na imbitasyon para sa courier mula 15 minuto hanggang 24 na oras\nPuwedeng bawiin ng residente ang mga imbitasyong ipinadala niya, at puwedeng bawiin ng admin ang anumang imbitasyon",
-      "q3": "Kailangan bang i-install ng isang bisita ang app?",
-      "a3": "Oo. Ini-install ng mga bisita ang WIFIGATE app, buksan ang link na natanggap nila at gamitin ang kanilang telepono upang buksan ang pasukan pagdating nila.",
-      "q4": "Aling mga sistema ang maaari kong pamahalaan?",
-      "a4": "Gate, Dual Control at electric shutter system, at mga grupo ng mga system na iyon. Maaari kang magpatakbo ng electric shutter mula lamang sa app, habang nakatayo sa tabi nito.",
-      "q5": "Maaari ba akong mamahala ng ilang gusali o kliyente?",
-      "a5": "Oo. Ang bawat lugar o kliyente ay maaaring magkaroon ng sarili nitong organisasyon at mga admin. Ang unang 3 organisasyon ay libre, at bawat karagdagang organisasyon ay nagkakahalaga ng $1 bawat buwan.",
-      "q6": "Ilang mga gusali ang maaaring magkaroon ng isang organisasyon?",
-      "a6": "Walang limitasyon sa bilang ng mga gusali sa isang organisasyon. Maaari kang magdagdag ng mga system anumang oras.",
-      "q7": "Ano ang nakikita ng mga admin ng isang gusali?",
-      "a7": "Maaari lamang pamahalaan ng mga admin ng organisasyon ang mga system sa sarili nilang organisasyon.\n\nHindi nila makikita ang ibang mga organisasyon, ang iyong mga personal na system o ang iyong mga detalye sa pagsingil.",
-      "q8": "Ano ang mangyayari kung ang pasukan ay walang koneksyon sa internet?",
-      "a8": "Ang pagbubukas mula sa iyong telepono sa pasukan ay gumagana sa Bluetooth at hindi nakadepende sa internet access, serbisyo o subscription.",
-      "q9": "Ang mga utos ba ay ligtas?",
-      "a9": "Ang data at mga command ay naglalakbay sa mga naka-encrypt na koneksyon sa pagitan ng dashboard, aming mga server at ng controller. Mag-sign in sa dashboard gamit ang Google o Apple at isang verification code.",
+      "q1": "Paano magkakaroon ng Awtomatikong Pagbukas ang isang residente?",
+      "a1": "Inaaprubahan ng admin ng gusali ang Awtomatikong Pagbukas para sa residente sa mismong pag-imbita.",
+      "q2": "Sino ang puwedeng magpadala ng imbitasyon sa bisita?",
+      "a2": "Ang mga admin, at ang mga residenteng pinayagan ng admin\nValid nang 15 minuto hanggang 24 na oras ang mabilisang imbitasyon sa courier\nPuwedeng bawiin ng residente ang mga imbitasyong ipinadala niya, at puwedeng bawiin ng admin ang anumang imbitasyon",
+      "q3": "Kailangan bang mag-install ng app ang bisita?",
+      "a3": "Oo, ang WIFIGATE app. Bubuksan ng bisita ang link na natanggap niya, at pagdating, bubuksan niya ang pasukan mula sa telepono.",
+      "q4": "Anong mga system ang puwedeng pamahalaan?",
+      "a4": "Mga system na Gate, Dual Control at electric roller shutter, pati mga grupo ng mga ito. Mula sa app lang napapagana ang electric roller shutter, habang malapit dito ang gumagamit.",
+      "q5": "Puwede bang mamahala ng ilang gusali o kliyente?",
+      "a5": "Oo. Puwedeng maging hiwalay na organisasyon na may sariling mga admin ang bawat lugar o kliyente. Libre ang 3 organisasyon, at $1 kada buwan ang bawat karagdagang organisasyon.",
+      "q6": "Ilang gusali ang puwede sa isang organisasyon?",
+      "a6": "Walang limit. Puwedeng maglaman ang organisasyon ng kahit ilang gusali, at puwedeng magdagdag ng mga system anumang oras.",
+      "q7": "Ano ang nakikita ng condo association?",
+      "a7": "Ang mga system lang ng sarili nilang organisasyon ang pinamamahalaan ng mga admin ng organisasyon.\n\nHindi nila nakikita ang ibang organisasyon, ang mga pribado ninyong system o ang mga detalye ng billing.",
+      "q8": "Ano ang mangyayari kapag walang internet sa pasukan?",
+      "a8": "Gumagana sa Bluetooth ang pagbukas gamit ang telepono malapit sa pasukan, at hindi ito nakadepende sa internet, sa serbisyo o sa subscription.",
+      "q9": "Secure ba ang mga command?",
+      "a9": "Dumadaan ang data at mga command sa mga naka-encrypt na koneksyon sa pagitan ng dashboard, ng aming mga server at ng controller. Google o Apple ang gamit sa pag-sign in sa dashboard, kasama ang verification code.",
       "q10": "Paano kinakalkula ang buwanang singil?",
-      "a10": "$1.90 bawat system bawat buwan\nKung magdagdag o mag-aalis ka ng system sa kalagitnaan ng buwan, magbabayad ka lang para sa mga araw na nasa iyong dashboard\nIsang singil sa simula ng bawat buwan ang sumasaklaw sa nakaraang buwan\nAng mga presyo ay nasa US dollars, bago ang VAT",
-      "q11": "May minimum charge ba?",
-      "a11": "Oo. Para sa aktibong subscription, ang minimum ay $1.90 bawat buwan, ang presyo ng isang system, kahit na walang system na naka-link. Ang WIFIGATE controller mismo ay hindi kailanman nangangailangan ng subscription."
+      "a10": "$1.90 kada buwan sa bawat system\nPara sa system na idinagdag o inalis sa kalagitnaan ng buwan, ang mga araw lang na nasa dashboard ito ang sisingilin\nIsang singil sa simula ng bawat buwan para sa nakaraang buwan\nNasa US dollar ang mga presyo, hindi pa kasama ang VAT",
+      "q11": "May minimum bang singil?",
+      "a11": "Oo. May minimum na singil na $1.90 kada buwan ang aktibong subscription, katumbas ng presyo ng isang system, kahit walang naka-link na system. Hindi kailanman nangangailangan ng subscription ang mismong WIFIGATE controller."
     },
     "cta": {
-      "title": "Gawing mas madali ang araw-araw na pagpasok para sa iyong mga residente",
-      "text": "Sabihin sa amin kung ilang gusali ang iyong pinamamahalaan at tutulungan ka naming magsimula.",
+      "title": "Bigyan ang mga residente ninyo ng ginhawa sa pagpasok na ramdam nila araw-araw",
+      "text": "Sabihin sa amin kung ilang gusali ang pinamamahalaan ninyo, at sasamahan namin kayo sa pagsisimula.",
       "button": "Makipag-usap sa amin"
     },
     "audience": {
-      "label": "Ginawa para sa:",
+      "label": "Para sa:",
       "residential": "Mga residential building",
       "offices": "Mga opisina",
-      "sports": "Mga pasilidad pang-sports",
-      "parking": "Mga paradahan"
+      "sports": "Mga sports facility",
+      "parking": "Mga parking garage"
     },
     "secure": {
       "eyebrow": "Seguridad",
-      "title": "Kontrol sa malawakang saklaw, nang ligtas",
+      "title": "Secure na kontrol, kahit marami ang pasukan",
       "subtitle": "Ginawa para sa mga organisasyong namamahala ng maraming pasukan.",
       "i1t": "Naka-encrypt na komunikasyon",
-      "i1x": "Dumadaan ang mga utos at pahintulot sa isang naka-encrypt na koneksyon na idinisenyo para protektahan ang mga detalye ng access habang ipinapadala.",
-      "i2t": "Gumagana pa rin ang pagbukas sa lugar",
-      "i2x": "Patuloy na gumagana nang lokal ang pagbukas gamit ang telepono sa pasukan, kahit walang koneksyon sa internet.",
+      "i1x": "Dumadaan ang mga command at pahintulot sa naka-encrypt na koneksyon, na ginawa para protektahan ang mga detalye ng access habang ipinapadala.",
+      "i2t": "Tuloy ang pagbukas sa mismong pasukan",
+      "i2x": "Patuloy na gumagana nang lokal ang pagbukas gamit ang telepono malapit sa pasukan, kahit walang koneksyon sa internet.",
       "i3t": "Mga role para sa bawat team",
-      "i3x": "Ang mga admin ng bawat organisasyon ay namamahala lamang ng mga system na sakop ng kanilang responsibilidad."
+      "i3x": "Ang mga system lang na saklaw nila ang pinamamahalaan ng mga admin ng bawat organisasyon."
     },
     "shop": {
-      "title": "Nagsisimula ang lahat sa WIFIGATE controller",
-      "text": "Bawat system sa inyong dashboard ay isang WIFIGATE controller na nakakabit sa pasukan. Piliin sa shop ang tamang controller para sa inyong gate, pinto, o roller shutter.",
+      "title": "Sa WIFIGATE controller nagsisimula ang lahat",
+      "text": "Ang bawat system sa dashboard ay isang WIFIGATE controller na naka-install sa pasukan. Piliin sa shop ang controller na bagay sa inyong gate, pinto o roller shutter.",
       "button": "Pumunta sa shop"
     }
   }

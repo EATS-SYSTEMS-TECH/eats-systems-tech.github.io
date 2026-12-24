@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (hu).
 export default {
-  "metaTitle": "Könnyű hozzáférés minden épületéhez | WIFIGATE Manager",
-  "metaDescription": "Adjon a lakosoknak automatikus belépést, és küldjön hozzáférési linkeket a vendégeknek a kaputelefon kód megosztása helyett. Kezeljen minden épületet egyetlen műszerfalról. $1.90 rendszerenként havonta.",
+  "metaTitle": "Gördülékeny belépés minden épületébe | WIFIGATE Manager",
+  "metaDescription": "Automatikus nyitás a lakóknak, vendégmeghívó kaputelefon-kód helyett, minden épület egy irányítópulton. Üzemeltetőknek, közös képviselőknek. $1.90/rendszer/hó.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Automatikus belépés minden lakó számára, az összes épületben",
-      "lead": "A WIFIGATE Manager segítségével az ingatlankezelők és a közös képviselők egy helyről kezelhetik az összes épület bejáratait. A lakók várakozás nélkül bejutnak, a vendégek pedig a kaputelefon kódja helyett egy gombnyomásra ideiglenes jogosultságot kapnak.",
+      "title": "Gördülékeny, automatikus belépés minden lakónak, az Ön összes épületében",
+      "lead": "A WIFIGATE Managerrel az épületüzemeltetők és a közös képviselők egy helyről kezelhetik az összes épület bejáratait. A lakók fennakadás nélkül bejutnak, a vendégek pedig a kaputelefon kódja helyett egyetlen gombnyomással ideiglenes jogosultságot kapnak.",
       "ctaPrimary": "Beszéljünk",
-      "note": "Karbantartó cégeknek, ingatlankezelőknek és lakossági egyesületeknek."
+      "note": "Épületüzemeltetőknek, társasházkezelőknek és közös képviselőknek."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Automatikus nyitás",
-        "title": "A bejárat a lakók érkezésekor nyílik",
-        "text": "Az ajtó vagy a kapu automatikusan kinyílik. A telefon a zsebében marad, távirányító vagy kód nélkül.",
-        "link": "Fedezze fel az Automatikus megnyitást"
+        "eyebrow": "Auto Open",
+        "title": "Megérkezik, és a bejárat kinyílik",
+        "text": "Amikor a lakók megérkeznek, az ajtó vagy a kapu automatikusan kinyílik. A telefon a zsebben marad, és sem távirányító, sem kód nem kell.",
+        "link": "Tovább az Automatikus nyitáshoz"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Vendégmeghívások",
-        "title": "Tartsa meg a kaputelefon kódját lakóinál",
+        "eyebrow": "Vendégmeghívó",
+        "title": "A kaputelefon kódja a lakóknál marad",
         "points": [
-          "Egy koppintással küldjön linket a futároknak és a vendégeknek, például a WhatsApp-on",
-          "A link ideiglenes hozzáférést, útbaigazítást és az épület elhelyezkedését tartalmazza",
-          "A hozzáférés automatikusan lejár: a futárok gyors meghívása 15 perctől 24 óráig tart",
-          "Nem kell átadni a kódot futároknak, vendégeknek vagy szolgáltatóknak"
+          "A futárok és a vendégek egyetlen gombnyomással linket kapnak, például WhatsAppon",
+          "A link ideiglenes belépési jogosultságot, érkezési útmutatót és az épület helyét is tartalmazza",
+          "A jogosultság magától lejár: a futárnak küldött gyors meghívó 15 perc és 24 óra közötti ideig érvényes",
+          "A kód többé nem jár kézről kézre a futárok, a vendégek és a szakemberek között"
         ],
-        "link": "Fedezze fel a vendégmeghívásokat"
+        "link": "Tovább a vendégmeghívóhoz"
       },
       {
         "page": "login",
-        "eyebrow": "Egyenes irányítás",
-        "title": "Az összes épület egy műszerfalon",
+        "eyebrow": "Kényelmes, egyszerű kezelés",
+        "title": "Minden épület egyetlen irányítópulton",
         "points": [
-          "Kezelje a felhasználókat, a vendégeket, az ütemezett eseményeket és a hozzáférési előzményeket egy helyen",
-          "Használja ugyanazt az áttekinthető, megbízható felületet minden épületén",
-          "A hozzáférés biztonságos kezelése"
+          "Felhasználók, vendégek, ütemezett események és belépési előzmények, minden egy helyen",
+          "Egyszerű, áttekinthető felület, amely minden épületében megbízhatóan működik",
+          "Biztonságos kezelés"
         ],
-        "link": "Nyissa meg a műszerfalat"
+        "link": "Tovább az irányítópultra"
       }
     ],
     "pricing": {
-      "eyebrow": "Árképzés",
-      "title": "Bejáratonként egy ár az összes épületben",
-      "subtitle": "A WIFIGATE vezérlő előfizetés nélkül is teljes mértékben működik. Csak a WIFIGATE Managerhez hozzáadott rendszerekre van szüksége előfizetésre.",
-      "badge": "Egy egyszerű ár",
+      "eyebrow": "Árak",
+      "title": "Egységes ár bejáratonként, minden épületben",
+      "subtitle": "A WIFIGATE vezérlő előfizetés nélkül is teljes értékűen működik. Előfizetés csak azokhoz a rendszerekhez kell, amelyeket hozzáad a WIFIGATE Managerhez.",
+      "badge": "Egy ár, egyszerűen",
       "systemsName": "Rendszerek",
       "systemsPer": "rendszerenként havonta*",
-      "systemsRange": "Egy helyen kezelheti az előcsarnokajtókat, parkolókapukat és elektromos redőnyöket.",
+      "systemsRange": "Lépcsőházi ajtó, parkolókapu vagy elektromos redőny: minden rendszert egy helyen kezelhet.",
       "systemsDesc": null,
-      "systemsF1": "Havi díjszabás a rendszerek száma alapján",
+      "systemsF1": "Havi díj a rendszerek száma alapján",
       "systemsF2": null,
-      "systemsF3": "Ha a hónap közepén ad hozzá egy rendszert, akkor csak az összekapcsolás napjaiért fizet",
-      "systemsF4": "Nincs minimális előfizetési idő",
-      "systemsFootnote": "* Havi minimum: $1.90, még akkor is, ha nincs rendszer összekapcsolva a Saját rendszerek alatt.",
+      "systemsF3": "A hónap közben hozzáadott rendszer díját naparányosan számítjuk fel",
+      "systemsF4": "Nincs hűségidő",
+      "systemsFootnote": "* Havi minimum: $1.90, akkor is, ha a „Saját rendszerek” részhez nincs rendszer társítva.",
       "organizationsName": "Szervezetek",
       "organizationsPer": "további szervezetenként havonta",
-      "organizationsRange": "Több épületet kezelni? Csoportosítsa őket terület vagy ügyfél szerint, külön rendszergazdákkal, akik nem férhetnek hozzá egymás szervezetéhez.",
+      "organizationsRange": "Sok épületet kezel? Ossza őket szervezetekbe terület vagy ügyfél szerint. Minden szervezetnek saját adminisztrátorai vannak, akik a többihez nem férnek hozzá.",
       "organizationsDesc": null,
-      "organizationsF1": "3 ingyenes szervezet minden fiókban",
+      "organizationsF1": "Az első 3 szervezet minden fiókban ingyenes",
       "organizationsF2": "$1 havonta minden további szervezet után",
       "organizationsF3": null,
-      "organizationsF4": "Egy számla, egy havi számla",
+      "organizationsF4": "Egy fiók, havonta egyetlen számla",
       "planCta": "Beszéljünk",
-      "note": "Az árak amerikai dollárban (USD), áfa nélkül értendők. Aktív előfizetés esetén a minimális díj havi $1.90, összekapcsolt rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, napok szerint számolva."
+      "note": "Az árak amerikai dollárban (USD), áfa nélkül értendők. Aktív előfizetésnél a havi díj legalább $1.90, társított rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, naparányosan."
     },
     "hierarchy": {
       "eyebrow": "Példa szervezetekre és rendszerekre",
-      "subtitle": "A következőképpen szervezheti meg egy ingatlankezelő cég épületeit és parkolósorompóit két városban:\nMinden város külön szervezet, saját rendszergazdákkal.",
+      "subtitle": "Így nézhet ki egy társasházkezelő cég fiókja, ha két városban vannak épületei és parkolósorompói:\nMinden város külön szervezet, saját adminisztrátorokkal.",
       "account": {
         "name": "Az Ön fiókja",
         "product": "WIFIGATE Manager",
@@ -80,7 +80,7 @@ export default {
           "kind": "organization",
           "name": "1. város",
           "tag": "Szervezet",
-          "admins": "Város 1 admin",
+          "admins": "Az 1. város adminisztrátorai",
           "count": "12 rendszer",
           "systems": "bbbgbbbgbbbg"
         },
@@ -88,14 +88,14 @@ export default {
           "kind": "organization",
           "name": "2. város",
           "tag": "Szervezet",
-          "admins": "City 2 admin",
+          "admins": "A 2. város adminisztrátorai",
           "count": "2 rendszer",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Nincs szervezet",
-          "tag": "Az én rendszereim",
+          "name": "Szervezet nélkül",
+          "tag": "Saját rendszerek",
           "scope": "Közvetlenül Ön kezeli",
           "count": "3 rendszer",
           "systems": "bbg"
@@ -103,81 +103,81 @@ export default {
       ],
       "legend": {
         "building": "Épület bejárata",
-        "barrier": "Parkoló sorompó"
+        "barrier": "Parkolósorompó"
       }
     },
     "calculator": {
       "heading": "WIFIGATE Manager árkalkulátor",
       "lead": "Adja meg, hány rendszere és szervezete van, és azonnal látja a havi árat.",
-      "systems": "A rendszerek száma",
+      "systems": "Rendszerek száma",
       "organizations": "Szervezetek száma",
       "organizationsNote": "Az első 3 szervezet ingyenes",
-      "per": "havonta, ÁFA nélkül",
+      "per": "havonta, áfa nélkül",
       "systemsLine": "{n} rendszer × $1.90",
       "minimumLine": "Havi minimum: $1.90",
-      "freeOrganizations": "Szervezetek díjmentesen",
-      "paidOrganizations": "{n} további szervezetek × $1",
+      "freeOrganizations": "Ingyenes szervezetek",
+      "paidOrganizations": "{n} további szervezet × $1",
       "cta": "Beszéljünk"
     },
     "steps": {
-      "eyebrow": "Hogyan működik",
-      "title": "Három lépés minden épülethez",
-      "subtitle": "Kezdje egy épülettel, majd adja hozzá a többit is ugyanúgy.",
-      "s1t": "Szereljen fel egy vezérlőt a bejárathoz",
-      "s1x": "Telepítsen egy WIFIGATE vezérlőt minden épület kapujára, ajtajára vagy sorompójára, és csatlakoztassa a Wi-Fi-hez.",
+      "eyebrow": "Így működik",
+      "title": "Három lépés épületenként",
+      "subtitle": "Kezdje egy épülettel, majd adja hozzá a többit is ugyanígy.",
+      "s1t": "Szereljen fel egy vezérlőt a bejáratnál",
+      "s1x": "Szereljen fel egy WIFIGATE vezérlőt minden épület kapujához, ajtajához vagy sorompójához, és csatlakoztassa a Wi-Fi-hálózathoz.",
       "s2t": "Adja hozzá az épületeket az irányítópulthoz",
       "s2x": "Exportáljon minden rendszert az alkalmazásból [[a WIFIGATE webhely irányítópultjára]].",
-      "s3t": "Lakosok hozzáadása",
-      "s3x": "Válassza ki, hogy ki használhatja az Automatikus megnyitást, és ki hívhat meg vendégeket. Állítson be ütemezett eseményeket, és kezelje az engedélyeket, az előzményeket és a távoli megnyitást egy böngészőből."
+      "s3t": "Adja hozzá a lakókat",
+      "s3x": "Vegye fel a lakókat, és döntse el, ki használhatja az Automatikus nyitást, és ki hívhat meg vendégeket. Állítson be ütemezett eseményeket, kezelje a jogosultságokat és az előzményeket, és nyisson távolról, bármilyen böngészőből."
     },
     "benefits": {
-      "eyebrow": "Miért választják a karbantartó cégek a WIFIGATE Managert?",
-      "title": "Könnyű belépés minden épületbe",
-      "subtitle": "Minden, amire csapatának szüksége van, hogy megkönnyítse a lakók belépését az összes épületébe.",
-      "b1t": "Minden épülete egy helyen",
-      "b1x": "Tekintse meg az összes épületet egy pillantással egyetlen műszerfalról.",
-      "b2t": "Amikor egy lakó elköltözik, távolítsa el a hozzáférését",
-      "b2x": "Hozzáférés megadása vagy visszavonása a lakosok és a szolgáltatók számára másodpercek alatt, az egész épület kódjának megváltoztatása nélkül.",
-      "b3t": "Tudja, ki és mikor jött be",
-      "b3x": "Minden épület rendelkezik teljes hozzáférési előzményekkel, amelyek segítenek kivizsgálni az eseményeket és a panaszokat.",
-      "b4t": "Minden épület kezelje a hozzáférést anélkül, hogy feladná az irányítást",
-      "b4x": "Minden épülethez ki kell nevezni adminisztrátorokat, például a lakószövetség tagjait. Csak az épületüket látják, a számlázási adatokat nem.",
-      "b5t": "Internet nélkül működik a helyszínen",
-      "b5x": "A telefonok Bluetooth-on keresztül nyitják a bejáratot, még akkor is, ha az épületben nincs internetkapcsolat.",
-      "b6t": "Meglévő berendezéseivel működik",
-      "b6x": "Csatlakoztassa a WIFIGATE vezérlőt meglévő kapukhoz, bejárati ajtókhoz, parkolókorlátokhoz vagy redőnyökhöz. A meglévő kaputelefon vagy beléptető rendszer mellett működik."
+      "eyebrow": "Miért választják az épületüzemeltetők a WIFIGATE Managert?",
+      "title": "Gördülékeny belépés. Minden épületben.",
+      "subtitle": "Minden, amire egy épületüzemeltetőnek szüksége van, hogy a lakók az összes épületbe gördülékenyen bejussanak.",
+      "b1t": "Minden épület egy helyen",
+      "b1x": "Az összes épülete egyetlen irányítópulton jelenik meg, így mindet egy pillantással áttekintheti.",
+      "b2t": "Elköltözött egy lakó? Vonja vissza a jogosultságát",
+      "b2x": "Lakókat, beszállítókat és szakembereket másodpercek alatt hozzáadhat vagy törölhet, anélkül hogy az egész épületben kódot kellene cserélni.",
+      "b3t": "Tudja, ki lépett be és mikor",
+      "b3x": "Teljes belépési előzmények minden épülethez, amelyek segítenek a panaszok és a rendkívüli események kivizsgálásában.",
+      "b4t": "A közös képviselő kezeli, az irányítás Önnél marad",
+      "b4x": "Minden épülethez külön adminisztrátorokat jelölhet ki, például a közös képviselőt. Ők csak a saját épületüket látják, a számlázási adatokat nem.",
+      "b5t": "Internet nélkül is működik",
+      "b5x": "A bejárat közelében a telefonról Bluetooth-kapcsolaton keresztül lehet nyitni, akkor is, ha az épületben nincs internet.",
+      "b6t": "A meglévő berendezésekkel működik",
+      "b6x": "A WIFIGATE vezérlő a meglévő kapukhoz, bejárati ajtókhoz, parkolósorompókhoz és redőnyökhöz csatlakozik, és a már telepített kaputelefonnal vagy beléptetőrendszerrel párhuzamosan működik."
     },
     "faq": {
       "q1": "Hogyan kapja meg a lakó az Automatikus nyitást?",
-      "a1": "Az épület adminisztrátora engedélyezheti az Automatikus megnyitást egy lakó számára, amikor meghívja őket.",
+      "a1": "Az épület adminisztrátora már a meghíváskor engedélyezi a lakónak az Automatikus nyitást.",
       "q2": "Ki küldhet vendégmeghívót?",
-      "a2": "Az adminisztrátorok és azok a lakók, akiknek az adminisztrátor ezt engedélyezte\nA futárnak küldött gyors meghívó 15 perctől 24 óráig terjedő ideig érvényes\nA lakó visszavonhatja az általa küldött meghívókat, az adminisztrátor pedig bármelyik meghívót",
-      "q3": "Egy vendégnek telepítenie kell az alkalmazást?",
-      "a3": "Igen. A vendégek telepítik a WIFIGATE alkalmazást, megnyitják a kapott linket, és telefonjukkal kinyitják a bejáratot, amikor megérkeznek.",
-      "q4": "Milyen rendszereket kezelhetek?",
-      "a4": "Kapu, Dual Control és elektromos redőnyrendszerek, valamint ezek csoportjai. Az elektromos redőnyt csak az alkalmazásból, mellette állva működtetheti.",
+      "a2": "Az adminisztrátorok és azok a lakók, akiknek az adminisztrátor ezt engedélyezte\nA futárnak küldött gyors meghívó 15 perc és 24 óra közötti ideig érvényes\nA lakó visszavonhatja az általa küldött meghívókat, az adminisztrátor pedig bármelyik meghívót",
+      "q3": "Telepítenie kell a vendégnek egy alkalmazást?",
+      "a3": "Igen, a WIFIGATE alkalmazást. A vendég megnyitja a kapott linket, és amikor megérkezik, a telefonjáról nyitja ki a bejáratot.",
+      "q4": "Milyen rendszerek kezelhetők?",
+      "a4": "A Gate, a Dual Control és az elektromos redőny típusú rendszerek, valamint ezek csoportjai. Az elektromos redőny csak az alkalmazásból, a redőny mellett állva működtethető.",
       "q5": "Kezelhetek több épületet vagy ügyfelet?",
-      "a5": "Igen. Minden területnek vagy ügyfélnek saját szervezete és rendszergazdája lehet. Az első 3 szervezet ingyenes, és minden további szervezet havi $1-ba kerül.",
-      "q6": "Hány épülete lehet egy szervezetnek?",
-      "a6": "Egy szervezetben nincs korlátozva az épületek száma. Rendszereket bármikor hozzáadhat.",
-      "q7": "Mit láthatnak egy épület adminisztrátorai?",
-      "a7": "A szervezeti adminisztrátorok csak a saját szervezetükben kezelhetik a rendszereket.\n\nNem láthatják más szervezeteket, személyes rendszereit vagy számlázási adatait.",
-      "q8": "Mi történik, ha a bejáratnál nincs internet kapcsolat?",
-      "a8": "A telefonról a bejáratnál történő nyitás Bluetooth-on keresztül működik, és nem függ az internet-hozzáféréstől, a szolgáltatástól vagy az előfizetéstől.",
+      "a5": "Igen. Minden terület vagy ügyfél lehet külön szervezet, saját adminisztrátorokkal. 3 szervezet ingyenes, minden további szervezet díja havi $1.",
+      "q6": "Hány épület tartozhat egy szervezethez?",
+      "a6": "Nincs korlátozás. Egy szervezethez annyi épület tartozhat, amennyit csak szeretne, és bármikor hozzáadhat új rendszereket.",
+      "q7": "Mit lát a közös képviselő?",
+      "a7": "A szervezet adminisztrátorai csak a saját szervezetük rendszereit kezelik.\n\nNem látják a többi szervezetet, az Ön saját rendszereit és a számlázási adatokat.",
+      "q8": "Mi történik, ha a bejáratnál nincs internet?",
+      "a8": "A bejárat közelében a telefonról Bluetooth-kapcsolaton keresztül lehet nyitni. Ez nem függ az internettől, a szolgáltatástól vagy az előfizetéstől.",
       "q9": "Biztonságosak a parancsok?",
-      "a9": "Az adatok és a parancsok titkosított kapcsolatokon haladnak át a műszerfal, a szervereink és a vezérlő között. Jelentkezzen be az irányítópultra a Google vagy az Apple segítségével és egy ellenőrző kóddal.",
-      "q10": "Hogyan történik a havi díj kiszámítása?",
+      "a9": "Az adatokat és a parancsokat titkosított kapcsolatokon továbbítjuk az irányítópult, a szervereink és a vezérlő között. Az irányítópultra Google- vagy Apple-fiókkal és egy ellenőrző kóddal lehet bejelentkezni.",
+      "q10": "Hogyan számítjuk ki a havi díjat?",
       "a10": "Rendszerenként $1.90 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban, áfa nélkül értendők",
       "q11": "Van minimális díj?",
-      "a11": "Igen. Aktív előfizetés esetén a minimum havi $1.90, egy rendszer ára, még akkor is, ha nincs rendszer összekapcsolva. Magának a WIFIGATE vezérlőnek nincs szüksége előfizetésre."
+      "a11": "Igen. Aktív előfizetésnél a havi díj legalább $1.90, azaz egy rendszer ára, társított rendszer nélkül is. Magához a WIFIGATE vezérlőhöz soha nem kell előfizetés."
     },
     "cta": {
-      "title": "Tegye könnyebbé a mindennapi belépést lakói számára",
-      "text": "Mondja el, hány épületet kezel, és mi segítünk az indulásban.",
+      "title": "Adjon lakóinak olyan belépést, amelynek előnyeit minden nap érzik",
+      "text": "Mondja el, hány épületet kezel, és Önnel együtt megtervezzük az indulást.",
       "button": "Beszéljünk"
     },
     "audience": {
-      "label": "Kinek készült:",
+      "label": "Ide ajánljuk:",
       "residential": "Lakóépületek",
       "offices": "Irodák",
       "sports": "Sportlétesítmények",
@@ -185,18 +185,18 @@ export default {
     },
     "secure": {
       "eyebrow": "Biztonság",
-      "title": "Nagy léptékű irányítás, biztonságosan",
+      "title": "Sok épület, biztonságos irányítás",
       "subtitle": "Sok bejáratot kezelő szervezeteknek terveztük.",
       "i1t": "Titkosított kommunikáció",
-      "i1x": "A parancsok és a jogosultságok titkosított kapcsolaton keresztül haladnak, amelynek célja, hogy védje a hozzáférési adatokat továbbítás közben.",
+      "i1x": "A parancsokat és a jogosultságokat titkosított kapcsolaton küldjük, hogy útközben is védjük a hozzáférési adatokat.",
       "i2t": "A helyszíni nyitás továbbra is működik",
-      "i2x": "A bejáratnál a telefonról történő nyitás helyben is működik, internetkapcsolat nélkül is.",
+      "i2x": "A bejárat közelében a telefonról helyben továbbra is lehet nyitni, internetkapcsolat nélkül is.",
       "i3t": "Szerepkörök minden csapatnak",
-      "i3x": "Minden szervezet adminisztrátorai csak azokat a rendszereket kezelik, amelyekért felelősek."
+      "i3x": "Minden szervezet adminisztrátorai csak azokat a rendszereket kezelik, amelyekért felelnek."
     },
     "shop": {
       "title": "Minden egy WIFIGATE vezérlővel kezdődik",
-      "text": "Az irányítópultján minden rendszer egy bejáratnál felszerelt WIFIGATE vezérlő. Válassza ki a webáruházban a kapujához, ajtajához vagy redőnyéhez illő vezérlőt.",
+      "text": "Az irányítópulton minden rendszer egy-egy WIFIGATE vezérlő, amelyet a bejáratnál szereltek fel. Válassza ki a webáruházban a kapujához, ajtajához vagy redőnyéhez illő vezérlőt.",
       "button": "Tovább a webáruházba"
     }
   }

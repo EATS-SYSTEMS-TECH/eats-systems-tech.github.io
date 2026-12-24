@@ -3,49 +3,49 @@
 
 export default {
   "shabbat-clock-electric-gate": {
-    "label": "Otomatik Kapı için Şabat Zamanlayıcısı",
+    "label": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı",
     "aboutName": "Şabat zamanlayıcısı",
     "mentionsName": "Şabat",
     "eyebrow": "WIFIGATE zamanlanmış görevleri",
-    "title": "Otomatik kapı için Şabat zamanlayıcısı: Şabat'ta hiçbir şeye dokunmak gerekmez",
-    "heroLead": "Kapının ne zaman açık kalacağını uygulamadan önceden ayarlayın, örneğin Şabat girmeden önceki bir saatten Şabat çıktıktan sonraki bir saate kadar; program her hafta kendiliğinden tekrarlanır. Şabat günü kimsenin kumandaya basması, uygulama açması veya bir düğmeye dokunması gerekmez.",
+    "title": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı: Şabat'ta hiçbir şeye dokunmanız gerekmez",
+    "heroLead": "Kapının hangi saatlerde açık kalacağını uygulamadan önceden ayarlayın, örneğin Şabat girmeden önce başlayıp Şabat çıktıktan sonra bitecek şekilde. Program her hafta kendiliğinden tekrarlanır. Şabat günü kimsenin kumandaya basması, uygulamayı açması veya bir düğmeye dokunması gerekmez.",
     "highlights": [
       {
         "icon": "clock",
         "title": "Bir kez ayarlayın, her Şabat çalışsın",
-        "text": "Cuma ve cumartesi günlerine kapıyı açık tutan yeşil bir görev işaretleyin; bu görev her hafta kendiliğinden tekrarlanır. Program kimsenin telefonunda değil, kapının kendi cihazında saklanır ve çalışır."
+        "text": "Cuma ve cumartesi günlerine yeşil bir “Kapı açık” görevi ekleyin; bu görev her hafta kendiliğinden tekrarlanır. Program kimsenin telefonunda değil, kapının kendi cihazında saklanır ve oradan çalışır."
       },
       {
         "icon": "calendar",
-        "title": "Bayramlar için de, önceden",
-        "text": "Bayram da Şabat gibi akşam başlar; bu yüzden ona önceden, 90 gün ilerisine kadar tek seferlik görevler ekleyin: bayram arifesinde gece yarısına kadar, bayram gününde ise gece yarısından bayram çıkana kadar. Roş Aşana, Yom Kipur, Sukot, Simhat Tora, Pesah ve Şavuot programa böyle girer ve bu görevlerin her biri, tarihi geçtikten sonra kendiliğinden silinir."
+        "title": "Bayramlar için de önceden",
+        "text": "Bayram da Şabat gibi akşam başlar; bu yüzden bayram için en fazla 90 gün önceden tek seferlik görevler eklersiniz: arife günü gece yarısına kadar, bayram günü ise gece yarısından bayram çıkana kadar. Roş Aşana, Yom Kipur, Sukot, Simhat Tora, Pesah ve Şavuot programa böyle girer; bu görevlerin her biri, tarihi geçtikten sonra kendiliğinden silinir."
       },
       {
         "icon": "gate",
         "title": "Elektrik panosunda ayrı bir Şabat zamanlayıcısına gerek yok",
-        "text": "Elektrik panosuna veya kapının kontrol ünitesinin yanına ek bir zamanlayıcı gerekmez, saatleri değiştirmek için de teknisyene gerek yoktur. Zamanlama, hafta içi kapıyı telefondan açan sistemin ta kendisi olan WIFIGATE'te yerleşiktir; belirlediğiniz saatlerin dışında kapı her zamanki gibi çalışır."
+        "text": "Elektrik panosuna veya kapının kontrol ünitesinin yanına ek bir zamanlayıcı gerekmez, saatleri değiştirmek için teknisyen çağırmanıza da gerek yoktur. Zamanlama özelliği, hafta içi kapıyı telefondan açtığınız sistemin, yani WIFIGATE'in içinde hazır gelir. Belirlediğiniz saatlerin dışında kapı her zamanki gibi çalışır."
       }
     ],
     "intro": {
-      "title": "Otomatik kapı için Şabat zamanlayıcısı nedir?",
-      "text": "Otomatik kapı için Şabat zamanlayıcısı, kapıyı Şabat'ta ve bayramlarda belirli saatlerde açık ya da kapalı tutan bir programdır; böylece kimse kapıyı çalıştırmadan girip çıkılabilir. WIFIGATE'te bu program, mevcut kapı kontrol ünitesine bağlanan cihazda yerleşiktir: uygulamadan önceden, 10 dakikalık adımlarla en fazla 50 görev ayarlarsınız ve cihaz bunları kapıda internet olmadan ve aylık abonelik olmadan kendi başına çalıştırır. Ayrı bir “Şabat modu” anahtarı yoktur: zamanlayıcıyı uygulamadaki zamanlanmış görevler ekranından ayarlarsınız."
+      "title": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı nedir?",
+      "text": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı, kapıyı Şabat'ta ve bayramlarda belirli saatlerde açık ya da kapalı tutan bir programdır; böylece kimse kapıyı çalıştırmadan girip çıkabilirsiniz. WIFIGATE'te bu program, kapının mevcut kontrol ünitesine bağlanan cihazın içindedir: uygulamadan önceden, 10 dakikalık adımlarla en fazla 50 görev ayarlarsınız; cihaz bunları kendi başına çalıştırır, kapıda internet de aylık abonelik de gerekmez. Ayrı bir “Şabat modu” düğmesi yoktur: zamanlayıcıyı uygulamadaki zamanlanmış görevler ekranından ayarlarsınız."
     },
     "steps": {
-      "title": "Otomatik kapı için Şabat zamanlayıcısı nasıl ayarlanır",
+      "title": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı nasıl ayarlanır",
       "items": [
-        "Kapının yanında sistem yöneticisi uygulamada zamanlanmış görevler ekranını açar ve cuma gününü seçer.",
-        "Kapıyı açık tutan yeşili seçin, açılış saatinden gece yarısına (24:00) kadar sürecek bir görev işaretleyin ve kaydedin.",
-        "Cumartesi gününü ve yine yeşili seçin, 00:00'dan Şabat çıktıktan sonraki bir saate kadar sürecek bir görev işaretleyin ve kaydedin. İki görev gece yarısı birleşir, böylece kapı kesintisiz açık kalır; ikisi de her hafta kendiliğinden tekrarlanır.",
-        "Bir bayram için 90 gün ilerisine kadar iki tek seferlik görev ekleyin: bayram arifesinde açılış saatinden gece yarısına kadar, bayram gününde ise 00:00'dan bayram çıktıktan sonraki bir saate kadar."
+        "Yönetici, kapının yanındayken uygulamada zamanlanmış görevler ekranını açar ve cuma gününü seçer.",
+        "Yeşili, yani “Kapı açık” seçeneğini seçin, açılış saatinden gece yarısına (24:00) kadar süren bir görev ekleyin ve kaydedin.",
+        "Cumartesi gününü ve yine yeşili seçin, 00:00'dan Şabat çıktıktan sonraki bir saate kadar süren bir görev ekleyin ve kaydedin. İki görev gece yarısı birleşir, böylece kapı kesintisiz açık kalır; ikisi de her hafta kendiliğinden tekrarlanır.",
+        "Bayram için, en fazla 90 gün önceden iki tek seferlik görev ekleyin: arife günü açılış saatinden gece yarısına kadar, bayram günü ise 00:00'dan bayram çıktıktan sonraki bir saate kadar."
       ],
       "note": "Saatler 10 dakikalık adımlarla ayarlanır. Bulunduğunuz yerde Şabat gece yarısından sonra çıkıyorsa pazar günü için de 00:00'dan başlayan bir görev ekleyin."
     },
-    "benefitsTitle": "Otomatik bahçe kapısı için WIFIGATE Şabat zamanlayıcısında neler var",
+    "benefitsTitle": "WIFIGATE Şabat zamanlayıcısı kapınıza neler sunuyor",
     "benefits": [
       {
         "icon": "calendar-clock",
         "title": "Bir kez ayarlayın. Her Şabat çalışır.",
-        "text": "Cuma ve cumartesi günlerine yeşil “Kapı açık” görevleri işaretleyin; kapının cihazı bunları her hafta kendiliğinden çalıştırır.",
+        "text": "Cuma ve cumartesi günlerine yeşil “Kapı açık” görevleri ekleyin; kapının cihazı bunları her hafta kendiliğinden çalıştırır.",
         "tags": [
           "En fazla 50 görev",
           "10 dakikalık adımlar"
@@ -69,17 +69,17 @@ export default {
       {
         "icon": "lock-open",
         "title": "Şabat'ta girip çıkın. Hiçbir şeye dokunmadan.",
-        "text": "Şabat'ta kapı belirlediğiniz saatlerde açık kalır ve kimsenin onu çalıştırması gerekmez.",
+        "text": "Şabat'ta kapı belirlediğiniz saatlerde açık kalır, kimsenin kapıyı çalıştırması gerekmez.",
         "tags": [
-          "Kumanda yok",
-          "Telefon yok",
-          "Düğme yok"
+          "Kumandasız",
+          "Telefonsuz",
+          "Düğmesiz"
         ]
       },
       {
         "icon": "calendar-check",
-        "title": "Bayramlar önceden planlanır",
-        "text": "Bayram arifesi ve bayram günü için 90 gün ilerisine kadar tek seferlik görevler ekleyin; her görev, tarihi geçince kendiliğinden silinir.",
+        "title": "Bayramları önceden planlayın",
+        "text": "Arife ve bayram günü için en fazla 90 gün önceden tek seferlik görevler ekleyin; her görev, tarihi geçince kendiliğinden silinir.",
         "tags": [
           "90 güne kadar",
           "Roş Aşana",
@@ -89,9 +89,9 @@ export default {
       {
         "icon": "clock",
         "title": "Saatleri uygulamadan değiştirin. Teknisyen gerekmez.",
-        "text": "Mevsim değiştiğinde saatleri “Zamanlanmış görevler” ekranında güncelleyip kaydedin.",
+        "text": "Mevsim değiştiğinde saatleri zamanlanmış görevler ekranında güncelleyip kaydedin.",
         "tags": [
-          "Sistem yöneticisi",
+          "Yönetici",
           "Kapının yanında"
         ]
       },
@@ -107,18 +107,18 @@ export default {
       {
         "icon": "smartphone",
         "title": "Hafta içi: telefon, kumanda veya düğme",
-        "text": "Belirlediğiniz saatlerin dışında kapı her zamanki gibi çalışır ve telefondan, kumandayla ya da düğmeyle açılır.",
+        "text": "Belirlediğiniz saatlerin dışında kapı her zamanki gibi çalışır; telefonla, kumandayla ya da düğmeyle açılır.",
         "tags": [
-          "Görevlerin dışında",
+          "Görev saatleri dışında",
           "Mevcut kumandalar"
         ]
       },
       {
         "icon": "gate",
-        "title": "Mevcut kapıya veya bariyere bağlanır",
-        "text": "WIFIGATE mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir Şabat zamanlayıcısına gerek kalmaz.",
+        "title": "Mevcut kapınıza veya bariyerinize bağlanır",
+        "text": "WIFIGATE, mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir Şabat zamanlayıcısına gerek kalmaz.",
         "tags": [
-          "Otomatik kapı",
+          "Elektrikli bahçe kapısı",
           "Otopark bariyeri"
         ]
       },
@@ -137,7 +137,7 @@ export default {
       "rows": [
         {
           "label": "Görevler",
-          "value": "Toplam en fazla 50, haftalık ve tek seferlik"
+          "value": "Haftalık ve tek seferlik, toplam en fazla 50"
         },
         {
           "label": "Zaman adımı",
@@ -145,7 +145,7 @@ export default {
         },
         {
           "label": "Bayramlar",
-          "value": "Bayram arifesinde ve bayram gününde tek seferlik görevler, 90 gün ilerisine kadar"
+          "value": "Arife ve bayram günü için tek seferlik görevler, en fazla 90 gün önceden"
         },
         {
           "label": "Açık veya kapalı",
@@ -153,7 +153,7 @@ export default {
         },
         {
           "label": "Program nerede",
-          "value": "Kapının cihazında saklanır ve çalışır"
+          "value": "Kapının cihazında saklanır ve oradan çalışır"
         },
         {
           "label": "Kapıda ne gerekir",
@@ -165,43 +165,43 @@ export default {
         },
         {
           "label": "Elektrik kesintisinden sonra",
-          "value": "Program korunur ve herhangi bir telefon kapıya bağlandığında görevler yeniden çalışır"
+          "value": "Program silinmez; herhangi bir telefon kapıya bağlandığında görevler yeniden çalışmaya başlar"
         },
         {
           "label": "Ödeme",
-          "value": "Cihaz için tek seferlik, aylık abonelik yok"
+          "value": "Cihaz için bir kez, aylık abonelik yok"
         }
       ]
     },
     "updatedLabel": "Son güncelleme: {date}",
-    "faqTitle": "Otomatik kapı için Şabat zamanlayıcısı hakkında sık sorulan sorular",
-    "seoTitle": "Otomatik Kapı için Şabat Zamanlayıcısı | WIFIGATE",
-    "seoDescription": "Otomatik kapı için Şabat zamanlayıcısı: Şabat ve bayram saatlerini uygulamadan önceden ayarlayın, kapı ve otopark bariyeri kumandasız, düğmesiz açık kalsın.",
-    "imageAlt": "Gün batımından önce bir konut sitesinin girişindeki otomatik kapı ve otopark bariyeri",
+    "faqTitle": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı hakkında sık sorulan sorular",
+    "seoTitle": "Şabat Zamanlayıcısı: Elektrikli Kapı ve Bariyer | WIFIGATE",
+    "seoDescription": "Elektrikli kapı ve bariyer için Şabat zamanlayıcısı: Şabat ve bayram saatlerini önceden ayarlayın, kapı kimse dokunmadan açık kalsın. SIM ve aylık abonelik yok.",
+    "imageAlt": "Gün batımından önce bir konut sitesinin girişindeki elektrikli bahçe kapısı ve otopark bariyeri",
     "faq": [
       {
         "question": "Şabat'ta telefona, kumandaya veya düğmeye dokunmak gerekir mi?",
-        "answer": "Hayır. Program kapının cihazında saklanır ve çalışır; bu nedenle Şabat'ta kimsenin uygulama açması, kumandaya basması veya düğmeye dokunması gerekmez. Elektrik kesintisinde ne olduğu aşağıda ayrı bir soruda açıklanıyor."
+        "answer": "Hayır. Program kapının cihazında saklanır ve oradan çalışır; bu nedenle Şabat'ta kimsenin uygulamayı açması, kumandaya basması veya düğmeye dokunması gerekmez. Elektrik kesintisinde ne olduğunu aşağıda ayrı bir soruda açıklıyoruz."
       },
       {
-        "question": "Otomatik kapı için Şabat zamanlayıcısı kullanmaya izin var mı?",
-        "answer": "WIFIGATE halaha konusunda hüküm vermez ve herhangi bir halaha onayı sunmaz. Teknik olarak saatler Şabat'tan önce ayarlanır ve Şabat günü program, kimse bir şey yapmadan cihazda çalışır. Kapınızla ilgili halaha soruları için, örneğin kapının sensörleri veya kapıdan geçiş konusunda, bir hahama danışmanızı öneririz."
+        "question": "Elektrikli bahçe kapısında Şabat zamanlayıcısı kullanmak dinen uygun mu?",
+        "answer": "WIFIGATE halaha konusunda hüküm vermez ve herhangi bir halaha onayı sunmaz. Teknik açıdan saatler Şabat'tan önce ayarlanır ve Şabat günü program, kimse bir şey yapmadan cihazda çalışır. Kapınızla ilgili halaha soruları için, örneğin kapının sensörleri veya kapıdan geçiş konusunda, bir hahama danışmanızı öneririz."
       },
       {
         "question": "Kapı bayramlar için de ayarlanabilir mi?",
-        "answer": "Evet. Bayram da Şabat gibi akşam başlar; bu yüzden 90 gün ilerisine kadar, bayram arifesine gece yarısına kadar sürecek tek seferlik bir görev ve bayram gününe gece yarısından başlayan tek seferlik bir görev eklersiniz. Bu görevlerin her biri yalnızca kendi tarihinde çalışır ve iki görev gece yarısı birbirine değer; böylece kapı kesintisiz açık kalır. Şabat'a bitişik bir bayram da aynı şekilde, gün gün kurulur. Tek seferlik bir görev aynı günün haftalık göreviyle çakışamaz; bu yüzden yalnızca haftalık görevin kapsamadığı saatleri kapsar."
+        "answer": "Evet. Bayram da Şabat gibi akşam başlar; bu yüzden arife gününe gece yarısına kadar süren, bayram gününe de gece yarısı başlayan tek seferlik birer görev eklersiniz. Bunu en fazla 90 gün önceden yapabilirsiniz. Bu görevlerin her biri yalnızca kendi tarihinde çalışır ve ikisi gece yarısı birleşir; böylece kapı kesintisiz açık kalır. Şabat'a bitişik bir bayramı da aynı şekilde, gün gün ayarlarsınız. Tek seferlik bir görev aynı günün haftalık göreviyle çakışamaz; bu yüzden yalnızca haftalık görevin dışında kalan saatleri kapsar."
       },
       {
-        "question": "Kapı Şabat giriş saatlerine kendiliğinden uyum sağlar mı?",
-        "answer": "Hayır. WIFIGATE mum yakma ve Şabat çıkış saatlerini hesaplamaz: belirlediğiniz saatler, siz değiştirene kadar her hafta aynı kalır. Örneğin Kudüs'te mum yakma saati kışın yaklaşık 16:00 ile yazın yaklaşık 19:10 arasında değişir; bu yüzden mevsim değiştiğinde saatleri güncellersiniz ya da tüm yıla uyan geniş bir aralığı önceden belirlersiniz."
+        "question": "Kapı, Şabat giriş saatlerine kendiliğinden uyum sağlar mı?",
+        "answer": "Hayır. WIFIGATE mum yakma ve Şabat çıkış saatlerini hesaplamaz: belirlediğiniz saatler, siz değiştirene kadar her hafta aynı kalır. Örneğin Kudüs'te mum yakma saati kışın yaklaşık 16:00 ile yazın yaklaşık 19:10 arasında değişir; bu yüzden mevsim değiştiğinde saatleri güncellersiniz ya da baştan tüm yıla uyan geniş bir aralık belirlersiniz."
       },
       {
         "question": "Elektrik kesilirse ne olur?",
-        "answer": "Program cihazda saklanır ve silinmez. Cihazda saat pili yoktur; bu nedenle elektrik geri geldikten sonra, herhangi bir telefon uygulamadan kapıya bağlanıp saati ayarlayana kadar görevler çalışmaz. O zamana kadar kapı her zamanki gibi çalışır ve açık tutulmaz, elektrik Şabat sırasında kesilmiş olsa bile. Elektrik Şabat'tan önce kesildiyse birinin Şabat girmeden kapıya bağlanması iyi olur."
+        "answer": "Program cihazda saklanır ve silinmez. Cihazda saat pili yoktur; bu nedenle elektrik geri geldikten sonra, herhangi bir telefon uygulamadan kapıya bağlanıp saati ayarlayana kadar görevler çalışmaz. O zamana kadar kapı her zamanki gibi çalışır; elektrik Şabat sırasında kesilmiş olsa bile açık tutulmaz. Elektrik Şabat'tan önce kesildiyse, Şabat girmeden birinin kapıya bağlanması iyi olur."
       },
       {
-        "question": "Yaz saatine veya kış saatine geçişte ne olur?",
-        "answer": "Cihaz saati ve yaz veya kış saatine geçişi, kendisine bağlanan telefonlardan alır. Geçişten sonra herhangi bir telefon bağlanana kadar görevler bir saat erken veya geç çalışabilir. İsrail'de yaz saatine geçiş cuma sabahı erken saatte yapılır; bu yüzden o gün birinin Şabat'tan önce kapıyı uygulamadan açması iyi olur."
+        "question": "Yaz veya kış saatine geçildiğinde ne olur?",
+        "answer": "Cihaz, saati ve yaz veya kış saatine geçişi kendisine bağlanan telefonlardan alır. Geçişten sonra herhangi bir telefon bağlanana kadar görevler bir saat erken veya geç çalışabilir. İsrail'de yaz saatine cuma günü sabaha karşı geçilir; bu yüzden o gün birinin Şabat'tan önce kapıyı uygulamadan açması iyi olur."
       },
       {
         "question": "Zamanlanmış bir görev sırasında kapı uygulamadan açılabilir mi?",
@@ -209,23 +209,23 @@ export default {
       },
       {
         "question": "Kapı belirli saatlerde, örneğin geceleri, kilitli de tutulabilir mi?",
-        "answer": "Evet. Kırmızı bir kapalı kapı görevi, kapıyı belirlediğiniz saatlerde kapalı tutar; yeşil bir görev ise açık tutar. Görevler birbiriyle çakışmaz; bu yüzden günü açık ve kapalı saatlere bölersiniz, toplamda en fazla 50 görevle."
+        "answer": "Evet. Kırmızı bir “Kapı kapalı” görevi kapıyı belirlediğiniz saatlerde kapalı tutar, yeşil bir görev ise açık tutar. Görevler birbiriyle çakışamaz; bu yüzden günü, toplamda en fazla 50 görevle, açık ve kapalı saatlere bölersiniz."
       },
       {
         "question": "Mevcut kapıya veya bariyere kurulabilir mi?",
-        "answer": "WIFIGATE mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir zamanlayıcıya gerek kalmaz ve görevlerin dışında kapı kumandalardan ve düğmeden çalışmaya devam eder. Kontrol ünitenizle uyumlu olup olmadığını öğrenmek için kapının bilgilerini bize WhatsApp'tan gönderin."
+        "answer": "WIFIGATE, mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir zamanlayıcıya gerek kalmaz. Görevlerin dışında kapı, kumandalarla ve düğmeyle çalışmaya devam eder. Kontrol ünitenizle uyumlu olup olmadığını öğrenmek için kapının bilgilerini bize WhatsApp'tan gönderin."
       },
       {
         "question": "Kapıda SIM, modem veya internet gerekir mi?",
-        "answer": "Hayır. Program kapının cihazında internet, SIM kart ve modem olmadan saklanır ve çalışır. Telefon cihaza doğrudan bağlanır; bu yüzden görevleri kapının yanındayken ayarlarsınız."
+        "answer": "Hayır. Program kapının cihazında saklanır ve internet, SIM kart veya modem olmadan çalışır. Telefon cihaza doğrudan bağlanır; bu yüzden görevleri kapının yanındayken ayarlarsınız."
       },
       {
         "question": "Kapı için Şabat zamanlayıcısı kimlere uygundur?",
-        "answer": "Konut binaları ve site yönetimleri, yönetim şirketleri, otomatik bahçe kapısı, site giriş kapısı veya otopark bariyeri olan mahalleler ve yerleşim yerleri, sinagoglar ve kurumlar ile kapının Şabat'ta ve bayramlarda açık kalması gereken her tesis için uygundur. Ortak kullanılan bir binada saatleri sakinlerle veya bina yönetimiyle birlikte belirlemenizi öneririz."
+        "answer": "Apartmanlar ve apartman yönetimleri, site yönetim şirketleri, elektrikli bahçe kapısı veya otopark bariyeri olan mahalleler ve yerleşim yerleri, sinagoglar ve kurumlar ile kapının Şabat'ta ve bayramlarda açık kalması gereken her yer için uygundur. Ortak kullanılan bir binada saatleri sakinlerle veya apartman yönetimiyle birlikte belirlemenizi öneririz."
       },
       {
-        "question": "Ne kadar tutar? Aylık bir ücret var mı?",
-        "answer": "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik veya otomatik ödeme talimatı yoktur ve zamanlanmış görevler buna dahildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
+        "question": "Fiyatı ne kadar? Aylık bir ücret var mı?",
+        "answer": "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik ve otomatik ödeme talimatı yoktur, zamanlanmış görevler de fiyata dahildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
       }
     ]
   }

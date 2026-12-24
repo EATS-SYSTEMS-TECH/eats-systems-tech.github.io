@@ -3,57 +3,57 @@
 
 export default {
   "shabbat-clock-electric-gate": {
-    "label": "Shabbat timer para sa awtomatikong gate",
+    "label": "Shabbat timer para sa automatic gate",
     "aboutName": "Shabbat timer",
     "mentionsName": "Shabbat",
     "eyebrow": "Mga naka-iskedyul na event ng WIFIGATE",
-    "title": "Shabbat timer para sa awtomatikong gate, walang gagalawin sa Shabbat",
-    "heroLead": "Itakda nang maaga sa app kung kailan mananatiling bukas ang gate, halimbawa mula bago magsimula ang Shabbat hanggang pagkatapos nito, at kusang uulit ang iskedyul bawat linggo. Sa mismong Shabbat, walang kailangang pumindot ng remote, magbukas ng app o humawak ng pindutan.",
+    "title": "Shabbat timer para sa automatic gate, walang kailangang hawakan sa Shabbat",
+    "heroLead": "Itakda nang maaga sa app kung kailan mananatiling bukas ang gate, halimbawa mula bago magsimula ang Shabbat hanggang pagkatapos nito, at kusang uulit ang iskedyul linggo-linggo. Sa mismong Shabbat, walang sinumang kailangang pumindot ng remote, magbukas ng app o humawak ng button.",
     "highlights": [
       {
         "icon": "clock",
-        "title": "Itakda nang isang beses, gagana tuwing Shabbat",
-        "text": "Markahan sa Biyernes at sa Sabado ang isang berdeng event na nagpapanatiling bukas sa gate, at kusa itong uulit bawat linggo. Naka-save at tumatakbo ang iskedyul sa mismong device ng gate, hindi sa telepono ng sinuman."
+        "title": "Isang beses itatakda, gagana tuwing Shabbat",
+        "text": "Maglagay ng berdeng event na “Bukas ang gate” sa Biyernes at sa Sabado, at kusa itong uulit linggo-linggo. Naka-save at tumatakbo ang iskedyul sa mismong device ng gate, hindi sa telepono ng kahit sino."
       },
       {
         "icon": "calendar",
-        "title": "Pati sa mga pista, nang maaga",
-        "text": "Nagsisimula ang pista sa gabi, gaya ng Shabbat, kaya magdagdag para dito ng mga event na isang beses lang, hanggang 90 araw nang maaga: sa bisperas ng pista hanggang hatinggabi, at sa araw ng pista mula hatinggabi hanggang matapos ito. Ganito napapasok sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Paskuwa at Shavuot, at kusang nabubura ang bawat ganitong event kapag lumipas na ang petsa nito."
+        "title": "Pati mga holiday, nang maaga",
+        "text": "Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya maagang idinaragdag para dito ang mga event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday hanggang hatinggabi, at sa araw ng holiday mula hatinggabi hanggang matapos ito. Ganito nailalagay sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Paskuwa at Shavuot, at kusang nabubura ang bawat event na ito kapag lumipas na ang petsa."
       },
       {
         "icon": "gate",
-        "title": "Walang hiwalay na Shabbat timer sa panel ng kuryente",
-        "text": "Hindi na kailangan ng dagdag na timer sa panel ng kuryente o sa tabi ng controller ng gate, at hindi kailangan ng teknisyan para baguhin ang mga oras. Nakapaloob na ang pag-iiskedyul sa WIFIGATE, ang parehong system na nagbubukas ng gate gamit ang telepono sa karaniwang araw, at sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati."
+        "title": "Walang hiwalay na Shabbat timer sa electrical panel",
+        "text": "Hindi kailangan ng dagdag na timer sa electrical panel o sa tabi ng controller ng gate, at hindi kailangan ng technician para baguhin ang oras. Kasama na ang pag-iskedyul sa WIFIGATE, ang mismong system na nagbubukas ng gate mula sa telepono sa karaniwang araw. Sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati."
       }
     ],
     "intro": {
-      "title": "Ano ang Shabbat timer para sa awtomatikong gate?",
-      "text": "Ang Shabbat timer para sa awtomatikong gate ay isang iskedyul na nagpapanatiling bukas, o sarado, ang gate sa mga takdang oras tuwing Shabbat at pista, para makapasok at makalabas ang mga tao nang walang sinumang nagpapagana nito. Sa WIFIGATE, nakapaloob ang iskedyul sa device na nakakonekta sa kasalukuyang controller ng gate: magtatakda kayo nang maaga sa app ng hanggang 50 event, nang tig-10 minuto, at ang device mismo ang magpapatakbo sa mga ito, nang walang internet sa gate at walang buwanang subscription. Walang hiwalay na switch na “Shabbat mode”: itinatakda ito sa screen ng mga naka-iskedyul na event sa app."
+      "title": "Ano ang Shabbat timer para sa automatic gate?",
+      "text": "Ang Shabbat timer para sa automatic gate ay iskedyul na nagpapanatiling bukas, o sarado, sa gate sa mga takdang oras tuwing Shabbat at holiday, para makapasok at makalabas ang mga tao nang walang nagpapaandar nito. Sa WIFIGATE, kasama na ang iskedyul sa device na nakakonekta sa kasalukuyang controller ng gate: nagtatakda kayo nang maaga sa app ng hanggang 50 event (10 minuto ang pagitan ng mga oras na mapipili), at ang device na mismo ang nagpapatakbo sa mga ito, walang internet sa gate at walang buwanang subscription. Wala itong hiwalay na switch na “Shabbat mode”: sa screen na “Naka-iskedyul na event” sa app ito itinatakda."
     },
     "steps": {
-      "title": "Paano itakda ang Shabbat timer para sa awtomatikong gate",
+      "title": "Paano i-set up ang Shabbat timer para sa automatic gate",
       "items": [
-        "Sa tabi ng gate, binubuksan ng admin ng system ang screen ng mga naka-iskedyul na event sa app at pinipili ang Biyernes.",
-        "Piliin ang berde, ang event na bukas ang gate, markahan ang isang event mula sa oras ng pagbukas hanggang hatinggabi (24:00), at i-save.",
-        "Piliin ang Sabado, piliin muli ang berde, markahan ang isang event mula 00:00 hanggang pagkatapos ng Shabbat, at i-save. Nagdudugtong ang dalawang event sa hatinggabi, kaya tuloy-tuloy na bukas ang gate, at kusa silang umuulit bawat linggo.",
-        "Para sa pista, magdagdag ng dalawang event na isang beses lang, hanggang 90 araw nang maaga: sa bisperas ng pista mula sa oras ng pagbukas hanggang hatinggabi, at sa araw ng pista mula 00:00 hanggang pagkatapos ng pista."
+        "Sa tabi ng gate, binubuksan ng admin ng system ang screen na “Naka-iskedyul na event” sa app at pinipili ang Biyernes.",
+        "Piliin ang berde, “Bukas ang gate”, maglagay ng event mula sa oras ng pagbukas hanggang hatinggabi (24:00), at i-save.",
+        "Piliin ang Sabado, piliin ulit ang berde, maglagay ng event mula 00:00 hanggang pagkatapos ng Shabbat, at i-save. Magkadugtong ang dalawang event sa hatinggabi, kaya tuloy-tuloy na bukas ang gate, at kusang umuulit ang mga ito linggo-linggo.",
+        "Para sa holiday, magdagdag ng dalawang event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday mula sa oras ng pagbukas hanggang hatinggabi, at sa araw ng holiday mula 00:00 hanggang pagkatapos nito."
       ],
-      "note": "Itinatakda ang mga oras nang tig-10 minuto. Kung natatapos ang Shabbat pagkalipas ng hatinggabi sa inyong lugar, magdagdag din ng event sa Linggo mula 00:00."
+      "note": "10 minuto ang pagitan ng mga oras na mapipili. Kung lampas hatinggabi natatapos ang Shabbat sa inyong lugar, magdagdag din ng event sa Linggo mula 00:00."
     },
     "benefitsTitle": "Ano ang kasama sa Shabbat timer ng WIFIGATE para sa gate",
     "benefits": [
       {
         "icon": "calendar-clock",
-        "title": "Itakda nang isang beses. Gagana tuwing Shabbat.",
-        "text": "Markahan ang mga berdeng event na “Bukas ang gate” sa Biyernes at Sabado, at kusang pinapatakbo ng device ng gate ang mga ito bawat linggo.",
+        "title": "Isang beses itatakda. Gagana tuwing Shabbat.",
+        "text": "Maglagay ng mga berdeng event na “Bukas ang gate” sa Biyernes at Sabado, at kusang patatakbuhin ng device ng gate ang mga ito linggo-linggo.",
         "tags": [
           "Hanggang 50 event",
-          "Tig-10 minuto"
+          "10 minutong pagitan"
         ],
         "visual": {
           "type": "schedule",
           "heading": "Bukas ang gate sa Shabbat",
-          "status": "Lingguhan",
+          "status": "Linggo-linggo",
           "rows": [
             {
               "day": "Biyernes",
@@ -68,18 +68,18 @@ export default {
       },
       {
         "icon": "lock-open",
-        "title": "Pasok at labas sa Shabbat. Walang gagalawin.",
-        "text": "Sa Shabbat, nananatiling bukas ang gate sa mga oras na itinakda ninyo, at walang kailangang magpagana nito.",
+        "title": "Labas-pasok sa Shabbat. Walang kailangang hawakan.",
+        "text": "Sa Shabbat, nananatiling bukas ang gate sa mga oras na itinakda ninyo, at walang sinumang kailangang magpaandar nito.",
         "tags": [
           "Walang remote",
           "Walang telepono",
-          "Walang pindutan"
+          "Walang button"
         ]
       },
       {
         "icon": "calendar-check",
-        "title": "Mga pistang nakaplano nang maaga",
-        "text": "Magdagdag ng mga isang beses na event para sa bisperas ng pista at sa araw ng pista, hanggang 90 araw nang maaga, at kusang nabubura ang bawat event kapag lumipas na ang petsa nito.",
+        "title": "Mga holiday, planado nang maaga",
+        "text": "Magdagdag ng mga event na isang beses lang para sa bisperas at sa araw ng holiday, hanggang 90 araw mula ngayon, at kusang nabubura ang bawat event kapag lumipas na ang petsa nito.",
         "tags": [
           "Hanggang 90 araw",
           "Pista ng Rosh Hashanah",
@@ -88,8 +88,8 @@ export default {
       },
       {
         "icon": "clock",
-        "title": "Baguhin ang oras sa app. Walang teknisyan.",
-        "text": "Kapag nagbago ang panahon, i-update ang mga oras sa screen na “Mga naka-iskedyul na event” at i-save.",
+        "title": "Baguhin ang oras sa app. Walang technician.",
+        "text": "Kapag nag-iba na ang season, i-update ang oras sa screen na “Naka-iskedyul na event” at i-save.",
         "tags": [
           "Admin ng system",
           "Sa tabi ng gate"
@@ -97,8 +97,8 @@ export default {
       },
       {
         "icon": "lock",
-        "title": "Ikandado ang gate sa mga takdang oras, halimbawa sa gabi",
-        "text": "Ang pulang event na “Sarado ang gate” ay nagpapanatiling sarado sa gate sa mga oras na itinakda ninyo, at ang berdeng event ay nagpapanatiling bukas dito.",
+        "title": "I-lock ang gate sa mga takdang oras, halimbawa sa gabi",
+        "text": "Sa pulang event na “Sarado ang gate”, nananatiling sarado ang gate sa mga oras na itinakda ninyo. Sa berdeng event naman, nananatili itong bukas.",
         "tags": [
           "Pulang event",
           "Berdeng event"
@@ -106,26 +106,26 @@ export default {
       },
       {
         "icon": "smartphone",
-        "title": "Sa karaniwang araw: telepono, remote, o pindutan",
-        "text": "Sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati at nabubuksan gamit ang telepono, remote, o pindutan.",
+        "title": "Sa karaniwang araw: telepono, remote o button",
+        "text": "Sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati at nabubuksan gamit ang telepono, remote o button.",
         "tags": [
-          "Kapag walang event",
+          "Sa labas ng mga event",
           "Mga kasalukuyang remote"
         ]
       },
       {
         "icon": "gate",
-        "title": "Kumokonekta sa kasalukuyang gate o harang",
-        "text": "Kumokonekta ang WIFIGATE sa controller ng kasalukuyang gate o harang, kaya hindi na kailangan ng hiwalay na Shabbat timer sa panel ng kuryente.",
+        "title": "Ikinokonekta sa kasalukuyan ninyong gate o barrier",
+        "text": "Kumokonekta ang WIFIGATE sa kasalukuyang controller ng gate o barrier, kaya hindi kailangan ng hiwalay na Shabbat timer sa electrical panel.",
         "tags": [
-          "Awtomatikong gate",
-          "Harang sa paradahan"
+          "Automatic gate",
+          "Barrier sa paradahan"
         ]
       },
       {
         "icon": "sim-off",
-        "title": "Walang SIM, walang internet sa gate at walang buwanang subscription",
-        "text": "Kuryente lang ang kailangan sa gate, direktang kumokonekta ang telepono sa device, at isang beses lang ang bayad para sa device at pagkakabit.",
+        "title": "Walang SIM, walang internet sa gate, walang buwanang subscription",
+        "text": "Kuryente lang ang kailangan sa gate, direktang kumokonekta ang telepono sa device, at isang beses lang ang bayad para sa device.",
         "tags": [
           "Kuryente lang",
           "Isang beses na bayad"
@@ -137,15 +137,15 @@ export default {
       "rows": [
         {
           "label": "Mga event",
-          "value": "Hanggang 50 sa kabuuan, lingguhan at isang beses"
+          "value": "Hanggang 50 lahat-lahat, lingguhan at isang beses lang"
         },
         {
-          "label": "Hakbang ng oras",
+          "label": "Pagitan ng mga oras",
           "value": "10 minuto"
         },
         {
-          "label": "Mga pista",
-          "value": "Isang beses na event sa bisperas ng pista at isa pa sa araw ng pista, hanggang 90 araw nang maaga"
+          "label": "Mga holiday",
+          "value": "Mga event na isang beses lang sa bisperas at sa araw ng holiday, hanggang 90 araw mula ngayon"
         },
         {
           "label": "Bukas o sarado",
@@ -161,71 +161,71 @@ export default {
         },
         {
           "label": "Pagbabago ng oras",
-          "value": "Mula sa app, sa tabi ng gate, nang walang teknisyan"
+          "value": "Mula sa app, sa tabi ng gate, walang technician"
         },
         {
-          "label": "Pagkatapos mawalan ng kuryente",
-          "value": "Nananatili ang iskedyul, at muling tatakbo ang mga event kapag may teleponong kumonekta sa gate"
+          "label": "Pagkatapos ng brownout",
+          "value": "Naka-save pa rin ang iskedyul, at muling tatakbo ang mga event kapag may kumonekta sa gate gamit ang kahit aling telepono"
         },
         {
           "label": "Bayad",
-          "value": "Isang beses para sa device at pagkakabit, walang buwanang subscription"
+          "value": "Isang beses para sa device, walang buwanang subscription"
         }
       ]
     },
     "updatedLabel": "Huling na-update: {date}",
-    "faqTitle": "Mga madalas itanong tungkol sa Shabbat timer para sa awtomatikong gate",
-    "seoTitle": "Shabbat Timer para sa Awtomatikong Gate at Harang | WIFIGATE",
-    "seoDescription": "Shabbat timer para sa awtomatikong gate at harang: itakda nang maaga sa app ang oras ng Shabbat at pista, at bukas ang gate nang walang remote o pindutan.",
-    "imageAlt": "Awtomatikong gate at harang sa paradahan sa pasukan ng isang residensyal na kompleks bago lumubog ang araw",
+    "faqTitle": "Mga madalas itanong tungkol sa Shabbat timer para sa automatic gate",
+    "seoTitle": "Shabbat timer: automatic gate at parking barrier | WIFIGATE",
+    "seoDescription": "Shabbat timer: itakda sa app ang oras ng Shabbat at holiday para manatiling bukas ang gate o barrier. Walang remote, telepono, button, SIM o buwanang bayad.",
+    "imageAlt": "Automatic gate at parking barrier sa pasukan ng isang residential complex bago lumubog ang araw",
     "faq": [
       {
-        "question": "Kailangan bang humawak ng telepono, remote o pindutan sa Shabbat?",
-        "answer": "Hindi. Naka-save at tumatakbo ang iskedyul sa device ng gate, kaya sa Shabbat, walang kailangang magbukas ng app, pumindot ng remote o humawak ng pindutan. Ipinaliliwanag sa hiwalay na tanong sa ibaba kung ano ang nangyayari kapag nawalan ng kuryente."
+        "question": "Kailangan bang humawak ng telepono, remote o button sa Shabbat?",
+        "answer": "Hindi. Naka-save at tumatakbo ang iskedyul sa device ng gate, kaya sa Shabbat, walang sinumang kailangang magbukas ng app, pumindot ng remote o humawak ng button. Nasa hiwalay na tanong sa ibaba ang paliwanag kung ano ang nangyayari kapag nawalan ng kuryente."
       },
       {
-        "question": "Pinahihintulutan bang gumamit ng Shabbat timer para sa awtomatikong gate?",
-        "answer": "Hindi nagbibigay ang WIFIGATE ng pasya tungkol sa halacha (batas ng relihiyong Hudyo) at hindi ito nagpapakita ng anumang pag-apruba ayon sa halacha. Sa teknikal na aspeto, itinatakda ang mga oras bago ang Shabbat, at sa mismong Shabbat tumatakbo ang iskedyul sa device nang walang kilos ng sinuman. Para sa mga tanong tungkol sa halacha kaugnay ng inyong gate, halimbawa ang mga sensor ng gate o ang pagdaan dito, mainam na sumangguni sa isang rabbi."
+        "question": "Pinapayagan bang gumamit ng Shabbat timer para sa automatic gate?",
+        "answer": "Hindi nagpapasya ang WIFIGATE sa mga usapin ng halacha, ang batas-panrelihiyon ng mga Hudyo, at wala itong ipinapakitang anumang pag-apruba batay rito. Kung teknikal na paggana ang pag-uusapan, itinatakda ang oras bago ang Shabbat, at sa mismong Shabbat ay tumatakbo ang iskedyul sa device nang walang ginagawa ang sinuman. Para sa mga tanong sa halacha tungkol sa inyong gate, halimbawa sa mga sensor nito o sa pagdaan dito, mabuting sumangguni sa isang rabbi."
       },
       {
-        "question": "Puwede bang itakda ang timer ng gate para sa mga pista rin?",
-        "answer": "Oo. Nagsisimula ang pista sa gabi, gaya ng Shabbat, kaya magdagdag ng isang beses na event sa bisperas ng pista hanggang hatinggabi at ng isang beses na event sa araw ng pista mula hatinggabi, hanggang 90 araw nang maaga. Sa petsa lang nito tumatakbo ang bawat ganitong event, at nagdudugtong ang dalawang event sa hatinggabi, kaya tuloy-tuloy na bukas ang gate. Ang pistang katabi ng Shabbat ay binubuo sa parehong paraan, mula sa isang araw hanggang sa susunod. Hindi puwedeng sumabay ang isang beses na event sa lingguhang event ng parehong araw, kaya sinasaklaw lang nito ang mga oras na hindi sakop ng lingguhang event."
+        "question": "Puwede rin bang i-set up ang gate para sa mga holiday?",
+        "answer": "Oo. Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya magdagdag ng event na isang beses lang sa bisperas ng holiday hanggang hatinggabi, at isa pa sa araw ng holiday mula hatinggabi, hanggang 90 araw mula ngayon. Sa sariling petsa lang tumatakbo ang bawat isa sa mga event na ito, at magkadugtong ang dalawa sa hatinggabi, kaya tuloy-tuloy na bukas ang gate. Kung kadikit ng Shabbat ang holiday, ganoon din ang pag-set up: sunod-sunod na idinaragdag ang bawat araw. Hindi puwedeng mag-overlap ang event na isang beses lang at ang lingguhang event sa parehong araw, kaya ang mga oras lang na hindi sakop ng lingguhang event ang masasakop nito."
       },
       {
-        "question": "Kusa bang sumusunod ang gate sa oras ng pagsisimula ng Shabbat?",
-        "answer": "Hindi. Hindi kinakalkula ng WIFIGATE ang oras ng pagsisindi ng kandila at ng pagtatapos ng Shabbat: nananatiling pareho bawat linggo ang mga oras na itinakda ninyo hanggang palitan ninyo ang mga ito. Sa Jerusalem, halimbawa, nagbabago ang oras ng pagsisindi ng kandila mula mga 16:00 sa taglamig hanggang mga 19:10 sa tag-init, kaya ina-update ninyo ang mga oras kapag nagbago ang panahon, o nagtatakda kayo nang maaga ng malawak na saklaw ng oras na angkop sa buong taon."
+        "question": "Kusa bang nag-a-adjust ang gate sa oras ng pagsisimula ng Shabbat?",
+        "answer": "Hindi. Hindi kinakalkula ng WIFIGATE ang oras ng pagsisindi ng kandila at ng pagtatapos ng Shabbat: pareho linggo-linggo ang mga oras na itinakda ninyo hanggang palitan ninyo ang mga ito. Sa Jerusalem, halimbawa, nasa pagitan ng mga 16:00 sa taglamig at mga 19:10 sa tag-init ang pagsisindi ng kandila, kaya ina-update ang oras kapag nag-iba na ang season, o nagtatakda na sa simula pa lang ng mas mahabang oras na bagay sa buong taon."
       },
       {
         "question": "Ano ang nangyayari kapag nawalan ng kuryente?",
-        "answer": "Naka-save ang iskedyul sa device at hindi ito nabubura. Walang baterya ng orasan ang device, kaya pagbalik ng kuryente, hindi tatakbo ang mga event hangga't walang teleponong kumokonekta sa gate gamit ang app at nagtatakda ng oras. Hanggang sa mangyari iyon, gumagana ang gate gaya ng dati at hindi ito pinananatiling bukas, kahit nawalan ng kuryente habang Shabbat. Kung nawalan ng kuryente bago ang Shabbat, mainam na may kumonekta sa gate bago ito magsimula."
+        "answer": "Naka-save ang iskedyul sa device at hindi ito nabubura. Walang baterya para sa orasan ang device, kaya pagbalik ng kuryente, hindi tatakbo ang mga event hangga’t walang kumokonekta sa gate gamit ang app, na siyang magtatakda ng tamang oras. Puwede ang kahit aling telepono. Habang wala pang kumokonekta, gumagana ang gate gaya ng dati at hindi ito pinananatiling bukas, kahit sa gitna ng Shabbat nawala ang kuryente. Kung nawalan ng kuryente bago ang Shabbat, mabuting may kumonekta sa gate bago ito magsimula."
       },
       {
-        "question": "Ano ang nangyayari kapag inilipat ang orasan sa oras ng tag-init o taglamig?",
-        "answer": "Nakukuha ng device ang oras, at ang paglipat sa oras ng tag-init o taglamig, mula sa mga teleponong kumokonekta rito. Hangga't walang teleponong kumokonekta pagkatapos ng paglipat, maaaring tumakbo ang mga event nang isang oras na mas maaga o mas huli. Sa Israel, nagsisimula ang oras ng tag-init sa madaling-araw ng isang Biyernes, kaya mainam na sa araw na iyon ay may magbukas ng gate mula sa app bago ang Shabbat."
+        "question": "Ano ang nangyayari kapag nagsimula o natapos ang daylight saving time?",
+        "answer": "Nakukuha ng device ang oras, pati ang simula at katapusan ng daylight saving time, mula sa mga teleponong kumokonekta rito. Hangga’t walang teleponong kumokonekta pagkatapos ng pagbabago ng oras, posibleng tumakbo ang mga event nang mas maaga o mas huli ng isang oras. Sa Israel, nagsisimula ang daylight saving time sa madaling-araw ng Biyernes, kaya mabuting may magbukas ng gate mula sa app sa araw na iyon, bago ang Shabbat."
       },
       {
         "question": "Puwede bang buksan ang gate mula sa app habang may naka-iskedyul na event?",
-        "answer": "Hindi. Habang may event, tinatanggihan ang mga utos na magbukas mula sa app at nananatili ang gate sa itinakdang estado. Nalalampasan ng pindutan ng teknisyan sa device ang event, halimbawa sa oras ng emerhensiya. Sa labas ng mga event, gumagana ang gate gaya ng dati."
+        "answer": "Hindi. Habang may event, tinatanggihan ang mga command na magbukas mula sa app at nananatili ang gate sa itinakdang posisyon. Puwedeng i-override ang event gamit ang technician button na nasa device, halimbawa kapag may emergency. Sa labas ng mga event, gumagana ang gate gaya ng dati."
       },
       {
-        "question": "Puwede rin bang ikandado ang gate sa mga takdang oras, halimbawa sa gabi?",
-        "answer": "Oo. Ang pulang event, ang event na sarado ang gate, ay nagpapanatiling sarado sa gate sa mga oras na itinakda ninyo, at ang berdeng event ay nagpapanatiling bukas dito. Hindi nagsasabay ang mga event, kaya hinahati ninyo ang araw sa mga oras na bukas at mga oras na sarado, hanggang 50 event sa kabuuan."
+        "question": "Puwede rin bang i-lock ang gate sa mga takdang oras, halimbawa sa gabi?",
+        "answer": "Oo. Sa pulang event na “Sarado ang gate”, nananatiling sarado ang gate sa mga oras na itinakda ninyo. Sa berdeng event naman, nananatili itong bukas. Hindi nag-o-overlap ang mga event, kaya hinahati ang araw sa mga oras na bukas at mga oras na sarado, hanggang 50 event lahat-lahat."
       },
       {
-        "question": "Puwede ba itong ikabit sa kasalukuyang gate o harang?",
-        "answer": "Kumokonekta ang WIFIGATE sa controller ng kasalukuyang gate o harang, kaya hindi kailangan ng hiwalay na timer sa panel ng kuryente, at sa labas ng mga event, patuloy na gumagana ang gate gamit ang mga remote at ang pindutan. Para malaman kung tugma ito sa inyong controller, ipadala sa amin sa WhatsApp ang mga detalye ng gate."
+        "question": "Puwede ba itong i-install sa kasalukuyang gate o barrier?",
+        "answer": "Kumokonekta ang WIFIGATE sa controller ng kasalukuyang gate o barrier, kaya hindi kailangan ng hiwalay na timer sa electrical panel, at sa labas ng mga event, tuloy ang paggana ng gate gamit ang mga remote at ang button. Para malaman kung compatible ito sa inyong controller, ipadala sa amin sa WhatsApp ang mga detalye ng gate."
       },
       {
         "question": "Kailangan ba ng SIM, router o internet sa gate?",
-        "answer": "Hindi. Naka-save at tumatakbo ang iskedyul sa device ng gate nang walang internet, walang SIM card at walang router. Direktang kumokonekta ang telepono sa device, kaya itinatakda ninyo ang mga event habang nasa tabi kayo ng gate."
+        "answer": "Hindi. Naka-save at tumatakbo ang iskedyul sa device ng gate nang walang internet, walang SIM card at walang router. Direktang kumokonekta ang telepono sa device, kaya itinatakda ang mga event habang nasa tabi kayo ng gate."
       },
       {
-        "question": "Para kanino ang Shabbat timer para sa gate?",
-        "answer": "Para sa mga residensyal na gusali at sa kanilang mga komite, mga kompanyang namamahala ng gusali, mga kapitbahayan at komunidad na may awtomatikong gate o harang sa paradahan, mga sinagoga at institusyon, at anumang lugar kung saan kailangang manatiling bukas ang gate tuwing Shabbat at mga pista. Sa gusaling pinagsasaluhan, mainam na pagkasunduan ang mga oras kasama ng mga residente o ng komite ng gusali."
+        "question": "Para kanino bagay ang Shabbat timer para sa gate?",
+        "answer": "Para sa mga residential building at condo association, property management company, subdivision at komunidad na may automatic gate o parking barrier, sinagoga at institusyon, at anumang lugar kung saan kailangang manatiling bukas ang gate tuwing Shabbat at holiday. Sa gusaling maraming nakatira, mabuting pagkasunduan ang oras kasama ang mga residente o ang condo association."
       },
       {
         "question": "Magkano ito? May buwanang bayad ba?",
-        "answer": "Isang beses lang ang bayad para sa WIFIGATE device at pagkakabit, walang buwanang subscription at walang auto-debit, at kasama na ang mga naka-iskedyul na event. Para humingi ng presyo, magpadala sa amin ng mensahe sa WhatsApp."
+        "answer": "Isang beses lang ang bayad para sa WIFIGATE device, walang buwanang subscription at walang auto-debit, at kasama na ang mga naka-iskedyul na event. Para sa quotation, mag-message sa amin sa WhatsApp."
       }
     ]
   }

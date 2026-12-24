@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Toista video uudelleen","mute":"Mykistä video","unmute":"Poista mykistys","pause":"Keskeytä video","play":"Toista video"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Toista video uudelleen","mute":"Mykistä video","unmute":"Poista videon mykistys","pause":"Keskeytä video","play":"Toista video"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "WIFIGATE (WiFi Gate) avaa portit, ovet, pysäköinnin, rullaovet ja autotallit puhelimella. Turvallinen ja salattu kulunhallinta ilman kuukausitilausta.",
-      "slogan": "Yksi sovellus. Kaikki sisäänkäyntisi. Turvallinen, salattu ja suojaa yksityisyytesi."
+      "slogan": "Yksi sovellus. Kaikki sisäänkäyntisi. Turvallinen, salattu ja yksityisyyttäsi suojaava."
     },
     {
       "@type": "WebSite",
@@ -332,18 +332,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Mikä on WiFi-portin kulunhallintajärjestelmä?",
+          "name": "Mikä WIFIGATE-järjestelmä on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WiFi-portin kulunhallintajärjestelmällä valtuutetut käyttäjät avaavat puhelimella portteja, ovia, pysäköintipuomeja, autotallin ovia ja sähköisiä rullaovia. WIFIGATE kokoaa kaikki nämä kulkupisteet yhdelle turvalliselle alustalle."
+            "text": "WIFIGATElla valtuutetut käyttäjät avaavat puhelimella portteja, ovia, pysäköintipuomeja, autotallin ovia ja sähköisiä rullaovia. WIFIGATE kokoaa kaikki nämä kulkupisteet yhdelle turvalliselle alustalle."
           }
         },
         {
           "@type": "Question",
-          "name": "Tarvitseeko WIFIGATE SIM-kortin tai ulkoisen WiFi-reitittimen?",
+          "name": "Tarvitseeko WIFIGATE SIM-kortin tai erillisen WiFi-reitittimen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ei. WIFIGATE on suoraan yhteydessä asennettuun laitteeseen, joten kulkupisteessä ei tarvita SIM-korttia, internet-liittymää eikä ulkoista WiFi-reititintä. Paitsi WIFIGATE Manager -paketti, joka tarvitsee Wi-Fi-yhteyden."
+            "text": "Ei. Puhelin on suoraan yhteydessä ohjaimeen, joten sisäänkäynnillä ei tarvita SIM-korttia, datapakettia eikä WiFi-reititintä. Poikkeus on WIFIGATE Manager, joka vaatii WiFi-yhteyden."
           }
         },
         {
@@ -351,7 +351,7 @@
           "name": "Vaatiiko WIFIGATE kuukausitilauksen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat tilauksen."
+            "text": "Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat kuukausitilauksen."
           }
         },
         {
@@ -359,7 +359,7 @@
           "name": "Voiko WIFIGATElla antaa vieraille tilapäisen kulkuoikeuden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kyllä. Voit lähettää turvallisen kutsun, joka on rajattu valitsemiisi päiviin ja kellonaikoihin. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin hallittuihin sisäänkäynteihin."
+            "text": "Kyllä. Voit lähettää turvallisen kutsun, joka on voimassa vain valitseminasi päivinä ja kellonaikoina. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin paikkoihin, joissa kulkua hallitaan."
           }
         }
       ]
@@ -382,7 +382,7 @@
         <span class="nav__toggle-bar"></span>
       </button>
       <div class="nav__links-wrapper" id="primary-navigation">
-        <div class="topbar-nav"><a class="nav-link nav__link" href="/fi/#how-it-works" dir="ltr">Näin se toimii</a><div class="nav__group" data-nav-group="solutions"><a class="nav-link nav__link nav__group-link" href="/fi/#use-cases" dir="ltr">Käyttökohteet</a><button type="button" class="nav__group-toggle" aria-label="Käyttökohteet" aria-controls="nav-submenu-solutions" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-solutions"><ul class="nav__submenu-list" aria-label="Käyttökohteet" dir="ltr"><li><a class="nav__sublink" href="/fi/residential-buildings/">Asuinrakennukset</a></li><li><a class="nav__sublink" href="/fi/roller-shutters/">Yritysten ja liikkeiden rullaovet</a></li><li><a class="nav__sublink" href="/fi/hotels-airbnb/">Hotellit, Airbnb ja loma-asunnot</a></li><li><a class="nav__sublink" href="/fi/electric-gates/">Sähköportit ja pysäköintipuomit</a></li><li><a class="nav__sublink" href="/fi/garage-doors/">Autotallin ovet ja yksityinen pysäköinti</a></li><li><a class="nav__sublink" href="/fi/private-homes/">Yksityiskodit</a></li><li><a class="nav__sublink" href="/fi/entry-doors-magnetic-locks/">Yritysten sisäänkäyntiovet ja magneettilukot</a></li><li><a class="nav__sublink" href="/fi/office-buildings/">Toimistorakennukset</a></li><li><a class="nav__sublink" href="/fi/sports-facilities/">Urheilutilat</a></li><li><a class="nav__sublink" href="/fi/storage-lockers/">Varastotilat ja lokerot</a></li></ul></div></div><div class="nav__group" data-nav-group="automation"><a class="nav-link nav__link nav__group-link" href="/fi/#wifigate-for-business" dir="ltr">Yrityksille</a><button type="button" class="nav__group-toggle" aria-label="Yrityksille" aria-controls="nav-submenu-automation" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-automation"><ul class="nav__submenu-list" aria-label="Yrityksille" dir="ltr"><li><a class="nav__sublink" href="/fi/wifigate-manager/" translate="no" lang="en">WIFIGATE Manager</a></li></ul></div></div><a class="nav-link nav__link" href="/fi/#tutorial-videos" dir="ltr">Opetusvideot</a><a class="nav-link nav__link nav__shop-link" href="/fi/shop/" dir="ltr">Kauppa</a><a class="nav-link nav__link nav__contact-link" href="/fi/#get-in-touch" dir="ltr">Ota yhteyttä</a></div>
+        <div class="topbar-nav"><a class="nav-link nav__link" href="/fi/#how-it-works" dir="ltr">Näin se toimii</a><div class="nav__group" data-nav-group="solutions"><a class="nav-link nav__link nav__group-link" href="/fi/#use-cases" dir="ltr">Käyttökohteet</a><button type="button" class="nav__group-toggle" aria-label="Käyttökohteet" aria-controls="nav-submenu-solutions" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-solutions"><ul class="nav__submenu-list" aria-label="Käyttökohteet" dir="ltr"><li><a class="nav__sublink" href="/fi/residential-buildings/">Asuinrakennukset</a></li><li><a class="nav__sublink" href="/fi/roller-shutters/">Yritysten ja liikkeiden rullaovet</a></li><li><a class="nav__sublink" href="/fi/hotels-airbnb/">Hotellit, Airbnb ja loma-asunnot</a></li><li><a class="nav__sublink" href="/fi/electric-gates/">Sähköportit ja pysäköintipuomit</a></li><li><a class="nav__sublink" href="/fi/garage-doors/">Autotallin ovet ja yksityinen pysäköinti</a></li><li><a class="nav__sublink" href="/fi/private-homes/">Yksityiskodit</a></li><li><a class="nav__sublink" href="/fi/entry-doors-magnetic-locks/">Yritysten sisäänkäyntiovet ja magneettilukot</a></li><li><a class="nav__sublink" href="/fi/office-buildings/">Toimistorakennukset</a></li><li><a class="nav__sublink" href="/fi/sports-facilities/">Urheilutilat</a></li><li><a class="nav__sublink" href="/fi/storage-lockers/">Varastotilat ja lokerot</a></li></ul></div></div><div class="nav__group" data-nav-group="automation"><a class="nav-link nav__link nav__group-link" href="/fi/#wifigate-for-business" dir="ltr">Yrityksille</a><button type="button" class="nav__group-toggle" aria-label="Yrityksille" aria-controls="nav-submenu-automation" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-automation"><ul class="nav__submenu-list" aria-label="Yrityksille" dir="ltr"><li><a class="nav__sublink" href="/fi/wifigate-manager/" translate="no" lang="en">WIFIGATE Manager</a></li></ul></div></div><a class="nav-link nav__link" href="/fi/#tutorial-videos" dir="ltr">Ohjevideot</a><a class="nav-link nav__link nav__shop-link" href="/fi/shop/" dir="ltr">Kauppa</a><a class="nav-link nav__link nav__contact-link" href="/fi/#get-in-touch" dir="ltr">Ota yhteyttä</a></div>
       </div>
       <a class="site-login__trigger" href="/fi/login/" aria-label="Kirjaudu"><span class="site-login__label" dir="ltr">Kirjaudu</span><svg class="site-login__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></a>
       <div class="site-account">
@@ -392,7 +392,7 @@
         </button>
         <div class="site-account__panel" hidden="">
           <div class="site-account__identity" dir="ltr">
-            <span class="site-account__label" dir="ltr">Kirjautuneena käyttäjänä</span>
+            <span class="site-account__label" dir="ltr">Kirjautunut käyttäjä</span>
             <span class="site-account__name" dir="auto"></span>
             <span class="site-account__email" dir="ltr"></span>
           </div>
@@ -478,7 +478,7 @@
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Poista mykistys" title="Poista mykistys" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Poista videon mykistys" title="Poista videon mykistys" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
@@ -492,7 +492,7 @@
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">Yksi sovellus.</span> <span class="hero__title-line">Kaikki sisäänkäyntisi.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE on älykäs kulunhallintajärjestelmä, jolla voit avata ja hallita portteja, ovia, sähköisiä rullakaihtimia ja pysäköintiesteitä puhelimellasi erillisen ohjaimen avulla.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE on älykäs ohjausjärjestelmä, jolla avaat ja hallitset portteja, ovia, sähköisiä rullaovia, pysäköintipuomeja ja paljon muuta suoraan puhelimellasi.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">Näin se toimii</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Ota yhteyttä tiimiimme</a>
@@ -504,25 +504,25 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Mikä WIFIGATE on?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Kulunhallintaa ilman turhaa säätöä.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">WIFIGATE on salattu kulunhallintajärjestelmä, joka yhdistää WiFin ja Bluetoothin. Sillä avaat portit, ovet, pysäköintipuomit, autotallin ovet ja sähköiset rullaovet puhelimella. Se kokoaa päivittäisen kulun ja vieraiden kulun yhdelle turvalliselle alustalle.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Helppo kulku jokaisesta sisäänkäynnistä.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Avaat jokaisen sisäänkäynnin suoraan puhelimellasi: portit, ovet, pysäköintipuomit, autotallin ovet, sähköiset rullaovet ja paljon muuta. WIFIGATE käyttää salattua WiFi- ja Bluetooth-yhteyttä ja kokoaa sinun ja vieraidesi kulkuoikeudet yhdelle alustalle.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Ei SIM-korttia eikä ulkoista reititintä</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">WIFIGATE on suoraan yhteydessä asennettuun laitteeseen, joten kulkupisteessä ei tarvita SIM-korttia, internet-liittymää eikä ulkoista WiFi-reititintä.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Paitsi WIFIGATE Manager -paketti, joka tarvitsee Wi-Fi-yhteyden.</p>
-          <a class="feature-card__more" href="/fi/no-sim-no-router/" aria-label="Ei SIM-korttia eikä ulkoista reititintä"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Ei SIM-korttia eikä erillistä reititintä</h3>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">Puhelin on suoraan yhteydessä ohjaimeen, joten sisäänkäynnillä ei tarvita SIM-korttia, datapakettia eikä WiFi-reititintä.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* Poikkeus on WIFIGATE Manager, joka vaatii WiFi-yhteyden.</p>
+          <a class="feature-card__more" href="/fi/no-sim-no-router/" aria-label="Ei SIM-korttia eikä erillistä reititintä"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Vakaus</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Suora yhteys laitteeseen vastaa heti ja yhtä nopeasti joka kerta, ilman etäpalvelimen viiveitä ja riippumatta verkon kuormituksesta tai huonosta kuuluvuudesta.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Avaat, ja järjestelmä reagoi heti. Ei etäpalvelimen viiveitä, eikä verkon ruuhkilla tai kuuluvuudella ole merkitystä.</p>
           <a class="feature-card__more" href="/fi/stability/" aria-label="Vakaus"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
@@ -530,23 +530,23 @@
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Nopea vieraskutsu</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Lähetä lähetille tai vieraalle turvallinen kulkukutsu saapumisohjeineen sekunneissa. Vierailijat pääsevät sisään ilman puheluita, jaettuja kaukosäätimiä tai erillistä sopimista.</p>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Kutsu vieras yhdellä napautuksella. Vieras tai lähetti saa turvallisen kulkukutsun saapumisohjeineen ja pääsee sisään odottamatta.</p>
           <a class="feature-card__more" href="/fi/quick-guest-invite/" aria-label="Nopea vieraskutsu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Kulkuhistoria</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Näet viimeisimmät kulkutapahtumat ja saat selkeän kuvan portin käytöstä ja siitä, kuka on tullut sisään.</p>
-          <a class="feature-card__more" href="/fi/access-history/" aria-label="Kulkuhistoria"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Avaushistoria</h3>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Katso viimeisimmät avaukset: kuka avasi, milloin ja millä laitteella.</p>
+          <a class="feature-card__more" href="/fi/access-history/" aria-label="Avaushistoria"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Automaattinen avaus</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Anna valtuutettujen käyttäjien avata portti automaattisesti saapuessaan. Sujuvaa ja kosketuksetonta.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Anna valtuutettujen käyttäjien avata sisäänkäynti automaattisesti saapuessaan. Kulku on sujuvaa ja vaivatonta, eikä mihinkään tarvitse koskea.</p>
           <a class="feature-card__more" href="/fi/auto-open/" aria-label="Automaattinen avaus"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -561,9 +561,9 @@
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">RF-kaukosäätimien digitaalinen ohjelmointi</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Lisää ja hallitse RF-kaukosäätimiä alustalla ilman hankalaa käsin ohjelmointia.</p>
-          <a class="feature-card__more" href="/fi/rf-remote-pairing/" aria-label="RF-kaukosäätimien digitaalinen ohjelmointi"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Kaukosäätimen digitaalinen ohjelmointi</h3>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Ohjelmoi kaukosäädin suoraan sovelluksesta yhdellä napautuksella.</p>
+          <a class="feature-card__more" href="/fi/rf-remote-pairing/" aria-label="Kaukosäätimen digitaalinen ohjelmointi"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
             <figure class="feature-card__media">
@@ -579,30 +579,30 @@
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.noSubscriptionFees.title" dir="ltr">Ei tilausmaksuja</h3>
             <p class="feature-card__text" data-i18n="features.items.noSubscriptionFees.text" dir="ltr">Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja.</p>
-            <p class="feature-card__note" id="subscription-note" dir="ltr">* Paitsi WIFIGATE For Business -paketit.</p>
+            <p class="feature-card__note" id="subscription-note" dir="ltr">* Ei koske WIFIGATE For Business -paketteja.</p>
           <a class="feature-card__more" href="/fi/no-subscription-fees/" aria-label="Ei tilausmaksuja"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
         </div>
       </div>
     </section><section id="private-access" class="security-statement security-statement--media" aria-labelledby="private-access-title">
       <div class="container security-statement__inner js-reveal">
-        <p class="security-statement__eyebrow" dir="ltr">Yksityinen kulku</p>
-        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Rakennukset ja yksityiskodit eivät ole julkisia tiloja.</h2>
+        <p class="security-statement__eyebrow" dir="ltr">Kulku yksityisiin tiloihin</p>
+        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Kerrostalot ja yksityiskodit eivät ole julkista tilaa.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Lopeta pysyvien ovikoodien jakaminen. Lähetä yhdellä napautuksella aikarajattu kulkuoikeus saapumisohjeineen ja vähennä luvattomia sisäänpääsyjä ja varkausriskiä.</p>
+          <p dir="ltr">Pysyvää ovipuhelimen koodia ei tarvitse jakaa. WIFIGATElla lähetät yhdellä napautuksella aikarajatun kulkuoikeuden saapumisohjeineen. Näin vähennät luvatonta sisäänpääsyä ja varkausriskiä.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Lähetti kulkee sinistä pisteviivareittiä kerrostalon sisäänkäynnille, kun asukas pitää kädessään WIFIGATE-sovellusta, jossa näkyy aikarajattu vieraskulkuoikeus." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Lähetti kulkee sinistä katkoviivareittiä pitkin kerrostalon sisäänkäynnille, kun asukas pitää kädessään WIFIGATE-sovellusta, jossa näkyy vieraan aikarajattu kulkuoikeus." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Sopii jokaiseen sisäänkäyntiin</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Yksi järjestelmä.<br>Jokaiselle sisäänkäynnille.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Avaa sovellus, anna käyttöoikeus sitä tarvitsevalle ja päätä, milloin se päättyy.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">WIFIGATE sopii monenlaisiin paikkoihin ja käyttötarkoituksiin.</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
             <div class="where-media">
-              <img src="../assets/img/wifigate-product-v3.webp" alt="WIFIGATE-sovellus puhelimessa: kodin portti, työpaikka ja aikarajattu vieraskulkuoikeus" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
+              <img src="../assets/img/wifigate-product-v3.webp" alt="WIFIGATE-sovellus puhelimessa: kodin portti, työpaikka ja vieraan aikarajattu kulkuoikeus" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
             </div>
             <div class="where-copy">
               <ul class="where-list">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Paikallisesti tai pilvessä.<br>Sinä päätät.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE toimii paikallisesti, suoraan sovelluksesta ja ilman pilvipalveluja. Tilauspaketit tuovat pilvilaajennuksia yrityksille, jotka tarvitsevat enemmän. Sinä päätät tarpeesi mukaan.</p>
+          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE toimii paikallisesti, suoraan sovelluksesta ja ilman pilvipalveluja. Tilauspaketit tuovat pilvilaajennuksia yrityksille, jotka tarvitsevat enemmän.<br>Valitse tarpeesi mukaan.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -641,12 +641,12 @@
             </a>
             <span class="business-plan__number" aria-hidden="true">01</span>
             <h3 class="business-plan__name" dir="ltr">WIFIGATE Manager</h3>
-            <p class="business-plan__tagline" dir="ltr">Kaikki järjestelmäsi mistä päin maailmaa tahansa.</p>
+            <p class="business-plan__tagline" dir="ltr">Kaikki järjestelmäsi, mistä päin maailmaa tahansa.</p>
             <p class="business-plan__text" dir="ltr">Organisaatiosi kaikki ohjaimet, käyttäjät ja käyttöoikeudet yhdessä selaimen hallintapaneelissa.</p>
-            <ul class="business-plan__audiences" aria-label="Kenelle" dir="ltr"><li>Asuinrakennukset</li>
+            <ul class="business-plan__audiences" aria-label="Kenelle" dir="ltr"><li>Kerrostalot</li>
 <li>Toimistot</li>
 <li>Urheilutilat</li>
-<li>Pysäköintilaitokset</li>
+<li>Pysäköintihallit</li>
 <li>Ja paljon muuta…</li></ul>
             <a href="/fi/wifigate-manager/" class="btn btn--ghost business-plan__cta">
               <span dir="ltr">Tutustu WIFIGATE Manageriin</span>
@@ -660,14 +660,14 @@
       <div id="tutorial-videos" class="container">
         <div class="tutorials-layout">
           <header class="section__header js-reveal">
-            <p class="section__eyebrow" dir="ltr">Opetusvideot</p>
+            <p class="section__eyebrow" dir="ltr">Ohjevideot</p>
             <h2 class="section__title" id="tutorials-title" data-i18n="tutorials.title" dir="ltr">Helppoa heti ensimmäisestä päivästä.</h2>
             <p class="section__subtitle" dir="ltr">Selkeät ohjeet asennukseen, päivittäiseen käyttöön ja lisäasetuksiin.</p>
           </header>
           <div class="tutorials-grid js-reveal">
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">01</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.initialUse" dir="ltr">Aloittaminen</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.initialUse" dir="ltr">Näin pääset alkuun</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Tulossa pian</p>
             </article>
             <article class="tutorial-card">
@@ -677,12 +677,12 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Katso käyttöhistoria</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Katso kulkulokia</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Tulossa pian</p>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">04</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Avaa kulkupiste</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Avaa sisäänkäynti</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Tulossa pian</p>
             </article>
             <article class="tutorial-card">
@@ -692,7 +692,7 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">06</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.barrierGateMode" dir="ltr">Määritä kulkutilat</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.barrierGateMode" dir="ltr">Määritä kulunhallinnan toimintatilat</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Tulossa pian</p>
             </article>
           </div>
@@ -701,45 +701,44 @@
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Yksi napautus. Kaikki, mitä vieraat tarvitsevat.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Lopeta saapumisohjeiden toistelu.
-Lähetä yksi kutsu kaikkine tietoineen.</h2>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Yksi kutsu,<br>jossa on kaikki tiedot.
+Reittiä ei tarvitse selittää joka kerta uudelleen.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">WIFIGATElla jaat yhdellä napautuksella saapumisohjeet, osoitteen,
-kerroksen, huoneiston numeron, lisätiedot ja aikarajatun kulkuoikeuden.</p>
+          <p dir="ltr">WIFIGATElla vieraasi saavat yhdessä kutsussa saapumisohjeet, osoitteen, kerroksen, asunnon numeron, lisätiedot ja aikarajatun kulkuoikeuden.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Sininen pisteviivareitti johtaa kadulta kerrostalon sisäänkäynnillä olevaan sijaintimerkkiin." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Sininen katkoviivareitti johtaa kadulta kerrostalon sisäänkäynnillä olevaan sijaintimerkkiin." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Kaikki, mitä WiFi-portista tarvitsee tietää</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">WiFi-portin kulunhallinta ilman epäselvyyksiä.</h2>
+          <p class="section__eyebrow" dir="ltr">Kaikki, mitä WIFIGATEsta tarvitsee tietää</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Kysymyksiä ja vastauksia</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">Mikä on WiFi-portin kulunhallintajärjestelmä?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">WiFi-portin kulunhallintajärjestelmällä valtuutetut käyttäjät avaavat puhelimella portteja, ovia, pysäköintipuomeja, autotallin ovia ja sähköisiä rullaovia. WIFIGATE kokoaa kaikki nämä kulkupisteet yhdelle turvalliselle alustalle.</p></div>
+            <summary dir="ltr">Mikä WIFIGATE-järjestelmä on?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">WIFIGATElla valtuutetut käyttäjät avaavat puhelimella portteja, ovia, pysäköintipuomeja, autotallin ovia ja sähköisiä rullaovia. WIFIGATE kokoaa kaikki nämä kulkupisteet yhdelle turvalliselle alustalle.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">Tarvitseeko WIFIGATE SIM-kortin tai ulkoisen WiFi-reitittimen?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ei. WIFIGATE on suoraan yhteydessä asennettuun laitteeseen, joten kulkupisteessä ei tarvita SIM-korttia, internet-liittymää eikä ulkoista WiFi-reititintä.</p><p class="seo-faq__note" dir="ltr">* Paitsi WIFIGATE Manager -paketti, joka tarvitsee Wi-Fi-yhteyden.</p></div>
+            <summary dir="ltr">Tarvitseeko WIFIGATE SIM-kortin tai erillisen WiFi-reitittimen?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Ei. Puhelin on suoraan yhteydessä ohjaimeen, joten sisäänkäynnillä ei tarvita SIM-korttia, datapakettia eikä WiFi-reititintä.</p><p class="seo-faq__note" dir="ltr">* Poikkeus on WIFIGATE Manager, joka vaatii WiFi-yhteyden.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Vaatiiko WIFIGATE kuukausitilauksen?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat tilauksen.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat kuukausitilauksen.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Voiko WIFIGATElla antaa vieraille tilapäisen kulkuoikeuden?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Kyllä. Voit lähettää turvallisen kutsun, joka on rajattu valitsemiisi päiviin ja kellonaikoihin. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin hallittuihin sisäänkäynteihin.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Kyllä. Voit lähettää turvallisen kutsun, joka on voimassa vain valitseminasi päivinä ja kellonaikoina. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin paikkoihin, joissa kulkua hallitaan.</p></div>
           </details>
         </div>
       </div>
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Miksi WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Kansainvälistä IoT-osaamista jokaiseen sisäänkäyntiin.</h2>
-        <div class="security-statement__copy"><p dir="ltr">Tiimillämme on laaja kokemus IoT-järjestelmien kehittämisestä ja käyttöönotosta ympäri maailmaa. Hyödynnämme tätä osaamista, jotta WIFIGATE on turvallinen, luotettava ja helppo asentaa, hallita ja käyttää.</p></div>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Kansainvälistä IoT-osaamista<br>jokaiseen sisäänkäyntiin.</h2>
+        <div class="security-statement__copy"><p dir="ltr">Tiimillämme on laaja kokemus IoT-järjestelmien kehittämisestä ja käyttöönotosta ympäri maailmaa. Hyödynnämme tätä osaamista, jotta WIFIGATE olisi turvallinen, luotettava ja helppo asentaa, hallita ja käyttää.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20.5V4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"></path><path d="M2.5 20.5h19"></path><circle cx="13.2" cy="12.3" r=".9"></circle></svg></span>
@@ -755,7 +754,7 @@ kerroksen, huoneiston numeron, lisätiedot ja aikarajatun kulkuoikeuden.</p>
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20.5h20"></path><path d="M3 20.5V9.5h11v11"></path><path d="M3 14h11"></path><path d="M6.7 9.5v11M10.3 9.5v11"></path><path d="M14 11.5h7"></path><circle cx="18.5" cy="18.3" r="1.6"></circle></svg></span>
-            <span class="entry-point__label" data-entry-point="3" dir="ltr">Ulokeliukuportti</span>
+            <span class="entry-point__label" data-entry-point="3" dir="ltr">Itsekantava liukuportti</span>
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 3.5h17v5.5h-17z"></path><path d="M6.5 14.5h11v5h-11z"></path><path d="M8 9v5.5M12 9v5.5M16 9v5.5"></path></svg></span>
@@ -774,19 +773,18 @@ kerroksen, huoneiston numeron, lisätiedot ja aikarajatun kulkuoikeuden.</p>
             <span class="entry-point__label" data-entry-point="7" dir="ltr">Pumppu</span>
           </li>
         </ul>
-        <p id="entry-points-note" class="entry-points__note" dir="ltr">Sekä paljon muuta tarpeidesi mukaan.</p>
+        <p id="entry-points-note" class="entry-points__note" dir="ltr">Ja paljon muuta sen mukaan, mitä haluat ohjata.</p>
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="WIFIGATE-järjestelmän yleiskuva: laite, mobiilisovellus ja ohjauskortti liitinriveineen, USB Type-C- ja 12-24V-tuloineen, Wi-Fi 6:lla, Bluetooth LE:llä ja 433,92MHz:n vastaanottimella sekä alustan ominaisuudet: rajattomasti vieraskutsuja, API automaattisille vieraskutsuille, ei SIM-korttia eikä reititintä, vakaus, nopea vieraskutsu, kulkuhistoria, automaattinen avaus, jopa 50 tapahtumaa, RF-kaukosäätimien digitaalinen ohjelmointi, turvallisuus ja yksityisyys sekä ei tilausmaksuja." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="WIFIGATE-järjestelmän yleiskuva: laite, mobiilisovellus ja ohjauskortti, jossa on ruuviliittimet, USB Type-C, 12-24V:n tulo, Wi-Fi 6, Bluetooth LE ja 433.92MHz:n vastaanotin. Lisäksi alustan ominaisuudet: rajattomasti vieraskutsuja, automaattinen API vieraskutsuille, toiminta ilman SIM-korttia ja reititintä, vakaus, nopea vieraskutsu, avaushistoria, automaattinen avaus, jopa 50 tapahtumaa, kaukosäätimen digitaalinen ohjelmointi, turvallisuus ja yksityisyys sekä käyttö ilman tilausmaksuja." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
           <p class="section__eyebrow" dir="ltr">Jutellaan</p>
-          <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Tee jokaisesta saapumisesta helpompaa.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Kerro, mitä haluat avata: portin, oven, sähköisen rullaoven...
-Tiimimme auttaa sinua löytämään sopivan ratkaisun.</p>
+          <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Tee jokaisesta saapumisesta helpompi.</h2>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Tiimimme auttaa sinua löytämään sopivan ratkaisun.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
@@ -809,7 +807,7 @@ Tiimimme auttaa sinua löytämään sopivan ratkaisun.</p>
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(10 10) scale(1.833333)" fill="currentColor" stroke="none"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.12-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"></path></g></svg></div>
             <h3 class="contact-option-card__title" data-i18n="contact.interestTitle" dir="ltr">Suunnittele kulkuratkaisusi kanssamme</h3>
-            <p class="contact-option-card__text" data-i18n="contact.interestText" dir="ltr">Kerro meille kiinteistöstäsi, niin keskustellaan hinnoittelusta ja tarpeisiisi sopivasta ratkaisusta.</p>
+            <p class="contact-option-card__text" data-i18n="contact.interestText" dir="ltr">Jutellaan kohteestasi, hinnoittelusta ja tarpeisiisi sopivasta ratkaisusta.</p>
             <a class="contact-option-card__button contact-option-card__button--primary" href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer">
               <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 2.3A7.9 7.9 0 0 0 .1 7.9c0 1.4.4 2.8 1.1 4L0 16l4.2-1.1a7.9 7.9 0 0 0 3.8 1h.1a7.9 7.9 0 0 0 5.5-13.6ZM8 14.5a6.6 6.6 0 0 1-3.4-.9l-.2-.1-2.5.6.7-2.4-.2-.3A6.6 6.6 0 0 1 8 1.3a6.6 6.6 0 0 1 0 13.2Zm3.6-4.9c-.2-.1-1.2-.6-1.4-.6-.2-.1-.3-.1-.4.1-.1.2-.5.6-.6.8-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3.1-.1 0-.2 0-.3-.1-.1-.5-1.1-.6-1.5-.2-.4-.3-.3-.4-.3h-.4c-.1 0-.3.1-.5.2-.2.2-.7.7-.7 1.7s.7 1.9.8 2c.1.1 1.4 2.1 3.4 3 .5.2.8.3 1.1.4.5.2.9.1 1.2.1.4-.1 1.2-.5 1.3-.9.2-.5.2-.9.1-.9 0-.1-.2-.2-.4-.3Z"></path></svg>
               <span data-i18n="contact.whatsappButton" dir="ltr">Keskustele WhatsAppissa</span>
@@ -826,7 +824,7 @@ Tiimimme auttaa sinua löytämään sopivan ratkaisun.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Yksi sovellus. Kaikki sisäänkäyntisi.<br>Turvallinen, salattu ja suojaa yksityisyytesi.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Yksi sovellus. Kaikki sisäänkäyntisi.<br>Turvallinen, salattu ja yksityisyyttäsi suojaava.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">

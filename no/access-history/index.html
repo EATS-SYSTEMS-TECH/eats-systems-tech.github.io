@@ -33,7 +33,7 @@
   <link href="../../css/fonts.css?v=20261004a" rel="stylesheet">
   <link href="../../css/styles.css?v=20261222footer1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
-  <link href="../../css/niche.css?v=20261017b" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
+  <link href="../../css/niche.css?v=20261224a" rel="stylesheet"><link rel="stylesheet" href="../../css/line-hero.css?v=20261116lh14"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
   <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
@@ -46,7 +46,7 @@
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
   <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <link rel="modulepreload" href="../../js/line-hero-features.js?v=20261116lh14"><script type="module" src="../../js/line-hero.js?v=20261116lh14"></script>
-  <meta name="description" content="Hvem åpnet inngangen og når? Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes.">
+  <meta name="description" content="Hvem kom inn, og når? Alt blir loggført. Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres.">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/no/access-history/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/no/access-history/">
   <meta property="og:title" content="Adgangshistorikk | WIFIGATE">
-  <meta property="og:description" content="Hvem åpnet inngangen og når? Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes.">
+  <meta property="og:description" content="Hvem kom inn, og når? Alt blir loggført. Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres.">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Adgangshistorikk | WIFIGATE">
-  <meta name="twitter:description" content="Hvem åpnet inngangen og når? Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes.">
+  <meta name="twitter:description" content="Hvem kom inn, og når? Alt blir loggført. Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres.">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -224,7 +224,7 @@
       "@id": "https://wifigate.io/no/access-history/#webpage",
       "url": "https://wifigate.io/no/access-history/",
       "name": "Adgangshistorikk | WIFIGATE",
-      "description": "Hvem åpnet inngangen og når? Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes.",
+      "description": "Hvem kom inn, og når? Alt blir loggført. Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres.",
       "inLanguage": "no",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -271,18 +271,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Hva blir registrert i historikken?",
+          "name": "Hva lagres i historikken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Historikken viser hvem som åpnet inngangen, når og hvordan: fra appen, med Auto Open, med fjernkontroll, med knappen på styringsenheten eller via en planlagt hendelse. Avslåtte forsøk registreres også. Ved gjesteadgang vises det også hvem som sendte invitasjonen."
+            "text": "Hver åpning: hvem som åpnet, når og hvordan, enten det var fra appen, med automatisk åpning, med fjernkontroll, med knappen på kontrolleren eller gjennom en planlagt hendelse. Avviste forsøk lagres også, og når en gjest åpner, ser du i tillegg hvem som inviterte gjesten."
           }
         },
         {
           "@type": "Question",
-          "name": "Kan jeg slå av adgangshistorikken?",
+          "name": "Kan jeg la være å lagre historikk?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. En administrator bestemmer om historikken skal være på. Når den er slått av, registreres ikke åpninger."
+            "text": "Ja. Det er valgfritt å lagre historikken, og administratoren bestemmer om den skal være på. Når den er av, lagres ikke åpningene."
           }
         },
         {
@@ -290,7 +290,7 @@
           "name": "Hvor lenge lagres historikken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den lagres i styringsenheten. Dagens styringsenheter beholder de siste 1 000 registreringene, med både systemhendelser og åpninger. Når en ny registrering legges til, slettes den eldste automatisk."
+            "text": "Historikken lagres i selve kontrolleren. Dagens kontrollere beholder de siste 1 000 oppføringene, medregnet systemhendelser og ikke bare åpninger. Når en ny oppføring kommer til, slettes den eldste automatisk."
           }
         },
         {
@@ -298,7 +298,7 @@
           "name": "Hvem kan se historikken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bare administratorer kan se den i appen. Med WIFIGATE Manager kan de også se den i nettleseren."
+            "text": "Bare administratorene, i appen. Med WIFIGATE Manager-planen kan de også se den fra en hvilken som helst nettleser."
           }
         },
         {
@@ -306,7 +306,7 @@
           "name": "Kan jeg filtrere og eksportere historikken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Filtrer etter brukertype, handling, åpningsmetode eller avslåtte forsøk, og eksporter resultatene til en CSV-fil."
+            "text": "Ja. Du kan filtrere etter brukertype, handling, åpningsmåte og avviste forsøk, og eksportere til en CSV-fil."
           }
         }
       ]
@@ -387,7 +387,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero niche-hero--line" data-line-hero="history" data-line-hero-state="poster">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
+        <div class="line-hero__stage" data-line-hero-stage=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/line-hero/history-still.svg?v=089d353c2ffe" type="image/svg+xml"><img id="niche-image" class="line-hero__frame" alt="Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres." width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" src="../../assets/img/line-hero/history-start.svg?v=3d958109d989"></picture></div>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -412,8 +412,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text" id="niche-hero-text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">Adgangshistorikk</p>
-          <h1 id="niche-title" class="niche-hero__title">Hvem åpnet inngangen og når?</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">Tilgangsloggen registrerer bruker, tid og enhet for hver åpning. Administratoren bestemmer om loggen skal beholdes.</p>
+          <h1 id="niche-title" class="niche-hero__title">Hvem kom inn,<br>og når? Alt blir loggført.</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">Hver åpning lagres med navnet på brukeren, klokkeslett og enhet. Administratoren bestemmer om historikken skal lagres.</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/no/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">Kontakt oss</a><a id="niche-hero-shop" href="/no/shop/" class="btn btn--ghost niche-hero__btn-secondary">Gå til nettbutikken</a></div>
 
         </div>
@@ -423,7 +423,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Se hver åpning</h2><p class="niche-highlight__text">Se hvem som åpnet inngangen, når og hvordan.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Få tilgang til historikk i lommen</h2><p class="niche-highlight__text">Nylige åpninger er tilgjengelige i appen.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Administratoren bestemmer</h2><p class="niche-highlight__text">Å beholde tilgangshistorikken er valgfritt. En administrator kan slå den på eller av når som helst.</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Hver åpning lagres</h2><p class="niche-highlight__text">Se hvem som åpnet, når og hvordan.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/calendar.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Historikken i lomma</h2><p class="niche-highlight__text">De siste åpningene ligger klare i appen.</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/roster.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">Administratoren bestemmer</h2><p class="niche-highlight__text">Det er valgfritt å lagre historikken: Administratoren velger om den skal lagres, og kan slå den av når som helst.</p></div></article></div></div>
       </div>
     </section>
 
@@ -436,7 +436,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">Ofte stilte spørsmål</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Hva blir registrert i historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Historikken viser hvem som åpnet inngangen, når og hvordan: fra appen, med Auto Open, med fjernkontroll, med knappen på styringsenheten eller via en planlagt hendelse. Avslåtte forsøk registreres også. Ved gjesteadgang vises det også hvem som sendte invitasjonen.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg slå av adgangshistorikken?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. En administrator bestemmer om historikken skal være på. Når den er slått av, registreres ikke åpninger.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvor lenge lagres historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Den lagres i styringsenheten. Dagens styringsenheter beholder de siste 1 000 registreringene, med både systemhendelser og åpninger. Når en ny registrering legges til, slettes den eldste automatisk.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvem kan se historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Bare administratorer kan se den i appen. Med WIFIGATE Manager kan de også se den i nettleseren.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg filtrere og eksportere historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Filtrer etter brukertype, handling, åpningsmetode eller avslåtte forsøk, og eksporter resultatene til en CSV-fil.</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">Hva lagres i historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Hver åpning: hvem som åpnet, når og hvordan, enten det var fra appen, med automatisk åpning, med fjernkontroll, med knappen på kontrolleren eller gjennom en planlagt hendelse. Avviste forsøk lagres også, og når en gjest åpner, ser du i tillegg hvem som inviterte gjesten.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg la være å lagre historikk?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Det er valgfritt å lagre historikken, og administratoren bestemmer om den skal være på. Når den er av, lagres ikke åpningene.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvor lenge lagres historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Historikken lagres i selve kontrolleren. Dagens kontrollere beholder de siste 1&nbsp;000 oppføringene, medregnet systemhendelser og ikke bare åpninger. Når en ny oppføring kommer til, slettes den eldste automatisk.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Hvem kan se historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Bare administratorene, i appen. Med WIFIGATE Manager-planen kan de også se den fra en hvilken som helst nettleser.</p></div></details><details class="seo-faq__item"><summary dir="ltr">Kan jeg filtrere og eksportere historikken?</summary><div class="seo-faq__answer"><p dir="ltr">Ja. Du kan filtrere etter brukertype, handling, åpningsmåte og avviste forsøk, og eksportere til en CSV-fil.</p></div></details></div>
       </div>
     </section>
   </main>
@@ -449,7 +449,7 @@
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Én app. Alle inngangene dine.<br>Sikker, kryptert og beskytter personvernet ditt.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Én app. Alle inngangene dine.<br>Sikker og kryptert, og ivaretar personvernet ditt.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
@@ -464,7 +464,7 @@
       </nav>
       <!-- Store badges and native contact links keep their decorative geometry. -->
       <div class="site-footer__column">
-        <h2 dir="ltr" data-i18n="footer.appSupportTitle" class="site-footer__heading">App og støtte</h2>
+        <h2 dir="ltr" data-i18n="footer.appSupportTitle" class="site-footer__heading">App og kundestøtte</h2>
         <div aria-label="Download the app" class="site-footer__stores">
           <a rel="noopener noreferrer" target="_blank" class="site-footer__store" href="https://play.google.com/store/apps/details?id=io.wifigate.app">
             <svg aria-hidden="true" viewBox="0 0 20 22" height="22" width="20">
@@ -616,4 +616,4 @@
   </div>
 
 
-<script type="module" src="../../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"no":{"title":"Personvern og informasjonskapsler","description":"Vi bruker nødvendige informasjonskapsler for å drive nettstedet. Med ditt samtykke bruker vi også Google Analytics for å forstå hvordan nettstedet brukes, og for å forbedre det. Du kan endre valget ditt når som helst.","privacy":"Personvernerklæring","cookies":"Retningslinjer for informasjonskapsler","settings":"Innstillinger","accept":"Godta alle","reject":"Avvis alle","save":"Lagre valg","necessary":"Nødvendige informasjonskapsler","necessaryHelp":"Nødvendige for at nettstedet skal fungere og huske preferansene dine. Alltid aktive.","alwaysOn":"Alltid aktiv","analytics":"Analytics-informasjonskapsler","analyticsHelp":"Google Analytics måler bruken av nettstedet bare hvis du tillater det.","reopen":"Innstillinger for informasjonskapsler","close":"Lukk innstillingene","banner":"Vi bruker informasjonskapsler for å analysere trafikken på nettstedet med Google Analytics. Målingen kjører bare hvis du samtykker. Mer informasjon:"}};</script><script src="../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"no":{"title":"Valg for personvern og informasjonskapsler","description":"Vi bruker nødvendige informasjonskapsler for å drive nettstedet. Med ditt samtykke bruker vi også Google Analytics for å forstå hvordan nettstedet brukes, og for å forbedre det. Du kan endre valget ditt når som helst.","privacy":"Personvernerklæring","cookies":"Retningslinjer for informasjonskapsler","settings":"Innstillinger","accept":"Godta alle","reject":"Avvis alle","save":"Lagre valgene","necessary":"Nødvendige informasjonskapsler","necessaryHelp":"Nødvendige for at nettstedet skal fungere og huske valgene dine. Alltid aktive.","alwaysOn":"Alltid aktiv","analytics":"Informasjonskapsler for måling","analyticsHelp":"Google Analytics måler bruken av nettstedet bare hvis du tillater det.","reopen":"Innstillinger for informasjonskapsler","close":"Lukk innstillingene","banner":"Vi bruker informasjonskapsler for å analysere trafikken på nettstedet med Google Analytics. Målingen skjer bare hvis du samtykker. Mer informasjon:"}};</script><script src="../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

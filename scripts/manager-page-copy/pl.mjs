@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (pl).
 export default {
-  "metaTitle": "Łatwy dostęp do wszystkich budynków | WIFIGATE Manager",
-  "metaDescription": "Zapewnij mieszkańcom automatyczne wejście i wyślij gościom linki dostępu, zamiast udostępniać kod domofonu. Zarządzaj każdym budynkiem z jednego pulpitu nawigacyjnego. $1.90 na system miesięcznie.",
+  "metaTitle": "Wygodne wejście do wszystkich budynków | WIFIGATE Manager",
+  "metaDescription": "Automatyczne otwieranie dla mieszkańców, zaproszenia zamiast kodu do domofonu, wszystkie budynki w jednym panelu. Dla zarządców i wspólnot. $1.90/mies. za system.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Automatyczny wpis dla każdego mieszkańca we wszystkich budynkach",
-      "lead": "WIFIGATE Manager daje zarządcom nieruchomości i stowarzyszeniom mieszkańców jedno miejsce do zarządzania każdym wejściem do budynku. Mieszkańcy wchodzą do środka bez zatrzymywania się, a goście otrzymują tymczasowy link dostępu jednym dotknięciem zamiast kodu domofonu.",
+      "title": "Wygodne, automatyczne wejście dla każdego mieszkańca, we wszystkich Twoich budynkach",
+      "lead": "Z WIFIGATE Manager firmy obsługi nieruchomości i zarządy wspólnot zarządzają wejściami do wszystkich budynków z jednego miejsca. Mieszkańcy wchodzą bez zatrzymywania się, a gościom jednym dotknięciem dajesz tymczasowy dostęp zamiast kodu do domofonu.",
       "ctaPrimary": "Porozmawiaj z nami",
-      "note": "Dla firm remontowych, zarządców nieruchomości i stowarzyszeń mieszkańców."
+      "note": "Dla firm obsługi nieruchomości, zarządców i zarządów wspólnot."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Automatyczne otwieranie",
-        "title": "Wejście otwiera się po przybyciu mieszkańców",
-        "text": "Drzwi lub brama otwierają się automatycznie. Twój telefon pozostaje w kieszeni, bez pilota ani kodu, po który możesz sięgnąć.",
-        "link": "Poznaj opcję automatycznego otwierania"
+        "eyebrow": "Auto Open",
+        "title": "Jesteś na miejscu, a wejście się otwiera",
+        "text": "Gdy mieszkaniec dociera na miejsce, drzwi lub brama otwierają się automatycznie. Telefon zostaje w kieszeni, a pilot i kod nie są potrzebne.",
+        "link": "Więcej o automatycznym otwieraniu"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Zaproszenia gości",
-        "title": "Zachowaj kod domofonu u swoich mieszkańców",
+        "eyebrow": "Zaproszenia dla gości",
+        "title": "Kod do domofonu znają tylko mieszkańcy",
         "points": [
-          "Wyślij kurierom i gościom link jednym dotknięciem, na przykład na WhatsApp",
+          "Kurierom i gościom wysyłasz link jednym dotknięciem, na przykład przez WhatsApp",
           "Link zawiera tymczasowe uprawnienie do wejścia, wskazówki dojazdu i lokalizację budynku",
-          "Dostęp wygasa automatycznie: szybkie zaproszenia dla kurierów trwają od 15 minut do 24 godzin",
-          "Nie ma potrzeby przekazywania kodu kurierom, gościom ani usługodawcom"
+          "Dostęp wygasa sam: szybkie zaproszenie dla kuriera jest ważne od 15 minut do 24 godzin",
+          "Kod nie krąży już między kurierami, gośćmi i serwisantami"
         ],
-        "link": "Przeglądaj zaproszenia gości"
+        "link": "Więcej o zaproszeniach dla gości"
       },
       {
         "page": "login",
-        "eyebrow": "Proste zarządzanie",
-        "title": "Wszystkie Twoje budynki na jednym panelu",
+        "eyebrow": "Wygodne i proste zarządzanie",
+        "title": "Wszystkie budynki w jednym panelu",
         "points": [
-          "Zarządzaj użytkownikami, gośćmi, zaplanowanymi wydarzeniami i historią dostępu w jednym miejscu",
-          "Korzystaj z tego samego przejrzystego i niezawodnego interfejsu we wszystkich swoich budynkach",
-          "Bezpiecznie zarządzaj dostępem"
+          "Użytkownicy, goście, zaplanowane zdarzenia i historia wejść, wszystko w jednym miejscu",
+          "Prosty i przejrzysty interfejs, który działa niezawodnie we wszystkich Twoich budynkach",
+          "Bezpieczne zarządzanie"
         ],
-        "link": "Otwórz pulpit nawigacyjny"
+        "link": "Przejdź do panelu"
       }
     ],
     "pricing": {
-      "eyebrow": "Ceny",
+      "eyebrow": "Cennik",
       "title": "Jedna cena za każdy punkt wejścia, we wszystkich budynkach",
-      "subtitle": "Kontroler WIFIGATE działa w pełni bez abonamentu. Potrzebujesz jedynie subskrypcji na systemy, które dodasz do WIFIGATE Manager.",
+      "subtitle": "Sterownik WIFIGATE działa w pełni także bez abonamentu. Abonament jest potrzebny tylko dla systemów, które dodasz do WIFIGATE Manager.",
       "badge": "Jedna prosta cena",
       "systemsName": "Systemy",
-      "systemsPer": "na system miesięcznie*",
-      "systemsRange": "Zarządzaj drzwiami do holu, bramami parkingowymi i roletami elektrycznymi w jednym miejscu.",
+      "systemsPer": "miesięcznie za każdy system*",
+      "systemsRange": "Drzwi do holu, brama parkingowa czy roleta elektryczna: wszystkimi systemami zarządzasz w jednym miejscu.",
       "systemsDesc": null,
-      "systemsF1": "Ceny miesięczne zależne od liczby systemów",
+      "systemsF1": "Miesięczna cena zależy od liczby systemów",
       "systemsF2": null,
-      "systemsF3": "Jeśli dodasz system w połowie miesiąca, płacisz tylko za dni, w których był on połączony",
-      "systemsF4": "Brak minimalnego okresu subskrypcji",
-      "systemsFootnote": "* Minimum miesięczne: $1.90, nawet jeśli żaden system nie jest połączony w obszarze Moje systemy.",
+      "systemsF3": "System dodany w trakcie miesiąca rozliczamy co do dnia",
+      "systemsF4": "Bez minimalnego okresu umowy",
+      "systemsFootnote": "* Minimum miesięczne: $1.90, także gdy w sekcji „Moje systemy” nie ma żadnego połączonego systemu.",
       "organizationsName": "Organizacje",
-      "organizationsPer": "za dodatkową organizację miesięcznie",
-      "organizationsRange": "Zarządzasz wieloma budynkami? Podziel je na organizacje według lokalizacji lub klienta. Każda organizacja ma własnych administratorów, bez dostępu do pozostałych.",
+      "organizationsPer": "miesięcznie za każdą dodatkową organizację",
+      "organizationsRange": "Zarządzasz wieloma budynkami? Podziel je na organizacje według obszaru lub klienta. Każda ma własnych administratorów, bez dostępu do pozostałych.",
       "organizationsDesc": null,
-      "organizationsF1": "3 bezpłatne organizacje na każdym koncie",
-      "organizationsF2": "$1 miesięcznie dla każdej dodatkowej organizacji",
+      "organizationsF1": "Pierwsze 3 organizacje bezpłatnie na każdym koncie",
+      "organizationsF2": "$1 miesięcznie za każdą dodatkową organizację",
       "organizationsF3": null,
-      "organizationsF4": "Jedno konto, jedna miesięczna faktura",
+      "organizationsF4": "Jedno konto, jedna faktura miesięcznie",
       "planCta": "Porozmawiaj z nami",
-      "note": "Ceny podane są w dolarach amerykańskich (USD), bez podatku VAT. Minimalna wartość aktywnej subskrypcji wynosi $1.90 miesięcznie, nawet w przypadku braku połączonego systemu. Jedna opłata na początku każdego miesiąca obejmuje poprzedni miesiąc, liczony według dni."
+      "note": "Ceny w dolarach amerykańskich (USD), bez VAT. Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, także bez połączonego systemu. Jedna opłata na początku każdego miesiąca, za poprzedni miesiąc, liczona co do dnia."
     },
     "hierarchy": {
       "eyebrow": "Przykład organizacji i systemów",
-      "subtitle": "Oto jak firma zarządzająca nieruchomościami może zorganizować swoje budynki i szlabany parkingowe w dwóch miastach:\nKażde miasto jest odrębną organizacją z własnymi administratorami.",
+      "subtitle": "Tak może wyglądać konto zarządcy nieruchomości, który ma pod opieką budynki i szlabany parkingowe w dwóch miastach:\nkażde miasto to organizacja z własnymi administratorami.",
       "account": {
         "name": "Twoje konto",
         "product": "WIFIGATE Manager",
@@ -88,13 +88,13 @@ export default {
           "kind": "organization",
           "name": "Miasto 2",
           "tag": "Organizacja",
-          "admins": "Administratorzy Miasta 2",
+          "admins": "Administratorzy miasta 2",
           "count": "2 systemy",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Brak organizacji",
+          "name": "Bez organizacji",
           "tag": "Moje systemy",
           "scope": "Zarządzane bezpośrednio przez Ciebie",
           "count": "3 systemy",
@@ -103,77 +103,77 @@ export default {
       ],
       "legend": {
         "building": "Wejście do budynku",
-        "barrier": "Bariera parkingowa"
+        "barrier": "Szlaban parkingowy"
       }
     },
     "calculator": {
-      "heading": "Kalkulator cen WIFIGATE Manager",
-      "lead": "Wybierz liczbę systemów i organizacji, aby zobaczyć miesięczną cenę.",
+      "heading": "Kalkulator WIFIGATE Manager",
+      "lead": "Wybierz, ile masz systemów i organizacji, i od razu zobacz miesięczną cenę.",
       "systems": "Liczba systemów",
       "organizations": "Liczba organizacji",
       "organizationsNote": "Pierwsze 3 organizacje są bezpłatne",
-      "per": "miesięcznie, przed VAT",
-      "systemsLine": "Liczba systemów: {n} × $1.90",
+      "per": "miesięcznie, bez VAT",
+      "systemsLine": "Systemy: {n} × $1.90",
       "minimumLine": "Minimum miesięczne: $1.90",
-      "freeOrganizations": "Organizacje uwzględnione bezpłatnie",
+      "freeOrganizations": "Organizacje bezpłatne",
       "paidOrganizations": "Dodatkowe organizacje: {n} × $1",
       "cta": "Porozmawiaj z nami"
     },
     "steps": {
       "eyebrow": "Jak to działa",
       "title": "Trzy kroki dla każdego budynku",
-      "subtitle": "Zacznij od jednego budynku, a następnie dodaj resztę w ten sam sposób.",
-      "s1t": "Zainstaluj sterownik przy wejściu",
-      "s1x": "Zainstaluj kontroler WIFIGATE przy bramie, drzwiach lub szlabanie każdego budynku i podłącz go do Wi-Fi.",
-      "s2t": "Dodaj budynki do swojego pulpitu nawigacyjnego",
-      "s2x": "Wyeksportuj każdy system z aplikacji do [[panelu w witrynie WIFIGATE]].",
+      "subtitle": "Zaczynasz od jednego budynku, a wszystkie pozostałe dodajesz tak samo.",
+      "s1t": "Zamontuj sterownik przy wejściu",
+      "s1x": "Zamontuj sterownik WIFIGATE przy bramie, drzwiach lub szlabanie każdego budynku i połącz go z WiFi.",
+      "s2t": "Dodaj budynki do panelu",
+      "s2x": "Wyeksportuj każdy system z aplikacji do [[panelu na stronie WIFIGATE]].",
       "s3t": "Dodaj mieszkańców",
-      "s3x": "Wybierz, kto może korzystać z funkcji automatycznego otwierania i kto może zapraszać gości. Ustawiaj zaplanowane wydarzenia i zarządzaj uprawnieniami, historią i zdalnym otwieraniem z poziomu przeglądarki."
+      "s3x": "Dodaj mieszkańców i wybierz, kto korzysta z automatycznego otwierania, a kto może zapraszać gości. Ustawiaj zaplanowane zdarzenia oraz zarządzaj uprawnieniami, historią i zdalnym otwieraniem z dowolnej przeglądarki."
     },
     "benefits": {
-      "eyebrow": "Dlaczego firmy konserwacyjne wybierają WIFIGATE Manager",
-      "title": "Łatwe wejście do każdego budynku",
-      "subtitle": "Wszystko, czego potrzebuje Twój zespół, aby ułatwić mieszkańcom wejście do wszystkich budynków.",
-      "b1t": "Wszystkie Twoje budynki w jednym miejscu",
-      "b1x": "Zobacz każdy budynek na pierwszy rzut oka z jednego pulpitu nawigacyjnego.",
-      "b2t": "Kiedy mieszkaniec się wyprowadza, zabierz mu dostęp",
-      "b2x": "Przyznaj lub cofnij dostęp mieszkańcom i usługodawcom w ciągu kilku sekund, bez zmiany kodu dla całego budynku.",
-      "b3t": "Wiedz, kto i kiedy przyszedł",
-      "b3x": "Każdy budynek posiada pełną historię dostępu, która pomaga w rozpatrywaniu incydentów i skarg.",
-      "b4t": "Pozwól każdemu budynkowi zarządzać dostępem, nie rezygnując z kontroli",
-      "b4x": "Wyznacz administratorów każdego budynku, na przykład członków stowarzyszenia mieszkańców. Widzą tylko swój budynek, a nie szczegóły rozliczeniowe.",
-      "b5t": "Działa bez internetu na miejscu",
-      "b5x": "Telefony otwierają wejście przez Bluetooth, nawet gdy w budynku nie ma połączenia z Internetem.",
-      "b6t": "Współpracuje z istniejącym sprzętem",
-      "b6x": "Podłącz kontroler WIFIGATE do istniejących bram, drzwi wejściowych, szlabanów parkingowych lub rolet. Współpracuje z istniejącym systemem domofonowym lub systemem kontroli dostępu."
+      "eyebrow": "Dlaczego firmy obsługi nieruchomości wybierają WIFIGATE Manager",
+      "title": "Wygodne wejście. W każdym budynku.",
+      "subtitle": "Wszystko, czego potrzebuje firma obsługi nieruchomości, aby zapewnić mieszkańcom wygodne wejście we wszystkich budynkach.",
+      "b1t": "Wszystkie budynki w jednym miejscu",
+      "b1x": "Wszystkie Twoje budynki są w jednym panelu, więc widzisz je jednym rzutem oka.",
+      "b2t": "Mieszkaniec się wyprowadził? Odbierz mu dostęp",
+      "b2x": "Dodajesz i usuwasz mieszkańców, dostawców i serwisantów w kilka sekund, bez zmiany kodu dla całego budynku.",
+      "b3t": "Wiesz, kto wszedł i kiedy",
+      "b3x": "Pełna historia wejść dla każdego budynku, przydatna przy wyjaśnianiu skarg i incydentów.",
+      "b4t": "Zarząd wspólnoty administruje, Ty masz kontrolę",
+      "b4x": "Każdy budynek może mieć własnych administratorów, na przykład zarząd wspólnoty. Widzą tylko swój budynek, bez szczegółów rozliczeń.",
+      "b5t": "Działa także bez internetu",
+      "b5x": "Otwieranie telefonem przy wejściu działa przez Bluetooth, nawet gdy w budynku nie ma internetu.",
+      "b6t": "Działa z Twoim obecnym sprzętem",
+      "b6x": "Sterownik WIFIGATE podłącza się do istniejących bram, drzwi wejściowych, szlabanów parkingowych i rolet. Działa równolegle z zamontowanym już domofonem lub systemem kontroli dostępu."
     },
     "faq": {
-      "q1": "W jaki sposób mieszkaniec uzyskuje dostęp do funkcji Auto Open?",
-      "a1": "Administrator budynku może włączyć funkcję automatycznego otwierania dla mieszkańca, zapraszając go.",
+      "q1": "Jak mieszkaniec otrzymuje dostęp do automatycznego otwierania?",
+      "a1": "Administrator budynku zezwala mieszkańcowi na automatyczne otwieranie już w chwili zaproszenia.",
       "q2": "Kto może wysyłać zaproszenia dla gości?",
-      "a2": "Administratorzy i mieszkańcy upoważnieni przez administratora do zapraszania gości\nSzybkie zaproszenie dla kuriera trwa od 15 minut do 24 godzin\nMieszkańcy mogą odwołać wysłane zaproszenia; administratorzy mogą odwołać każde zaproszenie",
+      "a2": "Administratorzy oraz mieszkańcy, którym administrator na to zezwolił\nSzybkie zaproszenie dla kuriera jest ważne od 15 minut do 24 godzin\nMieszkaniec może cofnąć wysłane przez siebie zaproszenia, a administrator każde zaproszenie",
       "q3": "Czy gość musi zainstalować aplikację?",
-      "a3": "Tak. Goście instalują aplikację WIFIGATE, otwierają otrzymany link i po przybyciu otwierają wejście za pomocą telefonu.",
-      "q4": "Jakimi systemami mogę zarządzać?",
-      "a4": "Systemy bramowe, Dual Control i rolety elektryczne oraz grupy tych systemów. Roletę elektryczną możesz obsługiwać wyłącznie z poziomu aplikacji, stojąc obok niej.",
-      "q5": "Czy mogę zarządzać kilkoma budynkami lub klientami?",
-      "a5": "Tak. Każdy obszar lub klient może mieć własną organizację i administratorów. Pierwsze 3 organizacje są bezpłatne, a każda dodatkowa organizacja kosztuje $1 miesięcznie.",
-      "q6": "Ile budynków może mieć organizacja?",
-      "a6": "Nie ma ograniczeń co do liczby budynków w organizacji. Systemy możesz dodawać w dowolnym momencie.",
-      "q7": "Co mogą zobaczyć administratorzy budynku?",
-      "a7": "Administratorzy organizacji mogą zarządzać systemami tylko w swojej organizacji.\n\nNie mogą widzieć innych organizacji, Twoich systemów osobistych ani szczegółów rozliczeń.",
-      "q8": "Co się stanie, jeśli wejście nie będzie miało połączenia z Internetem?",
-      "a8": "Otwieranie z telefonu przy wejściu działa poprzez Bluetooth i jest niezależne od dostępu do Internetu, usługi czy abonamentu.",
-      "q9": "Czy polecenia są bezpieczne?",
-      "a9": "Dane i polecenia przesyłane są zaszyfrowanymi połączeniami pomiędzy pulpitem nawigacyjnym, naszymi serwerami i kontrolerem. Zaloguj się do panelu za pomocą Google lub Apple i kodu weryfikacyjnego.",
-      "q10": "Jak obliczana jest opłata miesięczna?",
-      "a10": "$1.90 na system miesięcznie\nJeśli dodasz lub usuniesz system w połowie miesiąca, płacisz tylko za dni, w których system był widoczny na Twoim panelu\nJedna opłata na początku każdego miesiąca obejmuje cały poprzedni miesiąc\nCeny podane są w dolarach amerykańskich, bez podatku VAT",
-      "q11": "Czy obowiązuje minimalna opłata?",
-      "a11": "Tak. W przypadku aktywnej subskrypcji minimalna kwota to $1.90 miesięcznie, czyli cena za jeden system, nawet jeśli żaden system nie jest połączony. Sam kontroler WIFIGATE nigdy nie wymaga subskrypcji."
+      "a3": "Tak, aplikację WIFIGATE. Gość otwiera otrzymany link, a po dotarciu na miejsce otwiera wejście telefonem.",
+      "q4": "Jakimi systemami można zarządzać?",
+      "a4": "Systemami Gate, Dual Control i roletami elektrycznymi, a także ich grupami. Roletę elektryczną uruchamia się tylko z aplikacji, stojąc przy niej.",
+      "q5": "Czy można zarządzać kilkoma budynkami lub klientami?",
+      "a5": "Tak. Każdy obszar lub klient może być osobną organizacją z własnymi administratorami. 3 organizacje są bezpłatne, a każda kolejna kosztuje $1 miesięcznie.",
+      "q6": "Ile budynków może obejmować organizacja?",
+      "a6": "Nie ma limitu. Organizacja może obejmować dowolną liczbę budynków, a systemy możesz dodawać w każdej chwili.",
+      "q7": "Co widzi zarząd wspólnoty?",
+      "a7": "Administratorzy organizacji zarządzają tylko systemami swojej organizacji.\n\nNie widzą innych organizacji, Twoich prywatnych systemów ani szczegółów rozliczeń.",
+      "q8": "Co się dzieje, gdy przy wejściu nie ma internetu?",
+      "a8": "Otwieranie telefonem przy wejściu działa przez Bluetooth i nie zależy od internetu, usługi ani abonamentu.",
+      "q9": "Czy polecenia są zabezpieczone?",
+      "a9": "Dane i polecenia są przesyłane szyfrowanymi połączeniami między panelem, naszymi serwerami i sterownikiem. Do panelu logujesz się przez Google lub Apple, a dodatkowo podajesz kod weryfikacyjny.",
+      "q10": "Jak obliczana jest miesięczna opłata?",
+      "a10": "$1.90 miesięcznie za każdy system\nZa system dodany lub usunięty w trakcie miesiąca płacisz tylko za dni, w których był w panelu\nJedna opłata na początku każdego miesiąca, za poprzedni miesiąc\nCeny w dolarach amerykańskich, bez VAT",
+      "q11": "Czy jest opłata minimalna?",
+      "a11": "Tak. Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, czyli tyle, ile kosztuje jeden system, także bez połączonego systemu. Sam sterownik WIFIGATE nigdy nie wymaga abonamentu."
     },
     "cta": {
-      "title": "Ułatw codzienne wejście swoim mieszkańcom",
-      "text": "Powiedz nam, ile budynków zarządzasz, a my pomożemy Ci zacząć.",
+      "title": "Daj mieszkańcom wygodne wejście, które docenią każdego dnia",
+      "text": "Napisz, iloma budynkami zarządzasz, a wspólnie zaplanujemy pierwsze kroki.",
       "button": "Porozmawiaj z nami"
     },
     "audience": {
@@ -185,18 +185,18 @@ export default {
     },
     "secure": {
       "eyebrow": "Bezpieczeństwo",
-      "title": "Kontrola na dużą skalę, bezpiecznie",
-      "subtitle": "Stworzony dla organizacji, które zarządzają wieloma wejściami.",
+      "title": "Bezpieczna kontrola na dużą skalę",
+      "subtitle": "Rozwiązanie stworzone dla organizacji, które zarządzają wieloma wejściami.",
       "i1t": "Szyfrowana komunikacja",
-      "i1x": "Polecenia i uprawnienia przechodzą przez szyfrowane połączenie, zaprojektowane do ochrony danych dostępu podczas przesyłania.",
-      "i2t": "Otwieranie na miejscu nadal działa",
+      "i1x": "Polecenia i uprawnienia są przesyłane szyfrowanym połączeniem, które ma chronić dane dostępu w trakcie transmisji.",
+      "i2t": "Otwieranie na miejscu działa dalej",
       "i2x": "Otwieranie telefonem przy wejściu działa dalej lokalnie, nawet bez połączenia z internetem.",
       "i3t": "Role dla każdego zespołu",
       "i3x": "Administratorzy każdej organizacji zarządzają tylko systemami, za które odpowiadają."
     },
     "shop": {
-      "title": "Wszystko zaczyna się od kontrolera WIFIGATE",
-      "text": "Każdy system w Twoim panelu to kontroler WIFIGATE zamontowany przy wejściu. Wybierz w sklepie kontroler odpowiedni do swojej bramy, drzwi lub rolety.",
+      "title": "Wszystko zaczyna się od sterownika WIFIGATE",
+      "text": "Każdy system w panelu to sterownik WIFIGATE zamontowany przy wejściu. Wybierz w sklepie sterownik odpowiedni do Twojej bramy, drzwi lub rolety.",
       "button": "Przejdź do sklepu"
     }
   }

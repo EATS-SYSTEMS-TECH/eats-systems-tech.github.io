@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (sl).
 export default {
-  "metaTitle": "Enostaven dostop do vseh vaših zgradb | WIFIGATE Manager",
-  "metaDescription": "Omogočite stanovalcem samodejni vstop in gostom pošljite povezave za dostop namesto skupne kode interkoma. Upravljajte vsako zgradbo z ene nadzorne plošče. $1.90 na sistem na mesec.",
+  "metaTitle": "Nemoten vstop v vse vaše stavbe | WIFIGATE Manager",
+  "metaDescription": "Stanovalcem samodejno odpiranje, gostom povabila namesto kode domofona. Vse stavbe na eni nadzorni plošči. Za vzdrževalce in odbore lastnikov. $1.90/mesec na sistem.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Samodejni vstop za vsakega stanovalca v vseh vaših stavbah",
-      "lead": "WIFIGATE Manager omogoča upravljavcem nepremičnin in združenjem prebivalcev eno mesto za upravljanje vsakega vhoda v stavbo. Stanovalci vstopijo brez ustavljanja, gostje pa z enim dotikom prejmejo začasno povezavo za dostop namesto kode interkoma.",
-      "ctaPrimary": "Pišite nam",
-      "note": "Za vzdrževalna podjetja, upravljavce nepremičnin in združenja stanovalcev."
+      "title": "Nemoten in samodejen vstop za vsakega stanovalca, v vseh vaših stavbah",
+      "lead": "WIFIGATE Manager vzdrževalnim podjetjem in odborom etažnih lastnikov omogoča, da vhode vseh stavb upravljajo z enega mesta. Stanovalci vstopijo brez zadrževanja pred vhodom, gostje pa namesto kode domofona dobijo začasno dovoljenje, poslano z enim dotikom.",
+      "ctaPrimary": "Stopite v stik z nami",
+      "note": "Za vzdrževalna podjetja, upravnike stavb in odbore etažnih lastnikov."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Samodejno odpiranje",
-        "title": "Vhod se odpre, ko pridejo stanovalci",
-        "text": "Vrata ali vrata se samodejno odprejo. Vaš telefon ostane v žepu, brez daljinskega upravljalnika ali kode, ki bi jo dosegli.",
-        "link": "Raziščite Samodejno odpiranje"
+        "eyebrow": "Auto Open",
+        "title": "Prispete in vhod se odpre",
+        "text": "Ko stanovalci prispejo, se vhodna ali dvoriščna vrata odprejo samodejno. Telefon ostane v žepu, brez daljinca in brez kode.",
+        "link": "Več o samodejnem odpiranju"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Vabila za goste",
-        "title": "Kodo interkoma shranite pri stanovalcih",
+        "eyebrow": "Povabilo za gosta",
+        "title": "Koda domofona ostane pri stanovalcih",
         "points": [
-          "Kurirjem in gostom pošljite povezavo z enim dotikom, na primer na WhatsApp",
-          "Povezava vključuje začasni dostop, navodila in lokacijo stavbe",
-          "Dostop poteče samodejno: hitra vabila za kurirje trajajo od 15 minut do 24 ur",
-          "Kode ni treba posredovati kurirjem, gostom ali ponudnikom storitev"
+          "Kurirjem in gostom povezavo pošljete z enim dotikom, na primer prek WhatsAppa",
+          "Povezava vsebuje začasno dovoljenje za vstop, navodila za prihod in lokacijo stavbe",
+          "Dovoljenje samodejno poteče: hitro povabilo za kurirja velja od 15 minut do 24 ur",
+          "Koda ne kroži več med kurirji, gosti in serviserji"
         ],
-        "link": "Raziščite vabila za goste"
+        "link": "Več o povabilih za goste"
       },
       {
         "page": "login",
-        "eyebrow": "Preprosto upravljanje",
-        "title": "Vse vaše zgradbe na eni nadzorni plošči",
+        "eyebrow": "Priročno in preprosto upravljanje",
+        "title": "Vse stavbe na eni nadzorni plošči",
         "points": [
-          "Upravljajte uporabnike, goste, načrtovane dogodke in zgodovino dostopov na enem mestu",
-          "Uporabite enak jasen in zanesljiv vmesnik v vseh svojih stavbah",
-          "Varno upravljajte dostop"
+          "Uporabniki, gostje, načrtovani dogodki in zgodovina vstopov, vse na enem mestu",
+          "Preprost in pregleden vmesnik, ki zanesljivo deluje v vseh vaših stavbah",
+          "Varno upravljanje"
         ],
-        "link": "Odprite nadzorno ploščo"
+        "link": "Na nadzorno ploščo"
       }
     ],
     "pricing": {
-      "eyebrow": "Cene",
-      "title": "Ena cena na vhod, v vseh vaših zgradbah",
-      "subtitle": "Krmilnik WIFIGATE deluje v celoti brez naročnine. Potrebujete samo naročnino za sisteme, ki jih dodate v WIFIGATE Manager.",
+      "eyebrow": "Cenik",
+      "title": "Ena cena za vsak vhod, v vseh stavbah",
+      "subtitle": "Krmilnik WIFIGATE v celoti deluje tudi brez naročnine. Naročnino potrebujete samo za sisteme, ki jih dodate v WIFIGATE Manager.",
       "badge": "Ena preprosta cena",
       "systemsName": "Sistemi",
-      "systemsPer": "na sistem na mesec*",
-      "systemsRange": "Upravljajte vrata preddverja, parkirna vrata in električna polkna na enem mestu.",
+      "systemsPer": "na mesec, za vsak sistem*",
+      "systemsRange": "Vrata v avlo, vrata na parkirišče ali električna roleta: vse sisteme upravljate na enem mestu.",
       "systemsDesc": null,
       "systemsF1": "Mesečna cena glede na število sistemov",
       "systemsF2": null,
-      "systemsF3": "Če dodate sistem sredi meseca, plačate samo za dneve, ko je bil povezan",
-      "systemsF4": "Ni minimalnega obdobja naročnine",
-      "systemsFootnote": "* Mesečni minimum: $1.90, tudi če pod Moji sistemi ni povezan noben sistem.",
+      "systemsF3": "Sistem, dodan sredi meseca, se obračuna po dnevih",
+      "systemsF4": "Brez minimalnega obdobja vezave",
+      "systemsFootnote": "* Najnižji mesečni znesek: $1.90, tudi če v razdelku »Moji sistemi« ni povezanega sistema.",
       "organizationsName": "Organizacije",
-      "organizationsPer": "na dodatno organizacijo na mesec",
-      "organizationsRange": "Upravljate več zgradb? Združite jih po območju ali stranki z ločenimi skrbniki, ki ne morejo dostopati do organizacij drug drugega.",
+      "organizationsPer": "na mesec, za vsako dodatno organizacijo",
+      "organizationsRange": "Upravljate veliko stavb? Razdelite jih v organizacije po območjih ali strankah. Vsaka organizacija ima svoje skrbnike, ki nimajo dostopa do drugih organizacij.",
       "organizationsDesc": null,
-      "organizationsF1": "3 brezplačne organizacije v vsakem računu",
+      "organizationsF1": "Prve 3 organizacije so brezplačne v vsakem računu",
       "organizationsF2": "$1 na mesec za vsako dodatno organizacijo",
       "organizationsF3": null,
-      "organizationsF4": "En račun, en mesečni račun",
-      "planCta": "Pišite nam",
-      "note": "Cene so v ameriških dolarjih (USD), brez DDV. Minimum za aktivno naročnino je $1.90 na mesec, tudi brez povezanega sistema. Ena bremenitev na začetku vsakega meseca zajema prejšnji mesec, izračunano po dnevih."
+      "organizationsF4": "En uporabniški račun, ena faktura na mesec",
+      "planCta": "Stopite v stik z nami",
+      "note": "Cene so v ameriških dolarjih (USD), brez DDV. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, tudi če ni povezan noben sistem. Na začetku vsakega meseca se z enim plačilom zaračuna pretekli mesec, obračunan po dnevih."
     },
     "hierarchy": {
       "eyebrow": "Primer organizacij in sistemov",
-      "subtitle": "Tukaj je opisano, kako lahko podjetje za upravljanje nepremičnin organizira svoje zgradbe in parkirne ovire v dveh mestih:\nVsako mesto je ločena organizacija s svojimi skrbniki.",
+      "subtitle": "Takole je lahko videti račun upravnika, ki ima stavbe in parkirne zapornice v dveh mestih:\nVsako mesto je organizacija s svojimi skrbniki.",
       "account": {
         "name": "Vaš račun",
         "product": "WIFIGATE Manager",
@@ -88,7 +88,7 @@ export default {
           "kind": "organization",
           "name": "Mesto 2",
           "tag": "Organizacija",
-          "admins": "City 2 admin",
+          "admins": "Skrbniki mesta 2",
           "count": "2 sistema",
           "systems": "bg"
         },
@@ -96,108 +96,108 @@ export default {
           "kind": "none",
           "name": "Brez organizacije",
           "tag": "Moji sistemi",
-          "scope": "Upravljate neposredno vi",
+          "scope": "Upravljate jih neposredno vi",
           "count": "3 sistemi",
           "systems": "bbg"
         }
       ],
       "legend": {
         "building": "Vhod v stavbo",
-        "barrier": "Parkirna zapora"
+        "barrier": "Parkirna zapornica"
       }
     },
     "calculator": {
-      "heading": "Kalkulator cen WIFIGATE Manager",
-      "lead": "Izberite, koliko sistemov in organizacij imate, da vidite mesečno ceno.",
+      "heading": "Kalkulator WIFIGATE Manager",
+      "lead": "Izberite število sistemov in organizacij ter si takoj oglejte mesečno ceno.",
       "systems": "Število sistemov",
       "organizations": "Število organizacij",
       "organizationsNote": "Prve 3 organizacije so brezplačne",
       "per": "na mesec, brez DDV",
       "systemsLine": "Število sistemov: {n} × $1.90",
-      "minimumLine": "Mesečni minimum: $1.90",
-      "freeOrganizations": "Organizacije vključene brezplačno",
-      "paidOrganizations": "{n} dodatne organizacije × $1",
-      "cta": "Pišite nam"
+      "minimumLine": "Najnižji mesečni znesek: $1.90",
+      "freeOrganizations": "Brezplačno vključene organizacije",
+      "paidOrganizations": "Dodatne organizacije: {n} × $1",
+      "cta": "Stopite v stik z nami"
     },
     "steps": {
       "eyebrow": "Kako deluje",
       "title": "Trije koraki za vsako stavbo",
-      "subtitle": "Začnite z eno stavbo, nato dodajte preostale na enak način.",
-      "s1t": "Namestite krmilnik na vhodu",
-      "s1x": "Namestite krmilnik WIFIGATE na vrata, vrata ali pregrade vsake stavbe in ga povežite z Wi-Fi.",
-      "s2t": "Dodajte zgradbe na svojo nadzorno ploščo",
-      "s2x": "Izvozite vsak sistem iz aplikacije na [[nadzorno ploščo na spletnem mestu WIFIGATE]].",
-      "s3t": "Dodajte prebivalce",
-      "s3x": "Izberite, kdo lahko uporablja samodejno odpiranje in kdo lahko povabi goste. Nastavite načrtovane dogodke in upravljajte dovoljenja, zgodovino in oddaljeno odpiranje iz brskalnika."
+      "subtitle": "Začnete z eno stavbo, vse druge pa dodate na enak način.",
+      "s1t": "Namestite krmilnik pri vhodu",
+      "s1x": "V vsaki stavbi namestite krmilnik WIFIGATE pri dvoriščnih vratih, vhodnih vratih ali zapornici in ga povežite z omrežjem WiFi.",
+      "s2t": "Dodajte stavbe na nadzorno ploščo",
+      "s2x": "Vsak sistem izvozite iz aplikacije na [[nadzorno ploščo na spletnem mestu WIFIGATE]].",
+      "s3t": "Dodajte stanovalce",
+      "s3x": "Dodajte stanovalce in izberite, kdo dobi samodejno odpiranje in kdo lahko vabi goste. Nastavite načrtovane dogodke ter v katerem koli brskalniku upravljajte dovoljenja, zgodovino in odpiranje na daljavo."
     },
     "benefits": {
-      "eyebrow": "Zakaj vzdrževalna podjetja izberejo WIFIGATE Manager",
-      "title": "Enostaven vstop v vsako stavbo",
-      "subtitle": "Vse, kar vaša ekipa potrebuje za lažji vstop stanovalcev v vse vaše stavbe.",
-      "b1t": "Vse vaše zgradbe na enem mestu",
-      "b1x": "Oglejte si vse zgradbe na prvi pogled z ene nadzorne plošče.",
-      "b2t": "Ko se stanovalec izseli, mu odstranite dostop",
-      "b2x": "Odobrite ali prekličite dostop stanovalcem in ponudnikom storitev v nekaj sekundah, ne da bi spremenili kodo za celotno stavbo.",
-      "b3t": "Vedeti, kdo je prišel in kdaj",
-      "b3x": "Vsaka zgradba ima popolno zgodovino dostopov, ki vam pomaga raziskati incidente in pritožbe.",
-      "b4t": "Naj vsaka zgradba upravlja dostop, ne da bi se odrekla nadzoru",
-      "b4x": "Imenujte skrbnike za vsako stavbo, na primer člane združenja stanovalcev. Vidijo samo svojo zgradbo, ne pa podatkov o obračunu.",
-      "b5t": "Deluje brez interneta na mestu",
-      "b5x": "Telefoni odpirajo vhod prek Bluetootha, tudi ko stavba nima internetne povezave.",
-      "b6t": "Deluje z vašo obstoječo opremo",
-      "b6x": "Povežite krmilnik WIFIGATE z obstoječimi vrati, vhodnimi vrati, parkirnimi ovirami ali polkni. Deluje skupaj z vašim obstoječim domofonom ali sistemom za nadzor dostopa."
+      "eyebrow": "Zakaj vzdrževalna podjetja izbirajo WIFIGATE Manager",
+      "title": "Nemoten vstop. V vsako stavbo.",
+      "subtitle": "Vse, kar vzdrževalno podjetje potrebuje, da stanovalcem v vseh stavbah omogoči nemoten vstop.",
+      "b1t": "Vse stavbe na enem mestu",
+      "b1x": "Vse vaše stavbe so na eni nadzorni plošči, zato jih vse vidite na en pogled.",
+      "b2t": "Stanovalec se je izselil? Odvzemite mu dostop",
+      "b2x": "Stanovalce, dobavitelje in serviserje dodate ali odstranite v nekaj sekundah, brez menjave kode za celo stavbo.",
+      "b3t": "Veste, kdo je vstopil in kdaj",
+      "b3x": "Popolna zgodovina vstopov za vsako stavbo, uporabna pri obravnavi pritožb in incidentov.",
+      "b4t": "Odbor upravlja, vi ohranite nadzor",
+      "b4x": "Za vsako stavbo lahko določite njene skrbnike, na primer odbor etažnih lastnikov. Vidijo samo svojo stavbo, podatkov o obračunu pa ne.",
+      "b5t": "Deluje tudi brez interneta",
+      "b5x": "Odpiranje s telefonom ob vhodu deluje prek Bluetootha, tudi ko v stavbi ni interneta.",
+      "b6t": "Deluje z obstoječo opremo",
+      "b6x": "Krmilnik WIFIGATE se poveže z obstoječimi dvoriščnimi in vhodnimi vrati, parkirnimi zapornicami in roletami ter deluje vzporedno z že nameščenim domofonom ali sistemom za nadzor dostopa."
     },
     "faq": {
-      "q1": "Kako lahko rezident pridobi samodejno odprtje?",
-      "a1": "Skrbnik stavbe lahko omogoči samodejno odpiranje za stanovalca, ko ga povabi.",
-      "q2": "Kdo lahko pošilja vabila za goste?",
-      "a2": "Skrbniki in prebivalci, ki jih je skrbnik pooblastil za povabilo gostov\nHitro vabilo za kurirja traja od 15 minut do 24 ur\nStanovalci lahko prekličejo poslana vabila; skrbniki lahko prekličejo katero koli povabilo",
+      "q1": "Kako stanovalec dobi samodejno odpiranje?",
+      "a1": "Skrbnik stavbe mu samodejno odpiranje odobri že ob povabilu.",
+      "q2": "Kdo lahko pošilja povabila za goste?",
+      "a2": "Skrbniki in stanovalci, ki jim je skrbnik to dovolil\nHitro povabilo za kurirja velja od 15 minut do 24 ur\nStanovalec lahko prekliče povabila, ki jih je poslal, skrbnik pa katero koli povabilo",
       "q3": "Ali mora gost namestiti aplikacijo?",
-      "a3": "ja Gostje namestijo aplikacijo WIFIGATE, odprejo prejeto povezavo in ob prihodu s telefonom odprejo vhod.",
+      "a3": "Da, aplikacijo WIFIGATE. Gost odpre prejeto povezavo, ob prihodu pa s telefonom odpre vhod.",
       "q4": "Katere sisteme lahko upravljam?",
-      "a4": "Vrata, Dual Control in električni roletni sistemi ter skupine teh sistemov. Električno polkno lahko upravljate samo iz aplikacije, medtem ko stojite poleg njega.",
+      "a4": "Sisteme Gate, Dual Control in električne rolete, pa tudi njihove skupine. Električno roleto upravljate samo z aplikacijo, ko ste ob njej.",
       "q5": "Ali lahko upravljam več stavb ali strank?",
-      "a5": "ja Vsako področje ali stranka ima lahko svojo organizacijo in skrbnike. Prve 3 organizacije so brezplačne, vsaka nadaljnja organizacija pa stane $1 na mesec.",
-      "q6": "Koliko zgradb ima lahko organizacija?",
-      "a6": "Število zgradb v organizaciji ni omejeno. Sisteme lahko dodate kadar koli.",
-      "q7": "Kaj lahko vidijo skrbniki stavbe?",
-      "a7": "Skrbniki organizacije lahko upravljajo samo sisteme v svoji organizaciji.\n\nNe morejo videti drugih organizacij, vaših osebnih sistemov ali vaših podatkov za obračun.",
-      "q8": "Kaj se zgodi, če vhod nima internetne povezave?",
-      "a8": "Odpiranje iz telefona na vhodu deluje preko Bluetootha in ni odvisno od dostopa do interneta, storitve ali naročnine.",
-      "q9": "Ali so ukazi varni?",
-      "a9": "Podatki in ukazi potujejo po šifriranih povezavah med nadzorno ploščo, našimi strežniki in krmilnikom. Prijavite se na nadzorno ploščo z Googlom ali Apple in potrditveno kodo.",
+      "a5": "Da. Vsako območje ali stranka je lahko ločena organizacija s svojimi skrbniki. 3 organizacije so brezplačne, vsaka dodatna pa stane $1 na mesec.",
+      "q6": "Koliko stavb ima lahko organizacija?",
+      "a6": "Omejitve ni. Organizacija ima lahko toliko stavb, kolikor želite, sisteme pa lahko dodate kadar koli.",
+      "q7": "Kaj vidi odbor etažnih lastnikov?",
+      "a7": "Skrbniki organizacije upravljajo samo sisteme svoje organizacije.\n\nNe vidijo drugih organizacij, vaših zasebnih sistemov ali podatkov o obračunu.",
+      "q8": "Kaj se zgodi, če pri vhodu ni interneta?",
+      "a8": "Odpiranje s telefonom ob vhodu deluje prek Bluetootha in ni odvisno od interneta, storitve ali naročnine.",
+      "q9": "Ali so ukazi zaščiteni?",
+      "a9": "Podatki in ukazi potujejo po šifriranih povezavah med nadzorno ploščo, našimi strežniki in krmilnikom. V nadzorno ploščo se prijavite z računom Google ali Apple in dodatno potrditveno kodo.",
       "q10": "Kako se izračuna mesečni znesek?",
-      "a10": "$1.90 na sistem na mesec\nČe dodate ali odstranite sistem sredi meseca, plačate samo za dneve, ko je bil na vaši nadzorni plošči\nEna bremenitev na začetku vsakega meseca pokriva prejšnji mesec\nCene so v ameriških dolarjih, brez DDV",
-      "q11": "Ali obstaja minimalna pristojbina?",
-      "a11": "ja Za aktivno naročnino je najmanj $1.90 na mesec, cena enega sistema, tudi če noben sistem ni povezan. Sam krmilnik WIFIGATE nikoli ne potrebuje naročnine."
+      "a10": "$1.90 na mesec za vsak sistem\nZa sistem, dodan ali odstranjen sredi meseca, plačate samo dneve, ko je bil na nadzorni plošči\nEno plačilo na začetku vsakega meseca za pretekli mesec\nCene so v ameriških dolarjih, brez DDV",
+      "q11": "Ali je določen najnižji znesek?",
+      "a11": "Da. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, kar je cena enega sistema, tudi če ni povezan noben sistem. Sam krmilnik WIFIGATE nikoli ne potrebuje naročnine."
     },
     "cta": {
-      "title": "Olajšajte vsakodnevni vstop svojim stanovalcem",
-      "text": "Povejte nam, koliko zgradb upravljate in pomagali vam bomo začeti.",
-      "button": "Pišite nam"
+      "title": "Naj vaši stanovalci razliko pri vstopu občutijo vsak dan",
+      "text": "Povejte nam, koliko stavb upravljate, in skupaj z vami bomo načrtovali prve korake.",
+      "button": "Stopite v stik z nami"
     },
     "audience": {
-      "label": "Namenjeno za:",
+      "label": "Primerno za:",
       "residential": "Stanovanjske stavbe",
       "offices": "Pisarne",
       "sports": "Športne objekte",
-      "parking": "Parkirišča"
+      "parking": "Garažne hiše"
     },
     "secure": {
       "eyebrow": "Varnost",
-      "title": "Nadzor v velikem obsegu, varno",
+      "title": "Varen nadzor v velikem obsegu",
       "subtitle": "Zasnovano za organizacije, ki upravljajo veliko vhodov.",
       "i1t": "Šifrirana komunikacija",
       "i1x": "Ukazi in dovoljenja potujejo prek šifrirane povezave, zasnovane za zaščito podatkov o dostopu med prenosom.",
-      "i2t": "Odpiranje na mestu še vedno deluje",
-      "i2x": "Odpiranje s telefonom pri vhodu deluje lokalno, tudi brez internetne povezave.",
+      "i2t": "Odpiranje ob vhodu deluje naprej",
+      "i2x": "Odpiranje s telefonom ob vhodu še naprej deluje lokalno, tudi brez internetne povezave.",
       "i3t": "Vloge za vsako ekipo",
       "i3x": "Skrbniki vsake organizacije upravljajo le sisteme, za katere so odgovorni."
     },
     "shop": {
       "title": "Vse se začne s krmilnikom WIFIGATE",
-      "text": "Vsak sistem na vaši nadzorni plošči je krmilnik WIFIGATE, nameščen pri vhodu. V trgovini izberite pravi krmilnik za svoja dvoriščna vrata, vhodna vrata ali roleto.",
-      "button": "Pojdite v trgovino"
+      "text": "Vsak sistem na nadzorni plošči je krmilnik WIFIGATE, nameščen pri vhodu. V trgovini izberite krmilnik, ki ustreza vašim dvoriščnim vratom, vhodnim vratom ali roleti.",
+      "button": "V trgovino"
     }
   }
 };

@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (cs).
 export default {
-  "metaTitle": "Snadný přístup do všech vašich budov | WIFIGATE Manager",
-  "metaDescription": "Dejte obyvatelům automatický vstup a posílejte hostům přístupové odkazy namísto sdílení kódu interkomu. Spravujte každou budovu z jednoho řídicího panelu. $1.90 na systém za měsíc.",
+  "metaTitle": "Plynulý vstup do všech vašich budov | WIFIGATE Manager",
+  "metaDescription": "Obyvatelům automatické otevírání, hostům pozvánka místo kódu od vchodu. Všechny budovy v jednom panelu. Pro SVJ a firmy na údržbu budov. $1.90 za systém měsíčně.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Automatický vstup pro každého obyvatele ve všech vašich budovách",
-      "lead": "WIFIGATE Manager poskytuje správcům nemovitostí a sdružením obyvatel jedno místo pro správu každého vstupu do budovy. Obyvatelé se dostanou dovnitř bez zastavení a hosté získají dočasný přístupový odkaz jediným klepnutím namísto kódu interkomu.",
+      "title": "Plynulý automatický vstup pro každého obyvatele, ve všech vašich budovách",
+      "lead": "S WIFIGATE Manager spravují firmy na údržbu budov a výbory SVJ vstupy do všech svých budov z jednoho místa. Obyvatelé projdou bez zdržení a hosté místo kódu od vchodu dostanou dočasné oprávnění, které jim pošlete jedním klepnutím.",
       "ctaPrimary": "Ozvěte se nám",
-      "note": "Pro údržbářské společnosti, správce nemovitostí a sdružení obyvatel."
+      "note": "Pro firmy na údržbu budov, správcovské firmy a výbory SVJ."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Automatické otevření",
-        "title": "Vchod se otevře při příjezdu obyvatel",
-        "text": "Dveře nebo brána se automaticky otevřou. Váš telefon zůstane ve vaší kapse, bez dálkového ovladače nebo kódu, po kterém byste mohli sáhnout.",
-        "link": "Prozkoumat Auto Open"
+        "eyebrow": "Auto Open",
+        "title": "Stačí dorazit a vstup se otevře",
+        "text": "Obyvatelé dorazí a dveře nebo brána se automaticky otevřou. Telefon zůstává v kapse, bez ovladače a bez kódu.",
+        "link": "Více o automatickém otevírání"
       },
       {
         "page": "quick-guest-invite",
         "eyebrow": "Pozvánky pro hosty",
-        "title": "Udržujte kód interkomu u svých obyvatel",
+        "title": "Kód od vchodu zůstává mezi obyvateli",
         "points": [
-          "Odešlete kurýrům a hostům odkaz jedním klepnutím, například na WhatsApp",
-          "Odkaz zahrnuje dočasný přístup, pokyny a umístění budovy",
-          "Přístup vyprší automaticky: rychlé pozvánky pro kurýry trvají od 15 minut do 24 hodin",
-          "Není třeba předávat kód kurýrům, hostům nebo poskytovatelům služeb"
+          "Kurýrům a hostům pošlete odkaz jedním klepnutím, třeba přes WhatsApp",
+          "Odkaz obsahuje dočasné oprávnění ke vstupu, pokyny k příjezdu a polohu budovy",
+          "Oprávnění skončí samo: rychlá pozvánka pro kurýra platí od 15 minut do 24 hodin",
+          "Kód už nekoluje mezi kurýry, hosty a servisními pracovníky"
         ],
-        "link": "Prozkoumejte pozvánky pro hosty"
+        "link": "Více o pozvánkách pro hosty"
       },
       {
         "page": "login",
-        "eyebrow": "Přímé řízení",
-        "title": "Všechny vaše budovy na jednom panelu",
+        "eyebrow": "Jednoduchá a pohodlná správa",
+        "title": "Všechny budovy v jednom ovládacím panelu",
         "points": [
-          "Spravujte uživatele, hosty, plánované události a přístup k historii na jednom místě",
-          "Používejte stejné jasné a spolehlivé rozhraní ve všech budovách",
-          "Spravujte přístup bezpečně"
+          "Uživatelé, hosté, naplánované události a historie vstupů, vše na jednom místě",
+          "Jednoduché a přehledné rozhraní, které spolehlivě funguje ve všech vašich budovách",
+          "Zabezpečená správa"
         ],
-        "link": "Otevřete palubní desku"
+        "link": "Přejít do ovládacího panelu"
       }
     ],
     "pricing": {
-      "eyebrow": "Ceny",
+      "eyebrow": "Ceník",
       "title": "Jedna cena za každý vchod, ve všech budovách",
-      "subtitle": "Ovladač WIFIGATE funguje plně bez předplatného. Potřebujete pouze předplatné pro systémy, které přidáte do WIFIGATE Manageru.",
+      "subtitle": "Řídicí jednotka WIFIGATE plně funguje i bez předplatného. Předplatné je potřeba jen pro systémy, které připojíte k WIFIGATE Manager.",
       "badge": "Jedna jednoduchá cena",
       "systemsName": "Systémy",
-      "systemsPer": "za systém za měsíc*",
-      "systemsRange": "Spravujte vstupní dveře, parkovací brány a elektrické rolety na jednom místě.",
+      "systemsPer": "měsíčně za každý systém*",
+      "systemsRange": "Dveře do vstupní haly, brána na parkoviště nebo elektrická roleta: všechny systémy spravujete na jednom místě.",
       "systemsDesc": null,
-      "systemsF1": "Měsíční ceny podle počtu systémů",
+      "systemsF1": "Měsíční cena podle počtu systémů",
       "systemsF2": null,
-      "systemsF3": "Pokud přidáte systém uprostřed měsíce, platíte pouze za dny, kdy byl propojen",
-      "systemsF4": "Žádná minimální doba předplatného",
-      "systemsFootnote": "* Měsíční minimum: $1.90, i když není žádný systém propojen pod My systems.",
+      "systemsF3": "Systém přidaný během měsíce se účtuje podle počtu dní",
+      "systemsF4": "Bez závazku na minimální dobu",
+      "systemsFootnote": "* Měsíční minimum: $1.90, i když v části „Moje systémy“ není připojený žádný systém.",
       "organizationsName": "Organizace",
-      "organizationsPer": "za další organizaci za měsíc",
-      "organizationsRange": "Spravujete mnoho budov? Rozdělte je do organizací podle oblasti nebo klienta. Každá organizace má vlastní správce, kteří nemají přístup k ostatním.",
+      "organizationsPer": "měsíčně za každou další organizaci",
+      "organizationsRange": "Spravujete hodně budov? Rozdělte je do organizací podle oblasti nebo klienta. Každá organizace má vlastní správce, kteří nemají přístup k ostatním.",
       "organizationsDesc": null,
-      "organizationsF1": "3 bezplatné organizace v každém účtu",
+      "organizationsF1": "První 3 organizace v každém účtu zdarma",
       "organizationsF2": "$1 měsíčně za každou další organizaci",
       "organizationsF3": null,
-      "organizationsF4": "Jeden účet, jedna měsíční faktura",
+      "organizationsF4": "Jeden účet, jedna faktura měsíčně",
       "planCta": "Ozvěte se nám",
-      "note": "Ceny jsou uvedeny v amerických dolarech (USD), bez DPH. Minimum pro aktivní předplatné je $1.90 za měsíc, a to i bez propojeného systému. Jedna platba na začátku každého měsíce pokryje předchozí měsíc, počítáno podle dnů."
+      "note": "Ceny jsou v amerických dolarech (USD), bez DPH. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, i bez připojeného systému. Platí se jednou na začátku každého měsíce za předchozí měsíc, podle počtu dní."
     },
     "hierarchy": {
       "eyebrow": "Příklad organizací a systémů",
-      "subtitle": "Zde je návod, jak může společnost spravující nemovitosti uspořádat své budovy a parkovací zábrany ve dvou městech:\nKaždé město je samostatnou organizací s vlastními správci.",
+      "subtitle": "Takto může vypadat účet správcovské firmy s budovami a parkovacími závorami ve dvou městech:\nKaždé město je organizace s vlastními správci.",
       "account": {
         "name": "Váš účet",
         "product": "WIFIGATE Manager",
@@ -80,7 +80,7 @@ export default {
           "kind": "organization",
           "name": "Město 1",
           "tag": "Organizace",
-          "admins": "Správci města 1",
+          "admins": "Správci pro město 1",
           "count": "12 systémů",
           "systems": "bbbgbbbgbbbg"
         },
@@ -88,92 +88,92 @@ export default {
           "kind": "organization",
           "name": "Město 2",
           "tag": "Organizace",
-          "admins": "Správci města 2",
+          "admins": "Správci pro město 2",
           "count": "2 systémy",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Žádná organizace",
+          "name": "Bez organizace",
           "tag": "Moje systémy",
-          "scope": "Spravováno přímo vámi",
+          "scope": "Spravujete je přímo vy",
           "count": "3 systémy",
           "systems": "bbg"
         }
       ],
       "legend": {
-        "building": "Vstup do budovy",
+        "building": "Vchod do budovy",
         "barrier": "Parkovací závora"
       }
     },
     "calculator": {
-      "heading": "WIFIGATE Manager cenová kalkulačka",
-      "lead": "Vyberte, pro kolik systémů a organizací máte vidět měsíční cenu.",
+      "heading": "Kalkulačka WIFIGATE Manager",
+      "lead": "Zvolte, kolik máte systémů a organizací, a hned uvidíte měsíční cenu.",
       "systems": "Počet systémů",
       "organizations": "Počet organizací",
       "organizationsNote": "První 3 organizace jsou zdarma",
-      "per": "za měsíc, před DPH",
-      "systemsLine": "Počet systémů: {n} × $1.90",
-      "minimumLine": "Měsíční minimum: $1.90",
-      "freeOrganizations": "Organizace zahrnuté bez poplatku",
-      "paidOrganizations": "Počet dalších organizací: {n} × $1",
+      "per": "měsíčně, bez DPH",
+      "systemsLine": "Systémy: {n} × $1.90",
+      "minimumLine": "Měsíční minimum $1.90",
+      "freeOrganizations": "Organizace zahrnuté zdarma",
+      "paidOrganizations": "Další organizace: {n} × $1",
       "cta": "Ozvěte se nám"
     },
     "steps": {
       "eyebrow": "Jak to funguje",
       "title": "Tři kroky pro každou budovu",
-      "subtitle": "Začněte s jednou budovou a poté přidejte zbytek stejným způsobem.",
-      "s1t": "Nainstalujte ovladač u vchodu",
-      "s1x": "Nainstalujte ovladač WIFIGATE na každou bránu, dveře nebo závoru a připojte jej k Wi-Fi.",
-      "s2t": "Přidejte budovy na svůj panel",
-      "s2x": "Exportujte každý systém z aplikace do [[panelu na webu WIFIGATE]].",
+      "subtitle": "Začnete jednou budovou a všechny ostatní přidáte stejným způsobem.",
+      "s1t": "Nainstalujte řídicí jednotku ke vstupu",
+      "s1x": "Řídicí jednotku WIFIGATE nainstalujte k bráně, dveřím nebo závoře každé budovy a připojte ji k WiFi.",
+      "s2t": "Přidejte budovy do ovládacího panelu",
+      "s2x": "Exportujte každý systém z aplikace do [[ovládacího panelu na webu WIFIGATE]].",
       "s3t": "Přidejte obyvatele",
-      "s3x": "Vyberte, kdo může používat Automatické otevírání a kdo může zvát hosty. Nastavte naplánované události a spravujte oprávnění, historii a vzdálené otevírání z prohlížeče."
+      "s3x": "Přidejte obyvatele a určete, kdo bude mít automatické otevírání a kdo smí zvát hosty. Nastavte naplánované události a spravujte oprávnění, historii i otevírání na dálku z libovolného prohlížeče."
     },
     "benefits": {
-      "eyebrow": "Proč si servisní společnosti vybírají WIFIGATE Manager",
-      "title": "Snadný vstup do každé budovy",
-      "subtitle": "Vše, co váš tým potřebuje, aby usnadnil vstup obyvatelům ve všech vašich budovách.",
-      "b1t": "Všechny vaše budovy na jednom místě",
-      "b1x": "Podívejte se na každou budovu na první pohled z jednoho ovládacího panelu.",
-      "b2t": "Když se rezident odstěhuje, odeberte mu přístup",
-      "b2x": "Udělte nebo zrušte přístup obyvatelům a poskytovatelům služeb během několika sekund, aniž byste měnili kód pro celou budovu.",
-      "b3t": "Vědět, kdo a kdy přišel",
-      "b3x": "Každá budova má úplnou historii přístupu, která vám pomůže prošetřit incidenty a stížnosti.",
-      "b4t": "Nechte každou budovu spravovat přístup, aniž byste se vzdali kontroly",
-      "b4x": "U každé budovy jmenujte správce, například členy sdružení jejích obyvatel. Vidí pouze svou budovu, nikoli fakturační údaje.",
-      "b5t": "Funguje bez internetu na místě",
-      "b5x": "Telefony otevírají vchod přes Bluetooth, i když budova nemá připojení k internetu.",
-      "b6t": "Funguje s vaším stávajícím vybavením",
-      "b6x": "Připojte ovladač WIFIGATE ke stávajícím bránám, vjezdovým dveřím, parkovacím závorám nebo okenicím. Funguje vedle vašeho stávajícího interkomu nebo systému kontroly přístupu."
+      "eyebrow": "Proč si firmy na údržbu budov vybírají WIFIGATE Manager",
+      "title": "Plynulý vstup. V každé budově.",
+      "subtitle": "Vše, co firma na údržbu budov potřebuje, aby obyvatelům zajistila plynulý vstup ve všech budovách.",
+      "b1t": "Všechny budovy na jednom místě",
+      "b1x": "Všechny své budovy najdete v jednom ovládacím panelu a máte o nich okamžitý přehled.",
+      "b2t": "Obyvatel se odstěhoval? Odeberte mu přístup",
+      "b2x": "Obyvatele, dodavatele i servisní pracovníky přidáte a odeberete během pár sekund, bez změny kódu pro celou budovu.",
+      "b3t": "Víte, kdo přišel a kdy",
+      "b3x": "Kompletní historie vstupů pro každou budovu, která se hodí při prověřování stížností a incidentů.",
+      "b4t": "Výbor SVJ spravuje, vy máte vše pod kontrolou",
+      "b4x": "Každé budově můžete určit vlastní správce, například výbor SVJ. Ti vidí jen svou budovu, ne fakturační údaje.",
+      "b5t": "Funguje i bez internetu",
+      "b5x": "Otevírání telefonem u vstupu funguje přes Bluetooth, i když v budově není internet.",
+      "b6t": "Funguje se stávajícím vybavením",
+      "b6x": "Řídicí jednotka WIFIGATE se připojuje ke stávajícím bránám, vchodovým dveřím, parkovacím závorám a roletám a funguje souběžně s domovním telefonem nebo přístupovým systémem, který už máte nainstalovaný."
     },
     "faq": {
-      "q1": "Jak získá rezident Auto Open?",
-      "a1": "Správce budovy může pro rezidenta povolit automatické otevírání, když je pozve.",
+      "q1": "Jak získá obyvatel automatické otevírání?",
+      "a1": "Automatické otevírání mu povolí správce budovy hned při odeslání pozvánky.",
       "q2": "Kdo může posílat pozvánky pro hosty?",
-      "a2": "Správci a obyvatelé, kterým správce povolil zvát hosty\nRychlé pozvání pro kurýra trvá od 15 minut do 24 hodin\nObyvatelé mohou odvolat pozvánky, které zaslali; administrátoři mohou odvolat jakoukoli pozvánku",
-      "q3": "Musí si aplikaci nainstalovat host?",
-      "a3": "Ano. Hosté si nainstalují aplikaci WIFIGATE, otevřou odkaz, který obdrželi, a po příjezdu pomocí telefonu otevřou vchod.",
+      "a2": "Správci a obyvatelé, kterým to správce povolil\nRychlá pozvánka pro kurýra platí od 15 minut do 24 hodin\nObyvatel může zrušit pozvánky, které poslal, a správce může zrušit kteroukoli pozvánku",
+      "q3": "Musí si host nainstalovat aplikaci?",
+      "a3": "Ano, aplikaci WIFIGATE. Host otevře odkaz, který dostal, a po příjezdu otevře vstup telefonem.",
       "q4": "Které systémy mohu spravovat?",
-      "a4": "Brána, duální ovládání a elektrické rolety a skupiny těchto systémů. Elektrickou roletu můžete ovládat pouze z aplikace, když stojíte vedle ní.",
-      "q5": "Mohu spravovat několik budov nebo klientů?",
-      "a5": "Ano. Každá oblast nebo klient může mít svou vlastní organizaci a správce. První 3 organizace jsou zdarma a každá další organizace stojí $1 měsíčně.",
-      "q6": "Kolik budov může mít organizace?",
-      "a6": "Počet budov v organizaci není nijak omezen. Systémy můžete přidat kdykoli.",
-      "q7": "Co mohou správci budovy vidět?",
-      "a7": "Správci organizace mohou spravovat systémy pouze ve své vlastní organizaci.\n\nNemohou vidět jiné organizace, vaše osobní systémy ani vaše fakturační údaje.",
-      "q8": "Co se stane, když vchod nemá připojení k internetu?",
-      "a8": "Otevírání z telefonu u vchodu funguje přes Bluetooth a nezávisí na přístupu k internetu, službě nebo předplatném.",
-      "q9": "Jsou příkazy bezpečné?",
-      "a9": "Data a příkazy putují přes šifrovaná spojení mezi řídicí deskou, našimi servery a ovladačem. Přihlaste se do řídicího panelu pomocí Googlu nebo Apple a ověřovacího kódu.",
-      "q10": "Jak se počítá měsíční poplatek?",
-      "a10": "$1.90 měsíčně za každý systém\nZa systém přidaný nebo odebraný během měsíce platíte jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
-      "q11": "Existuje minimální poplatek?",
-      "a11": "Ano. Pro aktivní předplatné je minimum $1.90 za měsíc, cena jednoho systému, i když není připojen žádný systém. Samotný ovladač WIFIGATE nikdy nepotřebuje předplatné."
+      "a4": "Systémy Gate, Dual Control a elektrické rolety i jejich skupiny. Elektrická roleta se ovládá jen z aplikace, přímo u rolety.",
+      "q5": "Mohu spravovat více budov nebo klientů?",
+      "a5": "Ano. Každá oblast nebo klient může být samostatná organizace s vlastními správci. 3 organizace jsou zdarma a každá další stojí $1 měsíčně.",
+      "q6": "Kolik budov může mít jedna organizace?",
+      "a6": "Bez omezení. Organizace může mít tolik budov, kolik chcete, a systémy můžete přidat kdykoli.",
+      "q7": "Co vidí výbor SVJ?",
+      "a7": "Správci organizace spravují jen systémy své organizace.\n\nNevidí jiné organizace, vaše soukromé systémy ani fakturační údaje.",
+      "q8": "Co když u vstupu není internet?",
+      "a8": "Otevírání telefonem u vstupu funguje přes Bluetooth a nezávisí na internetu, na službě ani na předplatném.",
+      "q9": "Jsou příkazy zabezpečené?",
+      "a9": "Data a příkazy se mezi ovládacím panelem, našimi servery a řídicí jednotkou přenášejí šifrovaným spojením. Do ovládacího panelu se přihlašujete účtem Google nebo Apple a navíc ověřovacím kódem.",
+      "q10": "Jak se počítá měsíční platba?",
+      "a10": "$1.90 měsíčně za každý systém\nSystém přidaný nebo odebraný během měsíce se účtuje jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
+      "q11": "Účtuje se nějaké minimum?",
+      "a11": "Ano. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, tedy cena jednoho systému, i když žádný systém není připojený. Samotná řídicí jednotka WIFIGATE předplatné nikdy nepotřebuje."
     },
     "cta": {
-      "title": "Usnadněte svým obyvatelům každodenní vstup",
-      "text": "Řekněte nám, kolik budov spravujete, a my vám pomůžeme začít.",
+      "title": "Dopřejte obyvatelům vstup, který ocení každý den",
+      "text": "Řekněte nám, kolik budov spravujete, a první kroky připravíme společně s vámi.",
       "button": "Ozvěte se nám"
     },
     "audience": {
@@ -181,23 +181,23 @@ export default {
       "residential": "Bytové domy",
       "offices": "Kanceláře",
       "sports": "Sportoviště",
-      "parking": "Parkoviště"
+      "parking": "Hromadné garáže"
     },
     "secure": {
-      "eyebrow": "Bezpečnost",
+      "eyebrow": "Zabezpečení",
       "title": "Správa ve velkém, bezpečně",
       "subtitle": "Navrženo pro organizace, které spravují mnoho vstupů.",
       "i1t": "Šifrovaná komunikace",
-      "i1x": "Příkazy a oprávnění putují přes šifrované připojení, které má chránit údaje o přístupu při přenosu.",
+      "i1x": "Příkazy a oprávnění se přenášejí šifrovaným spojením, které má přístupové údaje cestou chránit.",
       "i2t": "Otevírání na místě funguje dál",
-      "i2x": "Otevírání telefonem u vchodu funguje lokálně dál, i bez připojení k internetu.",
+      "i2x": "Otevírání telefonem u vstupu funguje lokálně dál, i bez připojení k internetu.",
       "i3t": "Role pro každý tým",
       "i3x": "Správci každé organizace spravují jen systémy, za které odpovídají."
     },
     "shop": {
-      "title": "Všechno začíná řídicí jednotkou WIFIGATE",
-      "text": "Každý systém ve vašem panelu je řídicí jednotka WIFIGATE nainstalovaná u vchodu. V e-shopu si vyberte správnou řídicí jednotku pro svou bránu, dveře nebo roletu.",
-      "button": "Přejít do e-shopu"
+      "title": "Vše začíná řídicí jednotkou WIFIGATE",
+      "text": "Každý systém v ovládacím panelu je řídicí jednotka WIFIGATE nainstalovaná u vstupu. V obchodě si vyberte tu, která se hodí k vaší bráně, dveřím nebo roletě.",
+      "button": "Do obchodu"
     }
   }
 };

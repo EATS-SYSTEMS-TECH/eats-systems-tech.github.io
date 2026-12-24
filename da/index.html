@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Afspil video igen","mute":"Slå lyden fra","unmute":"Slå lyden til","pause":"Sæt videoen på pause","play":"Afspil videoen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Afspil videoen igen","mute":"Slå videoens lyd fra","unmute":"Slå videoens lyd til","pause":"Sæt videoen på pause","play":"Afspil videoen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "WIFIGATE er et smart adgangskontrolsystem, der åbner porte, døre, parkering, rulleskodder og garager fra telefonen. Sikkert, krypteret og praktisk, uden månedligt abonnement.",
-      "slogan": "Én app. Alle dine indgange. Sikker, krypteret og beskytter dit privatliv."
+      "slogan": "Én app. Alle dine indgange. Sikker, krypteret og med respekt for dit privatliv."
     },
     {
       "@type": "WebSite",
@@ -332,10 +332,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Hvad er et WiFi-adgangskontrolsystem til porte?",
+          "name": "Hvad er WIFIGATE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Et WiFi-adgangskontrolsystem til porte gør det muligt for godkendte brugere at åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder med telefonen. WIFIGATE samler alle disse indgange på én sikker platform."
+            "text": "Med WIFIGATE kan godkendte brugere åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder fra telefonen. WIFIGATE samler alle disse indgange på én sikker platform."
           }
         },
         {
@@ -343,7 +343,7 @@
           "name": "Kræver WIFIGATE et SIM-kort eller en ekstern WiFi-router?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nej. WIFIGATE kommunikerer direkte med den installerede enhed, så indgangen hverken kræver SIM-kort, internetabonnement eller ekstern WiFi-router. Undtagen WIFIGATE Manager-planen, som kræver Wi-Fi."
+            "text": "Nej. Telefonen opretter forbindelse direkte til controlleren, så der hverken er brug for SIM-kort, dataabonnement eller WiFi-router ved indgangen. Det gælder ikke WIFIGATE Manager, som kræver WiFi-forbindelse."
           }
         },
         {
@@ -359,7 +359,7 @@
           "name": "Kan WIFIGATE give midlertidig gæsteadgang?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Du kan sende en sikker invitation, der er begrænset til de datoer og tidspunkter, du vælger. Den passer til private hjem, kontorer, hoteller, Airbnb-boliger og andre administrerede indgange."
+            "text": "Ja. Du kan sende en sikker invitation, der er begrænset til de datoer og tidspunkter, du vælger. Den passer til private hjem, kontorer, hoteller, Airbnb-boliger og andre indgange, hvor adgangen skal styres."
           }
         }
       ]
@@ -376,7 +376,7 @@
       <a href="/da/#home" class="nav__logo-link nav__brand" aria-label="WIFIGATE">
         <img src="../assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" class="nav__logo" width="416" height="96">
       </a>
-      <button class="nav__toggle" aria-label="Åbn/luk navigationsmenu" aria-controls="primary-navigation" aria-expanded="false">
+      <button class="nav__toggle" aria-label="Åbn eller luk navigationsmenuen" aria-controls="primary-navigation" aria-expanded="false">
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
@@ -397,7 +397,7 @@
             <span class="site-account__email" dir="ltr"></span>
           </div>
           <div class="site-account__menu" id="account-menu" role="menu" aria-labelledby="account-button" dir="ltr">
-            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=da" data-account-dashboard="" dir="ltr">Mit kontrolpanel</a>
+            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=da" data-account-dashboard="" dir="ltr">Mit dashboard</a>
             <button type="button" class="site-account__item" role="menuitem" tabindex="-1" data-account-sign-out="" dir="ltr">Log ud</button>
           </div>
         </div>
@@ -478,21 +478,21 @@
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Slå lyden til" title="Slå lyden til" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Slå videoens lyd til" title="Slå videoens lyd til" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Afspil video igen" title="Afspil video igen">
+        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Afspil videoen igen" title="Afspil videoen igen">
           <svg class="hero__replay-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="white" fill-opacity=".24"></circle><path d="M9.5 6.9 17.4 12l-7.9 5.1V6.9Z" fill="white"></path></svg>
           <svg class="hero__replay-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect><rect x="14" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect></svg>
-          <span>Afspil video igen</span>
+          <span>Afspil videoen igen</span>
         </button>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <!-- Hero content exposes the platform promise and real in-page destinations. -->
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">Én app.</span> <span class="hero__title-line">Alle dine indgange.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE er et smart adgangssystem, der via en dedikeret controller giver dig mulighed for at åbne og styre porte, døre, elektriske skodder og parkeringsbomme fra telefonen.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE er et smart system til styring af porte, døre, elektriske rulleskodder, parkeringsbomme og mere til. Du åbner og administrerer det hele direkte fra telefonen.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">Sådan virker det</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Tal med vores team</a>
@@ -504,25 +504,25 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Hvad er WIFIGATE?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Adgang uden det sædvanlige besvær.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">WIFIGATE er et krypteret adgangskontrolsystem, der kombinerer WiFi og Bluetooth, så du kan åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder med telefonen. Det samler daglig adgang og gæsteadgang på én sikker platform.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Nem adgang,<br>uanset indgang.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Åbn alle indgange direkte fra telefonen: porte, døre, parkeringsbomme, garageporte, elektriske rulleskodder og mere til. WIFIGATE kombinerer WiFi og Bluetooth med krypteret kommunikation og samler adgangen for dig og dine gæster på én platform.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Intet SIM-kort, ingen router</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">WIFIGATE kommunikerer direkte med den installerede enhed, så indgangen hverken kræver SIM-kort, internetabonnement eller ekstern WiFi-router.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Undtagen WIFIGATE Manager-planen, som kræver Wi-Fi.</p>
-          <a class="feature-card__more" href="/da/no-sim-no-router/" aria-label="Intet SIM-kort, ingen router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Intet SIM-kort, ingen ekstern router</h3>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">Telefonen opretter forbindelse direkte til controlleren, så der hverken er brug for SIM-kort, dataabonnement eller WiFi-router ved indgangen.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* Det gælder ikke WIFIGATE Manager, som kræver WiFi-forbindelse.</p>
+          <a class="feature-card__more" href="/da/no-sim-no-router/" aria-label="Intet SIM-kort, ingen ekstern router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Stabilitet</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Takket være den direkte forbindelse til enheden reagerer systemet med det samme og lige hurtigt hver gang, uden forsinkelser fra en fjern server og uafhængigt af netbelastning eller dårlig dækning.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Du åbner, og systemet reagerer med det samme. Ingen forsinkelser fra en fjern server, og hverken belastning på nettet eller dårlig dækning gør en forskel.</p>
           <a class="feature-card__more" href="/da/stability/" aria-label="Stabilitet"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
@@ -530,7 +530,7 @@
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Hurtig gæsteinvitation</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Send en sikker adgangsinvitation med vejbeskrivelse til et bud eller en gæst på få sekunder, så de besøgende kan komme ind uden opkald, delte fjernbetjeninger eller frem-og-tilbage-koordinering.</p>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Inviter en gæst med ét tryk. Gæsten eller buddet får en sikker adgangsinvitation med vejbeskrivelse og kommer ind uden at vente.</p>
           <a class="feature-card__more" href="/da/quick-guest-invite/" aria-label="Hurtig gæsteinvitation"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
@@ -538,7 +538,7 @@
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Adgangshistorik</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Se den seneste adgangsaktivitet, og få et klart overblik over, hvordan porten bruges, og hvem der er kommet ind.</p>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Se de seneste åbninger: hvem der åbnede, hvornår og fra hvilken enhed.</p>
           <a class="feature-card__more" href="/da/access-history/" aria-label="Adgangshistorik"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
@@ -546,7 +546,7 @@
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Automatisk åbning</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Lad godkendte brugere åbne porten automatisk, når de ankommer, så adgangen bliver glidende, bekvem og helt håndfri.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Lad godkendte brugere åbne automatisk, når de ankommer, så de kommer nemt og bekvemt ind uden at røre noget.</p>
           <a class="feature-card__more" href="/da/auto-open/" aria-label="Automatisk åbning"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -561,9 +561,9 @@
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Digital indlæring af RF-fjernbetjeninger</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Indlær og administrer RF-fjernbetjeninger digitalt via platformen, uden besværlig manuel programmering.</p>
-          <a class="feature-card__more" href="/da/rf-remote-pairing/" aria-label="Digital indlæring af RF-fjernbetjeninger"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Digital indlæring af fjernbetjening</h3>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Sæt fjernbetjeningen op direkte i appen med ét tryk.</p>
+          <a class="feature-card__more" href="/da/rf-remote-pairing/" aria-label="Digital indlæring af fjernbetjening"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
             <figure class="feature-card__media">
@@ -579,25 +579,25 @@
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.noSubscriptionFees.title" dir="ltr">Ingen abonnementsgebyrer</h3>
             <p class="feature-card__text" data-i18n="features.items.noSubscriptionFees.text" dir="ltr">Du betaler én gang for WIFIGATE-enheden, uden månedligt abonnement, periodiske fornyelser eller løbende platformsgebyrer.</p>
-            <p class="feature-card__note" id="subscription-note" dir="ltr">* Undtagen WIFIGATE For Business-planerne.</p>
+            <p class="feature-card__note" id="subscription-note" dir="ltr">* Det gælder ikke WIFIGATE For Business-planerne.</p>
           <a class="feature-card__more" href="/da/no-subscription-fees/" aria-label="Ingen abonnementsgebyrer"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
         </div>
       </div>
     </section><section id="private-access" class="security-statement security-statement--media" aria-labelledby="private-access-title">
       <div class="container security-statement__inner js-reveal">
         <p class="security-statement__eyebrow" dir="ltr">Privat adgang</p>
-        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Bygninger og private boliger er ikke offentlige rum.</h2>
+        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Boligejendomme og private hjem er ikke offentlige rum.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Stop med at dele faste dørkoder. Send med ét tryk en tidsbegrænset adgangsrettighed med vejbeskrivelse, og mindsk risikoen for uautoriseret adgang og tyveri.</p>
+          <p dir="ltr">I stedet for at dele en fast dørkode kan du med WIFIGATE sende tidsbegrænset adgang og vejbeskrivelse med ét tryk. Så kommer færre uvedkommende ind, og risikoen for tyveri bliver mindre.</p>
         </div>
         <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Et bud følger en blå stiplet rute hen til indgangen til en boligejendom, mens en beboer holder WIFIGATE-appen, der viser tidsbegrænset gæsteadgang." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Skabt til enhver indgang</p>
+          <p class="section__eyebrow" dir="ltr">Passer til enhver indgang</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Ét system.<br>Alle veje ind.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Åbn appen, giv adgang til dem, der har brug for det, og bestem, hvornår adgangen udløber.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">WIFIGATE passer til mange forskellige steder og formål.</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Lokalt eller i skyen.<br>Valget er dit.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE fungerer lokalt, direkte fra appen og uden cloudtjenester. Abonnementsplanerne tilføjer cloududvidelser til virksomheder, der har brug for mere. Valget er dit, efter dit behov.</p>
+          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE fungerer lokalt, direkte fra appen og uden cloudtjenester. Abonnementsplanerne tilføjer cloudfunktioner til virksomheder, der har brug for mere.<br>Du vælger selv, alt efter behov.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -642,12 +642,12 @@
             <span class="business-plan__number" aria-hidden="true">01</span>
             <h3 class="business-plan__name" dir="ltr">WIFIGATE Manager</h3>
             <p class="business-plan__tagline" dir="ltr">Alle dine systemer, uanset hvor du er i verden.</p>
-            <p class="business-plan__text" dir="ltr">Alle organisationens controllere, brugere og rettigheder i ét dashboard i browseren.</p>
+            <p class="business-plan__text" dir="ltr">Alle organisationens controllere, brugere og adgangsrettigheder i ét dashboard i browseren.</p>
             <ul class="business-plan__audiences" aria-label="Udviklet til" dir="ltr"><li>Boligejendomme</li>
 <li>Kontorer</li>
 <li>Sportsanlæg</li>
 <li>Parkeringsanlæg</li>
-<li>Og mere…</li></ul>
+<li>Og flere…</li></ul>
             <a href="/da/wifigate-manager/" class="btn btn--ghost business-plan__cta">
               <span dir="ltr">Udforsk WIFIGATE Manager</span>
               <svg class="guest-invites__cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
@@ -662,7 +662,7 @@
           <header class="section__header js-reveal">
             <p class="section__eyebrow" dir="ltr">Instruktionsvideoer</p>
             <h2 class="section__title" id="tutorials-title" data-i18n="tutorials.title" dir="ltr">Enkelt fra første dag.</h2>
-            <p class="section__subtitle" dir="ltr">Klar vejledning til installation, daglig adgang og avanceret konfiguration.</p>
+            <p class="section__subtitle" dir="ltr">Klar vejledning til installation, daglig brug og avancerede indstillinger.</p>
           </header>
           <div class="tutorials-grid js-reveal">
             <article class="tutorial-card">
@@ -672,12 +672,12 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">02</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.scanQrCode" dir="ltr">Tilslut med QR-kode</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.scanQrCode" dir="ltr">Opret forbindelse med QR-kode</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Kommer snart</p>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Se adgangshistorikken</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Se adgangsloggen</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Kommer snart</p>
             </article>
             <article class="tutorial-card">
@@ -692,7 +692,7 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">06</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.barrierGateMode" dir="ltr">Konfigurer adgangstilstande</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.barrierGateMode" dir="ltr">Indstil adgangstilstande</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Kommer snart</p>
             </article>
           </div>
@@ -701,29 +701,28 @@
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Ét tryk. Alt, hvad gæsterne har brug for.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Slut med at forklare vejen.
-Én invitation med alle detaljer.</h2>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Én invitation med alle detaljer.
+Så slipper du for at forklare vejen hver gang.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Med WIFIGATE deler du vejbeskrivelse, adresse, etage,
-lejlighedsnummer, ekstra oplysninger og den tidsbegrænsede adgangsrettighed med ét tryk.</p>
+          <p dir="ltr">Med WIFIGATE får gæsterne vejbeskrivelse, adresse, etage, lejlighedsnummer, andre oplysninger og tidsbegrænset adgang, samlet i én invitation.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="En blå stiplet rute fører fra gaden til en placeringsnål ved indgangen til en boligejendom." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="En blå stiplet rute fører fra gaden til en kortmarkør ved indgangen til en boligejendom." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Alt om WiFi-porte</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Adgang med WiFi-port,<br>uden spørgsmålstegn.</h2>
+          <p class="section__eyebrow" dir="ltr">Alt, du skal vide om WIFIGATE</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Spørgsmål og svar</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">Hvad er et WiFi-adgangskontrolsystem til porte?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Et WiFi-adgangskontrolsystem til porte gør det muligt for godkendte brugere at åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder med telefonen. WIFIGATE samler alle disse indgange på én sikker platform.</p></div>
+            <summary dir="ltr">Hvad er WIFIGATE?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Med WIFIGATE kan godkendte brugere åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder fra telefonen. WIFIGATE samler alle disse indgange på én sikker platform.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Kræver WIFIGATE et SIM-kort eller en ekstern WiFi-router?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nej. WIFIGATE kommunikerer direkte med den installerede enhed, så indgangen hverken kræver SIM-kort, internetabonnement eller ekstern WiFi-router.</p><p class="seo-faq__note" dir="ltr">* Undtagen WIFIGATE Manager-planen, som kræver Wi-Fi.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Nej. Telefonen opretter forbindelse direkte til controlleren, så der hverken er brug for SIM-kort, dataabonnement eller WiFi-router ved indgangen.</p><p class="seo-faq__note" dir="ltr">* Det gælder ikke WIFIGATE Manager, som kræver WiFi-forbindelse.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Kræver WIFIGATE et månedligt abonnement?</summary>
@@ -731,14 +730,14 @@ lejlighedsnummer, ekstra oplysninger og den tidsbegrænsede adgangsrettighed med
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Kan WIFIGATE give midlertidig gæsteadgang?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ja. Du kan sende en sikker invitation, der er begrænset til de datoer og tidspunkter, du vælger. Den passer til private hjem, kontorer, hoteller, Airbnb-boliger og andre administrerede indgange.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Ja. Du kan sende en sikker invitation, der er begrænset til de datoer og tidspunkter, du vælger. Den passer til private hjem, kontorer, hoteller, Airbnb-boliger og andre indgange, hvor adgangen skal styres.</p></div>
           </details>
         </div>
       </div>
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Hvorfor WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Global IoT-erfaring til hver eneste indgang.</h2>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Global IoT-erfaring<br>til hver eneste indgang.</h2>
         <div class="security-statement__copy"><p dir="ltr">Vores team har stor erfaring med at udvikle og implementere IoT-systemer verden over. Den ekspertise bruger vi til at gøre WIFIGATE sikker, pålidelig og nem at installere, administrere og bruge.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
@@ -755,7 +754,7 @@ lejlighedsnummer, ekstra oplysninger og den tidsbegrænsede adgangsrettighed med
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 20.5h20"></path><path d="M3 20.5V9.5h11v11"></path><path d="M3 14h11"></path><path d="M6.7 9.5v11M10.3 9.5v11"></path><path d="M14 11.5h7"></path><circle cx="18.5" cy="18.3" r="1.6"></circle></svg></span>
-            <span class="entry-point__label" data-entry-point="3" dir="ltr">Svævende skydeport</span>
+            <span class="entry-point__label" data-entry-point="3" dir="ltr">Selvbærende skydeport</span>
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 3.5h17v5.5h-17z"></path><path d="M6.5 14.5h11v5h-11z"></path><path d="M8 9v5.5M12 9v5.5M16 9v5.5"></path></svg></span>
@@ -774,26 +773,25 @@ lejlighedsnummer, ekstra oplysninger og den tidsbegrænsede adgangsrettighed med
             <span class="entry-point__label" data-entry-point="7" dir="ltr">Pumpe</span>
           </li>
         </ul>
-        <p id="entry-points-note" class="entry-points__note" dir="ltr">Og meget mere, alt efter hvad du skal styre.</p>
+        <p id="entry-points-note" class="entry-points__note" dir="ltr">Og mere til, alt efter hvad du skal styre.</p>
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Oversigt over WIFIGATE-systemet: enheden, mobilappen og styrekortet med klemrækker, USB Type-C og 12-24V-indgang, Wi-Fi 6, Bluetooth LE og en 433,92MHz-modtager, sammen med platformens funktioner – ubegrænsede gæsteinvitationer, et API til automatiserede gæsteinvitationer, intet SIM-kort eller router, stabilitet, hurtig gæsteinvitation, adgangshistorik, automatisk åbning, op til 50 hændelser, digital indlæring af RF-fjernbetjeninger, sikkerhed og privatliv samt ingen abonnementsgebyrer." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Oversigt over WIFIGATE-systemet: enheden, mobilappen og styrekortet med skrueklemmer, USB Type-C og 12-24V-indgang, Wi-Fi 6, Bluetooth LE og en 433.92MHz-modtager, sammen med platformens funktioner: ubegrænsede gæsteinvitationer, et API til automatiske gæsteinvitationer, intet SIM-kort og ingen router, stabilitet, hurtig gæsteinvitation, adgangshistorik, automatisk åbning, op til 50 hændelser, digital indlæring af fjernbetjening, sikkerhed og privatliv samt ingen abonnementsgebyrer." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
           <p class="section__eyebrow" dir="ltr">Lad os tage en snak</p>
           <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Gør hver ankomst enklere.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Fortæl os, hvad du vil åbne: en port, en dør, en elektrisk rulleskodde ...
-Vores team hjælper dig med at finde den rigtige løsning.</p>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Vores team kan hjælpe dig med at finde den rigtige løsning.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="6"></circle><path d="M21 31c0-12 22-12 22 0M32 34v9M17 43h30M17 43v5m30-5v5"></path><circle cx="17" cy="53" r="4"></circle><circle cx="47" cy="53" r="4"></circle></svg></div>
             <h3 class="contact-option-card__title" data-i18n="contact.distributorTitle" dir="ltr">Distributørprogram</h3>
-            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">Du kender markedet og kunderne. Vi leverer produktet, uddannelsen og supporten.</p>
+            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">Du kender markedet og kunderne. Vi leverer produktet, oplæringen og supporten.</p>
             <a class="contact-option-card__button contact-option-card__button--muted" href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer" data-i18n="contact.distributorButton" dir="ltr">Bliv distributør</a>
           </article>
           <!-- Support uses the existing native mail route rather than a replacement form. -->
@@ -826,7 +824,7 @@ Vores team hjælper dig med at finde den rigtige løsning.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Én app. Alle dine indgange.<br>Sikker, krypteret og beskytter dit privatliv.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Én app. Alle dine indgange.<br>Sikker, krypteret og med respekt for dit privatliv.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
@@ -835,7 +833,7 @@ Vores team hjælper dig med at finde den rigtige løsning.</p>
           <a dir="ltr" data-i18n="footer.terms" class="site-footer__link" href="/da/terms-and-conditions/">Vilkår og betingelser</a>
           <a dir="ltr" data-i18n="footer.privacy" class="site-footer__link" href="/da/privacy-policy/">Privatlivspolitik</a>
           <a dir="ltr" data-i18n="footer.cookies" class="site-footer__link" href="/da/cookies/">Cookies</a>
-          <button data-cookie-settings="" type="button" class="site-footer__link cookie-settings-trigger" aria-label="Cookie-indstillinger" dir="ltr">Cookie-indstillinger</button>
+          <button data-cookie-settings="" type="button" class="site-footer__link cookie-settings-trigger" aria-label="Cookieindstillinger" dir="ltr">Cookieindstillinger</button>
           <a dir="ltr" class="site-footer__link" href="/da/accessibility/">Tilgængelighedserklæring</a>
         </div>
       </nav>
@@ -993,4 +991,4 @@ Vores team hjælper dig med at finde den rigtige løsning.</p>
   </div>
 
 
-<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"da":{"title":"Privatliv og cookieindstillinger","description":"Vi bruger nødvendige cookies til at drive webstedet. Med dit samtykke bruger vi også Google Analytics til at forstå, hvordan webstedet bruges, og til at forbedre det. Du kan til enhver tid ændre dit valg.","privacy":"Privatlivspolitik","cookies":"Cookiepolitik","settings":"Indstillinger","accept":"Accepter alle","reject":"Afvis alle","save":"Gem valg","necessary":"Nødvendige cookies","necessaryHelp":"Nødvendige for, at webstedet fungerer og husker dine præferencer. Altid aktive.","alwaysOn":"Altid aktiv","analytics":"Analytics-cookies","analyticsHelp":"Google Analytics måler kun brugen af webstedet, hvis du tillader det.","reopen":"Cookie-indstillinger","close":"Luk indstillinger","banner":"Vi bruger cookies til at analysere trafikken på webstedet med Google Analytics. Målingen kører kun, hvis du giver samtykke. Flere oplysninger:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"da":{"title":"Privatlivs- og cookieindstillinger","description":"Vi bruger nødvendige cookies for at få hjemmesiden til at fungere. Med dit samtykke bruger vi også Google Analytics til at forstå, hvordan hjemmesiden bliver brugt, og til at forbedre den. Du kan til enhver tid ændre dit valg.","privacy":"Privatlivspolitik","cookies":"Cookiepolitik","settings":"Indstillinger","accept":"Accepter alle","reject":"Afvis alle","save":"Gem valg","necessary":"Nødvendige cookies","necessaryHelp":"Nødvendige for, at hjemmesiden fungerer og husker dine valg. Altid aktive.","alwaysOn":"Altid aktiv","analytics":"Statistikcookies","analyticsHelp":"Google Analytics måler kun brugen af hjemmesiden, hvis du tillader det.","reopen":"Cookieindstillinger","close":"Luk indstillingerne","banner":"Vi bruger cookies til at analysere trafikken på hjemmesiden med Google Analytics. Målingen er kun aktiv, hvis du giver samtykke. Flere oplysninger:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

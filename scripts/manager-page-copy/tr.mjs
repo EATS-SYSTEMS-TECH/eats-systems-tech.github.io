@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (tr).
 export default {
-  "metaTitle": "Tüm Binalarınıza Kolay Erişim | WIFIGATE Manager",
-  "metaDescription": "Konut sakinlerine otomatik giriş hakkı verin ve dahili telefon kodunu paylaşmak yerine konuklara erişim bağlantıları gönderin. Her binayı tek bir kontrol panelinden yönetin. Sistem başına aylık $1.90.",
+  "metaTitle": "Tüm Binalarınıza Zahmetsiz Giriş | WIFIGATE Manager",
+  "metaDescription": "Sakinlere otomatik açılış, diafon şifresi yerine misafir daveti, tüm binalar tek panelde. Bakım şirketleri ve apartman yönetimleri için. Sistem başına $1.90/ay.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Tüm binalarınızda her sakin için otomatik giriş",
-      "lead": "WIFIGATE Manager, mülk yöneticilerine ve konut sakinleri derneklerine her bina girişini yönetmeleri için tek bir yer sağlar. Konut sakinleri durmadan içeri giriyor ve konuklar, interkom kodu yerine tek dokunuşla geçici bir erişim bağlantısına sahip oluyor.",
-      "ctaPrimary": "Bizimle konuşun",
-      "note": "Bakım şirketleri, mülk yöneticileri ve konut sakinleri dernekleri için."
+      "title": "Tüm binalarınızda her sakine zahmetsiz ve otomatik giriş",
+      "lead": "WIFIGATE Manager ile bakım şirketleri ve apartman yönetimleri, tüm binaların girişlerini tek yerden yönetir. Sakinler girişte oyalanmadan içeri girer, misafirler ise diafon şifresi yerine tek dokunuşla geçici giriş yetkisi alır.",
+      "ctaPrimary": "Bize ulaşın",
+      "note": "Bakım şirketleri, site yönetim şirketleri ve apartman yönetimleri için."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Otomatik Aç",
-        "title": "Kapıya gelindiğinde giriş açılır",
-        "text": "Kapı veya geçit otomatik olarak açılır. Telefonunuz, uzaktan kumandaya veya erişmeniz gereken bir koda gerek kalmadan cebinizde kalır.",
-        "link": "Otomatik Açılmayı Keşfedin"
+        "eyebrow": "Auto Open",
+        "title": "Gelir gelmez giriş açılır",
+        "text": "Sakinler geldiğinde bina kapısı veya bahçe kapısı otomatik olarak açılır. Telefon cepte kalır, kumandaya da şifreye de gerek yoktur.",
+        "link": "Otomatik açılışı keşfedin"
       },
       {
         "page": "quick-guest-invite",
-        "eyebrow": "Misafir davetiyeleri",
-        "title": "Dahili telefon kodunu sakinlerinizle birlikte saklayın",
+        "eyebrow": "Misafir daveti",
+        "title": "Diafon şifresi sakinlerde kalır",
         "points": [
-          "Kuryelere ve misafirlere tek dokunuşla, örneğin WhatsApp'ta bir bağlantı gönderin",
-          "Bağlantıda geçici erişim, yol tarifleri ve binanın konumu yer alıyor",
-          "Erişim otomatik olarak sona erer: kuryeler için hızlı davetiyeler 15 dakikadan 24 saate kadar sürer",
-          "Kodu kuryelere, misafirlere veya hizmet sağlayıcılara aktarmanıza gerek yoktur"
+          "Kuryelere ve misafirlere tek dokunuşla bağlantı gönderilir, örneğin WhatsApp'tan",
+          "Bağlantıda geçici giriş yetkisi, yol tarifi ve binanın konumu yer alır",
+          "Yetki kendiliğinden sona erer: Kurye için hızlı davet 15 dakikadan 24 saate kadar geçerlidir",
+          "Şifre artık kuryeler, misafirler ve servis personeli arasında elden ele dolaşmaz"
         ],
-        "link": "Konuk davetiyelerini keşfedin"
+        "link": "Misafir davetini keşfedin"
       },
       {
         "page": "login",
-        "eyebrow": "Kolay yönetim",
-        "title": "Tüm binalarınız tek bir kontrol panelinde",
+        "eyebrow": "Kolay ve rahat yönetim",
+        "title": "Tüm binalar tek kontrol panelinde",
         "points": [
-          "Kullanıcıları, konukları, planlanmış etkinlikleri ve erişim geçmişini tek bir yerden yönetin",
-          "Tüm binalarınızda aynı anlaşılır, güvenilir arayüzü kullanın",
-          "Erişimi güvenli bir şekilde yönetin"
+          "Kullanıcılar, misafirler, zamanlanmış görevler ve giriş geçmişi, hepsi tek yerde",
+          "Tüm binalarınızda sorunsuz çalışan, sade ve anlaşılır bir arayüz",
+          "Güvenli şekilde yönetilir"
         ],
-        "link": "Kontrol panelini aç"
+        "link": "Kontrol paneline gidin"
       }
     ],
     "pricing": {
       "eyebrow": "Fiyatlandırma",
-      "title": "Tüm binalarınızda giriş başına tek fiyat",
+      "title": "Tüm binalarda giriş başına tek fiyat",
       "subtitle": "WIFIGATE kontrol ünitesi abonelik olmadan da eksiksiz çalışır. Abonelik yalnızca WIFIGATE Manager'a eklediğiniz sistemler için gerekir.",
-      "badge": "Basit bir fiyat",
+      "badge": "Tek ve basit fiyat",
       "systemsName": "Sistemler",
       "systemsPer": "sistem başına aylık*",
-      "systemsRange": "Lobi kapılarını, park kapılarını ve elektrikli panjurları tek yerden yönetin.",
+      "systemsRange": "Bina girişi, otopark kapısı veya elektrikli kepenk: tüm sistemler tek yerden yönetilir.",
       "systemsDesc": null,
       "systemsF1": "Sistem sayısına göre aylık fiyatlandırma",
       "systemsF2": null,
-      "systemsF3": "Ayın ortasında bir sistem eklerseniz yalnızca sistemin bağlı olduğu günler için ödeme yaparsınız",
-      "systemsF4": "Minimum abonelik süresi yok",
-      "systemsFootnote": "* Aylık minimum: $1.90, Sistemlerim altında hiçbir sistem bağlı olmasa bile.",
-      "organizationsName": "Organizasyonlar",
-      "organizationsPer": "aylık ek organizasyon başına",
-      "organizationsRange": "Birden fazla binayı mı yönetiyorsunuz? Birbirlerinin kuruluşlarına erişemeyen ayrı yöneticilerle bunları alana veya müşteriye göre gruplandırın.",
+      "systemsF3": "Ay ortasında eklenen sistem gün bazında ücretlendirilir",
+      "systemsF4": "Minimum süre taahhüdü yok",
+      "systemsFootnote": "* Aylık minimum: $1.90, \"Sistemlerim\" bölümüne bağlı bir sistem olmasa bile.",
+      "organizationsName": "Kuruluşlar",
+      "organizationsPer": "ek kuruluş başına aylık",
+      "organizationsRange": "Çok sayıda bina mı yönetiyorsunuz? Binaları bölgeye veya müşteriye göre kuruluşlara ayırın. Her kuruluşun kendi yöneticileri olur, bu yöneticiler diğer kuruluşlara erişemez.",
       "organizationsDesc": null,
-      "organizationsF1": "Her hesapta 3 ücretsiz organizasyon",
-      "organizationsF2": "Her ek kuruluş için aylık $1",
+      "organizationsF1": "Her hesapta ilk 3 kuruluş ücretsiz",
+      "organizationsF2": "Her ek kuruluş için ayda $1",
       "organizationsF3": null,
-      "organizationsF4": "Bir hesap, bir aylık fatura",
-      "planCta": "Bizimle konuşun",
-      "note": "Fiyatlar KDV hariç ABD doları (USD) cinsindendir. Etkin bir abonelik için minimum tutar, bağlantılı sistem olmasa bile aylık $1.90'dir. Her ayın başındaki bir ücret, güne göre hesaplanan bir önceki ayı kapsar."
+      "organizationsF4": "Tek hesap, ayda tek fatura",
+      "planCta": "Bize ulaşın",
+      "note": "Fiyatlar ABD doları (USD) cinsindendir ve KDV hariçtir. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90 ücret alınır. Her ayın başında, bir önceki ay için gün bazında hesaplanan tek bir ödeme alınır."
     },
     "hierarchy": {
-      "eyebrow": "Organizasyon ve sistemlere bir örnek",
-      "subtitle": "Bir mülk yönetim şirketinin iki şehirdeki binalarını ve otopark bariyerlerini şu şekilde düzenleyebilir:\nHer şehir kendi yöneticilerine sahip ayrı bir kuruluştur.",
+      "eyebrow": "Kuruluş ve sistem örneği",
+      "subtitle": "İki şehirde binaları ve otopark bariyerleri olan bir site yönetim şirketinin hesabı böyle görünebilir:\nHer şehir, kendi yöneticileri olan bir kuruluştur.",
       "account": {
         "name": "Hesabınız",
         "product": "WIFIGATE Manager",
@@ -79,7 +79,7 @@ export default {
         {
           "kind": "organization",
           "name": "Şehir 1",
-          "tag": "Organizasyon",
+          "tag": "Kuruluş",
           "admins": "Şehir 1 yöneticileri",
           "count": "12 sistem",
           "systems": "bbbgbbbgbbbg"
@@ -87,23 +87,23 @@ export default {
         {
           "kind": "organization",
           "name": "Şehir 2",
-          "tag": "Organizasyon",
+          "tag": "Kuruluş",
           "admins": "Şehir 2 yöneticileri",
           "count": "2 sistem",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Organizasyon yok",
+          "name": "Kuruluşa bağlı değil",
           "tag": "Sistemlerim",
-          "scope": "Doğrudan sizin tarafınızdan yönetiliyor",
+          "scope": "Doğrudan siz yönetirsiniz",
           "count": "3 sistem",
           "systems": "bbg"
         }
       ],
       "legend": {
         "building": "Bina girişi",
-        "barrier": "Park bariyeri"
+        "barrier": "Otopark bariyeri"
       }
     },
     "calculator": {
@@ -111,92 +111,92 @@ export default {
       "lead": "Kaç sisteminiz ve kuruluşunuz olduğunu seçin, aylık fiyatı hemen görün.",
       "systems": "Sistem sayısı",
       "organizations": "Kuruluş sayısı",
-      "organizationsNote": "İlk 3 organizasyon ücretsizdir",
-      "per": "aylık, KDV öncesi",
+      "organizationsNote": "İlk 3 kuruluş ücretsiz",
+      "per": "aylık, KDV hariç",
       "systemsLine": "{n} sistem × $1.90",
       "minimumLine": "Aylık minimum: $1.90",
-      "freeOrganizations": "Ücretsiz olarak dahil edilen organizasyonlar",
+      "freeOrganizations": "Ücretsiz kuruluşlar",
       "paidOrganizations": "{n} ek kuruluş × $1",
-      "cta": "Bizimle konuşun"
+      "cta": "Bize ulaşın"
     },
     "steps": {
       "eyebrow": "Nasıl çalışır?",
       "title": "Her bina için üç adım",
-      "subtitle": "Bir binayla başlayın, ardından geri kalanını da aynı şekilde ekleyin.",
-      "s1t": "Girişe bir denetleyici takın",
-      "s1x": "Her binanın kapısına, kapısına veya bariyerine bir WIFIGATE denetleyicisi takın ve Wi-Fi'ye bağlayın.",
-      "s2t": "Binaları kontrol panelinize ekleyin",
-      "s2x": "Her sistemi uygulamadan [[WIFIGATE web sitesindeki kontrol paneline]] aktarın.",
-      "s3t": "Sakinleri ekle",
-      "s3x": "Otomatik Aç'ı kimlerin kullanabileceğini ve kimlerin misafir davet edebileceğini seçin. Bir tarayıcıdan planlanmış etkinlikleri ayarlayın ve izinleri, geçmişi ve uzaktan açmayı yönetin."
+      "subtitle": "Tek bir binayla başlayın, diğerlerini de aynı şekilde ekleyin.",
+      "s1t": "Girişe kontrol ünitesi kurun",
+      "s1x": "Her binanın bahçe kapısına, giriş kapısına veya bariyerine bir WIFIGATE kontrol ünitesi kurun ve WiFi'ye bağlayın.",
+      "s2t": "Binaları kontrol paneline ekleyin",
+      "s2x": "Her sistemi uygulamadan [[WIFIGATE sitesindeki kontrol paneline]] aktarın.",
+      "s3t": "Sakinleri ekleyin",
+      "s3x": "Sakinleri ekleyin, kimin otomatik açılışı kullanacağını ve kimin misafir davet edebileceğini seçin. Zamanlanmış görevleri belirleyin; yetkileri, geçmişi ve uzaktan açmayı istediğiniz tarayıcıdan yönetin."
     },
     "benefits": {
       "eyebrow": "Bakım şirketleri neden WIFIGATE Manager'ı seçiyor?",
-      "title": "Her binaya kolay giriş",
-      "subtitle": "Tüm binalarınızda sakinlerin girişini kolaylaştırmak için ekibinizin ihtiyaç duyduğu her şey.",
-      "b1t": "Tüm binalarınız tek bir yerde",
-      "b1x": "Tek bir kontrol panelinden her binayı bir bakışta görün.",
-      "b2t": "Bir sakin taşındığında erişimini kaldırın",
-      "b2x": "Binanın tamamının kodunu değiştirmeden, saniyeler içinde sakinlere ve hizmet sağlayıcılara erişim izni verin veya erişimi iptal edin.",
-      "b3t": "Kimin ve ne zaman geldiğini bilin",
-      "b3x": "Her binanın, olayları ve şikayetleri araştırmanıza yardımcı olacak tam bir erişim geçmişi vardır.",
-      "b4t": "Kontrolü bırakmadan her binanın erişimi yönetmesine izin verin",
-      "b4x": "Her bina için, sakinler derneğinin üyeleri gibi yöneticiler atayın. Fatura ayrıntılarını değil, yalnızca binalarını görüyorlar.",
-      "b5t": "Sitede internet olmadan çalışır",
-      "b5x": "Binada internet bağlantısı olmasa bile telefonlar Bluetooth üzerinden girişi açıyor.",
-      "b6t": "Mevcut ekipmanınızla çalışır",
-      "b6x": "Bir WIFIGATE kontrol cihazını mevcut kapılara, giriş kapılarına, park bariyerlerine veya panjurlara bağlayın. Mevcut interkom veya erişim kontrol sisteminizle birlikte çalışır."
+      "title": "Zahmetsiz giriş. Her binada.",
+      "subtitle": "Bir bakım şirketinin tüm binalarda sakinlere zahmetsiz giriş sunmak için ihtiyaç duyduğu her şey.",
+      "b1t": "Tüm binalar tek yerde",
+      "b1x": "Tüm binalarınız tek kontrol panelinde yer alır, hepsini bir bakışta görürsünüz.",
+      "b2t": "Bir sakin binadan ayrıldı mı? Yetkisini kaldırın",
+      "b2x": "Sakinleri, tedarikçileri ve servis personelini saniyeler içinde ekleyin veya çıkarın. Tüm binanın şifresini değiştirmeniz gerekmez.",
+      "b3t": "Kimin ne zaman girdiğini bilirsiniz",
+      "b3x": "Her bina için eksiksiz giriş geçmişi. Şikâyetleri ve olayları araştırırken işinize yarar.",
+      "b4t": "İşleri apartman yönetimi yürütür, kontrol sizde kalır",
+      "b4x": "Her binaya kendi yöneticilerini atayabilirsiniz, örneğin apartman yönetimini. Onlar yalnızca kendi binalarını görür, fatura bilgilerini göremez.",
+      "b5t": "İnternet olmadan da çalışır",
+      "b5x": "Binada internet olmasa bile girişin yanındayken telefonunuzla Bluetooth üzerinden açarsınız.",
+      "b6t": "Mevcut ekipmanla çalışır",
+      "b6x": "WIFIGATE kontrol ünitesi mevcut bahçe kapılarına, giriş kapılarına, otopark bariyerlerine ve kepenklere bağlanır. Hâlihazırda kurulu diafon veya geçiş kontrol sistemiyle birlikte çalışır."
     },
     "faq": {
-      "q1": "Bir sakin Otomatik Açılma özelliğini nasıl edinir?",
-      "a1": "Bir bina yöneticisi, bir sakini davet ederken Otomatik Açılmayı etkinleştirebilir.",
-      "q2": "Kimler misafir davetiyesi gönderebilir?",
-      "a2": "Yöneticiler ve yöneticinin izin verdiği sakinler\nKurye için hızlı davet 15 dakikadan 24 saate kadar geçerlidir\nSakinler kendi gönderdikleri davetleri, yöneticiler ise her daveti iptal edebilir",
-      "q3": "Misafirin uygulamayı yüklemesi gerekiyor mu?",
-      "a3": "Evet. Misafirler WIFIGATE uygulamasını kuruyor, aldıkları linki açıyor ve geldiklerinde telefonlarını kullanarak girişi açıyorlar.",
+      "q1": "Bir sakin otomatik açılış yetkisini nasıl alır?",
+      "a1": "Bina yöneticisi, sakini davet ederken otomatik açılışa onay verir.",
+      "q2": "Kimler misafir daveti gönderebilir?",
+      "a2": "Yöneticiler ve yöneticinin izin verdiği sakinler\nKurye için hızlı davet 15 dakikadan 24 saate kadar geçerlidir\nSakinler kendi gönderdikleri davetleri, yönetici ise her daveti iptal edebilir",
+      "q3": "Misafirin uygulama yüklemesi gerekiyor mu?",
+      "a3": "Evet, WIFIGATE uygulamasını. Misafir aldığı bağlantıyı açar, geldiğinde de girişi telefonundan açar.",
       "q4": "Hangi sistemleri yönetebilirim?",
-      "a4": "Gate, Dual Control ve elektrikli panjur sistemleri ve bu sistemlerin grupları. Elektrikli panjuru yalnızca uygulamadan, yanında dururken çalıştırabilirsiniz.",
+      "a4": "Gate, Dual Control ve elektrikli kepenk sistemlerini, ayrıca bunların gruplarını. Elektrikli kepenk yalnızca uygulamadan, kepengin yanındayken çalıştırılır.",
       "q5": "Birden fazla binayı veya müşteriyi yönetebilir miyim?",
-      "a5": "Evet. Her alanın veya müşterinin kendi organizasyonu ve yöneticileri olabilir. İlk 3 organizasyon ücretsizdir ve her ilave organizasyonun aylık ücreti $1'dir.",
-      "q6": "Bir kuruluşun kaç binası olabilir?",
-      "a6": "Bir kuruluştaki bina sayısında herhangi bir sınırlama yoktur. İstediğiniz zaman sistem ekleyebilirsiniz.",
-      "q7": "Bir binanın yöneticileri ne görebilir?",
-      "a7": "Kuruluş yöneticileri yalnızca kendi kuruluşlarındaki sistemleri yönetebilir.\n\nDiğer kuruluşları, kişisel sistemlerinizi veya fatura bilgilerinizi göremezler.",
-      "q8": "Girişte internet bağlantısı olmazsa ne olur?",
-      "a8": "Girişte telefonunuzdan açılması Bluetooth üzerinden çalışır ve internet erişimine, servise veya aboneliğe bağlı değildir.",
+      "a5": "Evet. Her bölge veya müşteri, kendi yöneticileri olan ayrı bir kuruluş olabilir. 3 kuruluş ücretsizdir, her ek kuruluş ayda $1 tutar.",
+      "q6": "Bir kuruluşta kaç bina olabilir?",
+      "a6": "Sınır yok. Bir kuruluşta istediğiniz kadar bina olabilir, dilediğiniz zaman yeni sistem ekleyebilirsiniz.",
+      "q7": "Apartman yönetimi neleri görür?",
+      "a7": "Kuruluş yöneticileri yalnızca kendi kuruluşlarının sistemlerini yönetir.\n\nDiğer kuruluşları, size ait özel sistemleri veya fatura bilgilerini görmezler.",
+      "q8": "Girişte internet yoksa ne olur?",
+      "a8": "Girişin yanındayken telefonla açma Bluetooth üzerinden çalışır. İnternete, hizmetimize veya aboneliğe bağlı değildir.",
       "q9": "Komutlar güvenli mi?",
-      "a9": "Veriler ve komutlar, kontrol paneli, sunucularımız ve denetleyici arasındaki şifreli bağlantılar üzerinden seyahat eder. Kontrol panelinde Google veya Apple ile ve bir doğrulama koduyla oturum açın.",
+      "a9": "Veriler ve komutlar; kontrol paneli, sunucularımız ve kontrol ünitesi arasında şifreli bağlantılarla iletilir. Kontrol paneline Google veya Apple hesabıyla ve ek bir doğrulama koduyla giriş yapılır.",
       "q10": "Aylık ücret nasıl hesaplanır?",
-      "a10": "Sistem başına aylık $1.90\nAy ortasında bir sistem ekler veya kaldırırsanız yalnızca sistemin kontrol panelinizde olduğu günler için ödeme yaparsınız\nHer ayın başındaki bir ücret önceki ayı kapsar\nFiyatlar KDV hariç ABD doları cinsindendir",
+      "a10": "Sistem başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir ve KDV hariçtir",
       "q11": "Minimum ücret var mı?",
-      "a11": "Evet. Aktif bir abonelik için minimum tutar aylık $1.90'dir; bu, hiçbir sistem bağlı olmasa bile tek bir sistemin fiyatıdır. WIFIGATE denetleyicisinin kendisi asla bir aboneliğe ihtiyaç duymaz."
+      "a11": "Evet. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90, yani bir sistemin fiyatı kadar ücret alınır. WIFIGATE kontrol ünitesinin kendisi ise hiçbir zaman abonelik gerektirmez."
     },
     "cta": {
-      "title": "Sakinleriniz için günlük girişi kolaylaştırın",
-      "text": "Bize kaç bina yönettiğinizi söyleyin, biz de başlamanıza yardımcı olalım.",
-      "button": "Bizimle konuşun"
+      "title": "Sakinlerinize farkını her gün hissedecekleri bir giriş deneyimi sunun",
+      "text": "Bize kaç bina yönettiğinizi söyleyin, ilk adımları birlikte planlayalım.",
+      "button": "Bize ulaşın"
     },
     "audience": {
-      "label": "Kimler için:",
-      "residential": "Konut binaları",
+      "label": "Nereler için:",
+      "residential": "Apartmanlar",
       "offices": "Ofisler",
       "sports": "Spor tesisleri",
       "parking": "Otoparklar"
     },
     "secure": {
       "eyebrow": "Güvenlik",
-      "title": "Büyük ölçekte, güvenli kontrol",
+      "title": "Büyük ölçekte güvenli kontrol",
       "subtitle": "Çok sayıda girişi yöneten kuruluşlar için tasarlandı.",
       "i1t": "Şifreli iletişim",
       "i1x": "Komutlar ve yetkiler, erişim bilgilerini aktarım sırasında korumak üzere tasarlanmış şifreli bir bağlantı üzerinden iletilir.",
-      "i2t": "Yerinde açma çalışmaya devam eder",
-      "i2x": "Girişte telefondan açma, internet bağlantısı olmasa bile yerel olarak çalışmaya devam eder.",
+      "i2t": "Girişte açmaya devam edersiniz",
+      "i2x": "İnternet bağlantısı olmasa bile girişin yanındayken telefonla açma yerel olarak çalışmaya devam eder.",
       "i3t": "Her ekip için roller",
       "i3x": "Her kuruluşun yöneticileri yalnızca sorumlu oldukları sistemleri yönetir."
     },
     "shop": {
       "title": "Her şey bir WIFIGATE kontrol ünitesiyle başlar",
-      "text": "Panelinizdeki her sistem, girişe kurulmuş bir WIFIGATE kontrol ünitesidir. Kapınız, giriş kapınız veya kepenginiz için doğru kontrol ünitesini mağazadan seçin.",
+      "text": "Kontrol panelindeki her sistem, girişe kurulmuş bir WIFIGATE kontrol ünitesidir. Bahçe kapınıza, giriş kapınıza veya kepenginize uygun kontrol ünitesini mağazadan seçin.",
       "button": "Mağazaya gidin"
     }
   }

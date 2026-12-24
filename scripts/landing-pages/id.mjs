@@ -3,51 +3,51 @@
 
 export default {
   "shabbat-clock-electric-gate": {
-    "label": "Timer Sabat Gerbang Otomatis",
+    "label": "Timer Sabat untuk gerbang otomatis",
     "aboutName": "Timer Sabat",
     "mentionsName": "Sabat",
-    "eyebrow": "Acara terjadwal WIFIGATE",
-    "title": "Timer Sabat gerbang otomatis, tanpa menyentuh apa pun saat Sabat",
-    "heroLead": "Atur lebih dulu di aplikasi kapan gerbang tetap terbuka, misalnya sejak sebelum Sabat dimulai hingga setelah Sabat berakhir, dan jadwal itu berulang dengan sendirinya setiap minggu. Pada hari Sabat itu sendiri, tidak ada yang perlu menekan remote, membuka aplikasi, atau menyentuh tombol.",
+    "eyebrow": "Jadwal otomatis WIFIGATE",
+    "title": "Timer Sabat untuk gerbang otomatis, tanpa menyentuh apa pun saat Sabat",
+    "heroLead": "Atur lebih dulu di aplikasi kapan gerbang tetap terbuka, misalnya dari sebelum Sabat dimulai hingga setelah Sabat berakhir, dan jadwal itu berulang sendiri setiap minggu. Pada hari Sabat, tidak ada yang perlu menekan remote, membuka aplikasi, atau menyentuh tombol.",
     "highlights": [
       {
         "icon": "clock",
         "title": "Atur sekali, berfungsi setiap Sabat",
-        "text": "Tandai acara hijau gerbang terbuka pada hari Jumat dan Sabtu, dan acara itu berulang dengan sendirinya setiap minggu. Jadwal disimpan dan berjalan di perangkat gerbang itu sendiri, bukan di ponsel siapa pun."
+        "text": "Buat jadwal hijau “Gerbang terbuka” pada hari Jumat dan Sabtu, dan jadwal itu berulang sendiri setiap minggu. Jadwal tersimpan dan berjalan di perangkat yang ada di gerbang, bukan di ponsel siapa pun."
       },
       {
         "icon": "calendar",
-        "title": "Hari raya juga, jauh-jauh hari",
-        "text": "Hari raya dimulai pada malam hari, seperti Sabat, jadi Anda menambahkan acara satu kali untuknya jauh-jauh hari, hingga 90 hari ke depan: pada hari menjelang hari raya hingga tengah malam, dan pada hari raya dari tengah malam hingga hari raya berakhir. Dengan cara inilah Rosh Hashanah, Yom Kippur, Hari Raya Pondok Daun, Simchat Torah, Paskah Yahudi, dan Shavuot masuk ke jadwal, dan setiap acara seperti ini terhapus dengan sendirinya setelah tanggalnya lewat."
+        "title": "Hari raya pun bisa diatur jauh-jauh hari",
+        "text": "Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali jauh-jauh hari, hingga 90 hari ke depan: sehari sebelum hari raya sampai tengah malam, lalu pada hari raya dari tengah malam sampai hari raya berakhir. Dengan cara ini Anda bisa memasukkan Tahun Baru Yahudi, Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi, dan Shavuot, dan setiap jadwal seperti ini terhapus sendiri setelah tanggalnya lewat."
       },
       {
         "icon": "gate",
         "title": "Tanpa timer Sabat terpisah di panel listrik",
-        "text": "Tidak perlu timer tambahan di panel listrik atau di samping unit kontrol gerbang, dan tidak perlu teknisi untuk mengubah jam. Penjadwalan sudah tertanam di WIFIGATE, sistem yang sama yang membuka gerbang dari ponsel pada hari biasa, dan di luar jam yang Anda atur, gerbang bekerja seperti biasa."
+        "text": "Tidak perlu timer tambahan di panel listrik atau di dekat pengontrol gerbang, dan tidak perlu teknisi untuk mengubah jam. Penjadwalan sudah tersedia di dalam WIFIGATE, sistem yang sama yang membuka gerbang dari ponsel pada hari biasa. Di luar jam yang Anda atur, gerbang berfungsi seperti biasa."
       }
     ],
     "intro": {
-      "title": "Apa itu timer Sabat gerbang otomatis?",
-      "text": "Timer Sabat gerbang otomatis adalah jadwal yang menahan gerbang tetap terbuka, atau tertutup, pada jam tertentu saat Sabat (Shabbat) dan hari raya, sehingga orang bisa keluar masuk tanpa ada yang mengoperasikan gerbang. Di WIFIGATE, jadwal ini sudah tertanam di perangkat yang terhubung ke unit kontrol gerbang yang sudah ada: atur lebih dulu hingga 50 acara di aplikasi, dalam kelipatan 10 menit, dan perangkat menjalankannya sendiri, tanpa internet di gerbang dan tanpa langganan bulanan. Tidak ada sakelar “mode Sabat” terpisah: Anda mengaturnya di layar acara terjadwal di aplikasi."
+      "title": "Apa itu timer Sabat untuk gerbang otomatis?",
+      "text": "Timer Sabat untuk gerbang otomatis adalah jadwal yang menahan gerbang tetap terbuka, atau tertutup, pada jam-jam tertentu saat Sabat dan hari raya, sehingga orang bisa keluar masuk tanpa ada yang mengoperasikan gerbang. Di WIFIGATE, fitur ini sudah tertanam di perangkat yang terhubung ke pengontrol gerbang yang sudah ada: atur lebih dulu hingga 50 jadwal di aplikasi, dalam kelipatan 10 menit, dan perangkat menjalankannya sendiri, tanpa internet di gerbang dan tanpa langganan bulanan. Tidak ada tombol “mode Sabat” terpisah: semuanya diatur di layar “Jadwal” di aplikasi."
     },
     "steps": {
-      "title": "Cara mengatur timer Sabat gerbang otomatis",
+      "title": "Cara mengatur timer Sabat untuk gerbang otomatis",
       "items": [
-        "Di dekat gerbang, admin sistem membuka layar acara terjadwal di aplikasi dan memilih hari Jumat.",
-        "Pilih hijau, yaitu gerbang terbuka, tandai acara dari jam buka hingga tengah malam (24:00), lalu simpan.",
-        "Pilih hari Sabtu, pilih hijau lagi, tandai acara dari 00:00 hingga setelah Sabat berakhir, lalu simpan. Kedua acara bersambung pada tengah malam, jadi gerbang tetap terbuka tanpa jeda, dan keduanya berulang dengan sendirinya setiap minggu.",
-        "Untuk hari raya, tambahkan dua acara satu kali, hingga 90 hari ke depan: pada hari menjelang hari raya dari jam buka hingga tengah malam, dan pada hari raya dari 00:00 hingga setelah hari raya berakhir."
+        "Di dekat gerbang, admin sistem membuka layar “Jadwal” di aplikasi dan memilih hari Jumat.",
+        "Pilih warna hijau, “Gerbang terbuka”, tandai rentang waktu dari jam buka hingga tengah malam (24:00), lalu simpan.",
+        "Pilih hari Sabtu, sekali lagi dengan warna hijau, tandai rentang waktu dari 00:00 hingga setelah Sabat berakhir, lalu simpan. Kedua jadwal bersambung pada tengah malam, jadi gerbang tetap terbuka tanpa jeda, dan keduanya berulang sendiri setiap minggu.",
+        "Untuk hari raya, tambahkan dua jadwal satu kali, hingga 90 hari ke depan: sehari sebelum hari raya dari jam buka hingga tengah malam, dan pada hari raya dari 00:00 hingga setelah hari raya berakhir."
       ],
-      "note": "Jam diatur dalam kelipatan 10 menit. Jika Sabat di tempat Anda berakhir setelah tengah malam, tambahkan juga acara pada hari Minggu mulai 00:00."
+      "note": "Jam diatur dalam kelipatan 10 menit. Jika Sabat di tempat Anda berakhir setelah tengah malam, tambahkan juga jadwal pada hari Minggu mulai 00:00."
     },
-    "benefitsTitle": "Yang termasuk dalam timer Sabat WIFIGATE untuk pagar otomatis",
+    "benefitsTitle": "Yang Anda dapatkan dengan timer Sabat WIFIGATE untuk gerbang",
     "benefits": [
       {
         "icon": "calendar-clock",
         "title": "Atur sekali. Berfungsi setiap Sabat.",
-        "text": "Tandai acara hijau “Gerbang terbuka” pada hari Jumat dan Sabtu, dan perangkat gerbang menjalankannya sendiri setiap minggu.",
+        "text": "Buat jadwal hijau “Gerbang terbuka” pada hari Jumat dan Sabtu, dan perangkat di gerbang menjalankannya sendiri setiap minggu.",
         "tags": [
-          "Hingga 50 acara",
+          "Hingga 50 jadwal",
           "Kelipatan 10 menit"
         ],
         "visual": {
@@ -78,8 +78,8 @@ export default {
       },
       {
         "icon": "calendar-check",
-        "title": "Hari raya direncanakan jauh-jauh hari",
-        "text": "Tambahkan acara satu kali untuk hari menjelang hari raya dan hari raya itu sendiri, hingga 90 hari ke depan, dan setiap acara terhapus sendiri setelah tanggalnya lewat.",
+        "title": "Atur jadwal hari raya jauh-jauh hari",
+        "text": "Tambahkan jadwal satu kali untuk hari menjelang hari raya dan untuk hari raya itu sendiri, hingga 90 hari ke depan. Setiap jadwal terhapus sendiri setelah tanggalnya lewat.",
         "tags": [
           "Hingga 90 hari",
           "Tahun Baru Yahudi",
@@ -89,7 +89,7 @@ export default {
       {
         "icon": "clock",
         "title": "Ubah jam di aplikasi. Tanpa teknisi.",
-        "text": "Saat musim berganti, perbarui jamnya di layar “Acara terjadwal”, lalu simpan.",
+        "text": "Saat musim berganti, perbarui jamnya di layar “Jadwal”, lalu simpan.",
         "tags": [
           "Admin sistem",
           "Di dekat gerbang"
@@ -98,25 +98,25 @@ export default {
       {
         "icon": "lock",
         "title": "Kunci gerbang pada jam tertentu, misalnya pada malam hari",
-        "text": "Acara merah “Gerbang tertutup” menahan gerbang tetap tertutup pada jam yang Anda atur, dan acara hijau menahannya tetap terbuka.",
+        "text": "Jadwal merah “Gerbang tertutup” menahan gerbang tetap tertutup pada jam yang Anda atur, dan jadwal hijau menahannya tetap terbuka.",
         "tags": [
-          "Acara merah",
-          "Acara hijau"
+          "Jadwal merah",
+          "Jadwal hijau"
         ]
       },
       {
         "icon": "smartphone",
         "title": "Pada hari biasa: ponsel, remote, atau tombol",
-        "text": "Di luar jam yang Anda atur, gerbang bekerja seperti biasa dan bisa dibuka dari ponsel, remote, atau tombol.",
+        "text": "Di luar jam yang Anda atur, gerbang berfungsi seperti biasa dan bisa dibuka dari ponsel, remote, atau tombol.",
         "tags": [
-          "Di luar acara",
-          "Remote yang ada"
+          "Di luar jadwal",
+          "Remote yang sudah ada"
         ]
       },
       {
         "icon": "gate",
         "title": "Terhubung ke gerbang atau palang yang sudah ada",
-        "text": "WIFIGATE terhubung ke unit kontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer Sabat terpisah di panel listrik.",
+        "text": "WIFIGATE terhubung ke pengontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer Sabat terpisah di panel listrik.",
         "tags": [
           "Gerbang otomatis",
           "Palang parkir"
@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Tanpa SIM, tanpa internet di gerbang, dan tanpa langganan bulanan",
-        "text": "Gerbang hanya membutuhkan listrik, ponsel terhubung langsung ke perangkat, dan Anda membayar sekali untuk perangkat dan pemasangannya.",
+        "text": "Gerbang hanya membutuhkan listrik, ponsel terhubung langsung ke perangkat, dan Anda membayar sekali untuk perangkatnya.",
         "tags": [
           "Hanya listrik",
           "Sekali bayar"
@@ -133,11 +133,11 @@ export default {
       }
     ],
     "facts": {
-      "title": "Sekilas jadwal Sabat gerbang otomatis WIFIGATE",
+      "title": "Sekilas timer Sabat WIFIGATE",
       "rows": [
         {
-          "label": "Acara",
-          "value": "Hingga 50 secara keseluruhan, mingguan dan satu kali"
+          "label": "Jadwal",
+          "value": "Total hingga 50, mingguan dan satu kali"
         },
         {
           "label": "Kelipatan waktu",
@@ -145,15 +145,15 @@ export default {
         },
         {
           "label": "Hari raya",
-          "value": "Acara satu kali pada hari menjelang hari raya dan pada hari raya, hingga 90 hari ke depan"
+          "value": "Jadwal satu kali pada hari menjelang hari raya dan pada hari raya, hingga 90 hari ke depan"
         },
         {
           "label": "Terbuka atau tertutup",
-          "value": "Acara hijau menahan gerbang tetap terbuka, acara merah menahannya tetap tertutup"
+          "value": "Jadwal hijau menahan gerbang tetap terbuka, jadwal merah menahannya tetap tertutup"
         },
         {
           "label": "Lokasi jadwal",
-          "value": "Disimpan dan berjalan di perangkat gerbang"
+          "value": "Tersimpan dan berjalan di perangkat yang ada di gerbang"
         },
         {
           "label": "Kebutuhan di gerbang",
@@ -165,67 +165,67 @@ export default {
         },
         {
           "label": "Setelah listrik padam",
-          "value": "Jadwal tetap tersimpan, dan acara kembali berjalan setelah ponsel mana pun terhubung ke gerbang"
+          "value": "Jadwal tetap tersimpan, dan kembali berjalan setelah ada ponsel yang terhubung ke gerbang"
         },
         {
           "label": "Pembayaran",
-          "value": "Sekali untuk perangkat dan pemasangan, tanpa langganan bulanan"
+          "value": "Sekali untuk perangkatnya, tanpa langganan bulanan"
         }
       ]
     },
     "updatedLabel": "Terakhir diperbarui: {date}",
-    "faqTitle": "Pertanyaan umum tentang timer Sabat gerbang otomatis",
+    "faqTitle": "Pertanyaan umum tentang timer Sabat untuk gerbang otomatis",
     "seoTitle": "Timer Sabat Gerbang Otomatis dan Palang Parkir | WIFIGATE",
-    "seoDescription": "Timer Sabat gerbang otomatis dan palang parkir: atur jam Sabat dan hari raya di aplikasi lebih dulu, gerbang tetap terbuka tanpa remote, ponsel, atau tombol.",
+    "seoDescription": "Timer Sabat gerbang & palang parkir: atur jam Sabat dan hari raya di aplikasi, gerbang tetap terbuka tanpa remote, ponsel, atau tombol. Tanpa SIM dan langganan.",
     "imageAlt": "Gerbang otomatis dan palang parkir di pintu masuk kompleks hunian menjelang matahari terbenam",
     "faq": [
       {
         "question": "Apakah perlu menyentuh ponsel, remote, atau tombol saat Sabat?",
-        "answer": "Tidak. Jadwal disimpan dan berjalan di perangkat gerbang, jadi saat Sabat tidak ada yang perlu membuka aplikasi, menekan remote, atau menyentuh tombol. Apa yang terjadi saat listrik padam dijelaskan dalam pertanyaan terpisah di bawah."
+        "answer": "Tidak. Jadwal tersimpan dan berjalan di perangkat yang ada di gerbang, jadi saat Sabat tidak ada yang perlu membuka aplikasi, menekan remote, atau menyentuh tombol. Apa yang terjadi saat listrik padam dijelaskan dalam pertanyaan terpisah di bawah."
       },
       {
-        "question": "Apakah boleh menggunakan timer Sabat untuk gerbang otomatis?",
-        "answer": "WIFIGATE tidak memberikan putusan halakha dan tidak menyatakan adanya persetujuan halakha. Secara teknis, jam diatur sebelum Sabat, dan pada hari Sabat itu sendiri jadwal berjalan di perangkat tanpa tindakan siapa pun. Untuk pertanyaan halakha tentang gerbang Anda, misalnya sensor gerbang atau melewati gerbang itu, sebaiknya berkonsultasi dengan rabi."
+        "question": "Bolehkah menggunakan timer Sabat untuk gerbang otomatis?",
+        "answer": "WIFIGATE tidak memberikan putusan halakha dan tidak menyatakan memiliki persetujuan halakha. Secara teknis, jam diatur sebelum Sabat, dan pada hari Sabat jadwal berjalan di perangkat tanpa tindakan siapa pun. Untuk pertanyaan halakha tentang gerbang Anda, misalnya soal sensor gerbang atau soal melewatinya, sebaiknya berkonsultasi dengan rabi."
       },
       {
         "question": "Bisakah gerbang diatur untuk hari raya juga?",
-        "answer": "Bisa. Hari raya dimulai pada malam hari, seperti Sabat, jadi tambahkan acara satu kali pada hari menjelang hari raya hingga tengah malam dan acara satu kali pada hari raya mulai tengah malam, hingga 90 hari ke depan. Setiap acara seperti ini hanya berjalan pada tanggalnya, dan kedua acara bersambung pada tengah malam, sehingga gerbang tetap terbuka tanpa jeda. Hari raya yang berdampingan dengan Sabat disusun dengan cara yang sama, hari demi hari. Acara satu kali tidak bisa tumpang tindih dengan acara mingguan pada hari yang sama, jadi acara itu hanya mencakup jam yang tidak dicakup acara mingguan."
+        "answer": "Bisa. Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali pada hari menjelang hari raya sampai tengah malam, lalu satu lagi pada hari raya itu sendiri mulai tengah malam, hingga 90 hari ke depan. Setiap jadwal seperti ini hanya berjalan pada tanggalnya, dan keduanya bersambung pada tengah malam, sehingga gerbang tetap terbuka tanpa jeda. Hari raya yang jatuh tepat sebelum atau sesudah Sabat diatur dengan cara yang sama, hari demi hari. Jadwal satu kali tidak bisa tumpang tindih dengan jadwal mingguan pada hari yang sama, jadi hanya mencakup jam yang belum tercakup jadwal mingguan."
       },
       {
-        "question": "Apakah gerbang menyesuaikan sendiri dengan waktu mulai Sabat?",
-        "answer": "Tidak. WIFIGATE tidak menghitung waktu penyalaan lilin dan waktu berakhirnya Sabat: jam yang Anda atur tetap sama setiap minggu sampai Anda mengubahnya. Di Yerusalem, misalnya, waktu penyalaan lilin bergeser dari sekitar 16:00 pada musim dingin hingga sekitar 19:10 pada musim panas, jadi perbarui jamnya saat musim berganti, atau atur sejak awal rentang waktu lebar yang cocok sepanjang tahun."
+        "question": "Apakah gerbang menyesuaikan diri secara otomatis dengan waktu mulai Sabat?",
+        "answer": "Tidak. WIFIGATE tidak menghitung waktu penyalaan lilin dan waktu berakhirnya Sabat: jam yang Anda atur tetap sama setiap minggu sampai Anda mengubahnya. Di Yerusalem, misalnya, waktu penyalaan lilin bergeser dari sekitar 16:00 pada musim dingin hingga sekitar 19:10 pada musim panas, jadi perbarui jamnya saat musim berganti, atau sejak awal atur rentang waktu yang cukup lebar untuk sepanjang tahun."
       },
       {
         "question": "Apa yang terjadi jika listrik padam?",
-        "answer": "Jadwal tersimpan di perangkat dan tidak terhapus. Perangkat tidak memiliki baterai jam, jadi setelah listrik kembali menyala, acara tidak berjalan sampai ada ponsel yang terhubung ke gerbang melalui aplikasi dan mengatur waktunya. Sampai saat itu gerbang bekerja seperti biasa dan tidak ditahan terbuka, meskipun listrik padam saat Sabat. Jika listrik padam sebelum Sabat, sebaiknya ada orang yang terhubung ke gerbang sebelum Sabat dimulai."
+        "answer": "Jadwal tersimpan di perangkat dan tidak terhapus. Perangkat tidak memiliki baterai untuk jam internalnya, jadi setelah listrik menyala kembali, jadwal tidak berjalan sampai ada ponsel yang terhubung ke gerbang lewat aplikasi dan menyetel jamnya. Sampai saat itu gerbang berfungsi seperti biasa dan tidak ditahan tetap terbuka, termasuk jika listrik padam saat Sabat berlangsung. Jika listrik sempat padam sebelum Sabat, sebaiknya ada yang menghubungkan ponselnya ke gerbang sebelum Sabat dimulai."
       },
       {
         "question": "Apa yang terjadi saat pergantian ke waktu musim panas atau musim dingin?",
-        "answer": "Perangkat menerima waktu, termasuk pergantian ke waktu musim panas atau musim dingin, dari ponsel yang terhubung kepadanya. Sampai ada ponsel yang terhubung setelah pergantian itu, acara bisa berjalan satu jam lebih awal atau lebih lambat. Di Israel, waktu musim panas dimulai pada Jumat dini hari, jadi pada hari itu sebaiknya ada orang yang membuka gerbang dari aplikasi sebelum Sabat."
+        "answer": "Jam di perangkat, termasuk pergantian ke waktu musim panas atau musim dingin, disetel oleh ponsel yang terhubung ke perangkat itu. Sampai ada ponsel yang terhubung setelah pergantian, jadwal bisa berjalan satu jam lebih awal atau lebih lambat. Di Israel, waktu musim panas dimulai pada Jumat dini hari, jadi pada hari itu sebaiknya ada yang membuka gerbang dari aplikasi sebelum Sabat."
       },
       {
-        "question": "Bisakah gerbang dibuka dari aplikasi selama acara terjadwal berlangsung?",
-        "answer": "Tidak. Selama acara berlangsung, perintah membuka dari aplikasi ditolak dan gerbang tetap pada keadaan yang telah diatur. Tombol teknisi pada perangkat dapat mengesampingkan acara, misalnya dalam keadaan darurat. Di luar acara, gerbang bekerja seperti biasa."
+        "question": "Bisakah gerbang dibuka dari aplikasi saat jadwal sedang berjalan?",
+        "answer": "Tidak. Selama jadwal berjalan, perintah buka dari aplikasi ditolak dan gerbang tetap dalam keadaan yang sudah diatur. Tombol teknisi pada perangkat mengesampingkan jadwal, misalnya dalam keadaan darurat. Di luar jadwal, gerbang berfungsi seperti biasa."
       },
       {
         "question": "Bisakah gerbang juga dikunci pada jam tertentu, misalnya pada malam hari?",
-        "answer": "Bisa. Acara merah gerbang tertutup menahan gerbang tetap tertutup pada jam yang Anda atur, dan acara hijau menahannya tetap terbuka. Acara tidak saling tumpang tindih, jadi Anda membagi hari menjadi jam terbuka dan jam tertutup, hingga 50 acara secara keseluruhan."
+        "answer": "Bisa. Jadwal merah “Gerbang tertutup” menahan gerbang tetap tertutup pada jam yang Anda atur, dan jadwal hijau menahannya tetap terbuka. Jadwal tidak bisa tumpang tindih, jadi bagilah hari menjadi jam terbuka dan jam tertutup, dengan total hingga 50 jadwal."
       },
       {
-        "question": "Bisakah dipasang pada pagar otomatis atau palang parkir yang sudah ada?",
-        "answer": "WIFIGATE terhubung ke unit kontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer terpisah di panel listrik, dan di luar acara gerbang tetap bisa dioperasikan dengan remote dan tombol. Untuk memeriksa kecocokan dengan unit kontrol Anda, kirimkan detail gerbang kepada kami lewat WhatsApp."
+        "question": "Bisakah dipasang pada gerbang atau palang yang sudah ada?",
+        "answer": "WIFIGATE terhubung ke pengontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer terpisah di panel listrik, dan di luar jadwal gerbang tetap bisa dioperasikan dengan remote dan tombol. Untuk memeriksa kecocokan dengan pengontrol Anda, kirimkan detail gerbang kepada kami lewat WhatsApp."
       },
       {
         "question": "Apakah gerbang memerlukan SIM, router, atau internet?",
-        "answer": "Tidak. Jadwal disimpan dan berjalan di perangkat gerbang tanpa internet, tanpa kartu SIM, dan tanpa router. Ponsel terhubung langsung ke perangkat, jadi acara diatur saat Anda berada di dekat gerbang."
+        "answer": "Tidak. Jadwal tersimpan dan berjalan di perangkat yang ada di gerbang tanpa internet, tanpa kartu SIM, dan tanpa router. Ponsel terhubung langsung ke perangkat, jadi jadwal diatur saat Anda berada di dekat gerbang."
       },
       {
-        "question": "Untuk siapa timer Sabat gerbang ini cocok?",
-        "answer": "Untuk gedung hunian dan pengurusnya, perusahaan pengelola properti, lingkungan perumahan dan permukiman yang memiliki gerbang otomatis atau palang parkir, sinagoge dan lembaga, serta setiap kompleks yang gerbangnya perlu tetap terbuka saat Sabat dan hari raya. Di gedung bersama, sebaiknya koordinasikan jamnya dengan penghuni atau pengurus gedung."
+        "question": "Siapa yang cocok menggunakan timer Sabat untuk gerbang?",
+        "answer": "Gedung hunian dan pengurus gedung, perusahaan pengelola gedung, lingkungan perumahan dan desa dengan gerbang otomatis atau palang parkir, sinagoge dan lembaga, serta setiap kompleks yang gerbangnya perlu tetap terbuka saat Sabat dan hari raya. Di gedung yang dihuni bersama, sebaiknya sepakati jamnya dengan para penghuni atau pengurus gedung."
       },
       {
         "question": "Berapa biayanya? Apakah ada biaya bulanan?",
-        "answer": "Anda membayar sekali untuk perangkat WIFIGATE dan pemasangannya, tanpa langganan bulanan dan tanpa tagihan rutin, dan acara terjadwal sudah termasuk. Untuk penawaran harga, kirimkan pesan kepada kami lewat WhatsApp."
+        "answer": "Anda membayar sekali untuk perangkat WIFIGATE, tanpa langganan bulanan dan tanpa debit otomatis, dan fitur jadwal otomatis sudah termasuk. Untuk penawaran harga, kirimkan pesan kepada kami lewat WhatsApp."
       }
     ]
   }

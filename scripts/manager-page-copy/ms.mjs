@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (ms).
 export default {
-  "metaTitle": "Akses Mudah untuk Semua Bangunan Anda | WIFIGATE Manager",
-  "metaDescription": "Beri penduduk kemasukan automatik dan hantar tetamu mengakses pautan dan bukannya berkongsi kod interkom. Urus setiap bangunan dari satu papan pemuka. $1.90 setiap sistem sebulan.",
+  "metaTitle": "Akses Lancar ke Semua Bangunan Anda | WIFIGATE Manager",
+  "metaDescription": "Buka Automatik untuk penghuni, jemputan tetamu ganti kod interkom. Semua bangunan, satu papan pemuka. Bagi penyelenggara dan pengurusan bangunan. $1.90/sistem/bulan.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Kemasukan automatik untuk setiap penduduk, merentasi semua bangunan anda",
-      "lead": "WIFIGATE Manager memberi pengurus hartanah dan persatuan penduduk satu tempat untuk menguruskan setiap pintu masuk bangunan. Penduduk masuk tanpa henti, dan tetamu mendapat pautan akses sementara dalam satu ketikan dan bukannya kod interkom.",
+      "title": "Akses yang lancar dan automatik untuk setiap penghuni, di semua bangunan anda",
+      "lead": "Dengan WIFIGATE Manager, syarikat penyelenggaraan dan jawatankuasa pengurusan dapat mengurus pintu masuk semua bangunan dari satu tempat. Penghuni masuk tanpa tersekat di pintu, dan tetamu mendapat kebenaran masuk sementara dengan satu ketikan, bukannya kod interkom.",
       "ctaPrimary": "Hubungi kami",
-      "note": "Untuk syarikat penyelenggaraan, pengurus hartanah dan persatuan penduduk."
+      "note": "Untuk syarikat penyelenggaraan, syarikat pengurusan bangunan dan jawatankuasa pengurusan."
     },
     "spotlights": [
       {
         "page": "auto-open",
-        "eyebrow": "Auto Buka",
-        "title": "Pintu masuk dibuka apabila penduduk tiba",
-        "text": "Pintu atau pagar terbuka secara automatik. Telefon anda kekal di dalam poket anda, tanpa alat kawalan jauh atau kod untuk dicapai.",
-        "link": "Terokai Auto Buka"
+        "eyebrow": "Auto Open",
+        "title": "Anda tiba, pintu masuk terbuka",
+        "text": "Penghuni tiba, dan pintu atau pintu pagar terbuka secara automatik. Telefon kekal di dalam poket, tanpa alat kawalan jauh dan tanpa kod.",
+        "link": "Lihat Buka Automatik"
       },
       {
         "page": "quick-guest-invite",
         "eyebrow": "Jemputan tetamu",
-        "title": "Simpan kod interkom dengan penduduk anda",
+        "title": "Kod interkom kekal dengan penghuni",
         "points": [
-          "Hantarkan pautan kepada kurier dan tetamu dalam satu ketikan, contohnya pada WhatsApp",
-          "Pautan termasuk akses sementara, arah dan lokasi bangunan",
-          "Akses tamat tempoh secara automatik: jemputan pantas untuk kurier berlangsung dari 15 minit hingga 24 jam",
-          "Tidak perlu menghantar kod kepada kurier, tetamu atau pembekal perkhidmatan"
+          "Kurier dan tetamu menerima pautan dengan satu ketikan, contohnya melalui WhatsApp",
+          "Pautan ini mengandungi kebenaran masuk sementara, panduan arah dan lokasi bangunan",
+          "Kebenaran masuk tamat sendiri: jemputan pantas untuk kurier sah selama 15 minit hingga 24 jam",
+          "Kod tidak lagi berpindah tangan antara kurier, tetamu dan pekerja servis"
         ],
-        "link": "Terokai jemputan tetamu"
+        "link": "Lihat jemputan tetamu"
       },
       {
         "page": "login",
-        "eyebrow": "Pengurusan yang lurus",
-        "title": "Semua bangunan anda pada satu papan pemuka",
+        "eyebrow": "Pengurusan yang mudah dan ringkas",
+        "title": "Semua bangunan, satu papan pemuka",
         "points": [
-          "Urus pengguna, tetamu, acara yang dijadualkan dan akses sejarah di satu tempat",
-          "Gunakan antara muka yang jelas dan boleh dipercayai yang sama merentas semua bangunan anda",
-          "Urus akses dengan selamat"
+          "Pengguna, tetamu, acara berjadual dan sejarah akses, semuanya di satu tempat",
+          "Antara muka ringkas dan jelas yang berfungsi dengan stabil di semua bangunan anda",
+          "Diurus dengan selamat"
         ],
-        "link": "Buka papan pemuka"
+        "link": "Ke papan pemuka"
       }
     ],
     "pricing": {
-      "eyebrow": "penetapan harga",
-      "title": "Satu harga setiap pintu masuk, merentasi semua bangunan anda",
-      "subtitle": "Pengawal WIFIGATE berfungsi sepenuhnya tanpa langganan. Anda hanya memerlukan langganan untuk sistem yang anda tambahkan pada WIFIGATE Manager.",
-      "badge": "Satu harga mudah",
+      "eyebrow": "Harga",
+      "title": "Satu harga bagi setiap pintu masuk, di semua bangunan",
+      "subtitle": "Unit kawalan WIFIGATE berfungsi sepenuhnya walaupun tanpa langganan. Langganan hanya diperlukan untuk sistem yang anda tambahkan ke WIFIGATE Manager.",
+      "badge": "Satu harga yang mudah",
       "systemsName": "Sistem",
-      "systemsPer": "setiap sistem sebulan*",
-      "systemsRange": "Urus pintu lobi, pintu parkir dan bidai elektrik di satu tempat.",
+      "systemsPer": "sebulan, setiap sistem*",
+      "systemsRange": "Pintu lobi, pintu pagar tempat letak kereta atau pintu gulung elektrik: semua sistem diurus di satu tempat.",
       "systemsDesc": null,
-      "systemsF1": "Harga bulanan berdasarkan bilangan sistem",
+      "systemsF1": "Harga bulanan mengikut bilangan sistem",
       "systemsF2": null,
-      "systemsF3": "Jika anda menambah sistem pada pertengahan bulan, anda hanya membayar untuk hari ia dipautkan",
-      "systemsF4": "Tiada tempoh langganan minimum",
-      "systemsFootnote": "* Minimum bulanan: $1.90, walaupun tiada sistem dipautkan di bawah Sistem saya.",
+      "systemsF3": "Sistem yang ditambah pada pertengahan bulan dicaj mengikut hari",
+      "systemsF4": "Tiada tempoh kontrak minimum",
+      "systemsFootnote": "* Minimum bulanan: $1.90, walaupun tiada sistem dipautkan di bahagian “Sistem saya”.",
       "organizationsName": "Organisasi",
-      "organizationsPer": "setiap organisasi tambahan setiap bulan",
-      "organizationsRange": "Menguruskan beberapa bangunan? Himpunkan mereka mengikut kawasan atau pelanggan, dengan pentadbir berasingan yang tidak boleh mengakses organisasi satu sama lain.",
+      "organizationsPer": "sebulan, setiap organisasi tambahan",
+      "organizationsRange": "Menguruskan banyak bangunan? Bahagikan bangunan anda kepada beberapa organisasi mengikut kawasan atau pelanggan. Setiap organisasi mempunyai pentadbir sendiri, tanpa akses ke organisasi lain.",
       "organizationsDesc": null,
-      "organizationsF1": "3 organisasi percuma dalam setiap akaun",
+      "organizationsF1": "3 organisasi pertama percuma dalam setiap akaun",
       "organizationsF2": "$1 sebulan untuk setiap organisasi tambahan",
       "organizationsF3": null,
-      "organizationsF4": "Satu akaun, satu invois bulanan",
+      "organizationsF4": "Satu akaun, satu invois sebulan",
       "planCta": "Hubungi kami",
-      "note": "Harga adalah dalam dolar AS (USD), sebelum VAT. Minimum untuk langganan aktif ialah $1.90 sebulan, walaupun tanpa sistem terpaut. Satu caj pada permulaan setiap bulan meliputi bulan sebelumnya, dikira mengikut hari."
+      "note": "Harga dalam dolar AS (USD), tidak termasuk VAT. Langganan aktif dicaj minimum $1.90 sebulan, walaupun tiada sistem dipautkan. Satu caj dibuat pada awal setiap bulan untuk bulan sebelumnya, dikira mengikut hari."
     },
     "hierarchy": {
       "eyebrow": "Contoh organisasi dan sistem",
-      "subtitle": "Begini cara syarikat pengurusan harta boleh mengatur bangunan dan halangan tempat letak kereta di dua bandar:\nSetiap bandar adalah organisasi yang berasingan dengan pentadbirnya sendiri.",
+      "subtitle": "Beginilah contoh akaun syarikat pengurusan yang mempunyai bangunan dan palang tempat letak kereta di dua bandar:\nSetiap bandar ialah satu organisasi dengan pentadbirnya sendiri.",
       "account": {
         "name": "Akaun anda",
         "product": "WIFIGATE Manager",
@@ -80,7 +80,7 @@ export default {
           "kind": "organization",
           "name": "Bandar 1",
           "tag": "Organisasi",
-          "admins": "Pentadbir bandar 1",
+          "admins": "Pentadbir Bandar 1",
           "count": "12 sistem",
           "systems": "bbbgbbbgbbbg"
         },
@@ -88,96 +88,96 @@ export default {
           "kind": "organization",
           "name": "Bandar 2",
           "tag": "Organisasi",
-          "admins": "Pentadbir bandar 2",
+          "admins": "Pentadbir Bandar 2",
           "count": "2 sistem",
           "systems": "bg"
         },
         {
           "kind": "none",
-          "name": "Tiada organisasi",
+          "name": "Tanpa organisasi",
           "tag": "Sistem saya",
-          "scope": "Diuruskan secara langsung oleh anda",
+          "scope": "Diurus terus oleh anda",
           "count": "3 sistem",
           "systems": "bbg"
         }
       ],
       "legend": {
         "building": "Pintu masuk bangunan",
-        "barrier": "Penghalang tempat letak kereta"
+        "barrier": "Palang tempat letak kereta"
       }
     },
     "calculator": {
-      "heading": "Kalkulator harga WIFIGATE Manager",
-      "lead": "Pilih bilangan sistem dan organisasi yang anda ada untuk melihat harga bulanan.",
+      "heading": "Kalkulator WIFIGATE Manager",
+      "lead": "Pilih bilangan sistem dan organisasi anda, dan lihat harga bulanan serta-merta.",
       "systems": "Bilangan sistem",
       "organizations": "Bilangan organisasi",
-      "organizationsNote": "3 organisasi pertama adalah percuma",
-      "per": "sebulan, sebelum VAT",
+      "organizationsNote": "3 organisasi pertama percuma",
+      "per": "sebulan, tidak termasuk VAT",
       "systemsLine": "{n} sistem × $1.90",
-      "minimumLine": "Minimum bulanan: $1.90",
-      "freeOrganizations": "Organisasi disertakan tanpa sebarang bayaran",
+      "minimumLine": "Minimum bulanan $1.90",
+      "freeOrganizations": "Organisasi disertakan percuma",
       "paidOrganizations": "{n} organisasi tambahan × $1",
       "cta": "Hubungi kami"
     },
     "steps": {
-      "eyebrow": "Bagaimana ia berfungsi",
+      "eyebrow": "Cara ia berfungsi",
       "title": "Tiga langkah untuk setiap bangunan",
       "subtitle": "Mulakan dengan satu bangunan, kemudian tambah yang lain dengan cara yang sama.",
-      "s1t": "Pasang pengawal di pintu masuk",
-      "s1x": "Pasang pengawal WIFIGATE di setiap pintu pagar, pintu atau penghadang bangunan dan sambungkannya ke Wi-Fi.",
-      "s2t": "Tambahkan bangunan pada papan pemuka anda",
-      "s2x": "Eksport setiap sistem daripada apl ke [[papan pemuka di tapak web WIFIGATE]].",
-      "s3t": "Tambah penduduk",
-      "s3x": "Pilih siapa yang boleh menggunakan Auto Open dan siapa yang boleh menjemput tetamu. Tetapkan acara yang dijadualkan dan uruskan kebenaran, sejarah dan pembukaan jauh daripada penyemak imbas."
+      "s1t": "Pasang unit kawalan di pintu masuk",
+      "s1x": "Pasang unit kawalan WIFIGATE pada pintu pagar, pintu atau palang di setiap bangunan, dan sambungkannya ke WiFi.",
+      "s2t": "Tambahkan bangunan ke papan pemuka",
+      "s2x": "Eksport setiap sistem daripada aplikasi ke [[papan pemuka di laman web WIFIGATE]].",
+      "s3t": "Tambahkan penghuni",
+      "s3x": "Tambahkan penghuni, kemudian pilih siapa yang mendapat Buka Automatik dan siapa yang boleh menjemput tetamu. Tetapkan acara berjadual, dan urus kebenaran masuk, sejarah serta pembukaan dari jauh melalui mana-mana pelayar."
     },
     "benefits": {
       "eyebrow": "Mengapa syarikat penyelenggaraan memilih WIFIGATE Manager",
-      "title": "Kemasukan mudah di setiap bangunan",
-      "subtitle": "Semua yang diperlukan oleh pasukan anda untuk memudahkan kemasukan penduduk di semua bangunan anda.",
-      "b1t": "Semua bangunan anda di satu tempat",
-      "b1x": "Lihat setiap bangunan sekilas pandang dari satu papan pemuka.",
-      "b2t": "Apabila penduduk berpindah keluar, alih keluar akses mereka",
-      "b2x": "Berikan atau batalkan akses untuk penduduk dan penyedia perkhidmatan dalam beberapa saat, tanpa mengubah kod untuk keseluruhan bangunan.",
+      "title": "Masuk dengan lancar. Di setiap bangunan.",
+      "subtitle": "Semua yang diperlukan oleh syarikat penyelenggaraan supaya penghuni dapat masuk dengan lancar di semua bangunan.",
+      "b1t": "Semua bangunan di satu tempat",
+      "b1x": "Semua bangunan anda dipaparkan pada satu papan pemuka, dan anda dapat melihat semuanya sekali pandang.",
+      "b2t": "Penghuni berpindah keluar? Batalkan aksesnya",
+      "b2x": "Tambah atau keluarkan penghuni, pembekal dan pekerja servis dalam beberapa saat, tanpa menukar kod untuk seluruh bangunan.",
       "b3t": "Tahu siapa yang masuk dan bila",
-      "b3x": "Setiap bangunan mempunyai sejarah akses penuh, yang membantu anda menyiasat insiden dan aduan.",
-      "b4t": "Biarkan setiap bangunan mengurus akses tanpa melepaskan kawalan",
-      "b4x": "Lantik pentadbir untuk setiap bangunan, seperti ahli persatuan penduduknya. Mereka hanya melihat bangunan mereka, bukan butiran pengebilan.",
-      "b5t": "Berfungsi tanpa internet di tapak",
-      "b5x": "Telefon membuka pintu masuk melalui Bluetooth, walaupun bangunan itu tidak mempunyai sambungan internet.",
-      "b6t": "Berfungsi dengan peralatan sedia ada anda",
-      "b6x": "Sambungkan pengawal WIFIGATE ke pagar sedia ada, pintu masuk, penghadang tempat letak kereta atau bidai. Ia berfungsi bersama interkom atau sistem kawalan akses anda yang sedia ada."
+      "b3x": "Sejarah akses yang lengkap bagi setiap bangunan, berguna untuk menyiasat aduan dan kejadian.",
+      "b4t": "Jawatankuasa mengurus, kawalan tetap di tangan anda",
+      "b4x": "Anda boleh melantik pentadbir tersendiri bagi setiap bangunan, contohnya jawatankuasa pengurusan. Mereka hanya melihat bangunan mereka, bukan butiran pengebilan.",
+      "b5t": "Berfungsi walaupun tanpa internet",
+      "b5x": "Apabila berada di pintu masuk, anda boleh membukanya dengan telefon melalui Bluetooth, walaupun tiada internet di bangunan.",
+      "b6t": "Berfungsi dengan peralatan sedia ada",
+      "b6x": "Unit kawalan WIFIGATE disambungkan ke pintu pagar, pintu masuk, palang tempat letak kereta dan pintu gulung sedia ada, dan berfungsi seiring dengan interkom atau sistem kawalan akses yang sudah dipasang."
     },
     "faq": {
-      "q1": "Bagaimanakah pemastautin mendapat Auto Open?",
-      "a1": "Pentadbir bangunan boleh mendayakan Auto Buka untuk pemastautin apabila menjemput mereka.",
-      "q2": "Siapa yang boleh menghantar jemputan tetamu?",
+      "q1": "Bagaimanakah penghuni mendapat Buka Automatik?",
+      "a1": "Pentadbir bangunan membenarkan Buka Automatik untuk penghuni semasa menjemputnya.",
+      "q2": "Siapakah yang boleh menghantar jemputan tetamu?",
       "a2": "Pentadbir, serta penghuni yang diberi kebenaran oleh pentadbir\nJemputan pantas untuk kurier sah selama 15 minit hingga 24 jam\nPenghuni boleh membatalkan jemputan yang dihantarnya sendiri, manakala pentadbir boleh membatalkan mana-mana jemputan",
-      "q3": "Adakah tetamu perlu memasang apl itu?",
-      "a3": "ya. Tetamu memasang apl WIFIGATE, membuka pautan yang mereka terima dan menggunakan telefon mereka untuk membuka pintu masuk apabila mereka tiba.",
-      "q4": "Sistem mana yang boleh saya uruskan?",
-      "a4": "Gate, Dual Control dan sistem pengatup elektrik, dan kumpulan sistem tersebut. Anda boleh mengendalikan pengatup elektrik hanya dari apl, sambil berdiri di sebelahnya.",
-      "q5": "Bolehkah saya menguruskan beberapa bangunan atau pelanggan?",
-      "a5": "ya. Setiap kawasan atau pelanggan boleh mempunyai organisasi dan pentadbirnya sendiri. 3 organisasi pertama adalah percuma, dan setiap organisasi tambahan berharga $1 sebulan.",
-      "q6": "Berapakah bilangan bangunan yang boleh dimiliki oleh sesebuah organisasi?",
-      "a6": "Tiada had untuk bilangan bangunan dalam sesebuah organisasi. Anda boleh menambah sistem pada bila-bila masa.",
-      "q7": "Apakah yang boleh dilihat oleh pentadbir bangunan?",
-      "a7": "Pentadbir organisasi hanya boleh mengurus sistem dalam organisasi mereka sendiri.\n\nMereka tidak dapat melihat organisasi lain, sistem peribadi anda atau butiran pengebilan anda.",
-      "q8": "Apa yang berlaku jika pintu masuk tidak mempunyai sambungan internet?",
-      "a8": "Pembukaan dari telefon anda di pintu masuk berfungsi melalui Bluetooth dan tidak bergantung pada akses internet, perkhidmatan atau langganan.",
-      "q9": "Adakah arahan selamat?",
-      "a9": "Data dan arahan bergerak melalui sambungan yang disulitkan antara papan pemuka, pelayan kami dan pengawal. Log masuk ke papan pemuka dengan Google atau Apple dan kod pengesahan.",
+      "q3": "Adakah tetamu perlu memasang aplikasi?",
+      "a3": "Ya, aplikasi WIFIGATE. Tetamu membuka pautan yang diterima, dan apabila tiba, mereka membuka pintu masuk dengan telefon.",
+      "q4": "Sistem manakah yang boleh diurus?",
+      "a4": "Sistem Gate, Dual Control dan pintu gulung elektrik, serta kumpulan sistem tersebut. Pintu gulung elektrik hanya boleh dikendalikan melalui aplikasi, ketika anda berada berdekatan dengannya.",
+      "q5": "Bolehkah saya mengurus beberapa bangunan atau pelanggan?",
+      "a5": "Boleh. Setiap kawasan atau pelanggan boleh dijadikan organisasi berasingan dengan pentadbirnya sendiri. 3 organisasi percuma, dan setiap organisasi tambahan berharga $1 sebulan.",
+      "q6": "Berapa banyakkah bangunan yang boleh dimasukkan dalam satu organisasi?",
+      "a6": "Tiada had. Satu organisasi boleh mempunyai seberapa banyak bangunan yang anda mahu, dan sistem boleh ditambah pada bila-bila masa.",
+      "q7": "Apakah yang dapat dilihat oleh jawatankuasa pengurusan?",
+      "a7": "Pentadbir organisasi hanya mengurus sistem dalam organisasi mereka sendiri.\n\nMereka tidak dapat melihat organisasi lain, sistem peribadi anda atau butiran pengebilan.",
+      "q8": "Apakah yang berlaku apabila tiada internet di pintu masuk?",
+      "a8": "Apabila berada di pintu masuk, anda boleh membukanya dengan telefon melalui Bluetooth, tanpa bergantung pada internet, perkhidmatan atau langganan.",
+      "q9": "Adakah arahan dilindungi?",
+      "a9": "Data dan arahan dihantar melalui sambungan yang disulitkan antara papan pemuka, pelayan kami dan unit kawalan. Log masuk ke papan pemuka menggunakan Google atau Apple, serta kod pengesahan.",
       "q10": "Bagaimanakah caj bulanan dikira?",
-      "a10": "$1.90 setiap sistem sebulan\nJika anda menambah atau mengalih keluar sistem pada pertengahan bulan, anda hanya membayar untuk hari ia berada di papan pemuka anda\nSatu caj pada permulaan setiap bulan meliputi bulan sebelumnya\nHarga adalah dalam dolar AS, sebelum VAT",
+      "a10": "$1.90 sebulan untuk setiap sistem\nSistem yang ditambah atau dikeluarkan pada pertengahan bulan hanya dicaj untuk hari ia berada di papan pemuka\nSatu caj pada awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, tidak termasuk VAT",
       "q11": "Adakah terdapat caj minimum?",
-      "a11": "ya. Untuk langganan aktif, minimum ialah $1.90 sebulan, harga satu sistem, walaupun tiada sistem dipautkan. Pengawal WIFIGATE itu sendiri tidak memerlukan langganan."
+      "a11": "Ya. Langganan aktif dicaj minimum $1.90 sebulan, iaitu harga satu sistem, walaupun tiada sistem dipautkan. Unit kawalan WIFIGATE itu sendiri tidak pernah memerlukan langganan."
     },
     "cta": {
-      "title": "Jadikan kemasukan setiap hari lebih mudah untuk penduduk anda",
-      "text": "Beritahu kami bilangan bangunan yang anda uruskan dan kami akan membantu anda bermula.",
+      "title": "Beri penghuni anda kemudahan masuk yang dapat dirasai setiap hari",
+      "text": "Beritahu kami berapa banyak bangunan yang anda uruskan, dan kami akan merancang langkah pertama bersama anda.",
       "button": "Hubungi kami"
     },
     "audience": {
-      "label": "Direka untuk:",
+      "label": "Sesuai untuk:",
       "residential": "Bangunan kediaman",
       "offices": "Pejabat",
       "sports": "Kemudahan sukan",
@@ -185,19 +185,19 @@ export default {
     },
     "secure": {
       "eyebrow": "Keselamatan",
-      "title": "Kawalan berskala besar, dengan selamat",
+      "title": "Kawalan berskala besar yang selamat",
       "subtitle": "Dibina untuk organisasi yang mengurus banyak pintu masuk.",
       "i1t": "Komunikasi disulitkan",
       "i1x": "Arahan dan kebenaran dihantar melalui sambungan yang disulitkan, yang direka untuk melindungi butiran akses semasa penghantaran.",
-      "i2t": "Pembukaan di lokasi tetap berfungsi",
-      "i2x": "Membuka melalui telefon di pintu masuk terus berfungsi secara setempat, walaupun tanpa sambungan internet.",
+      "i2t": "Pintu masuk tetap boleh dibuka di lokasi",
+      "i2x": "Apabila berada di pintu masuk, anda tetap boleh membukanya secara setempat dengan telefon, walaupun tanpa sambungan internet.",
       "i3t": "Peranan untuk setiap pasukan",
       "i3x": "Pentadbir setiap organisasi hanya mengurus sistem di bawah tanggungjawab mereka."
     },
     "shop": {
-      "title": "Semuanya bermula dengan pengawal WIFIGATE",
-      "text": "Setiap sistem pada papan pemuka anda ialah pengawal WIFIGATE yang dipasang di pintu masuk. Pilih pengawal yang sesuai untuk pintu pagar, pintu atau pintu gulung anda di kedai.",
-      "button": "Pergi ke kedai"
+      "title": "Semuanya bermula dengan unit kawalan WIFIGATE",
+      "text": "Setiap sistem pada papan pemuka ialah unit kawalan WIFIGATE yang dipasang di pintu masuk. Di kedai kami, pilih unit kawalan yang sesuai untuk pintu pagar, pintu atau pintu gulung anda.",
+      "button": "Ke kedai"
     }
   }
 };

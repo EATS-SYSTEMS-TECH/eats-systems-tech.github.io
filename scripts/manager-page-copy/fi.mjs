@@ -1,75 +1,75 @@
 // WIFIGATE Manager marketing copy (fi).
 export default {
-  "metaTitle": "Helppo pääsy kaikkiin rakennuksiin | WIFIGATE Manager",
-  "metaDescription": "Anna asukkaille automaattinen sisäänpääsy ja lähetä vieraille pääsylinkit sisäpuhelinkoodin jakamisen sijaan. Hallitse jokaista rakennusta yhdestä kojelautasta. $1.90 per järjestelmä kuukaudessa.",
+  "metaTitle": "Sujuva kulku kaikkiin rakennuksiisi | WIFIGATE Manager",
+  "metaDescription": "Asukkaille automaattinen avaus, vieraille kutsu ovikoodin sijaan. Kaikki rakennukset yhdessä hallintapaneelissa. Huolto- ja taloyhtiöille. $1.90/järjestelmä/kk.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
-      "title": "Automaattinen sisäänpääsy jokaiselle asukkaalle kaikissa rakennuksissasi",
-      "lead": "WIFIGATE Manager antaa isännöitsijöille ja asukasyhdistyksille yhden paikan hallita jokaista rakennuksen sisäänkäyntiä. Asukkaat pääsevät sisään pysähtymättä, ja vieraat saavat väliaikaisen pääsylinkin yhdellä napautuksella sisäpuhelinkoodin sijaan.",
+      "title": "Sujuva ja automaattinen sisäänpääsy jokaiselle asukkaalle, kaikissa rakennuksissasi",
+      "lead": "WIFIGATE Managerilla huoltoyhtiöt ja taloyhtiöiden hallitukset hoitavat kaikkien rakennustensa sisäänkäynnit yhdestä paikasta. Asukkaat pääsevät sisään viivytyksettä, ja vieraat saavat väliaikaisen kulkuoikeuden yhdellä napautuksella ovipuhelimen koodin sijaan.",
       "ctaPrimary": "Ota yhteyttä",
-      "note": "Kunnossapitoyrityksille, isännöitsijöille ja asukasyhdistyksille."
+      "note": "Huoltoyhtiöille, isännöintiyrityksille ja taloyhtiöiden hallituksille."
     },
     "spotlights": [
       {
         "page": "auto-open",
         "eyebrow": "Auto Open",
-        "title": "Sisäänkäynti aukeaa asukkaiden saapuessa",
-        "text": "Ovi tai portti avautuu automaattisesti. Puhelimesi pysyy taskussasi, eikä kaukosäädintä tai koodia tarvitse tavoittaa.",
-        "link": "Tutustu automaattiseen avaamiseen"
+        "title": "Saavut, ja sisäänkäynti avautuu",
+        "text": "Kun asukas saapuu, ovi tai portti avautuu automaattisesti. Puhelin pysyy taskussa, eikä kaukosäädintä tai koodia tarvita.",
+        "link": "Tutustu automaattiseen avaukseen"
       },
       {
         "page": "quick-guest-invite",
         "eyebrow": "Vieraskutsut",
-        "title": "Pidä sisäpuhelinkoodi asukkaillesi",
+        "title": "Ovipuhelimen koodi pysyy asukkailla",
         "points": [
-          "Lähetä kuriireille ja vieraille linkki yhdellä napautuksella, esimerkiksi WhatsAppissa",
-          "Linkistä löytyy väliaikainen pääsy, ohjeet ja rakennuksen sijainti",
-          "Käyttöoikeus vanhenee automaattisesti: kuriirien pikakutsut kestävät 15 minuutista 24 tuntiin",
-          "Koodia ei tarvitse välittää kuriireille, vieraille tai palveluntarjoajille"
+          "Lähetit ja vieraat saavat linkin yhdellä napautuksella, esimerkiksi WhatsAppissa",
+          "Linkki sisältää väliaikaisen kulkuoikeuden, saapumisohjeet ja rakennuksen sijainnin",
+          "Kulkuoikeus päättyy itsestään: lähetin pikakutsu on voimassa 15 minuutista 24 tuntiin",
+          "Koodi ei enää kierrä lähettien, vieraiden ja huoltohenkilöiden keskuudessa"
         ],
         "link": "Tutustu vieraskutsuihin"
       },
       {
         "page": "login",
-        "eyebrow": "Suoraviivaista hallintaa",
-        "title": "Kaikki rakennuksesi yhdellä kojelaudalla",
+        "eyebrow": "Helppoa ja kätevää hallintaa",
+        "title": "Kaikki rakennukset yhdessä hallintapaneelissa",
         "points": [
-          "Hallitse käyttäjiä, vieraita, ajoitettuja tapahtumia ja käyttöhistoriaa yhdessä paikassa",
-          "Käytä samaa selkeää ja luotettavaa käyttöliittymää kaikissa rakennuksissasi",
-          "Hallitse pääsyä turvallisesti"
+          "Käyttäjät, vieraat, ajastetut tapahtumat ja kulkuhistoria: kaikki samassa paikassa",
+          "Yksinkertainen ja selkeä käyttöliittymä, joka toimii luotettavasti kaikissa rakennuksissasi",
+          "Suojattu hallinta"
         ],
-        "link": "Avaa kojelauta"
+        "link": "Avaa hallintapaneeli"
       }
     ],
     "pricing": {
       "eyebrow": "Hinnoittelu",
-      "title": "Yksi hinta per sisäänkäynti kaikissa rakennuksissasi",
-      "subtitle": "WIFIGATE-ohjain toimii täysin ilman tilausta. Tarvitset tilauksen vain järjestelmille, jotka lisäät WIFIGATE Manageriin.",
-      "badge": "Yksi yksinkertainen hinta",
+      "title": "Yksi hinta sisäänkäyntiä kohden, kaikissa rakennuksissa",
+      "subtitle": "WIFIGATE-ohjain toimii täysipainoisesti myös ilman kuukausitilausta. Kuukausitilaus tarvitaan vain järjestelmille, jotka liität WIFIGATE Manageriin.",
+      "badge": "Yksi selkeä hinta",
       "systemsName": "Järjestelmät",
-      "systemsPer": "järjestelmää kohden kuukaudessa*",
-      "systemsRange": "Hallitse aulan ovia, pysäköintiportteja ja sähköisiä ikkunaluukkuja yhdessä paikassa.",
+      "systemsPer": "kuukaudessa järjestelmää kohden*",
+      "systemsRange": "Alaovi, pysäköintialueen portti tai sähköinen rullaovi: hallitset kaikkia järjestelmiä yhdessä paikassa.",
       "systemsDesc": null,
-      "systemsF1": "Kuukausihinnoittelu perustuu järjestelmien määrään",
+      "systemsF1": "Kuukausihinta järjestelmien määrän mukaan",
       "systemsF2": null,
-      "systemsF3": "Jos lisäät järjestelmän kuukauden puolivälissä, maksat vain päivistä, jolloin se linkitettiin",
-      "systemsF4": "Ei minimitilausaikaa",
-      "systemsFootnote": "* Kuukauden minimi: $1.90, vaikka mitään järjestelmää ei olisi linkitetty kohtaan Omat järjestelmät.",
+      "systemsF3": "Kesken kuukauden lisätty järjestelmä laskutetaan päivien mukaan",
+      "systemsF4": "Ei vähimmäissopimuskautta",
+      "systemsFootnote": "* Kuukauden vähimmäisveloitus: $1.90, vaikka ”Omat järjestelmät” -osioon ei olisi liitetty yhtään järjestelmää.",
       "organizationsName": "Organisaatiot",
-      "organizationsPer": "lisäorganisaatiota kohden kuukaudessa",
-      "organizationsRange": "Hallitsetko useita rakennuksia? Ryhmittele ne alueen tai asiakkaan mukaan erillisten järjestelmänvalvojien kanssa, jotka eivät voi käyttää toistensa organisaatioita.",
+      "organizationsPer": "kuukaudessa lisäorganisaatiota kohden",
+      "organizationsRange": "Hallitsetko monia rakennuksia? Jaa ne organisaatioihin alueen tai asiakkaan mukaan. Jokaisella organisaatiolla on omat ylläpitäjänsä, jotka eivät pääse muihin organisaatioihin.",
       "organizationsDesc": null,
-      "organizationsF1": "3 ilmaista organisaatiota jokaisella tilillä",
-      "organizationsF2": "$1 kuukaudessa jokaista lisäorganisaatiota kohden",
+      "organizationsF1": "3 ensimmäistä organisaatiota maksutta jokaisella tilillä",
+      "organizationsF2": "$1 kuukaudessa jokaisesta lisäorganisaatiosta",
       "organizationsF3": null,
-      "organizationsF4": "Yksi tili, yksi kuukausilasku",
+      "organizationsF4": "Yksi tili, yksi lasku kuukaudessa",
       "planCta": "Ota yhteyttä",
-      "note": "Hinnat ovat Yhdysvaltain dollareina (USD) ilman arvonlisäveroa. Aktiivisen tilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty järjestelmää. Yksi veloitus kunkin kuukauden alussa edellisestä kuukaudesta, päivien mukaan laskettuna."
+      "note": "Hinnat ovat Yhdysvaltain dollareina (USD) ilman arvonlisäveroa. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty yhtään järjestelmää. Edellinen kuukausi veloitetaan yhdellä kertaa aina seuraavan kuukauden alussa, päivien mukaan laskettuna."
     },
     "hierarchy": {
       "eyebrow": "Esimerkki organisaatioista ja järjestelmistä",
-      "subtitle": "Näin kiinteistönhoitoyhtiö voi järjestää rakennuksensa ja pysäköintiesteet kahdessa kaupungissa:\nJokainen kaupunki on erillinen organisaatio, jolla on omat ylläpitäjät.",
+      "subtitle": "Tältä voi näyttää isännöintiyrityksen tili, kun rakennuksia ja pysäköintipuomeja on kahdessa kaupungissa:\nKumpikin kaupunki on organisaatio, jolla on omat ylläpitäjänsä.",
       "account": {
         "name": "Sinun tilisi",
         "product": "WIFIGATE Manager",
@@ -80,7 +80,7 @@ export default {
           "kind": "organization",
           "name": "Kaupunki 1",
           "tag": "Organisaatio",
-          "admins": "Kaupunki 1 ylläpitäjät",
+          "admins": "Kaupungin 1 ylläpitäjät",
           "count": "12 järjestelmää",
           "systems": "bbbgbbbgbbbg"
         },
@@ -88,7 +88,7 @@ export default {
           "kind": "organization",
           "name": "Kaupunki 2",
           "tag": "Organisaatio",
-          "admins": "Kaupunki 2 ylläpitäjää",
+          "admins": "Kaupungin 2 ylläpitäjät",
           "count": "2 järjestelmää",
           "systems": "bg"
         },
@@ -96,108 +96,108 @@ export default {
           "kind": "none",
           "name": "Ei organisaatiota",
           "tag": "Omat järjestelmät",
-          "scope": "Hallinnoi suoraan sinä",
+          "scope": "Suoraan sinun hallinnassasi",
           "count": "3 järjestelmää",
           "systems": "bbg"
         }
       ],
       "legend": {
         "building": "Rakennuksen sisäänkäynti",
-        "barrier": "Pysäköinti este"
+        "barrier": "Pysäköintipuomi"
       }
     },
     "calculator": {
-      "heading": "WIFIGATE Managerin hintalaskin",
-      "lead": "Valitse, kuinka monta järjestelmää ja organisaatiota sinulla on nähdäksesi kuukausihinnan.",
-      "systems": "Järjestelmien lukumäärä",
-      "organizations": "Organisaatioiden lukumäärä",
-      "organizationsNote": "Ensimmäiset 3 organisaatiota ovat ilmaisia",
-      "per": "kuukaudessa ilman arvonlisäveroa",
-      "systemsLine": "{n} järjestelmää × $1.90",
-      "minimumLine": "Kuukauden minimi: $1.90",
-      "freeOrganizations": "Organisaatiot sisältyvät veloituksetta",
-      "paidOrganizations": "{n} lisäorganisaatiota × $1",
+      "heading": "WIFIGATE Managerin hintalaskuri",
+      "lead": "Valitse järjestelmien ja organisaatioiden määrä, niin näet kuukausihinnan heti.",
+      "systems": "Järjestelmien määrä",
+      "organizations": "Organisaatioiden määrä",
+      "organizationsNote": "3 ensimmäistä organisaatiota maksutta",
+      "per": "kuukaudessa, ilman arvonlisäveroa",
+      "systemsLine": "Järjestelmät: {n} × $1.90",
+      "minimumLine": "Kuukauden vähimmäisveloitus $1.90",
+      "freeOrganizations": "Organisaatiot sisältyvät maksutta",
+      "paidOrganizations": "Lisäorganisaatiot: {n} × $1",
       "cta": "Ota yhteyttä"
     },
     "steps": {
-      "eyebrow": "Miten se toimii",
-      "title": "Kolme askelta jokaiselle rakennukselle",
+      "eyebrow": "Näin se toimii",
+      "title": "Kolme vaihetta rakennusta kohden",
       "subtitle": "Aloita yhdestä rakennuksesta ja lisää loput samalla tavalla.",
       "s1t": "Asenna ohjain sisäänkäynnille",
-      "s1x": "Asenna WIFIGATE-ohjain jokaisen rakennuksen porttiin, oveen tai esteeseen ja yhdistä se Wi-Fi-verkkoon.",
-      "s2t": "Lisää rakennukset kojelautaan",
-      "s2x": "Vie jokainen järjestelmä sovelluksesta [[WIFIGATE-verkkosivuston kojelautaan]].",
-      "s3t": "Lisää asukkaita",
-      "s3x": "Valitse, kuka voi käyttää automaattista avaamista ja kuka voi kutsua vieraita. Aseta ajoitetut tapahtumat ja hallitse käyttöoikeuksia, historiaa ja etäavausta selaimesta."
+      "s1x": "Asenna WIFIGATE-ohjain jokaisen rakennuksen porttiin, oveen tai puomiin ja yhdistä se WiFi-verkkoon.",
+      "s2t": "Lisää rakennukset hallintapaneeliin",
+      "s2x": "Vie jokainen järjestelmä sovelluksesta [[WIFIGATE-sivuston hallintapaneeliin]].",
+      "s3t": "Lisää asukkaat",
+      "s3x": "Lisää asukkaat ja valitse, kuka saa automaattisen avauksen ja kuka voi kutsua vieraita. Määritä ajastetut tapahtumat. Hallitse käyttöoikeuksia ja historiaa ja avaa sisäänkäyntejä etänä millä tahansa selaimella."
     },
     "benefits": {
-      "eyebrow": "Miksi huoltoyritykset valitsevat WIFIGATE Managerin",
-      "title": "Helppo sisäänkäynti jokaiseen rakennukseen",
-      "subtitle": "Kaikki tiimisi tarvitsee helpottaakseen asukkaiden pääsyä kaikissa rakennuksissasi.",
-      "b1t": "Kaikki rakennuksesi yhdessä paikassa",
-      "b1x": "Näet kaikki rakennukset yhdellä silmäyksellä yhdestä kojelautasta.",
-      "b2t": "Kun asukas muuttaa pois, poista hänen pääsynsä",
-      "b2x": "Myönnä tai peruuta pääsy asukkaille ja palveluntarjoajille sekunneissa vaihtamatta koko rakennuksen koodia.",
-      "b3t": "Tiedä kuka saapui ja milloin",
-      "b3x": "Jokaisella rakennuksella on täydellinen käyttöhistoria, joka auttaa sinua tutkimaan tapauksia ja valituksia.",
-      "b4t": "Anna jokaisen rakennuksen hallita pääsyä luopumatta hallinnasta",
-      "b4x": "Nimeä jokaiselle rakennukselle ylläpitäjät, kuten sen asukkaiden yhdistyksen jäsenet. He näkevät vain rakennuksensa, eivät laskutustietoja.",
-      "b5t": "Toimii ilman nettiä paikan päällä",
-      "b5x": "Puhelimet avaavat sisäänkäynnin Bluetoothin kautta, vaikka rakennuksessa ei olisi internetyhteyttä.",
-      "b6t": "Toimii olemassa olevien laitteiden kanssa",
-      "b6x": "Yhdistä WIFIGATE-ohjain olemassa oleviin portteihin, ulko-oviin, pysäköintikaiteisiin tai ikkunaluukkuihin. Se toimii nykyisen sisäpuhelin- tai kulunvalvontajärjestelmän rinnalla."
+      "eyebrow": "Miksi huoltoyhtiöt valitsevat WIFIGATE Managerin",
+      "title": "Sujuva sisäänpääsy. Joka rakennuksessa.",
+      "subtitle": "Kaikki, mitä huoltoyhtiö tarvitsee tarjotakseen asukkaille sujuvan sisäänpääsyn joka rakennuksessa.",
+      "b1t": "Kaikki rakennukset yhdessä paikassa",
+      "b1x": "Kaikki rakennuksesi ovat samassa hallintapaneelissa, joten näet ne yhdellä silmäyksellä.",
+      "b2t": "Muuttiko asukas pois? Poista hänen kulkuoikeutensa",
+      "b2x": "Lisää ja poista asukkaita, tavarantoimittajia ja huoltohenkilöitä sekunneissa, ilman että koko rakennuksen koodia tarvitsee vaihtaa.",
+      "b3t": "Tiedät, kuka tuli ja milloin",
+      "b3x": "Täydellinen kulkuhistoria jokaisesta rakennuksesta auttaa selvittämään valituksia ja välikohtauksia.",
+      "b4t": "Taloyhtiön hallitus hoitaa, ohjat pysyvät sinulla",
+      "b4x": "Jokaiselle rakennukselle voi nimetä omat ylläpitäjät, esimerkiksi taloyhtiön hallituksen. He näkevät vain oman rakennuksensa, eivät laskutustietoja.",
+      "b5t": "Toimii myös ilman nettiä",
+      "b5x": "Avaaminen puhelimella sisäänkäynnin luona toimii Bluetooth-yhteydellä myös silloin, kun rakennuksessa ei ole nettiä.",
+      "b6t": "Toimii nykyisten laitteiden kanssa",
+      "b6x": "WIFIGATE-ohjain liitetään nykyisiin portteihin, ulko-oviin, pysäköintipuomeihin ja rullaoviin, ja se toimii jo asennetun ovipuhelimen tai kulunvalvontajärjestelmän rinnalla."
     },
     "faq": {
-      "q1": "Miten asukas saa Auto Openin?",
-      "a1": "Rakennuksen järjestelmänvalvoja voi ottaa käyttöön Auto Openin asukkaalle kutsuessaan hänet.",
+      "q1": "Miten asukas saa automaattisen avauksen käyttöönsä?",
+      "a1": "Rakennuksen ylläpitäjä sallii asukkaalle automaattisen avauksen samalla kun kutsuu hänet.",
       "q2": "Kuka voi lähettää vieraskutsuja?",
-      "a2": "Järjestelmänvalvojat ja asukkaat, joilla järjestelmänvalvoja on valtuuttanut kutsumaan vieraita\nKuriirin pikakutsu kestää 15 minuutista 24 tuntiin\nAsukkaat voivat peruuttaa lähettämänsä kutsut; järjestelmänvalvojat voivat peruuttaa minkä tahansa kutsun",
+      "a2": "Ylläpitäjät sekä asukkaat, joille ylläpitäjä on antanut siihen luvan\nLähetin pikakutsu on voimassa 15 minuutista 24 tuntiin\nAsukas voi perua lähettämänsä kutsut, ja ylläpitäjä voi perua minkä tahansa kutsun",
       "q3": "Pitääkö vieraan asentaa sovellus?",
-      "a3": "Kyllä. Vieraat asentavat WIFIGATE-sovelluksen, avaavat saamansa linkin ja avaavat sisäänkäynnin puhelimellaan saapuessaan.",
-      "q4": "Mitä järjestelmiä voin hallita?",
-      "a4": "Gate-, Dual Control- ja sähköiset rullaovijärjestelmät sekä niiden ryhmät. Sähköistä rullaovea ohjataan vain sovelluksella, oven vierestä.",
-      "q5": "Voinko hallinnoida useita rakennuksia tai asiakkaita?",
-      "a5": "Kyllä. Jokaisella alueella tai asiakkaalla voi olla oma organisaatio ja ylläpitäjä. Ensimmäiset 3 organisaatiota ovat ilmaisia, ja jokainen lisäorganisaatio maksaa $1 kuukaudessa.",
-      "q6": "Kuinka monta rakennusta organisaatiolla voi olla?",
-      "a6": "Organisaation rakennusten lukumäärää ei ole rajoitettu. Voit lisätä järjestelmiä milloin tahansa.",
-      "q7": "Mitä rakennuksen järjestelmänvalvojat voivat nähdä?",
-      "a7": "Organisaation järjestelmänvalvojat voivat hallita vain oman organisaationsa järjestelmiä.\n\nHe eivät näe muita organisaatioita, henkilökohtaisia järjestelmiäsi tai laskutustietojasi.",
-      "q8": "Mitä tapahtuu, jos sisäänkäynnillä ei ole nettiyhteyttä?",
-      "a8": "Avaaminen puhelimesta sisäänkäynnin yhteydessä toimii Bluetoothin kautta, eikä se ole riippuvainen internetyhteydestä, palvelusta tai tilauksesta.",
-      "q9": "Ovatko komennot turvallisia?",
-      "a9": "Tiedot ja komennot kulkevat salattujen yhteyksien kautta kojelaudan, palvelintemme ja ohjaimen välillä. Kirjaudu sisään kojelautaan Googlella tai Applella ja vahvistuskoodilla.",
-      "q10": "Miten kuukausimaksu lasketaan?",
-      "a10": "$1.90 kuukaudessa järjestelmää kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, jolloin se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edellisestä kuukaudesta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
-      "q11": "Onko vähimmäismaksu?",
-      "a11": "Kyllä. Aktiivisen tilauksen vähimmäishinta on $1.90 kuukaudessa, yhden järjestelmän hinta, vaikka järjestelmää ei olisikaan linkitetty. Itse WIFIGATE-ohjain ei koskaan tarvitse tilausta."
+      "a3": "Kyllä, WIFIGATE-sovellus. Vieras avaa saamansa linkin, ja kun hän saapuu paikalle, hän avaa sisäänkäynnin puhelimellaan.",
+      "q4": "Mitä järjestelmiä voi hallita?",
+      "a4": "Gate- ja Dual Control -järjestelmiä, sähköisiä rullaovia ja näistä koottuja ryhmiä. Sähköistä rullaovea ohjataan vain sovelluksella, rullaoven luona.",
+      "q5": "Voinko hallita useita rakennuksia tai asiakkaita?",
+      "a5": "Kyllä. Jokainen alue tai asiakas voi olla erillinen organisaatio, jolla on omat ylläpitäjänsä. 3 organisaatiota sisältyy maksutta, ja jokainen lisäorganisaatio maksaa $1 kuukaudessa.",
+      "q6": "Montako rakennusta organisaatiossa voi olla?",
+      "a6": "Rajaa ei ole. Organisaatiossa voi olla niin monta rakennusta kuin haluat, ja voit lisätä järjestelmiä milloin tahansa.",
+      "q7": "Mitä taloyhtiön hallitus näkee?",
+      "a7": "Organisaation ylläpitäjät hallitsevat vain oman organisaationsa järjestelmiä.\n\nHe eivät näe muita organisaatioita, yksityisiä järjestelmiäsi eivätkä laskutustietoja.",
+      "q8": "Mitä tapahtuu, kun sisäänkäynnillä ei ole nettiä?",
+      "a8": "Avaaminen puhelimella sisäänkäynnin luona toimii Bluetooth-yhteydellä, eikä se riipu netistä, palvelusta tai kuukausitilauksesta.",
+      "q9": "Ovatko komennot suojattuja?",
+      "a9": "Tiedot ja komennot kulkevat salatuissa yhteyksissä hallintapaneelin, palvelintemme ja ohjaimen välillä. Hallintapaneeliin kirjaudutaan Google- tai Apple-tilillä sekä vahvistuskoodilla.",
+      "q10": "Miten kuukausiveloitus lasketaan?",
+      "a10": "$1.90 kuukaudessa järjestelmää kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
+      "q11": "Onko käytössä vähimmäisveloitus?",
+      "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa eli yhden järjestelmän hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
     },
     "cta": {
-      "title": "Helpota asukkaidesi päivittäistä sisäänpääsyä",
-      "text": "Kerro meille kuinka monta rakennusta hallinnoit, niin autamme sinua pääsemään alkuun.",
+      "title": "Tarjoa asukkaillesi sujuva sisäänpääsy, jonka he huomaavat joka päivä",
+      "text": "Kerro, montako rakennusta hallitset, niin suunnittelemme aloituksen yhdessä kanssasi.",
       "button": "Ota yhteyttä"
     },
     "audience": {
-      "label": "Kenelle:",
-      "residential": "Asuinrakennukset",
+      "label": "Käyttökohteet:",
+      "residential": "Kerrostalot",
       "offices": "Toimistot",
-      "sports": "Urheilutilat",
-      "parking": "Pysäköintilaitokset"
+      "sports": "Liikuntapaikat",
+      "parking": "Pysäköintihallit"
     },
     "secure": {
       "eyebrow": "Tietoturva",
-      "title": "Laajaa hallintaa, turvallisesti",
+      "title": "Suurikin kokonaisuus turvallisesti hallinnassa",
       "subtitle": "Suunniteltu organisaatioille, jotka hallitsevat monia sisäänkäyntejä.",
       "i1t": "Salattu tiedonsiirto",
-      "i1x": "Komennot ja käyttöoikeudet kulkevat salatun yhteyden kautta, joka on suunniteltu suojaamaan kulkutietoja siirron aikana.",
-      "i2t": "Avaaminen paikan päällä toimii aina",
-      "i2x": "Avaaminen puhelimella sisäänkäynnin luona toimii paikallisesti myös ilman internetyhteyttä.",
+      "i1x": "Komennot ja käyttöoikeudet siirretään salatulla yhteydellä, jonka tarkoitus on suojata kulkutietoja siirron aikana.",
+      "i2t": "Avaaminen paikan päällä toimii edelleen",
+      "i2x": "Avaaminen puhelimella sisäänkäynnin luona toimii paikallisesti myös ilman nettiyhteyttä.",
       "i3t": "Roolit jokaiselle tiimille",
       "i3x": "Kunkin organisaation ylläpitäjät hallitsevat vain niitä järjestelmiä, joista he vastaavat."
     },
     "shop": {
       "title": "Kaikki alkaa WIFIGATE-ohjaimesta",
-      "text": "Jokainen hallintapaneelisi järjestelmä on sisäänkäynnille asennettu WIFIGATE-ohjain. Valitse verkkokaupasta porttiisi, oveesi tai rullaoveesi sopiva ohjain.",
-      "button": "Siirry verkkokauppaan"
+      "text": "Jokainen hallintapaneelin järjestelmä on sisäänkäynnille asennettu WIFIGATE-ohjain. Valitse kaupasta ohjain, joka sopii porttiisi, oveesi tai rullaoveesi.",
+      "button": "Siirry kauppaan"
     }
   }
 };

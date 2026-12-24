@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Video erneut abspielen","mute":"Video stumm schalten","unmute":"Stummschaltung des Videos aufheben","pause":"Video anhalten","play":"Video abspielen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Video erneut abspielen","mute":"Video stumm schalten","unmute":"Ton des Videos einschalten","pause":"Video anhalten","play":"Video abspielen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "WIFIGATE ist eine smarte Zutrittskontrolle, mit der Sie Tore, Türen, Parkplätze, Rollläden und Garagen per Smartphone öffnen. Sicher, verschlüsselt, bequem und ohne Monatsabo.",
-      "slogan": "Eine App. Alle Ihre Eingänge. Sicher, verschlüsselt und schützt Ihre Privatsphäre."
+      "slogan": "Eine App. Alle Ihre Eingänge. Sicher und verschlüsselt, zum Schutz Ihrer Privatsphäre."
     },
     {
       "@type": "WebSite",
@@ -332,10 +332,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Was ist ein WiFi-Zutrittskontrollsystem für Tore?",
+          "name": "Was ist WIFIGATE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ein WiFi-Zutrittskontrollsystem für Tore ermöglicht berechtigten Personen, Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone zu öffnen. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform."
+            "text": "Mit WIFIGATE öffnen berechtigte Nutzer Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform."
           }
         },
         {
@@ -343,7 +343,7 @@
           "name": "Benötigt WIFIGATE eine SIM-Karte oder einen externen WiFi-Router?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. WIFIGATE kommuniziert direkt mit dem installierten Gerät. Daher sind am Eingang keine SIM-Karte, kein Internettarif und kein externer WiFi-Router erforderlich. Ausgenommen ist der Tarif WIFIGATE Manager, der WLAN benötigt."
+            "text": "Nein. Ihr Smartphone verbindet sich direkt mit dem Controller. Am Eingang sind daher keine SIM-Karte, kein Datentarif und kein WiFi-Router nötig. Ausgenommen ist WIFIGATE Manager: Dafür ist eine WiFi-Verbindung erforderlich."
           }
         },
         {
@@ -356,10 +356,10 @@
         },
         {
           "@type": "Question",
-          "name": "Kann WIFIGATE zeitlich begrenzten Gastzugang bieten?",
+          "name": "Lässt sich mit WIFIGATE ein zeitlich begrenzter Gastzugang einrichten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Sie können eine sichere Einladung versenden, die nur an den von Ihnen gewählten Tagen und Uhrzeiten gilt. Das eignet sich für Privathäuser, Büros, Hotels, Airbnb-Unterkünfte und andere verwaltete Eingänge."
+            "text": "Ja. Sie können eine sichere Einladung versenden, die nur an den Tagen und zu den Uhrzeiten gilt, die Sie festlegen. Das eignet sich für Privathäuser, Büros, Hotels, Airbnb-Unterkünfte und andere verwaltete Eingänge."
           }
         }
       ]
@@ -478,7 +478,7 @@
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Stummschaltung des Videos aufheben" title="Stummschaltung des Videos aufheben" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Ton des Videos einschalten" title="Ton des Videos einschalten" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
@@ -492,7 +492,7 @@
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">Eine App.</span> <span class="hero__title-line">Alle Ihre Eingänge.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE ist ein smartes Zutrittssystem, mit dem Sie Tore, Türen, elektrische Rollläden und Parkplatzschranken über Ihr Smartphone und einen dedizierten Controller öffnen und verwalten können.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE ist ein smartes Steuerungssystem, mit dem Sie Tore, Türen, elektrische Rollläden, Parkschranken und mehr direkt vom Smartphone aus öffnen und verwalten.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">So funktioniert's</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Mit unserem Team sprechen</a>
@@ -504,25 +504,25 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Was ist WIFIGATE?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Zutritt ohne die üblichen Hürden.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">WIFIGATE ist ein verschlüsseltes Zutrittskontrollsystem, das WiFi und Bluetooth kombiniert, um Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone zu öffnen. Es vereint den täglichen Zutritt und den Gastzugang auf einer sicheren Plattform.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Einfacher Zutritt an jedem Eingang.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Öffnen Sie jeden Eingang direkt mit dem Smartphone: Tore, Türen, Parkschranken, Garagentore, elektrische Rollläden und mehr. WIFIGATE kombiniert WiFi und Bluetooth, kommuniziert verschlüsselt und bündelt den Zutritt für Sie und Ihre Gäste auf einer Plattform.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Keine SIM-Karte, kein Router</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">WIFIGATE kommuniziert direkt mit dem installierten Gerät. Am Eingang sind daher keine SIM-Karte, kein Internettarif und kein externer WiFi-Router erforderlich.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Ausgenommen ist der Tarif WIFIGATE Manager, der WLAN benötigt.</p>
-          <a class="feature-card__more" href="/de/no-sim-no-router/" aria-label="Keine SIM-Karte, kein Router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Keine SIM-Karte, kein externer Router</h3>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">Ihr Smartphone verbindet sich direkt mit dem Controller. Am Eingang sind daher keine SIM-Karte, kein Datentarif und kein WiFi-Router nötig.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* Ausgenommen ist WIFIGATE Manager: Dafür ist eine WiFi-Verbindung erforderlich.</p>
+          <a class="feature-card__more" href="/de/no-sim-no-router/" aria-label="Keine SIM-Karte, kein externer Router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Stabilität</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Dank der direkten Verbindung zum Gerät reagiert das System sofort und jedes Mal gleich schnell, ohne Verzögerung durch entfernte Server und unabhängig von Netzauslastung oder schlechtem Empfang.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Sie tippen auf Öffnen, und das System reagiert sofort. Ohne Verzögerung durch entfernte Server und unabhängig von Netzauslastung oder Empfang.</p>
           <a class="feature-card__more" href="/de/stability/" aria-label="Stabilität"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
@@ -530,7 +530,7 @@
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Schnelle Gasteinladung</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Senden Sie einem Kurier oder Gast in Sekunden eine sichere Zutrittseinladung mit Anfahrtsbeschreibung. So kommen Besucher ohne Anrufe, geteilte Handsender oder lästiges Abstimmen hinein.</p>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Laden Sie Gäste per Fingertipp ein. Ihr Gast oder Kurier erhält eine sichere Zutrittseinladung mit Anfahrtsbeschreibung und kommt ohne Wartezeit hinein.</p>
           <a class="feature-card__more" href="/de/quick-guest-invite/" aria-label="Schnelle Gasteinladung"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
@@ -538,7 +538,7 @@
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Zutrittshistorie</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Sehen Sie die letzten Zutritte ein und behalten Sie jederzeit im Blick, wie das Tor genutzt wird und wer hereingekommen ist.</p>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Sie sehen die letzten Öffnungen: wer geöffnet hat, wann und mit welchem Gerät.</p>
           <a class="feature-card__more" href="/de/access-history/" aria-label="Zutrittshistorie"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
@@ -546,7 +546,7 @@
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Automatisches Öffnen</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Berechtigte Nutzer können das Tor bei ihrer Ankunft automatisch öffnen lassen, für einen reibungslosen, komfortablen Zutritt ganz ohne Handgriff.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Auf Wunsch öffnet sich der Eingang für berechtigte Nutzer bei der Ankunft automatisch, für einen reibungslosen, komfortablen Zutritt ganz ohne Handgriff.</p>
           <a class="feature-card__more" href="/de/auto-open/" aria-label="Automatisches Öffnen"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -562,7 +562,7 @@
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Funk-Handsender digital einlernen</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Lernen Sie Funk-Handsender digital über die Plattform ein und verwalten Sie sie dort, statt sie umständlich von Hand zu programmieren.</p>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Richten Sie den Handsender per Fingertipp direkt in der App ein.</p>
           <a class="feature-card__more" href="/de/rf-remote-pairing/" aria-label="Funk-Handsender digital einlernen"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
@@ -586,18 +586,18 @@
     </section><section id="private-access" class="security-statement security-statement--media" aria-labelledby="private-access-title">
       <div class="container security-statement__inner js-reveal">
         <p class="security-statement__eyebrow" dir="ltr">Privater Zutritt</p>
-        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Gebäude und Privathäuser sind keine öffentlichen Räume.</h2>
+        <h2 class="security-statement__title" id="private-access-title" dir="ltr">Wohngebäude und Privathäuser sind kein öffentlicher Raum.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Schluss mit dauerhaften Türcodes. Senden Sie per Fingertipp eine zeitlich begrenzte Zutrittsberechtigung samt Anfahrtsbeschreibung. Das senkt das Risiko unbefugter Zutritte und Diebstähle.</p>
+          <p dir="ltr">Statt einen dauerhaften Türcode weiterzugeben, senden Sie mit WIFIGATE per Fingertipp eine zeitlich begrenzte Zutrittsberechtigung samt Anfahrtsbeschreibung. So verringern Sie unbefugten Zutritt und das Diebstahlrisiko.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Ein Kurier folgt einer blau gepunkteten Route zum Eingang eines Wohnhauses, während ein Bewohner die WIFIGATE-App mit einem zeitlich begrenzten Gastzugang in der Hand hält." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Ein Kurier folgt einer blau gestrichelten Route zum Eingang eines Wohnhauses, während ein Bewohner sein Smartphone in der Hand hält, auf dem die WIFIGATE-App einen zeitlich begrenzten Gastzugang anzeigt." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Für jeden Eingang entwickelt</p>
+          <p class="section__eyebrow" dir="ltr">Passend für jeden Eingang</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Ein System.<br>Für jeden Zugang.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Öffnen Sie die App, geben Sie den Personen Zutritt, die ihn benötigen, und legen Sie fest, wann er endet.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">WIFIGATE eignet sich für die unterschiedlichsten Orte und Einsatzzwecke.</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Lokal oder in der Cloud.<br>Sie haben die Wahl.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE funktioniert lokal, direkt aus der App und ohne Cloud-Dienste. Abonnements ergänzen Cloud-Erweiterungen für Unternehmen, die mehr brauchen. Sie entscheiden, ganz nach Bedarf.</p>
+          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE funktioniert lokal, direkt über die App und ohne Cloud-Dienste. Die Abo-Tarife bringen zusätzliche Cloud-Funktionen für Unternehmen, die mehr brauchen.<br>Sie entscheiden, ganz nach Bedarf.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -662,7 +662,7 @@
           <header class="section__header js-reveal">
             <p class="section__eyebrow" dir="ltr">Videoanleitungen</p>
             <h2 class="section__title" id="tutorials-title" data-i18n="tutorials.title" dir="ltr">Von Anfang an unkompliziert.</h2>
-            <p class="section__subtitle" dir="ltr">Klare Anleitungen für Installation, täglichen Zutritt und erweiterte Konfiguration.</p>
+            <p class="section__subtitle" dir="ltr">Klare Anleitungen für die Installation, den täglichen Gebrauch und erweiterte Einstellungen.</p>
           </header>
           <div class="tutorials-grid js-reveal">
             <article class="tutorial-card">
@@ -677,7 +677,7 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Zutrittshistorie ansehen</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Zutrittsprotokoll ansehen</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Demnächst verfügbar</p>
             </article>
             <article class="tutorial-card">
@@ -701,44 +701,43 @@
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Ein Fingertipp. Alles, was Ihre Gäste brauchen.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Nie wieder den Weg erklären.
-Eine Einladung mit allen Details.</h2>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Eine Einladung mit allen Details.
+So müssen Sie den Weg nicht jedes Mal neu erklären.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Mit WIFIGATE teilen Sie Anfahrtsbeschreibung, Adresse, Etage,
-Wohnungsnummer, weitere Details und den zeitlich begrenzten Zutritt mit einem Fingertipp.</p>
+          <p dir="ltr">Mit WIFIGATE erhalten Ihre Gäste alles in einer Einladung: Anfahrtsbeschreibung, Adresse, Etage, Wohnungsnummer, weitere Details und eine zeitlich begrenzte Zutrittsberechtigung.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Eine blau gepunktete Route führt von der Straße zu einer Standortmarkierung am Eingang eines Wohnhauses." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Eine blau gestrichelte Route führt von der Straße zu einer Standortmarkierung am Eingang eines Wohnhauses." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">WiFi-Zutrittskontrolle erklärt</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">WiFi-Zutritt für Tore,<br>verständlich erklärt.</h2>
+          <p class="section__eyebrow" dir="ltr">Alles, was Sie über WIFIGATE wissen müssen</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Fragen und Antworten</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">Was ist ein WiFi-Zutrittskontrollsystem für Tore?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ein WiFi-Zutrittskontrollsystem für Tore ermöglicht berechtigten Personen, Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone zu öffnen. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform.</p></div>
+            <summary dir="ltr">Was ist WIFIGATE?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Mit WIFIGATE öffnen berechtigte Nutzer Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Benötigt WIFIGATE eine SIM-Karte oder einen externen WiFi-Router?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nein. WIFIGATE kommuniziert direkt mit dem installierten Gerät. Daher sind am Eingang keine SIM-Karte, kein Internettarif und kein externer WiFi-Router erforderlich.</p><p class="seo-faq__note" dir="ltr">* Ausgenommen ist der Tarif WIFIGATE Manager, der WLAN benötigt.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Nein. Ihr Smartphone verbindet sich direkt mit dem Controller. Am Eingang sind daher keine SIM-Karte, kein Datentarif und kein WiFi-Router nötig.</p><p class="seo-faq__note" dir="ltr">* Ausgenommen ist WIFIGATE Manager: Dafür ist eine WiFi-Verbindung erforderlich.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Erfordert WIFIGATE ein monatliches Abonnement?</summary>
             <div class="seo-faq__answer"><p dir="ltr">Nein. Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren. Einzige Ausnahme sind die Tarife von WIFIGATE For Business, die ein Abonnement erfordern.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">Kann WIFIGATE zeitlich begrenzten Gastzugang bieten?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ja. Sie können eine sichere Einladung versenden, die nur an den von Ihnen gewählten Tagen und Uhrzeiten gilt. Das eignet sich für Privathäuser, Büros, Hotels, Airbnb-Unterkünfte und andere verwaltete Eingänge.</p></div>
+            <summary dir="ltr">Lässt sich mit WIFIGATE ein zeitlich begrenzter Gastzugang einrichten?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Ja. Sie können eine sichere Einladung versenden, die nur an den Tagen und zu den Uhrzeiten gilt, die Sie festlegen. Das eignet sich für Privathäuser, Büros, Hotels, Airbnb-Unterkünfte und andere verwaltete Eingänge.</p></div>
           </details>
         </div>
       </div>
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Warum WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Globale IoT-Erfahrung für jeden Eingang.</h2>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Weltweite IoT-Erfahrung<br>für jeden Eingang.</h2>
         <div class="security-statement__copy"><p dir="ltr">Unser Team verfügt über umfassende Erfahrung in der Entwicklung und weltweiten Einführung von IoT-Systemen. Dieses Know-how nutzen wir, damit WIFIGATE sicher, zuverlässig und einfach zu installieren, zu verwalten und zu nutzen ist.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
@@ -778,15 +777,14 @@ Wohnungsnummer, weitere Details und den zeitlich begrenzten Zutritt mit einem Fi
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="WIFIGATE-Systemübersicht: das Gerät, die mobile App und die Steuerplatine mit Anschlussklemmen, USB Type-C und 12-24-V-Eingang, Wi-Fi 6, Bluetooth LE und einem 433,92-MHz-Empfänger, dazu die Plattformfunktionen: unbegrenzte Gasteinladungen, eine API für automatisierte Gasteinladungen, keine SIM-Karte und kein Router, Stabilität, schnelle Gasteinladung, Zutrittshistorie, automatisches Öffnen, bis zu 50 Ereignisse, digitales Einlernen von Funk-Handsendern, Sicherheit und Datenschutz sowie keine Abogebühren." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="WIFIGATE-Systemübersicht: das Gerät, die mobile App und die Steuerplatine mit Schraubklemmen, USB Type-C und 12-24-V-Eingang, Wi-Fi 6, Bluetooth LE und einem Empfänger für 433.92MHz, dazu die Plattformfunktionen: unbegrenzte Gasteinladungen, eine API für automatisierte Gasteinladungen, keine SIM-Karte und kein Router, Stabilität, schnelle Gasteinladung, Zutrittshistorie, automatisches Öffnen, bis zu 50 Ereignisse, digitales Einlernen von Funk-Handsendern, Sicherheit und Datenschutz sowie keine Abogebühren." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
           <p class="section__eyebrow" dir="ltr">Lassen Sie uns sprechen</p>
           <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Damit jede Ankunft leichter wird.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Sagen Sie uns, was Sie öffnen möchten: ein Tor, eine Tür, einen elektrischen Rollladen …
-Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
@@ -800,7 +798,7 @@ Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="5"></rect><path d="m10 19 22 17 22-17M10 47l14-13m30 13L40 34"></path></svg></div>
             <h3 class="contact-option-card__title" data-i18n="contact.supportTitle" dir="ltr">Produktsupport</h3>
-            <p class="contact-option-card__text" data-i18n="contact.supportText" dir="ltr">Erhalten Sie praktische Hilfe von einem Team, das das Produkt kennt und Ihre Installation versteht.</p>
+            <p class="contact-option-card__text" data-i18n="contact.supportText" dir="ltr">Sie bekommen praktische Hilfe von einem Team, das unser Produkt kennt und Ihre Installation versteht.</p>
             <a class="contact-option-card__email" href="mailto:support@wifigate.io"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
               support@wifigate.io
             </a>
@@ -812,7 +810,7 @@ Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
             <p class="contact-option-card__text" data-i18n="contact.interestText" dir="ltr">Sprechen Sie mit uns über Ihre Immobilie, die Preise und die passende Lösung für Ihre Anforderungen.</p>
             <a class="contact-option-card__button contact-option-card__button--primary" href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer">
               <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 2.3A7.9 7.9 0 0 0 .1 7.9c0 1.4.4 2.8 1.1 4L0 16l4.2-1.1a7.9 7.9 0 0 0 3.8 1h.1a7.9 7.9 0 0 0 5.5-13.6ZM8 14.5a6.6 6.6 0 0 1-3.4-.9l-.2-.1-2.5.6.7-2.4-.2-.3A6.6 6.6 0 0 1 8 1.3a6.6 6.6 0 0 1 0 13.2Zm3.6-4.9c-.2-.1-1.2-.6-1.4-.6-.2-.1-.3-.1-.4.1-.1.2-.5.6-.6.8-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.6-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.3c.1-.1.1-.2.2-.3.1-.1 0-.2 0-.3-.1-.1-.5-1.1-.6-1.5-.2-.4-.3-.3-.4-.3h-.4c-.1 0-.3.1-.5.2-.2.2-.7.7-.7 1.7s.7 1.9.8 2c.1.1 1.4 2.1 3.4 3 .5.2.8.3 1.1.4.5.2.9.1 1.2.1.4-.1 1.2-.5 1.3-.9.2-.5.2-.9.1-.9 0-.1-.2-.2-.4-.3Z"></path></svg>
-              <span data-i18n="contact.whatsappButton" dir="ltr">Auf WhatsApp schreiben</span>
+              <span data-i18n="contact.whatsappButton" dir="ltr">Per WhatsApp schreiben</span>
             </a>
           </article>
         </div>
@@ -826,7 +824,7 @@ Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Eine App. Alle Ihre Eingänge.<br>Sicher, verschlüsselt und schützt Ihre Privatsphäre.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Eine App. Alle Ihre Eingänge.<br>Sicher und verschlüsselt, zum Schutz Ihrer Privatsphäre.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
@@ -993,4 +991,4 @@ Unser Team hilft Ihnen, die passende Lösung zu finden.</p>
   </div>
 
 
-<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"de":{"title":"Datenschutz- und Cookie-Einstellungen","description":"Wir verwenden notwendige Cookies für den Betrieb der Website. Mit Ihrer Einwilligung nutzen wir außerdem Google Analytics, um zu verstehen, wie die Website genutzt wird, und sie zu verbessern. Sie können Ihre Auswahl jederzeit ändern.","privacy":"Datenschutzerklärung","cookies":"Cookie-Richtlinie","settings":"Einstellungen","accept":"Alle akzeptieren","reject":"Alle ablehnen","save":"Auswahl speichern","necessary":"Notwendige Cookies","necessaryHelp":"Werden benötigt, damit die Website funktioniert und Ihre Einstellungen gespeichert werden. Immer aktiv.","alwaysOn":"Immer aktiv","analytics":"Analyse-Cookies","analyticsHelp":"Google Analytics misst die Website-Nutzung nur, wenn Sie dies zulassen.","reopen":"Cookie-Einstellungen","close":"Einstellungen schließen","banner":"Wir verwenden Cookies, um den Website-Verkehr mit Google Analytics zu analysieren. Die Messung erfolgt nur mit Ihrer Einwilligung. Weitere Informationen:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"de":{"title":"Datenschutz- und Cookie-Einstellungen","description":"Wir verwenden notwendige Cookies für den Betrieb der Website. Mit Ihrer Einwilligung nutzen wir außerdem Google Analytics, um zu verstehen, wie die Website genutzt wird, und sie zu verbessern. Sie können Ihre Auswahl jederzeit ändern.","privacy":"Datenschutzerklärung","cookies":"Cookie-Richtlinie","settings":"Einstellungen","accept":"Alle akzeptieren","reject":"Alle ablehnen","save":"Auswahl speichern","necessary":"Notwendige Cookies","necessaryHelp":"Werden benötigt, damit die Website funktioniert und Ihre Einstellungen gespeichert werden. Immer aktiv.","alwaysOn":"Immer aktiv","analytics":"Analyse-Cookies","analyticsHelp":"Google Analytics misst die Website-Nutzung nur, wenn Sie dies zulassen.","reopen":"Cookie-Einstellungen","close":"Einstellungen schließen","banner":"Wir verwenden Cookies, um die Zugriffe auf unsere Website mit Google Analytics zu analysieren. Die Messung erfolgt nur mit Ihrer Einwilligung. Weitere Informationen:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

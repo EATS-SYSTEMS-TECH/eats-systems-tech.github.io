@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Video opnieuw afspelen","mute":"Video dempen","unmute":"Dempen van video opheffen","pause":"Video pauzeren","play":"Video afspelen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Video opnieuw afspelen","mute":"Geluid van de video uitzetten","unmute":"Geluid van de video aanzetten","pause":"Video pauzeren","play":"Video afspelen"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "WIFIGATE is een slim toegangscontrolesysteem om poorten, deuren, parkeerplaatsen, rolluiken en garages met je telefoon te openen. Veilig, versleuteld en handig, zonder maandabonnement.",
-      "slogan": "Eén app. Al je ingangen. Veilig, versleuteld en beschermt je privacy."
+      "slogan": "Eén app. Al je ingangen. Veilig en versleuteld. Je privacy is beschermd."
     },
     {
       "@type": "WebSite",
@@ -332,10 +332,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Wat is een WiFi-toegangscontrolesysteem voor poorten?",
+          "name": "Wat is het WIFIGATE-systeem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Met een WiFi-toegangscontrolesysteem voor poorten openen bevoegde gebruikers poorten, deuren, slagbomen, garagedeuren en elektrische rolluiken met hun telefoon. WIFIGATE brengt al deze ingangen samen op één beveiligd platform."
+            "text": "Met WIFIGATE openen bevoegde gebruikers poorten, deuren, slagbomen, garagedeuren en elektrische rolluiken met hun telefoon. WIFIGATE brengt al deze ingangen samen op één beveiligd platform."
           }
         },
         {
@@ -343,23 +343,23 @@
           "name": "Heeft WIFIGATE een simkaart of externe WiFi-router nodig?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee. WIFIGATE communiceert rechtstreeks met het geïnstalleerde apparaat. Bij de ingang zijn dus geen simkaart, internetabonnement of externe WiFi-router nodig. Behalve het WIFIGATE Manager-plan, dat wifi nodig heeft."
+            "text": "Nee. Je telefoon maakt rechtstreeks verbinding met de controller. Bij de ingang heb je dus geen simkaart, databundel of WiFi-router nodig. Alleen voor WIFIGATE Manager is een WiFi-verbinding nodig."
           }
         },
         {
           "@type": "Question",
-          "name": "Vereist WIFIGATE een maandabonnement?",
+          "name": "Heb ik voor WIFIGATE een maandabonnement nodig?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De WIFIGATE For Business-plannen zijn de enige uitzondering en vereisen een abonnement."
+            "text": "Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De enige uitzondering zijn de WIFIGATE For Business-plannen: daarvoor is een abonnement nodig."
           }
         },
         {
           "@type": "Question",
-          "name": "Kan WIFIGATE tijdelijke gasttoegang bieden?",
+          "name": "Kan ik gasten met WIFIGATE tijdelijk toegang geven?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Je kunt een beveiligde uitnodiging versturen die beperkt is tot de data en tijden die je kiest. Dat is geschikt voor woningen, kantoren, hotels, Airbnb-accommodaties en andere beheerde ingangen."
+            "text": "Ja. Je kunt een beveiligde uitnodiging sturen die alleen geldt op de data en tijden die je kiest. Dat is geschikt voor woningen, kantoren, hotels, Airbnb-accommodaties en andere beheerde ingangen."
           }
         }
       ]
@@ -478,7 +478,7 @@
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Dempen van video opheffen" title="Dempen van video opheffen" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="Geluid van de video aanzetten" title="Geluid van de video aanzetten" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
@@ -492,7 +492,7 @@
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">Eén app.</span> <span class="hero__title-line">Al je ingangen.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE is een slim toegangssysteem waarmee u met een speciale controller poorten, deuren, elektrische rolluiken en slagbomen vanaf uw telefoon kunt openen en beheren.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">WIFIGATE is een slim toegangssysteem waarmee je poorten, deuren, elektrische rolluiken, slagbomen en meer rechtstreeks vanaf je telefoon opent en beheert.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">Hoe het werkt</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Praat met ons team</a>
@@ -504,25 +504,25 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Wat is WIFIGATE?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Toegang zonder het gebruikelijke gedoe.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">WIFIGATE is een versleuteld toegangscontrolesysteem dat WiFi en Bluetooth combineert om poorten, deuren, slagbomen, garagedeuren en elektrische rolluiken met je telefoon te openen. Het brengt dagelijkse toegang en gasttoegang samen op één beveiligd platform.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Eenvoudige toegang bij elke ingang.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Open elke ingang rechtstreeks met je telefoon: poorten, deuren, slagbomen, garagedeuren, elektrische rolluiken en meer. WIFIGATE combineert WiFi en Bluetooth met versleutelde communicatie en brengt de toegang voor jou en je gasten samen op één platform.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Geen simkaart, geen router</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">WIFIGATE communiceert rechtstreeks met het geïnstalleerde apparaat. Bij de ingang zijn dus geen simkaart, internetabonnement of externe WiFi-router nodig.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Behalve het WIFIGATE Manager-plan, dat wifi nodig heeft.</p>
-          <a class="feature-card__more" href="/nl/no-sim-no-router/" aria-label="Geen simkaart, geen router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Geen simkaart, geen externe router</h3>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">Je telefoon maakt rechtstreeks verbinding met de controller. Bij de ingang heb je dus geen simkaart, databundel of WiFi-router nodig.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* Alleen voor WIFIGATE Manager is een WiFi-verbinding nodig.</p>
+          <a class="feature-card__more" href="/nl/no-sim-no-router/" aria-label="Geen simkaart, geen externe router"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Stabiliteit</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Dankzij de directe verbinding met het apparaat reageert het systeem meteen en elke keer even snel, zonder vertraging door een externe server en los van netwerkdrukte of slechte ontvangst.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Je tikt en de reactie volgt meteen, zonder vertraging door een externe server en ongeacht drukte op het netwerk of slecht bereik.</p>
           <a class="feature-card__more" href="/nl/stability/" aria-label="Stabiliteit"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
@@ -530,7 +530,7 @@
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Snelle gastuitnodiging</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Stuur een koerier of gast binnen enkele seconden een beveiligde toegangsuitnodiging met routebeschrijving. Zo komen bezoekers binnen zonder telefoontjes, gedeelde afstandsbedieningen of heen-en-weer geregel.</p>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Nodig een gast uit met één tik. Je gast of bezorger krijgt een beveiligde toegangsuitnodiging met routebeschrijving en kan zonder wachten naar binnen.</p>
           <a class="feature-card__more" href="/nl/quick-guest-invite/" aria-label="Snelle gastuitnodiging"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
@@ -538,7 +538,7 @@
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Toegangsgeschiedenis</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Bekijk de recente toegangsactiviteit en krijg helder inzicht in het gebruik van de poort en wie er binnenkwam.</p>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Bekijk de laatste keren dat er is geopend: door wie, wanneer en met welk apparaat.</p>
           <a class="feature-card__more" href="/nl/access-history/" aria-label="Toegangsgeschiedenis"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
@@ -546,7 +546,7 @@
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Automatisch openen</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Laat bevoegde gebruikers de poort bij aankomst automatisch openen, voor soepele, comfortabele en handsfree toegang.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Laat bevoegde gebruikers automatisch openen zodra ze aankomen. Zo komen ze soepel en gemakkelijk binnen, zonder iets aan te raken.</p>
           <a class="feature-card__more" href="/nl/auto-open/" aria-label="Automatisch openen"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -554,16 +554,16 @@
               <img src="../assets/wifigate_features/up_to_50_events.svg?v=20260707t" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.upTo50Events.title" dir="ltr">Tot 50 geplande acties</h3>
-            <p class="feature-card__text" data-i18n="features.items.upTo50Events.text" dir="ltr">Maak terugkerende schema's en automatische acties rechtstreeks in het systeem aan, afgestemd op hoe je locatie werkt.</p>
+            <p class="feature-card__text" data-i18n="features.items.upTo50Events.text" dir="ltr">Maak terugkerende schema's en automatische acties rechtstreeks in het systeem aan, afgestemd op de dagelijkse gang van zaken op je locatie.</p>
           <a class="feature-card__more" href="/nl/scheduled-events/" aria-label="Tot 50 geplande acties"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--rf-remote-learning js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">RF-afstandsbedieningen digitaal inleren</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Leer RF-afstandsbedieningen digitaal in en beheer ze via het platform, zonder omslachtig handmatig programmeren.</p>
-          <a class="feature-card__more" href="/nl/rf-remote-pairing/" aria-label="RF-afstandsbedieningen digitaal inleren"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Afstandsbediening digitaal inleren</h3>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Stel de afstandsbediening met één tik in, rechtstreeks vanuit de app.</p>
+          <a class="feature-card__more" href="/nl/rf-remote-pairing/" aria-label="Afstandsbediening digitaal inleren"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
             <figure class="feature-card__media">
@@ -579,7 +579,7 @@
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.noSubscriptionFees.title" dir="ltr">Geen abonnementskosten</h3>
             <p class="feature-card__text" data-i18n="features.items.noSubscriptionFees.text" dir="ltr">Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten.</p>
-            <p class="feature-card__note" id="subscription-note" dir="ltr">* Behalve de WIFIGATE For Business-plannen.</p>
+            <p class="feature-card__note" id="subscription-note" dir="ltr">* Behalve bij de WIFIGATE For Business-plannen.</p>
           <a class="feature-card__more" href="/nl/no-subscription-fees/" aria-label="Geen abonnementskosten"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
         </div>
       </div>
@@ -588,21 +588,21 @@
         <p class="security-statement__eyebrow" dir="ltr">Privétoegang</p>
         <h2 class="security-statement__title" id="private-access-title" dir="ltr">Gebouwen en particuliere woningen zijn geen openbare ruimtes.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Stop met het delen van vaste deurcodes. Stuur met één tik een tijdgebonden toegangsrecht met routebeschrijving en verklein zo de kans op onbevoegde toegang en diefstal.</p>
+          <p dir="ltr">Deel geen vaste intercomcode meer. Met WIFIGATE geef je met één tik tijdelijke toegang, inclusief routebeschrijving. Zo verklein je de kans op onbevoegde toegang en diefstal.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Een koerier volgt een blauwe stippellijnroute naar de ingang van een appartementencomplex terwijl een bewoner de WIFIGATE-app vasthoudt met tijdgebonden gasttoegang." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Een bezorger volgt een blauwe stippellijn naar de ingang van een appartementencomplex, terwijl een bewoner de WIFIGATE-app vasthoudt met daarop de tijdelijke toegang voor een gast." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Ontwikkeld voor elke ingang</p>
+          <p class="section__eyebrow" dir="ltr">Past bij elke ingang</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Eén systeem.<br>Elke ingang.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Open de app, geef toegang aan wie die nodig heeft en bepaal zelf wanneer die verloopt.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">WIFIGATE is geschikt voor uiteenlopende locaties en toepassingen.</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
             <div class="where-media">
-              <img src="../assets/img/wifigate-product-v3.webp" alt="De WIFIGATE-app op een telefoon met de poort thuis, de werkplek en een tijdgebonden gastpas" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
+              <img src="../assets/img/wifigate-product-v3.webp" alt="De WIFIGATE-app op een telefoon met de poort thuis, de werkplek en tijdelijke toegang voor een gast" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
             </div>
             <div class="where-copy">
               <ul class="where-list">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Lokaal of in de cloud.<br>Jij kiest.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE werkt lokaal, rechtstreeks vanuit de app en zonder clouddiensten. Abonnementen voegen cloudextensies toe voor bedrijven die meer nodig hebben. Jij kiest, afhankelijk van wat je nodig hebt.</p>
+          <p class="guest-invites__subtitle" dir="ltr">WIFIGATE werkt lokaal, rechtstreeks vanuit de app en zonder clouddiensten. Voor bedrijven die meer nodig hebben, zijn er abonnementen met uitbreidingen in de cloud.<br>Jij kiest wat bij je past.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -643,7 +643,7 @@
             <h3 class="business-plan__name" dir="ltr">WIFIGATE Manager</h3>
             <p class="business-plan__tagline" dir="ltr">Al je systemen, waar ter wereld je ook bent.</p>
             <p class="business-plan__text" dir="ltr">Alle controllers, gebruikers en toegangsrechten van je organisatie in één dashboard in je browser.</p>
-            <ul class="business-plan__audiences" aria-label="Ontworpen voor" dir="ltr"><li>Woongebouwen</li>
+            <ul class="business-plan__audiences" aria-label="Bedoeld voor" dir="ltr"><li>Woongebouwen</li>
 <li>Kantoren</li>
 <li>Sportaccommodaties</li>
 <li>Parkeergarages</li>
@@ -662,7 +662,7 @@
           <header class="section__header js-reveal">
             <p class="section__eyebrow" dir="ltr">Instructievideo's</p>
             <h2 class="section__title" id="tutorials-title" data-i18n="tutorials.title" dir="ltr">Vanaf dag één eenvoudig.</h2>
-            <p class="section__subtitle" dir="ltr">Duidelijke begeleiding voor installatie, dagelijkse toegang en geavanceerde configuratie.</p>
+            <p class="section__subtitle" dir="ltr">Duidelijke uitleg over de installatie, het dagelijks gebruik en geavanceerde instellingen.</p>
           </header>
           <div class="tutorials-grid js-reveal">
             <article class="tutorial-card">
@@ -677,7 +677,7 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">De toegangsgeschiedenis bekijken</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Het toegangslogboek bekijken</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Binnenkort beschikbaar</p>
             </article>
             <article class="tutorial-card">
@@ -701,45 +701,44 @@
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Eén tik. Alles wat je gasten nodig hebben.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Nooit meer de weg uitleggen.
-Eén uitnodiging met alle details.</h2>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Eén uitnodiging met alle details.
+Je hoeft niet telkens opnieuw de weg uit te leggen.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Met WIFIGATE deel je met één tik de routebeschrijving, het adres, de verdieping,
-het appartementnummer, extra details en het tijdgebonden toegangsrecht.</p>
+          <p dir="ltr">Met WIFIGATE krijgen je gasten in één uitnodiging de routebeschrijving, het adres, de verdieping, het appartementnummer, extra informatie en tijdelijke toegang.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Een blauwe stippellijnroute loopt van de straat naar een locatiemarkering bij de ingang van een appartementencomplex." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Een blauwe stippellijn loopt van de straat naar een locatiepin bij de ingang van een appartementencomplex." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Alles over de WiFi-poort</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Toegang via een WiFi-poort,<br>zonder vraagtekens.</h2>
+          <p class="section__eyebrow" dir="ltr">Alles wat je moet weten over WIFIGATE</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Vragen en antwoorden</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">Wat is een WiFi-toegangscontrolesysteem voor poorten?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Met een WiFi-toegangscontrolesysteem voor poorten openen bevoegde gebruikers poorten, deuren, slagbomen, garagedeuren en elektrische rolluiken met hun telefoon. WIFIGATE brengt al deze ingangen samen op één beveiligd platform.</p></div>
+            <summary dir="ltr">Wat is het WIFIGATE-systeem?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Met WIFIGATE openen bevoegde gebruikers poorten, deuren, slagbomen, garagedeuren en elektrische rolluiken met hun telefoon. WIFIGATE brengt al deze ingangen samen op één beveiligd platform.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">Heeft WIFIGATE een simkaart of externe WiFi-router nodig?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nee. WIFIGATE communiceert rechtstreeks met het geïnstalleerde apparaat. Bij de ingang zijn dus geen simkaart, internetabonnement of externe WiFi-router nodig.</p><p class="seo-faq__note" dir="ltr">* Behalve het WIFIGATE Manager-plan, dat wifi nodig heeft.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Nee. Je telefoon maakt rechtstreeks verbinding met de controller. Bij de ingang heb je dus geen simkaart, databundel of WiFi-router nodig.</p><p class="seo-faq__note" dir="ltr">* Alleen voor WIFIGATE Manager is een WiFi-verbinding nodig.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">Vereist WIFIGATE een maandabonnement?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De WIFIGATE For Business-plannen zijn de enige uitzondering en vereisen een abonnement.</p></div>
+            <summary dir="ltr">Heb ik voor WIFIGATE een maandabonnement nodig?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Nee. Je betaalt eenmalig voor het WIFIGATE-apparaat, zonder maandabonnement, periodieke verlengingen of doorlopende platformkosten. De enige uitzondering zijn de WIFIGATE For Business-plannen: daarvoor is een abonnement nodig.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">Kan WIFIGATE tijdelijke gasttoegang bieden?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Ja. Je kunt een beveiligde uitnodiging versturen die beperkt is tot de data en tijden die je kiest. Dat is geschikt voor woningen, kantoren, hotels, Airbnb-accommodaties en andere beheerde ingangen.</p></div>
+            <summary dir="ltr">Kan ik gasten met WIFIGATE tijdelijk toegang geven?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Ja. Je kunt een beveiligde uitnodiging sturen die alleen geldt op de data en tijden die je kiest. Dat is geschikt voor woningen, kantoren, hotels, Airbnb-accommodaties en andere beheerde ingangen.</p></div>
           </details>
         </div>
       </div>
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Waarom WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Wereldwijde IoT-ervaring voor elke ingang.</h2>
-        <div class="security-statement__copy"><p dir="ltr">Ons team heeft ruime ervaring met het wereldwijd ontwikkelen en implementeren van IoT-systemen. Die kennis zetten we in om WIFIGATE veilig, betrouwbaar en eenvoudig te installeren, te beheren en te gebruiken.</p></div>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Wereldwijde IoT-ervaring<br>voor elke ingang.</h2>
+        <div class="security-statement__copy"><p dir="ltr">Ons team heeft ruime ervaring met het wereldwijd ontwikkelen en implementeren van IoT-systemen. Met die kennis maken we van WIFIGATE een veilig en betrouwbaar systeem dat eenvoudig te installeren, te beheren en te gebruiken is.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20.5V4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"></path><path d="M2.5 20.5h19"></path><circle cx="13.2" cy="12.3" r=".9"></circle></svg></span>
@@ -778,15 +777,14 @@ het appartementnummer, extra details en het tijdgebonden toegangsrecht.</p>
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Overzicht van het WIFIGATE-systeem: het apparaat, de mobiele app en de besturingsprint met aansluitklemmen, USB Type-C en 12-24V-ingang, Wi-Fi 6, Bluetooth LE en een 433,92MHz-ontvanger, naast de platformfuncties – onbeperkte gastuitnodigingen, een API voor geautomatiseerde gastuitnodigingen, geen simkaart of router, stabiliteit, snelle gastuitnodiging, toegangsgeschiedenis, automatisch openen, tot 50 acties, digitaal inleren van RF-afstandsbedieningen, beveiliging en privacy, en geen abonnementskosten." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Overzicht van het WIFIGATE-systeem: het apparaat, de mobiele app en de printplaat met schroefklemmen, USB Type-C, een ingang voor 12-24V, Wi-Fi 6, Bluetooth LE en een 433.92MHz-ontvanger, met daarnaast de mogelijkheden van het platform: onbeperkt gasten uitnodigen, een API voor automatische gastuitnodigingen, geen simkaart of router, stabiliteit, snelle gastuitnodiging, toegangsgeschiedenis, automatisch openen, tot 50 acties, afstandsbediening digitaal inleren, beveiliging en privacy, en geen abonnementskosten." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
-          <p class="section__eyebrow" dir="ltr">Laten we praten</p>
-          <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Zodat elke aankomst soepeler verloopt.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Vertel ons wat je wilt openen: een poort, een deur, een elektrisch rolluik...
-Ons team helpt je de juiste oplossing te vinden.</p>
+          <p class="section__eyebrow" dir="ltr">Neem contact op</p>
+          <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Maak elke aankomst eenvoudiger.</h2>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Ons team helpt je de juiste oplossing te vinden.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
@@ -826,7 +824,7 @@ Ons team helpt je de juiste oplossing te vinden.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Eén app. Al je ingangen.<br>Veilig, versleuteld en beschermt je privacy.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Eén app. Al je ingangen.<br>Veilig en versleuteld. Je privacy is beschermd.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
@@ -993,4 +991,4 @@ Ons team helpt je de juiste oplossing te vinden.</p>
   </div>
 
 
-<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"nl":{"title":"Privacy- en cookievoorkeuren","description":"We gebruiken noodzakelijke cookies om de site te laten werken. Met je toestemming gebruiken we ook Google Analytics om te begrijpen hoe de site wordt gebruikt en om hem te verbeteren. Je kunt je keuze op elk moment wijzigen.","privacy":"Privacybeleid","cookies":"Cookiebeleid","settings":"Instellingen","accept":"Alles accepteren","reject":"Alles afwijzen","save":"Keuze opslaan","necessary":"Noodzakelijke cookies","necessaryHelp":"Nodig om de site te laten werken en je voorkeuren te onthouden. Altijd actief.","alwaysOn":"Altijd actief","analytics":"Analytics-cookies","analyticsHelp":"Google Analytics meet het sitegebruik alleen als je dat toestaat.","reopen":"Cookie-instellingen","close":"Instellingen sluiten","banner":"We gebruiken cookies om het siteverkeer te analyseren met Google Analytics. Die meting draait alleen met je toestemming. Meer informatie:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../js/site-cart.js?v=20261221order1"></script><script>window.WIFIGATE_COOKIE_COPY = {"nl":{"title":"Privacy- en cookievoorkeuren","description":"We gebruiken noodzakelijke cookies om de site te laten werken. Met je toestemming gebruiken we ook Google Analytics om te begrijpen hoe de site wordt gebruikt en om hem te verbeteren. Je kunt je keuze op elk moment wijzigen.","privacy":"Privacybeleid","cookies":"Cookiebeleid","settings":"Instellingen","accept":"Alles accepteren","reject":"Alles afwijzen","save":"Keuze opslaan","necessary":"Noodzakelijke cookies","necessaryHelp":"Nodig om de site te laten werken en je voorkeuren te onthouden. Altijd actief.","alwaysOn":"Altijd actief","analytics":"Analytische cookies","analyticsHelp":"Google Analytics meet het sitegebruik alleen als je dat toestaat.","reopen":"Cookie-instellingen","close":"Instellingen sluiten","banner":"We gebruiken cookies om het verkeer op de site te analyseren met Google Analytics. We meten alleen met je toestemming. Meer informatie:"}};</script><script src="../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Reproduzir o vídeo novamente","mute":"Silenciar o vídeo","unmute":"Ativar o som do vídeo","pause":"Pausar o vídeo","play":"Reproduzir o vídeo"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"Ver novamente","mute":"Silenciar o vídeo","unmute":"Ativar o som do vídeo","pause":"Pausar o vídeo","play":"Reproduzir o vídeo"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -283,7 +283,7 @@
       "url": "https://wifigate.io",
       "logo": "https://wifigate.io/logo-1024.png",
       "description": "A WIFIGATE é um sistema inteligente de controlo de acessos que abre portões, portas, parques, estores e garagens pelo telemóvel. Seguro, encriptado, cómodo e sem mensalidade.",
-      "slogan": "Uma só aplicação. Todas as suas entradas. Segura, encriptada e protege a sua privacidade."
+      "slogan": "Uma só aplicação. Todas as suas entradas. Segura, encriptada e feita para proteger a sua privacidade."
     },
     {
       "@type": "WebSite",
@@ -332,10 +332,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "O que é um sistema de controlo de acessos para portões WiFi?",
+          "name": "O que é o sistema WIFIGATE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Um sistema de controlo de acessos para portões WiFi permite que utilizadores autorizados abram portões, portas, barreiras de estacionamento, portões de garagem e estores elétricos a partir do telemóvel. A WIFIGATE reúne todos estes pontos de acesso numa única plataforma segura."
+            "text": "A WIFIGATE permite que os utilizadores autorizados abram com o telemóvel portões, portas, barreiras de estacionamento, portões de garagem e portas de enrolar elétricas. A WIFIGATE reúne todas estas entradas numa única plataforma segura."
           }
         },
         {
@@ -343,7 +343,7 @@
           "name": "A WIFIGATE precisa de cartão SIM ou de um router WiFi externo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. A WIFIGATE comunica diretamente com o dispositivo instalado, pelo que o ponto de acesso não precisa de cartão SIM, plano de internet nem router WiFi externo. Exceto o plano WIFIGATE Manager, que precisa de Wi-Fi."
+            "text": "Não. O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router WiFi. A exceção é o WIFIGATE Manager, que precisa de ligação WiFi."
           }
         },
         {
@@ -356,10 +356,10 @@
         },
         {
           "@type": "Question",
-          "name": "A WIFIGATE pode dar acesso temporário a visitas?",
+          "name": "A WIFIGATE permite dar acesso temporário a convidados?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Pode enviar um convite seguro limitado às datas e horas que escolher, adequado a casas, escritórios, hotéis, alojamentos Airbnb e outras entradas geridas."
+            "text": "Sim. Pode enviar um convite seguro, limitado às datas e horas que escolher, adequado a casas, escritórios, hotéis, alojamentos Airbnb e outras entradas com acesso controlado."
           }
         }
       ]
@@ -397,7 +397,7 @@
             <span class="site-account__email" dir="ltr"></span>
           </div>
           <div class="site-account__menu" id="account-menu" role="menu" aria-labelledby="account-button" dir="ltr">
-            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=pt" data-account-dashboard="" dir="ltr">O meu painel</a>
+            <a class="site-account__item" role="menuitem" tabindex="-1" href="/dashboard/?lang=pt" data-account-dashboard="" dir="ltr">O meu painel de controlo</a>
             <button type="button" class="site-account__item" role="menuitem" tabindex="-1" data-account-sign-out="" dir="ltr">Terminar sessão</button>
           </div>
         </div>
@@ -482,17 +482,17 @@
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Reproduzir o vídeo novamente" title="Reproduzir o vídeo novamente">
+        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="Ver novamente" title="Ver novamente">
           <svg class="hero__replay-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="white" fill-opacity=".24"></circle><path d="M9.5 6.9 17.4 12l-7.9 5.1V6.9Z" fill="white"></path></svg>
           <svg class="hero__replay-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect><rect x="14" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect></svg>
-          <span>Reproduzir o vídeo novamente</span>
+          <span>Ver novamente</span>
         </button>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <!-- Hero content exposes the platform promise and real in-page destinations. -->
       <div class="hero__content container js-reveal">
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" dir="ltr"><span class="hero__title-line">Uma só aplicação.</span> <span class="hero__title-line">Todas as suas entradas.</span></h1>
-          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">A WIFIGATE é um sistema inteligente de acesso que permite abrir e gerir portões, portas, estores elétricos e barreiras de estacionamento através do telemóvel, com um controlador dedicado.</p>
+          <p id="hero-subtitle" class="hero__subtitle" dir="ltr">A WIFIGATE é um sistema de controlo inteligente para abrir e gerir portões, portas, barreiras de estacionamento, portas de enrolar elétricas e muito mais, diretamente a partir do telemóvel.</p>
           <div class="hero__actions">
             <a class="btn btn--primary hero__btn-primary" href="#how-it-works" dir="ltr">Como funciona</a>
             <a class="btn btn--ghost hero__btn-secondary" href="#get-in-touch" dir="ltr">Fale com a nossa equipa</a>
@@ -504,8 +504,8 @@
       <div id="how-it-works" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">O que é a WIFIGATE?</p>
-          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Acesso sem as complicações de sempre.</h2>
-          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">A WIFIGATE é um sistema encriptado de controlo de acessos que combina WiFi e Bluetooth para abrir portões, portas, barreiras de estacionamento, portões de garagem e estores elétricos a partir do telemóvel. Reúne o acesso do dia a dia e o acesso de visitas numa única plataforma segura.</p>
+          <h2 class="section__title" id="features-title" data-i18n="features.title" dir="ltr">Acesso simples a todas as entradas.</h2>
+          <p class="section__subtitle" data-i18n="features.subtitle" dir="ltr">Abra qualquer entrada diretamente com o telemóvel: portões, portas, barreiras de estacionamento, portões de garagem, portas de enrolar elétricas e muito mais. A WIFIGATE combina WiFi e Bluetooth com comunicação encriptada e reúne o seu acesso e o dos seus convidados numa só plataforma.</p>
         </header>
         <div class="features-grid">
           <article class="feature-card feature-card--no-sim-router js-reveal">
@@ -513,8 +513,8 @@
               <img src="../assets/wifigate_features/no_sim_no_router.svg?v=20260707e" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.noSimRouter.title" dir="ltr">Sem cartão SIM nem router externo</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">A WIFIGATE comunica diretamente com o dispositivo instalado, pelo que o ponto de acesso não precisa de cartão SIM, plano de internet nem router WiFi externo.</p>
-            <p class="feature-card__note" id="connection-note" dir="ltr">* Exceto o plano WIFIGATE Manager, que precisa de Wi-Fi.</p>
+            <p class="feature-card__text" data-i18n="features.items.noSimRouter.text" dir="ltr">O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router WiFi.</p>
+            <p class="feature-card__note" id="connection-note" dir="ltr">* A exceção é o WIFIGATE Manager, que precisa de ligação WiFi.</p>
           <a class="feature-card__more" href="/pt/no-sim-no-router/" aria-label="Sem cartão SIM nem router externo"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--stability js-reveal">
@@ -522,31 +522,31 @@
               <img src="../assets/wifigate_features/stability.svg?v=20260707an" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.stability.title" dir="ltr">Estabilidade</h3>
-            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">A ligação direta ao dispositivo responde de imediato e com a mesma rapidez todas as vezes, sem atrasos de um servidor remoto e sem depender do congestionamento da rede nem da qualidade do sinal.</p>
+            <p class="feature-card__text" data-i18n="features.items.stability.text" dir="ltr">Toque para abrir e a resposta é imediata. Sem os atrasos de um servidor remoto e sem depender da cobertura nem do tráfego na rede.</p>
           <a class="feature-card__more" href="/pt/stability/" aria-label="Estabilidade"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--quick-guest-invite js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/quick_guest_invite.svg?v=20260707i" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Convite rápido para visitas</h3>
-            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Em segundos, envie a um estafeta ou a uma visita um convite de entrada seguro, com indicações de chegada. Entram sem chamadas, sem comandos partilhados e sem combinar nada à última hora.</p>
-          <a class="feature-card__more" href="/pt/quick-guest-invite/" aria-label="Convite rápido para visitas"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.quickGuestInvite.title" dir="ltr">Convites rápidos</h3>
+            <p class="feature-card__text" data-i18n="features.items.quickGuestInvite.text" dir="ltr">Convide com um só toque. O convidado ou o estafeta recebe um convite de acesso seguro, com indicações de chegada, e entra sem esperar.</p>
+          <a class="feature-card__more" href="/pt/quick-guest-invite/" aria-label="Convites rápidos"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--history-30-day js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/history.svg?v=20260707p" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Histórico de acessos</h3>
-            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Consulte o registo das entradas recentes e tenha uma visão clara da utilização do portão e de quem entrou.</p>
-          <a class="feature-card__more" href="/pt/access-history/" aria-label="Histórico de acessos"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.history30Day.title" dir="ltr">Histórico de aberturas</h3>
+            <p class="feature-card__text" data-i18n="features.items.history30Day.text" dir="ltr">Consulte as aberturas mais recentes: quem abriu, quando e com que dispositivo.</p>
+          <a class="feature-card__more" href="/pt/access-history/" aria-label="Histórico de aberturas"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--auto-open js-reveal">
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/auto_open.svg?v=20261116ao3" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.autoOpen.title" dir="ltr">Abertura automática</h3>
-            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Permita que os utilizadores autorizados abram o portão automaticamente quando chegam, para uma entrada fluida, cómoda e sem tocar em nada.</p>
+            <p class="feature-card__text" data-i18n="features.items.autoOpen.text" dir="ltr">Permita que a entrada se abra automaticamente à chegada dos utilizadores autorizados: um acesso fluido e cómodo, sem tocar em nada.</p>
           <a class="feature-card__more" href="/pt/auto-open/" aria-label="Abertura automática"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--events js-reveal">
@@ -561,9 +561,9 @@
             <figure class="feature-card__media">
               <img src="../assets/wifigate_features/digital_rf_remote_learning.svg?v=20260707w" alt="" class="feature-card__image" loading="lazy">
             </figure>
-            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Programação digital de comandos RF</h3>
-            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Configure e gira os comandos RF através da plataforma, sem processos de programação manuais e complicados.</p>
-          <a class="feature-card__more" href="/pt/rf-remote-pairing/" aria-label="Programação digital de comandos RF"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
+            <h3 class="feature-card__title" data-i18n="features.items.rfRemoteLearning.title" dir="ltr">Programação digital do comando</h3>
+            <p class="feature-card__text" data-i18n="features.items.rfRemoteLearning.text" dir="ltr">Configure o comando diretamente na aplicação, com um só toque.</p>
+          <a class="feature-card__more" href="/pt/rf-remote-pairing/" aria-label="Programação digital do comando"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--security-privacy js-reveal">
             <figure class="feature-card__media">
@@ -588,21 +588,21 @@
         <p class="security-statement__eyebrow" dir="ltr">Acesso privado</p>
         <h2 class="security-statement__title" id="private-access-title" dir="ltr">Prédios e moradias não são espaços públicos.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">Deixe de partilhar códigos fixos do intercomunicador. Envie num toque uma permissão de entrada limitada no tempo, com indicações de chegada, e reduza as entradas não autorizadas e o risco de furto.</p>
+          <p dir="ltr">Em vez de partilhar um código fixo do intercomunicador, com a WIFIGATE pode enviar num só toque uma permissão de acesso temporária, com indicações de chegada. Assim, reduz as entradas não autorizadas e o risco de furto.</p>
         </div>
-        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Um estafeta segue um percurso azul tracejado até à entrada de um prédio de apartamentos, enquanto um morador segura a aplicação WIFIGATE com uma permissão de visita limitada no tempo." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="security-statement__media-image" src="../assets/img/private-access-arrival.webp" alt="Um estafeta segue um percurso azul tracejado até à entrada de um prédio de apartamentos, enquanto um morador segura o telemóvel com a aplicação WIFIGATE, que mostra uma permissão temporária de convidado." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="where" class="section section--alt" data-nav-target="use-cases" aria-labelledby="where-title" aria-describedby="where-subtitle">
       <div id="use-cases" class="container">
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="ltr">Para qualquer entrada</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="ltr">Um só sistema.<br>Para cada entrada.</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="ltr">Abra a aplicação, dê acesso a quem precisa e decida quando esse acesso termina.</p>
+          <p id="where-subtitle" class="section__subtitle" dir="ltr">A WIFIGATE adapta-se a uma grande variedade de locais e utilizações.</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
             <div class="where-media">
-              <img src="../assets/img/wifigate-product-v3.webp" alt="A aplicação WIFIGATE no telemóvel, com o portão de casa, o local de trabalho e uma permissão de visita limitada no tempo" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
+              <img src="../assets/img/wifigate-product-v3.webp" alt="A aplicação WIFIGATE no telemóvel, com o portão de casa, o local de trabalho e uma permissão temporária de convidado" class="where-media__image" id="where-product-image" loading="lazy" decoding="async" width="1545" height="905">
             </div>
             <div class="where-copy">
               <ul class="where-list">
@@ -629,7 +629,7 @@
             <p class="guest-invites__eyebrow" dir="ltr">WIFIGATE For Business</p>
             <h2 id="guest-invites-title" class="guest-invites__title" dir="ltr">Local ou na nuvem.<br>A escolha é sua.</h2>
           </div>
-          <p class="guest-invites__subtitle" dir="ltr">O WIFIGATE funciona localmente, diretamente a partir da aplicação e sem serviços na nuvem. Os planos de subscrição acrescentam extensões na nuvem para negócios que precisam de mais. A escolha é sua, de acordo com as suas necessidades.</p>
+          <p class="guest-invites__subtitle" dir="ltr">A WIFIGATE funciona localmente, a partir da própria aplicação e sem serviços na nuvem. Os planos de subscrição acrescentam funcionalidades na nuvem para as empresas que precisam de mais.<br>A escolha é sua, à medida das suas necessidades.</p>
         </header>
         <div class="business-plans js-reveal business-plans--single">
           <article class="business-plan business-plan--manager">
@@ -642,7 +642,7 @@
             <span class="business-plan__number" aria-hidden="true">01</span>
             <h3 class="business-plan__name" dir="ltr">WIFIGATE Manager</h3>
             <p class="business-plan__tagline" dir="ltr">Todos os seus sistemas, a partir de qualquer lugar do mundo.</p>
-            <p class="business-plan__text" dir="ltr">Todos os controladores, utilizadores e permissões da sua organização num único painel no navegador.</p>
+            <p class="business-plan__text" dir="ltr">Todos os controladores, utilizadores e permissões da sua organização num único painel de controlo no navegador.</p>
             <ul class="business-plan__audiences" aria-label="Para" dir="ltr"><li>Edifícios residenciais</li>
 <li>Escritórios</li>
 <li>Instalações desportivas</li>
@@ -677,12 +677,12 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Consultar o histórico de acessos</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="ltr">Consultar o registo de acessos</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Em breve</p>
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">04</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Abrir um ponto de acesso</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.openGate" dir="ltr">Abrir uma entrada</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="ltr">Em breve</p>
             </article>
             <article class="tutorial-card">
@@ -700,45 +700,44 @@
       </div>
     </section><section id="one-tap-invite" class="security-statement security-statement--media" aria-labelledby="one-tap-invite-title">
       <div class="container security-statement__inner">
-        <p class="security-statement__eyebrow" dir="ltr">Um toque. Tudo de que as suas visitas precisam.</p>
-        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Deixe de repetir as indicações.
-Envie um único convite com todos os detalhes.</h2>
+        <p class="security-statement__eyebrow" dir="ltr">Um toque. Tudo de que os seus convidados precisam.</p>
+        <h2 class="security-statement__title" id="one-tap-invite-title" dir="ltr">Um só convite com todos os detalhes.
+Sem ter de explicar o caminho de cada vez.</h2>
         <div class="security-statement__copy">
-          <p dir="ltr">A WIFIGATE permite partilhar num só toque as indicações de chegada, a morada,
-o andar, o número do apartamento, outros detalhes e a permissão de entrada limitada no tempo.</p>
+          <p dir="ltr">Com a WIFIGATE, os convidados recebem num único convite as indicações de chegada, a morada, o andar, o número do apartamento, outros detalhes e uma permissão de acesso temporária.</p>
         </div>
         <img class="security-statement__media-image" src="../assets/img/one-tap-invite-map.webp" alt="Um percurso azul tracejado leva da rua até um marcador de localização na entrada de um prédio de apartamentos." width="1536" height="1024" loading="lazy" decoding="async">
       </div>
     </section><section id="wifi-gate-faq" class="section section--alt seo-faq" aria-labelledby="wifi-gate-faq-title">
       <div class="container seo-faq__layout">
         <header class="section__header js-reveal">
-          <p class="section__eyebrow" dir="ltr">Tudo o que precisa de saber sobre um portão WiFi</p>
-          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Acesso por portão WiFi,<br>sem mistérios.</h2>
+          <p class="section__eyebrow" dir="ltr">Tudo o que precisa de saber sobre a WIFIGATE</p>
+          <h2 id="wifi-gate-faq-title" class="section__title" dir="ltr">Perguntas e respostas</h2>
 
         </header>
         <div class="seo-faq__list js-reveal">
           <details class="seo-faq__item" open="">
-            <summary dir="ltr">O que é um sistema de controlo de acessos para portões WiFi?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Um sistema de controlo de acessos para portões WiFi permite que utilizadores autorizados abram portões, portas, barreiras de estacionamento, portões de garagem e estores elétricos a partir do telemóvel. A WIFIGATE reúne todos estes pontos de acesso numa única plataforma segura.</p></div>
+            <summary dir="ltr">O que é o sistema WIFIGATE?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">A WIFIGATE permite que os utilizadores autorizados abram com o telemóvel portões, portas, barreiras de estacionamento, portões de garagem e portas de enrolar elétricas. A WIFIGATE reúne todas estas entradas numa única plataforma segura.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">A WIFIGATE precisa de cartão SIM ou de um router WiFi externo?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Não. A WIFIGATE comunica diretamente com o dispositivo instalado, pelo que o ponto de acesso não precisa de cartão SIM, plano de internet nem router WiFi externo.</p><p class="seo-faq__note" dir="ltr">* Exceto o plano WIFIGATE Manager, que precisa de Wi-Fi.</p></div>
+            <div class="seo-faq__answer"><p dir="ltr">Não. O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router WiFi.</p><p class="seo-faq__note" dir="ltr">* A exceção é o WIFIGATE Manager, que precisa de ligação WiFi.</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="ltr">A WIFIGATE exige uma subscrição mensal?</summary>
             <div class="seo-faq__answer"><p dir="ltr">Não. Paga uma única vez pelo dispositivo WIFIGATE, sem subscrição mensal, renovações periódicas nem taxas recorrentes da plataforma. Os planos WIFIGATE For Business são a única exceção e exigem subscrição.</p></div>
           </details>
           <details class="seo-faq__item">
-            <summary dir="ltr">A WIFIGATE pode dar acesso temporário a visitas?</summary>
-            <div class="seo-faq__answer"><p dir="ltr">Sim. Pode enviar um convite seguro limitado às datas e horas que escolher, adequado a casas, escritórios, hotéis, alojamentos Airbnb e outras entradas geridas.</p></div>
+            <summary dir="ltr">A WIFIGATE permite dar acesso temporário a convidados?</summary>
+            <div class="seo-faq__answer"><p dir="ltr">Sim. Pode enviar um convite seguro, limitado às datas e horas que escolher, adequado a casas, escritórios, hotéis, alojamentos Airbnb e outras entradas com acesso controlado.</p></div>
           </details>
         </div>
       </div>
     </section><section id="why-wifigate" class="security-statement security-statement--why" aria-labelledby="why-wifigate-title">
       <div class="container security-statement__inner">
         <p class="security-statement__eyebrow" dir="ltr">Porquê a WIFIGATE</p>
-        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Experiência internacional em IoT ao serviço de cada entrada.</h2>
+        <h2 id="why-wifigate-title" class="security-statement__title" dir="ltr">Experiência internacional em IoT<br>ao serviço de cada entrada.</h2>
         <div class="security-statement__copy"><p dir="ltr">A nossa equipa tem uma vasta experiência no desenvolvimento e na implementação de sistemas IoT em todo o mundo. Aplicamos esse conhecimento para tornar a WIFIGATE segura, fiável e simples de instalar, gerir e utilizar.</p></div>
         <ul class="entry-points">
           <li class="entry-point">
@@ -763,7 +762,7 @@ o andar, o número do apartamento, outros detalhes e a permissão de entrada lim
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5h18"></path><path d="M4.5 5.5v15M19.5 5.5v15"></path><path d="M2.5 20.5h19"></path><path d="M4.5 9.5h15M4.5 12.5h15M4.5 15.5h15"></path></svg></span>
-            <span class="entry-point__label" data-entry-point="5" dir="ltr">Estore elétrico</span>
+            <span class="entry-point__label" data-entry-point="5" dir="ltr">Porta de enrolar elétrica</span>
           </li>
           <li class="entry-point">
             <span class="entry-point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.3 18.5h5.4"></path><path d="M10.3 21h3.4"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7v1h5.4v-1c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3Z"></path></svg></span>
@@ -778,22 +777,21 @@ o andar, o número do apartamento, outros detalhes e a permissão de entrada lim
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Visão geral do sistema WIFIGATE: o dispositivo, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um recetor de 433,92MHz, a par das funcionalidades da plataforma: convites de visita ilimitados, uma API de convites automáticos, sem SIM nem router, estabilidade, convite rápido para visitas, histórico de acessos, abertura automática, até 50 eventos, programação digital de comandos RF, segurança e privacidade, e sem mensalidades." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="Visão geral do sistema WIFIGATE: o dispositivo, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um recetor de 433.92MHz, a par das funcionalidades da plataforma: convites ilimitados, API para convites automáticos, sem SIM nem router, estabilidade, convites rápidos, histórico de aberturas, abertura automática, até 50 eventos, programação digital do comando, segurança e privacidade, e sem mensalidades." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">
         <header class="section__header contact-options__header js-reveal" dir="ltr">
           <p class="section__eyebrow" dir="ltr">Vamos conversar</p>
           <h2 class="section__title" id="contact-title" data-i18n="contact.title" dir="ltr">Simplifique cada chegada.</h2>
-          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">Diga-nos o que quer abrir: um portão, uma porta, um estore elétrico...
-A nossa equipa ajuda-o a encontrar a solução certa.</p>
+          <p id="contact-description" class="section__subtitle" data-i18n="contact.subtitle" dir="ltr">A nossa equipa pode ajudar a encontrar a solução certa para si.</p>
         </header>
         <div class="contact-options js-reveal" dir="ltr">
           <!-- Distributor enquiry keeps its external WhatsApp destination and muted action style. -->
           <article class="contact-option-card">
             <div class="contact-option-card__icon" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="6"></circle><path d="M21 31c0-12 22-12 22 0M32 34v9M17 43h30M17 43v5m30-5v5"></path><circle cx="17" cy="53" r="4"></circle><circle cx="47" cy="53" r="4"></circle></svg></div>
             <h3 class="contact-option-card__title" data-i18n="contact.distributorTitle" dir="ltr">Programa de distribuidores</h3>
-            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">Conhece o mercado e os clientes; nós trazemos o produto, a formação e o apoio.</p>
+            <p class="contact-option-card__text" data-i18n="contact.distributorText" dir="ltr">O conhecimento do mercado e dos clientes é seu; o produto, a formação e o apoio trazemos nós.</p>
             <a class="contact-option-card__button contact-option-card__button--muted" href="https://wa.me/message/NZWNMX6V2XVHJ1" target="_blank" rel="noopener noreferrer" data-i18n="contact.distributorButton" dir="ltr">Torne-se distribuidor</a>
           </article>
           <!-- Support uses the existing native mail route rather than a replacement form. -->
@@ -826,7 +824,7 @@ A nossa equipa ajuda-o a encontrar a solução certa.</p>
         <div class="site-footer__brand">
           <img decoding="async" loading="lazy" height="384" width="384" class="site-footer__logo" alt="WIFIGATE" src="../assets/img/wifigate-logo-footer.webp">
         </div>
-        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Uma só aplicação. Todas as suas entradas.<br>Segura, encriptada e protege a sua privacidade.</p>
+        <p dir="ltr" data-i18n="footer.tagline" class="site-footer__brand-copy">Uma só aplicação. Todas as suas entradas.<br>Segura, encriptada e feita para proteger a sua privacidade.</p>
       </div>
       <!-- The first three legal children are positional translation slots. -->
       <nav aria-label="Legal" class="site-footer__column">
