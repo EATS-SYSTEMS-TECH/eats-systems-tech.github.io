@@ -84,7 +84,7 @@ html[dir="rtl"] .niche-hero__nav-icon { transform: scaleX(-1); }
   font-size: .78rem; font-weight: 600; text-transform: uppercase;
 }
 .niche-hero__eyebrow::before { flex-shrink: 0; width: 1.8rem; height: 2px; content: ""; background: var(--home-blue); }
-.niche-hero__title { max-width: 22ch; margin: 0; font-size: clamp(2.4rem,4.8vw,4.5rem); line-height: .98; }
+.niche-hero__title { max-width: 22ch; margin: 0; font-size: clamp(2.4rem,4.8vw,4.5rem); line-height: .98; hyphens: auto; hyphenate-limit-chars: 14 5 5; overflow-wrap: break-word; }
 .niche-hero__lead { max-width: 44rem; margin: clamp(1.1rem,2.4vh,1.6rem) 0 0; font-size: clamp(1.02rem,1.35vw,1.25rem); line-height: 1.55; white-space: pre-line; }
 .niche-hero__actions { gap: .75rem; margin-top: clamp(1.4rem,3vh,2rem); }
 .niche-page .niche-hero .btn--primary { color: var(--home-black); border: 1px solid white; background: white; }

@@ -1,6 +1,6 @@
 // scripts/benefit-cards.mjs
 // The shape of the benefit cards of a use-case or landing page, checked
-// against the Hebrew source: { icon, title, text, tags?, localeOnlyTags?, note?, visual? }.
+// against the Hebrew source: { icon, title, text, tags?, note?, visual? }.
 // Every locale keeps the Hebrew's cards, icons, shared tags, visual and numbers.
 
 import { BENEFIT_ICONS } from "./benefit-icons.mjs";
@@ -34,11 +34,9 @@ export function benefitCardProblems(at, cards, source) {
       else sameNumbers(`${path}.${field}`, card[field], from[field]);
     }
     if (card?.note !== undefined && !filled(card.note)) problems.push(path + ".note must be nonempty text");
+    if ((card?.note === undefined) !== (from.note === undefined)) problems.push(`${path}.note must be there exactly when the Hebrew has one`);
     const tags = card?.tags || [];
     const sourceTags = from.tags || [];
-    if (card?.localeOnlyTags !== undefined && (!Array.isArray(card.localeOnlyTags) || !card.localeOnlyTags.every(filled))) {
-      problems.push(`${path}.localeOnlyTags must be a list of nonempty labels`);
-    }
     if (tags.length !== sourceTags.length || !tags.every(filled)) problems.push(`${path}.tags needs ${sourceTags.length} labels`);
     else tags.forEach((tag, i) => sameNumbers(`${path}.tags[${i}]`, tag, sourceTags[i]));
     if (!from.visual) {

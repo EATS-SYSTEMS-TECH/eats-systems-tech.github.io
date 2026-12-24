@@ -1,48 +1,48 @@
-// scripts/niche-pages/vi.mjs
-// Vietnamese: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/vi.mjs
+// Vietnamese: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kiểm soát ra vào thông minh cho cổng, cửa và bãi xe",
-    "seoDescription": "WIFIGATE là hệ thống kiểm soát ra vào thông minh, mở cổng, cửa, bãi xe, cửa cuốn và gara bằng điện thoại. Bảo mật, mã hóa, tiện lợi, không thuê bao tháng.",
+    "seoDescription": "WIFIGATE là hệ thống kiểm soát ra vào thông minh, mở cổng, cửa, barie bãi xe, cửa cuốn và gara bằng điện thoại. Bảo mật, mã hóa, tiện lợi, không thuê bao tháng.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, kiểm soát ra vào thông minh, mở cổng bằng điện thoại, cổng tự động, kiểm soát ra vào, không thuê bao hằng tháng"
   },
   "where": {
     "title": "WIFIGATE phù hợp với những nơi nào?",
-    "subtitle": "WIFIGATE phù hợp với nhiều môi trường khác nhau và mang đến giải pháp quản lý ra vào thông minh, bảo mật và tiện lợi, từ nhà riêng đến môi trường thương mại và doanh nghiệp."
+    "subtitle": "WIFIGATE phù hợp với nhiều loại địa điểm, từ nhà riêng đến cơ sở kinh doanh và tổ chức, giúp bạn quản lý việc ra vào một cách thông minh, an toàn và tiện lợi."
   },
   "niches": {
     "hotels-airbnb": {
-      "label": "Khách sạn, Airbnb và căn hộ cho thuê",
-      "title": "Khách đã đến nơi thì không phải chờ ai mở cửa!",
-      "heroLead": "Thẻ phòng phải cấp, chìa khóa phải bàn giao hay mã hộp chìa khóa truyền từ khách này sang khách khác đều biến mỗi lần khách đến thành một lần phối hợp thủ công. Hãy cấp cho mỗi khách một quyền ra vào cá nhân, mở khi nhận phòng và đóng khi trả phòng.",
+      "label": "Khách sạn, Airbnb và căn hộ nghỉ dưỡng",
+      "title": "Ra vào thông minh cho khách sạn và căn hộ nghỉ dưỡng",
+      "heroLead": "Trước khi khách đến, bạn gửi cho mỗi người một đường link có chỉ dẫn đường đi và quyền ra vào trong suốt thời gian lưu trú. Khách tự vào bằng điện thoại, và quyền ra vào kết thúc đúng thời điểm bạn đã đặt. Nhờ vậy, bạn không phải hẹn giờ giao chìa khóa hay thẻ.",
       "highlights": [
         {
           "icon": "calendar",
           "title": "Mở khi nhận phòng, đóng khi trả phòng",
-          "text": "Không ai phải nhớ thu hồi quyền ra vào. Quyền có hiệu lực đúng giờ nhận phòng đã định và hết hạn vào giờ trả phòng, kể cả khi không có nhân viên nào tại chỗ."
+          "text": "Quyền ra vào có hiệu lực từ giờ nhận phòng bạn đã đặt và tự kết thúc khi trả phòng. Bạn không cần nhớ thu hồi quyền, kể cả khi không có nhân viên nào tại chỗ."
         },
         {
           "icon": "invite",
-          "title": "Liên kết ra vào riêng cho từng khách",
-          "text": "Sử dụng ứng dụng WIFIGATE để gửi cho khách liên kết lời mời về ngày và giờ lưu trú của họ. Không có thẻ chìa khóa để phát hành hoặc chìa khóa để bàn giao."
+          "title": "Đường link ra vào riêng cho từng khách",
+          "text": "Từ ứng dụng WIFIGATE, bạn gửi cho khách quyền ra vào riêng, đúng theo ngày và giờ lưu trú."
         },
         {
           "icon": "keyless",
-          "title": "Không thẻ, không hộp chìa khóa",
-          "text": "Không có gì phải cài đặt, không có gì phải bàn giao, không có thẻ nào nằm lại chỗ khách trước và không có mã hộp chìa khóa nào bị truyền tay. Chiếc điện thoại sẵn trong túi khách chính là chìa khóa duy nhất."
+          "title": "Không cần thẻ, không cần hộp đựng chìa khóa",
+          "text": "Không phải làm thẻ, không phải giao chìa khóa, cũng không có mã hộp đựng chìa khóa nào bị chuyền tay. Khách trước không giữ lại thứ gì, còn khách mới vào bằng chính điện thoại của mình."
         }
       ],
-      "paragraph": "WIFIGATE giúp khách sạn, căn hộ cho thuê (Airbnb) và khu nghỉ dưỡng mang đến cho khách trải nghiệm ra vào kỹ thuật số tiện lợi, bảo mật ngay trên điện thoại di động.\nGửi cho mỗi khách lời mời từ ứng dụng WIFIGATE thay vì phát thẻ chìa khóa, giao chìa khóa vật lý hoặc sử dụng hộp khóa chìa khóa.\nChọn ngày và giờ lưu trú. Quyền ra vào có hiệu lực từ giờ nhận phòng đã đặt và tự động hết hạn khi đến giờ trả phòng.",
+      "paragraph": "Với WIFIGATE, khách sạn, căn hộ nghỉ dưỡng (Airbnb) và khu nghỉ dưỡng mang đến cho khách trải nghiệm ra vào kỹ thuật số tiện lợi, bảo mật ngay trên điện thoại.\nThay vì làm thẻ, giao chìa khóa hay dùng hộp đựng chìa khóa, bạn gửi cho mỗi khách một lời mời từ ứng dụng WIFIGATE.\nBạn chỉ cần chọn ngày và giờ lưu trú. Quyền ra vào có hiệu lực từ giờ nhận phòng đã đặt và tự động kết thúc khi trả phòng.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Đã gửi lời mời, khách sắp nhận được liên kết ra vào",
-          "text": "Sau khi xác nhận đặt phòng, hãy gửi cho khách liên kết ra vào riêng từ ứng dụng WIFIGATE.",
+          "title": "Lời mời đã gửi. Quyền ra vào đang tới tay khách.",
+          "text": "Khi lượt đặt phòng được xác nhận, bạn gửi cho khách quyền ra vào tạm thời ngay từ ứng dụng WIFIGATE.",
           "tags": [
             "Khách sạn",
             "Airbnb",
-            "Căn hộ cho thuê"
+            "Căn hộ nghỉ dưỡng"
           ],
           "visual": {
             "type": "invite",
@@ -56,7 +56,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Quyền ra vào theo ngày lưu trú.",
-          "text": "Mỗi khách nhận trên điện thoại một lời mời chỉ có hiệu lực trong đúng ngày và giờ lưu trú.",
+          "text": "Mỗi khách nhận trên điện thoại một quyền ra vào chỉ có hiệu lực trong đúng ngày và giờ lưu trú, còn giờ đến và giờ đi là do bạn đặt.",
           "tags": [
             "Nhận phòng",
             "Ngày và giờ"
@@ -64,44 +64,44 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Trả phòng. Quyền ra vào tự đóng lại.",
-          "text": "Không ai phải nhớ thu hồi quyền ra vào: quyền sẽ tự hết hạn vào giờ trả phòng, kể cả khi không có nhân viên nào tại chỗ.",
+          "title": "Đường link không chuyền tay được.",
+          "text": "Với lời mời riêng, quyền ra vào được mã hóa và chỉ dành cho điện thoại của vị khách bạn đã mời, không phải cho bất kỳ ai có được mã.",
           "tags": [
-            "Tự động kết thúc",
-            "Giờ trả phòng"
+            "Được mã hóa",
+            "Riêng từng khách"
           ]
         },
         {
           "icon": "users",
           "title": "Mỗi nhân viên một quyền riêng.",
-          "text": "Nhân viên, tạp vụ, bảo trì và nhà cung cấp, mỗi người nhận một quyền cá nhân mà bạn cấp và thu hồi trong ứng dụng.",
+          "text": "Nhân viên, đội dọn phòng, đội bảo trì và nhà cung cấp, mỗi người có một quyền ra vào riêng mà bạn có thể thu hồi trong ứng dụng.",
           "tags": [
-            "Tạp vụ",
+            "Dọn phòng",
             "Bảo trì",
             "Nhà cung cấp"
           ]
         },
         {
           "icon": "card-off",
-          "title": "Bớt thẻ phòng. Không cần hộp chìa khóa.",
-          "text": "Bớt thẻ phòng phải cấp, bàn giao và thay thế, và không còn mã hộp chìa khóa truyền từ khách này sang khách khác.",
+          "title": "Bớt việc giữa hai lượt khách.",
+          "text": "Không phải làm thẻ mới hay đổi mã hộp đựng chìa khóa trước mỗi lượt khách. Quyền ra vào nằm trong điện thoại của khách, nên không còn lo mất thẻ.",
           "tags": [
             "Thẻ phòng",
-            "Chìa khóa vật lý"
+            "Chìa khóa cơ"
           ]
         },
         {
           "icon": "history",
-          "title": "Ai đã mở, lúc nào. Minh bạch hoàn toàn.",
-          "text": "Lịch sử ra vào cho biết ai đã mở và vào lúc nào, giúp minh bạch và kiểm soát đối với khách, nhân viên và nhà cung cấp.",
+          "title": "Ai mở, lúc nào. Mọi thứ đều rõ ràng.",
+          "text": "Trong lịch sử ra vào, bạn xem được ai đã mở và lúc nào: khách, nhân viên hay nhà cung cấp.",
           "tags": [
             "Lượt ra vào gần đây"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Đến nơi suôn sẻ hơn. Không phải chờ ai.",
-          "text": "Khách tự mở cổng, cửa hoặc bãi xe ngay từ ứng dụng WIFIGATE trên điện thoại.",
+          "title": "Đến nơi là vào. Không phải chờ ai.",
+          "text": "Khách tự mở cổng, cửa hoặc lối vào bãi xe từ ứng dụng WIFIGATE, kể cả khi đến nơi vào đêm khuya.",
           "tags": [
             "Cổng",
             "Cửa",
@@ -110,78 +110,87 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Lời mời khách nhanh chóng trong vài giây",
-          "text": "Cần phải cho ai đó vào bây giờ? Lời mời khách nhanh có hiệu lực kể từ thời điểm bạn gửi và kéo dài từ 15 phút đến 24 giờ.",
+          "title": "Lời mời nhanh, chỉ trong vài giây.",
+          "text": "Cần cho ai đó vào ngay? Lời mời nhanh có hiệu lực từ lúc gửi, kéo dài từ 15 phút đến 24 giờ tùy bạn chọn.",
           "tags": [
-            "Bắt đầu ngay lập tức",
-            "Lên đến 24 giờ"
+            "Hiệu lực từ lúc gửi",
+            "Tối đa 24 giờ"
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Ra vào cho khách: khách sạn, Airbnb, khu nghỉ dưỡng",
-      "seoDescription": "WIFIGATE giúp khách sạn, chủ nhà Airbnb và khu nghỉ dưỡng cấp quyền ra vào riêng cho từng khách qua điện thoại, không cần chìa khóa, thẻ từ hay hộp đựng chìa.",
+      "seoTitle": "WIFIGATE | Ra vào kỹ thuật số cho khách sạn, Airbnb, resort",
+      "seoDescription": "Với WIFIGATE, khách sạn, Airbnb và khu nghỉ dưỡng cấp cho từng khách quyền ra vào riêng trên điện thoại, không cần chìa khóa, thẻ từ hay hộp đựng chìa khóa.",
       "imageAlt": "Khách mở cửa phòng khách sạn bằng điện thoại trong hành lang hiện đại",
       "faq": [
         {
           "question": "Khách mở cổng hoặc cửa bằng WIFIGATE như thế nào?",
-          "answer": "Mỗi khách nhận được lời mời có thời hạn trên điện thoại và mở cổng, cửa hoặc bãi xe từ ứng dụng WIFIGATE. Quyền ra vào bắt đầu khi nhận phòng và tự động kết thúc khi trả phòng, không cần bàn giao chìa khóa, thẻ hay mã số."
+          "answer": "Mỗi khách nhận trên điện thoại một lời mời có thời hạn, rồi mở cổng, cửa hoặc lối vào bãi xe từ ứng dụng WIFIGATE. Quyền ra vào bắt đầu khi nhận phòng và tự động kết thúc khi trả phòng, không phải bàn giao chìa khóa, thẻ hay mã số."
         },
         {
-          "question": "Làm cách nào để gửi lời mời tới khách?",
-          "answer": "Trong ứng dụng WIFIGATE, chọn lối vào và đặt ngày giờ lưu trú. Sau đó gửi lời mời riêng gắn liền với số điện thoại của khách hoặc chia sẻ liên kết lời mời công khai."
+          "question": "Gửi quyền ra vào cho khách bằng cách nào?",
+          "answer": "Ngay trong ứng dụng WIFIGATE: bạn chọn lối vào, đặt ngày giờ lưu trú, rồi gửi cho khách một lời mời riêng được bảo mật, có xác minh email và gắn với số điện thoại của khách."
         },
         {
-          "question": "Nhân viên tạp vụ và bảo trì có thể có quyền ra vào riêng không?",
-          "answer": "Có. Nhân viên, tạp vụ, bảo trì và nhà cung cấp đều có quyền riêng, và lịch sử ra vào cho biết ai đã mở cửa và vào lúc nào."
+          "question": "Đội dọn phòng và bảo trì có được cấp quyền riêng không?",
+          "answer": "Có. Nhân viên, đội dọn phòng, đội bảo trì và nhà cung cấp, mỗi người đều có quyền riêng, và lịch sử ra vào cho biết ai đã mở, lúc nào."
         },
         {
-          "question": "Khách sạn và căn hộ cho thuê có cần thuê bao không?",
-          "answer": "Không. Bạn thanh toán một lần cho thiết bị WIFIGATE. Không có đăng ký hàng tháng và không phải trả thêm phí khi gửi lời mời khách từ ứng dụng."
+          "question": "Khách sạn và căn hộ nghỉ dưỡng có cần gói thuê bao không?",
+          "answer": "Không. Bạn thanh toán một lần cho thiết bị WIFIGATE, không có phí thuê bao hằng tháng, và gửi lời mời cho khách từ ứng dụng cũng không mất thêm phí."
+        },
+        {
+          "question": "Lối vào chỗ nghỉ có cần kết nối WiFi không?",
+          "answer": "Không*. Khách mở cổng hoặc cửa bằng điện thoại qua Bluetooth, lối vào không cần kết nối internet.",
+          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, bạn cần kết nối bộ điều khiển với WiFi."
+        },
+        {
+          "question": "Khách có thể nhận phòng ngoài giờ lễ tân không?",
+          "answer": "Có. Bạn gửi lời mời từ trước, và khách có thể vào bằng điện thoại chừng nào quyền ra vào còn hiệu lực, kể cả khi lễ tân không có mặt."
         }
       ]
     },
     "roller-shutters": {
       "label": "Cửa cuốn cho doanh nghiệp và cửa hàng",
-      "title": "Bộ điều khiển cửa cuốn không nên để lộ bên ngoài cửa hàng!",
-      "heroLead": "Công tắc, hộp chìa khóa hay remote đặt bên ngoài hoặc được chuyền tay giữa các nhân viên có thể rơi vào tay kẻ xấu. Hãy chuyển điểm điều khiển vào phía trong an toàn của cửa hàng và mở cửa cuốn bằng điện thoại, với quyền riêng cho từng nhân viên.",
+      "title": "Điều khiển cửa cuốn thông minh cho doanh nghiệp",
+      "heroLead": "Nhân viên được cấp quyền có thể mở và đóng cửa cuốn bằng điện thoại, khi toàn bộ cửa nằm trong tầm mắt. Mỗi nhân viên có quyền riêng, và bạn có thể thu hồi trong ứng dụng. Với kỹ thuật viên và nhà cung cấp, bạn gửi đường link kèm quyền ra vào tạm thời.",
       "highlights": [
         {
           "icon": "shutter",
-          "title": "Điều khiển ở bên trong, ngoài tầm với kẻ gian",
-          "text": "Công tắc hay hộp chìa khóa trên tường ngoài lộ ra với mọi người qua lại. Khi mở cửa bằng điện thoại, điểm điều khiển có thể đặt ở phía trong cửa hàng."
+          "title": "Không cần đánh thêm chìa khóa",
+          "text": "Bạn cấp cho mỗi nhân viên một quyền riêng để mở và đóng cửa bằng điện thoại."
         },
         {
           "icon": "users",
-          "title": "Quyền riêng cho từng nhân viên",
-          "text": "Chìa khóa hoặc điều khiển từ xa mà nhân viên cũ để lại vẫn tiếp tục hoạt động. Với WIFIGATE, mỗi nhân viên có quyền truy cập riêng: bạn cấp quyền vào ngày đầu tiên và thu hồi quyền truy cập vào ngày cuối cùng của họ, không cần thay ổ khóa và không cần thu thập thiết bị."
+          "title": "Lịch sử ra vào",
+          "text": "Khi bật lịch sử, bạn xem được ai đã mở hoặc đóng cửa cuốn và lúc nào."
         },
         {
           "icon": "phone",
-          "title": "Một cái nhìn tốt hơn về cửa cuốn lăn",
-          "text": "Để đóng cửa cuốn bằng công tắc phím, bạn phải đứng cạnh công tắc và giữ chìa khóa tại chỗ đồng thời kiểm tra xem có trẻ em hoặc vật cản đường không. Khi bạn sử dụng điện thoại, hãy ở gần và đóng cửa cuốn từ vị trí thoải mái với toàn bộ khu vực trong tầm nhìn."
+          "title": "Tầm quan sát rộng",
+          "text": "Mở và đóng bằng điện thoại khi bạn đứng gần cửa cuốn và nhìn thấy toàn bộ khu vực."
         }
       ],
-      "paragraph": "Cửa cuốn tại doanh nghiệp và cửa hàng thường được điều khiển bằng remote, chìa khóa, hộp chìa khóa bên ngoài hoặc công tắc đặt ngoài cửa hàng. Những cách này có thể bị thất lạc, nằm lại trong tay nhân viên cũ, bị sao chép hoặc trở thành điểm ra vào dễ bị lộ. Ngoài ra, mở hoặc đóng bằng chìa khóa buộc bạn phải đứng gần điểm điều khiển, cầm chìa trên tay và đôi khi không quan sát rõ khu vực cửa cuốn. WIFIGATE cho phép chuyển việc điều khiển sang ứng dụng và đặt bộ điều khiển ra vào ở phía trong, an toàn hơn, nhờ đó việc mở hoặc đóng tiện lợi hơn, bạn có thể quản lý quyền cho nhân viên và nhà cung cấp, đồng thời giảm phụ thuộc vào chìa khóa, remote và các điểm ra vào dễ bị lộ.",
+      "paragraph": "Cửa cuốn ở doanh nghiệp và cửa hàng đôi khi được điều khiển bằng remote, chìa khóa, hộp khóa gắn bên ngoài hoặc công tắc đặt ngoài cửa hàng. Những thứ này có thể bị thất lạc, nằm lại trong tay nhân viên cũ, bị sao chép hoặc trở thành điểm mở cửa lộ ra bên ngoài. Hơn nữa, khi mở hay đóng bằng chìa, bạn phải đứng sát chỗ điều khiển, tay giữ chìa và đôi khi không quan sát được hết khu vực cửa. WIFIGATE đưa việc điều khiển vào ứng dụng và cho phép đặt thiết bị kiểm soát ra vào ở phía trong, nơi được bảo vệ tốt hơn. Nhờ vậy, bạn mở và đóng cửa thuận tiện hơn, quản lý được quyền của nhân viên và nhà cung cấp, đồng thời bớt phụ thuộc vào chìa khóa, remote và những điểm mở cửa lộ ra bên ngoài.",
       "benefits": [
         {
           "icon": "users",
-          "title": "Quyền cá nhân. Cho từng nhân viên, quản lý và nhà cung cấp.",
-          "text": "Mỗi người nhận quyền riêng trong ứng dụng, và bạn có thể gỡ bỏ quyền đó bất cứ lúc nào.",
+          "title": "Quyền riêng. Cho từng nhân viên, quản lý và nhà cung cấp.",
+          "text": "Mỗi người nhận một quyền riêng trong ứng dụng, và bạn có thể thu hồi bất cứ lúc nào.",
           "visual": {
             "type": "roster",
             "heading": "Quyền mở cửa cuốn",
-            "status": "Hoạt động",
+            "status": "Đang hoạt động",
             "rows": [
               {
                 "name": "Chủ cửa hàng",
-                "badge": "Quản trị"
+                "badge": "Quản trị viên"
               },
               {
-                "name": "Nhân viên ca",
+                "name": "Nhân viên trực ca",
                 "badge": "Có quyền"
               },
               {
-                "name": "Nhà cung cấp",
+                "name": "Nhà cung cấp hàng",
                 "badge": "Tạm thời"
               }
             ]
@@ -189,35 +198,35 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Bớt điểm lộ ra ngoài. Điều khiển chuyển vào trong.",
-          "text": "Thay vì công tắc hay hộp chìa khóa trên tường ngoài, bạn có thể đặt điểm điều khiển ở phía trong cơ sở kinh doanh, nơi được bảo vệ.",
+          "title": "Không cần công tắc trên tường",
+          "text": "Bạn mở và đóng cửa cuốn bằng điện thoại, còn bộ điều khiển được lắp bên trong cửa hàng. Bạn có thể giữ lại công tắc hiện có làm phương án dự phòng để điều khiển bằng tay.",
           "tags": [
-            "Phía trong an toàn",
-            "Ngoài tầm với"
+            "Bộ điều khiển bên trong",
+            "Công tắc tay dự phòng"
           ]
         },
         {
           "icon": "smartphone",
           "title": "Mở và đóng. Ngay trên điện thoại.",
-          "text": "Người có quyền vận hành cửa cuốn từ ứng dụng WIFIGATE, không phải tìm điều khiển từ xa, cũng không phải chuyền nó giữa các nhân viên.",
+          "text": "Ai được cấp quyền đều điều khiển được cửa cuốn từ ứng dụng WIFIGATE, không phải tìm remote hay chuyền remote giữa các nhân viên.",
           "tags": [
-            "Không phụ thuộc điều khiển",
+            "Không phụ thuộc remote",
             "Kết nối trực tiếp"
           ]
         },
         {
           "icon": "key-off",
           "title": "Bớt chìa khóa dễ bị sao chép hay thất lạc.",
-          "text": "Chìa khóa có thể bị sao chép, bị mất hoặc không bao giờ được trả lại. Quyền truy cập vào điện thoại mang tính cá nhân và bạn có thể thu hồi nó bằng một cú chạm.",
+          "text": "Chìa khóa có thể bị sao chép, bị mất hoặc quên trả lại. Còn quyền trên điện thoại là của riêng từng người, và bạn có thể thu hồi ngay trong ứng dụng.",
           "tags": [
             "Không phải thay khóa",
-            "Không phải thu hồi thiết bị"
+            "Không phải thu lại chìa khóa"
           ]
         },
         {
           "icon": "timer",
-          "title": "Quyền tạm thời. Chỉ khi cần.",
-          "text": "Chia sẻ cho nhà cung cấp hoặc nhân viên thời vụ quyền ra vào có thời hạn, tự ngừng hoạt động khi hết giờ.",
+          "title": "Quyền ra vào theo thời gian bạn chọn",
+          "text": "Bạn gửi cho nhà cung cấp và nhân viên thời vụ một đường link kèm quyền ra vào tạm thời.",
           "tags": [
             "Nhà cung cấp",
             "Nhân viên thời vụ"
@@ -225,94 +234,96 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Hoạt động dễ dàng với tầm nhìn rõ ràng",
-          "text": "Sử dụng điện thoại của bạn ở vị trí thoải mái gần cửa cuốn lăn. Giữ toàn bộ khu vực cửa cuốn trong tầm nhìn trong khi vận hành nó.",
+          "title": "Điều khiển thuận tiện. Nhìn rõ toàn bộ cửa cuốn.",
+          "text": "Bạn đứng ở khoảng cách thuận tiện và điều khiển cửa cuốn bằng điện thoại, thay vì phải đứng sát công tắc với chìa khóa trong tay.",
           "tags": [
-            "Khoảng cách thoải mái",
-            "Không cầm chìa khóa"
+            "Khoảng cách thuận tiện",
+            "Không cần cầm chìa"
           ]
         },
         {
           "icon": "lock",
-          "title": "Vận hành hằng ngày. Gọn gàng và an toàn hơn.",
-          "text": "WIFIGATE được lắp trên bộ điều khiển cửa cuốn hiện có, và dữ liệu được lưu mã hóa ngay trên thiết bị.",
+          "title": "Kết nối với cửa cuốn sẵn có.",
+          "text": "WIFIGATE kết nối với hệ thống điều khiển hiện có của cửa cuốn.",
           "tags": [
-            "Giải pháp bên trong",
-            "Dữ liệu mã hóa"
+            "Dùng hệ thống sẵn có",
+            "Điều khiển bằng điện thoại"
           ]
         },
         {
           "icon": "store",
-          "title": "Cho mọi doanh nghiệp có cửa cuốn điện.",
-          "text": "Ở bất cứ nơi nào bạn muốn bớt chìa khóa và bớt điều khiển từ xa bị chuyền tay.",
+          "title": "Cho mọi cơ sở kinh doanh có cửa cuốn điện.",
+          "text": "Dành cho mọi nơi muốn bớt chìa khóa và bớt remote bị chuyền tay. Chỉ phù hợp với cửa cuốn dùng điện một pha.",
           "tags": [
             "Cửa hàng",
-            "Kho hàng",
-            "Lối vào phục vụ"
+            "Nhà kho",
+            "Lối vào phụ"
           ]
         }
       ],
       "seoTitle": "Điều khiển cửa cuốn thông minh cho cửa hàng | WIFIGATE",
-      "seoDescription": "WIFIGATE điều khiển cửa cuốn của doanh nghiệp và cửa hàng bằng điện thoại, với quản lý quyền, ít phụ thuộc chìa khóa và remote, giảm điểm ra vào lộ bên ngoài.",
+      "seoDescription": "WIFIGATE điều khiển cửa cuốn của doanh nghiệp và cửa hàng bằng điện thoại: quản lý quyền, bớt phụ thuộc chìa khóa và remote, giảm điểm mở cửa lộ ra ngoài.",
       "imageAlt": "Chủ cửa hàng mở cửa cuốn bằng điện thoại",
       "faq": [
         {
           "question": "WIFIGATE mở cửa cuốn như thế nào?",
-          "answer": "WIFIGATE được kết nối với bộ điều khiển cửa cuốn và cho phép người có quyền mở, đóng cửa từ ứng dụng WIFIGATE. Việc điều khiển chuyển vào phía trong an toàn, thay cho công tắc chìa khóa hay remote đặt bên ngoài."
+          "answer": "Bạn quản lý cửa cuốn trong ứng dụng WIFIGATE, rồi mở và đóng trực tiếp bằng điện thoại qua Bluetooth."
         },
         {
-          "question": "Mỗi nhân viên có thể có quyền riêng cho cửa cuốn không?",
-          "answer": "Có. Mỗi nhân viên, quản lý hoặc nhà cung cấp nhận một quyền cá nhân có thể thu hồi bất cứ lúc nào, không cần thu lại chìa khóa hay remote."
+          "question": "Có thể cấp quyền mở cửa cuốn riêng cho từng nhân viên không?",
+          "answer": "Có. Mỗi nhân viên, quản lý hay nhà cung cấp nhận một quyền riêng mà bạn có thể gỡ bất cứ lúc nào, không phải thu lại chìa khóa hay remote."
         },
         {
           "question": "Có thể cấp quyền tạm thời cho nhà cung cấp không?",
-          "answer": "Có. Bạn có thể chia sẻ quyền ra vào có thời hạn với nhà cung cấp hoặc nhân viên thời vụ, và quyền này ngừng hoạt động khi hết thời gian."
+          "answer": "Có. Bạn có thể chia sẻ quyền ra vào có thời hạn với nhà cung cấp hoặc nhân viên thời vụ.*",
+          "note": "* Nhà cung cấp cũng cần cài ứng dụng WIFIGATE để việc mở và đóng cửa cuốn được bảo mật."
         },
         {
-          "question": "Tôi có thể xem ai đã mở cửa cuốn và khi nào không?",
-          "answer": "Có. Lịch sử hoạt động cho biết ai đã vận hành cửa cuốn và khi nào."
+          "question": "Có xem được ai đã mở cửa cuốn và lúc nào không?",
+          "answer": "Có. Lịch sử thao tác cho biết ai đã điều khiển cửa cuốn và lúc nào."
         },
         {
-          "question": "Tôi có cần thay thế cửa cuốn hoặc động cơ không?",
-          "answer": "Không. WIFIGATE kết nối với bộ điều khiển cửa cuốn hiện có."
+          "question": "Có phải thay cửa cuốn hoặc mô-tơ không?",
+          "answer": "Không. WIFIGATE được lắp vào hệ thống điều khiển hiện có của cửa cuốn."
         },
         {
-          "question": "Tôi có thể mở cửa cuốn từ xa không?",
-          "answer": "Không. Cửa cuốn điện chỉ có thể được vận hành từ ứng dụng WIFIGATE khi bạn ở gần nó."
+          "question": "Có thể mở cửa cuốn từ xa không?",
+          "answer": "Không. Vì lý do an toàn, cửa cuốn điện chỉ điều khiển được từ ứng dụng WIFIGATE khi bạn đang ở gần cửa."
         },
         {
-          "question": "Doanh nghiệp của tôi có cần kết nối Internet hoặc Wi-Fi không?",
-          "answer": "Không. Việc mở từ điện thoại gần cửa cuốn hoạt động qua Bluetooth và không phụ thuộc vào Internet."
+          "question": "Cửa hàng có cần internet hay WiFi không?",
+          "answer": "Không*. Khi bạn ở gần cửa cuốn, điện thoại mở cửa qua Bluetooth và không phụ thuộc vào internet.",
+          "note": "* Nếu dùng WIFIGATE Manager để quản lý từ xa, bạn cần kết nối bộ điều khiển với WiFi."
         }
       ]
     },
     "electric-gates": {
       "label": "Cổng tự động và barie bãi xe",
-      "title": "Mở cổng đâu cần bị trừ tiền tự động mỗi tháng!",
-      "heroLead": "Các hệ thống mở cổng bằng điện thoại thường đi kèm thuê bao hằng tháng, cứ thế bị trừ tiền mỗi tháng. Hãy chuyển sang giải pháp mở cổng thông minh không phí thuê bao, không trừ tiền tự động, với quyền cá nhân và tính năng tự động mở cho người dùng thường xuyên.",
+      "title": "Cách thông minh để mở cổng tự động và barie bãi xe",
+      "heroLead": "Mở cổng hoặc barie bãi xe bằng điện thoại. Với Auto Open, lối vào mở ra khi bạn đến nơi, điện thoại vẫn nằm trong túi. Bạn trả tiền một lần cho bộ điều khiển, và việc mở tại chỗ không cần gói thuê bao.",
       "highlights": [
         {
           "icon": "handsfree",
-          "title": "Tự động mở cổng mỗi ngày khi bạn về",
-          "text": "Tính năng Tự động mở (Auto Open) nhận biết khi bạn đến nơi và mở cổng cho bạn. Không phải lục tìm remote trong hộc xe hay hạ kính xe giữa trời mưa."
+          "title": "Tự động mở khi đi về hằng ngày",
+          "text": "Tự động mở (Auto Open) nhận biết bạn đã đến nơi và mở cổng cho bạn."
         },
         {
           "icon": "clock",
           "title": "Quyền tạm thời cho nhà cung cấp hoặc khách",
-          "text": "Thay vì nhận cuộc gọi nhờ mở cổng vào lúc không tiện, bạn gửi một quyền ra vào chỉ có hiệu lực trong đúng khung giờ cần thiết, sau đó tự động đóng lại."
+          "text": "Thay vì mở cổng từ xa cho từng nhà cung cấp hay từng vị khách, bạn gửi trước cho họ quyền ra vào tạm thời."
         },
         {
-          "icon": "gate",
-          "title": "Ổn định, đáng tin cậy và riêng tư",
-          "text": "Họ tên và số điện thoại là thông tin nhạy cảm, nhất là trong thời đại AI. Với WIFIGATE, danh sách người dùng được lưu ngay trên thiết bị, được mã hóa và tách biệt khỏi internet, cùng một hệ thống ổn định, đáng tin cậy cho việc mở cổng hằng ngày."
+          "icon": "nobill",
+          "title": "Không thuê bao. Không phí định kỳ.",
+          "text": "Bạn trả tiền một lần cho thiết bị, không có thuê bao hằng tháng, không có khoản phí định kỳ nào."
         }
       ],
-      "paragraph": "Cổng tự động và barie bãi xe phục vụ cư dân, nhân viên, khách và nhà cung cấp, nhưng việc quản lý remote, mã số và các cuộc gọi nhờ mở cổng nhanh chóng trở nên rắc rối. WIFIGATE cho phép mở cổng bằng điện thoại, chia sẻ quyền ra vào cố định hoặc tạm thời, dùng tính năng tự động mở cho người dùng thường xuyên và thiết lập sự kiện theo lịch khi cần. Hệ thống được thiết kế để vận hành bảo mật, mã hóa và riêng tư, không cần thuê bao hằng tháng hay trừ tiền tự động, và bạn vẫn có thể tiếp tục dùng remote hiện có song song với điều khiển từ ứng dụng.",
+      "paragraph": "Cổng tự động và barie bãi xe phục vụ cư dân, nhân viên, khách và nhà cung cấp, nhưng việc quản lý remote, mã số và những cuộc gọi nhờ mở cổng nhanh chóng trở nên phiền phức. Với WIFIGATE, bạn mở cổng bằng điện thoại, chia sẻ quyền ra vào cố định hoặc tạm thời, bật tính năng Tự động mở cho người dùng thường xuyên và đặt sự kiện theo lịch khi cần. Hệ thống được thiết kế để hoạt động an toàn, riêng tư và có mã hóa, không cần thuê bao hằng tháng hay phí định kỳ, và bạn vẫn có thể tiếp tục dùng remote hiện có song song với ứng dụng.",
       "benefits": [
         {
           "icon": "smartphone",
-          "title": "Cổng hay barie bãi xe. Mở ngay từ điện thoại.",
-          "text": "Bất kỳ ai đã được cấp quyền, cố định hoặc tạm thời, đều mở được cổng tự động hoặc barie bãi xe từ ứng dụng WIFIGATE.",
+          "title": "Cổng hay barie bãi xe. Mở ngay trên điện thoại.",
+          "text": "Ai được cấp quyền, dù cố định hay tạm thời, đều mở được cổng tự động hoặc barie bãi xe từ ứng dụng WIFIGATE qua Bluetooth.",
           "tags": [
             "Cổng tự động",
             "Barie bãi xe",
@@ -343,17 +354,17 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Không thuê bao. Không trừ tiền tự động.",
-          "text": "Bạn thanh toán một lần cho thiết bị và lắp đặt, không thuê bao hằng tháng, không phí định kỳ.",
+          "title": "Đáng tin cậy và riêng tư.",
+          "text": "Tên và số điện thoại là thông tin nhạy cảm, nhất là trong thời đại AI. Với WIFIGATE, chúng được lưu trữ an toàn dưới dạng mã hóa.",
           "tags": [
-            "Thanh toán một lần",
-            "Thiết bị và lắp đặt"
+            "Dữ liệu mã hóa",
+            "Riêng tư"
           ]
         },
         {
           "icon": "send",
-          "title": "Quyền tạm thời. Tự đóng lại.",
-          "text": "Thay vì nhận cuộc gọi nhờ mở cổng, bạn gửi một quyền chỉ có hiệu lực trong đúng khung giờ cần thiết.",
+          "title": "Quyền tạm thời. Tự hết hạn.",
+          "text": "Thay vì phải nghe điện thoại nhờ mở cổng, bạn gửi trước một quyền ra vào chỉ có hiệu lực trong đúng khung giờ cần thiết.",
           "tags": [
             "Khách",
             "Nhà cung cấp",
@@ -362,17 +373,17 @@ export default {
         },
         {
           "icon": "hands-free",
-          "title": "Auto Open. Cổng mở khi bạn đến.",
-          "text": "Với người dùng thường xuyên, tính năng tự động mở nhận biết khi bạn đến nơi và mở cổng, không phải tìm điều khiển từ xa hay hạ kính xe giữa trời mưa.",
+          "title": "Cổng mở ra khi bạn đến nơi.",
+          "text": "Trải nghiệm ra vào tự động dành cho người dùng được cấp quyền.",
           "tags": [
             "Người dùng thường xuyên",
-            "Ra vào hằng ngày"
+            "Đi về hằng ngày"
           ]
         },
         {
           "icon": "calendar-clock",
           "title": "Sự kiện theo lịch. Theo ngày và giờ.",
-          "text": "Đặt trước những ngày và giờ cổng được giữ mở, dưới dạng sự kiện hằng tuần hoặc một lần.",
+          "text": "Bạn đặt trước những ngày giờ cổng được giữ mở, dưới dạng sự kiện hằng tuần hoặc chỉ một lần.",
           "tags": [
             "Hằng tuần",
             "Một lần"
@@ -380,94 +391,94 @@ export default {
         },
         {
           "icon": "remote",
-          "title": "Ứng dụng hay điều khiển từ xa. Bạn chọn.",
-          "text": "Điều khiển từ xa hiện có vẫn hoạt động song song với ứng dụng, nên bạn không phải bỏ đi thứ gì.",
+          "title": "Ứng dụng hay remote. Tùy bạn chọn.",
+          "text": "Các remote tương thích với hệ thống vẫn hoạt động song song với ứng dụng.",
           "tags": [
-            "Điều khiển hiện có",
-            "Điều khiển bằng ứng dụng"
+            "Remote hiện có",
+            "Mở bằng ứng dụng"
           ]
         },
         {
           "icon": "user-plus",
-          "title": "Bớt phải phát điều khiển từ xa.",
-          "text": "Thay vì phát điều khiển từ xa cho từng cư dân, nhân viên hay nhà cung cấp, bạn cấp cho mỗi người một quyền cá nhân trong ứng dụng.",
+          "title": "Quyền riêng thay cho remote.",
+          "text": "Cư dân, nhân viên và nhà cung cấp, mỗi người có một quyền riêng trong ứng dụng, thay cho chiếc remote cần phải bảo dưỡng.",
           "tags": [
-            "Quyền cá nhân",
+            "Quyền riêng",
             "Quản lý trong ứng dụng"
           ]
         },
         {
           "icon": "history",
           "title": "Lịch sử mở cổng. Kiểm soát và minh bạch.",
-          "text": "Xem ai đã mở cổng và vào lúc nào trong lịch sử ra vào gần đây.",
+          "text": "Trong lịch sử ra vào gần đây, bạn xem được ai đã mở cổng và lúc nào.",
           "tags": [
-            "Lịch sử gần đây",
-            "Ai và khi nào"
+            "Có sẵn lịch sử",
+            "Ai và lúc nào"
           ]
         }
       ],
-      "seoTitle": "Kiểm soát ra vào cổng tự động và barie không thuê bao | WIFIGATE",
-      "seoDescription": "WIFIGATE mở cổng tự động và barie bãi xe bằng điện thoại, với Auto Open, sự kiện theo lịch, remote hiện có, quản lý quyền, không thuê bao hay trừ tiền tự động.",
-      "imageAlt": "Tài xế mở barie bãi xe và cổng tự động bằng điện thoại",
+      "seoTitle": "Kiểm soát ra vào cổng tự động, barie, không thuê bao | WIFIGATE",
+      "seoDescription": "WIFIGATE mở cổng tự động và barie bãi xe bằng điện thoại: Auto Open, sự kiện theo lịch, remote hiện có, quản lý quyền, không thuê bao tháng hay phí định kỳ.",
+      "imageAlt": "Người lái xe mở barie bãi xe và cổng tự động bằng điện thoại",
       "faq": [
         {
-          "question": "Cổng có cần thẻ SIM hay internet không?",
-          "answer": "Không*. Việc mở cổng bằng điện thoại ngay tại cổng hoạt động qua Bluetooth, không cần thẻ SIM, gói cước internet hay router Wi‑Fi.",
-          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, hãy kết nối bộ điều khiển với Wi‑Fi. Ngay cả khi đó, việc mở cổng bằng điện thoại tại cổng vẫn hoạt động qua Bluetooth."
+          "question": "Ở cổng có cần kết nối WiFi hay thẻ SIM không?",
+          "answer": "Không*. Khi bạn ở gần cổng, điện thoại mở cổng qua Bluetooth và không phụ thuộc vào internet.",
+          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, bạn cần kết nối bộ điều khiển với WiFi. Ngay cả khi đó, việc mở bằng điện thoại ở gần cổng vẫn hoạt động qua Bluetooth."
         },
         {
           "question": "Có thể tiếp tục dùng remote hiện có không?",
-          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với điều khiển từ ứng dụng.",
-          "note": "* Với các mẫu có hỗ trợ remote, sau khi kiểm tra tương thích."
+          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với ứng dụng.",
+          "note": "* Với mẫu có hỗ trợ remote và sau khi kiểm tra tính tương thích."
         },
         {
           "question": "Có phải trả phí hằng tháng không?",
-          "answer": "Không*. Bạn thanh toán một lần cho thiết bị và lắp đặt, và việc mở cổng bằng điện thoại không cần thuê bao hay phí định kỳ.",
+          "answer": "Không*. Bạn trả tiền một lần cho thiết bị, và việc mở bằng điện thoại không cần thuê bao hay phí định kỳ.",
           "note": "* Quản lý từ xa qua WIFIGATE Manager là một dịch vụ riêng."
         },
         {
           "question": "Làm sao để cấp quyền tạm thời cho nhà cung cấp hoặc khách?",
-          "answer": "Gửi trước một quyền từ ứng dụng WIFIGATE cho đúng khung giờ cần thiết, và quyền sẽ tự động đóng lại.*",
+          "answer": "Từ ứng dụng WIFIGATE, bạn gửi trước một quyền ra vào cho đúng khung giờ cần thiết, và quyền này tự hết hạn.*",
           "note": "* Nhà cung cấp hoặc khách cần cài ứng dụng WIFIGATE để mở cổng."
         },
         {
-          "question": "Tự động mở (Auto Open) hoạt động thế nào?",
-          "answer": "Quản trị viên của hệ thống quyết định ai được dùng Auto Open. Người có Auto Open sẽ vào khi cổng tự mở, không cần lấy điện thoại ra khỏi túi."
+          "question": "Tính năng Tự động mở (Auto Open) hoạt động thế nào?",
+          "answer": "Quản trị viên hệ thống quyết định ai được dùng tính năng Tự động mở. Với những người này, cổng tự mở khi họ đến và họ đi vào mà không cần lấy điện thoại ra khỏi túi."
         },
         {
-          "question": "Có thể xem ai đã mở cổng và vào lúc nào không?",
-          "answer": "Có*. Khi bật lịch sử ra vào, bạn có thể xem trong ứng dụng ai đã mở cổng và vào lúc nào.",
-          "note": "* Với WIFIGATE Manager và bộ điều khiển kết nối Wi‑Fi, bạn có thể xem lịch sử và quản lý quyền từ bất cứ đâu qua bảng điều khiển web."
+          "question": "Có xem được ai đã mở cổng và lúc nào không?",
+          "answer": "Có*. Khi bật lịch sử ra vào, bạn xem được trong ứng dụng ai đã mở cổng và lúc nào.",
+          "note": "* Với WIFIGATE Manager và bộ điều khiển đã kết nối WiFi, bạn có thể xem lịch sử và quản lý quyền từ bất cứ đâu qua bảng điều khiển trên web."
         }
       ]
     },
     "garage-doors": {
       "label": "Cửa gara và chỗ đỗ xe riêng",
-      "title": "Remote RF giá rẻ có thể dễ bị sao chép!",
-      "heroLead": "Remote RF đơn giản có thể dễ bị sao chép và cho phép người không được cấp quyền ra vào. WIFIGATE bảo vệ quyền ra vào bằng nhiều lớp bảo mật tiên tiến, lưu trữ mã hóa và bảo vệ quyền riêng tư của người dùng.",
+      "title": "Ra vào thông minh cho gara và chỗ đỗ xe riêng",
+      "heroLead": "Mở cửa gara hoặc cổng chỗ đỗ xe bằng điện thoại. Người trong nhà có quyền riêng, còn khách thì bạn có thể cấp quyền tạm thời. Nhờ vậy, bạn bớt phụ thuộc vào remote.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Mất remote không còn là vấn đề",
-          "text": "Chiếc remote rơi khỏi túi vẫn mở được gara cho người nhặt được, và không có cách nào vô hiệu hóa nó. Quyền trên điện thoại thì thu hồi ngay lập tức, không phải thay mô-tơ hay cài lại remote."
-        },
-        {
-          "icon": "users",
-          "title": "Biết ai đã mở và vào lúc nào",
-          "text": "Khi mọi người dùng chung một remote, không thể biết ai đã vào. Với WIFIGATE, mỗi người mở cửa bằng quyền cá nhân, và lịch sử ra vào cho bạn thấy ai đã mở, vào lúc nào."
-        },
-        {
           "icon": "phone",
-          "title": "Bớt phụ thuộc vào vật dụng ra vào",
-          "text": "Thay vì giữ một remote cho mỗi xe và mỗi người, bạn mở bằng chiếc điện thoại luôn mang theo. Bớt remote phải mua, cài đặt, bàn giao và quản lý."
+          "title": "Điện thoại thay cho remote",
+          "text": "Không cần thêm remote nào nữa. Điện thoại của bạn mở gara qua ứng dụng."
+        },
+        {
+          "icon": "private",
+          "title": "Mã hóa và bảo mật",
+          "text": "Remote có thể có lỗ hổng bảo mật và bị sao chép tín hiệu. Ứng dụng WIFIGATE kết nối với gara qua đường truyền được mã hóa và bảo mật."
+        },
+        {
+          "icon": "history",
+          "title": "Lịch sử ra vào",
+          "text": "Khi bật lịch sử, bạn xem được ai đã mở hoặc đóng gara và lúc nào."
         }
       ],
-      "paragraph": "Cửa gara và chỗ đỗ xe riêng thường được điều khiển bằng remote vật lý, vốn có thể bị thất lạc, nằm lại trong tay người không còn cần quyền ra vào, hoặc bị sao chép trong một số trường hợp. WIFIGATE cho phép chuyển sang ra vào kỹ thuật số bằng điện thoại, quản lý quyền cho người thân, nhân viên hoặc khách, và chia sẻ quyền tạm thời mà không phải giao remote hay mã số. Nhờ vậy, việc sử dụng trở nên tiện lợi, riêng tư và gọn gàng hơn, ít phụ thuộc vào vật dụng ra vào.",
+      "paragraph": "Cửa gara và chỗ đỗ xe riêng thường được điều khiển bằng remote cầm tay. Remote đôi khi bị thất lạc, nằm lại trong tay người không còn cần ra vào, hoặc trong một số trường hợp bị sao chép. WIFIGATE đưa việc điều khiển lên điện thoại bằng quyền ra vào kỹ thuật số, cho phép bạn quản lý quyền của người thân, nhân viên hoặc khách, và chia sẻ quyền tạm thời mà không phải đưa remote hay mã số. Nhờ đó, việc sử dụng tiện lợi hơn, riêng tư hơn, ngăn nắp hơn và ít phụ thuộc vào những vật dụng phải mang theo.",
       "benefits": [
         {
           "icon": "users",
-          "title": "Quyền cá nhân cho từng người ra vào.",
-          "text": "Thêm và xóa người thân, nhân viên và khách ngay trong ứng dụng, và mỗi người mở cửa từ điện thoại của mình bằng quyền riêng.",
+          "title": "Quyền riêng cho từng người ra vào.",
+          "text": "Bạn thêm và xóa người thân, nhân viên, khách ngay trong ứng dụng. Mỗi người mở bằng điện thoại của mình, với quyền riêng của mình, qua Bluetooth.",
           "tags": [
             "Người thân",
             "Nhân viên",
@@ -476,11 +487,11 @@ export default {
           "visual": {
             "type": "roster",
             "heading": "Quyền vào gara",
-            "status": "Hoạt động",
+            "status": "Đang hoạt động",
             "rows": [
               {
                 "name": "Mẹ",
-                "badge": "Quản trị"
+                "badge": "Quản trị viên"
               },
               {
                 "name": "Khôi",
@@ -495,8 +506,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Giảm rủi ro từ điều khiển bị mất hay bị sao chép.",
-          "text": "Điều khiển từ xa bị mất, bị chuyền tay hay bị sao chép vẫn có thể tiếp tục mở cửa, còn quyền trên điện thoại được gỡ khỏi ứng dụng chỉ trong tích tắc.",
+          "title": "Bớt rủi ro khi remote bị mất hay bị sao chép.",
+          "text": "Quyền nào không còn cần nữa, bạn gỡ ngay trong ứng dụng, không phải thay remote hay cài lại mã cho remote.",
           "tags": [
             "Bị mất",
             "Bị chuyền tay",
@@ -506,7 +517,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Cửa gara mở bằng điện thoại.",
-          "text": "WIFIGATE được kết nối với cửa gara, và bạn mở cửa từ ứng dụng WIFIGATE trên chiếc điện thoại bạn vẫn luôn mang theo.",
+          "text": "WIFIGATE kết nối với hộp điều khiển của cửa gara, và bạn mở cửa bằng một chạm trong ứng dụng.",
           "tags": [
             "Kết nối trực tiếp",
             "Không cần SIM"
@@ -514,17 +525,17 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Bớt điều khiển từ xa. Bớt phiền toái.",
-          "text": "Bớt điều khiển từ xa phải mua, cài đặt, bàn giao và quản lý, thay vì mỗi xe và mỗi người một chiếc.",
+          "title": "Không thuê bao. Không phí định kỳ.",
+          "text": "Bạn trả tiền một lần cho thiết bị, và việc mở bằng điện thoại không cần thuê bao.",
           "tags": [
-            "Cùng điều khiển hiện có",
+            "Thanh toán một lần",
             "Không thuê bao"
           ]
         },
         {
           "icon": "timer",
-          "title": "Quyền tạm thời. Không phải giao điều khiển.",
-          "text": "Thợ hoặc khách nhận quyền tạm thời kết thúc vào thời điểm bạn chọn, không phải giao điều khiển từ xa hay mã số.",
+          "title": "Quyền tạm thời. Không phải đưa remote.",
+          "text": "Thợ sửa chữa hoặc khách nhận quyền tạm thời, tự kết thúc vào thời điểm bạn chọn.",
           "tags": [
             "Thợ sửa chữa",
             "Khách"
@@ -533,7 +544,7 @@ export default {
         {
           "icon": "garage",
           "title": "Cho chỗ đỗ xe riêng, nhà ở và căn hộ sân vườn.",
-          "text": "WIFIGATE được lắp trên bộ điều khiển hiện có của cửa gara hoặc lối vào chỗ đỗ xe, ở nhà riêng hay căn hộ có sân vườn.",
+          "text": "WIFIGATE được lắp vào hộp điều khiển hiện có của cửa gara hoặc của lối vào chỗ đỗ xe, ở nhà riêng hay căn hộ sân vườn.",
           "tags": [
             "Gara riêng",
             "Chỗ đỗ xe riêng",
@@ -543,88 +554,88 @@ export default {
         {
           "icon": "shield-check",
           "title": "Ra vào riêng tư và bảo mật hơn.",
-          "text": "WIFIGATE bảo vệ quyền ra vào bằng nhiều lớp bảo mật tiên tiến và lưu trữ mã hóa, đồng thời bảo vệ quyền riêng tư của người dùng.",
+          "text": "WIFIGATE giữ an toàn cho việc ra vào bằng nhiều lớp bảo mật tiên tiến và lưu trữ mã hóa, đồng thời bảo vệ quyền riêng tư của người dùng.",
           "tags": [
             "Lưu trữ mã hóa",
-            "Lớp bảo mật",
-            "Quyền riêng tư"
+            "Nhiều lớp bảo mật",
+            "Riêng tư"
           ]
         },
         {
           "icon": "history",
-          "title": "Tiện lợi và an toàn hơn. Mỗi ngày.",
-          "text": "Lịch sử ra vào gần đây cho bạn thấy ai đã mở gara và vào lúc nào.",
+          "title": "Kiểm soát và minh bạch.",
+          "text": "Mọi người trong nhà đều mở bằng quyền riêng, nên lịch sử cho thấy ai đã vào.",
           "tags": [
             "Lịch sử ra vào",
-            "Ai và khi nào"
+            "Ai và lúc nào"
           ]
         }
       ],
-      "seoTitle": "Mở cửa gara và chỗ đỗ xe riêng thông minh | WIFIGATE",
-      "seoDescription": "WIFIGATE mở cửa gara và chỗ đỗ xe riêng bằng điện thoại, ít phụ thuộc remote vật lý, có quyền tạm thời và quản lý ra vào tiện lợi, riêng tư hơn.",
-      "imageAlt": "Người đàn ông mở cửa gara nhà riêng bằng điện thoại tại một ngôi nhà hiện đại",
+      "seoTitle": "Mở cửa gara và cổng chỗ đỗ xe riêng thông minh | WIFIGATE",
+      "seoDescription": "WIFIGATE mở cửa gara và cổng chỗ đỗ xe riêng bằng điện thoại, bớt phụ thuộc vào remote, cấp được quyền tạm thời, quản lý ra vào tiện lợi và riêng tư hơn.",
+      "imageAlt": "Người đàn ông mở cửa gara riêng bằng điện thoại tại một ngôi nhà hiện đại",
       "faq": [
         {
-          "question": "Làm sao để mở cửa gara bằng điện thoại?",
-          "answer": "WIFIGATE kết nối với bộ điều khiển của cửa gara, và bất kỳ ai được cấp quyền đều mở cửa chỉ bằng một chạm trong ứng dụng WIFIGATE qua Bluetooth."
+          "question": "Mở cửa gara bằng điện thoại như thế nào?",
+          "answer": "WIFIGATE kết nối với hộp điều khiển của cửa gara, và ai được cấp quyền đều mở được cửa bằng một chạm trong ứng dụng WIFIGATE, qua Bluetooth."
         },
         {
-          "question": "Có cần thay cửa gara hoặc mô-tơ không?",
-          "answer": "Không. WIFIGATE được lắp trên bộ điều khiển hiện có của cửa gara hoặc lối vào chỗ đỗ xe."
+          "question": "Có phải thay cửa gara hoặc mô-tơ không?",
+          "answer": "Không. WIFIGATE được lắp vào hộp điều khiển hiện có của cửa gara hoặc của lối vào chỗ đỗ xe."
         },
         {
           "question": "Có thể tiếp tục dùng remote hiện có không?",
-          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với điều khiển từ ứng dụng.",
-          "note": "* Với các mẫu có hỗ trợ remote, sau khi kiểm tra tương thích."
+          "answer": "Có*. Các remote tương thích với hệ thống vẫn hoạt động song song với ứng dụng.",
+          "note": "* Với mẫu có hỗ trợ remote và sau khi kiểm tra tính tương thích."
         },
         {
-          "question": "Làm sao để cấp quyền tạm thời cho thợ hoặc khách?",
-          "answer": "Gửi trước một quyền tạm thời từ ứng dụng WIFIGATE, và quyền sẽ tự kết thúc vào thời điểm bạn chọn.*",
-          "note": "* Thợ hoặc khách cần cài ứng dụng WIFIGATE để mở gara."
+          "question": "Làm sao để cấp quyền tạm thời cho thợ sửa chữa hoặc khách?",
+          "answer": "Bạn gửi trước quyền ra vào tạm thời từ ứng dụng WIFIGATE.*",
+          "note": "* Thợ sửa chữa hoặc khách cần cài ứng dụng WIFIGATE để mở gara."
         },
         {
           "question": "Gara có cần internet không?",
-          "answer": "Không*. Việc mở cửa bằng điện thoại ngay tại gara hoạt động qua Bluetooth, không cần thẻ SIM và không cần router.",
-          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, hãy kết nối bộ điều khiển với Wi‑Fi. Ngay cả khi đó, việc mở cửa bằng điện thoại tại gara vẫn hoạt động qua Bluetooth."
+          "answer": "Không*. Khi bạn ở gần gara, điện thoại mở cửa qua Bluetooth, không cần thẻ SIM, không cần router.",
+          "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, bạn cần kết nối bộ điều khiển với WiFi. Ngay cả khi đó, việc mở bằng điện thoại ở gần gara vẫn hoạt động qua Bluetooth."
         },
         {
           "question": "Có phải trả phí hằng tháng không?",
-          "answer": "Không*. Bạn thanh toán một lần cho thiết bị và lắp đặt, và việc mở cổng bằng điện thoại không cần thuê bao hay phí định kỳ.",
+          "answer": "Không*. Bạn trả tiền một lần cho thiết bị, và việc mở bằng điện thoại không cần thuê bao hay phí định kỳ.",
           "note": "* Quản lý từ xa qua WIFIGATE Manager là một dịch vụ riêng."
         }
       ]
     },
     "private-homes": {
       "label": "Nhà riêng",
-      "title": "Nhà riêng không phải là nơi công cộng!",
-      "heroLead": "Mã cửa bạn đưa cho người giao hàng, thợ sửa chữa hay khách vẫn nằm trong tay họ rất lâu sau khi họ rời đi, và còn bị truyền tiếp mà bạn không hề biết. Hãy cấp cho mỗi người một quyền ra vào cá nhân có thời hạn, giúp hạn chế việc ra vào trái phép và nguy cơ mất trộm.",
+      "title": "Ra vào thông minh cho nhà riêng",
+      "heroLead": "Bạn về đến nhà là cổng tự động mở, điện thoại vẫn nằm trong túi. Với khách và người giao hàng, bạn gửi một đường link có chỉ dẫn đường đi và quyền ra vào tạm thời, nên không phải cho mã cửa mỗi lần có người đến.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Mã cửa cứ thế bị truyền tay",
-          "text": "Mã số được chuyển cho người giao hàng, thợ sửa chữa và khách, rồi từ đó truyền đi tiếp mà bạn không hay biết. Và sau đủ nhiều năm, bốn phím bị mòn trên bàn phím tự để lộ những chữ số tạo nên mã."
+          "icon": "handsfree",
+          "title": "Cổng mở khi bạn về đến nhà",
+          "text": "Với Auto Open, cổng tự động mở trong khi điện thoại vẫn nằm trong túi."
         },
         {
-          "icon": "clock",
-          "title": "Quyền tự hết hạn giúp giảm rủi ro",
-          "text": "Người giao hàng cần năm phút thì nhận năm phút. Khi quyền tự hết hạn, không còn lối vào nào cho người không còn được phép vào, và đó chính là điều giúp hạn chế việc ra vào trái phép và nguy cơ mất trộm."
+          "icon": "invite",
+          "title": "Đường link ra vào tạm thời cho khách và người giao hàng",
+          "text": "Chỉ một chạm là gửi được đường link có chỉ dẫn đường đi và quyền ra vào trong khoảng thời gian bạn chọn."
         },
         {
           "icon": "roster",
-          "title": "Một danh sách thay vì phỏng đoán",
-          "text": "Mã dùng chung không có danh sách người nắm giữ. Thay vào đó là một danh sách mà mỗi quyền đều có tên, nên lúc nào bạn cũng biết rõ ai có thể vào nhà."
+          "title": "Mỗi người một quyền riêng",
+          "text": "Người trong nhà và những người làm dịch vụ thường xuyên đều có quyền riêng. Trong ứng dụng, bạn thấy ai đang có quyền ra vào và có thể thu hồi khi cần."
         }
       ],
-      "paragraph": "Ở nhà riêng, bàn phím mã, chìa khóa và remote có thể trở thành điểm yếu. Theo thời gian, phím bàn phím bị mòn hoặc để lại dấu vết, remote có thể thất lạc hoặc bị chuyền tay, và đôi khi mã số được đưa cho người giao hàng, thợ sửa chữa hay khách rồi nằm lại với họ dù không còn cần nữa. WIFIGATE cho phép quản lý lối vào bằng điện thoại, chia sẻ quyền tạm thời cho khách mà không lộ mã cố định, và dễ dàng thu hồi quyền mà không phải thay khóa, mã số hay remote.",
+      "paragraph": "Ở nhà riêng, bàn phím mã, chìa khóa và remote có thể trở thành điểm yếu. Theo thời gian, phím bấm bị mòn hoặc để lại dấu vết, remote có thể thất lạc hoặc bị chuyền tay, còn mã cửa đôi khi được đưa cho người giao hàng, thợ hay khách rồi nằm lại với họ cả khi không còn cần nữa. Với WIFIGATE, bạn quản lý lối vào bằng điện thoại, chia sẻ quyền tạm thời cho khách mà không để lộ mã cố định, và thu hồi quyền dễ dàng mà không phải thay khóa, đổi mã hay đổi remote.",
       "benefits": [
         {
           "icon": "send",
           "title": "Quyền tạm thời. Cho người giao hàng, khách và thợ.",
-          "text": "Gửi một lời mời có thời hạn chỉ hoạt động trong khoảng thời gian bạn chọn, không lộ mã cố định.",
+          "text": "Bạn gửi cho khách một đường link có thông tin vị trí và quyền mở cửa tạm thời, không phải chia sẻ mã cửa.",
           "tags": [
             "Người giao hàng",
             "Khách",
-            "Thợ sửa chữa"
+            "Thợ và dịch vụ"
           ],
           "visual": {
             "type": "invite",
@@ -637,35 +648,35 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Giảm rủi ro từ mã số và điều khiển bị chuyền tay.",
-          "text": "Mỗi người có quyền cá nhân trên điện thoại, nên bạn không phải đưa mã cố định hay điều khiển từ xa cho người giao hàng và khách.",
+          "title": "Bớt rủi ro từ mã và remote bị chuyền tay.",
+          "text": "Mỗi người có quyền riêng trên điện thoại, nên bạn không phải đưa mã cố định hay remote cho người giao hàng và khách.",
           "tags": [
-            "Quyền cá nhân",
-            "Không mã cố định"
+            "Quyền riêng",
+            "Quyền tạm thời"
           ]
         },
         {
           "icon": "user-minus",
-          "title": "Thu hồi quyền. Trong tích tắc, ngay trên điện thoại.",
-          "text": "Khi ai đó không còn được phép vào, bạn gỡ quyền của họ ngay lập tức, không phải thay khóa, mã số hay điều khiển từ xa.",
+          "title": "Thu hồi quyền khi cần",
+          "text": "Bất cứ lúc nào, bạn cũng có thể vào ứng dụng để thu hồi quyền đã cấp trước đây, chẳng hạn khi đổi người dọn dẹp hay đội bảo trì. Không cần thay khóa, đổi mã hay đổi remote.",
           "tags": [
-            "Thu hồi tức thì",
+            "Thu hồi trong ứng dụng",
             "Không phải thay khóa"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Riêng tư hơn. Kiểm soát tốt hơn.",
-          "text": "Khác với mã dùng chung, mỗi quyền đều có tên, nên lúc nào bạn cũng biết rõ ai có thể vào nhà.",
+          "title": "Danh sách quyền luôn cập nhật",
+          "text": "Ứng dụng hiển thị mọi quyền đang có hiệu lực của người trong nhà và người làm dịch vụ.",
           "tags": [
             "Danh sách quyền",
-            "Mỗi quyền một tên"
+            "Quyền nào cũng có tên"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Bớt phụ thuộc vào bàn phím mã, chìa khóa và điều khiển từ xa.",
-          "text": "Quản lý lối vào bằng điện thoại, thay vì dựa vào bàn phím mã, chìa khóa và điều khiển từ xa.",
+          "title": "Mở ngay trên điện thoại.",
+          "text": "Bạn quản lý lối vào từ ứng dụng trên điện thoại, không cần bàn phím mã, chìa khóa hay remote.",
           "tags": [
             "Quản lý bằng điện thoại"
           ]
@@ -673,7 +684,7 @@ export default {
         {
           "icon": "users",
           "title": "Cả gia đình. Quản lý đơn giản.",
-          "text": "Thêm người thân và người dùng thường xuyên trong ứng dụng, mỗi người có quyền ra vào cá nhân.",
+          "text": "Bạn thêm người thân và người dùng thường xuyên vào ứng dụng, mỗi người có quyền ra vào riêng.",
           "tags": [
             "Người thân",
             "Người dùng thường xuyên"
@@ -681,8 +692,8 @@ export default {
         },
         {
           "icon": "gate",
-          "title": "Từ cổng đến gara.",
-          "text": "WIFIGATE phù hợp với cổng, cửa chính, chỗ đỗ xe và cửa gara của nhà riêng, tất cả đều mở từ một ứng dụng.",
+          "title": "Mọi lối vào nhà trong một ứng dụng",
+          "text": "WIFIGATE phù hợp với cổng, cửa ra vào, chỗ đỗ xe và cửa gara của nhà riêng, tất cả đều mở từ một ứng dụng.",
           "tags": [
             "Cổng",
             "Cửa",
@@ -691,66 +702,74 @@ export default {
         },
         {
           "icon": "home",
-          "title": "Ra vào hằng ngày. Tiện lợi hơn.",
-          "text": "Mở cửa bằng chiếc điện thoại trong túi mỗi lần ra khỏi nhà và trở về, không phải nhớ mã hay tìm điều khiển từ xa."
+          "title": "Về đến nhà là cổng mở.",
+          "text": "Với Auto Open, cổng tự động mở khi bạn về đến nơi.",
+          "tags": [
+            "Tự động mở"
+          ]
         }
       ],
-      "seoTitle": "Nhà riêng ra vào thông minh, không mã chung | WIFIGATE",
-      "seoDescription": "WIFIGATE giúp nhà riêng quản lý ra vào bằng điện thoại, chia sẻ quyền tạm thời cho khách và người giao hàng, bớt phụ thuộc vào bàn phím mã, chìa khóa và remote.",
+      "seoTitle": "Ra vào thông minh cho nhà riêng, không mã chung | WIFIGATE",
+      "seoDescription": "Với WIFIGATE, bạn quản lý ra vào nhà riêng bằng điện thoại, cấp quyền tạm thời cho khách và người giao hàng, bớt phụ thuộc bàn phím mã, chìa khóa và remote.",
       "imageAlt": "Người phụ nữ mở cổng nhà riêng bằng điện thoại thay vì dùng bàn phím mã",
       "faq": [
         {
-          "question": "Vì sao WIFIGATE an toàn hơn mã trên bàn phím?",
-          "answer": "Mỗi người có quyền riêng trên điện thoại, nên không có mã cố định để lại dấu vết trên phím hay bị chuyển cho người giao hàng và khách, và bạn có thể thu hồi mọi quyền ngay lập tức."
+          "question": "Nhà tôi đã có chuông cửa intercom. Có phải tháo ra không?",
+          "answer": "WIFIGATE có thể kết nối với chuông cửa intercom hiện có, sau khi kiểm tra tính tương thích. Bạn nên giữ lại intercom để tiếp tục nghe chuông và nói chuyện với khách đến. Lối vào mở được bằng một chạm trên điện thoại, và ở những lối vào tương thích, bạn có thể bật Auto Open để tự động mở khi về đến nhà."
         },
         {
-          "question": "Có thể cho người giao hàng hoặc khách vào một lần không?",
-          "answer": "Có. Bạn gửi một lời mời có thời hạn chỉ hoạt động trong khoảng thời gian bạn chọn, không lộ mã cố định."
+          "question": "Khách nhận được gì trong đường link mời?",
+          "answer": "Chỉ trong một đường link, khách có thông tin vị trí, lối tắt mở chỉ đường trên Waze hoặc Google Maps, và quyền tạm thời để mở lối vào."
         },
         {
-          "question": "WIFIGATE có thể mở những gì ở nhà riêng?",
-          "answer": "Cổng, cửa chính, chỗ đỗ xe và cửa gara trong nhà, tất cả từ một ứng dụng."
+          "question": "Điện thoại của tôi hết pin. Vào nhà bằng cách nào?",
+          "answer": "Nếu cửa hoặc cổng có khóa cơ, bạn mở bằng chìa khóa như bình thường."
         },
         {
-          "question": "Thu hồi quyền ra vào của ai đó như thế nào?",
-          "answer": "Ngay trên điện thoại, trong tích tắc. Không có khóa, mã số hay remote nào phải thay."
+          "question": "Có thể giữ cổng mở vào những giờ cố định, chẳng hạn khi có dịp đặc biệt không?",
+          "answer": "Có. Bạn đặt trước trong ứng dụng khoảng thời gian cổng được giữ mở. Bộ điều khiển chạy theo lịch ngay cả khi điện thoại của bạn không ở gần cổng."
+        },
+        {
+          "question": "Dùng tại nhà có phải trả phí thuê bao hằng tháng không?",
+          "answer": "Không*. Dùng ứng dụng tại nhà không mất phí thuê bao. Bạn trả tiền một lần cho bộ điều khiển, còn việc giao hàng thì sắp xếp với đội ngũ của chúng tôi.",
+          "note": "* Bạn có thể thêm WIFIGATE Manager với phí hằng tháng để mở từ xa và quản lý lối vào ngay trên trình duyệt."
         }
       ]
     },
     "residential-buildings": {
       "label": "Tòa nhà chung cư",
-      "title": "Tòa nhà chung cư không phải là nơi công cộng!",
-      "heroLead": "Mã cố định được chuyền giữa người giao hàng, khách và thợ sửa chữa có thể rơi vào tay kẻ xấu. Hãy cấp quyền ra vào cá nhân có thời hạn, giúp hạn chế việc ra vào trái phép và nguy cơ mất trộm.",
+      "title": "Ra vào thông minh cho tòa nhà chung cư",
+      "heroLead": "Cư dân về đến nơi là cửa tòa nhà tự mở, điện thoại vẫn nằm trong túi. Với khách, chỉ một chạm là gửi được đường link có chỉ dẫn đường đi và quyền ra vào tạm thời. Nhờ vậy, không cần chia sẻ mã cửa cố định, loại mã có thể bị truyền tiếp ngay cả khi khách đã ra về.",
       "highlights": [
         {
           "icon": "roster",
-          "title": "Biết ai đang có quyền ra vào, vào mọi lúc",
-          "text": "Mã dùng chung không có danh sách người nắm giữ. Không thể biết mã đang nằm trong tay ai, ai đã chuyển nó đi và khi nào. Thay vào đó là một danh sách luôn cập nhật, mỗi quyền đều có tên, nên bức tranh ra vào tòa nhà luôn rõ ràng ở mọi thời điểm."
+          "title": "Luôn biết ai đang có quyền ra vào",
+          "text": "Mã cửa dùng chung có thể bị truyền đi mà bạn không hay biết. Với danh sách quyền, lúc nào bạn cũng thấy ai có thể vào tòa nhà."
         },
         {
           "icon": "invite",
           "title": "Gửi chỉ dẫn đường đi bằng một chạm",
-          "text": "Địa chỉ, tầng, căn hộ, mã cổng và mã sảnh. Bạn phải đọc lại cả chuỗi đó cho từng vị khách, từng người giao hàng và từng người thợ. Với WIFIGATE, tất cả gói gọn trong một chạm, và khách tự tìm đến tận cửa."
+          "text": "Khách, người giao hàng và thợ nhận chỉ dẫn đường đi cùng quyền ra vào tạm thời trong một đường link, rồi tự đến tận cửa."
         },
         {
           "icon": "handsfree",
           "title": "Ra vào rảnh tay",
-          "text": "Tính năng Tự động mở (Auto Open) nhận biết khi bạn đến nơi và mở cổng hoặc cửa cho bạn. Không phải lục tìm chìa khóa, không phải rút điện thoại, kể cả khi tay đang bận xách đồ, đẩy xe nôi hay bế con."
+          "text": "Với Auto Open, cổng hoặc cửa mở ra khi bạn đến nơi, kể cả khi điện thoại ở trong túi và hai tay đang bận."
         }
       ],
-      "paragraph": "Ở một tòa nhà chung cư, việc ra vào không dừng lại ở cửa sảnh: còn có cổng, lối vào hầm xe, cửa kho và đôi khi cả cửa hông. Liên quan đến nó không chỉ có cư dân, mà còn có người thuê thay đổi liên tục, ban quản trị hoặc công ty quản lý, tạp vụ, nhân viên bảo trì và các nhà cung cấp thường xuyên. Khi tất cả dựa vào một mã số và vài chiếc remote, mỗi thay đổi nhỏ, như cư dân chuyển đi, remote bị mất hay đổi nhà cung cấp, đều đòi hỏi đổi mã và thông báo lại cho mọi người. WIFIGATE thay thế cách làm đó bằng việc quản lý ra vào bài bản ở cấp tòa nhà.",
+      "paragraph": "Ở tòa nhà chung cư, việc ra vào không chỉ có cửa sảnh: còn có cổng, lối vào hầm để xe, cửa các kho và đôi khi cả cửa hông. Người ra vào cũng không chỉ có cư dân, mà còn có những người thuê đến rồi đi, ban quản trị hoặc công ty quản lý, người dọn vệ sinh, nhân viên bảo trì và các nhà cung cấp thường xuyên. Khi tất cả chỉ dựa vào một mã số và vài chiếc remote, mỗi thay đổi nhỏ, như cư dân chuyển đi, mất remote hay đổi nhà cung cấp, đều buộc phải đổi mã và báo lại cho tất cả mọi người. WIFIGATE thay cách làm đó bằng việc quản lý ra vào bài bản cho cả tòa nhà.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Quyền cá nhân. Cho từng cư dân.",
-          "text": "Thay vì một mã mà ai cũng biết và truyền tiếp, mỗi cư dân có quyền riêng của mình.",
+          "title": "Quyền riêng. Cho từng cư dân.",
+          "text": "Thay cho một mã mà ai cũng biết và truyền cho nhau, mỗi cư dân có quyền riêng của mình.",
           "tags": [
-            "Không mã dùng chung"
+            "Không dùng mã chung"
           ],
           "visual": {
             "type": "roster",
-            "heading": "Quyền ra vào tòa nhà",
-            "status": "Hoạt động",
+            "heading": "Quyền vào tòa nhà",
+            "status": "Đang hoạt động",
             "rows": [
               {
                 "name": "Phạm Thu Trang",
@@ -770,16 +789,16 @@ export default {
         {
           "icon": "user-plus",
           "title": "Cư dân thay đổi. Bạn vẫn nắm quyền kiểm soát.",
-          "text": "Thêm và xóa cư dân mà không phải đổi mã tòa nhà hay thông báo lại cho mọi người.",
+          "text": "Bạn thêm và xóa cư dân mà không phải đổi mã tòa nhà hay báo lại cho tất cả mọi người.",
           "tags": [
-            "Cư dân mới",
+            "Thêm cư dân",
             "Thu hồi quyền"
           ]
         },
         {
           "icon": "wrench",
           "title": "Quyền riêng cho nhân viên dịch vụ",
-          "text": "Tạp vụ, nhân viên bảo trì và nhà cung cấp thường xuyên nhận quyền riêng của mình, không phải mã tòa nhà.",
+          "text": "Nhân viên bảo trì, người dọn vệ sinh và nhà cung cấp thường xuyên nhận quyền riêng của mình, không phải mã tòa nhà.",
           "tags": [
             "Vệ sinh",
             "Bảo trì",
@@ -789,126 +808,128 @@ export default {
         {
           "icon": "building",
           "title": "Không chỉ cửa sảnh",
-          "text": "Phù hợp với cửa sảnh, cổng tòa nhà và lối vào hầm xe, và mỗi cư dân mở các lối này bằng điện thoại với quyền riêng của mình.",
+          "text": "Phù hợp với cửa sảnh, cổng tòa nhà và lối vào hầm để xe. Mỗi cư dân mở bằng điện thoại, với quyền riêng của mình.",
           "tags": [
             "Sảnh",
             "Cổng",
-            "Hầm xe"
+            "Hầm để xe"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Bớt mã số. Bớt điều khiển từ xa.",
-          "text": "Mở lối vào tòa nhà từ điện thoại của bạn mà không cần bàn phím hoặc chìa khóa. Điều khiển từ xa hiện tại của bạn tiếp tục hoạt động.",
+          "title": "Bớt mã số. Bớt remote.",
+          "text": "Cư dân mở lối vào tòa nhà bằng điện thoại, không phải bấm mã hay lấy chìa khóa ra. Với mẫu có hỗ trợ remote, có thể dùng thêm cả remote hiện có sau khi kiểm tra tính tương thích.",
           "tags": [
             "Mở bằng điện thoại",
-            "Điều khiển vẫn dùng được"
+            "Hỗ trợ remote tương thích"
           ]
         },
         {
           "icon": "history",
-          "title": "Minh bạch hơn cho ban quản trị",
-          "text": "Lịch sử ra vào cho ban quản trị hoặc công ty quản lý thấy ai đã mở và vào lúc nào.",
+          "title": "Xem ai đã mở và lúc nào",
+          "text": "Trong lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và lúc nào.",
           "tags": [
-            "Lượt ra vào gần đây",
+            "Có sẵn lịch sử",
             "Công ty quản lý"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Quản lý quyền truy cập từ mọi nơi",
-          "text": "Với WIFIGATE Manager, hãy sử dụng ứng dụng hoặc bảng điều khiển web để thêm cư dân, thu hồi quyền truy cập hoặc kiểm tra lịch sử truy cập mà không cần đến tòa nhà.",
+          "title": "Quản lý từ bất cứ đâu*",
+          "text": "Bạn thêm cư dân và thu hồi quyền ngay trong ứng dụng. Khi bật lịch sử ra vào, bạn xem được ai đã mở và lúc nào.",
           "tags": [
-            "Từ ứng dụng",
-            "Từ bảng điều khiển web"
-          ]
+            "Ngay trong ứng dụng",
+            "Qua bảng điều khiển WIFIGATE Manager*"
+          ],
+          "note": "* Với WIFIGATE Manager và bộ điều khiển đã kết nối WiFi, bạn có thể quản lý quyền và xem lịch sử ra vào từ bất cứ đâu qua bảng điều khiển trên web."
         },
         {
           "icon": "home",
-          "title": "Cư dân mới? Đã có quyền ra vào.",
-          "text": "Người thuê mới có quyền ra vào từ ngày dọn đến, không cần hẹn bàn giao chìa khóa.",
+          "title": "Cư dân mới ra vào thật đơn giản",
+          "text": "Bạn mời cư dân mới qua ứng dụng, và họ có thể mở lối vào bằng điện thoại ngay trong ngày dọn đến.",
           "tags": [
-            "Từ ngày đầu tiên"
+            "Mời cư dân"
           ]
         }
       ],
       "seoTitle": "Kiểm soát ra vào cho tòa nhà chung cư | WIFIGATE",
-      "seoDescription": "WIFIGATE quản lý ra vào thông minh cho tòa nhà chung cư, mở cửa bằng điện thoại, quyền tạm thời cho khách, bớt phụ thuộc bàn phím mã và minh bạch hơn.",
-      "imageAlt": "Nữ cư dân mở lối vào tòa chung cư bằng điện thoại",
+      "seoDescription": "WIFIGATE giúp quản lý ra vào thông minh cho tòa nhà chung cư: mở bằng điện thoại, quyền tạm thời cho khách, bớt phụ thuộc bàn phím mã và minh bạch hơn.",
+      "imageAlt": "Nữ cư dân mở lối vào tòa nhà chung cư bằng điện thoại",
       "faq": [
         {
           "question": "Cư dân vào tòa nhà bằng WIFIGATE như thế nào?",
-          "answer": "Cư dân mở cửa sảnh, cổng hoặc lối vào bãi xe bằng điện thoại, mỗi người với quyền riêng của mình."
+          "answer": "Cư dân mở cửa sảnh, cổng hoặc lối vào chỗ để xe bằng điện thoại, mỗi người với quyền riêng của mình."
         },
         {
           "question": "Khách và người giao hàng vào bằng cách nào?",
-          "answer": "Cư dân gửi lời mời khách có thời hạn, kèm chỉ dẫn đường đi, tất cả trong một chạm, không lộ mã cố định."
+          "answer": "Chỉ một chạm, cư dân gửi cho khách lời mời có thời hạn kèm chỉ dẫn đường đi, không để lộ mã cố định."
         },
         {
-          "question": "Lời mời của khách có hiệu lực trong bao lâu?",
-          "answer": "Lời mời nhanh cho người giao hàng có thể có hiệu lực từ 15 phút đến 24 giờ và tự động hết hạn."
+          "question": "Lời mời khách có hiệu lực trong bao lâu?",
+          "answer": "Lời mời nhanh cho người giao hàng có hiệu lực từ 15 phút đến 24 giờ tùy bạn chọn, và tự hết hạn."
         },
         {
           "question": "Ban quản trị có xem được ai đang có quyền ra vào không?",
-          "answer": "Có. Ban quản lý tòa nhà hoặc công ty quản lý có thể xem và quản lý danh sách cập nhật các quyền truy cập vào tòa nhà. Mỗi quyền có một tên."
+          "answer": "Có. Ban quản trị hoặc công ty quản lý xem và quản lý được danh sách luôn cập nhật của mọi quyền vào tòa nhà, và quyền nào cũng gắn với một cái tên."
         },
         {
-          "question": "Tôi có thể xem ai đã vào tòa nhà không?",
-          "answer": "Có. Trong lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và vào lúc nào."
+          "question": "Có xem được ai đã vào tòa nhà không?",
+          "answer": "Có. Trong lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và lúc nào."
         },
         {
-          "question": "WIFIGATE có thay thế mã chung của tòa nhà không?",
-          "answer": "WIFIGATE loại bỏ nhu cầu chia sẻ một mã chung: mỗi cư dân có quyền cá nhân, còn khách nhận quyền tạm thời thay vì mã của tòa nhà."
+          "question": "Có thể giữ lại chuông cửa intercom hiện có không?",
+          "answer": "Có. Bạn nên lắp WIFIGATE song song và tiếp tục dùng intercom hiện có. Lối vào chưa có intercom cũng lắp được WIFIGATE. Mỗi cư dân có quyền riêng, còn khách thì được gửi quyền ra vào tạm thời mà không cần chia sẻ mã tòa nhà."
         },
         {
-          "question": "Liệu các điều khiển từ xa hiện tại có còn hoạt động không?",
-          "answer": "Có. Bạn có thể mở lối vào từ điện thoại của mình và tiếp tục sử dụng các điều khiển từ xa hiện có như bình thường."
+          "question": "Có dùng được remote hiện có không?",
+          "answer": "Với mẫu có hỗ trợ remote, bạn có thể dùng remote hiện có nếu chúng tương thích với hệ thống. Tính tương thích phụ thuộc vào nhiều yếu tố, trong đó có tần số của remote."
         },
         {
-          "question": "Điều gì xảy ra khi một cư dân chuyển đi hoặc một cư dân mới chuyển đến?",
-          "answer": "Thu hồi quyền truy cập của cư dân cũ chỉ bằng một cú chạm và cấp quyền truy cập cho cư dân mới vào ngày chuyển đến. Không cần phải thay đổi mã hoặc thu thập điều khiển từ xa và chìa khóa."
+          "question": "Khi cư dân chuyển đi hoặc có cư dân mới thì sao?",
+          "answer": "Khi một cư dân chuyển đi, bạn gỡ quyền ra vào của họ trong ứng dụng. Cư dân mới được cấp quyền riêng và có thể mở lối vào bằng điện thoại ngay trong ngày dọn đến."
         },
         {
-          "question": "Lối vào có cần kết nối internet không?",
-          "answer": "Không*. Mở từ điện thoại của bạn gần lối vào hoạt động qua Bluetooth và không phụ thuộc vào truy cập internet. *Với WIFIGATE Manager, bộ điều khiển WIFIGATE ở lối vào kết nối với Wi-Fi để bạn có thể quản lý tòa nhà từ bảng điều khiển web. Tính năng mở cục bộ từ điện thoại vẫn hoạt động qua Bluetooth."
+          "question": "Lối vào tòa nhà có cần internet không?",
+          "answer": "Không*. Khi bạn ở gần lối vào, điện thoại mở cửa qua Bluetooth và không phụ thuộc vào internet. Kể cả khi bộ điều khiển đã kết nối WiFi, việc mở bằng điện thoại ở gần lối vào vẫn hoạt động qua Bluetooth.",
+          "note": "* Để quản lý tòa nhà từ xa trên bảng điều khiển WIFIGATE Manager, cần kết nối bộ điều khiển ở lối vào với WiFi."
         },
         {
-          "question": "Mở cửa tự động (Auto Open) có sẵn cho mọi cư dân không?",
-          "answer": "Ban quản lý tòa nhà, công ty quản lý hoặc quản trị viên quyết định cư dân nào được tự động mở. Cư dân có quyền này có thể vào khi điện thoại vẫn còn trong túi."
+          "question": "Tính năng Tự động mở (Auto Open) có phù hợp với mọi cư dân không?",
+          "answer": "Ban quản trị, công ty quản lý hoặc quản trị viên quyết định cư dân nào được dùng tính năng Tự động mở. Người được cấp tính năng này cứ thế đi vào, không cần lấy điện thoại ra khỏi túi."
         }
       ]
     },
     "office-buildings": {
       "label": "Tòa nhà văn phòng",
-      "title": "Vào văn phòng không cần phải qua lễ tân!",
-      "heroLead": "Khách, ứng viên phỏng vấn và nhà cung cấp phải chờ ai đó xuống mở cửa, còn nhân viên thì được cấp thẻ hoặc giao chìa khóa và phải thu hồi khi nghỉ việc. Hãy cấp cho mỗi người một quyền cá nhân: cố định cho nhân viên, có thời hạn cho tất cả những người khác.",
+      "title": "Ra vào thông minh cho tòa nhà văn phòng",
+      "heroLead": "Nhân viên mở cửa ra vào hoặc cổng hầm để xe bằng điện thoại, mỗi người với quyền riêng của mình. Khách, ứng viên và nhà cung cấp được gửi trước một đường link có chỉ dẫn đường đi và quyền ra vào tạm thời, để có thể vào mà không phải chờ lễ tân mở cửa.",
       "highlights": [
         {
           "icon": "users",
-          "title": "Nhân viên vào làm, nhân viên nghỉ việc",
-          "text": "Thêm hoặc xóa nhân viên trong danh sách trên ứng dụng chỉ bằng một thao tác. Không cần cấp thẻ, thu lại thẻ khi họ nghỉ việc hay thay ổ khóa."
+          "title": "Nhân viên mới vào? Nhân viên nghỉ việc?",
+          "text": "Chỉ một thao tác trong ứng dụng là thêm họ vào hoặc xóa họ khỏi danh sách. Không phải làm thẻ, không phải thu lại thẻ, cũng không phải thay khóa."
         },
         {
           "icon": "invite",
-          "title": "Mời ứng viên phỏng vấn chỉ với một chạm",
-          "text": "Gửi cho ứng viên thư mời phỏng vấn kèm quyền mở cửa đã xác thực và bảo mật, cùng chỉ dẫn đường đi và các thông tin cần thiết."
+          "title": "Mời ứng viên, nhà cung cấp và khách chỉ bằng một chạm",
+          "text": "Bạn gửi trước cho họ lời mời có chỉ dẫn đường đi và thông tin cần thiết, kèm quyền mở cửa được xác thực và bảo mật cho thời gian ghé thăm."
         },
         {
           "icon": "history",
-          "title": "Ghi nhận lượt ra vào cho vận hành và kiểm soát",
-          "text": "Mỗi lần mở cửa đều có tên và thời gian, nên bạn có thể kiểm tra lại ai đã vào tầng, kho hay bãi xe, không cần dựa vào trí nhớ của mọi người."
+          "title": "Nhật ký ra vào để vận hành và kiểm soát",
+          "text": "Mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ. Nhờ đó, lúc nào bạn cũng kiểm tra được ai đã lên tầng, vào kho hay xuống hầm để xe."
         }
       ],
-      "paragraph": "Tòa nhà văn phòng cần cho phép nhân viên, khách, nhà cung cấp và đội vận hành ra vào thuận tiện, mà không tạo áp lực cho lễ tân hay phải quản lý chìa khóa, thẻ một cách thủ công. WIFIGATE cho phép cấp quyền cố định cho nhân viên và quyền tạm thời cho khách, điều khiển ra vào bằng điện thoại, và quản lý lượt ra vào theo cách phù hợp với môi trường doanh nghiệp hiện đại, gọn gàng và ngăn nắp.",
+      "paragraph": "Tòa nhà văn phòng cần tạo điều kiện cho nhân viên, khách, nhà cung cấp và đội vận hành ra vào thuận tiện mà không làm lễ tân quá tải, cũng không phải quản lý chìa khóa hay thẻ một cách thủ công. Với WIFIGATE, bạn cấp quyền cố định cho nhân viên và quyền tạm thời cho khách, kiểm soát việc ra vào ngay trên điện thoại, và quản lý các lượt ra vào sao cho phù hợp với một môi trường doanh nghiệp hiện đại, chỉn chu và ngăn nắp.",
       "benefits": [
         {
           "icon": "user-check",
           "title": "Quyền cố định. Cho từng nhân viên.",
-          "text": "Nhân viên và nhóm có quyền truy cập cá nhân, vĩnh viễn trên điện thoại của họ.",
+          "text": "Nhân viên và các nhóm làm việc có quyền ra vào riêng, cố định, ngay trên điện thoại.",
           "visual": {
             "type": "roster",
-            "heading": "Nhân sự văn phòng",
-            "status": "Hoạt động",
+            "heading": "Đội ngũ văn phòng",
+            "status": "Đang hoạt động",
             "rows": [
               {
                 "name": "Võ Thanh Hương",
@@ -927,8 +948,8 @@ export default {
         },
         {
           "icon": "send",
-          "title": "Quyền có thời hạn. Cho mọi người còn lại.",
-          "text": "Khách nhận lời mời có thời hạn từ trước khi đến, và lời mời có thể kèm cả chỉ dẫn đường đi.",
+          "title": "Quyền có thời hạn. Cho những người còn lại.",
+          "text": "Khách nhận lời mời có thời hạn ngay từ trước khi đến, có thể kèm cả chỉ dẫn đường đi.",
           "tags": [
             "Ứng viên",
             "Nhà cung cấp",
@@ -937,8 +958,8 @@ export default {
         },
         {
           "icon": "door-open",
-          "title": "Giảm tải cho lễ tân và đội vận hành",
-          "text": "Khách vào bằng điện thoại mà không phải chờ ai xuống mở cửa, và lễ tân phải tiếp đón ít lượt hơn.",
+          "title": "Đón khách suôn sẻ",
+          "text": "Khách nhận trước địa chỉ và chỉ dẫn đường đi, rồi mở Waze hoặc Google Maps để dẫn đường bằng một chạm. Đến nơi, họ mở cửa bằng điện thoại mà không phải chờ. Lễ tân và đội vận hành rảnh tay cho công việc hằng ngày.",
           "tags": [
             "Lễ tân",
             "Đội vận hành"
@@ -946,18 +967,18 @@ export default {
         },
         {
           "icon": "building",
-          "title": "Từ cửa chính đến bãi xe",
-          "text": "Phù hợp với cửa ra vào, tầng, phòng và lối vào bãi xe, tất cả đều mở bằng điện thoại.",
+          "title": "Từ cửa ra vào đến hầm để xe",
+          "text": "Một giải pháp cho mọi điểm ra vào trong tòa nhà: cửa ra vào, các phòng và lối vào hầm để xe. Tất cả đều mở bằng điện thoại.",
           "tags": [
             "Cửa ra vào",
             "Tầng và phòng",
-            "Bãi xe"
+            "Hầm để xe"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Người dùng và quyền. Mọi thứ ngăn nắp.",
-          "text": "Việc tham gia và ngừng hoạt động sẽ thực hiện một hành động trong danh sách và khi ai đó rời đi, bạn sẽ xóa quyền truy cập của họ trong ứng dụng.",
+          "title": "Quản lý người dùng và quyền ở cùng một nơi",
+          "text": "Bạn thêm nhân viên mới vào danh sách ngay ngày đầu đi làm và gỡ quyền vào ngày họ nghỉ việc. Mọi việc đều làm trong ứng dụng, và luôn rõ ai đang có quyền ra vào.",
           "tags": [
             "Nhân viên mới",
             "Nghỉ việc"
@@ -965,82 +986,98 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Bớt thẻ, chìa khóa và mã số",
-          "text": "Bớt thẻ ra vào phải cấp và bớt chìa khóa phải thu hồi khi nhân viên nghỉ việc, vì mỗi người vào bằng điện thoại của mình.",
+          "title": "Điện thoại thay cho thẻ, chìa khóa và mã số",
+          "text": "Nhân viên nào cũng vào bằng điện thoại của mình, nên không phải làm thẻ, đánh thêm chìa khóa hay đổi mã khi mã bị lộ. Bớt đồ phải quản lý, bớt cả lỗ hổng an ninh.",
           "tags": [
             "Vào bằng điện thoại"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Hình ảnh hiện đại, tiện lợi cho tòa nhà",
-          "text": "Nhân viên và khách vào bằng điện thoại, phù hợp với môi trường doanh nghiệp hiện đại, gọn gàng và ngăn nắp.",
+          "title": "Lắp đặt kín đáo, không phải sửa tòa nhà",
+          "text": "Bộ điều khiển được lắp ở chỗ khuất và kết nối với hệ thống ra vào hiện có. Cửa, sảnh và mặt tiền vẫn giữ nguyên, chỉ có thêm lựa chọn mở bằng điện thoại.",
           "tags": [
-            "Nhân viên",
-            "Khách"
+            "Lắp đặt kín đáo",
+            "Giữ nguyên tòa nhà"
           ]
         },
         {
           "icon": "history",
-          "title": "Mỗi lần mở đều có tên và thời gian",
-          "text": "Bạn có thể kiểm tra lại ai đã vào tầng, kho hay bãi xe, phục vụ kiểm soát và minh bạch.",
+          "title": "Ghi lại đầy đủ mọi lượt vào",
+          "text": "Mỗi lượt mở đều được lưu kèm tên người dùng, ngày và giờ. Bất cứ lúc nào, bạn cũng có thể kiểm tra ai đã lên tầng, vào kho hay xuống hầm để xe, nhờ đó việc ra vào luôn được kiểm soát và minh bạch.",
           "tags": [
             "Lượt ra vào gần đây",
-            "Ai và khi nào"
+            "Ai và lúc nào"
           ]
         }
       ],
       "seoTitle": "Kiểm soát ra vào cho tòa nhà văn phòng | WIFIGATE",
-      "seoDescription": "WIFIGATE giúp tòa nhà văn phòng quản lý ra vào cho nhân viên, khách và nhà cung cấp bằng điện thoại, với quyền tạm thời, quyền cố định và quản lý hiện đại.",
-      "imageAlt": "Nữ nhân viên mở cửa kính tại văn phòng hiện đại bằng điện thoại",
+      "seoDescription": "WIFIGATE giúp tòa nhà văn phòng quản lý việc ra vào của nhân viên, khách và nhà cung cấp qua điện thoại, với quyền tạm thời, cố định và cách quản lý hiện đại.",
+      "imageAlt": "Nữ nhân viên mở cửa kính trong văn phòng hiện đại bằng điện thoại",
       "faq": [
         {
           "question": "Nhân viên nhận quyền vào văn phòng như thế nào?",
-          "answer": "Nhân viên nhận quyền cố định trên điện thoại, và quyền này được thu hồi ngay khi người đó nghỉ việc."
+          "answer": "Quản trị viên thêm nhân viên trong ứng dụng WIFIGATE và gửi cho họ quyền riêng. Nhân viên mở lối vào bằng điện thoại của mình, và quyền này chỉ được lưu trên chính điện thoại đó."
         },
         {
-          "question": "Khách vào mà không phải chờ ở lễ tân bằng cách nào?",
-          "answer": "Khách nhận quyền tạm thời trước khi đến, nên họ vào bằng điện thoại và lễ tân phải tiếp đón ít lượt hơn."
+          "question": "Thu hồi quyền của nhân viên nghỉ việc như thế nào?",
+          "answer": "Bạn gỡ quyền của họ trong ứng dụng là họ không còn vào được nữa. Không có thẻ phải thu lại, không phải đổi mã hay thay khóa."
         },
         {
-          "question": "WIFIGATE có thể điều khiển những gì trong tòa nhà văn phòng?",
-          "answer": "Cửa ra vào, tầng, phòng và lối vào bãi xe."
+          "question": "Làm sao để khách và nhà cung cấp vào mà không phải chờ ở lễ tân?",
+          "answer": "Bạn gửi trước cho họ một lời mời có thông tin vị trí, lối tắt mở chỉ đường trên Waze hoặc Google Maps và quyền ra vào tạm thời cho giờ hẹn. Quyền này tự hết hạn. Để mở lối vào, khách cần cài ứng dụng WIFIGATE."
         },
         {
-          "question": "Có ghi nhận các lượt ra vào không?",
-          "answer": "Có. Lịch sử ra vào cho biết ai đã mở cửa và vào lúc nào, phục vụ vận hành và minh bạch."
+          "question": "WIFIGATE mở được những điểm ra vào nào trong tòa nhà?",
+          "answer": "Cửa ra vào có khóa điện hoặc khóa từ tương thích, cửa các tầng và các phòng, cùng lối vào hầm để xe. Tất cả đều mở từ cùng một ứng dụng, và bạn quyết định mỗi người dùng được vào những lối nào."
+        },
+        {
+          "question": "Có phải thay cửa hoặc hệ thống ra vào hiện có không?",
+          "answer": "Không. Bộ điều khiển được lắp kín đáo và kết nối với hệ thống ra vào hiện có, sau khi kiểm tra tính tương thích. Cửa, khóa và intercom vẫn được sử dụng tiếp."
+        },
+        {
+          "question": "Lối vào tòa nhà có cần internet không?",
+          "answer": "Không. Điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth, nên ngay tại lối vào không cần sóng di động hay internet. Internet chỉ cần khi nhận lời mời và đăng nhập ứng dụng, còn WiFi chỉ cần khi quản lý từ xa qua WIFIGATE Manager."
+        },
+        {
+          "question": "Các lượt ra vào có được ghi lại không?",
+          "answer": "Có. Mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ, nên lúc nào bạn cũng kiểm tra được ai đã vào và vào lúc nào, phục vụ cho việc kiểm soát và vận hành."
+        },
+        {
+          "question": "Ra vào bằng điện thoại có an toàn hơn thẻ hay mã số không?",
+          "answer": "Có. Mã số có thể bị truyền đi, thẻ có thể bị mất hoặc cho mượn, còn quyền trên WIFIGATE là của riêng từng người, được mã hóa và chỉ lưu trên điện thoại của người dùng. Muốn chuyển sang điện thoại khác thì cần lời mời mới từ quản trị viên, và quyền nào cũng có thể gỡ trong ứng dụng."
         }
       ]
     },
     "entry-doors-magnetic-locks": {
       "label": "Cửa ra vào và khóa từ cho doanh nghiệp",
-      "title": "Mã cửa của doanh nghiệp không nên bị chuyền tay!",
-      "heroLead": "Mã vĩnh viễn được cấp cho nhân viên, nhà cung cấp và kỹ thuật viên có thể được giữ lại với những người không cần vào nữa. Cấp cho nhân viên quyền truy cập cá nhân cũng như lời mời có giới hạn thời gian cho nhà cung cấp và kỹ thuật viên thông qua khóa điện hoặc khóa từ đã có trên cửa của bạn.",
+      "title": "Cách mở thông minh cho cửa có khóa điện hoặc khóa từ",
+      "heroLead": "Dùng điện thoại để mở những cửa có khóa điện hoặc khóa từ tương thích. Nhân viên có quyền riêng, còn nhà cung cấp và kỹ thuật viên có quyền tạm thời. Bạn có thể thu hồi quyền mà không phải đổi mã cửa của doanh nghiệp.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Giảm nguy cơ ra vào trái phép",
-          "text": "Thay vì một mã dùng chung có thể rơi vào tay kẻ xấu, mỗi nhân viên, nhà cung cấp hoặc khách đều có quyền mở cửa cá nhân có thể thu hồi bất cứ lúc nào. Lịch sử ra vào cho biết ai đã mở và vào lúc nào, giúp hạn chế việc ra vào trái phép và nguy cơ mất trộm."
+          "icon": "roster",
+          "title": "Phân quyền theo từng cửa",
+          "text": "Cả đội đều có quyền mở cửa ra vào. Riêng kho hay phòng thiết bị thì chỉ cấp quyền cho những nhân viên cần vào đó."
         },
         {
-          "icon": "clock",
-          "title": "Quyền tạm thời cho nhà cung cấp hoặc kỹ thuật viên",
-          "text": "Một kỹ thuật viên đến làm việc một ngày, một người bán hàng dỡ hàng, một người chuyển phát nhanh cần năm phút: mỗi người sẽ nhận được lời mời cho khoảng thời gian riêng của mình. Chủ sở hữu không cần phải đặc biệt đến hoặc nhận cuộc gọi để mở cửa."
+          "icon": "handsfree",
+          "title": "Vào được cả khi hai tay đang bận",
+          "text": "Khi bạn đến cửa với thùng hàng hay thiết bị trên tay, Auto Open nhả khóa trong lúc điện thoại vẫn nằm trong túi. Áp dụng cho các cửa tương thích."
         },
         {
-          "icon": "phone",
-          "title": "Không cần hệ thống kiểm soát ra vào phức tạp",
-          "text": "Không tủ điều khiển, không phần mềm quản lý, không đầu đọc thẻ phải lắp đặt. Khóa hiện có vẫn ở nguyên chỗ, mọi việc quản lý diễn ra trên ứng dụng."
+          "icon": "invite",
+          "title": "Khách đến đúng cửa",
+          "text": "Khách hàng đến lần đầu nhận một đường link có chỉ dẫn đường đi đến lối vào và quyền mở đúng cửa mà họ được mời."
         }
       ],
-      "paragraph": "Doanh nghiệp nhỏ, phòng khám, studio, kho hàng và văn phòng thường dùng bàn phím mã, chìa khóa hoặc một khóa từ đơn giản. Vấn đề bắt đầu khi mã số bị chuyền giữa nhân viên, nhà cung cấp và khách, hoặc khi cần cấp quyền tạm thời mà không ảnh hưởng đến an ninh. WIFIGATE cho phép quản lý cửa ra vào bằng điện thoại, chia sẻ quyền tạm thời và giảm nhu cầu dùng mã cố định, chìa khóa vật lý hay phối hợp thủ công cho mỗi lượt vào.",
+      "paragraph": "Doanh nghiệp nhỏ, phòng khám, studio, nhà kho và văn phòng đôi khi chỉ dùng bàn phím mã, chìa khóa hoặc một khóa từ đơn giản. Vấn đề bắt đầu khi mã số được truyền giữa nhân viên, nhà cung cấp và khách, hoặc khi cần cho ai đó vào tạm thời mà không ảnh hưởng đến an ninh. Với WIFIGATE, bạn quản lý cửa ra vào bằng điện thoại, chia sẻ quyền tạm thời và bớt phải dùng mã cố định, chìa khóa cơ hay sắp xếp thủ công cho từng lượt vào.",
       "benefits": [
         {
           "icon": "shield-check",
           "title": "Quản lý quyền đơn giản. Và an toàn hơn.",
-          "text": "Mỗi nhân viên, nhà cung cấp hoặc khách đều có một quyền cá nhân mà bạn có thể thu hồi bất cứ lúc nào, và lịch sử ra vào cho biết ai đã mở và vào lúc nào.",
+          "text": "Mỗi nhân viên, nhà cung cấp hay khách có một quyền riêng mà bạn thu hồi được bất cứ lúc nào, và lịch sử ra vào cho biết ai đã mở, lúc nào.",
           "tags": [
-            "Thu hồi mọi lúc",
+            "Thu hồi bất cứ lúc nào",
             "Lịch sử ra vào"
           ],
           "visual": {
@@ -1060,7 +1097,7 @@ export default {
               },
               {
                 "time": "19:30",
-                "name": "Đội tạp vụ",
+                "name": "Đội vệ sinh",
                 "event": "Đã mở"
               }
             ]
@@ -1068,8 +1105,8 @@ export default {
         },
         {
           "icon": "calendar-clock",
-          "title": "Quyền tạm thời tự đóng lại.",
-          "text": "Khách, nhà cung cấp và thợ dịch vụ nhận quyền trong đúng khung giờ của mình, nên chủ cơ sở không phải đến tận nơi chỉ để mở cửa.",
+          "title": "Quyền tạm thời, tự hết hạn.",
+          "text": "Khách, nhà cung cấp và nhân viên dịch vụ nhận quyền ra vào tạm thời, kèm luôn chỉ dẫn đường đi.",
           "tags": [
             "Nhà cung cấp",
             "Kỹ thuật viên",
@@ -1078,8 +1115,8 @@ export default {
         },
         {
           "icon": "lock",
-          "title": "Khóa sẵn có trên cửa. Nay mở bằng điện thoại.",
-          "text": "WIFIGATE phù hợp với cửa ra vào dùng khóa điện hoặc khóa từ và mở cửa bằng điện thoại, còn khóa hiện có vẫn ở nguyên chỗ.",
+          "title": "Giữ nguyên khóa. Thêm cách mở bằng điện thoại.",
+          "text": "Bạn kết nối WIFIGATE với cửa có khóa điện hoặc khóa từ tương thích. Khóa vẫn ở nguyên vị trí, còn cửa thì mở qua ứng dụng.",
           "tags": [
             "Khóa điện",
             "Khóa từ"
@@ -1088,7 +1125,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Nhân viên và quản lý mở bằng điện thoại.",
-          "text": "Mỗi nhân viên và quản lý mở cửa ra vào từ ứng dụng bằng quyền cá nhân, nhờ đó bớt phải phối hợp thủ công cho mỗi lượt vào.",
+          "text": "Mỗi nhân viên và quản lý mở cửa ra vào từ ứng dụng bằng quyền riêng, nên bớt phải sắp xếp thủ công cho từng lượt vào.",
           "tags": [
             "Nhân viên",
             "Quản lý"
@@ -1096,29 +1133,30 @@ export default {
         },
         {
           "icon": "user-check",
-          "title": "Bớt mã số bị chuyền tay.",
-          "text": "Mã đưa cho mọi người có thể nằm lại với người không còn cần vào nữa, còn quyền cá nhân giúp giảm nhu cầu dùng bàn phím mã và mã cố định.",
+          "title": "Mã cửa chỉ mình bạn giữ.",
+          "text": "Bạn cấp cho nhân viên và nhà cung cấp quyền mở cửa riêng trên điện thoại mà không phải chia sẻ mã cửa. Khi ai đó không còn cần vào nữa, bạn thu hồi quyền của họ trong ứng dụng.",
           "tags": [
-            "Bàn phím mã",
-            "Mã cố định"
+            "Mã cửa",
+            "Quyền riêng"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Bớt chìa khóa trong chùm.",
-          "text": "Cửa mở bằng điện thoại, nên bớt chìa khóa vật lý lưu chuyển giữa nhân viên và quản lý.",
+          "title": "Chùm chìa khóa nhẹ bớt.",
+          "text": "Cửa mở bằng điện thoại, nên bớt chìa khóa cơ chuyền qua chuyền lại giữa nhân viên và quản lý.",
           "tags": [
-            "Chìa khóa vật lý"
+            "Chìa khóa cơ"
           ]
         },
         {
           "icon": "door-open",
           "title": "Lối vào hiện đại. Không cần hệ thống phức tạp.",
-          "text": "Không tủ điều khiển, không phần mềm quản lý, không đầu đọc thẻ phải lắp đặt, và mọi việc quản lý diễn ra trên ứng dụng.",
+          "text": "Không tủ điều khiển, không đầu đọc thẻ cạnh cửa. Bạn quản lý quyền ngay trong ứng dụng, và nếu muốn quản lý cả từ xa trên máy tính thì thêm WIFIGATE Manager*.",
           "tags": [
             "Không tủ điều khiển",
             "Không đầu đọc thẻ"
-          ]
+          ],
+          "note": "* WIFIGATE Manager là dịch vụ riêng, có phí hằng tháng và cần bộ điều khiển đã kết nối WiFi."
         },
         {
           "icon": "briefcase",
@@ -1127,67 +1165,75 @@ export default {
           "tags": [
             "Phòng khám",
             "Văn phòng",
-            "Kho hàng"
+            "Nhà kho"
           ]
         }
       ],
       "seoTitle": "Cửa ra vào và khóa từ cho doanh nghiệp | WIFIGATE",
-      "seoDescription": "WIFIGATE mở thông minh cửa ra vào và khóa từ cho doanh nghiệp, quản lý quyền bằng điện thoại, quyền tạm thời và bớt phụ thuộc vào bàn phím mã, chìa khóa.",
+      "seoDescription": "WIFIGATE mở thông minh cửa ra vào và khóa từ của doanh nghiệp: quản lý quyền trên điện thoại, cấp quyền tạm thời, bớt phụ thuộc bàn phím mã và chìa khóa.",
       "imageAlt": "Nữ khách hàng mở cửa ra vào của một cửa hàng nhỏ bằng điện thoại",
       "faq": [
         {
-          "question": "WIFIGATE có hoạt động với khóa từ không?",
-          "answer": "Có. WIFIGATE phù hợp với cửa ra vào dùng khóa điện hoặc khóa từ và mở cửa bằng điện thoại."
+          "question": "Khi bấm “Mở” trên điện thoại, cửa dùng khóa từ sẽ thế nào?",
+          "answer": "Với cửa mở tay tương thích, lệnh từ điện thoại sẽ nhả khóa từ. Sau khi khóa nhả, bạn mở cửa bằng tay như bình thường."
         },
         {
-          "question": "Có thể cấp quyền tạm thời cho kỹ thuật viên hoặc nhà cung cấp không?",
-          "answer": "Có. Bạn chia sẻ quyền tạm thời cho lần ghé thăm thay vì đưa mã cửa."
+          "question": "Khóa từ khác gì với ngàm khóa điện trên khung cửa?",
+          "answer": "Khóa từ giữ cửa đóng bằng lực hút nam châm. Ngàm khóa điện, còn gọi là Electric Strike, nhả phần ngàm trên khung cửa để lưỡi khóa trượt ra và cửa mở được."
         },
         {
-          "question": "Có cần hệ thống kiểm soát ra vào phức tạp không?",
-          "answer": "Không. WIFIGATE là lựa chọn đơn giản, hiện đại cho doanh nghiệp muốn mở cửa bằng điện thoại mà không cần hệ thống kiểm soát ra vào phức tạp."
+          "question": "Có thể thêm bao nhiêu nhân viên vào bộ điều khiển của cửa ra vào?",
+          "answer": "Bộ điều khiển WIFIGATE Work M hỗ trợ tối đa 990 người dùng và tối đa 20 quản trị viên."
         },
         {
-          "question": "Những doanh nghiệp nào sử dụng giải pháp này?",
-          "answer": "Doanh nghiệp nhỏ, phòng khám, studio, văn phòng và kho hàng."
+          "question": "Có thể quản lý cửa của nhiều chi nhánh trên một bảng điều khiển không?",
+          "answer": "Có. Với WIFIGATE Manager, bạn gom cửa của nhiều chi nhánh vào một bảng điều khiển và chỉ định cho mỗi chi nhánh những quản trị viên được quản lý các lối vào của chi nhánh đó."
+        },
+        {
+          "question": "Có thể gắn lời mời mở cửa với một số điện thoại cụ thể không?",
+          "answer": "Có. Với lời mời riêng, quyền ra vào chỉ dành cho số điện thoại của người được mời."
+        },
+        {
+          "question": "Có thể lưu lịch sử mở cửa của doanh nghiệp không?",
+          "answer": "Có. Quản trị viên hệ thống quyết định bật hay tắt việc lưu lịch sử mở cửa."
         }
       ]
     },
     "sports-facilities": {
       "label": "Cơ sở thể thao",
-      "title": "Mã vào cơ sở không nên lan truyền trong nhóm chat!",
-      "heroLead": "Một mã chung được truyền giữa các thành viên, huấn luyện viên và khách sẽ tiếp tục mở cửa ngay cả khi không nên làm như vậy. Cấp cho mỗi thành viên quyền truy cập cá nhân và lời mời cho khách vào giờ bạn chọn. Khi không còn cần quyền truy cập, hãy xóa quyền truy cập đó trong ứng dụng.",
+      "title": "Ra vào thông minh cho cơ sở thể thao",
+      "heroLead": "Hội viên và huấn luyện viên vào bằng điện thoại với quyền riêng. Người chơi và khách nhận một đường link có hiệu lực trong đúng giờ sân hoặc giờ tập dành cho họ.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Lời mời đúng theo giờ đặt sân",
-          "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó. Không ai phải đợi ở cổng để cho họ vào."
+          "title": "Lời mời đúng theo giờ sân",
+          "text": "Với mỗi lượt đặt sân, bạn gửi một đường link ra vào chỉ có hiệu lực trong khung giờ đã đặt."
         },
         {
           "icon": "users",
-          "title": "Các thành viên và huấn luyện viên có quyền truy cập thường xuyên, khách mời",
-          "text": "Các thành viên, huấn luyện viên và nhân viên thông thường được quản lý trên một danh sách và khách sẽ nhận được lời mời theo giờ bạn chọn. Không có chìa khóa đổi tay."
+          "title": "Quyền cố định cho hội viên và huấn luyện viên, lời mời cho khách",
+          "text": "Hội viên, huấn luyện viên và nhân viên có quyền cố định trên điện thoại. Khách nhận lời mời cho những giờ bạn chọn."
         },
         {
           "icon": "history",
-          "title": "Biết ai đã vào và vào lúc nào",
-          "text": "Khi lượng người ra vào thay đổi trong ngày, nhật ký ra vào cho biết ai đã mở lối vào và vào lúc nào."
+          "title": "Biết ai đã vào và lúc nào",
+          "text": "Khi lượng người ra vào thay đổi trong ngày, nhật ký ra vào cho biết ai đã mở lối vào và lúc nào."
         }
       ],
-      "paragraph": "Các cơ sở thể thao, sân padel, sân tennis, phòng tập thể dục và trung tâm huấn luyện cần quản lý quyền ra vào cho các thành viên, huấn luyện viên, đội và khách. WIFIGATE cho phép bạn cấp quyền truy cập tạm thời hoặc vĩnh viễn từ điện thoại của mình, ít phụ thuộc hơn vào khóa hoặc mã chung và cải thiện trải nghiệm truy cập cho người dùng, đặc biệt là tại các cơ sở có lưu lượng truy cập thay đổi suốt cả ngày.",
+      "paragraph": "Cơ sở thể thao, sân padel, sân tennis, phòng gym và khu tập luyện đều cần quản lý việc ra vào của hội viên, huấn luyện viên, nhân viên và khách. Với WIFIGATE, bạn cấp quyền tạm thời hoặc cố định ngay trên điện thoại, bớt phụ thuộc vào chìa khóa hay mã dùng chung và giúp người dùng ra vào thoải mái hơn, nhất là ở những nơi có lượng người ra vào thay đổi trong ngày.",
       "benefits": [
         {
           "icon": "calendar-check",
           "title": "Mỗi lượt đặt sân, một quyền vào riêng.",
-          "text": "Bất cứ ai đặt lịch thi đấu trong một giờ nhất định sẽ nhận được lời mời tham gia vào những giờ đó.",
+          "text": "Với mỗi lượt đặt sân, bạn gửi cho người chơi một đường link ra vào kèm chỉ dẫn đường đi, dùng trong khung giờ đã đặt.",
           "tags": [
-            "Lời mời của khách",
-            "Quyền",
-            "Sự kiện đã lên lịch"
+            "Lời mời khách",
+            "Quyền ra vào",
+            "Sự kiện theo lịch"
           ],
           "visual": {
             "type": "invite",
-            "heading": "Lời mời ra vào",
+            "heading": "Lời mời vào sân",
             "status": "Còn hiệu lực",
             "guest": "Hà, sân 2",
             "when": "Hôm nay 18:00–19:30",
@@ -1196,26 +1242,26 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Đội ngũ quản lý chung.",
-          "text": "Nhiều quản trị viên cùng quản lý cơ sở, mỗi người từ điện thoại của mình.",
+          "title": "Cùng nhau quản lý.",
+          "text": "Nhiều quản trị viên cùng quản lý cơ sở, mỗi người trên điện thoại của mình.",
           "tags": [
             "Tối đa 20 quản trị viên",
-            "Quản lý bằng điện thoại",
+            "Quản lý trên điện thoại",
             "Làm việc nhóm"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Bớt chìa khóa. Bớt mã dùng chung.",
-          "text": "Mã chia sẻ sẽ tiếp tục mở cửa ngay cả khi không nên, trong khi quyền truy cập cá nhân sẽ bị xóa trong ứng dụng khi không còn cần thiết nữa.",
+          "title": "Điện thoại thay cho thẻ từ.",
+          "text": "Không cần phát thẻ từ hay thẻ đeo rồi lại thu về. Hội viên nào cũng vào bằng điện thoại, và khi gói tập kết thúc, bạn gỡ quyền của họ trong ứng dụng.",
           "tags": [
-            "Quyền cá nhân"
+            "Quyền riêng"
           ]
         },
         {
           "icon": "timer",
-          "title": "Lớp học, buổi tập hay sự kiện. Quyền chỉ trong đúng giờ đó.",
-          "text": "Người tham gia lớp học, buổi tập hoặc sự kiện nhận quyền tạm thời chỉ có hiệu lực trong giờ bạn đặt.",
+          "title": "Lớp học, buổi tập hay sự kiện. Chỉ vào được trong đúng giờ đó.",
+          "text": "Người tham gia lớp học, buổi tập hoặc sự kiện nhận quyền tạm thời, chỉ có hiệu lực trong những giờ bạn đặt.",
           "tags": [
             "Sự kiện",
             "Lớp học",
@@ -1224,8 +1270,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Biết ai đã vào và vào lúc nào.",
-          "text": "Lịch sử ra vào cho biết ai đã mở và vào lúc nào, kể cả các lần thử mở bị từ chối, đồng thời hỗ trợ vận hành và làm rõ sự việc.",
+          "title": "Biết ai đã vào và lúc nào.",
+          "text": "Lịch sử ra vào cho biết ai đã mở và lúc nào, kể cả những lần thử bị từ chối, giúp việc vận hành và làm rõ sự việc dễ dàng hơn.",
           "tags": [
             "Kiểm soát",
             "Vận hành",
@@ -1235,15 +1281,15 @@ export default {
         {
           "icon": "smartphone",
           "title": "Vào bằng điện thoại. Nhanh và tiện.",
-          "text": "Mỗi người dùng tự mở từ ứng dụng, nên không ai phải chờ ở cổng để mở cho họ.",
+          "text": "Mỗi người dùng tự mở từ ứng dụng, theo quyền đã được cấp.",
           "tags": [
             "Không phải chờ"
           ]
         },
         {
           "icon": "calendar-clock",
-          "title": "Giờ hoạt động thay đổi? Quyền ra vào cũng vậy.",
-          "text": "Các sự kiện đã lên lịch có thể giữ cho lối vào mở hoặc đóng đối với mọi người vào ngày và giờ bạn đã đặt.",
+          "title": "Giờ hoạt động thay đổi? Việc ra vào cũng đổi theo.",
+          "text": "Sự kiện theo lịch có thể giữ lối vào mở hoặc đóng với tất cả mọi người, vào những ngày giờ bạn đặt.",
           "tags": [
             "Sự kiện theo lịch",
             "Hằng tuần hoặc một lần"
@@ -1251,105 +1297,106 @@ export default {
         },
         {
           "icon": "dumbbell",
-          "title": "Từ sân Padel đến phòng tập thể hình.",
-          "text": "Phù hợp với sân Padel và quần vợt, phòng tập thể hình và khu tập luyện, nhất là khi lượng người thay đổi trong ngày.",
+          "title": "Từ sân padel đến phòng gym.",
+          "text": "Phù hợp với sân padel và tennis, phòng gym và khu tập luyện, nhất là khi lượng người ra vào thay đổi trong ngày.",
           "tags": [
-            "Padel",
-            "Quần vợt",
-            "Phòng tập"
+            "Sân padel",
+            "Sân tennis",
+            "Phòng gym",
+            "Và nhiều nơi khác..."
           ]
         }
       ],
       "seoTitle": "Kiểm soát ra vào cho cơ sở thể thao và sân padel | WIFIGATE",
-      "seoDescription": "WIFIGATE kiểm soát ra vào thông minh cho cơ sở thể thao, sân padel, phòng gym và khu tập luyện, vào bằng điện thoại với quyền tạm thời hoặc cố định.",
-      "imageAlt": "Nữ vận động viên padel mở lối vào sân thể thao có đèn chiếu sáng bằng điện thoại",
+      "seoDescription": "WIFIGATE kiểm soát ra vào thông minh cho cơ sở thể thao, sân padel, phòng gym và khu tập luyện: vào bằng điện thoại, với quyền tạm thời hoặc cố định.",
+      "imageAlt": "Nữ người chơi padel dùng điện thoại mở lối vào sân thể thao sáng đèn",
       "faq": [
         {
-          "question": "Có thể vào phòng gym bằng điện thoại thay cho chip hoặc thẻ không?",
-          "answer": "Có. Mỗi hội viên nhận quyền ra vào cá nhân trong ứng dụng WIFIGATE, và điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth để mở lối vào. Không còn chip hay thẻ nào phải phát ra rồi thu hồi."
+          "question": "Có thể vào cơ sở bằng điện thoại thay cho thẻ từ hay thẻ hội viên không?",
+          "answer": "Có. Mỗi hội viên nhận quyền riêng trong ứng dụng WIFIGATE, điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth và mở lối vào. Không có thẻ từ hay thẻ hội viên nào phải phát ra rồi thu lại."
         },
         {
-          "question": "Làm sao cấp quyền vào sân cho người chơi chỉ trong những giờ họ đã đặt?",
-          "answer": "Bạn gửi cho họ một lời mời khách từ ứng dụng, có giờ bắt đầu và giờ kết thúc, chẳng hạn qua WhatsApp. Lời mời cũng có thể kèm chỉ dẫn đường đi."
+          "question": "Làm sao để người chơi chỉ vào sân được trong những giờ đã đặt?",
+          "answer": "Từ ứng dụng, bạn gửi cho họ một lời mời khách có giờ bắt đầu và giờ kết thúc, chẳng hạn qua WhatsApp. Lời mời có thể kèm cả chỉ dẫn đường đi."
         },
         {
           "question": "Có thể tự động mở và khóa cơ sở theo giờ hoạt động không?",
-          "answer": "Có, áp dụng cho tất cả mọi người cùng lúc. Quản trị viên hệ thống đặt trong ứng dụng một sự kiện đã lên lịch giữ cho lối vào mở hoặc đóng, hằng tuần hoặc vào một ngày cụ thể trong vòng 90 ngày tới. Trong khung giờ có sự kiện giữ lối vào đóng, không thể mở lối vào từ ứng dụng. Không có giới hạn giờ riêng cho từng hội viên."
+          "answer": "Có, áp dụng chung cho tất cả mọi người. Quản trị viên hệ thống tạo trong ứng dụng một sự kiện theo lịch để giữ lối vào mở hoặc đóng, lặp lại mỗi tuần hoặc vào một ngày cụ thể, đặt trước tối đa 90 ngày. Trong thời gian diễn ra sự kiện đóng cửa, không thể mở từ ứng dụng."
         },
         {
-          "question": "Người chơi đã đặt sân có cần tải ứng dụng để vào không?",
-          "answer": "Có. Người chơi cài ứng dụng WIFIGATE, đăng nhập bằng tài khoản Google hoặc Apple cùng số điện thoại của mình, rồi mở lối vào từ ứng dụng. Chỉ cần internet để nhận lời mời và đăng nhập. Còn tại lối vào, điện thoại kết nối với bộ điều khiển qua Bluetooth."
+          "question": "Người chơi đã đặt sân có phải tải ứng dụng để vào không?",
+          "answer": "Có. Người chơi cài ứng dụng WIFIGATE, đăng nhập bằng tài khoản Google hoặc Apple cùng số điện thoại của mình, rồi mở lối vào từ ứng dụng. Internet chỉ cần khi nhận lời mời và đăng nhập. Còn ngay tại lối vào, điện thoại kết nối với bộ điều khiển qua Bluetooth."
         },
         {
-          "question": "Lối vào sân có mở được khi không có sóng điện thoại hay internet không?",
-          "answer": "Có. Điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth, nên tại lối vào không cần sóng điện thoại, internet, SIM hay router. Chỉ cần internet để nhận lời mời và đăng nhập ứng dụng, và Wi‑Fi chỉ cần cho WIFIGATE Manager."
+          "question": "Không có sóng di động hay internet thì có mở được lối vào sân không?",
+          "answer": "Có. Điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth, nên ngay tại lối vào không cần sóng di động, internet, SIM hay router. Internet chỉ cần khi nhận lời mời và đăng nhập ứng dụng, còn WiFi chỉ cần cho WIFIGATE Manager."
         },
         {
           "question": "Hội viên, huấn luyện viên và khách có thể có quyền khác nhau không?",
-          "answer": "Đúng. Các thành viên và huấn luyện viên có quyền truy cập cá nhân, vĩnh viễn, có thể bị xóa bất kỳ lúc nào và khách sẽ nhận được lời mời theo giờ bạn chọn."
+          "answer": "Có. Hội viên và huấn luyện viên có quyền riêng, cố định, có thể gỡ bất cứ lúc nào, còn khách nhận lời mời cho những giờ bạn chọn."
         },
         {
           "question": "Huấn luyện viên có thể gửi lời mời ra vào cho học viên không?",
-          "answer": "Có, nếu quản trị viên hệ thống đã cho phép họ mời khách. Huấn luyện viên gửi lời mời từ ứng dụng cho khung giờ tập. Họ có thể hủy cùng lúc tất cả lời mời mình đã gửi, và quản trị viên hệ thống cũng có thể hủy các lời mời đó."
+          "answer": "Có, nếu quản trị viên hệ thống đã cho phép họ mời khách. Huấn luyện viên gửi từ ứng dụng một lời mời cho giờ tập. Họ có thể hủy cùng lúc mọi lời mời mình đã gửi, và quản trị viên hệ thống cũng hủy được các lời mời đó."
         },
         {
           "question": "Có thể thêm bao nhiêu hội viên vào một bộ điều khiển?",
-          "answer": "Bộ điều khiển WIFIGATE ALL M hỗ trợ tối đa 999 người dùng và tối đa 20 quản trị viên. Khách nhận lời mời không được tính vào giới hạn này."
+          "answer": "Bộ điều khiển WIFIGATE ALL M cho phép tối đa 999 người dùng và 20 quản trị viên. Số lượng khách được mời thì không giới hạn."
         },
         {
-          "question": "Phòng gym có thể hoạt động 24/7 mà không cần nhân viên ở lối vào không?",
-          "answer": "Xét về việc ra vào thì có. Mỗi hội viên nhận một lời mời người dùng cá nhân, không có quyền mời khách, và mở bằng điện thoại vào bất kỳ giờ nào, trừ những khung giờ có sự kiện đã lên lịch giữ lối vào đóng. Khi gói hội viên kết thúc, bạn xóa hội viên đó trong ứng dụng*, và không có chip hay thẻ nào phải trả lại. Nếu bật lưu lịch sử, hệ thống sẽ ghi lại ai đã mở và vào lúc nào.",
-          "note": "* Với WIFIGATE Manager và bộ điều khiển kết nối Wi‑Fi, bạn cũng có thể xóa hội viên từ xa qua trình duyệt."
+          "question": "Cơ sở có thể hoạt động 24/7 mà không cần nhân viên ở lối vào không?",
+          "answer": "Xét riêng việc ra vào thì có. Mỗi hội viên nhận một lời mời người dùng riêng, không kèm quyền mời khách, và mở bằng điện thoại vào bất cứ giờ nào không có sự kiện đóng cửa. Khi gói tập kết thúc, bạn xóa hội viên khỏi ứng dụng*, không có thẻ nào phải trả lại. Nếu bật lưu lịch sử, hệ thống ghi lại ai đã mở và lúc nào.",
+          "note": "* Với WIFIGATE Manager và bộ điều khiển đã kết nối WiFi, bạn có thể xóa hội viên cả từ xa, ngay trên trình duyệt."
         },
         {
-          "question": "Có thể xem ai đã mở lối vào phòng gym và xuất danh sách ra Excel không?",
-          "answer": "Có, miễn là tính năng lưu lịch sử đang bật. Tính năng này được bật theo mặc định, và quản trị viên hệ thống có thể tắt nó. Mỗi lần mở được lưu lại kèm thông tin ai đã mở, lúc nào và bằng cách nào, kể cả các lần thử mở bị từ chối và ai đã mời từng khách. Lịch sử không cho biết hiện ai đang ở trong cơ sở, và chỉ quản trị viên hệ thống mới xem được. Các bộ điều khiển hiện tại lưu 1.000 bản ghi gần nhất, kể cả sự kiện hệ thống, và bạn có thể xuất chúng ra tệp CSV mở được bằng Excel."
+          "question": "Có thể xem ai đã mở lối vào cơ sở và xuất danh sách ra Excel không?",
+          "answer": "Có, nếu việc lưu lịch sử đang bật (mặc định là bật). Quản trị viên hệ thống xem được ai đã mở, lúc nào và bằng cách nào, kể cả những lần thử bị từ chối, và có thể xuất 1.000 bản ghi gần nhất ra tệp CSV mở được bằng Excel."
         },
         {
-          "question": "Có thể ngăn hội viên chuyển quyền ra vào của mình cho bạn bè không?",
-          "answer": "Quyền ra vào mang tính cá nhân: khóa của hội viên chỉ được lưu trên điện thoại đã đăng ký, và muốn chuyển sang điện thoại khác thì cần một lời mời riêng mới từ quản trị viên. Để hội viên không mời bạn bè làm khách, hãy gửi cho họ lời mời không có quyền mời khách. Quản trị viên hệ thống có thể xóa bất kỳ người dùng nào, và nếu tính năng lưu lịch sử đang bật, họ có thể xem ai đã mở và lúc nào."
+          "question": "Có thể ngăn hội viên chuyển quyền ra vào cho bạn bè không?",
+          "answer": "Có. Quyền ra vào là của riêng từng người và chỉ lưu trên điện thoại của hội viên, muốn chuyển sang điện thoại khác thì cần lời mời mới từ quản trị viên. Để hội viên không mời bạn bè vào với tư cách khách, bạn gửi cho họ lời mời không kèm quyền mời khách."
         },
         {
-          "question": "Có thể quản lý nhiều chi nhánh phòng gym trên một bảng điều khiển không?",
-          "answer": "Có. Với WIFIGATE Manager, bạn có thể gom các lối vào của mọi chi nhánh vào một bảng điều khiển trên trình duyệt và chỉ định cho từng chi nhánh những người quản lý có quyền truy cập các lối vào của chi nhánh đó. Manager là dịch vụ trả phí, và bộ điều khiển cần kết nối Wi‑Fi."
+          "question": "Có thể quản lý nhiều cơ sở hoặc chi nhánh trên một bảng điều khiển không?",
+          "answer": "Có. Với WIFIGATE Manager, bạn gom lối vào của mọi chi nhánh vào một bảng điều khiển trên trình duyệt và chỉ định cho mỗi chi nhánh những quản trị viên được quản lý các lối vào của chi nhánh đó. Manager là dịch vụ trả phí, và bộ điều khiển cần kết nối WiFi."
         },
         {
           "question": "WIFIGATE phù hợp với những cơ sở thể thao nào?",
-          "answer": "Sân padel và tennis, phòng gym và khu tập luyện."
+          "answer": "Sân padel và tennis, phòng gym, khu tập luyện và nhiều nơi khác."
         }
       ]
     },
     "storage-lockers": {
-      "label": "Kho lưu trữ và tủ khóa",
-      "title": "Ra vào thông minh cho kho lưu trữ và tủ khóa",
-      "heroLead": "Mỗi người thuê nhà đều mở cổng cơ sở, cửa tòa nhà và tủ khóa riêng từ điện thoại của họ. Khi thời gian thuê kết thúc, bạn xóa quyền truy cập của họ trong ứng dụng: không cần lấy chìa khóa, không cần thay đổi mã.",
+      "label": "Kho chứa đồ và tủ locker",
+      "title": "Ra vào thông minh cho kho chứa đồ và tủ locker",
+      "heroLead": "Mỗi người thuê dùng điện thoại để mở cổng khu kho, cửa tòa nhà và tủ locker của mình. Khi hết thời gian thuê, bạn gỡ quyền trong ứng dụng. Nhờ vậy, không phải thu lại chìa khóa hay đổi mã giữa các lượt thuê.",
       "highlights": [
         {
           "icon": "users",
-          "title": "Quyền cá nhân cho từng người thuê",
-          "text": "Không có mã dùng chung mà người thuê cũ vẫn còn nhớ. Mỗi người thuê có quyền riêng, và việc thu hồi chỉ mất một chút khi hợp đồng kết thúc hoặc khi quá hạn thanh toán."
+          "title": "Quyền riêng cho từng người thuê",
+          "text": "Mỗi người thuê có quyền ra vào riêng, không dùng mã chung. Khi hợp đồng kết thúc hoặc còn khoản chưa thanh toán, bạn gỡ quyền của họ chỉ bằng một chạm."
         },
         {
-          "icon": "clock",
-          "title": "Giờ mở cửa của cơ sở",
-          "text": "Sử dụng các sự kiện đã lên lịch để đặt giờ đóng cửa cho tất cả mọi người. Người vận chuyển hoặc thành viên gia đình có thể nhận được lời mời làm khách trong một ngày."
+          "icon": "private",
+          "title": "Ra vào bảo mật và được mã hóa",
+          "text": "Mỗi lượt mở đều đi qua kết nối được mã hóa và bảo mật, và chỉ người được cấp quyền mới mở được. Không cần đến remote, thẻ từ hay mã số vốn có thể bị sao chép."
         },
         {
           "icon": "history",
-          "title": "Biết ai đã vào và vào lúc nào",
-          "text": "Mỗi lần mở đều được ghi lại kèm tên người dùng và thời gian, nên câu hỏi về một lần ghé thăm được trả lời bằng lịch sử ra vào chứ không phải ngồi xem lại camera."
+          "title": "Biết ai đã vào và lúc nào",
+          "text": "Mỗi lượt mở đều được lưu kèm tên người dùng và giờ, nên mọi thắc mắc về một lần ghé kho đều có câu trả lời trong lịch sử ra vào."
         }
       ],
-      "paragraph": "Các cơ sở lưu trữ và phòng thay đồ thường dựa vào mã chung, bàn phím và chìa khóa vật lý được sao chép, chuyển đi khắp nơi và hiếm khi được thay đổi. WIFIGATE di chuyển quyền truy cập vào điện thoại: mỗi người thuê nhà có quyền truy cập cá nhân vào cổng cơ sở, lối vào tòa nhà và, nếu được lắp đặt, một bộ lưu trữ hoặc tủ khóa có khóa điện. Khi thời gian thuê kết thúc, bạn xóa nó trong ứng dụng. Điện thoại liên lạc trực tiếp với thiết bị tại chỗ, không cần thẻ SIM hoặc kết nối Internet ở cửa và không cần đăng ký hàng tháng để sử dụng tiêu chuẩn.",
+      "paragraph": "Kho chứa đồ và phòng tủ locker thường dựa vào mã dùng chung, bàn phím mã và chìa khóa cơ, vốn hay bị sao chép, chuyền tay mà lại hiếm khi được thay. WIFIGATE đưa việc ra vào lên điện thoại: mỗi người thuê có quyền riêng để mở cổng khu kho, lối vào tòa nhà và, ở nơi có lắp đặt, cả ô kho hoặc tủ locker dùng khóa điện. Khi hết thời gian thuê, bạn gỡ quyền đó trong ứng dụng. Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, ở cửa không cần thẻ SIM hay kết nối internet, và việc sử dụng thông thường không cần thuê bao hằng tháng.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Quyền cá nhân. Cho từng người thuê.",
-          "text": "Thay vì một mã dùng chung mà người thuê cũ vẫn còn nhớ, mỗi người thuê có quyền ra vào riêng.",
+          "title": "Quyền riêng. Cho từng người thuê.",
+          "text": "Mỗi người thuê vào bằng điện thoại của mình và chỉ mở được ô đã dành cho họ trong lời mời. Lúc nào bạn cũng thấy ai đang có quyền vào khu kho.",
           "visual": {
             "type": "roster",
             "heading": "Quyền vào khu kho",
-            "status": "Hoạt động",
+            "status": "Đang hoạt động",
             "rows": [
               {
                 "name": "Bùi Thu Thảo",
@@ -1368,17 +1415,17 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Việc thuê kết thúc? Xóa quyền truy cập.",
-          "text": "Bạn gỡ quyền ngay khi hợp đồng kết thúc hoặc khi quá hạn thanh toán, không phải thu lại chìa khóa.",
+          "title": "Hết thời gian thuê? Gỡ quyền ra vào.",
+          "text": "Bạn gỡ quyền ngay khi hợp đồng kết thúc, không phải thu lại chìa khóa.",
           "tags": [
             "Hết hợp đồng",
-            "Quá hạn thanh toán"
+            "Không phải thu chìa khóa"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Cổng, cửa và tủ khóa. Bằng điện thoại.",
-          "text": "Mỗi người thuê mở cổng khu kho, cửa tòa nhà, và ở nơi có lắp đặt, cả ô kho hoặc tủ khóa có khóa điện.",
+          "title": "Cổng, cửa và tủ locker. Bằng điện thoại.",
+          "text": "Một chiếc điện thoại mở được cổng khu kho, cửa tòa nhà và cả ô kho hoặc tủ locker có lắp khóa điện.",
           "tags": [
             "Cổng khu kho",
             "Cửa tòa nhà",
@@ -1387,70 +1434,110 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Giờ mở cửa của cơ sở.",
-          "text": "Sử dụng các sự kiện đã lên lịch để đặt giờ đóng cửa cho tất cả mọi người.",
+          "title": "Giờ hoạt động của khu kho.",
+          "text": "Với sự kiện theo lịch, bạn đặt những giờ lối vào đóng với tất cả mọi người.",
           "tags": [
             "Giờ hoạt động",
-            "Sự kiện đã lên lịch"
+            "Sự kiện theo lịch"
           ]
         },
         {
           "icon": "send",
-          "title": "Lời mời một ngày. Dành cho người di chuyển và gia đình.",
-          "text": "Người chuyển đồ hoặc người thân có thể nhận quyền ra vào trong một ngày, không cần mã dùng chung hay chìa khóa.",
+          "title": "Lời mời một ngày. Cho bên chuyển đồ và người thân.",
+          "text": "Bên chuyển đồ hoặc người thân có thể được cấp quyền ra vào trong một ngày, không cần mã dùng chung hay chìa khóa.",
           "tags": [
-            "Người chuyển đồ",
+            "Bên chuyển đồ",
             "Người thân",
             "Một ngày"
           ]
         },
         {
           "icon": "history",
-          "title": "Biết ai đã vào và vào lúc nào.",
-          "text": "Mỗi lần mở đều được ghi lại kèm tên người dùng và thời gian, nên câu hỏi về một lần ghé thăm được trả lời bằng lịch sử, không phải bằng hình ảnh giám sát.",
+          "title": "Lượt mở nào cũng được ghi lại. Cả tên lẫn giờ.",
+          "text": "Mỗi lượt mở đều được lưu kèm tên người dùng và giờ, và quản trị viên hệ thống xem được lịch sử trong ứng dụng. Quản trị viên có thể tắt việc lưu lịch sử theo quy định của cơ sở.",
           "tags": [
-            "Lịch sử gần đây",
-            "Tên và thời gian"
+            "Có sẵn lịch sử",
+            "Do quản trị viên cài đặt"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Không mã dùng chung. Không chìa khóa phải thay.",
-          "text": "Mã số, bàn phím và chìa khóa vốn bị sao chép và chuyền tay nay nhường chỗ cho quyền ra vào cá nhân trên điện thoại.",
+          "title": "Không chìa khóa. Không phải đổi mã.",
+          "text": "Không có chìa khóa để sao chép hay mã số để truyền tay. Quyền ra vào được lưu trên điện thoại của người thuê và bị xóa khi bạn gỡ quyền.",
           "tags": [
-            "Không bàn phím",
-            "Không chìa khóa"
+            "Không chìa khóa",
+            "Không sao chép"
           ]
         },
         {
           "icon": "sim-off",
-          "title": "Không SIM. Không cần mạng ở cửa.",
-          "text": "Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, và không có thuê bao hằng tháng cho nhu cầu sử dụng thông thường.",
+          "title": "Không SIM. Không cần internet ở cửa.",
+          "text": "Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, và việc sử dụng thông thường không cần thuê bao hằng tháng*.",
           "tags": [
             "Kết nối trực tiếp",
             "Không thuê bao tháng"
-          ]
+          ],
+          "note": "* Trừ các dịch vụ WIFIGATE For Business có trả phí."
         }
       ],
-      "seoTitle": "Kiểm soát ra vào cho kho lưu trữ và tủ khóa | WIFIGATE",
-      "seoDescription": "WIFIGATE cung cấp cho mỗi người thuê kho hoặc tủ khóa quyền truy cập vào cổng, cửa ra vào và tủ khóa của họ, được ghi lại và có thể tháo rời trong ứng dụng khi thời gian thuê kết thúc.",
-      "imageAlt": "Người phụ nữ mở cửa khu kho có tủ khóa và các ô kho bằng điện thoại",
+      "seoTitle": "Ra vào thông minh cho kho chứa đồ và tủ locker | WIFIGATE",
+      "seoDescription": "WIFIGATE cho mỗi người thuê kho hoặc tủ locker quyền riêng trên điện thoại để mở cổng, cửa và locker, có lưu lịch sử, gỡ được trong ứng dụng khi hết hạn thuê.",
+      "imageAlt": "Người phụ nữ dùng điện thoại mở cửa khu kho có tủ locker và các ô kho",
       "faq": [
         {
-          "question": "Người thuê mở cổng và tủ khóa của mình như thế nào?",
-          "answer": "Bằng điện thoại, với quyền cá nhân cho cổng khu kho, lối vào tòa nhà, và ở nơi có lắp đặt, cho cả ô kho hoặc tủ khóa có khóa điện."
+          "question": "Làm sao quản lý việc ra vào của người thuê kho mà không phải phát chìa khóa?",
+          "answer": "Bạn cấp cho mỗi người thuê một quyền riêng trên điện thoại. Người quản lý khu kho gửi lời mời từ ứng dụng WIFIGATE, và người thuê dùng điện thoại để mở cổng khu kho, cửa tòa nhà và, ở nơi có lắp khóa điện, cả ô của mình. Không cần phát, thu lại hay đánh thêm chìa khóa."
         },
         {
-          "question": "Có thể giới hạn quyền ra vào trong giờ hoạt động không?",
-          "answer": "Một phần. Các sự kiện đã lên lịch có thể ấn định giờ đóng cửa đối với tất cả mọi người, nhưng một người thuê nhà không thể có giờ khác với những người khác. Người vận chuyển và các thành viên trong gia đình có thể nhận được lời mời làm khách trong một ngày."
+          "question": "Hệ thống nào phù hợp để mở tủ locker và kho chứa đồ bằng điện thoại?",
+          "answer": "Đó là hệ thống cấp cho mỗi người thuê một quyền riêng và cho phép gỡ quyền đó bất cứ lúc nào. Với WIFIGATE, bộ điều khiển được lắp cạnh cổng, cửa hoặc tủ locker, và người thuê mở qua ứng dụng, kết nối trực tiếp với bộ điều khiển. Để mở được tủ locker hoặc ô kho, tủ hoặc ô đó phải có lắp khóa điện."
         },
         {
-          "question": "Chuyện gì xảy ra khi hợp đồng thuê kết thúc?",
-          "answer": "Quyền ra vào của người thuê được thu hồi ngay. Không có chìa khóa phải thu lại, không có mã phải đổi."
+          "question": "Có thể mở cổng khu kho, cửa tòa nhà và tủ locker từ cùng một ứng dụng không?",
+          "answer": "Có. Một chiếc điện thoại mở được cổng khu kho, cửa tòa nhà và cả ô kho hoặc tủ locker có lắp bộ điều khiển WIFIGATE và khóa điện. Mỗi người thuê chỉ mở được những lối mà họ được cấp quyền."
         },
         {
-          "question": "Khu kho có cần internet ở cửa không?",
-          "answer": "Không. Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, không cần thẻ SIM, không cần kết nối internet ở cửa."
+          "question": "Thu hồi quyền của người đã hết hạn thuê như thế nào?",
+          "answer": "Bạn xóa người thuê khỏi danh sách người dùng trong ứng dụng*, và quyền ra vào của họ bị hủy. Không phải thu lại chìa khóa, không phải đổi mã.",
+          "note": "* Với WIFIGATE Manager và bộ điều khiển đã kết nối WiFi, bạn có thể xóa người thuê cả từ xa, ngay trên trình duyệt."
+        },
+        {
+          "question": "Có thể cho bên chuyển đồ vào kho chỉ trong một ngày không?",
+          "answer": "Có. Bạn gửi cho bên chuyển đồ một lời mời khách cho một ngày*, và quyền ra vào tự hết hạn. Người thân cũng có thể nhận lời mời như vậy, và số lượng khách được mời không giới hạn.",
+          "note": "* Bên chuyển đồ cần cài ứng dụng WIFIGATE để mở."
+        },
+        {
+          "question": "Có thể giới hạn việc ra vào trong giờ hoạt động không?",
+          "answer": "Có. Bạn dùng sự kiện theo lịch để đặt giờ hoạt động của khu kho, và ngoài những giờ đó, lối vào đóng với mọi người thuê."
+        },
+        {
+          "question": "Có thể quản lý toàn bộ khu kho trên máy tính, qua trình duyệt không?",
+          "answer": "Có, với WIFIGATE Manager. Trên một bảng điều khiển trong trình duyệt, bạn quản lý người thuê và quyền, mở từ xa và xem lịch sử ra vào của mọi lối vào trong khu kho, kể cả khi có nhiều khu kho. Manager là dịch vụ trả phí, và các bộ điều khiển cần kết nối WiFi."
+        },
+        {
+          "question": "Làm sao biết ai đã vào kho và lúc nào?",
+          "answer": "Xem trong lịch sử ra vào của ứng dụng. Mỗi lượt mở đều được lưu kèm tên người dùng và giờ, kể cả những lần thử bị từ chối, và quản trị viên hệ thống có thể xuất 1.000 bản ghi gần nhất ra tệp CSV mở được bằng Excel. Việc lưu lịch sử được bật theo mặc định, và quản trị viên có thể tắt theo quy định của cơ sở."
+        },
+        {
+          "question": "Kiểm soát ra vào thông minh cho kho có cần thuê bao hằng tháng không?",
+          "answer": "Không. Sử dụng ứng dụng thông thường không cần thuê bao hằng tháng*.",
+          "note": "* Trừ các dịch vụ WIFIGATE For Business có trả phí, chẳng hạn WIFIGATE Manager để quản lý từ xa."
+        },
+        {
+          "question": "Khu kho không có sóng di động hay internet thì sao?",
+          "answer": "Việc ra vào vẫn hoạt động. Điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth, nên ngay tại lối vào không cần sóng di động, internet, SIM hay router. Internet chỉ cần khi nhận lời mời và đăng nhập ứng dụng, còn WiFi chỉ cần khi quản lý từ xa qua WIFIGATE Manager."
+        },
+        {
+          "question": "Một hệ thống quản lý được bao nhiêu người thuê?",
+          "answer": "Tùy bộ điều khiển: WIFIGATE ALL M cho phép tối đa 999 người dùng, còn WIFIGATE Stay tối đa 30 người dùng. Cả hai đều có tối đa 20 quản trị viên và không giới hạn số khách. Ở khu kho có nhiều bộ điều khiển, mỗi bộ có danh sách người dùng riêng."
+        },
+        {
+          "question": "Hệ thống nào phù hợp với một ô kho?",
+          "answer": "WIFIGATE Stay có thể là lựa chọn phù hợp. Bộ điều khiển này cho phép tối đa 30 người dùng và 20 quản trị viên, còn số khách được mời thì không giới hạn. Khi bạn xóa một người thuê đã rời đi, chỗ của họ trong danh sách trống ra cho người thuê tiếp theo."
+        },
+        {
+          "question": "Ra vào bằng điện thoại có an toàn hơn mã số hay chìa khóa không?",
+          "answer": "Có. Mã số có thể bị truyền đi, chìa khóa có thể bị sao chép, còn quyền trên WIFIGATE là của riêng từng người, được mã hóa và chỉ lưu trên điện thoại của người thuê. Muốn chuyển sang điện thoại khác thì cần lời mời mới từ quản trị viên, và quyền nào cũng có thể gỡ trong ứng dụng. Các ô kho không cho phép dùng remote RF, nên chỉ mở được từ ứng dụng, gồm cả Auto Open."
         }
       ]
     }

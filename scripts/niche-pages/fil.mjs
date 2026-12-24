@@ -1,80 +1,80 @@
-// scripts/niche-pages/fil.mjs
-// Filipino: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fil.mjs
+// Filipino: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
-    "seoTitle": "WIFIGATE | Matalinong Access Control sa Gate, Pinto at Paradahan",
-    "seoDescription": "Ang WIFIGATE ay matalinong access control system na nagbubukas ng gate, pinto, paradahan, shutter, at garahe gamit ang telepono. Ligtas, naka-encrypt, at maginhawa, walang buwanang subscription.",
-    "keywords": "WIFIGATE, WiFi Gate, wifi gate, matalinong access control, pagbukas ng gate gamit ang telepono, awtomatikong gate, kontrol sa pagpasok, walang buwanang subscription"
+    "seoTitle": "WIFIGATE | Smart Access Control sa Gate, Pinto, at Paradahan",
+    "seoDescription": "WIFIGATE: smart access control sa gate, pinto, paradahan, shutter, at garahe gamit ang telepono. Ligtas, naka-encrypt, maginhawa, walang buwanang subscription.",
+    "keywords": "WIFIGATE, WiFi Gate, wifi gate, smart access control, pagbukas ng gate gamit ang telepono, automatic gate, kontrol sa pagpasok, walang buwanang subscription"
   },
   "where": {
-    "title": "Saan bagay gamitin ang WIFIGATE?",
-    "subtitle": "Bagay ang WIFIGATE sa iba't ibang uri ng lugar at nagbibigay ito ng matalino, ligtas, at maginhawang paraan ng pamamahala ng access, mula sa mga pribadong bahay hanggang sa mga komersyal at korporatibong lugar."
+    "title": "Saan puwedeng gamitin ang WIFIGATE?",
+    "subtitle": "Bagay ang WIFIGATE sa maraming uri ng lugar, mula sa mga pribadong bahay hanggang sa mga negosyo at organisasyon. Smart, ligtas, at maginhawang solusyon ito sa pamamahala ng access."
   },
   "niches": {
     "hotels-airbnb": {
-      "label": "Mga Hotel, Airbnb, at Apartment para sa Bisita",
-      "title": "Nandiyan na ang bisita? Hindi na niya kailangang maghintay na pagbuksan!",
-      "heroLead": "Card na kailangang i-issue, susing kailangang iabot, o lockbox code na ipinapasa mula sa isang bisita papunta sa susunod: ginagawa nitong mano-manong pag-aayos ang bawat pagdating. Bigyan ang bawat bisita ng personal na pahintulot na nagbubukas sa check-in at nagsasara sa check-out.",
+      "label": "Mga hotel, Airbnb, at vacation rental",
+      "title": "Smart na access para sa mga hotel at vacation rental",
+      "heroLead": "Bago dumating ang bawat bisita, padalhan siya ng link na may direksyon at pahintulot sa pagpasok para sa buong pamamalagi. Telepono ang gamit ng mga bisita sa pagpasok, at natatapos ang access sa oras na itinakda ninyo. Kaya hindi na kailangang pag-usapan kung paano iaabot ang susi o card.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Bukas sa check-in, sarado sa check-out",
-          "text": "Hindi na kailangang may makaalalang bawiin ang access. Nagiging aktibo ang pahintulot sa itinakdang oras ng check-in at nag-e-expire sa oras ng check-out, kahit walang staff sa lugar."
+          "title": "Nagsisimula sa check-in, natatapos sa check-out",
+          "text": "Nagkakabisa ang pahintulot sa oras ng check-in na itinakda ninyo at kusang natatapos sa check-out. Hindi ninyo kailangang tandaan na bawiin ang access, kahit walang staff sa lugar."
         },
         {
           "icon": "invite",
-          "title": "Sariling link sa pagpasok para sa bawat bisita",
-          "text": "Gamitin ang WIFIGATE app upang magpadala sa mga bisita ng link ng imbitasyon para sa mga petsa at oras ng kanilang pamamalagi. Walang mga key card na ibibigay o mga key na ibibigay."
+          "title": "Personal na link sa pagpasok para sa bawat bisita",
+          "text": "Mula sa WIFIGATE app, padalhan ang bisita ng personal na pahintulot sa pagpasok para sa mga petsa at oras ng kanyang pamamalagi."
         },
         {
           "icon": "keyless",
-          "title": "Walang card at walang lockbox",
-          "text": "Walang ipo-program, walang iaabot, walang card na naiwan ng naunang bisita, at walang lockbox code na ipinapasa. Ang teleponong nasa bulsa na ng bisita ang tanging susi papasok."
+          "title": "Hindi kailangan ng card o lockbox",
+          "text": "Walang card o susing kailangang i-issue o iabot, at walang lockbox code na naipapasa sa iba. Walang naiiwan sa naunang bisita, at sariling telepono ang gamit ng bawat bisita sa pagpasok."
         }
       ],
-      "paragraph": "Sa WIFIGATE, makapagbibigay ang mga hotel, apartment para sa bisita (Airbnb), at bakasyunang resort ng maginhawa at ligtas na digital na pagpasok sa mga bisita, direkta mula sa kanilang mobile phone.\nPadalhan ang bawat bisita ng imbitasyon mula sa WIFIGATE app sa halip na magbigay ng mga key card, ibigay ang mga pisikal na susi o gumamit ng key lockbox.\nPiliin ang mga petsa at oras ng pananatili. Magsisimula ang access sa nakatakdang oras ng check-in at awtomatikong mag-e-expire sa checkout.",
+      "paragraph": "Sa WIFIGATE, makapagbibigay ang mga hotel, vacation rental (Airbnb), at resort ng digital, maginhawa, at ligtas na pagpasok sa mga bisita, direkta mula sa telepono.\nSa halip na mag-issue ng card, mag-abot ng susi, o gumamit ng lockbox, padalhan ang bawat bisita ng imbitasyon mula sa WIFIGATE app.\nPiliin ang mga petsa at oras ng pamamalagi. Nagkakabisa ang pahintulot sa pagpasok sa itinakdang oras ng check-in at awtomatikong natatapos sa check-out.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Naipadala na ang imbitasyon. Paparating na ang link sa pagpasok.",
-          "text": "Kapag nakumpirma na ang booking, magpadala ng personal na entry link sa iyong bisita mula sa WIFIGATE app.",
+          "title": "Naipadala na ang imbitasyon. Parating na ang access.",
+          "text": "Kapag kumpirmado na ang booking, padalhan ang bisita ng pansamantalang pahintulot sa pagpasok direkta mula sa WIFIGATE app.",
           "tags": [
             "Mga hotel",
             "Airbnb",
-            "Mga paupahang apartment"
+            "Mga vacation rental"
           ],
           "visual": {
             "type": "invite",
-            "heading": "Imbitasyon ng bisita",
+            "heading": "Imbitasyon sa bisita",
             "status": "Naipadala",
             "guest": "Andrea Santos",
-            "when": "Biyernes 15:00 – Linggo 11:00",
+            "when": "Biy 15:00 – Lin 11:00",
             "note": "May kasamang direksyon"
           }
         },
         {
           "icon": "calendar-clock",
-          "title": "Access ayon sa petsa ng pananatili.",
-          "text": "Bawat bisita ay tumatanggap sa telepono ng imbitasyong balido lamang sa mga petsa at oras ng kanyang pananatili.",
+          "title": "Access ayon sa mga petsa ng pamamalagi.",
+          "text": "Nakakatanggap ang bawat bisita sa telepono ng pahintulot na valid lang sa mga petsa at oras ng pamamalagi, at kayo ang nagtatakda ng oras ng pagdating at pag-alis.",
           "tags": [
             "Pag-check-in",
-            "Petsa at oras"
+            "Mga petsa at oras"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Check-out na. Kusang nagsasara ang access.",
-          "text": "Hindi na kailangang may makaalalang bawiin ang access: nag-e-expire ang pahintulot sa oras ng check-out, kahit walang staff sa lugar.",
+          "title": "Hindi naipapasa sa iba ang link.",
+          "text": "Sa pribadong imbitasyon sa bisita, naka-encrypt ang pahintulot sa pagpasok at para lang sa telepono ng bisitang inimbitahan, hindi para sa sinumang nakakuha ng code.",
           "tags": [
-            "Kusang pagtatapos",
-            "Oras ng check-out"
+            "Naka-encrypt",
+            "Personal na pahintulot"
           ]
         },
         {
           "icon": "users",
-          "title": "Sariling pahintulot para sa bawat tauhan.",
-          "text": "Ang mga empleyado, tagalinis, taga-maintenance, at supplier ay may kanya-kanyang personal na pahintulot na ibinibigay at binabawi ninyo sa app.",
+          "title": "Sariling pahintulot para sa bawat staff.",
+          "text": "May kanya-kanyang personal na pahintulot ang mga empleyado, tagalinis, taga-maintenance, at supplier, at puwede itong bawiin sa app.",
           "tags": [
             "Mga tagalinis",
             "Mga taga-maintenance",
@@ -83,90 +83,99 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Mas kaunting card. Walang lockbox.",
-          "text": "Mas kaunting key card ng kuwarto na ii-issue, iaabot, at papalitan, at walang lockbox code na ipinapasa mula sa isang bisita papunta sa susunod.",
+          "title": "Mas kaunting papalitan tuwing may bagong bisita.",
+          "text": "Hindi kailangang mag-issue ng bagong card o magpalit ng lockbox code bago ang bawat pagdating. Nasa telepono ng bisita ang access, kaya walang card na puwedeng mawala.",
           "tags": [
-            "Key card ng kuwarto",
-            "Pisikal na susi"
+            "Mga key card ng kuwarto",
+            "Mga pisikal na susi"
           ]
         },
         {
           "icon": "history",
           "title": "Sino ang nagbukas at kailan. Malinaw ang lahat.",
-          "text": "Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, para sa transparency at kontrol sa mga bisita, staff, at supplier.",
+          "text": "Makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan: mga bisita, staff, at supplier.",
           "tags": [
             "Mga huling pagpasok"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Mas maayos na pagdating. Walang kailangang hintayin.",
-          "text": "Ang bisita mismo ang nagbubukas ng gate, pinto, o paradahan, direkta mula sa WIFIGATE app sa kanyang telepono.",
+          "title": "Maayos na pagdating. Walang kailangang hintayin.",
+          "text": "Ang bisita mismo ang nagbubukas ng gate, pinto, o paradahan mula sa WIFIGATE app, kahit gabing-gabi na siya dumating.",
           "tags": [
             "Mga gate",
             "Mga pinto",
-            "Mga paradahan"
+            "Paradahan"
           ]
         },
         {
           "icon": "zap",
-          "title": "Mabilis na imbitasyon ng bisita sa ilang segundo",
-          "text": "Kailangang may papasukin ngayon? Ang isang mabilis na imbitasyon sa bisita ay may bisa mula sa sandaling ipadala mo ito at tumatagal mula 15 minuto hanggang 24 na oras.",
+          "title": "Mabilisang imbitasyon sa bisita, ilang segundo lang.",
+          "text": "May kailangan ba kayong papasukin ngayon? Valid ang mabilisang imbitasyon mula sa sandaling ipadala ito, at tumatagal nang 15 minuto hanggang 24 na oras, depende sa pipiliin ninyo.",
           "tags": [
-            "Magsisimula kaagad",
+            "Valid pagkapadala",
             "Hanggang 24 na oras"
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Digital na Access ng Bisita sa Hotel, Airbnb at Resort",
-      "seoDescription": "Hinahayaan ng WIFIGATE ang mga hotel, mga host ng Airbnb, at mga resort na bigyan ang bawat bisita ng personal na digital na access sa kanilang telepono nang walang mga susi, key card o key lockbox.",
+      "seoTitle": "WIFIGATE | Digital Access ng Bisita sa Hotel, Airbnb, at Resort",
+      "seoDescription": "Sa WIFIGATE, may personal na digital access sa telepono ang bawat bisita ng hotel, Airbnb, at resort, nang walang pisikal na susi, magnetic card, o lockbox.",
       "imageAlt": "Mga bisitang nagbubukas ng pinto ng kuwarto sa hotel gamit ang telepono sa isang modernong pasilyo",
       "faq": [
         {
           "question": "Paano binubuksan ng mga bisita ang gate o pinto gamit ang WIFIGATE?",
-          "answer": "Bawat bisita ay tumatanggap sa telepono ng imbitasyong may takdang oras at binubuksan ang gate, pinto, o paradahan mula sa WIFIGATE app. Nagsisimula ang access sa check-in at awtomatikong nagtatapos sa check-out, nang walang abutan ng susi, card, o code."
+          "answer": "Nakakatanggap ang bawat bisita sa telepono ng imbitasyong may takdang oras, at binubuksan niya ang gate, pinto, o paradahan mula sa WIFIGATE app. Nagsisimula ang access sa check-in at awtomatikong natatapos sa check-out, nang walang susi, card, o code na iniaabot."
         },
         {
-          "question": "Paano ako magpapadala ng imbitasyon sa isang bisita?",
-          "answer": "Sa WIFIGATE app, piliin ang pasukan at itakda ang mga petsa at oras ng pananatili. Pagkatapos ay magpadala ng pribadong imbitasyon na nakatali sa numero ng telepono ng bisita, o magbahagi ng pampublikong link ng imbitasyon."
+          "question": "Paano ipinapadala sa bisita ang access?",
+          "answer": "Mula sa WIFIGATE app: piliin ang pasukan, itakda ang mga petsa at oras ng pamamalagi, at padalhan ang bisita ng secure na pribadong imbitasyon na may email verification at nakatali sa numero ng kanyang telepono."
         },
         {
-          "question": "Puwede bang magkaroon ng sariling access ang mga tagalinis at maintenance staff?",
-          "answer": "Oo. May kanya-kanyang pahintulot ang staff, tagalinis, maintenance, at supplier, at ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan."
+          "question": "Puwede bang magkaroon ng sariling access ang mga tagalinis at taga-maintenance?",
+          "answer": "Oo. May kanya-kanyang pahintulot ang mga empleyado, tagalinis, taga-maintenance, at supplier, at makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan."
         },
         {
-          "question": "Kailangan ba ng subscription para sa mga hotel at paupahang apartment?",
-          "answer": "Hindi. Magbabayad ka nang isang beses para sa WIFIGATE device. Walang buwanang subscription at walang dagdag na bayad para magpadala ng mga imbitasyon ng bisita mula sa app."
+          "question": "Kailangan ba ng subscription ang mga hotel at vacation rental?",
+          "answer": "Hindi. Isang beses lang ang bayad para sa WIFIGATE device, walang buwanang subscription, at walang dagdag na bayad ang pagpapadala ng mga imbitasyon sa bisita mula sa app."
+        },
+        {
+          "question": "Kailangan ba ng koneksyon sa WiFi sa pasukan ng tutuluyan?",
+          "answer": "Hindi*. Binubuksan ng mga bisita ang gate o pinto mula sa telepono gamit ang Bluetooth, nang walang koneksyon sa internet sa pasukan.",
+          "note": "* Para sa pamamahala nang malayuan mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa WiFi."
+        },
+        {
+          "question": "Puwede bang mag-check-in kahit sarado na ang reception?",
+          "answer": "Oo. Padalhan nang maaga ng imbitasyon ang mga bisita, at makakapasok sila gamit ang telepono hangga't may bisa ang pahintulot sa pagpasok, kahit walang staff sa reception."
         }
       ]
     },
     "roller-shutters": {
-      "label": "Roller Shutter para sa Negosyo at Tindahan",
-      "title": "Hindi dapat nakalantad sa labas ng negosyo ang control point ng shutter!",
-      "heroLead": "Ang switch, key box, o remote na nasa labas o ipinapasa-pasa sa mga empleyado ay maaaring mapunta sa maling kamay. Ilipat ang kontrol sa protektadong loob ng negosyo, at buksan ang shutter gamit ang telepono, na may personal na pahintulot ang bawat empleyado.",
+      "label": "Mga roller shutter para sa negosyo at tindahan",
+      "title": "Smart na kontrol sa roller shutter para sa mga negosyo",
+      "heroLead": "Binubuksan at isinasara ng mga awtorisadong empleyado ang shutter gamit ang telepono, habang kita nila ang buong shutter. May personal na pahintulot ang bawat empleyado, at puwede itong bawiin sa app. Ang mga technician at supplier naman ay pinapadalhan ng link na may pansamantalang pahintulot sa pagpasok.",
       "highlights": [
         {
           "icon": "shutter",
-          "title": "Nasa loob na ang kontrol, malayo sa abot ng iba",
-          "text": "Nakalantad sa sinumang dumaraan ang switch o key box sa panlabas na pader. Kapag sa telepono nagmumula ang pagbukas, puwedeng ilagay ang control point sa loob ng tindahan."
+          "title": "Hindi na kailangang magpa-duplicate ng susi",
+          "text": "Bigyan ang bawat empleyado ng personal na pahintulot na magbukas at magsara mula sa telepono."
         },
         {
           "icon": "users",
-          "title": "Hiwalay na pahintulot para sa bawat empleyado",
-          "text": "Patuloy na gumagana ang isang susi o remote na natitira sa isang dating empleyado. Sa WIFIGATE, ang bawat empleyado ay may sariling access: ibibigay mo ito sa unang araw at babawiin mo ito sa kanilang huling araw, nang walang lock na papalitan at walang kagamitan na kokolektahin."
+          "title": "Kasaysayan ng mga pagpasok",
+          "text": "Kapag naka-on ang kasaysayan, makikita ninyo kung sino ang nagbukas o nagsara ng shutter at kailan."
         },
         {
           "icon": "phone",
-          "title": "Isang mas magandang view ng roller shutter",
-          "text": "Upang isara ang roller shutter gamit ang key switch, kailangan mong tumayo sa tabi ng switch at hawakan ang susi sa lugar habang tinitingnan kung may mga bata o bagay na nasa daan. Kapag ginamit mo ang iyong telepono, manatili sa malapit at isara ang roller shutter mula sa komportableng posisyon na nakikita ang buong lugar."
+          "title": "Malawak na tanaw",
+          "text": "Magbukas at magsara mula sa telepono habang malapit kayo sa shutter at kita ninyo ang buong paligid nito."
         }
       ],
-      "paragraph": "Ang mga roller shutter sa mga negosyo at tindahan ay kadalasang pinapatakbo gamit ang remote, susi, panlabas na key box, o switch na nasa labas ng establisimyento. Ang ganitong mga solusyon ay maaaring mawala, maiwan sa dating empleyado, makopya, o maging nakalantad na access point. Bukod dito, ang pagbukas o pagsara gamit ang susi ay nangangailangan ng pagtayo malapit sa control point habang hawak ang susi, at kung minsan ay walang maayos na tanaw sa paligid ng shutter. Sa WIFIGATE, nalilipat ang kontrol sa app at nailalagay ang access control sa mas protektadong loob, kaya mas maginhawa ang pagbukas at pagsara, napapamahalaan ang pahintulot ng mga empleyado at supplier, at nababawasan ang pag-asa sa susi, remote, at nakalantad na access point.",
+      "paragraph": "Minsan, ang mga roller shutter ng mga negosyo at tindahan ay kinokontrol gamit ang remote, susi, key box sa labas, o switch na nasa labas ng negosyo. Puwedeng mawala ang mga ito, maiwan sa mga dating empleyado, makopya, o maging nakalantad na daan papasok. Bukod dito, kapag susi ang gamit sa pagbukas o pagsara, kailangang tumayo malapit sa switch habang hawak ang susi, at kung minsan ay hindi na makita nang maayos ang paligid ng shutter. Sa WIFIGATE, inililipat ang kontrol sa app at inilalagay ang access control sa loob, kung saan mas protektado ito. Kaya mas maginhawa ang pagbukas at pagsara, napapamahalaan ninyo ang mga pahintulot ng mga empleyado at supplier, at hindi na kayo gaanong nakadepende sa mga susi, remote, at nakalantad na access point.",
       "benefits": [
         {
           "icon": "users",
           "title": "Personal na pahintulot. Para sa bawat empleyado, manager, at supplier.",
-          "text": "May sariling pahintulot sa app ang bawat isa, at puwede ninyo itong alisin anumang oras.",
+          "text": "May sariling pahintulot sa app ang bawat isa, at puwede ninyo itong bawiin anumang oras.",
           "visual": {
             "type": "roster",
             "heading": "Access sa shutter",
@@ -174,10 +183,10 @@ export default {
             "rows": [
               {
                 "name": "May-ari ng tindahan",
-                "badge": "Tagapamahala"
+                "badge": "Admin ng app"
               },
               {
-                "name": "Empleyado sa shift",
+                "name": "Empleyadong naka-shift",
                 "badge": "Awtorisado"
               },
               {
@@ -189,26 +198,26 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Mas kaunting nakalantad na access point. Nasa loob na ang kontrol.",
-          "text": "Sa halip na switch o key box sa panlabas na pader, puwedeng ilagay ang control point sa protektadong loob ng negosyo.",
+          "title": "Hindi kailangan ng switch sa pader",
+          "text": "Buksan at isara ang shutter mula sa telepono, habang ang controller ay nakakabit sa loob ng negosyo. Puwedeng panatilihin ang kasalukuyang switch bilang backup para sa manual na pagpapaandar.",
           "tags": [
-            "Protektadong loob",
-            "Hindi abot-kamay"
+            "Controller sa loob ng negosyo",
+            "Manual na switch bilang backup"
           ]
         },
         {
           "icon": "smartphone",
           "title": "Pagbukas at pagsara. Diretso mula sa telepono.",
-          "text": "Pinapatakbo ng mga awtorisadong user ang shutter mula sa WIFIGATE app, nang walang remote na hahanapin o ipapasa-pasa sa mga empleyado.",
+          "text": "Pinapaandar ng mga may pahintulot ang shutter mula sa WIFIGATE app, nang hindi naghahanap ng remote at hindi ito ipinapasa-pasa sa mga empleyado.",
           "tags": [
-            "Malaya sa remote",
+            "Hindi nakadepende sa remote",
             "Direktang koneksyon"
           ]
         },
         {
           "icon": "key-off",
           "title": "Mas kaunting susi na puwedeng makopya o mawala.",
-          "text": "Ang isang susi ay maaaring kopyahin, mawala, o hindi na maibalik. Ang pag-access sa telepono ay personal, at bawiin mo ito sa isang tap.",
+          "text": "Ang susi ay puwedeng makopya, mawala, o makalimutang isauli. Personal ang pahintulot sa telepono, at puwede itong bawiin sa app.",
           "tags": [
             "Walang papalitang kandado",
             "Walang babawiing gamit"
@@ -216,8 +225,8 @@ export default {
         },
         {
           "icon": "timer",
-          "title": "Pansamantalang access. Kapag kailangan lang.",
-          "text": "Magbahagi ng access na may takdang oras sa isang supplier o pansamantalang empleyado, at hihinto itong gumana kapag tapos na ang oras.",
+          "title": "Access para sa oras na pinili ninyo",
+          "text": "Padalhan ang mga supplier at pansamantalang empleyado ng link na may pansamantalang pahintulot sa pagpasok.",
           "tags": [
             "Mga supplier",
             "Mga pansamantalang empleyado"
@@ -225,26 +234,26 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Madaling operasyon na may malinaw na view",
-          "text": "Gamitin ang iyong telepono mula sa komportableng posisyon malapit sa roller shutter. Panatilihing nakikita ang buong lugar ng shutter habang pinapatakbo ito.",
+          "title": "Madaling kontrol. Kita ang buong shutter.",
+          "text": "Paandarin ang shutter gamit ang telepono mula sa komportableng distansya, sa halip na tumayo sa tabi mismo ng switch habang hawak ang susi.",
           "tags": [
-            "Kumportableng distansya",
+            "Komportableng distansya",
             "Walang hawak na susi"
           ]
         },
         {
           "icon": "lock",
-          "title": "Araw-araw na operasyon. Mas maayos at mas ligtas.",
-          "text": "Ikinakabit ang WIFIGATE sa kasalukuyang kontrol ng shutter, at naka-save ang datos sa mismong device, naka-encrypt.",
+          "title": "Kumokonekta sa kasalukuyan ninyong shutter.",
+          "text": "Kumokonekta ang WIFIGATE sa kasalukuyang control system ng shutter.",
           "tags": [
-            "Solusyon sa loob",
-            "Naka-encrypt na datos"
+            "Sa kasalukuyang control system",
+            "Kontrol mula sa telepono"
           ]
         },
         {
           "icon": "store",
-          "title": "Para sa anumang negosyong may de-kuryenteng roller shutter.",
-          "text": "Saanman ninyo gustong magkaroon ng mas kaunting susi at remote na nagpapalipat-lipat ng kamay.",
+          "title": "Para sa anumang negosyong may electric roller shutter.",
+          "text": "Bagay saanman ninyo gustong mabawasan ang mga susi at remote na kung kani-kanino napupunta. Para lang sa mga single-phase na shutter.",
           "tags": [
             "Mga tindahan",
             "Mga bodega",
@@ -252,108 +261,110 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Matalinong Kontrol ng Roller Shutter sa Negosyo | WIFIGATE",
-      "seoDescription": "Sa WIFIGATE, kontrolin ang roller shutter ng negosyo at tindahan gamit ang telepono, may pamamahala ng pahintulot, mas kaunting susi at remote, at mas kaunting nakalantad na access point.",
+      "seoTitle": "Smart Control ng Roller Shutter sa Negosyo at Tindahan | WIFIGATE",
+      "seoDescription": "Sa WIFIGATE, kontrolin ang roller shutter ng negosyo at tindahan sa telepono: pamahalaan ang pahintulot, bawasan ang susi, remote, at nakalantad na access point.",
       "imageAlt": "May-ari ng negosyo na nagbubukas ng roller shutter ng tindahan gamit ang telepono",
       "faq": [
         {
           "question": "Paano binubuksan ng WIFIGATE ang roller shutter?",
-          "answer": "Nakakonekta ang WIFIGATE sa kontrol ng shutter at hinahayaan nito ang mga awtorisadong tao na buksan at isara ito mula sa WIFIGATE app. Nasa protektadong loob ang kontrol, sa halip na nakalantad na key switch o remote."
+          "answer": "Pinamamahalaan ang shutter sa WIFIGATE app, at binubuksan at isinasara ito direkta mula sa telepono gamit ang Bluetooth."
         },
         {
-          "question": "Puwede bang may hiwalay na access sa shutter ang bawat empleyado?",
-          "answer": "Oo. Bawat empleyado, manager, o supplier ay may personal na pahintulot na puwede ninyong alisin anumang oras, nang hindi binabawi ang mga susi o remote."
+          "question": "Puwede bang magkaroon ng hiwalay na access sa shutter ang bawat empleyado?",
+          "answer": "Oo. May personal na pahintulot ang bawat empleyado, manager, o supplier. Puwede itong alisin anumang oras, nang walang susi o remote na kailangang bawiin."
         },
         {
           "question": "Puwede bang bigyan ng pansamantalang access ang isang supplier?",
-          "answer": "Oo. Puwedeng magbahagi ng access na may takdang oras sa isang supplier o pansamantalang empleyado, at hihinto itong gumana kapag tapos na ang oras."
+          "answer": "Oo. Puwedeng magbahagi ng access na may takdang oras sa isang supplier o pansamantalang empleyado.*",
+          "note": "* Kailangan ding i-install ng supplier ang WIFIGATE app para ligtas na mabuksan at maisara ang shutter."
         },
         {
-          "question": "Maaari ko bang makita kung sino ang nagbukas ng roller shutter at kailan?",
-          "answer": "Oo. Ipinapakita ng history ng aktibidad kung sino ang nagpatakbo ng shutter at kung kailan."
+          "question": "Makikita ba kung sino ang nagbukas ng shutter at kailan?",
+          "answer": "Oo. Makikita sa kasaysayan ng paggamit kung sino ang nagpaandar ng shutter at kailan."
         },
         {
-          "question": "Kailangan ko bang palitan ang shutter o ang motor?",
-          "answer": "Hindi. Kumokonekta ang WIFIGATE sa kasalukuyang shutter controller."
+          "question": "Kailangan bang palitan ang shutter o ang motor?",
+          "answer": "Hindi. Ikinakabit ang WIFIGATE sa kasalukuyang control system ng shutter."
         },
         {
-          "question": "Maaari ko bang buksan ang shutter nang malayuan?",
-          "answer": "Hindi. Mapapatakbo lang ang electric shutter mula sa WIFIGATE app kapag malapit ka dito."
+          "question": "Puwede bang buksan ang shutter nang malayuan?",
+          "answer": "Hindi. Para sa kaligtasan, mapapaandar lang ang electric shutter mula sa WIFIGATE app kapag malapit kayo rito."
         },
         {
-          "question": "Kailangan ba ng aking negosyo ng koneksyon sa internet o Wi-Fi?",
-          "answer": "Hindi. Ang pagbubukas mula sa iyong telepono malapit sa shutter ay gumagana sa Bluetooth at hindi nakadepende sa internet."
+          "question": "Kailangan ba ng internet o WiFi sa negosyo?",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa shutter, at hindi ito nakadepende sa internet.",
+          "note": "* Kung gumagamit kayo ng WIFIGATE Manager para sa pamamahala nang malayuan, ikonekta ang controller sa WiFi."
         }
       ]
     },
     "electric-gates": {
-      "label": "Awtomatikong Gate at Harang sa Paradahan",
-      "title": "Hindi dapat may kasamang auto-debit ang pagbukas ng inyong gate!",
-      "heroLead": "Ang mga system para sa pagbukas ng gate gamit ang telepono ay madalas may buwanang subscription na patuloy na sinisingil bawat buwan. Lumipat sa matalinong pagbukas na walang bayad sa subscription at walang auto-debit, na may personal na pahintulot at awtomatikong pagbukas para sa mga regular na user.",
+      "label": "Mga automatic gate at parking barrier",
+      "title": "Smart na pagbukas ng mga automatic gate at parking barrier",
+      "heroLead": "Buksan ang gate o parking barrier mula sa telepono. Sa Auto Open, bumubukas ang pasukan pagdating ninyo, habang nasa bulsa pa ang telepono. Isang beses lang ang bayad para sa controller, at hindi kailangan ng subscription para magbukas sa mismong lugar.",
       "highlights": [
         {
           "icon": "handsfree",
-          "title": "Awtomatikong pagbukas sa araw-araw na pagdating",
-          "text": "Nakikilala ng awtomatikong pagbukas (Auto Open) na dumating na kayo at binubuksan nito ang gate para sa inyo. Wala nang paghahalughog ng remote sa glove compartment at pagbaba ng bintana habang umuulan."
+          "title": "Awtomatikong Pagbukas sa araw-araw na pagpasok",
+          "text": "Natutukoy ng Awtomatikong Pagbukas (Auto Open) na dumating na kayo, at binubuksan nito ang gate para sa inyo."
         },
         {
           "icon": "clock",
           "title": "Pansamantalang access para sa supplier o bisita",
-          "text": "Sa halip na tumanggap ng tawag para ipabukas ang gate sa oras na hindi kayo puwede, magpadala ng pahintulot na balido lamang sa oras na talagang kailangan ito, at pagkatapos ay kusa itong magsasara."
+          "text": "Sa halip na magbukas nang malayuan para sa bawat supplier o bisita, magpadala nang maaga ng pansamantalang pahintulot sa pagpasok."
         },
         {
-          "icon": "gate",
-          "title": "Katatagan, pagiging maaasahan, at privacy",
-          "text": "Sensitibong impormasyon ang mga pangalan at numero ng telepono, lalo na sa panahon ng AI. Sa WIFIGATE, naka-save ang listahan ng mga user sa mismong device, naka-encrypt at hindi nakalantad sa internet, sa isang matatag at maaasahang system para sa araw-araw na pagbukas."
+          "icon": "nobill",
+          "title": "Walang subscription. Walang auto-debit.",
+          "text": "Isang beses lang ang bayad para sa device, walang buwanang subscription at walang paulit-ulit na singil."
         }
       ],
-      "paragraph": "Ginagamit ng mga residente, empleyado, bisita, at supplier ang mga awtomatikong gate at harang sa paradahan, pero mabilis na nagiging abala ang pamamahala ng mga remote, code, at tawag para ipabukas ang gate. Sa WIFIGATE, mabubuksan ang gate gamit ang telepono, maibabahagi ang permanente o pansamantalang access, magagamit ang awtomatikong pagbukas para sa mga regular na user, at maitatakda ang mga naka-iskedyul na event ayon sa pangangailangan. Dinisenyo ang system para sa ligtas, naka-encrypt, at pribadong operasyon, nang walang buwanang subscription o auto-debit, at puwede pa ring gamitin ang mga kasalukuyang remote kasabay ng kontrol mula sa app.",
+      "paragraph": "Ginagamit ng mga residente, empleyado, bisita, at supplier ang mga automatic gate at parking barrier, pero mabilis na nagiging abala ang pag-aasikaso ng mga remote, code, at tawag para lang ipabukas ang gate. Sa WIFIGATE, puwede ninyong buksan ang gate mula sa telepono, magbahagi ng permanente o pansamantalang access, gamitin ang Awtomatikong Pagbukas para sa mga regular na user, at magtakda ng mga naka-iskedyul na event ayon sa pangangailangan. Ginawa ang system para sa secure, naka-encrypt, at pribadong paggamit, nang walang buwanang subscription o auto-debit, at puwede pa ring gamitin ang mga kasalukuyang remote kasabay ng kontrol mula sa app.",
       "benefits": [
         {
           "icon": "smartphone",
-          "title": "Gate o harang sa paradahan. Diretso mula sa telepono.",
-          "text": "Ang sinumang binigyan ninyo ng pahintulot, permanente man o pansamantala, ay nagbubukas ng awtomatikong gate o harang sa paradahan mula sa WIFIGATE app.",
+          "title": "Gate o parking barrier. Diretso mula sa telepono.",
+          "text": "Ang sinumang nabigyan ng pahintulot, permanente man o pansamantala, ay nakakapagbukas ng automatic gate o parking barrier mula sa WIFIGATE app gamit ang Bluetooth.",
           "tags": [
-            "Awtomatikong gate",
-            "Harang sa paradahan",
+            "Mga automatic gate",
+            "Mga parking barrier",
             "Walang SIM"
           ],
           "visual": {
             "type": "history",
-            "heading": "Kasaysayan ng pagbukas",
-            "status": "Ngayon",
+            "heading": "Kasaysayan ng mga pagbukas",
+            "status": "Ngayong araw",
             "rows": [
               {
                 "time": "07:42",
                 "name": "Liza · Residente",
-                "event": "Binuksan"
+                "event": "Nagbukas"
               },
               {
                 "time": "08:15",
                 "name": "Jun · Empleyado",
-                "event": "Binuksan"
+                "event": "Nagbukas"
               },
               {
                 "time": "10:30",
                 "name": "Rey · Supplier",
-                "event": "Binuksan"
+                "event": "Nagbukas"
               }
             ]
           }
         },
         {
           "icon": "shield-check",
-          "title": "Walang subscription. Walang auto-debit.",
-          "text": "Isang beses lang ang bayad para sa device at pagkakabit, walang buwanang subscription at walang paulit-ulit na singil.",
+          "title": "Maaasahan at pribado.",
+          "text": "Sensitibong impormasyon ang mga pangalan at numero ng telepono, lalo na sa panahon ng AI. Sa WIFIGATE, naka-encrypt at ligtas ang pagkaka-save ng mga ito.",
           "tags": [
-            "Isang beses na bayad",
-            "Device at pagkakabit"
+            "Naka-encrypt na data",
+            "Privacy ng mga user"
           ]
         },
         {
           "icon": "send",
-          "title": "Pansamantalang access. Kusang nagsasara.",
-          "text": "Sa halip na tumanggap ng mga tawag para ipabukas ang gate, magpadala ng pahintulot na balido lamang sa oras na kailangan ito.",
+          "title": "Pansamantalang access. Kusang natatapos.",
+          "text": "Sa halip na tumanggap ng mga tawag para ipabukas ang gate, magpadala nang maaga ng pahintulot na valid lang sa oras na kailangan ito.",
           "tags": [
             "Mga bisita",
             "Mga supplier",
@@ -362,8 +373,8 @@ export default {
         },
         {
           "icon": "hands-free",
-          "title": "Auto Open. Bumubukas ang gate pagdating ninyo.",
-          "text": "Para sa mga regular na user, nakikilala ng awtomatikong pagbukas na dumating na kayo at binubuksan nito ang gate, nang walang remote na hahanapin at walang bintanang ibababa habang umuulan.",
+          "title": "Bumubukas ang gate pagdating ninyo.",
+          "text": "Awtomatikong pagpasok para sa mga awtorisadong user.",
           "tags": [
             "Mga regular na user",
             "Araw-araw na pagpasok"
@@ -372,16 +383,16 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Mga naka-iskedyul na event. Ayon sa araw at oras.",
-          "text": "Itakda nang maaga kung aling mga araw at oras mananatiling bukas ang gate, bilang lingguhan o isang beses na event.",
+          "text": "Itakda nang maaga kung anong mga araw at oras mananatiling bukas ang gate, sa event na lingguhan o isang beses lang.",
           "tags": [
             "Lingguhan",
-            "Isang beses"
+            "Isang beses lang"
           ]
         },
         {
           "icon": "remote",
           "title": "App o remote. Kayo ang pipili.",
-          "text": "Patuloy na gumagana ang mga kasalukuyang remote kasabay ng kontrol mula sa app, kaya walang kailangang itapon.",
+          "text": "Patuloy na gumagana ang mga remote na compatible sa system, kasabay ng kontrol mula sa app.",
           "tags": [
             "Mga kasalukuyang remote",
             "Kontrol mula sa app"
@@ -389,8 +400,8 @@ export default {
         },
         {
           "icon": "user-plus",
-          "title": "Mas kaunting pisikal na remote na ipamimigay.",
-          "text": "Sa halip na mamigay ng remote sa bawat residente, empleyado, o supplier, bigyan ang bawat isa ng personal na pahintulot sa app.",
+          "title": "Personal na pahintulot sa halip na remote.",
+          "text": "May sariling pahintulot sa app ang bawat residente, empleyado, at supplier, sa halip na remote na kailangang i-maintain.",
           "tags": [
             "Personal na pahintulot",
             "Pamamahala sa app"
@@ -398,76 +409,76 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Kasaysayan ng pagbukas. Kontrol at transparency.",
-          "text": "Makikita ninyo sa kamakailang kasaysayan ng mga pagpasok kung sino ang nagbukas ng gate at kailan.",
+          "title": "Kasaysayan ng mga pagbukas. Kontrol at transparency.",
+          "text": "Makikita sa kasaysayan ng mga huling pagpasok kung sino ang nagbukas ng gate at kailan.",
           "tags": [
-            "Kamakailang kasaysayan",
+            "May tala ng mga pagbukas",
             "Sino at kailan"
           ]
         }
       ],
-      "seoTitle": "Awtomatikong Gate at Harang, Walang Subscription | WIFIGATE",
-      "seoDescription": "Sa WIFIGATE, buksan ang awtomatikong gate at harang sa paradahan gamit ang telepono: Auto Open, naka-iskedyul na event, kasalukuyang remote, at walang buwanang subscription o auto-debit.",
-      "imageAlt": "Drayber na nagbubukas ng harang sa paradahan at awtomatikong gate gamit ang telepono",
+      "seoTitle": "Access sa Gate at Parking Barrier, Walang Subscription | WIFIGATE",
+      "seoDescription": "Buksan ang automatic gate at parking barrier sa telepono. Sa WIFIGATE: Auto Open, iskedyul, pahintulot, dating remote, walang buwanang subscription o auto-debit.",
+      "imageAlt": "Driver na nagbubukas ng parking barrier at automatic gate gamit ang telepono",
       "faq": [
         {
-          "question": "Kailangan ba ng gate ng SIM card o internet?",
-          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate, nang walang SIM card, internet plan, o Wi‑Fi router.",
-          "note": "* Para sa remote na pamamahala mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa Wi‑Fi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate."
+          "question": "Kailangan ba ng koneksyon sa WiFi o SIM card sa gate?",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate, at hindi ito nakadepende sa internet.",
+          "note": "* Para sa pamamahala nang malayuan mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa WiFi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate."
         },
         {
           "question": "Puwede pa bang gamitin ang mga kasalukuyang remote?",
-          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system kasabay ng kontrol mula sa app.",
-          "note": "* Sa mga modelong may suporta sa remote, pagkatapos ng compatibility check."
+          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system, kasabay ng kontrol mula sa app.",
+          "note": "* Sa modelong may suporta sa remote, at pagkatapos ng compatibility check."
         },
         {
           "question": "May buwanang bayad ba?",
-          "answer": "Wala*. Isang beses lang ang bayad para sa device at pagkakabit, at available ang pagbukas mula sa telepono nang walang subscription o paulit-ulit na singil.",
-          "note": "* Hiwalay na serbisyo ang remote na pamamahala sa pamamagitan ng WIFIGATE Manager."
+          "answer": "Wala*. Isang beses lang ang bayad para sa device, at nakakapagbukas kayo mula sa telepono nang walang subscription at walang auto-debit.",
+          "note": "* Hiwalay na serbisyo ang pamamahala nang malayuan gamit ang WIFIGATE Manager."
         },
         {
           "question": "Paano magbigay ng pansamantalang access sa supplier o bisita?",
-          "answer": "Magpadala nang maaga mula sa WIFIGATE app ng pahintulot para sa oras na kailangan ito, at kusa itong magsasara.*",
+          "answer": "Mula sa WIFIGATE app, magpadala nang maaga ng pahintulot para sa oras na kailangan ito, at kusa itong natatapos.*",
           "note": "* Kailangang i-install ng supplier o bisita ang WIFIGATE app para mabuksan ang gate."
         },
         {
-          "question": "Paano gumagana ang awtomatikong pagbukas (Auto Open)?",
-          "answer": "Ang mga admin ng system ang nagpapasya kung sino ang makakakuha ng awtomatikong pagbukas. Ang mga mayroon nito ay nakakapasok habang kusang bumubukas ang gate, nang hindi inilalabas ang telepono sa bulsa."
+          "question": "Paano gumagana ang Awtomatikong Pagbukas (Auto Open)?",
+          "answer": "Ang mga admin ng system ang nagpapasya kung sino ang bibigyan ng Awtomatikong Pagbukas. Para sa mga mayroon nito, kusang bumubukas ang gate, kaya nakakapasok sila nang hindi inilalabas ang telepono sa bulsa."
         },
         {
           "question": "Makikita ba kung sino ang nagbukas ng gate at kailan?",
           "answer": "Oo*. Kapag naka-on ang kasaysayan ng mga pagpasok, makikita ninyo sa app kung sino ang nagbukas ng gate at kailan.",
-          "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa Wi‑Fi, makikita ninyo ang kasaysayan at mapapamahalaan ang mga pahintulot mula saanman sa pamamagitan ng web dashboard."
+          "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong tingnan ang kasaysayan at pamahalaan ang mga pahintulot mula saanman, sa dashboard sa website."
         }
       ]
     },
     "garage-doors": {
-      "label": "Pinto ng Garahe at Pribadong Paradahan",
-      "title": "Madaling makopya ang murang RF remote!",
-      "heroLead": "Maaaring madaling makopya ang mga simpleng RF remote at magbigay ng access sa mga taong walang pahintulot. Pinoprotektahan ng WIFIGATE ang access sa pamamagitan ng mga advanced na layer ng seguridad, naka-encrypt na storage, at pangangalaga sa privacy ng mga user.",
+      "label": "Mga pinto ng garahe at pribadong paradahan",
+      "title": "Smart na access para sa mga garahe at pribadong paradahan",
+      "heroLead": "Buksan ang pinto ng garahe o ang gate ng paradahan mula sa telepono. May personal na pahintulot ang mga kasama sa bahay, at puwedeng bigyan ng pansamantalang access ang mga bisita. Kaya hindi na kayo gaanong nakadepende sa mga remote.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Hindi na problema ang nawawalang remote",
-          "text": "Ang remote na nahulog mula sa bulsa ay patuloy na nagbubukas ng garahe para sa sinumang makapulot nito, at walang paraan para kanselahin ito. Ang pahintulot sa telepono ay naaalis sa isang iglap, nang walang motor na papalitan at walang remote na ipo-program muli."
-        },
-        {
-          "icon": "users",
-          "title": "Alam ninyo kung sino ang nagbukas at kailan",
-          "text": "Kapag iisang remote ang gamit ng lahat, walang paraan para malaman kung sino ang pumasok. Sa WIFIGATE, may personal na pahintulot ang bawat user, at makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan."
-        },
-        {
           "icon": "phone",
-          "title": "Bawasan ang pag-asa sa mga pisikal na gamit",
-          "text": "Sa halip na may remote para sa bawat sasakyan at bawat user, buksan gamit ang teleponong lagi na ninyong dala. Mas kaunting remote na bibilhin, ipo-program, iaabot, at pamamahalaan."
+          "title": "Telepono sa halip na remote",
+          "text": "Hindi kailangan ng dagdag na remote. Telepono ninyo ang nagbubukas ng garahe sa pamamagitan ng app."
+        },
+        {
+          "icon": "private",
+          "title": "Encryption at seguridad",
+          "text": "Puwedeng may butas sa seguridad ang mga remote, at puwedeng makopya ang signal ng mga ito. Naka-encrypt at secure ang koneksyon ng WIFIGATE app sa garahe."
+        },
+        {
+          "icon": "history",
+          "title": "Kasaysayan ng mga pagpasok",
+          "text": "Kapag naka-on ang kasaysayan, makikita ninyo kung sino ang nagbukas o nagsara ng garahe at kailan."
         }
       ],
-      "paragraph": "Ang mga pinto ng garahe at pribadong paradahan ay karaniwang pinapatakbo gamit ang pisikal na remote, na maaaring mawala, maiwan sa mga taong hindi na nangangailangan ng access, o makopya sa ilang sitwasyon. Sa WIFIGATE, nalilipat ang kontrol sa digital na access gamit ang telepono, kaya mapapamahalaan ninyo ang pahintulot ng mga kapamilya, empleyado, o bisita, at makapagbabahagi ng pansamantalang access nang hindi nag-aabot ng remote o code. Ang resulta ay mas maginhawa, mas pribado, at mas maayos na karanasan, na may mas kaunting pag-asa sa mga pisikal na gamit sa pagpasok.",
+      "paragraph": "Karaniwang pisikal na remote ang gamit sa mga pinto ng garahe at pribadong paradahan. Minsan, nawawala ang mga ito, naiiwan sa mga taong hindi na nangangailangan ng access, o nakokopya sa ilang sitwasyon. Sa WIFIGATE, nagiging digital ang kontrol gamit ang telepono: puwede ninyong pamahalaan ang mga pahintulot ng mga kapamilya, empleyado, o bisita, at magbahagi ng pansamantalang access nang hindi nag-aabot ng remote o code. Kaya mas maginhawa, mas pribado, at mas maayos ang paggamit, at hindi na kayo gaanong nakadepende sa mga pisikal na gamit sa pagpasok.",
       "benefits": [
         {
           "icon": "users",
           "title": "Personal na pahintulot para sa bawat pumapasok.",
-          "text": "Magdagdag at mag-alis ng mga kapamilya, empleyado, at bisita sa app, at nagbubukas ang bawat isa gamit ang sariling pahintulot sa kanyang telepono.",
+          "text": "Magdagdag at mag-alis ng mga kapamilya, empleyado, at bisita sa app. Nagbubukas ang bawat isa mula sa sariling telepono, sa sariling pahintulot, gamit ang Bluetooth.",
           "tags": [
             "Mga kapamilya",
             "Mga empleyado",
@@ -480,14 +491,14 @@ export default {
             "rows": [
               {
                 "name": "Nanay",
-                "badge": "Tagapamahala"
+                "badge": "Admin ng app"
               },
               {
                 "name": "Miguel",
                 "badge": "Kapamilya"
               },
               {
-                "name": "Teknisyan",
+                "name": "Technician",
                 "badge": "Pansamantala"
               }
             ]
@@ -496,7 +507,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mas mababang panganib mula sa nawala o nakopyang remote.",
-          "text": "Ang remote na nawala, naipasa, o nakopya ay maaaring patuloy na magbukas, samantalang ang pahintulot sa telepono ay naaalis mula sa app sa isang iglap.",
+          "text": "Kapag hindi na kailangan ang isang pahintulot, alisin ito agad sa app, nang hindi nagpapalit ng mga remote o muling nagpo-program ng mga ito.",
           "tags": [
             "Nawala",
             "Naipasa",
@@ -505,8 +516,8 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Bumubukas ang pinto ng garahe mula sa telepono.",
-          "text": "Nakakonekta ang WIFIGATE sa pinto ng garahe, at binubuksan ninyo ito mula sa WIFIGATE app sa teleponong lagi na ninyong dala.",
+          "title": "Nabubuksan ang pinto ng garahe mula sa telepono.",
+          "text": "Kumokonekta ang WIFIGATE sa controller ng pinto ng garahe, at binubuksan ninyo ito sa isang tap sa app.",
           "tags": [
             "Direktang koneksyon",
             "Walang SIM"
@@ -514,59 +525,59 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Mas kaunting remote. Mas kaunting abala.",
-          "text": "Mas kaunting remote na bibilhin, ipo-program, iaabot, at pamamahalaan, sa halip na may remote para sa bawat sasakyan at bawat user.",
+          "title": "Walang subscription. Walang auto-debit.",
+          "text": "Isang beses lang ang bayad para sa device, at nakakapagbukas kayo mula sa telepono nang walang subscription.",
           "tags": [
-            "Kasabay ng kasalukuyang remote",
+            "Isang beses na bayad",
             "Walang subscription"
           ]
         },
         {
           "icon": "timer",
           "title": "Pansamantalang access. Walang remote na iaabot.",
-          "text": "Nakakatanggap ang teknisyan o bisita ng pansamantalang pahintulot na matatapos kung kailan ninyo gusto, nang hindi nag-aabot ng remote o code.",
+          "text": "Ang technician o bisita ay may pansamantalang pahintulot na kusang natatapos sa oras na pipiliin ninyo.",
           "tags": [
-            "Mga teknisyan",
+            "Mga technician",
             "Mga bisita"
           ]
         },
         {
           "icon": "garage",
-          "title": "Para sa pribadong paradahan, bahay, at garden apartment.",
-          "text": "Ikinakabit ang WIFIGATE sa kasalukuyang controller ng pinto ng garahe o ng pasukan ng paradahan, sa pribadong bahay o garden apartment.",
+          "title": "Para sa pribadong paradahan, bahay, at ground-floor apartment.",
+          "text": "Ikinakabit ang WIFIGATE sa kasalukuyang controller ng pinto ng garahe o ng pasukan ng paradahan, sa pribadong bahay o ground-floor apartment.",
           "tags": [
-            "Pribadong garahe",
+            "Mga pribadong garahe",
             "Pribadong paradahan",
-            "Mga garden apartment"
+            "Mga ground-floor apartment"
           ]
         },
         {
           "icon": "shield-check",
           "title": "Mas pribado at mas ligtas na access.",
-          "text": "Pinoprotektahan ng WIFIGATE ang access sa pamamagitan ng mga advanced na layer ng seguridad at naka-encrypt na storage, at pinangangalagaan nito ang privacy ng mga user.",
+          "text": "Pinoprotektahan ng WIFIGATE ang access gamit ang mga advanced na layer ng seguridad at naka-encrypt na storage, at pinangangalagaan nito ang privacy ng mga user.",
           "tags": [
             "Naka-encrypt na storage",
             "Mga layer ng seguridad",
-            "Pagkapribado"
+            "Privacy ng mga user"
           ]
         },
         {
           "icon": "history",
-          "title": "Mas maginhawa at mas ligtas. Araw-araw.",
-          "text": "Sa kamakailang kasaysayan ng mga pagpasok, makikita kung sino ang nagbukas ng garahe at kailan.",
+          "title": "Kontrol at transparency.",
+          "text": "May personal na pahintulot sa pagbukas ang lahat ng kasama sa bahay, kaya makikita sa kasaysayan kung sino ang pumasok.",
           "tags": [
-            "Kasaysayan ng pagpasok",
+            "Kasaysayan ng mga pagpasok",
             "Sino at kailan"
           ]
         }
       ],
-      "seoTitle": "Matalinong Pagbukas ng Garahe at Pribadong Paradahan | WIFIGATE",
-      "seoDescription": "Binubuksan ng WIFIGATE ang garahe at pribadong paradahan gamit ang telepono, may pansamantalang pahintulot, mas kaunting pisikal na remote, at mas pribadong pamamahala ng access.",
+      "seoTitle": "Smart na Pagbukas ng Garahe at Pribadong Paradahan | WIFIGATE",
+      "seoDescription": "Buksan ang garahe at pribadong paradahan mula sa telepono gamit ang WIFIGATE: mas kaunting remote, pansamantalang pahintulot, at mas pribadong pamamahala ng access.",
       "imageAlt": "Lalaking nagbubukas ng pinto ng pribadong garahe gamit ang telepono sa isang modernong bahay",
       "faq": [
         {
-          "question": "Paano bubuksan ang pinto ng garahe gamit ang telepono?",
-          "answer": "Kumokonekta ang WIFIGATE sa controller ng pinto ng garahe, at nabubuksan ito ng sinumang may pahintulot sa isang tap sa WIFIGATE app sa pamamagitan ng Bluetooth."
+          "question": "Paano buksan ang pinto ng garahe mula sa telepono?",
+          "answer": "Kumokonekta ang WIFIGATE sa controller ng pinto ng garahe, at ang sinumang may pahintulot ay nakakapagbukas nito sa isang tap sa WIFIGATE app gamit ang Bluetooth."
         },
         {
           "question": "Kailangan bang palitan ang pinto ng garahe o ang motor nito?",
@@ -574,105 +585,105 @@ export default {
         },
         {
           "question": "Puwede pa bang gamitin ang mga kasalukuyang remote?",
-          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system kasabay ng kontrol mula sa app.",
-          "note": "* Sa mga modelong may suporta sa remote, pagkatapos ng compatibility check."
+          "answer": "Oo*. Patuloy na gumagana ang mga remote na compatible sa system, kasabay ng kontrol mula sa app.",
+          "note": "* Sa modelong may suporta sa remote, at pagkatapos ng compatibility check."
         },
         {
-          "question": "Paano magbigay ng pansamantalang access sa teknisyan o bisita?",
-          "answer": "Magpadala nang maaga mula sa WIFIGATE app ng pansamantalang pahintulot, at kusa itong matatapos kung kailan ninyo gusto.*",
-          "note": "* Kailangang i-install ng teknisyan o bisita ang WIFIGATE app para mabuksan ang garahe."
+          "question": "Paano magbigay ng pansamantalang access sa technician o bisita?",
+          "answer": "Mula sa WIFIGATE app, magpadala nang maaga ng pansamantalang pahintulot sa pagpasok.*",
+          "note": "* Kailangang i-install ng technician o bisita ang WIFIGATE app para mabuksan ang garahe."
         },
         {
           "question": "Kailangan ba ng internet sa garahe?",
           "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa garahe, nang walang SIM card at walang router.",
-          "note": "* Para sa remote na pamamahala mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa Wi‑Fi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa garahe."
+          "note": "* Para sa pamamahala nang malayuan mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa WiFi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa garahe."
         },
         {
           "question": "May buwanang bayad ba?",
-          "answer": "Wala*. Isang beses lang ang bayad para sa device at pagkakabit, at available ang pagbukas mula sa telepono nang walang subscription o paulit-ulit na singil.",
-          "note": "* Hiwalay na serbisyo ang remote na pamamahala sa pamamagitan ng WIFIGATE Manager."
+          "answer": "Wala*. Isang beses lang ang bayad para sa device, at nakakapagbukas kayo mula sa telepono nang walang subscription at walang auto-debit.",
+          "note": "* Hiwalay na serbisyo ang pamamahala nang malayuan gamit ang WIFIGATE Manager."
         }
       ]
     },
     "private-homes": {
-      "label": "Mga Pribadong Tahanan",
-      "title": "Hindi para sa publiko ang pribadong tahanan!",
-      "heroLead": "Ang intercom code na ibinigay ninyo sa courier, technician, o bisita ay nananatili sa kanila matagal nang tapos ang pagbisita, at naipapasa pa nang hindi ninyo alam. Bigyan ang bawat isa ng personal na pahintulot sa pagpasok na may takdang oras, at bawasan ang hindi awtorisadong pagpasok at ang panganib ng pagnanakaw.",
+      "label": "Mga pribadong bahay",
+      "title": "Smart na access para sa mga pribadong bahay",
+      "heroLead": "Pag-uwi ninyo, awtomatikong bumubukas ang gate habang nasa bulsa ang telepono. Padalhan ang mga bisita at courier ng link na may direksyon at pansamantalang pahintulot sa pagpasok, para hindi na kailangang ibigay ang intercom code sa bawat pagbisita.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Patuloy na umiikot ang intercom code",
-          "text": "Napupunta ang code sa mga courier, technician, at bisita, at mula sa kanila ay naipapasa pa nang hindi ninyo alam. At pagkalipas ng ilang taon, ang apat na pudpod na pindutan ng keypad na mismo ang naglalantad kung aling mga numero ang bumubuo rito."
+          "icon": "handsfree",
+          "title": "Bumubukas ang gate pag-uwi ninyo",
+          "text": "Sa Auto Open, awtomatikong bumubukas ang gate habang nasa bulsa ang telepono."
         },
         {
-          "icon": "clock",
-          "title": "Mas mababa ang panganib sa pahintulot na kusang natatapos",
-          "text": "Ang courier na limang minuto lang ang kailangan ay bibigyan ng limang minuto. Kapag kusang nag-expire ang pahintulot, walang naiiwang daan papasok para sa taong hindi na dapat pumasok, at iyon ang nagpapababa sa hindi awtorisadong pagpasok at sa panganib ng pagnanakaw."
+          "icon": "invite",
+          "title": "Pansamantalang link sa pagpasok para sa mga bisita at courier",
+          "text": "Sa isang tap, magpadala ng link na may direksyon at pahintulot sa pagpasok para sa oras na pinili ninyo."
         },
         {
           "icon": "roster",
-          "title": "Malinaw na listahan sa halip na hula",
-          "text": "Walang listahan ng mga may hawak ang isang shared code. Sa halip, may listahan kung saan bawat pahintulot ay may pangalan, kaya malinaw anumang oras kung sino ang makakapasok sa bahay."
+          "title": "Personal na pahintulot para sa bawat isa",
+          "text": "May sariling pahintulot ang mga kasama sa bahay at ang mga regular na service provider. Makikita sa app kung sino ang may access, at puwedeng bawiin ang pahintulot kapag kailangan."
         }
       ],
-      "paragraph": "Sa mga pribadong tahanan, maaaring maging mahinang punto ang keypad, susi, at remote. Sa paglipas ng panahon, napupudpod o nagkakamarka ang mga pindutan ng keypad, nawawala o naipapasa ang mga remote, at kung minsan ay ibinibigay ang code sa mga courier, service provider, o bisita at nananatili ito sa kanila kahit hindi na kailangan. Sa WIFIGATE, mapapamahalaan ninyo ang pasukan gamit ang telepono, makapagbabahagi ng pansamantalang access para sa bisita nang hindi inilalantad ang permanenteng code, at madaling mababawi ang mga pahintulot nang hindi nagpapalit ng kandado, code, o remote.",
+      "paragraph": "Sa mga pribadong bahay, puwedeng maging butas sa seguridad ang mga keypad, susi, at remote. Sa paglipas ng panahon, napupudpod o nagkakamarka ang mga pindutan ng keypad, puwedeng mawala ang mga remote o mapunta kung kani-kanino, at kung minsan ay ibinibigay ang code sa mga courier, service provider, o bisita at nananatili ito sa kanila kahit hindi na kailangan. Sa WIFIGATE, puwede ninyong pamahalaan ang pasukan mula sa telepono, magbahagi ng pansamantalang access sa bisita nang hindi inilalantad ang permanenteng code, at madaling bawiin ang mga pahintulot nang hindi nagpapalit ng kandado, code, o remote.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Pansamantalang pahintulot. Para sa courier, bisita, at teknisyan.",
-          "text": "Magpadala ng imbitasyong may takdang oras na gumagana lamang sa oras na pinili ninyo, nang hindi inilalantad ang permanenteng code.",
+          "title": "Pansamantalang pahintulot. Para sa courier, bisita, at service provider.",
+          "text": "Padalhan ang bisita ng link na may detalye ng lokasyon at pansamantalang pahintulot sa pagbukas, nang hindi ibinibigay ang intercom code.",
           "tags": [
             "Mga courier",
             "Mga bisita",
-            "Mga teknisyan"
+            "Mga service provider"
           ],
           "visual": {
             "type": "invite",
-            "heading": "Imbitasyon ng bisita",
-            "status": "Balido",
-            "guest": "Teknisyan",
-            "when": "Ngayon, 10:00–12:00",
-            "note": "Kusang mag-e-expire"
+            "heading": "Imbitasyon sa bisita",
+            "status": "May bisa",
+            "guest": "Technician",
+            "when": "Ngayong araw, 10:00–12:00",
+            "note": "Kusang natatapos"
           }
         },
         {
           "icon": "key-off",
-          "title": "Mas mababang panganib mula sa code at remote na ipinapasa-pasa.",
-          "text": "May personal na pahintulot sa telepono ang bawat isa, kaya hindi na kailangang bigyan ng permanenteng code o remote ang mga courier at bisita.",
+          "title": "Mas mababang panganib mula sa mga code at remote na kung kani-kanino napupunta.",
+          "text": "May personal na pahintulot sa telepono ang bawat isa, kaya hindi kailangang bigyan ng permanenteng code o remote ang mga courier at bisita.",
           "tags": [
             "Personal na pahintulot",
-            "Walang permanenteng code"
+            "Pansamantalang access"
           ]
         },
         {
           "icon": "user-minus",
-          "title": "Bawiin ang pahintulot. Sa isang iglap, mula sa telepono.",
-          "text": "Kapag may taong hindi na dapat pumasok, alisin agad ang kanyang access, nang hindi nagpapalit ng kandado, code, o remote.",
+          "title": "Bawiin ang access kapag kailangan",
+          "text": "Puwede ninyong bawiin sa app anumang oras ang pahintulot na naibigay na, halimbawa kapag nagpalit kayo ng tagalinis o taga-maintenance. Hindi kailangang magpalit ng kandado, code, o remote.",
           "tags": [
-            "Agarang pag-alis",
+            "Pagbawi mula sa app",
             "Walang papalitang kandado"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Mas pribado. Mas kontrolado.",
-          "text": "Hindi tulad ng shared code, may pangalan ang bawat pahintulot, kaya malinaw anumang oras kung sino ang makakapasok sa bahay.",
+          "title": "Updated na listahan ng access",
+          "text": "Makikita sa app ang lahat ng aktibong pahintulot ng mga kasama sa bahay at ng mga service provider.",
           "tags": [
-            "Listahan ng pahintulot",
-            "Pahintulot na may pangalan"
+            "Listahan ng mga pahintulot",
+            "May pangalan ang bawat pahintulot"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Mas kaunting pag-asa sa keypad, susi, at remote.",
-          "text": "Pamahalaan ang pasukan gamit ang telepono, sa halip na umasa sa keypad, susi, at remote.",
+          "title": "Magbukas diretso mula sa telepono.",
+          "text": "Pamahalaan ang pasukan mula sa app sa telepono, nang hindi kailangan ng keypad, susi, o remote.",
           "tags": [
             "Pamamahala sa telepono"
           ]
         },
         {
           "icon": "users",
-          "title": "Ang buong pamilya. Simple ang pamamahala.",
+          "title": "Buong pamilya. Simpleng pamamahala.",
           "text": "Magdagdag ng mga kapamilya at regular na user sa app, at may personal na pahintulot sa pagpasok ang bawat isa.",
           "tags": [
             "Mga kapamilya",
@@ -681,8 +692,8 @@ export default {
         },
         {
           "icon": "gate",
-          "title": "Mula sa gate hanggang sa garahe.",
-          "text": "Angkop ang WIFIGATE para sa gate, pinto sa pasukan, paradahan, at pinto ng garahe ng pribadong tahanan, at lahat ay nabubuksan mula sa iisang app.",
+          "title": "Lahat ng pasukan ng bahay sa iisang app",
+          "text": "Bagay ang WIFIGATE sa mga gate, pinto ng pasukan, paradahan, at pinto ng garahe ng pribadong bahay, at lahat ay nabubuksan mula sa iisang app.",
           "tags": [
             "Mga gate",
             "Mga pinto",
@@ -691,54 +702,62 @@ export default {
         },
         {
           "icon": "home",
-          "title": "Araw-araw na pagpasok. Mas maginhawa.",
-          "text": "Magbukas gamit ang teleponong nasa bulsa tuwing aalis at uuwi kayo, nang walang code na kailangang tandaan at walang remote na hahanapin."
+          "title": "Pagdating ninyo sa bahay, bumubukas ang gate.",
+          "text": "Sa Auto Open, awtomatikong bumubukas ang gate pagdating ninyo.",
+          "tags": [
+            "Awtomatikong Pagbukas"
+          ]
         }
       ],
-      "seoTitle": "Matalinong Access sa Bahay, Walang Shared na Code | WIFIGATE",
-      "seoDescription": "Sa WIFIGATE, pamahalaan ang access ng inyong bahay gamit ang telepono, magbahagi ng pansamantalang pahintulot sa bisita at courier, at bawasan ang pag-asa sa keypad, susi, at remote.",
-      "imageAlt": "Babaeng nagbubukas ng gate ng pribadong tahanan gamit ang telepono sa halip na keypad",
+      "seoTitle": "Smart na Access sa Bahay, Walang Shared na Code | WIFIGATE",
+      "seoDescription": "Sa WIFIGATE, pamahalaan ang access sa bahay mula sa telepono, bigyan ng pansamantalang pahintulot ang bisita at courier, at bawasan ang keypad, susi, at remote.",
+      "imageAlt": "Babaeng nagbubukas ng gate ng pribadong bahay gamit ang telepono sa halip na keypad",
       "faq": [
         {
-          "question": "Bakit mas ligtas ang WIFIGATE kaysa sa keypad code?",
-          "answer": "May sariling pahintulot ang bawat tao sa kanyang telepono, kaya walang permanenteng code na nag-iiwan ng marka sa mga pindutan o kumakalat sa mga courier at bisita, at puwedeng alisin agad ang anumang pahintulot."
+          "question": "May intercom na ako. Kailangan ba itong tanggalin?",
+          "answer": "Puwedeng ikonekta ang WIFIGATE sa kasalukuyang intercom, depende sa resulta ng compatibility check. Mas mainam na panatilihin ang intercom para matanggap pa rin ninyo ang mga tawag at makausap ang mga bisita. Mabubuksan ninyo ang pasukan sa isang tap sa telepono, at sa mga compatible na pasukan, puwedeng i-on ang Auto Open para awtomatiko itong bumukas pag-uwi ninyo."
         },
         {
-          "question": "Puwede bang bigyan ng isang beses na access ang courier o bisita?",
-          "answer": "Oo. Magpadala ng imbitasyong may takdang oras na gumagana lamang sa oras na pinili ninyo, nang hindi inilalantad ang permanenteng code."
+          "question": "Ano ang natatanggap ng bisita sa link ng imbitasyon?",
+          "answer": "Sa isang link, makikita ng bisita ang detalye ng lokasyon, mga shortcut para mag-navigate sa Waze o Google Maps, at ang pansamantalang pahintulot na buksan ang pasukan."
         },
         {
-          "question": "Ano ang kayang buksan ng WIFIGATE sa isang pribadong tahanan?",
-          "answer": "Mga gate, pinto sa pasukan, paradahan, at pinto ng garahe sa bahay, lahat mula sa iisang app."
+          "question": "Naubusan ng baterya ang telepono ko. Paano ako papasok?",
+          "answer": "Kung may mechanical lock ang pinto o gate, buksan ito gamit ang susi gaya ng dati."
         },
         {
-          "question": "Paano aalisin ang access ng isang tao?",
-          "answer": "Mula sa telepono, sa isang iglap. Walang kandado, code, o remote na kailangang palitan."
+          "question": "Puwede bang panatilihing bukas ang gate sa mga takdang oras, halimbawa kapag may espesyal na okasyon?",
+          "answer": "Oo. Itakda nang maaga sa app kung kailan mananatiling bukas ang gate. Pinapatakbo ng controller ang iskedyul kahit wala ang telepono sa tabi ng gate."
+        },
+        {
+          "question": "May buwanang bayad ba sa subscription kung sa bahay gagamitin?",
+          "answer": "Wala*. Walang bayad sa subscription ang paggamit ng app sa bahay. Isang beses lang ang bayad para sa controller, at isasaayos ninyo ang delivery kasama ng aming team.",
+          "note": "* Puwedeng idagdag ang WIFIGATE Manager na may buwanang bayad, para makapagbukas nang malayuan at mapamahalaan ang pasukan mula sa browser."
         }
       ]
     },
     "residential-buildings": {
-      "label": "Mga Residential na Gusali",
-      "title": "Hindi para sa publiko ang mga residential na gusali!",
-      "heroLead": "Ang permanenteng code na ipinapasa sa mga courier, bisita, at service provider ay maaaring mapunta sa maling kamay. Bigyan ang bawat isa ng personal na pahintulot sa pagpasok na may takdang oras, at bawasan ang hindi awtorisadong pagpasok at ang panganib ng pagnanakaw.",
+      "label": "Mga residential building",
+      "title": "Smart na access para sa mga residential building",
+      "heroLead": "Awtomatikong nakakapasok sa gusali ang mga residente habang nasa bulsa ang telepono. Sa isang tap, mapapadalhan ang mga bisita ng link na may direksyon at pansamantalang pahintulot sa pagpasok. Kaya hindi kailangang ibigay ang permanenteng intercom code, na puwedeng maipasa pa sa iba kahit tapos na ang pagbisita.",
       "highlights": [
         {
           "icon": "roster",
           "title": "Alamin kung sino ang may access, anumang oras",
-          "text": "Walang listahan ng mga may hawak ang isang shared code. Walang paraan para malaman kung kanino ito napunta, sino ang nagpasa nito, o kailan. Sa halip, may napapanahong listahan kung saan bawat pahintulot ay may pangalan, kaya malinaw anumang oras kung sino ang makakapasok sa gusali."
+          "text": "Puwedeng maipasa sa iba ang shared na intercom code nang hindi ninyo alam. Sa listahan ng mga pahintulot, makikita ninyo anumang oras kung sino ang puwedeng pumasok sa gusali."
         },
         {
           "icon": "invite",
           "title": "Direksyon sa isang tap lang",
-          "text": "Address, palapag, apartment, code ng gate, at code ng lobby. Paulit-ulit ninyong idinidikta ang parehong pagkakasunod-sunod sa bawat bisita, bawat courier, at bawat technician. Sa WIFIGATE, lahat ng iyon ay nasa iisang tap, at ang bisita na mismo ang makakarating hanggang pinto."
+          "text": "Sa isang link, natatanggap ng mga bisita, courier, at technician ang direksyon at ang pansamantalang pahintulot sa pagpasok, kaya sila na mismo ang pumupunta hanggang sa pinto."
         },
         {
           "icon": "handsfree",
           "title": "Hands-free na pagpasok",
-          "text": "Nakikilala ng awtomatikong pagbukas (Auto Open) na dumating na kayo at binubuksan nito ang gate o pinto para sa inyo. Walang paghahanap ng susi at walang paglalabas ng telepono, kahit puno ang mga kamay ninyo ng pinamili, stroller, o mga bata."
+          "text": "Sa Auto Open, bumubukas ang gate o pinto pagdating ninyo, kahit nasa bulsa ang telepono at marami kayong bitbit."
         }
       ],
-      "paragraph": "Sa isang residential na gusali, hindi natatapos sa pinto ng lobby ang access: may gate, pasukan ng paradahan, pinto ng mga bodega, at kung minsan ay pinto sa gilid. At hindi lang mga residente ang sangkot, kundi pati ang mga nagpapalit-palit na umuupa, ang asosasyon ng mga residente o management company, mga tagalinis, maintenance, at mga regular na supplier. Kapag iisang code at ilang remote lang ang gamit sa lahat ng ito, bawat maliit na pagbabago, gaya ng residenteng umalis, nawalang remote, o bagong supplier, ay nangangailangan ng pagpapalit ng code at muling pag-abiso sa lahat. Pinapalitan ng WIFIGATE ang ganitong paraan ng maayos na pamamahala ng access sa antas ng buong gusali.",
+      "paragraph": "Sa isang residential building, hindi natatapos sa pinto ng lobby ang access: may gate, pasukan ng paradahan, mga pinto ng bodega, at kung minsan ay pinto rin sa gilid. At hindi lang mga residente ang gumagamit nito, kundi pati mga umuupang nagpapalit-palit, ang condo association o property management company, mga tagalinis, taga-maintenance, at regular na supplier. Kapag iisang code at ilang remote lang ang gamit sa lahat ng ito, bawat maliit na pagbabago, gaya ng residenteng umalis, remote na nawala, o supplier na napalitan, ay nangangahulugan ng pagpapalit ng code at muling pag-abiso sa lahat. Pinapalitan ito ng WIFIGATE ng maayos na pamamahala ng access para sa buong gusali.",
       "benefits": [
         {
           "icon": "user-check",
@@ -762,7 +781,7 @@ export default {
               },
               {
                 "name": "Carmela Bautista",
-                "badge": "Asosasyon"
+                "badge": "Condo association"
               }
             ]
           }
@@ -770,16 +789,16 @@ export default {
         {
           "icon": "user-plus",
           "title": "Nagpapalit-palit ang mga residente. Nananatili ang kontrol.",
-          "text": "Magdagdag at mag-alis ng residente nang hindi pinapalitan ang code ng gusali at nang hindi muling inaabisuhan ang lahat.",
+          "text": "Magdagdag at mag-alis ng mga residente nang hindi pinapalitan ang code ng gusali at hindi na inaabisuhan ulit ang lahat.",
           "tags": [
-            "Pagdaragdag ng residente",
+            "Pagdagdag ng residente",
             "Pagbawi ng pahintulot"
           ]
         },
         {
           "icon": "wrench",
-          "title": "Hiwalay na pahintulot para sa mga nagseserbisyo",
-          "text": "Ang mga tagalinis, taga-maintenance, at regular na supplier ay tumatanggap ng sariling pahintulot, sa halip na ang code ng gusali.",
+          "title": "Hiwalay na pahintulot para sa mga service provider",
+          "text": "May sariling pahintulot ang mga taga-maintenance, tagalinis, at regular na supplier, at hindi nila kailangan ang code ng gusali.",
           "tags": [
             "Mga tagalinis",
             "Mga taga-maintenance",
@@ -789,7 +808,7 @@ export default {
         {
           "icon": "building",
           "title": "Hindi lang ang pinto ng lobby",
-          "text": "Angkop para sa pinto ng lobby, gate ng gusali, at pasukan ng paradahan, at binubuksan ang mga ito ng bawat residente mula sa telepono gamit ang sariling pahintulot.",
+          "text": "Bagay sa pinto ng lobby, gate ng gusali, at pasukan ng paradahan. Binubuksan ng bawat residente ang mga ito mula sa telepono, gamit ang sarili niyang pahintulot.",
           "tags": [
             "Pinto ng lobby",
             "Gate ng gusali",
@@ -799,115 +818,117 @@ export default {
         {
           "icon": "key-off",
           "title": "Mas kaunting code. Mas kaunting remote.",
-          "text": "Buksan ang pasukan ng gusali mula sa iyong telepono nang walang keypad o key. Patuloy na gumagana ang iyong mga kasalukuyang remote control.",
+          "text": "Buksan ang pasukan ng gusali mula sa telepono, nang hindi nagta-type ng code o naglalabas ng susi. Sa modelong may suporta sa remote, puwede ring isama ang mga kasalukuyang remote pagkatapos ng compatibility check.",
           "tags": [
-            "Pagbukas sa telepono",
-            "Gumagana pa ang remote"
+            "Pagbukas mula sa telepono",
+            "Suporta sa mga compatible na remote"
           ]
         },
         {
           "icon": "history",
-          "title": "Mas malinaw ang lahat para sa asosasyon",
-          "text": "Nakikita ng asosasyon o ng kompanyang namamahala ng gusali sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan.",
+          "title": "Makikita kung sino ang nagbukas at kailan",
+          "text": "Sa kasaysayan ng mga pagpasok, nakikita ng condo association o property management company kung sino ang nagbukas at kailan.",
           "tags": [
-            "Mga huling pagpasok",
-            "Kompanyang namamahala"
+            "May tala ng mga pagpasok",
+            "Property management company"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Pamahalaan ang access mula sa kahit saan",
-          "text": "Sa WIFIGATE Manager, gamitin ang app o web dashboard para magdagdag ng residente, bawiin ang access o tingnan ang history ng access nang hindi bumibisita sa gusali.",
+          "title": "Pamamahala mula saanman*",
+          "text": "Magdagdag ng mga residente at bawiin ang mga pahintulot sa app. Kapag naka-on ang kasaysayan ng mga pagpasok, makikita kung sino ang nagbukas at kailan.",
           "tags": [
             "Mula sa app",
-            "Mula sa web dashboard"
-          ]
+            "Mula sa dashboard ng WIFIGATE Manager*"
+          ],
+          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong pamahalaan ang mga pahintulot at tingnan ang kasaysayan ng mga pagpasok mula saanman, sa dashboard sa website."
         },
         {
           "icon": "home",
-          "title": "Bagong residente? May access na.",
-          "text": "Nakakatanggap ng access ang mga bagong umuupa mula sa araw ng paglipat, nang walang abutan ng susi na kailangang ayusin.",
+          "title": "Madaling pagpasok para sa mga bagong residente",
+          "text": "Imbitahan ang mga bagong residente sa app, at mabubuksan na nila ang pasukan mula sa telepono sa mismong araw ng paglipat.",
           "tags": [
-            "Mula sa unang araw"
+            "Imbitasyon sa mga residente"
           ]
         }
       ],
-      "seoTitle": "Access Control para sa Residential na Gusali | WIFIGATE",
-      "seoDescription": "Matalinong pamamahala ng access ng WIFIGATE para sa residential na gusali: pagbukas gamit ang telepono, pansamantalang pahintulot sa bisita, mas kaunting keypad, at mas malinaw na transparency.",
-      "imageAlt": "Residenteng nagbubukas ng pasukan ng residential na gusali gamit ang telepono",
+      "seoTitle": "Access Control para sa mga Residential Building | WIFIGATE",
+      "seoDescription": "Smart access ng WIFIGATE sa residential building: pagbukas sa telepono, pansamantalang pahintulot sa bisita, bawas sa pagdepende sa keypad, at mas transparent.",
+      "imageAlt": "Residenteng nagbubukas ng pasukan ng residential building gamit ang telepono",
       "faq": [
         {
-          "question": "Paano pumapasok ang mga residente sa gusali gamit ang WIFIGATE?",
-          "answer": "Binubuksan ng mga residente ang pinto ng lobby, gate, o pasukan ng paradahan mula sa kanilang telepono, bawat isa gamit ang sariling pahintulot."
+          "question": "Paano pumapasok sa gusali ang mga residente gamit ang WIFIGATE?",
+          "answer": "Binubuksan ng mga residente ang pinto ng lobby, gate, o pasukan ng paradahan mula sa telepono, at may sariling pahintulot ang bawat isa."
         },
         {
           "question": "Paano nakakapasok ang mga bisita at courier?",
-          "answer": "Nagpapadala ang residente ng imbitasyon para sa bisita na may takdang oras, kasama ang direksyon sa isang tap, nang hindi inilalantad ang permanenteng code."
+          "answer": "Sa isang tap, nagpapadala ang residente ng imbitasyon sa bisita na may takdang oras at kasamang direksyon, nang hindi inilalantad ang permanenteng code."
         },
         {
-          "question": "Gaano katagal may bisa ang isang imbitasyon sa panauhin?",
-          "answer": "Ang isang mabilis na imbitasyon ng courier ay maaaring may bisa sa loob ng 15 minuto hanggang 24 na oras at awtomatikong mag-e-expire."
+          "question": "Gaano katagal valid ang imbitasyon sa bisita?",
+          "answer": "Valid ang mabilisang imbitasyon sa courier nang 15 minuto hanggang 24 na oras, depende sa pipiliin ninyo, at kusa itong natatapos."
         },
         {
-          "question": "Nakikita ba ng asosasyon ng mga residente kung sino ang may access?",
-          "answer": "Oo. Maaaring tingnan at pamahalaan ng komite ng gusali o kumpanya ng pamamahala ang isang napapanahon na listahan ng mga pahintulot sa pag-access sa gusali. Ang bawat pahintulot ay may pangalan."
+          "question": "Nakikita ba ng condo association kung sino ang may access?",
+          "answer": "Oo. Nakikita at napapamahalaan ng condo association o property management company ang updated na listahan ng lahat ng pahintulot sa gusali, at may pangalan ang bawat pahintulot."
         },
         {
-          "question": "Maaari ko bang makita kung sino ang pumasok sa gusali?",
-          "answer": "Oo. Sa kasaysayan ng mga pagpasok, nakikita ng condo association o ng property management company kung sino ang nagbukas at kailan."
+          "question": "Makikita ba kung sino ang pumasok sa gusali?",
+          "answer": "Oo. Sa kasaysayan ng mga pagpasok, nakikita ng condo association o property management company kung sino ang nagbukas at kailan."
         },
         {
-          "question": "Pinapalitan ba ng WIFIGATE ang shared na code ng gusali?",
-          "answer": "Inaalis nito ang pangangailangang magbahagi ng iisang code: may personal na pahintulot ang bawat residente, at pansamantalang access ang natatanggap ng mga bisita sa halip na ang code ng gusali."
+          "question": "Puwede bang panatilihin ang kasalukuyang intercom?",
+          "answer": "Oo. Inirerekomendang i-install ang WIFIGATE kasabay ng kasalukuyang intercom at patuloy na gamitin ang intercom. Puwede ring i-install ang WIFIGATE sa pasukang walang intercom. May personal na pahintulot ang bawat residente, at puwedeng padalhan ang mga bisita ng pansamantalang pahintulot sa pagpasok nang hindi ibinibigay ang code ng gusali."
         },
         {
-          "question": "Gagana pa ba ang mga kasalukuyang remote control?",
-          "answer": "Oo. Maaari mong buksan ang pasukan mula sa iyong telepono at magpatuloy sa paggamit ng mga kasalukuyang remote control gaya ng dati."
+          "question": "Puwede bang gamitin ang mga kasalukuyang remote?",
+          "answer": "Sa modelong may suporta sa remote, puwedeng isama ang mga kasalukuyang remote kung compatible ang mga ito sa system. Nakadepende ang compatibility sa ilang bagay, kabilang ang frequency ng remote."
         },
         {
-          "question": "Ano ang mangyayari kapag lumipat ang isang residente o lumipat ang isang bagong residente?",
-          "answer": "Bawiin ang access ng dating residente sa isang tap at bigyan ang bagong residente ng access sa araw ng paglipat. Hindi na kailangang baguhin ang code o mangolekta ng mga remote at key."
+          "question": "Ano ang mangyayari kapag may residenteng umalis o may bagong dumating?",
+          "answer": "Kapag umalis ang residente, alisin sa app ang kanyang pahintulot sa pagpasok. Bigyan ng personal na pahintulot ang bagong residente, at mabubuksan na niya ang pasukan mula sa telepono sa mismong araw ng paglipat."
         },
         {
-          "question": "Ang pasukan ba ay nangangailangan ng koneksyon sa internet?",
-          "answer": "Hindi*. Ang pagbubukas mula sa iyong telepono malapit sa pasukan ay gumagana sa Bluetooth at hindi nakadepende sa internet access. *Sa WIFIGATE Manager, ang WIFIGATE controller sa pasukan ay kumokonekta sa Wi-Fi para mapamahalaan mo ang gusali mula sa web dashboard. Gumagana pa rin ang lokal na pagbubukas mula sa telepono sa Bluetooth."
+          "question": "Kailangan ba ng internet sa pasukan ng gusali?",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa pasukan, at hindi ito nakadepende sa internet. Kahit nakakonekta ang controller sa WiFi, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa pasukan.",
+          "note": "* Para mapamahalaan ang gusali nang malayuan mula sa dashboard ng WIFIGATE Manager, ikonekta sa WiFi ang controller sa pasukan."
         },
         {
-          "question": "Available ba ang awtomatikong pagbubukas (Auto Open) sa bawat residente?",
-          "answer": "Ang komite ng gusali, kumpanya ng pamamahala o mga admin ang magpapasya kung sinong mga residente ang makakakuha ng Auto Open. Maaaring pumasok ang mga residenteng may ganitong pahintulot na nasa bulsa pa rin ang kanilang telepono."
+          "question": "Bagay ba ang Awtomatikong Pagbukas (Auto Open) sa bawat residente?",
+          "answer": "Ang condo association, property management company, o mga admin ang nagpapasya kung sinong mga residente ang bibigyan ng Awtomatikong Pagbukas. Ang mga mayroon nito ay nakakapasok nang hindi inilalabas ang telepono sa bulsa."
         }
       ]
     },
     "office-buildings": {
-      "label": "Mga Gusali ng Opisina",
-      "title": "Hindi dapat dumaan sa reception ang pagpasok sa opisina!",
-      "heroLead": "Naghihintay ang mga bisita, aplikante sa interview, at supplier na may bumaba para magbukas, at binibigyan ang mga empleyado ng badge o susi na kailangang bawiin kapag umalis na sila. Bigyan ang bawat isa ng personal na pahintulot: permanente para sa mga empleyado, at may takdang oras para sa iba.",
+      "label": "Mga office building",
+      "title": "Smart na access para sa mga office building",
+      "heroLead": "Binubuksan ng mga empleyado ang pinto ng pasukan o ang gate ng paradahan mula sa telepono, at may sariling pahintulot ang bawat isa. Padalhan nang maaga ang mga bisita, aplikante, at supplier ng link na may direksyon at pansamantalang pahintulot sa pagpasok, para makapasok sila nang hindi naghihintay na pagbuksan ng reception.",
       "highlights": [
         {
           "icon": "users",
-          "title": "May dumarating, may umaalis",
-          "text": "Ang onboarding at offboarding ay nagsasagawa ng isang aksyon sa isang listahan, hindi isang round ng pagbibigay ng mga badge, pagkolekta ng mga badge, at pagpapalit ng mga lock. Binibigyan at inalis ang access sa app."
+          "title": "May bagong empleyado? May aalis?",
+          "text": "Idagdag o alisin siya sa listahan sa app, sa isang hakbang lang. Walang badge na kailangang i-issue o bawiin sa huli, at walang lock na papalitan."
         },
         {
           "icon": "invite",
-          "title": "Imbitasyon sa interview sa isang tap",
-          "text": "Padalhan ang aplikante ng imbitasyon sa job interview na may kasamang beripikado at ligtas na pahintulot sa pagpasok, pati direksyon at iba pang detalye."
+          "title": "Mga aplikante, supplier, at bisita, sa isang tap",
+          "text": "Padalhan sila nang maaga ng imbitasyong may direksyon at mga detalye, kasama ang verified at secure na pahintulot sa pagbukas para sa oras ng pagbisita."
         },
         {
           "icon": "history",
-          "title": "Tala ng mga pagpasok para sa operasyon at kontrol",
-          "text": "Bawat pagbukas ay may pangalan at oras, kaya masusuri ninyo pagkatapos kung sino ang pumasok sa isang palapag, bodega, o paradahan nang hindi umaasa sa alaala ng mga tao."
+          "title": "Log ng mga pagpasok para sa operasyon at kontrol",
+          "text": "Naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras. Kaya matitingnan ninyo anumang oras kung sino ang pumasok sa palapag, bodega, o paradahan."
         }
       ],
-      "paragraph": "Kailangan ng mga gusali ng opisina na bigyan ng maginhawang pagpasok ang mga empleyado, bisita, supplier, at operations team, nang hindi pinabibigatan ang reception at nang hindi mano-manong pinamamahalaan ang mga susi o card. Sa WIFIGATE, makapagbibigay kayo ng permanenteng pahintulot sa mga empleyado at pansamantalang pahintulot sa mga bisita, makokontrol ang access gamit ang telepono, at mapapamahalaan ang mga pagpasok sa paraang angkop sa moderno, malinis, at organisadong kapaligiran ng negosyo.",
+      "paragraph": "Kailangan ng mga office building ng maginhawang pagpasok para sa mga empleyado, bisita, supplier, at operations team, nang hindi pinabibigat ang trabaho ng reception at hindi mano-manong pinamamahalaan ang mga susi o card. Sa WIFIGATE, puwede kayong magbigay ng permanenteng pahintulot sa mga empleyado at pansamantalang pahintulot sa mga bisita, kontrolin ang access mula sa telepono, at pamahalaan ang mga pagpasok sa paraang bagay sa moderno, malinis, at organisadong lugar ng negosyo.",
       "benefits": [
         {
           "icon": "user-check",
           "title": "Permanenteng pahintulot. Para sa bawat empleyado.",
-          "text": "Ang mga empleyado at koponan ay nakakakuha ng personal at permanenteng pag-access sa kanilang telepono.",
+          "text": "May personal at permanenteng pahintulot sa telepono ang mga empleyado at team.",
           "visual": {
             "type": "roster",
-            "heading": "Tauhan ng opisina",
+            "heading": "Staff ng opisina",
             "status": "Aktibo",
             "rows": [
               {
@@ -928,7 +949,7 @@ export default {
         {
           "icon": "send",
           "title": "Access na may takdang oras. Para sa lahat ng iba pa.",
-          "text": "Nakakatanggap ang mga bisita ng imbitasyong may takdang oras bago pa sila dumating, na puwede ring may kasamang direksyon.",
+          "text": "Bago pa dumating ang mga bisita, may natatanggap na silang imbitasyong may takdang oras, na puwede ring may kasamang direksyon.",
           "tags": [
             "Mga aplikante",
             "Mga supplier",
@@ -937,158 +958,174 @@ export default {
         },
         {
           "icon": "door-open",
-          "title": "Mas magaan na trabaho sa reception at operasyon",
-          "text": "Pumapasok ang mga bisita gamit ang telepono nang hindi naghihintay na may bumaba para magbukas, at mas kaunting pagdating ang inaasikaso ng reception.",
+          "title": "Maayos na pagdating para sa mga bisita",
+          "text": "Natatanggap nang maaga ng bisita ang address at direksyon, at sa isang tap ay nakakapag-navigate siya sa Waze o Google Maps. Pagdating niya, binubuksan niya ang pinto mula sa telepono nang hindi naghihintay. Natututukan naman ng reception at ng operations team ang pang-araw-araw na trabaho.",
           "tags": [
-            "Tanggapan",
-            "Tauhan sa operasyon"
+            "Staff ng reception",
+            "Mga taga-operations"
           ]
         },
         {
           "icon": "building",
-          "title": "Mula sa pasukan hanggang sa paradahan",
-          "text": "Angkop para sa mga pinto sa pasukan, palapag, kuwarto, at pasukan ng paradahan, at lahat ay nabubuksan mula sa telepono.",
+          "title": "Mula sa pinto ng pasukan hanggang sa paradahan",
+          "text": "Isang solusyon para sa lahat ng access point sa gusali: mga pinto ng pasukan, kuwarto, at pasukan ng paradahan. Lahat ay nabubuksan mula sa telepono.",
           "tags": [
-            "Pinto sa pasukan",
-            "Palapag at kuwarto",
+            "Mga pinto ng pasukan",
+            "Mga palapag at kuwarto",
             "Paradahan"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Mga user at pahintulot. Maayos ang lahat.",
-          "text": "Ang onboarding at offboarding ay nagsasagawa ng isang pagkilos sa listahan, at kapag may umalis, aalisin mo ang kanilang access sa app.",
+          "title": "Pamamahala ng mga user at pahintulot, sa iisang lugar",
+          "text": "Idagdag sa listahan ang bagong empleyado sa unang araw niya, at alisin ang kanyang pahintulot sa araw ng pag-alis. Sa app ginagawa ang lahat, at laging malinaw kung sino ang may access.",
           "tags": [
-            "Pagtanggap ng empleyado",
-            "Pag-alis ng empleyado"
+            "Bagong empleyado",
+            "Empleyadong aalis"
           ]
         },
         {
           "icon": "card-off",
-          "title": "Mas kaunting badge, susi, at code",
-          "text": "Mas kaunting badge na ii-issue at mas kaunting susi na babawiin kapag may umalis sa trabaho, dahil pumapasok ang bawat empleyado gamit ang sarili niyang telepono.",
+          "title": "Telepono ang pumapalit sa badge, susi, at code",
+          "text": "Sariling telepono ang gamit ng bawat empleyado sa pagpasok, kaya walang badge na kailangang i-issue, susing ipapa-duplicate, o code na papalitan kapag kumalat. Mas kaunting gamit na pinamamahalaan, at mas kaunting butas sa seguridad.",
           "tags": [
             "Pagpasok gamit ang telepono"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Moderno at maginhawang imahe para sa gusali",
-          "text": "Pumapasok ang mga empleyado at bisita gamit ang telepono, sa paraang angkop sa moderno, malinis, at organisadong kapaligiran ng negosyo.",
+          "title": "Nakatagong installation, walang babaguhin sa gusali",
+          "text": "Nakatago ang pagkakabit ng controller, at kumokonekta ito sa kasalukuyang entry system. Mananatiling gaya ng dati ang mga pinto, lobby, at harapan ng gusali, at nadaragdag lang ang pagbukas mula sa telepono.",
           "tags": [
-            "Mga empleyado",
-            "Mga bisita"
+            "Nakatagong installation",
+            "Walang babaguhin sa gusali"
           ]
         },
         {
           "icon": "history",
-          "title": "May pangalan at oras ang bawat pagbukas",
-          "text": "Masusuri ninyo pagkatapos kung sino ang pumasok sa isang palapag, bodega, o paradahan, para sa kontrol at transparency.",
+          "title": "Kumpletong tala ng bawat pagpasok",
+          "text": "Nase-save ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras. Kaya matitingnan ninyo anumang oras kung sino ang pumasok sa palapag, bodega, o paradahan, at napapanatili ang kontrol at transparency.",
           "tags": [
             "Mga huling pagpasok",
             "Sino at kailan"
           ]
         }
       ],
-      "seoTitle": "Access Control para sa Gusali ng Opisina | WIFIGATE",
-      "seoDescription": "Sa WIFIGATE, pinamamahalaan ng gusali ng opisina ang pagpasok ng empleyado, bisita, at supplier gamit ang telepono, may pansamantala at permanenteng pahintulot at modernong pamamahala ng access.",
+      "seoTitle": "Access Control para sa mga Office Building | WIFIGATE",
+      "seoDescription": "Sa WIFIGATE, napapamahalaan sa telepono ang pagpasok ng empleyado, bisita, at supplier sa office building, na may pansamantala at permanenteng pahintulot.",
       "imageAlt": "Empleyadong nagbubukas ng salaming pinto sa modernong opisina gamit ang telepono",
       "faq": [
         {
-          "question": "Paano nakakakuha ng access sa opisina ang mga empleyado?",
-          "answer": "Nakakatanggap ang mga empleyado ng permanenteng pahintulot sa kanilang telepono, at naaalis ito sa isang iglap kapag may umalis."
+          "question": "Paano nagkakaroon ng access sa opisina ang mga empleyado?",
+          "answer": "Idinadagdag ng admin ang empleyado sa WIFIGATE app at pinapadalhan siya ng personal na pahintulot. Binubuksan ng empleyado ang pasukan mula sa sarili niyang telepono, at doon lang naka-save ang pahintulot."
         },
         {
-          "question": "Paano pumapasok ang mga bisita nang hindi naghihintay sa reception?",
-          "answer": "Natatanggap ng mga bisita ang pansamantalang access bago pa sila dumating, kaya pumapasok sila gamit ang telepono at mas kaunting pagdating ang inaasikaso ng reception."
+          "question": "Paano bawiin ang access ng empleyadong aalis?",
+          "answer": "Alisin ang kanyang pahintulot sa app, at wala na siyang access. Walang badge na babawiin, at walang code o lock na papalitan."
         },
         {
-          "question": "Ano ang kayang kontrolin ng WIFIGATE sa isang gusali ng opisina?",
-          "answer": "Mga pinto sa pasukan, palapag, kuwarto, at pasukan ng paradahan."
+          "question": "Paano nakakapasok ang mga bisita at supplier nang hindi naghihintay sa reception?",
+          "answer": "Padalhan sila nang maaga ng imbitasyong may detalye ng lokasyon, mga shortcut sa Waze o Google Maps, at pansamantalang pahintulot sa pagpasok para sa oras ng pagbisita. Kusang natatapos ang pahintulot. Para mabuksan ang pasukan, kailangang i-install ng bisita ang WIFIGATE app."
         },
         {
-          "question": "May tala ba ng mga pumasok?",
-          "answer": "Oo. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, para sa operasyon at transparency."
+          "question": "Aling mga access point sa gusali ang puwedeng buksan gamit ang WIFIGATE?",
+          "answer": "Mga pinto ng pasukan na may compatible na electric o magnetic lock, mga pinto ng palapag at kuwarto, at mga pasukan ng paradahan. Iisang app ang nagbubukas sa lahat, at itinatakda ninyo kung aling mga pasukan ang puwedeng buksan ng bawat user."
+        },
+        {
+          "question": "Kailangan bang palitan ang mga pinto o ang kasalukuyang entry system?",
+          "answer": "Hindi. Nakatago ang pagkakabit ng controller, at kumokonekta ito sa kasalukuyang entry system, depende sa resulta ng compatibility check. Patuloy na magagamit ang mga pinto, lock, at intercom."
+        },
+        {
+          "question": "Kailangan ba ng internet sa pasukan ng gusali?",
+          "answer": "Hindi. Direktang kumokonekta ang telepono sa controller gamit ang Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal o internet. Ang internet ay kailangan lang para makatanggap ng imbitasyon at makapag-sign in sa app, at ang WiFi ay kailangan lang para sa pamamahala nang malayuan gamit ang WIFIGATE Manager."
+        },
+        {
+          "question": "May tala ba ng mga pagpasok?",
+          "answer": "Oo. Naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras, kaya matitingnan anumang oras kung sino ang pumasok at kailan, para sa kontrol at operasyon."
+        },
+        {
+          "question": "Mas ligtas ba ang access sa telepono kaysa sa badge o code?",
+          "answer": "Oo. Puwedeng ipasa sa iba ang code, at puwedeng mawala o ipahiram ang badge. Ang pahintulot naman sa WIFIGATE ay personal, naka-encrypt, at naka-save lang sa telepono ng user. Kailangan ng bagong imbitasyon mula sa admin para lumipat sa ibang telepono, at puwedeng alisin sa app ang anumang pahintulot."
         }
       ]
     },
     "entry-doors-magnetic-locks": {
-      "label": "Pasukan at Magnetic Lock para sa Negosyo",
-      "title": "Hindi dapat ipinapasa-pasa ang code sa pasukan ng inyong negosyo!",
-      "heroLead": "Ang isang permanenteng code na ibinigay sa mga empleyado, vendor, at technician ay maaaring manatili sa mga taong hindi na kailangang pumasok.",
+      "label": "Mga pinto ng pasukan at magnetic lock para sa negosyo",
+      "title": "Smart na pagbukas ng mga pintong may electric o magnetic lock",
+      "heroLead": "Buksan mula sa telepono ang mga pintong may compatible na electric o magnetic lock. Bigyan ng personal na pahintulot ang mga empleyado, at ng pansamantalang pahintulot ang mga supplier at technician. Puwedeng bawiin ang access nang hindi nagpapalit ng code sa pasukan ng negosyo.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Bawasan ang panganib ng hindi awtorisadong pagpasok",
-          "text": "Sa halip na shared code na maaaring mapunta sa maling kamay, may personal na pahintulot sa pagbukas ang bawat empleyado, supplier, o bisita, na puwedeng bawiin anumang oras. Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, at nakakatulong itong bawasan ang hindi awtorisadong pagpasok at ang panganib ng pagnanakaw."
+          "icon": "roster",
+          "title": "Access ayon sa pinto",
+          "text": "Bigyan ng access sa pinto ng pasukan ang buong staff. Ang access naman sa bodega o equipment room ay para lang sa mga empleyadong kailangang pumasok doon."
         },
         {
-          "icon": "clock",
-          "title": "Pansamantalang access para sa supplier o technician",
-          "text": "Isang technician na darating para sa isang araw, isang vendor na naglalabas ng mga kalakal, isang courier na nangangailangan ng limang minuto: bawat isa ay nakakakuha ng imbitasyon para sa kanilang sariling time window. Ang may-ari ay hindi kailangang pumasok ng espesyal o tumawag para buksan ang pinto."
+          "icon": "handsfree",
+          "title": "Makakapasok kahit maraming bitbit",
+          "text": "Pagdating ninyo sa pinto nang may dalang mga kahon o gamit, nire-release ng Auto Open ang lock habang nasa bulsa pa ang telepono. Available sa mga compatible na pinto."
         },
         {
-          "icon": "phone",
-          "title": "Walang komplikadong access control system",
-          "text": "Walang control cabinet, walang management software, at walang card reader na ikakabit. Nananatili sa lugar nito ang kasalukuyang lock, at lahat ay pinamamahalaan mula sa app."
+          "icon": "invite",
+          "title": "Sa tamang pinto dumarating ang mga bisita",
+          "text": "Sa isang link, natatanggap ng customer na unang beses pa lang pupunta ang direksyon papunta sa pasukan at ang pahintulot na buksan ang pinto kung saan siya inimbitahan."
         }
       ],
-      "paragraph": "Ang maliliit na negosyo, klinika, studio, bodega, at opisina ay kadalasang umaasa sa keypad, susi, o simpleng magnetic lock. Nagsisimula ang problema kapag ipinapasa ang code sa mga empleyado, supplier, at bisita, o kapag kailangan ng pansamantalang access nang hindi isinasakripisyo ang seguridad. Sa WIFIGATE, mapapamahalaan ninyo ang pasukan gamit ang telepono, makapagbabahagi ng pansamantalang pahintulot, at mababawasan ang pangangailangan sa permanenteng code, pisikal na susi, o mano-manong pakikipag-ayos sa bawat pagpasok.",
+      "paragraph": "Minsan, keypad, susi, o simpleng magnetic lock ang gamit ng maliliit na negosyo, klinika, studio, bodega, at opisina. Nagsisimula ang problema kapag naipapasa-pasa ang code sa mga empleyado, supplier, at bisita, o kapag kailangang magbigay ng pansamantalang access nang hindi nakokompromiso ang seguridad. Sa WIFIGATE, puwede ninyong pamahalaan ang pinto ng pasukan mula sa telepono, magbahagi ng pansamantalang pahintulot, at bawasan ang pangangailangan sa mga permanenteng code, pisikal na susi, o mano-manong koordinasyon sa bawat pagpasok.",
       "benefits": [
         {
           "icon": "shield-check",
-          "title": "Simpleng pamamahala ng pahintulot. At mas ligtas.",
-          "text": "May personal na pahintulot ang bawat empleyado, supplier, o bisita na puwedeng bawiin anumang oras, at ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan.",
+          "title": "Simpleng pamamahala ng mga pahintulot. At mas ligtas.",
+          "text": "May personal na pahintulot ang bawat empleyado, supplier, o bisita na puwedeng bawiin anumang oras, at makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan.",
           "tags": [
             "Mababawi anumang oras",
-            "Kasaysayan ng pagpasok"
+            "Kasaysayan ng mga pagpasok"
           ],
           "visual": {
             "type": "history",
-            "heading": "Kasaysayan ng pagpasok",
-            "status": "Ngayon",
+            "heading": "Kasaysayan ng mga pagpasok",
+            "status": "Ngayong araw",
             "rows": [
               {
                 "time": "07:40",
-                "name": "Supplier",
-                "event": "Binuksan"
+                "name": "Taga-supply",
+                "event": "Nagbukas"
               },
               {
                 "time": "08:50",
                 "name": "Joy, manager",
-                "event": "Binuksan"
+                "event": "Nagbukas"
               },
               {
                 "time": "19:30",
                 "name": "Mga tagalinis",
-                "event": "Binuksan"
+                "event": "Nagbukas"
               }
             ]
           }
         },
         {
           "icon": "calendar-clock",
-          "title": "Pansamantalang access na kusang nagsasara.",
-          "text": "Nakakatanggap ang mga bisita, supplier, at nagseserbisyo ng pahintulot para sa sarili nilang oras, kaya hindi na kailangang pumunta pa ang may-ari para lang magbukas.",
+          "title": "Pansamantalang access na kusang natatapos.",
+          "text": "Nakakatanggap ang mga bisita, supplier, at service provider ng pansamantalang pahintulot sa pagpasok na may kasama ring direksyon.",
           "tags": [
             "Mga supplier",
-            "Mga teknisyan",
+            "Mga technician",
             "Mga courier"
           ]
         },
         {
           "icon": "lock",
-          "title": "Ang lock na nasa pinto na. Mabubuksan na sa telepono.",
-          "text": "Angkop ang WIFIGATE sa mga pasukang may de-kuryente o magnetikong lock at nabubuksan ang mga ito gamit ang telepono, habang nananatili sa lugar ang kasalukuyang lock.",
+          "title": "Panatilihin ang lock. Idagdag ang pagbukas mula sa telepono.",
+          "text": "Ikonekta ang WIFIGATE sa pintong may compatible na electric o magnetic lock. Nananatili sa lugar nito ang lock, at sa app binubuksan ang pinto.",
           "tags": [
-            "De-kuryenteng lock",
-            "Magnetikong lock"
+            "Mga electric lock",
+            "Mga magnetic lock"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Nagbubukas ang mga empleyado at manager gamit ang telepono.",
-          "text": "Binubuksan ng bawat empleyado at manager ang pasukan mula sa app gamit ang personal na pahintulot, kaya mas kaunti ang pangangailangan sa mano-manong pakikipag-ayos sa bawat pagpasok.",
+          "title": "Telepono ang pambukas ng mga empleyado at manager.",
+          "text": "Binubuksan ng bawat empleyado at manager ang pinto ng pasukan mula sa app, gamit ang personal na pahintulot, kaya nababawasan ang mano-manong koordinasyon sa bawat pagpasok.",
           "tags": [
             "Mga empleyado",
             "Mga manager"
@@ -1096,34 +1133,35 @@ export default {
         },
         {
           "icon": "user-check",
-          "title": "Mas kaunting code na ipinapasa-pasa.",
-          "text": "Ang code na ibinigay sa lahat ay maaaring manatili sa mga taong hindi na kailangang pumasok, at binabawasan ng personal na pahintulot ang pangangailangan sa keypad at permanenteng code.",
+          "title": "Sa inyo lang ang intercom code.",
+          "text": "Bigyan ang mga empleyado at supplier ng personal na pahintulot sa pagbukas sa telepono, nang hindi ibinibigay ang intercom code. Kapag hindi na kailangang pumasok ang isang tao, bawiin ang kanyang pahintulot sa app.",
           "tags": [
-            "Mga keypad",
-            "Permanenteng code"
+            "Code ng intercom",
+            "Personal na pahintulot"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Mas kaunting susi sa bungkos.",
+          "title": "Mas kaunting susi sa keychain.",
           "text": "Nabubuksan ang pinto mula sa telepono, kaya mas kaunting pisikal na susi ang umiikot sa mga empleyado at manager.",
           "tags": [
-            "Pisikal na susi"
+            "Mga pisikal na susi"
           ]
         },
         {
           "icon": "door-open",
           "title": "Modernong pagpasok. Walang komplikadong system.",
-          "text": "Walang control cabinet, management software, o card reader na ikakabit, at lahat ng pamamahala ay ginagawa mula sa app.",
+          "text": "Walang control cabinet at walang card reader sa tabi ng pinto. Sa app pinamamahalaan ang mga pahintulot, at kung gusto rin ninyong mamahala nang malayuan mula sa computer, idagdag ang WIFIGATE Manager*.",
           "tags": [
             "Walang control cabinet",
             "Walang card reader"
-          ]
+          ],
+          "note": "* Hiwalay na serbisyo ang WIFIGATE Manager na may buwanang bayad, at kailangan nito ng controller na nakakonekta sa WiFi."
         },
         {
           "icon": "briefcase",
-          "title": "Para sa maliliit na negosyo, klinika, at opisina.",
-          "text": "Pinamamahalaan ng maliliit na negosyo, klinika, studio, at opisina ang kanilang pasukan gamit ang telepono at nagbabahagi sila ng pansamantalang pahintulot kapag kailangan.",
+          "title": "Para sa maliit na negosyo, klinika, at opisina.",
+          "text": "Pinamamahalaan ng maliliit na negosyo, klinika, studio, at opisina ang pinto ng pasukan mula sa telepono, at nagbabahagi sila ng pansamantalang pahintulot kapag kailangan.",
           "tags": [
             "Mga klinika",
             "Mga opisina",
@@ -1131,91 +1169,99 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Pasukan at Magnetic Lock para sa Negosyo | WIFIGATE",
-      "seoDescription": "Matalinong pagbukas ng WIFIGATE para sa pasukan ng negosyo at magnetic lock: pamamahala ng pahintulot gamit ang telepono, pansamantalang access, at mas kaunting keypad at susi.",
-      "imageAlt": "Customer na nagbubukas ng pasukan ng maliit na negosyo gamit ang telepono",
+      "seoTitle": "Pinto ng Pasukan at Magnetic Lock para sa Negosyo | WIFIGATE",
+      "seoDescription": "Smart na pagbukas ng pinto ng pasukan at magnetic lock ng negosyo gamit ang WIFIGATE: mga pahintulot sa telepono, pansamantalang access, mas kaunting keypad at susi.",
+      "imageAlt": "Customer na nagbubukas ng pinto ng pasukan ng maliit na negosyo gamit ang telepono",
       "faq": [
         {
-          "question": "Gumagana ba ang WIFIGATE sa magnetic lock?",
-          "answer": "Oo. Angkop ang WIFIGATE sa mga pasukang may electric o magnetic lock at binubuksan ang mga ito gamit ang telepono."
+          "question": "Ano ang nangyayari sa pintong may magnetic lock kapag pinindot ang “Buksan” sa telepono?",
+          "answer": "Sa compatible na manual na pinto, nire-release ng command mula sa telepono ang magnetic lock. Pagka-release nito, buksan ang pinto gamit ang kamay gaya ng dati."
         },
         {
-          "question": "Puwede bang bigyan ng pansamantalang access ang technician o supplier?",
-          "answer": "Oo. Magbahagi ng pansamantalang pahintulot para sa pagbisita sa halip na ibigay ang code ng pinto."
+          "question": "Ano ang pagkakaiba ng magnetic lock at ng electric strike sa hamba ng pinto?",
+          "answer": "Pinananatiling sarado ng magnetic lock ang pinto gamit ang lakas ng magnet. Ang electric strike naman, na nasa hamba ng pinto, ay nagre-release para makalabas ang dila ng lock at mabuksan ang pinto."
         },
         {
-          "question": "Kailangan ba ng komplikadong access control system?",
-          "answer": "Hindi. Ang WIFIGATE ay simple at modernong opsyon para sa mga negosyong gusto ng pagpasok gamit ang telepono nang walang komplikadong access control system."
+          "question": "Ilang empleyado ang puwedeng idagdag sa controller ng pinto ng pasukan?",
+          "answer": "Sinusuportahan ng WIFIGATE Work M controller ang hanggang 990 user at hanggang 20 admin."
         },
         {
-          "question": "Anong mga negosyo ang gumagamit nito?",
-          "answer": "Maliliit na negosyo, klinika, studio, opisina, at bodega."
+          "question": "Puwede bang pamahalaan ang mga pinto ng ilang branch mula sa isang dashboard?",
+          "answer": "Oo. Sa WIFIGATE Manager, puwede ninyong pagsama-samahin sa isang dashboard ang mga pinto ng ilang branch, at magtakda sa bawat branch ng mga admin na may access sa mga pasukan nito."
+        },
+        {
+          "question": "Puwede bang ilaan sa isang partikular na numero ng telepono ang imbitasyong magbukas ng pinto?",
+          "answer": "Oo. Sa pribadong imbitasyon, para sa numero ng telepono ng taong inimbitahan ang pahintulot sa pagpasok."
+        },
+        {
+          "question": "Puwede bang i-save ang kasaysayan ng mga pagbukas ng pinto ng negosyo?",
+          "answer": "Oo. Ang admin ng system ang nagpapasya kung naka-on o naka-off ang pag-save ng kasaysayan ng mga pagbukas."
         }
       ]
     },
     "sports-facilities": {
-      "label": "Mga Pasilidad sa Sports",
-      "title": "Hindi dapat umiikot sa group chat ang code sa pasukan ng pasilidad!",
-      "heroLead": "Ang isang nakabahaging code na ipinasa sa mga miyembro, coach, at bisita ay patuloy na nagbubukas ng pinto kahit na hindi dapat. Bigyan ang bawat miyembro ng personal na access, at ang mga bisita ay isang imbitasyon para sa mga oras na pipiliin mo. Kapag hindi na kailangan ng access, alisin ito sa app.",
+      "label": "Mga sports facility",
+      "title": "Smart na access para sa mga sports facility",
+      "heroLead": "Nakakapasok ang mga miyembro at coach mula sa telepono, gamit ang personal na pahintulot. Ang mga manlalaro at bisita naman ay pinapadalhan ng link na valid sa mga oras na nakalaan sa kanila para sa court o training.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Imbitasyong ayon sa oras ng court",
-          "text": "Sa bawat booking ng court, magpadala ng link sa pagpasok na may bisa lang sa mga itinakdang oras."
+          "title": "Imbitasyon para sa oras ng court",
+          "text": "Sa bawat booking ng court, magpadala ng link sa pagpasok na valid lang sa mga itinakdang oras."
         },
         {
           "icon": "users",
-          "title": "Mga miyembro at coach na may permanenteng access, mga bisita sa pamamagitan ng imbitasyon",
-          "text": "Ang mga regular na miyembro, coach, at staff ay pinamamahalaan sa isang listahan, at ang mga bisita ay nakakakuha ng imbitasyon para sa mga oras na pipiliin mo. Walang susi na nagpapalit ng kamay."
+          "title": "Permanenteng pahintulot sa mga miyembro at coach, imbitasyon sa mga bisita",
+          "text": "May permanenteng pahintulot sa telepono ang mga miyembro, coach, at empleyado. Nakakatanggap naman ang mga bisita ng imbitasyon para sa mga oras na pipiliin ninyo."
         },
         {
           "icon": "history",
-          "title": "Alamin kung sino ang pumasok at kailan",
-          "text": "Kapag nagbabago ang dami ng tao sa buong araw, ipinapakita ng tala ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan."
+          "title": "Alamin kung sino ang pumapasok at kailan",
+          "text": "Kahit pabago-bago ang dami ng tao sa buong araw, makikita sa log ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan."
         }
       ],
-      "paragraph": "Kailangang pamahalaan ng mga pasilidad ng sports, padel court, tennis court, gym, at training center ang access para sa mga miyembro, coach, team, at bisita. Hinahayaan ka ng WIFIGATE na magbigay ng pansamantala o permanenteng pag-access mula sa iyong telepono, mas kaunting umasa sa isang nakabahaging key o code, at pagbutihin ang karanasan sa pagpasok para sa mga user, lalo na sa mga pasilidad kung saan nagbabago ang trapiko sa buong araw.",
+      "paragraph": "Kailangang pamahalaan ng mga sports facility, padel court, tennis court, gym, at training center ang access ng mga miyembro, coach, staff, at bisita. Sa WIFIGATE, puwede kayong magbigay ng pansamantala o permanenteng access mula sa telepono, bawasan ang pagdepende sa shared na susi o code, at pagandahin ang karanasan ng mga user sa pagpasok, lalo na sa mga lugar na pabago-bago ang dami ng tao sa buong araw.",
       "benefits": [
         {
           "icon": "calendar-check",
           "title": "May sariling access ang bawat booking.",
-          "text": "Sa bawat booking ng court, magpadala sa mga manlalaro ng link sa pagpasok na may direksyon, para sa mga itinakdang oras.",
+          "text": "Sa bawat booking ng court, padalhan ang mga manlalaro ng link sa pagpasok na may direksyon, para sa mga itinakdang oras.",
           "tags": [
-            "Mga imbitasyon ng panauhin",
-            "Mga Pahintulot",
-            "Naka-iskedyul na mga kaganapan"
+            "Mga imbitasyon sa bisita",
+            "Mga pahintulot",
+            "Mga naka-iskedyul na event"
           ],
           "visual": {
             "type": "invite",
             "heading": "Imbitasyon sa pagpasok",
-            "status": "Balido",
+            "status": "May bisa",
             "guest": "Bea, court 2",
-            "when": "Ngayon 18:00–19:30",
+            "when": "Ngayong araw, 18:00–19:30",
             "note": "May kasamang direksyon"
           }
         },
         {
           "icon": "users",
-          "title": "Isang shared na management team.",
-          "text": "Ilang admin ang sabay-sabay na namamahala sa pasilidad, bawat isa mula sa sarili niyang telepono.",
+          "title": "Sama-samang pamamahala.",
+          "text": "Magkakasamang pinamamahalaan ng ilang admin ang pasilidad, bawat isa mula sa sariling telepono.",
           "tags": [
             "Hanggang 20 admin",
-            "Pamamahala mula sa telepono",
+            "Pamamahala sa telepono",
             "Pagtutulungan"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Mas kaunting susi. Mas kaunting shared code.",
-          "text": "Ang isang nakabahaging code ay patuloy na nagbubukas ng pinto kahit na hindi ito dapat, habang ang personal na access ay aalisin sa app kapag hindi na ito kailangan.",
+          "title": "Telepono sa halip na key fob.",
+          "text": "Hindi na kailangang mamigay o mangolekta ng mga key fob at tag. Telepono ang gamit ng bawat miyembro sa pagpasok, at kapag natapos ang membership, aalisin lang ang pahintulot sa app.",
           "tags": [
             "Personal na pahintulot"
           ]
         },
         {
           "icon": "timer",
-          "title": "Klase, training, o event. Access sa mga oras na iyon lang.",
-          "text": "Nakakatanggap ang mga kalahok sa klase, training, o event ng pansamantalang pahintulot na balido lamang sa mga oras na itinakda ninyo.",
+          "title": "Klase, training, o event. Access sa mga oras lang na iyon.",
+          "text": "Nakakatanggap ang mga kasali sa klase, training, o event ng pansamantalang pahintulot na valid lang sa mga oras na itinakda ninyo.",
           "tags": [
             "Mga event",
             "Mga klase",
@@ -1224,8 +1270,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Alamin kung sino ang pumasok at kailan.",
-          "text": "Ipinapakita ng kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, kasama ang mga tinanggihang pagtatangka, at nakakatulong ito sa operasyon at sa pagsisiyasat ng mga insidente.",
+          "title": "Alamin kung sino ang pumapasok at kailan.",
+          "text": "Makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas at kailan, kasama ang mga tinanggihang pagtatangka. Nakakatulong ito sa operasyon at sa pagsusuri ng mga insidente.",
           "tags": [
             "Kontrol",
             "Operasyon",
@@ -1234,8 +1280,8 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Pumasok gamit ang telepono. Mabilis at maginhawa.",
-          "text": "Ang bawat user mismo ang nagbubukas mula sa app, kaya walang kailangang maghintay sa gate para magbukas para sa kanya.",
+          "title": "Pasok gamit ang telepono. Mabilis at maginhawa.",
+          "text": "Ang bawat user mismo ang nagbubukas mula sa app, ayon sa pahintulot na natanggap niya.",
           "tags": [
             "Walang paghihintay"
           ]
@@ -1243,109 +1289,110 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Nagbabago ang oras ng operasyon? Pati ang access.",
-          "text": "Ang mga nakaiskedyul na kaganapan ay maaaring panatilihing bukas o sarado ang pasukan para sa lahat sa mga araw at oras na iyong itinakda.",
+          "text": "Puwedeng panatilihin ng mga naka-iskedyul na event na bukas o sarado para sa lahat ang pasukan, sa mga araw at oras na itatakda ninyo.",
           "tags": [
-            "Naka-iskedyul na event",
-            "Lingguhan o isang beses"
+            "Mga naka-iskedyul na event",
+            "Lingguhan o isang beses lang"
           ]
         },
         {
           "icon": "dumbbell",
-          "title": "Mula sa Padel court hanggang sa gym.",
-          "text": "Angkop para sa mga Padel at tenis court, gym, at training complex, lalo na kapag nagbabago ang dami ng tao sa buong araw.",
+          "title": "Mula sa padel court hanggang sa gym.",
+          "text": "Bagay sa mga padel at tennis court, gym, at training center, lalo na kapag pabago-bago ang dami ng tao sa buong araw.",
           "tags": [
             "Padel",
-            "Tenis",
-            "Mga gym"
+            "Mga tennis court",
+            "Mga gym",
+            "At marami pang iba..."
           ]
         }
       ],
-      "seoTitle": "Access Control para sa Sports at Padel Court | WIFIGATE",
-      "seoDescription": "Matalinong access control ng WIFIGATE para sa sports facility, padel court, gym, at training complex, may pagpasok gamit ang telepono at pansamantala o permanenteng pahintulot.",
+      "seoTitle": "Access Control para sa Sports Facility at Padel Court | WIFIGATE",
+      "seoDescription": "Smart access control ng WIFIGATE para sa sports facility, padel court, gym, at training center: pasok gamit ang telepono, pansamantala o permanenteng pahintulot.",
       "imageAlt": "Manlalaro ng padel na nagbubukas ng pasukan ng maliwanag na sports court gamit ang telepono",
       "faq": [
         {
-          "question": "Puwede bang pumasok sa gym gamit ang telepono sa halip na chip o card?",
-          "answer": "Oo. Bawat miyembro ay nakakakuha ng personal na access sa WIFIGATE app, at direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth para buksan ang pasukan. Walang chip o card na kailangang ipamigay at kolektahin."
+          "question": "Puwede bang pumasok sa pasilidad gamit ang telepono sa halip na key fob o card?",
+          "answer": "Oo. May personal na pahintulot sa WIFIGATE app ang bawat miyembro. Direktang kumokonekta ang telepono sa controller gamit ang Bluetooth at binubuksan ang pasukan. Walang key fob o card na ipamimigay at kokolektahin."
         },
         {
-          "question": "Paano bibigyan ang manlalaro ng access sa court para lang sa mga oras na na-book niya?",
-          "answer": "Padalhan siya mula sa app ng imbitasyon ng bisita na may oras ng simula at oras ng pagtatapos, halimbawa sa WhatsApp. Puwede ring may kasamang direksyon papunta sa lugar ang imbitasyon."
+          "question": "Paano bigyan ng access sa court ang manlalaro para lang sa mga oras na na-book niya?",
+          "answer": "Padalhan siya mula sa app ng imbitasyon sa bisita na may oras ng simula at oras ng pagtatapos, halimbawa sa WhatsApp. Puwede ring may kasamang direksyon ang imbitasyon."
         },
         {
-          "question": "Puwede bang awtomatikong ma-unlock at ma-lock ang pasilidad ayon sa oras ng operasyon?",
-          "answer": "Oo, para sa lahat nang sabay-sabay. Nagtatakda ang mga admin ng system sa app ng nakaiskedyul na kaganapan na nagpapanatiling bukas o sarado ang pasukan, linggo-linggo o sa partikular na petsa hanggang 90 araw nang maaga. Habang pinapanatiling sarado ng kaganapan ang pasukan, hindi ito mabubuksan mula sa app. Walang hiwalay na limitasyon sa oras para sa bawat miyembro."
+          "question": "Puwede bang awtomatikong bumukas at mag-lock ang pasilidad ayon sa oras ng operasyon?",
+          "answer": "Oo, para sa lahat nang sabay-sabay. Nagtatakda sa app ang mga admin ng system ng naka-iskedyul na event na nagpapanatiling bukas o sarado sa pasukan, linggo-linggo o sa partikular na petsa hanggang 90 araw mula ngayon. Habang may event na sarado ang pasukan, hindi ito mabubuksan mula sa app."
         },
         {
           "question": "Kailangan bang mag-download ng app ang manlalarong nag-book ng court para makapasok?",
-          "answer": "Oo. Ini-install ng player ang WIFIGATE app, nagsa-sign in gamit ang Google o Apple account at ang kanyang numero ng telepono, at binubuksan ang pasukan mula sa app. Kailangan lang ng internet para matanggap ang imbitasyon at makapag-sign in. Sa mismong pasukan, kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth."
+          "answer": "Oo. Ini-install ng manlalaro ang WIFIGATE app, nagsa-sign in gamit ang Google o Apple account at numero ng kanyang telepono, at mula roon ay binubuksan ang pasukan. Ang internet ay kailangan lang para matanggap ang imbitasyon at makapag-sign in. Sa mismong pasukan, kumokonekta ang telepono sa controller gamit ang Bluetooth."
         },
         {
           "question": "Bubukas ba ang pasukan ng court kahit walang signal o internet?",
-          "answer": "Oo. Direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal, internet, SIM, o router. Kailangan lang ng internet para makatanggap ng imbitasyon at makapag-sign in sa app, at kailangan lang ang Wi‑Fi para sa WIFIGATE Manager."
+          "answer": "Oo. Direktang kumokonekta ang telepono sa controller gamit ang Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal, internet, SIM, o router. Ang internet ay kailangan lang para makatanggap ng imbitasyon at makapag-sign in sa app, at ang WiFi ay kailangan lang para sa WIFIGATE Manager."
         },
         {
           "question": "Puwede bang magkakaiba ang access ng mga miyembro, coach, at bisita?",
-          "answer": "Oo. Ang mga miyembro at coach ay nakakakuha ng personal, permanenteng access na maaaring alisin anumang oras, at ang mga bisita ay makakakuha ng imbitasyon para sa mga oras na pipiliin mo."
+          "answer": "Oo. May personal at permanenteng pahintulot ang mga miyembro at coach, na puwedeng alisin anumang oras, at nakakatanggap ang mga bisita ng imbitasyon para sa mga oras na pipiliin ninyo."
         },
         {
-          "question": "Puwede bang magpadala ang mga coach ng imbitasyon sa pagpasok sa kanilang mga trainee?",
-          "answer": "Oo, kung pinayagan sila ng mga admin ng system na mag-imbita ng bisita. Nagpapadala ang coach mula sa app ng imbitasyon para sa oras ng training. Puwede niyang kanselahin nang sabay-sabay ang lahat ng imbitasyong ipinadala niya, at puwede rin itong kanselahin ng mga admin ng system."
+          "question": "Puwede bang magpadala ang mga coach ng imbitasyon sa pagpasok sa mga tinuturuan nila?",
+          "answer": "Oo, kung pinayagan sila ng mga admin ng system na mag-imbita ng mga bisita. Nagpapadala ang coach mula sa app ng imbitasyon para sa oras ng training. Puwede niyang kanselahin nang sabay-sabay ang lahat ng imbitasyong ipinadala niya, at puwede ring kanselahin ng mga admin ng system ang mga ito."
         },
         {
           "question": "Ilang miyembro ang puwedeng idagdag sa isang controller?",
-          "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 999 user at hanggang 20 admin. Hindi kasama sa limitasyong ito ang mga bisitang nakatanggap ng imbitasyon."
+          "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 999 user at 20 admin. Walang limitasyon ang bilang ng mga bisitang puwedeng imbitahan."
         },
         {
-          "question": "Puwede bang mag-operate nang 24/7 ang isang gym nang walang staff sa pasukan?",
-          "answer": "Pagdating sa pagpasok, oo. Bawat miyembro ay nakakakuha ng personal na imbitasyon bilang user, nang walang pahintulot na mag-imbita ng bisita, at nagbubukas mula sa kanilang telepono anumang oras, maliban kapag may nakaiskedyul na kaganapan na nagpapanatiling sarado ang pasukan. Kapag natapos ang membership, aalisin mo ang miyembro sa app*, at walang chip o tag na kailangang ibalik. Kung pinagana ang pag-save ng kasaysayan, naitatala kung sino ang nagbukas at kailan.",
-          "note": "* Sa WIFIGATE Manager at controller na nakakonekta sa Wi‑Fi, maaari rin ninyong alisin ang mga miyembro nang remote mula sa inyong browser."
+          "question": "Puwede bang mag-operate ang pasilidad nang 24/7 nang walang staff sa pasukan?",
+          "answer": "Pagdating sa pagpasok, oo. Nakakatanggap ang bawat miyembro ng personal na imbitasyon bilang user, nang walang pahintulot na mag-imbita ng mga bisita, at nakakapagbukas siya mula sa telepono anumang oras, maliban sa mga oras na may event na sarado ang pasukan. Kapag natapos ang membership, aalisin siya sa app*, at walang key fob o tag na kailangang isauli. Kung naka-on ang pag-save ng kasaysayan, naitatala kung sino ang nagbukas at kailan.",
+          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ring alisin ang mga miyembro nang malayuan, mula sa browser."
         },
         {
-          "question": "Puwede bang makita kung sino ang nagbukas ng pasukan ng gym at i-export ang listahan sa Excel?",
-          "answer": "Oo, basta pinagana ang pag-save ng kasaysayan. Pinagana ito bilang default, at puwede itong i-off ng mga admin ng system. Bawat pagbukas ay nase-save kasama kung sino ang nagbukas, kailan, at paano, pati ang mga tinanggihang pagtatangka at kung sino ang nag-imbita sa bawat bisita. Hindi ipinapakita ng kasaysayan kung sino ang nasa loob ngayon, at ang mga admin ng system lang ang nakakakita nito. Sa kasalukuyang mga controller, nase-save ang huling 1,000 record, kasama ang mga event ng system, at puwede mo itong i-export sa CSV file na nabubuksan sa Excel."
+          "question": "Makikita ba kung sino ang nagbukas ng pasukan ng pasilidad, at mae-export ba ang listahan sa Excel?",
+          "answer": "Oo, kung naka-on ang pag-save ng kasaysayan (naka-on ito bilang default). Nakikita ng mga admin ng system kung sino ang nagbukas, kailan, at paano, kasama ang mga tinanggihang pagtatangka, at puwede nilang i-export ang huling 1,000 record sa CSV file na nabubuksan sa Excel."
         },
         {
-          "question": "Puwede bang pigilan ang miyembro na ipasa ang access niya sa kaibigan?",
-          "answer": "Personal ang access: naka-save lang ang key ng miyembro sa teleponong ginamit sa pag-enroll, at kailangan ng bagong pribadong imbitasyon mula sa admin para lumipat sa ibang telepono. Para hindi makapag-imbita ang miyembro ng mga kaibigan bilang bisita, padalhan siya ng imbitasyon nang walang pahintulot na mag-imbita ng bisita. Puwedeng alisin ng mga admin ng system ang kahit sinong user, at kung pinagana ang pag-save ng kasaysayan, nakikita nila kung sino ang nagbukas at kailan."
+          "question": "Puwede bang pigilan ang miyembro na ipasa sa kaibigan ang access niya?",
+          "answer": "Oo. Personal ang pahintulot at naka-save lang sa telepono ng miyembro, at kailangan ng bagong imbitasyon mula sa admin para lumipat sa ibang telepono. Para hindi siya makapag-imbita ng mga kaibigan bilang bisita, padalhan siya ng imbitasyong walang pahintulot na mag-imbita ng mga bisita."
         },
         {
-          "question": "Puwede bang i-manage ang ilang branch ng gym mula sa iisang dashboard?",
-          "answer": "Oo. Sa WIFIGATE Manager, puwede mong pagsamahin ang mga pasukan ng lahat ng branch sa iisang dashboard sa browser at magtakda para sa bawat branch ng sarili nitong mga tagapamahala na may access sa mga pasukan nito. May bayad na serbisyo ang Manager, at kailangan ng controller ng koneksyon sa Wi‑Fi."
+          "question": "Puwede bang pamahalaan ang ilang pasilidad o branch mula sa isang dashboard?",
+          "answer": "Oo. Sa WIFIGATE Manager, puwede ninyong pagsama-samahin sa isang dashboard sa browser ang mga pasukan ng lahat ng branch, at magtakda sa bawat branch ng mga admin na may access sa mga pasukan nito. May bayad na serbisyo ang Manager, at kailangan ng controller ng koneksyon sa WiFi."
         },
         {
-          "question": "Para sa anong mga pasilidad sa sports angkop ang WIFIGATE?",
-          "answer": "Para sa mga padel court, tennis court, gym, at training complex."
+          "question": "Sa anong mga sports facility bagay ang WIFIGATE?",
+          "answer": "Sa mga padel at tennis court, gym, training center, at marami pang iba."
         }
       ]
     },
     "storage-lockers": {
-      "label": "Mga Storage at Locker",
-      "title": "Matalinong Access para sa mga Storage at Locker",
-      "heroLead": "Binubuksan ng bawat umuupa ang gate ng pasilidad, pinto ng gusali, at sarili nilang locker mula sa kanilang telepono. Kapag natapos na ang pagrenta, aalisin mo ang kanilang access sa app: walang mga susi na kokolektahin, walang mga code na babaguhin.",
+      "label": "Mga storage unit at locker",
+      "title": "Smart na access para sa mga storage unit at locker",
+      "heroLead": "Mula sa telepono, binubuksan ng bawat umuupa ang gate ng pasilidad, ang pinto ng gusali, at ang sarili niyang locker. Kapag natapos ang pag-upa, alisin ang pahintulot sa app. Kaya hindi kailangang mangolekta ng mga susi o magpalit ng code sa bawat bagong umuupa.",
       "highlights": [
         {
           "icon": "users",
           "title": "Personal na pahintulot para sa bawat umuupa",
-          "text": "Walang shared code na naaalala pa ng mga dating umuupa. May sariling access ang bawat umuupa, at isang iglap lang ang pag-alis nito kapag natapos ang kontrata o may hindi nabayaran."
+          "text": "May sariling access ang bawat umuupa, walang shared na code. Kapag natapos ang kontrata o hindi naayos ang bayad, isang tap lang ang pag-alis sa kanya."
         },
         {
-          "icon": "clock",
-          "title": "Oras ng pagbubukas ng pasilidad",
-          "text": "Gumamit ng mga nakaiskedyul na kaganapan upang itakda ang mga oras kung kailan sarado ang pasukan sa lahat. Ang isang mover o miyembro ng pamilya ay maaaring makakuha ng isang imbitasyon ng bisita para sa isang araw."
+          "icon": "private",
+          "title": "Secure at naka-encrypt na access",
+          "text": "Dumadaan ang bawat pagbukas sa naka-encrypt at secure na komunikasyon, at ang mga nabigyan lang ng pahintulot ang nakakapagbukas. Hindi kailangan ng remote, key fob, o code na puwedeng makopya."
         },
         {
           "icon": "history",
-          "title": "Alamin kung sino ang pumasok at kailan",
-          "text": "Bawat pagbukas ay nakatala kasama ang pangalan ng user at ang oras, kaya ang tanong tungkol sa isang pagbisita ay nasasagot ng kasaysayan ng mga pagpasok, hindi ng CCTV footage."
+          "title": "Alam ninyo kung sino ang pumasok at kailan",
+          "text": "Nase-save ang bawat pagbukas kasama ang pangalan ng user at oras, kaya nasa kasaysayan ng mga pagpasok ang sagot sa anumang tanong tungkol sa isang pagbisita."
         }
       ],
-      "paragraph": "Karaniwang umaasa ang mga storage facility at locker room sa mga nakabahaging code, keypad, at pisikal na key na kinokopya, ipinapasa, at bihirang baguhin. Ang WIFIGATE ay naglilipat ng access sa telepono: ang bawat umuupa ay nakakakuha ng personal na access sa gate ng pasilidad, sa pasukan ng gusali, at, kung saan naka-install, isang electrically lock na storage unit o locker. Kapag natapos na ang pagrenta, aalisin mo ito sa app. Direktang nakikipag-ugnayan ang telepono sa device sa site, na walang SIM card o koneksyon sa internet sa pintuan, at walang buwanang subscription para sa karaniwang paggamit.",
+      "paragraph": "Karaniwang nakadepende ang mga storage facility at locker room sa mga shared na code, keypad, at pisikal na susi na nakokopya, nagpapalipat-lipat ng kamay, at bihirang palitan. Inililipat ng WIFIGATE sa telepono ang access: may personal na pahintulot ang bawat umuupa para sa gate ng pasilidad, sa pasukan ng gusali, at kung may naka-install, pati sa storage unit o locker na may electric lock. Kapag natapos ang pag-upa, alisin ang pahintulot sa app. Direktang kumokonekta ang telepono sa device na nasa lugar, nang walang SIM card at walang koneksyon sa internet sa pinto, at walang buwanang subscription para sa karaniwang paggamit.",
       "benefits": [
         {
           "icon": "user-check",
           "title": "Personal na pahintulot. Para sa bawat umuupa.",
-          "text": "Sa halip na shared code na naaalala pa ng mga dating umuupa, may sariling access ang bawat umuupa.",
+          "text": "Sariling telepono ang gamit ng bawat umuupa sa pagpasok, at ang unit lang na itinalaga sa kanya sa imbitasyon ang nabubuksan niya. Makikita ninyo anumang oras kung sino ang may access sa pasilidad.",
           "visual": {
             "type": "roster",
             "heading": "Access sa pasilidad",
@@ -1368,89 +1415,129 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Matatapos na ang rental? Alisin ang access.",
-          "text": "Alisin ang pahintulot sa sandaling matapos ang kontrata o kapag may hindi nabayaran, nang walang susing babawiin.",
+          "title": "Tapos na ang pag-upa? Alisin ang access.",
+          "text": "Alisin ang pahintulot sa sandaling matapos ang kontrata, nang walang susing kokolektahin.",
           "tags": [
             "Pagtatapos ng kontrata",
-            "Hindi nabayaran"
+            "Walang kokolektahing susi"
           ]
         },
         {
           "icon": "smartphone",
           "title": "Gate, pinto, at locker. Mula sa telepono.",
-          "text": "Binubuksan ng bawat umuupa ang gate ng pasilidad, ang pinto ng gusali, at, kung nakakabit, ang storage unit o locker na may de-kuryenteng lock.",
+          "text": "Isang telepono ang nagbubukas ng gate ng pasilidad, ng pinto ng gusali, at pati ng storage unit o locker, kapag may naka-install na electric lock dito.",
           "tags": [
             "Gate ng pasilidad",
             "Pinto ng gusali",
-            "De-kuryenteng lock"
+            "May electric lock"
           ]
         },
         {
           "icon": "clock",
-          "title": "Oras ng pagbubukas ng pasilidad.",
-          "text": "Gumamit ng mga nakaiskedyul na kaganapan upang itakda ang mga oras kung kailan sarado ang pasukan sa lahat.",
+          "title": "Oras ng operasyon ng pasilidad.",
+          "text": "Gamit ang mga naka-iskedyul na event, itakda ang mga oras na sarado ang pasukan para sa lahat.",
           "tags": [
             "Oras ng operasyon",
-            "Naka-iskedyul na mga kaganapan"
+            "Mga naka-iskedyul na event"
           ]
         },
         {
           "icon": "send",
-          "title": "Isang araw na imbitasyon. Para sa mga gumagalaw at pamilya.",
-          "text": "Puwedeng makakuha ng access para sa isang araw ang naglilipat ng gamit o kapamilya, nang walang shared code at walang susi.",
+          "title": "Imbitasyong pang-isang araw. Para sa mga mover at kapamilya.",
+          "text": "Puwedeng magkaroon ng access para sa isang araw ang mover o kapamilya, nang walang shared na code at walang susi.",
           "tags": [
-            "Mga naglilipat",
+            "Mga mover",
             "Mga kapamilya",
             "Isang araw"
           ]
         },
         {
           "icon": "history",
-          "title": "Alam ninyo kung sino ang pumasok at kailan.",
-          "text": "Bawat pagbukas ay nakatala kasama ang pangalan ng user at ang oras, kaya ang sagot sa tanong tungkol sa isang pagbisita ay nasa kasaysayan, hindi sa mga camera.",
+          "title": "Naitatala ang bawat pagbukas. Pangalan at oras.",
+          "text": "Nase-save ang bawat pagbukas kasama ang pangalan ng user at oras, at makikita ng mga admin ng system ang kasaysayan sa app. Puwedeng i-off ng admin ang pag-save ng kasaysayan ayon sa patakaran ng lugar.",
           "tags": [
-            "Kamakailang kasaysayan",
-            "Pangalan at oras"
+            "May tala ng mga pagbukas",
+            "Ayon sa setting ng admin"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Walang shared code. Walang susing papalitan.",
-          "text": "Ang mga code, keypad, at susi na nakokopya at naipapasa ay napapalitan ng personal na access sa telepono.",
+          "title": "Walang susi. Walang code na papalitan.",
+          "text": "Walang susing madu-duplicate o code na maipapasa. Naka-save ang access sa telepono ng umuupa, at nabubura ito kapag inalis.",
           "tags": [
-            "Walang keypad",
-            "Walang susi"
+            "Walang susi",
+            "Walang duplicate"
           ]
         },
         {
           "icon": "sim-off",
           "title": "Walang SIM. Walang internet sa pinto.",
-          "text": "Direktang nakikipag-ugnayan ang telepono sa device sa lugar, at walang buwanang subscription para sa karaniwang paggamit.",
+          "text": "Direktang kumokonekta ang telepono sa device na nasa lugar, at walang buwanang subscription para sa karaniwang paggamit*.",
           "tags": [
             "Direktang koneksyon",
             "Walang buwanang subscription"
-          ]
+          ],
+          "note": "* Maliban sa mga may bayad na serbisyo ng WIFIGATE For Business."
         }
       ],
-      "seoTitle": "Matalinong Access Control sa Storage at Locker | WIFIGATE",
-      "seoDescription": "Binibigyan ng WIFIGATE ang bawat storage o locker na nagpapaupa ng access sa telepono sa gate, mga pinto, at sa kanilang locker, naka-log, at naaalis sa app kapag natapos na ang rental.",
+      "seoTitle": "Smart Access Control sa Storage Unit at Locker | WIFIGATE",
+      "seoDescription": "Sa WIFIGATE, may personal at naitatalang access sa telepono ang bawat umuupa ng storage o locker: gate, mga pinto, at locker. Alisin sa app pagkatapos ng pag-upa.",
       "imageAlt": "Babaeng nagbubukas gamit ang telepono ng pinto ng storage facility na may mga locker at storage unit",
       "faq": [
         {
-          "question": "Paano binubuksan ng mga umuupa ang gate at ang kanilang locker?",
-          "answer": "Gamit ang kanilang telepono, na may personal na pahintulot sa gate ng pasilidad, sa pasukan ng gusali, at, kung naka-install, sa storage unit o locker na may electric lock."
+          "question": "Paano pamahalaan ang access ng mga umuupa sa paupahang storage nang hindi namimigay ng susi?",
+          "answer": "Bigyan ang bawat umuupa ng personal na pahintulot sa telepono. Pinapadalhan ng manager ng pasilidad ang umuupa ng imbitasyon mula sa WIFIGATE app, at mula sa telepono ay binubuksan ng umuupa ang gate ng pasilidad, ang pinto ng gusali, at kung may naka-install na electric lock, pati ang sarili niyang unit. Hindi kailangang mamigay, mangolekta, o magpa-duplicate ng mga susi."
+        },
+        {
+          "question": "Anong system ang bagay sa pagbukas ng mga locker at storage unit mula sa telepono?",
+          "answer": "System na nagbibigay ng personal na pahintulot sa bawat umuupa, at kung saan puwede itong alisin anumang oras. Sa WIFIGATE, may ini-install na controller sa tabi ng gate, pinto, o locker, at nagbubukas ang mga umuupa gamit ang app na direktang kumokonekta sa controller. Para mabuksan ang locker o storage unit, kailangang may naka-install na electric lock dito."
+        },
+        {
+          "question": "Mabubuksan ba ang gate ng pasilidad, pinto ng gusali, at locker mula sa iisang app?",
+          "answer": "Oo. Isang telepono ang nagbubukas ng gate ng pasilidad, ng pinto ng gusali, at pati ng storage unit o locker, kapag may naka-install na WIFIGATE controller at electric lock sa mga ito. Ang mga pasukan lang na may pahintulot siya ang nabubuksan ng bawat umuupa."
+        },
+        {
+          "question": "Paano bawiin ang access ng umuupang tapos na ang pag-upa?",
+          "answer": "Alisin ang umuupa sa listahan ng mga user sa app*, at wala na siyang access. Walang susing kokolektahin at walang code na papalitan.",
+          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ring alisin ang mga umuupa nang malayuan, mula sa browser."
+        },
+        {
+          "question": "Puwede bang bigyan ng access sa storage unit ang mover para sa isang araw lang?",
+          "answer": "Oo. Padalhan ang mover ng imbitasyon sa bisita para sa isang araw*, at kusang natatapos ang access. Puwede ring makatanggap ng ganitong imbitasyon ang mga kapamilya, at walang limitasyon ang bilang ng mga bisitang puwedeng imbitahan.",
+          "note": "* Kailangang i-install ng mover ang WIFIGATE app para makapagbukas."
         },
         {
           "question": "Puwede bang limitahan ang access sa oras ng operasyon?",
-          "answer": "Bahagyang. Ang mga nakaiskedyul na kaganapan ay maaaring magtakda ng mga oras kapag ang pasukan ay sarado sa lahat, ngunit ang isang umuupa ay hindi maaaring magkaroon ng ibang oras sa iba. Maaaring makakuha ng imbitasyon ng bisita ang mga gumagalaw at miyembro ng pamilya sa isang araw."
+          "answer": "Oo. Gamit ang mga naka-iskedyul na event, itakda ang oras ng operasyon ng pasilidad. Sa ibang oras, sarado ang pasukan para sa lahat ng umuupa."
         },
         {
-          "question": "Ano ang mangyayari kapag natapos ang upa?",
-          "answer": "Agad na inaalis ang access ng umuupa. Walang susing babawiin at walang code na papalitan."
+          "question": "Puwede bang pamahalaan ang buong pasilidad sa computer, gamit ang browser?",
+          "answer": "Oo, gamit ang WIFIGATE Manager. Sa isang dashboard sa browser, puwede ninyong pamahalaan ang mga umuupa at pahintulot, magbukas nang malayuan, at tingnan ang kasaysayan ng mga pagpasok sa lahat ng pasukan ng pasilidad, kahit higit sa isa ang pasilidad. May bayad na serbisyo ang Manager, at kailangan ng mga controller ng koneksyon sa WiFi."
         },
         {
-          "question": "Kailangan ba ng pasilidad ng internet sa pinto?",
-          "answer": "Hindi. Direktang nakikipag-ugnayan ang telepono sa device sa lugar, nang walang SIM card o koneksyon sa internet sa pinto."
+          "question": "Paano malalaman kung sino ang pumasok sa storage at kailan?",
+          "answer": "Sa kasaysayan ng mga pagpasok sa app. Nase-save ang bawat pagbukas kasama ang pangalan ng user at oras, pati ang mga tinanggihang pagtatangka, at puwedeng i-export ng mga admin ng system ang huling 1,000 record sa CSV file na nabubuksan sa Excel. Naka-on bilang default ang pag-save ng kasaysayan, at puwede itong i-off ng admin ayon sa patakaran ng lugar."
+        },
+        {
+          "question": "Kailangan ba ng buwanang subscription ang smart access control para sa mga storage unit?",
+          "answer": "Hindi. Walang buwanang subscription para sa karaniwang paggamit ng app*.",
+          "note": "* Maliban sa mga may bayad na serbisyo ng WIFIGATE For Business, gaya ng WIFIGATE Manager para sa pamamahala nang malayuan."
+        },
+        {
+          "question": "Ano ang mangyayari kung walang signal o internet sa storage facility?",
+          "answer": "Gumagana pa rin ang pasukan. Direktang kumokonekta ang telepono sa controller gamit ang Bluetooth, kaya sa mismong pasukan ay hindi kailangan ng signal, internet, SIM, o router. Ang internet ay kailangan lang para makatanggap ng imbitasyon at makapag-sign in sa app, at ang WiFi ay kailangan lang para sa pamamahala nang malayuan gamit ang WIFIGATE Manager."
+        },
+        {
+          "question": "Ilang umuupa ang puwedeng pamahalaan sa isang system?",
+          "answer": "Depende sa controller: hanggang 999 user sa WIFIGATE ALL M, at hanggang 30 user sa WIFIGATE Stay. Pareho silang may hanggang 20 admin at walang limitasyon sa mga bisita. Sa pasilidad na may ilang controller, may sariling listahan ng mga user ang bawat controller."
+        },
+        {
+          "question": "Anong system ang bagay sa isang storage unit?",
+          "answer": "Puwedeng bagay rito ang WIFIGATE Stay. Sinusuportahan ng controller ang hanggang 30 user at 20 admin, at walang limitasyon ang bilang ng mga bisitang puwedeng imbitahan. Kapag binura ang umuupang umalis na, nababakante ang puwesto niya sa listahan para sa susunod na umuupa."
+        },
+        {
+          "question": "Mas ligtas ba ang access sa telepono kaysa sa code o susi?",
+          "answer": "Oo. Puwedeng ipasa sa iba ang code at puwedeng ma-duplicate ang susi. Ang pahintulot naman sa WIFIGATE ay personal, naka-encrypt, at naka-save lang sa telepono ng umuupa. Kailangan ng bagong imbitasyon mula sa admin para lumipat sa ibang telepono, at puwedeng alisin sa app ang anumang pahintulot. Hindi pinapayagan ang mga RF remote sa mga storage unit, kaya sa app lang nabubuksan ang mga ito, kasama ang Auto Open."
         }
       ]
     }

@@ -33,7 +33,7 @@
   <link href="../../css/fonts.css?v=20261004a" rel="stylesheet">
   <link href="../../css/styles.css?v=20261222footer1" rel="stylesheet">
   <link href="../../css/accessibility.css?v=20261119a11y2" rel="stylesheet">
-  <link href="../../css/niche.css?v=20261224a" rel="stylesheet"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
+  <link href="../../css/niche.css?v=20261224b" rel="stylesheet"><link rel="stylesheet" href="../../css/niche-flow.css?v=20261207a11y">
   <link href="../../css/faq.css?v=20261207a11y" rel="stylesheet">
 
   <!-- Deferred behavior retains initialization order and existing public hooks. -->
@@ -46,7 +46,7 @@
   <script defer="" src="../../js/niche-page.js?v=20260708a"></script>
   <script defer="" src="../../js/faq.js?v=20261017b"></script>
 <script src="../../js/media-runtime.js?v=20261109p1" defer=""></script><link rel="stylesheet" href="../../css/scene-video.css?v=20261115a"><script src="../../js/scene-video.js?v=20261115a" defer=""></script>
-  <meta name="description" content="WIFIGATE 允许每个存储或储物柜租赁者通过手机访问大门、门及其储物柜，并在租赁结束时在应用程序中进行记录和删除。">
+  <meta name="description" content="WIFIGATE 让每位储物间或储物柜租户用手机凭专属权限打开大门、楼门和自己的储物柜。通行有记录，租期结束后可在 App 中移除权限。">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://wifigate.io/zh-hans/storage-lockers/">
@@ -135,7 +135,7 @@
   <meta property="og:locale:alternate" content="hu_HU">
   <meta property="og:url" content="https://wifigate.io/zh-hans/storage-lockers/">
   <meta property="og:title" content="自助仓储与储物柜智能门禁 | WIFIGATE">
-  <meta property="og:description" content="WIFIGATE 允许每个存储或储物柜租赁者通过手机访问大门、门及其储物柜，并在租赁结束时在应用程序中进行记录和删除。">
+  <meta property="og:description" content="WIFIGATE 让每位储物间或储物柜租户用手机凭专属权限打开大门、楼门和自己的储物柜。通行有记录，租期结束后可在 App 中移除权限。">
   <meta property="og:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -143,7 +143,7 @@
   <meta property="og:image:alt" content="WIFIGATE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="自助仓储与储物柜智能门禁 | WIFIGATE">
-  <meta name="twitter:description" content="WIFIGATE 允许每个存储或储物柜租赁者通过手机访问大门、门及其储物柜，并在租赁结束时在应用程序中进行记录和删除。">
+  <meta name="twitter:description" content="WIFIGATE 让每位储物间或储物柜租户用手机凭专属权限打开大门、楼门和自己的储物柜。通行有记录，租期结束后可在 App 中移除权限。">
   <meta name="twitter:image" content="https://wifigate.io/assets/img/wifigate-logo-share.png">
   <script type="application/ld+json">
 {
@@ -224,7 +224,7 @@
       "@id": "https://wifigate.io/zh-hans/storage-lockers/#webpage",
       "url": "https://wifigate.io/zh-hans/storage-lockers/",
       "name": "自助仓储与储物柜智能门禁 | WIFIGATE",
-      "description": "WIFIGATE 允许每个存储或储物柜租赁者通过手机访问大门、门及其储物柜，并在租赁结束时在应用程序中进行记录和删除。",
+      "description": "WIFIGATE 让每位储物间或储物柜租户用手机凭专属权限打开大门、楼门和自己的储物柜。通行有记录，租期结束后可在 App 中移除权限。",
       "inLanguage": "zh-Hans",
       "isPartOf": {
         "@id": "https://wifigate.io/#website"
@@ -271,34 +271,106 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "租户如何打开大门和自己的储物柜？",
+          "name": "自助仓储不发钥匙，怎么管理租户的通行？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "用手机凭专属权限打开园区大门、楼栋入口，在已安装的情况下，还可打开带电控锁的储物单元或储物柜。"
+            "text": "给每位租户的手机发放专属权限。园区管理员通过 WIFIGATE App 向租户发送邀请，租户用手机就能打开园区大门和楼门；如果自己的储物间装有电控锁，也能一并打开。不用发放、回收钥匙，也不用配钥匙。"
           }
         },
         {
           "@type": "Question",
-          "name": "能把通行限制在营业时间内吗？",
+          "name": "用手机开储物柜和储物间，适合用什么系统？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "部分。预定的活动可以设定入口对所有人关闭的时间，但一个租户的时间不能与其他人不同。搬家工人和家庭成员可以获得一天的宾客邀请。"
+            "text": "应选择能为每位租户发放专属权限、又能随时移除权限的系统。使用 WIFIGATE 时，控制器安装在大门、房门或储物柜旁，租户通过 App 直接连接控制器开门。要用手机打开储物柜或储物间，需要在上面安装电控锁。"
           }
         },
         {
           "@type": "Question",
-          "name": "租期结束后会怎样？",
+          "name": "园区大门、楼门和储物柜，能用同一个 App 打开吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "立即移除该租户的通行权限。没有需要收回的钥匙，也没有需要更换的密码。"
+            "text": "可以。一部手机就能打开园区大门和楼门，储物间或储物柜装有 WIFIGATE 控制器和电控锁时，也能打开。每位租户只能打开自己有权限的入口。"
           }
         },
         {
           "@type": "Question",
-          "name": "场所的门口需要联网吗？",
+          "name": "租期结束后，如何撤销租户的权限？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不需要。手机与现场设备直接通信，无需 SIM 卡，门口也无需联网。"
+            "text": "在 App 的用户名单中移除该租户*，他的通行权限随即取消。没有钥匙要回收，也没有密码要更改。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能给搬家师傅开通仅限一天的储物间权限吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。向搬家师傅发送为期一天的访客邀请*，到时权限自动结束。家人也可以收到同样的邀请，邀请访客不限数量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以只允许在开放时间内进入吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。通过定时事件设定园区的开放时间，其余时间入口对所有租户关闭。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能在电脑上用浏览器管理整个园区吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，使用 WIFIGATE Manager 即可。在浏览器中用一个控制台管理租户和权限、远程开门，并查看园区所有入口的通行记录，多个园区也能一起管理。Manager 是付费服务，控制器需要连接 WiFi。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么知道谁在何时进过储物间？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "查看 App 中的通行记录。每次开门都会保存用户姓名和时间，被拒绝的开门尝试也会记录，系统管理员可以将最近 1,000 条记录导出为 CSV 文件，用 Excel 打开。记录保存功能默认开启，管理员可以根据园区的管理规定将其关闭。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自助仓储使用智能门禁，需要按月订阅吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。日常使用 App 无需月度订阅*。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果仓储园区没有手机信号或网络，会怎样？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "照样可以进门。手机通过 Bluetooth 直接连接控制器，入口处不需要手机信号、网络、SIM 卡或路由器。只有接收邀请和登录 App 时需要联网，只有通过 WIFIGATE Manager 远程管理时才需要 WiFi。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一套系统可以管理多少名租户？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取决于控制器：WIFIGATE ALL M 最多支持 999 名用户，WIFIGATE Stay 最多支持 30 名用户。两款都最多支持 20 名管理员，访客数量不限。园区有多台控制器时，每台控制器都有自己的用户名单。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "储物间适合用哪款系统？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WIFIGATE Stay 可能比较合适。这款控制器最多支持 30 名用户和 20 名管理员，邀请访客不限数量。删除已退租的租户后，名单上空出的名额就能留给下一位租户。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "用手机开门比密码或钥匙更安全吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的。密码可能被转告他人，钥匙可能被复制，而 WIFIGATE 的权限专属于个人，经过加密，只保存在租户的手机上。换用另一部手机需要管理员重新发送邀请，任何权限都可以在 App 中移除。储物间不允许使用 RF 遥控器，因此只能通过 App 打开，包括 Auto Open。"
           }
         }
       ]
@@ -321,7 +393,7 @@
         <span class="nav__toggle-bar"></span>
       </button>
       <div class="nav__links-wrapper" id="primary-navigation">
-        <div class="topbar-nav"><a class="nav-link nav__link" href="/zh-hans/#how-it-works" dir="ltr">工作原理</a><div class="nav__group" data-nav-group="solutions"><a class="nav-link nav__link nav__group-link" href="/zh-hans/#use-cases" dir="ltr">使用场景</a><button type="button" class="nav__group-toggle" aria-label="使用场景" aria-controls="nav-submenu-solutions" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-solutions"><ul class="nav__submenu-list" aria-label="使用场景" dir="ltr"><li><a class="nav__sublink" href="/zh-hans/residential-buildings/">住宅楼</a></li><li><a class="nav__sublink" href="/zh-hans/roller-shutters/">商铺与企业卷帘门</a></li><li><a class="nav__sublink" href="/zh-hans/hotels-airbnb/">酒店、Airbnb 与短租公寓</a></li><li><a class="nav__sublink" href="/zh-hans/electric-gates/">电动大门与停车道闸</a></li><li><a class="nav__sublink" href="/zh-hans/garage-doors/">车库门与私人车位</a></li><li><a class="nav__sublink" href="/zh-hans/private-homes/">私人住宅</a></li><li><a class="nav__sublink" href="/zh-hans/entry-doors-magnetic-locks/">商户入口门与磁力锁</a></li><li><a class="nav__sublink" href="/zh-hans/office-buildings/">办公楼</a></li><li><a class="nav__sublink" href="/zh-hans/sports-facilities/">体育设施</a></li><li><a class="nav__sublink" href="/zh-hans/storage-lockers/" aria-current="page">自助仓储与储物柜</a></li></ul></div></div><div class="nav__group" data-nav-group="automation"><a class="nav-link nav__link nav__group-link" href="/zh-hans/#wifigate-for-business" dir="ltr">企业方案</a><button type="button" class="nav__group-toggle" aria-label="企业方案" aria-controls="nav-submenu-automation" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-automation"><ul class="nav__submenu-list" aria-label="企业方案" dir="ltr"><li><a class="nav__sublink" href="/zh-hans/wifigate-manager/" translate="no" lang="en">WIFIGATE Manager</a></li></ul></div></div><a class="nav-link nav__link" href="/zh-hans/#tutorial-videos" dir="ltr">教程视频</a><a class="nav-link nav__link nav__shop-link" href="/zh-hans/shop/" dir="ltr">商店</a><a class="nav-link nav__link nav__contact-link" href="/zh-hans/#get-in-touch" dir="ltr">联系我们</a></div>
+        <div class="topbar-nav"><a class="nav-link nav__link" href="/zh-hans/#how-it-works" dir="ltr">工作原理</a><div class="nav__group" data-nav-group="solutions"><a class="nav-link nav__link nav__group-link" href="/zh-hans/#use-cases" dir="ltr">使用场景</a><button type="button" class="nav__group-toggle" aria-label="使用场景" aria-controls="nav-submenu-solutions" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-solutions"><ul class="nav__submenu-list" aria-label="使用场景" dir="ltr"><li><a class="nav__sublink" href="/zh-hans/residential-buildings/">住宅楼</a></li><li><a class="nav__sublink" href="/zh-hans/roller-shutters/">商铺与企业卷帘门</a></li><li><a class="nav__sublink" href="/zh-hans/hotels-airbnb/">酒店、Airbnb 与短租公寓</a></li><li><a class="nav__sublink" href="/zh-hans/electric-gates/">电动大门与停车道闸</a></li><li><a class="nav__sublink" href="/zh-hans/garage-doors/">车库门与私人车位</a></li><li><a class="nav__sublink" href="/zh-hans/private-homes/">私人住宅</a></li><li><a class="nav__sublink" href="/zh-hans/entry-doors-magnetic-locks/">商户入口门与磁力锁</a></li><li><a class="nav__sublink" href="/zh-hans/office-buildings/">办公楼</a></li><li><a class="nav__sublink" href="/zh-hans/sports-facilities/">体育场馆</a></li><li><a class="nav__sublink" href="/zh-hans/storage-lockers/" aria-current="page">自助仓储与储物柜</a></li></ul></div></div><div class="nav__group" data-nav-group="automation"><a class="nav-link nav__link nav__group-link" href="/zh-hans/#wifigate-for-business" dir="ltr">企业方案</a><button type="button" class="nav__group-toggle" aria-label="企业方案" aria-controls="nav-submenu-automation" aria-expanded="false"><span class="nav__group-chevron" aria-hidden="true"></span></button><div class="nav__submenu" id="nav-submenu-automation"><ul class="nav__submenu-list" aria-label="企业方案" dir="ltr"><li><a class="nav__sublink" href="/zh-hans/wifigate-manager/" translate="no" lang="en">WIFIGATE Manager</a></li></ul></div></div><a class="nav-link nav__link" href="/zh-hans/#tutorial-videos" dir="ltr">教程视频</a><a class="nav-link nav__link nav__shop-link" href="/zh-hans/shop/" dir="ltr">商店</a><a class="nav-link nav__link nav__contact-link" href="/zh-hans/#get-in-touch" dir="ltr">联系我们</a></div>
       </div>
       <a class="site-login__trigger" href="/zh-hans/login/" aria-label="登录"><span class="site-login__label" dir="ltr">登录</span><svg class="site-login__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg></a>
       <div class="site-account">
@@ -379,7 +451,7 @@
     <!-- The hero retains one eager image, its overlay and the content layer. -->
     <section aria-labelledby="niche-title" class="niche-hero" data-scene-video="" data-scene-state="image">
       <div class="niche-hero__media" data-media-watermark-frame="">
-        <picture data-scene-picture=""><source type="image/avif" media="(min-width: 769px)" srcset="../../assets/img/derived-posters/storage-lockers-desktop.avif?v=211eafaf033d"><source media="(min-width: 769px)" srcset="../../assets/wifigate_niche_pages/desktop/storage-lockers-scene-hero.webp?v=36054a662438"><source media="(max-width: 480px) and (max-aspect-ratio: 2/3)" srcset="../../assets/img/derived-posters/storage-lockers-portrait.webp?v=e54ad82bd5c1"><source media="(max-width: 768px)" srcset="../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026"><img id="niche-image" class="niche-hero__bg" alt="女子用手机打开设有储物柜和储物单元的仓储场所大门" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" src="../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026" data-scene-image=""></picture><video data-video-src="../../assets/vid/use-cases/storage-lockers-720p.mp4?v=a0d1fbc91b98" preload="none" muted="" playsinline="" aria-hidden="true" width="1280" height="720" data-media-variants="{&quot;mobile&quot;:{&quot;src&quot;:&quot;../../assets/vid/use-cases/storage-lockers-720p.mp4?v=a0d1fbc91b98&quot;,&quot;poster&quot;:&quot;../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026&quot;,&quot;width&quot;:1280,&quot;height&quot;:720},&quot;desktop&quot;:{&quot;src&quot;:&quot;../../assets/vid/use-cases/desktop/storage-lockers-1080p.mp4?v=c09736747ce7&quot;,&quot;poster&quot;:&quot;../../assets/wifigate_niche_pages/desktop/storage-lockers-scene-hero.webp?v=36054a662438&quot;,&quot;width&quot;:1918,&quot;height&quot;:1080}}"></video>
+        <picture data-scene-picture=""><source type="image/avif" media="(min-width: 769px)" srcset="../../assets/img/derived-posters/storage-lockers-desktop.avif?v=211eafaf033d"><source media="(min-width: 769px)" srcset="../../assets/wifigate_niche_pages/desktop/storage-lockers-scene-hero.webp?v=36054a662438"><source media="(max-width: 480px) and (max-aspect-ratio: 2/3)" srcset="../../assets/img/derived-posters/storage-lockers-portrait.webp?v=e54ad82bd5c1"><source media="(max-width: 768px)" srcset="../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026"><img id="niche-image" class="niche-hero__bg" alt="女子用手机打开仓储园区的门，里面有储物柜和储物间" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" src="../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026" data-scene-image=""></picture><video data-video-src="../../assets/vid/use-cases/storage-lockers-720p.mp4?v=a0d1fbc91b98" preload="none" muted="" playsinline="" aria-hidden="true" width="1280" height="720" data-media-variants="{&quot;mobile&quot;:{&quot;src&quot;:&quot;../../assets/vid/use-cases/storage-lockers-720p.mp4?v=a0d1fbc91b98&quot;,&quot;poster&quot;:&quot;../../assets/wifigate_niche_pages/storage-lockers-scene-hero.webp?v=9598e04f2026&quot;,&quot;width&quot;:1280,&quot;height&quot;:720},&quot;desktop&quot;:{&quot;src&quot;:&quot;../../assets/vid/use-cases/desktop/storage-lockers-1080p.mp4?v=c09736747ce7&quot;,&quot;poster&quot;:&quot;../../assets/wifigate_niche_pages/desktop/storage-lockers-scene-hero.webp?v=36054a662438&quot;,&quot;width&quot;:1918,&quot;height&quot;:1080}}"></video>
         <div class="niche-hero__overlay"></div>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <div class="niche-hero__content container">
@@ -396,7 +468,7 @@
             </ol>
           </nav>
           <div class="niche-hero__pager"><div class="scene-video-controls"><button type="button" data-scene-pause="" hidden="">暂停视频</button><button type="button" id="niche-hero-replay" data-scene-replay="" aria-label="重新播放视频" title="重新播放视频"><svg class="scene-replay-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.7 13.6a8 8 0 1 1-2.2-8.4M20 4v6h-6"></path></svg></button></div>
-            <a href="/zh-hans/sports-facilities/" class="niche-hero__nav-button niche-hero__nav-button--prev" id="niche-prev-link" aria-label="体育设施" title="体育设施">
+            <a href="/zh-hans/sports-facilities/" class="niche-hero__nav-button niche-hero__nav-button--prev" id="niche-prev-link" aria-label="体育场馆" title="体育场馆">
               <svg class="niche-hero__nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M14.5 5L8 12L14.5 19"></path>
               </svg>
@@ -412,8 +484,8 @@
         <!-- The builder fills the optional lead and proof without changing the two actions. -->
         <div class="niche-hero__text">
           <p id="niche-eyebrow" class="niche-hero__eyebrow">WIFIGATE 应用场景</p>
-          <h1 id="niche-title" class="niche-hero__title">自助仓储与储物柜的智能通行</h1>
-          <p id="niche-hero-lead" class="niche-hero__lead">每个租户都可以通过手机打开设施大门、大楼门和自己的储物柜。租赁结束后，您可以删除他们在应用程序中的访问权限：无需领取钥匙，无需更改代码。</p>
+          <h1 id="niche-title" class="niche-hero__title">自助仓储与储物柜的智能通行方案</h1>
+          <p id="niche-hero-lead" class="niche-hero__lead">每位租户用手机打开园区大门、楼门和自己的储物柜。租期结束后，在 App 中移除权限即可。租户更替时，不用回收钥匙，也不用更改密码。</p>
           <div class="niche-hero__actions"><a id="niche-hero-contact" href="/zh-hans/#get-in-touch" class="btn btn--primary niche-hero__btn-primary">联系我们</a><a id="niche-hero-shop" href="/zh-hans/shop/" class="btn btn--ghost niche-hero__btn-secondary">前往商店</a></div>
 
         </div>
@@ -423,7 +495,7 @@
     <!-- Highlights stay absent until a locale supplies complete entries. -->
     <section id="niche-highlights" class="niche-highlights niche-highlights--flow">
       <div class="container">
-        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">每位租户专属权限</h2><p class="niche-highlight__text">不再有以前的租户还记得的共享密码。每位租户都有自己的通行权限，合同结束或欠费未结清时，可立即移除。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/clock.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">设施开放时间</h2><p class="niche-highlight__text">使用预定的活动来设置入口对所有人关闭的时间。搬家者或家庭成员可以获得一天的宾客邀请。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">谁在何时进入，一清二楚</h2><p class="niche-highlight__text">每次开门都会记录用户名和时间，对某次来访有疑问，查通行记录就能解答，不必翻监控录像。</p></div></article></div></div>
+        <div class="niche-flow__track"><img class="niche-flow__wave" src="../../assets/img/highlight-flow/wave-points.svg?v=20261207a11y" alt="" width="1160" height="200" loading="lazy" decoding="async"><div id="niche-highlights-list" class="niche-flow__list"><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/users.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">每位租户都有专属权限</h2><p class="niche-highlight__text">每位租户都有自己的通行权限，不用共用密码。合同到期或费用未结清时，点一下即可移除。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/private.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">加密通行，安全可靠</h2><p class="niche-highlight__text">每次开门都通过加密的安全通信完成，只有获得权限的人才能打开。不必使用可能被复制的遥控器、感应扣或密码。</p></div></article><article class="niche-highlight niche-flow__step"><img class="niche-flow__art" src="../../assets/img/highlight-flow/history.svg?v=20261207a11y" alt="" width="320" height="220" loading="lazy" decoding="async"><div class="niche-flow__text"><h2 class="niche-highlight__title">谁在何时进来，一清二楚</h2><p class="niche-highlight__text">每次开门都会保存用户姓名和时间，对某次到访有任何疑问，查一查通行记录就有答案。</p></div></article></div></div>
       </div>
     </section>
 
@@ -433,7 +505,7 @@
         <div class="niche-section__header">
           <h2 id="niche-benefits-title" class="niche-section__title">核心优势</h2>
         </div>
-        <ul id="niche-benefits-list" class="bento" data-count="8"><li class="bento-card bento-card--lead bento-card--with-visual"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 44a14 12.9 0 0 1 28 0Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="21" cy="17" r="8"></circle><path d="M7 44a14 12.9 0 0 1 28 0"></path><circle cx="42" cy="40" r="8.5" fill="#fff" stroke="none"></circle><circle cx="42" cy="40" r="6.5" stroke-width="1.6"></circle><circle cx="42" cy="40" r="2.8" fill="currentColor" stroke="none"></circle></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">专属权限。每位租户都有。</h3><p class="bento-card__text" dir="ltr">不再有以前的租户还记得的共享密码，每位租户都有自己的通行权限。</p></div><div class="bento-visual bento-visual--roster" aria-hidden="true"><div class="bento-visual__bar"><span class="bento-visual__heading" dir="ltr">园区权限</span><span class="bento-visual__status" dir="ltr">已启用</span></div><ul class="bento-visual__rows"><li class="bento-visual__row"><span class="bento-visual__avatar">黄</span><span class="bento-visual__name" dir="ltr">黄丽</span><span class="bento-visual__badge" dir="ltr">已授权</span></li><li class="bento-visual__row"><span class="bento-visual__avatar">吴</span><span class="bento-visual__name" dir="ltr">吴刚</span><span class="bento-visual__badge" dir="ltr">已授权</span></li><li class="bento-visual__row"><span class="bento-visual__avatar">郑</span><span class="bento-visual__name" dir="ltr">郑佳</span><span class="bento-visual__badge" dir="ltr">已授权</span></li></ul></div></li><li class="bento-card bento-card--feature"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 44.5a13 12.0 0 0 1 26 0Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="19" cy="18" r="7.5"></circle><path d="M6 44.5a13 12.0 0 0 1 26 0"></path><circle cx="42" cy="41" r="9.5" fill="#fff"></circle><path d="M37.5 41h9"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">租期结束？删除访问权限。</h3><p class="bento-card__text" dir="ltr">合同一结束或出现欠费，就能立即移除权限，无需收回钥匙。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">合同结束</li><li class="bento-tag" dir="ltr">欠费未结</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="30" height="50" rx="7"></rect><g stroke-width="1.3" opacity=".75"><path d="M19 9h8"></path></g><circle cx="23" cy="29" r="8.5" fill="currentColor" fill-opacity=".1" stroke="none"></circle><circle cx="23" cy="29" r="8.5"></circle><circle cx="23" cy="29" r="3.2" fill="currentColor" stroke="none"></circle><g stroke-width="1.3" opacity=".75"><path d="M41.7 23.3A8 8 0 0 1 41.7 34.7"></path><path d="M46.3 18.7A14.5 14.5 0 0 1 46.3 39.3"></path></g></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">大门、楼栋门和储物柜。手机即开。</h3><p class="bento-card__text" dir="ltr">每位租户都能打开园区大门、楼栋门，在已安装的情况下，还能打开带电控锁的储物单元或储物柜。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">园区大门</li><li class="bento-tag" dir="ltr">楼栋门</li><li class="bento-tag" dir="ltr">电控锁</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M28 28V7A21 21 0 0 1 46.2 38.5Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="28" cy="28" r="21"></circle><path d="M28 28V14.5M28 28l9.5 5.5"></path><circle cx="28" cy="28" r="2.4" fill="currentColor" stroke="none"></circle><g stroke-width="1.3" opacity=".75"><path d="M28 10v3M28 43v3M10 28h3M43 28h3"></path></g></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">设施开放时间。</h3><p class="bento-card__text" dir="ltr">使用预定的活动来设置入口对所有人关闭的时间。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">营业时间</li><li class="bento-tag" dir="ltr">预定活动</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M51 6L6 23l16 7.5l7.5 16Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><path d="M51 6L6 23l16 7.5l7.5 16Z"></path><g stroke-width="1.3" opacity=".75"><path d="M22 30.5L51 6"></path></g><g stroke-width="1.3" opacity=".75"><path d="M5 49c5 -1 9 -4 12 -9" stroke-dasharray="3 3.5"></path></g><circle cx="5" cy="49" r="2.4" fill="currentColor" stroke="none"></circle></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">一日邀请。适合搬家工人和家人。</h3><p class="bento-card__text" dir="ltr">搬家工人或家人可以获得仅限一天的通行权限，无需共享密码，也无需钥匙。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">搬家工人</li><li class="bento-tag" dir="ltr">家人</li><li class="bento-tag" dir="ltr">仅限一天</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7" width="31" height="42" rx="5"></rect><g stroke-width="1.3" opacity=".75"><path d="M13 16v24"></path></g><circle cx="13" cy="17" r="2.2" fill="currentColor" stroke="none"></circle><circle cx="13" cy="28" r="2.2" fill="currentColor" stroke="none"></circle><circle cx="13" cy="39" r="2.2" fill="currentColor" stroke="none"></circle><path d="M19 17h11M19 28h11"></path><g stroke-width="1.3" opacity=".75"><path d="M19 39h8"></path></g><circle cx="42" cy="37" r="11" fill="#fff"></circle><path d="M42 31v6.5l4.5 3"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">谁在何时进入，一清二楚。</h3><p class="bento-card__text" dir="ltr">每次开门都会记录用户名和时间，对某次来访有疑问，查通行记录就能解答，不必翻监控录像。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">近期记录</li><li class="bento-tag" dir="ltr">姓名和时间</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke-width="1.3" opacity=".75"><circle cx="28" cy="28" r="22.5" stroke-dasharray="4 4.5"></circle></g><circle cx="21" cy="21" r="6.5"></circle><circle cx="21" cy="21" r="1.8" fill="currentColor" stroke="none"></circle><path d="M25.6 25.6L40 40M34 34l-4 4M38.5 38.5l-4 4"></path><path d="M11 45L45 11"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">无需共享密码。无需更换钥匙。</h3><p class="bento-card__text" dir="ltr">会被复制、在人手间传递的密码、密码键盘和钥匙，让位于手机上的专属通行权限。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">无需密码键盘</li><li class="bento-tag" dir="ltr">无需钥匙</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke-width="1.3" opacity=".75"><circle cx="28" cy="28" r="22.5" stroke-dasharray="4 4.5"></circle></g><path d="M18 13h13l8 8v22h-21Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><path d="M18 13h13l8 8v22h-21Z"></path><g stroke-width="1.3" opacity=".75"><rect x="23" y="27" width="11" height="11" rx="2"></rect><path d="M23 32.5h11M28.5 27v11"></path></g><path d="M11 45L45 11"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">无需 SIM 卡。门口无需联网。</h3><p class="bento-card__text" dir="ltr">手机与现场设备直接通信，常规使用无需按月订阅。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">直接连接</li><li class="bento-tag" dir="ltr">无按月订阅</li></ul></div></li></ul>
+        <ul id="niche-benefits-list" class="bento" data-count="8"><li class="bento-card bento-card--lead bento-card--with-visual"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 44a14 12.9 0 0 1 28 0Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="21" cy="17" r="8"></circle><path d="M7 44a14 12.9 0 0 1 28 0"></path><circle cx="42" cy="40" r="8.5" fill="#fff" stroke="none"></circle><circle cx="42" cy="40" r="6.5" stroke-width="1.6"></circle><circle cx="42" cy="40" r="2.8" fill="currentColor" stroke="none"></circle></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">专属权限，每位租户都有。</h3><p class="bento-card__text" dir="ltr">每位租户都用自己的手机进门，并且只能打开邀请中分配给他的储物间。谁能进入园区，随时可以查看。</p></div><div class="bento-visual bento-visual--roster" aria-hidden="true"><div class="bento-visual__bar"><span class="bento-visual__heading" dir="ltr">园区权限</span><span class="bento-visual__status" dir="ltr">已启用</span></div><ul class="bento-visual__rows"><li class="bento-visual__row"><span class="bento-visual__avatar">黄</span><span class="bento-visual__name" dir="ltr">黄丽</span><span class="bento-visual__badge" dir="ltr">已授权</span></li><li class="bento-visual__row"><span class="bento-visual__avatar">吴</span><span class="bento-visual__name" dir="ltr">吴刚</span><span class="bento-visual__badge" dir="ltr">已授权</span></li><li class="bento-visual__row"><span class="bento-visual__avatar">郑</span><span class="bento-visual__name" dir="ltr">郑佳</span><span class="bento-visual__badge" dir="ltr">已授权</span></li></ul></div></li><li class="bento-card bento-card--feature"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 44.5a13 12.0 0 0 1 26 0Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="19" cy="18" r="7.5"></circle><path d="M6 44.5a13 12.0 0 0 1 26 0"></path><circle cx="42" cy="41" r="9.5" fill="#fff"></circle><path d="M37.5 41h9"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">租期结束？移除权限就好。</h3><p class="bento-card__text" dir="ltr">合同一到期就移除权限，不用回收钥匙。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">合同到期</li><li class="bento-tag" dir="ltr">不用回收钥匙</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="30" height="50" rx="7"></rect><g stroke-width="1.3" opacity=".75"><path d="M19 9h8"></path></g><circle cx="23" cy="29" r="8.5" fill="currentColor" fill-opacity=".1" stroke="none"></circle><circle cx="23" cy="29" r="8.5"></circle><circle cx="23" cy="29" r="3.2" fill="currentColor" stroke="none"></circle><g stroke-width="1.3" opacity=".75"><path d="M41.7 23.3A8 8 0 0 1 41.7 34.7"></path><path d="M46.3 18.7A14.5 14.5 0 0 1 46.3 39.3"></path></g></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">大门、楼门、储物柜，手机都能开。</h3><p class="bento-card__text" dir="ltr">一部手机就能打开园区大门和楼门。储物间或储物柜装有电控锁时，也能用它打开。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">园区大门</li><li class="bento-tag" dir="ltr">楼门</li><li class="bento-tag" dir="ltr">电控锁</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M28 28V7A21 21 0 0 1 46.2 38.5Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><circle cx="28" cy="28" r="21"></circle><path d="M28 28V14.5M28 28l9.5 5.5"></path><circle cx="28" cy="28" r="2.4" fill="currentColor" stroke="none"></circle><g stroke-width="1.3" opacity=".75"><path d="M28 10v3M28 43v3M10 28h3M43 28h3"></path></g></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">园区开放时间，由您设定。</h3><p class="bento-card__text" dir="ltr">通过定时事件，设定入口对所有人关闭的时段。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">开放时间</li><li class="bento-tag" dir="ltr">定时事件</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M51 6L6 23l16 7.5l7.5 16Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><path d="M51 6L6 23l16 7.5l7.5 16Z"></path><g stroke-width="1.3" opacity=".75"><path d="M22 30.5L51 6"></path></g><g stroke-width="1.3" opacity=".75"><path d="M5 49c5 -1 9 -4 12 -9" stroke-dasharray="3 3.5"></path></g><circle cx="5" cy="49" r="2.4" fill="currentColor" stroke="none"></circle></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">一日邀请，给搬家师傅和家人。</h3><p class="bento-card__text" dir="ltr">搬家师傅或家人可以获得仅限一天的通行权限，不用共用密码，也不用钥匙。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">搬家师傅</li><li class="bento-tag" dir="ltr">家人</li><li class="bento-tag" dir="ltr">仅限一天</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7" width="31" height="42" rx="5"></rect><g stroke-width="1.3" opacity=".75"><path d="M13 16v24"></path></g><circle cx="13" cy="17" r="2.2" fill="currentColor" stroke="none"></circle><circle cx="13" cy="28" r="2.2" fill="currentColor" stroke="none"></circle><circle cx="13" cy="39" r="2.2" fill="currentColor" stroke="none"></circle><path d="M19 17h11M19 28h11"></path><g stroke-width="1.3" opacity=".75"><path d="M19 39h8"></path></g><circle cx="42" cy="37" r="11" fill="#fff"></circle><path d="M42 31v6.5l4.5 3"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">每次开门都有记录：姓名和时间。</h3><p class="bento-card__text" dir="ltr">每次开门都会保存用户姓名和时间，系统管理员可以在 App 中查看记录。管理员也可以根据园区的管理规定关闭记录保存功能。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">记录可查</li><li class="bento-tag" dir="ltr">由管理员设定</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke-width="1.3" opacity=".75"><circle cx="28" cy="28" r="22.5" stroke-dasharray="4 4.5"></circle></g><circle cx="21" cy="21" r="6.5"></circle><circle cx="21" cy="21" r="1.8" fill="currentColor" stroke="none"></circle><path d="M25.6 25.6L40 40M34 34l-4 4M38.5 38.5l-4 4"></path><path d="M11 45L45 11"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr">不用钥匙，也不用换密码。</h3><p class="bento-card__text" dir="ltr">没有可以复制的钥匙，也没有可以转告的密码。权限保存在租户的手机上，移除后随即删除。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">无需钥匙</li><li class="bento-tag" dir="ltr">无从复制</li></ul></div></li><li class="bento-card bento-card--third"><div class="bento-card__top"><span class="bento-card__icon bento-card__icon--art" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke-width="1.3" opacity=".75"><circle cx="28" cy="28" r="22.5" stroke-dasharray="4 4.5"></circle></g><path d="M18 13h13l8 8v22h-21Z" fill="currentColor" fill-opacity=".1" stroke="none"></path><path d="M18 13h13l8 8v22h-21Z"></path><g stroke-width="1.3" opacity=".75"><rect x="23" y="27" width="11" height="11" rx="2"></rect><path d="M23 32.5h11M28.5 27v11"></path></g><path d="M11 45L45 11"></path></svg></span></div><div class="bento-card__body"><h3 class="bento-card__title" dir="ltr" aria-describedby="niche-benefit-note-8">无需 SIM 卡，门口无需联网。</h3><p class="bento-card__text" dir="ltr">手机与现场设备直接通信，日常使用无需月度订阅*。</p><ul class="bento-card__tags"><li class="bento-tag" dir="ltr">直接连接</li><li class="bento-tag" dir="ltr">无月度订阅</li></ul><p id="niche-benefit-note-8" role="note"><small dir="ltr">* WIFIGATE For Business 付费服务除外。</small></p></div></li></ul>
       </div>
     </section>
 
@@ -443,7 +515,7 @@
         <div class="niche-section__header">
           <h2 id="niche-faq-title" class="niche-section__title">常见问题</h2>
         </div>
-        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">租户如何打开大门和自己的储物柜？</summary><div class="seo-faq__answer"><p dir="ltr">用手机凭专属权限打开园区大门、楼栋入口，在已安装的情况下，还可打开带电控锁的储物单元或储物柜。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能把通行限制在营业时间内吗？</summary><div class="seo-faq__answer"><p dir="ltr">部分。预定的活动可以设定入口对所有人关闭的时间，但一个租户的时间不能与其他人不同。搬家工人和家庭成员可以获得一天的宾客邀请。</p></div></details><details class="seo-faq__item"><summary dir="ltr">租期结束后会怎样？</summary><div class="seo-faq__answer"><p dir="ltr">立即移除该租户的通行权限。没有需要收回的钥匙，也没有需要更换的密码。</p></div></details><details class="seo-faq__item"><summary dir="ltr">场所的门口需要联网吗？</summary><div class="seo-faq__answer"><p dir="ltr">不需要。手机与现场设备直接通信，无需 SIM 卡，门口也无需联网。</p></div></details></div>
+        <div id="niche-faq-list" class="seo-faq__list"><details class="seo-faq__item"><summary dir="ltr">自助仓储不发钥匙，怎么管理租户的通行？</summary><div class="seo-faq__answer"><p dir="ltr">给每位租户的手机发放专属权限。园区管理员通过 WIFIGATE App 向租户发送邀请，租户用手机就能打开园区大门和楼门；如果自己的储物间装有电控锁，也能一并打开。不用发放、回收钥匙，也不用配钥匙。</p></div></details><details class="seo-faq__item"><summary dir="ltr">用手机开储物柜和储物间，适合用什么系统？</summary><div class="seo-faq__answer"><p dir="ltr">应选择能为每位租户发放专属权限、又能随时移除权限的系统。使用 WIFIGATE 时，控制器安装在大门、房门或储物柜旁，租户通过 App 直接连接控制器开门。要用手机打开储物柜或储物间，需要在上面安装电控锁。</p></div></details><details class="seo-faq__item"><summary dir="ltr">园区大门、楼门和储物柜，能用同一个 App 打开吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。一部手机就能打开园区大门和楼门，储物间或储物柜装有 WIFIGATE 控制器和电控锁时，也能打开。每位租户只能打开自己有权限的入口。</p></div></details><details class="seo-faq__item"><summary dir="ltr">租期结束后，如何撤销租户的权限？</summary><div class="seo-faq__answer"><p dir="ltr">在 App 的用户名单中移除该租户*，他的通行权限随即取消。没有钥匙要回收，也没有密码要更改。</p><p class="seo-faq__note" dir="ltr">* 使用 WIFIGATE Manager 并将控制器连接到 WiFi 后，您还可以在浏览器中远程移除租户。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能给搬家师傅开通仅限一天的储物间权限吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。向搬家师傅发送为期一天的访客邀请*，到时权限自动结束。家人也可以收到同样的邀请，邀请访客不限数量。</p><p class="seo-faq__note" dir="ltr">* 搬家师傅需要安装 WIFIGATE App 才能开门。</p></div></details><details class="seo-faq__item"><summary dir="ltr">可以只允许在开放时间内进入吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以。通过定时事件设定园区的开放时间，其余时间入口对所有租户关闭。</p></div></details><details class="seo-faq__item"><summary dir="ltr">能在电脑上用浏览器管理整个园区吗？</summary><div class="seo-faq__answer"><p dir="ltr">可以，使用 WIFIGATE Manager 即可。在浏览器中用一个控制台管理租户和权限、远程开门，并查看园区所有入口的通行记录，多个园区也能一起管理。Manager 是付费服务，控制器需要连接 WiFi。</p></div></details><details class="seo-faq__item"><summary dir="ltr">怎么知道谁在何时进过储物间？</summary><div class="seo-faq__answer"><p dir="ltr">查看 App 中的通行记录。每次开门都会保存用户姓名和时间，被拒绝的开门尝试也会记录，系统管理员可以将最近 1,000 条记录导出为 CSV 文件，用 Excel 打开。记录保存功能默认开启，管理员可以根据园区的管理规定将其关闭。</p></div></details><details class="seo-faq__item"><summary dir="ltr">自助仓储使用智能门禁，需要按月订阅吗？</summary><div class="seo-faq__answer"><p dir="ltr">不需要。日常使用 App 无需月度订阅*。</p><p class="seo-faq__note" dir="ltr">* WIFIGATE For Business 付费服务除外，例如用于远程管理的 WIFIGATE Manager。</p></div></details><details class="seo-faq__item"><summary dir="ltr">如果仓储园区没有手机信号或网络，会怎样？</summary><div class="seo-faq__answer"><p dir="ltr">照样可以进门。手机通过 Bluetooth 直接连接控制器，入口处不需要手机信号、网络、SIM 卡或路由器。只有接收邀请和登录 App 时需要联网，只有通过 WIFIGATE Manager 远程管理时才需要 WiFi。</p></div></details><details class="seo-faq__item"><summary dir="ltr">一套系统可以管理多少名租户？</summary><div class="seo-faq__answer"><p dir="ltr">取决于控制器：WIFIGATE ALL M 最多支持 999 名用户，WIFIGATE Stay 最多支持 30 名用户。两款都最多支持 20 名管理员，访客数量不限。园区有多台控制器时，每台控制器都有自己的用户名单。</p></div></details><details class="seo-faq__item"><summary dir="ltr">储物间适合用哪款系统？</summary><div class="seo-faq__answer"><p dir="ltr">WIFIGATE Stay 可能比较合适。这款控制器最多支持 30 名用户和 20 名管理员，邀请访客不限数量。删除已退租的租户后，名单上空出的名额就能留给下一位租户。</p></div></details><details class="seo-faq__item"><summary dir="ltr">用手机开门比密码或钥匙更安全吗？</summary><div class="seo-faq__answer"><p dir="ltr">是的。密码可能被转告他人，钥匙可能被复制，而 WIFIGATE 的权限专属于个人，经过加密，只保存在租户的手机上。换用另一部手机需要管理员重新发送邀请，任何权限都可以在 App 中移除。储物间不允许使用 RF 遥控器，因此只能通过 App 打开，包括 Auto Open。</p></div></details></div>
       </div>
     </section>
   </main>

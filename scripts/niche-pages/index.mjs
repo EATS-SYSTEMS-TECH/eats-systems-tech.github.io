@@ -239,7 +239,9 @@ export const NICHE_PAGE_LOCALES = {
 
 const REQUIRED_NICHE_FIELDS = [
   "faq",
+  "highlights",
   "label",
+  "heroLead",
   "title",
   "paragraph",
   "benefits",
@@ -247,6 +249,21 @@ const REQUIRED_NICHE_FIELDS = [
   "seoDescription",
   "imageAlt",
 ];
+
+const numbersOf = (text) => (String(text).match(/\d+/g) || []).sort().join(",");
+
+// The list of one niche in the shape of the Hebrew: as many items, the same
+// icons, the same optional fields (a note, for example) and the same numbers.
+function listProblems(at, items, source, fields) {
+  if (!Array.isArray(items) || items.length !== source.length) return [`${at} needs ${source.length} items to match the Hebrew page`];
+  return source.flatMap((from, index) => fields.flatMap((field) => {
+    const value = items[index]?.[field], path = `${at}[${index}].${field}`;
+    if (from[field] === undefined) return value === undefined ? [] : [`${path} is not on the Hebrew page`];
+    if (!isNonEmptyString(value)) return [`${path} is missing`];
+    if (field === "icon") return value === from.icon ? [] : [`${path} must be "${from.icon}"`];
+    return numbersOf(value) === numbersOf(from[field]) ? [] : [`${path}: numbers differ from the Hebrew`];
+  }));
+}
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -309,13 +326,9 @@ export function validateNichePageLocales(localeCodes) {
       for (const field of REQUIRED_NICHE_FIELDS) {
         const value = niche[field];
         if (field === "faq") {
-          if (!Array.isArray(value) || value.length < 3 || !value.every((item) => isNonEmptyString(item?.question) && isNonEmptyString(item?.answer))) {
-            problems.push(`${locale}: niches["${key}"].faq needs at least 3 questions with answers`);
-          }
-          const baselineCount = NICHE_PAGE_LOCALES.he.niches[key].faq.filter((item) => !item.localeOnly).length;
-          if (Array.isArray(value) && value.filter((item) => !item?.localeOnly).length !== baselineCount) {
-            problems.push(`${locale}: niches["${key}"].faq needs ${baselineCount} shared questions to match the Hebrew page`);
-          }
+          problems.push(...listProblems(`${locale}: niches["${key}"].faq`, value, NICHE_PAGE_LOCALES.he.niches[key].faq, ["question", "answer", "note"]));
+        } else if (field === "highlights") {
+          problems.push(...listProblems(`${locale}: niches["${key}"].highlights`, value, NICHE_PAGE_LOCALES.he.niches[key].highlights, ["icon", "title", "text", "note"]));
         } else if (field === "benefits") {
           problems.push(...benefitCardProblems(`${locale}: niches["${key}"]`, value, NICHE_PAGE_LOCALES.he.niches[key].benefits));
         } else if (!isNonEmptyString(value)) {

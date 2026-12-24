@@ -1,44 +1,44 @@
-// scripts/niche-pages/da.mjs
-// Danish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/da.mjs
+// Danish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart adgangskontrol til porte, døre og parkering",
-    "seoDescription": "WIFIGATE er et smart adgangskontrolsystem, der åbner porte, døre, parkering, rulleskodder og garager fra telefonen. Sikkert, krypteret og praktisk, uden månedligt abonnement.",
-    "keywords": "WIFIGATE, WiFi Gate, wifi gate, smart adgangskontrol, åbne port med telefon, elektrisk port, adgangskontrol, uden månedligt abonnement"
+    "seoDescription": "WIFIGATE er smart adgangskontrol til porte, døre, parkering, rulleskodder og garager. Åbn med telefonen, sikkert, krypteret og nemt, uden månedligt abonnement.",
+    "keywords": "WIFIGATE, WiFi Gate, wifi gate, smart adgangskontrol, åbne port med telefonen, elektrisk port, adgangsstyring, uden månedligt abonnement"
   },
   "where": {
-    "title": "Hvor passer WIFIGATE ind?",
-    "subtitle": "WIFIGATE passer til mange forskellige miljøer og giver en smart, sikker og praktisk måde at styre adgang på, fra private hjem til erhvervs- og virksomhedsmiljøer."
+    "title": "Hvor kan du bruge WIFIGATE?",
+    "subtitle": "WIFIGATE passer til mange forskellige steder og giver dig en smart, sikker og nem måde at styre adgangen på, fra private hjem til butikker, virksomheder og organisationer."
   },
   "niches": {
     "hotels-airbnb": {
       "label": "Hoteller, Airbnb og ferieboliger",
-      "title": "Gæster, der er nået frem, skal ikke vente på at blive lukket ind",
-      "heroLead": "Et kort, der skal udstedes, en nøgle, der skal overdrages, eller en nøglebokskode, der går videre fra gæst til gæst, gør hver ankomst til manuel koordinering. Giv hver gæst en personlig adgangsrettighed, der åbner ved check-in og lukker ved check-out.",
+      "title": "Smart adgang til hoteller og ferieboliger",
+      "heroLead": "Før ankomsten sender du hver gæst et link med vejbeskrivelse og adgang under hele opholdet. Gæsterne lukker sig selv ind med telefonen, og adgangen slutter på det tidspunkt, du har valgt. Så slipper du for at aftale, hvornår nøgler eller kort skal udleveres.",
       "highlights": [
         {
           "icon": "calendar",
           "title": "Åbner ved check-in, lukker ved check-out",
-          "text": "Ingen behøver at huske at fjerne adgangen. Rettigheden aktiveres på det ankomsttidspunkt, du vælger, og udløber ved afrejse, også når der ikke er nogen fra teamet på stedet."
+          "text": "Adgangen begynder på det check-in-tidspunkt, du har valgt, og slutter af sig selv ved check-out. Du behøver ikke at huske at fjerne den, heller ikke når der ikke er personale på stedet."
         },
         {
           "icon": "invite",
           "title": "Et personligt adgangslink til hver gæst",
-          "text": "Brug WIFIGATE-appen til at sende gæster et invitationslink til datoer og tidspunkter for deres ophold. Der er ingen nøglekort at udstede eller nøgler at aflevere."
+          "text": "Fra WIFIGATE-appen sender du gæsten personlig adgang, der gælder på opholdets datoer og tidspunkter."
         },
         {
           "icon": "keyless",
-          "title": "Ingen kort at udstede, ingen nøgleboks at dele",
-          "text": "Intet at programmere, intet at udlevere, intet kort glemt af den forrige gæst og ingen nøglebokskode, der bliver givet videre. Telefonen i gæstens lomme er den eneste nøgle, der skal bruges."
+          "title": "Ingen nøglekort og ingen nøgleboks",
+          "text": "Du skal hverken udstede kort eller udlevere nøgler, og ingen nøglebokskode går videre fra gæst til gæst. Den forrige gæst ligger ikke inde med noget, og den næste kommer ind med sin egen telefon."
         }
       ],
-      "paragraph": "WIFIGATE giver hoteller, ferielejligheder (Airbnb) og feriecentre mulighed for at tilbyde gæsterne en bekvem og sikker digital adgang direkte fra mobiltelefonen.\nSend hver gæst en invitation fra WIFIGATE-appen i stedet for at udstede nøglekort, aflevere fysiske nøgler eller bruge en nøglelås.\nVælg datoer og tidspunkter for opholdet. Adgangen starter på det planlagte indtjekningstidspunkt og udløber automatisk ved kassen.",
+      "paragraph": "Med WIFIGATE kan hoteller, ferieboliger (Airbnb) og feriecentre give gæsterne en digital ankomst, der er nem og sikker, direkte fra telefonen.\nI stedet for at udstede kort, udlevere nøgler eller bruge en nøgleboks sender du hver gæst en invitation fra WIFIGATE-appen.\nDu vælger datoer og tidspunkter for opholdet. Adgangen begynder ved det aftalte check-in og slutter automatisk ved check-out.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Gæsteinvitation sendt. Adgangen er på vej.",
-          "text": "Når reservationen er bekræftet, send et personligt adgangslink til din gæst fra WIFIGATE-appen.",
+          "title": "Invitationen er sendt. Adgangen er på vej.",
+          "text": "Når bookingen er bekræftet, sender du gæsten midlertidig adgang direkte fra WIFIGATE-appen.",
           "tags": [
             "Hoteller",
             "Airbnb",
@@ -50,31 +50,31 @@ export default {
             "status": "Sendt",
             "guest": "Sofie Nielsen",
             "when": "Fre. 15:00 – søn. 11:00",
-            "note": "Med ankomstinstruktioner"
+            "note": "Med vejbeskrivelse"
           }
         },
         {
           "icon": "calendar-clock",
           "title": "Adgang, der følger opholdet.",
-          "text": "Hver gæst modtager på telefonen en invitation, der kun gælder på opholdets datoer og tidspunkter.",
+          "text": "På telefonen får hver gæst en adgang, der kun gælder på opholdets datoer og tidspunkter. Du bestemmer tidspunkterne for ankomst og afrejse.",
           "tags": [
-            "Indtjekning",
-            "Datoer og tider"
+            "Ved check-in",
+            "Datoer og tidspunkter"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Udtjekning. Adgangen lukker af sig selv.",
-          "text": "Ingen behøver at huske at fjerne adgangen: rettigheden udløber på afrejsetidspunktet, også når der ikke er nogen fra teamet på stedet.",
+          "title": "Linket går ikke videre til andre.",
+          "text": "Med en privat gæsteinvitation er adgangen krypteret og kun beregnet til den inviterede gæsts telefon, ikke til alle, der har fået fat i koden.",
           "tags": [
-            "Automatisk udløb",
-            "Afrejsetidspunkt"
+            "Krypteret",
+            "Personlig"
           ]
         },
         {
           "icon": "users",
-          "title": "Hver medarbejder får sin egen rettighed.",
-          "text": "Personale, rengøring, vedligehold og leverandører får hver deres personlige rettighed, som du giver og fjerner i appen.",
+          "title": "Hver medarbejder har sin egen adgang.",
+          "text": "Personale, rengøring, vedligehold og leverandører får hver deres personlige adgang, som du kan fjerne i appen.",
           "tags": [
             "Rengøring",
             "Vedligehold",
@@ -83,8 +83,8 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Færre kort. Ingen nøgleboks.",
-          "text": "Færre værelseskort at udstede, udlevere og udskifte, og ingen nøglebokskode, der går videre fra gæst til gæst.",
+          "title": "Mindre at ordne mellem to gæster.",
+          "text": "Du skal hverken udstede et nyt kort eller ændre koden til nøgleboksen før hver ankomst. Adgangen ligger på gæstens telefon, så der er intet kort, der kan blive væk.",
           "tags": [
             "Værelseskort",
             "Fysiske nøgler"
@@ -92,16 +92,16 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Hvem åbnede og hvornår. Alt er gennemsigtigt.",
-          "text": "Adgangshistorikken viser, hvem der åbnede og hvornår, og giver gennemsigtighed og kontrol med gæster, personale og leverandører.",
+          "title": "Hvem åbnede, og hvornår? Du kan se det hele.",
+          "text": "I adgangshistorikken ser du, hvem der åbnede, og hvornår: gæster, personale og leverandører.",
           "tags": [
-            "Seneste adgange"
+            "De seneste åbninger"
           ]
         },
         {
           "icon": "door-open",
-          "title": "En mere smidig ankomst. Uden at vente på nogen.",
-          "text": "Gæsten åbner selv porten, døren eller parkeringen direkte fra WIFIGATE-appen på telefonen.",
+          "title": "En nem ankomst. Uden at vente på nogen.",
+          "text": "Gæsten åbner selv porten, døren eller indkørslen til parkeringen fra WIFIGATE-appen, også ved ankomst sent om aftenen.",
           "tags": [
             "Port",
             "Dør",
@@ -110,63 +110,72 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Hurtig gæstinvitation på få sekunder",
-          "text": "Skal nogen lukkes ind nu? En hurtig gæstinvitation er gyldig fra det øjeblik du sender den og varer fra 15 minutter til 24 timer.",
+          "title": "Hurtig gæsteinvitation på få sekunder.",
+          "text": "Skal du lukke nogen ind lige nu? En hurtig gæsteinvitation gælder fra det øjeblik, du sender den, og varer fra 15 minutter til 24 timer. Du bestemmer.",
           "tags": [
-            "Starter med det samme",
+            "Gælder med det samme",
             "Op til 24 timer"
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Digital gæsteadgang til hoteller, Airbnb og feriecentre",
-      "seoDescription": "WIFIGATE lader hoteller, Airbnb-værter og feriesteder give hver gæst personlig digital adgang på deres telefon uden nøgler, nøglekort eller nøglelåse.",
-      "imageAlt": "Gæster åbner døren til et hotelværelse med telefonen i en moderne gang",
+      "seoTitle": "WIFIGATE | Digital adgang til hotel, Airbnb og feriecenter",
+      "seoDescription": "Med WIFIGATE giver hoteller, Airbnb-værter og feriecentre hver gæst personlig digital adgang på telefonen, uden fysiske nøgler, magnetkort eller nøgleboks.",
+      "imageAlt": "Gæster åbner døren til et hotelværelse med telefonen på en moderne hotelgang",
       "faq": [
         {
-          "question": "Hvordan åbner gæster porten eller døren med WIFIGATE?",
-          "answer": "Hver gæst modtager en tidsbegrænset invitation på telefonen og åbner porten, døren eller garagen fra WIFIGATE-appen. Adgangen starter ved check-in og slutter automatisk ved check-out, så ingen nøgler, kort eller koder skifter hænder."
+          "question": "Hvordan åbner gæsterne porten eller døren med WIFIGATE?",
+          "answer": "Hver gæst får en tidsbegrænset invitation på telefonen og åbner porten, døren eller indkørslen til parkeringen fra WIFIGATE-appen. Adgangen begynder ved check-in og slutter automatisk ved check-out, uden at du skal udlevere nøgler, kort eller koder."
         },
         {
-          "question": "Hvordan sender jeg en invitation til en gæst?",
-          "answer": "I WIFIGATE-appen skal du vælge indgangen og angive datoer og tidspunkter for opholdet. Send derefter en privat invitation knyttet til gæstens telefonnummer, eller del et offentligt invitationslink."
+          "question": "Hvordan sender jeg adgangen til en gæst?",
+          "answer": "Fra WIFIGATE-appen: Vælg indgangen, angiv datoer og tidspunkter for opholdet, og send gæsten en sikker, privat invitation, der bekræftes via e-mail og er knyttet til gæstens telefonnummer."
         },
         {
-          "question": "Kan rengøringspersonale og viceværter få deres egen adgang?",
-          "answer": "Ja. Personale, rengøring, vedligehold og leverandører får hver deres egen rettighed, og adgangshistorikken viser, hvem der åbnede og hvornår."
+          "question": "Kan rengørings- og vedligeholdspersonalet få sin egen adgang?",
+          "answer": "Ja. Personale, rengøring, vedligehold og leverandører får hver deres egen adgang, og adgangshistorikken viser, hvem der åbnede, og hvornår."
         },
         {
-          "question": "Kræver WIFIGATE et abonnement for hoteller og udlejning?",
-          "answer": "Nej. Du betaler én gang for WIFIGATE-enheden. Der er intet månedligt abonnement, og der er ingen ekstra omkostninger for at sende gæstinvitationer fra appen."
+          "question": "Skal hoteller og ferieboliger have et abonnement?",
+          "answer": "Nej. Du betaler én gang for WIFIGATE-enheden, uden månedligt abonnement, og det koster ikke ekstra at sende gæsteinvitationer fra appen."
+        },
+        {
+          "question": "Skal der være WiFi ved indgangen til overnatningsstedet?",
+          "answer": "Nej*. Gæsterne åbner porten eller døren fra telefonen via Bluetooth, uden internetforbindelse ved indgangen.",
+          "note": "* Hvis du vil administrere på afstand fra WIFIGATE Manager-dashboardet, skal controlleren forbindes til WiFi."
+        },
+        {
+          "question": "Kan gæsterne tjekke ind, efter at receptionen er lukket?",
+          "answer": "Ja. Send gæsterne en invitation på forhånd, så kan de komme ind med telefonen, så længe adgangen gælder, også når der ikke er personale i receptionen."
         }
       ]
     },
     "roller-shutters": {
       "label": "Rulleporte til virksomheder og butikker",
-      "title": "Betjeningen af din rulleport skal ikke sidde ubeskyttet uden for butikken",
-      "heroLead": "En kontakt, en nøgleboks eller en fjernbetjening, der sidder udenfor eller går videre mellem medarbejdere, kan havne i de forkerte hænder. Flyt betjeningen til virksomhedens beskyttede inderside, og åbn rulleporten fra telefonen med en personlig rettighed til hver medarbejder.",
+      "title": "Smart styring af rulleporte i virksomheder",
+      "heroLead": "Godkendte medarbejdere åbner og lukker rulleporten med telefonen, mens de har hele porten i syne. Hver medarbejder har sin egen adgang, som du kan fjerne i appen. Teknikere og leverandører får et link med midlertidig adgang.",
       "highlights": [
         {
           "icon": "shutter",
-          "title": "Betjeningen flytter ind, uden for rækkevidde",
-          "text": "En kontakt eller nøgleboks på en ydervæg kan nås af alle, der går forbi. Når porten åbnes fra telefonen, kan betjeningspunktet sidde inde i butikken."
+          "title": "Ingen nøgler, der skal kopieres",
+          "text": "Giv hver medarbejder personlig adgang til at åbne og lukke med telefonen."
         },
         {
           "icon": "users",
-          "title": "En separat rettighed til hver medarbejder",
-          "text": "En nøgle eller fjernbetjening, der er tilbage hos en tidligere medarbejder, bliver ved med at fungere. Med WIFIGATE har hver medarbejder deres egen adgang: du giver den på dag ét og tilbagekalder den på deres sidste dag, uden låse at skifte og intet udstyr at hente."
+          "title": "Adgangshistorik",
+          "text": "Når historikken er slået til, kan du se, hvem der åbnede eller lukkede rulleporten, og hvornår."
         },
         {
           "icon": "phone",
-          "title": "Et bedre udsyn til rulleskoddet",
-          "text": "For at lukke rulleskodden med en nøglekontakt, skal du stå ved siden af kontakten og holde nøglen på plads, mens du tjekker for børn eller genstande i vejen. Når du bruger din telefon, skal du holde dig i nærheden og lukke rulleskodderen fra en behagelig position med hele området i sigte."
+          "title": "Godt udsyn",
+          "text": "Du åbner og lukker med telefonen, når du er i nærheden af rulleporten og kan se hele området."
         }
       ],
-      "paragraph": "Rulleporte i butikker og virksomheder styres ofte med fjernbetjeninger, nøgler, en udvendig nøgleboks eller kontakter uden for virksomheden. Den slags løsninger kan blive væk, blive hos tidligere medarbejdere, kopieres eller blive et udsat adgangspunkt. Når porten åbnes eller lukkes med nøgle, skal man desuden stå helt henne ved betjeningspunktet med nøglen i hånden og har ikke altid godt udsyn til porten. WIFIGATE flytter styringen til appen og placerer adgangskontrollen på en mere beskyttet indvendig side, så åbning og lukning bliver mere praktisk, rettigheder kan styres for medarbejdere og leverandører, og afhængigheden af nøgler, fjernbetjeninger og udsatte adgangspunkter mindskes.",
+      "paragraph": "Rulleporte i virksomheder og butikker betjenes nogle gange med fjernbetjeninger, nøgler, en udvendig nøgleafbryder eller kontakter uden for lokalerne. Den slags kan blive væk, blive liggende hos tidligere medarbejdere, blive kopieret eller gøre indgangen sårbar. Når du åbner eller lukker med nøgle, skal du desuden stå helt henne ved betjeningen med nøglen i hånden, og så kan du miste det gode udsyn til området omkring rulleporten. Med WIFIGATE flytter betjeningen over i appen, og adgangskontrollen kan sidde mere beskyttet indendørs. Det gør det nemmere at åbne og lukke og at styre adgangen for medarbejdere og leverandører, og du bliver mindre afhængig af nøgler, fjernbetjeninger og sårbare adgangspunkter.",
       "benefits": [
         {
           "icon": "users",
-          "title": "Personlig rettighed. Til hver medarbejder, leder og leverandør.",
-          "text": "Alle får deres egen rettighed i appen, og du kan fjerne den når som helst.",
+          "title": "Personlig adgang. Til medarbejdere, ledere og leverandører.",
+          "text": "Alle får deres egen adgang i appen, og du kan fjerne den når som helst.",
           "visual": {
             "type": "roster",
             "heading": "Adgang til rulleporten",
@@ -178,7 +187,7 @@ export default {
               },
               {
                 "name": "Medarbejder på vagt",
-                "badge": "Autoriseret"
+                "badge": "Godkendt"
               },
               {
                 "name": "Vareleverandør",
@@ -189,35 +198,35 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Færre udsatte punkter. Betjeningen flytter ind.",
-          "text": "I stedet for en kontakt eller nøgleboks på en ydervæg kan betjeningspunktet sidde på virksomhedens beskyttede inderside.",
+          "title": "Du behøver ingen kontakt på væggen",
+          "text": "Du åbner og lukker rulleporten med telefonen, og controlleren er installeret inde i virksomheden. Den eksisterende kontakt kan blive siddende som backup til manuel betjening.",
           "tags": [
-            "Beskyttet inderside",
-            "Uden for rækkevidde"
+            "Controller indendørs",
+            "Manuel kontakt som backup"
           ]
         },
         {
           "icon": "smartphone",
           "title": "Åbn og luk. Direkte fra telefonen.",
-          "text": "Autoriserede personer betjener rulleporten fra WIFIGATE-appen, uden at lede efter en fjernbetjening eller give den videre mellem medarbejdere.",
+          "text": "Alle med adgang betjener rulleporten fra WIFIGATE-appen, uden at lede efter fjernbetjeningen eller sende den rundt mellem kollegerne.",
           "tags": [
-            "Uden fjernbetjeninger",
+            "Uafhængig af fjernbetjeninger",
             "Direkte forbindelse"
           ]
         },
         {
           "icon": "key-off",
           "title": "Færre nøgler, der kan kopieres eller blive væk.",
-          "text": "En nøgle kan kopieres, mistes eller aldrig returneres. Telefonadgangen er personlig, og du tilbagekalder den med et tryk.",
+          "text": "En nøgle kan kopieres, blive væk eller aldrig blive afleveret. Adgangen på telefonen er personlig, og du kan fjerne den i appen.",
           "tags": [
-            "Intet låseskift",
-            "Intet at indsamle"
+            "Ingen lås at skifte",
+            "Intet udstyr at samle ind"
           ]
         },
         {
           "icon": "timer",
-          "title": "Midlertidig adgang. Kun når der er brug for det.",
-          "text": "Del tidsbegrænset adgang med en leverandør eller en midlertidig medarbejder, og den holder op med at virke, når tiden er gået.",
+          "title": "Adgang i det tidsrum, du vælger",
+          "text": "Send leverandører og midlertidigt ansatte et link med midlertidig adgang.",
           "tags": [
             "Leverandører",
             "Midlertidigt ansatte"
@@ -225,26 +234,26 @@ export default {
         },
         {
           "icon": "eye",
-          "title": "Nem betjening med frit udsyn",
-          "text": "Brug din telefon fra en behagelig position i nærheden af rulleskodderen. Hold hele lukkerområdet i øjesyn, mens du betjener det.",
+          "title": "Nem betjening. Med udsyn til hele rulleporten.",
+          "text": "Du betjener rulleporten med telefonen på behagelig afstand i stedet for at stå helt henne ved kontakten med nøglen i hånden.",
           "tags": [
-            "Komfortabel afstand",
-            "Nøglefri betjening"
+            "På behagelig afstand",
+            "Uden nøgle i hånden"
           ]
         },
         {
           "icon": "lock",
-          "title": "Daglig drift. Mere velordnet og sikker.",
-          "text": "WIFIGATE installeres på rulleportens eksisterende styring, og data gemmes krypteret på selve enheden.",
+          "title": "Sluttes til din eksisterende rulleport.",
+          "text": "WIFIGATE forbindes med den styring, der allerede sidder på rulleporten.",
           "tags": [
-            "Indendørs løsning",
-            "Krypterede data"
+            "På den eksisterende styring",
+            "Betjening fra telefonen"
           ]
         },
         {
           "icon": "store",
           "title": "Til alle virksomheder med elektrisk rulleport.",
-          "text": "Overalt, hvor man vil have færre nøgler og færre fjernbetjeninger, der går fra hånd til hånd.",
+          "text": "Overalt, hvor du vil have færre nøgler og fjernbetjeninger, der går fra hånd til hånd. Passer kun til enfasede rulleporte.",
           "tags": [
             "Butikker",
             "Lagre",
@@ -252,71 +261,73 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Smart rulleport til butikker og virksomheder | WIFIGATE",
-      "seoDescription": "WIFIGATE styrer rulleporte i butikker og virksomheder fra telefonen: rettighedsstyring, færre nøgler og fjernbetjeninger og færre udsatte adgangspunkter.",
-      "imageAlt": "Butiksejer åbner en butiks rulleport med telefonen",
+      "seoTitle": "Smart styring af rulleporte til butik og erhverv | WIFIGATE",
+      "seoDescription": "Styr rulleporten i din butik eller virksomhed fra telefonen med WIFIGATE: personlig adgang, færre nøgler og fjernbetjeninger og færre sårbare punkter udenfor.",
+      "imageAlt": "Butiksejer åbner butikkens rulleport med telefonen",
       "faq": [
         {
           "question": "Hvordan åbner WIFIGATE en rulleport?",
-          "answer": "WIFIGATE tilsluttes rulleportens styring, så autoriserede personer kan åbne og lukke den fra WIFIGATE-appen. Betjeningen sidder på den beskyttede inderside i stedet for en udsat nøglekontakt eller fjernbetjening."
+          "answer": "Du administrerer rulleporten i WIFIGATE-appen og åbner og lukker den direkte fra telefonen via Bluetooth."
         },
         {
-          "question": "Kan hver medarbejder have separat adgang til rulleporten?",
-          "answer": "Ja. Hver medarbejder, leder eller leverandør får en personlig rettighed, som du kan fjerne når som helst, uden at skulle samle nøgler eller fjernbetjeninger ind."
+          "question": "Kan hver medarbejder få sin egen adgang til rulleporten?",
+          "answer": "Ja. Alle medarbejdere, ledere og leverandører får personlig adgang, som du kan fjerne når som helst uden at skulle samle nøgler eller fjernbetjeninger ind."
         },
         {
           "question": "Kan jeg give en leverandør midlertidig adgang?",
-          "answer": "Ja. Du kan dele tidsbegrænset adgang med en leverandør eller en midlertidig medarbejder, og den holder op med at virke, når tiden er gået."
+          "answer": "Ja. Du kan dele tidsbegrænset adgang med en leverandør eller en midlertidigt ansat.*",
+          "note": "* Leverandøren skal også installere WIFIGATE-appen for at kunne åbne og lukke rulleporten sikkert."
         },
         {
-          "question": "Kan jeg se, hvem der åbnede rulleporten og hvornår?",
-          "answer": "Ja. Aktivitetshistorikken viser, hvem der betjener rulleporten og hvornår."
+          "question": "Kan jeg se, hvem der åbnede rulleporten, og hvornår?",
+          "answer": "Ja. Historikken viser, hvem der betjente rulleporten, og hvornår."
         },
         {
           "question": "Skal jeg udskifte rulleporten eller motoren?",
-          "answer": "Nej. WIFIGATE forbindes til den eksisterende portstyring."
+          "answer": "Nej. WIFIGATE installeres på rulleportens eksisterende styring."
         },
         {
-          "question": "Kan jeg åbne rulleporten eksternt?",
-          "answer": "Nej. Den elektriske rulleport kan kun betjenes fra WIFIGATE-appen, når du er i nærheden af den."
+          "question": "Kan jeg åbne rulleporten på afstand?",
+          "answer": "Nej. Af sikkerhedshensyn kan en elektrisk rulleport kun betjenes fra WIFIGATE-appen, når du er i nærheden af den."
         },
         {
-          "question": "Har min virksomhed brug for en internet- eller Wi-Fi-forbindelse?",
-          "answer": "Nej. Åbning fra din telefon i nærheden af rulleporten fungerer over Bluetooth og afhænger ikke af internettet."
+          "question": "Skal der være internet eller WiFi i virksomheden?",
+          "answer": "Nej*. Når du åbner med telefonen ved rulleporten, foregår det via Bluetooth og er ikke afhængigt af internettet.",
+          "note": "* Hvis du bruger WIFIGATE Manager til at administrere på afstand, skal controlleren forbindes til WiFi."
         }
       ]
     },
     "electric-gates": {
       "label": "Elektriske porte og parkeringsbomme",
-      "title": "At åbne porten skal ikke koste et månedligt abonnement",
-      "heroLead": "Systemer til at åbne porte fra telefonen kommer ofte med et månedligt abonnement, der bliver trukket igen og igen. Skift til smart åbning uden abonnementsgebyrer og uden faste månedlige betalinger, med personlige rettigheder og automatisk åbning for faste brugere.",
+      "title": "Smart åbning af elektriske porte og parkeringsbomme",
+      "heroLead": "Åbn porten eller parkeringsbommen med telefonen. Med Auto Open åbner indgangen, når du ankommer, mens telefonen bliver i lommen. Du betaler én gang for controlleren og kan åbne på stedet uden abonnement.",
       "highlights": [
         {
           "icon": "handsfree",
-          "title": "Automatisk åbning ved den daglige indkørsel",
-          "text": "Automatisk åbning (Auto Open) genkender, at du er ankommet, og åbner porten for dig. Ingen leden efter fjernbetjeningen i handskerummet, ingen fumlen med telefonen og ingen rude, der skal rulles ned i regnvejr."
+          "title": "Automatisk åbning i hverdagen",
+          "text": "Automatisk åbning (Auto Open) registrerer, at du er ankommet, og åbner porten for dig."
         },
         {
           "icon": "clock",
-          "title": "Midlertidig adgang til leverandør eller gæst",
-          "text": "I stedet for at få opkald om at åbne porten på et upassende tidspunkt sender du en rettighed, der kun gælder i det tidsrum, hvor der faktisk er brug for den, og som derefter lukker af sig selv."
+          "title": "Midlertidig adgang til leverandører og gæster",
+          "text": "I stedet for at åbne på afstand for hver leverandør eller gæst sender du midlertidig adgang på forhånd."
         },
         {
-          "icon": "gate",
-          "title": "Stabilitet, pålidelighed og privatliv",
-          "text": "Navne og telefonnumre er følsomme oplysninger, især i AI-alderen. Hos WIFIGATE gemmes brugerdatabasen på selve enheden, krypteret og afskærmet fra internettet, på et stabilt og pålideligt system til daglig åbning."
+          "icon": "nobill",
+          "title": "Intet abonnement. Ingen faste betalinger.",
+          "text": "Du betaler én gang for enheden, uden månedligt abonnement og uden løbende betalinger."
         }
       ],
-      "paragraph": "Elektriske porte og parkeringsbomme bruges af beboere, medarbejdere, gæster og leverandører, men styring af fjernbetjeninger, koder og telefonopkald om at åbne porten bliver hurtigt besværligt. WIFIGATE gør det muligt at åbne porten fra telefonen, dele fast eller midlertidig adgang, bruge Auto Open til faste brugere og oprette planlagte hændelser efter behov. Systemet er designet til sikker, privat og krypteret drift uden månedligt abonnement eller faste betalinger, og eksisterende fjernbetjeninger kan fortsat bruges sammen med appen.",
+      "paragraph": "Elektriske porte og parkeringsbomme bruges af beboere, medarbejdere, gæster og leverandører, men fjernbetjeninger, koder og opkald om at åbne porten bliver hurtigt besværlige at holde styr på. Med WIFIGATE kan du åbne porten med telefonen, dele fast eller midlertidig adgang, bruge automatisk åbning til de faste brugere og oprette planlagte hændelser efter behov. Systemet er sikkert, krypteret og privat og kræver hverken månedligt abonnement eller faste betalinger. Og du kan fortsat bruge de eksisterende fjernbetjeninger sideløbende med appen.",
       "benefits": [
         {
           "icon": "smartphone",
           "title": "Port eller parkeringsbom. Direkte fra telefonen.",
-          "text": "Alle med en rettighed, fast eller midlertidig, åbner den elektriske port eller parkeringsbommen fra WIFIGATE-appen.",
+          "text": "Alle, der har fået fast eller midlertidig adgang, åbner den elektriske port eller parkeringsbommen fra WIFIGATE-appen via Bluetooth.",
           "tags": [
             "Elektrisk port",
             "Parkeringsbom",
-            "Intet SIM"
+            "Uden SIM-kort"
           ],
           "visual": {
             "type": "history",
@@ -344,7 +355,7 @@ export default {
         {
           "icon": "shield-check",
           "title": "Pålidelighed og privatliv.",
-          "text": "Navne og telefonnumre er følsomme oplysninger, især i AI-tidsalderen. Hos WIFIGATE opbevares de krypteret og sikkert.",
+          "text": "Navne og telefonnumre er følsomme oplysninger, især i en tid med AI. Hos WIFIGATE gemmes de krypteret og sikkert.",
           "tags": [
             "Krypterede data",
             "Privatliv"
@@ -352,8 +363,8 @@ export default {
         },
         {
           "icon": "send",
-          "title": "Midlertidig adgang. Lukker af sig selv.",
-          "text": "I stedet for at få opkald om at åbne porten sender du en rettighed, der kun gælder i det tidsrum, hvor der er brug for den.",
+          "title": "Midlertidig adgang. Slutter af sig selv.",
+          "text": "I stedet for at blive ringet op, når porten skal åbnes, sender du på forhånd en adgang, der kun gælder i det tidsrum, hvor der er brug for den.",
           "tags": [
             "Gæster",
             "Leverandører",
@@ -362,112 +373,112 @@ export default {
         },
         {
           "icon": "hands-free",
-          "title": "Auto Open. Porten åbner, når du ankommer.",
-          "text": "For faste brugere genkender den automatiske åbning, at du er ankommet, og åbner porten, uden at du skal lede efter fjernbetjeningen eller rulle ruden ned i regnvejr.",
+          "title": "Porten åbner, når du ankommer.",
+          "text": "Godkendte brugere kommer automatisk ind.",
           "tags": [
             "Faste brugere",
-            "Daglig indkørsel"
+            "Daglig adgang"
           ]
         },
         {
           "icon": "calendar-clock",
-          "title": "Planlagte hændelser. Efter dage og tider.",
-          "text": "Bestem på forhånd, på hvilke dage og tider porten står åben, som en ugentlig hændelse eller en engangshændelse.",
+          "title": "Planlagte hændelser. Efter dag og klokkeslæt.",
+          "text": "Bestem på forhånd, på hvilke dage og tidspunkter porten skal stå åben, enten hver uge eller som en enkelt hændelse.",
           "tags": [
-            "Ugentlig",
-            "Enkeltstående"
+            "Ugentligt",
+            "Én gang"
           ]
         },
         {
           "icon": "remote",
           "title": "App eller fjernbetjening. Du vælger.",
-          "text": "De eksisterende fjernbetjeninger virker fortsat side om side med appstyringen, så intet skal smides ud.",
+          "text": "Fjernbetjeninger, der er kompatible med systemet, virker fortsat sideløbende med appen.",
           "tags": [
             "Eksisterende fjernbetjeninger",
-            "Appstyring"
+            "Styring fra appen"
           ]
         },
         {
           "icon": "user-plus",
-          "title": "Færre fysiske fjernbetjeninger at uddele.",
-          "text": "I stedet for at uddele en fjernbetjening til hver beboer, medarbejder eller leverandør giver du hver enkelt en personlig rettighed i appen.",
+          "title": "Personlig adgang i stedet for en fjernbetjening.",
+          "text": "Beboere, medarbejdere og leverandører får hver deres egen adgang i appen i stedet for en fjernbetjening, der skal vedligeholdes.",
           "tags": [
-            "Personlig rettighed",
-            "Styring i appen"
+            "Personlig adgang",
+            "Administration i appen"
           ]
         },
         {
           "icon": "history",
-          "title": "Adgangshistorik. Kontrol og gennemsigtighed.",
-          "text": "Se, hvem der åbnede porten og hvornår, i den seneste adgangshistorik.",
+          "title": "Adgangshistorik. Kontrol og overblik.",
+          "text": "Under de seneste åbninger i historikken kan du se, hvem der åbnede porten, og hvornår.",
           "tags": [
-            "Seneste historik",
+            "Tilgængelig historik",
             "Hvem og hvornår"
           ]
         }
       ],
-      "seoTitle": "Elektriske porte og parkeringsbomme uden abonnement | WIFIGATE",
-      "seoDescription": "WIFIGATE åbner elektriske porte og parkeringsbomme fra telefonen med Auto Open, tidsplaner, eksisterende fjernbetjeninger, rettighedsstyring og uden abonnement.",
-      "imageAlt": "Chauffør åbner en parkeringsbom og elektrisk port med telefonen",
+      "seoTitle": "Styr elektriske porte og bomme uden abonnement | WIFIGATE",
+      "seoDescription": "WIFIGATE åbner elektriske porte og parkeringsbomme med telefonen: Auto Open, planlagte hændelser, eksisterende fjernbetjeninger og intet månedligt abonnement.",
+      "imageAlt": "Bilist åbner en parkeringsbom og en elektrisk port med telefonen",
       "faq": [
         {
-          "question": "Kræver porten et SIM-kort eller internet?",
-          "answer": "Nej*. Åbning fra telefonen ved porten fungerer over Bluetooth, uden SIM-kort, internetabonnement eller Wi-Fi-router.",
-          "note": "* Til fjernadministration fra WIFIGATE Manager-dashboardet skal controlleren forbindes til Wi-Fi. Også da fungerer åbning fra telefonen ved porten fortsat over Bluetooth."
+          "question": "Skal der være WiFi eller SIM-kort ved porten?",
+          "answer": "Nej*. Når du åbner med telefonen ved porten, foregår det via Bluetooth og er ikke afhængigt af internettet.",
+          "note": "* Hvis du vil administrere på afstand fra WIFIGATE Manager-dashboardet, skal controlleren forbindes til WiFi. Selv da åbner du stadig med telefonen ved porten via Bluetooth."
         },
         {
           "question": "Kan jeg fortsat bruge mine eksisterende fjernbetjeninger?",
-          "answer": "Ja*. Fjernbetjeninger, der er kompatible med systemet, virker fortsat side om side med appstyringen.",
-          "note": "* På modeller med understøttelse af fjernbetjening, efter en kompatibilitetskontrol."
+          "answer": "Ja*. Fjernbetjeninger, der er kompatible med systemet, virker fortsat sideløbende med appen.",
+          "note": "* På modeller, der understøtter fjernbetjening, og efter et kompatibilitetstjek."
         },
         {
-          "question": "Er der et månedligt gebyr?",
-          "answer": "Nej*. Du betaler én gang for enheden, og du kan åbne fra telefonen uden abonnement og uden faste betalinger.",
-          "note": "* Fjernadministration via WIFIGATE Manager er en separat tjeneste."
+          "question": "Er der en månedlig betaling?",
+          "answer": "Nej*. Du betaler én gang for enheden og kan åbne med telefonen uden abonnement og uden faste betalinger.",
+          "note": "* Administration på afstand med WIFIGATE Manager er en separat tjeneste."
         },
         {
           "question": "Hvordan giver jeg en leverandør eller gæst midlertidig adgang?",
-          "answer": "Send på forhånd en rettighed fra WIFIGATE-appen til det tidsrum, hvor der er brug for den, og den lukker af sig selv.*",
+          "answer": "Du sender på forhånd adgang fra WIFIGATE-appen til det tidsrum, hvor der er brug for den, og den slutter af sig selv.*",
           "note": "* Leverandøren eller gæsten skal installere WIFIGATE-appen for at åbne porten."
         },
         {
           "question": "Hvordan fungerer automatisk åbning (Auto Open)?",
-          "answer": "Systemets administratorer bestemmer, hvem der får automatisk åbning. De, der har den, kommer ind, mens porten åbner af sig selv, uden at tage telefonen op af lommen."
+          "answer": "Systemets administratorer bestemmer, hvem der får automatisk åbning. For dem åbner porten af sig selv, så de kommer ind uden at tage telefonen op af lommen."
         },
         {
-          "question": "Kan jeg se, hvem der åbnede porten og hvornår?",
-          "answer": "Ja*. Når adgangshistorikken er slået til, kan du se i appen, hvem der åbnede porten og hvornår.",
-          "note": "* Med WIFIGATE Manager og en controller forbundet til Wi-Fi kan du se historikken og administrere rettigheder hvor som helst fra via web-dashboardet."
+          "question": "Kan jeg se, hvem der åbnede porten, og hvornår?",
+          "answer": "Ja*. Når adgangshistorikken er slået til, kan du se i appen, hvem der åbnede porten, og hvornår.",
+          "note": "* Med WIFIGATE Manager og en controller, der er forbundet til WiFi, kan du se historikken og styre adgangen, uanset hvor du er, via dashboardet på hjemmesiden."
         }
       ]
     },
     "garage-doors": {
-      "label": "Garageporte og privat parkering",
-      "title": "En billig RF-fjernbetjening kan være nem at kopiere",
-      "heroLead": "Simple RF-fjernbetjeninger kan være nemme at kopiere og kan give adgang til personer, der aldrig har fået tilladelse. WIFIGATE beskytter adgangen med avancerede sikkerhedslag, krypteret lagring og beskyttelse af brugernes privatliv.",
+      "label": "Garageporte og private p-pladser",
+      "title": "Smart adgang til garager og private p-pladser",
+      "heroLead": "Åbn garageporten eller porten til parkeringen med telefonen. Familien får personlig adgang, og gæster kan få midlertidig adgang. Så bliver du mindre afhængig af fjernbetjeninger.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "En mistet fjernbetjening er ikke længere et problem",
-          "text": "En fjernbetjening, der falder ud af en lomme, åbner fortsat garagen for den, der finder den, og den kan ikke annulleres. En rettighed på telefonen fjernes på et øjeblik, uden at motoren skal skiftes eller fjernbetjeninger omkodes."
-        },
-        {
-          "icon": "users",
-          "title": "Vid, hvem der åbnede og hvornår",
-          "text": "Når alle bruger den samme fjernbetjening, kan man ikke vide, hvem der kom ind. Med WIFIGATE åbner hver bruger med en personlig rettighed, og adgangshistorikken viser, hvem der åbnede og hvornår."
-        },
-        {
           "icon": "phone",
-          "title": "Mindre afhængighed af fysiske adgangsmidler",
-          "text": "I stedet for at have en fjernbetjening til hver bil og hver bruger åbner du med den telefon, du alligevel har på dig. Færre fjernbetjeninger at købe, kode, udlevere og administrere."
+          "title": "Telefonen i stedet for fjernbetjeningen",
+          "text": "Du behøver ikke flere fjernbetjeninger. Din telefon åbner garagen via appen."
+        },
+        {
+          "icon": "private",
+          "title": "Kryptering og sikkerhed",
+          "text": "Fjernbetjeninger kan have sikkerhedshuller, og signalet kan blive kopieret. WIFIGATE-appen har en krypteret og sikker forbindelse til garagen."
+        },
+        {
+          "icon": "history",
+          "title": "Adgangshistorik",
+          "text": "Når historikken er slået til, kan du se, hvem der åbnede eller lukkede garagen, og hvornår."
         }
       ],
-      "paragraph": "Garageporte og private parkeringspladser styres typisk med fysiske fjernbetjeninger, som kan blive væk, blive hos personer der ikke længere skal have adgang, eller i visse situationer kopieres. WIFIGATE flytter styringen til digital adgang fra telefonen, så rettigheder kan administreres for familie, medarbejdere eller gæster, og midlertidig adgang kan deles uden at udlevere en fjernbetjening eller kode. Resultatet er en mere bekvem, mere privat og mere overskuelig hverdag med mindre afhængighed af fysiske adgangsmidler.",
+      "paragraph": "Garageporte og private p-pladser styres som regel med fysiske fjernbetjeninger. De kan blive væk, blive liggende hos nogen, der ikke længere skal have adgang, og i nogle tilfælde blive kopieret. Med WIFIGATE får du digital adgang på telefonen. Du kan styre adgangen for familie, medarbejdere og gæster og dele midlertidig adgang uden at udlevere en fjernbetjening eller en kode. Det er nemmere, mere privat og giver bedre orden, og du bliver mindre afhængig af fjernbetjeninger og nøgler.",
       "benefits": [
         {
           "icon": "users",
-          "title": "En personlig rettighed til alle, der skal ind.",
-          "text": "Tilføj og fjern familiemedlemmer, medarbejdere og gæster i appen, og hver enkelt åbner fra sin egen telefon med sin egen rettighed.",
+          "title": "Personlig adgang til alle, der skal ind.",
+          "text": "Tilføj og fjern familie, medarbejdere og gæster i appen. Alle åbner via Bluetooth fra deres egen telefon og med deres egen adgang.",
           "tags": [
             "Familie",
             "Medarbejdere",
@@ -488,7 +499,7 @@ export default {
               },
               {
                 "name": "Håndværker",
-                "badge": "Midlertidig"
+                "badge": "Midlertidig adgang"
               }
             ]
           }
@@ -496,7 +507,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Mindre risiko ved mistede eller kopierede fjernbetjeninger.",
-          "text": "En fjernbetjening, der er mistet, givet videre eller kopieret, kan blive ved med at åbne, mens en rettighed på telefonen fjernes fra appen på et øjeblik.",
+          "text": "Når der ikke længere er brug for en adgang, fjerner du den i appen med det samme, uden at skifte fjernbetjeninger eller kode dem om.",
           "tags": [
             "Mistet",
             "Givet videre",
@@ -505,26 +516,26 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Garageporten åbner fra telefonen.",
-          "text": "WIFIGATE tilsluttes garageporten, og du åbner den fra WIFIGATE-appen på den telefon, du alligevel har på dig.",
+          "title": "Garageporten åbner med telefonen.",
+          "text": "WIFIGATE sluttes til garageportens styring, og du åbner med et tryk i appen.",
           "tags": [
             "Direkte forbindelse",
-            "Intet SIM"
+            "Uden SIM-kort"
           ]
         },
         {
           "icon": "card-off",
-          "title": "Færre fjernbetjeninger. Mindre besvær.",
-          "text": "Færre fjernbetjeninger at købe, kode, udlevere og administrere i stedet for én til hver bil og hver bruger.",
+          "title": "Intet abonnement. Ingen faste betalinger.",
+          "text": "Du betaler én gang for enheden og kan åbne med telefonen uden abonnement.",
           "tags": [
-            "Med eksisterende fjernbetjeninger",
+            "Engangsbetaling",
             "Uden abonnement"
           ]
         },
         {
           "icon": "timer",
           "title": "Midlertidig adgang. Uden at udlevere en fjernbetjening.",
-          "text": "En håndværker eller gæst får en midlertidig rettighed, der udløber, når du bestemmer det, uden at du skal udlevere en fjernbetjening eller en kode.",
+          "text": "En håndværker eller gæst får midlertidig adgang, der slutter af sig selv på det tidspunkt, du vælger.",
           "tags": [
             "Håndværkere",
             "Gæster"
@@ -532,17 +543,17 @@ export default {
         },
         {
           "icon": "garage",
-          "title": "Til privat parkering, hus og stuelejlighed.",
-          "text": "WIFIGATE installeres på den eksisterende styring til garageporten eller indkørslen til parkeringen, ved et hus eller en stuelejlighed med have.",
+          "title": "Til private p-pladser, huse og stuelejligheder med have.",
+          "text": "WIFIGATE installeres på den styring, der allerede sidder på garageporten eller ved indkørslen til parkeringen, i et hus eller en stuelejlighed med have.",
           "tags": [
-            "Private garager",
-            "Privat parkering",
-            "Stuelejligheder"
+            "Privat garage",
+            "Privat p-plads",
+            "Stuelejligheder med have"
           ]
         },
         {
           "icon": "shield-check",
-          "title": "Mere privat og sikker adgang.",
+          "title": "Mere privat og mere sikker adgang.",
           "text": "WIFIGATE beskytter adgangen med avancerede sikkerhedslag og krypteret lagring og værner om brugernes privatliv.",
           "tags": [
             "Krypteret lagring",
@@ -552,8 +563,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Nemmere og sikrere. Hver dag.",
-          "text": "I den seneste adgangshistorik kan du se, hvem der åbnede garagen og hvornår.",
+          "title": "Kontrol og overblik.",
+          "text": "Alle i husstanden åbner med deres egen adgang, så du kan se i historikken, hvem der kom ind.",
           "tags": [
             "Adgangshistorik",
             "Hvem og hvornår"
@@ -561,66 +572,66 @@ export default {
         }
       ],
       "seoTitle": "Smart åbning af garageporte og privat parkering | WIFIGATE",
-      "seoDescription": "WIFIGATE gør det muligt at åbne garageporte og privat parkering fra telefonen med mindre afhængighed af fysiske fjernbetjeninger, midlertidige rettigheder og mere privat adgangsstyring.",
+      "seoDescription": "Åbn garageporten eller porten til parkeringen med telefonen. WIFIGATE giver midlertidig adgang, færre fjernbetjeninger og nemmere, mere privat adgangsstyring.",
       "imageAlt": "Mand åbner en privat garageport med telefonen ved et moderne hus",
       "faq": [
         {
-          "question": "Hvordan åbner jeg garageporten fra telefonen?",
-          "answer": "WIFIGATE tilsluttes garageportens styring, og alle med en rettighed åbner den med et tryk i WIFIGATE-appen over Bluetooth."
+          "question": "Hvordan åbner jeg garageporten med telefonen?",
+          "answer": "WIFIGATE sluttes til garageportens styring, og alle, der har fået adgang, åbner den med et tryk i WIFIGATE-appen via Bluetooth."
         },
         {
-          "question": "Skal jeg udskifte garageporten eller dens motor?",
-          "answer": "Nej. WIFIGATE installeres på den eksisterende styring til garageporten eller indkørslen til parkeringen."
+          "question": "Skal jeg udskifte garageporten eller motoren?",
+          "answer": "Nej. WIFIGATE installeres på den styring, der allerede sidder på garageporten eller ved indkørslen til parkeringen."
         },
         {
           "question": "Kan jeg fortsat bruge mine eksisterende fjernbetjeninger?",
-          "answer": "Ja*. Fjernbetjeninger, der er kompatible med systemet, virker fortsat side om side med appstyringen.",
-          "note": "* På modeller med understøttelse af fjernbetjening, efter en kompatibilitetskontrol."
+          "answer": "Ja*. Fjernbetjeninger, der er kompatible med systemet, virker fortsat sideløbende med appen.",
+          "note": "* På modeller, der understøtter fjernbetjening, og efter et kompatibilitetstjek."
         },
         {
           "question": "Hvordan giver jeg en håndværker eller gæst midlertidig adgang?",
-          "answer": "Send på forhånd en midlertidig rettighed fra WIFIGATE-appen, og den udløber af sig selv, når du bestemmer det.*",
+          "answer": "Du sender midlertidig adgang på forhånd fra WIFIGATE-appen.*",
           "note": "* Håndværkeren eller gæsten skal installere WIFIGATE-appen for at åbne garagen."
         },
         {
-          "question": "Kræver garagen internet?",
-          "answer": "Nej*. Åbning fra telefonen ved garagen fungerer over Bluetooth, uden SIM-kort og uden router.",
-          "note": "* Til fjernadministration fra WIFIGATE Manager-dashboardet skal styringen forbindes til Wi-Fi. Også da fungerer åbning fra telefonen ved garagen fortsat over Bluetooth."
+          "question": "Skal der være internet i garagen?",
+          "answer": "Nej*. Når du åbner med telefonen ved garagen, foregår det via Bluetooth, uden SIM-kort og uden router.",
+          "note": "* Hvis du vil administrere på afstand fra WIFIGATE Manager-dashboardet, skal controlleren forbindes til WiFi. Selv da åbner du stadig med telefonen ved garagen via Bluetooth."
         },
         {
-          "question": "Er der et månedligt gebyr?",
-          "answer": "Nej*. Du betaler én gang for enheden, og du kan åbne fra telefonen uden abonnement og uden faste betalinger.",
-          "note": "* Fjernadministration via WIFIGATE Manager er en separat tjeneste."
+          "question": "Er der en månedlig betaling?",
+          "answer": "Nej*. Du betaler én gang for enheden og kan åbne med telefonen uden abonnement og uden faste betalinger.",
+          "note": "* Administration på afstand med WIFIGATE Manager er en separat tjeneste."
         }
       ]
     },
     "private-homes": {
       "label": "Private hjem",
-      "title": "Dit hjem er ikke et offentligt sted",
-      "heroLead": "Dørkoden, du gav et bud, en tekniker eller en gæst, bliver hos dem længe efter besøget, og den går videre, uden at du ved det. Giv alle en personlig, tidsbegrænset adgangsrettighed, og mindsk risikoen for uautoriseret adgang og tyveri.",
+      "title": "Smart adgang til private hjem",
+      "heroLead": "Du kommer hjem, og porten åbner automatisk, mens telefonen bliver i lommen. Gæster og bude får et link med vejbeskrivelse og midlertidig adgang, så du ikke behøver at dele dørkoden ved hvert besøg.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Dørkoden går fra hånd til hånd",
-          "text": "Koden går til bude, teknikere og gæster og derfra videre, uden at du ved det. Og efter nok år afslører de fire slidte taster på tastaturet helt af sig selv, hvilke cifre den består af."
+          "icon": "handsfree",
+          "title": "Porten åbner, når du kommer hjem",
+          "text": "Med Auto Open åbner porten automatisk, mens telefonen bliver i lommen."
         },
         {
-          "icon": "clock",
-          "title": "Adgang, der slutter af sig selv, mindsker risikoen",
-          "text": "Et bud, der skal bruge fem minutter, får fem minutter. Når rettigheden udløber af sig selv, er der ingen vej ind for dem, der ikke længere skal ind, og det er netop det, der mindsker uautoriseret adgang og risikoen for tyveri."
+          "icon": "invite",
+          "title": "Midlertidigt adgangslink til gæster og bude",
+          "text": "Med ét tryk sender du et link med vejbeskrivelse og adgang i det tidsrum, du har valgt."
         },
         {
           "icon": "roster",
-          "title": "En liste i stedet for gætteri",
-          "text": "En fælles kode har ingen liste over, hvem der har den. I stedet får du en liste, hvor hver rettighed har et navn, så det til enhver tid er klart, hvem der kan komme ind i huset."
+          "title": "Personlig adgang til hver enkelt",
+          "text": "Familien og faste servicefolk får deres egen adgang. I appen ser du, hvem der har adgang, og du kan fjerne den efter behov."
         }
       ],
-      "paragraph": "I private hjem kan tastaturer, nøgler og fjernbetjeninger blive svage punkter. Med tiden kan der komme slid eller spor på tastaturets knapper, fjernbetjeninger kan blive væk eller overdrages, og faste koder kan blive delt med bude, servicefolk eller gæster og blive hos dem bagefter. WIFIGATE gør det muligt at styre indgangen fra telefonen, dele midlertidig gæsteadgang uden at afsløre en fast kode og nemt fjerne rettigheder uden at skifte låse, koder eller fjernbetjeninger.",
+      "paragraph": "I private hjem kan kodetastaturer, nøgler og fjernbetjeninger blive et svagt punkt. Med tiden bliver tasterne slidte eller får mærker, og fjernbetjeninger kan blive væk eller gå fra hånd til hånd. Nogle gange får bude, servicefolk eller gæster koden og har den stadig, når de ikke længere har brug for den. Med WIFIGATE styrer du indgangen fra telefonen, deler midlertidig gæsteadgang uden at afsløre en fast kode og fjerner nemt en adgang igen uden at skifte låse, koder eller fjernbetjeninger.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Midlertidig rettighed. Til bud, gæster og servicefolk.",
-          "text": "Send en tidsbegrænset invitation, der kun virker i det tidsrum, du vælger, uden at afsløre en fast kode.",
+          "title": "Midlertidig adgang. Til bude, gæster og servicefolk.",
+          "text": "Send gæsten et link med oplysninger om stedet og midlertidig adgang til at åbne, uden at dele dørkoden.",
           "tags": [
             "Bude",
             "Gæster",
@@ -637,43 +648,43 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Mindre risiko ved koder og fjernbetjeninger, der skifter hænder.",
-          "text": "Alle har en personlig rettighed på telefonen, så du ikke behøver at give bude og gæster en fast kode eller en fjernbetjening.",
+          "title": "Mindre risiko ved koder og fjernbetjeninger, der går fra hånd til hånd.",
+          "text": "Alle har deres egen adgang på telefonen, så du ikke behøver at give bude og gæster en fast kode eller en fjernbetjening.",
           "tags": [
-            "Personlig rettighed",
-            "Ingen fast kode"
+            "Personlig adgang",
+            "Midlertidig adgang"
           ]
         },
         {
           "icon": "user-minus",
-          "title": "Fjern en rettighed. På et øjeblik, fra telefonen.",
-          "text": "Når nogen ikke længere skal ind, fjerner du vedkommendes adgang med det samme, uden at skifte låse, koder eller fjernbetjeninger.",
+          "title": "Fjern adgang efter behov",
+          "text": "Du kan når som helst fjerne en adgang i appen, for eksempel når du skifter rengøringshjælp eller servicefirma. Du behøver ikke at skifte låse, koder eller fjernbetjeninger.",
           "tags": [
-            "Øjeblikkelig fjernelse",
-            "Intet låseskift"
+            "Fjernes i appen",
+            "Ingen låse at skifte"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Mere privatliv. Mere kontrol.",
-          "text": "Til forskel fra en fælles kode har hver rettighed et navn, så det til enhver tid er klart, hvem der kan komme ind i hjemmet.",
+          "title": "En opdateret adgangsliste",
+          "text": "I appen ser du alle aktive adgangsrettigheder, både familiens og servicefolkenes.",
           "tags": [
-            "Rettighedsliste",
-            "Navngivne rettigheder"
+            "Adgangsliste",
+            "Navn på hver adgang"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Mindre afhængighed af tastatur, nøgler og fjernbetjeninger.",
-          "text": "Styr indgangen fra telefonen i stedet for at forlade dig på et kodetastatur, nøgler og fjernbetjeninger.",
+          "title": "Åbn direkte fra telefonen.",
+          "text": "Du styrer indgangen fra appen på telefonen, uden kodetastatur, nøgler eller fjernbetjeninger.",
           "tags": [
             "Styring fra telefonen"
           ]
         },
         {
           "icon": "users",
-          "title": "Hele familien. Nem at styre.",
-          "text": "Tilføj familiemedlemmer og faste brugere i appen, og hver enkelt har en personlig adgangsrettighed.",
+          "title": "Hele familien. Nem at administrere.",
+          "text": "Tilføj familie og faste brugere i appen, hver med deres egen personlige adgang.",
           "tags": [
             "Familiemedlemmer",
             "Faste brugere"
@@ -681,8 +692,8 @@ export default {
         },
         {
           "icon": "gate",
-          "title": "Fra porten til garagen.",
-          "text": "WIFIGATE passer til porte, indgangsdøre, parkering og garageporte i et privat hjem, og det hele åbnes fra én app.",
+          "title": "Alle hjemmets indgange i én app",
+          "text": "WIFIGATE passer til porte, hoveddøre, parkering og garageporte i private hjem, og du åbner det hele fra én app.",
           "tags": [
             "Porte",
             "Døre",
@@ -691,59 +702,67 @@ export default {
         },
         {
           "icon": "home",
-          "title": "Daglig adgang. Mere bekvem.",
-          "text": "Åbn med telefonen i lommen, hver gang du går hjemmefra og kommer hjem, uden en kode at huske eller en fjernbetjening at lede efter."
+          "title": "Du kommer hjem, og porten åbner.",
+          "text": "Med Auto Open åbner porten automatisk, når du ankommer.",
+          "tags": [
+            "Automatisk åbning"
+          ]
         }
       ],
-      "seoTitle": "Smart adgang til private hjem uden delt tastaturkode | WIFIGATE",
-      "seoDescription": "WIFIGATE hjælper private hjem med at styre adgang fra telefonen, dele midlertidige rettigheder med gæster og bude og reducere afhængigheden af tastaturer, nøgler og fjernbetjeninger.",
-      "imageAlt": "Kvinde åbner indgangsporten til et privat hjem med telefonen i stedet for tastaturet",
+      "seoTitle": "Smart adgang til hjemmet uden fælles dørkode | WIFIGATE",
+      "seoDescription": "Med WIFIGATE styrer du adgangen til hjemmet fra telefonen, deler midlertidig adgang med gæster og bude og bruger færre koder, nøgler og fjernbetjeninger.",
+      "imageAlt": "Kvinde åbner porten til et privat hjem med telefonen i stedet for at bruge kodetastaturet",
       "faq": [
         {
-          "question": "Hvorfor er WIFIGATE mere sikkert end en tastaturkode?",
-          "answer": "Hver person får sin egen rettighed på telefonen, så der er ingen fast kode, der slider mærker i tasterne eller spreder sig til bude og gæster, og enhver rettighed kan fjernes med det samme."
+          "question": "Jeg har allerede en dørtelefon. Skal den fjernes?",
+          "answer": "Du kan slutte WIFIGATE til din eksisterende dørtelefon, hvis et kompatibilitetstjek viser, at den passer. Vi anbefaler, at du beholder dørtelefonen, så besøgende stadig kan ringe på, og du kan tale med dem. Du åbner med et tryk på telefonen, og ved kompatible indgange kan du slå Auto Open til, så døren eller porten åbner automatisk, når du kommer hjem."
         },
         {
-          "question": "Kan jeg give et bud eller en gæst engangsadgang?",
-          "answer": "Ja. Send en tidsbegrænset invitation, der kun virker i det tidsrum, du vælger, uden at afsløre en fast kode."
+          "question": "Hvad får gæsten i invitationslinket?",
+          "answer": "I ét link får gæsten oplysninger om stedet, genveje til navigation med Waze eller Google Maps og midlertidig adgang til at åbne indgangen."
         },
         {
-          "question": "Hvad kan WIFIGATE åbne i et privat hjem?",
-          "answer": "Porte, indgangsdøre, parkering og garageporte ved hjemmet, alt sammen fra én app."
+          "question": "Min telefon er løbet tør for strøm. Hvordan kommer jeg ind?",
+          "answer": "Hvis døren eller porten har en mekanisk lås, åbner du med nøglen som normalt."
         },
         {
-          "question": "Hvordan fjerner jeg en persons adgang?",
-          "answer": "Fra din telefon, på et øjeblik. Der er ingen låse, koder eller fjernbetjeninger at udskifte."
+          "question": "Kan porten stå åben på faste tidspunkter, for eksempel ved særlige arrangementer?",
+          "answer": "Ja. I appen bestemmer du på forhånd, hvornår porten skal stå åben. Controlleren følger tidsplanen, også når telefonen ikke er i nærheden af porten."
+        },
+        {
+          "question": "Skal jeg betale et månedligt abonnement, når jeg bruger WIFIGATE derhjemme?",
+          "answer": "Nej*. Der er intet abonnementsgebyr, når du bruger appen derhjemme. Du betaler én gang for controlleren og aftaler leveringen med vores team.",
+          "note": "* Du kan tilføje WIFIGATE Manager mod månedlig betaling, så du kan åbne på afstand og administrere indgangen i browseren."
         }
       ]
     },
     "residential-buildings": {
       "label": "Boligejendomme",
-      "title": "En boligejendom er ikke et offentligt sted",
-      "heroLead": "En fast kode, der går videre mellem bude, gæster og servicefolk, kan havne i de forkerte hænder. Giv hver person en personlig, tidsbegrænset adgangsrettighed, og skær ned på uautoriserede adgange og risikoen for tyveri.",
+      "title": "Smart adgang til boligejendomme",
+      "heroLead": "Beboerne kommer automatisk ind i ejendommen med telefonen i lommen. Med ét tryk sender du gæsterne et link med vejbeskrivelse og midlertidig adgang. Så er der ingen grund til at dele en fast dørkode, der kan gå videre til andre, også efter at besøget er slut.",
       "highlights": [
         {
           "icon": "roster",
-          "title": "Vid hvem der har adgang, til enhver tid",
-          "text": "En fælles kode har ingen liste over, hvem der har den. Man kan ikke se, hvem der har den, hvem der har givet den videre, eller hvornår. I stedet får du en opdateret liste, hvor hver rettighed har et navn, så du altid har overblik over, hvem der kan komme ind i bygningen."
+          "title": "Altid overblik over, hvem der har adgang",
+          "text": "En fælles dørkode kan gå videre, uden at du ved det. På adgangslisten kan du altid se, hvem der kan komme ind i ejendommen."
         },
         {
           "icon": "invite",
-          "title": "Ankomstinstruktioner med ét tryk",
-          "text": "Adresse, etage, lejlighed, portkode og kode til opgangen. Den samme remse gentager du for hver gæst, hvert bud og hver håndværker. Med WIFIGATE samles det hele i ét tryk, og den besøgende finder selv vej til døren."
+          "title": "Vejbeskrivelse med ét tryk",
+          "text": "Gæster, bude og håndværkere får vejbeskrivelse og midlertidig adgang i ét link og finder selv hele vejen til døren."
         },
         {
           "icon": "handsfree",
-          "title": "Adgang uden at bruge hænderne",
-          "text": "Automatisk åbning (Auto Open) genkender, at du er ankommet, og åbner porten eller døren for dig. Ingen leden efter nøgler og ingen telefon op af lommen, heller ikke når du har hænderne fulde af indkøbsposer, barnevogn eller børn."
+          "title": "Håndfri adgang",
+          "text": "Med Auto Open åbner porten eller døren, når du ankommer, også når telefonen er i lommen, og du har hænderne fulde."
         }
       ],
-      "paragraph": "I en boligejendom slutter adgangen ikke ved hoveddøren: Der er en port, en indkørsel til parkering, døre til depotrum og nogle gange en sidedør. Og det involverer ikke kun beboerne, men også skiftende lejere, bestyrelsen eller administrationsselskabet, rengøring, vedligehold og faste leverandører. Når alt det kører på én kode og et par fjernbetjeninger, kræver hver lille ændring, en beboer der flytter, en mistet fjernbetjening eller en ny leverandør, at koden skiftes og alle informeres igen. WIFIGATE erstatter den metode med organiseret adgangsstyring på ejendomsniveau.",
+      "paragraph": "I en boligejendom handler adgang om mere end opgangsdøren. Der er en port, en indkørsel til parkeringskælderen, døre til depotrum og nogle gange også en sidedør. Og det er ikke kun beboerne, der skal ind, men også skiftende lejere, bestyrelsen eller administrationsselskabet, rengøring, vedligehold og faste leverandører. Når det hele kører på én kode og et par fjernbetjeninger, kræver selv en lille ændring, at koden bliver skiftet, og at alle får besked igen, hvad enten en beboer er flyttet, en fjernbetjening er blevet væk, eller der er kommet en ny leverandør. WIFIGATE erstatter det med velordnet adgangsstyring for hele ejendommen.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Personlig rettighed. Til hver beboer.",
-          "text": "I stedet for én kode, som alle kender og giver videre, har hver beboer sin egen rettighed.",
+          "title": "Personlig adgang. Til hver beboer.",
+          "text": "I stedet for én kode, som alle kender og giver videre, har hver beboer sin egen adgang.",
           "tags": [
             "Ingen fælles kode"
           ],
@@ -762,24 +781,24 @@ export default {
               },
               {
                 "name": "Camilla Poulsen",
-                "badge": "Bestyrelse"
+                "badge": "Bestyrelsen"
               }
             ]
           }
         },
         {
           "icon": "user-plus",
-          "title": "Beboerne skifter. Kontrollen bliver.",
-          "text": "Tilføj og fjern beboere uden at skifte ejendommens kode og uden at informere alle igen.",
+          "title": "Beboere kommer og går. Du bevarer kontrollen.",
+          "text": "Tilføj og fjern beboere uden at skifte ejendommens kode og uden at give alle besked igen.",
           "tags": [
-            "Nye beboere",
-            "Tilbagekaldelse af rettigheder"
+            "Tilføj beboer",
+            "Fjern adgang"
           ]
         },
         {
           "icon": "wrench",
-          "title": "Separate rettigheder til servicefolk",
-          "text": "Rengøringspersonale, vedligeholdelsesfolk og faste leverandører får deres egen rettighed i stedet for ejendommens kode.",
+          "title": "Separat adgang til servicefolk",
+          "text": "Vedligehold, rengøring og faste leverandører får deres egen adgang og ikke ejendommens kode.",
           "tags": [
             "Rengøring",
             "Vedligehold",
@@ -788,123 +807,125 @@ export default {
         },
         {
           "icon": "building",
-          "title": "Ikke kun hoveddøren",
-          "text": "WIFIGATE passer til hoveddøren, ejendommens port og indkørslen til parkeringen, og hver beboer åbner dem fra telefonen med sin egen rettighed.",
+          "title": "Ikke kun opgangsdøren",
+          "text": "Passer til opgangsdøren, ejendommens port og indkørslen til parkeringskælderen. Hver beboer åbner dem med telefonen og sin egen adgang.",
           "tags": [
-            "Hoveddør",
+            "Opgangsdør",
             "Port",
-            "Parkering"
+            "Parkeringskælder"
           ]
         },
         {
           "icon": "key-off",
           "title": "Færre koder. Færre fjernbetjeninger.",
-          "text": "Åbn bygningens indgang fra din telefon uden et tastatur eller en nøgle. Dine eksisterende fjernbetjeninger fortsætter med at fungere.",
+          "text": "Beboerne åbner indgangen til ejendommen med telefonen, uden at taste en kode eller finde nøglen frem. På modeller, der understøtter fjernbetjening, kan du også bruge eksisterende fjernbetjeninger efter et kompatibilitetstjek.",
           "tags": [
-            "Åbning fra telefonen",
-            "Fjernbetjeninger virker fortsat"
+            "Åbn med telefonen",
+            "Til kompatible fjernbetjeninger"
           ]
         },
         {
           "icon": "history",
-          "title": "Mere gennemsigtighed for bestyrelsen",
-          "text": "Bestyrelsen eller administrationsselskabet kan i adgangshistorikken se, hvem der åbnede og hvornår.",
+          "title": "Se, hvem der åbnede, og hvornår",
+          "text": "I adgangshistorikken kan bestyrelsen eller administrationsselskabet se, hvem der åbnede, og hvornår.",
           "tags": [
-            "Seneste adgange",
+            "Tilgængelig historik",
             "Administrationsselskab"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Administrer adgang fra hvor som helst",
-          "text": "Med WIFIGATE Manager kan du bruge appen eller web-dashboardet til at tilføje en beboer, tilbagekalde adgang eller tjekke adgangshistorikken uden at besøge bygningen.",
+          "title": "Administrer, uanset hvor du er*",
+          "text": "Du tilføjer beboere og fjerner adgang i appen. Når adgangshistorikken er slået til, kan du se, hvem der åbnede, og hvornår.",
           "tags": [
             "Fra appen",
-            "Fra web-dashboardet"
-          ]
+            "Fra WIFIGATE Manager-dashboardet*"
+          ],
+          "note": "* Med WIFIGATE Manager og en controller, der er forbundet til WiFi, kan du styre adgangen og se adgangshistorikken, uanset hvor du er, via dashboardet på hjemmesiden."
         },
         {
           "icon": "home",
-          "title": "Ny beboer? Adgangen er klar.",
-          "text": "Nye lejere får adgang fra indflytningsdagen, uden at en nøgleoverdragelse skal koordineres.",
+          "title": "Nem adgang for nye beboere",
+          "text": "Du inviterer nye beboere via appen, og de kan åbne indgangen med telefonen allerede på indflytningsdagen.",
           "tags": [
-            "Fra første dag"
+            "Inviter beboere"
           ]
         }
       ],
       "seoTitle": "Adgangskontrol til boligejendomme | WIFIGATE",
-      "seoDescription": "WIFIGATE giver smart adgangsstyring til boligejendomme med åbning fra telefonen, midlertidige gæsterettigheder, mindre afhængighed af kodetastaturer og bedre gennemsigtighed.",
+      "seoDescription": "WIFIGATE giver boligejendomme smart adgangsstyring: åbning med telefonen, midlertidig gæsteadgang, mindre brug af kodetastaturer og bedre overblik.",
       "imageAlt": "Beboer åbner indgangen til en boligejendom med telefonen",
       "faq": [
         {
           "question": "Hvordan kommer beboerne ind i ejendommen med WIFIGATE?",
-          "answer": "Beboerne åbner hoveddøren, porten eller indkørslen til parkeringen fra telefonen med deres egen rettighed."
+          "answer": "Beboerne åbner opgangsdøren, porten eller indkørslen til parkeringen med telefonen, hver med sin egen adgang."
         },
         {
           "question": "Hvordan kommer gæster og bude ind?",
-          "answer": "En beboer sender en tidsbegrænset gæsteinvitation med ankomstoplysningerne med ét tryk, uden at afsløre en fast kode."
+          "answer": "En beboer sender med ét tryk en tidsbegrænset gæsteinvitation med vejbeskrivelse, uden at afsløre en fast kode."
         },
         {
-          "question": "Hvor længe er en gæstinvitation gyldig?",
-          "answer": "En hurtiginvitation til et bud kan være gyldig i 15 minutter til 24 timer og udløber automatisk."
+          "question": "Hvor længe gælder en gæsteinvitation?",
+          "answer": "En hurtig gæsteinvitation til et bud kan gælde i alt fra 15 minutter til 24 timer, alt efter hvad du vælger, og den udløber af sig selv."
         },
         {
           "question": "Kan bestyrelsen se, hvem der har adgang?",
-          "answer": "Ja. Ejendommens bestyrelse eller administrationsselskabet kan se og administrere en opdateret liste over bygningsadgangstilladelser. Hver tilladelse har et navn."
+          "answer": "Ja. Bestyrelsen eller administrationsselskabet kan se og administrere en opdateret liste over alle, der har adgang til ejendommen, og der er navn på hver adgang."
         },
         {
-          "question": "Kan jeg se, hvem der kom ind i bygningen?",
-          "answer": "Ja. Adgangshistorikken viser ejendommens bestyrelse eller administrationsselskabet, hvem der åbnede indgangen og hvornår."
+          "question": "Kan jeg se, hvem der er kommet ind i ejendommen?",
+          "answer": "Ja. I adgangshistorikken kan bestyrelsen eller administrationsselskabet se, hvem der åbnede, og hvornår."
         },
         {
-          "question": "Erstatter WIFIGATE den fælles adgangskode?",
-          "answer": "Det fjerner behovet for at dele én kode: hver beboer har en personlig rettighed, og gæster får midlertidig adgang i stedet for ejendommens kode."
+          "question": "Kan den eksisterende dørtelefon blive siddende?",
+          "answer": "Ja. Vi anbefaler, at du installerer WIFIGATE parallelt med den eksisterende dørtelefon og fortsætter med at bruge den. WIFIGATE kan også installeres ved en indgang uden dørtelefon. Hver beboer har personlig adgang, og gæster kan få sendt midlertidig adgang, uden at nogen deler ejendommens kode."
         },
         {
-          "question": "Vil de eksisterende fjernbetjeninger stadig fungere?",
-          "answer": "Ja. Du kan åbne indgangen fra din telefon og fortsætte med at bruge de eksisterende fjernbetjeninger som normalt."
+          "question": "Kan de eksisterende fjernbetjeninger bruges?",
+          "answer": "På modeller, der understøtter fjernbetjening, kan du bruge de eksisterende, hvis de er kompatible med systemet. Det afhænger blandt andet af fjernbetjeningens frekvens."
         },
         {
-          "question": "Hvad sker der, når en beboer flytter eller en ny beboer flytter ind?",
-          "answer": "Frakald den tidligere beboers adgang med ét tryk og giv den nye beboer adgang på indflytningsdagen. Der er ingen grund til at ændre koden eller samle fjernbetjeninger og nøgler."
+          "question": "Hvad sker der, når en beboer flytter ud, eller en ny flytter ind?",
+          "answer": "Når en beboer flytter ud, fjerner du beboerens adgang i appen. Den nye beboer får personlig adgang og kan åbne indgangen med telefonen allerede på indflytningsdagen."
         },
         {
-          "question": "Har indgangen brug for internetforbindelse?",
-          "answer": "Nej*. Når du åbner fra telefonen ved indgangen, sker det via Bluetooth og uafhængigt af internettet. Det gælder også, når controlleren er forbundet til Wi‑Fi: Åbning fra telefonen ved indgangen fungerer fortsat via Bluetooth."
+          "question": "Skal der være internet ved indgangen til ejendommen?",
+          "answer": "Nej*. Når du åbner med telefonen ved indgangen, foregår det via Bluetooth og er ikke afhængigt af internettet. Det gælder også, når controlleren er forbundet til WiFi: Du åbner stadig med telefonen ved indgangen via Bluetooth.",
+          "note": "* Hvis du vil administrere ejendommen på afstand fra WIFIGATE Manager-dashboardet, skal controlleren ved indgangen forbindes til WiFi."
         },
         {
-          "question": "Er automatisk åbning (Auto Open) tilgængelig for alle beboere?",
-          "answer": "Ejendommens bestyrelse, administrationsselskabet eller admins beslutter, hvilke beboere der får Auto Open. Beboere med denne tilladelse kan komme ind med deres telefon stadig i lommen."
+          "question": "Kan alle beboere få automatisk åbning (Auto Open)?",
+          "answer": "Bestyrelsen, administrationsselskabet eller administratorerne bestemmer, hvilke beboere der får automatisk åbning. De kommer ind uden at tage telefonen op af lommen."
         }
       ]
     },
     "office-buildings": {
       "label": "Kontorbygninger",
-      "title": "Vejen ind på kontoret skal ikke gå gennem receptionen",
-      "heroLead": "Besøgende, jobkandidater og leverandører venter på, at nogen kommer ned og lukker op, og medarbejdere får adgangskort eller nøgler, der skal samles ind, når de stopper. Giv alle en personlig rettighed: fast for medarbejdere og tidsbegrænset for alle andre.",
+      "title": "Smart adgang til kontorbygninger",
+      "heroLead": "Medarbejderne åbner indgangsdøren eller porten til parkeringskælderen med telefonen, hver med sin egen adgang. Besøgende, jobkandidater og leverandører får på forhånd et link med vejbeskrivelse og midlertidig adgang, så de kan komme ind uden at vente på at blive lukket ind af receptionen.",
       "highlights": [
         {
           "icon": "users",
-          "title": "Nogen starter, nogen stopper",
-          "text": "Onboarding og offboarding udfører én handling på en liste, ikke en runde med udstedelse af badges, indsamling af badges og ændring af låse. Adgang gives og fjernes i appen."
+          "title": "Ny medarbejder? Eller en, der stopper?",
+          "text": "Du tilføjer eller fjerner medarbejderen på listen i appen med en enkelt handling. Der er intet adgangskort, der skal udstedes og samles ind igen, og ingen lås, der skal skiftes."
         },
         {
           "icon": "invite",
-          "title": "Inviter en jobkandidat med ét tryk",
-          "text": "Send en jobkandidat en invitation til jobsamtale, der giver en verificeret og sikker åbningsrettighed, komplet med vejbeskrivelse og detaljer."
+          "title": "Jobkandidater, leverandører og gæster med ét tryk",
+          "text": "Send dem på forhånd en invitation med vejbeskrivelse og praktiske oplysninger, sammen med en verificeret og sikker adgang, der gælder under besøget."
         },
         {
           "icon": "history",
-          "title": "En adgangslog til driften",
-          "text": "Hver åbning har et navn og et tidspunkt, så du bagefter kan tjekke, hvem der kom ind på en etage, i et lagerrum eller i parkeringskælderen, uden at rekonstruere det efter hukommelsen."
+          "title": "En adgangslog til drift og kontrol",
+          "text": "Hver åbning registreres med brugerens navn, dato og klokkeslæt. Så kan du altid tjekke, hvem der er gået ind på etagen, på lageret eller i parkeringskælderen."
         }
       ],
-      "paragraph": "Kontorbygninger skal give nem adgang for medarbejdere, besøgende, leverandører og driftsteams uden at skabe unødig belastning i receptionen og uden manuel styring af nøgler eller kort. WIFIGATE giver faste rettigheder til medarbejdere og midlertidige rettigheder til besøgende, adgangsstyring fra telefonen og en organiseret måde at styre indgange på i et moderne erhvervsmiljø.",
+      "paragraph": "I en kontorbygning skal medarbejdere, besøgende, leverandører og driftsfolk nemt kunne komme ind, uden at receptionen bliver overbelastet, og uden at nogen manuelt skal holde styr på nøgler og kort. Med WIFIGATE giver du medarbejderne fast adgang og de besøgende midlertidig adgang. Du styrer adgangen fra telefonen på en måde, der passer til en moderne og velordnet arbejdsplads.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Fast rettighed. Til hver medarbejder.",
-          "text": "Medarbejdere og teams får personlig, permanent adgang på deres telefon.",
+          "title": "Fast adgang. Til hver medarbejder.",
+          "text": "Medarbejdere og teams får personlig, fast adgang på telefonen.",
           "visual": {
             "type": "roster",
             "heading": "Kontorteamet",
@@ -912,15 +933,15 @@ export default {
             "rows": [
               {
                 "name": "Louise Kristensen",
-                "badge": "Fast rettighed"
+                "badge": "Fast adgang"
               },
               {
                 "name": "Rasmus Madsen",
-                "badge": "Fast rettighed"
+                "badge": "Fast adgang"
               },
               {
                 "name": "Ida Christensen",
-                "badge": "Fast rettighed"
+                "badge": "Fast adgang"
               }
             ]
           }
@@ -928,7 +949,7 @@ export default {
         {
           "icon": "send",
           "title": "Tidsbegrænset adgang. Til alle andre.",
-          "text": "Besøgende får en tidsbegrænset invitation allerede før de ankommer, og den kan også indeholde en vejbeskrivelse.",
+          "text": "Besøgende får en tidsbegrænset invitation, allerede inden de ankommer, og den kan også indeholde en vejbeskrivelse.",
           "tags": [
             "Jobkandidater",
             "Leverandører",
@@ -937,8 +958,8 @@ export default {
         },
         {
           "icon": "door-open",
-          "title": "Mindre belastning på reception og drift",
-          "text": "Besøgende går ind med telefonen uden at vente på, at nogen kommer ned og lukker op, og receptionen skal håndtere færre ankomster.",
+          "title": "En nem ankomst for besøgende",
+          "text": "Besøgende får adresse og vejbeskrivelse på forhånd og navigerer med Waze eller Google Maps med ét tryk. Når de kommer frem, åbner de døren med telefonen uden at vente. Receptionen og driftsteamet kan passe det daglige arbejde.",
           "tags": [
             "Receptionen",
             "Driftsteamet"
@@ -947,17 +968,17 @@ export default {
         {
           "icon": "building",
           "title": "Fra indgangsdøren til parkeringskælderen",
-          "text": "WIFIGATE passer til indgangsdøre, etager, rum og indkørsler til parkering, og det hele åbnes fra telefonen.",
+          "text": "Én løsning til alle bygningens adgangspunkter: indgangsdøre, lokaler og indkørsler til parkeringskælderen. Det hele åbnes med telefonen.",
           "tags": [
             "Indgangsdøre",
-            "Etager og rum",
+            "Etager og lokaler",
             "Parkeringskælder"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Brugere og rettigheder. Alt i orden.",
-          "text": "Onboarding og offboarding udfører én handling på listen, og når nogen forlader, fjerner du deres adgang i appen.",
+          "title": "Administrer brugere og adgang ét sted",
+          "text": "Sæt nye medarbejdere på listen den første dag, og fjern deres adgang den dag, de stopper. Alt foregår i appen, og det er altid tydeligt, hvem der har adgang.",
           "tags": [
             "Nyansættelse",
             "Fratrædelse"
@@ -965,82 +986,98 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Færre adgangskort, nøgler og koder",
-          "text": "Færre adgangskort at udstede og færre nøgler at samle ind ved fratrædelse, fordi hver medarbejder går ind med sin egen telefon.",
+          "title": "Telefonen erstatter adgangskort, nøgle og kode",
+          "text": "Hver medarbejder kommer ind med sin egen telefon. Derfor er der ingen adgangskort at udstede, ingen nøgler at kopiere og ingen koder, der skal skiftes, når de slipper ud. Mindre udstyr at holde styr på og færre sikkerhedshuller.",
           "tags": [
-            "Adgang med telefonen"
+            "Ind med telefonen"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Et moderne og praktisk indtryk af bygningen",
-          "text": "Medarbejdere og besøgende går ind med telefonen på en måde, der passer til et moderne, rent og velordnet erhvervsmiljø.",
+          "title": "Skjult installation uden ændringer i bygningen",
+          "text": "Controlleren installeres ude af syne og sluttes til det eksisterende adgangssystem. Døre, lobby og facade forbliver, som de er. Den eneste forskel er, at der nu også kan åbnes med telefonen.",
           "tags": [
-            "Medarbejdere",
-            "Besøgende"
+            "Skjult installation",
+            "Ingen ændringer i bygningen"
           ]
         },
         {
           "icon": "history",
-          "title": "Hver åbning har et navn og et tidspunkt",
-          "text": "Du kan bagefter tjekke, hvem der kom ind på en etage, i lagerrummet eller i parkeringskælderen, af hensyn til kontrol og gennemsigtighed.",
+          "title": "Hver eneste åbning bliver registreret",
+          "text": "Hver åbning gemmes med brugerens navn, dato og klokkeslæt. Så kan du når som helst tjekke, hvem der er gået ind på etagen, på lageret eller i parkeringskælderen, og bevare kontrol og overblik.",
           "tags": [
-            "Seneste adgange",
+            "De seneste åbninger",
             "Hvem og hvornår"
           ]
         }
       ],
       "seoTitle": "Adgangskontrol til kontorbygninger | WIFIGATE",
-      "seoDescription": "WIFIGATE hjælper kontorbygninger med at styre adgang for medarbejdere, besøgende og leverandører via telefonen med midlertidige og faste rettigheder.",
-      "imageAlt": "Medarbejder åbner en glasdør i et moderne kontor med telefonen",
+      "seoDescription": "Med WIFIGATE styrer kontorbygninger adgangen for medarbejdere, besøgende og leverandører via telefonen. Midlertidig og fast adgang, moderne administration.",
+      "imageAlt": "Medarbejder åbner en glasdør på et moderne kontor med telefonen",
       "faq": [
         {
-          "question": "Hvordan får medarbejdere adgang til kontoret?",
-          "answer": "Medarbejdere modtager en fast rettighed på telefonen, og den fjernes på et øjeblik, når nogen stopper."
+          "question": "Hvordan får medarbejderne adgang til kontoret?",
+          "answer": "Administratoren tilføjer medarbejderen i WIFIGATE-appen og sender en personlig adgang. Medarbejderen åbner indgangen med sin egen telefon, og adgangen gemmes kun på den telefon."
         },
         {
-          "question": "Hvordan kommer besøgende ind uden at vente i receptionen?",
-          "answer": "Besøgende modtager midlertidig adgang, før de ankommer, så de går ind med telefonen, og receptionen skal håndtere færre ankomster."
+          "question": "Hvordan fjerner jeg adgangen for en medarbejder, der stopper?",
+          "answer": "Du fjerner medarbejderen i appen, og så er adgangen væk. Der er intet adgangskort at samle ind og ingen kode eller lås at skifte."
         },
         {
-          "question": "Hvad kan WIFIGATE styre i en kontorbygning?",
-          "answer": "Indgangsdøre, etager, rum og indkørsler til parkering."
+          "question": "Hvordan kommer besøgende og leverandører ind uden at vente i receptionen?",
+          "answer": "Du sender dem på forhånd en invitation med oplysninger om stedet, genveje til navigation med Waze eller Google Maps og midlertidig adgang til besøgstidspunktet. Adgangen slutter af sig selv. For at åbne indgangen skal den besøgende installere WIFIGATE-appen."
         },
         {
-          "question": "Bliver indgange registreret?",
-          "answer": "Ja. Adgangshistorikken viser, hvem der åbnede og hvornår, til drift og gennemsigtighed."
+          "question": "Hvilke adgangspunkter i bygningen kan åbnes med WIFIGATE?",
+          "answer": "Indgangsdøre med en kompatibel elektrisk lås eller magnetlås, døre til etager og lokaler og indkørsler til parkeringskælderen. De åbnes alle fra samme app, og du bestemmer, hvilke indgange hver bruger har adgang til."
+        },
+        {
+          "question": "Skal jeg udskifte dørene eller det eksisterende adgangssystem?",
+          "answer": "Nej. Controlleren installeres skjult og sluttes til det eksisterende adgangssystem, hvis et kompatibilitetstjek viser, at det passer. Døre, låse og dørtelefon er fortsat i brug."
+        },
+        {
+          "question": "Skal der være internet ved indgangen til bygningen?",
+          "answer": "Nej. Telefonen opretter forbindelse direkte til controlleren via Bluetooth, så der skal hverken være mobildækning eller internet ved selve indgangen. Internet er kun nødvendigt for at modtage en invitation og logge ind i appen, og WiFi er kun nødvendigt for at administrere på afstand med WIFIGATE Manager."
+        },
+        {
+          "question": "Bliver det registreret, hvem der kommer ind?",
+          "answer": "Ja. Hver åbning registreres med brugerens navn, dato og klokkeslæt. Så kan du når som helst tjekke, hvem der kom ind, og hvornår, både til kontrol og i den daglige drift."
+        },
+        {
+          "question": "Er adgang med telefonen mere sikker end et adgangskort eller en kode?",
+          "answer": "Ja. En kode kan gives videre, og et adgangskort kan blive væk eller lånes ud. Med WIFIGATE er adgangen personlig og krypteret og gemmes kun på brugerens telefon. Skifter brugeren telefon, skal administratoren sende en ny invitation, og enhver adgang kan fjernes i appen."
         }
       ]
     },
     "entry-doors-magnetic-locks": {
-      "label": "Indgangsdøre og magnetlåse til virksomheder",
-      "title": "Adgangskoden til din virksomhed skal ikke gå fra hånd til hånd",
-      "heroLead": "En permanent kode givet til medarbejdere, leverandører og teknikere kan blive hos folk, der ikke længere behøver at komme ind. Giv medarbejderne personlig adgang og leverandører og teknikere en tidsbegrænset invitation gennem den elektriske eller magnetiske lås, der allerede er på din dør.",
+      "label": "Indgangsdøre og magnetlåse til erhverv",
+      "title": "Smart åbning af døre med elektrisk lås eller magnetlås",
+      "heroLead": "Åbn døre med en kompatibel elektrisk lås eller magnetlås fra telefonen. Medarbejderne får personlig adgang, og leverandører og teknikere får midlertidig adgang. Du kan fjerne en adgang uden at skifte virksomhedens dørkode.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Mindsk risikoen for uautoriseret adgang",
-          "text": "I stedet for en fælles kode, der kan havne i de forkerte hænder, har hver medarbejder, leverandør eller gæst en personlig åbningsrettighed, som du kan tilbagekalde når som helst. Adgangshistorikken viser, hvem der åbnede og hvornår, og hjælper med at mindske uautoriseret adgang og risikoen for tyveri."
+          "icon": "roster",
+          "title": "Adgang dør for dør",
+          "text": "Giv hele teamet adgang til indgangsdøren. Adgang til lageret eller udstyrsrummet giver du kun til de medarbejdere, der skal derind."
         },
         {
-          "icon": "clock",
-          "title": "Midlertidig adgang til leverandør eller tekniker",
-          "text": "En tekniker, der kommer for en dag, en sælger, der læsser varer af, en kurer, der har brug for fem minutter: hver får en invitation til deres eget tidsvindue. Ejeren behøver ikke at komme specielt ind eller tage et opkald for at åbne døren."
+          "icon": "handsfree",
+          "title": "Kom ind, også med fulde hænder",
+          "text": "Når du kommer til døren med kasser eller udstyr, låser Auto Open op, mens du stadig har telefonen i lommen. Virker på kompatible døre."
         },
         {
-          "icon": "phone",
-          "title": "Intet komplekst adgangskontrolsystem",
-          "text": "Intet styreskab, ingen administrationssoftware og ingen kortlæser at montere. Den eksisterende lås bliver siddende, og alt styres fra appen."
+          "icon": "invite",
+          "title": "Besøgende finder den rigtige dør",
+          "text": "En kunde, der kommer for første gang, får ét link med vejbeskrivelse til indgangen og adgang til at åbne den dør, invitationen gælder."
         }
       ],
-      "paragraph": "Små virksomheder, klinikker, studier, lagre og kontorer bruger ofte tastatur, nøgle eller en enkel magnetlås. Problemet opstår, når koden deles mellem medarbejdere, leverandører og gæster, eller når der skal gives midlertidig adgang uden at svække kontrollen. WIFIGATE gør det muligt at styre indgangsdøren fra telefonen, dele en midlertidig rettighed og reducere behovet for faste koder, fysiske nøgler eller manuel koordinering ved hver adgang.",
+      "paragraph": "Små virksomheder, klinikker, studioer, lagre og kontorer bruger nogle gange et kodetastatur, en nøgle eller en enkel magnetlås. Problemet opstår, når koden går rundt mellem medarbejdere, leverandører og gæster, eller når nogen skal have midlertidig adgang, uden at det går ud over sikkerheden. Med WIFIGATE styrer du indgangsdøren fra telefonen, deler midlertidig adgang og får mindre brug for faste koder, fysiske nøgler og aftaler, hver gang nogen skal ind.",
       "benefits": [
         {
           "icon": "shield-check",
-          "title": "Enkel rettighedsstyring. Og mere sikker.",
-          "text": "Hver medarbejder, leverandør eller gæst har en personlig rettighed, som du kan tilbagekalde når som helst, og adgangshistorikken viser, hvem der åbnede og hvornår.",
+          "title": "Enkel adgangsstyring. Og mere sikker.",
+          "text": "Hver medarbejder, leverandør og gæst har en personlig adgang, som du kan fjerne når som helst, og adgangshistorikken viser, hvem der åbnede, og hvornår.",
           "tags": [
-            "Kan altid tilbagekaldes",
+            "Fjern adgang når som helst",
             "Adgangshistorik"
           ],
           "visual": {
@@ -1060,7 +1097,7 @@ export default {
               },
               {
                 "time": "19:30",
-                "name": "Rengøringshold",
+                "name": "Rengøring",
                 "event": "Åbnet"
               }
             ]
@@ -1068,8 +1105,8 @@ export default {
         },
         {
           "icon": "calendar-clock",
-          "title": "Midlertidig adgang, der lukker af sig selv.",
-          "text": "Gæster, leverandører og servicefolk får en rettighed til deres eget tidsrum, uden at ejeren skal møde op specielt for at lukke op.",
+          "title": "Midlertidig adgang, der slutter af sig selv.",
+          "text": "Gæster, leverandører og servicefolk får midlertidig adgang, og vejbeskrivelsen følger med.",
           "tags": [
             "Leverandører",
             "Teknikere",
@@ -1078,8 +1115,8 @@ export default {
         },
         {
           "icon": "lock",
-          "title": "Låsen, der allerede sidder i døren. Nu åbner den fra telefonen.",
-          "text": "WIFIGATE passer til indgangsdøre med elektrisk lås eller magnetlås og åbner dem fra telefonen, mens den eksisterende lås bliver siddende.",
+          "title": "Behold låsen. Åbn med telefonen.",
+          "text": "WIFIGATE sluttes til en dør med en kompatibel elektrisk lås eller magnetlås. Låsen bliver siddende, og du åbner døren via appen.",
           "tags": [
             "Elektrisk lås",
             "Magnetlås"
@@ -1087,8 +1124,8 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Medarbejdere og ledere åbner fra telefonen.",
-          "text": "Hver medarbejder og leder åbner indgangsdøren fra appen med en personlig rettighed, så der er mindre behov for manuel koordinering ved hver adgang.",
+          "title": "Medarbejdere og ledere åbner med telefonen.",
+          "text": "Hver medarbejder og leder åbner indgangsdøren fra appen med sin egen adgang. Så er der mindre at aftale, hver gang nogen skal ind.",
           "tags": [
             "Medarbejdere",
             "Ledere"
@@ -1096,34 +1133,35 @@ export default {
         },
         {
           "icon": "user-check",
-          "title": "Færre koder, der går fra hånd til hånd.",
-          "text": "En kode, som alle har fået, kan blive hos folk, der ikke længere skal ind, og en personlig rettighed mindsker behovet for kodetastatur og fast kode.",
+          "title": "Dørkoden bliver hos dig.",
+          "text": "Medarbejdere og leverandører får personlig adgang på telefonen, uden at du deler dørkoden. Når nogen ikke længere skal ind, fjerner du deres adgang i appen.",
           "tags": [
-            "Kodetastatur",
-            "Fast kode"
+            "Dørkode",
+            "Personlig adgang"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Færre nøgler på nøgleringen.",
-          "text": "Døren åbnes fra telefonen, så færre fysiske nøgler går rundt mellem medarbejdere og ledere.",
+          "title": "Færre nøgler i nøglebundtet.",
+          "text": "Døren åbnes med telefonen, så færre fysiske nøgler går rundt mellem medarbejdere og ledere.",
           "tags": [
             "Fysiske nøgler"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Moderne adgang. Uden et komplekst system.",
-          "text": "Intet styreskab, ingen administrationssoftware og ingen kortlæser at montere, og alt styres fra appen.",
+          "title": "Moderne adgang. Uden et kompliceret system.",
+          "text": "Intet styreskab og ingen kortlæser ved døren. Du styrer adgangen fra appen, og hvis du også vil administrere på afstand fra computeren, tilføjer du WIFIGATE Manager*.",
           "tags": [
             "Intet styreskab",
             "Ingen kortlæser"
-          ]
+          ],
+          "note": "* WIFIGATE Manager er en separat tjeneste med månedlig betaling og kræver en controller, der er forbundet til WiFi."
         },
         {
           "icon": "briefcase",
-          "title": "Til små virksomheder, klinikker og kontorer.",
-          "text": "Små virksomheder, klinikker, studier og kontorer styrer indgangsdøren fra telefonen og deler en midlertidig rettighed efter behov.",
+          "title": "Til den lille virksomhed, klinikken og kontoret.",
+          "text": "Små virksomheder, klinikker, studioer og kontorer styrer indgangsdøren fra telefonen og deler midlertidig adgang efter behov.",
           "tags": [
             "Klinikker",
             "Kontorer",
@@ -1131,72 +1169,80 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Indgangsdøre og magnetlåse til virksomheder | WIFIGATE",
-      "seoDescription": "WIFIGATE giver smart åbning af indgangsdøre og magnetlåse til virksomheder med rettighedsstyring fra telefonen, midlertidig adgang og mindre afhængighed af tastaturer og nøgler.",
+      "seoTitle": "Indgangsdøre og magnetlåse til erhverv | WIFIGATE",
+      "seoDescription": "Smart åbning af virksomhedens indgangsdøre og magnetlåse med WIFIGATE: adgangsstyring fra telefonen, midlertidig adgang og færre kodetastaturer og nøgler.",
       "imageAlt": "Kunde åbner indgangsdøren til en lille virksomhed med telefonen",
       "faq": [
         {
-          "question": "Fungerer WIFIGATE med en magnetlås?",
-          "answer": "Ja. WIFIGATE passer til indgangsdøre med elektrisk lås eller magnetlås og åbner dem fra telefonen."
+          "question": "Hvad sker der med en dør med magnetlås, når jeg trykker på »Åbn« på telefonen?",
+          "answer": "På en kompatibel manuel dør frigiver kommandoen fra telefonen magnetlåsen. Derefter åbner du døren med hånden som normalt."
         },
         {
-          "question": "Kan jeg give en tekniker eller leverandør midlertidig adgang?",
-          "answer": "Ja. Del en midlertidig rettighed til besøget i stedet for at udlevere dørkoden."
+          "question": "Hvad er forskellen på en magnetlås og et elektrisk slutblik i dørkarmen?",
+          "answer": "En magnetlås holder døren lukket med magnetisk kraft. Et elektrisk slutblik, også kaldet Electric Strike, frigiver låsen i dørkarmen, så låsens falle kan glide ud, og døren kan åbnes."
         },
         {
-          "question": "Har jeg brug for et komplekst adgangskontrolsystem?",
-          "answer": "Nej. WIFIGATE er en enkel, moderne løsning til virksomheder, der ønsker adgang via telefonen uden et komplekst adgangskontrolsystem."
+          "question": "Hvor mange medarbejdere kan jeg tilføje til controlleren ved indgangsdøren?",
+          "answer": "WIFIGATE Work M-controlleren understøtter op til 990 brugere og op til 20 administratorer."
         },
         {
-          "question": "Hvilke virksomheder bruger det?",
-          "answer": "Små virksomheder, klinikker, studier, kontorer og lagre."
+          "question": "Kan jeg administrere døre i flere afdelinger fra ét dashboard?",
+          "answer": "Ja. Med WIFIGATE Manager kan du samle dørene i flere afdelinger i ét dashboard og give hver afdeling sine egne administratorer med adgang til afdelingens indgange."
+        },
+        {
+          "question": "Kan en invitation til at åbne døren knyttes til et bestemt telefonnummer?",
+          "answer": "Ja. Med en privat invitation er adgangen knyttet til den inviterede persons telefonnummer."
+        },
+        {
+          "question": "Kan jeg gemme historikken over, hvem der har åbnet virksomhedens dør?",
+          "answer": "Ja. Systemets administrator bestemmer, om historikken skal være slået til eller fra."
         }
       ]
     },
     "sports-facilities": {
-      "label": "Sportsfaciliteter",
-      "title": "Koden til anlægget hører ikke hjemme i WhatsApp-gruppen",
-      "heroLead": "En fælles kode, der gives mellem medlemmer, trænere og gæster, bliver ved med at åbne døren, selv når den ikke burde. Giv hvert medlem personlig adgang, og gæsterne en invitation til de timer, du vælger. Når adgangen ikke længere er nødvendig, skal du fjerne den i appen.",
+      "label": "Sportsanlæg",
+      "title": "Smart adgang til sportsanlæg",
+      "heroLead": "Medlemmer og trænere kommer ind med telefonen og deres egen adgang. Spillere og gæster får et link, der gælder i den tid, de har fået på banen eller til træningen.",
       "highlights": [
         {
           "icon": "calendar",
           "title": "En invitation til banetiden",
-          "text": "Den, der booker en bane i en given time, får en gæsteinvitation til de timer. Ingen skal vente ved porten for at lukke dem ind."
+          "text": "Til hver banebooking sender du et adgangslink, der kun gælder i det aftalte tidsrum."
         },
         {
           "icon": "users",
-          "title": "Medlemmer og trænere med permanent adgang, gæster efter invitation",
-          "text": "Faste medlemmer, trænere og personale administreres på én liste, og gæster får en invitation til de timer, du vælger. Ingen nøgler skifter hænder."
+          "title": "Fast adgang til medlemmer og trænere, invitation til gæster",
+          "text": "Medlemmer, trænere og medarbejdere får fast adgang med telefonen. Gæster får en invitation til det tidsrum, du vælger."
         },
         {
           "icon": "history",
-          "title": "Vid hvem der kom ind, og hvornår",
+          "title": "Se, hvem der kom ind, og hvornår",
           "text": "Når besøgstallet svinger i løbet af dagen, viser adgangsloggen, hvem der åbnede indgangen, og hvornår."
         }
       ],
-      "paragraph": "Sportsfaciliteter, padelbaner, tennisbaner, fitnesscentre og træningscentre skal administrere adgangen for medlemmer, trænere, hold og gæster. WIFIGATE giver dig mulighed for at give midlertidig eller permanent adgang fra din telefon, stole mindre på en delt nøgle eller kode og forbedre adgangsoplevelsen for brugere, især på faciliteter, hvor trafikken skifter i løbet af dagen.",
+      "paragraph": "Sportsanlæg, padelbaner, tennisbaner, fitnesscentre og træningscentre skal styre adgangen for medlemmer, trænere, personale og gæster. Med WIFIGATE giver du midlertidig eller fast adgang fra telefonen, bliver mindre afhængig af en fælles nøgle eller kode og gør det nemmere for brugerne at komme ind, især på anlæg, hvor besøgstallet svinger i løbet af dagen.",
       "benefits": [
         {
           "icon": "calendar-check",
           "title": "Hver booking får sin egen adgang.",
-          "text": "Den, der booker en bane i en given time, får en gæsteinvitation til de timer.",
+          "text": "Til hver banebooking sender du spillerne et adgangslink med vejbeskrivelse, som gælder i det aftalte tidsrum.",
           "tags": [
             "Gæsteinvitationer",
-            "Tilladelser",
-            "Planlagte begivenheder"
+            "Adgangsstyring",
+            "Planlagte hændelser"
           ],
           "visual": {
             "type": "invite",
             "heading": "Adgangsinvitation",
             "status": "Gyldig",
-            "guest": "Emma, bane 2",
+            "guest": "Freja, bane 2",
             "when": "I dag 18:00–19:30",
-            "note": "Med ankomstinstruktioner"
+            "note": "Med vejbeskrivelse"
           }
         },
         {
           "icon": "users",
-          "title": "Et fælles administrationsteam.",
+          "title": "Fælles om administrationen.",
           "text": "Flere administratorer styrer anlægget sammen, hver fra sin egen telefon.",
           "tags": [
             "Op til 20 administratorer",
@@ -1206,146 +1252,147 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Færre nøgler. Færre fælles koder.",
-          "text": "En delt kode bliver ved med at åbne døren, selv når den ikke burde, mens personlig adgang fjernes i appen, når den ikke længere er nødvendig.",
+          "title": "Telefonen i stedet for nøglebrikken.",
+          "text": "Du skal hverken udlevere nøglebrikker og adgangskort eller samle dem ind igen. Alle medlemmer kommer ind med telefonen, og når et medlemskab slutter, fjerner du adgangen i appen.",
           "tags": [
-            "Personlig rettighed"
+            "Personlig adgang"
           ]
         },
         {
           "icon": "timer",
-          "title": "Hold, træning eller arrangement. Kun adgang i netop de timer.",
-          "text": "Deltagere i et hold, en træning eller et arrangement får en midlertidig rettighed, der kun gælder i de timer, du har fastsat.",
+          "title": "Hold, træning eller arrangement. Adgang i netop de timer.",
+          "text": "Deltagere på et hold, til træning eller ved et arrangement får midlertidig adgang, der kun gælder i det tidsrum, du har valgt.",
           "tags": [
             "Arrangementer",
             "Hold",
-            "Træninger"
+            "Træning"
           ]
         },
         {
           "icon": "history",
-          "title": "Vid, hvem der kom ind, og hvornår.",
-          "text": "Adgangshistorikken viser, hvem der åbnede og hvornår, inklusive afviste forsøg, og hjælper med driften og med at undersøge hændelser.",
+          "title": "Se, hvem der kom ind, og hvornår.",
+          "text": "Adgangshistorikken viser, hvem der åbnede, og hvornår, også afviste forsøg. Det hjælper i den daglige drift, og når en episode skal undersøges.",
           "tags": [
             "Kontrol",
             "Drift",
-            "Seneste adgange"
+            "De seneste åbninger"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Adgang fra telefonen. Hurtigt og nemt.",
-          "text": "Hver bruger åbner selv fra appen, uden at nogen skal vente ved porten for at lukke vedkommende ind.",
+          "title": "Ind med telefonen. Hurtigt og nemt.",
+          "text": "Alle brugere åbner selv fra appen med den adgang, de har fået.",
           "tags": [
             "Ingen ventetid"
           ]
         },
         {
           "icon": "calendar-clock",
-          "title": "Skifter åbningstiderne? Det gør adgangen også.",
-          "text": "Planlagte arrangementer kan holde indgangen åben eller lukket for alle på de dage og tidspunkter, du angiver.",
+          "title": "Nye åbningstider? Adgangen følger med.",
+          "text": "Planlagte hændelser kan holde indgangen åben eller lukket for alle på de dage og tidspunkter, du bestemmer.",
           "tags": [
             "Planlagte hændelser",
-            "Ugentlig eller enkeltstående"
+            "Ugentligt eller én gang"
           ]
         },
         {
           "icon": "dumbbell",
-          "title": "Fra padelbane til fitnesscenter.",
-          "text": "WIFIGATE passer til padel- og tennisbaner, fitnesscentre og træningsanlæg, især hvor besøgstallet svinger i løbet af dagen.",
+          "title": "Fra padelbanen til fitnesscentret.",
+          "text": "Passer til padel- og tennisbaner, fitnesscentre og træningscentre, især når besøgstallet svinger i løbet af dagen.",
           "tags": [
             "Padelbaner",
             "Tennisbaner",
-            "Fitnesscentre"
+            "Fitnesscentre",
+            "Og flere ..."
           ]
         }
       ],
-      "seoTitle": "Adgangskontrol til sportsfaciliteter og padelbaner | WIFIGATE",
-      "seoDescription": "WIFIGATE giver smart adgangskontrol til sportsfaciliteter, padelbaner, fitnesscentre og træningsanlæg med adgang fra telefonen og midlertidige eller faste rettigheder.",
+      "seoTitle": "Adgangskontrol til sportsanlæg og padelbaner | WIFIGATE",
+      "seoDescription": "WIFIGATE giver smart adgangskontrol til sportsanlæg, padelbaner, fitnesscentre og træningscentre, med åbning fra telefonen og midlertidig eller fast adgang.",
       "imageAlt": "Padelspiller åbner indgangen til en oplyst sportsbane med telefonen",
       "faq": [
         {
-          "question": "Kan man komme ind i fitnesscentret med telefonen i stedet for chip eller kort?",
-          "answer": "Ja. Hvert medlem får personlig adgang i WIFIGATE-appen, og telefonen forbinder sig direkte til controlleren over Bluetooth og åbner indgangen. Der er ingen chips eller kort, der skal udleveres og samles ind."
+          "question": "Kan man komme ind på anlægget med telefonen i stedet for en nøglebrik eller et kort?",
+          "answer": "Ja. Hvert medlem får personlig adgang i WIFIGATE-appen, og telefonen opretter forbindelse direkte til controlleren via Bluetooth og åbner indgangen. Der er ingen nøglebrikker eller kort, der skal udleveres og samles ind."
         },
         {
-          "question": "Hvordan giver jeg en spiller adgang til banen kun i de timer, der er booket?",
-          "answer": "Send spilleren en gæsteinvitation fra appen med start- og sluttidspunkt, for eksempel på WhatsApp. Invitationen kan også indeholde en vejledning til, hvordan man finder frem."
+          "question": "Hvordan giver jeg en spiller adgang til banen kun i det tidsrum, der er booket?",
+          "answer": "Du sender spilleren en gæsteinvitation fra appen med start- og sluttidspunkt, for eksempel på WhatsApp. Invitationen kan også indeholde en vejbeskrivelse."
         },
         {
-          "question": "Kan anlægget automatisk låses op og i efter åbningstiderne?",
-          "answer": "Ja, for alle på én gang. Systemets administratorer opretter et planlagt arrangement i appen, der holder indgangen åben eller lukket, hver uge eller på en bestemt dato op til 90 dage frem. Under et lukket arrangement kan indgangen ikke åbnes fra appen. Der er ingen separate tider for hvert medlem."
+          "question": "Kan anlægget åbne og låse automatisk efter åbningstiderne?",
+          "answer": "Ja, for alle på én gang. Systemets administratorer opretter en planlagt hændelse i appen, som holder indgangen åben eller lukket, enten hver uge eller på en bestemt dato op til 90 dage frem. Mens en hændelse holder indgangen lukket, kan den ikke åbnes fra appen."
         },
         {
-          "question": "Skal en spiller, der har booket en bane, downloade en app for at komme ind?",
-          "answer": "Ja. Spilleren installerer WIFIGATE-appen, logger ind med en Google- eller Apple-konto og sit telefonnummer og åbner indgangen fra appen. Der skal kun bruges internet til at modtage invitationen og logge ind. Ved selve indgangen forbinder telefonen sig til controlleren over Bluetooth."
+          "question": "Skal en spiller, der har booket en bane, hente en app for at komme ind?",
+          "answer": "Ja. Spilleren installerer WIFIGATE-appen, logger ind med en Google- eller Apple-konto og sit telefonnummer og åbner indgangen fra appen. Internet er kun nødvendigt for at modtage invitationen og logge ind. Ved selve indgangen opretter telefonen forbindelse til controlleren via Bluetooth."
         },
         {
-          "question": "Åbner indgangen til banen også uden mobildækning eller internet?",
-          "answer": "Ja. Telefonen forbinder sig direkte til controlleren over Bluetooth, så selve indgangen kræver hverken mobildækning, internet, SIM-kort eller router. Internet skal kun bruges til at modtage en invitation og logge ind i appen, og Wi-Fi skal kun bruges til WIFIGATE Manager."
+          "question": "Kan indgangen til banen også åbnes uden mobildækning eller internet?",
+          "answer": "Ja. Telefonen opretter forbindelse direkte til controlleren via Bluetooth, så der skal hverken være mobildækning, internet, SIM-kort eller router ved selve indgangen. Internet er kun nødvendigt for at modtage en invitation og logge ind i appen, og WiFi er kun nødvendigt til WIFIGATE Manager."
         },
         {
-          "question": "Kan medlemmer, trænere og gæster have forskellig adgang?",
-          "answer": "Ja. Medlemmer og trænere får personlig, permanent adgang, der kan fjernes til enhver tid, og gæster får en invitation til de timer, du vælger."
+          "question": "Kan medlemmer, trænere og gæster få forskellig adgang?",
+          "answer": "Ja. Medlemmer og trænere får personlig, fast adgang, som du kan fjerne når som helst, og gæster får en invitation til det tidsrum, du vælger."
         },
         {
-          "question": "Kan trænere sende adgangsinvitationer til deres deltagere?",
-          "answer": "Ja, hvis systemets administratorer har givet dem lov til at invitere gæster. Træneren sender en invitation fra appen til træningstimerne. Træneren kan annullere alle sine sendte invitationer på én gang, og systemets administratorer kan også annullere dem."
+          "question": "Kan trænere sende adgangsinvitationer til dem, de træner?",
+          "answer": "Ja, hvis systemets administratorer har givet dem lov til at invitere gæster. Træneren sender en invitation fra appen, der gælder i træningstiden. Træneren kan annullere alle sine sendte invitationer på én gang, og det kan systemets administratorer også."
         },
         {
-          "question": "Hvor mange medlemmer kan én controller rumme?",
-          "answer": "En WIFIGATE ALL M-controller understøtter op til 999 brugere og op til 20 administratorer. Gæster, der modtager en invitation, tæller ikke med i denne grænse."
+          "question": "Hvor mange medlemmer kan jeg tilføje til én controller?",
+          "answer": "WIFIGATE ALL M-controlleren understøtter op til 999 brugere og 20 administratorer. Du kan invitere så mange gæster, du vil."
         },
         {
-          "question": "Kan et fitnesscenter holde åbent 24/7 uden personale ved indgangen?",
-          "answer": "Hvad angår adgangen, ja. Hvert medlem får en personlig invitation som bruger uden ret til at invitere gæster og kan åbne med sin telefon når som helst, undtagen når et planlagt arrangement holder indgangen lukket. Når et medlemskab ophører, fjerner du medlemmet i appen*, og der er ingen chip eller brik, der skal afleveres. Hvis historikken gemmes, registreres det, hvem der åbnede, og hvornår.",
-          "note": "* Med WIFIGATE Manager og en controller forbundet til Wi-Fi kan du også fjerne medlemmer på afstand via din browser."
+          "question": "Kan anlægget holde åbent 24/7 uden personale ved indgangen?",
+          "answer": "Hvad selve adgangen angår, ja. Hvert medlem får en personlig brugerinvitation uden lov til at invitere gæster og åbner med telefonen på alle tidspunkter, hvor ingen planlagt hændelse holder indgangen lukket. Når medlemskabet slutter, fjerner du medlemmet i appen*, og der er ingen nøglebrik eller adgangskort at aflevere. Hvis historikken er slået til, gemmes det, hvem der åbnede, og hvornår.",
+          "note": "* Med WIFIGATE Manager og en controller, der er forbundet til WiFi, kan du også fjerne medlemmer på afstand fra browseren."
         },
         {
-          "question": "Kan jeg se, hvem der har åbnet indgangen til fitnesscentret, og eksportere listen til Excel?",
-          "answer": "Ja, så længe lagring af historik er slået til. Den er slået til som standard, og systemets administratorer kan slå den fra. Hver åbning gemmes med, hvem der åbnede, hvornår og hvordan, inklusive afviste forsøg og hvem der inviterede hver gæst. Historikken viser ikke, hvem der er i anlægget lige nu, og kun systemets administratorer kan se den. De nuværende controllere gemmer de seneste 1.000 poster, inklusive systemhændelser, og du kan eksportere dem til en CSV-fil, der kan åbnes i Excel."
+          "question": "Kan jeg se, hvem der har åbnet indgangen til anlægget, og eksportere listen til Excel?",
+          "answer": "Ja, hvis historikken er slået til (det er den som standard). Systemets administratorer kan se, hvem der åbnede, hvornår og hvordan, også afviste forsøg, og de kan eksportere de seneste 1.000 poster til en CSV-fil, der kan åbnes i Excel."
         },
         {
-          "question": "Kan jeg forhindre et medlem i at give sin adgang videre til en ven?",
-          "answer": "Adgangen er personlig: Medlemmets nøgle gemmes kun på den telefon, der blev registreret, og skift til en anden telefon kræver en ny privat invitation fra administratoren. Hvis et medlem ikke skal kunne invitere venner som gæster, sender du medlemmet en invitation uden ret til at invitere gæster. Systemets administratorer kan fjerne enhver bruger, og hvis lagring af historik er slået til, kan de se, hvem der åbnede, og hvornår."
+          "question": "Kan jeg forhindre, at et medlem giver sin adgang videre til en ven?",
+          "answer": "Ja. Adgangen er personlig og gemmes kun på medlemmets telefon, og ved skift til en anden telefon skal administratoren sende en ny invitation. Hvis medlemmet ikke skal kunne invitere venner som gæster, sender du en invitation uden lov til at invitere gæster."
         },
         {
-          "question": "Kan jeg styre flere afdelinger af et fitnesscenter fra ét dashboard?",
-          "answer": "Ja. Med WIFIGATE Manager kan du samle indgangene i alle dine afdelinger i ét dashboard i browseren og give hver afdeling sine egne administratorer med adgang til dens indgange. Manager er en betalt tjeneste, og controlleren skal have Wi-Fi-forbindelse."
+          "question": "Kan jeg administrere flere anlæg eller afdelinger fra ét dashboard?",
+          "answer": "Ja. Med WIFIGATE Manager kan du samle indgangene i alle afdelinger i ét dashboard i browseren og give hver afdeling sine egne administratorer med adgang til afdelingens indgange. Manager er en betalt tjeneste, og controlleren skal have WiFi-forbindelse."
         },
         {
-          "question": "Hvilke sportsfaciliteter passer WIFIGATE til?",
-          "answer": "Padelbaner, tennisbaner, fitnesscentre og træningsanlæg."
+          "question": "Hvilke sportsanlæg passer WIFIGATE til?",
+          "answer": "Padel- og tennisbaner, fitnesscentre, træningscentre og andre sportsanlæg."
         }
       ]
     },
     "storage-lockers": {
       "label": "Depotrum og opbevaringsskabe",
       "title": "Smart adgang til depotrum og opbevaringsskabe",
-      "heroLead": "Hver lejer åbner facilitetsporten, bygningsdøren og deres eget skab fra deres telefon. Når lejen slutter, fjerner du deres adgang i appen: ingen nøgler at hente, ingen koder at ændre.",
+      "heroLead": "Hver lejer åbner anlæggets port, døren til bygningen og sit eget skab med telefonen. Når lejemålet slutter, fjerner du adgangen i appen. Så skal du hverken samle nøgler ind eller skifte koder mellem to lejere.",
       "highlights": [
         {
           "icon": "users",
-          "title": "En personlig rettighed til hver lejer",
-          "text": "Ingen fælles kode, som tidligere lejere stadig kan huske. Hver lejer får sin egen adgang, og det tager et øjeblik at fjerne den, når kontrakten udløber, eller en betaling er forfalden."
+          "title": "Personlig adgang til hver lejer",
+          "text": "Hver lejer får sin egen adgang, uden fælles kode. Når kontrakten udløber, eller betalingen udebliver, fjerner du lejeren med et tryk."
         },
         {
-          "icon": "clock",
-          "title": "Anlæggets åbningstider",
-          "text": "Brug planlagte arrangementer til at indstille tidspunkter, hvor indgangen er lukket for alle. En flyttemand eller et familiemedlem kan få en gæsteinvitation for en enkelt dag."
+          "icon": "private",
+          "title": "Sikker og krypteret adgang",
+          "text": "Hver åbning foregår via en krypteret og sikker forbindelse, og kun dem, der har fået adgang, kan åbne. Du behøver hverken fjernbetjening, nøglebrik eller kode, der kan kopieres."
         },
         {
           "icon": "history",
-          "title": "Se, hvem der kom ind og hvornår",
-          "text": "Hver åbning registreres med person og tidspunkt, så et spørgsmål om et besøg besvares ud fra historikken i stedet for ud fra overvågningsoptagelser."
+          "title": "Se, hvem der kom ind, og hvornår",
+          "text": "Hver åbning gemmes med brugerens navn og klokkeslæt, så du kan finde svaret i adgangshistorikken, hvis der opstår spørgsmål om et besøg."
         }
       ],
-      "paragraph": "Opbevaringsfaciliteter og omklædningsrum er normalt afhængige af delte koder, tastaturer og fysiske nøgler, der bliver kopieret, sendt rundt og sjældent ændret. WIFIGATE flytter adgangen til telefonen: hver lejer får personlig adgang til facilitetsporten, bygningens indgang og, hvor den er installeret, en elektrisk aflåst opbevaringsenhed eller skab. Når lejemålet slutter, fjerner du det i appen. Telefonen kommunikerer direkte med enheden på stedet, uden SIM-kort eller internetforbindelse ved døren, og uden månedligt abonnement til standardbrug.",
+      "paragraph": "Depotanlæg og rum med opbevaringsskabe bygger som regel på fælles koder, kodetastaturer og fysiske nøgler, der bliver kopieret, går fra hånd til hånd og sjældent bliver skiftet. WIFIGATE flytter adgangen over på telefonen: Hver lejer får personlig adgang til anlæggets port, til bygningen og, hvor det er installeret, også til et depotrum eller skab med elektrisk lås. Når lejemålet slutter, fjerner du adgangen i appen. Telefonen kommunikerer direkte med enheden på stedet, uden SIM-kort eller internet ved døren og uden månedligt abonnement ved almindelig brug.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Personlig rettighed. Til hver lejer.",
-          "text": "I stedet for en fælles kode, som tidligere lejere stadig kan huske, har hver lejer sin egen adgang.",
+          "title": "Personlig adgang. Til hver lejer.",
+          "text": "Hver lejer kommer ind med sin egen telefon og åbner kun det rum, invitationen gælder. Du kan altid se, hvem der har adgang til anlægget.",
           "visual": {
             "type": "roster",
             "heading": "Adgang til anlægget",
@@ -1353,32 +1400,32 @@ export default {
             "rows": [
               {
                 "name": "Hanne Pedersen",
-                "badge": "Autoriseret"
+                "badge": "Godkendt"
               },
               {
                 "name": "Søren Andersen",
-                "badge": "Autoriseret"
+                "badge": "Godkendt"
               },
               {
                 "name": "Maria Thomsen",
-                "badge": "Autoriseret"
+                "badge": "Godkendt"
               }
             ]
           }
         },
         {
           "icon": "user-minus",
-          "title": "Slutter lejemålet? Fjern adgang.",
-          "text": "Fjern rettigheden, så snart kontrakten udløber, eller når en betaling er udeblevet, uden nøgler at samle ind.",
+          "title": "Slutter lejemålet? Fjern adgangen.",
+          "text": "Du fjerner adgangen, så snart kontrakten udløber, uden at samle nøgler ind.",
           "tags": [
             "Kontraktudløb",
-            "Udestående betaling"
+            "Ingen nøgler at samle ind"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Port, dør og skab. Fra telefonen.",
-          "text": "Hver lejer åbner anlæggets port, bygningens dør og, hvor det er installeret, også et depotrum eller skab med elektrisk lås.",
+          "title": "Port, dør og skab. Med telefonen.",
+          "text": "Én telefon åbner anlæggets port, døren til bygningen og desuden depotrummet eller skabet, når der er installeret en elektrisk lås.",
           "tags": [
             "Anlæggets port",
             "Bygningens dør",
@@ -1387,17 +1434,17 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Anlæggets åbningstider.",
-          "text": "Brug planlagte arrangementer til at indstille tidspunkter, hvor indgangen er lukket for alle.",
+          "title": "Åbningstider for anlægget.",
+          "text": "Med planlagte hændelser bestemmer du, hvornår indgangen er lukket for alle.",
           "tags": [
             "Åbningstider",
-            "Planlagte begivenheder"
+            "Planlagte hændelser"
           ]
         },
         {
           "icon": "send",
           "title": "Invitation til én dag. Til flyttefolk og familie.",
-          "text": "Flyttefolk eller et familiemedlem kan få adgang for en enkelt dag, uden fælles kode og uden nøgle.",
+          "text": "Flyttefolk eller et familiemedlem kan få adgang i én dag, uden fælles kode og uden nøgle.",
           "tags": [
             "Flyttefolk",
             "Familiemedlemmer",
@@ -1406,51 +1453,91 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vid, hvem der kom ind, og hvornår.",
-          "text": "Hver åbning registreres med brugerens navn og tidspunktet, så svaret på et spørgsmål om et besøg findes i historikken og ikke i kameraoptagelserne.",
+          "title": "Hver åbning registreres. Navn og klokkeslæt.",
+          "text": "Hver åbning gemmes med brugerens navn og klokkeslæt, og systemets administratorer kan se historikken i appen. Administratoren kan slå historikken fra, alt efter stedets regler.",
           "tags": [
-            "Seneste historik",
-            "Navn og tidspunkt"
+            "Tilgængelig historik",
+            "Administratoren bestemmer"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Ingen fælles kode. Ingen nøgler at skifte.",
-          "text": "Koder, kodetastaturer og nøgler, der kopieres og går fra hånd til hånd, afløses af personlig adgang på telefonen.",
+          "title": "Ingen nøgler. Ingen koder at skifte.",
+          "text": "Der er ingen nøgle at kopiere og ingen kode at give videre. Adgangen gemmes på lejerens telefon og slettes, når du fjerner den.",
           "tags": [
-            "Intet kodetastatur",
-            "Ingen nøgler"
+            "Uden nøgler",
+            "Uden kopiering"
           ]
         },
         {
           "icon": "sim-off",
-          "title": "Intet SIM. Intet internet ved døren.",
-          "text": "Telefonen kommunikerer direkte med enheden på stedet, og ved almindelig brug er der intet månedligt abonnement.",
+          "title": "Intet SIM-kort. Intet internet ved døren.",
+          "text": "Telefonen kommunikerer direkte med enheden på stedet, og almindelig brug kræver ikke månedligt abonnement*.",
           "tags": [
             "Direkte forbindelse",
             "Intet månedligt abonnement"
-          ]
+          ],
+          "note": "* Gælder ikke de betalte WIFIGATE For Business-tjenester."
         }
       ],
-      "seoTitle": "Smart adgang til depotrum og opbevaringsskabe | WIFIGATE",
-      "seoDescription": "WIFIGATE giver hver lejer af depotrum eller skab personlig adgang fra telefonen til port, døre og skab. Den logges og kan fjernes i appen, når lejen ophører.",
-      "imageAlt": "Kvinde åbner døren til et depotanlæg med skabe og depotrum med telefonen",
+      "seoTitle": "Smart adgangskontrol til depotrum og skabe | WIFIGATE",
+      "seoDescription": "WIFIGATE giver hver lejer personlig adgang med telefonen til port, døre og skab. Åbninger gemmes i historikken, og du fjerner adgangen, når lejemålet slutter.",
+      "imageAlt": "Kvinde bruger telefonen til at åbne døren til et depotanlæg med opbevaringsskabe og depotrum",
       "faq": [
         {
-          "question": "Hvordan åbner lejere porten og deres skab?",
-          "answer": "Fra telefonen, med en personlig rettighed til anlæggets port, bygningens indgang og, hvor det er installeret, et elektrisk låst depotrum eller skab."
+          "question": "Hvordan styrer man lejernes adgang til depotrum uden at udlevere nøgler?",
+          "answer": "Du giver hver lejer personlig adgang på telefonen. Den, der administrerer anlægget, sender lejeren en invitation fra WIFIGATE-appen, og lejeren åbner anlæggets port, døren til bygningen og, hvor der er installeret elektrisk lås, også sit eget rum med telefonen. Der er ingen nøgler at udlevere, samle ind eller kopiere."
         },
         {
-          "question": "Kan adgangen begrænses til åbningstiderne?",
-          "answer": "Dels. Planlagte arrangementer kan angive tidspunkter, hvor indgangen er lukket for alle, men én lejer kan ikke have andre åbningstider end andre. Flyttere og familiemedlemmer kan få en gæsteinvitation for en enkelt dag."
+          "question": "Hvilket system egner sig til at åbne skabe og depotrum med telefonen?",
+          "answer": "Et system, der giver hver lejer personlig adgang, og hvor du kan fjerne adgangen når som helst. Med WIFIGATE installeres en controller ved porten, døren eller skabet, og lejerne åbner via appen, der har direkte forbindelse til controlleren. For at et skab eller depotrum kan åbnes, skal der være installeret en elektrisk lås."
         },
         {
-          "question": "Hvad sker der, når et lejemål slutter?",
-          "answer": "Du fjerner lejerens adgang med det samme. Der er ingen nøgler at samle ind og ingen koder at skifte."
+          "question": "Kan anlæggets port, døren til bygningen og skabet åbnes fra samme app?",
+          "answer": "Ja. Én telefon åbner anlæggets port, døren til bygningen og desuden depotrummet eller skabet, når der er installeret en WIFIGATE-controller og en elektrisk lås. Hver lejer åbner kun de indgange, vedkommende har fået adgang til."
         },
         {
-          "question": "Kræver anlægget internet ved døren?",
-          "answer": "Nej. Telefonen kommunikerer direkte med enheden på stedet, uden SIM-kort eller internetforbindelse ved døren."
+          "question": "Hvordan fjerner jeg en lejers adgang, når lejemålet er slut?",
+          "answer": "Du fjerner lejeren fra brugerlisten i appen*, og så er adgangen væk. Der er ingen nøgler at samle ind og ingen koder at skifte.",
+          "note": "* Med WIFIGATE Manager og en controller, der er forbundet til WiFi, kan du også fjerne lejere på afstand fra browseren."
+        },
+        {
+          "question": "Kan jeg give flyttefolk adgang til depotrummet i kun én dag?",
+          "answer": "Ja. Du sender flyttefolkene en gæsteinvitation til én dag*, og adgangen slutter af sig selv. Familiemedlemmer kan få samme slags invitation, og du kan invitere så mange gæster, du vil.",
+          "note": "* Flyttefolkene skal installere WIFIGATE-appen for at åbne."
+        },
+        {
+          "question": "Kan adgangen begrænses til åbningstiden?",
+          "answer": "Ja. Med planlagte hændelser bestemmer du anlæggets åbningstider, og uden for dem er indgangen lukket for alle lejere."
+        },
+        {
+          "question": "Kan jeg administrere hele anlægget fra computeren i browseren?",
+          "answer": "Ja, med WIFIGATE Manager. I ét dashboard i browseren administrerer du lejere og adgang, åbner på afstand og ser adgangshistorikken for alle anlæggets indgange, også for flere anlæg. Manager er en betalt tjeneste, og controllerne skal have WiFi-forbindelse."
+        },
+        {
+          "question": "Hvordan kan jeg se, hvem der har været i depotrummet, og hvornår?",
+          "answer": "I adgangshistorikken i appen. Hver åbning gemmes med brugerens navn og klokkeslæt, også afviste forsøg, og systemets administratorer kan eksportere de seneste 1.000 poster til en CSV-fil, der kan åbnes i Excel. Historikken er slået til som standard, og administratoren kan slå den fra, alt efter stedets regler."
+        },
+        {
+          "question": "Kræver smart adgangskontrol til depotrum et månedligt abonnement?",
+          "answer": "Nej. Almindelig brug af appen kræver ikke månedligt abonnement*.",
+          "note": "* Gælder ikke de betalte WIFIGATE For Business-tjenester, for eksempel WIFIGATE Manager til administration på afstand."
+        },
+        {
+          "question": "Hvad sker der, hvis der ikke er mobildækning eller internet på depotanlægget?",
+          "answer": "Indgangen virker stadig. Telefonen opretter forbindelse direkte til controlleren via Bluetooth, så der skal hverken være mobildækning, internet, SIM-kort eller router ved selve indgangen. Internet er kun nødvendigt for at modtage en invitation og logge ind i appen, og WiFi er kun nødvendigt for at administrere på afstand med WIFIGATE Manager."
+        },
+        {
+          "question": "Hvor mange lejere kan jeg administrere i ét system?",
+          "answer": "Det afhænger af controlleren: WIFIGATE ALL M understøtter op til 999 brugere og WIFIGATE Stay op til 30 brugere. Begge har plads til op til 20 administratorer og et ubegrænset antal gæster. På et anlæg med flere controllere har hver controller sin egen brugerliste."
+        },
+        {
+          "question": "Hvilket system passer til et depotrum?",
+          "answer": "WIFIGATE Stay kan være et godt valg. Controlleren understøtter op til 30 brugere og 20 administratorer, og du kan invitere så mange gæster, du vil. Når du sletter en lejer, der er flyttet ud, bliver pladsen på listen ledig til den næste."
+        },
+        {
+          "question": "Er adgang med telefonen mere sikker end en kode eller en nøgle?",
+          "answer": "Ja. En kode kan gives videre, og en nøgle kan kopieres. Med WIFIGATE er adgangen personlig og krypteret og gemmes kun på lejerens telefon. Skifter lejeren telefon, skal administratoren sende en ny invitation, og enhver adgang kan fjernes i appen. Vi tillader ikke RF-fjernbetjeninger til depotrum, så rummene kan kun åbnes fra appen, herunder med Auto Open."
         }
       ]
     }

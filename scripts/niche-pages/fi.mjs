@@ -1,44 +1,44 @@
-// scripts/niche-pages/fi.mjs
-// Finnish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fi.mjs
+// Finnish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
-    "seoTitle": "WIFIGATE | Älykäs kulunhallinta porteille, oville, pysäköinnille",
-    "seoDescription": "WIFIGATE (WiFi Gate) avaa portit, ovet, pysäköinnin, rullaovet ja autotallit puhelimella. Turvallinen ja salattu kulunhallinta ilman kuukausitilausta.",
-    "keywords": "WIFIGATE, WiFi Gate, wifi gate, älykäs kulunhallinta, portin avaus puhelimella, sähköportti, kulunhallinta, ei kuukausimaksua"
+    "seoTitle": "WIFIGATE | Älykäs kulunhallinta: portit, ovet ja pysäköinti",
+    "seoDescription": "Avaa portit, ovet, pysäköintihallit, rullaovet ja autotallit puhelimella. WIFIGATE on älykäs, turvallinen, salattu ja kätevä kulunhallinta ilman kuukausitilausta.",
+    "keywords": "WIFIGATE, WiFi Gate, wifi gate, älykäs kulunhallinta, portin avaus puhelimella, sähköportti, kulunvalvonta, ilman kuukausitilausta"
   },
   "where": {
-    "title": "Missä WIFIGATEa voi käyttää?",
-    "subtitle": "WIFIGATE sopii monenlaisiin ympäristöihin ja tarjoaa älykkään, turvallisen ja kätevän tavan hallita kulkua, yksityiskodeista liike- ja yritysympäristöihin."
+    "title": "Mihin WIFIGATE sopii?",
+    "subtitle": "WIFIGATE sopii monenlaisiin ympäristöihin omakotitaloista yritysten ja organisaatioiden tiloihin. Se on älykäs, turvallinen ja kätevä tapa hallita kulkua."
   },
   "niches": {
     "hotels-airbnb": {
       "label": "Hotellit, Airbnb ja loma-asunnot",
-      "title": "Vieraan ei pidä joutua odottamaan oven takana.",
-      "heroLead": "Myönnettävä kortti, luovutettava avain tai vieraalta toiselle kulkeva avainlaatikon koodi tekee jokaisesta saapumisesta käsin sovittavan asian. Anna jokaiselle vieraalle henkilökohtainen kulkuoikeus, joka aukeaa sisäänkirjautuessa ja sulkeutuu uloskirjautuessa.",
+      "title": "Älykäs kulunhallinta hotelleihin ja loma-asuntoihin",
+      "heroLead": "Lähetä jokaiselle vieraalle ennen saapumista linkki, jossa on saapumisohjeet ja majoituksen ajan voimassa oleva kulkuoikeus. Vieraat avaavat oven puhelimellaan, ja kulkuoikeus päättyy valitsemanasi ajankohtana. Avainten tai korttien luovuttamisesta ei tarvitse sopia.",
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Aukeaa sisäänkirjautuessa, sulkeutuu uloskirjautuessa",
-          "text": "Kenenkään ei tarvitse muistaa perua kulkuoikeutta. Oikeus tulee voimaan asettamanasi saapumisaikana ja päättyy lähtöaikana, vaikka paikalla ei olisi ketään henkilökunnasta."
+          "title": "Alkaa sisäänkirjautuessa, päättyy uloskirjautuessa",
+          "text": "Kulkuoikeus tulee voimaan valitsemanasi sisäänkirjautumisaikana ja päättyy itsestään uloskirjautuessa. Sitä ei tarvitse muistaa perua, vaikka paikalla ei olisi ketään henkilökunnasta."
         },
         {
           "icon": "invite",
-          "title": "Jokaiselle vieraalle henkilökohtainen sisäänpääsylinkki",
-          "text": "Käytä WIFIGATE-sovellusta lähettääksesi vieraille kutsulinkin heidän oleskelunsa päivämäärät ja kellonajat. Avainkortteja ei ole myönnettävä tai avaimia luovutettava."
+          "title": "Jokaiselle vieraalle oma kutsulinkki",
+          "text": "Lähetä vieraalle WIFIGATE-sovelluksesta henkilökohtainen kulkuoikeus majoituksen päiville ja kellonajoille."
         },
         {
           "icon": "keyless",
-          "title": "Ei kortteja eikä avainlaatikkoa",
-          "text": "Ei mitään myönnettävää tai luovutettavaa, ei edelliselle vieraalle jäänyttä korttia eikä eteenpäin kulkevaa avainlaatikon koodia. Vieraan puhelin on ainoa tapa päästä sisään."
+          "title": "Ei avainkortteja eikä avainlaatikkoa",
+          "text": "Korttia tai avainta ei tarvitse tehdä eikä luovuttaa, eikä avainlaatikon koodi kulje vieraalta toiselle. Edelliselle vieraalle ei jää mitään, ja uusi vieras pääsee sisään omalla puhelimellaan."
         }
       ],
-      "paragraph": "WIFIGATE antaa hotelleille, loma-asunnoille (Airbnb) ja lomakylille mahdollisuuden tarjota vieraille kätevä ja turvallinen digitaalinen sisäänpääsy suoraan puhelimesta.\nLähetä jokaiselle vieraalle kutsu WIFIGATE-sovelluksesta avainkorttien myöntämisen, fyysisten avainten luovuttamisen tai avainlukkolaatikon käyttämisen sijaan.\nValitse oleskelun päivämäärät ja ajat. Pääsy alkaa aikataulun mukaisesta sisäänkirjautumisajasta ja päättyy automaattisesti kassalla.",
+      "paragraph": "WIFIGATElla hotellit, loma-asunnot (Airbnb) ja lomakohteet tarjoavat vierailleen kätevän ja turvallisen digitaalisen sisäänpääsyn suoraan puhelimella.\nAvainkorttien, avainten tai avainlaatikon sijaan lähetät jokaiselle vieraalle kutsun WIFIGATE-sovelluksesta.\nValitse majoituksen päivät ja kellonajat. Kulkuoikeus tulee voimaan sovittuna sisäänkirjautumisaikana ja päättyy automaattisesti uloskirjautuessa.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Vieraskutsu lähetetty. Pääsy on tulossa.",
-          "text": "Kun varaus on vahvistettu, lähetä henkilökohtainen sisäänpääsylinkki vieraallesi WIFIGATE-sovelluksesta.",
+          "title": "Kutsu lähetetty. Kulkuoikeus on jo matkalla.",
+          "text": "Kun varaus on vahvistettu, lähetä vieraalle väliaikainen kulkuoikeus suoraan WIFIGATE-sovelluksesta.",
           "tags": [
             "Hotellit",
             "Airbnb",
@@ -55,8 +55,8 @@ export default {
         },
         {
           "icon": "calendar-clock",
-          "title": "Kulkuoikeus majoituksen päivien mukaan.",
-          "text": "Jokainen vieras saa puhelimeensa kutsun, joka on voimassa vain majoituksen päivinä ja kellonaikoina.",
+          "title": "Kulkuoikeus majoituksen mukaan.",
+          "text": "Jokainen vieras saa puhelimeensa kulkuoikeuden, joka on voimassa vain majoituksen päivinä ja kellonaikoina. Tulo- ja lähtöajat päätät sinä.",
           "tags": [
             "Sisäänkirjautuminen",
             "Päivät ja kellonajat"
@@ -64,27 +64,27 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Uloskirjautuminen. Kulkuoikeus päättyy itsestään.",
-          "text": "Kenenkään ei tarvitse muistaa perua kulkuoikeutta: se päättyy lähtöaikana, vaikka paikalla ei olisi ketään henkilökunnasta.",
+          "title": "Linkki ei leviä eteenpäin.",
+          "text": "Yksityisessä vieraskutsussa kulkuoikeus on salattu ja tarkoitettu vain kutsutun vieraan puhelimeen, ei kenelle tahansa, joka saa koodin käsiinsä.",
           "tags": [
-            "Automaattinen päättyminen",
-            "Lähtöaika"
+            "Salattu",
+            "Henkilökohtainen"
           ]
         },
         {
           "icon": "users",
-          "title": "Oma kulkuoikeus jokaiselle henkilökunnan jäsenelle.",
-          "text": "Työntekijät, siivoojat, huolto ja toimittajat saavat kukin henkilökohtaisen kulkuoikeuden, jonka myönnät ja perut sovelluksessa.",
+          "title": "Koko henkilökunnalle omat kulkuoikeudet.",
+          "text": "Työntekijät, siivoojat, huolto ja tavarantoimittajat saavat kukin henkilökohtaisen kulkuoikeuden, jonka voit perua sovelluksessa.",
           "tags": [
             "Siivous",
             "Huolto",
-            "Toimittajat"
+            "Tavarantoimittajat"
           ]
         },
         {
           "icon": "card-off",
-          "title": "Vähemmän kortteja. Ei avainlaatikkoa.",
-          "text": "Vähemmän huoneiden avainkorttien myöntämistä, luovuttamista ja vaihtamista, eikä vieraalta toiselle kulkevaa avainlaatikon koodia.",
+          "title": "Vähemmän järjestelyjä vieraiden vaihtuessa.",
+          "text": "Uutta korttia ei tarvitse tehdä eikä avainlaatikon koodia vaihtaa ennen jokaista saapumista. Kulkuoikeus on vieraan puhelimessa, joten kadotettavaa korttia ei ole.",
           "tags": [
             "Huoneiden avainkortit",
             "Fyysiset avaimet"
@@ -93,15 +93,15 @@ export default {
         {
           "icon": "history",
           "title": "Kuka avasi ja milloin. Kaikki näkyvillä.",
-          "text": "Kulkuhistoria näyttää, kuka avasi ja milloin, joten vieraiden, henkilökunnan ja toimittajien kulku on läpinäkyvää ja hallinnassa.",
+          "text": "Kulkuhistoriasta näet, kuka avasi ja milloin, oli kyse sitten vieraista, henkilökunnasta tai tavarantoimittajista.",
           "tags": [
-            "Viimeisimmät kulkutapahtumat"
+            "Viimeisimmät käynnit"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Sujuvampi saapuminen. Ketään ei tarvitse odottaa.",
-          "text": "Vieras avaa itse portin, oven tai pysäköinnin suoraan puhelimensa WIFIGATE-sovelluksesta.",
+          "title": "Sujuva saapuminen. Ketään ei tarvitse odottaa.",
+          "text": "Vieras avaa itse portin, oven tai pysäköintialueen sisäänajon WIFIGATE-sovelluksella, vaikka saapuisi myöhään yöllä.",
           "tags": [
             "Portti",
             "Ovi",
@@ -110,67 +110,76 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Nopea vieraskutsu sekunneissa",
-          "text": "Pitääkö joku päästää sisään nyt? Pikavieraskutsu on voimassa lähetyshetkestä lähtien ja kestää 15 minuutista 24 tuntiin.",
+          "title": "Pikakutsu vieraalle muutamassa sekunnissa.",
+          "text": "Pitääkö joku päästää sisään juuri nyt? Pikakutsu tulee voimaan heti, kun lähetät sen, ja on voimassa valintasi mukaan 15 minuutista 24 tuntiin.",
           "tags": [
-            "Alkaa heti",
-            "Jopa 24 tuntia"
+            "Voimassa heti",
+            "Enintään 24 tuntia"
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Digitaalinen vieraskulku hotelleille ja Airbnb:lle",
-      "seoDescription": "WIFIGATE antaa hotellien, Airbnb-majoittajien ja lomakeskusten antaa jokaiselle vieraalle henkilökohtaisen digitaalisen pääsyn puhelimeen ilman avaimia, avainkortteja tai avainlukkolaatikoita.",
-      "imageAlt": "Vieraat avaavat hotellihuoneen oven puhelimella modernissa käytävässä",
+      "seoTitle": "WIFIGATE | Digitaalinen kulku: hotellit, Airbnb ja lomakohteet",
+      "seoDescription": "WIFIGATElla hotellit, Airbnb-kohteet ja lomakohteet antavat vieraalle oman digitaalisen kulkuoikeuden puhelimeen. Ei avaimia, kortteja eikä avainlaatikkoa.",
+      "imageAlt": "Vieraat avaavat hotellihuoneen oven puhelimella nykyaikaisessa käytävässä",
       "faq": [
         {
           "question": "Miten vieraat avaavat portin tai oven WIFIGATElla?",
-          "answer": "Jokainen vieras saa puhelimeensa aikarajatun kutsun ja avaa portin, oven tai pysäköinnin WIFIGATE-sovelluksesta. Kulkuoikeus alkaa sisäänkirjautuessa ja päättyy automaattisesti uloskirjautuessa, eikä avaimia, kortteja tai koodeja tarvitse luovuttaa."
+          "answer": "Jokainen vieras saa puhelimeensa aikarajatun kutsun ja avaa portin, oven tai pysäköintialueen sisäänajon WIFIGATE-sovelluksella. Kulkuoikeus alkaa sisäänkirjautuessa ja päättyy automaattisesti uloskirjautuessa, eikä avaimia, kortteja tai koodeja tarvitse luovuttaa."
         },
         {
-          "question": "Kuinka lähetän kutsun vieraalle?",
-          "answer": "Valitse WIFIGATE-sovelluksessa sisäänkäynti ja aseta oleskelun päivämäärät ja kellonajat. Lähetä sitten yksityinen kutsu, joka on sidottu vieraan puhelinnumeroon, tai jaa julkinen kutsulinkki."
+          "question": "Miten lähetän vieraalle kulkuoikeuden?",
+          "answer": "WIFIGATE-sovelluksesta: valitse sisäänkäynti, aseta majoituksen päivät ja kellonajat ja lähetä vieraalle suojattu yksityinen kutsu, joka vahvistetaan sähköpostilla ja sidotaan hänen puhelinnumeroonsa."
         },
         {
-          "question": "Voivatko siivous- ja huoltohenkilöstö saada omat kulkuoikeudet?",
-          "answer": "Kyllä. Henkilökunta, siivoojat, huolto ja toimittajat saavat kukin oman kulkuoikeutensa, ja kulkuhistoriasta näkee, kuka avasi ja milloin."
+          "question": "Voivatko siivoojat ja huolto saada omat kulkuoikeudet?",
+          "answer": "Kyllä. Työntekijät, siivoojat, huolto ja tavarantoimittajat saavat kukin oman kulkuoikeutensa, ja kulkuhistoriasta näet, kuka avasi ja milloin."
         },
         {
-          "question": "Tarvitaanko hotelleissa ja loma-asunnoissa tilaus?",
-          "answer": "Ei. Maksat kerran WIFIGATE-laitteesta. Kuukausitilausta ei ole, eikä vieraskutsujen lähettämisestä sovelluksesta peritä lisämaksua."
+          "question": "Tarvitsevatko hotellit ja loma-asunnot kuukausitilauksen?",
+          "answer": "Eivät. Maksat WIFIGATE-laitteesta vain kerran, ilman kuukausitilausta, eikä vieraskutsujen lähettäminen sovelluksesta maksa mitään ylimääräistä."
+        },
+        {
+          "question": "Tarvitaanko majoituskohteen sisäänkäynnillä WiFi-yhteys?",
+          "answer": "Ei*. Vieraat avaavat portin tai oven puhelimellaan Bluetooth-yhteydellä, eikä sisäänkäynnillä tarvita nettiyhteyttä.",
+          "note": "* Jos haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain WiFi-verkkoon."
+        },
+        {
+          "question": "Voiko sisään kirjautua, kun vastaanotto on jo kiinni?",
+          "answer": "Kyllä. Lähetä vieraille kutsu etukäteen, niin he pääsevät sisään puhelimellaan niin kauan kuin kulkuoikeus on voimassa, vaikka vastaanotossa ei olisi ketään."
         }
       ]
     },
     "roller-shutters": {
       "label": "Yritysten ja liikkeiden rullaovet",
-      "title": "Rullaoven ohjaus ei kuulu liikkeen ulkopuolelle.",
-      "heroLead": "Ulkona oleva tai työntekijältä toiselle kulkeva kytkin, avainkytkin tai kaukosäädin voi päätyä vääriin käsiin. Siirrä ohjaus liiketilan suojatulle sisäpuolelle ja avaa rullaovi puhelimella. Jokaisella työntekijällä on oma kulkuoikeutensa.",
+      "title": "Rullaovien älykäs ohjaus yrityksille",
+      "heroLead": "Valtuutetut työntekijät avaavat ja sulkevat rullaoven puhelimellaan niin, että koko ovi on näkyvissä. Jokaisella työntekijällä on oma käyttöoikeus, jonka voit perua sovelluksessa. Asentajille ja tavarantoimittajille lähetät linkin, jossa on väliaikainen käyttöoikeus.",
       "highlights": [
         {
           "icon": "shutter",
-          "title": "Ohjaus siirtyy sisälle, ulottumattomiin",
-          "text": "Ulkoseinällä oleva kytkin tai avainkytkin on jokaisen ohikulkijan ulottuvilla. Kun avaus tehdään puhelimella, ohjauspiste voi olla liikkeen sisäpuolella."
+          "title": "Avaimia ei tarvitse teettää lisää",
+          "text": "Anna jokaiselle työntekijälle oma käyttöoikeus, jolla hän avaa ja sulkee rullaoven puhelimellaan."
         },
         {
           "icon": "users",
-          "title": "Oma kulkuoikeus jokaiselle työntekijälle",
-          "text": "Entiselle työntekijälle jätetty avain tai kaukosäädin jatkaa toimintaansa. WIFIGATElla jokaisella työntekijällä on oma käyttöoikeus: myönnät sen ensimmäisenä päivänä ja peruutat sen viimeisenä päivänä ilman, että lukkoja on vaihdettava tai laitteita ei tarvitse kerätä."
+          "title": "Käyttöhistoria",
+          "text": "Kun historia on käytössä, näet, kuka avasi tai sulki rullaoven ja milloin."
         },
         {
           "icon": "phone",
-          "title": "Parempi näkymä rullakaihtimiin",
-          "text": "Jos haluat sulkea rullaoven avainkytkimellä, sinun on seisottava kytkimen vieressä ja pidettävä avainta paikoillaan, kun tarkistat, ettei tiellä ole lapsia tai esineitä. Kun käytät puhelinta, pysy lähellä ja sulje rullaovi mukavasta asennosta niin, että koko alue on näkyvissä."
+          "title": "Hyvä näkyvyys",
+          "text": "Avaa ja sulje rullaovi puhelimella sen lähellä niin, että näet koko alueen."
         }
       ],
-      "paragraph": "Yritysten ja liikkeiden rullaovia ohjataan usein kaukosäätimillä, avaimilla, ulkoisella avainkytkimellä tai tilojen ulkopuolelle asennetuilla kytkimillä. Tällaiset ratkaisut voivat kadota, jäädä entisille työntekijöille, tulla kopioiduiksi tai muuttua alttiiksi kulkupisteeksi. Avaimella avaaminen tai sulkeminen tarkoittaa lisäksi seisomista aivan ohjauspisteen vieressä avain kädessä, joskus ilman kunnollista näkyvyyttä rullaoven alueelle. WIFIGATE siirtää ohjauksen sovellukseen ja kulunhallinnan suojatummalle sisäpuolelle, joten avaat ja suljet vaivattomammin, hallitset työntekijöiden ja toimittajien kulkuoikeuksia ja vähennät riippuvuutta avaimista, kaukosäätimistä ja alttiista kulkupisteistä.",
+      "paragraph": "Yritysten ja liikkeiden rullaovia ohjataan joskus kaukosäätimillä, avaimilla, ulkoseinän avainkytkimellä tai muilla liikkeen ulkopuolella olevilla kytkimillä. Ne voivat kadota, jäädä entisille työntekijöille, tulla kopioiduiksi tai jättää ohjauksen alttiiksi ulkopuolisille. Avaimella avatessa tai sulkiessa on lisäksi seistävä aivan ohjauspisteen vieressä avain kädessä, eikä rullaoven aluetta aina näe kunnolla. WIFIGATE siirtää ohjauksen sovellukseen, ja kulunhallinnan voi sijoittaa sisätiloihin paremmin suojattuun paikkaan. Rullaoven avaaminen ja sulkeminen on helpompaa, hallitset työntekijöiden ja tavarantoimittajien käyttöoikeuksia ja tarvitset vähemmän avaimia, kaukosäätimiä ja alttiita ohjauspisteitä.",
       "benefits": [
         {
           "icon": "users",
-          "title": "Oma kulkuoikeus. Työntekijöille, esihenkilöille ja toimittajille.",
-          "text": "Jokainen saa sovellukseen oman kulkuoikeutensa, ja voit poistaa sen milloin tahansa.",
+          "title": "Oma käyttöoikeus. Työntekijälle, esihenkilölle ja tavarantoimittajalle.",
+          "text": "Jokainen saa sovelluksessa oman käyttöoikeutensa, ja voit perua sen milloin tahansa.",
           "visual": {
             "type": "roster",
-            "heading": "Rullaoven kulkuoikeudet",
-            "status": "Aktiivinen",
+            "heading": "Rullaoven käyttöoikeudet",
+            "status": "Käytössä",
             "rows": [
               {
                 "name": "Liikkeen omistaja",
@@ -189,17 +198,17 @@ export default {
         },
         {
           "icon": "shield-check",
-          "title": "Vähemmän alttiita kulkupisteitä. Ohjaus siirtyy sisälle.",
-          "text": "Ulkoseinällä olevan kytkimen tai avainkytkimen sijaan ohjauspisteen voi sijoittaa liiketilan suojatulle sisäpuolelle.",
+          "title": "Seinäkytkintä ei tarvita",
+          "text": "Avaat ja suljet rullaoven puhelimella, ja ohjain on asennettu liikkeen sisälle. Nykyisen kytkimen voi jättää varalle käsikäyttöä varten.",
           "tags": [
-            "Suojattu sisäpuoli",
-            "Ulottumattomissa"
+            "Ohjain sisätiloissa",
+            "Kytkin varalla"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Avaa ja sulje. Suoraan puhelimesta.",
-          "text": "Valtuutetut käyttäjät ohjaavat rullaovea WIFIGATE-sovelluksesta, eikä kaukosäädintä tarvitse etsiä tai kierrättää työntekijältä toiselle.",
+          "title": "Avaa ja sulje. Suoraan puhelimella.",
+          "text": "Käyttöoikeuden saaneet ohjaavat rullaovea WIFIGATE-sovelluksella. Kaukosäädintä ei tarvitse etsiä eikä kierrättää työntekijältä toiselle.",
           "tags": [
             "Ilman kaukosäätimiä",
             "Suora yhteys"
@@ -208,43 +217,43 @@ export default {
         {
           "icon": "key-off",
           "title": "Vähemmän avaimia, joita voi kopioida tai kadottaa.",
-          "text": "Avain voidaan kopioida, kadottaa tai sitä ei koskaan palauteta. Puhelimen käyttöoikeus on henkilökohtainen, ja peruutat sen napauttamalla.",
+          "text": "Avaimen voi kopioida, kadottaa tai unohtaa palauttaa. Puhelimessa oleva käyttöoikeus on henkilökohtainen, ja voit perua sen sovelluksessa.",
           "tags": [
             "Ei lukon vaihtoa",
-            "Ei laitteiden keräämistä"
+            "Ei avainten keräämistä"
           ]
         },
         {
           "icon": "timer",
-          "title": "Väliaikainen kulkuoikeus. Vain tarvittaessa.",
-          "text": "Jaa toimittajalle tai määräaikaiselle työntekijälle aikarajattu kulkuoikeus, joka lakkaa toimimasta, kun aika umpeutuu.",
+          "title": "Käyttöoikeus valitsemaksesi ajaksi",
+          "text": "Lähetä tavarantoimittajille ja määräaikaisille työntekijöille linkki, jossa on väliaikainen käyttöoikeus.",
           "tags": [
-            "Toimittajat",
+            "Tavarantoimittajat",
             "Määräaikaiset työntekijät"
           ]
         },
         {
           "icon": "eye",
-          "title": "Helppo käyttö selkeällä näkymällä",
-          "text": "Käytä puhelinta mukavasta asennosta rullaoven lähellä. Pidä koko rullaoven alue näkyvissä käyttäessäsi sitä.",
+          "title": "Vaivatonta ohjausta. Koko rullaovi näkyvissä.",
+          "text": "Ohjaat rullaovea puhelimella sopivalta etäisyydeltä sen sijaan, että seisoisit kytkimen vieressä avain kädessä.",
           "tags": [
-            "Mukava etäisyys",
+            "Sopiva etäisyys",
             "Ei avainta kädessä"
           ]
         },
         {
           "icon": "lock",
-          "title": "Päivittäinen käyttö. Siistimpää ja turvallisempaa.",
-          "text": "WIFIGATE asennetaan rullaoven nykyiseen ohjaukseen, ja tiedot tallennetaan salattuina itse laitteeseen.",
+          "title": "Liitetään nykyiseen rullaoveen.",
+          "text": "WIFIGATE liitetään rullaoven nykyiseen ohjaukseen.",
           "tags": [
-            "Sisäpuolinen ratkaisu",
-            "Salatut tiedot"
+            "Nykyinen ohjaus säilyy",
+            "Ohjaus puhelimella"
           ]
         },
         {
           "icon": "store",
-          "title": "Jokaiselle yritykselle, jolla on sähköinen rullaovi.",
-          "text": "Kaikkialle, missä halutaan vähemmän käsistä käsiin kulkevia avaimia ja kaukosäätimiä.",
+          "title": "Kaikille yrityksille, joilla on sähköinen rullaovi.",
+          "text": "Kaikkialle, missä halutaan vähemmän kädestä käteen kiertäviä avaimia ja kaukosäätimiä. Sopii vain yksivaiheisiin rullaoviin.",
           "tags": [
             "Liikkeet",
             "Varastot",
@@ -252,67 +261,69 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Rullaovien älyohjaus yrityksille ja liikkeille | WIFIGATE",
-      "seoDescription": "WIFIGATE ohjaa yritysten ja liikkeiden rullaovia puhelimella: kulkuoikeuksien hallinta, vähemmän avaimia ja kaukosäätimiä, vähemmän alttiita kulkupisteitä.",
-      "imageAlt": "Liikkeen omistaja avaa liikkeen rullaoven puhelimella",
+      "seoTitle": "Rullaovien älykäs ohjaus yrityksille ja liikkeille | WIFIGATE",
+      "seoDescription": "Ohjaa yrityksen tai liikkeen rullaovia puhelimella. WIFIGATElla hallitset käyttöoikeuksia ja tarvitset vähemmän avaimia, kaukosäätimiä ja alttiita ohjauspisteitä.",
+      "imageAlt": "Yrittäjä avaa liikkeensä rullaoven puhelimella",
       "faq": [
         {
           "question": "Miten WIFIGATE avaa rullaoven?",
-          "answer": "WIFIGATE kytketään rullaoven ohjaukseen, ja valtuutetut henkilöt avaavat ja sulkevat sen WIFIGATE-sovelluksesta. Ohjaus on suojatulla sisäpuolella alttiin avainkytkimen tai kaukosäätimen sijaan."
+          "answer": "Hallitset rullaovea WIFIGATE-sovelluksessa ja avaat ja suljet sen suoraan puhelimella Bluetooth-yhteydellä."
         },
         {
-          "question": "Voiko jokaisella työntekijällä olla oma kulkuoikeus rullaoveen?",
-          "answer": "Kyllä. Jokainen työntekijä, esihenkilö tai toimittaja saa henkilökohtaisen kulkuoikeuden, jonka voit poistaa milloin tahansa ilman avainten tai kaukosäätimien keräämistä."
+          "question": "Voiko jokaisella työntekijällä olla oma käyttöoikeus rullaoveen?",
+          "answer": "Kyllä. Jokainen työntekijä, esihenkilö tai tavarantoimittaja saa henkilökohtaisen käyttöoikeuden, jonka voit poistaa milloin tahansa. Avaimia tai kaukosäätimiä ei tarvitse kerätä takaisin."
         },
         {
-          "question": "Voinko antaa toimittajalle väliaikaisen kulkuoikeuden?",
-          "answer": "Kyllä. Voit jakaa aikarajatun kulkuoikeuden toimittajalle tai määräaikaiselle työntekijälle, ja se lakkaa toimimasta, kun aika umpeutuu."
+          "question": "Voinko antaa tavarantoimittajalle väliaikaisen käyttöoikeuden?",
+          "answer": "Kyllä. Voit antaa tavarantoimittajalle tai määräaikaiselle työntekijälle aikarajatun käyttöoikeuden.*",
+          "note": "* Myös tavarantoimittajan on asennettava WIFIGATE-sovellus, jotta hän voi avata ja sulkea rullaoven turvallisesti."
         },
         {
-          "question": "Voinko nähdä kuka avasi rullaoven ja milloin?",
-          "answer": "Kyllä. Toimintahistoria näyttää kuka on käyttänyt rullaovea ja milloin."
+          "question": "Näenkö, kuka avasi rullaoven ja milloin?",
+          "answer": "Kyllä. Käyttöhistoriasta näet, kuka käytti rullaovea ja milloin."
         },
         {
-          "question": "Pitääkö minun vaihtaa rullaovi tai moottori?",
-          "answer": "Ei. WIFIGATE muodostaa yhteyden olemassa olevaan rullaoven ohjaimeen."
+          "question": "Pitääkö rullaovi tai sen moottori vaihtaa?",
+          "answer": "Ei. WIFIGATE asennetaan rullaoven nykyiseen ohjaukseen."
         },
         {
           "question": "Voinko avata rullaoven etänä?",
-          "answer": "Ei. Sähkökäyttöistä rullaovea voi käyttää WIFIGATE-sovelluksesta vain, kun olet sen lähellä."
+          "answer": "Et. Turvallisuussyistä sähköistä rullaovea voi käyttää WIFIGATE-sovelluksella vain oven lähellä."
         },
         {
-          "question": "Tarvitseeko yritykseni Internet- tai Wi-Fi-yhteyden?",
-          "answer": "Ei. Avaaminen puhelimesta rullaoven lähellä toimii Bluetoothin kautta, eikä se ole riippuvainen Internetistä."
+          "question": "Tarvitaanko yrityksessä netti- tai WiFi-yhteys?",
+          "answer": "Ei*. Avaaminen puhelimella rullaoven lähellä toimii Bluetooth-yhteydellä eikä riipu netistä.",
+          "note": "* Jos käytät etähallintaan WIFIGATE Manageria, yhdistä ohjain WiFi-verkkoon."
         }
       ]
     },
     "electric-gates": {
       "label": "Sähköportit ja pysäköintipuomit",
-      "title": "Portin avaamisesta ei pidä maksaa kuukausittain.",
-      "heroLead": "Puhelimella toimiviin porttiratkaisuihin liittyy usein kuukausitilaus, joka veloitetaan kuukaudesta toiseen. Siirry älykkääseen avaukseen ilman tilausmaksuja ja toistuvia veloituksia, henkilökohtaisilla kulkuoikeuksilla ja automaattisella avauksella vakituisille käyttäjille.",
+      "title": "Sähköporttien ja pysäköintipuomien älykäs avaus",
+      "heroLead": "Avaa portti tai pysäköintipuomi puhelimella. Auto Open avaa sisäänkäynnin, kun saavut, ja puhelin pysyy taskussa. Maksat ohjaimesta vain kerran, ja avaaminen paikan päällä toimii ilman kuukausitilausta.",
       "highlights": [
         {
           "icon": "handsfree",
-          "title": "Automaattinen avaus päivittäin saapuessa",
-          "text": "Automaattinen avaus (Auto Open) tunnistaa, että olet perillä, ja avaa portin puolestasi. Ei kaukosäätimen etsimistä hansikaslokerosta, ei puhelimen näpräämistä eikä ikkunan avaamista sateessa."
+          "title": "Automaattinen avaus arjen kulkuun",
+          "text": "Automaattinen avaus (Auto Open) tunnistaa, että olet saapunut, ja avaa portin puolestasi."
         },
         {
           "icon": "clock",
-          "title": "Väliaikainen kulkuoikeus toimittajalle tai vieraalle",
-          "text": "Sen sijaan, että vastaisit huonoon aikaan tuleviin puheluihin portin avaamisesta, lähetä kulkuoikeus, joka on voimassa vain sen ajan, kun sitä oikeasti tarvitaan, ja sulkeutuu sen jälkeen itsestään."
+          "title": "Väliaikainen kulkuoikeus tavarantoimittajalle tai vieraalle",
+          "text": "Sen sijaan, että avaisit portin etänä jokaiselle tavarantoimittajalle tai vieraalle, lähetä väliaikainen kulkuoikeus etukäteen."
         },
         {
-          "icon": "gate",
-          "title": "Vakaus, luotettavuus ja yksityisyys",
-          "text": "Nimet ja puhelinnumerot ovat arkaluonteisia tietoja, varsinkin tekoälyn aikakaudella. WIFIGATEssa käyttäjätiedot tallennetaan itse laitteeseen salattuina ja suojassa internetiltä, ja järjestelmä on vakaa ja luotettava päivittäiseen avaamiseen."
+          "icon": "nobill",
+          "title": "Ei kuukausitilausta. Ei toistuvia veloituksia.",
+          "text": "Maksat laitteesta vain kerran. Ei kuukausitilausta eikä toistuvia maksuja."
         }
       ],
-      "paragraph": "Sähköportteja ja pysäköintipuomeja käyttävät asukkaat, työntekijät, vieraat ja toimittajat, mutta kaukosäätimien, koodien ja ”avaatko portin” -puheluiden hallinnasta tulee nopeasti hankalaa. WIFIGATElla avaat portin puhelimella, jaat pysyviä tai väliaikaisia kulkuoikeuksia, käytät automaattista avausta vakituisille käyttäjille ja asetat ajastettuja tapahtumia tarpeen mukaan. Järjestelmä on suunniteltu turvalliseen, salattuun ja yksityiseen toimintaan ilman kuukausitilausta tai toistuvaa veloitusta, ja nykyiset kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla.",
+      "paragraph": "Sähköporttien ja pysäköintipuomien kautta kulkevat asukkaat, työntekijät, vieraat ja tavarantoimittajat, mutta kaukosäätimien, koodien ja ”avaatko portin?” -puheluiden hallinta käy nopeasti työlääksi. WIFIGATElla avaat portin puhelimella, annat pysyviä tai väliaikaisia kulkuoikeuksia, otat automaattisen avauksen käyttöön vakituisille käyttäjille ja luot tarvittaessa ajastettuja tapahtumia. Järjestelmä on suunniteltu toimimaan turvallisesti, salatusti ja yksityisesti ilman kuukausitilausta tai toistuvia veloituksia, ja nykyisiä kaukosäätimiä voi käyttää edelleen sovelluksen rinnalla.",
       "benefits": [
         {
           "icon": "smartphone",
-          "title": "Portti tai pysäköintipuomi. Suoraan puhelimesta.",
-          "text": "Jokainen, jolle on annettu pysyvä tai väliaikainen kulkuoikeus, avaa sähköportin tai pysäköintipuomin WIFIGATE-sovelluksesta.",
+          "title": "Portti tai pysäköintipuomi. Suoraan puhelimella.",
+          "text": "Jokainen, jolla on pysyvä tai väliaikainen kulkuoikeus, avaa sähköportin tai pysäköintipuomin WIFIGATE-sovelluksella Bluetooth-yhteydellä.",
           "tags": [
             "Sähköportti",
             "Pysäköintipuomi",
@@ -326,17 +337,17 @@ export default {
               {
                 "time": "07:42",
                 "name": "Laura · asukas",
-                "event": "Avattu"
+                "event": "Avaus"
               },
               {
                 "time": "08:15",
                 "name": "Mikko · työntekijä",
-                "event": "Avattu"
+                "event": "Avaus"
               },
               {
                 "time": "10:30",
-                "name": "Juha · toimittaja",
-                "event": "Avattu"
+                "name": "Juha · tavarantoimittaja",
+                "event": "Avaus"
               }
             ]
           }
@@ -352,122 +363,122 @@ export default {
         },
         {
           "icon": "send",
-          "title": "Väliaikainen kulkuoikeus. Sulkeutuu itsestään.",
-          "text": "Sen sijaan, että vastaisit puheluihin portin avaamisesta, lähetä kulkuoikeus, joka on voimassa vain sen ajan, kun sitä tarvitaan.",
+          "title": "Väliaikainen kulkuoikeus. Päättyy itsestään.",
+          "text": "Sen sijaan, että vastailisit puheluihin portin avaamisesta, lähetä etukäteen kulkuoikeus, joka on voimassa vain sen ajan, kun sitä tarvitaan.",
           "tags": [
             "Vieraat",
-            "Toimittajat",
+            "Tavarantoimittajat",
             "Työntekijät"
           ]
         },
         {
           "icon": "hands-free",
-          "title": "Auto Open. Portti aukeaa, kun saavut.",
-          "text": "Automaattinen avaus tunnistaa vakituisen käyttäjän saapumisen ja avaa portin: ei kaukosäätimen etsimistä eikä ikkunan avaamista sateessa.",
+          "title": "Portti avautuu, kun saavut.",
+          "text": "Valtuutetut käyttäjät pääsevät sisään automaattisesti.",
           "tags": [
             "Vakituiset käyttäjät",
-            "Päivittäinen saapuminen"
+            "Päivittäinen kulku"
           ]
         },
         {
           "icon": "calendar-clock",
           "title": "Ajastetut tapahtumat. Päivien ja kellonaikojen mukaan.",
-          "text": "Määritä etukäteen, minä päivinä ja kellonaikoina portti pysyy auki, viikoittaisena tai kertaluonteisena tapahtumana.",
+          "text": "Määritä etukäteen, minä päivinä ja kellonaikoina portti pysyy auki, joko viikoittain tai yhden kerran.",
           "tags": [
-            "Viikoittainen",
-            "Kertaluonteinen"
+            "Viikoittain",
+            "Yhden kerran"
           ]
         },
         {
           "icon": "remote",
           "title": "Sovellus tai kaukosäädin. Sinä valitset.",
-          "text": "Nykyiset kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla, joten mitään ei tarvitse heittää pois.",
+          "text": "Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovelluksen rinnalla.",
           "tags": [
             "Nykyiset kaukosäätimet",
-            "Sovellusohjaus"
+            "Ohjaus sovelluksella"
           ]
         },
         {
           "icon": "user-plus",
-          "title": "Vähemmän jaettavia fyysisiä kaukosäätimiä.",
-          "text": "Sen sijaan, että jakaisit kaukosäätimen jokaiselle asukkaalle, työntekijälle tai toimittajalle, anna kullekin henkilökohtainen kulkuoikeus sovelluksessa.",
+          "title": "Oma kulkuoikeus kaukosäätimen sijaan.",
+          "text": "Asukkaat, työntekijät ja tavarantoimittajat saavat kukin sovelluksessa oman kulkuoikeutensa. Huollettavia kaukosäätimiä ei tarvita.",
           "tags": [
-            "Henkilökohtainen kulkuoikeus",
+            "Oma kulkuoikeus",
             "Hallinta sovelluksessa"
           ]
         },
         {
           "icon": "history",
           "title": "Avaushistoria. Valvontaa ja läpinäkyvyyttä.",
-          "text": "Näet viimeaikaisesta kulkuhistoriasta, kuka avasi portin ja milloin.",
+          "text": "Kulkuhistorian viimeisimmistä käynneistä näet, kuka avasi portin ja milloin.",
           "tags": [
-            "Viimeaikainen historia",
+            "Historia saatavilla",
             "Kuka ja milloin"
           ]
         }
       ],
-      "seoTitle": "Sähköportit ja pysäköintipuomit ilman tilausta | WIFIGATE",
-      "seoDescription": "WIFIGATE avaa sähköportit ja pysäköintipuomit puhelimella: automaattinen avaus, ajastukset, nykyiset kaukosäätimet ja kulkuoikeudet ilman kuukausitilausta.",
+      "seoTitle": "Sähköportit ja pysäköintipuomit ilman kuukausitilausta | WIFIGATE",
+      "seoDescription": "Avaa sähköportit ja pysäköintipuomit puhelimella. WIFIGATE: Auto Open, ajastukset, nykyiset kaukosäätimet ja kulkuoikeuksien hallinta ilman kuukausitilausta.",
       "imageAlt": "Kuljettaja avaa pysäköintipuomin ja sähköportin puhelimella",
       "faq": [
         {
-          "question": "Tarvitseeko portti SIM-kortin tai internetin?",
-          "answer": "Ei*. Avaaminen puhelimella portilla toimii Bluetoothin kautta ilman SIM-korttia, internet-liittymää tai Wi-Fi-reititintä.",
-          "note": "* Kun haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain Wi-Fi-verkkoon. Silloinkin avaaminen puhelimella portilla toimii edelleen Bluetoothin kautta."
+          "question": "Tarvitaanko portilla WiFi-yhteys tai SIM-kortti?",
+          "answer": "Ei*. Avaaminen puhelimella portin lähellä toimii Bluetooth-yhteydellä eikä riipu netistä.",
+          "note": "* Jos haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain WiFi-verkkoon. Silloinkin avaaminen puhelimella portin lähellä toimii edelleen Bluetooth-yhteydellä."
         },
         {
-          "question": "Voinko jatkaa nykyisten kaukosäätimieni käyttöä?",
-          "answer": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla.",
-          "note": "* Malleissa, joissa on kaukosäädintuki, yhteensopivuuden tarkistuksen jälkeen."
+          "question": "Voinko edelleen käyttää nykyisiä kaukosäätimiäni?",
+          "answer": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovelluksen rinnalla.",
+          "note": "* Kaukosäätimiä tukevissa malleissa, kun yhteensopivuus on tarkistettu."
         },
         {
-          "question": "Onko kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta ja toistuvaa veloitusta.",
-          "note": "* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu."
+          "question": "Onko käytöstä kuukausimaksua?",
+          "answer": "Ei*. Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
+          "note": "* Etähallinta WIFIGATE Managerilla on erillinen palvelu."
         },
         {
-          "question": "Miten annan toimittajalle tai vieraalle väliaikaisen kulkuoikeuden?",
-          "answer": "Lähetä WIFIGATE-sovelluksesta etukäteen kulkuoikeus sille aikavälille, jolloin sitä tarvitaan, ja se sulkeutuu itsestään.*",
-          "note": "* Toimittajan tai vieraan on asennettava WIFIGATE-sovellus voidakseen avata portin."
+          "question": "Miten annan tavarantoimittajalle tai vieraalle väliaikaisen kulkuoikeuden?",
+          "answer": "Lähetä WIFIGATE-sovelluksesta etukäteen kulkuoikeus sille ajalle, jolloin sitä tarvitaan. Se päättyy itsestään.*",
+          "note": "* Tavarantoimittajan tai vieraan on asennettava WIFIGATE-sovellus, jotta hän voi avata portin."
         },
         {
           "question": "Miten automaattinen avaus (Auto Open) toimii?",
-          "answer": "Järjestelmän ylläpitäjät päättävät, kuka saa automaattisen avauksen. Ne, joilla se on, pääsevät sisään portin avautuessa itsestään, ottamatta puhelinta taskusta."
+          "answer": "Järjestelmän ylläpitäjät päättävät, kenelle automaattinen avaus sallitaan. Heille portti avautuu itsestään, eikä puhelinta tarvitse ottaa taskusta."
         },
         {
           "question": "Näenkö, kuka avasi portin ja milloin?",
           "answer": "Kyllä*. Kun kulkuhistoria on käytössä, näet sovelluksesta, kuka avasi portin ja milloin.",
-          "note": "* WIFIGATE Managerin ja Wi-Fi-verkkoon yhdistetyn ohjaimen avulla voit katsoa historiaa ja hallita kulkuoikeuksia mistä tahansa verkkohallintapaneelin kautta."
+          "note": "* WIFIGATE Managerilla ja WiFi-verkkoon yhdistetyllä ohjaimella voit katsoa historiaa ja hallita kulkuoikeuksia selaimen hallintapaneelista, missä tahansa oletkin."
         }
       ]
     },
     "garage-doors": {
-      "label": "Autotallin ovet ja yksityinen pysäköinti",
-      "title": "Halvan RF-kaukosäätimen voi kopioida helposti.",
-      "heroLead": "Yksinkertaiset RF-kaukosäätimet voivat olla helppoja kopioida, ja ne voivat päästää sisään henkilöitä, joille kulkuoikeutta ei ole koskaan annettu. WIFIGATE suojaa kulun kehittyneillä suojauskerroksilla, salatulla tallennuksella ja käyttäjien yksityisyyden suojalla.",
+      "label": "Autotallin ovet ja yksityiset pysäköintipaikat",
+      "title": "Älykäs kulunhallinta autotalleihin ja yksityisille pysäköintipaikoille",
+      "heroLead": "Avaa autotallin ovi tai pysäköintipaikan portti puhelimella. Perheenjäsenet saavat oman kulkuoikeuden, ja vieraille voit antaa väliaikaisen. Näin tarvitset kaukosäätimiä vähemmän.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Kadonnut kaukosäädin ei ole enää ongelma",
-          "text": "Taskusta pudonnut kaukosäädin avaa autotallin yhä sille, joka sen löytää, eikä sitä voi mitätöidä. Puhelimessa olevan kulkuoikeuden poistat hetkessä, ilman moottorin vaihtoa tai kaukosäätimien uudelleenkoodausta."
-        },
-        {
-          "icon": "users",
-          "title": "Tiedät, kuka avasi ja milloin",
-          "text": "Kun kaikki käyttävät samaa kaukosäädintä, ei voi tietää, kuka tuli sisään. WIFIGATEssa jokainen käyttäjä avaa omalla kulkuoikeudellaan, ja kulkuhistoriasta näkee, kuka avasi ja milloin."
-        },
-        {
           "icon": "phone",
-          "title": "Vähemmän fyysisiä kulkuvälineitä",
-          "text": "Sen sijaan, että jokaiselle autolle ja käyttäjälle olisi oma kaukosäädin, avaat puhelimella, joka on jo mukanasi. Vähemmän kaukosäätimiä ostettavaksi, koodattavaksi, luovutettavaksi ja hallittavaksi."
+          "title": "Puhelin kaukosäätimen tilalle",
+          "text": "Lisää kaukosäätimiä ei tarvita. Avaat autotallin puhelimesi sovelluksella."
+        },
+        {
+          "icon": "private",
+          "title": "Salaus ja tietoturva",
+          "text": "Kaukosäätimissä voi olla tietoturva-aukkoja, ja niiden signaali voidaan kopioida. WIFIGATE-sovellus muodostaa autotalliin salatun ja suojatun yhteyden."
+        },
+        {
+          "icon": "history",
+          "title": "Kulkuhistoria",
+          "text": "Kun historia on käytössä, näet, kuka avasi tai sulki autotallin ja milloin."
         }
       ],
-      "paragraph": "Autotallin ovia ja yksityisten pysäköintipaikkojen sisäänajoja ohjataan yleensä fyysisillä kaukosäätimillä, jotka voivat kadota, jäädä henkilöille, jotka eivät enää tarvitse kulkuoikeutta, tai tulla tietyissä tilanteissa kopioiduiksi. WIFIGATElla siirrät ohjauksen digitaaliseen kulkuun puhelimella, hallitset perheenjäsenten, työntekijöiden tai vieraiden kulkuoikeuksia ja jaat väliaikaisen kulkuoikeuden luovuttamatta kaukosäädintä tai koodia. Tuloksena on kätevämpi, yksityisempi ja selkeämpi käyttökokemus, jossa riippuvuus fyysisistä kulkuvälineistä vähenee.",
+      "paragraph": "Autotallin ovia ja yksityisiä pysäköintipaikkoja ohjataan yleensä fyysisillä kaukosäätimillä. Ne voivat kadota, jäädä ihmisille, jotka eivät enää tarvitse kulkuoikeutta, tai joissakin tapauksissa tulla kopioiduiksi. WIFIGATE siirtää ohjauksen puhelimeen: hallitset perheenjäsenten, työntekijöiden tai vieraiden digitaalisia kulkuoikeuksia ja annat väliaikaisen kulkuoikeuden luovuttamatta kaukosäädintä tai koodia. Käyttö on kätevämpää, yksityisempää ja selkeämpää, ja fyysisiä avausvälineitä tarvitaan vähemmän.",
       "benefits": [
         {
           "icon": "users",
           "title": "Oma kulkuoikeus jokaiselle tulijalle.",
-          "text": "Lisää ja poista sovelluksessa perheenjäseniä, työntekijöitä ja vieraita, ja jokainen avaa omasta puhelimestaan omalla kulkuoikeudellaan.",
+          "text": "Lisää ja poista sovelluksessa perheenjäseniä, työntekijöitä ja vieraita. Jokainen avaa omalla puhelimellaan ja omalla kulkuoikeudellaan Bluetooth-yhteydellä.",
           "tags": [
             "Perheenjäsenet",
             "Työntekijät",
@@ -476,7 +487,7 @@ export default {
           "visual": {
             "type": "roster",
             "heading": "Autotallin kulkuoikeudet",
-            "status": "Aktiivinen",
+            "status": "Käytössä",
             "rows": [
               {
                 "name": "Äiti",
@@ -495,18 +506,18 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Pienempi riski kadonneista tai kopioiduista kaukosäätimistä.",
-          "text": "Kadonnut, eteenpäin annettu tai kopioitu kaukosäädin voi avata yhä, mutta puhelimessa olevan kulkuoikeuden poistat sovelluksesta hetkessä.",
+          "title": "Pienempi riski, jos kaukosäädin katoaa tai kopioidaan.",
+          "text": "Kun kulkuoikeutta ei enää tarvita, poistat sen sovelluksesta heti. Kaukosäätimiä ei tarvitse vaihtaa eikä ohjelmoida uudelleen.",
           "tags": [
             "Katoaminen",
-            "Luovutus",
+            "Luovuttaminen",
             "Kopiointi"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Autotallin ovi aukeaa puhelimella.",
-          "text": "WIFIGATE kytketään autotallin oveen, ja avaat sen WIFIGATE-sovelluksesta puhelimella, joka on jo mukanasi.",
+          "title": "Autotallin ovi avautuu puhelimella.",
+          "text": "WIFIGATE liitetään autotallin oven ohjausyksikköön, ja avaat oven yhdellä napautuksella sovelluksessa.",
           "tags": [
             "Suora yhteys",
             "Ei SIM-korttia"
@@ -514,17 +525,17 @@ export default {
         },
         {
           "icon": "card-off",
-          "title": "Vähemmän kaukosäätimiä. Vähemmän vaivaa.",
-          "text": "Vähemmän kaukosäätimiä ostettavaksi, koodattavaksi, luovutettavaksi ja hallittavaksi, kun jokaiselle autolle ja käyttäjälle ei tarvita omaansa.",
+          "title": "Ei kuukausitilausta. Ei toistuvia veloituksia.",
+          "text": "Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta.",
           "tags": [
-            "Nykyisten kaukosäätimien rinnalla",
-            "Ei tilausta"
+            "Kertamaksu",
+            "Ei kuukausitilausta"
           ]
         },
         {
           "icon": "timer",
-          "title": "Väliaikainen kulkuoikeus. Ilman kaukosäätimen luovutusta.",
-          "text": "Asentaja tai vieras saa väliaikaisen kulkuoikeuden, joka päättyy valitsemanasi hetkenä, eikä kaukosäädintä tai koodia tarvitse luovuttaa.",
+          "title": "Väliaikainen kulkuoikeus. Kaukosäädintä ei tarvitse luovuttaa.",
+          "text": "Asentaja tai vieras saa väliaikaisen kulkuoikeuden, joka päättyy itsestään valitsemanasi ajankohtana.",
           "tags": [
             "Asentajat",
             "Vieraat"
@@ -532,18 +543,18 @@ export default {
         },
         {
           "icon": "garage",
-          "title": "Yksityiseen pysäköintiin, omakotitaloon ja pihalliseen asuntoon.",
-          "text": "WIFIGATE asennetaan autotallin oven tai pysäköinnin sisäänajon nykyiseen ohjaukseen, omakotitalossa tai pihallisessa asunnossa.",
+          "title": "Yksityiselle pysäköintipaikalle, omakotitaloon ja pihalliseen asuntoon.",
+          "text": "WIFIGATE asennetaan autotallin oven tai pysäköintipaikan sisäänajon nykyiseen ohjausyksikköön omakotitalossa tai pihallisessa asunnossa.",
           "tags": [
-            "Yksityinen autotalli",
-            "Yksityinen pysäköinti",
+            "Oma autotalli",
+            "Oma pysäköintipaikka",
             "Pihalliset asunnot"
           ]
         },
         {
           "icon": "shield-check",
-          "title": "Yksityisempi ja turvallisempi kulku.",
-          "text": "WIFIGATE suojaa kulun kehittyneillä suojauskerroksilla ja salatulla tallennuksella sekä pitää käyttäjien yksityisyyden turvassa.",
+          "title": "Yksityisempää ja turvallisempaa kulkua.",
+          "text": "WIFIGATE suojaa kulkua kehittyneillä suojauskerroksilla ja salatulla tallennuksella ja huolehtii käyttäjien yksityisyydestä.",
           "tags": [
             "Salattu tallennus",
             "Suojauskerrokset",
@@ -552,120 +563,120 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Kätevämpää ja turvallisempaa. Joka päivä.",
-          "text": "Viimeaikaisesta kulkuhistoriasta näet, kuka avasi autotallin ja milloin.",
+          "title": "Valvontaa ja läpinäkyvyyttä.",
+          "text": "Jokainen perheenjäsen avaa omalla kulkuoikeudellaan, joten historiasta näet, kuka tuli sisään.",
           "tags": [
             "Kulkuhistoria",
             "Kuka ja milloin"
           ]
         }
       ],
-      "seoTitle": "Autotallin oven ja pysäköinnin älyavaus | WIFIGATE",
-      "seoDescription": "WIFIGATE avaa autotallin ovet ja yksityisen pysäköinnin puhelimella: vähemmän kaukosäätimiä, väliaikaiset kulkuoikeudet ja yksityisempi kulunhallinta.",
-      "imageAlt": "Mies avaa yksityisen autotallin oven puhelimella modernin talon edessä",
+      "seoTitle": "Autotallin ja pysäköintipaikan älykäs avaus | WIFIGATE",
+      "seoDescription": "Avaa autotallin ovi ja pysäköintipaikan portti puhelimella. WIFIGATE: vähemmän kaukosäätimiä, väliaikaiset kulkuoikeudet ja yksityisempi kulunhallinta.",
+      "imageAlt": "Mies avaa puhelimella oman autotallinsa oven nykyaikaisen talon edustalla",
       "faq": [
         {
           "question": "Miten avaan autotallin oven puhelimella?",
-          "answer": "WIFIGATE kytketään autotallin oven ohjaukseen, ja jokainen, jolla on kulkuoikeus, avaa oven yhdellä napautuksella WIFIGATE-sovelluksessa Bluetoothin kautta."
+          "answer": "WIFIGATE liitetään autotallin oven ohjausyksikköön, ja jokainen kulkuoikeuden saanut avaa oven yhdellä napautuksella WIFIGATE-sovelluksessa Bluetooth-yhteydellä."
         },
         {
           "question": "Pitääkö autotallin ovi tai sen moottori vaihtaa?",
-          "answer": "Ei. WIFIGATE asennetaan autotallin oven tai pysäköinnin sisäänajon nykyiseen ohjaukseen."
+          "answer": "Ei. WIFIGATE asennetaan autotallin oven tai pysäköintipaikan sisäänajon nykyiseen ohjausyksikköön."
         },
         {
-          "question": "Voinko jatkaa nykyisten kaukosäätimieni käyttöä?",
-          "answer": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovellusohjauksen rinnalla.",
-          "note": "* Malleissa, joissa on kaukosäädintuki, yhteensopivuuden tarkistuksen jälkeen."
+          "question": "Voinko edelleen käyttää nykyisiä kaukosäätimiäni?",
+          "answer": "Kyllä*. Järjestelmän kanssa yhteensopivat kaukosäätimet toimivat edelleen sovelluksen rinnalla.",
+          "note": "* Kaukosäätimiä tukevissa malleissa, kun yhteensopivuus on tarkistettu."
         },
         {
           "question": "Miten annan asentajalle tai vieraalle väliaikaisen kulkuoikeuden?",
-          "answer": "Lähetä WIFIGATE-sovelluksesta etukäteen väliaikainen kulkuoikeus, ja se päättyy itsestään valitsemanasi hetkenä.*",
-          "note": "* Asentajan tai vieraan on asennettava WIFIGATE-sovellus voidakseen avata autotallin."
+          "answer": "Lähetä väliaikainen kulkuoikeus etukäteen WIFIGATE-sovelluksesta.*",
+          "note": "* Asentajan tai vieraan on asennettava WIFIGATE-sovellus, jotta hän voi avata autotallin."
         },
         {
-          "question": "Tarvitseeko autotalli internetin?",
-          "answer": "Ei*. Avaaminen puhelimella autotallilla toimii Bluetoothin kautta ilman SIM-korttia ja ilman reititintä.",
-          "note": "* Kun haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjaus Wi-Fi-verkkoon. Silloinkin avaaminen puhelimella autotallilla toimii edelleen Bluetoothin kautta."
+          "question": "Tarvitaanko autotallissa nettiyhteys?",
+          "answer": "Ei*. Avaaminen puhelimella autotallin lähellä toimii Bluetooth-yhteydellä ilman SIM-korttia ja reititintä.",
+          "note": "* Jos haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain WiFi-verkkoon. Silloinkin avaaminen puhelimella autotallin lähellä toimii edelleen Bluetooth-yhteydellä."
         },
         {
-          "question": "Onko kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta kerran, ja puhelimella avaaminen on käytettävissä ilman tilausta ja toistuvaa veloitusta.",
-          "note": "* Etähallinta WIFIGATE Managerin kautta on erillinen palvelu."
+          "question": "Onko käytöstä kuukausimaksua?",
+          "answer": "Ei*. Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
+          "note": "* Etähallinta WIFIGATE Managerilla on erillinen palvelu."
         }
       ]
     },
     "private-homes": {
-      "label": "Yksityiskodit",
-      "title": "Koti ei ole julkinen tila.",
-      "heroLead": "Lähetille, huoltomiehelle tai vieraalle antamasi ovikoodi jää hänelle vielä kauan käynnin jälkeen ja kulkee eteenpäin sinun tietämättäsi. Anna jokaiselle henkilökohtainen, aikarajattu kulkuoikeus ja vähennä luvattomia sisäänpääsyjä ja varkausriskiä.",
+      "label": "Omakotitalot",
+      "title": "Älykäs kulunhallinta omakotitaloihin",
+      "heroLead": "Kun tulet kotiin, portti avautuu automaattisesti, ja puhelin pysyy taskussa. Vieraille ja läheteille lähetät linkin, jossa on saapumisohjeet ja väliaikainen kulkuoikeus. Ovipuhelimen koodia ei tarvitse jakaa jokaista käyntiä varten.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Ovikoodi kiertää käsistä käsiin",
-          "text": "Koodi päätyy läheteille, huoltomiehille ja vieraille ja heiltä eteenpäin sinun tietämättäsi. Ja vuosien mittaan näppäimistön neljä kulunutta näppäintä paljastavat itse, mistä numeroista koodi koostuu."
+          "icon": "handsfree",
+          "title": "Portti avautuu, kun tulet kotiin",
+          "text": "Auto Open avaa portin automaattisesti, ja puhelin pysyy taskussa."
         },
         {
-          "icon": "clock",
-          "title": "Itsestään päättyvä kulkuoikeus pienentää riskiä",
-          "text": "Viisi minuuttia tarvitseva lähetti saa viisi minuuttia. Kun kulkuoikeus päättyy itsestään, sisäänpääsy ei jää kenellekään, jolle se ei enää kuulu. Juuri se vähentää luvattomia sisäänpääsyjä ja varkausriskiä."
+          "icon": "invite",
+          "title": "Väliaikainen kutsulinkki vieraille ja läheteille",
+          "text": "Lähetä yhdellä napautuksella linkki, jossa on saapumisohjeet ja kulkuoikeus valitsemaksesi ajaksi."
         },
         {
           "icon": "roster",
-          "title": "Lista arvailun sijaan",
-          "text": "Jaetulla koodilla ei ole haltijaluetteloa. Tilalle tulee lista, jossa jokaisella kulkuoikeudella on nimi, joten on aina selvää, kuka pääsee kotiin sisään."
+          "title": "Jokaiselle oma kulkuoikeus",
+          "text": "Perheenjäsenet ja vakituiset huoltohenkilöt saavat omat kulkuoikeudet. Sovelluksesta näet, kenellä on kulkuoikeus, ja voit perua sen tarvittaessa."
         }
       ],
-      "paragraph": "Yksityiskodeissa koodilukot, avaimet ja kaukosäätimet voivat muodostua heikoksi kohdaksi. Ajan myötä koodilukon näppäimiin tulee kulumaa tai jälkiä, kaukosäätimet katoavat tai kulkevat ihmiseltä toiselle, ja koodi annetaan joskus lähettien, huoltomiesten tai vieraiden käyttöön, joille se jää vielä pitkään tarpeen jälkeen. WIFIGATElla hallitset sisäänkäyntiä puhelimella, jaat väliaikaisen kulkuoikeuden vieraalle paljastamatta pysyvää koodia ja perut kulkuoikeudet helposti vaihtamatta lukkoja, koodeja tai kaukosäätimiä.",
+      "paragraph": "Omakotitalossa koodilukot, avaimet ja kaukosäätimet voivat muodostua turvallisuuden heikoksi lenkiksi. Ajan mittaan koodilukon näppäimet kuluvat tai niihin jää jälkiä, kaukosäätimet voivat kadota tai kiertää ihmiseltä toiselle, ja joskus koodi annetaan läheteille, huoltohenkilöille tai vieraille ja jää heille vielä silloinkin, kun sitä ei enää tarvita. WIFIGATElla hallitset sisäänkäyntiä puhelimella, annat vieraalle väliaikaisen kulkuoikeuden paljastamatta pysyvää koodia ja perut kulkuoikeudet helposti vaihtamatta lukkoja, koodeja tai kaukosäätimiä.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Väliaikainen kulkuoikeus. Lähetille, vieraalle ja huoltomiehelle.",
-          "text": "Lähetä aikarajattu kutsu, joka toimii vain valitsemanasi aikana, paljastamatta pysyvää koodia.",
+          "title": "Väliaikainen kulkuoikeus. Lähetille, vieraalle ja huoltohenkilölle.",
+          "text": "Lähetä vieraalle linkki, jossa on sijaintitiedot ja väliaikainen avausoikeus. Ovipuhelimen koodia ei tarvitse jakaa.",
           "tags": [
             "Lähetit",
             "Vieraat",
-            "Huoltomiehet"
+            "Huoltohenkilöt"
           ],
           "visual": {
             "type": "invite",
             "heading": "Vieraskutsu",
             "status": "Voimassa",
-            "guest": "Huoltomies",
-            "when": "Tänään, 10:00–12:00",
+            "guest": "Huoltohenkilö",
+            "when": "Tänään 10:00–12:00",
             "note": "Päättyy itsestään"
           }
         },
         {
           "icon": "key-off",
-          "title": "Pienempi riski kiertävistä koodeista ja kaukosäätimistä.",
-          "text": "Jokaisella on henkilökohtainen kulkuoikeus puhelimessaan, joten läheteille ja vieraille ei tarvitse antaa pysyvää koodia tai kaukosäädintä.",
+          "title": "Pienempi riski, kun koodit ja kaukosäätimet eivät kierrä.",
+          "text": "Jokaisella on puhelimessaan oma kulkuoikeus, joten läheteille ja vieraille ei tarvitse antaa pysyvää koodia tai kaukosäädintä.",
           "tags": [
-            "Henkilökohtainen kulkuoikeus",
-            "Ei pysyvää koodia"
+            "Oma kulkuoikeus",
+            "Väliaikainen kulkuoikeus"
           ]
         },
         {
           "icon": "user-minus",
-          "title": "Kulkuoikeuden peruminen. Hetkessä, puhelimesta.",
-          "text": "Kun jonkun ei enää kuulu päästä sisään, poistat hänen kulkuoikeutensa heti vaihtamatta lukkoja, koodeja tai kaukosäätimiä.",
+          "title": "Peru kulkuoikeus tarvittaessa",
+          "text": "Voit perua aiemmin annetun kulkuoikeuden sovelluksessa milloin tahansa, esimerkiksi kun siivooja tai huoltoyritys vaihtuu. Lukkoja, koodeja tai kaukosäätimiä ei tarvitse vaihtaa.",
           "tags": [
-            "Välitön peruminen",
+            "Peruminen sovelluksessa",
             "Ei lukkojen vaihtoa"
           ]
         },
         {
           "icon": "list-checks",
-          "title": "Enemmän yksityisyyttä. Enemmän hallintaa.",
-          "text": "Toisin kuin jaetulla koodilla, jokaisella kulkuoikeudella on nimi, joten on aina selvää, kuka pääsee kotiin sisään.",
+          "title": "Ajantasainen lista kulkuoikeuksista",
+          "text": "Sovelluksesta näet kaikki perheenjäsenten ja huoltohenkilöiden voimassa olevat kulkuoikeudet.",
           "tags": [
-            "Kulkuoikeuslista",
+            "Lista kulkuoikeuksista",
             "Nimetyt kulkuoikeudet"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Vähemmän riippuvuutta koodilukoista, avaimista ja kaukosäätimistä.",
-          "text": "Hallitse sisäänkulkua puhelimella sen sijaan, että luottaisit koodilukkoon, avaimiin ja kaukosäätimiin.",
+          "title": "Avaa suoraan puhelimella.",
+          "text": "Hallitse kulkua puhelimen sovelluksella. Koodilukkoa, avaimia tai kaukosäätimiä ei tarvita.",
           "tags": [
             "Hallinta puhelimella"
           ]
@@ -673,7 +684,7 @@ export default {
         {
           "icon": "users",
           "title": "Koko perhe. Helposti hallittuna.",
-          "text": "Lisää sovelluksessa perheenjäsenet ja vakituiset käyttäjät, ja jokaisella on henkilökohtainen kulkuoikeus.",
+          "text": "Lisää perheenjäsenet ja vakituiset käyttäjät sovellukseen. Jokaisella on oma kulkuoikeutensa.",
           "tags": [
             "Perheenjäsenet",
             "Vakituiset käyttäjät"
@@ -681,8 +692,8 @@ export default {
         },
         {
           "icon": "gate",
-          "title": "Portilta autotalliin asti.",
-          "text": "WIFIGATE sopii omakotitalon portteihin, ulko-oviin, pysäköintiin ja autotallin oviin, ja kaikki avautuu yhdestä sovelluksesta.",
+          "title": "Kodin kaikki sisäänkäynnit yhdessä sovelluksessa",
+          "text": "WIFIGATE sopii omakotitalon portteihin, ulko-oviin, pysäköintipaikoille ja autotallin oviin, ja avaat ne kaikki yhdellä sovelluksella.",
           "tags": [
             "Portit",
             "Ovet",
@@ -691,66 +702,74 @@ export default {
         },
         {
           "icon": "home",
-          "title": "Päivittäinen sisäänkulku. Entistä kätevämpi.",
-          "text": "Avaa taskussasi olevalla puhelimella aina, kun lähdet ja palaat kotiin, ilman koodin muistamista tai kaukosäätimen etsimistä."
+          "title": "Tulet kotiin, ja portti avautuu.",
+          "text": "Auto Open avaa portin automaattisesti, kun saavut.",
+          "tags": [
+            "Automaattinen avaus"
+          ]
         }
       ],
-      "seoTitle": "Älykäs kulku kotiin ilman jaettua koodia | WIFIGATE",
-      "seoDescription": "Hallitse kotisi kulkua puhelimella WIFIGATElla: väliaikaiset kulkuoikeudet vieraille ja läheteille, vähemmän koodilukkoja, avaimia ja kaukosäätimiä.",
-      "imageAlt": "Nainen avaa yksityiskodin portin puhelimella koodilukon sijaan",
+      "seoTitle": "Älykäs kulunhallinta kotiin ilman yhteistä koodia | WIFIGATE",
+      "seoDescription": "Hallitse omakotitalosi kulkua puhelimella. WIFIGATElla annat vieraille ja läheteille väliaikaisen kulkuoikeuden. Vähemmän koodeja, avaimia ja kaukosäätimiä.",
+      "imageAlt": "Nainen avaa omakotitalon portin puhelimella koodilukon sijaan",
       "faq": [
         {
-          "question": "Miksi WIFIGATE on turvallisempi kuin koodilukko?",
-          "answer": "Jokaisella on oma kulkuoikeus puhelimessaan, joten ei ole pysyvää koodia, joka jättää jälkiä näppäimiin tai leviää läheteille ja vieraille, ja minkä tahansa kulkuoikeuden voi poistaa heti."
+          "question": "Minulla on jo ovipuhelin. Pitääkö se poistaa?",
+          "answer": "WIFIGATEn voi liittää nykyiseen ovipuhelimeen, kunhan yhteensopivuus tarkistetaan ensin. Suosittelemme, että säilytät ovipuhelimen, jotta kuulet edelleen soiton ja voit puhua vierailijoiden kanssa. Sisäänkäynnin avaat puhelimella yhdellä napautuksella. Yhteensopivissa sisäänkäynneissä voit ottaa käyttöön myös Auto Openin, jolloin portti tai ovi avautuu automaattisesti, kun tulet kotiin."
         },
         {
-          "question": "Voinko antaa lähetille tai vieraalle kertakäyttöisen kulkuoikeuden?",
-          "answer": "Kyllä. Lähetä aikarajattu kutsu, joka toimii vain valitsemanasi aikana, paljastamatta pysyvää koodia."
+          "question": "Mitä vieras saa kutsulinkissä?",
+          "answer": "Yhdestä linkistä vieras saa sijaintitiedot, pikalinkit navigointiin Wazessa tai Google Mapsissa ja väliaikaisen oikeuden avata sisäänkäynnin."
         },
         {
-          "question": "Mitä WIFIGATE voi avata yksityiskodissa?",
-          "answer": "Kodin portit, ulko-ovet, pysäköinnin ja autotallin ovet, kaikki yhdestä sovelluksesta."
+          "question": "Puhelimestani loppui akku. Miten pääsen sisään?",
+          "answer": "Jos ovessa tai portissa on mekaaninen lukko, avaat sen avaimella tavalliseen tapaan."
         },
         {
-          "question": "Miten poistan jonkun kulkuoikeuden?",
-          "answer": "Puhelimestasi, hetkessä. Lukkoja, koodeja tai kaukosäätimiä ei tarvitse vaihtaa."
+          "question": "Voiko portti olla auki tiettyinä aikoina, esimerkiksi erityistilaisuuksien ajan?",
+          "answer": "Kyllä. Määrität sovelluksessa etukäteen, milloin portti pysyy auki. Ohjain noudattaa aikataulua myös silloin, kun puhelin ei ole portin lähellä."
+        },
+        {
+          "question": "Onko kotikäytöstä kuukausimaksua?",
+          "answer": "Ei*. Sovelluksen kotikäytöstä ei peritä tilausmaksua. Maksat ohjaimesta vain kerran, ja toimituksesta sovit tiimimme kanssa.",
+          "note": "* Voit ottaa kuukausimaksulla lisäksi WIFIGATE Managerin, jolla avaat sisäänkäynnin etänä ja hallitset sitä selaimella."
         }
       ]
     },
     "residential-buildings": {
-      "label": "Asuinrakennukset",
-      "title": "Asuintalo ei ole julkinen tila.",
-      "heroLead": "Lähettien, vieraiden ja huoltomiesten kesken kulkeva kiinteä koodi voi päätyä vääriin käsiin. Anna jokaiselle henkilökohtainen, aikarajattu kulkuoikeus ja vähennä luvattomia sisäänpääsyjä ja varkausriskiä.",
+      "label": "Kerrostalot",
+      "title": "Älykäs kulunhallinta kerrostaloihin",
+      "heroLead": "Asukkaat pääsevät taloon automaattisesti, ja puhelin pysyy taskussa. Vieraille lähetät yhdellä napautuksella linkin, jossa on saapumisohjeet ja väliaikainen kulkuoikeus. Näin ei tarvitse jakaa pysyvää ovipuhelimen koodia, joka voi levitä eteenpäin vielä käynnin jälkeenkin.",
       "highlights": [
         {
           "icon": "roster",
-          "title": "Tiedä milloin tahansa, kenellä on kulkuoikeus",
-          "text": "Jaetulla koodilla ei ole haltijaluetteloa. Ei voi tietää, kenellä se on, kuka on antanut sen eteenpäin tai milloin. Tilalle tulee ajantasainen lista, jossa jokaisella kulkuoikeudella on nimi, joten kuva siitä, kuka rakennukseen pääsee, on aina selvä."
+          "title": "Tiedät aina, kenellä on kulkuoikeus",
+          "text": "Yhteinen ovipuhelimen koodi voi levitä tietämättäsi. Kulkuoikeuksien listasta näet milloin tahansa, kuka pääsee taloon."
         },
         {
           "icon": "invite",
           "title": "Saapumisohjeet yhdellä napautuksella",
-          "text": "Osoite, kerros, huoneisto, portin koodi ja aulan koodi. Saman sarjan sanelet yhä uudelleen jokaiselle vieraalle, lähetille ja asentajalle. WIFIGATElla kaikki tiivistyy yhteen napautukseen, ja vierailija löytää itse ovelle asti."
+          "text": "Vieraat, lähetit ja asentajat saavat samassa linkissä saapumisohjeet ja väliaikaisen kulkuoikeuden ja löytävät itse ovelle asti."
         },
         {
           "icon": "handsfree",
           "title": "Sisään kädet vapaina",
-          "text": "Automaattinen avaus (Auto Open) tunnistaa, että olet perillä, ja avaa portin tai oven puolestasi. Ei avaimen etsimistä eikä puhelimen kaivamista esiin, vaikka kädet olisivat täynnä ostoksia, lastenrattaita tai lapsia."
+          "text": "Auto Open avaa portin tai oven, kun saavut, vaikka puhelin olisi taskussa ja kädet täynnä."
         }
       ],
-      "paragraph": "Asuinrakennuksessa kulku ei pääty aulan oveen: on portti, pysäköinnin sisäänajo, varastojen ovet ja joskus sivuovi. Mukana ovat paitsi asukkaat myös vaihtuvat vuokralaiset, taloyhtiön hallitus tai isännöitsijä, siivoojat, huoltohenkilöstö ja vakituiset toimittajat. Kun kaikki tämä hoidetaan yhdellä koodilla ja muutamalla kaukosäätimellä, jokainen pieni muutos, kuten poismuuttanut asukas, kadonnut kaukosäädin tai vaihtunut toimittaja, tarkoittaa koodin vaihtamista ja kaikille ilmoittamista uudelleen. WIFIGATE korvaa tämän järjestelmällisellä, koko rakennuksen kattavalla kulunhallinnalla.",
+      "paragraph": "Kerrostalossa kulku ei rajoitu alaoveen: on portti, pysäköintihallin sisäänajo, varastojen ovet ja joskus sivuovikin. Asukkaiden lisäksi talossa kulkevat vaihtuvat vuokralaiset, taloyhtiön hallitus tai isännöintiyritys, siivoojat, huoltohenkilöstö ja vakituiset palveluntuottajat. Kun kaikki hoidetaan yhdellä koodilla ja muutamalla kaukosäätimellä, jokainen pieni muutos, kuten asukkaan poismuutto, kadonnut kaukosäädin tai palveluntuottajan vaihtuminen, pakottaa vaihtamaan koodin ja ilmoittamaan siitä kaikille uudelleen. WIFIGATE tuo tilalle järjestelmällisen kulunhallinnan koko taloon.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Henkilökohtainen kulkuoikeus. Jokaiselle asukkaalle.",
-          "text": "Yhden kaikkien tunteman ja eteenpäin kulkevan koodin sijaan jokaisella asukkaalla on oma kulkuoikeutensa.",
+          "title": "Oma kulkuoikeus. Jokaiselle asukkaalle.",
+          "text": "Enää ei ole yhtä koodia, jonka kaikki tuntevat ja kertovat eteenpäin, vaan jokaisella asukkaalla on oma kulkuoikeutensa.",
           "tags": [
             "Ei yhteistä koodia"
           ],
           "visual": {
             "type": "roster",
-            "heading": "Rakennuksen kulkuoikeudet",
-            "status": "Aktiivinen",
+            "heading": "Talon kulkuoikeudet",
+            "status": "Käytössä",
             "rows": [
               {
                 "name": "Emma Korhonen",
@@ -770,28 +789,28 @@ export default {
         {
           "icon": "user-plus",
           "title": "Asukkaat vaihtuvat. Hallinta säilyy.",
-          "text": "Lisää ja poista asukkaita vaihtamatta rakennuksen koodia ja ilmoittamatta kaikille uudelleen.",
+          "text": "Lisää ja poista asukkaita vaihtamatta talon koodia ja ilmoittamatta siitä kaikille uudelleen.",
           "tags": [
-            "Asukkaan lisäys",
+            "Asukkaan lisääminen",
             "Kulkuoikeuden peruminen"
           ]
         },
         {
           "icon": "wrench",
-          "title": "Erillinen kulkuoikeus palveluntarjoajille",
-          "text": "Siivoojat, huoltohenkilöstö ja vakituiset toimittajat saavat oman kulkuoikeutensa rakennuksen koodin sijaan.",
+          "title": "Huoltohenkilöstölle omat kulkuoikeudet",
+          "text": "Huolto, siivoojat ja vakituiset palveluntuottajat saavat omat kulkuoikeutensa, eivät talon koodia.",
           "tags": [
             "Siivous",
             "Huolto",
-            "Toimittajat"
+            "Palveluntuottajat"
           ]
         },
         {
           "icon": "building",
-          "title": "Muutakin kuin aulan ovi",
-          "text": "Sopii aulan oveen, rakennuksen porttiin ja pysäköintihallin sisäänajoon, ja jokainen asukas avaa ne puhelimella omalla kulkuoikeudellaan.",
+          "title": "Muutakin kuin alaovi",
+          "text": "Sopii alaoveen, talon porttiin ja pysäköintihallin sisäänajoon. Jokainen asukas avaa ne puhelimellaan omalla kulkuoikeudellaan.",
           "tags": [
-            "Aula",
+            "Alaovi",
             "Portti",
             "Pysäköintihalli"
           ]
@@ -799,116 +818,118 @@ export default {
         {
           "icon": "key-off",
           "title": "Vähemmän koodeja. Vähemmän kaukosäätimiä.",
-          "text": "Avaa rakennuksen sisäänkäynti puhelimestasi ilman näppäimistöä tai avainta. Nykyiset kaukosäätimesi toimivat edelleen.",
+          "text": "Avaat talon sisäänkäynnin puhelimella näppäilemättä koodia tai kaivamatta avainta esiin. Kaukosäätimiä tukevissa malleissa voi käyttää myös nykyisiä kaukosäätimiä, kun yhteensopivuus on tarkistettu.",
           "tags": [
             "Avaus puhelimella",
-            "Kaukosäätimet toimivat yhä"
+            "Tukee yhteensopivia kaukosäätimiä"
           ]
         },
         {
           "icon": "history",
-          "title": "Enemmän läpinäkyvyyttä taloyhtiön hallitukselle",
-          "text": "Hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi ja milloin.",
+          "title": "Näet, kuka avasi ja milloin",
+          "text": "Taloyhtiön hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi ja milloin.",
           "tags": [
-            "Viimeaikainen historia",
+            "Historia saatavilla",
             "Isännöintiyritys"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Hallitse pääsyä mistä tahansa",
-          "text": "WIFIGATE Manager:lla voit lisätä asukkaan sovelluksen tai verkkohallintapaneelin avulla, peruuttaa käyttöoikeuden tai tarkistaa käyttöhistorian käymättä rakennuksessa.",
+          "title": "Hallitse mistä tahansa*",
+          "text": "Lisää asukkaita ja peru kulkuoikeuksia sovelluksessa. Kun kulkuhistoria on käytössä, näet, kuka avasi ja milloin.",
           "tags": [
-            "Sovelluksesta",
-            "Web-hallintapaneelista"
-          ]
+            "Sovelluksessa",
+            "WIFIGATE Managerin hallintapaneelissa*"
+          ],
+          "note": "* WIFIGATE Managerilla ja WiFi-verkkoon yhdistetyllä ohjaimella voit hallita kulkuoikeuksia ja katsoa kulkuhistoriaa selaimen hallintapaneelista, missä tahansa oletkin."
         },
         {
           "icon": "home",
-          "title": "Uusi asukas? Kulkuoikeus on jo valmiina.",
-          "text": "Uudet vuokralaiset saavat kulkuoikeuden muuttopäivästä alkaen, eikä avainten luovutuksesta tarvitse sopia.",
+          "title": "Uusi asukas pääsee helposti sisään",
+          "text": "Kutsu uudet asukkaat sovelluksella, niin he voivat avata sisäänkäynnin puhelimellaan jo muuttopäivänä.",
           "tags": [
-            "Ensimmäisestä päivästä"
+            "Asukkaiden kutsuminen"
           ]
         }
       ],
-      "seoTitle": "Kulunhallinta asuinrakennuksiin | WIFIGATE",
-      "seoDescription": "WIFIGATE tuo asuinrakennuksiin älykkään kulunhallinnan: avaus puhelimella, väliaikaiset kulkuoikeudet vieraille, vähemmän koodilukkoja ja parempi läpinäkyvyys.",
-      "imageAlt": "Asukas avaa asuinrakennuksen ulko-oven puhelimella",
+      "seoTitle": "Kulunhallinta kerrostaloihin | WIFIGATE",
+      "seoDescription": "WIFIGATE tuo kerrostaloon älykkään kulunhallinnan: avaus puhelimella, väliaikaiset kulkuoikeudet vieraille, vähemmän tarvetta koodilukoille ja lisää avoimuutta.",
+      "imageAlt": "Asukas avaa kerrostalon sisäänkäynnin puhelimella",
       "faq": [
         {
-          "question": "Miten asukkaat pääsevät rakennukseen WIFIGATElla?",
-          "answer": "Asukkaat avaavat aulan oven, portin tai pysäköinnin sisäänajon puhelimellaan, kukin omalla kulkuoikeudellaan."
+          "question": "Miten asukkaat pääsevät taloon WIFIGATElla?",
+          "answer": "Asukkaat avaavat alaoven, portin tai pysäköintihallin sisäänajon puhelimellaan, kukin omalla kulkuoikeudellaan."
         },
         {
           "question": "Miten vieraat ja lähetit pääsevät sisään?",
-          "answer": "Asukas lähettää aikarajatun vieraskutsun, jossa saapumisohjeet kulkevat mukana yhdellä napautuksella, paljastamatta pysyvää koodia."
+          "answer": "Asukas lähettää yhdellä napautuksella aikarajatun vieraskutsun, jossa on myös saapumisohjeet. Pysyvää koodia ei tarvitse paljastaa."
         },
         {
           "question": "Kuinka kauan vieraskutsu on voimassa?",
-          "answer": "Lähetille annettava pikakutsu voi olla voimassa 15 minuutista 24 tuntiin ja vanhenee automaattisesti."
+          "answer": "Lähetille tarkoitettu pikakutsu on voimassa valintasi mukaan 15 minuutista 24 tuntiin ja päättyy itsestään."
         },
         {
           "question": "Näkeekö taloyhtiön hallitus, kenellä on kulkuoikeus?",
-          "answer": "Kyllä. Taloyhtiön hallitus tai hallintoyhtiö voi tarkastella ja hallita ajantasaista luetteloa rakennuksen kulkuoikeuksista. Jokaisella luvalla on nimi."
+          "answer": "Kyllä. Hallitus tai isännöintiyritys näkee ajantasaisen listan talon kaikista kulkuoikeuksista ja hallitsee niitä. Jokaisen kulkuoikeuden kohdalla on nimi."
         },
         {
-          "question": "Voinko nähdä kuka tuli rakennukseen?",
-          "answer": "Kyllä. Taloyhtiön hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi sisäänkäynnin ja milloin."
+          "question": "Voiko nähdä, kuka taloon on tullut?",
+          "answer": "Kyllä. Hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi ja milloin."
         },
         {
-          "question": "Korvaako WIFIGATE rakennuksen yhteisen koodin?",
-          "answer": "Se poistaa tarpeen jakaa yhtä koodia: jokaisella asukkaalla on henkilökohtainen kulkuoikeus, ja vieraat saavat väliaikaisen kulkuoikeuden rakennuksen koodin sijaan."
+          "question": "Voiko nykyisen ovipuhelimen säilyttää?",
+          "answer": "Kyllä. Suosittelemme, että WIFIGATE asennetaan nykyisen ovipuhelimen rinnalle ja ovipuhelin pidetään käytössä. WIFIGATEn voi asentaa myös sisäänkäyntiin, jossa ei ole ovipuhelinta. Jokaisella asukkaalla on oma kulkuoikeus, ja vieraille voi lähettää väliaikaisen kulkuoikeuden jakamatta talon koodia."
         },
         {
-          "question": "Toimivatko nykyiset kaukosäätimet edelleen?",
-          "answer": "Kyllä. Voit avata sisäänkäynnin puhelimestasi ja jatkaa olemassa olevien kaukosäätimien käyttöä normaalisti."
+          "question": "Voiko nykyisiä kaukosäätimiä käyttää?",
+          "answer": "Kaukosäätimiä tukevissa malleissa voi käyttää nykyisiä kaukosäätimiä, jos ne ovat yhteensopivia järjestelmän kanssa. Yhteensopivuus riippuu muun muassa kaukosäätimen taajuudesta."
         },
         {
-          "question": "Mitä tapahtuu, kun asukas muuttaa pois tai uusi asukas muuttaa sisään?",
-          "answer": "Peruuta entisen asukkaan käyttöoikeus yhdellä napautuksella ja anna uudelle asukkaalle käyttöoikeus muuttopäivänä. Sinun ei tarvitse vaihtaa koodia tai kerätä kaukosäätimiä ja avaimia."
+          "question": "Mitä tapahtuu, kun asukas muuttaa pois tai taloon tulee uusi asukas?",
+          "answer": "Kun asukas muuttaa pois, poistat hänen kulkuoikeutensa sovelluksessa. Uusi asukas saa oman kulkuoikeuden ja voi avata sisäänkäynnin puhelimellaan jo muuttopäivänä."
         },
         {
-          "question": "Tarvitseeko sisäänkäynti nettiyhteyden?",
-          "answer": "Ei*. Avaaminen puhelimesta sisäänkäynnin lähellä toimii Bluetoothin kautta, eikä se ole riippuvainen Internet-yhteydestä. *WIFIGATE Managerin avulla sisäänkäynnin WIFIGATE-ohjain muodostaa yhteyden Wi-Fi-verkkoon, joten voit hallita rakennusta web-hallintapaneelista. Paikallinen avaaminen puhelimesta toimii edelleen Bluetoothin kautta."
+          "question": "Tarvitaanko talon sisäänkäynnillä nettiyhteys?",
+          "answer": "Ei*. Sisäänkäynnin lähellä puhelin avaa sen Bluetooth-yhteydellä, eikä avaaminen riipu netistä. Vaikka ohjain olisi yhdistetty WiFi-verkkoon, puhelin avaa sisäänkäynnin lähietäisyydeltä edelleen Bluetooth-yhteydellä.",
+          "note": "* Jos haluat hallita taloa etänä WIFIGATE Managerin hallintapaneelista, yhdistä sisäänkäynnin ohjain WiFi-verkkoon."
         },
         {
-          "question": "Onko automaattinen avaaminen (Auto Open) kaikkien asukkaiden käytettävissä?",
-          "answer": "Taloyhtiön hallitus, hallintoyhtiö tai järjestelmänvalvojat päättävät, ketkä asukkaat saavat Auto Openin. Tämän luvan saaneet voivat mennä sisään puhelin taskussaan."
+          "question": "Sopiiko automaattinen avaus (Auto Open) kaikille asukkaille?",
+          "answer": "Hallitus, isännöintiyritys tai ylläpitäjät päättävät, mille asukkaille automaattinen avaus sallitaan. Asukas, jolle se on sallittu, pääsee sisään ottamatta puhelinta taskusta."
         }
       ]
     },
     "office-buildings": {
       "label": "Toimistorakennukset",
-      "title": "Toimistoon ei tarvitse kulkea vastaanoton kautta.",
-      "heroLead": "Vierailijat, työnhakijat ja toimittajat odottavat, että joku tulee avaamaan, ja työntekijöille myönnetään kulkukortteja tai avaimia, jotka on kerättävä pois työsuhteen päättyessä. Anna jokaiselle henkilökohtainen kulkuoikeus: pysyvä työntekijöille, aikarajattu kaikille muille.",
+      "title": "Älykäs kulunhallinta toimistorakennuksiin",
+      "heroLead": "Työntekijät avaavat ulko-oven tai pysäköintihallin portin puhelimellaan, kukin omalla kulkuoikeudellaan. Vierailijoille, työnhakijoille ja tavarantoimittajille lähetät etukäteen linkin, jossa on saapumisohjeet ja väliaikainen kulkuoikeus. Näin he pääsevät sisään odottamatta, että vastaanotosta avataan.",
       "highlights": [
         {
           "icon": "users",
-          "title": "Uusi tulee, vanha lähtee",
-          "text": "Lisäät työntekijän sovelluksen listalle tai poistat hänet siitä yhdellä toiminnolla. Kulkukorttia ei tarvitse myöntää eikä lopuksi kerätä takaisin, eikä lukkoa tarvitse vaihtaa."
+          "title": "Uusi työntekijä? Lähtevä työntekijä?",
+          "text": "Lisää hänet sovelluksen listalle tai poista hänet siitä yhdellä kertaa. Kulkukorttia ei tarvitse tehdä eikä lopuksi kerätä takaisin, eikä lukkoa tarvitse vaihtaa."
         },
         {
           "icon": "invite",
-          "title": "Kutsu työnhakija yhdellä napautuksella",
-          "text": "Lähetä työnhakijalle kutsu työhaastatteluun. Se antaa hänelle varmennetun ja turvallisen avausoikeuden sekä saapumisohjeet ja muut tiedot."
+          "title": "Kutsu työnhakijat, tavarantoimittajat ja vieraat yhdellä napautuksella",
+          "text": "Lähetä heille etukäteen kutsu, jossa on saapumisohjeet, tarvittavat tiedot sekä vahvistettu ja suojattu avausoikeus käynnin ajaksi."
         },
         {
           "icon": "history",
           "title": "Kulkuloki toiminnan ja valvonnan tueksi",
-          "text": "Jokaiseen avaukseen liittyy nimi ja aika, joten voit jälkikäteen tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa, ilman muistinvaraista selvittelyä."
+          "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Näin voit milloin tahansa tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa."
         }
       ],
-      "paragraph": "Toimistorakennusten on tarjottava työntekijöille, vierailijoille, toimittajille ja kiinteistöhenkilöstölle kätevä sisäänpääsy kuormittamatta vastaanottoa ja hallitsematta avaimia tai kortteja käsin. WIFIGATElla myönnät pysyviä kulkuoikeuksia työntekijöille ja väliaikaisia vierailijoille, ohjaat kulkua puhelimella ja hallitset sisäänkulkua tavalla, joka sopii nykyaikaiseen, siistiin ja järjestelmälliseen liiketoimintaympäristöön.",
+      "paragraph": "Toimistorakennuksessa työntekijöiden, vierailijoiden, tavarantoimittajien ja kiinteistöhenkilöstön on päästävä sisään helposti, ilman että vastaanotto kuormittuu tai avaimia ja kortteja pitää hallita käsin. WIFIGATElla annat työntekijöille pysyvät ja vierailijoille väliaikaiset kulkuoikeudet, ohjaat kulkua puhelimella ja hallitset sisäänkäyntejä tavalla, joka sopii nykyaikaiseen, siistiin ja järjestelmälliseen työympäristöön.",
       "benefits": [
         {
           "icon": "user-check",
           "title": "Pysyvä kulkuoikeus. Jokaiselle työntekijälle.",
-          "text": "Työntekijät ja tiimit saavat henkilökohtaisen, pysyvän pääsyn puhelimeen.",
+          "text": "Työntekijät ja tiimit saavat puhelimeensa oman, pysyvän kulkuoikeuden.",
           "visual": {
             "type": "roster",
-            "heading": "Toimiston tiimi",
-            "status": "Aktiivinen",
+            "heading": "Toimiston väki",
+            "status": "Käytössä",
             "rows": [
               {
                 "name": "Sanna Laine",
@@ -928,17 +949,17 @@ export default {
         {
           "icon": "send",
           "title": "Aikarajattu kulkuoikeus. Kaikille muille.",
-          "text": "Vierailijat saavat aikarajatun kutsun jo ennen saapumistaan, ja siihen voi sisältyä myös saapumisohjeet.",
+          "text": "Vierailijat saavat jo ennen saapumistaan aikarajatun kutsun, johon voi liittää myös saapumisohjeet.",
           "tags": [
             "Työnhakijat",
-            "Toimittajat",
+            "Tavarantoimittajat",
             "Lähetit"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Vähemmän kuormitusta vastaanotolle ja kiinteistöhenkilöstölle",
-          "text": "Vierailijat kulkevat sisään puhelimellaan odottamatta, että joku tulee alas avaamaan, ja vastaanotto hoitaa vähemmän saapujia.",
+          "title": "Vierailijoille sujuva saapuminen",
+          "text": "Vierailija saa osoitteen ja saapumisohjeet etukäteen ja navigoi perille Wazella tai Google Mapsilla yhdellä napautuksella. Perillä hän avaa oven puhelimellaan odottamatta. Vastaanotto ja kiinteistöhenkilöstö voivat keskittyä omiin töihinsä.",
           "tags": [
             "Vastaanotto",
             "Kiinteistöhenkilöstö"
@@ -946,8 +967,8 @@ export default {
         },
         {
           "icon": "building",
-          "title": "Ulko-ovelta pysäköintihalliin asti",
-          "text": "Sopii ulko-oviin, kerroksiin, huoneisiin ja pysäköinnin sisäänajoihin, ja kaikki avautuu puhelimella.",
+          "title": "Ulko-ovelta pysäköintihalliin",
+          "text": "Yksi ratkaisu rakennuksen kaikkiin kulkupisteisiin: ulko-oviin, huoneisiin ja pysäköintihallin sisäänajoihin. Kaikki avautuu puhelimella.",
           "tags": [
             "Ulko-ovet",
             "Kerrokset ja huoneet",
@@ -956,89 +977,105 @@ export default {
         },
         {
           "icon": "list-checks",
-          "title": "Käyttäjät ja kulkuoikeudet. Kaikki järjestyksessä.",
-          "text": "Onboarding ja offboarding suorittavat yhden toiminnon luettelossa, ja kun joku poistuu, poistat hänen käyttöoikeutensa sovelluksessa.",
+          "title": "Käyttäjät ja kulkuoikeudet yhdessä paikassa",
+          "text": "Lisää uusi työntekijä listalle hänen ensimmäisenä päivänään ja poista kulkuoikeus, kun hän lähtee. Kaikki hoituu sovelluksessa, ja aina on selvää, kenellä on kulkuoikeus.",
           "tags": [
-            "Työsuhteen alku",
-            "Työsuhteen loppu"
+            "Työsuhde alkaa",
+            "Työsuhde päättyy"
           ]
         },
         {
           "icon": "card-off",
-          "title": "Vähemmän kulkukortteja, avaimia ja koodeja",
-          "text": "Vähemmän myönnettäviä kulkukortteja ja kerättäviä avaimia työsuhteen päättyessä, koska jokainen työntekijä kulkee omalla puhelimellaan.",
+          "title": "Puhelin korvaa kulkukortin, avaimen ja koodin",
+          "text": "Jokainen työntekijä tulee sisään omalla puhelimellaan. Kulkukortteja ei tarvitse tehdä, avaimia teettää eikä koodeja vaihtaa, kun ne vuotavat. Hallittavia välineitä on vähemmän, samoin aukkoja turvallisuudessa.",
           "tags": [
-            "Sisäänkulku puhelimella"
+            "Sisään puhelimella"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Moderni ja kätevä imago rakennukselle",
-          "text": "Työntekijät ja vierailijat kulkevat sisään puhelimella tavalla, joka sopii nykyaikaiseen, siistiin ja järjestelmälliseen liiketoimintaympäristöön.",
+          "title": "Huomaamaton asennus ilman muutoksia rakennukseen",
+          "text": "Ohjain asennetaan piiloon ja liitetään nykyiseen kulunvalvontajärjestelmään. Ovet, aula ja julkisivu pysyvät ennallaan, ja ainoa uutuus on mahdollisuus avata ovi puhelimella.",
           "tags": [
-            "Työntekijät",
-            "Vierailijat"
+            "Huomaamaton asennus",
+            "Ei muutoksia rakennukseen"
           ]
         },
         {
           "icon": "history",
-          "title": "Jokaisella avauksella on nimi ja aika",
-          "text": "Voit tarkistaa jälkikäteen, kuka kävi kerroksessa, varastossa tai pysäköintihallissa, valvonnan ja läpinäkyvyyden tueksi.",
+          "title": "Jokaisesta käynnistä jää merkintä",
+          "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Voit milloin tahansa tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa. Näin valvonta pysyy ajan tasalla ja läpinäkyvänä.",
           "tags": [
-            "Viimeisimmät kulkutapahtumat",
+            "Viimeisimmät käynnit",
             "Kuka ja milloin"
           ]
         }
       ],
       "seoTitle": "Kulunhallinta toimistorakennuksiin | WIFIGATE",
-      "seoDescription": "WIFIGATElla toimistorakennukset hallitsevat työntekijöiden, vierailijoiden ja toimittajien kulkua puhelimella pysyvillä ja väliaikaisilla kulkuoikeuksilla.",
-      "imageAlt": "Työntekijä avaa lasioven modernissa toimistossa puhelimella",
+      "seoDescription": "Toimistorakennuksen nykyaikainen kulunhallinta puhelimella. WIFIGATE: pysyvät ja väliaikaiset oikeudet työntekijöille, vierailijoille ja tavarantoimittajille.",
+      "imageAlt": "Työntekijä avaa puhelimella lasioven nykyaikaisessa toimistossa",
       "faq": [
         {
           "question": "Miten työntekijät saavat kulkuoikeuden toimistoon?",
-          "answer": "Työntekijät saavat puhelimeensa pysyvän kulkuoikeuden, ja se poistetaan hetkessä, kun joku lähtee."
+          "answer": "Ylläpitäjä lisää työntekijän WIFIGATE-sovellukseen ja lähettää hänelle henkilökohtaisen kulkuoikeuden. Työntekijä avaa sisäänkäynnin omalla puhelimellaan, ja kulkuoikeus tallentuu vain siihen."
         },
         {
-          "question": "Miten vierailijat pääsevät sisään odottamatta vastaanotossa?",
-          "answer": "Vierailijat saavat väliaikaisen kulkuoikeuden jo ennen saapumistaan, joten he kulkevat sisään puhelimellaan ja vastaanotto hoitaa vähemmän saapujia."
+          "question": "Miten perun lähtevän työntekijän kulkuoikeuden?",
+          "answer": "Poista hänen kulkuoikeutensa sovelluksessa, niin hän ei enää pääse sisään. Kulkukorttia ei tarvitse kerätä takaisin, eikä koodia tai lukkoa tarvitse vaihtaa."
         },
         {
-          "question": "Mitä WIFIGATE voi ohjata toimistorakennuksessa?",
-          "answer": "Ulko-ovia, kerroksia, huoneita ja pysäköinnin sisäänajoja."
+          "question": "Miten vierailijat ja tavarantoimittajat pääsevät sisään odottamatta vastaanotossa?",
+          "answer": "Lähetä heille etukäteen kutsu, jossa on sijaintitiedot, pikalinkit navigointiin Wazessa tai Google Mapsissa ja väliaikainen kulkuoikeus käynnin ajaksi. Kulkuoikeus päättyy itsestään. Vierailijan on asennettava WIFIGATE-sovellus, jotta hän voi avata sisäänkäynnin."
         },
         {
-          "question": "Jääkö sisäänkulusta kirjaus?",
-          "answer": "Kyllä. Kulkuhistoria näyttää, kuka avasi ja milloin, toiminnan ja läpinäkyvyyden tueksi."
+          "question": "Mitä rakennuksen kulkupisteitä WIFIGATElla voi avata?",
+          "answer": "Ulko-ovia, joissa on yhteensopiva sähkö- tai magneettilukko, kerrosten ja huoneiden ovia sekä pysäköintihallin sisäänajoja. Kaikki avautuvat samalla sovelluksella, ja määrität jokaiselle käyttäjälle, mistä sisäänkäynneistä hän pääsee kulkemaan."
+        },
+        {
+          "question": "Pitääkö ovet tai nykyinen kulunvalvontajärjestelmä vaihtaa?",
+          "answer": "Ei. Ohjain asennetaan piiloon ja liitetään nykyiseen kulunvalvontajärjestelmään, kunhan yhteensopivuus on tarkistettu. Ovet, lukot ja ovipuhelin jäävät käyttöön."
+        },
+        {
+          "question": "Tarvitaanko rakennuksen sisäänkäynnillä nettiyhteys?",
+          "answer": "Ei. Puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä, joten itse sisäänkäynnillä ei tarvita kuuluvuutta eikä nettiä. Nettiyhteys tarvitaan vain kutsun vastaanottamiseen ja sovellukseen kirjautumiseen, ja WiFi-yhteys vain etähallintaan WIFIGATE Managerilla."
+        },
+        {
+          "question": "Jääkö käynneistä merkintä?",
+          "answer": "Kyllä. Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Voit siis valvonnan ja toiminnan tueksi milloin tahansa tarkistaa, kuka tuli sisään ja milloin."
+        },
+        {
+          "question": "Onko puhelimessa oleva kulkuoikeus turvallisempi kuin kulkukortti tai koodi?",
+          "answer": "Kyllä. Koodin voi kertoa eteenpäin, ja kulkukortin voi kadottaa tai lainata. WIFIGATEn kulkuoikeus taas on henkilökohtainen ja salattu, ja se tallentuu vain käyttäjän puhelimeen. Siirtyminen toiseen puhelimeen vaatii ylläpitäjältä uuden kutsun, ja jokaisen kulkuoikeuden voi poistaa sovelluksessa."
         }
       ]
     },
     "entry-doors-magnetic-locks": {
-      "label": "Yritysten sisäänkäyntiovet ja magneettilukot",
-      "title": "Yrityksen ovikoodi ei saa kulkea kädestä käteen.",
-      "heroLead": "Työntekijöille, myyjille ja teknikoille annettu pysyvä koodi voi pysyä ihmisten kanssa, joiden ei enää tarvitse päästä sisään. Anna työntekijöille henkilökohtainen pääsy ja myyjille ja teknikoille määräaikainen kutsu ovessasi olevan sähkö- tai magneettilukon kautta.",
+      "label": "Yritysten ulko-ovet ja magneettilukot",
+      "title": "Älykäs avaus oviin, joissa on sähkö- tai magneettilukko",
+      "heroLead": "Avaa puhelimella ovet, joissa on yhteensopiva sähkö- tai magneettilukko. Työntekijät saavat henkilökohtaisen kulkuoikeuden, tavarantoimittajat ja asentajat väliaikaisen. Voit perua kulkuoikeuden vaihtamatta yrityksen ovikoodia.",
       "highlights": [
         {
-          "icon": "keyless",
-          "title": "Pienempi luvattoman sisäänpääsyn riski",
-          "text": "Vääriin käsiin päätyvän jaetun koodin sijaan jokaisella työntekijällä, toimittajalla tai vieraalla on henkilökohtainen avausoikeus, jonka voit perua milloin tahansa. Kulkuhistoria näyttää, kuka avasi ja milloin, ja auttaa vähentämään luvattomia sisäänpääsyjä ja varkausriskiä."
+          "icon": "roster",
+          "title": "Kulkuoikeudet ovikohtaisesti",
+          "text": "Anna koko henkilökunnalle pääsy ulko-ovesta. Varastoon tai välinehuoneeseen annat pääsyn vain niille työntekijöille, joiden on päästävä sinne."
         },
         {
-          "icon": "clock",
-          "title": "Väliaikainen kulkuoikeus toimittajalle tai asentajalle",
-          "text": "Teknikko, joka tulee yhdeksi päiväksi, myyjä, joka purkaa tavaroita, kuriiri, joka tarvitsee viisi minuuttia: kukin saa kutsun omalle aikaikkunalleen. Omistajan ei tarvitse tulla erikseen sisään tai soittaa oven avaamiseksi."
+          "icon": "handsfree",
+          "title": "Sisään, vaikka kädet olisivat täynnä",
+          "text": "Kun tulet ovelle laatikoiden tai tarvikkeiden kanssa, Auto Open vapauttaa lukituksen puhelimen ollessa vielä taskussa. Käytettävissä yhteensopivissa ovissa."
         },
         {
-          "icon": "phone",
-          "title": "Ei monimutkaista kulunhallintajärjestelmää",
-          "text": "Ei ohjauskeskusta, ei hallintaohjelmistoa eikä asennettavaa kortinlukijaa. Nykyinen lukko pysyy paikallaan, ja kaikkea hallitaan sovelluksesta."
+          "icon": "invite",
+          "title": "Vierailijat löytävät oikealle ovelle",
+          "text": "Ensimmäistä kertaa tuleva asiakas saa samassa linkissä ohjeet sisäänkäynnille ja oikeuden avata oven, jota kutsu koskee."
         }
       ],
-      "paragraph": "Pienyritykset, klinikat, studiot, varastot ja toimistot luottavat usein koodilukkoon, avaimeen tai yksinkertaiseen magneettilukkoon. Ongelma alkaa, kun koodi leviää työntekijöiden, toimittajien ja vieraiden kesken tai kun tarvitaan väliaikainen kulkuoikeus heikentämättä turvallisuutta. WIFIGATElla hallitset sisäänkäyntiovea puhelimella, jaat väliaikaisia kulkuoikeuksia ja vähennät pysyvien koodien, fyysisten avainten ja jokaisen sisäänkulun käsin sopimisen tarvetta.",
+      "paragraph": "Pienyrityksissä, klinikoilla, studioissa, varastoissa ja toimistoissa käytetään joskus koodilukkoa, avainta tai yksinkertaista magneettilukkoa. Ongelmat alkavat, kun koodi kiertää työntekijöiden, tavarantoimittajien ja vieraiden kesken tai kun jollekin pitäisi antaa väliaikainen kulkuoikeus turvallisuudesta tinkimättä. WIFIGATElla hallitset ulko-ovea puhelimella ja annat väliaikaisia kulkuoikeuksia. Pysyviä koodeja ja fyysisiä avaimia tarvitaan vähemmän, eikä käynneistä tarvitse sopia yhtä paljon erikseen.",
       "benefits": [
         {
           "icon": "shield-check",
-          "title": "Helppo kulkuoikeuksien hallinta. Ja turvallisempi.",
-          "text": "Jokaisella työntekijällä, toimittajalla tai vieraalla on henkilökohtainen kulkuoikeus, jonka voit perua milloin tahansa, ja kulkuhistoria näyttää, kuka avasi ja milloin.",
+          "title": "Kulkuoikeudet hallintaan helposti. Ja turvallisemmin.",
+          "text": "Jokaisella työntekijällä, tavarantoimittajalla ja vieraalla on oma kulkuoikeus, jonka voit perua milloin tahansa, ja kulkuhistoriasta näet, kuka avasi ja milloin.",
           "tags": [
             "Peruttavissa milloin tahansa",
             "Kulkuhistoria"
@@ -1050,36 +1087,36 @@ export default {
             "rows": [
               {
                 "time": "07:40",
-                "name": "Toimittaja",
-                "event": "Avattu"
+                "name": "Tavarantoimittaja",
+                "event": "Avaus"
               },
               {
                 "time": "08:50",
                 "name": "Laura, esihenkilö",
-                "event": "Avattu"
+                "event": "Avaus"
               },
               {
                 "time": "19:30",
-                "name": "Siivoustiimi",
-                "event": "Avattu"
+                "name": "Siivoojat",
+                "event": "Avaus"
               }
             ]
           }
         },
         {
           "icon": "calendar-clock",
-          "title": "Väliaikainen kulkuoikeus, joka sulkeutuu itsestään.",
-          "text": "Vieraat, toimittajat ja huoltomiehet saavat kulkuoikeuden omaan aikaikkunaansa, eikä omistajan tarvitse tulla erikseen paikalle avaamaan.",
+          "title": "Väliaikainen kulkuoikeus, joka päättyy itsestään.",
+          "text": "Vieraat, tavarantoimittajat ja huoltohenkilöt saavat väliaikaisen kulkuoikeuden, jonka mukana tulevat myös saapumisohjeet.",
           "tags": [
-            "Toimittajat",
+            "Tavarantoimittajat",
             "Asentajat",
             "Lähetit"
           ]
         },
         {
           "icon": "lock",
-          "title": "Ovessa jo oleva lukko. Nyt se aukeaa puhelimella.",
-          "text": "WIFIGATE sopii sähkö- tai magneettilukolla varustettuihin sisäänkäyntioviin ja avaa ne puhelimella nykyisen lukon pysyessä paikallaan.",
+          "title": "Lukko pysyy. Avaus puhelimella tulee lisäksi.",
+          "text": "WIFIGATE liitetään oveen, jossa on yhteensopiva sähkö- tai magneettilukko. Lukko pysyy paikallaan, ja avaat oven sovelluksella.",
           "tags": [
             "Sähkölukko",
             "Magneettilukko"
@@ -1088,7 +1125,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Työntekijät ja esihenkilöt avaavat puhelimella.",
-          "text": "Jokainen työntekijä ja esihenkilö avaa sisäänkäyntioven sovelluksesta henkilökohtaisella kulkuoikeudella, mikä vähentää sisäänkulkujen sopimista käsin.",
+          "text": "Jokainen työntekijä ja esihenkilö avaa ulko-oven sovelluksella omalla kulkuoikeudellaan, joten käynneistä ei tarvitse sopia yhtä paljon erikseen.",
           "tags": [
             "Työntekijät",
             "Esihenkilöt"
@@ -1096,34 +1133,35 @@ export default {
         },
         {
           "icon": "user-check",
-          "title": "Vähemmän käsistä käsiin kulkevia koodeja.",
-          "text": "Kaikille annettu koodi voi jäädä niille, joiden ei enää tarvitse päästä sisään, ja henkilökohtainen kulkuoikeus vähentää koodilukon ja pysyvän koodin tarvetta.",
+          "title": "Ovipuhelimen koodi pysyy sinulla.",
+          "text": "Anna työntekijöille ja tavarantoimittajille oma avausoikeus puhelimeen jakamatta ovipuhelimen koodia. Kun jonkun ei enää tarvitse päästä sisään, peru hänen oikeutensa sovelluksessa.",
           "tags": [
-            "Koodilukko",
-            "Pysyvä koodi"
+            "Ovipuhelimen koodi",
+            "Oma kulkuoikeus"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Vähemmän avaimia nipussa.",
-          "text": "Ovi aukeaa puhelimella, joten työntekijöiden ja esihenkilöiden kesken kiertää vähemmän fyysisiä avaimia.",
+          "title": "Kevyempi avainnippu.",
+          "text": "Ovi avautuu puhelimella, joten työntekijöiden ja esihenkilöiden kesken kiertää vähemmän fyysisiä avaimia.",
           "tags": [
             "Fyysiset avaimet"
           ]
         },
         {
           "icon": "door-open",
-          "title": "Moderni sisäänkulku. Ilman monimutkaista järjestelmää.",
-          "text": "Ohjauskeskusta, hallintaohjelmistoa tai kortinlukijaa ei tarvitse asentaa, ja kaikkea hallitaan sovelluksesta.",
+          "title": "Nykyaikainen kulunhallinta. Ilman monimutkaista järjestelmää.",
+          "text": "Ei ohjauskaappia eikä kortinlukijaa oven vieressä. Kulkuoikeuksia hallitset sovelluksessa, ja jos haluat hallita niitä myös etänä tietokoneelta, ota lisäksi WIFIGATE Manager*.",
           "tags": [
-            "Ei ohjauskeskusta",
+            "Ei ohjauskaappia",
             "Ei kortinlukijaa"
-          ]
+          ],
+          "note": "* WIFIGATE Manager on erillinen, kuukausimaksullinen palvelu, joka vaatii WiFi-verkkoon yhdistetyn ohjaimen."
         },
         {
           "icon": "briefcase",
           "title": "Pienyritykselle, klinikalle ja toimistolle.",
-          "text": "Pienyritykset, klinikat, studiot ja toimistot hallitsevat sisäänkäyntiovea puhelimella ja jakavat väliaikaisia kulkuoikeuksia tarpeen mukaan.",
+          "text": "Pienyritykset, klinikat, studiot ja toimistot hallitsevat ulko-ovea puhelimella ja antavat väliaikaisia kulkuoikeuksia tarpeen mukaan.",
           "tags": [
             "Klinikat",
             "Toimistot",
@@ -1131,63 +1169,71 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Yritysten sisäänkäyntiovet ja magneettilukot | WIFIGATE",
-      "seoDescription": "WIFIGATE avaa yritysten sisäänkäyntiovet ja magneettilukot puhelimella: kulkuoikeuksien hallinta, väliaikainen kulku, vähemmän koodeja ja avaimia.",
-      "imageAlt": "Asiakas avaa pienyrityksen sisäänkäyntioven puhelimella",
+      "seoTitle": "Yritysten ulko-ovet ja magneettilukot | WIFIGATE",
+      "seoDescription": "Avaa yrityksen ulko-ovet ja magneettilukot puhelimella. WIFIGATElla hallitset kulkuoikeuksia, annat väliaikaisen pääsyn ja tarvitset vähemmän koodeja ja avaimia.",
+      "imageAlt": "Asiakas avaa pienyrityksen ulko-oven puhelimella",
       "faq": [
         {
-          "question": "Toimiiko WIFIGATE magneettilukon kanssa?",
-          "answer": "Kyllä. WIFIGATE sopii sisäänkäyntioviin, joissa on sähkö- tai magneettilukko, ja avaa ne puhelimella."
+          "question": "Mitä magneettilukitulle ovelle tapahtuu, kun napautan puhelimessa ”Avaa”-painiketta?",
+          "answer": "Yhteensopivassa käsin avattavassa ovessa puhelimen komento vapauttaa magneettilukon. Sen jälkeen avaat oven käsin tavalliseen tapaan."
         },
         {
-          "question": "Voinko antaa asentajalle tai toimittajalle väliaikaisen kulkuoikeuden?",
-          "answer": "Kyllä. Jaa väliaikainen kulkuoikeus käynnin ajaksi oven koodin antamisen sijaan."
+          "question": "Mitä eroa on magneettilukolla ja karmiin asennetulla sähköisellä vastaraudalla?",
+          "answer": "Magneettilukko pitää oven kiinni magneettivoimalla. Sähköinen vastarauta, englanniksi Electric Strike, vapauttaa karmissa olevan salvan, jolloin lukon telki pääsee ulos ja ovi avautuu."
         },
         {
-          "question": "Tarvitsenko monimutkaisen kulunhallintajärjestelmän?",
-          "answer": "Et. WIFIGATE on yksinkertainen ja moderni vaihtoehto yrityksille, jotka haluavat puhelimella toimivan sisäänkulun ilman monimutkaista kulunhallintajärjestelmää."
+          "question": "Montako työntekijää ulko-oven ohjaimeen voi lisätä?",
+          "answer": "WIFIGATE Work M -ohjain tukee enintään 990 käyttäjää ja enintään 20 ylläpitäjää."
         },
         {
-          "question": "Mitkä yritykset käyttävät sitä?",
-          "answer": "Pienyritykset, klinikat, studiot, toimistot ja varastot."
+          "question": "Voinko hallita usean toimipisteen ovia yhdestä hallintapaneelista?",
+          "answer": "Kyllä. WIFIGATE Managerissa voit koota usean toimipisteen ovet yhteen hallintapaneeliin ja määrittää jokaiselle toimipisteelle ylläpitäjät, joilla on pääsy sen sisäänkäynteihin."
+        },
+        {
+          "question": "Voinko sitoa oven avauskutsun tiettyyn puhelinnumeroon?",
+          "answer": "Kyllä. Yksityisessä kutsussa kulkuoikeus on tarkoitettu kutsutun henkilön puhelinnumerolle."
+        },
+        {
+          "question": "Voiko yrityksen oven avaushistorian tallentaa?",
+          "answer": "Kyllä. Järjestelmän ylläpitäjä päättää, onko avaushistorian tallennus käytössä vai ei."
         }
       ]
     },
     "sports-facilities": {
       "label": "Urheilutilat",
-      "title": "Ovikoodin paikka ei ole WhatsApp-ryhmässä.",
-      "heroLead": "Jäsenten, valmentajien ja vieraiden kesken välitetty yhteinen koodi avaa oven, vaikka sen ei pitäisi. Anna jokaiselle jäsenelle henkilökohtainen käyttöoikeus ja vieraille kutsu valitsemillesi tunneille. Kun käyttöoikeutta ei enää tarvita, poista se sovelluksesta.",
+      "title": "Älykäs kulunhallinta urheilutiloihin",
+      "heroLead": "Jäsenet ja valmentajat pääsevät sisään puhelimella omalla kulkuoikeudellaan. Pelaajille ja vieraille lähetät linkin, joka on voimassa heille varatun kenttävuoron tai harjoituksen ajan.",
       "highlights": [
         {
           "icon": "calendar",
           "title": "Kutsu kenttävuoron ajaksi",
-          "text": "Jokaisesta kenttävarauksesta lähetät kulkulinkin, joka on voimassa vain sovittuina tunteina."
+          "text": "Lähetä jokaisesta kenttävarauksesta kutsulinkki, joka on voimassa vain varattuna aikana."
         },
         {
           "icon": "users",
-          "title": "Jäsenet ja valmentajat pysyvällä pääsyllä, vieraat kutsusta",
-          "text": "Vakiojäseniä, valmentajia ja henkilökuntaa hallitaan yhdellä listalla, ja vieraat saavat kutsun valitsemillesi tunneille. Ei avaimia vaihtamassa omistajaa."
+          "title": "Jäsenille ja valmentajille pysyvä kulkuoikeus, vieraille kutsu",
+          "text": "Jäsenet, valmentajat ja työntekijät saavat puhelimeensa pysyvän kulkuoikeuden. Vieraat saavat kutsun valitsemillesi kellonajoille."
         },
         {
           "icon": "history",
-          "title": "Tiedä, kuka tuli sisään ja milloin",
-          "text": "Kun kävijämäärät vaihtelevat päivän mittaan, kulkuloki näyttää, kuka avasi sisäänkäynnin ja milloin."
+          "title": "Tiedät, kuka tuli ja milloin",
+          "text": "Kun kävijämäärä vaihtelee päivän mittaan, kulkulokista näet, kuka avasi sisäänkäynnin ja milloin."
         }
       ],
-      "paragraph": "Urheilutilojen, padel-kenttien, tenniskenttien, kuntosalien ja koulutuskeskusten on hallinnoitava jäsenten, valmentajien, joukkueiden ja vieraiden pääsyä. WIFIGATE antaa sinun myöntää väliaikaisen tai pysyvän pääsyn puhelimestasi, luottaa vähemmän jaettuun avaimeen tai koodiin ja parantaa käyttäjien sisääntulokokemusta erityisesti tiloissa, joissa liikenne vaihtuu pitkin päivää.",
+      "paragraph": "Urheilutiloissa, padel- ja tenniskentillä, kuntosaleilla ja harjoituskeskuksissa on hallittava jäsenten, valmentajien, henkilökunnan ja vieraiden kulkua. WIFIGATElla annat väliaikaisen tai pysyvän kulkuoikeuden puhelimella, tarvitset vähemmän yhteisiä avaimia ja koodeja ja teet sisääntulosta sujuvampaa erityisesti tiloissa, joissa kävijämäärä vaihtelee päivän mittaan.",
       "benefits": [
         {
           "icon": "calendar-check",
           "title": "Jokaiselle varaukselle oma sisäänpääsy.",
-          "text": "Jokaisesta kenttävarauksesta lähetät pelaajille kulkulinkin ja saapumisohjeet sovituiksi tunneiksi.",
+          "text": "Lähetä pelaajille jokaisesta kenttävarauksesta kutsulinkki, joka on voimassa varatun ajan ja sisältää saapumisohjeet.",
           "tags": [
             "Vieraskutsut",
-            "Käyttöoikeudet",
-            "Suunnitellut tapahtumat"
+            "Kulkuoikeudet",
+            "Ajastetut tapahtumat"
           ],
           "visual": {
             "type": "invite",
-            "heading": "Kulkukutsu",
+            "heading": "Kutsu kentälle",
             "status": "Voimassa",
             "guest": "Aino, kenttä 2",
             "when": "Tänään 18:00–19:30",
@@ -1196,189 +1242,190 @@ export default {
         },
         {
           "icon": "users",
-          "title": "Yhteinen ylläpitotiimi.",
+          "title": "Ylläpito yhteisvoimin.",
           "text": "Useampi ylläpitäjä hallinnoi tiloja yhdessä, kukin omalla puhelimellaan.",
           "tags": [
-            "Jopa 20 ylläpitäjää",
+            "Enintään 20 ylläpitäjää",
             "Hallinta puhelimella",
             "Tiimityö"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Vähemmän avaimia. Vähemmän yhteisiä koodeja.",
-          "text": "Jaettu koodi jatkaa oven avaamista, vaikka sen ei pitäisikään, kun taas henkilökohtainen käyttöoikeus poistetaan sovelluksesta, kun sitä ei enää tarvita.",
+          "title": "Puhelin kulkutunnisteen tilalle.",
+          "text": "Kulkutunnisteita tai -kortteja ei tarvitse jakaa eikä kerätä takaisin. Jokainen jäsen tulee sisään puhelimellaan, ja kun jäsenyys päättyy, poistat kulkuoikeuden sovelluksessa.",
           "tags": [
-            "Henkilökohtainen kulkuoikeus"
+            "Oma kulkuoikeus"
           ]
         },
         {
           "icon": "timer",
-          "title": "Tunti, harjoitus tai tapahtuma. Kulku vain sen ajaksi.",
-          "text": "Tunnin, harjoituksen tai tapahtuman osallistujat saavat väliaikaisen kulkuoikeuden, joka on voimassa vain asettaminasi kellonaikoina.",
+          "title": "Tunti, harjoitus tai tapahtuma. Kulkuoikeus vain sen ajaksi.",
+          "text": "Tunnin, harjoituksen tai tapahtuman osallistujat saavat väliaikaisen kulkuoikeuden, joka on voimassa vain määrittäminäsi kellonaikoina.",
           "tags": [
             "Tapahtumat",
-            "Tunnit",
+            "Ryhmätunnit",
             "Harjoitukset"
           ]
         },
         {
           "icon": "history",
-          "title": "Tiedä, kuka tuli sisään ja milloin.",
-          "text": "Kulkuhistoria näyttää, kuka avasi ja milloin, myös hylätyt kulkuyritykset, ja tukee toimintaa ja sattuneiden tilanteiden selvittämistä.",
+          "title": "Tiedät, kuka tuli ja milloin.",
+          "text": "Kulkuhistoriasta näet, kuka avasi ja milloin, myös evätyt yritykset. Siitä on apua sekä arjen toiminnassa että tapausten selvittämisessä.",
           "tags": [
             "Valvonta",
-            "Toiminta",
-            "Viimeisimmät kulkutapahtumat"
+            "Arjen toiminta",
+            "Viimeisimmät käynnit"
           ]
         },
         {
           "icon": "smartphone",
-          "title": "Sisään puhelimella. Nopeasti ja kätevästi.",
-          "text": "Jokainen käyttäjä avaa itse sovelluksesta, eikä kenenkään tarvitse odottaa portilla päästämässä häntä sisään.",
+          "title": "Sisään puhelimella. Nopeasti ja vaivatta.",
+          "text": "Jokainen käyttäjä avaa sisäänkäynnin itse sovelluksella saamansa kulkuoikeuden mukaisesti.",
           "tags": [
             "Ei odottelua"
           ]
         },
         {
           "icon": "calendar-clock",
-          "title": "Aukioloajat muuttuvat? Niin muuttuu kulkukin.",
-          "text": "Aikataulutetut tapahtumat voivat pitää sisäänkäynnin auki tai suljettuna kaikille asettamina päivinä ja kellonaikoina.",
+          "title": "Aukioloajat muuttuvat? Kulku muuttuu mukana.",
+          "text": "Ajastetut tapahtumat voivat pitää sisäänkäynnin kaikille auki tai kaikilta kiinni määrittäminäsi päivinä ja kellonaikoina.",
           "tags": [
             "Ajastetut tapahtumat",
-            "Viikoittainen tai kertaluonteinen"
+            "Viikoittain tai kerran"
           ]
         },
         {
           "icon": "dumbbell",
-          "title": "Padelkentältä kuntosaliin.",
-          "text": "Sopii padel- ja tenniskentille, kuntosaleille ja harjoituskeskuksiin, erityisesti kun kävijämäärät vaihtelevat päivän mittaan.",
+          "title": "Padelkentältä kuntosalille.",
+          "text": "Sopii padel- ja tenniskentille, kuntosaleille ja harjoituskeskuksiin, erityisesti kun kävijämäärä vaihtelee päivän mittaan.",
           "tags": [
-            "Padel",
+            "Padelkentät",
             "Tenniskentät",
-            "Kuntosalit"
+            "Kuntosalit",
+            "Ja muuta..."
           ]
         }
       ],
       "seoTitle": "Kulunhallinta urheilutiloihin ja padelkentille | WIFIGATE",
-      "seoDescription": "WIFIGATE tuo kulunhallinnan urheilutiloihin, padelkentille ja kuntosaleille: sisäänpääsy puhelimella sekä väliaikaiset tai pysyvät kulkuoikeudet.",
+      "seoDescription": "WIFIGATE tuo älykkään kulunhallinnan urheilutiloihin, padelkentille, kuntosaleille ja harjoituskeskuksiin: avaus puhelimella, väliaikaiset tai pysyvät oikeudet.",
       "imageAlt": "Padelpelaaja avaa valaistun urheilukentän sisäänkäynnin puhelimella",
       "faq": [
         {
-          "question": "Voiko kuntosalille kulkea puhelimella sirun tai kortin sijaan?",
-          "answer": "Kyllä. Jokainen jäsen saa henkilökohtaisen kulkuoikeuden WIFIGATE-sovelluksessa, ja puhelin muodostaa suoraan Bluetooth-yhteyden ohjaimeen ja avaa sisäänkäynnin. Siruja tai kortteja ei tarvitse jakaa eikä kerätä takaisin."
+          "question": "Pääseekö tiloihin puhelimella kulkutunnisteen tai -kortin sijaan?",
+          "answer": "Kyllä. Jokainen jäsen saa WIFIGATE-sovelluksessa oman kulkuoikeuden, ja puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä ja avaa sisäänkäynnin. Kulkutunnisteita tai -kortteja ei tarvitse jakaa eikä kerätä takaisin."
         },
         {
-          "question": "Miten annan pelaajalle pääsyn kentälle vain varatuiksi tunneiksi?",
-          "answer": "Lähetä hänelle sovelluksesta vieraskutsu, jossa on alkamis- ja päättymisaika, esimerkiksi WhatsAppissa. Kutsuun voi liittää myös saapumisohjeet."
+          "question": "Miten annan pelaajalle pääsyn kentälle vain varattuna aikana?",
+          "answer": "Lähetä hänelle sovelluksesta vieraskutsu, jossa on alkamis- ja päättymisaika. Kutsun voi lähettää esimerkiksi WhatsAppissa, ja siihen voi liittää myös saapumisohjeet."
         },
         {
-          "question": "Voiko urheilutilan sisäänkäynti avautua ja lukittua automaattisesti aukioloaikojen mukaan?",
-          "answer": "Kyllä, kaikille kerralla. Järjestelmän ylläpitäjät luovat sovelluksessa aikataulun mukaisen tapahtuman, joka pitää sisäänkäynnin auki tai kiinni joka viikko tai tiettynä päivänä enintään 90 päivää etukäteen. Kun tapahtuma pitää sisäänkäynnin kiinni, sitä ei voi avata sovelluksesta. Jäsenkohtaisia aikarajoituksia ei ole."
+          "question": "Voiko tilat avata ja lukita automaattisesti aukioloaikojen mukaan?",
+          "answer": "Kyllä, kaikille kerralla. Järjestelmän ylläpitäjät luovat sovelluksessa ajastetun tapahtuman, joka pitää sisäänkäynnin auki tai kiinni joka viikko tai valittuna päivänä (enintään 90 päivän päässä). Kun ajastettu tapahtuma pitää sisäänkäynnin kiinni, sitä ei voi avata sovelluksella."
         },
         {
           "question": "Pitääkö kentän varanneen pelaajan ladata sovellus päästäkseen sisään?",
-          "answer": "Kyllä. Pelaaja asentaa WIFIGATE-sovelluksen, kirjautuu Google- tai Apple-tilillä ja puhelinnumerollaan ja avaa sisäänkäynnin sovelluksesta. Internetiä tarvitaan vain kutsun vastaanottamiseen ja kirjautumiseen. Itse sisäänkäynnillä puhelin muodostaa Bluetooth-yhteyden ohjaimeen."
+          "answer": "Kyllä. Pelaaja asentaa WIFIGATE-sovelluksen, kirjautuu Google- tai Apple-tilillä ja puhelinnumerollaan ja avaa sisäänkäynnin sovelluksella. Nettiyhteys tarvitaan vain kutsun vastaanottamiseen ja kirjautumiseen. Itse sisäänkäynnillä puhelin yhdistyy ohjaimeen Bluetooth-yhteydellä."
         },
         {
-          "question": "Avautuuko kentän sisäänkäynti ilman kuuluvuutta tai internetiä?",
-          "answer": "Kyllä. Puhelin muodostaa suoraan Bluetooth-yhteyden ohjaimeen, joten itse sisäänkäynnillä ei tarvita kuuluvuutta, internetiä, SIM-korttia eikä reititintä. Internetiä tarvitaan vain kutsun vastaanottamiseen ja sovellukseen kirjautumiseen, ja Wi-Fiä vain WIFIGATE Manageria varten."
+          "question": "Avautuuko kentän sisäänkäynti ilman kuuluvuutta tai nettiä?",
+          "answer": "Kyllä. Puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä, joten itse sisäänkäynnillä ei tarvita kuuluvuutta, nettiä, SIM-korttia eikä reititintä. Nettiyhteys tarvitaan vain kutsun vastaanottamiseen ja sovellukseen kirjautumiseen, ja WiFi-yhteys vain WIFIGATE Manageria varten."
         },
         {
-          "question": "Voiko jäsenillä, valmentajilla ja vierailla olla eri kulkuoikeudet?",
-          "answer": "Kyllä. Jäsenet ja valmentajat saavat henkilökohtaisen, pysyvän käyttöoikeuden, joka voidaan poistaa milloin tahansa, ja vieraat saavat kutsun valitsemillesi tunneille."
+          "question": "Voiko jäsenillä, valmentajilla ja vierailla olla erilaiset kulkuoikeudet?",
+          "answer": "Kyllä. Jäsenet ja valmentajat saavat pysyvän henkilökohtaisen kulkuoikeuden, jonka voi poistaa milloin tahansa, ja vieraat saavat kutsun valitsemillesi kellonajoille."
         },
         {
-          "question": "Voivatko valmentajat lähettää kulkukutsuja valmennettavilleen?",
-          "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat antaneet heille oikeuden kutsua vieraita. Valmentaja lähettää sovelluksesta kutsun harjoitusajoille. Hän voi perua kerralla kaikki lähettämänsä kutsut, ja myös järjestelmän ylläpitäjät voivat perua ne."
+          "question": "Voivatko valmentajat lähettää kutsuja valmennettavilleen?",
+          "answer": "Kyllä, jos järjestelmän ylläpitäjät ovat antaneet heille luvan kutsua vieraita. Valmentaja lähettää sovelluksesta kutsun harjoituksen ajaksi. Hän voi perua kaikki lähettämänsä kutsut kerralla, ja myös järjestelmän ylläpitäjät voivat perua ne."
         },
         {
           "question": "Montako jäsentä yhteen ohjaimeen voi lisätä?",
-          "answer": "WIFIGATE ALL M -ohjain tukee enintään 999 käyttäjää ja enintään 20 ylläpitäjää. Kutsun saaneita vieraita ei lasketa tähän rajaan."
+          "answer": "WIFIGATE ALL M -ohjaimeen voi lisätä enintään 999 käyttäjää ja 20 ylläpitäjää. Vieraita voi kutsua rajattomasti."
         },
         {
-          "question": "Voiko kuntosali olla auki 24/7 ilman henkilökuntaa sisäänkäynnillä?",
-          "answer": "Kulun osalta kyllä. Jokainen jäsen saa henkilökohtaisen käyttäjäkutsun ilman oikeutta kutsua vieraita ja avaa puhelimella mihin aikaan tahansa, paitsi silloin, kun aikataulun mukainen tapahtuma pitää sisäänkäynnin kiinni. Kun jäsenyys päättyy, poistat jäsenen sovelluksesta*, eikä sirua tai avainnappia tarvitse palauttaa. Jos historian tallennus on käytössä, historiaan kirjautuu, kuka avasi ja milloin.",
-          "note": "* WIFIGATE Managerin ja Wi-Fi-verkkoon yhdistetyn ohjaimen avulla voit poistaa jäseniä myös etänä selaimella."
+          "question": "Voivatko tilat olla auki 24/7 ilman henkilökuntaa sisäänkäynnillä?",
+          "answer": "Kulunhallinnan puolesta kyllä. Jokainen jäsen saa henkilökohtaisen käyttäjäkutsun ilman lupaa kutsua vieraita ja avaa sisäänkäynnin puhelimellaan mihin aikaan tahansa, kunhan ajastettu tapahtuma ei pidä sitä kiinni. Kun jäsenyys päättyy, poistat jäsenen sovelluksessa*, eikä kulkutunnistetta tai -korttia tarvitse palauttaa. Jos historian tallennus on käytössä, siitä näkee, kuka avasi ja milloin.",
+          "note": "* WIFIGATE Managerilla ja WiFi-verkkoon yhdistetyllä ohjaimella voit poistaa jäseniä myös etänä selaimella."
         },
         {
-          "question": "Voiko nähdä, kuka avasi kuntosalin sisäänkäynnin, ja viedä listan Exceliin?",
-          "answer": "Kyllä, kunhan historian tallennus on käytössä. Se on oletuksena käytössä, ja järjestelmän ylläpitäjät voivat poistaa sen käytöstä. Jokaisesta avauksesta tallentuu, kuka avasi, milloin ja miten, myös hylätyt kulkuyritykset ja tieto siitä, kuka kutsui kunkin vieraan. Historia ei näytä, kuka on tiloissa juuri nyt, ja vain järjestelmän ylläpitäjät näkevät sen. Nykyiset ohjaimet säilyttävät viimeisimmät 1 000 merkintää järjestelmätapahtumat mukaan lukien, ja voit viedä ne CSV-tiedostoon, joka aukeaa Excelissä."
+          "question": "Voiko nähdä, kuka avasi tilojen sisäänkäynnin, ja viedä listan Exceliin?",
+          "answer": "Kyllä, jos historian tallennus on käytössä (oletusasetus). Järjestelmän ylläpitäjät näkevät, kuka avasi, milloin ja miten, myös evätyt yritykset, ja voivat viedä 1 000 viimeisintä merkintää CSV-tiedostoon, joka avautuu Excelissä."
         },
         {
           "question": "Voiko jäsenen estää antamasta kulkuoikeuttaan kaverille?",
-          "answer": "Kulkuoikeus on henkilökohtainen: jäsenen avain tallentuu vain puhelimeen, jolla hän rekisteröityi, ja siirtyminen toiseen puhelimeen vaatii ylläpitäjältä uuden yksityisen kutsun. Jotta jäsen ei voisi kutsua kavereitaan vieraiksi, lähetä hänelle kutsu ilman oikeutta kutsua vieraita. Järjestelmän ylläpitäjät voivat poistaa minkä tahansa käyttäjän, ja jos historian tallennus on käytössä, he näkevät, kuka avasi ja milloin."
+          "answer": "Kyllä. Kulkuoikeus on henkilökohtainen ja tallentuu vain jäsenen puhelimeen, ja siirtyminen toiseen puhelimeen vaatii ylläpitäjältä uuden kutsun. Jotta jäsen ei voisi kutsua kavereitaan vieraiksi, lähetä hänelle kutsu ilman lupaa kutsua vieraita."
         },
         {
-          "question": "Voiko useampaa kuntosalin toimipistettä hallita yhdestä hallintapaneelista?",
-          "answer": "Kyllä. WIFIGATE Managerissa voit koota kaikkien toimipisteiden sisäänkäynnit yhteen hallintapaneeliin selaimessa ja määrittää jokaiselle toimipisteelle omat vastuuhenkilöt, joilla on pääsy sen sisäänkäynteihin. Manager on maksullinen palvelu, ja ohjain tarvitsee Wi-Fi-yhteyden."
+          "question": "Voiko useita urheilutiloja tai toimipisteitä hallita yhdestä hallintapaneelista?",
+          "answer": "Kyllä. WIFIGATE Managerissa voit koota kaikkien toimipisteiden sisäänkäynnit yhteen selaimessa toimivaan hallintapaneeliin ja määrittää jokaiselle toimipisteelle ylläpitäjät, joilla on pääsy sen sisäänkäynteihin. Manager on maksullinen palvelu, ja ohjain tarvitsee WiFi-yhteyden."
         },
         {
-          "question": "Mihin urheilutiloihin WIFIGATE sopii?",
-          "answer": "Padelkentille, tenniskentille, kuntosaleille ja harjoituskeskuksiin."
+          "question": "Millaisiin urheilutiloihin WIFIGATE sopii?",
+          "answer": "Padel- ja tenniskentille, kuntosaleille, harjoituskeskuksiin ja moneen muuhun paikkaan."
         }
       ]
     },
     "storage-lockers": {
-      "label": "Varastotilat ja lokerot",
-      "title": "Älykäs kulunhallinta varastotiloihin ja lokeroihin",
-      "heroLead": "Jokainen vuokraaja avaa puhelimellaan tilan portin, rakennuksen oven ja oman kaappinsa. Kun vuokraus päättyy, poistat heidän pääsynsä sovelluksessa: ei avaimia kerättäväksi, ei koodeja, joita voi muuttaa.",
+      "label": "Vuokravarastot ja säilytyslokerot",
+      "title": "Älykäs kulunhallinta vuokravarastoihin ja säilytyslokeroihin",
+      "heroLead": "Jokainen vuokralainen avaa puhelimellaan alueen portin, rakennuksen oven ja oman lokeronsa. Kun vuokra-aika päättyy, poistat kulkuoikeuden sovelluksessa. Avaimia ei tarvitse kerätä eikä koodeja uusia, kun vuokralainen vaihtuu.",
       "highlights": [
         {
           "icon": "users",
-          "title": "Henkilökohtainen kulkuoikeus jokaiselle vuokralaiselle",
-          "text": "Ei jaettua koodia, jonka entiset vuokralaiset vielä muistavat. Jokainen vuokralainen saa oman kulkuoikeutensa, ja sen poistaminen käy hetkessä, kun sopimus päättyy tai maksu on myöhässä."
+          "title": "Oma kulkuoikeus jokaiselle vuokralaiselle",
+          "text": "Jokainen vuokralainen saa oman kulkuoikeutensa ilman yhteistä koodia. Kun sopimus päättyy tai maksu jää hoitamatta, poistat hänet yhdellä napautuksella."
         },
         {
-          "icon": "clock",
-          "title": "Toimiston aukioloajat",
-          "text": "Käytä ajoitettuja tapahtumia asettaaksesi kellonajat, jolloin sisäänkäynti on suljettu kaikilta. Muuttaja tai perheenjäsen voi saada vieraskutsun yhdeksi päiväksi."
+          "icon": "private",
+          "title": "Suojattu ja salattu avaus",
+          "text": "Jokainen avaus tehdään salatulla ja suojatulla yhteydellä, ja vain kulkuoikeuden saaneet voivat avata. Kaukosäädintä, kulkutunnistetta tai koodia, jonka voisi kopioida, ei tarvita."
         },
         {
           "icon": "history",
-          "title": "Tiedä, kuka tuli ja milloin",
-          "text": "Jokainen avaus kirjataan henkilön ja ajan kanssa, joten kysymykseen käynnistä vastataan historiasta eikä valvontakameran tallenteista."
+          "title": "Tiedät, kuka tuli ja milloin",
+          "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi ja kellonaika, joten jokaiseen käyntiä koskevaan kysymykseen löytyy vastaus kulkuhistoriasta."
         }
       ],
-      "paragraph": "Säilytystilat ja pukuhuoneet käyttävät yleensä yhteisiä koodeja, näppäimistöjä ja fyysisiä avaimia, joita kopioidaan, siirretään ja vaihdetaan harvoin. WIFIGATE siirtää pääsyä puhelimeen: jokainen vuokraaja saa henkilökohtaisen pääsyn tilan portille, rakennuksen sisäänkäyntiin ja, mikäli sellainen on asennettu, sähkölukitun säilytysyksikön tai kaapin. Kun vuokraus päättyy, poistat sen sovelluksessa. Puhelin kommunikoi suoraan laitteen kanssa paikan päällä ilman SIM-korttia tai nettiyhteyttä ovella, eikä kuukausitilausta normaalikäyttöön.",
+      "paragraph": "Vuokravarastoissa ja lokerohuoneissa luotetaan yleensä yhteisiin koodeihin, koodilukkoihin ja fyysisiin avaimiin, joita kopioidaan, jotka kiertävät kädestä käteen ja joita vaihdetaan harvoin. WIFIGATE siirtää kulkuoikeudet puhelimeen: jokainen vuokralainen saa oman kulkuoikeuden alueen porttiin, rakennuksen sisäänkäyntiin ja, jos sähkölukko on asennettu, myös varastoon tai lokeroon. Kun vuokra-aika päättyy, poistat kulkuoikeuden sovelluksessa. Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen: ovella ei tarvita SIM-korttia eikä nettiyhteyttä, eikä tavallinen käyttö vaadi kuukausitilausta.",
       "benefits": [
         {
           "icon": "user-check",
-          "title": "Henkilökohtainen kulkuoikeus. Jokaiselle vuokralaiselle.",
-          "text": "Ei jaettua koodia, jonka entiset vuokralaiset vielä muistavat: jokaisella vuokralaisella on oma kulkuoikeutensa.",
+          "title": "Oma kulkuoikeus. Jokaiselle vuokralaiselle.",
+          "text": "Jokainen vuokralainen tulee sisään omalla puhelimellaan ja avaa vain sen varaston, joka hänelle on kutsussa osoitettu. Näet milloin tahansa, kenellä on pääsy alueelle.",
           "visual": {
             "type": "roster",
             "heading": "Alueen kulkuoikeudet",
-            "status": "Aktiivinen",
+            "status": "Käytössä",
             "rows": [
               {
                 "name": "Riikka Lehtonen",
-                "badge": "Valtuutettu"
+                "badge": "Sallittu"
               },
               {
                 "name": "Jari Salminen",
-                "badge": "Valtuutettu"
+                "badge": "Sallittu"
               },
               {
                 "name": "Minna Hämäläinen",
-                "badge": "Valtuutettu"
+                "badge": "Sallittu"
               }
             ]
           }
         },
         {
           "icon": "user-minus",
-          "title": "Vuokra loppuu? Poista käyttöoikeus.",
-          "text": "Poista kulkuoikeus heti, kun sopimus päättyy tai maksu on myöhässä, ilman avainten keräämistä.",
+          "title": "Vuokra-aika päättyy? Poista kulkuoikeus.",
+          "text": "Poista kulkuoikeus heti, kun sopimus päättyy. Avaimia ei tarvitse kerätä.",
           "tags": [
-            "Sopimuksen päättyminen",
-            "Myöhässä oleva maksu"
+            "Sopimus päättyy",
+            "Ei avainten keräämistä"
           ]
         },
         {
           "icon": "smartphone",
           "title": "Portti, ovi ja lokero. Puhelimella.",
-          "text": "Jokainen vuokralainen avaa alueen portin, rakennuksen oven ja, jos asennettu, myös sähkölukolla varustetun varastoyksikön tai lokeron.",
+          "text": "Yksi puhelin avaa alueen portin, rakennuksen oven ja myös varaston tai lokeron, kun siihen on asennettu sähkölukko.",
           "tags": [
             "Alueen portti",
             "Rakennuksen ovi",
@@ -1387,70 +1434,110 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Toimiston aukioloajat.",
-          "text": "Käytä ajoitettuja tapahtumia asettaaksesi kellonajat, jolloin sisäänkäynti on suljettu kaikilta.",
+          "title": "Alueen aukioloajat.",
+          "text": "Ajastetuilla tapahtumilla määrität ajat, jolloin sisäänkäynti on kiinni kaikilta.",
           "tags": [
             "Aukioloajat",
-            "Suunnitellut tapahtumat"
+            "Ajastetut tapahtumat"
           ]
         },
         {
           "icon": "send",
-          "title": "Yhden päivän kutsu. Muuttajille ja perheelle.",
-          "text": "Muuttomies tai perheenjäsen voi saada kulkuoikeuden yhdeksi päiväksi ilman jaettua koodia ja ilman avainta.",
+          "title": "Kutsu yhdeksi päiväksi. Muuttofirmalle ja perheelle.",
+          "text": "Muuttofirma tai perheenjäsen voi saada kulkuoikeuden yhdeksi päiväksi ilman yhteistä koodia tai avainta.",
           "tags": [
-            "Muuttomiehet",
+            "Muuttofirmat",
             "Perheenjäsenet",
             "Yksi päivä"
           ]
         },
         {
           "icon": "history",
-          "title": "Tiedät, kuka tuli ja milloin.",
-          "text": "Jokainen avaus kirjataan käyttäjän nimellä ja kellonajalla, joten käyntejä koskeviin kysymyksiin vastaus löytyy historiasta eikä valvontakameroista.",
+          "title": "Jokainen avaus tallentuu. Nimi ja kellonaika.",
+          "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi ja kellonaika, ja järjestelmän ylläpitäjät näkevät historian sovelluksessa. Ylläpitäjä voi poistaa historian tallennuksen käytöstä paikan käytäntöjen mukaan.",
           "tags": [
-            "Viimeaikainen historia",
-            "Nimi ja aika"
+            "Historia saatavilla",
+            "Ylläpitäjä päättää"
           ]
         },
         {
           "icon": "key-off",
-          "title": "Ei jaettua koodia. Ei vaihdettavia avaimia.",
-          "text": "Kopioitavat ja käsistä käsiin kulkevat koodit, koodilukot ja avaimet korvautuvat henkilökohtaisella kulkuoikeudella puhelimessa.",
+          "title": "Ei avaimia. Ei vaihdettavia koodeja.",
+          "text": "Ei kopioitavaa avainta eikä eteenpäin kerrottavaa koodia. Kulkuoikeus tallentuu vuokralaisen puhelimeen ja häviää sieltä, kun se poistetaan.",
           "tags": [
-            "Ei koodilukkoa",
-            "Ei avaimia"
+            "Ei avaimia",
+            "Ei kopioita"
           ]
         },
         {
           "icon": "sim-off",
-          "title": "Ei SIM-korttia. Ei internetyhteyttä ovella.",
-          "text": "Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen, eikä tavallisessa käytössä ole kuukausitilausta.",
+          "title": "Ei SIM-korttia. Ei nettiyhteyttä ovella.",
+          "text": "Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen, eikä tavallinen käyttö vaadi kuukausitilausta*.",
           "tags": [
             "Suora yhteys",
             "Ei kuukausitilausta"
-          ]
+          ],
+          "note": "* Ei koske maksullisia WIFIGATE For Business -palveluja."
         }
       ],
       "seoTitle": "Älykäs kulunhallinta varastoihin ja lokeroihin | WIFIGATE",
-      "seoDescription": "Varaston tai lokeron vuokraaja avaa WIFIGATElla portin, ovet ja lokeronsa puhelimella. Avaukset kirjautuvat, ja oikeus poistetaan sovelluksesta vuokran päättyessä.",
-      "imageAlt": "Nainen avaa varastoalueen oven puhelimellaan, taustalla lokeroita ja varastoyksiköitä",
+      "seoDescription": "Varaston tai lokeron vuokralainen avaa portin, ovet ja lokeronsa puhelimella. WIFIGATE tallentaa avaukset, ja kulkuoikeuden voi poistaa, kun vuokra-aika päättyy.",
+      "imageAlt": "Nainen avaa puhelimella oven varastotiloihin, joissa on lokeroita ja vuokravarastoja",
       "faq": [
         {
-          "question": "Miten vuokralaiset avaavat portin ja lokeronsa?",
-          "answer": "Puhelimellaan, henkilökohtaisella kulkuoikeudella alueen porttiin, rakennuksen sisäänkäyntiin ja, missä sellainen on asennettu, sähkölukittuun varastotilaan tai lokeroon."
+          "question": "Miten vuokralaisten kulkua hallitaan vuokravarastossa jakamatta avaimia?",
+          "answer": "Anna jokaiselle vuokralaiselle oma kulkuoikeus puhelimeen. Alueen ylläpitäjä lähettää kutsun WIFIGATE-sovelluksesta, ja vuokralainen avaa puhelimellaan alueen portin, rakennuksen oven ja, jos sähkölukko on asennettu, myös oman varastonsa. Avaimia ei tarvitse jakaa, kerätä eikä teettää lisää."
+        },
+        {
+          "question": "Millainen järjestelmä sopii lokeroiden ja varastojen avaamiseen puhelimella?",
+          "answer": "Sellainen, joka antaa jokaiselle vuokralaiselle oman kulkuoikeuden, jonka voi poistaa milloin tahansa. WIFIGATEn ohjain asennetaan portin, oven tai lokeron viereen, ja vuokralaiset avaavat sovelluksella, joka on suoraan yhteydessä ohjaimeen. Lokeron tai varaston avaamiseen tarvitaan siihen asennettu sähkölukko."
+        },
+        {
+          "question": "Voiko alueen portin, rakennuksen oven ja lokeron avata samalla sovelluksella?",
+          "answer": "Kyllä. Yksi puhelin avaa alueen portin, rakennuksen oven ja myös varaston tai lokeron, kun niihin on asennettu WIFIGATE-ohjain ja sähkölukko. Jokainen vuokralainen avaa vain ne sisäänkäynnit, joihin hän on saanut kulkuoikeuden."
+        },
+        {
+          "question": "Miten perun vuokralaisen kulkuoikeuden, kun vuokra-aika on päättynyt?",
+          "answer": "Poista vuokralainen sovelluksen käyttäjälistalta*, niin hänen kulkuoikeutensa lakkaa. Avaimia ei tarvitse kerätä eikä koodeja vaihtaa.",
+          "note": "* WIFIGATE Managerilla ja WiFi-verkkoon yhdistetyllä ohjaimella voit poistaa vuokralaisia myös etänä selaimella."
+        },
+        {
+          "question": "Voinko antaa muuttofirmalle pääsyn varastoon vain yhdeksi päiväksi?",
+          "answer": "Kyllä. Lähetä muuttofirmalle vieraskutsu yhdeksi päiväksi*, ja kulkuoikeus päättyy itsestään. Myös perheenjäsenet voivat saada tällaisen kutsun, ja vieraita voi kutsua rajattomasti.",
+          "note": "* Muuttofirman työntekijän on asennettava WIFIGATE-sovellus, jotta hän voi avata oven."
         },
         {
           "question": "Voiko kulun rajata aukioloaikoihin?",
-          "answer": "Osittain. Aikataulutetut tapahtumat voivat asettaa tunteja, jolloin sisäänkäynti on suljettu kaikilta, mutta yhdellä vuokraajalla ei voi olla erilaisia kellonaikoja kuin muilla. Muuttajat ja perheenjäsenet voivat saada vieraskutsun yhdeksi päiväksi."
+          "answer": "Kyllä. Määrität alueen aukioloajat ajastetuilla tapahtumilla, ja niiden ulkopuolella sisäänkäynti on kiinni kaikilta vuokralaisilta."
         },
         {
-          "question": "Mitä tapahtuu, kun vuokrasuhde päättyy?",
-          "answer": "Poistat vuokralaisen kulkuoikeuden heti. Avaimia ei tarvitse kerätä eikä koodeja vaihtaa."
+          "question": "Voiko koko aluetta hallita tietokoneelta selaimella?",
+          "answer": "Kyllä, WIFIGATE Managerilla. Yhdestä selaimen hallintapaneelista hallitset vuokralaisia ja kulkuoikeuksia, avaat etänä ja näet alueen kaikkien sisäänkäyntien kulkuhistorian. Samasta paneelista voit hallita myös useita alueita. Manager on maksullinen palvelu, ja ohjaimet tarvitsevat WiFi-yhteyden."
         },
         {
-          "question": "Tarvitaanko kohteessa internetyhteys ovella?",
-          "answer": "Ei. Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen, ilman SIM-korttia tai internetyhteyttä ovella."
+          "question": "Mistä näen, kuka kävi varastossa ja milloin?",
+          "answer": "Sovelluksen kulkuhistoriasta. Jokaisesta avauksesta ja myös evätyistä yrityksistä tallentuvat käyttäjän nimi ja kellonaika, ja järjestelmän ylläpitäjät voivat viedä 1 000 viimeisintä merkintää CSV-tiedostoon, joka avautuu Excelissä. Historian tallennus on oletuksena käytössä, ja ylläpitäjä voi poistaa sen käytöstä paikan käytäntöjen mukaan."
+        },
+        {
+          "question": "Vaatiiko varastojen älykäs kulunhallinta kuukausitilauksen?",
+          "answer": "Ei. Sovelluksen tavalliseen käyttöön ei tarvita kuukausitilausta*.",
+          "note": "* Ei koske maksullisia WIFIGATE For Business -palveluja, kuten etähallintaan tarkoitettua WIFIGATE Manageria."
+        },
+        {
+          "question": "Mitä jos varastoalueella ei ole kuuluvuutta tai nettiä?",
+          "answer": "Sisään pääsee silti. Puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä, joten itse sisäänkäynnillä ei tarvita kuuluvuutta, nettiä, SIM-korttia eikä reititintä. Nettiyhteys tarvitaan vain kutsun vastaanottamiseen ja sovellukseen kirjautumiseen, ja WiFi-yhteys vain etähallintaan WIFIGATE Managerilla."
+        },
+        {
+          "question": "Montako vuokralaista yhdessä järjestelmässä voi hallita?",
+          "answer": "Se riippuu ohjaimesta: WIFIGATE ALL M -ohjaimeen voi lisätä enintään 999 käyttäjää ja WIFIGATE Stay -ohjaimeen enintään 30 käyttäjää. Molemmissa voi olla enintään 20 ylläpitäjää ja rajattomasti vieraita. Jos alueella on useita ohjaimia, jokaisella on oma käyttäjälistansa."
+        },
+        {
+          "question": "Mikä järjestelmä sopii yksittäiseen varastoon?",
+          "answer": "Siihen voi sopia WIFIGATE Stay. Ohjaimeen voi lisätä enintään 30 käyttäjää ja 20 ylläpitäjää, ja vieraita voi kutsua rajattomasti. Kun poistat lähteneen vuokralaisen, hänen paikkansa listalla vapautuu seuraavalle."
+        },
+        {
+          "question": "Onko puhelimessa oleva kulkuoikeus turvallisempi kuin koodi tai avain?",
+          "answer": "Kyllä. Koodin voi kertoa eteenpäin ja avaimen kopioida. WIFIGATEn kulkuoikeus taas on henkilökohtainen ja salattu, ja se tallentuu vain vuokralaisen puhelimeen. Siirtyminen toiseen puhelimeen vaatii ylläpitäjältä uuden kutsun, ja jokaisen kulkuoikeuden voi poistaa sovelluksessa. Varastoissa ei sallita RF-kaukosäätimiä, joten varasto avautuu vain sovelluksella, Auto Open mukaan lukien."
         }
       ]
     }
