@@ -29,14 +29,14 @@ const copy = {
   platform: {
     eyebrow: "O que é a WIFIGATE?",
     title: "Acesso simples a todas as entradas.",
-    subtitle: "Abra qualquer entrada diretamente com o telemóvel: portões, portas, barreiras de estacionamento, portões de garagem, portas de enrolar elétricas e muito mais. A WIFIGATE combina WiFi e Bluetooth com comunicação encriptada e reúne o seu acesso e o dos seus convidados numa só plataforma.",
+    subtitle: "Abra qualquer entrada diretamente com o telemóvel: portões, portas, barreiras de estacionamento, portões de garagem, portas de enrolar elétricas e muito mais. A WIFIGATE combina Wi‑Fi e Bluetooth com comunicação encriptada e reúne o seu acesso e o dos seus convidados numa só plataforma.",
     features: [
       {
         title: "Sem cartão SIM nem router externo",
-        text: "O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router WiFi. A exceção é o WIFIGATE Manager, que precisa de ligação WiFi.",
+        text: "O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router Wi‑Fi. A exceção é o WIFIGATE Manager, que precisa de ligação Wi‑Fi.",
       },
       {
-        title: "Estabilidade",
+        title: "Fiabilidade",
         text: "Toque para abrir e a resposta é imediata. Sem os atrasos de um servidor remoto e sem depender da cobertura nem do tráfego na rede.",
       },
       {
@@ -69,10 +69,10 @@ const copy = {
       },
     ],
     subscriptionNote: "* Exceto os planos WIFIGATE For Business.",
-    connectionNote: "* A exceção é o WIFIGATE Manager, que precisa de ligação WiFi.",
+    connectionNote: "* A exceção é o WIFIGATE Manager, que precisa de ligação Wi‑Fi.",
   },
   privateAccess: {
-    imageAlt: "Um estafeta segue um percurso azul tracejado até à entrada de um prédio de apartamentos, enquanto um morador segura o telemóvel com a aplicação WIFIGATE, que mostra uma permissão temporária de convidado.",
+    imageAlt: "Um estafeta segue um percurso azul tracejado até à entrada de um prédio de habitação, enquanto um morador segura o telemóvel com a aplicação WIFIGATE, que mostra uma permissão temporária de convidado.",
     eyebrow: "Acesso privado",
     title: "Prédios e moradias não são espaços públicos.",
     description: "Em vez de partilhar um código fixo do intercomunicador, com a WIFIGATE pode enviar num só toque uma permissão de acesso temporária, com indicações de chegada. Assim, reduz as entradas não autorizadas e o risco de furto.",
@@ -90,19 +90,19 @@ const copy = {
     audienceLabel: "Para",
     promise: "Gestão automática da entrada de hóspedes em cada reserva.",
     text: "O acesso fica ativo no check-in e expira no check-out.\nSem cartões, chaves, códigos nem cofres de chaves.",
-    audiences: ["Hotéis", "Casas de férias", "Guest houses", "Estacionamento para arrendar", "Self storage", "Campos de padel", "E muito mais…"],
+    audiences: ["Hotéis", "Casas de férias", "Guest houses", "Estacionamento para alugar", "Self storage", "Campos de padel", "E mais…"],
     cta: "Conheça o WIFIGATE Host",
     imageAlt: "Hóspedes a usar o telemóvel para entrar no alojamento",
     manager: {
       tagline: "Todos os seus sistemas, a partir de qualquer lugar do mundo.",
       text: "Todos os controladores, utilizadores e permissões da sua organização num único painel de controlo no navegador.",
-      audiences: ["Edifícios residenciais", "Escritórios", "Instalações desportivas", "Parques de estacionamento", "E muito mais…"],
+      audiences: ["Prédios de habitação", "Escritórios", "Instalações desportivas", "Parques de estacionamento", "E mais…"],
       cta: "Conheça o WIFIGATE Manager",
-      imageAlt: "A entrada de um edifício residencial cujo acesso é gerido com o WIFIGATE Manager",
+      imageAlt: "A entrada de um prédio de habitação cujo acesso é gerido com o WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um recetor de 433.92MHz, a par das funcionalidades da plataforma: convites ilimitados, API para convites automáticos, sem SIM nem router, estabilidade, convites rápidos, histórico de aberturas, abertura automática, até 50 eventos, programação digital do comando, segurança e privacidade, e sem mensalidades.",
+    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo, a aplicação móvel e a placa de controlo com os bornes de parafuso, USB Type-C e entrada de 12-24V, Wi‑Fi 6, Bluetooth LE e um recetor de 433.92MHz, a par das funcionalidades da plataforma: convites ilimitados, API para convites automáticos, sem SIM nem router, fiabilidade, convites rápidos, histórico de aberturas, abertura automática, até 50 eventos, programação digital do comando, segurança e privacidade, e sem mensalidades.",
     eyebrow: "Vídeos tutoriais",
     title: "Simples desde o primeiro dia.",
     subtitle: "Instruções claras para a instalação, a utilização diária e as definições avançadas.",
@@ -117,7 +117,7 @@ const copy = {
     status: "Em breve",
   },
   oneTapInvite: {
-    imageAlt: "Um percurso azul tracejado leva da rua até um marcador de localização na entrada de um prédio de apartamentos.",
+    imageAlt: "Um percurso azul tracejado leva da rua até um marcador de localização na entrada de um prédio de habitação.",
     eyebrow: "Um toque. Tudo de que os seus convidados precisam.",
     title: "Um só convite com todos os detalhes.\nSem ter de explicar o caminho de cada vez.",
     description: "Com a WIFIGATE, os convidados recebem num único convite as indicações de chegada, a morada, o andar, o número do apartamento, outros detalhes e uma permissão de acesso temporária.",
@@ -131,8 +131,8 @@ const copy = {
         answer: "A WIFIGATE permite que os utilizadores autorizados abram com o telemóvel portões, portas, barreiras de estacionamento, portões de garagem e portas de enrolar elétricas. A WIFIGATE reúne todas estas entradas numa única plataforma segura.",
       },
       {
-        question: "A WIFIGATE precisa de cartão SIM ou de um router WiFi externo?",
-        answer: "Não. O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router WiFi. A exceção é o WIFIGATE Manager, que precisa de ligação WiFi.",
+        question: "A WIFIGATE precisa de cartão SIM ou de um router Wi‑Fi externo?",
+        answer: "Não. O telemóvel liga-se diretamente ao controlador, pelo que na entrada não é preciso cartão SIM, plano de dados nem router Wi‑Fi. A exceção é o WIFIGATE Manager, que precisa de ligação Wi‑Fi.",
       },
       {
         question: "A WIFIGATE exige uma subscrição mensal?",

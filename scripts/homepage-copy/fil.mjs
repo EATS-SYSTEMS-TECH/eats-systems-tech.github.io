@@ -36,12 +36,12 @@ const copy = {
         text: "Direktang kumokonekta ang telepono sa controller, kaya hindi kailangan ng SIM card, data plan, o WiFi router sa pasukan. Maliban sa WIFIGATE Manager, na nangangailangan ng koneksyon sa WiFi.",
       },
       {
-        title: "Katatagan",
+        title: "Maaasahan",
         text: "Pagbukas ninyo, agad ang tugon. Walang delay mula sa malayong server, at hindi nakadepende sa dami ng gumagamit ng network o sa signal.",
       },
       {
-        title: "Mabilis na Imbitasyon sa Bisita",
-        text: "Mag-imbita ng bisita sa isang tap. Makakatanggap ang bisita o courier ng secure na imbitasyon sa pagpasok na may kasamang direksyon, at makakapasok nang hindi naghihintay.",
+        title: "Mabilisang Imbitasyon sa Bisita",
+        text: "Mag-imbita ng bisita sa isang tap. Makakatanggap ang bisita o courier ng secure na imbitasyon sa pagpasok na may kasamang direksyon, at makakapasok siya nang hindi naghihintay.",
       },
       {
         title: "Kasaysayan ng mga Pagbukas",
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Seguridad at Privacy",
-        text: "Naka-encrypt ang komunikasyon sa device at ang naka-save na data, kaya nananatiling pribado ang access sa inyong property at ang impormasyon tungkol dito.",
+        text: "Naka-encrypt ang komunikasyon sa controller at ang naka-save na data, kaya nananatiling pribado ang access sa inyong property at ang impormasyon tungkol dito.",
       },
       {
-        title: "Walang Bayad sa Subscription",
-        text: "Isang beses lang ang bayad para sa WIFIGATE device, walang buwanang subscription, pana-panahong renewal, o tuloy-tuloy na platform fee.",
+        title: "Walang Subscription Fee",
+        text: "Isang beses lang ang bayad para sa WIFIGATE controller, walang buwanang subscription, pana-panahong renewal, o paulit-ulit na platform fee.",
       },
     ],
     subscriptionNote: "* Maliban sa mga WIFIGATE For Business plan.",
@@ -90,19 +90,19 @@ const copy = {
     audienceLabel: "Para sa",
     promise: "Awtomatikong pamamahala ng pagpasok ng mga bisita sa bawat booking.",
     text: "Nagkakabisa ang pahintulot sa check-in at nag-e-expire sa check-out.\nWalang card, susi, code, o lockbox.",
-    audiences: ["Mga hotel", "Mga vacation rental", "Mga guesthouse", "Mga paupahang paradahan", "Mga storage service", "Mga padel court", "At marami pang iba…"],
+    audiences: ["Mga hotel", "Mga vacation rental", "Mga guesthouse", "Mga paupahang paradahan", "Mga storage service", "Mga padel court", "At iba pa…"],
     cta: "Tuklasin ang WIFIGATE Host",
     imageAlt: "Mga bisitang gumagamit ng telepono para makapasok sa kanilang tutuluyan",
     manager: {
       tagline: "Lahat ng inyong system, mula saanman sa mundo.",
       text: "Lahat ng controller, user, at pahintulot ng inyong organisasyon sa iisang dashboard sa browser.",
-      audiences: ["Mga residential building", "Mga opisina", "Mga pasilidad pang-sports", "Mga paradahan", "At marami pang iba…"],
+      audiences: ["Mga residential building", "Mga opisina", "Mga sports facility", "Mga paradahan", "At iba pa…"],
       cta: "Tuklasin ang WIFIGATE Manager",
       imageAlt: "Ang pasukan ng isang residential building na ang access ay pinamamahalaan gamit ang WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "Pangkalahatang-ideya ng WIFIGATE system: ang device, ang mobile app, at ang control board na may mga screw terminal, USB Type-C at 12-24V input, Wi-Fi 6, Bluetooth LE, at 433.92MHz receiver, kasama ang mga feature ng platform: walang limitasyong imbitasyon sa bisita, API para sa awtomatikong imbitasyon sa bisita, walang SIM o router, katatagan, mabilis na imbitasyon sa bisita, kasaysayan ng mga pagbukas, Awtomatikong Pagbukas, hanggang 50 event, digital na pag-learn ng remote, seguridad at privacy, at walang bayad sa subscription.",
+    imageAlt: "Pangkalahatang-ideya ng WIFIGATE system: ang device, ang mobile app, at ang control board na may mga screw terminal, USB Type-C at 12-24V input, Wi-Fi 6, Bluetooth LE, at 433.92MHz receiver, kasama ang mga feature ng platform: walang limitasyong imbitasyon sa bisita, API para sa awtomatikong imbitasyon sa bisita, walang SIM o router, maaasahang pagbukas, mabilisang imbitasyon sa bisita, kasaysayan ng mga pagbukas, Awtomatikong Pagbukas, hanggang 50 event, digital na pag-learn ng remote, seguridad at privacy, at walang subscription fee.",
     eyebrow: "Mga tutorial video",
     title: "Simple mula sa unang araw.",
     subtitle: "Malinaw na gabay para sa installation, pang-araw-araw na paggamit, at mga advanced na setting.",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Kailangan ba ng WIFIGATE ng buwanang subscription?",
-        answer: "Hindi. Isang beses lang ang bayad para sa WIFIGATE device, walang buwanang subscription, pana-panahong renewal, o tuloy-tuloy na platform fee. Ang tanging eksepsyon ay ang mga WIFIGATE For Business plan, na nangangailangan ng subscription.",
+        answer: "Hindi. Isang beses lang ang bayad para sa WIFIGATE controller, walang buwanang subscription, pana-panahong renewal, o paulit-ulit na platform fee. Ang tanging eksepsyon ay ang mga WIFIGATE For Business plan, na nangangailangan ng subscription.",
       },
       {
         question: "Puwede bang magbigay ang WIFIGATE ng pansamantalang access sa bisita?",
@@ -147,7 +147,7 @@ const copy = {
   why: {
     eyebrow: "Bakit WIFIGATE",
     title: "Pandaigdigang karanasan sa IoT,\npara sa bawat pasukan.",
-    description: "Malawak ang karanasan ng aming team sa pagbuo at pag-deploy ng mga IoT system sa iba't ibang panig ng mundo. Ginagamit namin ang kaalamang ito para gawing ligtas, maaasahan, at madaling i-install, pamahalaan, at gamitin ang WIFIGATE.",
+    description: "Malawak ang karanasan ng aming team sa pagbuo at pag-deploy ng mga IoT system sa iba’t ibang panig ng mundo. Ginagamit namin ang kaalamang ito para gawing ligtas, maaasahan, at madaling i-install, pamahalaan, at gamitin ang WIFIGATE.",
     points: ["Pinto", "Gate", "Parking barrier", "Cantilever gate", "Electromagnetic lock", "Electric roller shutter", "Ilaw", "Pump"],
     pointsNote: "At marami pang iba, depende sa kailangan ninyong paganahin.",
   },

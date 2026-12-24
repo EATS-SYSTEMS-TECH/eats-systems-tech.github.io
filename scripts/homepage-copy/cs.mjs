@@ -18,13 +18,13 @@ const copy = {
   hero: {
     media: {"replay":"Přehrát video znovu","mute":"Ztlumit video","unmute":"Zapnout zvuk videa","pause":"Pozastavit video","play":"Přehrát video"},
     textToggle: {"hide":"Skrýt text","show":"Zobrazit text"},
-    statement: "WIFIGATE je chytrý řídicí systém, se kterým otevíráte a spravujete brány, dveře, elektrické rolety, parkovací závory a další vstupy přímo z telefonu.",
-    titleLines: ["Jedna aplikace.", "Všechny vaše vjezdy i vchody."],
+    statement: "WIFIGATE je chytrý systém řízení přístupu, se kterým otevíráte a spravujete brány, dveře, elektrické rolety, parkovací závory a další vstupy přímo z telefonu.",
+    titleLines: ["Jedna aplikace.", "Všechny vaše vstupy."],
     subtitle: "Chytré řízení přístupu pro rodinné domy, bytové domy, firmy i ubytování. Vše v jedné platformě, jednoduše a bez starostí.",
     primaryCta: "Jak to funguje",
     secondaryCta: "Poraďte se s naším týmem",
     proofLabel: "Výhody platformy",
-    proof: ["Úplné soukromí", "Snadné ovládání", "Pokyny k příjezdu jedním dotykem", "Časově omezený přístup pro hosty"],
+    proof: ["Úplné soukromí", "Snadné ovládání", "Pokyny k příjezdu jedním klepnutím", "Časově omezený přístup pro hosty"],
   },
   platform: {
     eyebrow: "Co je WIFIGATE?",
@@ -41,7 +41,7 @@ const copy = {
       },
       {
         title: "Rychlá pozvánka pro hosty",
-        text: "Hosta pozvete jedním dotykem. Host nebo kurýr dostane zabezpečenou pozvánku ke vstupu s pokyny k příjezdu a vejde bez čekání.",
+        text: "Hosta pozvete jedním klepnutím. Host nebo kurýr dostane zabezpečenou pozvánku ke vstupu s pokyny k příjezdu a vejde bez čekání.",
       },
       {
         title: "Historie otevření",
@@ -57,11 +57,11 @@ const copy = {
       },
       {
         title: "Digitální spárování ovladače",
-        text: "Ovladač nastavíte přímo v aplikaci jedním dotykem.",
+        text: "Ovladač nastavíte přímo v aplikaci jedním klepnutím.",
       },
       {
         title: "Bezpečnost a soukromí",
-        text: "Komunikace se zařízením i uložená data jsou šifrovaná, takže přístup k vaší nemovitosti a informace o něm zůstávají soukromé.",
+        text: "Komunikace se zařízením i uložená data jsou šifrované, takže přístup do vaší nemovitosti i informace o něm zůstávají soukromé.",
       },
       {
         title: "Bez poplatků za předplatné",
@@ -75,7 +75,7 @@ const copy = {
     imageAlt: "Kurýr jde po modré tečkované trase ke vchodu do bytového domu, zatímco obyvatel domu drží telefon s aplikací WIFIGATE, která ukazuje časově omezený přístup pro hosta.",
     eyebrow: "Soukromý přístup",
     title: "Bytové a rodinné domy nejsou veřejný prostor.",
-    description: "Místo sdílení trvalého kódu od vchodu můžete s WIFIGATE jedním dotykem poslat časově omezené oprávnění ke vstupu s pokyny k příjezdu. Omezíte tak neoprávněné vstupy i riziko krádeže.",
+    description: "Místo sdílení trvalého kódu od vchodu můžete s WIFIGATE jedním klepnutím poslat časově omezené oprávnění ke vstupu s pokyny k příjezdu. Omezíte tak neoprávněné vstupy i riziko krádeže.",
   },
   solutions: {
     eyebrow: "Hodí se pro každý vstup",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Přehled systému WIFIGATE: zařízení, mobilní aplikace a řídicí deska se šroubovacími svorkovnicemi, USB Type-C a vstupem 12–24 V, Wi-Fi 6, Bluetooth LE a přijímačem 433.92MHz. Vedle nich funkce platformy: neomezený počet pozvánek pro hosty, automatické API pro pozvánky hostů, provoz bez SIM karty a routeru, stabilita, rychlá pozvánka pro hosty, historie otevření, automatické otevírání, až 50 událostí, digitální spárování ovladače, bezpečnost a soukromí a žádné poplatky za předplatné.",
+    imageAlt: "Přehled systému WIFIGATE: zařízení, mobilní aplikace a řídicí deska se šroubovými svorkami, USB Type-C a vstupem 12–24 V, WiFi 6, Bluetooth LE a přijímačem 433.92MHz. Vedle nich funkce platformy: neomezený počet pozvánek pro hosty, automatické API pro pozvánky hostů, provoz bez SIM karty a routeru, stabilita, rychlá pozvánka pro hosty, historie otevření, automatické otevírání, až 50 událostí, digitální spárování ovladače, bezpečnost a soukromí a žádné poplatky za předplatné.",
     eyebrow: "Videonávody",
     title: "Jednoduché od prvního dne.",
     subtitle: "Jasné pokyny k instalaci, každodennímu používání i pokročilému nastavení.",
@@ -111,14 +111,14 @@ const copy = {
       "Připojení pomocí QR kódu",
       "Zobrazení záznamu vstupů",
       "Otevření vstupu",
-      "Spárování RF ovladače",
+      "Spárování ovladače RF",
       "Nastavení režimů přístupu",
     ],
     status: "Již brzy",
   },
   oneTapInvite: {
     imageAlt: "Modrá tečkovaná trasa vede z ulice ke značce polohy u vchodu do bytového domu.",
-    eyebrow: "Jeden dotyk. Vše, co hosté potřebují.",
+    eyebrow: "Jedno klepnutí. Vše, co hosté potřebují.",
     title: "Jedna pozvánka se všemi údaji.\nCestu už nemusíte pokaždé znovu vysvětlovat.",
     description: "S WIFIGATE dostanou hosté v jediné pozvánce pokyny k příjezdu, adresu, patro, číslo bytu, další podrobnosti a časově omezené oprávnění ke vstupu.",
   },
@@ -165,9 +165,9 @@ const copy = {
     whatsappButton: "Napište nám na WhatsApp",
   },
   footer: {
-    tagline: "Jedna aplikace. Všechny vaše vjezdy i vchody. Bezpečně, šifrovaně a s ochranou vašeho soukromí.",
+    tagline: "Jedna aplikace. Všechny vaše vstupy. Bezpečně, šifrovaně a s ochranou vašeho soukromí.",
     taglineLines: [
-      "Jedna aplikace. Všechny vaše vjezdy i vchody.",
+      "Jedna aplikace. Všechny vaše vstupy.",
       "Bezpečně, šifrovaně a s ochranou vašeho soukromí.",
     ],
     legalTitle: "Právní informace",

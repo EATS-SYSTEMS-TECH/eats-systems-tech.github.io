@@ -18,7 +18,7 @@ const copy = {
   hero: {
     media: {"replay":"Afspil videoen igen","mute":"Slå videoens lyd fra","unmute":"Slå videoens lyd til","pause":"Sæt videoen på pause","play":"Afspil videoen"},
     textToggle: {"hide":"Skjul tekst","show":"Vis tekst"},
-    statement: "WIFIGATE er et smart system til styring af porte, døre, elektriske rulleskodder, parkeringsbomme og mere til. Du åbner og administrerer det hele direkte fra telefonen.",
+    statement: "WIFIGATE er et smart system til styring af porte, døre, elektriske rulleporte, parkeringsbomme og mere til. Du åbner og administrerer det hele direkte fra telefonen.",
     titleLines: ["Én app.", "Alle dine indgange."],
     subtitle: "Smart adgang og styring til boliger, bygninger, virksomheder og overnatningssteder. Alt på én platform, enkelt og ubesværet.",
     primaryCta: "Sådan virker det",
@@ -29,7 +29,7 @@ const copy = {
   platform: {
     eyebrow: "Hvad er WIFIGATE?",
     title: "Nem adgang, uanset indgang.",
-    subtitle: "Åbn alle indgange direkte fra telefonen: porte, døre, parkeringsbomme, garageporte, elektriske rulleskodder og mere til. WIFIGATE kombinerer WiFi og Bluetooth med krypteret kommunikation og samler adgangen for dig og dine gæster på én platform.",
+    subtitle: "Åbn alle indgange direkte fra telefonen: porte, døre, parkeringsbomme, garageporte, elektriske rulleporte og mere til. WIFIGATE kombinerer WiFi og Bluetooth med krypteret kommunikation og samler adgangen for dig og dine gæster på én platform.",
     features: [
       {
         title: "Intet SIM-kort, ingen ekstern router",
@@ -41,7 +41,7 @@ const copy = {
       },
       {
         title: "Hurtig gæsteinvitation",
-        text: "Inviter en gæst med ét tryk. Gæsten eller buddet får en sikker adgangsinvitation med vejbeskrivelse og kommer ind uden at vente.",
+        text: "Inviter en gæst med ét tryk. Gæster og bude får en sikker invitation med vejbeskrivelse og kommer ind uden at vente.",
       },
       {
         title: "Adgangshistorik",
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Sikkerhed og privatliv",
-        text: "Kommunikationen med enheden og de gemte data er krypteret, så adgangen til din ejendom og oplysningerne om den forbliver private.",
+        text: "Kommunikationen med controlleren og de gemte data er krypteret, så adgangen til din ejendom og oplysningerne om den forbliver private.",
       },
       {
         title: "Ingen abonnementsgebyrer",
-        text: "Du betaler én gang for WIFIGATE-enheden, uden månedligt abonnement, periodiske fornyelser eller løbende platformsgebyrer.",
+        text: "Du betaler én gang for WIFIGATE-controlleren, uden månedligt abonnement, periodiske fornyelser eller løbende platformsgebyrer.",
       },
     ],
     subscriptionNote: "* Det gælder ikke WIFIGATE For Business-planerne.",
@@ -102,14 +102,14 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Oversigt over WIFIGATE-systemet: enheden, mobilappen og styrekortet med skrueklemmer, USB Type-C og 12-24V-indgang, Wi-Fi 6, Bluetooth LE og en 433.92MHz-modtager, sammen med platformens funktioner: ubegrænsede gæsteinvitationer, et API til automatiske gæsteinvitationer, intet SIM-kort og ingen router, stabilitet, hurtig gæsteinvitation, adgangshistorik, automatisk åbning, op til 50 hændelser, digital indlæring af fjernbetjening, sikkerhed og privatliv samt ingen abonnementsgebyrer.",
+    imageAlt: "Oversigt over WIFIGATE-systemet: controlleren, mobilappen og styrekortet med skrueklemmer, USB Type-C og 12-24V-indgang, WiFi 6, Bluetooth LE og en 433.92MHz-modtager, sammen med platformens funktioner: ubegrænsede gæsteinvitationer, et API til automatiske gæsteinvitationer, intet SIM-kort og ingen router, stabilitet, hurtig gæsteinvitation, adgangshistorik, automatisk åbning, op til 50 hændelser, digital indlæring af fjernbetjening, sikkerhed og privatliv samt ingen abonnementsgebyrer.",
     eyebrow: "Instruktionsvideoer",
     title: "Enkelt fra første dag.",
     subtitle: "Klar vejledning til installation, daglig brug og avancerede indstillinger.",
     items: [
       "Kom i gang",
       "Opret forbindelse med QR-kode",
-      "Se adgangsloggen",
+      "Se historikken",
       "Åbn en indgang",
       "Indlær en RF-fjernbetjening",
       "Indstil adgangstilstande",
@@ -128,7 +128,7 @@ const copy = {
     items: [
       {
         question: "Hvad er WIFIGATE?",
-        answer: "Med WIFIGATE kan godkendte brugere åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleskodder fra telefonen. WIFIGATE samler alle disse indgange på én sikker platform.",
+        answer: "Med WIFIGATE kan godkendte brugere åbne porte, døre, parkeringsbomme, garageporte og elektriske rulleporte fra telefonen. WIFIGATE samler alle disse indgange på én sikker platform.",
       },
       {
         question: "Kræver WIFIGATE et SIM-kort eller en ekstern WiFi-router?",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Kræver WIFIGATE et månedligt abonnement?",
-        answer: "Nej. Du betaler én gang for WIFIGATE-enheden, uden månedligt abonnement, periodiske fornyelser eller løbende platformsgebyrer. WIFIGATE For Business-planerne er den eneste undtagelse og kræver abonnement.",
+        answer: "Nej. Du betaler én gang for WIFIGATE-controlleren, uden månedligt abonnement, periodiske fornyelser eller løbende platformsgebyrer. WIFIGATE For Business-planerne er den eneste undtagelse og kræver abonnement.",
       },
       {
         question: "Kan WIFIGATE give midlertidig gæsteadgang?",
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Hvorfor WIFIGATE",
     title: "Global IoT-erfaring\ntil hver eneste indgang.",
     description: "Vores team har stor erfaring med at udvikle og implementere IoT-systemer verden over. Den ekspertise bruger vi til at gøre WIFIGATE sikker, pålidelig og nem at installere, administrere og bruge.",
-    points: ["Dør", "Port", "Parkeringsbom", "Selvbærende skydeport", "Elektromagnetisk lås", "Elektrisk rulleskodde", "Belysning", "Pumpe"],
+    points: ["Dør", "Port", "Parkeringsbom", "Selvbærende skydeport", "Elektromagnetisk lås", "Elektrisk rulleport", "Belysning", "Pumpe"],
     pointsNote: "Og mere til, alt efter hvad du skal styre.",
   },
   contact: {

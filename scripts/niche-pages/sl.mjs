@@ -1,10 +1,10 @@
-// scripts/niche-pages/sl.mjs
-// Slovenian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/sl.mjs
+// Slovenian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Pametni nadzor dostopa za vrata in parkirišča",
-    "seoDescription": "Pametni nadzor dostopa WIFIGATE: s telefonom odpirate dvoriščna in vhodna vrata, parkirišča, rolete in garaže. Varno, šifrirano, priročno, brez mesečne naročnine.",
+    "seoDescription": "Pametni nadzor dostopa WIFIGATE: s telefonom odprete dvoriščna in vhodna vrata, parkirišča, rolete in garaže. Varno, šifrirano, udobno, brez mesečne naročnine.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, pametni nadzor dostopa, odpiranje vrat s telefonom, električna dvoriščna vrata, nadzor vstopa, brez mesečne naročnine"
   },
   "where": {
@@ -24,7 +24,7 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "Osebna vstopna povezava za vsakega gosta",
+          "title": "Osebna povezava za vstop vsakega gosta",
           "text": "Iz aplikacije WIFIGATE gostu pošljete osebno dovoljenje za vstop, ki velja za datume in ure njegovega bivanja."
         },
         {
@@ -152,7 +152,7 @@ export default {
     "roller-shutters": {
       "label": "Rolete za podjetja in trgovine",
       "title": "Pametno upravljanje rolet za podjetja",
-      "heroLead": "Pooblaščeni zaposleni roleto odpirajo in zapirajo s telefonom, pri tem pa jo imajo v celoti pred očmi. Vsak zaposleni ima osebno dovoljenje, ki ga lahko v aplikaciji prekličete. Tehnikom in dobaviteljem pošljete povezavo z začasnim dovoljenjem za vstop.",
+      "heroLead": "Pooblaščeni zaposleni roleto odpirajo in zapirajo s telefonom, pri tem pa jo imajo v celoti pred očmi. Vsak zaposleni ima osebno dovoljenje, ki ga lahko v aplikaciji prekličete. Serviserjem in dobaviteljem pošljete povezavo z začasnim dovoljenjem za vstop.",
       "highlights": [
         {
           "icon": "shutter",
@@ -170,7 +170,7 @@ export default {
           "text": "Roleto odpirate in zapirate s telefonom, ko ste v njeni bližini in vidite celotno območje."
         }
       ],
-      "paragraph": "Rolete v podjetjih in trgovinah se včasih upravljajo z daljinci, ključi, zunanjo omarico na ključ ali stikali zunaj poslovnega prostora. Vse to se lahko izgubi, ostane pri nekdanjih zaposlenih, se kopira ali postane izpostavljena vstopna točka. Pri odpiranju ali zapiranju s ključem morate poleg tega stati tik ob stikalu s ključem v roki in včasih nimate dobrega pregleda nad območjem rolete. Z WIFIGATE upravljanje preselite v aplikacijo, nadzor dostopa pa na bolj zaščiteno notranjo stran. Tako udobneje odpirate in zapirate, urejate dovoljenja za zaposlene in dobavitelje ter ste manj odvisni od ključev, daljincev in izpostavljenih vstopnih točk.",
+      "paragraph": "Rolete v podjetjih in trgovinah se včasih upravljajo z daljinci, ključi, zunanjo omarico s stikalom na ključ ali drugimi stikali zunaj poslovnega prostora. Vse to se lahko izgubi, ostane pri nekdanjih zaposlenih, se kopira ali postane izpostavljena vstopna točka. Pri odpiranju ali zapiranju s ključem morate poleg tega stati tik ob stikalu s ključem v roki in včasih nimate dobrega pregleda nad območjem rolete. Z WIFIGATE upravljanje preselite v aplikacijo, nadzor dostopa pa na bolj zaščiteno notranjo stran. Tako udobneje odpirate in zapirate, urejate dovoljenja za zaposlene in dobavitelje ter ste manj odvisni od ključev, daljincev in izpostavljenih vstopnih točk.",
       "benefits": [
         {
           "icon": "users",
@@ -418,7 +418,7 @@ export default {
         }
       ],
       "seoTitle": "Električna vrata in zapornice: dostop brez naročnine | WIFIGATE",
-      "seoDescription": "WIFIGATE za električna vrata in zapornice: odpiranje s telefonom, Auto Open, načrtovani dogodki, obstoječi daljinci, dovoljenja, brez mesečne naročnine ali trajnika.",
+      "seoDescription": "WIFIGATE za električna vrata in zapornice: odpiranje s telefonom, Auto Open, načrtovani dogodki, dovoljenja, obstoječi daljinci, brez mesečne naročnine in trajnika.",
       "imageAlt": "Voznik s telefonom odpira parkirno zapornico in električna dvoriščna vrata",
       "faq": [
         {
@@ -438,7 +438,7 @@ export default {
         },
         {
           "question": "Kako dobavitelju ali gostu dam začasen dostop?",
-          "answer": "Iz aplikacije WIFIGATE vnaprej pošljete dovoljenje za čas, ko je potrebno, nato pa samodejno poteče.*",
+          "answer": "Iz aplikacije WIFIGATE vnaprej pošljete dovoljenje, ki velja samo takrat, ko je potrebno, in nato samodejno poteče.*",
           "note": "* Dobavitelj ali gost mora za odpiranje vrat namestiti aplikacijo WIFIGATE."
         },
         {
@@ -617,7 +617,7 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "Začasna vstopna povezava za goste in kurirje",
+          "title": "Začasna povezava za vstop gostov in kurirjev",
           "text": "Z enim dotikom pošljete povezavo z navodili za prihod in dovoljenjem za vstop za čas, ki ga izberete."
         },
         {
@@ -1052,7 +1052,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Vhodna vrata in magnetne ključavnice za podjetja",
       "title": "Pametno odpiranje vrat z električno ali magnetno ključavnico",
-      "heroLead": "Vrata z združljivo električno ali magnetno ključavnico odprete s telefonom. Zaposlenim podelite osebno dovoljenje, dobaviteljem in tehnikom pa začasno. Dostop lahko prekličete, ne da bi zamenjali vstopno kodo podjetja.",
+      "heroLead": "Vrata z združljivo električno ali magnetno ključavnico odprete s telefonom. Zaposlenim podelite osebno dovoljenje, dobaviteljem in serviserjem pa začasno. Dostop lahko prekličete, ne da bi zamenjali vstopno kodo podjetja.",
       "highlights": [
         {
           "icon": "roster",
@@ -1109,7 +1109,7 @@ export default {
           "text": "Gostje, dobavitelji in izvajalci storitev dobijo začasno dovoljenje za vstop, ki vključuje tudi navodila za prihod.",
           "tags": [
             "Dobavitelji",
-            "Tehniki",
+            "Serviserji",
             "Kurirji"
           ]
         },
@@ -1207,7 +1207,7 @@ export default {
         {
           "icon": "calendar",
           "title": "Povabilo za termin na igrišču",
-          "text": "Za vsako rezervacijo igrišča pošljete vstopno povezavo, ki velja samo ob dogovorjenih urah."
+          "text": "Za vsako rezervacijo igrišča pošljete povezavo za vstop, ki velja samo ob dogovorjenih urah."
         },
         {
           "icon": "users",
@@ -1225,7 +1225,7 @@ export default {
         {
           "icon": "calendar-check",
           "title": "Vsaka rezervacija s svojim vstopom.",
-          "text": "Igralcem za vsako rezervacijo igrišča pošljete vstopno povezavo z navodili za prihod, ki velja ob dogovorjenih urah.",
+          "text": "Igralcem za vsako rezervacijo igrišča pošljete povezavo za vstop z navodili za prihod, ki velja ob dogovorjenih urah.",
           "tags": [
             "Povabila za goste",
             "Dovoljenja",
@@ -1303,7 +1303,7 @@ export default {
             "Padel",
             "Tenis",
             "Fitnesi",
-            "In še več…"
+            "In še več …"
           ]
         }
       ],
@@ -1317,7 +1317,7 @@ export default {
         },
         {
           "question": "Kako igralcu omogočim dostop do igrišča samo v terminu, ki ga je rezerviral?",
-          "answer": "Iz aplikacije mu pošljete povabilo za gosta z uro začetka in konca, na primer po WhatsAppu. Povabilo lahko vključuje tudi navodila za prihod."
+          "answer": "Iz aplikacije mu pošljete povabilo za gosta z uro začetka in konca, na primer prek WhatsAppa. Povabilo lahko vključuje tudi navodila za prihod."
         },
         {
           "question": "Ali se lahko objekt samodejno odpira in zaklepa glede na obratovalni čas?",
@@ -1425,7 +1425,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Dvorišče, stavba, omarica. Vse s telefonom.",
-          "text": "En telefon odpre dvoriščna vrata kompleksa, vrata stavbe in tudi skladiščni boks ali omarico, če imata nameščeno električno ključavnico.",
+          "text": "En telefon odpre dvoriščna vrata kompleksa, vrata stavbe in tudi skladiščni boks ali omarico, kjer je nameščena električna ključavnica.",
           "tags": [
             "Dvoriščna vrata",
             "Vrata stavbe",
@@ -1494,7 +1494,7 @@ export default {
         },
         {
           "question": "Ali lahko dvoriščna vrata kompleksa, vrata stavbe in omarico odpiramo iz iste aplikacije?",
-          "answer": "Da. En telefon odpre dvoriščna vrata kompleksa, vrata stavbe in tudi skladiščni boks ali omarico, če sta na njiju nameščena krmilnik WIFIGATE in električna ključavnica. Vsak najemnik odpira samo vhode, za katere je dobil dovoljenje."
+          "answer": "Da. En telefon odpre dvoriščna vrata kompleksa, vrata stavbe in tudi skladiščni boks ali omarico, kjer sta nameščena krmilnik WIFIGATE in električna ključavnica. Vsak najemnik odpira samo vhode, za katere je dobil dovoljenje."
         },
         {
           "question": "Kako prekličem dostop najemniku, ki se mu je najem končal?",

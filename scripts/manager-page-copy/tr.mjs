@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (tr).
 export default {
   "metaTitle": "Tüm Binalarınıza Zahmetsiz Giriş | WIFIGATE Manager",
-  "metaDescription": "Sakinlere otomatik açılış, diafon şifresi yerine misafir daveti, tüm binalar tek panelde. Bakım şirketleri ve apartman yönetimleri için. Sistem başına $1.90/ay.",
+  "metaDescription": "Sakinlere otomatik açılış, diafon şifresi yerine misafir daveti, tüm binalar tek panelde. Bakım şirketleri ve apartman yönetimleri için. Sistem başına ayda $1.90.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -26,7 +26,7 @@ export default {
           "Kuryelere ve misafirlere tek dokunuşla bağlantı gönderilir, örneğin WhatsApp'tan",
           "Bağlantıda geçici giriş yetkisi, yol tarifi ve binanın konumu yer alır",
           "Yetki kendiliğinden sona erer: Kurye için hızlı davet 15 dakikadan 24 saate kadar geçerlidir",
-          "Şifre artık kuryeler, misafirler ve servis personeli arasında elden ele dolaşmaz"
+          "Şifre artık kuryeler, misafirler ve servis görevlileri arasında elden ele dolaşmaz"
         ],
         "link": "Misafir davetini keşfedin"
       },
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Ay ortasında eklenen sistem gün bazında ücretlendirilir",
       "systemsF4": "Minimum süre taahhüdü yok",
-      "systemsFootnote": "* Aylık minimum: $1.90, \"Sistemlerim\" bölümüne bağlı bir sistem olmasa bile.",
+      "systemsFootnote": "* Aylık minimum: $1.90, “Sistemlerim” bölümüne bağlı bir sistem olmasa bile.",
       "organizationsName": "Kuruluşlar",
       "organizationsPer": "ek kuruluş başına aylık",
       "organizationsRange": "Çok sayıda bina mı yönetiyorsunuz? Binaları bölgeye veya müşteriye göre kuruluşlara ayırın. Her kuruluşun kendi yöneticileri olur, bu yöneticiler diğer kuruluşlara erişemez.",
@@ -137,7 +137,7 @@ export default {
       "b1t": "Tüm binalar tek yerde",
       "b1x": "Tüm binalarınız tek kontrol panelinde yer alır, hepsini bir bakışta görürsünüz.",
       "b2t": "Bir sakin binadan ayrıldı mı? Yetkisini kaldırın",
-      "b2x": "Sakinleri, tedarikçileri ve servis personelini saniyeler içinde ekleyin veya çıkarın. Tüm binanın şifresini değiştirmeniz gerekmez.",
+      "b2x": "Sakinleri, tedarikçileri ve servis görevlilerini saniyeler içinde ekleyin veya çıkarın. Tüm binanın şifresini değiştirmeniz gerekmez.",
       "b3t": "Kimin ne zaman girdiğini bilirsiniz",
       "b3x": "Her bina için eksiksiz giriş geçmişi. Şikâyetleri ve olayları araştırırken işinize yarar.",
       "b4t": "İşleri apartman yönetimi yürütür, kontrol sizde kalır",
@@ -163,9 +163,9 @@ export default {
       "q7": "Apartman yönetimi neleri görür?",
       "a7": "Kuruluş yöneticileri yalnızca kendi kuruluşlarının sistemlerini yönetir.\n\nDiğer kuruluşları, size ait özel sistemleri veya fatura bilgilerini görmezler.",
       "q8": "Girişte internet yoksa ne olur?",
-      "a8": "Girişin yanındayken telefonla açma Bluetooth üzerinden çalışır. İnternete, hizmetimize veya aboneliğe bağlı değildir.",
+      "a8": "Girişin yanındayken telefonunuzdan Bluetooth ile açarsınız. Bunun için internet, hizmetimiz veya abonelik gerekmez.",
       "q9": "Komutlar güvenli mi?",
-      "a9": "Veriler ve komutlar; kontrol paneli, sunucularımız ve kontrol ünitesi arasında şifreli bağlantılarla iletilir. Kontrol paneline Google veya Apple hesabıyla ve ek bir doğrulama koduyla giriş yapılır.",
+      "a9": "Veriler ve komutlar; kontrol paneli, sunucularımız ve kontrol ünitesi arasında şifreli bağlantılarla iletilir. Kontrol panelinde Google veya Apple hesabıyla ve ek bir doğrulama koduyla oturum açılır.",
       "q10": "Aylık ücret nasıl hesaplanır?",
       "a10": "Sistem başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir ve KDV hariçtir",
       "q11": "Minimum ücret var mı?",
@@ -190,7 +190,7 @@ export default {
       "i1t": "Şifreli iletişim",
       "i1x": "Komutlar ve yetkiler, erişim bilgilerini aktarım sırasında korumak üzere tasarlanmış şifreli bir bağlantı üzerinden iletilir.",
       "i2t": "Girişte açmaya devam edersiniz",
-      "i2x": "İnternet bağlantısı olmasa bile girişin yanındayken telefonla açma yerel olarak çalışmaya devam eder.",
+      "i2x": "İnternet bağlantısı olmasa bile girişin yanındayken telefonunuzla yerel olarak açmaya devam edersiniz.",
       "i3t": "Her ekip için roller",
       "i3x": "Her kuruluşun yöneticileri yalnızca sorumlu oldukları sistemleri yönetir."
     },

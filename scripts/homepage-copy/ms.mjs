@@ -24,7 +24,7 @@ const copy = {
     primaryCta: "Cara ia berfungsi",
     secondaryCta: "Hubungi pasukan kami",
     proofLabel: "Kelebihan platform",
-    proof: ["Privasi sepenuhnya", "Mudah digunakan", "Panduan arah dengan satu sentuhan", "Akses tetamu dengan had masa"],
+    proof: ["Privasi sepenuhnya", "Mudah digunakan", "Panduan arah dengan satu ketikan", "Akses tetamu dengan had masa"],
   },
   platform: {
     eyebrow: "Apakah WIFIGATE?",
@@ -33,7 +33,7 @@ const copy = {
     features: [
       {
         title: "Tanpa Kad SIM, Tanpa Router Luaran",
-        text: "Telefon bersambung terus ke unit kawalan, jadi titik masuk tidak memerlukan kad SIM, pelan data atau router WiFi. Hanya WIFIGATE Manager yang memerlukan sambungan WiFi.",
+        text: "Telefon bersambung terus ke unit kawalan, jadi pintu masuk tidak memerlukan kad SIM, pelan data atau router WiFi. Hanya WIFIGATE Manager yang memerlukan sambungan WiFi.",
       },
       {
         title: "Kestabilan",
@@ -41,7 +41,7 @@ const copy = {
       },
       {
         title: "Jemputan Tetamu Pantas",
-        text: "Jemput tetamu dengan satu sentuhan. Tetamu atau kurier menerima jemputan masuk yang selamat beserta panduan arah, dan boleh masuk tanpa menunggu.",
+        text: "Jemput tetamu dengan satu ketikan. Tetamu atau kurier menerima jemputan masuk yang selamat beserta panduan arah, dan boleh masuk tanpa menunggu.",
       },
       {
         title: "Sejarah Pembukaan",
@@ -52,12 +52,12 @@ const copy = {
         text: "Pengguna yang diberi kebenaran boleh membuka pintu masuk secara automatik sebaik sahaja tiba, untuk pengalaman masuk yang lancar, mudah dan tanpa sentuhan.",
       },
       {
-        title: "Sehingga 50 Acara Berjadual",
+        title: "Hingga 50 Acara Berjadual",
         text: "Cipta jadual berulang dan tindakan automatik terus dalam sistem, mengikut cara premis anda beroperasi.",
       },
       {
         title: "Pendaftaran Digital Alat Kawalan Jauh",
-        text: "Daftarkan alat kawalan jauh terus dari aplikasi dengan satu sentuhan.",
+        text: "Daftarkan alat kawalan jauh terus dari aplikasi dengan satu ketikan.",
       },
       {
         title: "Keselamatan & Privasi",
@@ -75,11 +75,11 @@ const copy = {
     imageAlt: "Seorang kurier berjalan mengikut laluan biru bertitik ke pintu masuk bangunan kediaman, sementara seorang penghuni memegang telefon dengan aplikasi WIFIGATE yang memaparkan akses tetamu dengan had masa.",
     eyebrow: "Akses peribadi",
     title: "Bangunan dan rumah persendirian bukan ruang awam.",
-    description: "Tidak perlu lagi berkongsi kod interkom tetap. WIFIGATE membolehkan anda menghantar kebenaran masuk dengan had masa beserta panduan arah, hanya dengan satu sentuhan. Cara ini mengurangkan kemasukan tanpa kebenaran serta risiko kecurian.",
+    description: "Tidak perlu lagi berkongsi kod interkom tetap. WIFIGATE membolehkan anda menghantar kebenaran masuk dengan had masa beserta panduan arah, hanya dengan satu ketikan. Cara ini mengurangkan kemasukan tanpa kebenaran serta risiko kecurian.",
   },
   solutions: {
     eyebrow: "Sesuai untuk setiap pintu masuk",
-    titleLines: ["Satu sistem.", "Untuk setiap titik masuk."],
+    titleLines: ["Satu sistem.", "Untuk setiap pintu masuk."],
     subtitle: "WIFIGATE sesuai untuk pelbagai tempat dan kegunaan",
     imageAlt: "Aplikasi WIFIGATE di telefon, dengan pintu pagar rumah, tempat kerja dan akses tetamu dengan had masa",
   },
@@ -90,7 +90,7 @@ const copy = {
     audienceLabel: "Untuk",
     promise: "Pengurusan akses tetamu automatik untuk setiap tempahan.",
     text: "Akses berkuat kuasa semasa daftar masuk dan tamat semasa daftar keluar.\nTanpa kad, kunci, kod atau peti kunci.",
-    audiences: ["Hotel", "Rumah percutian", "Rumah tetamu", "Parkir sewa", "Perkhidmatan penyimpanan", "Gelanggang padel", "Dan banyak lagi…"],
+    audiences: ["Hotel", "Rumah percutian", "Rumah tetamu", "Parkir sewa", "Ruang simpanan", "Gelanggang padel", "Dan banyak lagi…"],
     cta: "Terokai WIFIGATE Host",
     imageAlt: "Tetamu menggunakan telefon untuk memasuki tempat penginapan",
     manager: {
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Gambaran keseluruhan sistem WIFIGATE: peranti, aplikasi mudah alih dan papan kawalan dengan blok terminal skru, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE serta penerima 433.92MHz, bersama keupayaan platform: jemputan tetamu tanpa had, API automatik untuk jemputan tetamu, tanpa SIM atau router, kestabilan, jemputan tetamu pantas, sejarah pembukaan, Buka Automatik, sehingga 50 acara, pendaftaran digital alat kawalan jauh, keselamatan dan privasi, serta tiada yuran langganan.",
+    imageAlt: "Gambaran keseluruhan sistem WIFIGATE: peranti, aplikasi mudah alih dan papan litar kawalan dengan terminal skru, USB Type-C dan input 12-24V, WiFi 6, Bluetooth LE serta penerima 433.92MHz, bersama keupayaan platform: jemputan tetamu tanpa had, API automatik untuk jemputan tetamu, tanpa SIM atau router, kestabilan, jemputan tetamu pantas, sejarah pembukaan, Buka Automatik, hingga 50 acara, pendaftaran digital alat kawalan jauh, keselamatan dan privasi, serta tiada yuran langganan.",
     eyebrow: "Video tutorial",
     title: "Mudah sejak hari pertama.",
     subtitle: "Panduan yang jelas untuk pemasangan, penggunaan harian dan tetapan lanjutan.",
@@ -110,7 +110,7 @@ const copy = {
       "Bermula",
       "Sambung dengan kod QR",
       "Lihat log akses",
-      "Buka titik masuk",
+      "Buka pintu masuk",
       "Daftar alat kawalan jauh RF",
       "Tetapkan mod akses",
     ],
@@ -118,7 +118,7 @@ const copy = {
   },
   oneTapInvite: {
     imageAlt: "Laluan biru bertitik menghala dari jalan ke penanda lokasi di pintu masuk bangunan kediaman.",
-    eyebrow: "Satu sentuhan. Semua yang tetamu perlukan.",
+    eyebrow: "Satu ketikan. Semua yang tetamu perlukan.",
     title: "Satu jemputan yang lengkap.\nTidak perlu lagi menerangkan arah berulang kali.",
     description: "Dengan WIFIGATE, tetamu menerima semuanya dalam satu jemputan: panduan arah, alamat, tingkat, nombor unit, butiran tambahan dan kebenaran masuk dengan had masa.",
   },
@@ -128,11 +128,11 @@ const copy = {
     items: [
       {
         question: "Apakah itu sistem WIFIGATE?",
-        answer: "WIFIGATE membolehkan pengguna yang diberi kebenaran membuka pintu pagar, pintu, palang tempat letak kereta, pintu garaj dan pintu gulung elektrik dari telefon. WIFIGATE menyatukan semua titik masuk ini dalam satu platform yang selamat.",
+        answer: "WIFIGATE membolehkan pengguna yang diberi kebenaran membuka pintu pagar, pintu, palang tempat letak kereta, pintu garaj dan pintu gulung elektrik dari telefon. WIFIGATE menyatukan semua pintu masuk ini dalam satu platform yang selamat.",
       },
       {
         question: "Adakah WIFIGATE memerlukan kad SIM atau router WiFi luaran?",
-        answer: "Tidak. Telefon bersambung terus ke unit kawalan, jadi titik masuk tidak memerlukan kad SIM, pelan data atau router WiFi. Hanya WIFIGATE Manager yang memerlukan sambungan WiFi.",
+        answer: "Tidak. Telefon bersambung terus ke unit kawalan, jadi pintu masuk tidak memerlukan kad SIM, pelan data atau router WiFi. Hanya WIFIGATE Manager yang memerlukan sambungan WiFi.",
       },
       {
         question: "Adakah WIFIGATE memerlukan langganan bulanan?",
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Mengapa WIFIGATE",
     title: "Pengalaman IoT global\ndi setiap pintu masuk.",
     description: "Pasukan kami mempunyai pengalaman luas dalam membangunkan dan melaksanakan sistem IoT di seluruh dunia. Kami menggunakan kepakaran ini untuk menjadikan WIFIGATE selamat, boleh diharap dan mudah dipasang, diurus serta digunakan.",
-    points: ["Pintu", "Pintu pagar", "Palang tempat letak kereta", "Pintu pagar kantilever", "Kunci elektromagnet", "Pintu gulung elektrik", "Pencahayaan", "Pam"],
+    points: ["Pintu", "Pintu pagar", "Palang tempat letak kereta", "Pintu pagar kantilever", "Kunci magnet", "Pintu gulung elektrik", "Pencahayaan", "Pam"],
     pointsNote: "Dan banyak lagi, mengikut apa yang perlu anda kendalikan.",
   },
   contact: {
@@ -170,7 +170,7 @@ const copy = {
       "Satu aplikasi. Semua pintu masuk anda.",
       "Selamat, disulitkan dan melindungi privasi anda.",
     ],
-    legalTitle: "Maklumat undang-undang",
+    legalTitle: "Perundangan",
     terms: "Terma & Syarat",
     privacy: "Dasar Privasi",
     cookies: "Kuki",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/tr.mjs
-// Turkish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/tr.mjs
+// Turkish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kapılar ve Otoparklar İçin Akıllı Geçiş Kontrolü",
@@ -65,7 +65,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Bağlantı elden ele dolaşmaz.",
-          "text": "Özel misafir davetinde giriş yetkisi şifrelidir ve kodu eline geçiren herkes için değil, yalnızca davet ettiğiniz misafirin telefonu için tanımlanır.",
+          "text": "Özel misafir davetinde giriş yetkisi şifrelidir. Bu yetkiyi kodu eline geçiren herkes değil, yalnızca davet ettiğiniz misafirin telefonu kullanabilir.",
           "tags": [
             "Şifreli",
             "Kişiye özel"
@@ -890,7 +890,7 @@ export default {
         },
         {
           "question": "Bina girişinde internet gerekir mi?",
-          "answer": "Hayır*. Girişin yanındayken telefondan açma işlemi Bluetooth ile çalışır, internet gerektirmez. Kontrol ünitesi WiFi'ye bağlı olsa bile girişin yanındayken telefondan açma işlemi Bluetooth ile çalışmaya devam eder.",
+          "answer": "Hayır*. Girişin yanındayken telefonunuzdan Bluetooth ile açarsınız, bunun için internet gerekmez. Kontrol ünitesi WiFi'ye bağlı olsa bile girişin yanındayken yine Bluetooth ile açarsınız.",
           "note": "* Binayı WIFIGATE Manager kontrol panelinden uzaktan yönetmek için girişteki kontrol ünitesini WiFi'ye bağlamanız gerekir."
         },
         {
@@ -1174,7 +1174,7 @@ export default {
       "imageAlt": "Küçük bir işletmenin giriş kapısını telefonuyla açan kadın müşteri",
       "faq": [
         {
-          "question": "Telefonda \"Aç\" düğmesine dokunduğumda manyetik kilitli kapıda ne olur?",
+          "question": "Telefonda “Aç” düğmesine dokunduğumda manyetik kilitli kapıda ne olur?",
           "answer": "Uyumlu, elle açılan bir kapıda telefondan gelen komut manyetik kilidi serbest bırakır. Ardından kapıyı her zamanki gibi elle açarsınız."
         },
         {
@@ -1235,7 +1235,7 @@ export default {
             "type": "invite",
             "heading": "Giriş daveti",
             "status": "Geçerli",
-            "guest": "Zeynep, kort 2",
+            "guest": "Zeynep, Kort 2",
             "when": "Bugün 18:00–19:30",
             "note": "Yol tarifi dâhil"
           }
@@ -1303,7 +1303,7 @@ export default {
             "Padel",
             "Tenis",
             "Spor salonları",
-            "Ve daha fazlası..."
+            "Ve daha fazlası…"
           ]
         }
       ],

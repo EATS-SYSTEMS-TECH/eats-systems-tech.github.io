@@ -18,7 +18,7 @@ const copy = {
   hero: {
     media: {"replay":"重新播放影片","mute":"將影片靜音","unmute":"取消影片靜音","pause":"暫停影片","play":"播放影片"},
     textToggle: {"hide":"隱藏文字","show":"顯示文字"},
-    statement: "WIFIGATE 是一套智慧控制系統，用手機就能直接開啟和管理大門、各種門、電動鐵捲門、停車柵欄機等出入口。",
+    statement: "WIFIGATE 是一套智慧控制系統，用手機就能直接開啟和管理大門、入口門、電動鐵捲門、停車柵欄機等出入口。",
     titleLines: ["一個 App，", "所有出入口一手掌握。"],
     subtitle: "為住家、大樓、企業與旅宿業者打造的智慧門禁與控制方案。一個平台全部搞定，簡單又輕鬆。",
     primaryCta: "了解運作方式",
@@ -29,7 +29,7 @@ const copy = {
   platform: {
     eyebrow: "什麼是 WIFIGATE？",
     title: "每個出入口，輕鬆通行。",
-    subtitle: "大門、各種門、停車柵欄機、車庫門、電動鐵捲門等出入口，用手機就能直接開啟。WIFIGATE 結合 WiFi 與 Bluetooth 加密通訊，把您和訪客的通行整合在同一個平台。",
+    subtitle: "大門、入口門、停車柵欄機、車庫門、電動鐵捲門等出入口，用手機就能直接開啟。WIFIGATE 結合 WiFi 與 Bluetooth 加密通訊，把您和訪客的通行整合在同一個平台。",
     features: [
       {
         title: "不需 SIM 卡，也不需外接路由器",
@@ -53,7 +53,7 @@ const copy = {
       },
       {
         title: "最多 50 個排程事件",
-        text: "直接在系統中設定週期排程與自動化動作，配合您場所的運作方式。",
+        text: "直接在系統中設定週期排程與自動化動作，配合場所的日常運作。",
       },
       {
         title: "遙控器數位對碼",
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "安全與隱私",
-        text: "與裝置之間的通訊及儲存的資料都經過加密，您場所的進出權限與相關資訊始終保持私密。",
+        text: "與裝置之間的通訊及儲存的資料都經過加密，場所的通行權限與相關資訊始終保持私密。",
       },
       {
         title: "免訂閱費",
-        text: "WIFIGATE 裝置一次付清，沒有月費、沒有續約費，也沒有持續收取的平台費用。",
+        text: "WIFIGATE 裝置只需付費一次，沒有月費、沒有續約費，也沒有持續收取的平台費用。",
       },
     ],
     subscriptionNote: "* WIFIGATE For Business 方案除外。",
@@ -90,7 +90,7 @@ const copy = {
     audienceLabel: "適用於",
     promise: "每筆訂房的房客通行，全自動管理。",
     text: "權限在入住時生效，退房時失效。\n不需要門禁卡、鑰匙、密碼或鑰匙盒。",
-    audiences: ["飯店", "度假公寓", "民宿", "車位出租", "自助倉儲", "板式網球場", "更多…"],
+    audiences: ["飯店", "度假公寓", "民宿", "車位出租", "自助倉儲", "Padel 球場", "更多…"],
     cta: "了解 WIFIGATE Host",
     imageAlt: "房客用手機進入住宿場所",
     manager: {
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE 系統概覽：裝置、手機 App，以及具備螺絲接線端子、USB Type-C、12-24V 輸入、Wi-Fi 6、Bluetooth LE 與 433.92MHz 接收器的控制板。平台功能包括：無限次邀請訪客、訪客邀請自動化 API、不需 SIM 卡或路由器、穩定可靠、快速邀請訪客、通行紀錄、自動開門、最多 50 個事件、遙控器數位對碼、安全與隱私，以及免訂閱費。",
+    imageAlt: "WIFIGATE 系統概覽：裝置、手機 App，以及具備螺絲接線端子、USB Type-C、12-24V 輸入、WiFi 6、Bluetooth LE 與 433.92MHz 接收器的控制板。平台功能包括：無限次邀請訪客、訪客邀請自動化 API、不需 SIM 卡或路由器、穩定可靠、快速邀請訪客、通行紀錄、自動開門、最多 50 個事件、遙控器數位對碼、安全與隱私，以及免訂閱費。",
     eyebrow: "教學影片",
     title: "從第一天起，輕鬆上手。",
     subtitle: "從安裝、日常使用到進階設定，每一步都有清楚指引。",
@@ -128,7 +128,7 @@ const copy = {
     items: [
       {
         question: "什麼是 WIFIGATE 系統？",
-        answer: "WIFIGATE 讓授權使用者用手機開啟大門、各種門、停車柵欄機、車庫門和電動鐵捲門，並把這些出入口全部整合在同一個安全平台。",
+        answer: "WIFIGATE 讓授權使用者用手機開啟大門、入口門、停車柵欄機、車庫門和電動鐵捲門，並把這些出入口全部整合在同一個安全平台。",
       },
       {
         question: "WIFIGATE 需要 SIM 卡或外接 WiFi 路由器嗎？",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "WIFIGATE 需要按月訂閱嗎？",
-        answer: "不需要。WIFIGATE 裝置一次付清，沒有月費、沒有續約費，也沒有持續收取的平台費用。唯一的例外是 WIFIGATE For Business 方案，需要訂閱。",
+        answer: "不需要。WIFIGATE 裝置只需付費一次，沒有月費、沒有續約費，也沒有持續收取的平台費用。唯一的例外是 WIFIGATE For Business 方案，需要訂閱。",
       },
       {
         question: "WIFIGATE 可以提供臨時訪客通行嗎？",
@@ -161,7 +161,7 @@ const copy = {
     supportTitle: "產品支援",
     supportText: "熟悉產品、了解您安裝現場的團隊，為您提供實實在在的協助。",
     interestTitle: "與我們一起規劃您的門禁方案",
-    interestText: "跟我們聊聊您的場所、報價，以及最符合您需求的方案。",
+    interestText: "跟我們聊聊您的場所、價格，以及最符合您需求的方案。",
     whatsappButton: "透過 WhatsApp 聯絡我們",
   },
   footer: {

@@ -1,12 +1,12 @@
 // WIFIGATE Manager marketing copy (hr).
 export default {
   "metaTitle": "Ulazak bez zastoja u sve vaše zgrade | WIFIGATE Manager",
-  "metaDescription": "Automatsko otvaranje stanarima, pozivnice umjesto koda portafona, sve zgrade na jednoj ploči. Za održavatelje i predstavnike suvlasnika. $1.90 mjesečno po sustavu.",
+  "metaDescription": "Automatsko otvaranje stanarima, pozivnice umjesto koda za portafon, sve zgrade na jednoj ploči. Za održavatelje i predstavnike suvlasnika. $1.90 mjesečno po sustavu.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Automatski ulazak bez zastoja za svakog stanara, u svim vašim zgradama",
-      "lead": "Uz WIFIGATE Manager tvrtke za održavanje i predstavnici suvlasnika upravljaju ulazima svih zgrada s jednog mjesta. Stanari ulaze bez zadržavanja, a gosti umjesto koda portafona dobivaju privremeno dopuštenje, poslano jednim dodirom.",
+      "lead": "Uz WIFIGATE Manager tvrtke za održavanje i predstavnici suvlasnika upravljaju ulazima svih zgrada s jednog mjesta. Stanari ulaze bez zadržavanja, a gosti umjesto koda za portafon dobivaju privremeno dopuštenje, poslano jednim dodirom.",
       "ctaPrimary": "Javite nam se",
       "note": "Za tvrtke za održavanje, upravitelje zgrada i predstavnike suvlasnika."
     },
@@ -21,7 +21,7 @@ export default {
       {
         "page": "quick-guest-invite",
         "eyebrow": "Pozivnica za goste",
-        "title": "Kod portafona ostaje među stanarima",
+        "title": "Kod za portafon znaju samo stanari",
         "points": [
           "Dostavljačima i gostima poveznicu šaljete jednim dodirom, primjerice putem WhatsAppa",
           "Poveznica sadrži privremeno dopuštenje za ulaz, upute za dolazak i lokaciju zgrade",

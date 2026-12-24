@@ -1,6 +1,6 @@
-// scripts/niche-pages/fi.mjs
-// Finnish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fi.mjs
+// Finnish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Älykäs kulunhallinta: portit, ovet ja pysäköinti",
@@ -19,8 +19,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Alkaa sisäänkirjautuessa, päättyy uloskirjautuessa",
-          "text": "Kulkuoikeus tulee voimaan valitsemanasi sisäänkirjautumisaikana ja päättyy itsestään uloskirjautuessa. Sitä ei tarvitse muistaa perua, vaikka paikalla ei olisi ketään henkilökunnasta."
+          "title": "Sisäänkirjautumisesta uloskirjautumiseen",
+          "text": "Kulkuoikeus tulee voimaan valitsemanasi sisäänkirjautumisaikana ja päättyy itsestään uloskirjautumiseen. Sitä ei tarvitse muistaa perua, vaikka paikalla ei olisi ketään henkilökunnasta."
         },
         {
           "icon": "invite",
@@ -33,7 +33,7 @@ export default {
           "text": "Korttia tai avainta ei tarvitse tehdä eikä luovuttaa, eikä avainlaatikon koodi kulje vieraalta toiselle. Edelliselle vieraalle ei jää mitään, ja uusi vieras pääsee sisään omalla puhelimellaan."
         }
       ],
-      "paragraph": "WIFIGATElla hotellit, loma-asunnot (Airbnb) ja lomakohteet tarjoavat vierailleen kätevän ja turvallisen digitaalisen sisäänpääsyn suoraan puhelimella.\nAvainkorttien, avainten tai avainlaatikon sijaan lähetät jokaiselle vieraalle kutsun WIFIGATE-sovelluksesta.\nValitse majoituksen päivät ja kellonajat. Kulkuoikeus tulee voimaan sovittuna sisäänkirjautumisaikana ja päättyy automaattisesti uloskirjautuessa.",
+      "paragraph": "WIFIGATElla hotellit, loma-asunnot (Airbnb) ja lomakohteet tarjoavat vierailleen kätevän ja turvallisen digitaalisen sisäänpääsyn suoraan puhelimella.\nAvainkorttien, avainten tai avainlaatikon sijaan lähetät jokaiselle vieraalle kutsun WIFIGATE-sovelluksesta.\nValitse majoituksen päivät ja kellonajat. Kulkuoikeus tulee voimaan sovittuna sisäänkirjautumisaikana ja päättyy automaattisesti uloskirjautumiseen.",
       "benefits": [
         {
           "icon": "send",
@@ -118,13 +118,13 @@ export default {
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Digitaalinen kulku: hotellit, Airbnb ja lomakohteet",
+      "seoTitle": "WIFIGATE | Digitaalinen avain: hotellit, Airbnb ja lomakohteet",
       "seoDescription": "WIFIGATElla hotellit, Airbnb-kohteet ja lomakohteet antavat vieraalle oman digitaalisen kulkuoikeuden puhelimeen. Ei avaimia, kortteja eikä avainlaatikkoa.",
       "imageAlt": "Vieraat avaavat hotellihuoneen oven puhelimella nykyaikaisessa käytävässä",
       "faq": [
         {
           "question": "Miten vieraat avaavat portin tai oven WIFIGATElla?",
-          "answer": "Jokainen vieras saa puhelimeensa aikarajatun kutsun ja avaa portin, oven tai pysäköintialueen sisäänajon WIFIGATE-sovelluksella. Kulkuoikeus alkaa sisäänkirjautuessa ja päättyy automaattisesti uloskirjautuessa, eikä avaimia, kortteja tai koodeja tarvitse luovuttaa."
+          "answer": "Jokainen vieras saa puhelimeensa aikarajatun kutsun ja avaa portin, oven tai pysäköintialueen sisäänajon WIFIGATE-sovelluksella. Kulkuoikeus alkaa sisäänkirjautumisesta ja päättyy automaattisesti uloskirjautumiseen, eikä avaimia, kortteja tai koodeja tarvitse luovuttaa."
         },
         {
           "question": "Miten lähetän vieraalle kulkuoikeuden?",
@@ -136,7 +136,7 @@ export default {
         },
         {
           "question": "Tarvitsevatko hotellit ja loma-asunnot kuukausitilauksen?",
-          "answer": "Eivät. Maksat WIFIGATE-laitteesta vain kerran, ilman kuukausitilausta, eikä vieraskutsujen lähettäminen sovelluksesta maksa mitään ylimääräistä."
+          "answer": "Eivät. Maksat WIFIGATE-ohjaimesta vain kerran, ilman kuukausitilausta, eikä vieraskutsujen lähettäminen sovelluksesta maksa mitään ylimääräistä."
         },
         {
           "question": "Tarvitaanko majoituskohteen sisäänkäynnillä WiFi-yhteys?",
@@ -170,7 +170,7 @@ export default {
           "text": "Avaa ja sulje rullaovi puhelimella sen lähellä niin, että näet koko alueen."
         }
       ],
-      "paragraph": "Yritysten ja liikkeiden rullaovia ohjataan joskus kaukosäätimillä, avaimilla, ulkoseinän avainkytkimellä tai muilla liikkeen ulkopuolella olevilla kytkimillä. Ne voivat kadota, jäädä entisille työntekijöille, tulla kopioiduiksi tai jättää ohjauksen alttiiksi ulkopuolisille. Avaimella avatessa tai sulkiessa on lisäksi seistävä aivan ohjauspisteen vieressä avain kädessä, eikä rullaoven aluetta aina näe kunnolla. WIFIGATE siirtää ohjauksen sovellukseen, ja kulunhallinnan voi sijoittaa sisätiloihin paremmin suojattuun paikkaan. Rullaoven avaaminen ja sulkeminen on helpompaa, hallitset työntekijöiden ja tavarantoimittajien käyttöoikeuksia ja tarvitset vähemmän avaimia, kaukosäätimiä ja alttiita ohjauspisteitä.",
+      "paragraph": "Yritysten ja liikkeiden rullaovia ohjataan joskus kaukosäätimillä, avaimilla, ulkoseinän avainkytkimellä tai muilla liikkeen ulkopuolella olevilla kytkimillä. Ne voivat kadota, jäädä entisille työntekijöille, tulla kopioiduiksi tai jättää ohjauksen alttiiksi ulkopuolisille. Avaimella avattaessa tai suljettaessa on lisäksi seistävä aivan ohjauspisteen vieressä avain kädessä, eikä rullaoven aluetta aina näe kunnolla. WIFIGATE siirtää ohjauksen sovellukseen, ja ohjaimen voi sijoittaa sisätiloihin paremmin suojattuun paikkaan. Rullaoven avaaminen ja sulkeminen on helpompaa, hallitset työntekijöiden ja tavarantoimittajien käyttöoikeuksia ja tarvitset vähemmän avaimia, kaukosäätimiä ja alttiita ohjauspisteitä.",
       "benefits": [
         {
           "icon": "users",
@@ -315,7 +315,7 @@ export default {
         {
           "icon": "nobill",
           "title": "Ei kuukausitilausta. Ei toistuvia veloituksia.",
-          "text": "Maksat laitteesta vain kerran. Ei kuukausitilausta eikä toistuvia maksuja."
+          "text": "Maksat ohjaimesta vain kerran. Ei kuukausitilausta eikä toistuvia maksuja."
         }
       ],
       "paragraph": "Sähköporttien ja pysäköintipuomien kautta kulkevat asukkaat, työntekijät, vieraat ja tavarantoimittajat, mutta kaukosäätimien, koodien ja ”avaatko portin?” -puheluiden hallinta käy nopeasti työlääksi. WIFIGATElla avaat portin puhelimella, annat pysyviä tai väliaikaisia kulkuoikeuksia, otat automaattisen avauksen käyttöön vakituisille käyttäjille ja luot tarvittaessa ajastettuja tapahtumia. Järjestelmä on suunniteltu toimimaan turvallisesti, salatusti ja yksityisesti ilman kuukausitilausta tai toistuvia veloituksia, ja nykyisiä kaukosäätimiä voi käyttää edelleen sovelluksen rinnalla.",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Avaushistoria",
+            "heading": "Kulkuhistoria",
             "status": "Tänään",
             "rows": [
               {
@@ -409,8 +409,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Avaushistoria. Valvontaa ja läpinäkyvyyttä.",
-          "text": "Kulkuhistorian viimeisimmistä käynneistä näet, kuka avasi portin ja milloin.",
+          "title": "Kulkuhistoria. Valvontaa ja läpinäkyvyyttä.",
+          "text": "Viimeisimmistä käynneistä näet, kuka avasi portin ja milloin.",
           "tags": [
             "Historia saatavilla",
             "Kuka ja milloin"
@@ -433,7 +433,7 @@ export default {
         },
         {
           "question": "Onko käytöstä kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
+          "answer": "Ei*. Maksat ohjaimesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
           "note": "* Etähallinta WIFIGATE Managerilla on erillinen palvelu."
         },
         {
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Ei kuukausitilausta. Ei toistuvia veloituksia.",
-          "text": "Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta.",
+          "text": "Maksat ohjaimesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta.",
           "tags": [
             "Kertamaksu",
             "Ei kuukausitilausta"
@@ -600,7 +600,7 @@ export default {
         },
         {
           "question": "Onko käytöstä kuukausimaksua?",
-          "answer": "Ei*. Maksat laitteesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
+          "answer": "Ei*. Maksat ohjaimesta vain kerran, ja avaaminen puhelimella toimii ilman kuukausitilausta ja toistuvia veloituksia.",
           "note": "* Etähallinta WIFIGATE Managerilla on erillinen palvelu."
         }
       ]
@@ -757,7 +757,7 @@ export default {
           "text": "Auto Open avaa portin tai oven, kun saavut, vaikka puhelin olisi taskussa ja kädet täynnä."
         }
       ],
-      "paragraph": "Kerrostalossa kulku ei rajoitu alaoveen: on portti, pysäköintihallin sisäänajo, varastojen ovet ja joskus sivuovikin. Asukkaiden lisäksi talossa kulkevat vaihtuvat vuokralaiset, taloyhtiön hallitus tai isännöintiyritys, siivoojat, huoltohenkilöstö ja vakituiset palveluntuottajat. Kun kaikki hoidetaan yhdellä koodilla ja muutamalla kaukosäätimellä, jokainen pieni muutos, kuten asukkaan poismuutto, kadonnut kaukosäädin tai palveluntuottajan vaihtuminen, pakottaa vaihtamaan koodin ja ilmoittamaan siitä kaikille uudelleen. WIFIGATE tuo tilalle järjestelmällisen kulunhallinnan koko taloon.",
+      "paragraph": "Kerrostalossa on muitakin sisäänkäyntejä kuin alaovi: portti, pysäköintihallin sisäänajo, varastojen ovet ja joskus sivuovikin. Asukkaiden lisäksi talossa kulkevat vaihtuvat vuokralaiset, taloyhtiön hallitus tai isännöintiyritys, siivoojat, huoltohenkilöstö ja vakituiset palveluntuottajat. Kun kaikki hoidetaan yhdellä koodilla ja muutamalla kaukosäätimellä, jokainen pieni muutos, kuten asukkaan poismuutto, kadonnut kaukosäädin tai palveluntuottajan vaihtuminen, pakottaa vaihtamaan koodin ja ilmoittamaan siitä kaikille uudelleen. WIFIGATE tuo tilalle järjestelmällisen kulunhallinnan koko taloon.",
       "benefits": [
         {
           "icon": "user-check",
@@ -916,7 +916,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Kulkuloki toiminnan ja valvonnan tueksi",
+          "title": "Kulkuhistoria arjen ja valvonnan tueksi",
           "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Näin voit milloin tahansa tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa."
         }
       ],
@@ -1051,7 +1051,7 @@ export default {
     },
     "entry-doors-magnetic-locks": {
       "label": "Yritysten ulko-ovet ja magneettilukot",
-      "title": "Älykäs avaus oviin, joissa on sähkö- tai magneettilukko",
+      "title": "Sähkö- ja magneettilukollisten ovien älykäs avaus",
       "heroLead": "Avaa puhelimella ovet, joissa on yhteensopiva sähkö- tai magneettilukko. Työntekijät saavat henkilökohtaisen kulkuoikeuden, tavarantoimittajat ja asentajat väliaikaisen. Voit perua kulkuoikeuden vaihtamatta yrityksen ovikoodia.",
       "highlights": [
         {
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Kyllä. Yksityisessä kutsussa kulkuoikeus on tarkoitettu kutsutun henkilön puhelinnumerolle."
         },
         {
-          "question": "Voiko yrityksen oven avaushistorian tallentaa?",
-          "answer": "Kyllä. Järjestelmän ylläpitäjä päättää, onko avaushistorian tallennus käytössä vai ei."
+          "question": "Voiko yrityksen oven kulkuhistorian tallentaa?",
+          "answer": "Kyllä. Järjestelmän ylläpitäjä päättää, onko kulkuhistorian tallennus käytössä vai ei."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Tiedät, kuka tuli ja milloin",
-          "text": "Kun kävijämäärä vaihtelee päivän mittaan, kulkulokista näet, kuka avasi sisäänkäynnin ja milloin."
+          "text": "Kun kävijämäärä vaihtelee päivän mittaan, kulkuhistoriasta näet, kuka avasi sisäänkäynnin ja milloin."
         }
       ],
       "paragraph": "Urheilutiloissa, padel- ja tenniskentillä, kuntosaleilla ja harjoituskeskuksissa on hallittava jäsenten, valmentajien, henkilökunnan ja vieraiden kulkua. WIFIGATElla annat väliaikaisen tai pysyvän kulkuoikeuden puhelimella, tarvitset vähemmän yhteisiä avaimia ja koodeja ja teet sisääntulosta sujuvampaa erityisesti tiloissa, joissa kävijämäärä vaihtelee päivän mittaan.",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi ja kellonaika, joten jokaiseen käyntiä koskevaan kysymykseen löytyy vastaus kulkuhistoriasta."
         }
       ],
-      "paragraph": "Vuokravarastoissa ja lokerohuoneissa luotetaan yleensä yhteisiin koodeihin, koodilukkoihin ja fyysisiin avaimiin, joita kopioidaan, jotka kiertävät kädestä käteen ja joita vaihdetaan harvoin. WIFIGATE siirtää kulkuoikeudet puhelimeen: jokainen vuokralainen saa oman kulkuoikeuden alueen porttiin, rakennuksen sisäänkäyntiin ja, jos sähkölukko on asennettu, myös varastoon tai lokeroon. Kun vuokra-aika päättyy, poistat kulkuoikeuden sovelluksessa. Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen: ovella ei tarvita SIM-korttia eikä nettiyhteyttä, eikä tavallinen käyttö vaadi kuukausitilausta.",
+      "paragraph": "Vuokravarastoissa ja lokerohuoneissa luotetaan yleensä yhteisiin koodeihin, koodilukkoihin ja fyysisiin avaimiin, joita kopioidaan, jotka kiertävät kädestä käteen ja joita vaihdetaan harvoin. WIFIGATE siirtää kulkuoikeudet puhelimeen: jokainen vuokralainen saa oman kulkuoikeuden alueen porttiin, rakennuksen sisäänkäyntiin ja, jos sähkölukko on asennettu, myös varastoon tai lokeroon. Kun vuokra-aika päättyy, poistat kulkuoikeuden sovelluksessa. Puhelin on suoraan yhteydessä paikan päällä olevaan ohjaimeen: ovella ei tarvita SIM-korttia eikä nettiyhteyttä, eikä tavallinen käyttö vaadi kuukausitilausta.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Ei SIM-korttia. Ei nettiyhteyttä ovella.",
-          "text": "Puhelin on suoraan yhteydessä paikan päällä olevaan laitteeseen, eikä tavallinen käyttö vaadi kuukausitilausta*.",
+          "text": "Puhelin on suoraan yhteydessä paikan päällä olevaan ohjaimeen, eikä tavallinen käyttö vaadi kuukausitilausta*.",
           "tags": [
             "Suora yhteys",
             "Ei kuukausitilausta"

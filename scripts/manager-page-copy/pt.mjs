@@ -53,8 +53,8 @@ export default {
       "systemsDesc": null,
       "systemsF1": "Preço mensal consoante o número de sistemas",
       "systemsF2": null,
-      "systemsF3": "Um sistema adicionado a meio do mês é cobrado ao dia",
-      "systemsF4": "Sem período mínimo de fidelização",
+      "systemsF3": "Um sistema adicionado a meio do mês é cobrado proporcionalmente aos dias",
+      "systemsF4": "Sem período de fidelização",
       "systemsFootnote": "* Mínimo mensal: $1.90, mesmo sem nenhum sistema associado em «Os meus sistemas».",
       "organizationsName": "Organizações",
       "organizationsPer": "por mês, por organização adicional",
@@ -124,7 +124,7 @@ export default {
       "title": "Três passos para cada edifício",
       "subtitle": "Comece por um edifício e adicione todos os outros da mesma forma.",
       "s1t": "Instale um controlador na entrada",
-      "s1x": "Instale um controlador WIFIGATE no portão, na porta ou na barreira de cada edifício e ligue-o ao WiFi.",
+      "s1x": "Instale um controlador WIFIGATE no portão, na porta ou na barreira de cada edifício e ligue-o ao Wi‑Fi.",
       "s2t": "Adicione os edifícios ao painel",
       "s2x": "Exporte cada sistema da aplicação para [[o painel de controlo no site da WIFIGATE]].",
       "s3t": "Adicione os moradores",
@@ -178,7 +178,7 @@ export default {
     },
     "audience": {
       "label": "Concebido para:",
-      "residential": "Edifícios residenciais",
+      "residential": "Prédios de habitação",
       "offices": "Escritórios",
       "sports": "Instalações desportivas",
       "parking": "Parques de estacionamento"

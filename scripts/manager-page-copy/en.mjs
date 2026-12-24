@@ -3,14 +3,14 @@
 
 export default {
   "metaTitle": "Seamless Entry for All Your Buildings | WIFIGATE Manager",
-  "metaDescription": "Auto Open for residents and guest invites, not intercom codes. All buildings, one dashboard. For maintenance firms and residents' associations. $1.90/system/month.",
+  "metaDescription": "Auto Open for residents, guest invitations, no intercom codes. All buildings, one dashboard. For maintenance companies and residents' associations. $1.90/system/mo.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Seamless, automatic entry for every resident, across all your buildings",
       "lead": "WIFIGATE Manager lets maintenance companies and residents' associations manage the entrances to all their buildings from one place. Residents get in without delay, and guests get temporary access in one tap instead of the intercom code.",
       "ctaPrimary": "Talk to us",
-      "note": "For maintenance companies, property management companies and residents' associations."
+      "note": "For maintenance companies, property management companies, and residents' associations."
     },
     "spotlights": [
       {
@@ -26,9 +26,9 @@ export default {
         "title": "The intercom code stays with your residents",
         "points": [
           "Couriers and guests get a link in one tap, for example on WhatsApp",
-          "The link includes temporary access, directions and the building's location",
+          "The link includes temporary access, directions, and the building's location",
           "Access ends on its own: a quick invitation for a courier is valid for 15 minutes to 24 hours",
-          "The code no longer gets passed around among couriers, guests and service providers"
+          "The code no longer gets passed around among couriers, guests, and service providers"
         ],
         "link": "Explore guest invitations"
       },
@@ -37,7 +37,7 @@ export default {
         "eyebrow": "Simple, convenient management",
         "title": "All your buildings on one dashboard",
         "points": [
-          "Users, guests, scheduled events and access history, all in one place",
+          "Users, guests, scheduled events, and access history, all in one place",
           "A simple, clear interface that works reliably across all your buildings",
           "Managed securely"
         ],
@@ -51,7 +51,7 @@ export default {
       "badge": "One simple price",
       "systemsName": "Systems",
       "systemsPer": "per system per month*",
-      "systemsRange": "A lobby door, parking gate or electric roller shutter: all your systems are managed in one place.",
+      "systemsRange": "A lobby door, parking gate, or electric roller shutter: all your systems are managed in one place.",
       "systemsDesc": null,
       "systemsF1": "Monthly pricing based on the number of systems",
       "systemsF2": null,
@@ -105,11 +105,11 @@ export default {
       "title": "Three steps for each building",
       "subtitle": "Start with one building, then add all the rest the same way.",
       "s1t": "Install a controller at the entrance",
-      "s1x": "Install a WIFIGATE controller at each building's gate, door or barrier and connect it to Wi-Fi.",
+      "s1x": "Install a WIFIGATE controller at each building's gate, door, or barrier and connect it to Wi-Fi.",
       "s2t": "Add the buildings to your dashboard",
       "s2x": "Export each system from the app to [[the dashboard on the WIFIGATE website]].",
       "s3t": "Add the residents",
-      "s3x": "Add residents and choose who gets Auto Open and who can invite guests. Set scheduled events, and manage permissions, history and remote opening from any browser."
+      "s3x": "Add residents and choose who gets Auto Open and who can invite guests. Set scheduled events, and manage permissions, history, and remote opening from any browser."
     },
     "benefits": {
       "eyebrow": "Why maintenance companies choose WIFIGATE Manager",
@@ -118,7 +118,7 @@ export default {
       "b1t": "All your buildings in one place",
       "b1x": "All your buildings appear on one dashboard, so you see every one of them at a glance.",
       "b2t": "Resident moved out? Remove their access",
-      "b2x": "Add and remove residents, suppliers and service providers in seconds, without changing the code for the whole building.",
+      "b2x": "Add and remove residents, suppliers, and service providers in seconds, without changing the code for the whole building.",
       "b3t": "Know who came in and when",
       "b3x": "A full access history for each building, useful for looking into complaints and incidents.",
       "b4t": "The residents' association manages, and you stay in control",
@@ -126,7 +126,7 @@ export default {
       "b5t": "Works even without internet",
       "b5x": "Opening from your phone near the entrance works over Bluetooth, even when there's no internet in the building.",
       "b6t": "Works with your existing equipment",
-      "b6x": "The WIFIGATE controller connects to your existing gates, entrance doors, parking barriers and roller shutters, and works alongside an intercom or access control system that's already installed."
+      "b6x": "The WIFIGATE controller connects to your existing gates, entry doors, parking barriers, and roller shutters, and works alongside an intercom or access control system that's already installed."
     },
     "secure": {
       "eyebrow": "Security",
@@ -147,17 +147,17 @@ export default {
       "q3": "Does a guest need to install an app?",
       "a3": "Yes, the WIFIGATE app. Guests open the link they received, and when they arrive, they open the entrance from their phone.",
       "q4": "Which systems can I manage?",
-      "a4": "Gate, Dual Control and electric roller shutter systems, as well as groups of them. An electric roller shutter can be operated only from the app, next to the shutter.",
+      "a4": "Gate, Dual Control, and electric roller shutter systems, as well as groups of them. An electric roller shutter can be operated only from the app, next to the shutter.",
       "q5": "Can I manage several buildings or clients?",
       "a5": "Yes. Each area or client can be a separate organization with its own admins. The first 3 organizations are free, and each additional organization is $1 per month.",
       "q6": "How many buildings can an organization have?",
       "a6": "There's no limit. An organization can have as many buildings as you like, and you can add systems at any time.",
       "q7": "What does the residents' association see?",
-      "a7": "Organization admins manage only their own organization's systems.\n\nThey don't see other organizations, your private systems or the billing details.",
+      "a7": "Organization admins manage only their own organization's systems.\n\nThey don't see other organizations, your private systems, or the billing details.",
       "q8": "What happens when there's no internet at the entrance?",
-      "a8": "Opening from your phone near the entrance works over Bluetooth and doesn't depend on the internet, the service or the subscription.",
+      "a8": "Opening from your phone near the entrance works over Bluetooth and doesn't depend on the internet, the service, or the subscription.",
       "q9": "Are commands secure?",
-      "a9": "Data and commands travel over encrypted connections between the dashboard, our servers and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
+      "a9": "Data and commands travel over encrypted connections between the dashboard, our servers, and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
       "q10": "How is the monthly charge calculated?",
       "a10": "$1.90 per month for each system\nA system added or removed mid-month is charged only for the days it was on the dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars, before VAT",
       "q11": "Is there a minimum charge?",
@@ -165,7 +165,7 @@ export default {
     },
     "shop": {
       "title": "It all starts with a WIFIGATE controller",
-      "text": "Every system on your dashboard is a WIFIGATE controller installed at the entrance. Visit the shop and choose the right controller for your gate, door or roller shutter.",
+      "text": "Every system on your dashboard is a WIFIGATE controller installed at the entrance. Visit the shop and choose the right controller for your gate, door, or roller shutter.",
       "button": "Go to the shop"
     },
     "cta": {

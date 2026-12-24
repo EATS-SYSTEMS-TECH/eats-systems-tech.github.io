@@ -1,6 +1,6 @@
-// scripts/niche-pages/fr.mjs
-// French: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fr.mjs
+// French: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Accès intelligent pour portails, portes et parkings",
@@ -74,11 +74,11 @@ export default {
         {
           "icon": "users",
           "title": "À chaque membre de l’équipe son autorisation.",
-          "text": "Employés, équipe de ménage, techniciens et prestataires reçoivent chacun une autorisation personnelle, que vous pouvez retirer dans l’application.",
+          "text": "Employés, équipe de ménage, techniciens et fournisseurs reçoivent chacun une autorisation personnelle, que vous pouvez retirer dans l’application.",
           "tags": [
             "Ménage",
             "Techniciens",
-            "Prestataires"
+            "Fournisseurs"
           ]
         },
         {
@@ -93,7 +93,7 @@ export default {
         {
           "icon": "history",
           "title": "Qui a ouvert, et quand. En toute transparence.",
-          "text": "L’historique des accès indique qui a ouvert et quand : voyageurs, équipe et prestataires.",
+          "text": "L’historique des accès indique qui a ouvert et quand : voyageurs, équipe et fournisseurs.",
           "tags": [
             "Derniers accès"
           ]
@@ -127,16 +127,16 @@ export default {
           "answer": "Chaque voyageur reçoit sur son téléphone une invitation limitée dans le temps et ouvre le portail, la porte ou le parking depuis l’application WIFIGATE. L’accès commence à l’arrivée et prend fin automatiquement au départ, sans clé, carte ni code à remettre."
         },
         {
-          "question": "Comment envoyer l’accès à un voyageur ?",
+          "question": "Comment envoyer l’accès à un voyageur ?",
           "answer": "Depuis l’application WIFIGATE : choisissez l’entrée, fixez les dates et les heures du séjour, puis envoyez au voyageur une invitation privée et sécurisée, liée à son numéro de téléphone et protégée par la vérification de son adresse e-mail."
         },
         {
-          "question": "Le personnel de ménage et les techniciens peuvent-ils avoir leur propre accès ?",
-          "answer": "Oui. Employés, équipe de ménage, techniciens et prestataires reçoivent chacun leur propre autorisation, et l’historique des accès indique qui a ouvert et quand."
+          "question": "Le personnel de ménage et les techniciens peuvent-ils avoir leur propre accès ?",
+          "answer": "Oui. Employés, équipe de ménage, techniciens et fournisseurs reçoivent chacun leur propre autorisation, et l’historique des accès indique qui a ouvert et quand."
         },
         {
           "question": "Faut-il un abonnement pour un hôtel ou une location saisonnière ?",
-          "answer": "Non. Vous payez une seule fois l’appareil WIFIGATE, sans abonnement mensuel, et l’envoi d’invitations aux voyageurs depuis l’application n’entraîne aucun frais supplémentaire."
+          "answer": "Non. Vous payez une seule fois le contrôleur WIFIGATE, sans abonnement mensuel, et l’envoi d’invitations aux voyageurs depuis l’application n’entraîne aucun frais supplémentaire."
         },
         {
           "question": "Faut-il une connexion Wi-Fi à l’entrée de l’hébergement ?",
@@ -170,7 +170,7 @@ export default {
           "text": "Vous ouvrez et fermez avec votre téléphone, à proximité du rideau, en voyant toute la zone."
         }
       ],
-      "paragraph": "Dans les commerces et les boutiques, les rideaux métalliques se commandent parfois avec des télécommandes, des clés, un boîtier à clé extérieur ou des interrupteurs placés hors du local. Ces solutions peuvent se perdre, rester chez d’anciens employés, être copiées ou devenir un point d’accès exposé. De plus, ouvrir ou fermer avec une clé oblige à se tenir tout près de la commande, la clé à la main, et parfois à perdre de vue la zone du rideau. Avec WIFIGATE, la commande passe dans l’application et le contrôle d’accès peut être placé à l’intérieur, dans un endroit mieux protégé. Vous ouvrez et fermez plus confortablement, vous gérez les autorisations des employés et des fournisseurs, et vous dépendez moins des clés, des télécommandes et des points d’accès exposés.",
+      "paragraph": "Dans les commerces et les boutiques, les rideaux métalliques se commandent parfois avec des télécommandes, des clés, un contacteur à clé extérieur ou des interrupteurs placés hors du local. Ces solutions peuvent se perdre, rester chez d’anciens employés, être copiées ou devenir un point d’accès exposé. De plus, ouvrir ou fermer avec une clé oblige à se tenir tout près de la commande, la clé à la main, et parfois à perdre de vue la zone du rideau. Avec WIFIGATE, la commande passe dans l’application et le contrôle d’accès peut être placé à l’intérieur, dans un endroit mieux protégé. Vous ouvrez et fermez plus confortablement, vous gérez les autorisations des employés et des fournisseurs, et vous dépendez moins des clés, des télécommandes et des points d’accès exposés.",
       "benefits": [
         {
           "icon": "users",
@@ -262,7 +262,7 @@ export default {
         }
       ],
       "seoTitle": "Rideau métallique connecté pour commerces | WIFIGATE",
-      "seoDescription": "Commandez le rideau métallique de votre commerce avec votre téléphone : WIFIGATE gère les autorisations et limite clés, télécommandes et accès exposés dehors.",
+      "seoDescription": "Avec WIFIGATE, commandez le rideau métallique de votre commerce depuis le téléphone : autorisations, moins de clés, de télécommandes et d’accès exposés dehors.",
       "imageAlt": "Un commerçant ouvre le rideau métallique de sa boutique avec son téléphone",
       "faq": [
         {
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Puis-je voir qui a ouvert le rideau, et quand ?",
-          "answer": "Oui. L’historique des opérations indique qui a actionné le rideau et quand."
+          "answer": "Oui. L’historique des accès indique qui a actionné le rideau et quand."
         },
         {
           "question": "Faut-il remplacer le rideau ou le moteur ?",
@@ -309,16 +309,16 @@ export default {
         },
         {
           "icon": "clock",
-          "title": "Un accès temporaire pour un prestataire ou un invité",
-          "text": "Au lieu d’ouvrir à distance à chaque prestataire ou invité, envoyez à l’avance une autorisation d’accès temporaire."
+          "title": "Un accès temporaire pour un fournisseur ou un invité",
+          "text": "Au lieu d’ouvrir à distance à chaque fournisseur ou invité, envoyez à l’avance une autorisation d’accès temporaire."
         },
         {
           "icon": "nobill",
           "title": "Sans abonnement. Sans prélèvement.",
-          "text": "Vous payez l’appareil une seule fois, sans abonnement mensuel ni paiement récurrent."
+          "text": "Vous payez le contrôleur une seule fois, sans abonnement mensuel ni paiement récurrent."
         }
       ],
-      "paragraph": "Résidents, employés, invités et prestataires passent tous par les portails électriques et les barrières de parking. Mais entre les télécommandes, les codes et les appels pour se faire ouvrir, la gestion devient vite pesante. WIFIGATE vous permet d’ouvrir le portail avec votre téléphone, de partager un accès permanent ou temporaire, d’utiliser l’ouverture automatique pour les utilisateurs réguliers et de créer des événements programmés selon vos besoins. Le système est conçu pour fonctionner de façon sécurisée, chiffrée et confidentielle, sans abonnement mensuel ni prélèvement automatique, et les télécommandes existantes peuvent rester en service en parallèle de l’application.",
+      "paragraph": "Résidents, employés, invités et fournisseurs passent tous par les portails électriques et les barrières de parking. Mais entre les télécommandes, les codes et les appels pour se faire ouvrir, la gestion devient vite pesante. WIFIGATE vous permet d’ouvrir le portail avec votre téléphone, de partager un accès permanent ou temporaire, d’utiliser l’ouverture automatique pour les utilisateurs réguliers et de créer des événements programmés selon vos besoins. Le système est conçu pour fonctionner de façon sécurisée, chiffrée et confidentielle, sans abonnement mensuel ni prélèvement automatique, et les télécommandes existantes peuvent rester en service en parallèle de l’application.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Historique des ouvertures",
+            "heading": "Historique des accès",
             "status": "Aujourd’hui",
             "rows": [
               {
@@ -346,7 +346,7 @@ export default {
               },
               {
                 "time": "10:30",
-                "name": "Marc · Prestataire",
+                "name": "Marc · Fournisseur",
                 "event": "Ouverture"
               }
             ]
@@ -367,7 +367,7 @@ export default {
           "text": "Au lieu de recevoir des appels pour ouvrir le portail, envoyez à l’avance une autorisation valable uniquement pendant le créneau voulu.",
           "tags": [
             "Invités",
-            "Prestataires",
+            "Fournisseurs",
             "Employés"
           ]
         },
@@ -401,7 +401,7 @@ export default {
         {
           "icon": "user-plus",
           "title": "Une autorisation personnelle à la place d’une télécommande.",
-          "text": "Résidents, employés et prestataires ont chacun leur propre autorisation dans l’application, au lieu d’une télécommande à entretenir.",
+          "text": "Résidents, employés et fournisseurs ont chacun leur propre autorisation dans l’application, au lieu d’une télécommande à entretenir.",
           "tags": [
             "Autorisation personnelle",
             "Gestion dans l’application"
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Historique des ouvertures. Contrôle et transparence.",
+          "title": "Historique des accès. Contrôle et transparence.",
           "text": "L’historique des derniers accès vous montre qui a ouvert le portail et quand.",
           "tags": [
             "Historique disponible",
@@ -418,7 +418,7 @@ export default {
         }
       ],
       "seoTitle": "Contrôle d’accès portail et barrière sans abonnement | WIFIGATE",
-      "seoDescription": "Ouvrez portail et barrière avec votre téléphone. WIFIGATE : Auto Open, événements programmés, autorisations, télécommandes, sans abonnement ni prélèvement.",
+      "seoDescription": "Ouvrez portail et barrière avec votre téléphone. WIFIGATE : Auto Open, événements programmés, autorisations, télécommandes, sans abonnement ni prélèvement.",
       "imageAlt": "Un conducteur ouvre une barrière de parking et un portail électrique avec son téléphone",
       "faq": [
         {
@@ -433,13 +433,13 @@ export default {
         },
         {
           "question": "Y a-t-il des frais mensuels ?",
-          "answer": "Non*. Vous payez l’appareil une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement ni prélèvement automatique.",
+          "answer": "Non*. Vous payez le contrôleur une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement ni prélèvement automatique.",
           "note": "* La gestion à distance avec WIFIGATE Manager est un service distinct."
         },
         {
-          "question": "Comment donner un accès temporaire à un prestataire ou à un invité ?",
+          "question": "Comment donner un accès temporaire à un fournisseur ou à un invité ?",
           "answer": "Envoyez à l’avance, depuis l’application WIFIGATE, une autorisation pour le créneau voulu. Elle prend fin toute seule.*",
-          "note": "* Le prestataire ou l’invité doit installer l’application WIFIGATE pour ouvrir le portail."
+          "note": "* Le fournisseur ou l’invité doit installer l’application WIFIGATE pour ouvrir le portail."
         },
         {
           "question": "Comment fonctionne l’ouverture automatique (Auto Open) ?",
@@ -460,7 +460,7 @@ export default {
         {
           "icon": "phone",
           "title": "Le téléphone remplace la télécommande",
-          "text": "Pas besoin de télécommandes supplémentaires : vous ouvrez le garage avec votre téléphone, depuis l’application."
+          "text": "Pas besoin de télécommandes supplémentaires : vous ouvrez le garage avec votre téléphone, depuis l’application."
         },
         {
           "icon": "private",
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Sans abonnement. Sans prélèvement.",
-          "text": "Vous payez l’appareil une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement.",
+          "text": "Vous payez le contrôleur une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement.",
           "tags": [
             "Paiement unique",
             "Sans abonnement"
@@ -572,7 +572,7 @@ export default {
         }
       ],
       "seoTitle": "Porte de garage connectée et parking privé | WIFIGATE",
-      "seoDescription": "Avec WIFIGATE, ouvrez garage et parking privé avec votre téléphone : moins de télécommandes, des accès temporaires et une gestion plus simple et plus privée.",
+      "seoDescription": "Avec WIFIGATE, ouvrez garage et parking privé avec votre téléphone : moins de télécommandes, des accès temporaires et une gestion plus simple et plus privée.",
       "imageAlt": "Un homme ouvre la porte de garage de sa maison moderne avec son téléphone",
       "faq": [
         {
@@ -600,7 +600,7 @@ export default {
         },
         {
           "question": "Y a-t-il des frais mensuels ?",
-          "answer": "Non*. Vous payez l’appareil une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement ni prélèvement automatique.",
+          "answer": "Non*. Vous payez le contrôleur une seule fois, et l’ouverture avec le téléphone fonctionne sans abonnement ni prélèvement automatique.",
           "note": "* La gestion à distance avec WIFIGATE Manager est un service distinct."
         }
       ]
@@ -640,7 +640,7 @@ export default {
           "visual": {
             "type": "invite",
             "heading": "Accès invité",
-            "status": "Valide",
+            "status": "Valable",
             "guest": "Intervenant",
             "when": "Aujourd’hui, 10:00–12:00",
             "note": "Expire tout seul"
@@ -676,7 +676,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Ouvrez directement avec votre téléphone.",
-          "text": "Vous gérez l’entrée dans l’application, sur votre téléphone, sans digicode, ni clés, ni télécommandes.",
+          "text": "Vous gérez l’entrée dans l’application, sur votre téléphone, sans digicode, clé ni télécommande.",
           "tags": [
             "Gestion par téléphone"
           ]
@@ -710,7 +710,7 @@ export default {
         }
       ],
       "seoTitle": "Accès intelligent pour maison sans digicode partagé | WIFIGATE",
-      "seoDescription": "Gérez l’accès à votre maison depuis votre téléphone avec WIFIGATE : accès temporaires pour invités et livreurs, moins de digicodes, de clés et de télécommandes.",
+      "seoDescription": "Gérez l’accès à votre maison depuis votre téléphone avec WIFIGATE : accès temporaires pour invités et livreurs, moins de digicodes, de clés et de télécommandes.",
       "imageAlt": "Une femme ouvre le portail d’une maison individuelle avec son téléphone au lieu d’utiliser le digicode",
       "faq": [
         {
@@ -737,8 +737,8 @@ export default {
       ]
     },
     "residential-buildings": {
-      "label": "Immeubles résidentiels",
-      "title": "L’accès intelligent pour les immeubles résidentiels",
+      "label": "Immeubles d’habitation",
+      "title": "L’accès intelligent pour les immeubles d’habitation",
       "heroLead": "Les résidents entrent dans l’immeuble automatiquement, sans sortir le téléphone de leur poche. Pour les invités, il suffit d’envoyer en un clic un lien avec les indications d’arrivée et un accès temporaire. Plus besoin de partager un code d’interphone permanent, qui risque de circuler même une fois la visite terminée.",
       "highlights": [
         {
@@ -757,7 +757,7 @@ export default {
           "text": "Avec Auto Open, le portail ou la porte s’ouvre à votre arrivée, même avec le téléphone dans la poche et les mains pleines."
         }
       ],
-      "paragraph": "Dans un immeuble résidentiel, l’accès ne s’arrête pas à la porte du hall : il y a le portail, l’entrée du parking, les portes des caves et parfois une porte latérale. Et il ne concerne pas que les résidents : il faut aussi compter avec les locataires qui se succèdent, le conseil syndical ou le syndic, le personnel de ménage, les techniciens et les prestataires réguliers. Quand tout repose sur un seul code et quelques télécommandes, le moindre changement (un résident qui part, une télécommande perdue, un nouveau prestataire) oblige à changer le code et à prévenir tout le monde. WIFIGATE remplace cette méthode par une gestion des accès organisée à l’échelle de l’immeuble.",
+      "paragraph": "Dans un immeuble d’habitation, l’accès ne s’arrête pas à la porte du hall : il y a le portail, l’entrée du parking, les portes des caves et parfois une porte latérale. Et il ne concerne pas que les résidents : il faut aussi compter avec les locataires qui se succèdent, le conseil syndical ou le syndic, le personnel de ménage, les techniciens et les fournisseurs réguliers. Quand tout repose sur un seul code et quelques télécommandes, le moindre changement (un résident qui part, une télécommande perdue, un nouveau fournisseur) oblige à changer le code et à prévenir tout le monde. WIFIGATE remplace cette méthode par une gestion des accès organisée à l’échelle de l’immeuble.",
       "benefits": [
         {
           "icon": "user-check",
@@ -798,11 +798,11 @@ export default {
         {
           "icon": "wrench",
           "title": "Une autorisation distincte pour les intervenants",
-          "text": "Techniciens, personnel de ménage et prestataires réguliers reçoivent leur propre autorisation, et non le code de l’immeuble.",
+          "text": "Techniciens, personnel de ménage et fournisseurs réguliers reçoivent leur propre autorisation, et non le code de l’immeuble.",
           "tags": [
             "Ménage",
             "Entretien",
-            "Prestataires"
+            "Fournisseurs"
           ]
         },
         {
@@ -852,9 +852,9 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Contrôle d’accès pour immeubles résidentiels | WIFIGATE",
-      "seoDescription": "WIFIGATE, l’accès intelligent des immeubles résidentiels : ouverture par téléphone, accès temporaires pour invités, moins de digicodes, plus de transparence.",
-      "imageAlt": "Une résidente ouvre l’entrée d’un immeuble résidentiel avec son téléphone",
+      "seoTitle": "Contrôle d’accès pour immeubles d’habitation | WIFIGATE",
+      "seoDescription": "WIFIGATE, l’accès intelligent des immeubles d’habitation : ouverture par téléphone, accès temporaires pour invités, moins de digicodes, plus de transparence.",
+      "imageAlt": "Une résidente ouvre l’entrée d’un immeuble d’habitation avec son téléphone",
       "faq": [
         {
           "question": "Comment les résidents entrent-ils dans l’immeuble avec WIFIGATE ?",
@@ -916,7 +916,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Un journal des accès pour la gestion et le contrôle",
+          "title": "Un historique des accès pour gérer et contrôler",
           "text": "Chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez ainsi vérifier à tout moment qui a accédé à un étage, à la réserve ou au parking."
         }
       ],
@@ -1003,7 +1003,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Un historique complet des entrées",
+          "title": "Un historique complet des accès",
           "text": "Chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez vérifier à tout moment qui a accédé à un étage, à la réserve ou au parking, et garder le contrôle en toute transparence.",
           "tags": [
             "Derniers accès",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Oui. Avec une invitation privée, l’autorisation d’accès est destinée au numéro de téléphone de la personne invitée."
         },
         {
-          "question": "Peut-on conserver l’historique des ouvertures de la porte de l’entreprise ?",
-          "answer": "Oui. L’administrateur du système décide d’activer ou de désactiver la conservation de l’historique des ouvertures."
+          "question": "Peut-on conserver l’historique des accès pour la porte de l’entreprise ?",
+          "answer": "Oui. L’administrateur du système décide d’activer ou de désactiver la conservation de l’historique des accès."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Savoir qui est entré, et quand",
-          "text": "Quand la fréquentation varie au fil de la journée, le journal des accès indique qui a ouvert l’entrée et quand."
+          "text": "Quand la fréquentation varie au fil de la journée, l’historique des accès indique qui a ouvert l’entrée et quand."
         }
       ],
       "paragraph": "Complexes sportifs, terrains de padel, courts de tennis, salles de sport et centres d’entraînement doivent gérer l’accès des abonnés, des coachs, du personnel et des invités. Avec WIFIGATE, vous donnez un accès temporaire ou permanent depuis votre téléphone, vous dépendez moins d’une clé ou d’un code partagé, et vous offrez une arrivée plus agréable aux utilisateurs, surtout là où la fréquentation varie au fil de la journée.",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Chaque ouverture est enregistrée avec le nom de l’utilisateur et l’heure. Une question sur une visite ? La réponse est dans l’historique des accès."
         }
       ],
-      "paragraph": "Les espaces de stockage et les salles de casiers reposent généralement sur des codes partagés, des claviers et des clés physiques, que l’on copie, que l’on se passe et que l’on change rarement. Avec WIFIGATE, l’accès passe sur le téléphone : chaque locataire a une autorisation personnelle pour le portail du site, pour l’entrée du bâtiment et, si le site en est équipé, pour un box ou un casier à verrouillage électrique. À la fin de la location, vous retirez cette autorisation dans l’application. Le téléphone communique directement avec l’appareil sur place, sans carte SIM ni connexion internet à la porte, et sans abonnement mensuel pour un usage courant.",
+      "paragraph": "Les espaces de stockage et les salles de casiers reposent généralement sur des codes partagés, des claviers et des clés physiques, que l’on copie, que l’on se passe et que l’on change rarement. Avec WIFIGATE, l’accès passe sur le téléphone : chaque locataire a une autorisation personnelle pour le portail du site, pour l’entrée du bâtiment et, si le site en est équipé, pour un box ou un casier à verrouillage électrique. À la fin de la location, vous retirez cette autorisation dans l’application. Le téléphone communique directement avec le contrôleur sur place, sans carte SIM ni connexion internet à la porte, et sans abonnement mensuel pour un usage courant.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Sans SIM. Sans internet à la porte.",
-          "text": "Le téléphone communique directement avec l’appareil sur place et, pour un usage courant, il n’y a pas d’abonnement mensuel*.",
+          "text": "Le téléphone communique directement avec le contrôleur sur place et, pour un usage courant, il n’y a pas d’abonnement mensuel*.",
           "tags": [
             "Connexion directe",
             "Sans abonnement mensuel"

@@ -1,6 +1,6 @@
-// scripts/niche-pages/pl.mjs
-// Polish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pl.mjs
+// Polish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Inteligentny dostęp do bram, drzwi i parkingów",
@@ -30,7 +30,7 @@ export default {
         {
           "icon": "keyless",
           "title": "Bez kart i bez skrzynki na klucze",
-          "text": "Nie wydajesz kart ani kluczy i nie podajesz kodu do skrzynki, który krąży dalej. U poprzedniego gościa nic nie zostaje, a kolejny otwiera własnym telefonem."
+          "text": "Nie wydajesz kart ani kluczy i nie podajesz kodu do skrzynki, który krąży dalej. U poprzedniego gościa nic nie zostaje, a kolejny otwiera wejście własnym telefonem."
         }
       ],
       "paragraph": "Z WIFIGATE hotele, apartamenty na wynajem (Airbnb) i ośrodki wypoczynkowe oferują gościom wygodny i bezpieczny cyfrowy dostęp prosto z telefonu.\nZamiast wydawać karty, przekazywać klucze lub korzystać ze skrzynki na klucze, wysyłasz każdemu gościowi zaproszenie z aplikacji WIFIGATE.\nWybierasz dni i godziny pobytu. Dostęp zaczyna działać o ustalonej godzinie zameldowania i automatycznie wygasa przy wymeldowaniu.",
@@ -65,7 +65,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Link nie krąży dalej.",
-          "text": "W prywatnym zaproszeniu dostęp jest szyfrowany i przypisany wyłącznie do telefonu zaproszonego gościa. Nie skorzysta z niego każdy, do kogo trafi kod.",
+          "text": "W prywatnym zaproszeniu dostęp jest szyfrowany i działa tylko w telefonie zaproszonego gościa, a nie u każdego, kto dostał kod.",
           "tags": [
             "Szyfrowany",
             "Indywidualny"
@@ -93,7 +93,7 @@ export default {
         {
           "icon": "history",
           "title": "Kto otworzył i kiedy. Wszystko widać jak na dłoni.",
-          "text": "W historii wejść widzisz, kto otworzył i kiedy: goście, obsługa i dostawcy.",
+          "text": "Historia wejść pokazuje, kto i kiedy otworzył wejście: gość, ktoś z obsługi czy dostawca.",
           "tags": [
             "Ostatnie wejścia"
           ]
@@ -118,7 +118,7 @@ export default {
           ]
         }
       ],
-      "seoTitle": "WIFIGATE | Cyfrowy dostęp dla gości hoteli, Airbnb i ośrodków",
+      "seoTitle": "WIFIGATE | Cyfrowy dostęp gości: hotele, Airbnb i ośrodki",
       "seoDescription": "Z WIFIGATE hotele, Airbnb i ośrodki wypoczynkowe dają gościom indywidualny cyfrowy dostęp w telefonie, bez kluczy, kart magnetycznych i skrzynek na klucze.",
       "imageAlt": "Goście otwierają telefonem drzwi pokoju hotelowego w nowoczesnym korytarzu",
       "faq": [
@@ -132,7 +132,7 @@ export default {
         },
         {
           "question": "Czy ekipa sprzątająca i serwis techniczny mogą mieć własny dostęp?",
-          "answer": "Tak. Pracownicy, ekipa sprzątająca, serwis techniczny i dostawcy dostają własny dostęp, a historia wejść pokazuje, kto otworzył i kiedy."
+          "answer": "Tak. Pracownicy, ekipa sprzątająca, serwis techniczny i dostawcy dostają własny dostęp, a historia wejść pokazuje, kto i kiedy otworzył wejście."
         },
         {
           "question": "Czy w hotelach i apartamentach na wynajem potrzebny jest abonament?",
@@ -170,7 +170,7 @@ export default {
           "text": "Otwierasz i zamykasz telefonem, gdy jesteś w pobliżu rolety i widzisz całe jej otoczenie."
         }
       ],
-      "paragraph": "Rolety w firmach i sklepach obsługuje się czasem pilotami, kluczami, zewnętrzną skrzynką na klucz albo przełącznikami umieszczonymi na zewnątrz lokalu. Klucze i piloty można zgubić lub skopiować, mogą też zostać u byłych pracowników, a skrzynka czy przełącznik na zewnątrz mogą się stać odsłoniętym punktem dostępu. Poza tym przy otwieraniu i zamykaniu kluczem trzeba stać tuż przy punkcie sterowania, trzymać klucz w ręku, a czasem traci się dobry widok na okolice rolety. Z WIFIGATE przenosisz sterowanie do aplikacji, a kontrolę dostępu umieszczasz wewnątrz, w lepiej chronionym miejscu. Dzięki temu wygodniej otwierasz i zamykasz roletę, zarządzasz dostępem pracowników i dostawców i mniej polegasz na kluczach, pilotach i odsłoniętych punktach dostępu.",
+      "paragraph": "Rolety w firmach i sklepach obsługuje się czasem pilotami, kluczami, zewnętrzną skrzynką sterującą na klucz albo przełącznikami umieszczonymi na zewnątrz lokalu. Klucze i piloty można zgubić lub skopiować, mogą też zostać u byłych pracowników, a skrzynka czy przełącznik na zewnątrz mogą się stać odsłoniętym punktem dostępu. Poza tym przy otwieraniu i zamykaniu kluczem trzeba stać tuż przy punkcie sterowania, trzymać klucz w ręku, a czasem traci się dobry widok na okolice rolety. Z WIFIGATE przenosisz sterowanie do aplikacji, a kontrolę dostępu umieszczasz wewnątrz, w lepiej chronionym miejscu. Dzięki temu wygodniej otwierasz i zamykasz roletę, zarządzasz dostępem pracowników i dostawców i mniej polegasz na kluczach, pilotach i odsłoniętych punktach dostępu.",
       "benefits": [
         {
           "icon": "users",
@@ -243,7 +243,7 @@ export default {
         },
         {
           "icon": "lock",
-          "title": "Podłączasz do rolety, którą już masz.",
+          "title": "Podłącza się do rolety, którą już masz.",
           "text": "WIFIGATE podłącza się do istniejącego sterowania rolety.",
           "tags": [
             "Istniejące sterowanie",
@@ -433,7 +433,7 @@ export default {
         },
         {
           "question": "Czy jest jakaś opłata miesięczna?",
-          "answer": "Nie*. Za urządzenie płacisz raz, a telefonem otwierasz bez abonamentu i bez płatności cyklicznych.",
+          "answer": "Nie*. Za urządzenie płacisz raz, a otwieranie telefonem nie wymaga abonamentu ani płatności cyklicznych.",
           "note": "* Zdalne zarządzanie przez WIFIGATE Manager to osobna usługa."
         },
         {
@@ -478,7 +478,7 @@ export default {
         {
           "icon": "users",
           "title": "Własny dostęp dla każdego, kogo wpuszczasz.",
-          "text": "W aplikacji dodajesz i usuwasz członków rodziny, pracowników i gości, a każdy otwiera swoim telefonem, z własnym dostępem, przez Bluetooth.",
+          "text": "W aplikacji dodajesz i usuwasz członków rodziny, pracowników i gości, a każdy otwiera garaż swoim telefonem, z własnym dostępem, przez Bluetooth.",
           "tags": [
             "Rodzina",
             "Pracownicy",
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Bez abonamentu. Bez stałych opłat.",
-          "text": "Za urządzenie płacisz raz, a telefonem otwierasz bez abonamentu.",
+          "text": "Za urządzenie płacisz raz, a otwieranie telefonem nie wymaga abonamentu.",
           "tags": [
             "Płatność jednorazowa",
             "Bez abonamentu"
@@ -600,7 +600,7 @@ export default {
         },
         {
           "question": "Czy jest jakaś opłata miesięczna?",
-          "answer": "Nie*. Za urządzenie płacisz raz, a telefonem otwierasz bez abonamentu i bez płatności cyklicznych.",
+          "answer": "Nie*. Za urządzenie płacisz raz, a otwieranie telefonem nie wymaga abonamentu ani płatności cyklicznych.",
           "note": "* Zdalne zarządzanie przez WIFIGATE Manager to osobna usługa."
         }
       ]
@@ -827,7 +827,7 @@ export default {
         {
           "icon": "history",
           "title": "Widać, kto otworzył i kiedy",
-          "text": "W historii wejść zarząd wspólnoty lub zarządca nieruchomości widzi, kto otworzył i kiedy.",
+          "text": "W historii wejść zarząd wspólnoty lub zarządca nieruchomości widzi, kto i kiedy otworzył wejście.",
           "tags": [
             "Historia pod ręką",
             "Zarządca nieruchomości"
@@ -836,7 +836,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Zarządzanie z dowolnego miejsca*",
-          "text": "W aplikacji dodajesz mieszkańców i cofasz dostęp. Gdy historia wejść jest włączona, możesz sprawdzić, kto otworzył i kiedy.",
+          "text": "W aplikacji dodajesz mieszkańców i cofasz dostęp. Gdy historia wejść jest włączona, możesz sprawdzić, kto i kiedy otworzył wejście.",
           "tags": [
             "Z aplikacji",
             "Z panelu WIFIGATE Manager*"
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Czy można sprawdzić, kto wszedł do budynku?",
-          "answer": "Tak. W historii wejść zarząd wspólnoty lub zarządca nieruchomości widzi, kto otworzył i kiedy."
+          "answer": "Tak. W historii wejść zarząd wspólnoty lub zarządca nieruchomości widzi, kto i kiedy otworzył wejście."
         },
         {
           "question": "Czy możemy zostawić dotychczasowy domofon?",
@@ -890,7 +890,7 @@ export default {
         },
         {
           "question": "Czy przy wejściu do budynku potrzebny jest internet?",
-          "answer": "Nie*. Otwieranie telefonem przy wejściu działa przez Bluetooth i nie zależy od internetu. Nawet gdy sterownik jest połączony z WiFi, przy wejściu nadal otwierasz telefonem przez Bluetooth.",
+          "answer": "Nie*. Otwieranie telefonem przy wejściu działa przez Bluetooth i nie zależy od internetu. Nawet gdy sterownik jest połączony z WiFi, otwieranie telefonem przy wejściu nadal działa przez Bluetooth.",
           "note": "* Aby zdalnie zarządzać budynkiem w panelu WIFIGATE Manager, połącz sterownik przy wejściu z WiFi."
         },
         {
@@ -987,9 +987,9 @@ export default {
         {
           "icon": "card-off",
           "title": "Telefon zamiast identyfikatora, klucza i kodu",
-          "text": "Każdy pracownik wchodzi z własnym telefonem, więc nie ma identyfikatorów do wydania, kluczy do dorabiania ani kodów do zmiany po wycieku. Mniej sprzętu na głowie i mniej luk w zabezpieczeniach.",
+          "text": "Każdy pracownik otwiera wejście własnym telefonem, więc nie ma identyfikatorów do wydania, kluczy do dorabiania ani kodów do zmiany po wycieku. Mniej sprzętu na głowie i mniej luk w zabezpieczeniach.",
           "tags": [
-            "Wejście z telefonem"
+            "Otwieranie telefonem"
           ]
         },
         {
@@ -1075,7 +1075,7 @@ export default {
         {
           "icon": "shield-check",
           "title": "Proste zarządzanie dostępem. I większe bezpieczeństwo.",
-          "text": "Każdy pracownik, dostawca czy gość ma indywidualny dostęp, który możesz cofnąć w dowolnej chwili, a historia wejść pokazuje, kto otworzył i kiedy.",
+          "text": "Każdy pracownik, dostawca czy gość ma indywidualny dostęp, który możesz cofnąć w dowolnej chwili, a historia wejść pokazuje, kto i kiedy otworzył wejście.",
           "tags": [
             "Cofanie w każdej chwili",
             "Historia wejść"
@@ -1253,7 +1253,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Telefon zamiast breloka.",
-          "text": "Nie trzeba rozdawać breloków i identyfikatorów ani potem ich zbierać. Każdy klubowicz wchodzi z telefonem, a gdy karnet się kończy, usuwasz jego dostęp w aplikacji.",
+          "text": "Nie trzeba rozdawać breloków i identyfikatorów ani potem ich zbierać. Każdy klubowicz otwiera wejście telefonem, a gdy karnet się kończy, usuwasz jego dostęp w aplikacji.",
           "tags": [
             "Indywidualny dostęp"
           ]
@@ -1271,7 +1271,7 @@ export default {
         {
           "icon": "history",
           "title": "Wiesz, kto wszedł i kiedy.",
-          "text": "Historia wejść pokazuje, kto otworzył i kiedy, łącznie z odrzuconymi próbami, oraz pomaga w codziennej obsłudze i wyjaśnianiu incydentów.",
+          "text": "Historia wejść pokazuje, kto i kiedy otworzył wejście, łącznie z odrzuconymi próbami, oraz pomaga w codziennej obsłudze i wyjaśnianiu incydentów.",
           "tags": [
             "Kontrola",
             "Obsługa obiektu",
@@ -1280,7 +1280,7 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Wejście z telefonem. Szybko i wygodnie.",
+          "title": "Otwierasz telefonem. Szybko i wygodnie.",
           "text": "Każdy użytkownik sam otwiera wejście w aplikacji, zgodnie z przyznanym mu dostępem.",
           "tags": [
             "Bez czekania"
@@ -1308,11 +1308,11 @@ export default {
         }
       ],
       "seoTitle": "Dostęp do obiektów sportowych i kortów do padla | WIFIGATE",
-      "seoDescription": "WIFIGATE: inteligentna kontrola dostępu do obiektów sportowych, kortów do padla, siłowni i centrów treningowych. Wejście z telefonem, dostęp czasowy lub stały.",
+      "seoDescription": "WIFIGATE: inteligentny dostęp do obiektów sportowych, kortów do padla, siłowni i centrów treningowych. Otwieranie telefonem, dostęp tymczasowy lub stały.",
       "imageAlt": "Zawodniczka padla otwiera telefonem wejście na oświetlony kort",
       "faq": [
         {
-          "question": "Czy można wejść do obiektu z telefonem zamiast breloka lub karty?",
+          "question": "Czy do obiektu można wejść, używając telefonu zamiast breloka lub karty?",
           "answer": "Tak. Każdy klubowicz dostaje indywidualny dostęp w aplikacji WIFIGATE, a telefon łączy się ze sterownikiem bezpośrednio przez Bluetooth i otwiera wejście. Nie trzeba rozdawać ani zbierać breloków czy kart."
         },
         {
@@ -1337,7 +1337,7 @@ export default {
         },
         {
           "question": "Czy trenerzy mogą wysyłać podopiecznym zaproszenia do wejścia?",
-          "answer": "Tak, jeśli administratorzy systemu zezwolili im na zapraszanie gości. Trener wysyła z aplikacji zaproszenie na godziny treningu. Może anulować naraz wszystkie wysłane przez siebie zaproszenia, a administratorzy systemu też mogą je anulować."
+          "answer": "Tak, jeśli administratorzy systemu zezwolili im na zapraszanie gości. Trener wysyła z aplikacji zaproszenie na godziny treningu. Może cofnąć naraz wszystkie wysłane przez siebie zaproszenia, a administratorzy systemu też mogą je cofnąć."
         },
         {
           "question": "Ilu klubowiczów mogę dodać do jednego sterownika?",
@@ -1345,12 +1345,12 @@ export default {
         },
         {
           "question": "Czy obiekt może działać 24/7 bez obsługi przy wejściu?",
-          "answer": "Jeśli chodzi o wejście, tak. Każdy klubowicz dostaje indywidualne zaproszenie użytkownika, bez uprawnienia do zapraszania gości, i otwiera telefonem o każdej porze, na którą nie ustawiono zdarzenia zamykającego wejście. Gdy karnet się kończy, usuwasz klubowicza w aplikacji* i nie ma breloka ani identyfikatora do zwrotu. Jeśli zapisywanie historii jest włączone, zostaje zapisane, kto otworzył i kiedy.",
+          "answer": "Jeśli chodzi o wejście, tak. Każdy klubowicz dostaje indywidualne zaproszenie użytkownika, bez uprawnienia do zapraszania gości, i otwiera wejście telefonem o każdej porze, poza godzinami, w których zaplanowane zdarzenie utrzymuje je zamknięte. Gdy karnet się kończy, usuwasz klubowicza w aplikacji* i nie ma breloka ani identyfikatora do zwrotu. Jeśli zapisywanie historii jest włączone, zostaje zapisane, kto i kiedy otworzył wejście.",
           "note": "* Z WIFIGATE Manager i sterownikiem połączonym z WiFi możesz usuwać klubowiczów także zdalnie, w przeglądarce."
         },
         {
           "question": "Czy mogę sprawdzić, kto otworzył wejście do obiektu, i wyeksportować listę do Excela?",
-          "answer": "Tak, jeśli zapisywanie historii jest włączone (domyślnie jest). Administratorzy systemu widzą, kto otworzył, kiedy i w jaki sposób, łącznie z odrzuconymi próbami, i mogą wyeksportować 1 000 ostatnich wpisów do pliku CSV, który otworzysz w Excelu."
+          "answer": "Tak, jeśli zapisywanie historii jest włączone (domyślnie jest). Administratorzy systemu widzą, kto, kiedy i w jaki sposób otworzył wejście, łącznie z odrzuconymi próbami, i mogą wyeksportować 1 000 ostatnich wpisów do pliku CSV, który otworzysz w Excelu."
         },
         {
           "question": "Czy mogę uniemożliwić klubowiczowi przekazanie dostępu znajomemu?",
@@ -1392,7 +1392,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Indywidualny dostęp. Dla każdego najemcy.",
-          "text": "Każdy najemca wchodzi z własnym telefonem i otwiera tylko ten boks, który przydzielono mu w zaproszeniu. W każdej chwili widzisz, kto ma dostęp do obiektu.",
+          "text": "Każdy najemca wchodzi, używając własnego telefonu, i otwiera tylko ten boks, który przydzielono mu w zaproszeniu. W każdej chwili widzisz, kto ma dostęp do obiektu.",
           "visual": {
             "type": "roster",
             "heading": "Uprawnienia w obiekcie",
@@ -1490,7 +1490,7 @@ export default {
         },
         {
           "question": "Jaki system nadaje się do otwierania skrytek i boksów telefonem?",
-          "answer": "Taki, który daje każdemu najemcy indywidualny dostęp i pozwala go odebrać w dowolnej chwili. W WIFIGATE sterownik montuje się przy bramie, drzwiach lub skrytce, a najemcy otwierają w aplikacji, która łączy się bezpośrednio ze sterownikiem. Aby otwierać w ten sposób skrytkę lub boks, trzeba zamontować w nich zamek elektryczny."
+          "answer": "Taki, który daje każdemu najemcy indywidualny dostęp i pozwala go odebrać w dowolnej chwili. W WIFIGATE sterownik montuje się przy bramie, drzwiach lub skrytce, a najemcy otwierają wejście w aplikacji, która łączy się bezpośrednio ze sterownikiem. Aby otwierać w ten sposób skrytkę lub boks, trzeba zamontować w nich zamek elektryczny."
         },
         {
           "question": "Czy bramę obiektu, drzwi budynku i skrytkę można otwierać w tej samej aplikacji?",

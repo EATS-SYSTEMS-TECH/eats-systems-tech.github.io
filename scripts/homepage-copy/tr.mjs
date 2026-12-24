@@ -18,9 +18,9 @@ const copy = {
   hero: {
     media: {"replay":"Videoyu yeniden oynat","mute":"Videonun sesini kapat","unmute":"Videonun sesini aç","pause":"Videoyu duraklat","play":"Videoyu oynat"},
     textToggle: {"hide":"Metni gizle","show":"Metni göster"},
-    statement: "WIFIGATE; bahçe kapılarını, kapıları, elektrikli kepenkleri, otopark bariyerlerini ve daha fazlasını doğrudan telefonunuzdan açıp yönetmenizi sağlayan akıllı bir kontrol sistemidir.",
+    statement: "WIFIGATE; bahçe kapılarını, giriş kapılarını, elektrikli kepenkleri, otopark bariyerlerini ve daha fazlasını doğrudan telefonunuzdan açıp yönetmenizi sağlayan akıllı bir kontrol sistemidir.",
     titleLines: ["Tek uygulama.", "Tüm girişleriniz."],
-    subtitle: "Evler, binalar, işletmeler ve konaklama tesisleri için akıllı erişim ve kontrol çözümü. Hepsi tek platformda, basit ve zahmetsiz.",
+    subtitle: "Evler, binalar, işletmeler ve konaklama tesisleri için akıllı giriş ve kontrol çözümü. Hepsi tek platformda, basit ve zahmetsiz.",
     primaryCta: "Nasıl çalışır",
     secondaryCta: "Ekibimizle konuşun",
     proofLabel: "Platformun avantajları",
@@ -29,11 +29,11 @@ const copy = {
   platform: {
     eyebrow: "WIFIGATE nedir?",
     title: "Her girişe kolay erişim.",
-    subtitle: "Her girişi doğrudan telefonunuzdan açın: bahçe kapıları, kapılar, otopark bariyerleri, garaj kapıları, elektrikli kepenkler ve daha fazlası. WIFIGATE, WiFi ve Bluetooth'u şifreli iletişimle bir araya getirir; sizin ve misafirlerinizin erişimini tek platformda toplar.",
+    subtitle: "Her girişi doğrudan telefonunuzdan açın: bahçe kapıları, giriş kapıları, otopark bariyerleri, garaj kapıları, elektrikli kepenkler ve daha fazlası. WIFIGATE, WiFi ve Bluetooth'u şifreli iletişimle bir araya getirir; sizin ve misafirlerinizin girişini tek platformda toplar.",
     features: [
       {
         title: "SIM kart ve harici modem gerekmez",
-        text: "Telefonunuz kontrol ünitesine doğrudan bağlanır; bu sayede giriş noktasında SIM karta, internet paketine veya WiFi modeme gerek kalmaz. WiFi bağlantısı gerektiren WIFIGATE Manager bunun dışındadır.",
+        text: "Telefonunuz kontrol ünitesine doğrudan bağlanır; bu sayede giriş noktasında SIM karta, internet paketine veya WiFi modemine gerek kalmaz. WiFi bağlantısı gerektiren WIFIGATE Manager bunun dışındadır.",
       },
       {
         title: "Kararlılık",
@@ -41,7 +41,7 @@ const copy = {
       },
       {
         title: "Hızlı misafir daveti",
-        text: "Tek dokunuşla misafir davet edin. Misafiriniz veya kurye, yol tarifi içeren güvenli bir giriş daveti alır ve beklemeden içeri girer.",
+        text: "Tek dokunuşla misafir davet edin. Misafiriniz veya kuryeniz, yol tarifi içeren güvenli bir giriş daveti alır ve beklemeden içeri girer.",
       },
       {
         title: "Açılış geçmişi",
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Güvenlik ve gizlilik",
-        text: "Cihazla iletişim ve saklanan veriler şifrelenir; böylece mülkünüze erişim ve buna ilişkin bilgiler gizli kalır.",
+        text: "Cihazla iletişim ve saklanan veriler şifrelenir; böylece mülkünüze giriş ve girişle ilgili bilgiler gizli kalır.",
       },
       {
         title: "Abonelik ücreti yok",
-        text: "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur.",
+        text: "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya düzenli platform ücreti yoktur.",
       },
     ],
     subscriptionNote: "* WIFIGATE For Business planları hariç.",
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["Yerelde ya da bulutta.", "Seçim sizin."],
     subtitle: "WIFIGATE yerel olarak, doğrudan uygulamadan ve bulut hizmetleri olmadan çalışır. Abonelik planları, daha fazlasına ihtiyaç duyan işletmelere ek bulut özellikleri sunar.\nİhtiyacınıza göre siz karar verin.",
     audienceLabel: "Kimler için",
-    promise: "Her rezervasyon için otomatik misafir giriş yönetimi.",
+    promise: "Her rezervasyon için otomatik misafir girişi yönetimi.",
     text: "Yetki check-in'de başlar, check-out'ta sona erer.\nKart, anahtar, şifre veya anahtar kutusu gerekmez.",
     audiences: ["Oteller", "Tatil evleri", "Pansiyonlar", "Kiralık park yerleri", "Depolama hizmetleri", "Padel kortları", "Ve daha fazlası…"],
     cta: "WIFIGATE Host'u keşfedin",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE sistemine genel bakış: cihaz, mobil uygulama ve vidalı klemensler, USB Type-C ve 12-24V girişi, Wi-Fi 6, Bluetooth LE ve 433.92MHz alıcı bulunan kontrol kartı. Yanında platform özellikleri: sınırsız misafir daveti, misafir davetleri için otomatik API, SIM kart veya modem gerektirmemesi, kararlılık, hızlı misafir daveti, açılış geçmişi, otomatik açılış, 50'ye kadar görev, dijital kumanda tanıtma, güvenlik ve gizlilik, abonelik ücreti olmaması.",
+    imageAlt: "WIFIGATE sistemine genel bakış: cihaz, mobil uygulama ve vidalı klemensler, USB Type-C ve 12-24V girişi, WiFi 6, Bluetooth LE ve 433.92MHz alıcı bulunan kontrol kartı. Yanında platform özellikleri: sınırsız misafir daveti, misafir davetleri için otomatik API, SIM kart veya modem gerektirmemesi, kararlılık, hızlı misafir daveti, açılış geçmişi, otomatik açılış, 50'ye kadar görev, dijital kumanda tanıtma, güvenlik ve gizlilik, abonelik ücreti olmaması.",
     eyebrow: "Eğitim videoları",
     title: "İlk günden itibaren kolay.",
     subtitle: "Kurulum, günlük kullanım ve gelişmiş ayarlar için anlaşılır anlatımlar.",
@@ -128,18 +128,18 @@ const copy = {
     items: [
       {
         question: "WIFIGATE sistemi nedir?",
-        answer: "WIFIGATE, yetkili kullanıcıların bahçe kapılarını, kapıları, otopark bariyerlerini, garaj kapılarını ve elektrikli kepenkleri telefondan açmasını sağlar. Tüm bu giriş noktalarını tek bir güvenli platformda toplar.",
+        answer: "WIFIGATE, yetkili kullanıcıların bahçe kapılarını, giriş kapılarını, otopark bariyerlerini, garaj kapılarını ve elektrikli kepenkleri telefondan açmasını sağlar. Tüm bu giriş noktalarını tek bir güvenli platformda toplar.",
       },
       {
-        question: "WIFIGATE için SIM kart veya harici WiFi modem gerekir mi?",
-        answer: "Hayır. Telefonunuz kontrol ünitesine doğrudan bağlanır; bu sayede giriş noktasında SIM karta, internet paketine veya WiFi modeme gerek kalmaz. WiFi bağlantısı gerektiren WIFIGATE Manager bunun dışındadır.",
+        question: "WIFIGATE için SIM kart veya harici WiFi modemi gerekir mi?",
+        answer: "Hayır. Telefonunuz kontrol ünitesine doğrudan bağlanır; bu sayede giriş noktasında SIM karta, internet paketine veya WiFi modemine gerek kalmaz. WiFi bağlantısı gerektiren WIFIGATE Manager bunun dışındadır.",
       },
       {
         question: "WIFIGATE aylık abonelik gerektirir mi?",
-        answer: "Hayır. WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya sürekli platform ücreti yoktur. Tek istisna WIFIGATE For Business planlarıdır ve bunlar abonelik gerektirir.",
+        answer: "Hayır. WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik, dönemsel yenileme veya düzenli platform ücreti yoktur. Tek istisna WIFIGATE For Business planlarıdır ve bunlar abonelik gerektirir.",
       },
       {
-        question: "WIFIGATE geçici misafir erişimi sağlayabilir mi?",
+        question: "WIFIGATE ile misafirlere geçici giriş yetkisi verebilir miyim?",
         answer: "Evet. Seçtiğiniz tarih ve saatlerle sınırlı, güvenli bir davet gönderebilirsiniz. Evler, ofisler, oteller, Airbnb evleri ve yönetilen diğer girişler için uygundur.",
       },
     ],
@@ -153,7 +153,7 @@ const copy = {
   },
   contact: {
     eyebrow: "Konuşalım",
-    title: "Her gelişi kolaylaştırın.",
+    title: "Her geliş kolay olsun.",
     subtitle: "Ekibimiz size uygun çözümü bulmanıza yardımcı olabilir.",
     distributorTitle: "Distribütörlük programı",
     distributorText: "Siz pazarı ve müşterileri tanıyorsunuz; ürünü, eğitimi ve desteği biz sağlıyoruz.",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/es.mjs
-// Spanish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/es.mjs
+// Spanish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acceso inteligente a portones, puertas y estacionamientos",
@@ -120,7 +120,7 @@ export default {
       ],
       "seoTitle": "WIFIGATE | Acceso digital para hoteles, Airbnb y resorts",
       "seoDescription": "WIFIGATE permite a hoteles, Airbnb y complejos turísticos dar a cada huésped acceso digital y personal en su teléfono, sin llaves, tarjetas ni cajas de llaves.",
-      "imageAlt": "Huéspedes abren la puerta de una habitación de hotel con el teléfono en un pasillo moderno",
+      "imageAlt": "Unos huéspedes abren la puerta de una habitación de hotel con el teléfono en un pasillo moderno",
       "faq": [
         {
           "question": "¿Cómo abren los huéspedes el portón o la puerta con WIFIGATE?",
@@ -262,8 +262,8 @@ export default {
         }
       ],
       "seoTitle": "Control inteligente de cortinas metálicas para negocios | WIFIGATE",
-      "seoDescription": "Con WIFIGATE controlas desde el teléfono cortinas metálicas de negocios y tiendas: permisos, menos llaves y controles, y menos puntos de acceso expuestos fuera.",
-      "imageAlt": "Dueño de un negocio abre la cortina metálica de su tienda con el teléfono",
+      "seoDescription": "Con WIFIGATE controlas desde el teléfono cortinas metálicas de negocios y tiendas: gestión de permisos, menos llaves y controles y menos accesos expuestos fuera.",
+      "imageAlt": "El dueño de un negocio abre la cortina metálica de su tienda con el teléfono",
       "faq": [
         {
           "question": "¿Cómo abre WIFIGATE una cortina metálica?",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "¿Puedo ver quién abrió la cortina y cuándo?",
-          "answer": "Sí. En el historial de actividad ves quién accionó la cortina y cuándo."
+          "answer": "Sí. En el historial de accesos ves quién accionó la cortina y cuándo."
         },
         {
           "question": "¿Hay que cambiar la cortina o el motor?",
@@ -419,7 +419,7 @@ export default {
       ],
       "seoTitle": "Portones eléctricos y barreras, sin suscripción | WIFIGATE",
       "seoDescription": "Con WIFIGATE abres portones y barreras con el teléfono: Auto Open, eventos programados, permisos y tus controles remotos. Sin cuota mensual ni cobros automáticos.",
-      "imageAlt": "Conductor abre una barrera de estacionamiento y un portón eléctrico con el teléfono",
+      "imageAlt": "Un conductor abre una barrera de estacionamiento y un portón eléctrico con el teléfono",
       "faq": [
         {
           "question": "¿El portón necesita conexión WiFi o una tarjeta SIM?",
@@ -573,7 +573,7 @@ export default {
       ],
       "seoTitle": "Apertura inteligente de garajes y estacionamientos | WIFIGATE",
       "seoDescription": "Con WIFIGATE abres garajes y estacionamientos privados con el teléfono: menos controles remotos, permisos temporales y una gestión de accesos más cómoda y privada.",
-      "imageAlt": "Hombre abre la puerta de un garaje privado con el teléfono en una casa moderna",
+      "imageAlt": "Un hombre abre la puerta de un garaje privado con el teléfono en una casa moderna",
       "faq": [
         {
           "question": "¿Cómo abro la puerta del garaje con el teléfono?",
@@ -711,7 +711,7 @@ export default {
       ],
       "seoTitle": "Acceso inteligente para casas, sin código compartido | WIFIGATE",
       "seoDescription": "Con WIFIGATE gestionas el acceso a tu casa con el teléfono, das permisos temporales a invitados y repartidores, y dependes menos de teclados, llaves y controles.",
-      "imageAlt": "Mujer abre el portón de entrada de una casa particular con el teléfono en lugar de usar un teclado numérico",
+      "imageAlt": "Una mujer abre el portón de entrada de una casa particular con el teléfono en lugar de usar un teclado numérico",
       "faq": [
         {
           "question": "Ya tengo un intercomunicador. ¿Hay que quitarlo?",
@@ -854,7 +854,7 @@ export default {
       ],
       "seoTitle": "Control de acceso para edificios residenciales | WIFIGATE",
       "seoDescription": "WIFIGATE: acceso inteligente a edificios residenciales con el teléfono, permisos temporales para invitados, menos uso de teclados numéricos y más transparencia.",
-      "imageAlt": "Residente abre la entrada de un edificio residencial con el teléfono",
+      "imageAlt": "Una residente abre la entrada de un edificio residencial con el teléfono",
       "faq": [
         {
           "question": "¿Cómo entran los residentes al edificio con WIFIGATE?",
@@ -1013,7 +1013,7 @@ export default {
       ],
       "seoTitle": "Control de acceso para edificios de oficinas | WIFIGATE",
       "seoDescription": "Con WIFIGATE, los edificios de oficinas gestionan con el teléfono la entrada de empleados, visitantes y proveedores, con permisos temporales y permanentes.",
-      "imageAlt": "Empleada abre una puerta de vidrio en una oficina moderna con el teléfono",
+      "imageAlt": "Una empleada abre una puerta de vidrio en una oficina moderna con el teléfono",
       "faq": [
         {
           "question": "¿Cómo reciben los empleados acceso a la oficina?",
@@ -1171,11 +1171,11 @@ export default {
       ],
       "seoTitle": "Puertas y cerraduras magnéticas para negocios | WIFIGATE",
       "seoDescription": "WIFIGATE abre puertas de entrada y cerraduras magnéticas de negocios: permisos desde el teléfono, acceso temporal y menos dependencia de teclados y llaves.",
-      "imageAlt": "Clienta abre la puerta de entrada de un pequeño negocio con el teléfono",
+      "imageAlt": "Una clienta abre la puerta de entrada de un pequeño negocio con el teléfono",
       "faq": [
         {
           "question": "¿Qué pasa en una puerta con cerradura magnética cuando toco «Abrir» en el teléfono?",
-          "answer": "En una puerta manual compatible, la orden del teléfono libera la cerradura magnética. Después abres la puerta con la mano, como siempre."
+          "answer": "En una puerta manual compatible, el comando enviado desde el teléfono libera la cerradura magnética. Después abres la puerta con la mano, como siempre."
         },
         {
           "question": "¿Qué diferencia hay entre una cerradura magnética y un cerradero eléctrico en el marco de la puerta?",
@@ -1271,7 +1271,7 @@ export default {
         {
           "icon": "history",
           "title": "Saber quién entra y cuándo.",
-          "text": "El historial de accesos muestra quién abrió y cuándo, incluidos los intentos rechazados, y ayuda en la operación diaria y a la hora de aclarar incidentes.",
+          "text": "El historial de accesos muestra quién abrió y cuándo, incluidos los intentos denegados, y ayuda en la operación diaria y a la hora de aclarar incidentes.",
           "tags": [
             "Supervisión",
             "Operaciones",
@@ -1309,7 +1309,7 @@ export default {
       ],
       "seoTitle": "Control de acceso para centros deportivos y pádel | WIFIGATE",
       "seoDescription": "WIFIGATE: acceso inteligente a instalaciones deportivas, pistas de pádel, gimnasios y centros de entrenamiento, con el teléfono y permisos temporales o fijos.",
-      "imageAlt": "Jugadora de pádel abre con el teléfono la entrada de una pista deportiva iluminada",
+      "imageAlt": "Una jugadora de pádel abre con el teléfono la entrada de una pista deportiva iluminada",
       "faq": [
         {
           "question": "¿Se puede entrar al recinto con el teléfono en lugar de un llavero electrónico o una tarjeta?",
@@ -1337,7 +1337,7 @@ export default {
         },
         {
           "question": "¿Los entrenadores pueden enviar invitaciones de acceso a sus alumnos?",
-          "answer": "Sí, si los administradores del sistema les dieron permiso para invitar. El entrenador envía desde la aplicación una invitación para las horas del entrenamiento. Puede cancelar de una sola vez todas las invitaciones que envió, y los administradores del sistema también pueden cancelarlas."
+          "answer": "Sí, si los administradores del sistema les dieron permiso para invitar. El entrenador envía desde la aplicación una invitación para las horas del entrenamiento. Puede anular de una vez todas las invitaciones que envió, y los administradores del sistema también pueden anularlas."
         },
         {
           "question": "¿Cuántos socios se pueden añadir a un controlador?",
@@ -1350,7 +1350,7 @@ export default {
         },
         {
           "question": "¿Puedo ver quién abrió la entrada del recinto y exportar la lista a Excel?",
-          "answer": "Sí, si el historial está activado (lo está de forma predeterminada). Los administradores del sistema ven quién abrió, cuándo y cómo, incluidos los intentos rechazados, y pueden exportar los últimos 1,000 registros a un archivo CSV que se abre en Excel."
+          "answer": "Sí, si el historial está activado (lo está de forma predeterminada). Los administradores del sistema ven quién abrió, cuándo y cómo, incluidos los intentos denegados, y pueden exportar los últimos 1 000 registros a un archivo CSV que se abre en Excel."
         },
         {
           "question": "¿Se puede evitar que un socio le pase su acceso a un amigo?",
@@ -1482,7 +1482,7 @@ export default {
       ],
       "seoTitle": "Control de acceso para trasteros y casilleros | WIFIGATE",
       "seoDescription": "Con WIFIGATE, cada cliente abre con su teléfono el portón, las puertas y su casillero. Todo queda registrado y quitas el acceso en la app al acabar el alquiler.",
-      "imageAlt": "Mujer abre con el teléfono la puerta de un centro de almacenamiento con casilleros y trasteros",
+      "imageAlt": "Una mujer abre con el teléfono la puerta de un centro de almacenamiento con casilleros y trasteros",
       "faq": [
         {
           "question": "¿Cómo se gestiona el acceso de los clientes a los trasteros en alquiler sin repartir llaves?",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "¿Cómo sé quién entró a los trasteros y cuándo?",
-          "answer": "Con el historial de accesos de la aplicación. Cada apertura se guarda con el nombre del usuario y la hora, incluidos los intentos rechazados, y los administradores del sistema pueden exportar los últimos 1,000 registros a un archivo CSV que se abre en Excel. El historial está activado de forma predeterminada, y el administrador puede desactivarlo según las normas del lugar."
+          "answer": "Con el historial de accesos de la aplicación. Cada apertura se guarda con el nombre del usuario y la hora, incluidos los intentos denegados, y los administradores del sistema pueden exportar los últimos 1 000 registros a un archivo CSV que se abre en Excel. El historial está activado de forma predeterminada, y el administrador puede desactivarlo según las normas del lugar."
         },
         {
           "question": "¿El control de acceso inteligente para trasteros requiere una suscripción mensual?",

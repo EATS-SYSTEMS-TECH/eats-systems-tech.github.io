@@ -3,7 +3,7 @@
 const labels = {
   en: [
     "Shipping details", "Contact details", "First name", "Last name", "Phone number", "Email",
-    "Shipping address", "Country", "City or town", "Street and house number", "Apartment, floor or entrance", "State or region", "Postal code", "Delivery notes", "optional",
+    "Shipping address", "Country", "City or town", "Street and house number", "Apartment, floor, or entrance", "State or region", "Postal code", "Delivery notes", "optional",
     "Confirm order and continue to WhatsApp", "Your shipping details will be saved with the order. Only the product list and order number will be sent to WhatsApp.", "We couldn't confirm your order. Please try again.",
   ],
   he: [
@@ -38,7 +38,7 @@ const labels = {
   ],
   it: [
     "Dati di spedizione", "Dati di contatto", "Nome", "Cognome", "Numero di telefono", "Email",
-    "Indirizzo di spedizione", "Paese", "Città o località", "Via e numero civico", "Interno, piano o ingresso", "Provincia o regione", "CAP", "Note per la consegna", "facoltativo",
+    "Indirizzo di spedizione", "Paese", "Città o località", "Via e numero civico", "Interno, piano o scala", "Provincia o regione", "CAP", "Note per la consegna", "facoltativo",
     "Conferma l’ordine e continua su WhatsApp", "I dati di spedizione vengono salvati con l’ordine. A WhatsApp vengono inviati solo l’elenco dei prodotti e il numero d’ordine.", "Non siamo riusciti a confermare l’ordine. Riprova.",
   ],
   pt: [
@@ -78,7 +78,7 @@ const labels = {
   ],
   tr: [
     "Teslimat bilgileri", "İletişim bilgileri", "Ad", "Soyad", "Telefon numarası", "E-posta",
-    "Teslimat adresi", "Ülke", "Şehir veya ilçe", "Sokak ve bina numarası", "Daire, kat veya giriş", "İl veya bölge", "Posta kodu", "Teslimat notları", "isteğe bağlı",
+    "Teslimat adresi", "Ülke", "İlçe veya şehir", "Sokak ve bina numarası", "Daire, kat veya giriş", "İl veya bölge", "Posta kodu", "Teslimat notları", "isteğe bağlı",
     "Siparişi onayla ve WhatsApp'a geç", "Teslimat bilgileriniz siparişle birlikte kaydedilir. WhatsApp'a yalnızca ürün listesi ve sipariş numarası aktarılır.", "Siparişiniz onaylanamadı. Lütfen tekrar deneyin.",
   ],
   hi: [
@@ -94,12 +94,12 @@ const labels = {
   mr: [
     "डिलिव्हरीची माहिती", "संपर्क माहिती", "नाव", "आडनाव", "फोन नंबर", "ईमेल",
     "डिलिव्हरीचा पत्ता", "देश", "शहर किंवा गाव", "रस्ता आणि घर क्रमांक", "फ्लॅट, मजला किंवा विंग", "राज्य किंवा प्रदेश", "पिन कोड", "डिलिव्हरीसाठी सूचना", "ऐच्छिक",
-    "ऑर्डर निश्चित करा आणि WhatsApp वर जा", "डिलिव्हरीची माहिती ऑर्डरसोबत सेव्ह केली जाईल. WhatsApp वर फक्त उत्पादनांची यादी आणि ऑर्डर क्रमांक पाठवला जाईल.", "ऑर्डर निश्चित करता आली नाही. पुन्हा प्रयत्न करा.",
+    "ऑर्डर निश्चित करा आणि WhatsApp वर जा", "डिलिव्हरीची माहिती ऑर्डरसोबत जतन केली जाईल. WhatsApp वर फक्त उत्पादनांची यादी आणि ऑर्डर क्रमांक पाठवला जाईल.", "ऑर्डर निश्चित करता आली नाही. पुन्हा प्रयत्न करा.",
   ],
   te: [
     "డెలివరీ వివరాలు", "సంప్రదింపు వివరాలు", "పేరు", "ఇంటి పేరు", "ఫోన్ నంబర్", "ఇమెయిల్",
     "డెలివరీ చిరునామా", "దేశం", "నగరం లేదా ఊరు", "వీధి, ఇంటి నంబర్", "ఫ్లాట్, అంతస్తు లేదా ప్రవేశ ద్వారం", "రాష్ట్రం లేదా ప్రాంతం", "పిన్ కోడ్", "డెలివరీ సూచనలు", "తప్పనిసరి కాదు",
-    "ఆర్డర్‌ను నిర్ధారించి WhatsAppకి వెళ్లండి", "డెలివరీ వివరాలు ఆర్డర్‌తో పాటు సేవ్ అవుతాయి. WhatsAppకి ఉత్పత్తుల జాబితా, ఆర్డర్ నంబర్ మాత్రమే వెళ్తాయి.", "మీ ఆర్డర్‌ను నిర్ధారించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+    "ఆర్డర్‌ను నిర్ధారించి WhatsAppకు వెళ్లండి", "డెలివరీ వివరాలు ఆర్డర్‌తో పాటు సేవ్ అవుతాయి. WhatsAppకు ఉత్పత్తుల జాబితా, ఆర్డర్ నంబర్ మాత్రమే వెళ్తాయి.", "మీ ఆర్డర్‌ను నిర్ధారించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
   ],
   "zh-Hans": [
     "配送信息", "联系方式", "名", "姓", "电话号码", "电子邮箱",

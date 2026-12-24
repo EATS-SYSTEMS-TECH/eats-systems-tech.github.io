@@ -6,7 +6,7 @@ export default {
     "label": "Šabatový časovač pre elektrickú bránu",
     "aboutName": "Šabatový časovač",
     "mentionsName": "Šabat",
-    "eyebrow": "Naplánované udalosti WIFIGATE",
+    "eyebrow": "Plánované udalosti WIFIGATE",
     "title": "Šabatový časovač pre elektrickú bránu: cez šabat bez jediného dotyku",
     "heroLead": "V aplikácii vopred nastavíte, kedy má brána zostať otvorená, napríklad od času pred začiatkom šabatu až do času po jeho skončení, a harmonogram sa potom každý týždeň opakuje sám. Počas samotného šabatu nikto nemusí stláčať ovládač, otvárať aplikáciu ani sa dotýkať tlačidla.",
     "highlights": [
@@ -204,7 +204,7 @@ export default {
         "answer": "Čas aj prechod na letný alebo zimný čas preberá zariadenie z telefónov, ktoré sa k nemu pripájajú. Kým sa po zmene nepripojí aspoň jeden telefón, udalosti môžu prebehnúť o hodinu skôr alebo neskôr. V Izraeli sa letný čas začína v piatok skoro ráno, preto je dobré, aby v ten deň niekto pred šabatom otvoril bránu z aplikácie."
       },
       {
-        "question": "Dá sa počas naplánovanej udalosti otvoriť brána z aplikácie?",
+        "question": "Dá sa počas plánovanej udalosti otvoriť brána z aplikácie?",
         "answer": "Nie. Počas udalosti sa príkazy na otvorenie z aplikácie odmietajú a brána zostáva v nastavenom stave. Servisné tlačidlo na zariadení má pred udalosťou prednosť, napríklad v núdzovej situácii. Mimo udalostí funguje brána ako zvyčajne."
       },
       {
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Koľko to stojí? Platí sa mesačný poplatok?",
-        "answer": "Za zariadenie WIFIGATE zaplatíte raz, bez mesačného predplatného a bez trvalého príkazu, a naplánované udalosti sú v cene. Ak chcete cenovú ponuku, napíšte nám na WhatsApp."
+        "answer": "Za zariadenie WIFIGATE zaplatíte raz, bez mesačného predplatného a bez trvalého príkazu, a plánované udalosti sú v cene. Ak chcete cenovú ponuku, napíšte nám na WhatsApp."
       }
     ]
   }

@@ -8,7 +8,7 @@ export default {
     "mentionsName": "Shabbat",
     "eyebrow": "Eventi programmati di WIFIGATE",
     "title": "Timer di Shabbat per cancello elettrico: durante lo Shabbat non tocchi nulla",
-    "heroLead": "Imposti in anticipo nell'app quando il cancello resta aperto, per esempio da prima dell'inizio dello Shabbat fino a dopo la sua fine, e la programmazione si ripete da sola ogni settimana. Durante lo Shabbat nessuno deve usare un telecomando, aprire un'app o toccare un pulsante.",
+    "heroLead": "Imposti in anticipo nell’app quando il cancello resta aperto, per esempio da prima dell’inizio dello Shabbat fino a dopo la sua fine, e la programmazione si ripete da sola ogni settimana. Durante lo Shabbat nessuno deve usare un telecomando, aprire un’app o toccare un pulsante.",
     "highlights": [
       {
         "icon": "clock",
@@ -27,16 +27,16 @@ export default {
       }
     ],
     "intro": {
-      "title": "Che cos'è un timer di Shabbat per cancello elettrico?",
-      "text": "Un timer di Shabbat per cancello elettrico è una programmazione che tiene il cancello aperto, o chiuso, in orari fissi durante lo Shabbat e le festività, così si può entrare e uscire senza che nessuno lo azioni. In WIFIGATE la programmazione è integrata nel dispositivo collegato alla centralina del cancello esistente: imposti in anticipo nell'app fino a 50 eventi, a intervalli di 10 minuti, e il dispositivo li esegue da solo, senza internet al cancello e senza abbonamento mensile. Non c'è un interruttore separato per la «modalità Shabbat»: il timer si imposta nella schermata «Eventi programmati» dell'app."
+      "title": "Che cos’è un timer di Shabbat per cancello elettrico?",
+      "text": "Un timer di Shabbat per cancello elettrico è una programmazione che tiene il cancello aperto, o chiuso, in orari fissi durante lo Shabbat e le festività, così si può entrare e uscire senza che nessuno lo azioni. In WIFIGATE la programmazione è integrata nel dispositivo collegato alla centralina del cancello esistente: imposti in anticipo nell’app fino a 50 eventi, a intervalli di 10 minuti, e il dispositivo li esegue da solo, senza internet al cancello e senza abbonamento mensile. Non c’è un interruttore separato per la «modalità Shabbat»: il timer si imposta nella schermata «Eventi programmati» dell’app."
     },
     "steps": {
       "title": "Come impostare un timer di Shabbat per cancello elettrico",
       "items": [
-        "Vicino al cancello, l'amministratore del sistema apre nell'app la schermata «Eventi programmati» e sceglie il venerdì.",
-        "Scegli il verde, «Cancello aperto», segna un evento dall'orario di apertura fino a mezzanotte (24:00) e salva.",
+        "Vicino al cancello, l’amministratore del sistema apre nell’app la schermata «Eventi programmati» e sceglie il venerdì.",
+        "Scegli il verde, «Cancello aperto», segna un evento dall’orario di apertura fino a mezzanotte (24:00) e salva.",
         "Scegli il sabato e di nuovo il verde, segna un evento dalle 00:00 fino a dopo la fine dello Shabbat e salva. I due eventi si uniscono a mezzanotte, quindi il cancello resta aperto senza interruzioni, e si ripetono da soli ogni settimana.",
-        "Per una festività aggiungi due eventi singoli, fino a 90 giorni prima: alla vigilia dall'orario di apertura fino a mezzanotte, e nel giorno della festività dalle 00:00 fino a dopo il suo termine."
+        "Per una festività aggiungi due eventi singoli, fino a 90 giorni prima: alla vigilia dall’orario di apertura fino a mezzanotte, e nel giorno della festività dalle 00:00 fino a dopo il suo termine."
       ],
       "note": "Gli orari si impostano a intervalli di 10 minuti. Se da te lo Shabbat finisce dopo mezzanotte, aggiungi anche un evento la domenica dalle 00:00."
     },
@@ -88,7 +88,7 @@ export default {
       },
       {
         "icon": "clock",
-        "title": "Cambi gli orari dall'app. Senza tecnico.",
+        "title": "Cambi gli orari dall’app. Senza tecnico.",
         "text": "Quando cambia la stagione, aggiorni gli orari nella schermata «Eventi programmati» e salvi.",
         "tags": [
           "Amministratore",
@@ -161,10 +161,10 @@ export default {
         },
         {
           "label": "Modifica degli orari",
-          "value": "Dall'app, vicino al cancello, senza tecnico"
+          "value": "Dall’app, vicino al cancello, senza tecnico"
         },
         {
-          "label": "Dopo un'interruzione di corrente",
+          "label": "Dopo un’interruzione di corrente",
           "value": "La programmazione resta salvata, e gli eventi tornano a funzionare quando un telefono qualsiasi si collega al cancello"
         },
         {
@@ -176,12 +176,12 @@ export default {
     "updatedLabel": "Ultimo aggiornamento: {date}",
     "faqTitle": "Domande frequenti sul timer di Shabbat per cancello elettrico",
     "seoTitle": "Timer di Shabbat per cancello elettrico e sbarra | WIFIGATE",
-    "seoDescription": "Timer di Shabbat per cancelli e sbarre: imposta nell'app gli orari di Shabbat e feste e il cancello resta aperto senza toccare nulla. Né SIM né canone mensile.",
-    "imageAlt": "Cancello elettrico e sbarra del parcheggio all'ingresso di un complesso residenziale prima del tramonto",
+    "seoDescription": "Timer di Shabbat per cancelli e sbarre: imposta nell’app gli orari di Shabbat e feste e il cancello resta aperto senza toccare nulla. Né SIM né canone mensile.",
+    "imageAlt": "Cancello elettrico e sbarra del parcheggio all’ingresso di un complesso residenziale prima del tramonto",
     "faq": [
       {
         "question": "Di Shabbat bisogna toccare il telefono, il telecomando o un pulsante?",
-        "answer": "No. La programmazione è salvata nel dispositivo del cancello e funziona da lì, quindi di Shabbat nessuno deve aprire un'app, usare un telecomando o toccare un pulsante. Cosa succede in caso di interruzione di corrente è spiegato in una domanda a parte, più avanti."
+        "answer": "No. La programmazione è salvata nel dispositivo del cancello e funziona da lì, quindi di Shabbat nessuno deve aprire un’app, usare un telecomando o toccare un pulsante. Cosa succede in caso di interruzione di corrente è spiegato in una domanda a parte, più avanti."
       },
       {
         "question": "È permesso usare un timer di Shabbat per cancello elettrico?",
@@ -189,23 +189,23 @@ export default {
       },
       {
         "question": "Si può programmare il cancello anche per le festività?",
-        "answer": "Sì. Le festività iniziano la sera, come lo Shabbat, quindi aggiungi, fino a 90 giorni prima, un evento singolo alla vigilia fino a mezzanotte e un evento singolo nel giorno della festività da mezzanotte. Ognuno di questi eventi funziona solo nella sua data, e i due si uniscono a mezzanotte, così il cancello resta aperto senza interruzioni. Una festività a ridosso dello Shabbat si programma allo stesso modo, giorno per giorno. Un evento singolo non può sovrapporsi all'evento settimanale dello stesso giorno, quindi copre solo le ore che l'evento settimanale non copre."
+        "answer": "Sì. Le festività iniziano la sera, come lo Shabbat, quindi aggiungi, fino a 90 giorni prima, un evento singolo alla vigilia fino a mezzanotte e un evento singolo nel giorno della festività da mezzanotte. Ognuno di questi eventi funziona solo nella sua data, e i due si uniscono a mezzanotte, così il cancello resta aperto senza interruzioni. Una festività a ridosso dello Shabbat si programma allo stesso modo, giorno per giorno. Un evento singolo non può sovrapporsi all’evento settimanale dello stesso giorno, quindi copre solo le ore che l’evento settimanale non copre."
       },
       {
         "question": "Il cancello si aggiorna da solo agli orari di inizio dello Shabbat?",
-        "answer": "No. WIFIGATE non calcola gli orari dell'accensione delle candele e della fine dello Shabbat: gli orari che imposti restano uguali ogni settimana finché non li cambi. A Gerusalemme, per esempio, l'accensione delle candele va dalle 16:00 circa in inverno alle 19:10 circa in estate, quindi conviene aggiornare gli orari al cambio di stagione, oppure impostare fin dall'inizio una fascia ampia che vada bene tutto l'anno."
+        "answer": "No. WIFIGATE non calcola gli orari dell’accensione delle candele e della fine dello Shabbat: gli orari che imposti restano uguali ogni settimana finché non li cambi. A Gerusalemme, per esempio, l’accensione delle candele va dalle 16:00 circa in inverno alle 19:10 circa in estate, quindi conviene aggiornare gli orari al cambio di stagione, oppure impostare fin dall’inizio una fascia ampia che vada bene tutto l’anno."
       },
       {
         "question": "Cosa succede in caso di interruzione di corrente?",
-        "answer": "La programmazione è salvata nel dispositivo e non si cancella. Il dispositivo non ha una batteria per l'orologio, quindi quando torna la corrente gli eventi non funzionano finché un telefono qualsiasi non si collega al cancello con l'app e imposta l'ora. Fino ad allora il cancello funziona come sempre e non viene tenuto aperto, anche se la corrente è mancata durante lo Shabbat. Se c'è stata un'interruzione di corrente prima dello Shabbat, è bene che qualcuno si colleghi al cancello prima che inizi."
+        "answer": "La programmazione è salvata nel dispositivo e non si cancella. Il dispositivo non ha una batteria per l’orologio, quindi quando torna la corrente gli eventi non funzionano finché un telefono qualsiasi non si collega al cancello con l’app e imposta l’ora. Fino ad allora il cancello funziona come sempre e non viene tenuto aperto, anche se la corrente è mancata durante lo Shabbat. Se c’è stata un’interruzione di corrente prima dello Shabbat, è bene che qualcuno si colleghi al cancello prima che inizi."
       },
       {
-        "question": "Cosa succede con il passaggio all'ora legale o all'ora solare?",
-        "answer": "Il dispositivo riceve l'ora, compreso il passaggio all'ora legale o all'ora solare, dai telefoni che si collegano. Finché un telefono non si collega dopo il cambio, gli eventi possono attivarsi un'ora prima o un'ora dopo. In Israele il passaggio all'ora legale avviene di venerdì, nelle prime ore del mattino, quindi quel giorno è bene che qualcuno apra il cancello dall'app prima dello Shabbat."
+        "question": "Cosa succede con il passaggio all’ora legale o all’ora solare?",
+        "answer": "Il dispositivo riceve l’ora, compreso il passaggio all’ora legale o all’ora solare, dai telefoni che si collegano. Finché un telefono non si collega dopo il cambio, gli eventi possono attivarsi un’ora prima o un’ora dopo. In Israele il passaggio all’ora legale avviene di venerdì, nelle prime ore del mattino, quindi quel giorno è bene che qualcuno apra il cancello dall’app prima dello Shabbat."
       },
       {
-        "question": "Si può aprire il cancello dall'app durante un evento programmato?",
-        "answer": "No. Durante un evento, i comandi di apertura dall'app vengono rifiutati e il cancello resta nello stato impostato. Il pulsante del tecnico sul dispositivo ha la precedenza sull'evento, per esempio in caso di emergenza. Fuori dagli eventi il cancello funziona come sempre."
+        "question": "Si può aprire il cancello dall’app durante un evento programmato?",
+        "answer": "No. Durante un evento, i comandi di apertura dall’app vengono rifiutati e il cancello resta nello stato impostato. Il pulsante del tecnico sul dispositivo ha la precedenza sull’evento, per esempio in caso di emergenza. Fuori dagli eventi il cancello funziona come sempre."
       },
       {
         "question": "Si può anche bloccare il cancello in orari fissi, per esempio di notte?",
@@ -221,10 +221,10 @@ export default {
       },
       {
         "question": "A chi serve un timer di Shabbat per il cancello?",
-        "answer": "A condomini e amministratori di condominio, a società di gestione, a quartieri e comunità residenziali con un cancello elettrico o una sbarra del parcheggio, a sinagoghe e istituzioni, e a qualsiasi struttura in cui il cancello debba restare aperto di Shabbat e nelle festività. In un condominio è bene concordare gli orari con i residenti o con l'amministratore."
+        "answer": "A condomini e amministratori di condominio, a società di gestione, a quartieri e comunità residenziali con un cancello elettrico o una sbarra del parcheggio, a sinagoghe e istituzioni, e a qualsiasi struttura in cui il cancello debba restare aperto di Shabbat e nelle festività. In un condominio è bene concordare gli orari con i residenti o con l’amministratore."
       },
       {
-        "question": "Quanto costa? C'è un costo mensile?",
+        "question": "Quanto costa? C’è un costo mensile?",
         "answer": "Paghi una sola volta il dispositivo WIFIGATE, senza abbonamento mensile né addebiti ricorrenti, e gli eventi programmati sono inclusi. Per un preventivo, mandaci un messaggio su WhatsApp."
       }
     ]

@@ -24,7 +24,7 @@ const copy = {
     primaryCta: "Cách hoạt động",
     secondaryCta: "Trao đổi với đội ngũ WIFIGATE",
     proofLabel: "Lợi ích của nền tảng",
-    proof: ["Riêng tư tuyệt đối", "Dễ sử dụng", "Gửi chỉ dẫn đường đi bằng một chạm", "Quyền ra vào có thời hạn cho khách"],
+    proof: ["Hoàn toàn riêng tư", "Dễ sử dụng", "Gửi chỉ dẫn đường đi bằng một chạm", "Quyền ra vào có thời hạn cho khách"],
   },
   platform: {
     eyebrow: "WIFIGATE là gì?",
@@ -90,7 +90,7 @@ const copy = {
     audienceLabel: "Dành cho",
     promise: "Tự động quản lý quyền ra vào của khách cho mọi lượt đặt phòng.",
     text: "Quyền ra vào có hiệu lực khi nhận phòng và hết hạn khi trả phòng.\nKhông thẻ, không chìa khóa, không mã và không hộp đựng chìa khóa.",
-    audiences: ["Khách sạn", "Căn hộ nghỉ dưỡng", "Nhà khách", "Chỗ đỗ xe cho thuê", "Kho chứa đồ cho thuê", "Sân padel", "Và nhiều hơn nữa…"],
+    audiences: ["Khách sạn", "Căn hộ nghỉ dưỡng", "Nhà khách", "Chỗ đỗ xe cho thuê", "Dịch vụ kho chứa đồ", "Sân padel", "Và nhiều hơn nữa…"],
     cta: "Khám phá WIFIGATE Host",
     imageAlt: "Khách dùng điện thoại để vào nơi lưu trú",
     manager: {
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Tổng quan hệ thống WIFIGATE: thiết bị, ứng dụng di động và bo mạch điều khiển với các cầu đấu dây bắt vít, cổng USB Type-C và đầu vào 12-24V, Wi-Fi 6, Bluetooth LE cùng bộ thu 433.92MHz, bên cạnh các tính năng của nền tảng: lời mời khách không giới hạn, API tự động cho lời mời khách, không cần SIM hay router, ổn định, mời khách nhanh chóng, lịch sử mở cửa, Tự động mở, tối đa 50 sự kiện, học lệnh remote kỹ thuật số, bảo mật và quyền riêng tư, không mất phí thuê bao.",
+    imageAlt: "Tổng quan hệ thống WIFIGATE: thiết bị, ứng dụng di động và bo mạch điều khiển với các cầu đấu dây bắt vít, cổng USB Type-C và đầu vào 12-24V, WiFi 6, Bluetooth LE cùng bộ thu 433.92MHz, bên cạnh các tính năng của nền tảng: lời mời khách không giới hạn, API tự động cho lời mời khách, không cần SIM hay router, ổn định, mời khách nhanh chóng, lịch sử mở cửa, Tự động mở, tối đa 50 sự kiện, học lệnh remote kỹ thuật số, bảo mật và quyền riêng tư, không mất phí thuê bao.",
     eyebrow: "Video hướng dẫn",
     title: "Đơn giản ngay từ ngày đầu tiên.",
     subtitle: "Hướng dẫn rõ ràng về lắp đặt, sử dụng hằng ngày và cài đặt nâng cao.",
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Vì sao chọn WIFIGATE",
     title: "Đưa kinh nghiệm IoT toàn cầu\nđến từng lối vào.",
     description: "Đội ngũ của chúng tôi có nhiều kinh nghiệm phát triển và triển khai hệ thống IoT trên khắp thế giới. Chúng tôi vận dụng kiến thức đó để WIFIGATE luôn bảo mật, đáng tin cậy và dễ lắp đặt, quản lý cũng như sử dụng.",
-    points: ["Cửa", "Cổng", "Barie bãi xe", "Cổng trượt tự đỡ", "Khóa điện từ", "Cửa cuốn điện", "Đèn chiếu sáng", "Máy bơm"],
+    points: ["Cửa", "Cổng", "Barie bãi xe", "Cổng lùa tự treo", "Khóa từ", "Cửa cuốn điện", "Đèn chiếu sáng", "Máy bơm"],
     pointsNote: "Và nhiều thiết bị khác, tùy theo nhu cầu điều khiển của bạn.",
   },
   contact: {

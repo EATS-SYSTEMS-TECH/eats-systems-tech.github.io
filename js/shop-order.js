@@ -8,7 +8,7 @@ import { STOCK_EVENT, canRecordShipping, fetchAvailability, isSoldOut, maxQuanti
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
 const loadCheckout = () => import("./shop-checkout.js?v=20261221order1");
-const loadShipping = () => import("./shop-shipping.js?v=20261224copy2");
+const loadShipping = () => import("./shop-shipping.js?v=20261224copy3");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 // js/site-cart.js runs after this module (the builder appends it to the

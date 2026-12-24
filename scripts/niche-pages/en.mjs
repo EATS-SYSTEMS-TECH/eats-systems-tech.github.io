@@ -1,10 +1,10 @@
-// scripts/niche-pages/en.mjs
-// English: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/en.mjs
+// English: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart Access Control for Gates, Doors, and Parking",
-    "seoDescription": "WIFIGATE is a smart access control system for opening gates, doors, parking, shutters, and garages by phone. Secure, encrypted, convenient, no monthly subscription.",
+    "seoDescription": "WIFIGATE is smart access control for gates, doors, parking, shutters, and garages, right from your phone. Secure, encrypted, convenient, no monthly subscription.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, smart access control, open gate from phone, electric gate, access control, no monthly subscription"
   },
   "where": {
@@ -92,8 +92,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Who opened and when. Full transparency.",
-          "text": "The access history shows who opened and when: guests, staff, and suppliers.",
+          "title": "Who got in and when. Full transparency.",
+          "text": "The access history shows who opened the entrance and when: guests, staff, and suppliers.",
           "tags": [
             "Recent entries"
           ]
@@ -101,7 +101,7 @@ export default {
         {
           "icon": "door-open",
           "title": "A smooth arrival. No waiting for anyone.",
-          "text": "Guests open the gate, door, or parking themselves from the WIFIGATE app, even when they arrive late at night.",
+          "text": "Guests open the gate, door, or parking entrance themselves from the WIFIGATE app, even when they arrive late at night.",
           "tags": [
             "Gate",
             "Door",
@@ -119,12 +119,12 @@ export default {
         }
       ],
       "seoTitle": "WIFIGATE | Digital Guest Access for Hotels, Airbnb & Resorts",
-      "seoDescription": "WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no physical keys, magnetic cards, or lockboxes.",
+      "seoDescription": "WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no physical keys, key cards, or lockboxes.",
       "imageAlt": "Guests opening a hotel room door with a phone in a modern hallway",
       "faq": [
         {
           "question": "How do guests open the gate or door with WIFIGATE?",
-          "answer": "Each guest gets a time-limited invitation on their phone and opens the gate, door, or parking from the WIFIGATE app. Access starts at check-in and ends automatically at checkout, with no keys, cards, or codes to hand over."
+          "answer": "Each guest gets a time-limited invitation on their phone and opens the gate, door, or parking entrance from the WIFIGATE app. Access starts at check-in and ends automatically at checkout, with no keys, cards, or codes to hand over."
         },
         {
           "question": "How do I send a guest their access?",
@@ -132,11 +132,11 @@ export default {
         },
         {
           "question": "Can housekeeping and maintenance staff get their own access?",
-          "answer": "Yes. Staff, housekeeping, maintenance, and suppliers each get their own access, and the access history shows who opened and when."
+          "answer": "Yes. Staff, housekeeping, maintenance, and suppliers each get their own access, and the access history shows who opened the entrance and when."
         },
         {
           "question": "Do hotels and rentals need a subscription?",
-          "answer": "No. You pay once for the WIFIGATE device, with no monthly subscription, and sending guest invitations from the app costs nothing extra."
+          "answer": "No. You pay once for the WIFIGATE controller, with no monthly subscription, and sending guest invitations from the app costs nothing extra."
         },
         {
           "question": "Is a Wi-Fi connection needed at the property's entrance?",
@@ -315,7 +315,7 @@ export default {
         {
           "icon": "nobill",
           "title": "No subscription. No recurring charges.",
-          "text": "You pay once for the device, with no monthly subscription and no recurring payments."
+          "text": "You pay once for the controller, with no monthly subscription and no recurring payments."
         }
       ],
       "paragraph": "Electric gates and parking barriers serve residents, employees, guests, and suppliers, but juggling remotes, codes, and calls asking someone to open the gate quickly becomes a hassle. WIFIGATE lets you open the gate from your phone, share permanent or temporary access, use Auto Open for regular users, and set scheduled events as needed. The system is built for secure, private, encrypted operation with no monthly subscription or recurring charges, and you can keep using existing remotes alongside control from the app.",
@@ -433,7 +433,7 @@ export default {
         },
         {
           "question": "Is there a monthly fee?",
-          "answer": "No*. You pay once for the device, and opening from your phone requires no subscription or recurring charges.",
+          "answer": "No*. You pay once for the controller, and opening from your phone requires no subscription or recurring charges.",
           "note": "* Remote management through WIFIGATE Manager is a separate service."
         },
         {
@@ -443,7 +443,7 @@ export default {
         },
         {
           "question": "How does Auto Open work?",
-          "answer": "System admins decide who gets Auto Open. For anyone who has it, the gate opens on its own, so they can go in without taking their phone out of their pocket."
+          "answer": "Admins decide who gets Auto Open. For anyone who has it, the gate opens on its own, so they can go in without taking their phone out of their pocket."
         },
         {
           "question": "Can I see who opened the gate and when?",
@@ -478,7 +478,7 @@ export default {
         {
           "icon": "users",
           "title": "Personal access for everyone you let in.",
-          "text": "Add and remove family members, employees, and guests in the app. Each one opens from their own phone, with their own access, over Bluetooth.",
+          "text": "Add and remove family members, employees, and guests in the app. Each one opens the garage from their own phone, with their own access, over Bluetooth.",
           "tags": [
             "Family",
             "Employees",
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "No subscription. No recurring charges.",
-          "text": "You pay once for the device, and opening from your phone requires no subscription.",
+          "text": "You pay once for the controller, and opening from your phone requires no subscription.",
           "tags": [
             "One-time payment",
             "No subscription"
@@ -564,7 +564,7 @@ export default {
         {
           "icon": "history",
           "title": "Oversight and transparency.",
-          "text": "Everyone in the household opens with personal access, so the history shows who came in.",
+          "text": "Everyone in the household opens the garage with personal access, so the history shows who came in.",
           "tags": [
             "Access history",
             "Who and when"
@@ -572,7 +572,7 @@ export default {
         }
       ],
       "seoTitle": "Smart Garage Door and Private Parking Access | WIFIGATE",
-      "seoDescription": "WIFIGATE opens garage doors and private parking from your phone, with temporary access, less reliance on physical remotes, and easier, more private management.",
+      "seoDescription": "WIFIGATE opens garage doors and private parking gates by phone, with temporary access, less reliance on physical remotes, and easier, more private management.",
       "imageAlt": "Man opening a private garage door with his phone at a modern home",
       "faq": [
         {
@@ -600,7 +600,7 @@ export default {
         },
         {
           "question": "Is there a monthly fee?",
-          "answer": "No*. You pay once for the device, and opening from your phone requires no subscription or recurring charges.",
+          "answer": "No*. You pay once for the controller, and opening from your phone requires no subscription or recurring charges.",
           "note": "* Remote management through WIFIGATE Manager is a separate service."
         }
       ]
@@ -693,7 +693,7 @@ export default {
         {
           "icon": "gate",
           "title": "Every entrance to your home in one app",
-          "text": "WIFIGATE works with gates, front doors, parking, and garage doors at a private home, all opened from one app.",
+          "text": "WIFIGATE works with gates, front doors, parking entrances, and garage doors at a private home, all opened from one app.",
           "tags": [
             "Gates",
             "Doors",
@@ -732,7 +732,7 @@ export default {
         {
           "question": "Is there a monthly subscription fee for home use?",
           "answer": "No*. Home use of the app has no subscription fee. You pay once for the controller and arrange delivery with our team.",
-          "note": "* You can add WIFIGATE Manager for a monthly fee, to open remotely and manage the entrance from your browser."
+          "note": "* You can add WIFIGATE Manager for a monthly fee, to open the entrance remotely and manage it from your browser."
         }
       ]
     },
@@ -781,7 +781,7 @@ export default {
               },
               {
                 "name": "Grace Miller",
-                "badge": "residents' association"
+                "badge": "Residents' association"
               }
             ]
           }
@@ -826,8 +826,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "See who opened and when",
-          "text": "The access history shows the residents' association or management company who opened and when.",
+          "title": "See who got in and when",
+          "text": "The access history shows the residents' association or management company who opened the entrance and when.",
           "tags": [
             "History available",
             "Management company"
@@ -836,7 +836,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Manage from anywhere*",
-          "text": "Add residents and revoke access in the app. When access history is turned on, you can see who opened and when.",
+          "text": "Add residents and revoke access in the app. When access history is turned on, you can see who opened the entrance and when.",
           "tags": [
             "From the app",
             "From the WIFIGATE Manager dashboard*"
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Can I see who entered the building?",
-          "answer": "Yes. The access history shows the residents' association or management company who opened and when."
+          "answer": "Yes. The access history shows the residents' association or management company who opened the entrance and when."
         },
         {
           "question": "Can we keep the existing intercom?",
@@ -916,7 +916,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "An access log for operations and oversight",
+          "title": "Access history for operations and oversight",
           "text": "Every opening is recorded with the user's name, the date, and the time, so you can check at any moment who entered a floor, the storeroom, or the parking garage."
         }
       ],
@@ -1075,7 +1075,7 @@ export default {
         {
           "icon": "shield-check",
           "title": "Simple permission management. More secure, too.",
-          "text": "Every employee, supplier, or guest has personal access you can revoke at any moment, and the access history shows who opened and when.",
+          "text": "Every employee, supplier, or guest has personal access you can revoke at any moment, and the access history shows who opened the door and when.",
           "tags": [
             "Revoke anytime",
             "Access history"
@@ -1124,7 +1124,7 @@ export default {
         },
         {
           "icon": "smartphone",
-          "title": "Employees and managers open by phone.",
+          "title": "Staff and managers get in by phone.",
           "text": "Every employee and manager opens the entry door from the app with personal access, so there's less need to coordinate each entry manually.",
           "tags": [
             "Employees",
@@ -1174,7 +1174,7 @@ export default {
       "imageAlt": "Customer opening the front door of a small business with her phone",
       "faq": [
         {
-          "question": "What happens to a door with a magnetic lock when I tap “Open” on my phone?",
+          "question": "What happens to a door with a magnetic lock when I tap \"Open\" on my phone?",
           "answer": "On a compatible manual door, the command from the phone releases the magnetic lock. Once it's released, you open the door by hand, as usual."
         },
         {
@@ -1195,7 +1195,7 @@ export default {
         },
         {
           "question": "Can I save the access history of my business door?",
-          "answer": "Yes. The system admin decides whether access history saving is on or off."
+          "answer": "Yes. The admin decides whether to turn the access history on or off."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Know who came in and when",
-          "text": "As foot traffic changes throughout the day, the access log shows who opened the entrance and when."
+          "text": "As foot traffic changes throughout the day, the access history shows who opened the entrance and when."
         }
       ],
       "paragraph": "Sports facilities, padel courts, tennis courts, gyms, and training centers need to manage access for members, coaches, staff, and guests. WIFIGATE lets you grant temporary or permanent access from your phone, rely less on a shared key or code, and improve the entry experience for users, especially at facilities where foot traffic changes throughout the day.",
@@ -1271,7 +1271,7 @@ export default {
         {
           "icon": "history",
           "title": "Know who came in and when.",
-          "text": "The access history shows who opened and when, including denied attempts, and helps with operations and looking into incidents.",
+          "text": "The access history shows who opened the entrance and when, including denied attempts, and helps with operations and looking into incidents.",
           "tags": [
             "Oversight",
             "Operations",
@@ -1321,7 +1321,7 @@ export default {
         },
         {
           "question": "Can the facility open and lock automatically according to its opening hours?",
-          "answer": "Yes, for everyone at once. System admins set a scheduled event in the app that keeps the entrance open or closed, every week or on a specific date up to 90 days ahead. While a scheduled event keeps the entrance closed, it can't be opened from the app."
+          "answer": "Yes, for everyone at once. Admins set a scheduled event in the app that keeps the entrance open or closed, every week or on a specific date up to 90 days ahead. While a scheduled event keeps the entrance closed, it can't be opened from the app."
         },
         {
           "question": "Does a player who booked a court need to download an app to get in?",
@@ -1337,7 +1337,7 @@ export default {
         },
         {
           "question": "Can coaches send entry invitations to their trainees?",
-          "answer": "Yes, if the system admins have allowed them to invite guests. The coach sends an invitation from the app for the training hours. Coaches can cancel all the invitations they sent at once, and system admins can cancel them too."
+          "answer": "Yes, if the admins have allowed them to invite guests. The coach sends an invitation from the app for the training hours. Coaches can revoke all the invitations they sent at once, and admins can revoke them too."
         },
         {
           "question": "How many members can I add to one controller?",
@@ -1345,12 +1345,12 @@ export default {
         },
         {
           "question": "Can the facility run 24/7 without staff at the entrance?",
-          "answer": "As far as entry goes, yes. Each member gets a personal user invitation, without permission to invite guests, and opens from their phone at any hour that isn't covered by a scheduled event keeping the entrance closed. When a membership ends, you remove the member in the app*, and there's no key fob or tag to return. If history saving is on, it records who opened and when.",
+          "answer": "As far as entry goes, yes. Each member gets a personal user invitation, without permission to invite guests, and opens the entrance from their phone at any hour that isn't covered by a scheduled event keeping the entrance closed. When a membership ends, you remove the member in the app*, and there's no key fob or tag to return. If history saving is on, it records who opened the entrance and when.",
           "note": "* With WIFIGATE Manager and a controller connected to Wi-Fi, you can also remove members remotely from your browser."
         },
         {
           "question": "Can I see who opened the facility entrance and export the list to Excel?",
-          "answer": "Yes, if history saving is on (the default). System admins see who opened, when, and how, including denied attempts, and can export the latest 1,000 records to a CSV file that opens in Excel."
+          "answer": "Yes, if history saving is on (the default). Admins see who opened the entrance, when, and how, including denied attempts, and can export the latest 1,000 records to a CSV file that opens in Excel."
         },
         {
           "question": "Can I stop a member from passing their access to a friend?",
@@ -1358,7 +1358,7 @@ export default {
         },
         {
           "question": "Can I manage several facilities or branches from one dashboard?",
-          "answer": "Yes. With WIFIGATE Manager, you can bring the entrances of all your branches into one dashboard in the browser and give each branch its own admins with access to its entrances. Manager is a paid service, and the controller needs a Wi-Fi connection."
+          "answer": "Yes. With WIFIGATE Manager, you can bring the entrances of all your branches into one dashboard in the browser and give each branch its own admins with access to its entrances. WIFIGATE Manager is a paid service, and the controller needs a Wi-Fi connection."
         },
         {
           "question": "Which sports facilities is WIFIGATE right for?",
@@ -1379,7 +1379,7 @@ export default {
         {
           "icon": "private",
           "title": "Secure, encrypted access",
-          "text": "Every opening goes over an encrypted, secure connection, and only people who were given access can open. There's no need for a remote, key fob, or code that can be copied."
+          "text": "Every opening goes over an encrypted, secure connection, and only people who were given access can open the entrance. There's no need for a remote, key fob, or code that can be copied."
         },
         {
           "icon": "history",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Every opening is saved with the user's name and the time, so any question about a visit is answered from the access history."
         }
       ],
-      "paragraph": "Storage facilities and locker rooms usually rely on shared codes, keypads, and physical keys that get copied and passed around and are rarely changed. WIFIGATE moves access to the phone: each renter gets personal access to the facility gate, the building entrance, and, where installed, an electrically locked storage unit or locker. When the rental ends, you remove that access in the app. The phone communicates directly with the device on site, with no SIM card or internet connection at the door, and no monthly subscription for standard use.",
+      "paragraph": "Storage facilities and locker rooms usually rely on shared codes, keypads, and physical keys that get copied and passed around and are rarely changed. WIFIGATE moves access to the phone: each renter gets personal access to the facility gate, the building entrance, and, where installed, an electrically locked storage unit or locker. When the rental ends, you remove that access in the app. The phone communicates directly with the controller on site, with no SIM card or internet connection at the door, and no monthly subscription for standard use.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1454,7 +1454,7 @@ export default {
         {
           "icon": "history",
           "title": "Every opening is recorded. Name and time.",
-          "text": "Every opening is saved with the user's name and the time, and the history is available to system admins in the app. The admin can turn off history saving to suit the site's policies.",
+          "text": "Every opening is saved with the user's name and the time, and the history is available to admins in the app. The admin can turn off history saving to suit the site's policies.",
           "tags": [
             "History available",
             "Set by the admin"
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "No SIM. No internet at the door.",
-          "text": "The phone communicates directly with the device on site, and there's no monthly subscription for standard use*.",
+          "text": "The phone communicates directly with the controller on site, and there's no monthly subscription for standard use*.",
           "tags": [
             "Direct connection",
             "No monthly subscription"
@@ -1512,11 +1512,11 @@ export default {
         },
         {
           "question": "Can I manage the whole facility from a computer, in the browser?",
-          "answer": "Yes, with WIFIGATE Manager. From one dashboard in the browser, you manage renters and permissions, open remotely, and see the access history of every entrance at the facility, and of several facilities too. Manager is a paid service, and the controllers need a Wi-Fi connection."
+          "answer": "Yes, with WIFIGATE Manager. From one dashboard in the browser, you manage renters and permissions, open entrances remotely, and see the access history of every entrance at the facility, and of several facilities too. WIFIGATE Manager is a paid service, and the controllers need a Wi-Fi connection."
         },
         {
           "question": "How do I know who entered the storage area and when?",
-          "answer": "From the access history in the app. Every opening is saved with the user's name and the time, including denied attempts, and system admins can export the latest 1,000 records to a CSV file that opens in Excel. History saving is on by default, and the admin can turn it off to suit the site's policies."
+          "answer": "From the access history in the app. Every opening is saved with the user's name and the time, including denied attempts, and admins can export the latest 1,000 records to a CSV file that opens in Excel. History saving is on by default, and the admin can turn it off to suit the site's policies."
         },
         {
           "question": "Does smart access control for storage units require a monthly subscription?",

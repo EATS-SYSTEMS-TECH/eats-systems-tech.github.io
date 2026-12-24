@@ -13,12 +13,12 @@ export default {
       {
         "icon": "clock",
         "title": "Tetapkan sekali, berfungsi setiap Sabat",
-        "text": "Tandakan acara hijau “Pintu pagar terbuka” pada hari Jumaat dan Sabtu, dan acara itu berulang dengan sendirinya setiap minggu. Jadual disimpan dan berjalan pada peranti di pintu pagar itu sendiri, bukan pada telefon sesiapa."
+        "text": "Tandakan acara hijau “Terbuka” pada hari Jumaat dan Sabtu, dan acara itu berulang dengan sendirinya setiap minggu. Jadual disimpan dan berjalan pada peranti di pintu pagar itu sendiri, bukan pada telefon sesiapa."
       },
       {
         "icon": "calendar",
         "title": "Untuk hari perayaan juga, ditetapkan lebih awal",
-        "text": "Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan acara jenis sekali sahaja untuknya lebih awal, sehingga 90 hari ke hadapan: pada hari sebelum perayaan hingga tengah malam, dan pada hari perayaan dari tengah malam hingga perayaan berakhir. Dengan cara ini, Tahun Baru Yahudi (Rosh Hashanah), Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi dan Shavuot boleh dimasukkan ke dalam jadual, dan setiap acara sebegini dipadam dengan sendirinya selepas tarikhnya berlalu."
+        "text": "Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan acara jenis “Sekali sahaja” untuknya lebih awal, hingga 90 hari ke hadapan: pada hari sebelum perayaan hingga tengah malam, dan pada hari perayaan dari tengah malam hingga perayaan berakhir. Dengan cara ini, Tahun Baru Yahudi (Rosh Hashanah), Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi dan Shavuot boleh dimasukkan ke dalam jadual, dan setiap acara sebegini dipadamkan dengan sendirinya selepas tarikhnya berlalu."
       },
       {
         "icon": "gate",
@@ -28,15 +28,15 @@ export default {
     ],
     "intro": {
       "title": "Apakah itu pemasa Sabat untuk pintu pagar automatik?",
-      "text": "Pemasa Sabat untuk pintu pagar automatik ialah jadual yang memastikan pintu pagar kekal terbuka, atau tertutup, pada waktu yang ditetapkan untuk hari Sabat dan hari perayaan, supaya orang boleh keluar masuk tanpa sesiapa mengendalikannya. Dalam WIFIGATE, jadual ini terbina dalam peranti yang disambungkan ke unit kawalan pintu pagar sedia ada: anda menetapkan sehingga 50 acara lebih awal dalam aplikasi, dalam selang 10 minit, dan peranti menjalankannya sendiri, tanpa internet di pintu pagar dan tanpa langganan bulanan. Tiada suis “mod Sabat” yang berasingan: pemasa ini ditetapkan pada skrin “Acara berjadual” dalam aplikasi."
+      "text": "Pemasa Sabat untuk pintu pagar automatik ialah jadual yang memastikan pintu pagar kekal terbuka, atau tertutup, pada waktu yang ditetapkan untuk hari Sabat dan hari perayaan, supaya orang boleh keluar masuk tanpa sesiapa mengendalikannya. Dalam WIFIGATE, jadual ini terbina dalam peranti yang disambungkan ke unit kawalan pintu pagar sedia ada: anda menetapkan hingga 50 acara lebih awal dalam aplikasi, dalam selang 10 minit, dan peranti menjalankannya sendiri, tanpa internet di pintu pagar dan tanpa langganan bulanan. Tiada suis “mod Sabat” yang berasingan: pemasa ini ditetapkan pada skrin “Acara berjadual” dalam aplikasi."
     },
     "steps": {
       "title": "Cara menetapkan pemasa Sabat untuk pintu pagar automatik",
       "items": [
         "Di pintu pagar, pentadbir membuka skrin “Acara berjadual” dalam aplikasi dan memilih hari Jumaat.",
-        "Pilih hijau, “Pintu pagar terbuka”, tandakan acara dari waktu pintu pagar mula dibuka hingga tengah malam (24:00), kemudian simpan.",
+        "Pilih hijau, “Terbuka”, tandakan acara dari waktu pintu pagar mula dibuka hingga tengah malam (24:00), kemudian simpan.",
         "Pilih hari Sabtu, pilih hijau sekali lagi, tandakan acara dari 00:00 hingga selepas Sabat berakhir, kemudian simpan. Kedua-dua acara bersambung pada tengah malam, jadi pintu pagar kekal terbuka tanpa henti, dan kedua-duanya berulang dengan sendirinya setiap minggu.",
-        "Untuk hari perayaan, tambahkan dua acara jenis sekali sahaja, sehingga 90 hari ke hadapan: pada hari sebelum perayaan dari waktu pintu pagar mula dibuka hingga tengah malam, dan pada hari perayaan dari 00:00 hingga selepas perayaan berakhir."
+        "Untuk hari perayaan, tambahkan dua acara jenis “Sekali sahaja”, hingga 90 hari ke hadapan: pada hari sebelum perayaan dari waktu pintu pagar mula dibuka hingga tengah malam, dan pada hari perayaan dari 00:00 hingga selepas perayaan berakhir."
       ],
       "note": "Waktu ditetapkan dalam selang 10 minit. Jika Sabat di tempat anda berakhir selepas tengah malam, tambahkan juga acara pada hari Ahad mulai 00:00."
     },
@@ -45,9 +45,9 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Tetapkan sekali. Berfungsi setiap Sabat.",
-        "text": "Tandakan acara hijau “Pintu pagar terbuka” pada hari Jumaat dan Sabtu, dan peranti di pintu pagar menjalankannya dengan sendirinya setiap minggu.",
+        "text": "Tandakan acara hijau “Terbuka” pada hari Jumaat dan Sabtu, dan peranti di pintu pagar menjalankannya dengan sendirinya setiap minggu.",
         "tags": [
-          "Sehingga 50 acara",
+          "Hingga 50 acara",
           "Selang 10 minit"
         ],
         "visual": {
@@ -79,9 +79,9 @@ export default {
       {
         "icon": "calendar-check",
         "title": "Hari perayaan dirancang lebih awal",
-        "text": "Tambahkan acara jenis sekali sahaja untuk hari sebelum perayaan dan untuk hari perayaan itu sendiri, sehingga 90 hari ke hadapan. Setiap acara dipadam dengan sendirinya selepas tarikhnya berlalu.",
+        "text": "Tambahkan acara jenis “Sekali sahaja” untuk hari sebelum perayaan dan untuk hari perayaan itu sendiri, hingga 90 hari ke hadapan. Setiap acara dipadamkan dengan sendirinya selepas tarikhnya berlalu.",
         "tags": [
-          "Sehingga 90 hari",
+          "Hingga 90 hari",
           "Tahun Baru Yahudi",
           "Paskah Yahudi"
         ]
@@ -98,7 +98,7 @@ export default {
       {
         "icon": "lock",
         "title": "Kunci pintu pagar pada waktu tetap, contohnya pada waktu malam",
-        "text": "Acara merah “Pintu pagar tertutup” memastikan pintu pagar kekal tertutup pada waktu yang anda tetapkan, dan acara hijau memastikannya kekal terbuka.",
+        "text": "Acara merah “Tertutup” memastikan pintu pagar kekal tertutup pada waktu yang anda tetapkan, dan acara hijau memastikannya kekal terbuka.",
         "tags": [
           "Acara merah",
           "Acara hijau"
@@ -137,7 +137,7 @@ export default {
       "rows": [
         {
           "label": "Acara",
-          "value": "Sehingga 50 kesemuanya, mingguan dan sekali sahaja"
+          "value": "Hingga 50 kesemuanya, mingguan dan sekali sahaja"
         },
         {
           "label": "Selang masa",
@@ -145,7 +145,7 @@ export default {
         },
         {
           "label": "Hari perayaan",
-          "value": "Acara sekali sahaja pada hari sebelum perayaan dan pada hari perayaan, sehingga 90 hari ke hadapan"
+          "value": "Acara sekali sahaja pada hari sebelum perayaan dan pada hari perayaan, hingga 90 hari ke hadapan"
         },
         {
           "label": "Terbuka atau tertutup",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Bolehkah pintu pagar ditetapkan untuk hari perayaan juga?",
-        "answer": "Boleh. Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan satu acara jenis sekali sahaja pada hari sebelum perayaan hingga tengah malam dan satu lagi pada hari perayaan mulai tengah malam, sehingga 90 hari ke hadapan. Setiap acara sebegini hanya berjalan pada tarikhnya, dan kedua-duanya bersambung pada tengah malam, jadi pintu pagar kekal terbuka tanpa henti. Jika hari perayaan jatuh betul-betul sebelum atau selepas Sabat, susun jadualnya dengan cara yang sama, hari demi hari. Acara sekali sahaja tidak boleh bertindih dengan acara mingguan pada hari yang sama, jadi ia hanya meliputi waktu yang tidak diliputi oleh acara mingguan."
+        "answer": "Boleh. Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan satu acara jenis “Sekali sahaja” pada hari sebelum perayaan hingga tengah malam dan satu lagi pada hari perayaan mulai tengah malam, hingga 90 hari ke hadapan. Setiap acara sebegini hanya berjalan pada tarikhnya, dan kedua-duanya bersambung pada tengah malam, jadi pintu pagar kekal terbuka tanpa henti. Jika hari perayaan jatuh betul-betul sebelum atau selepas Sabat, susun jadualnya dengan cara yang sama, hari demi hari. Acara sekali sahaja tidak boleh bertindih dengan acara mingguan pada hari yang sama, jadi ia hanya meliputi waktu yang tidak diliputi oleh acara mingguan."
       },
       {
         "question": "Adakah jadual pintu pagar berubah sendiri mengikut waktu Sabat bermula?",
@@ -197,7 +197,7 @@ export default {
       },
       {
         "question": "Apa yang berlaku jika bekalan elektrik terputus?",
-        "answer": "Jadual tersimpan dalam peranti dan tidak dipadam. Peranti tidak mempunyai bateri jam, jadi selepas bekalan elektrik pulih, acara tidak berjalan sehingga mana-mana telefon bersambung ke pintu pagar melalui aplikasi dan menetapkan semula jamnya. Sehingga itu, pintu pagar beroperasi seperti biasa dan tidak dikekalkan terbuka, walaupun bekalan elektrik terputus semasa Sabat. Jika bekalan elektrik terputus sebelum Sabat, sebaiknya minta seseorang menyambung ke pintu pagar sebelum Sabat bermula."
+        "answer": "Jadual tersimpan dalam peranti dan tidak dipadamkan. Peranti tidak mempunyai bateri jam, jadi selepas bekalan elektrik pulih, acara tidak berjalan sehingga mana-mana telefon bersambung ke pintu pagar melalui aplikasi dan menetapkan semula jamnya. Sehingga itu, pintu pagar beroperasi seperti biasa dan tidak dikekalkan terbuka, walaupun bekalan elektrik terputus semasa Sabat. Jika bekalan elektrik terputus sebelum Sabat, sebaiknya minta seseorang menyambung ke pintu pagar sebelum Sabat bermula."
       },
       {
         "question": "Apa yang berlaku semasa pertukaran ke waktu musim panas atau musim sejuk?",
@@ -209,7 +209,7 @@ export default {
       },
       {
         "question": "Bolehkah pintu pagar juga dikunci pada waktu tetap, contohnya pada waktu malam?",
-        "answer": "Boleh. Acara merah “Pintu pagar tertutup” memastikan pintu pagar kekal tertutup pada waktu yang anda tetapkan, dan acara hijau memastikannya kekal terbuka. Acara tidak boleh bertindih antara satu sama lain, jadi bahagikan hari kepada waktu terbuka dan waktu tertutup, sehingga 50 acara kesemuanya."
+        "answer": "Boleh. Acara merah “Tertutup” memastikan pintu pagar kekal tertutup pada waktu yang anda tetapkan, dan acara hijau memastikannya kekal terbuka. Acara tidak boleh bertindih antara satu sama lain, jadi bahagikan hari kepada waktu terbuka dan waktu tertutup, hingga 50 acara kesemuanya."
       },
       {
         "question": "Bolehkah ia dipasang pada pintu pagar atau palang sedia ada?",
@@ -217,7 +217,7 @@ export default {
       },
       {
         "question": "Adakah pintu pagar memerlukan SIM, router atau internet?",
-        "answer": "Tidak. Jadual disimpan dan berjalan pada peranti di pintu pagar tanpa internet, tanpa kad SIM dan tanpa router. Telefon bersambung terus ke peranti, jadi acara ditetapkan semasa anda berada berhampiran pintu pagar."
+        "answer": "Tidak. Jadual disimpan dan berjalan pada peranti di pintu pagar tanpa internet, tanpa kad SIM dan tanpa router. Telefon bersambung terus ke peranti, jadi acara ditetapkan semasa anda berada berdekatan dengan pintu pagar."
       },
       {
         "question": "Pemasa Sabat pintu pagar ini sesuai untuk siapa?",

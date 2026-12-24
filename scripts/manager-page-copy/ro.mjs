@@ -6,7 +6,7 @@ export default {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Intrare automată și fără efort pentru fiecare locatar, în toate clădirile dumneavoastră",
-      "lead": "Cu WIFIGATE Manager, firmele de mentenanță și asociațiile de proprietari administrează intrările tuturor clădirilor dintr-un singur loc. Locatarii intră fără întârziere, iar oaspeții primesc, cu o singură apăsare, o permisiune temporară în locul codului de interfon.",
+      "lead": "Cu WIFIGATE Manager, firmele de mentenanță și asociațiile de proprietari administrează intrările tuturor clădirilor dintr-un singur loc. Locatarii intră fără să aștepte la ușă, iar oaspeții primesc, cu o singură atingere, o permisiune temporară în locul codului de interfon.",
       "ctaPrimary": "Discutați cu noi",
       "note": "Pentru firme de mentenanță, firme de administrare și asociații de proprietari."
     },
@@ -23,7 +23,7 @@ export default {
         "eyebrow": "Invitații pentru oaspeți",
         "title": "Codul de interfon rămâne la locatari",
         "points": [
-          "Curierii și oaspeții primesc un link cu o singură apăsare, de exemplu pe WhatsApp",
+          "Cu o singură atingere, curierii și oaspeții primesc un link, de exemplu pe WhatsApp",
           "Linkul include o permisiune temporară de acces, indicații de orientare și locația clădirii",
           "Permisiunea expiră singură: o invitație rapidă pentru un curier este valabilă de la 15 minute până la 24 de ore",
           "Codul nu mai circulă printre curieri, oaspeți și prestatori de servicii"

@@ -221,7 +221,7 @@ export default {
       },
       {
         "question": "Dla kogo jest timer szabatowy do bramy?",
-        "answer": "Dla budynków mieszkalnych i wspólnot mieszkaniowych, firm zarządzających nieruchomościami, osiedli i miejscowości z bramą elektryczną lub szlabanem parkingowym, synagog i instytucji oraz każdego obiektu, w którym brama musi pozostawać otwarta w szabat i święta. W budynku wielorodzinnym warto uzgodnić godziny z mieszkańcami lub zarządem wspólnoty."
+        "answer": "Dla budynków mieszkalnych i wspólnot mieszkaniowych, zarządców nieruchomości, osiedli i miejscowości z bramą elektryczną lub szlabanem parkingowym, synagog i instytucji oraz każdego obiektu, w którym brama musi pozostawać otwarta w szabat i święta. W budynku wielorodzinnym warto uzgodnić godziny z mieszkańcami lub zarządem wspólnoty."
       },
       {
         "question": "Ile to kosztuje? Czy jest opłata miesięczna?",

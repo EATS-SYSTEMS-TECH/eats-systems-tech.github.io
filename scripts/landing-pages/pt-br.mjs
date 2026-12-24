@@ -13,7 +13,7 @@ export default {
       {
         "icon": "clock",
         "title": "Configure uma vez, funciona em todo Shabat",
-        "text": "Marque na sexta-feira e no sábado um evento verde, “Portão aberto”, e ele se repete sozinho toda semana. A programação fica salva e funciona no próprio dispositivo do portão, e não no celular de alguém."
+        "text": "Marque na sexta-feira e no sábado um evento verde, “Portão aberto”, e ele se repete sozinho toda semana. A programação fica salva e funciona no próprio controlador do portão, e não no celular de alguém."
       },
       {
         "icon": "calendar",
@@ -28,7 +28,7 @@ export default {
     ],
     "intro": {
       "title": "O que é um temporizador de Shabat para portão eletrônico?",
-      "text": "Um temporizador de Shabat para portão eletrônico é uma programação que mantém o portão aberto, ou fechado, em horários fixos no Shabat e nas festas judaicas, para que todos possam entrar e sair sem que ninguém precise acioná-lo. No WIFIGATE, a programação é integrada ao dispositivo conectado à central que o portão já tem: você define com antecedência no aplicativo até 50 eventos, em intervalos de 10 minutos, e o dispositivo os executa sozinho, sem internet no portão e sem assinatura mensal. Não existe um botão separado de “modo Shabat”: tudo é configurado na tela “Eventos agendados” do aplicativo."
+      "text": "Um temporizador de Shabat para portão eletrônico é uma programação que mantém o portão aberto, ou fechado, em horários fixos no Shabat e nas festas judaicas, para que todos possam entrar e sair sem que ninguém precise acioná-lo. No WIFIGATE, a programação é integrada ao controlador conectado à central que o portão já tem: você define com antecedência no aplicativo até 50 eventos, em intervalos de 10 minutos, e o controlador os executa sozinho, sem internet no portão e sem assinatura mensal. Não existe um botão separado de “modo Shabat”: tudo é configurado na tela “Eventos agendados” do aplicativo."
     },
     "steps": {
       "title": "Como configurar um temporizador de Shabat para portão eletrônico",
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Configure uma vez. Funciona em todo Shabat.",
-        "text": "Marque eventos verdes, “Portão aberto”, na sexta-feira e no sábado, e o dispositivo do portão os executa sozinho toda semana.",
+        "text": "Marque eventos verdes, “Portão aberto”, na sexta-feira e no sábado, e o controlador do portão os executa sozinho toda semana.",
         "tags": [
           "Até 50 eventos",
           "Intervalos de 10 minutos"
@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sem chip SIM, sem internet no portão e sem assinatura mensal",
-        "text": "No portão, basta ter energia elétrica. O celular se conecta direto ao dispositivo, e você paga uma única vez por ele.",
+        "text": "No portão, basta ter energia elétrica. O celular se conecta direto ao controlador, e você paga uma única vez por ele.",
         "tags": [
           "Só energia elétrica",
           "Pagamento único"
@@ -153,7 +153,7 @@ export default {
         },
         {
           "label": "Onde fica a programação",
-          "value": "Salva e executada no dispositivo do portão"
+          "value": "Fica salva e funciona no controlador do portão"
         },
         {
           "label": "O que é preciso no portão",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Pagamento",
-          "value": "Uma única vez pelo dispositivo, sem assinatura mensal"
+          "value": "Uma única vez pelo controlador, sem assinatura mensal"
         }
       ]
     },
@@ -181,11 +181,11 @@ export default {
     "faq": [
       {
         "question": "É preciso tocar no celular, no controle ou em um botão durante o Shabat?",
-        "answer": "Não. A programação fica salva e funciona no dispositivo do portão, então no Shabat ninguém precisa abrir o aplicativo, apertar o controle ou tocar em um botão. O que acontece em uma queda de energia está explicado em outra pergunta, mais abaixo."
+        "answer": "Não. A programação fica salva e funciona no controlador do portão, então no Shabat ninguém precisa abrir o aplicativo, apertar o controle ou tocar em um botão. O que acontece em uma queda de energia está explicado em outra pergunta, mais abaixo."
       },
       {
         "question": "É permitido usar um temporizador de Shabat para portão eletrônico?",
-        "answer": "A WIFIGATE não emite pareceres haláchicos nem apresenta aprovação haláchica. Do ponto de vista técnico, os horários são definidos antes do Shabat, e no próprio Shabat a programação funciona no dispositivo sem a intervenção de ninguém. Para dúvidas haláchicas sobre o seu portão, por exemplo, sobre os sensores ou a passagem por ele, é bom consultar um rabino."
+        "answer": "A WIFIGATE não emite pareceres haláchicos nem apresenta aprovação haláchica. Do ponto de vista técnico, os horários são definidos antes do Shabat, e no próprio Shabat a programação funciona no controlador sem a intervenção de ninguém. Para dúvidas haláchicas sobre o seu portão, por exemplo, sobre os sensores ou a passagem por ele, é bom consultar um rabino."
       },
       {
         "question": "Também dá para programar o portão para as festas judaicas?",
@@ -197,15 +197,15 @@ export default {
       },
       {
         "question": "O que acontece se houver uma queda de energia?",
-        "answer": "A programação fica salva no dispositivo e não se apaga. O dispositivo não tem bateria para o relógio. Por isso, depois que a energia volta, os eventos não funcionam até que algum celular se conecte ao portão pelo aplicativo e acerte a hora. Até lá, o portão funciona normalmente e não é mantido aberto, mesmo que a energia tenha caído durante o Shabat. Se faltou energia antes do Shabat, é bom que alguém se conecte ao portão antes da entrada do Shabat."
+        "answer": "A programação fica salva no controlador e não se apaga. O controlador não tem bateria para o relógio. Por isso, depois que a energia volta, os eventos não funcionam até que algum celular se conecte ao portão pelo aplicativo e acerte a hora. Até lá, o portão funciona normalmente e não é mantido aberto, mesmo que a energia tenha caído durante o Shabat. Se faltou energia antes do Shabat, é bom que alguém se conecte ao portão antes da entrada do Shabat."
       },
       {
         "question": "O que acontece quando o horário de verão começa ou termina?",
-        "answer": "O dispositivo recebe a hora certa dos celulares que se conectam a ele, inclusive quando o horário de verão começa ou termina. Até que algum celular se conecte depois da mudança, os eventos podem funcionar uma hora mais cedo ou mais tarde. Em Israel, o horário de verão começa na madrugada de uma sexta-feira, então é bom que, nesse dia, alguém abra o portão pelo aplicativo antes do Shabat."
+        "answer": "O controlador recebe a hora certa dos celulares que se conectam a ele, inclusive quando o horário de verão começa ou termina. Até que algum celular se conecte depois da mudança, os eventos podem funcionar uma hora mais cedo ou mais tarde. Em Israel, o horário de verão começa na madrugada de uma sexta-feira, então é bom que, nesse dia, alguém abra o portão pelo aplicativo antes do Shabat."
       },
       {
         "question": "Dá para abrir o portão pelo aplicativo durante um evento programado?",
-        "answer": "Não. Durante um evento, os comandos de abertura do aplicativo são recusados, e o portão continua no estado definido. O botão do técnico, no dispositivo, tem prioridade sobre o evento, por exemplo, em uma emergência. Fora dos eventos, o portão funciona normalmente."
+        "answer": "Não. Durante um evento, os comandos de abertura do aplicativo são recusados, e o portão continua no estado definido. O botão do técnico, no controlador, tem prioridade sobre o evento, por exemplo, em uma emergência. Fora dos eventos, o portão funciona normalmente."
       },
       {
         "question": "Também dá para trancar o portão em horários fixos, por exemplo, à noite?",
@@ -217,7 +217,7 @@ export default {
       },
       {
         "question": "É preciso ter chip SIM, roteador ou internet no portão?",
-        "answer": "Não. A programação fica salva e funciona no dispositivo do portão sem internet, sem chip SIM e sem roteador. O celular se conecta direto ao dispositivo, por isso os eventos são configurados perto do portão."
+        "answer": "Não. A programação fica salva e funciona no controlador do portão sem internet, sem chip SIM e sem roteador. O celular se conecta direto ao controlador, por isso os eventos são configurados perto do portão."
       },
       {
         "question": "Para quem é indicado o temporizador de Shabat para portões?",
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quanto custa? Tem mensalidade?",
-        "answer": "Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal nem débito automático, e os eventos programados estão incluídos. Para pedir um orçamento, mande uma mensagem para a gente pelo WhatsApp."
+        "answer": "Você paga uma única vez pelo controlador WIFIGATE, sem assinatura mensal nem débito automático, e os eventos programados estão incluídos. Para pedir um orçamento, mande uma mensagem para a gente pelo WhatsApp."
       }
     ]
   }

@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (id).
 export default {
   "metaTitle": "Akses Lancar ke Semua Gedung Anda | WIFIGATE Manager",
-  "metaDescription": "Buka Otomatis bagi penghuni, undangan tamu pengganti kode interkom. Semua gedung, satu dasbor. Bagi perusahaan pemeliharaan & pengurus gedung. $1.90/sistem/bulan",
+  "metaDescription": "Buka Otomatis bagi penghuni, undangan tamu tanpa kode interkom, semua gedung di satu dasbor. Bagi perusahaan pemeliharaan & pengurus gedung. $1.90/sistem/bulan",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -143,7 +143,7 @@ export default {
       "b4t": "Pengurus gedung mengelola, Anda pegang kendali",
       "b4x": "Anda bisa menunjuk admin tersendiri untuk setiap gedung, misalnya pengurus gedung. Mereka hanya melihat gedungnya sendiri, bukan detail penagihan.",
       "b5t": "Berfungsi meski tanpa internet",
-      "b5x": "Pembukaan dari ponsel di dekat pintu masuk bekerja lewat Bluetooth, meski tidak ada internet di gedung.",
+      "b5x": "Saat Anda berada di dekat pintu masuk, ponsel membukanya lewat Bluetooth, meski tidak ada internet di gedung.",
       "b6t": "Cocok dengan peralatan yang sudah ada",
       "b6x": "Pengontrol WIFIGATE terhubung ke gerbang, pintu masuk, palang parkir, dan rolling door yang sudah ada, serta bekerja berdampingan dengan interkom atau sistem kontrol akses yang sudah terpasang."
     },
@@ -163,7 +163,7 @@ export default {
       "q7": "Apa yang bisa dilihat pengurus gedung?",
       "a7": "Admin organisasi hanya mengelola sistem di organisasinya sendiri.\n\nMereka tidak bisa melihat organisasi lain, sistem pribadi Anda, atau detail penagihan.",
       "q8": "Apa yang terjadi saat tidak ada internet di pintu masuk?",
-      "a8": "Pembukaan dari ponsel di dekat pintu masuk bekerja lewat Bluetooth dan tidak bergantung pada internet, layanan, atau langganan.",
+      "a8": "Saat Anda berada di dekat pintu masuk, ponsel membukanya lewat Bluetooth, tanpa bergantung pada internet, layanan, atau langganan.",
       "q9": "Apakah perintahnya aman?",
       "a9": "Data dan perintah dikirim lewat koneksi terenkripsi antara dasbor, server kami, dan pengontrol. Login ke dasbor menggunakan Google atau Apple, ditambah kode verifikasi.",
       "q10": "Bagaimana tagihan bulanan dihitung?",
@@ -190,7 +190,7 @@ export default {
       "i1t": "Komunikasi terenkripsi",
       "i1x": "Perintah dan izin dikirim lewat koneksi terenkripsi, yang dirancang untuk melindungi detail akses selama pengiriman.",
       "i2t": "Pembukaan di lokasi tetap berfungsi",
-      "i2x": "Pembukaan dari ponsel di dekat pintu masuk tetap berfungsi secara lokal, meski tanpa koneksi internet.",
+      "i2x": "Di dekat pintu masuk, Anda tetap bisa membukanya dari ponsel secara lokal, meski tanpa koneksi internet.",
       "i3t": "Peran untuk setiap tim",
       "i3x": "Admin setiap organisasi hanya mengelola sistem yang menjadi tanggung jawabnya."
     },

@@ -5,7 +5,7 @@ const copy = {
     selectLanguageLabel: "Pilih bahasa",
     platform: "Cara kerja",
     solutions: "Contoh penggunaan",
-    automation: "Untuk Bisnis",
+    automation: "Untuk bisnis",
     productGuide: "Video tutorial",
     contact: "Hubungi kami",
     account: {
@@ -24,7 +24,7 @@ const copy = {
     primaryCta: "Cara kerja",
     secondaryCta: "Bicara dengan tim kami",
     proofLabel: "Keunggulan platform",
-    proof: ["Privasi penuh", "Mudah digunakan", "Petunjuk arah dalam satu ketukan", "Izin tamu dengan batas waktu"],
+    proof: ["Privasi penuh", "Mudah digunakan", "Petunjuk arah dengan sekali ketuk", "Izin tamu dengan batas waktu"],
   },
   platform: {
     eyebrow: "Apa itu WIFIGATE?",
@@ -33,15 +33,15 @@ const copy = {
     features: [
       {
         title: "Tanpa Kartu SIM, Tanpa Router Eksternal",
-        text: "Ponsel terhubung langsung ke pengontrol, jadi titik masuk tidak memerlukan kartu SIM, paket data, atau router WiFi. Kecuali WIFIGATE Manager, yang memerlukan koneksi WiFi.",
+        text: "Ponsel terhubung langsung ke pengontrol, jadi pintu masuk tidak memerlukan kartu SIM, paket data, atau router WiFi. Kecuali WIFIGATE Manager, yang memerlukan koneksi WiFi.",
       },
       {
         title: "Stabilitas",
-        text: "Ketuk untuk membuka, dan responsnya seketika. Tanpa jeda dari server jarak jauh, tanpa bergantung pada kepadatan jaringan atau kekuatan sinyal.",
+        text: "Ketuk untuk membuka, dan responsnya seketika. Tanpa jeda dari server yang jauh, tanpa bergantung pada kepadatan jaringan atau kekuatan sinyal.",
       },
       {
         title: "Undangan Tamu Cepat",
-        text: "Undang tamu dengan satu ketukan. Tamu atau kurir menerima undangan masuk yang aman beserta petunjuk arah, lalu bisa masuk tanpa menunggu.",
+        text: "Undang tamu dengan sekali ketuk. Tamu atau kurir menerima undangan masuk yang aman, lengkap dengan petunjuk arah, lalu masuk tanpa menunggu.",
       },
       {
         title: "Riwayat Pembukaan",
@@ -57,15 +57,15 @@ const copy = {
       },
       {
         title: "Pendaftaran Remote Digital",
-        text: "Daftarkan remote langsung dari aplikasi dengan satu ketukan.",
+        text: "Daftarkan remote langsung dari aplikasi dengan sekali ketuk.",
       },
       {
         title: "Keamanan & Privasi",
-        text: "Komunikasi dengan perangkat dan data yang tersimpan dienkripsi, sehingga akses ke properti Anda dan informasi tentangnya tetap privat.",
+        text: "Komunikasi dengan perangkat dan data yang tersimpan dienkripsi, sehingga akses ke properti Anda dan informasi tentang akses itu tetap privat.",
       },
       {
         title: "Tanpa Biaya Langganan",
-        text: "Bayar sekali untuk perangkat WIFIGATE, tanpa langganan bulanan, perpanjangan berkala, atau biaya platform rutin.",
+        text: "Cukup bayar sekali untuk perangkat WIFIGATE, tanpa langganan bulanan, perpanjangan berkala, atau biaya platform rutin.",
       },
     ],
     subscriptionNote: "* Kecuali paket WIFIGATE For Business.",
@@ -75,11 +75,11 @@ const copy = {
     imageAlt: "Seorang kurir menyusuri rute biru putus-putus menuju pintu masuk gedung hunian, sementara seorang penghuni memegang aplikasi WIFIGATE yang menampilkan izin tamu dengan batas waktu.",
     eyebrow: "Akses pribadi",
     title: "Gedung dan rumah pribadi bukan ruang publik.",
-    description: "Tak perlu lagi membagikan kode interkom permanen. Dengan WIFIGATE, cukup satu ketukan untuk mengirim izin masuk dengan batas waktu beserta petunjuk arah. Akses tanpa izin dan risiko pencurian pun berkurang.",
+    description: "Tak perlu lagi membagikan kode interkom permanen. Dengan WIFIGATE, cukup sekali ketuk untuk mengirim izin masuk dengan batas waktu beserta petunjuk arah. Akses tanpa izin dan risiko pencurian pun berkurang.",
   },
   solutions: {
     eyebrow: "Cocok untuk setiap pintu masuk",
-    titleLines: ["Satu sistem.", "Untuk setiap titik masuk."],
+    titleLines: ["Satu sistem.", "Untuk setiap pintu masuk."],
     subtitle: "WIFIGATE bisa dipakai di beragam tempat dan untuk beragam kebutuhan",
     imageAlt: "Aplikasi WIFIGATE di ponsel, dengan gerbang rumah, tempat kerja, dan izin tamu dengan batas waktu",
   },
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat, aplikasi seluler, dan papan kontrol dengan terminal sekrup, USB Type-C dan input 12-24V, Wi-Fi 6, Bluetooth LE, serta penerima 433.92MHz, beserta kemampuan platform: undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat pembukaan, Buka Otomatis, hingga 50 jadwal, pendaftaran remote digital, keamanan dan privasi, serta tanpa biaya langganan.",
+    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat, aplikasi seluler, dan papan kontrol dengan terminal sekrup, USB Type-C dan input 12-24V, WiFi 6, Bluetooth LE, serta penerima 433.92MHz, beserta kemampuan platform: undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat pembukaan, Buka Otomatis, hingga 50 jadwal, pendaftaran remote digital, keamanan dan privasi, serta tanpa biaya langganan.",
     eyebrow: "Video tutorial",
     title: "Mudah sejak hari pertama.",
     subtitle: "Panduan yang jelas untuk pemasangan, penggunaan sehari-hari, dan pengaturan lanjutan.",
@@ -110,7 +110,7 @@ const copy = {
       "Memulai",
       "Menghubungkan dengan kode QR",
       "Melihat log akses",
-      "Membuka titik masuk",
+      "Membuka pintu masuk",
       "Mendaftarkan remote RF",
       "Mengatur mode akses",
     ],
@@ -118,7 +118,7 @@ const copy = {
   },
   oneTapInvite: {
     imageAlt: "Rute biru putus-putus mengarah dari jalan ke penanda lokasi di pintu masuk gedung hunian.",
-    eyebrow: "Satu ketukan. Semua yang dibutuhkan tamu.",
+    eyebrow: "Sekali ketuk. Semua yang dibutuhkan tamu.",
     title: "Satu undangan dengan semua detailnya.\nTak perlu lagi menjelaskan arah berulang kali.",
     description: "Dengan WIFIGATE, satu undangan sudah memuat petunjuk arah, alamat, lantai, nomor apartemen, detail tambahan, dan izin masuk dengan batas waktu untuk tamu Anda.",
   },
@@ -128,11 +128,11 @@ const copy = {
     items: [
       {
         question: "Apa itu sistem WIFIGATE?",
-        answer: "Dengan WIFIGATE, pengguna yang berwenang dapat membuka gerbang, pintu, palang parkir, pintu garasi, dan rolling door listrik dari ponsel. WIFIGATE menyatukan semua titik masuk tersebut dalam satu platform yang aman.",
+        answer: "Dengan WIFIGATE, pengguna yang berwenang dapat membuka gerbang, pintu, palang parkir, pintu garasi, dan rolling door listrik dari ponsel. WIFIGATE menyatukan semua pintu masuk tersebut dalam satu platform yang aman.",
       },
       {
         question: "Apakah WIFIGATE memerlukan kartu SIM atau router WiFi eksternal?",
-        answer: "Tidak. Ponsel terhubung langsung ke pengontrol, jadi titik masuk tidak memerlukan kartu SIM, paket data, atau router WiFi. Kecuali WIFIGATE Manager, yang memerlukan koneksi WiFi.",
+        answer: "Tidak. Ponsel terhubung langsung ke pengontrol, jadi pintu masuk tidak memerlukan kartu SIM, paket data, atau router WiFi. Kecuali WIFIGATE Manager, yang memerlukan koneksi WiFi.",
       },
       {
         question: "Apakah WIFIGATE memerlukan langganan bulanan?",
@@ -146,7 +146,7 @@ const copy = {
   },
   why: {
     eyebrow: "Mengapa WIFIGATE",
-    title: "Membawa pengalaman global di bidang IoT\nke setiap titik masuk.",
+    title: "Membawa pengalaman global di bidang IoT\nke setiap pintu masuk.",
     description: "Tim kami berpengalaman luas dalam mengembangkan dan menerapkan sistem IoT di seluruh dunia. Kami memanfaatkan keahlian ini agar WIFIGATE aman, andal, serta mudah dipasang, dikelola, dan digunakan.",
     points: ["Pintu", "Gerbang", "Palang parkir", "Gerbang geser cantilever", "Kunci elektromagnetik", "Rolling door listrik", "Lampu", "Pompa"],
     pointsNote: "Dan lainnya, sesuai perangkat yang ingin Anda kendalikan.",

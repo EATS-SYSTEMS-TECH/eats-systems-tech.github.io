@@ -28,7 +28,7 @@ export default {
     ],
     "intro": {
       "title": "Hẹn giờ Shabbat cho cổng tự động là gì?",
-      "text": "Hẹn giờ Shabbat cho cổng tự động là một lịch giữ cổng mở, hoặc đóng, vào những giờ cố định trong ngày Shabbat và ngày lễ, để mọi người ra vào mà không ai phải vận hành cổng. Với WIFIGATE, lịch này được tích hợp sẵn trong thiết bị kết nối với bộ điều khiển cổng hiện có: bạn đặt trước trong ứng dụng tối đa 50 sự kiện, chỉnh giờ từng 10 phút, và thiết bị tự chạy các sự kiện đó, không cần internet ở cổng và không cần thuê bao hằng tháng. Không có công tắc “chế độ Shabbat” riêng: bạn cài đặt trên màn hình “Sự kiện theo lịch” trong ứng dụng."
+      "text": "Hẹn giờ Shabbat cho cổng tự động là một lịch giữ cổng mở, hoặc đóng, vào những giờ cố định trong ngày Shabbat và ngày lễ, để mọi người ra vào mà không ai phải vận hành cổng. Với WIFIGATE, lịch này được tích hợp sẵn trong thiết bị kết nối với bộ điều khiển cổng hiện có: bạn đặt trước trong ứng dụng tối đa 50 sự kiện, chỉnh giờ từng 10 phút, và thiết bị tự chạy các sự kiện đó, không cần internet ở cổng và không mất phí thuê bao hằng tháng. Không có công tắc “chế độ Shabbat” riêng: bạn cài đặt trên màn hình “Sự kiện theo lịch” trong ứng dụng."
     },
     "steps": {
       "title": "Cách cài đặt hẹn giờ Shabbat cho cổng tự động",
@@ -124,7 +124,7 @@ export default {
       },
       {
         "icon": "sim-off",
-        "title": "Không SIM, không cần internet ở cổng, không thuê bao hằng tháng",
+        "title": "Không SIM, không internet ở cổng, không phí thuê bao hằng tháng",
         "text": "Cổng chỉ cần có điện, điện thoại kết nối trực tiếp với thiết bị, và bạn chỉ thanh toán một lần cho thiết bị.",
         "tags": [
           "Chỉ cần điện",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Thanh toán",
-          "value": "Một lần cho thiết bị, không thuê bao hằng tháng"
+          "value": "Một lần cho thiết bị, không có phí thuê bao hằng tháng"
         }
       ]
     },
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Chi phí bao nhiêu? Có phí hằng tháng không?",
-        "answer": "Bạn chỉ thanh toán một lần cho thiết bị WIFIGATE, không thuê bao hằng tháng, không trừ tiền định kỳ, và đã bao gồm tính năng sự kiện theo lịch. Để nhận báo giá, hãy nhắn tin cho chúng tôi qua WhatsApp."
+        "answer": "Bạn chỉ thanh toán một lần cho thiết bị WIFIGATE, không có phí thuê bao hằng tháng, không trừ tiền định kỳ, và đã bao gồm tính năng sự kiện theo lịch. Để nhận báo giá, hãy nhắn tin cho chúng tôi qua WhatsApp."
       }
     ]
   }

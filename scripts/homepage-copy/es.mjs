@@ -75,7 +75,7 @@ const copy = {
     imageAlt: "Un repartidor sigue una ruta azul punteada hasta la entrada de un edificio de viviendas, mientras un residente sostiene el teléfono con la aplicación WIFIGATE, que muestra un permiso temporal para un invitado.",
     eyebrow: "Acceso privado",
     title: "Los edificios y las casas particulares no son espacios públicos.",
-    description: "En lugar de compartir un código fijo del intercomunicador, con WIFIGATE envías en un toque un permiso de acceso temporal con indicaciones para llegar. Así reduces las entradas no autorizadas y el riesgo de robo.",
+    description: "En lugar de compartir un código fijo del intercomunicador, con WIFIGATE basta un toque para enviar un permiso de acceso temporal con indicaciones para llegar. Así reduces las entradas no autorizadas y el riesgo de robo.",
   },
   solutions: {
     eyebrow: "Para cualquier entrada",
@@ -92,7 +92,7 @@ const copy = {
     text: "El permiso se activa en el check-in y caduca en el check-out.\nSin tarjetas, llaves, códigos ni cajas de llaves.",
     audiences: ["Hoteles", "Alquileres vacacionales", "Casas de huéspedes", "Estacionamientos en alquiler", "Servicios de almacenamiento", "Pistas de pádel", "Y más…"],
     cta: "Descubre WIFIGATE Host",
-    imageAlt: "Huéspedes usando el teléfono para entrar en su alojamiento",
+    imageAlt: "Unos huéspedes usan el teléfono para entrar en su alojamiento",
     manager: {
       tagline: "Todos tus sistemas, desde cualquier lugar del mundo.",
       text: "Todos los controladores, usuarios y permisos de tu organización en un solo panel de control en el navegador.",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Vista general del sistema WIFIGATE: el dispositivo, la aplicación móvil y la placa de control con bornes de tornillo, USB Type-C y entrada de 12-24V, Wi-Fi 6, Bluetooth LE y receptor de 433.92MHz, junto a las funciones de la plataforma: invitaciones ilimitadas, API automática para invitaciones, sin SIM ni router, estabilidad, invitación rápida, historial de aperturas, apertura automática, hasta 50 eventos, programación digital del control remoto, seguridad y privacidad, y sin cuotas de suscripción.",
+    imageAlt: "Vista general del sistema WIFIGATE: el dispositivo, la aplicación móvil y la placa de control con bornes de tornillo, USB Type-C y entrada de 12-24V, WiFi 6, Bluetooth LE y receptor de 433.92MHz, junto a las funciones de la plataforma: invitaciones ilimitadas, API automática para invitaciones, sin SIM ni router, estabilidad, invitación rápida, historial de aperturas, apertura automática, hasta 50 eventos, programación digital del control remoto, seguridad y privacidad, y sin cuotas de suscripción.",
     eyebrow: "Videotutoriales",
     title: "Fácil desde el primer día.",
     subtitle: "Guías claras para la instalación, el uso diario y la configuración avanzada.",
@@ -147,7 +147,7 @@ const copy = {
   why: {
     eyebrow: "Por qué WIFIGATE",
     title: "Experiencia internacional en IoT\nal servicio de cada acceso.",
-    description: "Nuestro equipo tiene una amplia experiencia en el desarrollo y la implementación de sistemas IoT en todo el mundo. Aplicamos ese conocimiento para que WIFIGATE sea seguro, confiable y fácil de instalar, gestionar y usar.",
+    description: "Nuestro equipo tiene una amplia experiencia en el desarrollo y la implementación de sistemas IoT en todo el mundo. Aplicamos ese conocimiento para que WIFIGATE sea seguro, fiable y fácil de instalar, gestionar y usar.",
     points: ["Puerta", "Portón", "Barrera de estacionamiento", "Portón autoportante", "Cerradura electromagnética", "Cortina metálica eléctrica", "Iluminación", "Bomba de agua"],
     pointsNote: "Y más, según lo que necesites accionar.",
   },

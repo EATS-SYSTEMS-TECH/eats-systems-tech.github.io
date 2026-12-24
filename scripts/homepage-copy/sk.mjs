@@ -19,7 +19,7 @@ const copy = {
     media: {"replay":"Prehrať video znova","mute":"Stlmiť zvuk videa","unmute":"Zapnúť zvuk videa","pause":"Pozastaviť video","play":"Prehrať video"},
     textToggle: {"hide":"Skryť text","show":"Zobraziť text"},
     statement: "WIFIGATE je inteligentný riadiaci systém, s ktorým otvárate a spravujete brány, dvere, elektrické rolety, parkovacie závory a ďalšie vstupy priamo z telefónu.",
-    titleLines: ["Jedna aplikácia.", "Všetky vaše vchody aj vjazdy."],
+    titleLines: ["Jedna aplikácia.", "Všetky vaše vstupy."],
     subtitle: "Inteligentné riadenie prístupu pre rodinné domy, budovy, firmy aj ubytovacie zariadenia. Všetko na jednej platforme, jednoducho a bez námahy.",
     primaryCta: "Ako to funguje",
     secondaryCta: "Porozprávajte sa s naším tímom",
@@ -52,7 +52,7 @@ const copy = {
         text: "Nastavte, aby sa vstup oprávneným používateľom pri príchode otvoril sám. Plynulo, pohodlne a bez dotyku.",
       },
       {
-        title: "Až 50 naplánovaných udalostí",
+        title: "Až 50 plánovaných udalostí",
         text: "Vytvárajte opakujúce sa harmonogramy a automatické akcie priamo v systéme podľa toho, ako funguje váš objekt.",
       },
       {
@@ -79,7 +79,7 @@ const copy = {
   },
   solutions: {
     eyebrow: "Hodí sa pre každý vstup",
-    titleLines: ["Jeden systém.", "Na každý vchod aj vjazd."],
+    titleLines: ["Jeden systém.", "Pre každý vstup."],
     subtitle: "WIFIGATE sa uplatní na najrôznejších miestach a na najrôznejšie účely.",
     imageAlt: "Aplikácia WIFIGATE v telefóne: brána domu, pracovisko a časovo obmedzený prístup pre hosťa",
   },
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["Lokálne alebo v cloude.", "Voľba je na vás."],
     subtitle: "WIFIGATE funguje lokálne, priamo z aplikácie a bez cloudových služieb. Balíky s predplatným pridávajú cloudové rozšírenia pre firmy, ktoré potrebujú viac.\nVyberiete si sami, podľa potreby.",
     audienceLabel: "Určené pre",
-    promise: "Automatická správa vstupu hostí pre každú rezerváciu.",
+    promise: "Automatická správa vstupu hostí pri každej rezervácii.",
     text: "Oprávnenie začne platiť pri check-ine a vyprší pri check-oute.\nBez kariet, kľúčov, kódov a schránok na kľúče.",
     audiences: ["Hotely", "Rekreačné apartmány", "Penzióny", "Parkovacie miesta na prenájom", "Prenájom skladov", "Padelové kurty", "A ďalšie…"],
     cta: "Objavte WIFIGATE Host",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Prehľad systému WIFIGATE: zariadenie, mobilná aplikácia a riadiaca doska so skrutkovacími svorkovnicami, USB Type-C a vstupom 12-24 V, Wi-Fi 6, Bluetooth LE a prijímačom 433.92MHz, spolu s funkciami platformy: neobmedzený počet pozvánok pre hostí, automatické API na pozvánky pre hostí, prevádzka bez SIM karty a routera, stabilita, rýchla pozvánka pre hosťa, história otvorení, automatické otváranie, až 50 udalostí, digitálne spárovanie ovládača, bezpečnosť a súkromie a žiadne poplatky za predplatné.",
+    imageAlt: "Prehľad systému WIFIGATE: zariadenie, mobilná aplikácia a riadiaca doska so skrutkovými svorkami, USB Type-C a vstupom 12-24 V, WiFi 6, Bluetooth LE a prijímačom 433.92MHz, spolu s funkciami platformy: neobmedzený počet pozvánok pre hostí, automatické API na pozvánky pre hostí, prevádzka bez SIM karty a routera, stabilita, rýchla pozvánka pre hosťa, história otvorení, automatické otváranie, až 50 udalostí, digitálne spárovanie ovládača, bezpečnosť a súkromie a žiadne poplatky za predplatné.",
     eyebrow: "Videonávody",
     title: "Jednoduché od prvého dňa.",
     subtitle: "Jasné pokyny na inštaláciu, každodenné používanie aj pokročilé nastavenia.",
@@ -111,7 +111,7 @@ const copy = {
       "Pripojenie cez QR kód",
       "Zobrazenie záznamu vstupov",
       "Otvorenie vstupu",
-      "Spárovanie RF ovládača",
+      "Spárovanie ovládača RF",
       "Nastavenie režimov prístupu",
     ],
     status: "Už čoskoro",
@@ -165,9 +165,9 @@ const copy = {
     whatsappButton: "Napíšte nám na WhatsApp",
   },
   footer: {
-    tagline: "Jedna aplikácia. Všetky vaše vchody aj vjazdy. Bezpečne, šifrovane a s ochranou vášho súkromia.",
+    tagline: "Jedna aplikácia. Všetky vaše vstupy. Bezpečne, šifrovane a s ochranou vášho súkromia.",
     taglineLines: [
-      "Jedna aplikácia. Všetky vaše vchody aj vjazdy.",
+      "Jedna aplikácia. Všetky vaše vstupy.",
       "Bezpečne, šifrovane a s ochranou vášho súkromia.",
     ],
     legalTitle: "Právne informácie",

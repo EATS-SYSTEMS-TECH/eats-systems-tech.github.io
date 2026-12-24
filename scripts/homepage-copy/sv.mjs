@@ -20,7 +20,7 @@ const copy = {
     textToggle: {"hide":"Dölj texten","show":"Visa texten"},
     statement: "WIFIGATE är ett smart styrsystem för att öppna och hantera grindar, dörrar, elektriska rulljalusier, parkeringsbommar och mycket mer, direkt från mobilen.",
     titleLines: ["En app.", "Alla dina ingångar."],
-    subtitle: "Smart åtkomst och styrning för hem, byggnader, företag och boendeanläggningar. Allt på en plattform, enkelt och smidigt.",
+    subtitle: "Smart åtkomst och styrning för hem, byggnader, företag och gästboenden. Allt på en plattform, enkelt och smidigt.",
     primaryCta: "Så fungerar det",
     secondaryCta: "Prata med vårt team",
     proofLabel: "Plattformens fördelar",
@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Säkerhet och integritet",
-        text: "Både kommunikationen med enheten och de data som sparas är krypterade. Därför förblir åtkomsten till din fastighet, och informationen om den, privat.",
+        text: "Både kommunikationen med enheten och de uppgifter som sparas är krypterade, så att åtkomsten till din fastighet och informationen om den förblir privata.",
       },
       {
         title: "Inga abonnemangsavgifter",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Översikt över WIFIGATE-systemet: enheten, mobilappen och styrkortet med skruvplintar, USB Type-C och 12-24V-ingång, Wi-Fi 6, Bluetooth LE och en mottagare på 433.92MHz, tillsammans med plattformens funktioner: obegränsat antal gästinbjudningar, ett automatiskt API för gästinbjudningar, inget SIM-kort och ingen router, stabilitet, snabb gästinbjudan, åtkomsthistorik, automatisk öppning, upp till 50 händelser, digital inlärning av fjärrkontroll, säkerhet och integritet samt inga abonnemangsavgifter.",
+    imageAlt: "Översikt över WIFIGATE-systemet: enheten, mobilappen och styrkortet med skruvplintar, USB Type-C och 12–24 V-ingång, WiFi 6, Bluetooth LE och en mottagare på 433.92MHz, tillsammans med plattformens funktioner: obegränsat antal gästinbjudningar, ett automatiskt API för gästinbjudningar, inget SIM-kort och ingen router, stabilitet, snabb gästinbjudan, åtkomsthistorik, automatisk öppning, upp till 50 händelser, digital inlärning av fjärrkontroll, säkerhet och integritet samt inga abonnemangsavgifter.",
     eyebrow: "Instruktionsvideor",
     title: "Enkelt från dag ett.",
     subtitle: "Tydlig vägledning för installation, daglig användning och avancerade inställningar.",

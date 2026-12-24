@@ -1,7 +1,7 @@
 // Página de WIFIGATE Manager en español.
 export default {
   metaTitle: "Entrada fluida en todos tus edificios | WIFIGATE Manager",
-  metaDescription: "Apertura automática e invitaciones sin códigos. Todos tus edificios en un panel. Para empresas de mantenimiento y juntas de propietarios. $1.90/mes por sistema.",
+  metaDescription: "Apertura automática, invitaciones sin código y todos tus edificios en un panel. Para empresas de mantenimiento y juntas de propietarios. $1.90 al mes por sistema.",
   marketing: {
     hero: {
       eyebrow: "WIFIGATE Manager",

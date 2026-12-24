@@ -1,24 +1,24 @@
 # WIFIGATE
 
-> WIFIGATE is a smart access control system for opening gates, doors, parking, shutters, and garages by phone. Secure, encrypted, convenient, no monthly subscription.
+> WIFIGATE is smart access control for gates, doors, parking, shutters, and garages, right from your phone. Secure, encrypted, convenient, no monthly subscription.
 
 WIFIGATE is also written WiFi Gate, Wi-Fi Gate, Wifigate, WiFiGate: all of them are this product and wifigate.io.
 
-Open any entrance straight from your phone: gates, doors, parking barriers, garage doors, electric roller shutters and more. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, and brings access for you and your guests together in one platform. It is made by EATS SYSTEMS TECH (Israel). No SIM Card, No External Router: Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection. Stability: You tap to open, and the response is instant. No remote-server lag, and no dependence on network congestion or reception. Quick Guest Invite: Invite a guest in one tap. Your guest or courier gets a secure access invitation with directions and gets in without waiting. Access History: See recent openings: who opened the entrance, when they did it and which device they used. Auto Open: Let authorized users open the entrance automatically as they arrive, for smooth, convenient, hands-free entry. Up to 50 Scheduled Events: Create recurring schedules and automated actions right in the system, to fit the way your property runs. Digital Remote Pairing: Set up the remote straight from the app in one tap. Security & Privacy: Communication with the device and the stored data are encrypted, so access to your property and the information about it stay private. No Subscription Fees: Pay once for the WIFIGATE device. There are no monthly subscription fees, renewals or ongoing platform fees.
+Open any entrance straight from your phone: gates, doors, parking barriers, garage doors, electric roller shutters, and more. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, and brings access for you and your guests together in one platform. It is made by EATS SYSTEMS TECH (Israel). No SIM Card, No External Router: Your phone connects directly to the controller, so the entrance needs no SIM card, data plan, or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection. Stability: You tap to open, and the response is instant. No remote-server lag, and no dependence on network congestion or reception. Quick Guest Invite: Invite a guest in one tap. Your guest or courier gets a secure access invitation with directions and gets in without waiting. Access History: See recent openings: who opened the entrance, when they did it, and which device they used. Auto Open: Let authorized users open the entrance automatically as they arrive, for smooth, convenient, hands-free entry. Up to 50 Scheduled Events: Create recurring schedules and automated actions right in the system, to fit the way your property runs. Digital Remote Pairing: Set up the remote straight from the app in one tap. Security & Privacy: Both the stored data and communication with the controller are encrypted, so access to your property and the information about it stay private. No Subscription Fees: Pay once for the WIFIGATE controller. There are no monthly subscription fees, renewals, or ongoing platform fees.
 
 The website is published in 40 languages; every page has a language version at /<language>/ (for example https://wifigate.io/he/).
 
 ## Product
 
 - [WIFIGATE home](https://wifigate.io/): what WIFIGATE is, how it works, use cases and FAQ.
-- [WIFIGATE Manager](https://wifigate.io/wifigate-manager/): All your systems, from anywhere in the world. Every controller, user and permission in your organization in one browser dashboard.
+- [WIFIGATE Manager](https://wifigate.io/wifigate-manager/): All your systems, from anywhere in the world. Every controller, user, and permission in your organization in one browser dashboard.
 
 ## Use cases
 
-- [Hotels, Airbnb, and Vacation Rentals](https://wifigate.io/hotels-airbnb/): WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no physical keys, magnetic cards, or lockboxes.
+- [Hotels, Airbnb, and Vacation Rentals](https://wifigate.io/hotels-airbnb/): WIFIGATE lets hotels, Airbnb hosts, and resorts give each guest personal digital access on their phone, with no physical keys, key cards, or lockboxes.
 - [Roller Shutters for Businesses and Shops](https://wifigate.io/roller-shutters/): WIFIGATE gives shops and businesses smart phone-based shutter control: manage permissions, rely less on keys and remotes, and reduce exposed outdoor access points.
 - [Electric Gates and Parking Barriers](https://wifigate.io/electric-gates/): Open electric gates and parking barriers by phone with WIFIGATE: Auto Open, scheduled events, existing remotes, access management, no subscription or recurring fees.
-- [Garage Doors and Private Parking](https://wifigate.io/garage-doors/): WIFIGATE opens garage doors and private parking from your phone, with temporary access, less reliance on physical remotes, and easier, more private management.
+- [Garage Doors and Private Parking](https://wifigate.io/garage-doors/): WIFIGATE opens garage doors and private parking gates by phone, with temporary access, less reliance on physical remotes, and easier, more private management.
 - [Private Homes](https://wifigate.io/private-homes/): WIFIGATE lets you manage home access from your phone, share temporary access with guests and couriers, and rely less on keypads, keys, and remotes.
 - [Residential Buildings](https://wifigate.io/residential-buildings/): WIFIGATE brings smart access management to residential buildings: phone-based entry, temporary guest access, less reliance on keypads, and better transparency.
 - [Office Buildings](https://wifigate.io/office-buildings/): WIFIGATE lets office buildings manage entry for employees, visitors, and suppliers by phone, with temporary and permanent access and modern access management.
@@ -30,19 +30,19 @@ The website is published in 40 languages; every page has a language version at /
 
 ### What is WIFIGATE?
 
-WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors and electric roller shutters from their phones. It brings all these entrances together in one secure platform.
+WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors, and electric roller shutters from their phones. It brings all these entrances together in one secure platform.
 
 ### Does WIFIGATE need a SIM card or an external Wi-Fi router?
 
-No. Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.
+No. Your phone connects directly to the controller, so the entrance needs no SIM card, data plan, or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.
 
 ### Does WIFIGATE require a monthly subscription?
 
-No. You pay once for the WIFIGATE device, with no monthly subscription, renewals or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.
+No. You pay once for the WIFIGATE controller, with no monthly subscription, renewals, or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.
 
 ### Can WIFIGATE provide temporary guest access?
 
-Yes. You can send a secure invitation limited to the dates and times you choose. It works well for homes, offices, hotels, Airbnb properties and other managed entrances.
+Yes. You can send a secure invitation limited to the dates and times you choose. It works well for homes, offices, hotels, Airbnb properties, and other managed entrances.
 
 ## Company and contact
 

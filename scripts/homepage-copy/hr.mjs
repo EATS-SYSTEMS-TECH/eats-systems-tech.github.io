@@ -37,7 +37,7 @@ const copy = {
       },
       {
         title: "Stabilnost",
-        text: "Jedan dodir i odziv je trenutačan. Bez kašnjenja udaljenog poslužitelja i bez ovisnosti o opterećenju mreže ili signalu.",
+        text: "Jedan dodir i odziv je trenutačan. Bez kašnjenja zbog udaljenog poslužitelja i bez ovisnosti o opterećenju mreže ili signalu.",
       },
       {
         title: "Brza pozivnica za goste",
@@ -53,7 +53,7 @@ const copy = {
       },
       {
         title: "Do 50 zakazanih događaja",
-        text: "Izradite ponavljajuće rasporede i automatske radnje izravno u sustavu, prilagođene načinu na koji vaš objekt funkcionira.",
+        text: "Izravno u sustavu izradite rasporede koji se ponavljaju i automatske radnje, u skladu s načinom na koji vaš objekt funkcionira.",
       },
       {
         title: "Digitalno uparivanje daljinskog upravljača",
@@ -75,7 +75,7 @@ const copy = {
     imageAlt: "Dostavljač slijedi plavu isprekidanu rutu do ulaza u stambenu zgradu, dok stanar u ruci drži telefon s aplikacijom WIFIGATE koja prikazuje vremenski ograničen pristup za gosta.",
     eyebrow: "Privatni pristup",
     title: "Zgrade i privatne kuće nisu javni prostori.",
-    description: "Umjesto da dijelite stalni kod portafona, uz WIFIGATE jednim dodirom možete poslati vremenski ograničeno dopuštenje za ulaz s uputama za dolazak. Tako smanjujete neovlaštene ulaske i rizik od krađe.",
+    description: "Umjesto da dijelite stalni kod za portafon, uz WIFIGATE jednim dodirom možete poslati vremenski ograničeno dopuštenje za ulaz s uputama za dolazak. Tako smanjujete neovlaštene ulaske i rizik od krađe.",
   },
   solutions: {
     eyebrow: "Prilagođeno svakom ulazu",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Pregled sustava WIFIGATE: uređaj, mobilna aplikacija i upravljačka pločica s vijčanim stezaljkama, priključkom USB Type-C, ulazom 12-24 V, Wi-Fi 6, Bluetooth LE i prijamnikom 433.92MHz, uz mogućnosti platforme: neograničen broj pozivnica za goste, API za automatske pozivnice za goste, bez SIM kartice i usmjerivača, stabilnost, brza pozivnica za goste, povijest otvaranja, automatsko otvaranje, do 50 događaja, digitalno uparivanje daljinskog upravljača, sigurnost i privatnost te bez pretplate.",
+    imageAlt: "Pregled sustava WIFIGATE: uređaj, mobilna aplikacija i upravljačka pločica s vijčanim stezaljkama, priključkom USB Type-C, ulazom 12-24 V, WiFi 6, Bluetooth LE i prijamnikom 433.92MHz, uz mogućnosti platforme: neograničen broj pozivnica za goste, API za automatske pozivnice za goste, bez SIM kartice i usmjerivača, stabilnost, brza pozivnica za goste, povijest otvaranja, automatsko otvaranje, do 50 događaja, digitalno uparivanje daljinskog upravljača, sigurnost i privatnost te rad bez pretplate.",
     eyebrow: "Videoupute",
     title: "Jednostavno od prvog dana.",
     subtitle: "Jasne upute za instalaciju, svakodnevno korištenje i napredne postavke.",
@@ -140,7 +140,7 @@ const copy = {
       },
       {
         question: "Može li WIFIGATE omogućiti privremeni pristup za goste?",
-        answer: "Da. Možete poslati sigurnu pozivnicu ograničenu na datume i sate koje odaberete, prikladnu za kuće, urede, hotele, Airbnb smještaje i druge ulaze kojima upravljate.",
+        answer: "Da. Možete poslati sigurnu pozivnicu ograničenu na datume i sate koje odaberete, prikladnu za kuće, urede, hotele, smještaj na Airbnbu i druge ulaze kojima upravljate.",
       },
     ],
   },
@@ -159,7 +159,7 @@ const copy = {
     distributorText: "Vi poznajete tržište i kupce, a mi donosimo proizvod, obuku i podršku.",
     distributorButton: "Postanite distributer",
     supportTitle: "Podrška za proizvod",
-    supportText: "Dobijte praktičnu pomoć od tima koji poznaje proizvod i razumije vašu instalaciju.",
+    supportText: "Praktičnu pomoć pružit će vam tim koji poznaje proizvod i razumije vašu instalaciju.",
     interestTitle: "Isplanirajte s nama rješenje za svoj ulaz",
     interestText: "Razgovarajte s nama o svojoj nekretnini, cijenama i rješenju koje odgovara vašim potrebama.",
     whatsappButton: "Pišite nam na WhatsApp",

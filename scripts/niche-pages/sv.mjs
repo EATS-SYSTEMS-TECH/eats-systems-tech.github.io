@@ -1,10 +1,10 @@
-// scripts/niche-pages/sv.mjs
-// Swedish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/sv.mjs
+// Swedish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart passersystem för grindar, dörrar och parkering",
-    "seoDescription": "WIFIGATE är ett smart passersystem: öppna grindar, dörrar, garage, rulljalusier och garageportar med mobilen. Säkert, krypterat och smidigt, utan månadsabonnemang.",
+    "seoDescription": "WIFIGATE är ett smart passersystem: öppna grind, dörr, garage, rulljalusi och garageport med mobilen. Säkert, krypterat och smidigt, utan månadsabonnemang.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, smart passersystem, öppna grind med mobilen, elektrisk grind, åtkomstkontroll, utan månadsabonnemang"
   },
   "where": {
@@ -128,7 +128,7 @@ export default {
         },
         {
           "question": "Hur skickar jag behörigheten till en gäst?",
-          "answer": "I WIFIGATE-appen väljer du ingång och anger datum och tider för vistelsen. Sedan skickar du en privat och säker inbjudan med e-postverifiering, kopplad till gästens telefonnummer."
+          "answer": "I WIFIGATE-appen väljer du ingång och anger datum och tider för vistelsen. Sedan skickar du en privat och säker inbjudan med e-postverifiering, knuten till gästens telefonnummer."
         },
         {
           "question": "Kan städ- och underhållspersonalen få egen åtkomst?",
@@ -412,7 +412,7 @@ export default {
           "title": "Åtkomsthistorik. Kontroll och insyn.",
           "text": "I historiken över de senaste öppningarna ser du vem som har öppnat grinden och när.",
           "tags": [
-            "Historik tillgänglig",
+            "Sparad historik",
             "Vem och när"
           ]
         }
@@ -829,7 +829,7 @@ export default {
           "title": "Se vem som har öppnat och när",
           "text": "I åtkomsthistoriken ser styrelsen eller förvaltningsbolaget vem som har öppnat och när.",
           "tags": [
-            "Historik tillgänglig",
+            "Sparad historik",
             "Förvaltningsbolag"
           ]
         },
@@ -906,7 +906,7 @@ export default {
       "highlights": [
         {
           "icon": "users",
-          "title": "Någon som börjar? Någon som slutar?",
+          "title": "Ny medarbetare? Någon som slutar?",
           "text": "Lägg till eller ta bort personen från listan i appen, i ett enda steg. Du behöver inte utfärda passerkort, samla in dem när någon slutar eller byta lås."
         },
         {
@@ -1190,7 +1190,7 @@ export default {
           "answer": "Ja. Med WIFIGATE Manager kan du samla dörrarna på flera filialer i en kontrollpanel och ge varje filial egna administratörer med åtkomst till just dess ingångar."
         },
         {
-          "question": "Går det att koppla en inbjudan för dörren till ett visst telefonnummer?",
+          "question": "Kan en inbjudan för dörren knytas till ett visst telefonnummer?",
           "answer": "Ja. Med en privat inbjudan är behörigheten avsedd för den inbjudna personens telefonnummer."
         },
         {
@@ -1456,7 +1456,7 @@ export default {
           "title": "Varje öppning registreras. Namn och tid.",
           "text": "Varje öppning sparas med användarens namn och tidpunkt, och systemets administratörer ser historiken i appen. Administratören kan stänga av historiken enligt anläggningens rutiner.",
           "tags": [
-            "Historik tillgänglig",
+            "Sparad historik",
             "Administratören bestämmer"
           ]
         },

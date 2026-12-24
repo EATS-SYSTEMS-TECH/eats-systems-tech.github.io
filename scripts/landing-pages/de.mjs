@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Was kostet das? Gibt es eine monatliche Gebühr?",
-        "answer": "Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo und ohne Dauerauftrag. Die geplanten Ereignisse sind inbegriffen. Für ein Angebot schreiben Sie uns per WhatsApp."
+        "answer": "Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo und ohne laufende Abbuchungen. Die geplanten Ereignisse sind inbegriffen. Für ein Angebot schreiben Sie uns per WhatsApp."
       }
     ]
   }

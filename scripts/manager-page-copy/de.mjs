@@ -16,7 +16,7 @@ export default {
         "eyebrow": "Auto Open",
         "title": "Ankommen, und schon öffnet sich der Eingang",
         "text": "Wenn Bewohner ankommen, öffnet sich die Tür oder das Tor automatisch. Das Smartphone bleibt in der Tasche, ganz ohne Handsender und ohne Code.",
-        "link": "Mehr zum Automatischen Öffnen"
+        "link": "Mehr zum automatischen Öffnen"
       },
       {
         "page": "quick-guest-invite",
@@ -26,7 +26,7 @@ export default {
           "Kuriere und Gäste erhalten mit einem Fingertipp einen Link, zum Beispiel per WhatsApp",
           "Der Link enthält eine zeitlich begrenzte Zutrittsberechtigung, die Anfahrtsbeschreibung und den Standort des Gebäudes",
           "Die Berechtigung endet von selbst: Eine Schnelleinladung für Kuriere ist 15 Minuten bis 24 Stunden gültig",
-          "Der Code macht nicht mehr die Runde unter Kurieren, Gästen und Servicekräften"
+          "Der Code macht nicht mehr die Runde unter Kurieren, Gästen und Dienstleistern"
         ],
         "link": "Mehr zur Gasteinladung"
       },
@@ -128,7 +128,7 @@ export default {
       "s2t": "Gebäude zum Dashboard hinzufügen",
       "s2x": "Exportieren Sie jedes System aus der App in [[das Dashboard auf der WIFIGATE-Website]].",
       "s3t": "Bewohner hinzufügen",
-      "s3x": "Fügen Sie Bewohner hinzu und legen Sie fest, wer das Automatische Öffnen nutzen und wer Gäste einladen darf. Richten Sie geplante Ereignisse ein und verwalten Sie Berechtigungen, Zutrittshistorie und das Öffnen aus der Ferne in jedem Browser."
+      "s3x": "Fügen Sie Bewohner hinzu und legen Sie fest, wer das automatische Öffnen nutzen und wer Gäste einladen darf. Richten Sie geplante Ereignisse ein und verwalten Sie Berechtigungen, Zutrittshistorie und das Öffnen aus der Ferne in jedem Browser."
     },
     "benefits": {
       "eyebrow": "Warum sich Gebäudedienstleister für WIFIGATE Manager entscheiden",
@@ -137,7 +137,7 @@ export default {
       "b1t": "Alle Gebäude an einem Ort",
       "b1x": "In einem einzigen Dashboard sehen Sie alle Ihre Gebäude auf einen Blick.",
       "b2t": "Ein Bewohner ist ausgezogen? Berechtigung entfernen, fertig",
-      "b2x": "Bewohner, Lieferanten und Servicekräfte sind in Sekunden hinzugefügt oder entfernt, ohne dass Sie den Code für das ganze Gebäude ändern müssen.",
+      "b2x": "Bewohner, Lieferanten und Dienstleister sind in Sekunden hinzugefügt oder entfernt, ohne dass Sie den Code für das ganze Gebäude ändern müssen.",
       "b3t": "Sie wissen, wer wann hereingekommen ist",
       "b3x": "Eine vollständige Zutrittshistorie für jedes Gebäude hilft, Beschwerden und Vorfälle zu klären.",
       "b4t": "Der Beirat verwaltet, Sie behalten die Kontrolle",
@@ -148,8 +148,8 @@ export default {
       "b6x": "Der WIFIGATE-Controller wird an vorhandene Tore, Eingangstüren, Parkschranken und Rolltore angeschlossen. Er arbeitet parallel zu einer bereits installierten Gegensprechanlage oder Zutrittskontrolle."
     },
     "faq": {
-      "q1": "Wie erhält ein Bewohner das Automatische Öffnen?",
-      "a1": "Der Administrator des Gebäudes gibt das Automatische Öffnen für den Bewohner direkt bei der Einladung frei.",
+      "q1": "Wie erhält ein Bewohner das automatische Öffnen?",
+      "a1": "Der Administrator des Gebäudes gibt das automatische Öffnen für den Bewohner direkt bei der Einladung frei.",
       "q2": "Wer kann Gasteinladungen verschicken?",
       "a2": "Administratoren sowie Bewohner, denen der Administrator es erlaubt hat\nEine Schnelleinladung für Kuriere ist 15 Minuten bis 24 Stunden gültig\nBewohner können ihre eigenen Einladungen widerrufen, der Administrator jede Einladung",
       "q3": "Muss der Gast eine App installieren?",

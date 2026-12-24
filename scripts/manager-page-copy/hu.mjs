@@ -6,7 +6,7 @@ export default {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Gördülékeny, automatikus belépés minden lakónak, az Ön összes épületében",
-      "lead": "A WIFIGATE Managerrel az épületüzemeltetők és a közös képviselők egy helyről kezelhetik az összes épület bejáratait. A lakók fennakadás nélkül bejutnak, a vendégek pedig a kaputelefon kódja helyett egyetlen gombnyomással ideiglenes jogosultságot kapnak.",
+      "lead": "A WIFIGATE Managerrel az épületüzemeltetők és a közös képviselők egy helyről kezelhetik az összes épület bejáratait. A lakók fennakadás nélkül bejutnak, a vendégek pedig a kaputelefon kódja helyett egyetlen koppintással ideiglenes jogosultságot kapnak.",
       "ctaPrimary": "Beszéljünk",
       "note": "Épületüzemeltetőknek, társasházkezelőknek és közös képviselőknek."
     },
@@ -23,10 +23,10 @@ export default {
         "eyebrow": "Vendégmeghívó",
         "title": "A kaputelefon kódja a lakóknál marad",
         "points": [
-          "A futárok és a vendégek egyetlen gombnyomással linket kapnak, például WhatsAppon",
+          "A futárok és a vendégek egyetlen koppintással linket kapnak, például WhatsAppon",
           "A link ideiglenes belépési jogosultságot, érkezési útmutatót és az épület helyét is tartalmazza",
           "A jogosultság magától lejár: a futárnak küldött gyors meghívó 15 perc és 24 óra közötti ideig érvényes",
-          "A kód többé nem jár kézről kézre a futárok, a vendégek és a szakemberek között"
+          "A kód többé nem jár kézről kézre a futárok, a vendégek és a szerelők között"
         ],
         "link": "Tovább a vendégmeghívóhoz"
       },
@@ -137,7 +137,7 @@ export default {
       "b1t": "Minden épület egy helyen",
       "b1x": "Az összes épülete egyetlen irányítópulton jelenik meg, így mindet egy pillantással áttekintheti.",
       "b2t": "Elköltözött egy lakó? Vonja vissza a jogosultságát",
-      "b2x": "Lakókat, beszállítókat és szakembereket másodpercek alatt hozzáadhat vagy törölhet, anélkül hogy az egész épületben kódot kellene cserélni.",
+      "b2x": "Lakókat, beszállítókat és szerelőket másodpercek alatt hozzáadhat vagy törölhet, anélkül hogy az egész épületben kódot kellene cserélni.",
       "b3t": "Tudja, ki lépett be és mikor",
       "b3x": "Teljes belépési előzmények minden épülethez, amelyek segítenek a panaszok és a rendkívüli események kivizsgálásában.",
       "b4t": "A közös képviselő kezeli, az irányítás Önnél marad",
@@ -157,7 +157,7 @@ export default {
       "q4": "Milyen rendszerek kezelhetők?",
       "a4": "A Gate, a Dual Control és az elektromos redőny típusú rendszerek, valamint ezek csoportjai. Az elektromos redőny csak az alkalmazásból, a redőny mellett állva működtethető.",
       "q5": "Kezelhetek több épületet vagy ügyfelet?",
-      "a5": "Igen. Minden terület vagy ügyfél lehet külön szervezet, saját adminisztrátorokkal. 3 szervezet ingyenes, minden további szervezet díja havi $1.",
+      "a5": "Igen. Minden terület vagy ügyfél lehet külön szervezet, saját adminisztrátorokkal. 3 szervezet ingyenes, minden további szervezet díja $1 havonta.",
       "q6": "Hány épület tartozhat egy szervezethez?",
       "a6": "Nincs korlátozás. Egy szervezethez annyi épület tartozhat, amennyit csak szeretne, és bármikor hozzáadhat új rendszereket.",
       "q7": "Mit lát a közös képviselő?",
@@ -172,7 +172,7 @@ export default {
       "a11": "Igen. Aktív előfizetésnél a havi díj legalább $1.90, azaz egy rendszer ára, társított rendszer nélkül is. Magához a WIFIGATE vezérlőhöz soha nem kell előfizetés."
     },
     "cta": {
-      "title": "Adjon lakóinak olyan belépést, amelynek előnyeit minden nap érzik",
+      "title": "Adjon lakóinak olyan belépést, amelynek előnyeit mindennap érzik",
       "text": "Mondja el, hány épületet kezel, és Önnel együtt megtervezzük az indulást.",
       "button": "Beszéljünk"
     },

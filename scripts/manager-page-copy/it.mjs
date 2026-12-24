@@ -143,7 +143,7 @@ export default {
       "b4t": "Il condominio gestisce, tu mantieni il controllo",
       "b4x": "Per ogni edificio puoi nominare amministratori dedicati, per esempio l’amministratore di condominio. Vedono solo il proprio edificio, non i dati di fatturazione.",
       "b5t": "Funziona anche senza internet",
-      "b5x": "L’apertura dal telefono vicino all’ingresso funziona via Bluetooth, anche quando nell’edificio non c’è internet.",
+      "b5x": "L’apertura dal telefono vicino all’ingresso funziona tramite Bluetooth, anche quando nell’edificio non c’è internet.",
       "b6t": "Funziona con gli impianti esistenti",
       "b6x": "Il controller WIFIGATE si collega a cancelli, porte d’ingresso, sbarre dei parcheggi e serrande esistenti, e funziona in parallelo al citofono o al sistema di controllo accessi già installato."
     },
@@ -163,7 +163,7 @@ export default {
       "q7": "Cosa vede l’amministratore di condominio?",
       "a7": "Gli amministratori di un’organizzazione gestiscono solo i sistemi della propria organizzazione.\n\nNon vedono le altre organizzazioni, i tuoi sistemi privati o i dati di fatturazione.",
       "q8": "Cosa succede se all’ingresso non c’è internet?",
-      "a8": "L’apertura dal telefono vicino all’ingresso funziona via Bluetooth e non dipende da internet, dal servizio o dall’abbonamento.",
+      "a8": "L’apertura dal telefono vicino all’ingresso funziona tramite Bluetooth e non dipende da internet, dal servizio o dall’abbonamento.",
       "q9": "I comandi sono sicuri?",
       "a9": "Dati e comandi viaggiano su connessioni crittografate tra la dashboard, i nostri server e il controller. Alla dashboard si accede con Google o Apple, più un codice di verifica.",
       "q10": "Come si calcola l’addebito mensile?",

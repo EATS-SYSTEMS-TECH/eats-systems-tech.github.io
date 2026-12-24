@@ -6,7 +6,7 @@ export default {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Ra vào nhẹ nhàng, tự động cho mọi cư dân, ở tất cả tòa nhà của bạn",
-      "lead": "WIFIGATE Manager giúp công ty bảo trì và ban quản trị tòa nhà quản lý lối vào của tất cả các tòa nhà từ một nơi. Cư dân ra vào không phải dừng chờ, còn khách nhận quyền ra vào tạm thời chỉ sau một lần chạm, thay cho mã cửa.",
+      "lead": "WIFIGATE Manager giúp công ty bảo trì và ban quản trị tòa nhà quản lý lối vào của tất cả các tòa nhà từ một nơi. Cư dân ra vào không phải dừng chờ, còn khách nhận quyền ra vào tạm thời chỉ sau một chạm, thay cho mã cửa.",
       "ctaPrimary": "Liên hệ với chúng tôi",
       "note": "Dành cho công ty bảo trì, công ty quản lý tòa nhà và ban quản trị tòa nhà."
     },
@@ -23,7 +23,7 @@ export default {
         "eyebrow": "Mời khách",
         "title": "Mã cửa chỉ ở trong tay cư dân",
         "points": [
-          "Người giao hàng và khách nhận đường link chỉ sau một lần chạm, chẳng hạn qua WhatsApp",
+          "Người giao hàng và khách nhận đường link chỉ sau một chạm, chẳng hạn qua WhatsApp",
           "Đường link gồm quyền ra vào tạm thời, chỉ dẫn đường đi và vị trí tòa nhà",
           "Quyền ra vào tự hết hạn: lời mời nhanh cho người giao hàng có hiệu lực từ 15 phút đến 24 giờ",
           "Mã cửa không còn bị chuyền tay giữa người giao hàng, khách và nhân viên dịch vụ"
@@ -51,11 +51,11 @@ export default {
       "systemsPer": "mỗi hệ thống, mỗi tháng*",
       "systemsRange": "Cửa sảnh, cổng bãi xe hay cửa cuốn điện: tất cả hệ thống được quản lý ở cùng một nơi.",
       "systemsDesc": null,
-      "systemsF1": "Tính phí hàng tháng theo số lượng hệ thống",
+      "systemsF1": "Tính phí hằng tháng theo số lượng hệ thống",
       "systemsF2": null,
       "systemsF3": "Hệ thống thêm vào giữa tháng được tính phí theo số ngày",
       "systemsF4": "Không ràng buộc thời hạn tối thiểu",
-      "systemsFootnote": "* Mức tối thiểu hàng tháng: $1.90, kể cả khi chưa có hệ thống nào được liên kết trong mục “Hệ thống của tôi”.",
+      "systemsFootnote": "* Mức tối thiểu hằng tháng: $1.90, kể cả khi chưa có hệ thống nào được liên kết trong mục “Hệ thống của tôi”.",
       "organizationsName": "Tổ chức",
       "organizationsPer": "mỗi tổ chức bổ sung, mỗi tháng",
       "organizationsRange": "Bạn quản lý nhiều tòa nhà? Hãy chia thành các tổ chức theo khu vực hoặc khách hàng, mỗi tổ chức có quản trị viên riêng và không truy cập được vào các tổ chức khác.",
@@ -108,7 +108,7 @@ export default {
     },
     "calculator": {
       "heading": "Công cụ tính giá WIFIGATE Manager",
-      "lead": "Chọn số hệ thống và tổ chức của bạn để xem ngay giá hàng tháng.",
+      "lead": "Chọn số hệ thống và tổ chức của bạn để xem ngay giá hằng tháng.",
       "systems": "Số hệ thống",
       "organizations": "Số tổ chức",
       "organizationsNote": "Miễn phí 3 tổ chức đầu tiên",
@@ -166,7 +166,7 @@ export default {
       "a8": "Việc mở bằng điện thoại ở gần lối vào dùng Bluetooth, không phụ thuộc vào internet, dịch vụ hay gói thuê bao.",
       "q9": "Các lệnh có được bảo mật không?",
       "a9": "Dữ liệu và lệnh được truyền qua các kết nối mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm mã xác minh.",
-      "q10": "Phí hàng tháng được tính như thế nào?",
+      "q10": "Phí hằng tháng được tính như thế nào?",
       "a10": "$1.90 mỗi tháng cho mỗi hệ thống\nHệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển\nPhí được thu một lần vào đầu mỗi tháng cho tháng trước đó\nGiá tính bằng đô la Mỹ, chưa gồm VAT",
       "q11": "Có mức phí tối thiểu không?",
       "a11": "Có. Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, bằng giá của một hệ thống, kể cả khi chưa liên kết hệ thống nào. Bản thân bộ điều khiển WIFIGATE không bao giờ cần gói thuê bao."

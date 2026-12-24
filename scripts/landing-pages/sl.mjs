@@ -8,7 +8,7 @@ export default {
     "mentionsName": "Šabat",
     "eyebrow": "Načrtovani dogodki WIFIGATE",
     "title": "Šabatni časovnik za električna dvoriščna vrata: ob šabatu se vam ni treba ničesar dotakniti",
-    "heroLead": "V aplikaciji vnaprej nastavite, kdaj naj vrata ostanejo odprta, na primer že pred začetkom šabata in vse do časa po njegovem koncu, urnik pa se vsak teden ponovi sam. Na sam šabat nikomur ni treba pritisniti na daljinec, odpreti aplikacije ali se dotakniti gumba.",
+    "heroLead": "V aplikaciji vnaprej nastavite, kdaj naj vrata ostanejo odprta, na primer od časa pred začetkom šabata do časa po njegovem koncu, urnik pa se vsak teden ponovi sam. Na sam šabat nikomur ni treba pritisniti na daljinec, odpreti aplikacije ali se dotakniti gumba.",
     "highlights": [
       {
         "icon": "clock",

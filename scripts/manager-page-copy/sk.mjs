@@ -1,14 +1,14 @@
 // WIFIGATE Manager marketing copy (sk).
 export default {
   "metaTitle": "Plynulý vstup do všetkých vašich budov | WIFIGATE Manager",
-  "metaDescription": "Automatické otváranie obyvateľom, pozvánky hosťom namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre údržbárske firmy a spoločenstvá. $1.90/systém mesačne.",
+  "metaDescription": "Obyvateľom automatické otváranie, hosťom pozvánky namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre firmy na údržbu a spoločenstvá. $1.90/systém mesačne.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Plynulý automatický vstup pre každého obyvateľa vo všetkých vašich budovách",
-      "lead": "S WIFIGATE Manager spravujú údržbárske firmy a spoločenstvá vlastníkov vstupy do všetkých svojich budov z jedného miesta. Obyvatelia vojdú bez zdržania a hostia namiesto kódu od vchodu dostanú dočasné oprávnenie jediným ťuknutím.",
+      "lead": "WIFIGATE Manager umožňuje firmám na údržbu a spoločenstvám vlastníkov spravovať vstupy do všetkých budov z jedného miesta. Obyvatelia vojdú bez zdržania a hostia namiesto kódu od vchodu dostanú dočasné oprávnenie jediným ťuknutím.",
       "ctaPrimary": "Kontaktujte nás",
-      "note": "Pre údržbárske firmy, správcovské spoločnosti a spoločenstvá vlastníkov."
+      "note": "Pre firmy na údržbu budov, správcovské spoločnosti a spoločenstvá vlastníkov."
     },
     "spotlights": [
       {
@@ -25,7 +25,7 @@ export default {
         "points": [
           "Kuriéri a hostia dostanú odkaz jedným ťuknutím, napríklad cez WhatsApp",
           "Odkaz obsahuje dočasné oprávnenie na vstup, pokyny k príchodu a polohu budovy",
-          "Oprávnenie vyprší samo: rýchla pozvánka pre kuriéra platí od 15 minút do 24 hodín",
+          "Oprávnenie vyprší samo: rýchla pozvánka pre kuriéra platí 15 minút až 24 hodín",
           "Kód už nekoluje medzi kuriérmi, hosťami a servisnými pracovníkmi"
         ],
         "link": "Viac o pozvánkach pre hostí"
@@ -35,7 +35,7 @@ export default {
         "eyebrow": "Spravujte pohodlne a jednoducho",
         "title": "Všetky budovy v jednom ovládacom paneli",
         "points": [
-          "Používatelia, hostia, naplánované udalosti a história vstupov, všetko na jednom mieste",
+          "Používatelia, hostia, plánované udalosti a história vstupov, všetko na jednom mieste",
           "Jednoduché a prehľadné rozhranie, ktoré spoľahlivo funguje vo všetkých vašich budovách",
           "Všetko spravujete bezpečne"
         ],
@@ -128,12 +128,12 @@ export default {
       "s2t": "Pridajte budovy do ovládacieho panela",
       "s2x": "Každý systém exportujte z aplikácie do [[ovládacieho panela na webe WIFIGATE]].",
       "s3t": "Pridajte obyvateľov",
-      "s3x": "Pridajte obyvateľov a vyberte, komu povolíte automatické otváranie a kto môže pozývať hostí. Nastavte naplánované udalosti a spravujte oprávnenia, históriu aj otváranie na diaľku z ľubovoľného prehliadača."
+      "s3x": "Pridajte obyvateľov a vyberte, komu povolíte automatické otváranie a kto môže pozývať hostí. Nastavte plánované udalosti a spravujte oprávnenia, históriu aj otváranie na diaľku z ľubovoľného prehliadača."
     },
     "benefits": {
-      "eyebrow": "Prečo si údržbárske firmy vyberajú WIFIGATE Manager",
+      "eyebrow": "Prečo si firmy na údržbu vyberajú WIFIGATE Manager",
       "title": "Plynulý vstup. V každej budove.",
-      "subtitle": "Všetko, čo údržbárska firma potrebuje, aby mali obyvatelia plynulý vstup vo všetkých budovách.",
+      "subtitle": "Všetko, čo firma na údržbu budov potrebuje, aby mali obyvatelia plynulý vstup do každej budovy.",
       "b1t": "Všetky budovy na jednom mieste",
       "b1x": "Všetky vaše budovy nájdete v jednom ovládacom paneli a máte ich naraz pred očami.",
       "b2t": "Obyvateľ sa odsťahoval? Zrušte mu oprávnenie",
@@ -151,7 +151,7 @@ export default {
       "q1": "Ako získa obyvateľ automatické otváranie?",
       "a1": "Správca budovy mu automatické otváranie povolí hneď pri pozvaní.",
       "q2": "Kto môže posielať pozvánky pre hostí?",
-      "a2": "Správcovia a obyvatelia, ktorým to správca povolil\nRýchla pozvánka pre kuriéra platí od 15 minút do 24 hodín\nObyvateľ môže zrušiť pozvánky, ktoré poslal, a správca môže zrušiť ktorúkoľvek pozvánku",
+      "a2": "Správcovia a obyvatelia, ktorým to správca povolil\nRýchla pozvánka pre kuriéra platí 15 minút až 24 hodín\nObyvateľ môže zrušiť pozvánky, ktoré poslal, a správca môže zrušiť ktorúkoľvek pozvánku",
       "q3": "Musí si hosť nainštalovať aplikáciu?",
       "a3": "Áno, aplikáciu WIFIGATE. Hosť otvorí odkaz, ktorý dostal, a po príchode otvorí vstup telefónom.",
       "q4": "Aké systémy sa dajú spravovať?",

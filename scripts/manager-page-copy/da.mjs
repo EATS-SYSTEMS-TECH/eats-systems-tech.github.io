@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (da).
 export default {
   "metaTitle": "Ubesværet adgang i alle dine bygninger | WIFIGATE Manager",
-  "metaDescription": "Automatisk åbning til beboere og gæsteinvitationer frem for dørkode. Alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $1.90 pr. system pr. måned.",
+  "metaDescription": "Automatisk åbning til beboere, gæsteinvitationer i stedet for dørkoder, alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $1.90 pr. system pr. måned.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -126,7 +126,7 @@ export default {
       "s1t": "Installer en controller ved indgangen",
       "s1x": "Installer en WIFIGATE-controller ved porten, døren eller bommen i hver bygning, og slut den til WiFi.",
       "s2t": "Føj bygningerne til dashboardet",
-      "s2x": "Eksporter hvert system fra appen til [[dashboardet på WIFIGATE-websitet]].",
+      "s2x": "Eksporter hvert system fra appen til [[dashboardet på WIFIGATEs hjemmeside]].",
       "s3t": "Tilføj beboerne",
       "s3x": "Tilføj beboere, og vælg, hvem der får automatisk åbning, og hvem der må invitere gæster. Opret planlagte hændelser, og styr adgang, historik og fjernåbning fra enhver browser."
     },

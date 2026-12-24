@@ -1,10 +1,10 @@
-// scripts/niche-pages/de.mjs
-// German: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/de.mjs
+// German: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smarte Zutrittskontrolle für Tor, Tür und Parkplatz",
-    "seoDescription": "WIFIGATE öffnet Tore, Türen, Parkzufahrten, Rollläden und Garagen per Smartphone: smarte Zutrittskontrolle, sicher, verschlüsselt, bequem und ohne Monatsabo.",
+    "seoDescription": "WIFIGATE öffnet Tore, Türen, Parkzufahrten, Rolltore und Garagen per Smartphone: smarte Zutrittskontrolle, sicher, verschlüsselt, bequem und ohne Monatsabo.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, smarte Zutrittskontrolle, Tor per Handy öffnen, elektrisches Tor, Zutrittskontrolle, ohne monatliches Abo"
   },
   "where": {
@@ -110,8 +110,8 @@ export default {
         },
         {
           "icon": "zap",
-          "title": "Schnelle Gasteinladung, in Sekunden verschickt.",
-          "text": "Sie müssen jetzt gleich jemanden hereinlassen? Eine schnelle Gasteinladung gilt ab dem Versand, und Sie wählen die Dauer: von 15 Minuten bis 24 Stunden.",
+          "title": "Schnelleinladung, in Sekunden verschickt.",
+          "text": "Sie müssen jetzt gleich jemanden hereinlassen? Eine Schnelleinladung für Gäste gilt ab dem Versand, und Sie wählen die Dauer: von 15 Minuten bis 24 Stunden.",
           "tags": [
             "Gilt ab Versand",
             "Bis zu 24 Stunden"
@@ -318,7 +318,7 @@ export default {
           "text": "Sie zahlen einmalig für das Gerät, ohne Monatsabo und ohne wiederkehrende Kosten."
         }
       ],
-      "paragraph": "Elektrische Tore und Parkschranken werden von Bewohnern, Mitarbeitern, Gästen und Lieferanten genutzt. Doch Handsender und Codes zu verwalten und auf Anruf das Tor zu öffnen, wird schnell mühsam. Mit WIFIGATE öffnen Sie das Tor per Smartphone, vergeben dauerhafte oder zeitlich begrenzte Berechtigungen, nutzen das automatische Öffnen für Stammnutzer und legen bei Bedarf geplante Ereignisse an. Das System ist auf einen sicheren, verschlüsselten und privaten Betrieb ausgelegt, ohne Monatsabo oder laufende Abbuchungen, und vorhandene Handsender lassen sich neben der App weiter nutzen.",
+      "paragraph": "Elektrische Tore und Parkschranken werden von Bewohnern, Mitarbeitern, Gästen und Lieferanten genutzt. Doch Handsender und Codes zu verwalten und auf Anruf das Tor zu öffnen, wird schnell mühsam. Mit WIFIGATE öffnen Sie das Tor per Smartphone, vergeben dauerhafte oder zeitlich begrenzte Berechtigungen, nutzen das automatische Öffnen für regelmäßige Nutzer und legen bei Bedarf geplante Ereignisse an. Das System ist auf einen sicheren, verschlüsselten und privaten Betrieb ausgelegt, ohne Monatsabo oder laufende Abbuchungen, und vorhandene Handsender lassen sich neben der App weiter nutzen.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -376,7 +376,7 @@ export default {
           "title": "Das Tor öffnet sich, wenn Sie ankommen.",
           "text": "Berechtigte Nutzer kommen automatisch hinein.",
           "tags": [
-            "Stammnutzer",
+            "Regelmäßige Nutzer",
             "Tägliche Einfahrt"
           ]
         },
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Kann ich sehen, wer das Tor wann geöffnet hat?",
           "answer": "Ja*. Wenn die Zutrittshistorie aktiviert ist, sehen Sie in der App, wer das Tor wann geöffnet hat.",
-          "note": "* Mit WIFIGATE Manager und einem Controller mit WiFi-Verbindung können Sie die Historie im Web-Dashboard von überall einsehen und Berechtigungen verwalten."
+          "note": "* Mit WIFIGATE Manager und einem Controller mit WiFi-Verbindung können Sie über das Dashboard im Browser von überall die Historie einsehen und Berechtigungen verwalten."
         }
       ]
     },
@@ -608,7 +608,7 @@ export default {
     "private-homes": {
       "label": "Privathäuser",
       "title": "Smarter Zutritt für Privathäuser",
-      "heroLead": "Sie kommen nach Hause, und das Tor öffnet sich automatisch, während das Smartphone in der Tasche bleibt. Gästen und Paketboten schicken Sie einen Link mit Anfahrtsbeschreibung und zeitlich begrenzter Zutrittsberechtigung. So müssen Sie nicht bei jedem Besuch den Türcode herausgeben.",
+      "heroLead": "Sie kommen nach Hause, und das Tor öffnet sich automatisch, während das Smartphone in der Tasche bleibt. Gästen und Kurieren schicken Sie einen Link mit Anfahrtsbeschreibung und zeitlich begrenzter Zutrittsberechtigung. So müssen Sie nicht bei jedem Besuch den Türcode herausgeben.",
       "highlights": [
         {
           "icon": "handsfree",
@@ -617,7 +617,7 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "Ein Zugangslink auf Zeit für Gäste und Paketboten",
+          "title": "Ein Zugangslink auf Zeit für Gäste und Kuriere",
           "text": "Per Fingertipp senden Sie einen Link mit Anfahrtsbeschreibung und einer Zutrittsberechtigung für die Zeit, die Sie wählen."
         },
         {
@@ -626,14 +626,14 @@ export default {
           "text": "Alle im Haushalt und Dienstleister, die regelmäßig kommen, erhalten ihre eigene Berechtigung. In der App sehen Sie, wer Zutritt hat, und können Berechtigungen bei Bedarf entziehen."
         }
       ],
-      "paragraph": "In Privathäusern können Codetastaturen, Schlüssel und Handsender zur Schwachstelle werden. Mit der Zeit nutzen sich die Tasten ab oder zeigen Spuren, Handsender können verloren gehen oder von Hand zu Hand wandern, und manchmal behalten Paketboten, Dienstleister oder Gäste den Code, den sie einmal bekommen haben, auch wenn sie ihn längst nicht mehr brauchen. Mit WIFIGATE verwalten Sie den Eingang per Smartphone, geben Gästen Zutritt auf Zeit, ohne einen festen Code preiszugeben, und entziehen Berechtigungen ganz einfach, ohne Schlösser, Codes oder Handsender auszutauschen.",
+      "paragraph": "In Privathäusern können Codetastaturen, Schlüssel und Handsender zur Schwachstelle werden. Mit der Zeit nutzen sich die Tasten ab oder zeigen Spuren, Handsender können verloren gehen oder von Hand zu Hand wandern, und manchmal behalten Kuriere, Dienstleister oder Gäste den Code, den sie einmal bekommen haben, auch wenn sie ihn längst nicht mehr brauchen. Mit WIFIGATE verwalten Sie den Eingang per Smartphone, geben Gästen Zutritt auf Zeit, ohne einen festen Code preiszugeben, und entziehen Berechtigungen ganz einfach, ohne Schlösser, Codes oder Handsender auszutauschen.",
       "benefits": [
         {
           "icon": "send",
-          "title": "Berechtigung auf Zeit. Für Paketboten, Gäste und Handwerker.",
+          "title": "Berechtigung auf Zeit. Für Kuriere, Gäste und Handwerker.",
           "text": "Sie schicken Ihrem Gast einen Link mit den Standortdetails und einer zeitlich begrenzten Berechtigung zum Öffnen, ohne den Türcode weiterzugeben.",
           "tags": [
-            "Paketboten",
+            "Kuriere",
             "Gäste",
             "Handwerker"
           ],
@@ -649,7 +649,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Weniger Risiko durch weitergereichte Codes und Handsender.",
-          "text": "Jeder hat eine persönliche Berechtigung auf dem Smartphone. Paketboten und Gästen müssen Sie also weder einen festen Code noch einen Handsender geben.",
+          "text": "Jeder hat eine persönliche Berechtigung auf dem Smartphone. Kurieren und Gästen müssen Sie also weder einen festen Code noch einen Handsender geben.",
           "tags": [
             "Persönliche Berechtigung",
             "Zutritt auf Zeit"
@@ -684,10 +684,10 @@ export default {
         {
           "icon": "users",
           "title": "Die ganze Familie. Einfach verwaltet.",
-          "text": "Fügen Sie in der App Familienmitglieder und Stammnutzer hinzu, jeweils mit persönlicher Zutrittsberechtigung.",
+          "text": "Fügen Sie in der App Familienmitglieder und weitere regelmäßige Nutzer hinzu, jeweils mit persönlicher Zutrittsberechtigung.",
           "tags": [
             "Familienmitglieder",
-            "Stammnutzer"
+            "Regelmäßige Nutzer"
           ]
         },
         {
@@ -709,8 +709,8 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Smarter Zutritt fürs Privathaus ohne gemeinsamen Code | WIFIGATE",
-      "seoDescription": "Zutritt zum Privathaus per Smartphone verwalten: mit WIFIGATE Berechtigungen auf Zeit für Gäste und Paketboten, weniger Codes, Schlüssel und Handsender.",
+      "seoTitle": "Privathaus: smarter Zutritt ohne gemeinsamen Code | WIFIGATE",
+      "seoDescription": "Zutritt zum Privathaus per Smartphone verwalten: mit WIFIGATE Berechtigungen auf Zeit für Gäste und Kuriere, weniger Codes, Schlüssel und Handsender.",
       "imageAlt": "Frau öffnet das Eingangstor eines Privathauses mit dem Smartphone statt mit der Codetastatur",
       "faq": [
         {
@@ -749,7 +749,7 @@ export default {
         {
           "icon": "invite",
           "title": "Anfahrtsbeschreibung per Fingertipp",
-          "text": "Gäste, Paketboten und Handwerker erhalten in einem Link die Anfahrtsbeschreibung und eine zeitlich begrenzte Zutrittsberechtigung und finden allein bis zur Tür."
+          "text": "Gäste, Kuriere und Handwerker erhalten in einem Link die Anfahrtsbeschreibung und eine zeitlich begrenzte Zutrittsberechtigung und finden allein bis zur Tür."
         },
         {
           "icon": "handsfree",
@@ -841,7 +841,7 @@ export default {
             "In der App",
             "Im Dashboard von WIFIGATE Manager*"
           ],
-          "note": "* Mit WIFIGATE Manager und einem Controller mit WiFi-Verbindung können Sie im Web-Dashboard von überall Berechtigungen verwalten und die Zutrittshistorie einsehen."
+          "note": "* Mit WIFIGATE Manager und einem Controller mit WiFi-Verbindung können Sie über das Dashboard im Browser von überall Berechtigungen verwalten und die Zutrittshistorie einsehen."
         },
         {
           "icon": "home",
@@ -861,12 +861,12 @@ export default {
           "answer": "Die Bewohner öffnen Haustür, Tor oder Parkplatzzufahrt per Smartphone, jeder mit seiner eigenen Berechtigung."
         },
         {
-          "question": "Wie kommen Gäste und Paketboten hinein?",
+          "question": "Wie kommen Gäste und Kuriere hinein?",
           "answer": "Ein Bewohner sendet per Fingertipp eine zeitlich begrenzte Gasteinladung mit Anfahrtsbeschreibung, ohne einen festen Code preiszugeben."
         },
         {
           "question": "Wie lange ist eine Gasteinladung gültig?",
-          "answer": "Eine schnelle Einladung für einen Paketboten gilt je nach Wahl 15 Minuten bis 24 Stunden und endet von selbst."
+          "answer": "Eine Schnelleinladung für Kuriere gilt je nach Wahl 15 Minuten bis 24 Stunden und endet von selbst."
         },
         {
           "question": "Kann der Verwaltungsbeirat sehen, wer Zutritt hat?",
@@ -890,7 +890,7 @@ export default {
         },
         {
           "question": "Braucht der Gebäudeeingang Internet?",
-          "answer": "Nein*. Das Öffnen per Smartphone am Eingang funktioniert über Bluetooth und ist nicht vom Internet abhängig. Auch wenn der Controller mit dem WiFi-Netzwerk verbunden ist, läuft das Öffnen per Smartphone am Eingang weiterhin über Bluetooth.",
+          "answer": "Nein*. Vor Ort öffnen Sie den Eingang per Smartphone über Bluetooth, unabhängig vom Internet. Auch wenn der Controller mit dem WiFi-Netzwerk verbunden ist, läuft das Öffnen per Smartphone am Eingang weiterhin über Bluetooth.",
           "note": "* Um das Gebäude über das Dashboard von WIFIGATE Manager aus der Ferne zu verwalten, verbinden Sie den Controller am Eingang mit dem WiFi-Netzwerk."
         },
         {
@@ -916,7 +916,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Ein Zutrittsprotokoll für Betrieb und Kontrolle",
+          "title": "Eine Zutrittshistorie für Betrieb und Kontrolle",
           "text": "Jede Öffnung wird mit Nutzername, Datum und Uhrzeit protokolliert. So können Sie jederzeit prüfen, wer eine Etage, das Lager oder die Tiefgarage betreten hat."
         }
       ],
@@ -995,7 +995,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Unsichtbar installiert, ohne Umbau am Gebäude",
-          "text": "Der Controller wird verdeckt installiert und an das vorhandene Zugangssystem angeschlossen. Türen, Lobby und Fassade bleiben, wie sie sind. Neu ist nur, dass Sie auch per Smartphone öffnen können.",
+          "text": "Der Controller wird verdeckt installiert und an das vorhandene Zutrittssystem angeschlossen. Türen, Lobby und Fassade bleiben, wie sie sind. Neu ist nur, dass Sie auch per Smartphone öffnen können.",
           "tags": [
             "Unsichtbar installiert",
             "Kein Umbau"
@@ -1032,8 +1032,8 @@ export default {
           "answer": "Eingangstüren mit kompatiblem elektrischem Schloss oder Magnetschloss, Türen zu Etagen und Räumen sowie Tiefgarageneinfahrten. Alle lassen sich mit derselben App öffnen, und Sie legen für jeden Nutzer fest, zu welchen Eingängen er Zutritt hat."
         },
         {
-          "question": "Muss ich die Türen oder das vorhandene Zugangssystem austauschen?",
-          "answer": "Nein. Der Controller wird unsichtbar installiert und nach einer Kompatibilitätsprüfung an das vorhandene Zugangssystem angeschlossen. Türen, Schlösser und Gegensprechanlage bleiben in Gebrauch."
+          "question": "Muss ich die Türen oder das vorhandene Zutrittssystem austauschen?",
+          "answer": "Nein. Der Controller wird unsichtbar installiert und nach einer Kompatibilitätsprüfung an das vorhandene Zutrittssystem angeschlossen. Türen, Schlösser und Gegensprechanlage bleiben in Gebrauch."
         },
         {
           "question": "Braucht der Gebäudeeingang Internet?",
@@ -1106,7 +1106,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Zutritt auf Zeit, der von selbst endet.",
-          "text": "Gäste, Lieferanten und Servicekräfte erhalten eine zeitlich begrenzte Zutrittsberechtigung, die auch die Anfahrtsbeschreibung enthält.",
+          "text": "Gäste, Lieferanten und Dienstleister erhalten eine zeitlich begrenzte Zutrittsberechtigung, die auch die Anfahrtsbeschreibung enthält.",
           "tags": [
             "Lieferanten",
             "Techniker",
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Wissen, wer wann hereingekommen ist",
-          "text": "Im Lauf des Tages ist mal mehr, mal weniger los. Das Zutrittsprotokoll zeigt, wer den Eingang wann geöffnet hat."
+          "text": "Im Lauf des Tages ist mal mehr, mal weniger los. Die Zutrittshistorie zeigt, wer den Eingang wann geöffnet hat."
         }
       ],
       "paragraph": "Sportanlagen, Padelplätze, Tennisplätze, Fitnessstudios und Trainingszentren müssen den Zutritt für Mitglieder, Trainer, Personal und Gäste regeln. Mit WIFIGATE geben Sie per Smartphone Zutritt auf Zeit oder auf Dauer, sind weniger auf einen gemeinsamen Schlüssel oder Code angewiesen und machen den Zutritt für die Nutzer angenehmer, besonders dort, wo der Andrang im Lauf des Tages schwankt.",
@@ -1303,7 +1303,7 @@ export default {
             "Padelplätze",
             "Tennisplätze",
             "Fitnessstudios",
-            "Und mehr…"
+            "Und mehr"
           ]
         }
       ],

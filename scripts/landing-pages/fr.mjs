@@ -13,7 +13,7 @@ export default {
       {
         "icon": "clock",
         "title": "Un seul réglage, valable chaque Chabbat",
-        "text": "Ajoutez un événement vert « Portail ouvert » le vendredi et un autre le samedi : ils se répètent tout seuls chaque semaine. Le planning est enregistré et s’exécute dans le boîtier du portail lui-même, et non sur le téléphone de quelqu’un."
+        "text": "Ajoutez un événement vert « Portail ouvert » le vendredi et un autre le samedi : ils se répètent tout seuls chaque semaine. Le planning est enregistré et s’exécute dans le contrôleur WIFIGATE lui-même, et non sur le téléphone de quelqu’un."
       },
       {
         "icon": "calendar",
@@ -28,7 +28,7 @@ export default {
     ],
     "intro": {
       "title": "Qu’est-ce qu’une minuterie de Chabbat pour portail électrique ?",
-      "text": "Une minuterie de Chabbat pour portail électrique est un planning qui maintient le portail ouvert, ou fermé, à heures fixes pendant Chabbat et les fêtes, pour que l’on puisse entrer et sortir sans que personne ne l’actionne. Avec WIFIGATE, ce planning est intégré au boîtier relié à la carte de commande du portail existant : vous programmez à l’avance dans l’application jusqu’à 50 événements, par pas de 10 minutes, et le boîtier les exécute lui-même, sans internet au portail et sans abonnement mensuel. Il n’y a pas d’interrupteur « mode Chabbat » séparé : tout se règle dans l’écran « Événements programmés » de l’application."
+      "text": "Une minuterie de Chabbat pour portail électrique est un planning qui maintient le portail ouvert, ou fermé, à heures fixes pendant Chabbat et les fêtes, pour que l’on puisse entrer et sortir sans que personne ne l’actionne. Avec WIFIGATE, ce planning est intégré au contrôleur relié à la carte de commande du portail existant : vous programmez à l’avance dans l’application jusqu’à 50 événements, par pas de 10 minutes, et le contrôleur les exécute lui-même, sans internet au portail et sans abonnement mensuel. Il n’y a pas d’interrupteur « mode Chabbat » séparé : tout se règle dans l’écran « Événements programmés » de l’application."
     },
     "steps": {
       "title": "Comment régler une minuterie de Chabbat pour portail électrique",
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Un seul réglage. Valable chaque Chabbat.",
-        "text": "Ajoutez des événements verts « Portail ouvert » le vendredi et le samedi, et le boîtier du portail les exécute tout seul chaque semaine.",
+        "text": "Ajoutez des événements verts « Portail ouvert » le vendredi et le samedi, et le contrôleur WIFIGATE les exécute tout seul chaque semaine.",
         "tags": [
           "Jusqu’à 50 événements",
           "Par pas de 10 minutes"
@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Sans SIM, sans internet au portail et sans abonnement mensuel",
-        "text": "Le portail n’a besoin que d’électricité, le téléphone se connecte directement au boîtier, et vous payez ce boîtier une seule fois.",
+        "text": "Le portail n’a besoin que d’électricité. Le téléphone se connecte directement au contrôleur, que vous payez une seule fois.",
         "tags": [
           "Électricité uniquement",
           "Paiement unique"
@@ -153,7 +153,7 @@ export default {
         },
         {
           "label": "Où se trouve le planning",
-          "value": "Enregistré et exécuté dans le boîtier du portail"
+          "value": "Enregistré et exécuté dans le contrôleur WIFIGATE"
         },
         {
           "label": "Ce qu’il faut au portail",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Paiement",
-          "value": "Une seule fois pour le boîtier, sans abonnement mensuel"
+          "value": "Une seule fois pour le contrôleur, sans abonnement mensuel"
         }
       ]
     },
@@ -181,11 +181,11 @@ export default {
     "faq": [
       {
         "question": "Faut-il toucher un téléphone, une télécommande ou un bouton pendant Chabbat ?",
-        "answer": "Non. Le planning est enregistré et s’exécute dans le boîtier du portail : pendant Chabbat, personne n’a besoin d’ouvrir une application, d’appuyer sur une télécommande ni de toucher un bouton. Ce qui se passe en cas de coupure de courant est expliqué dans une question séparée, plus bas."
+        "answer": "Non. Le planning est enregistré et s’exécute dans le contrôleur WIFIGATE : pendant Chabbat, personne n’a besoin d’ouvrir une application, d’appuyer sur une télécommande ni de toucher un bouton. Ce qui se passe en cas de coupure de courant est expliqué dans une question séparée, plus bas."
       },
       {
         "question": "Est-il permis d’utiliser une minuterie de Chabbat pour portail électrique ?",
-        "answer": "WIFIGATE ne tranche pas les questions de halakha et ne se prévaut d’aucune approbation halakhique. Sur le plan technique, les horaires sont réglés avant Chabbat, et pendant Chabbat lui-même, le planning s’exécute dans le boîtier sans aucune intervention. Pour les questions de halakha concernant votre portail, par exemple ses capteurs ou le fait de le franchir, mieux vaut consulter un rabbin."
+        "answer": "WIFIGATE ne tranche pas les questions de halakha et ne se prévaut d’aucune approbation halakhique. Sur le plan technique, les horaires sont réglés avant Chabbat, et pendant Chabbat lui-même, le planning s’exécute dans le contrôleur sans aucune intervention. Pour les questions de halakha concernant votre portail, par exemple ses capteurs ou le fait de le franchir, mieux vaut consulter un rabbin."
       },
       {
         "question": "Peut-on aussi programmer le portail pour les fêtes ?",
@@ -197,15 +197,15 @@ export default {
       },
       {
         "question": "Que se passe-t-il en cas de coupure de courant ?",
-        "answer": "Le planning est enregistré dans le boîtier et ne s’efface pas. Le boîtier n’a pas de pile pour son horloge : après le retour du courant, les événements ne s’exécutent pas tant qu’un téléphone, quel qu’il soit, ne s’est pas connecté au portail depuis l’application, ce qui remet l’horloge à l’heure. D’ici là, le portail fonctionne normalement et n’est pas maintenu ouvert, même si la coupure a eu lieu pendant Chabbat. S’il y a eu une coupure de courant avant Chabbat, mieux vaut que quelqu’un se connecte au portail avant l’entrée de Chabbat."
+        "answer": "Le planning est enregistré dans le contrôleur et ne s’efface pas. Le contrôleur n’a pas de pile pour son horloge : après le retour du courant, les événements ne s’exécutent pas tant qu’un téléphone, quel qu’il soit, ne s’est pas connecté au portail depuis l’application, ce qui remet l’horloge à l’heure. D’ici là, le portail fonctionne normalement et n’est pas maintenu ouvert, même si la coupure a eu lieu pendant Chabbat. S’il y a eu une coupure de courant avant Chabbat, mieux vaut que quelqu’un se connecte au portail avant l’entrée de Chabbat."
       },
       {
         "question": "Que se passe-t-il au passage à l’heure d’été ou d’hiver ?",
-        "answer": "Le boîtier se met à l’heure, passage à l’heure d’été ou d’hiver compris, grâce aux téléphones qui s’y connectent. Tant qu’aucun téléphone ne s’est connecté après le changement d’heure, les événements peuvent s’exécuter une heure trop tôt ou trop tard. En Israël, le passage à l’heure d’été a lieu un vendredi, avant l’aube : ce jour-là, mieux vaut que quelqu’un ouvre le portail depuis l’application avant Chabbat."
+        "answer": "Le contrôleur se met à l’heure, passage à l’heure d’été ou d’hiver compris, grâce aux téléphones qui s’y connectent. Tant qu’aucun téléphone ne s’est connecté après le changement d’heure, les événements peuvent s’exécuter une heure trop tôt ou trop tard. En Israël, le passage à l’heure d’été a lieu un vendredi, avant l’aube : ce jour-là, mieux vaut que quelqu’un ouvre le portail depuis l’application avant Chabbat."
       },
       {
         "question": "Peut-on ouvrir le portail depuis l’application pendant un événement programmé ?",
-        "answer": "Non. Pendant un événement, les commandes d’ouverture envoyées depuis l’application sont refusées et le portail reste dans l’état programmé. Le bouton technicien du boîtier permet de passer outre, par exemple en cas d’urgence. En dehors des événements, le portail fonctionne normalement."
+        "answer": "Non. Pendant un événement, les commandes d’ouverture envoyées depuis l’application sont refusées et le portail reste dans l’état programmé. Le bouton technicien du contrôleur permet de passer outre, par exemple en cas d’urgence. En dehors des événements, le portail fonctionne normalement."
       },
       {
         "question": "Peut-on aussi verrouiller le portail à heures fixes, par exemple la nuit ?",
@@ -217,7 +217,7 @@ export default {
       },
       {
         "question": "Faut-il une carte SIM, un routeur ou internet au portail ?",
-        "answer": "Non. Le planning est enregistré et s’exécute dans le boîtier du portail sans internet, sans carte SIM et sans routeur. Le téléphone se connecte directement au boîtier : les événements se règlent donc sur place, près du portail."
+        "answer": "Non. Le planning est enregistré et s’exécute dans le contrôleur WIFIGATE sans internet, sans carte SIM et sans routeur. Le téléphone se connecte directement au contrôleur : les événements se règlent donc sur place, près du portail."
       },
       {
         "question": "À qui s’adresse une minuterie de Chabbat pour portail ?",
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Quel est le prix ? Y a-t-il des frais mensuels ?",
-        "answer": "Vous payez une seule fois le boîtier WIFIGATE, sans abonnement mensuel ni prélèvement automatique, et les événements programmés sont inclus. Pour un devis, envoyez-nous un message sur WhatsApp."
+        "answer": "Vous payez une seule fois le contrôleur WIFIGATE, sans abonnement mensuel ni prélèvement automatique, et les événements programmés sont inclus. Pour un devis, envoyez-nous un message sur WhatsApp."
       }
     ]
   }

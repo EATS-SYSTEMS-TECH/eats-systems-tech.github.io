@@ -1,6 +1,6 @@
-// scripts/niche-pages/pt-br.mjs
-// Portuguese (Brazil): homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pt-br.mjs
+// Portuguese (Brazil): homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acesso inteligente para portões, portas e garagens",
@@ -136,7 +136,7 @@ export default {
         },
         {
           "question": "Hotéis e casas de temporada precisam de assinatura?",
-          "answer": "Não. Você paga uma única vez pelo dispositivo WIFIGATE, sem mensalidade, e enviar convites aos hóspedes pelo aplicativo não tem custo adicional."
+          "answer": "Não. Você paga uma única vez pelo controlador WIFIGATE, sem mensalidade, e enviar convites aos hóspedes pelo aplicativo não tem custo adicional."
         },
         {
           "question": "É preciso ter Wi-Fi na entrada da hospedagem?",
@@ -170,7 +170,7 @@ export default {
           "text": "Você abre e fecha pelo celular quando está perto da porta de enrolar e enxerga toda a área."
         }
       ],
-      "paragraph": "As portas de enrolar de empresas e lojas às vezes são acionadas com controles, chaves, uma caixa externa com chave ou interruptores instalados do lado de fora. Tudo isso pode se perder, ficar com ex-funcionários, ser copiado ou virar um ponto de acesso exposto. Além disso, para abrir ou fechar com chave é preciso ficar junto ao ponto de acionamento, com a chave na mão, e às vezes sem uma boa visão da área da porta. Com o WIFIGATE, o acionamento passa para o aplicativo e o controle de acesso pode ficar do lado de dentro, mais protegido. Assim, é mais prático abrir e fechar, você gerencia as permissões de funcionários e fornecedores e depende menos de chaves, controles e pontos de acesso expostos.",
+      "paragraph": "As portas de enrolar de empresas e lojas às vezes são acionadas com controles, chaves, uma botoeira externa com chave ou interruptores instalados do lado de fora. Tudo isso pode se perder, ficar com ex-funcionários, ser copiado ou virar um ponto de acesso exposto. Além disso, para abrir ou fechar com chave é preciso ficar junto ao ponto de acionamento, com a chave na mão, e às vezes sem uma boa visão da área da porta. Com o WIFIGATE, o acionamento passa para o aplicativo e o controle de acesso pode ficar do lado de dentro, mais protegido. Assim, é mais prático abrir e fechar, você gerencia as permissões de funcionários e fornecedores e depende menos de chaves, controles e pontos de acesso expostos.",
       "benefits": [
         {
           "icon": "users",
@@ -315,7 +315,7 @@ export default {
         {
           "icon": "nobill",
           "title": "Sem assinatura. Sem débito automático.",
-          "text": "Você paga uma única vez pelo dispositivo, sem mensalidade e sem cobranças recorrentes."
+          "text": "Você paga uma única vez pelo controlador, sem mensalidade e sem cobranças recorrentes."
         }
       ],
       "paragraph": "Portões eletrônicos e cancelas de estacionamento atendem moradores, funcionários, convidados e fornecedores, mas lidar com controles, códigos e ligações para abrir o portão logo vira uma dor de cabeça. Com o WIFIGATE, você abre o portão pelo celular, compartilha acessos permanentes ou temporários, usa a abertura automática para quem entra com frequência e configura eventos programados conforme a necessidade. O sistema foi feito para funcionar de forma segura, criptografada e privada, sem mensalidade nem débito automático, e você pode continuar usando os controles que já tem junto com o aplicativo.",
@@ -433,7 +433,7 @@ export default {
         },
         {
           "question": "Tem mensalidade?",
-          "answer": "Não*. Você paga uma única vez pelo dispositivo, e a abertura pelo celular não exige assinatura nem débito automático.",
+          "answer": "Não*. Você paga uma única vez pelo controlador, e a abertura pelo celular não exige assinatura nem débito automático.",
           "note": "* A gestão à distância pelo WIFIGATE Manager é um serviço à parte."
         },
         {
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Sem assinatura. Sem débito automático.",
-          "text": "Você paga uma única vez pelo dispositivo, e a abertura pelo celular não exige assinatura.",
+          "text": "Você paga uma única vez pelo controlador, e a abertura pelo celular não exige assinatura.",
           "tags": [
             "Pagamento único",
             "Sem assinatura"
@@ -600,7 +600,7 @@ export default {
         },
         {
           "question": "Tem mensalidade?",
-          "answer": "Não*. Você paga uma única vez pelo dispositivo, e a abertura pelo celular não exige assinatura nem débito automático.",
+          "answer": "Não*. Você paga uma única vez pelo controlador, e a abertura pelo celular não exige assinatura nem débito automático.",
           "note": "* A gestão à distância pelo WIFIGATE Manager é um serviço à parte."
         }
       ]
@@ -1303,7 +1303,7 @@ export default {
             "Padel",
             "Tênis",
             "Academias",
-            "E mais..."
+            "E mais…"
           ]
         }
       ],
@@ -1387,7 +1387,7 @@ export default {
           "text": "Cada abertura fica salva com o nome do usuário e a hora, então qualquer dúvida sobre uma visita se resolve no histórico de acessos."
         }
       ],
-      "paragraph": "Espaços de self storage e salas de armários costumam depender de códigos compartilhados, teclados e chaves físicas, que são copiados, passam de mão em mão e raramente são trocados. Com o WIFIGATE, o acesso passa para o celular: cada locatário tem uma permissão pessoal para o portão de entrada, para a porta do prédio e, onde houver uma trava elétrica instalada, também para o box ou armário. Quando a locação termina, você remove a permissão no aplicativo. O celular se comunica direto com o dispositivo no local, sem chip SIM, sem conexão com a internet na porta e sem mensalidade no uso normal.",
+      "paragraph": "Espaços de self storage e salas de armários costumam depender de códigos compartilhados, teclados e chaves físicas, que são copiados, passam de mão em mão e raramente são trocados. Com o WIFIGATE, o acesso passa para o celular: cada locatário tem uma permissão pessoal para o portão de entrada, para a porta do prédio e, onde houver uma trava elétrica instalada, também para o box ou armário. Quando a locação termina, você remove a permissão no aplicativo. O celular se comunica direto com o controlador no local, sem chip SIM, sem conexão com a internet na porta e sem mensalidade no uso normal.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Sem chip SIM. Sem internet na porta.",
-          "text": "O celular se comunica direto com o dispositivo no local, e o uso normal não tem mensalidade*.",
+          "text": "O celular se comunica direto com o controlador no local, e o uso normal não tem mensalidade*.",
           "tags": [
             "Conexão direta",
             "Sem mensalidade"

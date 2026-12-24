@@ -13,7 +13,7 @@ export default {
       {
         "icon": "clock",
         "title": "Määritä kerran, toimii joka sapatti",
-        "text": "Merkitse perjantaille ja lauantaille vihreä ”Portti auki” -tapahtuma, ja se toistuu itsestään joka viikko. Aikataulu on tallennettu portin omaan laitteeseen ja toimii siellä, ei kenenkään puhelimessa."
+        "text": "Merkitse perjantaille ja lauantaille vihreä ”Portti auki” -tapahtuma, ja se toistuu itsestään joka viikko. Aikataulu on tallennettu portin WIFIGATE-ohjaimeen ja toimii siellä, ei kenenkään puhelimessa."
       },
       {
         "icon": "calendar",
@@ -28,7 +28,7 @@ export default {
     ],
     "intro": {
       "title": "Mikä on sähköportin sapattiajastin?",
-      "text": "Sähköportin sapattiajastin on aikataulu, joka pitää portin auki tai kiinni kiinteinä aikoina sapattina ja juhlapyhinä, jotta sisään ja ulos voi kulkea, ilman että kenenkään tarvitsee avata porttia. WIFIGATEssa aikataulu on valmiina laitteessa, joka kytketään portin nykyiseen ohjauskeskukseen: määrität sovelluksessa etukäteen enintään 50 tapahtumaa 10 minuutin askelin, ja laite suorittaa ne itse, ilman internetyhteyttä portilla ja ilman kuukausitilausta. Erillistä ”sapattitila”-kytkintä ei ole: ajastin määritetään sovelluksen ”Ajastetut tapahtumat” -näkymässä."
+      "text": "Sähköportin sapattiajastin on aikataulu, joka pitää portin auki tai kiinni kiinteinä aikoina sapattina ja juhlapyhinä, jotta sisään ja ulos voi kulkea, ilman että kenenkään tarvitsee avata porttia. WIFIGATEssa aikataulu on valmiina ohjaimessa, joka kytketään portin nykyiseen ohjauskeskukseen: määrität sovelluksessa etukäteen enintään 50 tapahtumaa 10 minuutin askelin, ja ohjain suorittaa ne itse, ilman nettiyhteyttä portilla ja ilman kuukausitilausta. Erillistä ”sapattitila”-kytkintä ei ole: ajastin määritetään sovelluksen ”Ajastetut tapahtumat” -näkymässä."
     },
     "steps": {
       "title": "Näin määrität sapattiajastimen sähköportille",
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Määritä kerran. Toimii joka sapatti.",
-        "text": "Merkitse perjantaille ja lauantaille vihreät ”Portti auki” -tapahtumat, ja portin laite suorittaa ne itse joka viikko.",
+        "text": "Merkitse perjantaille ja lauantaille vihreät ”Portti auki” -tapahtumat, ja portin WIFIGATE-ohjain suorittaa ne itse joka viikko.",
         "tags": [
           "Enintään 50 tapahtumaa",
           "10 minuutin askelin"
@@ -107,7 +107,7 @@ export default {
       {
         "icon": "smartphone",
         "title": "Arkisin: puhelin, kaukosäädin tai painike",
-        "text": "Asettamiesi aikojen ulkopuolella portti toimii normaalisti ja aukeaa puhelimella, kaukosäätimellä tai painikkeella.",
+        "text": "Asettamiesi aikojen ulkopuolella portti toimii normaalisti ja avautuu puhelimella, kaukosäätimellä tai painikkeella.",
         "tags": [
           "Tapahtumien ulkopuolella",
           "Nykyiset kaukosäätimet"
@@ -124,8 +124,8 @@ export default {
       },
       {
         "icon": "sim-off",
-        "title": "Ei SIM-korttia, ei internetyhteyttä portilla eikä kuukausitilausta",
-        "text": "Portilla tarvitaan vain sähkö, puhelin muodostaa yhteyden suoraan laitteeseen, ja maksat laitteesta vain kerran.",
+        "title": "Ei SIM-korttia, ei nettiyhteyttä portilla eikä kuukausitilausta",
+        "text": "Portilla tarvitaan vain sähkö, puhelin muodostaa yhteyden suoraan ohjaimeen, ja maksat ohjaimesta vain kerran.",
         "tags": [
           "Vain sähkö",
           "Kertamaksu"
@@ -153,11 +153,11 @@ export default {
         },
         {
           "label": "Missä aikataulu on",
-          "value": "Tallennettu portin laitteeseen ja toimii siellä"
+          "value": "Tallennettu portin WIFIGATE-ohjaimeen ja toimii siellä"
         },
         {
           "label": "Mitä portilla tarvitaan",
-          "value": "Vain sähkö, ei SIM-korttia, reititintä eikä internetyhteyttä"
+          "value": "Vain sähkö, ei SIM-korttia, reititintä eikä nettiyhteyttä"
         },
         {
           "label": "Aikojen muuttaminen",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Maksu",
-          "value": "Kerran laitteesta, ei kuukausitilausta"
+          "value": "Kerran ohjaimesta, ei kuukausitilausta"
         }
       ]
     },
@@ -181,11 +181,11 @@ export default {
     "faq": [
       {
         "question": "Pitääkö sapattina koskea puhelimeen, kaukosäätimeen tai painikkeeseen?",
-        "answer": "Ei. Aikataulu on tallennettu portin laitteeseen ja toimii siellä, joten sapattina kenenkään ei tarvitse avata sovellusta, painaa kaukosäädintä tai koskea painikkeeseen. Sähkökatkon vaikutuksesta kerrotaan erillisessä kysymyksessä alempana."
+        "answer": "Ei. Aikataulu on tallennettu portin WIFIGATE-ohjaimeen ja toimii siellä, joten sapattina kenenkään ei tarvitse avata sovellusta, painaa kaukosäädintä tai koskea painikkeeseen. Sähkökatkon vaikutuksesta kerrotaan erillisessä kysymyksessä alempana."
       },
       {
         "question": "Onko sähköportin sapattiajastimen käyttö sallittua?",
-        "answer": "WIFIGATE ei anna halakhisia ratkaisuja eikä esitä halakhista hyväksyntää. Teknisesti ajat asetetaan ennen sapattia, ja itse sapattina aikataulu toimii laitteessa, ilman että kukaan tekee mitään. Omaa porttiasi koskevissa halakhisissa kysymyksissä, esimerkiksi portin antureista tai sen läpi kulkemisesta, kannattaa kääntyä rabbin puoleen."
+        "answer": "WIFIGATE ei anna halakhisia ratkaisuja eikä esitä halakhista hyväksyntää. Teknisesti ajat asetetaan ennen sapattia, ja itse sapattina aikataulu toimii ohjaimessa, ilman että kukaan tekee mitään. Omaa porttiasi koskevissa halakhisissa kysymyksissä, esimerkiksi portin antureista tai sen läpi kulkemisesta, kannattaa kääntyä rabbin puoleen."
       },
       {
         "question": "Voiko portin ajastaa myös juhlapyhille?",
@@ -197,15 +197,15 @@ export default {
       },
       {
         "question": "Mitä tapahtuu sähkökatkon sattuessa?",
-        "answer": "Aikataulu on tallennettu laitteeseen, eikä se katoa. Laitteessa ei ole kelloparistoa, joten sähköjen palattua tapahtumat eivät toimi ennen kuin jokin puhelin muodostaa sovelluksella yhteyden porttiin ja asettaa kellonajan. Siihen asti portti toimii normaalisti, eikä sitä pidetä auki, vaikka sähköt olisivat katkenneet kesken sapatin. Jos sähkökatko on ollut ennen sapattia, jonkun kannattaa muodostaa yhteys porttiin ennen sapatin alkua."
+        "answer": "Aikataulu on tallennettu WIFIGATE-ohjaimeen, eikä se katoa. Ohjaimessa ei ole kelloparistoa, joten sähköjen palattua tapahtumat eivät toimi ennen kuin jokin puhelin muodostaa sovelluksella yhteyden porttiin ja asettaa kellonajan. Siihen asti portti toimii normaalisti, eikä sitä pidetä auki, vaikka sähköt olisivat katkenneet kesken sapatin. Jos sähkökatko on ollut ennen sapattia, jonkun kannattaa muodostaa yhteys porttiin ennen sapatin alkua."
       },
       {
         "question": "Mitä tapahtuu, kun siirrytään kesä- tai talviaikaan?",
-        "answer": "Laite saa kellonajan ja tiedon kesä- tai talviaikaan siirtymisestä puhelimilta, jotka muodostavat siihen yhteyden. Ennen kuin jokin puhelin muodostaa yhteyden siirtymän jälkeen, tapahtumat voivat toimia tunnin liian aikaisin tai liian myöhään. Israelissa kesäaikaan siirrytään perjantaina varhain aamulla, joten jonkun kannattaa sinä päivänä avata portti sovelluksella ennen sapattia."
+        "answer": "WIFIGATE-ohjain saa kellonajan ja tiedon kesä- tai talviaikaan siirtymisestä puhelimilta, jotka muodostavat siihen yhteyden. Ennen kuin jokin puhelin muodostaa yhteyden siirtymän jälkeen, tapahtumat voivat toimia tunnin liian aikaisin tai liian myöhään. Israelissa kesäaikaan siirrytään perjantaina varhain aamulla, joten jonkun kannattaa sinä päivänä avata portti sovelluksella ennen sapattia."
       },
       {
         "question": "Voiko portin avata sovelluksella ajastetun tapahtuman aikana?",
-        "answer": "Ei. Tapahtuman aikana sovelluksen avauskomennot hylätään, ja portti pysyy asetetussa tilassa. Laitteen huoltopainike ohittaa tapahtuman esimerkiksi hätätilanteessa. Tapahtumien ulkopuolella portti toimii normaalisti."
+        "answer": "Ei. Tapahtuman aikana sovelluksen avauskomennot hylätään, ja portti pysyy asetetussa tilassa. WIFIGATE-ohjaimen huoltopainike ohittaa tapahtuman esimerkiksi hätätilanteessa. Tapahtumien ulkopuolella portti toimii normaalisti."
       },
       {
         "question": "Voiko portin myös lukita kiinteinä aikoina, esimerkiksi yöksi?",
@@ -216,8 +216,8 @@ export default {
         "answer": "WIFIGATE kytketään nykyisen portin tai puomin ohjauskeskukseen, joten erillistä ajastinta sähkökeskukseen ei tarvita, ja tapahtumien ulkopuolella portti toimii edelleen kaukosäätimillä ja painikkeella. Jos haluat tarkistaa, sopiiko se ohjauskeskukseesi, lähetä meille portin tiedot WhatsAppissa."
       },
       {
-        "question": "Tarvitaanko portilla SIM-korttia, reititintä tai internetyhteyttä?",
-        "answer": "Ei. Aikataulu on tallennettu portin laitteeseen ja toimii siellä ilman internetiä, SIM-korttia ja reititintä. Puhelin muodostaa yhteyden suoraan laitteeseen, joten tapahtumat määritetään portin luona."
+        "question": "Tarvitaanko portilla SIM-korttia, reititintä tai nettiyhteyttä?",
+        "answer": "Ei. Aikataulu on tallennettu portin WIFIGATE-ohjaimeen ja toimii siellä ilman nettiä, SIM-korttia ja reititintä. Puhelin muodostaa yhteyden suoraan ohjaimeen, joten tapahtumat määritetään portin luona."
       },
       {
         "question": "Kenelle portin sapattiajastin sopii?",
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Mitä se maksaa? Onko kuukausimaksua?",
-        "answer": "Maksat WIFIGATE-laitteesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta, ja ajastetut tapahtumat sisältyvät hintaan. Pyydä tarjous lähettämällä meille viesti WhatsAppissa."
+        "answer": "Maksat WIFIGATE-ohjaimesta vain kerran, ilman kuukausitilausta ja toistuvaa veloitusta, ja ajastetut tapahtumat sisältyvät hintaan. Pyydä tarjous lähettämällä meille viesti WhatsAppissa."
       }
     ]
   }

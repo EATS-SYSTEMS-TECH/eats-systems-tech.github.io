@@ -18,12 +18,12 @@ export default {
       {
         "icon": "calendar",
         "title": "Pati mga holiday, nang maaga",
-        "text": "Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya maagang idinaragdag para dito ang mga event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday hanggang hatinggabi, at sa araw ng holiday mula hatinggabi hanggang matapos ito. Ganito nailalagay sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Paskuwa at Shavuot, at kusang nabubura ang bawat event na ito kapag lumipas na ang petsa."
+        "text": "Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya maagang idinaragdag para dito ang mga event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday hanggang hatinggabi, at sa araw ng holiday mula hatinggabi hanggang matapos ito. Ganito nailalagay sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Pesach at Shavuot, at kusang nabubura ang bawat event na ito kapag lumipas na ang petsa."
       },
       {
         "icon": "gate",
         "title": "Walang hiwalay na Shabbat timer sa electrical panel",
-        "text": "Hindi kailangan ng dagdag na timer sa electrical panel o sa tabi ng controller ng gate, at hindi kailangan ng technician para baguhin ang oras. Kasama na ang pag-iskedyul sa WIFIGATE, ang mismong system na nagbubukas ng gate mula sa telepono sa karaniwang araw. Sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati."
+        "text": "Hindi kailangan ng dagdag na timer sa electrical panel o sa tabi ng controller ng gate, at hindi kailangan ng technician para baguhin ang oras. Kasama na ang pag-iiskedyul sa WIFIGATE, ang mismong system na nagbubukas ng gate mula sa telepono sa karaniwang araw. Sa labas ng mga oras na itinakda ninyo, gumagana ang gate gaya ng dati."
       }
     ],
     "intro": {
@@ -83,7 +83,7 @@ export default {
         "tags": [
           "Hanggang 90 araw",
           "Pista ng Rosh Hashanah",
-          "Paskuwa"
+          "Pesach"
         ]
       },
       {
@@ -119,7 +119,7 @@ export default {
         "text": "Kumokonekta ang WIFIGATE sa kasalukuyang controller ng gate o barrier, kaya hindi kailangan ng hiwalay na Shabbat timer sa electrical panel.",
         "tags": [
           "Automatic gate",
-          "Barrier sa paradahan"
+          "Mga parking barrier"
         ]
       },
       {

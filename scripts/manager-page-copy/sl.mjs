@@ -143,7 +143,7 @@ export default {
       "b4t": "Odbor upravlja, vi ohranite nadzor",
       "b4x": "Za vsako stavbo lahko določite njene skrbnike, na primer odbor etažnih lastnikov. Vidijo samo svojo stavbo, podatkov o obračunu pa ne.",
       "b5t": "Deluje tudi brez interneta",
-      "b5x": "Odpiranje s telefonom ob vhodu deluje prek Bluetootha, tudi ko v stavbi ni interneta.",
+      "b5x": "Odpiranje s telefonom ob vhodu deluje prek povezave Bluetooth, tudi ko v stavbi ni interneta.",
       "b6t": "Deluje z obstoječo opremo",
       "b6x": "Krmilnik WIFIGATE se poveže z obstoječimi dvoriščnimi in vhodnimi vrati, parkirnimi zapornicami in roletami ter deluje vzporedno z že nameščenim domofonom ali sistemom za nadzor dostopa."
     },
@@ -163,7 +163,7 @@ export default {
       "q7": "Kaj vidi odbor etažnih lastnikov?",
       "a7": "Skrbniki organizacije upravljajo samo sisteme svoje organizacije.\n\nNe vidijo drugih organizacij, vaših zasebnih sistemov ali podatkov o obračunu.",
       "q8": "Kaj se zgodi, če pri vhodu ni interneta?",
-      "a8": "Odpiranje s telefonom ob vhodu deluje prek Bluetootha in ni odvisno od interneta, storitve ali naročnine.",
+      "a8": "Odpiranje s telefonom ob vhodu deluje prek povezave Bluetooth in ni odvisno od interneta, storitve ali naročnine.",
       "q9": "Ali so ukazi zaščiteni?",
       "a9": "Podatki in ukazi potujejo po šifriranih povezavah med nadzorno ploščo, našimi strežniki in krmilnikom. V nadzorno ploščo se prijavite z računom Google ali Apple in dodatno potrditveno kodo.",
       "q10": "Kako se izračuna mesečni znesek?",
@@ -181,7 +181,7 @@ export default {
       "residential": "Stanovanjske stavbe",
       "offices": "Pisarne",
       "sports": "Športne objekte",
-      "parking": "Garažne hiše"
+      "parking": "Parkirišča"
     },
     "secure": {
       "eyebrow": "Varnost",

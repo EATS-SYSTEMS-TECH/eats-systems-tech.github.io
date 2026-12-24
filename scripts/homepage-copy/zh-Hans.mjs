@@ -9,8 +9,8 @@ const copy = {
     productGuide: "教程视频",
     contact: "联系我们",
     account: {
-      menu: "账户菜单",
-      signedInAs: "当前登录账户",
+      menu: "账号菜单",
+      signedInAs: "当前登录账号",
       dashboard: "我的控制台",
       signOut: "退出登录",
     },
@@ -19,7 +19,7 @@ const copy = {
     media: {"replay":"重新播放视频","mute":"视频静音","unmute":"取消视频静音","pause":"暂停视频","play":"播放视频"},
     textToggle: {"hide":"隐藏文字","show":"显示文字"},
     statement: "WIFIGATE 是一套智能控制系统，用手机就能直接开启和管理大门、房门、电动卷帘门、停车道闸等各类出入口。",
-    titleLines: ["一个 App，", "所有出入口一手掌控。"],
+    titleLines: ["一个 App，", "管好所有出入口。"],
     subtitle: "为住宅、楼宇、企业和酒店民宿打造的智能门禁与控制方案。一个平台全搞定，简单省心。",
     primaryCta: "了解工作原理",
     secondaryCta: "咨询我们的团队",
@@ -89,8 +89,8 @@ const copy = {
     subtitle: "WIFIGATE 无需云服务，直接通过 App 在本地运行。订阅方案为需要更多功能的企业增加云端扩展。\n按需选择，由您决定。",
     audienceLabel: "适用于",
     promise: "每笔预订的住客通行，全自动管理。",
-    text: "权限在入住时生效，退房时失效。\n无需门卡、钥匙、密码或钥匙盒。",
-    audiences: ["酒店", "度假公寓", "客栈", "车位出租", "自助仓储", "板式网球场", "更多…"],
+    text: "权限在入住时生效，退房时失效。\n无需房卡、钥匙、密码或钥匙盒。",
+    audiences: ["酒店", "度假公寓", "客栈", "车位出租", "自助仓储", "Padel 球场", "更多…"],
     cta: "了解 WIFIGATE Host",
     imageAlt: "住客用手机进入住宿场所",
     manager: {
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE 系统概览：设备、手机 App，以及带接线端子、USB Type-C、12-24V 输入、Wi-Fi 6、Bluetooth LE 和 433.92MHz 接收器的控制板；平台功能包括不限数量的访客邀请、访客邀请自动化 API、无需 SIM 卡或路由器、稳定可靠、快速邀请访客、通行记录、自动开门、最多 50 个事件、遥控器数字对码、安全与隐私以及无订阅费。",
+    imageAlt: "WIFIGATE 系统概览：设备、手机 App，以及带接线端子、USB Type-C、12-24V 输入、WiFi 6、Bluetooth LE 和 433.92MHz 接收器的控制板；平台功能包括不限数量的访客邀请、访客邀请自动化 API、无需 SIM 卡或路由器、稳定可靠、快速邀请访客、通行记录、自动开门、最多 50 个事件、遥控器数字对码、安全与隐私以及无订阅费。",
     eyebrow: "教程视频",
     title: "从第一天起，轻松上手。",
     subtitle: "从安装、日常使用到高级设置，步步都有清晰指引。",
@@ -165,9 +165,9 @@ const copy = {
     whatsappButton: "通过 WhatsApp 联系我们",
   },
   footer: {
-    tagline: "一个 App，所有出入口一手掌控。安全、加密，并保护您的隐私。",
+    tagline: "一个 App，管好所有出入口。安全、加密，并保护您的隐私。",
     taglineLines: [
-      "一个 App，所有出入口一手掌控。",
+      "一个 App，管好所有出入口。",
       "安全、加密，并保护您的隐私。",
     ],
     legalTitle: "法律信息",

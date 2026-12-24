@@ -21,7 +21,7 @@ function translation(
 
 export const SECURITY_PROOF_COPY = Object.freeze({
   en: translation(
-    ["Did you know?", "WIFIGATE is built to stand up to modern hacking tools.", "4 layers of protection", "Every manual opening from the app is protected by four layers, designed to prevent it from being read, forged or copied."],
+    ["Did you know?", "WIFIGATE is built to stand up to modern hacking tools.", "4 layers of protection", "Every manual opening from the app is protected by four layers, designed to prevent it from being read, forged, or copied."],
     [
       ["Controller authentication", "The app verifies that it's connected to your controller."],
       ["Encryption", "The command is encrypted in transit."],
@@ -33,7 +33,7 @@ export const SECURITY_PROOF_COPY = Object.freeze({
       "We put the protection to the test.",
       "Our experts tested manual opening from the app against today's well-known copying and hacking tools:",
       "with expansion module", "Protected", "Opening from the app withstood every attempt.",
-      "* The information in this section does not apply to the use of an RF remote (backup remote).",
+      "* The information in this section doesn't apply to the use of an RF remote (backup remote).",
     ],
   ),
   he: translation(
@@ -94,7 +94,7 @@ export const SECURITY_PROOF_COPY = Object.freeze({
       ["Bescherming tegen kopiëren", "Ook als iemand de opdracht om te openen kopieert, kan hij die niet opnieuw gebruiken."],
     ],
     ["Internationale versleutelingsstandaarden", "De beveiliging is gebaseerd op erkende algoritmen van NIST, die ook op grote schaal worden gebruikt in financiële systemen en bij de overheid."],
-    ["We hebben de beveiliging op de proef gesteld.", "Onze experts hebben het handmatig openen via de app getest met de bekende kopieer- en hacktools van dit moment:", "met uitbreidingsmodule", "Beschermd", "Het openen via de app doorstond elke poging.", "* De informatie in dit onderdeel geldt niet voor het gebruik van een RF-afstandsbediening (als back-up)."],
+    ["We hebben de beveiliging op de proef gesteld.", "Onze experts hebben het handmatig openen via de app getest met de bekende kopieer- en hacktools van dit moment:", "met uitbreidingsmodule", "Beschermd", "Openen via de app hield bij elke poging stand.", "* De informatie in dit onderdeel geldt niet voor het gebruik van een RF-afstandsbediening (als back-up)."],
   ),
   it: translation(
     ["Lo sapevi?", "WIFIGATE è progettato per resistere ai moderni strumenti di hacking.", "4 livelli di protezione", "Ogni apertura manuale dall’app è protetta da quattro livelli, pensati per impedire che venga letta, falsificata o copiata."],
@@ -136,7 +136,7 @@ export const SECURITY_PROOF_COPY = Object.freeze({
     ["Poddaliśmy tę ochronę próbie.", "Nasi eksperci sprawdzili ręczne otwieranie z aplikacji za pomocą znanych dziś narzędzi do kopiowania i włamań:", "z modułem rozszerzeń", "Chronione", "Otwieranie z aplikacji oparło się wszystkim próbom.", "* Informacje w tej części nie dotyczą korzystania z pilota RF (pilota zapasowego)."],
   ),
   no: translation(
-    ["Visste du dette?", "WIFIGATE er bygget for å stå imot moderne hackerverktøy.", "4 lag med beskyttelse", "Hver manuelle åpning fra appen er beskyttet av fire lag, som skal hindre at den avleses, forfalskes eller kopieres."],
+    ["Visste du dette?", "WIFIGATE er bygget for å stå imot moderne hackerverktøy.", "4 lag med beskyttelse", "Hver manuell åpning fra appen er beskyttet av fire lag, som skal hindre at den avleses, forfalskes eller kopieres."],
     [["Autentisering av kontrolleren", "Appen sjekker at den er koblet til kontrolleren din."], ["Kryptering", "Kommandoen sendes kryptert."], ["Autentisering av telefonen", "Kontrolleren godtar bare kommandoer fra en godkjent telefon."], ["Beskyttelse mot kopiering", "Selv om noen kopierer åpningskommandoen, kan de ikke bruke den på nytt."]],
     ["Internasjonale krypteringsstandarder", "Beskyttelsen bygger på anerkjente NIST-algoritmer, som også er mye brukt i finanssystemer og offentlige systemer."],
     ["Vi satte beskyttelsen på prøve.", "Ekspertene våre testet manuell åpning fra appen mot dagens kjente verktøy for kopiering og hacking:", "med utvidelsesmodul", "Beskyttet", "Åpningen fra appen sto imot alle forsøk.", "* Informasjonen i denne delen gjelder ikke bruk av RF-fjernkontroll (reservefjernkontroll)."],
@@ -234,7 +234,7 @@ export const SECURITY_PROOF_COPY = Object.freeze({
   el: translation(
     ["Το γνωρίζατε;", "Το WIFIGATE έχει σχεδιαστεί για να αντέχει σε σύγχρονα εργαλεία παραβίασης.", "4 επίπεδα προστασίας", "Κάθε χειροκίνητο άνοιγμα από την εφαρμογή προστατεύεται από τέσσερα επίπεδα, σχεδιασμένα ώστε να αποτρέπουν την ανάγνωση, την πλαστογράφηση ή την αντιγραφή της εντολής."],
     [["Ταυτοποίηση του ελεγκτή", "Η εφαρμογή επαληθεύει ότι συνδέεται με τον δικό σας ελεγκτή."], ["Κρυπτογράφηση", "Η εντολή μεταδίδεται κρυπτογραφημένη."], ["Ταυτοποίηση του κινητού", "Ο ελεγκτής δέχεται εντολές μόνο από εξουσιοδοτημένο κινητό."], ["Προστασία από αντιγραφή", "Ακόμη κι αν κάποιος αντιγράψει την εντολή ανοίγματος, δεν θα μπορεί να τη χρησιμοποιήσει ξανά."]],
-    ["Διεθνή πρότυπα κρυπτογράφησης", "Η προστασία βασίζεται σε αναγνωρισμένους αλγορίθμους του NIST, που χρησιμοποιούνται ευρέως και σε χρηματοοικονομικά και κρατικά συστήματα."],
+    ["Διεθνή πρότυπα κρυπτογράφησης", "Η προστασία βασίζεται σε αναγνωρισμένους αλγόριθμους του NIST, που χρησιμοποιούνται ευρέως και σε χρηματοοικονομικά και κρατικά συστήματα."],
     ["Βάλαμε την προστασία σε δοκιμασία.", "Οι ειδικοί μας δοκίμασαν το χειροκίνητο άνοιγμα από την εφαρμογή απέναντι στα γνωστά σημερινά εργαλεία αντιγραφής και παραβίασης:", "με μονάδα επέκτασης", "Προστατευμένο", "Το άνοιγμα από την εφαρμογή άντεξε σε όλες τις απόπειρες.", "* Οι πληροφορίες αυτής της ενότητας δεν αφορούν τη χρήση τηλεχειριστηρίου RF (εφεδρικό τηλεχειριστήριο)."],
   ),
   ro: translation(
@@ -256,8 +256,8 @@ export const SECURITY_PROOF_COPY = Object.freeze({
     ["Panimme suojauksen koetukselle.", "Asiantuntijamme testasivat, miten sovelluksella käsin tehty avaus kestää nykyään tunnetut kopiointi- ja hakkerointityökalut:", "laajennusmoduulin kanssa", "Suojattu", "Sovelluksella tehty avaus kesti kaikki murtoyritykset.", "* Tämän osion tiedot eivät koske RF-kaukosäätimen (varakaukosäätimen) käyttöä."],
   ),
   bg: translation(
-    ["Знаехте ли?", "WIFIGATE е създаден да устоява на съвременните хакерски инструменти.", "4 слоя защита", "Всяко ръчно отваряне от приложението е защитено с четири слоя, предназначени да предотвратят прочитането, подправянето или копирането му."],
-    [["Удостоверяване на контролера", "Приложението проверява дали връзката е с вашия контролер."], ["Криптиране", "Командата се предава криптирана."], ["Удостоверяване на телефона", "Контролерът приема команди само от упълномощен телефон."], ["Защита срещу копиране", "Дори някой да копира командата за отваряне, няма да може да я използва повторно."]],
+    ["Знаехте ли?", "WIFIGATE е създадена да устоява на съвременните хакерски инструменти.", "4 слоя защита", "Всяко ръчно отваряне от приложението е защитено с четири слоя, предназначени да предотвратят прочитането, подправянето или копирането му."],
+    [["Удостоверяване на контролера", "Приложението проверява дали връзката е с вашия контролер."], ["Криптиране", "Командата се предава криптирана."], ["Удостоверяване на телефона", "Контролерът приема команди само от телефон с право на достъп."], ["Защита срещу копиране", "Дори някой да копира командата за отваряне, няма да може да я използва повторно."]],
     ["Международни стандарти за криптиране", "Защитата е изградена върху утвърдени алгоритми на NIST, които се използват широко и във финансови и държавни системи."],
     ["Подложихме защитата на изпитание.", "Нашите експерти провериха как ръчното отваряне от приложението устоява на познатите днес инструменти за копиране и хакване:", "с разширителен модул", "Защитено", "Отварянето от приложението устоя на всички опити.", "* Информацията в този раздел не се отнася за използването на RF дистанционно (резервно дистанционно)."],
   ),

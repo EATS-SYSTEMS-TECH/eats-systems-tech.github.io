@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Segurança e privacidade",
-        text: "A comunicação com o dispositivo e os dados armazenados são criptografados, para que o acesso ao seu imóvel e as informações sobre ele continuem privados.",
+        text: "A comunicação com o controlador e os dados armazenados são criptografados, para que o acesso ao seu imóvel e as informações sobre ele continuem privados.",
       },
       {
         title: "Sem mensalidades",
-        text: "Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma.",
+        text: "Você paga uma única vez pelo controlador WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma.",
       },
     ],
     subscriptionNote: "* Exceto nos planos WIFIGATE For Business.",
@@ -90,19 +90,19 @@ const copy = {
     audienceLabel: "Feito para",
     promise: "Gestão automática da entrada de hóspedes em cada reserva.",
     text: "O acesso começa a valer no check-in e expira no check-out.\nSem cartões, chaves, códigos nem cofres de chaves.",
-    audiences: ["Hotéis", "Casas de temporada", "Pousadas", "Vagas de garagem para alugar", "Self storage", "Quadras de padel", "E muito mais…"],
+    audiences: ["Hotéis", "Casas de temporada", "Pousadas", "Vagas de garagem para alugar", "Self storage", "Quadras de padel", "E mais…"],
     cta: "Conheça o WIFIGATE Host",
     imageAlt: "Hóspedes usando o celular para entrar na hospedagem",
     manager: {
       tagline: "Todos os seus sistemas, de qualquer lugar do mundo.",
       text: "Todos os controladores, usuários e permissões da sua organização em um único painel no navegador.",
-      audiences: ["Prédios residenciais", "Escritórios", "Centros esportivos", "Estacionamentos", "E muito mais…"],
+      audiences: ["Prédios residenciais", "Escritórios", "Centros esportivos", "Estacionamentos", "E mais…"],
       cta: "Conheça o WIFIGATE Manager",
       imageAlt: "A entrada de um prédio residencial cujo acesso é gerenciado com o WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "Visão geral do sistema WIFIGATE: o dispositivo, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433.92MHz, ao lado dos recursos da plataforma: convites ilimitados para visitantes, uma API automática para convites, sem chip SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de aberturas, abertura automática, até 50 eventos, cadastro digital de controle remoto, segurança e privacidade, e sem mensalidades.",
+    imageAlt: "Visão geral do sistema WIFIGATE: o controlador, o aplicativo para celular e a placa de controle com bornes de parafuso, USB Type-C e entrada de 12-24V, Wi-Fi 6, Bluetooth LE e um receptor de 433.92MHz, ao lado dos recursos da plataforma: convites ilimitados para visitantes, uma API automática para convites, sem chip SIM nem roteador, estabilidade, convite rápido para visitantes, histórico de aberturas, abertura automática, até 50 eventos, cadastro digital de controle remoto, segurança e privacidade, e sem mensalidades.",
     eyebrow: "Vídeos tutoriais",
     title: "Simples desde o primeiro dia.",
     subtitle: "Instruções claras para a instalação, o uso no dia a dia e as configurações avançadas.",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "O WIFIGATE exige assinatura mensal?",
-        answer: "Não. Você paga uma única vez pelo dispositivo WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma. Os planos WIFIGATE For Business são a única exceção e exigem assinatura.",
+        answer: "Não. Você paga uma única vez pelo controlador WIFIGATE, sem assinatura mensal, renovações periódicas nem taxas recorrentes de plataforma. Os planos WIFIGATE For Business são a única exceção e exigem assinatura.",
       },
       {
         question: "O WIFIGATE permite dar acesso temporário a convidados?",

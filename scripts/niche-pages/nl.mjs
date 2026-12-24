@@ -1,21 +1,21 @@
-// scripts/niche-pages/nl.mjs
-// Dutch: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/nl.mjs
+// Dutch: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Slimme toegang voor poort, deur en parkeergarage",
-    "seoDescription": "WIFIGATE is slimme toegangscontrole: open poorten, deuren, parkeergarages, rolluiken en garages met je telefoon. Veilig, versleuteld, handig, zonder maandabonnement.",
+    "seoDescription": "Open poorten, deuren, parkeergarages, rolluiken en garages met je telefoon. WIFIGATE: slimme toegangscontrole, veilig, versleuteld en handig, zonder maandabonnement.",
     "keywords": "WIFIGATE, WiFi Gate, wifi gate, slimme toegangscontrole, poort openen met telefoon, elektrische poort, toegangscontrole, zonder maandabonnement"
   },
   "where": {
     "title": "Waar kun je WIFIGATE gebruiken?",
-    "subtitle": "WIFIGATE is geschikt voor heel verschillende plekken, van particuliere woningen tot bedrijven en organisaties, en biedt een slimme, veilige en handige manier om de toegang te beheren."
+    "subtitle": "WIFIGATE is geschikt voor heel verschillende plekken, van privéwoningen tot bedrijven en organisaties, en biedt een slimme, veilige en handige manier om de toegang te beheren."
   },
   "niches": {
     "hotels-airbnb": {
       "label": "Hotels, Airbnb en vakantiewoningen",
       "title": "Slimme toegang voor hotels en vakantiewoningen",
-      "heroLead": "Stuur elke gast vóór aankomst een link met een routebeschrijving en toegang voor de duur van het verblijf. Gasten komen binnen met hun telefoon en de toegang stopt op het moment dat jij hebt ingesteld. Je hoeft dus niet meer af te spreken om sleutels of pasjes te overhandigen.",
+      "heroLead": "Stuur elke gast vóór aankomst een link met routebeschrijving en toegang voor de duur van het verblijf. Gasten komen binnen met hun telefoon en de toegang stopt op het moment dat jij hebt ingesteld. Je hoeft dus niet meer af te spreken om sleutels of pasjes te overhandigen.",
       "highlights": [
         {
           "icon": "calendar",
@@ -136,7 +136,7 @@ export default {
         },
         {
           "question": "Is er een abonnement nodig voor hotels en vakantiewoningen?",
-          "answer": "Nee. Je betaalt één keer voor het WIFIGATE-apparaat, zonder maandabonnement, en het versturen van gastuitnodigingen vanuit de app kost niets extra."
+          "answer": "Nee. Je betaalt één keer voor de WIFIGATE-controller, zonder maandabonnement, en het versturen van gastuitnodigingen vanuit de app kost niets extra."
         },
         {
           "question": "Is er een WiFi-verbinding nodig bij de ingang van de accommodatie?",
@@ -174,7 +174,7 @@ export default {
       "benefits": [
         {
           "icon": "users",
-          "title": "Persoonlijke toegang. Voor elke medewerker, manager en leverancier.",
+          "title": "Persoonlijke toegang. Voor elke medewerker, leidinggevende en leverancier.",
           "text": "Iedereen krijgt in de app eigen toegang, en die kun je op elk moment intrekken.",
           "visual": {
             "type": "roster",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Voor elk bedrijf met een elektrisch rolluik.",
-          "text": "Overal waar je minder sleutels en minder afstandsbedieningen wilt die van hand tot hand gaan. Alleen geschikt voor eenfasige rolluiken.",
+          "text": "Overal waar je minder sleutels en minder afstandsbedieningen wilt die van hand tot hand gaan. Alleen geschikt voor rolluiken met een eenfasemotor.",
           "tags": [
             "Winkels",
             "Magazijnen",
@@ -271,7 +271,7 @@ export default {
         },
         {
           "question": "Kan elke medewerker eigen toegang tot het rolluik krijgen?",
-          "answer": "Ja. Elke medewerker, manager of leverancier krijgt persoonlijke toegang, die je op elk moment kunt intrekken, zonder sleutels of afstandsbedieningen in te nemen."
+          "answer": "Ja. Elke medewerker, leidinggevende of leverancier krijgt persoonlijke toegang, die je op elk moment kunt intrekken, zonder sleutels of afstandsbedieningen in te nemen."
         },
         {
           "question": "Kan ik een leverancier tijdelijke toegang geven?",
@@ -315,7 +315,7 @@ export default {
         {
           "icon": "nobill",
           "title": "Geen abonnement. Geen automatische incasso.",
-          "text": "Je betaalt één keer voor het apparaat, zonder maandabonnement en zonder terugkerende kosten."
+          "text": "Je betaalt één keer voor de controller, zonder maandabonnement en zonder terugkerende kosten."
         }
       ],
       "paragraph": "Elektrische poorten en slagbomen worden gebruikt door bewoners, medewerkers, gasten en leveranciers, maar het beheer van afstandsbedieningen, codes en telefoontjes om de poort te openen wordt al snel omslachtig. Met WIFIGATE open je de poort met je telefoon, deel je vaste of tijdelijke toegang, gebruik je automatisch openen voor vaste gebruikers en stel je waar nodig geplande acties in. Het systeem is gemaakt om veilig, versleuteld en met respect voor je privacy te werken, zonder maandabonnement of automatische incasso. Bestaande afstandsbedieningen kun je naast de app blijven gebruiken.",
@@ -433,7 +433,7 @@ export default {
         },
         {
           "question": "Zijn er maandelijkse kosten?",
-          "answer": "Nee*. Je betaalt één keer voor het apparaat, en openen met je telefoon kan zonder abonnement en zonder automatische incasso.",
+          "answer": "Nee*. Je betaalt één keer voor de controller, en openen met je telefoon kan zonder abonnement en zonder automatische incasso.",
           "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
         },
         {
@@ -526,7 +526,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Geen abonnement. Geen automatische incasso.",
-          "text": "Je betaalt één keer voor het apparaat, en openen met je telefoon kan zonder abonnement.",
+          "text": "Je betaalt één keer voor de controller, en openen met je telefoon kan zonder abonnement.",
           "tags": [
             "Eenmalige betaling",
             "Geen abonnement"
@@ -600,15 +600,15 @@ export default {
         },
         {
           "question": "Zijn er maandelijkse kosten?",
-          "answer": "Nee*. Je betaalt één keer voor het apparaat, en openen met je telefoon kan zonder abonnement en zonder automatische incasso.",
+          "answer": "Nee*. Je betaalt één keer voor de controller, en openen met je telefoon kan zonder abonnement en zonder automatische incasso.",
           "note": "* Beheer op afstand via WIFIGATE Manager is een aparte dienst."
         }
       ]
     },
     "private-homes": {
-      "label": "Particuliere woningen",
-      "title": "Slimme toegang voor particuliere woningen",
-      "heroLead": "Je komt thuis en de poort gaat automatisch open, met je telefoon in je zak. Gasten en bezorgers stuur je een link met een routebeschrijving en tijdelijke toegang, zodat je niet bij elk bezoek de intercomcode hoeft te delen.",
+      "label": "Privéwoningen",
+      "title": "Slimme toegang voor privéwoningen",
+      "heroLead": "Je komt thuis en de poort gaat automatisch open, met je telefoon in je zak. Gasten en bezorgers stuur je een link met routebeschrijving en tijdelijke toegang, zodat je niet bij elk bezoek de intercomcode hoeft te delen.",
       "highlights": [
         {
           "icon": "handsfree",
@@ -618,7 +618,7 @@ export default {
         {
           "icon": "invite",
           "title": "Een tijdelijke toegangslink voor gasten en bezorgers",
-          "text": "Met één tik stuur je een link met een routebeschrijving en toegang voor de tijd die jij kiest."
+          "text": "Met één tik stuur je een link met routebeschrijving en toegang voor de tijd die jij kiest."
         },
         {
           "icon": "roster",
@@ -626,7 +626,7 @@ export default {
           "text": "Gezinsleden en vaste dienstverleners krijgen hun eigen toegang. In de app zie je wie toegang heeft en trek je die in wanneer dat nodig is."
         }
       ],
-      "paragraph": "Bij particuliere woningen kunnen codepanelen, sleutels en afstandsbedieningen een zwakke plek worden. Na verloop van tijd zie je slijtage of sporen op de toetsen van het codepaneel, raken afstandsbedieningen kwijt of gaan ze van hand tot hand. En soms krijgen bezorgers, monteurs of gasten de code, en die kennen ze dan nog steeds als dat niet meer nodig is. Met WIFIGATE beheer je de toegang met je telefoon, deel je tijdelijke gasttoegang zonder een vaste code prijs te geven en trek je toegang eenvoudig in, zonder sloten, codes of afstandsbedieningen te vervangen.",
+      "paragraph": "Bij privéwoningen kunnen codepanelen, sleutels en afstandsbedieningen een zwakke plek worden. Na verloop van tijd zie je slijtage of sporen op de toetsen van het codepaneel, raken afstandsbedieningen kwijt of gaan ze van hand tot hand. En soms krijgen bezorgers, monteurs of gasten de code, en die kennen ze dan nog steeds als dat niet meer nodig is. Met WIFIGATE beheer je de toegang met je telefoon, deel je tijdelijke gasttoegang zonder een vaste code prijs te geven en trek je toegang eenvoudig in, zonder sloten, codes of afstandsbedieningen te vervangen.",
       "benefits": [
         {
           "icon": "send",
@@ -693,7 +693,7 @@ export default {
         {
           "icon": "gate",
           "title": "Alle ingangen van je huis in één app",
-          "text": "WIFIGATE is geschikt voor poorten, voordeuren, parkeerplaatsen en garagedeuren bij een particuliere woning, en je opent alles vanuit één app.",
+          "text": "WIFIGATE is geschikt voor poorten, voordeuren, parkeerplaatsen en garagedeuren bij een privéwoning, en je opent alles vanuit één app.",
           "tags": [
             "Poorten",
             "Deuren",
@@ -737,9 +737,9 @@ export default {
       ]
     },
     "residential-buildings": {
-      "label": "Appartementencomplexen",
-      "title": "Slimme toegang voor woongebouwen",
-      "heroLead": "Bewoners komen het gebouw binnen met hun telefoon in hun zak: de ingang gaat automatisch open. Gasten stuur je met één tik een link met een routebeschrijving en tijdelijke toegang. Zo hoef je geen vaste intercomcode te delen, die ook na het bezoek nog kan worden doorgegeven.",
+      "label": "Appartementsgebouwen",
+      "title": "Slimme toegang voor appartementsgebouwen",
+      "heroLead": "Bewoners komen het gebouw binnen met hun telefoon in hun zak: de ingang gaat automatisch open. Gasten stuur je met één tik een link met routebeschrijving en tijdelijke toegang. Zo hoef je geen vaste intercomcode te delen, die ook na het bezoek nog kan worden doorgegeven.",
       "highlights": [
         {
           "icon": "roster",
@@ -757,7 +757,7 @@ export default {
           "text": "Met Auto Open gaat de poort of deur open zodra je aankomt, ook met je telefoon in je zak en je handen vol."
         }
       ],
-      "paragraph": "In een appartementencomplex houdt toegang niet op bij de centrale toegangsdeur. Er zijn ook een poort, een ingang van de parkeergarage, deuren van bergingen en soms een zijdeur. En het gaat niet alleen om de bewoners, maar ook om wisselende huurders, de VvE of de vastgoedbeheerder, schoonmakers, onderhoudsmedewerkers en vaste leveranciers. Als dat allemaal draait op één code en een paar afstandsbedieningen, moet je bij elke kleine verandering de code wijzigen en iedereen opnieuw inlichten: een bewoner die vertrekt, een afstandsbediening die kwijt is of een nieuwe leverancier. WIFIGATE vervangt die werkwijze door overzichtelijk toegangsbeheer voor het hele gebouw.",
+      "paragraph": "In een appartementsgebouw houdt toegang niet op bij de centrale toegangsdeur. Er zijn ook een poort, een ingang van de parkeergarage, deuren van bergingen en soms een zijdeur. En het gaat niet alleen om de bewoners, maar ook om wisselende huurders, de VvE of de vastgoedbeheerder, schoonmakers, onderhoudsmedewerkers en vaste leveranciers. Als dat allemaal draait op één code en een paar afstandsbedieningen, moet je bij elke kleine verandering de code wijzigen en iedereen opnieuw inlichten: een bewoner die vertrekt, een afstandsbediening die kwijt is of een nieuwe leverancier. WIFIGATE vervangt die werkwijze door overzichtelijk toegangsbeheer voor het hele gebouw.",
       "benefits": [
         {
           "icon": "user-check",
@@ -841,7 +841,7 @@ export default {
             "Vanuit de app",
             "Via het dashboard van WIFIGATE Manager*"
           ],
-          "note": "* Met WIFIGATE Manager en een controller die met WiFi is verbonden, beheer je de toegang en bekijk je de toegangsgeschiedenis overal vandaan via het dashboard in de browser."
+          "note": "* Met WIFIGATE Manager en een controller die met WiFi is verbonden, beheer je de toegang en bekijk je de toegangsgeschiedenis vanaf elke plek, via het dashboard in de browser."
         },
         {
           "icon": "home",
@@ -852,9 +852,9 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Toegangscontrole voor appartementencomplexen | WIFIGATE",
-      "seoDescription": "WIFIGATE voor appartementencomplexen: openen met je telefoon, tijdelijke toegang voor gasten, minder afhankelijk van codepanelen en meer overzicht.",
-      "imageAlt": "Bewoonster opent de ingang van een appartementencomplex met haar telefoon",
+      "seoTitle": "Toegangscontrole voor appartementsgebouwen | WIFIGATE",
+      "seoDescription": "WIFIGATE voor appartementsgebouwen: openen met je telefoon, tijdelijke toegang voor gasten, minder afhankelijk van codepanelen en meer overzicht.",
+      "imageAlt": "Bewoonster opent de ingang van een appartementsgebouw met haar telefoon",
       "faq": [
         {
           "question": "Hoe komen bewoners met WIFIGATE het gebouw in?",
@@ -865,7 +865,7 @@ export default {
           "answer": "Een bewoner stuurt met één tik een tijdgebonden gastuitnodiging met routebeschrijving, zonder een vaste code prijs te geven."
         },
         {
-          "question": "Hoe lang is een gastuitnodiging geldig?",
+          "question": "Hoelang is een gastuitnodiging geldig?",
           "answer": "Een snelle uitnodiging voor een bezorger is 15 minuten tot 24 uur geldig. Jij kiest hoelang, en daarna verloopt de uitnodiging vanzelf."
         },
         {
@@ -902,7 +902,7 @@ export default {
     "office-buildings": {
       "label": "Kantoorpanden",
       "title": "Slimme toegang voor kantoorpanden",
-      "heroLead": "Medewerkers openen de toegangsdeur of de poort van de parkeergarage met hun telefoon, ieder met eigen toegang. Bezoekers, sollicitanten en leveranciers stuur je vooraf een link met een routebeschrijving en tijdelijke toegang, zodat ze naar binnen kunnen zonder te wachten tot de receptie opendoet.",
+      "heroLead": "Medewerkers openen de toegangsdeur of de poort van de parkeergarage met hun telefoon, ieder met eigen toegang. Bezoekers, sollicitanten en leveranciers stuur je vooraf een link met routebeschrijving en tijdelijke toegang, zodat ze naar binnen kunnen zonder te wachten tot de receptie opendoet.",
       "highlights": [
         {
           "icon": "users",
@@ -916,7 +916,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Een toegangslogboek voor beheer en controle",
+          "title": "Toegangsgeschiedenis voor beheer en controle",
           "text": "Elke keer dat er wordt geopend, worden de naam van de gebruiker, de datum en de tijd vastgelegd. Zo kun je op elk moment nagaan wie een verdieping, het magazijn of de parkeergarage is binnengegaan."
         }
       ],
@@ -978,7 +978,7 @@ export default {
         {
           "icon": "list-checks",
           "title": "Gebruikers en toegang beheren op één plek",
-          "text": "Een nieuwe medewerker zet je op de eerste werkdag op de lijst, en op de laatste dag verwijder je de toegang. Je doet alles in de app, en het is altijd duidelijk wie toegang heeft.",
+          "text": "Een nieuwe medewerker zet je op de eerste werkdag op de lijst, en op de laatste dag trek je de toegang in. Je doet alles in de app, en het is altijd duidelijk wie toegang heeft.",
           "tags": [
             "Indiensttreding",
             "Uitdiensttreding"
@@ -1045,7 +1045,7 @@ export default {
         },
         {
           "question": "Is toegang met de telefoon veiliger dan een pasje of code?",
-          "answer": "Ja. Een code kan worden doorgegeven en een pasje kun je kwijtraken of uitlenen, maar toegang met WIFIGATE is persoonlijk en versleuteld en wordt alleen op de telefoon van de gebruiker bewaard. Overstappen op een andere telefoon kan alleen met een nieuwe uitnodiging van de beheerder, en elk toegangsrecht kun je in de app verwijderen."
+          "answer": "Ja. Een code kan worden doorgegeven en een pasje kun je kwijtraken of uitlenen, maar toegang met WIFIGATE is persoonlijk en versleuteld en wordt alleen op de telefoon van de gebruiker bewaard. Overstappen op een andere telefoon kan alleen met een nieuwe uitnodiging van de beheerder, en elk toegangsrecht kun je in de app intrekken."
         }
       ]
     },
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Ja. Bij een privé-uitnodiging is de toegang bedoeld voor het telefoonnummer van degene die je hebt uitgenodigd."
         },
         {
-          "question": "Kan ik de toegangsgeschiedenis van mijn bedrijfsdeur bewaren?",
-          "answer": "Ja. De beheerder van het systeem bepaalt of het bewaren van de toegangsgeschiedenis aan of uit staat."
+          "question": "Kan ik de toegangsgeschiedenis van mijn bedrijfsdeur bijhouden?",
+          "answer": "Ja. De beheerder van het systeem bepaalt of het bijhouden van de toegangsgeschiedenis aan of uit staat."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Weten wie er binnenkomt en wanneer",
-          "text": "Als de drukte door de dag heen wisselt, laat het toegangslogboek zien wie de ingang heeft geopend en wanneer."
+          "text": "Als de drukte door de dag heen wisselt, laat de toegangsgeschiedenis zien wie de ingang heeft geopend en wanneer."
         }
       ],
       "paragraph": "Sportaccommodaties, padelbanen, tennisbanen, sportscholen en trainingscomplexen moeten de toegang regelen voor leden, trainers, medewerkers en gasten. Met WIFIGATE geef je met je telefoon tijdelijke of vaste toegang, ben je minder afhankelijk van een gedeelde sleutel of code en komen gebruikers prettiger binnen, vooral op locaties waar de drukte door de dag heen wisselt.",
@@ -1253,7 +1253,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Je telefoon in plaats van een toegangstag.",
-          "text": "Je hoeft geen tags en pasjes uit te delen of weer in te nemen. Elk lid komt binnen met de telefoon, en als het lidmaatschap stopt, verwijder je de toegang in de app.",
+          "text": "Je hoeft geen tags en pasjes uit te delen of weer in te nemen. Elk lid komt binnen met de telefoon, en als het lidmaatschap stopt, trek je de toegang in via de app.",
           "tags": [
             "Persoonlijke toegang"
           ]
@@ -1303,7 +1303,7 @@ export default {
             "Padelbanen",
             "Tennisbanen",
             "Sportscholen",
-            "En meer..."
+            "En meer…"
           ]
         }
       ],
@@ -1345,12 +1345,12 @@ export default {
         },
         {
           "question": "Kan de locatie 24/7 open zijn zonder personeel bij de ingang?",
-          "answer": "Wat de toegang betreft wel. Elk lid krijgt een persoonlijke uitnodiging als gebruiker, zonder het recht om gasten uit te nodigen, en kan met de telefoon openen op elk moment waarop geen geplande actie de ingang gesloten houdt. Als het lidmaatschap stopt, verwijder je het lid in de app*, en er hoeft geen tag of pasje te worden ingeleverd. Als het bewaren van de geschiedenis is ingeschakeld, wordt vastgelegd wie er heeft geopend en wanneer.",
+          "answer": "Wat de toegang betreft wel. Elk lid krijgt een persoonlijke uitnodiging als gebruiker, zonder het recht om gasten uit te nodigen, en kan met de telefoon openen op elk moment waarop geen geplande actie de ingang gesloten houdt. Als het lidmaatschap stopt, verwijder je het lid in de app*, en er hoeft geen tag of pasje te worden ingeleverd. Als het bijhouden van de geschiedenis is ingeschakeld, wordt vastgelegd wie er heeft geopend en wanneer.",
           "note": "* Met WIFIGATE Manager en een controller die met WiFi is verbonden, verwijder je leden ook op afstand, via de browser."
         },
         {
           "question": "Kan ik zien wie de ingang van de locatie heeft geopend en de lijst naar Excel exporteren?",
-          "answer": "Ja, als het bewaren van de geschiedenis is ingeschakeld (dat is standaard zo). De beheerders van het systeem zien wie er heeft geopend, wanneer en hoe, inclusief geweigerde pogingen, en kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent."
+          "answer": "Ja, als het bijhouden van de geschiedenis is ingeschakeld (dat is standaard zo). De beheerders van het systeem zien wie er heeft geopend, wanneer en hoe, inclusief geweigerde pogingen, en kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent."
         },
         {
           "question": "Kan ik voorkomen dat een lid zijn toegang aan een vriend doorgeeft?",
@@ -1369,7 +1369,7 @@ export default {
     "storage-lockers": {
       "label": "Opslagruimtes en lockers",
       "title": "Slimme toegang voor opslagruimtes en lockers",
-      "heroLead": "Elke huurder opent met de telefoon de poort van het terrein, de deur van het gebouw en de eigen locker. Als de huur afloopt, verwijder je de toegang in de app. Je hoeft tussen huurders door dus geen sleutels in te nemen of codes te wijzigen.",
+      "heroLead": "Elke huurder opent met de telefoon de poort van het terrein, de deur van het gebouw en de eigen locker. Als de huur afloopt, trek je de toegang in via de app. Je hoeft tussen huurders door dus geen sleutels in te nemen of codes te wijzigen.",
       "highlights": [
         {
           "icon": "users",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard. Een vraag over een bezoek beantwoord je dus met de toegangsgeschiedenis."
         }
       ],
-      "paragraph": "Opslagruimtes en lockerruimtes werken meestal met gedeelde codes, codepanelen en fysieke sleutels die worden gekopieerd, van hand tot hand gaan en zelden worden vervangen. WIFIGATE brengt de toegang naar de telefoon: elke huurder krijgt persoonlijke toegang tot de poort van het terrein, de ingang van het gebouw en, waar dat is geïnstalleerd, ook tot een opslagruimte of locker met een elektrisch slot. Als de huur afloopt, verwijder je die toegang in de app. De telefoon communiceert rechtstreeks met het apparaat op locatie, zonder simkaart of internetverbinding bij de deur, en zonder maandabonnement voor normaal gebruik.",
+      "paragraph": "Opslagruimtes en lockerruimtes werken meestal met gedeelde codes, codepanelen en fysieke sleutels die worden gekopieerd, van hand tot hand gaan en zelden worden vervangen. WIFIGATE brengt de toegang naar de telefoon: elke huurder krijgt persoonlijke toegang tot de poort van het terrein, de ingang van het gebouw en, waar dat is geïnstalleerd, ook tot een opslagruimte of locker met een elektrisch slot. Als de huur afloopt, trek je die toegang in via de app. De telefoon communiceert rechtstreeks met de controller op locatie, zonder simkaart of internetverbinding bij de deur, en zonder maandabonnement voor normaal gebruik.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1415,8 +1415,8 @@ export default {
         },
         {
           "icon": "user-minus",
-          "title": "Loopt de huur af? Verwijder de toegang.",
-          "text": "Je verwijdert de toegang zodra het contract afloopt, zonder sleutels in te nemen.",
+          "title": "Loopt de huur af? Trek de toegang in.",
+          "text": "Je trekt de toegang in zodra het contract afloopt, zonder sleutels in te nemen.",
           "tags": [
             "Einde contract",
             "Geen sleutels innemen"
@@ -1454,7 +1454,7 @@ export default {
         {
           "icon": "history",
           "title": "Alles wordt vastgelegd. Met naam en tijd.",
-          "text": "Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard. De beheerders van het systeem bekijken de geschiedenis in de app. De beheerder kan het bewaren van de geschiedenis uitzetten als het beleid van de locatie daarom vraagt.",
+          "text": "Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard. De beheerders van het systeem bekijken de geschiedenis in de app. De beheerder kan het bijhouden van de geschiedenis uitzetten als het beleid van de locatie daarom vraagt.",
           "tags": [
             "Geschiedenis beschikbaar",
             "Beheerder bepaalt"
@@ -1463,7 +1463,7 @@ export default {
         {
           "icon": "key-off",
           "title": "Geen sleutels. Geen codes om te wijzigen.",
-          "text": "Er is geen sleutel om bij te maken en geen code om door te geven. De toegang staat op de telefoon van de huurder en wordt gewist als je die verwijdert.",
+          "text": "Er is geen sleutel om bij te maken en geen code om door te geven. De toegang staat op de telefoon van de huurder en wordt daar gewist zodra je die intrekt.",
           "tags": [
             "Geen sleutels",
             "Niets te kopiëren"
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Geen simkaart. Geen internet bij de deur.",
-          "text": "De telefoon communiceert rechtstreeks met het apparaat op locatie, en voor normaal gebruik is er geen maandabonnement*.",
+          "text": "De telefoon communiceert rechtstreeks met de controller op locatie, en voor normaal gebruik is er geen maandabonnement*.",
           "tags": [
             "Directe verbinding",
             "Geen maandabonnement"
@@ -1481,7 +1481,7 @@ export default {
         }
       ],
       "seoTitle": "Slimme toegang voor opslagruimtes en lockers | WIFIGATE",
-      "seoDescription": "Persoonlijke toegang via de telefoon tot poort, deuren en locker voor elke huurder: WIFIGATE legt alles vast, en je verwijdert de toegang als de huur afloopt.",
+      "seoDescription": "Persoonlijke toegang via de telefoon tot poort, deuren en locker voor elke huurder: WIFIGATE legt alles vast, en je trekt de toegang in als de huur afloopt.",
       "imageAlt": "Vrouw opent met haar telefoon de deur van een opslaglocatie met lockers en opslagruimtes",
       "faq": [
         {
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Hoe weet ik wie de opslag is binnengegaan en wanneer?",
-          "answer": "Via de toegangsgeschiedenis in de app. Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard, ook bij geweigerde pogingen. De beheerders van het systeem kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent. Het bewaren van de geschiedenis staat standaard aan, en de beheerder kan het uitzetten als het beleid van de locatie daarom vraagt."
+          "answer": "Via de toegangsgeschiedenis in de app. Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard, ook bij geweigerde pogingen. De beheerders van het systeem kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent. Het bijhouden van de geschiedenis staat standaard aan, en de beheerder kan het uitzetten als het beleid van de locatie daarom vraagt."
         },
         {
           "question": "Heb je voor slimme toegangscontrole bij opslagruimtes een maandabonnement nodig?",
@@ -1537,7 +1537,7 @@ export default {
         },
         {
           "question": "Is toegang met de telefoon veiliger dan een code of sleutel?",
-          "answer": "Ja. Een code kan worden doorgegeven en een sleutel kan worden bijgemaakt, maar toegang met WIFIGATE is persoonlijk en versleuteld en wordt alleen op de telefoon van de huurder bewaard. Overstappen op een andere telefoon kan alleen met een nieuwe uitnodiging van de beheerder, en elk toegangsrecht kun je in de app verwijderen. Bij opslagruimtes is het gebruik van RF-afstandsbedieningen niet toegestaan, dus openen kan alleen via de app, inclusief Auto Open."
+          "answer": "Ja. Een code kan worden doorgegeven en een sleutel kan worden bijgemaakt, maar toegang met WIFIGATE is persoonlijk en versleuteld en wordt alleen op de telefoon van de huurder bewaard. Overstappen op een andere telefoon kan alleen met een nieuwe uitnodiging van de beheerder, en elk toegangsrecht kun je in de app intrekken. Bij opslagruimtes is het gebruik van RF-afstandsbedieningen niet toegestaan, dus openen kan alleen via de app, inclusief Auto Open."
         }
       ]
     }

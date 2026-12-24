@@ -18,9 +18,9 @@ const copy = {
   hero: {
     media: {"replay":"Replay video","mute":"Mute video","unmute":"Unmute video","pause":"Pause video","play":"Play video"},
     textToggle: {"hide":"Hide text","show":"Show text"},
-    statement: "WIFIGATE is a smart control system for opening and managing gates, doors, electric roller shutters, parking barriers and more, straight from your phone.",
+    statement: "WIFIGATE is a smart control system for opening and managing gates, doors, electric roller shutters, parking barriers, and more, straight from your phone.",
     titleLines: ["One app.", "All your entrances."],
-    subtitle: "Smart access and control for homes, buildings, businesses and hospitality venues. All in one simple, effortless platform.",
+    subtitle: "Smart access and control for homes, buildings, businesses, and hospitality venues. All in one simple, effortless platform.",
     primaryCta: "How it works",
     secondaryCta: "Talk to our team",
     proofLabel: "Platform benefits",
@@ -29,11 +29,11 @@ const copy = {
   platform: {
     eyebrow: "What is WIFIGATE?",
     title: "Simple access to every entrance.",
-    subtitle: "Open any entrance straight from your phone: gates, doors, parking barriers, garage doors, electric roller shutters and more. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, and brings access for you and your guests together in one platform.",
+    subtitle: "Open any entrance straight from your phone: gates, doors, parking barriers, garage doors, electric roller shutters, and more. WIFIGATE combines Wi-Fi and Bluetooth with encrypted communication, and brings access for you and your guests together in one platform.",
     features: [
       {
         title: "No SIM Card, No External Router",
-        text: "Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.",
+        text: "Your phone connects directly to the controller, so the entrance needs no SIM card, data plan, or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.",
       },
       {
         title: "Stability",
@@ -45,7 +45,7 @@ const copy = {
       },
       {
         title: "Access History",
-        text: "See recent openings: who opened the entrance, when they did it and which device they used.",
+        text: "See recent openings: who opened the entrance, when they did it, and which device they used.",
       },
       {
         title: "Auto Open",
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Security & Privacy",
-        text: "Communication with the device and the stored data are encrypted, so access to your property and the information about it stay private.",
+        text: "Both the stored data and communication with the controller are encrypted, so access to your property and the information about it stay private.",
       },
       {
         title: "No Subscription Fees",
-        text: "Pay once for the WIFIGATE device. There are no monthly subscription fees, renewals or ongoing platform fees.",
+        text: "Pay once for the WIFIGATE controller. There are no monthly subscription fees, renewals, or ongoing platform fees.",
       },
     ],
     subscriptionNote: "* Except WIFIGATE For Business plans.",
@@ -81,7 +81,7 @@ const copy = {
     eyebrow: "Built for every entrance",
     titleLines: ["One system.", "Every way in."],
     subtitle: "WIFIGATE fits a wide range of locations and uses.",
-    imageAlt: "The WIFIGATE app on a phone, showing a home gate, a workplace and time-limited guest access",
+    imageAlt: "The WIFIGATE app on a phone, showing a home gate, a workplace, and time-limited guest access",
   },
   automation: {
     eyebrow: "WIFIGATE For Business",
@@ -89,23 +89,23 @@ const copy = {
     subtitle: "WIFIGATE runs locally, straight from the app, without cloud services. Subscription plans add cloud features for businesses that need more.\nThe choice is yours, based on what you need.",
     audienceLabel: "Made for",
     promise: "Automated guest access management for every booking.",
-    text: "Access starts at check-in and expires at checkout.\nNo cards, keys, codes or lockboxes.",
+    text: "Access starts at check-in and expires at checkout.\nNo cards, keys, codes, or lockboxes.",
     audiences: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking spaces", "Storage services", "Padel courts", "And more…"],
     cta: "Explore WIFIGATE Host",
     imageAlt: "Guests using a phone to enter their accommodation",
     manager: {
       tagline: "All your systems, from anywhere in the world.",
-      text: "Every controller, user and permission in your organization in one browser dashboard.",
-      audiences: ["Residential buildings", "Offices", "Sports facilities", "Parking facilities", "And more…"],
+      text: "Every controller, user, and permission in your organization in one browser dashboard.",
+      audiences: ["Residential buildings", "Offices", "Sports facilities", "Parking garages", "And more…"],
       cta: "Explore WIFIGATE Manager",
       imageAlt: "The entrance of a residential building whose access is managed with WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE system overview: the device, the mobile app, and the control board with its terminal blocks, USB Type-C and 12-24V input, Wi-Fi 6, Bluetooth LE and a 433.92MHz receiver, alongside the platform features: unlimited guest invites, an automated guest invite API, no SIM or router, stability, quick guest invite, access history, Auto Open, up to 50 events, digital remote pairing, security and privacy, and no subscription fees.",
+    imageAlt: "WIFIGATE system overview: the controller, the mobile app, and the control board with its terminal blocks, USB Type-C and 12-24V input, Wi-Fi 6, Bluetooth LE, and a 433.92MHz receiver, alongside the platform features: unlimited guest invitations, an automated guest invitation API, no SIM or router, stability, quick guest invite, access history, Auto Open, up to 50 events, digital remote pairing, security and privacy, and no subscription fees.",
     eyebrow: "Tutorial videos",
     title: "Simple from day one.",
-    subtitle: "Clear guidance for installation, everyday use and advanced settings.",
+    subtitle: "Clear guidance for installation, everyday use, and advanced settings.",
     items: [
       "Getting started",
       "Connect with a QR code",
@@ -120,7 +120,7 @@ const copy = {
     imageAlt: "A dotted blue route leads from the street to a location pin at an apartment building entrance.",
     eyebrow: "One tap. Everything your guests need.",
     title: "One invitation with all the details.\nNo need to explain how to get there every time.",
-    description: "With WIFIGATE, a single invitation gives guests directions, the address, floor, apartment number, any extra details and time-limited access.",
+    description: "With WIFIGATE, a single invitation gives guests directions, the address, floor, apartment number, any extra details, and time-limited access.",
   },
   faq: {
     eyebrow: "Everything you need to know about WIFIGATE",
@@ -128,26 +128,26 @@ const copy = {
     items: [
       {
         question: "What is WIFIGATE?",
-        answer: "WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors and electric roller shutters from their phones. It brings all these entrances together in one secure platform.",
+        answer: "WIFIGATE lets authorized users open gates, doors, parking barriers, garage doors, and electric roller shutters from their phones. It brings all these entrances together in one secure platform.",
       },
       {
         question: "Does WIFIGATE need a SIM card or an external Wi-Fi router?",
-        answer: "No. Your phone connects directly to the controller, so the entrance needs no SIM card, data plan or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.",
+        answer: "No. Your phone connects directly to the controller, so the entrance needs no SIM card, data plan, or Wi-Fi router. The exception is WIFIGATE Manager, which requires a Wi-Fi connection.",
       },
       {
         question: "Does WIFIGATE require a monthly subscription?",
-        answer: "No. You pay once for the WIFIGATE device, with no monthly subscription, renewals or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.",
+        answer: "No. You pay once for the WIFIGATE controller, with no monthly subscription, renewals, or ongoing platform fees. WIFIGATE For Business plans are the only exception and require a subscription.",
       },
       {
         question: "Can WIFIGATE provide temporary guest access?",
-        answer: "Yes. You can send a secure invitation limited to the dates and times you choose. It works well for homes, offices, hotels, Airbnb properties and other managed entrances.",
+        answer: "Yes. You can send a secure invitation limited to the dates and times you choose. It works well for homes, offices, hotels, Airbnb properties, and other managed entrances.",
       },
     ],
   },
   why: {
     eyebrow: "Why WIFIGATE",
     title: "Global IoT experience,\nbuilt into every entrance.",
-    description: "Our team brings deep experience developing and deploying IoT systems around the world. We apply that expertise to make WIFIGATE secure, dependable and simple to install, manage and use.",
+    description: "Our team brings deep experience developing and deploying IoT systems around the world. We apply that expertise to make WIFIGATE secure, dependable, and simple to install, manage, and use.",
     points: ["Door", "Gate", "Parking barrier", "Cantilever gate", "Electromagnetic lock", "Electric roller shutter", "Lighting", "Pump"],
     pointsNote: "And more, whatever you need to operate.",
   },
@@ -156,19 +156,19 @@ const copy = {
     title: "Make every arrival simpler.",
     subtitle: "Our team can help you find the right solution.",
     distributorTitle: "Distributor program",
-    distributorText: "You know the market and the customers. We bring the product, the training and the support.",
+    distributorText: "You know the market and the customers. We bring the product, the training, and the support.",
     distributorButton: "Become a distributor",
     supportTitle: "Product support",
     supportText: "Get practical help from a team that understands the product and your installation.",
     interestTitle: "Plan your access solution with us",
-    interestText: "Talk with us about your property, pricing and the right setup for your needs.",
+    interestText: "Talk with us about your property, pricing, and the right setup for your needs.",
     whatsappButton: "Chat on WhatsApp",
   },
   footer: {
-    tagline: "One app. All your entrances. Secure, encrypted and built to protect your privacy.",
+    tagline: "One app. All your entrances. Secure, encrypted, and built to protect your privacy.",
     taglineLines: [
       "One app. All your entrances.",
-      "Secure, encrypted and built to protect your privacy.",
+      "Secure, encrypted, and built to protect your privacy.",
     ],
     legalTitle: "Legal",
     terms: "Terms & Conditions",

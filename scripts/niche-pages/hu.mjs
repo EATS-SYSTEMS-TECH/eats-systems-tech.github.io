@@ -1,6 +1,6 @@
-// scripts/niche-pages/hu.mjs
-// Hungarian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/hu.mjs
+// Hungarian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Okos beléptetés kapukhoz, ajtókhoz és parkolókhoz",
@@ -19,8 +19,8 @@ export default {
       "highlights": [
         {
           "icon": "calendar",
-          "title": "Check-inkor életbe lép, check-outkor lejár",
-          "text": "A jogosultság a beállított check-in időpontjában lép életbe, és check-outkor magától lejár. Nem kell észben tartania, hogy visszavonja, akkor sem, ha a személyzetből senki sincs a helyszínen."
+          "title": "Érkezéskor életbe lép, távozáskor lejár",
+          "text": "A jogosultság az Ön által beállított érkezési időpontban lép életbe, és távozáskor magától lejár. Nem kell észben tartania, hogy visszavonja, akkor sem, ha a személyzetből senki sincs a helyszínen."
         },
         {
           "icon": "invite",
@@ -33,7 +33,7 @@ export default {
           "text": "Nem kell kártyát kiállítani vagy kulcsot átadni, és nincs vendégről vendégre továbbadott kulcsszéfkód sem. Az előző vendégnél nem marad semmi, a következő pedig a saját telefonjával lép be."
         }
       ],
-      "paragraph": "A WIFIGATE-tel a szállodák, apartmanok (Airbnb) és üdülőkomplexumok kényelmes, biztonságos digitális belépést kínálhatnak vendégeiknek, közvetlenül a mobiltelefonjukról.\nKártyák kiadása, kulcsok átadása vagy kulcsszéf használata helyett minden vendégnek meghívót küldhet a WIFIGATE alkalmazásból.\nVálassza ki a tartózkodás napjait és időpontjait. A belépési jogosultság a megadott check-in időpontjában lép életbe, és check-outkor automatikusan lejár.",
+      "paragraph": "A WIFIGATE-tel a szállodák, apartmanok (Airbnb) és üdülőkomplexumok kényelmes, biztonságos digitális belépést kínálhatnak vendégeiknek, közvetlenül a mobiltelefonjukról.\nKártyák kiadása, kulcsok átadása vagy kulcsszéf használata helyett minden vendégnek meghívót küldhet a WIFIGATE alkalmazásból.\nVálassza ki a tartózkodás napjait és időpontjait. A belépési jogosultság a megadott érkezési időpontban lép életbe, és távozáskor automatikusan lejár.",
       "benefits": [
         {
           "icon": "send",
@@ -111,7 +111,7 @@ export default {
         {
           "icon": "zap",
           "title": "Gyors vendégmeghívó, másodpercek alatt.",
-          "text": "Most kell beengednie valakit? A gyors vendégmeghívó az elküldés pillanatától érvényes, és Ön választja ki, meddig: 15 perctől 24 óráig.",
+          "text": "Most kell beengednie valakit? A gyors vendégmeghívó az elküldés pillanatától érvényes, az Ön választása szerint 15 perc és 24 óra közötti ideig.",
           "tags": [
             "Azonnal érvényes",
             "Akár 24 óra"
@@ -124,7 +124,7 @@ export default {
       "faq": [
         {
           "question": "Hogyan nyitják ki a vendégek a kaput vagy az ajtót a WIFIGATE-tel?",
-          "answer": "Minden vendég időkorlátos meghívót kap a telefonjára, és a WIFIGATE alkalmazásból nyitja ki a kaput, az ajtót vagy a parkoló bejáratát. A hozzáférés check-inkor kezdődik, és check-outkor automatikusan véget ér. Nem kell kulcsot, kártyát vagy kódot átadni."
+          "answer": "Minden vendég időkorlátos meghívót kap a telefonjára, és a WIFIGATE alkalmazásból nyitja ki a kaput, az ajtót vagy a parkoló bejáratát. A hozzáférés érkezéskor kezdődik, és távozáskor automatikusan véget ér. Nem kell kulcsot, kártyát vagy kódot átadni."
         },
         {
           "question": "Hogyan küldhetek hozzáférést egy vendégnek?",
@@ -144,7 +144,7 @@ export default {
           "note": "* Ha a WIFIGATE Manager irányítópultjáról, távolról szeretné kezelni a rendszert, csatlakoztassa a vezérlőt Wi-Fi-hálózathoz."
         },
         {
-          "question": "Lehetséges a check-in a recepció nyitvatartási idején kívül is?",
+          "question": "Érkezhetnek a vendégek a recepció nyitvatartási idején kívül is?",
           "answer": "Igen. Ha előre elküldi a meghívót, a vendégek a telefonjukkal bármikor bejutnak, amíg a belépési jogosultságuk érvényes, akkor is, ha a recepción nincs senki."
         }
       ]
@@ -412,7 +412,7 @@ export default {
           "title": "Nyitási előzmények. Ellenőrzés és átláthatóság.",
           "text": "A legutóbbi belépések között láthatja, ki és mikor nyitotta ki a kaput.",
           "tags": [
-            "Elérhető előzmények",
+            "Látható előzmények",
             "Ki és mikor"
           ]
         }
@@ -829,7 +829,7 @@ export default {
           "title": "Látható, ki és mikor nyitott",
           "text": "A közös képviselő vagy a társasházkezelő a belépési előzményekben látja, ki és mikor nyitott.",
           "tags": [
-            "Elérhető előzmények",
+            "Látható előzmények",
             "Társasházkezelő"
           ]
         },
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Meddig érvényes egy vendégmeghívó?",
-          "answer": "A futárnak küldött gyors meghívó érvényességét Ön választja ki, 15 perctől 24 óráig, utána pedig a meghívó magától lejár."
+          "answer": "A futárnak küldött gyors meghívó az Ön választása szerint 15 perc és 24 óra közötti ideig érvényes, utána pedig magától lejár."
         },
         {
           "question": "Láthatja a közös képviselő, kinek van hozzáférése?",
@@ -1052,7 +1052,7 @@ export default {
     "entry-doors-magnetic-locks": {
       "label": "Bejárati ajtók és mágneszárak vállalkozásoknak",
       "title": "Elektromos zárral vagy mágneszárral szerelt ajtók okos nyitása",
-      "heroLead": "Nyissa telefonról a kompatibilis elektromos zárral vagy mágneszárral ellátott ajtókat. A munkatársaknak személyes, a beszállítóknak és a szerelőknek ideiglenes jogosultságot adhat. A hozzáférést az üzlet belépőkódjának lecserélése nélkül is visszavonhatja.",
+      "heroLead": "Nyissa telefonról a kompatibilis elektromos zárral vagy mágneszárral ellátott ajtókat. A munkatársaknak személyes, a beszállítóknak és a szerelőknek ideiglenes jogosultságot adhat. A hozzáférést az üzlet belépési kódjának lecserélése nélkül is visszavonhatja.",
       "highlights": [
         {
           "icon": "roster",
@@ -1074,7 +1074,7 @@ export default {
       "benefits": [
         {
           "icon": "shield-check",
-          "title": "Egyszerű jogosultságkezelés. És biztonságosabb is.",
+          "title": "Egyszerű jogosultságkezelés. Nagyobb biztonság.",
           "text": "Minden munkatársnak, beszállítónak vagy vendégnek személyes jogosultsága van, amelyet bármikor visszavonhat, a belépési előzményekből pedig látható, ki és mikor nyitott.",
           "tags": [
             "Bármikor visszavonható",
@@ -1106,7 +1106,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Ideiglenes hozzáférés, amely magától lejár.",
-          "text": "A vendégek, a beszállítók és a szolgáltatók ideiglenes belépési jogosultságot kapnak, amelyhez érkezési útmutató is tartozik.",
+          "text": "A vendégek, a beszállítók és a szerelők ideiglenes belépési jogosultságot kapnak, amelyhez érkezési útmutató is tartozik.",
           "tags": [
             "Beszállítók",
             "Szerelők",
@@ -1303,7 +1303,7 @@ export default {
             "Padelpályák",
             "Teniszpályák",
             "Edzőtermek",
-            "És még sok más..."
+            "És sok más…"
           ]
         }
       ],
@@ -1456,7 +1456,7 @@ export default {
           "title": "Minden nyitás rögzítve. Név és időpont.",
           "text": "A rendszer minden nyitást elment a felhasználó nevével és az időponttal, az előzményeket pedig a rendszer adminisztrátorai az alkalmazásban tekinthetik meg. Az adminisztrátor a telephely szabályai szerint kikapcsolhatja az előzmények mentését.",
           "tags": [
-            "Elérhető előzmények",
+            "Látható előzmények",
             "Az adminisztrátor dönt"
           ]
         },

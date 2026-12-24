@@ -18,7 +18,7 @@ const copy = {
   hero: {
     media: {"replay":"Video erneut abspielen","mute":"Video stumm schalten","unmute":"Ton des Videos einschalten","pause":"Video anhalten","play":"Video abspielen"},
     textToggle: {"hide":"Text ausblenden","show":"Text einblenden"},
-    statement: "WIFIGATE ist ein smartes Steuerungssystem, mit dem Sie Tore, Türen, elektrische Rollläden, Parkschranken und mehr direkt vom Smartphone aus öffnen und verwalten.",
+    statement: "WIFIGATE ist ein smartes Steuerungssystem, mit dem Sie Tore, Türen, elektrische Rolltore, Parkschranken und mehr direkt vom Smartphone aus öffnen und verwalten.",
     titleLines: ["Eine App.", "Alle Ihre Eingänge."],
     subtitle: "Die smarte Lösung für Zutritt und Steuerung in Privathäusern, Gebäuden, Unternehmen und Unterkünften. Alles auf einer Plattform, einfach und mühelos.",
     primaryCta: "So funktioniert's",
@@ -29,7 +29,7 @@ const copy = {
   platform: {
     eyebrow: "Was ist WIFIGATE?",
     title: "Einfacher Zutritt an jedem Eingang.",
-    subtitle: "Öffnen Sie jeden Eingang direkt mit dem Smartphone: Tore, Türen, Parkschranken, Garagentore, elektrische Rollläden und mehr. WIFIGATE kombiniert WiFi und Bluetooth, kommuniziert verschlüsselt und bündelt den Zutritt für Sie und Ihre Gäste auf einer Plattform.",
+    subtitle: "Öffnen Sie jeden Eingang direkt mit dem Smartphone: Tore, Türen, Parkschranken, Garagentore, elektrische Rolltore und mehr. WIFIGATE kombiniert WiFi und Bluetooth, kommuniziert verschlüsselt und bündelt den Zutritt für Sie und Ihre Gäste auf einer Plattform.",
     features: [
       {
         title: "Keine SIM-Karte, kein externer Router",
@@ -90,13 +90,13 @@ const copy = {
     audienceLabel: "Entwickelt für",
     promise: "Gastzugang, bei jeder Buchung automatisch verwaltet.",
     text: "Die Berechtigung gilt ab dem Check-in und erlischt beim Check-out.\nOhne Karten, Schlüssel, Codes und Schlüsselboxen.",
-    audiences: ["Hotels", "Ferienwohnungen", "Gästehäuser", "Mietparkplätze", "Lagerraumvermietung", "Padelplätze", "Und mehr…"],
+    audiences: ["Hotels", "Ferienwohnungen", "Gästehäuser", "Mietparkplätze", "Lagerraumvermietung", "Padelplätze", "Und mehr"],
     cta: "WIFIGATE Host entdecken",
     imageAlt: "Gäste betreten ihre Unterkunft mit dem Smartphone",
     manager: {
       tagline: "Alle Ihre Systeme, von überall auf der Welt.",
       text: "Alle Controller, Nutzer und Berechtigungen Ihrer Organisation in einem Dashboard im Browser.",
-      audiences: ["Wohngebäude", "Büros", "Sportanlagen", "Parkhäuser", "Und mehr…"],
+      audiences: ["Wohngebäude", "Büros", "Sportanlagen", "Parkhäuser", "Und mehr"],
       cta: "WIFIGATE Manager entdecken",
       imageAlt: "Eingang eines Wohngebäudes, dessen Zutritt mit WIFIGATE Manager verwaltet wird",
     },
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Erste Schritte",
       "Mit QR-Code verbinden",
-      "Zutrittsprotokoll ansehen",
+      "Zutrittshistorie ansehen",
       "Eingang öffnen",
       "Funk-Handsender einlernen",
       "Zutrittsmodi konfigurieren",
@@ -128,7 +128,7 @@ const copy = {
     items: [
       {
         question: "Was ist WIFIGATE?",
-        answer: "Mit WIFIGATE öffnen berechtigte Nutzer Tore, Türen, Parkschranken, Garagentore und elektrische Rollläden per Smartphone. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform.",
+        answer: "Mit WIFIGATE öffnen berechtigte Nutzer Tore, Türen, Parkschranken, Garagentore und elektrische Rolltore per Smartphone. WIFIGATE vereint all diese Eingänge auf einer sicheren Plattform.",
       },
       {
         question: "Benötigt WIFIGATE eine SIM-Karte oder einen externen WiFi-Router?",
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Warum WIFIGATE",
     title: "Weltweite IoT-Erfahrung\nfür jeden Eingang.",
     description: "Unser Team verfügt über umfassende Erfahrung in der Entwicklung und weltweiten Einführung von IoT-Systemen. Dieses Know-how nutzen wir, damit WIFIGATE sicher, zuverlässig und einfach zu installieren, zu verwalten und zu nutzen ist.",
-    points: ["Tür", "Tor", "Parkschranke", "Freitragendes Schiebetor", "Elektromagnetisches Schloss", "Elektrischer Rollladen", "Beleuchtung", "Pumpe"],
+    points: ["Tür", "Tor", "Parkschranke", "Freitragendes Schiebetor", "Magnetschloss", "Elektrisches Rolltor", "Beleuchtung", "Pumpe"],
     pointsNote: "Und mehr, je nachdem, was Sie ansteuern möchten.",
   },
   contact: {

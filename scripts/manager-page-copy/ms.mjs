@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (ms).
 export default {
   "metaTitle": "Akses Lancar ke Semua Bangunan Anda | WIFIGATE Manager",
-  "metaDescription": "Buka Automatik untuk penghuni, jemputan tetamu ganti kod interkom. Semua bangunan, satu papan pemuka. Bagi penyelenggara dan pengurusan bangunan. $1.90/sistem/bulan.",
+  "metaDescription": "Buka Automatik untuk penghuni, jemputan tetamu ganti kod interkom. Semua bangunan, satu papan pemuka. Bagi penyelenggara & pengurusan bangunan. $1.90 sebulan/sistem.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/pt.mjs
-// Portuguese (Portugal): homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pt.mjs
+// Portuguese (Portugal): homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acesso inteligente: portões, portas e estacionamento",
@@ -170,7 +170,7 @@ export default {
           "text": "Abra e feche com o telemóvel quando estiver perto da porta de enrolar, com toda a zona à vista."
         }
       ],
-      "paragraph": "As portas de enrolar de empresas e lojas são, por vezes, acionadas com comandos, chaves, uma caixa de chave exterior ou interruptores instalados fora do estabelecimento. Estes meios podem perder-se, ficar com antigos funcionários, ser copiados ou tornar-se um ponto de acesso exposto. Além disso, abrir ou fechar com chave obriga a estar junto ao ponto de acionamento, com a chave na mão e, por vezes, sem uma boa visibilidade sobre a zona da porta. Com a WIFIGATE, o acionamento passa para a aplicação e o controlo de acessos fica no interior, num local mais protegido. Assim, pode abrir e fechar de forma mais cómoda, gerir as permissões de funcionários e fornecedores e depender menos de chaves, comandos e pontos de acesso expostos.",
+      "paragraph": "As portas de enrolar de empresas e lojas são, por vezes, acionadas com comandos, chaves, uma caixa de chave exterior ou interruptores instalados fora do estabelecimento. Estes meios podem perder-se, ficar com antigos funcionários, ser copiados ou tornar-se um ponto de entrada exposto. Além disso, abrir ou fechar com chave obriga a estar junto ao ponto de acionamento, com a chave na mão e, por vezes, sem uma boa visibilidade sobre a zona da porta. Com a WIFIGATE, o acionamento passa para a aplicação e o controlo de acessos fica no interior, num local mais protegido. Assim, pode abrir e fechar de forma mais cómoda, gerir as permissões de funcionários e fornecedores e depender menos de chaves, comandos e pontos de entrada expostos.",
       "benefits": [
         {
           "icon": "users",
@@ -543,12 +543,12 @@ export default {
         },
         {
           "icon": "garage",
-          "title": "Para estacionamentos privados, moradias e rés-do-chão com jardim.",
-          "text": "A WIFIGATE é instalada na central existente do portão da garagem ou da entrada do estacionamento, numa moradia ou num rés-do-chão com jardim.",
+          "title": "Para estacionamentos privados, moradias e rés do chão com jardim.",
+          "text": "A WIFIGATE é instalada na central existente do portão da garagem ou da entrada do estacionamento, numa moradia ou num rés do chão com jardim.",
           "tags": [
             "Garagem privada",
             "Estacionamento privado",
-            "Rés-do-chão com jardim"
+            "Rés do chão com jardim"
           ]
         },
         {
@@ -968,7 +968,7 @@ export default {
         {
           "icon": "building",
           "title": "Da porta de entrada ao parque de estacionamento",
-          "text": "Uma só solução para todos os pontos de acesso do edifício: portas de entrada, salas e entradas do parque de estacionamento. Tudo se abre com o telemóvel.",
+          "text": "Uma só solução para todos os acessos do edifício: portas de entrada, salas e entradas do parque de estacionamento. Tudo se abre com o telemóvel.",
           "tags": [
             "Portas de entrada",
             "Pisos e salas",
@@ -1028,7 +1028,7 @@ export default {
           "answer": "Envie-lhes antecipadamente um convite com a localização, atalhos para navegar com o Waze ou o Google Maps e uma permissão de acesso temporária para a hora da visita. A permissão termina sozinha. Para abrir a entrada, o visitante instala a aplicação WIFIGATE."
         },
         {
-          "question": "Que pontos de acesso do edifício se podem abrir com a WIFIGATE?",
+          "question": "Que entradas do edifício se podem abrir com a WIFIGATE?",
           "answer": "Portas de entrada com fechadura elétrica ou magnética compatível, portas de pisos e salas e entradas do parque de estacionamento. Todas se abrem com a mesma aplicação, e define-se a que entradas cada utilizador tem acesso."
         },
         {
@@ -1303,7 +1303,7 @@ export default {
             "Padel",
             "Ténis",
             "Ginásios",
-            "E não só..."
+            "E mais…"
           ]
         }
       ],

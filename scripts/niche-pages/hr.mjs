@@ -1,6 +1,6 @@
-// scripts/niche-pages/hr.mjs
-// Croatian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/hr.mjs
+// Croatian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Pametna kontrola pristupa za vrata i parkirališta",
@@ -128,7 +128,7 @@ export default {
         },
         {
           "question": "Kako gostu poslati pristup?",
-          "answer": "Iz aplikacije WIFIGATE: odaberite ulaz, odredite datume i sate boravka te gostu pošaljite sigurnu privatnu pozivnicu, vezanu uz njegov telefonski broj i uz potvrdu e-adrese."
+          "answer": "Iz aplikacije WIFIGATE: odaberite ulaz, odredite datume i sate boravka te gostu pošaljite sigurnu privatnu pozivnicu, vezanu uz njegov telefonski broj i uz potvrdu adrese e-pošte."
         },
         {
           "question": "Može li osoblje za čišćenje i održavanje dobiti vlastiti pristup?",
@@ -315,7 +315,7 @@ export default {
         {
           "icon": "nobill",
           "title": "Bez pretplate. Bez trajnog naloga.",
-          "text": "Uređaj plaćate jednom, bez mjesečne pretplate i bez ponavljajućih plaćanja."
+          "text": "Uređaj plaćate jednom, bez mjesečne pretplate i bez plaćanja koja se ponavljaju."
         }
       ],
       "paragraph": "Električna dvorišna vrata i parkirne rampe koriste stanari, zaposlenici, gosti i dobavljači, ali daljinski upravljači, kodovi i pozivi s molbom da otvorite vrata brzo postanu naporni. Uz WIFIGATE vrata otvarate telefonom, dajete trajni ili privremeni pristup, redovitim korisnicima uključujete automatsko otvaranje i po potrebi postavljate zakazane događaje. Sustav je izrađen za siguran, šifriran i privatan rad, bez mjesečne pretplate i trajnog naloga, a uz upravljanje iz aplikacije možete i dalje koristiti postojeće daljinske upravljače.",
@@ -631,7 +631,7 @@ export default {
         {
           "icon": "send",
           "title": "Privremeno dopuštenje. Za dostavljača, gosta i servisera.",
-          "text": "Gostu pošaljite poveznicu s podacima o lokaciji i privremenim dopuštenjem za otvaranje, bez dijeljenja koda portafona.",
+          "text": "Gostu pošaljite poveznicu s podacima o lokaciji i privremenim dopuštenjem za otvaranje, bez dijeljenja koda za portafon.",
           "tags": [
             "Dostavljači",
             "Gosti",
@@ -739,12 +739,12 @@ export default {
     "residential-buildings": {
       "label": "Stambene zgrade",
       "title": "Pametan pristup za stambene zgrade",
-      "heroLead": "Stanari u zgradu ulaze automatski, dok im je telefon u džepu. Gostima jednim dodirom pošaljite poveznicu s uputama za dolazak i privremenim dopuštenjem za ulaz. Zato ne morate dijeliti stalni kod portafona, koji se može prenositi dalje i nakon što posjet završi.",
+      "heroLead": "Stanari u zgradu ulaze automatski, dok im je telefon u džepu. Gostima jednim dodirom pošaljite poveznicu s uputama za dolazak i privremenim dopuštenjem za ulaz. Zato ne morate dijeliti stalni kod za portafon, koji se može prenositi dalje i nakon što posjet završi.",
       "highlights": [
         {
           "icon": "roster",
           "title": "U svakom trenutku znate tko ima pristup",
-          "text": "Zajednički kod portafona može se proširiti a da vi to ne znate. Na popisu dopuštenja u svakom trenutku vidite tko može ući u zgradu."
+          "text": "Zajednički kod za portafon može se proširiti, a da vi to ne znate. Na popisu dopuštenja u svakom trenutku vidite tko može ući u zgradu."
         },
         {
           "icon": "invite",
@@ -789,7 +789,7 @@ export default {
         {
           "icon": "user-plus",
           "title": "Stanari se mijenjaju. Kontrola ostaje.",
-          "text": "Stanare dodajete i uklanjate bez promjene koda zgrade i bez ponovnog obavještavanja svih.",
+          "text": "Stanare dodajete i uklanjate bez promjene koda za ulaz u zgradu i bez ponovnog obavještavanja svih.",
           "tags": [
             "Novi stanar",
             "Opoziv dopuštenja"
@@ -798,7 +798,7 @@ export default {
         {
           "icon": "wrench",
           "title": "Zasebno dopuštenje za pružatelje usluga",
-          "text": "Održavatelji, čistači i stalni dobavljači dobivaju vlastito dopuštenje, a ne kod zgrade.",
+          "text": "Održavatelji, čistači i stalni dobavljači dobivaju vlastito dopuštenje, a ne kod za ulaz u zgradu.",
           "tags": [
             "Čišćenje",
             "Održavanje",
@@ -826,8 +826,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Vidite tko je otvorio i kada",
-          "text": "Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je otvorio i kada.",
+          "title": "Vidite tko je otvorio vrata i kada",
+          "text": "Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je i kada otvorio vrata.",
           "tags": [
             "Dostupna povijest",
             "Upravitelj zgrade"
@@ -836,7 +836,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Upravljanje s bilo kojeg mjesta*",
-          "text": "U aplikaciji dodajete stanare i opozivate dopuštenja. Kad je povijest ulazaka uključena, možete vidjeti tko je otvorio i kada.",
+          "text": "U aplikaciji dodajete stanare i opozivate dopuštenja. Kad je povijest ulazaka uključena, možete vidjeti tko je i kada otvorio vrata.",
           "tags": [
             "Iz aplikacije",
             "S nadzorne ploče WIFIGATE Manager*"
@@ -874,11 +874,11 @@ export default {
         },
         {
           "question": "Može li se vidjeti tko je ušao u zgradu?",
-          "answer": "Da. Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je otvorio i kada."
+          "answer": "Da. Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je i kada otvorio vrata."
         },
         {
           "question": "Možemo li zadržati postojeći portafon?",
-          "answer": "Da. Preporučujemo da WIFIGATE ugradite usporedno s postojećim portafonom i da portafon nastavite koristiti. WIFIGATE se može ugraditi i na ulaz bez portafona. Svaki stanar ima osobno dopuštenje, a gostima se može poslati privremeno dopuštenje za ulaz bez dijeljenja koda zgrade."
+          "answer": "Da. Preporučujemo da WIFIGATE ugradite usporedno s postojećim portafonom i da portafon nastavite koristiti. WIFIGATE se može ugraditi i na ulaz bez portafona. Svaki stanar ima osobno dopuštenje, a gostima se može poslati privremeno dopuštenje za ulaz, bez dijeljenja koda za ulaz u zgradu."
         },
         {
           "question": "Možemo li koristiti postojeće daljinske upravljače?",
@@ -907,7 +907,7 @@ export default {
         {
           "icon": "users",
           "title": "Novi zaposlenik? Netko odlazi?",
-          "text": "U aplikaciji ga jednim korakom dodate na popis ili uklonite s njega. Ne treba izdavati propusnicu, preuzimati je na kraju ni mijenjati bravu."
+          "text": "Zaposlenika u aplikaciji jednim korakom dodajete na popis ili uklanjate s popisa. Ne treba izdavati propusnicu, preuzimati je na kraju ni mijenjati bravu."
         },
         {
           "icon": "invite",
@@ -1075,7 +1075,7 @@ export default {
         {
           "icon": "shield-check",
           "title": "Jednostavno upravljanje dopuštenjima. I sigurnije.",
-          "text": "Svaki zaposlenik, dobavljač ili gost ima osobno dopuštenje koje možete opozvati u svakom trenutku, a povijest ulazaka pokazuje tko je otvorio i kada.",
+          "text": "Svaki zaposlenik, dobavljač ili gost ima osobno dopuštenje koje možete opozvati u svakom trenutku, a povijest ulazaka pokazuje tko je i kada otvorio vrata.",
           "tags": [
             "Opoziv u svakom trenutku",
             "Povijest ulazaka"
@@ -1133,10 +1133,10 @@ export default {
         },
         {
           "icon": "user-check",
-          "title": "Kod portafona ostaje kod vas.",
-          "text": "Zaposlenicima i dobavljačima dajete osobno dopuštenje za otvaranje na telefonu, bez dijeljenja koda portafona. Kad netko više ne treba ulaziti, u aplikaciji opozovite njegovo dopuštenje.",
+          "title": "Kod za portafon znate samo vi.",
+          "text": "Zaposlenicima i dobavljačima dajete osobno dopuštenje za otvaranje na telefonu, bez dijeljenja koda za portafon. Kad netko više ne treba ulaziti, u aplikaciji opozovite njegovo dopuštenje.",
           "tags": [
-            "Kod portafona",
+            "Kod za portafon",
             "Osobno dopuštenje"
           ]
         },
@@ -1271,7 +1271,7 @@ export default {
         {
           "icon": "history",
           "title": "Znate tko je ušao i kada.",
-          "text": "Povijest ulazaka pokazuje tko je otvorio i kada, uključujući odbijene pokušaje, te pomaže u svakodnevnom radu i razjašnjavanju incidenata.",
+          "text": "Povijest ulazaka pokazuje tko je i kada otvorio ulaz, uključujući odbijene pokušaje, te pomaže u svakodnevnom radu i razjašnjavanju incidenata.",
           "tags": [
             "Nadzor",
             "Svakodnevni rad",
@@ -1303,7 +1303,7 @@ export default {
             "Tereni za padel",
             "Tenis",
             "Teretane",
-            "I još mnogo toga..."
+            "I još mnogo toga…"
           ]
         }
       ],
@@ -1345,12 +1345,12 @@ export default {
         },
         {
           "question": "Može li objekt raditi 24/7 bez osoblja na ulazu?",
-          "answer": "Što se tiče ulaza, da. Svaki član dobiva osobnu korisničku pozivnicu, bez dopuštenja za pozivanje gostiju, i telefonom otvara ulaz u bilo koje doba, osim kad je zatvoren zbog zakazanog događaja. Kad članstvo istekne, člana uklonite u aplikaciji*, a nema čipa ni propusnice koje treba vratiti. Ako je spremanje povijesti uključeno, bilježi se tko je otvorio i kada.",
+          "answer": "Što se tiče ulaza, da. Svaki član dobiva osobnu korisničku pozivnicu, bez dopuštenja za pozivanje gostiju, i telefonom otvara ulaz u bilo koje doba, osim kad je zatvoren zbog zakazanog događaja. Kad članstvo istekne, člana uklonite u aplikaciji*, a nema čipa ni propusnice koje treba vratiti. Ako je spremanje povijesti uključeno, bilježi se tko je i kada otvorio ulaz.",
           "note": "* Uz WIFIGATE Manager i kontroler povezan s WiFi mrežom članove možete ukloniti i na daljinu, iz preglednika."
         },
         {
           "question": "Može li se vidjeti tko je otvorio ulaz u objekt i izvesti popis u Excel?",
-          "answer": "Da, ako je spremanje povijesti uključeno (zadana postavka). Administratori sustava vide tko je otvorio, kada i kako, uključujući odbijene pokušaje, i mogu izvesti posljednjih 1.000 zapisa u CSV datoteku koja se otvara u Excelu."
+          "answer": "Da, ako je spremanje povijesti uključeno (zadana postavka). Administratori sustava vide tko je, kada i kako otvorio ulaz, uključujući odbijene pokušaje, i mogu izvesti posljednjih 1.000 zapisa u CSV datoteku koja se otvara u Excelu."
         },
         {
           "question": "Može li se spriječiti da član svoj pristup prepusti prijatelju?",

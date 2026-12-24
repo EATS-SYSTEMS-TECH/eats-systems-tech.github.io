@@ -82,14 +82,14 @@ export const wifigateLinkLocales = {
   it: {
     pageTitle: "Apri WIFIGATE",
     socialTitle: "Invito a WIFIGATE",
-    description: "Apri in modo sicuro il tuo invito a WIFIGATE direttamente nell'app.",
+    description: "Apri in modo sicuro il tuo invito a WIFIGATE direttamente nell’app.",
     heading: "Stiamo aprendo WIFIGATE",
-    statusOpening: "Stiamo provando ad aprire il tuo invito nell'app.",
-    statusMissing: "In questo link di invito mancano i dati di accesso. Chiedi a chi te l'ha inviato di condividerlo di nuovo.",
-    statusFallback: "Se l'app WIFIGATE non si è aperta automaticamente, usa il pulsante qui sotto.",
+    statusOpening: "Stiamo provando ad aprire il tuo invito nell’app.",
+    statusMissing: "In questo link di invito mancano i dati di accesso. Chiedi a chi te l’ha inviato di condividerlo di nuovo.",
+    statusFallback: "Se l’app WIFIGATE non si è aperta automaticamente, usa il pulsante qui sotto.",
     openButton: "Apri in WIFIGATE",
-    copyButton: "Copia il link per l'app",
-    copiedButton: "Link per l'app copiato"
+    copyButton: "Copia il link per l’app",
+    copiedButton: "Link per l’app copiato"
   },
   pt: {
     pageTitle: "Abrir WIFIGATE",
@@ -240,7 +240,7 @@ export const wifigateLinkLocales = {
     socialTitle: "WIFIGATE ఆహ్వానం",
     description: "మీ WIFIGATE ఆహ్వానాన్ని యాప్‌లో సురక్షితంగా తెరవండి.",
     heading: "WIFIGATE తెరుచుకుంటోంది",
-    statusOpening: "మీ ఆహ్వానాన్ని యాప్‌లో తెరవడానికి ప్రయత్నిస్తున్నాం.",
+    statusOpening: "మీ ఆహ్వానాన్ని యాప్‌లో తెరవడానికి ప్రయత్నిస్తున్నాము.",
     statusMissing: "ఈ ఆహ్వాన లింక్‌లో యాక్సెస్ వివరాలు లేవు. దీన్ని మళ్లీ షేర్ చేయమని పంపిన వారిని అడగండి.",
     statusFallback: "WIFIGATE దానంతట అదే తెరుచుకోకపోతే, కింది బటన్‌ను నొక్కండి.",
     openButton: "WIFIGATEలో తెరవండి",
@@ -377,7 +377,7 @@ export const wifigateLinkLocales = {
     "Odpri v aplikaciji WIFIGATE", "Povabilo v WIFIGATE", "Varno odprite svoje povabilo v aplikaciji WIFIGATE.",
     "Odpiramo WIFIGATE", "Poskušamo odpreti vaše povabilo v aplikaciji.",
     "V tej povezavi s povabilom manjkajo podatki za dostop. Prosite pošiljatelja, naj vam jo pošlje znova.",
-    "Če se aplikacija WIFIGATE ni odprla samodejno, uporabite spodnji gumb.", "Kopiraj povezavo do aplikacije", "Povezava do aplikacije je kopirana",
+    "Če se aplikacija WIFIGATE ni odprla samodejno, uporabite spodnji gumb.", "Kopiraj povezavo do aplikacije", "Povezava je kopirana",
   ]),
   id: additionalCopy([
     "Buka di WIFIGATE", "Undangan WIFIGATE", "Buka undangan WIFIGATE Anda dengan aman di aplikasi.",
@@ -429,7 +429,7 @@ export const invitationCopyErrors = {
   hi: "लिंक कॉपी नहीं हो सका। फिर से कोशिश करें।",
   bn: "লিংকটি কপি করা যায়নি। আবার চেষ্টা করুন।",
   mr: "लिंक कॉपी करता आली नाही. पुन्हा प्रयत्न करा.",
-  te: "లింక్‌ను కాపీ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+  te: "లింక్‌ను కాపీ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
   "zh-Hans": "无法复制链接，请重试。",
   "zh-Hant": "無法複製連結，請再試一次。",
   ja: "リンクをコピーできませんでした。もう一度お試しください。",

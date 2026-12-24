@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (cs).
 export default {
   "metaTitle": "Plynulý vstup do všech vašich budov | WIFIGATE Manager",
-  "metaDescription": "Obyvatelům automatické otevírání, hostům pozvánka místo kódu od vchodu. Všechny budovy v jednom panelu. Pro SVJ a firmy na údržbu budov. $1.90 za systém měsíčně.",
+  "metaDescription": "Obyvatelům automatické otevírání, hostům pozvánka místo kódu od vchodu. Všechny budovy v jednom panelu. Pro SVJ a firmy na údržbu budov. $1.90 měsíčně za systém.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -25,7 +25,7 @@ export default {
         "points": [
           "Kurýrům a hostům pošlete odkaz jedním klepnutím, třeba přes WhatsApp",
           "Odkaz obsahuje dočasné oprávnění ke vstupu, pokyny k příjezdu a polohu budovy",
-          "Oprávnění skončí samo: rychlá pozvánka pro kurýra platí od 15 minut do 24 hodin",
+          "Oprávnění skončí samo: rychlá pozvánka pro kurýra platí 15 minut až 24 hodin",
           "Kód už nekoluje mezi kurýry, hosty a servisními pracovníky"
         ],
         "link": "Více o pozvánkách pro hosty"
@@ -151,7 +151,7 @@ export default {
       "q1": "Jak získá obyvatel automatické otevírání?",
       "a1": "Automatické otevírání mu povolí správce budovy hned při odeslání pozvánky.",
       "q2": "Kdo může posílat pozvánky pro hosty?",
-      "a2": "Správci a obyvatelé, kterým to správce povolil\nRychlá pozvánka pro kurýra platí od 15 minut do 24 hodin\nObyvatel může zrušit pozvánky, které poslal, a správce může zrušit kteroukoli pozvánku",
+      "a2": "Správci a obyvatelé, kterým to správce povolil\nRychlá pozvánka pro kurýra platí 15 minut až 24 hodin\nObyvatel může zrušit pozvánky, které poslal, a správce může zrušit kteroukoli pozvánku",
       "q3": "Musí si host nainstalovat aplikaci?",
       "a3": "Ano, aplikaci WIFIGATE. Host otevře odkaz, který dostal, a po příjezdu otevře vstup telefonem.",
       "q4": "Které systémy mohu spravovat?",
@@ -181,7 +181,7 @@ export default {
       "residential": "Bytové domy",
       "offices": "Kanceláře",
       "sports": "Sportoviště",
-      "parking": "Hromadné garáže"
+      "parking": "Parkoviště"
     },
     "secure": {
       "eyebrow": "Zabezpečení",

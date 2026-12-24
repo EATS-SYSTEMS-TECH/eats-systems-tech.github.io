@@ -13,7 +13,7 @@ export default {
       {
         "icon": "clock",
         "title": "Still det inn én gang, så virker det hver shabbat",
-        "text": "Legg inn en grønn «Port åpen»-hendelse på fredag og en på lørdag, så gjentas de av seg selv hver uke. Tidsplanen er lagret i enheten ved selve porten og styres derfra, ikke fra noens telefon."
+        "text": "Legg inn en grønn «Port åpen»-hendelse på fredag og en på lørdag, så gjentas de av seg selv hver uke. Tidsplanen er lagret i kontrolleren ved selve porten og styres derfra, ikke fra noens telefon."
       },
       {
         "icon": "calendar",
@@ -28,7 +28,7 @@ export default {
     ],
     "intro": {
       "title": "Hva er et shabbat-ur for elektrisk port?",
-      "text": "Et shabbat-ur for elektrisk port er en tidsplan som holder porten åpen, eller lukket, til faste tider på shabbat og i høytider, slik at folk kan komme og gå uten at noen betjener den. I WIFIGATE er tidsplanen innebygd i enheten som er koblet til den eksisterende portstyringen. Du legger inn opptil 50 hendelser i appen på forhånd, i trinn på 10 minutter, og enheten utfører dem selv, uten internett ved porten og uten månedsabonnement. Det finnes ingen egen bryter for «shabbat-modus»: Du stiller inn shabbat-uret på skjermen «Planlagte hendelser» i appen."
+      "text": "Et shabbat-ur for elektrisk port er en tidsplan som holder porten åpen, eller lukket, til faste tider på shabbat og i høytider, slik at folk kan komme og gå uten at noen betjener den. I WIFIGATE er tidsplanen innebygd i kontrolleren som er koblet til den eksisterende portstyringen. Du legger inn opptil 50 hendelser i appen på forhånd, i trinn på 10 minutter, og kontrolleren utfører dem selv, uten internett ved porten og uten månedsabonnement. Det finnes ingen egen bryter for «shabbat-modus»: Du stiller inn shabbat-uret på skjermen «Planlagte hendelser» i appen."
     },
     "steps": {
       "title": "Slik stiller du inn et shabbat-ur for elektrisk port",
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Still det inn én gang. Virker hver shabbat.",
-        "text": "Legg inn grønne «Port åpen»-hendelser på fredag og lørdag. Enheten ved porten utfører dem av seg selv hver uke.",
+        "text": "Legg inn grønne «Port åpen»-hendelser på fredag og lørdag. Kontrolleren ved porten utfører dem av seg selv hver uke.",
         "tags": [
           "Opptil 50 hendelser",
           "Trinn på 10 minutter"
@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Uten SIM, uten internett ved porten og uten månedsabonnement",
-        "text": "Ved porten trengs bare strøm, telefonen kobler seg direkte til enheten, og du betaler én gang for enheten.",
+        "text": "Ved porten trengs bare strøm, telefonen kobler seg direkte til kontrolleren, og du betaler én gang for kontrolleren.",
         "tags": [
           "Bare strøm",
           "Engangsbetaling"
@@ -153,7 +153,7 @@ export default {
         },
         {
           "label": "Hvor tidsplanen ligger",
-          "value": "Lagres og kjøres i enheten ved porten"
+          "value": "Lagres og kjøres i kontrolleren ved porten"
         },
         {
           "label": "Hva som trengs ved porten",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Betaling",
-          "value": "Én gang for enheten, uten månedsabonnement"
+          "value": "Én gang for kontrolleren, uten månedsabonnement"
         }
       ]
     },
@@ -181,11 +181,11 @@ export default {
     "faq": [
       {
         "question": "Må noen røre telefonen, fjernkontrollen eller en knapp på shabbat?",
-        "answer": "Nei. Tidsplanen lagres og kjøres i enheten ved porten, så på shabbat trenger ingen å åpne en app, trykke på en fjernkontroll eller røre en knapp. Hva som skjer ved strømbrudd, forklarer vi under et eget spørsmål lenger ned."
+        "answer": "Nei. Tidsplanen lagres og kjøres i kontrolleren ved porten, så på shabbat trenger ingen å åpne en app, trykke på en fjernkontroll eller røre en knapp. Hva som skjer ved strømbrudd, forklarer vi under et eget spørsmål lenger ned."
       },
       {
         "question": "Er det tillatt å bruke et shabbat-ur for elektrisk port?",
-        "answer": "WIFIGATE tar ikke stilling til halakhiske spørsmål og viser ikke til noen halakhisk godkjenning. Rent teknisk stilles tidene inn før shabbat, og på selve shabbat går tidsplanen i enheten uten at noen gjør noe. Har du halakhiske spørsmål om porten din, for eksempel om sensorene eller om å passere gjennom den, bør du rådføre deg med en rabbiner."
+        "answer": "WIFIGATE tar ikke stilling til halakhiske spørsmål og viser ikke til noen halakhisk godkjenning. Rent teknisk stilles tidene inn før shabbat, og på selve shabbat går tidsplanen i kontrolleren uten at noen gjør noe. Har du halakhiske spørsmål om porten din, for eksempel om sensorene eller om å passere gjennom den, bør du rådføre deg med en rabbiner."
       },
       {
         "question": "Kan porten også stilles inn for høytider?",
@@ -197,15 +197,15 @@ export default {
       },
       {
         "question": "Hva skjer ved strømbrudd?",
-        "answer": "Tidsplanen er lagret i enheten og blir ikke slettet. Enheten har ikke klokkebatteri, så når strømmen er tilbake, virker ikke hendelsene før en hvilken som helst telefon kobler seg til porten i appen og stiller klokken. Inntil da fungerer porten som vanlig og holdes ikke åpen, heller ikke om strømmen gikk i løpet av shabbat. Har det vært strømbrudd før shabbat, bør noen koble seg til porten før shabbat begynner."
+        "answer": "Tidsplanen er lagret i kontrolleren og blir ikke slettet. Kontrolleren har ikke klokkebatteri, så når strømmen er tilbake, virker ikke hendelsene før en hvilken som helst telefon kobler seg til porten i appen og stiller klokken. Inntil da fungerer porten som vanlig og holdes ikke åpen, heller ikke om strømmen gikk i løpet av shabbat. Har det vært strømbrudd før shabbat, bør noen koble seg til porten før shabbat begynner."
       },
       {
         "question": "Hva skjer når klokken stilles om til sommertid eller vintertid?",
-        "answer": "Enheten får både klokkeslettet og omstillingen til sommertid eller vintertid fra telefonene som kobler seg til den. Frem til en telefon kobler seg til etter omstillingen, kan hendelsene starte og slutte en time for tidlig eller for sent. I Israel begynner sommertiden natt til fredag, så den dagen bør noen åpne porten fra appen før shabbat."
+        "answer": "Kontrolleren får både klokkeslettet og omstillingen til sommertid eller vintertid fra telefonene som kobler seg til den. Frem til en telefon kobler seg til etter omstillingen, kan hendelsene starte og slutte en time for tidlig eller for sent. I Israel begynner sommertiden natt til fredag, så den dagen bør noen åpne porten fra appen før shabbat."
       },
       {
         "question": "Kan porten åpnes fra appen mens en planlagt hendelse pågår?",
-        "answer": "Nei. Mens en hendelse pågår, avvises forsøk på å åpne fra appen, og porten blir stående slik hendelsen bestemmer. Teknikerknappen på enheten overstyrer hendelsen, for eksempel i en nødsituasjon. Utenom hendelsene fungerer porten som vanlig."
+        "answer": "Nei. Mens en hendelse pågår, avvises forsøk på å åpne fra appen, og porten blir stående slik hendelsen bestemmer. Teknikerknappen på kontrolleren overstyrer hendelsen, for eksempel i en nødsituasjon. Utenom hendelsene fungerer porten som vanlig."
       },
       {
         "question": "Kan porten også låses til faste tider, for eksempel om natten?",
@@ -217,15 +217,15 @@ export default {
       },
       {
         "question": "Trengs det SIM, ruter eller internett ved porten?",
-        "answer": "Nei. Tidsplanen lagres og kjøres i enheten ved porten uten internett, uten SIM-kort og uten ruter. Telefonen kobler seg direkte til enheten, så du stiller inn hendelsene mens du er ved porten."
+        "answer": "Nei. Tidsplanen lagres og kjøres i kontrolleren ved porten uten internett, uten SIM-kort og uten ruter. Telefonen kobler seg direkte til kontrolleren, så du stiller inn hendelsene mens du er ved porten."
       },
       {
         "question": "Hvem har nytte av et shabbat-ur for porten?",
         "answer": "Boligbygg og styrer i borettslag og sameier, forvaltningsselskaper, boligområder og lokalsamfunn med elektrisk port eller parkeringsbom, synagoger og institusjoner, og alle andre steder der porten må stå åpen på shabbat og i høytider. I et borettslag eller sameie bør tidene avtales med beboerne eller styret."
       },
       {
-        "question": "Hva koster det? Er det en månedlig avgift?",
-        "answer": "Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement og uten faste trekk, og planlagte hendelser er inkludert. Send oss en melding på WhatsApp for å få et pristilbud."
+        "question": "Hva koster det? Er det en månedsavgift?",
+        "answer": "Du betaler én gang for WIFIGATE-kontrolleren, uten månedsabonnement og uten faste trekk, og planlagte hendelser er inkludert. Send oss en melding på WhatsApp for å få et pristilbud."
       }
     ]
   }

@@ -128,7 +128,7 @@ export default {
       "s2t": "Lisää rakennukset hallintapaneeliin",
       "s2x": "Vie jokainen järjestelmä sovelluksesta [[WIFIGATE-sivuston hallintapaneeliin]].",
       "s3t": "Lisää asukkaat",
-      "s3x": "Lisää asukkaat ja valitse, kuka saa automaattisen avauksen ja kuka voi kutsua vieraita. Määritä ajastetut tapahtumat. Hallitse käyttöoikeuksia ja historiaa ja avaa sisäänkäyntejä etänä millä tahansa selaimella."
+      "s3x": "Lisää asukkaat ja valitse, kuka saa automaattisen avauksen ja kuka voi kutsua vieraita. Määritä ajastetut tapahtumat. Hallitse kulkuoikeuksia ja historiaa ja avaa sisäänkäyntejä etänä millä tahansa selaimella."
     },
     "benefits": {
       "eyebrow": "Miksi huoltoyhtiöt valitsevat WIFIGATE Managerin",
@@ -137,7 +137,7 @@ export default {
       "b1t": "Kaikki rakennukset yhdessä paikassa",
       "b1x": "Kaikki rakennuksesi ovat samassa hallintapaneelissa, joten näet ne yhdellä silmäyksellä.",
       "b2t": "Muuttiko asukas pois? Poista hänen kulkuoikeutensa",
-      "b2x": "Lisää ja poista asukkaita, tavarantoimittajia ja huoltohenkilöitä sekunneissa, ilman että koko rakennuksen koodia tarvitsee vaihtaa.",
+      "b2x": "Lisää ja poista asukkaita, palveluntuottajia ja huoltohenkilöitä sekunneissa, ilman että koko rakennuksen koodia tarvitsee vaihtaa.",
       "b3t": "Tiedät, kuka tuli ja milloin",
       "b3x": "Täydellinen kulkuhistoria jokaisesta rakennuksesta auttaa selvittämään valituksia ja välikohtauksia.",
       "b4t": "Taloyhtiön hallitus hoitaa, ohjat pysyvät sinulla",
@@ -180,7 +180,7 @@ export default {
       "label": "Käyttökohteet:",
       "residential": "Kerrostalot",
       "offices": "Toimistot",
-      "sports": "Liikuntapaikat",
+      "sports": "Urheilutilat",
       "parking": "Pysäköintihallit"
     },
     "secure": {
@@ -188,7 +188,7 @@ export default {
       "title": "Suurikin kokonaisuus turvallisesti hallinnassa",
       "subtitle": "Suunniteltu organisaatioille, jotka hallitsevat monia sisäänkäyntejä.",
       "i1t": "Salattu tiedonsiirto",
-      "i1x": "Komennot ja käyttöoikeudet siirretään salatulla yhteydellä, jonka tarkoitus on suojata kulkutietoja siirron aikana.",
+      "i1x": "Komennot ja kulkuoikeudet siirretään salatulla yhteydellä, jonka tarkoitus on suojata kulkutietoja siirron aikana.",
       "i2t": "Avaaminen paikan päällä toimii edelleen",
       "i2x": "Avaaminen puhelimella sisäänkäynnin luona toimii paikallisesti myös ilman nettiyhteyttä.",
       "i3t": "Roolit jokaiselle tiimille",

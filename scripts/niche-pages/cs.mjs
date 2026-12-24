@@ -1,6 +1,6 @@
-// scripts/niche-pages/cs.mjs
-// Czech: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/cs.mjs
+// Czech: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Chytré řízení přístupu: brány, dveře a parkoviště",
@@ -15,7 +15,7 @@ export default {
     "hotels-airbnb": {
       "label": "Hotely, Airbnb a rekreační apartmány",
       "title": "Chytrý přístup do hotelů a rekreačních apartmánů",
-      "heroLead": "Každému hostovi pošlete předem odkaz s pokyny k příjezdu a oprávněním ke vstupu na celou dobu pobytu. Hosté si otevřou telefonem a přístup skončí v čase, který určíte. Předávání klíčů ani karet tak nemusíte domlouvat.",
+      "heroLead": "Každému hostovi pošlete předem odkaz s pokyny k příjezdu a oprávněním ke vstupu na celou dobu pobytu. Hosté si otevřou telefonem a přístup skončí v době, kterou určíte. Předávání klíčů ani karet tak nemusíte domlouvat.",
       "highlights": [
         {
           "icon": "calendar",
@@ -170,7 +170,7 @@ export default {
           "text": "Roletu otevíráte a zavíráte telefonem, když stojíte poblíž a vidíte na celý prostor kolem ní."
         }
       ],
-      "paragraph": "Bezpečnostní rolety firem a obchodů se někdy ovládají dálkovými ovladači, klíči, venkovní skříňkou na klíč nebo spínači umístěnými vně provozovny. Takové prostředky se mohou ztratit, zůstat bývalým zaměstnancům, někdo je může zkopírovat nebo se mohou stát nechráněným místem přístupu. Kdo roletu otevírá či zavírá klíčem, musí navíc stát hned u ovládání, držet klíč v ruce a někdy přitom na prostor rolety dobře nevidí. S WIFIGATE přenesete ovládání do aplikace a řízení přístupu umístíte dovnitř, na chráněnější místo. Roletu pak otevřete i zavřete pohodlněji, spravujete oprávnění zaměstnanců a dodavatelů a jste méně závislí na klíčích, ovladačích a nechráněných místech přístupu.",
+      "paragraph": "Bezpečnostní rolety firem a obchodů se někdy ovládají dálkovými ovladači, klíči, venkovním klíčovým spínačem nebo jinými spínači umístěnými vně provozovny. Takové prostředky se mohou ztratit, zůstat bývalým zaměstnancům, někdo je může zkopírovat nebo se mohou stát nechráněným místem přístupu. Kdo roletu otevírá či zavírá klíčem, musí navíc stát hned u ovládání, držet klíč v ruce a někdy přitom na prostor rolety dobře nevidí. S WIFIGATE přenesete ovládání do aplikace a řízení přístupu umístíte dovnitř, na chráněnější místo. Roletu pak otevřete i zavřete pohodlněji, spravujete oprávnění zaměstnanců a dodavatelů a jste méně závislí na klíčích, ovladačích a nechráněných místech přístupu.",
       "benefits": [
         {
           "icon": "users",
@@ -535,7 +535,7 @@ export default {
         {
           "icon": "timer",
           "title": "Dočasný přístup. Bez předávání ovladače.",
-          "text": "Řemeslník nebo host dostane dočasné oprávnění, které samo skončí v čase, který zvolíte.",
+          "text": "Řemeslník nebo host dostane dočasné oprávnění, které samo skončí v době, kterou zvolíte.",
           "tags": [
             "Řemeslníci",
             "Hosté"
@@ -719,7 +719,7 @@ export default {
         },
         {
           "question": "Co host v odkazu s pozvánkou dostane?",
-          "answer": "V jediném odkazu host najde údaje o místě, zkratky pro navigaci ve Waze nebo Google Maps a dočasné oprávnění k otevření vstupu."
+          "answer": "V jediném odkazu host najde údaje o místě, možnost rovnou spustit navigaci ve Waze nebo Google Maps a dočasné oprávnění k otevření vstupu."
         },
         {
           "question": "Vybil se mi telefon. Jak se dostanu dovnitř?",
@@ -1025,7 +1025,7 @@ export default {
         },
         {
           "question": "Jak se návštěvy a dodavatelé dostanou dovnitř bez čekání na recepci?",
-          "answer": "Předem jim pošlete pozvánku s údaji o místě, zkratkami pro navigaci ve Waze nebo Google Maps a dočasným oprávněním ke vstupu na dobu návštěvy. Oprávnění samo skončí. Aby si návštěva mohla otevřít, musí si nainstalovat aplikaci WIFIGATE."
+          "answer": "Předem jim pošlete pozvánku s údaji o místě, možností rovnou spustit navigaci ve Waze nebo Google Maps a dočasným oprávněním ke vstupu na dobu návštěvy. Oprávnění samo skončí. Aby si návštěva mohla otevřít, musí si nainstalovat aplikaci WIFIGATE."
         },
         {
           "question": "Které vstupy v budově lze s WIFIGATE otevírat?",
@@ -1056,7 +1056,7 @@ export default {
       "highlights": [
         {
           "icon": "roster",
-          "title": "Přístup ke každým dveřím zvlášť",
+          "title": "Přístup ke konkrétním dveřím",
           "text": "Ke vchodovým dveřím má přístup celý tým. Do skladu nebo místnosti s vybavením pustíte jen zaměstnance, kteří tam potřebují."
         },
         {
@@ -1537,7 +1537,7 @@ export default {
         },
         {
           "question": "Je přístup z telefonu bezpečnější než kód nebo klíč?",
-          "answer": "Ano. Kód může někdo předat dál a klíč zkopírovat, zatímco oprávnění ve WIFIGATE je osobní, šifrované a uložené jen v telefonu nájemce. Přechod na jiný telefon vyžaduje novou pozvánku od správce a každé oprávnění lze v aplikaci odebrat. U skladovacích boxů není používání RF ovladačů povolené, takže se otevírají jen z aplikace, včetně Auto Open."
+          "answer": "Ano. Kód může někdo předat dál a klíč zkopírovat, zatímco oprávnění ve WIFIGATE je osobní, šifrované a uložené jen v telefonu nájemce. Přechod na jiný telefon vyžaduje novou pozvánku od správce a každé oprávnění lze v aplikaci odebrat. U skladovacích boxů není používání ovladačů RF povolené, takže se otevírají jen z aplikace, včetně Auto Open."
         }
       ]
     }

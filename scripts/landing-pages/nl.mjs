@@ -13,7 +13,7 @@ export default {
       {
         "icon": "clock",
         "title": "Eén keer instellen, werkt elke sjabbat",
-        "text": "Voeg op vrijdag en op zaterdag een groene ‘Poort open’-actie toe. Die herhaalt zich elke week vanzelf. Het schema is opgeslagen op het apparaat bij de poort en wordt daar uitgevoerd, dus niet op iemands telefoon."
+        "text": "Voeg op vrijdag en op zaterdag een groene ‘Poort open’-actie toe. Die herhaalt zich elke week vanzelf. Het schema is opgeslagen op de controller bij de poort en wordt daar uitgevoerd, dus niet op iemands telefoon."
       },
       {
         "icon": "calendar",
@@ -28,12 +28,12 @@ export default {
     ],
     "intro": {
       "title": "Wat is een sjabbatklok voor een elektrische poort?",
-      "text": "Een sjabbatklok voor een elektrische poort is een schema dat de poort op sjabbat en feestdagen op vaste tijden open of dicht houdt, zodat iedereen in en uit kan zonder dat iemand de poort bedient. Bij WIFIGATE is het schema ingebouwd in het apparaat dat op de bestaande poortbesturing is aangesloten. Je stelt vooraf in de app tot 50 acties in, in stappen van 10 minuten, en het apparaat voert ze zelf uit, zonder internet bij de poort en zonder maandabonnement. Er is geen aparte schakelaar voor een ‘sjabbatmodus’: je stelt alles in op het scherm met geplande acties in de app."
+      "text": "Een sjabbatklok voor een elektrische poort is een schema dat de poort op sjabbat en feestdagen op vaste tijden open of dicht houdt, zodat iedereen in en uit kan zonder dat iemand de poort bedient. Bij WIFIGATE is het schema ingebouwd in de controller die op de bestaande poortbesturing is aangesloten. Je stelt vooraf in de app tot 50 acties in, in stappen van 10 minuten, en de controller voert ze zelf uit, zonder internet bij de poort en zonder maandabonnement. Er is geen aparte schakelaar voor een ‘sjabbatmodus’: je stelt alles in op het scherm ‘Geplande events’ in de app."
     },
     "steps": {
       "title": "Zo stel je een sjabbatklok voor een elektrische poort in",
       "items": [
-        "Bij de poort opent de beheerder in de app het scherm met geplande acties en kiest vrijdag.",
+        "Bij de poort opent de beheerder in de app het scherm ‘Geplande events’ en kiest vrijdag.",
         "Kies groen (‘Poort open’), voeg een actie toe van het openingstijdstip tot middernacht (24:00) en sla op.",
         "Kies zaterdag en opnieuw groen, voeg een actie toe van 00:00 tot na het einde van sjabbat en sla op. De twee acties sluiten om middernacht op elkaar aan, dus de poort blijft zonder onderbreking open. Ze herhalen zich elke week vanzelf.",
         "Voeg voor een feestdag twee eenmalige acties toe, tot 90 dagen vooruit: op de vooravond van het openingstijdstip tot middernacht, en op de feestdag zelf van 00:00 tot na het einde ervan."
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Eén keer instellen. Werkt elke sjabbat.",
-        "text": "Voeg op vrijdag en zaterdag groene ‘Poort open’-acties toe, en het apparaat bij de poort voert ze elke week vanzelf uit.",
+        "text": "Voeg op vrijdag en zaterdag groene ‘Poort open’-acties toe, en de controller bij de poort voert ze elke week vanzelf uit.",
         "tags": [
           "Tot 50 acties",
           "Stappen van 10 minuten"
@@ -89,7 +89,7 @@ export default {
       {
         "icon": "clock",
         "title": "Tijden wijzigen in de app. Zonder monteur.",
-        "text": "Wisselt het seizoen, dan pas je de tijden aan op het scherm met geplande acties en sla je op.",
+        "text": "Wisselt het seizoen, dan pas je de tijden aan op het scherm ‘Geplande events’ en sla je op.",
         "tags": [
           "Beheerder",
           "Bij de poort"
@@ -125,7 +125,7 @@ export default {
       {
         "icon": "sim-off",
         "title": "Geen simkaart, geen internet bij de poort en geen maandabonnement",
-        "text": "Bij de poort is alleen stroom nodig, je telefoon maakt rechtstreeks verbinding met het apparaat en voor dat apparaat betaal je één keer.",
+        "text": "Bij de poort is alleen stroom nodig, je telefoon maakt rechtstreeks verbinding met de controller en voor die controller betaal je één keer.",
         "tags": [
           "Alleen stroom",
           "Eenmalige betaling"
@@ -153,7 +153,7 @@ export default {
         },
         {
           "label": "Waar het schema staat",
-          "value": "Opgeslagen en uitgevoerd op het apparaat bij de poort"
+          "value": "Opgeslagen en uitgevoerd op de controller bij de poort"
         },
         {
           "label": "Wat er bij de poort nodig is",
@@ -169,7 +169,7 @@ export default {
         },
         {
           "label": "Betaling",
-          "value": "Eenmalig voor het apparaat, zonder maandabonnement"
+          "value": "Eenmalig voor de controller, zonder maandabonnement"
         }
       ]
     },
@@ -181,11 +181,11 @@ export default {
     "faq": [
       {
         "question": "Moet iemand op sjabbat een telefoon, afstandsbediening of knop aanraken?",
-        "answer": "Nee. Het schema is opgeslagen op het apparaat bij de poort en wordt daar uitgevoerd. Op sjabbat hoeft dus niemand een app te openen, op een afstandsbediening te drukken of een knop aan te raken. Wat er bij een stroomstoring gebeurt, lees je verderop in een aparte vraag."
+        "answer": "Nee. Het schema is opgeslagen op de controller bij de poort en wordt daar uitgevoerd. Op sjabbat hoeft dus niemand een app te openen, op een afstandsbediening te drukken of een knop aan te raken. Wat er bij een stroomstoring gebeurt, lees je verderop in een aparte vraag."
       },
       {
         "question": "Mag je een sjabbatklok voor een elektrische poort gebruiken?",
-        "answer": "WIFIGATE doet geen halachische uitspraken en claimt geen halachische goedkeuring. Technisch gezien stel je de tijden vóór sjabbat in, en op sjabbat zelf voert het apparaat het schema uit zonder dat iemand iets doet. Heb je halachische vragen over je poort, bijvoorbeeld over de sensoren of over het passeren van de poort, dan kun je het best een rabbijn raadplegen."
+        "answer": "WIFIGATE doet geen halachische uitspraken en claimt geen halachische goedkeuring. Technisch gezien stel je de tijden vóór sjabbat in, en op sjabbat zelf voert de controller het schema uit zonder dat iemand iets doet. Heb je halachische vragen over je poort, bijvoorbeeld over de sensoren of over het passeren van de poort, dan kun je het best een rabbijn raadplegen."
       },
       {
         "question": "Kan ik de poort ook voor feestdagen instellen?",
@@ -197,15 +197,15 @@ export default {
       },
       {
         "question": "Wat gebeurt er bij een stroomstoring?",
-        "answer": "Het schema is opgeslagen op het apparaat en wordt niet gewist. Het apparaat heeft geen batterij voor de klok. Als de stroom terug is, worden de acties daarom pas weer uitgevoerd zodra een willekeurige telefoon via de app verbinding maakt met de poort en de tijd instelt. Tot die tijd werkt de poort gewoon zoals altijd en wordt hij niet opengehouden, ook als de stroom tijdens sjabbat is uitgevallen. Was er vóór sjabbat een stroomstoring, laat dan iemand vóór het begin van sjabbat verbinding maken met de poort."
+        "answer": "Het schema is opgeslagen op de controller en wordt niet gewist. De controller heeft geen batterij voor de klok. Als de stroom terug is, worden de acties daarom pas weer uitgevoerd zodra een willekeurige telefoon via de app verbinding maakt met de poort en de tijd instelt. Tot die tijd werkt de poort gewoon zoals altijd en wordt hij niet opengehouden, ook als de stroom tijdens sjabbat is uitgevallen. Was er vóór sjabbat een stroomstoring, laat dan iemand vóór het begin van sjabbat verbinding maken met de poort."
       },
       {
         "question": "Wat gebeurt er bij de overgang naar zomer- of wintertijd?",
-        "answer": "Het apparaat krijgt de tijd, en ook de overgang naar zomer- of wintertijd, van de telefoons die er verbinding mee maken. Totdat er na de overgang een telefoon verbinding maakt, kunnen de acties een uur te vroeg of te laat worden uitgevoerd. In Israël gaat de zomertijd in op vrijdag, in de vroege ochtend. Laat daarom iemand de poort die dag vóór sjabbat via de app openen."
+        "answer": "De controller krijgt de tijd, en ook de overgang naar zomer- of wintertijd, van de telefoons die er verbinding mee maken. Totdat er na de overgang een telefoon verbinding maakt, kunnen de acties een uur te vroeg of te laat worden uitgevoerd. In Israël gaat de zomertijd in op vrijdag, in de vroege ochtend. Laat daarom iemand de poort die dag vóór sjabbat via de app openen."
       },
       {
         "question": "Kan ik de poort tijdens een geplande actie via de app openen?",
-        "answer": "Nee. Tijdens een actie worden openingsopdrachten vanuit de app geweigerd en blijft de poort in de ingestelde stand. De monteursknop op het apparaat gaat vóór de actie, bijvoorbeeld in een noodgeval. Buiten de acties werkt de poort gewoon zoals altijd."
+        "answer": "Nee. Tijdens een actie worden openingsopdrachten vanuit de app geweigerd en blijft de poort in de ingestelde stand. De monteursknop op de controller gaat vóór de actie, bijvoorbeeld in een noodgeval. Buiten de acties werkt de poort gewoon zoals altijd."
       },
       {
         "question": "Kan ik de poort ook op vaste tijden vergrendelen, bijvoorbeeld 's nachts?",
@@ -217,15 +217,15 @@ export default {
       },
       {
         "question": "Is er bij de poort een simkaart, router of internet nodig?",
-        "answer": "Nee. Het schema is opgeslagen op het apparaat bij de poort en wordt daar uitgevoerd, zonder internet, zonder simkaart en zonder router. Je telefoon maakt rechtstreeks verbinding met het apparaat, dus je stelt de acties in terwijl je bij de poort bent."
+        "answer": "Nee. Het schema is opgeslagen op de controller bij de poort en wordt daar uitgevoerd, zonder internet, zonder simkaart en zonder router. Je telefoon maakt rechtstreeks verbinding met de controller, dus je stelt de acties in terwijl je bij de poort bent."
       },
       {
         "question": "Voor wie is een sjabbatklok voor de poort geschikt?",
-        "answer": "Voor woongebouwen en VvE's, vastgoedbeheerders, wijken en dorpen met een elektrische poort of slagboom, synagogen en instellingen, en elk terrein waar de poort op sjabbat en feestdagen open moet blijven. In een appartementencomplex kun je de tijden het best afstemmen met de bewoners of het VvE-bestuur."
+        "answer": "Voor appartementsgebouwen en VvE's, vastgoedbeheerders, wijken en dorpen met een elektrische poort of slagboom, synagogen en instellingen, en elk terrein waar de poort op sjabbat en feestdagen open moet blijven. In een appartementsgebouw kun je de tijden het best afstemmen met de bewoners of het VvE-bestuur."
       },
       {
         "question": "Wat kost het? Zijn er maandelijkse kosten?",
-        "answer": "Je betaalt één keer voor het WIFIGATE-apparaat, zonder maandabonnement en zonder automatische incasso, en de geplande acties zijn inbegrepen. Wil je een offerte? Stuur ons een bericht via WhatsApp."
+        "answer": "Je betaalt één keer voor de WIFIGATE-controller, zonder maandabonnement en zonder automatische incasso, en de geplande acties zijn inbegrepen. Wil je een offerte? Stuur ons een bericht via WhatsApp."
       }
     ]
   }

@@ -49,7 +49,7 @@ const copy = {
       },
       {
         title: "Samodejno odpiranje",
-        text: "Pooblaščenim uporabnikom omogočite, da se jim vhod ob prihodu odpre samodejno, za nemoten in udoben vstop brez dotikanja.",
+        text: "Pooblaščenim uporabnikom omogočite, da se jim vhod ob prihodu odpre samodejno, za nemoten, udoben in brezstičen vstop.",
       },
       {
         title: "Do 50 načrtovanih dogodkov",
@@ -90,19 +90,19 @@ const copy = {
     audienceLabel: "Komu je namenjeno",
     promise: "Samodejno upravljanje vstopa gostov za vsako rezervacijo.",
     text: "Dovoljenje začne veljati ob prijavi gosta in poteče ob odjavi.\nBrez kartic, ključev, kod in skrinjic za ključe.",
-    audiences: ["Hoteli", "Počitniški apartmaji", "Gostišča", "Parkirna mesta za najem", "Storitve skladiščenja", "Igrišča za padel", "In še več…"],
+    audiences: ["Hoteli", "Počitniški apartmaji", "Gostišča", "Parkirna mesta za najem", "Skladiščne storitve", "Igrišča za padel", "In še več …"],
     cta: "Spoznajte WIFIGATE Host",
     imageAlt: "Gostje s telefonom vstopajo v svojo nastanitev",
     manager: {
       tagline: "Vsi vaši sistemi, od koder koli na svetu.",
       text: "Vsi krmilniki, uporabniki in dovoljenja vaše organizacije na eni nadzorni plošči v brskalniku.",
-      audiences: ["Stanovanjske stavbe", "Pisarne", "Športni objekti", "Parkirišča", "In še več…"],
+      audiences: ["Stanovanjske stavbe", "Pisarne", "Športni objekti", "Parkirišča", "In še več …"],
       cta: "Spoznajte WIFIGATE Manager",
       imageAlt: "Vhod v stanovanjsko stavbo, dostop do katere se upravlja z WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "Pregled sistema WIFIGATE: naprava, mobilna aplikacija in krmilna plošča z vijačnimi sponkami, priključkom USB Type-C in vhodom 12-24V, Wi-Fi 6, Bluetooth LE in sprejemnikom 433.92MHz, poleg njih pa zmožnosti platforme: neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, zgodovina odpiranj, samodejno odpiranje, do 50 dogodkov, digitalno programiranje daljinca, varnost in zasebnost ter brez naročnine.",
+    imageAlt: "Pregled sistema WIFIGATE: naprava, mobilna aplikacija in krmilna plošča z vijačnimi sponkami, priključkom USB Type-C in vhodom 12-24V, WiFi 6, Bluetooth LE in sprejemnikom 433.92MHz, poleg njih pa zmožnosti platforme: neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, zgodovina odpiranj, samodejno odpiranje, do 50 dogodkov, digitalno programiranje daljinca, varnost in zasebnost ter brez naročnine.",
     eyebrow: "Videonavodila",
     title: "Preprosto že od prvega dne.",
     subtitle: "Jasna navodila za namestitev, vsakodnevno uporabo in napredne nastavitve.",

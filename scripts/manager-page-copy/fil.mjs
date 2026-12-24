@@ -181,7 +181,7 @@ export default {
       "residential": "Mga residential building",
       "offices": "Mga opisina",
       "sports": "Mga sports facility",
-      "parking": "Mga parking garage"
+      "parking": "Mga paradahan"
     },
     "secure": {
       "eyebrow": "Seguridad",

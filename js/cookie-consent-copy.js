@@ -121,7 +121,7 @@ window.WIFIGATE_COOKIE_COPY = {
     "necessaryHelp": "Necessari per il funzionamento del sito e per ricordare le tue preferenze. Sempre attivi.",
     "alwaysOn": "Sempre attivo",
     "analytics": "Cookie analitici",
-    "analyticsHelp": "Google Analytics misura l'utilizzo del sito solo se lo consenti.",
+    "analyticsHelp": "Google Analytics misura l’utilizzo del sito solo se lo consenti.",
     "reopen": "Impostazioni dei cookie",
     "close": "Chiudi le impostazioni",
     "banner": "Usiamo i cookie per analizzare il traffico del sito con Google Analytics. La misurazione è attiva solo con il tuo consenso. Per saperne di più:"
@@ -344,7 +344,7 @@ window.WIFIGATE_COOKIE_COPY = {
   },
   "te": {
     "title": "గోప్యత, కుక్కీ ప్రాధాన్యతలు",
-    "description": "సైట్ పనిచేయడానికి అవసరమైన కుక్కీలను ఉపయోగిస్తాం. మీరు అంగీకరిస్తే, సైట్‌ను ఎలా వాడుతున్నారో అర్థం చేసుకుని దాన్ని మెరుగుపరచడానికి Google Analyticsను కూడా ఉపయోగిస్తాం. మీ ఎంపికను ఎప్పుడైనా మార్చుకోవచ్చు.",
+    "description": "సైట్ పనిచేయడానికి అవసరమైన కుక్కీలను ఉపయోగిస్తాము. మీరు అంగీకరిస్తే, సైట్‌ను ఎలా వాడుతున్నారో అర్థం చేసుకుని దాన్ని మెరుగుపరచడానికి Google Analyticsను కూడా ఉపయోగిస్తాము. మీ ఎంపికను ఎప్పుడైనా మార్చుకోవచ్చు.",
     "privacy": "గోప్యతా విధానం",
     "cookies": "కుక్కీ విధానం",
     "settings": "సెట్టింగ్‌లు",
@@ -358,7 +358,7 @@ window.WIFIGATE_COOKIE_COPY = {
     "analyticsHelp": "మీరు అనుమతిస్తేనే Google Analytics సైట్ వినియోగాన్ని కొలుస్తుంది.",
     "reopen": "కుక్కీ సెట్టింగ్‌లు",
     "close": "సెట్టింగ్‌లను మూసివేయండి",
-    "banner": "Google Analytics ద్వారా సైట్ ట్రాఫిక్‌ను విశ్లేషించడానికి కుక్కీలను ఉపయోగిస్తాం. మీరు అంగీకరిస్తేనే ఈ కొలత జరుగుతుంది. మరింత సమాచారం:"
+    "banner": "Google Analytics ద్వారా సైట్ ట్రాఫిక్‌ను విశ్లేషించడానికి కుక్కీలను ఉపయోగిస్తాము. మీరు అంగీకరిస్తేనే ఈ కొలత జరుగుతుంది. మరింత సమాచారం:"
   },
   "zh-Hans": {
     "title": "隐私与 Cookie 偏好设置",
@@ -524,7 +524,7 @@ window.WIFIGATE_COOKIE_COPY = {
   },
   "hr": {
     "title": "Postavke privatnosti i kolačića",
-    "description": "Koristimo nužne kolačiće za rad stranice. Uz vaš pristanak koristimo i Google Analytics da bismo razumjeli kako se stranica koristi i poboljšali je. Svoj odabir možete promijeniti u bilo kojem trenutku.",
+    "description": "Koristimo nužne kolačiće za rad stranice. Uz vaš pristanak koristimo i Google Analytics da bismo razumjeli kako se stranica koristi i da bismo je poboljšali. Svoj odabir možete promijeniti u bilo kojem trenutku.",
     "privacy": "Pravila privatnosti",
     "cookies": "Pravila o kolačićima",
     "settings": "Postavke",
@@ -685,7 +685,7 @@ window.WIFIGATE_COOKIE_COPY = {
     "banner": "Chúng tôi sử dụng cookie để phân tích lưu lượng truy cập trang web bằng Google Analytics. Việc đo lường chỉ diễn ra khi bạn đồng ý. Thông tin thêm:"
   },
   "ms": {
-    "title": "Keutamaan privasi dan kuki",
+    "title": "Pilihan privasi dan kuki",
     "description": "Kami menggunakan kuki yang diperlukan untuk mengendalikan laman web. Dengan persetujuan anda, kami juga menggunakan Google Analytics untuk memahami cara laman web digunakan dan menambah baiknya. Anda boleh menukar pilihan anda pada bila-bila masa.",
     "privacy": "Dasar Privasi",
     "cookies": "Dasar Kuki",
@@ -704,7 +704,7 @@ window.WIFIGATE_COOKIE_COPY = {
   },
   "fil": {
     "title": "Mga kagustuhan sa privacy at cookie",
-    "description": "Gumagamit kami ng mga kinakailangang cookie para mapatakbo ang site. Kung papayag kayo, gagamit din kami ng Google Analytics para maunawaan kung paano ginagamit ang site at mapahusay ito. Maaari ninyong baguhin ang inyong pinili anumang oras.",
+    "description": "Gumagamit kami ng mga kinakailangang cookie para mapatakbo ang site. Kung papayag kayo, gagamit din kami ng Google Analytics para maunawaan kung paano ginagamit ang site at mapahusay ito. Puwede ninyong baguhin ang inyong pinili anumang oras.",
     "privacy": "Patakaran sa Privacy",
     "cookies": "Patakaran sa Cookie",
     "settings": "Mga setting",

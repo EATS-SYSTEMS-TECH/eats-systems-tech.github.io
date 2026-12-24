@@ -1,6 +1,6 @@
-// scripts/niche-pages/id.mjs
-// Indonesian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/id.mjs
+// Indonesian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kontrol Akses Cerdas Gerbang, Pintu & Area Parkir",
@@ -140,7 +140,7 @@ export default {
         },
         {
           "question": "Apakah pintu masuk penginapan memerlukan koneksi WiFi?",
-          "answer": "Tidak*. Tamu membuka gerbang atau pintu dari ponsel melalui Bluetooth, tanpa koneksi internet di pintu masuk.",
+          "answer": "Tidak*. Tamu membuka gerbang atau pintu dari ponsel lewat Bluetooth, tanpa koneksi internet di pintu masuk.",
           "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi."
         },
         {
@@ -170,7 +170,7 @@ export default {
           "text": "Buka dan tutup dari ponsel saat Anda berada di dekat rolling door dan bisa melihat seluruh area di sekitarnya."
         }
       ],
-      "paragraph": "Rolling door di toko dan tempat usaha kadang dioperasikan dengan remote, kunci, kotak kunci di luar, atau sakelar yang dipasang di luar bangunan. Semua itu bisa hilang, tetap dipegang mantan karyawan, digandakan, atau menjadi titik akses yang rawan. Selain itu, membuka atau menutup dengan kunci berarti Anda harus berdiri dekat sakelar sambil memegang kunci, dan terkadang area rolling door tidak terlihat dengan baik. Dengan WIFIGATE, kendali berpindah ke aplikasi dan kontrol akses bisa ditempatkan di sisi dalam yang lebih terlindungi. Anda bisa membuka dan menutup dengan lebih nyaman, mengelola izin karyawan dan pemasok, serta mengurangi ketergantungan pada kunci, remote, dan titik akses yang rawan.",
+      "paragraph": "Rolling door di toko dan tempat usaha kadang dioperasikan dengan remote, kunci, kotak kunci di luar, atau sakelar yang dipasang di luar bangunan. Semua itu bisa hilang, tetap dipegang mantan karyawan, digandakan, atau menjadi celah masuk yang rawan. Selain itu, membuka atau menutup dengan kunci berarti Anda harus berdiri dekat sakelar sambil memegang kunci, dan terkadang area rolling door tidak terlihat dengan baik. Dengan WIFIGATE, kendali berpindah ke aplikasi dan kontrol akses bisa ditempatkan di sisi dalam yang lebih terlindungi. Anda bisa membuka dan menutup dengan lebih nyaman, mengelola izin karyawan dan pemasok, serta mengurangi ketergantungan pada kunci, remote, dan celah masuk yang rawan.",
       "benefits": [
         {
           "icon": "users",
@@ -220,7 +220,7 @@ export default {
           "text": "Kunci bisa digandakan, hilang, atau lupa dikembalikan. Izin di ponsel bersifat pribadi, dan Anda bisa mencabutnya lewat aplikasi.",
           "tags": [
             "Tanpa ganti kunci",
-            "Tanpa mengumpulkan alat"
+            "Tanpa pengembalian alat"
           ]
         },
         {
@@ -262,12 +262,12 @@ export default {
         }
       ],
       "seoTitle": "Kendali Cerdas Rolling Door untuk Usaha dan Toko | WIFIGATE",
-      "seoDescription": "WIFIGATE: kendali cerdas rolling door toko dan usaha dari ponsel, dengan pengelolaan izin serta lebih sedikit kunci, remote, dan titik akses rawan di luar.",
+      "seoDescription": "WIFIGATE: kendali cerdas rolling door toko dan usaha dari ponsel, dengan pengelolaan izin serta lebih sedikit kunci, remote, dan celah rawan di luar.",
       "imageAlt": "Pemilik usaha membuka rolling door toko dengan ponsel",
       "faq": [
         {
           "question": "Bagaimana WIFIGATE membuka rolling door?",
-          "answer": "Anda mengelola rolling door lewat aplikasi WIFIGATE, serta membuka dan menutupnya langsung dari ponsel melalui Bluetooth."
+          "answer": "Rolling door dikelola di aplikasi WIFIGATE, dan Anda membuka serta menutupnya langsung dari ponsel lewat Bluetooth."
         },
         {
           "question": "Bisakah setiap karyawan mendapat akses terpisah ke rolling door?",
@@ -276,7 +276,7 @@ export default {
         {
           "question": "Bisakah pemasok diberi akses sementara?",
           "answer": "Bisa. Anda dapat membagikan akses dengan batas waktu kepada pemasok atau karyawan sementara.*",
-          "note": "* Pemasok juga perlu memasang aplikasi WIFIGATE agar bisa membuka dan menutup rolling door dengan aman."
+          "note": "* Pemasok juga perlu menginstal aplikasi WIFIGATE agar bisa membuka dan menutup rolling door dengan aman."
         },
         {
           "question": "Bisakah saya melihat siapa yang membuka rolling door dan kapan?",
@@ -292,7 +292,7 @@ export default {
         },
         {
           "question": "Apakah tempat usaha saya memerlukan internet atau WiFi?",
-          "answer": "Tidak*. Saat Anda berada di dekat rolling door, ponsel membukanya melalui Bluetooth, tanpa bergantung pada internet.",
+          "answer": "Tidak*. Saat Anda berada di dekat rolling door, ponsel membukanya lewat Bluetooth, tanpa bergantung pada internet.",
           "note": "* Jika Anda menggunakan WIFIGATE Manager untuk pengelolaan jarak jauh, hubungkan pengontrol ke WiFi."
         }
       ]
@@ -323,7 +323,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Gerbang atau palang parkir. Langsung dari ponsel.",
-          "text": "Siapa pun yang mendapat izin, permanen atau sementara, membuka gerbang otomatis atau palang parkir dari aplikasi WIFIGATE melalui Bluetooth.",
+          "text": "Siapa pun yang mendapat izin, permanen atau sementara, membuka gerbang otomatis atau palang parkir dari aplikasi WIFIGATE lewat Bluetooth.",
           "tags": [
             "Gerbang otomatis",
             "Palang parkir",
@@ -355,7 +355,7 @@ export default {
         {
           "icon": "shield-check",
           "title": "Andal dan privat.",
-          "text": "Nama dan nomor telepon adalah informasi sensitif, terlebih di era AI. Di WIFIGATE, keduanya disimpan secara terenkripsi dan aman.",
+          "text": "Nama dan nomor ponsel adalah informasi sensitif, terlebih di era AI. Di WIFIGATE, keduanya disimpan secara terenkripsi dan aman.",
           "tags": [
             "Data terenkripsi",
             "Privasi"
@@ -423,8 +423,8 @@ export default {
       "faq": [
         {
           "question": "Apakah gerbang memerlukan koneksi WiFi atau kartu SIM?",
-          "answer": "Tidak*. Saat Anda berada di dekat gerbang, ponsel membukanya melalui Bluetooth, tanpa bergantung pada internet.",
-          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi. Setelah terhubung pun, ponsel di dekat gerbang tetap membukanya melalui Bluetooth."
+          "answer": "Tidak*. Saat Anda berada di dekat gerbang, ponsel membukanya lewat Bluetooth, tanpa bergantung pada internet.",
+          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi. Setelah terhubung pun, ponsel di dekat gerbang tetap membukanya lewat Bluetooth."
         },
         {
           "question": "Apakah remote yang sudah ada tetap bisa dipakai?",
@@ -434,12 +434,12 @@ export default {
         {
           "question": "Apakah ada biaya bulanan?",
           "answer": "Tidak*. Anda cukup membayar sekali untuk perangkatnya, lalu bisa membuka gerbang dari ponsel tanpa langganan dan tanpa tagihan rutin.",
-          "note": "* Pengelolaan jarak jauh melalui WIFIGATE Manager merupakan layanan terpisah."
+          "note": "* Pengelolaan jarak jauh lewat WIFIGATE Manager merupakan layanan terpisah."
         },
         {
           "question": "Bagaimana cara memberi pemasok atau tamu akses sementara?",
           "answer": "Dari aplikasi WIFIGATE, kirim izin lebih dulu untuk rentang waktu yang dibutuhkan. Izin itu berakhir dengan sendirinya.*",
-          "note": "* Pemasok atau tamu perlu memasang aplikasi WIFIGATE untuk membuka gerbang."
+          "note": "* Pemasok atau tamu perlu menginstal aplikasi WIFIGATE untuk membuka gerbang."
         },
         {
           "question": "Bagaimana cara kerja Buka Otomatis (Auto Open)?",
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Bisakah saya melihat siapa yang membuka gerbang dan kapan?",
           "answer": "Bisa*. Saat riwayat akses diaktifkan, Anda dapat melihat di aplikasi siapa yang membuka gerbang dan kapan.",
-          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat melihat riwayat dan mengelola izin dari mana saja melalui dasbor di situs web."
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat melihat riwayat dan mengelola izin dari mana saja lewat dasbor di situs web."
         }
       ]
     },
@@ -465,7 +465,7 @@ export default {
         {
           "icon": "private",
           "title": "Enkripsi dan keamanan",
-          "text": "Remote bisa rentan diretas, dan sinyalnya bisa disalin. Aplikasi WIFIGATE terhubung ke garasi melalui koneksi yang terenkripsi dan aman."
+          "text": "Remote bisa rentan diretas, dan sinyalnya bisa disalin. Aplikasi WIFIGATE terhubung ke garasi lewat koneksi yang terenkripsi dan aman."
         },
         {
           "icon": "history",
@@ -478,7 +478,7 @@ export default {
         {
           "icon": "users",
           "title": "Izin pribadi untuk setiap orang yang masuk.",
-          "text": "Tambah dan hapus anggota keluarga, karyawan, dan tamu di aplikasi. Masing-masing membuka dari ponselnya dengan izin sendiri melalui Bluetooth.",
+          "text": "Tambah dan hapus anggota keluarga, karyawan, dan tamu di aplikasi. Masing-masing membuka dari ponselnya dengan izin sendiri lewat Bluetooth.",
           "tags": [
             "Anggota keluarga",
             "Karyawan",
@@ -517,7 +517,7 @@ export default {
         {
           "icon": "smartphone",
           "title": "Buka pintu garasi dari ponsel.",
-          "text": "WIFIGATE terhubung ke unit kontrol pintu garasi, dan Anda membukanya dengan satu ketukan di aplikasi.",
+          "text": "WIFIGATE terhubung ke unit kontrol pintu garasi, dan Anda membukanya dengan sekali ketuk di aplikasi.",
           "tags": [
             "Koneksi langsung",
             "Tanpa SIM"
@@ -577,7 +577,7 @@ export default {
       "faq": [
         {
           "question": "Bagaimana cara membuka pintu garasi dari ponsel?",
-          "answer": "WIFIGATE terhubung ke unit kontrol pintu garasi, dan siapa pun yang mendapat izin bisa membukanya dengan satu ketukan di aplikasi WIFIGATE melalui Bluetooth."
+          "answer": "WIFIGATE terhubung ke unit kontrol pintu garasi, dan siapa pun yang mendapat izin bisa membukanya dengan sekali ketuk di aplikasi WIFIGATE lewat Bluetooth."
         },
         {
           "question": "Apakah pintu garasi atau motornya perlu diganti?",
@@ -591,17 +591,17 @@ export default {
         {
           "question": "Bagaimana cara memberi tukang atau tamu akses sementara?",
           "answer": "Kirim izin masuk sementara lebih dulu dari aplikasi WIFIGATE.*",
-          "note": "* Tukang atau tamu perlu memasang aplikasi WIFIGATE untuk membuka garasi."
+          "note": "* Tukang atau tamu perlu menginstal aplikasi WIFIGATE untuk membuka garasi."
         },
         {
           "question": "Apakah garasi memerlukan internet?",
-          "answer": "Tidak*. Saat Anda berada di dekat garasi, ponsel membukanya melalui Bluetooth, tanpa kartu SIM dan tanpa router.",
-          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi. Setelah terhubung pun, ponsel di dekat garasi tetap membukanya melalui Bluetooth."
+          "answer": "Tidak*. Saat Anda berada di dekat garasi, ponsel membukanya lewat Bluetooth, tanpa kartu SIM dan tanpa router.",
+          "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi. Setelah terhubung pun, ponsel di dekat garasi tetap membukanya lewat Bluetooth."
         },
         {
           "question": "Apakah ada biaya bulanan?",
           "answer": "Tidak*. Anda cukup membayar sekali untuk perangkatnya, lalu bisa membuka garasi dari ponsel tanpa langganan dan tanpa tagihan rutin.",
-          "note": "* Pengelolaan jarak jauh melalui WIFIGATE Manager merupakan layanan terpisah."
+          "note": "* Pengelolaan jarak jauh lewat WIFIGATE Manager merupakan layanan terpisah."
         }
       ]
     },
@@ -618,7 +618,7 @@ export default {
         {
           "icon": "invite",
           "title": "Link masuk sementara untuk tamu dan kurir",
-          "text": "Cukup satu ketukan untuk mengirim link berisi petunjuk arah dan izin masuk selama waktu yang Anda pilih."
+          "text": "Cukup sekali ketuk untuk mengirim link berisi petunjuk arah dan izin masuk selama waktu yang Anda pilih."
         },
         {
           "icon": "roster",
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Saya sudah punya interkom. Apakah harus dilepas?",
-          "answer": "WIFIGATE bisa dihubungkan ke interkom yang sudah ada, tergantung hasil pemeriksaan kompatibilitas. Sebaiknya interkom tetap dipasang agar Anda masih bisa menerima panggilan dan berbicara dengan pengunjung. Pintu masuk bisa dibuka dengan satu ketukan di ponsel, dan di pintu masuk yang kompatibel Anda bisa mengaktifkan Auto Open agar terbuka otomatis saat Anda pulang."
+          "answer": "WIFIGATE bisa dihubungkan ke interkom yang sudah ada, tergantung hasil pemeriksaan kompatibilitas. Sebaiknya interkom tetap dipasang agar Anda masih bisa menerima panggilan dan berbicara dengan pengunjung. Pintu masuk bisa dibuka dengan sekali ketuk di ponsel, dan di pintu masuk yang kompatibel Anda bisa mengaktifkan Auto Open agar terbuka otomatis saat Anda pulang."
         },
         {
           "question": "Apa yang diterima tamu dalam link undangan?",
@@ -739,7 +739,7 @@ export default {
     "residential-buildings": {
       "label": "Gedung Hunian",
       "title": "Akses Cerdas untuk Gedung Hunian",
-      "heroLead": "Penghuni masuk ke gedung secara otomatis dengan ponsel di saku. Untuk tamu, kirim link berisi petunjuk arah dan izin masuk sementara dengan satu ketukan. Anda tidak perlu lagi membagikan kode interkom permanen yang bisa terus beredar meski kunjungan sudah selesai.",
+      "heroLead": "Penghuni masuk ke gedung secara otomatis dengan ponsel di saku. Untuk tamu, kirim link berisi petunjuk arah dan izin masuk sementara dengan sekali ketuk. Anda tidak perlu lagi membagikan kode interkom permanen yang bisa terus beredar meski kunjungan sudah selesai.",
       "highlights": [
         {
           "icon": "roster",
@@ -748,7 +748,7 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "Petunjuk arah dalam satu ketukan",
+          "title": "Petunjuk arah dengan sekali ketuk",
           "text": "Tamu, kurir, dan tukang menerima petunjuk arah dan izin masuk sementara dalam satu link, lalu bisa menemukan sendiri jalan sampai ke pintu."
         },
         {
@@ -841,7 +841,7 @@ export default {
             "Dari aplikasi",
             "Dari dasbor WIFIGATE Manager*"
           ],
-          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat mengelola izin dan melihat riwayat akses dari mana saja melalui dasbor di situs web."
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat mengelola izin dan melihat riwayat akses dari mana saja lewat dasbor di situs web."
         },
         {
           "icon": "home",
@@ -862,7 +862,7 @@ export default {
         },
         {
           "question": "Bagaimana tamu dan kurir bisa masuk?",
-          "answer": "Penghuni mengirim undangan tamu dengan batas waktu, lengkap dengan petunjuk arah, dalam satu ketukan dan tanpa membocorkan kode permanen."
+          "answer": "Dengan sekali ketuk, penghuni mengirim undangan tamu dengan batas waktu, lengkap dengan petunjuk arah, tanpa membocorkan kode permanen."
         },
         {
           "question": "Berapa lama undangan tamu berlaku?",
@@ -870,7 +870,7 @@ export default {
         },
         {
           "question": "Apakah pengurus gedung bisa melihat siapa yang punya akses?",
-          "answer": "Bisa. Pengurus gedung atau perusahaan pengelola dapat melihat dan mengelola daftar semua izin akses gedung yang selalu diperbarui, dan setiap izin tercantum dengan nama."
+          "answer": "Bisa. Pengurus gedung atau perusahaan pengelola dapat melihat dan mengelola daftar semua izin masuk gedung yang selalu diperbarui, dan setiap izin tercantum dengan nama."
         },
         {
           "question": "Bisakah saya melihat siapa yang masuk ke gedung?",
@@ -890,8 +890,8 @@ export default {
         },
         {
           "question": "Apakah pintu masuk gedung memerlukan internet?",
-          "answer": "Tidak*. Di dekat pintu masuk, ponsel membuka pintu melalui Bluetooth dan tidak bergantung pada internet. Saat pengontrol terhubung ke WiFi pun, ponsel di dekat pintu masuk tetap membukanya melalui Bluetooth.",
-          "note": "* Untuk mengelola gedung dari jarak jauh melalui dasbor WIFIGATE Manager, hubungkan pengontrol di pintu masuk ke WiFi."
+          "answer": "Tidak*. Saat Anda berada di dekat pintu masuk, ponsel membukanya lewat Bluetooth, tanpa bergantung pada internet. Saat pengontrol terhubung ke WiFi pun, ponsel di dekat pintu masuk tetap membukanya lewat Bluetooth.",
+          "note": "* Untuk mengelola gedung dari jarak jauh lewat dasbor WIFIGATE Manager, hubungkan pengontrol di pintu masuk ke WiFi."
         },
         {
           "question": "Apakah Buka Otomatis (Auto Open) cocok untuk setiap penghuni?",
@@ -902,7 +902,7 @@ export default {
     "office-buildings": {
       "label": "Gedung Perkantoran",
       "title": "Akses Cerdas untuk Gedung Perkantoran",
-      "heroLead": "Karyawan membuka pintu masuk atau gerbang parkiran dari ponsel, masing-masing dengan izinnya sendiri. Sebelum datang, pengunjung, kandidat, dan pemasok menerima link berisi petunjuk arah dan izin masuk sementara, sehingga bisa masuk tanpa menunggu dibukakan pintu oleh resepsionis.",
+      "heroLead": "Karyawan membuka pintu masuk atau gerbang parkiran dari ponsel, masing-masing dengan izinnya sendiri. Sebelum datang, pengunjung, pelamar kerja, dan pemasok menerima link berisi petunjuk arah dan izin masuk sementara, sehingga bisa masuk tanpa menunggu dibukakan pintu oleh resepsionis.",
       "highlights": [
         {
           "icon": "users",
@@ -911,7 +911,7 @@ export default {
         },
         {
           "icon": "invite",
-          "title": "Kandidat, pemasok, dan tamu, dalam satu ketukan",
+          "title": "Pelamar, pemasok, dan tamu, cukup sekali ketuk",
           "text": "Sebelum mereka datang, kirim undangan berisi petunjuk arah dan detail kunjungan, beserta izin membuka pintu yang terverifikasi dan aman untuk waktu kunjungan."
         },
         {
@@ -951,7 +951,7 @@ export default {
           "title": "Akses dengan batas waktu. Untuk yang lainnya.",
           "text": "Pengunjung menerima undangan dengan batas waktu sebelum mereka tiba. Undangan itu juga bisa memuat petunjuk arah.",
           "tags": [
-            "Kandidat wawancara",
+            "Pelamar kerja",
             "Pemasok",
             "Kurir"
           ]
@@ -959,7 +959,7 @@ export default {
         {
           "icon": "door-open",
           "title": "Kedatangan yang lancar bagi pengunjung",
-          "text": "Sebelum datang, pengunjung menerima alamat dan petunjuk arah, lalu membuka navigasi di Waze atau Google Maps dalam satu ketukan. Saat tiba, mereka membuka pintu dari ponsel tanpa menunggu. Resepsionis dan tim operasional pun bisa fokus pada pekerjaan sehari-hari.",
+          "text": "Sebelum datang, pengunjung menerima alamat dan petunjuk arah, lalu membuka navigasi di Waze atau Google Maps dengan sekali ketuk. Saat tiba, mereka membuka pintu dari ponsel tanpa menunggu. Resepsionis dan tim operasional pun bisa fokus pada pekerjaan sehari-hari.",
           "tags": [
             "Resepsionis",
             "Tim operasional"
@@ -968,7 +968,7 @@ export default {
         {
           "icon": "building",
           "title": "Dari pintu masuk hingga parkiran",
-          "text": "Satu solusi untuk semua titik akses di gedung: pintu masuk, ruangan, dan pintu masuk parkiran. Semuanya dibuka dari ponsel.",
+          "text": "Satu solusi untuk semua akses di gedung: pintu masuk, ruangan, dan pintu masuk parkiran. Semuanya dibuka dari ponsel.",
           "tags": [
             "Pintu masuk",
             "Lantai dan ruangan",
@@ -1004,7 +1004,7 @@ export default {
         {
           "icon": "history",
           "title": "Catatan lengkap setiap akses masuk",
-          "text": "Setiap pembukaan disimpan dengan nama pengguna, tanggal, dan jam. Kapan saja, Anda bisa memeriksa siapa yang masuk ke lantai tertentu, gudang, atau parkiran, serta menjaga pengawasan dan transparansi.",
+          "text": "Setiap pembukaan disimpan dengan nama pengguna, tanggal, dan jam. Jadi, kapan saja Anda bisa memeriksa siapa yang masuk ke lantai tertentu, gudang, atau parkiran, dan akses tetap terpantau serta transparan.",
           "tags": [
             "Akses terbaru",
             "Siapa dan kapan"
@@ -1025,10 +1025,10 @@ export default {
         },
         {
           "question": "Bagaimana pengunjung dan pemasok masuk tanpa menunggu di resepsionis?",
-          "answer": "Sebelum mereka datang, kirim undangan berisi detail lokasi, pintasan navigasi ke Waze atau Google Maps, dan izin masuk sementara untuk jam kunjungan. Izin itu berakhir dengan sendirinya. Untuk membuka pintu masuk, pengunjung perlu memasang aplikasi WIFIGATE."
+          "answer": "Sebelum mereka datang, kirim undangan berisi detail lokasi, pintasan navigasi ke Waze atau Google Maps, dan izin masuk sementara untuk jam kunjungan. Izin itu berakhir dengan sendirinya. Untuk membuka pintu masuk, pengunjung perlu menginstal aplikasi WIFIGATE."
         },
         {
-          "question": "Titik akses apa saja di gedung yang bisa dibuka dengan WIFIGATE?",
+          "question": "Pintu masuk mana saja di gedung yang bisa dibuka dengan WIFIGATE?",
           "answer": "Pintu masuk dengan kunci elektrik atau magnetik yang kompatibel, pintu lantai dan ruangan, serta pintu masuk parkiran. Semuanya dibuka dari aplikasi yang sama, dan Anda menentukan pintu masuk mana saja yang bisa diakses setiap pengguna."
         },
         {
@@ -1037,7 +1037,7 @@ export default {
         },
         {
           "question": "Apakah pintu masuk gedung memerlukan internet?",
-          "answer": "Tidak. Ponsel terhubung langsung ke pengontrol melalui Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal atau internet. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk pengelolaan jarak jauh melalui WIFIGATE Manager."
+          "answer": "Tidak. Ponsel terhubung langsung ke pengontrol lewat Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal atau internet. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk pengelolaan jarak jauh lewat WIFIGATE Manager."
         },
         {
           "question": "Apakah akses masuk dicatat?",
@@ -1228,7 +1228,7 @@ export default {
           "text": "Untuk setiap pemesanan lapangan, kirim link masuk beserta petunjuk arah kepada para pemain, berlaku untuk jam yang ditentukan.",
           "tags": [
             "Undangan tamu",
-            "Izin akses",
+            "Izin masuk",
             "Jadwal otomatis"
           ],
           "visual": {
@@ -1303,7 +1303,7 @@ export default {
             "Padel",
             "Tenis",
             "Pusat kebugaran",
-            "Dan lainnya..."
+            "Dan lainnya…"
           ]
         }
       ],
@@ -1313,7 +1313,7 @@ export default {
       "faq": [
         {
           "question": "Bisakah masuk ke fasilitas dengan ponsel, bukan tag atau kartu akses?",
-          "answer": "Bisa. Setiap member mendapat izin pribadi di aplikasi WIFIGATE. Ponselnya terhubung langsung ke pengontrol melalui Bluetooth dan membuka pintu masuk. Tidak ada tag atau kartu yang perlu dibagikan dan dikumpulkan kembali."
+          "answer": "Bisa. Setiap member mendapat izin pribadi di aplikasi WIFIGATE. Ponselnya terhubung langsung ke pengontrol lewat Bluetooth dan membuka pintu masuk. Tidak ada tag atau kartu yang perlu dibagikan dan dikumpulkan kembali."
         },
         {
           "question": "Bagaimana cara memberi pemain akses lapangan hanya pada jam yang dipesannya?",
@@ -1325,11 +1325,11 @@ export default {
         },
         {
           "question": "Apakah pemain yang memesan lapangan harus mengunduh aplikasi untuk masuk?",
-          "answer": "Ya. Pemain memasang aplikasi WIFIGATE, login dengan akun Google atau Apple dan nomor ponselnya, lalu membuka pintu masuk dari aplikasi. Internet hanya diperlukan untuk menerima undangan dan login. Di pintu masuk itu sendiri, ponsel terhubung ke pengontrol melalui Bluetooth."
+          "answer": "Ya. Pemain menginstal aplikasi WIFIGATE, login dengan akun Google atau Apple dan nomor ponselnya, lalu membuka pintu masuk dari aplikasi. Internet hanya diperlukan untuk menerima undangan dan login. Di pintu masuk itu sendiri, ponsel terhubung ke pengontrol lewat Bluetooth."
         },
         {
           "question": "Apakah pintu masuk lapangan tetap bisa dibuka tanpa sinyal atau internet?",
-          "answer": "Bisa. Ponsel terhubung langsung ke pengontrol melalui Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal, internet, SIM, atau router. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk WIFIGATE Manager."
+          "answer": "Bisa. Ponsel terhubung langsung ke pengontrol lewat Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal, internet, SIM, atau router. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk WIFIGATE Manager."
         },
         {
           "question": "Bisakah member, pelatih, dan tamu mendapat akses yang berbeda?",
@@ -1374,12 +1374,12 @@ export default {
         {
           "icon": "users",
           "title": "Izin pribadi untuk setiap penyewa",
-          "text": "Setiap penyewa mendapat akses sendiri, tanpa kode bersama. Saat kontrak berakhir atau pembayaran belum dilunasi, hapus penyewa dari daftar dengan satu ketukan."
+          "text": "Setiap penyewa mendapat akses sendiri, tanpa kode bersama. Saat kontrak berakhir atau pembayaran belum dilunasi, hapus penyewa dari daftar dengan sekali ketuk."
         },
         {
           "icon": "private",
           "title": "Akses yang aman dan terenkripsi",
-          "text": "Setiap pembukaan berjalan melalui komunikasi yang terenkripsi dan aman, dan hanya orang yang mendapat izin yang bisa membuka. Tidak perlu remote, tag akses, atau kode yang bisa digandakan."
+          "text": "Setiap pembukaan berjalan lewat komunikasi yang terenkripsi dan aman, dan hanya orang yang mendapat izin yang bisa membuka. Tidak perlu remote, tag akses, atau kode yang bisa digandakan."
         },
         {
           "icon": "history",
@@ -1392,7 +1392,7 @@ export default {
         {
           "icon": "user-check",
           "title": "Izin pribadi. Untuk setiap penyewa.",
-          "text": "Setiap penyewa masuk dengan ponselnya sendiri dan hanya membuka ruang yang ditetapkan untuknya dalam undangan. Kapan saja, Anda bisa melihat siapa yang punya akses ke fasilitas.",
+          "text": "Setiap penyewa masuk dengan ponselnya sendiri dan hanya membuka ruang yang ditetapkan untuknya dalam undangan. Kapan saja Anda bisa melihat siapa yang punya akses ke fasilitas.",
           "visual": {
             "type": "roster",
             "heading": "Akses fasilitas",
@@ -1485,7 +1485,7 @@ export default {
       "imageAlt": "Wanita membuka pintu fasilitas penyimpanan berisi loker dan ruang penyimpanan dengan ponselnya",
       "faq": [
         {
-          "question": "Bagaimana mengelola akses penyewa gudang sewaan tanpa membagikan kunci?",
+          "question": "Bagaimana cara mengelola akses penyewa di gudang sewaan tanpa membagikan kunci?",
           "answer": "Beri setiap penyewa izin pribadi di ponselnya. Pengelola fasilitas mengirim undangan dari aplikasi WIFIGATE, lalu penyewa memakai ponselnya untuk membuka gerbang fasilitas, pintu gedung, dan juga ruangnya sendiri jika dipasangi kunci elektrik. Tidak perlu membagikan, meminta kembali, atau menggandakan kunci."
         },
         {
@@ -1504,7 +1504,7 @@ export default {
         {
           "question": "Bisakah petugas jasa pindahan diberi akses ke ruang penyimpanan hanya untuk satu hari?",
           "answer": "Bisa. Kirim undangan tamu untuk satu hari* kepada petugas jasa pindahan, dan aksesnya berakhir dengan sendirinya. Anggota keluarga juga bisa menerima undangan seperti ini, dan tamu bisa diundang tanpa batas.",
-          "note": "* Petugas jasa pindahan perlu memasang aplikasi WIFIGATE untuk membuka."
+          "note": "* Petugas jasa pindahan perlu menginstal aplikasi WIFIGATE untuk membuka."
         },
         {
           "question": "Bisakah akses dibatasi pada jam operasional?",
@@ -1515,7 +1515,7 @@ export default {
           "answer": "Bisa, dengan WIFIGATE Manager. Dari satu dasbor di browser, Anda mengelola penyewa dan izin, membuka dari jarak jauh, serta melihat riwayat akses semua pintu masuk di fasilitas, bahkan untuk beberapa fasilitas sekaligus. Manager adalah layanan berbayar, dan pengontrolnya memerlukan koneksi WiFi."
         },
         {
-          "question": "Bagaimana mengetahui siapa yang masuk ke ruang penyimpanan dan kapan?",
+          "question": "Bagaimana cara mengetahui siapa yang masuk ke ruang penyimpanan dan kapan?",
           "answer": "Dari riwayat akses di aplikasi. Setiap pembukaan disimpan dengan nama pengguna dan jamnya, termasuk upaya yang ditolak, dan admin sistem bisa mengekspor 1.000 catatan terakhir ke file CSV yang bisa dibuka di Excel. Secara bawaan, penyimpanan riwayat aktif, dan admin bisa mematikannya sesuai kebijakan fasilitas."
         },
         {
@@ -1525,7 +1525,7 @@ export default {
         },
         {
           "question": "Bagaimana jika tidak ada sinyal atau internet di fasilitas penyimpanan?",
-          "answer": "Pintu masuk tetap bisa dibuka. Ponsel terhubung langsung ke pengontrol melalui Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal, internet, SIM, atau router. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk pengelolaan jarak jauh melalui WIFIGATE Manager."
+          "answer": "Pintu masuk tetap bisa dibuka. Ponsel terhubung langsung ke pengontrol lewat Bluetooth, jadi di pintu masuk itu sendiri tidak diperlukan sinyal, internet, SIM, atau router. Internet hanya diperlukan untuk menerima undangan dan login ke aplikasi, dan WiFi hanya diperlukan untuk pengelolaan jarak jauh lewat WIFIGATE Manager."
         },
         {
           "question": "Berapa banyak penyewa yang bisa dikelola dalam satu sistem?",

@@ -1,12 +1,12 @@
 // WIFIGATE Manager marketing copy (nl).
 export default {
   "metaTitle": "Soepel naar binnen in al je gebouwen | WIFIGATE Manager",
-  "metaDescription": "Automatisch openen voor bewoners, uitnodigingen in plaats van intercomcodes. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $1.90/systeem/maand.",
+  "metaDescription": "Automatisch openen voor bewoners, uitnodiging i.p.v. intercomcode. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $1.90 per systeem per maand.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Soepel en automatisch naar binnen, voor elke bewoner in al je gebouwen",
-      "lead": "Met WIFIGATE Manager beheren onderhoudsbedrijven en VvE's de ingangen van al hun gebouwen vanaf één plek. Bewoners gaan zonder oponthoud naar binnen, en gasten krijgen met één druk op de knop tijdelijke toegang in plaats van de intercomcode.",
+      "lead": "Met WIFIGATE Manager beheren onderhoudsbedrijven en VvE's de ingangen van al hun gebouwen vanaf één plek. Bewoners gaan zonder oponthoud naar binnen, en gasten krijgen met één tik tijdelijke toegang in plaats van de intercomcode.",
       "ctaPrimary": "Neem contact op",
       "note": "Voor onderhoudsbedrijven, vastgoedbeheerders en VvE's."
     },

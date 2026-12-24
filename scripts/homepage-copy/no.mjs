@@ -18,7 +18,7 @@ const copy = {
   hero: {
     media: {"replay":"Spill av videoen igjen","mute":"Slå av lyden","unmute":"Slå på lyden","pause":"Sett videoen på pause","play":"Spill av videoen"},
     textToggle: {"hide":"Skjul teksten","show":"Vis teksten"},
-    statement: "WIFIGATE er et smart styringssystem som lar deg åpne og administrere porter, dører, elektriske rulleskodder, parkeringsbommer og mer, rett fra telefonen.",
+    statement: "WIFIGATE er et smart styringssystem som lar deg åpne og administrere porter, dører, elektriske rullegitter, parkeringsbommer og mer, rett fra telefonen.",
     titleLines: ["Én app.", "Alle inngangene dine."],
     subtitle: "Smart tilgang og styring for hjem, bygg, bedrifter og overnattingssteder. Alt på én plattform, enkelt og problemfritt.",
     primaryCta: "Slik fungerer det",
@@ -29,7 +29,7 @@ const copy = {
   platform: {
     eyebrow: "Hva er WIFIGATE?",
     title: "Enkel tilgang, uansett inngang.",
-    subtitle: "Åpne alle innganger rett fra telefonen: porter, dører, parkeringsbommer, garasjeporter, elektriske rulleskodder og mer. WIFIGATE kombinerer Wi-Fi og Bluetooth med kryptert kommunikasjon, og samler tilgangen for deg og gjestene dine på én plattform.",
+    subtitle: "Åpne alle innganger rett fra telefonen: porter, dører, parkeringsbommer, garasjeporter, elektriske rullegitter og mer. WIFIGATE kombinerer Wi-Fi og Bluetooth med kryptert kommunikasjon, og samler tilgangen for deg og gjestene dine på én plattform.",
     features: [
       {
         title: "Uten SIM-kort og ekstern ruter",
@@ -40,7 +40,7 @@ const copy = {
         text: "Du åpner, og responsen kommer umiddelbart. Du slipper forsinkelser fra en ekstern server og er ikke avhengig av nettbelastning eller dekning.",
       },
       {
-        title: "Rask gjesteinvitasjon",
+        title: "Hurtiginvitasjon",
         text: "Inviter en gjest med ett trykk. Gjesten eller budet får en sikker invitasjon med veibeskrivelse og kommer inn uten å vente.",
       },
       {
@@ -61,18 +61,18 @@ const copy = {
       },
       {
         title: "Sikkerhet og personvern",
-        text: "Kommunikasjonen med enheten og de lagrede dataene er kryptert, slik at tilgangen til eiendommen din og informasjonen om den forblir private.",
+        text: "Kommunikasjonen med kontrolleren og de lagrede dataene er kryptert, slik at tilgangen til eiendommen din og informasjonen om den forblir private.",
       },
       {
         title: "Ingen abonnementsgebyrer",
-        text: "Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement, jevnlige fornyelser eller løpende plattformavgifter.",
+        text: "Du betaler én gang for WIFIGATE-kontrolleren, uten månedsabonnement, jevnlige fornyelser eller løpende plattformavgifter.",
       },
     ],
     subscriptionNote: "* Unntatt WIFIGATE For Business-planene.",
     connectionNote: "* Unntaket er WIFIGATE Manager, som krever Wi-Fi-tilkobling.",
   },
   privateAccess: {
-    imageAlt: "Et bud følger en blå, stiplet rute til inngangen til en boligblokk, mens en beboer holder frem WIFIGATE-appen, som viser en tidsbegrenset gjestetilgang.",
+    imageAlt: "Et bud følger en blå, stiplet rute til inngangen til et boligbygg, mens en beboer holder frem WIFIGATE-appen, som viser en tidsbegrenset gjestetilgang.",
     eyebrow: "Privat tilgang",
     title: "Boligbygg og private hjem er ikke offentlige rom.",
     description: "Med WIFIGATE slipper du å dele en fast dørkode. I stedet sender du tidsbegrenset tilgang og veibeskrivelse med ett trykk. Slik reduserer du uautorisert adgang og risikoen for tyveri.",
@@ -102,7 +102,7 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Oversikt over WIFIGATE-systemet: enheten, mobilappen og styrekortet med skruklemmer, USB Type-C, inngang for 12-24 V, Wi-Fi 6, Bluetooth LE og en mottaker på 433.92MHz, sammen med det plattformen kan: ubegrenset antall gjesteinvitasjoner, automatisk API for gjesteinvitasjoner, uten SIM-kort eller ruter, stabilitet, rask gjesteinvitasjon, adgangshistorikk, automatisk åpning, opptil 50 hendelser, digital innlæring av fjernkontroll, sikkerhet og personvern, og ingen abonnementsgebyrer.",
+    imageAlt: "Oversikt over WIFIGATE-systemet: kontrolleren, mobilappen og styrekortet med skruklemmer, USB Type-C, inngang for 12-24 V, Wi-Fi 6, Bluetooth LE og en mottaker på 433.92MHz, sammen med det plattformen kan: ubegrenset antall gjesteinvitasjoner, automatisk API for gjesteinvitasjoner, uten SIM-kort eller ruter, stabilitet, hurtiginvitasjon til gjester, adgangshistorikk, automatisk åpning, opptil 50 hendelser, digital innlæring av fjernkontroll, sikkerhet og personvern, og ingen abonnementsgebyrer.",
     eyebrow: "Opplæringsvideoer",
     title: "Enkelt fra første dag.",
     subtitle: "Tydelig veiledning for installasjon, daglig bruk og avanserte innstillinger.",
@@ -117,7 +117,7 @@ const copy = {
     status: "Kommer snart",
   },
   oneTapInvite: {
-    imageAlt: "En blå, stiplet rute går fra gaten til en kartnål ved inngangen til en boligblokk.",
+    imageAlt: "En blå, stiplet rute går fra gaten til en kartnål ved inngangen til et boligbygg.",
     eyebrow: "Ett trykk. Alt gjestene trenger.",
     title: "Én invitasjon med alle detaljene.\nSlipp å forklare veien gang på gang.",
     description: "Med WIFIGATE får gjestene alt i én invitasjon: veibeskrivelse, adresse, etasje, leilighetsnummer, flere detaljer og tidsbegrenset tilgang.",
@@ -128,15 +128,15 @@ const copy = {
     items: [
       {
         question: "Hva er WIFIGATE?",
-        answer: "Med WIFIGATE kan godkjente brukere åpne porter, dører, parkeringsbommer, garasjeporter og elektriske rulleskodder fra telefonen. WIFIGATE samler alle disse inngangene på én sikker plattform.",
+        answer: "Med WIFIGATE kan godkjente brukere åpne porter, dører, parkeringsbommer, garasjeporter og elektriske rullegitter fra telefonen. WIFIGATE samler alle disse inngangene på én sikker plattform.",
       },
       {
         question: "Trenger WIFIGATE et SIM-kort eller en ekstern Wi-Fi-ruter?",
         answer: "Nei. Telefonen kobler seg direkte til kontrolleren, så du trenger verken SIM-kort, dataabonnement eller Wi-Fi-ruter ved inngangen. Unntaket er WIFIGATE Manager, som krever Wi-Fi-tilkobling.",
       },
       {
-        question: "Krever WIFIGATE et månedlig abonnement?",
-        answer: "Nei. Du betaler én gang for WIFIGATE-enheten, uten månedsabonnement, jevnlige fornyelser eller løpende plattformavgifter. WIFIGATE For Business-planene er det eneste unntaket og krever abonnement.",
+        question: "Krever WIFIGATE et månedsabonnement?",
+        answer: "Nei. Du betaler én gang for WIFIGATE-kontrolleren, uten månedsabonnement, jevnlige fornyelser eller løpende plattformavgifter. WIFIGATE For Business-planene er det eneste unntaket og krever abonnement.",
       },
       {
         question: "Kan WIFIGATE gi midlertidig gjestetilgang?",
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Hvorfor WIFIGATE",
     title: "Global IoT-erfaring\ntil hver eneste inngang.",
     description: "Teamet vårt har lang erfaring med å utvikle og implementere IoT-systemer over hele verden. Den kompetansen bruker vi til å gjøre WIFIGATE sikker, pålitelig og enkel å installere, administrere og bruke.",
-    points: ["Dør", "Port", "Parkeringsbom", "Frittbærende skyveport", "Elektromagnetisk lås", "Elektrisk rulleskodde", "Belysning", "Pumpe"],
+    points: ["Dør", "Port", "Parkeringsbom", "Frittbærende skyveport", "Elektromagnetisk lås", "Elektrisk rullegitter", "Belysning", "Pumpe"],
     pointsNote: "Og mer, avhengig av hva du skal styre.",
   },
   contact: {

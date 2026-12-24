@@ -1,14 +1,14 @@
 // WIFIGATE Manager marketing copy (no).
 export default {
   "metaTitle": "Smidig inn i alle byggene dine | WIFIGATE Manager",
-  "metaDescription": "Automatisk åpning for beboere, gjestelenker i stedet for dørkode. Alle bygg i ett kontrollpanel. For vedlikeholdsselskaper, borettslag og sameier. $1.90/system/mnd.",
+  "metaDescription": "Automatisk åpning for beboere, gjestelenker i stedet for dørkode. Alle bygg i ett kontrollpanel. For vaktmesterselskaper, borettslag og sameier. $1.90/system/mnd.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
       "title": "Alle beboere kommer smidig og automatisk inn, i alle byggene dine",
-      "lead": "Med WIFIGATE Manager kan vedlikeholdsselskaper, borettslag og sameier administrere inngangene til alle byggene fra ett sted. Beboerne kommer rett inn uten å bli stående ved inngangen, og gjester får midlertidig tilgang med ett trykk i stedet for dørkoden.",
+      "lead": "Med WIFIGATE Manager kan vaktmesterselskaper, borettslag og sameier administrere inngangene til alle byggene fra ett sted. Beboerne kommer rett inn uten å bli stående ved inngangen, og gjester får midlertidig tilgang med ett trykk i stedet for dørkoden.",
       "ctaPrimary": "Snakk med oss",
-      "note": "For vedlikeholdsselskaper, forvaltningsselskaper, borettslag og sameier."
+      "note": "For vaktmesterselskaper, forvaltningsselskaper, borettslag og sameier."
     },
     "spotlights": [
       {
@@ -131,9 +131,9 @@ export default {
       "s3x": "Legg til beboere, og velg hvem som får automatisk åpning, og hvem som kan invitere gjester. Sett opp planlagte hendelser, og administrer tilganger, historikk og fjernåpning fra en hvilken som helst nettleser."
     },
     "benefits": {
-      "eyebrow": "Derfor velger vedlikeholdsselskaper WIFIGATE Manager",
+      "eyebrow": "Derfor velger vaktmesterselskaper WIFIGATE Manager",
       "title": "Smidig inn. I hvert bygg.",
-      "subtitle": "Alt et vedlikeholdsselskap trenger for at beboerne skal komme smidig inn i alle byggene.",
+      "subtitle": "Alt et vaktmesterselskap trenger for at beboerne skal komme smidig inn i alle byggene.",
       "b1t": "Alle byggene på ett sted",
       "b1x": "Alle byggene dine ligger i ett kontrollpanel, så du ser dem alle med ett blikk.",
       "b2t": "Har en beboer flyttet? Fjern tilgangen",
@@ -178,7 +178,7 @@ export default {
     },
     "audience": {
       "label": "Laget for:",
-      "residential": "Boligblokker",
+      "residential": "Boligbygg",
       "offices": "Kontorer",
       "sports": "Idrettsanlegg",
       "parking": "Parkeringsanlegg"

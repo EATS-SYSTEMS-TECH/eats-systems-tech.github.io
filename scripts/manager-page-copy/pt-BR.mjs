@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pt-BR).
 export default {
   "metaTitle": "Entrada fluida em todos os seus prédios | WIFIGATE Manager",
-  "metaDescription": "Abertura automática para moradores e convite em vez de código do interfone. Todos os prédios em um painel. Para manutenção e síndicos. $1.90 por sistema/mês.",
+  "metaDescription": "Abertura automática para moradores, convite em vez de código do interfone e todos os prédios em um só painel. Para manutenção e síndicos. $1.90 por sistema/mês.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -55,7 +55,7 @@ export default {
       "systemsF2": null,
       "systemsF3": "Um sistema adicionado no meio do mês tem cobrança proporcional aos dias",
       "systemsF4": "Sem prazo mínimo de contrato",
-      "systemsFootnote": "* Mínimo mensal: $1.90, mesmo sem nenhum sistema vinculado em \"Meus sistemas\".",
+      "systemsFootnote": "* Mínimo mensal: $1.90, mesmo sem nenhum sistema vinculado em “Meus sistemas”.",
       "organizationsName": "Organizações",
       "organizationsPer": "por organização adicional, por mês",
       "organizationsRange": "Gerencia muitos prédios? Divida-os em organizações por região ou por cliente. Cada organização tem os próprios administradores, sem acesso às outras.",

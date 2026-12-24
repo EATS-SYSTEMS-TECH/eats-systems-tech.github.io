@@ -26,7 +26,7 @@ export default {
           "Livreurs et invités reçoivent un lien en un clic, par exemple sur WhatsApp",
           "Le lien comprend un accès temporaire, les indications d’arrivée et l’emplacement de l’immeuble",
           "L’accès prend fin tout seul : une invitation rapide pour un livreur est valable de 15 minutes à 24 heures",
-          "Le code ne circule plus entre livreurs, invités et prestataires"
+          "Le code ne circule plus entre livreurs, invités et intervenants"
         ],
         "link": "Découvrir les invitations"
       },
@@ -137,7 +137,7 @@ export default {
       "b1t": "Tous vos immeubles au même endroit",
       "b1x": "Tous vos immeubles sont réunis sur un seul tableau de bord : vous les voyez tous d’un coup d’œil.",
       "b2t": "Un résident est parti ? Retirez-lui son accès",
-      "b2x": "Ajoutez ou retirez des résidents, des fournisseurs et des prestataires en quelques secondes, sans changer le code de tout l’immeuble.",
+      "b2x": "Ajoutez ou retirez des résidents, des fournisseurs et des intervenants en quelques secondes, sans changer le code de tout l’immeuble.",
       "b3t": "Vous savez qui est entré, et quand",
       "b3x": "Un historique des accès complet pour chaque immeuble, utile pour faire la lumière sur une plainte ou un incident.",
       "b4t": "Le conseil syndical gère, vous gardez le contrôle",

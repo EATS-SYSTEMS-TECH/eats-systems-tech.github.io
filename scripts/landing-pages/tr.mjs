@@ -28,12 +28,12 @@ export default {
     ],
     "intro": {
       "title": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı nedir?",
-      "text": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı, kapıyı Şabat'ta ve bayramlarda belirli saatlerde açık ya da kapalı tutan bir programdır; böylece kimse kapıyı çalıştırmadan girip çıkabilirsiniz. WIFIGATE'te bu program, kapının mevcut kontrol ünitesine bağlanan cihazın içindedir: uygulamadan önceden, 10 dakikalık adımlarla en fazla 50 görev ayarlarsınız; cihaz bunları kendi başına çalıştırır, kapıda internet de aylık abonelik de gerekmez. Ayrı bir “Şabat modu” düğmesi yoktur: zamanlayıcıyı uygulamadaki zamanlanmış görevler ekranından ayarlarsınız."
+      "text": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı, kapıyı Şabat'ta ve bayramlarda belirli saatlerde açık ya da kapalı tutan bir programdır; böylece kimse kapıyı çalıştırmadan girip çıkabilirsiniz. WIFIGATE'te bu program, kapının mevcut kontrol ünitesine bağlanan cihazın içindedir: uygulamadan önceden, 10 dakikalık adımlarla en fazla 50 görev ayarlarsınız; cihaz bunları kendi başına çalıştırır, kapıda internet de aylık abonelik de gerekmez. Ayrı bir “Şabat modu” düğmesi yoktur: zamanlayıcıyı uygulamadaki “Planlı etkinlikler” ekranından ayarlarsınız."
     },
     "steps": {
       "title": "Elektrikli bahçe kapısı için Şabat zamanlayıcısı nasıl ayarlanır",
       "items": [
-        "Yönetici, kapının yanındayken uygulamada zamanlanmış görevler ekranını açar ve cuma gününü seçer.",
+        "Yönetici, kapının yanındayken uygulamada “Planlı etkinlikler” ekranını açar ve cuma gününü seçer.",
         "Yeşili, yani “Kapı açık” seçeneğini seçin, açılış saatinden gece yarısına (24:00) kadar süren bir görev ekleyin ve kaydedin.",
         "Cumartesi gününü ve yine yeşili seçin, 00:00'dan Şabat çıktıktan sonraki bir saate kadar süren bir görev ekleyin ve kaydedin. İki görev gece yarısı birleşir, böylece kapı kesintisiz açık kalır; ikisi de her hafta kendiliğinden tekrarlanır.",
         "Bayram için, en fazla 90 gün önceden iki tek seferlik görev ekleyin: arife günü açılış saatinden gece yarısına kadar, bayram günü ise 00:00'dan bayram çıktıktan sonraki bir saate kadar."
@@ -89,7 +89,7 @@ export default {
       {
         "icon": "clock",
         "title": "Saatleri uygulamadan değiştirin. Teknisyen gerekmez.",
-        "text": "Mevsim değiştiğinde saatleri zamanlanmış görevler ekranında güncelleyip kaydedin.",
+        "text": "Mevsim değiştiğinde saatleri “Planlı etkinlikler” ekranında güncelleyip kaydedin.",
         "tags": [
           "Yönetici",
           "Kapının yanında"
@@ -225,7 +225,7 @@ export default {
       },
       {
         "question": "Fiyatı ne kadar? Aylık bir ücret var mı?",
-        "answer": "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik ve otomatik ödeme talimatı yoktur, zamanlanmış görevler de fiyata dahildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
+        "answer": "WIFIGATE cihazı için bir kez ödersiniz; aylık abonelik ve otomatik ödeme talimatı yoktur, zamanlanmış görevler de fiyata dâhildir. Fiyat teklifi için bize WhatsApp'tan mesaj gönderin."
       }
     ]
   }

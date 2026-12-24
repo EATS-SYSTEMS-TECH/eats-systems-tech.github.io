@@ -1,6 +1,6 @@
-// scripts/niche-pages/ms.mjs
-// Malay: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/ms.mjs
+// Malay: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Akses pintar untuk pintu pagar, pintu & parkir",
@@ -128,7 +128,7 @@ export default {
         },
         {
           "question": "Bagaimanakah saya menghantar kebenaran masuk kepada tetamu?",
-          "answer": "Dari aplikasi WIFIGATE: pilih pintu masuk, tetapkan tarikh dan waktu penginapan, kemudian hantar jemputan peribadi yang selamat kepada tetamu berdasarkan nombor telefon mereka, disertai pengesahan e-mel."
+          "answer": "Dari aplikasi WIFIGATE: pilih pintu masuk, tetapkan tarikh dan waktu penginapan, kemudian hantar jemputan peribadi yang selamat kepada tetamu, berdasarkan nombor telefon mereka dan dengan pengesahan e-mel."
         },
         {
           "question": "Bolehkah pasukan pembersihan dan penyelenggaraan mendapat akses sendiri?",
@@ -167,10 +167,10 @@ export default {
         {
           "icon": "phone",
           "title": "Ruang pandangan yang luas",
-          "text": "Buka dan tutup dengan telefon semasa anda berada berdekatan pintu gulung dan dapat melihat seluruh kawasan."
+          "text": "Buka dan tutup dengan telefon semasa anda berada berdekatan dengan pintu gulung dan dapat melihat seluruh kawasan."
         }
       ],
-      "paragraph": "Pintu gulung di premis perniagaan dan kedai ada kalanya dikawal dengan alat kawalan jauh, kunci, kotak kunci di luar atau suis yang dipasang di luar premis. Semua ini boleh hilang, kekal di tangan bekas pekerja, disalin atau menjadi titik akses yang terdedah. Selain itu, untuk membuka atau menutup dengan kunci, anda perlu berdiri rapat dengan suis sambil memegang kunci, dan kadangkala kawasan pintu gulung tidak kelihatan dengan jelas dari situ. Dengan WIFIGATE, kawalan berpindah ke aplikasi dan kawalan akses boleh ditempatkan di bahagian dalam yang lebih terlindung. Jadi, anda boleh membuka atau menutup dengan lebih mudah, mengurus kebenaran pekerja dan pembekal, serta kurang bergantung pada kunci, alat kawalan jauh dan titik akses yang terdedah.",
+      "paragraph": "Pintu gulung di premis perniagaan dan kedai ada kalanya dikawal dengan alat kawalan jauh, kunci, kotak kunci di luar atau suis yang dipasang di luar premis. Semua ini boleh hilang, kekal di tangan bekas pekerja, dibuat pendua atau menjadi titik akses yang terdedah. Selain itu, untuk membuka atau menutup dengan kunci, anda perlu berdiri rapat dengan suis sambil memegang kunci, dan kadangkala kawasan pintu gulung tidak kelihatan dengan jelas dari situ. Dengan WIFIGATE, kawalan berpindah ke aplikasi dan kawalan akses boleh ditempatkan di bahagian dalam yang lebih terlindung. Jadi, anda boleh membuka atau menutup dengan lebih mudah, mengurus kebenaran pekerja dan pembekal, serta kurang bergantung pada kunci, alat kawalan jauh dan titik akses yang terdedah.",
       "benefits": [
         {
           "icon": "users",
@@ -292,7 +292,7 @@ export default {
         },
         {
           "question": "Adakah internet atau WiFi diperlukan di premis perniagaan?",
-          "answer": "Tidak*. Apabila anda berada berdekatan pintu gulung, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet.",
+          "answer": "Tidak*. Apabila anda berada berdekatan dengan pintu gulung, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet.",
           "note": "* Jika anda menggunakan WIFIGATE Manager untuk pengurusan dari jauh, sambungkan unit kawalan ke WiFi."
         }
       ]
@@ -423,8 +423,8 @@ export default {
       "faq": [
         {
           "question": "Adakah pintu pagar memerlukan sambungan WiFi atau kad SIM?",
-          "answer": "Tidak*. Apabila anda berada berdekatan pintu pagar, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet.",
-          "note": "* Untuk pengurusan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan ke WiFi. Walaupun begitu, apabila anda berada berdekatan pintu pagar, telefon tetap membukanya melalui Bluetooth."
+          "answer": "Tidak*. Apabila anda berada berdekatan dengan pintu pagar, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet.",
+          "note": "* Untuk pengurusan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan ke WiFi. Walaupun begitu, apabila anda berada berdekatan dengan pintu pagar, telefon tetap membukanya melalui Bluetooth."
         },
         {
           "question": "Bolehkah saya terus menggunakan alat kawalan jauh sedia ada?",
@@ -595,8 +595,8 @@ export default {
         },
         {
           "question": "Adakah internet diperlukan di garaj?",
-          "answer": "Tidak*. Apabila anda berada berdekatan garaj, telefon membukanya melalui Bluetooth, tanpa kad SIM dan tanpa router.",
-          "note": "* Untuk pengurusan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan ke WiFi. Walaupun begitu, apabila anda berada berdekatan garaj, telefon tetap membukanya melalui Bluetooth."
+          "answer": "Tidak*. Apabila anda berada berdekatan dengan garaj, telefon membukanya melalui Bluetooth, tanpa kad SIM dan tanpa router.",
+          "note": "* Untuk pengurusan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan ke WiFi. Walaupun begitu, apabila anda berada berdekatan dengan garaj, telefon tetap membukanya melalui Bluetooth."
         },
         {
           "question": "Adakah terdapat bayaran bulanan?",
@@ -727,7 +727,7 @@ export default {
         },
         {
           "question": "Bolehkah pintu pagar dibiarkan terbuka pada waktu yang ditetapkan, contohnya semasa majlis khas?",
-          "answer": "Boleh. Dalam aplikasi, tetapkan lebih awal bila pintu pagar akan kekal terbuka. Unit kawalan menjalankan jadual itu walaupun telefon anda tiada berdekatan pintu pagar."
+          "answer": "Boleh. Dalam aplikasi, tetapkan lebih awal bila pintu pagar akan kekal terbuka. Unit kawalan menjalankan jadual itu walaupun telefon anda tidak berada berdekatan dengan pintu pagar."
         },
         {
           "question": "Adakah terdapat yuran langganan bulanan untuk kegunaan di rumah?",
@@ -889,8 +889,8 @@ export default {
           "answer": "Apabila penghuni berpindah keluar, batalkan kebenaran masuknya melalui aplikasi. Penghuni baharu pula diberi kebenaran peribadi dan boleh membuka pintu masuk dari telefon seawal hari berpindah masuk."
         },
         {
-          "question": "Perlukah internet di pintu masuk bangunan?",
-          "answer": "Tidak*. Apabila anda berada berdekatan pintu masuk, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet. Walaupun unit kawalan bersambung ke WiFi, pembukaan dari telefon berdekatan pintu masuk tetap dibuat melalui Bluetooth.",
+          "question": "Adakah internet diperlukan di pintu masuk bangunan?",
+          "answer": "Tidak*. Apabila anda berada berdekatan dengan pintu masuk, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet. Walaupun unit kawalan bersambung ke WiFi, telefon tetap membuka pintu masuk melalui Bluetooth apabila anda berada berdekatan dengannya.",
           "note": "* Untuk mengurus bangunan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan di pintu masuk ke WiFi."
         },
         {
@@ -902,7 +902,7 @@ export default {
     "office-buildings": {
       "label": "Bangunan Pejabat",
       "title": "Akses Pintar untuk Bangunan Pejabat",
-      "heroLead": "Pekerja membuka pintu masuk atau pintu pagar tempat letak kereta dari telefon, masing-masing dengan kebenaran sendiri. Untuk pelawat, calon kerja dan pembekal, hantar pautan lebih awal dengan panduan arah dan kebenaran masuk sementara, supaya mereka boleh masuk tanpa menunggu penyambut tetamu membukakan pintu.",
+      "heroLead": "Pekerja membuka pintu masuk atau pintu pagar tempat letak kereta dari telefon, masing-masing dengan kebenaran sendiri. Untuk pelawat, calon temu duga dan pembekal, hantar pautan lebih awal dengan panduan arah dan kebenaran masuk sementara, supaya mereka boleh masuk tanpa menunggu penyambut tetamu membukakan pintu.",
       "highlights": [
         {
           "icon": "users",
@@ -987,7 +987,7 @@ export default {
         {
           "icon": "card-off",
           "title": "Telefon menggantikan pas, kunci dan kod",
-          "text": "Setiap pekerja masuk dengan telefon sendiri, jadi tiada pas yang perlu dikeluarkan, kunci yang perlu disalin atau kod yang perlu ditukar apabila bocor. Kurang peralatan untuk diurus, dan kurang kelemahan keselamatan.",
+          "text": "Setiap pekerja masuk dengan telefon sendiri, jadi tiada pas yang perlu dikeluarkan, kunci yang perlu dibuat pendua atau kod yang perlu ditukar apabila bocor. Kurang peralatan untuk diurus, dan kurang kelemahan keselamatan.",
           "tags": [
             "Masuk dengan telefon"
           ]
@@ -1036,7 +1036,7 @@ export default {
           "answer": "Tidak. Unit kawalan dipasang secara tersembunyi dan disambungkan ke sistem masuk yang sedia ada, tertakluk pada semakan keserasian. Pintu, kunci dan interkom terus digunakan."
         },
         {
-          "question": "Perlukah internet di pintu masuk bangunan?",
+          "question": "Adakah internet diperlukan di pintu masuk bangunan?",
           "answer": "Tidak. Telefon bersambung terus ke unit kawalan melalui Bluetooth, jadi di pintu masuk itu sendiri tidak perlu ada liputan atau internet. Internet hanya diperlukan untuk menerima jemputan dan log masuk ke aplikasi, dan WiFi hanya diperlukan untuk pengurusan dari jauh melalui WIFIGATE Manager."
         },
         {
@@ -1289,7 +1289,7 @@ export default {
         {
           "icon": "calendar-clock",
           "title": "Waktu operasi berubah? Akses pun ikut berubah.",
-          "text": "Dengan acara berjadual, pintu masuk boleh terus terbuka atau tertutup untuk semua orang pada hari dan waktu yang anda tetapkan.",
+          "text": "Dengan acara berjadual, pintu masuk boleh kekal terbuka atau tertutup untuk semua orang pada hari dan waktu yang anda tetapkan.",
           "tags": [
             "Acara berjadual",
             "Mingguan atau sekali sahaja"
@@ -1387,7 +1387,7 @@ export default {
           "text": "Setiap pembukaan disimpan dengan nama pengguna dan masa, jadi sebarang pertanyaan tentang sesuatu kunjungan boleh dijawab daripada sejarah akses."
         }
       ],
-      "paragraph": "Ruang simpanan dan bilik loker biasanya bergantung pada kod yang dikongsi, pad kekunci dan kunci fizikal yang disalin, berpindah tangan dan jarang ditukar. WIFIGATE memindahkan akses ke telefon: setiap penyewa mendapat kebenaran peribadi untuk pintu pagar kompleks, pintu masuk bangunan dan juga unit simpanan atau loker yang dipasang dengan kunci elektrik. Apabila sewaan tamat, kebenaran itu dibatalkan dari aplikasi. Telefon berhubung terus dengan peranti di lokasi, tanpa kad SIM dan tanpa sambungan internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
+      "paragraph": "Ruang simpanan dan bilik loker biasanya bergantung pada kod yang dikongsi, pad kekunci dan kunci fizikal yang dibuat pendua, berpindah tangan dan jarang ditukar. WIFIGATE memindahkan akses ke telefon: setiap penyewa mendapat kebenaran peribadi untuk pintu pagar kompleks, pintu masuk bangunan dan juga unit simpanan atau loker yang dipasang dengan kunci elektrik. Apabila sewaan tamat, kebenaran itu dibatalkan dari aplikasi. Telefon berhubung terus dengan peranti di lokasi, tanpa kad SIM dan tanpa sambungan internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1463,10 +1463,10 @@ export default {
         {
           "icon": "key-off",
           "title": "Tanpa kunci. Tanpa kod untuk ditukar.",
-          "text": "Tiada kunci yang boleh disalin dan tiada kod yang boleh disebarkan. Akses disimpan dalam telefon penyewa dan dipadamkan apabila ia dibatalkan.",
+          "text": "Tiada kunci yang boleh dibuat pendua dan tiada kod yang boleh disebarkan. Akses disimpan dalam telefon penyewa dan dipadamkan apabila ia dibatalkan.",
           "tags": [
             "Tanpa kunci",
-            "Tanpa salinan"
+            "Tanpa pendua"
           ]
         },
         {
@@ -1486,11 +1486,11 @@ export default {
       "faq": [
         {
           "question": "Bagaimanakah cara mengurus akses penyewa di stor sewa tanpa mengedarkan kunci?",
-          "answer": "Beri setiap penyewa kebenaran peribadi di telefon. Pengurus kompleks menghantar jemputan kepada penyewa dari aplikasi WIFIGATE, dan penyewa membuka pintu pagar kompleks, pintu bangunan dan, jika kunci elektrik dipasang, juga unitnya sendiri dari telefon. Tiada kunci yang perlu diedarkan, dikutip atau disalin."
+          "answer": "Beri setiap penyewa kebenaran peribadi di telefon. Pengurus kompleks menghantar jemputan kepada penyewa dari aplikasi WIFIGATE, dan penyewa membuka pintu pagar kompleks, pintu bangunan dan, jika kunci elektrik dipasang, juga unitnya sendiri dari telefon. Tiada kunci yang perlu diedarkan, dikutip atau dibuat pendua."
         },
         {
           "question": "Sistem apakah yang sesuai untuk membuka loker dan stor dari telefon?",
-          "answer": "Sistem yang memberi setiap penyewa kebenaran peribadi dan membolehkan anda membatalkannya pada bila-bila masa. Dengan WIFIGATE, unit kawalan dipasang berdekatan pintu pagar, pintu atau loker, dan penyewa membuka melalui aplikasi yang bersambung terus ke unit kawalan. Untuk membuka loker atau unit simpanan, kunci elektrik perlu dipasang padanya."
+          "answer": "Sistem yang memberi setiap penyewa kebenaran peribadi dan membolehkan anda membatalkannya pada bila-bila masa. Dengan WIFIGATE, unit kawalan dipasang berdekatan dengan pintu pagar, pintu atau loker, dan penyewa membuka melalui aplikasi yang bersambung terus ke unit kawalan. Untuk membuka loker atau unit simpanan, kunci elektrik perlu dipasang padanya."
         },
         {
           "question": "Bolehkah pintu pagar kompleks, pintu bangunan dan loker dibuka dari aplikasi yang sama?",
@@ -1537,7 +1537,7 @@ export default {
         },
         {
           "question": "Adakah akses dari telefon lebih selamat daripada kod atau kunci?",
-          "answer": "Ya. Kod boleh disebarkan dan kunci boleh disalin, sedangkan kebenaran di WIFIGATE adalah peribadi, disulitkan dan hanya disimpan dalam telefon penyewa. Untuk beralih ke telefon lain, jemputan baharu daripada pentadbir diperlukan, dan setiap kebenaran boleh dibatalkan dalam aplikasi. Untuk unit simpanan, penggunaan alat kawalan jauh RF tidak dibenarkan, jadi ia hanya boleh dibuka dari aplikasi, termasuk dengan Auto Open."
+          "answer": "Ya. Kod boleh disebarkan dan kunci boleh dibuat pendua, sedangkan kebenaran di WIFIGATE adalah peribadi, disulitkan dan hanya disimpan dalam telefon penyewa. Untuk beralih ke telefon lain, jemputan baharu daripada pentadbir diperlukan, dan setiap kebenaran boleh dibatalkan dalam aplikasi. Untuk unit simpanan, penggunaan alat kawalan jauh RF tidak dibenarkan, jadi ia hanya boleh dibuka dari aplikasi, termasuk dengan Auto Open."
         }
       ]
     }

@@ -24,7 +24,7 @@ const copy = {
     primaryCta: "Jak to działa",
     secondaryCta: "Porozmawiaj z zespołem",
     proofLabel: "Zalety platformy",
-    proof: ["Pełna prywatność", "Łatwa obsługa", "Wskazówki dojazdu jednym kliknięciem", "Czasowy dostęp dla gości"],
+    proof: ["Pełna prywatność", "Łatwa obsługa", "Wskazówki dojazdu jednym dotknięciem", "Tymczasowy dostęp gości"],
   },
   platform: {
     eyebrow: "Czym jest WIFIGATE?",
@@ -41,11 +41,11 @@ const copy = {
       },
       {
         title: "Szybkie zaproszenie dla gościa",
-        text: "Zaproś gościa jednym kliknięciem. Gość lub kurier dostaje bezpieczne zaproszenie ze wskazówkami dojazdu i wchodzi bez czekania.",
+        text: "Zaproś gościa jednym dotknięciem. Gość lub kurier dostaje bezpieczne zaproszenie ze wskazówkami dojazdu i wchodzi bez czekania.",
       },
       {
         title: "Historia otwarć",
-        text: "Sprawdzaj ostatnie otwarcia: kto otworzył, kiedy i z jakiego urządzenia.",
+        text: "Sprawdzaj ostatnie otwarcia: kto, kiedy i z jakiego urządzenia otworzył wejście.",
       },
       {
         title: "Automatyczne otwieranie",
@@ -57,7 +57,7 @@ const copy = {
       },
       {
         title: "Cyfrowe programowanie pilota",
-        text: "Zaprogramuj pilota prosto z aplikacji, jednym kliknięciem.",
+        text: "Zaprogramuj pilota prosto z aplikacji, jednym dotknięciem.",
       },
       {
         title: "Bezpieczeństwo i prywatność",
@@ -75,7 +75,7 @@ const copy = {
     imageAlt: "Kurier idzie wzdłuż niebieskiej przerywanej linii do wejścia do budynku mieszkalnego, a mieszkaniec trzyma telefon z aplikacją WIFIGATE, która pokazuje ograniczony czasowo dostęp dla gościa.",
     eyebrow: "Dostęp prywatny",
     title: "Budynki i domy prywatne nie są przestrzenią publiczną.",
-    description: "Z WIFIGATE nie musisz udostępniać stałego kodu do domofonu: jednym kliknięciem wysyłasz dostęp ograniczony czasowo wraz ze wskazówkami dojazdu. Tak zmniejszasz liczbę nieuprawnionych wejść i ryzyko kradzieży.",
+    description: "Z WIFIGATE nie musisz udostępniać stałego kodu do domofonu: jednym dotknięciem wysyłasz dostęp ograniczony czasowo wraz ze wskazówkami dojazdu. Tak zmniejszasz liczbę nieuprawnionych wejść i ryzyko kradzieży.",
   },
   solutions: {
     eyebrow: "Do każdego wejścia",
@@ -90,19 +90,19 @@ const copy = {
     audienceLabel: "Dla kogo",
     promise: "Automatyczne zarządzanie dostępem gości przy każdej rezerwacji.",
     text: "Dostęp zaczyna działać przy zameldowaniu i wygasa przy wymeldowaniu.\nBez kart, kluczy, kodów i skrzynek na klucze.",
-    audiences: ["Hotele", "Apartamenty wakacyjne", "Pensjonaty", "Miejsca parkingowe na wynajem", "Magazyny self storage", "Korty do padla", "I wiele więcej…"],
+    audiences: ["Hotele", "Apartamenty wakacyjne", "Pensjonaty", "Miejsca parkingowe na wynajem", "Boksy magazynowe", "Korty do padla", "I nie tylko…"],
     cta: "Poznaj WIFIGATE Host",
     imageAlt: "Goście otwierają telefonem wejście do miejsca noclegu",
     manager: {
       tagline: "Wszystkie Twoje systemy, z dowolnego miejsca na świecie.",
       text: "Wszystkie sterowniki, użytkownicy i uprawnienia Twojej organizacji w jednym panelu w przeglądarce.",
-      audiences: ["Budynki mieszkalne", "Biura", "Obiekty sportowe", "Parkingi", "I wiele więcej…"],
+      audiences: ["Budynki mieszkalne", "Biura", "Obiekty sportowe", "Parkingi", "I nie tylko…"],
       cta: "Poznaj WIFIGATE Manager",
       imageAlt: "Wejście do budynku mieszkalnego, w którym dostępem zarządza WIFIGATE Manager",
     },
   },
   productGuide: {
-    imageAlt: "Przegląd systemu WIFIGATE: urządzenie, aplikacja mobilna i płyta sterująca z zaciskami śrubowymi, USB Type-C i wejściem 12-24 V, Wi-Fi 6, Bluetooth LE i odbiornikiem 433.92MHz, a obok możliwości platformy: zaproszenia dla gości bez limitu, automatyczne API do zaproszeń dla gości, działanie bez karty SIM i routera, stabilność, szybkie zaproszenie dla gościa, historia otwarć, automatyczne otwieranie, do 50 zdarzeń, cyfrowe programowanie pilota, bezpieczeństwo i prywatność oraz brak opłat abonamentowych.",
+    imageAlt: "Przegląd systemu WIFIGATE: urządzenie, aplikacja mobilna i płyta sterująca z zaciskami śrubowymi, USB Type-C i wejściem 12-24 V, WiFi 6, Bluetooth LE i odbiornikiem 433.92MHz, a obok możliwości platformy: zaproszenia dla gości bez limitu, automatyczne API do zaproszeń dla gości, działanie bez karty SIM i routera, stabilność, szybkie zaproszenie dla gościa, historia otwarć, automatyczne otwieranie, do 50 zdarzeń, cyfrowe programowanie pilota, bezpieczeństwo i prywatność oraz brak opłat abonamentowych.",
     eyebrow: "Filmy instruktażowe",
     title: "Proste od pierwszego dnia.",
     subtitle: "Jasne instrukcje: od montażu, przez codzienne korzystanie, po zaawansowane ustawienia.",
@@ -118,7 +118,7 @@ const copy = {
   },
   oneTapInvite: {
     imageAlt: "Niebieska przerywana linia prowadzi z ulicy do pinezki lokalizacji przy wejściu do budynku mieszkalnego.",
-    eyebrow: "Jedno kliknięcie. Wszystko, czego potrzebuje gość.",
+    eyebrow: "Jedno dotknięcie. Wszystko, czego potrzebuje gość.",
     title: "Jedno zaproszenie ze wszystkimi szczegółami.\nKoniec z ciągłym tłumaczeniem, jak dojechać.",
     description: "Z WIFIGATE goście dostają w jednym zaproszeniu wskazówki dojazdu, adres, piętro, numer mieszkania, dodatkowe informacje i ograniczony czasowo dostęp.",
   },

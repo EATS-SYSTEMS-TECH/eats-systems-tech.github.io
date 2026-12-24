@@ -8,12 +8,12 @@ export default {
     "mentionsName": "Shabat",
     "eyebrow": "Eventos programados de WIFIGATE",
     "title": "Reloj de Shabat para portón eléctrico, sin tocar nada en Shabat",
-    "heroLead": "Programa con anticipación en la aplicación cuándo queda abierto el portón, por ejemplo desde antes de que empiece Shabat hasta después de que termine, y el horario se repite por sí solo cada semana. Ya en Shabat, nadie tiene que presionar un control remoto, abrir una aplicación ni tocar un botón.",
+    "heroLead": "Programa con anticipación en la aplicación cuándo queda abierto el portón, por ejemplo desde antes de que empiece Shabat hasta después de que termine, y el horario se repite por sí solo cada semana. Ya en Shabat, nadie tiene que pulsar un control remoto, abrir una aplicación ni tocar un botón.",
     "highlights": [
       {
         "icon": "clock",
         "title": "Lo configuras una vez y funciona cada Shabat",
-        "text": "Marca un evento verde de «Portón abierto» el viernes y el sábado, y se repite por sí solo cada semana. El horario se guarda y se ejecuta en el propio dispositivo del portón, no en el teléfono de nadie."
+        "text": "Marca un evento verde de «Puerta abierta» el viernes y el sábado, y se repite por sí solo cada semana. El horario se guarda y se ejecuta en el propio dispositivo del portón, no en el teléfono de nadie."
       },
       {
         "icon": "calendar",
@@ -34,7 +34,7 @@ export default {
       "title": "Cómo configurar un reloj de Shabat para portón eléctrico",
       "items": [
         "Junto al portón, el administrador del sistema abre en la aplicación la pantalla «Eventos programados» y elige el viernes.",
-        "Elige el verde, «Portón abierto», marca un evento desde la hora de apertura hasta la medianoche (24:00) y guarda.",
+        "Elige el verde, «Puerta abierta», marca un evento desde la hora de apertura hasta la medianoche (24:00) y guarda.",
         "Elige el sábado, otra vez en verde, marca un evento desde las 00:00 hasta después de que termine Shabat y guarda. Los dos eventos se unen a medianoche, así que el portón queda abierto sin interrupción, y ambos se repiten por sí solos cada semana.",
         "Para una festividad, añade dos eventos puntuales, con hasta 90 días de anticipación: en la víspera, desde la hora de apertura hasta la medianoche, y el día de la festividad, desde las 00:00 hasta después de que termine."
       ],
@@ -45,7 +45,7 @@ export default {
       {
         "icon": "calendar-clock",
         "title": "Lo configuras una vez. Funciona cada Shabat.",
-        "text": "Marcas eventos verdes de «Portón abierto» el viernes y el sábado, y el dispositivo del portón los ejecuta por sí solo cada semana.",
+        "text": "Marcas eventos verdes de «Puerta abierta» el viernes y el sábado, y el dispositivo del portón los ejecuta por sí solo cada semana.",
         "tags": [
           "Hasta 50 eventos",
           "Intervalos de 10 minutos"
@@ -98,7 +98,7 @@ export default {
       {
         "icon": "lock",
         "title": "Bloqueas el portón en horarios fijos, por ejemplo de noche",
-        "text": "Un evento rojo de «Portón cerrado» mantiene el portón cerrado durante las horas que definas, y un evento verde lo mantiene abierto.",
+        "text": "Un evento rojo de «Puerta cerrada» mantiene el portón cerrado durante las horas que definas, y un evento verde lo mantiene abierto.",
         "tags": [
           "Evento rojo",
           "Evento verde"
@@ -176,12 +176,12 @@ export default {
     "updatedLabel": "Última actualización: {date}",
     "faqTitle": "Preguntas frecuentes sobre el reloj de Shabat para portón eléctrico",
     "seoTitle": "Reloj de Shabat para portón eléctrico y barrera | WIFIGATE",
-    "seoDescription": "Reloj de Shabat para portón y barrera: fija en la app las horas de Shabat y fiestas y quedan abiertos sin control, teléfono ni botón. Sin SIM ni cuota mensual.",
-    "imageAlt": "Portón eléctrico y barrera de estacionamiento en la entrada de un conjunto residencial antes del atardecer",
+    "seoDescription": "Reloj de Shabat para portón y barrera: fijas en la app las horas de Shabat y fiestas y quedan abiertos sin control, teléfono ni botón. Sin SIM ni cuota mensual.",
+    "imageAlt": "Portón eléctrico y barrera de estacionamiento en la entrada de un complejo residencial antes del atardecer",
     "faq": [
       {
         "question": "¿Hay que tocar el teléfono, el control remoto o un botón en Shabat?",
-        "answer": "No. El horario se guarda y se ejecuta en el dispositivo del portón, así que en Shabat nadie tiene que abrir una aplicación, presionar un control remoto ni tocar un botón. Lo que ocurre si hay un corte de luz se explica más abajo, en una pregunta aparte."
+        "answer": "No. El horario se guarda y se ejecuta en el dispositivo del portón, así que en Shabat nadie tiene que abrir una aplicación, pulsar un control remoto ni tocar un botón. Lo que ocurre si hay un corte de luz se explica más abajo, en una pregunta aparte."
       },
       {
         "question": "¿Está permitido usar un reloj de Shabat para portón eléctrico?",
@@ -205,11 +205,11 @@ export default {
       },
       {
         "question": "¿Se puede abrir el portón desde la aplicación durante un evento programado?",
-        "answer": "No. Durante un evento, las órdenes de apertura desde la aplicación se rechazan y el portón se queda en el estado definido. El botón del técnico, en el dispositivo, anula el evento, por ejemplo en una emergencia. Fuera de los eventos, el portón funciona como siempre."
+        "answer": "No. Durante un evento, los comandos de apertura desde la aplicación se rechazan y el portón se queda en el estado definido. El botón del técnico, en el dispositivo, anula el evento, por ejemplo en una emergencia. Fuera de los eventos, el portón funciona como siempre."
       },
       {
         "question": "¿También se puede bloquear el portón en horarios fijos, por ejemplo de noche?",
-        "answer": "Sí. Un evento rojo de «Portón cerrado» mantiene el portón cerrado durante las horas que definas, y un evento verde lo mantiene abierto. Los eventos no se superponen, así que divides el día en horas de portón abierto y horas de portón cerrado, hasta 50 eventos en total."
+        "answer": "Sí. Un evento rojo de «Puerta cerrada» mantiene el portón cerrado durante las horas que definas, y un evento verde lo mantiene abierto. Los eventos no se superponen, así que divides el día en horas de portón abierto y horas de portón cerrado, hasta 50 eventos en total."
       },
       {
         "question": "¿Se puede instalar en el portón o la barrera que ya tengo?",

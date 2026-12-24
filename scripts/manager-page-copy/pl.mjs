@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pl).
 export default {
   "metaTitle": "Wygodne wejście do wszystkich budynków | WIFIGATE Manager",
-  "metaDescription": "Automatyczne otwieranie dla mieszkańców, zaproszenia zamiast kodu do domofonu, wszystkie budynki w jednym panelu. Dla zarządców i wspólnot. $1.90/mies. za system.",
+  "metaDescription": "Automatyczne otwieranie dla mieszkańców, zaproszenia zamiast kodu do domofonu, jeden panel na wszystkie budynki. Dla zarządców i wspólnot. $1.90/mies. za system.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",

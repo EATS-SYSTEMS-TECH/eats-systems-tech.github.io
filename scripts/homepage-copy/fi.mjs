@@ -41,10 +41,10 @@ const copy = {
       },
       {
         title: "Nopea vieraskutsu",
-        text: "Kutsu vieras yhdellä napautuksella. Vieras tai lähetti saa turvallisen kulkukutsun saapumisohjeineen ja pääsee sisään odottamatta.",
+        text: "Kutsu vieras yhdellä napautuksella. Vieras tai lähetti saa suojatun kutsun saapumisohjeineen ja pääsee sisään odottamatta.",
       },
       {
-        title: "Avaushistoria",
+        title: "Kulkuhistoria",
         text: "Katso viimeisimmät avaukset: kuka avasi, milloin ja millä laitteella.",
       },
       {
@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Turvallisuus ja yksityisyys",
-        text: "Tiedonsiirto laitteen kanssa ja tallennetut tiedot on salattu, joten kiinteistösi kulkuoikeudet ja niitä koskevat tiedot pysyvät yksityisinä.",
+        text: "Yhteys ohjaimeen ja tallennetut tiedot on salattu, joten kulku kiinteistöösi ja sitä koskevat tiedot pysyvät yksityisinä.",
       },
       {
         title: "Ei tilausmaksuja",
-        text: "Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja.",
+        text: "Maksat WIFIGATE-ohjaimesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja.",
       },
     ],
     subscriptionNote: "* Ei koske WIFIGATE For Business -paketteja.",
@@ -90,26 +90,26 @@ const copy = {
     audienceLabel: "Kenelle",
     promise: "Vieraiden kulkuoikeudet hoituvat automaattisesti jokaisessa varauksessa.",
     text: "Kulkuoikeus alkaa sisäänkirjautumisesta ja päättyy uloskirjautumiseen.\nEi kortteja, avaimia, koodeja eikä avainlaatikoita.",
-    audiences: ["Hotellit", "Loma-asunnot", "Majatalot", "Vuokrattavat pysäköintipaikat", "Varastopalvelut", "Padelkentät", "Ja paljon muuta…"],
+    audiences: ["Hotellit", "Loma-asunnot", "Majatalot", "Vuokrattavat pysäköintipaikat", "Vuokravarastot", "Padelkentät", "Ja paljon muuta…"],
     cta: "Tutustu WIFIGATE Hostiin",
     imageAlt: "Vieraat avaavat majoituspaikan oven puhelimella",
     manager: {
       tagline: "Kaikki järjestelmäsi, mistä päin maailmaa tahansa.",
-      text: "Organisaatiosi kaikki ohjaimet, käyttäjät ja käyttöoikeudet yhdessä selaimen hallintapaneelissa.",
+      text: "Organisaatiosi kaikki ohjaimet, käyttäjät ja kulkuoikeudet yhdessä selaimen hallintapaneelissa.",
       audiences: ["Kerrostalot", "Toimistot", "Urheilutilat", "Pysäköintihallit", "Ja paljon muuta…"],
       cta: "Tutustu WIFIGATE Manageriin",
       imageAlt: "Kerrostalon sisäänkäynti, jonka kulkuoikeuksia hallitaan WIFIGATE Manager -palvelulla",
     },
   },
   productGuide: {
-    imageAlt: "WIFIGATE-järjestelmän yleiskuva: laite, mobiilisovellus ja ohjauskortti, jossa on ruuviliittimet, USB Type-C, 12-24V:n tulo, Wi-Fi 6, Bluetooth LE ja 433.92MHz:n vastaanotin. Lisäksi alustan ominaisuudet: rajattomasti vieraskutsuja, automaattinen API vieraskutsuille, toiminta ilman SIM-korttia ja reititintä, vakaus, nopea vieraskutsu, avaushistoria, automaattinen avaus, jopa 50 tapahtumaa, kaukosäätimen digitaalinen ohjelmointi, turvallisuus ja yksityisyys sekä käyttö ilman tilausmaksuja.",
+    imageAlt: "WIFIGATE-järjestelmän yleiskuva: ohjain, mobiilisovellus ja ohjauskortti, jossa on ruuviliittimet, USB Type-C, 12-24V:n tulo, WiFi 6, Bluetooth LE ja 433.92MHz:n vastaanotin. Lisäksi alustan ominaisuudet: rajattomasti vieraskutsuja, automaattinen API vieraskutsuille, toiminta ilman SIM-korttia ja reititintä, vakaus, nopea vieraskutsu, kulkuhistoria, automaattinen avaus, jopa 50 tapahtumaa, kaukosäätimen digitaalinen ohjelmointi, turvallisuus ja yksityisyys sekä käyttö ilman tilausmaksuja.",
     eyebrow: "Ohjevideot",
     title: "Helppoa heti ensimmäisestä päivästä.",
     subtitle: "Selkeät ohjeet asennukseen, päivittäiseen käyttöön ja lisäasetuksiin.",
     items: [
       "Näin pääset alkuun",
       "Yhdistä QR-koodilla",
-      "Katso kulkulokia",
+      "Katso kulkuhistoriaa",
       "Avaa sisäänkäynti",
       "Ohjelmoi RF-kaukosäädin",
       "Määritä kulunhallinnan toimintatilat",
@@ -136,11 +136,11 @@ const copy = {
       },
       {
         question: "Vaatiiko WIFIGATE kuukausitilauksen?",
-        answer: "Ei. Maksat WIFIGATE-laitteesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat kuukausitilauksen.",
+        answer: "Ei. Maksat WIFIGATE-ohjaimesta vain kerran. Ei kuukausimaksuja, uusimismaksuja eikä jatkuvia alustamaksuja. Ainoa poikkeus ovat WIFIGATE For Business -paketit, jotka vaativat kuukausitilauksen.",
       },
       {
-        question: "Voiko WIFIGATElla antaa vieraille tilapäisen kulkuoikeuden?",
-        answer: "Kyllä. Voit lähettää turvallisen kutsun, joka on voimassa vain valitseminasi päivinä ja kellonaikoina. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin paikkoihin, joissa kulkua hallitaan.",
+        question: "Voiko WIFIGATElla antaa vieraille väliaikaisen kulkuoikeuden?",
+        answer: "Kyllä. Voit lähettää suojatun kutsun, joka on voimassa vain valitseminasi päivinä ja kellonaikoina. Se sopii koteihin, toimistoihin, hotelleihin, Airbnb-kohteisiin ja muihin paikkoihin, joissa kulkua hallitaan.",
       },
     ],
   },
@@ -148,7 +148,7 @@ const copy = {
     eyebrow: "Miksi WIFIGATE",
     title: "Kansainvälistä IoT-osaamista\njokaiseen sisäänkäyntiin.",
     description: "Tiimillämme on laaja kokemus IoT-järjestelmien kehittämisestä ja käyttöönotosta ympäri maailmaa. Hyödynnämme tätä osaamista, jotta WIFIGATE olisi turvallinen, luotettava ja helppo asentaa, hallita ja käyttää.",
-    points: ["Ovi", "Portti", "Pysäköintipuomi", "Itsekantava liukuportti", "Sähkömagneettinen lukko", "Sähköinen rullaovi", "Valaistus", "Pumppu"],
+    points: ["Ovi", "Portti", "Pysäköintipuomi", "Itsekantava liukuportti", "Magneettilukko", "Sähköinen rullaovi", "Valaistus", "Pumppu"],
     pointsNote: "Ja paljon muuta sen mukaan, mitä haluat ohjata.",
   },
   contact: {
