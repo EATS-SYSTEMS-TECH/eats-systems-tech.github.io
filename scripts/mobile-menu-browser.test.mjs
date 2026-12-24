@@ -16,14 +16,14 @@ test("mobile navigation closes outside, keeps inside taps and supports keyboard 
   const paths = SITE_LANGUAGES.map(({ code }) => code === "en" ? "/" : `/${code.toLowerCase()}/`);
   for (const prefix of ["/", "/he/", "/ar/"])
     // A hidden page (js/hidden-pages.js) is a redirect without the menu.
-    for (const path of ["electric-gates/", "auto-open/", "wifigate-host/"].filter(path => !isPageHidden(path.slice(0, -1))))
+    for (const path of ["electric-gates/", "auto-open/", "wifigate-host/", "social-media/", "shop/order/"].filter(path => !isPageHidden(path.slice(0, -1))))
       paths.push(prefix + path);
   for (const path of paths) await t.test(path, async () => {
-    await page.goto(origin + path + "index.html", { waitUntil: "load" });
+    await page.goto(origin + path, { waitUntil: "load" });
     const toggle = page.locator(".nav__toggle");
     const menu = page.locator(".nav__links-wrapper");
     await toggle.tap();
-    await assert.doesNotReject(() => page.waitForFunction(() => document.querySelector(".nav__links-wrapper").classList.contains("is-open")));
+    await menu.locator(".nav__shop-link").waitFor({ state: "visible", timeout: 3000 });
     await menu.dispatchEvent("pointerdown", { pointerType: "touch", bubbles: true });
     assert.equal(await toggle.getAttribute("aria-expanded"), "true", "inside touch keeps the menu open");
     // Choose a real page point below the menu, away from links or actions.
@@ -54,19 +54,20 @@ test("open mobile menu stays scrollable to its last row on short landscape phone
       route.request().resourceType() === "media" || new URL(route.request().url()).origin !== origin
         ? route.abort() : route.continue());
     const page = await context.newPage();
-    for (const path of ["/he/", "/"]) await t.test(`${path} at ${width}x${height}`, async () => {
-      await page.goto(origin + path + "index.html", { waitUntil: "load" });
+    for (const path of ["/he/", "/", "/he/social-media/#instagram", "/social-media/#facebook"]) await t.test(`${path} at ${width}x${height}`, async () => {
+      await page.goto(origin + path, { waitUntil: "load" });
       await page.locator(".nav__toggle").tap();
-      await page.waitForFunction(() => document.querySelector(".nav__links-wrapper").classList.contains("is-open"));
+      // The top-level links can fit in landscape. Expand Use Cases to exercise real overflow.
+      await page.locator('[data-nav-group="solutions"] .nav__group-toggle').tap();
       const before = await page.evaluate(() => {
         const menu = document.querySelector(".nav__links-wrapper");
-        return { bottom: menu.getBoundingClientRect().bottom, overflowY: getComputedStyle(menu).overflowY, scrollable: menu.scrollHeight > menu.clientHeight };
+        return { bottom: menu.getBoundingClientRect().bottom, overflowY: getComputedStyle(menu).overflowY, maxScroll: menu.scrollHeight - menu.clientHeight };
       });
       assert.ok(before.bottom <= height + 0.5, "open menu is capped to the viewport");
       assert.equal(before.overflowY, "auto", "open menu scrolls inside itself");
-      assert.equal(before.scrollable, true, "the menu is taller than this viewport, so it must scroll");
+      assert.ok(before.maxScroll > 0, "the expanded menu is taller than this viewport, so it must scroll");
       await page.mouse.move(width / 2, height - 60);
-      await page.mouse.wheel(0, 400);
+      await page.mouse.wheel(0, before.maxScroll);
       await page.waitForFunction(() => { const m = document.querySelector(".nav__links-wrapper"); return Math.ceil(m.scrollTop + m.clientHeight) >= m.scrollHeight; });
       const contact = await page.locator(".topbar-nav .nav__contact-link").boundingBox();
       assert.ok(contact.y >= 68 - 0.5 && contact.y + contact.height <= height + 0.5, "contact button is fully reachable after scrolling the menu");

@@ -519,8 +519,9 @@ async function buildShopPages(homeData) {
     $('.shop-main__content').attr({ lang: content.contentLang, dir: direction }).html(content.main);
     $('.shop-main').attr({ lang: content.contentLang, dir: direction });
     $('head > link[href*="/css/shop.css"]').attr('href', shopStylesheet).after(`\n  <link rel="stylesheet" href="${orderStylesheet}">`);
-    // The catalog script drives product cards and galleries; the order page has neither.
-    $('head > script[src*="/js/shop-page.js"]').replaceWith(`<script type="module" src="${orderScript}"></script>`);
+    // The catalog script also starts navigation. Use the shared initializer on the order page.
+    $('head > script[src*="/js/shop-page.js"]').replaceWith(`<script src="../js/niche-page.js?v=20260708a" defer></script>
+  <script type="module" src="${orderScript}"></script>`);
     setBodyDirection($, locale); rewriteStaticAssets($, locale, key);
     updateFooterStaticUi($, locale, homeData.homepageCopies[locale].footer); updateAccessibilityMarkup($, getBundle(homeData.accessibilityCopy, locale), locale); rewriteFooterLegalLinks($, locale);
     const url = buildPageUrl(locale, key);
