@@ -1264,6 +1264,8 @@ a.shop-app-store:is(:hover, :focus-visible) {
 .shop-specs dt {
   color: #6e767b;
   font-size: 13px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 .shop-specs dd {
   margin: 0;
