@@ -229,6 +229,16 @@ Manager API reads, page loads, identity verification, gate reads/actions and imp
 
 Verification: `node --test scripts/platform-admin-directory-browser.test.mjs` covers Hebrew phone layout, hidden access for non-admin/unverified sessions, counts, pagination, filters and Pay scoping. Optional `WIFIGATE_ADMIN_SCREENSHOT` saves a fixture screenshot (sample data, not production users).
 
+## Social Media dashboard and Threads
+
+The [founder dashboard](dashboard/social-media/index.html) checks server availability before showing the composer. Threads requires independent consent for `@wifigate.io`. Its [callback](dashboard/social-media/threads-callback/index.html) uses a short-lived, same-origin channel to return an authorization code to the tab that requested it. The backend verifies the account. A Meta or Instagram connection alone cannot authorize Threads.
+
+When Threads is available, the composer starts with no accounts selected. Select each destination explicitly and review the accounts before approving. A connected account with publishing disabled supports saving only. Live dispatch and scheduling require every selected destination to be ready. History shows each result separately and offers retry only for a failed destination.
+
+For Threads, choose one JPEG or PNG up to 8 MB or one MP4 up to 1 GB and five minutes. The optional caption supports 500 characters and at most five distinct links. Emoji count by UTF-8 size. The dashboard also respects any tighter limits returned by the service.
+
+To exercise connection, upload, retry and scheduling against local fakes, run `node --test --test-name-pattern="Threads" scripts/social-composer.test.mjs scripts/social-media-browser.test.mjs`.
+
 ## Roles & access (Host, Pay, Manager)
 
 `js/role-guide.js` with `css/role-guide.css` is the single explanation of the WIFIGATE For Business role hierarchy, in English and Hebrew. Personal product access and organization membership are separate. Host and Manager retain their **platform plan** roles: **Admin** (billing-exempt WIFIGATE operator) or **User** (the subscribing customer). Pay **Admin** and **User** provide personal product access; a platform administrator assigns Pay User access without creating a subscription or changing billing. Each product separately assigns an **organization role** per organization: **owner**, **admin**, **staff** or **viewer** (free; membership does not grant personal product access, and billing is never an organization permission).

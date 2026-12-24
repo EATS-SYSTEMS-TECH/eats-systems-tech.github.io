@@ -5,6 +5,7 @@ import { scheduleInstant } from "../js/social-calendar.js";
 import { formatMediaBytes, transferProgress } from "../js/social-transfer.js";
 import { resumeSocialVideo } from "../js/social-resumable.js";
 import { fileSizeIssues } from "../js/social-limits.js";
+import { threadsCaption } from "../js/social-threads-caption.js";
 
 const MiB = 1024 * 1024;
 const image = { name: "preview.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jPF8AAAAASUVORK5CYII=", "base64") };
@@ -243,6 +244,117 @@ test("founder schedules only live destinations, edits by expected timestamp, the
     await page.setViewportSize({width,height:860});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"no overflow at "+width);
   }
+});
+
+const threads = {platform:"threads", account:"@wifigate.io", publishingEnabled:true, mediaTypes:["image/jpeg","image/png","video/mp4"],
+  liveCaptionRequired:false, captionLimit:500, maxVideoSeconds:300, photoLimit:8_000_000, videoLimit:1_000_000_000};
+
+test("Threads caption counts Unicode text, emoji bytes and unique links and respects stricter limits", () => {
+  assert.equal(threadsCaption("",threads).valid,true);
+  assert.equal(threadsCaption("א".repeat(500),threads).count,500);
+  assert.equal(threadsCaption("א".repeat(501),threads).valid,false);
+  assert.equal(threadsCaption("🦋".repeat(125),threads).valid,true);
+  assert.equal(threadsCaption("🦋".repeat(125)+"a",threads).valid,false);
+  assert.equal(threadsCaption("abc",{captionLimit:2}).valid,false);
+  const links = "https://a.test http://b.test www.c.test www.d.test www.e.test www.e.test.";
+  assert.equal(threadsCaption(links,threads).valid,true);
+  assert.equal(threadsCaption(links+" www.f.test",threads).valid,false);
+  for (const [type,limit] of [["image/jpeg",8_000_000],["image/png",8_000_000],["video/mp4",1_000_000_000]]) {
+    assert.deepEqual(fileSizeIssues({type,size:limit},["threads"],availability),[]);
+    assert.deepEqual(fileSizeIssues({type,size:limit+1},["threads"],availability),[{platform:"threads",limit}]);
+  }
+});
+
+test("Threads requires explicit targets, accepts a captionless PNG, retries one account and schedules a five-minute video", async t => {
+  const writes = [];
+  let post;
+  const instagram = {platform:"instagram",account:"@wifigate.io",publishingEnabled:true,mediaTypes:["image/jpeg","video/mp4"],liveCaptionRequired:false};
+  const {page,context} = await fixture(t,{
+    threadsConnectionEnabled:true,postHistoryEnabled:true,schedulingEnabled:true,
+    selectablePlatforms:["threads","facebook","instagram"],
+    delivery:{mode:"live",platforms:["threads","facebook","instagram"]},
+    destinations:[...availability.destinations,threads,instagram],
+  },({req,path,reply}) => {
+    if (path.endsWith("/accounts/threads")) return reply({status:"connected",account:"@wifigate.io",version:1});
+    if (path.endsWith("/schedules")) return reply({items:post?.scheduledAt ? [{...post,status:"scheduled"}] : []});
+    if (req.method()==="GET") return reply(path.endsWith("/posts") ? {items:post ? [post] : [],nextCursor:null} : {post});
+    const data = req.postDataJSON();
+    writes.push({path,data});
+    if (path.endsWith("/posts")) {
+      post = {id:data.uploadId,platforms:data.platforms,caption:data.caption,mediaType:"image/png",mediaSize:image.buffer.length,
+        targets:[{platform:"threads",account:"@wifigate.io",assetId:"910",status:"staged"}]};
+    } else if (path.endsWith("/publish")) {
+      Object.assign(post.targets[0],{status:"failed",deliveryMode:"live",attempt:1});
+    } else if (path.endsWith("/retry")) post.targets[0].status = "published";
+    else if (path.endsWith("/schedule")) {
+      post.scheduledAt = data.scheduledAt;
+      post.scheduleStatus = "scheduled";
+    }
+    return reply({post});
+  });
+  let uploads = 0;
+  await context.route("**/api/v1/social-media/uploads/**", route => {
+    if (route.request().method() === "PUT") uploads++;
+    return route.fallback();
+  });
+  await page.locator("#availability-threads").getByText("Ready to publish").waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  const select = () => page.locator("label:has(input[value=threads])").click();
+  await select();
+  const approve = page.locator("#social-approve");
+  const file = page.locator("#social-file");
+  const caption = page.locator("#social-caption");
+  const instagramToggle = page.locator("label:has(input[value=instagram])");
+  await instagramToggle.click();
+  assert.equal(await caption.evaluate(el => el.required),false);
+  await instagramToggle.click();
+  await file.setInputFiles(image);
+  await page.getByText("Media uploaded.").waitFor();
+  await caption.fill("א".repeat(496)+"🦋");
+  assert.equal(await page.locator("#social-count").innerText(),"500 / 500");
+  assert.equal(await approve.isEnabled(),true);
+  await caption.fill("א".repeat(497)+"🦋");
+  assert.equal(await approve.isDisabled(),true);
+  assert.equal(await caption.getAttribute("aria-invalid"),"true");
+  await select();
+  assert.equal(await page.locator("#social-count").innerText(),"499 / 2,200");
+  await select();
+  assert.equal(await caption.inputValue(),"א".repeat(497)+"🦋");
+  await caption.fill("www.a.t www.b.t www.c.t www.d.t www.e.t www.f.t");
+  assert.equal(await approve.isDisabled(),true);
+  assert.match(await page.locator("#social-caption-warning").innerText(),/five distinct links/);
+  await caption.fill("");
+  await approve.click();
+  const detail = page.locator("[data-history-detail]");
+  await detail.getByRole("button",{name:"Retry"}).click();
+  await detail.getByText(/Published/).waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  assert.deepEqual(writes[0].data.platforms,["threads"]);
+  assert.equal(writes[0].data.caption,"");
+  assert.deepEqual(writes[1].data,{platforms:["threads"],mode:"live"});
+  assert.equal(writes[2].path,"/api/v1/social-media/posts/"+post.id+"/targets/threads/retry");
+  assert.deepEqual(writes[2].data,{mode:"live",attempt:1});
+  await select();
+  const video = async duration => {
+    await file.setInputFiles({name:"fixture.mp4",mimeType:"video/mp4",buffer:Buffer.alloc(100)});
+    await page.locator("#social-preview video").evaluate((el,duration) => {
+      Object.defineProperty(el,"duration",{value:duration});
+      el.dispatchEvent(new Event("loadedmetadata"));
+    },duration);
+  };
+  await video(300.01);
+  assert.match(await page.locator("#social-format-note").innerText(),/300 seconds/);
+  assert.equal(uploads,1);
+  await video(300);
+  await page.getByText("Media uploaded.").waitFor();
+  assert.equal(uploads,2);
+  await page.locator("#social-later").click();
+  await page.locator("#schedule-day").fill("2027-01-05");
+  await page.locator("#schedule-hour").fill("08:15");
+  await page.getByRole("button",{name:"Approve and schedule post"}).click();
+  await page.locator("#social-agenda").getByText(/08:15.*Threads/).waitFor();
+  assert.equal(writes.length,5);
+  assert.deepEqual(writes[4].data,{mode:"live",platforms:["threads"],timeZone:"Asia/Jerusalem",scheduledAt:"2027-01-05T06:15:00.000Z"});
 });
 
 test("LinkedIn is opt-in, gates MP4 size, duration and caption, then publishes and retries only the company Page", async t => {

@@ -301,6 +301,106 @@ test("founder connects both linked Meta assets with a one-use code and can verif
   assert.deepEqual(writes,[["POST",path+"/connect",{version:0,code:"fixture-code"}],["POST",path+"/connect",{version:1,code:"renewed-code"}],["POST",path+"/verify",{version:2}],["DELETE",path,{version:3}]]);
 });
 
+test("Threads has independent consent, rejects wrong profiles and never publishes when only account connection is enabled", async t => {
+  const {origin,browser} = await startSite(t);
+  const {page,context} = await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true,mobile:true});
+  const site = "https://wifigate.io";
+  const redirectUri = site + "/dashboard/social-media/threads-callback/";
+  const scopes = ["threads_basic","threads_content_publish"];
+  const writes = [];
+  const path = "/api/v1/social-media/accounts/threads";
+  let version = 0;
+  const account = "@wifigate.io";
+  await context.route(site + "/**", async route => {
+    const url = new URL(route.request().url());
+    await route.fulfill({response:await context.request.get(origin + url.pathname + url.search)});
+  });
+  await context.route("https://threads.com/**", route => route.fulfill({
+    headers:{"cross-origin-opener-policy":"same-origin"},
+    contentType:"text/html",body:"<title>Mock consent</title>",
+  }));
+  await context.route("**/api/v1/social-media/**", async route => {
+    const req = route.request();
+    const target = new URL(req.url()).pathname;
+    const headers = {"access-control-allow-origin":"*","access-control-allow-methods":"GET, PUT, POST, DELETE, OPTIONS","access-control-allow-headers":"authorization,content-type,x-firebase-appcheck"};
+    if (req.method() === "OPTIONS") return route.fulfill({status:204,headers});
+    if (target.endsWith("/availability")) return route.fulfill({headers,json:{
+      stagingEnabled:true,publishingEnabled:true,metaConnectionEnabled:true,threadsConnectionEnabled:true,mediaTypes:["image/jpeg"],uploadLimit:12582912,captionLimit:2200,
+      selectablePlatforms:["instagram","threads"],delivery:{mode:"live",platforms:["instagram"]},
+      destinations:[{platform:"threads",account,publishingEnabled:false,mediaTypes:["image/jpeg"]},
+        {platform:"instagram",account,publishingEnabled:true,mediaTypes:["image/jpeg"],liveCaptionRequired:false}],
+    }});
+    if (target.endsWith("/accounts/meta")) return route.fulfill({headers,json:{status:"connected",version:1}});
+    if (req.method() === "GET" && target === path) return route.fulfill({headers,json:{account,version,status:"disconnected",clientId:"123456",redirectUri,scopes}});
+    if (req.method() === "PUT") {
+      writes.push(["PUT"]);
+      return route.fulfill({headers,json:{uploadId:target.split("/").at(-1)}});
+    }
+    writes.push([req.method(),target,req.postDataJSON()]);
+    if (target.endsWith("/posts")) return route.fulfill({headers,json:{post:{status:"staged"}}});
+    const wrong = req.postDataJSON().code === "wrong-profile";
+    return route.fulfill({headers,json:{version:++version,account:wrong ? "@other" : account,status:req.method()==="DELETE"?"disconnected":"connected"}});
+  });
+  await page.goto(site + "/dashboard/social-media/?lang=he");
+  const connect = page.getByRole("button",{name:"חיבור עם Threads"});
+  await connect.waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),0);
+  await page.locator("label:has(input[value=threads])").click();
+  await page.locator("#social-file").setInputFiles({name:"preview.jpg",mimeType:"image/jpeg",buffer:Buffer.from([255,216,255,217])});
+  assert.equal(await page.locator("#social-approve").isDisabled(),true);
+  assert.equal(await page.locator("#availability-threads").getAttribute("data-state"),"staged");
+  const states = new Set();
+  async function consent() {
+    const opened = context.waitForEvent("page");
+    await connect.click();
+    const popup = await opened;
+    await popup.waitForURL("https://threads.com/oauth/authorize?*");
+    const params = new URL(popup.url()).searchParams;
+    assert.equal(params.get("response_type"),"code");
+    assert.equal(params.get("redirect_uri"),redirectUri);
+    assert.equal(params.get("client_id"),"123456");
+    assert.equal(params.get("scope"),scopes.join(","));
+    assert.equal(await popup.evaluate(() => window.opener),null);
+    const state = params.get("state");
+    assert.match(state,/^[a-f0-9-]{36}$/);
+    assert.equal(states.has(state),false);
+    states.add(state);
+    return {state,popup};
+  }
+  const invalid = await consent();
+  await invalid.popup.goto(redirectUri+"?state=bad&code=wrong#_");
+  assert.equal(invalid.popup.url(),redirectUri);
+  await invalid.popup.goto(redirectUri+"?state=00000000-0000-4000-8000-000000000000&code=wrong",{waitUntil:"commit"});
+  await page.getByRole("button",{name:"ביטול החיבור"}).click();
+  for (const suffix of ["&error=access_denied","&code=a&code=b"]) {
+    const denied = await consent();
+    await denied.popup.goto(redirectUri+"?state="+denied.state+suffix,{waitUntil:"commit"});
+    await connect.waitFor();
+  }
+  assert.deepEqual(writes,[]);
+  const wrong = await consent();
+  await wrong.popup.goto(redirectUri+"?state="+wrong.state+"&code=wrong-profile",{waitUntil:"commit"});
+  await page.getByText(/לא ניתן לאמת את חשבון Threads/).waitFor();
+  assert.equal(await page.locator("#social-approve").isDisabled(),true);
+  await page.locator("#social-threads-connection button").click();
+  const accepted = await consent();
+  await accepted.popup.goto(redirectUri+"?state="+accepted.state+"&code=example-code#_",{waitUntil:"commit"});
+  await page.getByText(/הפרסום ב־Threads כבוי/).first().waitFor();
+  await page.getByText("המדיה הועלתה.").waitFor();
+  assert.equal(await page.locator("#social-platforms input:checked").count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.getByRole("button",{name:"בדיקת חיבור Threads"}).click();
+  await page.getByRole("button",{name:"אישור ושמירת הפוסט"}).click();
+  await page.getByText(/הפוסט אושר ונשמר/).waitFor();
+  await page.getByRole("button",{name:"ניתוק Threads מהדשבורד"}).click();
+  await connect.waitFor();
+  assert.deepEqual(writes.slice(0,4),[["POST",path+"/connect",{code:"wrong-profile",version:0}],["POST",path+"/connect",{code:"example-code",version:1}],["PUT"],["POST",path+"/verify",{version:2}]]);
+  assert.equal(writes[4][1],"/api/v1/social-media/posts");
+  assert.deepEqual(writes[4][2].platforms,["threads"]);
+  assert.deepEqual(writes[5],["DELETE",path,{version:3}]);
+  assert.equal(writes.length,6);
+});
+
 test("LinkedIn Page consent is versioned, scoped to the organization and never selects or dispatches a post", async t => {
   const {origin,browser} = await startSite(t);
   const {page,context} = await scenario(browser,{admin:true,platformRole:"admin",enrolled:true,verified:true,mobile:true});

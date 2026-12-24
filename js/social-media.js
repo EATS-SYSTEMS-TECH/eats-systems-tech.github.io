@@ -1,7 +1,7 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
-import { mountSocialCalendar } from "./social-calendar.js?v=20261224linkedin1";
+import { mountSocialCalendar } from "./social-calendar.js?v=20261224threads1";
 import { effectiveLimit, fileSizeIssues, mountSizeDialog } from "./social-limits.js?v=20261224limits1";
-import { mountSocialHistory } from "./social-history.js?v=20261224linkedin1";
+import { mountSocialHistory } from "./social-history.js?v=20261224threads1";
 import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
 import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
@@ -15,6 +15,8 @@ import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
 import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
 import { mountLinkedInConnection } from "./social-linkedin.js?v=20261224linkedin1";
+import { mountThreadsConnection, threadsDestination, threadsVideoSeconds } from "./social-threads.js?v=20261224threads1";
+import { threadsCaption } from "./social-threads-caption.js?v=20261224threads1";
 
 const language = pageLanguage();
 const hebrew = language === "he";
@@ -44,6 +46,8 @@ let youtubeStatus;
 let metaConnection;
 let linkedinStatus;
 let disposeLinkedIn;
+let threadsStatus;
+let disposeThreads;
 let untouched = true;
 const videoOptions = byId("social-video-options");
 const videoTitle = byId("social-video-title");
@@ -111,11 +115,17 @@ function linkedInAvailable() {
     access.destinations?.some(d => d.platform === "linkedin" && d.account === "WIFIGATE" && d.mediaTypes?.includes("video/mp4"));
 }
 
+function threadsAvailable() {
+  return access?.threadsConnectionEnabled === true && access.selectablePlatforms?.includes("threads") &&
+    Boolean(threadsDestination(access.destinations));
+}
+
 function showDestinationReadiness(platforms, simulation) {
   for (const option of channelTiles) {
     const platform = option.value;
     const label = byId("availability-" + platform);
-    const connection = platform === "youtube" ? youtubeStatus : platform === "linkedin" ? linkedinStatus : metaConnection?.status;
+    const connection = platform === "youtube" ? youtubeStatus : platform === "linkedin" ? linkedinStatus
+      : platform === "threads" ? threadsStatus : metaConnection?.status;
     const pending = platform === "tiktok" && !simulation;
     const available = !option.disabled && canSendLive([platform]);
     const needsConsent = connection === "needs_reconnect" || connection === "disconnected" ||
@@ -144,6 +154,13 @@ function showDestinationReadiness(platforms, simulation) {
     else if (platform === "youtube") reason = destination?.connectionAvailable || access?.youtubeConnectionEnabled
       ? copy("מצב הרשאת הבעלים מופיע בחיבור הערוץ. הפרסום כבוי.", "See the channel connection for owner consent status. Publishing is off.")
       : copy("חיבור הבעלים לדשבורד טרם הופעל. אפשר להכין סרטון MP4.", "Owner connection is not enabled in this dashboard. You can stage an MP4.");
+    else if (platform === "threads") reason = threadsStatus !== "connected"
+      ? copy("אשרו בנפרד את חשבון @wifigate.io בחיבור Threads.", "Authorize @wifigate.io in the separate Threads connection panel.")
+      : canSendLive(["threads"])
+        ? copy("תמונת JPEG או PNG עד ", "JPEG or PNG up to ") + formatMediaBytes(effectiveLimit(platform,"photoLimit",destination),language) +
+          copy(" או סרטון MP4 עד ", " or an MP4 up to ") + threadsVideoSeconds(destination) +
+          copy(" שניות. אפשר להוסיף עד חמישה קישורים.", " seconds. You can include up to five links.")
+        : copy("החשבון מחובר. הפרסום ב־Threads כבוי.", "The account is connected. Threads publishing is off.");
     else if (platform === "linkedin") reason = linkedinStatus !== "connected"
       ? copy("חברו את עמוד החברה WIFIGATE כדי לפרסם סרטון MP4 עם טקסט.", "Connect the WIFIGATE company Page to publish an MP4 with post text.")
       : destination?.publishingEnabled
@@ -188,14 +205,19 @@ function canSendLive(platforms) {
     if (!access.destinations?.some(d => d.platform === platform && d.publishingEnabled)) return false;
     if (platform === "youtube") return youtubeStatus === "connected";
     if (platform === "linkedin") return linkedInAvailable() && linkedinStatus === "connected";
+    if (platform === "threads") return threadsAvailable() && threadsStatus === "connected" &&
+      threadsDestination(access.destinations).publishingEnabled === true;
     if (metaConnection?.status !== "connected") return false;
     return platform === "instagram" || (platform === "facebook" && metaConnection.facebookPublishingReady === true);
   });
 }
 
 function requiresLiveCaption(platforms) {
-  return platforms.some(platform => platform === "linkedin" ||
-    access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired !== false);
+  return platforms.some(platform => {
+    const required = access?.destinations?.find(destination => destination.platform === platform)?.liveCaptionRequired;
+    if (platform === "threads" || (platform === "instagram" && platforms.includes("threads"))) return required === true;
+    return platform === "linkedin" || required !== false;
+  });
 }
 
 // Use the same destination rules for the local preview and the approval gate.
@@ -230,6 +252,34 @@ function linkedInVideoIssue(platforms) {
   return "";
 }
 
+function threadsMediaIssue(platforms) {
+  if (!selection || !platforms.includes("threads")) return "";
+  if (threadsStatus !== "connected") return copy("כדי לאשר פוסט ל־Threads, חברו את @wifigate.io בחלונית החיבורים.", "Connect @wifigate.io in the Threads panel before approving this post.");
+  const destination = threadsDestination(access.destinations);
+  if (!destination?.mediaTypes.includes(selection.type)) return copy("סוג הקובץ אינו זמין ל־Threads.", "This file type is unavailable for Threads.");
+  if (selection.type !== "video/mp4") return "";
+  const duration = byId("social-preview").querySelector("video")?.duration;
+  if (!Number.isFinite(duration) || duration <= 0) return copy("יש לאמת את אורך הסרטון ל־Threads. אם התצוגה אינה זמינה, בחרו סרטון MP4 אחר.", "Threads requires a duration check. If preview is unavailable, choose another MP4.");
+  const max = threadsVideoSeconds(destination);
+  return duration <= max ? "" : copy("אורך הסרטון ל־Threads מוגבל ל־", "Threads video limit is ") + max + copy(" שניות.", " seconds.");
+}
+
+function updateCaption(platforms) {
+  const counter = byId("social-count");
+  const warning = byId("social-caption-warning");
+  const details = platforms.includes("threads") ? threadsCaption(caption.value, threadsDestination(access.destinations)) : undefined;
+  const limit = Math.min(details?.limit ?? Infinity, access?.captionLimit ?? 2200);
+  const over = details?.valid === false || (details?.count ?? 0) > limit;
+  counter.textContent = (details?.count ?? caption.value.length) + " / " + limit.toLocaleString("en-US");
+  counter.toggleAttribute("data-over", over);
+  caption.setAttribute("aria-invalid", String(over));
+  warning.hidden = !over;
+  warning.textContent = over ? (details.links > 5
+    ? copy("אפשר לפרסם ב־Threads עד חמישה קישורים שונים.", "Threads allows up to five distinct links.")
+    : copy("קצרו את הטקסט ל־Threads. אימוג׳י נספר לפי גודלו בבתים.", "Shorten the Threads caption. Emoji count by their UTF-8 size.")) : "";
+  return over;
+}
+
 function updateForm(refreshAccounts = true) {
   input.disabled = sending;
   caption.disabled = sending;
@@ -237,8 +287,8 @@ function updateForm(refreshAccounts = true) {
   remove.disabled = sending;
   platformField.disabled = sending;
   chooseInitialDestinations();
-  byId("social-count").textContent = caption.value.length + " / " + (access?.captionLimit ?? 2200).toLocaleString("en-US");
   const platforms = platformField.hidden ? [] : selectedPlatforms();
+  const captionInvalid = updateCaption(platforms);
   const simulation = access?.delivery?.mode === "simulation";
   if (refreshAccounts) showDestinationReadiness(platforms, simulation);
   if (access?.delivery?.mode === "live") {
@@ -248,7 +298,9 @@ function updateForm(refreshAccounts = true) {
     byId("social-mode").textContent = live ? (youtubeOnly ? copy("האישור יעלה את הסרטון לערוץ המוצג בחשיפה שתבחרו.", "Approval uploads the video to the channel shown at the visibility you select.") : copy("האישור ישלח את המדיה לחשבונות שנבחרו. התוצאה תופיע בנפרד לכל חשבון.", "Approval sends the media to the selected accounts. Each account has its own delivery result."))
       : copy("הבחירה הנוכחית זמינה להכנה. האישור ישמור את הפוסט.", "This selection is available for staging. Approval saves the post.");
   }
-  caption.required = platforms.includes("linkedin") || (canSendLive(platforms) ? requiresLiveCaption(platforms) : access?.captionRequired !== false);
+  const threadsWithOptionalInstagram = platforms.includes("threads") && platforms.every(name => name === "threads" || name === "instagram");
+  caption.required = platforms.includes("linkedin") ||
+    (canSendLive(platforms) || threadsWithOptionalInstagram ? requiresLiveCaption(platforms) : access?.captionRequired !== false);
   byId("social-caption-label").textContent = caption.required ? copy("טקסט לפרסום", "Post text") : copy("טקסט לפרסום (רשות)", "Post text (optional)");
   const videoOnly = platforms.filter(p => {
     if (p === "linkedin") return true;
@@ -259,8 +311,8 @@ function updateForm(refreshAccounts = true) {
   const igIncompatible = Boolean(ig?.mediaTypes && selection && !ig.mediaTypes.includes(selection.type));
   const sizeIssues = fileSizeIssues(selection, platforms, access);
   const restricted = videoRestrictions(platforms);
-  const linkedinIssue = linkedInVideoIssue(platforms);
-  const incompatible = sizeIssues.length || restricted.length || igIncompatible || linkedinIssue || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
+  const mediaIssue = linkedInVideoIssue(platforms) || threadsMediaIssue(platforms);
+  const incompatible = sizeIssues.length || restricted.length || igIncompatible || mediaIssue || Boolean(selection && videoOnly.length && selection.type !== "video/mp4");
   videoOptions.hidden = !(access?.postHistoryEnabled && platforms.includes("youtube") && selection?.type === "video/mp4");
   videoOptions.disabled = sending;
   videoTitle.required = !videoOptions.hidden;
@@ -278,7 +330,7 @@ function updateForm(refreshAccounts = true) {
     formatNote.textContent = copy("נדרש סרטון MP4 עם טקסט לפרסום ב־", "An MP4 with post text is required for ") +
       videoOnly.map(name => byId("channel-" + name).textContent).join(", ") + ".";
   }
-  if (linkedinIssue) formatNote.textContent = linkedinIssue;
+  if (mediaIssue) formatNote.textContent = mediaIssue;
   if (restricted.length) {
     const names = restricted.map(target => byId("channel-" + target.platform).textContent);
     formatNote.textContent = copy("הסרטון אינו מתאים ליעדים הבאים. ", "Video incompatible with ") + names.join(", ") + ".";
@@ -288,14 +340,14 @@ function updateForm(refreshAccounts = true) {
       " · " + formatMediaBytes(issue.limit, language));
     formatNote.textContent = copy("גודל הקובץ חורג מהמגבלה של ", "The file exceeds the limit for ") + limits.join(", ") + ".";
   }
-  if (selection?.pendingFile) {
+  if (selection?.pendingFile && (!platforms.includes("threads") || threadsStatus === "connected")) {
     formatNote.hidden = false;
     formatNote.append(" ", copy(
       "הקובץ נשאר במכשיר. ההעלאה תתחיל אוטומטית כשתבחרו רק יעדים מתאימים.",
       "The file is still on your device. Upload starts automatically once you select only compatible destinations.",
     ));
   }
-  approve.disabled = sending || incompatible || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
+  approve.disabled = sending || incompatible || captionInvalid || (!videoOptions.hidden && (!videoTitle.value.trim() || /[<>]/.test(videoTitle.value))) || !selection?.uploaded || (caption.required && !caption.value.trim()) ||
     (!platformField.hidden && platforms.length === 0);
   const when = calendar?.sync(canSendLive(platforms), sending);
   if (when === null) approve.disabled = true;
@@ -341,7 +393,7 @@ function selectFile(files) {
   }
   selection = { id: crypto.randomUUID(), name: file.name, type: file.type, size: file.size, uploaded: false, controller: new AbortController() };
   preview.show(file);
-  if (large || issues.length || selectedPlatforms().includes("linkedin")) {
+  if (large || issues.length || selectedPlatforms().some(name => ["linkedin","threads"].includes(name))) {
     selection.pendingFile = file;
     checkDestinations();
   } else void uploadSelection(selection, file, false);
@@ -364,7 +416,7 @@ function checkDestinations(event) {
     const formats = access.destinations?.find(target => target.platform === platform)?.mediaTypes;
     return formats ? formats.includes(file.type) : file.type === "video/mp4" || !["youtube","tiktok"].includes(platform);
   });
-  if (file && (platformField.hidden || platforms.length) && acceptsFormat && !linkedInVideoIssue(platforms)) {
+  if (file && (platformField.hidden || platforms.length) && acceptsFormat && !linkedInVideoIssue(platforms) && !threadsMediaIssue(platforms)) {
     // Consume once. A second checkbox change must not create another session.
     delete selection.pendingFile;
     void uploadSelection(selection, file, file.size > (access.directUploadThreshold ?? access.uploadLimit));
@@ -417,7 +469,7 @@ caption.addEventListener("input", () => updateForm(false));
 videoTitle.addEventListener("input", () => updateForm(false));
 platformField.addEventListener("change", checkDestinations);
 byId("social-preview").addEventListener("loadedmetadata", event => {
-  if (selectedPlatforms().includes("linkedin")) checkDestinations(event);
+  if (selectedPlatforms().some(name => ["linkedin","threads"].includes(name))) checkDestinations(event);
 }, true);
 remove.addEventListener("click", () => {
   if (sending) return;
@@ -502,9 +554,17 @@ form.addEventListener("submit", async (event) => {
     status.textContent = message;
   } catch (error) {
     if (selection !== current) return;
-    status.textContent = error.status === 409
+    const threadsError = {
+      SOCIAL_MEDIA_THREADS_VIDEO_LIMIT: copy("בחרו סרטון MP4 עד 1GB ובאורך עד חמש דקות ל־Threads.", "Choose an MP4 up to 1 GB and five minutes for Threads."),
+      SOCIAL_MEDIA_THREADS_PHOTO_LIMIT: copy("בחרו תמונת JPEG או PNG עד 8MB ל־Threads.", "Choose a JPEG or PNG up to 8 MB for Threads."),
+      SOCIAL_MEDIA_THREADS_CAPTION_LIMIT: copy("קצרו את הטקסט ל־Threads לעד 500 תווים וחמישה קישורים.", "Shorten the Threads caption to 500 characters and five links."),
+      SOCIAL_MEDIA_THREADS_ACCOUNT_REQUIRED: copy("חברו את החשבון @wifigate.io ב־Threads לפני אישור הפוסט.", "Connect @wifigate.io on Threads before approval."),
+      THREADS_CONSENT_REQUIRED: copy("חדשו את ההרשאה לחשבון Threads.", "Renew Threads authorization."),
+      THREADS_WRONG_ACCOUNT: copy("בחרו את החשבון @wifigate.io ב־Threads.", "Choose the @wifigate.io account on Threads."),
+    }[error.code];
+    status.textContent = threadsError || (error.status === 409
       ? copy("הקובץ כבר אושר עם טקסט או פלטפורמות אחרים.", "This upload was already approved with different text or platforms.")
-      : copy("לא ניתן לאשר כעת. אפשר לנסות שוב.", "Approval failed. You can try again.");
+      : copy("לא ניתן לאשר כעת. אפשר לנסות שוב.", "Approval failed. You can try again."));
   } finally {
     if (ticket === generation) {
       sending = false;
@@ -544,6 +604,9 @@ initializeSiteAuth(async (identity) => {
   disposeLinkedIn?.();
   disposeLinkedIn = undefined;
   linkedinStatus = undefined;
+  disposeThreads?.();
+  disposeThreads = undefined;
+  threadsStatus = undefined;
   historyView?.dispose();
   historyView = undefined;
   byId("social-youtube-connection").replaceChildren();
@@ -590,7 +653,19 @@ initializeSiteAuth(async (identity) => {
         if (ticket === generation) { linkedinStatus = state; updateForm(); }
       });
     }
-    document.querySelector(".social-connections").hidden = !(result.metaConnectionEnabled || result.youtubeConnectionEnabled || disposeLinkedIn);
+    if (result.threadsConnectionEnabled === true) {
+      const publishing = threadsAvailable() && result.delivery?.mode === "live" && result.delivery.platforms.includes("threads") &&
+        threadsDestination(result.destinations).publishingEnabled === true;
+      disposeThreads = mountThreadsConnection(byId("social-threads-connection"), user, copy, publishing, state => {
+        if (ticket !== generation) return;
+        threadsStatus = state;
+        const platforms = selectedPlatforms();
+        if (state === "connected" && platforms.includes("threads") && selection?.pendingFile &&
+            !fileSizeIssues(selection, platforms, access).length) checkDestinations();
+        else updateForm();
+      });
+    }
+    document.querySelector(".social-connections").hidden = !(result.metaConnectionEnabled || result.youtubeConnectionEnabled || disposeLinkedIn || disposeThreads);
     if (result.schedulingEnabled === true && result.delivery?.mode === "live" && Array.isArray(result.selectablePlatforms)) {
       calendar = mountSocialCalendar(user, language, copy, updateForm, () => historyView?.refresh());
     }
@@ -599,13 +674,14 @@ initializeSiteAuth(async (identity) => {
     });
     // Older servers accept only media and text. Reveal the picker once the server can save it.
     platformField.hidden = !Array.isArray(access.selectablePlatforms);
+    const explicitSelection = linkedInAvailable() || result.threadsConnectionEnabled === true;
     for (const option of channelTiles) {
       option.disabled = !platformInputs.includes(option) || !access.selectablePlatforms?.includes(option.value) ||
         (option.value === "linkedin" && !linkedInAvailable()) ||
+        (option.value === "threads" && (!threadsAvailable() || simulation)) ||
         (simulation ? !result.delivery.platforms.includes(option.value) : option.value === "tiktok");
-      // When the company Page is configured, every network is opt-in. A
-      // LinkedIn-only approval must not inherit a previous Meta selection.
-      option.defaultChecked = !option.disabled && !linkedInAvailable() && !["tiktok", "linkedin"].includes(option.value);
+      // Newly connected networks must never inherit a prior Meta selection.
+      option.defaultChecked = !option.disabled && !explicitSelection && !["tiktok", "linkedin", "threads"].includes(option.value);
       option.checked = option.defaultChecked;
     }
     input.accept = access.mediaTypes.join(",");

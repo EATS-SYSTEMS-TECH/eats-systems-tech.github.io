@@ -15,10 +15,11 @@ export function socialMediaAvailability(user: FirebaseUser) {
     captionRequired?: false;
     mediaTypes: string[];
     selectablePlatforms?: string[];
-    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; photoLimit?: number; videoLimit?: number; privacy?: YoutubeDetails["privacy"][]}[];
+    destinations?: {platform: string; account: string; connectionAvailable: boolean; mediaTypes: string[]; publishingEnabled: boolean; liveCaptionRequired?: boolean; captionLimit?: number; photoLimit?: number; videoLimit?: number; maxVideoSeconds?: number; privacy?: YoutubeDetails["privacy"][]}[];
     youtubeConnectionEnabled?: boolean;
     metaConnectionEnabled?: boolean;
     linkedinConnectionEnabled?: boolean;
+    threadsConnectionEnabled?: boolean;
     schedulingEnabled?: boolean;
     postHistoryEnabled?: boolean;
     delivery?: {mode: DeliveryMode; platforms: string[]};
@@ -71,6 +72,22 @@ export function getLinkedInConnection(user: FirebaseUser) {
 export function changeLinkedInConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
   return authenticatedRequest<LinkedInConnection>(profileApi, user, {
     url: action === "disconnect" ? linkedinAccountPath : linkedinAccountPath + "/" + action,
+    method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
+  });
+}
+
+export type ThreadsConnection = Omit<LinkedInConnection, "account"> & {account: "@wifigate.io"};
+const threadsAccountPath = "/api/v1/social-media/accounts/threads";
+
+export function getThreadsConnection(user: FirebaseUser) {
+  return authenticatedRequest<ThreadsConnection & {clientId: string; redirectUri: string; scopes: string[]}>(profileApi, user, {
+    method: "GET", url: threadsAccountPath,
+  });
+}
+
+export function changeThreadsConnection(user: FirebaseUser, action: "connect" | "verify" | "disconnect", version: number, code?: string) {
+  return authenticatedRequest<ThreadsConnection>(profileApi, user, {
+    url: action === "disconnect" ? threadsAccountPath : threadsAccountPath + "/" + action,
     method: action === "disconnect" ? "DELETE" : "POST", data: {version, ...(code ? {code} : {})},
   });
 }
