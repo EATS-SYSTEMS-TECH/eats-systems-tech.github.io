@@ -48,15 +48,32 @@ test("Pay maintains compact role icons and limits staff controls in both layouts
           systemIds: ["north"],
           organization: org,
           permissions: { canConfigure: role === "owner" },
-          capabilities: { paymentModes: ["single-entry"] },
+          capabilities: { paymentModes: ["single-entry", "metered"] },
           config: {
             displayName: "North",
             accessMode: "single-entry",
             currency: "ILS",
             priceMinor: 1500,
             validityMin: 15,
+            installationConfirmed: false,
+            exitGraceMin: 15,
+            capacity: null,
+            supportPhone: "",
           },
           paymentActivity: [
+            {
+              id: "d".repeat(64),
+              number: "WGT-8KY2-4CVR",
+              accessMode: "metered",
+              entryAt: new Date().toISOString(),
+              status: "inside",
+              paymentMode: "mock",
+              priceMinor: 0,
+              currency: "ILS",
+              chargedMinor: 0,
+              verifiedAt: new Date().toISOString(),
+              validUntil: new Date(Date.now() + 60000).toISOString(),
+            },
             {
               id: "b".repeat(64),
               number: "WGT-3KY2-4CVR",
@@ -70,14 +87,27 @@ test("Pay maintains compact role icons and limits staff controls in both layouts
             },
           ],
         };
-        const api = async (url) => ({
-          paymentsEnabled: false,
-          ...(url.endsWith("/me")
-            ? { role: "user", personalRole: "user", user, organizations: [org] }
-            : url.endsWith(system.id)
-              ? { system }
-              : { items: [system] }),
-        });
+        const api = async (url, method, body) =>
+          url.endsWith("/close") &&
+          method === "POST" &&
+          body.reason === "verified"
+            ? {
+                ticket: { ...system.paymentActivity[0], status: "closed" },
+                paymentsEnabled: false,
+              }
+            : {
+                paymentsEnabled: false,
+                ...(url.endsWith("/me")
+                  ? {
+                      role: "user",
+                      personalRole: "user",
+                      user,
+                      organizations: [org],
+                    }
+                  : url.endsWith(system.id)
+                    ? { system }
+                    : { items: [system] }),
+              };
         await createPayDashboard({
           root: document.querySelector("main"),
           user,
@@ -104,8 +134,26 @@ test("Pay maintains compact role icons and limits staff controls in both layouts
     );
     assert.equal(
       await page.locator(".pay-ledger-row button").count(),
-      role === "owner" ? 1 : 0,
+      role === "owner" ? 2 : 0,
     );
+    if (role === "owner") {
+      await page.locator(".pay-ledger-row button").first().click();
+      await page.locator("dialog textarea").fill("verified");
+      await page.locator("dialog button[type=submit]").click();
+      await page.locator(".pay-state[data-state=closed]").waitFor();
+      await page.locator("[data-pay-tab=settings]").click();
+      await page.locator("select[name=accessMode]").selectOption("metered");
+      const installation = page.locator("input[name=installationConfirmed]");
+      assert.ok(await installation.isVisible());
+      assert.equal(await installation.isChecked(), false);
+      await installation.check();
+      await page.locator("input[name=supportPhone]").fill("+15555550102");
+      assert.ok(
+        await page
+          .locator("input[name=supportPhone]")
+          .evaluate((input) => input.checkValidity()),
+      );
+    }
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

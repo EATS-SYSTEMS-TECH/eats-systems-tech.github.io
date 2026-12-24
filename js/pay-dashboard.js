@@ -418,6 +418,8 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     return mode === "metered" ? t("לפי זמן שהייה", "Pay on exit") : mode === "timed" ? t("גישה לזמן מוגדר", "Timed access") : t("כניסה אחת", "Single entry");
   }
   const statusNames = {
+    closed: t("נסגרה על ידי הצוות", "Closed by staff"), entering: t("ממתין לבקר", "Awaiting gate"), entry_failed: t("כניסה לא אושרה", "Entry declined"),
+    inside: t("בשהייה", "Inside"), unpaid: t("יתרה לתשלום", "Balance due"), paid: t("שולם", "Paid"), exited: t("יצא", "Exited"), used: t("נוצל", "Used"),
     payment_verified: t("בתוקף", "Valid"), expired: t("פג תוקף", "Expired"), refunded: t("זוכה", "Refunded")
   };
   const statusOf = row => row.status === "payment_verified" && Date.parse(row.validUntil) <= Date.now() ? "expired" : row.status;
@@ -444,16 +446,17 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     return line;
   }
   function showRefund(row) {
-    if (busy || !selected.organization || !selected.permissions.canConfigure || statusOf(row) !== "payment_verified") return;
+    const closeStay = row.accessMode === "metered" && ["entering", "inside", "paid", "unpaid"].includes(row.status);
+    if (busy || !selected.organization || !selected.permissions.canConfigure || (!closeStay && (row.pending || row.lastOpenedAt || statusOf(row) !== "payment_verified"))) return;
     cancelDialog();
     lastFocus = document.activeElement;
     const guard = generation;
     const dialog = el("dialog", undefined, "manager-confirm-dialog pay-dialog");
     dialog.dir = language === "he" ? "rtl" : "ltr";
-    const title = el("h2", t("זיכוי כרטיס", "Refund ticket"));
+    const title = el("h2", closeStay ? t("סגירת שהייה וויתור על היתרה", "Close stay and waive balance") : t("זיכוי כרטיס", "Refund ticket"));
     title.id = "pay-refund-title";
     dialog.setAttribute("aria-labelledby", title.id);
-    const label = el("label", t("סיבת הזיכוי", "Refund reason"));
+    const label = el("label", closeStay ? t("סיבת הסגירה לאחר בדיקת היציאה", "Reason for closure after checking the exit") : t("סיבת הזיכוי", "Refund reason"));
     const form = el("form", undefined, "manager-form pay-refund-form");
     const reason = el("textarea");
     reason.maxLength = 120; reason.minLength = 2; reason.required = true; reason.rows = 3;
@@ -461,7 +464,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const alert = el("p"); alert.setAttribute("role", "alert");
     const controls = el("div", undefined, "manager-confirm-actions");
     const cancel = button(t("ביטול", "Cancel"), cancelDialog);
-    const confirm = el("button", t("אישור זיכוי", "Confirm refund"), "manager-button pay-button primary");
+    const confirm = el("button", closeStay ? t("אישור סגירה", "Confirm closure") : t("אישור זיכוי", "Confirm refund"), "manager-button pay-button primary");
     confirm.type = "submit"; controls.append(cancel, confirm);
     form.append(label, alert, controls);
     let attempt;
@@ -469,16 +472,16 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       event.preventDefault();
       if (busy) return;
       const value = reason.value.trim();
-      if (value.length < 2) { alert.textContent = t("יש לציין סיבה לזיכוי.", "Enter a refund reason."); reason.focus(); return; }
+      if (value.length < 2) { alert.textContent = t("יש לציין סיבה.", "Enter a reason."); reason.focus(); return; }
       if (attempt?.reason !== value) attempt = { reason: value, key: crypto.randomUUID() };
       busy = true; confirm.disabled = cancel.disabled = reason.disabled = true;
       try {
-        const result = await request(BASE + "/tickets/" + row.id + "/refund", "POST", { reason: value }, attempt.key);
+        const result = await request(BASE + "/tickets/" + row.id + (closeStay ? "/close" : "/refund"), "POST", { reason: value }, attempt.key);
         if (closed || guard !== generation || !dialog.isConnected) return;
-        if (result.ticket?.id !== row.id || result.ticket.status !== "refunded" || result.paymentsEnabled !== false) throw new Error("invalid-response");
-        Object.assign(row, result.ticket);
+        if (result.ticket?.id !== row.id || result.ticket.status !== (closeStay ? "closed" : "refunded") || result.paymentsEnabled !== false) throw new Error("invalid-response");
+        Object.assign(row, {pending: false}, result.ticket);
         busy = false; cancelDialog(); renderSystem();
-        announce(t("הכרטיס זוכה ותוקפו בוטל.", "Ticket refunded and invalidated."));
+        announce(closeStay ? t("השהייה נסגרה ללא פקודה לשער.", "Stay closed without operating the gate.") : t("הכרטיס זוכה ותוקפו בוטל.", "Ticket refunded and invalidated."));
       } catch (error) {
         if (closed || guard !== generation) return;
         alert.textContent = errorText(error);
@@ -527,7 +530,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         if (!panel.isConnected || attempt !== sequence) return;
         if (!Object.hasOwn(statusNames, result?.status) || result.canOpen !== false || !Number.isFinite(Date.parse(result.validUntil))) throw new Error("invalid-response");
         const status = statusOf(result);
-        output.dataset.tone = status === "payment_verified" ? "valid" : "inactive";
+        output.dataset.tone = ["payment_verified", "paid"].includes(status) ? "valid" : "inactive";
         output.textContent = statusNames[status] + " · " + result.number + " · " + payMoney(result.priceMinor, result.currency, language);
         const hold = status === "payment_verified" ? Math.min(20000, Math.max(0, Date.parse(result.validUntil) - Date.now())) : 20000;
         setTimeout(() => { if (sequence === attempt) clear(); }, hold);
@@ -570,8 +573,14 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
           info.append(code, el("small", new Date(row.verifiedAt).toLocaleString(language === "he" ? "he-IL" : "en-GB", {dateStyle:"short",timeStyle:"short"})));
           const state = el("span", statusNames[statusOf(row)], "pay-state"); state.dataset.state = statusOf(row);
           const details = el("div"); details.append(el("strong", payMoney(row.priceMinor, row.currency, language)), el("small", modeLabel(row.accessMode)));
+          for (const [at, label] of [[row.entryAt, t("כניסה", "Entry")], [row.exitAt, row.exitSource === "declared" ? t("יציאה מדווחת", "Declared exit") : t("יציאה", "Exit")], [row.status === "paid" && row.exitBy, t("יציאה עד", "Exit by")]]) {
+            if (at && Number.isFinite(Date.parse(at))) info.append(el("small", label + " · " + new Date(at).toLocaleString(language === "he" ? "he-IL" : "en-GB")));
+          }
+          if (row.pending) info.append(el("small", t("ממתינים לאישור הבקר", "Awaiting controller confirmation")));
           line.append(info, details, state);
-          if (selected.organization && selected.permissions?.canConfigure && statusOf(row) === "payment_verified") {
+          if (selected.organization && selected.permissions?.canConfigure && row.accessMode === "metered" && ["entering", "inside", "paid", "unpaid"].includes(row.status)) {
+            line.append(button(t("סגירת שהייה", "Close stay"), () => showRefund(row)));
+          } else if (selected.organization && selected.permissions?.canConfigure && !row.pending && !row.lastOpenedAt && statusOf(row) === "payment_verified") {
             line.append(button(t("זיכוי", "Refund"), () => showRefund(row)));
           } else if (row.refundedAt) line.append(el("small", t("זוכה", "Refunded")));
           rows.append(line);
@@ -684,12 +693,18 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     field("accessMode", t("סוג תעריף", "Tariff type"), config.accessMode || supportedModes[0] || "single-entry", { choices: modeChoices });
     field("currency", t("מטבע", "Currency"), config.currency || "ILS", { choices: [["ILS", "ILS · ₪"], ["USD", "USD · $"], ["EUR", "EUR · €"]] });
     const price = field("price", t("מחיר", "Price"), ((config.priceMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
-    const hourly = field("hourlyRate", t("תעריף לשעה", "Hourly rate"), ((config.hourlyRateMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
+    const hourly = field("hourlyRate", t("תעריף לשעה", "Hourly rate"), ((config.hourlyRateMinor || 0) / 100).toFixed(2), { number: true, step: .01, min: 1, max: 100 });
     const cap = field("dailyCap", t("תקרת מחיר יומית", "Daily price cap"), config.dailyCap == null ? "" : (config.dailyCap / 100).toFixed(2), { number: true, step: .01, min: .01, max: 1000, required: false, hint: t("אפשר להשאיר ריק", "Optional") });
     const window = field("windowMin", t("חלון גישה בדקות", "Access window in minutes"), config.windowMin ?? 60, { number: true, min: 15, max: 1440, step: 5 });
     const validity = field("validityMin", t("תוקף כניסה בדקות", "Entry validity in minutes"), config.validityMin ?? 15, { number: true, min: 5, max: 120 });
-    const grace = field("graceMinutes", t("משך שהייה ללא תשלום בדקות", "Free stay in minutes"), config.graceMinutes ?? 0, { number: true, max: 120 });
-    const maxSession = field("maxSessionMinutes", t("משך שהייה מרבי בדקות", "Maximum session in minutes"), config.maxSessionMinutes ?? 1440, { number: true, min: 1, max: 10080 });
+    const grace = field("graceMinutes", t("משך שהייה ללא תשלום בדקות", "Free stay in minutes"), config.graceMinutes ?? 10, { number: true, max: 30 });
+    const installation = field("installationConfirmed", t("בדקתי יציאה מבוקרת, קליטה סלולרית, סיוע ושילוט תעריף", "I verified controlled exit, data coverage, on-site help and tariff signs"), "", {wide: true});
+    const installed = fields.get("installationConfirmed"); installed.type = "checkbox"; installed.checked = config.installationConfirmed === true;
+    const exitGrace = field("exitGraceMin", t("זמן ליציאה אחרי תשלום בדקות", "Minutes to exit after payment"), config.exitGraceMin ?? 15, { number: true, min: 5, max: 30 });
+    const capacity = field("capacity", t("מספר מקומות ב־Pay", "Pay capacity"), config.capacity ?? "", { number: true, min: 1, max: 10000, required: false });
+    const support = field("supportPhone", t("טלפון לסיוע ביציאה", "Exit support phone"), config.supportPhone ?? "", { maxLength: 25 });
+    fields.get("supportPhone").pattern = "[+0-9 \\(\\)\\-]{5,25}";
+    const maxSession = field("maxSessionMinutes", t("משך שהייה מרבי בדקות", "Maximum session in minutes"), config.maxSessionMinutes ?? 1440, { number: true, min: 60, max: 10080 });
     const rate = el("output", undefined, "pay-live-rate");
     rate.setAttribute("aria-live", "polite");
     form.append(rate);
@@ -706,7 +721,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     function conditional() {
       updateRate();
       const mode = fields.get("accessMode").value;
-      for (const [wrapper, visible] of [[price, mode !== "metered"], [hourly, mode === "metered"], [cap, mode === "metered"], [window, mode === "timed"], [validity, mode === "single-entry"], [grace, mode === "metered"], [maxSession, mode === "metered"]]) {
+      for (const [wrapper, visible] of [[price, mode !== "metered"], [hourly, mode === "metered"], [cap, mode === "metered"], [window, mode === "timed"], [validity, mode === "single-entry"], [grace, mode === "metered"], [maxSession, mode === "metered"], [installation, mode === "metered" && Object.hasOwn(config, "installationConfirmed")], [exitGrace, mode === "metered" && Object.hasOwn(config, "exitGraceMin")], [capacity, mode === "metered" && Object.hasOwn(config, "capacity")], [support, mode === "metered" && Object.hasOwn(config, "supportPhone")]]) {
         wrapper.hidden = !visible; wrapper.querySelector("input").disabled = readOnly || !visible;
       }
       if (readOnly) for (const input of fields.values()) input.disabled = true;
@@ -734,6 +749,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         hourlyRateMinor: Math.round(numeric("hourlyRate", (config.hourlyRateMinor || 0) / 100) * 100),
         dailyCap: fields.get("dailyCap").disabled ? config.dailyCap ?? null : values("dailyCap") === "" ? null : Math.round(Number(values("dailyCap")) * 100),
         windowMin: numeric("windowMin", config.windowMin ?? 60), validityMin: numeric("validityMin", config.validityMin ?? 15),
+        ...(Object.hasOwn(config, "exitGraceMin") ? { installationConfirmed: installed.checked, exitGraceMin: numeric("exitGraceMin", config.exitGraceMin), capacity: values("capacity") === "" ? null : numeric("capacity", config.capacity), supportPhone: values("supportPhone").trim() } : {}),
         graceMinutes: numeric("graceMinutes", config.graceMinutes ?? 0), maxSessionMinutes: numeric("maxSessionMinutes", config.maxSessionMinutes ?? 1440), enabled: false,
       };
       for (const input of fields.values()) input.disabled = true;
