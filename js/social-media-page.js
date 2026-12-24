@@ -6,6 +6,35 @@
   if (!list) return;
   const stops = [...list.children];
   const town = list.closest(".sm-town");
+  const marker = town.querySelector(".sm-origin");
+
+  // Keep the chosen stop in place. The moving dot's arrival time also gives
+  // the distance along the path (the journey reaches its end at 98%).
+  const updateTrail = () => {
+    const current = list.querySelector(".is-current");
+    if (!current) return;
+    const arrival = getComputedStyle(current).getPropertyValue("--arrival");
+    town.style.setProperty("--sm-progress", Number(arrival) / .98);
+  };
+  matchMedia("(max-width: 900px)").addEventListener("change", updateTrail);
+
+  const markCurrent = (current) => {
+    for (const stop of stops) {
+      const button = stop.querySelector(".sm-stop__button");
+      stop.classList.toggle("is-current", stop === current);
+      if (stop === current) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+    town.classList.toggle("sm-progress", Boolean(current));
+    if (current) {
+      current.append(marker);
+      updateTrail();
+    } else {
+      list.before(marker);
+      town.style.removeProperty("--sm-progress");
+    }
+  };
+
   // A phone may retarget a near miss to the nearest link and move the
   // generated click inside it. Check the original touch, leaving scrolling
   // and keyboard or assistive activation alone.
@@ -17,9 +46,24 @@
     if (button && !button.contains(document.elementFromPoint(event.clientX, event.clientY))) missedButton = button;
   });
   list.addEventListener("pointercancel", () => { missedButton = null; });
-  list.addEventListener("click", event => {
+  const openProfile = event => {
     if (event.detail && missedButton?.contains(event.target)) event.preventDefault();
     missedButton = null;
+    const button = event.target.closest(".sm-stop__button");
+    if (!button || event.defaultPrevented) return;
+    const stop = button.closest(".sm-stop");
+    markCurrent(stop);
+    // Remember only the last link opened in this history entry. Back and
+    // reload can restore it without changing the URL, order or scroll position.
+    try {
+      history.replaceState({ ...history.state, socialStop: stop.dataset.channel }, "");
+    } catch {
+      // Keep the native profile link usable even if history writes are blocked.
+    }
+  };
+  list.addEventListener("click", openProfile);
+  list.addEventListener("auxclick", event => {
+    if (event.button === 1) openProfile(event);
   });
   const motion = town.querySelector(".sm-motion");
   motion.title = motion.dataset.pause;
@@ -44,12 +88,14 @@
   });
 
   const showPicked = () => {
-    const picked = stops.find((stop) => stop.dataset.channel === location.hash.slice(1)) || stops[0];
+    const entry = stops.find((stop) => stop.dataset.channel === location.hash.slice(1));
+    const picked = entry || stops[0];
     if (list.firstElementChild !== picked) {
       list.replaceChildren(picked, ...stops.filter((stop) => stop !== picked));
       if (town.classList.contains("sm-live")) syncStops();
     }
-    return true;
+    list.classList.toggle("has-entry", Boolean(entry));
+    markCurrent(stops.find(stop => stop.dataset.channel === history.state?.socialStop));
   };
 
   showPicked();
@@ -62,7 +108,8 @@
     if (url.pathname !== location.pathname || !url.hash) return;
     event.preventDefault();
     history.replaceState(null, "", url.hash);
-    if (showPicked()) list.querySelector("a").focus({ preventScroll: true });
+    showPicked();
+    list.querySelector("a").focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
   window.addEventListener("hashchange", showPicked);

@@ -298,7 +298,7 @@ const siteAccessibility = (() => {
     // visitor-arranged button. Observer work shares a single animation frame.
     watchClearance() {
       const targets = [...document.querySelectorAll(
-        ".hero__actions, #hero-replay, [data-scene-replay], .sm-gate, .sm-motion, .sm-pin, .sm-stop__button, .sm-question a"
+        ".hero__actions, #hero-replay, [data-scene-replay], .sm-gate, .sm-motion, .sm-pin, .sm-origin, .sm-here, .sm-stop__button, .sm-question a"
       )];
       if (!targets.length) return;
       let scheduled = false;

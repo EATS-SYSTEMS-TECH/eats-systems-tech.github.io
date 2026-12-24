@@ -269,6 +269,83 @@ test('a touch just outside a button does not activate the nearby profile', async
   await tab.touchscreen.tap(x, box.y + box.height / 2);
   assert.deepEqual(await tab.evaluate(() => window.profileClicks), [await button.getAttribute('href')]);
 });
+for (const [code, width, hash] of [['he', 390, ''], ['en', 1366, '#threads']]) {
+  test(`returning from a profile keeps the last channel marked in place at ${width} px`, async t => {
+    const mobile = width === 390;
+    const tab = await open(width, 844, { isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
+    t.after(() => tab.context().close());
+    await tab.addInitScript(() => localStorage.setItem('wifigate-cookie-consent-v1',
+      JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() })));
+    // Keep native new-tab navigation, but answer every profile request locally.
+    await tab.context().route(url => SOCIAL_PROFILES.includes(url.href), route =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Profile fixture</title>' }));
+    await tab.goto(origin + pagePath(code, 'social-media/') + hash);
+    const order = () => tab.locator('.sm-stop').evaluateAll(nodes => nodes.map(node => node.dataset.channel));
+    const initial = await order();
+    const current = tab.locator('.sm-stop__button[aria-current="step"]');
+    const checkOtherButtons = async () => {
+      assert.ok(await tab.locator('.sm-stop__button:not([aria-current="step"])').evaluateAll(links =>
+        links.every(link => getComputedStyle(link).backgroundColor === 'rgb(255, 255, 255)')));
+    };
+    if (!hash) {
+      await tab.evaluate(() => document.fonts.ready);
+      assert.equal(await current.count(), 0);
+      await checkOtherButtons();
+      const box = await tab.locator('.sm-stop__button').nth(1).boundingBox();
+      await tab.touchscreen.tap(box.x + box.width / 2, box.y - 5);
+      assert.equal(await current.count(), 0, 'a near miss must not advance the marker');
+      assert.equal(await tab.locator('.sm-stop .sm-here').count(), 0);
+    }
+    const checkProgress = async key => {
+      await tab.evaluate(() => document.fonts.ready);
+      assert.deepEqual(await order(), initial);
+      assert.equal(await current.count(), 1);
+      assert.equal(await current.evaluate(link => link.closest('.sm-stop').dataset.channel), key);
+      const stop = tab.locator(`.sm-stop[data-channel="${key}"]`);
+      assert.equal(await current.evaluate(link => getComputedStyle(link).backgroundColor), 'rgb(9, 95, 246)');
+      assert.equal(await stop.locator('.sm-pin').evaluate(pin => getComputedStyle(pin).color), 'rgb(9, 95, 246)');
+      await checkOtherButtons();
+      assert.ok(await stop.locator('.sm-origin .sm-here').isVisible(), `the location label follows ${key}`);
+      assert.deepEqual(await tab.evaluate(layoutProblems), []);
+    };
+    for (const key of ['facebook', 'youtube']) {
+      const button = tab.locator(`.sm-stop[data-channel="${key}"] .sm-stop__button`);
+      const opened = tab.context().waitForEvent('page');
+      if (mobile) await button.tap();
+      else await button.press('Enter');
+      const profile = await opened;
+      await profile.waitForURL(SOCIAL_CHANNELS.find(channel => channel.key === key).href);
+      await profile.close();
+      await tab.bringToFront();
+      // The highlight must outlive hover and focus on the link.
+      await tab.mouse.move(0, 0);
+      await tab.evaluate(() => document.activeElement.blur());
+      await checkProgress(key);
+      await tab.reload();
+      await checkProgress(key);
+    }
+    await tab.goto(origin + pagePath(code, 'cookies/'));
+    await tab.goBack();
+    await checkProgress('youtube');
+    // Restoring motion and changing the route's orientation must not restart
+    // the tour or move the end of the progress line away from the selection.
+    await tab.emulateMedia({ reducedMotion: 'no-preference' });
+    await tab.setViewportSize({ width: mobile ? 1366 : 390, height: 844 });
+    await tab.waitForFunction(() => {
+      const path = [...document.querySelectorAll('.sm-streets path[pathLength]')]
+        .find(node => node.closest('svg').getBoundingClientRect().width);
+      const trail = path.closest('svg').querySelector('.sm-pulse');
+      const length = Number(getComputedStyle(trail).strokeDasharray.match(/[\d.]+/)[0]);
+      const end = path.getPointAtLength(length / Number(path.getAttribute('pathLength')) * path.getTotalLength())
+        .matrixTransform(path.getScreenCTM());
+      const marker = document.querySelector('.sm-origin').getBoundingClientRect();
+      return Math.hypot(end.x - marker.x - marker.width / 2, end.y - marker.y - marker.height / 2) < 2;
+    }, null, { timeout: 3000 });
+    assert.equal(await tab.locator('.sm-town').evaluate(town => town.getAnimations({ subtree: true })
+      .some(animation => ['sm-journey', 'sm-hop'].includes(animation.animationName))), false);
+    await checkProgress('youtube');
+  });
+}
 test('the pressed icon puts its channel first, from another page and from this one', async t => {
   const tab = await open(1366);
   t.after(() => tab.context().close());
