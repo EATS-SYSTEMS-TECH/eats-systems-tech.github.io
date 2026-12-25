@@ -22,8 +22,9 @@ export const added = { "wifigate-work-small": "WS", "wifigate-sensitive-area-sma
   "wifigate-all-small": "AS" };
 export const soldOutProducts = new Set(products.filter((id) => future.includes(id) || id === shutter));
 export const offline = new Set(families.sensitive);
-// The owner's prices of 2026-12-25 in US dollars. Roller shutter has none.
+// The owner's prices of 2026-12-25 in US dollars.
 export const prices = {
+  "wifigate-roller-shutter": "$199",
   "wifigate-private-home": "$149", "wifigate-stay": "$149",
   "wifigate-building-small": "$359", "wifigate-building": "$389", "wifigate-building-large": "$419",
   "wifigate-sensitive-area-small": "$899", "wifigate-sensitive-area": "$979", "wifigate-sensitive-area-large": "$1,049",

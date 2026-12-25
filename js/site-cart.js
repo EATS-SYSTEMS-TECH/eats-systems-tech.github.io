@@ -3,10 +3,10 @@
 // page (/shop/order/, js/shop-order.js), where the customer reviews the cart,
 // adds delivery details and continues to WhatsApp. No online payment.
 // Availability is live when founders configured the inventory (shop-stock.js).
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225coupon1";
-import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225coupon1";
-import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225coupon1";
-import { captureCouponLink } from "./shop-coupon.js?v=20261225coupon1";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225shutter199";
+import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225shutter199";
+import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225shutter199";
+import { captureCouponLink } from "./shop-coupon.js?v=20261225shutter199";
 
 captureCouponLink();
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";

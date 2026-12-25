@@ -17,6 +17,7 @@ export const SHOP_PRICES_USD = Object.freeze({
   "wifigate-all-small": 359,
   "wifigate-999": 389, // WIFIGATE ALL M
   "wifigate-all-large": 419,
+  "wifigate-roller-shutter": 199,
 });
 
 /** The price of one unit, or null. Remote support ("-rf") costs the same. */
