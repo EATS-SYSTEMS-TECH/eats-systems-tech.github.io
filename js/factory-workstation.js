@@ -15,20 +15,20 @@ const wfbProductLines = new Map([
   ["BS", "Building S"], ["BM", "Building M"], ["BL", "Building L"],
   ["WS", "Work S"], ["WM", "Work M"], ["WL", "Work L"],
   ["AS", "ALL S"], ["AM", "ALL M"], ["AL", "ALL L"],
-  ["RS", "Roller shutter S"], ["RM", "Roller shutter M"], ["RL", "Roller shutter L"],
+  ["RS", "Roller shutter"],
 ]);
-// Systems flashed before 2026-12-19 may still carry a legacy code; it reads
+// Systems flashed earlier may still carry a legacy code; it reads
 // exactly as its current line. A legacy code is never reused for another line.
-const legacyProductLines = new Map([["BU", "BM"], ["WO", "WM"], ["SA", "SM"], ["WG", "AM"]]);
+const legacyProductLines = new Map([["BU", "BM"], ["WO", "WM"], ["SA", "SM"], ["WG", "AM"], ["RM", "RS"], ["RL", "RS"]]);
 const currentProductLine = (code) => legacyProductLines.get(code) ?? code;
 // Product lines each board may carry, as in product_lines_v1.json. The backend
 // already filters the WFB table; a row outside this list is not shown.
-const smallBoardLines = ["PH", "ST", "BS", "WS", "SS", "AS", "RS"];
-const mediumBoardLines = [...smallBoardLines, "BM", "WM", "SM", "AM", "RM"];
+const smallBoardLines = ["PH", "ST", "BS", "WS", "AS", "RS"];
+const mediumBoardLines = [...smallBoardLines, "BM", "WM", "AM"];
 const boardLines = new Map([
   ["8.0", new Set(smallBoardLines)],
   ["16.0", new Set(mediumBoardLines)],
-  ["16.1", new Set([...mediumBoardLines, "BL", "WL", "SL", "AL", "RL"])],
+  ["16.1", new Set([...mediumBoardLines, "BL", "WL", "AL"])],
 ]);
 const boardEligible = (system) => boardLines.get(system.hardwareType)?.has(currentProductLine(system.productLine)) === true;
 

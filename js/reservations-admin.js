@@ -221,8 +221,8 @@ export function createReservationsAdmin({ root, user, language }) {
       element("p", { className: "inventory-hint", text: text(
         "החנות מסמנת מוצרים שאזלו מהמלאי לפי הכמויות האלה, והזמנות מהחנות מורידות מהן.",
         "The shop marks products as out of stock from these counts, and shop orders deduct from them.") + " " + text(
-        "מוצרי תריסי הגלילה (Roller shutter S, Roller shutter M ו-Roller shutter L) לוקחים רק ממלאי תריסי הגלילה; כל שאר המוצרים לוקחים רק ממלאי החומרה.",
-        "Roller shutter products (Roller shutter S, Roller shutter M, Roller shutter L) use only the roller shutter inventory; all other products use only the hardware inventory.") }),
+        "מוצרי תריסי הגלילה לוקחים רק ממלאי תריסי הגלילה; כל שאר המוצרים לוקחים רק ממלאי החומרה.",
+        "Roller shutter products use only the roller shutter inventory; all other products use only the hardware inventory.") }),
       stockNote, stockForm, stockUpdated),
     stockStatus);
 

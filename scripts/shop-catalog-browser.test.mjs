@@ -81,7 +81,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   }
   if (!product) {
     assert.deepEqual(await content.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
-      [...soldOutProducts], "Only 16.1 models and Roller shutter S and M are sold out");
+      [...soldOutProducts], "Only 16.1 models and Roller shutter are sold out");
     const misplaced = await stock.evaluateAll((labels) => labels.flatMap((label) => {
       const card = label.closest(".shop-product-card");
       const box = card.getBoundingClientRect();
@@ -290,7 +290,7 @@ test("English and Hebrew shop catalog and details are responsive and consistentl
         try {
           await assertSharedCatalog(page, locale, width, product);
           if (!product) {
-            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Seventeen cards in catalog order");
+            assert.deepEqual(await page.locator(".shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), products, "Fifteen cards in catalog order");
             assert.deepEqual(await page.locator(".shop-main__content > .shop-grid > .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), mainLines);
             assert.deepEqual(await page.locator(".shop-buildings .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), buildings, "The building lines sit in their own section");
             assert.deepEqual(await page.locator(".shop-shutters .shop-product-card").evaluateAll((cards) => cards.map((card) => card.dataset.product)), families.shutters, "The three shutters sit together");
@@ -828,14 +828,14 @@ test("the cart and the order page add up dollar prices", async (t) => {
         window.WIFIGATE_CART.addItem({ productId: "wifigate-building", quantity: 2 });
         window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home-rf" });
       });
-      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), ["$151", "$786"], "Remote support costs the same");
-      assert.equal(await total.textContent(), "$937");
+      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), ["$149", "$778"], "Remote support costs the same");
+      assert.equal(await total.textContent(), "$927");
       await page.goto(origin + shopPath(locale).replace(/shop\/$/, "shop/order/"));
       await page.locator(".shop-order__layout").waitFor({ state: "visible" });
-      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), ["$151", "$786"]);
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$937");
+      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), ["$149", "$778"]);
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$927");
       await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-building", 4));
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$1,723", "The order page follows the cart");
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$1,705", "The order page follows the cart");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
       assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }

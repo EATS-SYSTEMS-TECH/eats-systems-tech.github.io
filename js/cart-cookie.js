@@ -12,8 +12,8 @@ const MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 // Neither the offline line nor a sold-out product has a remote variant.
 const ENCLOSURE = "/assets/img/shop/wifigate-enclosure.webp";
 const controller = (id, name) => ({ id, name, kind: "controller", max: 50, image: ENCLOSURE });
-const futureController = (id, name, image = ENCLOSURE) => ({
-  ...controller(id, name), image, soldOut: true, futureHardware: "16.1",
+const futureController = (id, name) => ({
+  ...controller(id, name), soldOut: true, futureHardware: "16.1",
 });
 const withRf = (id, name) => [controller(id, name), { ...controller(`${id}${RF_SUFFIX}`, name), base: id, rf: true }];
 export const RF_SUFFIX = "-rf";
@@ -21,7 +21,12 @@ export const RF_SUFFIX = "-rf";
 // Names follow the S, M and L product lines (owner decision, 2026-12-19); the
 // cart ids kept their earlier names, so saved carts stay valid.
 const SHUTTER_IMAGE = "/assets/img/shop/3d/roller-front.webp";
-const shutterController = (id, name) => ({ ...controller(id, name), image: SHUTTER_IMAGE, soldOut: true });
+// Ids of retired products and the product that took their place, so a saved
+// cart keeps its item.
+const RETIRED_PRODUCTS = new Map([
+  ["wifigate-roller-shutter-medium", "wifigate-roller-shutter"],
+  ["wifigate-roller-shutter-large", "wifigate-roller-shutter"],
+]);
 
 export const CART_CATALOG = Object.freeze([
   ...withRf("wifigate-private-home", "WIFIGATE Private home"),
@@ -38,9 +43,7 @@ export const CART_CATALOG = Object.freeze([
   ...withRf("wifigate-all-small", "WIFIGATE ALL S"),
   ...withRf("wifigate-999", "WIFIGATE ALL M"),
   futureController("wifigate-all-large", "WIFIGATE ALL L"),
-  shutterController("wifigate-roller-shutter", "WIFIGATE Roller shutter S"),
-  shutterController("wifigate-roller-shutter-medium", "WIFIGATE Roller shutter M"),
-  futureController("wifigate-roller-shutter-large", "WIFIGATE Roller shutter L", SHUTTER_IMAGE),
+  { ...controller("wifigate-roller-shutter", "WIFIGATE Roller shutter"), image: SHUTTER_IMAGE, soldOut: true },
   { id: "wifigate-host", name: "WIFIGATE Host", kind: "subscription", max: 1, image: null, tile: "Host" },
   { id: "wifigate-manager", name: "WIFIGATE Manager", kind: "subscription", max: 1, image: null, tile: "Manager" },
 ]);
@@ -71,7 +74,7 @@ const keepAll = () => false;
 export function normalizeCart(items, { drop = keepAll } = {}) {
   const quantities = new Map();
   for (const item of Array.isArray(items) ? items : []) {
-    const product = cartProduct(item?.productId);
+    const product = cartProduct(RETIRED_PRODUCTS.get(item?.productId) ?? item?.productId);
     const quantity = Number(item?.quantity);
     if (!product || drop(product) || !Number.isInteger(quantity) || quantity < 1) continue;
     quantities.set(product.id, Math.min(product.max, (quantities.get(product.id) ?? 0) + quantity));

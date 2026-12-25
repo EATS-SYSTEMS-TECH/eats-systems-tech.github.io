@@ -17,7 +17,7 @@ import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailS
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
 import { wifigateLinkLocales, invitationCopyErrors } from './wifigate-link-locales.mjs';
-import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGE_KEYS, SHOP_ORDER_PAGE_KEY, getShopPageContent, getShopOrderPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales, validateShopOrderLocales } from './shop-pages.mjs';
+import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGES, SHOP_ORDER_PAGE_KEY, getShopPageContent, getShopOrderPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales, validateShopOrderLocales } from './shop-pages.mjs';
 import { BRAND_ID, ORGANIZATION_ID, SHARE_IMAGE, setPageMeta, webPageNode, breadcrumbNode, faqNode } from './seo.mjs';
 import { readSceneManifest, applyHomeSceneMedia, applyNicheSceneMedia } from './scene-media.mjs';
 import { readLineHeroFrames } from './line-hero-frames.mjs';
@@ -531,9 +531,9 @@ async function buildShopPages(homeData) {
       graph: [webPageNode({ url, title: content.title, description: content.description, locale, breadcrumbId: url + '#breadcrumb' }), breadcrumbNode(url, crumbs)] });
     await writeOutputFile(buildOutputFilePath(locale, key), serialize($, homeData, locale, key));
   }
-  // Retired product pages forward to the shop in the same language and leave the sitemap.
-  for (const { code: locale } of homeData.localeOptions) for (const key of RETIRED_SHOP_PAGE_KEYS) {
-    await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, 'shop'), buildPageUrl(locale, 'shop')));
+  // Retired product pages forward in the same language and leave the sitemap.
+  for (const { code: locale } of homeData.localeOptions) for (const [key, target] of Object.entries(RETIRED_SHOP_PAGES)) {
+    await writeOutputFile(buildOutputFilePath(locale, key), buildRedirectPage(buildPagePath(locale, target), buildPageUrl(locale, target)));
   }
   return homeData.localeOptions.flatMap(({ code }) => SHOP_PAGE_KEYS.map(key => ({ loc: buildPageUrl(code, key), changefreq: 'monthly', priority: '0.6' })));
 }

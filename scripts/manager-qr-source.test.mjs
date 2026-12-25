@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createManagerQrSource} from '../js/manager-qr-source.js';
 
 test('Manager preserves each online Large model code when requesting a QR label',async()=>{
-  for (const p of ['BL','WL','RL','AL']) {
+  for (const p of ['BL','WL','AL']) {
     const payload={i:'12345',n:'WIFIGATE_12345',p};
     const source=createManagerQrSource({gateId:payload.i,isCurrent:()=>true,request:async(path,method,body)=>{
       assert.equal(path,'/gates/12345/qr-label');

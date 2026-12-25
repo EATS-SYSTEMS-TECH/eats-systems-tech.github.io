@@ -45,7 +45,7 @@ try {
         id,
         available: !soldOutProducts.has(id),
         soldOut: soldOutProducts.has(id),
-      })), `${path}: the catalog offers each in-stock line and shows L models and Roller shutter S and M as sold out`);
+      })), `${path}: the catalog offers each in-stock line and shows L models and Roller shutter as sold out`);
       assert.equal(shop.stock, 0, "No waitlist labels: orders go to WhatsApp");
     }
     const header = await page.evaluate(() => {
