@@ -6,6 +6,8 @@ export default {
   home: "Forsiden til WIFIGATE",
   google: "Fortsett med Google",
   apple: "Fortsett med Apple",
+  accessNotice: "Bare autoriserte brukere har tilgang til administrasjonspanelet.",
+  accessExplanation: "Registrering i appen gir ikke tilgang til administrasjonspanelet på nettstedet.",
   remember: "Husk meg på denne enheten",
   signingInLabel: "Logger inn",
   legal: "Når du logger inn, godtar du {terms} og {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Innloggingen er utløpt. Logg inn på nytt.",
   errorForbidden: "Du har ikke tilgang. Kontakt systemadministratoren.",
   errorGeneric: "Noe gikk galt. Prøv igjen.",
-  errorNoAccount: "Du har ingen WIFIGATE-konto. Kontakt kundestøtte: {email}",
+  errorNoAccount: "Denne kontoen har ikke tilgang.",
   failedAttempts: "Mislykkede forsøk",
 };

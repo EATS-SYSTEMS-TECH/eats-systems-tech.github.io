@@ -9,9 +9,9 @@
     <title>Log masuk | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Log masuk ke WIFIGATE</h1>
         <a class="app-login__logo" href="/ms/" aria-label="Laman utama WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Hanya pengguna yang diberi kebenaran boleh mengakses panel pengurusan.</strong>
+          <span>Pendaftaran dalam aplikasi tidak memberikan akses kepada panel pengurusan di laman web.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Persekitaran ujian setempat</strong>
           <p>Gunakan akaun Google atau Apple olok-olok. Kata laluan penyedia tidak diperlukan.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Hilang akses? Hubungi pentadbir platform untuk mengesahkan identiti anda dan memulihkan kaedah pengesahan.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Tutup","mfaTimer":"Masa untuk memasukkan kod:","mfaWaiting":"Menunggu keputusan pengesahan yang dihantar…","mfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Mulakan pengesahan baharu untuk mendapat masa baharu bagi memasukkan kod.","mfaRestart":"Mulakan pengesahan baharu","authenticatorN":"Aplikasi pengesah {n}","verifying":"Mengesahkan...","checking":"Menyemak akses anda...","opening":"Membuka papan pemuka...","signingIn":"Sedang log masuk...","humanReady":"Anda lulus. Sekarang anda boleh meneruskan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat disemak sekarang. Sila cuba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengesahkan, seret kereta ke pintu pagar yang terbuka","gameFooter":"Semakan manusia · WIFIGATE","gameKeyboard":"Kereta berada di lorong {lane} daripada 3. Kekunci anak panah untuk menukar lorong, Enter untuk memandu.","gameGate":"Pintu pagar {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Belum tepat. Pandu masuk ke pintu pagar hijau.","gameLocked":"Terlalu banyak percubaan. Cuba lagi dalam {s} saat.","gameDone":"Disahkan. Anda bukan robot.","errorCancelled":"Log masuk dibatalkan.","errorPopupBlocked":"Pelayar menyekat tetingkap log masuk.","errorInvalidCode":"Kod salah atau telah tamat tempoh.","errorMissingCode":"Masukkan kod daripada aplikasi pengesah.","errorNetwork":"Tidak dapat menyambung. Semak sambungan rangkaian anda.","errorMfaCancelled":"Pengesahan akaun dibatalkan.","errorMfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Log masuk semula.","errorMfaUnsupported":"Akaun ini tiada aplikasi pengesah yang disokong.","errorUnverifiedEmail":"Gunakan e-mel disahkan yang diluluskan oleh pentadbir.","errorUnconfigured":"Tetapan log masuk tiada. Hubungi sokongan.","errorAppCheck":"Pengesahan pelayar gagal. Muat semula halaman dan cuba lagi. Jika masalah berterusan, hubungi sokongan.","errorServer":"Pelayan WIFIGATE tidak dapat dihubungi. Sila cuba lagi.","errorSessionExpired":"Sesi log masuk anda telah tamat. Log masuk semula.","errorForbidden":"Akses tidak dibenarkan. Hubungi pentadbir sistem.","errorGeneric":"Ada masalah berlaku. Sila cuba lagi.","errorNoAccount":"Anda tiada akaun WIFIGATE. Hubungi sokongan: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Tutup","mfaTimer":"Masa untuk memasukkan kod:","mfaWaiting":"Menunggu keputusan pengesahan yang dihantar…","mfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Mulakan pengesahan baharu untuk mendapat masa baharu bagi memasukkan kod.","mfaRestart":"Mulakan pengesahan baharu","authenticatorN":"Aplikasi pengesah {n}","verifying":"Mengesahkan...","checking":"Menyemak akses anda...","opening":"Membuka papan pemuka...","signingIn":"Sedang log masuk...","humanReady":"Anda lulus. Sekarang anda boleh meneruskan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat disemak sekarang. Sila cuba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengesahkan, seret kereta ke pintu pagar yang terbuka","gameFooter":"Semakan manusia · WIFIGATE","gameKeyboard":"Kereta berada di lorong {lane} daripada 3. Kekunci anak panah untuk menukar lorong, Enter untuk memandu.","gameGate":"Pintu pagar {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Belum tepat. Pandu masuk ke pintu pagar hijau.","gameLocked":"Terlalu banyak percubaan. Cuba lagi dalam {s} saat.","gameDone":"Disahkan. Anda bukan robot.","errorCancelled":"Log masuk dibatalkan.","errorPopupBlocked":"Pelayar menyekat tetingkap log masuk.","errorInvalidCode":"Kod salah atau telah tamat tempoh.","errorMissingCode":"Masukkan kod daripada aplikasi pengesah.","errorNetwork":"Tidak dapat menyambung. Semak sambungan rangkaian anda.","errorMfaCancelled":"Pengesahan akaun dibatalkan.","errorMfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Log masuk semula.","errorMfaUnsupported":"Akaun ini tiada aplikasi pengesah yang disokong.","errorUnverifiedEmail":"Gunakan e-mel disahkan yang diluluskan oleh pentadbir.","errorUnconfigured":"Tetapan log masuk tiada. Hubungi sokongan.","errorAppCheck":"Pengesahan pelayar gagal. Muat semula halaman dan cuba lagi. Jika masalah berterusan, hubungi sokongan.","errorServer":"Pelayan WIFIGATE tidak dapat dihubungi. Sila cuba lagi.","errorSessionExpired":"Sesi log masuk anda telah tamat. Log masuk semula.","errorForbidden":"Akses tidak dibenarkan. Hubungi pentadbir sistem.","errorGeneric":"Ada masalah berlaku. Sila cuba lagi.","errorNoAccount":"Akaun ini tiada akses."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ms":{"title":"Pilihan privasi dan kuki","description":"Kami menggunakan kuki yang diperlukan untuk mengendalikan laman web. Dengan persetujuan anda, kami juga menggunakan Google Analytics untuk memahami cara laman web digunakan dan menambah baiknya. Anda boleh menukar pilihan anda pada bila-bila masa.","privacy":"Dasar Privasi","cookies":"Dasar Kuki","settings":"Tetapan","accept":"Terima semua","reject":"Tolak semua","save":"Simpan pilihan","necessary":"Kuki yang diperlukan","necessaryHelp":"Diperlukan untuk laman web berfungsi dan mengingati pilihan anda. Sentiasa aktif.","alwaysOn":"Sentiasa aktif","analytics":"Kuki analitik","analyticsHelp":"Google Analytics mengukur penggunaan laman web hanya jika anda membenarkannya.","reopen":"Tetapan kuki","close":"Tutup tetapan","banner":"Kami menggunakan kuki untuk menganalisis trafik laman web dengan Google Analytics. Analitik hanya berjalan dengan persetujuan anda. Maklumat lanjut:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

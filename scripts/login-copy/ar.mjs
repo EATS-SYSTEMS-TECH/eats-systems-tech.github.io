@@ -6,6 +6,8 @@ export default {
   home: "صفحة WIFIGATE الرئيسية",
   google: "المتابعة باستخدام Google",
   apple: "المتابعة باستخدام Apple",
+  accessNotice: "الدخول إلى لوحة الإدارة متاح للمصرّح لهم فقط.",
+  accessExplanation: "التسجيل في التطبيق لا يمنحك صلاحية الدخول إلى لوحة الإدارة على الموقع.",
   remember: "تذكّرني على هذا الجهاز",
   signingInLabel: "جارٍ تسجيل الدخول",
   legal: "بتسجيل الدخول، فإنك توافق على {terms} و{privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.",
   errorForbidden: "الوصول غير مسموح به. تواصل مع مسؤول النظام.",
   errorGeneric: "حدث خطأ ما. حاول مرة أخرى.",
-  errorNoAccount: "ليس لديك حساب في WIFIGATE. تواصل مع فريق الدعم: {email}",
+  errorNoAccount: "هذا الحساب لا يملك صلاحية الدخول.",
   failedAttempts: "المحاولات الفاشلة",
 };

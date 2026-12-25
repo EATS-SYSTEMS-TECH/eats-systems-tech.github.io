@@ -9,9 +9,9 @@
     <title>Logga in | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Hoppa till huvudinnehållet</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Logga in på WIFIGATE</h1>
         <a class="app-login__logo" href="/sv/" aria-label="WIFIGATE:s startsida"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Endast behöriga användare har tillgång till administrationspanelen.</strong>
+          <span>Registrering i appen ger inte tillgång till webbplatsens administrationspanel.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Lokal testmiljö</strong>
           <p>Använd simulerade Google- eller Apple-konton. Leverantörens lösenord behövs inte.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Har du förlorat åtkomsten? Kontakta plattformsadministratören för att verifiera din identitet och återställa verifieringsmetoden.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Stäng","mfaTimer":"Ange koden inom:","mfaWaiting":"Väntar på resultatet av verifieringen …","mfaExpired":"Verifieringen har gått ut. Starta en ny verifiering för att få ny tid att ange koden.","mfaRestart":"Starta ny verifiering","authenticatorN":"Autentiseringsapp {n}","verifying":"Verifierar …","checking":"Kontrollerar din åtkomst …","opening":"Öppnar kontrollpanelen …","signingIn":"Loggar in …","humanReady":"Godkänt. Nu kan du fortsätta med Google eller Apple.","accessUnavailable":"Det går inte att kontrollera åtkomsten just nu. Försök igen.","gameTitle":"Jag är inte en robot","gameInstruction":"Bekräfta genom att dra bilen till den öppna grinden","gameFooter":"Robotkontroll · WIFIGATE","gameKeyboard":"Bilen är i fil {lane} av 3. Byt fil med piltangenterna och kör med Enter.","gameGate":"Grind {n}, {state}","gateOpen":"öppen","gateClosed":"stängd","gameRetry":"Inte riktigt. Kör in genom den gröna grinden.","gameLocked":"För många försök. Försök igen om {s} s.","gameDone":"Verifierat. Du är inte en robot.","errorCancelled":"Inloggningen avbröts.","errorPopupBlocked":"Webbläsaren blockerade inloggningsfönstret.","errorInvalidCode":"Koden är felaktig eller har gått ut.","errorMissingCode":"Ange koden från autentiseringsappen.","errorNetwork":"Det går inte att ansluta. Kontrollera nätverksanslutningen.","errorMfaCancelled":"Verifieringen av kontot avbröts.","errorMfaExpired":"Verifieringen har gått ut. Logga in igen.","errorMfaUnsupported":"Kontot har ingen autentiseringsapp som stöds.","errorUnverifiedEmail":"Använd den verifierade e-postadress som administratören har godkänt.","errorUnconfigured":"Inloggningsinställningarna saknas. Kontakta supporten.","errorAppCheck":"Webbläsaren kunde inte verifieras. Ladda om sidan och försök igen. Kontakta supporten om problemet kvarstår.","errorServer":"Det går inte att ansluta till WIFIGATE-servern. Försök igen.","errorSessionExpired":"Inloggningen har gått ut. Logga in igen.","errorForbidden":"Du har inte behörighet. Kontakta administratören.","errorGeneric":"Något gick fel. Försök igen.","errorNoAccount":"Du har inget WIFIGATE-konto. Kontakta supporten: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Stäng","mfaTimer":"Ange koden inom:","mfaWaiting":"Väntar på resultatet av verifieringen …","mfaExpired":"Verifieringen har gått ut. Starta en ny verifiering för att få ny tid att ange koden.","mfaRestart":"Starta ny verifiering","authenticatorN":"Autentiseringsapp {n}","verifying":"Verifierar …","checking":"Kontrollerar din åtkomst …","opening":"Öppnar kontrollpanelen …","signingIn":"Loggar in …","humanReady":"Godkänt. Nu kan du fortsätta med Google eller Apple.","accessUnavailable":"Det går inte att kontrollera åtkomsten just nu. Försök igen.","gameTitle":"Jag är inte en robot","gameInstruction":"Bekräfta genom att dra bilen till den öppna grinden","gameFooter":"Robotkontroll · WIFIGATE","gameKeyboard":"Bilen är i fil {lane} av 3. Byt fil med piltangenterna och kör med Enter.","gameGate":"Grind {n}, {state}","gateOpen":"öppen","gateClosed":"stängd","gameRetry":"Inte riktigt. Kör in genom den gröna grinden.","gameLocked":"För många försök. Försök igen om {s} s.","gameDone":"Verifierat. Du är inte en robot.","errorCancelled":"Inloggningen avbröts.","errorPopupBlocked":"Webbläsaren blockerade inloggningsfönstret.","errorInvalidCode":"Koden är felaktig eller har gått ut.","errorMissingCode":"Ange koden från autentiseringsappen.","errorNetwork":"Det går inte att ansluta. Kontrollera nätverksanslutningen.","errorMfaCancelled":"Verifieringen av kontot avbröts.","errorMfaExpired":"Verifieringen har gått ut. Logga in igen.","errorMfaUnsupported":"Kontot har ingen autentiseringsapp som stöds.","errorUnverifiedEmail":"Använd den verifierade e-postadress som administratören har godkänt.","errorUnconfigured":"Inloggningsinställningarna saknas. Kontakta supporten.","errorAppCheck":"Webbläsaren kunde inte verifieras. Ladda om sidan och försök igen. Kontakta supporten om problemet kvarstår.","errorServer":"Det går inte att ansluta till WIFIGATE-servern. Försök igen.","errorSessionExpired":"Inloggningen har gått ut. Logga in igen.","errorForbidden":"Du har inte behörighet. Kontakta administratören.","errorGeneric":"Något gick fel. Försök igen.","errorNoAccount":"Det här kontot saknar behörighet."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"sv":{"title":"Inställningar för integritet och cookies","description":"Vi använder nödvändiga cookies för att driva webbplatsen. Med ditt samtycke använder vi även Google Analytics för att förstå hur webbplatsen används och förbättra den. Du kan ändra ditt val när som helst.","privacy":"Integritetspolicy","cookies":"Cookiepolicy","settings":"Inställningar","accept":"Acceptera alla","reject":"Avvisa alla","save":"Spara valet","necessary":"Nödvändiga cookies","necessaryHelp":"Behövs för att webbplatsen ska fungera och för att dina val ska sparas. Alltid aktiva.","alwaysOn":"Alltid aktiva","analytics":"Analyscookies","analyticsHelp":"Google Analytics mäter användningen av webbplatsen bara om du tillåter det.","reopen":"Cookieinställningar","close":"Stäng inställningarna","banner":"Vi använder cookies för att analysera trafiken på webbplatsen med Google Analytics. Mätningen körs bara om du samtycker. Mer information:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE ホーム",
   google: "Google で続ける",
   apple: "Apple で続ける",
+  accessNotice: "管理画面にアクセスできるのは、権限を持つユーザーのみです。",
+  accessExplanation: "アプリに登録しても、ウェブサイトの管理画面へのアクセス権は付与されません。",
   remember: "このデバイスでログイン状態を保持する",
   signingInLabel: "ログイン中",
   legal: "ログインすると、{terms}と{privacy}に同意したことになります。",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "ログインの有効期限が切れました。もう一度ログインしてください。",
   errorForbidden: "アクセスが許可されていません。システム管理者にお問い合わせください。",
   errorGeneric: "問題が発生しました。もう一度お試しください。",
-  errorNoAccount: "WIFIGATE のユーザーが見つかりません。サポートにお問い合わせください：{email}",
+  errorNoAccount: "このアカウントにはアクセス権がありません。",
   failedAttempts: "失敗回数",
 };

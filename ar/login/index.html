@@ -9,9 +9,9 @@
     <title>تسجيل الدخول | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">تسجيل الدخول إلى WIFIGATE</h1>
         <a class="app-login__logo" href="/ar/" aria-label="صفحة WIFIGATE الرئيسية"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>الدخول إلى لوحة الإدارة متاح للمصرّح لهم فقط.</strong>
+          <span>التسجيل في التطبيق لا يمنحك صلاحية الدخول إلى لوحة الإدارة على الموقع.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>بيئة اختبار محلية</strong>
           <p>استخدم حسابات Google أو Apple وهمية. لا حاجة إلى كلمة مرور المزوّد.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">فقدت إمكانية الوصول؟ تواصل مع مسؤول المنصة للتحقق من هويتك واستعادة وسيلة التحقق.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"إغلاق","mfaTimer":"الوقت المتبقي لإدخال الرمز:","mfaWaiting":"في انتظار نتيجة التحقق المُرسَل…","mfaExpired":"انتهت صلاحية محاولة التحقق. ابدأ تحققًا جديدًا لتحصل على مهلة جديدة لإدخال الرمز.","mfaRestart":"بدء تحقق جديد","authenticatorN":"تطبيق المصادقة {n}","verifying":"جارٍ التحقق…","checking":"جارٍ التحقق من صلاحية وصولك…","opening":"جارٍ فتح لوحة التحكم…","signingIn":"جارٍ تسجيل الدخول…","humanReady":"نجحت في الاختبار. يمكنك الآن المتابعة باستخدام Google أو Apple.","accessUnavailable":"يتعذّر التحقق من الوصول حاليًا. حاول مرة أخرى.","gameTitle":"أنا لست روبوتًا","gameInstruction":"للتأكيد، اسحب السيارة إلى البوابة المفتوحة","gameFooter":"التحقق البشري · WIFIGATE","gameKeyboard":"السيارة في المسار {lane} من 3. مفاتيح الأسهم تغيّر المسار، ومفتاح Enter يحرّك السيارة.","gameGate":"البوابة {n}، {state}","gateOpen":"مفتوحة","gateClosed":"مغلقة","gameRetry":"ليس تمامًا. ادخل من البوابة الخضراء.","gameLocked":"محاولات كثيرة جدًا. حاول مرة أخرى بعد {s} ث.","gameDone":"تم التحقق. أنت لست روبوتًا.","errorCancelled":"أُلغي تسجيل الدخول.","errorPopupBlocked":"حظر المتصفح نافذة تسجيل الدخول.","errorInvalidCode":"الرمز غير صحيح أو انتهت صلاحيته.","errorMissingCode":"أدخل الرمز من تطبيق المصادقة.","errorNetwork":"يتعذّر الاتصال. تحقق من اتصالك بالشبكة.","errorMfaCancelled":"أُلغي التحقق من الحساب.","errorMfaExpired":"انتهت صلاحية محاولة التحقق. سجّل الدخول مرة أخرى.","errorMfaUnsupported":"لا يوجد في هذا الحساب تطبيق مصادقة مدعوم.","errorUnverifiedEmail":"استخدم البريد الإلكتروني الموثّق الذي وافق عليه المسؤول.","errorUnconfigured":"إعدادات تسجيل الدخول مفقودة. تواصل مع فريق الدعم.","errorAppCheck":"تعذّر التحقق من المتصفح. حدّث الصفحة وحاول مرة أخرى. إذا استمرت المشكلة، فتواصل مع فريق الدعم.","errorServer":"يتعذّر الاتصال بخادم WIFIGATE. حاول مرة أخرى.","errorSessionExpired":"انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.","errorForbidden":"الوصول غير مسموح به. تواصل مع مسؤول النظام.","errorGeneric":"حدث خطأ ما. حاول مرة أخرى.","errorNoAccount":"ليس لديك حساب في WIFIGATE. تواصل مع فريق الدعم: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"إغلاق","mfaTimer":"الوقت المتبقي لإدخال الرمز:","mfaWaiting":"في انتظار نتيجة التحقق المُرسَل…","mfaExpired":"انتهت صلاحية محاولة التحقق. ابدأ تحققًا جديدًا لتحصل على مهلة جديدة لإدخال الرمز.","mfaRestart":"بدء تحقق جديد","authenticatorN":"تطبيق المصادقة {n}","verifying":"جارٍ التحقق…","checking":"جارٍ التحقق من صلاحية وصولك…","opening":"جارٍ فتح لوحة التحكم…","signingIn":"جارٍ تسجيل الدخول…","humanReady":"نجحت في الاختبار. يمكنك الآن المتابعة باستخدام Google أو Apple.","accessUnavailable":"يتعذّر التحقق من الوصول حاليًا. حاول مرة أخرى.","gameTitle":"أنا لست روبوتًا","gameInstruction":"للتأكيد، اسحب السيارة إلى البوابة المفتوحة","gameFooter":"التحقق البشري · WIFIGATE","gameKeyboard":"السيارة في المسار {lane} من 3. مفاتيح الأسهم تغيّر المسار، ومفتاح Enter يحرّك السيارة.","gameGate":"البوابة {n}، {state}","gateOpen":"مفتوحة","gateClosed":"مغلقة","gameRetry":"ليس تمامًا. ادخل من البوابة الخضراء.","gameLocked":"محاولات كثيرة جدًا. حاول مرة أخرى بعد {s} ث.","gameDone":"تم التحقق. أنت لست روبوتًا.","errorCancelled":"أُلغي تسجيل الدخول.","errorPopupBlocked":"حظر المتصفح نافذة تسجيل الدخول.","errorInvalidCode":"الرمز غير صحيح أو انتهت صلاحيته.","errorMissingCode":"أدخل الرمز من تطبيق المصادقة.","errorNetwork":"يتعذّر الاتصال. تحقق من اتصالك بالشبكة.","errorMfaCancelled":"أُلغي التحقق من الحساب.","errorMfaExpired":"انتهت صلاحية محاولة التحقق. سجّل الدخول مرة أخرى.","errorMfaUnsupported":"لا يوجد في هذا الحساب تطبيق مصادقة مدعوم.","errorUnverifiedEmail":"استخدم البريد الإلكتروني الموثّق الذي وافق عليه المسؤول.","errorUnconfigured":"إعدادات تسجيل الدخول مفقودة. تواصل مع فريق الدعم.","errorAppCheck":"تعذّر التحقق من المتصفح. حدّث الصفحة وحاول مرة أخرى. إذا استمرت المشكلة، فتواصل مع فريق الدعم.","errorServer":"يتعذّر الاتصال بخادم WIFIGATE. حاول مرة أخرى.","errorSessionExpired":"انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.","errorForbidden":"الوصول غير مسموح به. تواصل مع مسؤول النظام.","errorGeneric":"حدث خطأ ما. حاول مرة أخرى.","errorNoAccount":"هذا الحساب لا يملك صلاحية الدخول."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ar":{"title":"تفضيلات الخصوصية وملفات تعريف الارتباط","description":"نستخدم ملفات تعريف الارتباط الضرورية لتشغيل الموقع. وبموافقتك، نستخدم أيضًا Google Analytics لفهم كيفية استخدام الموقع وتحسينه. يمكنك تغيير اختيارك في أي وقت.","privacy":"سياسة الخصوصية","cookies":"سياسة ملفات تعريف الارتباط","settings":"الإعدادات","accept":"قبول الكل","reject":"رفض الكل","save":"حفظ الاختيار","necessary":"ملفات تعريف الارتباط الضرورية","necessaryHelp":"ضرورية لتشغيل الموقع وتذكّر تفضيلاتك. نشطة دائمًا.","alwaysOn":"نشطة دائمًا","analytics":"ملفات تعريف الارتباط التحليلية","analyticsHelp":"لا يقيس Google Analytics استخدام الموقع إلا إذا وافقت على ذلك.","reopen":"إعدادات ملفات تعريف الارتباط","close":"إغلاق الإعدادات","banner":"نستخدم ملفات تعريف الارتباط لتحليل حركة الزيارات على الموقع عبر Google Analytics. لا يعمل القياس إلا بموافقتك. لمزيد من المعلومات:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

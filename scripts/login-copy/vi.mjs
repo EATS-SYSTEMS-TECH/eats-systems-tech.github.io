@@ -6,6 +6,8 @@ export default {
   home: "Trang chủ WIFIGATE",
   google: "Tiếp tục với Google",
   apple: "Tiếp tục với Apple",
+  accessNotice: "Chỉ người dùng được cấp quyền mới có thể truy cập khu vực quản lý.",
+  accessExplanation: "Đăng ký trên ứng dụng không tự động cấp quyền truy cập khu vực quản lý trên trang web.",
   remember: "Ghi nhớ tôi trên thiết bị này",
   signingInLabel: "Đang đăng nhập",
   legal: "Khi đăng nhập, bạn đồng ý với {terms} và {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.",
   errorForbidden: "Bạn không được phép truy cập. Hãy liên hệ quản trị viên hệ thống.",
   errorGeneric: "Đã xảy ra lỗi. Vui lòng thử lại.",
-  errorNoAccount: "Bạn chưa có tài khoản WIFIGATE. Vui lòng liên hệ bộ phận hỗ trợ: {email}",
+  errorNoAccount: "Tài khoản này không có quyền truy cập.",
   failedAttempts: "Số lần thử thất bại",
 };

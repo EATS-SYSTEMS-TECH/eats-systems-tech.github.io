@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE:s startsida",
   google: "Fortsätt med Google",
   apple: "Fortsätt med Apple",
+  accessNotice: "Endast behöriga användare har tillgång till administrationspanelen.",
+  accessExplanation: "Registrering i appen ger inte tillgång till webbplatsens administrationspanel.",
   remember: "Kom ihåg mig på den här enheten",
   signingInLabel: "Loggar in",
   legal: "Genom att logga in godkänner du våra {terms} och vår {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Inloggningen har gått ut. Logga in igen.",
   errorForbidden: "Du har inte behörighet. Kontakta administratören.",
   errorGeneric: "Något gick fel. Försök igen.",
-  errorNoAccount: "Du har inget WIFIGATE-konto. Kontakta supporten: {email}",
+  errorNoAccount: "Det här kontot saknar behörighet.",
   failedAttempts: "Misslyckade försök",
 };

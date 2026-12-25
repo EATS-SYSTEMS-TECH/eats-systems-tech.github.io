@@ -7,6 +7,8 @@ export default {
   home: "דף הבית של WIFIGATE",
   google: "המשך עם Google",
   apple: "המשך עם Apple",
+  accessNotice: "הכניסה לאזור הניהול מיועדת לבעלי הרשאה בלבד.",
+  accessExplanation: "הרשמה באפליקציה אינה מקנה גישה לאזור הניהול באתר.",
   remember: "זכור אותי במכשיר הזה",
   signingInLabel: "מתחברים",
   legal: "בכניסה אתם מסכימים ל{terms} ול{privacy}.",
@@ -58,6 +60,6 @@ export default {
   errorSessionExpired: "פג תוקף ההתחברות. יש להתחבר שוב.",
   errorForbidden: "הגישה אינה מורשית. יש לפנות למנהל המערכת.",
   errorGeneric: "משהו השתבש. נא לנסות שוב.",
-  errorNoAccount: "אין לכם משתמש ב־WIFIGATE. נא לפנות לתמיכה: {email}",
+  errorNoAccount: "לחשבון שבחרתם אין הרשאת גישה.",
   failedAttempts: "ניסיונות כושלים",
 };

@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATEn etusivu",
   google: "Jatka Googlella",
   apple: "Jatka Applella",
+  accessNotice: "Vain valtuutetut käyttäjät pääsevät hallintapaneeliin.",
+  accessExplanation: "Rekisteröityminen sovelluksessa ei anna pääsyä verkkosivuston hallintapaneeliin.",
   remember: "Muista minut tällä laitteella",
   signingInLabel: "Kirjaudutaan",
   legal: "Kirjautumalla hyväksyt seuraavat: {terms} ja {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Kirjautuminen vanheni. Kirjaudu uudelleen.",
   errorForbidden: "Sinulla ei ole käyttöoikeutta. Ota yhteyttä järjestelmän ylläpitäjään.",
   errorGeneric: "Jokin meni vikaan. Yritä uudelleen.",
-  errorNoAccount: "Sinulla ei ole WIFIGATE-käyttäjätiliä. Ota yhteyttä tukeen: {email}",
+  errorNoAccount: "Tällä tilillä ei ole käyttöoikeutta.",
   failedAttempts: "Epäonnistuneet yritykset",
 };

@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE चे मुख्यपृष्ठ",
   google: "Google सह पुढे जा",
   apple: "Apple सह पुढे जा",
+  accessNotice: "फक्त अधिकृत वापरकर्तेच व्यवस्थापन पॅनेल उघडू शकतात.",
+  accessExplanation: "ॲपमध्ये नोंदणी केल्याने वेबसाइटच्या व्यवस्थापन पॅनेलचा ॲक्सेस मिळत नाही.",
   remember: "या डिव्हाइसवर मला लक्षात ठेवा",
   signingInLabel: "साइन इन होत आहे",
   legal: "साइन इन करून तुम्ही {terms} आणि {privacy} यांना सहमती देता.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "साइन इनची मुदत संपली. पुन्हा साइन इन करा.",
   errorForbidden: "ॲक्सेसची परवानगी नाही. सिस्टमच्या ॲडमिनशी संपर्क साधा.",
   errorGeneric: "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
-  errorNoAccount: "तुमचे WIFIGATE खाते नाही. कृपया सपोर्टशी संपर्क साधा: {email}",
+  errorNoAccount: "या खात्याला ॲक्सेस नाही.",
   failedAttempts: "अयशस्वी प्रयत्न",
 };

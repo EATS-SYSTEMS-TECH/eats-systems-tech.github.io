@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE का होम पेज",
   google: "Google के साथ जारी रखें",
   apple: "Apple के साथ जारी रखें",
+  accessNotice: "सिर्फ़ अधिकृत यूज़र ही मैनेजमेंट पैनल खोल सकते हैं।",
+  accessExplanation: "ऐप में रजिस्टर करने से वेबसाइट के मैनेजमेंट पैनल का एक्सेस नहीं मिलता।",
   remember: "इस डिवाइस पर मुझे याद रखें",
   signingInLabel: "साइन इन हो रहा है",
   legal: "साइन इन करने का मतलब है कि आपको {terms} और {privacy} मंज़ूर हैं।",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "आपके साइन इन की अवधि ख़त्म हो गई है। फिर से साइन इन करें।",
   errorForbidden: "आपको एक्सेस की अनुमति नहीं है। सिस्टम के एडमिन से संपर्क करें।",
   errorGeneric: "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
-  errorNoAccount: "आपका कोई WIFIGATE अकाउंट नहीं है। कृपया सपोर्ट से संपर्क करें: {email}",
+  errorNoAccount: "इस अकाउंट को एक्सेस की अनुमति नहीं है।",
   failedAttempts: "असफल कोशिशें",
 };

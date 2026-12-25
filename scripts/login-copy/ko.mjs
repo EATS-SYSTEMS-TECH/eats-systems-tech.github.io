@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE 홈페이지",
   google: "Google로 계속하기",
   apple: "Apple로 계속하기",
+  accessNotice: "권한이 있는 사용자만 관리 페이지에 접근할 수 있습니다.",
+  accessExplanation: "앱에 가입해도 웹사이트 관리 페이지에 접근할 권한은 부여되지 않습니다.",
   remember: "이 기기에서 로그인 상태 유지",
   signingInLabel: "로그인 중",
   legal: "로그인하면 {terms} 및 {privacy}에 동의하는 것으로 간주됩니다.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "로그인이 만료되었습니다. 다시 로그인하세요.",
   errorForbidden: "접근이 허용되지 않습니다. 관리자에게 문의하세요.",
   errorGeneric: "문제가 발생했습니다. 다시 시도하세요.",
-  errorNoAccount: "WIFIGATE 사용자 계정이 없습니다. 고객지원에 문의하세요: {email}",
+  errorNoAccount: "이 계정에는 접근 권한이 없습니다.",
   failedAttempts: "실패한 시도",
 };

@@ -9,9 +9,9 @@
     <title>Conectare | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Salt la conținutul principal</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Conectați-vă la WIFIGATE</h1>
         <a class="app-login__logo" href="/ro/" aria-label="Pagina principală WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Doar utilizatorii autorizați au acces la panoul de administrare.</strong>
+          <span>Înregistrarea în aplicație nu oferă acces la panoul de administrare al site-ului.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Mediu de testare local</strong>
           <p>Se folosesc conturi Google sau Apple simulate. Nu este nevoie de parola furnizorului.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Ați pierdut accesul? Contactați administratorul platformei pentru verificarea identității și recuperarea metodei de autentificare.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Închideți","mfaTimer":"Timp pentru introducerea codului:","mfaWaiting":"Se așteaptă rezultatul verificării trimise…","mfaExpired":"Încercarea de verificare a expirat. Începeți o verificare nouă pentru a avea din nou timp să introduceți codul.","mfaRestart":"Începeți o verificare nouă","authenticatorN":"Aplicație de autentificare {n}","verifying":"Se verifică...","checking":"Se verifică accesul dumneavoastră...","opening":"Se deschide panoul de control...","signingIn":"Se realizează conectarea...","humanReady":"Ați trecut verificarea. Acum puteți continua cu Google sau Apple.","accessUnavailable":"Accesul nu poate fi verificat acum. Încercați din nou.","gameTitle":"Nu sunt robot","gameInstruction":"Pentru confirmare, trageți mașina până la poarta deschisă","gameFooter":"Verificare umană · WIFIGATE","gameKeyboard":"Mașina este pe banda {lane} din 3. Tastele săgeți schimbă banda, Enter pornește mașina.","gameGate":"Poarta {n}, {state}","gateOpen":"deschisă","gateClosed":"închisă","gameRetry":"Nu chiar. Intrați pe poarta verde.","gameLocked":"Prea multe încercări. Încercați din nou peste {s} s.","gameDone":"Verificat. Nu sunteți robot.","errorCancelled":"Conectarea a fost anulată.","errorPopupBlocked":"Browserul a blocat fereastra de conectare.","errorInvalidCode":"Codul este greșit sau a expirat.","errorMissingCode":"Introduceți codul din aplicația de autentificare.","errorNetwork":"Conectarea nu este posibilă. Verificați conexiunea la rețea.","errorMfaCancelled":"Verificarea contului a fost anulată.","errorMfaExpired":"Încercarea de verificare a expirat. Conectați-vă din nou.","errorMfaUnsupported":"Acest cont nu are o aplicație de autentificare acceptată.","errorUnverifiedEmail":"Folosiți adresa de e-mail verificată, aprobată de administrator.","errorUnconfigured":"Setările de conectare lipsesc. Contactați asistența.","errorAppCheck":"Verificarea browserului a eșuat. Reîncărcați pagina și încercați din nou. Dacă problema persistă, contactați asistența.","errorServer":"Conectarea la serverul WIFIGATE nu este posibilă. Încercați din nou.","errorSessionExpired":"Sesiunea a expirat. Conectați-vă din nou.","errorForbidden":"Accesul nu este permis. Contactați administratorul.","errorGeneric":"A apărut o problemă. Încercați din nou.","errorNoAccount":"Nu aveți un cont WIFIGATE. Contactați asistența: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Închideți","mfaTimer":"Timp pentru introducerea codului:","mfaWaiting":"Se așteaptă rezultatul verificării trimise…","mfaExpired":"Încercarea de verificare a expirat. Începeți o verificare nouă pentru a avea din nou timp să introduceți codul.","mfaRestart":"Începeți o verificare nouă","authenticatorN":"Aplicație de autentificare {n}","verifying":"Se verifică...","checking":"Se verifică accesul dumneavoastră...","opening":"Se deschide panoul de control...","signingIn":"Se realizează conectarea...","humanReady":"Ați trecut verificarea. Acum puteți continua cu Google sau Apple.","accessUnavailable":"Accesul nu poate fi verificat acum. Încercați din nou.","gameTitle":"Nu sunt robot","gameInstruction":"Pentru confirmare, trageți mașina până la poarta deschisă","gameFooter":"Verificare umană · WIFIGATE","gameKeyboard":"Mașina este pe banda {lane} din 3. Tastele săgeți schimbă banda, Enter pornește mașina.","gameGate":"Poarta {n}, {state}","gateOpen":"deschisă","gateClosed":"închisă","gameRetry":"Nu chiar. Intrați pe poarta verde.","gameLocked":"Prea multe încercări. Încercați din nou peste {s} s.","gameDone":"Verificat. Nu sunteți robot.","errorCancelled":"Conectarea a fost anulată.","errorPopupBlocked":"Browserul a blocat fereastra de conectare.","errorInvalidCode":"Codul este greșit sau a expirat.","errorMissingCode":"Introduceți codul din aplicația de autentificare.","errorNetwork":"Conectarea nu este posibilă. Verificați conexiunea la rețea.","errorMfaCancelled":"Verificarea contului a fost anulată.","errorMfaExpired":"Încercarea de verificare a expirat. Conectați-vă din nou.","errorMfaUnsupported":"Acest cont nu are o aplicație de autentificare acceptată.","errorUnverifiedEmail":"Folosiți adresa de e-mail verificată, aprobată de administrator.","errorUnconfigured":"Setările de conectare lipsesc. Contactați asistența.","errorAppCheck":"Verificarea browserului a eșuat. Reîncărcați pagina și încercați din nou. Dacă problema persistă, contactați asistența.","errorServer":"Conectarea la serverul WIFIGATE nu este posibilă. Încercați din nou.","errorSessionExpired":"Sesiunea a expirat. Conectați-vă din nou.","errorForbidden":"Accesul nu este permis. Contactați administratorul.","errorGeneric":"A apărut o problemă. Încercați din nou.","errorNoAccount":"Acest cont nu are acces."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ro":{"title":"Preferințe privind confidențialitatea și cookie-urile","description":"Folosim cookie-uri necesare pentru funcționarea site-ului. Cu acordul dumneavoastră, folosim și Google Analytics pentru a înțelege cum este utilizat site-ul și pentru a-l îmbunătăți. Puteți schimba alegerea în orice moment.","privacy":"Politica de confidențialitate","cookies":"Politica de cookie-uri","settings":"Setări","accept":"Acceptați toate","reject":"Respingeți toate","save":"Salvați alegerea","necessary":"Cookie-uri necesare","necessaryHelp":"Necesare pentru funcționarea site-ului și pentru păstrarea preferințelor dumneavoastră. Întotdeauna active.","alwaysOn":"Întotdeauna active","analytics":"Cookie-uri de analiză","analyticsHelp":"Google Analytics măsoară utilizarea site-ului numai dacă vă dați acordul.","reopen":"Setări pentru cookie-uri","close":"Închideți setările","banner":"Folosim cookie-uri pentru a analiza traficul site-ului cu Google Analytics. Măsurarea se face numai cu acordul dumneavoastră. Mai multe informații:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -9,9 +9,9 @@
     <title>כניסה | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">כניסה ל־WIFIGATE</h1>
         <a class="app-login__logo" href="/he/" aria-label="דף הבית של WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>הכניסה לאזור הניהול מיועדת לבעלי הרשאה בלבד.</strong>
+          <span>הרשמה באפליקציה אינה מקנה גישה לאזור הניהול באתר.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>סביבת בדיקה מקומית</strong>
           <p>משתמשים בחשבונות Google או Apple מדומים. אין צורך בסיסמה של הספק.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">איבדתם גישה? פנו למנהל הפלטפורמה לאימות זהות ושחזור אמצעי האימות.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"סגירה","mfaTimer":"זמן להזנת הקוד:","mfaWaiting":"ממתינים לתוצאת האימות שנשלח…","mfaExpired":"פג תוקף ניסיון האימות. התחילו אימות חדש כדי לקבל זמן חדש להזנת הקוד.","mfaRestart":"התחלת אימות חדש","authenticatorN":"אפליקציית אימות {n}","verifying":"מאמתים...","checking":"בודקים את הגישה שלכם...","opening":"פותחים את לוח הבקרה...","signingIn":"מתחברים...","humanReady":"עברתם. עכשיו אפשר להמשיך עם Google או Apple.","accessUnavailable":"לא ניתן לבדוק גישה כרגע. נא לנסות שוב.","gameTitle":"אני לא רובוט","gameInstruction":"כדי לאשר, גררו את המכונית לשער הפתוח","gameFooter":"בדיקת אנושיות · WIFIGATE","gameKeyboard":"המכונית בנתיב {lane} מתוך 3. החיצים מחליפים נתיב, Enter נוסע.","gameGate":"שער {n}, {state}","gateOpen":"פתוח","gateClosed":"סגור","gameRetry":"לא בדיוק. היכנסו לשער הירוק.","gameLocked":"יותר מדי ניסיונות. נסו שוב בעוד {s} שניות.","gameDone":"אומת. אתם לא רובוט.","errorCancelled":"ההתחברות בוטלה.","errorPopupBlocked":"הדפדפן חסם את חלון ההתחברות.","errorInvalidCode":"הקוד שגוי או שפג תוקפו.","errorMissingCode":"יש להזין את הקוד מאפליקציית האימות.","errorNetwork":"לא ניתן להתחבר. יש לבדוק את החיבור לרשת.","errorMfaCancelled":"אימות החשבון בוטל.","errorMfaExpired":"פג תוקף ניסיון האימות. יש להתחבר שוב.","errorMfaUnsupported":"אין בחשבון הזה אפליקציית אימות נתמכת.","errorUnverifiedEmail":"יש להשתמש באימייל המאומת שאושר על ידי המנהל.","errorUnconfigured":"הגדרות ההתחברות חסרות. נא לפנות לתמיכה.","errorAppCheck":"אימות הדפדפן נכשל. יש לרענן את הדף ולנסות שוב. אם הבעיה נמשכת, פנו לתמיכה.","errorServer":"לא ניתן להתחבר לשרת WIFIGATE. נא לנסות שוב.","errorSessionExpired":"פג תוקף ההתחברות. יש להתחבר שוב.","errorForbidden":"הגישה אינה מורשית. יש לפנות למנהל המערכת.","errorGeneric":"משהו השתבש. נא לנסות שוב.","errorNoAccount":"אין לכם משתמש ב־WIFIGATE. נא לפנות לתמיכה: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"סגירה","mfaTimer":"זמן להזנת הקוד:","mfaWaiting":"ממתינים לתוצאת האימות שנשלח…","mfaExpired":"פג תוקף ניסיון האימות. התחילו אימות חדש כדי לקבל זמן חדש להזנת הקוד.","mfaRestart":"התחלת אימות חדש","authenticatorN":"אפליקציית אימות {n}","verifying":"מאמתים...","checking":"בודקים את הגישה שלכם...","opening":"פותחים את לוח הבקרה...","signingIn":"מתחברים...","humanReady":"עברתם. עכשיו אפשר להמשיך עם Google או Apple.","accessUnavailable":"לא ניתן לבדוק גישה כרגע. נא לנסות שוב.","gameTitle":"אני לא רובוט","gameInstruction":"כדי לאשר, גררו את המכונית לשער הפתוח","gameFooter":"בדיקת אנושיות · WIFIGATE","gameKeyboard":"המכונית בנתיב {lane} מתוך 3. החיצים מחליפים נתיב, Enter נוסע.","gameGate":"שער {n}, {state}","gateOpen":"פתוח","gateClosed":"סגור","gameRetry":"לא בדיוק. היכנסו לשער הירוק.","gameLocked":"יותר מדי ניסיונות. נסו שוב בעוד {s} שניות.","gameDone":"אומת. אתם לא רובוט.","errorCancelled":"ההתחברות בוטלה.","errorPopupBlocked":"הדפדפן חסם את חלון ההתחברות.","errorInvalidCode":"הקוד שגוי או שפג תוקפו.","errorMissingCode":"יש להזין את הקוד מאפליקציית האימות.","errorNetwork":"לא ניתן להתחבר. יש לבדוק את החיבור לרשת.","errorMfaCancelled":"אימות החשבון בוטל.","errorMfaExpired":"פג תוקף ניסיון האימות. יש להתחבר שוב.","errorMfaUnsupported":"אין בחשבון הזה אפליקציית אימות נתמכת.","errorUnverifiedEmail":"יש להשתמש באימייל המאומת שאושר על ידי המנהל.","errorUnconfigured":"הגדרות ההתחברות חסרות. נא לפנות לתמיכה.","errorAppCheck":"אימות הדפדפן נכשל. יש לרענן את הדף ולנסות שוב. אם הבעיה נמשכת, פנו לתמיכה.","errorServer":"לא ניתן להתחבר לשרת WIFIGATE. נא לנסות שוב.","errorSessionExpired":"פג תוקף ההתחברות. יש להתחבר שוב.","errorForbidden":"הגישה אינה מורשית. יש לפנות למנהל המערכת.","errorGeneric":"משהו השתבש. נא לנסות שוב.","errorNoAccount":"לחשבון שבחרתם אין הרשאת גישה."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"he":{"title":"העדפות פרטיות ועוגיות","description":"אנחנו משתמשים בעוגיות הכרחיות לתפעול האתר. בהסכמתכם נשתמש גם ב־Google Analytics כדי להבין את השימוש באתר ולשפר אותו. תוכלו לשנות את הבחירה בכל עת.","privacy":"מדיניות פרטיות","cookies":"מדיניות עוגיות","settings":"הגדרות","accept":"אישור הכול","reject":"דחיית הכול","save":"שמירת הבחירה","necessary":"עוגיות הכרחיות","necessaryHelp":"נדרשות לתפעול האתר ולשמירת ההעדפות שלכם. פועלות תמיד.","alwaysOn":"פעיל תמיד","analytics":"עוגיות מדידה","analyticsHelp":"Google Analytics מודד שימוש באתר רק אם תאשרו זאת.","reopen":"הגדרות עוגיות","close":"סגירת ההגדרות","banner":"אנחנו משתמשים בעוגיות כדי לנתח את התעבורה באתר באמצעות Google Analytics. המדידה פועלת רק בהסכמתכם. למידע נוסף:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

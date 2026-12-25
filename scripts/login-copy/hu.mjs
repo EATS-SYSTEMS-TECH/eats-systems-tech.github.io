@@ -6,6 +6,8 @@ export default {
   home: "A WIFIGATE kezdőlapja",
   google: "Folytatás Google-fiókkal",
   apple: "Folytatás Apple-fiókkal",
+  accessNotice: "A kezelőfelületet csak jogosult felhasználók érhetik el.",
+  accessExplanation: "Az alkalmazásban végzett regisztráció nem ad hozzáférést a webhely kezelőfelületéhez.",
   remember: "Emlékezzen rám ezen az eszközön",
   signingInLabel: "Bejelentkezés folyamatban",
   legal: "A bejelentkezéssel elfogadja a következőket: {terms} és {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "A bejelentkezés lejárt. Jelentkezzen be újra.",
   errorForbidden: "A hozzáférés nem engedélyezett. Forduljon az adminisztrátorhoz.",
   errorGeneric: "Hiba történt. Próbálja újra.",
-  errorNoAccount: "Önnek nincs WIFIGATE-fiókja. Forduljon az ügyfélszolgálathoz: {email}",
+  errorNoAccount: "Ennek a fióknak nincs hozzáférése.",
   failedAttempts: "Sikertelen próbálkozások",
 };

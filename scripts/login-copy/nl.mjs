@@ -6,6 +6,8 @@ export default {
   home: "Startpagina van WIFIGATE",
   google: "Doorgaan met Google",
   apple: "Doorgaan met Apple",
+  accessNotice: "Alleen bevoegde gebruikers hebben toegang tot de beheeromgeving.",
+  accessExplanation: "Registratie in de app geeft geen toegang tot de beheeromgeving van de website.",
   remember: "Onthoud mij op dit apparaat",
   signingInLabel: "Bezig met inloggen",
   legal: "Door in te loggen ga je akkoord met de {terms} en het {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Je sessie is verlopen. Log opnieuw in.",
   errorForbidden: "Je hebt geen toegang. Neem contact op met de systeembeheerder.",
   errorGeneric: "Er is iets misgegaan. Probeer het opnieuw.",
-  errorNoAccount: "Je hebt geen WIFIGATE-account. Neem contact op met support: {email}",
+  errorNoAccount: "Dit account heeft geen toegang.",
   failedAttempts: "Mislukte pogingen",
 };

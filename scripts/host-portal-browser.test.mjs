@@ -376,13 +376,12 @@ try {
     await t.context.close();
   }
   {
-    // Denied in Host and no plan in Pay or Manager: no WIFIGATE account.
+    // Denied in Host and no plan in Pay or Manager means no dashboard access.
     const t = await scenario({ role: null, access: { state: "denied" } });
     await openPortal(t);
     await t.page.waitForURL(origin + "/login/?reason=no-account");
-    await t.page
-      .locator('#login-status a[href="mailto:support@wifigate.io"]')
-      .waitFor();
+    await t.page.locator("#login-status", { hasText: "This account does not have access." }).waitFor();
+    await t.page.locator('a[href="mailto:support@wifigate.io"]').waitFor();
     await t.context.close();
   }
   for (const options of [{ incomplete: true }, { errorStatus: 503 }]) {
@@ -432,7 +431,7 @@ try {
   assert.equal(await admin.page.locator('#host-sidebar [data-view-id="overview"]').count(), 0);
   await admin.page.goto(origin + "/dashboard/host/overview/");
   await admin.page.waitForURL(origin + "/dashboard/platform/?product=host");
-  await admin.page.getByText("This page is available to WIFIGATE administrators only.", { exact: true }).waitFor();
+  await admin.page.getByText("This page is for WIFIGATE Founders only.", { exact: true }).waitFor();
   assert.equal(await admin.page.locator("#admin-overview").count(), 0);
   assert.equal(admin.calls.some((call) => call.path?.startsWith("/api/v1/platform/directory")), false,
     "a Host product admin does not acquire global platform authority");
@@ -455,7 +454,7 @@ try {
   });
   await hebrewAdmin.page.goto(origin + "/dashboard/host/overview/?lang=he");
   await hebrewAdmin.page.waitForURL(origin + "/dashboard/platform/?product=host&lang=he");
-  await hebrewAdmin.page.getByText("המסך זמין למנהלי WIFIGATE בלבד.", { exact: true }).waitFor();
+  await hebrewAdmin.page.getByText("המסך זמין למייסדי WIFIGATE בלבד.", { exact: true }).waitFor();
   assert.equal(
     hebrewAdmin.calls.some((call) => ["/api/v1/platform/directory/access", "/api/v1/admin/people"].includes(call.path)),
     false,
@@ -477,7 +476,8 @@ try {
     const { renderOwnerMembershipInvitations } = await import("/js/host-membership-invitations.js");
     const container = document.createElement("div");
     container.id = "owner-invitation-regression";
-    document.body.append(container);
+    // Mount the fixture in the workspace, clear of the accessibility footer.
+    document.querySelector("#dashboard-content").prepend(container);
     window.ownerInvitationCurrent = true;
     await renderOwnerMembershipInvitations({ container, user: getAuth().currentUser, organization: { id: "fixture-org", membership: { role: "owner" }, workspace: { role: "owner", permissions: ["members:write"] } }, isCurrent: () => window.ownerInvitationCurrent });
   });

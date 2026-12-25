@@ -131,9 +131,10 @@ test("sign-in: with the cookie banner showing the button covers neither the card
         await page.waitForFunction(() => document.body.classList.contains("has-cookie-banner"));
         const layout = await page.evaluate(() => {
           const box = (selector) => document.querySelector(selector).getBoundingClientRect().toJSON();
-          return { card: box(".app-login__card"), fab: box("#a11y-fab"), banner: box(".cookie-consent") };
+          return { card: box(".app-login__card"), fab: box("#a11y-fab"), banner: box(".cookie-consent"), notice: box("#login-access strong") };
         });
         const where = `${code} ${viewport.width}x${viewport.height}`;
+        assert.ok(layout.notice.height > 0 && layout.notice.top >= layout.card.top && layout.notice.bottom <= layout.card.bottom, `${where}: the access notice is visible before sign-in`);
         assert.equal(overlap(layout.card, layout.fab), false, `${where}: the button covers the card`);
         assert.equal(overlap(layout.banner, layout.fab), false, `${where}: the button covers the banner`);
         assert.ok(layout.fab.top >= 0 && layout.fab.bottom <= viewport.height, `${where}: the button is on screen`);

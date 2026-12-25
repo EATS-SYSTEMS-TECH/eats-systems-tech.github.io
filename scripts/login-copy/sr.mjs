@@ -6,6 +6,8 @@ export default {
   home: "Почетна страница WIFIGATE",
   google: "Настави уз Google",
   apple: "Настави уз Apple",
+  accessNotice: "Само овлашћени корисници имају приступ контролној табли.",
+  accessExplanation: "Регистрацијом у апликацији не добијате приступ контролној табли на сајту.",
   remember: "Запамти ме на овом уређају",
   signingInLabel: "Пријављивање",
   legal: "Пријавом прихватате документе {terms} и {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Ваша пријава је истекла. Пријавите се поново.",
   errorForbidden: "Приступ није дозвољен. Обратите се администратору система.",
   errorGeneric: "Нешто није у реду. Покушајте поново.",
-  errorNoAccount: "Немате WIFIGATE налог. Обратите се подршци: {email}",
+  errorNoAccount: "Овај налог нема приступ.",
   failedAttempts: "Неуспели покушаји",
 };

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import { load } from "cheerio";
 import { loadLoginCopy, renderLoginPage, validateLoginCopy } from "./login-pages.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 
@@ -25,6 +26,23 @@ test("each sign-in page is in its own language with a picker of every language",
     const runtime = JSON.parse(html.match(/<script type="application\/json" id="login-copy">(.*?)<\/script>/s)[1]);
     assert.equal(runtime.gameTitle, copies[code].gameTitle);
     if (code !== "en") assert.ok(!html.includes(copies.en.google));
+  }
+});
+
+test("the published pages explain management access before sign-in, independently of login errors", async () => {
+  assert.equal(copies.he.accessNotice, "הכניסה לאזור הניהול מיועדת לבעלי הרשאה בלבד.");
+  for (const { code } of SITE_LANGUAGES) {
+    const base = code === "en" ? "" : `${code.toLowerCase()}/`;
+    const html = await fs.readFile(new URL(`../${base}login/index.html`, import.meta.url), "utf8");
+    const $ = load(html);
+    const notice = $(".app-login__card > #login-access");
+    assert.equal(notice.find("strong").text(), copies[code].accessNotice, code);
+    assert.equal(notice.find("span").text(), copies[code].accessExplanation, code);
+    assert.equal($("#login-status").text(), "", code);
+    assert.equal($('.app-login__card > a[href="mailto:support@wifigate.io"][dir="ltr"]').length, 1, code);
+    const runtime = JSON.parse($("#login-copy").text());
+    assert.equal(runtime.errorNoAccount, copies[code].errorNoAccount, code);
+    assert.doesNotMatch(runtime.errorNoAccount, /\{email\}/);
   }
 });
 

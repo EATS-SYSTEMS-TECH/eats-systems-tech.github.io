@@ -9,9 +9,9 @@
     <title>登入 | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">跳到主要內容</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">登入 WIFIGATE</h1>
         <a class="app-login__logo" href="/zh-hant/" aria-label="WIFIGATE 首頁"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>只有獲得授權的使用者才能進入管理後台。</strong>
+          <span>在應用程式中註冊並不會取得網站管理後台的存取權限。</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>本機測試環境</strong>
           <p>請使用模擬的 Google 或 Apple 帳戶，不需要供應商的密碼。</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">無法使用驗證器？請聯絡平台管理員，以驗證身分並復原驗證方式。</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"關閉","mfaTimer":"輸入驗證碼的剩餘時間：","mfaWaiting":"正在等待已送出的驗證結果…","mfaExpired":"這次驗證已逾時。請開始新的驗證，以重新取得輸入驗證碼的時間。","mfaRestart":"開始新的驗證","authenticatorN":"驗證器 App {n}","verifying":"正在驗證…","checking":"正在檢查您的存取權限…","opening":"正在開啟控制台…","signingIn":"正在登入…","humanReady":"驗證通過。現在可以使用 Google 或 Apple 繼續。","accessUnavailable":"目前無法檢查存取權限，請再試一次。","gameTitle":"我不是機器人","gameInstruction":"請將汽車拖到開啟的大門，以完成確認","gameFooter":"真人驗證 · WIFIGATE","gameKeyboard":"汽車位於第 {lane} 車道，共 3 條。方向鍵可切換車道，按 Enter 鍵前進。","gameGate":"大門 {n}，{state}","gateOpen":"開啟","gateClosed":"關閉","gameRetry":"差一點。請開進綠色的大門。","gameLocked":"嘗試次數過多，請在 {s} 秒後再試一次。","gameDone":"驗證成功。您不是機器人。","errorCancelled":"登入已取消。","errorPopupBlocked":"瀏覽器封鎖了登入視窗。","errorInvalidCode":"驗證碼錯誤或已過期。","errorMissingCode":"請輸入驗證器 App 中的驗證碼。","errorNetwork":"無法連線，請檢查網路連線。","errorMfaCancelled":"帳戶驗證已取消。","errorMfaExpired":"這次驗證已逾時，請重新登入。","errorMfaUnsupported":"此帳戶沒有支援的驗證器 App。","errorUnverifiedEmail":"請使用管理員核准的已驗證電子郵件地址。","errorUnconfigured":"缺少登入設定，請聯絡客服。","errorAppCheck":"瀏覽器驗證失敗。請重新載入頁面後再試一次。若問題持續，請聯絡客服。","errorServer":"無法連線至 WIFIGATE 伺服器，請再試一次。","errorSessionExpired":"登入已過期，請重新登入。","errorForbidden":"您沒有存取權限，請聯絡系統管理員。","errorGeneric":"發生錯誤，請再試一次。","errorNoAccount":"您還沒有 WIFIGATE 使用者帳戶，請聯絡客服：{email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"關閉","mfaTimer":"輸入驗證碼的剩餘時間：","mfaWaiting":"正在等待已送出的驗證結果…","mfaExpired":"這次驗證已逾時。請開始新的驗證，以重新取得輸入驗證碼的時間。","mfaRestart":"開始新的驗證","authenticatorN":"驗證器 App {n}","verifying":"正在驗證…","checking":"正在檢查您的存取權限…","opening":"正在開啟控制台…","signingIn":"正在登入…","humanReady":"驗證通過。現在可以使用 Google 或 Apple 繼續。","accessUnavailable":"目前無法檢查存取權限，請再試一次。","gameTitle":"我不是機器人","gameInstruction":"請將汽車拖到開啟的大門，以完成確認","gameFooter":"真人驗證 · WIFIGATE","gameKeyboard":"汽車位於第 {lane} 車道，共 3 條。方向鍵可切換車道，按 Enter 鍵前進。","gameGate":"大門 {n}，{state}","gateOpen":"開啟","gateClosed":"關閉","gameRetry":"差一點。請開進綠色的大門。","gameLocked":"嘗試次數過多，請在 {s} 秒後再試一次。","gameDone":"驗證成功。您不是機器人。","errorCancelled":"登入已取消。","errorPopupBlocked":"瀏覽器封鎖了登入視窗。","errorInvalidCode":"驗證碼錯誤或已過期。","errorMissingCode":"請輸入驗證器 App 中的驗證碼。","errorNetwork":"無法連線，請檢查網路連線。","errorMfaCancelled":"帳戶驗證已取消。","errorMfaExpired":"這次驗證已逾時，請重新登入。","errorMfaUnsupported":"此帳戶沒有支援的驗證器 App。","errorUnverifiedEmail":"請使用管理員核准的已驗證電子郵件地址。","errorUnconfigured":"缺少登入設定，請聯絡客服。","errorAppCheck":"瀏覽器驗證失敗。請重新載入頁面後再試一次。若問題持續，請聯絡客服。","errorServer":"無法連線至 WIFIGATE 伺服器，請再試一次。","errorSessionExpired":"登入已過期，請重新登入。","errorForbidden":"您沒有存取權限，請聯絡系統管理員。","errorGeneric":"發生錯誤，請再試一次。","errorNoAccount":"此帳戶沒有存取權限。"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"zh-Hant":{"title":"隱私權與 Cookie 偏好設定","description":"我們使用必要的 Cookie 來維持網站運作。經您同意，我們也會使用 Google Analytics 了解網站的使用情形並加以改善。您可以隨時變更您的選擇。","privacy":"隱私權政策","cookies":"Cookie 政策","settings":"設定","accept":"全部接受","reject":"全部拒絕","save":"儲存選擇","necessary":"必要 Cookie","necessaryHelp":"網站運作及記住您的偏好設定所必需，一律啟用。","alwaysOn":"一律啟用","analytics":"分析 Cookie","analyticsHelp":"Google Analytics 僅在您允許時，才會統計網站使用情形。","reopen":"Cookie 設定","close":"關閉設定","banner":"我們使用 Cookie，透過 Google Analytics 分析網站流量。僅在您同意後才會進行分析。了解更多："}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

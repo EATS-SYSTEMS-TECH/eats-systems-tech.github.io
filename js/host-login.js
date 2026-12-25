@@ -57,7 +57,6 @@ const language = document.documentElement.lang;
 const copy = JSON.parse(document.querySelector("#login-copy").textContent);
 const query = new URLSearchParams(location.search);
 const requestedPath = query.get("next");
-const SUPPORT_EMAIL = "support@wifigate.io";
 const ERROR_COPY = {
   // Sign-in refusals (platform-model.js signInRefusal); a dashboard that
   // refuses a session sends the reason back as ?reason=.
@@ -126,22 +125,9 @@ function hideProgress() {
     progress.hidden = true;
   }
 }
-// The no-account message carries {email}: the support address as a mail link.
-function showMessage(text) {
-  const [before, after] = text.split("{email}");
-  if (after === undefined) {
-    status.textContent = text;
-    return;
-  }
-  const link = document.createElement("a");
-  link.href = `mailto:${SUPPORT_EMAIL}`;
-  link.dir = "ltr";
-  link.textContent = SUPPORT_EMAIL;
-  status.replaceChildren(before, link, after);
-}
 if (signInRefusals.includes(query.get("reason"))) {
   refused = true;
-  showMessage(copy[ERROR_COPY[query.get("reason")]]);
+  status.textContent = copy[ERROR_COPY[query.get("reason")]];
 }
 function setBusy(value) {
   busy = value;
@@ -158,7 +144,7 @@ function updateAttempts() {
   rememberBox.disabled = busy || locked;
   if (locked) {
     hideProgress();
-    showMessage(copy.gameLocked.replace("{s}", String(Math.max(1, Math.ceil((Date.parse(state.lockedUntil) - Date.now()) / 1000)))));
+    status.textContent = copy.gameLocked.replace("{s}", String(Math.max(1, Math.ceil((Date.parse(state.lockedUntil) - Date.now()) / 1000))));
   }
 }
 let hadLock = Boolean(attemptHint.current().lockedUntil);
@@ -214,11 +200,10 @@ async function finishLogin(user) {
 function report(error) {
   hideProgress();
   if (attemptHint.current().lockedUntil) { updateAttempts(); return; }
-  showMessage(
+  status.textContent =
     error.status >= 500 || error.code === "HOST_API_UNAVAILABLE"
       ? copy.accessUnavailable
-      : errorMessage(error),
-  );
+      : errorMessage(error);
 }
 async function start() {
   setBusy(true);

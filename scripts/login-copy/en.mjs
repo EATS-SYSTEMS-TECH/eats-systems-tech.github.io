@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE home",
   google: "Continue with Google",
   apple: "Continue with Apple",
+  accessNotice: "Only authorized users can access the management area.",
+  accessExplanation: "Signing up in the app does not grant access to the website’s management area.",
   remember: "Remember me on this device",
   signingInLabel: "Signing in",
   legal: "By continuing you agree to the {terms} and {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Your session expired. Sign in again.",
   errorForbidden: "Access was not permitted. Contact your admin.",
   errorGeneric: "Something went wrong. Please try again.",
-  errorNoAccount: "You don't have a WIFIGATE account. Please contact support: {email}",
+  errorNoAccount: "This account does not have access.",
   failedAttempts: "Failed attempts",
 };

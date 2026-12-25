@@ -9,9 +9,9 @@
     <title>登录 | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">登录 WIFIGATE</h1>
         <a class="app-login__logo" href="/zh-hans/" aria-label="WIFIGATE 首页"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>仅限已获授权的用户访问管理后台。</strong>
+          <span>在应用中注册并不能获得网站管理后台的访问权限。</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>本地测试环境</strong>
           <p>请使用模拟的 Google 或 Apple 账号，无需输入服务商密码。</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">无法使用身份验证器？请联系平台管理员核实身份并恢复验证方式。</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"关闭","mfaTimer":"输入验证码的剩余时间：","mfaWaiting":"正在等待已提交的验证结果…","mfaExpired":"本次验证已过期。请开始新的验证，重新计时后再输入验证码。","mfaRestart":"开始新的验证","authenticatorN":"身份验证器 {n}","verifying":"正在验证…","checking":"正在检查您的访问权限…","opening":"正在打开控制台…","signingIn":"正在登录…","humanReady":"验证已通过。现在可以使用 Google 或 Apple 继续。","accessUnavailable":"暂时无法检查访问权限。请重试。","gameTitle":"我不是机器人","gameInstruction":"请把汽车拖入打开的大门，以完成确认","gameFooter":"人机验证 · WIFIGATE","gameKeyboard":"汽车位于第 {lane} 条车道，共 3 条。按方向键切换车道，按 Enter 键前进。","gameGate":"大门 {n}，{state}","gateOpen":"已打开","gateClosed":"已关闭","gameRetry":"差一点。请驶入绿色大门。","gameLocked":"尝试次数过多。请在 {s} 秒后重试。","gameDone":"验证成功。您不是机器人。","errorCancelled":"登录已取消。","errorPopupBlocked":"浏览器拦截了登录窗口。","errorInvalidCode":"验证码错误或已过期。","errorMissingCode":"请输入身份验证器中的验证码。","errorNetwork":"无法连接。请检查网络连接。","errorMfaCancelled":"账号验证已取消。","errorMfaExpired":"本次验证已过期。请重新登录。","errorMfaUnsupported":"此账号没有受支持的身份验证器。","errorUnverifiedEmail":"请使用经管理员批准的已验证邮箱。","errorUnconfigured":"缺少登录设置。请联系技术支持。","errorAppCheck":"浏览器验证失败。请刷新页面后重试。如果问题仍然存在，请联系技术支持。","errorServer":"无法连接 WIFIGATE 服务器。请重试。","errorSessionExpired":"登录已过期。请重新登录。","errorForbidden":"访问未获授权。请联系系统管理员。","errorGeneric":"出了点问题。请重试。","errorNoAccount":"您还没有 WIFIGATE 账号。请联系技术支持：{email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"关闭","mfaTimer":"输入验证码的剩余时间：","mfaWaiting":"正在等待已提交的验证结果…","mfaExpired":"本次验证已过期。请开始新的验证，重新计时后再输入验证码。","mfaRestart":"开始新的验证","authenticatorN":"身份验证器 {n}","verifying":"正在验证…","checking":"正在检查您的访问权限…","opening":"正在打开控制台…","signingIn":"正在登录…","humanReady":"验证已通过。现在可以使用 Google 或 Apple 继续。","accessUnavailable":"暂时无法检查访问权限。请重试。","gameTitle":"我不是机器人","gameInstruction":"请把汽车拖入打开的大门，以完成确认","gameFooter":"人机验证 · WIFIGATE","gameKeyboard":"汽车位于第 {lane} 条车道，共 3 条。按方向键切换车道，按 Enter 键前进。","gameGate":"大门 {n}，{state}","gateOpen":"已打开","gateClosed":"已关闭","gameRetry":"差一点。请驶入绿色大门。","gameLocked":"尝试次数过多。请在 {s} 秒后重试。","gameDone":"验证成功。您不是机器人。","errorCancelled":"登录已取消。","errorPopupBlocked":"浏览器拦截了登录窗口。","errorInvalidCode":"验证码错误或已过期。","errorMissingCode":"请输入身份验证器中的验证码。","errorNetwork":"无法连接。请检查网络连接。","errorMfaCancelled":"账号验证已取消。","errorMfaExpired":"本次验证已过期。请重新登录。","errorMfaUnsupported":"此账号没有受支持的身份验证器。","errorUnverifiedEmail":"请使用经管理员批准的已验证邮箱。","errorUnconfigured":"缺少登录设置。请联系技术支持。","errorAppCheck":"浏览器验证失败。请刷新页面后重试。如果问题仍然存在，请联系技术支持。","errorServer":"无法连接 WIFIGATE 服务器。请重试。","errorSessionExpired":"登录已过期。请重新登录。","errorForbidden":"访问未获授权。请联系系统管理员。","errorGeneric":"出了点问题。请重试。","errorNoAccount":"此账号没有访问权限。"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"zh-Hans":{"title":"隐私与 Cookie 偏好设置","description":"我们使用必要的 Cookie 来维持网站运行。经您同意，我们还会使用 Google Analytics 了解网站的使用情况并加以改进。您可以随时更改您的选择。","privacy":"隐私政策","cookies":"Cookie 政策","settings":"设置","accept":"全部接受","reject":"全部拒绝","save":"保存选择","necessary":"必要 Cookie","necessaryHelp":"用于网站正常运行并记住您的偏好。始终启用。","alwaysOn":"始终启用","analytics":"分析 Cookie","analyticsHelp":"仅在您允许的情况下，Google Analytics 才会统计网站使用情况。","reopen":"Cookie 设置","close":"关闭设置","banner":"我们使用 Cookie，通过 Google Analytics 分析网站流量。仅在您同意后才会进行分析。了解更多："}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

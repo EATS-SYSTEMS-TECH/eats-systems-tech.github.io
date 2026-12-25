@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE 首页",
   google: "使用 Google 继续",
   apple: "使用 Apple 继续",
+  accessNotice: "仅限已获授权的用户访问管理后台。",
+  accessExplanation: "在应用中注册并不能获得网站管理后台的访问权限。",
   remember: "在此设备上记住我",
   signingInLabel: "正在登录",
   legal: "登录即表示您同意{terms}和{privacy}。",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "登录已过期。请重新登录。",
   errorForbidden: "访问未获授权。请联系系统管理员。",
   errorGeneric: "出了点问题。请重试。",
-  errorNoAccount: "您还没有 WIFIGATE 账号。请联系技术支持：{email}",
+  errorNoAccount: "此账号没有访问权限。",
   failedAttempts: "失败次数",
 };

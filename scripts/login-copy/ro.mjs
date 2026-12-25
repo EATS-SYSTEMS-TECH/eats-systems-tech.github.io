@@ -6,6 +6,8 @@ export default {
   home: "Pagina principală WIFIGATE",
   google: "Continuați cu Google",
   apple: "Continuați cu Apple",
+  accessNotice: "Doar utilizatorii autorizați au acces la panoul de administrare.",
+  accessExplanation: "Înregistrarea în aplicație nu oferă acces la panoul de administrare al site-ului.",
   remember: "Țineți-mă minte pe acest dispozitiv",
   signingInLabel: "Se realizează conectarea",
   legal: "Prin conectare, acceptați {terms}, precum și {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Sesiunea a expirat. Conectați-vă din nou.",
   errorForbidden: "Accesul nu este permis. Contactați administratorul.",
   errorGeneric: "A apărut o problemă. Încercați din nou.",
-  errorNoAccount: "Nu aveți un cont WIFIGATE. Contactați asistența: {email}",
+  errorNoAccount: "Acest cont nu are acces.",
   failedAttempts: "Încercări nereușite",
 };
