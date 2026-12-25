@@ -286,7 +286,7 @@ export function updateSharedHeader($, data, locale, key) {
   if (!hebrew && !translatedCart) $('.site-cart__drawer').attr('lang', 'en');
   // The order button leads to the order page of the page's language (js/shop-order.js).
   $('.site-cart__drawer').attr('data-order-href', locale === 'en' ? '/shop/order/' : `/${locale.toLowerCase()}/shop/order/`);
-  const cartVersion = '20261225coupon1';
+  const cartVersion = '20261225shutter199';
   $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=${cartVersion}">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);

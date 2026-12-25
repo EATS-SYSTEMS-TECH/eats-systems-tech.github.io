@@ -3,13 +3,13 @@
 // when the cart holds a controller and the order API records them, and then
 // continues to WhatsApp (js/shop-checkout.js). No online payment yet.
 // Delivery details stay in this page's form and the order request only.
-import { cartProduct } from "./cart-cookie.js?v=20261225coupon1";
-import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225coupon1";
-import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225coupon1";
-import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=20261225coupon1";
+import { cartProduct } from "./cart-cookie.js?v=20261225shutter199";
+import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225shutter199";
+import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225shutter199";
+import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=20261225shutter199";
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
-const loadCheckout = () => import("./shop-checkout.js?v=20261225coupon1");
+const loadCheckout = () => import("./shop-checkout.js?v=20261225shutter199");
 const loadShipping = () => import("./shop-shipping.js?v=20261224copy3");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
