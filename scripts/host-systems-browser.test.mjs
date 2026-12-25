@@ -358,7 +358,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       assert.deepEqual(await card(page, "room-1").locator(".system-workspace-actions [data-action]").evaluateAll(items => items.map(item => item.dataset.action)), ["link", "remove"]);
       await cardAction(page, "parking", "unlink");
       assert.equal(await card(page, "parking").locator(".system-badge").innerText(), "Grand Hotel");
-      assert.deepEqual(await card(page, "parking").locator(".system-workspace-actions [data-action]").evaluateAll(items => items.map(item => item.dataset.action)), ["unlink"]);
+      assert.deepEqual(await card(page, "parking").locator(".system-workspace-actions [data-action]").evaluateAll(items => items.map(item => item.dataset.action)), ["move", "unlink"]);
       await page.keyboard.press("Escape");
       // No ids, keys or fingerprints in the normal view.
       const text = await view.innerText();

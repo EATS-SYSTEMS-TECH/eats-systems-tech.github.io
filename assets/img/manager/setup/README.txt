@@ -24,7 +24,7 @@ app-profile.webp   Account check and WIFIGATE For Business entry point.
 app-business.webp  Host/Manager chooser, as shown by the captured app.
 app-export.webp    Local Admin system card with Export and Sync controls.
 
-Desktop final step — 2026-11-06
+Desktop final step — 2026-12-25
 
 desktop-my-systems-he.jpg and desktop-my-systems-en.jpg (1280 x 720)
 were captured from the actual website Manager components with the production

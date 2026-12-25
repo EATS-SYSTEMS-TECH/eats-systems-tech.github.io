@@ -1,5 +1,5 @@
 /* The authenticated Manager workspace. All shared controls stay scoped. */
-@import url("./manager-systems.css?v=20261225orgdelete1");
+@import url("./manager-systems.css?v=20261225drag2");
 @import url("./manager-overview.css?v=20261216city1");
 @font-face {
   font-family: Rubik;
@@ -172,6 +172,15 @@ body[data-product="manager"] #manager-root {
     border-radius: 0;
     flex-shrink: 0;
   }
+  .manager-nav .manager-help-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 13px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--wm-line);
+    flex-shrink: 0;
+  }
   :is(.manager-nav .manager-nav-title,.wm-tab-group) {
     display: block;
     padding: 4px 12px;
@@ -209,8 +218,6 @@ body[data-product="manager"] #manager-root {
     &:hover:not(:disabled) { color: #0757df; background: #f1f6ff; border: 0; }
     &:is([aria-selected=true],[aria-current=page]) { color: #075fea; background: var(--wm-soft); font-weight: 600; box-shadow: none; }
     :is(svg,img) { flex: 0 0 20px; width: 20px; height: 20px; }
-    &.wm-guide-link { margin-top: auto; min-height: 112px; padding: 14px 12px; color: var(--wm-ink); background: url(/assets/img/manager/group.svg) no-repeat bottom left/50% auto, linear-gradient(#f9fbff,#eaf3ff); border: 1px solid #d7e7ff; align-items: start; font-weight: 600; font-size: 14px; }
-    &.wm-guide-link:dir(ltr) { background-position: bottom right; }
     &:is(.wm-more,.wm-hide) { display: none; }
     &.wm-technical { font-size: 13px; padding-inline-start: 26px; min-height: 40px; }
   }
@@ -225,7 +232,7 @@ body[data-product="manager"] #manager-root {
     bdi:last-child { color: #334562; font-weight: 500; }
     svg { height: 13px; width: 13px; flex: none; color: #9fb4d1; }
   }
-  :is(.wm-trail,.manager-systems-row-tools,.wm-setting-links,.wm-preview header,.wm-guide-link):dir(rtl) svg:last-child,
+  :is(.wm-trail,.manager-systems-row-tools,.wm-setting-links,.wm-preview header):dir(rtl) svg:last-child,
   .wm-trail:dir(rtl) svg { transform: scaleX(-1); }
 }
 @media (max-width: 1040px) {
@@ -255,8 +262,8 @@ body[data-product="manager"] #manager-root {
       &:not(.wm-expanded) {
         .wm-selected-system { display: none; }
         .manager-personal-navigation { display: contents; }
-        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.wm-samples,.wm-guide-link,.wm-hide,.wm-tab-group,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
-        :is(button.manager-button,.wm-more):not(.wm-hide,.wm-samples,.wm-guide-link) {
+        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.manager-help-navigation,.wm-samples,.wm-hide,.wm-tab-group,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
+        :is(button.manager-button,.wm-more):not(.wm-hide,.wm-samples) {
           position: relative;
           display: flex;
           flex: 1 1 0;

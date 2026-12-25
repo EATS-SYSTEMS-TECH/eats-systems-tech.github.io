@@ -102,7 +102,7 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     const image = node("img");
     const desktop = asset === "desktop-my-systems";
     image.src = desktop
-      ? `/assets/img/manager/setup/${asset}-${language === "he" ? "he" : "en"}.jpg?v=20261106setup1`
+      ? `/assets/img/manager/setup/${asset}-${language === "he" ? "he" : "en"}.jpg?v=20261225drag1`
       : `/assets/img/manager/setup/${asset}.webp?v=20261105generic1`;
     image.alt = caption;
     image.loading = "lazy";

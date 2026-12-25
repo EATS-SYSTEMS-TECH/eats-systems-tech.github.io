@@ -1,6 +1,7 @@
 import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
+import { enableSystemDrag } from "./my-systems-drag.js";
 
 const node = (tag, text, cls) => {
   const el = document.createElement(tag);
@@ -27,6 +28,11 @@ const defaultSearchText = (system) =>
 // row's search matches (optional). `onDeleteOrganization(org, button)` starts
 // deleting an organization (optional). Only organizations that
 // `canDeleteOrganization(org)` allows offer it; the other rows never do.
+//
+// `onMoveSystem(system, org, card)` starts moving a system whose card was
+// dropped on another row (optional): `org` is that row's organization, or null
+// for the row without one. Only rows that `canMoveTo(org)` allows take a card;
+// `closedRowText(org)` says why an empty row does not.
 export function createMySystemsRows({
   systems,
   organizations = [],
@@ -35,6 +41,9 @@ export function createMySystemsRows({
   onOpenOrganization,
   onDeleteOrganization,
   canDeleteOrganization = () => false,
+  onMoveSystem,
+  canMoveTo = () => true,
+  closedRowText = () => undefined,
   searchText = defaultSearchText,
   language = "en",
 }) {
@@ -53,6 +62,9 @@ export function createMySystemsRows({
   const rtl = () => getComputedStyle(document.documentElement).direction === "rtl";
   // Search text per card, kept off the card so its markup stays the product's own.
   const cardText = new WeakMap();
+  // The rows that take a dropped card, and the systems whose card may be dragged.
+  const takes = new Set(onMoveSystem ? [null, ...organizations].filter(canMoveTo).map((org) => org?.id ?? null) : []);
+  const dragged = new WeakMap();
 
   // Previous and next buttons, always shown; disabled while there is nothing
   // further to scroll to. Touch users also swipe the row.
@@ -91,6 +103,7 @@ export function createMySystemsRows({
   const row = (key, title, rowSystems, { org = null, unlinked = false } = {}) => {
     const section = node("section", undefined, "manager-systems-row");
     section.dataset.row = key;
+    section.dataset.dropLabel = t("שחררו כאן", "Drop here");
     if (unlinked) section.dataset.unlinked = "";
     const head = node("header", undefined, "manager-systems-row-head");
     let mark;
@@ -113,22 +126,35 @@ export function createMySystemsRows({
     for (const system of rowSystems) {
       const card = renderCard(system);
       cardText.set(card, lower(searchText(system)));
+      if ([...takes].some((id) => id !== (organizationOf(system) ?? null))) {
+        dragged.set(card, system);
+        card.dataset.draggable = "";
+        const grip = node("span", undefined, "manager-system-grip");
+        grip.append(managerUiIcon("grip"));
+        card.append(grip);
+      }
       track.append(card);
     }
     // The empty place in the row: a row without systems, or no search match.
-    const placeholder = node(
-      "p",
-      unlinked
-        ? systems.length
-          ? t("כל המערכות שלכם משויכות לארגון.", "Every system of yours is in an organization.")
-          : t("עדיין אין לכם מערכות.", "You have no systems yet.")
-        : t(
-            "שייכו מערכת לארגון הזה מתפריט הפעולות שלה, בשורה ״ללא ארגון״.",
-            "Assign a system to this organization from its actions menu in the “No organization” row.",
-          ),
-      "manager-systems-row-empty",
-    );
+    // The row for an organization outside the list always holds a system.
+    const emptyText = unlinked
+      ? systems.length
+        ? t("כל המערכות שלכם משויכות לארגון.", "Every system of yours is in an organization.")
+        : t("עדיין אין לכם מערכות.", "You have no systems yet.")
+      : !org
+        ? undefined
+        : !onMoveSystem
+          ? t(
+              "שייכו מערכת לארגון הזה מתפריט הפעולות שלה, בשורה ״ללא ארגון״.",
+              "Assign a system to this organization from its actions menu in the “No organization” row.",
+            )
+          : takes.has(org.id)
+            ? t("גררו לכאן מערכת כדי לשייך אותה לארגון הזה.", "Drag a system here to assign it to this organization.")
+            : closedRowText(org);
+    const placeholder = node("p", emptyText, "manager-systems-row-empty");
     placeholder.hidden = rowSystems.length > 0;
+    // Nobody can say here how many systems its owner has in this organization.
+    counter.hidden = !rowSystems.length && Boolean(org && onMoveSystem && !takes.has(org.id));
     track.append(placeholder);
 
     const { nav, update } = scroller(track, title);
@@ -172,7 +198,7 @@ export function createMySystemsRows({
         card.hidden = Boolean(query) && !(cardText.get(card) ?? "").includes(query);
         if (!card.hidden) visible++;
       }
-      placeholder.textContent = t("לא נמצאו מערכות לחיפוש הזה.", "No systems match this search.");
+      placeholder.textContent = query ? t("לא נמצאו מערכות לחיפוש הזה.", "No systems match this search.") : emptyText;
       placeholder.hidden = visible > 0;
       counter.textContent =
         visible === rowSystems.length
@@ -186,27 +212,61 @@ export function createMySystemsRows({
     return section;
   };
 
-  const rows = organizations.map((org) =>
-    row(
+  const places = organizations.map((org) => ({
+    org,
+    accepts: takes.has(org.id),
+    section: row(
       "org-" + org.id,
       org.name,
       systems.filter((system) => organizationOf(system) === org.id),
       { org },
     ),
-  );
+  }));
   const elsewhere = systems.filter((system) => {
     const id = organizationOf(system);
     return id && !known.has(id);
   });
   if (elsewhere.length)
-    rows.push(row("other", t("ארגון אחר", "Another organization"), elsewhere));
-  rows.push(
-    row(
+    places.push({
+      accepts: false,
+      section: row("other", t("ארגון אחר", "Another organization"), elsewhere),
+    });
+  places.push({
+    org: null,
+    accepts: takes.has(null),
+    section: row(
       "none",
       t("ללא ארגון", "No organization"),
       systems.filter((system) => !organizationOf(system)),
       { unlinked: true },
     ),
+  });
+  const sections = places.map((place) => place.section);
+  if (!sections.some((section) => section.querySelector("[data-draggable]"))) return sections;
+  enableSystemDrag({
+    rows: places,
+    systemOf: (card) => dragged.get(card),
+    onDrop: (system, place, card) => onMoveSystem(system, place.org, card),
+  });
+  const hint = node("p", undefined, "manager-systems-hint");
+  hint.append(
+    managerUiIcon("grip"),
+    node(
+      "span",
+      t(
+        "כדי להעביר מערכת בין ארגונים, גררו את הכרטיס שלה לשורה אחרת.",
+        "To move a system between organizations, drag its card to another row.",
+      ),
+      "manager-hint-mouse",
+    ),
+    node(
+      "span",
+      t(
+        "כדי להעביר מערכת בין ארגונים, לחצו לחיצה ארוכה על הכרטיס שלה וגררו אותו לשורה אחרת.",
+        "To move a system between organizations, press and hold its card, then drag it to another row.",
+      ),
+      "manager-hint-touch",
+    ),
   );
-  return rows;
+  return [hint, ...sections];
 }

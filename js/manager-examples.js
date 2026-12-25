@@ -10,7 +10,6 @@ import {
 import { createManagerOrganizationCard } from "./manager-organization-card.js";
 import { renderManagerOrganization } from "./manager-organization.js";
 import { createManagerOrganizationGuide } from "./manager-organization-guide.js";
-import { createManagerAssignmentGuide } from "./manager-assignment-guide.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { createExampleOrganization } from "./manager-example-organization.js";
 
@@ -149,31 +148,9 @@ export function createManagerExamples({
     message.setAttribute("aria-live", "polite");
     container.append(message);
   }
-  function renderCards(
-    container,
-    systems = managerExampleSystems,
-    { collapsible = true } = {},
-  ) {
-    const section = el(
-        collapsible ? "details" : "section",
-        undefined,
-        collapsible
-          ? "manager-examples dashboard-examples"
-          : "manager-organization-systems",
-      ),
-      title = el("summary", t("דוגמאות", "Examples"));
-    if (collapsible)
-      section.append(
-        title,
-        el(
-          "p",
-          t(
-            "אפשר לנסות את כל מסכי הניהול על נתוני דוגמה, ללא חיבור למערכת פיזית.",
-            "Explore the management screens using sample data, without connecting to a physical gate.",
-          ),
-          "manager-muted",
-        ),
-      );
+  function renderCards(container, systems = managerExampleSystems) {
+    const section = el("section", undefined, "manager-organization-systems");
+    section.dataset.organizationSection = "systems";
     const grid = el("div", undefined, "manager-grid manager-example-grid");
     for (const system of systems) {
       const actions = renderSystemActions ? renderSystemActions(system) : el("div", undefined, "manager-system-actions");
@@ -189,8 +166,7 @@ export function createManagerExamples({
       );
     }
     section.append(grid);
-    if (collapsible) container.prepend(section);
-    else { section.dataset.organizationSection = "systems"; container.append(section); }
+    container.append(section);
     return section;
   }
   function renderOrganizationCard(container) {
@@ -291,11 +267,6 @@ export function createManagerExamples({
       isCurrent,
     });
     if (!isCurrent()) return;
-    const help = el("div", undefined, "manager-organization-systems-help");
-    help.dataset.organizationSection = "systems";
-    renderCards(help);
-    help.append(createManagerAssignmentGuide(language));
-    container.insertBefore(help, container.querySelector(".manager-organization-workspace"));
     const assigned = managerExampleSystems.filter(
       (system) =>
         selected.assignments.has(system.id),
@@ -318,7 +289,7 @@ export function createManagerExamples({
       empty.dataset.organizationSection = "systems";
       container.append(empty);
     }
-    renderCards(container, assigned, { collapsible: false });
+    renderCards(container, assigned);
   }
 
   return {

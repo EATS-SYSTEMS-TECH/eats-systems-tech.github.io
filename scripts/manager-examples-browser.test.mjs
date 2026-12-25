@@ -304,12 +304,16 @@ test("Manager example gate, Dual Control and group use real workspace controls w
             exact: true,
           })
           .click();
-        await workspace
-          .getByLabel(copy("ארגון", "Organization"), { exact: true })
-          .selectOption("example-manager-office");
-        await workspace
-          .getByRole("button", { name: copy("שמירה", "Save"), exact: true })
+        await page
+          .getByRole("dialog")
+          .getByRole("button", { name: "Example WIFIGATE Office", exact: true })
           .click();
+        await workspace
+          .getByText(
+            copy("השיוך נשמר בסימולציה בלבד.", "Assignment saved in the simulation only."),
+            { exact: true },
+          )
+          .waitFor();
         await workspace.locator("#manager-content .manager-facts").waitFor();
         assert.equal(
           calls.some(

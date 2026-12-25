@@ -182,6 +182,35 @@ cannot be undone. `POST /api/v1/manager/organizations/:orgId/archive` decides
 again. Host shows the same rows without this action: a Host organization's owner
 may not delete it. Tests: `scripts/manager-delete-organization-browser.test.mjs`.
 
+### Moving systems between organizations
+
+In Manager and Host, **My systems** has one row for each organization and a **No
+organization** row, and a system is in one organization at most. Dragging its
+card to another row (`js/my-systems-drag.js`) moves it: with a mouse at once,
+on a touch screen after a long press, so that a swipe still scrolls. Dropping it
+does not move anything yet. It opens one confirmation with the system, where it
+is and where it goes. Cancelling, Escape, a refusal or dropping it on its own row
+leaves the card where it was. For the keyboard and screen readers, the card's
+menu has the same moves with a list of the places, through the same
+confirmation. A row the person may not add systems to says so and takes no
+drop, and example systems are not dragged.
+
+Taking a system out of a Manager organization removes the gate's Wi-Fi networks
+until Wi-Fi is set up again beside it, so that confirmation says so; assigning a
+system that is in no organization does not touch its Wi-Fi and has no warning.
+Manager sends one `assign` request. A Host system that is already linked must be
+unlinked before it can be linked again, so its move is two requests in one
+dialog; when the second fails, the dialog says that the system is in no
+organization now and tries only the link again. Pay shows the same rows without
+dragging.
+
+The Manager sidebar ends with **Help**: **How do I add a system?** and **How do I
+assign a system to an organization?** open in dialogs. An organization's own page
+shows no examples and no guides. Tests:
+`scripts/manager-move-system-browser.test.mjs`,
+`scripts/host-move-system-browser.test.mjs` and
+`scripts/manager-setup-guide-browser.test.mjs`.
+
 ### Manager deployment configuration
 
 All authenticated website API requests now attach App Check through the shared

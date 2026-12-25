@@ -224,8 +224,8 @@ test("sample failure and cancellation restore the examples page or the second sa
     if (organization) {
       await page.locator(".manager-system-menu summary").click();
       await page.getByRole("button", { name: "Assign organization", exact: true }).click();
-      await page.getByLabel("Organization", { exact: true }).selectOption("example-manager-office");
-      await page.getByRole("button", { name: "Save", exact: true }).click();
+      await page.getByRole("dialog").getByRole("button", { name: "Example WIFIGATE Office", exact: true }).click();
+      await page.getByText("Assignment saved in the simulation only.", { exact: true }).waitFor();
       await page.locator("#manager-content .manager-facts").waitFor();
       await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
     }

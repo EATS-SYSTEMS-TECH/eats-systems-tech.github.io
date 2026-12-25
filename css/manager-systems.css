@@ -91,6 +91,9 @@ body[data-product="manager"] #manager-root {
     }
     .manager-systems-row-nav:has(button:disabled + button:disabled) { display: none; }
     .manager-systems-row-empty { margin: 0; padding: 16px; text-align: start; background: #ffffffb3; border: 1px dashed #cfdff5; border-radius: 14px; color: var(--wm-muted); grid-column: 1/-1; }
+    &:is([data-drop="open"],[data-drop="over"])::before { inset: -9px; }
+    &[data-drop="over"]::after { inset-block-start: -8px; }
+    > .manager-status { margin: 0 0 12px; }
   }
   .manager-view .manager-grid:has(.manager-system,.manager-systems-row-empty) {
     display: grid;
@@ -141,11 +144,14 @@ body[data-product="manager"] #manager-root {
       color: #095fe4; background: transparent; border: 0; box-shadow: none; font-size: 14px; font-weight: 600; text-align: start;
       &:hover:not(:disabled) { background: #f5f9ff; color: #064cb5; }
     }
+    .manager-system-actions:has(> .manager-system-unlink) { padding-bottom: 16px; }
     .manager-system-menu { position: absolute; top: 3px; inset-inline-end: 4px; margin: 0; }
     .manager-system-menu summary { background: transparent; color: #617899; border: 0; }
     .manager-system-menu summary:hover { background: var(--wm-soft); color: var(--wm-blue); }
     .manager-system-options { width: min(242px,70vw); inset-inline: auto 0; }
     .manager-system-options button.manager-system-remove { width: 100%; min-height: 44px; font-size: 14px; padding: 8px; color: #b42318; }
+    .manager-system-grip { inset-inline-end: 46px; }
+    &.manager-system-dragged { border-color: #8fb8ff; box-shadow: 0 20px 46px #1734554d; }
   }
   .manager-view .wm-list .manager-system {
     min-height: 90px;
@@ -158,6 +164,7 @@ body[data-product="manager"] #manager-root {
     .manager-system-card-head,.manager-system-card-identity,.manager-system-actions { grid-column: auto; padding: 0; border: 0; }
     .manager-system-menu { top: 16px; }
     .manager-system-art { display: none; }
+    .manager-system-grip { inset-block-start: 50%; inset-inline: 3px auto; translate: 0 -50%; }
   }
 }
 @media (max-width: 1280px) and (min-width: 1041px), (max-width: 900px) {
@@ -187,6 +194,7 @@ body[data-product="manager"] #manager-root {
       &:has(.manager-example-badge) .manager-system-card-head { display: flex; }
       .manager-system-card-identity { padding-inline-end: 47%; }
       .manager-system-art { width: 37%; inset-inline-end: 10%; top: 31%; max-height: 74px; }
+      .manager-system-grip { inset-block-start: 46px; inset-inline-end: 17px; }
     }
     .manager-view .manager-systems-row-head { gap: 4px; }
     .manager-view .manager-systems-row .manager-systems-row-head { gap: 4px; }

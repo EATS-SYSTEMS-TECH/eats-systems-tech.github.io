@@ -68,31 +68,31 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
   input.placeholder = t("חיפוש מערכת", "Search systems");
   input.setAttribute("aria-label", input.placeholder);
   search.append(managerUiIcon("search"), input);
-  const rows = [...view.querySelectorAll(":scope > .manager-systems-row")];
-  input.addEventListener("input", () => {
-    for (const row of rows) {
+  const rows = () => [...view.querySelectorAll(":scope > .manager-systems-row")];
+  const find = () => {
+    for (const row of rows()) {
       const filter = row.querySelector(".manager-systems-row-search input");
       filter.value = input.value;
       filter.dispatchEvent(new Event("input"));
     }
-  });
+  };
+  input.addEventListener("input", find);
   const refresh = bar.querySelector("button");
   refresh.title = refresh.textContent;
   refresh.setAttribute("aria-label", refresh.title);
   refresh.replaceChildren(managerUiIcon("refresh"));
   const modes = element("div", "wm-modes");
   const select = list => {
-    for (const row of rows) row.classList.toggle("wm-list", list);
+    for (const row of rows()) row.classList.toggle("wm-list", list);
     grid.setAttribute("aria-pressed", String(!list));
     lines.setAttribute("aria-pressed", String(list));
   };
   const grid = action(t("תצוגת כרטיסים", "Grid view"), "systems", () => select(false));
   const lines = action(t("תצוגת רשימה", "List view"), "list", () => select(true));
   modes.append(grid, lines);
-  select(false);
   bar.prepend(search);
   bar.append(modes);
-  for (const [index, row] of rows.entries()) {
+  const dress = (row, index) => {
     // Small versions of the My organizations card drawings, in the same order.
     const art = element("img", "wm-row-art");
     art.alt = "";
@@ -112,7 +112,17 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
     show.setAttribute("aria-expanded", "false");
     if (!filter.disabled) tools.prepend(show);
     tools.querySelector(".manager-systems-row-open")?.append(managerUiIcon("arrow"));
-  }
+  };
+  rows().forEach(dress);
+  select(false);
+  // New rows after a system moved keep the chosen view and the search text.
+  return {
+    refreshRows() {
+      rows().forEach(dress);
+      select(lines.getAttribute("aria-pressed") === "true");
+      if (input.value) find();
+    },
+  };
 }
 
 // The example systems have a page of their own, opened from the sidebar.
@@ -156,11 +166,14 @@ export function addManagerMore(rail, language) {
     if (event.key === "Escape" && rail.classList.contains("wm-expanded")) select(false);
   }, { signal: controller.signal });
   rail.addEventListener("click", event => {
-    if (rail.classList.contains("wm-expanded") && event.target.closest(".manager-button")) {
+    const chosen = event.target.closest(".manager-button");
+    if (rail.classList.contains("wm-expanded") && chosen) {
       rail.classList.remove("wm-expanded");
       toggle.setAttribute("aria-expanded", "false");
+      // Focus returns here when a window opened from the sheet closes.
+      if (chosen.matches("[aria-haspopup=dialog]")) toggle.focus({ preventScroll: true });
     }
-  }, { signal: controller.signal });
+  }, { signal: controller.signal, capture: true });
   const current = rail.querySelector('[aria-selected="true"],[aria-current="page"]');
   if (current && !current.matches('[data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"],.manager-personal-navigation > button')) {
     toggle.classList.add("wm-active-more");

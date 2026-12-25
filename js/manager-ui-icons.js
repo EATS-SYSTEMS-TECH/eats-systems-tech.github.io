@@ -34,6 +34,7 @@ export function managerUiIcon(kind) {
     inbox:"M3 5h18v14H3zM3 6l9 7 9-7",
     list:"M4 6h.01M4 12h.01M4 18h.01M8 6h12M8 12h12M8 18h12",
     more:"M3 6h18M3 12h18M3 18h18",
+    grip:"M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01",
     arrow:"M4 12h16m-6-6 6 6-6 6",
     info:"M12 11v5m0-9v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
     play:"M10 8v8l6-4zM22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",

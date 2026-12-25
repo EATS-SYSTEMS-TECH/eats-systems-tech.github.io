@@ -693,26 +693,27 @@ export function changeTracker(context) {
   let planEnded = false;
   let verify = false;
   return {
-    async run({ path, body, status, onRefused, send }) {
+    async run({ path, body, status, onRefused, onSaved, send }) {
       const intent = intentFor(path, body);
       try {
-        if (send) await send(intent.key);
-        else
-          await requestWithRecentIdentity({
-            user: context.user,
-            path,
-            body,
-            intent: intent.key,
-            isCurrent: context.isCurrent,
-            onVerifying: () => {
-              status.textContent = hostText(
-                "Confirm your identity with your authenticator…",
-              );
-            },
-          });
+        const saved = send
+          ? await send(intent.key)
+          : await requestWithRecentIdentity({
+              user: context.user,
+              path,
+              body,
+              intent: intent.key,
+              isCurrent: context.isCurrent,
+              onVerifying: () => {
+                status.textContent = hostText(
+                  "Confirm your identity with your authenticator…",
+                );
+              },
+            });
         intent.done();
         changed = true;
         verify = false;
+        onSaved?.(saved);
         return true;
       } catch (error) {
         if (!context.isCurrent() || error?.name === "AbortError") return false;

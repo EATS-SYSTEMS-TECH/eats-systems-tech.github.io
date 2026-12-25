@@ -9,7 +9,7 @@ const node = (tag, text, className) => {
 };
 
 /** Reading a guide never executes the operation it describes. With `finish`
-    ({ label, onShow, onDone }) the guide closes on a separate finish screen;
+    ({ label, icon, onShow, onDone }) the guide closes on a separate finish screen;
     otherwise its last step carries the completion message. */
 export function attachManagerGuideNavigation({ guide, steps, language, labels, completionText, finish }) {
   const t = (he, en) => workspaceText(language, he, en);
@@ -72,7 +72,7 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
     });
     status.textContent = "";
     progress.textContent = copy.firstElementChild.textContent;
-    next.replaceChildren(node("span", finish.label), managerUiIcon("refresh"));
+    next.replaceChildren(node("span", finish.label), managerUiIcon(finish.icon ?? "refresh"));
     next.setAttribute("data-unmirrored", "");
     reveal();
     finish.onShow?.();

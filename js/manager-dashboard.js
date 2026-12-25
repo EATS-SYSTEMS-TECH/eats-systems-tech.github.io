@@ -126,6 +126,7 @@ export function createManagerDashboard({
     countsPopover;
   let cancellationBarrier, interruptedConnection, workspaceReturn, workspaceConnectionTimer;
   let workspacePanel, workspacePanelContext, tabGeneration = 0, systemOverview;
+  let systemsView;
   let connectionFailureVersion = 0;
   const shell = node("div", undefined, "manager-shell"),
     nav = node("nav", undefined, "manager-nav"),
@@ -478,6 +479,7 @@ export function createManagerDashboard({
     workspacePanelContext = undefined;
     csvDialog.cancel();
     systemOverview = undefined;
+    systemsView = undefined;
     tabGeneration++;
     connectionDialog.close();
     activity.reset();
@@ -604,14 +606,19 @@ export function createManagerDashboard({
       if (!exampleOrganization && ["examples", "example-system"].includes(currentView))
         samples.setAttribute("aria-current", "page");
       nav.append(samples);
-      // My systems already offers the guide next to its title.
-      if (scope || currentView !== "systems") {
-        const guide = button(t("איך מוסיפים מערכת?", "How do I add a system?"), openSetupGuide);
-        guide.classList.add("wm-guide-link");
+      const help = node("section", undefined, "manager-help-navigation");
+      help.setAttribute("aria-label", t("הסבר", "Help"));
+      help.append(node("p", t("הסבר", "Help"), "manager-nav-title"));
+      for (const [label, icon, open] of [
+        [t("איך מוסיפים מערכת?", "How do I add a system?"), "add", openSetupGuide],
+        [t("איך משייכים לארגון?", "How do I assign a system to an organization?"), "organizations", openAssignmentGuide],
+      ]) {
+        const guide = button(label, open);
         guide.setAttribute("aria-haspopup", "dialog");
-        guide.append(managerUiIcon("next"));
-        nav.append(guide);
+        guide.prepend(managerUiIcon(icon));
+        help.append(guide);
       }
+      nav.append(help);
     }
     addManagerMore(nav, language);
     if (profile.role === "admin") {
@@ -745,13 +752,20 @@ export function createManagerDashboard({
   }
   function showExamples() {
     beginView("examples");
-    presentManagerExamples({ view, section: examples.renderCards(view, undefined, { collapsible: false }), language });
+    presentManagerExamples({ view, section: examples.renderCards(view), language });
   }
   function openSetupGuide() {
     void guideDialog.info({
       title: t("איך מוסיפים מערכת?", "How do I add a system?"),
       className: "manager-guide-dialog",
       content: createManagerSetupGuide(language, { onDone: () => void task(() => showSystems(null)) }),
+    });
+  }
+  function openAssignmentGuide() {
+    void guideDialog.info({
+      title: t("איך משייכים לארגון?", "How do I assign a system to an organization?"),
+      className: "manager-guide-dialog",
+      content: createManagerAssignmentGuide(language, { onDone: () => void task(() => showSystems(null)) }),
     });
   }
   async function openExample(system) {
@@ -1205,16 +1219,9 @@ export function createManagerDashboard({
       if (scope) grid.dataset.organizationSection = "systems";
       view.append(grid);
     }
-    if (scope && !operatorAccount) {
-      const help = node("div", undefined, "manager-organization-systems-help");
-      help.dataset.organizationSection = "systems";
-      examples.renderCards(help);
-      help.append(createManagerAssignmentGuide(language));
-      view.prepend(help);
-      selectOrganizationSection(organizationSection);
-    }
+    if (scope && !operatorAccount) selectOrganizationSection(organizationSection);
     if (!scope && !operatorAccount) {
-      presentManagerSystems({
+      systemsView = presentManagerSystems({
         view, bar, onGuide: openSetupGuide,
         count: systems.length, organizations: profile.organizations?.length ?? 0, language,
       });
@@ -1227,7 +1234,11 @@ export function createManagerDashboard({
       systems: list,
       organizations: profile.organizations ?? [],
       organizationOf: (s) => s.orgId ?? null,
-      renderCard: (s) => createManagerSystemCard({ system: s, language, actions: systemActions(s) }),
+      renderCard: (s) => {
+        const card = createManagerSystemCard({ system: s, language, actions: systemActions(s) });
+        card.dataset.systemId = s.id;
+        return card;
+      },
       onOpenOrganization: (org) => {
         organizationIdentities.set(org.id, org);
         return showSystems(org.id);
@@ -1235,6 +1246,9 @@ export function createManagerDashboard({
       canDeleteOrganization: (org) => ownsOrganization(org.id),
       onDeleteOrganization: (org, trigger) =>
         task(() => deleteOrganization(org, () => showSystems(null)), trigger),
+      canMoveTo: (org) => !org || ownsOrganization(org.id),
+      onMoveSystem: (s, org, card) => task(() => moveInMySystems(s, org?.id ?? null, card)),
+      closedRowText: () => t("המערכות של הארגון הזה שייכות לבעלים שלו. כדי לראות אותן, בחרו ״כניסה לארגון״.", "This organization's systems belong to its owner. To see them, select “Open organization”."),
       language,
     });
   }
@@ -1428,87 +1442,139 @@ export function createManagerDashboard({
     return actions;
   }
   async function unlinkSystem(system, exampleOrganizationId = null) {
-    const epoch = generation, orgId = exampleOrganizationId || scope;
+    const orgId = exampleOrganizationId || scope;
     if (!orgId || (!exampleOrganizationId && organizationDetail?.role !== "owner")) return;
-    if (!(await confirmAction(exampleOrganizationId
-      ? workspaceFormat(language, `לנתק את ${system.name} מהארגון לדוגמה? השינוי יישמר בסימולציה בלבד.`, "Unlink {0} from the example organization? This only changes the simulation.", system.name)
-      : workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+    if (!exampleOrganizationId) return moveSystem(system, null, () => showSystems(orgId));
+    if (!(await confirmAction(
+      workspaceFormat(language, `לנתק את ${system.name} מהארגון לדוגמה? השינוי יישמר בסימולציה בלבד.`, "Unlink {0} from the example organization? This only changes the simulation.", system.name),
     ))) return;
-    if (closed || epoch !== generation) return;
-    if (exampleOrganizationId) {
-      examples.assign(system, null);
-      await openExampleOrganization(orgId);
-      say(t("המערכת נותקה מהארגון לדוגמה בלבד.", "System unlinked from the example organization only."));
-      return;
+    examples.assign(system, null);
+    await openExampleOrganization(orgId);
+    say(t("המערכת נותקה מהארגון לדוגמה בלבד.", "System unlinked from the example organization only."));
+  }
+  // The one way to change a system's organization: its card is dragged, its
+  // menu is used, or it is unlinked inside its organization. The window says
+  // where the system is and where it goes. The server keeps one organization
+  // per system, and checks the person, the system and the organization again.
+  async function moveSystem(system, orgId, refresh) {
+    const from = system.orgId ?? null;
+    if (orgId === from) return;
+    const place = (id) => !id
+      ? t("ללא ארגון", "No organization")
+      : profile.organizations.find((org) => org.id === id)?.name ?? t("ארגון אחר", "Another organization");
+    const label = orgId ? t("שיוך לארגון", "Assign organization") : t("ניתוק מהארגון", "Unlink from organization");
+    const route = node("dl", undefined, "manager-move-route");
+    for (const [title, id] of [[t("עכשיו", "Now"), from], [t("אחרי ההעברה", "After the move"), orgId]]) {
+      const stop = node("div"), name = node("dd");
+      name.append(node("bdi", place(id)));
+      stop.append(node("dt", title), name);
+      route.append(stop);
     }
+    route.firstElementChild.after(managerUiIcon("arrow"));
+    // The gate's network permission is bound to its organization: leaving one
+    // makes it delete its saved Wi-Fi networks on its next check. Without an
+    // organization it has no such permission, so there is nothing to lose.
+    if (!(await confirmAction(
+      !orgId
+        ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+        : from
+          ? workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name)
+          : workspaceFormat(language, `לשייך את ${system.name} לארגון? אנשי הארגון יקבלו גישה אליה לפי התפקיד שלהם.`, "Assign {0} to the organization? People in the organization get access to it according to their role.", system.name),
+      { title: label, confirmLabel: label, danger: Boolean(from), content: route },
+    ))) return;
     await ensureRecent();
+    say(t("שומר את השינויים…", "Saving changes…"));
     await api(`/systems/${encodeURIComponent(system.id)}/assign`, "POST", {
-      orgId: null,
+      orgId,
       expectedVersion: system.version,
     });
-    await showSystems(orgId);
-    say(t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.",
-      "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the gate."), false, "success");
+    await refresh();
+    say(
+      !orgId
+        ? t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.",
+          "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the gate.")
+        : from
+          ? workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} is now in “{1}”. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name, place(orgId))
+          : workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. אם עדיין לא הוגדר לשער Wi-Fi, הגדירו אותו באפליקציה, ליד השער.`, "{0} is now in “{1}”. If the gate has no Wi-Fi yet, set it up in the app, near the gate.", system.name, place(orgId)),
+      false,
+      "success",
+    );
   }
+  // In My systems only the rows change: the page stays where it is, and what
+  // happened is said in the row, next to the card.
+  async function moveInMySystems(system, orgId, card) {
+    const epoch = generation;
+    const tellIn = (row) => row.querySelector(".manager-systems-row-head").after(status);
+    const reload = async () => {
+      const rows = await listAll("/systems");
+      if (closed || epoch !== generation) throw new Error("CANCELLED");
+      systems = rows.filter((s) => s.status === "active");
+      const old = view.querySelectorAll(":scope > :is(.manager-systems-hint,.manager-systems-row)");
+      old[0].before(...mySystemsRows(systems));
+      main.insertBefore(status, retry);
+      for (const row of old) row.remove();
+      systemsView.refreshRows();
+      const moved = view.querySelector(`[data-system-id="${CSS.escape(system.id)}"]`);
+      if (!moved) return;
+      tellIn(moved.closest(".manager-systems-row"));
+      moved.dataset.moved = "";
+      moved.scrollIntoView({ block: "nearest" });
+      moved.querySelector("summary")?.focus({ preventScroll: true });
+    };
+    say("");
+    tellIn(card.closest(".manager-systems-row"));
+    activity.pause(true);
+    card.dataset.moving = "";
+    try {
+      await moveSystem(system, orgId, reload);
+    } catch (error) {
+      // Someone changed the system meanwhile, so the next try needs its latest state.
+      if (error.code === "CONFLICT") await reload().catch(() => {});
+      throw error;
+    } finally {
+      delete card.dataset.moving;
+      if (epoch === generation) activity.pause(false);
+    }
+  }
+  // The same move without dragging, from a card's or a workspace's menu.
   async function assignSystem(system) {
-    stop();
-    view.replaceChildren(
-      node("h3", t("שיוך מערכת לארגון", "Assign system to organization")),
-    );
-    const f = node("form", undefined, "manager-form manager-assign-card"),
-      label = node("label", t("ארגון", "Organization")),
-      select = node("select");
-    select.setAttribute("aria-label", t("ארגון", "Organization"));
-    select.append(new Option(t("המערכות שלי בלבד", "My systems only"), ""));
     const simulated = examples.isSystem(system);
-    if (simulated) appendSimulationNote();
-    for (const org of simulated
-      ? examples.organizations()
-      : profile.organizations)
-      select.append(new Option(org.name, org.id));
-    select.value =
-      (simulated ? examples.assignment(system) : system.orgId) ?? "";
-    label.append(select);
-    f.append(label);
-    const b = button(
-      t("שמירה", "Save"),
-      async () => {
-        if (simulated) {
-          examples.assign(system, select.value || null);
-          await openSystem(system);
-          say(
-            t(
-              "השיוך נשמר בסימולציה בלבד.",
-              "Assignment saved in the simulation only.",
-            ),
-          );
-          return;
-        }
-        // The gate's network permission is bound to its organization: a change
-        // makes it delete its saved Wi-Fi networks on its next check.
-        if (
-          (select.value || null) !== (system.orgId ?? null) &&
-          !(await confirmAction(
-            workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name),
-          ))
-        )
-          return;
-        await ensureRecent();
-        await api(`/systems/${system.id}/assign`, "POST", {
-          orgId: select.value || null,
-          expectedVersion: system.version,
-        });
-        await showSystems(scope);
-      },
-      true,
-    );
-    f.append(
-      b,
-      button(t("ביטול", "Cancel"), () =>
-        simulated ? openSystem(system) : showSystems(scope),
-      ),
-    );
-    view.append(f);
+    const current = (simulated ? examples.assignment(system) : system.orgId) ?? null;
+    const organizations = simulated ? examples.organizations() : (profile.organizations ?? []).filter((org) => ownsOrganization(org.id));
+    const places = node("div", undefined, "manager-places");
+    let target;
+    for (const org of [...organizations, null]) {
+      const id = org?.id ?? null;
+      const place = node("button", undefined, "manager-place");
+      place.type = "button";
+      const name = node("span");
+      name.append(node("bdi", org ? org.name : t("ללא ארגון", "No organization")));
+      place.append(managerUiIcon(org ? "organizations" : "systems"), name);
+      place.disabled = id === current;
+      if (place.disabled) place.append(node("small", t("עכשיו", "Now")));
+      place.addEventListener("click", () => {
+        target = id;
+        dialogs.cancel();
+      });
+      places.append(place);
+    }
+    await dialogs.form({
+      title: t("שיוך לארגון", "Assign organization"),
+      message: system.name,
+      content: places,
+    });
+    if (target === undefined) return;
+    if (simulated) {
+      examples.assign(system, target);
+      if (currentView === "examples") showExamples();
+      else if (currentView === "example-organization") await openExampleOrganization(exampleOrganizationId, organizationSection);
+      else await openSystem(system);
+      say(t("השיוך נשמר בסימולציה בלבד.", "Assignment saved in the simulation only."));
+      return;
+    }
+    const card = view.querySelector(`[data-system-id="${CSS.escape(system.id)}"]`);
+    if (card) await moveInMySystems(system, target, card);
+    else await moveSystem(system, target, () => showSystems(scope));
   }
   async function showOrganizations(personal = false) {
     beginView(

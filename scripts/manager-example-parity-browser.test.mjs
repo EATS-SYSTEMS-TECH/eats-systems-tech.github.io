@@ -82,7 +82,9 @@ test("real and simulated Manager systems render identical cards and all ten work
           // Examples share the workspace action, but their fixed catalogue
           // has no destructive system-removal action.
           clone.querySelector(".manager-system-remove")?.remove();
+          // Each card names its own system.
           delete clone.dataset.exampleSystem;
+          delete clone.dataset.systemId;
           return clone.outerHTML;
         };
         const style = (node) => {

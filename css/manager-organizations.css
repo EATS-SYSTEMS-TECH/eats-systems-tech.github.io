@@ -553,16 +553,6 @@ body[data-product="manager"] #manager-root {
   .manager-settings-access-card .role-guide-card__details > summary { color: #1156b5; }
   .manager-organization-workspace .role-guide-matrix-card { margin-top: 0; }
 
-  /* Keep the existing guided, zoomable screenshots and all five steps. */
-  .manager-organization-systems-help {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .manager-organization-systems-help:has(> details[open]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
   details:is(.manager-setup-guide, .manager-examples) {
     margin-block: 0 14px;
     min-width: 0;
@@ -592,7 +582,7 @@ body[data-product="manager"] #manager-root {
   details.manager-setup-guide > summary::before {
     background-image: url("/assets/img/highlight-flow/phone.svg");
   }
-  details:is(.manager-organization-guide, .manager-assignment-guide) > summary::before {
+  details.manager-organization-guide > summary::before {
     background-image: url("/assets/img/audience/manager-offices.svg");
   }
   details:is(.manager-setup-guide, .manager-examples) > summary:is(:hover, :focus-visible) { color: var(--wm-blue); }
@@ -605,8 +595,7 @@ body[data-product="manager"] #manager-root {
   .manager-organization-examples > .manager-org-columns { padding: 0; margin: 16px; }
   .manager-examples > .manager-muted,
   .manager-example-organization-banner,
-  .manager-setup-guide .manager-setup-update,
-  .manager-setup-guide .manager-assignment-note {
+  .manager-setup-guide .manager-setup-update {
     background: #eef5ff;
     color: #1d519b;
     padding: 13px 16px;
@@ -731,8 +720,7 @@ body[data-product="manager"] #manager-root {
   }
   @media (max-width: 955px) {
     .manager-settings-grid,
-    .manager-setup-guide .manager-setup-steps > li.manager-setup-step-illustrated,
-    .manager-organization-systems-help { grid-template-columns: minmax(0, 1fr); }
+    .manager-setup-guide .manager-setup-steps > li.manager-setup-step-illustrated { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 680px) {
     .manager-org-columns { grid-template-columns: minmax(0, 1fr); }

@@ -22,8 +22,9 @@ import { renderExampleGroup } from "./host-example-cards.js";
 
 // My systems: the Host plan holder's own systems, added from the WIFIGATE
 // app. From here a system is linked to an organization where the person is
-// an owner or admin, unlinked, or removed (only while not linked). The three
-// examples follow the real systems. Organization members without a plan
+// an owner or admin, moved to another one, unlinked, or removed (only while
+// not linked). Dropping its card on another row asks the same questions. The
+// three examples follow the real systems. Organization members without a plan
 // never reach this screen or its routes.
 const mine = "/api/v1/me/systems";
 
@@ -47,6 +48,12 @@ export const serviceBlocked = (organization) =>
   organization.workspace?.service?.available === false
     ? "Service is unavailable for this organization right now."
     : undefined;
+
+const openTargets = (organizations) =>
+  linkTargets(organizations).filter((organization) => !serviceBlocked(organization));
+
+const dialogClosed = (dialog) =>
+  new Promise((resolve) => dialog.addEventListener("close", resolve, { once: true }));
 
 // Why Link is disabled on a card, or undefined when it can be used.
 function linkBlocked(organizations) {
@@ -148,6 +155,17 @@ export async function renderMySystems(panel, context) {
       organizationOf: (system) => system.linkedOrganization?.id ?? null,
       renderCard: (system) => card(section, system, context),
       onOpenOrganization: context.openOrganization ? (org) => context.openOrganization(org.id) : undefined,
+      canMoveTo: (org) => !org || openTargets(context.organizations ?? []).includes(org),
+      onMoveSystem: (system, org, element) =>
+        dialogClosed(
+          !org
+            ? unlink(section, system, element, context)
+            : system.linkedOrganization
+              ? move(section, system, element, context, org)
+              : link(section, system, element, context, org),
+        ),
+      closedRowText: (org) =>
+        hostText(serviceBlocked(org) ?? "Only an owner or admin of an organization can link systems to it."),
       language: document.documentElement.lang === "he" ? "he" : "en",
     }));
   await examples();
@@ -181,8 +199,20 @@ function readFailure(error, context) {
 
 function card(section, system, context) {
   const linked = system.linkedOrganization;
+  const elsewhere = openTargets(context.organizations ?? []).some(
+    (organization) => organization.id !== linked?.id,
+  );
   const actions = linked
     ? [
+        ...(elsewhere
+          ? [
+              action(
+                "Move to another organization",
+                (button) => move(section, system, button, context),
+                { name: "move" },
+              ),
+            ]
+          : []),
         action("Unlink", (button) => unlink(section, system, button, context), {
           variant: "danger",
           name: "unlink",
@@ -205,23 +235,31 @@ function card(section, system, context) {
   });
 }
 
-function link(section, system, trigger, context) {
+// `to` is the organization whose row the card was dropped on; without it the
+// person chooses one here.
+function link(section, system, trigger, context, to) {
   const tracker = changeTracker(context);
-  openSystemDialog({
+  return openSystemDialog({
     container: section,
     trigger,
-    title: hostText("Link {p0} to an organization", { p0: system.name }),
-    text: hostText(
-      "Its bookings and guest links then belong to the organization you choose.",
-    ),
+    title: to
+      ? hostText("Link {p0} to {p1}?", { p0: system.name, p1: to.name })
+      : hostText("Link {p0} to an organization", { p0: system.name }),
+    text: to
+      ? hostText("Its bookings and guest links then belong to {p0}.", { p0: to.name })
+      : hostText(
+          "Its bookings and guest links then belong to the organization you choose.",
+        ),
     submitLabel: hostText("Link"),
-    build: (form) =>
-      organizationChoices(form, linkTargets(context.organizations), {
-        blocked: serviceBlocked,
-      }),
+    build: to
+      ? undefined
+      : (form) =>
+          organizationChoices(form, linkTargets(context.organizations), {
+            blocked: serviceBlocked,
+          }),
     onClosed: () => tracker.closed(system.id),
     submit({ data, status }) {
-      const organizationId = data.get("organizationId");
+      const organizationId = to?.id ?? data.get("organizationId");
       if (!organizationId) return false;
       return tracker.run({
         path: `${mine}/${encodeURIComponent(system.id)}/link`,
@@ -232,10 +270,24 @@ function link(section, system, trigger, context) {
   });
 }
 
+// The refusal every unlink can meet: bookings still use the system.
+const leaveRefused = (system, context, { status, extra, close, settle }) => (error) =>
+  bookingsRefusal(error, {
+    status,
+    extra,
+    close,
+    settle,
+    title: hostText("Can't unlink {p0} yet", { p0: system.name }),
+    system,
+    organization: system.linkedOrganization,
+    openBookings: context.openBookings,
+    canOpenBookings: context.canOpenBookings,
+  });
+
 function unlink(section, system, trigger, context) {
   const organization = system.linkedOrganization;
   const tracker = changeTracker(context);
-  openSystemDialog({
+  return openSystemDialog({
     container: section,
     trigger,
     danger: true,
@@ -248,24 +300,78 @@ function unlink(section, system, trigger, context) {
     ),
     submitLabel: hostText("Unlink"),
     onClosed: () => tracker.closed(system.id),
-    submit: ({ status, extra, close, settle }) =>
+    submit: (dialog) =>
       tracker.run({
         path: `${mine}/${encodeURIComponent(system.id)}/unlink`,
         body: { version: system.version },
-        status,
-        onRefused: (error) =>
-          bookingsRefusal(error, {
-            status,
-            extra,
-            close,
-            settle,
-            title: hostText("Can't unlink {p0} yet", { p0: system.name }),
-            system,
-            organization,
-            openBookings: context.openBookings,
-            canOpenBookings: context.canOpenBookings,
-          }),
+        status: dialog.status,
+        onRefused: leaveRefused(system, context, dialog),
       }),
+  });
+}
+
+// From one organization to another. The server links only a system that is in
+// no organization, so this is an unlink and then a link. When the second one
+// fails the dialog says where the system is now, and its button tries only
+// the link again.
+function move(section, system, trigger, context, to) {
+  const from = system.linkedOrganization;
+  const tracker = changeTracker(context);
+  const path = `${mine}/${encodeURIComponent(system.id)}`;
+  let unlinked;
+  return openSystemDialog({
+    container: section,
+    trigger,
+    title: to
+      ? hostText("Move {p0} to {p1}?", { p0: system.name, p1: to.name })
+      : hostText("Move {p0} to another organization", { p0: system.name }),
+    text: hostText(
+      "It leaves {p0}. Guests who already have a link can still enter until their stay ends.",
+      { p0: from.name },
+    ),
+    submitLabel: hostText("Move"),
+    build: to
+      ? undefined
+      : (form) =>
+          organizationChoices(
+            form,
+            linkTargets(context.organizations).filter((organization) => organization.id !== from.id),
+            { blocked: serviceBlocked },
+          ),
+    onClosed: () => tracker.closed(system.id),
+    async submit(dialog) {
+      const { data, status, extra } = dialog;
+      const organizationId = to?.id ?? data.get("organizationId");
+      if (!organizationId) return false;
+      if (!unlinked) {
+        await tracker.run({
+          path: `${path}/unlink`,
+          body: { version: system.version },
+          status,
+          onSaved: (result) => {
+            unlinked = result.system;
+          },
+          onRefused: leaveRefused(system, context, dialog),
+        });
+        if (!unlinked) return false;
+      }
+      const linked = await tracker.run({
+        path: `${path}/link`,
+        body: { version: unlinked.version, organizationId },
+        status,
+      });
+      if (!linked)
+        extra.replaceChildren(
+          node(
+            "p",
+            hostText(
+              "{p0} is in no organization now. Try again, or close and link it later.",
+              { p0: system.name },
+            ),
+          ),
+        );
+      return linked;
+    },
   });
 }
 

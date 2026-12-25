@@ -645,6 +645,17 @@ export const hostHebrew = {
   "Link to organization": "שיוך לארגון",
   "Link {p0} to an organization": "שיוך {p0} לארגון",
   "Unlink {p0} from {p1}?": "לנתק את {p0} מ־{p1}?",
+  "Link {p0} to {p1}?": "לשייך את {p0} לארגון {p1}?",
+  "Its bookings and guest links then belong to {p0}.":
+    "ההזמנות והקישורים לאורחים שלה יהיו שייכים לארגון {p0}.",
+  Move: "העברה",
+  "Move to another organization": "העברה לארגון אחר",
+  "Move {p0} to another organization": "העברת {p0} לארגון אחר",
+  "Move {p0} to {p1}?": "להעביר את {p0} לארגון {p1}?",
+  "It leaves {p0}. Guests who already have a link can still enter until their stay ends.":
+    "היא תצא מ־{p0}. אורחים שכבר קיבלו קישור יוכלו להיכנס עד סוף השהייה.",
+  "{p0} is in no organization now. Try again, or close and link it later.":
+    "{p0} לא נמצאת עכשיו באף ארגון. נסו שוב, או סגרו ושייכו אותה אחר כך.",
   "Remove {p0} from My systems?": "להסיר את {p0} מהמערכות שלי?",
   "Remove {p0} from {p1}?": "להסיר את {p0} מ־{p1}?",
   "Add your first system from the WIFIGATE app.":

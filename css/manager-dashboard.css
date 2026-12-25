@@ -1684,15 +1684,6 @@ body[data-product] .manager-setup-screenshot-button { position:relative; display
 
 /* Organization tabs contain only their own content. */
 .manager-organization-workspace:not(:has(> :not([hidden]))) { display:none; }
-.manager-organization-systems-help { display:grid; gap:16px; margin-bottom:24px; }
-body[data-product] .manager-organization-systems-help > .dashboard-examples { margin-block:0; }
-.manager-assignment-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; list-style:none; }
-.manager-assignment-steps li { padding:20px; border:1px solid #e6eaf0; border-radius:14px; background:#fffcf9; }
-.manager-assignment-icon { display:grid; place-items:center; width:44px; height:44px; margin-bottom:14px; border:1px solid #eed6c2; border-radius:12px; background:#fff0e3; color:#a13c12; }
-.manager-assignment-steps strong { display:block; font-size:14px; color:#243a54; line-height:1.7; }
-.manager-assignment-steps p { font-size:13px; line-height:1.8; color:#63758b; margin:8px 0 0; }
-.manager-assignment-guide .manager-assignment-note { padding:14px; border:1px solid #efd4b8; border-radius:12px; background:#fff6e9; color:#85471e; }
-@media(max-width:600px) { .manager-assignment-steps { grid-template-columns:1fr; } }
 
 /* Organization people: a focused team directory, rather than nested panels. */
 .manager-organization-people-panel { min-width:0; }
@@ -1893,18 +1884,6 @@ body[data-product] .manager-organization-systems-help > .dashboard-examples { ma
  .manager-shell .manager-organization-person-column { padding:18px; }
  .manager-shell .manager-settings-brand-card,.manager-shell .manager-settings-access-card { padding:20px; }
 }
-.manager-assignment-guide .manager-setup-steps > .manager-setup-step-illustrated { grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr); min-height:360px; gap:24px; background:linear-gradient(130deg,#f4f8fe,#fff 75%); border-color:#dfe8f3; }
-.manager-assignment-guide .manager-assignment-screenshot { flex-basis:720px; }
-.manager-assignment-guide .manager-setup-step-icon { border-color:#d6e4f4; background:#eaf2fc; color:#527aa7; }
-.manager-assignment-guide .manager-setup-steps > li::before { border-color:#dae5f1; color:#57799f; }
-.manager-assignment-guide .manager-setup-controls button { border-color:#d9e4f1; color:#4c739b; background:#f5f9fe; }
-.manager-assignment-guide .manager-setup-controls .manager-setup-next { background:#23486d; border-color:#23486d; color:#fff; }
-.manager-assignment-guide .manager-setup-screenshot-button { border-radius:12px; }
-@media(max-width:1050px) { .manager-assignment-guide .manager-setup-steps > .manager-setup-step-illustrated { grid-template-columns:minmax(0,1fr); } }
-.manager-assignment-guide .manager-setup-steps > li::before { display:none; }
-.manager-assignment-step-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
-.manager-assignment-step-heading .manager-setup-step-icon { margin-bottom:0; }
-.manager-assignment-step-number { display:inline-flex; padding:5px 9px; border:1px solid #dbe5f1; border-radius:6px; background:#fff; color:#69839f; font-size:11px; line-height:1.6; }
 
 /* A five-step journey; completion describes the guide, not a device export. */
 .manager-setup-journey { margin-block:24px 18px; padding:20px 22px; border:1px solid #dce6f2; border-radius:14px; background:#f8fbff; scroll-margin-top:24px; }
@@ -2045,6 +2024,53 @@ dialog.manager-guide-image-dialog:not([open]) { display:none; }
   .manager-systems-row-delete span { display:none; }
   .manager-systems-row-search input { width:100%; }
 }
+
+/* Moving a system to another row by dragging its card. The copy under the
+   pointer lives in the row it came from, so it looks the same as the card. */
+.manager-system[data-draggable] { cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.manager-system-grip { position:absolute; inset-block-start:14px; inset-inline-end:14px; color:#9fb1ca; pointer-events:none; line-height:0; }
+.manager-system-grip svg { width:18px; height:18px; stroke-width:2.6; }
+.manager-system[data-dragging], .manager-system[data-moving] { opacity:.4; }
+.manager-system[data-moved] { animation:manager-system-moved 1.8s ease-out; }
+.manager-system-dragged { z-index:1000; pointer-events:none; scale:.94; rotate:1.2deg; box-shadow:0 20px 46px #1734554d; }
+html[data-system-drag], html[data-system-drag] * { cursor:grabbing !important; user-select:none !important; -webkit-user-select:none !important; }
+.manager-systems-row:is([data-drop="open"],[data-drop="over"]) { position:relative; isolation:isolate; }
+.manager-systems-row:is([data-drop="open"],[data-drop="over"])::before { content:""; position:absolute; z-index:-1; inset:0 -9px; border:2px dashed #a9c8ff; border-radius:18px; pointer-events:none; }
+.manager-systems-row[data-drop="over"]::before { border:2px solid #146bff; background:#e8f1ff; }
+.manager-systems-row[data-drop="over"]::after { content:attr(data-drop-label); position:absolute; z-index:2; inset-block-start:0; inset-inline-start:18px; translate:0 -50%; padding:5px 14px; border-radius:99px; background:#146bff; color:#fff; font-size:13px; font-weight:650; line-height:1.4; white-space:nowrap; pointer-events:none; }
+.manager-systems-row[data-drop="closed"] { opacity:.45; }
+.manager-systems-hint { display:flex; align-items:center; gap:8px; margin:0 0 20px; color:#55677f; font-size:14px; line-height:1.55; }
+.manager-systems-hint svg { flex:none; width:18px; height:18px; stroke-width:2.6; color:#7f95b3; }
+.manager-hint-touch { display:none; }
+@media (hover:none) and (pointer:coarse) {
+  .manager-hint-mouse { display:none; }
+  .manager-hint-touch { display:inline; }
+}
+@keyframes manager-system-moved { from { border-color:#146bff; box-shadow:0 0 0 4px #146bff40; } }
+@media (prefers-reduced-motion:reduce) { .manager-system[data-moved] { animation:none; } }
+html.a11y-reduced-motion .manager-system[data-moved] { animation:none; }
+
+/* Where a system is now and where it goes, in the window that asks first. */
+.manager-move-route { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:10px; margin:18px 0 0; }
+.manager-move-route > div { padding:12px 14px; border:1px solid #dbe5f2; border-radius:13px; background:#f7faff; text-align:start; min-width:0; }
+.manager-move-route > div:last-child { border-color:#a9c9ff; background:#eaf2ff; }
+.manager-move-route dt { color:#5b6d87; font-size:13px; }
+.manager-move-route dd { margin:3px 0 0; color:#142844; font-size:15px; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
+.manager-move-route > svg { align-self:center; width:20px; height:20px; color:#5f7fab; }
+.manager-move-route:dir(rtl) > svg { transform:scaleX(-1); }
+@media (max-width:480px) {
+  .manager-move-route { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .manager-move-route > svg, .manager-move-route:dir(rtl) > svg { justify-self:center; transform:rotate(90deg); }
+}
+
+/* The same move without dragging: the places a system can go to. */
+.manager-places { display:grid; gap:8px; margin-top:16px; max-height:min(46vh,380px); overflow:auto; overscroll-behavior:contain; }
+.platform-page .manager-places button.manager-place { display:flex; align-items:center; gap:11px; width:100%; min-height:48px; margin:0; padding:9px 13px; border:1px solid #dbe5f2; border-radius:12px; background:#fff; color:#1b3152; font:inherit; font-size:15px; font-weight:550; text-align:start; box-shadow:none; cursor:pointer; }
+.platform-page .manager-places button.manager-place:hover:not(:disabled) { border-color:#8fb8ff; background:#f3f8ff; color:#0757df; }
+.platform-page .manager-places button.manager-place:disabled { background:#f3f6fa; color:#5b6d87; cursor:default; opacity:1; }
+.manager-place svg { flex:none; width:20px; height:20px; }
+.manager-place span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.manager-place small { flex:none; padding:2px 8px; border-radius:7px; background:#e3eaf4; font-size:12px; }
 
 /* System clock: the last card of the Settings tab. */
 .manager-system-clock { margin-top: 18px; }
