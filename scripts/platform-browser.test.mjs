@@ -66,15 +66,15 @@ test("returning to the dashboard preserves its view until a manual reload", asyn
   }
 });
 
-test("dashboard logos return to their own product home and retain the interface language", async (t) => {
+test("dashboard logos return to the shared dashboard home and retain the interface language", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["en", "he"]) {
     for (const [path, home] of [
       ["/dashboard/", "/dashboard/"],
-      ["/dashboard/manager/", "/dashboard/manager/"],
+      ["/dashboard/manager/", "/dashboard/"],
       // Pay is closed, including for founders. Its redirect preserves the locale.
       ["/dashboard/pay/", "/dashboard/"],
-      ["/dashboard/host/", "/dashboard/host/"],
+      ["/dashboard/host/", "/dashboard/"],
       // Host's old overview now redirects to central administration.
       ["/dashboard/host/overview/", "/dashboard/"],
     ])
@@ -511,8 +511,9 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       const fixture = await scenario(browser);
       await fixture.page.goto(origin + "/dashboard/");
       await fixture.page.locator(".product-tile").first().waitFor();
+      assert.equal(await fixture.page.locator("#platform-retry").isVisible(), false, "Reloading the page refreshes access");
       fixture.state.unavailable = true;
-      await fixture.page.locator("#platform-retry").click();
+      await fixture.page.reload();
       await fixture.page
         .getByText("Unable to check access right now. Please try again.", {
           exact: true,
@@ -1382,9 +1383,8 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
             box.y >= header.y && box.y + box.height <= header.y + header.height,
             "the pill is in the top bar",
           );
-          // The redesigned home and connected Manager put the switcher
-          // beside the brand. Other pages keep the centred selector.
-          const besideLogo = await page.locator(".dashboard-home-page, #manager-root .manager-shell").count();
+          // Every dashboard page puts the switcher beside the brand.
+          const besideLogo = await page.locator(".platform-header .brand img").count();
           if (besideLogo) {
             const logo = await page.locator(".platform-header .brand img").boundingBox();
             const gap = logo.x - box.x - box.width;

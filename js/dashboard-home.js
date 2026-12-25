@@ -1,4 +1,5 @@
 import { homeCopy, homeGreeting } from "./dashboard-home-copy.js";
+import { founderAreaIds, founderAreaName, founderAreaPath } from "./founder-areas.js";
 import { createIllustrationPicker } from "./dashboard-illustration.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { entitledProductIds, visibleProductIds } from "./platform-model.js";
@@ -18,7 +19,6 @@ function icon(kind) {
     receipt: "M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2ZM9 9h6m-6 5h5",
     lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2",
     rays: "m6 12 3-9m3 13 9-7m-6 13 8-1",
-    refresh: "M20 9a8.5 8.5 0 1 0 .3 5.6M20 3.5V9h-5.5",
   }[kind];
   if (path) graphic.querySelector("path").setAttribute("d", path);
   graphic.classList.add("home-icon", "home-icon-" + kind);
@@ -63,7 +63,7 @@ function drawer(id, title, closeLabel) {
 
 // This module arranges the existing authorized controls. It never decides which
 // links to create, initiates a controller request or copies account data to storage.
-export function createDashboardHome({ language, avatar, factory, tools, toolButton, toolContent, refreshLabel }) {
+export function createDashboardHome({ language, avatar }) {
   const t = key => homeCopy(language, key);
   const welcome = $(".profile-dashboard-overview");
   const heading = $(".platform-heading");
@@ -75,7 +75,6 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
   const total = $(".profile-subscription-total");
   const profile = drawer("home-account", t("details"), t("close"));
   const billing = drawer("home-billing", t("costDetails"), t("close"));
-  const founders = drawer("home-founders", t("founderTitle"), t("close"));
   const cards = node("div", "home-cost-cards");
   const userLine = node("div", "home-userline");
   const identity = node("span", "home-role");
@@ -87,6 +86,9 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
   const subscriptionAmount = $("#profile-subscription-total");
   const overview = node("div", "home-cost-overview home-tiled");
   const root = node("div", "dashboard-home");
+  const founderAreas = node("nav", "home-founders");
+  founderAreas.id = "home-founders";
+  founderAreas.setAttribute("aria-labelledby", "home-founders-title");
   welcome.before(root);
   root.append(welcome, status, retry, section, $("#platform-security"), $("#account-deleted"));
   welcome.classList.add("home-tiled");
@@ -101,7 +103,6 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
   scene.setAttribute("aria-hidden", "true");
   welcome.prepend(scene);
   heading.append(userLine, profileButton);
-  $(".profile-subscriptions-heading").append(retry);
   const receipt = node("span", "home-receipt");
   receipt.append(icon("receipt"));
   total.prepend(receipt);
@@ -113,20 +114,6 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
   const illustration = createIllustrationPicker(profile, accountHead, language, avatar);
   deletion.querySelector("#profile-account-management-title").textContent = t("accountDelete");
   document.body.append(profile, billing);
-  factory.classList.add("home-tiled");
-  factory.querySelector("h2").after(node("p", "home-tool-desc", t("factoryNote")));
-  factory.querySelector("a").replaceChildren(t("openFactory"), icon("arrow"));
-  tools.classList.add("home-tiled");
-  const header = tools.querySelector(".platform-admin-tools-header");
-  const toolTitle = $("#platform-admin-tools-title") || header.querySelector("h2");
-  toolTitle.removeAttribute("dir");
-  toolTitle.textContent = t("founderTitle");
-  toolTitle.after(node("p", "home-tool-desc", t("founderNote")));
-  toolButton.setAttribute("aria-haspopup", "dialog");
-  toolButton.setAttribute("aria-controls", founders.id);
-  tools.append(founders);
-  founders.append(toolContent);
-
   // A normal click on the current profile opens details here. Modified
   // clicks, navigation from other products and preview links retain their URLs.
   $(".platform-header").addEventListener("click", event => {
@@ -142,10 +129,10 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
 
   function clear() {
     illustration.clear();
-    for (const dialog of [profile, billing, founders]) if (dialog.open) dialog.close();
+    for (const dialog of [profile, billing]) if (dialog.open) dialog.close();
     for (const el of [title, identity, security, cards, overview, emailState]) el.replaceChildren();
     welcome.hidden = true;
-    section.before(retry);
+    founderAreas.remove();
     document.body.classList.add("dashboard-home-page");
   }
 
@@ -260,13 +247,6 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
       if (links.childElementCount) detail.append(links);
       cards.append(detail);
     }
-    if (plans.length) $(".profile-subscriptions-heading").append(retry);
-    else section.before(retry);
-    if (!preview) {
-      retry.title = refreshLabel;
-      retry.setAttribute("aria-label", refreshLabel);
-      retry.replaceChildren(icon("refresh"), node("span", null, refreshLabel));
-    }
     total.hidden = !plans.length;
     total.classList.toggle("home-revenue-only", onlyPay);
     const caption = t(onlyPay ? "payDetails" : "costDetails");
@@ -277,35 +257,29 @@ export function createDashboardHome({ language, avatar, factory, tools, toolButt
     overview.replaceChildren(node("span", null, t("total")),
       node("strong", null, subscriptionAmount.textContent), node("p", null, note.textContent));
   }
-  function showSocialMedia(href, openLabel) {
-    const grid = $("#product-grid");
-    const tile = node("article", "product-tile");
-    tile.dataset.product = "social-media";
-    const picture = node("div", "home-picture home-tiled");
-    const illustration = node("div", "home-illustration");
-    illustration.setAttribute("aria-hidden", "true");
-    picture.append(illustration, node("span", "product-state", t("founder")));
-
-    const overview = node("div", "profile-plan-overview");
-    const heading = node("div", "profile-product-identity");
-    const name = node("bdi", null, "WIFIGATE Social Media");
-    name.dir = "ltr";
-    const title = node("h3");
-    title.append(name);
-    heading.append(title);
-    overview.append(heading, node("p", "product-description", language === "he"
-      ? "העלאת מדיה ואישור פוסטים"
-      : "Upload media and approve posts"));
-
-    const footer = node("footer", "product-actions profile-plan-footer");
-    const open = node("a", null, openLabel);
-    open.href = href;
-    open.setAttribute("aria-label", language === "he" ? "פתיחת מדיה חברתית" : "Open Social Media");
-    open.append(icon("arrow"));
-    footer.append(open);
-    tile.append(picture, overview, footer);
-    grid.append(tile);
+  // Built for a verified founder only, so no other account receives the links.
+  function showFounderAreas(allowed) {
+    founderAreas.remove();
+    if (!allowed) return;
+    const title = node("h2", null, t("founderTitle"));
+    title.id = "home-founders-title";
+    const grid = node("div", "founder-tiles");
+    for (const id of founderAreaIds) {
+      const tile = node("a", "founder-tile");
+      tile.id = `founder-tile-${id}`;
+      tile.dataset.founderArea = id;
+      tile.href = founderAreaPath(language, id);
+      const picture = node("span", "founder-tile__picture home-tiled");
+      picture.setAttribute("aria-hidden", "true");
+      picture.append(node("span", "founder-tile__art"));
+      const label = node("span", "founder-tile__label");
+      label.append(node("strong", null, founderAreaName(language, id)), icon("arrow"));
+      tile.append(picture, label);
+      grid.append(tile);
+    }
+    founderAreas.replaceChildren(title, grid);
+    section.after(founderAreas);
   }
 
-  return { clear, updateAccount, updateProducts, showSocialMedia, founders, t, icon };
+  return { clear, updateAccount, updateProducts, showFounderAreas, t };
 }

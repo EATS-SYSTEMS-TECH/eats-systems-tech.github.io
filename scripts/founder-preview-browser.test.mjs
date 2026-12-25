@@ -129,7 +129,7 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   assert.equal(await toggle.getAttribute("aria-expanded"), "false");
   await openPreviewControls(page);
   assert.equal(await choice("profile").getAttribute("aria-current"), "page");
-  assert.equal(await page.locator(".dashboard-founder-tag, .platform-admin-tools:visible").count(), 0);
+  assert.equal(await page.locator(".dashboard-founder-tag, #home-founders, .founder-tile").count(), 0);
   assert.equal(await page.locator("#account-name").innerText(), "משתמש לדוגמה");
   assert.equal(await page.locator("#account-email").innerText(), "example@example.test");
   assert.equal(await page.locator("body").getByText("fixture@example.test", { exact: true }).count(), 0);
@@ -262,7 +262,7 @@ test("a forged preview URL and storage grant no preview to an ineligible account
   const { origin, browser } = await startSite(t);
   const ineligible = {
     "Manager user": { manager: "active", host: "no-plan", enrolled: true, verified: true },
-    "Factory-only user": { factoryAccess: true, manager: "no-plan", pay: "no-plan", host: "no-plan", enrolled: true, verified: true },
+    "Manager user with a Factory grant": { factoryAccess: true, manager: "active", pay: "no-plan", host: "no-plan", enrolled: true, verified: true },
     "Founder before MFA verification": { ...founder, verified: false },
   };
   await Promise.all(Object.entries(ineligible).map(([label, identity]) => t.test(label, async (t) => {

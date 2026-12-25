@@ -5,6 +5,7 @@
 // when live availability (js/shop-stock.js) says otherwise.
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
+import { formatPrice, unitPrice } from "../js/shop-prices.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { ORDER_COPY, orderCopy } from "../js/shop-order-copy.js";
 import { orderArtwork } from "./shop-order-art.mjs";
@@ -218,7 +219,7 @@ const COPY = {
     featureShutter2: "Manage the shutters from the same app as your business's other WIFIGATE systems.",
     compatibilityText: "The controller is installed alongside a compatible existing control system. Contact our team to check compatibility with your installation.",
     shutterCompatibility: "Designed for electric roller shutters in commercial and industrial settings, for installation inside the business. Contact our team to check compatibility with your shutter and installation.",
-    unavailableText: "Add the product to your cart and send us your order on WhatsApp Business. Our team will get back to you there to arrange the price and delivery.",
+    unavailableText: "Add the product to your cart and send us your order on WhatsApp Business. Our team will get back to you there to arrange payment and delivery.",
     factUse: "Suitable for", shutterUseValue: "Business and industrial roller shutters",
     factControl: "Control", factControlValue: "WIFIGATE app", allProducts: "All products",
     businessEyebrow: "WIFIGATE For Business", subscription: "Subscription", businessHeading: "Plans for businesses",
@@ -251,7 +252,7 @@ const COPY = {
     featureShutter2: "מנהלים את התריסים באותה אפליקציה עם שאר מערכות WIFIGATE של העסק.",
     compatibilityText: "הבקר מותקן לצד מערכת בקרה קיימת ותואמת. צרו קשר עם הצוות כדי לבדוק התאמה להתקנה שלכם.",
     shutterCompatibility: "מיועד לתריסי גלילה חשמליים בעסקים ובתעשייה, בהתקנה בתוך העסק. צרו קשר עם הצוות כדי לבדוק התאמה לתריס ולהתקנה שלכם.",
-    unavailableText: "מוסיפים את המוצר לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות חוזר אליכם שם לתאם מחיר ומשלוח.",
+    unavailableText: "מוסיפים את המוצר לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות חוזר אליכם שם לתאם תשלום ומשלוח.",
     factUse: "מתאים עבור", shutterUseValue: "תריסי גלילה בעסקים ובתעשייה",
     factControl: "שליטה", factControlValue: "אפליקציית WIFIGATE", allProducts: "כל המוצרים",
     businessEyebrow: "WIFIGATE לעסקים", subscription: "מנוי", businessHeading: "מסלולים לעסקים",
@@ -376,6 +377,12 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
   return `<div class="shop-actions${link ? "" : " shop-actions--cart-only"}">${renderCartButton(copy, productId, name)}${soldOut}${link}</div>`;
 }
 
+// The price of one controller; remote support costs the same.
+function renderPrice(productId) {
+  const price = unitPrice(productId);
+  return price === null ? "" : `<p class="shop-price">${formatPrice(price)}</p>`;
+}
+
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
 
 function lineCopy(locale, { line, users }) {
@@ -425,6 +432,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
       ${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">${cardCopy ? `\n      ${cardCopy}` : ""}
       ${renderList("shop-product-card__facts", line.limits)}
+      ${renderPrice(product.id)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
@@ -644,7 +652,7 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderPrice(product.id)}${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
           <div class="shop-availability"${whenAvailable}><p>${copy.stockNote}</p></div>

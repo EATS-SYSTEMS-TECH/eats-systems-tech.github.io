@@ -129,7 +129,7 @@ export function initializeHostLocale() {
   for (const element of document.querySelectorAll("[data-host-label]"))
     element.setAttribute("aria-label", hostText(element.dataset.hostLabel));
   for (const link of document.querySelectorAll("a.brand")) {
-    link.href = "/dashboard/host/" + localeQuery(hostLanguage);
+    link.href = "/dashboard/" + localeQuery(hostLanguage);
     link.setAttribute("aria-label", workspaceText(hostLanguage, "דף הבית של הדשבורד", "Dashboard home"));
   }
   for (const link of document.querySelectorAll(".portal-legal a")) {

@@ -1,5 +1,6 @@
 import { canOpenProduct, entitledProductIds, hiddenProductIds, productWorkspaceState } from "./platform-model.js";
 import { localeQuery } from "./site-locale.js";
+import { founderAreaIds, founderAreaName } from "./founder-areas.js";
 import { workspaceText } from "./workspace-copy.js";
 import { platformText } from "./platform-copy.js";
 import { attachPopover } from "./popover.js";
@@ -74,8 +75,8 @@ export function renderProductSwitcher(
   button.type = "button";
   button.id = "product-switcher-button";
   button.dataset.currentProduct = selected || context || "all";
-  const contextLabel = context === "social-media" ? "WIFIGATE Social Media" : context === "management"
-    ? workspaceText(language, "ניהול פלטפורמה", "Platform management")
+  const contextLabel = founderAreaIds.includes(context)
+    ? founderAreaName(language, context)
     : workspaceText(language, "הפרופיל שלי", "My profile");
   const markCurrent = (item) => {
     const badge = element(

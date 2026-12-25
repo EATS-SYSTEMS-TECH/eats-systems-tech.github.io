@@ -52,7 +52,7 @@ test("regular profiles and product switchers use the same access on each refresh
         await page.keyboard.press("Escape");
       };
       await expectProducts(["manager"], "Manager");
-      assert.equal(await page.locator(".dashboard-founder-tag, .platform-management-entry:visible").count(), 0);
+      assert.equal(await page.locator(".dashboard-founder-tag, .founder-tile").count(), 0);
       assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
       const manager = page.locator('.product-tile[data-product="manager"]');
       assert.equal(await manager.getByRole("heading", { name: "WIFIGATE Manager" }).isVisible(), true);
@@ -69,7 +69,7 @@ test("regular profiles and product switchers use the same access on each refresh
       await page.keyboard.press("Escape");
 
       Object.assign(state, { host: "active", hostRole: "user", pay: "active" });
-      await page.locator("#platform-retry").click();
+      await page.evaluate(() => window.dispatchEvent(new Event("platform:refresh")));
       await expectProducts(["manager", "pay", "host"], "Manager, Pay, Host");
       const host = page.locator('.product-tile[data-product="host"]');
       const pay = page.locator('.product-tile[data-product="pay"]');
@@ -93,7 +93,7 @@ test("regular profiles and product switchers use the same access on each refresh
       assert.equal(await page.locator(".profile-subscription-total").isVisible(), true);
 
       Object.assign(state, { host: "blocked", pay: "unavailable", manager: "mfa-required", verified: false });
-      await page.locator("#platform-retry").click();
+      await page.evaluate(() => window.dispatchEvent(new Event("platform:refresh")));
       await expectProducts(["manager"], "Manager");
       assert.equal(await manager.getAttribute("data-state"), "mfa-required");
       assert.equal(await switcher.locator('[data-product-option="manager"]').getAttribute("aria-disabled"), "true");
@@ -105,39 +105,16 @@ test("regular profiles and product switchers use the same access on each refresh
   }
 });
 
-test("Factory-only profiles keep the keyboard-accessible Profile link without an empty product list", async (t) => {
+test("a stored Factory grant alone opens no dashboard", async (t) => {
   const { origin, browser } = await startSite(t);
-  const fixture = await scenario(browser, {
+  const { context, page, errors } = await scenario(browser, {
     host: "no-plan", pay: "no-plan", manager: "no-plan",
     factoryAccess: true, enrolled: true, verified: true,
   });
-  t.after(() => fixture.context.close());
-  const { page } = fixture;
+  t.after(() => context.close());
   await page.goto(origin + "/dashboard/");
-  await waitForDashboardStartup(page);
-  assert.equal(await page.locator("#profile-factory").isVisible(), true);
-  await page.locator("#home-profile").click();
-  assert.equal(await page.locator("#platform-account-panel").isVisible(), true);
-  await page.keyboard.press("Escape");
-  assert.equal(await page.locator("#profile-subscriptions").isVisible(), false);
-  assert.equal(await page.locator("#product-grid .product-tile").count(), 0);
-  assert.equal(await page.locator(".dashboard-founder-tag").count(), 0);
-  const switcher = page.locator("#product-switcher");
-  const button = switcher.locator("#product-switcher-button");
-  await button.press("Enter");
-  assert.equal(await button.getAttribute("aria-expanded"), "true");
-  assert.notEqual(await button.getAttribute("aria-haspopup"), "listbox");
-  assert.equal(await button.getAttribute("aria-controls"), "product-switcher-popover");
-  assert.equal(await switcher.locator('[role="listbox"], [role="option"]').count(), 0);
-  const profile = switcher.getByRole("link", { name: "My profile", exact: true });
-  assert.equal(await profile.isVisible(), true);
-  assert.equal(await profile.getAttribute("href"), "/dashboard/");
-  assert.equal(await profile.getAttribute("aria-current"), "page");
-  assert.equal(await profile.evaluate((node) => node === document.activeElement), true);
-  await page.keyboard.press("Escape");
-  assert.equal(await button.getAttribute("aria-expanded"), "false");
-  assert.equal(await button.evaluate((node) => node === document.activeElement), true);
-  assert.deepEqual(fixture.errors, []);
+  await page.waitForURL(origin + "/login/?reason=no-account");
+  assert.deepEqual(errors, []);
 });
 
 test("profile and Manager identify the current page in both menus beside the brand", async (t) => {
@@ -239,7 +216,7 @@ test("product-only access does not give an account the Founder role", async (t) 
       const subscriptions = details.locator('div').filter({has:page.getByText(language === "he" ? "מוצרים" : "Products",{exact:true})});
       assert.equal(await subscriptions.locator('dd').innerText(), {host:'Host',pay:'Pay',manager:'Manager'}[product]);
       assert.deepEqual(await page.locator("#product-grid .product-tile").evaluateAll((cards) => cards.map((card) => card.dataset.product)), [product]);
-      assert.equal(await page.locator(".platform-management-entry:visible").count(), 0);
+      assert.equal(await page.locator(".founder-tile").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.DASHBOARD_PREVIEW_DIR) await page.screenshot({ path: `${process.env.DASHBOARD_PREVIEW_DIR}/account-role-${language}-${product}.png`, fullPage: true });
       assert.deepEqual(fixture.errors, []);
@@ -350,7 +327,8 @@ test("each dashboard offers localized language and account menus and opens the p
             const flag = header.locator(".platform-language__button");
             assert.equal(await flag.locator(".home-language-name").isVisible(), width > 740);
             assert.equal(await flag.innerText(), width > 740 ? (language === "he" ? "עברית" : "English") : "");
-            if (width <= 740) assert.notEqual(await flag.evaluate(el => getComputedStyle(el, "::before").maskImage), "none");
+            const picture = flag.locator("img, svg").first();
+            assert.equal(await picture.isVisible(), true, "The language picker shows the flag at every width");
             assert.match(
               await flag.getAttribute("aria-label"),
               language === "he" ? /עברית/ : /English/,

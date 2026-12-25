@@ -62,7 +62,7 @@ function validWfbPage(page) {
       typeof item.updatedAt === "string" && Number.isFinite(Date.parse(item.updatedAt)));
 }
 
-export function mountFactoryWorkstation({ root, identity, user, language, operatorPortrait, showWfbTable = false, signOut }) {
+export function mountFactoryWorkstation({ root, identity, user, language, showWfbTable = false, signOut }) {
   const copy = workstationCopy(language);
   const host = document.createElement("div");
   const view = host.attachShadow({ mode: "open" });
@@ -71,10 +71,6 @@ export function mountFactoryWorkstation({ root, identity, user, language, operat
   const template = document.createElement("template");
   template.innerHTML = workstationMarkup(copy, language, showWfbTable);
   view.append(style, template.content);
-  if (operatorPortrait) {
-    operatorPortrait.slot = "operator-portrait";
-    host.append(operatorPortrait);
-  }
   root.replaceChildren(host);
   const field = (name) => view.querySelector('[data-factory="' + name + '"]');
   const write = (name, content) => { field(name).textContent = content; };
@@ -85,7 +81,6 @@ export function mountFactoryWorkstation({ root, identity, user, language, operat
   const batchSelect = field("batch");
   const tabs = [...view.querySelectorAll("[data-view]")];
   const operator = identity.user.displayName || identity.user.email || copy.operator;
-  view.querySelector("#factory-operator").textContent = operator;
   write("sidebar-operator", operator);
 
   let workspace = null;

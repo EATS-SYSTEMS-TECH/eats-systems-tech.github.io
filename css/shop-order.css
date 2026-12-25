@@ -202,7 +202,10 @@
 .shop-order-item__note { display: block; margin-block-start: 3px; color: var(--order-muted); font-size: 0.7812rem; line-height: 1.45; }
 .shop-order-item__note--sold-out { color: #b42318; font-weight: 600; }
 .shop-order-item--sold-out :is(.shop-order-item__image, .shop-order-item__name) { opacity: .5; }
-.shop-order-item__quantity { color: #344054; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.shop-order-item__quantity { color: #344054; font-size: 0.875rem; font-weight: 600; white-space: nowrap; text-align: end; }
+.shop-order-item__quantity > * { display: block; }
+.shop-order-item__quantity strong { margin-block-start: 3px; font-size: 0.9375rem; font-weight: 700; }
+.shop-order__price[hidden] { display: none; }
 .shop-order__price {
   display: flex;
   justify-content: space-between;

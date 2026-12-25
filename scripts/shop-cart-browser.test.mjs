@@ -41,7 +41,9 @@ try {
     assert.equal(await page.locator(".site-cart__count").textContent(), "4");
     await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__remove").click();
     assert.equal(await page.locator(".site-cart__count").textContent(), "3");
-    assert.doesNotMatch(await page.locator(".site-cart__drawer").innerText(), /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is shown");
+    const drawerText = await page.locator(".site-cart__drawer").innerText();
+    assert.match(drawerText, /\$1,179/, "Three Building M gates are totalled in dollars");
+    assert.doesNotMatch(drawerText, /[€₪£]\s*\d|\d\s*[€₪£]/, "Prices are shown in dollars only");
     // A tampered cookie keeps only known products within their limits; the retired "wifigate" id is unknown.
     await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate:3,wifigate-building:999,unknown:3,wifigate-manager:4"), url: origin }]);
     await page.reload({ waitUntil: "networkidle" });
@@ -57,7 +59,7 @@ try {
     await page.waitForSelector(".shop-order__layout:not([hidden])");
     assert.equal(await page.locator("meta[name='robots']").getAttribute("content"), "noindex, follow", "The order page is not indexed");
     assert.deepEqual(await page.locator(".shop-order-item").evaluateAll((rows) => rows.map((row) => row.dataset.product)), ["wifigate-building", "wifigate-manager"]);
-    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), "× 50");
+    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), "× 50$19,650", "The line shows its quantity and dollar total");
     // Without the shop API (not deployed here) the order is the plain WhatsApp
     // link: no details form, no blank tab, no order request.
     const shopRequests = [];

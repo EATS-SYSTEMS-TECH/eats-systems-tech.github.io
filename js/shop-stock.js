@@ -3,7 +3,7 @@
 // only whether each cart product is available and how many may be ordered.
 // Until the inventory is configured (or the API cannot be reached) the shop
 // keeps the static sold-out flags of js/cart-cookie.js, exactly as before.
-import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261219lines1";
+import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261225prices1";
 import { firebaseConfig } from "./firebase-config.js";
 import { hostApiBaseUrl } from "./host-api-config.js";
 
@@ -29,6 +29,14 @@ function parse(body) {
     if (!entry || typeof entry.available !== "boolean") continue;
     const max = Number.isInteger(entry.max) ? Math.min(50, Math.max(0, entry.max)) : 0;
     products[id] = { available: entry.available && max > 0, max };
+  }
+  // Every Sensitive area model runs only on board 16.1, so S and M are in stock
+  // only together with L. An answer that offers them without L counts boards
+  // they do not run on.
+  if (!products["wifigate-sensitive-area-large"]?.available) {
+    for (const id of ["wifigate-sensitive-area-small", "wifigate-sensitive-area"]) {
+      if (products[id]) products[id] = { available: false, max: 0 };
+    }
   }
   return { products };
 }

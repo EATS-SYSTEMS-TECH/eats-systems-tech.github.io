@@ -209,30 +209,20 @@ test("workspaces: the button never covers the footer links at the end of the pag
       }
 });
 
-test("the profile's inline founder tools keep the accessibility button in its corner", async (t) => {
+test("the founder tiles keep the accessibility button in its corner", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const code of ["en", "he"])
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       const fixture = await open(browser, { platformRole: "admin", admin: true, enrolled: true, verified: true }, viewport,
-        origin + "/dashboard/" + (code === "he" ? "?lang=he" : ""), ".platform-admin-tools:not([hidden])");
+        origin + "/dashboard/" + (code === "he" ? "?lang=he" : ""), "#home-founders");
       try {
         const { page } = fixture;
-        const toolsPanel = page.locator(".platform-admin-tools");
-        assert.ok(await toolsPanel.evaluate(node => ["static", "relative"].includes(getComputedStyle(node).position)));
-        await toolsPanel.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
-        const boxes = () => page.evaluate(() => ({
-          fab: document.querySelector("#a11y-fab").getBoundingClientRect().toJSON(),
-          tools: document.querySelector(".platform-admin-tools").getBoundingClientRect().toJSON(),
-        }));
-        const { fab, tools } = await boxes();
-        assert.equal(overlap(fab, tools), false, `${code} ${viewport.width}: the button covers the admin tools`);
-        await page.locator(".platform-admin-tools-toggle").click();
-        await page.locator("#home-founders[open]").waitFor();
-        await page.keyboard.press("Escape");
-        await page.locator("#home-founders").waitFor({ state: "hidden" });
-        const closed = await boxes();
-        assert.equal(closed.fab.bottom, fab.bottom);
-        assert.equal(overlap(closed.fab, closed.tools), false, `${code} ${viewport.width}: after closing the tools`);
+        for (const tile of await page.locator(".founder-tile").all()) {
+          await tile.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+          const [fab, box] = await Promise.all([page.locator("#a11y-fab").boundingBox(), tile.boundingBox()]);
+          assert.ok(fab.y >= box.y + box.height || fab.y + fab.height <= box.y || fab.x >= box.x + box.width || fab.x + fab.width <= box.x,
+            `${code} ${viewport.width}: the button covers a founder tile`);
+        }
         assert.deepEqual(fixture.errors, []);
       } finally {
         await fixture.context.close();

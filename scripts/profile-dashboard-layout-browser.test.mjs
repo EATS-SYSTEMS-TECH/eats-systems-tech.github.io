@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { profileDashboardCopy, profilePlanOpenLabels } from "../js/profile-dashboard-copy.js";
+import { founderAreaName } from "../js/founder-areas.js";
+import { homeCopy } from "../js/dashboard-home-copy.js";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
 import { localePrefix, localeQuery } from "../js/site-locale.js";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
@@ -31,14 +33,14 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     await page.clock.fastForward(7_000);
     await waitForDashboardStartup(page);
 
-    const [heading, note, , refresh] = profileDashboardCopy[language];
+    const [heading, note] = profileDashboardCopy[language];
     const plans = page.locator("#profile-subscriptions");
     const account = page.locator("#platform-account-panel");
     assert.equal(await page.locator("html").getAttribute("lang"), language);
     assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(language) ? "rtl" : "ltr");
     assert.equal(await plans.getByRole("heading", { name: heading, exact: true }).isVisible(), true);
     assert.equal(await plans.getByText(note, { exact: true }).isVisible(), true);
-    assert.equal(await page.getByRole("button", { name: refresh, exact: true }).isVisible(), true);
+    assert.equal(await page.locator("#platform-retry").isVisible(), false, "Reloading the page is enough to refresh access");
     assert.equal(await plans.locator("#product-grid").evaluate((grid) => getComputedStyle(grid).direction),
       RTL_LANGUAGES.has(language) ? "rtl" : "ltr");
     assert.deepEqual(
@@ -78,8 +80,14 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     await page.locator("#home-profile").click();
     assert.ok(await account.isVisible());
     await page.keyboard.press("Escape");
-    assert.equal(await page.locator(".dashboard-home > .platform-admin-tools").evaluate(
-      (tools) => getComputedStyle(tools).position), "relative");
+    const founders = page.locator(".dashboard-home > #home-founders");
+    assert.equal(await founders.getByRole("heading").innerText(), homeCopy(language, "founderTitle"));
+    assert.deepEqual(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.map((tile) => [tile.innerText.trim(), tile.getAttribute("href")])),
+      ["platform", "reservations", "factory", "social-media"].map((id) => [founderAreaName(language, id), `/dashboard/${id}/` + localeQuery(language)]));
+    assert.ok(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.every((tile) => {
+      const { width, height } = tile.getBoundingClientRect();
+      return Math.abs(width - height) < 1 && tile.scrollWidth <= tile.clientWidth && tile.scrollHeight <= tile.clientHeight + 1;
+    })), "The four founder areas are square tiles that hold their names");
     const viewport = await page.evaluate(() => ({
       width: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,

@@ -61,4 +61,5 @@ html[dir="rtl"] .site-cart__drawer:not([lang="en"]) .site-cart__item-name { text
 .site-cart__tile--wifigate-manager b { color: #0b63ff; font-size: .78rem; }
 .site-cart__tile--wifigate-roller-shutter { background: #eef0f2; color: #1f2937; }
 .site-cart__tile--wifigate-roller-shutter b { font-size: .78rem; }
-
+.site-cart__subtotal[hidden] { display: none; }
+.site-cart__item-price { display: block; margin-top: .55rem; color: #1f2937; font-size: .95rem; font-weight: 700; }

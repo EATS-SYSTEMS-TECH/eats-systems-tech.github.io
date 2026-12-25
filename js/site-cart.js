@@ -1,10 +1,11 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
-// Products are not on sale yet. The drawer's order button leads to the order
+// Prices are in US dollars (js/shop-prices.js). The drawer's order button leads to the order
 // page (/shop/order/, js/shop-order.js), where the customer reviews the cart,
 // adds delivery details and continues to WhatsApp. No online payment.
 // Availability is live when founders configured the inventory (shop-stock.js).
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261219lines1";
-import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261221shipping1";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225prices1";
+import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225prices1";
+import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225prices1";
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
@@ -19,6 +20,10 @@ if (trigger && drawer && backdrop) {
   const list = drawer.querySelector(".site-cart__items");
   const empty = drawer.querySelector(".site-cart__empty");
   const checkout = drawer.querySelector(".site-cart__checkout");
+  const subtotal = drawer.querySelector(".site-cart__subtotal");
+  // The page's own text stands for products without a published price.
+  const total = subtotal.querySelector("strong");
+  const arranged = total.textContent;
   const copy = JSON.parse(drawer.dataset.cartCopy || "{}");
   const isHebrew = document.documentElement.lang === "he";
   const text = copy.runtime ?? (isHebrew
@@ -106,6 +111,9 @@ if (trigger && drawer && backdrop) {
     empty.hidden = items.length > 0;
     checkout.disabled = ordering || !orderableItems().length;
     list.hidden = items.length === 0;
+    const price = totalPrice(orderableItems());
+    subtotal.hidden = !orderableItems().length;
+    total.textContent = price === null ? arranged : formatPrice(price);
     const key = JSON.stringify(items.map(({ productId, quantity }) => [productId, quantity, isSoldOut(productId), maxQuantity(productId)]));
     if (key === listKey) return;
     listKey = key;
@@ -178,6 +186,10 @@ if (trigger && drawer && backdrop) {
         note.className = "site-cart__item-note";
         note.textContent = text.subscriptionNote;
         details.append(note);
+      }
+      if (product.kind === "controller" && !isSoldOut(productId)) {
+        const unit = unitPrice(productId);
+        details.append(Object.assign(document.createElement("span"), { className: "site-cart__item-price", textContent: unit === null ? arranged : formatPrice(unit * quantity) }));
       }
       const remove = makeButton(copy.remove, () => setQuantity(productId, 0), product, "", "remove");
       remove.className = "site-cart__remove";

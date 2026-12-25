@@ -3,8 +3,8 @@
 // the cart goes as a WhatsApp message to the WIFIGATE WhatsApp Business account.
 // No online payment. Delivery details travel only in the order request: never
 // put them in the cart cookie, analytics events or the WhatsApp URL.
-import { cartProduct } from "./cart-cookie.js?v=20261219lines1";
-import { canRecordOrders, fetchAvailability, markSoldOut, newOrderId, recordShopOrder } from "./shop-stock.js?v=20261221shipping1";
+import { cartProduct } from "./cart-cookie.js?v=20261225prices1";
+import { canRecordOrders, fetchAvailability, markSoldOut, newOrderId, recordShopOrder } from "./shop-stock.js?v=20261225prices1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.

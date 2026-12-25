@@ -348,7 +348,7 @@ test("the URL's language sets direction, labels and layout while names stay as p
     await page
       .locator('#host-section-navigation [data-view-id="bookings"]')
       .click();
-    assert.equal(await page.locator("#host-language").innerText(), "");
+    assert.equal(await page.locator("#host-language img").isVisible(), true, "The picker shows the flag");
     await page.locator("#host-language").click();
     await page.locator("#platform-language-options").getByText(words.other, {exact: true}).click();
     await page.waitForURL((url) =>

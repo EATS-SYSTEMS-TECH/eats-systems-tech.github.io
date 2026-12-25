@@ -6,7 +6,7 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-import { buildings, families, large, mainLines, offline, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { buildings, families, future, mainLines, offline, prices, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
 const detailPhotoPaths = (product) => families.shutters.includes(product)
@@ -67,8 +67,9 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await content.getAttribute("lang"), locale);
   assert.equal(await content.getAttribute("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
   assert.equal(await page.locator(".shop-main h1").count(), 1);
-  const mainText = await page.locator(".shop-main").innerText();
-  assert.doesNotMatch(mainText, /[$€₪£]\s*\d|\d\s*[$€₪£]/, "No unverified price is published");
+  assert.deepEqual(await page.locator(".shop-main .shop-price:visible").allTextContents(),
+    (product ? [product] : products).filter((id) => prices[id]).map((id) => prices[id]), "Every priced product shows its dollar price");
+  assert.doesNotMatch(await page.locator(".shop-main").innerText(), /[€₪£]\s*\d|\d\s*[€₪£]/, "Dollars are the only currency");
   const home = locale === "he" ? "/he/" : locale === "en" ? "/" : `/${locale.toLowerCase()}/`;
   assert.equal(await page.locator(".shop-purchase:visible").count(), product && !soldOut ? 1 : 0,
     "Only available details pages show an add-to-cart control");
@@ -80,7 +81,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   }
   if (!product) {
     assert.deepEqual(await content.locator(".shop-sold-out:visible").evaluateAll((labels) => labels.map((label) => label.closest("[data-product]").dataset.product)),
-      [...soldOutProducts], "Only L models and Roller shutter S and M are sold out");
+      [...soldOutProducts], "Only 16.1 models and Roller shutter S and M are sold out");
     const misplaced = await stock.evaluateAll((labels) => labels.flatMap((label) => {
       const card = label.closest(".shop-product-card");
       const box = card.getBoundingClientRect();
@@ -99,7 +100,7 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await page.locator(".shop-plan-picker:visible").count(), offerPlans ? 1 : 0, "Only available online product pages offer plans");
   assert.equal(await page.locator("[data-shop-rf]:visible").count(), offerPlans ? 1 : 0, "Only available online product pages offer remote support");
   if (offline.has(product)) assert.equal(await page.locator(".shop-product-info__note").isVisible(), true, "The offline line explains why it has no plans");
-  assert.doesNotMatch(mainText, /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
+  assert.doesNotMatch(await page.locator(".shop-main").innerText(), /IP67|fingerprint|טביעת אצבע/i, "No IP67 or fingerprint claim in the shop");
   if (!product) {
     await page.locator("[data-business='manager'] [data-shop-cart]").evaluate((element) => element.click());
     assert.equal(await page.locator(".site-cart__drawer").isVisible(), true, "Add to cart opens the cart");
@@ -622,14 +623,14 @@ test("saved Large models stay sold out without live stock and are never added, r
   const { origin, browser } = await startSite(t);
   const { page, context, writes } = await openShop(browser, origin, "he", 390);
   t.after(() => context.close());
-  const saved = [...large.flatMap((id) => [`${id}:3`, `${id}-rf:5`]), "wifigate-work:2"];
+  const saved = [...future.flatMap((id) => [`${id}:3`, `${id}-rf:5`]), "wifigate-work:2"];
   await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent(saved.join(",")), url: origin }]);
   await page.reload();
   await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
   // Without live availability a saved Large model is kept (no remote variant
   // exists) and shown as sold out; only live stock may remove it.
   const catalogOrder = await page.evaluate(() => window.WIFIGATE_CART.products.map(({ id }) => id));
-  const expected = [...large.map((productId) => ({ productId, quantity: 3 })), { productId: "wifigate-work", quantity: 2 }]
+  const expected = [...future.map((productId) => ({ productId, quantity: 3 })), { productId: "wifigate-work", quantity: 2 }]
     .sort((a, b) => catalogOrder.indexOf(a.productId) - catalogOrder.indexOf(b.productId));
   assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
   await page.evaluate((ids) => {
@@ -637,16 +638,16 @@ test("saved Large models stay sold out without live stock and are never added, r
       window.WIFIGATE_CART.addItem({ productId });
       window.WIFIGATE_CART.setQuantity(productId, 7);
     }
-  }, large);
+  }, future);
   assert.deepEqual(await page.evaluate(() => window.WIFIGATE_CART.getItems()), expected);
   await page.locator(".site-cart__trigger").click();
-  for (const productId of large) {
+  for (const productId of future) {
     const row = page.locator(`.site-cart__item[data-product='${productId}']`);
     assert.match(await row.locator(".site-cart__item-note").textContent(), /אזל מהמלאי.*3/);
     assert.equal(await row.locator(".site-cart__quantity").count(), 0);
   }
   const { submit } = await continueToOrder(page, origin, "he", captureInquiries);
-  for (const productId of large) {
+  for (const productId of future) {
     const row = page.locator(`.shop-order-item[data-product='${productId}']`);
     assert.equal(await row.getAttribute("class"), "shop-order-item shop-order-item--sold-out");
     assert.match(await row.locator(".shop-order-item__note--sold-out").textContent(), /אזל מהמלאי/);
@@ -656,7 +657,7 @@ test("saved Large models stay sold out without live stock and are never added, r
   assert.match(message, /WIFIGATE Work M × 2/);
   assert.doesNotMatch(message, / L × /, "No L model is ordered");
   const cookie = decodeURIComponent((await context.cookies()).find(({ name }) => name === "wifigate_cart").value);
-  for (const productId of large) assert.match(cookie, new RegExp(`(^|,)${productId}:3(,|$)`), "The cookie keeps saved Large models");
+  for (const productId of future) assert.match(cookie, new RegExp(`(^|,)${productId}:3(,|$)`), "The cookie keeps saved Large models");
   assert.deepEqual(writes, []);
 });
 
@@ -788,6 +789,55 @@ test("live availability swaps sold-out badges and cart controls in the catalog a
     try {
       await page.locator(".shop-product-info .shop-sold-out").waitFor({ state: "visible" });
       assert.equal(await page.locator(".shop-purchase, [data-shop-rf], .shop-plan-picker, .shop-availability").evaluateAll((elements) => elements.filter((element) => !element.hidden).length), 0);
+    } finally { await context.close(); }
+  }
+});
+
+test("Sensitive area S and M are sold only together with L, also when the API counts older boards", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const soldOut = { available: false, max: 0 };
+  const states = (page) => page.evaluate(() => ["-small", "", "-large"].map((size) => {
+    const card = document.querySelector(`.shop-product-card[data-product='wifigate-sensitive-area${size}']`);
+    return !card.querySelector("[data-shop-cart]").hidden;
+  }));
+  for (const [overrides, expected] of [
+    [{ "wifigate-sensitive-area": soldOut, "wifigate-sensitive-area-large": soldOut }, false],
+    [{}, true],
+  ]) {
+    const { page, context, shopApi } = await openShop(browser, origin, "en", 1440, undefined, { api: availabilityReply(liveStock(overrides)) });
+    try {
+      // Building L starts sold out, so its button shows that the answer arrived.
+      await page.locator(".shop-product-card[data-product='wifigate-building-large'] [data-shop-cart]").waitFor({ state: "visible" });
+      assert.equal(shopApi.length, 1);
+      assert.deepEqual(await states(page), [expected, expected, expected]);
+      const added = await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-sensitive-area-small" }).length);
+      assert.equal(added, expected ? 1 : 0);
+    } finally { await context.close(); }
+  }
+});
+
+test("the cart and the order page add up dollar prices", async (t) => {
+  const { origin, browser } = await startSite(t);
+  for (const [locale, arranged] of [["en", "To be arranged with our team"], ["he", "יתואם מול הצוות"]]) {
+    const { page, context, pageErrors } = await openShop(browser, origin, locale, 390, undefined, { api: availabilityReply({ configured: false }) });
+    try {
+      const total = page.locator(".site-cart__subtotal strong");
+      await page.evaluate(() => { window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" }); window.WIFIGATE_CART.open(); });
+      assert.equal(await total.textContent(), arranged, "A subscription alone has no shop price");
+      await page.evaluate(() => {
+        window.WIFIGATE_CART.addItem({ productId: "wifigate-building", quantity: 2 });
+        window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home-rf" });
+      });
+      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), ["$151", "$786"], "Remote support costs the same");
+      assert.equal(await total.textContent(), "$937");
+      await page.goto(origin + shopPath(locale).replace(/shop\/$/, "shop/order/"));
+      await page.locator(".shop-order__layout").waitFor({ state: "visible" });
+      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), ["$151", "$786"]);
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$937");
+      await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-building", 4));
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$1,723", "The order page follows the cart");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+      assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }
   }
 });

@@ -249,8 +249,8 @@ export async function scenario(browser, options = {}) {
         });
       if (url.pathname.endsWith("/login")) {
         const identity = fixtureProfile(state);
-        const denied = identity.factoryAccess !== true &&
-          Object.values(identity.products).every(product => product.state === "no-plan");
+        // As on the server, a Factory grant alone does not admit an account.
+        const denied = identity.platformRole !== "admin" && Object.values(identity.products).every(product => product.state === "no-plan");
         if (denied) {
           state.loginFailures = Math.min(5, (state.loginFailures ?? 0) + 1);
           const until = new Date(Date.now() + 15 * 60 * 1000).toISOString();

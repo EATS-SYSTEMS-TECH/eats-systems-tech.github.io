@@ -10,7 +10,7 @@ import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { getShopPageContent, SHOP_PRODUCTS, RETIRED_SHOP_PAGE_KEYS } from "./shop-pages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, normalizeCart, readCart } from "../js/cart-cookie.js";
-import { added, buildings, families, large, mainLines, offline, products, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { added, buildings, families, future, mainLines, offline, prices, products, soldOutProducts } from "./shop-catalog-fixture.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
@@ -69,8 +69,8 @@ const hebrewLocationHeadlines = {
 // Removed claims: the enclosure is not rated IP67 and the shutter is not operated by fingerprint.
 const REMOVED_CLAIMS = /IP67|fingerprint|טביעת אצבע/i;
 
-test("all five future models are sold out by default, have no remote variant and stay saved until live stock drops them", () => {
-  for (const productId of large) {
+test("all seven models for board 16.1 are sold out by default, have no remote variant and stay saved until live stock drops them", () => {
+  for (const productId of future) {
     assert.equal(cartProduct(productId).futureHardware, "16.1");
     assert.equal(cartProduct(productId).soldOut, true);
     assert.equal(hasRfVariant(productId), false);
@@ -182,7 +182,7 @@ test("The four lines added on 2026-12-19 follow their siblings", () => {
     const product = SHOP_PRODUCTS.find((item) => item.id === id);
     assert.equal(product.code, code);
     assert.equal(cartProduct(id).kind, "controller");
-    assert.equal(cartProduct(id).futureHardware, undefined, `${id} is not future 16.1 hardware`);
+    assert.equal(cartProduct(id).futureHardware, id === "wifigate-sensitive-area-small" ? "16.1" : undefined, `${id} runs on its own boards`);
   }
   // Work S and ALL S are available with optional remote support, like Work M and ALL M.
   for (const id of ["wifigate-work-small", "wifigate-all-small"]) {
@@ -234,8 +234,8 @@ function assertOrderControls($, main, locale, product) {
   const stock = main.find(".shop-sold-out:not([hidden])");
   if (product) {
     const hardware = main.find(".shop-product-info__hardware");
-    assert.equal(hardware.length, large.includes(product) ? 1 : 0);
-    if (large.includes(product)) {
+    assert.equal(hardware.length, future.includes(product) ? 1 : 0);
+    if (future.includes(product)) {
       assert.match(hardware.text(), /16\.1/);
       assert.doesNotMatch(main.find(".shop-product-accordions").text(), /16\.0/);
       assert.ok(main.find(".shop-product-info__limits").text().includes(
@@ -345,8 +345,13 @@ function assertOrderControls($, main, locale, product) {
   assert.equal(main.find("form, [data-add-to-cart], [data-buy-now]").length, 0,
     "The unavailable catalog exposes no order submission or purchase handler");
   assert.equal(main.find('a[href*="checkout"]').length, 0, "There is no online payment checkout");
-  assert.doesNotMatch(main.text(), /[$€₪£¥]\s*\d|\d[\d.,]*\s*[$€₪£¥]|\b(?:USD|ILS|EUR|GBP)\b/,
-    "No unverified price or currency is shown");
+  const shownPrices = main.find(".shop-price");
+  assert.deepEqual(shownPrices.map((_, element) => [[$(element).closest("[data-product]").attr("data-product"), $(element).text()]]).get(),
+    (product ? [product] : products).filter((id) => prices[id]).map((id) => [id, prices[id]]), "Each priced product shows its dollar price once");
+  const unpriced = main.clone();
+  unpriced.find(".shop-price").remove();
+  assert.doesNotMatch(unpriced.text(), /[$€₪£¥]\s*\d|\d[\d.,]*\s*[$€₪£¥]|\b(?:USD|ILS|EUR|GBP)\b/,
+    "No other price or currency is shown");
   assert.doesNotMatch(main.text(), /\u2014/, "The shop copy does not use em dash placeholders");
 }
 

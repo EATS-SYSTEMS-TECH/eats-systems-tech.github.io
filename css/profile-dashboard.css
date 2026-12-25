@@ -46,8 +46,7 @@ body.platform-page.dashboard-home-page {
   gap:0 20px;
   align-items:start;
 }
-.dashboard-home > :not(.platform-factory-card, .platform-admin-tools) { grid-column:1 / -1; }
-.dashboard-home > .platform-factory-card:not(:has(+ .platform-admin-tools:not([hidden]))) { grid-column:1 / -1; }
+.dashboard-home > * { grid-column:1 / -1; }
 .dashboard-home-page .home-icon {
   display:block; width:18px; height:18px; flex:none; stroke-width:1.7;
 }
@@ -86,8 +85,7 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 .home-role::after { content:"·"; color:#8aa2c6; margin-inline-start:10px; }
 .dashboard-home-page .home-icon-rays { color:var(--home-blue); width:25px; height:25px; margin-top:-21px; stroke-width:2.5; }
 .home-verification .home-icon { color:var(--home-blue); }
-.dashboard-home-page .home-link, .dashboard-home-page #platform-retry,
-.dashboard-home-page #profile-factory a, .dashboard-home-page .platform-admin-tools-toggle {
+.dashboard-home-page .home-link, .dashboard-home-page #platform-retry {
   background:transparent; border:0; border-radius:8px; box-shadow:none; text-decoration:none;
   display:inline-flex; gap:10px; align-items:center; justify-content:center; min-height:32px;
   padding:0; font:inherit; font-size:.875rem; color:var(--home-blue); cursor:pointer;
@@ -117,7 +115,7 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 }
 .dashboard-home-page #profile-subscriptions #product-grid[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .dashboard-home-page #profile-subscriptions #product-grid[data-count="1"] { grid-template-columns:minmax(0,1fr); }
-.dashboard-home-page :is(.product-tile,.profile-subscription-total,#profile-factory,.platform-admin-tools) {
+.dashboard-home-page :is(.product-tile,.profile-subscription-total,.founder-tile) {
   border:1px solid var(--line); border-radius:var(--home-radius); background-color:white;
   min-width:0; box-shadow:0 3px 8px #294e8105,0 1px 2px #0f265003;
 }
@@ -141,14 +139,6 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 .dashboard-home-page [data-product="manager"] { --home-illustration:url("/assets/img/dashboard/manager.svg?v=20261219blue1"); }
 .dashboard-home-page [data-product="host"] { --home-illustration:url("/assets/img/dashboard/host.svg?v=20261219blue1"); }
 .dashboard-home-page [data-product="pay"] { --home-illustration:url("/assets/img/dashboard/pay-background.svg?v=20261219blue1"); }
-.dashboard-home-page [data-product="social-media"] { --home-illustration:url("/assets/img/dashboard/founder-platform.svg"); }
-.dashboard-home-page [data-product="social-media"] .profile-plan-footer { margin-block-start:auto; }
-@media (min-width:741px) {
-  .dashboard-home-page #profile-subscriptions #product-grid:has([data-product="social-media"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (min-width:1200px) {
-  .dashboard-home-page #profile-subscriptions #product-grid:has([data-product="social-media"]) { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
 .dashboard-home-page [data-product="pay"] .home-illustration::after {
   content:""; position:absolute; inset:-17.5% 0; background:url("/assets/img/dashboard/pay-secure-card.webp") center/contain no-repeat;
 }
@@ -215,24 +205,30 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 }
 .dashboard-home-page #profile-subscriptions #home-costs { margin-inline-start:auto; background:transparent; color:var(--home-blue); border:0; box-shadow:none; padding:0; font-weight:500; min-height:36px; }
 .dashboard-home-page .home-revenue-only > :not(#home-costs) { display:none; }
-.dashboard-home-page :is(#profile-factory,.platform-admin-tools) {
-  width:auto; min-height:144px; margin:24px 0 0; padding:20px 26px; display:grid; gap:0;
-  position:relative; inset:auto; z-index:auto; place-content:center stretch;
-  background:linear-gradient(112deg,#ebf3ff,white 72%);
+.home-founders { min-width:0; margin:28px 0 0; }
+.dashboard-home-page .home-founders h2 { margin:0 0 14px; font-size:1.4375rem; letter-spacing:-.02em; }
+.founder-tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.founder-tile {
+  display:flex; flex-direction:column; aspect-ratio:1; overflow:hidden; color:var(--ink); text-decoration:none;
+  transition:border-color .16s, box-shadow .16s;
 }
-.dashboard-home-page :is(#profile-factory,.platform-admin-tools):dir(ltr) { background:linear-gradient(248deg,#ebf3ff,white 72%); }
-.dashboard-home-page #profile-factory { --home-tool-art:url("/assets/img/dashboard/factory-controls.webp"); }
-.dashboard-home-page .platform-admin-tools { --home-tool-art:url("/assets/img/dashboard/founder-access.webp"); }
-.dashboard-home-page :is(#profile-factory,.platform-admin-tools)::after {
-  content:""; position:absolute; z-index:-1; inset-inline-end:4%; inset-block:6%; width:37%;
-  background:var(--home-tool-art) center/contain no-repeat;
+.founder-tile:hover { border-color:#95bdff !important; box-shadow:0 5px 19px #1854ae12 !important; }
+.founder-tile:focus-visible { outline:3px solid var(--home-blue); outline-offset:3px; }
+.founder-tile__picture {
+  flex:1 1 0; min-height:0; display:grid; place-items:center; padding:16px 14px 6px;
+  background:linear-gradient(180deg,#f4f8ff,#f9fbff 64%,#fff);
 }
-.dashboard-home-page .platform-admin-tools-header { display:block; }
-.dashboard-home-page :is(#profile-factory > *, .platform-admin-tools-header) { max-width:62%; }
-.dashboard-home-page :is(#profile-factory-title,.platform-admin-tools h2) { font-size:1.25rem; text-align:start; }
-html[dir=rtl] .dashboard-home-page #profile-factory-title { text-align:right; }
-.dashboard-home-page p.home-tool-desc { font-size:.875rem; margin:4px 0 8px; }
-.dashboard-home-page #profile-factory a, .dashboard-home-page .platform-admin-tools-toggle { width:fit-content; height:auto; text-align:start; }
+.founder-tile__art { width:100%; height:100%; background:var(--founder-art) center/contain no-repeat; }
+[data-founder-area="platform"] { --founder-art:url("/assets/img/dashboard/founder-platform.svg"); }
+[data-founder-area="reservations"] { --founder-art:url("/assets/img/dashboard/founder-orders.svg"); }
+[data-founder-area="factory"] { --founder-art:url("/assets/img/dashboard/factory-controls.webp"); }
+[data-founder-area="social-media"] { --founder-art:url("/assets/img/dashboard/founder-social.svg"); }
+.founder-tile__label {
+  flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:64px; padding:10px 20px 14px; line-height:1.3; text-align:start;
+}
+.founder-tile__label strong { min-width:0; font-size:1.0625rem; font-weight:700; overflow-wrap:anywhere; }
+.founder-tile__label .home-icon { color:var(--home-blue); }
 .dashboard-home-page .home-drawer {
   position:fixed; inset:0; margin:0; margin-inline-end:auto; max-width:100%; width:482px;
   min-height:0; height:100dvh; max-height:100dvh; border:0; border-radius:0; padding:0 26px 35px; background:#fff; color:var(--ink);
@@ -372,17 +368,6 @@ html[dir=rtl] .dashboard-home-page #account-email { text-align:right; }
 .dashboard-home-page .home-cost-plan p:not(:empty) { margin:8px 0; }
 .home-cost-plan .product-actions a.secondary { min-height:38px; font-weight:500; text-align:center; }
 .home-cost-plan .profile-product-role:empty { display:none; }
-.dashboard-home-page #home-founders .platform-admin-tools-content::before {
-  content:""; display:block; height:164px; margin-bottom:12px; border:1px solid #d2e3ff; border-radius:17px;
-  background:url("/assets/img/dashboard/founder-access.webp") center / auto 92% no-repeat, linear-gradient(112deg,#ebf3ff,white);
-}
-.dashboard-home-page #home-founders .platform-management-entry {
-  background:white; color:var(--ink); justify-content:start; border-radius:0; border:none;
-  border-bottom:1px solid var(--line); padding:15px 5px; font-weight:500; gap:12px;
-}
-.dashboard-home-page #home-founders .platform-management-entry svg { color:var(--home-blue); }
-.dashboard-home-page #home-founders .platform-management-entry .home-icon { margin-inline-start:auto; }
-.dashboard-home-page #home-founders .platform-management-entry:hover { background:var(--home-tint); }
 .dashboard-home-page #platform-security { margin-block:20px; }
 .dashboard-home-page #platform-security .security-intro { margin-bottom:1em; }
 body[data-dashboard-preview-page]:not(.dashboard-home-page) .dashboard-home { display:none; }
@@ -397,12 +382,11 @@ body[data-dashboard-preview-page]:not(.dashboard-home-page) .dashboard-home { di
   .dashboard-home-page .profile-product-identity h3 { font-size:1.25rem; }
   .dashboard-home-page .product-description { font-size:.875rem; }
   .dashboard-home-page .product-tile .product-state { inset-block-start:12px; inset-inline-start:12px; font-size:.75rem; }
-  .dashboard-home-page :is(#profile-factory,.platform-admin-tools) { padding:18px 21px; }
-  .dashboard-home-page :is(#profile-factory > *, .platform-admin-tools-header) { max-width:68%; }
-  .dashboard-home-page :is(#profile-factory,.platform-admin-tools)::after { inset-inline-end:0; width:32%; }
   .home-quantities span { padding-inline:9px; }
 }
 @media(max-width:930px) {
+  .founder-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .founder-tile { aspect-ratio:auto; min-height:clamp(200px, 32vw, 270px); }
   body.platform-page.dashboard-home-page { --card-space:14px; }
   .dashboard-home-page .home-city { width:49%; }
   .dashboard-home-page #profile-subscriptions #product-grid { gap:11px; }
@@ -429,7 +413,6 @@ body[data-dashboard-preview-page]:not(.dashboard-home-page) .dashboard-home { di
   .dashboard-home-page .profile-plan-footer { margin-block-start:12px; }
   .dashboard-home-page .profile-plan-footer > :is(a,button) { min-height:48px; }
   .dashboard-home-page .profile-subscription-total { margin-block-start:14px; min-height:57px; padding-block:9px; }
-  .dashboard-home-page :is(#profile-factory,.platform-admin-tools) { margin-block-start:17px; min-height:134px; }
 }
 @media(max-width:740px) {
   body.platform-page.dashboard-home-page { --card-space:17px; --home-radius:16px; }
@@ -446,8 +429,6 @@ body[data-dashboard-preview-page]:not(.dashboard-home-page) .dashboard-home { di
   .dashboard-home-page .home-city { width:100%; max-width:386px; max-height:129px; margin:0 auto; }
   .dashboard-home-page .profile-subscriptions-heading { margin:20px 0 11px; }
   .dashboard-home-page #profile-subscriptions-title { font-size:1.125rem; }
-  .dashboard-home-page .profile-subscriptions-heading #platform-retry { min-width:35px; height:35px; background:white; border:1px solid var(--line); }
-  .dashboard-home-page .profile-subscriptions-heading #platform-retry span { display:none; }
   .dashboard-home-page #profile-subscriptions #product-grid, .dashboard-home-page #profile-subscriptions #product-grid[data-count="2"] { grid-template-columns:minmax(0,1fr); gap:13px; }
   .dashboard-home-page #profile-subscriptions .product-tile { background:linear-gradient(180deg,#f4f8ff,white 54%); }
   .dashboard-home-page .home-picture.home-tiled { position:static; isolation:auto; padding:16px 17px 0; height:auto; min-height:48px; justify-content:flex-start; align-items:flex-start; background:none; }
@@ -468,10 +449,13 @@ body[data-dashboard-preview-page]:not(.dashboard-home-page) .dashboard-home { di
   .dashboard-home-page .profile-subscriptions-note { order:1; flex:1 0 100%; margin:0; padding:0; border:none; }
   .dashboard-home-page .profile-subscription-total, .dashboard-home-page #profile-subscription-total { font-size:.875rem; }
   .dashboard-home-page #home-costs { font-size:.8125rem; gap:5px; }
-  .dashboard-home-page :is(#profile-factory,.platform-admin-tools) { min-height:118px; padding:15px 17px; margin-top:16px; }
-  .dashboard-home-page :is(#profile-factory-title,.platform-admin-tools h2) { font-size:1.0625rem; }
-  .dashboard-home-page p.home-tool-desc { font-size:.8125rem; margin-block:3px 5px; }
-  .dashboard-home-page #profile-factory a, .dashboard-home-page .platform-admin-tools-toggle { font-size:.8125rem; }
+  .home-founders { margin-top:22px; }
+  .dashboard-home-page .home-founders h2 { font-size:1.125rem; margin-bottom:11px; }
+  .founder-tiles { gap:12px; }
+  .founder-tile { aspect-ratio:1; min-height:0; }
+  .founder-tile__picture { padding:12px 8px 2px; }
+  .founder-tile__label { min-height:52px; padding:6px 12px 10px; gap:6px; }
+  .founder-tile__label strong { font-size:.875rem; }
   .dashboard-home-page .home-drawer { padding:0 16px 36px; }
   .home-drawer-heading { padding:14px 16px; margin:0 -16px 18px; }
   .dashboard-home-page .home-drawer-heading h2 { font-size:1.1875rem; }

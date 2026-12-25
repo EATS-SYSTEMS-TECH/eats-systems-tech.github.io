@@ -115,22 +115,19 @@ test("a Founder opens Reservations from the separate admin tools and moves one",
   });
 
   await page.goto(origin + "/dashboard/");
-  const tools = page.locator("#home-founders");
-  await page.locator(".platform-admin-tools-toggle").click();
-  const entry = tools.locator("#platform-reservations-entry");
-  await entry.getByText("WIFIGATE Reservations").waitFor();
+  const tiles = page.locator("#home-founders .founder-tile");
+  await tiles.first().waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
-  assert.deepEqual(await tools.locator("a").evaluateAll(links => links.map(link => link.pathname)), [
-    "/dashboard/reservations/", "/dashboard/platform/", "/dashboard/factory/",
+  assert.deepEqual(await tiles.evaluateAll(links => links.map(link => [link.innerText.trim(), link.pathname])), [
+    ["Platform management", "/dashboard/platform/"], ["Reservations", "/dashboard/reservations/"],
+    ["Factory - production line", "/dashboard/factory/"], ["Social media", "/dashboard/social-media/"],
   ]);
-  await tools.locator("#platform-management-entry").click();
+  await page.locator("#founder-tile-platform").click();
   await page.locator("#platform-admin-management").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
-  assert.equal(await tools.isHidden(), true);
   assert.equal(adminRequests, 0, "profile and platform management never preload reservations");
   await page.goto(origin + "/dashboard/");
-  await page.locator(".platform-admin-tools-toggle").click();
-  await entry.click();
+  await page.locator("#founder-tile-reservations").click();
   await page.waitForURL(origin + "/dashboard/reservations/");
   await page.getByRole("heading", { name: "Product reservations", level: 1 }).waitFor();
   const row = page.locator(".reservations-admin-row");
@@ -187,5 +184,5 @@ test("a signed-in account without Founder access never loads reservations in the
   await page.goto(origin + "/dashboard/?lang=he");
   await page.locator("#product-grid").waitFor();
   assert.equal(await page.locator(".reservations-entry").count(), 0);
-  assert.equal(await page.locator(".platform-admin-tools").isHidden(), true);
+  assert.equal(await page.locator("#home-founders, .founder-tile").count(), 0);
 });

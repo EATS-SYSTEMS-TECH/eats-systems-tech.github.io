@@ -47,7 +47,7 @@ const workstationField = (page, field) =>
 
 async function mockWorkstation(context, options = {}) {
   const mock = {
-    role: "operator",
+    role: "founder",
     stations: [approvedStation],
     jobs: [],
     writes: [],
@@ -94,27 +94,34 @@ async function mockWorkstation(context, options = {}) {
   return mock;
 }
 
-test("Factory appears beneath the plans and only founders see its founder shortcut", async (t) => {
+test("only founders see the Factory tile and open its workspace; a stored operator grant opens nothing", async (t) => {
   const { origin, browser } = await startSite(t);
   const scenarios = [
-    { name: "founder", options: { platformRole: "admin", host: "active" }, founder: true, allowed: true },
-    { name: "Factory-only member", options: { factoryAccess: true, mobile: true }, founder: false, allowed: true },
-    { name: "ordinary customer", options: { host: "active", factoryAccess: false }, founder: false, allowed: false },
+    { name: "founder", options: { platformRole: "admin", host: "active" }, founder: true },
+    { name: "operator grant", options: { host: "active", factoryAccess: true, mobile: true }, founder: false },
+    { name: "ordinary customer", options: { host: "active", factoryAccess: false }, founder: false },
   ];
   for (const entry of scenarios) {
     const { context, page, errors } = await scenario(browser, { ...permissions, ...entry.options });
     try {
+      let requests = 0;
+      await mockWorkstation(context);
+      page.on("request", (request) => { if (new URL(request.url()).pathname.startsWith("/api/v1/factory/")) requests += 1; });
       await page.goto(origin + "/dashboard/?lang=he");
       await page.locator('#platform-status[data-state="ready"]').waitFor({ state: "attached" });
-      const card = page.locator("#profile-subscriptions + #profile-factory");
-      const shortcut = page.locator(".platform-admin-tools #platform-factory-founder-entry");
-      assert.equal(await card.count(), Number(entry.allowed), entry.name);
-      assert.equal(await shortcut.count(), Number(entry.founder), entry.name);
-      if (entry.allowed) {
-        assert.equal(await card.locator("a").getAttribute("href"), factoryRoute);
-        await card.locator("a").click();
+      const tile = page.locator("#founder-tile-factory");
+      assert.equal(await tile.count(), Number(entry.founder), entry.name);
+      if (entry.founder) {
+        assert.equal(await tile.getAttribute("href"), factoryRoute);
+        await tile.click();
         await page.getByRole("heading", { name: "WIFIGATE Factory", exact: true }).waitFor();
         assert.equal(await page.locator("#product-workspace").isVisible(), true);
+        assert.equal(await page.locator(".platform-header").isVisible(), true, "Factory keeps the shared dashboard bar");
+      } else {
+        await page.goto(origin + factoryRoute);
+        await page.getByText(/אין לחשבון הזה הרשאה/).waitFor();
+        assert.equal(await page.locator("#product-workspace").isVisible(), false);
+        assert.equal(requests, 0, "No Factory data is requested");
       }
       assert.deepEqual(errors, [], entry.name);
     } finally {
@@ -127,7 +134,7 @@ test("direct Factory navigation rejects an ordinary account and prompts for a se
   const { origin, browser } = await startSite(t);
   const scenarios = [
     { options: { host: "active", factoryAccess: false }, selector: "#platform-status", text: /אין לחשבון/ },
-    { options: { factoryAccess: true, verified: false }, selector: "#platform-security", text: /אימות/ },
+    { options: { platformRole: "admin", verified: false }, selector: "#platform-security", text: /אימות/ },
   ];
   for (const { options, selector, text } of scenarios) {
     const { context, page } = await scenario(browser, { ...permissions, ...options });
@@ -144,23 +151,23 @@ test("direct Factory navigation rejects an ordinary account and prompts for a se
   }
 });
 
-test("a removed Factory grant clears the workspace at the next access check", async (t) => {
+test("a removed founder role clears the workspace at the next access check", async (t) => {
   const { origin, browser } = await startSite(t);
-  const { context, page, state } = await scenario(browser, { ...permissions, host: "active", factoryAccess: true });
+  const { context, page, state } = await scenario(browser, { ...permissions, host: "active", platformRole: "admin" });
   t.after(() => context.close());
   await page.goto(origin + factoryRoute);
   await page.getByRole("heading", { name: "WIFIGATE Factory", exact: true }).waitFor();
-  state.factoryAccess = false;
+  state.platformRole = null;
   await page.evaluate(() => window.dispatchEvent(new Event("platform:refresh")));
   await page.getByText(/אין לחשבון הזה הרשאה/).waitFor();
   assert.equal(await page.locator("#product-workspace").isVisible(), false);
   assert.equal(await page.getByRole("heading", { name: "WIFIGATE Factory", exact: true }).count(), 0);
 });
 
-test("a Factory-only user can sign in from the exclusive workspace link", async (t) => {
+test("a founder without plans can sign in from the exclusive workspace link", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, calls } = await scenario(browser, {
-    ...permissions, factoryAccess: true, signedIn: false, verified: false,
+    ...permissions, platformRole: "admin", signedIn: false, verified: false,
   });
   t.after(() => context.close());
   await page.goto(origin + factoryRoute);
@@ -174,11 +181,11 @@ test("a Factory-only user can sign in from the exclusive workspace link", async 
   assert.ok(calls.some((entry) => entry?.path === "/api/v1/platform/login" && entry.method === "POST"));
 });
 
-test("the approved desktop and mobile workstation reproduces the flasher layout and its three tabs", async (t) => {
+test("the approved desktop and mobile workstation reproduces the flasher layout and its tabs", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const mobile of [false, true]) {
     const { context, page, errors } = await scenario(browser, {
-      ...permissions, factoryAccess: true, mobile,
+      ...permissions, platformRole: "admin", mobile,
     });
     try {
       const historyJob = {
@@ -214,10 +221,10 @@ test("the approved desktop and mobile workstation reproduces the flasher layout 
       await workstationField(page, "station").selectOption(approvedStation.id);
       await workstationField(page, "latest-id").filter({ hasText: /^factory-journal-test$/ }).waitFor();
       const tabs = page.getByRole("tab");
-      assert.equal(await tabs.count(), 3);
+      assert.equal(await tabs.count(), 4);
       assert.deepEqual(
         await tabs.evaluateAll((nodes) => nodes.map((node) => node.dataset.view)),
-        ["programming", "printer", "logger"],
+        ["programming", "printer", "logger", "wfb-table"],
       );
       const style = await page.locator("#factory-workstation").evaluate((workstation) => ({
         sidebar: getComputedStyle(workstation.querySelector(".sidebar")).backgroundColor,
@@ -242,7 +249,7 @@ test("the approved desktop and mobile workstation reproduces the flasher layout 
       await workstationField(page, "disconnect").click();
       assert.equal(await workstationField(page, "disconnect").isDisabled(), true);
 
-      await page.locator("#factory-printer-tab").press("End");
+      await page.locator("#factory-logger-tab").click();
       await page.locator("#factory-logger").waitFor();
       const log = workstationField(page, "log");
       assert.match(await log.innerText(), /CANCELLED.*factory-journal-test/);
@@ -262,7 +269,7 @@ test("the approved desktop and mobile workstation reproduces the flasher layout 
 test("a station and approved batch queue PROD with one idempotency key across a retry", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, errors } = await scenario(browser, {
-    ...permissions, factoryAccess: true,
+    ...permissions, platformRole: "admin",
   });
   t.after(() => context.close());
   const mock = await mockWorkstation(context, {
@@ -298,7 +305,7 @@ test("a station and approved batch queue PROD with one idempotency key across a 
 
 test("disabled stations, active station jobs and disabled batches prevent another PROD queue request", async (t) => {
   const { origin, browser } = await startSite(t);
-  const { context, page } = await scenario(browser, { ...permissions, factoryAccess: true });
+  const { context, page } = await scenario(browser, { ...permissions, platformRole: "admin" });
   t.after(() => context.close());
   const unavailableStations = [
     { ...approvedStation, id: "disabled", enabled: false, batches: [plannedBatches[0]] },
@@ -325,7 +332,7 @@ test("disabled stations, active station jobs and disabled batches prevent anothe
 test("workspace API failure clears stale workstation data and keeps all PROD actions unavailable", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, errors } = await scenario(browser, {
-    ...permissions, factoryAccess: true,
+    ...permissions, platformRole: "admin",
   });
   t.after(() => context.close());
   const mock = await mockWorkstation(context);
@@ -351,7 +358,7 @@ test("workspace API failure clears stale workstation data and keeps all PROD act
 test("signing out removes the private workstation and prevents a late API response from restoring it", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, state } = await scenario(browser, {
-    ...permissions, factoryAccess: true,
+    ...permissions, platformRole: "admin",
   });
   t.after(() => context.close());
   await mockWorkstation(context);
@@ -368,7 +375,7 @@ test("signing out removes the private workstation and prevents a late API respon
     await route.fulfill({
       json: {
         mode: "PROD",
-        role: "operator",
+        role: "founder",
         provisioning: fixtureService,
         stations: [{ ...approvedStation, label: "Late only data" }],
       },
@@ -391,7 +398,7 @@ test("signing out removes the private workstation and prevents a late API respon
 test("Google founders can open the WFB deep link, page through results, and clear the table on sign-out", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, errors, state } = await scenario(browser, {
-    ...permissions, platformRole: "admin", factoryAccess: true, mobile: true, signedIn: false, verified: false,
+    ...permissions, platformRole: "admin", mobile: true, signedIn: false, verified: false,
   });
   t.after(() => context.close());
   await mockWorkstation(context, { role: "founder" });
@@ -467,9 +474,9 @@ test("Google founders can open the WFB deep link, page through results, and clea
   assert.deepEqual(errors, []);
 });
 
-test("operators and Apple founder sessions cannot open or request the WFB Table", async (t) => {
+test("Apple founder sessions cannot open or request the WFB Table", async (t) => {
   const { origin, browser } = await startSite(t);
-  for (const account of [{ factoryAccess: true }, { platformRole: "admin", signInProvider: "apple.com" }]) {
+  for (const account of [{ platformRole: "admin", signInProvider: "apple.com" }]) {
     const { context, page } = await scenario(browser, { ...permissions, ...account });
     try {
       let requests = 0;
@@ -477,7 +484,7 @@ test("operators and Apple founder sessions cannot open or request the WFB Table"
         requests += 1;
         return route.fulfill({ status: 403 });
       });
-      await mockWorkstation(context, { role: account.platformRole ? "founder" : "operator" });
+      await mockWorkstation(context);
       await page.goto(origin + "/dashboard/factory/");
       await page.getByRole("heading", { name: "WIFIGATE Factory", exact: true }).waitFor();
       assert.equal(await page.getByRole("tab", { name: "WFB Table" }).count(), 0);
@@ -524,7 +531,7 @@ const desktopLink = (language = "he") => `/dashboard/factory/?${new URLSearchPar
 test("Flasher connection survives Google and TOTP then returns only a one-time code to the local window", async (t) => {
   const { origin, browser } = await startSite(t);
   const { context, page, errors } = await scenario(browser, {
-    ...permissions, platformRole: "admin", factoryAccess: true, signedIn: false, verified: false,
+    ...permissions, platformRole: "admin", signedIn: false, verified: false,
   });
   t.after(() => context.close());
   let authorizations = 0;
@@ -575,7 +582,7 @@ test("Flasher rejects malformed callback requests, Factory operators and Apple f
     [{ platformRole: "admin" }, desktopLink("en") + "&return=https://example.com", /connection request is invalid/],
     [{ platformRole: "admin" }, desktopLink("en").replace(desktopPort, "65536"), /connection request is invalid/],
     [{ platformRole: "admin" }, desktopLink("en") + "&state=" + desktopState, /connection request is invalid/],
-    [{ factoryAccess: true }, desktopLink("en"), /account with Founder access/],
+    [{ factoryAccess: true, manager: "active" }, desktopLink("en"), /does not have access to this page/],
     [{ platformRole: "admin", signInProvider: "apple.com" }, desktopLink("en"), /account with Founder access/],
   ]) {
     const { context, page } = await scenario(browser, { ...permissions, ...account });

@@ -1,4 +1,10 @@
 /* Shared dashboard navigation and accessibility controls, including the workspace loading screens. */
+@font-face {
+  font-family: Rubik;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
+}
 body.dashboard-bars {
   --home-gutter: max(clamp(18px, 2.6vw, 46px), env(safe-area-inset-left));
   --home-dock: 62px;
@@ -12,7 +18,9 @@ body.dashboard-bars.platform-page[data-product] .platform-header {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 0 max(3%, (100% - 1582px) / 2);
+  /* Measured on the bar itself, also where it reaches past the page's inset. */
+  --bar-width: calc(100% + 2 * var(--bar-inset, 0px));
+  padding: 0 max(var(--bar-width) * .03, (var(--bar-width) - 1582px) / 2);
   min-height: 74px;
   margin: 0;
   border: 0;
@@ -96,8 +104,13 @@ body.dashboard-bars :is(#manager-profile-button, #account-button, #platform-lang
   mask: var(--home-icon) center / contain no-repeat;
 }
 body.dashboard-bars :is(#manager-profile-button, #account-button, #platform-language, #host-language)[aria-expanded=true]::after { transform: rotate(180deg); }
-body.dashboard-bars :is(#platform-language, #host-language):has(.home-language-name) img {
-  display: none;
+/* As on the website and in the app, the current language keeps its flag at
+   every width; narrow bars show the flag alone. */
+body.dashboard-bars .platform-header :is(#platform-language, #host-language) img {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 20px;
 }
 body.dashboard-bars .home-account-name {
   display: inline-block;
@@ -287,13 +300,6 @@ body.dashboard-bars .founder-preview__about { border-radius: 50%; background: #f
   body.dashboard-bars .platform-language::after,
   body.dashboard-bars .home-language-name,
   body.dashboard-bars :is(#platform-language, #host-language)::after { display: none; }
-  body.dashboard-bars :is(#platform-language, #host-language)::before {
-    content: "";
-    width: 20px;
-    height: 20px;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/contain;
-  }
   body.dashboard-bars .dashboard-profile-art { width: 33px; height: 33px; }
   body.dashboard-bars > .portal-a11y-footer a {
     position: static;
@@ -345,7 +351,21 @@ body.dashboard-bars .platform-header :is(.role-guide-trigger, .dashboard-website
 body.dashboard-bars .platform-header #join-organization:not([hidden]) { flex: none; }
 body.dashboard-bars .a11y-panel .a11y-option { text-align: start; }
 body.dashboard-bars > .portal-a11y-footer { padding-block-end: calc(var(--home-dock) + var(--home-bottom)); }
-body.dashboard-bars.platform-management-page .platform-header { margin-inline: calc(-1 * var(--gutter)); }
+/* One bar for every dashboard: edge to edge at the top of the page, whatever
+   space the page keeps around its own content. */
+body.dashboard-bars.platform-page[data-product] .platform-header {
+  width: auto;
+  max-width: none;
+  margin: 0 calc(-1 * var(--bar-inset));
+}
+body.dashboard-bars.platform-management-page[data-product] .platform-header { --bar-inset: var(--gutter); }
+body.dashboard-bars.host-app[data-product] .platform-header {
+  --bar-inset: var(--platform-shell-gutter);
+  margin-block: calc(-1 * var(--bar-inset)) var(--bar-inset);
+}
+body.dashboard-bars.platform-page[data-product] .platform-header :is(button, a, span, bdi) { font-family: Manrope, Rubik, system-ui, sans-serif; }
+body.dashboard-bars.platform-page[data-product] .platform-header :is(#manager-profile-button, #account-button):not(:hover, [aria-expanded=true]) { color: var(--home-ink); }
+body.dashboard-bars .platform-header :is(#manager-profile, .host-account) { display: flex; align-items: center; }
 @media (max-width: 768px) {
   body.dashboard-bars .a11y-fab[aria-expanded="true"] { visibility: hidden; }
 }

@@ -65,7 +65,7 @@ test("The dashboard keeps the light header and blue actions on desktop and mobil
     for (const selector of ["#platform-language", "#product-switcher-button", "a.dashboard-website-link", ".role-guide-trigger"]) {
       assert.equal(await color(selector), navy, selector);
     }
-    assert.equal(await color("#manager-profile-button"), menuInk);
+    assert.equal(await color("#manager-profile-button"), navy);
     assert.equal(await color("#home-profile", "backgroundColor"), blue);
     assert.equal(await color("#home-costs"), blue);
     assert.equal(await color('#product-grid [data-product="manager"] .profile-plan-footer a'), blue);
@@ -99,7 +99,7 @@ test("A single product keeps its full-height illustration beside the details on 
 test("A member can inspect itemized costs and account details, dismiss each drawer and return to the launcher", async t => {
   const { page, calls, errors } = await dashboard(t);
   assert.equal(await page.locator("#home-account, #home-billing").filter({ visible: true }).count(), 0);
-  assert.equal(await page.locator(".founder-preview, #profile-factory").count(), 0);
+  assert.equal(await page.locator(".founder-preview, #home-founders, .founder-tile").count(), 0);
   const account = await openDrawer(page, "#home-profile", "#home-account");
   assert.equal(await account.locator("#account-email").innerText(), "fixture@example.test");
   assert.ok(await account.locator("#delete-account").isVisible());
@@ -129,11 +129,7 @@ test("A member can inspect itemized costs and account details, dismiss each draw
 
 test("A role change closes a live costs drawer and discards founder controls and stale prices", async t => {
   const { page, state, errors } = await dashboard(t, founder);
-  assert.equal(await page.locator("#profile-factory").isVisible(), true);
-  assert.equal(await page.locator(".platform-admin-tools").isVisible(), true);
-  const tools = await openDrawer(page, ".platform-admin-tools-toggle", "#home-founders");
-  assert.equal(await tools.locator("#platform-management-entry").isVisible(), true);
-  await tools.locator(".home-drawer-close").click();
+  assert.equal(await page.locator("#home-founders .founder-tile:visible").count(), 4);
   const costs = await openDrawer(page, "#home-costs", "#home-billing");
   assert.equal(await costs.locator(".profile-product-totals").count(), 2);
   Object.assign(state, {
@@ -145,7 +141,7 @@ test("A role change closes a live costs drawer and discards founder controls and
   await page.locator('#product-grid [data-product="pay"] [data-subscription-value="revenue"]').waitFor();
   assert.deepEqual(await page.locator("#product-grid .product-tile").evaluateAll(nodes => nodes.map(n => n.dataset.product)), ["pay"]);
   assert.equal(await page.locator("#home-billing .profile-product-totals").count(), 0);
-  assert.equal(await page.locator(".platform-admin-tools:visible, #profile-factory, .founder-preview").count(), 0);
+  assert.equal(await page.locator("#home-founders, .founder-tile, .founder-preview").count(), 0);
   assert.match(await page.locator('#product-grid [data-subscription-value="revenue"]').innerText(), /45\.67/);
   assert.equal(await page.locator(".product-open").isDisabled(), true);
   assert.deepEqual(errors, []);
@@ -217,6 +213,6 @@ test("Signing out clears the profile, plan details and privileged actions before
   assert.equal(new URL(page.url()).pathname, "/dashboard/");
   assert.doesNotMatch(await page.locator("body").textContent(), /Fixture User|fixture@example\.test/);
   assert.equal(await page.locator("#profile-details > *, .profile-product-totals, #product-grid > *").count(), 0);
-  assert.equal(await page.locator("#profile-factory, .founder-preview, .platform-admin-tools:visible, #home-profile:visible, #home-costs:visible, dialog[open]").count(), 0);
+  assert.equal(await page.locator("#home-founders, .founder-preview, #home-profile:visible, #home-costs:visible, dialog[open]").count(), 0);
   assert.deepEqual(errors, []);
 });

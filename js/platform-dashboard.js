@@ -1,7 +1,6 @@
 import { workspaceDictionary } from "./workspace-copy.js";
 import {
   getPlatformProfile,
-  socialMediaAvailability,
   getAccountDeletion,
   deleteAccount,
 } from "./api/index.js";
@@ -27,6 +26,7 @@ import {
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
 import { createDashboardHome } from "./dashboard-home.js";
+import { founderAreaName } from "./founder-areas.js";
 import { profileDashboardCopy, profilePlanOpenLabels } from "./profile-dashboard-copy.js";
 import {
   canPreviewDashboard,
@@ -80,7 +80,7 @@ const profileDashboard = document.body.hasAttribute("data-profile-dashboard");
 const managementPage = document.body.dataset.platformView === "management";
 const reservationsPage = document.body.dataset.platformView === "reservations";
 const adminPage = managementPage || reservationsPage;
-const [plansHeading, estimateNote, monthlyTotalLabel, refreshAccessLabel] =
+const [plansHeading, estimateNote, monthlyTotalLabel] =
   profileDashboardCopy[language] ?? profileDashboardCopy.en;
 const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
   : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
@@ -107,8 +107,8 @@ const factoryPage = document.body.dataset.platformView === "factory";
 const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
 const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
+const founderArea = { management: "platform", reservations: "reservations", factory: "factory" }[document.body.dataset.platformView];
 const languageQuery = localeQuery(language);
-const factoryPath = "/dashboard/factory/" + languageQuery;
 const managerTitle = enabled => enabled
   ? `${pageText("ניהול פלטפורמה", "Platform management")} · Manager | WIFIGATE`
   : "Manager | WIFIGATE";
@@ -122,8 +122,9 @@ const managerProfile = createManagerProfile({
   language,
   product: selectedProduct,
   locationLabel: selectedProduct === "manager" ? "WIFIGATE Manager"
-    : !selectedProduct && !document.body.dataset.platformView ? pageText("הפרופיל שלי", "My profile")
-    : undefined,
+    : selectedProduct === "pay" ? "WIFIGATE Pay"
+    : founderArea ? founderAreaName(language, founderArea)
+    : pageText("הפרופיל שלי", "My profile"),
 });
 let currentUser;
 let managerDashboard;
@@ -137,105 +138,6 @@ directoryRoot.id = "platform-admin-management";
 directoryRoot.className = "portal-panel platform-admin-management";
 directoryRoot.hidden = true;
 (selectedProduct ? $("#product-workspace") : $("#platform-account-panel") || $("#product-workspace")).before(directoryRoot);
-const managementEntry = document.createElement("a");
-managementEntry.id = "platform-management-entry";
-managementEntry.className = "platform-management-entry";
-managementEntry.href = "/dashboard/platform/" + languageQuery;
-managementEntry.hidden = true;
-const entryIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-entryIcon.setAttribute("viewBox", "0 0 24 24");
-entryIcon.setAttribute("aria-hidden", "true");
-const entryShape = document.createElementNS("http://www.w3.org/2000/svg", "path");
-entryShape.setAttribute("d", "M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-3 9 2 2 4-4");
-entryIcon.append(entryShape);
-const entryLabel = document.createElement("span");
-entryLabel.textContent = pageText("ניהול פלטפורמה", "Platform management");
-managementEntry.append(entryIcon, entryLabel);
-const adminTools = document.createElement("nav");
-adminTools.className = "platform-admin-tools";
-adminTools.hidden = true;
-adminTools.setAttribute("aria-labelledby", "platform-admin-tools-title");
-const adminToolsTitle = document.createElement("h2");
-adminToolsTitle.id = "platform-admin-tools-title";
-adminToolsTitle.dir = "ltr";
-adminToolsTitle.textContent = pageText("למייסדים בלבד", "Founders only");
-const reservationsLink = document.createElement("a");
-reservationsLink.id = "platform-reservations-entry";
-reservationsLink.className = "platform-management-entry";
-reservationsLink.href = "/dashboard/reservations/" + languageQuery;
-const reservationsIcon = entryIcon.cloneNode(true);
-reservationsIcon.querySelector("path").setAttribute("d", "M8 3v4m8-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm3 9h3m-3 3h6");
-const reservationsLabel = document.createElement("span");
-reservationsLabel.dir = "ltr";
-reservationsLabel.textContent = "WIFIGATE Reservations";
-reservationsLink.append(reservationsIcon, reservationsLabel);
-const adminToolsHeader = document.createElement("div");
-adminToolsHeader.className = "platform-admin-tools-header";
-const adminToolsToggle = document.createElement("button");
-adminToolsToggle.type = "button";
-adminToolsToggle.className = "platform-admin-tools-toggle";
-adminToolsToggle.setAttribute("aria-controls", "platform-admin-tools-content");
-const adminToolsContent = document.createElement("div");
-adminToolsContent.id = "platform-admin-tools-content";
-adminToolsContent.className = "platform-admin-tools-content";
-adminToolsContent.append(reservationsLink, managementEntry);
-const socialMediaEntry = document.createElement("a");
-socialMediaEntry.id = "platform-social-media-entry";
-socialMediaEntry.className = "platform-management-entry";
-socialMediaEntry.href = "/dashboard/social-media/" + languageQuery;
-socialMediaEntry.append(entryIcon.cloneNode(true), pageText("מדיה חברתית", "Social Media"));
-const factoryFounderLink = document.createElement("a");
-factoryFounderLink.id = "platform-factory-founder-entry";
-factoryFounderLink.className = "platform-management-entry";
-factoryFounderLink.href = factoryPath;
-const factoryIcon = entryIcon.cloneNode(true);
-factoryIcon.querySelector("path").setAttribute("d", "M7 7h10v10H7zM10 10h4v4h-4zM9 4v3m6-3v3m-6 10v3m6-3v3M4 9h3m-3 6h3m10-6h3m-3 6h3");
-const factoryFounderLabel = document.createElement("span");
-factoryFounderLabel.dir = "ltr";
-factoryFounderLabel.textContent = factoryName;
-factoryFounderLink.append(factoryIcon, factoryFounderLabel);
-const factoryProfileCard = document.createElement("section");
-factoryProfileCard.id = "profile-factory";
-factoryProfileCard.className = "portal-panel platform-factory-card";
-factoryProfileCard.setAttribute("aria-labelledby", "profile-factory-title");
-const factoryProfileTitle = document.createElement("h2");
-factoryProfileTitle.id = "profile-factory-title";
-factoryProfileTitle.dir = "ltr";
-factoryProfileTitle.textContent = factoryName;
-const factoryProfileLink = document.createElement("a");
-factoryProfileLink.className = "platform-button";
-factoryProfileLink.href = factoryPath;
-factoryProfileLink.textContent = language === "he" ? "פתיחת סביבת הצריבה" : "Open flashing workspace";
-factoryProfileCard.append(factoryProfileTitle, factoryProfileLink);
-const adminToolsPreference = "wifigate-admin-tools-collapsed";
-function setAdminToolsCollapsed(collapsed) {
-  adminTools.dataset.collapsed = String(collapsed);
-  adminToolsContent.hidden = collapsed;
-  adminToolsToggle.setAttribute("aria-expanded", String(!collapsed));
-  if (profileDashboard) return;
-  adminToolsToggle.setAttribute("aria-label", language === "he"
-    ? collapsed ? "פתיחת כלי ניהול WIFIGATE" : "מזעור כלי ניהול WIFIGATE"
-    : collapsed ? "Expand Founder tools" : "Minimize Founder tools");
-  adminToolsToggle.title = adminToolsToggle.getAttribute("aria-label");
-  adminToolsToggle.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${collapsed ? "m6 15 6-6 6 6" : "M6 12h12"}"/></svg>`;
-}
-let adminToolsCollapsed = false;
-try { adminToolsCollapsed = sessionStorage.getItem(adminToolsPreference) === "true"; } catch { /* Layout remains usable when storage is disabled. */ }
-setAdminToolsCollapsed(adminToolsCollapsed);
-adminToolsToggle.addEventListener("click", () => {
-  if (profileDashboard) {
-    if (adminTools.hidden || activeFounderPreview) return;
-    setAdminToolsCollapsed(false);
-    home.founders.showModal();
-    return;
-  }
-  const collapsed = adminTools.dataset.collapsed !== "true";
-  setAdminToolsCollapsed(collapsed);
-  try { sessionStorage.setItem(adminToolsPreference, String(collapsed)); } catch { /* Retain the current page preference in memory. */ }
-});
-adminToolsHeader.append(adminToolsTitle, adminToolsToggle);
-adminTools.append(adminToolsHeader, adminToolsContent);
-document.body.append(adminTools);
 let identity;
 let activeFounderPreview;
 let disposeFounderPreview;
@@ -295,10 +197,7 @@ renderPlatformLanguage(
   language,
   copy.interfaceLanguage,
 );
-const dashboardHome = selectedProduct
-  ? productLink(selectedProduct, language)
-  : "/dashboard/" + languageQuery;
-$(".platform-header .brand").href = dashboardHome;
+$(".platform-header .brand").href = "/dashboard/" + languageQuery;
 $(".platform-header .brand").setAttribute(
   "aria-label",
   pageText("דף הבית של הדשבורד", "Dashboard home"),
@@ -330,16 +229,9 @@ if (language === "he") {
 }
 
 const home = profileDashboard ? createDashboardHome({
-  language, avatar: managerProfile.avatar, factory: factoryProfileCard, tools: adminTools,
-  toolButton: adminToolsToggle, toolContent: adminToolsContent, refreshLabel: refreshAccessLabel,
+  language, avatar: managerProfile.avatar,
 }) : null;
-if (home) {
-  setAdminToolsCollapsed(true);
-  for (const action of [reservationsLink, managementEntry, factoryFounderLink]) action.append(home.icon("arrow"));
-  adminToolsToggle.replaceChildren(home.t("founderTools"), home.icon("arrow"));
-  home.founders.addEventListener("close", () => setAdminToolsCollapsed(true));
-  home.clear();
-}
+home?.clear();
 
 function clearSecret() {
   enrollmentSecret = undefined;
@@ -372,12 +264,6 @@ function clearPrivate() {
     $("#platform-title").textContent = profileTitle;
     $(".dashboard-profile-location__value").textContent = profileTitle;
   }
-  adminTools.hidden = true;
-  managementEntry.hidden = true;
-  socialMediaEntry.remove();
-  factoryFounderLink.remove();
-  factoryProfileCard.remove();
-  delete adminTools.dataset.factoryVisible;
   if (factoryPage) {
     factoryDesktopAuth?.close();
     factoryDesktopAuth = undefined;
@@ -617,8 +503,6 @@ function renderProducts(displayIdentity = identity, preview = false) {
     $("#platform-account-panel").hidden = false;
     return;
   }
-  $("#platform-retry").hidden = false;
-  if (!profileDashboard) $("#platform-retry").textContent = copy.refresh;
   if (
     identity.user.emailVerified &&
     (!identity.mfa.enrolled ||
@@ -776,7 +660,7 @@ async function refresh() {
       identity,
       selectedProduct || "",
       language,
-      adminPage ? "management" : "",
+      founderArea ?? "",
     );
     if (factoryPage) {
       if (!hasFactoryAccess(identity)) {
@@ -808,7 +692,6 @@ async function refresh() {
       }
       factoryWorkstation = mountFactoryWorkstation({
         root: workspace,
-        operatorPortrait: managerProfile.avatar.art,
         identity,
         user,
         language,
@@ -871,7 +754,7 @@ async function refresh() {
           platformDirectory = createPlatformAdminDirectory({ root: directoryRoot, user, language, product: "pay" });
         } else {
           payDashboard = createPayDashboard({ root: $("#pay-root"), user, language,
-            onProfile: profile => managerProfile?.update({ ...profile, role: profile.personalRole ?? null, roles: [], platformRole: identity.platformRole }, user),
+            onProfile: profile => managerProfile?.update({ ...profile, role: profile.personalRole ?? null, roles: [], platformRole: identity.platformRole }, identity.user),
           });
 
         }
@@ -887,7 +770,7 @@ async function refresh() {
             if (location.pathname + location.search !== next) history.pushState({}, "", next);
             document.title = managerTitle(enabled);
           },
-          onProfile: (profile) => managerProfile?.update({ ...profile, platformRole: "platformRole" in profile ? profile.platformRole : identity.platformRole }, user),
+          onProfile: (profile) => managerProfile?.update({ ...profile, platformRole: "platformRole" in profile ? profile.platformRole : identity.platformRole }, identity.user),
           ensureRecent: options => verifyManagerRecentIdentity({ user,
             reauthenticate: () => reauthenticate(user, requestMfaChallenge),
             isCurrent: () => currentUser === user && requestGeneration === generation,
@@ -901,30 +784,7 @@ async function refresh() {
     } else {
       renderProducts();
       startupLoading?.advance(loadingTicket, 3);
-      const factoryAvailable = canOpenFactory(identity);
-      if (factoryAvailable) {
-        $("#profile-subscriptions").after(factoryProfileCard);
-      }
-      if (identity.platformRole === "admin" && identity.mfa.verified) {
-        adminTools.hidden = false;
-        managementEntry.hidden = false;
-        if (profileDashboard) {
-          socialMediaAvailability(user).then((access) => {
-            if (requestGeneration === generation && access.stagingEnabled) {
-              adminToolsContent.append(socialMediaEntry);
-              home.showSocialMedia(socialMediaEntry.href, profilePlanOpenLabels[language] ?? copy.open);
-            }
-          }).catch(() => { /* Keep the entry hidden when access is unavailable. */ });
-        }
-        if (factoryAvailable) {
-          adminToolsContent.append(factoryFounderLink);
-          adminTools.dataset.factoryVisible = "true";
-        }
-        if (profileDashboard) {
-          const toolsAnchor = factoryAvailable ? factoryProfileCard : $("#profile-subscriptions");
-          toolsAnchor.after(adminTools);
-        }
-      }
+      home?.showFounderAreas(identity.platformRole === "admin" && identity.mfa.verified);
     }
   } catch (error) {
     if (requestGeneration !== generation) return;

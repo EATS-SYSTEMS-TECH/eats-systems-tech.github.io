@@ -61,6 +61,6 @@ test("organization employee profile is not a WIFIGATE subscription user", async 
   await f.page.locator("#home-profile").click();
   await details.getByText("משתמש ארגון", { exact: true }).waitFor();
   assert.equal(await details.getByText("WIFIGATE User", { exact: true }).count(), 0);
-  assert.equal(await f.page.locator(".platform-management-entry:visible").count(), 0);
+  assert.equal(await f.page.locator(".founder-tile").count(), 0);
   assert.deepEqual(f.errors, []);
 });

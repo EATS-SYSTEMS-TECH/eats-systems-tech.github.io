@@ -7,10 +7,11 @@ import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
+import { founderAreaName } from "./founder-areas.js";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
-import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261222bars1";
+import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261225bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";
 import { mountMetaConnection } from "./social-meta.js?v=20261223fb1";
@@ -62,7 +63,7 @@ try {
   loading?.fail();
   throw new Error("Workspace language is unavailable");
 }
-const title = copy("מדיה חברתית", "Social Media");
+const title = founderAreaName(language, "social-media");
 const preview = mountMediaPreview({ language, copy });
 const sizeDialog = mountSizeDialog({ language, copy, input, platformInputs });
 const dashboardHref = "/dashboard/" + localeQuery(language);

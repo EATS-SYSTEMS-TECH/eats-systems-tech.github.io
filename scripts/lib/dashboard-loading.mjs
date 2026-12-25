@@ -10,7 +10,6 @@ const escapeAttribute = value => value.replaceAll("&", "&amp;").replaceAll("'", 
 const readJson = async url => JSON.parse(await readFile(url, "utf8"));
 
 const profileArtwork = `
-      html[data-dashboard-loading] .platform-admin-tools { visibility: hidden !important; }
       #dashboard-loading { font-family: Manrope, Rubik, Arial, sans-serif; }
       #dashboard-loading .dashboard-loading__panel {
         grid-template-columns: minmax(0, 1fr);

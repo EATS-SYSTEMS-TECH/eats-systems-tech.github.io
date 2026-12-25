@@ -3,11 +3,12 @@
 // when the cart holds a controller and the order API records them, and then
 // continues to WhatsApp (js/shop-checkout.js). No online payment yet.
 // Delivery details stay in this page's form and the order request only.
-import { cartProduct } from "./cart-cookie.js?v=20261219lines1";
-import { STOCK_EVENT, canRecordShipping, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261221shipping1";
+import { cartProduct } from "./cart-cookie.js?v=20261225prices1";
+import { STOCK_EVENT, canRecordShipping, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225prices1";
+import { formatPrice, unitPrice } from "./shop-prices.js?v=20261225prices1";
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
-const loadCheckout = () => import("./shop-checkout.js?v=20261221order1");
+const loadCheckout = () => import("./shop-checkout.js?v=20261225prices1");
 const loadShipping = () => import("./shop-shipping.js?v=20261224copy3");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
@@ -45,9 +46,12 @@ function start() {
     let busy = false;
     let finished = false;
 
-    // The subscription price row matches the cart drawer's.
-    const price = document.querySelector(".site-cart__subtotal");
-    if (price) part("price").replaceChildren(...[...price.children].map((node) => node.cloneNode(true)));
+    // The price row repeats the cart drawer's, which is already up to date here.
+    function renderPrice() {
+      const price = document.querySelector(".site-cart__subtotal");
+      part("price").hidden = !price || price.hidden;
+      if (price) part("price").replaceChildren(...[...price.children].map((node) => node.cloneNode(true)));
+    }
 
     const orderable = () => cart.getItems().filter(({ productId }) => !isSoldOut(productId));
     const needsShipping = () => canRecordShipping() && orderable().some(({ productId }) => cartProduct(productId).kind === "controller");
@@ -89,7 +93,11 @@ function start() {
         if (soldOut) details.append(Object.assign(document.createElement("span"), { className: "shop-order-item__note shop-order-item__note--sold-out", textContent: text.soldOut }));
         else if (product.kind === "subscription") details.append(Object.assign(document.createElement("span"), { className: "shop-order-item__note", textContent: text.subscriptionNote }));
         const amount = Object.assign(document.createElement("span"), { className: "shop-order-item__quantity" });
-        if (product.kind === "controller") amount.textContent = `× ${quantity}`;
+        if (product.kind === "controller") {
+          const unit = unitPrice(productId);
+          amount.append(Object.assign(document.createElement("span"), { textContent: `× ${quantity}` }));
+          if (unit !== null && !soldOut) amount.append(Object.assign(document.createElement("strong"), { textContent: formatPrice(unit * quantity) }));
+        }
         row.append(media(product, productId), details, amount);
         return row;
       }));
@@ -116,6 +124,7 @@ function start() {
         return;
       }
       renderItems(items);
+      renderPrice();
       const withShipping = needsShipping();
       if (withShipping && !shipping) {
         // Never bypass the required delivery step: wait for its form.

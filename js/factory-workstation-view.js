@@ -87,19 +87,6 @@ export function workstationMarkup(text, language, showWfbTable) {
   const dashboard = language === "he" ? "/dashboard/?lang=he" : "/dashboard/";
   return `
     <div id="factory-workstation" dir="${language === "he" ? "rtl" : "ltr"}">
-      <header class="topbar">
-        <div class="brand" dir="ltr">
-          <img src="/assets/img/wifigate-horizontal-logo.webp" width="155" height="36" alt="WIFIGATE">
-          <span>FACTORY FLASHER</span>
-        </div>
-        <div class="top-status">
-          <button class="quiet" type="button" data-factory="printer-shortcut">
-            <span class="dot" aria-hidden="true" data-factory="printer-dot"></span><span data-factory="printer-status">${text.printerShortcut}</span>
-          </button>
-          <span id="factory-operator" dir="auto"></span>
-          <slot name="operator-portrait"></slot>
-        </div>
-      </header>
       <div class="workspace">
         <nav class="sidebar" aria-label="WIFIGATE Factory">
           <div class="tabs" role="tablist" aria-label="WIFIGATE Factory">
@@ -111,6 +98,11 @@ export function workstationMarkup(text, language, showWfbTable) {
           <div class="sidebar-bottom"><span class="sidebar-caption">${text.operator}</span><strong dir="auto" data-factory="sidebar-operator"></strong><span class="sidebar-caption">${text.distribution}</span><span>${text.cli}</span></div>
         </nav>
         <div class="workstation-main">
+          <div class="station-status">
+            <button class="quiet" type="button" data-factory="printer-shortcut">
+              <span class="dot" aria-hidden="true" data-factory="printer-dot"></span><span data-factory="printer-status">${text.printerShortcut}</span>
+            </button>
+          </div>
           <section class="operation" aria-label="${text.deviceProgramming}">
             <div class="operation-heading"><strong data-factory="phase">${text.checking}</strong><span data-factory="phase-code" dir="ltr"></span></div>
             <progress data-factory="progress" max="100" value="0" aria-label="${text.deviceProgramming}"></progress>

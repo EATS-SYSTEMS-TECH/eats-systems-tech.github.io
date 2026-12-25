@@ -3,11 +3,10 @@ import { usePayDirectoryFixture } from "./platform-pay-fixture.mjs";
 import assert from "node:assert/strict";
 import { startSite, scenario, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
 
-async function openTools(page) {
+async function openHome(page) {
   await page.waitForFunction(() => document.querySelector("#dashboard-loading-progress")?.value === 4);
   await page.clock.fastForward(7000);
   await waitForDashboardStartup(page);
-  await page.locator(".platform-admin-tools-toggle").click();
   await page.locator("#home-founders").waitFor();
 }
 
@@ -69,14 +68,14 @@ test("global admins see unique counts, estimates, product filters and pagination
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.install();
   await page.goto(origin + "/dashboard/?lang=he");
-  await openTools(page);
-  await page.locator("#platform-management-entry").waitFor();
+  await openHome(page);
+  await page.locator("#founder-tile-platform").waitFor();
   assert.equal(requests.length, 0, "the profile does not load the directory");
   assert.equal(
     await page.locator("#platform-admin-management").isHidden(),
     true,
   );
-  await page.locator("#platform-management-entry").click();
+  await page.locator("#founder-tile-platform").click();
   await page.waitForURL(origin + "/dashboard/platform/?lang=he");
   const root = page.locator("#platform-admin-management");
   await root.locator(".platform-admin-person").waitFor();
@@ -167,35 +166,14 @@ test("the management shortcut follows the interface direction and the admin page
       const suffix = language === "he" ? "?lang=he" : "";
       await page.clock.install();
       await page.goto(origin + "/dashboard/" + suffix);
-      await openTools(page);
-      const entry = page.locator("#platform-management-entry");
+      await openHome(page);
+      const entry = page.locator("#founder-tile-platform");
       await entry.waitFor();
       assert.equal(requests, 0);
-      const tools = page.locator("#home-founders");
-      assert.equal(await tools.evaluate(node => node.matches(":modal")), true);
-      await tools.scrollIntoViewIfNeeded();
-      const box = await entry.boundingBox();
-      const toolsBox = await tools.boundingBox();
-      assert.ok(box.y >= toolsBox.y && box.y + box.height <= toolsBox.y + toolsBox.height);
-      const reservations = tools.locator("#platform-reservations-entry");
-      assert.equal(await reservations.getAttribute("href"), "/dashboard/reservations/" + suffix);
-      assert.deepEqual(await tools.locator(".platform-management-entry").evaluateAll((items) => items.slice(0, 2).map((item) => item.id)), [
-        "platform-reservations-entry", "platform-management-entry",
-      ]);
+      assert.deepEqual(await page.locator("#home-founders .founder-tile").evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute("href"))),
+        ["platform", "reservations", "factory", "social-media"].map((id) => `/dashboard/${id}/${suffix}`));
       assert.equal(await page.locator(".reservations-entry").count(), 0);
-      const toggle = page.locator('.platform-admin-tools-toggle');
-      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-      await page.keyboard.press("Escape");
-      await tools.waitFor({state: "hidden"});
-      await page.waitForFunction(() => document.querySelector(".platform-admin-tools-toggle").getAttribute("aria-expanded") === "false");
-      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-      assert.equal(await entry.isVisible(),false);
-      assert.equal(await reservations.isVisible(),false);
-      await toggle.click();
-      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-      assert.equal(await entry.isVisible(),true);
-      assert.equal(await reservations.isVisible(),true);
-      assert.equal(requests,0,'layout changes do not request admin directory data');
+      assert.equal(requests, 0, "the founder tiles do not request admin directory data");
       if (process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS)
         await page.screenshot({
           path: `${process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS}/dashboard-entry-${language}-${width}.png`,
@@ -232,8 +210,8 @@ test("the management shortcut follows the interface direction and the admin page
         });
       await page.locator(".platform-management-back").click();
       await page.waitForURL(origin + "/dashboard/" + suffix);
-      await openTools(page);
-      await page.locator("#platform-management-entry").waitFor();
+      await openHome(page);
+      await page.locator("#founder-tile-platform").waitFor();
       assert.equal(
         requests,
         1,
@@ -257,13 +235,13 @@ test("a direct management URL stays closed for members and unverified admin sess
     });
     await fixture.page.goto(origin + "/dashboard/platform/?lang=he");
     await fixture.page.locator("#product-switcher-button").waitFor();
-    assert.equal(await fixture.page.locator(".platform-admin-tools").isHidden(), true);
+    assert.equal(await fixture.page.locator("#home-founders, .founder-tile").count(), 0);
     assert.equal(
       await fixture.page.locator("#platform-admin-management").isHidden(),
       true,
     );
     assert.equal(
-      await fixture.page.locator("#platform-management-entry").isHidden(),
+      await fixture.page.locator("#founder-tile-platform").isHidden(),
       true,
     );
     assert.equal(requests, 0);
@@ -290,7 +268,7 @@ test("members and admins without verified MFA never load the directory", async (
     t.after(() => fixture.context.close());
     await fixture.page.goto(origin + "/dashboard/");
     await fixture.page.locator("#product-switcher-button").waitFor();
-    assert.equal(await fixture.page.locator(".platform-admin-tools").isHidden(), true);
+    assert.equal(await fixture.page.locator("#home-founders, .founder-tile").count(), 0);
     assert.equal(
       await fixture.page.locator("#platform-admin-management").isHidden(),
       true,

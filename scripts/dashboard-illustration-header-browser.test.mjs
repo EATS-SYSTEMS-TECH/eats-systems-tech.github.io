@@ -13,7 +13,7 @@ const images = { neutral: "profile-neutral", woman: "profile-woman", man: "profi
 async function workspace(t, browser, founder = false) {
   const { page, context, errors, state } = await scenario(browser, {
     manager: "active", host: "active", enrolled: true, verified: true,
-    ...(founder ? { admin: true, platformRole: "admin", factoryAccess: true, pay: "active" } : {}),
+    ...(founder ? { admin: true, platformRole: "admin", pay: "active" } : {}),
   });
   t.after(async () => {
     await context.close();
@@ -36,7 +36,7 @@ async function workspace(t, browser, founder = false) {
   }));
   if (founder) {
     await context.route("**/api/v1/factory/workspace", route => route.fulfill({
-      json: { mode: "PROD", role: "operator", provisioning: { available: false }, stations: [] },
+      json: { mode: "PROD", role: "founder", provisioning: { available: false }, stations: [] },
     }));
     await context.route("**/api/v1/platform/directory?*", route => route.fulfill({
       json: { counts: { admins: 1, users: 0, total: 1 }, productCounts: { host: 1, pay: 1, manager: 1 }, items: [], nextCursor: null },
@@ -144,7 +144,7 @@ test("Founder pages and legacy redirects retain the profile menu and saved artwo
   }
 });
 
-test("Factory carries the profile illustration from verification into its dedicated workstation header", async t => {
+test("Factory keeps the shared dashboard bar and its profile illustration above the workstation", async t => {
   const { browser, origin } = await startSite(t);
   const fixture = await workspace(t, browser, true);
   const { page, api, state } = fixture;
@@ -155,17 +155,14 @@ test("Factory carries the profile illustration from verification into its dedica
     state.verified = true;
     const before = api.calls.length;
     await visit(page, origin, "/dashboard/factory/", code);
-    const bar = page.locator("#factory-workstation .topbar");
-    const workstation = page.locator("#product-workspace");
-    await bar.waitFor();
-    assert.ok(await page.locator(".platform-header").isHidden());
-    // The shared light-DOM avatar is projected into the workstation's shadow root.
-    const slot = bar.locator('slot[name="operator-portrait"]');
-    assert.ok(await slot.evaluate(el => el.assignedElements()[0]?.classList.contains("dashboard-profile-art")));
+    const bar = page.locator(".platform-header");
+    await page.locator("#factory-workstation").waitFor();
+    assert.equal(await page.locator("#factory-workstation header").count(), 0, "The workstation has no bar of its own");
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 850 });
-      await portrait(workstation, api.illustration);
-      const box = await workstation.locator("img[data-profile-illustration]").boundingBox();
+      assert.ok(await bar.isVisible());
+      await portrait(bar, api.illustration);
+      const box = await bar.locator("img[data-profile-illustration]:visible").first().boundingBox();
       assert.ok(box.width >= 20 && box.height >= 20 && box.x >= -1 && box.x + box.width <= width + 1);
       assert.ok(await bar.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     }

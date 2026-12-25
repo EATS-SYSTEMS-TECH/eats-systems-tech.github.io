@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" fill="none" stroke="#105cf6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .motion { stroke-dasharray: 4 6 }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion { animation: trail 6s linear infinite }
+      .pulse { animation: pulse 3.6s ease-in-out infinite }
+    }
+    @keyframes trail { to { stroke-dashoffset: -80 } }
+    @keyframes pulse { 0%,70%,100% { opacity:1 } 35% { opacity:.38 } }
+  </style>
+  <path d="M30 132h380M52 139h58m214 0h64" stroke-width="1.1"/>
+  <g stroke-width="1.2" opacity=".5"><path d="M34 40h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6m262-8h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6"/></g>
+  <path class="motion" d="M118 58q22-36 62-34m80 0q46-2 62 38m-6 44q-14 14-42 14M122 104q12 16 44 16" stroke-width="1.4"/>
+  <g fill="#fafdff">
+    <rect x="178" y="8" width="84" height="124" rx="13" fill="#c9e0ff"/>
+    <rect x="183" y="8" width="84" height="124" rx="13" fill="#fff"/>
+    <path d="M215 16h20" stroke-width="2.4"/>
+    <circle cx="200" cy="34" r="7" fill="#c9e0ff"/><path d="M213 31h32m-32 7h20" stroke-width="1.5"/>
+    <rect x="193" y="48" width="64" height="46" rx="6" fill="#edf4ff"/>
+    <path d="m193 86 17-17 13 12 11-9 23 20" fill="none"/><circle cx="242" cy="60" r="5" fill="#fff"/>
+    <path class="pulse" d="M203 118q-9-6-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3q0 5-9 11z" fill="#155ffe" stroke="#155ffe"/>
+    <path d="M222 107h34m-34 7h22" stroke-width="1.5"/>
+    <path d="M78 52h54a9 9 0 0 1 9 9v30a9 9 0 0 1-9 9H98l-14 13v-13h-6a9 9 0 0 1-9-9V61a9 9 0 0 1 9-9z" fill="#fff"/>
+    <path d="M83 67h43M83 76h43M83 85h26" stroke-width="1.5"/>
+    <rect x="305" y="60" width="72" height="50" rx="11" fill="#fff"/>
+    <path d="m333 73 19 12-19 12z" fill="#155ffe" stroke="#155ffe"/>
+    <circle cx="152" cy="28" r="13" fill="#fff"/><path d="M146 28h12m-6-6v12" stroke-width="2"/>
+    <circle cx="298" cy="30" r="14" fill="#fff"/><path d="m291 30 5 5 9-10" stroke-width="2.4"/>
+    <circle cx="112" cy="122" r="4" fill="#155ffe"/><circle cx="322" cy="122" r="4" fill="#155ffe"/>
+  </g>
+</svg>

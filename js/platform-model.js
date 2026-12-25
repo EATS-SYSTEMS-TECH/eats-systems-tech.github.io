@@ -57,9 +57,10 @@ export function parsePlatformIdentity(value, expectedUid) {
   };
 }
 
+// Factory is a founder-only area, like Platform, Reservations and Social Media.
+// A separate factory_access grant opens nothing here.
 export function hasFactoryAccess(identity) {
-  return identity?.user?.emailVerified === true &&
-    (identity.platformRole === "admin" || identity.factoryAccess === true);
+  return identity?.user?.emailVerified === true && identity.platformRole === "admin";
 }
 
 export function canOpenFactory(identity) {
@@ -91,8 +92,8 @@ export function canOpenProduct(identity, id) {
   return state === "active" || (["host", "manager"].includes(id) && state === "pending");
 }
 
-// An admitted Factory account can set up its authenticator without a business
-// plan. Otherwise no-plan across all products still refuses the sign-in.
+// A founder can set up the authenticator without a business plan. Otherwise
+// no-plan across all products still refuses the sign-in.
 export const signInRefusals = Object.freeze(["no-account", "unverified-email"]);
 
 export function signInRefusal(identity) {

@@ -23,7 +23,7 @@ test("the dashboard uses the Manager illustrations in the shared blue palette an
   await loader.waitFor({ state: "visible" });
   await page.waitForFunction(() => document.getElementById("dashboard-loading-progress")?.value === 4);
   assert.equal(await shell.evaluate(node => node.inert), true);
-  assert.equal(await page.locator(".platform-admin-tools").isVisible(), false);
+  assert.equal(await page.locator("#home-founders").isVisible(), false);
   assert.equal(await loader.locator("strong").textContent(), "לוח הבקרה");
   const panorama = await loader.locator(".dashboard-loading__panel").evaluate(panel => {
     const art = getComputedStyle(panel, "::after");
