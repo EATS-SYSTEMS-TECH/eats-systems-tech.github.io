@@ -9,9 +9,9 @@
     <title>Přihlášení | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Přeskočit na hlavní obsah</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Přihlášení do WIFIGATE</h1>
         <a class="app-login__logo" href="/cs/" aria-label="Domovská stránka WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Do ovládacího panelu mají přístup jen oprávnění uživatelé.</strong>
+          <span>Registrací v aplikaci nezískáte přístup k ovládacímu panelu na webu.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Místní testovací prostředí</strong>
           <p>Používají se simulované účty Google nebo Apple. Heslo poskytovatele není potřeba.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Ztratili jste přístup? Obraťte se na správce platformy, který ověří vaši totožnost a obnoví metodu ověření.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Zavřít","mfaTimer":"Zbývající čas na zadání kódu:","mfaWaiting":"Čekáme na výsledek odeslaného ověření…","mfaExpired":"Platnost pokusu o ověření vypršela. Spusťte nové ověření a získáte nový čas na zadání kódu.","mfaRestart":"Spustit nové ověření","authenticatorN":"Ověřovací aplikace {n}","verifying":"Ověřování...","checking":"Kontrolujeme váš přístup...","opening":"Otevíráme ovládací panel...","signingIn":"Přihlašování...","humanReady":"Hotovo. Teď můžete pokračovat přes Google nebo Apple.","accessUnavailable":"Přístup teď nelze ověřit. Zkuste to prosím znovu.","gameTitle":"Nejsem robot","gameInstruction":"Potvrďte to přetažením auta do otevřené brány","gameFooter":"Ověření člověka · WIFIGATE","gameKeyboard":"Auto je v pruhu {lane} ze 3. Šipkami změníte pruh, klávesou Enter se rozjedete.","gameGate":"Brána {n}, {state}","gateOpen":"otevřená","gateClosed":"zavřená","gameRetry":"Těsně vedle. Vjeďte do zelené brány.","gameLocked":"Příliš mnoho pokusů. Zkuste to znovu za {s} s.","gameDone":"Ověřeno. Nejste robot.","errorCancelled":"Přihlášení bylo zrušeno.","errorPopupBlocked":"Prohlížeč zablokoval přihlašovací okno.","errorInvalidCode":"Kód je nesprávný nebo mu vypršela platnost.","errorMissingCode":"Zadejte kód z ověřovací aplikace.","errorNetwork":"Nelze se připojit. Zkontrolujte připojení k síti.","errorMfaCancelled":"Ověření účtu bylo zrušeno.","errorMfaExpired":"Platnost pokusu o ověření vypršela. Přihlaste se znovu.","errorMfaUnsupported":"Tento účet nemá žádnou podporovanou ověřovací aplikaci.","errorUnverifiedEmail":"Použijte ověřený e-mail, který schválil správce.","errorUnconfigured":"Chybí nastavení přihlášení. Obraťte se prosím na podporu.","errorAppCheck":"Ověření prohlížeče se nezdařilo. Obnovte stránku a zkuste to znovu. Pokud problém přetrvá, kontaktujte podporu.","errorServer":"Nelze se připojit k serveru WIFIGATE. Zkuste to prosím znovu.","errorSessionExpired":"Platnost přihlášení vypršela. Přihlaste se znovu.","errorForbidden":"Přístup není povolený. Obraťte se na správce systému.","errorGeneric":"Něco se pokazilo. Zkuste to prosím znovu.","errorNoAccount":"Nemáte účet WIFIGATE. Obraťte se prosím na podporu: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Zavřít","mfaTimer":"Zbývající čas na zadání kódu:","mfaWaiting":"Čekáme na výsledek odeslaného ověření…","mfaExpired":"Platnost pokusu o ověření vypršela. Spusťte nové ověření a získáte nový čas na zadání kódu.","mfaRestart":"Spustit nové ověření","authenticatorN":"Ověřovací aplikace {n}","verifying":"Ověřování...","checking":"Kontrolujeme váš přístup...","opening":"Otevíráme ovládací panel...","signingIn":"Přihlašování...","humanReady":"Hotovo. Teď můžete pokračovat přes Google nebo Apple.","accessUnavailable":"Přístup teď nelze ověřit. Zkuste to prosím znovu.","gameTitle":"Nejsem robot","gameInstruction":"Potvrďte to přetažením auta do otevřené brány","gameFooter":"Ověření člověka · WIFIGATE","gameKeyboard":"Auto je v pruhu {lane} ze 3. Šipkami změníte pruh, klávesou Enter se rozjedete.","gameGate":"Brána {n}, {state}","gateOpen":"otevřená","gateClosed":"zavřená","gameRetry":"Těsně vedle. Vjeďte do zelené brány.","gameLocked":"Příliš mnoho pokusů. Zkuste to znovu za {s} s.","gameDone":"Ověřeno. Nejste robot.","errorCancelled":"Přihlášení bylo zrušeno.","errorPopupBlocked":"Prohlížeč zablokoval přihlašovací okno.","errorInvalidCode":"Kód je nesprávný nebo mu vypršela platnost.","errorMissingCode":"Zadejte kód z ověřovací aplikace.","errorNetwork":"Nelze se připojit. Zkontrolujte připojení k síti.","errorMfaCancelled":"Ověření účtu bylo zrušeno.","errorMfaExpired":"Platnost pokusu o ověření vypršela. Přihlaste se znovu.","errorMfaUnsupported":"Tento účet nemá žádnou podporovanou ověřovací aplikaci.","errorUnverifiedEmail":"Použijte ověřený e-mail, který schválil správce.","errorUnconfigured":"Chybí nastavení přihlášení. Obraťte se prosím na podporu.","errorAppCheck":"Ověření prohlížeče se nezdařilo. Obnovte stránku a zkuste to znovu. Pokud problém přetrvá, kontaktujte podporu.","errorServer":"Nelze se připojit k serveru WIFIGATE. Zkuste to prosím znovu.","errorSessionExpired":"Platnost přihlášení vypršela. Přihlaste se znovu.","errorForbidden":"Přístup není povolený. Obraťte se na správce systému.","errorGeneric":"Něco se pokazilo. Zkuste to prosím znovu.","errorNoAccount":"Tento účet nemá přístup."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"cs":{"title":"Nastavení soukromí a souborů cookie","description":"K provozu webu používáme nezbytné soubory cookie. S vaším souhlasem používáme také Google Analytics, abychom porozuměli tomu, jak se web používá, a mohli ho zlepšovat. Svou volbu můžete kdykoli změnit.","privacy":"Zásady ochrany osobních údajů","cookies":"Zásady používání souborů cookie","settings":"Nastavení","accept":"Přijmout vše","reject":"Odmítnout vše","save":"Uložit volbu","necessary":"Nezbytné soubory cookie","necessaryHelp":"Jsou potřeba k provozu webu a k uložení vašich předvoleb. Vždy aktivní.","alwaysOn":"Vždy aktivní","analytics":"Analytické soubory cookie","analyticsHelp":"Google Analytics měří používání webu, jen pokud to povolíte.","reopen":"Nastavení souborů cookie","close":"Zavřít nastavení","banner":"K analýze návštěvnosti webu pomocí Google Analytics používáme soubory cookie. Měření probíhá jen s vaším souhlasem. Další informace:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

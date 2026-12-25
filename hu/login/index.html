@@ -9,9 +9,9 @@
     <title>Bejelentkezés | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Ugrás a fő tartalomhoz</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Bejelentkezés a WIFIGATE-be</h1>
         <a class="app-login__logo" href="/hu/" aria-label="A WIFIGATE kezdőlapja"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>A kezelőfelületet csak jogosult felhasználók érhetik el.</strong>
+          <span>Az alkalmazásban végzett regisztráció nem ad hozzáférést a webhely kezelőfelületéhez.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Helyi tesztkörnyezet</strong>
           <p>Itt szimulált Google- vagy Apple-fiókokat használhat. A szolgáltató jelszavára nincs szükség.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Elvesztette a hozzáférést? Forduljon a platformadminisztrátorhoz, aki ellenőrzi a személyazonosságát, és segít a hitelesítés helyreállításában.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Bezárás","mfaTimer":"A kód megadására fennmaradó idő:","mfaWaiting":"Várakozás az elküldött ellenőrzés eredményére…","mfaExpired":"Az ellenőrzési kísérlet lejárt. Indítson új ellenőrzést, hogy újra legyen ideje megadni a kódot.","mfaRestart":"Új ellenőrzés indítása","authenticatorN":"{n}. hitelesítő alkalmazás","verifying":"Ellenőrzés...","checking":"Hozzáférés ellenőrzése...","opening":"Irányítópult megnyitása...","signingIn":"Bejelentkezés...","humanReady":"Sikerült. Most folytathatja Google- vagy Apple-fiókkal.","accessUnavailable":"A hozzáférés most nem ellenőrizhető. Próbálja újra.","gameTitle":"Nem vagyok robot","gameInstruction":"A megerősítéshez húzza az autót a nyitott kapuba","gameFooter":"Robotellenőrzés · WIFIGATE","gameKeyboard":"Az autó sávja: {lane}/3. A nyílbillentyűkkel sávot válthat, az Enter billentyűvel elindul.","gameGate":"{n}. kapu, {state}","gateOpen":"nyitva","gateClosed":"zárva","gameRetry":"Majdnem. Hajtson be a zöld kapun.","gameLocked":"Túl sok próbálkozás. Próbálja újra {s} másodperc múlva.","gameDone":"Ellenőrizve. Ön nem robot.","errorCancelled":"A bejelentkezés megszakítva.","errorPopupBlocked":"A böngésző letiltotta a bejelentkezési ablakot.","errorInvalidCode":"A kód hibás vagy lejárt.","errorMissingCode":"Adja meg a hitelesítő alkalmazásban látható kódot.","errorNetwork":"Nem sikerült csatlakozni. Ellenőrizze a hálózati kapcsolatot.","errorMfaCancelled":"A fiók ellenőrzése megszakítva.","errorMfaExpired":"Az ellenőrzési kísérlet lejárt. Jelentkezzen be újra.","errorMfaUnsupported":"Ehhez a fiókhoz nem tartozik támogatott hitelesítő alkalmazás.","errorUnverifiedEmail":"Használja az adminisztrátor által jóváhagyott, ellenőrzött e-mail-címet.","errorUnconfigured":"Hiányoznak a bejelentkezési beállítások. Forduljon az ügyfélszolgálathoz.","errorAppCheck":"A böngésző ellenőrzése nem sikerült. Töltse be újra az oldalt, és próbálja meg ismét. Ha a probléma továbbra is fennáll, forduljon az ügyfélszolgálathoz.","errorServer":"A WIFIGATE szervere nem érhető el. Próbálja újra.","errorSessionExpired":"A bejelentkezés lejárt. Jelentkezzen be újra.","errorForbidden":"A hozzáférés nem engedélyezett. Forduljon az adminisztrátorhoz.","errorGeneric":"Hiba történt. Próbálja újra.","errorNoAccount":"Önnek nincs WIFIGATE-fiókja. Forduljon az ügyfélszolgálathoz: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Bezárás","mfaTimer":"A kód megadására fennmaradó idő:","mfaWaiting":"Várakozás az elküldött ellenőrzés eredményére…","mfaExpired":"Az ellenőrzési kísérlet lejárt. Indítson új ellenőrzést, hogy újra legyen ideje megadni a kódot.","mfaRestart":"Új ellenőrzés indítása","authenticatorN":"{n}. hitelesítő alkalmazás","verifying":"Ellenőrzés...","checking":"Hozzáférés ellenőrzése...","opening":"Irányítópult megnyitása...","signingIn":"Bejelentkezés...","humanReady":"Sikerült. Most folytathatja Google- vagy Apple-fiókkal.","accessUnavailable":"A hozzáférés most nem ellenőrizhető. Próbálja újra.","gameTitle":"Nem vagyok robot","gameInstruction":"A megerősítéshez húzza az autót a nyitott kapuba","gameFooter":"Robotellenőrzés · WIFIGATE","gameKeyboard":"Az autó sávja: {lane}/3. A nyílbillentyűkkel sávot válthat, az Enter billentyűvel elindul.","gameGate":"{n}. kapu, {state}","gateOpen":"nyitva","gateClosed":"zárva","gameRetry":"Majdnem. Hajtson be a zöld kapun.","gameLocked":"Túl sok próbálkozás. Próbálja újra {s} másodperc múlva.","gameDone":"Ellenőrizve. Ön nem robot.","errorCancelled":"A bejelentkezés megszakítva.","errorPopupBlocked":"A böngésző letiltotta a bejelentkezési ablakot.","errorInvalidCode":"A kód hibás vagy lejárt.","errorMissingCode":"Adja meg a hitelesítő alkalmazásban látható kódot.","errorNetwork":"Nem sikerült csatlakozni. Ellenőrizze a hálózati kapcsolatot.","errorMfaCancelled":"A fiók ellenőrzése megszakítva.","errorMfaExpired":"Az ellenőrzési kísérlet lejárt. Jelentkezzen be újra.","errorMfaUnsupported":"Ehhez a fiókhoz nem tartozik támogatott hitelesítő alkalmazás.","errorUnverifiedEmail":"Használja az adminisztrátor által jóváhagyott, ellenőrzött e-mail-címet.","errorUnconfigured":"Hiányoznak a bejelentkezési beállítások. Forduljon az ügyfélszolgálathoz.","errorAppCheck":"A böngésző ellenőrzése nem sikerült. Töltse be újra az oldalt, és próbálja meg ismét. Ha a probléma továbbra is fennáll, forduljon az ügyfélszolgálathoz.","errorServer":"A WIFIGATE szervere nem érhető el. Próbálja újra.","errorSessionExpired":"A bejelentkezés lejárt. Jelentkezzen be újra.","errorForbidden":"A hozzáférés nem engedélyezett. Forduljon az adminisztrátorhoz.","errorGeneric":"Hiba történt. Próbálja újra.","errorNoAccount":"Ennek a fióknak nincs hozzáférése."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"hu":{"title":"Adatvédelmi és sütibeállítások","description":"A webhely működéséhez szükséges sütiket használunk. Az Ön hozzájárulásával a Google Analytics szolgáltatást is igénybe vesszük, hogy megértsük, hogyan használják a webhelyet, és fejleszthessük azt. Választását bármikor módosíthatja.","privacy":"Adatvédelmi szabályzat","cookies":"Sütiszabályzat","settings":"Beállítások","accept":"Összes elfogadása","reject":"Összes elutasítása","save":"Választás mentése","necessary":"Szükséges sütik","necessaryHelp":"A webhely működéséhez és a beállításai megjegyzéséhez szükségesek. Mindig aktívak.","alwaysOn":"Mindig aktív","analytics":"Analitikai sütik","analyticsHelp":"A Google Analytics csak akkor méri a webhelyhasználatot, ha Ön engedélyezi.","reopen":"Sütibeállítások","close":"Beállítások bezárása","banner":"Sütiket használunk, hogy a Google Analytics segítségével elemezzük a webhely forgalmát. A mérés csak az Ön hozzájárulásával működik. További információ:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

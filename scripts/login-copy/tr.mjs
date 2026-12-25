@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE ana sayfası",
   google: "Google ile devam et",
   apple: "Apple ile devam et",
+  accessNotice: "Yönetim paneline yalnızca yetkili kullanıcılar erişebilir.",
+  accessExplanation: "Uygulamaya kaydolmak web sitesindeki yönetim paneline erişim hakkı vermez.",
   remember: "Bu cihazda beni hatırla",
   signingInLabel: "Oturum açılıyor",
   legal: "Oturum açarak {terms} ile {privacy} metinlerini kabul etmiş olursunuz.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Oturumunuzun süresi doldu. Yeniden oturum açın.",
   errorForbidden: "Erişim yetkiniz yok. Sistem yöneticisine başvurun.",
   errorGeneric: "Bir sorun oluştu. Lütfen tekrar deneyin.",
-  errorNoAccount: "WIFIGATE hesabınız yok. Lütfen destek ekibine başvurun: {email}",
+  errorNoAccount: "Bu hesabın erişim yetkisi yok.",
   failedAttempts: "Başarısız denemeler",
 };

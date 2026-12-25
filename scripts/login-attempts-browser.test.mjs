@@ -12,11 +12,21 @@ test("five refused identities show the counter, disable both providers, persist 
   await page.clock.install();
   await page.goto(origin + "/he/login/");
   await page.locator('[data-provider="google"]:enabled').waitFor();
+  const notice = page.locator("#login-access strong");
+  assert.equal(await notice.innerText(), "הכניסה לאזור הניהול מיועדת לבעלי הרשאה בלבד.");
+  assert.equal(await notice.isVisible(), true);
+  assert.equal(await page.locator("#login-status").textContent(), "");
+  assert.equal(calls.some(call => call?.path === "/api/v1/platform/login"), false);
   assert.equal(await page.locator("#login-attempts").isHidden(), true);
   const button = await passGateGame(page, "google");
   for (let count = 1; count <= 5; count++) {
     await button.click();
     await page.locator("#login-attempt-count", { hasText: `${count}/5` }).waitFor();
+    assert.equal(await notice.isVisible(), true);
+    if (count === 1) {
+      await page.locator("#login-status", { hasText: "לחשבון שבחרתם אין הרשאת גישה." }).waitFor();
+      assert.equal(await page.locator('a[href="mailto:support@wifigate.io"]').count(), 1);
+    }
     assert.equal(await page.locator("#login-attempts").isVisible(), true);
     if (count < 5) await page.locator('[data-provider="google"]:enabled').waitFor();
   }

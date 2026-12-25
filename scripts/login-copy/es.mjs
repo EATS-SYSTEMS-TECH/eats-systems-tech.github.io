@@ -6,6 +6,8 @@ export default {
   home: "Página de inicio de WIFIGATE",
   google: "Continuar con Google",
   apple: "Continuar con Apple",
+  accessNotice: "Solo los usuarios autorizados pueden acceder al área de gestión.",
+  accessExplanation: "Registrarte en la aplicación no te da acceso al área de gestión del sitio web.",
   remember: "Recordarme en este dispositivo",
   signingInLabel: "Iniciando sesión",
   legal: "Al iniciar sesión, aceptas los {terms} y la {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "La sesión ha caducado. Vuelve a iniciar sesión.",
   errorForbidden: "Acceso no autorizado. Contacta con el administrador del sistema.",
   errorGeneric: "Algo salió mal. Inténtalo de nuevo.",
-  errorNoAccount: "No tienes una cuenta de WIFIGATE. Contacta con soporte: {email}",
+  errorNoAccount: "Esta cuenta no tiene acceso.",
   failedAttempts: "Intentos fallidos",
 };

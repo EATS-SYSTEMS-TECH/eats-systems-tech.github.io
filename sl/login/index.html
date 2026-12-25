@@ -9,9 +9,9 @@
     <title>Prijava | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Preskoči na glavno vsebino</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Prijava v WIFIGATE</h1>
         <a class="app-login__logo" href="/sl/" aria-label="Domača stran WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Dostop do nadzorne plošče imajo le pooblaščeni uporabniki.</strong>
+          <span>Z registracijo v aplikaciji ne pridobite dostopa do nadzorne plošče na spletnem mestu.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Lokalno preskusno okolje</strong>
           <p>Uporabite preskusne račune Google ali Apple. Geslo ponudnika ni potrebno.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Ste izgubili dostop? Obrnite se na skrbnika platforme, da preveri vašo identiteto in obnovi vaš način preverjanja.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Zapri","mfaTimer":"Preostali čas za vnos kode:","mfaWaiting":"Čakanje na rezultat poslanega preverjanja…","mfaExpired":"Poskus preverjanja je potekel. Začnite novo preverjanje, da dobite nov čas za vnos kode.","mfaRestart":"Začni novo preverjanje","authenticatorN":"Aplikacija za preverjanje pristnosti {n}","verifying":"Preverjanje…","checking":"Preverjamo vaš dostop…","opening":"Odpiramo nadzorno ploščo…","signingIn":"Prijavljanje…","humanReady":"Uspelo vam je. Zdaj lahko nadaljujete z računom Google ali Apple.","accessUnavailable":"Dostopa trenutno ni mogoče preveriti. Poskusite znova.","gameTitle":"Nisem robot","gameInstruction":"Za potrditev povlecite avto v odprta vrata","gameFooter":"Preverjanje, ali ste človek · WIFIGATE","gameKeyboard":"Avto je na pasu {lane} od 3. S puščicama zamenjate pas, z Enter zapeljete.","gameGate":"Vrata {n}, {state}","gateOpen":"odprta","gateClosed":"zaprta","gameRetry":"Ne čisto. Zapeljite skozi zelena vrata.","gameLocked":"Preveč poskusov. Poskusite znova čez {s} s.","gameDone":"Potrjeno. Niste robot.","errorCancelled":"Prijava je bila preklicana.","errorPopupBlocked":"Brskalnik je blokiral okno za prijavo.","errorInvalidCode":"Koda je napačna ali je potekla.","errorMissingCode":"Vnesite kodo iz aplikacije za preverjanje pristnosti.","errorNetwork":"Povezave ni mogoče vzpostaviti. Preverite omrežno povezavo.","errorMfaCancelled":"Preverjanje računa je bilo preklicano.","errorMfaExpired":"Poskus preverjanja je potekel. Prijavite se znova.","errorMfaUnsupported":"V tem računu ni podprte aplikacije za preverjanje pristnosti.","errorUnverifiedEmail":"Uporabite potrjeni e-poštni naslov, ki ga je odobril skrbnik.","errorUnconfigured":"Nastavitve prijave manjkajo. Obrnite se na podporo.","errorAppCheck":"Preverjanje brskalnika ni uspelo. Osvežite stran in poskusite znova. Če se težava nadaljuje, se obrnite na podporo.","errorServer":"Povezave s strežnikom WIFIGATE ni mogoče vzpostaviti. Poskusite znova.","errorSessionExpired":"Prijava je potekla. Prijavite se znova.","errorForbidden":"Dostop ni dovoljen. Obrnite se na skrbnika sistema.","errorGeneric":"Prišlo je do napake. Poskusite znova.","errorNoAccount":"Nimate računa WIFIGATE. Obrnite se na podporo: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Zapri","mfaTimer":"Preostali čas za vnos kode:","mfaWaiting":"Čakanje na rezultat poslanega preverjanja…","mfaExpired":"Poskus preverjanja je potekel. Začnite novo preverjanje, da dobite nov čas za vnos kode.","mfaRestart":"Začni novo preverjanje","authenticatorN":"Aplikacija za preverjanje pristnosti {n}","verifying":"Preverjanje…","checking":"Preverjamo vaš dostop…","opening":"Odpiramo nadzorno ploščo…","signingIn":"Prijavljanje…","humanReady":"Uspelo vam je. Zdaj lahko nadaljujete z računom Google ali Apple.","accessUnavailable":"Dostopa trenutno ni mogoče preveriti. Poskusite znova.","gameTitle":"Nisem robot","gameInstruction":"Za potrditev povlecite avto v odprta vrata","gameFooter":"Preverjanje, ali ste človek · WIFIGATE","gameKeyboard":"Avto je na pasu {lane} od 3. S puščicama zamenjate pas, z Enter zapeljete.","gameGate":"Vrata {n}, {state}","gateOpen":"odprta","gateClosed":"zaprta","gameRetry":"Ne čisto. Zapeljite skozi zelena vrata.","gameLocked":"Preveč poskusov. Poskusite znova čez {s} s.","gameDone":"Potrjeno. Niste robot.","errorCancelled":"Prijava je bila preklicana.","errorPopupBlocked":"Brskalnik je blokiral okno za prijavo.","errorInvalidCode":"Koda je napačna ali je potekla.","errorMissingCode":"Vnesite kodo iz aplikacije za preverjanje pristnosti.","errorNetwork":"Povezave ni mogoče vzpostaviti. Preverite omrežno povezavo.","errorMfaCancelled":"Preverjanje računa je bilo preklicano.","errorMfaExpired":"Poskus preverjanja je potekel. Prijavite se znova.","errorMfaUnsupported":"V tem računu ni podprte aplikacije za preverjanje pristnosti.","errorUnverifiedEmail":"Uporabite potrjeni e-poštni naslov, ki ga je odobril skrbnik.","errorUnconfigured":"Nastavitve prijave manjkajo. Obrnite se na podporo.","errorAppCheck":"Preverjanje brskalnika ni uspelo. Osvežite stran in poskusite znova. Če se težava nadaljuje, se obrnite na podporo.","errorServer":"Povezave s strežnikom WIFIGATE ni mogoče vzpostaviti. Poskusite znova.","errorSessionExpired":"Prijava je potekla. Prijavite se znova.","errorForbidden":"Dostop ni dovoljen. Obrnite se na skrbnika sistema.","errorGeneric":"Prišlo je do napake. Poskusite znova.","errorNoAccount":"Ta račun nima dostopa."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"sl":{"title":"Nastavitve zasebnosti in piškotkov","description":"Za delovanje spletnega mesta uporabljamo nujne piškotke. Z vašim soglasjem uporabljamo tudi Google Analytics, da bolje razumemo uporabo spletnega mesta in ga izboljšujemo. Svojo izbiro lahko kadar koli spremenite.","privacy":"Politika zasebnosti","cookies":"Politika piškotkov","settings":"Nastavitve","accept":"Sprejmi vse","reject":"Zavrni vse","save":"Shrani izbiro","necessary":"Nujni piškotki","necessaryHelp":"Potrebni so za delovanje spletnega mesta in shranjevanje vaših nastavitev. Vedno aktivni.","alwaysOn":"Vedno aktivni","analytics":"Analitični piškotki","analyticsHelp":"Google Analytics meri uporabo spletnega mesta le, če to dovolite.","reopen":"Nastavitve piškotkov","close":"Zapri nastavitve","banner":"Piškotke uporabljamo za analizo obiska spletnega mesta s storitvijo Google Analytics. Analitika deluje samo z vašim soglasjem. Več informacij:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

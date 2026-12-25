@@ -9,9 +9,9 @@
     <title>Iniciar sesión | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Inicia sesión en WIFIGATE</h1>
         <a class="app-login__logo" href="/es/" aria-label="Página de inicio de WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Solo los usuarios autorizados pueden acceder al área de gestión.</strong>
+          <span>Registrarte en la aplicación no te da acceso al área de gestión del sitio web.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Entorno de pruebas local</strong>
           <p>Usa cuentas simuladas de Google o Apple. No se necesita la contraseña del proveedor.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">¿Perdiste el acceso? Contacta con el administrador de la plataforma para verificar tu identidad y recuperar tu método de verificación.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Cerrar","mfaTimer":"Tiempo para introducir el código:","mfaWaiting":"Esperando el resultado de la verificación enviada…","mfaExpired":"Este intento de verificación ha caducado. Inicia una nueva verificación y volverás a tener tiempo para introducir el código.","mfaRestart":"Iniciar nueva verificación","authenticatorN":"Aplicación de autenticación {n}","verifying":"Verificando...","checking":"Comprobando tu acceso...","opening":"Abriendo el panel de control...","signingIn":"Iniciando sesión...","humanReady":"Verificación superada. Ahora puedes continuar con Google o Apple.","accessUnavailable":"No se puede comprobar el acceso en este momento. Inténtalo de nuevo.","gameTitle":"No soy un robot","gameInstruction":"Para confirmar, arrastra el auto hasta el portón abierto","gameFooter":"Verificación humana · WIFIGATE","gameKeyboard":"El auto está en el carril {lane} de 3. Las flechas cambian de carril y Enter avanza.","gameGate":"Portón {n}, {state}","gateOpen":"abierto","gateClosed":"cerrado","gameRetry":"Casi. Entra por el portón verde.","gameLocked":"Demasiados intentos. Inténtalo de nuevo en {s} s.","gameDone":"Verificado. No eres un robot.","errorCancelled":"Se canceló el inicio de sesión.","errorPopupBlocked":"El navegador bloqueó la ventana de inicio de sesión.","errorInvalidCode":"El código es incorrecto o ha caducado.","errorMissingCode":"Introduce el código de tu aplicación de autenticación.","errorNetwork":"No se puede conectar. Comprueba tu conexión a la red.","errorMfaCancelled":"Se canceló la verificación de la cuenta.","errorMfaExpired":"Este intento de verificación ha caducado. Vuelve a iniciar sesión.","errorMfaUnsupported":"Esta cuenta no tiene ninguna aplicación de autenticación compatible.","errorUnverifiedEmail":"Usa el correo electrónico verificado que aprobó el administrador.","errorUnconfigured":"Falta la configuración de inicio de sesión. Contacta con soporte.","errorAppCheck":"No se pudo verificar el navegador. Recarga la página e inténtalo de nuevo. Si el problema continúa, contacta con soporte.","errorServer":"No se puede conectar con el servidor de WIFIGATE. Inténtalo de nuevo.","errorSessionExpired":"La sesión ha caducado. Vuelve a iniciar sesión.","errorForbidden":"Acceso no autorizado. Contacta con el administrador del sistema.","errorGeneric":"Algo salió mal. Inténtalo de nuevo.","errorNoAccount":"No tienes una cuenta de WIFIGATE. Contacta con soporte: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Cerrar","mfaTimer":"Tiempo para introducir el código:","mfaWaiting":"Esperando el resultado de la verificación enviada…","mfaExpired":"Este intento de verificación ha caducado. Inicia una nueva verificación y volverás a tener tiempo para introducir el código.","mfaRestart":"Iniciar nueva verificación","authenticatorN":"Aplicación de autenticación {n}","verifying":"Verificando...","checking":"Comprobando tu acceso...","opening":"Abriendo el panel de control...","signingIn":"Iniciando sesión...","humanReady":"Verificación superada. Ahora puedes continuar con Google o Apple.","accessUnavailable":"No se puede comprobar el acceso en este momento. Inténtalo de nuevo.","gameTitle":"No soy un robot","gameInstruction":"Para confirmar, arrastra el auto hasta el portón abierto","gameFooter":"Verificación humana · WIFIGATE","gameKeyboard":"El auto está en el carril {lane} de 3. Las flechas cambian de carril y Enter avanza.","gameGate":"Portón {n}, {state}","gateOpen":"abierto","gateClosed":"cerrado","gameRetry":"Casi. Entra por el portón verde.","gameLocked":"Demasiados intentos. Inténtalo de nuevo en {s} s.","gameDone":"Verificado. No eres un robot.","errorCancelled":"Se canceló el inicio de sesión.","errorPopupBlocked":"El navegador bloqueó la ventana de inicio de sesión.","errorInvalidCode":"El código es incorrecto o ha caducado.","errorMissingCode":"Introduce el código de tu aplicación de autenticación.","errorNetwork":"No se puede conectar. Comprueba tu conexión a la red.","errorMfaCancelled":"Se canceló la verificación de la cuenta.","errorMfaExpired":"Este intento de verificación ha caducado. Vuelve a iniciar sesión.","errorMfaUnsupported":"Esta cuenta no tiene ninguna aplicación de autenticación compatible.","errorUnverifiedEmail":"Usa el correo electrónico verificado que aprobó el administrador.","errorUnconfigured":"Falta la configuración de inicio de sesión. Contacta con soporte.","errorAppCheck":"No se pudo verificar el navegador. Recarga la página e inténtalo de nuevo. Si el problema continúa, contacta con soporte.","errorServer":"No se puede conectar con el servidor de WIFIGATE. Inténtalo de nuevo.","errorSessionExpired":"La sesión ha caducado. Vuelve a iniciar sesión.","errorForbidden":"Acceso no autorizado. Contacta con el administrador del sistema.","errorGeneric":"Algo salió mal. Inténtalo de nuevo.","errorNoAccount":"Esta cuenta no tiene acceso."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"es":{"title":"Preferencias de privacidad y cookies","description":"Usamos cookies necesarias para el funcionamiento del sitio. Con tu consentimiento, también usamos Google Analytics para entender cómo se usa el sitio y mejorarlo. Puedes cambiar tu elección en cualquier momento.","privacy":"Política de privacidad","cookies":"Política de cookies","settings":"Configuración","accept":"Aceptar todo","reject":"Rechazar todo","save":"Guardar selección","necessary":"Cookies necesarias","necessaryHelp":"Necesarias para que el sitio funcione y recuerde tus preferencias. Siempre activas.","alwaysOn":"Siempre activas","analytics":"Cookies analíticas","analyticsHelp":"Google Analytics mide el uso del sitio solo si lo permites.","reopen":"Configuración de cookies","close":"Cerrar configuración","banner":"Usamos cookies para analizar el tráfico del sitio con Google Analytics. La medición solo se activa si das tu consentimiento. Más información:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

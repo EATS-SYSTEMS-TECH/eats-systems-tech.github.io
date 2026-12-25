@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE-Startseite",
   google: "Mit Google fortfahren",
   apple: "Mit Apple fortfahren",
+  accessNotice: "Nur berechtigte Personen haben Zugriff auf den Verwaltungsbereich.",
+  accessExplanation: "Die Registrierung in der App gewährt keinen Zugriff auf den Verwaltungsbereich der Website.",
   remember: "Auf diesem Gerät angemeldet bleiben",
   signingInLabel: "Anmeldung läuft",
   legal: "Mit der Anmeldung stimmen Sie den {terms} und der {privacy} zu.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
   errorForbidden: "Der Zugriff ist nicht gestattet. Wenden Sie sich an Ihren Administrator.",
   errorGeneric: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-  errorNoAccount: "Sie haben kein WIFIGATE-Konto. Bitte wenden Sie sich an den Support: {email}",
+  errorNoAccount: "Dieses Konto hat keinen Zugriff.",
   failedAttempts: "Fehlgeschlagene Versuche",
 };

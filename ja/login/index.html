@@ -9,9 +9,9 @@
     <title>ログイン | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">メインコンテンツへスキップ</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">WIFIGATE にログイン</h1>
         <a class="app-login__logo" href="/ja/" aria-label="WIFIGATE ホーム"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>管理画面にアクセスできるのは、権限を持つユーザーのみです。</strong>
+          <span>アプリに登録しても、ウェブサイトの管理画面へのアクセス権は付与されません。</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>ローカルテスト環境</strong>
           <p>模擬の Google または Apple アカウントを使用します。プロバイダーのパスワードは不要です。</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">認証アプリを使えなくなった場合は、プラットフォーム管理者に連絡して、本人確認と認証方法の復旧を依頼してください。</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"閉じる","mfaTimer":"コード入力の残り時間：","mfaWaiting":"送信した認証の結果を待っています…","mfaExpired":"この認証の有効期限が切れました。新しい認証を開始すると、コードの入力時間がリセットされます。","mfaRestart":"新しい認証を開始","authenticatorN":"認証アプリ {n}","verifying":"認証しています…","checking":"アクセス権を確認しています…","opening":"ダッシュボードを開いています…","signingIn":"ログインしています…","humanReady":"確認が完了しました。Google または Apple で続けられます。","accessUnavailable":"現在、アクセス権を確認できません。もう一度お試しください。","gameTitle":"私はロボットではありません","gameInstruction":"確認のため、開いているゲートまで車をドラッグしてください","gameFooter":"人による操作の確認 · WIFIGATE","gameKeyboard":"車は 3 車線のうち {lane} 番目の車線にいます。矢印キーで車線を変更し、Enter で進みます。","gameGate":"ゲート {n}、{state}","gateOpen":"開いています","gateClosed":"閉じています","gameRetry":"惜しいです。緑のゲートに入ってください。","gameLocked":"試行回数が多すぎます。{s} 秒後にもう一度お試しください。","gameDone":"確認できました。ロボットではありません。","errorCancelled":"ログインがキャンセルされました。","errorPopupBlocked":"ブラウザがログインウィンドウをブロックしました。","errorInvalidCode":"コードが正しくないか、有効期限が切れています。","errorMissingCode":"認証アプリのコードを入力してください。","errorNetwork":"接続できません。ネットワーク接続を確認してください。","errorMfaCancelled":"アカウントの認証がキャンセルされました。","errorMfaExpired":"この認証の有効期限が切れました。もう一度ログインしてください。","errorMfaUnsupported":"このアカウントには、対応している認証アプリがありません。","errorUnverifiedEmail":"管理者が承認した、確認済みのメールアドレスを使用してください。","errorUnconfigured":"ログイン設定がありません。サポートにお問い合わせください。","errorAppCheck":"ブラウザを確認できませんでした。ページを再読み込みして、もう一度お試しください。問題が続く場合は、サポートにお問い合わせください。","errorServer":"WIFIGATE サーバーに接続できません。もう一度お試しください。","errorSessionExpired":"ログインの有効期限が切れました。もう一度ログインしてください。","errorForbidden":"アクセスが許可されていません。システム管理者にお問い合わせください。","errorGeneric":"問題が発生しました。もう一度お試しください。","errorNoAccount":"WIFIGATE のユーザーが見つかりません。サポートにお問い合わせください：{email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"閉じる","mfaTimer":"コード入力の残り時間：","mfaWaiting":"送信した認証の結果を待っています…","mfaExpired":"この認証の有効期限が切れました。新しい認証を開始すると、コードの入力時間がリセットされます。","mfaRestart":"新しい認証を開始","authenticatorN":"認証アプリ {n}","verifying":"認証しています…","checking":"アクセス権を確認しています…","opening":"ダッシュボードを開いています…","signingIn":"ログインしています…","humanReady":"確認が完了しました。Google または Apple で続けられます。","accessUnavailable":"現在、アクセス権を確認できません。もう一度お試しください。","gameTitle":"私はロボットではありません","gameInstruction":"確認のため、開いているゲートまで車をドラッグしてください","gameFooter":"人による操作の確認 · WIFIGATE","gameKeyboard":"車は 3 車線のうち {lane} 番目の車線にいます。矢印キーで車線を変更し、Enter で進みます。","gameGate":"ゲート {n}、{state}","gateOpen":"開いています","gateClosed":"閉じています","gameRetry":"惜しいです。緑のゲートに入ってください。","gameLocked":"試行回数が多すぎます。{s} 秒後にもう一度お試しください。","gameDone":"確認できました。ロボットではありません。","errorCancelled":"ログインがキャンセルされました。","errorPopupBlocked":"ブラウザがログインウィンドウをブロックしました。","errorInvalidCode":"コードが正しくないか、有効期限が切れています。","errorMissingCode":"認証アプリのコードを入力してください。","errorNetwork":"接続できません。ネットワーク接続を確認してください。","errorMfaCancelled":"アカウントの認証がキャンセルされました。","errorMfaExpired":"この認証の有効期限が切れました。もう一度ログインしてください。","errorMfaUnsupported":"このアカウントには、対応している認証アプリがありません。","errorUnverifiedEmail":"管理者が承認した、確認済みのメールアドレスを使用してください。","errorUnconfigured":"ログイン設定がありません。サポートにお問い合わせください。","errorAppCheck":"ブラウザを確認できませんでした。ページを再読み込みして、もう一度お試しください。問題が続く場合は、サポートにお問い合わせください。","errorServer":"WIFIGATE サーバーに接続できません。もう一度お試しください。","errorSessionExpired":"ログインの有効期限が切れました。もう一度ログインしてください。","errorForbidden":"アクセスが許可されていません。システム管理者にお問い合わせください。","errorGeneric":"問題が発生しました。もう一度お試しください。","errorNoAccount":"このアカウントにはアクセス権がありません。"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ja":{"title":"プライバシーと Cookie の設定","description":"当サイトでは、サイトの運営に必要な Cookie を使用しています。同意いただいた場合は、サイトの利用状況を把握して改善するために Google Analytics も使用します。選択はいつでも変更できます。","privacy":"プライバシーポリシー","cookies":"Cookie ポリシー","settings":"設定","accept":"すべて同意する","reject":"すべて拒否する","save":"選択を保存","necessary":"必須 Cookie","necessaryHelp":"サイトの動作と設定の保存に必要です。常に有効です。","alwaysOn":"常に有効","analytics":"分析 Cookie","analyticsHelp":"Google Analytics は、許可いただいた場合にのみサイトの利用状況を測定します。","reopen":"Cookie 設定","close":"設定を閉じる","banner":"当サイトでは、Google Analytics でトラフィックを分析するために Cookie を使用しています。分析は同意いただいた場合にのみ行われます。詳しくはこちら："}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

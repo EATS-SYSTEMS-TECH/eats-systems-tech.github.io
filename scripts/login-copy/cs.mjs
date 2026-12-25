@@ -6,6 +6,8 @@ export default {
   home: "Domovská stránka WIFIGATE",
   google: "Pokračovat přes Google",
   apple: "Pokračovat přes Apple",
+  accessNotice: "Do ovládacího panelu mají přístup jen oprávnění uživatelé.",
+  accessExplanation: "Registrací v aplikaci nezískáte přístup k ovládacímu panelu na webu.",
   remember: "Zapamatovat si mě na tomto zařízení",
   signingInLabel: "Přihlašování",
   legal: "Přihlášením souhlasíte s dokumenty {terms} a {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Platnost přihlášení vypršela. Přihlaste se znovu.",
   errorForbidden: "Přístup není povolený. Obraťte se na správce systému.",
   errorGeneric: "Něco se pokazilo. Zkuste to prosím znovu.",
-  errorNoAccount: "Nemáte účet WIFIGATE. Obraťte se prosím na podporu: {email}",
+  errorNoAccount: "Tento účet nemá přístup.",
   failedAttempts: "Neúspěšné pokusy",
 };

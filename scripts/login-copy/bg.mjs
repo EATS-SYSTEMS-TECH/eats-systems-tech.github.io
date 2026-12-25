@@ -6,6 +6,8 @@ export default {
   home: "Начална страница на WIFIGATE",
   google: "Продължаване с Google",
   apple: "Продължаване с Apple",
+  accessNotice: "Само потребители с разрешение имат достъп до таблото за управление.",
+  accessExplanation: "Регистрацията в приложението не дава достъп до таблото за управление на сайта.",
   remember: "Запомни ме на това устройство",
   signingInLabel: "Влизане",
   legal: "С влизането приемате {terms} и {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Сесията ви изтече. Влезте отново.",
   errorForbidden: "Достъпът не е разрешен. Свържете се с администратора на системата.",
   errorGeneric: "Нещо се обърка. Опитайте отново.",
-  errorNoAccount: "Нямате акаунт в WIFIGATE. Свържете се с поддръжката: {email}",
+  errorNoAccount: "Този акаунт няма достъп.",
   failedAttempts: "Неуспешни опити",
 };

@@ -9,9 +9,9 @@
     <title>Iniciar sessão | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Saltar para o conteúdo principal</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Iniciar sessão na WIFIGATE</h1>
         <a class="app-login__logo" href="/pt/" aria-label="Página inicial da WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Só os utilizadores autorizados podem aceder à área de gestão.</strong>
+          <span>O registo na aplicação não dá acesso à área de gestão do site.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Ambiente de teste local</strong>
           <p>Utilize contas Google ou Apple simuladas. Não é necessária a palavra-passe do fornecedor.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Perdeu o acesso? Contacte o administrador da plataforma para verificar a sua identidade e recuperar o método de autenticação.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Fechar","mfaTimer":"Tempo para introduzir o código:","mfaWaiting":"A aguardar o resultado da verificação enviada…","mfaExpired":"Esta tentativa de verificação expirou. Inicie uma nova verificação para ter novamente tempo para introduzir o código.","mfaRestart":"Iniciar nova verificação","authenticatorN":"Aplicação de autenticação {n}","verifying":"A validar...","checking":"A verificar o seu acesso...","opening":"A abrir o painel de controlo...","signingIn":"A iniciar sessão...","humanReady":"Verificação concluída. Agora pode continuar com o Google ou a Apple.","accessUnavailable":"Não é possível verificar o acesso neste momento. Tente novamente.","gameTitle":"Não sou um robô","gameInstruction":"Para confirmar, arraste o carro até ao portão aberto","gameFooter":"Verificação humana · WIFIGATE","gameKeyboard":"Carro na faixa {lane} de 3. As setas mudam de faixa, Enter avança.","gameGate":"Portão {n}, {state}","gateOpen":"aberto","gateClosed":"fechado","gameRetry":"Quase. Entre pelo portão verde.","gameLocked":"Demasiadas tentativas. Tente novamente dentro de {s} s.","gameDone":"Verificado. Não é um robô.","errorCancelled":"O início de sessão foi cancelado.","errorPopupBlocked":"O navegador bloqueou a janela de início de sessão.","errorInvalidCode":"O código está incorreto ou expirou.","errorMissingCode":"Introduza o código da aplicação de autenticação.","errorNetwork":"Não foi possível estabelecer ligação. Verifique a sua ligação à rede.","errorMfaCancelled":"A verificação da conta foi cancelada.","errorMfaExpired":"Esta tentativa de verificação expirou. Inicie sessão novamente.","errorMfaUnsupported":"Esta conta não tem nenhuma aplicação de autenticação compatível.","errorUnverifiedEmail":"Utilize o e-mail verificado que o administrador aprovou.","errorUnconfigured":"Faltam as definições de início de sessão. Contacte o apoio ao cliente.","errorAppCheck":"Não foi possível verificar o navegador. Atualize a página e tente novamente. Se o problema persistir, contacte o apoio ao cliente.","errorServer":"Não foi possível ligar ao servidor da WIFIGATE. Tente novamente.","errorSessionExpired":"A sua sessão expirou. Inicie sessão novamente.","errorForbidden":"O acesso não está autorizado. Contacte o administrador do sistema.","errorGeneric":"Ocorreu um erro. Tente novamente.","errorNoAccount":"Não tem uma conta WIFIGATE. Contacte o apoio ao cliente: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Fechar","mfaTimer":"Tempo para introduzir o código:","mfaWaiting":"A aguardar o resultado da verificação enviada…","mfaExpired":"Esta tentativa de verificação expirou. Inicie uma nova verificação para ter novamente tempo para introduzir o código.","mfaRestart":"Iniciar nova verificação","authenticatorN":"Aplicação de autenticação {n}","verifying":"A validar...","checking":"A verificar o seu acesso...","opening":"A abrir o painel de controlo...","signingIn":"A iniciar sessão...","humanReady":"Verificação concluída. Agora pode continuar com o Google ou a Apple.","accessUnavailable":"Não é possível verificar o acesso neste momento. Tente novamente.","gameTitle":"Não sou um robô","gameInstruction":"Para confirmar, arraste o carro até ao portão aberto","gameFooter":"Verificação humana · WIFIGATE","gameKeyboard":"Carro na faixa {lane} de 3. As setas mudam de faixa, Enter avança.","gameGate":"Portão {n}, {state}","gateOpen":"aberto","gateClosed":"fechado","gameRetry":"Quase. Entre pelo portão verde.","gameLocked":"Demasiadas tentativas. Tente novamente dentro de {s} s.","gameDone":"Verificado. Não é um robô.","errorCancelled":"O início de sessão foi cancelado.","errorPopupBlocked":"O navegador bloqueou a janela de início de sessão.","errorInvalidCode":"O código está incorreto ou expirou.","errorMissingCode":"Introduza o código da aplicação de autenticação.","errorNetwork":"Não foi possível estabelecer ligação. Verifique a sua ligação à rede.","errorMfaCancelled":"A verificação da conta foi cancelada.","errorMfaExpired":"Esta tentativa de verificação expirou. Inicie sessão novamente.","errorMfaUnsupported":"Esta conta não tem nenhuma aplicação de autenticação compatível.","errorUnverifiedEmail":"Utilize o e-mail verificado que o administrador aprovou.","errorUnconfigured":"Faltam as definições de início de sessão. Contacte o apoio ao cliente.","errorAppCheck":"Não foi possível verificar o navegador. Atualize a página e tente novamente. Se o problema persistir, contacte o apoio ao cliente.","errorServer":"Não foi possível ligar ao servidor da WIFIGATE. Tente novamente.","errorSessionExpired":"A sua sessão expirou. Inicie sessão novamente.","errorForbidden":"O acesso não está autorizado. Contacte o administrador do sistema.","errorGeneric":"Ocorreu um erro. Tente novamente.","errorNoAccount":"Esta conta não tem acesso."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"pt":{"title":"Preferências de privacidade e cookies","description":"Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, utilizamos também o Google Analytics para compreender a utilização do site e melhorá-lo. Pode alterar a sua escolha a qualquer momento.","privacy":"Política de privacidade","cookies":"Política de cookies","settings":"Definições","accept":"Aceitar tudo","reject":"Rejeitar tudo","save":"Guardar seleção","necessary":"Cookies necessários","necessaryHelp":"Necessários para o funcionamento do site e para guardar as suas preferências. Sempre ativos.","alwaysOn":"Sempre ativo","analytics":"Cookies analíticos","analyticsHelp":"O Google Analytics só mede a utilização do site se o permitir.","reopen":"Definições de cookies","close":"Fechar definições","banner":"Utilizamos cookies para analisar o tráfego do site com o Google Analytics. A análise só é ativada com o seu consentimento. Mais informações:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

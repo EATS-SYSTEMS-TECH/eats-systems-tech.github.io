@@ -9,9 +9,9 @@
     <title>Masuk | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Masuk ke WIFIGATE</h1>
         <a class="app-login__logo" href="/id/" aria-label="Beranda WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Panel pengelolaan hanya dapat diakses oleh pengguna yang berwenang.</strong>
+          <span>Mendaftar di aplikasi tidak memberikan akses ke panel pengelolaan di situs web.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Lingkungan pengujian lokal</strong>
           <p>Gunakan akun Google atau Apple tiruan. Kata sandi penyedia tidak diperlukan.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Kehilangan akses? Hubungi admin platform untuk memverifikasi identitas dan memulihkan metode verifikasi Anda.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Tutup","mfaTimer":"Sisa waktu untuk memasukkan kode:","mfaWaiting":"Menunggu hasil verifikasi yang dikirim…","mfaExpired":"Waktu verifikasi ini sudah habis. Mulai verifikasi baru agar Anda mendapat waktu baru untuk memasukkan kode.","mfaRestart":"Mulai verifikasi baru","authenticatorN":"Aplikasi autentikator {n}","verifying":"Memverifikasi...","checking":"Memeriksa akses Anda...","opening":"Membuka dasbor...","signingIn":"Sedang masuk...","humanReady":"Berhasil. Sekarang Anda bisa melanjutkan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat diperiksa saat ini. Coba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengonfirmasi, seret mobil ke gerbang yang terbuka","gameFooter":"Verifikasi manusia · WIFIGATE","gameKeyboard":"Mobil di lajur {lane} dari 3. Tombol panah untuk pindah lajur, Enter untuk melaju.","gameGate":"Gerbang {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Belum tepat. Masuklah ke gerbang hijau.","gameLocked":"Terlalu banyak percobaan. Coba lagi dalam {s} detik.","gameDone":"Terverifikasi. Anda bukan robot.","errorCancelled":"Login dibatalkan.","errorPopupBlocked":"Browser memblokir jendela login.","errorInvalidCode":"Kode salah atau sudah kedaluwarsa.","errorMissingCode":"Masukkan kode dari aplikasi autentikator.","errorNetwork":"Tidak dapat terhubung. Periksa koneksi jaringan Anda.","errorMfaCancelled":"Verifikasi akun dibatalkan.","errorMfaExpired":"Waktu verifikasi ini sudah habis. Masuk lagi.","errorMfaUnsupported":"Akun ini tidak memiliki aplikasi autentikator yang didukung.","errorUnverifiedEmail":"Gunakan email terverifikasi yang disetujui admin.","errorUnconfigured":"Setelan login tidak lengkap. Hubungi tim dukungan.","errorAppCheck":"Verifikasi browser gagal. Muat ulang halaman dan coba lagi. Jika masalah berlanjut, hubungi tim dukungan.","errorServer":"Server WIFIGATE tidak dapat dihubungi. Coba lagi.","errorSessionExpired":"Sesi login Anda sudah berakhir. Masuk lagi.","errorForbidden":"Akses tidak diizinkan. Hubungi admin sistem.","errorGeneric":"Terjadi kesalahan. Coba lagi.","errorNoAccount":"Anda tidak memiliki akun WIFIGATE. Hubungi tim dukungan: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Tutup","mfaTimer":"Sisa waktu untuk memasukkan kode:","mfaWaiting":"Menunggu hasil verifikasi yang dikirim…","mfaExpired":"Waktu verifikasi ini sudah habis. Mulai verifikasi baru agar Anda mendapat waktu baru untuk memasukkan kode.","mfaRestart":"Mulai verifikasi baru","authenticatorN":"Aplikasi autentikator {n}","verifying":"Memverifikasi...","checking":"Memeriksa akses Anda...","opening":"Membuka dasbor...","signingIn":"Sedang masuk...","humanReady":"Berhasil. Sekarang Anda bisa melanjutkan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat diperiksa saat ini. Coba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengonfirmasi, seret mobil ke gerbang yang terbuka","gameFooter":"Verifikasi manusia · WIFIGATE","gameKeyboard":"Mobil di lajur {lane} dari 3. Tombol panah untuk pindah lajur, Enter untuk melaju.","gameGate":"Gerbang {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Belum tepat. Masuklah ke gerbang hijau.","gameLocked":"Terlalu banyak percobaan. Coba lagi dalam {s} detik.","gameDone":"Terverifikasi. Anda bukan robot.","errorCancelled":"Login dibatalkan.","errorPopupBlocked":"Browser memblokir jendela login.","errorInvalidCode":"Kode salah atau sudah kedaluwarsa.","errorMissingCode":"Masukkan kode dari aplikasi autentikator.","errorNetwork":"Tidak dapat terhubung. Periksa koneksi jaringan Anda.","errorMfaCancelled":"Verifikasi akun dibatalkan.","errorMfaExpired":"Waktu verifikasi ini sudah habis. Masuk lagi.","errorMfaUnsupported":"Akun ini tidak memiliki aplikasi autentikator yang didukung.","errorUnverifiedEmail":"Gunakan email terverifikasi yang disetujui admin.","errorUnconfigured":"Setelan login tidak lengkap. Hubungi tim dukungan.","errorAppCheck":"Verifikasi browser gagal. Muat ulang halaman dan coba lagi. Jika masalah berlanjut, hubungi tim dukungan.","errorServer":"Server WIFIGATE tidak dapat dihubungi. Coba lagi.","errorSessionExpired":"Sesi login Anda sudah berakhir. Masuk lagi.","errorForbidden":"Akses tidak diizinkan. Hubungi admin sistem.","errorGeneric":"Terjadi kesalahan. Coba lagi.","errorNoAccount":"Akun ini tidak memiliki akses."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"id":{"title":"Preferensi privasi dan cookie","description":"Kami menggunakan cookie yang diperlukan untuk menjalankan situs. Dengan persetujuan Anda, kami juga menggunakan Google Analytics untuk memahami cara situs digunakan dan meningkatkannya. Anda dapat mengubah pilihan Anda kapan saja.","privacy":"Kebijakan Privasi","cookies":"Kebijakan Cookie","settings":"Pengaturan","accept":"Terima semua","reject":"Tolak semua","save":"Simpan pilihan","necessary":"Cookie yang diperlukan","necessaryHelp":"Diperlukan agar situs berfungsi dan mengingat preferensi Anda. Selalu aktif.","alwaysOn":"Selalu aktif","analytics":"Cookie analitik","analyticsHelp":"Google Analytics mengukur penggunaan situs hanya jika Anda mengizinkannya.","reopen":"Pengaturan cookie","close":"Tutup pengaturan","banner":"Kami menggunakan cookie untuk menganalisis lalu lintas situs dengan Google Analytics. Pengukuran hanya aktif jika Anda setuju. Informasi lebih lanjut:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

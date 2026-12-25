@@ -6,6 +6,8 @@ export default {
   home: "Domača stran WIFIGATE",
   google: "Nadaljuj z računom Google",
   apple: "Nadaljuj z računom Apple",
+  accessNotice: "Dostop do nadzorne plošče imajo le pooblaščeni uporabniki.",
+  accessExplanation: "Z registracijo v aplikaciji ne pridobite dostopa do nadzorne plošče na spletnem mestu.",
   remember: "Zapomni si me v tej napravi",
   signingInLabel: "Prijavljanje",
   legal: "Z nadaljevanjem se strinjate z dokumentoma {terms} in {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Prijava je potekla. Prijavite se znova.",
   errorForbidden: "Dostop ni dovoljen. Obrnite se na skrbnika sistema.",
   errorGeneric: "Prišlo je do napake. Poskusite znova.",
-  errorNoAccount: "Nimate računa WIFIGATE. Obrnite se na podporo: {email}",
+  errorNoAccount: "Ta račun nima dostopa.",
   failedAttempts: "Neuspeli poskusi",
 };

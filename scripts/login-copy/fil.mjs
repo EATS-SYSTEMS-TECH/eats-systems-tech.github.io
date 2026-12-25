@@ -6,6 +6,8 @@ export default {
   home: "Home page ng WIFIGATE",
   google: "Magpatuloy gamit ang Google",
   apple: "Magpatuloy gamit ang Apple",
+  accessNotice: "Tanging mga awtorisadong user ang may access sa dashboard ng pamamahala.",
+  accessExplanation: "Hindi sapat ang pagrehistro sa app para ma-access ang dashboard ng pamamahala sa website.",
   remember: "Tandaan ako sa device na ito",
   signingInLabel: "Nagsa-sign in",
   legal: "Sa pag-sign in, sumasang-ayon kayo sa {terms} at sa {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Nag-expire na ang inyong pag-sign in. Mag-sign in ulit.",
   errorForbidden: "Hindi pinapayagan ang access. Makipag-ugnayan sa admin ng system.",
   errorGeneric: "Nagkaproblema. Pakisubukan ulit.",
-  errorNoAccount: "Wala kayong WIFIGATE account. Makipag-ugnayan sa support: {email}",
+  errorNoAccount: "Walang access ang account na ito.",
   failedAttempts: "Mga nabigong pagsubok",
 };

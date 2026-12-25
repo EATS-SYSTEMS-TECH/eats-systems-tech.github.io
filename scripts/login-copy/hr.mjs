@@ -6,6 +6,8 @@ export default {
   home: "Početna stranica WIFIGATE",
   google: "Nastavi s Googleom",
   apple: "Nastavi s Appleom",
+  accessNotice: "Samo ovlašteni korisnici imaju pristup upravljačkoj ploči.",
+  accessExplanation: "Registracijom u aplikaciji ne dobivate pristup upravljačkoj ploči na webu.",
   remember: "Zapamti me na ovom uređaju",
   signingInLabel: "Prijava u tijeku",
   legal: "Prijavom prihvaćate sljedeće: {terms} i {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Prijava je istekla. Ponovno se prijavite.",
   errorForbidden: "Pristup nije dopušten. Obratite se administratoru sustava.",
   errorGeneric: "Nešto nije u redu. Pokušajte ponovno.",
-  errorNoAccount: "Nemate račun na WIFIGATE-u. Obratite se podršci: {email}",
+  errorNoAccount: "Ovaj račun nema pristup.",
   failedAttempts: "Neuspjeli pokušaji",
 };

@@ -9,9 +9,9 @@
     <title>Logg inn | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Gå til hovedinnhold</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Logg inn på WIFIGATE</h1>
         <a class="app-login__logo" href="/no/" aria-label="Forsiden til WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Bare autoriserte brukere har tilgang til administrasjonspanelet.</strong>
+          <span>Registrering i appen gir ikke tilgang til administrasjonspanelet på nettstedet.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Lokalt testmiljø</strong>
           <p>Bruk simulerte Google- eller Apple-kontoer. Du trenger ikke noe passord fra leverandøren.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Har du mistet tilgangen? Kontakt plattformadministratoren for å bekrefte identiteten din og gjenopprette autentiseringsmetoden.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Lukk","mfaTimer":"Tid igjen til å skrive inn koden:","mfaWaiting":"Venter på resultatet av bekreftelsen …","mfaExpired":"Bekreftelsesforsøket er utløpt. Start en ny bekreftelse for å få ny tid til å skrive inn koden.","mfaRestart":"Start ny bekreftelse","authenticatorN":"Autentiseringsapp {n}","verifying":"Bekrefter …","checking":"Sjekker tilgangen din …","opening":"Åpner kontrollpanelet …","signingIn":"Logger inn …","humanReady":"Bestått. Nå kan du fortsette med Google eller Apple.","accessUnavailable":"Tilgangen kan ikke sjekkes akkurat nå. Prøv igjen.","gameTitle":"Jeg er ikke en robot","gameInstruction":"Dra bilen inn i den åpne porten for å bekrefte","gameFooter":"Menneskesjekk · WIFIGATE","gameKeyboard":"Bilen er i felt {lane} av 3. Piltastene bytter felt, Enter kjører.","gameGate":"Port {n}, {state}","gateOpen":"åpen","gateClosed":"lukket","gameRetry":"Ikke helt. Kjør inn i den grønne porten.","gameLocked":"For mange forsøk. Prøv igjen om {s} s.","gameDone":"Bekreftet. Du er ikke en robot.","errorCancelled":"Innloggingen ble avbrutt.","errorPopupBlocked":"Nettleseren blokkerte innloggingsvinduet.","errorInvalidCode":"Koden er feil eller utløpt.","errorMissingCode":"Skriv inn koden fra autentiseringsappen.","errorNetwork":"Kan ikke koble til. Sjekk nettverkstilkoblingen.","errorMfaCancelled":"Kontobekreftelsen ble avbrutt.","errorMfaExpired":"Bekreftelsesforsøket er utløpt. Logg inn på nytt.","errorMfaUnsupported":"Denne kontoen har ingen støttet autentiseringsapp.","errorUnverifiedEmail":"Bruk den bekreftede e-postadressen som administratoren har godkjent.","errorUnconfigured":"Innloggingsinnstillingene mangler. Kontakt kundestøtte.","errorAppCheck":"Nettleseren kunne ikke bekreftes. Last inn siden på nytt, og prøv igjen. Kontakt kundestøtte hvis problemet vedvarer.","errorServer":"Får ikke kontakt med WIFIGATE-serveren. Prøv igjen.","errorSessionExpired":"Innloggingen er utløpt. Logg inn på nytt.","errorForbidden":"Du har ikke tilgang. Kontakt systemadministratoren.","errorGeneric":"Noe gikk galt. Prøv igjen.","errorNoAccount":"Du har ingen WIFIGATE-konto. Kontakt kundestøtte: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Lukk","mfaTimer":"Tid igjen til å skrive inn koden:","mfaWaiting":"Venter på resultatet av bekreftelsen …","mfaExpired":"Bekreftelsesforsøket er utløpt. Start en ny bekreftelse for å få ny tid til å skrive inn koden.","mfaRestart":"Start ny bekreftelse","authenticatorN":"Autentiseringsapp {n}","verifying":"Bekrefter …","checking":"Sjekker tilgangen din …","opening":"Åpner kontrollpanelet …","signingIn":"Logger inn …","humanReady":"Bestått. Nå kan du fortsette med Google eller Apple.","accessUnavailable":"Tilgangen kan ikke sjekkes akkurat nå. Prøv igjen.","gameTitle":"Jeg er ikke en robot","gameInstruction":"Dra bilen inn i den åpne porten for å bekrefte","gameFooter":"Menneskesjekk · WIFIGATE","gameKeyboard":"Bilen er i felt {lane} av 3. Piltastene bytter felt, Enter kjører.","gameGate":"Port {n}, {state}","gateOpen":"åpen","gateClosed":"lukket","gameRetry":"Ikke helt. Kjør inn i den grønne porten.","gameLocked":"For mange forsøk. Prøv igjen om {s} s.","gameDone":"Bekreftet. Du er ikke en robot.","errorCancelled":"Innloggingen ble avbrutt.","errorPopupBlocked":"Nettleseren blokkerte innloggingsvinduet.","errorInvalidCode":"Koden er feil eller utløpt.","errorMissingCode":"Skriv inn koden fra autentiseringsappen.","errorNetwork":"Kan ikke koble til. Sjekk nettverkstilkoblingen.","errorMfaCancelled":"Kontobekreftelsen ble avbrutt.","errorMfaExpired":"Bekreftelsesforsøket er utløpt. Logg inn på nytt.","errorMfaUnsupported":"Denne kontoen har ingen støttet autentiseringsapp.","errorUnverifiedEmail":"Bruk den bekreftede e-postadressen som administratoren har godkjent.","errorUnconfigured":"Innloggingsinnstillingene mangler. Kontakt kundestøtte.","errorAppCheck":"Nettleseren kunne ikke bekreftes. Last inn siden på nytt, og prøv igjen. Kontakt kundestøtte hvis problemet vedvarer.","errorServer":"Får ikke kontakt med WIFIGATE-serveren. Prøv igjen.","errorSessionExpired":"Innloggingen er utløpt. Logg inn på nytt.","errorForbidden":"Du har ikke tilgang. Kontakt systemadministratoren.","errorGeneric":"Noe gikk galt. Prøv igjen.","errorNoAccount":"Denne kontoen har ikke tilgang."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"no":{"title":"Valg for personvern og informasjonskapsler","description":"Vi bruker nødvendige informasjonskapsler for å drive nettstedet. Med ditt samtykke bruker vi også Google Analytics for å forstå hvordan nettstedet brukes, og for å forbedre det. Du kan endre valget ditt når som helst.","privacy":"Personvernerklæring","cookies":"Retningslinjer for informasjonskapsler","settings":"Innstillinger","accept":"Godta alle","reject":"Avvis alle","save":"Lagre valgene","necessary":"Nødvendige informasjonskapsler","necessaryHelp":"Nødvendige for at nettstedet skal fungere og huske valgene dine. Alltid aktive.","alwaysOn":"Alltid aktiv","analytics":"Informasjonskapsler for måling","analyticsHelp":"Google Analytics måler bruken av nettstedet bare hvis du tillater det.","reopen":"Innstillinger for informasjonskapsler","close":"Lukk innstillingene","banner":"Vi bruker informasjonskapsler for å analysere trafikken på nettstedet med Google Analytics. Målingen skjer bare hvis du samtykker. Mer informasjon:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

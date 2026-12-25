@@ -6,6 +6,8 @@ export default {
   home: "WIFIGATE 首頁",
   google: "使用 Google 繼續",
   apple: "使用 Apple 繼續",
+  accessNotice: "只有獲得授權的使用者才能進入管理後台。",
+  accessExplanation: "在應用程式中註冊並不會取得網站管理後台的存取權限。",
   remember: "在這台裝置上記住我",
   signingInLabel: "正在登入",
   legal: "登入即表示您同意{terms}與{privacy}。",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "登入已過期，請重新登入。",
   errorForbidden: "您沒有存取權限，請聯絡系統管理員。",
   errorGeneric: "發生錯誤，請再試一次。",
-  errorNoAccount: "您還沒有 WIFIGATE 使用者帳戶，請聯絡客服：{email}",
+  errorNoAccount: "此帳戶沒有存取權限。",
   failedAttempts: "失敗次數",
 };

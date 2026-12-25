@@ -9,9 +9,9 @@
     <title>Вхід | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Вхід у WIFIGATE</h1>
         <a class="app-login__logo" href="/uk/" aria-label="Головна сторінка WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Панель керування доступна лише користувачам із відповідними правами.</strong>
+          <span>Реєстрація в застосунку не надає доступу до панелі керування на сайті.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Локальне тестове середовище</strong>
           <p>Використовуються тестові облікові записи Google або Apple. Пароль постачальника не потрібен.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Втратили доступ? Зверніться до адміністратора платформи, щоб підтвердити особу й відновити спосіб підтвердження.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Закрити","mfaTimer":"Час на введення коду:","mfaWaiting":"Очікуємо результат перевірки надісланого коду…","mfaExpired":"Час на підтвердження вичерпано. Почніть нове підтвердження, щоб отримати новий час на введення коду.","mfaRestart":"Почати нове підтвердження","authenticatorN":"Автентифікатор {n}","verifying":"Перевіряємо...","checking":"Перевіряємо ваш доступ...","opening":"Відкриваємо панель керування...","signingIn":"Виконується вхід...","humanReady":"Перевірку пройдено. Тепер можна продовжити з Google або Apple.","accessUnavailable":"Зараз не вдається перевірити доступ. Спробуйте ще раз.","gameTitle":"Я не робот","gameInstruction":"Щоб підтвердити, перетягніть автомобіль до відчинених воріт","gameFooter":"Перевірка, що ви людина · WIFIGATE","gameKeyboard":"Автомобіль на смузі {lane} з 3. Стрілки змінюють смугу, Enter: їхати.","gameGate":"Ворота {n}, {state}","gateOpen":"відчинені","gateClosed":"зачинені","gameRetry":"Не зовсім. Заїдьте в зелені ворота.","gameLocked":"Забагато спроб. Спробуйте ще раз через {s} с.","gameDone":"Підтверджено. Ви не робот.","errorCancelled":"Вхід скасовано.","errorPopupBlocked":"Браузер заблокував вікно входу.","errorInvalidCode":"Код неправильний або термін його дії минув.","errorMissingCode":"Введіть код із застосунку-автентифікатора.","errorNetwork":"Не вдається підключитися. Перевірте підключення до мережі.","errorMfaCancelled":"Підтвердження облікового запису скасовано.","errorMfaExpired":"Час на підтвердження вичерпано. Увійдіть знову.","errorMfaUnsupported":"У цьому обліковому записі немає підтримуваного автентифікатора.","errorUnverifiedEmail":"Використовуйте підтверджену електронну адресу, яку схвалив адміністратор.","errorUnconfigured":"Бракує налаштувань входу. Зверніться до служби підтримки.","errorAppCheck":"Не вдалося перевірити браузер. Оновіть сторінку та спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки.","errorServer":"Не вдається з’єднатися із сервером WIFIGATE. Спробуйте ще раз.","errorSessionExpired":"Сеанс завершився. Увійдіть знову.","errorForbidden":"Доступ не дозволено. Зверніться до адміністратора системи.","errorGeneric":"Щось пішло не так. Спробуйте ще раз.","errorNoAccount":"У вас немає облікового запису WIFIGATE. Зверніться до служби підтримки: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Закрити","mfaTimer":"Час на введення коду:","mfaWaiting":"Очікуємо результат перевірки надісланого коду…","mfaExpired":"Час на підтвердження вичерпано. Почніть нове підтвердження, щоб отримати новий час на введення коду.","mfaRestart":"Почати нове підтвердження","authenticatorN":"Автентифікатор {n}","verifying":"Перевіряємо...","checking":"Перевіряємо ваш доступ...","opening":"Відкриваємо панель керування...","signingIn":"Виконується вхід...","humanReady":"Перевірку пройдено. Тепер можна продовжити з Google або Apple.","accessUnavailable":"Зараз не вдається перевірити доступ. Спробуйте ще раз.","gameTitle":"Я не робот","gameInstruction":"Щоб підтвердити, перетягніть автомобіль до відчинених воріт","gameFooter":"Перевірка, що ви людина · WIFIGATE","gameKeyboard":"Автомобіль на смузі {lane} з 3. Стрілки змінюють смугу, Enter: їхати.","gameGate":"Ворота {n}, {state}","gateOpen":"відчинені","gateClosed":"зачинені","gameRetry":"Не зовсім. Заїдьте в зелені ворота.","gameLocked":"Забагато спроб. Спробуйте ще раз через {s} с.","gameDone":"Підтверджено. Ви не робот.","errorCancelled":"Вхід скасовано.","errorPopupBlocked":"Браузер заблокував вікно входу.","errorInvalidCode":"Код неправильний або термін його дії минув.","errorMissingCode":"Введіть код із застосунку-автентифікатора.","errorNetwork":"Не вдається підключитися. Перевірте підключення до мережі.","errorMfaCancelled":"Підтвердження облікового запису скасовано.","errorMfaExpired":"Час на підтвердження вичерпано. Увійдіть знову.","errorMfaUnsupported":"У цьому обліковому записі немає підтримуваного автентифікатора.","errorUnverifiedEmail":"Використовуйте підтверджену електронну адресу, яку схвалив адміністратор.","errorUnconfigured":"Бракує налаштувань входу. Зверніться до служби підтримки.","errorAppCheck":"Не вдалося перевірити браузер. Оновіть сторінку та спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки.","errorServer":"Не вдається з’єднатися із сервером WIFIGATE. Спробуйте ще раз.","errorSessionExpired":"Сеанс завершився. Увійдіть знову.","errorForbidden":"Доступ не дозволено. Зверніться до адміністратора системи.","errorGeneric":"Щось пішло не так. Спробуйте ще раз.","errorNoAccount":"Цей обліковий запис не має доступу."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"uk":{"title":"Налаштування конфіденційності та файлів cookie","description":"Ми використовуємо необхідні файли cookie, щоб сайт працював. За вашої згоди ми також застосовуємо Google Analytics, щоб розуміти, як відвідувачі користуються сайтом, і покращувати його. Ви можете будь-коли змінити свій вибір.","privacy":"Політика конфіденційності","cookies":"Політика використання файлів cookie","settings":"Налаштування","accept":"Прийняти всі","reject":"Відхилити всі","save":"Зберегти вибір","necessary":"Необхідні файли cookie","necessaryHelp":"Потрібні для роботи сайту та збереження ваших налаштувань. Завжди активні.","alwaysOn":"Завжди активні","analytics":"Аналітичні файли cookie","analyticsHelp":"Google Analytics збирає статистику використання сайту, лише якщо ви це дозволите.","reopen":"Налаштування файлів cookie","close":"Закрити налаштування","banner":"Ми використовуємо файли cookie для аналізу відвідуваності сайту за допомогою Google Analytics. Аналітика працює лише за умови вашої згоди. Більше інформації:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -9,9 +9,9 @@
     <title>Đăng nhập | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
-    <link rel="stylesheet" href="/css/host-portal.css?v=20261225lang1" />
+    <link rel="stylesheet" href="/css/host-portal.css?v=20261225access1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225access1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -21,7 +21,7 @@
   <body class="portal-login app-login">
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
-      <section class="app-login__card" aria-labelledby="login-title">
+      <section class="app-login__card" aria-labelledby="login-title" aria-describedby="login-access">
         <h1 id="login-title" class="visually-hidden">Đăng nhập vào WIFIGATE</h1>
         <a class="app-login__logo" href="/vi/" aria-label="Trang chủ WIFIGATE"
           ><img
@@ -109,6 +109,11 @@
           role="status"
           aria-live="polite"
         ></p>
+        <p class="app-login__access" id="login-access">
+          <strong>Chỉ người dùng được cấp quyền mới có thể truy cập khu vực quản lý.</strong>
+          <span>Đăng ký trên ứng dụng không tự động cấp quyền truy cập khu vực quản lý trên trang web.</span>
+        </p>
+        <a class="app-login__support" href="mailto:support@wifigate.io" dir="ltr">support@wifigate.io</a>
         <div class="staging-note" data-staging hidden>
           <strong>Môi trường thử nghiệm cục bộ</strong>
           <p>Dùng tài khoản Google hoặc Apple mô phỏng. Không cần mật khẩu của nhà cung cấp.</p>
@@ -676,7 +681,7 @@
         <p class="mfa-dialog__help">Mất quyền truy cập? Hãy liên hệ quản trị viên nền tảng để xác minh danh tính và khôi phục phương thức xác thực.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Đóng","mfaTimer":"Thời gian để nhập mã:","mfaWaiting":"Đang chờ kết quả xác minh vừa gửi…","mfaExpired":"Lượt xác minh này đã hết hạn. Hãy bắt đầu lượt mới để có lại thời gian nhập mã.","mfaRestart":"Bắt đầu xác minh mới","authenticatorN":"Ứng dụng xác thực {n}","verifying":"Đang xác minh...","checking":"Đang kiểm tra quyền truy cập của bạn...","opening":"Đang mở bảng điều khiển...","signingIn":"Đang đăng nhập...","humanReady":"Bạn đã vượt qua. Giờ bạn có thể tiếp tục với Google hoặc Apple.","accessUnavailable":"Hiện không thể kiểm tra quyền truy cập. Vui lòng thử lại.","gameTitle":"Tôi không phải là người máy","gameInstruction":"Để xác nhận, hãy kéo xe vào cổng đang mở","gameFooter":"Xác minh người thật · WIFIGATE","gameKeyboard":"Xe đang ở làn {lane} trong 3 làn. Phím mũi tên để đổi làn, Enter để chạy.","gameGate":"Cổng {n}, {state}","gateOpen":"đang mở","gateClosed":"đang đóng","gameRetry":"Chưa đúng rồi. Hãy lái vào cổng màu xanh lá.","gameLocked":"Quá nhiều lần thử. Hãy thử lại sau {s} giây.","gameDone":"Đã xác minh. Bạn không phải là người máy.","errorCancelled":"Đã hủy đăng nhập.","errorPopupBlocked":"Trình duyệt đã chặn cửa sổ đăng nhập.","errorInvalidCode":"Mã không đúng hoặc đã hết hạn.","errorMissingCode":"Hãy nhập mã từ ứng dụng xác thực.","errorNetwork":"Không thể kết nối. Hãy kiểm tra kết nối mạng.","errorMfaCancelled":"Đã hủy xác minh tài khoản.","errorMfaExpired":"Lượt xác minh này đã hết hạn. Hãy đăng nhập lại.","errorMfaUnsupported":"Tài khoản này không có ứng dụng xác thực được hỗ trợ.","errorUnverifiedEmail":"Hãy dùng địa chỉ email đã xác minh và được quản trị viên phê duyệt.","errorUnconfigured":"Thiếu cài đặt đăng nhập. Vui lòng liên hệ bộ phận hỗ trợ.","errorAppCheck":"Không thể xác minh trình duyệt. Hãy tải lại trang và thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ bộ phận hỗ trợ.","errorServer":"Không thể kết nối với máy chủ WIFIGATE. Vui lòng thử lại.","errorSessionExpired":"Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.","errorForbidden":"Bạn không được phép truy cập. Hãy liên hệ quản trị viên hệ thống.","errorGeneric":"Đã xảy ra lỗi. Vui lòng thử lại.","errorNoAccount":"Bạn chưa có tài khoản WIFIGATE. Vui lòng liên hệ bộ phận hỗ trợ: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Đóng","mfaTimer":"Thời gian để nhập mã:","mfaWaiting":"Đang chờ kết quả xác minh vừa gửi…","mfaExpired":"Lượt xác minh này đã hết hạn. Hãy bắt đầu lượt mới để có lại thời gian nhập mã.","mfaRestart":"Bắt đầu xác minh mới","authenticatorN":"Ứng dụng xác thực {n}","verifying":"Đang xác minh...","checking":"Đang kiểm tra quyền truy cập của bạn...","opening":"Đang mở bảng điều khiển...","signingIn":"Đang đăng nhập...","humanReady":"Bạn đã vượt qua. Giờ bạn có thể tiếp tục với Google hoặc Apple.","accessUnavailable":"Hiện không thể kiểm tra quyền truy cập. Vui lòng thử lại.","gameTitle":"Tôi không phải là người máy","gameInstruction":"Để xác nhận, hãy kéo xe vào cổng đang mở","gameFooter":"Xác minh người thật · WIFIGATE","gameKeyboard":"Xe đang ở làn {lane} trong 3 làn. Phím mũi tên để đổi làn, Enter để chạy.","gameGate":"Cổng {n}, {state}","gateOpen":"đang mở","gateClosed":"đang đóng","gameRetry":"Chưa đúng rồi. Hãy lái vào cổng màu xanh lá.","gameLocked":"Quá nhiều lần thử. Hãy thử lại sau {s} giây.","gameDone":"Đã xác minh. Bạn không phải là người máy.","errorCancelled":"Đã hủy đăng nhập.","errorPopupBlocked":"Trình duyệt đã chặn cửa sổ đăng nhập.","errorInvalidCode":"Mã không đúng hoặc đã hết hạn.","errorMissingCode":"Hãy nhập mã từ ứng dụng xác thực.","errorNetwork":"Không thể kết nối. Hãy kiểm tra kết nối mạng.","errorMfaCancelled":"Đã hủy xác minh tài khoản.","errorMfaExpired":"Lượt xác minh này đã hết hạn. Hãy đăng nhập lại.","errorMfaUnsupported":"Tài khoản này không có ứng dụng xác thực được hỗ trợ.","errorUnverifiedEmail":"Hãy dùng địa chỉ email đã xác minh và được quản trị viên phê duyệt.","errorUnconfigured":"Thiếu cài đặt đăng nhập. Vui lòng liên hệ bộ phận hỗ trợ.","errorAppCheck":"Không thể xác minh trình duyệt. Hãy tải lại trang và thử lại. Nếu sự cố vẫn tiếp diễn, hãy liên hệ bộ phận hỗ trợ.","errorServer":"Không thể kết nối với máy chủ WIFIGATE. Vui lòng thử lại.","errorSessionExpired":"Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.","errorForbidden":"Bạn không được phép truy cập. Hãy liên hệ quản trị viên hệ thống.","errorGeneric":"Đã xảy ra lỗi. Vui lòng thử lại.","errorNoAccount":"Tài khoản này không có quyền truy cập."}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"vi":{"title":"Tùy chọn quyền riêng tư và cookie","description":"Chúng tôi sử dụng các cookie cần thiết để vận hành trang web. Nếu bạn đồng ý, chúng tôi cũng dùng Google Analytics để hiểu trang web được sử dụng ra sao và cải thiện trang. Bạn có thể thay đổi lựa chọn bất cứ lúc nào.","privacy":"Chính sách quyền riêng tư","cookies":"Chính sách cookie","settings":"Cài đặt","accept":"Chấp nhận tất cả","reject":"Từ chối tất cả","save":"Lưu lựa chọn","necessary":"Cookie cần thiết","necessaryHelp":"Cần thiết để trang web hoạt động và ghi nhớ các tùy chọn của bạn. Luôn hoạt động.","alwaysOn":"Luôn hoạt động","analytics":"Cookie phân tích","analyticsHelp":"Google Analytics chỉ đo lường việc sử dụng trang web nếu bạn cho phép.","reopen":"Cài đặt cookie","close":"Đóng cài đặt","banner":"Chúng tôi sử dụng cookie để phân tích lưu lượng truy cập trang web bằng Google Analytics. Việc đo lường chỉ diễn ra khi bạn đồng ý. Thông tin thêm:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

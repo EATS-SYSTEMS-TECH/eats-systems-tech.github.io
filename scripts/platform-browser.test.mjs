@@ -438,8 +438,8 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
     async () => {
       const noPlan = { host: "no-plan", pay: "no-plan", manager: "no-plan" };
       for (const [loginUrl, text] of [
-        ["/login/", "You don't have a WIFIGATE account. Please contact support: support@wifigate.io"],
-        ["/he/login/", "אין לכם משתמש ב־WIFIGATE. נא לפנות לתמיכה: support@wifigate.io"],
+        ["/login/", "This account does not have access."],
+        ["/he/login/", "לחשבון שבחרתם אין הרשאת גישה."],
       ]) {
         const fixture = await scenario(browser, { ...noPlan, signedIn: false });
         await fixture.page.goto(origin + loginUrl);
@@ -448,7 +448,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
         await status.waitFor();
         assert.equal(await status.innerText(), text);
         assert.equal(
-          await status
+          await fixture.page
             .locator('a[href="mailto:support@wifigate.io"]')
             .getAttribute("dir"),
           "ltr",
@@ -496,9 +496,11 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
         const restored = await scenario(browser, noPlan);
         await restored.page.goto(origin + dashboardUrl);
         await restored.page.waitForURL(origin + loginUrl);
-        await restored.page
-          .locator('#login-status a[href="mailto:support@wifigate.io"]')
-          .waitFor();
+        const message = loginUrl.startsWith("/he/")
+          ? "לחשבון שבחרתם אין הרשאת גישה."
+          : "This account does not have access.";
+        await restored.page.locator("#login-status", { hasText: message }).waitFor();
+        await restored.page.locator('a[href="mailto:support@wifigate.io"]').waitFor();
         assert.ok(restored.calls.includes("signout"));
         await restored.context.close();
       }

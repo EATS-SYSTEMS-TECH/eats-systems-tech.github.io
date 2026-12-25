@@ -6,6 +6,8 @@ export default {
   home: "Laman utama WIFIGATE",
   google: "Teruskan dengan Google",
   apple: "Teruskan dengan Apple",
+  accessNotice: "Hanya pengguna yang diberi kebenaran boleh mengakses panel pengurusan.",
+  accessExplanation: "Pendaftaran dalam aplikasi tidak memberikan akses kepada panel pengurusan di laman web.",
   remember: "Ingat saya pada peranti ini",
   signingInLabel: "Sedang log masuk",
   legal: "Dengan log masuk, anda bersetuju dengan {terms} dan {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Sesi log masuk anda telah tamat. Log masuk semula.",
   errorForbidden: "Akses tidak dibenarkan. Hubungi pentadbir sistem.",
   errorGeneric: "Ada masalah berlaku. Sila cuba lagi.",
-  errorNoAccount: "Anda tiada akaun WIFIGATE. Hubungi sokongan: {email}",
+  errorNoAccount: "Akaun ini tiada akses.",
   failedAttempts: "Percubaan gagal",
 };

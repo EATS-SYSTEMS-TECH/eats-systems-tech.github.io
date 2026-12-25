@@ -6,6 +6,8 @@ export default {
   home: "Strona główna WIFIGATE",
   google: "Kontynuuj z Google",
   apple: "Kontynuuj z Apple",
+  accessNotice: "Dostęp do panelu zarządzania mają tylko uprawnieni użytkownicy.",
+  accessExplanation: "Rejestracja w aplikacji nie daje dostępu do panelu zarządzania na stronie.",
   remember: "Zapamiętaj mnie na tym urządzeniu",
   signingInLabel: "Logowanie",
   legal: "Logując się, akceptujesz dokumenty: {terms} i {privacy}.",
@@ -57,6 +59,6 @@ export default {
   errorSessionExpired: "Sesja wygasła. Zaloguj się ponownie.",
   errorForbidden: "Nie masz uprawnień dostępu. Skontaktuj się z administratorem systemu.",
   errorGeneric: "Coś poszło nie tak. Spróbuj ponownie.",
-  errorNoAccount: "Nie masz konta WIFIGATE. Skontaktuj się z pomocą techniczną: {email}",
+  errorNoAccount: "To konto nie ma dostępu.",
   failedAttempts: "Nieudane próby",
 };
