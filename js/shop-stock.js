@@ -3,7 +3,7 @@
 // only whether each cart product is available and how many may be ordered.
 // Until the inventory is configured (or the API cannot be reached) the shop
 // keeps the static sold-out flags of js/cart-cookie.js, exactly as before.
-import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261225prices1";
+import { CART_CATALOG, cartProduct } from "./cart-cookie.js?v=20261225coupon1";
 import { firebaseConfig } from "./firebase-config.js";
 import { hostApiBaseUrl } from "./host-api-config.js";
 
@@ -17,6 +17,7 @@ let live = null; // { products: { [cartId]: { available, max } } } when configur
 // WhatsApp link and records nothing.
 let answered = false;
 let shippingSupported = false;
+let couponSupported = false;
 let fetchedAt = 0;
 let pending = null;
 const justSoldOut = new Set();
@@ -73,6 +74,7 @@ export function liveSoldOut(id) {
 export const canRecordOrders = () => answered;
 // Older servers reject extra order fields, even for an untracked inventory.
 export const canRecordShipping = () => shippingSupported;
+export const canUseCoupons = () => couponSupported;
 
 function announce() {
   const soldOut = Object.fromEntries(CART_CATALOG.map(({ id }) => [id, isSoldOut(id)]));
@@ -97,6 +99,7 @@ export function fetchAvailability({ force = false } = {}) {
       if (typeof body?.configured === "boolean") {
         answered = true;
         shippingSupported = body.shippingVersion === 1;
+        couponSupported = body.couponVersion === 1;
       }
       const snapshot = parse(body);
       fetchedAt = Date.now();
@@ -158,12 +161,37 @@ async function integrityHeaders() {
 
 const withTimeout = (promise, ms, fallback) => Promise.race([promise, new Promise((resolve) => setTimeout(resolve, ms, fallback))]);
 
+const couponRefused = (response, body) => response.status === 404 && body?.error?.code === "COUPON_NOT_FOUND";
+
+/**
+ * Asks whether a coupon code is valid. Returns { coupon: { code, discountPercent } },
+ * { invalid: true } for an unknown or inactive code, and {} when the API could not answer.
+ */
+export async function checkCoupon(code) {
+  try {
+    const headers = { "Content-Type": "application/json", ...(await withTimeout(integrityHeaders(), APP_CHECK_TIMEOUT_MS, {})) };
+    const response = await fetch(`${hostApiBaseUrl}/api/v1/shop/coupon`, {
+      method: "POST", headers, credentials: "omit", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(ORDER_TIMEOUT_MS),
+      body: JSON.stringify({ code }),
+    });
+    const body = await response.json().catch(() => null);
+    const percent = body?.coupon?.discountPercent;
+    if (response.status === 200 && body?.coupon?.code === code && Number.isInteger(percent) && percent >= 0 && percent <= 100) {
+      return { coupon: { code, discountPercent: percent } };
+    }
+    return couponRefused(response, body) ? { invalid: true } : {};
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Returns { order } when the API recorded the order, { soldOut: [cartIds] } when
- * it refused items as out of stock, and {} for any other outcome (the API not
- * deployed, App Check refused, offline). Shipments require confirmation.
+ * it refused items as out of stock, { couponRefused: true } when the coupon is
+ * not valid, and {} for any other outcome (the API not deployed, App Check
+ * refused, offline). Shipments require confirmation.
  */
-export async function recordShopOrder({ orderId, items, language, shipping }) {
+export async function recordShopOrder({ orderId, items, language, shipping, coupon }) {
   if (!answered || (shipping && !shippingSupported)) return {};
   const controller = new AbortController();
   let timer;
@@ -174,7 +202,7 @@ export async function recordShopOrder({ orderId, items, language, shipping }) {
     timer = setTimeout(() => controller.abort(), ORDER_TIMEOUT_MS);
     const response = await fetch(`${hostApiBaseUrl}/api/v1/shop/orders`, {
       method: "POST", headers, credentials: "omit", cache: "no-store", redirect: "error", signal: controller.signal,
-      body: JSON.stringify({ orderId, items, language: /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(lang) ? lang : "en", shipping }),
+      body: JSON.stringify({ orderId, items, language: /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(lang) ? lang : "en", shipping, ...(coupon && couponSupported ? { coupon } : {}) }),
     });
     const body = await response.json().catch(() => null);
     if ((response.status === 201 || response.status === 200) && body?.order?.id === orderId) return { order: body.order };
@@ -182,7 +210,7 @@ export async function recordShopOrder({ orderId, items, language, shipping }) {
       const products = body.error.details?.products;
       return { soldOut: Array.isArray(products) ? products.filter((id) => cartProduct(id)) : [] };
     }
-    return {};
+    return couponRefused(response, body) ? { couponRefused: true } : {};
   } catch {
     return {};
   } finally {

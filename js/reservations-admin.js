@@ -10,6 +10,7 @@ import {
   adminReservationPhoto,
 } from "./api/index.js";
 import { cartProduct } from "./cart-cookie.js";
+import { formatPrice } from "./shop-prices.js";
 import {
   reservationsText,
   statusKey,
@@ -221,8 +222,8 @@ export function createReservationsAdmin({ root, user, language }) {
       element("p", { className: "inventory-hint", text: text(
         "החנות מסמנת מוצרים שאזלו מהמלאי לפי הכמויות האלה, והזמנות מהחנות מורידות מהן.",
         "The shop marks products as out of stock from these counts, and shop orders deduct from them.") + " " + text(
-        "מוצרי תריסי הגלילה (Roller shutter S, Roller shutter M ו-Roller shutter L) לוקחים רק ממלאי תריסי הגלילה; כל שאר המוצרים לוקחים רק ממלאי החומרה.",
-        "Roller shutter products (Roller shutter S, Roller shutter M, Roller shutter L) use only the roller shutter inventory; all other products use only the hardware inventory.") }),
+        "מוצרי תריסי הגלילה לוקחים רק ממלאי תריסי הגלילה; כל שאר המוצרים לוקחים רק ממלאי החומרה.",
+        "Roller shutter products use only the roller shutter inventory; all other products use only the hardware inventory.") }),
       stockNote, stockForm, stockUpdated),
     stockStatus);
 
@@ -591,6 +592,11 @@ export function createReservationsAdmin({ root, user, language }) {
     const children = [
       reservation.erased ? element("p", { className: "reservations-admin-erased", text: t("erased") }) : null,
       customer(reservation), ...items,
+      reservation.coupon ? element("div", { className: "order-note" }, text("קוד קופון", "Coupon code"), " · ",
+        element("bdi", { dir: "ltr", text: reservation.coupon.code }), " · ",
+        element("bdi", { dir: "auto", text: reservation.coupon.partnerName }), " · ",
+        element("bdi", { dir: "ltr", text: formatPrice(reservation.coupon.totalCents / 100) }),
+        reservation.coupon.discountPercent ? element("bdi", { dir: "ltr", text: " (−" + reservation.coupon.discountPercent + "%)" }) : null) : null,
       reservation.notes ? element("div", { className: "order-note" }, text("הערת הלקוח", "Customer note"), " · ",
         element("bdi", { dir: "auto", text: reservation.notes })) : null,
       isShop(reservation) ? null : gallery,

@@ -3,10 +3,12 @@
 // page (/shop/order/, js/shop-order.js), where the customer reviews the cart,
 // adds delivery details and continues to WhatsApp. No online payment.
 // Availability is live when founders configured the inventory (shop-stock.js).
-import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225prices1";
-import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225prices1";
-import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225prices1";
+import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225coupon1";
+import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225coupon1";
+import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225coupon1";
+import { captureCouponLink } from "./shop-coupon.js?v=20261225coupon1";
 
+captureCouponLink();
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 

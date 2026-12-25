@@ -14,7 +14,7 @@ export const productLines = Object.freeze([
   },
   {
     id: "wifigate-roller-shutter",
-    name: "WIFIGATE Roller shutter S",
+    name: "WIFIGATE Roller shutter",
   },
 ]);
 

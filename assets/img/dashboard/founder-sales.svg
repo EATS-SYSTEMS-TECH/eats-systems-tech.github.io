@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" fill="none" stroke="#105cf6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .motion { stroke-dasharray: 4 6 }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion { animation: trail 6s linear infinite }
+      .pulse { animation: pulse 3.6s ease-in-out infinite }
+    }
+    @keyframes trail { to { stroke-dashoffset: -80 } }
+    @keyframes pulse { 0%,70%,100% { opacity:1 } 35% { opacity:.38 } }
+  </style>
+  <path d="M30 132h380M52 139h58m214 0h64" stroke-width="1.1"/>
+  <g stroke-width="1.2" opacity=".5"><path d="M34 34h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6m262 4h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6"/></g>
+  <path class="motion" d="M116 62q14-18 38-16m128 8q22 0 36 14" stroke-width="1.4"/>
+  <g fill="#fafdff">
+    <circle cx="86" cy="66" r="15" fill="#fff"/><path d="M71 65q0-17 15-17t15 17q-6-9-15-9t-15 9z" fill="#c9e0ff"/>
+    <path d="M56 132v-16q0-24 30-24t30 24v16z" fill="#c9e0ff"/><path d="m78 93 8 10 8-10" fill="#fff"/>
+    <path d="M112 104l22-10v26l-22-8z" fill="#fff"/><path d="M141 99l7-4m-7 12h8m-8 8 7 4" class="pulse"/>
+    <g transform="rotate(-7 220 72)">
+      <path d="M156 42h128a7 7 0 0 1 7 7v12a10 10 0 0 0 0 20v13a7 7 0 0 1-7 7H156a7 7 0 0 1-7-7V81a10 10 0 0 0 0-20V49a7 7 0 0 1 7-7z" fill="#fff"/>
+      <path d="M192 48v48" stroke-dasharray="4 6"/><path d="M206 60h52m-52 11h66m-66 11h34" stroke-width="1.5"/>
+      <circle cx="166" cy="63" r="4.5" fill="#c9e0ff"/><circle cx="178" cy="80" r="4.5" fill="#c9e0ff"/><path d="m180 60-16 23"/>
+    </g>
+    <rect x="312" y="104" width="17" height="28" rx="3" fill="#e1edff"/><rect x="336" y="90" width="17" height="42" rx="3" fill="#c9e0ff"/><rect x="360" y="72" width="17" height="60" rx="3" fill="#155ffe" stroke="#155ffe"/>
+    <path d="m310 88 22-17 14 7 30-27m-12 0h12v12" fill="none" stroke-width="2.2"/>
+  </g>
+</svg>

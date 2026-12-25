@@ -66,6 +66,15 @@ await writeFile(
       "<title>WIFIGATE Reservations</title>",
     ),
 );
+// Sales and influencers reuses the order list and drawer styles.
+const salesPage = path.join(root, "dashboard/sales/index.html");
+await mkdir(path.dirname(salesPage), { recursive: true });
+await writeFile(
+  salesPage,
+  founderPage("sales", "orders", "20261221shipping1")
+    .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Sales</title>")
+    .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261225coupon1" />\n  </head>'),
+);
 const factoryPage = path.join(root, "dashboard/factory/index.html");
 await mkdir(path.dirname(factoryPage), { recursive: true });
 await writeFile(factoryPage, profilePage

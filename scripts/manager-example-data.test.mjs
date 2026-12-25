@@ -11,7 +11,7 @@ test("sample gates have independent per-dashboard data and deduplicate overlappi
   assert.deepEqual(a.uniqueGates(managerExampleSystems).sort(), ["DEMO-24980", "DEMO-24981", "DEMO-24982", "DEMO-24983", "DEMO-24984", "DEMO-24985", "DEMO-24986"]);
   assert.equal(a.gate("DEMO-24980").users.length, 30);
   assert.equal(a.gate("DEMO-24980").admins.length, 1);
-  assert.equal(a.gate("DEMO-24980").maxUsers, 5000);
+  assert.equal(a.gate("DEMO-24980").maxUsers, 1200);
   assert.equal(a.gate("DEMO-24981").maxUsers, 1000);
   a.gate("DEMO-24980").users.pop();
   assert.equal(b.gate("DEMO-24980").users.length, 30);

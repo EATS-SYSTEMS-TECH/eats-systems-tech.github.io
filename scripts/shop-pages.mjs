@@ -13,8 +13,8 @@ import translations from "./shop-copy.json" with { type: "json" };
 
 const showHostInShop = !isPageHidden("wifigate-host");
 
-// Controller lines share the photos and 3D enclosure except for the two
-// shutter models, which have their own panel. `code` is the public line mark.
+// Controller lines share the photos and 3D enclosure; Roller shutter has its
+// own panel. `code` is the public line mark.
 const CONTROLLER_MEDIA = { image: "/assets/img/wifigate-product-v3.webp", width: 1545, height: 905, secondary: "/assets/img/shop/wifigate-enclosure.webp" };
 const SHUTTER_APP_MEDIA = { image: "/assets/img/shop/wifigate-roller-shutter-with-app.webp", width: 1545, height: 905 };
 const BLUE_COVER_ART = {
@@ -42,7 +42,9 @@ const PRODUCT_LIMIT_ICONS = [
 ];
 
 // Each family shares its translated content, capabilities and artwork.
-// Every sized line comes in S, M and L (owner decision, 2026-12-19); `code` is
+// Building, Sensitive area, Work and ALL come in S, M and L (owner decision,
+// 2026-12-19); Private home, Stay and Roller shutter are one product each. No
+// product exceeds 1,200 users (owner decision, 2026-12-25). `code` is
 // the current two-letter line code of the shared product line contract
 // (tests/vectors/product_lines_v1.json in the firmware, app and backend). Each
 // size has its own cart identifier, line mark and user quota. Product ids and
@@ -50,7 +52,6 @@ const PRODUCT_LIMIT_ICONS = [
 const sensitive = { line: "sensitiveArea", section: "sensitive", accent: "#b42318", offline: true, ...CONTROLLER_MEDIA };
 const work = { line: "work", section: "work", accent: "#0a0a0a", ...CONTROLLER_MEDIA };
 const all = { line: "generic", section: "all", accent: "#3155a6", ...CONTROLLER_MEDIA };
-const shutter = { line: "rollerShutter", section: "shutters", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 };
 export const SHOP_PRODUCTS = [
   { id: "wifigate-private-home", line: "privateHome", code: "PH", name: "WIFIGATE Private home", accent: "#17683f", ...CONTROLLER_MEDIA },
   { id: "wifigate-stay", line: "stay", code: "ST", name: "WIFIGATE Stay", accent: "#0f766e", ...CONTROLLER_MEDIA },
@@ -59,18 +60,16 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Building L", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
   { ...sensitive, id: "wifigate-sensitive-area-small", code: "SS", name: "WIFIGATE Sensitive area S", users: 450 },
   { ...sensitive, id: "wifigate-sensitive-area", code: "SM", name: "WIFIGATE Sensitive area M" },
-  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 4950 },
+  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 1150 },
   { ...work, id: "wifigate-work-small", code: "WS", name: "WIFIGATE Work S", users: 490 },
   { ...work, id: "wifigate-work", code: "WM", name: "WIFIGATE Work M" },
-  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 4990 },
+  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 1190 },
   // ALL S also fits the 8 MB board, so the 16 MB compatibility note of the
   // ALL family does not apply to it.
   { ...all, id: "wifigate-all-small", code: "AS", name: "WIFIGATE ALL S", users: 499, familyCompatibility: false },
   { ...all, id: "wifigate-999", slug: "wifigate-all", code: "AM", name: "WIFIGATE ALL M" },
-  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 4999 },
-  { ...shutter, id: "wifigate-roller-shutter", code: "RS", name: "WIFIGATE Roller shutter S" },
-  { ...shutter, id: "wifigate-roller-shutter-medium", code: "RM", name: "WIFIGATE Roller shutter M", users: 1000 },
-  { ...shutter, id: "wifigate-roller-shutter-large", code: "RL", name: "WIFIGATE Roller shutter L", users: 5000 },
+  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 1199 },
+  { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", section: "shutters", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
 export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) => `shop/${slug}`)];
@@ -79,8 +78,13 @@ export const SHOP_PAGE_KEYS = ["shop", ...SHOP_PRODUCTS.map(({ id, slug = id }) 
 // It depends on the visitor's cart, so it is not indexed or listed in the sitemap.
 export const SHOP_ORDER_PAGE_KEY = "shop/order";
 
-// The former generic product page; it now forwards to the shop in every language.
-export const RETIRED_SHOP_PAGE_KEYS = ["shop/wifigate"];
+// Retired product pages and the page each one forwards to in every language:
+// the generic product to the shop, and the shutter sizes to Roller shutter.
+export const RETIRED_SHOP_PAGES = {
+  "shop/wifigate": "shop",
+  "shop/wifigate-roller-shutter-medium": "shop/wifigate-roller-shutter",
+  "shop/wifigate-roller-shutter-large": "shop/wifigate-roller-shutter",
+};
 
 // Per-line copy. Limits are shown as facts; benefits as the product page list.
 const LINES = {
@@ -102,7 +106,7 @@ const LINES = {
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Easily invite new residents through the app."] },
     buildingLarge: { tag: "For large buildings and complexes", headline: "For large buildings, residential towers, or housing complexes.",
       audience: "Even in a tower with hundreds of apartments, every resident can open the lobby door or parking garage with a tap on their phone, or automatically with the phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
-      limits: ["20 admins", "5,000 users", "Unlimited guests"],
+      limits: ["20 admins", "1,200 users", "Unlimited guests"],
       localOpening: true,
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Easily invite new residents through the app."] },
     sensitiveArea: { tag: "For high-security sites", headline: "For sensitive facilities or areas with heightened security requirements.",
@@ -165,7 +169,7 @@ const LINES = {
     buildingLarge: { tag: "לבניינים גדולים ולמתחמים", headline: "לבניינים גדולים, למגדלי מגורים או למתחמים.",
       showHeadlineInCatalog: true,
       audience: "גם במגדל עם מאות דירות, כל דייר פותח את הלובי או את החניון בלחיצה בטלפון, או אוטומטית כשהטלפון בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
-      limits: ["20 מנהלים", "5,000 משתמשים", "אורחים ללא הגבלה"],
+      limits: ["20 מנהלים", "1,200 משתמשים", "אורחים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
     sensitiveArea: { tag: "לאתרים בדרישות אבטחה גבוהות", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
@@ -203,7 +207,7 @@ const LINES = {
 const COPY = {
   en: {
     shop: "Shop", home: "Home", eyebrow: "WIFIGATE COLLECTION", heading: ["One app.", "All your entrances."],
-    products: "17 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
+    products: "15 products", view: "Product details", moreDetails: "More details", addToCart: "Add to cart",
     stockNote: "Add it to your cart and send us your order on WhatsApp Business. Our team takes it from there.",
     soldOut: soldOutLabel("Sold out"), largeHardware: "Designed for the upcoming 16.1 board only.",
     localOpeningBenefit: "Local opening needs no cell service, Wi-Fi, or signal at the entrance.",
@@ -232,11 +236,11 @@ const COPY = {
     hostSegments: ["Hotels", "Vacation rentals", "Guesthouses", "Rental parking spaces", "Storage services", "And more…"], managerSegments: ["Apartment buildings", "Residential complexes", "Office buildings", "Shared parking garages", "And more…"],
     managerFeatures: ["Manage access for residents and maintenance teams", "Group controllers by organization", "Track access events", "Manage scheduled events and automations"],
     catalogTitle: "WIFIGATE Shop | Smart access controllers",
-    catalogDescription: "Explore 17 WIFIGATE models for private homes, residential buildings in three sizes, high-security sites, offices, guest stays, general use, and business roller shutters. Order available models via WhatsApp.",
+    catalogDescription: "Explore 15 WIFIGATE models for private homes, residential buildings in three sizes, high-security sites, offices, guest stays, general use, and business roller shutters. Order available models via WhatsApp.",
   },
   he: {
     shop: "חנות", home: "בית", eyebrow: "הקולקציה של WIFIGATE", heading: ["אפליקציה אחת.", "כל הכניסות שלכם."],
-    products: "17 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
+    products: "15 מוצרים", view: "לפרטי המוצר", moreDetails: "פרטים נוספים", addToCart: "הוספה לסל",
     stockNote: "מוסיפים לסל ושולחים את ההזמנה ל־WhatsApp Business שלנו. הצוות ממשיך איתכם משם.",
     soldOut: soldOutLabel("he"), largeHardware: "מיועד רק ללוח 16.1 העתידי.",
     localOpeningBenefit: "לפתיחה מקומית אין צורך בסלולר, ב־Wi‑Fi או בקליטה בכניסה.",
@@ -270,7 +274,7 @@ const COPY = {
       "ניהול אירועים מתוזמנים ואוטומציות",
     ],
     catalogTitle: "החנות של WIFIGATE | בקרי גישה חכמים",
-    catalogDescription: "מגלים 17 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לאתרים בדרישות אבטחה גבוהות, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
+    catalogDescription: "מגלים 15 דגמים של WIFIGATE לבית הפרטי, לבנייני מגורים בשלושה גדלים, לאתרים בדרישות אבטחה גבוהות, למשרדים, לאירוח, לשימוש כללי ולתריסי גלילה בעסקים. דגמים זמינים אפשר להזמין ב־WhatsApp.",
   },
 };
 
@@ -675,7 +679,8 @@ const ORDER_STEP_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="n
 export function getShopOrderPageContent(locale) {
   const copy = shopCopy(locale), order = orderCopy(locale);
   const shopHref = localePath(locale, "shop");
-  const runtime = escapeHtml(JSON.stringify({ directButton: order.directButton, allSoldOut: order.allSoldOut, loadError: order.loadError }));
+  const runtime = escapeHtml(JSON.stringify({ directButton: order.directButton, allSoldOut: order.allSoldOut, loadError: order.loadError,
+    couponLabel: order.couponLabel, couponApplied: order.couponApplied, couponInvalid: order.couponInvalid, couponError: order.couponError }));
   const steps = order.steps.map((label, index) => `<li${index === 0 ? ' class="is-done"' : ""}${index === 1 ? ' aria-current="step"' : ""}><span class="shop-order__step-mark" aria-hidden="true"><span>${index + 1}</span>${ORDER_STEP_ICON}</span><span class="shop-order__step-label"${label === "WhatsApp" ? ' dir="ltr"' : ""}>${escapeHtml(label)}</span></li>`).join("");
   const breadcrumb = `<nav class="shop-breadcrumb" aria-label="${escapeHtml(copy.breadcrumb || (locale === "he" ? "מיקום באתר" : "Breadcrumb"))}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li><a href="${shopHref}">${copy.shop}</a></li><li><span aria-current="page">${escapeHtml(order.crumb)}</span></li></ol></nav>`;
   return {
@@ -704,6 +709,22 @@ export function getShopOrderPageContent(locale) {
             </div>
             <ul class="shop-order__items"></ul>
             <div class="shop-order__price"></div>
+            <dl class="shop-order__discounted" hidden>
+              <div><dt>${escapeHtml(order.couponDiscount)}</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
+              <div><dt>${escapeHtml(order.couponTotal)}</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
+            </dl>
+            <form class="shop-order__coupon" novalidate hidden>
+              <div class="shop-order-coupon__field">
+                <label for="shop-order-coupon">${escapeHtml(order.couponLabel)}</label>
+                <input class="shop-order-coupon__input" id="shop-order-coupon" name="coupon" type="text" dir="ltr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shop-order-coupon-status">
+                <button class="shop-order-coupon__apply" type="submit">${escapeHtml(order.couponApply)}</button>
+              </div>
+              <div class="shop-order-coupon__applied" hidden>
+                <span>${escapeHtml(order.couponLabel)}</span> <strong class="shop-order-coupon__code" dir="ltr"></strong>
+                <button class="shop-order-coupon__remove" type="button">${escapeHtml(order.couponRemove)}</button>
+              </div>
+              <p class="shop-order-coupon__status" id="shop-order-coupon-status" role="status"></p>
+            </form>
             <button class="shop-order__edit" type="button">${escapeHtml(order.editCart)}</button>
           </section>
           <section class="shop-order__details" aria-labelledby="shop-order-details-title">

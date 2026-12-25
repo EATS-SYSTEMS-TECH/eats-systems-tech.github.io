@@ -214,6 +214,45 @@
   font-size: 0.875rem;
 }
 .shop-order__price strong { color: #344054; font-weight: 600; }
+.shop-order__discounted { display: grid; gap: 8px; margin: -8px 0 18px; font-size: 0.875rem; }
+.shop-order__discounted[hidden], .shop-order__coupon[hidden], .shop-order__coupon [hidden] { display: none; }
+.shop-order__discounted > div { display: flex; justify-content: space-between; gap: 12px; }
+.shop-order__discounted dd { margin: 0; color: #067647; font-weight: 600; white-space: nowrap; }
+.shop-order__discounted .shop-order-coupon__total { color: var(--order-ink); font-size: 1rem; font-weight: 700; }
+.shop-order__coupon { margin: 0 0 18px; padding-block-start: 16px; border-block-start: 1px solid var(--order-line); font-size: 0.875rem; }
+.shop-order-coupon__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.shop-order-coupon__field label { grid-column: 1 / -1; margin: 0; font-weight: 600; }
+.shop-order-coupon__input {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #cfd6df;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--order-ink);
+  font: inherit;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+.shop-order__coupon button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #cfd6df;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--order-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shop-order__coupon button:is(:hover, :focus-visible) { border-color: var(--order-blue); color: var(--order-blue); }
+.shop-order__coupon button:disabled { opacity: .6; cursor: progress; }
+.shop-order-coupon__applied { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.shop-order-coupon__applied strong { overflow-wrap: anywhere; }
+.shop-order-coupon__applied button { margin-inline-start: auto; }
+.shop-order-coupon__status { margin: 8px 0 0; color: #4a5056; line-height: 1.5; }
+.shop-order-coupon__status:empty { display: none; }
 .shop-order__edit {
   display: inline-flex;
   align-items: center;

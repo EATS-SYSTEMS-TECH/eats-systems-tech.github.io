@@ -196,7 +196,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       assert.doesNotMatch(await content.innerText(), /Flash|flashVariantMb|secret|privateKey|credentialNonce/);
       assert.equal(await content.locator(".manager-overview-metrics dt").count(), 4);
       assert.equal(await content.locator(".manager-overview-metrics dd").count(), 4);
-      assert.equal((await content.locator('[data-metric="maxUsers"] dd').innerText()).replace(/\D/g, ""), type === "dual" ? "1000" : "5000", "capacity is actual reported data");
+      assert.equal((await content.locator('[data-metric="maxUsers"] dd').innerText()).replace(/\D/g, ""), type === "dual" ? "1000" : "1200", "capacity is actual reported data");
       const details = content.locator(".manager-overview-details");
       assert.equal(await details.evaluate(element => element.open), false, "technical system facts start collapsed");
       await details.locator("summary").focus();

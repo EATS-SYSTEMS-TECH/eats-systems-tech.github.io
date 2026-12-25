@@ -9,13 +9,13 @@
   <link rel="stylesheet" href="../../../css/fonts.css?v=20261004a">
   <link rel="stylesheet" href="../../../css/styles.css?v=20261222footer1">
   <link rel="stylesheet" href="../../../css/accessibility.css?v=20261119a11y2">
-  <link rel="stylesheet" href="../../../css/shop.css?v=705f7426d622">
-  <link rel="stylesheet" href="../../../css/shop-order.css?v=11cbdbdabb15">
+  <link rel="stylesheet" href="../../../css/shop.css?v=ee01dd432fb5">
+  <link rel="stylesheet" href="../../../css/shop-order.css?v=bce541a14387">
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
   <script src="../../../js/niche-page.js?v=20260708a" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=bab771c2328d"></script>
+  <script type="module" src="../../../js/shop-order.js?v=92451d94e26e"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"fil":{"skipLink":"Lumaktaw sa pangunahing nilalaman","eyebrow":"Accessibility","openButton":"Buksan ang menu ng accessibility","closeButton":"Isara ang menu ng accessibility","title":"Menu ng accessibility","description":"Iangkop ang site sa paraan ng inyong pagbasa at pag-navigate. Naka-save ang inyong mga pinili sa device na ito.","reset":"I-reset lahat","statusDefault":"Karaniwang view ng site","statusActive":"Aktibo ang {count} adjustment","hideButton":"Itago ang accessibility button hanggang i-reload ang page","statementLink":"Pahayag sa accessibility","textSize":{"label":"Laki ng teksto","description":"Palakihin ang teksto sa buong site.","decrease":"Mas maliit na teksto","increase":"Mas malaking teksto","level":"Laki ng teksto {percent}%"},"options":{"highContrast":{"label":"Mataas na contrast","description":"Madilim na teksto sa maliwanag na background na may malinaw na border."},"grayscale":{"label":"Grayscale","description":"Ipakita ang site nang walang kulay."},"underlineLinks":{"label":"I-highlight ang mga link","description":"Salungguhitan at markahan ang bawat link."},"readableFont":{"label":"Madaling basahing font","description":"Simple at napakalinaw na font."},"textSpacing":{"label":"Pagitan ng teksto","description":"Mas maluwag na pagitan ng mga linya, salita at titik."},"highlightHeadings":{"label":"I-highlight ang mga heading","description":"Markahan ang mga heading para ipakita ang istruktura ng page."},"bigCursor":{"label":"Malaking cursor","description":"Mas malaking mouse pointer."},"focusHighlight":{"label":"Kapansin-pansing focus","description":"Makapal na outline sa elementong naka-focus sa keyboard."},"reducedMotion":{"label":"Ihinto ang mga animation","description":"Ihinto ang mga animation, transition at background video."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -239,7 +239,7 @@
     }
   ]
 }
-  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225prices1"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
+  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225coupon1"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
 <body class="shop-page shop-order-page">
   <a class="skip-link" href="#main-content">Lumaktaw sa pangunahing nilalaman</a>
   <header class="site-header" id="top">
@@ -309,7 +309,7 @@
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="fil" dir="ltr">
     <div class="shop-main__content" lang="fil" dir="ltr"><nav class="shop-breadcrumb" aria-label="Lokasyon sa site"><ol><li><a href="/fil/">Home</a></li><li><a href="/fil/shop/">Shop</a></li><li><span aria-current="page">Order</span></li></ol></nav>
-      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Magpatuloy sa WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Ubos na ang lahat ng produkto sa inyong cart. Puwede kayong bumalik sa shop at pumili ng ibang produkto.&quot;,&quot;loadError&quot;:&quot;Hindi namin na-load ang order page. I-reload ang page at subukang muli.&quot;}">
+      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Magpatuloy sa WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Ubos na ang lahat ng produkto sa inyong cart. Puwede kayong bumalik sa shop at pumili ng ibang produkto.&quot;,&quot;loadError&quot;:&quot;Hindi namin na-load ang order page. I-reload ang page at subukang muli.&quot;,&quot;couponLabel&quot;:&quot;Coupon code&quot;,&quot;couponApplied&quot;:&quot;Nailapat na ang code&quot;,&quot;couponInvalid&quot;:&quot;Hindi valid ang code na ito. Tingnan ito at subukang muli.&quot;,&quot;couponError&quot;:&quot;Hindi namin ma-check ang code. Subukang muli.&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">
             <p class="shop-eyebrow">Ang inyong order</p>
@@ -329,6 +329,22 @@
             </div>
             <ul class="shop-order__items"></ul>
             <div class="shop-order__price"></div>
+            <dl class="shop-order__discounted" hidden="">
+              <div><dt>Diskuwento</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
+              <div><dt>Kabuuan pagkatapos ng diskuwento</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
+            </dl>
+            <form class="shop-order__coupon" novalidate="" hidden="">
+              <div class="shop-order-coupon__field">
+                <label for="shop-order-coupon">Coupon code</label>
+                <input class="shop-order-coupon__input" id="shop-order-coupon" name="coupon" type="text" dir="ltr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shop-order-coupon-status">
+                <button class="shop-order-coupon__apply" type="submit">Ilapat</button>
+              </div>
+              <div class="shop-order-coupon__applied" hidden="">
+                <span>Coupon code</span> <strong class="shop-order-coupon__code" dir="ltr"></strong>
+                <button class="shop-order-coupon__remove" type="button">Alisin</button>
+              </div>
+              <p class="shop-order-coupon__status" id="shop-order-coupon-status" role="status"></p>
+            </form>
             <button class="shop-order__edit" type="button">I-edit ang cart</button>
           </section>
           <section class="shop-order__details" aria-labelledby="shop-order-details-title">
@@ -532,4 +548,4 @@
   </div>
 
 
-<script type="module" src="../../../js/site-cart.js?v=20261225prices1"></script><script>window.WIFIGATE_COOKIE_COPY = {"fil":{"title":"Mga kagustuhan sa privacy at cookie","description":"Gumagamit kami ng mga kinakailangang cookie para mapatakbo ang site. Kung papayag kayo, gagamit din kami ng Google Analytics para maunawaan kung paano ginagamit ang site at mapahusay ito. Puwede ninyong baguhin ang inyong pinili anumang oras.","privacy":"Patakaran sa Privacy","cookies":"Patakaran sa Cookie","settings":"Mga setting","accept":"Tanggapin lahat","reject":"Tanggihan lahat","save":"I-save ang pinili","necessary":"Mga kinakailangang cookie","necessaryHelp":"Kailangan para gumana ang site at matandaan ang inyong mga kagustuhan. Laging aktibo.","alwaysOn":"Laging aktibo","analytics":"Mga analytics cookie","analyticsHelp":"Sinusukat lang ng Google Analytics ang paggamit ng site kung papayagan ninyo ito.","reopen":"Mga setting ng cookie","close":"Isara ang mga setting","banner":"Gumagamit kami ng mga cookie para suriin ang traffic ng site gamit ang Google Analytics. Gumagana lang ang pagsukat kung papayag kayo. Higit pang impormasyon:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../../../js/site-cart.js?v=20261225coupon1"></script><script>window.WIFIGATE_COOKIE_COPY = {"fil":{"title":"Mga kagustuhan sa privacy at cookie","description":"Gumagamit kami ng mga kinakailangang cookie para mapatakbo ang site. Kung papayag kayo, gagamit din kami ng Google Analytics para maunawaan kung paano ginagamit ang site at mapahusay ito. Puwede ninyong baguhin ang inyong pinili anumang oras.","privacy":"Patakaran sa Privacy","cookies":"Patakaran sa Cookie","settings":"Mga setting","accept":"Tanggapin lahat","reject":"Tanggihan lahat","save":"I-save ang pinili","necessary":"Mga kinakailangang cookie","necessaryHelp":"Kailangan para gumana ang site at matandaan ang inyong mga kagustuhan. Laging aktibo.","alwaysOn":"Laging aktibo","analytics":"Mga analytics cookie","analyticsHelp":"Sinusukat lang ng Google Analytics ang paggamit ng site kung papayagan ninyo ito.","reopen":"Mga setting ng cookie","close":"Isara ang mga setting","banner":"Gumagamit kami ng mga cookie para suriin ang traffic ng site gamit ang Google Analytics. Gumagana lang ang pagsukat kung papayag kayo. Higit pang impormasyon:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

@@ -129,7 +129,7 @@ test("A member can inspect itemized costs and account details, dismiss each draw
 
 test("A role change closes a live costs drawer and discards founder controls and stale prices", async t => {
   const { page, state, errors } = await dashboard(t, founder);
-  assert.equal(await page.locator("#home-founders .founder-tile:visible").count(), 4);
+  assert.equal(await page.locator("#home-founders .founder-tile:visible").count(), 5);
   const costs = await openDrawer(page, "#home-costs", "#home-billing");
   assert.equal(await costs.locator(".profile-product-totals").count(), 2);
   Object.assign(state, {

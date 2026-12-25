@@ -357,7 +357,7 @@ test("Founders set the board and roller shutter inventories, a stale save reload
   assert.deepEqual(await panel.locator('[data-pool="shutter"] label bdi').allTextContents(), ["HW 8.0", "HW 16.0", "HW 16.1"]);
   assert.equal(await panel.locator('[data-pool="shutter"] legend').textContent(), "Roller shutter inventory");
   assert.match(await panel.locator(".inventory-hint").textContent(),
-    /Roller shutter products \(Roller shutter S, Roller shutter M, Roller shutter L\) use only the roller shutter inventory; all other products use only the hardware inventory\./);
+    /Roller shutter products use only the roller shutter inventory; all other products use only the hardware inventory\./);
   assert.deepEqual(await shutterInputs.evaluateAll(nodes => nodes.map(node => [node.name, node.min, node.max, node.step, node.required])), [
     ["shutter-stock-8.0", "0", "100000", "1", true], ["shutter-stock-16.0", "0", "100000", "1", true], ["shutter-stock-16.1", "0", "100000", "1", true]]);
   // A document saved before the roller shutter pool has no shutterStock: zeros.

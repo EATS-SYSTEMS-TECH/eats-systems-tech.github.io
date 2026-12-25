@@ -101,7 +101,7 @@ function gate(id, index) {
     id,
     name: ["Parking gate", "Entry gate", "Exit gate", "Service gate", "Shutter up", "Shutter down", "Room 212"][index],
     boardMb: index === 1 ? 8 : 16,
-    maxUsers: index === 1 ? 1000 : 5000,
+    maxUsers: index === 1 ? 1000 : 1200,
     maxAdmins: 20,
     maxEvents: 50,
     maxPageItems: 50,

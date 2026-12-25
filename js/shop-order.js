@@ -3,12 +3,13 @@
 // when the cart holds a controller and the order API records them, and then
 // continues to WhatsApp (js/shop-checkout.js). No online payment yet.
 // Delivery details stay in this page's form and the order request only.
-import { cartProduct } from "./cart-cookie.js?v=20261225prices1";
-import { STOCK_EVENT, canRecordShipping, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225prices1";
-import { formatPrice, unitPrice } from "./shop-prices.js?v=20261225prices1";
+import { cartProduct } from "./cart-cookie.js?v=20261225coupon1";
+import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225coupon1";
+import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225coupon1";
+import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=20261225coupon1";
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
-const loadCheckout = () => import("./shop-checkout.js?v=20261225prices1");
+const loadCheckout = () => import("./shop-checkout.js?v=20261225coupon1");
 const loadShipping = () => import("./shop-shipping.js?v=20261224copy3");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
@@ -51,6 +52,70 @@ function start() {
       const price = document.querySelector(".site-cart__subtotal");
       part("price").hidden = !price || price.hidden;
       if (price) part("price").replaceChildren(...[...price.children].map((node) => node.cloneNode(true)));
+    }
+
+    // The coupon: a field, or the applied code with a remove button. A code
+    // from a shared link is checked once, when the API is known to support it.
+    const couponPart = (name) => root.querySelector(`.shop-order-coupon__${name}`);
+    const couponForm = part("coupon");
+    const [couponInput, couponApply, couponApplied, couponCode, couponRemove, couponStatus] =
+      ["input", "apply", "applied", "code", "remove", "status"].map(couponPart);
+    let coupon = null; // { code, discountPercent } once the API confirmed it
+    let couponChecks = 0;
+
+    function renderCoupon() {
+      couponForm.hidden = !canUseCoupons();
+      couponPart("field").hidden = Boolean(coupon);
+      couponApplied.hidden = !coupon;
+      couponCode.textContent = coupon ? `${coupon.code}${coupon.discountPercent ? ` · −${coupon.discountPercent}%` : ""}` : "";
+      const price = coupon?.discountPercent ? totalPrice(orderable()) : null;
+      part("discounted").hidden = price === null;
+      if (price === null) return;
+      const discount = price * coupon.discountPercent / 100;
+      couponPart("discount").textContent = `−${formatPrice(discount)}`;
+      couponPart("total").textContent = formatPrice(price - discount);
+    }
+
+    async function applyCoupon(value) {
+      const check = ++couponChecks;
+      const code = normalizeCoupon(value);
+      if (!code) { couponStatus.textContent = copy.couponInvalid; return; }
+      couponStatus.textContent = "";
+      couponApply.disabled = true;
+      const result = await checkCoupon(code);
+      if (check !== couponChecks) return;
+      couponApply.disabled = false;
+      if (result.coupon) {
+        const focused = couponForm.contains(document.activeElement);
+        coupon = result.coupon;
+        saveCoupon(code);
+        couponInput.value = "";
+        couponStatus.textContent = copy.couponApplied;
+        renderCoupon();
+        if (focused) couponRemove.focus();
+      } else {
+        // Keep the code in its field, to correct it or try again.
+        couponInput.value = code;
+        if (result.invalid) saveCoupon(null);
+        couponStatus.textContent = result.invalid ? copy.couponInvalid : copy.couponError;
+      }
+    }
+
+    function removeCoupon() {
+      ++couponChecks;
+      coupon = null;
+      couponApply.disabled = false;
+      saveCoupon(null);
+      couponInput.value = couponStatus.textContent = "";
+      renderCoupon();
+    }
+
+    // The code to send: the confirmed one, or one still in the field or link,
+    // which the API then checks with the order itself.
+    function orderCoupon() {
+      if (coupon) return coupon.code;
+      if (!canUseCoupons()) return savedCoupon();
+      return couponInput.value.trim() ? normalizeCoupon(couponInput.value) : null;
     }
 
     const orderable = () => cart.getItems().filter(({ productId }) => !isSoldOut(productId));
@@ -125,6 +190,7 @@ function start() {
       }
       renderItems(items);
       renderPrice();
+      renderCoupon();
       const withShipping = needsShipping();
       if (withShipping && !shipping) {
         // Never bypass the required delivery step: wait for its form.
@@ -162,25 +228,43 @@ function start() {
       part("whatsapp").href = url;
       setStep(3);
       shipping?.form.reset();
+      removeCoupon();
       cart.clear();
       done.focus({ preventScroll: true });
       const still = document.documentElement.classList.contains("a11y-reduced-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
       root.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
     }
 
+    // Nothing was ordered: show the message at the field, with the code in it.
+    function refuseCoupon(code) {
+      if (code) {
+        removeCoupon();
+        couponInput.value = code;
+      }
+      couponStatus.textContent = copy.couponInvalid;
+      couponInput.focus();
+    }
+
     async function send(details) {
       const items = orderable();
       if (busy || !items.length || Boolean(details) !== needsShipping()) return;
       if (!checkout) { showStatus(copy.loadError); return; }
+      const code = orderCoupon();
+      if (!code && !couponForm.hidden && couponInput.value.trim()) { refuseCoupon(); return; }
+      ++couponChecks;
+      couponApply.disabled = false;
       busy = true;
+      couponForm.inert = true;
       cart.hold(true);
       if (shipping) shipping.form.inert = true;
       submit.disabled = true;
       submit.setAttribute("aria-busy", "true");
       showStatus("");
       setStep(2);
-      const result = await checkout.placeOrder({ orderable: items, shipping: details, language: document.documentElement.lang, text });
+      const result = await checkout.placeOrder({ orderable: items, shipping: details, language: document.documentElement.lang, text,
+        coupon: code ? { code, label: copy.couponLabel } : undefined });
       busy = false;
+      couponForm.inert = false;
       cart.hold(false);
       if (shipping) shipping.form.inert = false;
       submit.removeAttribute("aria-busy");
@@ -195,6 +279,7 @@ function start() {
         return;
       }
       update();
+      if (result.couponRefused) { refuseCoupon(code); return; }
       // Keep the entered fields: a retry reuses the same order number.
       if (result.failed) showStatus(shipping.text.error);
     }
@@ -205,6 +290,14 @@ function start() {
       void send();
     });
     edit.addEventListener("click", () => cart.open());
+    couponForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!busy) void applyCoupon(couponInput.value);
+    });
+    couponRemove.addEventListener("click", () => {
+      removeCoupon();
+      couponInput.focus();
+    });
     window.addEventListener("wifigate:order-focus", () => {
       if (finished) return;
       const field = shipping && !slot.hidden ? shipping.form.querySelector("input, select, textarea") : null;
@@ -218,6 +311,11 @@ function start() {
       ready = true;
       update();
       warmOrderIntegrity();
+      const linked = savedCoupon();
+      if (linked && canUseCoupons()) {
+        couponInput.value = linked;
+        void applyCoupon(linked);
+      }
     }, () => {
       loading.textContent = copy.loadError;
     });

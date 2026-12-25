@@ -74,7 +74,7 @@ export function parseManagerCsv(text) {
     new Set(header).size !== 7 ||
     managerCsvHeader.some((k,i) => header[i].trim().toLowerCase() !== k.toLowerCase()) ||
     !rows.length ||
-    rows.length > 5000
+    rows.length > 1200
   )
     throw new Error("INVALID_CSV");
   const indexes = [2,3,0,1,4,5,6],

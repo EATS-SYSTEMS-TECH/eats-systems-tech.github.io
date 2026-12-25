@@ -72,6 +72,7 @@ import { createPlatformManagementGuide, mountRoleGuideButton, openRoleGuide } fr
 import {
   createReservationsAdmin,
 } from "./reservations-admin.js";
+import { createSalesAdmin } from "./sales-admin.js";
 
 const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
@@ -79,7 +80,8 @@ const selectedProduct = document.body.dataset.product;
 const profileDashboard = document.body.hasAttribute("data-profile-dashboard");
 const managementPage = document.body.dataset.platformView === "management";
 const reservationsPage = document.body.dataset.platformView === "reservations";
-const adminPage = managementPage || reservationsPage;
+const salesPage = document.body.dataset.platformView === "sales";
+const adminPage = managementPage || reservationsPage || salesPage;
 const [plansHeading, estimateNote, monthlyTotalLabel] =
   profileDashboardCopy[language] ?? profileDashboardCopy.en;
 const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
@@ -107,7 +109,7 @@ const factoryPage = document.body.dataset.platformView === "factory";
 const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
 const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
-const founderArea = { management: "platform", reservations: "reservations", factory: "factory" }[document.body.dataset.platformView];
+const founderArea = { management: "platform", reservations: "reservations", sales: "sales", factory: "factory" }[document.body.dataset.platformView];
 const languageQuery = localeQuery(language);
 const managerTitle = enabled => enabled
   ? `${pageText("ניהול פלטפורמה", "Platform management")} · Manager | WIFIGATE`
@@ -131,6 +133,7 @@ let managerDashboard;
 let payDashboard;
 let platformDirectory;
 let reservationsAdmin;
+let salesAdmin;
 let factoryWorkstation;
 let factoryDesktopAuth;
 const directoryRoot = document.createElement("section");
@@ -175,6 +178,8 @@ if (!selectedProduct) {
     ? pageText("הדשבורד", "Dashboard")
     : reservationsPage
     ? pageText("הזמנות מוצרים", "Product reservations")
+    : salesPage
+    ? founderAreaName(language, "sales")
     : managementPage
     ? pageText("ניהול הפלטפורמה", "Platform management")
     : pageText("הפרופיל שלי", "My profile");
@@ -184,6 +189,8 @@ if (!selectedProduct) {
   $("[data-copy=intro]").textContent =
     reservationsPage
       ? pageText("הזמנות חדשות", "New reservations")
+      : salesPage
+      ? pageText("קודי קופון", "Coupon codes")
       : managementPage
       ? pageText("חשבונות, מסלולים והרשאות בארגונים", "Accounts, plans and organization permissions")
       : language === "he"
@@ -191,7 +198,7 @@ if (!selectedProduct) {
       : "Your personal details, security, subscriptions and payments in one place.";
   if (factoryPage) $("[data-copy=intro]").hidden = true;
 }
-const founders = adminPage ? prepareFounderWorkspace({ reservationsPage, directoryRoot, language }) : null;
+const founders = adminPage ? prepareFounderWorkspace({ area: founderArea, directoryRoot, language }) : null;
 renderPlatformLanguage(
   $("#platform-language"),
   language,
@@ -280,6 +287,8 @@ function clearPrivate() {
   platformDirectory = undefined;
   reservationsAdmin?.close();
   reservationsAdmin = undefined;
+  salesAdmin?.close();
+  salesAdmin = undefined;
   managerProfile?.clear();
   managerDashboard?.close();
   managerDashboard = undefined;
@@ -712,6 +721,10 @@ async function refresh() {
       founders.show();
       if (reservationsPage) {
         reservationsAdmin = createReservationsAdmin({ root: directoryRoot, user, language });
+        return;
+      }
+      if (salesPage) {
+        salesAdmin = createSalesAdmin({ root: directoryRoot, user, language });
         return;
       }
       founders.addGuide(createPlatformManagementGuide({ language, onOpenRoles: () => openRoleGuide({ product: new URLSearchParams(location.search).get("product") ?? "host", language, current: {} }) }));

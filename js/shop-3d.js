@@ -114,9 +114,9 @@ const MODELS = {
   "wifigate-building-large": buildEnclosure, "wifigate-sensitive-area": buildEnclosure, "wifigate-work": buildEnclosure,
   "wifigate-stay": buildEnclosure, "wifigate-999": buildEnclosure, "wifigate-roller-shutter": buildRollerPanel,
   "wifigate-sensitive-area-large": buildEnclosure, "wifigate-work-large": buildEnclosure,
-  "wifigate-all-large": buildEnclosure, "wifigate-roller-shutter-large": buildRollerPanel,
+  "wifigate-all-large": buildEnclosure,
   "wifigate-sensitive-area-small": buildEnclosure, "wifigate-work-small": buildEnclosure,
-  "wifigate-all-small": buildEnclosure, "wifigate-roller-shutter-medium": buildRollerPanel,
+  "wifigate-all-small": buildEnclosure,
 };
 
 // Dimension lines for a centred box of the given size, in the model's own

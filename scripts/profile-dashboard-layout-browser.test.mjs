@@ -83,7 +83,7 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     const founders = page.locator(".dashboard-home > #home-founders");
     assert.equal(await founders.getByRole("heading").innerText(), homeCopy(language, "founderTitle"));
     assert.deepEqual(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.map((tile) => [tile.innerText.trim(), tile.getAttribute("href")])),
-      ["platform", "reservations", "factory", "social-media"].map((id) => [founderAreaName(language, id), `/dashboard/${id}/` + localeQuery(language)]));
+      ["platform", "reservations", "sales", "factory", "social-media"].map((id) => [founderAreaName(language, id), `/dashboard/${id}/` + localeQuery(language)]));
     assert.ok(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.every((tile) => {
       const { width, height } = tile.getBoundingClientRect();
       return Math.abs(width - height) < 1 && tile.scrollWidth <= tile.clientWidth && tile.scrollHeight <= tile.clientHeight + 1;

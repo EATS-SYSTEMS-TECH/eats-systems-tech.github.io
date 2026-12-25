@@ -84,8 +84,8 @@ test("Founder navigation, production plan policy and account details in every pu
     assert.equal(await page.locator("#platform-title").textContent(), title);
     assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
     assert.equal(await page.locator(".founder-nav [aria-current=page]").textContent(), title);
-    assert.equal(await page.locator(".founder-nav a").first().getAttribute("href"), "/dashboard/reservations/" + localeQuery(code));
-    assert.equal(await page.locator(".founder-nav a").first().textContent(), tr("Product reservations", "הזמנות מוצרים"));
+    assert.equal(await page.locator(".founder-nav a").nth(1).getAttribute("href"), "/dashboard/reservations/" + localeQuery(code));
+    assert.equal(await page.locator(".founder-nav a").nth(1).textContent(), tr("Product reservations", "הזמנות מוצרים"));
     await page.locator(".founder-scene").evaluate(img => img.decode());
     const plan = page.locator(".platform-admin-product-select");
     assert.equal(await plan.inputValue(), "all");
