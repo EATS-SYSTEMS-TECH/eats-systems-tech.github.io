@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Seguridad y privacidad",
-        text: "La comunicación con el dispositivo y los datos almacenados están cifrados, para que el acceso a tu propiedad y la información sobre él sigan siendo privados.",
+        text: "La comunicación con el controlador y los datos guardados están cifrados, así que el acceso a tu propiedad y la información sobre él siguen siendo privados.",
       },
       {
         title: "Sin cuotas de suscripción",
-        text: "Pagas una sola vez por el dispositivo WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma.",
+        text: "Pagas una sola vez por el controlador WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma.",
       },
     ],
     subscriptionNote: "* Excepto los planes WIFIGATE For Business.",
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Primeros pasos",
       "Conexión con código QR",
-      "Consultar el registro de accesos",
+      "Consultar el historial de accesos",
       "Abrir un acceso",
       "Programar un control remoto RF",
       "Configurar los modos de acceso",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "¿WIFIGATE requiere una suscripción mensual?",
-        answer: "No. Pagas una sola vez por el dispositivo WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma. Los planes WIFIGATE For Business son la única excepción y requieren suscripción.",
+        answer: "No. Pagas una sola vez por el controlador WIFIGATE, sin suscripción mensual, renovaciones periódicas ni cuotas recurrentes por la plataforma. Los planes WIFIGATE For Business son la única excepción y requieren suscripción.",
       },
       {
         question: "¿WIFIGATE puede dar acceso temporal a invitados?",

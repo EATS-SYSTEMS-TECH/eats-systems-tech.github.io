@@ -1,6 +1,6 @@
-// scripts/niche-pages/nl.mjs
-// Dutch: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/nl.mjs
+// Dutch: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Slimme toegang voor poort, deur en parkeergarage",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "De link wordt niet doorgegeven.",
-          "text": "Bij een privé-uitnodiging is de toegang versleuteld en alleen bedoeld voor de telefoon van de gast die je hebt uitgenodigd, niet voor iedereen die de code in handen krijgt.",
+          "title": "De toegang wordt niet doorgegeven.",
+          "text": "Bij een privé-uitnodiging is de toegang versleuteld en alleen bedoeld voor de telefoon van de gast die je hebt uitgenodigd, niet voor iedereen die de link in handen krijgt.",
           "tags": [
             "Versleuteld",
             "Persoonlijk"
@@ -170,7 +170,7 @@ export default {
           "text": "Je opent en sluit met je telefoon als je bij het rolluik staat en de hele omgeving kunt overzien."
         }
       ],
-      "paragraph": "Rolluiken van bedrijven en winkels worden vaak bediend met afstandsbedieningen, sleutels, een sleutelkastje buiten of schakelaars aan de buitenkant van het pand. Zulke middelen kunnen kwijtraken, bij oud-medewerkers achterblijven, gekopieerd worden of een kwetsbaar toegangspunt vormen. Wie met een sleutel opent of sluit, moet bovendien vlak bij het bedieningspunt staan, met de sleutel in de hand, en heeft soms geen goed zicht op het rolluik. Met WIFIGATE verplaats je de bediening naar de app en komt de toegangscontrole binnen te zitten, waar die beter beschermd is. Zo open en sluit je makkelijker, beheer je de toegang van medewerkers en leveranciers en ben je minder afhankelijk van sleutels, afstandsbedieningen en kwetsbare toegangspunten.",
+      "paragraph": "Rolluiken van bedrijven en winkels worden soms bediend met afstandsbedieningen, sleutels, een kastje met sleutelschakelaar buiten het pand of andere schakelaars aan de buitenkant. Zulke middelen kunnen kwijtraken, bij oud-medewerkers achterblijven, gekopieerd worden of een kwetsbaar toegangspunt vormen. Wie met een sleutel opent of sluit, moet bovendien vlak bij het bedieningspunt staan, met de sleutel in de hand, en heeft soms geen goed zicht op het rolluik. Met WIFIGATE verplaats je de bediening naar de app en komt de toegangscontrole binnen te zitten, waar die beter beschermd is. Zo open en sluit je makkelijker, beheer je de toegang van medewerkers en leveranciers en ben je minder afhankelijk van sleutels, afstandsbedieningen en kwetsbare toegangspunten.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Voor elk bedrijf met een elektrisch rolluik.",
-          "text": "Overal waar je minder sleutels en minder afstandsbedieningen wilt die van hand tot hand gaan. Alleen geschikt voor rolluiken met een eenfasemotor.",
+          "text": "Overal waar je minder sleutels en minder afstandsbedieningen wilt die van hand tot hand gaan. WIFIGATE is alleen geschikt voor rolluiken met een eenfasemotor.",
           "tags": [
             "Winkels",
             "Magazijnen",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Kan ik zien wie het rolluik heeft geopend en wanneer?",
-          "answer": "Ja. In de toegangsgeschiedenis zie je wie het rolluik heeft bediend en wanneer."
+          "answer": "Ja. Als de toegangsgeschiedenis is ingeschakeld, zie je daarin wie het rolluik heeft bediend en wanneer."
         },
         {
           "question": "Moet ik het rolluik of de motor vervangen?",
@@ -318,7 +318,7 @@ export default {
           "text": "Je betaalt één keer voor de controller, zonder maandabonnement en zonder terugkerende kosten."
         }
       ],
-      "paragraph": "Elektrische poorten en slagbomen worden gebruikt door bewoners, medewerkers, gasten en leveranciers, maar het beheer van afstandsbedieningen, codes en telefoontjes om de poort te openen wordt al snel omslachtig. Met WIFIGATE open je de poort met je telefoon, deel je vaste of tijdelijke toegang, gebruik je automatisch openen voor vaste gebruikers en stel je waar nodig geplande acties in. Het systeem is gemaakt om veilig, versleuteld en met respect voor je privacy te werken, zonder maandabonnement of automatische incasso. Bestaande afstandsbedieningen kun je naast de app blijven gebruiken.",
+      "paragraph": "Elektrische poorten en slagbomen worden gebruikt door bewoners, medewerkers, gasten en leveranciers, maar het beheer van afstandsbedieningen, codes en telefoontjes om de poort te openen wordt al snel omslachtig. Met WIFIGATE open je de poort met je telefoon, deel je vaste of tijdelijke toegang, gebruik je automatisch openen voor vaste gebruikers en stel je waar nodig geplande acties in. Het systeem is gemaakt om veilig, versleuteld en met respect voor je privacy te werken, zonder maandabonnement of automatische incasso. Bestaande afstandsbedieningen die compatibel zijn met het systeem, kun je naast de app blijven gebruiken.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Heeft de poort een WiFi-verbinding of simkaart nodig?",
-          "answer": "Nee*. Openen met je telefoon bij de poort werkt via Bluetooth en is niet afhankelijk van internet.",
+          "answer": "Nee*. Openen met je telefoon bij de poort werkt via Bluetooth, zonder internet of simkaart.",
           "note": "* Voor beheer op afstand via het dashboard van WIFIGATE Manager verbind je de controller met WiFi. Ook dan blijft openen met je telefoon bij de poort via Bluetooth werken."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Ik heb al een intercom. Moet die weg?",
-          "answer": "Je kunt WIFIGATE op je bestaande intercom aansluiten, na een compatibiliteitscontrole. We raden aan om de intercom te laten zitten, zodat bezoekers kunnen blijven aanbellen en je met ze kunt praten. De ingang open je met één tik op je telefoon, en bij geschikte ingangen kun je Auto Open inschakelen, zodat die automatisch opengaat als je thuiskomt."
+          "answer": "Nee. Je kunt WIFIGATE op je bestaande intercom aansluiten, na een compatibiliteitscontrole. We raden aan om de intercom te laten zitten, zodat bezoekers kunnen blijven aanbellen en je met ze kunt praten. De ingang open je met één tik op je telefoon, en bij geschikte ingangen kun je Auto Open inschakelen, zodat die automatisch opengaat als je thuiskomt."
         },
         {
           "question": "Wat krijgt een gast te zien in de uitnodigingslink?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Hoelang is een gastuitnodiging geldig?",
-          "answer": "Een snelle uitnodiging voor een bezorger is 15 minuten tot 24 uur geldig. Jij kiest hoelang, en daarna verloopt de uitnodiging vanzelf."
+          "answer": "Bij een gewone uitnodiging kies je wanneer die ingaat en wanneer die afloopt. Een snelle uitnodiging, bijvoorbeeld voor een bezorger, is 15 minuten tot 24 uur geldig, net wat jij kiest. In beide gevallen verloopt de uitnodiging vanzelf."
         },
         {
           "question": "Kan de VvE zien wie er toegang heeft?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Kun je zien wie het gebouw is binnengekomen?",
-          "answer": "Ja. In de toegangsgeschiedenis ziet de VvE of de vastgoedbeheerder wie er heeft geopend en wanneer."
+          "answer": "Ja. Als de toegangsgeschiedenis is ingeschakeld, ziet de VvE of de vastgoedbeheerder wie er heeft geopend en wanneer."
         },
         {
           "question": "Kan de bestaande intercom blijven zitten?",
@@ -917,7 +917,7 @@ export default {
         {
           "icon": "history",
           "title": "Toegangsgeschiedenis voor beheer en controle",
-          "text": "Elke keer dat er wordt geopend, worden de naam van de gebruiker, de datum en de tijd vastgelegd. Zo kun je op elk moment nagaan wie een verdieping, het magazijn of de parkeergarage is binnengegaan."
+          "text": "Als het bijhouden van de geschiedenis is ingeschakeld, worden elke keer dat er wordt geopend de naam van de gebruiker, de datum en de tijd vastgelegd. Zo kun je op elk moment nagaan wie een verdieping, het magazijn of de parkeergarage is binnengegaan."
         }
       ],
       "paragraph": "Kantoorpanden moeten medewerkers, bezoekers, leveranciers en facilitaire teams makkelijk binnenlaten, zonder de receptie te overbelasten en zonder sleutels of pasjes handmatig te beheren. Met WIFIGATE geef je medewerkers vaste en bezoekers tijdelijke toegang en regel je dat allemaal met je telefoon. Zo past het toegangsbeheer bij een moderne, verzorgde en overzichtelijke werkomgeving.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Wordt bijgehouden wie er binnenkomt?",
-          "answer": "Ja. Elke keer dat er wordt geopend, worden de naam van de gebruiker, de datum en de tijd vastgelegd. Zo kun je altijd nagaan wie er is binnengekomen en wanneer, voor controle en beheer."
+          "answer": "Ja, als het bijhouden van de geschiedenis is ingeschakeld (dat is standaard zo). Elke keer dat er wordt geopend, worden de naam van de gebruiker, de datum en de tijd vastgelegd. Zo kun je altijd nagaan wie er is binnengekomen en wanneer, voor controle en beheer."
         },
         {
           "question": "Is toegang met de telefoon veiliger dan een pasje of code?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Wat is het verschil tussen een magneetslot en een elektrische deuropener in het kozijn?",
-          "answer": "Een magneetslot houdt de deur met magnetische kracht dicht. Een elektrische deuropener, ook wel Electric Strike genoemd, geeft de sluitplaat in het kozijn vrij, zodat de dagschoot van het slot eruit kan en de deur opengaat."
+          "answer": "Een magneetslot houdt de deur met magnetische kracht dicht. Een elektrische deuropener, ook wel Electric Strike genoemd, zit in het kozijn en geeft de dagschoot van het slot vrij, zodat de deur opengaat."
         },
         {
           "question": "Hoeveel medewerkers kan ik toevoegen aan de controller van de toegangsdeur?",
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Weten wie er binnenkomt en wanneer",
-          "text": "Als de drukte door de dag heen wisselt, laat de toegangsgeschiedenis zien wie de ingang heeft geopend en wanneer."
+          "text": "De drukte wisselt door de dag heen, en de toegangsgeschiedenis laat zien wie de ingang heeft geopend en wanneer."
         }
       ],
       "paragraph": "Sportaccommodaties, padelbanen, tennisbanen, sportscholen en trainingscomplexen moeten de toegang regelen voor leden, trainers, medewerkers en gasten. Met WIFIGATE geef je met je telefoon tijdelijke of vaste toegang, ben je minder afhankelijk van een gedeelde sleutel of code en komen gebruikers prettiger binnen, vooral op locaties waar de drukte door de dag heen wisselt.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Gastuitnodigingen",
             "Toegangsrechten",
-            "Geplande acties"
+            "Routebeschrijving"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Hoe weet ik wie de opslag is binnengegaan en wanneer?",
-          "answer": "Via de toegangsgeschiedenis in de app. Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard, ook bij geweigerde pogingen. De beheerders van het systeem kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent. Het bijhouden van de geschiedenis staat standaard aan, en de beheerder kan het uitzetten als het beleid van de locatie daarom vraagt."
+          "answer": "Via de toegangsgeschiedenis in de app. Elke keer dat er wordt geopend, worden de naam van de gebruiker en de tijd bewaard. Ook geweigerde pogingen worden bewaard, en de beheerders van het systeem kunnen de laatste 1.000 registraties exporteren naar een CSV-bestand dat je in Excel opent. Het bijhouden van de geschiedenis staat standaard aan, en de beheerder kan het uitzetten als het beleid van de locatie daarom vraagt."
         },
         {
           "question": "Heb je voor slimme toegangscontrole bij opslagruimtes een maandabonnement nodig?",

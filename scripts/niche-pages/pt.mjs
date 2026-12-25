@@ -1,6 +1,6 @@
-// scripts/niche-pages/pt.mjs
-// Portuguese (Portugal): homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pt.mjs
+// Portuguese (Portugal): homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acesso inteligente: portões, portas e estacionamento",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "O link não passa para mais ninguém.",
-          "text": "Num convite privado, a permissão de acesso é encriptada e destina-se apenas ao telemóvel do hóspede convidado, e não a qualquer pessoa que tenha recebido o código.",
+          "title": "A permissão não passa para mais ninguém.",
+          "text": "Num convite privado, a permissão de acesso é encriptada e destina-se apenas ao telemóvel do hóspede convidado, e não a qualquer pessoa que tenha recebido o link.",
           "tags": [
             "Encriptada",
             "Pessoal"
@@ -170,7 +170,7 @@ export default {
           "text": "Abra e feche com o telemóvel quando estiver perto da porta de enrolar, com toda a zona à vista."
         }
       ],
-      "paragraph": "As portas de enrolar de empresas e lojas são, por vezes, acionadas com comandos, chaves, uma caixa de chave exterior ou interruptores instalados fora do estabelecimento. Estes meios podem perder-se, ficar com antigos funcionários, ser copiados ou tornar-se um ponto de entrada exposto. Além disso, abrir ou fechar com chave obriga a estar junto ao ponto de acionamento, com a chave na mão e, por vezes, sem uma boa visibilidade sobre a zona da porta. Com a WIFIGATE, o acionamento passa para a aplicação e o controlo de acessos fica no interior, num local mais protegido. Assim, pode abrir e fechar de forma mais cómoda, gerir as permissões de funcionários e fornecedores e depender menos de chaves, comandos e pontos de entrada expostos.",
+      "paragraph": "As portas de enrolar de empresas e lojas são, por vezes, acionadas com comandos, chaves, uma caixa com interruptor de chave no exterior do estabelecimento ou outros interruptores exteriores. Estes meios podem perder-se, ficar com antigos funcionários, ser copiados ou tornar-se um ponto de entrada exposto. Além disso, abrir ou fechar com chave obriga a estar junto ao ponto de acionamento, com a chave na mão e, por vezes, sem uma boa visibilidade sobre a zona da porta. Com a WIFIGATE, o acionamento passa para a aplicação e o controlo de acessos fica no interior, num local mais protegido. Assim, pode abrir e fechar de forma mais cómoda, gerir as permissões de funcionários e fornecedores e depender menos de chaves, comandos e pontos de entrada expostos.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Para qualquer empresa com porta de enrolar elétrica.",
-          "text": "Em qualquer espaço onde se queiram menos chaves e menos comandos a passar de mão em mão. Compatível apenas com portas de enrolar monofásicas.",
+          "text": "Em qualquer espaço onde se queiram menos chaves e menos comandos a passar de mão em mão. A WIFIGATE é compatível apenas com portas de enrolar com motor monofásico.",
           "tags": [
             "Lojas",
             "Armazéns",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Posso ver quem abriu a porta de enrolar e quando?",
-          "answer": "Sim. O histórico de atividade mostra quem acionou a porta de enrolar e quando."
+          "answer": "Sim. Com o histórico de acessos ativado, vê quem acionou a porta de enrolar e quando."
         },
         {
           "question": "Preciso de substituir a porta de enrolar ou o motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Paga uma única vez pelo dispositivo, sem mensalidade nem pagamentos recorrentes."
         }
       ],
-      "paragraph": "Os portões elétricos e as barreiras de estacionamento servem moradores, funcionários, convidados e fornecedores, mas gerir comandos, códigos e chamadas para abrir o portão depressa se torna complicado. Com a WIFIGATE, pode abrir o portão com o telemóvel, partilhar acessos permanentes ou temporários, usar a abertura automática para os utilizadores habituais e definir eventos agendados conforme necessário. O sistema foi concebido para funcionar de forma segura, encriptada e privada, sem mensalidade nem débito direto, e pode continuar a usar os comandos existentes a par do controlo pela aplicação.",
+      "paragraph": "Os portões elétricos e as barreiras de estacionamento servem moradores, funcionários, convidados e fornecedores, mas gerir comandos, códigos e chamadas para abrir o portão depressa se torna complicado. Com a WIFIGATE, pode abrir o portão com o telemóvel, partilhar acessos permanentes ou temporários, usar a abertura automática para os utilizadores habituais e definir eventos agendados conforme necessário. O sistema foi concebido para funcionar de forma segura, encriptada e privada, sem mensalidade nem débito direto, e pode continuar a usar os comandos existentes que sejam compatíveis com o sistema, a par do controlo pela aplicação.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Histórico de aberturas",
+            "heading": "Histórico de acessos",
             "status": "Hoje",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Histórico de aberturas. Controlo e transparência.",
+          "title": "Histórico de acessos. Controlo e transparência.",
           "text": "No histórico dos acessos mais recentes, vê quem abriu o portão e quando.",
           "tags": [
             "Histórico disponível",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "O portão precisa de ligação Wi‑Fi ou de cartão SIM?",
-          "answer": "Não*. A abertura com o telemóvel junto ao portão funciona por Bluetooth e não depende da internet.",
+          "answer": "Não*. A abertura com o telemóvel junto ao portão funciona por Bluetooth e não precisa de internet nem de cartão SIM.",
           "note": "* Para a gestão remota no painel de controlo do WIFIGATE Manager, ligue o controlador ao Wi‑Fi. Mesmo nesse caso, a abertura com o telemóvel junto ao portão continua a funcionar por Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Já tenho um intercomunicador. Preciso de o retirar?",
-          "answer": "Pode ligar a WIFIGATE ao intercomunicador existente, mediante uma verificação de compatibilidade. Recomendamos que mantenha o intercomunicador, para continuar a receber chamadas e a falar com os visitantes. A entrada abre-se com um toque no telemóvel e, nas entradas compatíveis, pode ativar o Auto Open para que se abra automaticamente quando chega a casa."
+          "answer": "Não. Pode ligar a WIFIGATE ao intercomunicador existente, mediante uma verificação de compatibilidade. Recomendamos que mantenha o intercomunicador, para continuar a receber chamadas e a falar com os visitantes. A entrada abre-se com um toque no telemóvel e, nas entradas compatíveis, pode ativar o Auto Open para que se abra automaticamente quando chega a casa."
         },
         {
           "question": "O que recebe o convidado no link de convite?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Durante quanto tempo é válido um convite?",
-          "answer": "Um convite rápido para um estafeta é válido de 15 minutos a 24 horas, à sua escolha, e termina sozinho."
+          "answer": "Num convite normal, escolhe quando começa e quando termina. Um convite rápido, por exemplo para um estafeta, é válido de 15 minutos a 24 horas, à sua escolha. Em ambos os casos, o convite termina sozinho."
         },
         {
           "question": "A administração do condomínio pode ver quem tem acesso?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "É possível ver quem entrou no prédio?",
-          "answer": "Sim. No histórico de acessos, a administração do condomínio ou a empresa de gestão vê quem abriu e quando."
+          "answer": "Sim. Com o histórico de acessos ativado, a administração do condomínio ou a empresa de gestão vê quem abriu e quando."
         },
         {
           "question": "Podemos manter o intercomunicador existente?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Um registo de acessos para a operação e o controlo",
-          "text": "Cada abertura fica registada com o nome do utilizador, a data e a hora. Assim, pode verificar a qualquer momento quem entrou num piso, no armazém ou no parque de estacionamento."
+          "title": "Um histórico de acessos para a operação e o controlo",
+          "text": "Com o histórico ativado, cada abertura fica registada com o nome do utilizador, a data e a hora. Assim, pode verificar a qualquer momento quem entrou num piso, no armazém ou no parque de estacionamento."
         }
       ],
       "paragraph": "Os edifícios de escritórios precisam de uma entrada cómoda para funcionários, visitantes, fornecedores e equipas de operações, sem sobrecarregar a receção e sem gerir chaves ou cartões manualmente. Com a WIFIGATE, pode dar permissões permanentes aos funcionários e temporárias aos visitantes, controlar os acessos com o telemóvel e gerir as entradas de uma forma adequada a um ambiente empresarial moderno, limpo e organizado.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "As entradas ficam registadas?",
-          "answer": "Sim. Cada abertura fica registada com o nome do utilizador, a data e a hora, por isso pode verificar a qualquer momento quem entrou e quando, para efeitos de controlo e operação."
+          "answer": "Sim, se o histórico estiver ativado (o que acontece por predefinição). Cada abertura fica registada com o nome do utilizador, a data e a hora, por isso pode verificar a qualquer momento quem entrou e quando, para efeitos de controlo e operação."
         },
         {
           "question": "O acesso com o telemóvel é mais seguro do que um crachá ou um código?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Qual é a diferença entre uma fechadura magnética e um trinco elétrico no aro da porta?",
-          "answer": "A fechadura magnética mantém a porta fechada por força magnética. O trinco elétrico, também chamado Electric Strike, liberta a peça de retenção no aro para que a lingueta da fechadura possa sair e a porta se abra."
+          "answer": "A fechadura magnética mantém a porta fechada por força magnética. O trinco elétrico, também chamado Electric Strike, é instalado no aro e liberta a lingueta da fechadura para que a porta se abra."
         },
         {
           "question": "Quantos funcionários posso adicionar ao controlador da porta de entrada?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Sim. Num convite privado, a permissão de acesso destina-se ao número de telefone da pessoa convidada."
         },
         {
-          "question": "É possível guardar o histórico de aberturas da porta da empresa?",
-          "answer": "Sim. O administrador do sistema decide se o histórico de aberturas é guardado ou não."
+          "question": "É possível guardar o histórico de acessos da porta da empresa?",
+          "answer": "Sim. O administrador do sistema decide se o histórico de acessos é guardado ou não."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Saber quem entrou e quando",
-          "text": "Quando o movimento varia ao longo do dia, o registo de acessos mostra quem abriu a entrada e quando."
+          "text": "O movimento varia ao longo do dia, e o histórico de acessos mostra quem abriu a entrada e quando."
         }
       ],
       "paragraph": "Instalações desportivas, campos de padel, campos de ténis, ginásios e centros de treino precisam de gerir o acesso de sócios, treinadores, equipas e convidados. Com a WIFIGATE, pode dar acesso temporário ou permanente com o telemóvel, depender menos de uma chave ou de um código partilhado e tornar a entrada mais cómoda para os utilizadores, sobretudo em espaços onde o movimento varia ao longo do dia.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Convites de acesso",
             "Permissões",
-            "Eventos agendados"
+            "Indicações de chegada"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Como sei quem entrou numa box e quando?",
-          "answer": "Através do histórico de acessos na aplicação. Cada abertura fica guardada com o nome do utilizador e a hora, incluindo tentativas recusadas, e os administradores do sistema podem exportar os últimos 1.000 registos para um ficheiro CSV que se abre no Excel. O histórico está ativado por predefinição, e o administrador pode desativá-lo, de acordo com as regras do local."
+          "answer": "Através do histórico de acessos na aplicação. Cada abertura fica guardada com o nome do utilizador e a hora. As tentativas recusadas também ficam guardadas, e os administradores do sistema podem exportar os últimos 1.000 registos para um ficheiro CSV que se abre no Excel. O histórico está ativado por predefinição, e o administrador pode desativá-lo, de acordo com as regras do local."
         },
         {
           "question": "O controlo de acessos inteligente para boxes exige uma mensalidade?",

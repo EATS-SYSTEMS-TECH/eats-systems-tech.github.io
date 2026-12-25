@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Adapté à chaque entrée",
     titleLines: ["Un seul système.", "Pour chaque point d’accès."],
-    subtitle: "WIFIGATE s’adapte à une grande variété de lieux et d’usages",
+    subtitle: "WIFIGATE s’adapte à une grande variété de lieux et d’usages.",
     imageAlt: "L’application WIFIGATE sur un téléphone, avec le portail de la maison, le lieu de travail et un accès invité limité dans le temps",
   },
   automation: {

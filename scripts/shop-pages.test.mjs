@@ -57,7 +57,7 @@ const detailPhotoPaths = (product) => families.shutters.includes(product)
   : ["/assets/img/wifigate-product-v3.webp", "/assets/img/shop/wifigate-enclosure.webp"];
 const factCount = (product) => families.all.includes(product) ? 2 : 3;
 const hebrewLocationHeadlines = {
-  "wifigate-private-home": "לבית הפרטי, לחצר, גינה או לחניה הפרטית.",
+  "wifigate-private-home": "לבית הפרטי, לחצר, לגינה או לחניה הפרטית.",
   "wifigate-building-small": "לבתים משותפים קטנים, לדלת הכניסה או לשער החניה.",
   "wifigate-building": "לבנייני מגורים בינוניים, לדלת הלובי או לחניון המשותף.",
   "wifigate-building-large": "לבניינים גדולים, למגדלי מגורים או למתחמים.",
@@ -99,7 +99,7 @@ test("The general-use controller shows its confirmed capacity and the ordinary o
 test("The general-use controller retains its scope and shares the Hebrew layout in English", () => {
   const versions = [
     ["en", "For general use", "All WIFIGATE capabilities in one controller.", "Except for capabilities specific to WIFIGATE Sensitive area."],
-    ["he", "לשימוש כללי", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive Area."],
+    ["he", "לשימוש כללי", "כל יכולות WIFIGATE בבקר אחד.", "למעט היכולות הייחודיות ל־WIFIGATE Sensitive area."],
   ];
   for (const [locale, usage, summary, exception] of versions) {
     const catalog = cheerio.load(getShopPageContent(locale).main);
@@ -332,7 +332,7 @@ function assertOrderControls($, main, locale, product) {
         "ניהול הרשאות לדיירים ולצוותי תחזוקה",
         "ריכוז הבקרים לפי ארגונים",
         "מעקב אחר אירועי כניסה",
-        "ניהול אירועים ואוטומציות",
+        "ניהול אירועים מתוזמנים ואוטומציות",
       ]);
     }
     assert.ok(main.find("[data-business='manager'] .shop-business-card__segments span").last().text().trim());

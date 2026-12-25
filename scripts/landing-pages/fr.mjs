@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Les fêtes aussi, à l’avance",
-        "text": "Une fête commence le soir, comme Chabbat. Vous ajoutez donc des événements ponctuels, jusqu’à 90 jours à l’avance : la veille, jusqu’à minuit, puis le jour de la fête, de minuit jusqu’à sa sortie. C’est ainsi que Roch Hachana, Yom Kippour, Souccot, Simhat Torah, Pessah et Chavouot entrent dans le planning, et chacun de ces événements s’efface tout seul une fois sa date passée."
+        "text": "Une fête commence le soir, comme Chabbat. Vous ajoutez donc des événements ponctuels, jusqu’à 90 jours à l’avance : la veille, jusqu’à minuit, puis le jour de la fête, de minuit jusqu’après la sortie de la fête. C’est ainsi que Roch Hachana, Yom Kippour, Souccot, Simhat Torah, Pessah et Chavouot entrent dans le planning, et chacun de ces événements s’efface tout seul une fois sa date passée."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Peut-on aussi programmer le portail pour les fêtes ?",
-        "answer": "Oui. Une fête commence le soir, comme Chabbat : vous ajoutez donc, jusqu’à 90 jours à l’avance, un événement ponctuel la veille, jusqu’à minuit, et un autre le jour de la fête, à partir de minuit. Chacun de ces événements ne s’exécute qu’à sa date, et les deux se rejoignent à minuit : le portail reste donc ouvert sans interruption. Pour une fête accolée à Chabbat, procédez de la même façon, jour par jour. Un événement ponctuel ne peut pas chevaucher l’événement hebdomadaire du même jour : il ne couvre donc que les heures que l’événement hebdomadaire ne couvre pas."
+        "answer": "Oui. Une fête commence le soir, comme Chabbat : vous ajoutez donc, jusqu’à 90 jours à l’avance, un événement ponctuel la veille, jusqu’à minuit, et un autre le jour de la fête, à partir de minuit. Chacun de ces événements ne s’exécute qu’à sa date, et les deux se rejoignent à minuit : le portail reste donc ouvert sans interruption. Pour une fête de deux jours, comme Roch Hachana, ou une fête accolée à Chabbat, procédez de la même façon, jour par jour. Un événement ponctuel ne peut pas chevaucher l’événement hebdomadaire du même jour : il ne couvre donc que les heures que l’événement hebdomadaire ne couvre pas."
       },
       {
         "question": "Le portail suit-il tout seul les heures d’entrée de Chabbat ?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Peut-on l’installer sur un portail ou une barrière déjà en place ?",
-        "answer": "WIFIGATE se raccorde à la carte de commande du portail ou de la barrière déjà en place : pas besoin de minuterie séparée dans le tableau électrique, et en dehors des événements, le portail continue de fonctionner avec les télécommandes et le bouton. Pour vérifier la compatibilité avec votre carte de commande, envoyez-nous les caractéristiques du portail sur WhatsApp."
+        "answer": "Oui. WIFIGATE se raccorde à la carte de commande du portail ou de la barrière déjà en place : pas besoin de minuterie séparée dans le tableau électrique, et en dehors des événements, le portail continue de fonctionner avec les télécommandes et le bouton. Pour vérifier la compatibilité avec votre carte de commande, envoyez-nous les caractéristiques du portail sur WhatsApp."
       },
       {
         "question": "Faut-il une carte SIM, un routeur ou internet au portail ?",

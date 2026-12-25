@@ -86,7 +86,7 @@
 
 
   <script src="../js/language-selector.js?v=20261109flags1" defer=""></script>
-  <script id="hero-locale-data" type="application/json">{"media":{"replay":"הפעלה מחדש","mute":"השתק את הסרטון","unmute":"הפעל קול בסרטון","pause":"השהיית הסרטון","play":"הפעלת הסרטון"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
+  <script id="hero-locale-data" type="application/json">{"media":{"replay":"הפעלת הסרטון מחדש","mute":"השתקת הסרטון","unmute":"הפעלת הקול בסרטון","pause":"השהיית הסרטון","play":"הפעלת הסרטון"}}</script><script src="../js/main.js?v=20261007b" defer=""></script>
   <!-- Contact avatar sizing and phone affordances keep their existing cascade. -->
   <style>
     .contact-info__avatar {
@@ -351,7 +351,7 @@
           "name": "האם WIFIGATE דורשת מנוי חודשי?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "לא. משלמים פעם אחת עבור התקן WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים. מסלולי WIFIGATE For Business הם החריג היחיד ומחייבים מנוי."
+            "text": "לא. משלמים פעם אחת עבור בקר WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים. מסלולי WIFIGATE For Business הם החריג היחיד ומחייבים מנוי."
           }
         },
         {
@@ -410,7 +410,7 @@
         <span class="site-cart__count" aria-hidden="true" hidden=""></span>
       </button>
       <div class="language-selector">
-        <button type="button" class="language-selector__button" id="language-button" aria-label="בחר שפה" aria-controls="language-dropdown" aria-haspopup="true" aria-expanded="false">
+        <button type="button" class="language-selector__button" id="language-button" aria-label="בחירת שפה" aria-controls="language-dropdown" aria-haspopup="true" aria-expanded="false">
           <span class="language-selector__flag" id="selected-flag"><img src="../assets/img/flags/flag-il.svg" alt="IL" width="50" height="33"></span>
           <span class="language-selector__selected">עברית</span>
           <span class="language-selector__arrow" aria-hidden="true">▾</span>
@@ -478,14 +478,14 @@
           <svg class="hero__media-control-icon hero__media-control-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"></path></svg>
         </button>
-        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="הפעל קול בסרטון" title="הפעל קול בסרטון" aria-pressed="false" data-muted="true" hidden="">
+        <button id="hero-mute-toggle" class="hero__media-control hero__media-control--mute" type="button" aria-label="הפעלת הקול בסרטון" title="הפעלת הקול בסרטון" aria-pressed="false" data-muted="true" hidden="">
           <svg class="hero__media-control-icon hero__media-control-icon--muted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="m17 9 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           <svg class="hero__media-control-icon hero__media-control-icon--unmuted" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4.12v15.76a1 1 0 0 1-1.68.73l-4.04-3.61H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.28l4.04-3.61A1 1 0 0 1 14 4.12Z" fill="currentColor"></path><path d="M17 9.5a4.5 4.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.75 7a8 8 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
-        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="הפעלה מחדש" title="הפעלה מחדש">
+        <button id="hero-replay" class="hero__replay btn btn--ghost" type="button" aria-label="הפעלת הסרטון מחדש" title="הפעלת הסרטון מחדש">
           <svg class="hero__replay-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="white" fill-opacity=".24"></circle><path d="M9.5 6.9 17.4 12l-7.9 5.1V6.9Z" fill="white"></path></svg>
           <svg class="hero__replay-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect><rect x="14" y="6" width="3" height="12" rx=".5" fill="currentColor"></rect></svg>
-          <span>הפעלה מחדש</span>
+          <span>הפעלת הסרטון מחדש</span>
         </button>
       <span class="media-watermark" data-media-watermark="" aria-hidden="true"></span></div>
       <!-- Hero content exposes the platform promise and real in-page destinations. -->
@@ -570,7 +570,7 @@
               <img src="../assets/wifigate_features/security_privacy.svg?v=20260707ab" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.securityPrivacy.title" dir="rtl">אבטחה ופרטיות</h3>
-            <p class="feature-card__text" data-i18n="features.items.securityPrivacy.text" dir="rtl">התקשורת עם ההתקן והנתונים השמורים מוצפנים, כך שהגישה לנכס שלכם והמידע עליה נשארים פרטיים.‏</p>
+            <p class="feature-card__text" data-i18n="features.items.securityPrivacy.text" dir="rtl">התקשורת עם הבקר והנתונים השמורים מוצפנים, כך שהגישה לנכס שלכם והמידע עליה נשארים פרטיים.‏</p>
           <a class="feature-card__more" href="/he/security-privacy/" aria-label="אבטחה ופרטיות"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
 
           <article class="feature-card feature-card--no-subscription-fees js-reveal">
@@ -578,7 +578,7 @@
               <img src="../assets/wifigate_features/no_subscription_fees.svg?v=20260707af" alt="" class="feature-card__image" loading="lazy">
             </figure>
             <h3 class="feature-card__title" data-i18n="features.items.noSubscriptionFees.title" dir="rtl">ללא דמי מנוי</h3>
-            <p class="feature-card__text" data-i18n="features.items.noSubscriptionFees.text" dir="rtl">משלמים פעם אחת עבור התקן WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים.‏</p>
+            <p class="feature-card__text" data-i18n="features.items.noSubscriptionFees.text" dir="rtl">משלמים פעם אחת עבור בקר WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים.‏</p>
             <p class="feature-card__note" id="subscription-note" dir="rtl">* למעט מסלולי WIFIGATE For Business.‏</p>
           <a class="feature-card__more" href="/he/no-subscription-fees/" aria-label="ללא דמי מנוי"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h17"></path><path d="m14.5 2.5 5.5 5.5-5.5 5.5"></path></svg></a></article>
         </div>
@@ -597,7 +597,7 @@
         <header class="section__header js-reveal">
           <p class="section__eyebrow" dir="rtl">מתאימה לכל כניסה</p>
           <h2 id="where-title" class="section__title" data-i18n="action.title" dir="rtl">מערכת אחת.‏<br>לכל נקודת כניסה.‏</h2>
-          <p id="where-subtitle" class="section__subtitle" dir="rtl">WIFIGATE מתאימה למגוון רחב של מקומות ושימושים</p>
+          <p id="where-subtitle" class="section__subtitle" dir="rtl">WIFIGATE מתאימה למגוון רחב של מקומות ושימושים.‏</p>
         </header>
         <div class="where-showcase js-reveal">
           <div class="where-grid">
@@ -677,7 +677,7 @@
             </article>
             <article class="tutorial-card">
               <span class="tutorial-card__number" aria-hidden="true">03</span>
-              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="rtl">צפייה ביומן הכניסות</h3>
+              <h3 class="tutorial-card__title" data-i18n="tutorials.items.viewAccessLog" dir="rtl">צפייה בהיסטוריית הכניסות</h3>
               <p class="tutorial-card__status" data-i18n="tutorials.status" dir="rtl">בקרוב</p>
             </article>
             <article class="tutorial-card">
@@ -726,7 +726,7 @@
           </details>
           <details class="seo-faq__item">
             <summary dir="rtl">האם WIFIGATE דורשת מנוי חודשי?‏</summary>
-            <div class="seo-faq__answer"><p dir="rtl">לא. משלמים פעם אחת עבור התקן WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים. מסלולי WIFIGATE For Business הם החריג היחיד ומחייבים מנוי.‏</p></div>
+            <div class="seo-faq__answer"><p dir="rtl">לא. משלמים פעם אחת עבור בקר WIFIGATE, ללא מנוי חודשי, חידושים תקופתיים או דמי פלטפורמה שוטפים. מסלולי WIFIGATE For Business הם החריג היחיד ומחייבים מנוי.‏</p></div>
           </details>
           <details class="seo-faq__item">
             <summary dir="rtl">האם WIFIGATE יכולה לספק גישת אורח זמנית?‏</summary>
@@ -777,7 +777,7 @@
       </div>
     </section><section id="system-overview" class="product-overview">
       <div class="container">
-        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="סקירת מערכת WIFIGATE: המכשיר, האפליקציה לנייד ולוח הבקרה עם מחברי ההברגה, USB Type-C וכניסת 12-24V, Wi-Fi 6, Bluetooth LE ומקלט 433.92MHz, לצד יכולות הפלטפורמה - הזמנות אורח ללא הגבלה, API אוטומטי להזמנות אורח, ללא SIM או ראוטר, יציבות, הזמנת אורח מהירה, היסטוריית פתיחות, פתיחה אוטומטית, עד 50 אירועים, לימוד שלט דיגיטלי, אבטחה ופרטיות, וללא דמי מנוי." width="1448" height="1086" loading="lazy" decoding="async"></figure>
+        <figure class="product-overview__figure"><img class="product-overview__image" src="../assets/img/wifigate-system-overview.webp" alt="סקירת מערכת WIFIGATE: המכשיר, האפליקציה לנייד והכרטיס האלקטרוני עם מחברי ההברגה, USB Type-C וכניסת 12-24V, Wi-Fi 6, Bluetooth LE ומקלט 433.92MHz, לצד יכולות הפלטפורמה - הזמנות אורח ללא הגבלה, API אוטומטי להזמנות אורח, ללא SIM או ראוטר, יציבות, הזמנת אורח מהירה, היסטוריית פתיחות, פתיחה אוטומטית, עד 50 אירועים, לימוד שלט דיגיטלי, אבטחה ופרטיות, וללא דמי מנוי." width="1448" height="1086" loading="lazy" decoding="async"></figure>
       </div>
     </section><section id="contact" class="section section--alt" data-nav-target="get-in-touch" aria-labelledby="contact-title" aria-describedby="contact-description">
       <div id="get-in-touch" class="container">

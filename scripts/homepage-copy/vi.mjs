@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Bảo mật và quyền riêng tư",
-        text: "Kết nối với thiết bị và dữ liệu lưu trữ đều được mã hóa, nên việc ra vào tại địa điểm của bạn và mọi thông tin liên quan luôn được giữ riêng tư.",
+        text: "Kết nối với bộ điều khiển và dữ liệu lưu trữ đều được mã hóa, nên việc ra vào tại địa điểm của bạn và mọi thông tin liên quan luôn được giữ riêng tư.",
       },
       {
         title: "Không mất phí thuê bao",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Phù hợp với mọi lối vào",
     titleLines: ["Một hệ thống.", "Cho mọi lối vào."],
-    subtitle: "WIFIGATE phù hợp với nhiều địa điểm và nhu cầu sử dụng khác nhau",
+    subtitle: "WIFIGATE phù hợp với nhiều địa điểm và nhu cầu sử dụng khác nhau.",
     imageAlt: "Ứng dụng WIFIGATE trên điện thoại, với cổng nhà, nơi làm việc và quyền ra vào có thời hạn cho khách",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Bắt đầu sử dụng",
       "Kết nối bằng mã QR",
-      "Xem nhật ký ra vào",
+      "Xem lịch sử ra vào",
       "Mở cổng hoặc cửa",
       "Học lệnh remote RF",
       "Cài đặt chế độ ra vào",

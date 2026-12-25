@@ -69,7 +69,7 @@ export default {
     },
     "hierarchy": {
       "eyebrow": "Esimerkki organisaatioista ja järjestelmistä",
-      "subtitle": "Tältä voi näyttää isännöintiyrityksen tili, kun rakennuksia ja pysäköintipuomeja on kahdessa kaupungissa:\nKumpikin kaupunki on organisaatio, jolla on omat ylläpitäjänsä.",
+      "subtitle": "Tältä voi näyttää isännöintiyrityksen tili, kun rakennuksia ja pysäköintipuomeja on kahdessa kaupungissa.\nKumpikin kaupunki on organisaatio, jolla on omat ylläpitäjänsä.",
       "account": {
         "name": "Sinun tilisi",
         "product": "WIFIGATE Manager",
@@ -139,7 +139,7 @@ export default {
       "b2t": "Muuttiko asukas pois? Poista hänen kulkuoikeutensa",
       "b2x": "Lisää ja poista asukkaita, palveluntuottajia ja huoltohenkilöitä sekunneissa, ilman että koko rakennuksen koodia tarvitsee vaihtaa.",
       "b3t": "Tiedät, kuka tuli ja milloin",
-      "b3x": "Täydellinen kulkuhistoria jokaisesta rakennuksesta auttaa selvittämään valituksia ja välikohtauksia.",
+      "b3x": "Kulkuhistoria jokaisesta rakennuksesta auttaa selvittämään valituksia ja välikohtauksia.",
       "b4t": "Taloyhtiön hallitus hoitaa, ohjat pysyvät sinulla",
       "b4x": "Jokaiselle rakennukselle voi nimetä omat ylläpitäjät, esimerkiksi taloyhtiön hallituksen. He näkevät vain oman rakennuksensa, eivät laskutustietoja.",
       "b5t": "Toimii myös ilman nettiä",
@@ -163,7 +163,7 @@ export default {
       "q7": "Mitä taloyhtiön hallitus näkee?",
       "a7": "Organisaation ylläpitäjät hallitsevat vain oman organisaationsa järjestelmiä.\n\nHe eivät näe muita organisaatioita, yksityisiä järjestelmiäsi eivätkä laskutustietoja.",
       "q8": "Mitä tapahtuu, kun sisäänkäynnillä ei ole nettiä?",
-      "a8": "Avaaminen puhelimella sisäänkäynnin luona toimii Bluetooth-yhteydellä, eikä se riipu netistä, palvelusta tai kuukausitilauksesta.",
+      "a8": "Avaaminen puhelimella sisäänkäynnin luona toimii Bluetooth-yhteydellä, eikä se riipu netistä, pilvipalvelusta tai kuukausitilauksesta.",
       "q9": "Ovatko komennot suojattuja?",
       "a9": "Tiedot ja komennot kulkevat salatuissa yhteyksissä hallintapaneelin, palvelintemme ja ohjaimen välillä. Hallintapaneeliin kirjaudutaan Google- tai Apple-tilillä sekä vahvistuskoodilla.",
       "q10": "Miten kuukausiveloitus lasketaan?",

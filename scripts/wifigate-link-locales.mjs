@@ -26,8 +26,8 @@ export const wifigateLinkLocales = {
     statusOpening: "אנחנו מנסים לפתוח את ההזמנה שלכם מתוך האפליקציה.",
     statusMissing: "בקישור ההזמנה הזה חסרים פרטי הגישה. בקשו מהשולח לשתף אותו שוב.",
     statusFallback: "אם WIFIGATE לא נפתחה אוטומטית, השתמשו בכפתור למטה.",
-    openButton: "פתח ב-WIFIGATE",
-    copyButton: "העתק קישור לאפליקציה",
+    openButton: "פתיחה ב-WIFIGATE",
+    copyButton: "העתקת הקישור לאפליקציה",
     copiedButton: "קישור האפליקציה הועתק",
     copyError: "לא הצלחנו להעתיק את הקישור. נסו שוב."
   },

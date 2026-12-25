@@ -1,6 +1,6 @@
-// scripts/niche-pages/tr.mjs
-// Turkish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/tr.mjs
+// Turkish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kapılar ve Otoparklar İçin Akıllı Geçiş Kontrolü",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Bağlantı elden ele dolaşmaz.",
-          "text": "Özel misafir davetinde giriş yetkisi şifrelidir. Bu yetkiyi kodu eline geçiren herkes değil, yalnızca davet ettiğiniz misafirin telefonu kullanabilir.",
+          "title": "Yetki elden ele dolaşmaz.",
+          "text": "Özel misafir davetinde giriş yetkisi şifrelidir. Bu yetkiyi bağlantıyı alan herkes değil, yalnızca davet ettiğiniz misafirin telefonu kullanabilir.",
           "tags": [
             "Şifreli",
             "Kişiye özel"
@@ -170,7 +170,7 @@ export default {
           "text": "Kepengin yanındayken, bütün alanı görerek telefonunuzdan açıp kapatırsınız."
         }
       ],
-      "paragraph": "İş yeri ve mağaza kepenkleri bazen kumandayla, anahtarla, dışarıdaki anahtarlı bir kutuyla ya da iş yerinin dışındaki düğmelerle çalıştırılır. Bunlar kaybolabilir, işten ayrılan çalışanlarda kalabilir, çoğaltılabilir veya herkesin ulaşabildiği korunmasız bir giriş noktasına dönüşebilir. Ayrıca anahtarla açıp kapatırken düğmenin dibinde durmanız ve anahtarı elinizde tutmanız gerekir; bu sırada kepengin çevresini rahatça göremediğiniz de olur. WIFIGATE kontrolü uygulamaya taşır ve geçiş kontrolünü içeride, daha korunaklı bir yere almanızı sağlar. Böylece kepengi daha rahat açıp kapatır, çalışan ve tedarikçi yetkilerini yönetir; anahtarlara, kumandalara ve korunmasız giriş noktalarına daha az bağımlı olursunuz.",
+      "paragraph": "İş yeri ve mağaza kepenkleri bazen kumandayla, anahtarla, iş yerinin dışındaki anahtarlı bir şalter kutusuyla ya da dışarıdaki düğmelerle çalıştırılır. Bunlar kaybolabilir, işten ayrılan çalışanlarda kalabilir, çoğaltılabilir veya herkesin ulaşabildiği korunmasız bir giriş noktasına dönüşebilir. Ayrıca anahtarla açıp kapatırken düğmenin dibinde durmanız ve anahtarı elinizde tutmanız gerekir; bu sırada kepengin çevresini rahatça göremediğiniz de olur. WIFIGATE kontrolü uygulamaya taşır ve geçiş kontrolünü içeride, daha korunaklı bir yere almanızı sağlar. Böylece kepengi daha rahat açıp kapatır, çalışan ve tedarikçi yetkilerini yönetir; anahtarlara, kumandalara ve korunmasız giriş noktalarına daha az bağımlı olursunuz.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Elektrikli kepengi olan her iş yeri için.",
-          "text": "Elden ele dolaşan anahtar ve kumandaları azaltmak istediğiniz her yerde. Yalnızca monofaze kepenkler için uygundur.",
+          "text": "Elden ele dolaşan anahtar ve kumandaları azaltmak istediğiniz her yerde. WIFIGATE yalnızca monofaze motorlu kepenkler için uygundur.",
           "tags": [
             "Mağazalar",
             "Depolar",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Kepengi kimin ne zaman açtığını görebilir miyim?",
-          "answer": "Evet. İşlem geçmişinde kepengi kimin ne zaman çalıştırdığını görürsünüz."
+          "answer": "Evet. Giriş geçmişi açık olduğunda kepengi kimin ne zaman çalıştırdığını görürsünüz."
         },
         {
           "question": "Kepengi veya motoru değiştirmem gerekir mi?",
@@ -318,7 +318,7 @@ export default {
           "text": "Cihaz için bir kez ödersiniz; aylık abonelik veya tekrarlanan ödeme yoktur."
         }
       ],
-      "paragraph": "Elektrikli bahçe kapılarını ve otopark bariyerlerini sakinler, çalışanlar, misafirler ve tedarikçiler kullanır. Ancak kumandalarla, şifrelerle ve kapıyı açmanız için gelen telefonlarla uğraşmak kısa sürede yorucu hâle gelir. WIFIGATE ile kapıyı telefondan açar, kalıcı veya geçici yetki verir, düzenli kullanıcılar için otomatik açılıştan yararlanır ve ihtiyacınıza göre zamanlanmış görevler tanımlarsınız. Sistem güvenli, şifreli ve gizliliği koruyacak şekilde çalışmak üzere tasarlanmıştır. Aylık abonelik veya otomatik ödeme talimatı gerektirmez; mevcut kumandaları da uygulamayla birlikte kullanmaya devam edebilirsiniz.",
+      "paragraph": "Elektrikli bahçe kapılarını ve otopark bariyerlerini sakinler, çalışanlar, misafirler ve tedarikçiler kullanır. Ancak kumandalarla, şifrelerle ve kapıyı açmanız için gelen telefonlarla uğraşmak kısa sürede yorucu hâle gelir. WIFIGATE ile kapıyı telefondan açar, kalıcı veya geçici yetki verir, düzenli kullanıcılar için otomatik açılıştan yararlanır ve ihtiyacınıza göre zamanlanmış görevler tanımlarsınız. Sistem güvenli, şifreli ve gizliliği koruyacak şekilde çalışmak üzere tasarlanmıştır. Aylık abonelik veya otomatik ödeme talimatı gerektirmez; sistemle uyumlu mevcut kumandaları da uygulamayla birlikte kullanmaya devam edebilirsiniz.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Açılış geçmişi",
+            "heading": "Giriş geçmişi",
             "status": "Bugün",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Açılış geçmişi. Denetim ve şeffaflık.",
+          "title": "Giriş geçmişi. Denetim ve şeffaflık.",
           "text": "Son giriş kayıtlarında kapıyı kimin ne zaman açtığını görürsünüz.",
           "tags": [
             "Geçmiş elinizin altında",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Kapıda WiFi bağlantısı veya SIM kart gerekir mi?",
-          "answer": "Hayır*. Kapının yanındayken telefonunuzdan Bluetooth ile açarsınız, bunun için internet gerekmez.",
+          "answer": "Hayır*. Kapının yanındayken telefonunuzdan Bluetooth ile açarsınız, bunun için internet veya SIM kart gerekmez.",
           "note": "* WIFIGATE Manager kontrol panelinden uzaktan yönetim için kontrol ünitesini WiFi'ye bağlamanız gerekir. Bu durumda bile kapının yanındayken telefonunuzdan yine Bluetooth ile açarsınız."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Zaten diafonum var. Sökmem gerekir mi?",
-          "answer": "WIFIGATE, uyumluluk kontrolünden geçmesi koşuluyla mevcut diafona bağlanabilir. Zil çağrılarını almaya ve ziyaretçilerle konuşmaya devam etmek için diafonu yerinde bırakmanızı öneririz. Girişi telefondan tek dokunuşla açabilirsiniz. Uyumlu girişlerde, eve geldiğinizde otomatik açılması için Auto Open özelliğini de etkinleştirebilirsiniz."
+          "answer": "Hayır. WIFIGATE, uyumluluk kontrolünden geçmesi koşuluyla mevcut diafona bağlanabilir. Zil çağrılarını almaya ve ziyaretçilerle konuşmaya devam etmek için diafonu yerinde bırakmanızı öneririz. Girişi telefondan tek dokunuşla açabilirsiniz. Uyumlu girişlerde, eve geldiğinizde otomatik açılması için Auto Open özelliğini de etkinleştirebilirsiniz."
         },
         {
           "question": "Misafir, davet bağlantısında neler görür?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Misafir daveti ne kadar süre geçerlidir?",
-          "answer": "Kuryeye gönderilen hızlı davet, seçiminize göre 15 dakikadan 24 saate kadar geçerlidir ve kendiliğinden sona erer."
+          "answer": "Normal davette başlangıç ve bitiş zamanını siz seçersiniz. Örneğin kuryeye gönderdiğiniz hızlı davet ise seçiminize göre 15 dakikadan 24 saate kadar geçerlidir. Her iki davet de kendiliğinden sona erer."
         },
         {
           "question": "Apartman yönetimi kimlerin yetkisi olduğunu görebilir mi?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Binaya kimin girdiği görülebilir mi?",
-          "answer": "Evet. Apartman yönetimi veya yönetim şirketi, giriş geçmişinde kimin ne zaman açtığını görür."
+          "answer": "Evet. Giriş geçmişi açık olduğunda apartman yönetimi veya yönetim şirketi kimin ne zaman açtığını görür."
         },
         {
           "question": "Mevcut diafon yerinde kalabilir mi?",
@@ -895,7 +895,7 @@ export default {
         },
         {
           "question": "Otomatik açılış (Auto Open) her sakin için uygun mu?",
-          "answer": "Otomatik açılışı hangi sakinlerin kullanacağına apartman yönetimi, yönetim şirketi veya yöneticiler karar verir. Bu özelliğe sahip olanlar telefonlarını ceplerinden çıkarmadan içeri girer."
+          "answer": "Otomatik açılışı hangi sakinlerin kullanacağına apartman yönetimi, yönetim şirketi veya sistem yöneticileri karar verir. Bu özelliğe sahip olanlar telefonlarını ceplerinden çıkarmadan içeri girer."
         }
       ]
     },
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Operasyon ve denetim için giriş kayıtları",
-          "text": "Her açılış kullanıcının adı, tarih ve saat bilgisiyle birlikte kaydedilir. Böylece bir kata, depoya veya otoparka kimin girdiğini her an kontrol edebilirsiniz."
+          "title": "Operasyon ve denetim için giriş geçmişi",
+          "text": "Geçmiş kaydı açık olduğunda her açılış kullanıcının adı, tarih ve saat bilgisiyle birlikte kaydedilir. Böylece bir kata, depoya veya otoparka kimin girdiğini her an kontrol edebilirsiniz."
         }
       ],
       "paragraph": "Ofis binalarında çalışanların, ziyaretçilerin, tedarikçilerin ve operasyon ekiplerinin rahatça girebilmesi gerekir; üstelik resepsiyona yük bindirmeden, anahtar ve kartları elle takip etmeden. WIFIGATE ile çalışanlara kalıcı, ziyaretçilere geçici yetki verir, girişi telefondan kontrol eder ve tüm girişleri modern, temiz ve düzenli bir iş ortamına yakışır şekilde yönetirsiniz.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Girişlerin kaydı tutulur mu?",
-          "answer": "Evet. Her açılış kullanıcının adı, tarih ve saat bilgisiyle birlikte kaydedilir. Böylece denetim ve operasyon amacıyla kimin ne zaman girdiğini istediğiniz zaman kontrol edebilirsiniz."
+          "answer": "Evet, geçmiş kaydı açıksa (varsayılan olarak açıktır). Her açılış kullanıcının adı, tarih ve saat bilgisiyle birlikte kaydedilir. Böylece denetim ve operasyon amacıyla kimin ne zaman girdiğini istediğiniz zaman kontrol edebilirsiniz."
         },
         {
           "question": "Telefonla giriş, karttan veya şifreden daha mı güvenli?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Manyetik kilit ile kapı kasasındaki elektrikli kilit karşılığı arasındaki fark nedir?",
-          "answer": "Manyetik kilit, kapıyı manyetik kuvvetle kapalı tutar. Electric Strike olarak da bilinen elektrikli kilit karşılığı ise kasadaki mandalı serbest bırakır; böylece kilidin dili yuvasından çıkar ve kapı açılır."
+          "answer": "Manyetik kilit, kapıyı manyetik kuvvetle kapalı tutar. Electric Strike olarak da bilinen elektrikli kilit karşılığı ise kapı kasasına takılır ve kilidin dilini serbest bırakarak kapının açılmasını sağlar."
         },
         {
           "question": "Giriş kapısının kontrol ünitesine kaç çalışan eklenebilir?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Evet. Özel davette giriş yetkisi, davet ettiğiniz kişinin telefon numarasına tanımlanır."
         },
         {
-          "question": "İş yerimin kapısı için açılış geçmişi tutulabilir mi?",
-          "answer": "Evet. Açılış geçmişi kaydının açık mı kapalı mı olacağına sistem yöneticisi karar verir."
+          "question": "İş yerimin kapısı için giriş geçmişi tutulabilir mi?",
+          "answer": "Evet. Giriş geçmişi kaydının açık mı kapalı mı olacağına sistem yöneticisi karar verir."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Kimin ne zaman girdiğini bilin",
-          "text": "Gün içinde yoğunluk değişirken giriş kayıtları, girişi kimin ne zaman açtığını gösterir."
+          "text": "Yoğunluk gün içinde değişir, giriş geçmişi ise girişi kimin ne zaman açtığını gösterir."
         }
       ],
       "paragraph": "Spor tesisleri, padel kortları, tenis kortları, spor salonları ve antrenman merkezleri; üyelerin, antrenörlerin, ekiplerin ve misafirlerin girişini yönetmek zorundadır. WIFIGATE ile telefondan geçici veya kalıcı yetki verir, ortak anahtar ya da şifreye bağımlılığı azaltır ve kullanıcıların giriş deneyimini iyileştirirsiniz. Bu, özellikle yoğunluğun gün içinde değiştiği tesislerde fark yaratır.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Misafir davetleri",
             "Yetkiler",
-            "Zamanlanmış görevler"
+            "Yol tarifi"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Her açılış kullanıcının adı ve saat bilgisiyle birlikte kaydedilir. Böylece bir ziyaretle ilgili her sorunun yanıtını giriş geçmişinde bulursunuz."
         }
       ],
-      "paragraph": "Kiralık depolarda ve dolap odalarında genellikle ortak şifreler, tuş takımları ve fiziksel anahtarlar kullanılır. Bunlar kopyalanır, elden ele geçer ve nadiren değiştirilir. WIFIGATE girişi telefona taşır: her kiracı, tesis kapısı ve bina girişi için kişisel bir yetki alır. Kurulumun yapıldığı yerlerde bu yetki, elektrikli kilitli depo bölmesini veya dolabı da kapsar. Kiralama sona erdiğinde yetkiyi uygulamadan kaldırırsınız. Telefon, tesisteki cihazla doğrudan iletişim kurar; kapıda SIM kart veya internet bağlantısı gerekmez, normal kullanım için aylık abonelik de yoktur.",
+      "paragraph": "Kiralık depolarda ve dolap odalarında genellikle ortak şifreler, tuş takımları ve fiziksel anahtarlar kullanılır. Bunlar kopyalanır, elden ele geçer ve nadiren değiştirilir. WIFIGATE girişi telefona taşır: her kiracı, tesis kapısı ve bina girişi için kişisel bir yetki alır. Kurulumun yapıldığı yerlerde bu yetki, elektrikli kilitli depo bölmesini veya dolabı da kapsar. Kiralama sona erdiğinde yetkiyi uygulamadan kaldırırsınız. Telefon, tesisteki kontrol ünitesiyle doğrudan iletişim kurar; kapıda SIM kart veya internet bağlantısı gerekmez, normal kullanım için aylık abonelik de yoktur.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "SIM karta gerek yok. Kapıda internete de.",
-          "text": "Telefon, tesisteki cihazla doğrudan iletişim kurar ve normal kullanım için aylık abonelik yoktur*.",
+          "text": "Telefon, tesisteki kontrol ünitesiyle doğrudan iletişim kurar ve normal kullanım için aylık abonelik yoktur*.",
           "tags": [
             "Doğrudan bağlantı",
             "Aylık abonelik yok"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Depoya kimin ne zaman girdiğini nasıl öğrenirim?",
-          "answer": "Uygulamadaki giriş geçmişinden. Reddedilen denemeler dâhil her açılış, kullanıcının adı ve saat bilgisiyle birlikte kaydedilir. Sistem yöneticileri son 1.000 kaydı Excel'de açılan bir CSV dosyasına aktarabilir. Geçmiş kaydı varsayılan olarak açıktır, yönetici tesisin kurallarına göre bunu kapatabilir."
+          "answer": "Uygulamadaki giriş geçmişinden. Her açılış, kullanıcının adı ve saat bilgisiyle birlikte kaydedilir. Reddedilen denemeler de kaydedilir ve sistem yöneticileri son 1.000 kaydı Excel'de açılan bir CSV dosyasına aktarabilir. Geçmiş kaydı varsayılan olarak açıktır, yönetici tesisin kurallarına göre bunu kapatabilir."
         },
         {
           "question": "Depolar için akıllı geçiş kontrolü aylık abonelik gerektirir mi?",

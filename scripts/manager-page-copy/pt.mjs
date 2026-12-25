@@ -69,7 +69,7 @@ export default {
     },
     "hierarchy": {
       "eyebrow": "Exemplo de organizações e sistemas",
-      "subtitle": "Eis como pode ser a conta de uma empresa de gestão com edifícios e barreiras de estacionamento em duas cidades:\nCada cidade é uma organização com os seus próprios administradores.",
+      "subtitle": "Eis como pode ser a conta de uma empresa de gestão com edifícios e barreiras de estacionamento em duas cidades.\nCada cidade é uma organização com os seus próprios administradores.",
       "account": {
         "name": "A sua conta",
         "product": "WIFIGATE Manager",
@@ -139,7 +139,7 @@ export default {
       "b2t": "Um morador saiu? Retire-lhe a permissão",
       "b2x": "Adicione e remova moradores, fornecedores e prestadores de serviços em segundos, sem ter de mudar o código para todo o edifício.",
       "b3t": "Saiba quem entrou e quando",
-      "b3x": "Um histórico de acessos completo para cada edifício, útil para esclarecer queixas e incidentes.",
+      "b3x": "Um histórico de acessos para cada edifício, útil para esclarecer queixas e incidentes.",
       "b4t": "O condomínio gere, o controlo é seu",
       "b4x": "Pode nomear administradores próprios para cada edifício, por exemplo a administração do condomínio. Estes só veem o respetivo edifício, e não os dados de faturação.",
       "b5t": "Funciona mesmo sem internet",
@@ -163,7 +163,7 @@ export default {
       "q7": "O que vê a administração do condomínio?",
       "a7": "Os administradores de uma organização gerem apenas os sistemas dessa organização.\n\nNão veem as outras organizações, os sistemas privados da sua conta nem os dados de faturação.",
       "q8": "O que acontece quando não há internet na entrada?",
-      "a8": "A abertura com o telemóvel junto à entrada funciona por Bluetooth e não depende da internet, do serviço nem da subscrição.",
+      "a8": "A abertura com o telemóvel junto à entrada funciona por Bluetooth e não depende da internet, do serviço na nuvem nem da subscrição.",
       "q9": "As instruções enviadas são seguras?",
       "a9": "Os dados e as instruções circulam em ligações encriptadas entre o painel de controlo, os nossos servidores e o controlador. O início de sessão no painel faz-se com Google ou Apple e com um código de verificação adicional.",
       "q10": "Como é calculada a cobrança mensal?",

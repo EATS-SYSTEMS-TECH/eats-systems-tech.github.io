@@ -4,7 +4,7 @@
       ["How does my phone connect to the controller without internet?","When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, cellular network, or router."],
       ["Do my guests need internet to get in?","Only to receive the invitation link and sign in to the app. At the gate, their phone connects directly to the controller and opens the entrance without internet."],
       ["So when do I need Wi-Fi?","Only on the WIFIGATE Manager plan, which lets you open the entrance remotely and manage users and history from any browser. On this plan, the controller connects to a 2.4GHz Wi-Fi network. Even then, opening from your phone near the entrance works without internet."],
-      ["Is there a monthly connectivity bill?","No. There's no SIM card or data plan at the entrance, so there's no monthly connectivity bill.","* Except WIFIGATE For Business plans, if you need one."]
+      ["Is there a monthly connectivity bill?","No. There's no SIM card or data plan at the entrance, so there's no monthly connectivity bill.","* Except WIFIGATE For Business plans, if they need a data connection."]
     ],
     "stability": [
       ["What if my phone battery dies?","You can get in with an RF remote paired to the controller."],
@@ -13,7 +13,7 @@
     ],
     "quick-guest-invite": [
       ["How do I send an invitation?","In the app, swipe the gate to the right to open Quick Access. The invitation is sent as a link, for example on WhatsApp, and reaches your guest within seconds."],
-      ["Does my guest need to install the app?","Yes. To keep access safe and use a secure, encrypted protocol, guests install WIFIGATE and sign in with a Google or Apple account and their phone number. When they get to the gate, they open the entrance from their phone."],
+      ["Does my guest need to install the app?","Yes. To keep access secure and communication protected and encrypted, guests install WIFIGATE and sign in with a Google or Apple account and their phone number. When they get to the gate, they open the entrance from their phone."],
       ["How long is an invitation valid?","For a regular invitation, you choose when it starts and when it ends. A quick invitation, for example for a courier, starts immediately and is valid for 15 minutes to 24 hours."],
       ["Who can send invitations?","Admins, and users the admin has allowed to invite guests."],
       ["Can I revoke invitations?","Yes. Any user can revoke all the invitations they've sent at once, and the admin can revoke any user's invitations."]
@@ -40,9 +40,9 @@
       ["Who can create events?","Admins, from the app."]
     ],
     "rf-remote-pairing": [
-      ["How do I pair a remote?","The admin opens a 60-second pairing window in the app and presses the button on the remote. The remote is saved on the controller, and from that moment it opens the entrance."],
+      ["How do I pair a remote?","The admin opens a 60-second pairing window in the app and presses the button on the remote near the controller. The remote is saved on the controller, and from that moment it opens the entrance."],
       ["How many remotes can I pair?","One remote. Pairing a new remote replaces the saved one."],
-      ["Which remotes are compatible?","Remotes that operate at 433.92MHz."],
+      ["Which remotes are compatible?","Fixed-code remotes that operate at 433.92MHz. Rolling code remotes aren't supported."],
       ["What if the remote is lost?","The admin deletes the saved remote in the app, and the old remote stops opening the entrance."]
     ],
     "security-privacy": [
@@ -62,7 +62,7 @@
       ["¿Cómo se conecta mi teléfono al controlador sin internet?","Cuando estás cerca de la entrada, tu teléfono se conecta directamente al controlador por Bluetooth. La conexión no pasa por un servidor, una red móvil ni un router."],
       ["¿Mis invitados necesitan internet para entrar?","Solo para recibir el enlace de invitación e iniciar sesión en la aplicación. La entrada la abren junto al portón, en conexión directa con el controlador y sin internet."],
       ["Entonces, ¿cuándo hace falta WiFi?","Solo con el plan WIFIGATE Manager, que permite abrir a distancia, gestionar usuarios y ver el historial desde cualquier navegador. Con este plan, el controlador se conecta a una red WiFi de 2.4 GHz. Aun así, la apertura con el teléfono junto a la entrada funciona sin internet."],
-      ["¿Hay una factura mensual por la conexión?","No. En la entrada no hay tarjeta SIM ni plan de datos, así que no hay ninguna factura mensual por la conexión.","* Excepto los planes de WIFIGATE For Business, si los necesitas."]
+      ["¿Hay una factura mensual por la conexión?","No. En la entrada no hay tarjeta SIM ni plan de datos, así que no hay ninguna factura mensual por la conexión.","* Excepto los planes de WIFIGATE For Business, si necesitan conexión de datos."]
     ],
     "stability": [
       ["¿Qué pasa si el teléfono se queda sin batería?","Puedes entrar con un control remoto RF programado en el controlador."],
@@ -71,7 +71,7 @@
     ],
     "quick-guest-invite": [
       ["¿Cómo envío una invitación?","En la aplicación, desliza el portón hacia la derecha para abrir Quick Access. La invitación se envía como enlace, por ejemplo por WhatsApp, y le llega al invitado en segundos."],
-      ["¿El invitado tiene que instalar la aplicación?","Sí. Para garantizar la seguridad y usar un protocolo protegido y cifrado, el invitado instala WIFIGATE e inicia sesión con su cuenta de Google o Apple y su número de teléfono. Al llegar al portón, abre la entrada desde el teléfono."],
+      ["¿El invitado tiene que instalar la aplicación?","Sí. Para mantener la seguridad y una comunicación protegida y cifrada, el invitado instala WIFIGATE e inicia sesión con su cuenta de Google o Apple y su número de teléfono. Al llegar al portón, abre la entrada desde el teléfono."],
       ["¿Por cuánto tiempo es válida la invitación?","En una invitación normal, eliges cuándo empieza y cuándo termina. Una invitación rápida, por ejemplo para un repartidor, empieza de inmediato y es válida entre 15 minutos y 24 horas."],
       ["¿Quién puede enviar invitaciones?","Los administradores y los usuarios a los que el administrador les haya dado permiso para invitar."],
       ["¿Se pueden anular las invitaciones?","Sí. Cualquier usuario puede anular de una vez todas las invitaciones que envió, y el administrador puede anular las de cualquier usuario."]
@@ -98,9 +98,9 @@
       ["¿Quién puede crear eventos?","Los administradores, desde la aplicación."]
     ],
     "rf-remote-pairing": [
-      ["¿Cómo se programa un control remoto?","El administrador inicia la programación en la aplicación y tiene 60 segundos para pulsar el botón del control remoto. El control queda guardado en el controlador y, desde ese momento, abre la entrada."],
+      ["¿Cómo se programa un control remoto?","El administrador inicia la programación en la aplicación y tiene 60 segundos para pulsar el botón del control remoto, cerca del controlador. El control queda guardado en el controlador y, desde ese momento, abre la entrada."],
       ["¿Cuántos controles remotos puedo programar?","Uno. Al programar un control remoto nuevo, se reemplaza el que estaba guardado."],
-      ["¿Qué controles remotos son compatibles?","Los que funcionan en la frecuencia de 433.92MHz."],
+      ["¿Qué controles remotos son compatibles?","Los controles remotos de código fijo que funcionan en la frecuencia de 433.92MHz. Los de código variable (rolling code) no son compatibles."],
       ["¿Qué hago si se pierde el control remoto?","El administrador elimina el control remoto guardado desde la aplicación, y el control antiguo deja de abrir la entrada."]
     ],
     "security-privacy": [
@@ -120,7 +120,7 @@
       ["Comment mon téléphone se connecte-t-il au contrôleur sans internet ?","Près de l’entrée, votre téléphone se connecte directement au contrôleur en Bluetooth. La connexion ne passe ni par un serveur, ni par le réseau mobile, ni par un routeur."],
       ["Mes invités ont-ils besoin d’internet pour entrer ?","Seulement pour recevoir le lien d’invitation et se connecter à l’application. L’entrée elle-même, ils l’ouvrent sur place, près du portail : leur téléphone communique directement avec le contrôleur, sans internet."],
       ["Quand le Wi-Fi est-il malgré tout nécessaire ?","Uniquement avec l’offre WIFIGATE Manager, qui permet d’ouvrir à distance et de gérer les utilisateurs et l’historique depuis n’importe quel navigateur. Avec cette offre, le contrôleur se connecte à un réseau Wi-Fi 2,4 GHz. Même dans ce cas, l’ouverture depuis le téléphone, près de l’entrée, fonctionne sans internet."],
-      ["Y a-t-il une facture mensuelle pour la connexion ?","Non. Il n’y a ni carte SIM ni forfait internet à l’entrée, donc aucune facture mensuelle pour la connexion.","* Sauf les offres WIFIGATE For Business, si vous en avez besoin."]
+      ["Y a-t-il une facture mensuelle pour la connexion ?","Non. Il n’y a ni carte SIM ni forfait internet à l’entrée, donc aucune facture mensuelle pour la connexion.","* Sauf avec les offres WIFIGATE For Business, si elles nécessitent une connexion."]
     ],
     "stability": [
       ["Que se passe-t-il si la batterie de mon téléphone est vide ?","Vous pouvez entrer avec une télécommande RF enregistrée dans le contrôleur."],
@@ -129,7 +129,7 @@
     ],
     "quick-guest-invite": [
       ["Comment envoyer une invitation ?","Dans l’application, faites glisser le portail vers la droite pour ouvrir Quick Access. L’invitation part sous forme de lien, par exemple sur WhatsApp, et votre invité la reçoit en quelques secondes."],
-      ["Mon invité doit-il installer l’application ?","Oui. Pour garantir la sécurité, avec un protocole protégé et chiffré, l’invité installe WIFIGATE et se connecte avec un compte Google ou Apple et son numéro de téléphone. Une fois devant le portail, il ouvre l’entrée depuis son téléphone."],
+      ["Mon invité doit-il installer l’application ?","Oui. Pour garantir la sécurité et des échanges protégés et chiffrés, l’invité installe WIFIGATE et se connecte avec un compte Google ou Apple et son numéro de téléphone. Une fois devant le portail, il ouvre l’entrée depuis son téléphone."],
       ["Combien de temps une invitation est-elle valable ?","Pour une invitation classique, vous choisissez quand elle commence et quand elle prend fin. Une invitation rapide, pour un livreur par exemple, commence immédiatement et reste valable de 15 minutes à 24 heures."],
       ["Qui peut envoyer des invitations ?","Les administrateurs, et les utilisateurs que l’administrateur a autorisés à inviter d’autres personnes."],
       ["Peut-on annuler des invitations ?","Oui. Chaque utilisateur peut annuler en une fois toutes les invitations qu’il a envoyées, et l’administrateur peut annuler celles de n’importe quel utilisateur."]
@@ -156,9 +156,9 @@
       ["Qui peut créer des événements ?","Les administrateurs, depuis l’application."]
     ],
     "rf-remote-pairing": [
-      ["Comment enregistrer une télécommande ?","L’administrateur lance dans l’application un apprentissage de 60 secondes et appuie sur le bouton de la télécommande. Celle-ci est enregistrée dans le contrôleur et permet dès lors d’ouvrir l’entrée."],
+      ["Comment enregistrer une télécommande ?","L’administrateur lance dans l’application un apprentissage de 60 secondes et appuie sur le bouton de la télécommande, près du contrôleur. Celle-ci est enregistrée dans le contrôleur et permet dès lors d’ouvrir l’entrée."],
       ["Combien de télécommandes peut-on enregistrer ?","Une seule. L’enregistrement d’une nouvelle télécommande remplace la précédente."],
-      ["Quelles télécommandes sont compatibles ?","Celles qui fonctionnent sur la fréquence 433.92MHz."],
+      ["Quelles télécommandes sont compatibles ?","Les télécommandes à code fixe qui fonctionnent sur la fréquence 433.92MHz. Les télécommandes à code tournant (Rolling code) ne sont pas prises en charge."],
       ["Que faire si la télécommande est perdue ?","Dans l’application, l’administrateur supprime la télécommande enregistrée, et l’ancienne télécommande n’ouvre plus l’entrée."]
     ],
     "security-privacy": [
@@ -178,7 +178,7 @@
       ["Wie verbindet sich mein Smartphone ohne Internet mit dem Controller?","In der Nähe des Eingangs verbindet sich Ihr Smartphone per Bluetooth direkt mit dem Controller. Die Verbindung läuft weder über einen Server noch über das Mobilfunknetz oder einen Router."],
       ["Brauchen meine Gäste Internet, um hereinzukommen?","Nur um den Einladungslink zu erhalten und sich in der App anzumelden. Den Eingang selbst öffnen sie vor Ort am Tor, direkt über den Controller und ohne Internet."],
       ["Wann brauche ich trotzdem WiFi?","Nur im Tarif WIFIGATE Manager. Damit öffnen Sie Eingänge aus der Ferne und verwalten Nutzer und Zutrittshistorie in jedem Browser. In diesem Tarif verbindet sich der Controller mit einem WiFi-Netzwerk im 2,4-GHz-Band. Auch dann funktioniert das Öffnen per Smartphone in der Nähe des Eingangs ohne Internet."],
-      ["Fallen monatliche Kosten für die Verbindung an?","Nein. Am Eingang gibt es weder eine SIM-Karte noch einen Datentarif. Deshalb fallen für die Verbindung keine monatlichen Kosten an.","* Ausgenommen sind Tarife von WIFIGATE For Business, falls Sie einen benötigen."]
+      ["Fallen monatliche Kosten für die Verbindung an?","Nein. Am Eingang gibt es weder eine SIM-Karte noch einen Datentarif. Deshalb fallen für die Verbindung keine monatlichen Kosten an.","* Ausgenommen sind Tarife von WIFIGATE For Business, sofern sie eine Datenverbindung benötigen."]
     ],
     "stability": [
       ["Was passiert, wenn der Akku meines Smartphones leer ist?","Dann kommen Sie mit einem Funk-Handsender hinein, der am Controller eingelernt ist."],
@@ -187,7 +187,7 @@
     ],
     "quick-guest-invite": [
       ["Wie verschicke ich eine Einladung?","Wischen Sie das Tor in der App nach rechts zu Quick Access. Die Einladung wird als Link verschickt, zum Beispiel per WhatsApp, und ist in wenigen Sekunden bei Ihrem Gast."],
-      ["Muss mein Gast die App installieren?","Ja. Damit der Zutritt sicher ist und über ein geschütztes, verschlüsseltes Protokoll läuft, installiert der Gast WIFIGATE und meldet sich mit einem Google- oder Apple-Konto und seiner Telefonnummer an. Am Tor öffnet er den Eingang dann mit dem Smartphone."],
+      ["Muss mein Gast die App installieren?","Ja. Damit der Zutritt sicher bleibt und die Kommunikation geschützt und verschlüsselt ist, installiert der Gast WIFIGATE und meldet sich mit einem Google- oder Apple-Konto und seiner Telefonnummer an. Am Tor öffnet er den Eingang dann mit dem Smartphone."],
       ["Wie lange ist eine Einladung gültig?","Bei einer normalen Einladung legen Sie fest, wann sie beginnt und wann sie endet. Eine Schnelleinladung, zum Beispiel für einen Kurier, beginnt sofort und ist 15 Minuten bis 24 Stunden gültig."],
       ["Wer kann Einladungen verschicken?","Administratoren sowie Nutzer, denen der Administrator das Einladen von Gästen erlaubt hat."],
       ["Kann ich Einladungen widerrufen?","Ja. Jeder Nutzer kann alle Einladungen, die er verschickt hat, auf einmal widerrufen. Der Administrator kann die Einladungen jedes Nutzers widerrufen."]
@@ -214,9 +214,9 @@
       ["Wer kann Ereignisse erstellen?","Die Administratoren, in der App."]
     ],
     "rf-remote-pairing": [
-      ["Wie lerne ich einen Handsender ein?","Der Administrator startet das Einlernen in der App und drückt innerhalb von 60 Sekunden die Taste am Handsender. Der Handsender wird im Controller gespeichert und öffnet von da an den Eingang."],
+      ["Wie lerne ich einen Handsender ein?","Der Administrator startet das Einlernen in der App und drückt innerhalb von 60 Sekunden in der Nähe des Controllers die Taste am Handsender. Der Handsender wird im Controller gespeichert und öffnet von da an den Eingang."],
       ["Wie viele Handsender kann ich einlernen?","Einen. Wenn Sie einen neuen Handsender einlernen, ersetzt er den gespeicherten."],
-      ["Welche Handsender sind geeignet?","Handsender, die mit einer Frequenz von 433.92MHz arbeiten."],
+      ["Welche Handsender sind geeignet?","Handsender mit festem Code, die mit einer Frequenz von 433.92MHz arbeiten. Handsender mit Wechselcode (Rolling Code) werden nicht unterstützt."],
       ["Was tun, wenn der Handsender verloren geht?","Der Administrator löscht den gespeicherten Handsender in der App. Danach öffnet der alte Handsender den Eingang nicht mehr."]
     ],
     "security-privacy": [
@@ -236,16 +236,16 @@
       ["איך הטלפון מתחבר לבקר בלי אינטרנט?","הטלפון מתחבר לבקר ישירות ב-Bluetooth כשנמצאים ליד הכניסה. החיבור לא עובר דרך שרת, רשת סלולרית או נתב."],
       ["האורחים שלי צריכים אינטרנט כדי להיכנס?","רק כדי לקבל את קישור ההזמנה ולהיכנס לאפליקציה. את הכניסה עצמה הם פותחים ליד השער, ישירות מול הבקר, בלי אינטרנט."],
       ["מתי בכל זאת צריך WiFi?","רק במסלול WIFIGATE Manager, שמאפשר פתיחה מרחוק, ניהול משתמשים והיסטוריה מכל דפדפן. במסלול הזה הבקר מתחבר לרשת WiFi בתדר 2.4GHz. גם אז, פתיחה מהטלפון ליד הכניסה עובדת בלי אינטרנט."],
-      ["יש חשבון חודשי על תקשורת?","לא. בכניסה אין כרטיס SIM ואין חבילת גלישה, ולכן אין חשבון חודשי על תקשורת.","* למעט מסלולי WIFIGATE For Business במידת הצורך."]
+      ["יש חשבון חודשי על תקשורת?","לא. בכניסה אין כרטיס SIM ואין חבילת גלישה, ולכן אין חשבון חודשי על תקשורת.","* למעט מסלולי WIFIGATE For Business אם נדרשת בהם תקשורת."]
     ],
     "stability": [
-      ["מה קורה אם הסוללה בטלפון נגמרה?","אפשר להיכנס עם שלט RF שמוצמד לבקר."],
+      ["מה קורה אם הסוללה בטלפון נגמרה?","אפשר להיכנס עם שלט RF שעבר לימוד בבקר."],
       ["הבקר מתאים להתקנה בחוץ?","כן, במקום מוגן. הבקר מגיע בקופסת ABS. בהתקנה בחוץ, התקינו אותו במקום מוגן מגשם ומשמש ישירה, או בתוך ארון חשמל אטום."],
       ["מה קורה כשרשת ה-WiFi נופלת?","פתיחה מהטלפון ליד הכניסה ממשיכה לעבוד, כי היא לא עוברת דרך הרשת. במסלול WIFIGATE Manager, אם שמרתם יותר מרשת אחת, הבקר עובר לבד לרשת הבאה."]
     ],
     "quick-guest-invite": [
       ["איך שולחים הזמנה?","באפליקציה מחליקים את השער ימינה, ל-Quick Access. ההזמנה נשלחת כקישור, למשל בוואטסאפ, ומגיעה לאורח תוך שניות."],
-      ["האורח צריך להתקין את האפליקציה?","כן. כדי להבטיח בטיחות ופרוטוקול מוגן ומוצפן, האורח מתקין את WIFIGATE ומתחבר עם חשבון Google או Apple ומספר הטלפון שלו. כשמגיעים לשער, פותחים את הכניסה מהטלפון."],
+      ["האורח צריך להתקין את האפליקציה?","כן. כדי לשמור על אבטחה ועל תקשורת מוגנת ומוצפנת, האורח מתקין את WIFIGATE ומתחבר עם חשבון Google או Apple ומספר הטלפון שלו. כשמגיעים לשער, פותחים את הכניסה מהטלפון."],
       ["לכמה זמן ההזמנה תקפה?","בהזמנה רגילה בוחרים מתי היא מתחילה ומתי היא מסתיימת. הזמנה מהירה, למשל לשליח, מתחילה מיד ותקפה בין 15 דקות ל-24 שעות."],
       ["מי יכול לשלוח הזמנות?","המנהלים, ומשתמשים שהמנהל אישר להם להזמין אורחים."],
       ["אפשר לבטל הזמנות?","כן. כל משתמש יכול לבטל בבת אחת את כל ההזמנות ששלח, והמנהל יכול לבטל את ההזמנות של כל משתמש."]
@@ -272,9 +272,9 @@
       ["מי יכול ליצור אירועים?","המנהלים, מהאפליקציה."]
     ],
     "rf-remote-pairing": [
-      ["איך מלמדים שלט?","המנהל פותח באפליקציה חלון לימוד של 60 שניות ולוחץ על הכפתור בשלט. השלט נשמר בבקר, ומאותו רגע הוא פותח את הכניסה."],
+      ["איך מלמדים שלט?","המנהל פותח באפליקציה חלון לימוד של 60 שניות ולוחץ על הכפתור בשלט, ליד הבקר. השלט נשמר בבקר, ומאותו רגע הוא פותח את הכניסה."],
       ["כמה שלטים אפשר ללמד?","שלט אחד. לימוד של שלט חדש מחליף את השלט השמור."],
-      ["אילו שלטים מתאימים?","שלטים שעובדים בתדר 433.92MHz."],
+      ["אילו שלטים מתאימים?","שלטים עם קוד קבוע שעובדים בתדר 433.92MHz. שלטים עם קוד מתחלף (Rolling code) אינם נתמכים."],
       ["מה עושים אם השלט אבד?","המנהל מוחק את השלט השמור מהאפליקציה, והשלט הישן מפסיק לפתוח את הכניסה."]
     ],
     "security-privacy": [
@@ -286,7 +286,7 @@
     "no-subscription-fees": [
       ["על מה משלמים?","פעם אחת, על הבקר. אין מנוי חודשי, אין חידושים ואין דמי פלטפורמה שוטפים."],
       ["צריך לשלם על כרטיס SIM או חבילת גלישה?","לא. הטלפון מתחבר ישירות לבקר, ולכן אין בכניסה כרטיס SIM ואין חבילת גלישה."],
-      ["מה מקבלים במסלול לעסקים?","WIFIGATE Manager: לוח בקרה בדפדפן לפתיחה מרחוק, לניהול הגדרות, משתמשים ולצפייה בהיסטוריית הכניסות. זו תוכנית בתשלום לעסקים ולארגונים. השימוש הרגיל ב־WIFIGATE אינו דורש מנוי."]
+      ["מה מקבלים במסלול לעסקים?","WIFIGATE Manager: לוח בקרה בדפדפן לפתיחה מרחוק, לניהול הגדרות ומשתמשים ולצפייה בהיסטוריית הכניסות. זו תוכנית בתשלום לעסקים ולארגונים. השימוש הרגיל ב־WIFIGATE אינו דורש מנוי."]
     ]
   },
   "nl": {
@@ -294,7 +294,7 @@
       ["Hoe maakt mijn telefoon zonder internet verbinding met de controller?","Als je bij de ingang bent, maakt je telefoon via Bluetooth rechtstreeks verbinding met de controller. De verbinding loopt niet via een server, mobiel netwerk of router."],
       ["Hebben mijn gasten internet nodig om binnen te komen?","Alleen om de uitnodigingslink te ontvangen en in te loggen in de app. De ingang zelf openen ze bij de poort, rechtstreeks via de controller en zonder internet."],
       ["Wanneer heb ik dan wel WiFi nodig?","Alleen met het WIFIGATE Manager-plan, waarmee je vanuit elke browser op afstand opent en gebruikers en de geschiedenis beheert. De controller maakt dan verbinding met een WiFi-netwerk op 2,4 GHz. Ook in dat geval open je bij de ingang met je telefoon zonder internet."],
-      ["Zijn er maandelijkse kosten voor de verbinding?","Nee. Bij de ingang zit geen simkaart en je hebt er geen databundel nodig, dus je betaalt geen maandelijkse kosten voor de verbinding.","* Behalve voor WIFIGATE For Business-plannen, als je die nodig hebt."]
+      ["Zijn er maandelijkse kosten voor de verbinding?","Nee. Bij de ingang zit geen simkaart en je hebt er geen databundel nodig, dus je betaalt geen maandelijkse kosten voor de verbinding.","* Behalve bij WIFIGATE For Business-plannen, als daarvoor een dataverbinding nodig is."]
     ],
     "stability": [
       ["Wat als de batterij van mijn telefoon leeg is?","Je komt binnen met een RF-afstandsbediening die op de controller is ingeleerd."],
@@ -330,9 +330,9 @@
       ["Wie kan geplande acties aanmaken?","Beheerders, in de app."]
     ],
     "rf-remote-pairing": [
-      ["Hoe leer ik een afstandsbediening in?","De beheerder start in de app het inleren en drukt binnen 60 seconden op de knop van de afstandsbediening. De controller slaat de afstandsbediening op en vanaf dat moment opent die de ingang."],
+      ["Hoe leer ik een afstandsbediening in?","De beheerder start in de app het inleren en drukt binnen 60 seconden op de knop van de afstandsbediening, vlak bij de controller. De controller slaat de afstandsbediening op en vanaf dat moment opent die de ingang."],
       ["Hoeveel afstandsbedieningen kan ik inleren?","Eén. Leer je een nieuwe afstandsbediening in, dan vervangt die de opgeslagen afstandsbediening."],
-      ["Welke afstandsbedieningen zijn geschikt?","Afstandsbedieningen die werken op 433.92MHz."],
+      ["Welke afstandsbedieningen zijn geschikt?","Afstandsbedieningen met een vaste code die werken op 433.92MHz. Afstandsbedieningen met een wisselende code (rolling code) worden niet ondersteund."],
       ["Wat doe ik als de afstandsbediening kwijt is?","De beheerder verwijdert de opgeslagen afstandsbediening in de app. De oude afstandsbediening opent de ingang dan niet meer."]
     ],
     "security-privacy": [
@@ -352,7 +352,7 @@
       ["Come si collega il telefono al controller senza internet?","Quando sei vicino all’ingresso, il telefono si collega direttamente al controller tramite Bluetooth. La connessione non passa da un server, dalla rete mobile o da un router."],
       ["I miei ospiti hanno bisogno di internet per entrare?","Solo per ricevere il link di invito e accedere all’app. L’ingresso lo aprono davanti al cancello, collegandosi direttamente al controller, senza internet."],
       ["Quando serve comunque il WiFi?","Solo con il piano WIFIGATE Manager, che permette di aprire da remoto e di gestire utenti e cronologia da qualsiasi browser. Con questo piano il controller si collega a una rete WiFi a 2,4 GHz. Anche in questo caso, l’apertura dal telefono vicino all’ingresso funziona senza internet."],
-      ["C’è una bolletta mensile per la connessione?","No. All’ingresso non c’è né una SIM né un piano dati, quindi non c’è nessuna bolletta mensile per la connessione.","* Tranne i piani WIFIGATE For Business, se ti servono."]
+      ["C’è una bolletta mensile per la connessione?","No. All’ingresso non c’è né una SIM né un piano dati, quindi non c’è nessuna bolletta mensile per la connessione.","* Tranne i piani WIFIGATE For Business, se richiedono una connessione dati."]
     ],
     "stability": [
       ["Cosa succede se il telefono si scarica?","Puoi entrare con un telecomando RF memorizzato nel controller."],
@@ -388,9 +388,9 @@
       ["Chi può creare eventi?","Gli amministratori, dall’app."]
     ],
     "rf-remote-pairing": [
-      ["Come si memorizza un telecomando?","L’amministratore avvia dall’app la memorizzazione, che resta attiva per 60 secondi, e preme il tasto del telecomando. Il telecomando viene salvato nel controller e da quel momento apre l’ingresso."],
+      ["Come si memorizza un telecomando?","L’amministratore avvia dall’app la memorizzazione, che resta attiva per 60 secondi, e preme il tasto del telecomando vicino al controller. Il telecomando viene salvato nel controller e da quel momento apre l’ingresso."],
       ["Quanti telecomandi posso memorizzare?","Uno solo. Se ne memorizzi uno nuovo, sostituisce quello salvato."],
-      ["Quali telecomandi sono compatibili?","I telecomandi che funzionano alla frequenza di 433.92MHz."],
+      ["Quali telecomandi sono compatibili?","I telecomandi a codice fisso che funzionano alla frequenza di 433.92MHz. I telecomandi a codice variabile (rolling code) non sono supportati."],
       ["Cosa faccio se perdo il telecomando?","L’amministratore elimina dall’app il telecomando salvato, che da quel momento non apre più l’ingresso."]
     ],
     "security-privacy": [
@@ -410,7 +410,7 @@
       ["Como é que o telemóvel se liga ao controlador sem internet?","Quando está perto da entrada, o telemóvel liga-se diretamente ao controlador por Bluetooth. A ligação não passa por um servidor, pela rede móvel nem por um router."],
       ["Os meus convidados precisam de internet para entrar?","Só para receber o link de convite e iniciar sessão na aplicação. Depois, abrem a entrada junto ao portão, em ligação direta ao controlador, sem internet."],
       ["Então, quando é que preciso de Wi‑Fi?","Só no plano WIFIGATE Manager, que permite abrir à distância, gerir utilizadores e consultar o histórico a partir de qualquer navegador. Neste plano, o controlador liga-se a uma rede Wi‑Fi de 2,4 GHz. Mesmo assim, a abertura com o telemóvel junto à entrada funciona sem internet."],
-      ["Há uma fatura mensal de comunicações?","Não. Na entrada não há cartão SIM nem plano de dados, por isso não há fatura mensal de comunicações.","* Exceto nos planos WIFIGATE For Business, caso precise de um."]
+      ["Há uma fatura mensal de comunicações?","Não. Na entrada não há cartão SIM nem plano de dados, por isso não há fatura mensal de comunicações.","* Exceto nos planos WIFIGATE For Business, caso precisem de uma ligação de dados."]
     ],
     "stability": [
       ["E se o telemóvel ficar sem bateria?","Pode entrar com um comando RF programado no controlador."],
@@ -419,7 +419,7 @@
     ],
     "quick-guest-invite": [
       ["Como envio um convite?","Na aplicação, deslize o portão para a direita para abrir o Quick Access. O convite é enviado por link, por exemplo no WhatsApp, e chega ao convidado em segundos."],
-      ["O convidado precisa de instalar a aplicação?","Sim. Para garantir a segurança, com um protocolo protegido e encriptado, o convidado instala a aplicação WIFIGATE e inicia sessão com uma conta Google ou Apple e com o seu número de telefone. Ao chegar ao portão, abre a entrada com o telemóvel."],
+      ["O convidado precisa de instalar a aplicação?","Sim. Para garantir a segurança e uma comunicação protegida e encriptada, o convidado instala a aplicação WIFIGATE e inicia sessão com uma conta Google ou Apple e com o seu número de telefone. Ao chegar ao portão, abre a entrada com o telemóvel."],
       ["Durante quanto tempo é válido um convite?","Num convite normal, pode escolher quando começa e quando termina. Um convite rápido, por exemplo para um estafeta, começa de imediato e tem uma validade de 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os utilizadores que o administrador autorizou a convidar outras pessoas."],
       ["Posso cancelar convites?","Sim. Qualquer utilizador pode cancelar de uma só vez todos os convites que enviou, e o administrador pode cancelar os convites de qualquer utilizador."]
@@ -446,9 +446,9 @@
       ["Quem pode criar eventos?","Os administradores, na aplicação."]
     ],
     "rf-remote-pairing": [
-      ["Como programo um comando?","O administrador inicia na aplicação um período de programação de 60 segundos e prime o botão do comando. O comando fica guardado no controlador e, a partir desse momento, abre a entrada."],
+      ["Como programo um comando?","O administrador inicia na aplicação um período de programação de 60 segundos e prime o botão do comando junto ao controlador. O comando fica guardado no controlador e, a partir desse momento, abre a entrada."],
       ["Quantos comandos posso programar?","Um comando. Se programar um novo, este substitui o que estava guardado."],
-      ["Que comandos são compatíveis?","Comandos que funcionem na frequência de 433.92MHz."],
+      ["Que comandos são compatíveis?","Comandos de código fixo que funcionem na frequência de 433.92MHz. Os comandos de código variável (Rolling code) não são compatíveis."],
       ["O que faço se perder o comando?","O administrador elimina na aplicação o comando guardado, e o comando antigo deixa de abrir a entrada."]
     ],
     "security-privacy": [
@@ -468,7 +468,7 @@
       ["Como o celular se conecta ao controlador sem internet?","Perto da entrada, o celular se conecta diretamente ao controlador por Bluetooth. A conexão não passa por servidor, rede móvel nem roteador."],
       ["Meus convidados precisam de internet para entrar?","Só para receber o link do convite e fazer login no aplicativo. A entrada em si eles abrem perto do portão, em conexão direta com o controlador, sem internet."],
       ["Então, quando é preciso ter Wi-Fi?","Só no plano WIFIGATE Manager, que permite abrir a entrada à distância, gerenciar usuários e consultar o histórico em qualquer navegador. Nesse plano, o controlador se conecta a uma rede Wi-Fi de 2,4 GHz. Mesmo assim, a abertura pelo celular perto da entrada funciona sem internet."],
-      ["Existe cobrança mensal pela conexão?","Não. Na entrada não há chip SIM nem plano de dados, então não há cobrança mensal pela conexão.","* Exceto nos planos WIFIGATE For Business, se você precisar de um."]
+      ["Existe cobrança mensal pela conexão?","Não. Na entrada não há chip SIM nem plano de dados, então não há cobrança mensal pela conexão.","* Exceto nos planos WIFIGATE For Business, se precisarem de uma conexão de dados."]
     ],
     "stability": [
       ["E se a bateria do celular acabar?","Você pode entrar com um controle remoto RF cadastrado no controlador."],
@@ -477,7 +477,7 @@
     ],
     "quick-guest-invite": [
       ["Como envio um convite?","No aplicativo, deslize o portão para a direita e abra o Quick Access. O convite é enviado como link, por exemplo pelo WhatsApp, e chega ao convidado em segundos."],
-      ["O convidado precisa instalar o aplicativo?","Sim. Para garantir a segurança e o uso de um protocolo protegido e criptografado, o convidado instala o WIFIGATE e faz login com uma conta Google ou Apple e o próprio número de telefone. Ao chegar ao portão, ele abre a entrada pelo celular."],
+      ["O convidado precisa instalar o aplicativo?","Sim. Para manter a segurança e uma comunicação protegida e criptografada, o convidado instala o WIFIGATE e faz login com uma conta Google ou Apple e o próprio número de telefone. Ao chegar ao portão, ele abre a entrada pelo celular."],
       ["Por quanto tempo o convite é válido?","No convite comum, você escolhe quando ele começa e quando termina. O convite rápido, por exemplo para um entregador, começa na hora e vale de 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os usuários que o administrador autorizou a convidar outras pessoas."],
       ["Posso cancelar convites?","Sim. Cada usuário pode cancelar de uma só vez todos os convites que enviou, e o administrador pode cancelar os convites de qualquer usuário."]
@@ -504,9 +504,9 @@
       ["Quem pode criar eventos?","Os administradores, pelo aplicativo."]
     ],
     "rf-remote-pairing": [
-      ["Como cadastro um controle remoto?","O administrador abre no aplicativo uma janela de cadastro de 60 segundos e aperta o botão do controle remoto. O controle fica salvo no controlador e, a partir desse momento, abre a entrada."],
+      ["Como cadastro um controle remoto?","O administrador abre no aplicativo uma janela de cadastro de 60 segundos e aperta o botão do controle remoto perto do controlador. O controle fica salvo no controlador e, a partir desse momento, abre a entrada."],
       ["Quantos controles remotos posso cadastrar?","Um. Quando você cadastra um novo controle remoto, ele substitui o que estava salvo."],
-      ["Quais controles remotos são compatíveis?","Controles remotos que funcionam na frequência de 433.92MHz."],
+      ["Quais controles remotos são compatíveis?","Controles remotos de código fixo que funcionam na frequência de 433.92MHz. Controles de código rolante (Rolling code) não são compatíveis."],
       ["E se eu perder o controle remoto?","O administrador exclui no aplicativo o controle salvo, e o controle antigo deixa de abrir a entrada."]
     ],
     "security-privacy": [
@@ -526,7 +526,7 @@
       ["Jak telefon łączy się ze sterownikiem bez internetu?","W pobliżu wejścia telefon łączy się bezpośrednio ze sterownikiem przez Bluetooth. Połączenie nie przechodzi przez serwer, sieć komórkową ani router."],
       ["Czy moi goście potrzebują internetu, żeby wejść?","Tylko po to, by odebrać link do zaproszenia i zalogować się w aplikacji. Samo wejście otwierają już przy bramie, łącząc się bezpośrednio ze sterownikiem, bez internetu."],
       ["Kiedy jednak potrzebne jest WiFi?","Tylko w planie WIFIGATE Manager, który umożliwia zdalne otwieranie oraz zarządzanie użytkownikami i historią z dowolnej przeglądarki. W tym planie sterownik łączy się z siecią WiFi 2,4 GHz. Również wtedy otwieranie telefonem przy wejściu działa bez internetu."],
-      ["Czy trzeba co miesiąc płacić za łączność?","Nie. Przy wejściu nie ma karty SIM ani pakietu danych, więc nie ma też miesięcznych rachunków za łączność.","* Z wyjątkiem planów WIFIGATE For Business, jeśli ich potrzebujesz."]
+      ["Czy trzeba co miesiąc płacić za łączność?","Nie. Przy wejściu nie ma karty SIM ani pakietu danych, więc nie ma też miesięcznych rachunków za łączność.","* Z wyjątkiem planów WIFIGATE For Business, jeśli wymagają łączności."]
     ],
     "stability": [
       ["Co się stanie, jeśli telefon się rozładuje?","Możesz wejść, używając pilota RF zaprogramowanego w sterowniku."],
@@ -562,9 +562,9 @@
       ["Kto może tworzyć zdarzenia?","Administratorzy, w aplikacji."]
     ],
     "rf-remote-pairing": [
-      ["Jak zaprogramować pilota?","Administrator włącza w aplikacji programowanie na 60 sekund i naciska przycisk na pilocie. Pilot zostaje zapisany w sterowniku i od tej chwili otwiera wejście."],
+      ["Jak zaprogramować pilota?","Administrator włącza w aplikacji programowanie na 60 sekund i w pobliżu sterownika naciska przycisk na pilocie. Pilot zostaje zapisany w sterowniku i od tej chwili otwiera wejście."],
       ["Ile pilotów można zaprogramować?","Jednego. Zaprogramowanie nowego pilota zastępuje zapisanego wcześniej."],
-      ["Jakie piloty są odpowiednie?","Piloty działające na częstotliwości 433.92MHz."],
+      ["Jakie piloty są odpowiednie?","Piloty z kodem stałym działające na częstotliwości 433.92MHz. Piloty z kodem zmiennym (Rolling code) nie są obsługiwane."],
       ["Co zrobić, jeśli pilot się zgubi?","Administrator usuwa zapisanego pilota w aplikacji i stary pilot przestaje otwierać wejście."]
     ],
     "security-privacy": [
@@ -584,7 +584,7 @@
       ["Hvordan kobler telefonen seg til kontrolleren uten internett?","Når du er ved inngangen, kobler telefonen seg direkte til kontrolleren via Bluetooth. Forbindelsen går verken via en server, mobilnettet eller en ruter."],
       ["Må gjestene mine ha internett for å komme inn?","Bare for å motta invitasjonslenken og logge inn i appen. Selve inngangen åpner de ved porten, direkte mot kontrolleren og uten internett."],
       ["Når trenger jeg likevel Wi-Fi?","Bare med WIFIGATE Manager-planen, som lar deg åpne på avstand og administrere brukere og historikk fra en hvilken som helst nettleser. Med denne planen kobles kontrolleren til et Wi-Fi-nettverk på 2,4 GHz. Selv da kan du åpne med telefonen ved inngangen uten internett."],
-      ["Kommer det en månedlig regning for tilkoblingen?","Nei. Det er verken SIM-kort eller dataabonnement ved inngangen, og derfor heller ingen månedlig regning for tilkoblingen.","* Unntatt WIFIGATE For Business-planer, hvis du har behov for en slik."]
+      ["Kommer det en månedlig regning for tilkoblingen?","Nei. Det er verken SIM-kort eller dataabonnement ved inngangen, og derfor heller ingen månedlig regning for tilkoblingen.","* Unntatt WIFIGATE For Business-planer, hvis de krever datatilkobling."]
     ],
     "stability": [
       ["Hva skjer hvis telefonen går tom for strøm?","Du kan komme inn med en RF-fjernkontroll som er lært inn i kontrolleren."],
@@ -593,7 +593,7 @@
     ],
     "quick-guest-invite": [
       ["Hvordan sender jeg en invitasjon?","Sveip porten mot høyre i appen, til Quick Access. Invitasjonen sendes som en lenke, for eksempel på WhatsApp, og er hos gjesten i løpet av sekunder."],
-      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE og logger inn med en Google- eller Apple-konto og telefonnummeret sitt. Slik ivaretas sikkerheten, med en beskyttet og kryptert protokoll. Fremme ved porten åpner gjesten inngangen med telefonen."],
+      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE og logger inn med en Google- eller Apple-konto og telefonnummeret sitt. Slik ivaretas sikkerheten, med beskyttet og kryptert kommunikasjon. Fremme ved porten åpner gjesten inngangen med telefonen."],
       ["Hvor lenge er invitasjonen gyldig?","For en vanlig invitasjon velger du når den starter og når den slutter. En hurtiginvitasjon, for eksempel til et bud, starter med en gang og varer fra 15 minutter til 24 timer."],
       ["Hvem kan sende invitasjoner?","Administratorer, og brukere som har fått tillatelse av administratoren til å invitere gjester."],
       ["Kan invitasjoner trekkes tilbake?","Ja. Hver bruker kan trekke tilbake alle invitasjonene sine på én gang, og administratoren kan trekke tilbake invitasjoner som en hvilken som helst bruker har sendt."]
@@ -620,9 +620,9 @@
       ["Hvem kan opprette hendelser?","Administratorene, i appen."]
     ],
     "rf-remote-pairing": [
-      ["Hvordan lærer jeg inn en fjernkontroll?","Administratoren starter innlæringen i appen og har 60 sekunder på å trykke på knappen på fjernkontrollen. Fjernkontrollen lagres i kontrolleren og kan åpne inngangen med en gang."],
+      ["Hvordan lærer jeg inn en fjernkontroll?","Administratoren starter innlæringen i appen og har 60 sekunder på å trykke på knappen på fjernkontrollen, i nærheten av kontrolleren. Fjernkontrollen lagres i kontrolleren og kan åpne inngangen med en gang."],
       ["Hvor mange fjernkontroller kan jeg lære inn?","Én fjernkontroll. Når du lærer inn en ny, erstatter den fjernkontrollen som er lagret."],
-      ["Hvilke fjernkontroller passer?","Fjernkontroller som bruker frekvensen 433.92MHz."],
+      ["Hvilke fjernkontroller passer?","Fjernkontroller med fast kode som bruker frekvensen 433.92MHz. Fjernkontroller med rullerende kode (Rolling code) støttes ikke."],
       ["Hva gjør jeg hvis fjernkontrollen blir borte?","Administratoren sletter den lagrede fjernkontrollen i appen, og da kan den ikke lenger åpne inngangen."]
     ],
     "security-privacy": [
@@ -642,7 +642,7 @@
       ["Jak se telefon připojí k řídicí jednotce bez internetu?","Když jste u vstupu, telefon se k řídicí jednotce připojí přímo přes Bluetooth. Spojení nevede přes server, mobilní síť ani router."],
       ["Potřebují moji hosté ke vstupu internet?","Jen k tomu, aby dostali odkaz s pozvánkou a přihlásili se do aplikace. Samotný vstup pak otevřou u brány, v přímém spojení s řídicí jednotkou a bez internetu."],
       ["Kdy je přece jen potřeba WiFi?","Jen v tarifu WIFIGATE Manager, který umožňuje otevírat na dálku a spravovat uživatele a historii z libovolného prohlížeče. V tomto tarifu se řídicí jednotka připojuje k síti WiFi v pásmu 2,4 GHz. I tehdy ale otevírání telefonem u vstupu funguje bez internetu."],
-      ["Platí se za připojení měsíčně?","Ne. U vstupu není SIM karta ani datový tarif, takže za připojení žádné měsíční poplatky neplatíte.","* Kromě tarifů WIFIGATE For Business, pokud je potřebujete."]
+      ["Platí se za připojení měsíčně?","Ne. U vstupu není SIM karta ani datový tarif, takže za připojení žádné měsíční poplatky neplatíte.","* Kromě tarifů WIFIGATE For Business, pokud potřebují datové připojení."]
     ],
     "stability": [
       ["Co když se mi vybije telefon?","Dovnitř se dostanete s dálkovým ovladačem RF spárovaným s řídicí jednotkou."],
@@ -651,7 +651,7 @@
     ],
     "quick-guest-invite": [
       ["Jak pošlu pozvánku?","V aplikaci přejeďte prstem po bráně doprava a otevře se Quick Access. Pozvánka se posílá jako odkaz, třeba přes WhatsApp, a host ji má během několika sekund."],
-      ["Musí si host nainstalovat aplikaci?","Ano. Aby byl přístup bezpečný a probíhal přes chráněný a šifrovaný protokol, host si nainstaluje WIFIGATE a přihlásí se účtem Google nebo Apple a svým telefonním číslem. Po příjezdu k bráně otevře vstup telefonem."],
+      ["Musí si host nainstalovat aplikaci?","Ano. Aby byl přístup bezpečný a komunikace chráněná a šifrovaná, host si nainstaluje WIFIGATE a přihlásí se účtem Google nebo Apple a svým telefonním číslem. Po příjezdu k bráně otevře vstup telefonem."],
       ["Jak dlouho pozvánka platí?","U běžné pozvánky určíte, kdy začne platit a kdy skončí. Rychlá pozvánka, například pro kurýra, začne platit hned a její platnost je 15 minut až 24 hodin."],
       ["Kdo může posílat pozvánky?","Správci a uživatelé, kterým správce povolil zvát hosty."],
       ["Mohu pozvánky zrušit?","Ano. Každý uživatel může najednou zrušit všechny pozvánky, které poslal, a správce může zrušit pozvánky kteréhokoli uživatele."]
@@ -678,9 +678,9 @@
       ["Kdo může vytvářet události?","Správci, v aplikaci."]
     ],
     "rf-remote-pairing": [
-      ["Jak spáruji dálkový ovladač?","Správce v aplikaci spustí párování, které trvá 60 sekund, a stiskne tlačítko na ovladači. Ovladač se uloží do řídicí jednotky a od té chvíle otevírá vstup."],
+      ["Jak spáruji dálkový ovladač?","Správce v aplikaci spustí párování, které trvá 60 sekund, a v blízkosti řídicí jednotky stiskne tlačítko na ovladači. Ovladač se uloží do řídicí jednotky a od té chvíle otevírá vstup."],
       ["Kolik ovladačů mohu spárovat?","Jeden. Spárováním nového ovladače se nahradí ten uložený."],
-      ["Které ovladače jsou kompatibilní?","Ovladače, které pracují na frekvenci 433.92MHz."],
+      ["Které ovladače jsou kompatibilní?","Ovladače s pevným kódem, které pracují na frekvenci 433.92MHz. Ovladače s plovoucím kódem (Rolling code) nejsou podporované."],
       ["Co když se ovladač ztratí?","Správce uložený ovladač v aplikaci smaže a starý ovladač přestane vstup otevírat."]
     ],
     "security-privacy": [
@@ -700,7 +700,7 @@
       ["Как телефон подключается к контроллеру без интернета?","Рядом со входом телефон подключается к контроллеру напрямую по Bluetooth. Связь не проходит через сервер, мобильную сеть или роутер."],
       ["Нужен ли моим гостям интернет, чтобы попасть внутрь?","Только чтобы получить ссылку-приглашение и войти в приложение. Сам вход они открывают у ворот: телефон связывается с контроллером напрямую, без интернета."],
       ["Когда всё-таки нужен WiFi?","Только на тарифе WIFIGATE Manager: он позволяет открывать вход удалённо, управлять пользователями и просматривать историю из любого браузера. На этом тарифе контроллер подключается к сети WiFi на частоте 2,4 ГГц. Но и тогда открытие с телефона рядом со входом работает без интернета."],
-      ["Нужно ли каждый месяц платить за связь?","Нет. На входе нет ни SIM-карты, ни пакета интернета, поэтому нет и ежемесячной платы за связь.","* Кроме тарифов WIFIGATE For Business, если они вам нужны."]
+      ["Нужно ли каждый месяц платить за связь?","Нет. На входе нет ни SIM-карты, ни пакета интернета, поэтому нет и ежемесячной платы за связь.","* Кроме тарифов WIFIGATE For Business, если для них требуется подключение к интернету."]
     ],
     "stability": [
       ["Что делать, если телефон разрядился?","Можно войти с помощью радиопульта, привязанного к контроллеру."],
@@ -736,9 +736,9 @@
       ["Кто может создавать события?","Администраторы, в приложении."]
     ],
     "rf-remote-pairing": [
-      ["Как привязать пульт?","Администратор включает в приложении режим привязки на 60 секунд и нажимает кнопку на пульте. Пульт сохраняется в контроллере и с этого момента открывает вход."],
+      ["Как привязать пульт?","Администратор включает в приложении режим привязки на 60 секунд и, находясь рядом с контроллером, нажимает кнопку на пульте. Пульт сохраняется в контроллере и с этого момента открывает вход."],
       ["Сколько пультов можно привязать?","Один. Если привязать новый пульт, он заменит сохранённый."],
-      ["Какие пульты подходят?","Пульты, работающие на частоте 433.92MHz."],
+      ["Какие пульты подходят?","Пульты с фиксированным кодом, работающие на частоте 433.92MHz. Пульты с плавающим кодом (Rolling code) не поддерживаются."],
       ["Что делать, если пульт потерялся?","Администратор удаляет сохранённый пульт в приложении, и старый пульт перестаёт открывать вход."]
     ],
     "security-privacy": [
@@ -758,7 +758,7 @@
       ["Як телефон з’єднується з контролером без інтернету?","Біля входу телефон з’єднується з контролером безпосередньо через Bluetooth. З’єднання не проходить ні через сервер, ні через мобільну мережу, ні через роутер."],
       ["Чи потрібен моїм гостям інтернет, щоб увійти?","Лише щоб отримати посилання-запрошення й увійти в застосунок. Сам вхід вони відчиняють біля воріт: телефон з’єднується безпосередньо з контролером, без інтернету."],
       ["Коли ж Wi‑Fi все-таки потрібен?","Лише для тарифу WIFIGATE Manager, який дає змогу віддалено відчиняти вхід, керувати користувачами й переглядати історію з будь-якого браузера. З цим тарифом контролер підключається до мережі Wi‑Fi на частоті 2.4GHz. Але й тоді відчинення з телефона біля входу працює без інтернету."],
-      ["Чи є щомісячна плата за зв’язок?","Ні. Біля входу немає ні SIM-картки, ні пакета інтернету, тож немає й щомісячної плати за зв’язок.","* Окрім тарифів WIFIGATE For Business, якщо вони вам потрібні."]
+      ["Чи є щомісячна плата за зв’язок?","Ні. Біля входу немає ні SIM-картки, ні пакета інтернету, тож немає й щомісячної плати за зв’язок.","* Окрім тарифів WIFIGATE For Business, якщо для них потрібен зв’язок."]
     ],
     "stability": [
       ["Що робити, якщо телефон розрядився?","Увійти можна за допомогою RF-пульта, прив’язаного до контролера."],
@@ -794,9 +794,9 @@
       ["Хто може створювати події?","Адміністратори, у застосунку."]
     ],
     "rf-remote-pairing": [
-      ["Як прив’язати пульт?","Адміністратор запускає в застосунку режим прив’язки на 60 секунд і натискає кнопку на пульті. Пульт зберігається в контролері й відтоді відчиняє вхід."],
+      ["Як прив’язати пульт?","Адміністратор запускає в застосунку режим прив’язки на 60 секунд і натискає кнопку на пульті поруч із контролером. Пульт зберігається в контролері й відтоді відчиняє вхід."],
       ["Скільки пультів можна прив’язати?","Один пульт. Якщо прив’язати новий, він замінить збережений."],
-      ["Які пульти підходять?","Пульти, що працюють на частоті 433.92MHz."],
+      ["Які пульти підходять?","Пульти з фіксованим кодом, що працюють на частоті 433.92MHz. Пульти з плаваючим кодом (Rolling code) не підтримуються."],
       ["Що робити, якщо пульт загубився?","Адміністратор видаляє збережений пульт у застосунку, і старий пульт більше не відчиняє вхід."]
     ],
     "security-privacy": [
@@ -816,7 +816,7 @@
       ["Telefonum internet olmadan kontrol ünitesine nasıl bağlanıyor?","Girişin yanındayken telefonunuz Bluetooth üzerinden doğrudan kontrol ünitesine bağlanır. Bağlantı sunucudan, mobil şebekeden veya modemden geçmez."],
       ["Misafirlerimin içeri girmek için internete ihtiyacı var mı?","Yalnızca davet bağlantısını almak ve uygulamada oturum açmak için. Girişi ise kapının yanında, doğrudan kontrol ünitesine bağlanarak internet olmadan açarlar."],
       ["Peki WiFi ne zaman gerekir?","Yalnızca WIFIGATE Manager planında. Bu planla girişi uzaktan açar, kullanıcıları ve geçmişi istediğiniz tarayıcıdan yönetirsiniz. Kontrol ünitesi bunun için 2.4GHz bandında bir WiFi ağına bağlanır. O zaman bile, girişin yanındayken telefonunuzla internet olmadan açarsınız."],
-      ["İletişim için aylık fatura var mı?","Hayır. Girişte SIM kart da internet paketi de yoktur, bu yüzden aylık iletişim faturası gelmez.","* İhtiyaca göre seçilen WIFIGATE For Business planları hariç."]
+      ["İletişim için aylık fatura var mı?","Hayır. Girişte SIM kart da internet paketi de yoktur, bu yüzden aylık iletişim faturası gelmez.","* Veri bağlantısı gereken durumlarda WIFIGATE For Business planları hariç."]
     ],
     "stability": [
       ["Telefonumun şarjı biterse ne olur?","Kontrol ünitesine tanıtılmış bir RF uzaktan kumandayla içeri girebilirsiniz."],
@@ -825,7 +825,7 @@
     ],
     "quick-guest-invite": [
       ["Nasıl davet gönderirim?","Uygulamada kapıyı sağa kaydırarak Quick Access'i açın. Davet, örneğin WhatsApp üzerinden bağlantı olarak gönderilir ve saniyeler içinde misafirinize ulaşır."],
-      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Güvenliği sağlamak ve korumalı, şifreli bir protokol kullanmak için misafir WIFIGATE'i yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar. Kapıya gelince girişi telefonundan açar."],
+      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Güvenliği ve korumalı, şifreli iletişimi sağlamak için misafir WIFIGATE'i yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar. Kapıya gelince girişi telefonundan açar."],
       ["Davet ne kadar süre geçerlidir?","Normal davette başlangıç ve bitiş zamanını siz seçersiniz. Örneğin kuryeye gönderdiğiniz hızlı davet ise hemen başlar ve 15 dakika ile 24 saat arasında geçerli olur."],
       ["Kimler davet gönderebilir?","Yöneticiler ve yöneticinin misafir davet etmesine izin verdiği kullanıcılar."],
       ["Davetleri iptal edebilir miyim?","Evet. Her kullanıcı, gönderdiği tüm davetleri tek seferde iptal edebilir. Yönetici de herhangi bir kullanıcının davetlerini iptal edebilir."]
@@ -852,9 +852,9 @@
       ["Kimler görev oluşturabilir?","Yöneticiler, uygulama üzerinden."]
     ],
     "rf-remote-pairing": [
-      ["Kumanda nasıl tanıtılır?","Yönetici uygulamada 60 saniyelik tanıtma süresini başlatır ve kumandanın düğmesine basar. Kumanda kontrol ünitesine kaydedilir ve o andan itibaren girişi açar."],
+      ["Kumanda nasıl tanıtılır?","Yönetici uygulamada 60 saniyelik tanıtma süresini başlatır ve kontrol ünitesinin yanında kumandanın düğmesine basar. Kumanda kontrol ünitesine kaydedilir ve o andan itibaren girişi açar."],
       ["Kaç kumanda tanıtabilirim?","Bir kumanda. Yeni bir kumanda tanıttığınızda kayıtlı olanın yerini alır."],
-      ["Hangi kumandalar uyumludur?","433.92MHz frekansında çalışan kumandalar."],
+      ["Hangi kumandalar uyumludur?","433.92MHz frekansında çalışan sabit kodlu kumandalar. Değişken kodlu (Rolling code) kumandalar desteklenmez."],
       ["Kumanda kaybolursa ne yapmalıyım?","Yönetici kayıtlı kumandayı uygulamadan siler, eski kumanda artık girişi açmaz."]
     ],
     "security-privacy": [
@@ -874,7 +874,7 @@
       ["كيف يتصل هاتفي بوحدة التحكم من دون إنترنت؟","عندما تكون بالقرب من المدخل، يتصل هاتفك مباشرة بوحدة التحكم عبر Bluetooth. لا يمر الاتصال بخادم ولا بشبكة خلوية ولا براوتر."],
       ["هل يحتاج ضيوفي إلى الإنترنت للدخول؟","فقط لاستلام رابط الدعوة وتسجيل الدخول إلى التطبيق. أما المدخل نفسه فيفتحونه بالقرب من البوابة، باتصال مباشر بوحدة التحكم ومن دون إنترنت."],
       ["متى أحتاج إلى WiFi إذن؟","فقط في باقة WIFIGATE Manager، التي تتيح لك الفتح عن بُعد وإدارة المستخدمين والاطلاع على السجل من أي متصفح. في هذه الباقة تتصل وحدة التحكم بشبكة WiFi بتردد 2.4GHz. وحتى حينها، يعمل الفتح من الهاتف بالقرب من المدخل من دون إنترنت."],
-      ["هل هناك فاتورة شهرية للاتصالات؟","لا. لا توجد عند المدخل شريحة SIM ولا باقة إنترنت، ولذلك لا توجد فاتورة شهرية للاتصالات.","* باستثناء باقات WIFIGATE For Business عند الحاجة إليها."]
+      ["هل هناك فاتورة شهرية للاتصالات؟","لا. لا توجد عند المدخل شريحة SIM ولا باقة إنترنت، ولذلك لا توجد فاتورة شهرية للاتصالات.","* باستثناء باقات WIFIGATE For Business إذا كانت تحتاج إلى اتصال بيانات."]
     ],
     "stability": [
       ["ماذا يحدث إذا نفدت بطارية هاتفي؟","يمكنك الدخول باستخدام ريموت RF مبرمج على وحدة التحكم."],
@@ -883,7 +883,7 @@
     ],
     "quick-guest-invite": [
       ["كيف أرسل دعوة؟","في التطبيق، اسحب البوابة إلى اليمين للوصول إلى Quick Access. تُرسَل الدعوة كرابط، عبر WhatsApp مثلًا، وتصل إلى ضيفك خلال ثوانٍ."],
-      ["هل يحتاج الضيف إلى تثبيت التطبيق؟","نعم. لضمان الأمان واستخدام بروتوكول محمي ومشفّر، يثبّت الضيف تطبيق WIFIGATE ويسجّل الدخول بحساب Google أو Apple ورقم هاتفه. وعند الوصول إلى البوابة، يفتح المدخل من هاتفه."],
+      ["هل يحتاج الضيف إلى تثبيت التطبيق؟","نعم. حفاظًا على الأمان وعلى اتصال محمي ومشفّر، يثبّت الضيف تطبيق WIFIGATE ويسجّل الدخول بحساب Google أو Apple ورقم هاتفه. وعند الوصول إلى البوابة، يفتح المدخل من هاتفه."],
       ["ما مدة صلاحية الدعوة؟","في الدعوة العادية تختار متى تبدأ ومتى تنتهي. أما الدعوة السريعة، لمندوب توصيل مثلًا، فتبدأ فورًا وتبقى صالحة لمدة تتراوح بين 15 دقيقة و24 ساعة."],
       ["من يمكنه إرسال الدعوات؟","المسؤولون، والمستخدمون الذين سمح لهم المسؤول بدعوة الضيوف."],
       ["هل يمكن إلغاء الدعوات؟","نعم. يمكن لكل مستخدم أن يلغي دفعة واحدة جميع الدعوات التي أرسلها، ويمكن للمسؤول إلغاء دعوات أي مستخدم."]
@@ -910,9 +910,9 @@
       ["من يمكنه إنشاء الأحداث؟","المسؤولون، من التطبيق."]
     ],
     "rf-remote-pairing": [
-      ["كيف أبرمج الريموت؟","يشغّل المسؤول في التطبيق وضع البرمجة لمدة 60 ثانية ويضغط زر الريموت. يُحفظ الريموت في وحدة التحكم، ومن تلك اللحظة يفتح المدخل."],
+      ["كيف أبرمج الريموت؟","يشغّل المسؤول في التطبيق وضع البرمجة لمدة 60 ثانية ويضغط زر الريموت بالقرب من وحدة التحكم. يُحفظ الريموت في وحدة التحكم، ومن تلك اللحظة يفتح المدخل."],
       ["كم جهاز ريموت يمكنني برمجته؟","ريموت واحد. برمجة ريموت جديد تستبدل الريموت المحفوظ."],
-      ["ما أجهزة الريموت المتوافقة؟","أجهزة الريموت التي تعمل بتردد 433.92MHz."],
+      ["ما أجهزة الريموت المتوافقة؟","أجهزة الريموت ذات الرمز الثابت التي تعمل بتردد 433.92MHz. أما أجهزة الريموت ذات الرمز المتغيّر (Rolling code) فغير مدعومة."],
       ["ماذا أفعل إذا ضاع الريموت؟","يحذف المسؤول الريموت المحفوظ من التطبيق، فيتوقف الريموت القديم عن فتح المدخل."]
     ],
     "security-privacy": [
@@ -932,7 +932,7 @@
       ["इंटरनेट के बिना फ़ोन कंट्रोलर से कैसे जुड़ता है?","प्रवेश द्वार के पास होने पर फ़ोन Bluetooth के ज़रिए सीधे कंट्रोलर से जुड़ता है। यह कनेक्शन किसी सर्वर, मोबाइल नेटवर्क या राउटर से होकर नहीं जाता।"],
       ["क्या मेरे मेहमानों को अंदर आने के लिए इंटरनेट चाहिए?","सिर्फ़ इनवाइट लिंक पाने और ऐप में साइन इन करने के लिए। अंदर आने के लिए वे गेट के पास पहुँचकर सीधे कंट्रोलर से जुड़ते हैं और बिना इंटरनेट के प्रवेश द्वार खोलते हैं।"],
       ["तो फिर WiFi की ज़रूरत कब पड़ती है?","सिर्फ़ WIFIGATE Manager प्लान में, जिसमें आप किसी भी ब्राउज़र से प्रवेश द्वार दूर से खोल सकते हैं और यूज़र्स व हिस्ट्री मैनेज कर सकते हैं। इस प्लान में कंट्रोलर 2.4GHz वाले WiFi नेटवर्क से जुड़ता है। तब भी, आप प्रवेश द्वार के पास पहुँचकर उसे फ़ोन से बिना इंटरनेट के खोल सकते हैं।"],
-      ["क्या नेटवर्क या इंटरनेट का कोई मासिक बिल आता है?","नहीं। प्रवेश द्वार पर न SIM कार्ड है, न इंटरनेट प्लान, इसलिए इनका कोई मासिक बिल नहीं आता।","* WIFIGATE For Business के प्लान को छोड़कर, अगर आपको उनकी ज़रूरत हो।"]
+      ["क्या नेटवर्क या इंटरनेट का कोई मासिक बिल आता है?","नहीं। प्रवेश द्वार पर न SIM कार्ड है, न इंटरनेट प्लान, इसलिए इनका कोई मासिक बिल नहीं आता।","* WIFIGATE For Business के प्लान को छोड़कर, अगर उनमें डेटा कनेक्शन की ज़रूरत हो।"]
     ],
     "stability": [
       ["फ़ोन की बैटरी ख़त्म हो जाए तो क्या होगा?","आप कंट्रोलर से जुड़े RF रिमोट से अंदर जा सकते हैं।"],
@@ -968,9 +968,9 @@
       ["इवेंट कौन बना सकता है?","एडमिन, ऐप से।"]
     ],
     "rf-remote-pairing": [
-      ["रिमोट कैसे जोड़ें?","एडमिन ऐप में रिमोट जोड़ना शुरू करता है और 60 सेकंड के अंदर रिमोट का बटन दबाता है। रिमोट कंट्रोलर में सेव हो जाता है और उसी पल से प्रवेश द्वार खोलने लगता है।"],
+      ["रिमोट कैसे जोड़ें?","एडमिन ऐप में रिमोट जोड़ना शुरू करता है और 60 सेकंड के अंदर, कंट्रोलर के पास रहकर रिमोट का बटन दबाता है। रिमोट कंट्रोलर में सेव हो जाता है और उसी पल से प्रवेश द्वार खोलने लगता है।"],
       ["कितने रिमोट जोड़े जा सकते हैं?","एक रिमोट। नया रिमोट जोड़ने पर वह पहले से सेव रिमोट की जगह ले लेता है।"],
-      ["कौन-से रिमोट काम करते हैं?","433.92MHz फ़्रीक्वेंसी पर चलने वाले रिमोट।"],
+      ["कौन-से रिमोट काम करते हैं?","433.92MHz फ़्रीक्वेंसी पर चलने वाले फ़िक्स्ड कोड रिमोट। बदलते कोड (Rolling code) वाले रिमोट सपोर्ट नहीं किए जाते।"],
       ["रिमोट खो जाए तो क्या करें?","एडमिन ऐप से सेव किया हुआ रिमोट हटा देता है, और पुराना रिमोट प्रवेश द्वार खोलना बंद कर देता है।"]
     ],
     "security-privacy": [
@@ -990,7 +990,7 @@
       ["ইন্টারনেট ছাড়া ফোন কীভাবে কন্ট্রোলারের সঙ্গে যুক্ত হয়?","প্রবেশপথের কাছে থাকলে ফোন Bluetooth দিয়ে সরাসরি কন্ট্রোলারের সঙ্গে যুক্ত হয়। এই সংযোগে সার্ভার, মোবাইল নেটওয়ার্ক বা রাউটার কোনোটাই লাগে না।"],
       ["ভেতরে ঢুকতে কি আমার অতিথিদের ইন্টারনেট লাগবে?","শুধু আমন্ত্রণ লিংক পেতে আর অ্যাপে সাইন ইন করতে লাগে। প্রবেশপথটি তাঁরা গেটের কাছে দাঁড়িয়ে সরাসরি কন্ট্রোলারের সঙ্গে যুক্ত হয়েই খোলেন, ইন্টারনেট ছাড়া।"],
       ["তাহলে WiFi কখন লাগে?","শুধু WIFIGATE Manager প্ল্যানে। এই প্ল্যানে যেকোনো ব্রাউজার থেকে দূরে বসেই প্রবেশপথ খোলা যায়, ব্যবহারকারী ও ইতিহাসও পরিচালনা করা যায়। এ জন্য কন্ট্রোলার 2.4GHz ব্যান্ডের WiFi নেটওয়ার্কে যুক্ত থাকে। তখনও প্রবেশপথের কাছে ফোন থেকে খুলতে ইন্টারনেট লাগে না।"],
-      ["যোগাযোগের জন্য কি মাসিক বিল আসে?","না। প্রবেশপথে SIM কার্ড বা ইন্টারনেট প্ল্যান কিছুই নেই, তাই যোগাযোগের জন্য কোনো মাসিক বিলও নেই।","* প্রয়োজনে নেওয়া WIFIGATE For Business প্ল্যান বাদে।"]
+      ["যোগাযোগের জন্য কি মাসিক বিল আসে?","না। প্রবেশপথে SIM কার্ড বা ইন্টারনেট প্ল্যান কিছুই নেই, তাই যোগাযোগের জন্য কোনো মাসিক বিলও নেই।","* WIFIGATE For Business প্ল্যান বাদে, যদি সেগুলোর জন্য ডেটা সংযোগ লাগে।"]
     ],
     "stability": [
       ["ফোনের চার্জ শেষ হয়ে গেলে কী হবে?","কন্ট্রোলারের সঙ্গে যুক্ত করা RF রিমোট দিয়ে ঢোকা যায়।"],
@@ -999,7 +999,7 @@
     ],
     "quick-guest-invite": [
       ["আমন্ত্রণ কীভাবে পাঠাব?","অ্যাপে গেটটি ডান দিকে সোয়াইপ করলে Quick Access খুলবে। আমন্ত্রণ লিংক হিসেবে যায়, যেমন WhatsApp-এ, আর কয়েক সেকেন্ডেই অতিথির কাছে পৌঁছে যায়।"],
-      ["অতিথিকে কি অ্যাপ ইনস্টল করতে হবে?","হ্যাঁ। নিরাপত্তা এবং সুরক্ষিত ও এনক্রিপ্টেড প্রোটোকল নিশ্চিত করতে অতিথি WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। গেটে পৌঁছে তিনি নিজের ফোন থেকেই প্রবেশপথ খোলেন।"],
+      ["অতিথিকে কি অ্যাপ ইনস্টল করতে হবে?","হ্যাঁ। নিরাপত্তা এবং সুরক্ষিত ও এনক্রিপ্টেড যোগাযোগ নিশ্চিত করতে অতিথি WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। গেটে পৌঁছে তিনি নিজের ফোন থেকেই প্রবেশপথ খোলেন।"],
       ["আমন্ত্রণের মেয়াদ কতক্ষণ?","সাধারণ আমন্ত্রণে কখন শুরু আর কখন শেষ হবে, তা আপনি ঠিক করেন। দ্রুত আমন্ত্রণ, যেমন কুরিয়ারের জন্য, সঙ্গে সঙ্গেই শুরু হয় আর মেয়াদ থাকে 15 মিনিট থেকে 24 ঘণ্টা।"],
       ["কারা আমন্ত্রণ পাঠাতে পারেন?","অ্যাডমিনরা, আর যেসব ব্যবহারকারীকে অ্যাডমিন অতিথি আমন্ত্রণের অনুমতি দিয়েছেন।"],
       ["আমন্ত্রণ কি বাতিল করা যায়?","হ্যাঁ। যেকোনো ব্যবহারকারী নিজের পাঠানো সব আমন্ত্রণ একসঙ্গে বাতিল করতে পারেন, আর অ্যাডমিন যেকোনো ব্যবহারকারীর আমন্ত্রণ বাতিল করতে পারেন।"]
@@ -1026,9 +1026,9 @@
       ["কারা ইভেন্ট তৈরি করতে পারেন?","অ্যাডমিনরা, অ্যাপ থেকে।"]
     ],
     "rf-remote-pairing": [
-      ["রিমোট কীভাবে যুক্ত করব?","অ্যাডমিন অ্যাপে রিমোট যুক্ত করা শুরু করেন, তারপর 60 সেকেন্ডের মধ্যে রিমোটের বোতাম চাপেন। রিমোটটি কন্ট্রোলারে সংরক্ষিত হয়, আর তখন থেকেই সেটি দিয়ে প্রবেশপথ খোলা যায়।"],
+      ["রিমোট কীভাবে যুক্ত করব?","অ্যাডমিন অ্যাপে রিমোট যুক্ত করা শুরু করেন, তারপর কন্ট্রোলারের কাছে থেকে 60 সেকেন্ডের মধ্যে রিমোটের বোতাম চাপেন। রিমোটটি কন্ট্রোলারে সংরক্ষিত হয়, আর তখন থেকেই সেটি দিয়ে প্রবেশপথ খোলা যায়।"],
       ["কয়টি রিমোট যুক্ত করা যায়?","একটি। নতুন রিমোট যুক্ত করলে আগের সংরক্ষিত রিমোটের জায়গায় সেটি বসে।"],
-      ["কোন রিমোটগুলো চলবে?","যেসব রিমোট 433.92MHz ফ্রিকোয়েন্সিতে চলে।"],
+      ["কোন রিমোটগুলো চলবে?","ফিক্সড কোডের যেসব রিমোট 433.92MHz ফ্রিকোয়েন্সিতে চলে। রোলিং কোডের (Rolling code) রিমোট চলে না।"],
       ["রিমোট হারিয়ে গেলে কী করব?","অ্যাডমিন অ্যাপ থেকে সংরক্ষিত রিমোটটি মুছে দেন, এরপর পুরোনো রিমোটে আর প্রবেশপথ খোলে না।"]
     ],
     "security-privacy": [
@@ -1048,7 +1048,7 @@
       ["इंटरनेटशिवाय फोन कंट्रोलरशी कसा जोडला जातो?","तुम्ही प्रवेशद्वाराजवळ असता तेव्हा फोन Bluetooth वरून थेट कंट्रोलरशी जोडला जातो. हे कनेक्शन सर्व्हर, मोबाइल नेटवर्क किंवा राउटरमधून जात नाही."],
       ["माझ्या पाहुण्यांना आत येण्यासाठी इंटरनेट लागते का?","फक्त आमंत्रण लिंक मिळवण्यासाठी आणि ॲपमध्ये साइन इन करण्यासाठी. प्रवेशद्वार उघडताना मात्र त्यांचा फोन गेटजवळ थेट कंट्रोलरशी जोडला जातो, त्यासाठी इंटरनेट लागत नाही."],
       ["मग WiFi कधी लागते?","फक्त WIFIGATE Manager प्लॅनमध्ये. या प्लॅनमुळे कोणत्याही ब्राउझरवरून प्रवेशद्वार दुरून उघडता येते आणि वापरकर्त्यांचे व इतिहासाचे व्यवस्थापन करता येते. त्यासाठी कंट्रोलर 2.4GHz WiFi नेटवर्कशी जोडला जातो. तेव्हाही प्रवेशद्वाराजवळ फोनवरून उघडण्यासाठी इंटरनेट लागत नाही."],
-      ["कनेक्टिव्हिटीचे मासिक बिल येते का?","नाही. प्रवेशद्वारावर SIM कार्ड किंवा इंटरनेट प्लॅन नसतो, त्यामुळे कनेक्टिव्हिटीचे मासिक बिलही येत नाही.","* गरजेनुसार घेतलेले WIFIGATE For Business प्लॅन वगळता."]
+      ["कनेक्टिव्हिटीचे मासिक बिल येते का?","नाही. प्रवेशद्वारावर SIM कार्ड किंवा इंटरनेट प्लॅन नसतो, त्यामुळे कनेक्टिव्हिटीचे मासिक बिलही येत नाही.","* WIFIGATE For Business प्लॅन वगळता, जर त्यांत डेटा कनेक्शन आवश्यक असेल."]
     ],
     "stability": [
       ["फोनची बॅटरी संपली तर काय?","कंट्रोलरशी जोडलेल्या RF रिमोटने आत जाता येते."],
@@ -1057,7 +1057,7 @@
     ],
     "quick-guest-invite": [
       ["आमंत्रण कसे पाठवायचे?","ॲपमध्ये गेट उजवीकडे स्वाइप करून Quick Access उघडा. आमंत्रण लिंक म्हणून पाठवले जाते, उदाहरणार्थ WhatsApp वर, आणि काही सेकंदांत पाहुण्यांपर्यंत पोहोचते."],
-      ["पाहुण्यांना ॲप इन्स्टॉल करावे लागते का?","हो. सुरक्षिततेची आणि संरक्षित, एन्क्रिप्टेड प्रोटोकॉलची खात्री राहावी, यासाठी पाहुण्यांना WIFIGATE इन्स्टॉल करून Google किंवा Apple खाते व स्वतःचा फोन नंबर वापरून साइन इन करावे लागते. गेटवर पोहोचल्यावर ते फोनवरून प्रवेशद्वार उघडतात."],
+      ["पाहुण्यांना ॲप इन्स्टॉल करावे लागते का?","हो. सुरक्षितता जपली जावी आणि संवाद संरक्षित व एन्क्रिप्टेड राहावा, यासाठी पाहुण्यांना WIFIGATE इन्स्टॉल करून Google किंवा Apple खाते व स्वतःचा फोन नंबर वापरून साइन इन करावे लागते. गेटवर पोहोचल्यावर ते फोनवरून प्रवेशद्वार उघडतात."],
       ["आमंत्रण किती काळ वैध असते?","नेहमीच्या आमंत्रणात ते कधी सुरू होईल आणि कधी संपेल, हे तुम्ही निवडता. झटपट आमंत्रण, उदाहरणार्थ कुरिअरसाठी, लगेच सुरू होते आणि 15 मिनिटे ते 24 तास वैध असते."],
       ["आमंत्रणे कोण पाठवू शकते?","ॲडमिन, आणि ज्या वापरकर्त्यांना ॲडमिनने पाहुण्यांना आमंत्रण देण्याची परवानगी दिली आहे ते."],
       ["आमंत्रणे रद्द करता येतात का?","हो. प्रत्येक वापरकर्ता स्वतः पाठवलेली सर्व आमंत्रणे एकाच वेळी रद्द करू शकतो आणि ॲडमिन कोणत्याही वापरकर्त्याची आमंत्रणे रद्द करू शकतात."]
@@ -1084,9 +1084,9 @@
       ["इव्हेंट कोण तयार करू शकते?","ॲडमिन, ॲपमधून."]
     ],
     "rf-remote-pairing": [
-      ["रिमोट कसा जोडायचा?","ॲडमिन ॲपमध्ये रिमोट जोडणे सुरू करतात आणि 60 सेकंदांच्या आत रिमोटचे बटण दाबतात. रिमोट कंट्रोलरमध्ये जतन होतो आणि त्या क्षणापासून त्याने प्रवेशद्वार उघडते."],
+      ["रिमोट कसा जोडायचा?","ॲडमिन ॲपमध्ये रिमोट जोडणे सुरू करतात आणि 60 सेकंदांच्या आत कंट्रोलरजवळ रिमोटचे बटण दाबतात. रिमोट कंट्रोलरमध्ये जतन होतो आणि त्या क्षणापासून त्याने प्रवेशद्वार उघडते."],
       ["किती रिमोट जोडता येतात?","एक रिमोट. नवीन रिमोट जोडल्यास तो जतन केलेल्या रिमोटची जागा घेतो."],
-      ["कोणते रिमोट चालतात?","433.92MHz फ्रिक्वेन्सीवर चालणारे रिमोट."],
+      ["कोणते रिमोट चालतात?","433.92MHz फ्रिक्वेन्सीवर चालणारे, कायम एकच कोड वापरणारे (फिक्स्ड कोड) रिमोट. दर वेळी बदलणारा कोड (Rolling code) वापरणारे रिमोट चालत नाहीत."],
       ["रिमोट हरवला तर काय करायचे?","ॲडमिन जतन केलेला रिमोट ॲपमधून हटवतात. त्यानंतर जुन्या रिमोटने प्रवेशद्वार उघडत नाही."]
     ],
     "security-privacy": [
@@ -1106,7 +1106,7 @@
       ["ఇంటర్నెట్ లేకుండా ఫోన్ కంట్రోలర్‌కు ఎలా కనెక్ట్ అవుతుంది?","మీరు ప్రవేశ ద్వారం దగ్గర ఉన్నప్పుడు ఫోన్ Bluetooth ద్వారా నేరుగా కంట్రోలర్‌కు కనెక్ట్ అవుతుంది. మధ్యలో సర్వర్, మొబైల్ నెట్‌వర్క్ లేదా రూటర్ ఏదీ ఉండదు."],
       ["నా అతిథులు లోపలికి రావడానికి ఇంటర్నెట్ అవసరమా?","ఆహ్వాన లింక్ అందుకోవడానికి, యాప్‌లో సైన్ ఇన్ చేయడానికి మాత్రమే అవసరం. గేట్ దగ్గర వారి ఫోన్ నేరుగా కంట్రోలర్‌కు కనెక్ట్ అవుతుంది, కాబట్టి ఇంటర్నెట్ లేకుండానే తెరవవచ్చు."],
       ["మరి WiFi ఎప్పుడు అవసరం?","WIFIGATE Manager ప్లాన్‌కు మాత్రమే. దీనితో దూరం నుంచి తెరవవచ్చు, ఏ బ్రౌజర్ నుంచైనా యూజర్లను, చరిత్రను నిర్వహించవచ్చు. ఈ ప్లాన్‌లో కంట్రోలర్ 2.4GHz WiFi నెట్‌వర్క్‌కు కనెక్ట్ అవుతుంది. అప్పుడు కూడా ప్రవేశ ద్వారం దగ్గర ఫోన్‌తో తెరవడానికి ఇంటర్నెట్ అవసరం లేదు."],
-      ["కనెక్టివిటీకి నెలవారీ బిల్లు ఉంటుందా?","లేదు. ప్రవేశ ద్వారం దగ్గర SIM కార్డ్ గానీ ఇంటర్నెట్ ప్లాన్ గానీ ఉండదు, కాబట్టి కనెక్టివిటీకి నెలవారీ బిల్లు ఉండదు.","* అవసరమైతే తీసుకునే WIFIGATE For Business ప్లాన్‌లకు ఇది వర్తించదు."]
+      ["కనెక్టివిటీకి నెలవారీ బిల్లు ఉంటుందా?","లేదు. ప్రవేశ ద్వారం దగ్గర SIM కార్డ్ గానీ ఇంటర్నెట్ ప్లాన్ గానీ ఉండదు, కాబట్టి కనెక్టివిటీకి నెలవారీ బిల్లు ఉండదు.","* WIFIGATE For Business ప్లాన్‌లకు కనెక్టివిటీ అవసరమైతే, వాటికి ఇది వర్తించదు."]
     ],
     "stability": [
       ["ఫోన్ బ్యాటరీ అయిపోతే ఏం చేయాలి?","కంట్రోలర్‌కు జోడించిన RF రిమోట్‌తో లోపలికి వెళ్లవచ్చు."],
@@ -1142,9 +1142,9 @@
       ["ఈవెంట్‌లను ఎవరు క్రియేట్ చేయగలరు?","అడ్మిన్‌లు, యాప్ నుంచి."]
     ],
     "rf-remote-pairing": [
-      ["రిమోట్‌ను ఎలా జోడించాలి?","అడ్మిన్ యాప్‌లో 60 సెకన్ల లెర్నింగ్ విండో తెరిచి, రిమోట్‌లోని బటన్ నొక్కుతారు. రిమోట్ కంట్రోలర్‌లో సేవ్ అవుతుంది, ఆ క్షణం నుంచే దానితో ప్రవేశ ద్వారం తెరుచుకుంటుంది."],
+      ["రిమోట్‌ను ఎలా జోడించాలి?","అడ్మిన్ యాప్‌లో 60 సెకన్ల లెర్నింగ్ విండో తెరిచి, కంట్రోలర్ దగ్గర రిమోట్‌లోని బటన్ నొక్కుతారు. రిమోట్ కంట్రోలర్‌లో సేవ్ అవుతుంది, ఆ క్షణం నుంచే దానితో ప్రవేశ ద్వారం తెరుచుకుంటుంది."],
       ["ఎన్ని రిమోట్‌లు జోడించవచ్చు?","ఒక్క రిమోట్. కొత్త రిమోట్‌ను జోడిస్తే, సేవ్ అయి ఉన్న రిమోట్ స్థానంలో అది వస్తుంది."],
-      ["ఏ రిమోట్‌లు పనిచేస్తాయి?","433.92MHz ఫ్రీక్వెన్సీలో పనిచేసే రిమోట్‌లు."],
+      ["ఏ రిమోట్‌లు పనిచేస్తాయి?","433.92MHz ఫ్రీక్వెన్సీలో పనిచేసే, ఫిక్స్‌డ్ కోడ్ ఉన్న రిమోట్‌లు. ప్రతిసారీ మారే కోడ్ (Rolling code) ఉన్న రిమోట్‌లకు సపోర్ట్ లేదు."],
       ["రిమోట్ పోతే ఏం చేయాలి?","సేవ్ అయి ఉన్న రిమోట్‌ను అడ్మిన్ యాప్ నుంచి తొలగిస్తారు. ఆ తర్వాత పాత రిమోట్‌తో ప్రవేశ ద్వారం తెరుచుకోదు."]
     ],
     "security-privacy": [
@@ -1164,7 +1164,7 @@
       ["没有网络，手机怎么连接控制器？","在门口附近时，手机通过 Bluetooth 直接连接控制器，不经过服务器、移动网络或路由器。"],
       ["访客需要联网才能进门吗？","只有接收邀请链接和登录 App 时需要联网。开门时，访客就在大门旁，手机直接连接控制器，无需联网。"],
       ["那什么时候需要 WiFi？","只有 WIFIGATE Manager 方案需要。该方案支持在任意浏览器中远程开门、管理用户和查看通行记录，控制器需要连接 2.4GHz 频段的 WiFi 网络。即便如此，在门口用手机开门仍然无需联网。"],
-      ["每个月有通信费用吗？","没有。出入口没有 SIM 卡，也没有流量套餐，因此没有每月的通信账单。","* 按需选用的 WIFIGATE For Business 方案除外。"]
+      ["每个月有通信费用吗？","没有。出入口没有 SIM 卡，也没有流量套餐，因此没有每月的通信账单。","* 需要网络通信的 WIFIGATE For Business 方案除外。"]
     ],
     "stability": [
       ["手机没电了怎么办？","可以用已与控制器对码的 RF 遥控器开门。"],
@@ -1173,7 +1173,7 @@
     ],
     "quick-guest-invite": [
       ["怎么发送邀请？","在 App 中向右滑动大门，进入 Quick Access。邀请以链接形式发送，例如通过 WhatsApp，几秒钟就能送达访客。"],
-      ["访客需要安装 App 吗？","需要。为了保障安全并使用受保护的加密协议，访客需安装 WIFIGATE，并用 Google 或 Apple 账号以及自己的手机号码登录。到了大门口，用手机即可开门。"],
+      ["访客需要安装 App 吗？","需要。为了保障安全，并确保通信受到保护和加密，访客需安装 WIFIGATE，并用 Google 或 Apple 账号以及自己的手机号码登录。到了大门口，用手机即可开门。"],
       ["邀请的有效期是多久？","普通邀请可以选择开始和结束时间。快速邀请（例如发给快递员）立即生效，有效期为 15 分钟到 24 小时。"],
       ["谁可以发送邀请？","管理员，以及经管理员允许邀请访客的用户。"],
       ["可以撤销邀请吗？","可以。每位用户都能一次性撤销自己发出的所有邀请，管理员可以撤销任何用户发出的邀请。"]
@@ -1200,9 +1200,9 @@
       ["谁可以创建定时事件？","管理员，在 App 中创建。"]
     ],
     "rf-remote-pairing": [
-      ["怎么给遥控器对码？","管理员在 App 中开启 60 秒的对码时间，然后按下遥控器上的按键。遥控器保存到控制器后，马上就能开门。"],
+      ["怎么给遥控器对码？","管理员在 App 中开启 60 秒的对码时间，然后在控制器旁按下遥控器上的按键。遥控器保存到控制器后，马上就能开门。"],
       ["可以对码多少个遥控器？","一个。新遥控器对码后，会取代已保存的遥控器。"],
-      ["支持哪些遥控器？","工作频率为 433.92MHz 的遥控器。"],
+      ["支持哪些遥控器？","工作频率为 433.92MHz 的固定码遥控器。不支持滚动码（Rolling code）遥控器。"],
       ["遥控器丢了怎么办？","管理员在 App 中删除已保存的遥控器，旧遥控器就无法再开门了。"]
     ],
     "security-privacy": [
@@ -1222,7 +1222,7 @@
       ["沒有網路，手機要怎麼連上控制器？","您在入口附近時，手機會透過 Bluetooth 直接連上控制器，不經過伺服器、行動網路或路由器。"],
       ["我的訪客需要網路才能進入嗎？","只有接收邀請連結和登入 App 時才需要。開門時，訪客在大門旁用手機直接連上控制器，不需要網路。"],
       ["那什麼時候才需要 WiFi？","只有 WIFIGATE Manager 方案需要，這個方案讓您從任何瀏覽器遠端開門、管理使用者並查看紀錄。使用此方案時，控制器會連上 2.4GHz 的 WiFi 網路。即便如此，在入口旁用手機開門仍然不需要網路。"],
-      ["每個月要付通訊費嗎？","不用。入口處沒有 SIM 卡，也沒有行動數據方案，所以沒有每月的通訊費。","* 視需要選用的 WIFIGATE For Business 方案除外。"]
+      ["每個月要付通訊費嗎？","不用。入口處沒有 SIM 卡，也沒有行動數據方案，所以沒有每月的通訊費。","* WIFIGATE For Business 方案若需要數據連線，則不在此限。"]
     ],
     "stability": [
       ["手機沒電了怎麼辦？","您可以使用已與控制器對碼的 RF 遙控器進入。"],
@@ -1258,9 +1258,9 @@
       ["誰可以建立事件？","管理員可以在 App 中建立。"]
     ],
     "rf-remote-pairing": [
-      ["遙控器要怎麼對碼？","管理員在 App 中開啟 60 秒的對碼模式，然後按下遙控器上的按鍵。遙控器會儲存到控制器中，從那一刻起就能開啟入口。"],
+      ["遙控器要怎麼對碼？","管理員在 App 中開啟 60 秒的對碼模式，然後在控制器附近按下遙控器上的按鍵。遙控器會儲存到控制器中，從那一刻起就能開啟入口。"],
       ["可以為幾支遙控器對碼？","一支。為新的遙控器對碼後，原本儲存的遙控器就會被取代。"],
-      ["哪些遙控器適用？","使用 433.92MHz 頻率的遙控器。"],
+      ["哪些遙控器適用？","使用 433.92MHz 頻率的固定碼遙控器。不支援滾碼（Rolling code）遙控器。"],
       ["遙控器遺失了怎麼辦？","管理員在 App 中刪除已儲存的遙控器後，舊遙控器就無法再開啟入口。"]
     ],
     "security-privacy": [
@@ -1280,7 +1280,7 @@
       ["インターネットなしで、スマートフォンはどうやってコントローラーにつながるのですか？","入口の近くにいるとき、スマートフォンが Bluetooth でコントローラーに直接つながります。サーバー、携帯電話回線、ルーターは経由しません。"],
       ["ゲストが入るのにインターネットは必要ですか？","必要なのは、招待リンクを受け取ってアプリにログインするときだけです。入口は、ゲートのそばでコントローラーに直接接続して開けるため、インターネットは要りません。"],
       ["では、Wi-Fi が必要なのはどんなときですか？","WIFIGATE Manager プランを使うときだけです。どのブラウザからでも、遠隔で開けたり、ユーザーや履歴を管理したりできるプランで、コントローラーを 2.4GHz の Wi-Fi ネットワークに接続します。その場合でも、入口の近くでスマートフォンから開けるときは、インターネットなしで使えます。"],
-      ["毎月の通信料はかかりますか？","いいえ。入口には SIM カードもデータ通信プランもないので、毎月の通信料はかかりません。","* 必要に応じて利用する WIFIGATE For Business プランを除きます。"]
+      ["毎月の通信料はかかりますか？","いいえ。入口には SIM カードもデータ通信プランもないので、毎月の通信料はかかりません。","* 通信回線が必要な場合の WIFIGATE For Business プランを除きます。"]
     ],
     "stability": [
       ["スマートフォンの電池が切れたらどうなりますか？","コントローラーに登録した RF リモコンで入れます。"],
@@ -1289,7 +1289,7 @@
     ],
     "quick-guest-invite": [
       ["招待はどうやって送りますか？","アプリでゲートを右にスワイプし、Quick Access を開きます。招待は WhatsApp などでリンクとして送信され、数秒でゲストに届きます。"],
-      ["ゲストもアプリをインストールする必要がありますか？","はい。安全を確保し、暗号化で保護されたプロトコルを使うために、ゲストは WIFIGATE をインストールし、Google または Apple のアカウントと自分の電話番号でログインします。ゲートに着いたら、スマートフォンで入口を開けます。"],
+      ["ゲストもアプリをインストールする必要がありますか？","はい。セキュリティを確保し、通信を暗号化して保護するために、ゲストは WIFIGATE をインストールし、Google または Apple のアカウントと自分の電話番号でログインします。ゲートに着いたら、スマートフォンで入口を開けます。"],
       ["招待の有効期間はどれくらいですか？","通常の招待では、開始と終了のタイミングを選べます。配達員などに送るクイック招待はすぐに有効になり、有効期間は 15 分から 24 時間までです。"],
       ["招待を送れるのは誰ですか？","管理者と、ゲストの招待を管理者から許可されたユーザーです。"],
       ["招待を取り消すことはできますか？","はい。どのユーザーも、自分が送った招待をまとめて取り消せます。管理者は、どのユーザーの招待でも取り消せます。"]
@@ -1316,9 +1316,9 @@
       ["イベントを作成できるのは誰ですか？","管理者です。アプリから作成できます。"]
     ],
     "rf-remote-pairing": [
-      ["リモコンはどうやって登録しますか？","管理者がアプリで 60 秒間の登録受付を始め、リモコンのボタンを押します。リモコンがコントローラーに保存され、その時点から入口を開けられるようになります。"],
+      ["リモコンはどうやって登録しますか？","管理者がアプリで 60 秒間の登録受付を始め、コントローラーの近くでリモコンのボタンを押します。リモコンがコントローラーに保存され、その時点から入口を開けられるようになります。"],
       ["リモコンはいくつ登録できますか？","ひとつだけです。新しいリモコンを登録すると、保存済みのリモコンと置き換わります。"],
-      ["どのリモコンに対応していますか？","周波数 433.92MHz で動作するリモコンです。"],
+      ["どのリモコンに対応していますか？","周波数 433.92MHz で動作する、固定コード式のリモコンです。コードが毎回変わるローリングコード式のリモコンには対応していません。"],
       ["リモコンをなくしたらどうすればよいですか？","管理者がアプリで保存済みのリモコンを削除すると、そのリモコンでは入口を開けられなくなります。"]
     ],
     "security-privacy": [
@@ -1338,7 +1338,7 @@
       ["인터넷 없이 스마트폰이 어떻게 컨트롤러에 연결되나요?","출입구 근처에 있으면 스마트폰이 Bluetooth로 컨트롤러에 직접 연결됩니다. 서버나 이동통신망, 공유기를 거치지 않습니다."],
       ["게스트가 들어오려면 인터넷이 필요한가요?","초대 링크를 받고 앱에 로그인할 때만 필요합니다. 출입구를 열 때는 게이트 앞에서 스마트폰이 컨트롤러에 직접 연결되므로 인터넷이 필요 없습니다."],
       ["그럼 WiFi는 언제 필요한가요?","WIFIGATE Manager 요금제에서만 필요합니다. 어떤 브라우저에서든 원격으로 출입구를 열고 사용자와 기록을 관리할 수 있는 요금제로, 컨트롤러를 2.4GHz WiFi 네트워크에 연결합니다. 이때도 출입구 근처에서는 인터넷 없이 스마트폰으로 열 수 있습니다."],
-      ["매달 내는 통신 요금이 있나요?","아니요. 출입구에 SIM 카드도 데이터 요금제도 없으므로 매달 내는 통신 요금이 없습니다.","* 필요에 따라 선택하는 WIFIGATE For Business 요금제는 제외됩니다."]
+      ["매달 내는 통신 요금이 있나요?","아니요. 출입구에 SIM 카드도 데이터 요금제도 없으므로 매달 내는 통신 요금이 없습니다.","* WIFIGATE For Business 요금제에서 데이터 통신 연결이 필요한 경우는 제외됩니다."]
     ],
     "stability": [
       ["스마트폰 배터리가 다 떨어지면 어떻게 하나요?","컨트롤러에 등록된 RF 리모컨으로 들어갈 수 있습니다."],
@@ -1347,7 +1347,7 @@
     ],
     "quick-guest-invite": [
       ["초대는 어떻게 보내나요?","앱에서 게이트를 오른쪽으로 밀어 Quick Access를 여세요. 초대는 WhatsApp 등을 통해 링크로 전송되며, 몇 초 안에 게스트에게 도착합니다."],
-      ["게스트도 앱을 설치해야 하나요?","네. 안전을 지키고 암호화된 보안 프로토콜을 사용하기 위해, 게스트는 WIFIGATE를 설치하고 Google 또는 Apple 계정과 본인 전화번호로 로그인합니다. 게이트에 도착하면 스마트폰으로 출입구를 엽니다."],
+      ["게스트도 앱을 설치해야 하나요?","네. 보안을 유지하고 통신을 암호화해 보호하기 위해, 게스트는 WIFIGATE를 설치하고 Google 또는 Apple 계정과 본인 전화번호로 로그인합니다. 게이트에 도착하면 스마트폰으로 출입구를 엽니다."],
       ["초대는 얼마 동안 유효한가요?","일반 초대는 시작 시간과 종료 시간을 직접 정합니다. 택배 기사 등에게 보내는 빠른 초대는 바로 시작되며 15분에서 24시간까지 유효합니다."],
       ["초대는 누가 보낼 수 있나요?","관리자, 그리고 관리자가 게스트 초대를 허용한 사용자가 보낼 수 있습니다."],
       ["초대를 취소할 수 있나요?","네. 사용자는 자신이 보낸 초대를 한꺼번에 모두 취소할 수 있고, 관리자는 모든 사용자의 초대를 취소할 수 있습니다."]
@@ -1374,9 +1374,9 @@
       ["이벤트는 누가 만들 수 있나요?","관리자가 앱에서 만들 수 있습니다."]
     ],
     "rf-remote-pairing": [
-      ["리모컨은 어떻게 등록하나요?","관리자가 앱에서 등록을 시작하고 60초 안에 리모컨 버튼을 누르면 됩니다. 리모컨이 컨트롤러에 저장되고, 그때부터 출입구를 열 수 있습니다."],
+      ["리모컨은 어떻게 등록하나요?","관리자가 앱에서 등록을 시작하고, 컨트롤러 근처에서 60초 안에 리모컨 버튼을 누르면 됩니다. 리모컨이 컨트롤러에 저장되고, 그때부터 출입구를 열 수 있습니다."],
       ["리모컨은 몇 개까지 등록할 수 있나요?","한 개입니다. 새 리모컨을 등록하면 저장된 리모컨이 교체됩니다."],
-      ["어떤 리모컨을 쓸 수 있나요?","433.92MHz 주파수로 작동하는 리모컨을 쓸 수 있습니다."],
+      ["어떤 리모컨을 쓸 수 있나요?","433.92MHz 주파수로 작동하는 고정 코드 방식의 리모컨을 쓸 수 있습니다. 코드가 매번 바뀌는 롤링 코드(Rolling code) 방식의 리모컨은 지원되지 않습니다."],
       ["리모컨을 잃어버리면 어떻게 하나요?","관리자가 앱에서 저장된 리모컨을 삭제하면, 이전 리모컨으로는 더 이상 출입구를 열 수 없습니다."]
     ],
     "security-privacy": [
@@ -1396,7 +1396,7 @@
       ["Hvordan får telefonen forbindelse til controlleren uden internet?","Når du er ved indgangen, opretter telefonen forbindelse direkte til controlleren via Bluetooth. Forbindelsen går ikke gennem en server, mobilnettet eller en router."],
       ["Skal mine gæster have internet for at komme ind?","Kun for at modtage invitationslinket og logge ind i appen. Selve indgangen åbner de ved porten, direkte via controlleren og uden internet."],
       ["Hvornår skal jeg så bruge WiFi?","Kun med WIFIGATE Manager-planen, som giver dig fjernåbning, brugerstyring og historik fra enhver browser. Med den plan er controlleren forbundet til et WiFi-netværk på 2,4 GHz. Selv da kan du åbne med telefonen ved indgangen uden internet."],
-      ["Er der en månedlig regning for dataforbindelsen?","Nej. Der er hverken SIM-kort eller dataabonnement ved indgangen, så der kommer ingen månedlig regning for dataforbindelsen.","* Gælder ikke WIFIGATE For Business-planer, hvis du har brug for en."]
+      ["Er der en månedlig regning for dataforbindelsen?","Nej. Der er hverken SIM-kort eller dataabonnement ved indgangen, så der kommer ingen månedlig regning for dataforbindelsen.","* Gælder ikke WIFIGATE For Business-planer, hvis de kræver en dataforbindelse."]
     ],
     "stability": [
       ["Hvad sker der, hvis telefonen løber tør for strøm?","Du kan komme ind med en RF-fjernbetjening, der er indlært i controlleren."],
@@ -1432,9 +1432,9 @@
       ["Hvem kan oprette hændelser?","Administratorerne, i appen."]
     ],
     "rf-remote-pairing": [
-      ["Hvordan indlærer jeg en fjernbetjening?","Administratoren starter indlæringen i appen og har så 60 sekunder til at trykke på knappen på fjernbetjeningen. Fjernbetjeningen gemmes i controlleren, og fra det øjeblik åbner den indgangen."],
+      ["Hvordan indlærer jeg en fjernbetjening?","Administratoren starter indlæringen i appen og har så 60 sekunder til at trykke på knappen på fjernbetjeningen tæt på controlleren. Fjernbetjeningen gemmes i controlleren, og fra det øjeblik åbner den indgangen."],
       ["Hvor mange fjernbetjeninger kan jeg indlære?","Én fjernbetjening. Når du indlærer en ny, erstatter den fjernbetjeningen, der er gemt."],
-      ["Hvilke fjernbetjeninger passer?","Fjernbetjeninger, der bruger frekvensen 433.92MHz."],
+      ["Hvilke fjernbetjeninger passer?","Fjernbetjeninger med fast kode, der bruger frekvensen 433.92MHz. Fjernbetjeninger med rullende kode (Rolling code) understøttes ikke."],
       ["Hvad gør jeg, hvis fjernbetjeningen bliver væk?","Administratoren sletter den gemte fjernbetjening i appen, og så kan den gamle fjernbetjening ikke længere åbne indgangen."]
     ],
     "security-privacy": [
@@ -1454,7 +1454,7 @@
       ["Hur ansluter mobilen till styrenheten utan internet?","Mobilen ansluter direkt till styrenheten via Bluetooth när du är nära ingången. Anslutningen går inte via någon server, något mobilnät eller någon router."],
       ["Behöver mina gäster internet för att komma in?","Bara för att ta emot inbjudningslänken och logga in i appen. Väl på plats vid grinden öppnar de via en direkt anslutning till styrenheten, utan internet."],
       ["När behövs WiFi ändå?","Bara med WIFIGATE Manager-planen, som gör det möjligt att öppna på distans och hantera användare och historik från valfri webbläsare. Med den planen ansluts styrenheten till ett WiFi-nätverk på 2,4 GHz. Även då går det att öppna med mobilen vid ingången utan internet."],
-      ["Tillkommer någon månadskostnad för uppkoppling?","Nej. Vid ingången finns varken SIM-kort eller dataabonnemang, och därför ingen månadskostnad för uppkoppling.","* Undantag: planerna i WIFIGATE For Business, om du behöver en sådan."]
+      ["Tillkommer någon månadskostnad för uppkoppling?","Nej. Vid ingången finns varken SIM-kort eller dataabonnemang, och därför ingen månadskostnad för uppkoppling.","* Undantag: planerna i WIFIGATE For Business, om de kräver uppkoppling."]
     ],
     "stability": [
       ["Vad händer om mobilens batteri tar slut?","Då kan du komma in med en RF-fjärrkontroll som är inlärd i styrenheten."],
@@ -1490,9 +1490,9 @@
       ["Vem kan skapa händelser?","Administratörerna, i appen."]
     ],
     "rf-remote-pairing": [
-      ["Hur lär man in en fjärrkontroll?","Administratören startar en inlärning på 60 sekunder i appen och trycker på knappen på fjärrkontrollen. Fjärrkontrollen sparas i styrenheten och öppnar ingången från den stunden."],
+      ["Hur lär man in en fjärrkontroll?","Administratören startar en inlärning på 60 sekunder i appen och trycker på knappen på fjärrkontrollen, nära styrenheten. Fjärrkontrollen sparas i styrenheten och öppnar ingången från den stunden."],
       ["Hur många fjärrkontroller går det att lära in?","En. När du lär in en ny fjärrkontroll ersätts den som redan är sparad."],
-      ["Vilka fjärrkontroller passar?","Fjärrkontroller som arbetar på frekvensen 433.92MHz."],
+      ["Vilka fjärrkontroller passar?","Fjärrkontroller med fast kod som arbetar på frekvensen 433.92MHz. Fjärrkontroller med rullande kod (Rolling code) stöds inte."],
       ["Vad gör jag om fjärrkontrollen kommer bort?","Administratören tar bort den sparade fjärrkontrollen i appen. Därefter kan den gamla fjärrkontrollen inte längre öppna ingången."]
     ],
     "security-privacy": [
@@ -1512,7 +1512,7 @@
       ["Πώς συνδέεται το κινητό με τον ελεγκτή χωρίς διαδίκτυο;","Όταν βρίσκεστε κοντά στην είσοδο, το κινητό συνδέεται απευθείας με τον ελεγκτή μέσω Bluetooth. Η σύνδεση δεν περνά από διακομιστή, δίκτυο κινητής τηλεφωνίας ή router."],
       ["Χρειάζονται διαδίκτυο οι επισκέπτες μου για να μπουν;","Μόνο για να λάβουν τον σύνδεσμο της πρόσκλησης και να συνδεθούν στην εφαρμογή. Το άνοιγμα της εισόδου γίνεται δίπλα στην πύλη, με απευθείας σύνδεση με τον ελεγκτή, χωρίς διαδίκτυο."],
       ["Πότε χρειάζεται τελικά WiFi;","Μόνο στο πρόγραμμα WIFIGATE Manager, που επιτρέπει άνοιγμα από απόσταση, διαχείριση χρηστών και πρόσβαση στο ιστορικό από οποιοδήποτε πρόγραμμα περιήγησης. Με το WIFIGATE Manager, ο ελεγκτής συνδέεται σε δίκτυο WiFi στα 2.4GHz. Ακόμη και τότε, το άνοιγμα από το κινητό κοντά στην είσοδο λειτουργεί χωρίς διαδίκτυο."],
-      ["Υπάρχει μηνιαίος λογαριασμός για τη σύνδεση;","Όχι. Στην είσοδο δεν υπάρχει κάρτα SIM ούτε πακέτο δεδομένων, άρα δεν υπάρχει μηνιαίος λογαριασμός για τη σύνδεση.","* Εκτός από τα προγράμματα WIFIGATE For Business, αν τα χρειαστείτε."]
+      ["Υπάρχει μηνιαίος λογαριασμός για τη σύνδεση;","Όχι. Στην είσοδο δεν υπάρχει κάρτα SIM ούτε πακέτο δεδομένων, άρα δεν υπάρχει μηνιαίος λογαριασμός για τη σύνδεση.","* Εκτός από τα προγράμματα WIFIGATE For Business, αν χρειάζονται σύνδεση δεδομένων."]
     ],
     "stability": [
       ["Τι γίνεται αν τελειώσει η μπαταρία του κινητού;","Μπορείτε να μπείτε με ένα τηλεχειριστήριο RF που έχει καταχωριστεί στον ελεγκτή."],
@@ -1521,7 +1521,7 @@
     ],
     "quick-guest-invite": [
       ["Πώς στέλνω μια πρόσκληση;","Στην εφαρμογή, σύρετε την πύλη προς τα δεξιά για να ανοίξετε το Quick Access. Η πρόσκληση στέλνεται ως σύνδεσμος, για παράδειγμα στο WhatsApp, και φτάνει στον επισκέπτη μέσα σε δευτερόλεπτα."],
-      ["Πρέπει ο επισκέπτης να εγκαταστήσει την εφαρμογή;","Ναι. Για ασφαλή χρήση, με προστατευμένο και κρυπτογραφημένο πρωτόκολλο, ο επισκέπτης εγκαθιστά το WIFIGATE και συνδέεται με λογαριασμό Google ή Apple και τον αριθμό του κινητού του. Όταν φτάσει στην πύλη, ανοίγει την είσοδο από το κινητό."],
+      ["Πρέπει ο επισκέπτης να εγκαταστήσει την εφαρμογή;","Ναι. Για λόγους ασφάλειας και για προστατευμένη, κρυπτογραφημένη επικοινωνία, ο επισκέπτης εγκαθιστά το WIFIGATE και συνδέεται με λογαριασμό Google ή Apple και τον αριθμό του κινητού του. Όταν φτάσει στην πύλη, ανοίγει την είσοδο από το κινητό."],
       ["Για πόσο ισχύει μια πρόσκληση;","Στην κανονική πρόσκληση επιλέγετε εσείς πότε αρχίζει και πότε λήγει. Η γρήγορη πρόσκληση, για παράδειγμα για έναν διανομέα, αρχίζει αμέσως και ισχύει από 15 λεπτά έως 24 ώρες."],
       ["Ποιος μπορεί να στέλνει προσκλήσεις;","Οι διαχειριστές, καθώς και οι χρήστες στους οποίους ο διαχειριστής έχει επιτρέψει να προσκαλούν επισκέπτες."],
       ["Μπορώ να ακυρώσω προσκλήσεις;","Ναι. Κάθε χρήστης μπορεί να ακυρώσει με μία κίνηση όλες τις προσκλήσεις που έχει στείλει, και ο διαχειριστής μπορεί να ακυρώσει τις προσκλήσεις οποιουδήποτε χρήστη."]
@@ -1548,9 +1548,9 @@
       ["Ποιος μπορεί να δημιουργεί συμβάντα;","Οι διαχειριστές, από την εφαρμογή."]
     ],
     "rf-remote-pairing": [
-      ["Πώς γίνεται η εκμάθηση ενός τηλεχειριστηρίου;","Ο διαχειριστής ξεκινά την εκμάθηση από την εφαρμογή και, μέσα σε 60 δευτερόλεπτα, πατά το κουμπί του τηλεχειριστηρίου. Το τηλεχειριστήριο αποθηκεύεται στον ελεγκτή και από εκείνη τη στιγμή ανοίγει την είσοδο."],
+      ["Πώς γίνεται η εκμάθηση ενός τηλεχειριστηρίου;","Ο διαχειριστής ξεκινά την εκμάθηση από την εφαρμογή και, μέσα σε 60 δευτερόλεπτα, πατά το κουμπί του τηλεχειριστηρίου, κοντά στον ελεγκτή. Το τηλεχειριστήριο αποθηκεύεται στον ελεγκτή και από εκείνη τη στιγμή ανοίγει την είσοδο."],
       ["Πόσα τηλεχειριστήρια μπορώ να καταχωρίσω;","Ένα τηλεχειριστήριο. Η εκμάθηση νέου τηλεχειριστηρίου αντικαθιστά το αποθηκευμένο."],
-      ["Ποια τηλεχειριστήρια είναι συμβατά;","Τηλεχειριστήρια που λειτουργούν στη συχνότητα 433.92MHz."],
+      ["Ποια τηλεχειριστήρια είναι συμβατά;","Τηλεχειριστήρια σταθερού κωδικού που λειτουργούν στη συχνότητα 433.92MHz. Τα τηλεχειριστήρια κυλιόμενου κωδικού (Rolling code) δεν υποστηρίζονται."],
       ["Τι κάνω αν χαθεί το τηλεχειριστήριο;","Ο διαχειριστής διαγράφει το αποθηκευμένο τηλεχειριστήριο από την εφαρμογή, και το παλιό τηλεχειριστήριο σταματά να ανοίγει την είσοδο."]
     ],
     "security-privacy": [
@@ -1570,7 +1570,7 @@
       ["Cum se conectează telefonul la controler fără internet?","Când sunteți lângă intrare, telefonul se conectează direct la controler, prin Bluetooth. Conexiunea nu trece printr-un server, prin rețeaua mobilă sau printr-un router."],
       ["Oaspeții mei au nevoie de internet ca să intre?","Doar pentru a primi linkul de invitație și a se conecta în aplicație. Intrarea propriu-zisă o deschid lângă poartă, direct prin controler, fără internet."],
       ["Și totuși, când este nevoie de Wi-Fi?","Doar în planul WIFIGATE Manager, care permite deschiderea de la distanță și gestionarea utilizatorilor și a istoricului din orice browser. În acest plan, controlerul se conectează la o rețea Wi-Fi de 2,4 GHz. Chiar și atunci, deschiderea de pe telefon lângă intrare funcționează fără internet."],
-      ["Există o factură lunară pentru comunicații?","Nu. La intrare nu există card SIM și nici abonament de date mobile, deci nu există nicio factură lunară pentru comunicații.","* Cu excepția planurilor WIFIGATE For Business, dacă aveți nevoie de ele."]
+      ["Există o factură lunară pentru comunicații?","Nu. La intrare nu există card SIM și nici abonament de date mobile, deci nu există nicio factură lunară pentru comunicații.","* Cu excepția planurilor WIFIGATE For Business, dacă au nevoie de o conexiune de date."]
     ],
     "stability": [
       ["Ce se întâmplă dacă mi s-a descărcat telefonul?","Puteți intra cu o telecomandă RF asociată cu controlerul."],
@@ -1579,7 +1579,7 @@
     ],
     "quick-guest-invite": [
       ["Cum trimit o invitație?","În aplicație, glisați poarta spre dreapta și ajungeți la Quick Access. Invitația se trimite ca link, de exemplu pe WhatsApp, și ajunge la oaspete în câteva secunde."],
-      ["Oaspetele trebuie să instaleze aplicația?","Da. Ca totul să fie sigur și să treacă printr-un protocol protejat și criptat, oaspetele instalează WIFIGATE și se conectează cu un cont Google sau Apple și cu numărul său de telefon. Când ajunge la poartă, deschide intrarea de pe telefon."],
+      ["Oaspetele trebuie să instaleze aplicația?","Da. Pentru securitate și pentru o comunicare protejată și criptată, oaspetele instalează WIFIGATE și se conectează cu un cont Google sau Apple și cu numărul său de telefon. Când ajunge la poartă, deschide intrarea de pe telefon."],
       ["Cât timp este valabilă invitația?","La o invitație obișnuită alegeți când începe și când se termină. O invitație rapidă, de exemplu pentru un curier, începe imediat și este valabilă între 15 minute și 24 de ore."],
       ["Cine poate trimite invitații?","Administratorii și utilizatorii cărora administratorul le-a permis să invite oaspeți."],
       ["Pot anula invitațiile?","Da. Orice utilizator poate anula dintr-o singură mișcare toate invitațiile pe care le-a trimis, iar administratorul poate anula invitațiile oricărui utilizator."]
@@ -1606,9 +1606,9 @@
       ["Cine poate crea evenimente?","Administratorii, din aplicație."]
     ],
     "rf-remote-pairing": [
-      ["Cum asociez o telecomandă?","Administratorul pornește asocierea în aplicație și, în cel mult 60 de secunde, apasă butonul de pe telecomandă. Telecomanda se salvează în controler și, din acel moment, deschide intrarea."],
+      ["Cum asociez o telecomandă?","Administratorul pornește asocierea în aplicație și, în cel mult 60 de secunde, apasă butonul de pe telecomandă, lângă controler. Telecomanda se salvează în controler și, din acel moment, deschide intrarea."],
       ["Câte telecomenzi pot asocia?","O singură telecomandă. Asocierea uneia noi o înlocuiește pe cea salvată."],
-      ["Ce telecomenzi sunt compatibile?","Telecomenzile care funcționează pe frecvența de 433.92MHz."],
+      ["Ce telecomenzi sunt compatibile?","Telecomenzile cu cod fix care funcționează pe frecvența de 433.92MHz. Telecomenzile cu cod variabil (rolling code) nu sunt compatibile."],
       ["Ce fac dacă se pierde telecomanda?","Administratorul șterge din aplicație telecomanda salvată, iar aceasta nu mai deschide intrarea."]
     ],
     "security-privacy": [
@@ -1628,7 +1628,7 @@
       ["Kako se telefon povezuje s kontrolerom bez interneta?","Kad ste blizu ulaza, telefon se povezuje izravno s kontrolerom putem Bluetootha. Veza ne ide preko poslužitelja, mobilne mreže ni usmjerivača."],
       ["Treba li mojim gostima internet da bi ušli?","Samo da bi primili poveznicu s pozivnicom i prijavili se u aplikaciju. Sam ulaz otvaraju kad su pokraj vrata, izravnom vezom s kontrolerom, bez interneta."],
       ["Kad je WiFi ipak potreban?","Samo uz paket WIFIGATE Manager, koji omogućuje otvaranje na daljinu, upravljanje korisnicima i pregled povijesti iz bilo kojeg preglednika. Uz taj se paket kontroler povezuje s WiFi mrežom na 2.4 GHz. Ni tada za otvaranje telefonom blizu ulaza nije potreban internet."],
-      ["Postoji li mjesečni račun za komunikaciju?","Ne. Na ulazu nema ni SIM kartice ni podatkovnog paketa, pa nema ni mjesečnog računa za komunikaciju.","* Iznimka su paketi WIFIGATE For Business, ako su vam potrebni."]
+      ["Postoji li mjesečni račun za komunikaciju?","Ne. Na ulazu nema ni SIM kartice ni podatkovnog paketa, pa nema ni mjesečnog računa za komunikaciju.","* Iznimka su paketi WIFIGATE For Business, ako je za njih potrebna podatkovna veza."]
     ],
     "stability": [
       ["Što ako mi se isprazni baterija telefona?","Možete ući pomoću RF daljinskog upravljača uparenog s kontrolerom."],
@@ -1664,9 +1664,9 @@
       ["Tko može stvarati događaje?","Administratori, iz aplikacije."]
     ],
     "rf-remote-pairing": [
-      ["Kako se uparuje daljinski upravljač?","Administrator u aplikaciji pokreće uparivanje i u roku od 60 sekundi pritišće tipku na daljinskom. Daljinski se sprema u kontroler i od tog trenutka otvara ulaz."],
+      ["Kako se uparuje daljinski upravljač?","Administrator u aplikaciji pokreće uparivanje te u roku od 60 sekundi, blizu kontrolera, pritišće tipku na daljinskom. Daljinski se sprema u kontroler i od tog trenutka otvara ulaz."],
       ["Koliko daljinskih upravljača mogu upariti?","Jedan. Uparivanjem novog daljinskog zamjenjuje se onaj koji je spremljen."],
-      ["Koji su daljinski upravljači kompatibilni?","Daljinski upravljači koji rade na frekvenciji 433.92MHz."],
+      ["Koji su daljinski upravljači kompatibilni?","Daljinski upravljači s fiksnim kodom koji rade na frekvenciji 433.92MHz. Daljinski upravljači s promjenjivim kodom (rolling code) nisu podržani."],
       ["Što ako se daljinski izgubi?","Administrator u aplikaciji izbriše spremljeni daljinski, nakon čega stari više ne otvara ulaz."]
     ],
     "security-privacy": [
@@ -1686,7 +1686,7 @@
       ["Miten puhelin yhdistyy ohjaimeen ilman nettiä?","Kun olet sisäänkäynnin lähellä, puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä. Yhteys ei kulje palvelimen, mobiiliverkon eikä reitittimen kautta."],
       ["Tarvitsevatko vieraani nettiyhteyden päästäkseen sisään?","Vain kutsulinkin vastaanottamiseen ja sovellukseen kirjautumiseen. Itse sisäänkäynnin he avaavat portin luona suoraan ohjaimen kautta, ilman nettiä."],
       ["Milloin WiFi-yhteyttä sitten tarvitaan?","Vain WIFIGATE Manager -paketissa, jolla avaat sisäänkäynnin etänä ja hallitset käyttäjiä ja historiaa millä tahansa selaimella. Tässä paketissa ohjain yhdistetään 2,4 GHz:n WiFi-verkkoon. Silloinkin avaaminen puhelimella sisäänkäynnin luona toimii ilman nettiä."],
-      ["Tuleeko tietoliikenteestä kuukausilasku?","Ei. Sisäänkäynnillä ei ole SIM-korttia eikä datapakettia, joten tietoliikenteestä ei tule kuukausilaskua.","* Poikkeuksena WIFIGATE For Business -paketit, jos tarvitset sellaisen."]
+      ["Tuleeko tietoliikenteestä kuukausilasku?","Ei. Sisäänkäynnillä ei ole SIM-korttia eikä datapakettia, joten tietoliikenteestä ei tule kuukausilaskua.","* Poikkeuksena WIFIGATE For Business -paketit, jos niissä tarvitaan tietoliikenneyhteyttä."]
     ],
     "stability": [
       ["Mitä jos puhelimesta loppuu akku?","Pääset sisään RF-kaukosäätimellä, joka on ohjelmoitu ohjaimeen."],
@@ -1722,9 +1722,9 @@
       ["Kuka voi luoda tapahtumia?","Ylläpitäjät, sovelluksessa."]
     ],
     "rf-remote-pairing": [
-      ["Miten kaukosäädin ohjelmoidaan?","Ylläpitäjä käynnistää sovelluksessa 60 sekunnin ohjelmointiajan ja painaa kaukosäätimen painiketta. Kaukosäädin tallentuu ohjaimeen ja avaa siitä lähtien sisäänkäynnin."],
+      ["Miten kaukosäädin ohjelmoidaan?","Ylläpitäjä käynnistää sovelluksessa 60 sekunnin ohjelmointiajan ja painaa kaukosäätimen painiketta ohjaimen lähellä. Kaukosäädin tallentuu ohjaimeen ja avaa siitä lähtien sisäänkäynnin."],
       ["Montako kaukosäädintä voi ohjelmoida?","Yhden. Kun ohjelmoit uuden kaukosäätimen, se korvaa aiemmin tallennetun."],
-      ["Mitkä kaukosäätimet sopivat?","Kaukosäätimet, jotka toimivat 433.92MHz:n taajuudella."],
+      ["Mitkä kaukosäätimet sopivat?","Kaukosäätimet, joissa on kiinteä koodi ja jotka toimivat 433.92MHz:n taajuudella. Vaihtuvaa koodia (Rolling code) käyttäviä kaukosäätimiä ei tueta."],
       ["Mitä jos kaukosäädin katoaa?","Ylläpitäjä poistaa tallennetun kaukosäätimen sovelluksessa, eikä vanha kaukosäädin enää avaa sisäänkäyntiä."]
     ],
     "security-privacy": [
@@ -1744,7 +1744,7 @@
       ["Как телефонът се свързва с контролера без интернет?","Когато сте близо до входа, телефонът се свързва директно с контролера по Bluetooth. Връзката не минава през сървър, мобилна мрежа или рутер."],
       ["Трябва ли гостите ми да имат интернет, за да влязат?","Само за да получат линка с поканата и да влязат в приложението. Самия вход отварят, когато са до портата, директно през контролера и без интернет."],
       ["А кога все пак е нужен WiFi?","Само при плана WIFIGATE Manager, който позволява отваряне от разстояние и управление на потребителите и историята от всеки браузър. При този план контролерът се свързва с WiFi мрежа на 2,4 GHz. Дори тогава отварянето от телефона при входа работи без интернет."],
-      ["Има ли месечна сметка за връзката?","Не. На входа няма SIM карта и пакет данни, затова няма и месечна сметка за връзката.","* С изключение на плановете WIFIGATE For Business, ако ви е нужен някой от тях."]
+      ["Има ли месечна сметка за връзката?","Не. На входа няма SIM карта и пакет данни, затова няма и месечна сметка за връзката.","* С изключение на плановете WIFIGATE For Business, ако при тях е нужна връзка за данни."]
     ],
     "stability": [
       ["Какво става, ако батерията на телефона падне?","Можете да влезете с RF дистанционно, добавено към контролера."],
@@ -1753,7 +1753,7 @@
     ],
     "quick-guest-invite": [
       ["Как се изпраща покана?","В приложението плъзнете портата надясно, към Quick Access. Поканата се изпраща като линк, например по WhatsApp, и стига до госта за секунди."],
-      ["Трябва ли гостът да инсталира приложението?","Да. Така се гарантират сигурността и защитеният, криптиран протокол. Гостът инсталира WIFIGATE и влиза с акаунт в Google или Apple и с телефонния си номер. Когато стигне до портата, отваря входа от телефона си."],
+      ["Трябва ли гостът да инсталира приложението?","Да. За да са гарантирани сигурността и защитената, криптирана връзка, гостът инсталира WIFIGATE и влиза с акаунт в Google или Apple и с телефонния си номер. Когато стигне до портата, отваря входа от телефона си."],
       ["Колко време е валидна поканата?","При обикновената покана избирате кога започва и кога изтича. Бързата покана, например за куриер, започва веднага и е валидна от 15 минути до 24 часа."],
       ["Кой може да изпраща покани?","Администраторите, както и потребителите, на които администраторът е разрешил да канят гости."],
       ["Могат ли да се отменят покани?","Да. Всеки потребител може да отмени наведнъж всички покани, които е изпратил, а администраторът може да отмени поканите на всеки потребител."]
@@ -1780,9 +1780,9 @@
       ["Кой може да създава събития?","Администраторите, от приложението."]
     ],
     "rf-remote-pairing": [
-      ["Как се добавя дистанционно?","Администраторът стартира обучението на дистанционното в приложението и в рамките на 60 секунди натиска бутона му. Дистанционното се запазва в контролера и от този момент отваря входа."],
+      ["Как се добавя дистанционно?","Администраторът стартира обучението на дистанционното в приложението и в рамките на 60 секунди натиска бутона му близо до контролера. Дистанционното се запазва в контролера и от този момент отваря входа."],
       ["Колко дистанционни могат да се добавят?","Едно. Ако добавите ново дистанционно, то заменя запазеното."],
-      ["Кои дистанционни са подходящи?","Дистанционни, които работят на честота 433.92MHz."],
+      ["Кои дистанционни са подходящи?","Дистанционни с фиксиран код, които работят на честота 433.92MHz. Дистанционни с плаващ код (Rolling code) не се поддържат."],
       ["Какво да направя, ако дистанционното се изгуби?","Администраторът изтрива запазеното дистанционно в приложението и то вече не отваря входа."]
     ],
     "security-privacy": [
@@ -1802,7 +1802,7 @@
       ["Како се телефон повезује са контролером без интернета?","Телефон се директно повезује са контролером преко Bluetooth-а када сте поред улаза. Веза не иде преко сервера, мобилне мреже ни рутера."],
       ["Да ли је мојим гостима потребан интернет да би ушли?","Само да би примили линк са позивницом и пријавили се у апликацију. Сам улаз отварају поред капије, директно преко контролера, без интернета."],
       ["Када је ипак потребан WiFi?","Само у пакету WIFIGATE Manager, који омогућава отварање на даљину и управљање корисницима и историјом из било ког прегледача. У том пакету контролер се повезује на WiFi мрежу од 2.4GHz. И тада отварање телефоном поред улаза ради без интернета."],
-      ["Да ли се веза плаћа месечно?","Не. На улазу нема ни SIM картице ни интернет пакета, па нема ни месечног рачуна за везу.","* Осим пакета WIFIGATE For Business, по потреби."]
+      ["Да ли се веза плаћа месечно?","Не. На улазу нема ни SIM картице ни интернет пакета, па нема ни месечног рачуна за везу.","* Осим пакета WIFIGATE For Business, ако је за њих потребна интернет веза."]
     ],
     "stability": [
       ["Шта ако ми се испразни батерија на телефону?","Можете да уђете помоћу RF даљинског који је упарен са контролером."],
@@ -1811,7 +1811,7 @@
     ],
     "quick-guest-invite": [
       ["Како се шаље позивница?","У апликацији превуците капију удесно, до опције Quick Access. Позивница се шаље као линк, на пример преко WhatsApp-а, и стиже госту за неколико секунди."],
-      ["Да ли гост мора да инсталира апликацију?","Да. Ради безбедности и заштићеног, шифрованог протокола, гост инсталира WIFIGATE и пријављује се Google или Apple налогом и својим бројем телефона. Када стигне до капије, отвара улаз телефоном."],
+      ["Да ли гост мора да инсталира апликацију?","Да. Ради безбедности и заштићене, шифроване комуникације, гост инсталира WIFIGATE и пријављује се Google или Apple налогом и својим бројем телефона. Када стигне до капије, отвара улаз телефоном."],
       ["Колико дуго важи позивница?","Код обичне позивнице бирате када почиње и када престаје да важи. Брза позивница, на пример за курира, почиње одмах и важи од 15 минута до 24 сата."],
       ["Ко може да шаље позивнице?","Администратори и корисници којима је администратор дозволио да позивају госте."],
       ["Да ли позивнице могу да се опозову?","Да. Сваки корисник може одједном да опозове све позивнице које је послао, а администратор може да опозове позивнице било ког корисника."]
@@ -1838,9 +1838,9 @@
       ["Ко може да креира догађаје?","Администратори, из апликације."]
     ],
     "rf-remote-pairing": [
-      ["Како се упарује даљински?","Администратор у апликацији покреће упаривање, које траје 60 секунди, и притиска дугме на даљинском. Даљински се чува у контролеру и од тог тренутка отвара улаз."],
+      ["Како се упарује даљински?","Администратор у апликацији покреће упаривање, које траје 60 секунди, и у близини контролера притиска дугме на даљинском. Даљински се чува у контролеру и од тог тренутка отвара улаз."],
       ["Колико даљинских управљача може да се упари?","Један. Када упарите нови даљински, он замењује онај који је сачуван."],
-      ["Који даљински управљачи одговарају?","Даљински управљачи који раде на фреквенцији 433.92MHz."],
+      ["Који даљински управљачи одговарају?","Даљински управљачи са фиксним кодом који раде на фреквенцији 433.92MHz. Даљински управљачи са променљивим кодом (rolling code) нису подржани."],
       ["Шта ако се даљински изгуби?","Администратор у апликацији обрише сачувани даљински, па стари даљински више не отвара улаз."]
     ],
     "security-privacy": [
@@ -1860,7 +1860,7 @@
       ["Ako sa telefón pripojí k riadiacej jednotke bez internetu?","Keď ste pri vstupe, telefón sa pripojí k riadiacej jednotke priamo cez Bluetooth. Spojenie nejde cez server, mobilnú sieť ani router."],
       ["Potrebujú moji hostia na vstup internet?","Len na to, aby dostali odkaz s pozvánkou a prihlásili sa do aplikácie. Samotný vstup otvoria pri bráne bez internetu, priamym spojením s riadiacou jednotkou."],
       ["A kedy WiFi predsa len potrebujem?","Iba v balíku WIFIGATE Manager, ktorý umožňuje otvárať na diaľku a spravovať používateľov aj históriu z ľubovoľného prehliadača. V tomto balíku sa riadiaca jednotka pripája k sieti WiFi v pásme 2,4 GHz. Aj vtedy však otváranie telefónom pri vstupe funguje bez internetu."],
-      ["Platí sa mesačne za pripojenie?","Nie. Pri vstupe nie je SIM karta ani dátový paušál, takže za pripojenie nič mesačne neplatíte.","* Okrem balíkov WIFIGATE For Business, ak ich potrebujete."]
+      ["Platí sa mesačne za pripojenie?","Nie. Pri vstupe nie je SIM karta ani dátový paušál, takže za pripojenie nič mesačne neplatíte.","* Okrem balíkov WIFIGATE For Business, ak potrebujú dátové pripojenie."]
     ],
     "stability": [
       ["Čo ak sa mi vybije telefón?","Dovnútra sa dostanete s ovládačom RF, ktorý je spárovaný s riadiacou jednotkou."],
@@ -1896,9 +1896,9 @@
       ["Kto môže vytvárať udalosti?","Správcovia, v aplikácii."]
     ],
     "rf-remote-pairing": [
-      ["Ako spárujem ovládač?","Správca spustí v aplikácii 60-sekundové párovanie a stlačí tlačidlo na ovládači. Ovládač sa uloží do riadiacej jednotky a od tej chvíle otvára vstup."],
+      ["Ako spárujem ovládač?","Správca spustí v aplikácii 60-sekundové párovanie a v blízkosti riadiacej jednotky stlačí tlačidlo na ovládači. Ovládač sa uloží do riadiacej jednotky a od tej chvíle otvára vstup."],
       ["Koľko ovládačov sa dá spárovať?","Jeden. Keď spárujete nový ovládač, nahradí ten uložený."],
-      ["Ktoré ovládače sú vhodné?","Ovládače, ktoré pracujú na frekvencii 433.92MHz."],
+      ["Ktoré ovládače sú vhodné?","Ovládače s pevným kódom, ktoré pracujú na frekvencii 433.92MHz. Ovládače s plávajúcim kódom (Rolling code) nie sú podporované."],
       ["Čo robiť, keď sa ovládač stratí?","Správca vymaže uložený ovládač v aplikácii a starý ovládač prestane vstup otvárať."]
     ],
     "security-privacy": [
@@ -1918,16 +1918,16 @@
       ["Kako se telefon poveže s krmilnikom brez interneta?","Ko ste ob vhodu, se telefon s krmilnikom poveže neposredno prek povezave Bluetooth, torej ne prek strežnika, mobilnega omrežja ali usmerjevalnika."],
       ["Ali moji gostje za vstop potrebujejo internet?","Samo za prejem povezave s povabilom in prijavo v aplikacijo. Vhod odprejo pri vratih, z neposredno povezavo s krmilnikom, brez interneta."],
       ["Kdaj pa je WiFi vseeno potreben?","Samo v paketu WIFIGATE Manager, ki omogoča odpiranje na daljavo ter upravljanje uporabnikov in zgodovine v katerem koli brskalniku. V tem paketu se krmilnik poveže z omrežjem WiFi na frekvenci 2.4GHz. Tudi takrat odpiranje s telefonom ob vhodu deluje brez interneta."],
-      ["Ali moram za povezavo plačevati mesečni račun?","Ne. Pri vhodu ni ne kartice SIM ne podatkovnega paketa, zato ni mesečnega računa za povezavo.","* Razen pri paketih WIFIGATE For Business, če jih potrebujete."]
+      ["Ali moram za povezavo plačevati mesečni račun?","Ne. Pri vhodu ni ne kartice SIM ne podatkovnega paketa, zato ni mesečnega računa za povezavo.","* Razen pri paketih WIFIGATE For Business, če potrebujejo podatkovno povezavo."]
     ],
     "stability": [
-      ["Kaj se zgodi, če se baterija telefona izprazni?","Vstopite lahko z RF-daljincem, ki je povezan s krmilnikom."],
+      ["Kaj se zgodi, če se baterija telefona izprazni?","Vstopite lahko z RF-daljincem, ki je programiran v krmilnik."],
       ["Ali je krmilnik primeren za namestitev na prostem?","Da, na zaščitenem mestu. Krmilnik dobite v ohišju iz ABS-a. Na prostem ga namestite na mesto, zaščiteno pred dežjem in neposrednim soncem, ali v zatesnjeno električno omarico."],
       ["Kaj se zgodi, če omrežje WiFi izpade?","Odpiranje s telefonom ob vhodu deluje naprej, saj ne poteka prek omrežja. Če ste v paketu WIFIGATE Manager shranili več kot eno omrežje, krmilnik sam preklopi na naslednje."]
     ],
     "quick-guest-invite": [
       ["Kako pošljem povabilo?","V aplikaciji vrata povlecite v desno, da se odpre Quick Access. Povabilo pošljete kot povezavo, na primer prek WhatsAppa, gost pa ga prejme v nekaj sekundah."],
-      ["Ali mora gost namestiti aplikacijo?","Da. Zaradi varnosti in zaščitenega, šifriranega protokola mora gost namestiti WIFIGATE in se prijaviti z računom Google ali Apple ter svojo telefonsko številko. Ko pride do vrat, vhod odpre s telefonom."],
+      ["Ali mora gost namestiti aplikacijo?","Da. Zaradi varnosti ter zaščitene in šifrirane komunikacije mora gost namestiti WIFIGATE in se prijaviti z računom Google ali Apple ter svojo telefonsko številko. Ko pride do vrat, vhod odpre s telefonom."],
       ["Kako dolgo velja povabilo?","Pri običajnem povabilu izberete, kdaj začne in kdaj neha veljati. Hitro povabilo, na primer za kurirja, začne veljati takoj in velja od 15 minut do 24 ur."],
       ["Kdo lahko pošilja povabila?","Skrbniki in uporabniki, ki jim je skrbnik dovolil vabiti goste."],
       ["Ali lahko povabila prekličem?","Da. Vsak uporabnik lahko naenkrat prekliče vsa povabila, ki jih je poslal, skrbnik pa lahko prekliče povabila katerega koli uporabnika."]
@@ -1954,9 +1954,9 @@
       ["Kdo lahko ustvarja dogodke?","Skrbniki, v aplikaciji."]
     ],
     "rf-remote-pairing": [
-      ["Kako programiram daljinec?","Skrbnik v aplikaciji odpre 60-sekundno okno za programiranje in pritisne gumb na daljincu. Daljinec se shrani v krmilnik in od tega trenutka odpira vhod."],
+      ["Kako programiram daljinec?","Skrbnik v aplikaciji odpre 60-sekundno okno za programiranje in v bližini krmilnika pritisne gumb na daljincu. Daljinec se shrani v krmilnik in od tega trenutka odpira vhod."],
       ["Koliko daljincev lahko programiram?","Enega. Ko programirate nov daljinec, ta zamenja shranjenega."],
-      ["Kateri daljinci so združljivi?","Daljinci, ki delujejo na frekvenci 433.92MHz."],
+      ["Kateri daljinci so združljivi?","Daljinci s fiksno kodo, ki delujejo na frekvenci 433.92MHz. Daljinci s spremenljivo kodo (Rolling code) niso podprti."],
       ["Kaj storim, če se daljinec izgubi?","Skrbnik v aplikaciji izbriše shranjeni daljinec, s starim daljincem pa vhoda ni več mogoče odpreti."]
     ],
     "security-privacy": [
@@ -1976,7 +1976,7 @@
       ["Bagaimana ponsel terhubung ke pengontrol tanpa internet?","Saat Anda berada di dekat pintu masuk, ponsel terhubung langsung ke pengontrol lewat Bluetooth. Koneksinya tidak melewati server, jaringan seluler, atau router."],
       ["Apakah tamu saya memerlukan internet untuk masuk?","Hanya untuk menerima link undangan dan login ke aplikasi. Pintu masuknya sendiri mereka buka di dekat gerbang, langsung ke pengontrol, tanpa internet."],
       ["Lalu, kapan WiFi diperlukan?","Hanya dengan paket WIFIGATE Manager, yang memungkinkan Anda membuka dari jarak jauh serta mengelola pengguna dan riwayat dari browser apa pun. Dengan paket ini, pengontrol terhubung ke jaringan WiFi 2.4GHz. Meski begitu, di dekat pintu masuk Anda tetap bisa membukanya dari ponsel tanpa internet."],
-      ["Apakah ada tagihan koneksi bulanan?","Tidak. Di pintu masuk tidak ada kartu SIM maupun paket data, jadi tidak ada tagihan koneksi bulanan.","* Kecuali paket WIFIGATE For Business, jika diperlukan."]
+      ["Apakah ada tagihan koneksi bulanan?","Tidak. Di pintu masuk tidak ada kartu SIM maupun paket data, jadi tidak ada tagihan koneksi bulanan.","* Kecuali paket WIFIGATE For Business, jika memerlukan koneksi data."]
     ],
     "stability": [
       ["Bagaimana jika baterai ponsel habis?","Anda bisa masuk dengan remote RF yang sudah didaftarkan ke pengontrol."],
@@ -1985,7 +1985,7 @@
     ],
     "quick-guest-invite": [
       ["Bagaimana cara mengirim undangan?","Di aplikasi, geser gerbang ke kanan untuk membuka Quick Access. Undangan dikirim sebagai link, misalnya lewat WhatsApp, dan sampai ke tamu dalam hitungan detik."],
-      ["Apakah tamu perlu menginstal aplikasi?","Ya. Demi keamanan dan agar protokolnya terlindungi serta terenkripsi, tamu menginstal WIFIGATE lalu login dengan akun Google atau Apple dan nomor ponselnya. Setibanya di gerbang, tamu membuka pintu masuk dari ponsel."],
+      ["Apakah tamu perlu menginstal aplikasi?","Ya. Demi keamanan dan agar komunikasinya terlindungi serta terenkripsi, tamu menginstal WIFIGATE lalu login dengan akun Google atau Apple dan nomor ponselnya. Setibanya di gerbang, tamu membuka pintu masuk dari ponsel."],
       ["Berapa lama undangan berlaku?","Untuk undangan biasa, Anda memilih kapan undangan dimulai dan kapan berakhir. Undangan cepat, misalnya untuk kurir, langsung aktif dan berlaku dari 15 menit hingga 24 jam."],
       ["Siapa yang bisa mengirim undangan?","Admin, dan pengguna yang diizinkan admin untuk mengundang tamu."],
       ["Apakah undangan bisa dibatalkan?","Ya. Setiap pengguna bisa membatalkan sekaligus semua undangan yang pernah dikirimnya, dan admin bisa membatalkan undangan dari pengguna mana pun."]
@@ -2012,9 +2012,9 @@
       ["Siapa yang bisa membuat jadwal?","Admin, dari aplikasi."]
     ],
     "rf-remote-pairing": [
-      ["Bagaimana cara mendaftarkan remote?","Admin memulai pendaftaran di aplikasi, yang aktif selama 60 detik, lalu menekan tombol pada remote. Remote disimpan di pengontrol, dan sejak saat itu bisa membuka pintu masuk."],
+      ["Bagaimana cara mendaftarkan remote?","Admin memulai pendaftaran di aplikasi, yang aktif selama 60 detik, lalu menekan tombol pada remote di dekat pengontrol. Remote disimpan di pengontrol, dan sejak saat itu bisa membuka pintu masuk."],
       ["Berapa banyak remote yang bisa didaftarkan?","Satu remote. Mendaftarkan remote baru akan menggantikan remote yang tersimpan."],
-      ["Remote seperti apa yang cocok?","Remote yang bekerja pada frekuensi 433.92MHz."],
+      ["Remote seperti apa yang cocok?","Remote dengan kode tetap yang bekerja pada frekuensi 433.92MHz. Remote dengan kode yang berubah-ubah (rolling code) tidak didukung."],
       ["Apa yang harus dilakukan jika remote hilang?","Admin menghapus remote yang tersimpan dari aplikasi, dan remote lama tidak bisa lagi membuka pintu masuk."]
     ],
     "security-privacy": [
@@ -2034,7 +2034,7 @@
       ["โทรศัพท์เชื่อมต่อกับคอนโทรลเลอร์โดยไม่มีอินเทอร์เน็ตได้อย่างไร","เมื่ออยู่ใกล้ทางเข้า โทรศัพท์จะเชื่อมต่อกับคอนโทรลเลอร์โดยตรงผ่าน Bluetooth โดยไม่ผ่านเซิร์ฟเวอร์ เครือข่ายมือถือ หรือเราเตอร์"],
       ["แขกของฉันต้องมีอินเทอร์เน็ตถึงจะเข้าได้หรือไม่","ใช้เฉพาะตอนรับลิงก์คำเชิญและลงชื่อเข้าใช้แอปเท่านั้น ส่วนการเปิดประตู แขกเปิดได้เองเมื่ออยู่ใกล้ประตูรั้ว โดยโทรศัพท์สื่อสารกับคอนโทรลเลอร์โดยตรง ไม่ต้องใช้อินเทอร์เน็ต"],
       ["แล้วต้องใช้ WiFi เมื่อไร","เฉพาะในแพ็กเกจ WIFIGATE Manager ซึ่งให้คุณเปิดประตูจากระยะไกล จัดการผู้ใช้ และดูประวัติจากเบราว์เซอร์ใดก็ได้ ในแพ็กเกจนี้ คอนโทรลเลอร์จะเชื่อมต่อกับเครือข่าย WiFi ความถี่ 2.4GHz แต่ถึงอย่างนั้น การเปิดจากโทรศัพท์ใกล้ทางเข้าก็ยังใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต"],
-      ["มีค่าเครือข่ายรายเดือนหรือไม่","ไม่มี ที่ทางเข้าไม่มี SIM และไม่มีแพ็กเกจอินเทอร์เน็ต จึงไม่มีบิลค่าเครือข่ายรายเดือน","* ยกเว้นแพ็กเกจ WIFIGATE For Business หากต้องการใช้"]
+      ["มีค่าเครือข่ายรายเดือนหรือไม่","ไม่มี ที่ทางเข้าไม่มี SIM และไม่มีแพ็กเกจอินเทอร์เน็ต จึงไม่มีบิลค่าเครือข่ายรายเดือน","* ยกเว้นแพ็กเกจ WIFIGATE For Business หากจำเป็นต้องใช้การเชื่อมต่ออินเทอร์เน็ต"]
     ],
     "stability": [
       ["ถ้าแบตเตอรี่โทรศัพท์หมดจะทำอย่างไร","เข้าได้ด้วยรีโมต RF ที่จับคู่ไว้กับคอนโทรลเลอร์"],
@@ -2070,9 +2070,9 @@
       ["ใครสร้างรายการตั้งเวลาได้บ้าง","ผู้ดูแล โดยสร้างจากแอป"]
     ],
     "rf-remote-pairing": [
-      ["จับคู่รีโมตอย่างไร","ผู้ดูแลเริ่มจับคู่ในแอป แล้วกดปุ่มบนรีโมตภายใน 60 วินาที คอนโทรลเลอร์จะบันทึกรีโมตไว้ และตั้งแต่นั้นรีโมตก็ใช้เปิดประตูได้"],
+      ["จับคู่รีโมตอย่างไร","ผู้ดูแลเริ่มจับคู่ในแอป แล้วกดปุ่มบนรีโมตใกล้คอนโทรลเลอร์ภายใน 60 วินาที คอนโทรลเลอร์จะบันทึกรีโมตไว้ และตั้งแต่นั้นรีโมตก็ใช้เปิดประตูได้"],
       ["จับคู่รีโมตได้กี่ตัว","หนึ่งตัว การจับคู่รีโมตใหม่จะแทนที่รีโมตที่บันทึกไว้"],
-      ["ใช้กับรีโมตแบบไหนได้บ้าง","รีโมตที่ทำงานที่ความถี่ 433.92MHz"],
+      ["ใช้กับรีโมตแบบไหนได้บ้าง","รีโมตแบบรหัสคงที่ซึ่งทำงานที่ความถี่ 433.92MHz ส่วนรีโมตแบบรหัสเปลี่ยนทุกครั้งที่กด (Rolling code) ใช้ไม่ได้"],
       ["ถ้ารีโมตหายต้องทำอย่างไร","ผู้ดูแลใช้แอปลบรีโมตที่บันทึกไว้ แล้วรีโมตเก่าจะเปิดประตูไม่ได้อีก"]
     ],
     "security-privacy": [
@@ -2092,7 +2092,7 @@
       ["Không có internet thì điện thoại kết nối với bộ điều khiển bằng cách nào?","Khi bạn ở gần lối vào, điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth. Kết nối này không đi qua máy chủ, mạng di động hay router."],
       ["Khách của tôi có cần internet để vào không?","Chỉ cần khi nhận đường link mời và đăng nhập vào ứng dụng. Còn ở cổng, điện thoại của khách kết nối trực tiếp với bộ điều khiển để mở, không cần internet."],
       ["Vậy khi nào mới cần WiFi?","Chỉ khi dùng gói WIFIGATE Manager, cho phép mở từ xa, quản lý người dùng và xem lịch sử trên mọi trình duyệt. Với gói này, bộ điều khiển kết nối với mạng WiFi băng tần 2.4GHz. Ngay cả khi đó, việc mở bằng điện thoại ở gần lối vào vẫn không cần internet."],
-      ["Có phải trả cước kết nối hằng tháng không?","Không. Ở lối vào không có thẻ SIM hay gói cước data, nên không có cước kết nối hằng tháng.","* Trừ các gói WIFIGATE For Business, nếu bạn cần dùng."]
+      ["Có phải trả cước kết nối hằng tháng không?","Không. Ở lối vào không có thẻ SIM hay gói cước data, nên không có cước kết nối hằng tháng.","* Trừ các gói WIFIGATE For Business, nếu gói đó cần kết nối dữ liệu."]
     ],
     "stability": [
       ["Nếu điện thoại hết pin thì sao?","Bạn có thể vào bằng remote RF đã lưu trong bộ điều khiển."],
@@ -2101,7 +2101,7 @@
     ],
     "quick-guest-invite": [
       ["Gửi lời mời như thế nào?","Trong ứng dụng, vuốt cổng sang phải để vào Quick Access. Lời mời được gửi dưới dạng đường link, chẳng hạn qua WhatsApp, và đến tay khách chỉ sau vài giây."],
-      ["Khách có cần cài ứng dụng không?","Có. Để việc ra vào được an toàn, qua giao thức được bảo vệ và mã hóa, khách cài WIFIGATE rồi đăng nhập bằng tài khoản Google hoặc Apple và số điện thoại của mình. Khi đến cổng, khách mở bằng điện thoại."],
+      ["Khách có cần cài ứng dụng không?","Có. Để việc ra vào được bảo mật và kết nối luôn được bảo vệ, mã hóa, khách cài WIFIGATE rồi đăng nhập bằng tài khoản Google hoặc Apple và số điện thoại của mình. Khi đến cổng, khách mở bằng điện thoại."],
       ["Lời mời có hiệu lực trong bao lâu?","Với lời mời thông thường, bạn chọn thời điểm bắt đầu và kết thúc. Lời mời nhanh, chẳng hạn cho người giao hàng, có hiệu lực ngay và kéo dài từ 15 phút đến 24 giờ."],
       ["Ai có thể gửi lời mời?","Quản trị viên, và những người dùng được quản trị viên cho phép mời khách."],
       ["Có thể hủy lời mời không?","Có. Mỗi người dùng có thể hủy cùng lúc tất cả lời mời mình đã gửi, còn quản trị viên có thể hủy lời mời của bất kỳ người dùng nào."]
@@ -2128,9 +2128,9 @@
       ["Ai có thể tạo sự kiện?","Quản trị viên, ngay trong ứng dụng."]
     ],
     "rf-remote-pairing": [
-      ["Làm sao để bộ điều khiển học lệnh remote?","Quản trị viên bật chế độ học lệnh 60 giây trong ứng dụng rồi bấm nút trên remote. Remote được lưu vào bộ điều khiển, và từ lúc đó mở được lối vào."],
+      ["Làm sao để bộ điều khiển học lệnh remote?","Quản trị viên bật chế độ học lệnh 60 giây trong ứng dụng rồi bấm nút trên remote khi đứng gần bộ điều khiển. Remote được lưu vào bộ điều khiển, và từ lúc đó mở được lối vào."],
       ["Bộ điều khiển học được lệnh của bao nhiêu remote?","Một remote. Khi học lệnh remote mới, remote đã lưu sẽ bị thay thế."],
-      ["Những remote nào tương thích?","Các remote hoạt động ở tần số 433.92MHz."],
+      ["Những remote nào tương thích?","Các remote mã cố định hoạt động ở tần số 433.92MHz. Remote mã nhảy (Rolling code) không được hỗ trợ."],
       ["Nếu mất remote thì phải làm gì?","Quản trị viên xóa remote đã lưu trong ứng dụng, và remote cũ sẽ không mở được lối vào nữa."]
     ],
     "security-privacy": [
@@ -2150,7 +2150,7 @@
       ["Bagaimanakah telefon bersambung ke unit kawalan tanpa internet?","Apabila anda berada berdekatan dengan pintu masuk, telefon bersambung terus ke unit kawalan melalui Bluetooth. Sambungan ini tidak melalui pelayan, rangkaian selular atau router."],
       ["Adakah tetamu saya memerlukan internet untuk masuk?","Hanya untuk menerima pautan jemputan dan log masuk ke aplikasi. Di pintu pagar, mereka membuka pintu masuk terus melalui unit kawalan, tanpa internet."],
       ["Jadi, bilakah WiFi diperlukan?","Hanya untuk pelan WIFIGATE Manager, yang membolehkan anda membuka pintu dari jauh serta mengurus pengguna dan sejarah melalui mana-mana pelayar. Dengan pelan ini, unit kawalan bersambung ke rangkaian WiFi 2.4GHz. Namun, apabila berada di pintu masuk, anda tetap boleh membukanya dengan telefon tanpa internet."],
-      ["Adakah terdapat bil telekomunikasi bulanan?","Tidak. Tiada kad SIM dan tiada pelan data di pintu masuk, jadi tiada bil telekomunikasi bulanan.","* Kecuali pelan WIFIGATE For Business, jika diperlukan."]
+      ["Adakah terdapat bil telekomunikasi bulanan?","Tidak. Tiada kad SIM dan tiada pelan data di pintu masuk, jadi tiada bil telekomunikasi bulanan.","* Kecuali pelan WIFIGATE For Business, jika memerlukan sambungan data."]
     ],
     "stability": [
       ["Bagaimana jika bateri telefon saya habis?","Anda boleh masuk dengan alat kawalan jauh RF yang didaftarkan pada unit kawalan."],
@@ -2159,7 +2159,7 @@
     ],
     "quick-guest-invite": [
       ["Bagaimanakah cara menghantar jemputan?","Dalam aplikasi, leret pintu pagar ke kanan untuk membuka Quick Access. Jemputan dihantar sebagai pautan, contohnya melalui WhatsApp, dan sampai kepada tetamu dalam beberapa saat."],
-      ["Adakah tetamu perlu memasang aplikasi?","Ya. Untuk memastikan keselamatan dan penggunaan protokol yang dilindungi dan disulitkan, tetamu memasang WIFIGATE dan log masuk dengan akaun Google atau Apple serta nombor telefon mereka. Apabila tiba di pintu pagar, mereka membuka pintu masuk dengan telefon."],
+      ["Adakah tetamu perlu memasang aplikasi?","Ya. Untuk memastikan keselamatan serta komunikasi yang dilindungi dan disulitkan, tetamu memasang WIFIGATE dan log masuk dengan akaun Google atau Apple serta nombor telefon mereka. Apabila tiba di pintu pagar, mereka membuka pintu masuk dengan telefon."],
       ["Berapa lamakah jemputan sah digunakan?","Untuk jemputan biasa, anda memilih bila ia bermula dan bila ia tamat. Jemputan pantas, contohnya untuk kurier, bermula serta-merta dan sah selama 15 minit hingga 24 jam."],
       ["Siapakah yang boleh menghantar jemputan?","Pentadbir, dan pengguna yang dibenarkan oleh pentadbir untuk menjemput tetamu."],
       ["Bolehkah jemputan dibatalkan?","Boleh. Setiap pengguna boleh membatalkan sekali gus semua jemputan yang telah dihantarnya, dan pentadbir boleh membatalkan jemputan mana-mana pengguna."]
@@ -2186,9 +2186,9 @@
       ["Siapakah yang boleh mencipta acara?","Pentadbir, melalui aplikasi."]
     ],
     "rf-remote-pairing": [
-      ["Bagaimanakah cara mendaftarkan alat kawalan jauh?","Pentadbir memulakan tempoh pendaftaran selama 60 saat dalam aplikasi, kemudian menekan butang pada alat kawalan jauh. Alat kawalan jauh itu disimpan dalam unit kawalan, dan mulai saat itu ia boleh membuka pintu masuk."],
+      ["Bagaimanakah cara mendaftarkan alat kawalan jauh?","Pentadbir memulakan tempoh pendaftaran selama 60 saat dalam aplikasi, kemudian menekan butang pada alat kawalan jauh berdekatan dengan unit kawalan. Alat kawalan jauh itu disimpan dalam unit kawalan, dan mulai saat itu ia boleh membuka pintu masuk."],
       ["Berapa banyakkah alat kawalan jauh yang boleh didaftarkan?","Satu alat kawalan jauh. Pendaftaran alat kawalan jauh baharu akan menggantikan yang telah disimpan."],
-      ["Alat kawalan jauh manakah yang sesuai?","Alat kawalan jauh yang beroperasi pada frekuensi 433.92MHz."],
+      ["Alat kawalan jauh manakah yang sesuai?","Alat kawalan jauh dengan kod tetap yang beroperasi pada frekuensi 433.92MHz. Alat kawalan jauh dengan kod berubah-ubah (rolling code) tidak disokong."],
       ["Apakah yang perlu dibuat jika alat kawalan jauh hilang?","Melalui aplikasi, pentadbir memadamkan alat kawalan jauh yang disimpan. Selepas itu, alat kawalan jauh lama tidak lagi dapat membuka pintu masuk."]
     ],
     "security-privacy": [
@@ -2208,7 +2208,7 @@
       ["Paano kumokonekta ang telepono sa controller nang walang internet?","Direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth kapag malapit kayo sa pasukan. Hindi dumadaan ang koneksyon sa server, mobile network o router."],
       ["Kailangan ba ng mga bisita ko ng internet para makapasok?","Para lang matanggap ang link ng imbitasyon at makapag-sign in sa app. Binubuksan nila ang mismong pasukan habang malapit sa gate, direkta sa controller, nang walang internet."],
       ["Kailan naman kailangan ng WiFi?","Sa WIFIGATE Manager plan lang, kung saan puwedeng magbukas nang malayuan at mamahala ng mga user at kasaysayan mula sa anumang browser. Sa plan na ito, kumokonekta ang controller sa 2.4GHz na WiFi network. Kahit ganoon, gumagana pa rin nang walang internet ang pagbukas gamit ang telepono malapit sa pasukan."],
-      ["May buwanang bill ba para sa koneksyon?","Wala. Walang SIM card at walang data plan sa pasukan, kaya walang buwanang bill para sa koneksyon.","* Maliban sa mga WIFIGATE For Business plan, kung kailangan."]
+      ["May buwanang bill ba para sa koneksyon?","Wala. Walang SIM card at walang data plan sa pasukan, kaya walang buwanang bill para sa koneksyon.","* Maliban sa mga WIFIGATE For Business plan, kung kailangan ng data connection sa mga ito."]
     ],
     "stability": [
       ["Paano kung maubusan ng baterya ang telepono?","Puwede kayong pumasok gamit ang RF remote na naka-save sa controller."],
@@ -2217,7 +2217,7 @@
     ],
     "quick-guest-invite": [
       ["Paano magpadala ng imbitasyon?","Sa app, i-swipe pakanan ang gate para makita ang Quick Access. Ipinapadala ang imbitasyon bilang link, halimbawa sa WhatsApp, at natatanggap ito ng bisita sa loob ng ilang segundo."],
-      ["Kailangan bang i-install ng bisita ang app?","Oo. Para sa ligtas na pagpasok gamit ang protektado at naka-encrypt na protocol, ini-install ng bisita ang WIFIGATE at nagsa-sign in siya gamit ang kanyang Google o Apple account at numero ng telepono. Pagdating sa gate, binubuksan niya ang pasukan mula sa telepono."],
+      ["Kailangan bang i-install ng bisita ang app?","Oo. Para mapanatili ang seguridad at ang protektado at naka-encrypt na komunikasyon, ini-install ng bisita ang WIFIGATE at nagsa-sign in siya gamit ang kanyang Google o Apple account at numero ng telepono. Pagdating sa gate, binubuksan niya ang pasukan mula sa telepono."],
       ["Gaano katagal valid ang imbitasyon?","Sa karaniwang imbitasyon, kayo ang pipili kung kailan ito magsisimula at matatapos. Ang mabilisang imbitasyon, halimbawa para sa courier, ay nagsisimula agad at valid nang 15 minuto hanggang 24 na oras."],
       ["Sino ang puwedeng magpadala ng imbitasyon?","Ang mga admin, at ang mga user na pinayagan ng admin na mag-imbita ng mga bisita."],
       ["Puwede bang bawiin ang mga imbitasyon?","Oo. Kayang bawiin ng bawat user nang sabay-sabay ang lahat ng imbitasyong ipinadala niya, at kayang bawiin ng admin ang mga imbitasyon ng sinumang user."]
@@ -2244,9 +2244,9 @@
       ["Sino ang puwedeng gumawa ng mga event?","Ang mga admin, mula sa app."]
     ],
     "rf-remote-pairing": [
-      ["Paano mag-learn ng remote?","Sinisimulan ng admin sa app ang 60 segundong pag-learn, saka pinipindot ang button ng remote. Nase-save ang remote sa controller, at mula sa sandaling iyon, nabubuksan na nito ang pasukan."],
+      ["Paano mag-learn ng remote?","Sinisimulan ng admin sa app ang 60 segundong pag-learn, saka pinipindot ang button ng remote malapit sa controller. Nase-save ang remote sa controller, at mula sa sandaling iyon, nabubuksan na nito ang pasukan."],
       ["Ilang remote ang puwedeng i-learn?","Isang remote. Kapag nag-learn ng bagong remote, papalitan nito ang naka-save na remote."],
-      ["Anong mga remote ang compatible?","Mga remote na gumagana sa 433.92MHz."],
+      ["Anong mga remote ang compatible?","Mga remote na may fixed code at gumagana sa 433.92MHz. Hindi sinusuportahan ang mga remote na may nagbabagong code (Rolling code)."],
       ["Ano ang gagawin kung mawala ang remote?","Buburahin ng admin sa app ang naka-save na remote, at hindi na mabubuksan ng lumang remote ang pasukan."]
     ],
     "security-privacy": [
@@ -2266,7 +2266,7 @@
       ["Hogyan csatlakozik a telefon a vezérlőhöz internet nélkül?","Ha a bejárat közelében van, a telefon Bluetooth-kapcsolaton keresztül, közvetlenül csatlakozik a vezérlőhöz. A kapcsolat nem megy át szerveren, mobilhálózaton vagy routeren."],
       ["Kell internet a vendégeimnek a belépéshez?","Csak ahhoz, hogy megkapják a meghívólinket, és bejelentkezzenek az alkalmazásba. A bejáratot már a kapunál, közvetlenül a vezérlőhöz csatlakozva nyitják ki, internet nélkül."],
       ["Mikor kell mégis Wi-Fi?","Csak a WIFIGATE Manager csomaghoz, amellyel bármilyen böngészőből nyithat távolról, kezelheti a felhasználókat, és megtekintheti az előzményeket. Ebben a csomagban a vezérlő egy 2,4 GHz-es Wi-Fi-hálózathoz csatlakozik. A bejárat közelében ilyenkor is internet nélkül nyithat a telefonjáról."],
-      ["Van havi díja az adatkapcsolatnak?","Nincs. A bejáratnál sem SIM-kártya, sem mobilnetcsomag nincs, ezért az adatkapcsolatnak sincs havi díja.","* Kivéve az igény szerint választható WIFIGATE For Business csomagokat."]
+      ["Van havi díja az adatkapcsolatnak?","Nincs. A bejáratnál sem SIM-kártya, sem mobilnetcsomag nincs, ezért az adatkapcsolatnak sincs havi díja.","* Kivéve a WIFIGATE For Business csomagokat, ha azokhoz adatkapcsolat szükséges."]
     ],
     "stability": [
       ["Mi történik, ha lemerül a telefonom?","A vezérlőhöz betanított RF-távirányítóval is bejuthat."],
@@ -2275,7 +2275,7 @@
     ],
     "quick-guest-invite": [
       ["Hogyan küldhetek meghívót?","Az alkalmazásban húzza jobbra a kaput, és megnyílik a Quick Access. A meghívót linkként küldheti el, például WhatsAppon, és a vendég másodperceken belül megkapja."],
-      ["Telepítenie kell a vendégnek az alkalmazást?","Igen. A biztonság, valamint a védett és titkosított protokoll érdekében a vendégnek telepítenie kell a WIFIGATE alkalmazást, majd be kell jelentkeznie Google- vagy Apple-fiókjával és a telefonszámával. Amikor a kapuhoz ér, a telefonjáról nyitja ki a bejáratot."],
+      ["Telepítenie kell a vendégnek az alkalmazást?","Igen. A biztonság, valamint a védett és titkosított kommunikáció érdekében a vendégnek telepítenie kell a WIFIGATE alkalmazást, majd be kell jelentkeznie Google- vagy Apple-fiókjával és a telefonszámával. Amikor a kapuhoz ér, a telefonjáról nyitja ki a bejáratot."],
       ["Meddig érvényes a meghívó?","A normál meghívónál Ön választja ki, mikor kezdődjön és mikor érjen véget. A gyors meghívó, amelyet például futárnak küld, azonnal érvénybe lép, és 15 perc és 24 óra közötti ideig érvényes."],
       ["Ki küldhet meghívót?","Az adminisztrátorok, valamint azok a felhasználók, akiknek az adminisztrátor engedélyezte a vendégek meghívását."],
       ["Visszavonhatók a meghívók?","Igen. Minden felhasználó egyetlen lépésben visszavonhatja az összes általa küldött meghívót, az adminisztrátor pedig bármelyik felhasználó meghívóit visszavonhatja."]
@@ -2302,9 +2302,9 @@
       ["Ki hozhat létre eseményt?","Az adminisztrátorok, az alkalmazásból."]
     ],
     "rf-remote-pairing": [
-      ["Hogyan lehet betanítani egy távirányítót?","Az adminisztrátor az alkalmazásban elindítja a 60 másodperces betanítást, és megnyomja a távirányító gombját. A vezérlő elmenti a távirányítót, amely ettől kezdve nyitja a bejáratot."],
+      ["Hogyan lehet betanítani egy távirányítót?","Az adminisztrátor az alkalmazásban elindítja a 60 másodperces betanítást, és a vezérlő közelében megnyomja a távirányító gombját. A vezérlő elmenti a távirányítót, amely ettől kezdve nyitja a bejáratot."],
       ["Hány távirányító tanítható be?","Egy. Ha új távirányítót tanít be, az a mentett távirányító helyébe lép."],
-      ["Milyen távirányítók használhatók?","A 433.92MHz-es frekvencián működő távirányítók."],
+      ["Milyen távirányítók használhatók?","A 433.92MHz-es frekvencián működő, fix kódos távirányítók. Az ugrókódos (Rolling code) távirányítókat a rendszer nem támogatja."],
       ["Mi a teendő, ha elveszett a távirányító?","Az adminisztrátor törli a mentett távirányítót az alkalmazásban, és a régi távirányító többé nem nyitja a bejáratot."]
     ],
     "security-privacy": [

@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Bagay sa bawat pasukan",
     titleLines: ["Isang system.", "Para sa bawat pasukan."],
-    subtitle: "Bagay ang WIFIGATE sa maraming uri ng lugar at gamit",
+    subtitle: "Bagay ang WIFIGATE sa maraming uri ng lugar at gamit.",
     imageAlt: "Ang WIFIGATE app sa telepono, na nagpapakita ng gate ng bahay, lugar ng trabaho, at pahintulot para sa bisita na may takdang oras",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Pagsisimula",
       "Pagkonekta gamit ang QR code",
-      "Pagtingin sa log ng mga pagpasok",
+      "Pagtingin sa kasaysayan ng mga pagpasok",
       "Pagbukas ng pasukan",
       "Pag-learn ng RF remote",
       "Pag-set up ng mga access mode",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/fil.mjs
-// Filipino: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fil.mjs
+// Filipino: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart Access Control sa Gate, Pinto, at Paradahan",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Hindi naipapasa sa iba ang link.",
-          "text": "Sa pribadong imbitasyon sa bisita, naka-encrypt ang pahintulot sa pagpasok at para lang sa telepono ng bisitang inimbitahan, hindi para sa sinumang nakakuha ng code.",
+          "title": "Hindi naipapasa sa iba ang pahintulot.",
+          "text": "Sa pribadong imbitasyon sa bisita, naka-encrypt ang pahintulot sa pagpasok at para lang sa telepono ng bisitang inimbitahan, hindi para sa sinumang nakakuha ng link.",
           "tags": [
             "Naka-encrypt",
             "Personal na pahintulot"
@@ -170,7 +170,7 @@ export default {
           "text": "Magbukas at magsara mula sa telepono habang malapit kayo sa shutter at kita ninyo ang buong paligid nito."
         }
       ],
-      "paragraph": "Minsan, ang mga roller shutter ng mga negosyo at tindahan ay kinokontrol gamit ang remote, susi, key box sa labas, o switch na nasa labas ng negosyo. Puwedeng mawala ang mga ito, maiwan sa mga dating empleyado, makopya, o maging nakalantad na daan papasok. Bukod dito, kapag susi ang gamit sa pagbukas o pagsara, kailangang tumayo malapit sa switch habang hawak ang susi, at kung minsan ay hindi na makita nang maayos ang paligid ng shutter. Sa WIFIGATE, inililipat ang kontrol sa app at inilalagay ang access control sa loob, kung saan mas protektado ito. Kaya mas maginhawa ang pagbukas at pagsara, napapamahalaan ninyo ang mga pahintulot ng mga empleyado at supplier, at hindi na kayo gaanong nakadepende sa mga susi, remote, at nakalantad na entry point.",
+      "paragraph": "Minsan, ang mga roller shutter ng mga negosyo at tindahan ay kinokontrol gamit ang remote, susi, key switch box sa labas ng negosyo, o iba pang switch sa labas. Puwedeng mawala ang mga ito, maiwan sa mga dating empleyado, makopya, o maging nakalantad na daan papasok. Bukod dito, kapag susi ang gamit sa pagbukas o pagsara, kailangang tumayo malapit sa switch habang hawak ang susi, at kung minsan ay hindi na makita nang maayos ang paligid ng shutter. Sa WIFIGATE, inililipat ang kontrol sa app at inilalagay ang access control sa loob, kung saan mas protektado ito. Kaya mas maginhawa ang pagbukas at pagsara, napapamahalaan ninyo ang mga pahintulot ng mga empleyado at supplier, at hindi na kayo gaanong nakadepende sa mga susi, remote, at nakalantad na entry point.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Para sa anumang negosyong may electric roller shutter.",
-          "text": "Bagay saanman ninyo gustong mabawasan ang mga susi at remote na kung kani-kanino napupunta. Para lang sa mga single-phase na shutter.",
+          "text": "Bagay saanman ninyo gustong mabawasan ang mga susi at remote na kung kani-kanino napupunta. Compatible lang ang WIFIGATE sa mga shutter na may single-phase na motor.",
           "tags": [
             "Mga tindahan",
             "Mga bodega",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Makikita ba kung sino ang nagbukas ng shutter at kailan?",
-          "answer": "Oo. Makikita sa kasaysayan ng paggamit kung sino ang nagpaandar ng shutter at kailan."
+          "answer": "Oo. Kapag naka-on ang kasaysayan ng mga pagpasok, makikita rito kung sino ang nagpaandar ng shutter at kailan."
         },
         {
           "question": "Kailangan bang palitan ang shutter o ang motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Isang beses lang ang bayad para sa controller, walang buwanang subscription at walang paulit-ulit na singil."
         }
       ],
-      "paragraph": "Ginagamit ng mga residente, empleyado, bisita, at supplier ang mga automatic gate at parking barrier, pero mabilis na nagiging abala ang pag-aasikaso ng mga remote, code, at tawag para lang ipabukas ang gate. Sa WIFIGATE, puwede ninyong buksan ang gate mula sa telepono, magbahagi ng permanente o pansamantalang access, gamitin ang Awtomatikong Pagbukas para sa mga regular na user, at magtakda ng mga naka-iskedyul na event ayon sa pangangailangan. Ginawa ang system para sa secure, naka-encrypt, at pribadong paggamit, nang walang buwanang subscription o auto-debit, at puwede pa ring gamitin ang mga kasalukuyang remote kasabay ng kontrol mula sa app.",
+      "paragraph": "Ginagamit ng mga residente, empleyado, bisita, at supplier ang mga automatic gate at parking barrier, pero mabilis na nagiging abala ang pag-aasikaso ng mga remote, code, at tawag para lang ipabukas ang gate. Sa WIFIGATE, puwede ninyong buksan ang gate mula sa telepono, magbahagi ng permanente o pansamantalang access, gamitin ang Awtomatikong Pagbukas para sa mga regular na user, at magtakda ng mga naka-iskedyul na event ayon sa pangangailangan. Ginawa ang system para sa secure, naka-encrypt, at pribadong paggamit, nang walang buwanang subscription o auto-debit, at puwede pa ring gamitin ang mga kasalukuyang remote na compatible sa system, kasabay ng kontrol mula sa app.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Kasaysayan ng mga pagbukas",
+            "heading": "Kasaysayan ng mga pagpasok",
             "status": "Ngayong araw",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Kasaysayan ng mga pagbukas. Kontrol at transparency.",
+          "title": "Kasaysayan ng mga pagpasok. Kontrol at transparency.",
           "text": "Makikita sa kasaysayan ng mga huling pagpasok kung sino ang nagbukas ng gate at kailan.",
           "tags": [
             "May tala ng mga pagbukas",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Kailangan ba ng koneksyon sa WiFi o SIM card sa gate?",
-          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate, at hindi ito nakadepende sa internet.",
+          "answer": "Hindi*. Gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate, at hindi nito kailangan ng internet o SIM card.",
           "note": "* Para sa pamamahala nang malayuan mula sa dashboard ng WIFIGATE Manager, ikonekta ang controller sa WiFi. Kahit ganoon, patuloy na gumagana sa Bluetooth ang pagbukas mula sa telepono malapit sa gate."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Makikita ba kung sino ang nagbukas ng gate at kailan?",
           "answer": "Oo*. Kapag naka-on ang kasaysayan ng mga pagpasok, makikita ninyo sa app kung sino ang nagbukas ng gate at kailan.",
-          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong tingnan ang kasaysayan at pamahalaan ang mga pahintulot mula saanman, sa dashboard sa website."
+          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong tingnan ang kasaysayan at pamahalaan ang mga pahintulot mula saanman, sa dashboard sa browser."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "May intercom na ako. Kailangan ba itong tanggalin?",
-          "answer": "Puwedeng ikonekta ang WIFIGATE sa kasalukuyang intercom, depende sa resulta ng compatibility check. Mas mainam na panatilihin ang intercom para matanggap pa rin ninyo ang mga tawag at makausap ang mga bisita. Mabubuksan ninyo ang pasukan sa isang tap sa telepono, at sa mga compatible na pasukan, puwedeng i-on ang Auto Open para awtomatiko itong bumukas pag-uwi ninyo."
+          "answer": "Hindi. Puwedeng ikonekta ang WIFIGATE sa kasalukuyang intercom, depende sa resulta ng compatibility check. Mas mainam na panatilihin ang intercom para matanggap pa rin ninyo ang mga tawag at makausap ang mga bisita. Mabubuksan ninyo ang pasukan sa isang tap sa telepono, at sa mga compatible na pasukan, puwedeng i-on ang Auto Open para awtomatiko itong bumukas pag-uwi ninyo."
         },
         {
           "question": "Ano ang natatanggap ng bisita sa link ng imbitasyon?",
@@ -841,7 +841,7 @@ export default {
             "Mula sa app",
             "Mula sa dashboard ng WIFIGATE Manager*"
           ],
-          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong pamahalaan ang mga pahintulot at tingnan ang kasaysayan ng mga pagpasok mula saanman, sa dashboard sa website."
+          "note": "* Gamit ang WIFIGATE Manager at controller na nakakonekta sa WiFi, puwede ninyong pamahalaan ang mga pahintulot at tingnan ang kasaysayan ng mga pagpasok mula saanman, sa dashboard sa browser."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Gaano katagal valid ang imbitasyon sa bisita?",
-          "answer": "Valid ang mabilisang imbitasyon sa courier nang 15 minuto hanggang 24 na oras, depende sa pipiliin ninyo, at kusa itong natatapos."
+          "answer": "Sa karaniwang imbitasyon, kayo ang pipili kung kailan ito magsisimula at matatapos. Ang mabilisang imbitasyon, halimbawa para sa courier, ay valid nang 15 minuto hanggang 24 na oras, depende sa pipiliin ninyo. Sa parehong kaso, kusang natatapos ang imbitasyon."
         },
         {
           "question": "Nakikita ba ng condo association kung sino ang may access?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Makikita ba kung sino ang pumasok sa gusali?",
-          "answer": "Oo. Sa kasaysayan ng mga pagpasok, nakikita ng condo association o property management company kung sino ang nagbukas at kailan."
+          "answer": "Oo. Kapag naka-on ang kasaysayan ng mga pagpasok, nakikita ng condo association o property management company kung sino ang nagbukas at kailan."
         },
         {
           "question": "Puwede bang panatilihin ang kasalukuyang intercom?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Log ng mga pagpasok para sa operasyon at kontrol",
-          "text": "Naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras. Kaya matitingnan ninyo anumang oras kung sino ang pumasok sa palapag, bodega, o paradahan."
+          "title": "Kasaysayan ng mga pagpasok para sa operasyon at kontrol",
+          "text": "Kapag naka-on ang pag-save ng kasaysayan, naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras. Kaya matitingnan ninyo anumang oras kung sino ang pumasok sa palapag, bodega, o paradahan."
         }
       ],
       "paragraph": "Kailangan ng mga office building ng maginhawang pagpasok para sa mga empleyado, bisita, supplier, at operations team, nang hindi pinabibigat ang trabaho ng reception at hindi mano-manong pinamamahalaan ang mga susi o card. Sa WIFIGATE, puwede kayong magbigay ng permanenteng pahintulot sa mga empleyado at pansamantalang pahintulot sa mga bisita, kontrolin ang access mula sa telepono, at pamahalaan ang mga pagpasok sa paraang bagay sa moderno, malinis, at organisadong lugar ng negosyo.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "May tala ba ng mga pagpasok?",
-          "answer": "Oo. Naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras, kaya matitingnan anumang oras kung sino ang pumasok at kailan, para sa kontrol at operasyon."
+          "answer": "Oo, kung naka-on ang pag-save ng kasaysayan (naka-on ito bilang default). Naitatala ang bawat pagbukas kasama ang pangalan ng user, petsa, at oras, kaya matitingnan anumang oras kung sino ang pumasok at kailan, para sa kontrol at operasyon."
         },
         {
           "question": "Mas ligtas ba ang access sa telepono kaysa sa badge o code?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Oo. Sa pribadong imbitasyon, para sa numero ng telepono ng taong inimbitahan ang pahintulot sa pagpasok."
         },
         {
-          "question": "Puwede bang i-save ang kasaysayan ng mga pagbukas ng pinto ng negosyo?",
-          "answer": "Oo. Ang admin ng system ang nagpapasya kung naka-on o naka-off ang pag-save ng kasaysayan ng mga pagbukas."
+          "question": "Puwede bang i-save ang kasaysayan ng mga pagpasok sa pinto ng negosyo?",
+          "answer": "Oo. Ang admin ng system ang nagpapasya kung naka-on o naka-off ang pag-save ng kasaysayan ng mga pagpasok."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Alamin kung sino ang pumapasok at kailan",
-          "text": "Kahit pabago-bago ang dami ng tao sa buong araw, makikita sa log ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan."
+          "text": "Pabago-bago ang dami ng tao sa buong araw, at makikita sa kasaysayan ng mga pagpasok kung sino ang nagbukas ng pasukan at kailan."
         }
       ],
       "paragraph": "Kailangang pamahalaan ng mga sports facility, padel court, tennis court, gym, at training center ang access ng mga miyembro, coach, staff, at bisita. Sa WIFIGATE, puwede kayong magbigay ng pansamantala o permanenteng access mula sa telepono, bawasan ang pagdepende sa shared na susi o code, at pagandahin ang karanasan ng mga user sa pagpasok, lalo na sa mga lugar na pabago-bago ang dami ng tao sa buong araw.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Mga imbitasyon sa bisita",
             "Mga pahintulot",
-            "Mga naka-iskedyul na event"
+            "Direksyon"
           ],
           "visual": {
             "type": "invite",

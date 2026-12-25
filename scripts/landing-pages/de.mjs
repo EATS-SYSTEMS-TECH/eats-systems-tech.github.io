@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Auch für Feiertage, im Voraus",
-        "text": "Ein Feiertag beginnt wie der Schabbat am Abend. Deshalb fügen Sie dafür bis zu 90 Tage im Voraus einmalige Ereignisse hinzu: am Vorabend bis Mitternacht und am Feiertag selbst von Mitternacht bis zu seinem Ende. So kommen Rosch ha-Schana, Jom Kippur, Sukkot, Simchat Tora, Pessach und Schawuot in den Zeitplan, und jedes dieser Ereignisse wird automatisch gelöscht, sobald sein Datum vorbei ist."
+        "text": "Ein Feiertag beginnt wie der Schabbat am Abend. Deshalb fügen Sie dafür bis zu 90 Tage im Voraus einmalige Ereignisse hinzu: am Vorabend bis Mitternacht und am Feiertag selbst von Mitternacht bis nach seinem Ende. So kommen Rosch ha-Schana, Jom Kippur, Sukkot, Simchat Tora, Pessach und Schawuot in den Zeitplan, und jedes dieser Ereignisse wird automatisch gelöscht, sobald sein Datum vorbei ist."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Lässt sich das Tor auch für Feiertage einstellen?",
-        "answer": "Ja. Ein Feiertag beginnt wie der Schabbat am Abend. Deshalb fügen Sie bis zu 90 Tage im Voraus ein einmaliges Ereignis am Vorabend bis Mitternacht und ein einmaliges Ereignis am Feiertag ab Mitternacht hinzu. Jedes dieser Ereignisse läuft nur an seinem Datum, und die beiden schließen um Mitternacht direkt aneinander an, sodass das Tor durchgehend offen bleibt. Liegt ein Feiertag direkt vor oder nach dem Schabbat, gehen Sie genauso vor, Tag für Tag. Ein einmaliges Ereignis kann sich nicht mit dem wöchentlichen Ereignis desselben Tages überschneiden. Es deckt also nur Zeiten ab, die das wöchentliche Ereignis nicht abdeckt."
+        "answer": "Ja. Ein Feiertag beginnt wie der Schabbat am Abend. Deshalb fügen Sie bis zu 90 Tage im Voraus ein einmaliges Ereignis am Vorabend bis Mitternacht und ein einmaliges Ereignis am Feiertag ab Mitternacht hinzu. Jedes dieser Ereignisse läuft nur an seinem Datum, und die beiden schließen um Mitternacht direkt aneinander an, sodass das Tor durchgehend offen bleibt. Bei einem zweitägigen Feiertag wie Rosch ha-Schana oder einem Feiertag direkt vor oder nach dem Schabbat gehen Sie genauso vor, Tag für Tag. Ein einmaliges Ereignis kann sich nicht mit dem wöchentlichen Ereignis desselben Tages überschneiden. Es deckt also nur Zeiten ab, die das wöchentliche Ereignis nicht abdeckt."
       },
       {
         "question": "Richtet sich das Tor von selbst nach dem Schabbatbeginn?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Lässt sich das an einem vorhandenen Tor oder einer vorhandenen Schranke nachrüsten?",
-        "answer": "WIFIGATE wird mit der Steuerung des vorhandenen Tors oder der vorhandenen Schranke verbunden, sodass keine separate Zeitschaltuhr im Verteilerkasten nötig ist. Außerhalb der Ereignisse lässt sich das Tor weiterhin mit den Handsendern und dem Taster bedienen. Um zu prüfen, ob Ihre Steuerung geeignet ist, senden Sie uns die Angaben zu Ihrem Tor per WhatsApp."
+        "answer": "Ja. WIFIGATE wird mit der Steuerung des vorhandenen Tors oder der vorhandenen Schranke verbunden, sodass keine separate Zeitschaltuhr im Verteilerkasten nötig ist. Außerhalb der Ereignisse lässt sich das Tor weiterhin mit den Handsendern und dem Taster bedienen. Um zu prüfen, ob Ihre Steuerung geeignet ist, senden Sie uns die Angaben zu Ihrem Tor per WhatsApp."
       },
       {
         "question": "Braucht das Tor eine SIM, einen Router oder Internet?",

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Aj na sviatky, vopred",
-        "text": "Sviatok sa začína večer, rovnako ako šabat, a preto preň vopred pridáte jednorazové udalosti, až 90 dní dopredu: v predvečer sviatku do polnoci a vo sviatočný deň od polnoci až do konca sviatku. Tak sa do harmonogramu dostanú Roš hašana, Jom kipur, Sukot, Simchat Tóra, Pesach a Šavuot a každá takáto udalosť sa po uplynutí svojho dátumu sama vymaže."
+        "text": "Sviatok sa začína večer, rovnako ako šabat, a preto preň vopred pridáte jednorazové udalosti, až 90 dní dopredu: v predvečer sviatku do polnoci a vo sviatočný deň od polnoci až do času po skončení sviatku. Tak sa do harmonogramu dostanú Roš hašana, Jom kipur, Sukot, Simchat Tóra, Pesach a Šavuot a každá takáto udalosť sa po uplynutí svojho dátumu sama vymaže."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Dá sa brána nastaviť aj na sviatky?",
-        "answer": "Áno. Sviatok sa začína večer, rovnako ako šabat, a preto pridáte jednorazovú udalosť v predvečer sviatku do polnoci a jednorazovú udalosť vo sviatočný deň od polnoci, až 90 dní dopredu. Každá takáto udalosť prebehne iba v deň, na ktorý je nastavená, a obe udalosti na seba o polnoci nadväzujú, takže brána zostane otvorená bez prerušenia. Sviatok, ktorý susedí so šabatom, nastavíte rovnakým spôsobom, deň po dni. Jednorazová udalosť sa nemôže prekrývať s týždennou udalosťou toho istého dňa, preto pokrýva len hodiny, ktoré týždenná udalosť nepokrýva."
+        "answer": "Áno. Sviatok sa začína večer, rovnako ako šabat, a preto pridáte jednorazovú udalosť v predvečer sviatku do polnoci a jednorazovú udalosť vo sviatočný deň od polnoci, až 90 dní dopredu. Každá takáto udalosť prebehne iba v deň, na ktorý je nastavená, a obe udalosti na seba o polnoci nadväzujú, takže brána zostane otvorená bez prerušenia. Dvojdňový sviatok, ako je Roš hašana, alebo sviatok, ktorý susedí so šabatom, nastavíte rovnakým spôsobom, deň po dni. Jednorazová udalosť sa nemôže prekrývať s týždennou udalosťou toho istého dňa, preto pokrýva len hodiny, ktoré týždenná udalosť nepokrýva."
       },
       {
         "question": "Nastaví sa brána sama podľa začiatku šabatu?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Dá sa to nainštalovať na existujúcu bránu alebo závoru?",
-        "answer": "WIFIGATE sa pripája k riadiacej jednotke existujúcej brány alebo závory, takže v rozvádzači nepotrebujete samostatný časovač, a mimo udalostí bránu naďalej otvárate ovládačmi aj tlačidlom. Ak chcete overiť kompatibilitu s vašou riadiacou jednotkou, pošlite nám údaje o bráne cez WhatsApp."
+        "answer": "Áno. WIFIGATE sa pripája k riadiacej jednotke existujúcej brány alebo závory, takže v rozvádzači nepotrebujete samostatný časovač, a mimo udalostí bránu naďalej otvárate ovládačmi aj tlačidlom. Ak chcete overiť kompatibilitu s vašou riadiacou jednotkou, pošlite nám údaje o bráne cez WhatsApp."
       },
       {
         "question": "Treba pri bráne SIM kartu, router alebo internet?",

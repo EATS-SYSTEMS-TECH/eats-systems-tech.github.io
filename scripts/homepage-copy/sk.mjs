@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Bezpečnosť a súkromie",
-        text: "Komunikácia so zariadením aj uložené údaje sú šifrované, takže prístup k vašej nehnuteľnosti a informácie o ňom zostávajú súkromné.",
+        text: "Komunikácia s riadiacou jednotkou aj uložené údaje sú šifrované, takže prístup k vašej nehnuteľnosti a informácie o ňom zostávajú súkromné.",
       },
       {
         title: "Bez poplatkov za predplatné",
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Začíname",
       "Pripojenie cez QR kód",
-      "Zobrazenie záznamu vstupov",
+      "Zobrazenie histórie vstupov",
       "Otvorenie vstupu",
       "Spárovanie ovládača RF",
       "Nastavenie režimov prístupu",

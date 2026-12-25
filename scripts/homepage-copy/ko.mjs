@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "어떤 출입구에도 딱 맞게",
     titleLines: ["하나의 시스템,", "모든 출입구에."],
-    subtitle: "WIFIGATE는 다양한 장소와 용도에 두루 잘 맞습니다",
+    subtitle: "WIFIGATE는 다양한 장소와 용도에 두루 잘 맞습니다.",
     imageAlt: "스마트폰의 WIFIGATE 앱에 집 대문, 직장, 기간 제한 게스트 권한이 표시된 모습",
   },
   automation: {
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["로컬 또는 클라우드.", "원하는 대로 선택하세요."],
     subtitle: "WIFIGATE는 클라우드 서비스 없이 앱에서 바로 로컬로 작동합니다. 더 많은 기능이 필요한 사업장에는 구독 요금제로 클라우드 확장 기능을 더해 드립니다.\n필요에 맞게 선택하세요.",
     audienceLabel: "대상",
-    promise: "모든 예약에 맞춘 자동 게스트 출입 관리.",
+    promise: "모든 예약의 게스트 출입을 자동으로 관리합니다.",
     text: "권한은 체크인 시 활성화되고 체크아웃 시 만료됩니다.\n카드도, 열쇠도, 비밀번호도, 키 박스도 필요 없습니다.",
     audiences: ["호텔", "휴가용 숙소", "게스트하우스", "임대 주차 공간", "보관 서비스", "파델 코트", "그 외…"],
     cta: "WIFIGATE Host 알아보기",

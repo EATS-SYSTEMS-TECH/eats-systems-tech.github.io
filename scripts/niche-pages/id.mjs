@@ -1,6 +1,6 @@
-// scripts/niche-pages/id.mjs
-// Indonesian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/id.mjs
+// Indonesian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kontrol Akses Cerdas Gerbang, Pintu & Area Parkir",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Link tidak berpindah tangan.",
-          "text": "Dalam undangan pribadi untuk tamu, izin masuk terenkripsi dan hanya ditujukan untuk ponsel tamu yang diundang, bukan untuk siapa saja yang mendapatkan kodenya.",
+          "title": "Izin tidak berpindah tangan.",
+          "text": "Dalam undangan pribadi untuk tamu, izin masuk terenkripsi dan hanya ditujukan untuk ponsel tamu yang diundang, bukan untuk siapa saja yang mendapatkan link undangannya.",
           "tags": [
             "Terenkripsi",
             "Pribadi"
@@ -170,7 +170,7 @@ export default {
           "text": "Buka dan tutup dari ponsel saat Anda berada di dekat rolling door dan bisa melihat seluruh area di sekitarnya."
         }
       ],
-      "paragraph": "Rolling door di toko dan tempat usaha kadang dioperasikan dengan remote, kunci, kotak kunci di luar, atau sakelar yang dipasang di luar bangunan. Semua itu bisa hilang, tetap dipegang mantan karyawan, digandakan, atau menjadi celah masuk yang rawan. Selain itu, membuka atau menutup dengan kunci berarti Anda harus berdiri dekat sakelar sambil memegang kunci, dan terkadang area rolling door tidak terlihat dengan baik. Dengan WIFIGATE, kendali berpindah ke aplikasi dan kontrol akses bisa ditempatkan di sisi dalam yang lebih terlindungi. Anda bisa membuka dan menutup dengan lebih nyaman, mengelola izin karyawan dan pemasok, serta mengurangi ketergantungan pada kunci, remote, dan celah masuk yang rawan.",
+      "paragraph": "Rolling door di toko dan tempat usaha kadang dioperasikan dengan remote, kunci, kotak sakelar berkunci di luar tempat usaha, atau sakelar luar. Semua itu bisa hilang, tetap dipegang mantan karyawan, digandakan, atau menjadi celah masuk yang rawan. Selain itu, membuka atau menutup dengan kunci berarti Anda harus berdiri dekat sakelar sambil memegang kunci, dan terkadang area rolling door tidak terlihat dengan baik. Dengan WIFIGATE, kendali berpindah ke aplikasi dan kontrol akses bisa ditempatkan di sisi dalam yang lebih terlindungi. Anda bisa membuka dan menutup dengan lebih nyaman, mengelola izin karyawan dan pemasok, serta mengurangi ketergantungan pada kunci, remote, dan celah masuk yang rawan.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Untuk setiap usaha dengan rolling door listrik.",
-          "text": "Untuk semua tempat yang ingin mengurangi kunci dan remote yang berpindah tangan. Hanya cocok untuk rolling door satu fase.",
+          "text": "Untuk semua tempat yang ingin mengurangi kunci dan remote yang berpindah tangan. WIFIGATE hanya cocok untuk rolling door dengan motor satu fase.",
           "tags": [
             "Toko",
             "Gudang",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Bisakah saya melihat siapa yang membuka rolling door dan kapan?",
-          "answer": "Bisa. Riwayat aktivitas menunjukkan siapa yang mengoperasikan rolling door dan kapan."
+          "answer": "Bisa. Saat riwayat akses diaktifkan, Anda bisa melihat siapa yang mengoperasikan rolling door dan kapan."
         },
         {
           "question": "Apakah rolling door atau motornya perlu diganti?",
@@ -318,7 +318,7 @@ export default {
           "text": "Bayar sekali untuk perangkatnya, tanpa langganan bulanan dan tanpa pembayaran berulang."
         }
       ],
-      "paragraph": "Gerbang otomatis dan palang parkir dipakai oleh penghuni, karyawan, tamu, dan pemasok, tetapi tidak butuh waktu lama sampai urusan remote, kode, dan telepon minta dibukakan gerbang menjadi merepotkan. Dengan WIFIGATE, Anda bisa membuka gerbang dari ponsel, membagikan akses permanen atau sementara, memakai Buka Otomatis untuk pengguna tetap, dan mengatur jadwal otomatis sesuai kebutuhan. Sistem ini dirancang untuk bekerja secara aman, terenkripsi, dan privat, tanpa langganan bulanan atau tagihan rutin. Remote yang sudah ada pun bisa tetap dipakai berdampingan dengan kendali dari aplikasi.",
+      "paragraph": "Gerbang otomatis dan palang parkir dipakai oleh penghuni, karyawan, tamu, dan pemasok, tetapi tidak butuh waktu lama sampai urusan remote, kode, dan telepon minta dibukakan gerbang menjadi merepotkan. Dengan WIFIGATE, Anda bisa membuka gerbang dari ponsel, membagikan akses permanen atau sementara, memakai Buka Otomatis untuk pengguna tetap, dan mengatur jadwal otomatis sesuai kebutuhan. Sistem ini dirancang untuk bekerja secara aman, terenkripsi, dan privat, tanpa langganan bulanan atau tagihan rutin. Remote yang sudah ada dan kompatibel dengan sistem pun bisa tetap dipakai berdampingan dengan kendali dari aplikasi.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Riwayat pembukaan",
+            "heading": "Riwayat akses",
             "status": "Hari ini",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Riwayat pembukaan. Terpantau dan transparan.",
+          "title": "Riwayat akses. Terpantau dan transparan.",
           "text": "Di riwayat akses terbaru, Anda bisa melihat siapa yang membuka gerbang dan kapan.",
           "tags": [
             "Riwayat tersedia",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Apakah gerbang memerlukan koneksi WiFi atau kartu SIM?",
-          "answer": "Tidak*. Saat Anda berada di dekat gerbang, ponsel membukanya lewat Bluetooth, tanpa bergantung pada internet.",
+          "answer": "Tidak*. Saat Anda berada di dekat gerbang, ponsel membukanya lewat Bluetooth, tanpa memerlukan internet atau kartu SIM.",
           "note": "* Untuk pengelolaan jarak jauh dari dasbor WIFIGATE Manager, hubungkan pengontrol ke WiFi. Setelah terhubung pun, ponsel di dekat gerbang tetap membukanya lewat Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Bisakah saya melihat siapa yang membuka gerbang dan kapan?",
           "answer": "Bisa*. Saat riwayat akses diaktifkan, Anda dapat melihat di aplikasi siapa yang membuka gerbang dan kapan.",
-          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat melihat riwayat dan mengelola izin dari mana saja lewat dasbor di situs web."
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat melihat riwayat dan mengelola izin dari mana saja lewat dasbor di browser."
         }
       ]
     },
@@ -709,13 +709,13 @@ export default {
           ]
         }
       ],
-      "seoTitle": "Akses Cerdas Rumah Pribadi Tanpa Keypad Bersama | WIFIGATE",
+      "seoTitle": "Akses Cerdas Rumah Pribadi Tanpa Kode Bersama | WIFIGATE",
       "seoDescription": "Kelola akses rumah pribadi dari ponsel dengan WIFIGATE: beri tamu dan kurir izin sementara, dan kurangi ketergantungan pada keypad, kunci, dan remote.",
       "imageAlt": "Wanita membuka gerbang rumah pribadi dengan ponsel, bukan dengan keypad",
       "faq": [
         {
           "question": "Saya sudah punya interkom. Apakah harus dilepas?",
-          "answer": "WIFIGATE bisa dihubungkan ke interkom yang sudah ada, tergantung hasil pemeriksaan kompatibilitas. Sebaiknya interkom tetap dipasang agar Anda masih bisa menerima panggilan dan berbicara dengan pengunjung. Pintu masuk bisa dibuka dengan sekali ketuk di ponsel, dan di pintu masuk yang kompatibel Anda bisa mengaktifkan Auto Open agar terbuka otomatis saat Anda pulang."
+          "answer": "Tidak. WIFIGATE bisa dihubungkan ke interkom yang sudah ada, tergantung hasil pemeriksaan kompatibilitas. Sebaiknya interkom tetap dipasang agar Anda masih bisa menerima panggilan dan berbicara dengan pengunjung. Pintu masuk bisa dibuka dengan sekali ketuk di ponsel, dan di pintu masuk yang kompatibel Anda bisa mengaktifkan Auto Open agar terbuka otomatis saat Anda pulang."
         },
         {
           "question": "Apa yang diterima tamu dalam link undangan?",
@@ -841,7 +841,7 @@ export default {
             "Dari aplikasi",
             "Dari dasbor WIFIGATE Manager*"
           ],
-          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat mengelola izin dan melihat riwayat akses dari mana saja lewat dasbor di situs web."
+          "note": "* Dengan WIFIGATE Manager dan pengontrol yang terhubung ke WiFi, Anda dapat mengelola izin dan melihat riwayat akses dari mana saja lewat dasbor di browser."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Berapa lama undangan tamu berlaku?",
-          "answer": "Undangan cepat untuk kurir berlaku selama 15 menit hingga 24 jam, sesuai pilihan Anda, lalu berakhir sendiri."
+          "answer": "Untuk undangan biasa, Anda memilih kapan undangan dimulai dan kapan berakhir. Undangan cepat, misalnya untuk kurir, berlaku selama 15 menit hingga 24 jam, sesuai pilihan Anda. Keduanya berakhir sendiri."
         },
         {
           "question": "Apakah pengurus gedung bisa melihat siapa yang punya akses?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Bisakah saya melihat siapa yang masuk ke gedung?",
-          "answer": "Bisa. Lewat riwayat akses, pengurus gedung atau perusahaan pengelola bisa melihat siapa yang membuka dan kapan."
+          "answer": "Bisa. Saat riwayat akses diaktifkan, pengurus gedung atau perusahaan pengelola bisa melihat siapa yang membuka dan kapan."
         },
         {
           "question": "Apakah interkom yang ada bisa tetap dipakai?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Log akses untuk operasional dan pengawasan",
-          "text": "Setiap pembukaan dicatat dengan nama pengguna, tanggal, dan jam. Jadi, kapan saja Anda bisa memeriksa siapa yang masuk ke lantai tertentu, gudang, atau parkiran."
+          "title": "Riwayat akses untuk operasional dan pengawasan",
+          "text": "Saat penyimpanan riwayat diaktifkan, setiap pembukaan dicatat dengan nama pengguna, tanggal, dan jam. Jadi, kapan saja Anda bisa memeriksa siapa yang masuk ke lantai tertentu, gudang, atau parkiran."
         }
       ],
       "paragraph": "Gedung perkantoran perlu memberi akses masuk yang mudah bagi karyawan, pengunjung, pemasok, dan tim operasional, tanpa membebani resepsionis dan tanpa mengurus kunci atau kartu secara manual. Dengan WIFIGATE, Anda bisa memberi karyawan izin permanen dan pengunjung izin sementara, mengendalikan akses dari ponsel, serta mengelola pintu masuk dengan cara yang sesuai untuk lingkungan kerja yang modern, rapi, dan teratur.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Apakah akses masuk dicatat?",
-          "answer": "Ya. Setiap pembukaan dicatat dengan nama pengguna, tanggal, dan jam, jadi kapan saja Anda bisa memeriksa siapa yang masuk dan kapan, untuk keperluan pengawasan dan operasional."
+          "answer": "Ya, jika penyimpanan riwayat diaktifkan (ini pengaturan bawaan). Setiap pembukaan dicatat dengan nama pengguna, tanggal, dan jam, jadi kapan saja Anda bisa memeriksa siapa yang masuk dan kapan, untuk keperluan pengawasan dan operasional."
         },
         {
           "question": "Apakah akses dari ponsel lebih aman daripada kartu akses atau kode?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Apa bedanya kunci magnetik dengan penahan kunci elektrik di kusen pintu?",
-          "answer": "Kunci magnetik menahan pintu tetap tertutup dengan gaya magnet. Penahan kunci elektrik, yang juga disebut Electric Strike, melepas penahan di kusen agar lidah kunci bisa keluar dan pintu terbuka."
+          "answer": "Kunci magnetik menahan pintu tetap tertutup dengan gaya magnet. Penahan kunci elektrik, yang juga disebut Electric Strike, dipasang di kusen dan melepaskan lidah kunci agar pintu bisa terbuka."
         },
         {
           "question": "Berapa banyak karyawan yang bisa ditambahkan ke pengontrol pintu masuk?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Bisa. Pada undangan pribadi, izin masuk ditujukan untuk nomor ponsel orang yang diundang."
         },
         {
-          "question": "Apakah riwayat pembukaan pintu tempat usaha bisa disimpan?",
-          "answer": "Bisa. Admin sistem yang menentukan apakah penyimpanan riwayat pembukaan diaktifkan atau dimatikan."
+          "question": "Apakah riwayat akses pintu tempat usaha bisa disimpan?",
+          "answer": "Bisa. Admin sistem yang menentukan apakah penyimpanan riwayat akses diaktifkan atau dimatikan."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Tahu siapa yang masuk dan kapan",
-          "text": "Saat jumlah pengunjung berubah-ubah sepanjang hari, log akses menunjukkan siapa yang membuka pintu masuk dan kapan."
+          "text": "Jumlah pengunjung berubah-ubah sepanjang hari, dan riwayat akses menunjukkan siapa yang membuka pintu masuk dan kapan."
         }
       ],
       "paragraph": "Fasilitas olahraga, lapangan padel, lapangan tenis, pusat kebugaran, dan pusat latihan perlu mengelola akses untuk member, pelatih, staf, dan tamu. Dengan WIFIGATE, Anda bisa memberi akses sementara atau permanen dari ponsel, mengurangi ketergantungan pada kunci atau kode bersama, dan membuat pengguna lebih nyaman saat masuk, terutama di tempat yang jumlah pengunjungnya berubah-ubah sepanjang hari.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Undangan tamu",
             "Izin masuk",
-            "Jadwal otomatis"
+            "Petunjuk arah"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Setiap pembukaan disimpan dengan nama pengguna dan jamnya, jadi setiap pertanyaan tentang suatu kunjungan bisa dijawab dari riwayat akses."
         }
       ],
-      "paragraph": "Fasilitas penyimpanan dan ruang loker biasanya mengandalkan kode bersama, keypad, dan kunci fisik yang digandakan, berpindah tangan, dan jarang diganti. WIFIGATE memindahkan akses ke ponsel: setiap penyewa mendapat izin pribadi untuk gerbang fasilitas, pintu masuk gedung, dan, jika terpasang, juga ruang penyimpanan atau loker dengan kunci elektrik. Saat masa sewa berakhir, izin itu dihapus dari aplikasi. Ponsel berkomunikasi langsung dengan perangkat di lokasi, tanpa kartu SIM, tanpa koneksi internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
+      "paragraph": "Fasilitas penyimpanan dan ruang loker biasanya mengandalkan kode bersama, keypad, dan kunci fisik yang digandakan, berpindah tangan, dan jarang diganti. WIFIGATE memindahkan akses ke ponsel: setiap penyewa mendapat izin pribadi untuk gerbang fasilitas, pintu masuk gedung, dan, jika terpasang, juga ruang penyimpanan atau loker dengan kunci elektrik. Saat masa sewa berakhir, izin itu dihapus di aplikasi. Ponsel berkomunikasi langsung dengan pengontrol di lokasi, tanpa kartu SIM, tanpa koneksi internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Tanpa SIM. Tanpa internet di pintu.",
-          "text": "Ponsel berkomunikasi langsung dengan perangkat di lokasi, dan penggunaan biasa tidak memerlukan langganan bulanan*.",
+          "text": "Ponsel berkomunikasi langsung dengan pengontrol di lokasi, dan penggunaan biasa tidak memerlukan langganan bulanan*.",
           "tags": [
             "Koneksi langsung",
             "Tanpa langganan bulanan"

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Cả ngày lễ, đặt từ trước",
-        "text": "Ngày lễ bắt đầu từ buổi tối, giống như Shabbat, nên bạn thêm sẵn các sự kiện một lần cho ngày lễ, đặt trước tối đa 90 ngày: hôm trước lễ thì đến nửa đêm, còn trong ngày lễ thì từ nửa đêm đến khi lễ kết thúc. Bằng cách này, bạn có thể đưa vào lịch Rosh Hashanah (Năm mới Do Thái), Yom Kippur (Lễ Chuộc Tội), Sukkot (Lễ Lều Tạm), Simchat Torah (Lễ Mừng Kinh Torah), Lễ Vượt Qua và Shavuot (Lễ Các Tuần). Mỗi sự kiện như vậy tự xóa sau khi ngày diễn ra đã qua."
+        "text": "Ngày lễ bắt đầu từ buổi tối, giống như Shabbat, nên bạn thêm sẵn các sự kiện một lần cho ngày lễ, đặt trước tối đa 90 ngày: hôm trước lễ thì đến nửa đêm, còn trong ngày lễ thì từ nửa đêm đến sau khi lễ kết thúc. Bằng cách này, bạn có thể đưa vào lịch Rosh Hashanah (Năm mới Do Thái), Yom Kippur (Lễ Chuộc Tội), Sukkot (Lễ Lều Tạm), Simchat Torah (Lễ Mừng Kinh Torah), Lễ Vượt Qua và Shavuot (Lễ Các Tuần). Mỗi sự kiện như vậy tự xóa sau khi ngày diễn ra đã qua."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Có thể cài đặt cổng cho cả ngày lễ không?",
-        "answer": "Có. Ngày lễ bắt đầu từ buổi tối, giống như Shabbat, nên bạn thêm một sự kiện một lần vào hôm trước lễ đến nửa đêm và một sự kiện một lần trong ngày lễ từ nửa đêm, đặt trước tối đa 90 ngày. Mỗi sự kiện như vậy chỉ chạy vào đúng ngày của nó, và hai sự kiện nối liền nhau lúc nửa đêm nên cổng được giữ mở liên tục. Nếu ngày lễ liền kề Shabbat, bạn cũng làm theo cách đó, lần lượt từng ngày. Sự kiện một lần không thể trùng giờ với sự kiện hằng tuần của cùng ngày, nên chỉ dùng cho những giờ chưa có sự kiện hằng tuần."
+        "answer": "Có. Ngày lễ bắt đầu từ buổi tối, giống như Shabbat, nên bạn thêm một sự kiện một lần vào hôm trước lễ đến nửa đêm và một sự kiện một lần trong ngày lễ từ nửa đêm, đặt trước tối đa 90 ngày. Mỗi sự kiện như vậy chỉ chạy vào đúng ngày của nó, và hai sự kiện nối liền nhau lúc nửa đêm nên cổng được giữ mở liên tục. Với ngày lễ kéo dài hai ngày, như Rosh Hashanah, hoặc ngày lễ liền kề Shabbat, bạn cũng làm theo cách đó, lần lượt từng ngày. Sự kiện một lần không thể trùng giờ với sự kiện hằng tuần của cùng ngày, nên chỉ dùng cho những giờ chưa có sự kiện hằng tuần."
       },
       {
         "question": "Cổng có tự cập nhật theo giờ bắt đầu Shabbat không?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Có thể lắp trên cổng hoặc barie hiện có không?",
-        "answer": "WIFIGATE kết nối với bộ điều khiển của cổng hoặc barie hiện có, nên không cần bộ hẹn giờ riêng trong tủ điện, và ngoài các sự kiện, cổng vẫn hoạt động bằng remote và nút bấm. Để kiểm tra khả năng tương thích với bộ điều khiển của bạn, hãy gửi thông tin về cổng cho chúng tôi qua WhatsApp."
+        "answer": "Có. WIFIGATE kết nối với bộ điều khiển của cổng hoặc barie hiện có, nên không cần bộ hẹn giờ riêng trong tủ điện, và ngoài các sự kiện, cổng vẫn hoạt động bằng remote và nút bấm. Để kiểm tra khả năng tương thích với bộ điều khiển của bạn, hãy gửi thông tin về cổng cho chúng tôi qua WhatsApp."
       },
       {
         "question": "Cổng có cần SIM, router hay internet không?",

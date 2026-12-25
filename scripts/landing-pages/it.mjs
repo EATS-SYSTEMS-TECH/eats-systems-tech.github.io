@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Anche per le festività, in anticipo",
-        "text": "Le festività iniziano la sera, come lo Shabbat, quindi aggiungi in anticipo degli eventi singoli, fino a 90 giorni prima: per la vigilia, fino a mezzanotte, e per il giorno della festività, da mezzanotte fino al suo termine. Così puoi programmare Rosh haShanà, Yom Kippur, Sukkot, Simchat Torà, Pesach e Shavuot, e ognuno di questi eventi si cancella da solo una volta passata la data."
+        "text": "Le festività iniziano la sera, come lo Shabbat, quindi aggiungi in anticipo degli eventi singoli, fino a 90 giorni prima: per la vigilia, fino a mezzanotte, e per il giorno della festività, da mezzanotte fino a dopo il suo termine. Così puoi programmare Rosh haShanà, Yom Kippur, Sukkot, Simchat Torà, Pesach e Shavuot, e ognuno di questi eventi si cancella da solo una volta passata la data."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Si può programmare il cancello anche per le festività?",
-        "answer": "Sì. Le festività iniziano la sera, come lo Shabbat, quindi aggiungi, fino a 90 giorni prima, un evento singolo alla vigilia fino a mezzanotte e un evento singolo nel giorno della festività da mezzanotte. Ognuno di questi eventi funziona solo nella sua data, e i due si uniscono a mezzanotte, così il cancello resta aperto senza interruzioni. Una festività a ridosso dello Shabbat si programma allo stesso modo, giorno per giorno. Un evento singolo non può sovrapporsi all’evento settimanale dello stesso giorno, quindi copre solo le ore che l’evento settimanale non copre."
+        "answer": "Sì. Le festività iniziano la sera, come lo Shabbat, quindi aggiungi, fino a 90 giorni prima, un evento singolo alla vigilia fino a mezzanotte e un evento singolo nel giorno della festività da mezzanotte. Ognuno di questi eventi funziona solo nella sua data, e i due si uniscono a mezzanotte, così il cancello resta aperto senza interruzioni. Una festività di due giorni, come Rosh haShanà, o una festività a ridosso dello Shabbat si programma allo stesso modo, giorno per giorno. Un evento singolo non può sovrapporsi all’evento settimanale dello stesso giorno, quindi copre solo le ore che l’evento settimanale non copre."
       },
       {
         "question": "Il cancello si aggiorna da solo agli orari di inizio dello Shabbat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Si può installare sul cancello o sulla sbarra che ho già?",
-        "answer": "WIFIGATE si collega alla centralina del cancello o della sbarra esistente, quindi non serve un timer separato nel quadro elettrico, e fuori dagli eventi il cancello continua a funzionare con i telecomandi e il pulsante. Per verificare la compatibilità con la tua centralina, inviaci su WhatsApp i dati del cancello."
+        "answer": "Sì. WIFIGATE si collega alla centralina del cancello o della sbarra esistente, quindi non serve un timer separato nel quadro elettrico, e fuori dagli eventi il cancello continua a funzionare con i telecomandi e il pulsante. Per verificare la compatibilità con la tua centralina, inviaci su WhatsApp i dati del cancello."
       },
       {
         "question": "Al cancello serve una SIM, un router o internet?",

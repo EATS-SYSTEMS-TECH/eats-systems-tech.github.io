@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Varnost in zasebnost",
-        text: "Komunikacija z napravo in shranjeni podatki so šifrirani, zato dostop do vaše nepremičnine in podatki o njem ostanejo zasebni.",
+        text: "Komunikacija s krmilnikom in shranjeni podatki so šifrirani, zato dostop do vaše nepremičnine in podatki o njem ostanejo zasebni.",
       },
       {
         title: "Brez naročnine",
-        text: "Napravo WIFIGATE plačate enkrat, brez mesečne naročnine, rednega podaljševanja ali tekočih stroškov platforme.",
+        text: "Krmilnik WIFIGATE plačate enkrat, brez mesečne naročnine, rednega podaljševanja ali tekočih stroškov platforme.",
       },
     ],
     subscriptionNote: "* Razen pri paketih WIFIGATE For Business.",
@@ -102,14 +102,14 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Pregled sistema WIFIGATE: naprava, mobilna aplikacija in krmilna plošča z vijačnimi sponkami, priključkom USB Type-C in vhodom 12-24V, WiFi 6, Bluetooth LE in sprejemnikom 433.92MHz, poleg njih pa zmožnosti platforme: neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, zgodovina odpiranj, samodejno odpiranje, do 50 dogodkov, digitalno programiranje daljinca, varnost in zasebnost ter brez naročnine.",
+    imageAlt: "Pregled sistema WIFIGATE: naprava, mobilna aplikacija in elektronska plošča z vijačnimi sponkami, priključkom USB Type-C in vhodom 12-24V, WiFi 6, Bluetooth LE in sprejemnikom 433.92MHz, poleg njih pa zmožnosti platforme: neomejena povabila za goste, API za samodejna povabila za goste, brez kartice SIM ali usmerjevalnika, stabilnost, hitro povabilo za gosta, zgodovina odpiranj, samodejno odpiranje, do 50 dogodkov, digitalno programiranje daljinca, varnost in zasebnost ter brez naročnine.",
     eyebrow: "Videonavodila",
     title: "Preprosto že od prvega dne.",
     subtitle: "Jasna navodila za namestitev, vsakodnevno uporabo in napredne nastavitve.",
     items: [
       "Prvi koraki",
       "Povezava s kodo QR",
-      "Ogled dnevnika vstopov",
+      "Ogled zgodovine vstopov",
       "Odpiranje vhoda",
       "Programiranje RF-daljinca",
       "Nastavitev načinov dostopa",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Ali WIFIGATE zahteva mesečno naročnino?",
-        answer: "Ne. Napravo WIFIGATE plačate enkrat, brez mesečne naročnine, rednega podaljševanja ali tekočih stroškov platforme. Edina izjema so paketi WIFIGATE For Business, ki zahtevajo naročnino.",
+        answer: "Ne. Krmilnik WIFIGATE plačate enkrat, brez mesečne naročnine, rednega podaljševanja ali tekočih stroškov platforme. Edina izjema so paketi WIFIGATE For Business, ki zahtevajo naročnino.",
       },
       {
         question: "Ali WIFIGATE omogoča začasen dostop za goste?",

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Også til helligdagene, på forhånd",
-        "text": "En helligdag begynder om aftenen, ligesom shabbat. Derfor tilføjer du enkeltstående hændelser på forhånd, op til 90 dage frem: aftenen før helligdagen frem til midnat, og på selve helligdagen fra midnat, til den er slut. Sådan får du rosh hashana, yom kippur, sukkot, simchat tora, pesach og shavuot med i tidsplanen, og hver af disse hændelser bliver slettet af sig selv, når datoen er passeret."
+        "text": "En helligdag begynder om aftenen, ligesom shabbat. Derfor tilføjer du enkeltstående hændelser på forhånd, op til 90 dage frem: aftenen før helligdagen frem til midnat, og på selve helligdagen fra midnat til efter helligdagens afslutning. Sådan får du rosh hashana, yom kippur, sukkot, simchat tora, pesach og shavuot med i tidsplanen, og hver af disse hændelser bliver slettet af sig selv, når datoen er passeret."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Kan porten også indstilles til helligdage?",
-        "answer": "Ja. En helligdag begynder om aftenen, ligesom shabbat. Derfor tilføjer du en enkeltstående hændelse aftenen før helligdagen frem til midnat og en enkeltstående hændelse på selve helligdagen fra midnat, op til 90 dage frem. Hver af disse hændelser kører kun på sin egen dato, og de to hændelser mødes ved midnat, så porten står åben uden afbrydelse. Ligger en helligdag lige op ad shabbat, bygger du tidsplanen op på samme måde, dag for dag. En enkeltstående hændelse kan ikke overlappe den ugentlige hændelse samme dag, så den dækker kun de tidsrum, som den ugentlige hændelse ikke dækker."
+        "answer": "Ja. En helligdag begynder om aftenen, ligesom shabbat. Derfor tilføjer du en enkeltstående hændelse aftenen før helligdagen frem til midnat og en enkeltstående hændelse på selve helligdagen fra midnat, op til 90 dage frem. Hver af disse hændelser kører kun på sin egen dato, og de to hændelser mødes ved midnat, så porten står åben uden afbrydelse. Varer en helligdag to dage, som rosh hashana, eller ligger den lige op ad shabbat, bygger du tidsplanen op på samme måde, dag for dag. En enkeltstående hændelse kan ikke overlappe den ugentlige hændelse samme dag, så den dækker kun de tidsrum, som den ugentlige hændelse ikke dækker."
       },
       {
         "question": "Tilpasser porten sig selv efter, hvornår shabbat begynder?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Kan det installeres på den port eller bom, jeg allerede har?",
-        "answer": "WIFIGATE sluttes til styringen på den port eller bom, du allerede har, så du ikke behøver et særskilt tænd-sluk-ur i eltavlen. Uden for hændelserne kan porten stadig betjenes med fjernbetjeningerne og knappen. Vil du vide, om løsningen passer til din styring, så send os oplysninger om porten på WhatsApp."
+        "answer": "Ja. WIFIGATE sluttes til styringen på den port eller bom, du allerede har, så du ikke behøver et særskilt tænd-sluk-ur i eltavlen. Uden for hændelserne kan porten stadig betjenes med fjernbetjeningerne og knappen. Vil du vide, om løsningen passer til din styring, så send os oplysninger om porten på WhatsApp."
       },
       {
         "question": "Kræver det SIM-kort, router eller internet ved porten?",

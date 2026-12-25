@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Også for høytider, lagt inn på forhånd",
-        "text": "En høytid begynner om kvelden, akkurat som shabbat. Derfor legger du inn engangshendelser på forhånd, opptil 90 dager frem i tid: kvelden før høytidsdagen frem til midnatt, og på selve høytidsdagen fra midnatt til høytiden er over. Slik får du rosh hashana, jom kippur, sukkot, simchat tora, pesach og shavuot inn i tidsplanen, og hver slik hendelse slettes av seg selv når datoen er passert."
+        "text": "En høytid begynner om kvelden, akkurat som shabbat. Derfor legger du inn engangshendelser på forhånd, opptil 90 dager frem i tid: kvelden før høytidsdagen frem til midnatt, og på selve høytidsdagen fra midnatt til etter at høytiden er over. Slik får du rosh hashana, jom kippur, sukkot, simchat tora, pesach og shavuot inn i tidsplanen, og hver slik hendelse slettes av seg selv når datoen er passert."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Kan porten også stilles inn for høytider?",
-        "answer": "Ja. En høytid begynner om kvelden, akkurat som shabbat. Derfor legger du inn én engangshendelse kvelden før høytidsdagen, frem til midnatt, og én på selve høytidsdagen fra midnatt, opptil 90 dager frem i tid. Hver slik hendelse gjelder bare på sin egen dato, og de to møtes ved midnatt, så porten står åpen uten avbrudd. Når en høytid faller rett før eller etter shabbat, legger du inn hendelsene på samme måte, dag for dag. En engangshendelse kan ikke overlappe den ukentlige hendelsen samme dag, så den dekker bare tidsrom som den ukentlige hendelsen ikke dekker."
+        "answer": "Ja. En høytid begynner om kvelden, akkurat som shabbat. Derfor legger du inn én engangshendelse kvelden før høytidsdagen, frem til midnatt, og én på selve høytidsdagen fra midnatt, opptil 90 dager frem i tid. Hver slik hendelse gjelder bare på sin egen dato, og de to møtes ved midnatt, så porten står åpen uten avbrudd. Varer høytiden i to dager, som rosh hashana, eller faller den rett før eller etter shabbat, legger du inn hendelsene på samme måte, dag for dag. En engangshendelse kan ikke overlappe den ukentlige hendelsen samme dag, så den dekker bare tidsrom som den ukentlige hendelsen ikke dekker."
       },
       {
         "question": "Tilpasser porten seg selv til når shabbat begynner?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Kan det monteres på porten eller bommen jeg allerede har?",
-        "answer": "WIFIGATE kobles til styringen for porten eller bommen du allerede har, så du trenger ikke et eget tidsur i sikringsskapet. Utenom hendelsene fungerer porten fortsatt med fjernkontrollene og knappen. Vil du sjekke om WIFIGATE passer til styringen din, kan du sende oss informasjon om porten på WhatsApp."
+        "answer": "Ja. WIFIGATE kobles til styringen for porten eller bommen du allerede har, så du trenger ikke et eget tidsur i sikringsskapet. Utenom hendelsene fungerer porten fortsatt med fjernkontrollene og knappen. Vil du sjekke om WIFIGATE passer til styringen din, kan du sende oss informasjon om porten på WhatsApp."
       },
       {
         "question": "Trengs det SIM, ruter eller internett ved porten?",

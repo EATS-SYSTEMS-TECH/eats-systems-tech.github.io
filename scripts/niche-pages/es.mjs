@@ -1,6 +1,6 @@
-// scripts/niche-pages/es.mjs
-// Spanish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/es.mjs
+// Spanish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acceso inteligente a portones, puertas y estacionamientos",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "El enlace no pasa a otras personas.",
-          "text": "En una invitación privada, el permiso de acceso va cifrado y está destinado solo al teléfono del huésped invitado, no a cualquiera que haya recibido el código.",
+          "title": "El permiso no pasa a otras personas.",
+          "text": "En una invitación privada, el permiso de acceso va cifrado y está destinado solo al teléfono del huésped invitado, no a cualquiera que haya recibido el enlace.",
           "tags": [
             "Cifrado",
             "Permiso personal"
@@ -170,7 +170,7 @@ export default {
           "text": "Abres y cierras con el teléfono cuando estás cerca de la cortina y ves toda la zona."
         }
       ],
-      "paragraph": "En negocios y tiendas, las cortinas metálicas a veces se accionan con controles remotos, llaves, una caja exterior con llave o interruptores instalados fuera del local. Todo esto puede perderse, quedar en manos de exempleados, copiarse o convertirse en un punto de acceso expuesto. Además, abrir o cerrar con llave obliga a quedarse junto al mecanismo, con la llave en la mano y, a veces, sin ver bien la zona de la cortina. WIFIGATE permite manejar la cortina desde la aplicación e instalar el control de acceso en el interior, en un lugar más protegido. Así abres y cierras con más comodidad, gestionas los permisos de empleados y proveedores, y dependes menos de llaves, controles remotos y puntos de acceso expuestos.",
+      "paragraph": "En negocios y tiendas, las cortinas metálicas a veces se accionan con controles remotos, llaves, una caja con interruptor de llave fuera del local o interruptores exteriores. Todo esto puede perderse, quedar en manos de exempleados, copiarse o convertirse en un punto de acceso expuesto. Además, abrir o cerrar con llave obliga a quedarse junto al mecanismo, con la llave en la mano y, a veces, sin ver bien la zona de la cortina. WIFIGATE permite manejar la cortina desde la aplicación e instalar el control de acceso en el interior, en un lugar más protegido. Así abres y cierras con más comodidad, gestionas los permisos de empleados y proveedores, y dependes menos de llaves, controles remotos y puntos de acceso expuestos.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Para cualquier negocio con cortina metálica eléctrica.",
-          "text": "En cualquier lugar donde quieras que menos llaves y menos controles remotos pasen de mano en mano. Solo para cortinas con motor monofásico.",
+          "text": "En cualquier lugar donde quieras que menos llaves y menos controles remotos pasen de mano en mano. WIFIGATE solo es compatible con cortinas con motor monofásico.",
           "tags": [
             "Tiendas",
             "Almacenes",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "¿Puedo ver quién abrió la cortina y cuándo?",
-          "answer": "Sí. En el historial de accesos ves quién accionó la cortina y cuándo."
+          "answer": "Sí. Con el historial de accesos activado, ves quién accionó la cortina y cuándo."
         },
         {
           "question": "¿Hay que cambiar la cortina o el motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Pagas una sola vez por el dispositivo, sin suscripción mensual ni pagos recurrentes."
         }
       ],
-      "paragraph": "Los portones eléctricos y las barreras de estacionamiento los usan residentes, empleados, invitados y proveedores, pero gestionar controles remotos, códigos y llamadas para que alguien abra se complica muy rápido. WIFIGATE permite abrir el portón con el teléfono, compartir acceso permanente o temporal, usar la apertura automática para los usuarios habituales y definir eventos programados según haga falta. El sistema está pensado para funcionar de forma segura, cifrada y privada, sin suscripción mensual ni cobros automáticos, y también puedes seguir usando los controles remotos que ya tienes, junto con el control desde la aplicación.",
+      "paragraph": "Los portones eléctricos y las barreras de estacionamiento los usan residentes, empleados, invitados y proveedores, pero gestionar controles remotos, códigos y llamadas para que alguien abra se complica muy rápido. WIFIGATE permite abrir el portón con el teléfono, compartir acceso permanente o temporal, usar la apertura automática para los usuarios habituales y definir eventos programados según haga falta. El sistema está pensado para funcionar de forma segura, cifrada y privada, sin suscripción mensual ni cobros automáticos, y también puedes seguir usando los controles remotos que ya tienes, si son compatibles con el sistema, junto con el control desde la aplicación.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Historial de aperturas",
+            "heading": "Historial de accesos",
             "status": "Hoy",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Historial de aperturas. Control y transparencia.",
+          "title": "Historial de accesos. Control y transparencia.",
           "text": "En el historial de accesos recientes ves quién abrió el portón y cuándo.",
           "tags": [
             "Historial disponible",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "¿El portón necesita conexión WiFi o una tarjeta SIM?",
-          "answer": "No*. La apertura con el teléfono junto al portón funciona por Bluetooth y no depende de internet.",
+          "answer": "No*. La apertura con el teléfono junto al portón funciona por Bluetooth y no requiere internet ni tarjeta SIM.",
           "note": "* Para la gestión a distancia desde el panel de control de WIFIGATE Manager, hay que conectar el controlador a WiFi. Aun así, la apertura con el teléfono junto al portón sigue funcionando por Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Ya tengo un intercomunicador. ¿Hay que quitarlo?",
-          "answer": "Puedes conectar WIFIGATE al intercomunicador que ya tienes, tras comprobar la compatibilidad. Recomendamos conservarlo para seguir recibiendo llamadas y hablando con las visitas. La entrada se abre con un toque en el teléfono y, en las entradas compatibles, puedes activar Auto Open para que se abra automáticamente cuando llegas a casa."
+          "answer": "No. Puedes conectar WIFIGATE al intercomunicador que ya tienes, tras comprobar la compatibilidad. Recomendamos conservarlo para seguir recibiendo llamadas y hablando con las visitas. La entrada se abre con un toque en el teléfono y, en las entradas compatibles, puedes activar Auto Open para que se abra automáticamente cuando llegas a casa."
         },
         {
           "question": "¿Qué recibe el invitado en el enlace de invitación?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "¿Por cuánto tiempo es válida una invitación?",
-          "answer": "Una invitación rápida para un repartidor es válida entre 15 minutos y 24 horas, según elijas, y termina sola."
+          "answer": "En una invitación normal, eliges cuándo empieza y cuándo termina. Una invitación rápida, por ejemplo para un repartidor, es válida entre 15 minutos y 24 horas, según elijas. En ambos casos, termina sola."
         },
         {
           "question": "¿La junta de propietarios puede ver quién tiene acceso?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "¿Se puede ver quién entró al edificio?",
-          "answer": "Sí. En el historial de accesos, la junta de propietarios o la empresa administradora ve quién abrió y cuándo."
+          "answer": "Sí. Con el historial de accesos activado, la junta de propietarios o la empresa administradora ve quién abrió y cuándo."
         },
         {
           "question": "¿Podemos conservar el intercomunicador actual?",
@@ -895,7 +895,7 @@ export default {
         },
         {
           "question": "¿La apertura automática (Auto Open) es para todos los residentes?",
-          "answer": "La junta de propietarios, la empresa administradora o los administradores de la aplicación deciden qué residentes reciben la apertura automática. Quien la tiene entra sin sacar el teléfono del bolsillo."
+          "answer": "La junta de propietarios, la empresa administradora o los administradores del sistema deciden qué residentes reciben la apertura automática. Quien la tiene entra sin sacar el teléfono del bolsillo."
         }
       ]
     },
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Registro de accesos para operaciones y control",
-          "text": "Cada apertura queda registrada con el nombre del usuario, la fecha y la hora. Así puedes comprobar en cualquier momento quién entró a un piso, al almacén o al estacionamiento."
+          "title": "Historial de accesos para operaciones y control",
+          "text": "Con el historial activado, cada apertura queda registrada con el nombre del usuario, la fecha y la hora. Así puedes comprobar en cualquier momento quién entró a un piso, al almacén o al estacionamiento."
         }
       ],
       "paragraph": "Los edificios de oficinas tienen que ofrecer una entrada cómoda a empleados, visitantes, proveedores y equipos de operaciones, sin sobrecargar la recepción ni gestionar llaves o tarjetas a mano. WIFIGATE permite dar permisos permanentes a los empleados y temporales a los visitantes, controlar el acceso desde el teléfono y gestionar las entradas de una forma acorde con un entorno de trabajo moderno, limpio y ordenado.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "¿Quedan registradas las entradas?",
-          "answer": "Sí. Cada apertura queda registrada con el nombre del usuario, la fecha y la hora, así que puedes comprobar en cualquier momento quién entró y cuándo, para fines de control y operaciones."
+          "answer": "Sí, si el historial está activado (lo está de forma predeterminada). Cada apertura queda registrada con el nombre del usuario, la fecha y la hora, así que puedes comprobar en cualquier momento quién entró y cuándo, para fines de control y operaciones."
         },
         {
           "question": "¿El acceso con el teléfono es más seguro que una credencial o un código?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Sí. En una invitación privada, el permiso de acceso va dirigido al número de teléfono de la persona invitada."
         },
         {
-          "question": "¿Se puede guardar el historial de aperturas de la puerta del negocio?",
-          "answer": "Sí. El administrador del sistema decide si activa o desactiva el historial de aperturas."
+          "question": "¿Se puede guardar el historial de accesos de la puerta del negocio?",
+          "answer": "Sí. El administrador del sistema decide si activa o desactiva el historial de accesos."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Saber quién entra y cuándo",
-          "text": "Cuando la afluencia cambia a lo largo del día, el registro de accesos muestra quién abrió la entrada y cuándo."
+          "text": "La afluencia cambia a lo largo del día, y el historial de accesos muestra quién abrió la entrada y cuándo."
         }
       ],
       "paragraph": "Las instalaciones deportivas, las pistas de pádel y de tenis, los gimnasios y los centros de entrenamiento necesitan gestionar el acceso de socios, entrenadores, personal e invitados. WIFIGATE permite dar acceso temporal o permanente desde el teléfono, depender menos de una llave o un código compartido y ofrecer a los usuarios una mejor experiencia al entrar, sobre todo en recintos donde la afluencia varía a lo largo del día.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Invitaciones",
             "Permisos",
-            "Eventos programados"
+            "Indicaciones para llegar"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Cada apertura se guarda con el nombre del usuario y la hora, así que cualquier duda sobre una visita se resuelve con el historial de accesos."
         }
       ],
-      "paragraph": "Los centros de almacenamiento y las salas de casilleros suelen depender de códigos compartidos, teclados numéricos y llaves físicas que se copian, pasan de mano en mano y rara vez se cambian. WIFIGATE lleva el acceso al teléfono: cada cliente tiene un permiso personal para el portón del centro, para la entrada del edificio y, donde haya una cerradura eléctrica instalada, también para un trastero o un casillero. Cuando termina el alquiler, eliminas ese permiso en la aplicación. El teléfono se comunica directamente con el dispositivo instalado en el lugar, sin tarjeta SIM ni conexión a internet en la puerta, y sin suscripción mensual para el uso normal.",
+      "paragraph": "Los centros de almacenamiento y las salas de casilleros suelen depender de códigos compartidos, teclados numéricos y llaves físicas que se copian, pasan de mano en mano y rara vez se cambian. WIFIGATE lleva el acceso al teléfono: cada cliente tiene un permiso personal para el portón del centro, para la entrada del edificio y, donde haya una cerradura eléctrica instalada, también para un trastero o un casillero. Cuando termina el alquiler, eliminas ese permiso en la aplicación. El teléfono se comunica directamente con el controlador instalado en el lugar, sin tarjeta SIM ni conexión a internet en la puerta, y sin suscripción mensual para el uso normal.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Sin SIM. Sin internet en la puerta.",
-          "text": "El teléfono se comunica directamente con el dispositivo instalado en el lugar, y el uso normal no requiere suscripción mensual*.",
+          "text": "El teléfono se comunica directamente con el controlador instalado en el lugar, y el uso normal no requiere suscripción mensual*.",
           "tags": [
             "Conexión directa",
             "Sin suscripción mensual"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "¿Cómo sé quién entró a los trasteros y cuándo?",
-          "answer": "Con el historial de accesos de la aplicación. Cada apertura se guarda con el nombre del usuario y la hora, incluidos los intentos denegados, y los administradores del sistema pueden exportar los últimos 1 000 registros a un archivo CSV que se abre en Excel. El historial está activado de forma predeterminada, y el administrador puede desactivarlo según las normas del lugar."
+          "answer": "Con el historial de accesos de la aplicación. Cada apertura se guarda con el nombre del usuario y la hora. También se guardan los intentos denegados, y los administradores del sistema pueden exportar los últimos 1 000 registros a un archivo CSV que se abre en Excel. El historial está activado de forma predeterminada, y el administrador puede desactivarlo según las normas del lugar."
         },
         {
           "question": "¿El control de acceso inteligente para trasteros requiere una suscripción mensual?",

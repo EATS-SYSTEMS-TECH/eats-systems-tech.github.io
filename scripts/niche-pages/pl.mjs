@@ -1,6 +1,6 @@
-// scripts/niche-pages/pl.mjs
-// Polish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pl.mjs
+// Polish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Inteligentny dostęp do bram, drzwi i parkingów",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Link nie krąży dalej.",
-          "text": "W prywatnym zaproszeniu dostęp jest szyfrowany i działa tylko w telefonie zaproszonego gościa, a nie u każdego, kto dostał kod.",
+          "title": "Dostęp nie przechodzi na innych.",
+          "text": "W prywatnym zaproszeniu dostęp jest szyfrowany i działa tylko w telefonie zaproszonego gościa, a nie u każdego, kto dostał link.",
           "tags": [
             "Szyfrowany",
             "Indywidualny"
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Dla każdej firmy z roletą elektryczną.",
-          "text": "Wszędzie tam, gdzie chcesz mieć mniej kluczy i mniej pilotów przechodzących z rąk do rąk. Tylko do rolet jednofazowych.",
+          "text": "Wszędzie tam, gdzie chcesz mieć mniej kluczy i mniej pilotów przechodzących z rąk do rąk. WIFIGATE pasuje tylko do rolet z silnikiem jednofazowym.",
           "tags": [
             "Sklepy",
             "Magazyny",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Czy mogę sprawdzić, kto otworzył roletę i kiedy?",
-          "answer": "Tak. W historii działań widzisz, kto uruchomił roletę i kiedy."
+          "answer": "Tak. Gdy historia wejść jest włączona, widzisz w niej, kto uruchomił roletę i kiedy."
         },
         {
           "question": "Czy trzeba wymienić roletę lub silnik?",
@@ -318,7 +318,7 @@ export default {
           "text": "Za urządzenie płacisz raz, bez miesięcznego abonamentu i bez płatności cyklicznych."
         }
       ],
-      "paragraph": "Z bram elektrycznych i szlabanów parkingowych korzystają mieszkańcy, pracownicy, goście i dostawcy, ale piloty, kody i telefony z prośbą o otwarcie szybko stają się uciążliwe. Z WIFIGATE otwierasz bramę telefonem, dajesz dostęp stały lub tymczasowy, stałym użytkownikom włączasz automatyczne otwieranie, a w razie potrzeby ustawiasz zaplanowane zdarzenia. System zaprojektowaliśmy tak, aby działał bezpiecznie, z szyfrowaniem i z zachowaniem prywatności. Nie wymaga miesięcznego abonamentu ani płatności cyklicznych, a obok aplikacji możesz nadal używać dotychczasowych pilotów.",
+      "paragraph": "Z bram elektrycznych i szlabanów parkingowych korzystają mieszkańcy, pracownicy, goście i dostawcy, ale piloty, kody i telefony z prośbą o otwarcie szybko stają się uciążliwe. Z WIFIGATE otwierasz bramę telefonem, dajesz dostęp stały lub tymczasowy, stałym użytkownikom włączasz automatyczne otwieranie, a w razie potrzeby ustawiasz zaplanowane zdarzenia. System zaprojektowaliśmy tak, aby działał bezpiecznie, z szyfrowaniem i z zachowaniem prywatności. Nie wymaga miesięcznego abonamentu ani płatności cyklicznych, a obok aplikacji możesz nadal używać dotychczasowych pilotów, jeśli są zgodne z systemem.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Historia otwarć",
+            "heading": "Historia wejść",
             "status": "Dziś",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Historia otwarć. Kontrola i przejrzystość.",
+          "title": "Historia wejść. Kontrola i przejrzystość.",
           "text": "W historii ostatnich wejść widzisz, kto otworzył bramę i kiedy.",
           "tags": [
             "Historia pod ręką",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Czy przy bramie potrzebne jest WiFi lub karta SIM?",
-          "answer": "Nie*. Otwieranie telefonem przy bramie działa przez Bluetooth i nie zależy od internetu.",
+          "answer": "Nie*. Otwieranie telefonem przy bramie działa przez Bluetooth i nie wymaga internetu ani karty SIM.",
           "note": "* Aby zarządzać zdalnie w panelu WIFIGATE Manager, połącz sterownik z WiFi. Otwieranie telefonem przy bramie nadal działa wtedy przez Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Mam już domofon. Czy muszę go zdemontować?",
-          "answer": "WIFIGATE można podłączyć do istniejącego domofonu, po sprawdzeniu zgodności. Zalecamy zostawić domofon, żeby nadal słyszeć dzwonek i móc rozmawiać z odwiedzającymi. Wejście otworzysz jednym dotknięciem w telefonie, a przy zgodnych wejściach możesz włączyć Auto Open, aby otwierało się automatycznie, gdy wracasz do domu."
+          "answer": "Nie. WIFIGATE można podłączyć do istniejącego domofonu, po sprawdzeniu zgodności. Zalecamy zostawić domofon, żeby nadal słyszeć dzwonek i móc rozmawiać z odwiedzającymi. Wejście otworzysz jednym dotknięciem w telefonie, a przy zgodnych wejściach możesz włączyć Auto Open, aby otwierało się automatycznie, gdy wracasz do domu."
         },
         {
           "question": "Co gość dostaje w linku do zaproszenia?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Jak długo ważne jest zaproszenie dla gościa?",
-          "answer": "Szybkie zaproszenie dla kuriera jest ważne od 15 minut do 24 godzin, zależnie od Twojego wyboru, i samo wygasa."
+          "answer": "W zwykłym zaproszeniu wybierasz, kiedy zaczyna i kiedy przestaje obowiązywać. Szybkie zaproszenie, na przykład dla kuriera, jest ważne od 15 minut do 24 godzin, zależnie od Twojego wyboru. W obu przypadkach zaproszenie samo wygasa."
         },
         {
           "question": "Czy zarząd wspólnoty może sprawdzić, kto ma dostęp?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Czy można sprawdzić, kto wszedł do budynku?",
-          "answer": "Tak. W historii wejść zarząd wspólnoty lub zarządca nieruchomości widzi, kto i kiedy otworzył wejście."
+          "answer": "Tak. Gdy historia wejść jest włączona, zarząd wspólnoty lub zarządca nieruchomości widzi, kto i kiedy otworzył wejście."
         },
         {
           "question": "Czy możemy zostawić dotychczasowy domofon?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Rejestr wejść, który ułatwia pracę i kontrolę",
-          "text": "Każde otwarcie jest zapisywane z nazwą użytkownika, datą i godziną. W każdej chwili możesz sprawdzić, kto wszedł na piętro, do magazynu czy na parking."
+          "title": "Historia wejść, która ułatwia pracę i kontrolę",
+          "text": "Gdy zapisywanie historii jest włączone, każde otwarcie jest rejestrowane z nazwą użytkownika, datą i godziną. W każdej chwili możesz sprawdzić, kto wszedł na piętro, do magazynu czy na parking."
         }
       ],
       "paragraph": "Biurowce muszą zapewnić wygodne wejście pracownikom, odwiedzającym, dostawcom i zespołom obsługi, bez obciążania recepcji i bez ręcznego zarządzania kluczami czy kartami. Z WIFIGATE dajesz pracownikom stały dostęp, a odwiedzającym tymczasowy, kontrolujesz dostęp z telefonu i zarządzasz wejściami tak, jak przystało na nowoczesne, zadbane i dobrze zorganizowane miejsce pracy.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Czy wejścia są rejestrowane?",
-          "answer": "Tak. Każde otwarcie jest zapisywane z nazwą użytkownika, datą i godziną, więc w dowolnym momencie możesz sprawdzić, kto wszedł i kiedy, na potrzeby kontroli i bieżącej obsługi budynku."
+          "answer": "Tak, jeśli zapisywanie historii jest włączone (domyślnie jest). Każde otwarcie jest rejestrowane z nazwą użytkownika, datą i godziną, więc w dowolnym momencie możesz sprawdzić, kto wszedł i kiedy, na potrzeby kontroli i bieżącej obsługi budynku."
         },
         {
           "question": "Czy dostęp z telefonu jest bezpieczniejszy niż identyfikator lub kod?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Czym różni się zamek magnetyczny od elektrozaczepu w ościeżnicy?",
-          "answer": "Zamek magnetyczny utrzymuje drzwi zamknięte siłą magnesu. Elektrozaczep, po angielsku Electric Strike, zwalnia zaczep w ościeżnicy, dzięki czemu zapadka zamka może z niego wyjść i drzwi się otwierają."
+          "answer": "Zamek magnetyczny utrzymuje drzwi zamknięte siłą magnesu. Elektrozaczep, po angielsku Electric Strike, jest zamontowany w ościeżnicy i zwalnia zapadkę zamka, aby drzwi mogły się otworzyć."
         },
         {
           "question": "Ilu pracowników mogę dodać do sterownika drzwi wejściowych?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Tak. W prywatnym zaproszeniu dostęp jest przypisany do numeru telefonu zaproszonej osoby."
         },
         {
-          "question": "Czy można zapisywać historię otwarć drzwi firmy?",
-          "answer": "Tak. Administrator systemu decyduje, czy zapisywanie historii otwarć jest włączone, czy wyłączone."
+          "question": "Czy można zapisywać historię wejść przez drzwi firmy?",
+          "answer": "Tak. Administrator systemu decyduje, czy zapisywanie historii wejść jest włączone, czy wyłączone."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Wiesz, kto wszedł i kiedy",
-          "text": "Ruch zmienia się w ciągu dnia, a rejestr wejść pokazuje, kto otworzył wejście i kiedy."
+          "text": "Ruch zmienia się w ciągu dnia, a historia wejść pokazuje, kto otworzył wejście i kiedy."
         }
       ],
       "paragraph": "Obiekty sportowe, korty do padla, korty tenisowe, siłownie i centra treningowe muszą zarządzać dostępem klubowiczów, trenerów, personelu i gości. Z WIFIGATE dajesz dostęp tymczasowy lub stały z telefonu, mniej polegasz na wspólnym kluczu czy kodzie i ułatwiasz użytkownikom wejście, zwłaszcza w obiektach, w których ruch zmienia się w ciągu dnia.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Zaproszenia dla gości",
             "Uprawnienia",
-            "Zaplanowane zdarzenia"
+            "Wskazówki dojazdu"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Każde otwarcie jest zapisywane z nazwą użytkownika i godziną, więc odpowiedź na każde pytanie o wizytę znajdziesz w historii wejść."
         }
       ],
-      "paragraph": "Magazyny self storage i pomieszczenia ze skrytkami zwykle opierają się na wspólnych kodach, klawiaturach kodowych i tradycyjnych kluczach, które są kopiowane, krążą z rąk do rąk i rzadko są wymieniane. WIFIGATE przenosi dostęp do telefonu: każdy najemca ma indywidualny dostęp do bramy obiektu, wejścia do budynku, a tam, gdzie jest to zamontowane, także do boksu lub skrytki z zamkiem elektrycznym. Gdy wynajem się kończy, usuwasz dostęp w aplikacji. Telefon łączy się bezpośrednio z urządzeniem na miejscu, bez karty SIM i bez internetu przy drzwiach, a zwykłe korzystanie nie wymaga miesięcznego abonamentu.",
+      "paragraph": "Magazyny self storage i pomieszczenia ze skrytkami zwykle opierają się na wspólnych kodach, klawiaturach kodowych i tradycyjnych kluczach, które są kopiowane, krążą z rąk do rąk i rzadko są wymieniane. WIFIGATE przenosi dostęp do telefonu: każdy najemca ma indywidualny dostęp do bramy obiektu, wejścia do budynku, a tam, gdzie jest to zamontowane, także do boksu lub skrytki z zamkiem elektrycznym. Gdy wynajem się kończy, usuwasz dostęp w aplikacji. Telefon łączy się bezpośrednio ze sterownikiem na miejscu, bez karty SIM i bez internetu przy drzwiach, a zwykłe korzystanie nie wymaga miesięcznego abonamentu.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Bez karty SIM. Bez internetu przy drzwiach.",
-          "text": "Telefon łączy się bezpośrednio z urządzeniem na miejscu, a zwykłe korzystanie nie wymaga miesięcznego abonamentu*.",
+          "text": "Telefon łączy się bezpośrednio ze sterownikiem na miejscu, a zwykłe korzystanie nie wymaga miesięcznego abonamentu*.",
           "tags": [
             "Bezpośrednie połączenie",
             "Bez miesięcznego abonamentu"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Skąd wiadomo, kto wszedł do magazynu i kiedy?",
-          "answer": "Z historii wejść w aplikacji. Każde otwarcie jest zapisywane z nazwą użytkownika i godziną, łącznie z odrzuconymi próbami, a administratorzy systemu mogą wyeksportować 1 000 ostatnich wpisów do pliku CSV, który otworzysz w Excelu. Zapisywanie historii jest domyślnie włączone, a administrator może je wyłączyć zgodnie z zasadami obiektu."
+          "answer": "Z historii wejść w aplikacji. Każde otwarcie jest zapisywane z nazwą użytkownika i godziną. Zapisywane są także odrzucone próby, a administratorzy systemu mogą wyeksportować 1 000 ostatnich wpisów do pliku CSV, który otworzysz w Excelu. Zapisywanie historii jest domyślnie włączone, a administrator może je wyłączyć zgodnie z zasadami obiektu."
         },
         {
           "question": "Czy inteligentna kontrola dostępu do magazynów wymaga miesięcznego abonamentu?",

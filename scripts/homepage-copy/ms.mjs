@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Keselamatan & Privasi",
-        text: "Komunikasi dengan peranti dan data yang disimpan disulitkan, jadi akses ke premis anda dan maklumat tentangnya kekal peribadi.",
+        text: "Komunikasi dengan unit kawalan dan data yang disimpan disulitkan, jadi akses ke premis anda dan maklumat tentangnya kekal peribadi.",
       },
       {
         title: "Tiada Yuran Langganan",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Sesuai untuk setiap pintu masuk",
     titleLines: ["Satu sistem.", "Untuk setiap pintu masuk."],
-    subtitle: "WIFIGATE sesuai untuk pelbagai tempat dan kegunaan",
+    subtitle: "WIFIGATE sesuai untuk pelbagai tempat dan kegunaan.",
     imageAlt: "Aplikasi WIFIGATE di telefon, dengan pintu pagar rumah, tempat kerja dan akses tetamu dengan had masa",
   },
   automation: {
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["Setempat atau awan.", "Pilihan di tangan anda."],
     subtitle: "WIFIGATE berfungsi secara setempat, terus dari aplikasi dan tanpa perkhidmatan awan. Pelan langganan menambah keupayaan awan untuk perniagaan yang memerlukan lebih daripada itu.\nAnda yang menentukan, mengikut keperluan.",
     audienceLabel: "Untuk",
-    promise: "Pengurusan akses tetamu automatik untuk setiap tempahan.",
+    promise: "Pengurusan akses tetamu secara automatik untuk setiap tempahan.",
     text: "Akses berkuat kuasa semasa daftar masuk dan tamat semasa daftar keluar.\nTanpa kad, kunci, kod atau peti kunci.",
     audiences: ["Hotel", "Rumah percutian", "Rumah tetamu", "Parkir sewa", "Ruang simpanan", "Gelanggang padel", "Dan banyak lagi…"],
     cta: "Terokai WIFIGATE Host",
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Bermula",
       "Sambung dengan kod QR",
-      "Lihat log akses",
+      "Lihat sejarah akses",
       "Buka pintu masuk",
       "Daftar alat kawalan jauh RF",
       "Tetapkan mod akses",

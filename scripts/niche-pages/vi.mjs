@@ -1,6 +1,6 @@
-// scripts/niche-pages/vi.mjs
-// Vietnamese: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/vi.mjs
+// Vietnamese: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Kiểm soát ra vào thông minh cho cổng, cửa và bãi xe",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Đường link không chuyền tay được.",
-          "text": "Với lời mời riêng, quyền ra vào được mã hóa và chỉ dành cho điện thoại của vị khách bạn đã mời, không phải cho bất kỳ ai có được mã.",
+          "title": "Quyền ra vào không chuyền tay được.",
+          "text": "Với lời mời riêng, quyền ra vào được mã hóa và chỉ dành cho điện thoại của vị khách bạn đã mời, không phải cho bất kỳ ai có được đường link.",
           "tags": [
             "Được mã hóa",
             "Riêng từng khách"
@@ -170,7 +170,7 @@ export default {
           "text": "Mở và đóng bằng điện thoại khi bạn đứng gần cửa cuốn và nhìn thấy toàn bộ khu vực."
         }
       ],
-      "paragraph": "Cửa cuốn ở doanh nghiệp và cửa hàng đôi khi được điều khiển bằng remote, chìa khóa, hộp khóa gắn bên ngoài hoặc công tắc đặt ngoài cửa hàng. Những thứ này có thể bị thất lạc, nằm lại trong tay nhân viên cũ, bị sao chép hoặc trở thành điểm mở cửa lộ ra bên ngoài. Hơn nữa, khi mở hay đóng bằng chìa, bạn phải đứng sát chỗ điều khiển, tay giữ chìa và đôi khi không quan sát được hết khu vực cửa. WIFIGATE đưa việc điều khiển vào ứng dụng và cho phép đặt thiết bị kiểm soát ra vào ở phía trong, nơi được bảo vệ tốt hơn. Nhờ vậy, bạn mở và đóng cửa thuận tiện hơn, quản lý được quyền của nhân viên và nhà cung cấp, đồng thời bớt phụ thuộc vào chìa khóa, remote và những điểm mở cửa lộ ra bên ngoài.",
+      "paragraph": "Cửa cuốn ở doanh nghiệp và cửa hàng đôi khi được điều khiển bằng remote, chìa khóa, hộp công tắc chìa khóa đặt ngoài cửa hàng hoặc các công tắc gắn bên ngoài. Những thứ này có thể bị thất lạc, nằm lại trong tay nhân viên cũ, bị sao chép hoặc trở thành điểm mở cửa lộ ra bên ngoài. Hơn nữa, khi mở hay đóng bằng chìa, bạn phải đứng sát chỗ điều khiển, tay giữ chìa và đôi khi không quan sát được hết khu vực cửa. WIFIGATE đưa việc điều khiển vào ứng dụng và cho phép đặt thiết bị kiểm soát ra vào ở phía trong, nơi được bảo vệ tốt hơn. Nhờ vậy, bạn mở và đóng cửa thuận tiện hơn, quản lý được quyền của nhân viên và nhà cung cấp, đồng thời bớt phụ thuộc vào chìa khóa, remote và những điểm mở cửa lộ ra bên ngoài.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Cho mọi cơ sở kinh doanh có cửa cuốn điện.",
-          "text": "Dành cho mọi nơi muốn bớt chìa khóa và bớt remote bị chuyền tay. Chỉ phù hợp với cửa cuốn dùng điện một pha.",
+          "text": "Dành cho mọi nơi muốn bớt chìa khóa và bớt remote bị chuyền tay. WIFIGATE chỉ phù hợp với cửa cuốn dùng động cơ một pha.",
           "tags": [
             "Cửa hàng",
             "Nhà kho",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Có xem được ai đã mở cửa cuốn và lúc nào không?",
-          "answer": "Có. Lịch sử thao tác cho biết ai đã điều khiển cửa cuốn và lúc nào."
+          "answer": "Có. Khi bật lịch sử ra vào, bạn xem được ai đã điều khiển cửa cuốn và lúc nào."
         },
         {
           "question": "Có phải thay cửa cuốn hoặc mô-tơ không?",
@@ -318,7 +318,7 @@ export default {
           "text": "Bạn thanh toán một lần cho thiết bị, không có phí thuê bao hằng tháng hay khoản phí định kỳ nào."
         }
       ],
-      "paragraph": "Cổng tự động và barie bãi xe phục vụ cư dân, nhân viên, khách và nhà cung cấp, nhưng việc quản lý remote, mã số và những cuộc gọi nhờ mở cổng nhanh chóng trở nên phiền phức. Với WIFIGATE, bạn mở cổng bằng điện thoại, chia sẻ quyền ra vào cố định hoặc tạm thời, bật tính năng Tự động mở cho người dùng thường xuyên và đặt sự kiện theo lịch khi cần. Hệ thống được thiết kế để hoạt động an toàn, riêng tư và có mã hóa, không có phí thuê bao hằng tháng hay phí định kỳ, và bạn vẫn có thể tiếp tục dùng remote hiện có song song với ứng dụng.",
+      "paragraph": "Cổng tự động và barie bãi xe phục vụ cư dân, nhân viên, khách và nhà cung cấp, nhưng việc quản lý remote, mã số và những cuộc gọi nhờ mở cổng nhanh chóng trở nên phiền phức. Với WIFIGATE, bạn mở cổng bằng điện thoại, chia sẻ quyền ra vào cố định hoặc tạm thời, bật tính năng Tự động mở cho người dùng thường xuyên và đặt sự kiện theo lịch khi cần. Hệ thống được thiết kế để hoạt động an toàn, riêng tư và có mã hóa, không có phí thuê bao hằng tháng hay phí định kỳ. Bên cạnh ứng dụng, bạn vẫn có thể tiếp tục dùng các remote hiện có tương thích với hệ thống.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Lịch sử mở cổng",
+            "heading": "Lịch sử ra vào",
             "status": "Hôm nay",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Lịch sử mở cổng. Kiểm soát và minh bạch.",
+          "title": "Lịch sử ra vào. Kiểm soát và minh bạch.",
           "text": "Trong lịch sử ra vào gần đây, bạn xem được ai đã mở cổng và lúc nào.",
           "tags": [
             "Có sẵn lịch sử",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Ở cổng có cần kết nối WiFi hay thẻ SIM không?",
-          "answer": "Không*. Khi bạn ở gần cổng, điện thoại mở cổng qua Bluetooth và không phụ thuộc vào internet.",
+          "answer": "Không*. Khi bạn ở gần cổng, điện thoại mở cổng qua Bluetooth, không cần internet hay thẻ SIM.",
           "note": "* Để quản lý từ xa trên bảng điều khiển WIFIGATE Manager, bạn cần kết nối bộ điều khiển với WiFi. Ngay cả khi đó, việc mở bằng điện thoại ở gần cổng vẫn hoạt động qua Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Nhà tôi đã có chuông cửa intercom. Có phải tháo ra không?",
-          "answer": "WIFIGATE có thể kết nối với chuông cửa intercom hiện có, sau khi kiểm tra tính tương thích. Bạn nên giữ lại intercom để tiếp tục nghe chuông và nói chuyện với khách đến. Lối vào mở được bằng một chạm trên điện thoại, và ở những lối vào tương thích, bạn có thể bật Auto Open để tự động mở khi về đến nhà."
+          "answer": "Không. WIFIGATE có thể kết nối với chuông cửa intercom hiện có, sau khi kiểm tra tính tương thích. Bạn nên giữ lại intercom để tiếp tục nghe chuông và nói chuyện với khách đến. Lối vào mở được bằng một chạm trên điện thoại, và ở những lối vào tương thích, bạn có thể bật Auto Open để tự động mở khi về đến nhà."
         },
         {
           "question": "Khách nhận được gì trong đường link mời?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Lời mời khách có hiệu lực trong bao lâu?",
-          "answer": "Lời mời nhanh cho người giao hàng có hiệu lực từ 15 phút đến 24 giờ tùy bạn chọn, và tự hết hạn."
+          "answer": "Với lời mời thông thường, bạn chọn thời điểm bắt đầu và kết thúc. Lời mời nhanh, chẳng hạn cho người giao hàng, có hiệu lực từ 15 phút đến 24 giờ tùy bạn chọn. Trong cả hai trường hợp, lời mời đều tự hết hạn."
         },
         {
           "question": "Ban quản trị có xem được ai đang có quyền ra vào không?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Có xem được ai đã vào tòa nhà không?",
-          "answer": "Có. Trong lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và lúc nào."
+          "answer": "Có. Khi bật lịch sử ra vào, ban quản trị hoặc công ty quản lý xem được ai đã mở và lúc nào."
         },
         {
           "question": "Có thể giữ lại chuông cửa intercom hiện có không?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Nhật ký ra vào để vận hành và kiểm soát",
-          "text": "Mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ. Nhờ đó, lúc nào bạn cũng kiểm tra được ai đã lên tầng, vào kho hay xuống hầm để xe."
+          "title": "Lịch sử ra vào để vận hành và kiểm soát",
+          "text": "Khi bật lưu lịch sử, mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ. Nhờ đó, lúc nào bạn cũng kiểm tra được ai đã lên tầng, vào kho hay xuống hầm để xe."
         }
       ],
       "paragraph": "Tòa nhà văn phòng cần tạo điều kiện cho nhân viên, khách, nhà cung cấp và đội vận hành ra vào thuận tiện mà không làm lễ tân quá tải, cũng không phải quản lý chìa khóa hay thẻ một cách thủ công. Với WIFIGATE, bạn cấp quyền cố định cho nhân viên và quyền tạm thời cho khách, kiểm soát việc ra vào ngay trên điện thoại, và quản lý các lượt ra vào sao cho phù hợp với một môi trường doanh nghiệp hiện đại, chỉn chu và ngăn nắp.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Các lượt ra vào có được ghi lại không?",
-          "answer": "Có. Mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ, nên lúc nào bạn cũng kiểm tra được ai đã vào và vào lúc nào, phục vụ cho việc kiểm soát và vận hành."
+          "answer": "Có, khi việc lưu lịch sử đang bật (mặc định là bật). Mỗi lượt mở đều được ghi lại kèm tên người dùng, ngày và giờ, nên lúc nào bạn cũng kiểm tra được ai đã vào và vào lúc nào, phục vụ cho việc kiểm soát và vận hành."
         },
         {
           "question": "Ra vào bằng điện thoại có an toàn hơn thẻ hay mã số không?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Khóa từ khác gì với ngàm khóa điện trên khung cửa?",
-          "answer": "Khóa từ giữ cửa đóng bằng lực hút nam châm. Ngàm khóa điện, còn gọi là Electric Strike, nhả phần ngàm trên khung cửa để lưỡi khóa trượt ra và cửa mở được."
+          "answer": "Khóa từ giữ cửa đóng bằng lực hút nam châm. Ngàm khóa điện, còn gọi là Electric Strike, được lắp trên khung cửa và nhả lưỡi khóa để cửa mở được."
         },
         {
           "question": "Có thể thêm bao nhiêu nhân viên vào bộ điều khiển của cửa ra vào?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Có. Với lời mời riêng, quyền ra vào chỉ dành cho số điện thoại của người được mời."
         },
         {
-          "question": "Có thể lưu lịch sử mở cửa của doanh nghiệp không?",
-          "answer": "Có. Quản trị viên quyết định bật hay tắt việc lưu lịch sử mở cửa."
+          "question": "Có thể lưu lịch sử ra vào ở cửa của doanh nghiệp không?",
+          "answer": "Có. Quản trị viên quyết định bật hay tắt việc lưu lịch sử ra vào."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Biết ai đã vào và lúc nào",
-          "text": "Khi lượng người ra vào thay đổi trong ngày, nhật ký ra vào cho biết ai đã mở lối vào và lúc nào."
+          "text": "Lượng người ra vào thay đổi trong ngày, và lịch sử ra vào cho biết ai đã mở lối vào và lúc nào."
         }
       ],
       "paragraph": "Cơ sở thể thao, sân padel, sân tennis, phòng gym và khu tập luyện đều cần quản lý việc ra vào của hội viên, huấn luyện viên, nhân viên và khách. Với WIFIGATE, bạn cấp quyền tạm thời hoặc cố định ngay trên điện thoại, bớt phụ thuộc vào chìa khóa hay mã dùng chung và giúp người dùng ra vào thoải mái hơn, nhất là ở những nơi có lượng người ra vào thay đổi trong ngày.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Lời mời khách",
             "Quyền ra vào",
-            "Sự kiện theo lịch"
+            "Chỉ dẫn đường đi"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Mỗi lượt mở đều được lưu kèm tên người dùng và giờ, nên mọi thắc mắc về một lần ghé kho đều có câu trả lời trong lịch sử ra vào."
         }
       ],
-      "paragraph": "Kho chứa đồ và phòng tủ locker thường dựa vào mã dùng chung, bàn phím mã số và chìa khóa cơ, vốn hay bị sao chép, chuyền tay mà lại hiếm khi được thay. WIFIGATE đưa việc ra vào lên điện thoại: mỗi người thuê có quyền riêng để mở cổng khu kho, lối vào tòa nhà và, ở nơi có lắp đặt, cả ô kho hoặc tủ locker dùng khóa điện. Khi hết thời gian thuê, bạn gỡ quyền đó trong ứng dụng. Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, ở cửa không cần thẻ SIM hay kết nối internet, và việc sử dụng thông thường không mất phí thuê bao hằng tháng.",
+      "paragraph": "Kho chứa đồ và phòng tủ locker thường dựa vào mã dùng chung, bàn phím mã số và chìa khóa cơ, vốn hay bị sao chép, chuyền tay mà lại hiếm khi được thay. WIFIGATE đưa việc ra vào lên điện thoại: mỗi người thuê có quyền riêng để mở cổng khu kho, lối vào tòa nhà và, ở nơi có lắp đặt, cả ô kho hoặc tủ locker dùng khóa điện. Khi hết thời gian thuê, bạn gỡ quyền đó trong ứng dụng. Điện thoại giao tiếp trực tiếp với bộ điều khiển tại chỗ, ở cửa không cần thẻ SIM hay kết nối internet, và việc sử dụng thông thường không mất phí thuê bao hằng tháng.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Không SIM. Không cần internet ở cửa.",
-          "text": "Điện thoại giao tiếp trực tiếp với thiết bị tại chỗ, và việc sử dụng thông thường không mất phí thuê bao hằng tháng*.",
+          "text": "Điện thoại giao tiếp trực tiếp với bộ điều khiển tại chỗ, và việc sử dụng thông thường không mất phí thuê bao hằng tháng*.",
           "tags": [
             "Kết nối trực tiếp",
             "Không phí hằng tháng"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Làm sao biết ai đã vào kho và lúc nào?",
-          "answer": "Xem trong lịch sử ra vào của ứng dụng. Mỗi lượt mở đều được lưu kèm tên người dùng và giờ, kể cả những lần thử bị từ chối, và quản trị viên có thể xuất 1.000 bản ghi gần nhất ra tệp CSV mở được bằng Excel. Việc lưu lịch sử được bật theo mặc định, và quản trị viên có thể tắt theo quy định của cơ sở."
+          "answer": "Xem trong lịch sử ra vào của ứng dụng. Mỗi lượt mở đều được lưu kèm tên người dùng và giờ. Những lần thử bị từ chối cũng được lưu, và quản trị viên có thể xuất 1.000 bản ghi gần nhất ra tệp CSV mở được bằng Excel. Việc lưu lịch sử được bật theo mặc định, và quản trị viên có thể tắt theo quy định của cơ sở."
         },
         {
           "question": "Kiểm soát ra vào thông minh cho kho có phải trả phí thuê bao hằng tháng không?",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/it.mjs
-// Italian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/it.mjs
+// Italian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Controllo accessi smart: cancelli, porte, parcheggi",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Il link non passa ad altri.",
-          "text": "Con un invito privato, l’autorizzazione di accesso è crittografata e destinata solo al telefono dell’ospite invitato, non a chiunque abbia ricevuto il codice.",
+          "title": "L’autorizzazione non passa ad altri.",
+          "text": "Con un invito privato, l’autorizzazione di accesso è crittografata e destinata solo al telefono dell’ospite invitato, non a chiunque abbia ricevuto il link.",
           "tags": [
             "Accesso crittografato",
             "Accesso personale"
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Per ogni attività con una serranda elettrica.",
-          "text": "Ovunque si vogliano meno chiavi e meno telecomandi che passano di mano in mano. Adatto solo a serrande monofase.",
+          "text": "Ovunque si vogliano meno chiavi e meno telecomandi che passano di mano in mano. WIFIGATE è adatto solo a serrande con motore monofase.",
           "tags": [
             "Negozi",
             "Magazzini",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Posso vedere chi ha aperto la serranda e quando?",
-          "answer": "Sì. La cronologia delle attività mostra chi ha azionato la serranda e quando."
+          "answer": "Sì. Quando la cronologia degli accessi è attiva, vedi chi ha azionato la serranda e quando."
         },
         {
           "question": "Devo sostituire la serranda o il motore?",
@@ -318,7 +318,7 @@ export default {
           "text": "Paghi una sola volta il dispositivo, senza abbonamento mensile e senza pagamenti ricorrenti."
         }
       ],
-      "paragraph": "Cancelli elettrici e sbarre dei parcheggi servono a residenti, dipendenti, ospiti e fornitori, ma tra telecomandi, codici e telefonate per farsi aprire la gestione diventa presto complicata. Con WIFIGATE apri il cancello dal telefono, condividi accessi permanenti o temporanei, usi l’apertura automatica per gli utenti abituali e imposti eventi programmati quando servono. Il sistema è progettato per funzionare in modo sicuro, crittografato e riservato, senza abbonamento mensile né addebiti ricorrenti, e insieme all’app puoi continuare a usare anche i telecomandi esistenti.",
+      "paragraph": "Cancelli elettrici e sbarre dei parcheggi servono a residenti, dipendenti, ospiti e fornitori, ma tra telecomandi, codici e telefonate per farsi aprire la gestione diventa presto complicata. Con WIFIGATE apri il cancello dal telefono, condividi accessi permanenti o temporanei, usi l’apertura automatica per gli utenti abituali e imposti eventi programmati quando servono. Il sistema è progettato per funzionare in modo sicuro, crittografato e riservato, senza abbonamento mensile né addebiti ricorrenti, e insieme all’app puoi continuare a usare anche i telecomandi esistenti compatibili con il sistema.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Cronologia delle aperture",
+            "heading": "Cronologia degli accessi",
             "status": "Oggi",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Cronologia delle aperture. Controllo e trasparenza.",
+          "title": "Cronologia degli accessi. Controllo e trasparenza.",
           "text": "Nella cronologia degli ultimi accessi vedi chi ha aperto il cancello e quando.",
           "tags": [
             "Cronologia disponibile",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Il cancello ha bisogno di una connessione WiFi o di una SIM?",
-          "answer": "No*. L’apertura dal telefono vicino al cancello funziona tramite Bluetooth e non dipende da internet.",
+          "answer": "No*. L’apertura dal telefono vicino al cancello funziona tramite Bluetooth e non richiede né internet né una SIM.",
           "note": "* Per la gestione da remoto dalla dashboard di WIFIGATE Manager, il controller va collegato al WiFi. Anche in questo caso, l’apertura dal telefono vicino al cancello continua a funzionare tramite Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Ho già un citofono. Devo toglierlo?",
-          "answer": "WIFIGATE si può collegare al citofono esistente, previa verifica di compatibilità. Ti consigliamo di tenere il citofono, così continui a ricevere le chiamate e a parlare con i visitatori. L’ingresso si apre con un tocco dal telefono e, negli ingressi compatibili, puoi attivare Auto Open per l’apertura automatica quando arrivi a casa."
+          "answer": "No. WIFIGATE si può collegare al citofono esistente, previa verifica di compatibilità. Ti consigliamo di tenere il citofono, così continui a ricevere le chiamate e a parlare con i visitatori. L’ingresso si apre con un tocco dal telefono e, negli ingressi compatibili, puoi attivare Auto Open per l’apertura automatica quando arrivi a casa."
         },
         {
           "question": "Cosa riceve l’ospite con il link di invito?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Quanto dura un invito per gli ospiti?",
-          "answer": "Un invito rapido per un corriere vale da 15 minuti a 24 ore, a tua scelta, poi scade da solo."
+          "answer": "Per un invito normale scegli quando inizia e quando finisce. Un invito rapido, per esempio per un corriere, vale da 15 minuti a 24 ore, a tua scelta. In entrambi i casi l’invito scade da solo."
         },
         {
           "question": "L’amministratore di condominio può vedere chi ha accesso?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Si può vedere chi è entrato nell’edificio?",
-          "answer": "Sì. Nella cronologia degli accessi l’amministratore di condominio o la società di gestione vede chi ha aperto e quando."
+          "answer": "Sì. Quando la cronologia degli accessi è attiva, l’amministratore di condominio o la società di gestione vede chi ha aperto e quando."
         },
         {
           "question": "Si può tenere il citofono esistente?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Un registro degli accessi per gestione e controllo",
-          "text": "Ogni apertura viene registrata con il nome dell’utente, la data e l’ora. Così puoi verificare in ogni momento chi ha avuto accesso a un piano, al magazzino o al parcheggio."
+          "title": "Una cronologia degli accessi per gestione e controllo",
+          "text": "Quando il salvataggio della cronologia è attivo, ogni apertura viene registrata con il nome dell’utente, la data e l’ora. Così puoi verificare in ogni momento chi ha avuto accesso a un piano, al magazzino o al parcheggio."
         }
       ],
       "paragraph": "Negli edifici per uffici dipendenti, visitatori, fornitori e personale operativo devono entrare con facilità, senza sovraccaricare la reception e senza gestire a mano chiavi o tessere. Con WIFIGATE dai autorizzazioni permanenti ai dipendenti e temporanee ai visitatori, controlli l’accesso dal telefono e gestisci gli ingressi in un modo adatto a un ambiente di lavoro moderno, pulito e ordinato.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Gli accessi vengono registrati?",
-          "answer": "Sì. Ogni apertura viene registrata con il nome dell’utente, la data e l’ora, così puoi verificare in qualsiasi momento chi è entrato e quando, per esigenze di controllo e di gestione."
+          "answer": "Sì, se il salvataggio della cronologia è attivo (impostazione predefinita). Ogni apertura viene registrata con il nome dell’utente, la data e l’ora, così puoi verificare in qualsiasi momento chi è entrato e quando, per esigenze di controllo e di gestione."
         },
         {
           "question": "L’accesso dal telefono è più sicuro di un badge o di un codice?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Che differenza c’è tra una serratura magnetica e un incontro elettrico nel telaio?",
-          "answer": "Una serratura magnetica tiene chiusa la porta con la forza magnetica. Un incontro elettrico, detto anche electric strike, libera il fermo nel telaio, così lo scrocco della serratura può uscire e la porta si apre."
+          "answer": "Una serratura magnetica tiene chiusa la porta con la forza magnetica. Un incontro elettrico, detto anche electric strike, è montato nel telaio e libera lo scrocco della serratura, così la porta si apre."
         },
         {
           "question": "Quanti dipendenti posso aggiungere al controller della porta d’ingresso?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Sì. Con un invito privato, l’autorizzazione di accesso è destinata al numero di telefono della persona invitata."
         },
         {
-          "question": "Posso conservare la cronologia delle aperture della porta della mia attività?",
-          "answer": "Sì. L’amministratore del sistema decide se attivare o disattivare il salvataggio della cronologia delle aperture."
+          "question": "Posso conservare la cronologia degli accessi della porta della mia attività?",
+          "answer": "Sì. L’amministratore del sistema decide se attivare o disattivare il salvataggio della cronologia degli accessi."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Sai chi è entrato e quando",
-          "text": "Quando l’affluenza cambia durante la giornata, il registro degli accessi mostra chi ha aperto l’ingresso e quando."
+          "text": "L’affluenza cambia durante la giornata, e la cronologia degli accessi mostra chi ha aperto l’ingresso e quando."
         }
       ],
       "paragraph": "Impianti sportivi, campi da padel, campi da tennis, palestre e centri di allenamento devono gestire l’accesso di abbonati, allenatori, personale e ospiti. Con WIFIGATE dai dal telefono un accesso temporaneo o permanente, dipendi meno da una chiave o da un codice condiviso e rendi l’ingresso più piacevole per tutti, soprattutto dove l’affluenza cambia nel corso della giornata.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Inviti per gli ospiti",
             "Autorizzazioni",
-            "Eventi programmati"
+            "Indicazioni per arrivare"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Ogni apertura viene salvata con il nome dell’utente e l’ora, così ogni domanda su una visita trova risposta nella cronologia degli accessi."
         }
       ],
-      "paragraph": "Depositi e locali con armadietti si affidano di solito a codici condivisi, tastierini e chiavi fisiche che vengono duplicati, passano di mano in mano e si cambiano di rado. WIFIGATE porta l’accesso sul telefono: ogni cliente ha un’autorizzazione personale per il cancello della struttura, per l’ingresso dell’edificio e, dove è installato, anche per un box o un armadietto con serratura elettrica. Quando l’affitto termina, la rimuovi dall’app. Il telefono comunica direttamente con il dispositivo sul posto, senza SIM e senza connessione a internet alla porta, e senza abbonamento mensile per l’uso standard.",
+      "paragraph": "Depositi e locali con armadietti si affidano di solito a codici condivisi, tastierini e chiavi fisiche che vengono duplicati, passano di mano in mano e si cambiano di rado. WIFIGATE porta l’accesso sul telefono: ogni cliente ha un’autorizzazione personale per il cancello della struttura, per l’ingresso dell’edificio e, dove è installato, anche per un box o un armadietto con serratura elettrica. Quando l’affitto termina, rimuovi l’autorizzazione dall’app. Il telefono comunica direttamente con il dispositivo sul posto, senza SIM e senza connessione a internet alla porta, e senza abbonamento mensile per l’uso standard.",
       "benefits": [
         {
           "icon": "user-check",

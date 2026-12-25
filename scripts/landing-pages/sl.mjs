@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Tudi za praznike, vnaprej",
-        "text": "Praznik se začne zvečer, tako kot šabat, zato zanj vnaprej dodate enkratne dogodke, do 90 dni prej: na predvečer praznika do polnoči, na praznični dan pa od polnoči do konca praznika. Tako v urnik vnesete roš hašana, jom kipur, sukot, simhat tora, pesah in šavuot, vsak tak dogodek pa se po preteku datuma izbriše sam."
+        "text": "Praznik se začne zvečer, tako kot šabat, zato zanj vnaprej dodate enkratne dogodke, do 90 dni prej: na predvečer praznika do polnoči, na praznični dan pa od polnoči do časa po koncu praznika. Tako v urnik vnesete roš hašana, jom kipur, sukot, simhat tora, pesah in šavuot, vsak tak dogodek pa se po preteku datuma izbriše sam."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Ali lahko vrata nastavim tudi za praznike?",
-        "answer": "Da. Praznik se začne zvečer, tako kot šabat, zato dodate enkratni dogodek na predvečer praznika do polnoči in enkratni dogodek na praznični dan od polnoči, do 90 dni vnaprej. Vsak tak dogodek deluje samo na svoj datum, dogodka pa se stikata ob polnoči, zato vrata ostanejo odprta brez prekinitve. Če je praznik tik pred šabatom ali takoj po njem, urnik sestavite na enak način, dan za dnem. Enkratni dogodek se ne more prekrivati s tedenskim dogodkom istega dne, zato pokriva samo ure, ki jih tedenski dogodek ne pokriva."
+        "answer": "Da. Praznik se začne zvečer, tako kot šabat, zato dodate enkratni dogodek na predvečer praznika do polnoči in enkratni dogodek na praznični dan od polnoči, do 90 dni vnaprej. Vsak tak dogodek deluje samo na svoj datum, dogodka pa se stikata ob polnoči, zato vrata ostanejo odprta brez prekinitve. Če praznik traja dva dni, kot roš hašana, ali če je tik pred šabatom ali takoj po njem, urnik sestavite na enak način, dan za dnem. Enkratni dogodek se ne more prekrivati s tedenskim dogodkom istega dne, zato pokriva samo ure, ki jih tedenski dogodek ne pokriva."
       },
       {
         "question": "Ali se vrata sama prilagajajo času začetka šabata?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Ali ga lahko namestim na obstoječa dvoriščna vrata ali zapornico?",
-        "answer": "WIFIGATE se poveže s krmilnikom obstoječih dvoriščnih vrat ali zapornice, zato ločen časovnik v električni omarici ni potreben, zunaj dogodkov pa vrata še naprej delujejo z daljinci in gumbom. Če želite preveriti združljivost s svojim krmilnikom, nam podatke o vratih pošljite prek WhatsAppa."
+        "answer": "Da. WIFIGATE se poveže s krmilnikom obstoječih dvoriščnih vrat ali zapornice, zato ločen časovnik v električni omarici ni potreben, zunaj dogodkov pa vrata še naprej delujejo z daljinci in gumbom. Če želite preveriti združljivost s svojim krmilnikom, nam podatke o vratih pošljite prek WhatsAppa."
       },
       {
         "question": "Ali pri vratih potrebujem kartico SIM, usmerjevalnik ali internet?",

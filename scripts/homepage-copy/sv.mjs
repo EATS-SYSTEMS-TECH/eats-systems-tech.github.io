@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Säkerhet och integritet",
-        text: "Både kommunikationen med enheten och de uppgifter som sparas är krypterade, så att åtkomsten till din fastighet och informationen om den förblir privata.",
+        text: "Både kommunikationen med styrenheten och de uppgifter som sparas är krypterade, så att åtkomsten till din fastighet och informationen om den förblir privata.",
       },
       {
         title: "Inga abonnemangsavgifter",
-        text: "Du betalar en gång för WIFIGATE-enheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter.",
+        text: "Du betalar en gång för WIFIGATE-styrenheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter.",
       },
     ],
     subscriptionNote: "* Gäller inte WIFIGATE For Business-planerna.",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Passar alla ingångar",
     titleLines: ["Ett system.", "Alla vägar in."],
-    subtitle: "WIFIGATE passar många olika platser och användningsområden",
+    subtitle: "WIFIGATE passar många olika platser och användningsområden.",
     imageAlt: "WIFIGATE-appen i en mobil med grinden hemma, arbetsplatsen och en tidsbegränsad gäståtkomst",
   },
   automation: {
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Kräver WIFIGATE ett månadsabonnemang?",
-        answer: "Nej. Du betalar en gång för WIFIGATE-enheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter. WIFIGATE For Business-planerna är det enda undantaget och kräver abonnemang.",
+        answer: "Nej. Du betalar en gång för WIFIGATE-styrenheten, utan månadsabonnemang, återkommande förnyelser eller löpande plattformsavgifter. WIFIGATE For Business-planerna är det enda undantaget och kräver abonnemang.",
       },
       {
         question: "Kan WIFIGATE ge tillfällig gäståtkomst?",
