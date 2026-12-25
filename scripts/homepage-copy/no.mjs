@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Passer til alle innganger",
     titleLines: ["Ett system.", "Alle veier inn."],
-    subtitle: "WIFIGATE passer til mange ulike steder og bruksområder",
+    subtitle: "WIFIGATE passer til mange ulike steder og bruksområder.",
     imageAlt: "WIFIGATE-appen på en telefon, med porten hjemme, arbeidsplassen og en tidsbegrenset gjestetilgang",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Kom i gang",
       "Koble til med QR-kode",
-      "Se adgangsloggen",
+      "Se adgangshistorikken",
       "Åpne en inngang",
       "Lær inn en RF-fjernkontroll",
       "Still inn tilgangsmoduser",

@@ -1,6 +1,6 @@
-// scripts/niche-pages/ro.mjs
-// Romanian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/ro.mjs
+// Romanian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Control acces inteligent pentru porți, uși și parcări",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Linkul nu ajunge la altcineva.",
-          "text": "Într-o invitație privată, permisiunea de acces este criptată și destinată numai telefonului oaspetelui invitat, nu oricui a primit codul.",
+          "title": "Permisiunea nu trece la altcineva.",
+          "text": "Într-o invitație privată, permisiunea de acces este criptată și destinată numai telefonului oaspetelui invitat, nu oricui a primit linkul.",
           "tags": [
             "Criptată",
             "Personală"
@@ -170,7 +170,7 @@ export default {
           "text": "Deschideți și închideți de pe telefon când sunteți lângă rulou și vedeți toată zona."
         }
       ],
-      "paragraph": "Rulourile firmelor și ale magazinelor sunt acționate adesea cu telecomenzi, cu chei, printr-o casetă cu cheie montată la exterior sau cu comutatoare aflate în afara spațiului. Toate acestea se pot pierde, pot rămâne la foști angajați, pot fi copiate sau pot deveni un punct de acces expus. În plus, când deschideți sau închideți cu cheia, trebuie să stați lângă punctul de comandă, cu cheia în mână, și uneori nu mai vedeți bine zona ruloului. Cu WIFIGATE, comanda trece în aplicație, iar controlerul poate fi montat la interior, într-un loc mai protejat. Așa deschideți și închideți mai comod, gestionați permisiunile angajaților și ale furnizorilor și depindeți mai puțin de chei, telecomenzi și puncte de acces expuse.",
+      "paragraph": "Rulourile firmelor și ale magazinelor sunt acționate uneori cu telecomenzi, cu chei, de la o casetă cu comutator cu cheie, montată în afara spațiului, sau de la comutatoare exterioare. Toate acestea se pot pierde, pot rămâne la foști angajați, pot fi copiate sau pot deveni un punct de acces expus. În plus, când deschideți sau închideți cu cheia, trebuie să stați lângă punctul de comandă, cu cheia în mână, și uneori nu mai vedeți bine zona ruloului. Cu WIFIGATE, comanda trece în aplicație, iar controlerul poate fi montat la interior, într-un loc mai protejat. Așa deschideți și închideți mai comod, gestionați permisiunile angajaților și ale furnizorilor și depindeți mai puțin de chei, telecomenzi și puncte de acces expuse.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Pentru orice firmă cu rulou electric.",
-          "text": "Oriunde vreți mai puține chei și mai puține telecomenzi care trec din mână în mână. Compatibil numai cu rulouri monofazate.",
+          "text": "Oriunde vreți mai puține chei și mai puține telecomenzi care trec din mână în mână. WIFIGATE se potrivește numai rulourilor cu motor monofazat.",
           "tags": [
             "Magazine",
             "Depozite",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Pot vedea cine a deschis ruloul și când?",
-          "answer": "Da. În istoricul acțiunilor vedeți cine a acționat ruloul și când."
+          "answer": "Da. Când istoricul accesului este activat, vedeți în el cine a acționat ruloul și când."
         },
         {
           "question": "Trebuie să schimb ruloul sau motorul?",
@@ -318,7 +318,7 @@ export default {
           "text": "Plătiți o singură dată pentru controler, fără abonament lunar și fără plăți recurente."
         }
       ],
-      "paragraph": "Porțile electrice și barierele de parcare sunt folosite de locatari, angajați, oaspeți și furnizori, dar telecomenzile, codurile și apelurile pentru deschiderea porții devin repede greu de gestionat. Cu WIFIGATE deschideți poarta de pe telefon, oferiți acces permanent sau temporar, folosiți deschiderea automată pentru utilizatorii permanenți și setați evenimente programate după nevoie. Sistemul este gândit pentru o funcționare sigură, criptată și privată, fără abonament lunar sau debit direct, iar telecomenzile existente se pot folosi în continuare, alături de aplicație.",
+      "paragraph": "Porțile electrice și barierele de parcare sunt folosite de locatari, angajați, oaspeți și furnizori, dar telecomenzile, codurile și apelurile pentru deschiderea porții devin repede greu de gestionat. Cu WIFIGATE deschideți poarta de pe telefon, oferiți acces permanent sau temporar, folosiți deschiderea automată pentru utilizatorii permanenți și setați evenimente programate după nevoie. Sistemul este gândit pentru o funcționare sigură, criptată și privată, fără abonament lunar sau debit direct, iar telecomenzile existente compatibile cu sistemul se pot folosi în continuare, alături de aplicație.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Istoricul deschiderilor",
+            "heading": "Istoricul accesului",
             "status": "Azi",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Istoricul deschiderilor. Control și transparență.",
+          "title": "Istoricul accesului. Control și transparență.",
           "text": "În istoricul intrărilor recente vedeți cine a deschis poarta și când.",
           "tags": [
             "Istoric disponibil",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Este nevoie de Wi-Fi sau de un card SIM la poartă?",
-          "answer": "Nu*. Deschiderea de pe telefon, lângă poartă, funcționează prin Bluetooth și nu depinde de internet.",
+          "answer": "Nu*. Deschiderea de pe telefon, lângă poartă, funcționează prin Bluetooth și nu necesită internet sau card SIM.",
           "note": "* Pentru gestionarea de la distanță din panoul de control WIFIGATE Manager, conectați controlerul la Wi-Fi. Chiar și atunci, deschiderea de pe telefon lângă poartă funcționează în continuare prin Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Pot vedea cine a deschis poarta și când?",
           "answer": "Da*. Când istoricul accesului este activat, vedeți în aplicație cine a deschis poarta și când.",
-          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți vedea istoricul și puteți gestiona permisiunile de oriunde, din panoul de control online."
+          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți vedea istoricul și puteți gestiona permisiunile de oriunde, din panoul de control din browser."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Am deja interfon. Trebuie să îl scot?",
-          "answer": "WIFIGATE se poate conecta la interfonul existent, după verificarea compatibilității. Vă recomandăm să păstrați interfonul, ca să auziți în continuare când sună cineva și să vorbiți cu vizitatorii. Intrarea o deschideți cu o atingere pe telefon, iar la intrările compatibile puteți activa Auto Open, ca să se deschidă automat când ajungeți acasă."
+          "answer": "Nu. WIFIGATE se poate conecta la interfonul existent, după verificarea compatibilității. Vă recomandăm să păstrați interfonul, ca să auziți în continuare când sună cineva și să vorbiți cu vizitatorii. Intrarea o deschideți cu o atingere pe telefon, iar la intrările compatibile puteți activa Auto Open, ca să se deschidă automat când ajungeți acasă."
         },
         {
           "question": "Ce primește oaspetele prin linkul de invitație?",
@@ -841,7 +841,7 @@ export default {
             "Din aplicație",
             "Din panoul de control WIFIGATE Manager*"
           ],
-          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți gestiona permisiunile și vedea istoricul accesului de oriunde, din panoul de control online."
+          "note": "* Cu WIFIGATE Manager și un controler conectat la Wi-Fi, puteți gestiona permisiunile și vedea istoricul accesului de oriunde, din panoul de control din browser."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Cât timp este valabilă o invitație pentru oaspeți?",
-          "answer": "O invitație rapidă pentru un curier este valabilă între 15 minute și 24 de ore, după cum alegeți, și expiră singură."
+          "answer": "La o invitație obișnuită alegeți când începe și când se termină. O invitație rapidă, de exemplu pentru un curier, este valabilă între 15 minute și 24 de ore, după cum alegeți. În ambele cazuri, invitația expiră singură."
         },
         {
           "question": "Asociația de proprietari poate vedea cine are acces?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Se poate vedea cine intră în bloc?",
-          "answer": "Da. În istoricul accesului, asociația de proprietari sau firma de administrare vede cine a deschis și când."
+          "answer": "Da. Când istoricul accesului este activat, asociația de proprietari sau firma de administrare vede cine a deschis și când."
         },
         {
           "question": "Putem păstra interfonul existent?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Jurnal de acces pentru administrare și control",
-          "text": "Fiecare deschidere se înregistrează cu numele utilizatorului, data și ora. Așa puteți verifica în orice moment cine a intrat pe etaj, în magazie sau în parcare."
+          "title": "Istoricul accesului pentru administrare și control",
+          "text": "Când păstrarea istoricului este activată, fiecare deschidere se înregistrează cu numele utilizatorului, data și ora. Așa puteți verifica în orice moment cine a intrat pe etaj, în magazie sau în parcare."
         }
       ],
       "paragraph": "Clădirile de birouri au nevoie de o intrare comodă pentru angajați, vizitatori, furnizori și echipele operaționale, fără aglomerație la recepție și fără gestionarea manuală a cheilor sau a cardurilor. Cu WIFIGATE le dați angajaților permisiuni permanente și vizitatorilor permisiuni temporare, controlați accesul de pe telefon și gestionați intrările așa cum se cuvine într-un mediu de afaceri modern, curat și ordonat.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Se păstrează o evidență a intrărilor?",
-          "answer": "Da. Fiecare deschidere se înregistrează cu numele utilizatorului, data și ora, așa că puteți verifica oricând cine a intrat și când, pentru control și administrare."
+          "answer": "Da, dacă păstrarea istoricului este activată (așa este setată implicit). Fiecare deschidere se înregistrează cu numele utilizatorului, data și ora, așa că puteți verifica oricând cine a intrat și când, pentru control și administrare."
         },
         {
           "question": "Accesul de pe telefon este mai sigur decât un card sau un cod?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Ce diferență este între o încuietoare magnetică și o contraplacă electrică montată în toc?",
-          "answer": "Încuietoarea magnetică ține ușa închisă prin forță magnetică. Contraplaca electrică, numită și Electric Strike, eliberează opritorul din toc, astfel încât limba broaștei să poată ieși și ușa să se deschidă."
+          "answer": "Încuietoarea magnetică ține ușa închisă prin forță magnetică. Contraplaca electrică, numită și Electric Strike, se montează în toc și eliberează limba broaștei, astfel încât ușa să se deschidă."
         },
         {
           "question": "Câți angajați pot adăuga la controlerul ușii de intrare?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Da. La o invitație privată, permisiunea de acces este destinată numărului de telefon al persoanei invitate."
         },
         {
-          "question": "Se poate păstra istoricul deschiderilor pentru ușa firmei?",
-          "answer": "Da. Administratorul sistemului decide dacă activează sau dezactivează păstrarea istoricului deschiderilor."
+          "question": "Se poate păstra istoricul accesului pentru ușa firmei?",
+          "answer": "Da. Administratorul sistemului decide dacă activează sau dezactivează păstrarea istoricului accesului."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Știți cine a intrat și când",
-          "text": "Când fluxul de oameni variază de-a lungul zilei, jurnalul de acces arată cine a deschis intrarea și când."
+          "text": "Fluxul de oameni variază de-a lungul zilei, iar istoricul accesului arată cine a deschis intrarea și când."
         }
       ],
       "paragraph": "Bazele sportive, terenurile de padel, terenurile de tenis, sălile de fitness și centrele de antrenament trebuie să gestioneze accesul abonaților, al antrenorilor, al echipelor și al oaspeților. Cu WIFIGATE oferiți de pe telefon acces temporar sau permanent, depindeți mai puțin de o cheie sau de un cod comun și faceți intrarea mai plăcută pentru utilizatori, mai ales acolo unde fluxul de oameni variază de-a lungul zilei.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Invitații pentru oaspeți",
             "Permisiuni",
-            "Evenimente programate"
+            "Indicații de orientare"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Cum aflu cine a intrat în spațiul de depozitare și când?",
-          "answer": "Din istoricul accesului, în aplicație. Fiecare deschidere se păstrează cu numele utilizatorului și ora, inclusiv încercările refuzate, iar administratorii sistemului pot exporta ultimele 1.000 de înregistrări într-un fișier CSV care se deschide în Excel. Păstrarea istoricului este activată implicit, iar administratorul o poate dezactiva, după regulile locului."
+          "answer": "Din istoricul accesului, în aplicație. Fiecare deschidere se păstrează cu numele utilizatorului și ora. Se păstrează și încercările refuzate, iar administratorii sistemului pot exporta ultimele 1.000 de înregistrări într-un fișier CSV care se deschide în Excel. Păstrarea istoricului este activată implicit, iar administratorul o poate dezactiva, după regulile locului."
         },
         {
           "question": "Controlul inteligent al accesului pentru spații de depozitare necesită abonament lunar?",

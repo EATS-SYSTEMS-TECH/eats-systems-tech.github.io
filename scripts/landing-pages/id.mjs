@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Hari raya pun bisa diatur jauh-jauh hari",
-        "text": "Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali jauh-jauh hari, hingga 90 hari ke depan: sehari sebelum hari raya sampai tengah malam, lalu pada hari raya dari tengah malam sampai hari raya berakhir. Dengan cara ini Anda bisa memasukkan Tahun Baru Yahudi, Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi, dan Shavuot, dan setiap jadwal seperti ini terhapus sendiri setelah tanggalnya lewat."
+        "text": "Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali jauh-jauh hari, hingga 90 hari ke depan: sehari sebelum hari raya sampai tengah malam, lalu pada hari raya dari tengah malam sampai setelah hari raya berakhir. Dengan cara ini Anda bisa memasukkan Tahun Baru Yahudi, Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi, dan Shavuot, dan setiap jadwal seperti ini terhapus sendiri setelah tanggalnya lewat."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Bisakah gerbang diatur untuk hari raya juga?",
-        "answer": "Bisa. Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali pada hari menjelang hari raya sampai tengah malam, lalu satu lagi pada hari raya itu sendiri mulai tengah malam, hingga 90 hari ke depan. Setiap jadwal seperti ini hanya berjalan pada tanggalnya, dan keduanya bersambung pada tengah malam, sehingga gerbang tetap terbuka tanpa jeda. Hari raya yang jatuh tepat sebelum atau sesudah Sabat diatur dengan cara yang sama, hari demi hari. Jadwal satu kali tidak bisa tumpang tindih dengan jadwal mingguan pada hari yang sama, jadi hanya mencakup jam yang belum tercakup jadwal mingguan."
+        "answer": "Bisa. Hari raya dimulai pada petang hari, seperti Sabat, jadi tambahkan jadwal satu kali pada hari menjelang hari raya sampai tengah malam, lalu satu lagi pada hari raya itu sendiri mulai tengah malam, hingga 90 hari ke depan. Setiap jadwal seperti ini hanya berjalan pada tanggalnya, dan keduanya bersambung pada tengah malam, sehingga gerbang tetap terbuka tanpa jeda. Hari raya yang berlangsung dua hari, seperti Tahun Baru Yahudi, atau yang jatuh tepat sebelum atau sesudah Sabat diatur dengan cara yang sama, hari demi hari. Jadwal satu kali tidak bisa tumpang tindih dengan jadwal mingguan pada hari yang sama, jadi hanya mencakup jam yang belum tercakup jadwal mingguan."
       },
       {
         "question": "Apakah gerbang menyesuaikan diri secara otomatis dengan waktu mulai Sabat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Bisakah dipasang pada gerbang atau palang yang sudah ada?",
-        "answer": "WIFIGATE terhubung ke pengontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer terpisah di panel listrik, dan di luar jadwal gerbang tetap bisa dioperasikan dengan remote dan tombol. Untuk memeriksa kecocokan dengan pengontrol Anda, kirimkan detail gerbang kepada kami lewat WhatsApp."
+        "answer": "Bisa. WIFIGATE terhubung ke pengontrol gerbang atau palang yang sudah ada, jadi tidak perlu timer terpisah di panel listrik, dan di luar jadwal gerbang tetap bisa dioperasikan dengan remote dan tombol. Untuk memeriksa kecocokan dengan pengontrol Anda, kirimkan detail gerbang kepada kami lewat WhatsApp."
       },
       {
         "question": "Apakah gerbang memerlukan SIM, router, atau internet?",

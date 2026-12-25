@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Potrivit pentru orice intrare",
     titleLines: ["Un singur sistem.", "Pentru fiecare intrare."],
-    subtitle: "WIFIGATE se potrivește celor mai diverse locuri și utilizări",
+    subtitle: "WIFIGATE se potrivește celor mai diverse locuri și utilizări.",
     imageAlt: "Aplicația WIFIGATE pe un telefon, cu poarta casei, locul de muncă și o permisiune de acces pentru oaspeți limitată în timp",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Primii pași",
       "Conectare prin cod QR",
-      "Consultarea jurnalului de acces",
+      "Consultarea istoricului accesului",
       "Deschiderea unei intrări",
       "Asocierea unei telecomenzi RF",
       "Configurarea modurilor de acces",

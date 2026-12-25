@@ -1,6 +1,6 @@
-// scripts/niche-pages/hr.mjs
-// Croatian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/hr.mjs
+// Croatian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Pametna kontrola pristupa za vrata i parkirališta",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Poveznica ne kruži dalje.",
-          "text": "Kod privatne pozivnice dopuštenje za ulaz je šifrirano i namijenjeno samo telefonu pozvanog gosta, a ne svakome tko dođe do koda.",
+          "title": "Dopuštenje se ne prenosi dalje.",
+          "text": "Kod privatne pozivnice dopuštenje za ulaz je šifrirano i namijenjeno samo telefonu pozvanog gosta, a ne svakome tko je dobio poveznicu.",
           "tags": [
             "Šifrirano",
             "Osobno"
@@ -170,7 +170,7 @@ export default {
           "text": "Otvarate i zatvarate telefonom dok ste pokraj rolete i vidite cijeli prostor oko nje."
         }
       ],
-      "paragraph": "Roletama u tvrtkama i trgovinama ponekad se upravlja daljinskim upravljačima, ključevima, vanjskom kutijom s ključem ili prekidačima postavljenima izvan poslovnog prostora. Sve se to može izgubiti, ostati kod bivših zaposlenika, kopirati ili postati izložena točka pristupa. Uz to, za otvaranje ili zatvaranje ključem morate stajati tik uz mjesto upravljanja i držati ključ u ruci, a ponekad pritom nemate dobar pogled na područje oko rolete. WIFIGATE omogućuje da upravljanje preselite u aplikaciju, a kontrolu pristupa smjestite na unutarnju, bolje zaštićenu stranu. Tako praktičnije otvarate i zatvarate, upravljate dopuštenjima za zaposlenike i dobavljače i manje ovisite o ključevima, daljinskim upravljačima i izloženim točkama pristupa.",
+      "paragraph": "Roletama u tvrtkama i trgovinama ponekad se upravlja daljinskim upravljačima, ključevima, kutijom s prekidačem na ključ izvan poslovnog prostora ili vanjskim prekidačima. Sve se to može izgubiti, ostati kod bivših zaposlenika, kopirati ili postati izložena točka pristupa. Uz to, za otvaranje ili zatvaranje ključem morate stajati tik uz mjesto upravljanja i držati ključ u ruci, a ponekad pritom nemate dobar pogled na područje oko rolete. WIFIGATE omogućuje da upravljanje preselite u aplikaciju, a kontrolu pristupa smjestite na unutarnju, bolje zaštićenu stranu. Tako praktičnije otvarate i zatvarate, upravljate dopuštenjima za zaposlenike i dobavljače i manje ovisite o ključevima, daljinskim upravljačima i izloženim točkama pristupa.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Za svaku tvrtku s električnom roletom.",
-          "text": "Svugdje gdje želite manje ključeva i manje daljinskih upravljača koji idu iz ruke u ruku. Prikladno samo za jednofazne rolete.",
+          "text": "Svugdje gdje želite manje ključeva i manje daljinskih upravljača koji idu iz ruke u ruku. WIFIGATE je prikladan samo za rolete s jednofaznim motorom.",
           "tags": [
             "Trgovine",
             "Skladišta",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Mogu li vidjeti tko je i kada otvorio roletu?",
-          "answer": "Da. U povijesti radnji vidite tko je i kada pokrenuo roletu."
+          "answer": "Da. Kad je povijest ulazaka uključena, u njoj vidite tko je i kada pokrenuo roletu."
         },
         {
           "question": "Treba li zamijeniti roletu ili motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Uređaj plaćate jednom, bez mjesečne pretplate i bez plaćanja koja se ponavljaju."
         }
       ],
-      "paragraph": "Električna dvorišna vrata i parkirne rampe koriste stanari, zaposlenici, gosti i dobavljači, ali daljinski upravljači, kodovi i pozivi s molbom da otvorite vrata brzo postanu naporni. Uz WIFIGATE vrata otvarate telefonom, dajete trajni ili privremeni pristup, redovitim korisnicima uključujete automatsko otvaranje i po potrebi postavljate zakazane događaje. Sustav je izrađen za siguran, šifriran i privatan rad, bez mjesečne pretplate i trajnog naloga, a uz upravljanje iz aplikacije možete i dalje koristiti postojeće daljinske upravljače.",
+      "paragraph": "Električna dvorišna vrata i parkirne rampe koriste stanari, zaposlenici, gosti i dobavljači, ali daljinski upravljači, kodovi i pozivi s molbom da otvorite vrata brzo postanu naporni. Uz WIFIGATE vrata otvarate telefonom, dajete trajni ili privremeni pristup, redovitim korisnicima uključujete automatsko otvaranje i po potrebi postavljate zakazane događaje. Sustav je izrađen za siguran, šifriran i privatan rad, bez mjesečne pretplate i trajnog naloga, a uz upravljanje iz aplikacije možete i dalje koristiti postojeće daljinske upravljače koji su kompatibilni sa sustavom.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Povijest otvaranja",
+            "heading": "Povijest ulazaka",
             "status": "Danas",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Povijest otvaranja. Nadzor i transparentnost.",
+          "title": "Povijest ulazaka. Nadzor i transparentnost.",
           "text": "U povijesti nedavnih ulazaka vidite tko je i kada otvorio vrata.",
           "tags": [
             "Dostupna povijest",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Je li za dvorišna vrata potrebna WiFi veza ili SIM kartica?",
-          "answer": "Ne*. Otvaranje telefonom blizu vrata radi putem Bluetootha i ne ovisi o internetu.",
+          "answer": "Ne*. Otvaranje telefonom blizu vrata radi putem Bluetootha i za njega nisu potrebni ni internet ni SIM kartica.",
           "note": "* Za upravljanje na daljinu putem nadzorne ploče WIFIGATE Manager kontroler treba povezati s WiFi mrežom. I tada otvaranje telefonom blizu vrata nastavlja raditi putem Bluetootha."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Već imam portafon. Moram li ga ukloniti?",
-          "answer": "WIFIGATE se može povezati s postojećim portafonom, uz prethodnu provjeru kompatibilnosti. Preporučujemo da portafon zadržite kako biste i dalje čuli zvono i mogli razgovarati s posjetiteljima. Ulaz otvarate jednim dodirom na telefonu, a na kompatibilnim ulazima možete uključiti Auto Open, pa se ulaz otvara automatski kad stignete kući."
+          "answer": "Ne. WIFIGATE se može povezati s postojećim portafonom, uz prethodnu provjeru kompatibilnosti. Preporučujemo da portafon zadržite kako biste i dalje čuli zvono i mogli razgovarati s posjetiteljima. Ulaz otvarate jednim dodirom na telefonu, a na kompatibilnim ulazima možete uključiti Auto Open, pa se ulaz otvara automatski kad stignete kući."
         },
         {
           "question": "Što gost dobiva u poveznici s pozivnicom?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Koliko dugo vrijedi pozivnica za goste?",
-          "answer": "Brza pozivnica za dostavljača vrijedi od 15 minuta do 24 sata, kako odaberete, i istječe sama od sebe."
+          "answer": "Kod obične pozivnice birate kad počinje vrijediti i kad istječe. Brza pozivnica, primjerice za dostavljača, vrijedi od 15 minuta do 24 sata, kako odaberete. U oba slučaja pozivnica istječe sama od sebe."
         },
         {
           "question": "Može li predstavnik suvlasnika vidjeti tko ima pristup?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Može li se vidjeti tko je ušao u zgradu?",
-          "answer": "Da. Predstavnik suvlasnika ili upravitelj zgrade u povijesti ulazaka vidi tko je i kada otvorio vrata."
+          "answer": "Da. Kad je povijest ulazaka uključena, predstavnik suvlasnika ili upravitelj zgrade vidi tko je i kada otvorio vrata."
         },
         {
           "question": "Možemo li zadržati postojeći portafon?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Evidencija ulazaka za svakodnevni rad i nadzor",
-          "text": "Svako otvaranje bilježi se s imenom korisnika, datumom i vremenom. Tako u svakom trenutku možete provjeriti tko je ušao na kat, u spremište ili u garažu."
+          "title": "Povijest ulazaka za svakodnevni rad i nadzor",
+          "text": "Kad je spremanje povijesti uključeno, svako se otvaranje bilježi s imenom korisnika, datumom i vremenom. Tako u svakom trenutku možete provjeriti tko je ušao na kat, u spremište ili u garažu."
         }
       ],
       "paragraph": "U poslovnim zgradama zaposlenicima, posjetiteljima, dobavljačima i operativnim timovima treba omogućiti jednostavan ulazak, bez gužve na recepciji i bez ručnog vođenja evidencije o ključevima ili karticama. Uz WIFIGATE zaposlenicima dajete trajna dopuštenja, a posjetiteljima privremena, pristup kontrolirate telefonom i ulascima upravljate onako kako odgovara modernom, čistom i urednom poslovnom okruženju.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Bilježe li se ulasci?",
-          "answer": "Da. Svako otvaranje bilježi se s imenom korisnika, datumom i vremenom, pa za potrebe nadzora i rada u svakom trenutku možete provjeriti tko je ušao i kada."
+          "answer": "Da, ako je spremanje povijesti uključeno (zadana postavka). Svako otvaranje bilježi se s imenom korisnika, datumom i vremenom, pa za potrebe nadzora i rada u svakom trenutku možete provjeriti tko je ušao i kada."
         },
         {
           "question": "Je li pristup telefonom sigurniji od propusnice ili koda?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Koja je razlika između magnetske brave i električnog prihvatnika u dovratniku?",
-          "answer": "Magnetska brava drži vrata zatvorenima magnetskom silom. Električni prihvatnik, koji se naziva i Electric Strike, oslobađa prihvat u dovratniku kako bi jezičac brave mogao izaći i vrata se otvoriti."
+          "answer": "Magnetska brava drži vrata zatvorenima magnetskom silom. Električni prihvatnik, koji se naziva i Electric Strike, ugrađuje se u dovratnik i oslobađa jezičac brave kako bi se vrata otvorila."
         },
         {
           "question": "Koliko zaposlenika mogu dodati na kontroler ulaznih vrata?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Da. Kod privatne pozivnice dopuštenje za ulaz namijenjeno je telefonskom broju osobe koju ste pozvali."
         },
         {
-          "question": "Može li se spremati povijest otvaranja vrata poslovnog prostora?",
-          "answer": "Da. Administrator sustava odlučuje hoće li spremanje povijesti otvaranja uključiti ili isključiti."
+          "question": "Može li se spremati povijest ulazaka kroz vrata poslovnog prostora?",
+          "answer": "Da. Administrator sustava odlučuje hoće li spremanje povijesti ulazaka uključiti ili isključiti."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Znate tko je ušao i kada",
-          "text": "Dok se ljudi tijekom dana izmjenjuju, evidencija ulazaka pokazuje tko je otvorio ulaz i kada."
+          "text": "Ljudi se tijekom dana izmjenjuju, a povijest ulazaka pokazuje tko je i kada otvorio ulaz."
         }
       ],
       "paragraph": "Sportski objekti, tereni za padel, teniski tereni, teretane i centri za trening trebaju upravljati pristupom članova, trenera, osoblja i gostiju. Uz WIFIGATE telefonom dajete privremeni ili trajni pristup, manje ovisite o zajedničkom ključu ili kodu i korisnicima olakšavate ulazak, osobito u objektima u kojima se posjećenost mijenja tijekom dana.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Pozivnice za goste",
             "Dopuštenja",
-            "Zakazani događaji"
+            "Upute za dolazak"
           ],
           "visual": {
             "type": "invite",

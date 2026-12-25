@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Az ünnepekre is, előre",
-        "text": "Az ünnep, akárcsak a sábesz, este kezdődik, ezért vegyen fel hozzá előre egyszeri eseményeket, akár 90 nappal korábban: az ünnep előestéjén éjfélig, az ünnepnapon pedig éjféltől az ünnep kimeneteléig. Így kerül be az ütemezésbe ros hásáná, jom kippur, szukkot, szimhat tóra, pészah és sávuot, és minden ilyen esemény magától törlődik, miután a dátuma elmúlt."
+        "text": "Az ünnep, akárcsak a sábesz, este kezdődik, ezért vegyen fel hozzá előre egyszeri eseményeket, akár 90 nappal korábban: az ünnep előestéjén éjfélig, az ünnepnapon pedig éjféltől az ünnep kimenetele utánig. Így kerül be az ütemezésbe ros hásáná, jom kippur, szukkot, szimhat tóra, pészah és sávuot, és minden ilyen esemény magától törlődik, miután a dátuma elmúlt."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Beállítható a kapu az ünnepekre is?",
-        "answer": "Igen. Az ünnep, akárcsak a sábesz, este kezdődik, ezért vegyen fel egy egyszeri eseményt az ünnep előestéjére éjfélig és egy egyszeri eseményt az ünnepnapra éjféltől, akár 90 nappal előre. Minden ilyen esemény csak a saját dátumán fut, és a két esemény éjfélkor összeér, így a kapu megszakítás nélkül nyitva marad. Ha az ünnep közvetlenül sábesz előtt vagy után van, ugyanígy, napról napra állítsa össze az ütemezést. Az egyszeri esemény nem fedheti át az adott nap heti eseményét, ezért csak azt az időt fedi le, amelyet a heti esemény nem."
+        "answer": "Igen. Az ünnep, akárcsak a sábesz, este kezdődik, ezért vegyen fel egy egyszeri eseményt az ünnep előestéjére éjfélig és egy egyszeri eseményt az ünnepnapra éjféltől, akár 90 nappal előre. Minden ilyen esemény csak a saját dátumán fut, és a két esemény éjfélkor összeér, így a kapu megszakítás nélkül nyitva marad. Ha az ünnep kétnapos, mint ros hásáná, vagy ha közvetlenül sábesz előtt vagy után van, ugyanígy, napról napra állítsa össze az ütemezést. Az egyszeri esemény nem fedheti át az adott nap heti eseményét, ezért csak azt az időt fedi le, amelyet a heti esemény nem."
       },
       {
         "question": "Magától igazodik a kapu a sábesz kezdetének időpontjához?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Felszerelhető a meglévő kapura vagy sorompóra?",
-        "answer": "A WIFIGATE a meglévő kapu vagy sorompó vezérlőjéhez csatlakozik, így nincs szükség külön időkapcsolóra az elosztószekrényben, és az eseményeken kívül a kapu továbbra is működik a távirányítókkal és a gombbal. Ha szeretné ellenőrizni, hogy megfelel-e az Ön vezérlőjéhez, küldje el nekünk a kapu adatait WhatsAppon."
+        "answer": "Igen. A WIFIGATE a meglévő kapu vagy sorompó vezérlőjéhez csatlakozik, így nincs szükség külön időkapcsolóra az elosztószekrényben, és az eseményeken kívül a kapu továbbra is működik a távirányítókkal és a gombbal. Ha szeretné ellenőrizni, hogy megfelel-e az Ön vezérlőjéhez, küldje el nekünk a kapu adatait WhatsAppon."
       },
       {
         "question": "Kell SIM, router vagy internet a kapunál?",

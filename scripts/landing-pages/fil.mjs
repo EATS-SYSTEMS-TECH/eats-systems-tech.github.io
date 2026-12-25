@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Pati mga holiday, nang maaga",
-        "text": "Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya maagang idinaragdag para dito ang mga event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday hanggang hatinggabi, at sa araw ng holiday mula hatinggabi hanggang matapos ito. Ganito nailalagay sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Pesach at Shavuot, at kusang nabubura ang bawat event na ito kapag lumipas na ang petsa."
+        "text": "Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya maagang idinaragdag para dito ang mga event na isang beses lang, hanggang 90 araw mula ngayon: sa bisperas ng holiday hanggang hatinggabi, at sa araw ng holiday mula hatinggabi hanggang lampas sa pagtatapos nito. Ganito nailalagay sa iskedyul ang Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Pesach at Shavuot, at kusang nabubura ang bawat event na ito kapag lumipas na ang petsa."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Puwede rin bang i-set up ang gate para sa mga holiday?",
-        "answer": "Oo. Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya magdagdag ng event na isang beses lang sa bisperas ng holiday hanggang hatinggabi, at isa pa sa araw ng holiday mula hatinggabi, hanggang 90 araw mula ngayon. Sa sariling petsa lang tumatakbo ang bawat isa sa mga event na ito, at magkadugtong ang dalawa sa hatinggabi, kaya tuloy-tuloy na bukas ang gate. Kung kadikit ng Shabbat ang holiday, ganoon din ang pag-set up: sunod-sunod na idinaragdag ang bawat araw. Hindi puwedeng mag-overlap ang event na isang beses lang at ang lingguhang event sa parehong araw, kaya ang mga oras lang na hindi sakop ng lingguhang event ang masasakop nito."
+        "answer": "Oo. Nagsisimula ang holiday sa gabi, gaya ng Shabbat, kaya magdagdag ng event na isang beses lang sa bisperas ng holiday hanggang hatinggabi, at isa pa sa araw ng holiday mula hatinggabi, hanggang 90 araw mula ngayon. Sa sariling petsa lang tumatakbo ang bawat isa sa mga event na ito, at magkadugtong ang dalawa sa hatinggabi, kaya tuloy-tuloy na bukas ang gate. Kung dalawang araw ang holiday, gaya ng Rosh Hashanah, o kung kadikit ito ng Shabbat, ganoon din ang pag-set up: sunod-sunod na idinaragdag ang bawat araw. Hindi puwedeng mag-overlap ang event na isang beses lang at ang lingguhang event sa parehong araw, kaya ang mga oras lang na hindi sakop ng lingguhang event ang masasakop nito."
       },
       {
         "question": "Kusa bang nag-a-adjust ang gate sa oras ng pagsisimula ng Shabbat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Puwede ba itong i-install sa kasalukuyang gate o barrier?",
-        "answer": "Kumokonekta ang WIFIGATE sa controller ng kasalukuyang gate o barrier, kaya hindi kailangan ng hiwalay na timer sa electrical panel, at sa labas ng mga event, tuloy ang paggana ng gate gamit ang mga remote at ang button. Para malaman kung compatible ito sa inyong controller, ipadala sa amin sa WhatsApp ang mga detalye ng gate."
+        "answer": "Oo. Kumokonekta ang WIFIGATE sa controller ng kasalukuyang gate o barrier, kaya hindi kailangan ng hiwalay na timer sa electrical panel, at sa labas ng mga event, tuloy ang paggana ng gate gamit ang mga remote at ang button. Para malaman kung compatible ito sa inyong controller, ipadala sa amin sa WhatsApp ang mga detalye ng gate."
       },
       {
         "question": "Kailangan ba ng SIM, router o internet sa gate?",

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "I za blagdane, unaprijed",
-        "text": "Blagdan počinje navečer, kao i šabat, pa za njega na vrijeme dodajte jednokratne događaje, do 90 dana unaprijed: na dan uoči blagdana do ponoći, a na sam blagdan od ponoći do njegova završetka. Tako u raspored ulaze Roš hašana, Jom kipur, Sukot, Simhat Tora, Pesah i Šavuot, a svaki se takav događaj sam briše kad mu datum prođe."
+        "text": "Blagdan počinje navečer, kao i šabat, pa za njega na vrijeme dodajte jednokratne događaje, do 90 dana unaprijed: na dan uoči blagdana do ponoći, a na sam blagdan od ponoći do vremena nakon njegova završetka. Tako u raspored ulaze Roš hašana, Jom kipur, Sukot, Simhat Tora, Pesah i Šavuot, a svaki se takav događaj sam briše kad mu datum prođe."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Mogu li se vrata postaviti i za blagdane?",
-        "answer": "Da. Blagdan počinje navečer, kao i šabat, pa dodajte jednokratni događaj na dan uoči blagdana do ponoći i jednokratni događaj na sam blagdan od ponoći, do 90 dana unaprijed. Svaki takav događaj vrijedi samo za svoj datum, a dva se događaja spajaju u ponoć, pa vrata ostaju otvorena bez prekida. Blagdan koji se nadovezuje na šabat postavlja se na isti način, dan po dan. Jednokratni događaj ne može se preklapati s tjednim događajem istog dana, pa pokriva samo vrijeme koje tjedni događaj ne pokriva."
+        "answer": "Da. Blagdan počinje navečer, kao i šabat, pa dodajte jednokratni događaj na dan uoči blagdana do ponoći i jednokratni događaj na sam blagdan od ponoći, do 90 dana unaprijed. Svaki takav događaj vrijedi samo za svoj datum, a dva se događaja spajaju u ponoć, pa vrata ostaju otvorena bez prekida. Dvodnevni blagdan, kao što je Roš hašana, ili blagdan koji se nadovezuje na šabat postavlja se na isti način, dan po dan. Jednokratni događaj ne može se preklapati s tjednim događajem istog dana, pa pokriva samo vrijeme koje tjedni događaj ne pokriva."
       },
       {
         "question": "Prilagođavaju li se vrata sama vremenu početka šabata?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Može li se to ugraditi na postojeća vrata ili rampu?",
-        "answer": "WIFIGATE se spaja na upravljačku jedinicu postojećih vrata ili rampe, pa nije potreban zaseban tajmer u razvodnom ormaru, a izvan događaja vrata i dalje rade na daljinske upravljače i tipku. Da biste provjerili je li sustav kompatibilan s vašom upravljačkom jedinicom, pošaljite nam podatke o vratima putem WhatsAppa."
+        "answer": "Da. WIFIGATE se spaja na upravljačku jedinicu postojećih vrata ili rampe, pa nije potreban zaseban tajmer u razvodnom ormaru, a izvan događaja vrata i dalje rade na daljinske upravljače i tipku. Da biste provjerili je li sustav kompatibilan s vašom upravljačkom jedinicom, pošaljite nam podatke o vratima putem WhatsAppa."
       },
       {
         "question": "Je li na ulazu potrebna SIM kartica, usmjerivač ili internet?",

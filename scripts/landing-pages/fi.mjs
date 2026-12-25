@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Myös juhlapyhille, etukäteen",
-        "text": "Juhlapyhä alkaa illalla, kuten sapatti, joten lisää sille kertaluonteiset tapahtumat etukäteen, enintään 90 päivää eteenpäin: juhlapyhän aattona keskiyöhön asti ja itse juhlapäivänä keskiyöstä juhlan päättymiseen asti. Näin saat aikatauluun roš hašanan, jom kippurin, sukkotin, simhat toran, pesahin ja šavuotin, ja jokainen tällainen tapahtuma poistuu itsestään, kun sen päivä on ohi."
+        "text": "Juhlapyhä alkaa illalla, kuten sapatti, joten lisää sille kertaluonteiset tapahtumat etukäteen, enintään 90 päivää eteenpäin: juhlapyhän aattona keskiyöhön asti ja itse juhlapäivänä keskiyöstä siihen asti, kun juhla on jo päättynyt. Näin saat aikatauluun roš hašanan, jom kippurin, sukkotin, simhat toran, pesahin ja šavuotin, ja jokainen tällainen tapahtuma poistuu itsestään, kun sen päivä on ohi."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Voiko portin ajastaa myös juhlapyhille?",
-        "answer": "Kyllä. Juhlapyhä alkaa illalla, kuten sapatti, joten lisää kertaluonteinen tapahtuma aatolle keskiyöhön asti ja kertaluonteinen tapahtuma itse juhlapäivälle keskiyöstä alkaen, enintään 90 päivää eteenpäin. Kukin tällainen tapahtuma toimii vain omana päivänään. Jälkimmäinen tapahtuma alkaa keskiyöllä heti, kun edellinen päättyy, joten portti pysyy auki yhtäjaksoisesti. Jos juhlapyhä on heti ennen sapattia tai sen jälkeen, aikataulu kootaan samalla tavalla, päivä kerrallaan. Kertaluonteinen tapahtuma ei voi mennä päällekkäin saman päivän viikoittaisen tapahtuman kanssa, joten se kattaa vain ne tunnit, joita viikoittainen tapahtuma ei kata."
+        "answer": "Kyllä. Juhlapyhä alkaa illalla, kuten sapatti, joten lisää kertaluonteinen tapahtuma aatolle keskiyöhön asti ja kertaluonteinen tapahtuma itse juhlapäivälle keskiyöstä alkaen, enintään 90 päivää eteenpäin. Kukin tällainen tapahtuma toimii vain omana päivänään. Jälkimmäinen tapahtuma alkaa keskiyöllä heti, kun edellinen päättyy, joten portti pysyy auki yhtäjaksoisesti. Jos juhlapyhä kestää kaksi päivää, kuten roš hašana, tai on heti ennen sapattia tai sen jälkeen, aikataulu kootaan samalla tavalla, päivä kerrallaan. Kertaluonteinen tapahtuma ei voi mennä päällekkäin saman päivän viikoittaisen tapahtuman kanssa, joten se kattaa vain ne tunnit, joita viikoittainen tapahtuma ei kata."
       },
       {
         "question": "Mukautuuko portti itsestään sapatin alkamisaikoihin?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Voiko sen asentaa nykyiseen porttiin tai puomiin?",
-        "answer": "WIFIGATE kytketään nykyisen portin tai puomin ohjauskeskukseen, joten erillistä ajastinta sähkökeskukseen ei tarvita, ja tapahtumien ulkopuolella portti toimii edelleen kaukosäätimillä ja painikkeella. Jos haluat tarkistaa, sopiiko se ohjauskeskukseesi, lähetä meille portin tiedot WhatsAppissa."
+        "answer": "Kyllä. WIFIGATE kytketään nykyisen portin tai puomin ohjauskeskukseen, joten erillistä ajastinta sähkökeskukseen ei tarvita, ja tapahtumien ulkopuolella portti toimii edelleen kaukosäätimillä ja painikkeella. Jos haluat tarkistaa, sopiiko se ohjauskeskukseesi, lähetä meille portin tiedot WhatsAppissa."
       },
       {
         "question": "Tarvitaanko portilla SIM-korttia, reititintä tai nettiyhteyttä?",

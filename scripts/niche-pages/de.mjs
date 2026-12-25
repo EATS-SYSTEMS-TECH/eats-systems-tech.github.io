@@ -1,6 +1,6 @@
-// scripts/niche-pages/de.mjs
-// German: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/de.mjs
+// German: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smarte Zutrittskontrolle für Tor, Tür und Parkplatz",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Der Link macht nicht die Runde.",
-          "text": "Bei einer privaten Gasteinladung ist die Zutrittsberechtigung verschlüsselt und nur für das Smartphone des eingeladenen Gastes bestimmt, nicht für jeden, der den Code bekommen hat.",
+          "title": "Die Berechtigung wird nicht weitergereicht.",
+          "text": "Bei einer privaten Gasteinladung ist die Zutrittsberechtigung verschlüsselt und nur für das Smartphone des eingeladenen Gastes bestimmt, nicht für jeden, der den Link bekommen hat.",
           "tags": [
             "Verschlüsselt",
             "Persönlich"
@@ -170,7 +170,7 @@ export default {
           "text": "Sie öffnen und schließen per Smartphone, während Sie in der Nähe des Rolltors stehen und den gesamten Bereich sehen."
         }
       ],
-      "paragraph": "Rolltore an Läden und Gewerbebetrieben werden mitunter mit Handsendern, Schlüsseln, einem außen angebrachten Schlüsselkasten oder Schaltern außerhalb des Gebäudes bedient. Solche Lösungen können verloren gehen, bei ehemaligen Mitarbeitern bleiben, kopiert werden oder einen ungeschützten Zugangspunkt bilden. Wer mit dem Schlüssel öffnet oder schließt, muss außerdem mit dem Schlüssel in der Hand dicht an der Bedienstelle stehen und verliert dabei manchmal den freien Blick auf das Rolltor. Mit WIFIGATE verlegen Sie die Steuerung in die App und die Zutrittskontrolle nach innen, wo sie besser geschützt ist. So öffnen und schließen Sie bequemer, verwalten Berechtigungen für Mitarbeiter und Lieferanten und sind weniger auf Schlüssel, Handsender und ungeschützte Zugangspunkte angewiesen.",
+      "paragraph": "Rolltore an Läden und Gewerbebetrieben werden mitunter mit Handsendern, Schlüsseln, einem Schlüsselschalter außen am Geschäft oder anderen Außenschaltern bedient. Solche Lösungen können verloren gehen, bei ehemaligen Mitarbeitern bleiben, kopiert werden oder einen ungeschützten Zugangspunkt bilden. Wer mit dem Schlüssel öffnet oder schließt, muss außerdem mit dem Schlüssel in der Hand dicht an der Bedienstelle stehen und verliert dabei manchmal den freien Blick auf das Rolltor. Mit WIFIGATE verlegen Sie die Steuerung in die App und die Zutrittskontrolle nach innen, wo sie besser geschützt ist. So öffnen und schließen Sie bequemer, verwalten Berechtigungen für Mitarbeiter und Lieferanten und sind weniger auf Schlüssel, Handsender und ungeschützte Zugangspunkte angewiesen.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Für jeden Betrieb mit elektrischem Rolltor.",
-          "text": "Überall dort, wo weniger Schlüssel und Handsender von Hand zu Hand gehen sollen. Nur für Rolltore mit einphasigem Antrieb geeignet.",
+          "text": "Überall dort, wo weniger Schlüssel und Handsender von Hand zu Hand gehen sollen. WIFIGATE eignet sich nur für Rolltore mit Einphasenmotor.",
           "tags": [
             "Läden",
             "Lager",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Kann ich sehen, wer das Rolltor wann geöffnet hat?",
-          "answer": "Ja. In der Historie sehen Sie, wer das Rolltor wann bedient hat."
+          "answer": "Ja. Ist die Zutrittshistorie aktiviert, sehen Sie darin, wer das Rolltor wann bedient hat."
         },
         {
           "question": "Muss ich das Rolltor oder den Motor austauschen?",
@@ -318,7 +318,7 @@ export default {
           "text": "Sie zahlen einmalig für das Gerät, ohne Monatsabo und ohne wiederkehrende Kosten."
         }
       ],
-      "paragraph": "Elektrische Tore und Parkschranken werden von Bewohnern, Mitarbeitern, Gästen und Lieferanten genutzt. Doch Handsender und Codes zu verwalten und auf Anruf das Tor zu öffnen, wird schnell mühsam. Mit WIFIGATE öffnen Sie das Tor per Smartphone, vergeben dauerhafte oder zeitlich begrenzte Berechtigungen, nutzen das automatische Öffnen für regelmäßige Nutzer und legen bei Bedarf geplante Ereignisse an. Das System ist auf einen sicheren, verschlüsselten und privaten Betrieb ausgelegt, ohne Monatsabo oder laufende Abbuchungen, und vorhandene Handsender lassen sich neben der App weiter nutzen.",
+      "paragraph": "Elektrische Tore und Parkschranken werden von Bewohnern, Mitarbeitern, Gästen und Lieferanten genutzt. Doch Handsender und Codes zu verwalten und auf Anruf das Tor zu öffnen, wird schnell mühsam. Mit WIFIGATE öffnen Sie das Tor per Smartphone, vergeben dauerhafte oder zeitlich begrenzte Berechtigungen, nutzen das automatische Öffnen für regelmäßige Nutzer und legen bei Bedarf geplante Ereignisse an. Das System ist auf einen sicheren, verschlüsselten und privaten Betrieb ausgelegt, ohne Monatsabo oder laufende Abbuchungen, und vorhandene Handsender, die mit dem System kompatibel sind, lassen sich neben der App weiter nutzen.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Braucht das Tor eine WiFi-Verbindung oder eine SIM-Karte?",
-          "answer": "Nein*. Vor Ort öffnen Sie das Tor per Smartphone über Bluetooth, unabhängig vom Internet.",
+          "answer": "Nein*. Vor Ort öffnen Sie das Tor per Smartphone über Bluetooth. Dafür brauchen Sie weder Internet noch eine SIM-Karte.",
           "note": "* Für die Fernverwaltung über das Dashboard von WIFIGATE Manager verbinden Sie den Controller mit dem WiFi-Netzwerk. Auch dann öffnen Sie das Tor vor Ort weiterhin per Smartphone über Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Ich habe schon eine Gegensprechanlage. Muss ich sie entfernen?",
-          "answer": "WIFIGATE lässt sich nach einer Kompatibilitätsprüfung an die vorhandene Gegensprechanlage anschließen. Wir empfehlen, die Gegensprechanlage zu behalten, damit Sie es weiterhin klingeln hören und mit Besuchern sprechen können. Den Eingang öffnen Sie per Fingertipp auf dem Smartphone, und an kompatiblen Eingängen können Sie Auto Open aktivieren, damit er sich automatisch öffnet, wenn Sie nach Hause kommen."
+          "answer": "Nein. WIFIGATE lässt sich nach einer Kompatibilitätsprüfung an die vorhandene Gegensprechanlage anschließen. Wir empfehlen, die Gegensprechanlage zu behalten, damit Sie es weiterhin klingeln hören und mit Besuchern sprechen können. Den Eingang öffnen Sie per Fingertipp auf dem Smartphone, und an kompatiblen Eingängen können Sie Auto Open aktivieren, damit er sich automatisch öffnet, wenn Sie nach Hause kommen."
         },
         {
           "question": "Was bekommt der Gast mit dem Einladungslink?",
@@ -858,7 +858,7 @@ export default {
       "faq": [
         {
           "question": "Wie kommen Bewohner mit WIFIGATE ins Gebäude?",
-          "answer": "Die Bewohner öffnen Haustür, Tor oder Parkplatzzufahrt per Smartphone, jeder mit seiner eigenen Berechtigung."
+          "answer": "Die Bewohner öffnen die Haustür, das Tor oder die Einfahrt zur Tiefgarage per Smartphone, jeder mit seiner eigenen Berechtigung."
         },
         {
           "question": "Wie kommen Gäste und Kuriere hinein?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Wie lange ist eine Gasteinladung gültig?",
-          "answer": "Eine Schnelleinladung für Kuriere gilt je nach Wahl 15 Minuten bis 24 Stunden und endet von selbst."
+          "answer": "Bei einer normalen Einladung legen Sie fest, wann sie beginnt und wann sie endet. Eine Schnelleinladung, zum Beispiel für einen Kurier, gilt je nach Wahl 15 Minuten bis 24 Stunden. In beiden Fällen endet die Einladung von selbst."
         },
         {
           "question": "Kann der Verwaltungsbeirat sehen, wer Zutritt hat?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Kann ich sehen, wer das Gebäude betreten hat?",
-          "answer": "Ja. In der Zutrittshistorie sieht der Verwaltungsbeirat oder die Hausverwaltung, wer wann geöffnet hat."
+          "answer": "Ja. Ist die Zutrittshistorie aktiviert, sieht der Verwaltungsbeirat oder die Hausverwaltung, wer wann geöffnet hat."
         },
         {
           "question": "Kann die vorhandene Gegensprechanlage bleiben?",
@@ -917,7 +917,7 @@ export default {
         {
           "icon": "history",
           "title": "Eine Zutrittshistorie für Betrieb und Kontrolle",
-          "text": "Jede Öffnung wird mit Nutzername, Datum und Uhrzeit protokolliert. So können Sie jederzeit prüfen, wer eine Etage, das Lager oder die Tiefgarage betreten hat."
+          "text": "Ist das Speichern der Historie aktiviert, wird jede Öffnung mit Nutzername, Datum und Uhrzeit protokolliert. So können Sie jederzeit prüfen, wer eine Etage, das Lager oder die Tiefgarage betreten hat."
         }
       ],
       "paragraph": "In Bürogebäuden sollen Mitarbeiter, Besucher, Lieferanten und Betriebsteams bequem hineinkommen, ohne dass der Empfang überlastet wird oder jemand Schlüssel und Karten von Hand verwalten muss. Mit WIFIGATE geben Sie Mitarbeitern dauerhafte und Besuchern zeitlich begrenzte Berechtigungen, steuern den Zutritt per Smartphone und verwalten ihn so, wie es zu einem modernen, gepflegten und gut organisierten Geschäftsumfeld passt.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Werden die Zutritte dokumentiert?",
-          "answer": "Ja. Jede Öffnung wird mit Nutzername, Datum und Uhrzeit protokolliert. So können Sie für Kontrolle und Betrieb jederzeit prüfen, wer wann hereingekommen ist."
+          "answer": "Ja, wenn das Speichern der Historie aktiviert ist (Standardeinstellung). Jede Öffnung wird mit Nutzername, Datum und Uhrzeit protokolliert. So können Sie für Kontrolle und Betrieb jederzeit prüfen, wer wann hereingekommen ist."
         },
         {
           "question": "Ist der Zutritt per Smartphone sicherer als Ausweis oder Code?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Was ist der Unterschied zwischen einem Magnetschloss und einem elektrischen Türöffner im Rahmen?",
-          "answer": "Ein Magnetschloss hält die Tür mit Magnetkraft geschlossen. Ein elektrischer Türöffner, auch Electric Strike genannt, gibt die Sperre im Türrahmen frei, sodass die Schlossfalle herausgleiten und die Tür sich öffnen kann."
+          "answer": "Ein Magnetschloss hält die Tür mit Magnetkraft geschlossen. Ein elektrischer Türöffner, auch Electric Strike genannt, sitzt im Türrahmen und gibt die Schlossfalle frei, sodass sich die Tür öffnen lässt."
         },
         {
           "question": "Wie viele Mitarbeiter kann ich dem Controller der Eingangstür hinzufügen?",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Gasteinladungen",
             "Berechtigungen",
-            "Geplante Ereignisse"
+            "Anfahrt"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Jede Öffnung wird mit Nutzername und Uhrzeit gespeichert. So beantwortet die Zutrittshistorie jede Frage zu einem Besuch."
         }
       ],
-      "paragraph": "In Lageranlagen und Schließfachräumen verlässt man sich meist auf gemeinsame Codes, Codetastaturen und Schlüssel, die kopiert werden, von Hand zu Hand gehen und nur selten ausgetauscht werden. Mit WIFIGATE läuft der Zutritt über das Smartphone: Jeder Mieter erhält eine persönliche Berechtigung für das Tor zur Anlage, den Gebäudeeingang und, wo installiert, auch für ein Lagerabteil oder Schließfach mit elektrischem Schloss. Endet die Miete, entfernen Sie die Berechtigung in der App. Das Smartphone kommuniziert direkt mit dem Gerät vor Ort, ohne SIM-Karte, ohne Internetverbindung an der Tür und ohne Monatsabo für die normale Nutzung.",
+      "paragraph": "In Lageranlagen und Schließfachräumen verlässt man sich meist auf gemeinsame Codes, Codetastaturen und Schlüssel, die kopiert werden, von Hand zu Hand gehen und nur selten ausgetauscht werden. Mit WIFIGATE läuft der Zutritt über das Smartphone: Jeder Mieter erhält eine persönliche Berechtigung für das Tor zur Anlage, den Gebäudeeingang und, wo installiert, auch für ein Lagerabteil oder Schließfach mit elektrischem Schloss. Endet die Miete, entfernen Sie die Berechtigung in der App. Das Smartphone kommuniziert direkt mit dem Controller vor Ort, ohne SIM-Karte, ohne Internetverbindung an der Tür und ohne Monatsabo für die normale Nutzung.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Ohne SIM. Ohne Internet an der Tür.",
-          "text": "Das Smartphone kommuniziert direkt mit dem Gerät vor Ort, und für die normale Nutzung gibt es kein Monatsabo*.",
+          "text": "Das Smartphone kommuniziert direkt mit dem Controller vor Ort, und für die normale Nutzung gibt es kein Monatsabo*.",
           "tags": [
             "Direkte Verbindung",
             "Kein Monatsabo"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Woher weiß ich, wer wann im Lager war?",
-          "answer": "Aus der Zutrittshistorie in der App. Jede Öffnung wird mit Nutzername und Uhrzeit gespeichert, auch abgelehnte Versuche, und die Administratoren können die letzten 1.000 Einträge als CSV-Datei exportieren, die sich in Excel öffnen lässt. Das Speichern der Historie ist standardmäßig aktiviert, und der Administrator kann es je nach den Regeln vor Ort abschalten."
+          "answer": "Aus der Zutrittshistorie in der App. Jede Öffnung wird mit Nutzername und Uhrzeit gespeichert. Auch abgelehnte Versuche werden gespeichert, und die Administratoren können die letzten 1.000 Einträge als CSV-Datei exportieren, die sich in Excel öffnen lässt. Das Speichern der Historie ist standardmäßig aktiviert, und der Administrator kann es je nach den Regeln vor Ort abschalten."
         },
         {
           "question": "Erfordert eine smarte Zutrittskontrolle für Lagerräume ein Monatsabo?",

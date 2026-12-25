@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Začínáme",
       "Připojení pomocí QR kódu",
-      "Zobrazení záznamu vstupů",
+      "Zobrazení historie vstupů",
       "Otevření vstupu",
       "Spárování ovladače RF",
       "Nastavení režimů přístupu",

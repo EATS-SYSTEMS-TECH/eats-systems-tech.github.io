@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Primi passi",
       "Collegamento tramite codice QR",
-      "Consultazione del registro degli accessi",
+      "Consultazione della cronologia degli accessi",
       "Apertura di un ingresso",
       "Memorizzazione di un telecomando RF",
       "Impostazione delle modalità di accesso",

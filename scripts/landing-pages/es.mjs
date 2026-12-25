@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "También para las festividades, con anticipación",
-        "text": "Las festividades empiezan al anochecer, igual que Shabat, así que añades para ellas eventos puntuales, con hasta 90 días de anticipación: en la víspera, hasta la medianoche, y el día de la festividad, desde la medianoche hasta que termina. Así puedes programar Rosh Hashaná, Yom Kipur, Sucot, Simjat Torá, Pésaj y Shavuot, y cada uno de estos eventos se borra automáticamente una vez pasada su fecha."
+        "text": "Las festividades empiezan al anochecer, igual que Shabat, así que añades para ellas eventos puntuales, con hasta 90 días de anticipación: en la víspera, hasta la medianoche, y el día de la festividad, desde la medianoche hasta después de que termine. Así puedes programar Rosh Hashaná, Yom Kipur, Sucot, Simjat Torá, Pésaj y Shavuot, y cada uno de estos eventos se borra automáticamente una vez pasada su fecha."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "¿Se puede programar el portón también para las festividades?",
-        "answer": "Sí. Las festividades empiezan al anochecer, igual que Shabat, así que añades, con hasta 90 días de anticipación, un evento puntual en la víspera hasta la medianoche y otro el día de la festividad desde la medianoche. Cada uno de estos eventos se ejecuta solo en su fecha, y los dos se unen a medianoche, así que el portón queda abierto sin interrupción. Si una festividad cae justo antes o después de Shabat, el horario se configura de la misma manera, día por día. Un evento puntual no puede superponerse con el evento semanal del mismo día, así que solo cubre las horas que el evento semanal no cubre."
+        "answer": "Sí. Las festividades empiezan al anochecer, igual que Shabat, así que añades, con hasta 90 días de anticipación, un evento puntual en la víspera hasta la medianoche y otro el día de la festividad desde la medianoche. Cada uno de estos eventos se ejecuta solo en su fecha, y los dos se unen a medianoche, así que el portón queda abierto sin interrupción. Si una festividad dura dos días, como Rosh Hashaná, o cae justo antes o después de Shabat, el horario se configura de la misma manera, día por día. Un evento puntual no puede superponerse con el evento semanal del mismo día, así que solo cubre las horas que el evento semanal no cubre."
       },
       {
         "question": "¿El portón se ajusta automáticamente a la hora de entrada de Shabat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "¿Se puede instalar en el portón o la barrera que ya tengo?",
-        "answer": "WIFIGATE se conecta al controlador que ya tiene el portón o la barrera, así que no hace falta un temporizador aparte en el tablero eléctrico, y fuera de los eventos el portón sigue funcionando con los controles remotos y el botón. Para comprobar la compatibilidad con tu controlador, envíanos por WhatsApp los datos del portón."
+        "answer": "Sí. WIFIGATE se conecta al controlador que ya tiene el portón o la barrera, así que no hace falta un temporizador aparte en el tablero eléctrico, y fuera de los eventos el portón sigue funcionando con los controles remotos y el botón. Para comprobar la compatibilidad con tu controlador, envíanos por WhatsApp los datos del portón."
       },
       {
         "question": "¿Hace falta SIM, router o internet en el portón?",

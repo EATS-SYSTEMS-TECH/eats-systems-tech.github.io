@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Bezpieczeństwo i prywatność",
-        text: "Komunikacja z urządzeniem i przechowywane dane są szyfrowane, więc dostęp do Twojej nieruchomości i informacje o nim pozostają prywatne.",
+        text: "Komunikacja ze sterownikiem i przechowywane dane są szyfrowane, więc dostęp do Twojej nieruchomości i informacje o nim pozostają prywatne.",
       },
       {
         title: "Bez opłat abonamentowych",
-        text: "Płacisz jednorazowo za urządzenie WIFIGATE, bez miesięcznego abonamentu, okresowych odnowień ani stałych opłat za platformę.",
+        text: "Płacisz jednorazowo za sterownik WIFIGATE, bez miesięcznego abonamentu, okresowych odnowień ani stałych opłat za platformę.",
       },
     ],
     subscriptionNote: "* Z wyjątkiem planów WIFIGATE For Business.",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Do każdego wejścia",
     titleLines: ["Jeden system.", "Każde wejście."],
-    subtitle: "WIFIGATE sprawdza się w wielu różnych miejscach i zastosowaniach",
+    subtitle: "WIFIGATE sprawdza się w wielu różnych miejscach i zastosowaniach.",
     imageAlt: "Aplikacja WIFIGATE w telefonie: brama domu, miejsce pracy i ograniczony czasowo dostęp dla gościa",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Pierwsze kroki",
       "Łączenie przez kod QR",
-      "Przeglądanie rejestru wejść",
+      "Przeglądanie historii wejść",
       "Otwieranie wejścia",
       "Programowanie pilota RF",
       "Ustawianie trybów dostępu",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Czy WIFIGATE wymaga miesięcznego abonamentu?",
-        answer: "Nie. Płacisz jednorazowo za urządzenie WIFIGATE, bez miesięcznego abonamentu, okresowych odnowień ani stałych opłat za platformę. Jedynym wyjątkiem są plany WIFIGATE For Business, które wymagają abonamentu.",
+        answer: "Nie. Płacisz jednorazowo za sterownik WIFIGATE, bez miesięcznego abonamentu, okresowych odnowień ani stałych opłat za platformę. Jedynym wyjątkiem są plany WIFIGATE For Business, które wymagają abonamentu.",
       },
       {
         question: "Czy WIFIGATE umożliwia tymczasowy dostęp dla gości?",

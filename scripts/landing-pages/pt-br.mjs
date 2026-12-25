@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Também para as festas judaicas, com antecedência",
-        "text": "As festas judaicas começam ao anoitecer, assim como o Shabat. Por isso, elas são programadas com eventos avulsos, que acontecem uma só vez, com até 90 dias de antecedência: na véspera, até a meia-noite, e no dia da festa, da meia-noite até o término. É assim que Rosh Hashaná, Yom Kipur, Sucot, Simchat Torá, Pessach e Shavuot entram na programação, e cada um desses eventos se apaga sozinho depois que a data passa."
+        "text": "As festas judaicas começam ao anoitecer, assim como o Shabat. Por isso, elas são programadas com eventos avulsos, que acontecem uma só vez, com até 90 dias de antecedência: na véspera, até a meia-noite, e no dia da festa, da meia-noite até depois do término. É assim que Rosh Hashaná, Yom Kipur, Sucot, Simchat Torá, Pessach e Shavuot entram na programação, e cada um desses eventos se apaga sozinho depois que a data passa."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Também dá para programar o portão para as festas judaicas?",
-        "answer": "Sim. As festas judaicas começam ao anoitecer, assim como o Shabat. Por isso, adicione um evento avulso na véspera, até a meia-noite, e outro no dia da festa, a partir da meia-noite, com até 90 dias de antecedência. Cada um desses eventos só funciona na própria data, e os dois se encontram à meia-noite, então o portão fica aberto sem interrupção. Uma festa que cai logo antes ou logo depois do Shabat é programada da mesma forma, um dia de cada vez. Um evento avulso não pode se sobrepor ao evento semanal do mesmo dia, então ele só cobre os horários que o evento semanal não cobre."
+        "answer": "Sim. As festas judaicas começam ao anoitecer, assim como o Shabat. Por isso, adicione um evento avulso na véspera, até a meia-noite, e outro no dia da festa, a partir da meia-noite, com até 90 dias de antecedência. Cada um desses eventos só funciona na própria data, e os dois se encontram à meia-noite, então o portão fica aberto sem interrupção. Uma festa de dois dias, como Rosh Hashaná, ou uma festa que cai logo antes ou logo depois do Shabat é programada da mesma forma, um dia de cada vez. Um evento avulso não pode se sobrepor ao evento semanal do mesmo dia, então ele só cobre os horários que o evento semanal não cobre."
       },
       {
         "question": "O portão se ajusta sozinho ao horário de entrada do Shabat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Dá para instalar no portão ou na cancela que eu já tenho?",
-        "answer": "O WIFIGATE se conecta à central que o portão ou a cancela já tem, então não é preciso um temporizador separado no quadro de luz, e fora dos eventos o portão continua funcionando com os controles e o botão. Para verificar a compatibilidade com a sua central, mande para a gente os dados do portão pelo WhatsApp."
+        "answer": "Sim. O WIFIGATE se conecta à central que o portão ou a cancela já tem, então não é preciso um temporizador separado no quadro de luz, e fora dos eventos o portão continua funcionando com os controles e o botão. Para verificar a compatibilidade com a sua central, mande para a gente os dados do portão pelo WhatsApp."
       },
       {
         "question": "É preciso ter chip SIM, roteador ou internet no portão?",

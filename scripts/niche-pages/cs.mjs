@@ -1,6 +1,6 @@
-// scripts/niche-pages/cs.mjs
-// Czech: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/cs.mjs
+// Czech: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Chytré řízení přístupu: brány, dveře a parkoviště",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Odkaz nekoluje dál.",
-          "text": "U soukromé pozvánky je oprávnění ke vstupu šifrované a určené jen pro telefon pozvaného hosta, ne pro každého, ke komu se dostane kód.",
+          "title": "Oprávnění se nedá předat dál.",
+          "text": "U soukromé pozvánky je oprávnění ke vstupu šifrované a určené jen pro telefon pozvaného hosta, ne pro každého, ke komu se dostane odkaz.",
           "tags": [
             "Šifrované",
             "Osobní"
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Pro každou firmu s elektrickou roletou.",
-          "text": "Všude, kde chcete méně klíčů a méně ovladačů, které putují z ruky do ruky. Vhodné pouze pro jednofázové rolety.",
+          "text": "Všude, kde chcete méně klíčů a méně ovladačů, které putují z ruky do ruky. WIFIGATE je vhodný pouze pro rolety s jednofázovým motorem.",
           "tags": [
             "Obchody",
             "Sklady",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Uvidím, kdo a kdy roletu otevřel?",
-          "answer": "Ano. V historii aktivit vidíte, kdo a kdy roletu ovládal."
+          "answer": "Ano. Když je historie vstupů zapnutá, vidíte v ní, kdo a kdy roletu ovládal."
         },
         {
           "question": "Musím vyměnit roletu nebo motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Za zařízení zaplatíte jednou, bez měsíčního předplatného a bez opakovaných plateb."
         }
       ],
-      "paragraph": "Elektrické brány a parkovací závory slouží obyvatelům, zaměstnancům, hostům i dodavatelům, jenže spravovat ovladače a kódy a vyřizovat telefonáty s prosbou o otevření brány začne být rychle na obtíž. S WIFIGATE otevíráte bránu telefonem, sdílíte trvalý nebo dočasný přístup, stálým uživatelům zapnete automatické otevírání a podle potřeby nastavíte naplánované události. Systém je navržený pro bezpečný, šifrovaný a soukromý provoz bez měsíčního předplatného a trvalého příkazu. Vedle ovládání z aplikace můžete dál používat i stávající ovladače.",
+      "paragraph": "Elektrické brány a parkovací závory slouží obyvatelům, zaměstnancům, hostům i dodavatelům, jenže spravovat ovladače a kódy a vyřizovat telefonáty s prosbou o otevření brány začne být rychle na obtíž. S WIFIGATE otevíráte bránu telefonem, sdílíte trvalý nebo dočasný přístup, stálým uživatelům zapnete automatické otevírání a podle potřeby nastavíte naplánované události. Systém je navržený pro bezpečný, šifrovaný a soukromý provoz bez měsíčního předplatného a trvalého příkazu. Vedle ovládání z aplikace můžete dál používat i stávající ovladače, které jsou se systémem kompatibilní.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Historie otevření",
+            "heading": "Historie vstupů",
             "status": "Dnes",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Historie otevření. Kontrola a přehled.",
+          "title": "Historie vstupů. Kontrola a přehled.",
           "text": "V historii posledních vstupů vidíte, kdo a kdy otevřel bránu.",
           "tags": [
             "Historie k dispozici",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Potřebuje brána připojení k WiFi nebo SIM kartu?",
-          "answer": "Ne*. Otevírání telefonem u brány funguje přes Bluetooth a nezávisí na internetu.",
+          "answer": "Ne*. Otevírání telefonem u brány funguje přes Bluetooth a nevyžaduje internet ani SIM kartu.",
           "note": "* Pro vzdálenou správu z ovládacího panelu WIFIGATE Manager připojte řídicí jednotku k WiFi. I pak funguje otevírání telefonem u brány dál přes Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Uvidím, kdo a kdy otevřel bránu?",
           "answer": "Ano*. Když je historie vstupů zapnutá, vidíte v aplikaci, kdo a kdy otevřel bránu.",
-          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k WiFi můžete odkudkoli prohlížet historii a spravovat oprávnění v ovládacím panelu na webu."
+          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k WiFi můžete odkudkoli prohlížet historii a spravovat oprávnění v ovládacím panelu v prohlížeči."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Domovní telefon už mám. Musím ho odstranit?",
-          "answer": "WIFIGATE lze po ověření kompatibility připojit ke stávajícímu domovnímu telefonu. Doporučujeme si ho nechat, abyste dál slyšeli zvonění a mohli mluvit s návštěvami. Vstup otevřete klepnutím v telefonu a u kompatibilních vstupů můžete zapnout Auto Open, aby se při příjezdu domů otevřely automaticky."
+          "answer": "Ne. WIFIGATE lze po ověření kompatibility připojit ke stávajícímu domovnímu telefonu. Doporučujeme si ho nechat, abyste dál slyšeli zvonění a mohli mluvit s návštěvami. Vstup otevřete klepnutím v telefonu a u kompatibilních vstupů můžete zapnout Auto Open, aby se při příjezdu domů otevřely automaticky."
         },
         {
           "question": "Co host v odkazu s pozvánkou dostane?",
@@ -841,7 +841,7 @@ export default {
             "Z aplikace",
             "Z ovládacího panelu WIFIGATE Manager*"
           ],
-          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k WiFi můžete odkudkoli spravovat oprávnění a prohlížet historii vstupů v ovládacím panelu na webu."
+          "note": "* S WIFIGATE Manager a řídicí jednotkou připojenou k WiFi můžete odkudkoli spravovat oprávnění a prohlížet historii vstupů v ovládacím panelu v prohlížeči."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Jak dlouho platí pozvánka pro hosta?",
-          "answer": "Rychlá pozvánka pro kurýra platí 15 minut až 24 hodin podle vaší volby a pak sama vyprší."
+          "answer": "U běžné pozvánky určíte, kdy začne platit a kdy skončí. Rychlá pozvánka, například pro kurýra, platí 15 minut až 24 hodin podle vaší volby. V obou případech pak pozvánka sama vyprší."
         },
         {
           "question": "Vidí výbor SVJ, kdo má přístup?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Dá se zjistit, kdo do domu vstoupil?",
-          "answer": "Ano. V historii vstupů výbor SVJ nebo správcovská firma vidí, kdo a kdy otevřel."
+          "answer": "Ano. Když je historie vstupů zapnutá, výbor SVJ nebo správcovská firma vidí, kdo a kdy otevřel."
         },
         {
           "question": "Můžeme si nechat stávající domovní telefon?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Záznam vstupů pro provoz a kontrolu",
-          "text": "Každé otevření se zaznamená se jménem uživatele, datem a časem. Kdykoli si tak ověříte, kdo vstoupil na patro, do skladu nebo na parkoviště."
+          "title": "Historie vstupů pro provoz a kontrolu",
+          "text": "Když je ukládání historie zapnuté, každé otevření se zaznamená se jménem uživatele, datem a časem. Kdykoli si tak ověříte, kdo vstoupil na patro, do skladu nebo na parkoviště."
         }
       ],
       "paragraph": "Kancelářské budovy potřebují pohodlný vstup pro zaměstnance, návštěvy, dodavatele i provozní týmy, aniž by to zatěžovalo recepci a někdo musel ručně spravovat klíče a karty. S WIFIGATE dáte zaměstnancům trvalá oprávnění a návštěvám dočasná, přístup ovládáte z telefonu a vstupy spravujete způsobem, který se hodí k modernímu, čistému a dobře organizovanému firemnímu prostředí.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Vede se o vstupech záznam?",
-          "answer": "Ano. Každé otevření se zaznamená se jménem uživatele, datem a časem, takže si pro potřeby kontroly a provozu můžete kdykoli ověřit, kdo a kdy vstoupil."
+          "answer": "Ano, pokud je zapnuté ukládání historie (výchozí nastavení). Každé otevření se zaznamená se jménem uživatele, datem a časem, takže si pro potřeby kontroly a provozu můžete kdykoli ověřit, kdo a kdy vstoupil."
         },
         {
           "question": "Je přístup z telefonu bezpečnější než karta nebo kód?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Jaký je rozdíl mezi magnetickým zámkem a elektrickým otvíračem v zárubni?",
-          "answer": "Magnetický zámek drží dveře zavřené magnetickou silou. Elektrický otvírač, označovaný také jako Electric Strike, uvolní západku v zárubni, takže střelka zámku může vyklouznout a dveře se otevřou."
+          "answer": "Magnetický zámek drží dveře zavřené magnetickou silou. Elektrický otvírač, označovaný také jako Electric Strike, je namontovaný v zárubni a uvolňuje střelku zámku, aby se dveře mohly otevřít."
         },
         {
           "question": "Kolik zaměstnanců lze přidat do řídicí jednotky vchodových dveří?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Ano. U soukromé pozvánky je oprávnění ke vstupu určené pro telefonní číslo pozvané osoby."
         },
         {
-          "question": "Lze ukládat historii otevření firemních dveří?",
-          "answer": "Ano. O tom, zda bude ukládání historie otevření zapnuté, nebo vypnuté, rozhoduje správce systému."
+          "question": "Lze ukládat historii vstupů u firemních dveří?",
+          "answer": "Ano. O tom, zda bude ukládání historie vstupů zapnuté, nebo vypnuté, rozhoduje správce systému."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Víte, kdo a kdy přišel",
-          "text": "Když se provoz během dne mění, v záznamu vstupů vidíte, kdo a kdy otevřel."
+          "text": "Provoz se během dne mění a historie vstupů ukazuje, kdo a kdy otevřel."
         }
       ],
       "paragraph": "Sportovní areály, padelové a tenisové kurty, posilovny i tréninková centra potřebují spravovat přístup členů, trenérů, personálu a hostů. S WIFIGATE dáte dočasný nebo trvalý přístup z telefonu, méně se spoléháte na klíč nebo sdílený kód a uživatelům zpříjemníte vstup, zvlášť v areálech, kde se provoz během dne mění.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Pozvánky pro hosty",
             "Oprávnění",
-            "Naplánované události"
+            "Pokyny k příjezdu"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Každé otevření se uloží se jménem uživatele a časem, takže odpověď na jakýkoli dotaz k návštěvě najdete v historii vstupů."
         }
       ],
-      "paragraph": "Skladovací prostory a místnosti se skříňkami obvykle spoléhají na sdílené kódy, klávesnice a fyzické klíče, které se kopírují, putují z ruky do ruky a jen zřídka se mění. WIFIGATE přesouvá přístup do telefonu: každý nájemce má osobní oprávnění k bráně areálu, ke vchodu do budovy a tam, kde je nainstalovaný elektrický zámek, i ke skladovacímu boxu nebo skříňce. Když pronájem skončí, oprávnění v aplikaci odeberete. Telefon komunikuje přímo se zařízením na místě, bez SIM karty a připojení k internetu u dveří a při běžném používání i bez měsíčního předplatného.",
+      "paragraph": "Skladovací prostory a místnosti se skříňkami obvykle spoléhají na sdílené kódy, kódové klávesnice a fyzické klíče, které se kopírují, putují z ruky do ruky a jen zřídka se mění. WIFIGATE přesouvá přístup do telefonu: každý nájemce má osobní oprávnění k bráně areálu, ke vchodu do budovy a tam, kde je nainstalovaný elektrický zámek, i ke skladovacímu boxu nebo skříňce. Když pronájem skončí, oprávnění v aplikaci odeberete. Telefon komunikuje přímo se zařízením na místě, bez SIM karty a připojení k internetu u dveří a při běžném používání i bez měsíčního předplatného.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Jak zjistím, kdo a kdy do skladovacího boxu vstoupil?",
-          "answer": "Z historie vstupů v aplikaci. Každé otevření se uloží se jménem uživatele a časem, včetně odmítnutých pokusů, a správci systému mohou exportovat posledních 1 000 záznamů do souboru CSV, který se otevře v Excelu. Ukládání historie je ve výchozím nastavení zapnuté a správce ho může vypnout podle pravidel daného místa."
+          "answer": "Z historie vstupů v aplikaci. Každé otevření se uloží se jménem uživatele a časem. Ukládají se i odmítnuté pokusy a správci systému mohou exportovat posledních 1 000 záznamů do souboru CSV, který se otevře v Excelu. Ukládání historie je ve výchozím nastavení zapnuté a správce ho může vypnout podle pravidel daného místa."
         },
         {
           "question": "Vyžaduje chytré řízení přístupu ke skladovacím boxům měsíční předplatné?",

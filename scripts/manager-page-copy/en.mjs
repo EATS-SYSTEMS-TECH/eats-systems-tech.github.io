@@ -71,7 +71,7 @@ export default {
     },
     "hierarchy": {
       "eyebrow": "An example of organizations and systems",
-      "subtitle": "Here's what the account of a property management company with buildings and parking barriers in two cities could look like:\nEach city is an organization with its own admins.",
+      "subtitle": "Here's what the account of a property management company with buildings and parking barriers in two cities could look like.\nEach city is an organization with its own admins.",
       "account": { "name": "Your account", "product": "WIFIGATE Manager", "count": "17 systems" },
       "branches": [
         { "kind": "organization", "name": "City 1", "tag": "Organization", "admins": "City 1 admins", "count": "12 systems", "systems": "bbbgbbbgbbbg" },
@@ -120,7 +120,7 @@ export default {
       "b2t": "Resident moved out? Remove their access",
       "b2x": "Add and remove residents, suppliers, and service providers in seconds, without changing the code for the whole building.",
       "b3t": "Know who came in and when",
-      "b3x": "A full access history for each building, useful for looking into complaints and incidents.",
+      "b3x": "An access history for each building, useful for looking into complaints and incidents.",
       "b4t": "The residents' association manages, and you stay in control",
       "b4x": "You can appoint separate admins for each building, such as the residents' association. They see only their own building, not the billing details.",
       "b5t": "Works even without internet",
@@ -155,7 +155,7 @@ export default {
       "q7": "What does the residents' association see?",
       "a7": "Organization admins manage only their own organization's systems.\n\nThey don't see other organizations, your private systems, or the billing details.",
       "q8": "What happens when there's no internet at the entrance?",
-      "a8": "Opening from your phone near the entrance works over Bluetooth and doesn't depend on the internet, the service, or the subscription.",
+      "a8": "Opening from your phone near the entrance works over Bluetooth and doesn't depend on the internet, the cloud service, or the subscription.",
       "q9": "Are commands secure?",
       "a9": "Data and commands travel over encrypted connections between the dashboard, our servers, and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
       "q10": "How is the monthly charge calculated?",

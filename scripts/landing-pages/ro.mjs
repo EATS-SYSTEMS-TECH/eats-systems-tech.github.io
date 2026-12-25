@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Și pentru sărbători, din timp",
-        "text": "Sărbătorile încep seara, ca și Șabatul, așa că adăugați din timp evenimente unice pentru ele, cu până la 90 de zile înainte: în ajun, până la miezul nopții, iar în ziua sărbătorii, de la miezul nopții până la ieșirea ei. Așa intră în program Roș Hașana, Iom Kipur, Sucot, Simhat Tora, Pesah și Șavuot, iar fiecare astfel de eveniment se șterge singur după ce data a trecut."
+        "text": "Sărbătorile încep seara, ca și Șabatul, așa că adăugați din timp evenimente unice pentru ele, cu până la 90 de zile înainte: în ajun, până la miezul nopții, iar în ziua sărbătorii, de la miezul nopții până după ieșirea ei. Așa intră în program Roș Hașana, Iom Kipur, Sucot, Simhat Tora, Pesah și Șavuot, iar fiecare astfel de eveniment se șterge singur după ce data a trecut."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Poarta poate fi setată și pentru sărbători?",
-        "answer": "Da. Sărbătorile încep seara, ca și Șabatul, așa că adăugați, cu până la 90 de zile înainte, un eveniment unic în ajun, până la miezul nopții, și un eveniment unic în ziua sărbătorii, de la miezul nopții. Fiecare astfel de eveniment rulează doar la data lui, iar cele două se unesc la miezul nopții, astfel încât poarta rămâne deschisă fără întrerupere. Pentru o sărbătoare lipită de Șabat, programul se face la fel, zi după zi. Un eveniment unic nu se poate suprapune cu evenimentul săptămânal din aceeași zi, așa că acoperă doar orele pe care evenimentul săptămânal nu le acoperă."
+        "answer": "Da. Sărbătorile încep seara, ca și Șabatul, așa că adăugați, cu până la 90 de zile înainte, un eveniment unic în ajun, până la miezul nopții, și un eveniment unic în ziua sărbătorii, de la miezul nopții. Fiecare astfel de eveniment rulează doar la data lui, iar cele două se unesc la miezul nopții, astfel încât poarta rămâne deschisă fără întrerupere. Pentru o sărbătoare de două zile, cum este Roș Hașana, sau pentru una lipită de Șabat, programul se face la fel, zi după zi. Un eveniment unic nu se poate suprapune cu evenimentul săptămânal din aceeași zi, așa că acoperă doar orele pe care evenimentul săptămânal nu le acoperă."
       },
       {
         "question": "Poarta se adaptează singură la ora de intrare a Șabatului?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Se poate instala la poarta sau la bariera existentă?",
-        "answer": "WIFIGATE se conectează la unitatea de comandă existentă a porții sau a barierei, așa că nu aveți nevoie de un ceas programator separat în tabloul electric, iar în afara evenimentelor poarta funcționează în continuare cu telecomenzile și cu butonul. Pentru a verifica compatibilitatea cu unitatea dumneavoastră de comandă, trimiteți-ne pe WhatsApp detaliile porții."
+        "answer": "Da. WIFIGATE se conectează la unitatea de comandă existentă a porții sau a barierei, așa că nu aveți nevoie de un ceas programator separat în tabloul electric, iar în afara evenimentelor poarta funcționează în continuare cu telecomenzile și cu butonul. Pentru a verifica compatibilitatea cu unitatea dumneavoastră de comandă, trimiteți-ne pe WhatsApp detaliile porții."
       },
       {
         "question": "Este nevoie de SIM, router sau internet la poartă?",

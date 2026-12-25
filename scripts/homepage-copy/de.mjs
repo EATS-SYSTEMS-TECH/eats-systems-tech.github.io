@@ -61,11 +61,11 @@ const copy = {
       },
       {
         title: "Sicherheit & Datenschutz",
-        text: "Die Kommunikation mit dem Gerät und die gespeicherten Daten sind verschlüsselt. So bleiben der Zutritt zu Ihrer Immobilie und alle Informationen darüber privat.",
+        text: "Die Kommunikation mit dem Controller und die gespeicherten Daten sind verschlüsselt. So bleiben der Zutritt zu Ihrer Immobilie und alle Informationen darüber privat.",
       },
       {
         title: "Keine Abogebühren",
-        text: "Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren.",
+        text: "Sie zahlen einmalig für den WIFIGATE-Controller, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren.",
       },
     ],
     subscriptionNote: "* Ausgenommen sind die Tarife von WIFIGATE For Business.",
@@ -136,7 +136,7 @@ const copy = {
       },
       {
         question: "Erfordert WIFIGATE ein monatliches Abonnement?",
-        answer: "Nein. Sie zahlen einmalig für das WIFIGATE-Gerät, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren. Einzige Ausnahme sind die Tarife von WIFIGATE For Business, die ein Abonnement erfordern.",
+        answer: "Nein. Sie zahlen einmalig für den WIFIGATE-Controller, ohne Monatsabo, ohne regelmäßige Verlängerungen und ohne laufende Plattformgebühren. Einzige Ausnahme sind die Tarife von WIFIGATE For Business, die ein Abonnement erfordern.",
       },
       {
         question: "Lässt sich mit WIFIGATE ein zeitlich begrenzter Gastzugang einrichten?",

@@ -101,7 +101,7 @@
       "generic": {
         "tag": "Para uso general",
         "summary": "Todas las funciones de WIFIGATE en un solo controlador.",
-        "exception": "Excepto las funciones exclusivas de WIFIGATE Sensitive Area.",
+        "exception": "Excepto las funciones exclusivas de WIFIGATE Sensitive area.",
         "audience": "Gestiona el acceso a entradas compatibles desde la aplicación WIFIGATE, con la opción de añadir una suscripción.",
         "localOpening": true,
         "benefits": [
@@ -149,7 +149,7 @@
       "rfTitle": "Compatibilidad con control remoto",
       "rfIntro": "Además de la aplicación, puedes añadir controles remotos RF.",
       "rfNone": "Sin compatibilidad con control remoto",
-      "rfNoneText": "El sistema se abre desde la aplicación WIFIGATE.",
+      "rfNoneText": "La entrada se abre desde la aplicación WIFIGATE.",
       "rfWith": "Compatible con control remoto de 433.92MHz",
       "rfWithText": "Permite programar controles remotos RF digitales.",
       "rfDetails": "Sobre la programación de controles remotos",
@@ -298,7 +298,7 @@
         "Gestión de permisos para residentes y equipos de mantenimiento",
         "Controladores agrupados por organización",
         "Seguimiento de los eventos de acceso",
-        "Gestión de eventos y automatizaciones"
+        "Gestión de eventos programados y automatizaciones"
       ],
       "catalogTitle": "Tienda WIFIGATE | Controladores de acceso inteligentes",
       "catalogDescription": "Descubre 17 modelos WIFIGATE para casas particulares, edificios residenciales de tres tamaños, instalaciones de alta seguridad, oficinas, alojamientos turísticos, uso general y cortinas metálicas de negocios. Los modelos disponibles se pueden pedir por WhatsApp.",
@@ -437,7 +437,7 @@
       "generic": {
         "tag": "Pour un usage général",
         "summary": "Toutes les fonctions de WIFIGATE dans un seul contrôleur.",
-        "exception": "À l’exception des fonctions propres à WIFIGATE Sensitive Area.",
+        "exception": "À l’exception des fonctions propres à WIFIGATE Sensitive area.",
         "audience": "Gérez l’accès aux entrées compatibles dans l’application WIFIGATE, avec la possibilité d’ajouter un abonnement.",
         "localOpening": true,
         "benefits": [
@@ -485,7 +485,7 @@
       "rfTitle": "Prise en charge des télécommandes",
       "rfIntro": "Vous pouvez ajouter des télécommandes RF en complément de l’application.",
       "rfNone": "Sans prise en charge des télécommandes",
-      "rfNoneText": "Le système s’ouvre depuis l’application WIFIGATE.",
+      "rfNoneText": "L’entrée s’ouvre depuis l’application WIFIGATE.",
       "rfWith": "Avec prise en charge des télécommandes 433.92MHz",
       "rfWithText": "Apprentissage des télécommandes RF numériques.",
       "rfDetails": "À propos de l’apprentissage des télécommandes",
@@ -634,7 +634,7 @@
         "Gestion des autorisations des résidents et des équipes de maintenance",
         "Contrôleurs regroupés par organisation",
         "Suivi des événements d’accès",
-        "Gestion des événements et des automatisations"
+        "Gestion des événements programmés et des automatisations"
       ],
       "catalogTitle": "Boutique WIFIGATE | Contrôleurs d’accès intelligents",
       "catalogDescription": "Découvrez 17 modèles WIFIGATE pour maisons individuelles, immeubles d’habitation (trois tailles), sites à haute sécurité, bureaux, hébergements, usage général et rideaux métalliques de commerces. Les modèles disponibles se commandent sur WhatsApp.",
@@ -970,7 +970,7 @@
         "Berechtigungen für Bewohner und Wartungsteams verwalten",
         "Controller nach Organisationen gruppieren",
         "Zutrittsereignisse nachverfolgen",
-        "Ereignisse und Automatisierungen verwalten"
+        "Geplante Ereignisse und Automatisierungen verwalten"
       ],
       "catalogTitle": "WIFIGATE-Shop | Smarte Zutrittscontroller",
       "catalogDescription": "Entdecken Sie 17 WIFIGATE-Modelle für Privathäuser, Wohngebäude in drei Größen, Standorte mit hohen Sicherheitsanforderungen, Büros, Gästeunterkünfte, den allgemeinen Einsatz und Rolltore im Gewerbe. Verfügbare Modelle können Sie per WhatsApp bestellen.",
@@ -1109,7 +1109,7 @@
       "generic": {
         "tag": "Voor algemeen gebruik",
         "summary": "Alle mogelijkheden van WIFIGATE in één controller.",
-        "exception": "Behalve de functies die uniek zijn voor WIFIGATE Sensitive Area.",
+        "exception": "Behalve de functies die uniek zijn voor WIFIGATE Sensitive area.",
         "audience": "Beheer de toegang tot compatibele ingangen in de WIFIGATE-app, met de mogelijkheid om een abonnement toe te voegen.",
         "localOpening": true,
         "benefits": [
@@ -1445,7 +1445,7 @@
       "generic": {
         "tag": "Per uso generale",
         "summary": "Tutte le funzioni di WIFIGATE in un unico controller.",
-        "exception": "Tranne le funzioni esclusive di WIFIGATE Sensitive Area.",
+        "exception": "Tranne le funzioni esclusive di WIFIGATE Sensitive area.",
         "audience": "Gestisci l’accesso agli ingressi compatibili dall’app WIFIGATE, con la possibilità di aggiungere un abbonamento.",
         "localOpening": true,
         "benefits": [
@@ -1493,7 +1493,7 @@
       "rfTitle": "Supporto per telecomandi",
       "rfIntro": "Oltre all’app, puoi aggiungere telecomandi RF.",
       "rfNone": "Senza supporto per telecomandi",
-      "rfNoneText": "Il sistema si apre dall’app WIFIGATE.",
+      "rfNoneText": "L’ingresso si apre dall’app WIFIGATE.",
       "rfWith": "Con supporto per telecomandi a 433.92MHz",
       "rfWithText": "Memorizzazione di telecomandi RF digitali.",
       "rfDetails": "Come si memorizzano i telecomandi",
@@ -1642,7 +1642,7 @@
         "Gestione delle autorizzazioni per residenti e squadre di manutenzione",
         "Controller raggruppati per organizzazione",
         "Monitoraggio degli eventi di accesso",
-        "Gestione di eventi e automazioni"
+        "Gestione di eventi programmati e automazioni"
       ],
       "catalogTitle": "Negozio WIFIGATE | Controller di accesso smart",
       "catalogDescription": "Scopri 17 modelli WIFIGATE per case private, condomini di tre dimensioni, siti ad alta sicurezza, uffici, ospitalità, uso generale e serrande commerciali. I modelli disponibili si ordinano su WhatsApp.",
@@ -1978,7 +1978,7 @@
         "Gestão de permissões para moradores e equipas de manutenção",
         "Controladores agrupados por organização",
         "Acompanhamento dos eventos de acesso",
-        "Gestão de eventos e automatizações"
+        "Gestão de eventos agendados e automatizações"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores de acesso inteligentes",
       "catalogDescription": "Descubra 17 modelos WIFIGATE para moradias, prédios de habitação em três tamanhos, locais de alta segurança, escritórios, alojamento, uso geral e portas de enrolar de empresas. Encomende os modelos disponíveis pelo WhatsApp.",
@@ -2314,7 +2314,7 @@
         "Gestão de permissões para moradores e equipes de manutenção",
         "Controladores agrupados por organização",
         "Acompanhamento dos eventos de acesso",
-        "Gestão de eventos e automações"
+        "Gestão de eventos programados e automações"
       ],
       "catalogTitle": "Loja WIFIGATE | Controladores de acesso inteligentes",
       "catalogDescription": "Conheça 17 modelos WIFIGATE para casas, prédios residenciais de três tamanhos, locais de alta segurança, escritórios, hospedagem, uso geral e portas de enrolar comerciais. Os modelos disponíveis podem ser pedidos pelo WhatsApp.",
@@ -2453,7 +2453,7 @@
       "generic": {
         "tag": "Do zastosowań ogólnych",
         "summary": "Wszystkie możliwości WIFIGATE w jednym sterowniku.",
-        "exception": "Z wyjątkiem funkcji dostępnych tylko w WIFIGATE Sensitive Area.",
+        "exception": "Z wyjątkiem funkcji dostępnych tylko w WIFIGATE Sensitive area.",
         "audience": "Zarządzaj dostępem do kompatybilnych wejść w aplikacji WIFIGATE, z możliwością dodania abonamentu.",
         "localOpening": true,
         "benefits": [
@@ -2650,7 +2650,7 @@
         "Zarządzanie uprawnieniami mieszkańców i ekip technicznych",
         "Grupowanie sterowników według organizacji",
         "Śledzenie wejść",
-        "Zarządzanie zdarzeniami i automatyzacjami"
+        "Zarządzanie zaplanowanymi zdarzeniami i automatyzacjami"
       ],
       "catalogTitle": "Sklep WIFIGATE | Inteligentne sterowniki dostępu",
       "catalogDescription": "Poznaj 17 modeli WIFIGATE: do domów prywatnych, budynków mieszkalnych w trzech wielkościach, obiektów o wysokich wymaganiach bezpieczeństwa, biur, obiektów noclegowych, zastosowań ogólnych i rolet zewnętrznych w firmach. Dostępne modele zamówisz przez WhatsApp.",
@@ -2789,7 +2789,7 @@
       "generic": {
         "tag": "Til generell bruk",
         "summary": "Alle funksjonene i WIFIGATE, samlet i én kontroller.",
-        "exception": "Med unntak av funksjonene som bare finnes i WIFIGATE Sensitive Area.",
+        "exception": "Med unntak av funksjonene som bare finnes i WIFIGATE Sensitive area.",
         "audience": "Administrer tilgangen til kompatible innganger i WIFIGATE-appen, med mulighet for å legge til et abonnement.",
         "localOpening": true,
         "benefits": [
@@ -2986,7 +2986,7 @@
         "Administrer tilgang for beboere og vedlikeholdsteam",
         "Samle kontrollerne per organisasjon",
         "Følg med på adgangshendelser",
-        "Administrer hendelser og automatiseringer"
+        "Administrer planlagte hendelser og automatiseringer"
       ],
       "catalogTitle": "WIFIGATE-butikken | Smarte adgangskontrollere",
       "catalogDescription": "Utforsk 17 WIFIGATE-modeller for private hjem, boligbygg i tre størrelser, anlegg med høye sikkerhetskrav, kontorer, overnatting, generell bruk og rullegitter i bedrifter. Tilgjengelige modeller kan bestilles på WhatsApp.",
@@ -3125,7 +3125,7 @@
       "generic": {
         "tag": "Pro univerzální použití",
         "summary": "Všechny funkce WIFIGATE v jedné řídicí jednotce.",
-        "exception": "Kromě funkcí, které má pouze WIFIGATE Sensitive Area.",
+        "exception": "Kromě funkcí, které má pouze WIFIGATE Sensitive area.",
         "audience": "Přístup ke kompatibilním vstupům spravujete v aplikaci WIFIGATE, s možností přidat předplatné.",
         "localOpening": true,
         "benefits": [
@@ -3173,7 +3173,7 @@
       "rfTitle": "Podpora dálkových ovladačů",
       "rfIntro": "Kromě aplikace můžete používat i dálkové ovladače RF.",
       "rfNone": "Bez podpory ovladačů",
-      "rfNoneText": "Systém se otevírá z aplikace WIFIGATE.",
+      "rfNoneText": "Vstup se otevírá z aplikace WIFIGATE.",
       "rfWith": "S podporou ovladačů 433.92MHz",
       "rfWithText": "Lze spárovat digitální ovladače RF.",
       "rfDetails": "Jak se ovladače párují",
@@ -3322,7 +3322,7 @@
         "Správa oprávnění pro obyvatele a pracovníky údržby",
         "Řídicí jednotky přehledně podle organizací",
         "Sledování událostí u vstupů",
-        "Správa událostí a automatizací"
+        "Správa naplánovaných událostí a automatizací"
       ],
       "catalogTitle": "Obchod WIFIGATE | Chytré jednotky pro řízení přístupu",
       "catalogDescription": "Prohlédněte si 17 modelů WIFIGATE pro rodinné domy, bytové domy ve třech velikostech, objekty s vysokými nároky na zabezpečení, kanceláře, ubytování, univerzální použití a bezpečnostní rolety ve firmách. Dostupné modely objednáte přes WhatsApp.",
@@ -3461,7 +3461,7 @@
       "generic": {
         "tag": "Универсальное применение",
         "summary": "Все возможности WIFIGATE в одном контроллере.",
-        "exception": "Кроме возможностей, которые есть только в WIFIGATE Sensitive Area.",
+        "exception": "Кроме возможностей, которые есть только в WIFIGATE Sensitive area.",
         "audience": "В приложении WIFIGATE вы управляете доступом к совместимым входам. При желании можно подключить подписку.",
         "localOpening": true,
         "benefits": [
@@ -3509,7 +3509,7 @@
       "rfTitle": "Поддержка пульта",
       "rfIntro": "Кроме приложения, можно использовать и радиопульты.",
       "rfNone": "Без поддержки пульта",
-      "rfNoneText": "Система открывается из приложения WIFIGATE.",
+      "rfNoneText": "Вход открывается из приложения WIFIGATE.",
       "rfWith": "С поддержкой пульта 433.92MHz",
       "rfWithText": "Привязка цифровых радиопультов.",
       "rfDetails": "О привязке пультов",
@@ -3658,7 +3658,7 @@
         "Управление доступом жильцов и технического персонала",
         "Контроллеры сгруппированы по организациям",
         "Отслеживание событий доступа",
-        "Управление событиями и автоматизацией"
+        "Управление событиями по расписанию и автоматизацией"
       ],
       "catalogTitle": "Магазин WIFIGATE | Умные контроллеры доступа",
       "catalogDescription": "17 моделей WIFIGATE для частных домов, многоквартирных домов трёх размеров, объектов с высокими требованиями к безопасности, офисов, посуточной аренды, универсального применения и коммерческих рольставней. Модели в наличии можно заказать в WhatsApp.",
@@ -3797,7 +3797,7 @@
       "generic": {
         "tag": "Для загального використання",
         "summary": "Усі можливості WIFIGATE в одному контролері.",
-        "exception": "Окрім можливостей, які є лише у WIFIGATE Sensitive Area.",
+        "exception": "Окрім можливостей, які є лише у WIFIGATE Sensitive area.",
         "audience": "Керуйте доступом до сумісних входів у застосунку WIFIGATE. За бажання можна додати підписку.",
         "localOpening": true,
         "benefits": [
@@ -3994,7 +3994,7 @@
         "Керування доступом мешканців і технічного персоналу",
         "Контролери, згруповані за організаціями",
         "Відстеження подій доступу",
-        "Керування подіями та автоматизаціями"
+        "Керування подіями за розкладом та автоматизаціями"
       ],
       "catalogTitle": "Магазин WIFIGATE | Розумні контролери доступу",
       "catalogDescription": "17 моделей WIFIGATE: для приватних будинків, житлових будинків трьох розмірів, об’єктів із високими вимогами до безпеки, офісів, подобової оренди, загального використання та комерційних ролет. Доступні моделі можна замовити у WhatsApp.",
@@ -4133,7 +4133,7 @@
       "generic": {
         "tag": "Genel kullanım için",
         "summary": "WIFIGATE'in tüm özellikleri tek bir kontrol ünitesinde.",
-        "exception": "WIFIGATE Sensitive Area'ya özgü özellikler hariç.",
+        "exception": "WIFIGATE Sensitive area'ya özgü özellikler hariç.",
         "audience": "Uyumlu girişlerdeki yetkileri WIFIGATE uygulamasından yönetin, dilerseniz abonelik ekleyin.",
         "localOpening": true,
         "benefits": [
@@ -4469,7 +4469,7 @@
       "generic": {
         "tag": "للاستخدام العام",
         "summary": "كل إمكانات WIFIGATE في وحدة تحكم واحدة.",
-        "exception": "باستثناء الإمكانات الخاصة بطراز WIFIGATE Sensitive Area.",
+        "exception": "باستثناء الإمكانات الخاصة بطراز WIFIGATE Sensitive area.",
         "audience": "أدر الدخول عبر المداخل المتوافقة من تطبيق WIFIGATE، مع إمكانية إضافة اشتراك.",
         "localOpening": true,
         "benefits": [
@@ -4666,7 +4666,7 @@
         "إدارة صلاحيات السكان وفرق الصيانة",
         "تجميع وحدات التحكم حسب المؤسسة",
         "متابعة أحداث الدخول",
-        "إدارة الأحداث والأتمتة"
+        "إدارة الأحداث المجدولة والأتمتة"
       ],
       "catalogTitle": "متجر WIFIGATE | وحدات ذكية للتحكم في الدخول",
       "catalogDescription": "اكتشف 17 طرازًا من WIFIGATE للمنازل الخاصة، والمباني السكنية بثلاثة أحجام، والمواقع عالية المتطلبات الأمنية، والمكاتب، والضيافة، والاستخدام العام، وأبواب الرول في المنشآت التجارية. يمكنك طلب الطرازات المتوفرة عبر WhatsApp.",
@@ -4805,7 +4805,7 @@
       "generic": {
         "tag": "सामान्य इस्तेमाल के लिए",
         "summary": "WIFIGATE की सभी सुविधाएँ एक ही कंट्रोलर में।",
-        "exception": "WIFIGATE Sensitive Area की ख़ास सुविधाओं को छोड़कर।",
+        "exception": "WIFIGATE Sensitive area की ख़ास सुविधाओं को छोड़कर।",
         "audience": "WIFIGATE ऐप से कंपैटिबल प्रवेश द्वारों का एक्सेस मैनेज करें। चाहें तो सब्सक्रिप्शन भी जोड़ सकते हैं।",
         "localOpening": true,
         "benefits": [
@@ -4853,7 +4853,7 @@
       "rfTitle": "रिमोट सपोर्ट",
       "rfIntro": "ऐप के साथ-साथ RF रिमोट भी जोड़े जा सकते हैं।",
       "rfNone": "रिमोट सपोर्ट के बिना",
-      "rfNoneText": "सिस्टम WIFIGATE ऐप से खुलता है।",
+      "rfNoneText": "प्रवेश द्वार WIFIGATE ऐप से खुलता है।",
       "rfWith": "433.92MHz रिमोट सपोर्ट के साथ",
       "rfWithText": "डिजिटल RF रिमोट जोड़ने की सुविधा।",
       "rfDetails": "रिमोट जोड़ने के बारे में",
@@ -5002,7 +5002,7 @@
         "निवासियों और मेंटेनेंस टीमों की अनुमतियाँ मैनेज करें",
         "कंट्रोलर को संगठन के हिसाब से ग्रुप करें",
         "एंट्री इवेंट पर नज़र रखें",
-        "इवेंट और ऑटोमेशन मैनेज करें"
+        "शेड्यूल्ड इवेंट और ऑटोमेशन मैनेज करें"
       ],
       "catalogTitle": "WIFIGATE स्टोर | स्मार्ट एक्सेस कंट्रोलर",
       "catalogDescription": "WIFIGATE के 17 मॉडल देखें: निजी घर, तीन आकार की रिहायशी इमारतें, उच्च सुरक्षा वाली जगहें, ऑफ़िस, मेहमानों के ठहरने की जगहें, सामान्य इस्तेमाल और बिज़नेस के रोलर शटर। उपलब्ध मॉडल WhatsApp पर ऑर्डर किए जा सकते हैं।",
@@ -5141,7 +5141,7 @@
       "generic": {
         "tag": "সাধারণ ব্যবহারের জন্য",
         "summary": "একটি কন্ট্রোলারেই WIFIGATE-এর সব সুবিধা।",
-        "exception": "শুধু WIFIGATE Sensitive Area-এর নিজস্ব সুবিধাগুলো এর মধ্যে নেই।",
+        "exception": "শুধু WIFIGATE Sensitive area-এর নিজস্ব সুবিধাগুলো এর মধ্যে নেই।",
         "audience": "WIFIGATE অ্যাপ থেকেই সামঞ্জস্যপূর্ণ প্রবেশপথের অ্যাক্সেস পরিচালনা করুন। চাইলে সাবস্ক্রিপশনও যোগ করা যায়।",
         "localOpening": true,
         "benefits": [
@@ -5189,7 +5189,7 @@
       "rfTitle": "রিমোট সাপোর্ট",
       "rfIntro": "অ্যাপের পাশাপাশি RF রিমোটও যোগ করা যায়।",
       "rfNone": "রিমোট সাপোর্ট ছাড়া",
-      "rfNoneText": "সিস্টেমটি WIFIGATE অ্যাপ থেকে খোলা যায়।",
+      "rfNoneText": "প্রবেশপথ WIFIGATE অ্যাপ থেকে খোলা যায়।",
       "rfWith": "433.92MHz রিমোট সাপোর্টসহ",
       "rfWithText": "ডিজিটাল RF রিমোট যুক্ত করা যায়।",
       "rfDetails": "রিমোট যুক্ত করা সম্পর্কে",
@@ -5338,7 +5338,7 @@
         "বাসিন্দা ও রক্ষণাবেক্ষণ টিমের অনুমতি পরিচালনা",
         "সংস্থা অনুযায়ী কন্ট্রোলার গুছিয়ে রাখা",
         "প্রবেশের ইভেন্ট ট্র্যাক করা",
-        "ইভেন্ট ও অটোমেশন পরিচালনা"
+        "নির্ধারিত ইভেন্ট ও অটোমেশন পরিচালনা"
       ],
       "catalogTitle": "WIFIGATE-এর দোকান | স্মার্ট অ্যাক্সেস কন্ট্রোলার",
       "catalogDescription": "WIFIGATE-এর 17টি মডেল দেখুন: ব্যক্তিগত বাড়ি, তিন আকারের আবাসিক ভবন, উচ্চ নিরাপত্তার স্থাপনা, অফিস, অতিথি আবাসন, সাধারণ ব্যবহার ও ব্যবসাপ্রতিষ্ঠানের রোলার শাটারের জন্য। স্টকে থাকা মডেল WhatsApp-এ অর্ডার করা যায়।",
@@ -5477,7 +5477,7 @@
       "generic": {
         "tag": "सामान्य वापरासाठी",
         "summary": "WIFIGATE ची सर्व वैशिष्ट्ये एकाच कंट्रोलरमध्ये.",
-        "exception": "WIFIGATE Sensitive Area ची खास वैशिष्ट्ये वगळता.",
+        "exception": "WIFIGATE Sensitive area ची खास वैशिष्ट्ये वगळता.",
         "audience": "सुसंगत प्रवेशद्वारांचा ॲक्सेस WIFIGATE ॲपमधून व्यवस्थापित करा. हवे असल्यास सबस्क्रिप्शनही जोडता येते.",
         "localOpening": true,
         "benefits": [
@@ -5520,12 +5520,12 @@
       "managerWifi": "WIFIGATE Manager मधून दुरून नियंत्रण आणि व्यवस्थापन करण्यासाठी प्रणाली WiFi नेटवर्कशी जोडावी लागते.",
       "imageAlt": "WIFIGATE कंट्रोलरचे आवरण",
       "overviewAlt": "WIFIGATE कंट्रोलर आणि त्याच्या शेजारी फोनवर WIFIGATE ॲप",
-      "shutterAlt": "WIFIGATE Roller shutter चे भिंतीवर बसवायचे पॅनेल",
+      "shutterAlt": "WIFIGATE Roller shutter चे भिंतीवर बसवायचे वीज पॅनेल",
       "shutterMore": "इलेक्ट्रिक रोलर शटरसाठीच्या WIFIGATE बद्दल सर्व माहिती",
       "rfTitle": "RF रिमोट सपोर्ट",
       "rfIntro": "ॲपसोबत RF रिमोटही जोडता येतात.",
       "rfNone": "RF रिमोट सपोर्टशिवाय",
-      "rfNoneText": "प्रणाली WIFIGATE ॲपमधून उघडते.",
+      "rfNoneText": "प्रवेशद्वार WIFIGATE ॲपमधून उघडते.",
       "rfWith": "433.92MHz रिमोट सपोर्टसह",
       "rfWithText": "डिजिटल RF रिमोट जोडता येतात.",
       "rfDetails": "रिमोट जोडण्याविषयी",
@@ -5674,7 +5674,7 @@
         "रहिवाशांच्या आणि देखभाल टीमच्या परवानग्यांचे व्यवस्थापन",
         "संस्थेनुसार कंट्रोलरचे गट",
         "प्रवेशाच्या घटनांवर लक्ष",
-        "इव्हेंट आणि ऑटोमेशनचे व्यवस्थापन"
+        "नियोजित इव्हेंट आणि ऑटोमेशनचे व्यवस्थापन"
       ],
       "catalogTitle": "WIFIGATE शॉप | स्मार्ट ॲक्सेस कंट्रोलर",
       "catalogDescription": "WIFIGATE चे 17 मॉडेल पाहा: खासगी घरे, तीन आकारांच्या निवासी इमारती, उच्च सुरक्षेची ठिकाणे, ऑफिस, पाहुण्यांचा मुक्काम, सामान्य वापर आणि व्यवसायांच्या रोलर शटरसाठी. उपलब्ध मॉडेल WhatsApp वर ऑर्डर करा.",
@@ -6010,7 +6010,7 @@
         "నివాసితులకు, మెయింటెనెన్స్ టీమ్‌లకు అనుమతుల నిర్వహణ",
         "సంస్థల వారీగా కంట్రోలర్లన్నీ ఒకే చోట",
         "ప్రవేశ ఈవెంట్‌ల ట్రాకింగ్",
-        "ఈవెంట్‌లు, ఆటోమేషన్‌ల నిర్వహణ"
+        "షెడ్యూల్డ్ ఈవెంట్‌లు, ఆటోమేషన్‌ల నిర్వహణ"
       ],
       "catalogTitle": "WIFIGATE స్టోర్ | స్మార్ట్ యాక్సెస్ కంట్రోలర్లు",
       "catalogDescription": "సొంత ఇళ్లు, మూడు పరిమాణాల నివాస భవనాలు, అధిక భద్రత అవసరమైన ప్రదేశాలు, ఆఫీసులు, అతిథుల బస, సాధారణ వినియోగం, వ్యాపార స్థలాల రోలర్ షట్టర్ల కోసం 17 WIFIGATE మోడళ్లను చూడండి. అందుబాటులో ఉన్న మోడళ్లను WhatsAppలో ఆర్డర్ చేయవచ్చు.",
@@ -6149,7 +6149,7 @@
       "generic": {
         "tag": "通用型",
         "summary": "一台控制器集成 WIFIGATE 的全部功能。",
-        "exception": "不含 WIFIGATE Sensitive Area 的专属功能。",
+        "exception": "不含 WIFIGATE Sensitive area 的专属功能。",
         "audience": "在 WIFIGATE App 中管理兼容出入口的通行权限，并可选择添加订阅。",
         "localOpening": true,
         "benefits": [
@@ -6346,7 +6346,7 @@
         "管理住户和维护团队的权限",
         "按组织归类控制器",
         "跟踪通行事件",
-        "管理事件和自动化"
+        "管理定时事件和自动化"
       ],
       "catalogTitle": "WIFIGATE 商店 | 智能门禁控制器",
       "catalogDescription": "17 款 WIFIGATE 型号，适用于私人住宅、三种规模的住宅楼、高安全要求场所、办公室、短租住宿、通用场景和商用卷帘门。有货的型号可通过 WhatsApp 订购。",
@@ -6485,7 +6485,7 @@
       "generic": {
         "tag": "一般用途",
         "summary": "WIFIGATE 的所有功能，集於一台控制器。",
-        "exception": "不包含 WIFIGATE Sensitive Area 的專屬功能。",
+        "exception": "不包含 WIFIGATE Sensitive area 的專屬功能。",
         "audience": "在 WIFIGATE App 中管理相容出入口的通行權限，並可選擇加購訂閱。",
         "localOpening": true,
         "benefits": [
@@ -6821,7 +6821,7 @@
       "generic": {
         "tag": "汎用",
         "summary": "WIFIGATE の全機能を、ひとつのコントローラーに。",
-        "exception": "WIFIGATE Sensitive Area 専用の機能は対象外です。",
+        "exception": "WIFIGATE Sensitive area 専用の機能は対象外です。",
         "audience": "対応する出入口へのアクセスを WIFIGATE アプリで管理できます。サブスクリプションの追加も可能です。",
         "localOpening": true,
         "benefits": [
@@ -6869,7 +6869,7 @@
       "rfTitle": "リモコン対応",
       "rfIntro": "アプリに加えて、RF リモコンも追加できます。",
       "rfNone": "リモコン非対応",
-      "rfNoneText": "WIFIGATE アプリで開けるシステムです。",
+      "rfNoneText": "入口は WIFIGATE アプリで開けます。",
       "rfWith": "433.92MHz リモコン対応",
       "rfWithText": "デジタル RF リモコンを登録できます。",
       "rfDetails": "リモコンの登録について",
@@ -7354,7 +7354,7 @@
         "입주민과 유지보수팀의 권한 관리",
         "컨트롤러를 조직별로 모아 관리",
         "출입 이벤트 추적",
-        "이벤트 및 자동화 관리"
+        "예약 이벤트 및 자동화 관리"
       ],
       "catalogTitle": "WIFIGATE 스토어 | 스마트 출입 컨트롤러",
       "catalogDescription": "단독주택, 세 가지 규모의 공동주택, 고보안 시설, 사무실, 숙박 시설, 범용, 사업장 셔터용 WIFIGATE 17개 모델을 둘러보세요. 구매 가능한 모델은 WhatsApp으로 주문하세요.",
@@ -7493,7 +7493,7 @@
       "generic": {
         "tag": "Til generel brug",
         "summary": "Alle WIFIGATE-funktioner i én controller.",
-        "exception": "Bortset fra de funktioner, der kun findes i WIFIGATE Sensitive Area.",
+        "exception": "Bortset fra de funktioner, der kun findes i WIFIGATE Sensitive area.",
         "audience": "Administrer adgangen til kompatible indgange i WIFIGATE-appen, med mulighed for at tilføje et abonnement.",
         "localOpening": true,
         "benefits": [
@@ -7690,7 +7690,7 @@
         "Administrer adgang for beboere og driftspersonale",
         "Controllere samlet efter organisation",
         "Følg med i adgangshændelser",
-        "Administrer hændelser og automatiseringer"
+        "Administrer planlagte hændelser og automatiseringer"
       ],
       "catalogTitle": "WIFIGATE-butikken | Smarte controllere til adgangskontrol",
       "catalogDescription": "Se 17 WIFIGATE-modeller til privatboligen, boligejendomme i tre størrelser, steder med høje sikkerhedskrav, kontorer, ferieudlejning, generel brug og rulleporte i virksomheder. Modeller på lager kan bestilles via WhatsApp.",
@@ -7829,7 +7829,7 @@
       "generic": {
         "tag": "För allmänt bruk",
         "summary": "Alla funktioner i WIFIGATE i en och samma styrenhet.",
-        "exception": "Med undantag för de funktioner som bara finns i WIFIGATE Sensitive Area.",
+        "exception": "Med undantag för de funktioner som bara finns i WIFIGATE Sensitive area.",
         "audience": "Hantera åtkomsten till kompatibla ingångar i WIFIGATE-appen, med möjlighet att lägga till ett abonnemang.",
         "localOpening": true,
         "benefits": [
@@ -8026,7 +8026,7 @@
         "Hantera behörigheter för boende och underhållspersonal",
         "Samla styrenheterna per organisation",
         "Följ passerhändelser",
-        "Hantera händelser och automatiseringar"
+        "Hantera schemalagda händelser och automatiseringar"
       ],
       "catalogTitle": "WIFIGATE-butiken | Smarta styrenheter för passerkontroll",
       "catalogDescription": "Upptäck 17 WIFIGATE-modeller för villor, flerbostadshus i tre storlekar, anläggningar med höga säkerhetskrav, kontor, uthyrning till gäster, allmänt bruk och rulljalusier i företag. Tillgängliga modeller beställer du via WhatsApp.",
@@ -8222,7 +8222,7 @@
       "planNone": "Χωρίς συνδρομή",
       "planNoneText": "Εφάπαξ πληρωμή για τον ελεγκτή. Πλήρης έλεγχος από την εφαρμογή WIFIGATE στο κινητό.",
       "planManager": "Με WIFIGATE Manager",
-      "planManagerText": "Έλεγχος όλων των συστημάτων σας μέσω διαδικτύου, από οποιοδήποτε σημείο του κόσμου.",
+      "planManagerText": "Έλεγχος όλων των συστημάτων σας μέσα από το πρόγραμμα περιήγησης, από οποιοδήποτε σημείο του κόσμου.",
       "planHost": "Με WIFIGATE Host",
       "planHostText": "Αυτόματη διαχείριση της εισόδου των επισκεπτών για κάθε κράτηση.",
       "planDetails": "Λεπτομέρειες και τιμές προγράμματος",
@@ -8362,7 +8362,7 @@
         "Διαχείριση πρόσβασης για ενοίκους και συνεργεία συντήρησης",
         "Ομαδοποίηση των ελεγκτών ανά οργανισμό",
         "Παρακολούθηση των συμβάντων εισόδου",
-        "Διαχείριση συμβάντων και αυτοματισμών"
+        "Διαχείριση προγραμματισμένων συμβάντων και αυτοματισμών"
       ],
       "catalogTitle": "Κατάστημα WIFIGATE | Έξυπνοι ελεγκτές πρόσβασης",
       "catalogDescription": "Ανακαλύψτε 17 μοντέλα WIFIGATE για μονοκατοικίες, πολυκατοικίες σε τρία μεγέθη, χώρους υψηλής ασφαλείας, γραφεία, τουριστικά καταλύματα, γενική χρήση και ρολά επιχειρήσεων. Παραγγείλτε τα διαθέσιμα μοντέλα μέσω WhatsApp.",
@@ -8698,7 +8698,7 @@
         "Gestionarea permisiunilor pentru locatari și echipe de mentenanță",
         "Gruparea controlerelor pe organizații",
         "Urmărirea evenimentelor de acces",
-        "Gestionarea evenimentelor și a automatizărilor"
+        "Gestionarea evenimentelor programate și a automatizărilor"
       ],
       "catalogTitle": "Magazinul WIFIGATE | Controlere de acces inteligente",
       "catalogDescription": "Descoperiți 17 modele WIFIGATE pentru case, blocuri de trei mărimi, obiective cu securitate ridicată, birouri, cazare, uz general și rulouri în spații comerciale. Modelele disponibile se pot comanda pe WhatsApp.",
@@ -8885,7 +8885,7 @@
       "rfTitle": "Podrška za daljinski upravljač",
       "rfIntro": "Uz aplikaciju možete dodati i RF daljinske upravljače.",
       "rfNone": "Bez podrške za daljinski upravljač",
-      "rfNoneText": "Sustav se otvara iz aplikacije WIFIGATE.",
+      "rfNoneText": "Ulaz se otvara iz aplikacije WIFIGATE.",
       "rfWith": "S podrškom za daljinski upravljač na 433.92MHz",
       "rfWithText": "Uparivanje digitalnih RF daljinskih upravljača.",
       "rfDetails": "O uparivanju daljinskih upravljača",
@@ -9034,7 +9034,7 @@
         "Upravljanje dopuštenjima za stanare i timove za održavanje",
         "Kontroleri grupirani po organizacijama",
         "Praćenje događaja na ulazima",
-        "Upravljanje događajima i automatizacijama"
+        "Upravljanje zakazanim događajima i automatizacijama"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni kontroleri pristupa",
       "catalogDescription": "Otkrijte 17 modela WIFIGATE za privatne kuće, stambene zgrade u tri veličine, objekte s visokim sigurnosnim zahtjevima, urede, smještaj gostiju, opću namjenu i rolete u poslovnim prostorima. Dostupne modele možete naručiti putem WhatsAppa.",
@@ -9173,7 +9173,7 @@
       "generic": {
         "tag": "Yleiseen käyttöön",
         "summary": "Kaikki WIFIGATEn ominaisuudet yhdessä ohjaimessa.",
-        "exception": "Lukuun ottamatta ominaisuuksia, jotka ovat vain WIFIGATE Sensitive Area -malleissa.",
+        "exception": "Lukuun ottamatta ominaisuuksia, jotka ovat vain WIFIGATE Sensitive area -malleissa.",
         "audience": "Hallitse yhteensopivien sisäänkäyntien kulkuoikeuksia WIFIGATE-sovelluksella. Halutessasi voit lisätä kuukausitilauksen.",
         "localOpening": true,
         "benefits": [
@@ -9370,7 +9370,7 @@
         "Asukkaiden ja huoltotiimien kulkuoikeuksien hallinta",
         "Ohjaimet koottuna organisaatioittain",
         "Kulkutapahtumien seuranta",
-        "Tapahtumien ja automaatioiden hallinta"
+        "Ajastettujen tapahtumien ja automaatioiden hallinta"
       ],
       "catalogTitle": "WIFIGATE-kauppa | Älykkäät ohjaimet kulunhallintaan",
       "catalogDescription": "Katso 17 WIFIGATE-mallia omakotitaloihin, kolmen kokoisiin kerrostaloihin, korkean turvallisuustason kohteisiin, toimistoihin, majoitukseen, yleiseen käyttöön ja yritysten rullaoviin. Saatavilla olevat mallit voit tilata WhatsAppissa.",
@@ -9509,7 +9509,7 @@
       "generic": {
         "tag": "За обща употреба",
         "summary": "Всички възможности на WIFIGATE в един контролер.",
-        "exception": "С изключение на възможностите, които предлага само WIFIGATE Sensitive Area.",
+        "exception": "С изключение на възможностите, които предлага само WIFIGATE Sensitive area.",
         "audience": "Управлявате достъпа до съвместими входове в приложението WIFIGATE, а при желание добавяте и абонамент.",
         "localOpening": true,
         "benefits": [
@@ -9557,7 +9557,7 @@
       "rfTitle": "Поддръжка на дистанционни",
       "rfIntro": "Освен приложението можете да добавите и RF дистанционни.",
       "rfNone": "Без поддръжка на дистанционни",
-      "rfNoneText": "Системата се отваря от приложението WIFIGATE.",
+      "rfNoneText": "Входът се отваря от приложението WIFIGATE.",
       "rfWith": "С поддръжка на дистанционни 433.92MHz",
       "rfWithText": "Добавяне на дигитални RF дистанционни.",
       "rfDetails": "Как се добавят дистанционни",
@@ -9706,7 +9706,7 @@
         "Управление на достъпа на живущите и екипите по поддръжка",
         "Групиране на контролерите по организации",
         "Проследяване на събитията на входа",
-        "Управление на събития и автоматизации"
+        "Управление на събития по график и автоматизации"
       ],
       "catalogTitle": "Магазин WIFIGATE | Умни контролери за достъп",
       "catalogDescription": "Разгледайте 17 модела WIFIGATE за частни домове, жилищни сгради в три размера, обекти с високи изисквания за сигурност, офиси, настаняване на гости, обща употреба и ролетни врати в търговски обекти. Наличните модели можете да поръчате през WhatsApp.",
@@ -9845,7 +9845,7 @@
       "generic": {
         "tag": "За општу употребу",
         "summary": "Све могућности WIFIGATE-а у једном контролеру.",
-        "exception": "Осим могућности које има само WIFIGATE Sensitive Area.",
+        "exception": "Осим могућности које има само WIFIGATE Sensitive area.",
         "audience": "У апликацији WIFIGATE управљате приступом на компатибилним улазима, уз могућност да додате претплату.",
         "localOpening": true,
         "benefits": [
@@ -10042,7 +10042,7 @@
         "Управљање приступом за станаре и екипе за одржавање",
         "Контролери груписани по организацијама",
         "Праћење догађаја на улазима",
-        "Управљање догађајима и аутоматизацијама"
+        "Управљање заказаним догађајима и аутоматизацијама"
       ],
       "catalogTitle": "Продавница WIFIGATE | Паметни контролери приступа",
       "catalogDescription": "Откријте 17 модела WIFIGATE за приватне куће, стамбене зграде у три величине, објекте високе безбедности, канцеларије, смештај гостију, општу употребу и ролетне у пословним просторима. Доступне моделе можете да поручите преко WhatsApp-а.",
@@ -10181,7 +10181,7 @@
       "generic": {
         "tag": "Na všeobecné použitie",
         "summary": "Všetky funkcie WIFIGATE v jednej riadiacej jednotke.",
-        "exception": "Okrem funkcií, ktoré má iba WIFIGATE Sensitive Area.",
+        "exception": "Okrem funkcií, ktoré má iba WIFIGATE Sensitive area.",
         "audience": "V aplikácii WIFIGATE spravujete prístup ku kompatibilným vstupom, a ak chcete, pridáte si aj predplatné.",
         "localOpening": true,
         "benefits": [
@@ -10378,7 +10378,7 @@
         "Správa oprávnení pre obyvateľov a údržbárov",
         "Riadiace jednotky usporiadané podľa organizácií",
         "Prehľad o vstupoch",
-        "Správa udalostí a automatizácií"
+        "Správa plánovaných udalostí a automatizácií"
       ],
       "catalogTitle": "Obchod WIFIGATE | Inteligentné riadiace jednotky prístupu",
       "catalogDescription": "Spoznajte 17 modelov WIFIGATE pre rodinné domy, bytové domy v troch veľkostiach, objekty s vysokými nárokmi na bezpečnosť, kancelárie, ubytovanie, všeobecné použitie a bezpečnostné rolety vo firmách. Dostupné modely si môžete objednať cez WhatsApp.",
@@ -10565,7 +10565,7 @@
       "rfTitle": "Podpora za daljince",
       "rfIntro": "Poleg aplikacije lahko dodate tudi RF-daljince.",
       "rfNone": "Brez podpore za daljince",
-      "rfNoneText": "Sistem odpirate z aplikacijo WIFIGATE.",
+      "rfNoneText": "Vhod odpirate z aplikacijo WIFIGATE.",
       "rfWith": "S podporo za daljince 433.92MHz",
       "rfWithText": "Programiranje digitalnih RF-daljincev.",
       "rfDetails": "O programiranju daljincev",
@@ -10714,7 +10714,7 @@
         "Upravljanje dovoljenj za stanovalce in vzdrževalne ekipe",
         "Krmilniki, razvrščeni po organizacijah",
         "Spremljanje dogodkov na vhodih",
-        "Upravljanje dogodkov in avtomatizacij"
+        "Upravljanje načrtovanih dogodkov in avtomatizacij"
       ],
       "catalogTitle": "Trgovina WIFIGATE | Pametni krmilniki za nadzor dostopa",
       "catalogDescription": "Odkrijte 17 modelov WIFIGATE za zasebne hiše, stanovanjske stavbe v treh velikostih, strogo varovane objekte, pisarne, nastanitve, splošno uporabo in rolete v poslovnih prostorih. Razpoložljive modele lahko naročite prek WhatsAppa.",
@@ -10896,7 +10896,7 @@
       "managerWifi": "Untuk kontrol dan pengelolaan jarak jauh lewat WIFIGATE Manager, sistem harus terhubung ke jaringan WiFi.",
       "imageAlt": "Casing pengontrol WIFIGATE",
       "overviewAlt": "Pengontrol WIFIGATE di samping ponsel yang menampilkan aplikasi WIFIGATE",
-      "shutterAlt": "Panel tempel dinding WIFIGATE Roller shutter",
+      "shutterAlt": "Panel listrik tempel dinding WIFIGATE Roller shutter",
       "shutterMore": "Semua tentang WIFIGATE untuk rolling door listrik",
       "rfTitle": "Dukungan remote",
       "rfIntro": "Selain aplikasi, Anda juga bisa menambahkan remote RF.",
@@ -10912,7 +10912,7 @@
       "planManager": "Dengan WIFIGATE Manager",
       "planManagerText": "Kontrol semua sistem Anda lewat web, dari mana saja di dunia.",
       "planHost": "Dengan WIFIGATE Host",
-      "planHostText": "Pengelolaan akses tamu otomatis untuk setiap reservasi.",
+      "planHostText": "Pengelolaan otomatis akses tamu untuk setiap reservasi.",
       "planDetails": "Detail dan harga paket",
       "zoom": "Perbesar gambar",
       "zoomClose": "Tutup",
@@ -11022,7 +11022,7 @@
       "businessIntro": "Paket WIFIGATE For Business memberi Anda lebih banyak pilihan untuk mengontrol dan mengelola sistem WIFIGATE yang sudah terpasang. Paket bisa ditambahkan ke sistem yang ada.",
       "businessNote": "Model WIFIGATE Sensitive area (S, M, dan L) tidak mendukung WIFIGATE For Business.",
       "hostTag": "Otomatisasi akses tamu",
-      "hostDescription": "Pengelolaan akses tamu otomatis untuk setiap reservasi: izin mulai berlaku saat check-in dan berakhir saat check-out, tanpa kunci dan tanpa kode.",
+      "hostDescription": "Pengelolaan otomatis akses tamu untuk setiap reservasi: izin mulai berlaku saat check-in dan berakhir saat check-out, tanpa kunci dan tanpa kode.",
       "hostFeatures": [
         "Akses otomatis untuk setiap reservasi",
         "Akses berakhir otomatis saat check-out",
@@ -11189,7 +11189,7 @@
       "generic": {
         "tag": "สำหรับการใช้งานทั่วไป",
         "summary": "ครบทุกความสามารถของ WIFIGATE ในคอนโทรลเลอร์ตัวเดียว",
-        "exception": "ยกเว้นความสามารถเฉพาะของ WIFIGATE Sensitive Area",
+        "exception": "ยกเว้นความสามารถเฉพาะของ WIFIGATE Sensitive area",
         "audience": "ใช้แอป WIFIGATE จัดการสิทธิ์เข้าออกของทางเข้าที่รองรับ และเลือกเพิ่มแพ็กเกจแบบสมาชิกได้",
         "localOpening": true,
         "benefits": [
@@ -11525,7 +11525,7 @@
       "generic": {
         "tag": "Dành cho nhiều nhu cầu",
         "summary": "Mọi tính năng của WIFIGATE trong một bộ điều khiển.",
-        "exception": "Trừ các tính năng chỉ có ở WIFIGATE Sensitive Area.",
+        "exception": "Trừ các tính năng chỉ có ở WIFIGATE Sensitive area.",
         "audience": "Dùng ứng dụng WIFIGATE để quản lý việc ra vào tại các lối vào tương thích, có thể thêm gói thuê bao.",
         "localOpening": true,
         "benefits": [
@@ -11573,7 +11573,7 @@
       "rfTitle": "Hỗ trợ remote",
       "rfIntro": "Ngoài ứng dụng, bạn có thể dùng thêm remote RF.",
       "rfNone": "Không hỗ trợ remote",
-      "rfNoneText": "Hệ thống được mở bằng ứng dụng WIFIGATE.",
+      "rfNoneText": "Lối vào được mở bằng ứng dụng WIFIGATE.",
       "rfWith": "Có hỗ trợ remote 433.92MHz",
       "rfWithText": "Học lệnh từ remote RF kỹ thuật số.",
       "rfDetails": "Về tính năng học lệnh remote",
@@ -11722,7 +11722,7 @@
         "Quản lý quyền ra vào của cư dân và đội bảo trì",
         "Nhóm các bộ điều khiển theo tổ chức",
         "Theo dõi các lượt ra vào",
-        "Quản lý sự kiện và tác vụ tự động"
+        "Quản lý sự kiện theo lịch và tác vụ tự động"
       ],
       "catalogTitle": "Cửa hàng WIFIGATE | Bộ điều khiển ra vào thông minh",
       "catalogDescription": "Khám phá 17 mẫu WIFIGATE cho nhà riêng, chung cư ở ba quy mô, nơi yêu cầu an ninh cao, văn phòng, cơ sở lưu trú, nhiều nhu cầu khác và cửa cuốn của doanh nghiệp. Đặt mua mẫu còn hàng qua WhatsApp.",
@@ -11861,7 +11861,7 @@
       "generic": {
         "tag": "Untuk kegunaan umum",
         "summary": "Semua keupayaan WIFIGATE dalam satu unit kawalan.",
-        "exception": "Kecuali keupayaan khusus WIFIGATE Sensitive Area.",
+        "exception": "Kecuali keupayaan khusus WIFIGATE Sensitive area.",
         "audience": "Urus akses ke pintu masuk yang serasi dalam aplikasi WIFIGATE, dengan pilihan untuk menambah langganan.",
         "localOpening": true,
         "benefits": [
@@ -12058,7 +12058,7 @@
         "Urus kebenaran masuk untuk penghuni dan pasukan penyelenggaraan",
         "Kumpulkan unit kawalan mengikut organisasi",
         "Pantau aktiviti akses",
-        "Urus acara dan automasi"
+        "Urus acara berjadual dan automasi"
       ],
       "catalogTitle": "Kedai WIFIGATE | Unit kawalan akses pintar",
       "catalogDescription": "Terokai 17 model WIFIGATE untuk rumah persendirian, bangunan kediaman dalam tiga saiz, premis berkeselamatan tinggi, pejabat, penginapan, kegunaan umum dan pintu gulung perniagaan. Model yang tersedia boleh dipesan melalui WhatsApp.",
@@ -12245,7 +12245,7 @@
       "rfTitle": "Suporta sa remote",
       "rfIntro": "Bukod sa app, puwede ring magdagdag ng mga RF remote.",
       "rfNone": "Walang suporta sa remote",
-      "rfNoneText": "Sa WIFIGATE app binubuksan ang system.",
+      "rfNoneText": "Sa WIFIGATE app binubuksan ang pasukan.",
       "rfWith": "May suporta sa 433.92MHz na remote",
       "rfWithText": "Pag-learn ng mga digital RF remote.",
       "rfDetails": "Tungkol sa pag-learn ng remote",
@@ -12254,7 +12254,7 @@
       "planNone": "Walang subscription fee",
       "planNoneText": "Isang beses na bayad para sa controller. Buong kontrol mula sa WIFIGATE app sa telepono.",
       "planManager": "Kasama ang WIFIGATE Manager",
-      "planManagerText": "Kontrolin sa web ang lahat ng inyong system, nasaan man kayo sa mundo.",
+      "planManagerText": "Kontrolin mula sa browser ang lahat ng inyong system, nasaan man kayo sa mundo.",
       "planHost": "Kasama ang WIFIGATE Host",
       "planHostText": "Awtomatikong pamamahala ng pagpasok ng bisita sa bawat booking.",
       "planDetails": "Mga detalye at presyo ng plan",
@@ -12394,7 +12394,7 @@
         "Pamamahala ng mga pahintulot para sa mga residente at maintenance team",
         "Mga controller na nakagrupo ayon sa organisasyon",
         "Pagsubaybay sa mga pagpasok",
-        "Pamamahala ng mga event at automation"
+        "Pamamahala ng mga naka-iskedyul na event at automation"
       ],
       "catalogTitle": "WIFIGATE Shop | Mga smart access controller",
       "catalogDescription": "Tuklasin ang 17 na modelo ng WIFIGATE para sa pribadong bahay, residential building sa tatlong laki, high-security site, opisina, hospitality, pangkalahatang gamit at roller shutter ng negosyo. Puwedeng i-order sa WhatsApp ang mga available na modelo.",
@@ -12533,7 +12533,7 @@
       "generic": {
         "tag": "Általános használatra",
         "summary": "A WIFIGATE összes funkciója egyetlen vezérlőben.",
-        "exception": "Kivéve a WIFIGATE Sensitive Area egyedi funkcióit.",
+        "exception": "Kivéve a WIFIGATE Sensitive area egyedi funkcióit.",
         "audience": "Kezelje a kompatibilis bejáratokhoz való hozzáférést a WIFIGATE alkalmazásban. Igény szerint előfizetést is köthet hozzá.",
         "localOpening": true,
         "benefits": [
@@ -12592,7 +12592,7 @@
       "planManager": "WIFIGATE Managerrel",
       "planManagerText": "Az összes rendszerét böngészőből vezérelheti, a világ bármely pontjáról.",
       "planHost": "WIFIGATE Hosttal",
-      "planHostText": "Automatikus vendégbeléptetés minden foglaláshoz.",
+      "planHostText": "Automatikusan kezelt vendégbeléptetés minden foglaláshoz.",
       "planDetails": "A csomag részletei és árai",
       "zoom": "Kép nagyítása",
       "zoomClose": "Bezárás",
@@ -12702,7 +12702,7 @@
       "businessIntro": "A WIFIGATE For Business csomagok kibővítik az Önnél már telepített WIFIGATE rendszerek vezérlési és kezelési lehetőségeit. A csomag a meglévő rendszerekhez is hozzáadható.",
       "businessNote": "A WIFIGATE Sensitive area modellek (S, M és L) nem támogatják a WIFIGATE For Business csomagokat.",
       "hostTag": "Automatizált vendégbeléptetés",
-      "hostDescription": "Automatikus vendégbeléptetés minden foglaláshoz: a jogosultság érkezéskor lép életbe, és távozáskor lejár, kulcsok és kódok nélkül.",
+      "hostDescription": "Automatikusan kezelt vendégbeléptetés minden foglaláshoz: a jogosultság érkezéskor lép életbe, és távozáskor lejár, kulcsok és kódok nélkül.",
       "hostFeatures": [
         "Automatikus hozzáférés minden foglaláshoz",
         "A hozzáférés távozáskor magától megszűnik",
@@ -12730,7 +12730,7 @@
         "Lakók és karbantartó csapatok jogosultságainak kezelése",
         "Vezérlők szervezetek szerint csoportosítva",
         "Belépési események nyomon követése",
-        "Események és automatizálások kezelése"
+        "Ütemezett események és automatizálások kezelése"
       ],
       "catalogTitle": "WIFIGATE webáruház | Okos beléptetővezérlők",
       "catalogDescription": "Fedezze fel a WIFIGATE 17 modelljét: családi házakhoz, három méretben lakóépületekhez, kiemelt biztonságú helyszínekhez, irodákhoz, szálláshelyekhez, általános használatra és üzleti redőnyökhöz. Az elérhető modelleket WhatsAppon rendelheti meg.",

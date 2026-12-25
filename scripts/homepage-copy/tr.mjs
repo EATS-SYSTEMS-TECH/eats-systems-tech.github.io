@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Güvenlik ve gizlilik",
-        text: "Cihazla iletişim ve saklanan veriler şifrelenir; böylece mülkünüze giriş ve girişle ilgili bilgiler gizli kalır.",
+        text: "Kontrol ünitesiyle iletişim ve saklanan veriler şifrelenir; böylece mülkünüze giriş ve girişle ilgili bilgiler gizli kalır.",
       },
       {
         title: "Abonelik ücreti yok",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Her girişe uygun",
     titleLines: ["Tek sistem.", "Her giriş noktası için."],
-    subtitle: "WIFIGATE pek çok farklı mekâna ve kullanıma uyum sağlar",
+    subtitle: "WIFIGATE pek çok farklı mekâna ve kullanıma uyum sağlar.",
     imageAlt: "Telefonda WIFIGATE uygulaması: evin bahçe kapısı, iş yeri ve süreli misafir yetkisi",
   },
   automation: {
@@ -109,7 +109,7 @@ const copy = {
     items: [
       "Başlarken",
       "QR kodla bağlanma",
-      "Giriş kayıtlarını görüntüleme",
+      "Giriş geçmişini görüntüleme",
       "Giriş noktasını açma",
       "RF kumanda tanıtma",
       "Erişim modlarını ayarlama",

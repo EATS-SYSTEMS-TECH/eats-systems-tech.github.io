@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Untuk hari perayaan juga, ditetapkan lebih awal",
-        "text": "Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan acara jenis “Sekali sahaja” untuknya lebih awal, hingga 90 hari ke hadapan: pada hari sebelum perayaan hingga tengah malam, dan pada hari perayaan dari tengah malam hingga perayaan berakhir. Dengan cara ini, Tahun Baru Yahudi (Rosh Hashanah), Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi dan Shavuot boleh dimasukkan ke dalam jadual, dan setiap acara sebegini dipadamkan dengan sendirinya selepas tarikhnya berlalu."
+        "text": "Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan acara jenis “Sekali sahaja” untuknya lebih awal, hingga 90 hari ke hadapan: pada hari sebelum perayaan hingga tengah malam, dan pada hari perayaan dari tengah malam hingga selepas perayaan berakhir. Dengan cara ini, Tahun Baru Yahudi (Rosh Hashanah), Yom Kippur, Sukkot, Simchat Torah, Paskah Yahudi dan Shavuot boleh dimasukkan ke dalam jadual, dan setiap acara sebegini dipadamkan dengan sendirinya selepas tarikhnya berlalu."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Bolehkah pintu pagar ditetapkan untuk hari perayaan juga?",
-        "answer": "Boleh. Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan satu acara jenis “Sekali sahaja” pada hari sebelum perayaan hingga tengah malam dan satu lagi pada hari perayaan mulai tengah malam, hingga 90 hari ke hadapan. Setiap acara sebegini hanya berjalan pada tarikhnya, dan kedua-duanya bersambung pada tengah malam, jadi pintu pagar kekal terbuka tanpa henti. Jika hari perayaan jatuh betul-betul sebelum atau selepas Sabat, susun jadualnya dengan cara yang sama, hari demi hari. Acara sekali sahaja tidak boleh bertindih dengan acara mingguan pada hari yang sama, jadi ia hanya meliputi waktu yang tidak diliputi oleh acara mingguan."
+        "answer": "Boleh. Hari perayaan bermula pada waktu senja, seperti Sabat, jadi tambahkan satu acara jenis “Sekali sahaja” pada hari sebelum perayaan hingga tengah malam dan satu lagi pada hari perayaan mulai tengah malam, hingga 90 hari ke hadapan. Setiap acara sebegini hanya berjalan pada tarikhnya, dan kedua-duanya bersambung pada tengah malam, jadi pintu pagar kekal terbuka tanpa henti. Untuk perayaan selama dua hari, seperti Tahun Baru Yahudi (Rosh Hashanah), atau perayaan yang jatuh betul-betul sebelum atau selepas Sabat, susun jadualnya dengan cara yang sama, hari demi hari. Acara sekali sahaja tidak boleh bertindih dengan acara mingguan pada hari yang sama, jadi ia hanya meliputi waktu yang tidak diliputi oleh acara mingguan."
       },
       {
         "question": "Adakah jadual pintu pagar berubah sendiri mengikut waktu Sabat bermula?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Bolehkah ia dipasang pada pintu pagar atau palang sedia ada?",
-        "answer": "WIFIGATE disambungkan ke unit kawalan pintu pagar atau palang sedia ada, jadi tidak perlu pemasa berasingan dalam kotak suis, dan di luar acara pintu pagar terus berfungsi dengan alat kawalan jauh dan butang. Untuk menyemak keserasian dengan unit kawalan anda, hantarkan butiran pintu pagar kepada kami melalui WhatsApp."
+        "answer": "Boleh. WIFIGATE disambungkan ke unit kawalan pintu pagar atau palang sedia ada, jadi tidak perlu pemasa berasingan dalam kotak suis, dan di luar acara pintu pagar terus berfungsi dengan alat kawalan jauh dan butang. Untuk menyemak keserasian dengan unit kawalan anda, hantarkan butiran pintu pagar kepada kami melalui WhatsApp."
       },
       {
         "question": "Adakah pintu pagar memerlukan SIM, router atau internet?",

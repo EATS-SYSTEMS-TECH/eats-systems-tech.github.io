@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Także na święta, z wyprzedzeniem",
-        "text": "Święto zaczyna się wieczorem, tak jak szabat, dlatego dodajesz dla niego z wyprzedzeniem jednorazowe zdarzenia, do 90 dni naprzód: w przeddzień święta do północy, a w dniu święta od północy do jego zakończenia. Tak trafiają do harmonogramu Rosz ha-Szana, Jom Kipur, Sukkot, Simchat Tora, Pesach i Szawuot, a każde takie zdarzenie usuwa się samo, gdy minie jego data."
+        "text": "Święto zaczyna się wieczorem, tak jak szabat, dlatego dodajesz dla niego z wyprzedzeniem jednorazowe zdarzenia, do 90 dni naprzód: w przeddzień święta do północy, a w dniu święta od północy do momentu, gdy święto już się skończy. Tak trafiają do harmonogramu Rosz ha-Szana, Jom Kipur, Sukkot, Simchat Tora, Pesach i Szawuot, a każde takie zdarzenie usuwa się samo, gdy minie jego data."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Czy bramę można ustawić także na święta?",
-        "answer": "Tak. Święto zaczyna się wieczorem, tak jak szabat, dlatego z wyprzedzeniem do 90 dni dodajesz dwa jednorazowe zdarzenia: jedno na przeddzień święta, do północy, i jedno na dzień święta, od północy. Każde z nich działa tylko w swoim dniu, a oba stykają się o północy, więc brama pozostaje otwarta bez przerwy. Święto, które wypada tuż przed szabatem lub tuż po nim, ustawiasz tak samo, dzień po dniu. Jednorazowe zdarzenie nie może nakładać się na cotygodniowe zdarzenie z tego samego dnia, dlatego obejmuje tylko te godziny, których nie obejmuje cotygodniowe."
+        "answer": "Tak. Święto zaczyna się wieczorem, tak jak szabat, dlatego z wyprzedzeniem do 90 dni dodajesz dwa jednorazowe zdarzenia: jedno na przeddzień święta, do północy, i jedno na dzień święta, od północy. Każde z nich działa tylko w swoim dniu, a oba stykają się o północy, więc brama pozostaje otwarta bez przerwy. Święto dwudniowe, takie jak Rosz ha-Szana, albo święto, które wypada tuż przed szabatem lub tuż po nim, ustawiasz tak samo, dzień po dniu. Jednorazowe zdarzenie nie może nakładać się na cotygodniowe zdarzenie z tego samego dnia, dlatego obejmuje tylko te godziny, których nie obejmuje cotygodniowe."
       },
       {
         "question": "Czy brama sama dostosowuje się do godziny rozpoczęcia szabatu?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Czy można to zamontować przy istniejącej bramie lub szlabanie?",
-        "answer": "WIFIGATE podłącza się do sterownika istniejącej bramy lub szlabanu, więc nie potrzebujesz osobnego timera w rozdzielnicy, a poza zdarzeniami bramę nadal otwierasz pilotem i przyciskiem. Aby sprawdzić zgodność ze swoim sterownikiem, wyślij nam dane bramy przez WhatsApp."
+        "answer": "Tak. WIFIGATE podłącza się do sterownika istniejącej bramy lub szlabanu, więc nie potrzebujesz osobnego timera w rozdzielnicy, a poza zdarzeniami bramę nadal otwierasz pilotem i przyciskiem. Aby sprawdzić zgodność ze swoim sterownikiem, wyślij nam dane bramy przez WhatsApp."
       },
       {
         "question": "Czy przy bramie potrzebna jest karta SIM, router lub internet?",

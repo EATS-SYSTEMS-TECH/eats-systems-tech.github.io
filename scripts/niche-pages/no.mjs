@@ -1,6 +1,6 @@
-// scripts/niche-pages/no.mjs
-// Norwegian (Bokmål): homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/no.mjs
+// Norwegian (Bokmål): homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart adgangskontroll for porter, dører og parkering",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Lenken blir hos gjesten.",
-          "text": "Med en privat gjesteinvitasjon er tilgangen kryptert og gjelder bare for telefonen til gjesten du har invitert, ikke for alle som får tak i koden.",
+          "title": "Tilgangen kan ikke gis videre.",
+          "text": "Med en privat gjesteinvitasjon er tilgangen kryptert og gjelder bare for telefonen til gjesten du har invitert, ikke for alle som har fått lenken.",
           "tags": [
             "Kryptert",
             "Personlig"
@@ -170,7 +170,7 @@ export default {
           "text": "Du åpner og lukker med telefonen når du er i nærheten av rullegitteret og ser hele området."
         }
       ],
-      "paragraph": "Rullegitter i bedrifter og butikker styres ofte med fjernkontroller, nøkler, en utvendig nøkkelboks eller brytere på utsiden av lokalet. Slikt utstyr kan komme på avveie, bli liggende hos tidligere ansatte, bli kopiert eller gjøre inngangen sårbar. Når du åpner eller lukker med nøkkel, må du dessuten stå tett ved betjeningspunktet med nøkkelen i hånden, og noen ganger mister du den gode oversikten over området rundt gitteret. Med WIFIGATE flytter du styringen til appen og plasserer adgangskontrollen på innsiden, der den er bedre beskyttet. Da blir det enklere å åpne og lukke, du kan administrere tilgangen til ansatte og leverandører, og du blir mindre avhengig av nøkler, fjernkontroller og utsatte betjeningspunkter.",
+      "paragraph": "Rullegitter i bedrifter og butikker styres noen ganger med fjernkontroller, nøkler, en nøkkelbryter i boks utenfor lokalet eller andre utvendige brytere. Slikt utstyr kan komme på avveie, bli liggende hos tidligere ansatte, bli kopiert eller gjøre inngangen sårbar. Når du åpner eller lukker med nøkkel, må du dessuten stå tett ved betjeningspunktet med nøkkelen i hånden, og av og til mister du den gode oversikten over området rundt gitteret. Med WIFIGATE flytter du styringen til appen og plasserer adgangskontrollen på innsiden, der den er bedre beskyttet. Da blir det enklere å åpne og lukke, du kan administrere tilgangen til ansatte og leverandører, og du blir mindre avhengig av nøkler, fjernkontroller og utsatte betjeningspunkter.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "For alle bedrifter med elektrisk rullegitter.",
-          "text": "Overalt der du vil ha færre nøkler og færre fjernkontroller som går fra hånd til hånd. Passer bare for enfasede rullegitter.",
+          "text": "Overalt der du vil ha færre nøkler og færre fjernkontroller som går fra hånd til hånd. WIFIGATE passer bare til rullegitter med enfaset motor.",
           "tags": [
             "Butikker",
             "Lagerlokaler",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Kan jeg se hvem som åpnet rullegitteret, og når?",
-          "answer": "Ja. I historikken ser du hvem som har betjent rullegitteret, og når."
+          "answer": "Ja. Når adgangshistorikken er slått på, ser du hvem som har betjent rullegitteret, og når."
         },
         {
           "question": "Må jeg bytte rullegitteret eller motoren?",
@@ -318,7 +318,7 @@ export default {
           "text": "Du betaler én gang for kontrolleren, uten månedsabonnement og uten gjentatte betalinger."
         }
       ],
-      "paragraph": "Elektriske porter og parkeringsbommer brukes av beboere, ansatte, gjester og leverandører, men det blir fort tungvint å holde styr på fjernkontroller, koder og folk som ringer for å bli sluppet inn. Med WIFIGATE kan du åpne porten med telefonen, dele fast eller midlertidig tilgang, bruke automatisk åpning for faste brukere og legge inn planlagte hendelser etter behov. Systemet er laget for å være sikkert, kryptert og privat, uten månedsabonnement eller faste trekk, og du kan fortsatt bruke fjernkontrollene du har, ved siden av appen.",
+      "paragraph": "Elektriske porter og parkeringsbommer brukes av beboere, ansatte, gjester og leverandører, men det blir fort tungvint å holde styr på fjernkontroller, koder og folk som ringer for å bli sluppet inn. Med WIFIGATE kan du åpne porten med telefonen, dele fast eller midlertidig tilgang, bruke automatisk åpning for faste brukere og legge inn planlagte hendelser etter behov. Systemet er laget for å være sikkert, kryptert og privat, uten månedsabonnement eller faste trekk, og ved siden av appen kan du fortsatt bruke eksisterende fjernkontroller som er kompatible med systemet.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Trenger porten Wi-Fi eller SIM-kort?",
-          "answer": "Nei*. Når du åpner med telefonen ved porten, skjer det via Bluetooth, uavhengig av internett.",
+          "answer": "Nei*. Når du åpner med telefonen ved porten, skjer det via Bluetooth, og det krever verken internett eller SIM-kort.",
           "note": "* For å administrere på avstand fra kontrollpanelet i WIFIGATE Manager må kontrolleren være koblet til Wi-Fi. Også da åpner du via Bluetooth når du bruker telefonen ved porten."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Jeg har allerede porttelefon. Må den fjernes?",
-          "answer": "WIFIGATE kan kobles til porttelefonen du har, forutsatt at den er kompatibel. Vi anbefaler å beholde porttelefonen, så du fortsatt hører når det ringer på og kan snakke med besøkende. Inngangen åpner du med ett trykk på telefonen, og på kompatible innganger kan du slå på Auto Open, så den åpnes automatisk når du kommer hjem."
+          "answer": "Nei. WIFIGATE kan kobles til porttelefonen du har, forutsatt at den er kompatibel. Vi anbefaler å beholde porttelefonen, så du fortsatt hører når det ringer på og kan snakke med besøkende. Inngangen åpner du med ett trykk på telefonen, og på kompatible innganger kan du slå på Auto Open, så den åpnes automatisk når du kommer hjem."
         },
         {
           "question": "Hva får gjesten i invitasjonslenken?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Hvor lenge er en gjesteinvitasjon gyldig?",
-          "answer": "En hurtiginvitasjon til et bud varer fra 15 minutter til 24 timer. Du velger hvor lenge, og den utløper av seg selv."
+          "answer": "For en vanlig invitasjon velger du når den starter og når den slutter. En hurtiginvitasjon, for eksempel til et bud, varer fra 15 minutter til 24 timer, og du velger hvor lenge. Begge utløper av seg selv."
         },
         {
           "question": "Kan styret se hvem som har tilgang?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Kan jeg se hvem som har kommet inn i bygget?",
-          "answer": "Ja. I adgangshistorikken ser styret eller forvaltningsselskapet hvem som åpnet, og når."
+          "answer": "Ja. Når adgangshistorikken er slått på, ser styret eller forvaltningsselskapet hvem som åpnet, og når."
         },
         {
           "question": "Kan den eksisterende porttelefonen beholdes?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Adgangslogg for drift og kontroll",
-          "text": "Hver åpning registreres med brukerens navn, dato og klokkeslett. Slik kan du når som helst sjekke hvem som har vært i en etasje, på lageret eller i parkeringsanlegget."
+          "title": "Adgangshistorikk for drift og kontroll",
+          "text": "Når lagring av historikken er slått på, registreres hver åpning med brukerens navn, dato og klokkeslett. Slik kan du når som helst sjekke hvem som har vært i en etasje, på lageret eller i parkeringsanlegget."
         }
       ],
       "paragraph": "I et kontorbygg skal ansatte, besøkende, leverandører og driftspersonell komme enkelt inn, uten at resepsjonen blir overbelastet, og uten at noen må holde styr på nøkler og kort manuelt. Med WIFIGATE gir du ansatte fast tilgang og besøkende midlertidig tilgang, styrer tilgangen fra telefonen og håndterer alt på en måte som passer en moderne, ryddig og velorganisert arbeidsplass.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Blir det registrert hvem som kommer inn?",
-          "answer": "Ja. Hver åpning registreres med brukerens navn, dato og klokkeslett, så du når som helst kan sjekke hvem som kom inn, og når, til bruk i kontroll og drift."
+          "answer": "Ja, hvis lagring av historikken er slått på (det er standard). Hver åpning registreres med brukerens navn, dato og klokkeslett, så du når som helst kan sjekke hvem som kom inn, og når, til bruk i kontroll og drift."
         },
         {
           "question": "Er tilgang med telefonen sikrere enn adgangskort eller kode?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Hva er forskjellen på en magnetlås og et elektrisk sluttstykke i dørkarmen?",
-          "answer": "En magnetlås holder døren lukket med magnetkraft. Et elektrisk sluttstykke, også kalt Electric Strike, frigjør sperren i karmen, slik at låsefallen kan gli ut og døren kan åpnes."
+          "answer": "En magnetlås holder døren lukket med magnetkraft. Et elektrisk sluttstykke, også kalt Electric Strike, monteres i karmen og frigjør låsefallen, slik at døren kan åpnes."
         },
         {
           "question": "Hvor mange ansatte kan jeg legge til i kontrolleren for inngangsdøren?",
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Se hvem som kom inn, og når",
-          "text": "Når besøkstallet varierer gjennom dagen, viser adgangsloggen hvem som åpnet inngangen, og når."
+          "text": "Besøkstallet varierer gjennom dagen, og adgangshistorikken viser hvem som åpnet inngangen, og når."
         }
       ],
       "paragraph": "Idrettsanlegg, padelbaner, tennisbaner, treningssentre og treningsanlegg må styre tilgangen for medlemmer, trenere, ansatte og gjester. Med WIFIGATE gir du midlertidig eller fast tilgang fra telefonen, blir mindre avhengig av en felles nøkkel eller kode og gjør det enklere for brukerne å komme inn, særlig på anlegg der besøkstallet varierer gjennom dagen.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Gjesteinvitasjoner",
             "Tilganger",
-            "Planlagte hendelser"
+            "Veibeskrivelse"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Hvordan vet jeg hvem som har vært i lagerboden, og når?",
-          "answer": "Det ser du i adgangshistorikken i appen. Både åpninger og avviste forsøk lagres med brukerens navn og klokkeslett, og administratorene kan eksportere de siste 1 000 oppføringene til en CSV-fil som åpnes i Excel. Lagring av historikken er slått på som standard, og administratoren kan slå den av hvis rutinene på stedet tilsier det."
+          "answer": "Det ser du i adgangshistorikken i appen. Hver åpning lagres med brukerens navn og klokkeslett. Avviste forsøk lagres også, og administratorene kan eksportere de siste 1 000 oppføringene til en CSV-fil som åpnes i Excel. Lagring av historikken er slått på som standard, og administratoren kan slå den av hvis rutinene på stedet tilsier det."
         },
         {
           "question": "Krever smart adgangskontroll for lagerboder et månedsabonnement?",

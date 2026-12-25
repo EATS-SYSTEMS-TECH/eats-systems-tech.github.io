@@ -1,6 +1,6 @@
-// scripts/niche-pages/fi.mjs
-// Finnish: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fi.mjs
+// Finnish: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Älykäs kulunhallinta: portit, ovet ja pysäköinti",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Linkki ei leviä eteenpäin.",
-          "text": "Yksityisessä vieraskutsussa kulkuoikeus on salattu ja tarkoitettu vain kutsutun vieraan puhelimeen, ei kenelle tahansa, joka saa koodin käsiinsä.",
+          "title": "Kulkuoikeus ei siirry eteenpäin.",
+          "text": "Yksityisessä vieraskutsussa kulkuoikeus on salattu ja tarkoitettu vain kutsutun vieraan puhelimeen, ei kenelle tahansa, joka saa linkin käsiinsä.",
           "tags": [
             "Salattu",
             "Henkilökohtainen"
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Kaikille yrityksille, joilla on sähköinen rullaovi.",
-          "text": "Kaikkialle, missä halutaan vähemmän kädestä käteen kiertäviä avaimia ja kaukosäätimiä. Sopii vain yksivaiheisiin rullaoviin.",
+          "text": "Kaikkialle, missä halutaan vähemmän kädestä käteen kiertäviä avaimia ja kaukosäätimiä. WIFIGATE sopii vain rullaoviin, joissa on yksivaihemoottori.",
           "tags": [
             "Liikkeet",
             "Varastot",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Näenkö, kuka avasi rullaoven ja milloin?",
-          "answer": "Kyllä. Käyttöhistoriasta näet, kuka käytti rullaovea ja milloin."
+          "answer": "Kyllä. Kun kulkuhistoria on käytössä, näet siitä, kuka käytti rullaovea ja milloin."
         },
         {
           "question": "Pitääkö rullaovi tai sen moottori vaihtaa?",
@@ -318,7 +318,7 @@ export default {
           "text": "Maksat ohjaimesta vain kerran. Ei kuukausitilausta eikä toistuvia maksuja."
         }
       ],
-      "paragraph": "Sähköporttien ja pysäköintipuomien kautta kulkevat asukkaat, työntekijät, vieraat ja tavarantoimittajat, mutta kaukosäätimien, koodien ja ”avaatko portin?” -puheluiden hallinta käy nopeasti työlääksi. WIFIGATElla avaat portin puhelimella, annat pysyviä tai väliaikaisia kulkuoikeuksia, otat automaattisen avauksen käyttöön vakituisille käyttäjille ja luot tarvittaessa ajastettuja tapahtumia. Järjestelmä on suunniteltu toimimaan turvallisesti, salatusti ja yksityisesti ilman kuukausitilausta tai toistuvia veloituksia, ja nykyisiä kaukosäätimiä voi käyttää edelleen sovelluksen rinnalla.",
+      "paragraph": "Sähköporttien ja pysäköintipuomien kautta kulkevat asukkaat, työntekijät, vieraat ja tavarantoimittajat, mutta kaukosäätimien, koodien ja ”avaatko portin?” -puheluiden hallinta käy nopeasti työlääksi. WIFIGATElla avaat portin puhelimella, annat pysyviä tai väliaikaisia kulkuoikeuksia, otat automaattisen avauksen käyttöön vakituisille käyttäjille ja luot tarvittaessa ajastettuja tapahtumia. Järjestelmä on suunniteltu toimimaan turvallisesti, salatusti ja yksityisesti ilman kuukausitilausta tai toistuvia veloituksia, ja nykyisiä kaukosäätimiä, jotka ovat yhteensopivia järjestelmän kanssa, voi käyttää edelleen sovelluksen rinnalla.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Tarvitaanko portilla WiFi-yhteys tai SIM-kortti?",
-          "answer": "Ei*. Avaaminen puhelimella portin lähellä toimii Bluetooth-yhteydellä eikä riipu netistä.",
+          "answer": "Ei*. Avaaminen puhelimella portin lähellä toimii Bluetooth-yhteydellä, eikä siihen tarvita nettiä eikä SIM-korttia.",
           "note": "* Jos haluat hallita järjestelmää etänä WIFIGATE Managerin hallintapaneelista, yhdistä ohjain WiFi-verkkoon. Silloinkin avaaminen puhelimella portin lähellä toimii edelleen Bluetooth-yhteydellä."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Minulla on jo ovipuhelin. Pitääkö se poistaa?",
-          "answer": "WIFIGATEn voi liittää nykyiseen ovipuhelimeen, kunhan yhteensopivuus tarkistetaan ensin. Suosittelemme, että säilytät ovipuhelimen, jotta kuulet edelleen soiton ja voit puhua vierailijoiden kanssa. Sisäänkäynnin avaat puhelimella yhdellä napautuksella. Yhteensopivissa sisäänkäynneissä voit ottaa käyttöön myös Auto Openin, jolloin portti tai ovi avautuu automaattisesti, kun tulet kotiin."
+          "answer": "Ei. WIFIGATEn voi liittää nykyiseen ovipuhelimeen, kunhan yhteensopivuus tarkistetaan ensin. Suosittelemme, että säilytät ovipuhelimen, jotta kuulet edelleen soiton ja voit puhua vierailijoiden kanssa. Sisäänkäynnin avaat puhelimella yhdellä napautuksella. Yhteensopivissa sisäänkäynneissä voit ottaa käyttöön myös Auto Openin, jolloin portti tai ovi avautuu automaattisesti, kun tulet kotiin."
         },
         {
           "question": "Mitä vieras saa kutsulinkissä?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Kuinka kauan vieraskutsu on voimassa?",
-          "answer": "Lähetille tarkoitettu pikakutsu on voimassa valintasi mukaan 15 minuutista 24 tuntiin ja päättyy itsestään."
+          "answer": "Tavallisessa kutsussa valitset, milloin se alkaa ja milloin se päättyy. Pikakutsu, esimerkiksi lähetille, on voimassa valintasi mukaan 15 minuutista 24 tuntiin. Kummassakin tapauksessa kutsu päättyy itsestään."
         },
         {
           "question": "Näkeekö taloyhtiön hallitus, kenellä on kulkuoikeus?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Voiko nähdä, kuka taloon on tullut?",
-          "answer": "Kyllä. Hallitus tai isännöintiyritys näkee kulkuhistoriasta, kuka avasi ja milloin."
+          "answer": "Kyllä. Kun kulkuhistoria on käytössä, hallitus tai isännöintiyritys näkee, kuka avasi ja milloin."
         },
         {
           "question": "Voiko nykyisen ovipuhelimen säilyttää?",
@@ -917,7 +917,7 @@ export default {
         {
           "icon": "history",
           "title": "Kulkuhistoria arjen ja valvonnan tueksi",
-          "text": "Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Näin voit milloin tahansa tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa."
+          "text": "Kun historian tallennus on käytössä, jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Näin voit milloin tahansa tarkistaa, kuka kävi kerroksessa, varastossa tai pysäköintihallissa."
         }
       ],
       "paragraph": "Toimistorakennuksessa työntekijöiden, vierailijoiden, tavarantoimittajien ja kiinteistöhenkilöstön on päästävä sisään helposti, ilman että vastaanotto kuormittuu tai avaimia ja kortteja pitää hallita käsin. WIFIGATElla annat työntekijöille pysyvät ja vierailijoille väliaikaiset kulkuoikeudet, ohjaat kulkua puhelimella ja hallitset sisäänkäyntejä tavalla, joka sopii nykyaikaiseen, siistiin ja järjestelmälliseen työympäristöön.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Jääkö käynneistä merkintä?",
-          "answer": "Kyllä. Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Voit siis valvonnan ja toiminnan tueksi milloin tahansa tarkistaa, kuka tuli sisään ja milloin."
+          "answer": "Kyllä, jos historian tallennus on käytössä (oletusasetus). Jokaisesta avauksesta tallentuvat käyttäjän nimi, päivämäärä ja kellonaika. Voit siis valvonnan ja toiminnan tueksi milloin tahansa tarkistaa, kuka tuli sisään ja milloin."
         },
         {
           "question": "Onko puhelimessa oleva kulkuoikeus turvallisempi kuin kulkukortti tai koodi?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Mitä eroa on magneettilukolla ja karmiin asennetulla sähköisellä vastaraudalla?",
-          "answer": "Magneettilukko pitää oven kiinni magneettivoimalla. Sähköinen vastarauta, englanniksi Electric Strike, vapauttaa karmissa olevan salvan, jolloin lukon telki pääsee ulos ja ovi avautuu."
+          "answer": "Magneettilukko pitää oven kiinni magneettivoimalla. Sähköinen vastarauta, englanniksi Electric Strike, asennetaan karmiin, ja se vapauttaa lukon teljen, jolloin ovi avautuu."
         },
         {
           "question": "Montako työntekijää ulko-oven ohjaimeen voi lisätä?",
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Tiedät, kuka tuli ja milloin",
-          "text": "Kun kävijämäärä vaihtelee päivän mittaan, kulkuhistoriasta näet, kuka avasi sisäänkäynnin ja milloin."
+          "text": "Kävijämäärä vaihtelee päivän mittaan, ja kulkuhistoriasta näet, kuka avasi sisäänkäynnin ja milloin."
         }
       ],
       "paragraph": "Urheilutiloissa, padel- ja tenniskentillä, kuntosaleilla ja harjoituskeskuksissa on hallittava jäsenten, valmentajien, henkilökunnan ja vieraiden kulkua. WIFIGATElla annat väliaikaisen tai pysyvän kulkuoikeuden puhelimella, tarvitset vähemmän yhteisiä avaimia ja koodeja ja teet sisääntulosta sujuvampaa erityisesti tiloissa, joissa kävijämäärä vaihtelee päivän mittaan.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Vieraskutsut",
             "Kulkuoikeudet",
-            "Ajastetut tapahtumat"
+            "Saapumisohjeet"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Mistä näen, kuka kävi varastossa ja milloin?",
-          "answer": "Sovelluksen kulkuhistoriasta. Jokaisesta avauksesta ja myös evätyistä yrityksistä tallentuvat käyttäjän nimi ja kellonaika, ja järjestelmän ylläpitäjät voivat viedä 1 000 viimeisintä merkintää CSV-tiedostoon, joka avautuu Excelissä. Historian tallennus on oletuksena käytössä, ja ylläpitäjä voi poistaa sen käytöstä paikan käytäntöjen mukaan."
+          "answer": "Sovelluksen kulkuhistoriasta. Jokaisesta avauksesta tallentuvat käyttäjän nimi ja kellonaika. Myös evätyt yritykset tallentuvat, ja järjestelmän ylläpitäjät voivat viedä 1 000 viimeisintä merkintää CSV-tiedostoon, joka avautuu Excelissä. Historian tallennus on oletuksena käytössä, ja ylläpitäjä voi poistaa sen käytöstä paikan käytäntöjen mukaan."
         },
         {
           "question": "Vaatiiko varastojen älykäs kulunhallinta kuukausitilauksen?",

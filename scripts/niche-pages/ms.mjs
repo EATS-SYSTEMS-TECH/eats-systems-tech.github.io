@@ -1,6 +1,6 @@
-// scripts/niche-pages/ms.mjs
-// Malay: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/ms.mjs
+// Malay: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Akses pintar untuk pintu pagar, pintu & parkir",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Pautan yang tidak berpindah tangan.",
-          "text": "Dengan jemputan tetamu peribadi, kebenaran masuk disulitkan dan hanya untuk telefon tetamu yang dijemput, bukan untuk sesiapa sahaja yang mendapat kod itu.",
+          "title": "Kebenaran masuk tidak berpindah tangan.",
+          "text": "Dengan jemputan tetamu peribadi, kebenaran masuk disulitkan dan hanya untuk telefon tetamu yang dijemput, bukan untuk sesiapa sahaja yang mendapat pautan itu.",
           "tags": [
             "Disulitkan",
             "Peribadi"
@@ -119,7 +119,7 @@ export default {
         }
       ],
       "seoTitle": "WIFIGATE | Akses Tetamu Digital untuk Hotel, Airbnb & Resort",
-      "seoDescription": "Dengan WIFIGATE, hotel, hos Airbnb dan resort memberi setiap tetamu akses digital peribadi di telefon, tanpa kunci fizikal, kad magnet atau peti kunci.",
+      "seoDescription": "Dengan WIFIGATE, hotel, Airbnb dan resort memberi setiap tetamu akses digital peribadi di telefon, tanpa kunci fizikal, kad magnet atau peti kunci (Lockbox).",
       "imageAlt": "Tetamu membuka pintu bilik hotel dengan telefon di koridor moden",
       "faq": [
         {
@@ -170,7 +170,7 @@ export default {
           "text": "Buka dan tutup dengan telefon semasa anda berada berdekatan dengan pintu gulung dan dapat melihat seluruh kawasan."
         }
       ],
-      "paragraph": "Pintu gulung di premis perniagaan dan kedai ada kalanya dikawal dengan alat kawalan jauh, kunci, kotak kunci di luar atau suis yang dipasang di luar premis. Semua ini boleh hilang, kekal di tangan bekas pekerja, dibuat pendua atau menjadi titik akses yang terdedah. Selain itu, untuk membuka atau menutup dengan kunci, anda perlu berdiri rapat dengan suis sambil memegang kunci, dan kadangkala kawasan pintu gulung tidak kelihatan dengan jelas dari situ. Dengan WIFIGATE, kawalan berpindah ke aplikasi dan kawalan akses boleh ditempatkan di bahagian dalam yang lebih terlindung. Jadi, anda boleh membuka atau menutup dengan lebih mudah, mengurus kebenaran pekerja dan pembekal, serta kurang bergantung pada kunci, alat kawalan jauh dan titik akses yang terdedah.",
+      "paragraph": "Pintu gulung di premis perniagaan dan kedai ada kalanya dikawal dengan alat kawalan jauh, kunci, kotak suis berkunci di luar premis atau suis luaran. Semua ini boleh hilang, kekal di tangan bekas pekerja, dibuat pendua atau menjadi titik akses yang terdedah. Selain itu, untuk membuka atau menutup dengan kunci, anda perlu berdiri rapat dengan suis sambil memegang kunci, dan kadangkala kawasan pintu gulung tidak kelihatan dengan jelas dari situ. Dengan WIFIGATE, kawalan berpindah ke aplikasi dan kawalan akses boleh ditempatkan di bahagian dalam yang lebih terlindung. Jadi, anda boleh membuka atau menutup dengan lebih mudah, mengurus kebenaran pekerja dan pembekal, serta kurang bergantung pada kunci, alat kawalan jauh dan titik akses yang terdedah.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Untuk setiap perniagaan dengan pintu gulung elektrik.",
-          "text": "Untuk mana-mana premis yang mahu mengurangkan kunci dan alat kawalan jauh yang berpindah tangan. Sesuai untuk pintu gulung satu fasa sahaja.",
+          "text": "Untuk mana-mana premis yang mahu mengurangkan kunci dan alat kawalan jauh yang berpindah tangan. WIFIGATE hanya sesuai untuk pintu gulung dengan motor satu fasa.",
           "tags": [
             "Kedai",
             "Gudang",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Bolehkah saya melihat siapa yang membuka pintu gulung dan bila?",
-          "answer": "Boleh. Sejarah aktiviti menunjukkan siapa yang mengendalikan pintu gulung dan bila."
+          "answer": "Boleh. Apabila sejarah akses diaktifkan, anda boleh melihat siapa yang mengendalikan pintu gulung dan bila."
         },
         {
           "question": "Perlukah saya menukar pintu gulung atau motornya?",
@@ -318,7 +318,7 @@ export default {
           "text": "Bayar sekali untuk peranti, tanpa langganan bulanan dan tanpa bayaran berulang."
         }
       ],
-      "paragraph": "Pintu pagar automatik dan palang tempat letak kereta digunakan oleh penghuni, pekerja, tetamu dan pembekal, tetapi mengurus alat kawalan jauh, kod dan panggilan “tolong buka pintu pagar” cepat menjadi leceh. Dengan WIFIGATE, anda boleh membuka pintu pagar dari telefon, berkongsi akses tetap atau sementara, menggunakan Buka Automatik untuk pengguna tetap dan menetapkan acara berjadual mengikut keperluan. Sistem ini direka untuk operasi yang selamat, disulitkan dan peribadi, tanpa langganan bulanan atau potongan automatik, dan alat kawalan jauh sedia ada masih boleh digunakan bersama kawalan dari aplikasi.",
+      "paragraph": "Pintu pagar automatik dan palang tempat letak kereta digunakan oleh penghuni, pekerja, tetamu dan pembekal, tetapi mengurus alat kawalan jauh, kod dan panggilan “tolong buka pintu pagar” cepat menjadi leceh. Dengan WIFIGATE, anda boleh membuka pintu pagar dari telefon, berkongsi akses tetap atau sementara, menggunakan Buka Automatik untuk pengguna tetap dan menetapkan acara berjadual mengikut keperluan. Sistem ini direka untuk operasi yang selamat, disulitkan dan peribadi, tanpa langganan bulanan atau potongan automatik, dan alat kawalan jauh sedia ada yang serasi dengan sistem masih boleh digunakan bersama kawalan dari aplikasi.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Sejarah pembukaan",
+            "heading": "Sejarah akses",
             "status": "Hari ini",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Sejarah pembukaan. Kawalan dan ketelusan.",
+          "title": "Sejarah akses. Kawalan dan ketelusan.",
           "text": "Sejarah akses terkini menunjukkan siapa yang membuka pintu pagar dan bila.",
           "tags": [
             "Sejarah tersedia",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Adakah pintu pagar memerlukan sambungan WiFi atau kad SIM?",
-          "answer": "Tidak*. Apabila anda berada berdekatan dengan pintu pagar, telefon membukanya melalui Bluetooth, tanpa bergantung pada internet.",
+          "answer": "Tidak*. Apabila anda berada berdekatan dengan pintu pagar, telefon membukanya melalui Bluetooth, tanpa memerlukan internet atau kad SIM.",
           "note": "* Untuk pengurusan dari jauh melalui papan pemuka WIFIGATE Manager, sambungkan unit kawalan ke WiFi. Walaupun begitu, apabila anda berada berdekatan dengan pintu pagar, telefon tetap membukanya melalui Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Bolehkah saya melihat siapa yang membuka pintu pagar dan bila?",
           "answer": "Boleh*. Apabila sejarah akses diaktifkan, aplikasi menunjukkan siapa yang membuka pintu pagar dan bila.",
-          "note": "* Dengan WIFIGATE Manager dan unit kawalan yang bersambung ke WiFi, anda boleh melihat sejarah dan mengurus kebenaran dari mana-mana sahaja melalui papan pemuka di laman web."
+          "note": "* Dengan WIFIGATE Manager dan unit kawalan yang bersambung ke WiFi, anda boleh melihat sejarah dan mengurus kebenaran dari mana-mana sahaja melalui papan pemuka dalam pelayar."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Rumah saya sudah ada interkom. Perlukah ia ditanggalkan?",
-          "answer": "WIFIGATE boleh disambungkan ke interkom sedia ada, tertakluk pada semakan keserasian. Kami mengesyorkan supaya interkom dikekalkan, agar anda masih boleh menerima panggilan dan bercakap dengan pelawat. Pintu masuk boleh dibuka dengan satu ketikan di telefon, dan di pintu masuk yang serasi, anda boleh menghidupkan Auto Open supaya ia terbuka secara automatik apabila anda sampai di rumah."
+          "answer": "Tidak. WIFIGATE boleh disambungkan ke interkom sedia ada, tertakluk pada semakan keserasian. Kami mengesyorkan supaya interkom dikekalkan, agar anda masih boleh menerima panggilan dan bercakap dengan pelawat. Pintu masuk boleh dibuka dengan satu ketikan di telefon, dan di pintu masuk yang serasi, anda boleh menghidupkan Auto Open supaya ia terbuka secara automatik apabila anda sampai di rumah."
         },
         {
           "question": "Apakah yang diterima oleh tetamu dalam pautan jemputan?",
@@ -841,7 +841,7 @@ export default {
             "Dari aplikasi",
             "Dari papan pemuka WIFIGATE Manager*"
           ],
-          "note": "* Dengan WIFIGATE Manager dan unit kawalan yang bersambung ke WiFi, anda boleh mengurus kebenaran dan melihat sejarah akses dari mana-mana sahaja melalui papan pemuka di laman web."
+          "note": "* Dengan WIFIGATE Manager dan unit kawalan yang bersambung ke WiFi, anda boleh mengurus kebenaran dan melihat sejarah akses dari mana-mana sahaja melalui papan pemuka dalam pelayar."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Berapa lamakah jemputan tetamu sah?",
-          "answer": "Jemputan pantas untuk kurier sah selama 15 minit hingga 24 jam, mengikut pilihan anda, dan tamat sendiri."
+          "answer": "Untuk jemputan biasa, anda memilih bila jemputan bermula dan bila ia tamat. Jemputan pantas, misalnya untuk kurier, sah selama 15 minit hingga 24 jam, mengikut pilihan anda. Kedua-duanya tamat sendiri."
         },
         {
           "question": "Bolehkah jawatankuasa pengurusan melihat siapa yang mempunyai akses?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Bolehkah kami melihat siapa yang masuk ke bangunan?",
-          "answer": "Boleh. Dalam sejarah akses, jawatankuasa atau syarikat pengurusan dapat melihat siapa yang membuka dan bila."
+          "answer": "Boleh. Apabila sejarah akses diaktifkan, jawatankuasa atau syarikat pengurusan dapat melihat siapa yang membuka dan bila."
         },
         {
           "question": "Bolehkah interkom sedia ada dikekalkan?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Log akses untuk operasi dan kawalan",
-          "text": "Setiap pembukaan direkodkan dengan nama pengguna, tarikh dan masa. Jadi, anda boleh menyemak pada bila-bila masa siapa yang masuk ke sesuatu tingkat, bilik stor atau tempat letak kereta."
+          "title": "Sejarah akses untuk operasi dan kawalan",
+          "text": "Apabila penyimpanan sejarah diaktifkan, setiap pembukaan direkodkan dengan nama pengguna, tarikh dan masa. Jadi, anda boleh menyemak pada bila-bila masa siapa yang masuk ke sesuatu tingkat, bilik stor atau tempat letak kereta."
         }
       ],
       "paragraph": "Bangunan pejabat perlu menyediakan akses yang mudah untuk pekerja, pelawat, pembekal dan pasukan operasi, tanpa membebankan kaunter penyambut tetamu dan tanpa mengurus kunci atau kad secara manual. Dengan WIFIGATE, anda boleh memberi kebenaran tetap kepada pekerja dan kebenaran sementara kepada pelawat, mengawal akses dari telefon, dan mengurus kemasukan dengan cara yang sesuai untuk persekitaran kerja yang moden, kemas dan teratur.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Adakah kemasukan direkodkan?",
-          "answer": "Ya. Setiap pembukaan direkodkan dengan nama pengguna, tarikh dan masa, jadi anda boleh menyemak pada bila-bila masa siapa yang masuk dan bila, untuk tujuan kawalan dan operasi."
+          "answer": "Ya, jika penyimpanan sejarah diaktifkan (tetapan lalai). Setiap pembukaan direkodkan dengan nama pengguna, tarikh dan masa, jadi anda boleh menyemak pada bila-bila masa siapa yang masuk dan bila, untuk tujuan kawalan dan operasi."
         },
         {
           "question": "Adakah akses dari telefon lebih selamat daripada pas atau kod?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Apakah beza antara kunci magnet dengan penahan elektrik pada bingkai pintu?",
-          "answer": "Kunci magnet memastikan pintu kekal tertutup dengan daya magnet. Penahan elektrik pula, yang juga dikenali sebagai Electric Strike, melepaskan cengkaman pada bingkai pintu supaya lidah kunci boleh keluar dan pintu boleh dibuka."
+          "answer": "Kunci magnet memastikan pintu kekal tertutup dengan daya magnet. Penahan elektrik pula, yang juga dikenali sebagai Electric Strike, dipasang pada bingkai pintu dan melepaskan lidah kunci supaya pintu boleh dibuka."
         },
         {
           "question": "Berapa ramaikah pekerja yang boleh ditambah pada unit kawalan pintu masuk?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Boleh. Dalam jemputan peribadi, kebenaran masuk hanya untuk nombor telefon orang yang dijemput."
         },
         {
-          "question": "Bolehkah sejarah pembukaan pintu premis disimpan?",
-          "answer": "Boleh. Pentadbir sistem menentukan sama ada penyimpanan sejarah pembukaan dihidupkan atau dimatikan."
+          "question": "Bolehkah sejarah akses pintu premis disimpan?",
+          "answer": "Boleh. Pentadbir sistem menentukan sama ada penyimpanan sejarah akses dihidupkan atau dimatikan."
         }
       ]
     },
@@ -1212,12 +1212,12 @@ export default {
         {
           "icon": "users",
           "title": "Akses tetap untuk ahli dan jurulatih, jemputan untuk tetamu",
-          "text": "Ahli, jurulatih dan kakitangan mendapat akses tetap dari telefon. Tetamu menerima jemputan untuk waktu yang anda pilih."
+          "text": "Ahli, jurulatih dan kakitangan mendapat akses tetap di telefon. Tetamu menerima jemputan untuk waktu yang anda pilih."
         },
         {
           "icon": "history",
           "title": "Ketahui siapa yang masuk dan bila",
-          "text": "Apabila bilangan orang yang datang berubah sepanjang hari, log akses menunjukkan siapa yang membuka pintu masuk dan bila."
+          "text": "Bilangan orang yang datang berubah sepanjang hari, dan sejarah akses menunjukkan siapa yang membuka pintu masuk dan bila."
         }
       ],
       "paragraph": "Kemudahan sukan, gelanggang padel, gelanggang tenis, gim dan pusat latihan perlu mengurus akses untuk ahli, jurulatih, kakitangan dan tetamu. Dengan WIFIGATE, anda boleh memberi akses sementara atau tetap dari telefon, kurang bergantung pada kunci atau kod yang dikongsi, dan menjadikan pengalaman masuk lebih baik untuk pengguna, terutamanya di tempat yang bilangan pelawatnya berubah sepanjang hari.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Jemputan tetamu",
             "Kebenaran masuk",
-            "Acara berjadual"
+            "Panduan arah"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Setiap pembukaan disimpan dengan nama pengguna dan masa, jadi sebarang pertanyaan tentang sesuatu kunjungan boleh dijawab daripada sejarah akses."
         }
       ],
-      "paragraph": "Ruang simpanan dan bilik loker biasanya bergantung pada kod yang dikongsi, pad kekunci dan kunci fizikal yang dibuat pendua, berpindah tangan dan jarang ditukar. WIFIGATE memindahkan akses ke telefon: setiap penyewa mendapat kebenaran peribadi untuk pintu pagar kompleks, pintu masuk bangunan dan juga unit simpanan atau loker yang dipasang dengan kunci elektrik. Apabila sewaan tamat, kebenaran itu dibatalkan dari aplikasi. Telefon berhubung terus dengan peranti di lokasi, tanpa kad SIM dan tanpa sambungan internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
+      "paragraph": "Ruang simpanan dan bilik loker biasanya bergantung pada kod yang dikongsi, pad kekunci dan kunci fizikal yang dibuat pendua, berpindah tangan dan jarang ditukar. WIFIGATE memindahkan akses ke telefon: setiap penyewa mendapat kebenaran peribadi untuk pintu pagar kompleks, pintu masuk bangunan dan juga unit simpanan atau loker yang dipasang dengan kunci elektrik. Apabila sewaan tamat, kebenaran itu dibatalkan dari aplikasi. Telefon berhubung terus dengan unit kawalan di lokasi, tanpa kad SIM dan tanpa sambungan internet di pintu, dan tanpa langganan bulanan untuk penggunaan biasa.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Tanpa SIM. Tanpa internet di pintu.",
-          "text": "Telefon berhubung terus dengan peranti di lokasi, dan penggunaan biasa tidak memerlukan langganan bulanan*.",
+          "text": "Telefon berhubung terus dengan unit kawalan di lokasi, dan penggunaan biasa tidak memerlukan langganan bulanan*.",
           "tags": [
             "Sambungan terus",
             "Tanpa langganan bulanan"

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Holidays too, in advance",
-        "text": "A holiday begins in the evening, like Shabbat, so you add one-time events for it in advance, up to 90 days ahead: on the eve of the holiday until midnight, and on the holiday itself from midnight until it ends. You can schedule Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Passover, and Shavuot this way, and each of these events is deleted automatically once its date has passed."
+        "text": "A holiday begins in the evening, like Shabbat, so you add one-time events for it in advance, up to 90 days ahead: on the eve of the holiday until midnight, and on the holiday itself from midnight until after it ends. You can schedule Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Passover, and Shavuot this way, and each of these events is deleted automatically once its date has passed."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Can the gate be set for holidays as well?",
-        "answer": "Yes. A holiday begins in the evening, like Shabbat, so you add a one-time event on the eve of the holiday until midnight and a one-time event on the holiday itself from midnight, up to 90 days ahead. Each of these events runs only on its date, and the two touch at midnight, so the gate stays open without a break. For a holiday that falls right before or after Shabbat, build the schedule the same way, day by day. A one-time event can't overlap the weekly event of the same day, so it covers only hours the weekly event doesn't."
+        "answer": "Yes. A holiday begins in the evening, like Shabbat, so you add a one-time event on the eve of the holiday until midnight and a one-time event on the holiday itself from midnight, up to 90 days ahead. Each of these events runs only on its date, and the two touch at midnight, so the gate stays open without a break. For a two-day holiday, such as Rosh Hashanah, or a holiday that falls right before or after Shabbat, build the schedule the same way, day by day. A one-time event can't overlap the weekly event of the same day, so it covers only hours the weekly event doesn't."
       },
       {
         "question": "Does the gate adjust to Shabbat start times on its own?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Can it be installed on my existing gate or barrier?",
-        "answer": "WIFIGATE connects to your existing gate or barrier control unit, so no separate timer is needed in the electrical panel, and outside scheduled events the gate keeps working with the remotes and the button. To check compatibility with your control unit, send us the gate's details on WhatsApp."
+        "answer": "Yes. WIFIGATE connects to your existing gate or barrier control unit, so no separate timer is needed in the electrical panel, and outside scheduled events the gate keeps working with the remotes and the button. To check compatibility with your control unit, send us the gate's details on WhatsApp."
       },
       {
         "question": "Does the gate need a SIM, a router, or internet?",

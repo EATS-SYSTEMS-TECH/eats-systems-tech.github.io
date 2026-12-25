@@ -61,7 +61,7 @@ const copy = {
       },
       {
         title: "Keamanan & Privasi",
-        text: "Komunikasi dengan perangkat dan data yang tersimpan dienkripsi, sehingga akses ke properti Anda dan informasi tentang akses itu tetap privat.",
+        text: "Komunikasi dengan pengontrol dan data yang tersimpan dienkripsi, sehingga akses ke properti Anda dan informasi tentang akses itu tetap privat.",
       },
       {
         title: "Tanpa Biaya Langganan",
@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Cocok untuk setiap pintu masuk",
     titleLines: ["Satu sistem.", "Untuk setiap pintu masuk."],
-    subtitle: "WIFIGATE bisa dipakai di beragam tempat dan untuk beragam kebutuhan",
+    subtitle: "WIFIGATE bisa dipakai di beragam tempat dan untuk beragam kebutuhan.",
     imageAlt: "Aplikasi WIFIGATE di ponsel, dengan gerbang rumah, tempat kerja, dan izin tamu dengan batas waktu",
   },
   automation: {
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["Lokal atau cloud.", "Pilihan ada di tangan Anda."],
     subtitle: "WIFIGATE bekerja secara lokal, langsung dari aplikasi dan tanpa layanan cloud. Paket langganan menambahkan fitur cloud untuk bisnis yang membutuhkan lebih.\nAnda yang menentukan, sesuai kebutuhan.",
     audienceLabel: "Ditujukan untuk",
-    promise: "Pengelolaan akses tamu otomatis untuk setiap reservasi.",
+    promise: "Pengelolaan otomatis akses tamu untuk setiap reservasi.",
     text: "Izin mulai berlaku saat check-in dan berakhir saat check-out.\nTanpa kartu, kunci, kode, atau kotak kunci.",
     audiences: ["Hotel", "Apartemen liburan", "Guest house", "Tempat parkir sewa", "Layanan penyimpanan", "Lapangan padel", "Dan lainnya…"],
     cta: "Jelajahi WIFIGATE Host",
@@ -102,14 +102,14 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat, aplikasi seluler, dan papan kontrol dengan terminal sekrup, USB Type-C dan input 12-24V, WiFi 6, Bluetooth LE, serta penerima 433.92MHz, beserta kemampuan platform: undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat pembukaan, Buka Otomatis, hingga 50 jadwal, pendaftaran remote digital, keamanan dan privasi, serta tanpa biaya langganan.",
+    imageAlt: "Gambaran umum sistem WIFIGATE: perangkat, aplikasi seluler, dan papan sirkuit dengan terminal sekrup, USB Type-C dan input 12-24V, WiFi 6, Bluetooth LE, serta penerima 433.92MHz, beserta kemampuan platform: undangan tamu tanpa batas, API otomatis untuk undangan tamu, tanpa SIM atau router, stabilitas, undangan tamu cepat, riwayat pembukaan, Buka Otomatis, hingga 50 jadwal, pendaftaran remote digital, keamanan dan privasi, serta tanpa biaya langganan.",
     eyebrow: "Video tutorial",
     title: "Mudah sejak hari pertama.",
     subtitle: "Panduan yang jelas untuk pemasangan, penggunaan sehari-hari, dan pengaturan lanjutan.",
     items: [
       "Memulai",
       "Menghubungkan dengan kode QR",
-      "Melihat log akses",
+      "Melihat riwayat akses",
       "Membuka pintu masuk",
       "Mendaftarkan remote RF",
       "Mengatur mode akses",

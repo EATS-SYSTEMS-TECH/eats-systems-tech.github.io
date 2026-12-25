@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Ook voor feestdagen, vooraf ingesteld",
-        "text": "Een feestdag begint net als sjabbat 's avonds. Daarom voeg je er van tevoren eenmalige acties voor toe, tot 90 dagen vooruit: op de vooravond tot middernacht, en op de feestdag zelf van middernacht tot het einde ervan. Zo zet je Rosj Hasjana, Jom Kipoer, Soekot, Simchat Tora, Pesach en Sjavoeot in het schema. Elk van deze acties wordt automatisch verwijderd zodra de datum voorbij is."
+        "text": "Een feestdag begint net als sjabbat 's avonds. Daarom voeg je er van tevoren eenmalige acties voor toe, tot 90 dagen vooruit: op de vooravond tot middernacht, en op de feestdag zelf van middernacht tot na het einde ervan. Zo zet je Rosj Hasjana, Jom Kipoer, Soekot, Simchat Tora, Pesach en Sjavoeot in het schema. Elk van deze acties wordt automatisch verwijderd zodra de datum voorbij is."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Kan ik de poort ook voor feestdagen instellen?",
-        "answer": "Ja. Een feestdag begint net als sjabbat 's avonds. Daarom voeg je een eenmalige actie toe op de vooravond tot middernacht en een eenmalige actie op de feestdag zelf vanaf middernacht, tot 90 dagen vooruit. Zo'n actie wordt alleen op de eigen datum uitgevoerd, en de twee acties sluiten om middernacht op elkaar aan, zodat de poort zonder onderbreking openblijft. Valt een feestdag direct voor of na sjabbat, dan stel je het schema op dezelfde manier in, dag voor dag. Een eenmalige actie kan niet overlappen met de wekelijkse actie van dezelfde dag en dekt dus alleen de uren die buiten de wekelijkse actie vallen."
+        "answer": "Ja. Een feestdag begint net als sjabbat 's avonds. Daarom voeg je een eenmalige actie toe op de vooravond tot middernacht en een eenmalige actie op de feestdag zelf vanaf middernacht, tot 90 dagen vooruit. Zo'n actie wordt alleen op de eigen datum uitgevoerd, en de twee acties sluiten om middernacht op elkaar aan, zodat de poort zonder onderbreking openblijft. Duurt een feest twee dagen, zoals Rosj Hasjana, of valt een feestdag direct voor of na sjabbat, dan stel je het schema op dezelfde manier in, dag voor dag. Een eenmalige actie kan niet overlappen met de wekelijkse actie van dezelfde dag en dekt dus alleen de uren die buiten de wekelijkse actie vallen."
       },
       {
         "question": "Past de poort zich vanzelf aan de begintijd van sjabbat aan?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Kan WIFIGATE op mijn bestaande poort of slagboom worden geïnstalleerd?",
-        "answer": "WIFIGATE wordt aangesloten op de bestaande besturing van de poort of slagboom, dus je hebt geen aparte tijdschakelaar in de meterkast nodig. Buiten de acties blijft de poort werken met de afstandsbedieningen en de knop. Wil je weten of je besturing geschikt is? Stuur ons de gegevens van je poort via WhatsApp."
+        "answer": "Ja. WIFIGATE wordt aangesloten op de bestaande besturing van de poort of slagboom, dus je hebt geen aparte tijdschakelaar in de meterkast nodig. Buiten de acties blijft de poort werken met de afstandsbedieningen en de knop. Wil je weten of je besturing geschikt is? Stuur ons de gegevens van je poort via WhatsApp."
       },
       {
         "question": "Is er bij de poort een simkaart, router of internet nodig?",

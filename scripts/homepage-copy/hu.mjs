@@ -80,7 +80,7 @@ const copy = {
   solutions: {
     eyebrow: "Bármilyen bejárathoz",
     titleLines: ["Egy rendszer.", "Minden bejárathoz."],
-    subtitle: "A WIFIGATE a legkülönfélébb helyeken és célokra használható",
+    subtitle: "A WIFIGATE a legkülönfélébb helyeken és célokra használható.",
     imageAlt: "A WIFIGATE alkalmazás egy telefonon, rajta az otthoni kapu, a munkahely és egy időkorlátos vendégjogosultság",
   },
   automation: {
@@ -88,7 +88,7 @@ const copy = {
     titleLines: ["Helyben vagy a felhőben.", "Ön dönt."],
     subtitle: "A WIFIGATE helyben működik, közvetlenül az alkalmazásból, felhőszolgáltatások nélkül. Az előfizetéses csomagok felhőalapú funkciókkal bővítik a rendszert azoknak a vállalkozásoknak, amelyeknek többre van szükségük.\nVálasszon az igényei szerint.",
     audienceLabel: "Kinek készült?",
-    promise: "Automatikus vendégbeléptetés minden foglaláshoz.",
+    promise: "Automatikusan kezelt vendégbeléptetés minden foglaláshoz.",
     text: "A jogosultság érkezéskor lép életbe, és távozáskor lejár.\nNincs kártya, nincs kulcs, nincs kód és nincs kulcsszéf.",
     audiences: ["Szállodák", "Apartmanok", "Panziók", "Kiadó parkolóhelyek", "Tárolóbérlés", "Padelpályák", "És sok más…"],
     cta: "Ismerje meg a WIFIGATE Hostot",
@@ -102,14 +102,14 @@ const copy = {
     },
   },
   productGuide: {
-    imageAlt: "A WIFIGATE rendszer áttekintése: az eszköz, a mobilalkalmazás és a vezérlőpanel sorkapcsokkal, USB Type-C csatlakozóval, 12–24 V-os bemenettel, Wi-Fi 6-tal, Bluetooth LE-vel és 433.92MHz-es vevővel, mellette a platform képességei: korlátlan számú vendégmeghívó, automatikus API a vendégmeghívókhoz, működés SIM-kártya és router nélkül, stabilitás, gyors vendégmeghívó, nyitási előzmények, automatikus nyitás, akár 50 esemény, távirányítók digitális betanítása, biztonság és adatvédelem, előfizetési díj nélkül.",
+    imageAlt: "A WIFIGATE rendszer áttekintése: az eszköz, a mobilalkalmazás és az áramköri lap sorkapcsokkal, USB Type-C csatlakozóval, 12–24 V-os bemenettel, Wi-Fi 6-tal, Bluetooth LE-vel és 433.92MHz-es vevővel, mellette a platform képességei: korlátlan számú vendégmeghívó, automatikus API a vendégmeghívókhoz, működés SIM-kártya és router nélkül, stabilitás, gyors vendégmeghívó, nyitási előzmények, automatikus nyitás, akár 50 esemény, távirányítók digitális betanítása, biztonság és adatvédelem, előfizetési díj nélkül.",
     eyebrow: "Oktatóvideók",
     title: "Már az első naptól egyszerű.",
     subtitle: "Világos útmutatás a telepítéshez, a mindennapi használathoz és a speciális beállításokhoz.",
     items: [
       "Első lépések",
       "Csatlakozás QR-kóddal",
-      "Belépési napló megtekintése",
+      "Belépési előzmények megtekintése",
       "Bejárat nyitása",
       "RF-távirányító betanítása",
       "Hozzáférési módok beállítása",

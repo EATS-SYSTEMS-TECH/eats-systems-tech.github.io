@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Kan grinden ställas in även för högtider?",
-        "answer": "Ja. En högtid börjar på kvällen, precis som shabbat. Därför lägger du till en engångshändelse på kvällen före högtiden fram till midnatt och en engångshändelse på högtidsdagen från midnatt, upp till 90 dagar framåt. Varje sådan händelse körs bara på sitt eget datum, och de två händelserna möts vid midnatt, så grinden står öppen utan avbrott. En högtid som ligger i anslutning till shabbat lägger du in på samma sätt, dag för dag. En engångshändelse kan inte överlappa veckohändelsen samma dag, så den täcker bara tider som veckohändelsen inte täcker."
+        "answer": "Ja. En högtid börjar på kvällen, precis som shabbat. Därför lägger du till en engångshändelse på kvällen före högtiden fram till midnatt och en engångshändelse på högtidsdagen från midnatt, upp till 90 dagar framåt. Varje sådan händelse körs bara på sitt eget datum, och de två händelserna möts vid midnatt, så grinden står öppen utan avbrott. En högtid på två dagar, som rosh hashana, eller en högtid som ligger i anslutning till shabbat lägger du in på samma sätt, dag för dag. En engångshändelse kan inte överlappa veckohändelsen samma dag, så den täcker bara tider som veckohändelsen inte täcker."
       },
       {
         "question": "Anpassar sig grinden själv efter när shabbat börjar?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Kan den installeras på den grind eller bom jag redan har?",
-        "answer": "WIFIGATE ansluts till styrenheten för den grind eller bom du redan har, så det behövs inget separat tidur i elcentralen, och när ingen händelse pågår fungerar grinden som förut med fjärrkontrollerna och knappen. Vill du veta om det passar din styrenhet? Skicka uppgifter om grinden till oss på WhatsApp."
+        "answer": "Ja. WIFIGATE ansluts till styrenheten för den grind eller bom du redan har, så det behövs inget separat tidur i elcentralen, och när ingen händelse pågår fungerar grinden som förut med fjärrkontrollerna och knappen. Vill du veta om det passar din styrenhet? Skicka uppgifter om grinden till oss på WhatsApp."
       },
       {
         "question": "Behövs SIM, router eller internet vid grinden?",

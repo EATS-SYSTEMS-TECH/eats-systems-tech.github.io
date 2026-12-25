@@ -1,6 +1,6 @@
-// scripts/niche-pages/fr.mjs
-// French: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/fr.mjs
+// French: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Accès intelligent pour portails, portes et parkings",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Le lien ne passe pas de main en main.",
-          "text": "Avec une invitation privée, l’autorisation d’accès est chiffrée et destinée uniquement au téléphone du voyageur invité, et non à toute personne qui aurait obtenu le code.",
+          "title": "L’autorisation ne se transmet pas.",
+          "text": "Avec une invitation privée, l’autorisation d’accès est chiffrée et destinée uniquement au téléphone du voyageur invité, et non à toute personne qui aurait reçu le lien.",
           "tags": [
             "Chiffrée",
             "Personnelle"
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Pour tout commerce équipé d’un rideau métallique électrique.",
-          "text": "Partout où vous voulez moins de clés et moins de télécommandes qui passent de main en main. Convient uniquement aux rideaux monophasés.",
+          "text": "Partout où vous voulez moins de clés et moins de télécommandes qui passent de main en main. WIFIGATE convient uniquement aux rideaux à moteur monophasé.",
           "tags": [
             "Boutiques",
             "Entrepôts",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Puis-je voir qui a ouvert le rideau, et quand ?",
-          "answer": "Oui. L’historique des accès indique qui a actionné le rideau et quand."
+          "answer": "Oui. Quand l’historique des accès est activé, il indique qui a actionné le rideau et quand."
         },
         {
           "question": "Faut-il remplacer le rideau ou le moteur ?",
@@ -318,7 +318,7 @@ export default {
           "text": "Vous payez le contrôleur une seule fois, sans abonnement mensuel ni paiement récurrent."
         }
       ],
-      "paragraph": "Résidents, employés, invités et fournisseurs passent tous par les portails électriques et les barrières de parking. Mais entre les télécommandes, les codes et les appels pour se faire ouvrir, la gestion devient vite pesante. WIFIGATE vous permet d’ouvrir le portail avec votre téléphone, de partager un accès permanent ou temporaire, d’utiliser l’ouverture automatique pour les utilisateurs réguliers et de créer des événements programmés selon vos besoins. Le système est conçu pour fonctionner de façon sécurisée, chiffrée et confidentielle, sans abonnement mensuel ni prélèvement automatique, et les télécommandes existantes peuvent rester en service en parallèle de l’application.",
+      "paragraph": "Résidents, employés, invités et fournisseurs passent tous par les portails électriques et les barrières de parking. Mais entre les télécommandes, les codes et les appels pour se faire ouvrir, la gestion devient vite pesante. WIFIGATE vous permet d’ouvrir le portail avec votre téléphone, de partager un accès permanent ou temporaire, d’utiliser l’ouverture automatique pour les utilisateurs réguliers et de créer des événements programmés selon vos besoins. Le système est conçu pour fonctionner de façon sécurisée, chiffrée et confidentielle, sans abonnement mensuel ni prélèvement automatique, et les télécommandes existantes compatibles avec le système peuvent rester en service en parallèle de l’application.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Faut-il une connexion Wi-Fi ou une carte SIM au portail ?",
-          "answer": "Non*. Près du portail, l’ouverture avec le téléphone fonctionne en Bluetooth et ne dépend pas d’internet.",
+          "answer": "Non*. Près du portail, l’ouverture avec le téléphone fonctionne en Bluetooth et ne nécessite ni internet ni carte SIM.",
           "note": "* Pour la gestion à distance depuis le tableau de bord WIFIGATE Manager, le contrôleur doit être connecté au Wi-Fi. Même dans ce cas, l’ouverture avec le téléphone près du portail continue de fonctionner en Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Puis-je voir qui a ouvert le portail, et quand ?",
           "answer": "Oui*. Quand l’historique des accès est activé, l’application indique qui a ouvert le portail et quand.",
-          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi-Fi, vous consultez l’historique et gérez les autorisations d’où que vous soyez, sur le tableau de bord en ligne."
+          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi-Fi, vous consultez l’historique et gérez les autorisations d’où que vous soyez, sur le tableau de bord dans le navigateur."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "J’ai déjà un interphone. Faut-il le retirer ?",
-          "answer": "Vous pouvez raccorder WIFIGATE à l’interphone existant, sous réserve d’une vérification de compatibilité. Nous vous conseillons de garder l’interphone pour continuer à recevoir les appels et à parler avec vos visiteurs. L’entrée s’ouvre en un clic sur votre téléphone et, si elle est compatible, vous pouvez activer Auto Open pour qu’elle s’ouvre automatiquement quand vous rentrez."
+          "answer": "Non. Vous pouvez raccorder WIFIGATE à l’interphone existant, sous réserve d’une vérification de compatibilité. Nous vous conseillons de garder l’interphone pour continuer à recevoir les appels et à parler avec vos visiteurs. L’entrée s’ouvre en un clic sur votre téléphone et, si elle est compatible, vous pouvez activer Auto Open pour qu’elle s’ouvre automatiquement quand vous rentrez."
         },
         {
           "question": "Que contient le lien d’invitation envoyé à un invité ?",
@@ -841,7 +841,7 @@ export default {
             "Depuis l’application",
             "Depuis le tableau de bord WIFIGATE Manager*"
           ],
-          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi-Fi, vous gérez les autorisations et consultez l’historique des accès d’où que vous soyez, sur le tableau de bord en ligne."
+          "note": "* Avec WIFIGATE Manager et un contrôleur connecté au Wi-Fi, vous gérez les autorisations et consultez l’historique des accès d’où que vous soyez, sur le tableau de bord dans le navigateur."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Combien de temps une invitation est-elle valable ?",
-          "answer": "Une invitation rapide pour un livreur est valable de 15 minutes à 24 heures, selon votre choix, et prend fin toute seule."
+          "answer": "Pour une invitation classique, vous choisissez quand elle commence et quand elle prend fin. Une invitation rapide, pour un livreur par exemple, est valable de 15 minutes à 24 heures, selon votre choix. Dans les deux cas, l’invitation prend fin toute seule."
         },
         {
           "question": "Le conseil syndical peut-il voir qui a accès ?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Peut-on voir qui est entré dans l’immeuble ?",
-          "answer": "Oui. Dans l’historique des accès, le conseil syndical ou le syndic voit qui a ouvert et quand."
+          "answer": "Oui. Quand l’historique des accès est activé, le conseil syndical ou le syndic voit qui a ouvert et quand."
         },
         {
           "question": "Peut-on garder l’interphone existant ?",
@@ -917,7 +917,7 @@ export default {
         {
           "icon": "history",
           "title": "Un historique des accès pour gérer et contrôler",
-          "text": "Chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez ainsi vérifier à tout moment qui a accédé à un étage, à la réserve ou au parking."
+          "text": "Quand la conservation de l’historique est activée, chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez ainsi vérifier à tout moment qui a accédé à un étage, à la réserve ou au parking."
         }
       ],
       "paragraph": "Un immeuble de bureaux doit offrir une entrée fluide aux employés, aux visiteurs, aux fournisseurs et aux services généraux, sans surcharger l’accueil et sans gestion manuelle des clés ou des badges. Avec WIFIGATE, vous donnez aux employés une autorisation permanente et aux visiteurs une autorisation temporaire, vous contrôlez l’accès depuis le téléphone et vous gérez les entrées d’une façon adaptée à un environnement de travail moderne, soigné et bien organisé.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Les entrées sont-elles enregistrées ?",
-          "answer": "Oui. Chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez donc vérifier à tout moment qui est entré et quand, pour le contrôle et la gestion de l’immeuble."
+          "answer": "Oui, si la conservation de l’historique est activée (c’est le cas par défaut). Chaque ouverture est enregistrée avec le nom de l’utilisateur, la date et l’heure. Vous pouvez donc vérifier à tout moment qui est entré et quand, pour le contrôle et la gestion de l’immeuble."
         },
         {
           "question": "L’accès par téléphone est-il plus sûr qu’un badge ou un code ?",
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Savoir qui est entré, et quand",
-          "text": "Quand la fréquentation varie au fil de la journée, l’historique des accès indique qui a ouvert l’entrée et quand."
+          "text": "La fréquentation varie au fil de la journée, et l’historique des accès indique qui a ouvert l’entrée et quand."
         }
       ],
       "paragraph": "Complexes sportifs, terrains de padel, courts de tennis, salles de sport et centres d’entraînement doivent gérer l’accès des abonnés, des coachs, du personnel et des invités. Avec WIFIGATE, vous donnez un accès temporaire ou permanent depuis votre téléphone, vous dépendez moins d’une clé ou d’un code partagé, et vous offrez une arrivée plus agréable aux utilisateurs, surtout là où la fréquentation varie au fil de la journée.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Invitations",
             "Autorisations",
-            "Événements programmés"
+            "Indications d’arrivée"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Comment savoir qui est entré dans l’espace de stockage, et quand ?",
-          "answer": "Grâce à l’historique des accès, dans l’application. Chaque ouverture est enregistrée avec le nom de l’utilisateur et l’heure, y compris les tentatives refusées, et les administrateurs du système peuvent exporter les 1 000 derniers enregistrements dans un fichier CSV qui s’ouvre dans Excel. La conservation de l’historique est activée par défaut, et l’administrateur peut la désactiver selon les règles du site."
+          "answer": "Grâce à l’historique des accès, dans l’application. Chaque ouverture est enregistrée avec le nom de l’utilisateur et l’heure. Les tentatives refusées sont enregistrées elles aussi, et les administrateurs du système peuvent exporter les 1 000 derniers enregistrements dans un fichier CSV qui s’ouvre dans Excel. La conservation de l’historique est activée par défaut, et l’administrateur peut la désactiver selon les règles du site."
         },
         {
           "question": "Faut-il un abonnement mensuel pour le contrôle d’accès intelligent d’un espace de stockage ?",

@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Bayramlar için de önceden",
-        "text": "Bayram da Şabat gibi akşam başlar; bu yüzden bayram için en fazla 90 gün önceden tek seferlik görevler eklersiniz: arife günü gece yarısına kadar, bayram günü ise gece yarısından bayram çıkana kadar. Roş Aşana, Yom Kipur, Sukot, Simhat Tora, Pesah ve Şavuot programa böyle girer; bu görevlerin her biri, tarihi geçtikten sonra kendiliğinden silinir."
+        "text": "Bayram da Şabat gibi akşam başlar; bu yüzden bayram için en fazla 90 gün önceden tek seferlik görevler eklersiniz: arife günü gece yarısına kadar, bayram günü ise gece yarısından bayram çıktıktan sonraki bir saate kadar. Roş Aşana, Yom Kipur, Sukot, Simhat Tora, Pesah ve Şavuot programa böyle girer; bu görevlerin her biri, tarihi geçtikten sonra kendiliğinden silinir."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Kapı bayramlar için de ayarlanabilir mi?",
-        "answer": "Evet. Bayram da Şabat gibi akşam başlar; bu yüzden arife gününe gece yarısına kadar süren, bayram gününe de gece yarısı başlayan tek seferlik birer görev eklersiniz. Bunu en fazla 90 gün önceden yapabilirsiniz. Bu görevlerin her biri yalnızca kendi tarihinde çalışır ve ikisi gece yarısı birleşir; böylece kapı kesintisiz açık kalır. Şabat'a bitişik bir bayramı da aynı şekilde, gün gün ayarlarsınız. Tek seferlik bir görev aynı günün haftalık göreviyle çakışamaz; bu yüzden yalnızca haftalık görevin dışında kalan saatleri kapsar."
+        "answer": "Evet. Bayram da Şabat gibi akşam başlar; bu yüzden arife gününe gece yarısına kadar süren, bayram gününe de gece yarısı başlayan tek seferlik birer görev eklersiniz. Bunu en fazla 90 gün önceden yapabilirsiniz. Bu görevlerin her biri yalnızca kendi tarihinde çalışır ve ikisi gece yarısı birleşir; böylece kapı kesintisiz açık kalır. Roş Aşana gibi iki gün süren veya Şabat'a bitişik olan bir bayramı da aynı şekilde, gün gün ayarlarsınız. Tek seferlik bir görev aynı günün haftalık göreviyle çakışamaz; bu yüzden yalnızca haftalık görevin dışında kalan saatleri kapsar."
       },
       {
         "question": "Kapı, Şabat giriş saatlerine kendiliğinden uyum sağlar mı?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "Mevcut kapıya veya bariyere kurulabilir mi?",
-        "answer": "WIFIGATE, mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir zamanlayıcıya gerek kalmaz. Görevlerin dışında kapı, kumandalarla ve düğmeyle çalışmaya devam eder. Kontrol ünitenizle uyumlu olup olmadığını öğrenmek için kapının bilgilerini bize WhatsApp'tan gönderin."
+        "answer": "Evet. WIFIGATE, mevcut kapının veya bariyerin kontrol ünitesine bağlanır; böylece elektrik panosunda ayrı bir zamanlayıcıya gerek kalmaz. Görevlerin dışında kapı, kumandalarla ve düğmeyle çalışmaya devam eder. Kontrol ünitenizle uyumlu olup olmadığını öğrenmek için kapının bilgilerini bize WhatsApp'tan gönderin."
       },
       {
         "question": "Kapıda SIM, modem veya internet gerekir mi?",

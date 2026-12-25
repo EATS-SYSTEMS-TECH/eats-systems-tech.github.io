@@ -1,6 +1,6 @@
-// scripts/niche-pages/en.mjs
-// English: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/en.mjs
+// English: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Smart Access Control for Gates, Doors, and Parking",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "The link doesn't get passed along.",
-          "text": "With a private guest invitation, access is encrypted and meant only for the phone of the guest you invited, not for anyone who gets hold of the code.",
+          "title": "Access doesn't get passed along.",
+          "text": "With a private guest invitation, access is encrypted and meant only for the phone of the guest you invited, not for anyone who gets hold of the link.",
           "tags": [
             "Encrypted",
             "Personal"
@@ -170,7 +170,7 @@ export default {
           "text": "Open and close from your phone when you're near the shutter and can see the whole area."
         }
       ],
-      "paragraph": "Roller shutters at businesses and shops are sometimes operated with remotes, keys, an outdoor key box, or switches mounted outside the premises. These can get lost, stay with former employees, be copied, or become exposed access points. Opening or closing with a key also means standing close to the control point, key in hand, and sometimes losing a clear view of the shutter area. WIFIGATE lets you move control into the app and place the access control indoors, where it's better protected, so you can open and close more conveniently, manage permissions for employees and suppliers, and rely less on keys, remotes, and exposed access points.",
+      "paragraph": "Roller shutters at businesses and shops are sometimes operated with remotes, keys, a key switch box outside the premises, or external switches. These can get lost, stay with former employees, be copied, or become exposed access points. Opening or closing with a key also means standing close to the control point, key in hand, and sometimes losing a clear view of the shutter area. WIFIGATE lets you move control into the app and place the access control indoors, where it's better protected, so you can open and close more conveniently, manage permissions for employees and suppliers, and rely less on keys, remotes, and exposed access points.",
       "benefits": [
         {
           "icon": "users",
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "For any business with an electric roller shutter.",
-          "text": "Wherever you want fewer keys and fewer remotes changing hands. Suitable for single-phase shutters only.",
+          "text": "Wherever you want fewer keys and fewer remotes changing hands. WIFIGATE is suitable only for shutters with a single-phase motor.",
           "tags": [
             "Shops",
             "Warehouses",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Can I see who opened the roller shutter and when?",
-          "answer": "Yes. The access history shows who operated the shutter and when."
+          "answer": "Yes. When access history is turned on, it shows who operated the shutter and when."
         },
         {
           "question": "Do I need to replace the shutter or the motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "You pay once for the controller, with no monthly subscription and no recurring payments."
         }
       ],
-      "paragraph": "Electric gates and parking barriers serve residents, employees, guests, and suppliers, but juggling remotes, codes, and calls asking someone to open the gate quickly becomes a hassle. WIFIGATE lets you open the gate from your phone, share permanent or temporary access, use Auto Open for regular users, and set scheduled events as needed. The system is built for secure, private, encrypted operation with no monthly subscription or recurring charges, and you can keep using existing remotes alongside control from the app.",
+      "paragraph": "Electric gates and parking barriers serve residents, employees, guests, and suppliers, but juggling remotes, codes, and calls asking someone to open the gate quickly becomes a hassle. WIFIGATE lets you open the gate from your phone, share permanent or temporary access, use Auto Open for regular users, and set scheduled events as needed. The system is built for secure, private, encrypted operation with no monthly subscription or recurring charges, and you can keep using existing remotes that are compatible with the system alongside control from the app.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Does the gate need a Wi-Fi connection or a SIM card?",
-          "answer": "No*. Opening from your phone near the gate works over Bluetooth and doesn't depend on the internet.",
+          "answer": "No*. Opening from your phone near the gate works over Bluetooth and doesn't require internet or a SIM card.",
           "note": "* For remote management from the WIFIGATE Manager dashboard, connect the controller to Wi-Fi. Even then, opening from your phone near the gate keeps working over Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "I already have an intercom. Do I need to remove it?",
-          "answer": "You can connect WIFIGATE to your existing intercom, subject to a compatibility check. We recommend keeping the intercom so you can still get calls and talk with visitors. You can open the entrance with a tap on your phone, and at compatible entrances you can turn on Auto Open so it opens automatically when you get home."
+          "answer": "No. You can connect WIFIGATE to your existing intercom, subject to a compatibility check. We recommend keeping the intercom so you can still get calls and talk with visitors. You can open the entrance with a tap on your phone, and at compatible entrances you can turn on Auto Open so it opens automatically when you get home."
         },
         {
           "question": "What does a guest get in the invitation link?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "How long is a guest invitation valid?",
-          "answer": "A quick invitation for a courier is valid for 15 minutes to 24 hours, as you choose, and ends on its own."
+          "answer": "For a regular invitation, you choose when it starts and when it ends. A quick invitation, for example for a courier, is valid for 15 minutes to 24 hours, as you choose. Either way, it ends on its own."
         },
         {
           "question": "Can the residents' association see who has access?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Can I see who entered the building?",
-          "answer": "Yes. The access history shows the residents' association or management company who opened the entrance and when."
+          "answer": "Yes. When access history is turned on, the residents' association or management company can see who opened the entrance and when."
         },
         {
           "question": "Can we keep the existing intercom?",
@@ -917,7 +917,7 @@ export default {
         {
           "icon": "history",
           "title": "Access history for operations and oversight",
-          "text": "Every opening is recorded with the user's name, the date, and the time, so you can check at any moment who entered a floor, the storeroom, or the parking garage."
+          "text": "When history saving is on, every opening is recorded with the user's name, the date, and the time, so you can check at any moment who entered a floor, the storeroom, or the parking garage."
         }
       ],
       "paragraph": "Office buildings need easy entry for employees, visitors, suppliers, and operations teams, without overloading reception or managing keys and cards by hand. WIFIGATE lets you give employees permanent access and visitors temporary access, control entry from your phone, and manage it all in a way that fits a modern, clean, and organized workplace.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Is there a record of entries?",
-          "answer": "Yes. Every opening is recorded with the user's name, the date, and the time, so you can check at any time who came in and when, for oversight and operations."
+          "answer": "Yes, if history saving is on (the default). Every opening is recorded with the user's name, the date, and the time, so you can check at any time who came in and when, for oversight and operations."
         },
         {
           "question": "Is phone access more secure than a badge or code?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "What's the difference between a magnetic lock and an electric strike in the door frame?",
-          "answer": "A magnetic lock holds the door closed with magnetic force. An electric strike releases the catch in the door frame so that the lock's latch can slide out and the door can open."
+          "answer": "A magnetic lock holds the door closed with magnetic force. An electric strike is installed in the door frame and releases the lock's latch so the door can open."
         },
         {
           "question": "How many employees can I add to the entry door controller?",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Guest invitations",
             "Permissions",
-            "Scheduled events"
+            "Directions"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "How do I know who entered the storage area and when?",
-          "answer": "From the access history in the app. Every opening is saved with the user's name and the time, including denied attempts, and admins can export the latest 1,000 records to a CSV file that opens in Excel. History saving is on by default, and the admin can turn it off to suit the site's policies."
+          "answer": "From the access history in the app. Every opening is saved with the user's name and the time. Denied attempts are saved too, and admins can export the latest 1,000 records to a CSV file that opens in Excel. History saving is on by default, and the admin can turn it off to suit the site's policies."
         },
         {
           "question": "Does smart access control for storage units require a monthly subscription?",

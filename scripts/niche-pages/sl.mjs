@@ -1,6 +1,6 @@
-// scripts/niche-pages/sl.mjs
-// Slovenian: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/sl.mjs
+// Slovenian: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Pametni nadzor dostopa za vrata in parkirišča",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Povezava ne kroži naprej.",
-          "text": "Pri zasebnem povabilu je dovoljenje za vstop šifrirano in namenjeno samo telefonu povabljenega gosta, ne pa vsakomur, ki dobi kodo.",
+          "title": "Dovoljenje ni prenosljivo.",
+          "text": "Pri zasebnem povabilu je dovoljenje za vstop šifrirano in namenjeno samo telefonu povabljenega gosta, ne pa vsakomur, ki dobi povezavo.",
           "tags": [
             "Šifrirano",
             "Osebno"
@@ -119,7 +119,7 @@ export default {
         }
       ],
       "seoTitle": "WIFIGATE | Digitalni dostop za goste: hoteli, Airbnb, letovišča",
-      "seoDescription": "Z WIFIGATE hoteli, nastanitve Airbnb in letovišča vsakemu gostu podelijo osebni digitalni dostop na telefonu, brez ključev, magnetnih kartic in skrinjic za ključe.",
+      "seoDescription": "Z WIFIGATE hoteli, nastanitve Airbnb in letovišča vsakemu gostu dajo osebni digitalni dostop na telefonu, brez ključev, magnetnih kartic in skrinjic za ključe.",
       "imageAlt": "Gostje s telefonom odpirajo vrata hotelske sobe na sodobnem hodniku",
       "faq": [
         {
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Za vsako podjetje z električno roleto.",
-          "text": "Povsod, kjer želite manj ključev in manj daljincev, ki krožijo iz rok v roke. Primerno samo za enofazne rolete.",
+          "text": "Povsod, kjer želite manj ključev in manj daljincev, ki krožijo iz rok v roke. WIFIGATE je primeren samo za rolete z enofaznim motorjem.",
           "tags": [
             "Trgovine",
             "Skladišča",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Ali lahko vidim, kdo je odprl roleto in kdaj?",
-          "answer": "Da. V zgodovini dejanj vidite, kdo je upravljal roleto in kdaj."
+          "answer": "Da. Ko je zgodovina vstopov vklopljena, v njej vidite, kdo je upravljal roleto in kdaj."
         },
         {
           "question": "Ali moram zamenjati roleto ali motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Napravo plačate enkrat, brez mesečne naročnine in brez ponavljajočih se plačil."
         }
       ],
-      "paragraph": "Električna dvoriščna vrata in parkirne zapornice uporabljajo stanovalci, zaposleni, gostje in dobavitelji, vendar ukvarjanje z daljinci, kodami in klici za odpiranje vrat hitro postane naporno. Z WIFIGATE vrata odprete s telefonom, delite stalen ali začasen dostop, rednim uporabnikom vklopite samodejno odpiranje in po potrebi nastavite načrtovane dogodke. Sistem je zasnovan za varno, šifrirano in zasebno delovanje, brez mesečne naročnine ali trajnika, poleg upravljanja iz aplikacije pa lahko še naprej uporabljate tudi obstoječe daljince.",
+      "paragraph": "Električna dvoriščna vrata in parkirne zapornice uporabljajo stanovalci, zaposleni, gostje in dobavitelji, vendar ukvarjanje z daljinci, kodami in klici za odpiranje vrat hitro postane naporno. Z WIFIGATE vrata odprete s telefonom, delite stalen ali začasen dostop, rednim uporabnikom vklopite samodejno odpiranje in po potrebi nastavite načrtovane dogodke. Sistem je zasnovan za varno, šifrirano in zasebno delovanje, brez mesečne naročnine ali trajnika, poleg upravljanja iz aplikacije pa lahko še naprej uporabljate tudi obstoječe daljince, ki so združljivi s sistemom.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Zgodovina odpiranj",
+            "heading": "Zgodovina vstopov",
             "status": "Danes",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Zgodovina odpiranj. Nadzor in preglednost.",
+          "title": "Zgodovina vstopov. Nadzor in preglednost.",
           "text": "V zgodovini nedavnih vstopov vidite, kdo je odprl vrata in kdaj.",
           "tags": [
             "Zgodovina na voljo",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Ali je pri dvoriščnih vratih potrebna povezava WiFi ali kartica SIM?",
-          "answer": "Ne*. Odpiranje s telefonom pri vratih deluje prek povezave Bluetooth in ni odvisno od interneta.",
+          "answer": "Ne*. Odpiranje s telefonom pri vratih deluje prek povezave Bluetooth in ne potrebuje ne interneta ne kartice SIM.",
           "note": "* Za upravljanje na daljavo z nadzorne plošče WIFIGATE Manager krmilnik povežete z omrežjem WiFi. Tudi takrat odpiranje s telefonom pri vratih še naprej deluje prek povezave Bluetooth."
         },
         {
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Domofon že imam. Ali ga moram odstraniti?",
-          "answer": "WIFIGATE lahko povežete z obstoječim domofonom, če preverjanje potrdi združljivost. Priporočamo, da domofon obdržite, saj boste tako še naprej prejemali klice in se pogovarjali z obiskovalci. Vhod lahko odprete z dotikom na telefonu, pri združljivih vhodih pa lahko vklopite Auto Open, da se vhod ob prihodu domov odpre samodejno."
+          "answer": "Ne. WIFIGATE lahko povežete z obstoječim domofonom, če preverjanje potrdi združljivost. Priporočamo, da domofon obdržite, saj boste tako še naprej prejemali klice in se pogovarjali z obiskovalci. Vhod lahko odprete z dotikom na telefonu, pri združljivih vhodih pa lahko vklopite Auto Open, da se vhod ob prihodu domov odpre samodejno."
         },
         {
           "question": "Kaj gost prejme v povezavi s povabilom?",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Kako dolgo velja povabilo za gosta?",
-          "answer": "Hitro povabilo za kurirja velja od 15 minut do 24 ur, kot izberete, nato pa samodejno poteče."
+          "answer": "Pri običajnem povabilu izberete, kdaj začne in kdaj neha veljati. Hitro povabilo, na primer za kurirja, velja od 15 minut do 24 ur, kot izberete. V obeh primerih samodejno poteče."
         },
         {
           "question": "Ali odbor etažnih lastnikov vidi, kdo ima dostop?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Ali lahko vidimo, kdo je vstopil v stavbo?",
-          "answer": "Da. Odbor ali upravnik v zgodovini vstopov vidi, kdo je odprl in kdaj."
+          "answer": "Da. Ko je zgodovina vstopov vklopljena, odbor ali upravnik vidi, kdo je odprl in kdaj."
         },
         {
           "question": "Ali lahko obdržimo obstoječi domofon?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Dnevnik vstopov za organizacijo dela in nadzor",
-          "text": "Vsako odpiranje se zabeleži z imenom uporabnika, datumom in uro. Tako lahko kadar koli preverite, kdo je vstopil v nadstropje, skladišče ali na parkirišče."
+          "title": "Zgodovina vstopov za organizacijo dela in nadzor",
+          "text": "Ko je shranjevanje zgodovine vklopljeno, se vsako odpiranje zabeleži z imenom uporabnika, datumom in uro. Tako lahko kadar koli preverite, kdo je vstopil v nadstropje, skladišče ali na parkirišče."
         }
       ],
       "paragraph": "Poslovne stavbe morajo zaposlenim, obiskovalcem, dobaviteljem in operativnim ekipam zagotoviti udoben vstop, ne da bi obremenile recepcijo ali ročno urejale ključe in kartice. Z WIFIGATE zaposlenim podelite stalna dovoljenja, obiskovalcem pa začasna, dostop nadzorujete s telefonom in vstope upravljate tako, kot ustreza sodobnemu, preglednemu in urejenemu poslovnemu okolju.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Ali se vstopi beležijo?",
-          "answer": "Da. Vsako odpiranje se zabeleži z imenom uporabnika, datumom in uro, zato lahko za potrebe nadzora in organizacije dela kadar koli preverite, kdo je vstopil in kdaj."
+          "answer": "Da, če je shranjevanje zgodovine vklopljeno (privzeta nastavitev). Vsako odpiranje se zabeleži z imenom uporabnika, datumom in uro, zato lahko za potrebe nadzora in organizacije dela kadar koli preverite, kdo je vstopil in kdaj."
         },
         {
           "question": "Ali je dostop s telefonom varnejši od kartice ali kode?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Kakšna je razlika med magnetno ključavnico in električnim prijemnikom v podboju?",
-          "answer": "Magnetna ključavnica drži vrata zaprta z magnetno silo. Električni prijemnik, imenovan tudi Electric Strike, sprosti zapiralo v podboju, da lahko jeziček ključavnice zdrsne ven in se vrata odprejo."
+          "answer": "Magnetna ključavnica drži vrata zaprta z magnetno silo. Električni prijemnik, imenovan tudi Electric Strike, je vgrajen v podboj in sprosti jeziček ključavnice, da se vrata odprejo."
         },
         {
           "question": "Koliko zaposlenih lahko dodam v krmilnik vhodnih vrat?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Da. Pri zasebnem povabilu je dovoljenje za vstop namenjeno telefonski številki povabljene osebe."
         },
         {
-          "question": "Ali je mogoče shranjevati zgodovino odpiranj vrat v podjetju?",
-          "answer": "Da. Skrbnik sistema odloči, ali bo shranjevanje zgodovine odpiranj vklopil ali izklopil."
+          "question": "Ali je mogoče shranjevati zgodovino vstopov za vrata podjetja?",
+          "answer": "Da. Skrbnik sistema odloči, ali bo shranjevanje zgodovine vstopov vklopil ali izklopil."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Veste, kdo je vstopil in kdaj",
-          "text": "Ko se obisk čez dan spreminja, dnevnik vstopov pokaže, kdo je odprl vhod in kdaj."
+          "text": "Obisk se čez dan spreminja, zgodovina vstopov pa pokaže, kdo je odprl vhod in kdaj."
         }
       ],
       "paragraph": "Športni objekti, igrišča za padel in tenis, fitnesi in vadbeni centri morajo urejati dostop za člane, trenerje, osebje in goste. Z WIFIGATE s telefonom podelite začasen ali stalen dostop, zmanjšate odvisnost od skupnega ključa ali kode in uporabnikom olajšate vstop, zlasti v objektih, kjer se obisk čez dan spreminja.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Povabila za goste",
             "Dovoljenja",
-            "Načrtovani dogodki"
+            "Navodila za prihod"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Vsako odpiranje se shrani z imenom uporabnika in uro, zato odgovor na vsako vprašanje o obisku najdete v zgodovini vstopov."
         }
       ],
-      "paragraph": "V skladiščih z boksi in prostorih z omaricami se dostop običajno ureja s skupnimi kodami, tipkovnicami in fizičnimi ključi, ki se kopirajo, krožijo iz rok v roke in se le redko zamenjajo. WIFIGATE dostop preseli na telefon: vsak najemnik dobi osebno dovoljenje za dvoriščna vrata kompleksa, vhod v stavbo in, kjer je to nameščeno, tudi za skladiščni boks ali omarico z električno ključavnico. Ko se najem konča, dovoljenje odstranite v aplikaciji. Telefon komunicira neposredno z napravo na lokaciji, brez kartice SIM in internetne povezave pri vratih ter brez mesečne naročnine za običajno uporabo.",
+      "paragraph": "V skladiščih z boksi in prostorih z omaricami se dostop običajno ureja s skupnimi kodami, kodnimi tipkovnicami in fizičnimi ključi, ki se kopirajo, krožijo iz rok v roke in se le redko zamenjajo. WIFIGATE dostop preseli na telefon: vsak najemnik dobi osebno dovoljenje za dvoriščna vrata kompleksa, vhod v stavbo in, kjer je to nameščeno, tudi za skladiščni boks ali omarico z električno ključavnico. Ko se najem konča, dovoljenje odstranite v aplikaciji. Telefon komunicira neposredno s krmilnikom na lokaciji, brez kartice SIM in internetne povezave pri vratih ter brez mesečne naročnine za običajno uporabo.",
       "benefits": [
         {
           "icon": "user-check",
@@ -1472,7 +1472,7 @@ export default {
         {
           "icon": "sim-off",
           "title": "Brez kartice SIM. Brez interneta pri vratih.",
-          "text": "Telefon komunicira neposredno z napravo na lokaciji, za običajno uporabo pa ni mesečne naročnine*.",
+          "text": "Telefon komunicira neposredno s krmilnikom na lokaciji, za običajno uporabo pa ni mesečne naročnine*.",
           "tags": [
             "Neposredna povezava",
             "Brez mesečne naročnine"
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Kako vem, kdo je vstopil v skladišče in kdaj?",
-          "answer": "Iz zgodovine vstopov v aplikaciji. Vsako odpiranje se shrani z imenom uporabnika in uro, vključno z zavrnjenimi poskusi, skrbniki sistema pa lahko zadnjih 1.000 zapisov izvozijo v datoteko CSV, ki se odpre v Excelu. Shranjevanje zgodovine je privzeto vklopljeno, skrbnik pa ga lahko izklopi, če tako zahtevajo pravila kompleksa."
+          "answer": "Iz zgodovine vstopov v aplikaciji. Vsako odpiranje se shrani z imenom uporabnika in uro. Shranijo se tudi zavrnjeni poskusi, skrbniki sistema pa lahko zadnjih 1.000 zapisov izvozijo v datoteko CSV, ki se odpre v Excelu. Shranjevanje zgodovine je privzeto vklopljeno, skrbnik pa ga lahko izklopi, če tako zahtevajo pravila kompleksa."
         },
         {
           "question": "Ali pametni nadzor dostopa za skladišča zahteva mesečno naročnino?",

@@ -12,7 +12,7 @@ export default {
   legal: "בהמשך אתם מסכימים ל{terms} ול{privacy}.",
   terms: "תנאים",
   privacy: "מדיניות הפרטיות",
-  chooseLanguage: "בחר שפה",
+  chooseLanguage: "בחירת שפה",
   close: "סגירה",
   stagingTitle: "סביבת בדיקה מקומית",
   stagingText: "משתמשים בחשבונות Google או Apple מדומים. אין צורך בסיסמה של הספק.",

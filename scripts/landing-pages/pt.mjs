@@ -18,7 +18,7 @@ export default {
       {
         "icon": "calendar",
         "title": "Também para as festividades, com antecedência",
-        "text": "As festividades começam ao anoitecer, tal como o Shabat, por isso são programadas com eventos pontuais, até 90 dias antes: na véspera, até à meia-noite, e no dia festivo, desde a meia-noite até ao fim da festividade. Pode assim programar Rosh Hashaná, Yom Kipur, Sucot, Simchat Torá, Pessach e Shavuot, e cada um destes eventos apaga-se sozinho depois de a data passar."
+        "text": "As festividades começam ao anoitecer, tal como o Shabat, por isso são programadas com eventos pontuais, até 90 dias antes: na véspera, até à meia-noite, e no dia festivo, desde a meia-noite até depois do fim da festividade. Pode assim programar Rosh Hashaná, Yom Kipur, Sucot, Simchat Torá, Pessach e Shavuot, e cada um destes eventos apaga-se sozinho depois de a data passar."
       },
       {
         "icon": "gate",
@@ -189,7 +189,7 @@ export default {
       },
       {
         "question": "Também é possível programar o portão para as festividades?",
-        "answer": "Sim. As festividades começam ao anoitecer, tal como o Shabat, por isso adicione, até 90 dias antes, um evento pontual na véspera, até à meia-noite, e outro no dia festivo, a partir da meia-noite. Cada um destes eventos só funciona na sua data, e os dois encontram-se à meia-noite, pelo que o portão fica aberto sem interrupção. Se a festividade calhar logo antes ou logo depois do Shabat, faça o mesmo, dia após dia. Um evento pontual não pode sobrepor-se ao evento semanal do mesmo dia, por isso só cobre as horas que o evento semanal não cobre."
+        "answer": "Sim. As festividades começam ao anoitecer, tal como o Shabat, por isso adicione, até 90 dias antes, um evento pontual na véspera, até à meia-noite, e outro no dia festivo, a partir da meia-noite. Cada um destes eventos só funciona na sua data, e os dois encontram-se à meia-noite, pelo que o portão fica aberto sem interrupção. Se a festividade durar dois dias, como Rosh Hashaná, ou calhar logo antes ou logo depois do Shabat, faça o mesmo, dia após dia. Um evento pontual não pode sobrepor-se ao evento semanal do mesmo dia, por isso só cobre as horas que o evento semanal não cobre."
       },
       {
         "question": "O portão ajusta-se sozinho às horas de entrada do Shabat?",
@@ -213,7 +213,7 @@ export default {
       },
       {
         "question": "É possível instalá-lo no portão ou na barreira que já tenho?",
-        "answer": "A WIFIGATE liga-se à central existente do portão ou da barreira, por isso não é preciso um temporizador à parte no quadro elétrico e, fora dos eventos, o portão continua a funcionar com os comandos e com o botão. Para verificar a compatibilidade com a sua central, envie-nos os dados do portão por WhatsApp."
+        "answer": "Sim. A WIFIGATE liga-se à central existente do portão ou da barreira, por isso não é preciso um temporizador à parte no quadro elétrico e, fora dos eventos, o portão continua a funcionar com os comandos e com o botão. Para verificar a compatibilidade com a sua central, envie-nos os dados do portão por WhatsApp."
       },
       {
         "question": "É preciso SIM, router ou internet no portão?",

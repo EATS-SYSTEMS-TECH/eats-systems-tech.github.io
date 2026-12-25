@@ -1,6 +1,6 @@
-// scripts/niche-pages/sk.mjs
-// Slovak: homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/sk.mjs
+// Slovak: homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Inteligentný prístup k bránam, dverám a parkoviskám",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "Odkaz sa nešíri ďalej.",
-          "text": "Pri súkromnej pozvánke je oprávnenie na vstup šifrované a určené len pre telefón pozvaného hosťa, nie pre každého, kto sa dostane ku kódu.",
+          "title": "Oprávnenie neprejde na nikoho iného.",
+          "text": "Pri súkromnej pozvánke je oprávnenie na vstup šifrované a určené len pre telefón pozvaného hosťa, nie pre každého, kto dostane odkaz.",
           "tags": [
             "Šifrované",
             "Osobné"
@@ -119,7 +119,7 @@ export default {
         }
       ],
       "seoTitle": "WIFIGATE | Digitálny vstup pre hotely, Airbnb a rezorty",
-      "seoDescription": "S WIFIGATE dajú hotely, Airbnb a rezorty každému hosťovi do telefónu osobné digitálne oprávnenie na vstup, bez kľúčov, magnetických kariet a schránok.",
+      "seoDescription": "S WIFIGATE dajú hotely, Airbnb a rezorty každému hosťovi do telefónu osobné digitálne oprávnenie na vstup, bez kľúčov, magnetických kariet a schránok na kľúče.",
       "imageAlt": "Hostia otvárajú telefónom dvere hotelovej izby na modernej chodbe",
       "faq": [
         {
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Pre každú firmu s elektrickou roletou.",
-          "text": "Všade tam, kde chcete menej kľúčov a menej ovládačov kolujúcich z ruky do ruky. Vhodné len pre jednofázové rolety.",
+          "text": "Všade tam, kde chcete menej kľúčov a menej ovládačov kolujúcich z ruky do ruky. WIFIGATE je vhodný len pre rolety s jednofázovým motorom.",
           "tags": [
             "Obchody",
             "Sklady",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Uvidím, kto a kedy roletu otvoril?",
-          "answer": "Áno. V histórii vidíte, kto a kedy roletu ovládal."
+          "answer": "Áno. Keď je história vstupov zapnutá, vidíte v nej, kto a kedy roletu ovládal."
         },
         {
           "question": "Musím vymeniť roletu alebo motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Za zariadenie zaplatíte raz, bez mesačného predplatného a bez opakovaných platieb."
         }
       ],
-      "paragraph": "Elektrické brány a parkovacie závory používajú obyvatelia, zamestnanci, hostia aj dodávatelia. Starosti s ovládačmi, kódmi a telefonátmi s prosbou o otvorenie brány však rýchlo narastú. S WIFIGATE otvoríte bránu telefónom, poskytnete trvalý alebo dočasný prístup, pravidelným používateľom zapnete automatické otváranie a podľa potreby nastavíte plánované udalosti. Systém je navrhnutý na bezpečnú, šifrovanú a súkromnú prevádzku bez mesačného predplatného či trvalého príkazu a popri aplikácii môžete ďalej používať aj existujúce ovládače.",
+      "paragraph": "Elektrické brány a parkovacie závory používajú obyvatelia, zamestnanci, hostia aj dodávatelia. Starosti s ovládačmi, kódmi a telefonátmi s prosbou o otvorenie brány však rýchlo narastú. S WIFIGATE otvoríte bránu telefónom, poskytnete trvalý alebo dočasný prístup, pravidelným používateľom zapnete automatické otváranie a podľa potreby nastavíte plánované udalosti. Systém je navrhnutý na bezpečnú, šifrovanú a súkromnú prevádzku bez mesačného predplatného či trvalého príkazu a popri aplikácii môžete ďalej používať aj existujúce ovládače kompatibilné so systémom.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "História otvorení",
+            "heading": "História vstupov",
             "status": "Dnes",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "História otvorení. Kontrola a prehľad.",
+          "title": "História vstupov. Kontrola a prehľad.",
           "text": "V histórii posledných vstupov vidíte, kto a kedy otvoril bránu.",
           "tags": [
             "Dostupná história",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "Potrebuje brána pripojenie k WiFi alebo SIM kartu?",
-          "answer": "Nie*. Otváranie telefónom v blízkosti brány funguje cez Bluetooth a nezávisí od internetu.",
+          "answer": "Nie*. Otváranie telefónom v blízkosti brány funguje cez Bluetooth a nevyžaduje internet ani SIM kartu.",
           "note": "* Na správu na diaľku cez ovládací panel WIFIGATE Manager treba riadiacu jednotku pripojiť k WiFi. Aj vtedy otváranie telefónom v blízkosti brány ďalej funguje cez Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Uvidím, kto a kedy otvoril bránu?",
           "answer": "Áno*. Keď je história vstupov zapnutá, v aplikácii vidíte, kto a kedy otvoril bránu.",
-          "note": "* S WIFIGATE Manager a riadiacou jednotkou pripojenou k WiFi môžete prezerať históriu a spravovať oprávnenia odkiaľkoľvek cez ovládací panel na webe."
+          "note": "* S WIFIGATE Manager a riadiacou jednotkou pripojenou k WiFi môžete prezerať históriu a spravovať oprávnenia odkiaľkoľvek cez ovládací panel v prehliadači."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Už mám domový telefón. Musím ho odstrániť?",
-          "answer": "WIFIGATE sa po overení kompatibility dá pripojiť k existujúcemu domovému telefónu. Domový telefón odporúčame ponechať, aby vám návštevníci mohli ďalej zvoniť a vy ste sa s nimi mohli rozprávať. Vstup otvoríte ťuknutím v telefóne a pri kompatibilných vstupoch môžete zapnúť Auto Open, aby sa pri príchode domov otvorili automaticky."
+          "answer": "Nie. WIFIGATE sa po overení kompatibility dá pripojiť k existujúcemu domovému telefónu. Domový telefón odporúčame ponechať, aby vám návštevníci mohli ďalej zvoniť a vy ste sa s nimi mohli rozprávať. Vstup otvoríte ťuknutím v telefóne a pri kompatibilných vstupoch môžete zapnúť Auto Open, aby sa pri príchode domov otvorili automaticky."
         },
         {
           "question": "Čo hosť dostane v odkaze s pozvánkou?",
@@ -841,7 +841,7 @@ export default {
             "Z aplikácie",
             "Z ovládacieho panela WIFIGATE Manager*"
           ],
-          "note": "* S WIFIGATE Manager a riadiacou jednotkou pripojenou k WiFi môžete spravovať oprávnenia a prezerať históriu vstupov odkiaľkoľvek cez ovládací panel na webe."
+          "note": "* S WIFIGATE Manager a riadiacou jednotkou pripojenou k WiFi môžete spravovať oprávnenia a prezerať históriu vstupov odkiaľkoľvek cez ovládací panel v prehliadači."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Ako dlho platí pozvánka pre hosťa?",
-          "answer": "Rýchla pozvánka pre kuriéra platí 15 minút až 24 hodín, podľa vášho výberu, a potom sama vyprší."
+          "answer": "Pri bežnej pozvánke si vyberiete, kedy začne a kedy prestane platiť. Rýchla pozvánka, napríklad pre kuriéra, platí 15 minút až 24 hodín, podľa vášho výberu. V oboch prípadoch vyprší sama."
         },
         {
           "question": "Vidí výbor spoločenstva vlastníkov, kto má prístup?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Dá sa zistiť, kto vošiel do domu?",
-          "answer": "Áno. Výbor alebo správcovská spoločnosť vidí v histórii vstupov, kto otvoril a kedy."
+          "answer": "Áno. Keď je história vstupov zapnutá, výbor alebo správcovská spoločnosť vidí, kto otvoril a kedy."
         },
         {
           "question": "Môžeme si nechať existujúci domový telefón?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Záznam vstupov pre prevádzku a kontrolu",
-          "text": "Každé otvorenie sa zaznamená s menom používateľa, dátumom a časom. Kedykoľvek si tak overíte, kto vošiel na poschodie, do skladu alebo na parkovisko."
+          "title": "História vstupov pre prevádzku a kontrolu",
+          "text": "Keď je ukladanie histórie zapnuté, každé otvorenie sa zaznamená s menom používateľa, dátumom a časom. Kedykoľvek si tak overíte, kto vošiel na poschodie, do skladu alebo na parkovisko."
         }
       ],
       "paragraph": "Administratívne budovy potrebujú pohodlný vstup pre zamestnancov, návštevy, dodávateľov aj prevádzkové tímy, bez preťaženej recepcie a bez ručnej evidencie kľúčov či kariet. S WIFIGATE dáte zamestnancom trvalé a návštevám dočasné oprávnenia, prístup riadite z telefónu a vstupy spravujete spôsobom, ktorý sa hodí do moderného, čistého a usporiadaného firemného prostredia.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Zaznamenávajú sa vstupy?",
-          "answer": "Áno. Každé otvorenie sa zaznamená s menom používateľa, dátumom a časom, takže si pre potreby kontroly a prevádzky kedykoľvek overíte, kto a kedy vošiel."
+          "answer": "Áno, ak je zapnuté ukladanie histórie (predvolené nastavenie). Každé otvorenie sa zaznamená s menom používateľa, dátumom a časom, takže si pre potreby kontroly a prevádzky kedykoľvek overíte, kto a kedy vošiel."
         },
         {
           "question": "Je prístup telefónom bezpečnejší než preukaz alebo kód?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Áno. Pri súkromnej pozvánke je oprávnenie na vstup určené pre telefónne číslo pozvanej osoby."
         },
         {
-          "question": "Dá sa ukladať história otvorení firemných dverí?",
-          "answer": "Áno. O tom, či bude ukladanie histórie otvorení zapnuté alebo vypnuté, rozhoduje správca systému."
+          "question": "Dá sa ukladať história vstupov pri firemných dverách?",
+          "answer": "Áno. O tom, či bude ukladanie histórie vstupov zapnuté alebo vypnuté, rozhoduje správca systému."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Viete, kto vošiel a kedy",
-          "text": "Aj keď sa návštevnosť počas dňa mení, záznam vstupov ukazuje, kto a kedy otvoril vchod."
+          "text": "Návštevnosť sa počas dňa mení a história vstupov ukazuje, kto a kedy otvoril vchod."
         }
       ],
       "paragraph": "Športoviská, padelové a tenisové kurty, posilňovne a tréningové centrá potrebujú riadiť prístup členov, trénerov, personálu aj hostí. S WIFIGATE poskytnete dočasný alebo trvalý prístup z telefónu, menej závisíte od spoločného kľúča či kódu a používateľom spríjemníte vstup, najmä tam, kde sa návštevnosť počas dňa mení.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Pozvánky pre hostí",
             "Oprávnenia",
-            "Plánované udalosti"
+            "Pokyny k príchodu"
           ],
           "visual": {
             "type": "invite",
@@ -1387,7 +1387,7 @@ export default {
           "text": "Každé otvorenie sa uloží s menom používateľa a časom, takže odpoveď na každú otázku o návšteve nájdete v histórii vstupov."
         }
       ],
-      "paragraph": "Sklady na prenájom a miestnosti so skrinkami sa zvyčajne spoliehajú na spoločné kódy, klávesnice a fyzické kľúče, ktoré sa kopírujú, kolujú z ruky do ruky a menia sa len zriedka. S WIFIGATE sa prístup presúva do telefónu: každý nájomca má osobné oprávnenie k bráne areálu, vchodu do budovy a tam, kde je to nainštalované, aj k skladovému boxu alebo skrinke s elektrickým zámkom. Keď sa nájom skončí, oprávnenie odstránite v aplikácii. Telefón komunikuje priamo so zariadením na mieste, bez SIM karty a internetového pripojenia pri dverách a pri bežnom používaní bez mesačného predplatného.",
+      "paragraph": "Sklady na prenájom a miestnosti so skrinkami sa zvyčajne spoliehajú na spoločné kódy, kódové klávesnice a fyzické kľúče, ktoré sa kopírujú, kolujú z ruky do ruky a menia sa len zriedka. S WIFIGATE sa prístup presúva do telefónu: každý nájomca má osobné oprávnenie k bráne areálu, vchodu do budovy a tam, kde je to nainštalované, aj k skladovému boxu alebo skrinke s elektrickým zámkom. Keď sa nájom skončí, oprávnenie odstránite v aplikácii. Telefón komunikuje priamo so zariadením na mieste, bez SIM karty a internetového pripojenia pri dverách a pri bežnom používaní bez mesačného predplatného.",
       "benefits": [
         {
           "icon": "user-check",

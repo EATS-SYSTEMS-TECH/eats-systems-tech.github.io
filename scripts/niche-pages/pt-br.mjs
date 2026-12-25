@@ -1,6 +1,6 @@
-// scripts/niche-pages/pt-br.mjs
-// Portuguese (Brazil): homepage SEO, the "where" section and every use-case page.
-
+// scripts/niche-pages/pt-br.mjs
+// Portuguese (Brazil): homepage SEO, the "where" section and every use-case page.
+
 export default {
   "home": {
     "seoTitle": "WIFIGATE | Acesso inteligente para portões, portas e garagens",
@@ -64,8 +64,8 @@ export default {
         },
         {
           "icon": "key-off",
-          "title": "O link não circula por aí.",
-          "text": "No convite privado, a permissão de acesso é criptografada e destinada só ao celular do hóspede convidado, e não a qualquer pessoa que tenha recebido o código.",
+          "title": "A permissão não é repassada.",
+          "text": "No convite privado, a permissão de acesso é criptografada e destinada só ao celular do hóspede convidado, e não a qualquer pessoa que tenha recebido o link.",
           "tags": [
             "Criptografada",
             "Pessoal"
@@ -119,7 +119,7 @@ export default {
         }
       ],
       "seoTitle": "WIFIGATE | Acesso digital para hotéis, Airbnb e resorts",
-      "seoDescription": "Com o WIFIGATE, hotéis, imóveis no Airbnb e resorts dão a cada hóspede acesso digital e pessoal no celular, sem chaves, cartões magnéticos nem cofre de chaves.",
+      "seoDescription": "Com o WIFIGATE, hotéis, Airbnb e resorts dão a cada hóspede acesso digital e pessoal no celular, sem chaves, cartões magnéticos nem cofre de chaves (Lockbox).",
       "imageAlt": "Hóspedes abrindo a porta de um quarto de hotel com o celular em um corredor moderno",
       "faq": [
         {
@@ -253,7 +253,7 @@ export default {
         {
           "icon": "store",
           "title": "Para qualquer empresa com porta de enrolar elétrica.",
-          "text": "Para todo lugar onde você quer menos chaves e menos controles passando de mão em mão. Indicado apenas para portas de enrolar com motor monofásico.",
+          "text": "Para todo lugar onde você quer menos chaves e menos controles passando de mão em mão. O WIFIGATE é compatível apenas com portas de enrolar com motor monofásico.",
           "tags": [
             "Lojas",
             "Depósitos",
@@ -280,7 +280,7 @@ export default {
         },
         {
           "question": "Posso ver quem abriu a porta de enrolar e quando?",
-          "answer": "Sim. O histórico de acionamentos mostra quem acionou a porta de enrolar e quando."
+          "answer": "Sim. Com o histórico de acessos ativado, você vê quem acionou a porta de enrolar e quando."
         },
         {
           "question": "Preciso trocar a porta de enrolar ou o motor?",
@@ -318,7 +318,7 @@ export default {
           "text": "Você paga uma única vez pelo controlador, sem mensalidade e sem cobranças recorrentes."
         }
       ],
-      "paragraph": "Portões eletrônicos e cancelas de estacionamento atendem moradores, funcionários, convidados e fornecedores, mas lidar com controles, códigos e ligações para abrir o portão logo vira uma dor de cabeça. Com o WIFIGATE, você abre o portão pelo celular, compartilha acessos permanentes ou temporários, usa a abertura automática para quem entra com frequência e configura eventos programados conforme a necessidade. O sistema foi feito para funcionar de forma segura, criptografada e privada, sem mensalidade nem débito automático, e você pode continuar usando os controles que já tem junto com o aplicativo.",
+      "paragraph": "Portões eletrônicos e cancelas de estacionamento atendem moradores, funcionários, convidados e fornecedores, mas lidar com controles, códigos e ligações para abrir o portão logo vira uma dor de cabeça. Com o WIFIGATE, você abre o portão pelo celular, compartilha acessos permanentes ou temporários, usa a abertura automática para quem entra com frequência e configura eventos programados conforme a necessidade. O sistema foi feito para funcionar de forma segura, criptografada e privada, sem mensalidade nem débito automático, e você pode continuar usando os controles que já tem, se forem compatíveis com o sistema, junto com o aplicativo.",
       "benefits": [
         {
           "icon": "smartphone",
@@ -331,7 +331,7 @@ export default {
           ],
           "visual": {
             "type": "history",
-            "heading": "Histórico de aberturas",
+            "heading": "Histórico de acessos",
             "status": "Hoje",
             "rows": [
               {
@@ -409,7 +409,7 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Histórico de aberturas. Controle e transparência.",
+          "title": "Histórico de acessos. Controle e transparência.",
           "text": "Veja no histórico de acessos recentes quem abriu o portão e quando.",
           "tags": [
             "Histórico disponível",
@@ -423,7 +423,7 @@ export default {
       "faq": [
         {
           "question": "O portão precisa de Wi-Fi ou de chip SIM?",
-          "answer": "Não*. A abertura pelo celular perto do portão funciona por Bluetooth e não depende da internet.",
+          "answer": "Não*. A abertura pelo celular perto do portão funciona por Bluetooth e não exige internet nem chip SIM.",
           "note": "* Para gerenciar à distância pelo painel de controle do WIFIGATE Manager, conecte o controlador ao Wi-Fi. Mesmo assim, a abertura pelo celular perto do portão continua funcionando por Bluetooth."
         },
         {
@@ -448,7 +448,7 @@ export default {
         {
           "question": "Posso ver quem abriu o portão e quando?",
           "answer": "Sim*. Com o histórico de acessos ativado, você vê no aplicativo quem abriu o portão e quando.",
-          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi-Fi, você consulta o histórico e gerencia as permissões de qualquer lugar, pelo painel de controle no site."
+          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi-Fi, você consulta o histórico e gerencia as permissões de qualquer lugar, pelo painel de controle no navegador."
         }
       ]
     },
@@ -715,7 +715,7 @@ export default {
       "faq": [
         {
           "question": "Já tenho interfone. Preciso tirar?",
-          "answer": "Dá para conectar o WIFIGATE ao interfone que você já tem, após verificação de compatibilidade. Recomendamos manter o interfone para continuar recebendo as chamadas e falando com os visitantes. Você abre a entrada com um toque no celular e, em entradas compatíveis, pode ativar o Auto Open para que ela abra automaticamente quando você chegar em casa."
+          "answer": "Não. Dá para conectar o WIFIGATE ao interfone que você já tem, após verificação de compatibilidade. Recomendamos manter o interfone para continuar recebendo as chamadas e falando com os visitantes. Você abre a entrada com um toque no celular e, em entradas compatíveis, pode ativar o Auto Open para que ela abra automaticamente quando você chegar em casa."
         },
         {
           "question": "O que o convidado recebe no link do convite?",
@@ -841,7 +841,7 @@ export default {
             "Pelo aplicativo",
             "Pelo painel do WIFIGATE Manager*"
           ],
-          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi-Fi, você gerencia as permissões e consulta o histórico de acessos de qualquer lugar, pelo painel de controle no site."
+          "note": "* Com o WIFIGATE Manager e um controlador conectado ao Wi-Fi, você gerencia as permissões e consulta o histórico de acessos de qualquer lugar, pelo painel de controle no navegador."
         },
         {
           "icon": "home",
@@ -866,7 +866,7 @@ export default {
         },
         {
           "question": "Por quanto tempo vale um convite?",
-          "answer": "O convite rápido para um entregador vale de 15 minutos a 24 horas, como você preferir, e termina sozinho."
+          "answer": "No convite comum, você escolhe quando ele começa e quando termina. O convite rápido, por exemplo para um entregador, vale de 15 minutos a 24 horas, como você preferir. Nos dois casos, o convite termina sozinho."
         },
         {
           "question": "O síndico consegue ver quem tem acesso?",
@@ -874,7 +874,7 @@ export default {
         },
         {
           "question": "Dá para ver quem entrou no prédio?",
-          "answer": "Sim. No histórico de acessos, o síndico ou a administradora vê quem abriu e quando."
+          "answer": "Sim. Com o histórico de acessos ativado, o síndico ou a administradora vê quem abriu e quando."
         },
         {
           "question": "Dá para manter o interfone que o prédio já tem?",
@@ -916,8 +916,8 @@ export default {
         },
         {
           "icon": "history",
-          "title": "Registro de acessos para operação e controle",
-          "text": "Cada abertura é registrada com o nome do usuário, a data e a hora. Assim, dá para conferir a qualquer momento quem entrou no andar, no depósito ou no estacionamento."
+          "title": "Histórico de acessos para operação e controle",
+          "text": "Com o histórico ativado, cada abertura é registrada com o nome do usuário, a data e a hora. Assim, dá para conferir a qualquer momento quem entrou no andar, no depósito ou no estacionamento."
         }
       ],
       "paragraph": "Prédios comerciais precisam oferecer uma entrada prática para funcionários, visitantes, fornecedores e equipes de operação, sem sobrecarregar a recepção e sem controlar chaves ou cartões manualmente. Com o WIFIGATE, você dá permissões permanentes aos funcionários e temporárias aos visitantes, controla o acesso pelo celular e gerencia as entradas de um jeito que combina com um ambiente de trabalho moderno, limpo e organizado.",
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           "question": "Os acessos ficam registrados?",
-          "answer": "Sim. Cada abertura é registrada com o nome do usuário, a data e a hora, então dá para conferir a qualquer momento quem entrou e quando, para fins de controle e operação."
+          "answer": "Sim, se o histórico estiver ativado (é o padrão). Cada abertura é registrada com o nome do usuário, a data e a hora, então dá para conferir a qualquer momento quem entrou e quando, para fins de controle e operação."
         },
         {
           "question": "O acesso pelo celular é mais seguro do que um crachá ou um código?",
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           "question": "Qual é a diferença entre uma fechadura magnética e um fecho elétrico no batente?",
-          "answer": "A fechadura magnética mantém a porta fechada por força magnética. O fecho elétrico, também chamado de Electric Strike, libera a peça do batente para que a lingueta da fechadura possa sair e a porta se abra."
+          "answer": "A fechadura magnética mantém a porta fechada por força magnética. O fecho elétrico, também chamado de Electric Strike, é instalado no batente e libera a lingueta da fechadura para que a porta se abra."
         },
         {
           "question": "Quantos funcionários posso adicionar ao controlador da porta de entrada?",
@@ -1194,8 +1194,8 @@ export default {
           "answer": "Sim. No convite privado, a permissão de acesso é destinada ao número de telefone da pessoa convidada."
         },
         {
-          "question": "Dá para guardar o histórico de aberturas da porta da empresa?",
-          "answer": "Sim. O administrador do sistema decide se ativa ou desativa o histórico de aberturas."
+          "question": "Dá para guardar o histórico de acessos da porta da empresa?",
+          "answer": "Sim. O administrador do sistema decide se ativa ou desativa o histórico de acessos."
         }
       ]
     },
@@ -1217,7 +1217,7 @@ export default {
         {
           "icon": "history",
           "title": "Saiba quem entrou e quando",
-          "text": "O movimento muda ao longo do dia, e o registro de acessos mostra quem abriu a entrada e quando."
+          "text": "O movimento muda ao longo do dia, e o histórico de acessos mostra quem abriu a entrada e quando."
         }
       ],
       "paragraph": "Centros esportivos, quadras de padel, quadras de tênis, academias e centros de treinamento precisam gerenciar o acesso de sócios, treinadores, equipes e convidados. Com o WIFIGATE, você dá acesso temporário ou permanente pelo celular, depende menos de uma chave ou de um código compartilhado e melhora a experiência de quem entra, principalmente em espaços onde o movimento varia ao longo do dia.",
@@ -1229,7 +1229,7 @@ export default {
           "tags": [
             "Convites",
             "Permissões",
-            "Eventos programados"
+            "Instruções de chegada"
           ],
           "visual": {
             "type": "invite",
@@ -1516,7 +1516,7 @@ export default {
         },
         {
           "question": "Como saber quem entrou no self storage e quando?",
-          "answer": "Pelo histórico de acessos no aplicativo. Cada abertura fica salva com o nome do usuário e a hora, inclusive as tentativas negadas, e os administradores do sistema podem exportar os últimos 1.000 registros para um arquivo CSV, que abre no Excel. O histórico vem ativado por padrão, e o administrador pode desativá-lo, de acordo com as regras do local."
+          "answer": "Pelo histórico de acessos no aplicativo. Cada abertura fica salva com o nome do usuário e a hora. As tentativas negadas também ficam salvas, e os administradores do sistema podem exportar os últimos 1.000 registros para um arquivo CSV, que abre no Excel. O histórico vem ativado por padrão, e o administrador pode desativá-lo, de acordo com as regras do local."
         },
         {
           "question": "Um controle de acesso inteligente para self storage exige mensalidade?",
