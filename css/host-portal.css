@@ -158,15 +158,13 @@ html:has(body.app-login) { height: 100%; overscroll-behavior: none; }
 .language-picker__check { display: grid; place-items: center; flex: none; width: 21px; height: 21px; border-radius: 50%; background: #2563eb; color: #ffffff; font-size: 0.75rem; font-weight: 800; visibility: hidden; }
 .language-picker__option[aria-current="page"] .language-picker__check { visibility: visible; }
 
-/* Phones: one line per message. The type scales with the screen width, and
-   the screen and card margins are tighter, so the footnote and the status fit
-   on a single line down to a 320 px screen. The no-account message with the
-   support address wraps. */
+/* Phones: the type scales with the screen width and the screen and card
+   margins are tighter, so the Hebrew footnote and status keep one line down to
+   a 320 px screen. Longer languages wrap inside the card. */
 @media (max-width: 480px) {
   .app-login__card { padding-inline: 16px; }
-  .app-login__status { white-space: nowrap; font-size: min(0.875rem, 3.3vw); }
-  .app-login__status:has(a) { white-space: normal; }
-  .app-login__legal { white-space: nowrap; font-size: min(0.78rem, 2.95vw); }
+  .app-login__status { font-size: min(0.875rem, 3.3vw); }
+  .app-login__legal { font-size: min(0.78rem, 2.95vw); text-wrap: balance; }
 }
 
 /* The segmented code display covers one native input for editing and autofill. */

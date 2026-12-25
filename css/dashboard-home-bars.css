@@ -374,7 +374,17 @@ body.dashboard-bars .platform-header :is(#manager-profile, .host-account) { disp
   body.dashboard-bars .a11y-panel .a11y-text-size { flex-direction: column; padding-inline: .25rem; }
   body.dashboard-bars .a11y-option .a11y-option__copy { flex: 1 1 6rem; }
 }
-@media (max-width: 740px) {
+/* Manager: the tab bar takes the bottom up to 1040px; above it, the sidebar
+   takes the left side of left-to-right pages. */
+@media (max-width: 1040px) {
   body.dashboard-bars:has(#manager-root .manager-shell) { --home-bottom: max(var(--wm-bottom, 0px), calc(var(--cookie-banner-height, 0px) + env(safe-area-inset-bottom))); }
+}
+@media (min-width: 1041px) {
+  html:not([dir="rtl"]) body.dashboard-bars:has(#manager-root .manager-shell .manager-nav) {
+    & .dashboard-header-actions button.role-guide-trigger { left: calc(var(--wm-rail) + 20px); }
+    & > .portal-a11y-footer a { left: calc(var(--wm-rail) + 72px); }
+  }
+}
+@media (max-width: 740px) {
   body.dashboard-bars .platform-header:has(#join-organization:not([hidden])) .brand { width: clamp(56px, 17vw, 95px); }
 }

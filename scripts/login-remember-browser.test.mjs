@@ -154,7 +154,7 @@ test("going back from an abandoned redirect forgets the choice", async (t) => {
 
 const pagePath = (code) => (code === "en" ? "" : `/${code.toLowerCase()}`) + "/login/";
 
-test("the checkbox fits the sign-in card in every language on a small phone", async (t) => {
+test("the checkbox and the legal line fit the sign-in card in every language on a small phone", async (t) => {
   const { origin, browser } = await startSite(t);
   const fixture = await scenario(browser, { signedIn: false, viewport: { width: 320, height: 640 } });
   t.after(() => fixture.context.close());
@@ -166,15 +166,17 @@ test("the checkbox fits the sign-in card in every language on a small phone", as
       const label = document.querySelector(".app-login__remember").getBoundingClientRect();
       const box = document.querySelector("#login-remember").getBoundingClientRect();
       const apple = document.querySelector('[data-provider="apple"]').getBoundingClientRect();
+      const legal = document.querySelector(".app-login__legal");
       return {
         overflow: document.documentElement.scrollWidth > innerWidth,
         inside: label.left >= card.left && label.right <= card.right && label.top >= apple.bottom,
+        legal: legal.scrollWidth <= legal.clientWidth,
         fits: card.bottom <= innerHeight,
         target: Math.min(box.width, box.height),
         checked: document.querySelector("#login-remember").checked,
       };
     });
-    assert.deepEqual(layout, { overflow: false, inside: true, fits: true, target: 20, checked: false }, code);
+    assert.deepEqual(layout, { overflow: false, inside: true, legal: true, fits: true, target: 20, checked: false }, code);
   }
   assert.deepEqual(fixture.errors, []);
 });
