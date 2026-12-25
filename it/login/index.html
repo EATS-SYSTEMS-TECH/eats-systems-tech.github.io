@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -110,12 +110,12 @@
           aria-live="polite"
         ></p>
         <div class="staging-note" data-staging hidden>
-          <strong>Ambiente di prova locale</strong>
-          <p>Usa account Google o Apple simulati. Non serve la password del fornitore.</p>
+          <strong>Ambiente di test locale</strong>
+          <p>Usa account Google o Apple simulati. Non serve la password del provider.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Continuando, accetti i <a href="/it/terms-and-conditions/">Termini di utilizzo</a> e l'<a href="/it/privacy-policy/">Informativa sulla privacy</a>.</p>
+        <p class="app-login__legal">Accedendo accetti i <a href="/it/terms-and-conditions/">Termini di utilizzo</a> e l’<a href="/it/privacy-policy/">Informativa sulla privacy</a>.</p>
         <p class="app-login__statement"><a href="/it/accessibility/">Dichiarazione di accessibilità</a></p>
       </section>
     </main>
@@ -648,8 +648,8 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">Verifica con l'app di autenticazione</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Inserisci il codice attuale dell'app di autenticazione per completare l'accesso.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">Verifica con l’app di autenticazione</h2>
+        <p id="challenge-text" class="mfa-dialog__text">Inserisci il codice attuale dell’app di autenticazione per completare l’accesso.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
           ><span>App di autenticazione</span><select name="factor" required></select
         ></label>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Verifica</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Annulla</button>
         </div>
-        <p class="mfa-dialog__help">Hai perso l'accesso? Contatta l'amministratore della piattaforma per verificare la tua identità e recuperare il metodo di autenticazione.</p>
+        <p class="mfa-dialog__help">Hai perso l’accesso? Contatta l’amministratore della piattaforma per verificare la tua identità e recuperare il metodo di autenticazione.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Chiudi","authenticatorN":"App di autenticazione {n}","verifying":"Verifica in corso...","checking":"Controllo del tuo accesso...","opening":"Apertura della dashboard...","signingIn":"Accesso in corso...","humanReady":"Superato. Ora puoi continuare con Google o Apple.","accessUnavailable":"Impossibile verificare l'accesso al momento. Riprova.","gameTitle":"Non sono un robot","gameInstruction":"Per confermare, trascina l'auto nel cancello aperto","gameFooter":"Verifica umana · WIFIGATE","gameKeyboard":"Auto nella corsia {lane} di 3. Le frecce cambiano corsia, Enter fa partire.","gameGate":"Cancello {n}, {state}","gateOpen":"aperto","gateClosed":"chiuso","gameRetry":"Non proprio. Entra nel cancello verde.","gameLocked":"Troppi tentativi. Riprova tra {s} secondi.","gameDone":"Verificato. Non sei un robot.","errorCancelled":"L'accesso è stato annullato.","errorPopupBlocked":"Il browser ha bloccato la finestra di accesso.","errorInvalidCode":"Il codice non è corretto o è scaduto.","errorMissingCode":"Inserisci il codice dell'app di autenticazione.","errorNetwork":"Impossibile connettersi. Controlla la connessione di rete.","errorMfaCancelled":"La verifica dell'account è stata annullata.","errorMfaUnsupported":"Questo account non ha un'app di autenticazione supportata.","errorUnverifiedEmail":"Usa l'indirizzo email verificato approvato dall'amministratore.","errorUnconfigured":"Mancano le impostazioni di accesso. Contatta l'assistenza.","errorAppCheck":"La verifica del browser non è riuscita. Ricarica la pagina e riprova. Se il problema persiste, contatta l’assistenza.","errorServer":"Impossibile raggiungere il server WIFIGATE. Riprova.","errorSessionExpired":"La sessione è scaduta. Accedi di nuovo.","errorForbidden":"Accesso non autorizzato. Contatta l'amministratore di sistema.","errorGeneric":"Si è verificato un errore. Riprova.","errorNoAccount":"Non hai un account WIFIGATE. Contatta l'assistenza: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Chiudi","mfaTimer":"Tempo per inserire il codice:","mfaWaiting":"In attesa del risultato della verifica inviata…","mfaExpired":"Questo tentativo di verifica è scaduto. Avvia una nuova verifica per avere altro tempo per inserire il codice.","mfaRestart":"Avvia una nuova verifica","authenticatorN":"App di autenticazione {n}","verifying":"Verifica in corso...","checking":"Controllo del tuo accesso in corso...","opening":"Apertura della dashboard...","signingIn":"Accesso in corso...","humanReady":"Verifica superata. Ora puoi continuare con Google o Apple.","accessUnavailable":"Al momento non è possibile verificare l’accesso. Riprova.","gameTitle":"Non sono un robot","gameInstruction":"Per confermare, trascina l’auto nel cancello aperto","gameFooter":"Verifica anti-robot · WIFIGATE","gameKeyboard":"Auto nella corsia {lane} di 3. Le frecce cambiano corsia, Invio fa avanzare l’auto.","gameGate":"Cancello {n}, {state}","gateOpen":"aperto","gateClosed":"chiuso","gameRetry":"Non proprio. Entra nel cancello verde.","gameLocked":"Troppi tentativi. Riprova tra {s} s.","gameDone":"Verifica completata. Non sei un robot.","errorCancelled":"L’accesso è stato annullato.","errorPopupBlocked":"Il browser ha bloccato la finestra di accesso.","errorInvalidCode":"Il codice è errato o scaduto.","errorMissingCode":"Inserisci il codice dell’app di autenticazione.","errorNetwork":"Impossibile connettersi. Controlla la connessione di rete.","errorMfaCancelled":"La verifica dell’account è stata annullata.","errorMfaExpired":"Questo tentativo di verifica è scaduto. Accedi di nuovo.","errorMfaUnsupported":"Questo account non ha un’app di autenticazione supportata.","errorUnverifiedEmail":"Usa l’indirizzo email verificato approvato dall’amministratore.","errorUnconfigured":"Mancano le impostazioni di accesso. Contatta l’assistenza.","errorAppCheck":"La verifica del browser non è riuscita. Ricarica la pagina e riprova. Se il problema persiste, contatta l’assistenza.","errorServer":"Impossibile raggiungere il server WIFIGATE. Riprova.","errorSessionExpired":"La sessione è scaduta. Accedi di nuovo.","errorForbidden":"Accesso non autorizzato. Contatta l’amministratore del sistema.","errorGeneric":"Qualcosa è andato storto. Riprova.","errorNoAccount":"Non hai un account WIFIGATE. Contatta l’assistenza: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"it":{"title":"Preferenze sulla privacy e sui cookie","description":"Usiamo i cookie necessari per il funzionamento del sito. Con il tuo consenso usiamo anche Google Analytics per capire come viene usato il sito e migliorarlo. Puoi modificare la tua scelta in qualsiasi momento.","privacy":"Informativa sulla privacy","cookies":"Informativa sui cookie","settings":"Impostazioni","accept":"Accetta tutto","reject":"Rifiuta tutto","save":"Salva la scelta","necessary":"Cookie necessari","necessaryHelp":"Necessari per il funzionamento del sito e per ricordare le tue preferenze. Sempre attivi.","alwaysOn":"Sempre attivo","analytics":"Cookie analitici","analyticsHelp":"Google Analytics misura l’utilizzo del sito solo se lo consenti.","reopen":"Impostazioni dei cookie","close":"Chiudi le impostazioni","banner":"Usiamo i cookie per analizzare il traffico del sito con Google Analytics. La misurazione è attiva solo con il tuo consenso. Per saperne di più:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

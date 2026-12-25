@@ -117,8 +117,8 @@ export function renderManagerSettings({ root, language = "en", config, revision,
     artwork.replaceChildren(managerTimingArt(method, Object.fromEntries(timing.map(key => [key, form.elements[key].value])), language));
     preview.replaceChildren(...active.map((key, index) => {
       const item = node("li");
-      // The step value carries the unit; the label drops its "(seconds)" note.
-      item.append(node("span", String(index + 1)), node("strong", labels[key].replace(/ \((שניות|seconds)\)$/, "")), node("bdi", `${form.elements[key].value || "—"} ${t("שניות", "sec")}`));
+      // The step value carries the unit; the label drops its "(seconds)" note, in any language.
+      item.append(node("span", String(index + 1)), node("strong", labels[key].replace(/\s*[(（][^)）]*[)）]$/, "")), node("bdi", `${form.elements[key].value || "—"} ${t("שניות", "sec")}`));
       return item;
     }));
     preview.hidden = !active.length;

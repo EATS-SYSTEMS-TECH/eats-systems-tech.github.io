@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -23,7 +23,7 @@
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
         <h1 id="login-title" class="visually-hidden">تسجيل الدخول إلى WIFIGATE</h1>
-        <a class="app-login__logo" href="/ar/" aria-label="الصفحة الرئيسية لـ WIFIGATE"
+        <a class="app-login__logo" href="/ar/" aria-label="صفحة WIFIGATE الرئيسية"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
             alt="WIFIGATE"
@@ -35,7 +35,7 @@
           class="app-login__language"
           aria-haspopup="dialog"
           aria-controls="language-picker"
-          aria-label="اختر اللغة. العربية"
+          aria-label="اختيار اللغة. العربية"
         >
           <img
             src="/assets/img/flags/flag-ae.svg"
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>بيئة اختبار محلية</strong>
-          <p>يتم استخدام حسابات Google أو Apple وهمية. لا حاجة إلى كلمة مرور المزوّد.</p>
+          <p>استخدم حسابات Google أو Apple وهمية. لا حاجة إلى كلمة مرور المزوّد.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">بالمتابعة، فإنك توافق على <a href="/ar/terms-and-conditions/">الشروط</a> و<a href="/ar/privacy-policy/">سياسة الخصوصية</a>.</p>
+        <p class="app-login__legal">بتسجيل الدخول، فإنك توافق على <a href="/ar/terms-and-conditions/">الشروط</a> و<a href="/ar/privacy-policy/">سياسة الخصوصية</a>.</p>
         <p class="app-login__statement"><a href="/ar/accessibility/">بيان إمكانية الوصول</a></p>
       </section>
     </main>
@@ -231,7 +231,7 @@
     >
       <div class="language-picker__box">
         <div class="language-picker__head">
-          <h2 id="language-picker-title">اختر اللغة</h2>
+          <h2 id="language-picker-title">اختيار اللغة</h2>
           <button
             type="button"
             class="language-picker__close"
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">تحقق</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>إلغاء</button>
         </div>
-        <p class="mfa-dialog__help">فقدت إمكانية الوصول؟ تواصل مع مسؤول المنصة للتحقق من هويتك واستعادة وسيلة المصادقة.</p>
+        <p class="mfa-dialog__help">فقدت إمكانية الوصول؟ تواصل مع مسؤول المنصة للتحقق من هويتك واستعادة وسيلة التحقق.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"إغلاق","authenticatorN":"تطبيق المصادقة {n}","verifying":"جارٍ التحقق...","checking":"جارٍ التحقق من صلاحية وصولك...","opening":"جارٍ فتح لوحة التحكم...","signingIn":"جارٍ تسجيل الدخول...","humanReady":"تم اجتياز التحقق. يمكنك الآن المتابعة باستخدام Google أو Apple.","accessUnavailable":"يتعذر التحقق من الوصول حاليًا. يُرجى المحاولة مرة أخرى.","gameTitle":"أنا لست برنامج روبوت","gameInstruction":"للتأكيد، اسحب السيارة إلى البوابة المفتوحة","gameFooter":"التحقق البشري · WIFIGATE","gameKeyboard":"السيارة في المسار {lane} من 3. تغيّر الأسهم المسار، ويقود Enter السيارة.","gameGate":"البوابة {n}، {state}","gateOpen":"مفتوحة","gateClosed":"مغلقة","gameRetry":"ليس تمامًا. ادخل البوابة الخضراء.","gameLocked":"محاولات كثيرة جدًا. حاول مرة أخرى بعد {s} ثانية.","gameDone":"تم التحقق. أنت لست روبوتًا.","errorCancelled":"تم إلغاء تسجيل الدخول.","errorPopupBlocked":"حظر المتصفح نافذة تسجيل الدخول.","errorInvalidCode":"الرمز غير صحيح أو انتهت صلاحيته.","errorMissingCode":"أدخل الرمز من تطبيق المصادقة.","errorNetwork":"يتعذر الاتصال. تحقق من اتصالك بالشبكة.","errorMfaCancelled":"تم إلغاء التحقق من الحساب.","errorMfaUnsupported":"لا يوجد تطبيق مصادقة مدعوم في هذا الحساب.","errorUnverifiedEmail":"استخدم البريد الإلكتروني الموثّق الذي وافق عليه المسؤول.","errorUnconfigured":"إعدادات تسجيل الدخول مفقودة. يُرجى التواصل مع الدعم.","errorAppCheck":"تعذّر التحقق من المتصفح. أعد تحميل الصفحة وحاول مرة أخرى. إذا استمرت المشكلة، تواصل مع الدعم.","errorServer":"يتعذر الاتصال بخادم WIFIGATE. يُرجى المحاولة مرة أخرى.","errorSessionExpired":"انتهت صلاحية الجلسة. سجّل الدخول مرة أخرى.","errorForbidden":"الوصول غير مسموح به. تواصل مع مسؤول النظام.","errorGeneric":"حدث خطأ ما. يُرجى المحاولة مرة أخرى.","errorNoAccount":"ليس لديك حساب في WIFIGATE. يُرجى التواصل مع الدعم: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"إغلاق","mfaTimer":"الوقت المتبقي لإدخال الرمز:","mfaWaiting":"في انتظار نتيجة التحقق المُرسَل…","mfaExpired":"انتهت صلاحية محاولة التحقق. ابدأ تحققًا جديدًا لتحصل على مهلة جديدة لإدخال الرمز.","mfaRestart":"بدء تحقق جديد","authenticatorN":"تطبيق المصادقة {n}","verifying":"جارٍ التحقق…","checking":"جارٍ التحقق من صلاحية وصولك…","opening":"جارٍ فتح لوحة التحكم…","signingIn":"جارٍ تسجيل الدخول…","humanReady":"نجحت في الاختبار. يمكنك الآن المتابعة باستخدام Google أو Apple.","accessUnavailable":"يتعذّر التحقق من الوصول حاليًا. حاول مرة أخرى.","gameTitle":"أنا لست روبوتًا","gameInstruction":"للتأكيد، اسحب السيارة إلى البوابة المفتوحة","gameFooter":"التحقق البشري · WIFIGATE","gameKeyboard":"السيارة في المسار {lane} من 3. مفاتيح الأسهم تغيّر المسار، ومفتاح Enter يحرّك السيارة.","gameGate":"البوابة {n}، {state}","gateOpen":"مفتوحة","gateClosed":"مغلقة","gameRetry":"ليس تمامًا. ادخل من البوابة الخضراء.","gameLocked":"محاولات كثيرة جدًا. حاول مرة أخرى بعد {s} ث.","gameDone":"تم التحقق. أنت لست روبوتًا.","errorCancelled":"أُلغي تسجيل الدخول.","errorPopupBlocked":"حظر المتصفح نافذة تسجيل الدخول.","errorInvalidCode":"الرمز غير صحيح أو انتهت صلاحيته.","errorMissingCode":"أدخل الرمز من تطبيق المصادقة.","errorNetwork":"يتعذّر الاتصال. تحقق من اتصالك بالشبكة.","errorMfaCancelled":"أُلغي التحقق من الحساب.","errorMfaExpired":"انتهت صلاحية محاولة التحقق. سجّل الدخول مرة أخرى.","errorMfaUnsupported":"لا يوجد في هذا الحساب تطبيق مصادقة مدعوم.","errorUnverifiedEmail":"استخدم البريد الإلكتروني الموثّق الذي وافق عليه المسؤول.","errorUnconfigured":"إعدادات تسجيل الدخول مفقودة. تواصل مع فريق الدعم.","errorAppCheck":"تعذّر التحقق من المتصفح. حدّث الصفحة وحاول مرة أخرى. إذا استمرت المشكلة، فتواصل مع فريق الدعم.","errorServer":"يتعذّر الاتصال بخادم WIFIGATE. حاول مرة أخرى.","errorSessionExpired":"انتهت صلاحية تسجيل الدخول. سجّل الدخول مرة أخرى.","errorForbidden":"الوصول غير مسموح به. تواصل مع مسؤول النظام.","errorGeneric":"حدث خطأ ما. حاول مرة أخرى.","errorNoAccount":"ليس لديك حساب في WIFIGATE. تواصل مع فريق الدعم: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ar":{"title":"تفضيلات الخصوصية وملفات تعريف الارتباط","description":"نستخدم ملفات تعريف الارتباط الضرورية لتشغيل الموقع. وبموافقتك، نستخدم أيضًا Google Analytics لفهم كيفية استخدام الموقع وتحسينه. يمكنك تغيير اختيارك في أي وقت.","privacy":"سياسة الخصوصية","cookies":"سياسة ملفات تعريف الارتباط","settings":"الإعدادات","accept":"قبول الكل","reject":"رفض الكل","save":"حفظ الاختيار","necessary":"ملفات تعريف الارتباط الضرورية","necessaryHelp":"ضرورية لتشغيل الموقع وتذكّر تفضيلاتك. نشطة دائمًا.","alwaysOn":"نشطة دائمًا","analytics":"ملفات تعريف الارتباط التحليلية","analyticsHelp":"لا يقيس Google Analytics استخدام الموقع إلا إذا وافقت على ذلك.","reopen":"إعدادات ملفات تعريف الارتباط","close":"إغلاق الإعدادات","banner":"نستخدم ملفات تعريف الارتباط لتحليل حركة الزيارات على الموقع عبر Google Analytics. لا يعمل القياس إلا بموافقتك. لمزيد من المعلومات:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

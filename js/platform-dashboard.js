@@ -393,7 +393,7 @@ function renderProducts(displayIdentity = identity, preview = false) {
     }
     return anchor;
   };
-  const openLabel = (profileDashboard ? profilePlanOpenLabels[language] : undefined) ?? copy.open;
+  const openLabel = profilePlanOpenLabels[language] ?? copy.open;
   const tiles = plans.map((id) => {
     const managerPlan = profileDashboard && id === "manager";
     const workspaceAvailable = visibleProductIds.includes(id);

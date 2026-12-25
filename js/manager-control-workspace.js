@@ -1,5 +1,6 @@
 import { createSystemIcon } from "./wifigate-system-icons.js";
 import { workspaceFormat, workspaceText } from "./workspace-copy.js";
+import { managerGateCount } from "./manager-gate-count.js";
 import { managerCity } from "./manager-presentation.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { isRollerShutter, rollerShutterAppOnlyText, systemKindLabel } from "./wifigate-objects.js";
@@ -26,7 +27,7 @@ export function createManagerControlHeader({ system, language, returnButton, act
   const kind = node("span", t(type, type), "manager-system-kind-tag");
   kind.lang = language === "he" ? "en" : language;
   kind.dir = "auto";
-  context.append(kind, node("span", `${count} ${count === 1 ? t("שער", "gate") : t("שערים", "gates")}`, "manager-system-gate-count"));
+  context.append(kind, node("span", managerGateCount(language, count), "manager-system-gate-count"));
   // One row under the name: what the system is, then its live connection
   // state and any access details.
   const meta = node("div", undefined, "manager-workspace-meta");

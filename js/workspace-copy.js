@@ -9,7 +9,7 @@ let managerMessages;
 export async function loadManagerCopy(language) {
   const locale = siteLocale(language);
   if (!locale || locale === "he" || locale === "en" || managerLanguage === locale) return;
-  const response = await fetch(`/assets/i18n/manager/${locale.toLowerCase()}.json?v=20261225guide1`);
+  const response = await fetch(`/assets/i18n/manager/${locale.toLowerCase()}.json?v=20261225lang1`);
   if (!response.ok) throw new Error(`Manager copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();
   if (!copy || typeof copy["Overview & open"] !== "string") throw new Error(`Invalid Manager copy for ${locale}`);
@@ -22,7 +22,7 @@ export async function loadManagerCopy(language) {
 export async function loadWorkspaceCopy(language) {
   const locale = siteLocale(language);
   if (!locale || locale === "he" || locale === "en" || activeLanguage === locale) return;
-  const response = await fetch(`/assets/i18n/workspace/${locale.toLowerCase()}.json?v=20261215protected1`);
+  const response = await fetch(`/assets/i18n/workspace/${locale.toLowerCase()}.json?v=20261225lang1`);
   if (!response.ok) throw new Error(`Workspace copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();
   if (!copy || typeof copy !== "object" || Array.isArray(copy) || typeof copy["Interface language"] !== "string") {
@@ -38,7 +38,7 @@ export async function loadDashboardCopy(language) {
   if (!locale || locale === "he" || locale === "en") return;
   const [, extra] = await Promise.all([
     loadWorkspaceCopy(locale),
-    fetch(`/assets/i18n/dashboard/${locale.toLowerCase()}.json?v=20261216home1`),
+    fetch(`/assets/i18n/dashboard/${locale.toLowerCase()}.json?v=20261225lang1`),
   ]);
   if (!extra.ok) throw new Error(`Dashboard copy could not load for ${locale} (HTTP ${extra.status})`);
   const home = await extra.json();
@@ -53,7 +53,7 @@ export async function loadFounderCopy(language) {
   if (!locale || locale === "he" || locale === "en") return;
   const [, response] = await Promise.all([
     loadDashboardCopy(locale),
-    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261225coupon1`),
+    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261225lang1`),
   ]);
   if (!response.ok) throw new Error(`Founder copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();

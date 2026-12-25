@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -23,7 +23,7 @@
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
         <h1 id="login-title" class="visually-hidden">WIFIGATE मध्ये साइन इन करा</h1>
-        <a class="app-login__logo" href="/mr/" aria-label="WIFIGATE मुख्यपृष्ठ"
+        <a class="app-login__logo" href="/mr/" aria-label="WIFIGATE चे मुख्यपृष्ठ"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
             alt="WIFIGATE"
@@ -68,7 +68,7 @@
                 d="M473.16 221.48l-2.26-9.59H262.46v88.22H387c-12.93 61.4-72.93 93.72-121.94 93.72-35.66 0-73.25-15-98.13-39.11a140.08 140.08 0 01-41.8-98.88c0-37.16 16.7-74.33 41-98.78s61-38.13 97.49-38.13c41.79 0 71.74 22.19 82.94 32.31l62.69-62.36C390.86 72.72 340.34 32 261.6 32c-60.75 0-119 23.27-161.58 65.71C58 139.5 36.25 199.93 36.25 256s20.58 113.48 61.3 155.6c43.51 44.92 105.13 68.4 168.58 68.4 57.73 0 112.45-22.62 151.45-63.66 38.34-40.4 58.17-96.3 58.17-154.9 0-24.67-2.48-39.32-2.59-39.96z"
               />
             </svg>
-            <span>Google सह सुरू ठेवा</span>
+            <span>Google सह पुढे जा</span>
           </button>
           <button
             type="button"
@@ -86,7 +86,7 @@
                 d="M340.25 32c-24 1.63-52 16.91-68.4 36.86-14.88 18.08-27.12 44.9-22.32 70.91h1.92c25.56 0 51.72-15.39 67-35.11 14.72-19.01 25.88-45.95 21.8-72.66z"
               />
             </svg>
-            <span>Apple सह सुरू ठेवा</span>
+            <span>Apple सह पुढे जा</span>
           </button>
           <label class="app-login__remember">
             <input type="checkbox" id="login-remember" name="remember" autocomplete="off" />
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>स्थानिक चाचणी वातावरण</strong>
-          <p>बनावट Google किंवा Apple खाती वापरली जातात. पुरवठादाराच्या पासवर्डची आवश्यकता नाही.</p>
+          <p>चाचणीसाठीची Google किंवा Apple खाती वापरा. त्या सेवेच्या पासवर्डची गरज नाही.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">पुढे सुरू ठेवून, तुम्ही <a href="/mr/terms-and-conditions/">अटी</a> आणि <a href="/mr/privacy-policy/">गोपनीयता धोरण</a> यांना सहमती देता.</p>
+        <p class="app-login__legal">साइन इन करून तुम्ही <a href="/mr/terms-and-conditions/">अटी</a> आणि <a href="/mr/privacy-policy/">गोपनीयता धोरण</a> यांना सहमती देता.</p>
         <p class="app-login__statement"><a href="/mr/accessibility/">सुलभता निवेदन</a></p>
       </section>
     </main>
@@ -648,10 +648,10 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">ऑथेंटिकेटर अ‍ॅपद्वारे पडताळणी</h2>
-        <p id="challenge-text" class="mfa-dialog__text">साइन इन पूर्ण करण्यासाठी तुमच्या ऑथेंटिकेटर अ‍ॅपमधील सध्याचा कोड एंटर करा.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">ऑथेंटिकेटर ॲपने पडताळणी</h2>
+        <p id="challenge-text" class="mfa-dialog__text">साइन इन पूर्ण करण्यासाठी तुमच्या ऑथेंटिकेटर ॲपमधील सध्याचा कोड टाका.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
-          ><span>ऑथेंटिकेटर अ‍ॅप</span><select name="factor" required></select
+          ><span>ऑथेंटिकेटर ॲप</span><select name="factor" required></select
         ></label>
         <label class="mfa-dialog__field"
           ><span>पडताळणी कोड</span
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">पडताळा</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>रद्द करा</button>
         </div>
-        <p class="mfa-dialog__help">ॲक्सेस गमावला? ओळख पडताळण्यासाठी आणि पडताळणीची पद्धत परत मिळवण्यासाठी प्लॅटफॉर्म ॲडमिनशी संपर्क साधा.</p>
+        <p class="mfa-dialog__help">ॲक्सेस गमावला? ओळख पडताळून ऑथेंटिकेटर पुन्हा मिळवण्यासाठी प्लॅटफॉर्म ॲडमिनशी संपर्क साधा.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"बंद करा","authenticatorN":"ऑथेंटिकेटर अ‍ॅप {n}","verifying":"पडताळणी होत आहे...","checking":"तुमचा ॲक्सेस तपासत आहोत...","opening":"डॅशबोर्ड उघडत आहोत...","signingIn":"साइन इन होत आहे...","humanReady":"तुम्ही उत्तीर्ण झालात. आता Google किंवा Apple सह सुरू ठेवा.","accessUnavailable":"सध्या ॲक्सेस तपासता येत नाही. कृपया पुन्हा प्रयत्न करा.","gameTitle":"मी रोबोट नाही","gameInstruction":"पुष्टी करण्यासाठी, कार उघड्या गेटपर्यंत ओढा","gameFooter":"मानवी पडताळणी · WIFIGATE","gameKeyboard":"कार 3 पैकी लेन {lane} मध्ये आहे. बाण कळांनी लेन बदलते, Enter ने कार पुढे जाते.","gameGate":"गेट {n}, {state}","gateOpen":"उघडे","gateClosed":"बंद","gameRetry":"थोडक्यात चुकले. हिरव्या गेटमध्ये जा.","gameLocked":"खूप जास्त प्रयत्न झाले. {s} सेकंदांनंतर पुन्हा प्रयत्न करा.","gameDone":"पडताळणी झाली. तुम्ही रोबोट नाही.","errorCancelled":"साइन इन रद्द केले.","errorPopupBlocked":"ब्राउझरने साइन इन विंडो ब्लॉक केली.","errorInvalidCode":"कोड चुकीचा आहे किंवा त्याची मुदत संपली आहे.","errorMissingCode":"तुमच्या ऑथेंटिकेटर अ‍ॅपमधील कोड एंटर करा.","errorNetwork":"कनेक्ट करता येत नाही. तुमचे नेटवर्क कनेक्शन तपासा.","errorMfaCancelled":"खात्याची पडताळणी रद्द केली.","errorMfaUnsupported":"या खात्यामध्ये समर्थित ऑथेंटिकेटर अ‍ॅप नाही.","errorUnverifiedEmail":"ॲडमिनने मंजूर केलेला पडताळलेला ईमेल पत्ता वापरा.","errorUnconfigured":"साइन इन सेटिंग्ज उपलब्ध नाहीत. कृपया सपोर्टशी संपर्क साधा.","errorAppCheck":"ब्राउझरची पडताळणी अयशस्वी झाली. पृष्ठ पुन्हा लोड करून प्रयत्न करा. समस्या कायम राहिल्यास सहाय्याशी संपर्क साधा.","errorServer":"WIFIGATE सर्व्हरशी कनेक्ट करता येत नाही. कृपया पुन्हा प्रयत्न करा.","errorSessionExpired":"सत्राची मुदत संपली आहे. पुन्हा साइन इन करा.","errorForbidden":"ॲक्सेसची परवानगी नाही. सिस्टम ॲडमिनशी संपर्क साधा.","errorGeneric":"काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.","errorNoAccount":"तुमचे WIFIGATE खाते नाही. कृपया सपोर्टशी संपर्क साधा: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"बंद करा","mfaTimer":"कोड टाकण्यासाठी वेळ:","mfaWaiting":"पाठवलेल्या पडताळणीच्या निकालाची वाट पाहत आहोत…","mfaExpired":"या पडताळणीची मुदत संपली. कोड टाकण्यासाठी पुन्हा वेळ मिळावा म्हणून नवीन पडताळणी सुरू करा.","mfaRestart":"नवीन पडताळणी सुरू करा","authenticatorN":"ऑथेंटिकेटर ॲप {n}","verifying":"पडताळणी होत आहे…","checking":"तुमचा ॲक्सेस तपासत आहोत…","opening":"डॅशबोर्ड उघडत आहोत…","signingIn":"साइन इन होत आहे…","humanReady":"पडताळणी झाली. आता Google किंवा Apple सह पुढे जा.","accessUnavailable":"सध्या ॲक्सेस तपासता येत नाही. कृपया पुन्हा प्रयत्न करा.","gameTitle":"मी रोबोट नाही","gameInstruction":"पुष्टी करण्यासाठी कार ओढून उघड्या गेटमध्ये न्या","gameFooter":"मानवी पडताळणी · WIFIGATE","gameKeyboard":"कार 3 पैकी लेन {lane} मध्ये आहे. बाणाच्या कीने लेन बदलते, Enter ने कार पुढे जाते.","gameGate":"गेट {n}, {state}","gateOpen":"उघडे","gateClosed":"बंद","gameRetry":"थोडक्यात हुकले. हिरव्या गेटमध्ये जा.","gameLocked":"खूप जास्त प्रयत्न झाले. {s} सेकंदांनी पुन्हा प्रयत्न करा.","gameDone":"पडताळणी झाली. तुम्ही रोबोट नाही.","errorCancelled":"साइन इन रद्द झाले.","errorPopupBlocked":"ब्राउझरने साइन इनची विंडो ब्लॉक केली.","errorInvalidCode":"कोड चुकीचा आहे किंवा त्याची मुदत संपली आहे.","errorMissingCode":"तुमच्या ऑथेंटिकेटर ॲपमधील कोड टाका.","errorNetwork":"कनेक्ट करता येत नाही. तुमचे नेटवर्क कनेक्शन तपासा.","errorMfaCancelled":"खात्याची पडताळणी रद्द झाली.","errorMfaExpired":"या पडताळणीची मुदत संपली. पुन्हा साइन इन करा.","errorMfaUnsupported":"या खात्यात सपोर्ट असलेले ऑथेंटिकेटर ॲप नाही.","errorUnverifiedEmail":"ॲडमिनने मंजूर केलेला, पडताळलेला ईमेल वापरा.","errorUnconfigured":"साइन इनची सेटिंग्ज उपलब्ध नाहीत. कृपया सपोर्टशी संपर्क साधा.","errorAppCheck":"ब्राउझरची पडताळणी अयशस्वी झाली. पेज रिफ्रेश करा आणि पुन्हा प्रयत्न करा. समस्या कायम राहिल्यास सपोर्टशी संपर्क साधा.","errorServer":"WIFIGATE सर्व्हरशी कनेक्ट करता येत नाही. कृपया पुन्हा प्रयत्न करा.","errorSessionExpired":"साइन इनची मुदत संपली. पुन्हा साइन इन करा.","errorForbidden":"ॲक्सेसची परवानगी नाही. सिस्टमच्या ॲडमिनशी संपर्क साधा.","errorGeneric":"काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.","errorNoAccount":"तुमचे WIFIGATE खाते नाही. कृपया सपोर्टशी संपर्क साधा: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"mr":{"title":"गोपनीयता आणि कुकी सेटिंग्ज","description":"साइट चालवण्यासाठी आम्ही आवश्यक कुकीज वापरतो. तुमची संमती असल्यास, साइट कशी वापरली जाते हे समजून घेण्यासाठी आणि ती सुधारण्यासाठी आम्ही Google Analytics देखील वापरू. तुम्ही तुमची निवड कधीही बदलू शकता.","privacy":"गोपनीयता धोरण","cookies":"कुकी धोरण","settings":"सेटिंग्ज","accept":"सर्व स्वीकारा","reject":"सर्व नाकारा","save":"निवड जतन करा","necessary":"आवश्यक कुकीज","necessaryHelp":"साइट चालण्यासाठी आणि तुमची निवड लक्षात ठेवण्यासाठी आवश्यक. नेहमी सक्रिय.","alwaysOn":"नेहमी सक्रिय","analytics":"ॲनालिटिक्स कुकीज","analyticsHelp":"तुम्ही परवानगी दिली तरच Google Analytics साइटचा वापर मोजते.","reopen":"कुकी सेटिंग्ज","close":"सेटिंग्ज बंद करा","banner":"साइटवरील ट्रॅफिकचे Google Analytics द्वारे विश्लेषण करण्यासाठी आम्ही कुकीज वापरतो. तुमची संमती असेल तरच हे मोजमाप सुरू होते. अधिक माहिती:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

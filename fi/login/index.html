@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -23,7 +23,7 @@
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
         <h1 id="login-title" class="visually-hidden">Kirjaudu WIFIGATE-palveluun</h1>
-        <a class="app-login__logo" href="/fi/" aria-label="WIFIGATE-etusivu"
+        <a class="app-login__logo" href="/fi/" aria-label="WIFIGATEn etusivu"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
             alt="WIFIGATE"
@@ -115,7 +115,7 @@
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Jatkamalla hyväksyt seuraavat: <a href="/fi/terms-and-conditions/">Käyttöehdot</a> ja <a href="/fi/privacy-policy/">Tietosuojakäytäntö</a>.</p>
+        <p class="app-login__legal">Kirjautumalla hyväksyt seuraavat: <a href="/fi/terms-and-conditions/">Käyttöehdot</a> ja <a href="/fi/privacy-policy/">Tietosuojakäytäntö</a>.</p>
         <p class="app-login__statement"><a href="/fi/accessibility/">Saavutettavuusseloste</a></p>
       </section>
     </main>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Vahvista</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Peruuta</button>
         </div>
-        <p class="mfa-dialog__help">Menetitkö käyttöoikeuden? Ota yhteyttä alustan ylläpitäjään henkilöllisyytesi vahvistamiseksi ja todennustavan palauttamiseksi.</p>
+        <p class="mfa-dialog__help">Etkö pääse todennussovellukseen? Pyydä alustan ylläpitäjää vahvistamaan henkilöllisyytesi ja palauttamaan todennustapasi.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Sulje","authenticatorN":"Todennussovellus {n}","verifying":"Vahvistetaan...","checking":"Tarkistetaan käyttöoikeuttasi...","opening":"Avataan hallintapaneelia...","signingIn":"Kirjaudutaan sisään...","humanReady":"Läpäisit tarkistuksen. Jatka nyt Googlella tai Applella.","accessUnavailable":"Käyttöoikeutta ei voi tarkistaa juuri nyt. Yritä uudelleen.","gameTitle":"En ole robotti","gameInstruction":"Vahvista vetämällä auto avoimeen porttiin","gameFooter":"Ihmistarkistus · WIFIGATE","gameKeyboard":"Auto on kaistalla {lane}/3. Nuolinäppäimet vaihtavat kaistaa, Enter ajaa.","gameGate":"Portti {n}, {state}","gateOpen":"auki","gateClosed":"kiinni","gameRetry":"Melkein. Aja vihreään porttiin.","gameLocked":"Liian monta yritystä. Yritä uudelleen {s} sekunnin kuluttua.","gameDone":"Vahvistettu. Et ole robotti.","errorCancelled":"Kirjautuminen peruutettiin.","errorPopupBlocked":"Selain esti kirjautumisikkunan.","errorInvalidCode":"Koodi on virheellinen tai vanhentunut.","errorMissingCode":"Syötä todennussovelluksen koodi.","errorNetwork":"Yhteyttä ei voi muodostaa. Tarkista verkkoyhteys.","errorMfaCancelled":"Tilin vahvistus peruutettiin.","errorMfaUnsupported":"Tällä tilillä ei ole tuettua todennussovellusta.","errorUnverifiedEmail":"Käytä järjestelmänvalvojan hyväksymää vahvistettua sähköpostiosoitetta.","errorUnconfigured":"Kirjautumisasetukset puuttuvat. Ota yhteyttä tukeen.","errorAppCheck":"Selaimen vahvistaminen epäonnistui. Lataa sivu uudelleen ja yritä uudestaan. Jos ongelma jatkuu, ota yhteyttä tukeen.","errorServer":"WIFIGATE-palvelimeen ei saada yhteyttä. Yritä uudelleen.","errorSessionExpired":"Kirjautuminen vanheni. Kirjaudu uudelleen.","errorForbidden":"Käyttö ei ole sallittu. Ota yhteyttä järjestelmänvalvojaan.","errorGeneric":"Jokin meni vikaan. Yritä uudelleen.","errorNoAccount":"Sinulla ei ole WIFIGATE-tiliä. Ota yhteyttä tukeen: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Sulje","mfaTimer":"Aikaa koodin syöttämiseen:","mfaWaiting":"Odotetaan lähetetyn vahvistuksen tulosta…","mfaExpired":"Vahvistusyritys vanheni. Aloita uusi vahvistus, niin saat uuden ajan koodin syöttämiseen.","mfaRestart":"Aloita uusi vahvistus","authenticatorN":"Todennussovellus {n}","verifying":"Vahvistetaan...","checking":"Tarkistetaan käyttöoikeuttasi...","opening":"Avataan hallintapaneelia...","signingIn":"Kirjaudutaan sisään...","humanReady":"Läpäisit tarkistuksen. Voit nyt jatkaa Googlella tai Applella.","accessUnavailable":"Käyttöoikeutta ei voi tarkistaa juuri nyt. Yritä uudelleen.","gameTitle":"En ole robotti","gameInstruction":"Vahvista vetämällä auto avoimeen porttiin","gameFooter":"Ihmistarkistus · WIFIGATE","gameKeyboard":"Auto on kaistalla {lane}/3. Nuolinäppäimet vaihtavat kaistaa, Enter ajaa.","gameGate":"Portti {n}, {state}","gateOpen":"auki","gateClosed":"kiinni","gameRetry":"Ei ihan. Aja vihreään porttiin.","gameLocked":"Liian monta yritystä. Yritä uudelleen {s} sekunnin kuluttua.","gameDone":"Vahvistettu. Et ole robotti.","errorCancelled":"Kirjautuminen peruutettiin.","errorPopupBlocked":"Selain esti kirjautumisikkunan.","errorInvalidCode":"Koodi on virheellinen tai vanhentunut.","errorMissingCode":"Syötä todennussovelluksen koodi.","errorNetwork":"Yhteyttä ei voi muodostaa. Tarkista verkkoyhteys.","errorMfaCancelled":"Tilin vahvistus peruutettiin.","errorMfaExpired":"Vahvistusyritys vanheni. Kirjaudu uudelleen.","errorMfaUnsupported":"Tällä tilillä ei ole tuettua todennussovellusta.","errorUnverifiedEmail":"Käytä ylläpitäjän hyväksymää, vahvistettua sähköpostiosoitetta.","errorUnconfigured":"Kirjautumisasetukset puuttuvat. Ota yhteyttä tukeen.","errorAppCheck":"Selaimen vahvistus epäonnistui. Päivitä sivu ja yritä uudelleen. Jos ongelma jatkuu, ota yhteyttä tukeen.","errorServer":"WIFIGATE-palvelimeen ei saada yhteyttä. Yritä uudelleen.","errorSessionExpired":"Kirjautuminen vanheni. Kirjaudu uudelleen.","errorForbidden":"Sinulla ei ole käyttöoikeutta. Ota yhteyttä järjestelmän ylläpitäjään.","errorGeneric":"Jokin meni vikaan. Yritä uudelleen.","errorNoAccount":"Sinulla ei ole WIFIGATE-käyttäjätiliä. Ota yhteyttä tukeen: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"fi":{"title":"Yksityisyys- ja evästeasetukset","description":"Käytämme sivuston toiminnan kannalta välttämättömiä evästeitä. Suostumuksellasi käytämme myös Google Analyticsia ymmärtääksemme, miten sivustoa käytetään, ja parantaaksemme sitä. Voit muuttaa valintaasi milloin tahansa.","privacy":"Tietosuojakäytäntö","cookies":"Evästekäytäntö","settings":"Asetukset","accept":"Hyväksy kaikki","reject":"Hylkää kaikki","save":"Tallenna valinta","necessary":"Välttämättömät evästeet","necessaryHelp":"Tarvitaan sivuston toimintaan ja asetustesi muistamiseen. Aina käytössä.","alwaysOn":"Aina käytössä","analytics":"Analytiikkaevästeet","analyticsHelp":"Google Analytics mittaa sivuston käyttöä vain, jos sallit sen.","reopen":"Evästeasetukset","close":"Sulje asetukset","banner":"Käytämme evästeitä sivuston liikenteen analysointiin Google Analyticsin avulla. Mittaus on käytössä vain suostumuksellasi. Lisätietoja:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

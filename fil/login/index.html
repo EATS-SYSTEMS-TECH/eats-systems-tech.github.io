@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <title>Pumasok | WIFIGATE</title>
+    <title>Mag-sign in | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -22,8 +22,8 @@
     <a class="skip-link" href="#main-content">Lumaktaw sa pangunahing nilalaman</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
-        <h1 id="login-title" class="visually-hidden">Pumasok sa WIFIGATE</h1>
-        <a class="app-login__logo" href="/fil/" aria-label="Pangunahing pahina ng WIFIGATE"
+        <h1 id="login-title" class="visually-hidden">Mag-sign in sa WIFIGATE</h1>
+        <a class="app-login__logo" href="/fil/" aria-label="Home page ng WIFIGATE"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
             alt="WIFIGATE"
@@ -98,7 +98,7 @@
           id="login-progress"
           class="app-login__progress"
           role="progressbar"
-          aria-label="Pumapasok"
+          aria-label="Nagsa-sign in"
           hidden
         >
           <span></span>
@@ -110,12 +110,12 @@
           aria-live="polite"
         ></p>
         <div class="staging-note" data-staging hidden>
-          <strong>Lokal na pansubok na kapaligiran</strong>
-          <p>Gumagamit ng kunwaring akawnt ng Google o Apple. Hindi kailangan ang password ng tagapagbigay.</p>
+          <strong>Lokal na test environment</strong>
+          <p>Mga kunwaring Google o Apple account ang gamit dito. Hindi kailangan ng password mula sa provider.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Sa pagpapatuloy, sumasang-ayon ka sa <a href="/fil/terms-and-conditions/">Mga Tuntunin</a> at <a href="/fil/privacy-policy/">Patakaran sa Pagkapribado</a>.</p>
+        <p class="app-login__legal">Sa pag-sign in, sumasang-ayon kayo sa <a href="/fil/terms-and-conditions/">Mga Tuntunin</a> at sa <a href="/fil/privacy-policy/">Patakaran sa Privacy</a>.</p>
         <p class="app-login__statement"><a href="/fil/accessibility/">Pahayag sa accessibility</a></p>
       </section>
     </main>
@@ -648,13 +648,13 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">Pagpapatunay gamit ang aplikasyong pampatunay</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Ilagay ang kasalukuyang kodigo mula sa aplikasyong pampatunay para matapos ang pagpasok.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">Mag-verify gamit ang authenticator app</h2>
+        <p id="challenge-text" class="mfa-dialog__text">Ilagay ang kasalukuyang code mula sa authenticator app para makumpleto ang pag-sign in.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
-          ><span>Aplikasyong pampatunay</span><select name="factor" required></select
+          ><span>Authenticator app</span><select name="factor" required></select
         ></label>
         <label class="mfa-dialog__field"
-          ><span>Kodigo ng pagpapatunay</span
+          ><span>Code sa pag-verify</span
           ><input
             class="mfa-dialog__code"
             name="code"
@@ -670,13 +670,13 @@
         /></label>
         <p class="mfa-dialog__status" role="status" aria-live="polite"></p>
         <div class="mfa-dialog__actions">
-          <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Patunayan</button
+          <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">I-verify</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Kanselahin</button>
         </div>
-        <p class="mfa-dialog__help">Hindi na makapasok? Makipag-ugnayan sa tagapangasiwa ng plataporma para mapatunayan ang iyong pagkakakilanlan at maibalik ang iyong paraan ng pagpapatunay.</p>
+        <p class="mfa-dialog__help">Nawalan ng access? Makipag-ugnayan sa admin ng platform para ma-verify ang inyong pagkakakilanlan at maibalik ang paraan ng pag-verify.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Isara","authenticatorN":"Aplikasyong pampatunay {n}","verifying":"Pinapatunayan...","checking":"Sinusuri ang iyong pahintulot na makapasok...","opening":"Binubuksan ang iyong panel ng kontrol...","signingIn":"Pumapasok...","humanReady":"Pumasa ka. Magpatuloy na gamit ang Google o Apple.","accessUnavailable":"Hindi masuri ang pahintulot sa ngayon. Pakisubukang muli.","gameTitle":"Hindi ako robot","gameInstruction":"Para kumpirmahin, hilahin ang sasakyan papasok sa bukas na tarangkahan","gameFooter":"Pagsusuri kung tao · WIFIGATE","gameKeyboard":"Nasa linya {lane} sa 3 ang sasakyan. Palitan ang linya gamit ang mga palaso, pindutin ang Enter para umandar.","gameGate":"Tarangkahan {n}, {state}","gateOpen":"bukas","gateClosed":"sarado","gameRetry":"Hindi pa. Pumasok sa berdeng tarangkahan.","gameLocked":"Masyadong maraming pagsubok. Subukang muli pagkalipas ng {s} segundo.","gameDone":"Napatunayan. Hindi ka robot.","errorCancelled":"Kinansela ang pagpasok.","errorPopupBlocked":"Hinarang ng iyong pambasang-web ang bintana ng pagpasok.","errorInvalidCode":"Mali o paso na ang kodigo.","errorMissingCode":"Ilagay ang kodigo mula sa aplikasyong pampatunay.","errorNetwork":"Hindi makakonekta. Suriin ang iyong koneksyon.","errorMfaCancelled":"Kinansela ang pagpapatunay ng akawnt.","errorMfaUnsupported":"Walang suportadong aplikasyong pampatunay ang akawnt na ito.","errorUnverifiedEmail":"Gamitin ang napatunayang email na inaprubahan ng tagapangasiwa.","errorUnconfigured":"Kulang ang mga pagsasaayos ng pagpasok. Makipag-ugnayan sa suporta.","errorAppCheck":"Hindi ma-verify ang browser. I-reload ang pahina at subukang muli. Kung magpatuloy ang problema, makipag-ugnayan sa suporta.","errorServer":"Hindi maabot ang serbidor ng WIFIGATE. Pakisubukang muli.","errorSessionExpired":"Natapos na ang iyong sesyon. Pumasok muli.","errorForbidden":"Hindi pinahintulutan ang pagpasok. Makipag-ugnayan sa tagapangasiwa ng sistema.","errorGeneric":"May nangyaring mali. Pakisubukang muli.","errorNoAccount":"Wala kang WIFIGATE account. Makipag-ugnayan sa suporta: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Isara","mfaTimer":"Oras para ilagay ang code:","mfaWaiting":"Hinihintay ang resulta ng ipinadalang pag-verify…","mfaExpired":"Nag-expire na ang pagsubok na ito sa pag-verify. Magsimula ng bagong pag-verify para magkaroon ng bagong oras sa paglalagay ng code.","mfaRestart":"Magsimula ng bagong pag-verify","authenticatorN":"Authenticator app {n}","verifying":"Vine-verify...","checking":"Tinitingnan ang inyong access...","opening":"Binubuksan ang dashboard...","signingIn":"Nagsa-sign in...","humanReady":"Nakapasa kayo. Puwede na kayong magpatuloy gamit ang Google o Apple.","accessUnavailable":"Hindi matingnan ang access sa ngayon. Pakisubukan ulit.","gameTitle":"Hindi ako robot","gameInstruction":"Para kumpirmahin, i-drag ang kotse papunta sa bukas na gate","gameFooter":"Pagsusuri kung tao · WIFIGATE","gameKeyboard":"Nasa lane {lane} ng 3 ang kotse. Lumipat ng lane gamit ang mga arrow key, at pindutin ang Enter para umandar.","gameGate":"Gate {n}: {state}","gateOpen":"bukas","gateClosed":"sarado","gameRetry":"Hindi pa tama. Pumasok sa berdeng gate.","gameLocked":"Masyadong maraming pagsubok. Subukan ulit pagkalipas ng {s} segundo.","gameDone":"Na-verify. Hindi kayo robot.","errorCancelled":"Kinansela ang pag-sign in.","errorPopupBlocked":"Hinarang ng browser ang window sa pag-sign in.","errorInvalidCode":"Mali o nag-expire na ang code.","errorMissingCode":"Ilagay ang code mula sa authenticator app.","errorNetwork":"Hindi makakonekta. Tingnan ang koneksyon ninyo sa network.","errorMfaCancelled":"Kinansela ang pag-verify ng account.","errorMfaExpired":"Nag-expire na ang pagsubok na ito sa pag-verify. Mag-sign in ulit.","errorMfaUnsupported":"Walang suportadong authenticator app sa account na ito.","errorUnverifiedEmail":"Gamitin ang na-verify na email na inaprubahan ng admin.","errorUnconfigured":"Kulang ang mga setting sa pag-sign in. Makipag-ugnayan sa support.","errorAppCheck":"Hindi na-verify ang browser. I-refresh ang page at subukan ulit. Kung magpatuloy ang problema, makipag-ugnayan sa support.","errorServer":"Hindi makakonekta sa server ng WIFIGATE. Pakisubukan ulit.","errorSessionExpired":"Nag-expire na ang inyong pag-sign in. Mag-sign in ulit.","errorForbidden":"Hindi pinapayagan ang access. Makipag-ugnayan sa admin ng system.","errorGeneric":"Nagkaproblema. Pakisubukan ulit.","errorNoAccount":"Wala kayong WIFIGATE account. Makipag-ugnayan sa support: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"fil":{"title":"Mga kagustuhan sa privacy at cookie","description":"Gumagamit kami ng mga kinakailangang cookie para mapatakbo ang site. Kung papayag kayo, gagamit din kami ng Google Analytics para maunawaan kung paano ginagamit ang site at mapahusay ito. Puwede ninyong baguhin ang inyong pinili anumang oras.","privacy":"Patakaran sa Privacy","cookies":"Patakaran sa Cookie","settings":"Mga setting","accept":"Tanggapin lahat","reject":"Tanggihan lahat","save":"I-save ang pinili","necessary":"Mga kinakailangang cookie","necessaryHelp":"Kailangan para gumana ang site at matandaan ang inyong mga kagustuhan. Laging aktibo.","alwaysOn":"Laging aktibo","analytics":"Mga analytics cookie","analyticsHelp":"Sinusukat lang ng Google Analytics ang paggamit ng site kung papayagan ninyo ito.","reopen":"Mga setting ng cookie","close":"Isara ang mga setting","banner":"Gumagamit kami ng mga cookie para suriin ang traffic ng site gamit ang Google Analytics. Gumagana lang ang pagsukat kung papayag kayo. Higit pang impormasyon:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -86,11 +86,11 @@
                 d="M340.25 32c-24 1.63-52 16.91-68.4 36.86-14.88 18.08-27.12 44.9-22.32 70.91h1.92c25.56 0 51.72-15.39 67-35.11 14.72-19.01 25.88-45.95 21.8-72.66z"
               />
             </svg>
-            <span>Συνέχεια με την Apple</span>
+            <span>Συνέχεια με Apple</span>
           </button>
           <label class="app-login__remember">
             <input type="checkbox" id="login-remember" name="remember" autocomplete="off" />
-            <span>Να με θυμάσαι σε αυτή τη συσκευή</span>
+            <span>Απομνημόνευση σε αυτή τη συσκευή</span>
           </label>
         </div>
         <p class="app-login__status" id="login-attempts" role="status" aria-live="polite" hidden><span>Αποτυχημένες προσπάθειες</span> <bdi id="login-attempt-count" dir="ltr">0/5</bdi></p>
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Τοπικό περιβάλλον δοκιμών</strong>
-          <p>Χρησιμοποιούνται εικονικοί λογαριασμοί Google ή Apple. Δεν απαιτείται κωδικός πρόσβασης του παρόχου.</p>
+          <p>Χρησιμοποιήστε εικονικούς λογαριασμούς Google ή Apple. Δεν χρειάζεται ο κωδικός πρόσβασης του παρόχου.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Συνεχίζοντας, αποδέχεστε τα εξής: <a href="/el/terms-and-conditions/">Όροι χρήσης</a> και <a href="/el/privacy-policy/">Πολιτική απορρήτου</a>.</p>
+        <p class="app-login__legal">Με τη σύνδεσή σας αποδέχεστε τα εξής: <a href="/el/terms-and-conditions/">Όροι χρήσης</a> και <a href="/el/privacy-policy/">Πολιτική απορρήτου</a>.</p>
         <p class="app-login__statement"><a href="/el/accessibility/">Δήλωση προσβασιμότητας</a></p>
       </section>
     </main>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Επαλήθευση</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Ακύρωση</button>
         </div>
-        <p class="mfa-dialog__help">Χάσατε την πρόσβαση; Επικοινωνήστε με τον διαχειριστή της πλατφόρμας για επαλήθευση ταυτότητας και ανάκτηση της μεθόδου ελέγχου ταυτότητας.</p>
+        <p class="mfa-dialog__help">Χάσατε την πρόσβαση; Επικοινωνήστε με τον διαχειριστή της πλατφόρμας για επαλήθευση της ταυτότητάς σας και ανάκτηση της μεθόδου επαλήθευσης.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Κλείσιμο","authenticatorN":"Εφαρμογή ελέγχου ταυτότητας {n}","verifying":"Επαλήθευση...","checking":"Έλεγχος της πρόσβασής σας...","opening":"Άνοιγμα του πίνακα ελέγχου...","signingIn":"Σύνδεση...","humanReady":"Περάσατε τον έλεγχο. Τώρα συνεχίστε με Google ή Apple.","accessUnavailable":"Δεν είναι δυνατός ο έλεγχος πρόσβασης αυτή τη στιγμή. Δοκιμάστε ξανά.","gameTitle":"Δεν είμαι ρομπότ","gameInstruction":"Για επιβεβαίωση, σύρετε το αυτοκίνητο στην ανοιχτή πύλη","gameFooter":"Έλεγχος ανθρώπου · WIFIGATE","gameKeyboard":"Το αυτοκίνητο βρίσκεται στη λωρίδα {lane} από 3. Τα βέλη αλλάζουν λωρίδα, το Enter το κινεί.","gameGate":"Πύλη {n}, {state}","gateOpen":"ανοιχτή","gateClosed":"κλειστή","gameRetry":"Όχι ακριβώς. Μπείτε στην πράσινη πύλη.","gameLocked":"Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά σε {s} δευτερόλεπτα.","gameDone":"Επαληθεύτηκε. Δεν είστε ρομπότ.","errorCancelled":"Η σύνδεση ακυρώθηκε.","errorPopupBlocked":"Το πρόγραμμα περιήγησης απέκλεισε το παράθυρο σύνδεσης.","errorInvalidCode":"Ο κωδικός είναι λανθασμένος ή έχει λήξει.","errorMissingCode":"Εισαγάγετε τον κωδικό από την εφαρμογή ελέγχου ταυτότητας.","errorNetwork":"Δεν είναι δυνατή η σύνδεση. Ελέγξτε τη σύνδεση δικτύου.","errorMfaCancelled":"Η επαλήθευση του λογαριασμού ακυρώθηκε.","errorMfaUnsupported":"Αυτός ο λογαριασμός δεν έχει υποστηριζόμενη εφαρμογή ελέγχου ταυτότητας.","errorUnverifiedEmail":"Χρησιμοποιήστε την επαληθευμένη διεύθυνση ηλεκτρονικού ταχυδρομείου που έχει εγκρίνει ο διαχειριστής.","errorUnconfigured":"Λείπουν οι ρυθμίσεις σύνδεσης. Επικοινωνήστε με την υποστήριξη.","errorAppCheck":"Η επαλήθευση του προγράμματος περιήγησης απέτυχε. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Αν το πρόβλημα παραμένει, επικοινωνήστε με την υποστήριξη.","errorServer":"Δεν είναι δυνατή η σύνδεση με τον διακομιστή WIFIGATE. Δοκιμάστε ξανά.","errorSessionExpired":"Η σύνδεση έληξε. Συνδεθείτε ξανά.","errorForbidden":"Η πρόσβαση δεν επιτρέπεται. Επικοινωνήστε με τον διαχειριστή συστήματος.","errorGeneric":"Κάτι πήγε στραβά. Δοκιμάστε ξανά.","errorNoAccount":"Δεν έχετε λογαριασμό WIFIGATE. Επικοινωνήστε με την υποστήριξη: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Κλείσιμο","mfaTimer":"Χρόνος για την εισαγωγή του κωδικού:","mfaWaiting":"Αναμονή για το αποτέλεσμα της επαλήθευσης…","mfaExpired":"Αυτή η προσπάθεια επαλήθευσης έληξε. Ξεκινήστε νέα επαλήθευση για να έχετε ξανά χρόνο να εισαγάγετε τον κωδικό.","mfaRestart":"Έναρξη νέας επαλήθευσης","authenticatorN":"Εφαρμογή ελέγχου ταυτότητας {n}","verifying":"Επαλήθευση...","checking":"Έλεγχος της πρόσβασής σας...","opening":"Άνοιγμα του πίνακα ελέγχου...","signingIn":"Σύνδεση...","humanReady":"Ο έλεγχος πέτυχε. Τώρα μπορείτε να συνεχίσετε με Google ή Apple.","accessUnavailable":"Δεν είναι δυνατός ο έλεγχος της πρόσβασης αυτή τη στιγμή. Δοκιμάστε ξανά.","gameTitle":"Δεν είμαι ρομπότ","gameInstruction":"Για επιβεβαίωση, σύρετε το αυτοκίνητο στην ανοιχτή πύλη","gameFooter":"Έλεγχος ανθρώπινου χρήστη · WIFIGATE","gameKeyboard":"Το αυτοκίνητο βρίσκεται στη λωρίδα {lane} από 3. Με τα βέλη αλλάζετε λωρίδα, με το Enter ξεκινάτε.","gameGate":"Πύλη {n}, {state}","gateOpen":"ανοιχτή","gateClosed":"κλειστή","gameRetry":"Όχι ακριβώς. Μπείτε στην πράσινη πύλη.","gameLocked":"Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά σε {s} δευτ.","gameDone":"Η επαλήθευση ολοκληρώθηκε. Δεν είστε ρομπότ.","errorCancelled":"Η σύνδεση ακυρώθηκε.","errorPopupBlocked":"Το πρόγραμμα περιήγησης απέκλεισε το παράθυρο σύνδεσης.","errorInvalidCode":"Ο κωδικός είναι λανθασμένος ή έχει λήξει.","errorMissingCode":"Εισαγάγετε τον κωδικό από την εφαρμογή ελέγχου ταυτότητας.","errorNetwork":"Δεν είναι δυνατή η σύνδεση. Ελέγξτε τη σύνδεση δικτύου.","errorMfaCancelled":"Η επαλήθευση του λογαριασμού ακυρώθηκε.","errorMfaExpired":"Αυτή η προσπάθεια επαλήθευσης έληξε. Συνδεθείτε ξανά.","errorMfaUnsupported":"Αυτός ο λογαριασμός δεν έχει υποστηριζόμενη εφαρμογή ελέγχου ταυτότητας.","errorUnverifiedEmail":"Χρησιμοποιήστε το επαληθευμένο email που έχει εγκρίνει ο διαχειριστής.","errorUnconfigured":"Λείπουν οι ρυθμίσεις σύνδεσης. Επικοινωνήστε με την υποστήριξη.","errorAppCheck":"Η επαλήθευση του προγράμματος περιήγησης απέτυχε. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Αν το πρόβλημα παραμένει, επικοινωνήστε με την υποστήριξη.","errorServer":"Δεν είναι δυνατή η σύνδεση με τον διακομιστή WIFIGATE. Δοκιμάστε ξανά.","errorSessionExpired":"Η σύνδεσή σας έληξε. Συνδεθείτε ξανά.","errorForbidden":"Η πρόσβαση δεν επιτρέπεται. Επικοινωνήστε με τον διαχειριστή του συστήματος.","errorGeneric":"Κάτι πήγε στραβά. Δοκιμάστε ξανά.","errorNoAccount":"Δεν έχετε λογαριασμό WIFIGATE. Επικοινωνήστε με την υποστήριξη: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"el":{"title":"Προτιμήσεις απορρήτου και cookies","description":"Χρησιμοποιούμε απαραίτητα cookies για τη λειτουργία του ιστότοπου. Με τη συγκατάθεσή σας, χρησιμοποιούμε επίσης το Google Analytics για να κατανοούμε πώς χρησιμοποιείται ο ιστότοπος και να τον βελτιώνουμε. Μπορείτε να αλλάξετε την επιλογή σας ανά πάσα στιγμή.","privacy":"Πολιτική απορρήτου","cookies":"Πολιτική cookies","settings":"Ρυθμίσεις","accept":"Αποδοχή όλων","reject":"Απόρριψη όλων","save":"Αποθήκευση επιλογής","necessary":"Απαραίτητα cookies","necessaryHelp":"Απαιτούνται για τη λειτουργία του ιστότοπου και την αποθήκευση των προτιμήσεών σας. Πάντα ενεργά.","alwaysOn":"Πάντα ενεργά","analytics":"Cookies μέτρησης","analyticsHelp":"Το Google Analytics μετρά τη χρήση του ιστότοπου μόνο αν το επιτρέψετε.","reopen":"Ρυθμίσεις cookies","close":"Κλείσιμο ρυθμίσεων","banner":"Χρησιμοποιούμε cookies για να αναλύουμε την επισκεψιμότητα του ιστότοπου με το Google Analytics. Η μέτρηση γίνεται μόνο με τη συγκατάθεσή σας. Περισσότερες πληροφορίες:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

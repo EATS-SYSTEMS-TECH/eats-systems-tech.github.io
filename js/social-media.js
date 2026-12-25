@@ -10,7 +10,7 @@ import { localeDirection, localeQuery } from "./site-locale.js";
 import { founderAreaName } from "./founder-areas.js";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
-import { createManagerProfile } from "./manager-profile.js?v=20261222bars1";
+import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";
 import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.js?v=20261225bars1";
 import { mountRoleGuideButton } from "./role-guide.js";
 import { mountYoutubeConnection } from "./social-youtube.js?v=20261222ytupload1";

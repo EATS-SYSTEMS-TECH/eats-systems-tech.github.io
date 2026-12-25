@@ -44,6 +44,8 @@ test("All supplemental catalogs retain dashboard messages, substitutions and pri
       assert.ok(value.trim(), hint);
       assert.doesNotMatch(value, /[\u27E6\u27E7\uFFFD]/u, hint);
       assert.deepEqual(tokens(value), tokens(message), hint);
+      // One system may read as a word: "Ett system".
+      if (message === "1 system") continue;
       for (const boundary of message.match(/\d+/gu) ?? []) assert.ok(value.match(/\d+/gu)?.includes(boundary), hint);
     }
   }

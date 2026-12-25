@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -23,7 +23,7 @@
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
         <h1 id="login-title" class="visually-hidden">Log ind på WIFIGATE</h1>
-        <a class="app-login__logo" href="/da/" aria-label="WIFIGATE-forside"
+        <a class="app-login__logo" href="/da/" aria-label="WIFIGATEs forside"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
             alt="WIFIGATE"
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Lokalt testmiljø</strong>
-          <p>Brug fiktive Google- eller Apple-konti. Der kræves ingen adgangskode fra udbyderen.</p>
+          <p>Brug fiktive Google- eller Apple-konti. Du skal ikke bruge en adgangskode fra udbyderen.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Ved at fortsætte accepterer du vores <a href="/da/terms-and-conditions/">vilkår</a> og vores <a href="/da/privacy-policy/">privatlivspolitik</a>.</p>
+        <p class="app-login__legal">Når du logger ind, accepterer du vores <a href="/da/terms-and-conditions/">vilkår</a> og <a href="/da/privacy-policy/">privatlivspolitik</a>.</p>
         <p class="app-login__statement"><a href="/da/accessibility/">Tilgængelighedserklæring</a></p>
       </section>
     </main>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Bekræft</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Annuller</button>
         </div>
-        <p class="mfa-dialog__help">Mistet adgangen? Kontakt platformens administrator for at bekræfte din identitet og gendanne din godkendelsesmetode.</p>
+        <p class="mfa-dialog__help">Har du mistet adgangen? Kontakt platformadministratoren for at få bekræftet din identitet og gendannet din godkendelsesmetode.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Luk","authenticatorN":"Godkendelsesapp {n}","verifying":"Bekræfter...","checking":"Tjekker din adgang...","opening":"Åbner kontrolpanelet...","signingIn":"Logger ind...","humanReady":"Du bestod. Fortsæt nu med Google eller Apple.","accessUnavailable":"Adgangen kan ikke tjekkes lige nu. Prøv igen.","gameTitle":"Jeg er ikke en robot","gameInstruction":"Bekræft ved at trække bilen ind i den åbne port","gameFooter":"Menneskekontrol · WIFIGATE","gameKeyboard":"Bilen er i vognbane {lane} af 3. Piletasterne skifter vognbane, Enter kører.","gameGate":"Port {n}, {state}","gateOpen":"åben","gateClosed":"lukket","gameRetry":"Ikke helt. Kør ind i den grønne port.","gameLocked":"For mange forsøg. Prøv igen om {s} sekunder.","gameDone":"Bekræftet. Du er ikke en robot.","errorCancelled":"Login blev annulleret.","errorPopupBlocked":"Browseren blokerede loginvinduet.","errorInvalidCode":"Koden er forkert eller udløbet.","errorMissingCode":"Indtast koden fra din godkendelsesapp.","errorNetwork":"Der kan ikke oprettes forbindelse. Tjek din netværksforbindelse.","errorMfaCancelled":"Bekræftelsen af kontoen blev annulleret.","errorMfaUnsupported":"Denne konto har ingen understøttet godkendelsesapp.","errorUnverifiedEmail":"Brug den bekræftede e-mailadresse, som din administrator har godkendt.","errorUnconfigured":"Loginindstillingerne mangler. Kontakt kundeservice.","errorAppCheck":"Browseren kunne ikke bekræftes. Genindlæs siden, og prøv igen. Kontakt support, hvis problemet fortsætter.","errorServer":"Kan ikke oprette forbindelse til WIFIGATE-serveren. Prøv igen.","errorSessionExpired":"Dit login er udløbet. Log ind igen.","errorForbidden":"Adgang nægtet. Kontakt systemadministratoren.","errorGeneric":"Noget gik galt. Prøv igen.","errorNoAccount":"Du har ikke en WIFIGATE-konto. Kontakt kundeservice: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Luk","mfaTimer":"Tid til at indtaste koden:","mfaWaiting":"Koden er sendt. Venter på resultatet…","mfaExpired":"Bekræftelsesforsøget er udløbet. Start en ny bekræftelse for at få ny tid til at indtaste koden.","mfaRestart":"Start ny bekræftelse","authenticatorN":"Godkendelsesapp {n}","verifying":"Bekræfter…","checking":"Tjekker din adgang…","opening":"Åbner dashboardet…","signingIn":"Logger ind…","humanReady":"Godkendt. Nu kan du fortsætte med Google eller Apple.","accessUnavailable":"Adgangen kan ikke tjekkes lige nu. Prøv igen.","gameTitle":"Jeg er ikke en robot","gameInstruction":"Bekræft ved at trække bilen hen til den åbne port","gameFooter":"Robottjek · WIFIGATE","gameKeyboard":"Bilen er i bane {lane} af 3. Skift bane med piletasterne, og kør med Enter.","gameGate":"Port {n}, {state}","gateOpen":"åben","gateClosed":"lukket","gameRetry":"Ikke helt. Kør ind ad den grønne port.","gameLocked":"For mange forsøg. Prøv igen om {s} sek.","gameDone":"Bekræftet. Du er ikke en robot.","errorCancelled":"Login blev annulleret.","errorPopupBlocked":"Browseren blokerede loginvinduet.","errorInvalidCode":"Koden er forkert eller udløbet.","errorMissingCode":"Indtast koden fra din godkendelsesapp.","errorNetwork":"Der kunne ikke oprettes forbindelse. Tjek din netværksforbindelse.","errorMfaCancelled":"Bekræftelsen af kontoen blev annulleret.","errorMfaExpired":"Bekræftelsesforsøget er udløbet. Log ind igen.","errorMfaUnsupported":"Denne konto har ingen understøttet godkendelsesapp.","errorUnverifiedEmail":"Brug den bekræftede e-mailadresse, som din administrator har godkendt.","errorUnconfigured":"Loginindstillingerne mangler. Kontakt support.","errorAppCheck":"Browseren kunne ikke bekræftes. Genindlæs siden, og prøv igen. Kontakt support, hvis problemet fortsætter.","errorServer":"Der kunne ikke oprettes forbindelse til WIFIGATE-serveren. Prøv igen.","errorSessionExpired":"Dit login er udløbet. Log ind igen.","errorForbidden":"Du har ikke adgang. Kontakt din administrator.","errorGeneric":"Noget gik galt. Prøv igen.","errorNoAccount":"Du har ikke en bruger hos WIFIGATE. Kontakt support: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"da":{"title":"Privatlivs- og cookieindstillinger","description":"Vi bruger nødvendige cookies for at få hjemmesiden til at fungere. Med dit samtykke bruger vi også Google Analytics til at forstå, hvordan hjemmesiden bliver brugt, og til at forbedre den. Du kan til enhver tid ændre dit valg.","privacy":"Privatlivspolitik","cookies":"Cookiepolitik","settings":"Indstillinger","accept":"Accepter alle","reject":"Afvis alle","save":"Gem valg","necessary":"Nødvendige cookies","necessaryHelp":"Nødvendige for, at hjemmesiden fungerer og husker dine valg. Altid aktive.","alwaysOn":"Altid aktiv","analytics":"Statistikcookies","analyticsHelp":"Google Analytics måler kun brugen af hjemmesiden, hvis du tillader det.","reopen":"Cookieindstillinger","close":"Luk indstillingerne","banner":"Vi bruger cookies til at analysere trafikken på hjemmesiden med Google Analytics. Målingen er kun aktiv, hvis du giver samtykke. Flere oplysninger:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <title>Giriş | WIFIGATE</title>
+    <title>Oturum açma | WIFIGATE</title>
     <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -22,7 +22,7 @@
     <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
     <main class="app-login__screen" id="main-content" tabindex="-1">
       <section class="app-login__card" aria-labelledby="login-title">
-        <h1 id="login-title" class="visually-hidden">WIFIGATE'e giriş yapın</h1>
+        <h1 id="login-title" class="visually-hidden">WIFIGATE'te oturum açın</h1>
         <a class="app-login__logo" href="/tr/" aria-label="WIFIGATE ana sayfası"
           ><img
             src="/assets/img/wifigate-login-logo.webp"
@@ -98,7 +98,7 @@
           id="login-progress"
           class="app-login__progress"
           role="progressbar"
-          aria-label="Giriş yapılıyor"
+          aria-label="Oturum açılıyor"
           hidden
         >
           <span></span>
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Yerel test ortamı</strong>
-          <p>Sahte Google veya Apple hesapları kullanılır. Sağlayıcı şifresi gerekmez.</p>
+          <p>Test amaçlı Google veya Apple hesapları kullanılır. Sağlayıcı şifresi gerekmez.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Devam ederek <a href="/tr/terms-and-conditions/">Şartlar</a> ve <a href="/tr/privacy-policy/">Gizlilik Politikası</a> metinlerini kabul etmiş olursunuz.</p>
+        <p class="app-login__legal">Oturum açarak <a href="/tr/terms-and-conditions/">Şartlar ve Koşullar</a> ile <a href="/tr/privacy-policy/">Gizlilik Politikası</a> metinlerini kabul etmiş olursunuz.</p>
         <p class="app-login__statement"><a href="/tr/accessibility/">Erişilebilirlik beyanı</a></p>
       </section>
     </main>
@@ -648,10 +648,10 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">Kimlik doğrulama uygulamasıyla doğrulama</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Girişi tamamlamak için kimlik doğrulama uygulamanızdaki güncel kodu girin.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">Doğrulayıcı uygulamayla doğrulama</h2>
+        <p id="challenge-text" class="mfa-dialog__text">Oturum açmayı tamamlamak için doğrulayıcı uygulamanızdaki güncel kodu girin.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
-          ><span>Kimlik doğrulama uygulaması</span><select name="factor" required></select
+          ><span>Doğrulayıcı uygulama</span><select name="factor" required></select
         ></label>
         <label class="mfa-dialog__field"
           ><span>Doğrulama kodu</span
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Doğrula</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>İptal</button>
         </div>
-        <p class="mfa-dialog__help">Erişiminizi mi kaybettiniz? Kimliğinizi doğrulamak ve doğrulama yönteminizi kurtarmak için platform yöneticisine başvurun.</p>
+        <p class="mfa-dialog__help">Erişiminizi mi kaybettiniz? Kimliğinizin doğrulanması ve doğrulama yönteminizin kurtarılması için platform yöneticisine başvurun.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Kapat","authenticatorN":"Kimlik doğrulama uygulaması {n}","verifying":"Doğrulanıyor...","checking":"Erişiminiz kontrol ediliyor...","opening":"Kontrol paneli açılıyor...","signingIn":"Giriş yapılıyor...","humanReady":"Doğrulamayı geçtiniz. Şimdi Google veya Apple ile devam edin.","accessUnavailable":"Erişim şu anda kontrol edilemiyor. Lütfen tekrar deneyin.","gameTitle":"Ben robot değilim","gameInstruction":"Onaylamak için arabayı açık kapıya sürükleyin","gameFooter":"İnsan doğrulaması · WIFIGATE","gameKeyboard":"Araba 3 şeritten {lane}. şeritte. Ok tuşları şerit değiştirir, Enter ile sürülür.","gameGate":"Kapı {n}, {state}","gateOpen":"açık","gateClosed":"kapalı","gameRetry":"Tam olmadı. Yeşil kapıya girin.","gameLocked":"Çok fazla deneme yapıldı. {s} saniye sonra tekrar deneyin.","gameDone":"Doğrulandı. Robot değilsiniz.","errorCancelled":"Giriş iptal edildi.","errorPopupBlocked":"Tarayıcı giriş penceresini engelledi.","errorInvalidCode":"Kod hatalı veya süresi dolmuş.","errorMissingCode":"Kimlik doğrulama uygulamanızdaki kodu girin.","errorNetwork":"Bağlantı kurulamıyor. Ağ bağlantınızı kontrol edin.","errorMfaCancelled":"Hesap doğrulaması iptal edildi.","errorMfaUnsupported":"Bu hesapta desteklenen bir kimlik doğrulama uygulaması yok.","errorUnverifiedEmail":"Yöneticinizin onayladığı doğrulanmış e-posta adresini kullanın.","errorUnconfigured":"Giriş ayarları eksik. Lütfen destek ekibine başvurun.","errorAppCheck":"Tarayıcı doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin. Sorun devam ederse destek ekibiyle iletişime geçin.","errorServer":"WIFIGATE sunucusuna bağlanılamıyor. Lütfen tekrar deneyin.","errorSessionExpired":"Oturumunuzun süresi doldu. Tekrar giriş yapın.","errorForbidden":"Erişim izni yok. Sistem yöneticinize başvurun.","errorGeneric":"Bir sorun oluştu. Lütfen tekrar deneyin.","errorNoAccount":"WIFIGATE hesabınız yok. Lütfen destek ekibine başvurun: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Kapat","mfaTimer":"Kodu girmek için kalan süre:","mfaWaiting":"Gönderilen doğrulamanın sonucu bekleniyor…","mfaExpired":"Bu doğrulama denemesinin süresi doldu. Kodu girmek üzere yeni bir süre almak için yeni bir doğrulama başlatın.","mfaRestart":"Yeni doğrulama başlat","authenticatorN":"Doğrulayıcı uygulama {n}","verifying":"Doğrulanıyor...","checking":"Erişiminiz kontrol ediliyor...","opening":"Kontrol paneli açılıyor...","signingIn":"Oturum açılıyor...","humanReady":"Doğrulamayı geçtiniz. Şimdi Google veya Apple ile devam edebilirsiniz.","accessUnavailable":"Erişim şu anda kontrol edilemiyor. Lütfen tekrar deneyin.","gameTitle":"Ben robot değilim","gameInstruction":"Onaylamak için arabayı açık kapıya sürükleyin","gameFooter":"İnsan doğrulaması · WIFIGATE","gameKeyboard":"Araba 3 şeritten {lane}. şeritte. Ok tuşları şerit değiştirir, Enter arabayı sürer.","gameGate":"Kapı {n}, {state}","gateOpen":"açık","gateClosed":"kapalı","gameRetry":"Tam olmadı. Yeşil kapıdan girin.","gameLocked":"Çok fazla deneme yapıldı. {s} saniye sonra tekrar deneyin.","gameDone":"Doğrulandı. Robot değilsiniz.","errorCancelled":"Oturum açma iptal edildi.","errorPopupBlocked":"Tarayıcı, oturum açma penceresini engelledi.","errorInvalidCode":"Kod hatalı veya süresi dolmuş.","errorMissingCode":"Doğrulayıcı uygulamanızdaki kodu girin.","errorNetwork":"Bağlantı kurulamıyor. Ağ bağlantınızı kontrol edin.","errorMfaCancelled":"Hesap doğrulaması iptal edildi.","errorMfaExpired":"Doğrulama denemesinin süresi doldu. Yeniden oturum açın.","errorMfaUnsupported":"Bu hesapta desteklenen bir doğrulayıcı uygulama yok.","errorUnverifiedEmail":"Yöneticinizin onayladığı doğrulanmış e-posta adresini kullanın.","errorUnconfigured":"Oturum açma ayarları eksik. Lütfen destek ekibine başvurun.","errorAppCheck":"Tarayıcı doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin. Sorun devam ederse destek ekibine başvurun.","errorServer":"WIFIGATE sunucusuna bağlanılamıyor. Lütfen tekrar deneyin.","errorSessionExpired":"Oturumunuzun süresi doldu. Yeniden oturum açın.","errorForbidden":"Erişim yetkiniz yok. Sistem yöneticisine başvurun.","errorGeneric":"Bir sorun oluştu. Lütfen tekrar deneyin.","errorNoAccount":"WIFIGATE hesabınız yok. Lütfen destek ekibine başvurun: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"tr":{"title":"Gizlilik ve çerez tercihleri","description":"Sitenin çalışması için zorunlu çerezler kullanıyoruz. İzninizle, sitenin nasıl kullanıldığını anlamak ve siteyi geliştirmek için Google Analytics'i de kullanıyoruz. Seçiminizi istediğiniz zaman değiştirebilirsiniz.","privacy":"Gizlilik Politikası","cookies":"Çerez Politikası","settings":"Ayarlar","accept":"Tümünü kabul et","reject":"Tümünü reddet","save":"Seçimi kaydet","necessary":"Zorunlu çerezler","necessaryHelp":"Sitenin çalışması ve tercihlerinizi hatırlaması için gereklidir. Her zaman aktif.","alwaysOn":"Her zaman aktif","analytics":"Analitik çerezler","analyticsHelp":"Google Analytics, site kullanımını yalnızca siz izin verirseniz ölçer.","reopen":"Çerez ayarları","close":"Ayarları kapat","banner":"Site trafiğini Google Analytics ile analiz etmek için çerezler kullanıyoruz. Ölçüm yalnızca onayınızla yapılır. Daha fazla bilgi:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

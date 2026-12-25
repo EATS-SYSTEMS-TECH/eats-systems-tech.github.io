@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -115,7 +115,7 @@
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ<a href="/th/terms-and-conditions/">ข้อกำหนด</a>และ<a href="/th/privacy-policy/">นโยบายความเป็นส่วนตัว</a></p>
+        <p class="app-login__legal">เมื่อลงชื่อเข้าใช้ ถือว่าคุณยอมรับ<a href="/th/terms-and-conditions/">ข้อกำหนด</a>และ<a href="/th/privacy-policy/">นโยบายความเป็นส่วนตัว</a></p>
         <p class="app-login__statement"><a href="/th/accessibility/">คำชี้แจงการเข้าถึง</a></p>
       </section>
     </main>
@@ -649,7 +649,7 @@
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
         <h2 id="challenge-title" class="mfa-dialog__title">ยืนยันตัวตนด้วยแอปยืนยันตัวตน</h2>
-        <p id="challenge-text" class="mfa-dialog__text">ป้อนรหัสปัจจุบันจากแอปยืนยันตัวตนเพื่อลงชื่อเข้าใช้ให้เสร็จสิ้น</p>
+        <p id="challenge-text" class="mfa-dialog__text">ป้อนรหัสปัจจุบันจากแอปยืนยันตัวตนเพื่อลงชื่อเข้าใช้ให้เสร็จสมบูรณ์</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
           ><span>แอปยืนยันตัวตน</span><select name="factor" required></select
         ></label>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">ยืนยัน</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>ยกเลิก</button>
         </div>
-        <p class="mfa-dialog__help">สูญเสียการเข้าถึงใช่ไหม ติดต่อผู้ดูแลแพลตฟอร์มเพื่อยืนยันตัวตนและกู้คืนวิธียืนยันตัวตนของคุณ</p>
+        <p class="mfa-dialog__help">เข้าใช้แอปยืนยันตัวตนไม่ได้ใช่ไหม โปรดติดต่อผู้ดูแลแพลตฟอร์มเพื่อตรวจสอบตัวตนและกู้คืนวิธียืนยันตัวตน</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"ปิด","authenticatorN":"แอปยืนยันตัวตน {n}","verifying":"กำลังยืนยัน...","checking":"กำลังตรวจสอบสิทธิ์การเข้าถึงของคุณ...","opening":"กำลังเปิดแดชบอร์ด...","signingIn":"กำลังลงชื่อเข้าใช้...","humanReady":"ผ่านแล้ว ดำเนินการต่อด้วย Google หรือ Apple ได้เลย","accessUnavailable":"ไม่สามารถตรวจสอบสิทธิ์การเข้าถึงได้ในขณะนี้ โปรดลองอีกครั้ง","gameTitle":"ฉันไม่ใช่โปรแกรมอัตโนมัติ","gameInstruction":"ลากรถเข้าประตูที่เปิดอยู่เพื่อยืนยัน","gameFooter":"การตรวจสอบว่าเป็นมนุษย์ · WIFIGATE","gameKeyboard":"รถอยู่ในเลน {lane} จาก 3 ปุ่มลูกศรใช้เปลี่ยนเลน กด Enter เพื่อขับ","gameGate":"ประตู {n}, {state}","gateOpen":"เปิด","gateClosed":"ปิด","gameRetry":"ยังไม่ใช่ ขับเข้าประตูสีเขียว","gameLocked":"พยายามหลายครั้งเกินไป ลองอีกครั้งใน {s} วินาที","gameDone":"ยืนยันแล้ว คุณไม่ใช่โปรแกรมอัตโนมัติ","errorCancelled":"ยกเลิกการลงชื่อเข้าใช้แล้ว","errorPopupBlocked":"เบราว์เซอร์บล็อกหน้าต่างลงชื่อเข้าใช้","errorInvalidCode":"รหัสไม่ถูกต้องหรือหมดอายุแล้ว","errorMissingCode":"ป้อนรหัสจากแอปยืนยันตัวตน","errorNetwork":"เชื่อมต่อไม่ได้ โปรดตรวจสอบการเชื่อมต่อเครือข่าย","errorMfaCancelled":"ยกเลิกการยืนยันบัญชีแล้ว","errorMfaUnsupported":"บัญชีนี้ไม่มีแอปยืนยันตัวตนที่รองรับ","errorUnverifiedEmail":"ใช้อีเมลที่ยืนยันแล้วซึ่งผู้ดูแลระบบอนุมัติ","errorUnconfigured":"ไม่มีการตั้งค่าการลงชื่อเข้าใช้ โปรดติดต่อฝ่ายสนับสนุน","errorAppCheck":"ไม่สามารถยืนยันเบราว์เซอร์ได้ โปรดโหลดหน้าเว็บใหม่แล้วลองอีกครั้ง หากยังมีปัญหา โปรดติดต่อฝ่ายสนับสนุน","errorServer":"เชื่อมต่อเซิร์ฟเวอร์ WIFIGATE ไม่ได้ โปรดลองอีกครั้ง","errorSessionExpired":"เซสชันหมดอายุแล้ว โปรดลงชื่อเข้าใช้อีกครั้ง","errorForbidden":"ไม่ได้รับอนุญาตให้เข้าถึง โปรดติดต่อผู้ดูแลระบบ","errorGeneric":"เกิดข้อผิดพลาด โปรดลองอีกครั้ง","errorNoAccount":"คุณไม่มีบัญชี WIFIGATE โปรดติดต่อฝ่ายสนับสนุน: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"ปิด","mfaTimer":"เวลาที่เหลือสำหรับป้อนรหัส:","mfaWaiting":"กำลังรอผลการยืนยันที่ส่งไป…","mfaExpired":"การยืนยันครั้งนี้หมดเวลาแล้ว เริ่มการยืนยันใหม่เพื่อให้มีเวลาป้อนรหัสอีกครั้ง","mfaRestart":"เริ่มการยืนยันใหม่","authenticatorN":"แอปยืนยันตัวตน {n}","verifying":"กำลังยืนยัน...","checking":"กำลังตรวจสอบสิทธิ์การเข้าถึงของคุณ...","opening":"กำลังเปิดแดชบอร์ด...","signingIn":"กำลังลงชื่อเข้าใช้...","humanReady":"ผ่านแล้ว ตอนนี้ดำเนินการต่อด้วย Google หรือ Apple ได้เลย","accessUnavailable":"ตรวจสอบสิทธิ์การเข้าถึงไม่ได้ในขณะนี้ โปรดลองอีกครั้ง","gameTitle":"ฉันไม่ใช่โปรแกรมอัตโนมัติ","gameInstruction":"ลากรถเข้าประตูรั้วที่เปิดอยู่เพื่อยืนยัน","gameFooter":"การตรวจสอบว่าเป็นมนุษย์ · WIFIGATE","gameKeyboard":"รถอยู่ในเลน {lane} จาก 3 เลน กดปุ่มลูกศรเพื่อเปลี่ยนเลน กด Enter เพื่อขับ","gameGate":"ประตูรั้ว {n}, {state}","gateOpen":"เปิดอยู่","gateClosed":"ปิดอยู่","gameRetry":"ยังไม่ถูก ขับเข้าประตูรั้วสีเขียว","gameLocked":"ลองหลายครั้งเกินไป ลองอีกครั้งในอีก {s} วินาที","gameDone":"ยืนยันแล้ว คุณไม่ใช่โปรแกรมอัตโนมัติ","errorCancelled":"ยกเลิกการลงชื่อเข้าใช้แล้ว","errorPopupBlocked":"เบราว์เซอร์บล็อกหน้าต่างลงชื่อเข้าใช้","errorInvalidCode":"รหัสไม่ถูกต้องหรือหมดอายุแล้ว","errorMissingCode":"ป้อนรหัสจากแอปยืนยันตัวตน","errorNetwork":"เชื่อมต่อไม่ได้ โปรดตรวจสอบการเชื่อมต่อเครือข่าย","errorMfaCancelled":"ยกเลิกการยืนยันบัญชีแล้ว","errorMfaExpired":"การยืนยันครั้งนี้หมดเวลาแล้ว โปรดลงชื่อเข้าใช้อีกครั้ง","errorMfaUnsupported":"บัญชีนี้ไม่มีแอปยืนยันตัวตนที่รองรับ","errorUnverifiedEmail":"ใช้อีเมลที่ยืนยันแล้วซึ่งผู้ดูแลอนุมัติ","errorUnconfigured":"ไม่มีการตั้งค่าการลงชื่อเข้าใช้ โปรดติดต่อฝ่ายสนับสนุน","errorAppCheck":"ยืนยันเบราว์เซอร์ไม่สำเร็จ โปรดโหลดหน้านี้ใหม่แล้วลองอีกครั้ง หากยังมีปัญหา โปรดติดต่อฝ่ายสนับสนุน","errorServer":"เชื่อมต่อเซิร์ฟเวอร์ WIFIGATE ไม่ได้ โปรดลองอีกครั้ง","errorSessionExpired":"การลงชื่อเข้าใช้หมดอายุแล้ว โปรดลงชื่อเข้าใช้อีกครั้ง","errorForbidden":"คุณไม่ได้รับอนุญาตให้เข้าถึง โปรดติดต่อผู้ดูแลระบบ","errorGeneric":"เกิดข้อผิดพลาด โปรดลองอีกครั้ง","errorNoAccount":"คุณยังไม่มีบัญชี WIFIGATE โปรดติดต่อฝ่ายสนับสนุน: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"th":{"title":"การตั้งค่าความเป็นส่วนตัวและคุกกี้","description":"เราใช้คุกกี้ที่จำเป็นเพื่อให้เว็บไซต์ทำงานได้ และเมื่อคุณให้ความยินยอม เราจะใช้ Google Analytics เพื่อทำความเข้าใจการใช้งานเว็บไซต์และปรับปรุงให้ดียิ่งขึ้น คุณเปลี่ยนตัวเลือกได้ทุกเมื่อ","privacy":"นโยบายความเป็นส่วนตัว","cookies":"นโยบายคุกกี้","settings":"การตั้งค่า","accept":"ยอมรับทั้งหมด","reject":"ปฏิเสธทั้งหมด","save":"บันทึกตัวเลือก","necessary":"คุกกี้ที่จำเป็น","necessaryHelp":"จำเป็นต่อการทำงานของเว็บไซต์และการจดจำการตั้งค่าของคุณ เปิดใช้งานเสมอ","alwaysOn":"เปิดใช้งานเสมอ","analytics":"คุกกี้เพื่อการวัดผล","analyticsHelp":"Google Analytics จะวัดการใช้งานเว็บไซต์เฉพาะเมื่อคุณอนุญาตเท่านั้น","reopen":"การตั้งค่าคุกกี้","close":"ปิดการตั้งค่า","banner":"เราใช้คุกกี้เพื่อวิเคราะห์การเข้าชมเว็บไซต์ด้วย Google Analytics การวัดผลจะทำงานเฉพาะเมื่อคุณยินยอมเท่านั้น ข้อมูลเพิ่มเติม:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

@@ -1,4 +1,5 @@
 import { workspaceText } from "./workspace-copy.js";
+import { managerGateCount } from "./manager-gate-count.js";
 import { createSystemIcon } from "./wifigate-system-icons.js";
 import { isRollerShutter, systemKindLabel } from "./wifigate-objects.js";
 
@@ -41,7 +42,7 @@ export function createManagerSystemCard({
   kind.textContent = t(type, type);
   const gateCount = document.createElement("span");
   gateCount.className = "manager-system-gate-count";
-  gateCount.textContent = `${count} ${count === 1 ? t("שער", "gate") : t("שערים", "gates")}`;
+  gateCount.textContent = managerGateCount(language, count);
   description.append(kind, gateCount);
   const identity = document.createElement("div");
   identity.className = "manager-system-card-identity";

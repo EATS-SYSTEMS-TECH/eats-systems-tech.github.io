@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Локальне тестове середовище</strong>
-          <p>Використовуються імітовані облікові записи Google або Apple. Пароль постачальника не потрібен.</p>
+          <p>Використовуються тестові облікові записи Google або Apple. Пароль постачальника не потрібен.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Продовжуючи, ви погоджуєтеся з документами «<a href="/uk/terms-and-conditions/">Умови</a>» і «<a href="/uk/privacy-policy/">Політика конфіденційності</a>».</p>
+        <p class="app-login__legal">Входячи, ви погоджуєтеся з документами «<a href="/uk/terms-and-conditions/">Умови</a>» і «<a href="/uk/privacy-policy/">Політика конфіденційності</a>».</p>
         <p class="app-login__statement"><a href="/uk/accessibility/">Заява про доступність</a></p>
       </section>
     </main>
@@ -648,10 +648,10 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">Підтвердження через застосунок автентифікації</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Введіть поточний код із застосунку автентифікації, щоб завершити вхід.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">Підтвердження через автентифікатор</h2>
+        <p id="challenge-text" class="mfa-dialog__text">Введіть поточний код із застосунку-автентифікатора, щоб завершити вхід.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
-          ><span>Застосунок автентифікації</span><select name="factor" required></select
+          ><span>Автентифікатор</span><select name="factor" required></select
         ></label>
         <label class="mfa-dialog__field"
           ><span>Код підтвердження</span
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Підтвердити</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Скасувати</button>
         </div>
-        <p class="mfa-dialog__help">Втратили доступ? Зверніться до адміністратора платформи, щоб підтвердити особу й відновити спосіб автентифікації.</p>
+        <p class="mfa-dialog__help">Втратили доступ? Зверніться до адміністратора платформи, щоб підтвердити особу й відновити спосіб підтвердження.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Закрити","authenticatorN":"Застосунок автентифікації {n}","verifying":"Перевірка...","checking":"Перевіряємо ваш доступ...","opening":"Відкриваємо панель керування...","signingIn":"Виконується вхід...","humanReady":"Перевірку пройдено. Тепер продовжте з Google або Apple.","accessUnavailable":"Зараз не вдається перевірити доступ. Спробуйте ще раз.","gameTitle":"Я не робот","gameInstruction":"Щоб підтвердити, перетягніть автомобіль до відчинених воріт","gameFooter":"Перевірка на людину · WIFIGATE","gameKeyboard":"Автомобіль на смузі {lane} з 3. Стрілки змінюють смугу, Enter — їхати.","gameGate":"Ворота {n}, {state}","gateOpen":"відчинені","gateClosed":"зачинені","gameRetry":"Не зовсім. Заїдьте в зелені ворота.","gameLocked":"Забагато спроб. Повторіть через {s} с.","gameDone":"Підтверджено. Ви не робот.","errorCancelled":"Вхід скасовано.","errorPopupBlocked":"Браузер заблокував вікно входу.","errorInvalidCode":"Код неправильний або термін його дії минув.","errorMissingCode":"Введіть код із застосунку автентифікації.","errorNetwork":"Не вдається підключитися. Перевірте з'єднання з мережею.","errorMfaCancelled":"Підтвердження облікового запису скасовано.","errorMfaUnsupported":"Для цього облікового запису немає підтримуваного застосунку автентифікації.","errorUnverifiedEmail":"Використовуйте підтверджену електронну адресу, схвалену адміністратором.","errorUnconfigured":"Відсутні налаштування входу. Зверніться до служби підтримки.","errorAppCheck":"Не вдалося перевірити браузер. Оновіть сторінку та спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки.","errorServer":"Не вдається з'єднатися із сервером WIFIGATE. Спробуйте ще раз.","errorSessionExpired":"Термін дії сеансу минув. Увійдіть знову.","errorForbidden":"Доступ заборонено. Зверніться до адміністратора системи.","errorGeneric":"Щось пішло не так. Спробуйте ще раз.","errorNoAccount":"У вас немає облікового запису WIFIGATE. Зверніться до служби підтримки: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Закрити","mfaTimer":"Час на введення коду:","mfaWaiting":"Очікуємо результат перевірки надісланого коду…","mfaExpired":"Час на підтвердження вичерпано. Почніть нове підтвердження, щоб отримати новий час на введення коду.","mfaRestart":"Почати нове підтвердження","authenticatorN":"Автентифікатор {n}","verifying":"Перевіряємо...","checking":"Перевіряємо ваш доступ...","opening":"Відкриваємо панель керування...","signingIn":"Виконується вхід...","humanReady":"Перевірку пройдено. Тепер можна продовжити з Google або Apple.","accessUnavailable":"Зараз не вдається перевірити доступ. Спробуйте ще раз.","gameTitle":"Я не робот","gameInstruction":"Щоб підтвердити, перетягніть автомобіль до відчинених воріт","gameFooter":"Перевірка, що ви людина · WIFIGATE","gameKeyboard":"Автомобіль на смузі {lane} з 3. Стрілки змінюють смугу, Enter: їхати.","gameGate":"Ворота {n}, {state}","gateOpen":"відчинені","gateClosed":"зачинені","gameRetry":"Не зовсім. Заїдьте в зелені ворота.","gameLocked":"Забагато спроб. Спробуйте ще раз через {s} с.","gameDone":"Підтверджено. Ви не робот.","errorCancelled":"Вхід скасовано.","errorPopupBlocked":"Браузер заблокував вікно входу.","errorInvalidCode":"Код неправильний або термін його дії минув.","errorMissingCode":"Введіть код із застосунку-автентифікатора.","errorNetwork":"Не вдається підключитися. Перевірте підключення до мережі.","errorMfaCancelled":"Підтвердження облікового запису скасовано.","errorMfaExpired":"Час на підтвердження вичерпано. Увійдіть знову.","errorMfaUnsupported":"У цьому обліковому записі немає підтримуваного автентифікатора.","errorUnverifiedEmail":"Використовуйте підтверджену електронну адресу, яку схвалив адміністратор.","errorUnconfigured":"Бракує налаштувань входу. Зверніться до служби підтримки.","errorAppCheck":"Не вдалося перевірити браузер. Оновіть сторінку та спробуйте ще раз. Якщо проблема не зникне, зверніться до служби підтримки.","errorServer":"Не вдається з’єднатися із сервером WIFIGATE. Спробуйте ще раз.","errorSessionExpired":"Сеанс завершився. Увійдіть знову.","errorForbidden":"Доступ не дозволено. Зверніться до адміністратора системи.","errorGeneric":"Щось пішло не так. Спробуйте ще раз.","errorNoAccount":"У вас немає облікового запису WIFIGATE. Зверніться до служби підтримки: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"uk":{"title":"Налаштування конфіденційності та файлів cookie","description":"Ми використовуємо необхідні файли cookie, щоб сайт працював. За вашої згоди ми також застосовуємо Google Analytics, щоб розуміти, як відвідувачі користуються сайтом, і покращувати його. Ви можете будь-коли змінити свій вибір.","privacy":"Політика конфіденційності","cookies":"Політика використання файлів cookie","settings":"Налаштування","accept":"Прийняти всі","reject":"Відхилити всі","save":"Зберегти вибір","necessary":"Необхідні файли cookie","necessaryHelp":"Потрібні для роботи сайту та збереження ваших налаштувань. Завжди активні.","alwaysOn":"Завжди активні","analytics":"Аналітичні файли cookie","analyticsHelp":"Google Analytics збирає статистику використання сайту, лише якщо ви це дозволите.","reopen":"Налаштування файлів cookie","close":"Закрити налаштування","banner":"Ми використовуємо файли cookie для аналізу відвідуваності сайту за допомогою Google Analytics. Аналітика працює лише за умови вашої згоди. Більше інформації:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

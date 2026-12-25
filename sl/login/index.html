@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -93,7 +93,7 @@
             <span>Zapomni si me v tej napravi</span>
           </label>
         </div>
-        <p class="app-login__status" id="login-attempts" role="status" aria-live="polite" hidden><span>Neuspešni poskusi</span> <bdi id="login-attempt-count" dir="ltr">0/5</bdi></p>
+        <p class="app-login__status" id="login-attempts" role="status" aria-live="polite" hidden><span>Neuspeli poskusi</span> <bdi id="login-attempt-count" dir="ltr">0/5</bdi></p>
         <div
           id="login-progress"
           class="app-login__progress"
@@ -111,7 +111,7 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Lokalno preskusno okolje</strong>
-          <p>Uporabljajo se simulirani računi Google ali Apple. Geslo ponudnika ni potrebno.</p>
+          <p>Uporabite preskusne račune Google ali Apple. Geslo ponudnika ni potrebno.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
@@ -649,7 +649,7 @@
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
         <h2 id="challenge-title" class="mfa-dialog__title">Preverjanje z aplikacijo za preverjanje pristnosti</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Vnesite trenutno kodo iz aplikacije za preverjanje pristnosti, da dokončate prijavo.</p>
+        <p id="challenge-text" class="mfa-dialog__text">Za dokončanje prijave vnesite trenutno kodo iz aplikacije za preverjanje pristnosti.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
           ><span>Aplikacija za preverjanje pristnosti</span><select name="factor" required></select
         ></label>
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Preveri</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Prekliči</button>
         </div>
-        <p class="mfa-dialog__help">Ste izgubili dostop? Obrnite se na skrbnika platforme, ki bo preveril vašo identiteto in obnovil način preverjanja.</p>
+        <p class="mfa-dialog__help">Ste izgubili dostop? Obrnite se na skrbnika platforme, da preveri vašo identiteto in obnovi vaš način preverjanja.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Zapri","authenticatorN":"Aplikacija za preverjanje pristnosti {n}","verifying":"Preverjanje...","checking":"Preverjamo vaš dostop...","opening":"Odpiramo nadzorno ploščo...","signingIn":"Prijavljanje...","humanReady":"Uspelo je. Zdaj nadaljujte z računom Google ali Apple.","accessUnavailable":"Dostopa trenutno ni mogoče preveriti. Poskusite znova.","gameTitle":"Nisem robot","gameInstruction":"Za potrditev povlecite avto v odprta vrata","gameFooter":"Preverjanje človeka · WIFIGATE","gameKeyboard":"Avto je na pasu {lane} od 3. Puščice zamenjajo pas, Enter požene vožnjo.","gameGate":"Vrata {n}, {state}","gateOpen":"odprta","gateClosed":"zaprta","gameRetry":"Ne čisto. Zapeljite v zelena vrata.","gameLocked":"Preveč poskusov. Poskusite znova čez {s} s.","gameDone":"Preverjeno. Niste robot.","errorCancelled":"Prijava je bila preklicana.","errorPopupBlocked":"Brskalnik je blokiral okno za prijavo.","errorInvalidCode":"Koda je napačna ali je potekla.","errorMissingCode":"Vnesite kodo iz aplikacije za preverjanje pristnosti.","errorNetwork":"Povezava ni mogoča. Preverite omrežno povezavo.","errorMfaCancelled":"Preverjanje računa je bilo preklicano.","errorMfaUnsupported":"Ta račun nima podprte aplikacije za preverjanje pristnosti.","errorUnverifiedEmail":"Uporabite preverjeni e-poštni naslov, ki ga je odobril skrbnik.","errorUnconfigured":"Manjkajo nastavitve prijave. Obrnite se na podporo.","errorAppCheck":"Preverjanje brskalnika ni uspelo. Znova naložite stran in poskusite znova. Če težava ostaja, se obrnite na podporo.","errorServer":"Strežnika WIFIGATE ni mogoče doseči. Poskusite znova.","errorSessionExpired":"Prijava je potekla. Prijavite se znova.","errorForbidden":"Dostop ni dovoljen. Obrnite se na skrbnika sistema.","errorGeneric":"Prišlo je do napake. Poskusite znova.","errorNoAccount":"Nimate računa WIFIGATE. Obrnite se na podporo: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Zapri","mfaTimer":"Preostali čas za vnos kode:","mfaWaiting":"Čakanje na rezultat poslanega preverjanja…","mfaExpired":"Poskus preverjanja je potekel. Začnite novo preverjanje, da dobite nov čas za vnos kode.","mfaRestart":"Začni novo preverjanje","authenticatorN":"Aplikacija za preverjanje pristnosti {n}","verifying":"Preverjanje…","checking":"Preverjamo vaš dostop…","opening":"Odpiramo nadzorno ploščo…","signingIn":"Prijavljanje…","humanReady":"Uspelo vam je. Zdaj lahko nadaljujete z računom Google ali Apple.","accessUnavailable":"Dostopa trenutno ni mogoče preveriti. Poskusite znova.","gameTitle":"Nisem robot","gameInstruction":"Za potrditev povlecite avto v odprta vrata","gameFooter":"Preverjanje, ali ste človek · WIFIGATE","gameKeyboard":"Avto je na pasu {lane} od 3. S puščicama zamenjate pas, z Enter zapeljete.","gameGate":"Vrata {n}, {state}","gateOpen":"odprta","gateClosed":"zaprta","gameRetry":"Ne čisto. Zapeljite skozi zelena vrata.","gameLocked":"Preveč poskusov. Poskusite znova čez {s} s.","gameDone":"Potrjeno. Niste robot.","errorCancelled":"Prijava je bila preklicana.","errorPopupBlocked":"Brskalnik je blokiral okno za prijavo.","errorInvalidCode":"Koda je napačna ali je potekla.","errorMissingCode":"Vnesite kodo iz aplikacije za preverjanje pristnosti.","errorNetwork":"Povezave ni mogoče vzpostaviti. Preverite omrežno povezavo.","errorMfaCancelled":"Preverjanje računa je bilo preklicano.","errorMfaExpired":"Poskus preverjanja je potekel. Prijavite se znova.","errorMfaUnsupported":"V tem računu ni podprte aplikacije za preverjanje pristnosti.","errorUnverifiedEmail":"Uporabite potrjeni e-poštni naslov, ki ga je odobril skrbnik.","errorUnconfigured":"Nastavitve prijave manjkajo. Obrnite se na podporo.","errorAppCheck":"Preverjanje brskalnika ni uspelo. Osvežite stran in poskusite znova. Če se težava nadaljuje, se obrnite na podporo.","errorServer":"Povezave s strežnikom WIFIGATE ni mogoče vzpostaviti. Poskusite znova.","errorSessionExpired":"Prijava je potekla. Prijavite se znova.","errorForbidden":"Dostop ni dovoljen. Obrnite se na skrbnika sistema.","errorGeneric":"Prišlo je do napake. Poskusite znova.","errorNoAccount":"Nimate računa WIFIGATE. Obrnite se na podporo: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"sl":{"title":"Nastavitve zasebnosti in piškotkov","description":"Za delovanje spletnega mesta uporabljamo nujne piškotke. Z vašim soglasjem uporabljamo tudi Google Analytics, da bolje razumemo uporabo spletnega mesta in ga izboljšujemo. Svojo izbiro lahko kadar koli spremenite.","privacy":"Politika zasebnosti","cookies":"Politika piškotkov","settings":"Nastavitve","accept":"Sprejmi vse","reject":"Zavrni vse","save":"Shrani izbiro","necessary":"Nujni piškotki","necessaryHelp":"Potrebni so za delovanje spletnega mesta in shranjevanje vaših nastavitev. Vedno aktivni.","alwaysOn":"Vedno aktivni","analytics":"Analitični piškotki","analyticsHelp":"Google Analytics meri uporabo spletnega mesta le, če to dovolite.","reopen":"Nastavitve piškotkov","close":"Zapri nastavitve","banner":"Piškotke uporabljamo za analizo obiska spletnega mesta s storitvijo Google Analytics. Analitika deluje samo z vašim soglasjem. Več informacij:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>

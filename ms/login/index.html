@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261004a" />
     <link rel="stylesheet" href="/css/host-portal.css?v=20261217langnames1" />
     <link rel="stylesheet" href="/css/login-gate-game.css?v=20261008b" />
-    <script type="module" src="/js/host-login.js?v=20261215otp1"></script>
+    <script type="module" src="/js/host-login.js?v=20261225copy1"></script>
     <link rel="stylesheet" href="/css/cookie-consent.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261119a11y2" />
     <link rel="stylesheet" href="/css/portal-accessibility.css?v=20261119a11y2" />
@@ -111,11 +111,11 @@
         ></p>
         <div class="staging-note" data-staging hidden>
           <strong>Persekitaran ujian setempat</strong>
-          <p>Akaun Google atau Apple olok-olok digunakan. Kata laluan pembekal tidak diperlukan.</p>
+          <p>Gunakan akaun Google atau Apple olok-olok. Kata laluan penyedia tidak diperlukan.</p>
           <code>admin@wifigate.test</code><code>owner@grandplaza.test</code
           ><code>pending@wifigate.test</code>
         </div>
-        <p class="app-login__legal">Dengan meneruskan, anda bersetuju dengan <a href="/ms/terms-and-conditions/">Terma</a> dan <a href="/ms/privacy-policy/">Dasar Privasi</a>.</p>
+        <p class="app-login__legal">Dengan log masuk, anda bersetuju dengan <a href="/ms/terms-and-conditions/">Terma</a> dan <a href="/ms/privacy-policy/">Dasar Privasi</a>.</p>
         <p class="app-login__statement"><a href="/ms/accessibility/">Pernyataan kebolehcapaian</a></p>
       </section>
     </main>
@@ -648,10 +648,10 @@
     <dialog id="mfa-challenge" class="mfa-dialog" aria-labelledby="challenge-title" aria-describedby="challenge-text">
       <form class="mfa-dialog__form">
         <img class="mfa-dialog__logo" src="/assets/img/wifigate-horizontal-logo.webp" alt="WIFIGATE" width="416" height="96" />
-        <h2 id="challenge-title" class="mfa-dialog__title">Pengesahan dengan apl pengesah</h2>
-        <p id="challenge-text" class="mfa-dialog__text">Masukkan kod semasa daripada apl pengesah untuk melengkapkan log masuk.</p>
+        <h2 id="challenge-title" class="mfa-dialog__title">Sahkan dengan aplikasi pengesah</h2>
+        <p id="challenge-text" class="mfa-dialog__text">Masukkan kod semasa daripada aplikasi pengesah untuk melengkapkan log masuk.</p>
         <label class="mfa-dialog__field mfa-dialog__factor"
-          ><span>Apl pengesah</span><select name="factor" required></select
+          ><span>Aplikasi pengesah</span><select name="factor" required></select
         ></label>
         <label class="mfa-dialog__field"
           ><span>Kod pengesahan</span
@@ -673,10 +673,10 @@
           <button type="submit" class="mfa-dialog__button mfa-dialog__button--primary">Sahkan</button
           ><button type="button" class="mfa-dialog__button mfa-dialog__button--secondary" data-cancel>Batal</button>
         </div>
-        <p class="mfa-dialog__help">Hilang akses? Hubungi pentadbir platform untuk mengesahkan identiti dan memulihkan kaedah pengesahan anda.</p>
+        <p class="mfa-dialog__help">Hilang akses? Hubungi pentadbir platform untuk mengesahkan identiti anda dan memulihkan kaedah pengesahan.</p>
       </form>
     </dialog>
-    <script type="application/json" id="login-copy">{"close":"Tutup","authenticatorN":"Apl pengesah {n}","verifying":"Mengesahkan...","checking":"Menyemak akses anda...","opening":"Membuka papan pemuka...","signingIn":"Sedang log masuk...","humanReady":"Berjaya. Sekarang teruskan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat disemak sekarang. Sila cuba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengesahkan, seret kereta ke pintu pagar yang terbuka","gameFooter":"Semakan manusia · WIFIGATE","gameKeyboard":"Kereta di lorong {lane} daripada 3. Kekunci anak panah menukar lorong, Enter untuk memandu.","gameGate":"Pintu pagar {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Hampir. Pandu masuk ke pintu pagar hijau.","gameLocked":"Terlalu banyak cubaan. Cuba lagi dalam {s} saat.","gameDone":"Disahkan. Anda bukan robot.","errorCancelled":"Log masuk dibatalkan.","errorPopupBlocked":"Pelayar menyekat tetingkap log masuk.","errorInvalidCode":"Kod tidak betul atau telah tamat tempoh.","errorMissingCode":"Masukkan kod daripada apl pengesah.","errorNetwork":"Tidak dapat menyambung. Semak sambungan rangkaian anda.","errorMfaCancelled":"Pengesahan akaun dibatalkan.","errorMfaUnsupported":"Akaun ini tiada apl pengesah yang disokong.","errorUnverifiedEmail":"Gunakan e-mel disahkan yang diluluskan oleh pentadbir.","errorUnconfigured":"Tetapan log masuk tiada. Hubungi sokongan.","errorAppCheck":"Pengesahan pelayar gagal. Muat semula halaman dan cuba lagi. Jika masalah berterusan, hubungi sokongan.","errorServer":"Tidak dapat menghubungi pelayan WIFIGATE. Sila cuba lagi.","errorSessionExpired":"Sesi log masuk telah tamat. Log masuk semula.","errorForbidden":"Akses tidak dibenarkan. Hubungi pentadbir sistem.","errorGeneric":"Ada sesuatu yang tidak kena. Sila cuba lagi.","errorNoAccount":"Anda tiada akaun WIFIGATE. Hubungi sokongan: {email}"}</script>
+    <script type="application/json" id="login-copy">{"close":"Tutup","mfaTimer":"Masa untuk memasukkan kod:","mfaWaiting":"Menunggu keputusan pengesahan yang dihantar…","mfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Mulakan pengesahan baharu untuk mendapat masa baharu bagi memasukkan kod.","mfaRestart":"Mulakan pengesahan baharu","authenticatorN":"Aplikasi pengesah {n}","verifying":"Mengesahkan...","checking":"Menyemak akses anda...","opening":"Membuka papan pemuka...","signingIn":"Sedang log masuk...","humanReady":"Anda lulus. Sekarang anda boleh meneruskan dengan Google atau Apple.","accessUnavailable":"Akses tidak dapat disemak sekarang. Sila cuba lagi.","gameTitle":"Saya bukan robot","gameInstruction":"Untuk mengesahkan, seret kereta ke pintu pagar yang terbuka","gameFooter":"Semakan manusia · WIFIGATE","gameKeyboard":"Kereta berada di lorong {lane} daripada 3. Kekunci anak panah untuk menukar lorong, Enter untuk memandu.","gameGate":"Pintu pagar {n}, {state}","gateOpen":"terbuka","gateClosed":"tertutup","gameRetry":"Belum tepat. Pandu masuk ke pintu pagar hijau.","gameLocked":"Terlalu banyak percubaan. Cuba lagi dalam {s} saat.","gameDone":"Disahkan. Anda bukan robot.","errorCancelled":"Log masuk dibatalkan.","errorPopupBlocked":"Pelayar menyekat tetingkap log masuk.","errorInvalidCode":"Kod salah atau telah tamat tempoh.","errorMissingCode":"Masukkan kod daripada aplikasi pengesah.","errorNetwork":"Tidak dapat menyambung. Semak sambungan rangkaian anda.","errorMfaCancelled":"Pengesahan akaun dibatalkan.","errorMfaExpired":"Percubaan pengesahan ini telah tamat tempoh. Log masuk semula.","errorMfaUnsupported":"Akaun ini tiada aplikasi pengesah yang disokong.","errorUnverifiedEmail":"Gunakan e-mel disahkan yang diluluskan oleh pentadbir.","errorUnconfigured":"Tetapan log masuk tiada. Hubungi sokongan.","errorAppCheck":"Pengesahan pelayar gagal. Muat semula halaman dan cuba lagi. Jika masalah berterusan, hubungi sokongan.","errorServer":"Pelayan WIFIGATE tidak dapat dihubungi. Sila cuba lagi.","errorSessionExpired":"Sesi log masuk anda telah tamat. Log masuk semula.","errorForbidden":"Akses tidak dibenarkan. Hubungi pentadbir sistem.","errorGeneric":"Ada masalah berlaku. Sila cuba lagi.","errorNoAccount":"Anda tiada akaun WIFIGATE. Hubungi sokongan: {email}"}</script>
     <script>window.WIFIGATE_COOKIE_COPY = {"ms":{"title":"Pilihan privasi dan kuki","description":"Kami menggunakan kuki yang diperlukan untuk mengendalikan laman web. Dengan persetujuan anda, kami juga menggunakan Google Analytics untuk memahami cara laman web digunakan dan menambah baiknya. Anda boleh menukar pilihan anda pada bila-bila masa.","privacy":"Dasar Privasi","cookies":"Dasar Kuki","settings":"Tetapan","accept":"Terima semua","reject":"Tolak semua","save":"Simpan pilihan","necessary":"Kuki yang diperlukan","necessaryHelp":"Diperlukan untuk laman web berfungsi dan mengingati pilihan anda. Sentiasa aktif.","alwaysOn":"Sentiasa aktif","analytics":"Kuki analitik","analyticsHelp":"Google Analytics mengukur penggunaan laman web hanya jika anda membenarkannya.","reopen":"Tetapan kuki","close":"Tutup tetapan","banner":"Kami menggunakan kuki untuk menganalisis trafik laman web dengan Google Analytics. Analitik hanya berjalan dengan persetujuan anda. Maklumat lanjut:"}};</script>
     <script src="/js/cookie-consent.js?v=20261119a11y2" defer></script>
     <script src="/js/site-cache.js?v=20261109cache1" defer></script>
