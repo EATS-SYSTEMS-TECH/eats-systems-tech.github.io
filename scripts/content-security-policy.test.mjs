@@ -26,6 +26,7 @@ const workspacePages = [
   "dashboard/manager/platform/index.html",
   "dashboard/platform/index.html",
   "dashboard/reservations/index.html",
+  "dashboard/sales/index.html",
   "dashboard/factory/index.html",
   ...payRedirects.map(([path]) => path.slice(1) + "index.html"),
 ];
@@ -91,7 +92,7 @@ test("covered pages load without policy violations and the policy blocks injecte
       window.cspViolations.push(`${event.effectiveDirective} ${event.blockedURI}`);
     });
   });
-  const pages = ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/platform/", "/dashboard/reservations/", "/dashboard/factory/"];
+  const pages = ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/platform/", "/dashboard/reservations/", "/dashboard/sales/", "/dashboard/factory/"];
   for (const path of [...pages, ...payRedirects.map(([path]) => path)]) {
     await t.test(path, async t => {
       const page = await context.newPage();

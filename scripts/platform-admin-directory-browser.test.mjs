@@ -171,7 +171,7 @@ test("the management shortcut follows the interface direction and the admin page
       await entry.waitFor();
       assert.equal(requests, 0);
       assert.deepEqual(await page.locator("#home-founders .founder-tile").evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute("href"))),
-        ["platform", "reservations", "factory", "social-media"].map((id) => `/dashboard/${id}/${suffix}`));
+        ["platform", "reservations", "sales", "factory", "social-media"].map((id) => `/dashboard/${id}/${suffix}`));
       assert.equal(await page.locator(".reservations-entry").count(), 0);
       assert.equal(requests, 0, "the founder tiles do not request admin directory data");
       if (process.env.WIFIGATE_ADMIN_UX_SCREENSHOTS)

@@ -74,6 +74,7 @@ export type Reservation = {
   updatedAt: string;
   ownerUid?: string;
   adminNote?: string | null;
+  coupon?: OrderCoupon;
   erased?: boolean;
   nextStatuses?: ReservationStatus[];
 };
@@ -90,7 +91,74 @@ export type ReservationSummary = Pick<
   erased?: boolean;
 };
 
+// A coupon code belongs to one influencer or salesperson. An order keeps the
+// code and its value in US cents as they were when it was placed.
+export type PartnerType = "influencer" | "salesperson";
+export type CouponInput = {
+  partnerName: string;
+  partnerType: PartnerType;
+  discountPercent: number;
+  active: boolean;
+};
+export type OrderCoupon = Omit<CouponInput, "active"> & {
+  code: string;
+  units: number;
+  subtotalCents: number;
+  discountCents: number;
+  totalCents: number;
+};
+export type Coupon = CouponInput & {
+  code: string;
+  version: number;
+  createdAt: string;
+  updatedAt: string;
+  updatedBy: string | null;
+};
+// Every order that is not cancelled counts as a sale.
+export type CouponSales = {
+  orders: number;
+  units: number;
+  salesCents: number;
+  discountCents: number;
+  delivered: number;
+  deliveredCents: number;
+  cancelled: number;
+  lastOrderAt: string | null;
+};
+export type CouponPeriod = "all" | "7" | "30" | "90" | "365";
+
 const base = "/api/v1/product-reservations";
+
+export function adminListCoupons(user: FirebaseUser, period: CouponPeriod) {
+  return authenticatedRequest<{
+    period: CouponPeriod;
+    currency: "USD";
+    totals: CouponSales;
+    coupons: (Coupon & { sales: CouponSales })[];
+    truncated: boolean;
+  }>(profileApi, user, { method: "GET", url: `${base}/admin/coupons`, params: { period } });
+}
+
+export function adminGetCoupon(user: FirebaseUser, code: string) {
+  return authenticatedRequest<{
+    coupon: Coupon;
+    currency: "USD";
+    orders: { id: string; status: ReservationStatus; createdAt: string; units: number; discountPercent: number; totalCents: number }[];
+    truncated: boolean;
+  }>(profileApi, user, { method: "GET", url: `${base}/admin/coupons/${encodeURIComponent(code)}` });
+}
+
+export function adminCreateCoupon(user: FirebaseUser, input: CouponInput & { code: string }) {
+  return authenticatedRequest<{ coupon: Coupon }>(profileApi, user, {
+    method: "POST", url: `${base}/admin/coupons`, data: input,
+  });
+}
+
+export function adminUpdateCoupon(user: FirebaseUser, code: string, input: CouponInput & { version: number }) {
+  return authenticatedRequest<{ coupon: Coupon }>(profileApi, user, {
+    method: "PUT", url: `${base}/admin/coupons/${encodeURIComponent(code)}`, data: input,
+  });
+}
 
 // Founders only: one photo attached to an existing account reservation.
 export function adminReservationPhoto(user: FirebaseUser, id: string, index: number) {

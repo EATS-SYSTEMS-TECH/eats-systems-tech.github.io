@@ -120,6 +120,7 @@ test("a Founder opens Reservations from the separate admin tools and moves one",
   assert.equal(await page.locator(".reservations-entry").count(), 0);
   assert.deepEqual(await tiles.evaluateAll(links => links.map(link => [link.innerText.trim(), link.pathname])), [
     ["Platform management", "/dashboard/platform/"], ["Reservations", "/dashboard/reservations/"],
+    ["Sales and influencers", "/dashboard/sales/"],
     ["Factory - production line", "/dashboard/factory/"], ["Social media", "/dashboard/social-media/"],
   ]);
   await page.locator("#founder-tile-platform").click();

@@ -46,14 +46,14 @@ export async function loadDashboardCopy(language) {
   if (activeLanguage === locale) Object.assign(messages, home);
 }
 
-// The two Founder tools share the account security flow, then add their
+// The Founder tools share the account security flow, then add their
 // directory and reservation vocabulary. No other route needs this catalog.
 export async function loadFounderCopy(language) {
   const locale = siteLocale(language);
   if (!locale || locale === "he" || locale === "en") return;
   const [, response] = await Promise.all([
     loadDashboardCopy(locale),
-    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261225shutter1`),
+    fetch(`/assets/i18n/founders/${locale.toLowerCase()}.json?v=20261225coupon1`),
   ]);
   if (!response.ok) throw new Error(`Founder copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();

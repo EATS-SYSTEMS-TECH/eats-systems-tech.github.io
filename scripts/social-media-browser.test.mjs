@@ -41,7 +41,7 @@ test("founder opens Social Media and approves a staged image from the dashboard"
   assert.equal((await tile.innerText()).trim(), "מדיה חברתית");
   assert.equal(await page.locator('#product-grid [data-product="social-media"], .home-cost-plan[data-plan="social-media"]').count(), 0, "Social media is not a business plan");
   const columns = () => page.locator(".founder-tiles").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length);
-  assert.equal(await columns(), 4);
+  assert.equal(await columns(), 5);
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await columns(), 2);
   await page.locator("#a11y-fab").click();

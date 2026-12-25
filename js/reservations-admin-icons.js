@@ -13,6 +13,8 @@ const paths = {
   grip: '<path stroke-width="3.5" d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01"/>',
   close: '<path d="M6 6l12 12M6 18 18 6"/>',
   down: '<path d="m5 9 7 7 7-7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sales: '<path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
 };
 

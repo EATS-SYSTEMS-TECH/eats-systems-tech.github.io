@@ -143,8 +143,8 @@ for (const [workspace, title, controller] of [
   }
 });
 
-test("generated platform, reservations and factory pages omit the profile loader", async () => {
-  for (const route of ["platform", "reservations", "factory"]) {
+test("generated platform, reservations, sales and factory pages omit the profile loader", async () => {
+  for (const route of ["platform", "reservations", "sales", "factory"]) {
     const html = await readFile(new URL(`../dashboard/${route}/index.html`, import.meta.url), "utf8");
     assert.doesNotMatch(html, /\bdashboard-loading\b|\bdata-dashboard-style\b/, route);
   }

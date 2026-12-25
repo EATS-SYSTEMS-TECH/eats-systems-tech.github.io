@@ -122,6 +122,7 @@ export function safeDashboardPath(value) {
     path === "/dashboard/" ||
     path === "/dashboard/platform/" ||
     path === "/dashboard/reservations/" ||
+    path === "/dashboard/sales/" ||
     path === "/dashboard/factory/" ||
     path === "/dashboard/manager/platform/" ||
     path === "/dashboard/host/overview/" ||
@@ -135,7 +136,7 @@ export function loginDestination(identity, next, language = "en") {
   const product = safeNext?.split(/[/?#]/)[2];
   const allowed =
     product === "factory" && hasFactoryAccess(identity) ||
-    ["platform", "reservations"].includes(product) && identity.platformRole === "admin" ||
+    ["platform", "reservations", "sales"].includes(product) && identity.platformRole === "admin" ||
     product && canOpenProduct(identity, product);
   if (allowed) {
     if (language === "en" || language === "he") return safeNext;

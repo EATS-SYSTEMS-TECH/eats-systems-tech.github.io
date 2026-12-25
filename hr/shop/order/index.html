@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="../../../css/styles.css?v=20261222footer1">
   <link rel="stylesheet" href="../../../css/accessibility.css?v=20261119a11y2">
   <link rel="stylesheet" href="../../../css/shop.css?v=ee01dd432fb5">
-  <link rel="stylesheet" href="../../../css/shop-order.css?v=11cbdbdabb15">
+  <link rel="stylesheet" href="../../../css/shop-order.css?v=bce541a14387">
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
   <script src="../../../js/niche-page.js?v=20260708a" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=8938b7175fc7"></script>
+  <script type="module" src="../../../js/shop-order.js?v=92451d94e26e"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"hr":{"skipLink":"Prijeđi na glavni sadržaj","eyebrow":"Pristupačnost","openButton":"Otvori izbornik pristupačnosti","closeButton":"Zatvori izbornik pristupačnosti","title":"Izbornik pristupačnosti","description":"Prilagodite stranicu načinu na koji čitate i krećete se. Vaši se odabiri spremaju na ovom uređaju.","reset":"Poništi sve","statusDefault":"Standardni prikaz stranice","statusActive":"Aktivne prilagodbe: {count}","hideButton":"Sakrij gumb pristupačnosti do ponovnog učitavanja stranice","statementLink":"Izjava o pristupačnosti","textSize":{"label":"Veličina teksta","description":"Povećanje teksta na cijeloj stranici.","decrease":"Manji tekst","increase":"Veći tekst","level":"Veličina teksta {percent} %"},"options":{"highContrast":{"label":"Visoki kontrast","description":"Tamni tekst na svijetloj pozadini s jasnim obrubima."},"grayscale":{"label":"Sivi tonovi","description":"Prikaz stranice bez boja."},"underlineLinks":{"label":"Istakni poveznice","description":"Podcrtavanje i isticanje svake poveznice."},"readableFont":{"label":"Čitljiv font","description":"Jednostavan, vrlo čitljiv font."},"textSpacing":{"label":"Razmak teksta","description":"Više prostora između redaka, riječi i slova."},"highlightHeadings":{"label":"Istakni naslove","description":"Isticanje naslova radi jasnije strukture stranice."},"bigCursor":{"label":"Veliki pokazivač","description":"Veći pokazivač miša."},"focusHighlight":{"label":"Istaknut fokus","description":"Debeli obrub oko elementa u fokusu tipkovnice."},"reducedMotion":{"label":"Zaustavi animacije","description":"Zaustavljanje animacija, prijelaza i pozadinskog videozapisa."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -239,7 +239,7 @@
     }
   ]
 }
-  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225prices2"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
+  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225coupon1"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
 <body class="shop-page shop-order-page">
   <a class="skip-link" href="#main-content">Prijeđi na glavni sadržaj</a>
   <header class="site-header" id="top">
@@ -309,7 +309,7 @@
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="hr" dir="ltr">
     <div class="shop-main__content" lang="hr" dir="ltr"><nav class="shop-breadcrumb" aria-label="Navigacijska putanja"><ol><li><a href="/hr/">Početna</a></li><li><a href="/hr/shop/">Trgovina</a></li><li><span aria-current="page">Narudžba</span></li></ol></nav>
-      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Nastavite na WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Svi su proizvodi u vašoj košarici rasprodani. Možete se vratiti u trgovinu i odabrati drugi proizvod.&quot;,&quot;loadError&quot;:&quot;Nismo uspjeli učitati stranicu narudžbe. Osvježite stranicu i pokušajte ponovno.&quot;}">
+      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Nastavite na WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Svi su proizvodi u vašoj košarici rasprodani. Možete se vratiti u trgovinu i odabrati drugi proizvod.&quot;,&quot;loadError&quot;:&quot;Nismo uspjeli učitati stranicu narudžbe. Osvježite stranicu i pokušajte ponovno.&quot;,&quot;couponLabel&quot;:&quot;Kod kupona&quot;,&quot;couponApplied&quot;:&quot;Kod je primijenjen&quot;,&quot;couponInvalid&quot;:&quot;Ovaj kod nije valjan. Provjerite ga i pokušajte ponovno.&quot;,&quot;couponError&quot;:&quot;Nismo mogli provjeriti kod. Pokušajte ponovno.&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">
             <p class="shop-eyebrow">Vaša narudžba</p>
@@ -329,6 +329,22 @@
             </div>
             <ul class="shop-order__items"></ul>
             <div class="shop-order__price"></div>
+            <dl class="shop-order__discounted" hidden="">
+              <div><dt>Popust</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
+              <div><dt>Ukupno nakon popusta</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
+            </dl>
+            <form class="shop-order__coupon" novalidate="" hidden="">
+              <div class="shop-order-coupon__field">
+                <label for="shop-order-coupon">Kod kupona</label>
+                <input class="shop-order-coupon__input" id="shop-order-coupon" name="coupon" type="text" dir="ltr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shop-order-coupon-status">
+                <button class="shop-order-coupon__apply" type="submit">Primijeni</button>
+              </div>
+              <div class="shop-order-coupon__applied" hidden="">
+                <span>Kod kupona</span> <strong class="shop-order-coupon__code" dir="ltr"></strong>
+                <button class="shop-order-coupon__remove" type="button">Ukloni</button>
+              </div>
+              <p class="shop-order-coupon__status" id="shop-order-coupon-status" role="status"></p>
+            </form>
             <button class="shop-order__edit" type="button">Uredite košaricu</button>
           </section>
           <section class="shop-order__details" aria-labelledby="shop-order-details-title">
@@ -532,4 +548,4 @@
   </div>
 
 
-<script type="module" src="../../../js/site-cart.js?v=20261225prices2"></script><script>window.WIFIGATE_COOKIE_COPY = {"hr":{"title":"Postavke privatnosti i kolačića","description":"Koristimo nužne kolačiće za rad stranice. Uz vaš pristanak koristimo i Google Analytics da bismo razumjeli kako se stranica koristi i da bismo je poboljšali. Svoj odabir možete promijeniti u bilo kojem trenutku.","privacy":"Pravila privatnosti","cookies":"Pravila o kolačićima","settings":"Postavke","accept":"Prihvaćam sve","reject":"Odbijam sve","save":"Spremite odabir","necessary":"Nužni kolačići","necessaryHelp":"Potrebni su za rad stranice i pamćenje vaših postavki. Uvijek su aktivni.","alwaysOn":"Uvijek aktivni","analytics":"Analitički kolačići","analyticsHelp":"Google Analytics mjeri korištenje stranice samo ako to dopustite.","reopen":"Postavke kolačića","close":"Zatvorite postavke","banner":"Koristimo kolačiće za analizu prometa na stranici putem Google Analyticsa. Analitika se pokreće samo uz vaš pristanak. Više informacija:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../../../js/site-cart.js?v=20261225coupon1"></script><script>window.WIFIGATE_COOKIE_COPY = {"hr":{"title":"Postavke privatnosti i kolačića","description":"Koristimo nužne kolačiće za rad stranice. Uz vaš pristanak koristimo i Google Analytics da bismo razumjeli kako se stranica koristi i da bismo je poboljšali. Svoj odabir možete promijeniti u bilo kojem trenutku.","privacy":"Pravila privatnosti","cookies":"Pravila o kolačićima","settings":"Postavke","accept":"Prihvaćam sve","reject":"Odbijam sve","save":"Spremite odabir","necessary":"Nužni kolačići","necessaryHelp":"Potrebni su za rad stranice i pamćenje vaših postavki. Uvijek su aktivni.","alwaysOn":"Uvijek aktivni","analytics":"Analitički kolačići","analyticsHelp":"Google Analytics mjeri korištenje stranice samo ako to dopustite.","reopen":"Postavke kolačića","close":"Zatvorite postavke","banner":"Koristimo kolačiće za analizu prometa na stranici putem Google Analyticsa. Analitika se pokreće samo uz vaš pristanak. Više informacija:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

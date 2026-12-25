@@ -1,0 +1,53 @@
+/* Sales and influencers. Shares the order list and drawer of founder-orders.css. */
+.sales-admin .sales-grid { grid-template-columns: minmax(0,1.35fr) minmax(0,1.6fr) repeat(3,minmax(0,.7fr)) minmax(0,1fr) minmax(0,1fr); }
+.sales-admin .order-code { display: grid; justify-items: start; gap: 5px; }
+.sales-admin .sales-cell { font-size: 14px; font-weight: 560; font-variant-numeric: tabular-nums; }
+.sales-admin .sales-cell[data-cell="sales"] { color: var(--green); font-weight: 700; }
+.sales-admin .sales-cell[data-cell="last"] { font-size: 13px; font-weight: 450; color: var(--sub); }
+.founder-workspace .sales-admin .founder-metric { cursor: default; }
+.founder-workspace .sales-admin .sales-tools { flex-wrap: wrap; }
+.founder-workspace .sales-admin .sales-tools select {
+  width: auto;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.founder-workspace .sales-admin .sales-tools button.sales-add { min-height: 40px; padding: 7px 14px; background: var(--bright); color: var(--solid); font-weight: 650; }
+.founder-workspace .sales-admin .sales-tools button.sales-add:hover { background: var(--blue); }
+.sales-admin .sales-note { margin: 0; padding: 13px 19px 16px; color: var(--sub); font-size: 13px; line-height: 1.5; }
+.sales-admin .order-content .order-summary { display: grid; justify-items: start; gap: 8px; }
+.sales-admin .sales-link { font: 600 13px/1.5 Manrope, Arial, sans-serif; overflow-wrap: anywhere; user-select: all; }
+.sales-admin .order-drawer .sales-copy { min-height: 40px; padding: 7px 13px; border: 1px solid var(--grid); background: var(--paper); font-weight: 650; }
+.founder-workspace .sales-admin .order-drawer .reservations-admin-form label.sales-active { display: flex; align-items: center; gap: 9px; min-height: 40px; font-size: 14px; }
+.founder-workspace .sales-admin .order-drawer .sales-active input { width: 20px; min-height: 0; height: 20px; flex: none; accent-color: var(--blue); }
+.sales-admin .order-drawer .reservations-admin-form label small { color: var(--sub); font-weight: 400; }
+.sales-admin .sales-orders { border-top: 1px solid var(--rule); padding-top: 14px; }
+.sales-admin .sales-orders h3 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+.sales-admin .sales-orders p { margin: 0; color: var(--sub); font-size: 13px; }
+.sales-admin .sales-orders ol { list-style: none; margin: 0; padding: 0; }
+.sales-admin .sales-orders li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.sales-admin .sales-orders li bdi { font-weight: 650; }
+.sales-admin .sales-orders li small { display: block; margin-top: 2px; color: var(--sub); font-size: 12px; }
+.sales-admin .sales-orders [data-status="cancelled"] + .sales-amount { color: var(--sub); text-decoration: line-through; }
+@media (max-width:880px) {
+  .founder-workspace .sales-admin .order-columns { display: none; }
+  #platform-admin-management.sales-admin .reservations-admin-row.sales-grid { grid-template: none / repeat(6,minmax(0,1fr)); gap: 12px 10px; padding-block: 15px; }
+  #platform-admin-management.sales-admin .sales-grid > :is(.order-code,.order-customer) { grid-area: auto / span 3; }
+  #platform-admin-management.sales-admin .sales-grid > .sales-cell { grid-area: auto / span 2; }
+  .sales-admin .sales-cell::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--sub); font-size: 12px; font-weight: 400; }
+}
+@media (max-width:655px) {
+  .founder-workspace .sales-admin .sales-tools { width: 100%; }
+  #platform-admin-management.sales-admin .sales-grid > .order-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  #platform-admin-management.sales-admin .sales-grid > :is(.order-code,.order-customer) { grid-area: auto / 1 / auto / -1; }
+  .founder-workspace .sales-admin .sales-tools select { flex: 1 1 40%; min-width: 0; font-size: 16px; }
+  .founder-workspace .sales-admin .sales-tools button.sales-add { flex: 1 1 auto; }
+  .sales-admin .sales-note { padding-inline: 13px; }
+}

@@ -679,7 +679,8 @@ const ORDER_STEP_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="n
 export function getShopOrderPageContent(locale) {
   const copy = shopCopy(locale), order = orderCopy(locale);
   const shopHref = localePath(locale, "shop");
-  const runtime = escapeHtml(JSON.stringify({ directButton: order.directButton, allSoldOut: order.allSoldOut, loadError: order.loadError }));
+  const runtime = escapeHtml(JSON.stringify({ directButton: order.directButton, allSoldOut: order.allSoldOut, loadError: order.loadError,
+    couponLabel: order.couponLabel, couponApplied: order.couponApplied, couponInvalid: order.couponInvalid, couponError: order.couponError }));
   const steps = order.steps.map((label, index) => `<li${index === 0 ? ' class="is-done"' : ""}${index === 1 ? ' aria-current="step"' : ""}><span class="shop-order__step-mark" aria-hidden="true"><span>${index + 1}</span>${ORDER_STEP_ICON}</span><span class="shop-order__step-label"${label === "WhatsApp" ? ' dir="ltr"' : ""}>${escapeHtml(label)}</span></li>`).join("");
   const breadcrumb = `<nav class="shop-breadcrumb" aria-label="${escapeHtml(copy.breadcrumb || (locale === "he" ? "מיקום באתר" : "Breadcrumb"))}"><ol><li><a href="${localePath(locale)}">${copy.home}</a></li><li><a href="${shopHref}">${copy.shop}</a></li><li><span aria-current="page">${escapeHtml(order.crumb)}</span></li></ol></nav>`;
   return {
@@ -708,6 +709,22 @@ export function getShopOrderPageContent(locale) {
             </div>
             <ul class="shop-order__items"></ul>
             <div class="shop-order__price"></div>
+            <dl class="shop-order__discounted" hidden>
+              <div><dt>${escapeHtml(order.couponDiscount)}</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
+              <div><dt>${escapeHtml(order.couponTotal)}</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
+            </dl>
+            <form class="shop-order__coupon" novalidate hidden>
+              <div class="shop-order-coupon__field">
+                <label for="shop-order-coupon">${escapeHtml(order.couponLabel)}</label>
+                <input class="shop-order-coupon__input" id="shop-order-coupon" name="coupon" type="text" dir="ltr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shop-order-coupon-status">
+                <button class="shop-order-coupon__apply" type="submit">${escapeHtml(order.couponApply)}</button>
+              </div>
+              <div class="shop-order-coupon__applied" hidden>
+                <span>${escapeHtml(order.couponLabel)}</span> <strong class="shop-order-coupon__code" dir="ltr"></strong>
+                <button class="shop-order-coupon__remove" type="button">${escapeHtml(order.couponRemove)}</button>
+              </div>
+              <p class="shop-order-coupon__status" id="shop-order-coupon-status" role="status"></p>
+            </form>
             <button class="shop-order__edit" type="button">${escapeHtml(order.editCart)}</button>
           </section>
           <section class="shop-order__details" aria-labelledby="shop-order-details-title">

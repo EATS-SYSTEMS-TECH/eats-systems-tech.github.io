@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="../../../css/styles.css?v=20261222footer1">
   <link rel="stylesheet" href="../../../css/accessibility.css?v=20261119a11y2">
   <link rel="stylesheet" href="../../../css/shop.css?v=ee01dd432fb5">
-  <link rel="stylesheet" href="../../../css/shop-order.css?v=11cbdbdabb15">
+  <link rel="stylesheet" href="../../../css/shop-order.css?v=bce541a14387">
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
   <script src="../../../js/niche-page.js?v=20260708a" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=8938b7175fc7"></script>
+  <script type="module" src="../../../js/shop-order.js?v=92451d94e26e"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"nl":{"skipLink":"Ga naar de hoofdinhoud","eyebrow":"Toegankelijkheid","openButton":"Toegankelijkheidsmenu openen","closeButton":"Toegankelijkheidsmenu sluiten","title":"Toegankelijkheidsmenu","description":"Pas de site aan aan de manier waarop je leest en navigeert. Je keuzes worden op dit apparaat bewaard.","reset":"Alles herstellen","statusDefault":"Standaardweergave van de site","statusActive":"{count} aanpassingen actief","hideButton":"Toegankelijkheidsknop verbergen tot de pagina opnieuw wordt geladen","statementLink":"Toegankelijkheidsverklaring","textSize":{"label":"Tekstgrootte","description":"Vergroot de tekst op de hele site.","decrease":"Kleinere tekst","increase":"Grotere tekst","level":"Tekstgrootte {percent}%"},"options":{"highContrast":{"label":"Hoog contrast","description":"Donkere tekst op een lichte achtergrond met duidelijke randen."},"grayscale":{"label":"Grijstinten","description":"Toon de site zonder kleuren."},"underlineLinks":{"label":"Links markeren","description":"Onderstreep en markeer elke link."},"readableFont":{"label":"Leesbaar lettertype","description":"Een eenvoudig, goed leesbaar lettertype."},"textSpacing":{"label":"Tekstafstand","description":"Meer ruimte tussen regels, woorden en letters."},"highlightHeadings":{"label":"Koppen markeren","description":"Markeer de koppen om de paginastructuur te tonen."},"bigCursor":{"label":"Grote cursor","description":"Een grotere muisaanwijzer."},"focusHighlight":{"label":"Duidelijke focus","description":"Een dikke rand rond het element met de toetsenbordfocus."},"reducedMotion":{"label":"Animaties stoppen","description":"Stop animaties, overgangen en de achtergrondvideo."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -239,7 +239,7 @@
     }
   ]
 }
-  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225prices2"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
+  </script><link rel="stylesheet" href="../../../css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="../../../css/site-cart.css?v=20261225coupon1"><link rel="stylesheet" href="../../../css/cookie-consent.css?v=20261119a11y2"><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*login/*"}},{"not":{"href_matches":"/(dashboard|manager|pay|reservations|work|api)/*"}},{"not":{"selector_matches":"[download], [rel~=\"nofollow\"]"}}]},"eagerness":"moderate"}]}</script></head>
 <body class="shop-page shop-order-page">
   <a class="skip-link" href="#main-content">Ga naar de hoofdinhoud</a>
   <header class="site-header" id="top">
@@ -309,7 +309,7 @@
   </aside>
   <main id="main-content" tabindex="-1" class="shop-main" lang="nl" dir="ltr">
     <div class="shop-main__content" lang="nl" dir="ltr"><nav class="shop-breadcrumb" aria-label="Kruimelpad"><ol><li><a href="/nl/">Home</a></li><li><a href="/nl/shop/">Winkel</a></li><li><span aria-current="page">Bestelling</span></li></ol></nav>
-      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Verder naar WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Alle producten in je winkelwagen zijn uitverkocht. Ga terug naar de winkel om een ander product te kiezen.&quot;,&quot;loadError&quot;:&quot;We konden de bestelpagina niet laden. Vernieuw de pagina en probeer het opnieuw.&quot;}">
+      <div class="shop-order" data-order-copy="{&quot;directButton&quot;:&quot;Verder naar WhatsApp&quot;,&quot;allSoldOut&quot;:&quot;Alle producten in je winkelwagen zijn uitverkocht. Ga terug naar de winkel om een ander product te kiezen.&quot;,&quot;loadError&quot;:&quot;We konden de bestelpagina niet laden. Vernieuw de pagina en probeer het opnieuw.&quot;,&quot;couponLabel&quot;:&quot;Kortingscode&quot;,&quot;couponApplied&quot;:&quot;Code toegepast&quot;,&quot;couponInvalid&quot;:&quot;Deze code is niet geldig. Controleer de code en probeer het opnieuw.&quot;,&quot;couponError&quot;:&quot;We konden de code niet controleren. Probeer het opnieuw.&quot;}">
         <header class="shop-order__hero">
           <div class="shop-order__intro">
             <p class="shop-eyebrow">Je bestelling</p>
@@ -329,6 +329,22 @@
             </div>
             <ul class="shop-order__items"></ul>
             <div class="shop-order__price"></div>
+            <dl class="shop-order__discounted" hidden="">
+              <div><dt>Korting</dt><dd class="shop-order-coupon__discount" dir="ltr"></dd></div>
+              <div><dt>Totaal na korting</dt><dd class="shop-order-coupon__total" dir="ltr"></dd></div>
+            </dl>
+            <form class="shop-order__coupon" novalidate="" hidden="">
+              <div class="shop-order-coupon__field">
+                <label for="shop-order-coupon">Kortingscode</label>
+                <input class="shop-order-coupon__input" id="shop-order-coupon" name="coupon" type="text" dir="ltr" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="shop-order-coupon-status">
+                <button class="shop-order-coupon__apply" type="submit">Toepassen</button>
+              </div>
+              <div class="shop-order-coupon__applied" hidden="">
+                <span>Kortingscode</span> <strong class="shop-order-coupon__code" dir="ltr"></strong>
+                <button class="shop-order-coupon__remove" type="button">Verwijderen</button>
+              </div>
+              <p class="shop-order-coupon__status" id="shop-order-coupon-status" role="status"></p>
+            </form>
             <button class="shop-order__edit" type="button">Winkelwagen bewerken</button>
           </section>
           <section class="shop-order__details" aria-labelledby="shop-order-details-title">
@@ -532,4 +548,4 @@
   </div>
 
 
-<script type="module" src="../../../js/site-cart.js?v=20261225prices2"></script><script>window.WIFIGATE_COOKIE_COPY = {"nl":{"title":"Privacy- en cookievoorkeuren","description":"We gebruiken noodzakelijke cookies om de site te laten werken. Met je toestemming gebruiken we ook Google Analytics om te begrijpen hoe de site wordt gebruikt en om hem te verbeteren. Je kunt je keuze op elk moment wijzigen.","privacy":"Privacybeleid","cookies":"Cookiebeleid","settings":"Instellingen","accept":"Alles accepteren","reject":"Alles afwijzen","save":"Keuze opslaan","necessary":"Noodzakelijke cookies","necessaryHelp":"Nodig om de site te laten werken en je voorkeuren te onthouden. Altijd actief.","alwaysOn":"Altijd actief","analytics":"Analytische cookies","analyticsHelp":"Google Analytics meet het sitegebruik alleen als je dat toestaat.","reopen":"Cookie-instellingen","close":"Instellingen sluiten","banner":"We gebruiken cookies om het verkeer op de site te analyseren met Google Analytics. We meten alleen met je toestemming. Meer informatie:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>
+<script type="module" src="../../../js/site-cart.js?v=20261225coupon1"></script><script>window.WIFIGATE_COOKIE_COPY = {"nl":{"title":"Privacy- en cookievoorkeuren","description":"We gebruiken noodzakelijke cookies om de site te laten werken. Met je toestemming gebruiken we ook Google Analytics om te begrijpen hoe de site wordt gebruikt en om hem te verbeteren. Je kunt je keuze op elk moment wijzigen.","privacy":"Privacybeleid","cookies":"Cookiebeleid","settings":"Instellingen","accept":"Alles accepteren","reject":"Alles afwijzen","save":"Keuze opslaan","necessary":"Noodzakelijke cookies","necessaryHelp":"Nodig om de site te laten werken en je voorkeuren te onthouden. Altijd actief.","alwaysOn":"Altijd actief","analytics":"Analytische cookies","analyticsHelp":"Google Analytics meet het sitegebruik alleen als je dat toestaat.","reopen":"Cookie-instellingen","close":"Instellingen sluiten","banner":"We gebruiken cookies om het verkeer op de site te analyseren met Google Analytics. We meten alleen met je toestemming. Meer informatie:"}};</script><script src="../../../js/cookie-consent.js?v=20261119a11y2" defer=""></script><script src="../../../js/site-cache.js?v=20261109cache1" defer=""></script></body></html>

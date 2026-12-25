@@ -1,6 +1,6 @@
 // The shop's price list, in whole US dollars: the only currency shown.
 // The owner set these prices (2026-12-25). Nothing updates them: change a price
-// here.
+// here and in the backend's shop-prices.js, which values orders with a coupon.
 // A product that is not listed has no published price.
 export const SHOP_PRICES_USD = Object.freeze({
   "wifigate-private-home": 149,
@@ -22,8 +22,8 @@ export const SHOP_PRICES_USD = Object.freeze({
 /** The price of one unit, or null. Remote support ("-rf") costs the same. */
 export const unitPrice = (id) => SHOP_PRICES_USD[id.replace(/-rf$/, "")] ?? null;
 
-/** "$1,049", written the same way in every language. */
-export const formatPrice = (dollars) => `$${dollars.toLocaleString("en-US")}`;
+/** "$1,049" or, with cents, "$700.20", written the same way in every language. */
+export const formatPrice = (dollars) => `$${dollars.toLocaleString("en-US", Number.isInteger(dollars) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /** The total of the cart items that have a price, or null when none has one. */
 export function totalPrice(items) {

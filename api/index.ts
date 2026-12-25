@@ -31,4 +31,8 @@ export {
   adminChangeReservationStatus,
   adminGetInventory,
   adminUpdateInventory,
+  adminListCoupons,
+  adminGetCoupon,
+  adminCreateCoupon,
+  adminUpdateCoupon,
 } from "./reservations/product-reservations.js";
