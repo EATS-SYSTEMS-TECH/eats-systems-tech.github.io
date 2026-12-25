@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
-import {startSite, scenario} from './platform-test-fixtures.mjs';
+import {startSite, scenario, openManagerExamples} from './platform-test-fixtures.mjs';
 import {openWorkspace, loaded} from './lib/host-booking-site.mjs';
 
 async function fitsWidth(page, width) {
@@ -76,7 +76,7 @@ test('dashboard headers and workspaces use the viewport in both languages withou
       }
       await fitsWidth(f.page,width);
       if(path.includes('/manager/') && width>=1440) {
-        await f.page.locator('.manager-examples > summary').click();
+        await openManagerExamples(f.page);
         await f.page.locator('[data-example-system="example-manager-gate"]').getByRole('button').click();
         await f.page.locator('.manager-simulation-note').waitFor();
         await f.page.locator('[data-tab="events"]').click();

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_PAY_SCREENSHOTS;
 const ids = ["a", "c", "d"].map(value => value.repeat(64));
@@ -163,19 +163,27 @@ test("Pay shares production Manager component geometry in both languages at phon
         await primary(pay.page).focus();
         assert.notEqual(await primary(pay.page).evaluate(node => getComputedStyle(node).outlineStyle), "none", "keyboard focus remains visible");
 
-        for (const selector of [".manager-examples", ".manager-examples > summary", ".manager-setup-guide", ".manager-setup-guide > summary"]) {
-          report.components[selector] = await compare(manager.page, pay.page, selector, selector, { height: selector.endsWith("summary") });
-        }
+        // Manager opens its examples from the sidebar and its guide in a
+        // dialog; Pay keeps both as panels on the page.
         for (const page of [manager.page, pay.page]) {
+          const own = page === manager.page;
           const summary = page.locator(".manager-examples > summary");
-          await summary.click();
-          assert.equal(await page.locator(".manager-examples").getAttribute("open"), "");
+          if (own) await openManagerExamples(page);
+          else {
+            await summary.click();
+            assert.equal(await page.locator(".manager-examples").getAttribute("open"), "");
+          }
           assert.equal(await page.locator(".manager-examples .manager-system").count(), 4);
           // Pay and Manager list and label the Roller Shutter example alike.
           assert.equal(
             (await page.locator(".manager-examples .manager-system .manager-muted").nth(2).textContent()).split(" · ")[0],
             language === "he" ? "תריס חשמלי" : "Roller Shutter",
           );
+          if (own) {
+            await page.locator(".manager-nav .manager-personal-navigation button").first().click();
+            await page.locator(realCards).first().waitFor();
+            continue;
+          }
           await summary.click();
           assert.equal(await page.locator(".manager-examples").getAttribute("open"), null);
           const setup = page.locator(".manager-setup-guide > summary");

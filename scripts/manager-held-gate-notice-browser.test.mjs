@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startSite, scenario, waitForManagerStartup } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForManagerStartup, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 // A held gate ignores normal opening: the overview says so and links to the
 // Gate override tab; back to normal, the notice is gone.
@@ -23,7 +23,7 @@ test("the overview warns while the gate is held open or closed", async (t) => {
     if (await reject.isVisible()) await reject.click();
     const workspace = page.locator('.manager-view[data-simulation="true"]');
     const content = workspace.locator("#manager-content");
-    await page.locator(".manager-examples > summary").click();
+    await openManagerExamples(page);
     await page.locator('[data-example-system="example-manager-gate"]').getByRole("button", { name: copy("פתיחת סביבת ניהול", "Open workspace"), exact: true }).click();
     await content.locator(".manager-facts").waitFor();
     assert.equal(await content.locator(".manager-override-notice").count(), 0, "no notice in normal mode");

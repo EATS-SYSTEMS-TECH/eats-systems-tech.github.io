@@ -1643,7 +1643,7 @@ body[data-product] .manager-organization-workspace>.manager-organization-pending
 .manager-setup-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .manager-shell .manager-setup-controls button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 16px; border:1px solid #ead7c7; border-radius:12px; background:#fff8f0; color:#8f3d16; }
 .manager-setup-controls svg { width:18px; height:18px; }
-[dir="rtl"] .manager-setup-controls svg { transform:scaleX(-1); }
+[dir="rtl"] .manager-setup-controls button:not([data-unmirrored]) svg { transform:scaleX(-1); }
 .manager-setup-progress { color:#65748a; font-size:12px; text-align:center; }
 .manager-setup-guide .manager-setup-steps > .manager-setup-step-illustrated { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:28px; align-items:center; }
 .manager-setup-step-copy { min-width:0; }

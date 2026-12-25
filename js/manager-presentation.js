@@ -40,7 +40,7 @@ export function managerBreadcrumb(...parts) {
 
 // Reuse the working per-organization filters and their search metadata.
 // The global search never inspects note contents, menu labels or account data.
-export function presentManagerSystems({ view, bar, guide, examples, count, organizations, language }) {
+export function presentManagerSystems({ view, bar, onGuide, count, organizations, language }) {
   const t = (he, en) => workspaceText(language, he, en);
   const heading = bar.querySelector("h3");
   const hero = element("section", "wm-hero");
@@ -52,22 +52,14 @@ export function presentManagerSystems({ view, bar, guide, examples, count, organ
   counts.textContent = ["he","en"].includes(language)
     ? `${systemsLabel} · ${organizationLabel}`
     : `${t("מערכות", "Systems")}   ${numbers.format(count)}  ·  ${t("ארגונים", "Organizations")}   ${numbers.format(organizations)}`;
-  const label = guide.querySelector("summary").textContent;
-  const add = action(label, "add", () => {
-    guide.open = !guide.open;
-    add.setAttribute("aria-expanded", String(guide.open));
-    if (guide.open) guide.querySelector("summary").focus();
-  }, "manager-button primary");
+  const label = t("איך מוסיפים מערכת?", "How do I add a system?");
+  const add = action(label, "add", onGuide, "manager-button primary");
   add.append(label);
-  guide.id = "manager-setup-steps";
-  add.setAttribute("aria-expanded", String(guide.open));
-  add.setAttribute("aria-controls", guide.id);
-  guide.addEventListener("toggle", () => add.setAttribute("aria-expanded", String(guide.open)));
+  add.setAttribute("aria-haspopup", "dialog");
   intro.append(heading, counts, add);
   hero.append(intro, managerCity());
   const trail = managerBreadcrumb("Manager", heading.textContent);
   view.prepend(trail, hero);
-  view.append(examples, guide);
   bar.classList.add("wm-systems-tools");
   const search = element("label", "wm-search");
   const input = element("input");
@@ -100,7 +92,14 @@ export function presentManagerSystems({ view, bar, guide, examples, count, organ
   select(false);
   bar.prepend(search);
   bar.append(modes);
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
+    // Small versions of the My organizations card drawings, in the same order.
+    const art = element("img", "wm-row-art");
+    art.alt = "";
+    art.width = 56;
+    art.height = 52;
+    art.src = `/assets/img/manager/row-${row.dataset.row === "none" ? "unassigned" : index % 2 ? "offices" : "residential"}.svg`;
+    row.querySelector(".manager-systems-row-mark").replaceWith(art);
     const tools = row.querySelector(".manager-systems-row-tools");
     const local = row.querySelector(".manager-systems-row-search");
     const filter = local.querySelector("input");
@@ -114,6 +113,21 @@ export function presentManagerSystems({ view, bar, guide, examples, count, organ
     if (!filter.disabled) tools.prepend(show);
     tools.querySelector(".manager-button")?.append(managerUiIcon("arrow"));
   }
+}
+
+// The example systems have a page of their own, opened from the sidebar.
+export function presentManagerExamples({ view, section, language }) {
+  const t = (he, en) => workspaceText(language, he, en);
+  const heading = element("h3", "", t("מערכות לדוגמה", "Example systems"));
+  delete section.dataset.organizationSection;
+  section.classList.add("manager-examples-page");
+  section.prepend(
+    element("p", "manager-muted", t(
+      "אפשר לנסות את כל מסכי הניהול על נתוני דוגמה, ללא חיבור למערכת פיזית.",
+      "Explore the management screens using sample data, without connecting to a physical gate.",
+    )),
+  );
+  view.prepend(managerBreadcrumb("Manager", heading.textContent), heading);
 }
 
 // Keep a single set of controls and a single active tab. On narrow screens

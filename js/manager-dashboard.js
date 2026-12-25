@@ -2,7 +2,7 @@ import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import {
   addManagerMore, addManagerSummaries, managerBreadcrumb, managerSettingsLinks,
-  presentManagerSystems, tabIcons, technicalTabs,
+  presentManagerExamples, presentManagerSystems, tabIcons, technicalTabs,
 } from "./manager-presentation.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
@@ -86,6 +86,8 @@ export function createManagerDashboard({
     ((path, method = "GET", body) =>
       managerRequest(user, BASE + path, method, body));
   const dialogs = createManagerDialog({ language });
+  // The guide lives inside the shell, where its shared styles apply.
+  let guideDialog;
   // One listener closes an open system-actions menu on any click outside it.
   document.addEventListener("click", (event) => {
     if (!root.isConnected) return;
@@ -158,6 +160,7 @@ export function createManagerDashboard({
         )
           return showOrganizations(currentView === "my-organizations");
         if (currentView === "invitations") return showInvitations();
+        if (currentView === "examples") return showExamples();
         return showSystems(scope);
       }, retry),
   );
@@ -168,6 +171,7 @@ export function createManagerDashboard({
   nav.append(title);
   shell.append(nav, main);
   root.replaceChildren(shell);
+  guideDialog = createManagerDialog({ language, host: shell });
   const activity = createManagerActivity({ main, view, language });
   const connectionNotifications = createManagerConnectionNotifications({ language });
   const connectionDialog = createManagerConnectionDialog({
@@ -480,6 +484,7 @@ export function createManagerDashboard({
     countsPopover?.close();
     countsPopover = null;
     dialogs.cancel();
+    guideDialog.cancel();
     examples.closeView();
     view.classList.remove("manager-example-workspace", "manager-control-workspace");
     delete view.dataset.systemType;
@@ -538,7 +543,7 @@ export function createManagerDashboard({
     platformHeader.hidden = true;
     if (profile.account || profile.role === "admin") {
       const b = button(t("המערכות שלי", "My systems"), () => showSystems(null));
-      if (!scope && !exampleOrganization && ["systems", "example-system"].includes(currentView))
+      if (!scope && !exampleOrganization && currentView === "systems")
         b.setAttribute("aria-current", "page");
       b.prepend(managerUiIcon("systems"));
       personalNavigation.append(b);
@@ -593,21 +598,20 @@ export function createManagerDashboard({
       personalNavigation.append(invitations);
     }
     if (profile.account || profile.role === "admin") {
-      const reveal = async selector => {
-        if (!view.querySelector(selector)) await showSystems(null);
-        const panel = view.querySelector(selector);
-        if (!panel) return;
-        panel.open = true;
-        panel.querySelector("summary")?.focus();
-        panel.scrollIntoView({ block: "start" });
-      };
-      const samples = button(t("מערכות לדוגמה", "Example systems"), () => reveal(":scope > .manager-examples:not(.manager-organization-examples)"));
+      const samples = button(t("מערכות לדוגמה", "Example systems"), showExamples);
       samples.classList.add("wm-samples");
       samples.prepend(managerUiIcon("play"));
-      const guide = button(t("איך מוסיפים מערכת?", "How do I add a system?"), () => reveal(":scope > .manager-setup-guide"));
-      guide.classList.add("wm-guide-link");
-      guide.append(managerUiIcon("next"));
-      nav.append(samples, guide);
+      if (!exampleOrganization && ["examples", "example-system"].includes(currentView))
+        samples.setAttribute("aria-current", "page");
+      nav.append(samples);
+      // My systems already offers the guide next to its title.
+      if (scope || currentView !== "systems") {
+        const guide = button(t("איך מוסיפים מערכת?", "How do I add a system?"), openSetupGuide);
+        guide.classList.add("wm-guide-link");
+        guide.setAttribute("aria-haspopup", "dialog");
+        guide.append(managerUiIcon("next"));
+        nav.append(guide);
+      }
     }
     addManagerMore(nav, language);
     if (profile.role === "admin") {
@@ -739,6 +743,17 @@ export function createManagerDashboard({
     else if (profile.organizations.length) await showOrganizations(true);
     else await showInvitations();
   }
+  function showExamples() {
+    beginView("examples");
+    presentManagerExamples({ view, section: examples.renderCards(view, undefined, { collapsible: false }), language });
+  }
+  function openSetupGuide() {
+    void guideDialog.info({
+      title: t("איך מוסיפים מערכת?", "How do I add a system?"),
+      className: "manager-guide-dialog",
+      content: createManagerSetupGuide(language, { onDone: () => void task(() => showSystems(null)) }),
+    });
+  }
   async function openExample(system) {
     if (!examples.isSystem(system)) throw new Error("EXAMPLE_SYSTEM_NOT_FOUND");
     const fromOrganization = currentView === "example-organization";
@@ -746,7 +761,7 @@ export function createManagerDashboard({
     const originSection = organizationSection;
     exampleBack = fromOrganization
       ? () => openExampleOrganization(originOrganization, originSection)
-      : () => showSystems(null);
+      : showExamples;
     if (!fromOrganization) exampleOrganizationId = null;
     scope = null;
     currentView = "example-system";
@@ -1203,7 +1218,7 @@ export function createManagerDashboard({
     }
     if (!scope && !operatorAccount) {
       presentManagerSystems({
-        view, bar, guide: createManagerSetupGuide(language), examples: examples.renderCards(view),
+        view, bar, onGuide: openSetupGuide,
         count: systems.length, organizations: profile.organizations?.length ?? 0, language,
       });
     }

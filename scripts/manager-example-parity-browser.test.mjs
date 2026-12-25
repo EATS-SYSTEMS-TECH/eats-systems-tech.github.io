@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 test("real and simulated Manager systems render identical cards and all ten workspace tabs", async (t) => {
   const { origin, browser } = await startSite(t);
@@ -76,7 +76,6 @@ test("real and simulated Manager systems render identical cards and all ten work
         const example = page.locator(
           '[data-example-system="example-manager-gate"]',
         );
-        await page.locator(".manager-examples > summary").click();
         const normalizeCard = (node) => {
           const clone = node.cloneNode(true);
           clone.querySelector(".manager-example-badge")?.remove();
@@ -86,11 +85,6 @@ test("real and simulated Manager systems render identical cards and all ten work
           delete clone.dataset.exampleSystem;
           return clone.outerHTML;
         };
-        assert.equal(
-          await real.evaluate(normalizeCard),
-          await example.evaluate(normalizeCard),
-          `${language} ${width} card markup`,
-        );
         const style = (node) => {
           const css = getComputedStyle(node);
           return [
@@ -101,10 +95,16 @@ test("real and simulated Manager systems render identical cards and all ten work
             css.gap,
           ];
         };
-        assert.deepEqual(
-          await real.evaluate(style),
-          await example.evaluate(style),
+        const realCard = await real.evaluate(normalizeCard);
+        const realStyle = await real.evaluate(style);
+        await openManagerExamples(page);
+        assert.equal(
+          realCard,
+          await example.evaluate(normalizeCard),
+          `${language} ${width} card markup`,
         );
+        assert.deepEqual(realStyle, await example.evaluate(style));
+        await page.locator(".manager-nav .manager-personal-navigation button").first().click();
         await real.getByRole("button",{name:language==="he"?"פתיחת סביבת ניהול":"Open workspace",exact:true}).click();
         const tabs = [
           "overview",
@@ -147,7 +147,7 @@ test("real and simulated Manager systems render identical cards and all ten work
             exact: true,
           })
           .click();
-        await page.locator(".manager-examples > summary").click();
+        await openManagerExamples(page);
         await example.getByRole("button",{name:language==="he"?"פתיחת סביבת ניהול":"Open workspace",exact:true}).click();
         await page.locator(".manager-simulation-note").waitFor();
         await page.locator("#manager-content .manager-facts").waitFor();
@@ -173,6 +173,7 @@ test("real and simulated Manager systems render identical cards and all ten work
             exact: true,
           })
           .click();
+        await page.locator(".manager-nav .manager-personal-navigation button").first().click();
         await real.getByRole("button",{name:language==="he"?"פתיחת סביבת ניהול":"Open workspace",exact:true}).click();
         await page.locator("#manager-content .manager-facts").waitFor();
         assert.equal(await page.locator(".manager-simulation-note").count(), 0);

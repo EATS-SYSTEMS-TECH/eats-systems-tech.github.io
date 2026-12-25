@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { startSite, scenario } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, openManagerExamples } from "./platform-test-fixtures.mjs";
 
-test("My systems explains the app Export flow below Examples with accessible responsive help", async (t) => {
+test("the add-a-system guide opens in a dialog with six steps and a finish screen", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["he", "en"])
     for (const width of [320, 390, 1440])
@@ -36,62 +36,87 @@ test("My systems explains the app Export flow below Examples with accessible res
         await page.goto(origin + "/dashboard/manager/?lang=" + language);
         const reject = page.locator("[data-cookie-reject]");
         if (await reject.isVisible()) await reject.click();
-        const guide = page.locator(".manager-setup-guide"),
-          summary = guide.locator("summary");
-        await guide.waitFor();
-        assert.equal(await guide.getAttribute("open"), null);
-        assert.equal(
-          await summary.innerText(),
-          language === "he" ? "איך מוסיפים מערכת?" : "How do I add a system?",
-        );
-        assert.equal(
-          await guide.evaluate((node) =>
-            node.previousElementSibling.matches(".manager-examples"),
-          ),
-          true,
-        );
+        const he = language === "he", copy = (h, e) => he ? h : e;
+        const opener = page.locator(".wm-hero").getByRole("button", { name: copy("איך מוסיפים מערכת?", "How do I add a system?"), exact: true });
+        const guide = page.locator("dialog.manager-guide-dialog .manager-setup-guide");
+        await opener.waitFor();
+        assert.equal(await page.locator(".manager-setup-guide, .manager-view > .manager-examples").count(), 0, "nothing is repeated on the page");
+        assert.equal(await page.locator(".wm-guide-link").count(), 0, "My systems offers the guide once");
+        const fits = () => page.evaluate(async () => {
+          // The dialog slides in; measure it at rest.
+          await Promise.all(document.querySelector(".manager-guide-dialog").getAnimations().map((animation) => animation.finished));
+          const box = document.querySelector(".manager-guide-dialog").getBoundingClientRect();
+          const controls = document.querySelector(".manager-guide-dialog .manager-setup-controls").getBoundingClientRect();
+          return document.documentElement.scrollWidth <= innerWidth && box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight && controls.bottom <= box.bottom + 1;
+        });
         const before = calls.length;
-        await summary.focus();
+        // Closing in the middle returns the focus to the button that opened it.
+        await opener.focus();
         await page.keyboard.press("Enter");
-        assert.equal(await guide.locator("ol > li").count(), 5);
+        await guide.waitFor();
+        await page.keyboard.press("Escape");
+        await guide.waitFor({ state: "detached" });
+        assert.equal(await opener.evaluate((node) => node === document.activeElement), true);
+        await page.emulateMedia({ reducedMotion: width === 390 ? "reduce" : "no-preference" });
+        await opener.click();
+        await guide.waitFor();
+        assert.equal(await guide.locator("ol > li").count(), 6);
+        const next = (name) => guide.getByRole("button", { name, exact: true }).click();
+        const titles = [];
         let instructions = "";
-        for (let step = 1; step <= 5; step++) {
+        for (let step = 1; step <= 6; step++) {
           assert.equal(await guide.locator("ol > li:visible").count(), 1, "the guide presents one step at a time");
           assert.equal(await guide.locator(`ol > li[data-step="${step}"]`).isVisible(), true);
           assert.equal(await guide.locator("progress").getAttribute("value"), String(step));
+          assert.equal(await fits(), true, `step ${step} fits`);
+          titles.push(await guide.locator("ol > li:visible .manager-setup-step-copy > strong").innerText());
           instructions += await guide.innerText();
-          if (step < 5) await guide.getByRole("button", { name: language === "he" ? "הבא" : "Next", exact: true }).click();
+          if (step < 6) await next(copy("הבא", "Next"));
         }
-        assert.equal(await guide.getAttribute("data-guide-complete"), "true");
+        assert.deepEqual(titles.slice(0, 3), he
+          ? ["לחצו על ״הפרופיל שלי״", "לחצו על WIFIGATE For Business", "בחרו WIFIGATE Manager"]
+          : ["Tap My Profile", "Tap WIFIGATE For Business", "Choose WIFIGATE Manager"]);
         assert.match(instructions, /Export/);
         assert.match(instructions, /Sync/);
         assert.match(instructions, /Bluetooth/);
+        assert.notEqual(await guide.getAttribute("data-guide-complete"), "true", "the last step is still a step");
+        await next(copy("סיום המדריך", "Finish guide"));
+        assert.equal(await guide.getAttribute("data-guide-complete"), "true");
+        assert.equal(await guide.locator(".manager-setup-completion").isVisible(), true);
+        assert.equal(await guide.locator("ol > li:visible").count(), 0);
+        const confetti = page.locator(".manager-guide-dialog canvas.manager-confetti");
+        assert.equal(await confetti.count(), width === 390 ? 0 : 1, "confetti respects reduced motion");
+        assert.equal(await fits(), true, "the finish screen fits");
         if (process.env.MANAGER_GUIDE_SCREENSHOTS) {
           await mkdir(process.env.MANAGER_GUIDE_SCREENSHOTS, {
             recursive: true,
           });
           await page.screenshot({
             path: `${process.env.MANAGER_GUIDE_SCREENSHOTS}/guide-${language}-${width}.png`,
-            fullPage: true,
           });
         }
-        assert.equal(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth > innerWidth,
-          ),
-          false,
-        );
-        await page.keyboard.press("Space");
-        assert.equal(await guide.getAttribute("open"), null);
-        assert.equal(
-          calls.length,
-          before,
-          "reading help makes no extra Manager API requests",
-        );
-        assert.equal(
-          calls.some((call) => call.method !== "GET"),
-          false,
-        );
+        await confetti.waitFor({ state: "detached" });
+        // Back from the finish screen returns to the last step.
+        await next(copy("הקודם", "Previous"));
+        assert.equal(await guide.locator('ol > li[data-step="6"]').isVisible(), true);
+        await next(copy("סיום המדריך", "Finish guide"));
+        assert.equal(calls.length, before, "reading help makes no extra Manager API requests");
+        await next(copy("רענון", "Refresh"));
+        await guide.waitFor({ state: "detached" });
+        await page.locator(".wm-hero").waitFor();
+        await page.waitForFunction(() => document.querySelector(".manager-view")?.getAttribute("aria-busy") !== "true");
+        assert.ok(calls.length > before, "the last button reloads My systems");
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+        // Other views reach the same dialog from the sidebar.
+        await openManagerExamples(page);
+        assert.equal(await page.getByRole("heading", { name: copy("מערכות לדוגמה", "Example systems"), exact: true }).isVisible(), true);
+        const link = page.locator(".manager-nav .wm-guide-link");
+        if (!(await link.isVisible())) await page.locator(".manager-nav .wm-more").click();
+        await link.click();
+        await guide.waitFor();
+        await page.locator(".manager-guide-dialog > .manager-confirm-actions button").click();
+        await guide.waitFor({ state: "detached" });
+        assert.equal(calls.some((call) => call.method !== "GET"), false);
         assert.deepEqual(f.errors, []);
       });
 });

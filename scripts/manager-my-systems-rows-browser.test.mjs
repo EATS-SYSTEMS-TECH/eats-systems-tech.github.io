@@ -48,6 +48,13 @@ test("My systems shows one row per organization, an empty organization row and a
         const counts = await page.locator(".manager-systems-row-title p").allTextContents();
         assert.deepEqual(counts, he ? ["5 מערכות", "עדיין אין מערכות בארגון", "מערכת אחת"] : ["5 systems", "No systems yet", "1 system"]);
         assert.equal(await rows.nth(0).locator(".manager-system").count(), 5);
+        // Organizations carry the blue organization drawing, systems without one another drawing.
+        assert.deepEqual(await rows.evaluateAll(list => list.map(row => {
+          const art = row.querySelector(".wm-row-art");
+          return [new URL(art.src).pathname.split("/").pop(), art.alt];
+        })), [["row-residential.svg", ""], ["row-offices.svg", ""], ["row-unassigned.svg", ""]]);
+        await page.waitForFunction(() => [...document.querySelectorAll(".wm-row-art")].every(art => art.complete && art.naturalWidth > 0));
+        assert.equal(await page.locator(".manager-view > :is(.manager-examples,.manager-setup-guide)").count(), 0, "examples and guide have their own place");
         // A row keeps its height and scrolls sideways; the step buttons move it.
         const track = rows.nth(0).locator(":scope > .manager-grid");
         const box = await track.evaluate(el => ({ overflow: el.scrollWidth > el.clientWidth + 2, display: getComputedStyle(el).display, tops: new Set([...el.querySelectorAll(".manager-system")].map(c => Math.round(c.getBoundingClientRect().top))).size }));

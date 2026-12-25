@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 import { parseManagerCsv } from "../js/manager-csv.js";
 
 test("People renews an ageing channel before load-all, export or opening CSV import, without replaying writes", async t => {
@@ -84,7 +84,7 @@ test("People workspace keeps real/example CRUD, CSV and loaded-record search acc
         await window.dashboard.ready;
       },language);
       const he=language==='he', copy=(h,e)=>he?h:e;
-      if(mode==='sample') await page.locator('.manager-examples > summary').click();
+      if(mode==='sample') await openManagerExamples(page);
       const card=mode==='sample'?page.locator('[data-example-system="example-manager-gate"]'):page.locator(':is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system');
       await card.getByRole('button',{name:copy('פתיחת סביבת ניהול','Open workspace'),exact:true}).click();
       await page.locator('[data-tab="users"]').click();

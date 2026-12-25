@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+import { scenario, startSite, waitForDashboardStartup, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 const storageKey = "wifigate-founder-preview";
 const founder = {
@@ -152,7 +152,7 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await openPreviewPage(page, "manager", plans.locator('.profile-plan-footer a[href$="preview=manager"]'));
   assert.equal(await page.locator('#manager-root .manager-shell[data-mode="workspace"]').isVisible(), true);
   assert.equal(await page.locator("#manager-root .manager-platform-entry:visible").count(), 0);
-  await page.locator("#manager-root .manager-examples > summary").click();
+  await openManagerExamples(page);
   await page.locator('[data-example-system="example-manager-gate"] button.primary').click();
   await page.locator("#manager-root .manager-simulation-note").waitFor();
   await openPreviewControls(page);

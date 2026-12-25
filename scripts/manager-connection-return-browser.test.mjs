@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 async function fixture(t, browser, origin, { language = "en", width = 1440 } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 1000 } });
@@ -212,12 +212,12 @@ test("successful completion timer and footer, X or Escape keep the active worksp
   });
 });
 
-test("sample failure and cancellation restore My systems or the second sample organization without real connections", async t => {
+test("sample failure and cancellation restore the examples page or the second sample organization without real connections", async t => {
   const { origin, browser } = await startSite(t);
   for (const organization of [false, true]) await t.test(organization ? "second sample organization" : "personal samples", async t => {
     const page = await fixture(t, browser, origin);
     let sockets = 0; page.on("websocket", () => sockets++);
-    await page.locator(".manager-examples > summary").click();
+    await openManagerExamples(page);
     await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
     await page.locator("#manager-content .manager-facts").waitFor();
     await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
@@ -234,14 +234,14 @@ test("sample failure and cancellation restore My systems or the second sample or
       await page.locator(".manager-nav").getByRole("button", { name: "My organizations", exact: true }).click();
       await page.locator(".manager-organization-examples > summary").click();
       await page.locator("[data-example-organization]").nth(1).getByRole("button").click();
-    } else await page.locator(".manager-examples > summary").click();
+    } else await openManagerExamples(page);
     await page.evaluate(() => { window.pauseExamples = true; });
     await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
     await page.waitForFunction(() => window.releaseExample);
     if (!organization) { await page.evaluate(() => window.rejectExample()); await page.locator('.manager-connection-dialog[data-state="error"]').waitFor(); }
     await dismiss(page, organization ? "escape" : "footer", "en", organization ? "pending" : "error");
     if (organization) await page.locator('.manager-organization-picker-trigger[title="Example WIFIGATE Office"]').waitFor();
-    else await page.getByRole("heading", { name: "My systems", exact: true }).waitFor();
+    else await page.getByRole("heading", { name: "Example systems", exact: true }).waitFor();
     assert.equal(await page.locator(".manager-workspace-head,#manager-content,.manager-connection-dialog,.manager-connection-recovery").count(), 0);
     if (organization) { await page.evaluate(() => window.releaseExample()); await page.waitForTimeout(10); }
     assert.equal(await page.locator("#manager-content,.manager-connection-dialog").count(), 0);

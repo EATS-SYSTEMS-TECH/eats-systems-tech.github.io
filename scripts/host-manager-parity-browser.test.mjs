@@ -4,6 +4,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { staticDashboardHtml } from "./lib/static-dashboard-html.mjs";
 import { startHostSite, openWorkspace, organization, system, loaded, requests } from "./lib/host-booking-site.mjs";
+import { openManagerExamples } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_HOST_PARITY_SCREENSHOTS;
 const properties = ["display", "boxSizing", "flexDirection", "alignItems", "justifyContent", "gridTemplateColumns", "gap", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderRadius", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "minHeight", "textAlign"];
@@ -146,20 +147,23 @@ test("Host uses production Manager layout and shared components with Host colors
         report.components.toolbar = await compare(manager.page, host.page, ".manager-view > .manager-toolbar", '[data-workspace-view="my-systems"] .my-systems > .manager-toolbar');
         report.components.grid = await compare(manager.page, host.page, ".manager-view > .manager-systems-row > .manager-grid", '[data-workspace-view="my-systems"] .my-systems > .manager-systems-row > .manager-grid');
         report.components.rowHead = await compare(manager.page, host.page, ".manager-view > .manager-systems-row > .manager-systems-row-head", '[data-workspace-view="my-systems"] .my-systems > .manager-systems-row > .manager-systems-row-head');
-        for (const selector of [".manager-examples", ".manager-examples > summary", ".manager-setup-guide", ".manager-setup-guide > summary"]) report.components[selector] = await compare(manager.page, host.page, selector, selector, { height: selector.endsWith("summary") });
         // Host keeps its own hospitality examples (no parking gate), but each
         // one is named exactly like the matching Manager example.
         const exampleTexts = [];
-        for (const page of [manager.page, host.page]) {
-          const examples = page.locator(".manager-examples > summary");
-          await examples.click();
-          exampleTexts.push(await page.locator(".manager-examples .manager-system .manager-muted").evaluateAll(items => items.map(item => item.textContent)));
-          await examples.click();
-          const setup = page.locator(".manager-setup-guide > summary");
-          await setup.click();
-          assert.equal(await page.locator(".manager-setup-guide").getAttribute("open"), "");
-          await setup.click();
-        }
+        // Manager opens its examples from the sidebar; Host keeps a panel.
+        const texts = page => page.locator(".manager-examples .manager-system .manager-muted").evaluateAll(items => items.map(item => item.textContent));
+        await openManagerExamples(manager.page);
+        exampleTexts.push(await texts(manager.page));
+        await manager.page.locator(".manager-nav .manager-personal-navigation button").first().click();
+        await manager.page.locator(".manager-systems-row").first().waitFor();
+        const examples = host.page.locator(".manager-examples > summary");
+        await examples.click();
+        exampleTexts.push(await texts(host.page));
+        await examples.click();
+        const setup = host.page.locator(".manager-setup-guide > summary");
+        await setup.click();
+        assert.equal(await host.page.locator(".manager-setup-guide").getAttribute("open"), "");
+        await setup.click();
         assert.ok(exampleTexts[1].length >= 4, "Host shows its examples");
         for (const text of exampleTexts[1]) assert.ok(exampleTexts[0].includes(text), `Manager names "${text}" the same way`);
         // The Host workspace has an authorized selected organization while

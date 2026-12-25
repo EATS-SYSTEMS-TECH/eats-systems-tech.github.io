@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { startSite, scenario, waitForManagerStartup } from "./platform-test-fixtures.mjs";
+import { startSite, scenario, waitForManagerStartup, openManagerExamples } from "./platform-test-fixtures.mjs";
 import { parseManagerCsv } from "../js/manager-csv.js";
 
 test("Manager example gate, Dual Control and group use real workspace controls without physical access", async (t) => {
@@ -62,7 +62,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
               exact: true,
             })
             .click();
-          await page.locator(".manager-examples > summary").click();
+          await openManagerExamples(page);
           const card = page.locator(
             `[data-example-system="example-manager-${id}"]`,
           );

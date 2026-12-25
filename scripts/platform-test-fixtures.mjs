@@ -62,6 +62,15 @@ export function waitForDashboardStartup(page) {
 
 export { waitForDashboardStartup as waitForManagerStartup };
 
+/** The example systems open from the Manager sidebar; phones keep it under More. */
+export async function openManagerExamples(page) {
+  const samples = page.locator("#manager-root, #root").locator(".manager-nav .wm-samples");
+  await samples.waitFor({ state: "attached" });
+  if (!(await samples.isVisible())) await page.locator(".manager-nav .wm-more").click();
+  await samples.click();
+  await page.locator(".manager-examples-page").waitFor();
+}
+
 export function fixtureProfile(state) {
   const host =
     state.host === "active" && state.admin && !state.verified

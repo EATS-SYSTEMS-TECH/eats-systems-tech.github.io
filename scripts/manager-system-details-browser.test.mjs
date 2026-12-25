@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 async function workspace(browser, origin, language, width, legacy = false) {
   const page = await browser.newPage({ viewport: { width, height: 1000 } });
@@ -107,7 +107,7 @@ test("real and example Manager share nontechnical system facts, dynamic opening 
         { cursor: null, limit: 10 }, { cursor: "10", limit: 10 }, { cursor: "20", limit: 10 },
       ]);
       await page.getByRole("button", { name: language === "he" ? "סיום וחזרה" : "End and return", exact: true }).click();
-      await page.locator(".manager-examples > summary").click();
+      await openManagerExamples(page);
       await page.locator('[data-example-system="example-manager-gate"]').getByRole("button",{name:language==="he"?"פתיחת סביבת ניהול":"Open workspace",exact:true}).click();
       await page.locator(".manager-simulation-note").waitFor();
       await page.locator("#manager-content .manager-facts").waitFor();

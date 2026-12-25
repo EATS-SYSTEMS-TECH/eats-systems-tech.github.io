@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { startSite } from "./platform-test-fixtures.mjs";
+import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_MANAGER_CONTROL_EVIDENCE;
 const types = ["gate", "dual", "group"];
@@ -278,7 +278,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       assert.deepEqual(operation[0].payload, { mode: "METHOD", expectedGateCommand: "PULSE_AFTER_PULSE" }, "the existing secure command contract is preserved");
       await page.locator('.manager-gate-action-dialog[data-state="success"] .manager-gate-action-footer').getByRole("button", { name: copy("סגירה", "Close"), exact: true }).click();
       await finish.click();
-      await page.locator(".manager-examples > summary").click();
+      await openManagerExamples(page);
       await page.locator(`[data-example-system="example-manager-${type}"]`).locator("button.primary").click();
       await ready(page);
       await page.locator(".manager-simulation-note").waitFor();

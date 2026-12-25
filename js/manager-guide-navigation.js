@@ -8,8 +8,10 @@ const node = (tag, text, className) => {
   return element;
 };
 
-/** Reading a guide never executes the operation it describes. */
-export function attachManagerGuideNavigation({ guide, steps, language, labels, completionText }) {
+/** Reading a guide never executes the operation it describes. With `finish`
+    ({ label, onShow, onDone }) the guide closes on a separate finish screen;
+    otherwise its last step carries the completion message. */
+export function attachManagerGuideNavigation({ guide, steps, language, labels, completionText, finish }) {
   const t = (he, en) => workspaceText(language, he, en);
   const count = steps.children.length;
   const journey = node("section", undefined, "manager-setup-journey");
@@ -44,7 +46,8 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
   const copy = node("div");
   copy.append(node("strong", t("כל הכבוד, סיימתם את המדריך!", "Nicely done — guide complete!")), node("p", completionText));
   completion.append(celebration, copy);
-  steps.lastElementChild.prepend(completion);
+  if (finish) completion.hidden = true;
+  else steps.lastElementChild.prepend(completion);
 
   const controls = node("div", undefined, "manager-setup-controls");
   const previous = node("button", undefined, "manager-setup-previous");
@@ -56,15 +59,39 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
   progress.setAttribute("role", "status");
   progress.setAttribute("aria-live", "polite");
   let selected = 0;
+  let ended = false;
+  const reveal = () => finish ? guide.scrollTo({ top: 0 }) : journey.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  function showFinish() {
+    ended = true;
+    steps.hidden = true;
+    completion.hidden = false;
+    guide.dataset.guideComplete = "true";
+    buttons.forEach((button) => {
+      button.removeAttribute("aria-current");
+      button.classList.add("is-complete");
+    });
+    status.textContent = "";
+    progress.textContent = copy.firstElementChild.textContent;
+    next.replaceChildren(node("span", finish.label), managerUiIcon("refresh"));
+    next.setAttribute("data-unmirrored", "");
+    reveal();
+    finish.onShow?.();
+  }
   function select(index, scroll = false) {
     if (index < 0 || index >= count) return;
     selected = index;
-    const finished = index === count - 1;
+    const last = index === count - 1;
+    const finished = last && !finish;
+    if (finish) {
+      ended = false;
+      steps.hidden = false;
+      completion.hidden = true;
+    }
     guide.dataset.guideComplete = String(finished);
     meter.value = index + 1;
     const text = workspaceFormat(language, `שלב ${index + 1} מתוך ${count}`, "Step {0} of {1}", index + 1, count);
     meter.setAttribute("aria-valuetext", text);
-    status.textContent = finished ? workspaceFormat(language, `${count} מתוך ${count} · השלב האחרון`, "{0} of {1} · Final step", count, count) : text;
+    status.textContent = last ? workspaceFormat(language, `${count} מתוך ${count} · השלב האחרון`, "{0} of {1} · Final step", count, count) : text;
     progress.textContent = text;
     buttons.forEach((button, i) => {
       if (i === index) button.setAttribute("aria-current", "step"); else button.removeAttribute("aria-current");
@@ -73,17 +100,22 @@ export function attachManagerGuideNavigation({ guide, steps, language, labels, c
     [...steps.children].forEach((step, i) => { step.hidden = i !== index; });
     for (const image of steps.children[index].querySelectorAll("img")) image.loading = "eager";
     previous.disabled = index === 0;
-    next.replaceChildren(node("span", finished ? t("סיום המדריך", "Finish guide") : t("הבא", "Next")), managerUiIcon(finished ? "check" : "next"));
+    next.replaceChildren(node("span", last ? t("סיום המדריך", "Finish guide") : t("הבא", "Next")), managerUiIcon(last ? "check" : "next"));
+    next.toggleAttribute("data-unmirrored", last);
     if (previous.disabled && document.activeElement === previous) next.focus({ preventScroll: true });
-    if (scroll) journey.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (scroll) reveal();
   }
-  previous.addEventListener("click", () => select(selected - 1, true));
+  previous.addEventListener("click", () => select(ended ? selected : selected - 1, true));
   next.addEventListener("click", () => {
-    if (selected < count - 1) select(selected + 1, true);
+    if (ended) finish.onDone();
+    else if (selected < count - 1) select(selected + 1, true);
+    else if (finish) showFinish();
     else { guide.open = false; select(0); guide.querySelector("summary").focus(); }
   });
   controls.append(previous, progress, next);
   guide.classList.add("manager-setup-wizard");
-  guide.append(journey, steps, controls);
+  guide.append(journey, steps);
+  if (finish) guide.append(completion);
+  guide.append(controls);
   select(0);
 }
