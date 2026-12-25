@@ -352,40 +352,44 @@ const products = {
     en: {
       roles: {
         owner:
-          "Owns the organization through their Manager User account. Everything an Organization Admin can do, plus adding, assigning and removing the organization's systems and deleting the organization.",
+          "Owns the organization through their Manager User account. Everything an Organization Admin can do, plus deleting the organization. The organization's systems belong to their account.",
         admin:
-          "Manages people and daily operations: invites and removes people, changes the organization's name and logo, and opens and operates its gates remotely, Wi-Fi setup and guest links included.",
+          "Runs the organization alongside its owner: opens and operates gates remotely, Wi-Fi setup and guest links included, adds, assigns and removes systems, invites and removes people, and changes the organization's name and logo.",
         staff:
-          "Views the organization's people and system details. Remote controller management, Wi-Fi setup and guest links require an organization owner or administrator.",
+          "Runs the organization day to day: opens and operates gates remotely, Wi-Fi setup and guest links included, adds, assigns and removes systems, and invites and removes staff and viewers. Does not change the name or logo and does not appoint admins.",
         viewer:
           "View only: the organization, its people and its gates. Cannot open or configure a gate.",
       },
       rows: [
         ["View the organization, people and gates", 4, "eye"],
-        ["Open and operate gates remotely, Wi-Fi setup", 2, "gate"],
-        ["Guest links", 2, "link"],
-        ["Invite and remove people, name and logo", 2, "userPlus"],
-        ["Add, assign and remove systems", 1, "wifi"],
+        ["Open and operate gates remotely, Wi-Fi setup", 3, "gate"],
+        ["Guest links", 3, "link"],
+        ["Invite and remove people", 3, "userPlus"],
+        ["Add, assign and remove systems", 3, "wifi"],
+        ["Change the organization's name and logo", 2, "building"],
+        ["Factory reset, QR Code label and the gate's administrators", 2, "key"],
         ["Delete the organization", 1, "trash"],
       ],
     },
     he: {
       roles: {
         owner:
-          "בעל הארגון דרך חשבון המשתמש שלו ב־Manager. כל הרשאות מנהל הארגון, ובנוסף: הוספה, שיוך והסרה של מערכות הארגון ומחיקת הארגון.",
+          "בעל הארגון דרך חשבון המשתמש שלו ב־Manager. כל הרשאות מנהל הארגון, ובנוסף מחיקת הארגון. מערכות הארגון שייכות לחשבון שלו.",
         admin:
-          "מנהל אנשים ותפעול שוטף: מזמין ומסיר אנשים, משנה את שם הארגון והלוגו, ופותח ומפעיל את השערים שלו מרחוק, כולל הגדרת Wi-Fi וקישורי אורח.",
+          "מנהל את הארגון לצד הבעלים: פותח ומפעיל שערים מרחוק, כולל הגדרת Wi-Fi וקישורי אורח, מוסיף, משייך ומסיר מערכות, מזמין ומסיר אנשים, ומשנה את שם הארגון והלוגו.",
         staff:
-          "צופה באנשי הארגון ובפרטי המערכות. ניהול בקר מרחוק, הגדרת Wi-Fi וקישורי אורח זמינים לבעל הארגון ולמנהלי הארגון.",
+          "מפעיל את הארגון ביום־יום: פותח ומפעיל שערים מרחוק, כולל הגדרת Wi-Fi וקישורי אורח, מוסיף, משייך ומסיר מערכות, ומזמין ומסיר אנשי צוות וצופים. אינו משנה את שם הארגון או הלוגו ואינו ממנה מנהלים.",
         viewer:
           "צפייה בלבד: הארגון, האנשים והשערים שלו. אינו פותח ואינו מגדיר שער.",
       },
       rows: [
         ["צפייה: הארגון, האנשים והשערים", 4, "eye"],
-        ["פתיחה והפעלה של שערים מרחוק, הגדרת Wi-Fi", 2, "gate"],
-        ["קישורי אורח", 2, "link"],
-        ["הזמנה והסרה של אנשים, שם ולוגו", 2, "userPlus"],
-        ["הוספה, שיוך והסרה של מערכות", 1, "wifi"],
+        ["פתיחה והפעלה של שערים מרחוק, הגדרת Wi-Fi", 3, "gate"],
+        ["קישורי אורח", 3, "link"],
+        ["הזמנה והסרה של אנשים", 3, "userPlus"],
+        ["הוספה, שיוך והסרה של מערכות", 3, "wifi"],
+        ["שינוי שם הארגון והלוגו", 2, "building"],
+        ["איפוס להגדרות יצרן, מדבקת QR Code ומנהלי השער", 2, "key"],
         ["מחיקת הארגון", 1, "trash"],
       ],
     },

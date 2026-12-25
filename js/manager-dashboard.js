@@ -2,7 +2,7 @@ import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import {
   addManagerMore, addManagerSummaries, managerBreadcrumb, managerSettingsLinks,
-  presentManagerExamples, presentManagerSystems, tabIcons, technicalTabs,
+  gateAdministrationTabs, presentManagerExamples, presentManagerSystems, tabIcons, technicalTabs,
 } from "./manager-presentation.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
@@ -315,6 +315,10 @@ export function createManagerDashboard({
         "יש להסיר את האנשים מהארגון לפני המחיקה.",
         "Remove the people in the organization before deleting it.",
       ),
+      MANAGER_ROLE_PROTECTED: t(
+        "רק בעל הארגון ומנהלי הארגון יכולים לשנות את התפקיד הזה.",
+        "Only the organization's owner and admins can change this role.",
+      ),
       SELF_CHANGE_FORBIDDEN: t(
         "לא ניתן לבטל את הרשאת המנהל של עצמכם.",
         "You cannot revoke your own administrator access.",
@@ -543,7 +547,8 @@ export function createManagerDashboard({
 
     platformHeader.replaceChildren();
     platformHeader.hidden = true;
-    if (profile.account || profile.role === "admin") {
+    const customer = profile.account || profile.role === "admin";
+    if (customer || sharedOrganizations().length) {
       const b = button(t("המערכות שלי", "My systems"), () => showSystems(null));
       if (!scope && !exampleOrganization && currentView === "systems")
         b.setAttribute("aria-current", "page");
@@ -599,18 +604,21 @@ export function createManagerDashboard({
       if (currentView === "invitations") invitations.setAttribute("aria-current", "page");
       personalNavigation.append(invitations);
     }
-    if (profile.account || profile.role === "admin") {
+    if (customer) {
       const samples = button(t("מערכות לדוגמה", "Example systems"), showExamples);
       samples.classList.add("wm-samples");
       samples.prepend(managerUiIcon("play"));
       if (!exampleOrganization && ["examples", "example-system"].includes(currentView))
         samples.setAttribute("aria-current", "page");
       nav.append(samples);
+    }
+    if (customer || sharedOrganizations().length) {
       const help = node("section", undefined, "manager-help-navigation");
       help.setAttribute("aria-label", t("הסבר", "Help"));
       help.append(node("p", t("הסבר", "Help"), "manager-nav-title"));
       for (const [label, icon, open] of [
-        [t("איך מוסיפים מערכת?", "How do I add a system?"), "add", openSetupGuide],
+        // Systems are added from the app to an account of one's own.
+        ...(customer ? [[t("איך מוסיפים מערכת?", "How do I add a system?"), "add", openSetupGuide]] : []),
         [t("איך משייכים לארגון?", "How do I assign a system to an organization?"), "organizations", openAssignmentGuide],
       ]) {
         const guide = button(label, open);
@@ -1119,6 +1127,23 @@ export function createManagerDashboard({
     } while (next);
     return rows;
   }
+  // My systems: the systems of my own account, and those of other owners'
+  // organizations where I manage systems. The server lists each on its own.
+  async function listMySystems() {
+    const rows = profile.account ? await listAll("/systems") : [];
+    const waiting = sharedOrganizations();
+    await Promise.all(Array.from({ length: Math.min(3, waiting.length) }, async () => {
+      while (waiting.length) {
+        try {
+          rows.push(...await listAll(`/organizations/${encodeURIComponent(waiting.shift().id)}/systems`));
+        } catch (error) {
+          // My role there ended since the profile was read.
+          if (![403, 404].includes(error.status)) throw error;
+        }
+      }
+    }));
+    return rows;
+  }
   async function showSystems(orgId, operatorAccount = null, sectionName = "systems") {
     organizationSection = sectionName;
     stop();
@@ -1129,16 +1154,14 @@ export function createManagerDashboard({
     view.replaceChildren();
     const epoch = generation;
     const rows =
-      !operatorAccount && !scope && !profile.account
-        ? []
+      !operatorAccount && !scope
+        ? await listMySystems()
         : await listAll(
             operatorAccount
               ? operatorAccount.orgId
                 ? `/admin/organizations/${encodeURIComponent(operatorAccount.orgId)}/systems`
                 : `/admin/accounts/${encodeURIComponent(operatorAccount.id)}/systems`
-              : scope
-                ? `/organizations/${encodeURIComponent(scope)}/systems`
-                : "/systems",
+              : `/organizations/${encodeURIComponent(scope)}/systems`,
           );
     if (closed || epoch !== generation) return;
     systems = rows.filter((s) => s.status === "active");
@@ -1186,7 +1209,7 @@ export function createManagerDashboard({
     );
     view.append(bar);
     if(scope&&!operatorAccount&&organizationDetail?.permissions.openWorkspace===false) {
-      const notice=node("p",t("צפייה בלבד. ניהול הבקר מרחוק זמין לבעל הארגון ולמנהלי הארגון.","View only. Remote controller management is available to the organization owner and administrators."),"manager-note");
+      const notice=node("p",t("צפייה בלבד. פתיחת השערים וניהולם מרחוק זמינים לבעל הארגון, למנהלי הארגון ולצוות הארגון.","View only. The organization's owner, admins and staff can open and manage its gates remotely."),"manager-note");
       notice.dataset.organizationSection="systems";view.append(notice);
     }
     focusView();
@@ -1198,7 +1221,7 @@ export function createManagerDashboard({
       );
       const copy = systemsEmptyCopy(language);
       empty.append(node("h4", copy.title));
-      if (!scope && !operatorAccount) empty.append(node("p", copy.description));
+      if (!scope && !operatorAccount && !onlyMember()) empty.append(node("p", copy.description));
       if (scope) empty.dataset.organizationSection = "systems";
       view.append(empty);
     }
@@ -1222,7 +1245,7 @@ export function createManagerDashboard({
     if (scope && !operatorAccount) selectOrganizationSection(organizationSection);
     if (!scope && !operatorAccount) {
       systemsView = presentManagerSystems({
-        view, bar, onGuide: openSetupGuide,
+        view, bar, onGuide: onlyMember() ? undefined : openSetupGuide,
         count: systems.length, organizations: profile.organizations?.length ?? 0, language,
       });
     }
@@ -1246,9 +1269,17 @@ export function createManagerDashboard({
       canDeleteOrganization: (org) => ownsOrganization(org.id),
       onDeleteOrganization: (org, trigger) =>
         task(() => deleteOrganization(org, () => showSystems(null)), trigger),
-      canMoveTo: (org) => !org || ownsOrganization(org.id),
+      canMoveTo,
       onMoveSystem: (s, org, card) => task(() => moveInMySystems(s, org?.id ?? null, card)),
       closedRowText: () => t("המערכות של הארגון הזה שייכות לבעלים שלו. כדי לראות אותן, בחרו ״כניסה לארגון״.", "This organization's systems belong to its owner. To see them, select “Open organization”."),
+      emptyRowText: (org) =>
+        org
+          ? ownsOrganization(org.id)
+            ? undefined
+            : t("לכאן אפשר לגרור רק מערכות של בעל הארגון הזה.", "Only systems of this organization's owner can be dragged here.")
+          : onlyMember()
+            ? t("גררו לכאן מערכת כדי לנתק אותה מהארגון שלה. היא תחזור לבעל הארגון ולא תופיע יותר ברשימה שלכם.", "Drag a system here to unlink it from its organization. It returns to the organization's owner and leaves your list.")
+            : undefined,
       language,
     });
   }
@@ -1257,6 +1288,31 @@ export function createManagerDashboard({
       (org) => org.id === id && (org.role === "owner" || (profile.account && !org.role)),
     );
   }
+  // What a person may do in an organization is the server's answer, checked
+  // again on every request. A server from before the role permissions of
+  // 2026-12-25 does not say who manages systems: there only the owner does.
+  const permissionsIn = (id) => profile.organizations?.find((org) => org.id === id)?.permissions;
+  function managesSystemsOf(id) {
+    return permissionsIn(id)?.manageSystems ?? ownsOrganization(id);
+  }
+  // Other owners' organizations whose systems I manage.
+  function sharedOrganizations() {
+    return (profile.organizations ?? []).filter((org) => managesSystemsOf(org.id) && !ownsOrganization(org.id));
+  }
+  // Someone with no account of their own, only roles in other people's
+  // organizations. WIFIGATE's own administrators see the customer's screens.
+  const onlyMember = () => !profile.account && profile.role !== "admin";
+  const isMySystem = (s) => Boolean(profile.account) && (s.accountId ?? profile.account.id) === profile.account.id;
+  const managesSystem = (s) => isMySystem(s) || managesSystemsOf(s.orgId);
+  // A system stays with its owner: it moves between that owner's organizations.
+  // Taken out of them, it returns to the owner.
+  function canMoveTo(org, s) {
+    return !org || (managesSystemsOf(org.id) && (!s || !org.accountId || s.accountId === org.accountId));
+  }
+  // The server refuses the QR label. A gate does not know the roles and the
+  // server never sees its commands, so the page keeps the rest to itself.
+  const administersGates = (s) => isMySystem(s) || permissionsIn(s.orgId)?.administerGates !== false;
+  const offersTab = (id) => !gateAdministrationTabs.includes(id) || administersGates(currentSystem);
   // One way to delete, from My systems and from the organization cards. The
   // server deletes only an organization with no systems and no people besides
   // its owner, so what is in the way is said before asking. It checks the
@@ -1358,7 +1414,7 @@ export function createManagerDashboard({
       ? examples.assignment(s)
       : null;
     if (!operatorAccount && !workspace && (
-      exampleOrganizationId || (scope && organizationDetail?.role === "owner" && s.orgId === scope)
+      exampleOrganizationId || (scope && managesSystemsHere() && s.orgId === scope)
     )) {
       const unlinkButton = button(t("ניתוק מהארגון", "Unlink from organization"), () =>
         unlinkSystem(s, exampleOrganizationId),
@@ -1367,16 +1423,18 @@ export function createManagerDashboard({
       unlinkButton.setAttribute("aria-label", t("ניתוק מהארגון: ", "Unlink from organization: ") + s.name);
       actions.append(unlinkButton);
     }
-    if ((profile.account || examples.isSystem(s)) && !operatorAccount)
+    if ((managesSystem(s) || examples.isSystem(s)) && !operatorAccount)
       secondary.append(
         button(t("שיוך לארגון", "Assign organization"), () => assignSystem(s)),
       );
     // The example catalogue stays available; removal belongs to real systems.
-    if ((profile.account || operatorAccount) && !examples.isSystem(s)) {
+    if ((managesSystem(s) || operatorAccount) && !examples.isSystem(s)) {
       const removeButton = button(workspace || operatorAccount ? t("ניתוק מ־Manager", "Disconnect from Manager") : t("הסרת מערכת", "Remove system"), async () => {
             if (
               !(await confirmAction(
-                workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name),
+                !operatorAccount && !isMySystem(s)
+                  ? workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר גם אצל בעל הארגון וגם אצל כל אנשי הארגון. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? It is removed for the organization's owner and for everyone in the organization. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name)
+                  : workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name),
               ))
             )
               return;
@@ -1441,9 +1499,11 @@ export function createManagerDashboard({
     }
     return actions;
   }
+  // The open organization was read just now, so its answer is newer than the profile's.
+  const managesSystemsHere = () => organizationDetail?.permissions.manageSystems ?? organizationDetail?.role === "owner";
   async function unlinkSystem(system, exampleOrganizationId = null) {
     const orgId = exampleOrganizationId || scope;
-    if (!orgId || (!exampleOrganizationId && organizationDetail?.role !== "owner")) return;
+    if (!orgId || (!exampleOrganizationId && !managesSystemsHere())) return;
     if (!exampleOrganizationId) return moveSystem(system, null, () => showSystems(orgId));
     if (!(await confirmAction(
       workspaceFormat(language, `לנתק את ${system.name} מהארגון לדוגמה? השינוי יישמר בסימולציה בלבד.`, "Unlink {0} from the example organization? This only changes the simulation.", system.name),
@@ -1459,6 +1519,8 @@ export function createManagerDashboard({
   async function moveSystem(system, orgId, refresh) {
     const from = system.orgId ?? null;
     if (orgId === from) return;
+    // Someone else's system leaves my list together with its organization.
+    const returned = !orgId && !isMySystem(system);
     const place = (id) => !id
       ? t("ללא ארגון", "No organization")
       : profile.organizations.find((org) => org.id === id)?.name ?? t("ארגון אחר", "Another organization");
@@ -1475,11 +1537,13 @@ export function createManagerDashboard({
     // makes it delete its saved Wi-Fi networks on its next check. Without an
     // organization it has no such permission, so there is nothing to lose.
     if (!(await confirmAction(
-      !orgId
-        ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
-        : from
-          ? workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name)
-          : workspaceFormat(language, `לשייך את ${system.name} לארגון? אנשי הארגון יקבלו גישה אליה לפי התפקיד שלהם.`, "Assign {0} to the organization? People in the organization get access to it according to their role.", system.name),
+      returned
+        ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תחזור לבעל הארגון ולא תופיע יותר ברשימה שלכם. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It returns to the organization's owner and leaves your list. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+        : !orgId
+          ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+          : from
+            ? workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name)
+            : workspaceFormat(language, `לשייך את ${system.name} לארגון? אנשי הארגון יקבלו גישה אליה לפי התפקיד שלהם.`, "Assign {0} to the organization? People in the organization get access to it according to their role.", system.name),
       { title: label, confirmLabel: label, danger: Boolean(from), content: route },
     ))) return;
     await ensureRecent();
@@ -1490,12 +1554,14 @@ export function createManagerDashboard({
     });
     await refresh();
     say(
-      !orgId
-        ? t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.",
-          "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the gate.")
-        : from
-          ? workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} is now in “{1}”. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name, place(orgId))
-          : workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. אם עדיין לא הוגדר לשער Wi-Fi, הגדירו אותו באפליקציה, ליד השער.`, "{0} is now in “{1}”. If the gate has no Wi-Fi yet, set it up in the app, near the gate.", system.name, place(orgId)),
+      returned
+        ? workspaceFormat(language, `המערכת ${system.name} יצאה מהארגון וחזרה לבעלים שלו. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} left the organization and returned to its owner. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name)
+        : !orgId
+          ? t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.",
+            "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the gate.")
+          : from
+            ? workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} is now in “{1}”. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name, place(orgId))
+            : workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. אם עדיין לא הוגדר לשער Wi-Fi, הגדירו אותו באפליקציה, ליד השער.`, "{0} is now in “{1}”. If the gate has no Wi-Fi yet, set it up in the app, near the gate.", system.name, place(orgId)),
       false,
       "success",
     );
@@ -1506,7 +1572,7 @@ export function createManagerDashboard({
     const epoch = generation;
     const tellIn = (row) => row.querySelector(".manager-systems-row-head").after(status);
     const reload = async () => {
-      const rows = await listAll("/systems");
+      const rows = await listMySystems();
       if (closed || epoch !== generation) throw new Error("CANCELLED");
       systems = rows.filter((s) => s.status === "active");
       const old = view.querySelectorAll(":scope > :is(.manager-systems-hint,.manager-systems-row)");
@@ -1515,8 +1581,10 @@ export function createManagerDashboard({
       for (const row of old) row.remove();
       systemsView.refreshRows();
       const moved = view.querySelector(`[data-system-id="${CSS.escape(system.id)}"]`);
+      // A system that returned to its owner is told about in the row it left.
+      const told = moved?.closest(".manager-systems-row") ?? view.querySelector(`[data-row="org-${CSS.escape(system.orgId ?? "")}"]`);
+      if (told) tellIn(told);
       if (!moved) return;
-      tellIn(moved.closest(".manager-systems-row"));
       moved.dataset.moved = "";
       moved.scrollIntoView({ block: "nearest" });
       moved.querySelector("summary")?.focus({ preventScroll: true });
@@ -1540,7 +1608,7 @@ export function createManagerDashboard({
   async function assignSystem(system) {
     const simulated = examples.isSystem(system);
     const current = (simulated ? examples.assignment(system) : system.orgId) ?? null;
-    const organizations = simulated ? examples.organizations() : (profile.organizations ?? []).filter((org) => ownsOrganization(org.id));
+    const organizations = simulated ? examples.organizations() : (profile.organizations ?? []).filter((org) => canMoveTo(org, system));
     const places = node("div", undefined, "manager-places");
     let target;
     for (const org of [...organizations, null]) {
@@ -1907,9 +1975,11 @@ export function createManagerDashboard({
       note.prepend(managerUiIcon("key"));
       head.querySelector(".manager-workspace-status").after(note);
     }
-    const qrLabel = button(t("מדבקת QR Code", "QR Code label"), () => showTab("qr"));
-    qrLabel.classList.add("manager-workspace-access-note");
-    (head.querySelector(".manager-workspace-access-note") || head.querySelector(".manager-workspace-status")).after(qrLabel);
+    if (offersTab("qr")) {
+      const qrLabel = button(t("מדבקת QR Code", "QR Code label"), () => showTab("qr"));
+      qrLabel.classList.add("manager-workspace-access-note");
+      (head.querySelector(".manager-workspace-access-note") || head.querySelector(".manager-workspace-status")).after(qrLabel);
+    }
     // Action results span the header instead of crowding the system's name.
     head.querySelector(".manager-workspace-progress").before(status);
     const workspaceTitle = createManagerSectionHeading({ title: t("סביבת ניהול", "Management workspace"), description: t("השליטה, האנשים וההגדרות של המערכת — במקום אחד.", "Control, people and system settings, together in one place."), level: "h2", className: "manager-workspace-title" });
@@ -2257,7 +2327,7 @@ export function createManagerDashboard({
       users: t("אנשים והרשאות", "People & permissions"),
       events: t("תפעול", "Operations"),
     };
-    for (const id of ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", ...technicalTabs]) {
+    for (const id of ["overview", "users", "admins", "guests", "auto", "events", "history", "settings", ...technicalTabs].filter(offersTab)) {
       const label = tabNames[id];
       if (sections[id]) list.append(node("span", sections[id], "wm-tab-group"));
       const b = button(t(...label), async () => {
@@ -2306,6 +2376,7 @@ export function createManagerDashboard({
     view.querySelector("#manager-content")?.setAttribute("aria-labelledby", `manager-tab-${currentTab}`);
   }
   async function showTab(tab, more = false) {
+    if (!offersTab(tab)) return;
     const content = view.querySelector("#manager-content");
     if (!content) return renderTab(tab, more);
     if (tab !== currentTab && !more && view.getBoundingClientRect().top < 0) {
@@ -3112,7 +3183,7 @@ export function createManagerDashboard({
     });
     // System clock: the last card of Settings, as in the app.
     renderManagerSystemClock({ root: content, language, connection: context.source, confirm: confirmAction, errorText, isCurrent: alive });
-    managerSettingsLinks({ content, tabNames, t, button, navigate: showTab });
+    managerSettingsLinks({ content, tabNames, t, button, navigate: showTab, offers: offersTab });
   }
   function renderEventActions(content) {
     const context = { source: connection, epoch: generation, panel: tabGeneration };

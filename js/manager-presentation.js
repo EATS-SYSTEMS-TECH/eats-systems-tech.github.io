@@ -52,11 +52,14 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
   counts.textContent = ["he","en"].includes(language)
     ? `${systemsLabel} · ${organizationLabel}`
     : `${t("מערכות", "Systems")}   ${numbers.format(count)}  ·  ${t("ארגונים", "Organizations")}   ${numbers.format(organizations)}`;
-  const label = t("איך מוסיפים מערכת?", "How do I add a system?");
-  const add = action(label, "add", onGuide, "manager-button primary");
-  add.append(label);
-  add.setAttribute("aria-haspopup", "dialog");
-  intro.append(heading, counts, add);
+  intro.append(heading, counts);
+  if (onGuide) {
+    const label = t("איך מוסיפים מערכת?", "How do I add a system?");
+    const add = action(label, "add", onGuide, "manager-button primary");
+    add.append(label);
+    add.setAttribute("aria-haspopup", "dialog");
+    intro.append(add);
+  }
   hero.append(intro, managerCity());
   const trail = managerBreadcrumb("Manager", heading.textContent);
   view.prepend(trail, hero);
@@ -182,17 +185,21 @@ export function addManagerMore(rail, language) {
 }
 
 export const technicalTabs = ["override", "sensor", "rf", "firmware", "system", "qr", "reset"];
+// The gate itself: who administers it, the label that lets someone become an
+// administrator, and factory reset.
+export const gateAdministrationTabs = ["admins", "qr", "reset"];
 export const tabIcons = {
   overview: "systems", users: "people", admins: "admin", guests: "account", settings: "settings",
   events: "calendar", history: "history", rf: "signal", system: "storage", override: "gate",
   sensor: "signal", firmware: "firmware", qr: "qr", reset: "refresh",
 };
 
-export function managerSettingsLinks({ content, tabNames, t, button, navigate }) {
+export function managerSettingsLinks({ content, tabNames, t, button, navigate, offers = () => true }) {
   const links = element("section", "wm-setting-links");
   const heading = element("h3", "wm-settings-heading", t("הגדרות המערכת", "System settings"));
   links.setAttribute("aria-label", heading.textContent);
   for (const key of ["settings", ...technicalTabs.slice(0, 3), "history", ...technicalTabs.slice(3)]) {
+    if (!offers(key)) continue;
     const label = key === "settings" ? t("אופן פתיחה ושעון", "Opening method and clock")
       : key === "history" ? t("שמירת היסטוריה", "Keep history") : t(...tabNames[key]);
     const entry = button(label, () => {

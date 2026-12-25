@@ -82,6 +82,10 @@ export async function renderManagerOrganization({
   const detail = await api(path);
   if (!isCurrent()) return null;
   const { organization: org, permissions, owner } = detail;
+  // The roles this person may give and take away. A server from before the
+  // role permissions of 2026-12-25 does not list them: there whoever manages
+  // people gives every role.
+  const grantable = permissions.managePeople ? permissions.grantableRoles ?? ["admin", "staff", "viewer"] : [];
   // Older API responses count staff and viewers together as users.
   const counts = {
     ...detail.counts,
@@ -484,13 +488,13 @@ export async function renderManagerOrganization({
   };
   const roleDescriptions = {
     owner: t("כל הרשאות הארגון, כולל מערכות ובעלות.", "Full organization permissions, including systems and ownership."),
-    admin: t("ניהול אנשים, מיתוג ותפעול שוטף.", "People, branding and daily operations."),
-    staff: t("צפייה באנשי הארגון ובפרטי המערכות.", "View organization members and system details."),
+    admin: t("ניהול אנשים ומערכות, שם ולוגו ותפעול שוטף.", "People, systems, name and logo, and daily operations."),
+    staff: t("ניהול אנשים ומערכות ותפעול שוטף.", "People, systems and daily operations."),
     viewer: t("צפייה בארגון, באנשים ובשערים.", "View the organization, people and gates."),
   };
   const inviteLabel = t("הזמנה לארגון", "Invite to organization");
   const invite = async (role) => {
-    if (!permissions.managePeople || !isCurrent()) return;
+    if (!(role ? grantable.includes(role) : grantable.length) || !isCurrent()) return;
     const invitationTitle = {
       admin: t("הוספת מנהל לארגון", "Add an organization admin"),
       staff: t("הוספת צוות לארגון", "Add organization staff"),
@@ -512,7 +516,7 @@ export async function renderManagerOrganization({
       select.name = "role";
       select.required = true;
       const description = node("small", roleDescriptions.viewer);
-      for (const key of ["viewer", "staff", "admin"]) select.add(new Option(roleNames[key], key));
+      for (const key of ["viewer", "staff", "admin"]) if (grantable.includes(key)) select.add(new Option(roleNames[key], key));
       select.addEventListener("change", () => {
         description.textContent = roleDescriptions[select.value];
       });
@@ -543,7 +547,7 @@ export async function renderManagerOrganization({
     });
     if (saved && isCurrent()) await onRefresh();
   };
-  if (partitioned && permissions.managePeople) {
+  if (partitioned && grantable.length) {
     const add = button(inviteLabel, () => invite(), "primary");
     add.prepend(managerUiIcon("add"));
     peopleHeader.append(add);
@@ -572,7 +576,7 @@ export async function renderManagerOrganization({
     );
     heading.append(title);
     heading.append(node("p", roleDescriptions[role], "manager-people-role-description"));
-    if (permissions.managePeople && role !== "owner") {
+    if (grantable.includes(role)) {
       const addLabel = { admin: t("הוספת מנהל", "Add admin"), staff: t("הוספת צוות", "Add staff"), viewer: t("הוספת צופה", "Add viewer") }[role];
       const addPerson = button(partitioned ? "" : addLabel, () => invite(role), "manager-people-add");
       addPerson.prepend(managerUiIcon("add"));
@@ -599,7 +603,7 @@ export async function renderManagerOrganization({
       rows.unshift({ ...owner, isOwner: true });
     if (!rows.length) {
       const empty = node("div", undefined, "manager-people-role-empty");
-      empty.append(managerUiIcon(role === "staff" ? "people" : role), node("strong", t("עדיין אין אנשים בתפקיד הזה", "No people in this role yet")), node("p", permissions.managePeople ? t("כשתזמינו אנשים והם יאשרו, הם יופיעו כאן.", "Invite someone to this role. They will appear here after accepting.") : t("אנשים שיצטרפו בתפקיד הזה יופיעו כאן.", "People who join in this role will appear here.")));
+      empty.append(managerUiIcon(role === "staff" ? "people" : role), node("strong", t("עדיין אין אנשים בתפקיד הזה", "No people in this role yet")), node("p", grantable.includes(role) ? t("כשתזמינו אנשים והם יאשרו, הם יופיעו כאן.", "Invite someone to this role. They will appear here after accepting.") : t("אנשים שיצטרפו בתפקיד הזה יופיעו כאן.", "People who join in this role will appear here.")));
       if (partitioned) empty.prepend(node("span", label, "manager-empty-role"));
       column.append(empty);
     }
@@ -633,7 +637,7 @@ export async function renderManagerOrganization({
       row.append(avatar, text);
       if (person.uid === user.uid) text.append(node("span", t("אתם", "You"), "manager-people-you"));
       if (
-        permissions.managePeople &&
+        grantable.includes(role) &&
         !person.isOwner &&
         person.uid !== user.uid
       ) {
@@ -747,6 +751,7 @@ export async function renderManagerOrganization({
         ),
       );
     for (const inv of invitations) {
+      const invitedRole = sharedOrganizationRole(inv.role) ?? "admin";
       const row = node("div", undefined, "manager-organization-person");
       const email = node("strong", inv.email);
       email.dir = "ltr";
@@ -755,8 +760,10 @@ export async function renderManagerOrganization({
         email,
         node(
           "span",
-          roleNames[sharedOrganizationRole(inv.role) ?? "admin"],
+          roleNames[invitedRole],
         ),
+      );
+      if (grantable.includes(invitedRole)) row.append(
         button(t("ביטול הזמנה", "Cancel invitation"), async () => {
           if (
             !(await dialogs.confirm(

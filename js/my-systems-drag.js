@@ -15,8 +15,8 @@ const still = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("a11y-reduced-motion");
 
-// `rows` lists {section, accepts, ...} from top to bottom, `systemOf(card)`
-// returns the system of a card that may move, or undefined.
+// `rows` lists {section, accepts(system), ...} from top to bottom,
+// `systemOf(card)` returns the system of a card that may move, or undefined.
 export function enableSystemDrag({ rows, systemOf, onDrop }) {
   let press; // The pointer is down on a card that does not move yet.
   let drag; // A copy of the card follows the pointer.
@@ -30,10 +30,10 @@ export function enableSystemDrag({ rows, systemOf, onDrop }) {
 
   function follow() {
     const row = rowAt(drag.x, drag.y);
-    drag.over = row?.accepts && row !== drag.from ? row : undefined;
+    drag.over = row && row !== drag.from && row.accepts(drag.system) ? row : undefined;
     for (const each of rows)
       each.section.dataset.drop =
-        each === drag.over ? "over" : each === drag.from ? "from" : each.accepts ? "open" : "closed";
+        each === drag.over ? "over" : each === drag.from ? "from" : each.accepts(drag.system) ? "open" : "closed";
     drag.copy.style.transform = `translate(${drag.x - drag.dx}px,${drag.y - drag.dy}px)`;
   }
 

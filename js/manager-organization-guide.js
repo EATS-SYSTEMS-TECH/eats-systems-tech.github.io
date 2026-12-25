@@ -60,8 +60,8 @@ export function createManagerOrganizationGuide(language = "en") {
       "roles",
       t("תפקידים ברורים", "Clear responsibilities"),
       t(
-        "מנהלי הארגון יכולים להוסיף ולהסיר מנהלים ומשתמשים. אנשי הצוות יכולים לצפות בחברי הארגון ובפרטי המערכות, ללא ניהול אנשי הארגון.",
-        "Organization admins can add or remove admins and users. Staff can view members and system details without managing organization members.",
+        "בעל הארגון, המנהלים והצוות מפעילים את השערים ומנהלים אנשים ומערכות. את שם הארגון והלוגו משנים רק הבעלים והמנהלים, וצופים רואים בלי לשנות דבר.",
+        "The owner, admins and staff operate the gates and manage people and systems. Only the owner and admins change the name and logo, and viewers look without changing anything.",
       ),
     ],
   ]) {

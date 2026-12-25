@@ -31,8 +31,10 @@ const defaultSearchText = (system) =>
 //
 // `onMoveSystem(system, org, card)` starts moving a system whose card was
 // dropped on another row (optional): `org` is that row's organization, or null
-// for the row without one. Only rows that `canMoveTo(org)` allows take a card;
-// `closedRowText(org)` says why an empty row does not.
+// for the row without one. A row takes a card only if `canMoveTo(org, system)`
+// allows it; without a system it answers for the row in general, and
+// `closedRowText(org)` says why an empty row takes none. `emptyRowText(org)`
+// replaces the text of an empty row that does take cards (optional).
 export function createMySystemsRows({
   systems,
   organizations = [],
@@ -44,6 +46,7 @@ export function createMySystemsRows({
   onMoveSystem,
   canMoveTo = () => true,
   closedRowText = () => undefined,
+  emptyRowText = () => undefined,
   searchText = defaultSearchText,
   language = "en",
 }) {
@@ -62,8 +65,8 @@ export function createMySystemsRows({
   const rtl = () => getComputedStyle(document.documentElement).direction === "rtl";
   // Search text per card, kept off the card so its markup stays the product's own.
   const cardText = new WeakMap();
-  // The rows that take a dropped card, and the systems whose card may be dragged.
-  const takes = new Set(onMoveSystem ? [null, ...organizations].filter(canMoveTo).map((org) => org?.id ?? null) : []);
+  // Whether a row takes a dropped card, and the systems whose card may be dragged.
+  const takes = (org, system) => Boolean(onMoveSystem) && canMoveTo(org, system);
   const dragged = new WeakMap();
 
   // Previous and next buttons, always shown; disabled while there is nothing
@@ -126,7 +129,8 @@ export function createMySystemsRows({
     for (const system of rowSystems) {
       const card = renderCard(system);
       cardText.set(card, lower(searchText(system)));
-      if ([...takes].some((id) => id !== (organizationOf(system) ?? null))) {
+      const from = organizationOf(system) ?? null;
+      if ([null, ...organizations].some((place) => (place?.id ?? null) !== from && takes(place, system))) {
         dragged.set(card, system);
         card.dataset.draggable = "";
         const grip = node("span", undefined, "manager-system-grip");
@@ -138,9 +142,10 @@ export function createMySystemsRows({
     // The empty place in the row: a row without systems, or no search match.
     // The row for an organization outside the list always holds a system.
     const emptyText = unlinked
-      ? systems.length
-        ? t("כל המערכות שלכם משויכות לארגון.", "Every system of yours is in an organization.")
-        : t("עדיין אין לכם מערכות.", "You have no systems yet.")
+      ? emptyRowText(null) ??
+        (systems.length
+          ? t("כל המערכות שלכם משויכות לארגון.", "Every system of yours is in an organization.")
+          : t("עדיין אין לכם מערכות.", "You have no systems yet."))
       : !org
         ? undefined
         : !onMoveSystem
@@ -148,13 +153,14 @@ export function createMySystemsRows({
               "שייכו מערכת לארגון הזה מתפריט הפעולות שלה, בשורה ״ללא ארגון״.",
               "Assign a system to this organization from its actions menu in the “No organization” row.",
             )
-          : takes.has(org.id)
-            ? t("גררו לכאן מערכת כדי לשייך אותה לארגון הזה.", "Drag a system here to assign it to this organization.")
+          : takes(org)
+            ? emptyRowText(org) ??
+              t("גררו לכאן מערכת כדי לשייך אותה לארגון הזה.", "Drag a system here to assign it to this organization.")
             : closedRowText(org);
     const placeholder = node("p", emptyText, "manager-systems-row-empty");
     placeholder.hidden = rowSystems.length > 0;
     // Nobody can say here how many systems its owner has in this organization.
-    counter.hidden = !rowSystems.length && Boolean(org && onMoveSystem && !takes.has(org.id));
+    counter.hidden = !rowSystems.length && Boolean(org && onMoveSystem && !takes(org));
     track.append(placeholder);
 
     const { nav, update } = scroller(track, title);
@@ -214,7 +220,7 @@ export function createMySystemsRows({
 
   const places = organizations.map((org) => ({
     org,
-    accepts: takes.has(org.id),
+    accepts: (system) => takes(org, system),
     section: row(
       "org-" + org.id,
       org.name,
@@ -228,12 +234,12 @@ export function createMySystemsRows({
   });
   if (elsewhere.length)
     places.push({
-      accepts: false,
+      accepts: () => false,
       section: row("other", t("ארגון אחר", "Another organization"), elsewhere),
     });
   places.push({
     org: null,
-    accepts: takes.has(null),
+    accepts: (system) => takes(null, system),
     section: row(
       "none",
       t("ללא ארגון", "No organization"),
