@@ -70,8 +70,12 @@ test("Every Manager locale renders the systems catalogue and connected overview 
       const systems = [sample, "Main entrance"].map((name, index) => ({ ...system, name, id: "fixture-" + index, status: "active", example: false }));
       const dashboard = createManagerDashboard({
         root: document.querySelector("#manager-root"), language, Connection, user: { uid: "fixture" },
-        api: async path => path === "/me" ? { role: "user", account: { id: "fixture" }, organizations: [] }
-          : { items: path.startsWith("/systems?") ? systems : [], nextCursor: null },
+        api: async path => {
+          const id = /^\/organizations\/(\w+)$/.exec(path)?.[1], used = Number(id === "used");
+          if (path === "/me") return { role: "user", account: { id: "fixture" }, organizations: ["free", "used"].map(id => ({ id, name: sample, role: "owner" })) };
+          if (id) return { organization: { id, name: sample, version: 1 }, counts: { administrators: 1, users: used * 3, systems: used * 2 } };
+          return { items: path.startsWith("/systems?") ? systems : [], nextCursor: null };
+        },
       });
       await dashboard.ready;
       window.fixtureDashboard = dashboard;
@@ -87,6 +91,20 @@ test("Every Manager locale renders the systems catalogue and connected overview 
       }
     };
     await check("catalogue");
+    // Deleting an organization: the explanation for one in use, the
+    // confirmation for a free one. A name is shown exactly as it was typed.
+    for (const id of ["used", "free"]) {
+      await page.locator(`[data-row="org-${id}"] .manager-systems-row-delete`).click();
+      const dialog = page.locator("dialog[open]");
+      await dialog.waitFor();
+      await check(`delete dialog (${id})`);
+      const shown = await dialog.evaluate(box => ({ text: box.innerText, items: box.querySelectorAll("li").length, cut: box.scrollWidth > box.clientWidth + 1 }));
+      assert.ok(shown.text.includes("West $& {0} 1") && !/\{\d\}/.test(shown.text.replaceAll("West $& {0} 1", "")), `${lang} ${shown.text}`);
+      assert.deepEqual([shown.items, shown.cut], [id === "used" ? 2 : 0, false], lang);
+      if (lang !== "en") assert.equal(/cannot be|besides the owner|Organization systems|Delete organization/.test(shown.text), false, `${lang} is not translated: ${shown.text}`);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached" });
+    }
     await page.locator(".wm-search input").fill("West");
     assert.equal(await page.locator(".manager-systems-row .manager-system:visible").count(), 1, lang);
     await page.locator(".wm-modes button").last().click();

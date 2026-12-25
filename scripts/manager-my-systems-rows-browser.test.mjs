@@ -115,6 +115,8 @@ test("the No organization row is shown with no unassigned systems", async t => {
       const { createMySystemsRows } = await import("/js/my-systems-rows.js");
       const card = system => Object.assign(document.createElement("article"), { className: "manager-card manager-system", textContent: system.name });
       document.querySelector("#root").append(...createMySystemsRows({ systems: [{ id: "a", name: "19560", org: "o1" }], organizations: [{ id: "o1", name: "WIFIGATE TEST" }, { id: "o2", name: "WIFIGATE QA 2026-11-18" }], organizationOf: s => s.org ?? null, renderCard: card, language: "he" }));
+      // Deleting an organization is offered only by a screen that asks for it.
+      if (document.querySelector(".manager-systems-row-delete")) throw new Error("Unexpected delete action");
       return [...document.querySelectorAll(".manager-systems-row")].map(row => [row.dataset.row, row.querySelector("h4").textContent, row.querySelector(".manager-systems-row-title p").textContent, row.querySelectorAll(".manager-system").length, row.querySelector(".manager-systems-row-empty:not([hidden])")?.textContent ?? null]);
     });
     assert.deepEqual(result, [

@@ -111,7 +111,7 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
     }, "wm-local-toggle");
     show.setAttribute("aria-expanded", "false");
     if (!filter.disabled) tools.prepend(show);
-    tools.querySelector(".manager-button")?.append(managerUiIcon("arrow"));
+    tools.querySelector(".manager-systems-row-open")?.append(managerUiIcon("arrow"));
   }
 }
 

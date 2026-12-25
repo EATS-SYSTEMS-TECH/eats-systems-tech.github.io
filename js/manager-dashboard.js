@@ -299,8 +299,8 @@ export function createManagerDashboard({
       INVALID_ACCESS_WINDOW: t("טווח הזמן אינו תקין: הגישה צריכה להסתיים בעתיד ולהימשך עד 31 יום.", "The time window is invalid: access must end in the future and last at most 31 days."),
       STORAGE_RECOVERY_REQUIRED: t("ההיסטוריה מושהית כדי לשמור על נתוני התאוששות קיימים. נדרש שחזור מאומת לפני המשך הקריאה.", "History is paused to preserve existing recovery data. Verified recovery is required before reading can resume."),
       ORGANIZATION_HAS_SYSTEMS: t(
-        "יש להסיר את שיוך המערכות לפני הסרת הארגון.",
-        "Unassign linked systems before removing the organization.",
+        "יש לנתק את המערכות מהארגון לפני המחיקה.",
+        "Unlink the systems from the organization before deleting it.",
       ),
       SYSTEM_REFERENCED: t(
         "השער מופיע גם במערכות אחרות. יש להסיר את הייצוגים הנוספים לפני שינוי השיוך שלו.",
@@ -311,8 +311,8 @@ export function createManagerDashboard({
         "This system has a shared organization claim that prevents unlinking. Release the shared claim before trying again.",
       ),
       ORGANIZATION_HAS_MEMBERS: t(
-        "יש לבטל את מינויי מנהלי הארגון לפני הסרתו.",
-        "Revoke organization administrator appointments before removing the organization.",
+        "יש להסיר את האנשים מהארגון לפני המחיקה.",
+        "Remove the people in the organization before deleting it.",
       ),
       SELF_CHANGE_FORBIDDEN: t(
         "לא ניתן לבטל את הרשאת המנהל של עצמכם.",
@@ -856,9 +856,6 @@ export function createManagerDashboard({
       }
     });
   }
-  function orgPath(id) {
-    return `${profile.role === "admin" ? "/admin" : ""}/organizations/${encodeURIComponent(id)}`;
-  }
   async function pagedView(path, container, render, { onEmpty, onPage, loadPage = api } = {}) {
     const epoch = generation;
     let next = null;
@@ -1235,8 +1232,71 @@ export function createManagerDashboard({
         organizationIdentities.set(org.id, org);
         return showSystems(org.id);
       },
+      canDeleteOrganization: (org) => ownsOrganization(org.id),
+      onDeleteOrganization: (org, trigger) =>
+        task(() => deleteOrganization(org, () => showSystems(null)), trigger),
       language,
     });
+  }
+  function ownsOrganization(id) {
+    return (profile.organizations ?? []).some(
+      (org) => org.id === id && (org.role === "owner" || (profile.account && !org.role)),
+    );
+  }
+  // One way to delete, from My systems and from the organization cards. The
+  // server deletes only an organization with no systems and no people besides
+  // its owner, so what is in the way is said before asking. It checks the
+  // person and the organization again.
+  async function deleteOrganization(org, refresh, operatorAccount = null) {
+    const path = `${operatorAccount ? "/admin" : ""}/organizations/${encodeURIComponent(org.id)}`;
+    let name = org.name, missing;
+    try {
+      const { organization, counts } = await api(path);
+      name = organization.name;
+      const people = counts.administrators - 1 + counts.users;
+      if (counts.systems || people) {
+        await explainOrganizationInUse(organization, counts.systems, people, operatorAccount);
+        return;
+      }
+      if (!(await dialogs.confirm(
+        [
+          t("הארגון, הלוגו שלו וסביבת העבודה שלו יוסרו מ־Manager. הזמנות פתוחות לארגון יפסיקו לפעול.", "The organization, its logo and its workspace will be removed from Manager. Open invitations to it will stop working."),
+          t("שום מערכת לא נמחקת, וההיסטוריה של הארגון נשמרת ב־WIFIGATE.", "No system is deleted, and WIFIGATE keeps the organization's history."),
+          t("אי אפשר לבטל את המחיקה.", "This cannot be undone."),
+        ].join("\n"),
+        {
+          danger: true,
+          title: workspaceFormat(language, `למחוק את הארגון ״${name}״?`, "Delete the organization “{0}”?", name),
+          confirmLabel: t("מחיקת ארגון", "Delete organization"),
+        },
+      ))) return;
+      await ensureRecent();
+      await api(path + "/archive", "POST", { name, expectedVersion: organization.version });
+    } catch (error) {
+      // Gone already, for example in another tab: only this list is old.
+      if (error.status !== 404) throw error;
+      missing = error;
+    }
+    await refreshProfile();
+    if (missing && ownsOrganization(org.id)) throw missing;
+    await refresh();
+    say(workspaceFormat(language, `הארגון ״${name}״ נמחק.`, "The organization “{0}” was deleted.", name), false, "success");
+  }
+  async function explainOrganizationInUse(organization, linkedSystems, people, operatorAccount) {
+    const reasons = node("ul", undefined, "manager-organization-in-use");
+    if (linkedSystems)
+      reasons.append(node("li", workspaceFormat(language, `מערכות בארגון: ${linkedSystems}. אפשר לנתק אותן במסך ״מערכות הארגון״. הניתוק לא מוחק אותן.`, "Systems in the organization: {0}. Unlink them in “{1}”; this does not delete them.", linkedSystems, t("מערכות הארגון", "Organization systems"))));
+    if (people)
+      reasons.append(node("li", workspaceFormat(language, `אנשים מלבד הבעלים: ${people}. אפשר להסיר אותם במסך ״אנשי הארגון״.`, "People besides the owner: {0}. Remove them in “{1}”.", people, t("אנשי הארגון", "Organization people"))));
+    if (await dialogs.confirm(
+      t("אפשר למחוק רק ארגון שאין בו מערכות, ושאין בו אנשים מלבד הבעלים.", "Only an organization with no systems, and no people besides its owner, can be deleted."),
+      {
+        title: workspaceFormat(language, `עדיין אי אפשר למחוק את ״${organization.name}״`, "“{0}” cannot be deleted yet", organization.name),
+        content: reasons,
+        confirmLabel: t("כניסה לארגון", "Open organization"),
+        dismissLabel: t("סגירה", "Close"),
+      },
+    )) await showSystems(organization.id, operatorAccount, linkedSystems ? "systems" : "people");
   }
   function accessNoteButton(s) {
     return button(t("פרטי גישה", "Access Note"), () =>
@@ -1476,44 +1536,19 @@ export function createManagerDashboard({
       (org) => {
         if (!operator) organizationIdentities.set(org.id, org);
         const actions = node("div", undefined, "manager-org-actions");
+        const operatorAccount = operator
+          ? { id: org.owner?.id, email: org.name, orgId: org.id }
+          : null;
         actions.append(
           button(t("כניסה לארגון", "Open organization"), () =>
-            showSystems(
-              org.id,
-              operator
-                ? { id: org.owner?.id, email: org.name, orgId: org.id }
-                : null,
-            ),
+            showSystems(org.id, operatorAccount),
           ),
         );
-        const owns = profile.organizations.some(
-          (o) =>
-            o.id === org.id &&
-            (o.role === "owner" || (profile.account && !o.role)),
-        );
-        if (operator || owns)
+        if (operator || ownsOrganization(org.id))
           actions.append(
-            button(t("הסרת ארגון", "Remove organization"), async () => {
-              if (
-                !(await confirmAction(
-                  workspaceFormat(language,
-                    'להסיר את הארגון "' +
-                      org.name +
-                      '" מ־Manager? יש לבטל תחילה את שיוכי המערכות ואת מינויי המנהלים. ההיסטוריה נשמרת.',
-                    'Remove organization "{0}" from Manager? Unassign systems and revoke administrator appointments first. History is retained.',
-                    org.name,
-                  ),
-                ))
-              )
-                return;
-              await ensureRecent();
-              await api(orgPath(org.id) + "/archive", "POST", {
-                name: org.name,
-                expectedVersion: org.version,
-              });
-              await refreshProfile();
-              await showOrganizations(personal);
-            }),
+            button(t("מחיקת ארגון", "Delete organization"), () =>
+              deleteOrganization(org, () => showOrganizations(personal), operatorAccount),
+            ),
           );
         return createManagerOrganizationCard({
           organization: { ...org, role: profile.organizations.find(o => o.id === org.id)?.role ?? org.role },

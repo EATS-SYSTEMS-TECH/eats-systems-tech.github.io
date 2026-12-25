@@ -81,6 +81,14 @@ body[data-product="manager"] #manager-root {
     .manager-systems-row-tools { width: auto; flex-wrap: nowrap; }
     .manager-systems-row-tools :is(button,button.manager-button:not(.manager-nav button)) { width: auto; flex: none; background: transparent; display: inline-flex; align-items: center; border: 0; color: var(--wm-blue); min-height: 34px; min-width: 32px; padding: 4px; font-size: 13px; box-shadow: none; }
     .manager-systems-row-tools svg { width: 16px; height: 16px; }
+    .manager-systems-row-tools button.manager-button.manager-systems-row-delete:not(.manager-nav button) {
+      gap: 5px;
+      padding-inline: 8px;
+      margin-inline-end: 8px;
+      color: #b42318;
+      border-radius: 9px;
+      &:hover:not(:disabled) { background: #fff0f1; }
+    }
     .manager-systems-row-nav:has(button:disabled + button:disabled) { display: none; }
     .manager-systems-row-empty { margin: 0; padding: 16px; text-align: start; background: #ffffffb3; border: 1px dashed #cfdff5; border-radius: 14px; color: var(--wm-muted); grid-column: 1/-1; }
   }
@@ -184,7 +192,15 @@ body[data-product="manager"] #manager-root {
     .manager-view .manager-systems-row .manager-systems-row-head { gap: 4px; }
     .manager-view .manager-systems-row .wm-row-art { width: 46px; height: 44px; }
     .manager-view .manager-systems-row .manager-systems-row-title { flex: 1 1 104px; }
-    .manager-view .manager-systems-row .manager-systems-row-tools { flex: 0 1 auto; max-width: 54%; }
-    .manager-view .manager-systems-row .manager-systems-row-tools .manager-button { min-width: 0; flex-shrink: 1; width: auto; }
+    /* Tools that do not fit beside the name move to a line of their own. */
+    .manager-view .manager-systems-row .manager-systems-row-tools { flex: 0 1 auto; margin-inline-start: auto; }
+    .manager-view .manager-systems-row .manager-systems-row-tools button.manager-button.manager-systems-row-delete:not(.manager-nav button) {
+      flex: none;
+      justify-content: center;
+      min-width: 34px;
+      margin-inline-end: 0;
+      padding: 4px;
+      span { display: none; }
+    }
   }
 }

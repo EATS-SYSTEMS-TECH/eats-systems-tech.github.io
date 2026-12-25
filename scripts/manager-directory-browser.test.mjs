@@ -137,6 +137,7 @@ test("Manager identity, platform overview and organization columns support scope
                 nextCursor: null,
               };
             if (/^\/(admin\/)?organizations\/org-a$/.test(path)) return {organization:{id:'org-a',name:'Harbor Hotel',version:1,logoDataUrl:null},owner:{uid:'owner',email:'owner@example.test'},counts:{administrators:1+organizations[0].administrators.length,users:0,systems:3},permissions:{managePeople:true,manageLogo:true,openWorkspace:!path.startsWith('/admin')}};
+            if (path === "/admin/organizations/org-b") return {organization:{id:'org-b',name:'Garden Office',version:1,logoDataUrl:null},owner:{uid:'second',email:'second@example.test'},counts:{administrators:1,users:0,systems:0},permissions:{}};
             if (path.includes('/invitations?')) return {items:[],nextCursor:null};
             if (path.endsWith("/members?limit=100"))
               return {
@@ -336,10 +337,10 @@ test("Manager identity, platform overview and organization columns support scope
         await page
           .locator('[data-organization="org-b"]')
           .getByRole("button", {
-            name: he ? "הסרת ארגון" : "Remove organization",
+            name: he ? "מחיקת ארגון" : "Delete organization",
           })
           .click();
-        await page.getByRole("dialog").getByRole("button", { name: he ? "אישור" : "Confirm", exact: true }).click();
+        await page.getByRole("dialog").getByRole("button", { name: he ? "מחיקת ארגון" : "Delete organization", exact: true }).click();
         await page
           .locator('[data-organization="org-b"]')
           .waitFor({ state: "detached" });
@@ -418,7 +419,7 @@ test("Manager identity, platform overview and organization columns support scope
         assert.equal(
           await page
             .getByRole("button", {
-              name: he ? "הסרת ארגון" : "Remove organization",
+              name: he ? "מחיקת ארגון" : "Delete organization",
               exact: true,
             })
             .count(),

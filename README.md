@@ -171,6 +171,17 @@ system count. Mutations use server authorization, recent authentication and
 confirmation for revocation/archive; archived organizations retain history and
 other product entitlements. The directory uses bounded pages.
 
+**Delete organization** is on each organization the person owns: in its row in
+My systems, on its card in My organizations and, for operators, in the
+organization directory. An organization admin, staff member or viewer does not
+see it, and the No organization row never has it. The page first reads the
+organization's current name, version and counts. While it holds systems, or
+people besides its owner, a dialog says what to unlink or remove and opens that
+screen; otherwise a dialog names the organization, says what goes and that it
+cannot be undone. `POST /api/v1/manager/organizations/:orgId/archive` decides
+again. Host shows the same rows without this action: a Host organization's owner
+may not delete it. Tests: `scripts/manager-delete-organization-browser.test.mjs`.
+
 ### Manager deployment configuration
 
 All authenticated website API requests now attach App Check through the shared

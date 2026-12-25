@@ -1,5 +1,6 @@
 import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 
 const node = (tag, text, cls) => {
   const el = document.createElement(tag);
@@ -23,13 +24,17 @@ const defaultSearchText = (system) =>
 // `organizationOf(system)` returns the linked organization ID or null,
 // `renderCard(system)` the product's own card, `onOpenOrganization(org)`
 // opens that organization (optional) and `searchText(system)` the text the
-// row's search matches (optional).
+// row's search matches (optional). `onDeleteOrganization(org, button)` starts
+// deleting an organization (optional). Only organizations that
+// `canDeleteOrganization(org)` allows offer it; the other rows never do.
 export function createMySystemsRows({
   systems,
   organizations = [],
   organizationOf,
   renderCard,
   onOpenOrganization,
+  onDeleteOrganization,
+  canDeleteOrganization = () => false,
   searchText = defaultSearchText,
   language = "en",
 }) {
@@ -129,8 +134,20 @@ export function createMySystemsRows({
     const { nav, update } = scroller(track, title);
     const tools = node("div", undefined, "manager-systems-row-tools");
     tools.append(nav);
+    if (org && onDeleteOrganization && canDeleteOrganization(org)) {
+      const name = t("מחיקת ארגון", "Delete organization");
+      const remove = node("button", undefined, "manager-button manager-systems-row-delete");
+      remove.type = "button";
+      remove.title = name;
+      // Phones show the icon only, so the name also says which organization.
+      remove.setAttribute("aria-label", `${name}: ${title}`);
+      remove.setAttribute("aria-haspopup", "dialog");
+      remove.append(managerUiIcon("remove"), node("span", name));
+      remove.addEventListener("click", () => onDeleteOrganization(org, remove));
+      tools.append(remove);
+    }
     if (org && onOpenOrganization) {
-      const open = node("button", t("כניסה לארגון", "Open organization"), "manager-button");
+      const open = node("button", t("כניסה לארגון", "Open organization"), "manager-button manager-systems-row-open");
       open.type = "button";
       open.addEventListener("click", () => onOpenOrganization(org));
       tools.append(open);

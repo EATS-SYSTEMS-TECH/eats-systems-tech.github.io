@@ -2024,6 +2024,8 @@ dialog.manager-guide-image-dialog:not([open]) { display:none; }
 .manager-systems-row-title p { margin:2px 0 0; font-size:13px; }
 .manager-systems-row-tools { margin-inline-start:auto; display:flex; align-items:center; gap:8px; flex:none; }
 .manager-systems-row-nav { display:flex; gap:6px; }
+.platform-page .manager-systems-row button.manager-systems-row-delete { display:inline-flex; align-items:center; justify-content:center; gap:6px; color:#b42318; }
+.manager-systems-row-delete svg { flex:none; width:16px; height:16px; }
 .platform-page .manager-systems-row button.manager-systems-row-step { width:34px; height:34px; min-height:34px; min-width:0; padding:0; border:1px solid #d6dee8; border-radius:10px; background:#fff; color:#0f172a; font-size:20px; font-weight:500; line-height:1; box-shadow:none; cursor:pointer; }
 .platform-page .manager-systems-row button.manager-systems-row-step:hover:not(:disabled) { background:#f1f5f9; color:#0f172a; }
 .platform-page .manager-systems-row button.manager-systems-row-step:disabled { opacity:.35; background:#fff; color:#0f172a; cursor:default; }
@@ -2039,6 +2041,8 @@ dialog.manager-guide-image-dialog:not([open]) { display:none; }
   .manager-systems-row-head { flex-wrap:wrap; }
   .manager-systems-row-tools { margin-inline-start:0; width:100%; }
   .manager-systems-row-tools > .manager-button { flex:1; }
+  .manager-systems-row-tools > .manager-systems-row-delete { flex:none; }
+  .manager-systems-row-delete span { display:none; }
   .manager-systems-row-search input { width:100%; }
 }
 
