@@ -270,7 +270,7 @@ export function createManagerDashboard({
       FIRMWARE_SOURCE_UNAVAILABLE:t("שירות העדכונים אינו זמין כרגע. נסו שוב בהמשך.","The update service is unavailable. Try again later."),
       FIRMWARE_RELEASE_INVALID:t("לא ניתן לאמת את חבילת העדכון. לא יבוצע שינוי בבקר.","The update package could not be validated. The controller will not be changed."),
       FIRMWARE_RELEASE_CHANGED:t("גרסת העדכון השתנתה. בדקו שוב לפני העדכון.","The update release changed. Check again before updating."),
-      TOTP_REQUIRED:t("יש להשלים אימות באמצעות אפליקציית המאמת לפני הפעולה.","Complete authenticator verification before this action."),
+      TOTP_REQUIRED:t("יש להשלים אימות באמצעות אפליקציית האימות לפני הפעולה.","Complete authenticator verification before this action."),
       RECENT_REAUTH_REQUIRED:t("נדרש אימות חשבון חדש לפני הפעולה. נסו שוב והשלימו את האימות.","A new account verification is required. Try again and complete verification."),
       DUPLICATE_USER_PHONE:t("כבר קיים משתמש עם מספר הטלפון הזה. כדי לשנות את פרטיו, בחרו ״עריכה״ ליד שמו ברשימה. לא נשמר דבר.","A user with this phone number already exists. To change their details, choose Edit next to their name. Nothing was saved."),
       DUPLICATE_ADMIN_PHONE:t("כבר קיים מנהל עם מספר הטלפון הזה. כדי לשנות את פרטיו, בחרו ״עריכה״ ליד שמו ברשימה. לא נשמר דבר.","An administrator with this phone number already exists. To change their details, choose Edit next to their name. Nothing was saved."),
@@ -283,9 +283,9 @@ export function createManagerDashboard({
       FOTA_REBOOT_NOT_VERIFIED:t("לא אומתה הגרסה החדשה לאחר האתחול. התחברו שוב ובדקו את גרסת המערכת לפני ניסיון נוסף.","The new version was not verified after restart. Reconnect and check the installed version before retrying."),
       // History may use internal LittleFS on BETA boards or SD on newer hardware.
       STORAGE_IO: /^ADMIN_IMPORT_(BEGIN|VALIDATE|STATUS)$/.test(error.command ?? "")
-        ? t("המערכת לא הצליחה להכין ולאמת את היבוא. הרשומות הקיימות לא הוחלפו. בדקו את לשונית האחסון ונסו שוב.", "The system could not prepare and validate the import. Existing records were not replaced. Check the Storage tab and retry.")
+        ? t("המערכת לא הצליחה להכין ולאמת את הייבוא. הרשומות הקיימות לא הוחלפו. בדקו את לשונית האחסון ונסו שוב.", "The system could not prepare and validate the import. Existing records were not replaced. Check the Storage tab and retry.")
         : error.command === "ADMIN_IMPORT_COMMIT"
-        ? t("לא התקבל אישור שהיבוא נשמר. התחברו שוב ובדקו את הרשומות לפני ניסיון נוסף.", "Import completion was not confirmed. Reconnect and check the records before retrying.")
+        ? t("לא התקבל אישור שהייבוא נשמר. התחברו שוב ובדקו את הרשומות לפני ניסיון נוסף.", "Import completion was not confirmed. Reconnect and check the records before retrying.")
         : ["history", "guests"].includes(currentTab)
         ? t("לא ניתן לקרוא כעת את אחסון ההיסטוריה במערכת. בדקו את המצב בלשונית אחסון ופתחו שוב את ההיסטוריה.", "The system's history storage is unavailable. Check the Storage tab, then reopen History to retry.")
         : /^ADMIN_LIST_(USERS|ADMINS)$/.test(error.command ?? "")
@@ -296,7 +296,7 @@ export function createManagerDashboard({
       STORAGE_FULL: t("הרשימה בשער מלאה. מחקו רשומה קיימת לפני הוספת רשומה חדשה.", "The gate's list is full. Delete an existing record before adding a new one."),
       INVALID_ARGUMENT: t("השער דחה את הפרטים שנשלחו. בדקו את השדות ונסו שוב.", "The gate rejected the submitted details. Check the fields and try again."),
       GUEST_PASS_ISSUER_MISMATCH: t("הקישור לא נחתם בשם המנהל שעליו נשענת הרשאת הניהול. חברו את המערכת מחדש ל־Manager מהאפליקציה ונסו שוב.", "The pass was not signed as the administrator behind management access. Reconnect the system to Manager from the app and try again."),
-      INVALID_ACCESS_WINDOW: t("טווח הזמן אינו תקין: הגישה צריכה להסתיים בעתיד ולהימשך עד 31 ימים.", "The time window is invalid: access must end in the future and last at most 31 days."),
+      INVALID_ACCESS_WINDOW: t("טווח הזמן אינו תקין: הגישה צריכה להסתיים בעתיד ולהימשך עד 31 יום.", "The time window is invalid: access must end in the future and last at most 31 days."),
       STORAGE_RECOVERY_REQUIRED: t("ההיסטוריה מושהית כדי לשמור על נתוני התאוששות קיימים. נדרש שחזור מאומת לפני המשך הקריאה.", "History is paused to preserve existing recovery data. Verified recovery is required before reading can resume."),
       ORGANIZATION_HAS_SYSTEMS: t(
         "יש להסיר את שיוך המערכות לפני הסרת הארגון.",
@@ -899,7 +899,7 @@ export function createManagerDashboard({
     const help = node(
       "p",
       t(
-        "תמונת מצב של מנהלי פלטפורמה, לקוחות וארגונים פעילים ב־Manager.",
+        "תמונת מצב של מייסדים, לקוחות וארגונים פעילים ב־Manager.",
         "Active platform administrators, customers and organizations in Manager.",
       ),
       "manager-count-help",
@@ -1030,10 +1030,10 @@ export function createManagerDashboard({
     if (closed || epoch !== generation) return;
     if (role === "admin") {
       const create = button(
-        t("הוספת Manager admin", "Add Manager admin"),
+        t("הוספת מייסד", "Add Manager admin"),
         async () => {
           const created = await dialogs.form({
-            title: t("הוספת Manager admin", "Add Manager admin"),
+            title: t("הוספת מייסד", "Add Manager admin"),
             message: t(
               "הזינו כתובת אימייל מאומתת של החשבון שיקבל הרשאת ניהול ב־WIFIGATE Manager.",
               "Enter the verified email address of the account receiving administrator access to WIFIGATE Manager.",
@@ -1045,7 +1045,7 @@ export function createManagerDashboard({
                 "email",
               ],
             ],
-            submitLabel: t("הוספת Manager admin", "Add Manager admin"),
+            submitLabel: t("הוספת מייסד", "Add Manager admin"),
             errorText,
             onSubmit: async (values) => {
               await ensureRecent();
@@ -1499,7 +1499,7 @@ export function createManagerDashboard({
                   workspaceFormat(language,
                     'להסיר את הארגון "' +
                       org.name +
-                      '" מ־Manager? יש לנתק שיוכי מערכות ומינויי מנהלים תחילה. ההיסטוריה נשמרת.',
+                      '" מ־Manager? יש לבטל תחילה את שיוכי המערכות ואת מינויי המנהלים. ההיסטוריה נשמרת.',
                     'Remove organization "{0}" from Manager? Unassign systems and revoke administrator appointments first. History is retained.',
                     org.name,
                   ),
@@ -1716,7 +1716,7 @@ export function createManagerDashboard({
         const created = await dialogs.form({
           title: t("הוספת לקוח", "Add customer"),
           message: t(
-            "הזינו כתובת אימייל מאומתת להפעלת חשבון User. אין דרישת תשלום או כרטיס בשלב זה.",
+            "הזינו כתובת אימייל מאומתת להפעלת חשבון משתמש. אין דרישת תשלום או כרטיס בשלב זה.",
             "Enter a verified email address to enable a User account. No payment or card is required in this phase.",
           ),
           fields: [
@@ -1761,7 +1761,7 @@ export function createManagerDashboard({
     explanation.append(
       node("summary", t("איך הסימולציה עובדת?", "How does the simulation work?")),
       node("p", t(
-        "זהו מסך הניהול של מערכת אמיתית, עם נתוני דוגמה. כל הפעולות והשינויים מתבצעים בסימולציה בזיכרון בלבד, ללא חיבור למערכת פיזית. הנתונים מתאפסים בסגירת הדשבורד.",
+        "זהו מסך הניהול האמיתי של מערכת, עם נתוני דוגמה. כל הפעולות והשינויים מתבצעים בסימולציה בזיכרון בלבד, ללא חיבור למערכת פיזית. הנתונים מתאפסים בסגירת הדשבורד.",
         "This is the real system workspace with sample data. All actions and changes run in memory only, without a physical connection. Sample data resets when the dashboard closes.",
       )),
     );
@@ -2507,13 +2507,13 @@ export function createManagerDashboard({
           undecryptable: currentUndecryptable,
           backButton: button(t("חזרה לימים", "Back to days"), () => showTab(tab)),
           exportButton: button(t("ייצוא הנתונים המוצגים", "Export displayed data"), () => exportRows(visibleRows)),
-          moreButton: cursor ? button(t("טען עוד", "Load more"), () =>
+          moreButton: cursor ? button(t("טעינת עוד רשומות", "Load more"), () =>
             showRead(content, cmd, { ...payload, page: { ...payload.page, cursor } }, key, true)) : undefined,
         });
         return;
       } else renderTable(content, currentRows);
       if (cursor) {
-        const loadMore = button(t("טען עוד", "Load more"), () =>
+        const loadMore = button(t("טעינת עוד רשומות", "Load more"), () =>
             cmd === "ADMIN_LIST_HISTORY"
               ? showRead(
                   content,
@@ -2651,7 +2651,7 @@ export function createManagerDashboard({
     const names = {
       name: t("שם", "Name"),
       email: t("אימייל", "Email"),
-      countryCode: t("קידומת", "Country"),
+      countryCode: t("קידומת", "Country code"),
       localNumber: t("טלפון", "Phone"),
       floorNumber: t("קומה", "Floor"),
       apartmentNumber: t("דירה", "Apartment"),
@@ -3101,8 +3101,8 @@ export function createManagerDashboard({
     if (sd.supported !== false) facts.push(
       [t("תקינות הפורמט", "Format compatibility"), sd.format === "compatible" ? t("פורמט תואם למערכת", "Compatible with the system") : sd.format === "incompatible" ? t("פורמט אינו תואם", "Incompatible format") : t("לא ניתן לאמת את הפורמט", "Format could not be verified")],
       [t("נפח כרטיס SD", "SD card capacity"), sd.capacity],
-      [t("נפח זמין לקבצים", "Filesystem capacity"), sd.total],
-      [t("בשימוש", "Used"), sd.used], [t("פנוי", "Free"), sd.free]);
+      [t("נפח כולל לקבצים", "Filesystem capacity"), sd.total],
+      [t("בשימוש", "Used"), sd.used], [t("פנוי", "Free space"), sd.free]);
     const sdCard = detailCard("SD Card", t("נתוני הכרטיס נפרדים מהאחסון הפנימי של המערכת.", "Card information is separate from the system's internal storage."), facts);
     sdCard.dataset.storage = "sd";
     cards.append(sdCard);

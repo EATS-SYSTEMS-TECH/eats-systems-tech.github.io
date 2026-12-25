@@ -322,7 +322,7 @@ test("the closed user card shows Manager 1.90 and revenue covers all matching pa
       });
     }
   }
-  await page.getByRole("button", { name: "טען עוד", exact: true }).click();
+  await page.getByRole("button", { name: "טעינת עוד רשומות", exact: true }).click();
   await page.waitForFunction(
     () => document.querySelectorAll(".platform-admin-person").length === 2,
   );

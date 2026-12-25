@@ -95,7 +95,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   const title = el("h2", t("הזמנת אורח", "Invite a guest"));
   title.id = "manager-guest-dialog-title";
   const note = el("p", t(
-    "האורח יוכל לפתוח את {gate} באפליקציית WIFIGATE רק בטווח הזמן שתבחרו, עד {days} ימים.",
+    "האורח יוכל לפתוח את {gate} באפליקציית WIFIGATE רק בטווח הזמן שתבחרו, עד {days} יום.",
     "The guest can open {gate} in the WIFIGATE app only within the time you choose, up to {days} days.",
   ).replace("{days}", MANAGER_GUEST_MAX_DAYS).replace("{gate}", () => gateName));
   note.id = "manager-guest-dialog-note";
@@ -194,7 +194,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
     phone: t("טלפון בפורמט בינלאומי, למשל ‎+972501234567.", "Use an international phone number, e.g. +972501234567."),
     order: t("שעת הסיום צריכה להיות אחרי שעת ההתחלה.", "The end must be after the start."),
     past: t("שעת הסיום כבר עברה.", "The end has already passed."),
-    length: t("הגישה יכולה להימשך עד {days} ימים.", "Access can last up to {days} days.").replace("{days}", MANAGER_GUEST_MAX_DAYS),
+    length: t("הגישה יכולה להימשך עד {days} יום.", "Access can last up to {days} days.").replace("{days}", MANAGER_GUEST_MAX_DAYS),
   };
   const say = (text) => { failure.textContent = text; failure.hidden = !text; };
   let message = "";

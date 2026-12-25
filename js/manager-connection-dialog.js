@@ -105,8 +105,8 @@ export function createManagerConnectionDialog({
         )
       : options.offline && step === 0
         ? t(
-            "המערכת לא יצרה קשר עם הענן בדקות האחרונות. ודאו באפליקציה, במסך רשת, שהשער מחובר ל־Wi‑Fi. ממשיכים להמתין.",
-            "The system has not contacted the cloud in the last few minutes. In the app, check under Network that the gate is connected to Wi‑Fi. Still waiting.",
+            "המערכת לא יצרה קשר עם הענן בדקות האחרונות. ודאו באפליקציה, במסך WIFIGATE Manager שבלוח הניהול, שהשער מחובר ל־Wi‑Fi. ממשיכים להמתין.",
+            "The system has not contacted the cloud in the last few minutes. In the app, check under WIFIGATE Manager in the admin panel that the gate is connected to Wi‑Fi. Still waiting.",
           )
       : extended
         ? t(

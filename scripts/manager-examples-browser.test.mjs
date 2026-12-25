@@ -148,7 +148,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
         await tab("users");
         await content
           .getByRole("button", {
-            name: copy("טען עוד", "Load more"),
+            name: copy("טעינת עוד רשומות", "Load more"),
             exact: true,
           })
           .click();
@@ -211,7 +211,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           .click();
         await content
           .getByRole("button", {
-            name: copy("טען עוד", "Load more"),
+            name: copy("טעינת עוד רשומות", "Load more"),
             exact: true,
           })
           .click();

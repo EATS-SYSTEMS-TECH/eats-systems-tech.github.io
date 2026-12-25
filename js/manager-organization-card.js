@@ -68,7 +68,7 @@ export function createManagerOrganizationCard({
   const count = node("p", undefined, "manager-org-count");
   count.append(
     node("b", String(org.linkedSystemCount)),
-    node("span", t("מערכות מקושרות", "Linked systems")),
+    node("span", t("מערכות משויכות", "Linked systems")),
   );
   // Host and Pay also render this card. A Manager workspace provides both
   // destinations; preserve the shared card when the caller has only one.

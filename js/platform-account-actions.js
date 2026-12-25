@@ -134,7 +134,7 @@ export function createPlatformAccountActions({
       email.value = person.email;
       email.readOnly = true;
     }
-    const emailLabel = node("label", t("כתובת דוא״ל", "Email address"));
+    const emailLabel = node("label", t("כתובת אימייל", "Email address"));
     emailLabel.append(email);
     const product = node("select");
     product.name = "product";

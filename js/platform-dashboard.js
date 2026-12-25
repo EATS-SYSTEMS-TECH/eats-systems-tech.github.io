@@ -96,7 +96,7 @@ try {
 const pageText = (hebrew, english) => workspaceText(language, hebrew, english);
 const authErrorMessage = (error, locale) => {
   const message = authMessage(error, locale);
-  return adminPage ? pageText(message, message) : message;
+  return pageText(message, message);
 };
 const copy = platformText(language);
 const dashboardProductIds = visibleProductIds.filter(
@@ -215,13 +215,13 @@ if (language === "he") {
     cancel: "ביטול",
     recovery: "איבדתם את אמצעי האימות? פנו למנהל הפלטפורמה לאימות זהות ושחזור.",
     title: "אימות באמצעות אפליקציית האימות",
-    description: "הזינו את הקוד העדכני מאפליקציית המאמת כדי להמשיך בבטחה.",
+    description: "הזינו את הקוד העדכני מאפליקציית האימות כדי להמשיך בבטחה.",
     factor: "אפליקציית אימות",
     verify: "אימות",
   };
   for (const node of document.querySelectorAll("[data-mfa-copy]"))
     node.textContent = translations[node.dataset.mfaCopy];
-} else if (profileDashboard || adminPage) {
+} else if (language !== "en") {
   for (const node of document.querySelectorAll("[data-mfa-copy]")) {
     const key = node.textContent.trim().replace(/\s+/g, " ");
     node.textContent = pageText(key, key);
@@ -967,16 +967,16 @@ function pricingExplanation(product, category, exempt) {
   const text = {
     he: {
       host: {
-        gates: "שערים פיזיים בבעלותך שאינם נכללים בזוג מזוהה, כולל רכיבי קבוצות. המחיר מדרגה על מדרגה: שערים 1–14 עולים $6 כל אחד לחודש, שערים 15–49 עולים $5, ומהשער ה־50 $4. המינימום לחשבון הוא $6 לחודש, גם בלי שערים.",
+        gates: "שערים פיזיים בבעלותכם שאינם נכללים בזוג מזוהה, כולל רכיבי קבוצות. המחיר מדרגה על מדרגה: שערים 1–14 עולים $6 כל אחד לחודש, שערים 15–49 עולים $5, ומהשער ה־50 $4. המינימום לחשבון הוא $6 לחודש, גם בלי שערים.",
         dualControls: "Dual Control כולל שני שערים פיזיים, וכל אחד מהם מחושב במדרגה שלו אחרי השערים הבודדים: $6, $5 או $4 לשער. זוגות שבתוך קבוצות נכללים כאן; שער שמופיע בכמה מקומות מחושב פעם אחת.",
         rollerShutters: "תריס חשמלי כולל שני שערים פיזיים ומחושב כמו Dual Control: כל שער במדרגה שלו אחרי השערים הבודדים, $6, $5 או $4 לשער. תריסים שבתוך קבוצות נכללים כאן; שער שמופיע בכמה מקומות מחושב פעם אחת.",
         organizations: "אין תוספת חודשית עבור ארגונים ב־WIFIGATE Host. העלות נקבעת לפי השערים הפיזיים הייחודיים בחשבון.",
       },
       manager: {
-        gates: "$1.90 לחודש לכל Gate, כולל שערים בתוך קבוצות. אותו שער שמופיע בכמה קבוצות או גם בנפרד נספר פעם אחת. סנכרון חוזר אינו מוסיף עלות. המינימום לחשבון הוא $1.90 לחודש, גם בלי מערכת מקושרת.",
+        gates: "$1.90 לחודש לכל שער, כולל שערים בתוך קבוצות. אותו שער שמופיע בכמה קבוצות או גם בנפרד נספר פעם אחת. סנכרון חוזר אינו מוסיף עלות. המינימום לחשבון הוא $1.90 לחודש, גם בלי מערכת מקושרת.",
         dualControls: "$1.90 לחודש לכל Dual Control, כולל זוגות בתוך קבוצות. זוג הוא רכיב אחד גם כשיש בו שני שערים פיזיים; אותו זוג נספר פעם אחת.",
         rollerShutters: "$1.90 לחודש לכל תריס חשמלי, כמו Dual Control, כולל תריסים בתוך קבוצות. תריס הוא רכיב אחד גם כשיש בו שני שערים פיזיים; אותו תריס נספר פעם אחת.",
-        groups: "לקבוצה אין תעריף נפרד. הרכיבים שבתוכה מחושבים לפי $1.90 לחודש לכל Gate, Dual Control או תריס חשמלי.",
+        groups: "לקבוצה אין תעריף נפרד. הרכיבים שבתוכה מחושבים לפי $1.90 לחודש לכל שער, Dual Control או תריס חשמלי.",
         organizations: "שלושת הארגונים הפעילים הראשונים בבעלות החשבון כלולים. כל ארגון פעיל נוסף מוסיף $1 לחודש. מנהלי ארגון ללא חשבון לקוח אינם משלמים.",
       },
     },
@@ -1110,7 +1110,7 @@ function renderSubscriptionPreview(plans, displayIdentity) {
       note.className = "profile-cost-basis";
       note.textContent = exempt
         ? pageText("הכמויות מוצגות לצורכי ניהול בלבד.", "Quantities are shown for management only.")
-        : pageText("הפירוט כולל רכיבים בבעלותך.", "The breakdown covers components you own.");
+        : pageText("הפירוט כולל רכיבים בבעלותכם.", "The breakdown covers components you own.");
       pricing.append(note);
     }
     if (id === "pay" && description.textContent === (home?.t("unavailable") ?? unavailableLabel(language))) {

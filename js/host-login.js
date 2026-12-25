@@ -1,5 +1,5 @@
 import { AuthErrors, HttpStatus } from "./host-constants.js";
-import { authErrorMessage, isAppCheckError } from "./host-auth-errors.js?v=20261119ux29";
+import { authErrorMessage, isAppCheckError } from "./host-auth-errors.js?v=20261225copy1";
 import {
   initializeSiteAuth,
   signIn,
@@ -19,7 +19,7 @@ import {
   signInRefusals,
 } from "./platform-model.js?v=20261210locales1";
 import { watchSession } from "./platform-session.js?v=20261121remember30";
-import { requestMfaChallenge } from "./host-mfa-challenge.js?v=20261215otp1";
+import { requestMfaChallenge } from "./host-mfa-challenge.js?v=20261225copy1";
 import { requestHumanCheck } from "./login-gate-game.js?v=20261109gate2";
 const status = document.querySelector("#login-status");
 const progress = document.querySelector("#login-progress");
@@ -68,6 +68,9 @@ const ERROR_COPY = {
   [AuthErrors.INVALID_CODE]: "errorInvalidCode",
   "auth/invalid-multi-factor-session": "errorSessionExpired",
   "auth/session-expired": "errorSessionExpired",
+  "auth/totp-challenge-timeout": "errorMfaExpired",
+  "auth/code-expired": "errorMfaExpired",
+  "mfa-restart-required": "errorMfaExpired",
   [AuthErrors.MISSING_CODE]: "errorMissingCode",
   [AuthErrors.NETWORK_FAILED]: "errorNetwork",
   [AuthErrors.MFA_CANCELLED]: "errorMfaCancelled",
@@ -89,6 +92,10 @@ const mfaChallenge = (resolver) =>
   requestMfaChallenge(resolver, {
     authenticatorN: copy.authenticatorN,
     verifying: copy.verifying,
+    timer: copy.mfaTimer,
+    waiting: copy.mfaWaiting,
+    expired: copy.mfaExpired,
+    restart: copy.mfaRestart,
     errorMessage,
   });
 setupLanguagePicker();

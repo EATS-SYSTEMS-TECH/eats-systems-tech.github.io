@@ -383,7 +383,7 @@ test("Host transport failures explain server unavailability without hiding autho
       profileApi.defaults.adapter = async config => { throw new AxiosError("private transport details", code, config); };
       await assert.rejects(createProfile({ getIdToken: async () => "private-token" }), error => {
         assert.equal(error.code, "HOST_API_UNAVAILABLE"); assert.equal(error.status, undefined);
-        assert.equal(authErrorMessage(error), "Cannot reach the WIFIGATE Host server. Please try again later or contact support.");
+        assert.equal(authErrorMessage(error), "Cannot reach the WIFIGATE server. Please try again later or contact support.");
         assert(!authErrorMessage(error).includes("private")); return true;
       });
     }

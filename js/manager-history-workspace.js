@@ -13,7 +13,7 @@ export function managerHistoryRecord(row, language = "en") {
   const t = (h, e) => workspaceText(language, h, e);
   const events = [
     "", t("פתיחה", "Open"), t("הפעלה", "On"), t("כיבוי", "Off"), t("החזקה", "Hold"),
-    t("שחרור", "Release"), t("פתוח מאולץ", "Held open"), t("סגור מאולץ", "Held closed"),
+    t("שחרור", "Release"), t("פתוח קבוע", "Held open"), t("סגור קבוע", "Held closed"),
     t("מצב רגיל", "Normal mode"), t("הפעלה מחדש", "Restart"), t("ניקוי היסטוריה", "History cleared"),
   ];
   const sources = [
@@ -37,7 +37,7 @@ export function managerHistoryRecord(row, language = "en") {
     source: sources[row[6]] || t("מקור לא מזוהה", "Unrecognized source"),
     name: row[13] || (row[7] === 3 ? t("שם האורח לא נכלל בהזמנה", "Guest name was not included in the invitation") : t("לא תועד שם", "Name not recorded")), phone: row[14] || "",
     inviter: row[7] === 3 ? row[15] || "" : "",
-    result: row[8] === 0 ? t("בוצע", "Done") : row[8] === 1 ? t("סורב", "Refused") : t("תוצאה לא זמינה", "Result unavailable"),
+    result: row[8] === 0 ? t("בוצע", "Completed") : row[8] === 1 ? t("סורב", "Refused") : t("תוצאה לא זמינה", "Result unavailable"),
     state: row[8] === 0 ? "done" : row[8] === 1 ? "refused" : "unknown",
   };
 }
@@ -136,7 +136,7 @@ export function renderManagerHistoryRecords(content, { rows, language, guests, d
   if (rows.length) {
     const stats = node("dl", undefined, "manager-history-stats");
     stats.setAttribute("aria-label", t("סיכום הרשומות שנטענו", "Summary of loaded records"));
-    for (const [label, count, state, icon] of [[t("רשומות שנטענו", "Loaded records"),rows.length,"all","history"],[t("בוצעו", "Done"),rows.filter(row=>row[8]===0).length,"done","account"],[t("סורבו", "Refused"),rows.filter(row=>row[8]===1).length,"refused","admin"]]) {
+    for (const [label, count, state, icon] of [[t("רשומות שנטענו", "Loaded records"),rows.length,"all","history"],[t("בוצעו", "Completed"),rows.filter(row=>row[8]===0).length,"done","account"],[t("סורבו", "Refused"),rows.filter(row=>row[8]===1).length,"refused","admin"]]) {
       const card = node("div"); card.dataset.state = state;
       const term = node("dt"); term.append(managerUiIcon(icon),node("span",label));
       card.append(term,node("dd",new Intl.NumberFormat(language).format(count)));

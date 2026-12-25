@@ -589,7 +589,7 @@ export async function renderManagerOrganization({
     }
     if (partitioned) {
       column.setAttribute("aria-label", label);
-      if (ownRole === role) title.append(node("span", t("את/ה", "You"), "manager-people-you"));
+      if (ownRole === role) title.append(node("span", t("אתם", "You"), "manager-people-you"));
       roleList.append(heading);
     } else column.append(heading);
     const rows = members.filter(
@@ -631,7 +631,7 @@ export async function renderManagerOrganization({
         ),
       );
       row.append(avatar, text);
-      if (person.uid === user.uid) text.append(node("span", t("את/ה", "You"), "manager-people-you"));
+      if (person.uid === user.uid) text.append(node("span", t("אתם", "You"), "manager-people-you"));
       if (
         permissions.managePeople &&
         !person.isOwner &&

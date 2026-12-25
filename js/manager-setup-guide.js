@@ -21,7 +21,7 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     ["app-profile", t("לחצו על WIFIGATE For Business", "Tap WIFIGATE For Business")],
     ["app-business", t("בחרו WIFIGATE Manager", "Choose WIFIGATE Manager")],
     ["app-export", t("זהו את כרטיס המערכת ואת גישת ה־Admin המקומית", "Find your system card and its local Admin access")],
-    ["app-export", t("כפתור Export נמצא בתחתית כרטיס המערכת", "Export is at the bottom of the system card")],
+    ["app-export", t("כפתור ״ייצוא״ (Export) נמצא בתחתית כרטיס המערכת", "Export is at the bottom of the system card")],
     ["desktop-my-systems", t("המערכת שלכם מופיעה ב״המערכות שלי״ — צילום מסך מהמחשב עם נתוני דוגמה", "Your system appears in My systems — a desktop screenshot with example data")],
   ];
   const guide = node("div", undefined, "manager-setup-guide");
@@ -67,11 +67,11 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     ],
     [
       t(
-        "לחצו Export והמתינו לאישור",
+        "לחצו ״ייצוא״ (Export) והמתינו לאישור",
         "Select Export and wait for confirmation",
       ),
       t(
-        "בכרטיס המערכת לחצו Export. הישארו במסך עד שתופיע הודעה שהמערכת יוצאה ל־WIFIGATE Manager בהצלחה.",
+        "בכרטיס המערכת לחצו ״ייצוא״ (Export). הישארו במסך עד שתופיע הודעה שהמערכת יוצאה ל־WIFIGATE Manager בהצלחה.",
         "Select Export on the system card. Stay on the screen until the app confirms that the system was exported to WIFIGATE Manager successfully.",
       ),
     ],
@@ -122,7 +122,7 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     gallery.append(figure);
     step.append(gallery);
     if (stepIndex === 4) copy.append(node("p", t(
-      "Export מופעל לאחר טעינת החשבון ואימות הגישה. אם הוא אפור, בדקו את החיבור ואת תוכנית Manager לפני הייצוא.",
+      "כפתור ״ייצוא״ (Export) מופעל לאחר טעינת החשבון ואימות הגישה. אם הוא אפור, בדקו את החיבור ואת תוכנית Manager לפני הייצוא.",
       "Export becomes available after your account and access are checked. If it is grey, check your connection and Manager plan before exporting.",
     ), "manager-setup-export-note"));
     steps.append(step);
@@ -133,14 +133,14 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     document.createTextNode(
       " " +
         t(
-          "לעדכון שלה, חזרו למסך WIFIGATE Manager באפליקציה והשתמשו ב־Sync.",
+          "לעדכון שלה, חזרו למסך WIFIGATE Manager באפליקציה והשתמשו ב״סנכרון״ (Sync).",
           "To update it, return to WIFIGATE Manager in the app and use Sync.",
         ),
     ),
   );
   steps.lastElementChild.querySelector(".manager-setup-step-copy").append(update);
   attachManagerGuideNavigation({ guide, steps, language,
-    labels: [t("הפרופיל שלי", "My profile"), "For Business", "Manager", t("המערכת", "System"), "Export", t("האתר", "Website")],
+    labels: [t("הפרופיל שלי", "My profile"), "For Business", "Manager", t("המערכת", "System"), t("ייצוא", "Export"), t("האתר", "Website")],
     completionText: t(
       "עברתם את כל שלבי ההדרכה. כעת רעננו את ״המערכות שלי״ ובדקו שהמערכת שייצאתם מופיעה ברשימה.",
       "You've reached the end of the guide. Now refresh My systems and check that your exported system appears in the list.",

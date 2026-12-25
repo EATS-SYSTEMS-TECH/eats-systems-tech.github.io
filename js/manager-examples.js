@@ -58,7 +58,7 @@ export function createManagerExamples({
       "This exceeds the board capacity.",
     ),
     EXAMPLE_DELEGATION_ADMIN: t(
-      "אין להסיר את המנהל שעליו נשענת האצלת הניהול.",
+      "לא ניתן להסיר את המנהל שעליו נשענת הרשאת הניהול.",
       "The administrator backing management delegation cannot be removed.",
     ),
     EXAMPLE_CONFLICT: t(

@@ -439,7 +439,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       const noPlan = { host: "no-plan", pay: "no-plan", manager: "no-plan" };
       for (const [loginUrl, text] of [
         ["/login/", "You don't have a WIFIGATE account. Please contact support: support@wifigate.io"],
-        ["/he/login/", "אין לך משתמש ב־WIFIGATE. נא לפנות לתמיכה: support@wifigate.io"],
+        ["/he/login/", "אין לכם משתמש ב־WIFIGATE. נא לפנות לתמיכה: support@wifigate.io"],
       ]) {
         const fixture = await scenario(browser, { ...noPlan, signedIn: false });
         await fixture.page.goto(origin + loginUrl);

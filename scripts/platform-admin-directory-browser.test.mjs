@@ -128,7 +128,7 @@ test("global admins see unique counts, estimates, product filters and pagination
   );
   if (process.env.WIFIGATE_ADMIN_SCREENSHOT)
     await root.screenshot({ path: process.env.WIFIGATE_ADMIN_SCREENSHOT });
-  await root.getByRole("button", { name: "טען עוד", exact: true }).click();
+  await root.getByRole("button", { name: "טעינת עוד רשומות", exact: true }).click();
   await page.waitForFunction(
     () => document.querySelectorAll(".platform-admin-person").length === 2,
   );
@@ -372,7 +372,7 @@ test("For Business filters in place, retains the role and resets pagination", as
     );
     await root
       .getByRole("button", {
-        name: language === "he" ? "טען עוד" : "Load more",
+        name: language === "he" ? "טעינת עוד רשומות" : "Load more",
         exact: true,
       })
       .click();

@@ -123,7 +123,7 @@ export function accessNoteContent(note = {}, language = "en") {
     element(
       "p",
       t(
-        "* את פרטי הגישה אפשר לערוך רק באפליקציית WIFIGATE, ואז לבצע Sync כדי לעדכן אותם כאן.",
+        "* את פרטי הגישה אפשר לערוך רק באפליקציית WIFIGATE, ואז לבצע סנכרון (Sync) כדי לעדכן אותם כאן.",
         "* The Access Note can be edited only in the WIFIGATE app; then run Sync to update it here.",
       ),
       "manager-access-edit-hint",

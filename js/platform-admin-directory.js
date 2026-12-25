@@ -191,7 +191,7 @@ export function createPlatformAdminDirectory({
   const status = element("p");
   status.setAttribute("role", "status");
   const rows = element("div", null, "platform-admin-people");
-  const more = element("button", t("טען עוד", "Load more"), "platform-button");
+  const more = element("button", t("טעינת עוד רשומות", "Load more"), "platform-button");
   more.type = "button";
   more.hidden = true;
   more.addEventListener("click", () => void load(true));
@@ -504,7 +504,7 @@ export function createPlatformAdminDirectory({
         membership.value = selectedOrganizationRole;
         hint.hidden = !people || !search.value.trim();
         const labels = orgs ? [t("שם הארגון", "Organization name"), t("מסלולים", "Plans"), t("סטטוס", "Status")]
-          : members ? [t("כתובת דוא״ל", "Email address"), t("תפקיד", "Role"), t("ארגון", "Organization"), t("מסלולים", "Plans")]
+          : members ? [t("כתובת אימייל", "Email address"), t("תפקיד", "Role"), t("ארגון", "Organization"), t("מסלולים", "Plans")]
           : [t("שם ואימייל", "Name and email"), t("סוג חשבון", "Account type"), t("מסלולים", "Plans"), t("אומדן חודשי", "Monthly estimate")];
         columnNames.replaceChildren(...labels.map(label => element("span", label)));
       },

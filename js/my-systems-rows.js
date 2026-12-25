@@ -115,8 +115,8 @@ export function createMySystemsRows({
       "p",
       unlinked
         ? systems.length
-          ? t("כל המערכות שלך משויכות לארגון.", "Every system of yours is in an organization.")
-          : t("עדיין אין לך מערכות.", "You have no systems yet.")
+          ? t("כל המערכות שלכם משויכות לארגון.", "Every system of yours is in an organization.")
+          : t("עדיין אין לכם מערכות.", "You have no systems yet.")
         : t(
             "שייכו מערכת לארגון הזה מתפריט הפעולות שלה, בשורה ״ללא ארגון״.",
             "Assign a system to this organization from its actions menu in the “No organization” row.",

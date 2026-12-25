@@ -58,7 +58,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
     confirm.hidden = true;
     footer.append(dismiss, confirm);
     dialog.append(header, status, target, choices);
-    if (simulation) dialog.append(node("p", t("הדגמה בלבד · לא יופעל שער פיזי", "Simulation only · no physical gate will be activated"), "manager-gate-action-simulation"));
+    if (simulation) dialog.append(node("p", t("סימולציה בלבד · לא יופעל שער פיזי", "Simulation only · no physical gate will be activated"), "manager-gate-action-simulation"));
     dialog.append(footer);
     let decision, selected, toggle = false;
     const operation = {
@@ -108,7 +108,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
       },
       success() {
         if (!operation.active) return;
-        setState("success", simulation ? t("הפעולה הושלמה בהדגמה", "Simulation completed") : t("המערכת אישרה את הפעולה", "The system confirmed the action"), simulation ? t("זהו אישור מדומה. לא הופעל שער פיזי.", "This is a simulated confirmation. No physical gate was activated.") : t("התקבל אישור מהשער עבור הפקודה שנשלחה.", "The gate acknowledged the command that was sent."));
+        setState("success", simulation ? t("הפעולה הושלמה בסימולציה", "Simulation completed") : t("המערכת אישרה את הפעולה", "The system confirmed the action"), simulation ? t("זהו אישור מדומה. לא הופעל שער פיזי.", "This is a simulated confirmation. No physical gate was activated.") : t("התקבל אישור מהשער עבור הפקודה שנשלחה.", "The gate acknowledged the command that was sent."));
         finish();
       },
       fail({ message, uncertain = false, sent = false }) {

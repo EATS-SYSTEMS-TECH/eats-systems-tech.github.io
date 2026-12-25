@@ -120,7 +120,7 @@ test("the No organization row is shown with no unassigned systems", async t => {
     assert.deepEqual(result, [
       ["org-o1", "WIFIGATE TEST", "מערכת אחת", 1, null],
       ["org-o2", "WIFIGATE QA 2026-11-18", "עדיין אין מערכות בארגון", 0, "שייכו מערכת לארגון הזה מתפריט הפעולות שלה, בשורה ״ללא ארגון״."],
-      ["none", "ללא ארגון", "אין מערכות ללא ארגון", 0, "כל המערכות שלך משויכות לארגון."],
+      ["none", "ללא ארגון", "אין מערכות ללא ארגון", 0, "כל המערכות שלכם משויכות לארגון."],
     ]);
   } finally {
     await page.close();

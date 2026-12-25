@@ -81,7 +81,7 @@ export function createManagerCsvDialog({
       IMPORT_PREPARATION_TIMEOUT: t("המערכת עדיין מתכוננת לקליטת הקובץ. הרשומות לא נשלחו. המתינו מעט ונסו שוב.", "The system is still preparing to receive the file. No records were sent. Wait briefly and try again."),
       CSV_FILE_TOO_LARGE: t("הקובץ גדול מדי. הגודל המרבי הוא 4 MB.", "The file is too large. The maximum size is 4 MB."),
       IMPORT_REJECTED: t("המערכת לא אישרה את הייבוא. בדקו קיבולת, נתוני משתמשים והרשאות. הרשומות לא נשמרו.", "The system rejected the import. Check capacity, user details and permissions. The records were not saved."),
-      EXAMPLE_DELEGATION_ADMIN: t("יש להשאיר את מנהל ההרשאות ברשימת המנהלים. ניתן לבחור במיזוג כדי לשמור את הרשומות הקיימות.", "The delegated administrator must remain in the administrator list. Choose Merge to preserve existing records."),
+      EXAMPLE_DELEGATION_ADMIN: t("יש להשאיר ברשימת המנהלים את המנהל שעליו נשענת הרשאת הניהול. ניתן לבחור במיזוג כדי לשמור את הרשומות הקיימות.", "The delegated administrator must remain in the administrator list. Choose Merge to preserve existing records."),
       CONFLICT: t("הנתונים במערכת השתנו או שהייבוא מסיר את המנהל הפעיל. רעננו את הרשימה ונסו שוב.", "The system data changed, or the import removes the active administrator. Refresh the list and try again."),
       CANCELLED: t("הייבוא בוטל לפני שמירה.", "Import cancelled before saving."),
     };

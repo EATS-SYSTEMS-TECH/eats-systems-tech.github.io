@@ -1,6 +1,7 @@
 import { AuthProviders, AuthErrors } from "./host-constants.js";
 import { resolveTotp } from "./site-auth.js?v=20261119remember1";
-import { authErrorMessage } from "./host-auth-errors.js?v=20261119ux29";
+import { authErrorMessage } from "./host-auth-errors.js?v=20261225copy1";
+import { workspaceText } from "./workspace-copy.js";
 
 const CODE_LENGTH = 6;
 
@@ -72,8 +73,8 @@ function styleChallenge(dialog, code) {
   };
 }
 
-// The sign-in page passes its own wording in `text`; the dashboards use the
-// English/Hebrew defaults.
+// The sign-in page passes its own wording in `text`; the dashboards read the
+// workspace dictionary of the page language.
 export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } = {}) {
   const dialog = document.querySelector("#mfa-challenge");
   const form = dialog.querySelector("form");
@@ -98,8 +99,9 @@ export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } 
   const submit = form.querySelector("button[type=submit]");
   const styledDialog = dialog.classList.contains("mfa-dialog");
   const submitLabel = submit.textContent;
-  const he = document.documentElement.lang === "he";
-  const restartLabel = text.restart ?? (he ? "התחלת אימות חדש" : "Start new verification");
+  const language = document.documentElement.lang;
+  const t = (hebrew, english) => workspaceText(language, hebrew, english);
+  const restartLabel = text.restart ?? t("התחלת אימות חדש", "Start new verification");
   const inputWindow = Math.max(1000, Math.min(120000, Number(timeoutMs) || 120000));
   const startedAt = Date.now(), monotonicStart = performance.now();
   let timerElement = dialog.querySelector(".mfa-challenge-countdown");
@@ -113,7 +115,7 @@ export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } 
   const timerValue = document.createElement("bdi");
   timerValue.dir = "ltr";
   const clock = icon("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M12 6v6l4 2");
-  timerElement.replaceChildren(clock, document.createTextNode(he ? "זמן להזנת הקוד: " : "Enter the code within: "), timerValue);
+  timerElement.replaceChildren(clock, document.createTextNode((text.timer ?? t("זמן להזנת הקוד:", "Enter the code within:")) + " "), timerValue);
   code.disabled = false;
   status.textContent = "";
   delete status.dataset.tone;
@@ -140,8 +142,8 @@ export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } 
       timerValue.textContent = "00:00";
       status.dataset.tone = "error";
       status.textContent = verifying
-        ? (he ? "ממתינים לתוצאת האימות שנשלח…" : "Waiting for the submitted verification result…")
-        : (he ? "פג תוקף ניסיון האימות. התחילו אימות חדש כדי לקבל זמן חדש להזנת הקוד." : "This verification attempt expired. Start a new verification to enter the code with a fresh time window.");
+        ? (text.waiting ?? t("ממתינים לתוצאת האימות שנשלח…", "Waiting for the submitted verification result…"))
+        : (text.expired ?? t("פג תוקף ניסיון האימות. התחילו אימות חדש כדי לקבל זמן חדש להזנת הקוד.", "This verification attempt expired. Start a new verification to enter the code with a fresh time window."));
     }
     function tick() {
       if (expired) return;
@@ -204,8 +206,7 @@ export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } 
       submit.disabled = true;
       status.dataset.tone = "info";
       status.textContent =
-        text.verifying ??
-        (document.documentElement.lang === "he" ? "מאמתים..." : "Verifying...");
+        text.verifying ?? t("מאמתים...", "Verifying...");
       try {
         const result = await resolveTotp(
           resolver,
@@ -227,7 +228,8 @@ export function requestMfaChallenge(resolver, text = {}, { timeoutMs = 120000 } 
           verifying = false;
           expire();
         } else {
-          status.textContent = (text.errorMessage ?? authErrorMessage)(error);
+          const message = text.errorMessage?.(error) ?? authErrorMessage(error);
+          status.textContent = text.errorMessage ? message : t(message, message);
           code.focus();
         }
       } finally {

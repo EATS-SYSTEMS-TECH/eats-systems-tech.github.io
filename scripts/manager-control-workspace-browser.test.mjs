@@ -286,7 +286,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       const before = await page.evaluate(() => structuredClone(window.controlEvidence));
       await open.click();
       await page.getByRole("dialog").getByRole("button", { name: copy("אישור פתיחה", "Confirm opening"), exact: true }).click();
-      await page.getByRole("heading", { name: copy("הפעולה הושלמה בהדגמה", "Simulation completed"), exact: true }).waitFor();
+      await page.getByRole("heading", { name: copy("הפעולה הושלמה בסימולציה", "Simulation completed"), exact: true }).waitFor();
       await page.locator('.manager-gate-action-dialog[data-state="success"] .manager-gate-action-footer').getByRole("button", { name: copy("סגירה", "Close"), exact: true }).click();
       assert.deepEqual(await page.evaluate(() => window.controlEvidence), before, "sample operation cannot invoke real transport, account APIs or authentication");
       assert.equal(await page.evaluate(() => window.controlEvidence.physicalConnections), 0);

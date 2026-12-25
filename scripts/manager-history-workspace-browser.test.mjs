@@ -47,7 +47,7 @@ test("History/guest views localize codes, paginate without duplicate tables, exp
     assert.deepEqual(await content.locator('thead th').allTextContents(),he?['תאריך','שעה','פעולה','מקור הפעולה','פרטי משתמש','טלפון','תוצאה']:['Date','Time','Action','Source','Person','Phone','Result']);
     assert.equal(await content.getByText(copy('לחצן טכנאי','Technician button'),{exact:true}).count(),20);
     assert.equal(await content.locator('.manager-history-result[data-state="refused"]').count(),1);
-    await content.getByRole('button',{name:copy('טען עוד','Load more'),exact:true}).click();
+    await content.getByRole('button',{name:copy('טעינת עוד רשומות','Load more'),exact:true}).click();
     assert.equal(await content.locator('table').count(),1);
     assert.equal(await content.locator('tbody tr').count(),25);
     await content.getByRole('button',{name:copy('חזרה לימים','Back to days'),exact:true}).click();
@@ -56,7 +56,7 @@ test("History/guest views localize codes, paginate without duplicate tables, exp
     await content.locator('[data-history-day="20261027"]').click();
     assert.equal(await content.locator('tbody tr').count(),10);
     assert.equal(await content.getByText(/System member/).count(),0);
-    await content.getByRole('button',{name:copy('טען עוד','Load more'),exact:true}).click();
+    await content.getByRole('button',{name:copy('טעינת עוד רשומות','Load more'),exact:true}).click();
     assert.equal(await content.locator('tbody tr').count(),13);
     const pending=page.waitForEvent('download');
     await content.getByRole('button',{name:copy('ייצוא הנתונים המוצגים','Export displayed data'),exact:true}).click();

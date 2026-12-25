@@ -13,7 +13,6 @@ export function createManagerProfile({
   locationLabel,
 }) {
   if (!root) return;
-  const he = language === "he";
   root.innerHTML = `
     <button id="manager-profile-button" class="manager-profile-button dashboard-profile-button" type="button" aria-haspopup="dialog" aria-controls="manager-profile-panel" disabled>
     </button>
@@ -39,7 +38,7 @@ export function createManagerProfile({
   const profileLabel = workspaceText(language, "הפרופיל שלי", "My profile");
   panel.setAttribute("aria-label", profileLabel);
   button.setAttribute("aria-label", profileLabel);
-  find("#platform-sign-out").textContent = he ? "התנתקות" : "Sign out";
+  find("#platform-sign-out").textContent = workspaceText(language, "התנתקות", "Sign out");
   const popover = attachPopover(button, panel, { align: "end" });
   return {
     avatar,

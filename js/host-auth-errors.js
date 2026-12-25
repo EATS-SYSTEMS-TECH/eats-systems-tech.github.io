@@ -55,7 +55,7 @@ export function authErrorMessage(
     RECENT_TOTP_REQUIRED:
       "Sign in again and verify your authenticator to complete this action.",
     HOST_API_UNAVAILABLE:
-      "Cannot reach the WIFIGATE Host server. Please try again later or contact support.",
+      "Cannot reach the WIFIGATE server. Please try again later or contact support.",
     SELF_ACCESS_PROTECTED: "You cannot change your own portal access.",
     LAST_ADMIN_PROTECTED: "The last active administrator must remain active.",
     IDEMPOTENCY_CONFLICT:

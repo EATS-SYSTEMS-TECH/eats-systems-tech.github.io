@@ -137,7 +137,7 @@ test("People workspace keeps real/example CRUD, CSV and loaded-record search acc
       assert.equal(await page.getByRole('dialog',{name:copy('הוספת משתמש','Add user')}).isVisible(),true,'add opens the modal popup');
       await form.getByRole('button',{name:copy('הוספת משתמש','Add user'),exact:true}).click();
       await page.locator('dialog.manager-confirm-dialog').getByRole('button',{name:copy('אישור','Confirm'),exact:true}).click();
-      await workspace.getByRole('button',{name:copy('טען עוד','Load more'),exact:true}).click();
+      await workspace.getByRole('button',{name:copy('טעינת עוד רשומות','Load more'),exact:true}).click();
       await workspace.getByText('Added resident',{exact:true}).waitFor();
       assert.equal(await workspace.locator('tbody tr').count(),31);
       await search.fill('not-present');
@@ -170,7 +170,7 @@ test("People workspace keeps real/example CRUD, CSV and loaded-record search acc
       assert.equal(await workspace.locator('tbody tr:visible').count(),1,'cancel does not remove the person');
       await workspace.getByRole('button',{name:copy('מחיקה','Delete'),exact:true}).first().click();
       await page.getByRole('dialog').getByRole('button',{name:copy('אישור','Confirm'),exact:true}).click();
-      await workspace.getByRole('button',{name:copy('טען עוד','Load more'),exact:true}).click();
+      await workspace.getByRole('button',{name:copy('טעינת עוד רשומות','Load more'),exact:true}).click();
       await page.waitForFunction(()=>document.querySelectorAll('.manager-people-table tbody tr').length===30);
       assert.equal(await workspace.getByText('Added resident',{exact:true}).count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no page overflow');

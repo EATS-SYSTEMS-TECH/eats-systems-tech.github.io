@@ -31,6 +31,10 @@ const ACCESSIBILITY = Object.fromEntries(
 // time; every other key is written into the page by the build.
 const RUNTIME_KEYS = [
   "close",
+  "mfaTimer",
+  "mfaWaiting",
+  "mfaExpired",
+  "mfaRestart",
   "authenticatorN",
   "verifying",
   "checking",
@@ -54,6 +58,7 @@ const RUNTIME_KEYS = [
   "errorMissingCode",
   "errorNetwork",
   "errorMfaCancelled",
+  "errorMfaExpired",
   "errorMfaUnsupported",
   "errorUnverifiedEmail",
   "errorUnconfigured",
@@ -140,7 +145,7 @@ export function renderLoginPage(template, locale, copy) {
   ).replace(/</g, "\\u003c");
   const values = {
     lang: locale,
-    loginScriptVersion: "20261215otp1",
+    loginScriptVersion: "20261225copy1",
     dir: RTL_LANGUAGES.has(locale) ? "rtl" : "ltr",
     homeHref: `${base}/`,
     currentFlag: language.flagSrc,

@@ -80,7 +80,7 @@ export async function renderManagerDeviceControls({
   const sectionTitle = {
     override: t("מצב השער", "Gate mode"),
     sensor: t("פעולת החיישן", "Sensor operation"),
-    rf: t("חיבור שלט", "Pair a remote"),
+    rf: t("לימוד שלט", "Pair a remote"),
     firmware: t("גרסאות הבקר", "Controller versions"),
     reset: t("מה יימחק באיפוס?", "What will be erased?"),
     qr: t("הצגת המדבקה", "Display the label"),
@@ -371,7 +371,7 @@ export async function renderManagerDeviceControls({
       el(
         "p",
         t(
-          "האיפוס מוחק את רשתות ה־Wi-Fi השמורות בבקר, את כל המנהלים והמשתמשים, מפתחות הגישה, ההיסטוריה וההגדרות, ואת הרשאת החיבור ל־WIFIGATE Manager. החיבור הנוכחי יסתיים ולא ניתן יהיה להתחבר מחדש מרחוק. כדי לחבר שוב: יש לרשום מנהל, לייצא ל־Manager ולהגדיר Wi-Fi מחדש באפליקציה ליד הבקר. הפעולה אינה ניתנת לביטול ודורשת קוד מאפליקציית המאמת.",
+          "האיפוס מוחק את רשתות ה־Wi-Fi השמורות בבקר, את כל המנהלים והמשתמשים, מפתחות הגישה, ההיסטוריה וההגדרות, ואת הרשאת החיבור ל־WIFIGATE Manager. החיבור הנוכחי יסתיים ולא ניתן יהיה להתחבר מחדש מרחוק. כדי לחבר שוב: יש לרשום מנהל, לייצא ל־Manager ולהגדיר Wi-Fi מחדש באפליקציה ליד הבקר. הפעולה אינה ניתנת לביטול ודורשת קוד מאפליקציית האימות.",
           "Reset erases the controller's saved Wi-Fi networks, all administrators and users, access keys, history, settings and WIFIGATE Manager authorization. The current connection will end and remote reconnection will be unavailable. To reconnect, enroll an administrator, export to Manager and set up Wi-Fi again in the app near the controller. This cannot be undone and requires an authenticator-app code.",
         ),
       ),
@@ -436,7 +436,7 @@ export async function renderManagerDeviceControls({
       try {
         await ensureRecent({maxAgeSeconds:240,requireTotp:true});
         if (!alive())return;
-        if (!(await confirm(workspaceFormat(language, `לעדכן לגרסה ${release.manifest.version}? הבקר יאתחל לאחר אימות והתקנה.`, "Update to {0}? The controller restarts after verification and installation.", release.manifest.version))) || !alive())return;
+        if (!(await confirm(workspaceFormat(language, `לעדכן לגרסה ${release.manifest.version}? הבקר יבצע אתחול לאחר אימות והתקנה.`, "Update to {0}? The controller restarts after verification and installation.", release.manifest.version))) || !alive())return;
         const startedAt=performance.now();
         progress.hidden=false;progress.value=0;
         state.textContent=t("מורידים את העדכון המוצפן…","Downloading the encrypted update…");
@@ -484,7 +484,7 @@ export async function renderManagerDeviceControls({
         state.textContent=different?t("הגרסה המותקנת שונה מהגרסה המפורסמת. אפשר להתקין את הגרסה המפורסמת לאחר אימות התאמה ואבטחה בבקר.","The installed version differs from the published release. You can install the published release after controller compatibility and security checks."):t("המערכת מעודכנת.","The system is up to date.");
         update.disabled=!different||!onFirmwareUpdate||data.pendingVerify||Boolean(data.rebootPending);
         if(data.pendingVerify || data.rebootPending)state.textContent=t("הבקר משלים אתחול ואימות של עדכון קודם. בדקו שוב לאחר שהאימות יסתיים.","The controller is completing restart and verification of a previous update. Check again after verification finishes.");
-        else if(different && ["RECEIVING","READY"].includes(data.resumableTransfer?.state))state.textContent=t("נמצאה העברה קודמת. לחיצה על עדכון תמשיך אותה אם היא תואמת לגרסה הזמינה; חבילה אחרת תידחה על ידי הבקר.","A previous transfer exists. Update will resume it if it matches the available release; the controller refuses a different package.");
+        else if(different && ["RECEIVING","READY"].includes(data.resumableTransfer?.state))state.textContent=t("נמצאה העברה קודמת. לחיצה על ״עדכון קושחה״ תמשיך אותה אם היא תואמת לגרסה הזמינה; חבילה אחרת תידחה על ידי הבקר.","A previous transfer exists. Update will resume it if it matches the available release; the controller refuses a different package.");
       } catch(error){
         if(alive()){
           latest.textContent=t("לא ניתן לבדוק כרגע","Unable to check right now");
