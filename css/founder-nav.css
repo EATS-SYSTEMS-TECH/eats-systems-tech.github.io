@@ -1,4 +1,4 @@
-/* The bar shared by the five founder-only pages. */
+/* The bar shared by the founder-only pages. */
 .founder-nav {
   --nav-ink: #506481;
   --nav-blue: #105cf6;
@@ -40,6 +40,7 @@
 }
 /* Accessibility menu: wider text moves to a second row, and the chosen font applies. */
 .a11y-text-spacing .founder-nav { flex-wrap: wrap; }
+.founder-nav:has([data-founder-nav="reviews"]) { flex-wrap: wrap; }
 .a11y-readable-font .founder-nav { font-family: inherit; }
 /* Pages without the founder workspace gutter. */
 .factory-workstation-active .founder-nav {
@@ -55,11 +56,12 @@
   .founder-nav { gap: 4px; font-size: 13px; }
   .founder-nav a { padding-inline: 5px; gap: 6px; }
 }
-/* Six entries in two rows of three, so every page stays visible on a phone. */
+/* Three columns for the areas, with Home on its own line when Reviews is on. */
 @media (max-width: 840px) {
   .founder-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: 12.5px; }
   .founder-nav a { flex-direction: column; gap: 4px; min-width: 0; padding: 7px 3px 5px; overflow-wrap: anywhere; }
   .founder-nav a[data-founder-nav="home"] { margin-inline-end: 0; }
+  .founder-nav:has([data-founder-nav="reviews"]) a[data-founder-nav="home"] { grid-column:1 / -1; flex-direction:row; }
   .founder-nav a[data-founder-nav="platform"]::before { display: none; }
 }
 @media (max-width: 355px) {

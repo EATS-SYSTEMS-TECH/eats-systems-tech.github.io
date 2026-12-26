@@ -102,10 +102,11 @@ export function inlineScriptHash(text) {
 }
 
 /** The policy, with optional hashes of the page's own inline scripts. */
-export function dashboardContentSecurityPolicy({ scriptHashes = [] } = {}) {
+export function dashboardContentSecurityPolicy({ scriptHashes = [], reviewPreviews = false } = {}) {
   return serialize({
     ...DIRECTIVES,
     "script-src": [...DIRECTIVES["script-src"], ...scriptHashes],
+    ...(reviewPreviews ? { "media-src": ["blob:"] } : {}),
   });
 }
 

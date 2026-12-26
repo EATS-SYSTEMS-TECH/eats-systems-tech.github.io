@@ -3,7 +3,7 @@ import { workspaceText } from "./workspace-copy.js";
 
 // Retain the dashboard's authenticated account, language, roles and product
 // popovers. Open the Founder layout only after both access checks pass.
-// area is the page's own: "platform", "reservations" or "sales".
+// area is the page's own: "platform", "reservations", "reviews" or "sales".
 export function prepareFounderWorkspace({ area, directoryRoot, language }) {
   const t = (he, en) => workspaceText(language, he, en);
   const url = localeQuery(language);
@@ -14,12 +14,12 @@ export function prepareFounderWorkspace({ area, directoryRoot, language }) {
   const defaultIntro = intro.textContent;
   document.body.classList.add("platform-management-page");
   const eyebrow = heading.querySelector(".platform-eyebrow");
-  eyebrow.textContent = { reservations: "WIFIGATE Reservations", sales: "WIFIGATE Sales" }[area] ?? "WIFIGATE Platform";
+  eyebrow.textContent = { reservations: "WIFIGATE Reservations", sales: "WIFIGATE Sales", reviews: "WIFIGATE Reviews" }[area] ?? "WIFIGATE Platform";
   eyebrow.dir = "ltr";
   const hero = document.createElement("img");
   hero.className = "founder-scene";
   hero.alt = "";
-  hero.src = "/assets/img/dashboard/founder-" + ({ reservations: "orders", sales: "sales" }[area] ?? "platform") + ".svg";
+  hero.src = "/assets/img/dashboard/founder-" + ({ reservations: "orders", sales: "sales", reviews: "reviews" }[area] ?? "platform") + ".svg";
   heading.append(hero);
 
   const back = document.createElement("a");

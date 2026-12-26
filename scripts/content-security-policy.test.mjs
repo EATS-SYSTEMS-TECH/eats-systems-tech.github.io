@@ -27,6 +27,7 @@ const workspacePages = [
   "dashboard/platform/index.html",
   "dashboard/reservations/index.html",
   "dashboard/sales/index.html",
+  "dashboard/reviews/index.html",
   "dashboard/factory/index.html",
   ...payRedirects.map(([path]) => path.slice(1) + "index.html"),
 ];
@@ -46,7 +47,9 @@ test("each covered page carries the shared policy before anything it loads", asy
     assert.match(html, /<head>\s*<meta charset="utf-8" \/>\s*<meta http-equiv="Content-Security-Policy"/, page);
     assert.equal(html.match(/http-equiv="Content-Security-Policy"/g).length, 1, page);
     const hashes = [...html.matchAll(INLINE_SCRIPT)].map((match) => inlineScriptHash(match[1]));
-    assert.equal(policy, dashboardContentSecurityPolicy({ scriptHashes: hashes }), page);
+    const reviewPreviews = page === "dashboard/reviews/index.html";
+    assert.equal(policy, dashboardContentSecurityPolicy({ scriptHashes: hashes, reviewPreviews }), page);
+    assert.deepEqual(directive(policy, "media-src"), reviewPreviews ? ["blob:"] : undefined);
     if (!loginPages.includes(page)) assert.deepEqual(hashes, [], `${page} has no inline script`);
     const scripts = directive(policy, "script-src");
     assert.ok(!scripts.includes("'unsafe-inline'") && !scripts.includes("'unsafe-eval'"), page);
@@ -92,7 +95,7 @@ test("covered pages load without policy violations and the policy blocks injecte
       window.cspViolations.push(`${event.effectiveDirective} ${event.blockedURI}`);
     });
   });
-  const pages = ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/platform/", "/dashboard/reservations/", "/dashboard/sales/", "/dashboard/factory/"];
+  const pages = ["/login/", "/he/login/", "/dashboard/", "/dashboard/host/", "/dashboard/manager/", "/dashboard/platform/", "/dashboard/reservations/", "/dashboard/sales/", "/dashboard/reviews/", "/dashboard/factory/"];
   for (const path of [...pages, ...payRedirects.map(([path]) => path)]) {
     await t.test(path, async t => {
       const page = await context.newPage();

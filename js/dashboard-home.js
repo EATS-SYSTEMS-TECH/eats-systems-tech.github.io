@@ -1,5 +1,5 @@
 import { homeCopy, homeGreeting } from "./dashboard-home-copy.js";
-import { founderAreaIds, founderAreaName, founderAreaPath } from "./founder-areas.js";
+import { founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js";
 import { createIllustrationPicker } from "./dashboard-illustration.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { entitledProductIds, visibleProductIds } from "./platform-model.js";
@@ -264,7 +264,7 @@ export function createDashboardHome({ language, avatar }) {
     const title = node("h2", null, t("founderTitle"));
     title.id = "home-founders-title";
     const grid = node("div", "founder-tiles");
-    for (const id of founderAreaIds) {
+    function addTile(id) {
       const tile = node("a", "founder-tile");
       tile.id = `founder-tile-${id}`;
       tile.dataset.founderArea = id;
@@ -277,8 +277,12 @@ export function createDashboardHome({ language, avatar }) {
       tile.append(picture, label);
       grid.append(tile);
     }
+    founderAreaIds.forEach(addTile);
     founderAreas.replaceChildren(title, grid);
     section.after(founderAreas);
+    void founderReviewsAvailable().then(enabled => {
+      if (enabled && grid.isConnected) addTile("reviews");
+    });
   }
 
   return { clear, updateAccount, updateProducts, showFounderAreas, t };

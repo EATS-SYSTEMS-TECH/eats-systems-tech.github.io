@@ -8,7 +8,7 @@ import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { canOpenFactory, pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import { founderAreaName } from "./founder-areas.js";
-import { createFounderNav } from "./founder-nav.js?v=20261226nav1";
+import { createFounderNav } from "./founder-nav.js?v=reviews1";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";
@@ -86,7 +86,7 @@ byId("social-title").textContent = copy("מדיה חברתית", "Social Media")
 const backLink = byId("dashboard-back");
 backLink.textContent = copy("חזרה לדשבורד", "Back to dashboard");
 backLink.href = dashboardHref;
-const founderNav = createFounderNav({ area: "social-media", language });
+let founderNav;
 byId("social-file-label").textContent = copy("גררו לכאן תמונה או סרטון", "Drop a photo or video here");
 byId("social-channels-link").querySelector("span").textContent = copy("ערוצי הסושיאל של WIFIGATE", "WIFIGATE social channels");
 byId("social-channels-link").setAttribute("aria-label", copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)"));
@@ -583,7 +583,10 @@ async function showAccount(identity, ticket) {
   profile.update({ platformRole: account.platformRole }, account.user);
   profile.avatar.bind(identity);
   // The same verified founder check as the other founder pages.
-  if (canOpenFactory(account)) backLink.replaceWith(founderNav);
+  if (canOpenFactory(account)) {
+    founderNav = createFounderNav({ area: "social-media", language });
+    backLink.replaceWith(founderNav);
+  }
   renderProductSwitcher(byId("product-switcher"), account, "", language, "social-media");
   mountRoleGuideButton({ language, productOptions: visibleProductIds, context: () => ({
     product: "manager", plan: account.platformRole === "admin" ? "admin" : account.products.manager?.role,
@@ -595,7 +598,8 @@ initializeSiteAuth(async (identity) => {
   const ticket = ++generation;
   user = identity;
   profile.clear();
-  founderNav.replaceWith(backLink);
+  founderNav?.replaceWith(backLink);
+  founderNav = undefined;
   signOutButton.disabled = !identity;
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();

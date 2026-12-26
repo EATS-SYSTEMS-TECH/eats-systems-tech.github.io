@@ -37,3 +37,6 @@ export {
   adminCreateCoupon,
   adminUpdateCoupon,
 } from "./reservations/product-reservations.js";
+export {
+  adminListReviews, adminModerateReview, adminReviewMedia,
+} from "./reservations/reviews.js";

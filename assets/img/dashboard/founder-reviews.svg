@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" fill="none" stroke="#105cf6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="star" d="m0-11 3.2 7.2 7.8 1-5.8 5.4 1.5 7.6L0 6.5l-6.7 3.7 1.5-7.6-5.8-5.4 7.8-1Z"/>
+  </defs>
+  <path d="M30 132h380M52 139h58m214 0h64" stroke-width="1.1"/>
+  <path d="M40 38h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6m246 0h62m-52 0a7 7 0 0 1 9-6 11 11 0 0 1 21 0 7 7 0 0 1 10 6" opacity=".5" stroke-width="1.2"/>
+  <path d="M92 69h50a9 9 0 0 1 9 9v38H79l-13 11V78q0-9 9-9Z" fill="#e1edff"/>
+  <circle cx="92" cy="93" r="4" fill="#fff"/><circle cx="108" cy="93" r="4" fill="#fff"/>
+  <path d="M130 33a12 12 0 0 1 12-12h156a12 12 0 0 1 12 12v63a12 12 0 0 1-12 12h-18v20l-26-20H142a12 12 0 0 1-12-12Z" fill="#fff"/>
+  <g fill="#c9e0ff" transform="translate(220 50)">
+    <use href="#star" x="-60"/><use href="#star" x="-30"/><use href="#star"/><use href="#star" x="30"/><use href="#star" x="60"/>
+  </g>
+  <path d="M152 76h135m-135 12h92"/>
+  <circle cx="333" cy="91" r="28" fill="#fafdff"/><circle cx="333" cy="91" r="21" fill="#c9e0ff"/>
+  <path d="m323 91 7 7 13-15" stroke-width="3"/>
+</svg>

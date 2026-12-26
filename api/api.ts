@@ -54,6 +54,7 @@ const localRejectionCodes = new Set([
   "APP_CHECK_REQUIRED",
   "TOTP_REQUIRED",
   "SOCIAL_MEDIA_FOUNDER_REQUIRED",
+  "REVIEW_NOT_ELIGIBLE",
 ]);
 
 // On the signed-in person's own routes (My systems), an organization named in
