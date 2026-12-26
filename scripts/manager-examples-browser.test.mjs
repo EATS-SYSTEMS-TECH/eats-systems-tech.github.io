@@ -270,6 +270,20 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           0,
         );
         await content.getByText(/0x0*A1B2C3/, { exact: true }).waitFor();
+        await content
+          .getByRole("button", {
+            name: copy("מחיקת השלט השמור", "Remove stored remote"),
+            exact: true,
+          })
+          .click();
+        await confirm();
+        await content
+          .getByText(
+            copy("לא נשמר שלט במערכת.", "No remote saved on this system."),
+            { exact: true },
+          )
+          .waitFor();
+        assert.equal(await content.getByText(/0x0*A1B2C3/).count(), 0);
         await tab("system");
         // Internal storage and limits, then the SD card.
         await content.locator(".manager-device-card").first().waitFor();

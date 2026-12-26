@@ -311,6 +311,22 @@ test("RF learning saves only the detected operation after confirmation", async (
     payload: { operationId: "learn-1", expectedRevision: 7 },
   });
 });
+test("The stored remote is removed with the gate's own command, only after confirmation", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const page = await setup(t, browser, origin, "rf", "en", { status: { rfCode: { present: true } } });
+  const remove = page.getByRole("button", { name: "Remove stored remote", exact: true });
+  await remove.click();
+  assert.deepEqual(await page.evaluate(() => window.calls.map((x) => x.name)), ["ADMIN_RF_GET"]);
+  await page.evaluate(() => (window.confirmed = true));
+  await remove.click();
+  assert.deepEqual(await page.evaluate(() => window.calls.at(-1)), {
+    name: "ADMIN_RF_LEARN_RESET",
+    payload: { confirmation: "reset_rf", expectedRevision: 7 },
+  });
+  assert.equal(await page.evaluate(() => window.refreshes), 1);
+  const empty = await setup(t, browser, origin, "rf");
+  assert.equal(await empty.getByRole("button", { name: "Remove stored remote" }).count(), 0, "nothing to remove");
+});
 
 
 test('Pending controller verification blocks updates and Check again reads fresh controller status',async t=>{
