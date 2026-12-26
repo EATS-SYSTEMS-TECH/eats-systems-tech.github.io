@@ -172,11 +172,13 @@ body[data-product="manager"] #manager-root {
     border-radius: 0;
     flex-shrink: 0;
   }
-  /* The organization's own part of the menu stands on a light grey panel. */
+  /* The organization's own part of the menu is a light grey band from edge to edge. */
   .manager-nav .manager-organization-area {
-    padding: 14px 10px;
-    border: 1px solid #e0e6ee;
-    border-radius: 16px;
+    margin-inline: calc(-1 * var(--wm-nav-pad, 17px));
+    width: auto;
+    max-width: none;
+    padding: 18px var(--wm-nav-pad, 17px);
+    border: 0;
     background: #eff2f6;
   }
   .manager-nav .manager-personal-navigation:has(+ .manager-organization-area) { padding-bottom: 0; border: 0; }
@@ -306,6 +308,7 @@ body[data-product="manager"] #manager-root {
       }
       &.wm-expanded {
         flex-flow: column nowrap;
+        --wm-nav-pad: 15px;
         border-radius: 22px 22px 0 0;
         box-shadow: 0 -12px 52px #10285130;
         padding: 12px 15px 22px;

@@ -62,11 +62,12 @@ test("Organization people is one symmetrical grid, and the menu names and separa
         const titles = [...document.querySelectorAll(".manager-nav .manager-nav-title")].map(each => getComputedStyle(each));
         return {
           titles: titles.length, strong: titles.every(each => parseFloat(each.fontSize) >= 16 && Number(each.fontWeight) >= 700),
+          edgeToEdge: (([nav, area]) => Math.abs(area.width - nav.clientWidth) <= 1)([document.querySelector(".manager-nav"), document.querySelector(".manager-organization-area").getBoundingClientRect()]),
           oneColumn: (nav => nav.scrollWidth <= nav.clientWidth)(document.querySelector(".manager-nav")),
           apart: getComputedStyle(document.querySelector(".manager-organization-area")).backgroundColor !== getComputedStyle(document.querySelector(".manager-nav")).backgroundColor,
         };
       });
-      assert.deepEqual(menu, { titles: 4, strong: true, oneColumn: true, apart: true });
+      assert.deepEqual(menu, { titles: 4, strong: true, edgeToEdge: true, oneColumn: true, apart: true });
     } finally { await page.close(); }
   });
 });
