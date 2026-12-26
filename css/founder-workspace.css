@@ -47,27 +47,6 @@ body.platform-management-page .platform-shell {
   max-width: none;
   width: 100%;
 }
-.founder-symbol { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.founder-nav { display: flex; gap: 14px; margin-block: 0 16px; }
-.founder-nav a {
-  display: flex;
-  hyphens: auto;
-  gap: 8px;
-  padding: 6px 8px 3px;
-  border-bottom: 3px solid transparent;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--sub);
-  text-decoration: none;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  text-align: center;
-  transition: background .16s, color .16s;
-}
-.founder-nav a[aria-current] { color: var(--blue); border-bottom-color: currentColor; font-weight: 700; background: var(--hover); }
-.founder-nav a:hover { background: var(--hover); color: var(--blue); }
 body.platform-management-page .platform-heading {
   display: flex;
   align-items: flex-start;
@@ -237,7 +216,6 @@ html[dir="rtl"] .platform-management-page .platform-eyebrow::before { order: 1; 
   @keyframes founder-enter { from { opacity: .4; transform: translateX(var(--edge)); } }
 }
 @media (max-width:1120px) {
-  .founder-nav { margin-inline-start: 0; gap: 5px; }
   /* Leave the bottom row readable beside the accessibility launcher. */
   .founder-workspace .founder-preview .founder-preview__toggle {
     position: relative;
@@ -270,10 +248,8 @@ html[dir="rtl"] .platform-management-page .platform-eyebrow::before { order: 1; 
   .founder-workspace .founder-metrics.four .founder-metric-icon { width: 32px; height: 34px; border-radius: 10px; }
   .founder-workspace .founder-metrics.four .founder-metric-icon svg { width: 19px; height: 19px; }
   .founder-workspace .founder-caption { font-size: 12px; }
-  .founder-nav a { font-size: 13px; padding-inline: 4px; }
 }
 @media (max-width:800px) {
-  .founder-nav { order: 5; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); flex: 1 0 100%; }
   .founder-workspace .founder-metrics.four { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:655px) {
@@ -293,18 +269,15 @@ html[dir="rtl"] .platform-management-page .platform-eyebrow::before { order: 1; 
   .platform-management-page .founder-scene { inset-inline-end: 0; width: 44%; }
 }
 @media (max-width:420px) {
-  .founder-nav:not(:lang(he), :lang(en)) .founder-symbol { display: none; }
   body.platform-management-page .platform-heading > :not(img) { max-width: 61%; }
   .platform-management-page .founder-scene { width: 41%; }
   .platform-management-page .platform-eyebrow::before { display: none; }
   .founder-workspace .founder-metrics.four .founder-metric { padding: 9px 6px; gap: 6px; }
   .founder-workspace .founder-caption { font-size: 11.5px; }
   .founder-workspace .founder-toolbar { padding-inline: 10px; }
-  .founder-nav a { gap: 4px; }
 }
 @media (max-width:355px) {
   .founder-workspace .founder-metrics.four .founder-metric-icon { display: none; }
-  .founder-nav a { font-size: 12px; }
   body.platform-management-page .platform-heading h1 { font-size: 19px; }
 }
 /* Long compound titles get a full line with the scene beside the subtitle. */

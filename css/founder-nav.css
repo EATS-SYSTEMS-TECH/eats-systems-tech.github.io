@@ -1,0 +1,66 @@
+/* The bar shared by the five founder-only pages. */
+.founder-nav {
+  --nav-ink: #506481;
+  --nav-blue: #105cf6;
+  --nav-hover: #f6f9ff;
+  --nav-line: #cbd8ec;
+  display: flex;
+  gap: 8px;
+  margin-block: 0 16px;
+  font: 600 14px/1.35 Manrope, Rubik, Arial, sans-serif;
+}
+.founder-nav .founder-symbol { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.founder-nav a {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 8px 3px;
+  border-bottom: 3px solid transparent;
+  color: var(--nav-ink);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  transition: background .16s, color .16s;
+}
+.founder-nav a[aria-current] { color: var(--nav-blue); border-bottom-color: currentColor; font-weight: 700; background: var(--nav-hover); }
+.founder-nav a:hover { background: var(--nav-hover); color: var(--nav-blue); text-decoration: none; }
+.founder-nav a:focus-visible { outline: 3px solid #497ee5; outline-offset: 2px; }
+.founder-nav a[data-founder-nav="home"] { margin-inline-end: 9px; }
+.founder-nav a[data-founder-nav="platform"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 13px 10px;
+  inset-inline-start: -9px;
+  width: 1px;
+  background: var(--nav-line);
+}
+/* Pages without the founder workspace gutter. */
+.factory-workstation-active .founder-nav {
+  margin: 0;
+  padding: 5px max(3%, (100% - 1582px) / 2);
+  background: #fff;
+  border-bottom: 1px solid #dce6f5;
+}
+.social-media:has(> .founder-nav) { padding-block-start: 0; }
+.social-media .founder-nav { margin-block-end: 0; }
+
+@media (max-width: 1120px) {
+  .founder-nav { gap: 4px; font-size: 13px; }
+  .founder-nav a { padding-inline: 5px; gap: 6px; }
+}
+/* Six entries in two rows of three, so every page stays visible on a phone. */
+@media (max-width: 800px) {
+  .founder-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: 12.5px; }
+  .founder-nav a { flex-direction: column; gap: 4px; min-width: 0; padding: 7px 3px 5px; overflow-wrap: anywhere; }
+  .founder-nav a[data-founder-nav="home"] { margin-inline-end: 0; }
+  .founder-nav a[data-founder-nav="platform"]::before { display: none; }
+}
+@media (max-width: 355px) {
+  .founder-nav { font-size: 11px; }
+  .founder-nav a { padding-inline: 1px; }
+}

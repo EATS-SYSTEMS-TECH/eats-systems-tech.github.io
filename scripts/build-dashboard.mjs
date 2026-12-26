@@ -42,11 +42,13 @@ await Promise.all([
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
+const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=20261226nav1" />';
 function founderPage(view, stylesheet, version = "20261216founder1") {
   return profilePage
     .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
     .replace("  </head>", [
-      '    <link rel="stylesheet" href="/css/founder-workspace.css?v=20261222bars1" />',
+      '    <link rel="stylesheet" href="/css/founder-workspace.css?v=20261226nav1" />',
+      founderNavStyle,
       `    <link rel="stylesheet" href="/css/founder-${stylesheet}.css?v=${version}" />`,
       "  </head>",
     ].join("\n"));
@@ -80,7 +82,11 @@ await mkdir(path.dirname(factoryPage), { recursive: true });
 await writeFile(factoryPage, profilePage
   .replace('data-product=""', 'data-product="" data-platform-view="factory"')
   .replace("<title>Products | WIFIGATE</title>", "<title>Dashboard | WIFIGATE</title>")
-  .replace("  </head>", '    <link id="factory-workstation-style" rel="stylesheet" href="/css/factory-workstation.css?v=20261225bars1" />\n  </head>'));
+  .replace("  </head>", [
+    '    <link id="factory-workstation-style" rel="stylesheet" href="/css/factory-workstation.css?v=20261226nav1" />',
+    founderNavStyle,
+    "  </head>",
+  ].join("\n")));
 const managerManagementPage = path.join(
   root,
   "dashboard/manager/platform/index.html",

@@ -5,9 +5,10 @@ import { mountSocialHistory } from "./social-history.js?v=20261224threads1";
 import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
 import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
-import { pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
+import { canOpenFactory, pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import { founderAreaName } from "./founder-areas.js";
+import { createFounderNav } from "./founder-nav.js?v=20261226nav1";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";
@@ -82,8 +83,10 @@ signOutButton.addEventListener("click", async () => {
 if (!hebrew && language !== "en") byId("main-content").lang = "en";
 document.title = copy("מדיה חברתית | WIFIGATE", document.title);
 byId("social-title").textContent = copy("מדיה חברתית", "Social Media");
-byId("dashboard-back").textContent = copy("חזרה לדשבורד", "Back to dashboard");
-byId("dashboard-back").href = dashboardHref;
+const backLink = byId("dashboard-back");
+backLink.textContent = copy("חזרה לדשבורד", "Back to dashboard");
+backLink.href = dashboardHref;
+const founderNav = createFounderNav({ area: "social-media", language });
 byId("social-file-label").textContent = copy("גררו לכאן תמונה או סרטון", "Drop a photo or video here");
 byId("social-channels-link").querySelector("span").textContent = copy("ערוצי הסושיאל של WIFIGATE", "WIFIGATE social channels");
 byId("social-channels-link").setAttribute("aria-label", copy("ערוצי הסושיאל של WIFIGATE (נפתח בלשונית חדשה)", "WIFIGATE social channels (opens in a new tab)"));
@@ -579,6 +582,8 @@ async function showAccount(identity, ticket) {
   if (ticket !== generation) return;
   profile.update({ platformRole: account.platformRole }, account.user);
   profile.avatar.bind(identity);
+  // The same verified founder check as the other founder pages.
+  if (canOpenFactory(account)) backLink.replaceWith(founderNav);
   renderProductSwitcher(byId("product-switcher"), account, "", language, "social-media");
   mountRoleGuideButton({ language, productOptions: visibleProductIds, context: () => ({
     product: "manager", plan: account.platformRole === "admin" ? "admin" : account.products.manager?.role,
@@ -590,6 +595,7 @@ initializeSiteAuth(async (identity) => {
   const ticket = ++generation;
   user = identity;
   profile.clear();
+  founderNav.replaceWith(backLink);
   signOutButton.disabled = !identity;
   clearProductSwitcher(byId("product-switcher"));
   document.querySelector("[data-role-guide=open]")?.remove();

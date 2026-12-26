@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { SITE_LANGUAGES, RTL_LANGUAGES } from "../js/site-languages.js";
 import { localeQuery } from "../js/site-locale.js";
+import { founderAreaName } from "../js/founder-areas.js";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 const languages = SITE_LANGUAGES.map(x => x.code);
@@ -83,9 +84,9 @@ test("Founder navigation, production plan policy and account details in every pu
     const title = tr("Platform management", "ניהול הפלטפורמה");
     assert.equal(await page.locator("#platform-title").textContent(), title);
     assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
-    assert.equal(await page.locator(".founder-nav [aria-current=page]").textContent(), title);
-    assert.equal(await page.locator(".founder-nav a").nth(1).getAttribute("href"), "/dashboard/reservations/" + localeQuery(code));
-    assert.equal(await page.locator(".founder-nav a").nth(1).textContent(), tr("Product reservations", "הזמנות מוצרים"));
+    assert.equal(await page.locator(".founder-nav [aria-current=page]").textContent(), founderAreaName(code, "platform"));
+    assert.equal(await page.locator(".founder-nav a").nth(2).getAttribute("href"), "/dashboard/reservations/" + localeQuery(code));
+    assert.equal(await page.locator(".founder-nav a").nth(2).textContent(), founderAreaName(code, "reservations"));
     await page.locator(".founder-scene").evaluate(img => img.decode());
     const plan = page.locator(".platform-admin-product-select");
     assert.equal(await plan.inputValue(), "all");

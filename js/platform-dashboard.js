@@ -43,6 +43,7 @@ import { mountManagerPreview, mountPayPreview } from "./founder-preview-workspac
 import { localeDirection, localePrefix, localeQuery } from "./site-locale.js";
 import { loadDashboardCopy, loadFounderCopy, loadManagerCopy, loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { prepareFounderWorkspace } from "./founder-workspace.js";
+import { createFounderNav } from "./founder-nav.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
@@ -199,6 +200,9 @@ if (!selectedProduct) {
   if (factoryPage) $("[data-copy=intro]").hidden = true;
 }
 const founders = adminPage ? prepareFounderWorkspace({ area: founderArea, directoryRoot, language }) : null;
+// Added to the page only after the founder and two-step checks pass.
+const founderNav = founderArea ? createFounderNav({ area: founderArea, language }) : null;
+const showFounderNav = () => $(".platform-heading").before(founderNav);
 renderPlatformLanguage(
   $("#platform-language"),
   language,
@@ -258,6 +262,7 @@ function clearPrivate() {
   }
   home?.clear();
   founders?.clear();
+  founderNav?.remove();
   disposeFounderPreview?.();
   disposeFounderPreview = undefined;
   if (activeFounderPreview) {
@@ -680,6 +685,8 @@ async function refresh() {
         showSecurity();
         return;
       }
+      // Approving a desktop sign-in stays a page of its own.
+      if (!desktopRequest) showFounderNav();
       const signIn = identity.platformRole === "admin"
         ? await user.getIdTokenResult().catch(() => null)
         : null;
@@ -719,6 +726,7 @@ async function refresh() {
         return;
       }
       founders.show();
+      showFounderNav();
       if (reservationsPage) {
         reservationsAdmin = createReservationsAdmin({ root: directoryRoot, user, language });
         return;

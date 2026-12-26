@@ -1,0 +1,103 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { SITE_LANGUAGES, RTL_LANGUAGES } from "../js/site-languages.js";
+import { localeQuery } from "../js/site-locale.js";
+import { founderAreaIds, founderAreaName } from "../js/founder-areas.js";
+import { startSite, scenario } from "./platform-test-fixtures.mjs";
+
+const founder = { platformRole: "admin", admin: true, enrolled: true, verified: true, manager: "active", host: "active" };
+const shots = process.env.WIFIGATE_FOUNDER_NAV_SCREENSHOTS;
+
+async function open(page, url) {
+  await page.goto(url);
+  if (url.includes("/social-media/")) {
+    // The first-paint loader holds this page for seven seconds. It stops early
+    // when the account has no access.
+    await page.locator("#social-status").evaluate(status => new Promise(done => {
+      const check = () => {
+        const progress = document.getElementById("social-loading-progress");
+        if (progress?.value === 4 || document.querySelector("#social-access-status #social-status:not(:empty)") && /מייסדים/.test(status.textContent)) done();
+        else requestAnimationFrame(check);
+      };
+      check();
+    }));
+    await page.clock.fastForward(7000);
+  }
+}
+
+async function founderScenario(t, options) {
+  const { origin, browser } = await startSite(t);
+  const view = await scenario(browser, options);
+  t.after(() => view.context.close());
+  const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-firebase-appcheck" };
+  await view.context.route("**/api/v1/social-media/**", route => route.request().method() === "OPTIONS"
+    ? route.fulfill({ status: 204, headers })
+    : options.platformRole === "admin"
+    ? route.fulfill({ headers, json: {
+      stagingEnabled: true, publishingEnabled: false, uploadLimit: 12582912, captionLimit: 2200, captionRequired: false,
+      mediaTypes: ["image/jpeg", "image/png", "video/mp4"], selectablePlatforms: ["youtube", "facebook"],
+    } })
+    : route.fulfill({ status: 403, headers, json: { error: { code: "FORBIDDEN" } } }));
+  await view.page.emulateMedia({ reducedMotion: "reduce" });
+  await view.page.clock.install();
+  return { origin, ...view };
+}
+
+test("Every founder page opens with the dashboard and all five areas, in every language", async t => {
+  const { origin, page } = await founderScenario(t, founder);
+  for (const { code } of SITE_LANGUAGES) await t.test(code, async () => {
+    const query = localeQuery(code);
+    const paths = ["/dashboard/", ...founderAreaIds.map(id => `/dashboard/${id}/`)].map(path => path + query);
+    for (const area of founderAreaIds) {
+      await open(page, origin + `/dashboard/${area}/${query}`);
+      const nav = page.locator(".founder-nav");
+      await nav.waitFor();
+      const links = nav.locator("a");
+      assert.deepEqual(await links.evaluateAll(all => all.map(link => link.getAttribute("href"))), paths, area);
+      const labels = await links.allTextContents();
+      assert.deepEqual(labels.slice(1), founderAreaIds.map(id => founderAreaName(code, id)), area);
+      if (code === "he") assert.equal(labels[0], "דשבורד");
+      else if (code !== "en") assert.ok(labels[0] && labels[0] === await nav.getAttribute("aria-label"));
+      assert.deepEqual(await nav.locator("[aria-current=page]").evaluateAll(all => all.map(link => link.dataset.founderNav)), [area]);
+      for (const width of [320, 390, 820, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const layout = await nav.evaluate(async bar => {
+          await document.fonts.ready;
+          const boxes = [...bar.children].map(link => link.getBoundingClientRect());
+          return {
+            clipped: [bar, ...bar.children].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            outside: boxes.some(box => box.left < -1 || box.right > innerWidth + 1 || box.height < 44),
+            first: boxes[0].left < boxes[1].left ? "left" : "right",
+            page: document.documentElement.scrollWidth - innerWidth,
+          };
+        });
+        assert.deepEqual(layout, { clipped: [], outside: false, first: RTL_LANGUAGES.has(code) ? "right" : "left", page: layout.page }, `${area} at ${width}`);
+        assert.ok(layout.page <= 0, `${area} at ${width} scrolls sideways`);
+        if (shots && ["he", "en", "de", "el"].includes(code)) await page.screenshot({ path: `${shots}/${code}-${area}-${width}.png` });
+      }
+    }
+  });
+});
+
+test("The bar opens the next page in the same language", async t => {
+  const { origin, page } = await founderScenario(t, founder);
+  await open(page, origin + "/dashboard/reservations/?lang=he");
+  await page.locator('.founder-nav [data-founder-nav="factory"]').click();
+  await page.waitForURL(origin + "/dashboard/factory/?lang=he");
+  await page.locator('.founder-nav [data-founder-nav="home"]').click();
+  await page.waitForURL(origin + "/dashboard/?lang=he");
+});
+
+for (const [name, options] of [
+  ["a user", { ...founder, platformRole: null, admin: false, hostRole: "user" }],
+  ["a founder without two-step verification", { ...founder, verified: false }],
+]) test(`The bar stays closed for ${name}`, async t => {
+  const { origin, page } = await founderScenario(t, options);
+  for (const area of founderAreaIds) {
+    const profile = page.waitForResponse(response => /\/api\/v1\/platform\/me/.test(response.url()));
+    await open(page, origin + `/dashboard/${area}/?lang=he`);
+    await profile;
+    await page.locator("#product-switcher-button").waitFor();
+    assert.equal(await page.locator(".founder-nav").count(), 0, area);
+  }
+});
