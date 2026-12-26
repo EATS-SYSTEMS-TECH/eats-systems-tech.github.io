@@ -35,13 +35,14 @@ const directoryResponse = {
 };
 
 async function waitForDirectory(page) {
-  // Counts exist as unavailable placeholders before the request completes.
+  // The counts (all accounts, founders, users) show a dash until the request
+  // completes.
   await page.waitForFunction(
     () =>
       Array.from(
-        document.querySelectorAll(".platform-admin-counts strong"),
+        document.querySelectorAll(".founder-metric[data-role] strong"),
         (node) => node.textContent,
-      ).join("|") === "2|12|14",
+      ).join("|") === "14|2|12",
   );
 }
 
@@ -112,15 +113,16 @@ test("Manager keeps its workspace separate from the directional shared administr
       );
       await page.waitForFunction(
         () =>
-          document
-            .querySelector('.platform-admin-business [data-product="manager"]')
-            ?.getAttribute("aria-pressed") === "true",
+          document.querySelector(".platform-admin-product-select")?.value ===
+          "manager",
       );
       await waitForDirectory(page);
       assert.equal(directoryCalls.at(-1).get("product"), "manager");
       assert.deepEqual(
-        await page.locator(".platform-admin-counts strong").allTextContents(),
-        ["2", "12", "14"],
+        await page
+          .locator(".founder-metric[data-role] strong")
+          .allTextContents(),
+        ["14", "2", "12"],
       );
       assert.equal(
         await page

@@ -245,6 +245,22 @@ test("events, Auto Open, RF learning and history respond through the actual work
     expectedRevision: remote.revision,
   });
   assert.equal(data.gate("DEMO-24980").remote.learning, false);
+  const saved = (await connection.command("ADMIN_RF_GET")).data;
+  assert.equal(saved.rfCode.present, true);
+  await assert.rejects(
+    connection.command("ADMIN_RF_LEARN_RESET", { expectedRevision: saved.revision }),
+    /INVALID_CONFIG/,
+  );
+  const removed = (await connection.command("ADMIN_RF_LEARN_RESET", {
+    confirmation: "reset_rf",
+    expectedRevision: saved.revision,
+  })).data;
+  assert.equal(removed.reset, true);
+  assert.deepEqual(
+    (await connection.command("ADMIN_RF_GET")).data,
+    { rfCode: { present: false, codeHex: "", bits: 0, protocol: 0 }, revision: removed.revision },
+  );
+  assert.ok(removed.revision > saved.revision);
   const days = (await connection.command("ADMIN_LIST_HISTORY", {})).data;
   const history = (
     await connection.command("ADMIN_LIST_HISTORY", { dayKey: days.days[0][0] })

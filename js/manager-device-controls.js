@@ -294,7 +294,7 @@ export async function renderManagerDeviceControls({
     if (data.rfCode?.present)
       button(t("מחיקת השלט השמור", "Remove stored remote"), () =>
         save(
-          "ADMIN_RF_RESET",
+          "ADMIN_RF_LEARN_RESET",
           { confirmation: "reset_rf" },
           t("למחוק את השלט השמור במערכת?", "Remove the stored remote?"),
         ),

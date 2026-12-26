@@ -362,6 +362,17 @@ export class ManagerExampleConnection {
           learning: gate.remote.learning,
         };
         break;
+      case "ADMIN_RF_LEARN_RESET":
+        if (payload.confirmation !== "reset_rf") throw new Error("INVALID_CONFIG");
+        gate.remote.saved = gate.remote.learning = gate.remote.detected = false;
+        gate.revision++;
+        this.data.log(gate.id, "Remote removed");
+        value = {
+          reset: true,
+          rfCode: { present: false, codeHex: "", bits: 0, protocol: 0 },
+          revision: gate.revision,
+        };
+        break;
       case "ADMIN_GET_STORAGE_HEALTH":
         value = {
           credentialReplicasHealthy: true,
