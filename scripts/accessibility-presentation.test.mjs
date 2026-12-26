@@ -45,7 +45,7 @@ test("For Business band keeps equal plan columns, a white title, its overlay and
         assert.equal(result.header, width <= 900 ? 1 : 2, `${width}/${dir}`);
         assert.equal(result.display, "grid"); assert.equal(result.count, 2);
         assert.equal(result.titleColor, "rgb(255, 255, 255)");
-        assert.equal(result.overlayPointer, "none"); assert.equal(result.overlayGrid, "38px 38px, 38px 38px");
+        assert.equal(result.overlayPointer, "none"); assert.match(result.overlayGrid, /^38px 38px(?:, 38px 38px)?$/, "one size for both grid layers, once or repeated by the browser");
         assert.notEqual(result.mask, "none");
       } finally { await page.close(); }
     }

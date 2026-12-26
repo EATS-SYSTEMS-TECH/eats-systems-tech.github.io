@@ -35,9 +35,10 @@ try {
       assert.ok(Math.abs(menuBounds.right - width) <= 1, `${locale} at ${width}px: menu reaches right edge`);
       assert.ok(Math.abs(menuBounds.top - 68) <= 1, `${locale} at ${width}px: menu begins below the header`);
       assert.ok(menuBounds.bottom < 914, `${locale} at ${width}px: menu ends at content height, above the viewport bottom`);
-      // 292px for the six rows plus 72px for the two product rows listed
-      // under For Business (WIFIGATE Manager, WIFIGATE Host).
-      assert.ok(Math.abs(menuBounds.bottom - menuBounds.top - 364) <= 4, `${locale} at ${width}px: menu matches the reference height`);
+      // Six rows. Use cases and For Business start closed; each opens its own
+      // pages below it.
+      assert.deepEqual(await page.locator(".nav__links-wrapper button[aria-expanded]").evaluateAll((groups) => groups.map((group) => group.getAttribute("aria-expanded"))), ["false", "false"], `${locale} at ${width}px: both groups start closed`);
+      assert.ok(Math.abs(menuBounds.bottom - menuBounds.top - 308) <= 4, `${locale} at ${width}px: menu matches the reference height`);
       const toggle = page.locator(".nav__toggle");
       const openIcon = await toggle.evaluate((button) => [...button.querySelectorAll(".nav__toggle-bar")].map((bar) => {
         const style = getComputedStyle(bar);

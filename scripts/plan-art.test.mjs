@@ -34,8 +34,8 @@ test("built Host and Manager pages stand a drawing on their plan cards, and the 
   }
   for (const file of ["wifigate-manager/index.html", "he/wifigate-manager/index.html"]) {
     const $ = await read(file), plans = $(".wa-pricing__grid--crest > .wa-plan");
-    assert.deepEqual(plans.map((_, node) => $(node).children("svg.wa-plan__crest").length).get(), [1, 1, 0], `${file}: a gate, the buildings, and the example's own label`);
-    assert.equal(plans.eq(2).find(".wa-plan__name--sticker").length, 1, file);
+    assert.deepEqual(plans.map((_, node) => $(node).children("svg.wa-plan__crest").length).get(), [1, 1], `${file}: a gate and the buildings`);
+    assert.equal(plans.filter(".wa-plan--sticker").length, 0, `${file}: the example is not a price card`);
     assert.equal(plans.filter(".wa-plan--crest-start").length, 2, file);
   }
   const css = await fs.readFile(new URL("../css/automation.css", import.meta.url), "utf8");

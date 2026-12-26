@@ -50,9 +50,9 @@ const reference = (page, scene, time) => page.evaluate(async ([scene, time, vers
 // keeps attributes of currently hidden parts from earlier frames, so frames are
 // compared as rendered, against the same page frozen at that time.
 async function frameShot(page) {
-  await page.locator("[data-scene-pause]").evaluate(button => { button.style.visibility = "hidden"; });
+  await page.locator(".niche-hero [data-scene-pause]").evaluate(button => { button.style.visibility = "hidden"; });
   const png = await page.locator("[data-line-hero-stage]").screenshot();
-  await page.locator("[data-scene-pause]").evaluate(button => { button.style.visibility = ""; });
+  await page.locator(".niche-hero [data-scene-pause]").evaluate(button => { button.style.visibility = ""; });
   return sharp(png).removeAlpha().raw().toBuffer();
 }
 async function frozenShot(url, viewport, time) {
@@ -194,7 +194,7 @@ async function textToggle(page, copy) {
   await page.waitForFunction(() => getComputedStyle(document.querySelector("#niche-hero-text")).visibility === "hidden", {}, { timeout: 2000 });
   const closed = await state();
   assert.deepEqual([closed.attr, closed.expanded, closed.label, closed.title], ["collapsed", "false", copy.showText, copy.showText]);
-  assert.deepEqual([closed.visibility, closed.opacity, closed.scrimVisibility, closed.h1, closed.replayFocusable], ["hidden", 0, "hidden", true, false], "Text and scrim hidden; the h1 stays in the DOM");
+  assert.deepEqual([closed.visibility, closed.opacity, closed.scrimVisibility, closed.h1, closed.replayFocusable], ["hidden", 0, "hidden", true, true], "Text and scrim hidden; the h1 stays in the DOM and replay in the top bar");
   assert.equal(closed.h1Exposed, true, "The h1 stays in the accessibility tree while the block is faded out");
   assert.equal(closed.focused, true, "Focus stays on the toggle");
   assert.deepEqual([closed.hero, closed.stage, closed.text], [open.hero, open.stage, open.text], "Neither the hero nor the art moves");
@@ -245,7 +245,7 @@ try {
         if (width === 390 || width === 1280) {
           await page.reload({ waitUntil: "load" }); await ready(page);
           const copy = JSON.parse(await page.locator("[data-scene-copy]").textContent());
-          const pause = page.locator(".niche-hero__pager [data-scene-pause]"), replay = page.locator(".niche-hero__actions [data-scene-replay]");
+          const pause = page.locator(".niche-hero__pager [data-scene-pause]"), replay = page.locator(".niche-hero__pager [data-scene-replay]");
           assert.equal(await pause.isVisible(), true, "Pause is offered while the art moves");
           assert.deepEqual([await pause.getAttribute("aria-pressed"), await pause.getAttribute("aria-label")], ["false", copy.pause]);
           await moving(page, true);
@@ -295,11 +295,11 @@ try {
       assert.equal(await page.locator(".niche-hero").getAttribute("data-line-hero-state"), "still");
       assert.match(await page.locator("#niche-image").evaluate(image => image.currentSrc), new RegExp(`/assets/img/line-hero/${scene}-still\\.svg\\?v=[0-9a-f]{12}$`));
       assert.equal(await artMarkup(page), await reference(page, scene, scene === "host" ? 27.0 : 27.65));
-      assert.equal(await page.locator("[data-scene-pause]").isVisible(), false);
+      assert.equal(await page.locator(".niche-hero [data-scene-pause]").isVisible(), false);
       await moving(page, false);
       await page.locator("[data-scene-replay]").click();
       assert.equal(await page.locator(".niche-hero").getAttribute("data-line-hero-state"), "playing");
-      assert.equal(await page.locator("[data-scene-pause]").isVisible(), true);
+      assert.equal(await page.locator(".niche-hero [data-scene-pause]").isVisible(), true);
       await moving(page, true);
       await capture(page, `line-hero-${scene}-${locale ? "he" : "en"}-reduced-motion`);
       counts.policy++;

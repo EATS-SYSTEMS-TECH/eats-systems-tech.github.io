@@ -13,16 +13,17 @@ const overlaps = (a, b) => a.x < b.right && a.right > b.x && a.y < b.bottom && a
 const shownRoute = route => !isPageHidden(route.slice(0, -1));
 const routes = ["", "roller-shutters/", "hotels-airbnb/", "shabbat-clock-electric-gate/", "wifigate-host/", "wifigate-manager/", "auto-open/"].filter(shownRoute);
 // Routes without a video: the Shabbat page's photo (unmarked) and the
-// Host/Manager line animations (the same mark, dark on their white hero).
+// Host, Manager and Auto Open line animations (the same mark, dark on their
+// white hero).
 const staticRoutes = new Set(["shabbat-clock-electric-gate/"]);
-const lineRoutes = new Set(["wifigate-host/", "wifigate-manager/"]);
+const lineRoutes = new Set(["wifigate-host/", "wifigate-manager/", "auto-open/"]);
 const report = { schema: "wifigate.video-watermark.browser.v1", kind: "host_browser", status: "RUNNING", cases: [], policyCases: [], failureCases: [], noJavaScriptCases: [], captures: [] };
 const denyAnalytics = () => localStorage.setItem("wifigate-cookie-consent-v1", JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() }));
 const frameSelector = "[data-media-watermark-frame]";
 function owner(page, route) { return page.locator(route ? ".niche-hero" : "#home.hero"); }
 function video(page, route) { return owner(page, route).locator("video"); }
 function playButton(page, route) { return page.locator(route ? "[data-scene-replay]" : "#hero-replay"); }
-function pauseButton(page, route) { return page.locator(route ? "[data-scene-pause]" : "#hero-pause-toggle"); }
+function pauseButton(page, route) { return page.locator(route ? ".niche-hero [data-scene-pause]" : "#hero-pause-toggle"); }
 async function capture(page, name) {
   if (!screenshots) return;
   const bytes = await page.screenshot();
@@ -158,7 +159,7 @@ try {
       result.status = "PASS";
     } finally { await context.close(); }
   }
-  for (const locale of ["", "he/"]) for (const route of ["", "auto-open/"]) {
+  for (const locale of ["", "he/"]) for (const route of ["", "roller-shutters/"]) {
     const context = await browser.newContext({ viewport: { width: locale ? 390 : 1280, height: 900 }, reducedMotion: "reduce" });
     try {
       await context.addInitScript(denyAnalytics); const page = await context.newPage();
@@ -178,7 +179,7 @@ try {
       report.failureCases.push({ route: route || "home", mediaFailurePosterUnmarked: true, status: "PASS" });
     } finally { await context.close(); }
   }
-  for (const locale of ["", "he/"]) for (const route of ["", "wifigate-host/", "shabbat-clock-electric-gate/"].filter(shownRoute)) {
+  for (const locale of ["", "he/"]) for (const route of ["", "wifigate-host/", "wifigate-manager/", "shabbat-clock-electric-gate/"].filter(shownRoute)) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     try {
       const page = await context.newPage(); await page.goto(`${origin}/${locale}${route}`, { waitUntil: "load" });

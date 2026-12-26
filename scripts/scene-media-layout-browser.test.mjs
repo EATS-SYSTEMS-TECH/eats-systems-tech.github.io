@@ -76,8 +76,8 @@ try {
     assert.ok(result.controlHasName && result.control.height >= 43.9 && result.controlHitTarget, `${name}: named touch target is visible and unobstructed`);
     if (home) assert.ok(result.control.bottom < result.media.y + result.media.height / 2, `${name}: home control stays in the upper corner`);
     else {
-      assert.equal(result.primaryActionButtons, 1, `${name}: one replay CTA`);
-      assert.equal(result.primaryActionLinks, 0, `${name}: former CTA links are absent`);
+      assert.equal(result.primaryActionButtons, 0, `${name}: replay is an icon beside pause, not a CTA`);
+      assert.equal(result.primaryActionLinks, 2, `${name}: contact and shop links`);
     }
     for (const key of ["x", "y", "width", "height"]) assert.ok(Math.abs(result.image[key] - result.video[key]) < .5, `${name}: poster/video bounds match`);
     assert.deepEqual(result.videoFraming, result.imageFraming, `${name}: video and poster share the original image crop`);
