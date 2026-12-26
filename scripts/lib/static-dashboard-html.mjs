@@ -14,5 +14,5 @@ export function staticDashboardHtml(html) {
     .replace(/<section id="(?:dashboard|manager|host)-loading"[\s\S]*?<\/section>/g, "")
     .replace(/<noscript>[\s\S]*?<\/noscript>/g, "")
     .replace(/ media="print" data-(?:dashboard|manager|host)-style/g, "")
-    .replace(/(<(?:main|div) class="platform-shell[^"]*")\s+inert\s+aria-busy="true"/, "$1");
+    .replace(/(<(?:main|div) class="platform-shell[^"]*"[^>]*?)\s+inert\s+aria-busy="true"/, "$1");
 }

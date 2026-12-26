@@ -615,7 +615,16 @@ test("workspace isolates failures, follows permissions and keeps history", async
         .fill("new@example.test");
       await team.getByRole("button", { name: "Invite", exact: true }).click();
       await team.locator('[data-invitation-id="invitation-1"]').waitFor();
-      assert.doesNotMatch(await team.innerText(), /created|saved|loaded/i);
+      // No message says that something was created, saved or loaded. The table
+      // of what each role may do is not a message.
+      assert.doesNotMatch(
+        await team.evaluate((panel) => {
+          const copy = panel.cloneNode(true);
+          copy.querySelector(".role-guide-matrix-card").remove();
+          return copy.textContent;
+        }),
+        /created|saved|loaded/i,
+      );
       assert.deepEqual(errors, []);
     },
   );

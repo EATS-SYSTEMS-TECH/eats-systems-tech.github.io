@@ -336,19 +336,28 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       );
       const view = page.locator('[data-workspace-view="my-systems"]');
       await shot(page, "my-systems-desktop");
-      assert.equal(await view.locator(".my-systems > .system-grid > .system-card").count(), 3);
+      // Manager's rows: one per organization, then the systems without one.
+      assert.deepEqual(
+        await view.locator(".my-systems > .manager-systems-row").evaluateAll((rows) =>
+          rows.map((row) => [
+            row.dataset.row,
+            ...[...row.querySelectorAll(".system-card")].map((item) => item.dataset.systemId),
+          ]),
+        ),
+        [["org-grand", "parking"], ["org-seaside"], ["org-city"], ["none", "room-1", "lobby"]],
+      );
       assert.equal(await view.locator(".manager-toolbar h3").innerText(), "My systems");
       assert.equal(
         await card(page, "room-1").locator(".system-card__kind").innerText(),
-        "Gate · 1 gate",
+        "Gate\n1 gate",
       );
       assert.equal(
         await card(page, "parking").locator(".system-card__kind").innerText(),
-        "Dual Control · 2 gates",
+        "Dual Control\n2 gates",
       );
       assert.equal(
         await card(page, "lobby").locator(".system-card__kind").innerText(),
-        "Group · 3 gates",
+        "Group\n3 gates",
       );
       assert.equal(await card(page, "room-1").locator(".manager-icon img").getAttribute("src"), "/assets/host-icons/gate-door-small.svg");
       for (const id of ["room-1", "parking", "lobby"])
@@ -1237,8 +1246,9 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       };
       const rollerIcon = "/assets/host-icons/dual-control-roller-shutter-small.svg";
       for (const [lang, rollerKind, dualKind, workspaceKind] of [
-        ["", "Roller Shutter · 2 gates", "Dual Control · 2 gates", "Roller Shutter · 2 gates"],
-        ["he", "תריס חשמלי · 2 שערים", "שליטה כפולה · 2 שערים", "תריס חשמלי · 2 שערים"],
+        ["", "Roller Shutter\n2 gates", "Dual Control\n2 gates", "Roller Shutter · 2 gates"],
+        // The type is a formal tag, in English in Hebrew too.
+        ["he", "Roller Shutter\n2 שערים", "Dual Control\n2 שערים", "תריס חשמלי · 2 שערים"],
       ]) {
         const suffix = lang ? `&lang=${lang}` : "";
         const { page, errors } = await scenario(overrides, lang ? `?lang=${lang}` : "");
@@ -1746,7 +1756,13 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         "workspace",
         "focus returns to the workspace action",
       );
-      assert.deepEqual(network, [], "the simulator made no request");
+      // The cards behind the window draw their own pictures when they come into
+      // view.
+      assert.deepEqual(
+        network.filter((entry) => !entry.startsWith(`image ${origin}/assets/img/manager/`)),
+        [],
+        "the simulator made no request",
+      );
       assert.equal((await requests(page)).length, before, "and no API call");
       assert.deepEqual(errors, []);
     },
@@ -1772,7 +1788,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           [],
         );
         // A Latin name keeps the page's direction: it lines up on the right
-        // with its kind line, and "Dual Control · 2" stays in reading order.
+        // with its kind line, and the type stays before the number of gates.
         for (const id of ["example-room-212", "example-dual-212", "parking"]) {
           const edges = await textEdges(
             page,
@@ -1785,7 +1801,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           );
         }
         const kind = card(page, "parking").locator(".system-card__kind");
-        assert.equal(await kind.textContent(), "שליטה כפולה · 2 שערים");
+        assert.equal(await kind.innerText(), "Dual Control\n2 שערים");
         assert.equal(await kind.evaluate(line => getComputedStyle(line).direction), "rtl", "shared Hebrew type line follows the page direction");
         await (await cardAction(page, "room-1", "link")).click();
         const dialog = page.locator("dialog.system-dialog[open]");

@@ -237,6 +237,9 @@ test("operating workspaces remain readable and keyboard accessible in both direc
           const trigger = navigation.locator(
             ".manager-organization-picker-trigger",
           );
+          // On a phone, Manager keeps the organizations under More.
+          if (!(await trigger.isVisible()))
+            await navigation.locator(".wm-more").click();
           await trigger.focus();
           await page.keyboard.press("Enter");
           const panel = page.locator(
@@ -257,11 +260,10 @@ test("operating workspaces remain readable and keyboard accessible in both direc
           if (product !== "host")
             assert.deepEqual(
               await page
-                .locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system .manager-muted")
-                .evaluateAll((items) => items.map((item) => item.textContent.split(" · ")[0])),
-              language === "he"
-                ? ["שער", "שליטה כפולה", "תריס חשמלי", "קבוצה"]
-                : ["Gate", "Dual Control", "Roller Shutter", "Group"],
+                .locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system .manager-system-kind-tag")
+                .evaluateAll((items) => items.map((item) => item.textContent)),
+              // A formal tag, in English in Hebrew too.
+              ["Gate", "Dual Control", "Roller Shutter", "Group"],
               "Pay and Manager label the four objects alike",
             );
           assert.deepEqual(errors, []);

@@ -154,7 +154,7 @@ test("a refused request to join stays in the join view; only a Host ban ends the
     if (previousWindow === undefined) delete globalThis.window; else globalThis.window = previousWindow;
   }
 });
-test("an owner-only refusal to an admin refuses one action and keeps the organization", async () => {
+test("a refused API key action refuses one action and keeps the organization", async () => {
   const previous = profileApi.defaults.adapter;
   const previousWindow = globalThis.window;
   const events = [];
@@ -163,20 +163,25 @@ test("an owner-only refusal to an admin refuses one action and keeps the organiz
   const refuse = code => async config => { throw new AxiosError("refused", "ERR_BAD_REQUEST", config, {}, { status: 403, data: { error: { code } }, headers: {}, statusText: "Forbidden", config }); };
   const identity = { getIdToken: async () => "token" };
   try {
-    profileApi.defaults.adapter = refuse("OWNER_REQUIRED");
-    for (const [path, body] of [["/api/v1/organizations/org/api-keys", { name: "Engine" }], ["/api/v1/organizations/org/api-keys/key-1/rotate", { version: 1 }], ["/api/v1/organizations/org/api-keys/key-1/revoke", { version: 1 }], ["/api/v1/organizations/org/api-keys/key-1/reveal", {}]])
-      await assert.rejects(portalRequest(identity, path, "POST", body, "owner-only-intent-1"), error => error.status === 403 && error.code === "OWNER_REQUIRED");
+    // Owners and admins create keys. A key's creator manages it, and the owner
+    // may also revoke it.
+    for (const [code, path, body] of [["API_KEY_MANAGER_REQUIRED", "/api/v1/organizations/org/api-keys", { name: "Engine" }], ["API_KEY_CREATOR_REQUIRED", "/api/v1/organizations/org/api-keys/key-1/rotate", { version: 1 }], ["API_KEY_CREATOR_REQUIRED", "/api/v1/organizations/org/api-keys/key-1/revoke", { version: 1 }], ["API_KEY_CREATOR_REQUIRED", "/api/v1/organizations/org/api-keys/key-1/reveal", {}]]) {
+      profileApi.defaults.adapter = refuse(code);
+      await assert.rejects(portalRequest(identity, path, "POST", body, "api-key-intent-1"), error => error.status === 403 && error.code === code);
+    }
     profileApi.defaults.adapter = refuse("SLO_OWNER_UNAVAILABLE");
     await assert.rejects(portalRequest(identity, "/api/v1/organizations/org/operations/slo-policy", "PUT", { enabled: true, responsibleUid: "someone" }, "slo-intent-000001"), error => error.code === "SLO_OWNER_UNAVAILABLE");
     assert.deepEqual(events, [], "the admin stays in the organization");
     profileApi.defaults.adapter = refuse("TENANT_ACCESS_DENIED");
-    await assert.rejects(portalRequest(identity, "/api/v1/organizations/org/api-keys", "POST", { name: "Engine" }, "owner-only-intent-2"), error => error.code === "TENANT_ACCESS_DENIED");
+    await assert.rejects(portalRequest(identity, "/api/v1/organizations/org/api-keys", "POST", { name: "Engine" }, "api-key-intent-2"), error => error.code === "TENANT_ACCESS_DENIED");
     assert.deepEqual(events, ["TENANT_ACCESS_DENIED"], "lost access to the organization still ends it");
     const { hostHebrew } = await import("../js/host-locale-he.js");
     const { readFile } = await import("node:fs/promises");
     const keys = await readFile(new URL("../js/host-api-keys.js", import.meta.url), "utf8");
-    assert.match(keys, /OWNER_REQUIRED: hostText\("Only the organization owner can manage API keys\."\)/, "create, rotate, revoke and reveal are all the owner's");
-    assert.equal(hostHebrew["Only the organization owner can manage API keys."], "רק הבעלים של הארגון יכולים לנהל מפתחות API.");
+    for (const [code, message] of [["API_KEY_CREATOR_REQUIRED", "Only the creator can reveal or rotate this key. The owner can revoke it."], ["API_KEY_MANAGER_REQUIRED", "An owner or administrator can create API keys."]]) {
+      assert.match(keys, new RegExp(`${code}:\\s*"${message.replaceAll(".", "\\.")}"`), `${code} says who can do it`);
+      assert.match(hostHebrew[message] ?? "", /[א-ת]/, `${code} has Hebrew`);
+    }
     assert.equal(hostHebrew["Only an organization owner can reveal a key."], undefined);
     const health = await readFile(new URL("../js/host-service-health.js", import.meta.url), "utf8");
     assert.match(health, /SLO_OWNER_UNAVAILABLE: hostText\(/, "the targets form says why the responsible member was refused");
@@ -252,8 +257,9 @@ test("an organization member without a Host plan (role null) is approved, never 
 test("Host views follow the Host plan and workspace.permissions, never role names", () => {
   const ids = options => allowedWorkspaceViews(options).map(view => view.id);
   const owner = ["read", "organization:write", "members:write", "systems:write", "reservations:write", "invitations:write", "billing:write", "integrations:write", "operations:write"];
-  assert.deepEqual(ids({ plan: true, permissions: owner }), ["my-systems", "my-organizations", "systems", "calendar", "bookings", "activity", "connect", "settings", "invitations"]);
-  assert.deepEqual(ids({ plan: false, permissions: ["read", "reservations:write", "invitations:write", "operations:write"] }), ["choose-organization", "systems", "calendar", "bookings", "activity", "settings", "invitations"]);
+  const staff = ["read", "reservations:write", "invitations:write", "operations:write"];
+  assert.deepEqual(ids({ plan: true, permissions: owner }), ["my-systems", "my-organizations", "systems", "calendar", "bookings", "api-keys", "settings", "invitations"]);
+  assert.deepEqual(ids({ plan: false, permissions: staff }), ["choose-organization", "systems", "calendar", "bookings", "settings", "invitations"]);
   assert.deepEqual(ids({ plan: false, permissions: ["read"] }), ["choose-organization", "systems", "calendar", "bookings", "settings", "invitations"]);
   assert.deepEqual(ids({ plan: true }), ["my-systems", "my-organizations", "settings", "invitations"]);
   assert.deepEqual(ids({ plan: false }), ["choose-organization", "settings", "invitations"]);
@@ -263,7 +269,8 @@ test("Host views follow the Host plan and workspace.permissions, never role name
   assert.equal(homeView({ plan: false }), "choose-organization");
   assert.equal(homeView({ pending: true }), "invitations");
   const tabs = options => allowedSettingsTabs(options).map(tab => tab.id);
-  assert.deepEqual(tabs({ permissions: owner }), ["organization", "team", "billing", "support", "account"]);
+  assert.deepEqual(tabs({ permissions: owner }), ["organization", "team", "billing", "connections", "activity", "support", "account"]);
+  assert.deepEqual(tabs({ permissions: staff }), ["organization", "activity", "account"]);
   assert.deepEqual(tabs({ permissions: ["read", "systems:write"] }), ["organization", "account"]);
   assert.deepEqual(tabs({ platformAdmin: true }), ["support", "account"]);
 });
@@ -272,9 +279,8 @@ test("old view ids and labels stay working deep links", () => {
   assert.equal(at(""), "my-systems");
   assert.equal(at("", "systems"), "systems");
   assert.equal(at("?view=reservations"), "bookings");
-  assert.equal(at("?view=operations"), "activity");
-  for (const old of ["integrations", "automation", "api-keys", "api-integrations"]) assert.equal(at("?view=" + old), "connect", old);
-  for (const [old, tab] of [["team", "team"], ["billing", "billing"], ["invoices", "billing"], ["support", "support"], ["organization", "organization"], ["account", "account"]]) {
+  for (const old of ["api-keys", "api-integrations"]) assert.equal(at("?view=" + old), "api-keys", old);
+  for (const [old, tab] of [["team", "team"], ["billing", "billing"], ["invoices", "billing"], ["support", "support"], ["organization", "organization"], ["account", "account"], ["connect", "connections"], ["integrations", "connections"], ["automation", "connections"], ["activity", "activity"], ["operations", "activity"], ["jobs-calendar", "activity"], ["service-health", "activity"]]) {
     assert.equal(at("?view=" + old), "settings", old);
     assert.equal(settingsTabFor(old), tab);
   }
@@ -558,8 +564,9 @@ test("a booking's guest carries only the details that hold something", () => {
 });
 test("in Hebrew הזמנות are bookings only: team invitations and guest links never use the word", async () => {
   const { hostHebrew } = await import("../js/host-locale-he.js");
+  // The API instructions call a booking a reservation, as the API itself does.
   for (const [key, value] of Object.entries(hostHebrew))
-    if (/invit|guest link/i.test(key) && !/booking/i.test(key) && key !== "Guest invitation automation API")
+    if (/invit|guest link/i.test(key) && !/booking|reservation/i.test(key) && key !== "Guest invitation automation API")
       assert.doesNotMatch(value, /הזמנ/, key);
   assert.equal(hostHebrew["+ Booking"], "+ הזמנה");
   assert.equal(hostHebrew["Create guest link"], "יצירת קישור לאורח");
@@ -585,7 +592,11 @@ test("no Host copy names rooms: a booking system's items are IDs and connections
   const { hostHebrew } = await import("../js/host-locale-he.js");
   const { readFile, readdir } = await import("node:fs/promises");
   const room = /\brooms?\b/i;
+  // The one place for a room: the note that tells a guest where to go.
+  const guestNote = "Access note: room or apartment";
+  assert.match(await readFile(new URL("../js/host-access-note.js", import.meta.url), "utf8"), new RegExp(`\\["apartment", "${guestNote}", \\d+\\]`));
   for (const [key, value] of Object.entries(hostHebrew)) {
+    if (key === guestNote) continue;
     assert.doesNotMatch(key, room, key);
     // "חדר כושר" is the gym icon's name, not a room.
     assert.doesNotMatch(value.replaceAll("חדר כושר", ""), /חדר/, key);

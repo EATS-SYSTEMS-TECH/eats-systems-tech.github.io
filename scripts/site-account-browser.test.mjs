@@ -2,6 +2,7 @@
 // Firebase Auth is a stub served in place of the gstatic SDK: no network sign-in
 // and no real account. Run after the site build:
 //   node --test scripts/site-account-browser.test.mjs
+import { installAppCheckFixture } from "./app-check-browser-fixture.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -83,9 +84,11 @@ async function scenario(browser, origin, options = {}) {
     const url = route.request().url();
     return route.fulfill({
       contentType: "application/javascript",
-      body: url.endsWith("firebase-app.js") ? "export const initializeApp = (value) => value; export const getApps = () => [];" : authStub(live),
+      body: authStub(live),
     });
   });
+  // Auth starts only after App Check does.
+  if (firebase) await installAppCheckFixture(context);
   // The dashboard behind the menu entry stays offline.
   await context.route("https://api.wifigate.io/**", (route) => route.abort());
   await context.route(`${PHOTO_URL}**`, (route) =>
@@ -252,7 +255,7 @@ test("signed-in account in the shared header", async (t) => {
       await page.goto(origin + pagePath(code));
       await signedInHeader(page);
       const link = page.locator("[data-account-dashboard]");
-      assert.equal(await link.getAttribute("href"), code === "he" ? "/dashboard/?lang=he" : "/dashboard/");
+      assert.equal(await link.getAttribute("href"), code === "en" ? "/dashboard/" : `/dashboard/?lang=${code}`);
       await page.locator("#account-button").click();
       await link.click();
       await page.waitForURL((url) => url.pathname === "/dashboard/");

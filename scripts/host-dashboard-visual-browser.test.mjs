@@ -64,19 +64,23 @@ test("the Host dashboard keeps the fixes from its visual review", async (t) => {
   const site = await startHostSite(t);
 
   await t.test(
-    "the product pill sits at the centre of the window at every width beside the sidebar, as on Pay and Manager",
+    "the product menu sits beside the brand at every width beside the sidebar, as on the profile and Manager",
     async () => {
       for (const width of [1440, 1279, 1100, 960]) {
-        const centre = width / 2;
         const { page, errors } = await openWorkspace(t, site, fixture(), {
           real: true,
           viewport: { width, height: 900 },
         });
         await loaded(page, "my-systems");
-        const pill = await box(page, "#product-switcher");
+        const brand = await box(page, ".host-topbar .brand img");
+        const menu = await box(page, "#product-switcher");
+        const gap = menu.left - brand.right;
+        assert.ok(gap >= 0 && gap <= 60, `${width}px: ${gap}px after the brand`);
         assert.ok(
-          Math.abs((pill.left + pill.right) / 2 - centre) <= 2,
-          `${width}px: pill centre ${(pill.left + pill.right) / 2}, expected ${centre}`,
+          Math.abs(
+            (menu.top + menu.bottom) / 2 - (brand.top + brand.bottom) / 2,
+          ) <= 2,
+          `${width}px: the menu and the brand share one line`,
         );
         const bar = await box(page, ".host-topbar");
         assert.ok(bar.left >= -1 && bar.right <= width + 1, `${width}px bar`);
@@ -651,8 +655,8 @@ test("the product picker speaks Hebrew in its labels and keeps 44px header contr
   );
   // Product names keep Latin order within the Hebrew card layout.
   for (const tile of await page.locator(".product-tile").all()) {
-    assert.equal(await tile.locator("h2 bdi").getAttribute("dir"), "ltr");
-    assert.equal(await tile.locator("h2 bdi").evaluate(
+    assert.equal(await tile.locator("h3 bdi").getAttribute("dir"), "ltr");
+    assert.equal(await tile.locator("h3 bdi").evaluate(
       (element) => getComputedStyle(element).textAlign,
     ), "right");
   }

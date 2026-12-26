@@ -106,7 +106,8 @@ try {
   const pages = [];
   async function collectPages(dir) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
-      if (["node_modules", "templates", "docs", ".git", ".codex-artifacts"].includes(entry.name)) continue;
+      // Not part of the published site; scripts/ holds local test pages.
+      if (["node_modules", "scripts", "templates", "docs", ".git", ".codex-artifacts"].includes(entry.name)) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) await collectPages(full);
       else if (entry.name.endsWith(".html")) pages.push(full);

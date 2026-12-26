@@ -43,7 +43,9 @@ test("Manager and Pay separate personal access from explicitly selected organiza
         const mySystems = language === "he" ? "המערכות שלי" : "My systems";
         const myOrganizations = language === "he" ? "הארגונים שלי" : "My organizations";
         await personal.getByRole("button", { name: mySystems, exact: true }).waitFor();
-        assert.match(await personal.innerText(), new RegExp(`WIFIGATE ${product === "manager" ? "Manager" : "Pay"} ${role[0].toUpperCase() + role.slice(1)}`));
+        // Pay names the person's own role above their items. Manager names a role only inside an organization.
+        const ownRole = { admin: { he: "מייסד", en: "Founder" }, user: { he: "משתמש", en: "User" } }[role][language];
+        assert.equal((await personal.innerText()).split("\n").includes(ownRole), product === "pay");
         assert.equal(await personal.getByRole("button", { name: myOrganizations, exact: true }).count(), 1);
         assert.equal(await nav.locator("[data-organization-view]").count(), 0);
         const choose = () => nav.getByRole("button", { name: language === "he" ? "בחירת ארגון" : "Choose organization", exact: true });
@@ -89,13 +91,13 @@ test("Host requires organization selection and keeps systems, calendar and API s
       assert.equal(new URL(page.url()).searchParams.get("org"), "org-a");
       assert.equal(await nav.locator('.manager-personal-navigation [aria-current="page"]').count(), 0);
       assert.equal(await nav.locator('[data-view-id="calendar"]').innerText(), language === "he" ? "יומן הארגון" : "Organization calendar");
-      assert.equal(await nav.locator('[data-view-id="connect"]').innerText(), language === "he" ? "אוטומציית הזמנת אורחים API" : "Guest invitation automation API");
+      assert.equal(await nav.locator('[data-view-id="api-keys"]').innerText(), language === "he" ? "מפתחות API" : "API keys");
       await screenshot(page, `host-${language}-${width}`);
       await choose().click();
       await page.locator('.manager-organization-option[data-organization-id="org-b"]').click();
       await loaded(page, "systems");
       assert.equal(new URL(page.url()).searchParams.get("org"), "org-b");
-      assert.equal(await nav.locator('[data-view-id="connect"]').isVisible(), false, "Viewer cannot use guest automation");
+      assert.equal(await nav.locator('[data-view-id="api-keys"]').isVisible(), false, "Viewer cannot use guest automation");
       assert.equal(await fits(page), true);
       await nav.locator('[data-view-id="my-organizations"]').click();
       await loaded(page, "my-organizations");

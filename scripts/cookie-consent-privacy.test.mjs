@@ -6,7 +6,13 @@ import { NICHE_DEFINITIONS } from "./niche-pages/index.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { AUTO_OPEN_PAGE_KEY } from "./auto-open-page.mjs";
 
-const browser = await chromium.launch({ channel: "chrome", headless: true });
+// Chrome opens http://wifigate.io over https by itself. Not here: the rule for
+// an insecure address is one of the checks.
+const browser = await chromium.launch({
+  channel: "chrome",
+  headless: true,
+  args: ["--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,HttpsFirstBalancedMode"],
+});
 after(() => browser.close());
 const accepted = () => ({ version: 1, analytics: true, savedAt: Date.now() });
 const events = (snapshot) => snapshot.commands.filter(([command]) => command === "event");

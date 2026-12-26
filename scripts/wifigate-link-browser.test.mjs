@@ -35,16 +35,16 @@ test("invitation handoff shows a stable fallback and copies its app link", async
     });
 
     await page.goto(`${pageUrl.href}?link=${encodeURIComponent(appUrl)}`, { waitUntil: "domcontentloaded" });
-    assert.equal(await page.locator("#page-title").innerText(), "Opening WIFIGATE…");
-    assert.equal(await page.locator("#status").innerText(), "This should only take a moment.");
+    assert.equal(await page.locator("#page-title").innerText(), "Opening WIFIGATE");
+    assert.equal(await page.locator("#status").innerText(), "We're trying to open your invitation in the app.");
     assert.equal(await page.locator("#open-app").isVisible(), false);
 
     await page.waitForTimeout(1100);
     assert.equal(await page.evaluate(() => window.autoAttempts), 1, "automatic opening is scheduled once");
     assert.equal(await page.locator("#page-title").innerText(), "Continue in WIFIGATE");
-    assert.equal(await page.locator("#status").innerText(), "Didn't open automatically? Tap below to try again.");
+    assert.equal(await page.locator("#status").innerText(), "If WIFIGATE didn't open automatically, use the button below.");
     assert.equal(await page.locator("#open-app").getAttribute("href"), appUrl);
-    assert.equal(await page.locator("#copy-link").innerText(), "Copy link");
+    assert.equal(await page.locator("#copy-link").innerText(), "Copy app link");
     assert.equal(await page.locator("#spinner").isVisible(), false);
 
     const layout = await page.evaluate(() => ({
@@ -73,7 +73,7 @@ test("invitation handoff shows a stable fallback and copies its app link", async
 
     await page.locator("#copy-link").click();
     assert.deepEqual(await page.evaluate(() => window.copiedLinks), [appUrl]);
-    assert.equal(await page.locator("#feedback").innerText(), "Link copied!");
+    assert.equal(await page.locator("#feedback").innerText(), "App link copied");
     assert.equal(await page.locator("#feedback").getAttribute("role"), "status");
 
     await page.evaluate(() => {
@@ -83,7 +83,7 @@ test("invitation handoff shows a stable fallback and copies its app link", async
       });
     });
     await page.locator("#copy-link").click();
-    assert.equal(await page.locator("#feedback").innerText(), "Couldn't copy link. Please try again.");
+    assert.equal(await page.locator("#feedback").innerText(), "We couldn't copy the link. Please try again.");
 
     await page.locator("#open-app").click();
     await page.waitForTimeout(150);
