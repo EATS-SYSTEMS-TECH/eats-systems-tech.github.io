@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Vrata so v načinu »Stalno odprto«. Odprta ostanejo, dokler jih ne vrnete v običajni način.",
   "The gate is signing…": "Vrata podpisujejo povezavo…",
   "The gate records every opening, closing and action.": "Vrata beležijo vsako odpiranje, zapiranje in dejanje.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Vrata so zavrnila namestitev. Različico, starejšo od tiste na vratih, lahko namestijo samo lastnik in skrbniki organizacije.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Vrata so zavrnila to dejanje. Skrbniško upravljanje samih vrat je na voljo samo lastniku in skrbnikom organizacije.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Vrata so zavrnila pooblastilo za Manager, predloženo pri tem povezovanju. Morda je potekla začasna odobritev, je treba obnoviti povezavo z Managerjem ali pa se je spremenil lokalni skrbniški dostop.",
   "The gate rejected the submitted details. Check the fields and try again.": "Vrata so zavrnila poslane podatke. Preverite polja in poskusite znova.",
   "The gate's event limit has been reached.": "Na vratih je doseženo največje število dogodkov.",

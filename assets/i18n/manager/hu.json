@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "A kapu „Tartósan nyitva” módban van. Nyitva marad, amíg vissza nem állítja normál módba.",
   "The gate is signing…": "A kapu aláírja a linket…",
   "The gate records every opening, closing and action.": "A kapu minden nyitást, zárást és műveletet rögzít.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "A kapu elutasította a telepítést. A kapun lévőnél régebbi verziót csak a szervezet tulajdonosa és adminisztrátorai telepíthetnek.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "A kapu elutasította ezt a műveletet. Magát a kaput csak a szervezet tulajdonosa és adminisztrátorai kezelhetik.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "A kapu elutasította az ehhez a kapcsolathoz bemutatott Manager-jogosultságot. Lehet, hogy lejárt egy ideiglenes jóváhagyás, meg kell újítani a Manager-kapcsolatot, vagy megváltozott a helyi adminisztrátor jogosultsága.",
   "The gate rejected the submitted details. Check the fields and try again.": "A kapu elutasította az elküldött adatokat. Ellenőrizze a mezőket, és próbálja újra.",
   "The gate's event limit has been reached.": "Elérte a kapun tárolható események maximális számát.",

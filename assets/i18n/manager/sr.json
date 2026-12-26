@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Капија је у режиму „Стално отворена“. Остаје отворена док је не вратите у нормалан режим.",
   "The gate is signing…": "Капија потписује…",
   "The gate records every opening, closing and action.": "Капија бележи свако отварање и затварање и сваку радњу.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Капија је одбила инсталацију. Само власник и администратори организације могу да инсталирају верзију старију од оне на капији.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Капија је одбила ову радњу. Само власник и администратори организације могу да управљају самом капијом.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Капија је одбила овлашћење Manager-а послато за ово повезивање. Могуће је да је привремено одобрење истекло, да везу треба обновити или да је приступ локалног администратора промењен.",
   "The gate rejected the submitted details. Check the fields and try again.": "Капија је одбила послате податке. Проверите поља и покушајте поново.",
   "The gate's event limit has been reached.": "Достигли сте највећи број догађаја на капији.",

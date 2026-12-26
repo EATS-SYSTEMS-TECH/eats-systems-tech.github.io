@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "ゲートは「開いたまま固定」になっています。通常モードに戻すまで、開いたままです。",
   "The gate is signing…": "ゲートが署名しています…",
   "The gate records every opening, closing and action.": "ゲートはすべての開閉と操作を記録します。",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "ゲートがインストールを拒否しました。ゲートのバージョンより古いバージョンをインストールできるのは、組織のオーナーと管理者だけです。",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "ゲートがこの操作を拒否しました。ゲート自体を管理できるのは、組織のオーナーと管理者だけです。",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "この接続で提示された Manager の認証を、ゲートが拒否しました。一時的な承認の期限が切れたか、リンクの更新が必要か、ローカル管理者権限が変更された可能性があります。",
   "The gate rejected the submitted details. Check the fields and try again.": "送信した内容をゲートが拒否しました。入力項目を確認して、もう一度お試しください。",
   "The gate's event limit has been reached.": "ゲートのスケジュール数が上限に達しました。",

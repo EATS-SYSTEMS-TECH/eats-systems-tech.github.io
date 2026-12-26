@@ -295,6 +295,11 @@ export function createManagerDashboard({
           ? t("השער לא הצליח לשמור את הרשומה ולכן לא נשמר דבר. בדקו שקידומת המדינה ומספר הטלפון תקינים ונסו שוב.", "The gate could not store the record, so nothing was saved. Check the country code and phone number, then try again.")
           : t("השער לא הצליח לשמור את השינוי באחסון שלו. נסו שוב; אם זה חוזר, בדקו את המצב בלשונית אחסון.", "The gate could not store the change. Try again; if this continues, check the Storage tab."),
       STORAGE_FULL: t("הרשימה בשער מלאה. מחקו רשומה קיימת לפני הוספת רשומה חדשה.", "The gate's list is full. Delete an existing record before adding a new one."),
+      // The gate itself refuses to be administered in a staff session (grant V2).
+      FORBIDDEN: error.firmwareRefusal !== true ? undefined
+        : /^ADMIN_FOTA_/.test(error.command ?? "")
+        ? t("השער דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבשער.", "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.")
+        : t("השער דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את השער עצמו.", "The gate refused this action. Only the organization's owner and admins can administer the gate itself."),
       INVALID_ARGUMENT: t("השער דחה את הפרטים שנשלחו. בדקו את השדות ונסו שוב.", "The gate rejected the submitted details. Check the fields and try again."),
       GUEST_PASS_ISSUER_MISMATCH: t("הקישור לא נחתם בשם המנהל שעליו נשענת הרשאת הניהול. חברו את המערכת מחדש ל־Manager מהאפליקציה ונסו שוב.", "The pass was not signed as the administrator behind management access. Reconnect the system to Manager from the app and try again."),
       INVALID_ACCESS_WINDOW: t("טווח הזמן אינו תקין: הגישה צריכה להסתיים בעתיד ולהימשך עד 31 יום.", "The time window is invalid: access must end in the future and last at most 31 days."),
@@ -1309,8 +1314,9 @@ export function createManagerDashboard({
   function canMoveTo(org, s) {
     return !org || (managesSystemsOf(org.id) && (!s || !org.accountId || s.accountId === org.accountId));
   }
-  // The server refuses the QR label. A gate does not know the roles and the
-  // server never sees its commands, so the page keeps the rest to itself.
+  // The server refuses the QR label and the gate refuses the rest, if its
+  // software knows grant V2. An older gate takes every command, so the page
+  // does not offer these to whoever may not use them.
   const administersGates = (s) => isMySystem(s) || permissionsIn(s.orgId)?.administerGates !== false;
   const offersTab = (id) => !gateAdministrationTabs.includes(id) || administersGates(currentSystem);
   // One way to delete, from My systems and from the organization cards. The

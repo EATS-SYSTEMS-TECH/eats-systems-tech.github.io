@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "ประตูรั้วอยู่ในโหมดเปิดค้าง และจะเปิดอยู่จนกว่าคุณจะตั้งกลับเป็นโหมดปกติ",
   "The gate is signing…": "ประตูรั้วกำลังลงนาม…",
   "The gate records every opening, closing and action.": "ประตูรั้วจะบันทึกการเปิด การปิด และการดำเนินการทุกครั้ง",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "ประตูรั้วปฏิเสธการติดตั้ง เฉพาะเจ้าขององค์กรและผู้ดูแลองค์กรเท่านั้นที่ติดตั้งเวอร์ชันที่เก่ากว่าเวอร์ชันบนประตูรั้วได้",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "ประตูรั้วปฏิเสธการดำเนินการนี้ เฉพาะเจ้าขององค์กรและผู้ดูแลองค์กรเท่านั้นที่จัดการตัวประตูรั้วได้",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "ประตูรั้วปฏิเสธการอนุญาตของ Manager ที่ใช้ในการเชื่อมต่อนี้ การอนุมัติชั่วคราวอาจหมดอายุ ลิงก์อาจต้องต่ออายุ หรือสิทธิ์ผู้ดูแลในเครื่องอาจเปลี่ยนไป",
   "The gate rejected the submitted details. Check the fields and try again.": "ประตูรั้วปฏิเสธข้อมูลที่ส่งไป ตรวจสอบช่องต่าง ๆ แล้วลองอีกครั้ง",
   "The gate's event limit has been reached.": "รายการตั้งเวลาในประตูรั้วถึงจำนวนสูงสุดแล้ว",

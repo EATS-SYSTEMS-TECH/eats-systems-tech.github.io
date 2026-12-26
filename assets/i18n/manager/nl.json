@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "De poort staat permanent open. Dat blijft zo tot je de normale stand herstelt.",
   "The gate is signing…": "De poort ondertekent de link…",
   "The gate records every opening, closing and action.": "De poort registreert elke opening, sluiting en actie.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "De poort heeft de installatie geweigerd. Alleen de eigenaar en de beheerders van de organisatie kunnen een oudere versie installeren dan die op de poort.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "De poort heeft deze actie geweigerd. Alleen de eigenaar en de beheerders van de organisatie kunnen de poort zelf beheren.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "De poort heeft de Manager-autorisatie voor deze verbinding geweigerd. Misschien is een tijdelijke goedkeuring verlopen, moet de koppeling worden vernieuwd of is het toegangsrecht van de lokale beheerder gewijzigd.",
   "The gate rejected the submitted details. Check the fields and try again.": "De poort heeft de verstuurde gegevens geweigerd. Controleer de velden en probeer het opnieuw.",
   "The gate's event limit has been reached.": "Het maximale aantal events in de poort is bereikt.",

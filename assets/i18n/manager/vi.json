@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Cổng đang ở chế độ luôn mở và sẽ vẫn mở cho đến khi bạn đưa về chế độ bình thường.",
   "The gate is signing…": "Cổng đang ký đường link…",
   "The gate records every opening, closing and action.": "Cổng ghi lại mọi lần mở, đóng và thao tác.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Cổng đã từ chối cài đặt. Chỉ chủ sở hữu và quản trị viên tổ chức mới có thể cài phiên bản cũ hơn phiên bản trên cổng.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Cổng đã từ chối thao tác này. Chỉ chủ sở hữu và quản trị viên tổ chức mới có thể quản trị chính cổng này.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Cổng đã từ chối ủy quyền Manager dùng cho kết nối này. Có thể một phê duyệt tạm thời đã hết hạn, liên kết cần được gia hạn hoặc quyền quản trị cục bộ đã thay đổi.",
   "The gate rejected the submitted details. Check the fields and try again.": "Cổng đã từ chối thông tin được gửi. Hãy kiểm tra các trường và thử lại.",
   "The gate's event limit has been reached.": "Đã đạt số sự kiện tối đa trên cổng.",

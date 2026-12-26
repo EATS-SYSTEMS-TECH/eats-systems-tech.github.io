@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Pintu pagar berada dalam mod kekal terbuka. Ia akan terus terbuka sehingga anda mengembalikannya ke mod biasa.",
   "The gate is signing…": "Pintu pagar sedang menandatangani…",
   "The gate records every opening, closing and action.": "Pintu pagar merekodkan setiap pembukaan, penutupan dan tindakan.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Pintu pagar menolak pemasangan. Hanya pemilik dan pentadbir organisasi boleh memasang versi yang lebih lama daripada versi pada pintu pagar.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Pintu pagar menolak tindakan ini. Hanya pemilik dan pentadbir organisasi boleh mentadbir pintu pagar itu sendiri.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Pintu pagar menolak kebenaran Manager yang dikemukakan dalam sambungan ini. Mungkin kelulusan sementara telah tamat tempoh, pautan perlu diperbaharui atau kebenaran pentadbir tempatan telah berubah.",
   "The gate rejected the submitted details. Check the fields and try again.": "Pintu pagar menolak butiran yang dihantar. Semak medan dan cuba lagi.",
   "The gate's event limit has been reached.": "Bilangan maksimum acara pada pintu pagar telah dicapai.",

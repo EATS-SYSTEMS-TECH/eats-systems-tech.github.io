@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Grinden hålls öppen i ett fast läge. Den förblir öppen tills du återställer den till normalt läge.",
   "The gate is signing…": "Grinden signerar …",
   "The gate records every opening, closing and action.": "Grinden registrerar varje öppning, stängning och åtgärd.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Grinden nekade installationen. Endast organisationens ägare och administratörer kan installera en version som är äldre än den på grinden.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Grinden nekade åtgärden. Endast organisationens ägare och administratörer kan administrera själva grinden.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Grinden nekade den Manager-behörighet som användes för anslutningen. Ett tillfälligt godkännande kan ha gått ut, kopplingen kan behöva förnyas eller så kan den lokala administratörens behörighet ha ändrats.",
   "The gate rejected the submitted details. Check the fields and try again.": "Grinden nekade de uppgifter som skickades. Kontrollera fälten och försök igen.",
   "The gate's event limit has been reached.": "Du har nått det högsta antalet händelser i grinden.",

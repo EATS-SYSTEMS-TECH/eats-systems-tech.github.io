@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "大門處於「保持開啟」模式。在您切換回一般模式之前，大門會一直開著。",
   "The gate is signing…": "大門正在簽署…",
   "The gate records every opening, closing and action.": "大門會記錄每一次開啟、關閉與操作。",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "大門拒絕了安裝。只有組織擁有者與組織管理員可以安裝比大門目前版本更舊的版本。",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "大門拒絕了此操作。只有組織擁有者與組織管理員可以管理大門本身。",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "大門拒絕了此次連線所出示的 Manager 授權。可能是臨時核准已過期、連結需要更新，或本機管理員的權限已變更。",
   "The gate rejected the submitted details. Check the fields and try again.": "大門拒絕了傳送的資料。請檢查各欄位，然後再試一次。",
   "The gate's event limit has been reached.": "已達到大門的事件數量上限。",

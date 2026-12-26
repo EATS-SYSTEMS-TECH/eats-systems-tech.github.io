@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "गेट “कायम उघडे” मोडमध्ये आहे. तुम्ही ते सामान्य मोडमध्ये परत आणेपर्यंत ते उघडेच राहते.",
   "The gate is signing…": "गेट स्वाक्षरी करत आहे…",
   "The gate records every opening, closing and action.": "गेट प्रत्येक उघडणे, बंद होणे आणि कृती नोंदवते.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "गेटने इन्स्टॉलेशन नाकारले. गेटवरील आवृत्तीपेक्षा जुनी आवृत्ती फक्त संस्थेचे मालक आणि ॲडमिन इन्स्टॉल करू शकतात.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "गेटने ही कृती नाकारली. खुद्द गेटचे व्यवस्थापन फक्त संस्थेचे मालक आणि ॲडमिन करू शकतात.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "या कनेक्शनसाठी दिलेली Manager परवानगी गेटने नाकारली. तात्पुरत्या मंजुरीची मुदत संपली असेल, लिंकचे नूतनीकरण आवश्यक असेल किंवा लोकल ॲडमिन परवानगी बदलली असेल.",
   "The gate rejected the submitted details. Check the fields and try again.": "पाठवलेली माहिती गेटने नाकारली. फील्ड तपासा आणि पुन्हा प्रयत्न करा.",
   "The gate's event limit has been reached.": "गेटमधील इव्हेंटची कमाल मर्यादा गाठली आहे.",
