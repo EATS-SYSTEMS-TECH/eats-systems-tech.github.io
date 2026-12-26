@@ -88,6 +88,37 @@ test("The bar opens the next page in the same language", async t => {
   await page.waitForURL(origin + "/dashboard/?lang=he");
 });
 
+test("The bar follows the accessibility menu and stays inside the page", async t => {
+  const { origin, page } = await founderScenario(t, founder);
+  for (const { code } of SITE_LANGUAGES) for (const area of ["he", "en", "de", "no", "ru"].includes(code) ? ["reservations", "factory", "social-media"] : ["reservations"]) {
+    await open(page, origin + `/dashboard/${area}/${localeQuery(code)}`);
+    await page.locator(".founder-nav").waitFor();
+    for (const setting of ["", "a11y-text-spacing", "a11y-readable-font"]) for (const width of [320, 805, 841, 860, 900, 1024, 1200]) {
+      await page.setViewportSize({ width, height: 900 });
+      const result = await page.evaluate(async setting => {
+        const root = document.documentElement;
+        root.classList.remove("a11y-text-spacing", "a11y-readable-font");
+        if (setting) root.classList.add(setting);
+        await document.fonts.ready;
+        const nav = document.querySelector(".founder-nav");
+        const box = nav.getBoundingClientRect();
+        return {
+          page: root.scrollWidth - innerWidth,
+          outside: [...nav.children].some(link => link.getBoundingClientRect().left < box.left - 1 || link.getBoundingClientRect().right > box.right + 1),
+          font: getComputedStyle(nav).fontFamily === getComputedStyle(document.body).fontFamily,
+        };
+      }, setting);
+      const where = `${code} ${area} ${setting} ${width}`;
+      assert.ok(result.page <= 0, `${where} scrolls sideways by ${result.page}`);
+      assert.equal(result.outside, false, where);
+      if (setting === "a11y-readable-font") assert.ok(result.font, where);
+    }
+  }
+  await open(page, origin + "/dashboard/reservations/?lang=he");
+  await page.locator(".founder-nav").waitFor();
+  assert.equal(await page.locator('[data-founder-nav="platform"]').evaluate(link => getComputedStyle(link, "::before").borderInlineStartWidth), "1px", "a border stays visible in forced colors");
+});
+
 for (const [name, options] of [
   ["a user", { ...founder, platformRole: null, admin: false, hostRole: "user" }],
   ["a founder without two-step verification", { ...founder, verified: false }],

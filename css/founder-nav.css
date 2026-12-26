@@ -36,9 +36,11 @@
   position: absolute;
   inset-block: 13px 10px;
   inset-inline-start: -9px;
-  width: 1px;
-  background: var(--nav-line);
+  border-inline-start: 1px solid var(--nav-line);
 }
+/* Accessibility menu: wider text moves to a second row, and the chosen font applies. */
+.a11y-text-spacing .founder-nav { flex-wrap: wrap; }
+.a11y-readable-font .founder-nav { font-family: inherit; }
 /* Pages without the founder workspace gutter. */
 .factory-workstation-active .founder-nav {
   margin: 0;
@@ -54,7 +56,7 @@
   .founder-nav a { padding-inline: 5px; gap: 6px; }
 }
 /* Six entries in two rows of three, so every page stays visible on a phone. */
-@media (max-width: 800px) {
+@media (max-width: 840px) {
   .founder-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: 12.5px; }
   .founder-nav a { flex-direction: column; gap: 4px; min-width: 0; padding: 7px 3px 5px; overflow-wrap: anywhere; }
   .founder-nav a[data-founder-nav="home"] { margin-inline-end: 0; }
