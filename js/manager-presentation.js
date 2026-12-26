@@ -195,7 +195,7 @@ export const technicalTabs = ["override", "sensor", "rf", "firmware", "system", 
 export const gateAdministrationTabs = ["admins", "qr", "reset"];
 export const tabIcons = {
   overview: "systems", users: "people", admins: "admin", guests: "account", settings: "settings",
-  events: "calendar", history: "history", rf: "signal", system: "storage", override: "gate",
+  events: "calendar", history: "history", rf: "remote", system: "storage", override: "gate",
   sensor: "signal", firmware: "firmware", qr: "qr", reset: "refresh",
 };
 

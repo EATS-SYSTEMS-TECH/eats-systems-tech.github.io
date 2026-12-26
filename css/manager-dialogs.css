@@ -370,6 +370,30 @@ body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog {
     .manager-setup-marker-label { font-size: 9.5px; letter-spacing: -.01em; }
   }
 }
+/* Why use an organization: one page, as tall as its text. */
+body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog:has(> .manager-organization-guide) {
+  height: fit-content;
+  > .manager-setup-guide { flex: 0 1 auto; padding-block: 22px 28px; }
+  .manager-organization-guide-intro { margin: 0; color: var(--wm-muted); font-size: 16px; line-height: 1.65; }
+  .manager-organization-benefits li { box-shadow: none; }
+  .manager-setup-update { margin: 0; font-size: 15px; line-height: 1.65; }
+}
+/* System details: label beside value, as tall as the list needs. */
+body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog:has(> .manager-system-details) {
+  width: min(680px, calc(100vw - 28px));
+  height: fit-content;
+  > .manager-system-details { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px 28px 22px; }
+  .manager-facts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .manager-facts :is(dt,dd) { margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid var(--wm-line); background: none; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+  .manager-facts dt { padding-inline-end: 16px; color: var(--wm-muted); font-weight: 450; }
+  .manager-facts dd { color: var(--wm-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .manager-facts :is(dt:last-of-type,dd:last-of-type) { border-bottom: 0; }
+  @media (max-width: 680px) {
+    width: calc(100vw - 12px);
+    > .manager-system-details { padding: 6px 16px 16px; }
+    .manager-facts :is(dt,dd) { padding-block: 11px; font-size: 14px; }
+  }
+}
 @keyframes manager-guide-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes manager-guide-step { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {

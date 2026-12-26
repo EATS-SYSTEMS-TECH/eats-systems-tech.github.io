@@ -48,12 +48,6 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           if (await workspace.locator("#manager-tabs").isVisible())
             await workspace.getByRole("button", { name: copy("סיום וחזרה", "End and return"), exact: true }).click();
         };
-        const verifyPicker = async name => {
-          const trigger = page.locator(".manager-organization-picker-trigger");
-          if (width <= 1040) await nav.locator(".wm-more").click();
-          await trigger.locator(".manager-organization-picker-identity strong").getByText(name, { exact: true }).waitFor();
-          if (width <= 1040) await nav.locator(".wm-hide").click();
-        };
         const open = async (id) => {
           await leaveWorkspace();
           await nav
@@ -226,7 +220,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           .filter({ hasText: copy("לא ניתן להסיר", "cannot be removed") })
           .waitFor();
         await tab("guests");
-        await content.locator('[data-history-day="20261027"]').click();
+        await content.locator('[data-history-day]').first().click();
         await content.getByText("Demo technician", { exact: true }).waitFor();
         await tab("events");
         assert.equal(await content.locator(".manager-event-edit").count(), 7);
@@ -260,30 +254,8 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           .click();
         await confirm();
         await tab("rf");
-        assert.equal(
-          await content
-            .getByRole("button", {
-              name: copy("לימוד שלט", "Learn remote"),
-              exact: true,
-            })
-            .count(),
-          0,
-        );
         await content.getByText(/0x0*A1B2C3/, { exact: true }).waitFor();
-        await content
-          .getByRole("button", {
-            name: copy("מחיקת השלט השמור", "Remove stored remote"),
-            exact: true,
-          })
-          .click();
-        await confirm();
-        await content
-          .getByText(
-            copy("לא נשמר שלט במערכת.", "No remote saved on this system."),
-            { exact: true },
-          )
-          .waitFor();
-        assert.equal(await content.getByText(/0x0*A1B2C3/).count(), 0);
+        assert.equal(await content.getByRole("button").count(), 0, "the remote is shown only");
         await tab("system");
         // Internal storage and limits, then the SD card.
         await content.locator(".manager-device-card").first().waitFor();
@@ -298,7 +270,9 @@ test("Manager example gate, Dual Control and group use real workspace controls w
         await gatePicker.selectOption("DEMO-24982");
         await content.locator(".manager-primary-control h4").getByText("Exit gate", { exact: true }).waitFor();
         assert.equal(await gatePicker.inputValue(), "DEMO-24982");
-        assert.equal(await content.locator(".manager-detail-facts").getByText("DEMO-24982", { exact: true }).count(), 1, "selected-gate metadata remains available inside system details");
+        await content.getByRole("button", { name: copy("פרטי המערכת", "System details"), exact: true }).click();
+        await page.locator("dialog[open] .manager-system-details").getByText("DEMO-24982", { exact: true }).waitFor();
+        await page.keyboard.press("Escape");
         await open("group");
         assert.equal(await gatePicker.locator("option").count(), 4);
         await tab("settings");
@@ -346,58 +320,9 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           true,
         );
         await leaveWorkspace();
-        await nav
-          .getByRole("button", {
-            name: copy("הארגונים שלי", "My organizations"),
-            exact: true,
-          })
-          .click();
-        await page.locator(".manager-examples > summary").click();
-        await page
-          .locator("[data-example-organization]")
-          .first()
-          .getByRole("button")
-          .click();
-        await verifyPicker("Example WIFIGATE Organization");
-        // Like real organization cards, sample organization cards offer no card-level removal.
-        assert.equal(await page.locator('[data-example-system="example-manager-gate"] .manager-system-remove').count(), 0);
-        await page
-          .locator('.manager-organization-systems [data-example-system="example-manager-gate"]')
-          .locator("button.primary")
-          .click();
-        await workspace.locator("#manager-content .manager-facts").waitFor();
-        await workspace
-          .getByRole("button", {
-            name: copy("סיום וחזרה", "End and return"),
-            exact: true,
-          })
-          .click();
-        await verifyPicker("Example WIFIGATE Organization");
-        await nav
-          .getByRole("button", {
-            name: copy("הארגונים שלי", "My organizations"),
-            exact: true,
-          })
-          .click();
-        await page.locator(".manager-organization-examples > summary").click();
-        await page
-          .locator("[data-example-organization]")
-          .nth(1)
-          .getByRole("button")
-          .click();
-        await verifyPicker("Example WIFIGATE Office");
-        await page
-          .locator('.manager-organization-systems [data-example-system="example-manager-group"]')
-          .locator("button.primary")
-          .click();
-        await workspace.locator("#manager-content .manager-facts").waitFor();
-        await workspace
-          .getByRole("button", {
-            name: copy("סיום וחזרה", "End and return"),
-            exact: true,
-          })
-          .click();
-        await verifyPicker("Example WIFIGATE Office");
+        await nav.getByRole("button", { name: copy("הארגונים שלי", "My organizations"), exact: true }).click();
+        await page.getByRole("heading", { name: copy("הארגונים שלי", "My organizations"), exact: true }).waitFor();
+        assert.equal(await page.locator(".manager-examples, .manager-organization-guide").count(), 0, "My organizations shows real organizations only");
         assert.equal(sockets, 0);
       });
 });
@@ -430,11 +355,7 @@ test("Manager users and organization administrators never receive platform navig
         .locator(".manager-nav")
         .getByRole("button", { name: "My organizations", exact: true })
         .click();
-      await fixture.page.locator(".manager-examples > summary").click();
-      await fixture.page
-        .locator("[data-example-organization]")
-        .first()
-        .waitFor();
+      await fixture.page.getByRole("heading", { name: "My organizations", exact: true }).waitFor();
       assert.equal(
         await fixture.page.locator(".manager-platform-nav").count(),
         0,

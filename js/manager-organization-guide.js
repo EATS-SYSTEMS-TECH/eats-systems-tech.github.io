@@ -10,14 +10,7 @@ const node = (tag, text, className) => {
 /** Read-only introduction to the existing organization and membership model. */
 export function createManagerOrganizationGuide(language = "en") {
   const t = (he, en) => (workspaceText(language, he, en));
-  const guide = node(
-    "details",
-    undefined,
-    "manager-organization-guide manager-setup-guide dashboard-examples",
-  );
-  guide.append(
-    node("summary", t("למה צריך ארגון?", "Why use an organization?")),
-  );
+  const guide = node("section", undefined, "manager-organization-guide manager-setup-guide");
   guide.append(
     node(
       "p",
@@ -25,6 +18,7 @@ export function createManagerOrganizationGuide(language = "en") {
         "ארגון הוא סביבת עבודה משותפת ב־WIFIGATE Manager. הוא מרכז את המערכות של בניין, עסק או צוות ואת האנשים שמנהלים אותן.",
         "An organization is a shared workspace in WIFIGATE Manager. It brings together the systems of a building, business or team and the people who manage them.",
       ),
+      "manager-organization-guide-intro",
     ),
   );
   const benefits = node("ul", undefined, "manager-organization-benefits");

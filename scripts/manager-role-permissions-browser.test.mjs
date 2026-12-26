@@ -189,7 +189,7 @@ test("each Manager role sees what it may do", async t => {
     assert.equal((await navigation()).includes(phrase("המערכות שלי", "My systems")), true);
     assert.equal((await navigation()).includes(phrase("מערכות לדוגמה", "Example systems")), false, "examples belong to a customer's own account");
     assert.deepEqual(await nav.locator(".manager-help-navigation button").allTextContents(),
-      [phrase("איך משייכים לארגון?", "How do I assign a system to an organization?")]);
+      [phrase("איך משייכים לארגון?", "How do I assign a system to an organization?"), phrase("למה צריך ארגון?", "Why use an organization?")]);
 
     await mySystems();
     await card("entrance").waitFor();
@@ -372,7 +372,7 @@ test("each Manager role sees what it may do", async t => {
   await t.test("a viewer only looks", async t => {
     const { page, navigation, organization, state, errors } = await open(t, { roles: { beach: "viewer" } });
     assert.equal((await navigation()).includes("My systems"), false);
-    assert.equal(await page.locator(".manager-help-navigation").count(), 0);
+    assert.deepEqual(await page.locator(".manager-help-navigation button").allTextContents(), ["Why use an organization?"]);
     await organization("beach", "systems");
     await page.getByText("View only. The organization's owner, admins and staff can open and manage its gates remotely.").waitFor();
     assert.equal(await page.locator(".manager-system-menu").count(), 0);
@@ -385,7 +385,7 @@ test("each Manager role sees what it may do", async t => {
   await t.test("a server from before the new roles keeps its own rules", async t => {
     const staff = await open(t, { former: true, roles: { beach: "staff" } });
     assert.equal((await staff.navigation()).includes("My systems"), false);
-    assert.equal(await staff.page.locator(".manager-help-navigation").count(), 0);
+    assert.deepEqual(await staff.page.locator(".manager-help-navigation button").allTextContents(), ["Why use an organization?"]);
     await staff.organization("beach", "people");
     assert.equal(await staff.page.locator(".manager-people-add").count(), 0);
     const admin = await open(t, { former: true, account: "mine", roles: { home: "owner", beach: "admin" } });

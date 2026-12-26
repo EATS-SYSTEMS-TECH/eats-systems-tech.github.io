@@ -20,7 +20,7 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     ["app-home", t("פתחו את תמונת הפרופיל באפליקציה", "Open your profile picture in the app")],
     ["app-profile", t("לחצו על WIFIGATE For Business", "Tap WIFIGATE For Business")],
     ["app-business", t("בחרו WIFIGATE Manager", "Choose WIFIGATE Manager")],
-    ["app-export", t("זהו את כרטיס המערכת ואת גישת ה־Admin המקומית", "Find your system card and its local Admin access")],
+    ["app-system", t("זהו את כרטיס המערכת ואת גישת ה־Admin המקומית", "Find your system card and its local Admin access")],
     ["app-export", t("כפתור ״ייצוא״ (Export) נמצא בתחתית כרטיס המערכת", "Export is at the bottom of the system card")],
     ["desktop-my-systems", t("המערכת שלכם מופיעה ב״המערכות שלי״ — צילום מסך מהמחשב עם נתוני דוגמה", "Your system appears in My systems — a desktop screenshot with example data")],
   ];
@@ -98,6 +98,8 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     enlarge.type = "button";
     enlarge.setAttribute("aria-label", t("הגדלת צילום המסך: ", "Enlarge screenshot: ") + caption);
     enlarge.setAttribute("aria-haspopup", "dialog");
+    // The system card: step 4 shows it plain, step 5 points at Export.
+    const card = ["app-system", "app-export"].includes(asset);
     const image = node("img");
     const desktop = asset === "desktop-my-systems";
     image.src = desktop
@@ -106,10 +108,10 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     image.alt = caption;
     image.loading = "lazy";
     image.decoding = "async";
-    image.width = desktop ? 1280 : asset === "app-export" ? 1312 : 852;
-    image.height = desktop ? 720 : asset === "app-export" ? 1199 : 1846;
+    image.width = desktop ? 1280 : card ? 1312 : 852;
+    image.height = desktop ? 720 : card ? 1199 : 1846;
     figure.dataset.screen = asset;
-    if (asset === "app-export") figure.classList.add("manager-setup-screenshot-card");
+    if (card) figure.classList.add("manager-setup-screenshot-card");
     if (desktop) { figure.classList.add("manager-setup-screenshot-desktop"); step.classList.add("manager-setup-step-desktop"); }
     const zoom = node("span", t("לחצו להגדלה", "Select to enlarge"), "manager-setup-screenshot-zoom");
     zoom.prepend(managerUiIcon("search"));

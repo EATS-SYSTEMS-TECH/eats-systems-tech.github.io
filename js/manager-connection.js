@@ -298,7 +298,9 @@ export class ManagerConnection {
     if (this.closed || !this.session) throw new Error("DISCONNECTED");
     // The idle keep-alive must not turn a user's request into BUSY: wait for
     // the ping to finish. A user command in flight still refuses a second one.
-    while (this.busy && this.pendingCommand === "ADMIN_PING" && cmd !== "ADMIN_PING") {
+    // The same goes for a background read, which itself waits its turn.
+    while (this.busy && cmd !== "ADMIN_PING" &&
+      (options.background || this.pendingBackground || this.pendingCommand === "ADMIN_PING")) {
       await this.inflight;
       if (this.closed || !this.session) throw new Error("DISCONNECTED");
     }
@@ -309,6 +311,7 @@ export class ManagerConnection {
       throw new Error("BUSY");
     }
     this.pendingCommand = cmd;
+    this.pendingBackground = Boolean(options.background);
     let settle;
     this.inflight = new Promise((resolve) => { settle = resolve; });
     try {
@@ -352,6 +355,7 @@ export class ManagerConnection {
     } finally {
       this.busy = false;
       this.pendingCommand = null;
+      this.pendingBackground = false;
       settle();
     }
   }

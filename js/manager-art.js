@@ -49,7 +49,7 @@ export function managerFeatureArt(kind, language = "en") {
   const svg=svgNode("svg",{viewBox:"0 0 280 124",class:"manager-feature-art","aria-hidden":"true"});
   const path=(d,context=false)=>svgNode("path",{d,fill:"none",stroke:context?"#cbd5e1":"#146BFF","stroke-width":context?1.5:3,"stroke-linecap":"round","stroke-linejoin":"round"});
   svg.append(path("M18 108H262",true),svgNode("rect",{x:162,y:43,width:12,height:65,rx:3,fill:"white",stroke:"#146BFF","stroke-width":3}),svgNode("rect",{x:242,y:43,width:12,height:65,rx:3,fill:"white",stroke:"#146BFF","stroke-width":3}),path("M175 61H241V104H175M190 64V100M207 64V100M225 64V100",true));
-  if(kind==="auto" || kind==="rf") {
+  if(kind==="auto") {
     svg.append(svgNode("rect",{x:44,y:48,width:35,height:56,rx:7,fill:"white",stroke:"#146BFF","stroke-width":3}),path("M54 55H69M60 94H63"),path("M89 72Q120 40 150 72M96 82Q120 56 143 82",true));
   } else if(kind==="sensor") svg.append(path("M27 78H55L65 50L80 99L95 65H128"),path("M145 46Q116 58 145 72M151 39Q108 58 151 80",true));
   else if(kind==="override") svg.append(path("M35 100V60H118V100M48 60V37H106V60M62 40V26H92V40"),svgNode("circle",{cx:77,cy:78,r:7,fill:"#146BFF"}));

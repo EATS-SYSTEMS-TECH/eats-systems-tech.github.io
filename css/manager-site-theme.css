@@ -1,6 +1,6 @@
 /* The authenticated Manager workspace. All shared controls stay scoped. */
 @import url("./manager-systems.css?v=20261226people1");
-@import url("./manager-overview.css?v=20261216city1");
+@import url("./manager-overview.css?v=20261226guests1");
 @font-face {
   font-family: Rubik;
   font-weight: 300 900;
@@ -235,6 +235,26 @@ body[data-product="manager"] #manager-root {
     &:is(.wm-more,.wm-hide) { display: none; }
     &.wm-technical { font-size: 13px; padding-inline-start: 26px; min-height: 40px; }
   }
+  .wm-settings-row { display: flex; align-items: center; gap: 2px; > button.manager-button { flex: 1 1 0 !important; } }
+  .wm-settings-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    background: transparent !important;
+    color: #46648f;
+    cursor: pointer;
+    svg { width: 18px; height: 18px; transition: transform .18s ease; }
+    &:hover { color: #0757df; background: #f1f6ff !important; }
+    &:focus-visible { outline: 2px solid var(--wm-blue); outline-offset: -2px; }
+    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { svg { transition: none; } }
+  }
+  .wm-settings-closed .wm-technical:not([aria-selected="true"]) { display: none !important; }
   .wm-trail {
     display: flex;
     align-items: center;
@@ -276,7 +296,7 @@ body[data-product="manager"] #manager-root {
       &:not(.wm-expanded) {
         .wm-selected-system { display: none; }
         .manager-personal-navigation { display: contents; }
-        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.manager-simulator-navigation,.manager-help-navigation,.wm-hide,.wm-tab-group,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
+        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.manager-simulator-navigation,.manager-help-navigation,.wm-hide,.wm-tab-group,.wm-settings-row,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
         :is(button.manager-button,.wm-more):not(.wm-hide,.wm-samples) {
           position: relative;
           display: flex;

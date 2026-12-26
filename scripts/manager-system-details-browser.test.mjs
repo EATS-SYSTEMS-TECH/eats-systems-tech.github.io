@@ -54,8 +54,7 @@ async function assertDetails(page, language) {
   const he = language === "he";
   const content = page.locator("#manager-content");
   await tab(page, "overview");
-  assert.match(await content.textContent(), he ? /מספר משתמשים מרבי/ : /Maximum users/);
-  assert.match(await content.textContent(), /1200/);
+  assert.equal(await content.locator('[data-metric="users"] .manager-metric-total').innerText(), "/1,200");
   assert.doesNotMatch(await content.textContent(), /Flash|flashVariantMb|נפח Flash/);
   await tab(page, "settings");
   for (const [method, count] of [["PULSE", 1], ["PULSE_AFTER_PULSE", 3], ["PULSE_AFTER_PULSE_AFTER_PULSE", 5], ["TOGGLE", 0], ["PUSH_BUTTON", 0]]) {
@@ -65,7 +64,8 @@ async function assertDetails(page, language) {
   }
   await tab(page, "rf");
   assert.match(await content.textContent(), /0x0000000000A1B2C3/);
-  assert.equal(await content.getByRole("button",{name:he?"התחלת לימוד שלט":"Start remote learning",exact:true}).count(), 1, "RF learning is available alongside the stored-code summary");
+  assert.equal(await content.locator(".manager-remote-card").getAttribute("data-remote-state"), "saved");
+  assert.equal(await content.getByRole("button").count(), 0, "the remote is shown only: no learning and no removal");
   assert.equal(await content.locator("input,select").count(), 0);
   await tab(page, "system");
   const sd = content.locator('.manager-device-card[data-storage="sd"]');
@@ -126,8 +126,9 @@ test("older firmware exposes unavailable Auto Open/SD facts without inventing en
       await page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system").getByRole("button",{name:language==="he"?"פתיחת סביבת ניהול":"Open workspace",exact:true}).click();
       await page.locator("#manager-content .manager-facts").waitFor();
       const content = page.locator("#manager-content");
-      assert.equal(await content.locator('[data-metric="maxUsers"] dd').innerText(), language === "he" ? "לא זמין" : "Unavailable", "unknown capacity is explicit rather than estimated");
-      assert.equal(await content.locator(".manager-overview-metrics progress").count(), 0, "unknown capacity cannot become a usage ratio");
+      assert.equal(await content.locator(':is([data-metric="users"],[data-metric="admins"],[data-metric="events"]) .manager-metric-value').count(), 3);
+      assert.equal(await content.locator('[data-metric="users"] .manager-metric-total').count(), 0, "an unreported capacity is not shown or estimated");
+      assert.equal(await content.locator('[data-metric="users"] progress').count(), 0, "unknown capacity cannot become a usage ratio");
       assert.doesNotMatch(await content.textContent(), /1200|1,200|Flash/);
       await tab(page, "auto");
       assert.match(await content.locator(".manager-auto-users").textContent(), language === "he" ? /דורשת קושחה/ : /requires firmware/);

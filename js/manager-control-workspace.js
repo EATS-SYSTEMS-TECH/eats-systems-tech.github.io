@@ -12,6 +12,8 @@ const node = (tag, text, className) => {
   return element;
 };
 const copy = language => (he, en) => workspaceText(language, he, en);
+// "today" in the language itself.
+const todayText = language => new Intl.RelativeTimeFormat(language, { numeric: "auto" }).format(0, "day");
 const number = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
 export function createManagerControlHeader({ system, language, returnButton, actions }) {
@@ -90,8 +92,8 @@ export function updateManagerSelectedGate(container, gate, name, language) {
   });
 }
 
-// Presentation only: the caller owns the existing authenticated opening action.
-export function renderManagerControlOverview({ content, system, overview, maximum, language, openButton, appOnly = isRollerShutter(system) }) {
+// Presentation only: the caller owns the opening action and the details window.
+export function renderManagerControlOverview({ content, system, overview, limits, language, openButton, detailsButton, appOnly = isRollerShutter(system) }) {
   const t = copy(language);
   const format = value => number(value) ? new Intl.NumberFormat(language).format(value) : t("לא זמין", "Unavailable");
   const layout = node("div", undefined, "manager-control-overview");
@@ -130,37 +132,51 @@ export function renderManagerControlOverview({ content, system, overview, maximu
   if (typeof overview?.health?.historyAvailable === "boolean") health.append(node("span", overview.health.historyAvailable ? t("היסטוריה זמינה", "History available") : t("היסטוריה אינה זמינה", "History unavailable"), "manager-control-chip"));
   if (health.childElementCount) primary.append(health);
   const metrics = node("dl", undefined, "manager-overview-metrics manager-facts");
+  let showGuests;
   metrics.setAttribute("aria-label", t("תמונת מצב", "At a glance"));
-  for (const [key, label, value] of [
-    ["users", t("משתמשים", "Users"), overview?.counts?.users],
-    ["admins", t("מנהלים", "Administrators"), overview?.counts?.admins],
-    ["events", t("אירועים", "Events"), overview?.counts?.events],
-    ["maxUsers", t("מספר משתמשים מרבי", "Maximum users"), maximum],
+  for (const [key, label, icon] of [
+    ["users", t("משתמשים", "Users"), "people"],
+    ["admins", t("מנהלים", "Administrators"), "admin"],
+    ["guests", t("אורחים", "Guests"), "account"],
+    ["events", t("אירועים", "Events"), "calendar"],
   ]) {
+    const value = overview?.counts?.[key], limit = limits?.[key];
     const metric = node("div", undefined, "manager-overview-metric");
     metric.dataset.metric = key;
     const title = node("dt");
     const illustration = node("span", undefined, "manager-metric-icon");
-    illustration.append(managerUiIcon({ users: "people", admins: "admin", events: "calendar", maxUsers: "capacity" }[key]));
+    illustration.append(managerUiIcon(icon));
     title.append(illustration, node("span", label));
-    metric.append(title, node("dd", format(value)));
-    if (key === "users" && number(maximum) && maximum > 0 && number(value)) {
-      metric.append(node("small", workspaceFormat(language, `מתוך ${format(maximum)} מקומות`, "of {0} places", format(maximum))));
+    const amount = node("dd");
+    metric.append(title, amount);
+    if (key === "guests") {
+      showGuests = result => amount.replaceChildren(...result
+        ? [node("span", format(result.count) + (result.more ? "+" : ""), "manager-metric-value"), " ", node("span", todayText(language), "manager-metric-total")]
+        : [node("span", t("לא זמין", "Unavailable"), "manager-metric-total")]);
+      if (overview?.health?.historyAvailable === true) amount.append(node("span", "…", "manager-metric-total"));
+      else showGuests(null);
+    } else if (number(value) && number(limit) && limit > 0) {
+      // Used and total read left to right in every language: 30/500.
+      const ratio = node("bdi", undefined, "manager-metric-ratio");
+      ratio.dir = "ltr";
+      const total = node("span", "/" + format(limit), "manager-metric-total");
+      total.setAttribute("aria-hidden", "true");
+      ratio.append(node("span", format(value), "manager-metric-value"), total);
+      amount.append(ratio);
+      metric.append(node("small", workspaceFormat(language, `מתוך ${format(limit)} מקומות`, "of {0} places", format(limit))));
       const progress = node("progress");
-      progress.max = maximum;
-      progress.value = Math.min(value, maximum);
-      progress.setAttribute("aria-label", t("ניצול קיבולת המשתמשים", "User capacity used"));
+      progress.max = limit;
+      progress.value = Math.min(value, limit);
+      progress.setAttribute("aria-hidden", "true");
       metric.append(progress);
-    }
+    } else amount.append(node("span", format(value), "manager-metric-value"));
     metrics.append(metric);
   }
   layout.append(primary, metrics);
-  const details = node("details", undefined, "manager-overview-details");
-  const summary = node("summary", t("פרטי המערכת", "System details"));
-  summary.prepend(managerUiIcon("info"));
-  details.append(summary);
-  primary.append(managerCity());
-  primary.append(details);
+  detailsButton.prepend(managerUiIcon("info"));
+  detailsButton.classList.add("manager-overview-details");
+  detailsButton.setAttribute("aria-haspopup", "dialog");
+  primary.append(managerCity(), detailsButton);
   content.append(layout);
-  return details;
+  return { showGuests };
 }

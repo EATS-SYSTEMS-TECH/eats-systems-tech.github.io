@@ -1,5 +1,5 @@
 @import url("./manager-events.css?v=20261105now1");
-@import url("./manager-control-workspace.css?v=20261124peopleexport1");
+@import url("./manager-control-workspace.css?v=20261226guests1");
 
 .manager-shell :is(.wm-more,.wm-hide,.wm-tab-group,.wm-selected-system) { display: none; }
 .manager-shell .wm-city { max-width: 100%; height: auto; }
@@ -1559,7 +1559,6 @@ body[data-product] .manager-organization-workspace>.manager-organization-pending
 [data-remote-state=empty] .manager-remote-status,[data-remote-state=unknown] .manager-remote-status{background:#edf1f6;color:#4b6079}
 .manager-remote-code{padding:16px 18px;border:1px solid #dde6f1;border-radius:12px;background:#fff;color:#18324f;overflow-wrap:anywhere}
 .manager-remote-code code{display:block;text-align:start;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(14px,2vw,20px);font-weight:650;letter-spacing:.04em;user-select:all}
-.manager-remote-hint{margin:20px 0 0;padding-block-start:16px;border-block-start:1px solid #e1e8f1;color:#54677e;font-size:13px;line-height:1.8}
 @media(max-width:600px){.manager-control-workspace .manager-remote-card{grid-template-columns:minmax(0,1fr);gap:22px;padding:20px;border-radius:18px}.manager-remote-illustration{min-height:148px}.manager-remote-illustration img{width:100px;height:100px}.manager-control-workspace .manager-remote-body h3{font-size:19px;margin-block-end:20px}}
 
 /* Account navigation and selected-organization navigation share one hierarchy. */

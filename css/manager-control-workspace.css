@@ -493,72 +493,13 @@ body:is([data-product="host"], [data-product="pay"], [data-product="manager"])
   border-radius: 999px;
   background: #cc7a40;
 }
-.manager-control-workspace .manager-overview-details {
-  margin-block: 20px;
-  padding: 0;
-  border: 1px solid var(--control-line);
-  border-radius: 17px;
-  background: #fff;
-  overflow: hidden;
-}
-.manager-control-workspace .manager-overview-details > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 56px;
-  padding: 14px 20px;
-  box-sizing: border-box;
-  list-style: none;
-  color: #334b67;
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-}
-.manager-control-workspace .manager-overview-details > summary::-webkit-details-marker {
-  display: none;
-}
-.manager-control-workspace .manager-overview-details > summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-}
-.manager-control-workspace .manager-overview-details[open] > summary::after {
-  transform: rotate(225deg) translate(-1px, -1px);
-}
-.manager-control-workspace .manager-overview-details > summary:hover {
-  color: #172b46;
-  background: #f8fafc;
-}
-.manager-control-workspace .manager-overview-details > summary:focus-visible {
-  outline: 3px solid #e58c4b;
-  outline-offset: -4px;
-}
-.manager-control-workspace .manager-overview-details :is(.manager-facts, .manager-detail-facts) {
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--control-line);
-  border-radius: 0;
-}
-.manager-control-workspace .manager-detail-facts {
-  display: grid;
-  grid-template-columns: minmax(100px, 1fr) minmax(100px, 1fr);
-  margin: 0;
-  border: 0;
-  background: #fff;
-  overflow: hidden;
-}
 .manager-control-workspace .manager-facts {
   margin-block: 0 20px;
   border-color: var(--control-line);
   border-radius: 16px;
 }
-.manager-control-workspace :is(.manager-facts, .manager-detail-facts) dt,
-.manager-control-workspace :is(.manager-facts, .manager-detail-facts) dd {
+.manager-control-workspace .manager-facts dt,
+.manager-control-workspace .manager-facts dd {
   margin: 0;
   padding: 15px 20px;
   border-bottom: 1px solid #edf1f5;
@@ -566,11 +507,11 @@ body:is([data-product="host"], [data-product="pay"], [data-product="manager"])
   font-size: 13px;
   line-height: 1.65;
 }
-.manager-control-workspace :is(.manager-facts, .manager-detail-facts) dt {
+.manager-control-workspace .manager-facts dt {
   color: #687990;
   background: #fbfcfe;
 }
-.manager-control-workspace :is(.manager-facts, .manager-detail-facts) dd {
+.manager-control-workspace .manager-facts dd {
   color: #263f5b;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -710,13 +651,10 @@ body:is([data-product="host"], [data-product="pay"], [data-product="manager"])
     min-height: 112px;
     box-sizing: border-box;
   }
-  .manager-control-workspace :is(.manager-facts, .manager-detail-facts) dt,
-  .manager-control-workspace :is(.manager-facts, .manager-detail-facts) dd {
+  .manager-control-workspace .manager-facts dt,
+  .manager-control-workspace .manager-facts dd {
     padding: 13px 15px;
     font-size: 12px;
-  }
-  .manager-control-workspace .manager-detail-facts {
-    grid-template-columns: minmax(85px, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 360px) {
@@ -1081,7 +1019,6 @@ body[data-product="manager"] .manager-control-workspace[data-workspace-ready="fa
 .manager-control-workspace .manager-metric-icon svg { width:22px; height:22px; color:inherit; }
 .manager-control-workspace [data-metric="admins"] .manager-metric-icon { background:#f1effb; color:#7560a8; }
 .manager-control-workspace [data-metric="events"] .manager-metric-icon { background:#eaf7f3; color:#2d806a; }
-.manager-control-workspace [data-metric="maxUsers"] .manager-metric-icon { background:#fdf4e6; color:#9b6b24; }
 .manager-control-workspace .manager-overview-metric progress { accent-color:#477bb7; }
 .manager-control-workspace .manager-overview-metric progress::-webkit-progress-value { background:#477bb7; }
 .manager-control-workspace .manager-overview-metric progress::-moz-progress-bar { background:#477bb7; }
@@ -1094,7 +1031,7 @@ body[data-product="manager"] .manager-control-workspace[data-workspace-ready="fa
 .manager-control-workspace #manager-content .manager-button { border-radius:9px; min-height:44px; }
 .manager-control-workspace #manager-content .manager-button.primary { color:#fff; border-color:#193b60; background:#193b60; }
 .manager-control-workspace #manager-content .manager-button.primary:hover:not(:disabled) { background:#102c49; border-color:#102c49; }
-.manager-control-workspace :is(.manager-overview-details,.manager-table-wrap) { border-radius:14px; }
+.manager-control-workspace .manager-table-wrap { border-radius:14px; }
 .manager-control-workspace .manager-event-card { padding:20px; margin-block:14px; }
 .manager-control-workspace :is(.manager-history-header,.manager-people-header) { padding-block:4px 16px; border-bottom:1px solid #e4eaf2; }
 @media (max-width:700px) {

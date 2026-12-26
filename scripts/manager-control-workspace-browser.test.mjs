@@ -196,15 +196,35 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       assert.doesNotMatch(await content.innerText(), /Flash|flashVariantMb|secret|privateKey|credentialNonce/);
       assert.equal(await content.locator(".manager-overview-metrics dt").count(), 4);
       assert.equal(await content.locator(".manager-overview-metrics dd").count(), 4);
-      assert.equal((await content.locator('[data-metric="maxUsers"] dd').innerText()).replace(/\D/g, ""), type === "dual" ? "1000" : "1200", "capacity is actual reported data");
-      const details = content.locator(".manager-overview-details");
-      assert.equal(await details.evaluate(element => element.open), false, "technical system facts start collapsed");
-      await details.locator("summary").focus();
+      assert.deepEqual(await content.locator(".manager-overview-metric").evaluateAll(cards => cards.map(card => card.dataset.metric)), ["users", "admins", "guests", "events"]);
+      for (const [metric, limit] of [["users", type === "dual" ? "1000" : "1200"], ["admins", "20"], ["events", "50"]]) {
+        const card = content.locator(`[data-metric="${metric}"]`);
+        assert.equal((await card.locator(".manager-metric-total").innerText()).replace(/\D/g, ""), limit, `${metric}: the total is the limit the gate reported`);
+        assert.equal(await card.locator("progress").getAttribute("max"), limit);
+        assert.match(await card.locator("dd").innerText(), /^\d[\d,.]*\/\d/, `${metric}: used, then total`);
+      }
+      assert.equal(await content.locator('[data-metric="guests"] progress').count(), 0, "guests have no limit to compare with");
+      const arrow = page.locator(".wm-settings-toggle"), inside = page.locator("#manager-tab-qr"), phoneMore = page.locator("#manager-tabs .wm-more");
+      if (await phoneMore.isVisible()) await phoneMore.click();
+      assert.equal(await inside.isVisible(), true);
+      await arrow.click();
+      assert.equal(await arrow.getAttribute("aria-expanded"), "false");
+      assert.equal(await inside.isVisible(), false, "the arrow closes what belongs to Settings");
+      await arrow.click();
+      assert.equal(await inside.isVisible(), true);
+      if (await page.locator("#manager-tabs .wm-hide").isVisible()) await page.locator("#manager-tabs .wm-hide").click();
+      const details = content.locator("button.manager-overview-details"), facts = page.locator("dialog[open] .manager-system-details");
+      await touchControl(details, width, "System details");
+      assert.equal(await page.locator(".manager-system-details").count(), 0, "technical system facts stay off the page");
+      await details.focus();
       await page.keyboard.press("Enter");
-      assert.equal(await details.evaluate(element => element.open), true, "technical details remain keyboard accessible");
-      await details.locator(".manager-detail-facts").waitFor();
-      assert.doesNotMatch(await details.textContent(), /Flash|flashVariantMb|secret|privateKey|credentialNonce/);
-      await details.locator("summary").click();
+      await facts.locator("dt").first().waitFor();
+      assert.equal(await page.locator("dialog[open] h2").innerText(), copy("פרטי המערכת", "System details"));
+      assert.doesNotMatch(await facts.textContent(), /Flash|flashVariantMb|secret|privateKey|credentialNonce/);
+      await noPageOverflow(page, "the details window fits the viewport");
+      await page.keyboard.press("Escape");
+      await facts.waitFor({ state: "detached" });
+      assert.equal(await details.evaluate(element => element === document.activeElement), true, "focus returns to the button");
       const reference = await snapshotStyles(page);
       assert.equal(reference.length, 6, "the comparison covers the header, tabs, opening panel, metrics and details");
       if (evidence) await page.screenshot({ path: path.join(evidence, `controls-${type}-${language}-${width}.png`), fullPage: true });
@@ -219,7 +239,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
         await ready(page);
         assert.equal(await page.evaluate(() => window.controlEvidence.realOpenings.at(-1)), gate);
         assert.equal(await gatePicker.inputValue(), gate, "gate selection and authenticated transport target agree");
-        assert.equal((await content.locator('[data-metric="users"] dd').innerText()).replace(/\D/g, ""), type === "dual" ? "120" : "58", "visible summary belongs to the newly selected gate");
+        assert.equal((await content.locator('[data-metric="users"] .manager-metric-value').innerText()).replace(/\D/g, ""), type === "dual" ? "120" : "58", "visible summary belongs to the newly selected gate");
         await gatePicker.selectOption(await gatePicker.locator("option").first().getAttribute("value"));
         await ready(page);
       }

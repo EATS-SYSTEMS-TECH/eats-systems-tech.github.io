@@ -63,7 +63,7 @@ export class ManagerExampleConnection {
     this.session = { simulation: true };
     const gate = this.data.gate(gateId);
     this.capabilities = { data: {
-      features: ["USERS", "ADMINS", "EVENTS", "AUTO_OPEN", "AUTO_OPEN_USERS", "STORAGE_HEALTH", "GUEST_PASS_ISSUE", "GATE_OVERRIDE", "SENSORS", "RF_LEARN", "FOTA", "MANAGER_QR_LABEL", "MANAGER_FACTORY_RESET", "HISTORY_SWITCH"],
+      features: ["USERS", "ADMINS", "EVENTS", "AUTO_OPEN", "AUTO_OPEN_USERS", "STORAGE_HEALTH", "GUEST_PASS_ISSUE", "GATE_OVERRIDE", "SENSORS", "FOTA", "MANAGER_QR_LABEL", "MANAGER_FACTORY_RESET", "HISTORY_SWITCH"],
       limits: { maxUsers: gate.maxUsers, maxAdmins: gate.maxAdmins, maxEvents: gate.maxEvents, maxPageItems: 20 },
     } };
     this.onState("active");
@@ -274,13 +274,14 @@ export class ManagerExampleConnection {
         value = this.events(gate);
         break;
       case "ADMIN_LIST_HISTORY": {
-        const day = "20261027";
+        // Today by the gate's clock, as the overview asks for it.
+        const day = new Date((this.lastClock.utc + gate.clockTz * 60) * 1000).toISOString().slice(0, 10);
         const start = this.cursor(payload.page?.cursor),
           limit = this.limit(payload.page?.limit);
         const rows = gate.history.map((entry, index) => [
           index,
-          Date.parse(`2026-10-27T${entry.time}+03:00`) / 1000,
-          180,
+          Date.parse(`${day}T${entry.time}Z`) / 1000 - gate.clockTz * 60,
+          gate.clockTz,
           0,
           0,
           1,
@@ -327,49 +328,6 @@ export class ManagerExampleConnection {
             bits: gate.remote.saved ? 24 : 0,
             protocol: gate.remote.saved ? 1 : 0,
           },
-          revision: gate.revision,
-        };
-        break;
-      case "ADMIN_RF_LEARN_START":
-        gate.remote.learning = true;
-        gate.remote.detected = false;
-        this.operationId = `example-rf-${gate.id}`;
-        value = { operationId: this.operationId, state: "LEARNING" };
-        break;
-      case "ADMIN_RF_LEARN_STATUS":
-      case "ADMIN_RF_LEARN_SAVE":
-      case "ADMIN_RF_LEARN_CANCEL":
-        if (
-          !this.operationId ||
-          payload.operationId !== this.operationId ||
-          !gate.remote.learning
-        )
-          throw new Error("NO_RF_OPERATION");
-        if (command.endsWith("STATUS")) gate.remote.detected = true;
-        if (command.endsWith("SAVE")) {
-          if (!gate.remote.detected) throw new Error("NO_RF_OPERATION");
-          gate.remote.saved = true;
-          gate.remote.learning = false;
-          gate.revision++;
-          this.data.log(gate.id, "Remote saved");
-        }
-        if (command.endsWith("CANCEL")) gate.remote.learning = false;
-        value = {
-          operationId: this.operationId,
-          state:gate.remote.learning?(gate.remote.detected?"DETECTED":"LEARNING"):"IDLE",
-          detected: gate.remote.detected,
-          saved: gate.remote.saved,
-          learning: gate.remote.learning,
-        };
-        break;
-      case "ADMIN_RF_LEARN_RESET":
-        if (payload.confirmation !== "reset_rf") throw new Error("INVALID_CONFIG");
-        gate.remote.saved = gate.remote.learning = gate.remote.detected = false;
-        gate.revision++;
-        this.data.log(gate.id, "Remote removed");
-        value = {
-          reset: true,
-          rfCode: { present: false, codeHex: "", bits: 0, protocol: 0 },
           revision: gate.revision,
         };
         break;
@@ -490,6 +448,5 @@ export class ManagerExampleConnection {
     this.closed = true;
     this.session = null;
     this.gateId = null;
-    this.operationId = null;
   }
 }

@@ -146,8 +146,8 @@ test("how to assign a system to an organization opens in a dialog with four step
         await page.locator(".wm-hero").waitFor();
         assert.equal(await help.locator(".manager-nav-title").textContent(), copy("הסבר", "Help"));
         assert.deepEqual(await help.getByRole("button", { includeHidden: true }).allTextContents(), he
-          ? ["איך מוסיפים מערכת?", "איך משייכים לארגון?"]
-          : ["How do I add a system?", "How do I assign a system to an organization?"]);
+          ? ["איך מוסיפים מערכת?", "איך משייכים לארגון?", "למה צריך ארגון?"]
+          : ["How do I add a system?", "How do I assign a system to an organization?", "Why use an organization?"]);
         const title = copy("איך משייכים לארגון?", "How do I assign a system to an organization?");
         const link = help.getByRole("button", { name: title, exact: true });
         const more = page.locator(".manager-nav .wm-more");
@@ -216,22 +216,16 @@ test("My organizations explains purpose and team permissions directly below Exam
             exact: true,
           })
           .click();
-        const guide = page.locator(".manager-organization-guide");
-        await guide.waitFor();
-        assert.equal(
-          await guide.evaluate((el) =>
-            el.previousElementSibling.matches(".manager-organization-examples"),
-          ),
-          true,
-        );
-        assert.equal(await guide.getAttribute("open"), null);
-        assert.equal(
-          await guide.locator("summary").innerText(),
-          language === "he" ? "למה צריך ארגון?" : "Why use an organization?",
-        );
+        assert.equal(await page.locator(".manager-organization-guide, .manager-organization-examples").count(), 0, "the page holds organizations only");
+        const title = language === "he" ? "למה צריך ארגון?" : "Why use an organization?";
+        const link = page.locator(".manager-help-navigation").getByRole("button", { name: title, exact: true });
+        if (!(await link.isVisible())) await page.locator(".manager-nav .wm-more").click();
         const before = calls.length;
-        await guide.locator("summary").focus();
+        await link.focus();
         await page.keyboard.press("Enter");
+        const dialog = page.locator("dialog.manager-guide-dialog[open]"), guide = dialog.locator(".manager-organization-guide");
+        await guide.waitFor();
+        assert.equal(await dialog.locator("h2").innerText(), title);
         assert.equal(await guide.locator("ul > li:visible").count(), 3);
         assert.equal(await guide.locator("li img.manager-guide-art[alt='']").count(), 3);
         assert.match(
@@ -260,8 +254,8 @@ test("My organizations explains purpose and team permissions directly below Exam
             fullPage: true,
           });
         }
-        await page.keyboard.press("Space");
-        assert.equal(await guide.getAttribute("open"), null);
+        await page.keyboard.press("Escape");
+        await dialog.waitFor({ state: "detached" });
         assert.equal(calls.length, before);
         assert.equal(
           calls.some((call) => call.method !== "GET"),

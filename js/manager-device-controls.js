@@ -3,7 +3,7 @@ import { managerFeatureArt } from "./manager-art.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import qrcode from "./vendor/qrcode-generator.js";
-import { managerRfDetails, managerHardwareType } from "./manager-device-details.js";
+import { managerHardwareType } from "./manager-device-details.js";
 
 const el = (tag, text, cls) => {
   const n = document.createElement(tag);
@@ -21,11 +21,6 @@ const definitions = {
     feature: "SENSORS",
     read: "ADMIN_GET_SENSOR_CONFIG",
     title: ["חיישן", "Sensor"],
-  },
-  rf: {
-    feature: "RF_LEARN",
-    read: "ADMIN_RF_GET",
-    title: ["לימוד שלט", "Remote learning"],
   },
   firmware: {
     feature: "FOTA",
@@ -60,8 +55,6 @@ export async function renderManagerDeviceControls({
   const t = (he, en) => (workspaceText(language, he, en)),
     spec = definitions[kind];
   let disposed = false,
-    timer,
-    operation,
     labelTimer,
     labelImage,
     labelEpoch = 0,
@@ -80,7 +73,6 @@ export async function renderManagerDeviceControls({
   const sectionTitle = {
     override: t("מצב השער", "Gate mode"),
     sensor: t("פעולת החיישן", "Sensor operation"),
-    rf: t("לימוד שלט", "Pair a remote"),
     firmware: t("גרסאות הבקר", "Controller versions"),
     reset: t("מה יימחק באיפוס?", "What will be erased?"),
     qr: t("הצגת המדבקה", "Display the label"),
@@ -91,7 +83,7 @@ export async function renderManagerDeviceControls({
   state.setAttribute("role", "status");
   controls.append(panel, preview);
   panel.append(state);
-  const icon = { rf:"signal", sensor:"signal", override:"gate", reset:"refresh" }[kind] ?? kind;
+  const icon = { sensor:"signal", override:"gate", reset:"refresh" }[kind] ?? kind;
   root.append(createManagerSectionHeading({ title:t(...spec.title), icon }), controls);
   const clearLabel = () => {
     labelEpoch++;
@@ -103,7 +95,6 @@ export async function renderManagerDeviceControls({
   };
   const dispose = () => {
     disposed = true;
-    clearTimeout(timer);
     clearLabel();
     document.removeEventListener("visibilitychange", visibility);
   };
@@ -208,97 +199,6 @@ export async function renderManagerDeviceControls({
       true,
     );
     button(t("ביטול", "Cancel"), () => { input.checked = savedValue; });
-  } else if (kind === "rf") {
-    addStep("signal", t("התחילו את הלימוד", "Start learning"), t("לחצו על התחלת לימוד שלט.", "Select Start remote learning."));
-    addStep("gate", t("לחצו על השלט ליד הבקר", "Press the remote near the controller"), t("המתינו להודעה שהבקר קלט את השלט.", "Wait for the controller to detect the remote."));
-    addStep("check", t("אשרו את השמירה", "Confirm to save"), t("קוד שנקלט יישמר רק לאחר אישורכם.", "A detected code is saved only after your confirmation."));
-    const remote = managerRfDetails(data);
-    const saved = el(
-      "p",
-      remote.present === false
-        ? t("לא נשמר שלט במערכת.", "No remote saved on this system.")
-        : t("שלט שמור במערכת: ", "Stored remote: ") +
-            (remote.code || t("לא זמין", "Unavailable")),
-    );
-    preview.append(saved);
-    const saveCode = button(
-      t("שמירת השלט שנקלט", "Save detected remote"),
-      async () => {
-        if (
-          !operation ||
-          !(await confirm(
-            t("לשמור את השלט שנקלט?", "Save the detected remote?"),
-          )) ||
-          !alive()
-        )
-          return;
-        await connection.command("ADMIN_RF_LEARN_SAVE", {
-          operationId: operation,
-          expectedRevision: data.revision,
-        });
-        operation = undefined;
-        if (alive()) await onRefresh();
-      },
-      true,
-    );
-    saveCode.hidden = true;
-    const cancel = button(t("ביטול לימוד", "Cancel learning"), async () => {
-      if (operation)
-        await connection.command("ADMIN_RF_LEARN_CANCEL", {
-          operationId: operation,
-        });
-      operation = undefined;
-      clearTimeout(timer);
-      if (alive()) await onRefresh();
-    });
-    cancel.hidden = true;
-    const poll = async () => {
-      if (!alive() || !operation) return;
-      try {
-        const status = (
-          await connection.command("ADMIN_RF_LEARN_STATUS", {
-            operationId: operation,
-          })
-        ).data;
-        if (!alive() || !operation) return;
-        saveCode.hidden = status.state !== "DETECTED";
-        preview.dataset.learning = status.state;
-        state.textContent =
-          status.state === "DETECTED"
-            ? t(
-                "נקלט שלט. אפשר לשמור או לבטל.",
-                "A remote was detected. Save or cancel.",
-              )
-            : status.state === "LEARNING"
-              ? t("ממתינים ללחיצה על השלט…", "Waiting for the remote button…")
-              : t("הלימוד הסתיים ללא שמירה.", "Learning ended without saving.");
-        if (status.state === "IDLE") {
-          operation = undefined;
-          cancel.hidden = true;
-          start.hidden = false;
-        }
-        if (status.state === "LEARNING") timer = setTimeout(poll, 1000);
-      } catch (error) {
-        message(error);
-      }
-    };
-    const start = button(t("התחלת לימוד שלט", "Start remote learning"), async () => {
-      if (operation) return;
-      const started = (await connection.command("ADMIN_RF_LEARN_START")).data;
-      operation = started.operationId;
-      start.hidden = true;
-      cancel.hidden = false;
-      await poll();
-    }, true);
-    start.prepend(managerUiIcon("signal"));
-    if (data.rfCode?.present)
-      button(t("מחיקת השלט השמור", "Remove stored remote"), () =>
-        save(
-          "ADMIN_RF_LEARN_RESET",
-          { confirmation: "reset_rf" },
-          t("למחוק את השלט השמור במערכת?", "Remove the stored remote?"),
-        ),
-      );
   } else if (kind === "qr") {
     addStep("account", t("אימות זהות", "Verify your identity"), t("נדרש אימות כדי להציג את המדבקה.", "Verification is required to display the label."));
     addStep("history", t("שתי דקות לסריקה", "Two minutes to scan"), t("המדבקה תוסתר במעבר ללשונית אחרת או בתום שתי דקות.", "The label is hidden when you switch tabs or after two minutes."));

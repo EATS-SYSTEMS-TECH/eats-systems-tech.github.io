@@ -60,7 +60,8 @@ test("Every Manager locale renders the systems catalogue and connected overview 
       class Connection extends ManagerExampleConnection {
         constructor({ onState }) { super({ data, system, onState }); }
         async command(name, ...args) {
-          window.fixtureReads.push(name);
+          // The guests card reads its day by itself, in the background.
+          if (!args[2]?.background) window.fixtureReads.push(name);
           if (!["ADMIN_GET_OVERVIEW", "ADMIN_GET_GATE_OVERRIDE", "ADMIN_LIST_EVENTS", "ADMIN_LIST_HISTORY"].includes(name)) {
             throw new Error("Unexpected command " + name);
           }

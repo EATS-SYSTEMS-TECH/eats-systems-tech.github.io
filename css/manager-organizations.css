@@ -618,9 +618,6 @@ body[data-product="manager"] #manager-root {
   details.manager-setup-guide > summary::before {
     background-image: url("/assets/img/highlight-flow/phone.svg");
   }
-  details.manager-organization-guide > summary::before {
-    background-image: url("/assets/img/audience/manager-offices.svg");
-  }
   details:is(.manager-setup-guide, .manager-examples) > summary:is(:hover, :focus-visible) { color: var(--wm-blue); }
   details:is(.manager-setup-guide, .manager-examples) > p {
     color: var(--wm-muted);

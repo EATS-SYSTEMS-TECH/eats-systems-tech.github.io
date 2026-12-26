@@ -41,11 +41,16 @@ export function managerHistoryRecord(row, language = "en") {
     state: row[8] === 0 ? "done" : row[8] === 1 ? "refused" : "unknown",
   };
 }
+// A gate names its days 2026-10-27; 20261027 is read too.
+function historyInstant(day) {
+  const digits = /^(\d{4})(-?)(\d\d)\2(\d\d)$/.exec(String(day));
+  if (!digits) return null;
+  const iso = `${digits[1]}-${digits[3]}-${digits[4]}`, date = new Date(`${iso}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === iso ? date : null;
+}
 export function managerHistoryDay(day, language = "en") {
-  const value = String(day);
-  if (!/^\d{8}$/.test(value)) return value;
-  const date = new Date(`${value.slice(0,4)}-${value.slice(4,6)}-${value.slice(6,8)}T00:00:00Z`);
-  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10).replaceAll("-", "") !== value) return value;
+  const date = historyInstant(day);
+  if (!date) return String(day);
   return new Intl.DateTimeFormat(historyLocale(language), {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
 }
 function heading(language, guests, subtitle) {
@@ -89,9 +94,8 @@ export function renderManagerHistoryDays(content, { days, noClockDay, language, 
       node("span", countLabel, "manager-history-day-count"),
       node("span", t("צפייה בפעילות ←", "View activity →"), "manager-history-day-link"),
     );
-    if (!noClock && date !== String(day)) {
-      const value = String(day);
-      const instant = new Date(`${value.slice(0,4)}-${value.slice(4,6)}-${value.slice(6,8)}T00:00:00Z`);
+    const instant = historyInstant(day);
+    if (!noClock && instant) {
       const short = new Intl.DateTimeFormat(historyLocale(language), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
       const abbreviated = node("span", short.format(instant), "manager-history-day-short");
       abbreviated.hidden = true;

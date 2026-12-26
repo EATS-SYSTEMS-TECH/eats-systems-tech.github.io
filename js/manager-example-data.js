@@ -179,7 +179,7 @@ function gate(id, index) {
         result: "Demo",
       },
     ],
-    remote: { saved: true, learning: false, detected: false, codeHex: "0000000000A1B2C3" },
+    remote: { saved: true, codeHex: "0000000000A1B2C3" },
     networks: [
       { ssid: "Example-Office", rssi: -58, priority: 1 },
       { ssid: "Example-Backup", rssi: -67, priority: 2 },

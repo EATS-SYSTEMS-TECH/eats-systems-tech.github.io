@@ -7,6 +7,7 @@ import {
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { createManagerAssignmentGuide } from "./manager-assignment-guide.js";
+import { createManagerOrganizationGuide } from "./manager-organization-guide.js";
 import { renderManagerOrganization } from "./manager-organization.js";
 import { planRoleName, organizationRoleName } from "./role-names.js";
 import { createManagerOrganizationPicker } from "./manager-organization-picker.js";
@@ -36,7 +37,7 @@ import { renderManagerHistorySwitch } from "./manager-history-switch.js";
 import { createManagerFirmwareSource } from "./manager-firmware-source.js";
 import { createManagerQrSource } from "./manager-qr-source.js";
 import { createManagerEvents } from "./manager-events.js";
-import { formatManagerBytes, managerRfDetails, managerSdDetails, managerMaximumUsers, managerHardwareType } from "./manager-device-details.js";
+import { formatManagerBytes, managerRfDetails, managerSdDetails, managerMaximumUsers, managerReportedLimit, managerHardwareType } from "./manager-device-details.js";
 import { managerRequest } from "./api/index.js";
 import { ManagerConnection } from "./manager-connection.js";
 import { createManagerExamples } from "./manager-examples.js";
@@ -49,6 +50,7 @@ import { createManagerConnectionNotifications } from "./manager-connection-notif
 import { managerConnectionError } from "./manager-connection-errors.js";
 import { managerRequestedTiming } from "./manager-connection-timing.js";
 import { renderManagerGuestInvite } from "./manager-guest-invite.js";
+import { managerGuestsToday } from "./manager-guests-today.js";
 import { createManagerControlHeader, createManagerGatePicker, setManagerControlState, updateManagerSelectedGate, renderManagerControlOverview } from "./manager-control-workspace.js";
 
 const BASE = "/api/v1/manager";
@@ -620,22 +622,21 @@ export function createManagerDashboard({
       simulator.append(node("p", t("סימולטור", "Simulator"), "manager-nav-title"), samples);
       nav.append(simulator);
     }
-    if (customer || sharedOrganizations().length) {
-      const help = node("section", undefined, "manager-help-navigation");
-      help.setAttribute("aria-label", t("הסבר", "Help"));
-      help.append(node("p", t("הסבר", "Help"), "manager-nav-title"));
-      for (const [label, icon, open] of [
-        // Systems are added from the app to an account of one's own.
-        ...(customer ? [[t("איך מוסיפים מערכת?", "How do I add a system?"), "add", openSetupGuide]] : []),
-        [t("איך משייכים לארגון?", "How do I assign a system to an organization?"), "organizations", openAssignmentGuide],
-      ]) {
-        const guide = button(label, open);
-        guide.setAttribute("aria-haspopup", "dialog");
-        guide.prepend(managerUiIcon(icon));
-        help.append(guide);
-      }
-      nav.append(help);
+    const help = node("section", undefined, "manager-help-navigation");
+    help.setAttribute("aria-label", t("הסבר", "Help"));
+    help.append(node("p", t("הסבר", "Help"), "manager-nav-title"));
+    for (const [label, icon, open] of [
+      // Systems are added from the app to an account of one's own.
+      ...(customer ? [[t("איך מוסיפים מערכת?", "How do I add a system?"), "add", openSetupGuide]] : []),
+      ...(customer || sharedOrganizations().length ? [[t("איך משייכים לארגון?", "How do I assign a system to an organization?"), "organizations", openAssignmentGuide]] : []),
+      [t("למה צריך ארגון?", "Why use an organization?"), "info", openOrganizationGuide],
+    ]) {
+      const guide = button(label, open);
+      guide.setAttribute("aria-haspopup", "dialog");
+      guide.prepend(managerUiIcon(icon));
+      help.append(guide);
     }
+    nav.append(help);
     addManagerMore(nav, language);
     if (profile.role === "admin") {
       const platformViews = [
@@ -782,6 +783,23 @@ export function createManagerDashboard({
       title: t("איך משייכים לארגון?", "How do I assign a system to an organization?"),
       className: "manager-guide-dialog",
       content: createManagerAssignmentGuide(language, { onDone: () => void task(() => showSystems(null)) }),
+    });
+  }
+  // A window of its own: a session renewal reports only changes left unsent.
+  function openSystemDetails(facts) {
+    const content = node("div", undefined, "manager-system-details");
+    renderFacts(content, facts);
+    void guideDialog.info({
+      title: t("פרטי המערכת", "System details"),
+      className: "manager-guide-dialog",
+      content,
+    });
+  }
+  function openOrganizationGuide() {
+    void guideDialog.info({
+      title: t("למה צריך ארגון?", "Why use an organization?"),
+      className: "manager-guide-dialog",
+      content: createManagerOrganizationGuide(language),
     });
   }
   async function openExample(system) {
@@ -1721,8 +1739,6 @@ export function createManagerDashboard({
       },
     );
     if (closed || epoch !== generation) return;
-    if (personal || profile.role !== "admin")
-      examples.renderOrganizationCard(view);
     if (profile.account || profile.role === "admin") {
       const createForCustomer = operator || !profile.account;
       const create = button(
@@ -2161,7 +2177,7 @@ export function createManagerDashboard({
       if (typeof candidate[method] !== "function") continue;
       const run = candidate[method].bind(candidate);
       candidate[method] = (...args) =>
-        method === "command" && args[0] === "ADMIN_PING"
+        method === "command" && (args[0] === "ADMIN_PING" || args[3]?.background)
           ? run(...args)
           : activity.track(
           method === "exportCollection"
@@ -2302,7 +2318,7 @@ export function createManagerDashboard({
     settings: ["הגדרות", "Settings"],
     override: ["עקיפת מצב השער", "Gate override"],
     sensor: ["חיישן", "Sensor"],
-    rf: ["לימוד שלט", "Remote learning"],
+    rf: ["שלט", "Remote control"],
     auto: ["Auto Open", "Auto Open"],
     events: ["אירועים", "Events"],
     history: ["היסטוריה", "History"],
@@ -2311,6 +2327,7 @@ export function createManagerDashboard({
     qr: ["מדבקת QR Code", "QR Code label"],
     reset: ["איפוס להגדרות יצרן", "Factory reset"],
   };
+  let settingsOpen = true;
   function renderTabs() {
     const tabs = view.querySelector("#manager-tabs");
     if (!tabs) return;
@@ -2379,7 +2396,22 @@ export function createManagerDashboard({
         next.focus({ preventScroll: true });
         next.scrollIntoView({ block: "nearest", inline: "nearest" });
       });
-      list.append(b);
+      if (id === "settings") {
+        // The arrow opens and closes what belongs to Settings. The open tab stays.
+        const row = node("div", undefined, "wm-settings-row"), toggle = node("button", undefined, "wm-settings-toggle");
+        row.setAttribute("role", "presentation");
+        toggle.type = "button";
+        toggle.setAttribute("aria-label", t(...label));
+        toggle.append(managerUiIcon("chevron"));
+        const show = () => {
+          toggle.setAttribute("aria-expanded", String(settingsOpen));
+          list.classList.toggle("wm-settings-closed", !settingsOpen);
+        };
+        toggle.addEventListener("click", () => { settingsOpen = !settingsOpen; show(); });
+        show();
+        row.append(b, toggle);
+        list.append(row);
+      } else list.append(b);
     }
     addManagerMore(tabs, language);
     view.querySelector("#manager-content")?.setAttribute("aria-labelledby", `manager-tab-${currentTab}`);
@@ -2437,12 +2469,16 @@ export function createManagerDashboard({
       systemOverview = r.data;
       const maximum = managerMaximumUsers(source.capabilities?.data, r.data);
       updateManagerSelectedGate(view, currentGate, r.data?.systemName, language);
-      const details = renderManagerControlOverview({ content, system: currentSystem, overview: r.data, maximum, language,
+      const overview = renderManagerControlOverview({ content, system: currentSystem, overview: r.data, language,
+        limits: {
+          users: maximum,
+          admins: managerReportedLimit(source.capabilities?.data, "maxAdmins"),
+          events: managerReportedLimit(source.capabilities?.data, "maxEvents"),
+        },
         appOnly: rollerShutterGate(currentGate),
         openButton: button(t("פתיחת שער", "Open gate"), openGateAction, true),
+        detailsButton: button(t("פרטי המערכת", "System details"), () => openSystemDetails({ ...r.data, ...(maximum !== null && maximum !== undefined ? { maxUsers: maximum } : {}) })),
       });
-      renderFacts(details, { ...r.data, ...(maximum !== null && maximum !== undefined ? { maxUsers: maximum } : {}) });
-      details.querySelector(".manager-facts").className = "manager-detail-facts";
       const current = () => connection === source && generation === epoch && tabGeneration === panelEpoch && Boolean(source.session);
       addManagerSummaries({
         content, language, button, current,
@@ -2473,6 +2509,15 @@ export function createManagerDashboard({
           // The overview stays as read.
         }
       }
+      // Read last and in the background, so opening the gate never waits for it.
+      if (r.data?.health?.historyAvailable === true && current())
+        void managerGuestsToday({
+          clock: r.data.clock ?? source.lastClock,
+          read: async (payload) => {
+            if (!current()) throw new Error("CANCELLED");
+            return (await source.command("ADMIN_LIST_HISTORY", payload, undefined, { background: true })).data;
+          },
+        }).catch(() => null).then((guests) => { if (current()) overview.showGuests(guests); });
       return;
     }
     if (tab === "guests") {
@@ -2499,7 +2544,7 @@ export function createManagerDashboard({
       );
       return;
     }
-    if (["override", "sensor", "rf", "firmware", "reset", "qr"].includes(tab)) {
+    if (["override", "sensor", "firmware", "reset", "qr"].includes(tab)) {
       const context = { source: connection, epoch: generation, panel: tabGeneration };
       workspacePanelContext = context;
       const current = () => !closed && context === workspacePanelContext && context.source === connection &&
@@ -3224,7 +3269,7 @@ export function createManagerDashboard({
     card.append(list); return card;
   }
   function renderRemoteDetails(content, data) {
-    content.append(createManagerSectionHeading({title:t("שלטים", "RF remotes"),description:t("פרטי השלט שנלמד ונשמר במערכת.", "Details of the remote learned and saved on the system."),icon:"signal"}));
+    content.append(createManagerSectionHeading({title:t("שלט", "Remote control"),description:t("פרטי השלט שנלמד ונשמר במערכת.", "Details of the remote learned and saved on the system."),icon:"remote"}));
     const remote = managerRfDetails(data);
     const card = node("section", undefined, "manager-device-card manager-remote-card");
     card.dataset.remoteState = remote.present === true ? "saved" : remote.present === false ? "empty" : "unknown";
@@ -3244,7 +3289,7 @@ export function createManagerDashboard({
       } else code.append(node("span", t("לא דווח על ידי המערכת", "Not reported by the system")));
       facts.append(node("dt", t("הקוד שנלמד", "Learned code")), code);
     }
-    body.append(facts, node("p", t("לימוד שלט מתבצע באפליקציה ליד המערכת.", "Learn a remote in the app near the system."), "manager-remote-hint"));
+    body.append(facts);
     card.append(illustration, body); content.append(card);
     content.dataset.remoteReadOnly = "true";
   }

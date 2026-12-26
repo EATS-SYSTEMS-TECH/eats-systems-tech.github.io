@@ -22,9 +22,14 @@ export function formatManagerBytes(value, language = "en") {
   }).format(amount)} ${units[index]}`;
 }
 
-export function managerMaximumUsers(capabilities) {
-  const maximum = (capabilities?.data ?? capabilities)?.limits?.maxUsers;
+// A capacity the gate itself reported, or null: never an assumed limit.
+export function managerReportedLimit(capabilities, name) {
+  const maximum = (capabilities?.data ?? capabilities)?.limits?.[name];
   return Number.isSafeInteger(maximum) && maximum > 0 ? maximum : null;
+}
+
+export function managerMaximumUsers(capabilities) {
+  return managerReportedLimit(capabilities, "maxUsers");
 }
 
 export function managerRfDetails(value) {

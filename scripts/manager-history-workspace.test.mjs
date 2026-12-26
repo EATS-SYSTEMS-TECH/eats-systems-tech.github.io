@@ -33,6 +33,8 @@ test("Unknown codes, unset clocks, missing contact data and invalid days remain 
   assert.equal(value.state,'unknown');
   assert.equal(value.phone,'');
   assert.equal(managerHistoryDay('20261027'),'27 October 2026');
+  assert.equal(managerHistoryDay('2026-10-27'),'27 October 2026','the form a gate sends');
+  assert.equal(managerHistoryDay('2026-02-31'),'2026-02-31');
   assert.equal(managerHistoryDay('20260231'),'20260231');
   assert.equal(managerHistoryDay('not-a-day'),'not-a-day');
 });

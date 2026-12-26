@@ -212,41 +212,32 @@ test("successful completion timer and footer, X or Escape keep the active worksp
   });
 });
 
-test("sample failure and cancellation restore the examples page or the second sample organization without real connections", async t => {
+test("sample failure and cancellation restore the examples page without real connections", async t => {
   const { origin, browser } = await startSite(t);
-  for (const organization of [false, true]) await t.test(organization ? "second sample organization" : "personal samples", async t => {
-    const page = await fixture(t, browser, origin);
-    let sockets = 0; page.on("websocket", () => sockets++);
-    await openManagerExamples(page);
-    await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
-    await page.locator("#manager-content .manager-facts").waitFor();
-    await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
-    if (organization) {
-      await page.locator(".manager-system-menu summary").click();
-      await page.getByRole("button", { name: "Assign organization", exact: true }).click();
-      await page.getByRole("dialog").getByRole("button", { name: "Example WIFIGATE Office", exact: true }).click();
-      await page.getByText("Assignment saved in the simulation only.", { exact: true }).waitFor();
-      await page.locator("#manager-content .manager-facts").waitFor();
-      await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
-    }
-    await page.getByRole("button", { name: "End and return", exact: true }).click();
-    if (organization) {
-      await page.locator(".manager-nav").getByRole("button", { name: "My organizations", exact: true }).click();
-      await page.locator(".manager-organization-examples > summary").click();
-      await page.locator("[data-example-organization]").nth(1).getByRole("button").click();
-    } else await openManagerExamples(page);
-    await page.evaluate(() => { window.pauseExamples = true; });
-    await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
-    await page.waitForFunction(() => window.releaseExample);
-    if (!organization) { await page.evaluate(() => window.rejectExample()); await page.locator('.manager-connection-dialog[data-state="error"]').waitFor(); }
-    await dismiss(page, organization ? "escape" : "footer", "en", organization ? "pending" : "error");
-    if (organization) await page.locator('.manager-organization-picker-trigger[title="Example WIFIGATE Office"]').waitFor();
-    else await page.getByRole("heading", { name: "Example systems", exact: true }).waitFor();
-    assert.equal(await page.locator(".manager-workspace-head,#manager-content,.manager-connection-dialog,.manager-connection-recovery").count(), 0);
-    if (organization) { await page.evaluate(() => window.releaseExample()); await page.waitForTimeout(10); }
-    assert.equal(await page.locator("#manager-content,.manager-connection-dialog").count(), 0);
-    assert.equal(await page.evaluate(() => window.connections.length), 0);
-    assert.equal(await page.evaluate(() => window.calls.some(call => call.method !== "GET")), false);
-    assert.equal(sockets, 0);
-  });
+  const page = await fixture(t, browser, origin);
+  let sockets = 0; page.on("websocket", () => sockets++);
+  await openManagerExamples(page);
+  await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
+  await page.locator("#manager-content .manager-facts").waitFor();
+  await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
+  await page.locator(".manager-system-menu summary").click();
+  await page.getByRole("button", { name: "Assign organization", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Example WIFIGATE Office", exact: true }).click();
+  await page.getByText("Assignment saved in the simulation only.", { exact: true }).waitFor();
+  await page.locator("#manager-content .manager-facts").waitFor();
+  await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
+  await page.getByRole("button", { name: "End and return", exact: true }).click();
+  await openManagerExamples(page);
+  await page.evaluate(() => { window.pauseExamples = true; });
+  await page.locator('[data-example-system="example-manager-group"]:visible').locator("button.primary").click();
+  await page.waitForFunction(() => window.releaseExample);
+  await page.evaluate(() => window.rejectExample());
+  await page.locator('.manager-connection-dialog[data-state="error"]').waitFor();
+  await dismiss(page, "footer", "en", "error");
+  await page.getByRole("heading", { name: "Example systems", exact: true }).waitFor();
+  assert.equal(await page.locator(".manager-workspace-head,#manager-content,.manager-connection-dialog,.manager-connection-recovery").count(), 0);
+  assert.equal(await page.locator("#manager-content,.manager-connection-dialog").count(), 0);
+  assert.equal(await page.evaluate(() => window.connections.length), 0);
+  assert.equal(await page.evaluate(() => window.calls.some(call => call.method !== "GET")), false);
+  assert.equal(sockets, 0);
 });
