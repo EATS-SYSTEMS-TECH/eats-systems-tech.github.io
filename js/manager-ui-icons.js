@@ -23,7 +23,7 @@ export function managerUiIcon(kind) {
     account:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8m7 8 2 2 4-4",
     app:"M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM10 18h4M9 6h6M9 10h6",
     export:"M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
-    refresh:"M20 7V3l-4 4M4 17v4l4-4M20 7a9 9 0 0 0-15-2M4 17a9 9 0 0 0 15 2",
+    refresh:"M21 12a9 9 0 0 0-15.7-6L3 8M3 3v5h5M3 12a9 9 0 0 0 15.7 6L21 16M21 21v-5h-5",
     check:"m5 12 4 4L19 6",
     founder:"m2 5 5 4 5-6 5 6 5-4-3 12H5ZM5 21h14",
     admin:"m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6ZM8 12l3 3 5-6",

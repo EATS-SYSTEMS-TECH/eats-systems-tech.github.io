@@ -46,20 +46,23 @@ body[data-product="manager"] #manager-root {
   }
   .manager-toolbar.wm-systems-tools {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 9px;
     margin: 0 0 18px;
     padding: 0;
     background: none;
     border: 0;
-    .wm-search { position: relative; margin-inline-end: auto; width: min(100%,250px); min-width: 0; }
+    .wm-search { position: relative; margin-inline-end: auto; flex: 0 1 250px; min-width: 0; }
     .wm-search svg { position: absolute; top: 50%; inset-inline-start: 14px; transform: translateY(-50%); color: var(--wm-muted); }
     .wm-search input { width: 100%; margin: 0; padding: 8px 12px; padding-inline-start: 40px; }
-    .wm-modes { display: flex; padding: 4px; background: #e7eef8; border-radius: 11px; gap: 2px; }
-    button { display: grid; place-items: center; padding: 0; min-width: 34px; min-height: 34px; background: transparent; border: 0; border-radius: 8px; color: #415472; }
-    button[aria-pressed="true"] { background: white; color: var(--wm-blue); box-shadow: 0 1px 4px #1936580c; }
-    > button.manager-button { width: 42px; height: 42px; padding: 0; flex: none; }
-    svg { width: 18px; height: 18px; }
+    .wm-modes { display: flex; flex: none; padding: 4px; background: #e7eef8; border-radius: 12px; gap: 4px; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 14px; background: transparent; border: 0; border-radius: 9px; color: #415472; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .wm-modes button:hover { color: var(--wm-blue); }
+    button[aria-pressed="true"] { background: white; color: var(--wm-blue); box-shadow: 0 1px 4px #19365826; }
+    > button.manager-button { height: 44px; padding: 0 16px; flex: none; background: white; border: 1px solid #d5dfec; border-radius: 12px; color: #415472; }
+    > button.manager-button:hover { border-color: var(--wm-blue); color: var(--wm-blue); }
+    svg { flex: none; width: 18px; height: 18px; }
   }
   .manager-view .manager-systems-row {
     margin: 0 0 21px;
@@ -180,9 +183,11 @@ body[data-product="manager"] #manager-root {
     }
     .wm-intro { padding: 0; p { font-size: 14px; margin: 6px 0 11px; } }
     .wm-city { width: min(100%,340px); margin: 0 auto; max-height: 123px; }
-    .wm-systems-tools .wm-search { width: auto; flex: 1; }
+    .manager-toolbar.wm-systems-tools .wm-search { flex: 1; }
     .manager-toolbar.wm-systems-tools { margin-bottom: 13px; flex-wrap: nowrap; }
     .manager-toolbar.wm-systems-tools .wm-modes { display: none; }
+    .manager-toolbar.wm-systems-tools > button.manager-button { width: 44px; padding: 0; }
+    .manager-toolbar.wm-systems-tools > button.manager-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .manager-view .manager-grid:has(.manager-system) { grid-template-columns: minmax(0,1fr); gap: 14px; }
     .manager-view .manager-systems-row :is(h4,.manager-systems-row-title) { font-size: 16px; }
     .manager-view .manager-card.manager-system {

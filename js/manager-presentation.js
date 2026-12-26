@@ -81,17 +81,22 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
   };
   input.addEventListener("input", find);
   const refresh = bar.querySelector("button");
-  refresh.title = refresh.textContent;
-  refresh.setAttribute("aria-label", refresh.title);
-  refresh.replaceChildren(managerUiIcon("refresh"));
+  // On a phone only the icon shows; the text stays the button's name.
+  refresh.replaceChildren(managerUiIcon("refresh"), element("span", "", refresh.textContent));
   const modes = element("div", "wm-modes");
   const select = list => {
     for (const row of rows()) row.classList.toggle("wm-list", list);
     grid.setAttribute("aria-pressed", String(!list));
     lines.setAttribute("aria-pressed", String(list));
   };
-  const grid = action(t("תצוגת כרטיסים", "Grid view"), "systems", () => select(false));
-  const lines = action(t("תצוגת רשימה", "List view"), "list", () => select(true));
+  const mode = (label, title, icon, list) => {
+    const button = action(label, icon, () => select(list));
+    button.title = title;
+    button.append(element("span", "", label));
+    return button;
+  };
+  const grid = mode(t("כרטיסים", "Cards"), t("תצוגת כרטיסים", "Grid view"), "systems", false);
+  const lines = mode(t("רשימה", "List"), t("תצוגת רשימה", "List view"), "list", true);
   modes.append(grid, lines);
   bar.prepend(search);
   bar.append(modes);

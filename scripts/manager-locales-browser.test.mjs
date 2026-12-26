@@ -107,6 +107,14 @@ test("Every Manager locale renders the systems catalogue and connected overview 
     }
     await page.locator(".wm-search input").fill("West");
     assert.equal(await page.locator(".manager-systems-row .manager-system:visible").count(), 1, lang);
+    // Refresh, Cards and List say what they do and stay on one line.
+    const tools = await page.locator(".wm-systems-tools").evaluate(bar => {
+      const buttons = [...bar.querySelectorAll("button")];
+      return { names: buttons.map(button => button.textContent.trim()).filter(Boolean).length,
+        shown: buttons.filter(button => button.offsetParent).every(button => button.scrollWidth <= button.clientWidth + 1),
+        lines: new Set([...bar.children].filter(item => item.offsetParent && item.matches("button, .wm-modes, .wm-search")).map(item => Math.round(item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2))).size };
+    });
+    assert.deepEqual(tools, { names: 3, shown: true, lines: 1 }, lang);
     await page.locator(".wm-modes button").last().click();
     await page.locator(".manager-systems-row .manager-system-open:visible").click();
     await page.locator(".manager-overview-metrics").waitFor({ timeout: 5000 });

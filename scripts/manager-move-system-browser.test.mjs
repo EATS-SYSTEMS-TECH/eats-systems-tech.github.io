@@ -254,7 +254,7 @@ test("Manager systems move between the rows of My systems", async t => {
 
   await t.test("the list view and a search stay as they were after a move", async t => {
     const { page, errors, row, card, drag, confirm } = await open(t);
-    await page.getByRole("button", { name: "List view", exact: true }).click();
+    await page.getByRole("button", { name: "List", exact: true }).click();
     const search = page.locator(".wm-search input");
     await search.fill("park");
     await card("main").waitFor({ state: "hidden" });
@@ -263,7 +263,7 @@ test("Manager systems move between the rows of My systems", async t => {
     await confirm("Assign organization");
     await row("org-test").locator('[data-system-id="parking"]').waitFor();
     assert.equal(await search.inputValue(), "park");
-    assert.equal(await page.getByRole("button", { name: "List view", exact: true }).getAttribute("aria-pressed"), "true");
+    assert.equal(await page.getByRole("button", { name: "List", exact: true }).getAttribute("aria-pressed"), "true");
     assert.equal(await card("main").isVisible(), false, "the search still applies");
     assert.deepEqual(errors, []);
   });

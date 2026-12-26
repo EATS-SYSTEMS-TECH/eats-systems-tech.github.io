@@ -9,7 +9,7 @@ let managerMessages;
 export async function loadManagerCopy(language) {
   const locale = siteLocale(language);
   if (!locale || locale === "he" || locale === "en" || managerLanguage === locale) return;
-  const response = await fetch(`/assets/i18n/manager/${locale.toLowerCase()}.json?v=20261226access1`);
+  const response = await fetch(`/assets/i18n/manager/${locale.toLowerCase()}.json?v=20261226views1`);
   if (!response.ok) throw new Error(`Manager copy could not load for ${locale} (HTTP ${response.status})`);
   const copy = await response.json();
   if (!copy || typeof copy["Overview & open"] !== "string") throw new Error(`Invalid Manager copy for ${locale}`);
