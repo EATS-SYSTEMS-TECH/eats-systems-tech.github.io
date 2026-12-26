@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "গেটটি “সব সময় খোলা” মোডে আছে। আপনি স্বাভাবিক মোডে না ফেরানো পর্যন্ত এটি খোলাই থাকবে।",
   "The gate is signing…": "গেট স্বাক্ষর করছে…",
   "The gate records every opening, closing and action.": "প্রতিবার গেট খোলা, বন্ধ হওয়া এবং প্রতিটি কাজ গেট রেকর্ড করে।",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "গেট ইনস্টলেশন প্রত্যাখ্যান করেছে। গেটে থাকা সংস্করণের চেয়ে পুরোনো সংস্করণ শুধু সংস্থার মালিক ও অ্যাডমিনরা ইনস্টল করতে পারেন।",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "গেট এই কাজটি প্রত্যাখ্যান করেছে। শুধু সংস্থার মালিক ও অ্যাডমিনরা খোদ গেটটি পরিচালনা করতে পারেন।",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "এই সংযোগে দেখানো Manager অনুমতিটি গেট প্রত্যাখ্যান করেছে। হতে পারে সাময়িক অনুমোদনের মেয়াদ শেষ, লিংকটি নবায়ন করা দরকার, অথবা লোকাল অ্যাডমিনের অনুমতি বদলে গেছে।",
   "The gate rejected the submitted details. Check the fields and try again.": "পাঠানো তথ্য গেট প্রত্যাখ্যান করেছে। ঘরগুলো দেখে আবার চেষ্টা করুন।",
   "The gate's event limit has been reached.": "গেটে সর্বোচ্চ যতগুলো ইভেন্ট রাখা যায়, তা পূর্ণ হয়ে গেছে।",

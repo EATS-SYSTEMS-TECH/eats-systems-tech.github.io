@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Gerbang dalam mode selalu terbuka. Gerbang tetap terbuka sampai Anda mengembalikannya ke mode normal.",
   "The gate is signing…": "Gerbang sedang menandatangani…",
   "The gate records every opening, closing and action.": "Gerbang mencatat setiap pembukaan, penutupan, dan tindakan.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Gerbang menolak pemasangan. Hanya pemilik dan admin organisasi yang dapat memasang versi yang lebih lama daripada versi di gerbang.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Gerbang menolak tindakan ini. Hanya pemilik dan admin organisasi yang dapat mengelola gerbang itu sendiri.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Gerbang menolak izin Manager yang diajukan untuk koneksi ini. Mungkin persetujuan sementara sudah kedaluwarsa, link perlu diperbarui, atau izin admin lokal telah berubah.",
   "The gate rejected the submitted details. Check the fields and try again.": "Gerbang menolak data yang dikirim. Periksa kolom isian dan coba lagi.",
   "The gate's event limit has been reached.": "Jumlah maksimum jadwal di gerbang sudah tercapai.",

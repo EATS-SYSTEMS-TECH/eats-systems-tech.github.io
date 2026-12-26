@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Porten holdes åpen. Den forblir åpen til du setter den tilbake i normal modus.",
   "The gate is signing…": "Porten signerer …",
   "The gate records every opening, closing and action.": "Porten registrerer hver åpning, lukking og handling.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Porten avviste installasjonen. Bare organisasjonens eier og administratorer kan installere en versjon som er eldre enn den på porten.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Porten avviste handlingen. Bare organisasjonens eier og administratorer kan administrere selve porten.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Porten avviste Manager-tillatelsen som ble brukt for denne tilkoblingen. En midlertidig godkjenning kan være utløpt, koblingen kan trenge fornyelse, eller tilgangen som lokal administrator kan være endret.",
   "The gate rejected the submitted details. Check the fields and try again.": "Porten avviste opplysningene som ble sendt. Kontroller feltene, og prøv igjen.",
   "The gate's event limit has been reached.": "Du har nådd det maksimale antallet hendelser i porten.",

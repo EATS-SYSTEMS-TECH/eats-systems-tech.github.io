@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Ворота в режимі «Постійно відчинено». Вони залишаться відчиненими, доки ви не повернете звичайний режим.",
   "The gate is signing…": "Ворота підписують посилання…",
   "The gate records every opening, closing and action.": "Ворота записують кожне відчинення, зачинення і дію.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Ворота відхилили встановлення. Встановити версію, старішу за ту, що на воротах, можуть лише власник і адміністратори організації.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Ворота відхилили цю дію. Адмініструвати самі ворота можуть лише власник і адміністратори організації.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Ворота відхилили дозвіл Manager, пред’явлений для цього підключення. Можливо, минув термін дії тимчасового схвалення, прив’язку потрібно поновити або змінився дозвіл локального адміністратора.",
   "The gate rejected the submitted details. Check the fields and try again.": "Ворота відхилили надіслані дані. Перевірте поля та спробуйте ще раз.",
   "The gate's event limit has been reached.": "Досягнуто максимальної кількості подій на воротах.",

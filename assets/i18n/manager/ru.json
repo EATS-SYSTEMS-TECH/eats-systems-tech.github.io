@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Включён режим «Постоянно открыты». Ворота останутся открытыми, пока вы не вернёте обычный режим.",
   "The gate is signing…": "Подписание на воротах…",
   "The gate records every opening, closing and action.": "Ворота записывают каждое открытие, закрытие и действие.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Ворота отклонили установку. Установить версию старее той, что на воротах, могут только владелец и администраторы организации.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Ворота отклонили это действие. Администрировать сами ворота могут только владелец и администраторы организации.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Ворота отклонили разрешение Manager, предъявленное при этом подключении. Возможно, истекло временное разрешение, привязку нужно обновить или изменились права локального администратора.",
   "The gate rejected the submitted details. Check the fields and try again.": "Ворота отклонили отправленные данные. Проверьте поля и попробуйте снова.",
   "The gate's event limit has been reached.": "Достигнут лимит событий на воротах.",

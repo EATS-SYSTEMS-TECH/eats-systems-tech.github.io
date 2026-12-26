@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "البوابة في وضع الفتح الدائم. ستبقى مفتوحة حتى تعيدها إلى الوضع العادي.",
   "The gate is signing…": "جارٍ التوقيع في البوابة…",
   "The gate records every opening, closing and action.": "تسجّل البوابة كل عملية فتح وإغلاق وكل إجراء.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "رفضت البوابة التثبيت. لا يمكن تثبيت إصدار أقدم من الإصدار الموجود على البوابة إلا لمالك المؤسسة ومسؤوليها.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "رفضت البوابة هذا الإجراء. لا يمكن إدارة البوابة نفسها إلا لمالك المؤسسة ومسؤوليها.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "رفضت البوابة تصريح Manager المقدَّم في هذا الاتصال. ربما انتهت صلاحية موافقة مؤقتة، أو يحتاج الارتباط إلى تجديد، أو تغيّرت صلاحية المسؤول المحلي.",
   "The gate rejected the submitted details. Check the fields and try again.": "رفضت البوابة البيانات المُرسَلة. تحقق من الحقول وحاول مرة أخرى.",
   "The gate's event limit has been reached.": "وصلت إلى الحد الأقصى لعدد الأحداث في البوابة.",

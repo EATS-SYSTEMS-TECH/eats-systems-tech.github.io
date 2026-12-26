@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Kapı sürekli açık modunda. Siz normal moda döndürene kadar açık kalır.",
   "The gate is signing…": "Kapı imzalıyor…",
   "The gate records every opening, closing and action.": "Kapı her açılışı, kapanışı ve işlemi kaydeder.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Kapı yüklemeyi reddetti. Kapıdaki sürümden daha eski bir sürümü yalnızca kuruluşun sahibi ve yöneticileri yükleyebilir.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Kapı bu işlemi reddetti. Kapının kendisini yalnızca kuruluşun sahibi ve yöneticileri yönetebilir.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Kapı, bu bağlantıda sunulan Manager yetkisini reddetti. Geçici bir onayın süresi dolmuş, Manager bağlantısının yenilenmesi gerekiyor veya yerel yönetici yetkisi değişmiş olabilir.",
   "The gate rejected the submitted details. Check the fields and try again.": "Kapı, gönderilen bilgileri reddetti. Alanları kontrol edip tekrar deneyin.",
   "The gate's event limit has been reached.": "Kapıdaki maksimum etkinlik sayısına ulaştınız.",

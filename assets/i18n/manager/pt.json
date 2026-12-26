@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "O portão está no modo «Mantido aberto». Permanece aberto até o repor no modo normal.",
   "The gate is signing…": "O portão está a assinar…",
   "The gate records every opening, closing and action.": "O portão regista cada abertura, fecho e ação.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "O portão recusou a instalação. Apenas o proprietário e os administradores da organização podem instalar uma versão mais antiga do que a do portão.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "O portão recusou esta ação. Apenas o proprietário e os administradores da organização podem administrar o próprio portão.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "O portão recusou a autorização do Manager apresentada nesta ligação. Uma aprovação temporária pode ter expirado, a associação pode precisar de ser renovada ou a permissão de administrador local pode ter mudado.",
   "The gate rejected the submitted details. Check the fields and try again.": "O portão recusou os dados enviados. Verifique os campos e tente novamente.",
   "The gate's event limit has been reached.": "Atingiu o número máximo de eventos do portão.",

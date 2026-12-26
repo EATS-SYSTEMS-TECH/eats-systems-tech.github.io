@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Η πύλη είναι σε λειτουργία «Μόνιμα ανοιχτή». Μένει ανοιχτή μέχρι να την επαναφέρετε στην κανονική λειτουργία.",
   "The gate is signing…": "Η πύλη υπογράφει…",
   "The gate records every opening, closing and action.": "Η πύλη καταγράφει κάθε άνοιγμα, κλείσιμο και ενέργεια.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Η πύλη απέρριψε την εγκατάσταση. Μόνο ο κάτοχος και οι διαχειριστές του οργανισμού μπορούν να εγκαταστήσουν έκδοση παλαιότερη από αυτήν της πύλης.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Η πύλη απέρριψε αυτήν την ενέργεια. Μόνο ο κάτοχος και οι διαχειριστές του οργανισμού μπορούν να διαχειρίζονται την ίδια την πύλη.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Η πύλη απέρριψε την εξουσιοδότηση του Manager για αυτή τη σύνδεση. Μπορεί να έληξε μια προσωρινή έγκριση, να χρειάζεται ανανέωση η αντιστοίχιση ή να άλλαξε η πρόσβαση του τοπικού διαχειριστή.",
   "The gate rejected the submitted details. Check the fields and try again.": "Η πύλη απέρριψε τα στοιχεία που στάλθηκαν. Ελέγξτε τα πεδία και δοκιμάστε ξανά.",
   "The gate's event limit has been reached.": "Φτάσατε στον μέγιστο αριθμό συμβάντων της πύλης.",

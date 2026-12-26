@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Brama jest w trybie „Stale otwarta”. Pozostanie otwarta, dopóki nie przywrócisz trybu normalnego.",
   "The gate is signing…": "Brama podpisuje link…",
   "The gate records every opening, closing and action.": "Brama zapisuje każde otwarcie, zamknięcie i działanie.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Brama odrzuciła instalację. Wersję starszą niż ta w bramie mogą zainstalować tylko właściciel i administratorzy organizacji.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Brama odrzuciła to działanie. Samą bramą mogą zarządzać tylko właściciel i administratorzy organizacji.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Brama odrzuciła autoryzację WIFIGATE Manager przedstawioną przy tym połączeniu. Być może tymczasowe zatwierdzenie wygasło, powiązanie wymaga odnowienia albo zmieniło się uprawnienie administratora lokalnego.",
   "The gate rejected the submitted details. Check the fields and try again.": "Brama odrzuciła przesłane dane. Sprawdź pola i spróbuj ponownie.",
   "The gate's event limit has been reached.": "Osiągnięto maksymalną liczbę zdarzeń w bramie.",

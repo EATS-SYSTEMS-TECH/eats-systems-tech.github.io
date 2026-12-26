@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "గేట్ “తెరిచే ఉంటుంది” మోడ్‌లో ఉంది. మీరు దాన్ని సాధారణ మోడ్‌కు మార్చే వరకు అది తెరిచే ఉంటుంది.",
   "The gate is signing…": "గేట్ సంతకం చేస్తోంది…",
   "The gate records every opening, closing and action.": "గేట్ ప్రతి తెరవడాన్ని, మూసివేయడాన్ని, చర్యను రికార్డ్ చేస్తుంది.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "గేట్ ఇన్‌స్టాలేషన్‌ను తిరస్కరించింది. గేట్‌లో ఉన్న వెర్షన్ కంటే పాత వెర్షన్‌ను సంస్థ యజమాని, అడ్మిన్‌లు మాత్రమే ఇన్‌స్టాల్ చేయగలరు.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "గేట్ ఈ చర్యను తిరస్కరించింది. గేట్ నిర్వహణ సంస్థ యజమానికి, అడ్మిన్‌లకు మాత్రమే అందుబాటులో ఉంటుంది.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "ఈ కనెక్షన్‌లో చూపిన Manager అనుమతిని గేట్ తిరస్కరించింది. తాత్కాలిక ఆమోదం గడువు ముగిసి ఉండవచ్చు, లింక్‌ను పునరుద్ధరించాల్సి ఉండవచ్చు లేదా లోకల్ అడ్మిన్ అనుమతి మారి ఉండవచ్చు.",
   "The gate rejected the submitted details. Check the fields and try again.": "పంపిన వివరాలను గేట్ తిరస్కరించింది. ఫీల్డ్‌లను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
   "The gate's event limit has been reached.": "గేట్‌లో ఈవెంట్‌ల గరిష్ఠ సంఖ్యకు చేరుకున్నారు.",

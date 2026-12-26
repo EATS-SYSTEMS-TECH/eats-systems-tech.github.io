@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Brána je trvale otevřená. Zůstane otevřená, dokud ji nevrátíte do normálního režimu.",
   "The gate is signing…": "Brána podepisuje…",
   "The gate records every opening, closing and action.": "Brána zaznamenává všechna otevření, zavření a akce.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Brána instalaci odmítla. Verzi starší než tu, která je v bráně, mohou nainstalovat jen vlastník a správci organizace.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Brána tuto akci odmítla. Samotnou bránu mohou spravovat jen vlastník a správci organizace.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Brána odmítla oprávnění Manageru předložené při tomto připojení. Možná vypršelo dočasné schválení, je potřeba obnovit propojení nebo se změnil místní přístup správce.",
   "The gate rejected the submitted details. Check the fields and try again.": "Brána odeslané údaje odmítla. Zkontrolujte pole a zkuste to znovu.",
   "The gate's event limit has been reached.": "V bráně už je maximální počet událostí.",

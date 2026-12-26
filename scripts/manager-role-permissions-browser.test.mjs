@@ -87,6 +87,11 @@ test("each Manager role sees what it may do", async t => {
         Connection: class extends ManagerExampleConnection {
           constructor(options) { super({ data: createManagerExampleData(), system: base, onState: options.onState }); state.opened++; }
           open() { return super.open("DEMO-24980"); }
+          // What a gate with grant V2 answers a staff session (gate message 213).
+          command(cmd, ...rest) {
+            const refused = window.gateRefuses?.[cmd];
+            return refused ? Promise.reject(Object.assign(new Error("FORBIDDEN"), { code: "FORBIDDEN", reasonCode: 213, command: cmd, ...refused })) : super.command(cmd, ...rest);
+          }
         },
         api: async (path, method = "GET", body) => {
           (method === "GET" ? state.reads : state.writes).push(method === "GET" ? path : [path, body]);
@@ -342,6 +347,26 @@ test("each Manager role sees what it may do", async t => {
       assert.equal(links.some(link => /Factory reset|QR Code/.test(link)), offered, links.join(", "));
       assert.deepEqual([await state("opened"), errors], [1, []]);
     }
+  });
+
+  // The page hides these from staff. The gate answers here as it does when the
+  // page still offers them, for example after an admin became staff.
+  for (const language of ["en", "he"]) await t.test(`a command the gate refuses to staff says who may give it, ${language}`, async t => {
+    const { page, card, mySystems, phrase, errors } = await open(t, { roles: { beach: "admin" }, language });
+    await mySystems();
+    await card("entrance").locator(".manager-system-actions > button").last().click();
+    await page.locator('[data-workspace-ready="true"]').waitFor();
+    for (const [answer, expected] of [
+      [{ firmwareRefusal: true }, phrase("השער דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את השער עצמו.", "The gate refused this action. Only the organization's owner and admins can administer the gate itself.")],
+      [{ firmwareRefusal: true, command: "ADMIN_FOTA_BEGIN" }, phrase("השער דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבשער.", "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.")],
+      // An answer that did not come from the gate says nothing about it.
+      [{}, phrase("לא ניתן להשלים את הפעולה. בדקו את החיבור וההרשאות.", "Unable to complete this action. Check connection and permissions.")],
+    ]) {
+      await page.evaluate(answer => { window.gateRefuses = { ADMIN_LIST_ADMINS: answer }; }, answer);
+      await page.locator('#manager-tabs [data-tab="admins"]').click();
+      await page.locator('.manager-status[role="alert"]', { hasText: expected }).waitFor();
+    }
+    assert.deepEqual(errors, []);
   });
 
   await t.test("a viewer only looks", async t => {

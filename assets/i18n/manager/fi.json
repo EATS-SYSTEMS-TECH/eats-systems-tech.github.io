@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Portti pidetään auki. Se pysyy auki, kunnes palautat sen normaalitilaan.",
   "The gate is signing…": "Portti allekirjoittaa…",
   "The gate records every opening, closing and action.": "Portti kirjaa jokaisen avauksen, sulkemisen ja toiminnon.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Portti hylkäsi asennuksen. Vain organisaation omistaja ja ylläpitäjät voivat asentaa version, joka on vanhempi kuin portissa oleva.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Portti hylkäsi toiminnon. Vain organisaation omistaja ja ylläpitäjät voivat hallita itse porttia.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Portti hylkäsi tässä yhteydessä esitetyn Manager-valtuutuksen. Väliaikainen hyväksyntä on voinut vanhentua, linkki voi kaivata uusimista tai paikallisen ylläpitäjän oikeudet ovat voineet muuttua.",
   "The gate rejected the submitted details. Check the fields and try again.": "Portti hylkäsi lähetetyt tiedot. Tarkista kentät ja yritä uudelleen.",
   "The gate's event limit has been reached.": "Portin tapahtumien enimmäismäärä on saavutettu.",

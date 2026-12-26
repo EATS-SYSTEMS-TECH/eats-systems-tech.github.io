@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Nasa mode na “Laging bukas” ang gate. Mananatili itong bukas hanggang ibalik ninyo ito sa normal mode.",
   "The gate is signing…": "Pinipirmahan ng gate…",
   "The gate records every opening, closing and action.": "Itinatala ng gate ang bawat pagbukas, pagsara at aksyon.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Tinanggihan ng gate ang pag-install. Ang may-ari at mga admin lang ng organisasyon ang makakapag-install ng bersyong mas luma kaysa sa nasa gate.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Tinanggihan ng gate ang aksyong ito. Ang may-ari at mga admin lang ng organisasyon ang makakapamahala sa mismong gate.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Tinanggihan ng gate ang pahintulot sa Manager na ipinakita sa koneksyong ito. Posibleng nag-expire na ang pansamantalang pag-apruba, kailangang i-renew ang link, o nagbago ang pahintulot ng lokal na admin.",
   "The gate rejected the submitted details. Check the fields and try again.": "Tinanggihan ng gate ang ipinadalang mga detalye. Tingnan ang mga field at subukan ulit.",
   "The gate's event limit has been reached.": "Naabot na ang maximum na bilang ng event sa gate.",

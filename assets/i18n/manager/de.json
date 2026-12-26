@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Das Tor ist auf „Dauerhaft offen“ gestellt. Es bleibt offen, bis Sie es wieder in den Normalbetrieb schalten.",
   "The gate is signing…": "Das Tor signiert…",
   "The gate records every opening, closing and action.": "Das Tor zeichnet jedes Öffnen, jedes Schließen und jede Aktion auf.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Das Tor hat die Installation abgelehnt. Nur der Inhaber und die Administratoren der Organisation können eine ältere Version als die auf dem Tor installieren.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Das Tor hat diese Aktion abgelehnt. Nur der Inhaber und die Administratoren der Organisation können das Tor selbst verwalten.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Das Tor hat die für diese Verbindung vorgelegte Manager-Berechtigung abgelehnt. Möglicherweise ist eine vorübergehende Freigabe abgelaufen, die Verknüpfung muss erneuert werden oder die Berechtigung des lokalen Administrators hat sich geändert.",
   "The gate rejected the submitted details. Check the fields and try again.": "Das Tor hat die gesendeten Angaben abgelehnt. Prüfen Sie die Felder und versuchen Sie es erneut.",
   "The gate's event limit has been reached.": "Die maximale Anzahl an Ereignissen auf dem Tor ist erreicht.",

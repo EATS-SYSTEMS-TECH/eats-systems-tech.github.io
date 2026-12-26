@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Poarta este în modul „Deschisă permanent”. Rămâne deschisă până când o readuceți la modul normal.",
   "The gate is signing…": "Poarta semnează…",
   "The gate records every opening, closing and action.": "Poarta înregistrează fiecare deschidere, închidere și acțiune.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Poarta a refuzat instalarea. Doar proprietarul și administratorii organizației pot instala o versiune mai veche decât cea de pe poartă.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Poarta a refuzat această acțiune. Doar proprietarul și administratorii organizației pot administra poarta în sine.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Poarta a refuzat autorizarea Manager prezentată la această conectare. Este posibil ca o aprobare temporară să fi expirat, ca legătura să trebuiască reînnoită sau ca accesul administratorului local să se fi schimbat.",
   "The gate rejected the submitted details. Check the fields and try again.": "Poarta a refuzat datele trimise. Verificați câmpurile și încercați din nou.",
   "The gate's event limit has been reached.": "Ați atins numărul maxim de evenimente al porții.",

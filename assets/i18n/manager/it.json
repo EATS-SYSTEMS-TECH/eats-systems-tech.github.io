@@ -907,6 +907,8 @@
   "The gate is held open. It stays open until you return it to normal.": "Il cancello è in modalità «Sempre aperto». Resta aperto finché non lo riporti alla modalità normale.",
   "The gate is signing…": "Il cancello sta firmando…",
   "The gate records every opening, closing and action.": "Il cancello registra ogni apertura, chiusura e azione.",
+  "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.": "Il cancello ha rifiutato l’installazione. Solo il proprietario e gli amministratori dell’organizzazione possono installare una versione precedente a quella del cancello.",
+  "The gate refused this action. Only the organization's owner and admins can administer the gate itself.": "Il cancello ha rifiutato questa azione. Solo il proprietario e gli amministratori dell’organizzazione possono amministrare il cancello stesso.",
   "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed.": "Il cancello ha rifiutato l’autorizzazione Manager presentata per questa connessione. È possibile che un’approvazione temporanea sia scaduta, che il collegamento vada rinnovato o che l’autorizzazione dell’amministratore locale sia cambiata.",
   "The gate rejected the submitted details. Check the fields and try again.": "Il cancello ha rifiutato i dati inviati. Controlla i campi e riprova.",
   "The gate's event limit has been reached.": "Hai raggiunto il numero massimo di eventi del cancello.",
