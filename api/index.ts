@@ -29,6 +29,7 @@ export {
   adminListReservations,
   adminGetReservation,
   adminChangeReservationStatus,
+  adminGetIncome,
   adminGetInventory,
   adminUpdateInventory,
   adminListCoupons,

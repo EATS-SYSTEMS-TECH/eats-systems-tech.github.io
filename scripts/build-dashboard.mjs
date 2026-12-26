@@ -62,7 +62,7 @@ const reservationsPage = path.join(root, "dashboard/reservations/index.html");
 await mkdir(path.dirname(reservationsPage), { recursive: true });
 await writeFile(
   reservationsPage,
-  founderPage("reservations", "orders", "20261221shipping1")
+  founderPage("reservations", "orders", "20261226prices1")
     .replace(
       "<title>Products | WIFIGATE</title>",
       "<title>WIFIGATE Reservations</title>",
@@ -73,7 +73,7 @@ const salesPage = path.join(root, "dashboard/sales/index.html");
 await mkdir(path.dirname(salesPage), { recursive: true });
 await writeFile(
   salesPage,
-  founderPage("sales", "orders", "20261221shipping1")
+  founderPage("sales", "orders", "20261226prices1")
     .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Sales</title>")
     .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261225coupon1" />\n  </head>'),
 );

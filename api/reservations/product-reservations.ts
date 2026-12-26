@@ -39,6 +39,22 @@ export type ShopOrderItem = {
   // "shutter" when the allocation came from shutterStock; absent means stock.
   stockPool?: "main" | "shutter";
 };
+// What an order brings in, in US cents. "shop" is the coupon total or the price
+// list, "founder" an amount a founder set; null means no price yet.
+export type OrderPrice = {
+  cents: number | null;
+  source: "shop" | "founder" | null;
+  updatedAt: string | null;
+  updatedBy: string | null;
+};
+// Every order that is not cancelled counts.
+export type OrderIncome = {
+  currency: "USD";
+  totalCents: number;
+  orders: number;
+  unpriced: number;
+  truncated: boolean;
+};
 export type ReservationSource = "shop" | "account";
 
 export type Reservation = {
@@ -75,6 +91,7 @@ export type Reservation = {
   ownerUid?: string;
   adminNote?: string | null;
   coupon?: OrderCoupon;
+  price?: OrderPrice;
   erased?: boolean;
   nextStatuses?: ReservationStatus[];
 };
@@ -89,6 +106,7 @@ export type ReservationSummary = Pick<
   phone?: string | null;
   version?: number;
   erased?: boolean;
+  price?: OrderPrice;
 };
 
 // A coupon code belongs to one influencer or salesperson. An order keeps the
@@ -177,6 +195,8 @@ export function adminListReservations(
     counts: Record<ReservationStatus, number>;
     // Omitted by servers that require a complete status form.
     canMoveOrders?: boolean;
+    // 1 on servers with order prices and the income total.
+    pricesVersion?: number;
     items: ReservationSummary[];
     nextCursor: string | null;
     truncated: boolean;
@@ -206,12 +226,22 @@ export function adminChangeReservationStatus(
     customerNote?: string | null;
     adminNote?: string | null;
     trackingNumber?: string | null;
+    // null returns to the shop price; omitted keeps the current one.
+    priceCents?: number | null;
   },
 ) {
   return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
     method: "POST",
     url: `${base}/admin/${encodeURIComponent(id)}/status`,
     data: input,
+  });
+}
+
+// Founders only: the money in from all orders, not just the listed page.
+export function adminGetIncome(user: FirebaseUser) {
+  return authenticatedRequest<{ income: OrderIncome }>(profileApi, user, {
+    method: "GET",
+    url: `${base}/admin/income`,
   });
 }
 

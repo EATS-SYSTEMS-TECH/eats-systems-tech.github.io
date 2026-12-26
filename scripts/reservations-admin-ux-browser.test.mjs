@@ -462,6 +462,113 @@ test("Before the server update the inventory explains itself and the orders keep
   });
 });
 
+test("Founders see the money in, change an order's price and return it to the shop price", async t => {
+  const { browser, origin } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, founder);
+  t.after(() => context.close());
+  page.setDefaultTimeout(6000);
+  const shopPrice = { cents: 71700, source: "shop", updatedAt: null, updatedBy: null };
+  const order = {
+    ...shopOrder, version: 1, contact: null, address: null, notes: null, customerNote: null, adminNote: null,
+    trackingNumber: null, history: [], nextStatuses: ["cancelled"], price: shopPrice,
+  };
+  const other = { ...row(1), version: 1, price: { cents: null, source: null, updatedAt: null, updatedBy: null } };
+  const posts = [];
+  let failIncome = false;
+  await context.route("**" + base + "**", route => {
+    const req = route.request(), path = new URL(req.url()).pathname;
+    if (path === base) return route.fulfill({ json: {
+      ...list, items: [order, other], counts: { ...counts, new: 2 }, canMoveOrders: true, pricesVersion: 1 } });
+    if (path === base + "/inventory") return route.fulfill({ json: { inventory: inventoryRecord(1, {}) } });
+    if (path === base + "/income") {
+      if (failIncome) return route.fulfill({ status: 500, json: { error: { code: "INTERNAL" } } });
+      const counted = order.status === "cancelled" ? 0 : order.price.cents;
+      return route.fulfill({ json: { income: { currency: "USD", totalCents: counted, orders: 2, unpriced: 1, truncated: false } } });
+    }
+    if (req.method() === "POST") {
+      const body = req.postDataJSON();
+      posts.push(body);
+      order.status = body.status;
+      order.version++;
+      if (body.priceCents === null) order.price = shopPrice;
+      else if (body.priceCents !== undefined) order.price = {
+        cents: body.priceCents, source: "founder", updatedAt: "2026-12-26T10:00:00.000Z", updatedBy: "founder@example.test" };
+    }
+    return route.fulfill({ json: { reservation: order } });
+  });
+  await page.goto(origin + "/dashboard/reservations/?lang=en");
+  const total = page.locator(".order-income-value");
+  const shows = value => page.waitForFunction(value => document.querySelector(".order-income-value")?.textContent === value, value);
+  const rows = page.locator(".reservations-admin-row");
+  await shows("$717");
+  assert.equal(await page.locator(".order-income small").textContent(), "Every order that is not cancelled is counted. Orders without a price: 1");
+  assert.deepEqual(await page.locator(".order-columns > span").allTextContents(),
+    ["Reservation and date", "Customer", "Products", "Destination", "Price", "Status"]);
+  assert.deepEqual(await rows.locator(".order-price bdi").allTextContents(), ["$717", "—"]);
+
+  await rows.first().click();
+  const drawer = page.locator(".order-drawer");
+  const input = drawer.locator('input[name="price"]');
+  const save = async () => {
+    await drawer.locator(".order-save").click();
+    await drawer.locator('[data-tone="success"]').waitFor();
+  };
+  await input.waitFor();
+  assert.equal(await input.inputValue(), "717");
+  await drawer.locator('input[name="trackingNumber"]').fill("S1");
+  await save();
+  assert.equal("priceCents" in posts.at(-1), false, "Saving another field keeps the shop price");
+  await input.fill("650.29");
+  await save();
+  assert.equal(posts.at(-1).priceCents, 65029);
+  await shows("$650.29");
+  assert.equal(await rows.first().locator(".order-price bdi").textContent(), "$650.29");
+  assert.match(await drawer.locator('label:has(input[name="price"]) small').textContent(),
+    /^Updated .+ by founder@example\.test · Clear the field to return to the shop price\.$/);
+  await input.fill("-1");
+  await drawer.locator(".order-save").click();
+  assert.equal(posts.length, 2, "A negative price is not sent");
+  await input.fill("");
+  await save();
+  assert.equal(posts.at(-1).priceCents, null);
+  await shows("$717");
+  assert.equal(await input.inputValue(), "717");
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "hidden" });
+
+  // Cancelling takes the order out of the total and keeps its price in the row.
+  await rows.first().dragTo(page.locator('[data-queue="cancelled"]'));
+  await shows("$0");
+  assert.equal("priceCents" in posts.at(-1), false);
+  assert.match(await rows.first().locator(".order-price bdi").evaluate(node => getComputedStyle(node).textDecorationLine), /line-through/);
+  failIncome = true;
+  await page.locator(".order-refresh").click();
+  await shows("—");
+  assert.equal(await rows.count(), 2);
+  assert.equal(await total.getAttribute("dir"), "ltr");
+  assert.deepEqual(errors.filter(error => !/500/.test(String(error))), []);
+});
+
+test("A server without order prices shows no price and no total", async t => {
+  const { browser, origin } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, founder);
+  t.after(() => context.close());
+  const paths = [];
+  await context.route("**" + base + "**", route => {
+    const path = new URL(route.request().url()).pathname;
+    paths.push(path);
+    if (path === base) return route.fulfill({ json: { ...list, items: [{ ...row(1), version: 1 }], counts: { ...counts, new: 1 } } });
+    if (path === base + "/inventory") return route.fulfill({ json: { inventory: inventoryRecord(1, {}) } });
+    return route.fulfill({ json: { reservation: { ...row(1), version: 1, contact: null, address: null, history: [], nextStatuses: ["cancelled"] } } });
+  });
+  await page.goto(origin + "/dashboard/reservations/?lang=he");
+  await page.locator(".reservations-admin-row").click();
+  await page.locator(".order-drawer .order-save").waitFor();
+  assert.equal(await page.locator(".order-price:visible, .order-income:visible, input[name=price]").count(), 0);
+  assert.ok(!paths.includes(base + "/income"));
+  assert.deepEqual(errors, []);
+});
+
 async function dictionary(language) {
   if (language === "en" || language === "he") return {};
   const files = ["workspace", "dashboard", "founders"].map(dir =>
@@ -476,7 +583,7 @@ async function checkLayout(page, drawer) {
       await document.fonts.ready;
       const nodes = document.querySelectorAll(dialogOpen
         ? ".order-drawer, .order-content, .order-summary, .order-product, .order-fields, .order-save"
-        : ".reservations-admin .founder-metric, .reservations-admin .founder-toolbar, .order-grid, .order-grid > *, .order-footer");
+        : ".order-income, .reservations-admin .founder-metric, .reservations-admin .founder-toolbar, .order-grid, .order-grid > *, .order-footer");
       return [document.documentElement, ...nodes]
         .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
         .map(el => el.className || el.tagName);
@@ -490,7 +597,8 @@ test("Populated orders, statuses and the edit drawer use each published locale a
   const { page, context, errors } = await scenario(browser, founder);
   t.after(() => context.close());
   const stages = Object.keys(counts);
-  const items = stages.map((stage, index) => ({ ...row(index, stage), version: 1 }));
+  const price = { cents: 104900, source: "founder", updatedAt: "2026-12-26T10:00:00.000Z", updatedBy: "founder@example.test" };
+  const items = stages.map((stage, index) => ({ ...row(index, stage), version: 1, price }));
   items[0].email = "customer-with-a-long-test-address@example.test";
   items[0].city = "Saint-Jean-Baptiste-de-la-Salle";
   items[0].items.push({ productLine: "wifigate-roller-shutter", quantity: 1 });
@@ -501,9 +609,14 @@ test("Populated orders, statuses and the edit drawer use each published locale a
     nextStatuses: ["contacted", "confirmed", "cancelled"], photoCount: 0,
   };
   const totals = Object.fromEntries(stages.map(key => [key, 1]));
-  await context.route("**" + base + "**", route => route.fulfill({
-    json: new URL(route.request().url()).pathname === base ? { ...list, counts: totals, items, canMoveOrders: true } : { reservation },
-  }));
+  await context.route("**" + base + "**", route => {
+    const path = new URL(route.request().url()).pathname;
+    return route.fulfill({
+      json: path === base ? { ...list, counts: totals, items, canMoveOrders: true, pricesVersion: 1 }
+        : path === base + "/income" ? { income: { currency: "USD", totalCents: 123456789, orders: 5, unpriced: 2, truncated: true } }
+          : { reservation },
+    });
+  });
   page.setDefaultTimeout(15000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const { code } of SITE_LANGUAGES) await t.test(code, async () => {
@@ -524,6 +637,15 @@ test("Populated orders, statuses and the edit drawer use each published locale a
     assert.equal(await page.locator(".order-filter").textContent(), translate("All statuses", "כל הסטטוסים"));
     assert.equal(await page.locator(".order-move-hint").textContent(), orderText("moveHint"));
     assert.ok(orderText("errorStock"));
+    const income = page.locator(".order-income");
+    await income.getByText("$1,234,567.89").waitFor();
+    assert.equal(await income.locator(".founder-caption").textContent(), translate("Total money in from orders", "סה״כ כסף נכנס מהזמנות"));
+    assert.equal(await income.locator("small").textContent(), [
+      translate("Every order that is not cancelled is counted.", "כולל את כל ההזמנות שלא בוטלו."),
+      translate("Orders without a price: {count}", "הזמנות בלי מחיר: {count}").replace("{count}", new Intl.NumberFormat(code).format(2)),
+      translate("Only the newest 5,000 orders are counted.", "נספרות רק 5,000 ההזמנות האחרונות."),
+    ].join(" "));
+    assert.equal(await page.locator(".order-columns .order-price").textContent(), translate("Price", "מחיר"));
     assert.deepEqual(await rows.locator(".reservation-pill").allTextContents(), stages.map(stage => orderText(statusKey(stage))));
     assert.doesNotMatch(await page.locator(".order-footer").textContent(), /\{(?:shown|total)\}/);
     await checkLayout(page, false);
@@ -534,8 +656,8 @@ test("Populated orders, statuses and the edit drawer use each published locale a
       translate("Reservation {id}", "הזמנה {id}").replace("{id}", reservation.id));
     assert.equal(await drawer.locator(".order-save").textContent(), translate("Save update", "שמירת עדכון"));
     assert.deepEqual(await drawer.locator("form label").evaluateAll(labels => labels.map(label => label.firstChild.textContent)),
-      [translate("Reservation status", "סטטוס ההזמנה"), orderText("trackingNumber"), orderText("customerNote"),
-        translate("Internal note for Founders", "הערה פנימית למייסדים")]);
+      [translate("Reservation status", "סטטוס ההזמנה"), orderText("trackingNumber"), translate("Order price (US dollars)", "מחיר ההזמנה (דולר)"),
+        orderText("customerNote"), translate("Internal note for Founders", "הערה פנימית למייסדים")]);
     assert.deepEqual(await drawer.locator("option").allTextContents(),
       ["new", ...reservation.nextStatuses].map(stage => orderText(statusKey(stage))));
     await checkLayout(page, true);

@@ -5,6 +5,7 @@ import {
   adminListReservations,
   adminGetReservation,
   adminChangeReservationStatus,
+  adminGetIncome,
   adminGetInventory,
   adminUpdateInventory,
   adminReservationPhoto,
@@ -69,7 +70,11 @@ async function nextPage(user, streams) {
     const firstWins = !b || a.createdAt > b.createdAt || (a.createdAt === b.createdAt && a.id > b.id);
     items.push((firstWins ? first : second).items.shift());
   }
-  return { counts, queues, items, canMoveOrders: pages.every(page => page.canMoveOrders === true) };
+  return {
+    counts, queues, items,
+    canMoveOrders: pages.every(page => page.canMoveOrders === true),
+    hasPrices: pages.every(page => page.pricesVersion === 1),
+  };
 }
 
 export function createReservationsAdmin({ root, user, language }) {
@@ -118,6 +123,19 @@ export function createReservationsAdmin({ root, user, language }) {
   const displayed = new Set();
   const photoUrls = new Set();
 
+  // The money in from every order that is not cancelled, whatever the list
+  // shows. It stays hidden until a server with order prices answers.
+  const money = price => Number.isInteger(price?.cents) ? formatPrice(price.cents / 100) : "—";
+  const incomeValue = element("bdi", { className: "order-income-value", dir: "ltr", text: "…" });
+  const incomeNote = element("small");
+  const incomeIcon = icon("income");
+  incomeIcon.className = "founder-metric-icon mint";
+  const income = element("section", { className: "founder-panel order-income", hidden: true, "aria-live": "polite" },
+    incomeIcon, element("span", {},
+      element("span", { className: "founder-caption", text: text("סה״כ כסף נכנס מהזמנות", "Total money in from orders") }),
+      incomeValue, incomeNote));
+  let incomeGeneration = 0;
+
   const overview = element("div", { className: "founder-metrics four" });
   const metrics = Object.entries(queueTypes).map(([key, queue]) => {
     const image = icon(queue.icon);
@@ -160,8 +178,10 @@ export function createReservationsAdmin({ root, user, language }) {
   const moveHint = element("p", { className: "order-move-hint", id: "order-move-hint", hidden: true },
     icon("grip"), t("moveHint"));
   const columns = element("div", { className: "order-grid order-columns", hidden: true },
-    ...[text("הזמנה ותאריך", "Reservation and date"), t("customer"), t("items"), text("יעד", "Destination"), t("newStatus")]
+    ...[text("הזמנה ותאריך", "Reservation and date"), t("customer"), t("items"), text("יעד", "Destination")]
       .map(label => element("span", { text: label })),
+    element("span", { className: "order-price", text: text("מחיר", "Price") }),
+    element("span", { text: t("newStatus") }),
   );
   const list = element("div", { className: "reservations-list" });
   const empty = element("div", { className: "reservations-admin-empty", hidden: true }, icon("new"), element("h3"), element("p"));
@@ -229,7 +249,7 @@ export function createReservationsAdmin({ root, user, language }) {
 
   root.hidden = false;
   root.className = "reservations-admin";
-  root.replaceChildren(overview, panel, inventory, filters, drawer);
+  root.replaceChildren(income, overview, panel, inventory, filters, drawer);
 
   function choose(stage) {
     if (moving) return;
@@ -266,6 +286,33 @@ export function createReservationsAdmin({ root, user, language }) {
       movable ? icon("grip") : null, statusName(stage));
   }
 
+  function priceCell(price) {
+    return element("span", { className: "order-price" },
+      element("small", { text: text("מחיר", "Price") }),
+      element("bdi", { dir: "ltr", text: money(price) }));
+  }
+
+  async function loadIncome() {
+    if (income.hidden) return;
+    const request = ++incomeGeneration;
+    try {
+      const { income: current } = await adminGetIncome(user);
+      if (closed || request !== incomeGeneration) return;
+      incomeValue.textContent = money({ cents: current.totalCents });
+      incomeNote.textContent = [
+        text("כולל את כל ההזמנות שלא בוטלו.", "Every order that is not cancelled is counted."),
+        current.unpriced ? text("הזמנות בלי מחיר: {count}", "Orders without a price: {count}")
+          .replace("{count}", format(current.unpriced)) : "",
+        current.truncated ? text("נספרות רק 5,000 ההזמנות האחרונות.", "Only the newest 5,000 orders are counted.") : "",
+      ].filter(Boolean).join(" ");
+    } catch (error) {
+      if (closed || request !== incomeGeneration) return;
+      // An old total could be wrong after a change, so none is shown.
+      incomeValue.textContent = "—";
+      incomeNote.textContent = errorText(t, error);
+    }
+  }
+
   function rowFor(item, canMoveOrders) {
     const date = new Date(item.createdAt);
     const arrow = icon("arrow");
@@ -295,7 +342,7 @@ export function createReservationsAdmin({ root, user, language }) {
     element("span", { className: "order-city" },
       element("bdi", { dir: "auto", text: item.city || "—" }),
       item.country && element("small", { text: countryName(item.country, language) })),
-    pill(item.status, movable), arrow);
+    priceCell(item.price), pill(item.status, movable), arrow);
     return button;
   }
 
@@ -415,6 +462,8 @@ export function createReservationsAdmin({ root, user, language }) {
       if (closed || request !== generation) return;
       counts = page.counts;
       queues = page.queues;
+      income.hidden = !page.hasPrices;
+      root.classList.toggle("with-prices", page.hasPrices);
       for (const item of page.items) {
         if (displayed.has(item.id)) continue;
         displayed.add(item.id);
@@ -441,7 +490,10 @@ export function createReservationsAdmin({ root, user, language }) {
         more.hidden = !queues.some(q => q.nextCursor);
         refresh.disabled = false;
         root.setAttribute("aria-busy", "false");
-        if (!append) void loadInventory();
+        if (!append) {
+          void loadInventory();
+          void loadIncome();
+        }
       }
     }
   }
@@ -512,12 +564,26 @@ export function createReservationsAdmin({ root, user, language }) {
     adminNote.value = reservation.adminNote ?? "";
     const tracking = element("input", { name: "trackingNumber", dir: "ltr", maxlength: "64", placeholder: "—" });
     tracking.value = reservation.trackingNumber ?? "";
+    // Servers without order prices omit the field.
+    const { price } = reservation;
+    const priceValue = Number.isInteger(price?.cents) ? String(price.cents / 100) : "";
+    const priceInput = element("input", {
+      type: "number", name: "price", inputmode: "decimal", min: "0", max: "1000000", step: "0.01", dir: "ltr", placeholder: "—",
+    });
+    priceInput.value = priceValue;
+    const [setBefore, setAfter = ""] = price?.source === "founder"
+      ? text("עודכן {time} על ידי {email}", "Updated {time} by {email}")
+        .replace("{time}", formatDate(price.updatedAt, language)).split("{email}") : [];
+    const priceField = price ? element("label", {}, text("מחיר ההזמנה (דולר)", "Order price (US dollars)"), priceInput,
+      price.source === "founder" ? element("small", {}, setBefore, element("bdi", { dir: "ltr", text: price.updatedBy }), setAfter, " · ",
+        text("מחיקת הסכום מחזירה את מחיר החנות.", "Clear the field to return to the shop price.")) : null) : null;
     const save = element("button", { type: "submit", className: "order-save" },
       icon("check"), text("שמירת עדכון", "Save update"));
     const form = element("form", { className: "reservations-admin-form" },
       element("div", { className: "order-fields" },
         element("label", {}, text("סטטוס ההזמנה", "Reservation status"), statusSelect),
         element("label", {}, t("trackingNumber"), tracking)),
+      priceField,
       element("label", {}, t("customerNote"), customerNote),
       element("label", {}, text("הערה פנימית למייסדים", "Internal note for Founders"), adminNote,
         element("small", { text: t("adminNoteHint") })),
@@ -533,6 +599,9 @@ export function createReservationsAdmin({ root, user, language }) {
         adminNote: adminNote.value.trim() || null,
         trackingNumber: tracking.value.trim() || null,
       };
+      // Saving other fields leaves a shop price as the shop set it.
+      if (price && priceInput.value !== priceValue)
+        payload.priceCents = priceInput.value ? Math.round(Number(priceInput.value) * 100) : null;
       const controls = [...form.elements];
       for (const control of controls) control.disabled = true;
       save.textContent = t("saving");
@@ -624,6 +693,13 @@ export function createReservationsAdmin({ root, user, language }) {
       renderCounts();
       // A change can invalidate either cursor even within the same queue.
       if (selected !== "all") record.refreshList = true;
+    }
+    if (reservation.price) {
+      const cell = record.row.querySelector(".order-price");
+      const next = priceCell(reservation.price);
+      const changed = cell.textContent !== next.textContent;
+      cell.replaceWith(next);
+      if (changed || old !== reservation.status) void loadIncome();
     }
     if (reservation.erased) record.refreshList = true;
   }

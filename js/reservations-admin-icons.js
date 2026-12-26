@@ -15,6 +15,7 @@ const paths = {
   down: '<path d="m5 9 7 7 7-7"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   sales: '<path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01"/>',
+  income: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
 };
 
