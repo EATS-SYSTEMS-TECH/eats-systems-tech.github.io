@@ -24,11 +24,13 @@ body.platform-page.dashboard-home-page {
   display: block;
   margin: 0;
   padding: 0 0 calc(var(--home-dock) + var(--home-bottom)) !important;
-  background: #fff;
+  background: none;
   color: var(--ink);
   font: 500 .9375rem/1.45 Manrope, Rubik, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+/* The sign-in screen's picture stays behind the page while it scrolls. */
+body.dashboard-home-page::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:#fff url("/assets/img/login-backdrop.svg") center / cover no-repeat; }
 .dashboard-home-page .platform-shell { width:100%; max-width:none; margin:0; padding:0; }
 .dashboard-home-page .platform-header { position:sticky; top:0; }
 .dashboard-home-page :is(button, a, input) { scroll-margin-block:100px; }
