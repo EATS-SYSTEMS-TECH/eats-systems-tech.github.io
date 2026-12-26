@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Montako työntekijää ulko-oven ohjaimeen voi lisätä?",
-          "answer": "WIFIGATE Work M -ohjain tukee enintään 990 käyttäjää ja enintään 20 ylläpitäjää."
+          "answer": "WIFIGATE Work M -ohjain tukee enintään 1 000 käyttäjää ja enintään 20 ylläpitäjää."
         },
         {
           "question": "Voinko hallita usean toimipisteen ovia yhdestä hallintapaneelista?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Montako jäsentä yhteen ohjaimeen voi lisätä?",
-          "answer": "WIFIGATE ALL M -ohjaimeen voi lisätä enintään 999 käyttäjää ja 20 ylläpitäjää. Vieraita voi kutsua rajattomasti."
+          "answer": "WIFIGATE ALL M -ohjaimeen voi lisätä enintään 1 000 käyttäjää ja 20 ylläpitäjää. Vieraita voi kutsua rajattomasti."
         },
         {
           "question": "Voivatko tilat olla auki 24/7 ilman henkilökuntaa sisäänkäynnillä?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Montako vuokralaista yhdessä järjestelmässä voi hallita?",
-          "answer": "Se riippuu ohjaimesta: WIFIGATE ALL M -ohjaimeen voi lisätä enintään 999 käyttäjää ja WIFIGATE Stay -ohjaimeen enintään 30 käyttäjää. Molemmissa voi olla enintään 20 ylläpitäjää ja rajattomasti vieraita. Jos alueella on useita ohjaimia, jokaisella on oma käyttäjälistansa."
+          "answer": "Se riippuu ohjaimesta: WIFIGATE ALL M -ohjaimeen voi lisätä enintään 1 000 käyttäjää ja WIFIGATE Stay -ohjaimeen enintään 30 käyttäjää. Molemmissa voi olla enintään 20 ylläpitäjää ja rajattomasti vieraita. Jos alueella on useita ohjaimia, jokaisella on oma käyttäjälistansa."
         },
         {
           "question": "Mikä järjestelmä sopii yksittäiseen varastoon?",

@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "¿Cuántos empleados se pueden añadir al controlador de la puerta de entrada?",
-          "answer": "El controlador WIFIGATE Work M admite hasta 990 usuarios y hasta 20 administradores."
+          "answer": "El controlador WIFIGATE Work M admite hasta 1 000 usuarios y hasta 20 administradores."
         },
         {
           "question": "¿Se pueden gestionar las puertas de varias sucursales desde un solo panel de control?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "¿Cuántos socios se pueden añadir a un controlador?",
-          "answer": "El controlador WIFIGATE ALL M admite hasta 999 usuarios y 20 administradores. Los invitados son ilimitados."
+          "answer": "El controlador WIFIGATE ALL M admite hasta 1 000 usuarios y 20 administradores. Los invitados son ilimitados."
         },
         {
           "question": "¿El recinto puede funcionar 24/7 sin personal en la entrada?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "¿Cuántos clientes se pueden gestionar en un solo sistema?",
-          "answer": "Depende del controlador: WIFIGATE ALL M admite hasta 999 usuarios, y WIFIGATE Stay, hasta 30. Ambos admiten hasta 20 administradores e invitados ilimitados. En un centro con varios controladores, cada controlador tiene su propia lista de usuarios."
+          "answer": "Depende del controlador: WIFIGATE ALL M admite hasta 1 000 usuarios, y WIFIGATE Stay, hasta 30. Ambos admiten hasta 20 administradores e invitados ilimitados. En un centro con varios controladores, cada controlador tiene su propia lista de usuarios."
         },
         {
           "question": "¿Qué sistema es adecuado para un trastero?",

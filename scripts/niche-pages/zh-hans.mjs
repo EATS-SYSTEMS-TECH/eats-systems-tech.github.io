@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "一台入口门控制器可以添加多少名员工？",
-          "answer": "WIFIGATE Work M 控制器最多支持 990 名用户和 20 名管理员。"
+          "answer": "WIFIGATE Work M 控制器最多支持 1,000 名用户和 20 名管理员。"
         },
         {
           "question": "能在一个控制台上管理多家分店的门吗？",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "一台控制器可以添加多少名会员？",
-          "answer": "WIFIGATE ALL M 控制器最多支持 999 名用户和 20 名管理员。邀请访客不限数量。"
+          "answer": "WIFIGATE ALL M 控制器最多支持 1,000 名用户和 20 名管理员。邀请访客不限数量。"
         },
         {
           "question": "入口没有工作人员，场馆也能 24/7 运营吗？",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "一套系统可以管理多少名租户？",
-          "answer": "取决于控制器：WIFIGATE ALL M 最多支持 999 名用户，WIFIGATE Stay 最多支持 30 名用户。两款都最多支持 20 名管理员，访客数量不限。园区有多台控制器时，每台控制器都有自己的用户名单。"
+          "answer": "取决于控制器：WIFIGATE ALL M 最多支持 1,000 名用户，WIFIGATE Stay 最多支持 30 名用户。两款都最多支持 20 名管理员，访客数量不限。园区有多台控制器时，每台控制器都有自己的用户名单。"
         },
         {
           "question": "储物间适合用哪款系统？",

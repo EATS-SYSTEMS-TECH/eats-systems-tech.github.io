@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Hvor mange ansatte kan jeg legge til i kontrolleren for inngangsdøren?",
-          "answer": "Kontrolleren WIFIGATE Work M støtter opptil 990 brukere og opptil 20 administratorer."
+          "answer": "Kontrolleren WIFIGATE Work M støtter opptil 1 000 brukere og opptil 20 administratorer."
         },
         {
           "question": "Kan jeg administrere dører i flere filialer fra ett kontrollpanel?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Hvor mange medlemmer kan legges til i én kontroller?",
-          "answer": "Kontrolleren WIFIGATE ALL M støtter opptil 999 brukere og 20 administratorer. Du kan invitere et ubegrenset antall gjester."
+          "answer": "Kontrolleren WIFIGATE ALL M støtter opptil 1 000 brukere og 20 administratorer. Du kan invitere et ubegrenset antall gjester."
         },
         {
           "question": "Kan anlegget holde åpent 24/7 uten bemanning ved inngangen?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Hvor mange leietakere kan jeg administrere i ett system?",
-          "answer": "Det kommer an på kontrolleren: WIFIGATE ALL M støtter opptil 999 brukere, og WIFIGATE Stay opptil 30 brukere. Begge støtter opptil 20 administratorer og et ubegrenset antall gjester. På et anlegg med flere kontrollere har hver kontroller sin egen brukerliste."
+          "answer": "Det kommer an på kontrolleren: WIFIGATE ALL M støtter opptil 1 000 brukere, og WIFIGATE Stay opptil 30 brukere. Begge støtter opptil 20 administratorer og et ubegrenset antall gjester. På et anlegg med flere kontrollere har hver kontroller sin egen brukerliste."
         },
         {
           "question": "Hvilket system passer til en lagerbod?",

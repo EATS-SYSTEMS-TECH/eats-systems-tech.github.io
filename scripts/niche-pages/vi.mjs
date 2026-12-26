@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Có thể thêm bao nhiêu nhân viên vào bộ điều khiển của cửa ra vào?",
-          "answer": "Bộ điều khiển WIFIGATE Work M hỗ trợ tối đa 990 người dùng và tối đa 20 quản trị viên."
+          "answer": "Bộ điều khiển WIFIGATE Work M hỗ trợ tối đa 1.000 người dùng và tối đa 20 quản trị viên."
         },
         {
           "question": "Có thể quản lý cửa của nhiều chi nhánh trên một bảng điều khiển không?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Có thể thêm bao nhiêu hội viên vào một bộ điều khiển?",
-          "answer": "Bộ điều khiển WIFIGATE ALL M cho phép tối đa 999 người dùng và 20 quản trị viên. Số lượng khách được mời thì không giới hạn."
+          "answer": "Bộ điều khiển WIFIGATE ALL M cho phép tối đa 1.000 người dùng và 20 quản trị viên. Số lượng khách được mời thì không giới hạn."
         },
         {
           "question": "Cơ sở có thể hoạt động 24/7 mà không cần nhân viên ở lối vào không?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Một hệ thống quản lý được bao nhiêu người thuê?",
-          "answer": "Tùy bộ điều khiển: WIFIGATE ALL M cho phép tối đa 999 người dùng, còn WIFIGATE Stay tối đa 30 người dùng. Cả hai đều có tối đa 20 quản trị viên và không giới hạn số khách. Ở khu kho có nhiều bộ điều khiển, mỗi bộ có danh sách người dùng riêng."
+          "answer": "Tùy bộ điều khiển: WIFIGATE ALL M cho phép tối đa 1.000 người dùng, còn WIFIGATE Stay tối đa 30 người dùng. Cả hai đều có tối đa 20 quản trị viên và không giới hạn số khách. Ở khu kho có nhiều bộ điều khiển, mỗi bộ có danh sách người dùng riêng."
         },
         {
           "question": "Hệ thống nào phù hợp với một ô kho?",

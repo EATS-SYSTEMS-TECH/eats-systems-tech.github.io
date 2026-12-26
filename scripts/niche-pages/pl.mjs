@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Ilu pracowników mogę dodać do sterownika drzwi wejściowych?",
-          "answer": "Sterownik WIFIGATE Work M obsługuje do 990 użytkowników i do 20 administratorów."
+          "answer": "Sterownik WIFIGATE Work M obsługuje do 1 000 użytkowników i do 20 administratorów."
         },
         {
           "question": "Czy mogę zarządzać drzwiami w kilku oddziałach w jednym panelu?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Ilu klubowiczów mogę dodać do jednego sterownika?",
-          "answer": "Sterownik WIFIGATE ALL M obsługuje do 999 użytkowników i 20 administratorów. Gości możesz zapraszać bez limitu."
+          "answer": "Sterownik WIFIGATE ALL M obsługuje do 1 000 użytkowników i 20 administratorów. Gości możesz zapraszać bez limitu."
         },
         {
           "question": "Czy obiekt może działać 24/7 bez obsługi przy wejściu?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Iloma najemcami można zarządzać w jednym systemie?",
-          "answer": "To zależy od sterownika: WIFIGATE ALL M obsługuje do 999 użytkowników, a WIFIGATE Stay do 30 użytkowników. W obu można mieć do 20 administratorów i gości bez limitu. W obiekcie z kilkoma sterownikami każdy sterownik ma własną listę użytkowników."
+          "answer": "To zależy od sterownika: WIFIGATE ALL M obsługuje do 1 000 użytkowników, a WIFIGATE Stay do 30 użytkowników. W obu można mieć do 20 administratorów i gości bez limitu. W obiekcie z kilkoma sterownikami każdy sterownik ma własną listę użytkowników."
         },
         {
           "question": "Który system sprawdzi się przy boksie magazynowym?",

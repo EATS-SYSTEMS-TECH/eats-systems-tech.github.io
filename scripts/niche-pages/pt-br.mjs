@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Quantos funcionários posso adicionar ao controlador da porta de entrada?",
-          "answer": "O controlador WIFIGATE Work M aceita até 990 usuários e até 20 administradores."
+          "answer": "O controlador WIFIGATE Work M aceita até 1.000 usuários e até 20 administradores."
         },
         {
           "question": "Dá para gerenciar as portas de várias filiais em um só painel?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Quantos sócios posso adicionar a um controlador?",
-          "answer": "O controlador WIFIGATE ALL M aceita até 999 usuários e 20 administradores. Já os convidados são ilimitados."
+          "answer": "O controlador WIFIGATE ALL M aceita até 1.000 usuários e 20 administradores. Já os convidados são ilimitados."
         },
         {
           "question": "O espaço pode funcionar 24/7 sem equipe na entrada?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Quantos locatários dá para gerenciar em um só sistema?",
-          "answer": "Depende do controlador: o WIFIGATE ALL M aceita até 999 usuários, e o WIFIGATE Stay, até 30 usuários. Os dois aceitam até 20 administradores e convidados ilimitados. Em um local com vários controladores, cada um tem a própria lista de usuários."
+          "answer": "Depende do controlador: o WIFIGATE ALL M aceita até 1.000 usuários, e o WIFIGATE Stay, até 30 usuários. Os dois aceitam até 20 administradores e convidados ilimitados. Em um local com vários controladores, cada um tem a própria lista de usuários."
         },
         {
           "question": "Qual sistema é indicado para um box de armazenamento?",

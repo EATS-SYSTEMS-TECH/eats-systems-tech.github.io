@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Berapa banyak karyawan yang bisa ditambahkan ke pengontrol pintu masuk?",
-          "answer": "Pengontrol WIFIGATE Work M mendukung hingga 990 pengguna dan hingga 20 admin."
+          "answer": "Pengontrol WIFIGATE Work M mendukung hingga 1.000 pengguna dan hingga 20 admin."
         },
         {
           "question": "Bisakah pintu di beberapa cabang dikelola dari satu dasbor?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Berapa banyak member yang bisa ditambahkan ke satu pengontrol?",
-          "answer": "Pengontrol WIFIGATE ALL M mendukung hingga 999 pengguna dan 20 admin. Tamu bisa diundang tanpa batas."
+          "answer": "Pengontrol WIFIGATE ALL M mendukung hingga 1.000 pengguna dan 20 admin. Tamu bisa diundang tanpa batas."
         },
         {
           "question": "Bisakah fasilitas beroperasi 24/7 tanpa staf di pintu masuk?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Berapa banyak penyewa yang bisa dikelola dalam satu sistem?",
-          "answer": "Tergantung pengontrolnya: WIFIGATE ALL M mendukung hingga 999 pengguna, dan WIFIGATE Stay hingga 30 pengguna. Keduanya mendukung hingga 20 admin dan tamu tanpa batas. Di fasilitas dengan beberapa pengontrol, setiap pengontrol punya daftar penggunanya sendiri."
+          "answer": "Tergantung pengontrolnya: WIFIGATE ALL M mendukung hingga 1.000 pengguna, dan WIFIGATE Stay hingga 30 pengguna. Keduanya mendukung hingga 20 admin dan tamu tanpa batas. Di fasilitas dengan beberapa pengontrol, setiap pengontrol punya daftar penggunanya sendiri."
         },
         {
           "question": "Sistem mana yang cocok untuk ruang penyimpanan?",

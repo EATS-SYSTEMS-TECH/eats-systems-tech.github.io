@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "How many employees can I add to the entry door controller?",
-          "answer": "The WIFIGATE Work M controller supports up to 990 users and up to 20 admins."
+          "answer": "The WIFIGATE Work M controller supports up to 1,000 users and up to 20 admins."
         },
         {
           "question": "Can I manage doors at several branches from one dashboard?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "How many members can I add to one controller?",
-          "answer": "The WIFIGATE ALL M controller supports up to 999 users and 20 admins. You can invite an unlimited number of guests."
+          "answer": "The WIFIGATE ALL M controller supports up to 1,000 users and 20 admins. You can invite an unlimited number of guests."
         },
         {
           "question": "Can the facility run 24/7 without staff at the entrance?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "How many renters can I manage in one system?",
-          "answer": "It depends on the controller: WIFIGATE ALL M supports up to 999 users, and WIFIGATE Stay up to 30 users. Both allow up to 20 admins and unlimited guests. At a facility with several controllers, each controller has its own user list."
+          "answer": "It depends on the controller: WIFIGATE ALL M supports up to 1,000 users, and WIFIGATE Stay up to 30 users. Both allow up to 20 admins and unlimited guests. At a facility with several controllers, each controller has its own user list."
         },
         {
           "question": "Which system is right for a storage unit?",

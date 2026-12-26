@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Combien d’employés peut-on ajouter au contrôleur de la porte d’entrée ?",
-          "answer": "Le contrôleur WIFIGATE Work M prend en charge jusqu’à 990 utilisateurs et jusqu’à 20 administrateurs."
+          "answer": "Le contrôleur WIFIGATE Work M prend en charge jusqu’à 1 000 utilisateurs et jusqu’à 20 administrateurs."
         },
         {
           "question": "Peut-on gérer les portes de plusieurs établissements depuis un seul tableau de bord ?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Combien d’abonnés peut-on ajouter à un contrôleur ?",
-          "answer": "Le contrôleur WIFIGATE ALL M accepte jusqu’à 999 utilisateurs et 20 administrateurs. Quant aux invités, leur nombre est illimité."
+          "answer": "Le contrôleur WIFIGATE ALL M accepte jusqu’à 1 000 utilisateurs et 20 administrateurs. Quant aux invités, leur nombre est illimité."
         },
         {
           "question": "Le site peut-il fonctionner 24/7 sans personnel à l’entrée ?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Combien de locataires peut-on gérer avec un seul système ?",
-          "answer": "Cela dépend du contrôleur : WIFIGATE ALL M accepte jusqu’à 999 utilisateurs, et WIFIGATE Stay jusqu’à 30 utilisateurs. Tous deux acceptent jusqu’à 20 administrateurs et un nombre illimité d’invités. Sur un site qui compte plusieurs contrôleurs, chaque contrôleur a sa propre liste d’utilisateurs."
+          "answer": "Cela dépend du contrôleur : WIFIGATE ALL M accepte jusqu’à 1 000 utilisateurs, et WIFIGATE Stay jusqu’à 30 utilisateurs. Tous deux acceptent jusqu’à 20 administrateurs et un nombre illimité d’invités. Sur un site qui compte plusieurs contrôleurs, chaque contrôleur a sa propre liste d’utilisateurs."
         },
         {
           "question": "Quel système convient à un box de stockage ?",

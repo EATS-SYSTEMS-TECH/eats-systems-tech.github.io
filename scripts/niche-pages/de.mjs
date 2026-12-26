@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Wie viele Mitarbeiter kann ich dem Controller der Eingangstür hinzufügen?",
-          "answer": "Der Controller WIFIGATE Work M unterstützt bis zu 990 Nutzer und bis zu 20 Administratoren."
+          "answer": "Der Controller WIFIGATE Work M unterstützt bis zu 1.000 Nutzer und bis zu 20 Administratoren."
         },
         {
           "question": "Kann ich die Türen mehrerer Filialen in einem Dashboard verwalten?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Wie viele Mitglieder kann ich einem Controller hinzufügen?",
-          "answer": "Der Controller WIFIGATE ALL M unterstützt bis zu 999 Nutzer und 20 Administratoren. Gäste können Sie unbegrenzt einladen."
+          "answer": "Der Controller WIFIGATE ALL M unterstützt bis zu 1.000 Nutzer und 20 Administratoren. Gäste können Sie unbegrenzt einladen."
         },
         {
           "question": "Lässt sich die Anlage 24/7 ohne Personal am Eingang betreiben?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Wie viele Mieter kann ich in einem System verwalten?",
-          "answer": "Das hängt vom Controller ab: WIFIGATE ALL M unterstützt bis zu 999 Nutzer, WIFIGATE Stay bis zu 30 Nutzer. Bei beiden sind es bis zu 20 Administratoren und unbegrenzt viele Gäste. In einer Anlage mit mehreren Controllern hat jeder Controller seine eigene Nutzerliste."
+          "answer": "Das hängt vom Controller ab: WIFIGATE ALL M unterstützt bis zu 1.000 Nutzer, WIFIGATE Stay bis zu 30 Nutzer. Bei beiden sind es bis zu 20 Administratoren und unbegrenzt viele Gäste. In einer Anlage mit mehreren Controllern hat jeder Controller seine eigene Nutzerliste."
         },
         {
           "question": "Welches System passt für ein Lagerabteil?",

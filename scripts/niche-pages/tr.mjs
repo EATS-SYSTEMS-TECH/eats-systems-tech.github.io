@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Giriş kapısının kontrol ünitesine kaç çalışan eklenebilir?",
-          "answer": "WIFIGATE Work M kontrol ünitesi en fazla 990 kullanıcıyı ve en fazla 20 yöneticiyi destekler."
+          "answer": "WIFIGATE Work M kontrol ünitesi en fazla 1.000 kullanıcıyı ve en fazla 20 yöneticiyi destekler."
         },
         {
           "question": "Birkaç şubenin kapılarını tek bir kontrol panelinden yönetebilir miyim?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Bir kontrol ünitesine kaç üye eklenebilir?",
-          "answer": "WIFIGATE ALL M kontrol ünitesi en fazla 999 kullanıcıyı ve 20 yöneticiyi destekler. Misafirleri ise sınırsız sayıda davet edebilirsiniz."
+          "answer": "WIFIGATE ALL M kontrol ünitesi en fazla 1.000 kullanıcıyı ve 20 yöneticiyi destekler. Misafirleri ise sınırsız sayıda davet edebilirsiniz."
         },
         {
           "question": "Tesis, girişte personel olmadan 7/24 açık olabilir mi?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Tek bir sistemde kaç kiracı yönetilebilir?",
-          "answer": "Kontrol ünitesine göre değişir: WIFIGATE ALL M en fazla 999, WIFIGATE Stay ise en fazla 30 kullanıcıyı destekler. İkisinde de en fazla 20 yönetici ve sınırsız misafir olabilir. Birden fazla kontrol ünitesi olan tesislerde her ünitenin kendi kullanıcı listesi vardır."
+          "answer": "Kontrol ünitesine göre değişir: WIFIGATE ALL M en fazla 1.000, WIFIGATE Stay ise en fazla 30 kullanıcıyı destekler. İkisinde de en fazla 20 yönetici ve sınırsız misafir olabilir. Birden fazla kontrol ünitesi olan tesislerde her ünitenin kendi kullanıcı listesi vardır."
         },
         {
           "question": "Bir depo bölmesi için hangi sistem uygundur?",

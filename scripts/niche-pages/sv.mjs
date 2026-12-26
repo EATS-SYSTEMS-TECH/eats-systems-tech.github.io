@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Hur många medarbetare kan jag lägga till i styrenheten för entrédörren?",
-          "answer": "Styrenheten WIFIGATE Work M har stöd för upp till 990 användare och upp till 20 administratörer."
+          "answer": "Styrenheten WIFIGATE Work M har stöd för upp till 1 000 användare och upp till 20 administratörer."
         },
         {
           "question": "Kan jag hantera dörrar på flera filialer från en och samma kontrollpanel?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Hur många medlemmar kan jag lägga till i en styrenhet?",
-          "answer": "Styrenheten WIFIGATE ALL M har plats för upp till 999 användare och 20 administratörer. Du kan bjuda in ett obegränsat antal gäster."
+          "answer": "Styrenheten WIFIGATE ALL M har plats för upp till 1 000 användare och 20 administratörer. Du kan bjuda in ett obegränsat antal gäster."
         },
         {
           "question": "Kan anläggningen vara öppen 24/7 utan personal i entrén?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Hur många hyresgäster kan jag hantera i ett system?",
-          "answer": "Det beror på styrenheten: WIFIGATE ALL M har plats för upp till 999 användare och WIFIGATE Stay för upp till 30 användare. Båda har stöd för upp till 20 administratörer och ett obegränsat antal gäster. På en anläggning med flera styrenheter har varje styrenhet sin egen användarlista."
+          "answer": "Det beror på styrenheten: WIFIGATE ALL M har plats för upp till 1 000 användare och WIFIGATE Stay för upp till 30 användare. Båda har stöd för upp till 20 administratörer och ett obegränsat antal gäster. På en anläggning med flera styrenheter har varje styrenhet sin egen användarlista."
         },
         {
           "question": "Vilket system passar för ett förråd?",

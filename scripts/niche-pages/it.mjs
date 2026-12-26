@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Quanti dipendenti posso aggiungere al controller della porta d’ingresso?",
-          "answer": "Il controller WIFIGATE Work M supporta fino a 990 utenti e fino a 20 amministratori."
+          "answer": "Il controller WIFIGATE Work M supporta fino a 1.000 utenti e fino a 20 amministratori."
         },
         {
           "question": "Posso gestire le porte di più sedi da un’unica dashboard?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Quanti abbonati si possono aggiungere a un controller?",
-          "answer": "Il controller WIFIGATE ALL M consente fino a 999 utenti e 20 amministratori. Gli ospiti si possono invitare senza limiti."
+          "answer": "Il controller WIFIGATE ALL M consente fino a 1.000 utenti e 20 amministratori. Gli ospiti si possono invitare senza limiti."
         },
         {
           "question": "L’impianto può funzionare 24/7 senza personale all’ingresso?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Quanti clienti si possono gestire con un solo sistema?",
-          "answer": "Dipende dal controller: WIFIGATE ALL M consente fino a 999 utenti, WIFIGATE Stay fino a 30. Entrambi prevedono fino a 20 amministratori e ospiti senza limiti. In una struttura con più controller, ogni controller ha il proprio elenco di utenti."
+          "answer": "Dipende dal controller: WIFIGATE ALL M consente fino a 1.000 utenti, WIFIGATE Stay fino a 30. Entrambi prevedono fino a 20 amministratori e ospiti senza limiti. In una struttura con più controller, ogni controller ha il proprio elenco di utenti."
         },
         {
           "question": "Quale sistema è adatto a un box di deposito?",

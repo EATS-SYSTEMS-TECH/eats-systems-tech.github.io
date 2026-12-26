@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Hoeveel medewerkers kan ik toevoegen aan de controller van de toegangsdeur?",
-          "answer": "De WIFIGATE Work M-controller ondersteunt maximaal 990 gebruikers en maximaal 20 beheerders."
+          "answer": "De WIFIGATE Work M-controller ondersteunt maximaal 1.000 gebruikers en maximaal 20 beheerders."
         },
         {
           "question": "Kan ik deuren van meerdere vestigingen vanuit één dashboard beheren?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Hoeveel leden kun je aan één controller toevoegen?",
-          "answer": "De WIFIGATE ALL M-controller ondersteunt maximaal 999 gebruikers en 20 beheerders. Gasten kun je onbeperkt uitnodigen."
+          "answer": "De WIFIGATE ALL M-controller ondersteunt maximaal 1.000 gebruikers en 20 beheerders. Gasten kun je onbeperkt uitnodigen."
         },
         {
           "question": "Kan de locatie 24/7 open zijn zonder personeel bij de ingang?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Hoeveel huurders kan ik in één systeem beheren?",
-          "answer": "Dat hangt af van de controller: WIFIGATE ALL M ondersteunt maximaal 999 gebruikers en WIFIGATE Stay maximaal 30 gebruikers. Beide ondersteunen maximaal 20 beheerders en een onbeperkt aantal gasten. Op een locatie met meerdere controllers heeft elke controller een eigen gebruikerslijst."
+          "answer": "Dat hangt af van de controller: WIFIGATE ALL M ondersteunt maximaal 1.000 gebruikers en WIFIGATE Stay maximaal 30 gebruikers. Beide ondersteunen maximaal 20 beheerders en een onbeperkt aantal gasten. Op een locatie met meerdere controllers heeft elke controller een eigen gebruikerslijst."
         },
         {
           "question": "Welk systeem past bij een opslagruimte?",

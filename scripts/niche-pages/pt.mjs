@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Quantos funcionários posso adicionar ao controlador da porta de entrada?",
-          "answer": "O controlador WIFIGATE Work M suporta até 990 utilizadores e até 20 administradores."
+          "answer": "O controlador WIFIGATE Work M suporta até 1.000 utilizadores e até 20 administradores."
         },
         {
           "question": "Posso gerir portas de várias filiais num só painel de controlo?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Quantos sócios posso adicionar a um controlador?",
-          "answer": "O controlador WIFIGATE ALL M suporta até 999 utilizadores e 20 administradores. O número de convidados é ilimitado."
+          "answer": "O controlador WIFIGATE ALL M suporta até 1.000 utilizadores e 20 administradores. O número de convidados é ilimitado."
         },
         {
           "question": "O espaço pode funcionar 24/7 sem pessoal na entrada?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Quantos clientes posso gerir num só sistema?",
-          "answer": "Depende do controlador: o WIFIGATE ALL M suporta até 999 utilizadores e o WIFIGATE Stay até 30 utilizadores. Ambos permitem até 20 administradores e um número ilimitado de convidados. Num espaço com vários controladores, cada controlador tem a sua própria lista de utilizadores."
+          "answer": "Depende do controlador: o WIFIGATE ALL M suporta até 1.000 utilizadores e o WIFIGATE Stay até 30 utilizadores. Ambos permitem até 20 administradores e um número ilimitado de convidados. Num espaço com vários controladores, cada controlador tem a sua própria lista de utilizadores."
         },
         {
           "question": "Que sistema é indicado para uma box de arrumação?",

@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Koľko zamestnancov sa dá pridať do riadiacej jednotky vchodových dverí?",
-          "answer": "Riadiaca jednotka WIFIGATE Work M podporuje až 990 používateľov a až 20 správcov."
+          "answer": "Riadiaca jednotka WIFIGATE Work M podporuje až 1 000 používateľov a až 20 správcov."
         },
         {
           "question": "Dajú sa dvere na viacerých pobočkách spravovať z jedného ovládacieho panela?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Koľko členov sa dá pridať do jednej riadiacej jednotky?",
-          "answer": "Riadiaca jednotka WIFIGATE ALL M umožňuje pridať až 999 používateľov a 20 správcov. Hostí môžete pozvať neobmedzene."
+          "answer": "Riadiaca jednotka WIFIGATE ALL M umožňuje pridať až 1 000 používateľov a 20 správcov. Hostí môžete pozvať neobmedzene."
         },
         {
           "question": "Môže športovisko fungovať 24/7 bez personálu pri vchode?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Koľko nájomcov sa dá spravovať v jednom systéme?",
-          "answer": "Závisí to od riadiacej jednotky: WIFIGATE ALL M umožňuje až 999 používateľov a WIFIGATE Stay až 30 používateľov. Obe umožňujú až 20 správcov a neobmedzený počet hostí. V areáli s viacerými riadiacimi jednotkami má každá vlastný zoznam používateľov."
+          "answer": "Závisí to od riadiacej jednotky: WIFIGATE ALL M umožňuje až 1 000 používateľov a WIFIGATE Stay až 30 používateľov. Obe umožňujú až 20 správcov a neobmedzený počet hostí. V areáli s viacerými riadiacimi jednotkami má každá vlastný zoznam používateľov."
         },
         {
           "question": "Ktorý systém sa hodí na skladový box?",

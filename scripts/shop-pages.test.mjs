@@ -35,7 +35,7 @@ const codes = { "wifigate-private-home": "PH", "wifigate-stay": "ST",
   "wifigate-all-small": "AS", "wifigate-999": "AM", "wifigate-all-large": "AL",
   "wifigate-roller-shutter": "RS" };
 // User caps in catalog order, as maxUsers in product_lines_v1.json.
-const userCapacities = [20, 30, 500, 1000, 1200, 450, 950, 1150, 490, 990, 1190, 499, 999, 1199, 500];
+const userCapacities = [20, 30, 500, 1000, 1200, 500, 1000, 1200, 500, 1000, 1200, 500, 1000, 1200, 500];
 const galleryIllustrations = [
   "audience/host-guesthouses.svg", "audience/host-rentals.svg",
   "audience/shop-building-small.svg", "audience/manager-residential.svg", "audience/host-hotels.svg",
@@ -86,7 +86,7 @@ test("all seven models for board 16.1 are sold out by default, have no remote va
 });
 
 test("The general-use controller shows its confirmed capacity and the ordinary optional plans", () => {
-  for (const [locale, limits] of [["en", ["For general use", "20 admins", "999 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "999 משתמשים"]]]) {
+  for (const [locale, limits] of [["en", ["For general use", "20 admins", "1,000 users"]], ["he", ["לשימוש כללי", "20 מנהלים", "1,000 משתמשים"]]]) {
     const $ = cheerio.load(getShopPageContent(locale, "wifigate-999").main);
     assert.equal($("h1").text(), names["wifigate-999"]);
     assert.deepEqual($(".shop-product-info__limits span").map((_, item) => $(item).text()).get(), limits);
@@ -108,7 +108,7 @@ test("The general-use controller retains its scope and shares the Hebrew layout 
     assert.equal(card.find(".shop-product-card__description--usage + .shop-product-card__facts").prev().text(), usage);
     assert.equal(card.find(".shop-product-card__category, .shop-all-in-one-summary, .shop-product-card__facts.shop-checklist").length, 0);
     if (locale === "he") {
-      assert.deepEqual(card.find(".shop-product-card__facts > span").map((_, item) => catalog(item).text()).get(), ["20 מנהלים", "999 משתמשים"]);
+      assert.deepEqual(card.find(".shop-product-card__facts > span").map((_, item) => catalog(item).text()).get(), ["20 מנהלים", "1,000 משתמשים"]);
     }
     assert.equal(detail(".shop-product-info__category, .shop-product-info__headline").length, 0);
     assert.equal(detail(".shop-all-in-one-summary").text(), summary);

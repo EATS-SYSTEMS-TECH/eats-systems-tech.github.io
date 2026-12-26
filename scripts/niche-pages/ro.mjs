@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Câți angajați pot adăuga la controlerul ușii de intrare?",
-          "answer": "Controlerul WIFIGATE Work M acceptă până la 990 de utilizatori și până la 20 de administratori."
+          "answer": "Controlerul WIFIGATE Work M acceptă până la 1.000 de utilizatori și până la 20 de administratori."
         },
         {
           "question": "Pot gestiona ușile mai multor puncte de lucru dintr-un singur panou de control?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Câți abonați se pot adăuga la un controler?",
-          "answer": "Un controler WIFIGATE ALL M permite până la 999 de utilizatori și 20 de administratori. Oaspeți puteți invita fără limită."
+          "answer": "Un controler WIFIGATE ALL M permite până la 1.000 de utilizatori și 20 de administratori. Oaspeți puteți invita fără limită."
         },
         {
           "question": "Poate funcționa baza sportivă 24/7 fără personal la intrare?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Câți chiriași se pot gestiona într-un singur sistem?",
-          "answer": "Depinde de controler: WIFIGATE ALL M permite până la 999 de utilizatori, iar WIFIGATE Stay până la 30 de utilizatori. La ambele puteți avea până la 20 de administratori și oaspeți fără limită. Într-o incintă cu mai multe controlere, fiecare controler are propria listă de utilizatori."
+          "answer": "Depinde de controler: WIFIGATE ALL M permite până la 1.000 de utilizatori, iar WIFIGATE Stay până la 30 de utilizatori. La ambele puteți avea până la 20 de administratori și oaspeți fără limită. Într-o incintă cu mai multe controlere, fiecare controler are propria listă de utilizatori."
         },
         {
           "question": "Ce sistem se potrivește pentru o boxă de depozitare?",

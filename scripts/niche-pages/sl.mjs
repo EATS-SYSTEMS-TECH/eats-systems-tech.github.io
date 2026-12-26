@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Koliko zaposlenih lahko dodam v krmilnik vhodnih vrat?",
-          "answer": "Krmilnik WIFIGATE Work M podpira do 990 uporabnikov in do 20 skrbnikov."
+          "answer": "Krmilnik WIFIGATE Work M podpira do 1.000 uporabnikov in do 20 skrbnikov."
         },
         {
           "question": "Ali lahko vrata v več poslovalnicah upravljam z ene nadzorne plošče?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Koliko članov lahko dodam v en krmilnik?",
-          "answer": "Krmilnik WIFIGATE ALL M podpira do 999 uporabnikov in 20 skrbnikov. Goste lahko vabite brez omejitev."
+          "answer": "Krmilnik WIFIGATE ALL M podpira do 1.000 uporabnikov in 20 skrbnikov. Goste lahko vabite brez omejitev."
         },
         {
           "question": "Ali lahko objekt deluje 24/7 brez osebja na vhodu?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Koliko najemnikov lahko upravljam v enem sistemu?",
-          "answer": "Odvisno od krmilnika: WIFIGATE ALL M podpira do 999 uporabnikov, WIFIGATE Stay pa do 30 uporabnikov. Oba omogočata do 20 skrbnikov in neomejeno število gostov. V kompleksu z več krmilniki ima vsak krmilnik svoj seznam uporabnikov."
+          "answer": "Odvisno od krmilnika: WIFIGATE ALL M podpira do 1.000 uporabnikov, WIFIGATE Stay pa do 30 uporabnikov. Oba omogočata do 20 skrbnikov in neomejeno število gostov. V kompleksu z več krmilniki ima vsak krmilnik svoj seznam uporabnikov."
         },
         {
           "question": "Kateri sistem je primeren za skladiščni boks?",

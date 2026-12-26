@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Hvor mange medarbejdere kan jeg tilføje til controlleren ved indgangsdøren?",
-          "answer": "WIFIGATE Work M-controlleren understøtter op til 990 brugere og op til 20 administratorer."
+          "answer": "WIFIGATE Work M-controlleren understøtter op til 1.000 brugere og op til 20 administratorer."
         },
         {
           "question": "Kan jeg administrere døre i flere afdelinger fra ét dashboard?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Hvor mange medlemmer kan jeg tilføje til én controller?",
-          "answer": "WIFIGATE ALL M-controlleren understøtter op til 999 brugere og 20 administratorer. Du kan invitere så mange gæster, du vil."
+          "answer": "WIFIGATE ALL M-controlleren understøtter op til 1.000 brugere og 20 administratorer. Du kan invitere så mange gæster, du vil."
         },
         {
           "question": "Kan anlægget holde åbent 24/7 uden personale ved indgangen?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Hvor mange lejere kan jeg administrere i ét system?",
-          "answer": "Det afhænger af controlleren: WIFIGATE ALL M understøtter op til 999 brugere og WIFIGATE Stay op til 30 brugere. Begge har plads til op til 20 administratorer og et ubegrænset antal gæster. På et anlæg med flere controllere har hver controller sin egen brugerliste."
+          "answer": "Det afhænger af controlleren: WIFIGATE ALL M understøtter op til 1.000 brugere og WIFIGATE Stay op til 30 brugere. Begge har plads til op til 20 administratorer og et ubegrænset antal gæster. På et anlæg med flere controllere har hver controller sin egen brugerliste."
         },
         {
           "question": "Hvilket system passer til et depotrum?",

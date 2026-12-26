@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Ilang empleyado ang puwedeng idagdag sa controller ng pinto ng pasukan?",
-          "answer": "Sinusuportahan ng WIFIGATE Work M controller ang hanggang 990 user at hanggang 20 admin."
+          "answer": "Sinusuportahan ng WIFIGATE Work M controller ang hanggang 1,000 user at hanggang 20 admin."
         },
         {
           "question": "Puwede bang pamahalaan ang mga pinto ng ilang branch mula sa isang dashboard?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Ilang miyembro ang puwedeng idagdag sa isang controller?",
-          "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 999 user at 20 admin. Walang limitasyon ang bilang ng mga bisitang puwedeng imbitahan."
+          "answer": "Sinusuportahan ng WIFIGATE ALL M controller ang hanggang 1,000 user at 20 admin. Walang limitasyon ang bilang ng mga bisitang puwedeng imbitahan."
         },
         {
           "question": "Puwede bang mag-operate ang pasilidad nang 24/7 nang walang staff sa pasukan?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Ilang umuupa ang puwedeng pamahalaan sa isang system?",
-          "answer": "Depende sa controller: hanggang 999 user sa WIFIGATE ALL M, at hanggang 30 user sa WIFIGATE Stay. Pareho silang may hanggang 20 admin at walang limitasyon sa mga bisita. Sa pasilidad na may ilang controller, may sariling listahan ng mga user ang bawat controller."
+          "answer": "Depende sa controller: hanggang 1,000 user sa WIFIGATE ALL M, at hanggang 30 user sa WIFIGATE Stay. Pareho silang may hanggang 20 admin at walang limitasyon sa mga bisita. Sa pasilidad na may ilang controller, may sariling listahan ng mga user ang bawat controller."
         },
         {
           "question": "Anong system ang bagay sa isang storage unit?",

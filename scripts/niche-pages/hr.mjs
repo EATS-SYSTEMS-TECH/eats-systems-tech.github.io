@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Koliko zaposlenika mogu dodati na kontroler ulaznih vrata?",
-          "answer": "Kontroler WIFIGATE Work M podržava do 990 korisnika i do 20 administratora."
+          "answer": "Kontroler WIFIGATE Work M podržava do 1.000 korisnika i do 20 administratora."
         },
         {
           "question": "Mogu li vratima u više poslovnica upravljati s jedne nadzorne ploče?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Koliko se članova može dodati na jedan kontroler?",
-          "answer": "Kontroler WIFIGATE ALL M podržava do 999 korisnika i 20 administratora. Broj gostiju koje možete pozvati nije ograničen."
+          "answer": "Kontroler WIFIGATE ALL M podržava do 1.000 korisnika i 20 administratora. Broj gostiju koje možete pozvati nije ograničen."
         },
         {
           "question": "Može li objekt raditi 24/7 bez osoblja na ulazu?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Koliko najmoprimaca može biti u jednom sustavu?",
-          "answer": "Ovisi o kontroleru: WIFIGATE ALL M podržava do 999 korisnika, a WIFIGATE Stay do 30 korisnika. Oba podržavaju do 20 administratora i neograničen broj gostiju. U kompleksu s više kontrolera svaki kontroler ima svoj popis korisnika."
+          "answer": "Ovisi o kontroleru: WIFIGATE ALL M podržava do 1.000 korisnika, a WIFIGATE Stay do 30 korisnika. Oba podržavaju do 20 administratora i neograničen broj gostiju. U kompleksu s više kontrolera svaki kontroler ima svoj popis korisnika."
         },
         {
           "question": "Koji je sustav prikladan za skladišni boks?",

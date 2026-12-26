@@ -44,7 +44,9 @@ const PRODUCT_LIMIT_ICONS = [
 // Each family shares its translated content, capabilities and artwork.
 // Building, Sensitive area, Work and ALL come in S, M and L (owner decision,
 // 2026-12-19); Private home, Stay and Roller shutter are one product each. No
-// product exceeds 1,200 users (owner decision, 2026-12-25). `code` is
+// product exceeds 1,200 users (owner decision, 2026-12-25). Each size holds the
+// same users in all four families: S 500, M 1,000, L 1,200 (owner decision,
+// 2026-12-26). `code` is
 // the current two-letter line code of the shared product line contract
 // (tests/vectors/product_lines_v1.json in the firmware, app and backend). Each
 // size has its own cart identifier, line mark and user quota. Product ids and
@@ -58,17 +60,17 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-building-small", line: "buildingSmall", code: "BS", name: "WIFIGATE Building S", accent: "#7a5ce6", section: "buildings", ...CONTROLLER_MEDIA },
   { id: "wifigate-building", line: "building", code: "BM", name: "WIFIGATE Building M", accent: "#5b3fd1", section: "buildings", ...CONTROLLER_MEDIA },
   { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Building L", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
-  { ...sensitive, id: "wifigate-sensitive-area-small", code: "SS", name: "WIFIGATE Sensitive area S", users: 450 },
+  { ...sensitive, id: "wifigate-sensitive-area-small", code: "SS", name: "WIFIGATE Sensitive area S", users: 500 },
   { ...sensitive, id: "wifigate-sensitive-area", code: "SM", name: "WIFIGATE Sensitive area M" },
-  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 1150 },
-  { ...work, id: "wifigate-work-small", code: "WS", name: "WIFIGATE Work S", users: 490 },
+  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 1200 },
+  { ...work, id: "wifigate-work-small", code: "WS", name: "WIFIGATE Work S", users: 500 },
   { ...work, id: "wifigate-work", code: "WM", name: "WIFIGATE Work M" },
-  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 1190 },
+  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 1200 },
   // ALL S also fits the 8 MB board, so the 16 MB compatibility note of the
   // ALL family does not apply to it.
-  { ...all, id: "wifigate-all-small", code: "AS", name: "WIFIGATE ALL S", users: 499, familyCompatibility: false },
+  { ...all, id: "wifigate-all-small", code: "AS", name: "WIFIGATE ALL S", users: 500, familyCompatibility: false },
   { ...all, id: "wifigate-999", slug: "wifigate-all", code: "AM", name: "WIFIGATE ALL M" },
-  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 1199 },
+  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 1200 },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", section: "shutters", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
@@ -111,7 +113,7 @@ const LINES = {
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Easily invite new residents through the app."] },
     sensitiveArea: { tag: "For high-security sites", headline: "For sensitive facilities or areas with heightened security requirements.",
       audience: "You decide who gets in, and the access history shows who opened the entrance and who was denied. A local, secure, and encrypted system that works over Bluetooth even without a network.",
-      limits: ["20 admins", "950 users", "Unlimited guests"],
+      limits: ["20 admins", "1,000 users", "Unlimited guests"],
       benefits: [
         "Smooth, automatic entry with Auto Open on compatible systems, once enabled, while your phone stays in your pocket.",
         "Full functionality without using the cloud, apart from a one-time account verification when you sign in to the app.",
@@ -129,7 +131,7 @@ const LINES = {
     work: { tag: "For offices and businesses", headline: "For offices, business entrances, or employee parking.",
       audience: "New employees get access through a link, and anyone who leaves is removed from the app. No badges to collect and no codes to change. Pay once per system, with no charge per employee.",
       localOpening: true,
-      limits: ["20 admins", "990 users", "Unlimited visitors"],
+      limits: ["20 admins", "1,000 users", "Unlimited visitors"],
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let visitors in without sharing the business's entry code.", "In one tap, send job candidates, clients, suppliers, and couriers a link with directions and temporary access.", "Give each employee personal access on their own phone, with no cards to lose.", "Reception staff can invite visitors if they have permission.", "See who arrived and who invited them in the visitor log.", "The access history shows who opened the entrance and when."] },
     stay: { tag: "For hosting: cabins and vacation rentals", headline: "For cabins, vacation rentals, or guesthouses.",
       audience: "Every booking gets an access link for the days of the guest's stay, with directions. There's no need to hand over keys, leave them in a lockbox with a code, or wait for the guest.",
@@ -138,7 +140,7 @@ const LINES = {
     generic: { tag: "For general use",
       summary: "All WIFIGATE capabilities in one controller.", exception: "Except for capabilities specific to WIFIGATE Sensitive area.",
       audience: "Manage access to compatible entrances in the WIFIGATE app, with the option to add a subscription.",
-      limits: ["20 admins", "999 users"],
+      limits: ["20 admins", "1,000 users"],
       localOpening: true,
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Pay once; a subscription is optional."],
       compatibility: "WIFIGATE ALL M is compatible with the 16 MB WIFIGATE controller, hardware versions 16.0 and 16.1." },
@@ -175,13 +177,13 @@ const LINES = {
     sensitiveArea: { tag: "לאתרים בדרישות אבטחה גבוהות", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
       showHeadlineInCatalog: true,
       audience: "אתם מחליטים מי נכנס, והיומן מראה מי פתח ומי נדחה. מערכת מקומית, מאובטחת ומוצפנת, שעובדת ב־Bluetooth גם בלי רשת.",
-      limits: ["20 מנהלים", "950 משתמשים", "אורחים ללא הגבלה"],
+      limits: ["20 מנהלים", "1,000 משתמשים", "אורחים ללא הגבלה"],
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open במערכות תואמות, לאחר הפעלה, כשהטלפון נשאר בכיס.", "פונקציונליות מלאה ללא שימוש בענן, למעט אימות חשבון חד־פעמי בהתחברות לאפליקציה.", "פתיחה וניהול הרשאות ב־Bluetooth. הכניסה לאפליקציה דורשת חשבון Google או Apple עם אימייל מאומת.", "כל פקודה מהאפליקציה לבקר מוצפנת ומאומתת בתקן AES-256, ולכל משתמש מפתח משלו.", "ארבע שכבות הגנה בכל פתיחה מהאפליקציה: אימות הבקר, הצפנה, אימות הטלפון והגנה מפני העתקה ושידור חוזר (Replay Attack).", "ההגנה בנויה על אלגוריתמים מוכרים של NIST, שנמצאים בשימוש נרחב גם במערכות פיננסיות וממשלתיות.", '<span>הפתיחה מהאפליקציה נבדקה מול Flipper Zero, HackRF One, Ubertooth One ו־nRF52840, ועמדה בכל הניסיונות. <a class="shop-plan__details" href="/he/security-privacy/">לפרטים על האבטחה</a></span>', "יומן פתיחות וסירובים עם סינון וייצוא.", "הזמנה אישית למורשה לפי מספר הטלפון.", "רק מנהלים מזמינים אורחים.", "נעילה מתוזמנת חוסמת פתיחה מהאפליקציה."],
       note: "מערכת מקומית (Offline), ללא אפשרות לצרף מנוי." },
     work: { tag: "למשרדים ולעסקים", headline: "למשרדים, לכניסות לעסקים או לחניוני עובדים.",
       showHeadlineInCatalog: true,
       audience: "עובד חדש מקבל גישה בקישור, ועובד שעוזב מוסר מהאפליקציה. בלי לאסוף תגים ובלי להחליף קוד. תשלום חד־פעמי למערכת, בלי תשלום לפי עובד.",
-      limits: ["20 מנהלים", "990 משתמשים", "מבקרים ללא הגבלה"],
+      limits: ["20 מנהלים", "1,000 משתמשים", "מבקרים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף מבקרים בקוד הכניסה לעסק.", "בלחיצת כפתור שולחים למועמדים, ללקוחות, לספקים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "גישה אישית לכל עובד בטלפון שלו, בלי כרטיסים שהולכים לאיבוד.", "צוות הקבלה יכול להזמין מבקרים אם ניתנה לו הרשאה.", "ביומן המבקרים רואים מי הגיע ומי הזמין אותו.", "בהיסטוריית הפתיחות רואים מי פתח את הכניסה ומתי."] },
     stay: { tag: "לאירוח: צימרים ודירות נופש", headline: "לצימרים, לדירות נופש או לבתי הארחה.",
@@ -192,7 +194,7 @@ const LINES = {
     generic: { tag: "לשימוש כללי",
       summary: "כל יכולות WIFIGATE בבקר אחד.", exception: "למעט היכולות הייחודיות ל־WIFIGATE Sensitive area.",
       audience: "מנהלים גישה לכניסות תואמות באפליקציית WIFIGATE, עם אפשרות לצרף מנוי.",
-      limits: ["20 מנהלים", "999 משתמשים"],
+      limits: ["20 מנהלים", "1,000 משתמשים"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "תשלום חד־פעמי, דמי מנוי לא חובה."],
       compatibility: "WIFIGATE ALL M תואם לבקר WIFIGATE בנפח 16 MB, בגרסאות החומרה 16.0 ו־16.1." },

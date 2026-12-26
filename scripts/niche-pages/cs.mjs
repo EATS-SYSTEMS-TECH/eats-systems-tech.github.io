@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Kolik zaměstnanců lze přidat do řídicí jednotky vchodových dveří?",
-          "answer": "Řídicí jednotka WIFIGATE Work M podporuje až 990 uživatelů a až 20 správců."
+          "answer": "Řídicí jednotka WIFIGATE Work M podporuje až 1 000 uživatelů a až 20 správců."
         },
         {
           "question": "Lze spravovat dveře na několika pobočkách z jednoho ovládacího panelu?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Kolik členů lze přidat do jedné řídicí jednotky?",
-          "answer": "Řídicí jednotka WIFIGATE ALL M umožňuje až 999 uživatelů a 20 správců. Hostů můžete zvát neomezeně."
+          "answer": "Řídicí jednotka WIFIGATE ALL M umožňuje až 1 000 uživatelů a 20 správců. Hostů můžete zvát neomezeně."
         },
         {
           "question": "Může areál fungovat 24/7 bez obsluhy u vstupu?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Kolik nájemců lze spravovat v jednom systému?",
-          "answer": "Záleží na řídicí jednotce: WIFIGATE ALL M umožňuje až 999 uživatelů a WIFIGATE Stay až 30 uživatelů. U obou může být až 20 správců a neomezený počet hostů. V areálu s více řídicími jednotkami má každá jednotka vlastní seznam uživatelů."
+          "answer": "Záleží na řídicí jednotce: WIFIGATE ALL M umožňuje až 1 000 uživatelů a WIFIGATE Stay až 30 uživatelů. U obou může být až 20 správců a neomezený počet hostů. V areálu s více řídicími jednotkami má každá jednotka vlastní seznam uživatelů."
         },
         {
           "question": "Jaký systém se hodí pro skladovací box?",

@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Berapa ramaikah pekerja yang boleh ditambah pada unit kawalan pintu masuk?",
-          "answer": "Unit kawalan WIFIGATE Work M menyokong hingga 990 pengguna dan hingga 20 pentadbir."
+          "answer": "Unit kawalan WIFIGATE Work M menyokong hingga 1,000 pengguna dan hingga 20 pentadbir."
         },
         {
           "question": "Bolehkah pintu di beberapa cawangan diurus dari satu papan pemuka?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Berapa ramaikah ahli yang boleh ditambah pada satu unit kawalan?",
-          "answer": "Unit kawalan WIFIGATE ALL M menyokong hingga 999 pengguna dan 20 pentadbir. Tetamu pula boleh dijemput tanpa had."
+          "answer": "Unit kawalan WIFIGATE ALL M menyokong hingga 1,000 pengguna dan 20 pentadbir. Tetamu pula boleh dijemput tanpa had."
         },
         {
           "question": "Bolehkah kompleks sukan beroperasi 24/7 tanpa kakitangan di pintu masuk?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Berapa ramaikah penyewa yang boleh diurus dalam satu sistem?",
-          "answer": "Bergantung pada unit kawalan: WIFIGATE ALL M menyokong hingga 999 pengguna, dan WIFIGATE Stay hingga 30 pengguna. Kedua-duanya menyokong hingga 20 pentadbir dan tetamu tanpa had. Di kompleks dengan beberapa unit kawalan, setiap unit kawalan mempunyai senarai pengguna sendiri."
+          "answer": "Bergantung pada unit kawalan: WIFIGATE ALL M menyokong hingga 1,000 pengguna, dan WIFIGATE Stay hingga 30 pengguna. Kedua-duanya menyokong hingga 20 pentadbir dan tetamu tanpa had. Di kompleks dengan beberapa unit kawalan, setiap unit kawalan mempunyai senarai pengguna sendiri."
         },
         {
           "question": "Sistem manakah yang sesuai untuk unit simpanan?",

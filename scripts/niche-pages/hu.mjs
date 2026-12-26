@@ -1183,7 +1183,7 @@ export default {
         },
         {
           "question": "Hány munkatárs adható hozzá a bejárati ajtó vezérlőjéhez?",
-          "answer": "A WIFIGATE Work M vezérlő legfeljebb 990 felhasználót és legfeljebb 20 adminisztrátort támogat."
+          "answer": "A WIFIGATE Work M vezérlő legfeljebb 1 000 felhasználót és legfeljebb 20 adminisztrátort támogat."
         },
         {
           "question": "Kezelhetem több telephely ajtóit egyetlen irányítópulton?",
@@ -1341,7 +1341,7 @@ export default {
         },
         {
           "question": "Hány tag adható hozzá egy vezérlőhöz?",
-          "answer": "A WIFIGATE ALL M vezérlőhöz legfeljebb 999 felhasználó és 20 adminisztrátor adható hozzá. Vendégeket korlátlan számban hívhat meg."
+          "answer": "A WIFIGATE ALL M vezérlőhöz legfeljebb 1 000 felhasználó és 20 adminisztrátor adható hozzá. Vendégeket korlátlan számban hívhat meg."
         },
         {
           "question": "Működhet a létesítmény 24/7-ben, személyzet nélkül a bejáratnál?",
@@ -1529,7 +1529,7 @@ export default {
         },
         {
           "question": "Hány bérlő kezelhető egy rendszerben?",
-          "answer": "Ez a vezérlőtől függ: a WIFIGATE ALL M legfeljebb 999, a WIFIGATE Stay legfeljebb 30 felhasználót támogat. Mindkettőhöz legfeljebb 20 adminisztrátor tartozhat, vendég pedig korlátlan számban. Ha egy telephelyen több vezérlő van, mindegyiknek saját felhasználói listája van."
+          "answer": "Ez a vezérlőtől függ: a WIFIGATE ALL M legfeljebb 1 000, a WIFIGATE Stay legfeljebb 30 felhasználót támogat. Mindkettőhöz legfeljebb 20 adminisztrátor tartozhat, vendég pedig korlátlan számban. Ha egy telephelyen több vezérlő van, mindegyiknek saját felhasználói listája van."
         },
         {
           "question": "Melyik rendszer való egy tárolóhoz?",
