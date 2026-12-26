@@ -202,7 +202,9 @@ body[data-dashboard-preview-page]:not([data-dashboard-preview-page="profile"]) #
 
 .founder-preview__page-note { margin: 0 0 1rem; }
 
-.founder-preview-host {
-  --manager-soft: var(--site-blue-soft);
-  --manager-strong: var(--site-blue-strong);
+/* Host's preview has no simulator: Help follows the organization's band. */
+#host-root .founder-preview-host .manager-nav .manager-organization-area + .manager-help-navigation {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }

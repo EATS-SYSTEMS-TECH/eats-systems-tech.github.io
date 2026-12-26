@@ -1,10 +1,9 @@
 /* Host is WIFIGATE Manager's workspace in Host's own blue. The page loads the
    same sheets as /dashboard/manager/ (manager-dashboard.css, the site theme,
-   organizations and dialogs) and this one last. It holds Host's colours, the
-   few places where Host's markup differs and the accents of the founders'
-   preview, which shows these components without the site theme. Semantic
-   colours (owner amber, Dual Control, danger red, calendar statuses) stay as
-   they are. */
+   organizations and dialogs) and this one last. It holds Host's colours and the
+   few places where Host's markup differs. The founders' preview of Host
+   (js/founder-preview-host.js) loads the same sheets. Semantic colours (owner
+   amber, Dual Control, danger red, calendar statuses) stay as they are. */
 body.host-app.host-manager-workspace[data-product="host"] {
   padding: 0;
   background: var(--wm-bg);
@@ -14,14 +13,8 @@ body.host-app.host-manager-workspace[data-product="host"] {
   --wm-soft: #eaf2ff;
   --manager-strong: #0848bb;
 }
-.founder-preview-host.host-manager-workspace {
-  --manager-accent: var(--host, #0b63ff);
-  --dashboard-accent: var(--host, #0b63ff);
-  --dashboard-soft: var(--host-soft, #eaf2ff);
-  --focus: #0b63ff;
-}
 /* manager-dashboard.css paints the accent on the shell itself. */
-.host-manager-workspace .host-manager-shell { --manager-accent: var(--wm-blue, var(--host, #0b63ff)); }
+.host-manager-workspace .host-manager-shell { --manager-accent: var(--wm-blue); }
 
 /* Host keeps its drawer markup for older pages; the shared layout never
    shows it. The title stays for screen readers only. */

@@ -1,14 +1,30 @@
 import { exampleSystems } from "./host-example-systems.js";
+import {
+  assignmentGuideTitle,
+  closeHostGuides,
+  openAssignmentGuide,
+  openOrganizationGuide,
+  openSetupGuide,
+  organizationGuideTitle,
+  setupGuideTitle,
+} from "./host-guides.js";
 import { hostText } from "./host-locale.js";
-import { emptyState, systemGrid } from "./host-system-cards.js";
+import { clearOrganizationSelector, renderOrganizationSelector } from "./host-org-selector.js";
+import { presentTab, renderAccount, renderOrganizationTab } from "./host-settings.js";
+import { action, systemGrid, systemsToolbar } from "./host-system-cards.js";
 import { hostUiIcon } from "./host-ui-icons.js";
+import { infoTip } from "./host-ui.js";
 import { allowedSettingsTabs, allowedWorkspaceViews } from "./host-workspace-model.js";
 import { createManagerOrganizationCard } from "./manager-organization-card.js";
-import { createManagerSectionHeading } from "./manager-section-heading.js";
+import { addManagerMore, presentManagerSystems } from "./manager-presentation.js";
 import { createManagerSystemCard } from "./manager-system-card.js";
+import { createMySystemsRows } from "./my-systems-rows.js";
 import { localeDirection } from "./site-locale.js";
 import { workspaceText } from "./workspace-copy.js";
 
+// Founders see Host as a member with a plan and one organization sees it: the
+// parts of the real page (css/host-manager-theme.css styles both) with sample
+// data. Nothing here reads or changes an account.
 const icons = {
   "my-systems": "systems",
   "my-organizations": "organizations",
@@ -37,22 +53,12 @@ function dateAt(now, offset) {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset, 12));
 }
 
-function factList(entries) {
-  const list = element("dl", "manager-facts");
-  for (const [name, value] of entries) {
-    const description = element("dd", "", value);
-    description.dir = "auto";
-    list.append(element("dt", "", name), description);
-  }
-  return list;
-}
-
 export function mountHostPreview({ root, language = "en" }) {
   const text = (hebrew, english) => workspaceText(language, hebrew, english);
   const label = (english) => hostText(english, {}, language);
   const direction = localeDirection(language);
   const instance = `founder-host-preview-${++previewCount}`;
-  const preview = element("div", "founder-preview-host host-app host-manager-workspace");
+  const preview = element("div", "founder-preview-host");
   preview.dir = direction;
   preview.lang = language;
   const shell = element("div", "manager-shell host-manager-shell");
@@ -61,12 +67,36 @@ export function mountHostPreview({ root, language = "en" }) {
   navigation.setAttribute("aria-label", label("Host navigation"));
   const personal = element("div", "manager-personal-navigation");
   const organizationNav = element("div", "manager-organization-area");
+  const help = element("div", "manager-help-navigation");
+  const organizationPicker = element("div", "org-switcher");
+  organizationPicker.id = "workspace-org-switcher";
   personal.append(element("p", "manager-nav-title", label("Personal workspace")));
-  organizationNav.append(element("p", "manager-nav-title", label("Organization workspace")));
-  navigation.append(personal, organizationNav);
-  const content = element("section", "manager-main manager-view");
+  organizationNav.append(element("p", "manager-nav-title", label("Organization workspace")), organizationPicker);
+  help.append(element("p", "manager-nav-title", text("הסבר", "Help")));
+  for (const [title, icon, open] of [
+    [setupGuideTitle(), "add", openSetupGuide],
+    [assignmentGuideTitle(), "organizations", openAssignmentGuide],
+    [organizationGuideTitle(), "info", openOrganizationGuide],
+  ]) {
+    const button = element("button", "manager-button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.append(hostUiIcon(icon), title);
+    button.addEventListener("click", open);
+    help.append(button);
+  }
+  navigation.append(personal, organizationNav, help);
+  const main = element("div", "manager-main");
+  const workspace = element("div", "manager-view");
+  const management = element("div");
+  management.id = "host-management";
+  const content = element("section", "workspace-view-panel");
   content.id = `${instance}-view`;
-  shell.append(navigation, content);
+  content.tabIndex = -1;
+  management.append(content);
+  workspace.append(management);
+  main.append(workspace);
+  shell.append(navigation, main);
 
   const systems = exampleSystems.slice(0, 2).map((system, index) => ({
     ...system,
@@ -79,6 +109,12 @@ export function mountHostPreview({ root, language = "en" }) {
     name: text("בית ההארחה לדוגמה", "Sample Guesthouse"),
     owner: { email: demoEmail },
     linkedSystemCount: systems.length,
+    workspace: { role: "viewer", permissions: samplePermissions },
+  };
+  const identity = {
+    user: { displayName: text("משתמש לדוגמה", "Sample user"), email: demoEmail },
+    role: "user",
+    mfa: { enrolled: true },
   };
   const now = new Date();
   const bookings = [
@@ -89,18 +125,32 @@ export function mountHostPreview({ root, language = "en" }) {
   const dateLabel = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
   const viewButtons = new Map();
 
-  function systemCards() {
-    return systemGrid(systems.map((system) => createManagerSystemCard({
-      system,
-      language,
-      actions: document.createDocumentFragment(),
-      example: true,
-    })));
+  // The sample has nothing to read again: Refresh leaves the screen as it is.
+  const refresh = () => {};
+  const systemsView = {};
+
+  function screen(className, ...parts) {
+    const view = element("section", `${className} manager-view`);
+    view.append(...parts);
+    return view;
   }
 
+  function toolbar(title, ...actions) {
+    const bar = element("div", "manager-toolbar");
+    bar.append(element("h3", "", label(title)), ...actions);
+    return bar;
+  }
+
+  const systemCard = (system) => createManagerSystemCard({
+    system,
+    language,
+    actions: document.createDocumentFragment(),
+    example: true,
+  });
+
+  // [the tabs, the panel of the chosen one]
   function tabbedView(key, title, definitions, render) {
-    const wrapper = element("div");
-    const tabs = element("div", "manager-tabs workspace-tabs");
+    const tabs = element("div", `workspace-tabs ${key}-tabs`);
     tabs.setAttribute("role", "tablist");
     tabs.setAttribute("aria-label", title);
     const panel = element("div");
@@ -108,7 +158,7 @@ export function mountHostPreview({ root, language = "en" }) {
     panel.tabIndex = 0;
     panel.setAttribute("role", "tabpanel");
     const buttons = definitions.map(({ id, label: name }) => {
-      const button = element("button", "manager-button", label(name));
+      const button = element("button", "", label(name));
       button.id = `${instance}-${key}-${id}`;
       button.type = "button";
       button.setAttribute("role", "tab");
@@ -142,8 +192,7 @@ export function mountHostPreview({ root, language = "en" }) {
       tabs.append(button);
     });
     select(0);
-    wrapper.append(tabs, panel);
-    return wrapper;
+    return [tabs, panel];
   }
 
   function bookingRow(booking, calendar = false) {
@@ -166,18 +215,42 @@ export function mountHostPreview({ root, language = "en" }) {
   }
 
   const viewContents = {
-    "my-systems": systemCards,
+    "my-systems": () => {
+      const bar = toolbar("My systems", action("Refresh", refresh, { name: "refresh" }));
+      const view = screen("systems-view my-systems", bar, ...createMySystemsRows({
+        systems,
+        organizations: [organization],
+        organizationOf: () => organization.id,
+        renderCard: systemCard,
+        onOpenOrganization: () => showView("systems", true),
+        language,
+      }));
+      presentManagerSystems({
+        view,
+        bar,
+        onGuide: openSetupGuide,
+        count: systems.length,
+        organizations: 1,
+        language,
+        product: "Host",
+        state: systemsView,
+      });
+      return view;
+    },
     "my-organizations": () => {
       const cards = element("div", "manager-org-columns");
       const actions = element("div", "manager-org-actions");
-      const open = element("button", "manager-button", label("Open organization"));
-      open.type = "button";
-      open.addEventListener("click", () => showView("systems", true));
+      const open = action("Open organization", () => showView("systems", true));
+      open.prepend(hostUiIcon("systems"));
       actions.append(open);
       cards.append(createManagerOrganizationCard({ organization, language, actions, example: true }));
-      return cards;
+      return screen("host-organizations", toolbar("My organizations"), cards);
     },
-    systems: systemCards,
+    systems: () => screen(
+      "systems-view organization-systems",
+      systemsToolbar(label("To rename a system, rename it in the WIFIGATE app."), refresh),
+      systemGrid(systems.map(systemCard)),
+    ),
     calendar: () => {
       const agenda = element("div", "host-calendar calendar-agenda");
       for (const booking of bookings.filter(({ group }) => group !== "past")) {
@@ -187,54 +260,61 @@ export function mountHostPreview({ root, language = "en" }) {
         day.append(element("h4", "", dateLabel.format(booking.arrival)), items);
         agenda.append(day);
       }
-      return agenda;
+      return screen("host-agenda", toolbar("Calendar"), agenda);
     },
-    bookings: () => tabbedView("bookings", label("Bookings"), [
-      { id: "today", label: "Today" },
-      { id: "upcoming", label: "Upcoming" },
-      { id: "past", label: "Past" },
-      { id: "cancelled", label: "Cancelled bookings" },
-    ], (id) => {
-      const records = bookings.filter(({ group }) => group === id);
-      if (!records.length) return emptyState(label("No bookings here."));
-      const list = element("ul", "booking-list");
-      list.append(...records.map((booking) => bookingRow(booking)));
-      return list;
-    }),
-    settings: () => tabbedView("settings", label("Settings"), settingsDefinitions, (id) =>
-      id === "organization"
-        ? factList([
-            [label("Organization"), organization.name],
-            [label("Your role"), label("Organization Viewer")],
-            [label("Time zone"), "UTC"],
-          ])
-        : factList([
-            [label("Name"), text("משתמש לדוגמה", "Sample user")],
-            [label("Email"), demoEmail],
-            [label("Role"), label("User")],
-            [label("Authenticator"), label("Authenticator is on.")],
-          ]),
-    ),
-    invitations: () => emptyState(label("No organization is waiting for you to join.")),
+    bookings: () => {
+      const header = element("div", "bookings-header");
+      const [tabs, panel] = tabbedView("bookings", label("Bookings"), [
+        { id: "today", label: "Today" },
+        { id: "upcoming", label: "Upcoming" },
+        { id: "past", label: "Past" },
+        { id: "cancelled", label: "Cancelled bookings" },
+      ], (id) => {
+        const records = bookings.filter(({ group }) => group === id);
+        if (!records.length) return element("p", "bookings-status", label("No bookings here."));
+        const list = element("ul", "booking-list");
+        list.append(...records.map((booking) => bookingRow(booking)));
+        return list;
+      });
+      header.append(tabs);
+      return screen("host-bookings", toolbar("Bookings"), header, panel);
+    },
+    settings: () => {
+      const view = element("div");
+      view.append(...tabbedView("settings", label("Settings"), settingsDefinitions, (id) => {
+        const tab = element("div", "manager-organization-workspace");
+        if (id === "organization") renderOrganizationTab(tab, { organization });
+        else renderAccount(tab, identity);
+        presentTab(tab, settingsDefinitions.find((item) => item.id === id), { organizationName: organization.name, refresh });
+        return tab;
+      }));
+      return view;
+    },
+    invitations: () => {
+      const heading = element("div", "view-heading");
+      heading.append(
+        element("h2", "", label("Organizations waiting for you")),
+        infoTip(label("Organizations that asked your verified email to join appear here. Owner and admin roles ask for your authenticator.")),
+      );
+      return screen(
+        "join-view",
+        heading,
+        element("p", "join-view__status", label("No organization is waiting for you to join.")),
+        action("Check again", refresh),
+      );
+    },
   };
 
   function showView(id, focusContent = false) {
-    const view = viewDefinitions.find((item) => item.id === id);
-    const heading = createManagerSectionHeading({
-      title: label(view.label),
-      description: view.permission === "read" ? organization.name : undefined,
-      icon: icons[id],
-    });
-    const title = heading.querySelector("h3");
-    title.id = `${instance}-title`;
-    title.tabIndex = -1;
-    content.setAttribute("aria-labelledby", title.id);
-    content.replaceChildren(heading, viewContents[id]());
+    content.dataset.workspaceView = id;
+    content.setAttribute("aria-label", label(viewDefinitions.find((item) => item.id === id).label));
+    content.replaceChildren(viewContents[id]());
     for (const [name, button] of viewButtons) {
       if (name === id) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     }
-    if (focusContent) title.focus();
+    more.update();
+    if (focusContent) content.focus({ preventScroll: true });
   }
 
   for (const { id, label: name } of viewDefinitions) {
@@ -242,13 +322,26 @@ export function mountHostPreview({ root, language = "en" }) {
     button.type = "button";
     button.dataset.previewSection = id;
     button.setAttribute("aria-controls", content.id);
-    button.append(hostUiIcon(icons[id]), element("span", "", label(name)));
+    button.append(hostUiIcon(icons[id]), element("span", "", label(id === "calendar" ? "Organization calendar" : name)));
     button.addEventListener("click", () => showView(id));
     viewButtons.set(id, button);
     (personalViews.has(id) ? personal : organizationNav).append(button);
   }
-  showView("my-systems");
+  // On a phone the menu is a bottom bar; the organization's screens open there.
+  const more = addManagerMore(navigation, language);
   preview.append(shell);
   root.replaceChildren(preview);
-  return { close: () => preview.remove() };
+  renderOrganizationSelector(organization, [organization], () => showView("systems", true));
+  showView("my-systems");
+  // The guides' last button leads back to My systems.
+  const leaveGuide = () => showView("my-systems", true);
+  window.addEventListener("host:workspace-view", leaveGuide);
+  return {
+    close() {
+      window.removeEventListener("host:workspace-view", leaveGuide);
+      closeHostGuides();
+      clearOrganizationSelector();
+      preview.remove();
+    },
+  };
 }

@@ -334,13 +334,26 @@ body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-
         --wm-nav-pad: 15px;
         border-radius: 22px 22px 0 0;
         box-shadow: 0 -12px 52px #10285130;
-        padding: 12px 15px 22px;
+        padding: 12px 15px 0;
         .wm-hide { display: flex; order: -1; transform: rotate(45deg); width: 44px; margin-inline-start: auto; }
+        /* The open menu ends with a strip for the page's bottom row (help,
+           website, accessibility), so those buttons cover no item. */
+        &::after {
+          content: "";
+          position: sticky;
+          bottom: 0;
+          z-index: 1;
+          flex: none;
+          height: calc(var(--home-dock) + env(safe-area-inset-bottom,0px));
+          margin: 12px -15px 0;
+          border-top: 1px solid var(--wm-line);
+          background: white;
+        }
       }
     }
-    &:has(:is(#manager-root,#host-root) .manager-shell) {
-      --founder-launcher-bottom: calc(var(--wm-bottom) + 12px);
-      > .a11y-fab { inset-block-end: calc(var(--wm-bottom) + 12px); }
+    &.dashboard-bars:not(.host-menu-empty):has(:is(#manager-root,#host-root) .wm-expanded) {
+      --home-bottom: calc(var(--cookie-banner-height,0px) + env(safe-area-inset-bottom,0px));
+      > .portal-a11y-footer { padding-block-end: calc(var(--home-dock) + var(--wm-bottom)); }
     }
   }
 }

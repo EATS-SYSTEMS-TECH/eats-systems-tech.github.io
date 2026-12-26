@@ -79,6 +79,7 @@ const $ = (selector) => document.querySelector(selector);
 const language = pageLanguage();
 const selectedProduct = document.body.dataset.product;
 const profileDashboard = document.body.hasAttribute("data-profile-dashboard");
+const requestedPreview = profileDashboard ? new URLSearchParams(location.search).get("preview") : null;
 const managementPage = document.body.dataset.platformView === "management";
 const reservationsPage = document.body.dataset.platformView === "reservations";
 const salesPage = document.body.dataset.platformView === "sales";
@@ -89,7 +90,8 @@ const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoa
   : !selectedProduct && !document.body.dataset.platformView ? window.wifigateDashboardLoading
   : undefined;
 try {
-  if (profileDashboard) await loadDashboardCopy(language);
+  // The previews of Manager and Host show Manager's screens, with their texts.
+  if (profileDashboard) await Promise.all([loadDashboardCopy(language), ["manager", "host"].includes(requestedPreview) && loadManagerCopy(language)]);
   else if (adminPage) await loadFounderCopy(language);
   else await Promise.all([loadWorkspaceCopy(language), selectedProduct === "manager" && loadManagerCopy(language)]);
 } catch (error) {
@@ -530,11 +532,35 @@ function renderProducts(displayIdentity = identity, preview = false) {
   if (management) management.hidden = false;
 }
 
+// A preview looks like the product's own page: it gets the style sheets that
+// page has and this one lacks, in that page's order, and the names on <body>
+// that they are written for. Each group goes before the sheet it is named
+// after. Pay's sheets come last and leave <body> as it is.
 const previewWorkspaceStyles = {
-  manager: ["/css/manager-dashboard.css?v=20261226guests1", "/css/manager-site-theme.css?v=20261226host1", "/css/manager-organizations.css?v=20261226host1", "/css/manager-dialogs.css?v=20261226host1"],
-  host: ["/css/manager-dashboard.css?v=20261226guests1", "/css/host-dashboard.css?v=20261226host1", "/css/host-manager-theme.css?v=20261226host1"],
-  pay: ["/css/manager-dashboard.css?v=20261226guests1", "/css/pay-dashboard.css?v=20261224pay1"],
+  manager: {
+    "dashboard-header": ["/css/manager-dashboard.css?v=20261226guests1"],
+    accessibility: ["/css/manager-site-theme.css?v=20261226host1", "/css/manager-access.css?v=20261216city1", "/css/manager-organizations.css?v=20261226host1", "/css/manager-operations.css?v=20261216city1", "/css/manager-dialogs.css?v=20261226host1"],
+  },
+  host: {
+    "dashboard-header": ["/css/host-dashboard.css?v=20261226host1", "/css/host-admin.css?v=20261014w6", "/css/manager-dashboard.css?v=20261226guests1"],
+    accessibility: ["/css/manager-site-theme.css?v=20261226host1", "/css/manager-organizations.css?v=20261226host1", "/css/manager-dialogs.css?v=20261226host1", "/css/host-manager-theme.css?v=20261226host1"],
+  },
+  pay: { "": ["/css/manager-dashboard.css?v=20261226guests1", "/css/pay-dashboard.css?v=20261224pay1"] },
 };
+const previewBodyClasses = { manager: [], host: ["host-app", "host-manager-workspace"] };
+
+function addPreviewStyles(page) {
+  return Object.entries(previewWorkspaceStyles[page]).flatMap(([name, sheets]) => {
+    const next = name ? document.head.querySelector(`link[href^="/css/${name}.css"]`) : null;
+    return sheets.map(href => {
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = href;
+      document.head.insertBefore(stylesheet, next);
+      return stylesheet;
+    });
+  });
+}
 const previewMounts = { manager: mountManagerPreview, host: mountHostPreview, pay: mountPayPreview };
 
 function mountDashboardRoleGuide() {
@@ -562,6 +588,8 @@ function closePreviewWorkspace() {
   renderedPreviewPage = undefined;
   for (const stylesheet of previewStyles) stylesheet.remove();
   previewStyles = [];
+  document.body.dataset.product = selectedProduct;
+  document.body.classList.remove(...Object.values(previewBodyClasses).flat());
   $("#product-workspace").replaceChildren();
 }
 
@@ -592,13 +620,11 @@ function renderFounderUserPreview() {
     closePreviewWorkspace();
     renderedPreviewPage = page;
     if (!profile) {
-      previewStyles = previewWorkspaceStyles[page].map(href => {
-        const stylesheet = document.createElement("link");
-        stylesheet.rel = "stylesheet";
-        stylesheet.href = href;
-        document.head.append(stylesheet);
-        return stylesheet;
-      });
+      previewStyles = addPreviewStyles(page);
+      if (previewBodyClasses[page]) {
+        document.body.dataset.product = page;
+        document.body.classList.add(...previewBodyClasses[page]);
+      }
       if (page === "pay") {
         const note = document.createElement("p");
         note.className = "founder-preview__page-note";

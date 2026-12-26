@@ -22,7 +22,7 @@ const tabIcons = {
   support: "admin",
   account: "account",
 };
-function presentTab(content, tab, { organizationName, refresh, action }) {
+export function presentTab(content, tab, { organizationName, refresh, action }) {
   const icon = tabIcons[tab.id] ?? "settings";
   const first = content.firstElementChild;
   const ownTitle = first?.tagName === "H2" ? first : undefined;
