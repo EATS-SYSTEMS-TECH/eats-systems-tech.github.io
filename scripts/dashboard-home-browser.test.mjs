@@ -60,7 +60,7 @@ test("The dashboard keeps the light header and blue actions on desktop and mobil
     await page.setViewportSize({ width, height: width <= 740 ? 844 : 1000 });
     await page.mouse.click(1, 1);
     assert.equal(await color(".platform-header", "backgroundColor"), white);
-    assert.equal(await color("body", "backgroundColor"), "rgb(255, 255, 255)");
+    assert.match(await page.locator("body").evaluate(el => getComputedStyle(el, "::before").backgroundImage), /login-backdrop\.svg/, "the sign-in screen's picture is behind the page");
     assert.equal(await color(".platform-header .brand img", "filter"), "none");
     for (const selector of ["#platform-language", "#product-switcher-button", "a.dashboard-website-link", ".role-guide-trigger"]) {
       assert.equal(await color(selector), navy, selector);
