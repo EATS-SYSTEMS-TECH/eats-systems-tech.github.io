@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { scenario, startSite, waitForDashboardStartup, openManagerExamples } from "./platform-test-fixtures.mjs";
+import { unreachableMenuRows } from "./lib/open-menu-check.mjs";
+import { previewBodyClasses, previewWorkspaceStyles } from "../js/founder-preview-styles.js";
 
 const storageKey = "wifigate-founder-preview";
 const founder = {
@@ -161,9 +163,7 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await openPreviewPage(page, "profile", choice("profile"));
   await openPreviewPage(page, "host", hostOpen);
   assert.equal(await page.locator("#host-root .founder-preview-host").isVisible(), true);
-  // The preview has no site theme: Host's blue has to win over Manager's orange here too.
-  assert.equal(await page.locator("#host-root .manager-organization-area").evaluate(node => getComputedStyle(node).borderTopColor),
-    "rgb(11, 99, 255)");
+  await page.locator("#host-root .wm-more").click();
   const bookings = page.locator('#host-root [data-preview-section="bookings"]');
   await bookings.click();
   assert.equal(await bookings.getAttribute("aria-current"), "page");
@@ -185,15 +185,9 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   assert.equal(await guide.getAttribute("data-product"), "pay");
   assert.equal(await guide.locator(".role-guide__preview-toggle").count(), 0);
   await page.keyboard.press("Escape");
-  const example = page.locator('#pay-root details:has([data-system-id="example-gate"])');
-  await example.locator("summary").click();
-  await example.locator('[data-system-id="example-gate"] button.primary').click();
-  assert.equal(await page.locator("#pay-root .pay-simulation").isVisible(), true);
-  await page.locator('#pay-root [data-pay-tab="settings"]').click();
-  await page.locator('#pay-root input[name="displayName"]').fill("Example tariff");
-  await page.locator('#pay-root button[type="submit"]').click();
-  await page.locator('#pay-root [data-pay-tab="overview"]').click();
-  assert.equal(await page.locator("#pay-root").getByText("Example tariff", { exact: true }).isVisible(), true);
+  // Pay has no sample systems: its preview is the workspace of an empty account.
+  assert.equal(await page.locator("#pay-root .pay-empty").isVisible(), true);
+  assert.equal(await page.locator("#pay-root [data-system-id]").count(), 0);
   await openPreviewControls(page);
   assert.equal(await choice("pay").getAttribute("aria-current"), "page");
   assert.equal(new URL(page.url()).searchParams.get("preview"), "pay");
@@ -257,6 +251,95 @@ test("verified Founders can launch a product preview on Manager and Host and ret
     await reveal(page, product === "manager");
     assert.equal(await preview.getAttribute("data-founder-preview"), "ready");
     assert.equal(await page.evaluate(key => sessionStorage.getItem(key), storageKey), null);
+    assert.deepEqual(errors, []);
+  })));
+});
+
+// The place, size and shape of some parts: { selector: the sides to compare }.
+const shapes = (root, parts) => root.evaluate((root, parts) => Object.entries(parts).map(([selector, sides]) => {
+  const node = root.querySelector(selector), box = node.getBoundingClientRect(), style = getComputedStyle(node);
+  return [selector, ...sides.map(side => side + " " + Math.round(box[side])),
+    ...["position", "flexDirection", "borderRadius", "fontSize", "fontWeight"].map(key => key + " " + style[key])].join(", ");
+}), parts);
+
+// The menu, the page, the header of My systems and the guide it opens.
+async function workspaceShape(page, root) {
+  const workspace = await shapes(root, {
+    ".manager-nav": ["x", "y", "width", "height"],
+    ".manager-main": ["x", "y", "width"],
+    ".wm-hero": ["x", "y", "width"],
+    ".wm-hero h3": ["x", "y"],
+    ".manager-personal-navigation > button": ["x", "y", "width"],
+  });
+  await root.locator(".wm-hero button.primary").click();
+  const guide = await shapes(root.locator("dialog.manager-guide-dialog[open]"), {
+    "h2": ["x", "height"],
+    ".manager-setup-markers": ["x", "width", "height"],
+    ".manager-setup-markers button": ["height"],
+    ".manager-setup-next": ["height"],
+  });
+  await page.keyboard.press("Escape");
+  return [...workspace, ...guide];
+}
+
+// founder-preview-styles.test.mjs compares the lists of style sheets; here the
+// result is measured against Manager's page for a customer with no systems.
+test("the previews of Manager and Host look like the real page and leave nothing on the dashboard", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const sizes = { computer: { width: 1440, height: 950 }, phone: { width: 390, height: 844 } };
+  const measure = async (page, root) => {
+    const measured = {};
+    for (const [name, viewport] of Object.entries(sizes)) {
+      await page.setViewportSize(viewport);
+      await page.evaluate(() => document.fonts.ready);
+      measured[name] = await workspaceShape(page, root);
+    }
+    return measured;
+  };
+  const open = async (t, identity, url, prepare = async () => {}) => {
+    const { page, context, errors } = await scenario(browser, identity);
+    t.after(() => context.close());
+    await context.addInitScript(value => localStorage.setItem("wifigate-cookie-consent-v1", value), JSON.stringify({ version: 1, analytics: false, savedAt: Date.now() }));
+    await prepare(context);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install();
+    await page.goto(origin + url);
+    await reveal(page);
+    return { page, errors };
+  };
+  const reference = open(t, { manager: "active", enrolled: true, verified: true }, "/dashboard/manager/?lang=he", context =>
+    context.route("**/api/v1/manager/**", route => route.fulfill({ json: new URL(route.request().url()).pathname === "/api/v1/manager/me"
+      ? { role: "user", roles: ["user"], account: { id: "fixture-account" }, organizations: [] } : { items: [], nextCursor: null } })))
+    .then(async ({ page, errors }) => {
+      const root = page.locator("#manager-root");
+      await root.locator(".wm-hero").waitFor();
+      const measured = await measure(page, root);
+      assert.deepEqual(errors, []);
+      return measured;
+    });
+  // Each product has its own blue on the chosen item of the menu.
+  const chosen = { manager: "rgb(233, 242, 255)", host: "rgb(234, 242, 255)" };
+  await Promise.all(["manager", "host"].map(product => t.test(product, async (t) => {
+    const { page, errors } = await open(t, founder, `/dashboard/?lang=he&preview=${product}`, context => context.addInitScript(key =>
+      sessionStorage.setItem(key, JSON.stringify({ owner: "fixture-user", products: ["manager", "host"], returnTo: "/dashboard/" })), storageKey));
+    const root = page.locator(`#${product}-root`), menu = root.locator(".manager-nav");
+    assert.equal(await menu.locator('[aria-current="page"]').evaluate(node => getComputedStyle(node).backgroundColor), chosen[product]);
+    // A computer opens the page with the founder's panel over its corner.
+    await page.locator(".founder-preview__toggle").click();
+    assert.deepEqual(await measure(page, root), await reference);
+    await menu.locator(".wm-more").click();
+    assert.deepEqual(await unreachableMenuRows(menu), [], "nothing of the page lies over the open menu");
+    await page.keyboard.press("Escape");
+
+    await openPreviewControls(page);
+    await page.locator(`.founder-preview input[value="${product}"]`).uncheck();
+    await page.locator('body[data-dashboard-preview-page="profile"]').waitFor();
+    assert.deepEqual(await page.evaluate(() => ({ product: document.body.dataset.product, classes: [...document.body.classList],
+      sheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute("href")) })).then(left => ({
+      product: left.product,
+      classes: left.classes.filter(name => previewBodyClasses[product].includes(name)),
+      sheets: left.sheets.filter(href => Object.values(previewWorkspaceStyles[product]).flat().includes(href)),
+    })), { product: "", classes: [], sheets: [] });
     assert.deepEqual(errors, []);
   })));
 });

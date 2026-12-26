@@ -370,12 +370,13 @@ body.dashboard-bars .platform-header :is(#manager-profile, .host-account) { disp
   body.dashboard-bars .a11y-panel .a11y-text-size { flex-direction: column; padding-inline: .25rem; }
   body.dashboard-bars .a11y-option .a11y-option__copy { flex: 1 1 6rem; }
 }
-/* Manager and Host: the tab bar takes the bottom up to 1040px; above it, the
-   sidebar takes the left side of left-to-right pages. Host has neither while
-   access is checked or for a person with nothing to navigate to. */
+/* Manager and Host: the tab bar takes the bottom up to 1040px, above the
+   cookie question while that shows; on wider pages the sidebar takes the left
+   side of left-to-right pages. Host has neither while access is checked or for
+   a person with nothing to navigate to. */
 @media (max-width: 1040px) {
   body.dashboard-bars:has(#manager-root .manager-shell),
-  body.dashboard-bars:not(.host-menu-empty):has(#host-root .manager-nav:not([hidden])) { --home-bottom: max(var(--wm-bottom, 0px), calc(var(--cookie-banner-height, 0px) + env(safe-area-inset-bottom))); }
+  body.dashboard-bars:not(.host-menu-empty):has(#host-root .manager-nav:not([hidden])) { --home-bottom: calc(var(--wm-bottom, 0px) + var(--cookie-banner-height, 0px)); }
 }
 @media (min-width: 1041px) {
   html:not([dir="rtl"]) body.dashboard-bars:is(:has(#manager-root .manager-shell .manager-nav), :not(.host-menu-empty):has(#host-root .manager-nav:not([hidden]))) {

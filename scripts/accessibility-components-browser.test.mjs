@@ -10,6 +10,7 @@ import vm from "node:vm";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { accessibilityLinkLabels } from "./legal/footer-labels.mjs";
+import { unreachableMenuRows } from "./lib/open-menu-check.mjs";
 
 const sandbox = { window: {} };
 vm.runInNewContext(await readFile(path.resolve("js/accessibility-copy.js"), "utf8"), sandbox);
@@ -208,6 +209,53 @@ test("workspaces: the button never covers the footer links at the end of the pag
           await fixture.context.close();
         }
       }
+});
+
+// "More" opens the whole menu over the page. The page's buttons keep a strip
+// below it: accessibility, the website, the roles guide and a founder's
+// preview. With the keyboard, each item stops above the strip too.
+test("workspaces: nothing covers the open menu on a phone", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const founder = { platformRole: "admin", admin: true, enrolled: true, verified: true, manager: "active", host: "active" };
+  for (const code of ["en", "he"])
+    await Promise.all(["manager", "host"].map(async (product) => {
+      const fixture = await scenario(browser, { ...founder, viewport: { width: 390, height: 844 } });
+      try {
+        const { page, context, errors } = fixture;
+        await page.addInitScript((value) => localStorage.setItem("wifigate-cookie-consent-v1", value), consent);
+        await context.route("**/api/v1/manager/**", (route) => route.fulfill({ json: new URL(route.request().url()).pathname === "/api/v1/manager/me"
+          ? { role: "user", roles: ["user"], account: { id: "fixture" }, organizations: [{ id: "org", name: "Harbour organization", role: "owner" }] }
+          : { items: [], nextCursor: null } }));
+        await page.goto(`${origin}/dashboard/${product}/${code === "he" ? "?lang=he" : ""}`);
+        const menu = page.locator(".manager-nav").first(), more = menu.locator(".wm-more");
+        await more.waitFor({ timeout: 15_000 });
+        await page.waitForFunction(() => document.querySelector("#a11y-fab")?.getAttribute("aria-label") && document.querySelector(".founder-preview__toggle"));
+        for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }]) {
+          await page.setViewportSize(viewport);
+          await more.click();
+          const label = `${product} ${code} ${viewport.width}`;
+          assert.deepEqual(await unreachableMenuRows(menu), [], label);
+          await page.keyboard.press("Escape");
+        }
+        // Whatever the height, some item starts out under the strip.
+        await more.click();
+        for (const height of [600, 625, 650, 675, 700]) {
+          await page.setViewportSize({ width: 390, height });
+          const hidden = await menu.evaluate((node) => {
+            node.scrollTop = 0;
+            return [...node.querySelectorAll("button")].filter((row) => row.getClientRects().length).filter((row) => {
+              row.focus();
+              const box = row.getBoundingClientRect(), x = box.left + box.width / 2;
+              return ![box.top + 6, box.bottom - 6].every((y) => row.contains(document.elementFromPoint(x, y)));
+            }).map((row) => row.textContent.trim());
+          });
+          assert.deepEqual(hidden, [], `${product} ${code} ${height}: a focused item stays above the strip`);
+        }
+        assert.deepEqual(errors, []);
+      } finally {
+        await fixture.context.close();
+      }
+    }));
 });
 
 test("the founder tiles keep the accessibility button in its corner", async (t) => {

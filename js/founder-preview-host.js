@@ -62,6 +62,8 @@ export function mountHostPreview({ root, language = "en" }) {
   preview.dir = direction;
   preview.lang = language;
   const shell = element("div", "manager-shell host-manager-shell");
+  // The page's name for it: the guides open their window inside.
+  shell.id = "host-workspace-shell";
   shell.dataset.mode = "workspace";
   const navigation = element("nav", "manager-nav");
   navigation.setAttribute("aria-label", label("Host navigation"));

@@ -282,7 +282,7 @@ body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-
     :is(#manager-root,#host-root) .manager-shell:not([data-mode="management"]) { padding-inline-start: 0; }
     :is(#manager-root,#host-root) :is(.manager-nav,#manager-tabs):not([hidden],:empty) {
       position: fixed;
-      inset: auto 0 0;
+      inset: auto 0 var(--cookie-banner-height,0px);
       width: auto;
       min-height: var(--wm-bottom);
       padding: 0 4px env(safe-area-inset-bottom,0px);
@@ -292,7 +292,7 @@ body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-
       background: white;
       box-shadow: 0 -6px 20px #17345508;
       flex-direction: row;
-      max-height: min(82dvh,740px);
+      max-height: min(82dvh,740px,calc(100dvh - var(--wm-top) - var(--cookie-banner-height,0px)));
       align-items: stretch;
       overflow-y: auto;
       z-index: 55;
