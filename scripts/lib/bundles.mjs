@@ -96,6 +96,7 @@ export const pickerPages = [
   "dashboard/platform/index.html",
   "dashboard/reservations/index.html",
   "dashboard/sales/index.html",
+  "dashboard/reviews/index.html",
   "dashboard/factory/index.html",
 ];
 

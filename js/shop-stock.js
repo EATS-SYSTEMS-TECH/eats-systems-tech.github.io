@@ -18,6 +18,8 @@ let live = null; // { products: { [cartId]: { available, max } } } when configur
 let answered = false;
 let shippingSupported = false;
 let couponSupported = false;
+let reviewSupport = false;
+let reviewModule = null;
 let fetchedAt = 0;
 let pending = null;
 const justSoldOut = new Set();
@@ -75,6 +77,21 @@ export const canRecordOrders = () => answered;
 // Older servers reject extra order fields, even for an untracked inventory.
 export const canRecordShipping = () => shippingSupported;
 export const canUseCoupons = () => couponSupported;
+export const reviewsAvailable = () => reviewSupport;
+
+// Reuse the product page's stock response. Sites with an older API, the
+// catalog and checkout should load neither the review assets nor the feed.
+function loadReviews() {
+  if (!reviewSupport || reviewModule || typeof document === "undefined") return;
+  const detail = document.querySelector(".shop-product-detail");
+  if (!detail) return;
+  reviewModule = import("./shop-reviews.js?v=reviews1")
+    .then(({ mountReviews }) => mountReviews(detail, {
+      warmOrderIntegrity,
+      integrityHeaders: () => withTimeout(integrityHeaders(), APP_CHECK_TIMEOUT_MS, {}),
+    }))
+    .catch(() => { reviewModule = null; });
+}
 
 function announce() {
   const soldOut = Object.fromEntries(CART_CATALOG.map(({ id }) => [id, isSoldOut(id)]));
@@ -100,6 +117,8 @@ export function fetchAvailability({ force = false } = {}) {
         answered = true;
         shippingSupported = body.shippingVersion === 1;
         couponSupported = body.couponVersion === 1;
+        reviewSupport = body.reviewsVersion === 1;
+        loadReviews();
       }
       const snapshot = parse(body);
       fetchedAt = Date.now();

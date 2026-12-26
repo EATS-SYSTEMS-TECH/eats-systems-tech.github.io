@@ -1,10 +1,26 @@
 import { localeQuery, siteLocale } from "./site-locale.js";
+import { reviewAdminCopy } from "./reviews-admin-copy.js";
+import { hostApiBaseUrl } from "./host-api-config.js";
 
-// The five founder-only areas under /dashboard/, in the order the profile shows
+// The permanent founder-only areas under /dashboard/, in the order the profile shows
 // them. The dashboard bar uses the same names, so an area is called the same
 // everywhere. Every page and its API check the founder role on their own; this
 // list grants nothing.
 export const founderAreaIds = Object.freeze(["platform", "reservations", "sales", "factory", "social-media"]);
+
+// Call only after checking the founder and their second factor. Older shop
+// services omit the flag, so the rest of the dashboard can ship independently.
+// Do not import the cart and its public review form into the admin bundle.
+let reviewSupport;
+export function founderReviewsAvailable() {
+  reviewSupport ??= fetch(`${hostApiBaseUrl}/api/v1/shop/availability`, {
+    cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(5000),
+  }).then(response => response.ok ? response.json() : null)
+    .then(body => body?.reviewsVersion === 1)
+    .catch(() => false)
+    .finally(() => { reviewSupport = undefined; });
+  return reviewSupport;
+}
 
 // Platform management | Reservations | Sales and influencers | Factory - production line | Social media
 const names = {
@@ -53,6 +69,7 @@ const names = {
 export const founderAreaNames = Object.freeze(names);
 
 export function founderAreaName(language, id) {
+  if (id === "reviews") return reviewAdminCopy(language).title;
   return (names[siteLocale(language)] ?? names.en)[founderAreaIds.indexOf(id)];
 }
 

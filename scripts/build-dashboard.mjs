@@ -2,6 +2,7 @@ import { build } from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { renderDashboardLoading, withoutDashboardLoading } from "./lib/dashboard-loading.mjs";
+import { dashboardContentSecurityPolicy } from "./lib/content-security-policy.mjs";
 import {
   dashboardBundle,
   pickerBundle,
@@ -42,7 +43,7 @@ await Promise.all([
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
-const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=20261226nav1" />';
+const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=reviews1" />';
 function founderPage(view, stylesheet, version = "20261216founder1") {
   return profilePage
     .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
@@ -77,6 +78,11 @@ await writeFile(
     .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Sales</title>")
     .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261227coupons1" />\n  </head>'),
 );
+const reviewsPage = path.join(root, "dashboard/reviews/index.html");
+await mkdir(path.dirname(reviewsPage), { recursive: true });
+await writeFile(reviewsPage, founderPage("reviews", "reviews", "reviews1")
+  .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Reviews</title>")
+  .replace(dashboardContentSecurityPolicy(), dashboardContentSecurityPolicy({ reviewPreviews: true })));
 const factoryPage = path.join(root, "dashboard/factory/index.html");
 await mkdir(path.dirname(factoryPage), { recursive: true });
 await writeFile(factoryPage, profilePage
