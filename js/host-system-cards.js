@@ -5,6 +5,7 @@ import { roleLabel } from "./host-role-badge.js";
 import { requestWithRecentIdentity } from "./host-recent-identity.js";
 import { createManagerSystemCard } from "./manager-system-card.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
+import { managerGuideArt } from "./manager-guide-image.js";
 import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
 import { systemIconSrc } from "./wifigate-system-icons.js";
 import {
@@ -299,9 +300,7 @@ export function systemSetupGuide(organization) {
     const sentence = step.textContent;
     step.dataset.step = String(index + 1);
     const copy = node("div", undefined, { class: "manager-setup-step-copy" });
-    const icon = node("span", undefined, { class: "manager-setup-step-icon" });
-    icon.append(managerUiIcon(["account", "app", "systems"][index]));
-    copy.append(icon, node("strong", sentence, { dir: "auto" }));
+    copy.append(managerGuideArt(["profile", "choose", "system"][index]), node("strong", sentence, { dir: "auto" }));
     step.replaceChildren(copy);
   });
   attachManagerGuideNavigation({

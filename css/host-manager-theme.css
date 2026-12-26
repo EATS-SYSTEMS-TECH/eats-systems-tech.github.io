@@ -94,7 +94,6 @@ body.host-app.host-manager-workspace[data-product="host"] {
 .host-manager-workspace .manager-setup-guide > .manager-setup-update { background: #f5f9ff; border-color: #cfe0ff; }
 .host-manager-workspace .manager-setup-guide .manager-setup-steps > li { border-color: #dce6f2; background: linear-gradient(145deg, #f5f9ff, #fff 65%); }
 .host-manager-workspace .manager-setup-guide .manager-setup-steps > li::before { border-color: #cfe0ff; }
-.host-manager-workspace .manager-setup-step-icon { border-color: #cfe0ff; background: #eaf2ff; color: #0a55d9; }
 .host-manager-workspace .manager-shell .manager-setup-controls button:not(.manager-setup-next) { border-color: #cfe0ff; background: #f5f9ff; color: #0848bb; }
 .host-manager-workspace .manager-setup-screenshot-button:focus-visible { outline-color: #0b63ff; }
 /* Host's guide has three steps. */

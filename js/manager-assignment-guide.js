@@ -3,7 +3,7 @@ import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { managerConfetti } from "./manager-confetti.js";
 import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
-import { managerGuideImageContent } from "./manager-guide-image.js";
+import { managerGuideArt, managerGuideImageContent } from "./manager-guide-image.js";
 
 /** How a system gets to an organization: its card is dragged in My systems.
     Shown in a dialog. Moving through the steps never moves a system; `onDone`
@@ -23,26 +23,26 @@ export function createManagerAssignmentGuide(language = "en", { onDone } = {}) {
     "Each system belongs to one organization. You move it by dragging, in My systems.",
   ), "manager-setup-intro"));
   const steps = node("ol", undefined, "manager-setup-steps");
-  for (const [index, [icon, asset, title, description]] of [
-    ["systems", "my-systems",
+  for (const [index, [art, asset, title, description]] of [
+    ["rows", "my-systems",
       t("פתחו את ״המערכות שלי״", "Open My systems"),
       t(
         "לכל ארגון יש שורה משלו. בשורה ״ללא ארגון״ נמצאות המערכות שעדיין לא שייכתם.",
         "Every organization has its own row. The “No organization” row holds the systems you have not assigned yet.",
       )],
-    ["grip", "drag-system",
+    ["drag", "drag-system",
       t("גררו את המערכת לשורה של הארגון", "Drag the system to the organization's row"),
       t(
         "לחצו על כרטיס המערכת, גררו אותו לשורה הרצויה ושחררו. בטלפון מחזיקים את הכרטיס לחוץ לרגע ואז גוררים. אפשר גם בלי גרירה: בתפריט שלוש הנקודות של הכרטיס בחרו ״שיוך לארגון״.",
         "Press the system's card, drag it to the row you want and let go. On a phone, press and hold the card for a moment, then drag. You can also do it without dragging: in the card's three-dot menu, select “Assign organization”.",
       )],
-    ["admin", "confirm-move",
+    ["confirm", "confirm-move",
       t("קראו את ההודעה ואשרו", "Review and confirm"),
       t(
         "החלון מראה איפה המערכת עכשיו ולאן היא עוברת. אם היא יוצאת מארגון, השער ימחק בבדיקה הבאה את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. אשרו כשאפשר להגיע לשער ולהגדיר בו Wi-Fi מחדש.",
         "The window shows where the system is now and where it goes. If it leaves an organization, the gate deletes its saved Wi-Fi networks on its next check and disconnects from Manager. Confirm when someone can get to the gate and set its Wi-Fi again.",
       )],
-    ["organizations", "system-moved",
+    ["done", "system-moved",
       t("המערכת בשורה החדשה שלה", "The system is in its new row"),
       t(
         "אנשי הארגון יכולים עכשיו להיכנס אליה לפי התפקיד שלהם. כדי להוציא מערכת מארגון, גררו אותה לשורה ״ללא ארגון״.",
@@ -52,9 +52,7 @@ export function createManagerAssignmentGuide(language = "en", { onDone } = {}) {
     const step = node("li", undefined, "manager-setup-step-illustrated manager-setup-step-desktop");
     step.dataset.step = String(index + 1);
     const copy = node("div", undefined, "manager-setup-step-copy");
-    const symbol = node("span", undefined, "manager-setup-step-icon");
-    symbol.append(managerUiIcon(icon));
-    copy.append(symbol, node("strong", title), node("p", description));
+    copy.append(managerGuideArt(art), node("strong", title), node("p", description));
     const image = node("img");
     image.src = `/assets/img/manager/assignment/${asset}-${language === "he" ? "he" : "en"}.jpg?v=20261225drag1`;
     image.alt = title;

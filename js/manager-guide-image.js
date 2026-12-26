@@ -1,5 +1,18 @@
 import { workspaceText } from "./workspace-copy.js";
 
+/** A small decorative drawing beside a guide step or an explanation, in the same
+    language as the city and organization drawings. The text carries the meaning. */
+export function managerGuideArt(name) {
+  const art = document.createElement("img");
+  art.className = "manager-guide-art";
+  art.src = `/assets/img/manager/guide/${name}.svg?v=20261226art1`;
+  art.alt = "";
+  art.width = 172;
+  art.height = 162;
+  art.decoding = "async";
+  return art;
+}
+
 /** Fit large screenshots to the dialog, with a scrollable native-size view. */
 export function managerGuideImageContent(image, language = "en") {
   const t = (he, en) => workspaceText(language, he, en);

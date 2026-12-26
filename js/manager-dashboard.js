@@ -615,7 +615,10 @@ export function createManagerDashboard({
       samples.prepend(managerUiIcon("play"));
       if (!exampleOrganization && ["examples", "example-system"].includes(currentView))
         samples.setAttribute("aria-current", "page");
-      nav.append(samples);
+      const simulator = node("section", undefined, "manager-simulator-navigation");
+      simulator.setAttribute("aria-label", t("סימולטור", "Simulator"));
+      simulator.append(node("p", t("סימולטור", "Simulator"), "manager-nav-title"), samples);
+      nav.append(simulator);
     }
     if (customer || sharedOrganizations().length) {
       const help = node("section", undefined, "manager-help-navigation");

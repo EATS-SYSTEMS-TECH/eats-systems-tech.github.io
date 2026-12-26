@@ -298,7 +298,7 @@ test("each Manager role sees what it may do", async t => {
     const { page, errors, dialog, state, organization } = await open(t, { roles: { beach: "staff" } });
     await organization("beach", "people");
     const remove = email => page.getByRole("button", { name: `Remove ${email}`, exact: true }).count();
-    assert.deepEqual(await page.locator(".manager-people-add").evaluateAll(buttons => buttons.map(each => each.getAttribute("aria-label"))), ["Add staff", "Add viewer"]);
+    assert.deepEqual(await page.locator(".manager-people-add").allTextContents(), ["Add staff", "Add viewer"]);
     assert.deepEqual([await remove("amit@example.test"), await remove("sapir@example.test"), await remove("vered@example.test"), await remove("me@example.test")], [0, 1, 1, 0]);
     const pending = page.locator(".manager-organization-pending-body > .manager-organization-person");
     assert.deepEqual(await pending.evaluateAll(rows => rows.map(row => [row.querySelector("strong").textContent, row.querySelectorAll("button").length])),

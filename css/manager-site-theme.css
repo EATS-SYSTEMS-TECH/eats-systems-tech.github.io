@@ -1,5 +1,5 @@
 /* The authenticated Manager workspace. All shared controls stay scoped. */
-@import url("./manager-systems.css?v=20261226views1");
+@import url("./manager-systems.css?v=20261226people1");
 @import url("./manager-overview.css?v=20261216city1");
 @font-face {
   font-family: Rubik;
@@ -172,14 +172,24 @@ body[data-product="manager"] #manager-root {
     border-radius: 0;
     flex-shrink: 0;
   }
-  .manager-nav .manager-help-navigation {
+  /* The organization's own part of the menu stands on a light grey panel. */
+  .manager-nav .manager-organization-area {
+    padding: 14px 10px;
+    border: 1px solid #e0e6ee;
+    border-radius: 16px;
+    background: #eff2f6;
+  }
+  .manager-nav .manager-personal-navigation:has(+ .manager-organization-area) { padding-bottom: 0; border: 0; }
+  .manager-nav :is(.manager-simulator-navigation,.manager-help-navigation) {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex-shrink: 0;
+  }
+  .manager-nav .manager-help-navigation {
     margin: 13px 0 0;
     padding: 18px 0 0;
     border-top: 1px solid var(--wm-line);
-    flex-shrink: 0;
   }
   :is(.manager-nav .manager-nav-title,.wm-tab-group) {
     display: block;
@@ -192,6 +202,7 @@ body[data-product="manager"] #manager-root {
     text-transform: none;
     letter-spacing: normal;
   }
+  .manager-nav .manager-nav-title { color: #46648f; font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
   .wm-tab-group:not(:first-child) { margin-block-start: 10px; }
   :is(.manager-nav,#manager-tabs) :is(button.manager-button,.wm-more,.wm-hide):not(.manager-organization-picker button) {
     margin: 0;
@@ -218,6 +229,7 @@ body[data-product="manager"] #manager-root {
     &:hover:not(:disabled) { color: #0757df; background: #f1f6ff; border: 0; }
     &:is([aria-selected=true],[aria-current=page]) { color: #075fea; background: var(--wm-soft); font-weight: 600; box-shadow: none; }
     :is(svg,img) { flex: 0 0 20px; width: 20px; height: 20px; }
+    .manager-organization-area > &:is([aria-current=page]) { background: #dbe8ff; }
     &:is(.wm-more,.wm-hide) { display: none; }
     &.wm-technical { font-size: 13px; padding-inline-start: 26px; min-height: 40px; }
   }
@@ -262,7 +274,7 @@ body[data-product="manager"] #manager-root {
       &:not(.wm-expanded) {
         .wm-selected-system { display: none; }
         .manager-personal-navigation { display: contents; }
-        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.manager-help-navigation,.wm-samples,.wm-hide,.wm-tab-group,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
+        :is(.manager-personal-navigation > :not(button),.manager-organization-area,.manager-simulator-navigation,.manager-help-navigation,.wm-hide,.wm-tab-group,button[data-tab]:not([data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"])) { display: none !important; }
         :is(button.manager-button,.wm-more):not(.wm-hide,.wm-samples) {
           position: relative;
           display: flex;
@@ -293,7 +305,7 @@ body[data-product="manager"] #manager-root {
         }
       }
       &.wm-expanded {
-        flex-direction: column;
+        flex-flow: column nowrap;
         border-radius: 22px 22px 0 0;
         box-shadow: 0 -12px 52px #10285130;
         padding: 12px 15px 22px;

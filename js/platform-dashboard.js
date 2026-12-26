@@ -531,9 +531,9 @@ function renderProducts(displayIdentity = identity, preview = false) {
 }
 
 const previewWorkspaceStyles = {
-  manager: ["/css/manager-dashboard.css?v=20261225drag2", "/css/manager-site-theme.css?v=20261225drag2", "/css/manager-organizations.css?v=20261225drag2", "/css/manager-dialogs.css?v=20261225drag2"],
-  host: ["/css/manager-dashboard.css?v=20261225drag2", "/css/host-dashboard.css?v=20261207a11y", "/css/host-manager-theme.css?v=20261119a11y1"],
-  pay: ["/css/manager-dashboard.css?v=20261225drag2", "/css/pay-dashboard.css?v=20261224pay1"],
+  manager: ["/css/manager-dashboard.css?v=20261226people1", "/css/manager-site-theme.css?v=20261226people1", "/css/manager-organizations.css?v=20261226people1", "/css/manager-dialogs.css?v=20261226people1"],
+  host: ["/css/manager-dashboard.css?v=20261226people1", "/css/host-dashboard.css?v=20261207a11y", "/css/host-manager-theme.css?v=20261226people1"],
+  pay: ["/css/manager-dashboard.css?v=20261226people1", "/css/pay-dashboard.css?v=20261224pay1"],
 };
 const previewMounts = { manager: mountManagerPreview, host: mountHostPreview, pay: mountPayPreview };
 

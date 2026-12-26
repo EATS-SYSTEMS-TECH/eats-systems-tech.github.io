@@ -13,6 +13,7 @@ import {
 
 // Invitations keep the legacy names the API accepted before the shared roles,
 // so admin and staff invitations work against either API version.
+const organizationRoleIcon = (role) => managerUiIcon({ owner: "founder", staff: "people" }[role] ?? role);
 const invitationRole = {
   admin: "organization-admin",
   staff: "organization-user",
@@ -408,7 +409,6 @@ export async function renderManagerOrganization({
     section.append(peopleHeader);
   }
   const metrics = node("div", undefined, "manager-organization-metrics");
-  const roleTiles = new Map();
   const metricRoles = { owners: "owner", administrators: "admin", staff: "staff", viewers: "viewer" };
   if (partitioned) metrics.classList.add("manager-people-metrics");
   if (partitioned) metrics.dataset.organizationSection = "people";
@@ -455,11 +455,8 @@ export async function renderManagerOrganization({
     if (partitioned) {
       tile.dataset.peopleRole = key;
       tile.prepend(managerUiIcon({ owners: "founder", administrators: "admin", staff: "people", viewers: "viewer" }[key]));
-      const cell = node("div", undefined, "manager-organization-metric-cell");
-      cell.append(tile);
-      roleTiles.set(metricRoles[key], cell);
-      metrics.append(cell);
-    } else metrics.append(tile);
+    }
+    metrics.append(tile);
   }
   section.append(metrics);
   const search = node("label", undefined, "manager-organization-search");
@@ -567,24 +564,27 @@ export async function renderManagerOrganization({
       heading = node("div", undefined, "manager-organization-people-head");
     column.dataset.organizationRole = role;
     const title = node("div", undefined, "manager-organization-people-title");
-    const roleIcon = node("span", undefined, "manager-people-role-icon");
-    roleIcon.append(managerUiIcon(role === "owner" ? "founder" : role === "staff" ? "people" : role));
-    title.append(roleIcon);
+    const peopleIcon = () => {
+      const icon = node("span", undefined, "manager-people-role-icon");
+      icon.append(organizationRoleIcon(role));
+      return icon;
+    };
+    title.append(peopleIcon());
     title.append(
       node("h3", label),
       node("span", String(count ?? 0), "manager-organization-people-count"),
     );
     heading.append(title);
     heading.append(node("p", roleDescriptions[role], "manager-people-role-description"));
+    // Every role has the same card: its icon, name, count and people.
+    const card = partitioned ? node("div", undefined, "manager-people-card-head") : null;
+    card?.append(peopleIcon(), node("h3", label), node("span", String(count ?? 0), "manager-organization-people-count"));
     if (grantable.includes(role)) {
       const addLabel = { admin: t("הוספת מנהל", "Add admin"), staff: t("הוספת צוות", "Add staff"), viewer: t("הוספת צופה", "Add viewer") }[role];
-      const addPerson = button(partitioned ? "" : addLabel, () => invite(role), "manager-people-add");
-      addPerson.prepend(managerUiIcon("add"));
-      if (partitioned) {
-        addPerson.setAttribute("aria-label", addLabel);
-        addPerson.title = addLabel;
-        roleTiles.get(role).append(addPerson);
-      } else heading.append(addPerson);
+      const addPerson = button("", () => invite(role), "manager-people-add");
+      addPerson.append(managerUiIcon("add"), node("span", addLabel));
+      addPerson.title = addLabel;
+      (card ?? heading).append(addPerson);
     }
     if (role === "owner") {
       const protectedRole = node("span", t("בעלות הארגון", "Organization ownership"), "manager-people-owner-locked");
@@ -595,7 +595,10 @@ export async function renderManagerOrganization({
       column.setAttribute("aria-label", label);
       if (ownRole === role) title.append(node("span", t("אתם", "You"), "manager-people-you"));
       roleList.append(heading);
+      column.append(card);
     } else column.append(heading);
+    const list = partitioned ? node("div", undefined, "manager-people-list") : column;
+    if (partitioned) column.append(list);
     const rows = members.filter(
       (m) => m.status === "active" && roleOf(m) === role && m.uid !== owner?.uid,
     );
@@ -603,9 +606,8 @@ export async function renderManagerOrganization({
       rows.unshift({ ...owner, isOwner: true });
     if (!rows.length) {
       const empty = node("div", undefined, "manager-people-role-empty");
-      empty.append(managerUiIcon(role === "staff" ? "people" : role), node("strong", t("עדיין אין אנשים בתפקיד הזה", "No people in this role yet")), node("p", grantable.includes(role) ? t("כשתזמינו אנשים והם יאשרו, הם יופיעו כאן.", "Invite someone to this role. They will appear here after accepting.") : t("אנשים שיצטרפו בתפקיד הזה יופיעו כאן.", "People who join in this role will appear here.")));
-      if (partitioned) empty.prepend(node("span", label, "manager-empty-role"));
-      column.append(empty);
+      empty.append(organizationRoleIcon(role), node("strong", t("עדיין אין אנשים בתפקיד הזה", "No people in this role yet")), node("p", grantable.includes(role) ? t("כשתזמינו אנשים והם יאשרו, הם יופיעו כאן.", "Invite someone to this role. They will appear here after accepting.") : t("אנשים שיצטרפו בתפקיד הזה יופיעו כאן.", "People who join in this role will appear here.")));
+      list.append(empty);
     }
     for (const person of rows) {
       const row = node("div", undefined, "manager-organization-person"),
@@ -625,8 +627,9 @@ export async function renderManagerOrganization({
       if (partitioned && displayName) text.append(node("bdi", displayName, "manager-member-name"));
       const email = node("strong", person.email);
       email.dir = "ltr";
-      text.append(
-        email,
+      text.append(email);
+      // In the role cards the card itself names the role.
+      if (!partitioned) text.append(
         node(
           "small",
           person.isOwner
@@ -667,7 +670,7 @@ export async function renderManagerOrganization({
         remove.setAttribute("aria-label", t("הסרת {email}", "Remove {email}").replace("{email}", () => person.email));
         row.append(remove);
       }
-      column.append(row);
+      list.append(row);
     }
     const noMatches = node(
       "p",
@@ -675,15 +678,12 @@ export async function renderManagerOrganization({
       "manager-muted manager-organization-search-empty",
     );
     noMatches.hidden = true;
-    if (partitioned) noMatches.prepend(node("strong", label + " · "));
-    column.append(noMatches);
+    list.append(noMatches);
     people.append(column);
   }
   if (partitioned) {
-    const labels = node("div", undefined, "manager-organization-directory-head");
-    labels.append(node("span", t("כתובת אימייל", "Email address")), node("span", t("תפקיד בארגון", "Organization role")));
     const directory = node("div", undefined, "manager-organization-directory");
-    directory.append(labels, people);
+    directory.append(people);
     peopleBody.append(directory);
   } else peopleBody.append(people);
   searchInput.addEventListener("input", () => {
@@ -797,6 +797,13 @@ export async function renderManagerOrganization({
     });
     if (partitioned) {
       roleMatrix.dataset.organizationSection = "people";
+      // The table names each role with the icon of its card.
+      roleMatrix.querySelectorAll(".role-guide-matrix__role > :first-child").forEach((badge, index) => {
+        badge.replaceChildren(organizationRoleIcon(["owner", "admin", "staff", "viewer"][index]));
+      });
+      // Phones lay the rows out as a grid, so the table roles are named here.
+      for (const [selector, role] of [["table", "table"], ["thead, tbody", "rowgroup"], ["tr", "row"], ["thead th", "columnheader"], ["tbody th", "rowheader"], ["td", "cell"]])
+        roleMatrix.querySelectorAll(selector).forEach((part) => part.setAttribute("role", role));
       section.append(roleMatrix);
     } else peopleBody.append(roleMatrix);
   }

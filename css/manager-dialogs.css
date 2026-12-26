@@ -294,7 +294,6 @@ body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog {
   .manager-setup-steps { flex: 1 0 auto; margin: 0; display: grid; }
   .manager-setup-steps[hidden], .manager-setup-completion[hidden] { display: none; }
   .manager-setup-steps > li.manager-setup-step-illustrated { min-height: 0; animation: manager-guide-step .28s ease-out; }
-  .manager-setup-step-icon { width: 52px; height: 52px; margin-bottom: 14px; }
   .manager-setup-step-copy .manager-setup-update { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #eef5ff; color: #1d519b; font-size: 14px; line-height: 1.65; }
   .manager-setup-step-copy .manager-setup-update strong { font-size: inherit; color: inherit; }
   .manager-setup-screenshot-zoom { font-size: 12px; }
@@ -359,7 +358,7 @@ body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog {
     .manager-setup-marker-label { font-size: 10px; line-height: 1.3; }
     .manager-setup-controls { flex-wrap: nowrap; }
     .manager-setup-steps > li.manager-setup-step-illustrated { padding: 4px 0; gap: 14px; }
-    .manager-setup-step-icon { display: none; }
+    .manager-setup-step-copy .manager-guide-art { float: inline-start; width: 72px; margin: 0; margin-inline-end: 12px; }
     .manager-setup-controls { margin-inline: -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom,0px)); }
     .manager-setup-controls button { padding: 10px 14px; }
   }

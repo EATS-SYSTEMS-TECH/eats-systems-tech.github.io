@@ -1522,16 +1522,14 @@ body[data-product] .manager-organization-workspace>.manager-organization-pending
   .manager-platform-entry>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 }
 
-/* Organization introduction uses the same restrained line-icon language as Manager. */
+/* Organization introduction uses the same drawings as the Manager guides. */
 .manager-organization-guide .manager-organization-benefits { gap:16px;margin-block:20px }
 .manager-organization-guide .manager-organization-benefits li { position:relative;padding:22px;border-radius:18px;border-color:#e8e4df;background:linear-gradient(145deg,#fff9f3,#fff 60%);box-shadow:0 4px 18px #182d4804 }
-.manager-organization-benefit-icon { display:grid;place-items:center;width:52px;height:52px;margin-block-end:18px;border:1px solid #f1d6c3;border-radius:16px;color:#a13c12;background:#fff0e3;box-sizing:border-box }
-.manager-organization-benefit-icon svg { display:block;flex-shrink:0 }
 .manager-organization-guide .manager-organization-benefits strong { font-size:15px;line-height:1.65 }
 .manager-organization-guide .manager-organization-benefits p { margin-block-start:10px }
 @media(max-width:700px) {
- .manager-organization-guide .manager-organization-benefits li { display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;padding:18px }
- .manager-organization-benefit-icon { width:48px;height:48px;grid-row:1/3;margin:0;border-radius:14px }
+ .manager-organization-guide .manager-organization-benefits li { display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;padding:18px }
+ .manager-organization-benefits .manager-guide-art { width:76px;grid-row:1/3;margin:0 }
  .manager-organization-guide .manager-organization-benefits strong { align-self:center }
  .manager-organization-guide .manager-organization-benefits p { grid-column:2;margin:2px 0 0 }
 }
@@ -1636,8 +1634,7 @@ body[data-product] .manager-organization-workspace>.manager-organization-pending
 .manager-setup-guide .manager-setup-steps > li { position:relative; display:flex; flex-direction:column; align-items:flex-start; min-height:260px; padding:28px; border:1px solid #ecdccd; border-radius:18px; background:linear-gradient(145deg,#fff8f0,#fff 65%); box-sizing:border-box; }
 .manager-setup-guide .manager-setup-steps > li[hidden] { display:none; }
 .manager-setup-guide .manager-setup-steps > li::before { content:attr(data-step); position:absolute; inset-inline-end:22px; top:22px; width:30px; height:30px; font-size:12px; background:#fff; border:1px solid #f0ded0; }
-.manager-setup-step-icon { display:grid; place-items:center; width:60px; height:60px; border:1px solid #f0d3bb; border-radius:18px; background:#ffeddb; color:#a13c12; margin-bottom:20px; }
-.manager-setup-step-icon svg { width:30px; height:30px; }
+.manager-guide-art { display:block; width:112px; height:auto; margin:0 0 14px; }
 .manager-setup-guide .manager-setup-steps strong { font-size:18px; }
 .manager-setup-guide .manager-setup-steps p { margin:10px 0 0; max-width:70ch; font-size:14px; line-height:1.9; }
 .manager-setup-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; }

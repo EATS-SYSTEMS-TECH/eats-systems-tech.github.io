@@ -3,7 +3,7 @@ import { managerUiIcon } from "./manager-ui-icons.js";
 import { createManagerDialog } from "./manager-dialog.js";
 import { managerConfetti } from "./manager-confetti.js";
 import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
-import { managerGuideImageContent } from "./manager-guide-image.js";
+import { managerGuideArt, managerGuideImageContent } from "./manager-guide-image.js";
 const node = (tag, text, className) => {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
@@ -87,9 +87,8 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     const stepIndex = steps.children.length;
     step.dataset.step = String(stepIndex + 1);
     const copy = node("div", undefined, "manager-setup-step-copy");
-    const icon = node("span", undefined, "manager-setup-step-icon");
-    icon.append(managerUiIcon(["account", "organizations", "app", "systems", "export", "refresh"][stepIndex]));
-    copy.append(icon, node("strong", title), node("p", description));
+    const art = managerGuideArt(["profile", "business", "choose", "system", "export", "website"][stepIndex]);
+    copy.append(art, node("strong", title), node("p", description));
     step.append(copy);
     step.classList.add("manager-setup-step-illustrated");
     const gallery = node("div", undefined, "manager-setup-screenshots");

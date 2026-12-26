@@ -183,37 +183,27 @@ body[data-product="manager"] #manager-root {
   }
   .manager-people-metrics {
     display: grid;
+    grid-auto-rows: 1fr;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     padding: 0;
     margin: 0;
   }
-  .manager-organization-metric-cell {
-    display: flex;
-    align-items: center;
-    padding: 0;
-    min-height: 0;
-    gap: 0;
-    border: 1px solid var(--wm-line);
-    border-radius: 17px;
-    background: #fff;
-    min-width: 0;
-  }
-  .manager-people-metrics .manager-organization-metric-cell button.manager-button.manager-organization-metric {
+  .manager-people-metrics button.manager-button.manager-organization-metric {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
-    padding: 14px;
+    gap: 12px;
+    padding: 16px;
     min-width: 0;
-    min-height: 74px;
+    min-height: 76px;
     width: 100%;
     box-shadow: none;
-    background: transparent;
+    background: #fff;
     color: var(--wm-ink);
     text-align: start;
     white-space: normal;
-    border: 0;
+    border: 1px solid var(--wm-line);
     border-radius: 17px;
   }
   .manager-people-metrics button.manager-organization-metric:hover { background: #f3f8ff; }
@@ -247,22 +237,10 @@ body[data-product="manager"] #manager-root {
     font-size: 23px;
     line-height: 1.2;
   }
-  .manager-people-metrics .manager-organization-metric-cell button.manager-button.manager-people-add {
-    width: 34px;
-    min-height: 34px;
-    margin-inline-end: 8px;
-    flex: none;
-    padding: 5px;
-    color: var(--wm-blue);
-    background: transparent;
-    border: 1px solid var(--wm-line);
-    box-shadow: none;
-  }
-  .manager-organization-metric-cell button.manager-people-add:hover { background: #eef5ff; color: #104da6; }
-  .manager-organization-people-body { display: grid; gap: 12px; padding: 0; }
+  .manager-organization-people-body { display: grid; gap: 16px; padding: 0; }
   .manager-organization-people-panel .manager-organization-search {
     display: block;
-    width: min(100%, 370px);
+    width: 100%;
     margin: 0;
     padding: 0;
     border: none;
@@ -270,13 +248,14 @@ body[data-product="manager"] #manager-root {
   }
   .manager-organization-search .manager-people-search-field input {
     background: #fff;
-    min-height: 42px;
-    padding-inline-start: 42px;
+    min-height: 48px;
+    padding-inline-start: 46px;
+    border-radius: 14px;
     border: 1px solid var(--wm-line);
     font-size: 14px;
   }
   .manager-organization-search-status:empty { display: none; }
-  .manager-organization-directory,
+  .manager-organization-directory .manager-organization-person-column,
   .manager-organization-pending,
   .manager-settings-grid > section {
     min-width: 0;
@@ -285,141 +264,177 @@ body[data-product="manager"] #manager-root {
     background: #fff;
     box-shadow: none;
   }
-  .manager-organization-directory { overflow: clip; }
-  .manager-organization-directory-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    padding: 13px 22px;
-    padding-inline-start: 68px;
-    padding-inline-end: 76px;
-    gap: 14px;
-    color: var(--wm-muted);
-    font-size: 14px;
-    font-weight: 600;
-    background: #f6f9fe;
-  }
+  /* One card per role, two in a row: the same head, rows and empty row in each. */
   .manager-organization-directory .manager-organization-people {
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 16px;
     padding: 0;
     margin: 0;
   }
   .manager-organization-directory .manager-organization-person-column {
-    display: block;
+    display: grid;
+    /* Neighbouring heads share one height, also when a name takes two lines. */
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding: 0;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
+    overflow: hidden;
   }
-  .manager-organization-directory .manager-organization-person-column:focus-visible { outline-offset: -3px; }
-  .manager-organization-directory .manager-organization-person {
+  .manager-people-card-head,
+  .manager-organization-pending > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 70px;
+    box-sizing: border-box;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--wm-line);
+    background: #f8fbff;
+  }
+  .manager-people-card-head h3 { min-width: 0; margin: 0; color: var(--wm-ink); font-size: 16px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .manager-people-card-head .manager-people-role-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    background: #e7f0ff;
+    color: var(--wm-blue);
+  }
+  .manager-people-card-head .manager-people-role-icon svg { width: 21px; height: 21px; }
+  .manager-people-card-head button.manager-button.manager-people-add:not(.manager-nav button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    width: auto;
+    min-height: 38px;
+    margin-inline-start: auto;
+    white-space: nowrap;
+    padding: 6px 13px;
+    border: 1px solid #cfe0f8;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--wm-blue);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .manager-people-card-head button.manager-button.manager-people-add:not(.manager-nav button):hover { border-color: var(--wm-blue); background: #eef5ff; }
+  .manager-people-card-head .manager-people-add svg { width: 17px; height: 17px; }
+  .manager-people-list { max-height: 402px; overflow-y: auto; }
+  .manager-organization-directory .manager-organization-person,
+  .manager-organization-directory .manager-people-role-empty {
     display: grid;
     align-items: center;
-    grid-template-columns: 34px minmax(0, 1fr) 42px;
-    gap: 12px;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 2px 12px;
     margin: 0;
-    padding: 9px 22px;
-    min-height: 58px;
+    padding: 11px 18px;
+    min-height: 67px;
     box-sizing: border-box;
     border: 0;
-    border-top: 1px solid var(--wm-line);
     border-radius: 0;
     background: #fff;
+    text-align: start;
   }
-  .manager-organization-directory .manager-organization-person[hidden] { display: none; }
+  .manager-organization-directory .manager-organization-person + .manager-organization-person { border-top: 1px solid var(--wm-line); }
+  .manager-organization-directory :is(.manager-organization-person, .manager-people-role-empty)[hidden] { display: none; }
   .manager-organization-directory .manager-organization-person:hover { background: #f9fbff; }
   .manager-organization-directory .manager-member-details {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    column-gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 2px 10px;
     min-width: 0;
     line-height: 1.5;
     font-size: 14px;
     overflow-wrap: anywhere;
   }
-  .manager-member-details strong {
-    grid-column: 1;
-    justify-self: start;
-    color: var(--wm-ink);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .manager-member-details small {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    color: var(--wm-ink);
-    font-size: 14px;
-  }
-  .manager-member-details .manager-people-you { grid-column: 2; justify-self: start; padding-block: 1px; }
-  .manager-member-details .manager-member-name { font-weight: 700; }
-  .manager-organization-directory .manager-organization-person-avatar {
+  .manager-member-details strong { min-width: 0; color: var(--wm-ink); font-size: 14px; font-weight: 500; }
+  .manager-member-details .manager-member-name { flex: 0 0 100%; font-weight: 700; }
+  .manager-member-details .manager-people-you { padding-block: 1px; }
+  .manager-organization-directory .manager-organization-person-avatar,
+  .manager-organization-directory .manager-people-role-empty > svg {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
     border-radius: 50%;
     background: #e3eeff;
     color: #145bc8;
     font-weight: 650;
   }
-  .manager-organization-directory .manager-organization-person button.manager-organization-remove {
+  .manager-organization-directory button.manager-button.manager-organization-remove:not(.manager-nav button) {
     min-width: 38px;
     min-height: 38px;
     width: 38px;
-    padding: 8px;
+    padding: 0;
+    display: grid;
+    place-items: center;
     box-shadow: none;
   }
-  .manager-organization-directory .manager-people-role-empty,
+  .manager-organization-directory .manager-people-role-empty > svg {
+    grid-row: 1 / 3;
+    padding: 9px;
+    border: 1.5px dashed #b9cdea;
+    background: transparent;
+    color: #7f97b8;
+  }
+  .manager-organization-directory .manager-people-role-empty strong { grid-column: 2 / -1; align-self: end; justify-self: start; color: var(--wm-ink); font-size: 14px; font-weight: 600; text-align: start; }
+  .manager-organization-directory .manager-people-role-empty p { grid-column: 2 / -1; align-self: start; justify-self: start; max-width: none; margin: 0; color: var(--wm-muted); font-size: 13px; line-height: 1.5; text-align: start; }
   .manager-organization-directory .manager-organization-search-empty {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    text-align: start;
-    min-height: 0;
-    padding: 14px 22px;
+    min-height: 67px;
+    box-sizing: border-box;
     margin: 0;
-    gap: 9px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
     color: var(--wm-muted);
     font-size: 14px;
-    background: #fff;
-    border: 0;
-    border-top: 1px solid var(--wm-line);
-    border-radius: 0;
+    text-align: start;
   }
-  .manager-people-role-empty[hidden],
   .manager-organization-directory .manager-organization-search-empty[hidden] { display: none; }
-  .manager-organization-directory .manager-people-role-empty > svg { width: 16px; height: 16px; padding: 8px; }
-  .manager-organization-directory .manager-people-role-empty p { max-width: none; font-size: 13px; }
-  .manager-organization-directory .manager-empty-role { color: var(--wm-ink); font-weight: 600; }
   .manager-organization-workspace .manager-organization-pending {
     margin: 0;
     padding: 0;
     border-color: var(--wm-line);
     background: #fff;
   }
-  .manager-organization-pending summary {
-    padding: 15px 22px;
-    font-size: 15px;
-    color: var(--wm-ink);
+  .manager-organization-workspace details.manager-organization-pending { border-radius: 17px; overflow: hidden; }
+  .manager-organization-workspace .manager-organization-pending > summary { padding: 12px 18px; color: var(--wm-ink); font-size: 16px; font-weight: 700; }
+  .manager-organization-workspace details.manager-organization-pending > summary::before {
+    box-sizing: border-box;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: #e7f0ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23146BFF' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m4 7 8 6 8-6'/%3E%3C/svg%3E") center / 21px no-repeat;
   }
-  .manager-organization-pending .manager-organization-pending-body { padding: 0; }
+  .manager-organization-workspace .manager-organization-pending > .manager-organization-pending-body { margin: 0; padding: 0; }
   .manager-organization-pending .manager-organization-person {
     display: grid;
     grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px;
-    padding: 12px 22px;
+    padding: 11px 18px;
     border: 0;
-    border-top: 1px solid var(--wm-line);
     margin: 0;
     background: none;
     border-radius: 0;
   }
+  .manager-organization-pending .manager-organization-person + .manager-organization-person { border-top: 1px solid var(--wm-line); }
   .manager-organization-pending .manager-organization-person > strong { justify-self: start; }
   .manager-organization-pending .manager-organization-person > span { overflow-wrap: anywhere; font-size: 14px; }
   .manager-settings-grid {
@@ -552,6 +567,27 @@ body[data-product="manager"] #manager-root {
   .manager-settings-access-card .role-guide-card__summary { color: var(--wm-muted); }
   .manager-settings-access-card .role-guide-card__details > summary { color: #1156b5; }
   .manager-organization-workspace .role-guide-matrix-card { margin-top: 0; }
+  /* The four role columns are equal, and each carries the icon of its card. */
+  .manager-organization-workspace .role-guide-matrix table { table-layout: fixed; }
+  .manager-organization-workspace .role-guide-matrix thead th:first-child { width: 36%; min-width: 0; padding-inline-start: 22px; }
+  .manager-organization-workspace .role-guide-matrix tbody th { min-width: 0; padding-inline-start: 22px; font-size: 14px; }
+  .manager-organization-workspace .role-guide-matrix td { width: auto; }
+  .manager-organization-workspace .role-guide-matrix thead th { color: var(--wm-ink); font-size: 14px; line-height: 1.35; }
+  .manager-organization-workspace .role-guide-matrix thead th[data-current="true"] { background: var(--rg-soft); }
+  .manager-organization-workspace .role-guide-matrix thead th:not(:first-child) { vertical-align: top; }
+  .manager-organization-workspace .role-guide-matrix__role { max-width: 100%; gap: 8px; text-transform: none; }
+  .manager-organization-workspace .role-guide-matrix__role > :last-child { max-width: 100%; overflow-wrap: anywhere; }
+  .manager-organization-workspace .role-guide-matrix__role > :first-child {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: #e7f0ff;
+    color: var(--wm-blue);
+  }
+  .manager-organization-workspace .role-guide-matrix__role svg { width: 21px; height: 21px; }
 
   details:is(.manager-setup-guide, .manager-examples) {
     margin-block: 0 14px;
@@ -609,13 +645,6 @@ body[data-product="manager"] #manager-root {
     border-radius: 16px;
     background: #f8fbff;
     color: var(--wm-ink);
-  }
-  .manager-organization-benefit-icon,
-  .manager-setup-step-icon {
-    color: var(--wm-blue);
-    background: #e9f2ff;
-    border: none;
-    border-radius: 13px;
   }
   .manager-setup-guide .manager-setup-steps > li.manager-setup-step-illustrated {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -733,24 +762,27 @@ body[data-product="manager"] #manager-root {
     .manager-org-actions button.manager-button { padding: 9px 12px; font-size: 13px; }
     .manager-org-identity .manager-org-name h4 { font-size: 19px; }
     .manager-people-metrics { gap: 8px; }
-    .manager-people-metrics .manager-organization-metric-cell button.manager-button.manager-organization-metric {
+    .manager-people-metrics button.manager-button.manager-organization-metric {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 5px;
-      padding: 10px;
+      gap: 6px;
+      padding: 12px;
     }
     .manager-people-metrics .manager-organization-metric > svg { grid-row: 1; width: 31px; height: 31px; padding: 6px; }
-    .manager-people-metrics .manager-organization-metric span { grid-area: 2 / 1 / 3 / -1; font-size: 13px; }
-    .manager-people-metrics .manager-organization-metric strong { grid-area: 1 / 2; font-size: 19px; }
-    .manager-organization-directory-head { display: none; }
-    .manager-organization-directory .manager-organization-person {
-      padding: 10px 12px;
-      grid-template-columns: 32px minmax(0, 1fr) 38px;
-      gap: 9px;
-    }
-    .manager-organization-directory .manager-member-details { display: flex; flex-wrap: wrap; gap: 2px 8px; }
-    .manager-member-details strong { flex: 0 0 100%; min-width: 0; }
-    .manager-member-details small { color: var(--wm-muted); font-size: 13px; }
+    .manager-people-metrics .manager-organization-metric span { grid-area: 2 / 1 / 3 / -1; justify-self: start; font-size: 13px; text-align: start; }
+    .manager-people-metrics .manager-organization-metric strong { grid-area: 1 / 2; justify-self: end; font-size: 19px; }
+    /* The page's own two buttons share one row in equal halves. */
+    .manager-organization-workspace .manager-people-page-heading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; }
+    .manager-organization-workspace .manager-people-page-heading > :not(button) { grid-column: 1 / -1; }
+    .manager-organization-workspace .manager-people-page-heading > button.manager-button { width: 100%; margin: 0; white-space: normal; }
+    .manager-organization-workspace .manager-people-page-heading > button:only-of-type { grid-column: 1 / -1; }
+    .manager-organization-directory .manager-organization-people { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .manager-people-list { max-height: none; }
+    /* Phones show the plus alone; its name stays for screen readers. */
+    .manager-people-card-head button.manager-button.manager-people-add:not(.manager-nav button) { justify-content: center; width: 44px; padding: 0; }
+    .manager-people-card-head .manager-people-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .manager-people-card-head, .manager-organization-pending > summary { padding-inline: 14px; }
+    .manager-organization-directory :is(.manager-organization-person, .manager-people-role-empty) { padding-inline: 14px; }
     .manager-organization-pending .manager-organization-person {
       grid-template-columns: auto minmax(0, 1fr);
       gap: 8px;
@@ -759,18 +791,27 @@ body[data-product="manager"] #manager-root {
     .manager-organization-pending .manager-organization-person > :is(span,button) { grid-column: 2; justify-self: start; }
     .manager-settings-grid > section { padding: 16px; }
     .manager-settings-brand-card .manager-organization-branding-body { padding: 12px; }
-    .manager-organization-workspace .role-guide-matrix table { table-layout: fixed; }
+    /* Each permission takes a full line, with the four roles in equal quarters under it. */
+    .manager-organization-workspace .role-guide-matrix table,
+    .manager-organization-workspace .role-guide-matrix :is(thead, tbody, caption) { display: block; }
+    .manager-organization-workspace .role-guide-matrix tr {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--wm-line);
+    }
     .manager-organization-workspace .role-guide-matrix :is(th, td) {
+      width: auto;
       min-width: 0;
-      padding: 10px 3px;
-      overflow-wrap: anywhere;
+      padding: 8px 3px 12px;
+      border: 0;
       letter-spacing: 0;
+      overflow-wrap: anywhere;
     }
-    .manager-organization-workspace .role-guide-matrix th:first-child {
-      width: 38%;
-      padding-inline-start: 8px;
-    }
-    .manager-organization-workspace .role-guide-matrix__permission svg { display: none; }
+    .manager-organization-workspace .role-guide-matrix thead th:first-child { display: none; }
+    .manager-organization-workspace .role-guide-matrix thead th { padding-block: 12px; font-size: 12px; }
+    .manager-organization-workspace .role-guide-matrix tbody th { grid-column: 1 / -1; padding: 12px 14px 2px; }
+    .manager-organization-workspace .role-guide-matrix td { display: grid; place-items: center; min-height: 49px; box-sizing: border-box; }
+    .manager-organization-workspace .role-guide-matrix td[data-current="true"] { background: none; }
     .manager-setup-screenshots { padding: 12px; gap: 10px; }
     .manager-setup-wizard .manager-setup-marker-label { overflow-wrap: anywhere; }
     .manager-setup-wizard .manager-setup-controls { flex-wrap: wrap; }

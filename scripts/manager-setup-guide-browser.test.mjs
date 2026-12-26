@@ -160,7 +160,7 @@ test("how to assign a system to an organization opens in a dialog with four step
         for (let step = 1; step <= 4; step++) {
           assert.equal(await guide.locator("ol > li:visible").count(), 1);
           titles.push(await guide.locator("ol > li:visible .manager-setup-step-copy > strong").innerText());
-          await page.waitForFunction(() => [...document.querySelectorAll(".manager-assignment-guide ol > li img")].filter((image) => image.getClientRects().length).every((image) => image.complete && image.naturalWidth === 1280));
+          await page.waitForFunction(() => [...document.querySelectorAll(".manager-assignment-guide ol > li img:not(.manager-guide-art)")].filter((image) => image.getClientRects().length).every((image) => image.complete && image.naturalWidth === 1280));
           assert.equal(await dialog.evaluate((box) => document.documentElement.scrollWidth <= innerWidth && box.scrollWidth <= box.clientWidth), true, `step ${step} fits`);
           await next.click();
         }
@@ -233,7 +233,7 @@ test("My organizations explains purpose and team permissions directly below Exam
         await guide.locator("summary").focus();
         await page.keyboard.press("Enter");
         assert.equal(await guide.locator("ul > li:visible").count(), 3);
-        assert.equal(await guide.locator("li .manager-organization-benefit-icon svg[aria-hidden=true]").count(), 3);
+        assert.equal(await guide.locator("li img.manager-guide-art[alt='']").count(), 3);
         assert.match(
           await guide.innerText(),
           language === "he" ? /מהחשבון שלו/ : /their own account/,
@@ -241,8 +241,8 @@ test("My organizations explains purpose and team permissions directly below Exam
         assert.match(
           await guide.innerText(),
           language === "he"
-            ? /ללא ניהול אנשי הארגון/
-            : /without managing organization members/,
+            ? /צופים רואים בלי לשנות דבר/
+            : /viewers look without changing anything/,
         );
         assert.equal(await guide.getByRole("button").count(), 0);
         assert.equal(
