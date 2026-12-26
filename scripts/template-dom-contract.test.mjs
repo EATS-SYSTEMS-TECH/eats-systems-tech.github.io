@@ -1,26 +1,33 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { load } from 'cheerio';
+import { record, reference, versions } from './lib/presentation-reference.mjs';
 
-// Compare the entire actual parser tree. Only comments/indentation and
-// attribute serialization are irrelevant; all text, values and order remain.
-export function templateModelHash(html) {
-  const $ = load(html);
-  const visit = node => {
-    if (node.type === 'comment' || (node.type === 'text' && /^\s*$/.test(node.data))) return null;
-    if (node.type === 'text') return ['text', node.data];
-    return [node.type, node.name ?? null,
-      Object.entries(node.attribs ?? {}).sort(([left], [right]) => left.localeCompare(right)),
-      (node.children ?? []).map(visit).filter(Boolean)];
+// The complete parsed template, one line for each node: elements with all their
+// attributes, and every text. Comments, indentation and the order of attributes
+// do not matter. Neither does the ?v= that makes browsers fetch a changed file
+// again; the file it belongs to does.
+function model(html) {
+  const lines = [];
+  const visit = (node, depth) => {
+    const line = text => lines.push(`${'  '.repeat(depth)}${text}`);
+    if (node.type === 'comment' || node.type === 'text' && !node.data.trim()) return;
+    if (node.type === 'text') line(JSON.stringify(node.data));
+    else if (node.name) {
+      const attributes = Object.entries(node.attribs ?? {}).sort(([left], [right]) => left.localeCompare(right))
+        .map(([name, value]) => ` ${name}=${JSON.stringify(/^(?:href|src)$/.test(name) ? value.replace(/\?v=[\w-]+$/, '') : value)}`);
+      line(`<${node.name}${attributes.join('')}>`);
+    }
+    for (const child of node.children ?? []) visit(child, depth + 1);
   };
-  return createHash('sha256').update(JSON.stringify(visit($.root()[0]))).digest('hex');
+  visit(load(html).root()[0], 0);
+  return lines;
 }
 
-const baseline = JSON.parse(readFileSync(new URL('./template-dom-contract.json', import.meta.url), 'utf8'));
-for (const [filename, expected] of Object.entries(baseline.files)) {
-  test(`complete template parser model is unchanged: ${filename}`, () => {
-    assert.equal(templateModelHash(readFileSync(new URL('../' + filename, import.meta.url), 'utf8')), expected);
+const { files } = await record('template-dom-contract.json');
+for (const filename of Object.keys(files)) {
+  test(`complete template structure is as it was at the reference: ${filename}`, async () => {
+    const { then, now } = await versions(filename);
+    assert.deepEqual(model(now), model(then), `${filename} changed since ${reference.revision.slice(0, 10)} (${reference.recorded})`);
   });
 }

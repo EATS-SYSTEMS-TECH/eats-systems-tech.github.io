@@ -1,40 +1,43 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
-// The reconstruction contracts are historical evidence. Keep all original
-// rows and their order, including every breakpoint, interaction and locale.
-// The December measurements were taken independently on the published site
-// sources, before the skip-link and map changes. No test writes expectations.
-const release = JSON.parse(await readFile(new URL('../fixtures/presentation-20261222.json', import.meta.url), 'utf8'));
-const digest = text => createHash('sha256').update(text.replace(/\r\n/g, '\n')).digest('hex');
-const key = row => [row.skin, row.width, row.locale ?? row.direction, row.state].filter(Boolean).join('/');
+// The reference is a commit, not a fingerprint: its files come from Git and are
+// shown in the same browser as today's. A new Chrome version changes both
+// alike, so only a change of the site itself is reported.
+//
+// After a change made on purpose, add a new dated file beside this one with the
+// commit that made it and the reason, and name that file here. No test writes a
+// reference.
+export const reference = JSON.parse(await readFile(new URL('../fixtures/presentation-20261226.json', import.meta.url), 'utf8'));
 
-export async function presentationReference(name) {
-  const shared = name === 'shared-site';
-  const file = shared ? 'shared-site-style-contract' : 'niche-presentation-contract';
-  const legacy = await readFile(new URL(`../fixtures/${file}.json`, import.meta.url), 'utf8');
-  assert.equal(digest(legacy), shared
-    ? '9e58a8d3557acc13b0c7d7a9af6e8623724bd2f8d5e1929fcc70bddd2d2a5810'
-    : 'f09934f308a2fed721a8207d173c051efa110ee3c3572d3437de161cc65fee25',
-  'The original rendering evidence must remain unchanged');
-  const frozen = JSON.parse(legacy);
-  const measurement = await readFile(new URL(`../${name}-style-measurement.mjs`, import.meta.url), 'utf8');
-  assert.equal(digest(measurement), release[name].measurementSha256, 'Unexpected change to browser probes');
-  const facts = release[name].facts;
-  assert.deepEqual(Object.keys(facts), frozen.cases.map(key));
-  return { frozen, compare(rows) {
-    const observed = new Map(rows.map(row => [key(row), row]));
-    assert.equal(rows.length, frozen.cases.length);
-    assert.equal(observed.size, rows.length, 'Duplicated rendering case');
-    const differences = [];
-    for (const original of frozen.cases) {
-      const id = key(original);
-      const row = observed.get(id);
-      assert.ok(row, `Unmeasured rendering case: ${id}`);
-      const actual = shared ? [row.elements, row.serializedBytes, row.sha256] : [row.elements, row.sha256];
-      if (JSON.stringify(actual) !== JSON.stringify(facts[id])) differences.push(id);
-    }
-    assert.deepEqual(differences, [], `${differences.length} changed cases against ${release.revision} (${release.browser}): ${differences.slice(0, 8).join(', ')}`);
-  }};
+const root = new URL('../../', import.meta.url);
+const plain = source => source.replace(/\r\n/g, '\n');
+
+export async function versions(path) {
+  const now = plain(await readFile(new URL(path, root), 'utf8'));
+  try {
+    const then = plain(execFileSync('git', ['show', `${reference.revision}:${path}`],
+      { cwd: fileURLToPath(root), encoding: 'utf8', maxBuffer: 2 ** 26, stdio: ['ignore', 'pipe', 'ignore'] }));
+    return { path, then, now };
+  } catch {
+    throw new Error(`Git does not hold ${path} of ${reference.revision}: this check needs the complete history`);
+  }
+}
+
+// Earlier records are evidence and stay as they are: October 2026 for the
+// independent replacement of earlier developers' code, 22 December for the
+// release that followed it.
+const records = {
+  'fixtures/shared-site-style-contract.json': '9e58a8d3557acc13b0c7d7a9af6e8623724bd2f8d5e1929fcc70bddd2d2a5810',
+  'fixtures/niche-presentation-contract.json': 'f09934f308a2fed721a8207d173c051efa110ee3c3572d3437de161cc65fee25',
+  'fixtures/presentation-20261222.json': 'bb5867881a7acdf8bd16355f052fc73d0cab96a919a7b5452a30c1a7e7a3d4cc',
+  'template-dom-contract.json': '1cf827e63ecb00587efadf05e25e55b237b13d2141a9a7e4271724c8336e178a',
+};
+export async function record(name) {
+  const source = plain(await readFile(new URL(`scripts/${name}`, root), 'utf8'));
+  assert.equal(createHash('sha256').update(source).digest('hex'), records[name], `${name} is evidence and must stay unchanged`);
+  return JSON.parse(source);
 }

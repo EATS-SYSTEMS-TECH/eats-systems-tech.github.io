@@ -1,12 +1,10 @@
 import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { load } from "cheerio";
-import { chromium } from "playwright-core";
 
-// Read the actual public shell; populate its optional slots with independent
-// role examples. No former style declarations are retained in this fixture.
-const files = ["../templates/niche.template.html", "../css/styles.css", "../css/accessibility.css", "../css/faq.css"];
-const [template, main, accessibility, faq] = await Promise.all(files.map(p => readFile(new URL(p, import.meta.url), "utf8")));
+// The use-case pages as visitors see them: the public shell, its optional
+// slots filled with independent examples of every role, in all the sizes,
+// directions and states of the original contract.
+const template = await readFile(new URL("../templates/niche.template.html", import.meta.url), "utf8");
 function fixture() {
   const $ = load(template);
   $("script,link,style").remove();
@@ -21,44 +19,26 @@ function fixture() {
   return $.html();
 }
 
-// Fingerprints contain browser facts, not CSS source. Transitions are disabled
-// only for measurements; pointer admission and motion choices remain sampled.
-export async function measureNicheSheet(sheet, onCase = () => {}, scope = {}) {
-  const browser = await chromium.launch({channel:"chrome",headless:true});
-  const rows=[];
-  const states=['default','scaled','contrast','reduced','primary-hover','ghost-hover','pager-hover','card-hover','focus','print','forced','bn','ja','ar'];
-  try {
-    const page=await browser.newPage();
-    await page.route('**/*', route=>route.abort());
-    for(const width of scope.widths??[320,620,621,768,769,960,961,1024,1025,1440]) for(const direction of scope.directions??['ltr','rtl']) for(const state of scope.states??states) {
-      await page.setViewportSize({width,height:900});
-      await page.emulateMedia({media:state==='print'?'print':'screen',forcedColors:state==='forced'?'active':'none',reducedMotion:state==='reduced'?'reduce':'no-preference'});
-      await page.setContent(fixture());
-      await page.evaluate(({direction,state})=>{
-        const root=document.documentElement;
-        root.dir=direction;root.lang=['bn','ja','ar'].includes(state)?state:'en';
-        root.className=state==='scaled'?'a11y-text-scaled':state==='contrast'?'a11y-high-contrast':state==='reduced'?'a11y-reduced-motion':'';
-        root.style.setProperty('--a11y-text-scale','1.5');
-      },{direction,state});
-      await page.addStyleTag({content:main+'\n'+accessibility+'\n'+sheet+'\n'+faq+'\n*{animation:none!important;transition:none!important}'});
-      await page.mouse.move(0,0);
-      const target={'primary-hover':'.niche-hero__btn-primary','ghost-hover':'.niche-hero__btn-secondary','pager-hover':'.niche-hero__nav-button','card-hover':'.bento-card'}[state];
-      if(target) await page.locator(target).first().hover();
-      if(state==='focus') await page.locator('.niche-hero__nav-button').first().focus();
-      const values=await page.evaluate(()=>{
-        const nodes=[...document.querySelectorAll('html,body,main,main *')].map(element=>[element.tagName,element.className.baseVal??element.className,...[null,'::before','::after'].map(pseudo=>{
-          const style=getComputedStyle(element,pseudo);
-          // Custom implementation tokens may change. Every standard computed
-          // property, including dimensions, stays part of the rendering contract.
-          return [...style].filter(name=>!name.startsWith('--')).map(name=>[name,style.getPropertyValue(name)]);
-        })]);
-        // Serialize once in Chromium instead of round-tripping millions of
-        // individual pairs through the automation protocol. Hash the same JSON.
-        return {elements:nodes.length,serialized:JSON.stringify(nodes)};
-      });
-      const row={width,direction,state,elements:values.elements,sha256:createHash('sha256').update(values.serialized).digest('hex')};
-      rows.push(row);onCase(row,scope.includeValues?JSON.parse(values.serialized):undefined);
-    }
-  } finally {await browser.close();}
-  return rows;
+// In the order in which a page loads them.
+export const nicheSheets = ["css/fonts.css", "css/styles.css", "css/accessibility.css", "css/niche.css", "css/faq.css"];
+export const nicheSelector = "html,body,main,main *";
+
+const widths = [320, 620, 621, 768, 769, 960, 961, 1024, 1025, 1440];
+const states = ["default", "scaled", "contrast", "reduced", "primary-hover", "ghost-hover", "pager-hover", "card-hover", "focus", "print", "forced", "bn", "ja", "ar"];
+const hover = { "primary-hover": ".niche-hero__btn-primary", "ghost-hover": ".niche-hero__btn-secondary", "pager-hover": ".niche-hero__nav-button", "card-hover": ".bento-card" };
+const html = fixture();
+
+// Runs in the page.
+function prepare({ direction, state }) {
+  const root = document.documentElement;
+  root.dir = direction;
+  root.lang = ["bn", "ja", "ar"].includes(state) ? state : "en";
+  root.className = { scaled: "a11y-text-scaled", contrast: "a11y-high-contrast", reduced: "a11y-reduced-motion" }[state] ?? "";
+  root.style.setProperty("--a11y-text-scale", "1.5");
 }
+
+export const nicheCases = widths.flatMap(width => ["ltr", "rtl"].flatMap(direction => states.map(state => ({
+  name: [width, direction, state].join("/"),
+  width, height: 900, state, html, prepare, argument: { direction, state },
+  hover: hover[state], focus: state === "focus" ? ".niche-hero__nav-button" : undefined,
+}))));

@@ -1,0 +1,50 @@
+{
+  "recorded": "2026-12-26",
+  "revision": "0b83856f11613383ac3b0cfa24ecba118a789c4b",
+  "previous": "presentation-20261222.json",
+  "measures": "The style sheets and the use-case template of this commit, shown in the same browser as today's. Fingerprints of one Chrome version do not hold in the next: with the files of its own commit, the previous record gives other fingerprints in Chrome 159 than in Chrome 158 in all ten cases tried.",
+  "review": "All 656 cases were shown with the sheets of the previous record's commit and with these, in Chrome 159. The accepted changes below explain every difference.",
+  "accepted": [
+    {
+      "files": [
+        "css/home-en.css"
+      ],
+      "commits": [
+        "fa5a10f7b7a7a3f815e1812b03164af219e2ae8f"
+      ],
+      "date": "2026-12-22",
+      "change": "After the skip link, the replay control stays visible below the sticky header (scroll margin of #main-content)."
+    },
+    {
+      "files": [
+        "css/niche.css"
+      ],
+      "commits": [
+        "0a0f8e511b37b6abc4345c48c37c5eb649ffee06",
+        "7bf8c55d13c5168cba269b1ad36d8c3ebcd6313b"
+      ],
+      "date": "2026-12-24",
+      "change": "The large titles of a use-case page may divide long words, which translations have more of."
+    },
+    {
+      "files": [
+        "css/site-cart.css"
+      ],
+      "commits": [
+        "87e94f14d377a5dd9c4f4c0bf2ffef82008c3275"
+      ],
+      "date": "2026-12-25",
+      "change": "The cart shows dollar prices, and no subtotal line when there is none. The measured pages have an empty cart, so no case shows it."
+    },
+    {
+      "files": [
+        "templates/niche.template.html"
+      ],
+      "commits": [
+        "d94f61c3f1e872efbfcf47e9ef68062a768995f0"
+      ],
+      "date": "2026-11-19",
+      "change": "The skip link focuses <main> (tabindex=-1). Its other commits since 2026-10-30 changed only the ?v= of style sheets."
+    }
+  ]
+}

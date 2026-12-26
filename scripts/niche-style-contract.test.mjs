@@ -1,18 +1,33 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {measureNicheSheet} from './niche-style-measurement.mjs';
-import {presentationReference} from './lib/presentation-reference.mjs';
+import { nicheCases, nicheSelector, nicheSheets } from './niche-style-measurement.mjs';
+import { compareLook, differenceReport, styleStack } from './lib/presentation-compare.mjs';
+import { record, reference } from './lib/presentation-reference.mjs';
 
-// Include the shipping skip target and scroll clearance. Older layouts
-// predate that accessibility work and used another Chromium property set.
-test('use-case presentation preserves all 280 real-browser cases',async()=>{
-  const { frozen: expected, compare } = await presentationReference('niche');
-  assert.equal(expected.referenceSourceSha256,'d72b3bb739675369ee4c5175ee24e600724f42e45acfb729ecf92f99ccdc6a7f');
-  assert.equal(expected.cases.length,280);
-  let measured=0;
-  const actual=await measureNicheSheet(await readFile(new URL('../css/niche.css',import.meta.url),'utf8'),()=>{
-    if(++measured%56===0) console.log(`Measured ${measured}/280 use-case presentation cases`);
+const stack = await styleStack(nicheSheets);
+const since = `${reference.revision.slice(0, 10)} (${reference.recorded})`;
+
+test('use-case pages look as they did at the reference in all 280 cases', async t => {
+  const original = await record('fixtures/niche-presentation-contract.json');
+  await record('fixtures/presentation-20261222.json');
+  assert.deepEqual(nicheCases.map(item => item.name), original.cases.map(item => [item.width, item.direction, item.state].join('/')));
+  if (!stack.changed.length) return t.diagnostic(`No style sheet of these pages changed since ${since}`);
+  let measured = 0;
+  const differences = await compareLook({
+    cases: nicheCases, selector: nicheSelector, before: () => stack.then, after: () => stack.now,
+    progress: () => { if (++measured % 56 === 0) t.diagnostic(`Compared ${measured} of 280 cases`); },
   });
-  compare(actual);
+  assert.ok(!differences.length, `${stack.changed.join(', ')} changed since ${since}:\n${differenceReport(differences, nicheCases.length)}`);
+});
+
+test('a small change in any style sheet of a use-case page is noticed', async () => {
+  const [item] = nicheCases;
+  const cases = stack.paths.map((path, place) => ({ ...item, name: path, place }));
+  const differences = await compareLook({
+    cases, selector: nicheSelector, before: () => stack.now,
+    after: ({ place }) => stack.now.map((sheet, index) => index === place ? `${sheet}\nmain { outline-offset: 1px !important; }` : sheet),
+  });
+  assert.deepEqual(differences.map(({ element, property, was, is }) => [element, property, was, is]),
+    [['main#main-content.niche-main', 'outline-offset', '0px', '1px']]);
+  assert.deepEqual(differences[0].cases.sort(), [...stack.paths].sort());
 });
