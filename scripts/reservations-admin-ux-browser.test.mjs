@@ -303,6 +303,33 @@ test("A Founder can drag a status from a scrolled phone list, while erased order
   assert.deepEqual(errors, []);
 });
 
+test("Both inventory rows fit six-digit counts on narrow phones and desktop", async t => {
+  const { browser, origin } = await startSite(t);
+  const stock = { "8.0": 100000, "16.0": 0, "16.1": 99999 };
+  const inventory = inventoryRecord(1, stock, { shutterStock: stock });
+  for (const [language, width] of [["he", 320], ["en", 390], ["he", 1280]]) {
+    const { page, context, errors } = await scenario(browser, {
+      ...founder, language, viewport: { width, height: 900 }, hasTouch: width < 500,
+    });
+    t.after(() => context.close());
+    await context.route("**" + base + "**", route => route.fulfill({
+      json: new URL(route.request().url()).pathname === base + "/inventory" ? { inventory } : list,
+    }));
+    await page.goto(origin + "/dashboard/reservations/?lang=" + language);
+    const inputs = page.locator(".inventory-fields input:enabled");
+    await inputs.first().focus();
+    await page.evaluate(() => document.fonts.ready);
+    const fields = await inputs.evaluateAll(nodes => nodes.map(input => ({
+      value: input.value, centered: getComputedStyle(input).textAlign === "center",
+      fits: input.scrollWidth <= input.clientWidth && input.offsetHeight >= 44,
+    })));
+    assert.deepEqual(fields.map(field => field.value), ["100000", "0", "99999", "100000", "0", "99999"]);
+    assert.ok(fields.every(field => field.centered && field.fits), language + "/" + width);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.deepEqual(errors, []);
+  }
+});
+
 test("Founders set the board and roller shutter inventories, a stale save reloads them and shop orders show their pools", async t => {
   const { browser, origin } = await startSite(t);
   const { page, context, errors } = await scenario(browser, { ...founder, viewport: { width: 390, height: 900 } });
