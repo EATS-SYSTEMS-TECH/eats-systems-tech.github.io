@@ -46,6 +46,11 @@ test("Manager authenticator keeps site styling, RTL, keyboard focus and formatte
         const { x, y, width, height } = el.getBoundingClientRect();
         return document.elementFromPoint(x + width / 2, y + height / 2) === el;
       }), true);
+      // No frame surrounds the code; a neutral border marks the typing position.
+      const borders = () => cells.locator("> span").evaluateAll((items) => items.map((el) => getComputedStyle(el).borderTopColor));
+      const plain = "rgb(203, 213, 225)", active = "rgb(82, 99, 122)";
+      assert.equal(await page.locator(".mfa-dialog__entry").evaluate((el) => getComputedStyle(el).outlineStyle), "none");
+      assert.deepEqual(await borders(), [active, plain, plain, plain, plain, plain]);
       assert.equal(await page.locator(".mfa-dialog__count").innerText(), "0 / 6");
       assert.match(await page.getByRole("timer").innerText(), /02:00|01:59/);
       assert.equal(await page.locator('#mfa-challenge button[type="submit"]').isDisabled(), true);
@@ -65,6 +70,7 @@ test("Manager authenticator keeps site styling, RTL, keyboard focus and formatte
       });
       assert.equal(await code.inputValue(), "123456");
       assert.deepEqual(await cells.locator("> span").allTextContents(), ["1", "2", "3", "4", "5", "6"]);
+      assert.deepEqual(await borders(), [plain, plain, plain, plain, plain, active]);
       assert.equal(await page.locator(".mfa-dialog__count").innerText(), "6 / 6");
       assert.equal(await page.locator('#mfa-challenge button[type="submit"]').isEnabled(), true);
       // Paste prepares the code; only a deliberate submit verifies it.

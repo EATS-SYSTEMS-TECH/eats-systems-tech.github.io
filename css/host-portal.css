@@ -251,9 +251,9 @@ dialog.mfa-dialog .mfa-dialog__entry input.mfa-dialog__code::placeholder { color
   border-radius: 12px; background: var(--mfa-field);
 }
 .mfa-dialog__cells > [data-filled] { color: var(--mfa-ink); background: var(--mfa-tint); }
-.mfa-dialog__cells > [data-next] { border-color: var(--mfa-accent); background: var(--mfa-tint); }
-.mfa-dialog__entry:focus-within { outline: 2px solid var(--mfa-accent); outline-offset: 3px; }
-.mfa-dialog__entry:focus-within [data-next] { box-shadow: inset 0 0 0 1px var(--mfa-accent); }
+.mfa-dialog__cells > [data-next] { background: var(--mfa-tint); }
+/* A neutral border marks the typing position; the last cell keeps it once the code is complete. */
+.mfa-dialog__entry:focus-within :is([data-next], [data-filled]:last-child) { border-color: var(--mfa-muted); }
 .mfa-challenge-countdown {
   display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 8px 10px; border-radius: 10px;
   background: var(--mfa-tint); color: var(--mfa-muted); font-size: 0.8125rem;
