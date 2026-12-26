@@ -12,11 +12,23 @@
   src: url("/assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
 }
 
-html:has(> body.dashboard-home-page) { background: #fff; }
+/* The cards' own pale blues. The upper glow sits beside the white end of the
+   welcome card, so the card's blue end stays distinct from the page. */
+html:has(> body.dashboard-home-page) {
+  --glow-start:12%; --glow-end:90%;
+  background:
+    radial-gradient(62rem 40rem at var(--glow-start) 0%, #dfebff, transparent 70%),
+    radial-gradient(56rem 40rem at var(--glow-end) 100%, #e2edff, transparent 70%),
+    #f5f9ff;
+  background-attachment:fixed;
+}
+html[dir="rtl"]:has(> body.dashboard-home-page) { --glow-start:88%; --glow-end:10%; }
 body.platform-page.dashboard-home-page {
   --ink: #101f38;
   --muted: #465c7c;
   --line: #dce6f5;
+  --card-line: #d5e3f8;
+  --card-shadow: 0 1px 2px #1a4a9908, 0 10px 26px -10px #1a4a9921;
   --home-tint: #e8f1ff;
   --home-art: url("/assets/img/dashboard/welcome.svg?v=20261219blue1");
   --home-radius: 19px;
@@ -29,8 +41,16 @@ body.platform-page.dashboard-home-page {
   font: 500 .9375rem/1.45 Manrope, Rubik, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-/* The sign-in screen's picture stays behind the page while it scrolls. */
-body.dashboard-home-page::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:#fff url("/assets/img/login-backdrop.svg") center / cover no-repeat; }
+/* The sign-in screen's network in the page's blue. It fades out behind the
+   content, so no line is cut by a card, and stays put while the page scrolls. */
+body.dashboard-home-page::before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:#2f76ee;
+  mask:url("/assets/img/login-backdrop.svg") center / cover no-repeat,
+    linear-gradient(90deg, #000, transparent max(0px, 50% - 560px), transparent min(100%, 50% + 560px), #000);
+  mask-composite:intersect;
+}
+html.a11y-high-contrast:has(> body.dashboard-home-page) { background:#fff; }
+html.a11y-high-contrast body.dashboard-home-page::before { content:none; }
 .dashboard-home-page .platform-shell { width:100%; max-width:none; margin:0; padding:0; }
 .dashboard-home-page .platform-header { position:sticky; top:0; }
 .dashboard-home-page :is(button, a, input) { scroll-margin-block:100px; }
@@ -69,7 +89,7 @@ body.dashboard-home-page::before { content:""; position:fixed; inset:0; z-index:
 .dashboard-home-page .home-tiled:dir(ltr)::before { transform:scaleX(-1); }
 .dashboard-home-page .profile-dashboard-overview {
   display:flex; align-items:center; flex-direction:row-reverse; justify-content:space-between;
-  padding:0 3.3%; min-height:212px; border:1px solid #c8dfff; border-radius:22px;
+  padding:0 3.3%; min-height:212px; border:1px solid #c8dfff; border-radius:22px; box-shadow:var(--card-shadow);
 }
 .dashboard-home-page .home-city { width:58%; aspect-ratio:716/237; max-height:204px; flex:none; margin-block:5px; background:var(--home-art) center/contain no-repeat; }
 html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url("/assets/img/dashboard/welcome.svg?motion=off&v=20261219blue1#still"); }
@@ -119,12 +139,12 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 .dashboard-home-page #profile-subscriptions #product-grid[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .dashboard-home-page #profile-subscriptions #product-grid[data-count="1"] { grid-template-columns:minmax(0,1fr); }
 .dashboard-home-page :is(.product-tile,.profile-subscription-total,.founder-tile) {
-  border:1px solid var(--line); border-radius:var(--home-radius); background-color:white;
-  min-width:0; box-shadow:0 3px 8px #294e8105,0 1px 2px #0f265003;
+  border:1px solid var(--card-line); border-radius:var(--home-radius); background-color:white;
+  min-width:0; box-shadow:var(--card-shadow);
 }
 .dashboard-home-page #profile-subscriptions .product-tile {
   padding:0; gap:0; margin:0; display:flex; flex-direction:column; overflow:hidden;
-  border-radius:var(--home-radius); border-color:var(--line); box-shadow:0 3px 8px #294e8105;
+  border-radius:var(--home-radius); border-color:var(--card-line); box-shadow:var(--card-shadow);
 }
 .dashboard-home-page #profile-subscriptions .product-tile:only-child .profile-plan-overview { align-self:stretch; }
 .dashboard-home-page .product-tile::before { display:none; }
