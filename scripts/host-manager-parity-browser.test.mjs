@@ -7,6 +7,10 @@ import { startHostSite, openWorkspace, organization, system, loaded, requests } 
 import { openManagerExamples } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_HOST_PARITY_SCREENSHOTS;
+// TEST_LOCALES and TEST_WIDTHS (comma-separated) run a part of the matrix, so
+// the parts can run side by side.
+const chosen = (all, variable) => all.filter(value => !process.env[variable] || process.env[variable].split(",").includes(String(value)));
+const languages = chosen(["he", "en"], "TEST_LOCALES");
 const properties = ["display", "boxSizing", "flexDirection", "alignItems", "justifyContent", "gridTemplateColumns", "gap", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderRadius", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "minHeight", "textAlign"];
 const names = language => language === "he" ? ["שער החניון", "כניסה ויציאה", "מתחם העסקים"] : ["Car park gate", "Entry and exit", "Business campus"];
 const systems = language => ["gate", "dual-control", "group"].map((type, index) => ({ ...system("system-" + index, names(language)[index], type), systemIds: Array.from({ length: [1, 2, 3][index] }, (_, i) => `physical-${index}-${i}`), linkedOrganization: null }));
@@ -50,6 +54,21 @@ async function managerFixture(t, site, language, width) {
   return { page, errors };
 }
 
+// Phones keep the organization, the examples and the guides under "More".
+async function openMore(page) {
+  const more = page.locator(".manager-nav .wm-more").first();
+  if (await more.isVisible() && await more.getAttribute("aria-expanded") !== "true") await more.click();
+}
+async function closeMore(page) {
+  const more = page.locator(".manager-nav .wm-more").first();
+  if (await more.getAttribute("aria-expanded") === "true") await page.keyboard.press("Escape");
+}
+async function openHostExamples(page) {
+  await openMore(page);
+  await page.locator("#host-sidebar .wm-samples").click();
+  await loaded(page, "examples");
+}
+
 async function measure(locator) {
   return locator.evaluate((node, properties) => {
     const style = getComputedStyle(node), box = node.getBoundingClientRect();
@@ -66,15 +85,18 @@ async function compare(manager, host, referenceSelector, hostSelector = referenc
 async function contrast(locator) {
   return locator.evaluate(node => {
     const style = getComputedStyle(node);
+    // A control without its own fill is read on what is behind it.
+    let behind = node;
+    while (behind.parentElement && /^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(behind).backgroundColor)) behind = behind.parentElement;
     const luminance = color => { const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => { value /= 255; return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4; }); return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722; };
-    const foreground = luminance(style.color), background = luminance(style.backgroundColor);
+    const foreground = luminance(style.color), background = luminance(getComputedStyle(behind).backgroundColor);
     return { color: style.color, background: style.backgroundColor, ratio: (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05) };
   });
 }
 
 test("Host uses production Manager layout and shared components with Host colors in Hebrew and English", async t => {
   const site = await startHostSite(t);
-  for (const language of ["he", "en"]) for (const width of [320, 390, 1440]) {
+  for (const language of languages) for (const width of chosen([320, 390, 1440], "TEST_WIDTHS")) {
     await t.test(`${language} ${width}: production shell, card, disclosures, picker and dialog`, async t => {
       const manager = await managerFixture(t, site, language, width);
       const host = await openWorkspace(t, site, { plan: "user", organizations: [organization("org", "Harbour organization", "owner")], mySystems: systems(language) }, { query: language === "he" ? "?lang=he" : "", viewport: { width, height: 1000 }, real: true });
@@ -93,7 +115,11 @@ test("Host uses production Manager layout and shared components with Host colors
         for (const selector of [".manager-shell", ".manager-nav", ".manager-main", ".manager-nav-title"]) report.components[selector] = await compare(manager.page, host.page, selector);
         const navLabel = language === "he" ? "המערכות שלי" : "My systems";
         const managerNav = manager.page.locator(".manager-nav").getByRole("button", { name: navLabel, exact: true }), hostNav = host.page.locator("#host-section-navigation").getByRole("button", { name: navLabel, exact: true });
-        assert.deepEqual(await measure(hostNav), await measure(managerNav), "selected sidebar control uses identical geometry");
+        // Host's third label, "Join an organization", can take two lines in
+        // the phone's bar, which then grows by that line's extra height.
+        const { height: hostNavHeight, ...hostNavBox } = await measure(hostNav), { height: managerNavHeight, ...managerNavBox } = await measure(managerNav);
+        assert.deepEqual(hostNavBox, managerNavBox, "selected sidebar control uses identical geometry");
+        assert.ok(hostNavHeight - managerNavHeight >= -.5 && hostNavHeight - managerNavHeight <= (width <= 1040 ? 2 : .5), `selected sidebar control: height ${hostNavHeight} vs ${managerNavHeight}`);
         const managerCards = manager.page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system"), hostCards = host.page.locator('[data-workspace-view="my-systems"] .my-systems > .manager-systems-row > .manager-grid .manager-system');
         assert.equal(await hostCards.count(), 3);
         for (let index = 0; index < 3; index++) {
@@ -122,7 +148,7 @@ test("Host uses production Manager layout and shared components with Host colors
         assert.equal(await primary.locator("svg").count(), 1, "the card action carries Manager's chevron");
         // Its hover and keyboard focus are Manager's too, and stay readable.
         const managerPrimary = managerCards.first().locator("button.primary");
-        const stateStyle = locator => locator.evaluate(node => { const style = getComputedStyle(node); return { color: style.color, background: style.backgroundColor, border: style.borderTopColor, outlineStyle: style.outlineStyle, outlineColor: style.outlineColor, outlineWidth: style.outlineWidth }; });
+        const stateStyle = locator => locator.evaluate(node => { const style = getComputedStyle(node); return { color: style.color, background: style.backgroundColor, border: parseFloat(style.borderTopWidth) ? style.borderTopColor : "none", outlineStyle: style.outlineStyle, outlineColor: style.outlineColor, outlineWidth: style.outlineWidth }; });
         await primary.hover();
         await managerPrimary.hover();
         await Promise.all([host.page.waitForTimeout(300), manager.page.waitForTimeout(300)]);
@@ -142,30 +168,20 @@ test("Host uses production Manager layout and shared components with Host colors
         await primary.evaluate(node => node.blur());
         await managerPrimary.evaluate(node => node.blur());
         // Manager's navigation icons, the toolbar divider and the 3-up grid.
-        assert.equal(await host.page.locator("#host-section-navigation .manager-personal-navigation button svg").count(), await manager.page.locator(".manager-nav .manager-personal-navigation button svg").count(), "personal navigation carries Manager's icons");
+        // (Host's button for choosing an organization shows only to a person without My systems.)
+        assert.equal(await host.page.locator("#host-section-navigation .manager-personal-navigation button:not([hidden]) svg").count(), await manager.page.locator(".manager-nav .manager-personal-navigation button svg").count(), "personal navigation carries Manager's icons");
         report.components.navIcon = await compare(manager.page, host.page, ".manager-nav .manager-personal-navigation button svg", "#host-section-navigation .manager-personal-navigation button svg", { height: true });
         report.components.toolbar = await compare(manager.page, host.page, ".manager-view > .manager-toolbar", '[data-workspace-view="my-systems"] .my-systems > .manager-toolbar');
         report.components.grid = await compare(manager.page, host.page, ".manager-view > .manager-systems-row > .manager-grid", '[data-workspace-view="my-systems"] .my-systems > .manager-systems-row > .manager-grid');
         report.components.rowHead = await compare(manager.page, host.page, ".manager-view > .manager-systems-row > .manager-systems-row-head", '[data-workspace-view="my-systems"] .my-systems > .manager-systems-row > .manager-systems-row-head');
-        // Host keeps its own hospitality examples (no parking gate), but each
-        // one is named exactly like the matching Manager example.
-        const exampleTexts = [];
-        // Manager opens its examples from the sidebar; Host keeps a panel.
-        const texts = page => page.locator(".manager-examples .manager-system .manager-muted").evaluateAll(items => items.map(item => item.textContent));
-        await openManagerExamples(manager.page);
-        exampleTexts.push(await texts(manager.page));
-        await manager.page.locator(".manager-nav .manager-personal-navigation button").first().click();
-        await manager.page.locator(".manager-systems-row").first().waitFor();
-        const examples = host.page.locator(".manager-examples > summary");
-        await examples.click();
-        exampleTexts.push(await texts(host.page));
-        await examples.click();
-        const setup = host.page.locator(".manager-setup-guide > summary");
-        await setup.click();
-        assert.equal(await host.page.locator(".manager-setup-guide").getAttribute("open"), "");
-        await setup.click();
-        assert.ok(exampleTexts[1].length >= 4, "Host shows its examples");
-        for (const text of exampleTexts[1]) assert.ok(exampleTexts[0].includes(text), `Manager names "${text}" the same way`);
+        // The guide for adding a system is the same dialog, opened from the
+        // same place at the head of the page.
+        for (const page of [manager.page, host.page]) await page.locator(".wm-hero button.primary").click();
+        report.components.guide = await compare(manager.page, host.page, "dialog.manager-guide-dialog[open]");
+        for (const page of [manager.page, host.page]) {
+          await page.keyboard.press("Escape");
+          assert.equal(await page.locator("dialog[open]").count(), 0, "Escape closes the guide");
+        }
         // The Host workspace has an authorized selected organization while
         // Manager's personal inventory starts unselected. Instantiate the same
         // production picker with equal selected metadata before comparing its
@@ -179,9 +195,26 @@ test("Host uses production Manager layout and shared components with Host colors
           original.replaceWith(picker.root);
           panel.remove();
         }, language);
+        for (const page of [manager.page, host.page]) await openMore(page);
         report.components.picker = await compare(manager.page, host.page, ".manager-organization-picker-trigger", undefined, { height: true });
         for (const page of [manager.page, host.page]) await page.locator(".manager-organization-picker-trigger").click();
         report.components.pickerPanel = await compare(manager.page, host.page, ".manager-organization-picker-panel");
+        for (const page of [manager.page, host.page]) {
+          await page.keyboard.press("Escape");
+          await closeMore(page);
+        }
+        // A red confirmation is one card in both products: its symbol, its
+        // centred text and its solid red action.
+        await manager.page.evaluate(() => { void window.dialogs.confirm("Fixture confirmation for comparison.", { title: "Fixture confirmation", danger: true, confirmLabel: "Remove" }); });
+        await host.page.evaluate(async () => {
+          const { openSystemDialog } = await import("/js/host-system-cards.js");
+          openSystemDialog({ container: document.querySelector('[data-workspace-view="my-systems"] .my-systems'), danger: true, title: "Fixture confirmation", text: "Fixture confirmation for comparison.", submitLabel: "Remove", submit: async () => { throw new Error("Presentation comparison must never submit"); } });
+        });
+        report.components.dangerDialog = await compare(manager.page, host.page, ".manager-confirm-dialog[open]", undefined, { height: true });
+        for (const part of ["h2", ".manager-confirm-symbol", "p", ".manager-confirm-actions", "button.primary"]) await compare(manager.page, host.page, `.manager-confirm-dialog[open] ${part}`);
+        const hostDanger = await contrast(host.page.locator(".manager-confirm-dialog[open] button.primary")), managerDanger = await contrast(manager.page.locator(".manager-confirm-dialog[open] button.primary"));
+        assert.deepEqual(hostDanger, managerDanger, "the red action is Manager's");
+        assert.ok(hostDanger.ratio >= 4.5, "red action text contrast");
         for (const page of [manager.page, host.page]) await page.keyboard.press("Escape");
         await manager.page.evaluate(() => { void window.dialogs.confirm("Fixture confirmation for comparison."); });
         await host.page.evaluate(async () => {
@@ -214,6 +247,21 @@ test("Host uses production Manager layout and shared components with Host colors
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no horizontal overflow");
           assert.equal(await page.evaluate(() => window.physicalConnections), 0);
         }
+        // Host keeps its own hospitality examples (no parking gate), but each
+        // one is named exactly like the matching Manager example, on a page
+        // that opens from the same place in the menu.
+        const exampleTexts = [];
+        const texts = page => page.locator(".manager-examples-page .manager-system .manager-muted").evaluateAll(items => items.map(item => item.textContent));
+        await openManagerExamples(manager.page);
+        await openHostExamples(host.page);
+        report.components.examples = await compare(manager.page, host.page, ".manager-examples-page");
+        report.components.examplesTitle = await compare(manager.page, host.page, ".manager-view:has(.manager-examples-page) > h3");
+        for (const page of [manager.page, host.page]) exampleTexts.push(await texts(page));
+        assert.ok(exampleTexts[1].length >= 4, "Host shows its examples");
+        for (const text of exampleTexts[1]) assert.ok(exampleTexts[0].includes(text), `Manager names "${text}" the same way`);
+        for (const page of [manager.page, host.page]) await page.locator(".manager-nav .manager-personal-navigation button").first().click();
+        await manager.page.locator(".manager-systems-row").first().waitFor();
+        await loaded(host.page, "my-systems");
         assert.equal((await requests(host.page)).some(call => !call.call.startsWith("GET ")), false, "no customer mutation, booking creation or physical command");
         assert.equal((await manager.page.evaluate(() => window.fixtureCalls)).some(call => call.method !== "GET" || /connection-request/.test(call.route)), false);
         assert.deepEqual(manager.errors, []);
@@ -275,17 +323,18 @@ async function warmAccents(page) {
 
 test("no Manager orange accent appears on Host screens", async t => {
   const site = await startHostSite(t);
-  for (const language of ["he", "en"]) for (const width of [390, 1440]) {
+  for (const language of languages) for (const width of chosen([390, 1440], "TEST_WIDTHS")) {
     await t.test(`${language} ${width}`, async t => {
-      const views = [["my-systems"], ["my-organizations"], ["systems", "&org=org"], ["calendar", "&org=org"], ["bookings", "&org=org"], ["api-keys", "&org=org"], ["settings", "&org=org&tab=organization"], ["settings", "&org=org&tab=team"]];
+      const views = [["my-systems"], ["examples"], ["my-organizations"], ["invitations"], ["systems", "&org=org"], ["calendar", "&org=org"], ["bookings", "&org=org"], ["api-keys", "&org=org"], ["settings", "&org=org&tab=organization"], ["settings", "&org=org&tab=team"]];
       for (const [view, extra = ""] of views) {
         const host = await openWorkspace(t, site, { plan: "user", organizations: [organization("org", "Harbour organization", "owner")], mySystems: systems(language) }, { query: `?view=${view}${extra}${language === "he" ? "&lang=he" : ""}`, viewport: { width, height: 1000 }, real: true });
         await loaded(host.page, view);
-        if (view === "my-systems") {
-          await host.page.locator(".manager-examples > summary").click();
-          await host.page.locator(".manager-setup-guide > summary").click();
-        }
         assert.deepEqual(await warmAccents(host.page), [], `${view}: Host colours only`);
+        if (view === "my-systems") {
+          await host.page.locator(".wm-hero button.primary").click();
+          await host.page.locator("dialog.manager-guide-dialog[open]").waitFor();
+          assert.deepEqual(await warmAccents(host.page), [], "the guide: Host colours only");
+        }
         assert.deepEqual(host.errors, []);
         await host.page.close();
       }

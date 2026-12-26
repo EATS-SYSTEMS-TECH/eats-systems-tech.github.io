@@ -149,7 +149,6 @@ export const hostHebrew = {
   "Authenticator: {p0} · Last sign-in: {p1}": "מאמת: {p0} · כניסה אחרונה: {p1}",
   "Owner: {p0}": "בעלים: {p0}",
   "{p0} members · {p1} gates · {p2}": "{p0} חברים · {p1} שערים · {p2}",
-  "Operations: {p0} · Targets: {p1}": "פעולות: {p0} · יעדים: {p1}",
   "Previous key expires: {p0}": "המפתח הקודם פוקע: {p0}",
   "{p0} observed API requests · {p1} server failures · availability {p2} · p95 {p3}":
     "{p0} בקשות API שנמדדו · {p1} כשלי שרת · זמינות {p2} · אחוזון 95 {p3}",
@@ -393,7 +392,6 @@ export const hostHebrew = {
   "Allowed API operations": "פעולות API מותרות",
   "Allowed target types": "סוגי יעדים מותרים",
   "Create guest invitations": "יצירת קישורים לאורחים",
-  "Update reservations": "עדכון הזמנות",
   "Receive provider webhooks": "קבלת אירועים מספק",
   "Reveal private API key": "הצגת מפתח API פרטי",
   "Private API key": "מפתח API פרטי",
@@ -408,8 +406,6 @@ export const hostHebrew = {
     "המפתח השתנה. רעננו את הרשימה לפני ניסיון נוסף.",
   "This key is inactive and cannot be revealed.":
     "המפתח אינו פעיל ולא ניתן להציג אותו.",
-  "Only the organization owner can manage API keys.":
-    "רק הבעלים של הארגון יכולים לנהל מפתחות API.",
   "Sign out and sign in again with your authenticator before revealing this key.":
     "צאו והתחברו שוב באמצעות המאמת לפני הצגת המפתח.",
   "Verify your authenticator before managing API keys.":
@@ -564,7 +560,6 @@ export const hostHebrew = {
   "Terms & Conditions": "תנאי שימוש",
   "Privacy Policy": "מדיניות פרטיות",
   "Cookie Policy": "מדיניות עוגיות",
-  "Accessibility Statement": "הצהרת נגישות",
   Legal: "מידע משפטי",
   "WIFIGATE home": "עמוד הבית של WIFIGATE",
   "Organization management": "ניהול ארגון",
@@ -572,11 +567,11 @@ export const hostHebrew = {
   "Interface language": "שפת הממשק",
   // Dashboard shell: navigation, top bar and account.
   "My systems": "המערכות שלי",
+  "Example systems": "מערכות לדוגמה",
   "Organization systems": "מערכות הארגון",
   Systems: "מערכות",
   Bookings: "הזמנות",
   Activity: "פעילות",
-  Connect: "חיבורים",
   "Join an organization": "הצטרפות לארגון",
   "Join an organization ({p0} waiting)": "הצטרפות לארגון ({p0} ממתינים)",
   Platform: "ניהול פלטפורמה",
@@ -630,7 +625,6 @@ export const hostHebrew = {
   "{p0} · {p1} gates": "{p0} · {p1} שערים",
   "Not linked": "לא משויך",
   Example: "דוגמה",
-  Examples: "דוגמאות",
   "1 system": "מערכת אחת",
   "{p0} systems": "{p0} מערכות",
   "In the WIFIGATE app, open your profile.":
@@ -756,8 +750,6 @@ export const hostHebrew = {
   "Try again": "נסו שוב",
   "Open bookings": "פתיחת ההזמנות",
   // Examples and Try it.
-  "Examples always stay here so you can try things. They never open a gate.":
-    "הדוגמאות תמיד נשארות כאן כדי שתוכלו לנסות. הן אף פעם לא פותחות שער.",
   "Try it": "נסו",
   "Join an organization to try this.": "הצטרפו לארגון כדי לנסות את זה.",
   "Only you see this, and only its badge changes. A real system is linked to an organization where you're an owner or admin.":
@@ -997,8 +989,6 @@ export const hostHebrew = {
   "This stay has already ended. Choose a later time to leave.":
     "השהייה הזו כבר הסתיימה. בחרו שעת עזיבה מאוחרת יותר.",
   "The booking is saved without a link.": "ההזמנה נשמרה בלי קישור.",
-  "A new key replaces this one. With 0 hours the old key stops at once; otherwise it keeps working for those hours. Update your integration with the new key.":
-    "מפתח חדש יחליף את המפתח הזה. עם 0 שעות המפתח הישן מפסיק לעבוד מיד; אחרת הוא ממשיך לעבוד במשך השעות האלה. עדכנו את האינטגרציה במפתח החדש.",
   "Requests that use a revoked key are refused.": "בקשות עם מפתח שבוטל נדחות.",
   "A pass the guest already has in the app keeps working until it ends.":
     "אישור כניסה שכבר נמצא אצל האורח באפליקציה ממשיך לעבוד עד שהוא מסתיים.",
@@ -1080,12 +1070,6 @@ export const hostHebrew = {
   "Alerts about automatic guest links and your booking system show here.":
     "כאן מופיעות התרעות על קישורים אוטומטיים לאורחים ועל מערכת ההזמנות שלכם.",
   "New template": "תבנית חדשה",
-  "Your own software": "התוכנה שלכם",
-  "Your developer connects your website or software to WIFIGATE with a key. Make a separate key for each connection and share it privately.":
-    "המתכנת שלכם מחבר את האתר או התוכנה ל־WIFIGATE בעזרת מפתח. צרו מפתח נפרד לכל חיבור ושתפו אותו רק באופן פרטי.",
-  "Your developer connects your website or software to WIFIGATE with a key. Only the owner can create, change or show keys.":
-    "המתכנת שלכם מחבר את האתר או התוכנה ל־WIFIGATE בעזרת מפתח. רק הבעלים יכולים ליצור, לשנות או להציג מפתחות.",
-  "No keys yet.": "עדיין אין מפתחות.",
   "Someone can't get in": "מישהו לא מצליח להיכנס",
   "Guest links don't arrive": "קישורים לאורחים לא מגיעים",
   "Bookings don't come through": "הזמנות לא מגיעות",

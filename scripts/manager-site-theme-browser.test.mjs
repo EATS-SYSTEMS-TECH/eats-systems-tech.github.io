@@ -37,7 +37,8 @@ test("Manager uses the blue workspace theme and responsive navigation across lan
       return [css.backgroundColor, css.color, css.direction];
     }), ["rgb(245, 248, 253)", "rgb(17, 30, 53)", he ? "rtl" : "ltr"]);
     const checkActive = async button => {
-      assert.equal(await button.evaluate(element => getComputedStyle(element).color), "rgb(7, 95, 234)");
+      // Dark enough to read on the tint of the organization's part of the menu too.
+      assert.equal(await button.evaluate(element => getComputedStyle(element).color), "rgb(7, 87, 223)");
       assert.equal(await button.evaluate((element, mobile) => getComputedStyle(element, mobile ? "::before" : null).backgroundColor, mobile),
         mobile ? "rgb(17, 101, 239)" : "rgb(233, 242, 255)");
     };

@@ -258,13 +258,13 @@ test("Host views follow the Host plan and workspace.permissions, never role name
   const ids = options => allowedWorkspaceViews(options).map(view => view.id);
   const owner = ["read", "organization:write", "members:write", "systems:write", "reservations:write", "invitations:write", "billing:write", "integrations:write", "operations:write"];
   const staff = ["read", "reservations:write", "invitations:write", "operations:write"];
-  assert.deepEqual(ids({ plan: true, permissions: owner }), ["my-systems", "my-organizations", "systems", "calendar", "bookings", "api-keys", "settings", "invitations"]);
-  assert.deepEqual(ids({ plan: false, permissions: staff }), ["choose-organization", "systems", "calendar", "bookings", "settings", "invitations"]);
-  assert.deepEqual(ids({ plan: false, permissions: ["read"] }), ["choose-organization", "systems", "calendar", "bookings", "settings", "invitations"]);
-  assert.deepEqual(ids({ plan: true }), ["my-systems", "my-organizations", "settings", "invitations"]);
-  assert.deepEqual(ids({ plan: false }), ["choose-organization", "settings", "invitations"]);
+  assert.deepEqual(ids({ plan: true, permissions: owner }), ["my-systems", "my-organizations", "systems", "calendar", "bookings", "api-keys", "settings", "examples", "invitations"]);
+  assert.deepEqual(ids({ plan: false, permissions: staff }), ["choose-organization", "systems", "calendar", "bookings", "settings", "examples", "invitations"]);
+  assert.deepEqual(ids({ plan: false, permissions: ["read"] }), ["choose-organization", "systems", "calendar", "bookings", "settings", "examples", "invitations"]);
+  assert.deepEqual(ids({ plan: true }), ["my-systems", "my-organizations", "settings", "examples", "invitations"]);
+  assert.deepEqual(ids({ plan: false }), ["choose-organization", "settings", "examples", "invitations"]);
   assert.deepEqual(ids({ pending: true, plan: true, permissions: owner }), ["invitations"]);
-  assert.deepEqual(ids({ plan: false, permissions: ["owner", "admin"] }), ["choose-organization", "settings", "invitations"], "role names grant nothing");
+  assert.deepEqual(ids({ plan: false, permissions: ["owner", "admin"] }), ["choose-organization", "settings", "examples", "invitations"], "role names grant nothing");
   assert.equal(homeView({ plan: true }), "my-systems");
   assert.equal(homeView({ plan: false }), "choose-organization");
   assert.equal(homeView({ pending: true }), "invitations");
@@ -622,7 +622,7 @@ test("every Hebrew Host string is shown somewhere: no copy from removed screens"
   // staff notification statuses and support approval statuses. (A team
   // invitation's status and a plan's state each pick a whole label.)
   const apiValues = {
-    "js/host-api-keys.js: record.status": ["active", "revoked"],
+    "js/host-api-keys.js: state": ["active", "revoked", "expired"],
     "js/host-automation.js: job.status": ["queued", "retry", "processing", "paused", "ready", "delivered", "failed", "expired", "cancelled"],
     "js/host-operations.js: assessment.state": ["healthy", "breached", "unknown", "unowned", "disabled"],
     "js/host-operations.js: item.status": ["queued", "retry", "processing", "delivered", "failed", "cancelled", "expired"],
@@ -703,7 +703,7 @@ test("every Hebrew Host string is shown somewhere: no copy from removed screens"
       // used as a lookup key.
       let outside = argument.replace(/[\w$?.]+ [!=]==? (?:"[^"]*"|'[^']*'|\d+)/g, "").replace(/"[^"]*"|'[^']*'/g, '""');
       while (/\[[^[\]]*\]/.test(outside)) outside = outside.replace(/\[[^[\]]*\]/g, "");
-      if (/\.(?:status|state|effectiveStatus)\b/.test(outside)) callSites.push(`${file}: ${argument}`);
+      if (/\b(?:status|state|effectiveStatus)\b/.test(outside)) callSites.push(`${file}: ${argument}`);
     }
   assert.deepEqual(callSites.sort(), Object.keys(apiValues).sort(), "every hostText(<API value>) call site lists the values the API sends");
   const untranslated = [...dynamic].filter((key) => !(hostHebrew[key] ?? inline[key]));

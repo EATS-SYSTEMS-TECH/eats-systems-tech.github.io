@@ -84,12 +84,19 @@ test("Host requires organization selection and keeps systems, calendar and API s
       assert.equal(await nav.locator('.manager-personal-navigation [data-view-id="my-organizations"]').isVisible(), true);
       assert.equal(await nav.locator('[data-view-id="systems"]').isVisible(), false);
       assert.equal((await requests(page)).some(row => /\/organizations\/org-[ab]\//.test(row.call)), false);
+      // A phone keeps the organization and its screens under "More".
+      const more = page.locator("#host-sidebar .wm-more");
+      const openMenu = async () => {
+        if (await more.isVisible() && await more.getAttribute("aria-expanded") !== "true") await more.click();
+      };
       const choose = () => page.locator("#workspace-org-switcher button.manager-organization-picker-trigger");
+      await openMenu();
       await choose().click();
       await page.locator('.manager-organization-option[data-organization-id="org-a"]').click();
       await loaded(page, "systems");
       assert.equal(new URL(page.url()).searchParams.get("org"), "org-a");
       assert.equal(await nav.locator('.manager-personal-navigation [aria-current="page"]').count(), 0);
+      await openMenu();
       assert.equal(await nav.locator('[data-view-id="calendar"]').innerText(), language === "he" ? "יומן הארגון" : "Organization calendar");
       assert.equal(await nav.locator('[data-view-id="api-keys"]').innerText(), language === "he" ? "מפתחות API" : "API keys");
       await screenshot(page, `host-${language}-${width}`);
@@ -97,6 +104,8 @@ test("Host requires organization selection and keeps systems, calendar and API s
       await page.locator('.manager-organization-option[data-organization-id="org-b"]').click();
       await loaded(page, "systems");
       assert.equal(new URL(page.url()).searchParams.get("org"), "org-b");
+      await openMenu();
+      assert.equal(await nav.locator('[data-view-id="calendar"]').isVisible(), true);
       assert.equal(await nav.locator('[data-view-id="api-keys"]').isVisible(), false, "Viewer cannot use guest automation");
       assert.equal(await fits(page), true);
       await nav.locator('[data-view-id="my-organizations"]').click();

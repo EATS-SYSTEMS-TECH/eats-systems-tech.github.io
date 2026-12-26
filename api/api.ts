@@ -22,15 +22,19 @@ type RequestScope = { organizationId: string; generation?: string };
 // member without a Host plan keeps the rest of Host. SUBSCRIPTION_UNAVAILABLE
 // refuses a change in one organization whose service is paused; the person
 // keeps Host and every other organization. INVITER_ACCESS_DENIED refuses one
-// request to join (its owner is no longer active). OWNER_REQUIRED refuses an
-// API key change to an admin, and SLO_OWNER_UNAVAILABLE a responsible member
-// who cannot own the service targets; the admin keeps the organization.
+// request to join (its owner is no longer active). API_KEY_MANAGER_REQUIRED and
+// API_KEY_CREATOR_REQUIRED refuse an API key change to whoever may not make it
+// (OWNER_REQUIRED did in servers from before 2026-11-05), and
+// SLO_OWNER_UNAVAILABLE a responsible member who cannot own the service
+// targets; the person keeps the organization.
 const localRejectionCodes = new Set([
   "HOST_PLAN_REQUIRED",
   "PAY_PERSONAL_ACCESS_REQUIRED",
   "SUBSCRIPTION_UNAVAILABLE",
   "INVITER_ACCESS_DENIED",
   "OWNER_REQUIRED",
+  "API_KEY_MANAGER_REQUIRED",
+  "API_KEY_CREATOR_REQUIRED",
   "SLO_OWNER_UNAVAILABLE",
   "RECENT_REAUTH_REQUIRED",
   "RECENT_AUTH_REQUIRED",

@@ -125,7 +125,7 @@ export async function renderAutomationPolicy({
     "destinationId",
     policy.destinationId ?? "",
   );
-  destination.pattern = "[A-Za-z0-9_-]+";
+  destination.pattern = "[A-Za-z0-9_\\-]+";
   destination.maxLength = 100;
   destination.dir = "ltr";
   const template = field(
@@ -135,7 +135,7 @@ export async function renderAutomationPolicy({
     policy.guestTemplateId ?? "",
   );
   template.required = false;
-  template.pattern = "[A-Za-z0-9_-]+";
+  template.pattern = "[A-Za-z0-9_\\-]+";
   template.maxLength = 100;
   template.dir = "ltr";
   form.append(developer);

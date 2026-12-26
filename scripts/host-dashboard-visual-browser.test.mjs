@@ -313,7 +313,7 @@ test("the Host dashboard keeps the fixes from its visual review", async (t) => {
         await row
           .getByRole("button", { name: "Cancel team invitation", exact: true })
           .getAttribute("class"),
-        "button-secondary",
+        "manager-button",
       );
       assert.deepEqual(errors, []);
     },
@@ -454,7 +454,7 @@ test("the Host dashboard keeps the fixes from its visual review", async (t) => {
   );
 
   await t.test(
-    "a removal refused for bookings makes Open bookings the main button beside Close",
+    "a removal refused for bookings makes Open bookings the main button after Close",
     async () => {
       const { page, errors } = await openWorkspace(
         t,
@@ -501,8 +501,8 @@ test("the Host dashboard keeps the fixes from its visual review", async (t) => {
             buttons.map((button) => [button.textContent, button.className]),
           ),
         [
-          ["Open bookings", "manager-button primary"],
           ["Close", "manager-button button-secondary"],
+          ["Open bookings", "manager-button primary"],
         ],
       );
       assert.deepEqual(errors, []);

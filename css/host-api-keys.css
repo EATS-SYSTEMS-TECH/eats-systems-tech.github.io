@@ -2,6 +2,11 @@
   min-width: 0;
   color: #172b46;
 }
+/* The page's title is Manager's page title. */
+.host-app #host-management .host-api-keys > .manager-section-heading .manager-section-identity > div > h2 {
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.25;
+}
 .host-api-keys > p {
   max-width: 72ch;
   color: #526378;
@@ -326,5 +331,16 @@
   }
   .host-api-pricing {
     gap: 8px;
+  }
+  /* A finger's height for the small controls of a key. */
+  .host-api-keys .host-api-table button {
+    min-height: 44px;
+  }
+  .host-manager-workspace .host-api-table details > summary {
+    padding-block: 13px;
+  }
+  .host-api-permissions label {
+    margin-bottom: 0;
+    padding-block: 10px;
   }
 }

@@ -12,7 +12,6 @@ const hebrew = {
   "End and return": "סיום וחזרה",
   "How do I add a system?": "איך מוסיפים מערכת?",
   "Loading your workspace…": "טוען את סביבת העבודה…",
-  "WIFIGATE Host dashboard home": "דף הבית של WIFIGATE Host",
   "Loading this view…": "טוען את המסך…",
   "My profile": "הפרופיל שלי",
   Calendar: "לוח שנה",
@@ -49,9 +48,6 @@ const hebrew = {
   user: "משתמש",
   "Unknown role": "תפקיד לא ידוע",
   "Access needs review.": "נדרשת בדיקת הרשאה.",
-  Owner: "בעלים",
-  Admin: "מנהל",
-  Viewer: "צופה",
   "Runs the WIFIGATE platform. Authenticator required.":
     "מנהל את פלטפורמת WIFIGATE. נדרשת אפליקציית אימות.",
   "The paying customer: a Host plan with My systems and a monthly subscription.":

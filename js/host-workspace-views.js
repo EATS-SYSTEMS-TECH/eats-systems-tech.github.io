@@ -1,6 +1,7 @@
 import { organizationsEmptyCopy } from "./systems-empty-copy.js";
 import { hostText, hostLanguage } from "./host-locale.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
+import { managerUiIcon } from "./manager-ui-icons.js";
 import { organizationRole } from "./host-permissions.js";
 import { roleLabel } from "./host-role-badge.js";
 import { node } from "./host-ui.js";
@@ -14,8 +15,7 @@ import {
 } from "./host-support.js";
 import { renderMySystems } from "./host-my-systems.js";
 import { renderOrganizationSystems } from "./host-org-systems.js";
-import { renderExampleGroup } from "./host-example-cards.js";
-import { emptyState } from "./host-system-cards.js";
+import { renderExamples } from "./host-example-cards.js";
 import { renderHostCalendar } from "./host-calendar.js";
 import { renderHostBookings } from "./host-bookings.js";
 import { openBookingSheet } from "./host-booking-sheet.js";
@@ -205,12 +205,7 @@ export function workspaceLoaders(context) {
         node("small", hostLanguage === "he" ? "ארגון" : "Organization"),
         node("h4", organization.name),
       );
-      // The person's role sits in Manager's labelled block under the name.
-      const role = node("section", undefined, { class: "manager-org-owner" });
-      role.append(
-        node("small", hostText("Your role")),
-        node("strong", roleLabel(organizationRole(organization))),
-      );
+      // The person's own role, in Manager's badge beside the name.
       identity.append(
         createOrganizationLogo(
           organization,
@@ -218,17 +213,21 @@ export function workspaceLoaders(context) {
           "manager-org-avatar",
         ),
         name,
+        node("span", roleLabel(organizationRole(organization)), {
+          class: "manager-org-role",
+        }),
       );
       const open = node("button", hostText("Open organization"), {
         type: "button",
         class: "manager-button primary",
       });
+      open.prepend(managerUiIcon("systems"));
       open.addEventListener("click", () =>
         context.chooseOrganization(organization.id),
       );
       const actions = node("div", undefined, { class: "manager-org-actions" });
       actions.append(open);
-      card.append(identity, role, actions);
+      card.append(identity, actions);
       list.append(card);
     }
     if (context.organizations.length) view.append(list);
@@ -263,8 +262,6 @@ export function workspaceLoaders(context) {
             identity,
             organization: org,
             permissions: granted,
-            plan,
-            organizations: context.organizations,
             isCurrent: viewCurrent,
             onChanged: (systemId) =>
               context.systemsChanged("systems", systemId),
@@ -278,7 +275,13 @@ export function workspaceLoaders(context) {
                 trigger,
               }),
           })
-        : renderNoOrganization(panel, { user, plan, isCurrent: viewCurrent }),
+        : renderNoOrganization(panel),
+    examples: (panel, viewCurrent) =>
+      renderExamples(panel, {
+        user,
+        organizations: context.organizations,
+        isCurrent: viewCurrent,
+      }),
     calendar: bookingView(renderHostCalendar, "calendar"),
     bookings: bookingView(renderHostBookings, "bookings"),
     "api-keys": async (panel, viewCurrent) => {
@@ -300,9 +303,8 @@ export function workspaceLoaders(context) {
   };
 }
 
-// Organization systems for a member who is not in any organization yet. A
-// member without a Host plan finds the examples here too.
-async function renderNoOrganization(panel, { user, plan, isCurrent }) {
+// Organization systems for a member who is not in any organization yet.
+async function renderNoOrganization(panel) {
   const section = node("section", undefined, {
     "aria-label": "WIFIGATE systems",
     class: "systems-view",
@@ -323,6 +325,4 @@ async function renderNoOrganization(panel, { user, plan, isCurrent }) {
   empty.append(node("h4", copy.title), node("p", copy.description), join);
   section.append(empty);
   panel.append(section);
-  if (!plan)
-    await renderExampleGroup(section, { user, organizations: [], isCurrent });
 }

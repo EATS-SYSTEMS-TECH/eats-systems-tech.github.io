@@ -16,15 +16,13 @@ import {
   bookingsRefusal,
   changeTracker,
 } from "./host-system-cards.js";
-import { renderExampleGroup } from "./host-example-cards.js";
 import { isRollerShutter } from "./wifigate-objects.js";
 
 // Organization systems: the selected organization's active systems. Owners
 // and admins (systems:write) change a system's icon (a Roller Shutter keeps
 // its roller-shutter icon, as in the app) or remove it; staff and
 // viewers see the list only. Systems are added from the WIFIGATE app, and
-// names change there too. An organization member without a Host plan also
-// finds the examples here.
+// names change there too.
 const iconNames = {
   "bed-outline": "Bed",
   "business-outline": "Business",
@@ -55,8 +53,8 @@ const iconName = (id) =>
     iconNames[id] ?? id.replace(/-(small|outline)$/, "").replaceAll("-", " "),
   );
 
-// context: {user, identity, organization, permissions (a Set), plan,
-// organizations, isCurrent, onChanged(focusId), openBookings(orgId),
+// context: {user, identity, organization, permissions (a Set), isCurrent,
+// onChanged(focusId), openBookings(orgId),
 // canOpenBookings(orgId), createLink(system, trigger, systems)}. People who
 // book (reservations:write and invitations:write) get "Create guest link",
 // which opens the booking sheet with the system chosen.
@@ -165,12 +163,6 @@ export async function renderOrganizationSystems(panel, context) {
       ),
     );
   }
-  if (!context.plan)
-    await renderExampleGroup(section, {
-      user: context.user,
-      organizations: context.organizations,
-      isCurrent: context.isCurrent,
-    });
 }
 
 const sameEmail = (a, b) =>

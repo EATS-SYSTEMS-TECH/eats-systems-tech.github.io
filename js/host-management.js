@@ -544,9 +544,16 @@ async function loadWorkspace(user, identity, preferredId) {
       refreshPending: () => managementRefreshPending,
       refresh: () => navigateWorkspace?.("settings"),
     });
+    // "Loading this view…" is about the view that is open: moving on ends it,
+    // and a view that still loads shows it again when the person comes back.
+    const showLoading = (view) =>
+      activity
+        ? activity.track(hostText("Loading this view…"), () => view)
+        : view;
     navigateWorkspace = async (id) => {
       const panel = panels.get(id);
       if (!panel || !current()) return;
+      activity?.reset();
       if (managementRefreshPending) {
         managementRefreshPending = false;
         await loadHostManagement(currentUser, currentIdentity, selectedId);
@@ -563,7 +570,7 @@ async function loadWorkspace(user, identity, preferredId) {
         bookingView = id;
       }
       if (panel.dataset.loaded === "true") return;
-      if (loads.has(id)) return loads.get(id);
+      if (loads.has(id)) return showLoading(loads.get(id));
       const renderGeneration = panel.dataset.renderGeneration;
       const viewCurrent = () =>
         current() && panel.dataset.renderGeneration === renderGeneration;
@@ -611,9 +618,9 @@ async function loadWorkspace(user, identity, preferredId) {
           if (viewCurrent()) loads.delete(id);
         }
       };
-      const promise = activity ? activity.track(hostText("Loading this view…"), load) : load();
-      loads.set(id, promise);
-      return promise;
+      const view = load();
+      loads.set(id, view);
+      return showLoading(view);
     };
     showSidebarSystems();
     window.dispatchEvent(new CustomEvent("host:workspace-ready"));

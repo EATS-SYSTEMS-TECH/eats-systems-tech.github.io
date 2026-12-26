@@ -254,9 +254,16 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
     }
     return target;
   };
+  // The menu's simulator opens the page of example systems. A phone keeps it
+  // under "More".
+  const openExamples = async (page) => {
+    const simulator = page.locator("#host-sidebar .wm-samples");
+    if (!(await simulator.isVisible())) await page.locator("#host-sidebar .wm-more").click();
+    await simulator.click();
+    await loaded(page, "examples");
+    return page.locator('[data-workspace-view="examples"] [data-examples] .system-card');
+  };
   const exampleWorkspace = async (page, example) => {
-    const details = example.locator("xpath=ancestor::details");
-    if (await details.getAttribute("open") === null) await details.locator(":scope > summary").click();
     const active = page.locator("dialog.try-it[open]");
     if (await active.count()) await page.keyboard.press("Escape");
     await example.locator('[data-action="workspace"]').click();
@@ -346,7 +353,9 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         ),
         [["org-grand", "parking"], ["org-seaside"], ["org-city"], ["none", "room-1", "lobby"]],
       );
-      assert.equal(await view.locator(".manager-toolbar h3").innerText(), "My systems");
+      // Manager's heading counts them and opens the guide for adding one.
+      assert.equal(await view.locator(".wm-hero h3").innerText(), "My systems");
+      assert.equal(await view.locator(".wm-hero p").innerText(), "3 systems · 3 organizations");
       assert.equal(
         await card(page, "room-1").locator(".system-card__kind").innerText(),
         "Gate\n1 gate",
@@ -390,12 +399,9 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           ["Lobby and floors", "Not linked"],
         ],
       );
-      // Examples lead the view inside a collapsed dropdown.
-      const dropdown = view.locator("details[data-examples]");
-      assert.equal(await dropdown.getAttribute("open"), null);
-      assert.equal(await dropdown.evaluate(el => el.parentElement.firstElementChild === el), true);
-      await dropdown.locator("summary").click();
-      const examples = view.locator("[data-examples] .system-card");
+      // Examples have a page of their own, never a place among real systems.
+      assert.equal(await view.locator("[data-example], [data-examples]").count(), 0);
+      const examples = await openExamples(page);
       assert.deepEqual(
         await examples.evaluateAll((cards) =>
           cards.map(
@@ -1090,7 +1096,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         1,
       );
       assert.equal(
-        await view.locator("[data-examples] .system-card").count(),
+        await (await openExamples(page)).count(),
         4,
         "the examples and Try it stay",
       );
@@ -1111,10 +1117,6 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       await view
         .getByText("That didn't work. Try again.", { exact: true })
         .waitFor();
-      assert.equal(
-        await view.locator("[data-examples] .system-card").count(),
-        4,
-      );
       await page.evaluate(() => {
         delete window.fixture.failures["GET /api/v1/me/systems"];
       });
@@ -1128,11 +1130,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           ).length === 3,
       );
       await page.locator("#host-my-systems .sidebar-system").nth(2).waitFor({ state: "attached" });
-      assert.equal(
-        await view.locator("[data-examples]").count(),
-        1,
-        "one examples group",
-      );
+      assert.equal(await (await openExamples(page)).count(), 4, "one set of examples");
       assert.deepEqual(await page.evaluate(() => window.accessErrors), []);
       assert.deepEqual(errors, []);
     },
@@ -1168,7 +1166,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       assert.equal(
         await view.locator("[data-examples]").count(),
         0,
-        "a plan holder's examples live in My systems",
+        "the examples have a page of their own",
       );
       await page.keyboard.press("Escape");
       await shot(page, "organization-systems-owner");
@@ -1390,15 +1388,13 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           3,
         );
         assert.equal(
-          await view.locator("[data-examples] .system-card").count(),
-          4,
-        );
-        assert.equal(
           await view
             .locator(".systems-toolbar .info-tip__bubble")
             .textContent(),
           "To rename a system, rename it in the WIFIGATE app.",
         );
+        await page.keyboard.press("Escape");
+        assert.equal(await (await openExamples(page)).count(), 4);
         assert.equal(
           (await requests(page)).some((entry) =>
             entry.call.includes("/api/v1/me/"),
@@ -1442,8 +1438,12 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         .getByText("No systems to display yet.", { exact: true })
         .waitFor();
       await shot(empty.page, "my-systems-empty");
-      assert.equal(await empty.page.locator('[data-workspace-view="my-systems"] .manager-setup-guide:not([open]) .app-steps').count(), 1);
       await empty.page.getByText("Add a system from the WIFIGATE app to manage it here.", {exact:true}).waitFor();
+      // The heading's button opens the guide: the app's three steps, one at a time.
+      await empty.page.getByRole("button", { name: "How do I add a system?", exact: true }).first().click();
+      const guide = empty.page.locator("dialog.manager-guide-dialog[open]");
+      assert.equal(await guide.locator(".manager-setup-steps > li").count(), 3);
+      assert.equal(await guide.locator(".manager-setup-steps > li:visible").count(), 1);
       assert.deepEqual(
         [...owner.errors, ...viewer.errors, ...empty.errors],
         [],
@@ -1455,7 +1455,8 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
     await t.test(`examples for ${role} without a plan keep one workspace action and safe local links`, async () => {
       const { page, errors } = await scenario({ plan: null, organizations: [organization("grand", "Grand Hotel", role)] });
       await loaded(page, "systems");
-      const examples = page.locator('[data-workspace-view="systems"] [data-examples] .system-card');
+      assert.equal(await page.locator('[data-workspace-view="systems"] [data-example]').count(), 0);
+      const examples = await openExamples(page);
       assert.equal(await examples.count(), 4);
       for (const example of await examples.all()) {
         assert.deepEqual(await example.locator("[data-action]").evaluateAll(buttons => buttons.map(button => button.dataset.action)), ["workspace"]);
@@ -1488,14 +1489,12 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       `examples for ${label}: a local link that never reaches the server`,
       async () => {
         const { page, errors } = await scenario(overrides);
-        const view = overrides.plan === null ? "systems" : "my-systems";
-        await loaded(page, view);
+        await loaded(page, "my-systems");
+        await openExamples(page);
         const before = (await requests(page)).length;
         const example = page.locator(
-          `[data-workspace-view="${view}"] [data-system-id="example-room-212"]`,
+          '[data-workspace-view="examples"] [data-system-id="example-room-212"]',
         );
-        if (await example.locator("xpath=ancestor::details").getAttribute("open") === null)
-          await example.locator("xpath=ancestor::details/summary").click();
         await (await exampleAction(page, example, "link")).click();
         const dialog = page.locator("dialog.system-dialog[open]");
         await dialog.locator('input[value="grand"]').check();
@@ -1528,9 +1527,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         // It stays linked after a reload, and Unlink only changes the badge.
         await page.reload();
         await page.evaluate(() => window.workspaceReady);
-        await loaded(page, view);
-        if (await example.locator("xpath=ancestor::details").getAttribute("open") === null)
-          await example.locator("xpath=ancestor::details/summary").click();
+        await loaded(page, "examples");
         await (await exampleAction(page, example, "unlink")).click();
         workspace = await exampleWorkspace(page, example);
         assert.equal(await workspace.locator(".host-example-link .system-badge--none").innerText(), "Not linked");
@@ -1549,6 +1546,8 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
     async () => {
       const { page, errors } = await scenario({}, "?lang=he");
       await loaded(page, "my-systems");
+      await openExamples(page);
+      await page.waitForLoadState("networkidle");
       // Only the page's own font files may load (a new glyph needs them);
       // nothing else, and nothing to another origin.
       const network = [];
@@ -1564,7 +1563,6 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         network.push(request.resourceType() + " " + request.url());
       });
       const before = (await requests(page)).length;
-      await page.locator("details[data-examples] > summary").click();
       await page
         .locator('[data-system-id="example-room-212"] [data-action="workspace"]')
         .click();
@@ -1789,17 +1787,18 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         );
         // A Latin name keeps the page's direction: it lines up on the right
         // with its kind line, and the type stays before the number of gates.
-        for (const id of ["example-room-212", "example-dual-212", "parking"]) {
+        const linesUp = async (view, id) => {
           const edges = await textEdges(
             page,
-            `[data-workspace-view="my-systems"] [data-system-id="${id}"]`,
+            `[data-workspace-view="${view}"] [data-system-id="${id}"]`,
             [".system-card__name", ".system-card__kind"],
           );
           assert.ok(
             Math.abs(edges[0].right - edges[1].right) <= 1,
             `${id}: name ${JSON.stringify(edges)}`,
           );
-        }
+        };
+        await linesUp("my-systems", "parking");
         const kind = card(page, "parking").locator(".system-card__kind");
         assert.equal(await kind.innerText(), "Dual Control\n2 שערים");
         assert.equal(await kind.evaluate(line => getComputedStyle(line).direction), "rtl", "shared Hebrew type line follows the page direction");
@@ -1851,6 +1850,16 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
           [],
         );
         await shot(page, `organization-systems-he-${width}`);
+        await page.keyboard.press("Escape");
+        await openExamples(page);
+        assert.ok(await noSidewaysScroll(page), "Example systems");
+        assert.deepEqual(
+          await smallTargets(page, '[data-workspace-view="examples"]'),
+          [],
+        );
+        for (const id of ["example-room-212", "example-dual-212"])
+          await linesUp("examples", id);
+        await shot(page, `examples-he-${width}`);
         assert.deepEqual(errors, []);
       },
     );

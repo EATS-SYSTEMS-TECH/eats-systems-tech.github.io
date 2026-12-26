@@ -40,7 +40,9 @@ export function managerBreadcrumb(...parts) {
 
 // Reuse the working per-organization filters and their search metadata.
 // The global search never inspects note contents, menu labels or account data.
-export function presentManagerSystems({ view, bar, onGuide, count, organizations, language }) {
+// `state` ({ list, query }) keeps the chosen view and the search text for a
+// product that builds the whole page again after a change.
+export function presentManagerSystems({ view, bar, onGuide, count, organizations, language, product = "Manager", state = {} }) {
   const t = (he, en) => workspaceText(language, he, en);
   const heading = bar.querySelector("h3");
   const hero = element("section", "wm-hero");
@@ -61,7 +63,7 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
     intro.append(add);
   }
   hero.append(intro, managerCity());
-  const trail = managerBreadcrumb("Manager", heading.textContent);
+  const trail = managerBreadcrumb(product, heading.textContent);
   view.prepend(trail, hero);
   bar.classList.add("wm-systems-tools");
   const search = element("label", "wm-search");
@@ -73,6 +75,7 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
   search.append(managerUiIcon("search"), input);
   const rows = () => [...view.querySelectorAll(":scope > .manager-systems-row")];
   const find = () => {
+    state.query = input.value;
     for (const row of rows()) {
       const filter = row.querySelector(".manager-systems-row-search input");
       filter.value = input.value;
@@ -85,6 +88,7 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
   refresh.replaceChildren(managerUiIcon("refresh"), element("span", "", refresh.textContent));
   const modes = element("div", "wm-modes");
   const select = list => {
+    state.list = list;
     for (const row of rows()) row.classList.toggle("wm-list", list);
     grid.setAttribute("aria-pressed", String(!list));
     lines.setAttribute("aria-pressed", String(list));
@@ -122,7 +126,9 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
     tools.querySelector(".manager-systems-row-open")?.append(managerUiIcon("arrow"));
   };
   rows().forEach(dress);
-  select(false);
+  input.value = state.query ?? "";
+  select(Boolean(state.list));
+  if (input.value) find();
   // New rows after a system moved keep the chosen view and the search text.
   return {
     refreshRows() {
@@ -134,7 +140,7 @@ export function presentManagerSystems({ view, bar, onGuide, count, organizations
 }
 
 // The example systems have a page of their own, opened from the sidebar.
-export function presentManagerExamples({ view, section, language }) {
+export function presentManagerExamples({ view, section, language, product = "Manager" }) {
   const t = (he, en) => workspaceText(language, he, en);
   const heading = element("h3", "", t("מערכות לדוגמה", "Example systems"));
   delete section.dataset.organizationSection;
@@ -145,11 +151,13 @@ export function presentManagerExamples({ view, section, language }) {
       "Explore the management screens using sample data, without connecting to a physical gate.",
     )),
   );
-  view.prepend(managerBreadcrumb("Manager", heading.textContent), heading);
+  view.prepend(managerBreadcrumb(product, heading.textContent), heading);
 }
 
 // Keep a single set of controls and a single active tab. On narrow screens
 // the same rail expands into a sheet. Restore focus after keyboard dismissal.
+// A rail that stays while its current item changes calls `update` after each
+// change, and `close` when the page moves on without a click in the rail.
 const railListeners = new WeakMap();
 export function addManagerMore(rail, language) {
   railListeners.get(rail)?.abort();
@@ -173,20 +181,26 @@ export function addManagerMore(rail, language) {
   rail.addEventListener("keydown", event => {
     if (event.key === "Escape" && rail.classList.contains("wm-expanded")) select(false);
   }, { signal: controller.signal });
+  function collapse() {
+    rail.classList.remove("wm-expanded");
+    toggle.setAttribute("aria-expanded", "false");
+  }
   rail.addEventListener("click", event => {
     const chosen = event.target.closest(".manager-button");
     if (rail.classList.contains("wm-expanded") && chosen) {
-      rail.classList.remove("wm-expanded");
-      toggle.setAttribute("aria-expanded", "false");
+      collapse();
       // Focus returns here when a window opened from the sheet closes.
       if (chosen.matches("[aria-haspopup=dialog]")) toggle.focus({ preventScroll: true });
     }
   }, { signal: controller.signal, capture: true });
-  const current = rail.querySelector('[aria-selected="true"],[aria-current="page"]');
-  if (current && !current.matches('[data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"],.manager-personal-navigation > button')) {
-    toggle.classList.add("wm-active-more");
-    toggle.setAttribute("aria-label", `${name} · ${current.textContent}`);
+  function update() {
+    const current = rail.querySelector('[aria-selected="true"],[aria-current="page"]');
+    const inside = Boolean(current) && !current.matches('[data-tab="overview"],[data-tab="users"],[data-tab="guests"],[data-tab="events"],.manager-personal-navigation > button');
+    toggle.classList.toggle("wm-active-more", inside);
+    toggle.setAttribute("aria-label", inside ? `${name} · ${current.textContent}` : name);
   }
+  update();
+  return { update, close: collapse };
 }
 
 export const technicalTabs = ["override", "sensor", "rf", "firmware", "system", "qr", "reset"];

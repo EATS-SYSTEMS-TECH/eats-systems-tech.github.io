@@ -1,3 +1,4 @@
+import "./host-copy.js";
 import {
   workspaceViews,
   workspaceView,
@@ -7,11 +8,23 @@ import {
 import { hostLanguage, hostText } from "./host-locale.js";
 import { confirmHostWorkspaceLeave } from "./host-workspace-drafts.js";
 import { hostUiIcon } from "./host-ui-icons.js";
+import { addManagerMore } from "./manager-presentation.js";
+import { workspaceText } from "./workspace-copy.js";
+import {
+  assignmentGuideTitle,
+  closeHostGuides,
+  openAssignmentGuide,
+  openOrganizationGuide,
+  openSetupGuide,
+  organizationGuideTitle,
+  setupGuideTitle,
+} from "./host-guides.js";
 
-// Sidebar navigation, the phone tab bar, the join-organization bell and the
-// Platform item. A view's item is shown only while the workspace has built
-// its panel, so what is visible always follows the server-authorized
-// workspace; the URL (?view=, ?tab=) is only a preference.
+// The menu. The shared layout has WIFIGATE Manager's: the personal area, the
+// organization's band, the simulator and Help, in a sidebar that becomes a
+// bottom bar with "More" on narrow screens. A view's item is shown only while
+// the workspace has built its panel, so what is visible always follows the
+// server-authorized workspace; the URL (?view=, ?tab=) is only a preference.
 const nav = document.getElementById("host-section-navigation");
 const root = document.getElementById("host-management");
 const sidebar = document.getElementById("host-sidebar");
@@ -44,6 +57,8 @@ const managerIcons = {
   bookings: "list",
   "api-keys": "key",
   settings: "settings",
+  examples: "play",
+  invitations: "inbox",
 };
 const svg = (icon) =>
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
@@ -72,6 +87,43 @@ organizationArea.append(organizationTitle);
 nav.append(organizationArea);
 const organizationPicker = document.getElementById("workspace-org-switcher");
 if (organizationPicker) organizationArea.append(organizationPicker);
+
+function menuPart(className, title) {
+  const part = document.createElement("section");
+  part.className = className;
+  part.setAttribute("aria-label", title);
+  const heading = document.createElement("p");
+  heading.className = "manager-nav-title";
+  heading.textContent = title;
+  part.append(heading);
+  return part;
+}
+const simulator = menuPart(
+  "manager-simulator-navigation",
+  workspaceText(hostLanguage, "סימולטור", "Simulator"),
+);
+const help = menuPart(
+  "manager-help-navigation",
+  workspaceText(hostLanguage, "הסבר", "Help"),
+);
+// Systems are added from the app to an account of one's own, so the two
+// guides about My systems belong to a Host plan.
+const planGuides = [];
+for (const [title, icon, openGuide, plan] of [
+  [setupGuideTitle(), "add", openSetupGuide, true],
+  [assignmentGuideTitle(), "organizations", openAssignmentGuide, true],
+  [organizationGuideTitle(), "info", openOrganizationGuide, false],
+]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "manager-button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.append(hostUiIcon(icon), title);
+  button.addEventListener("click", openGuide);
+  help.append(button);
+  if (plan) planGuides.push(button);
+}
+if (sharedLayout) nav.append(simulator, help);
 
 let toggle = document.querySelector(".workspace-menu-toggle");
 if (!toggle) {
@@ -123,7 +175,10 @@ function toggleMenu() {
 }
 toggle.addEventListener("click", toggleMenu);
 scrim?.addEventListener("click", () => setMenu(false));
-window.addEventListener("host:menu-close", () => setMenu(false));
+window.addEventListener("host:menu-close", () => {
+  setMenu(false);
+  more?.close();
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
     setMenu(false);
@@ -164,8 +219,8 @@ for (const view of workspaceViews) {
         button.className = "manager-button";
         const label = document.createElement("span");
         label.textContent = hostText(view.label);
-        button.replaceChildren(label);
-        nav.append(button);
+        button.replaceChildren(hostUiIcon(managerIcons[view.id]), label);
+        personalNavigation.append(button);
       }
       button.dataset.view = view.label;
       button.dataset.viewId = view.id;
@@ -185,7 +240,11 @@ for (const view of workspaceViews) {
   }
   const button = viewButton(view);
   buttons.set(view.id, button);
-  if (!["platform", "home"].includes(view.placement)) {
+  if (sharedLayout && view.placement === "simulator") {
+    button.classList.add("wm-samples");
+    simulator.append(button);
+  } else if (sharedLayout && view.placement === "home") personalNavigation.append(button);
+  else if (!["platform", "home"].includes(view.placement)) {
     if (["my-systems", "my-organizations"].includes(view.id)) personalNavigation.append(button);
     else {
       organizationArea.append(button);
@@ -198,6 +257,8 @@ for (const view of workspaceViews) {
     }
   }
 }
+
+const more = sharedLayout && sidebar ? addManagerMore(sidebar, hostLanguage) : undefined;
 
 if (tabbar) {
   for (const id of ["slot-1", "slot-2", "slot-3", "more"]) {
@@ -249,6 +310,7 @@ function choose(
   if ((push || focus) && root.dataset.organizationId && ["my-systems", "my-organizations", "choose-organization"].includes(view.id) && !confirmHostWorkspaceLeave(root)) return;
   const previous = selected;
   selected = view.id;
+  closeHostGuides();
   for (const dialog of root.querySelectorAll("dialog[open]")) dialog.close();
   const url = new URL(location.href);
   const returnToPersonal = (push || focus) && ["my-systems", "my-organizations", "choose-organization"].includes(selected) && Boolean(root.dataset.organizationId);
@@ -355,8 +417,12 @@ function refresh() {
       button.hidden = true;
       button.disabled = true;
     }
-  personalNavigation.hidden = !["my-systems", "my-organizations"].some(id => available(id));
+  const shows = (part) => [...part.querySelectorAll("button")].some((button) => !button.hidden);
+  personalNavigation.hidden = !shows(personalNavigation);
   organizationArea.hidden = Boolean(organizationPicker?.hidden) && !root.dataset.organizationId;
+  simulator.hidden = !shows(simulator);
+  for (const button of planGuides) button.hidden = !available("my-systems");
+  more?.update();
   if (tabbar) {
     // Phone tab bar: home, Calendar and Bookings when they exist, then More.
     const order = [home, "calendar", "bookings", "systems", "my-systems"];
@@ -401,7 +467,7 @@ function refresh() {
         (target) => child === target || child.contains(target),
       ) ||
       (child.dataset.workspaceNotice === "true" &&
-        !["overview", "settings", "my-systems", "invitations"].includes(
+        !["overview", "settings", "my-systems", "examples", "invitations"].includes(
           selected,
         )) ||
       (!selectedTargets.length && ["P", "BUTTON"].includes(child.tagName)) ||
@@ -447,6 +513,7 @@ window.addEventListener("host:workspace-ready", () => {
   refresh();
 });
 window.addEventListener("host:workspace-reset", (event) => {
+  closeHostGuides();
   selected =
     event.detail?.sessionEnded === false
       ? workspaceLocation(new URL(location.href), homeOf())
@@ -466,6 +533,7 @@ window.addEventListener("host:workspace-reset", (event) => {
 });
 window.addEventListener("popstate", () => {
   const requested = workspaceLocation(new URL(location.href), homeOf());
+  closeHostGuides();
   selected = requested;
   if (root.dataset.loading === "true") refresh();
   else

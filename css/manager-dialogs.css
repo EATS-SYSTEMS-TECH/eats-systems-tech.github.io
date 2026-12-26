@@ -1,5 +1,5 @@
 /* Native dialogs keep their own focus, cancel and progress handlers. */
-body.platform-page[data-product="manager"] {
+body.platform-page:is([data-product="manager"],[data-product="host"]) {
   :is(.manager-confirm-dialog,.manager-connection-dialog,.manager-gate-action-dialog) {
     font-family: var(--wm-font);
     color: var(--wm-ink);
@@ -47,12 +47,12 @@ body.platform-page[data-product="manager"] {
   }
   .manager-confirm-dialog:not(.manager-guide-image-dialog) {
     padding: clamp(19px,4vw,28px);
-    #manager-confirm-title {
+    :is(#manager-confirm-title,.manager-confirm-title) {
       margin: 0 0 14px;
       font-size: clamp(21px,2vw,24px);
       font-weight: 700;
     }
-    #manager-confirm-message { color: var(--wm-muted); font-size: 15px; white-space: pre-line; }
+    :is(#manager-confirm-message,.manager-confirm-message) { color: var(--wm-muted); font-size: 15px; white-space: pre-line; }
     #manager-confirm-message:empty { display: none; }
     .manager-organization-in-use { display: grid; gap: 8px; margin: 16px 0 0; padding-inline-start: 20px; color: var(--wm-ink); font-size: 15px; line-height: 1.6; }
     .manager-confirm-actions { margin-top: 21px; }
@@ -68,7 +68,7 @@ body.platform-page[data-product="manager"] {
       border-radius: 50%;
     }
     &[data-intent] {
-      & > :is(#manager-confirm-title,#manager-confirm-message) { text-align: center; }
+      & > :is(#manager-confirm-title,#manager-confirm-message), .system-dialog__form > :is(.manager-confirm-title,.manager-confirm-message,.system-dialog__status,.system-dialog__extra) { text-align: center; }
       .manager-confirm-actions { justify-content: center; }
     }
     &[data-intent="danger"] .manager-confirm-symbol { color: #b8283a; background: #fff0f1; }
@@ -250,7 +250,7 @@ body.platform-page[data-product="manager"] {
     }
   }
 
-  #manager-root .manager-progress.is-page {
+  :is(#manager-root,#host-root) .manager-progress.is-page {
     background: white;
     border: 1px solid var(--wm-line);
     border-radius: 22px;
@@ -270,7 +270,7 @@ body.platform-page[data-product="manager"] {
 }
 
 /* The add-a-system guide: title and controls stay, the step scrolls between. */
-body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog {
+body.platform-page:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) .manager-guide-dialog {
   width: min(980px, calc(100vw - 28px));
   max-width: none;
   height: min(800px, calc(100dvh - 28px));
@@ -371,7 +371,7 @@ body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog {
   }
 }
 /* Why use an organization: one page, as tall as its text. */
-body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog:has(> .manager-organization-guide) {
+body.platform-page:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) .manager-guide-dialog:has(> .manager-organization-guide) {
   height: fit-content;
   > .manager-setup-guide { flex: 0 1 auto; padding-block: 22px 28px; }
   .manager-organization-guide-intro { margin: 0; color: var(--wm-muted); font-size: 16px; line-height: 1.65; }
@@ -379,7 +379,7 @@ body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog:h
   .manager-setup-update { margin: 0; font-size: 15px; line-height: 1.65; }
 }
 /* System details: label beside value, as tall as the list needs. */
-body.platform-page[data-product="manager"] #manager-root .manager-guide-dialog:has(> .manager-system-details) {
+body.platform-page:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) .manager-guide-dialog:has(> .manager-system-details) {
   width: min(680px, calc(100vw - 28px));
   height: fit-content;
   > .manager-system-details { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px 28px 22px; }

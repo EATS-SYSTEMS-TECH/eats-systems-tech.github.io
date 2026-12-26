@@ -161,6 +161,9 @@ test("Founders can explore regular Profile, Manager, Host and Pay with only samp
   await openPreviewPage(page, "profile", choice("profile"));
   await openPreviewPage(page, "host", hostOpen);
   assert.equal(await page.locator("#host-root .founder-preview-host").isVisible(), true);
+  // The preview has no site theme: Host's blue has to win over Manager's orange here too.
+  assert.equal(await page.locator("#host-root .manager-organization-area").evaluate(node => getComputedStyle(node).borderTopColor),
+    "rgb(11, 99, 255)");
   const bookings = page.locator('#host-root [data-preview-section="bookings"]');
   await bookings.click();
   assert.equal(await bookings.getAttribute("aria-current"), "page");

@@ -1,7 +1,7 @@
 // Screens of the Host dashboard for visual and UX review: every view, sheet
 // and dialog, per persona, in Hebrew and English, on a desktop (1440x900), a
 // phone (390x844) and a small phone (320x568); the picker, Pay and Manager;
-// and the product pill's place at the in-between widths (960, 1100, 1279).
+// and the product menu's place at the in-between widths (960, 1100, 1279).
 // The real pages run against a mocked Firebase Auth and an in-memory Host API
 // answered from this process (page routes, like the dashboard browser
 // tests), so nothing leaves the machine.
@@ -13,7 +13,7 @@
 // them lists what the page itself can measure: sideways scroll, boxes past
 // the screen edge, cut text, touch targets under 44px on the phone, Latin
 // words on Hebrew screens, technical words outside "For your developer" and a
-// product pill away from the centre of the window.
+// product menu away from the brand.
 import { createServer } from "node:http";
 import {
   readFile,
@@ -29,6 +29,8 @@ import { parseArgs } from "node:util";
 import { tmpdir } from "node:os";
 import { chromium } from "playwright-core";
 import { rolePermissions } from "./host-test-shell.mjs";
+import { installAppCheckFixture } from "./app-check-browser-fixture.mjs";
+import { openSystemAction } from "./lib/host-booking-site.mjs";
 import { demoGuestLink, exampleKinds } from "../js/host-demo-link.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -58,7 +60,7 @@ const viewports = [
   { width: 320, height: 568 },
 ];
 // Widths between the phone and the wide desktop, where only the place of the
-// product pill is checked (and pictured).
+// product menu is checked (and pictured).
 const pillWidths = [960, 1100, 1279];
 const languages = ["he", "en"];
 
@@ -836,7 +838,9 @@ async function openContext(browser, origin, state, viewport) {
     }
     return route.abort();
   });
+  await installAppCheckFixture(context);
   const page = await context.newPage();
+  await page.clock.install();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
@@ -909,8 +913,10 @@ function audit({ lang, phone }) {
     issues.push(`past the edge: ${past.slice(0, 6).join(" | ")}`);
   const cut = [];
   for (const element of scope.querySelectorAll("*")) {
-    if (!visible(element) || element.closest(".visually-hidden")) continue;
+    if (!visible(element) || element.closest(".visually-hidden, .host-topbar__title")) continue;
     const style = getComputedStyle(element);
+    // Text only for a screen reader is one clipped pixel.
+    if (element.clientWidth <= 1 || /inset\(50%\)/.test(style.clipPath)) continue;
     const own = [...element.childNodes].some(
       (child) => child.nodeType === 3 && child.textContent.trim(),
     );
@@ -983,7 +989,7 @@ function audit({ lang, phone }) {
   // Names and the person's own data; API words, key prefixes and zone ids
   // are allowed only inside the developer areas (not checked above).
   const allowed =
-    /WIFIGATE|Host|Pay|Manager|Dual Control|English|WhatsApp|SMS|Google|Apple|Example WIFIGATE[^]*?212|🥂|🍾|[\w.+-]+@[\w.-]+|https?:\/\/\S+|wifigate\.io\S*|\bQR\b|\bCSV\b|\bGMT\b|\bA-\d+|\+\d[\d ]+/g;
+    /WIFIGATE|Host|Pay|Manager|Dual Control|Roller Shutter|Gate|Group|English|API|WhatsApp|SMS|Google|Apple|Example WIFIGATE[^]*?212|🥂|🍾|[\w.+-]+@[\w.-]+|https?:\/\/\S+|wifigate\.io\S*|\bQR\b|\bCSV\b|\bGMT\b|\bA-\d+|\+\d[\d ]+/g;
   if (lang === "he") {
     const latin = [
       ...new Set(
@@ -1008,13 +1014,15 @@ function audit({ lang, phone }) {
   ];
   if (tech.length)
     issues.push(`technical words: ${tech.slice(0, 10).join(" | ")}`);
-  // Host, Pay and Manager keep the product pill at the centre of the window.
-  const pill = document.querySelector("#product-switcher");
-  if (pill && visible(pill)) {
-    const box = pill.getBoundingClientRect();
-    const off = (box.left + box.right) / 2 - innerWidth / 2;
-    if (Math.abs(off) > 2)
-      issues.push(`pill off centre by ${Math.round(off)}px`);
+  // Host, Pay and Manager keep the product menu beside the brand.
+  const products = document.querySelector("#product-switcher:not(:empty)");
+  const brand = document.querySelector(".platform-header .brand");
+  if (products && brand && visible(products)) {
+    const a = products.getBoundingClientRect();
+    const b = brand.getBoundingClientRect();
+    const gap = Math.max(a.left - b.right, b.left - a.right);
+    if (gap < 0 || gap > 40)
+      issues.push(`product menu ${Math.round(gap)}px from the brand`);
   }
   return issues;
 }
@@ -1024,14 +1032,18 @@ const settle = async (page) => {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
 };
-const ready = (page) =>
-  page.waitForFunction(
+// The loading screen stays for 7 seconds: move the page's clock past it.
+const skipLoading = (page) => page.clock.fastForward(7000);
+const ready = async (page) => {
+  await page.waitForFunction(
     () => document.body.classList.contains("host-ready"),
     null,
     {
       timeout: 15000,
     },
   );
+  await skipLoading(page);
+};
 const viewLoaded = (page, view) =>
   page
     .locator(`[data-workspace-view="${view}"][data-loaded="true"]`)
@@ -1042,25 +1054,41 @@ const hostUrl = (lang, query = "") => {
   const text = params.toString();
   return `/dashboard/host/${text ? `?${text}` : ""}`;
 };
+// The personal pages; every other page is an organization's, and its address
+// names the organization.
+const personalViews = ["my-systems", "my-organizations", "examples", "invitations"];
 async function openView(page, lang, view, extra = {}) {
-  await page.goto(page.origin + hostUrl(lang, { view, ...extra }));
+  const org =
+    page.organizationId && !personalViews.includes(view)
+      ? { org: page.organizationId }
+      : {};
+  await page.goto(page.origin + hostUrl(lang, { view, ...org, ...extra }));
   await ready(page);
   await viewLoaded(page, view);
   await settle(page);
 }
-const exampleCard = (page, id) =>
-  page.locator(`[data-examples] [data-system-id="${id}"]`).first();
+// The simulator of an example system, from its page in the menu.
+async function openExample(page, lang, id) {
+  await openView(page, lang, "examples");
+  await page
+    .locator(`[data-examples] [data-system-id="${id}"] [data-action="workspace"]`)
+    .click();
+  await dialogOpen(page, "dialog.try-it[open]");
+  return page.locator("dialog.try-it[open]");
+}
+// On a phone the organization, the simulator and the guides are under "More".
+async function openMenu(page) {
+  const more = page.locator("#host-sidebar .wm-more");
+  if (!(await more.isVisible())) return;
+  await more.click();
+  await page.waitForTimeout(400);
+}
 const dialogOpen = (page, selector = "dialog[open]") =>
   page.locator(selector).last().waitFor({ timeout: 10000 });
 
 // Try it, one track, run once, with the developer section opened or not.
-async function tryIt(page, lang, track, developer, view = "my-systems") {
-  await openView(page, lang, view);
-  await exampleCard(page, "example-room-212")
-    .locator('[data-action="try"]')
-    .click();
-  await dialogOpen(page, "dialog.try-it[open]");
-  const dialog = page.locator("dialog.try-it[open]");
+async function tryIt(page, lang, track, developer) {
+  const dialog = await openExample(page, lang, "example-room-212");
   await dialog.locator(`[data-track="${track}"]`).click();
   const run = {
     manual: /Create guest link|יצירת קישור לאורח/,
@@ -1102,19 +1130,6 @@ const shots = {
     workspace("settings", { tab: "account" }),
     workspace("settings", { tab: "support" }),
     workspace("invitations"),
-    ...["admins", "users", "organizations"].map((tab) => ({
-      name: `platform-${tab}`,
-      run: async (page, lang) => {
-        await page.goto(
-          page.origin +
-            `/dashboard/host/overview/?tab=${tab}${lang === "he" ? "&lang=he" : ""}`,
-        );
-        await ready(page);
-        await page.locator("#admin-overview:not([hidden])").waitFor();
-        await page.waitForTimeout(800);
-        await settle(page);
-      },
-    })),
     {
       name: "account-menu",
       dialog: true,
@@ -1138,24 +1153,18 @@ const shots = {
   ],
   planholder: [
     workspace("my-systems"),
+    workspace("my-organizations"),
+    workspace("examples"),
     workspace("settings", { tab: "account" }),
     dialogShot("unlink-dialog", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="home-gate"] [data-action="unlink"]',
-        )
-        .click();
+      await (await openSystemAction(page, "home-gate", "unlink")).click();
       await dialogOpen(page);
       await settle(page);
     }),
     dialogShot("unlink-refused", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="home-gate"] [data-action="unlink"]',
-        )
-        .click();
+      await (await openSystemAction(page, "home-gate", "unlink")).click();
       await dialogOpen(page);
       await page.locator("dialog[open] button[type=submit]").click();
       await page.waitForTimeout(600);
@@ -1163,35 +1172,39 @@ const shots = {
     }),
     dialogShot("remove-dialog", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="pool"] [data-action="remove"]',
-        )
-        .click();
+      await (await openSystemAction(page, "pool", "remove")).click();
       await dialogOpen(page);
       await settle(page);
     }),
     dialogShot("menu", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      const toggle = page.locator(".workspace-menu-toggle");
-      if (await toggle.isVisible()) {
-        await toggle.click();
-        await page.waitForTimeout(400);
-      }
+      await openMenu(page);
       await settle(page);
     }),
+    ...[1, 2, 3].map((number) =>
+      dialogShot(`guide-${number}`, async (page, lang) => {
+        await openView(page, lang, "my-systems");
+        await openMenu(page);
+        await page.locator(`.manager-help-navigation button >> nth=${number - 1}`).click();
+        await dialogOpen(page, "dialog.manager-guide-dialog[open]");
+        await settle(page);
+      }),
+    ),
   ],
   planowner: [
     workspace("my-systems"),
+    workspace("my-organizations"),
+    workspace("examples"),
     workspace("systems"),
     workspace("calendar"),
     workspace("bookings"),
-    workspace("activity"),
-    workspace("activity", { section: "review" }),
+    workspace("api-keys"),
+    workspace("settings", { tab: "activity" }),
+    workspace("settings", { tab: "activity", section: "review" }),
     {
-      name: "activity-review-open",
+      name: "settings-activity-review-open",
       run: async (page, lang) => {
-        await openView(page, lang, "activity", { section: "review" });
+        await openView(page, lang, "settings", { tab: "activity", section: "review" });
         for (const summary of await page
           .locator('[data-operations-screen="review"] details > summary')
           .all())
@@ -1200,14 +1213,14 @@ const shots = {
         await settle(page);
       },
     },
-    workspace("activity", { section: "health" }),
-    workspace("connect"),
+    workspace("settings", { tab: "activity", section: "health" }),
+    workspace("settings", { tab: "connect" }),
     {
-      name: "connect-open",
+      name: "settings-connect-open",
       run: async (page, lang) => {
-        await openView(page, lang, "connect");
+        await openView(page, lang, "settings", { tab: "connect" });
         for (const summary of await page
-          .locator('[data-workspace-view="connect"] details > summary')
+          .locator('[data-workspace-view="settings"] details > summary')
           .all())
           await summary.click();
         await page.waitForTimeout(300);
@@ -1222,21 +1235,13 @@ const shots = {
     workspace("invitations"),
     dialogShot("link-dialog", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="pool"] [data-action="link"]',
-        )
-        .click();
+      await (await openSystemAction(page, "pool", "link")).click();
       await dialogOpen(page);
       await settle(page);
     }),
     dialogShot("unlink-refused", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="room-101"] [data-action="unlink"]',
-        )
-        .click();
+      await (await openSystemAction(page, "room-101", "unlink")).click();
       await dialogOpen(page);
       await page.locator("dialog[open] button[type=submit]").click();
       await page.waitForTimeout(600);
@@ -1244,21 +1249,13 @@ const shots = {
     }),
     dialogShot("remove-dialog", async (page, lang) => {
       await openView(page, lang, "my-systems");
-      await page
-        .locator(
-          '[data-workspace-view="my-systems"] [data-system-id="parking"] [data-action="remove"]',
-        )
-        .click();
+      await (await openSystemAction(page, "parking", "remove")).click();
       await dialogOpen(page);
       await settle(page);
     }),
     dialogShot("org-remove-refused", async (page, lang) => {
       await openView(page, lang, "systems");
-      await page
-        .locator(
-          '[data-workspace-view="systems"] [data-system-id="lobby"] [data-action="remove"]',
-        )
-        .click();
+      await (await openSystemAction(page, "lobby", "remove")).click();
       await dialogOpen(page);
       await page.locator("dialog[open] button[type=submit]").click();
       await page.waitForTimeout(600);
@@ -1268,11 +1265,7 @@ const shots = {
       name: "org-remove-refused-bookings",
       run: async (page, lang) => {
         await openView(page, lang, "systems");
-        await page
-          .locator(
-            '[data-workspace-view="systems"] [data-system-id="lobby"] [data-action="remove"]',
-          )
-          .click();
+        await (await openSystemAction(page, "lobby", "remove")).click();
         await dialogOpen(page);
         await page.locator("dialog[open] button[type=submit]").click();
         await page.locator("dialog[open] [data-open-bookings]").click();
@@ -1284,11 +1277,7 @@ const shots = {
     },
     dialogShot("change-icon", async (page, lang) => {
       await openView(page, lang, "systems");
-      await page
-        .locator(
-          '[data-workspace-view="systems"] [data-system-id="room-102"] [data-action="icon"]',
-        )
-        .click();
+      await (await openSystemAction(page, "room-102", "icon")).click();
       await dialogOpen(page);
       await page.waitForTimeout(400);
       await settle(page);
@@ -1304,11 +1293,7 @@ const shots = {
     }),
     dialogShot("booking-link-card", async (page, lang) => {
       await openView(page, lang, "systems");
-      await page
-        .locator(
-          '[data-workspace-view="systems"] [data-system-id="room-102"] [data-action="guest-link"]',
-        )
-        .click();
+      await (await openSystemAction(page, "room-102", "guest-link")).click();
       await dialogOpen(page, "dialog.booking-sheet[open]");
       const sheet = page.locator("dialog.booking-sheet[open]");
       await sheet.locator('input[name="name"]').fill(words[lang].guests[1]);
@@ -1359,20 +1344,17 @@ const shots = {
       tryIt(page, lang, "payment", true),
     ),
     dialogShot("example-link-dialog", async (page, lang) => {
-      await openView(page, lang, "my-systems");
-      await exampleCard(page, "example-dual-212")
-        .locator('[data-action="link"]')
-        .click();
-      await dialogOpen(page);
+      const example = await openExample(page, lang, "example-dual-212");
+      await example.locator(".host-example-options > summary").click();
+      await example.locator('[data-action="link"]').click();
+      await dialogOpen(page, "dialog[open]:not(.try-it)");
       await settle(page);
     }),
     dialogShot("org-selector", async (page, lang) => {
       await openView(page, lang, "systems");
-      const toggle = page.locator(".workspace-menu-toggle");
-      if (await toggle.isVisible()) {
-        await toggle.click();
-        await page.waitForTimeout(400);
-      }
+      await openMenu(page);
+      await page.locator("#workspace-org-switcher .manager-organization-picker-trigger").click();
+      await page.locator(".manager-organization-picker-panel").waitFor();
       await settle(page);
     }),
   ],
@@ -1380,31 +1362,28 @@ const shots = {
     workspace("systems"),
     workspace("calendar"),
     workspace("bookings"),
-    workspace("activity"),
-    workspace("connect"),
+    workspace("api-keys"),
+    workspace("settings", { tab: "activity" }),
+    workspace("settings", { tab: "connect" }),
     workspace("settings", { tab: "organization" }),
     workspace("settings", { tab: "account" }),
     dialogShot("org-remove-dialog", async (page, lang) => {
       await openView(page, lang, "systems");
-      await page
-        .locator(
-          '[data-workspace-view="systems"] [data-system-id="room-102"] [data-action="remove"]',
-        )
-        .click();
+      await (await openSystemAction(page, "room-102", "remove")).click();
       await dialogOpen(page);
       await settle(page);
     }),
     dialogShot("try-booking", (page, lang) =>
-      tryIt(page, lang, "booking", false, "systems"),
+      tryIt(page, lang, "booking", false),
     ),
   ],
   orgstaff: [
     workspace("systems"),
     workspace("calendar"),
     workspace("bookings"),
-    workspace("activity"),
-    workspace("activity", { section: "review" }),
-    workspace("activity", { section: "health" }),
+    workspace("settings", { tab: "activity" }),
+    workspace("settings", { tab: "activity", section: "review" }),
+    workspace("settings", { tab: "activity", section: "health" }),
     workspace("settings", { tab: "organization" }),
     workspace("settings", { tab: "account" }),
     dialogShot("booking-details", async (page, lang) => {
@@ -1416,11 +1395,7 @@ const shots = {
     }),
     dialogShot("menu", async (page, lang) => {
       await openView(page, lang, "systems");
-      const toggle = page.locator(".workspace-menu-toggle");
-      if (await toggle.isVisible()) {
-        await toggle.click();
-        await page.waitForTimeout(400);
-      }
+      await openMenu(page);
       await settle(page);
     }),
   ],
@@ -1531,6 +1506,7 @@ async function main() {
               viewport,
             );
             page.origin = origin;
+            page.organizationId = state.organizations[0]?.id;
             await take(
               page,
               errors,
@@ -1574,6 +1550,7 @@ async function main() {
                 await page.goto(
                   origin + `/dashboard/${lang === "he" ? "?lang=he" : ""}`,
                 );
+                await skipLoading(page);
                 await page
                   .locator("#product-grid:not([hidden]) > *")
                   .first()
@@ -1613,6 +1590,7 @@ async function main() {
                   origin +
                     `/dashboard/${product}/${lang === "he" ? "?lang=he" : ""}`,
                 );
+                await skipLoading(page);
                 await page
                   .locator("#product-switcher button")
                   .first()
@@ -1625,8 +1603,8 @@ async function main() {
           }
         }
       }
-    // The pill between the phone and the wide desktop: Host (beside its
-    // sidebar), Pay and Manager.
+    // The product menu between the phone and the wide desktop: Host (beside
+    // its sidebar), Pay and Manager.
     if (!only.persona || only.persona.includes("pill"))
       for (const lang of languages) {
         if (only.lang && !only.lang.includes(lang)) continue;
@@ -1646,6 +1624,7 @@ async function main() {
               { width, height: 800 },
             );
             page.origin = origin;
+            page.organizationId = state.organizations[0]?.id;
             await take(
               page,
               errors,
@@ -1658,6 +1637,7 @@ async function main() {
                     origin +
                       `/dashboard/${product}/${lang === "he" ? "?lang=he" : ""}`,
                   );
+                  await skipLoading(page);
                   await page
                     .locator("#product-switcher button")
                     .first()

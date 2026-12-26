@@ -53,6 +53,7 @@ const fixture = (role = "owner", extra = {}) => ({
 });
 const nav = (page, id) =>
   page.locator(`#host-section-navigation [data-view-id="${id}"]`);
+const team = (page) => page.locator('[data-settings-panel="team"]');
 const tab = (page, id) =>
   page.locator(`[role="tab"][data-settings-tab="${id}"]`);
 const calls = async (page, call) =>
@@ -580,6 +581,7 @@ test("workspace isolates failures, follows permissions and keeps history", async
       const team = page.locator('[data-settings-panel="team"]');
       await team.locator('[data-member-email="front@example.test"]').waitFor();
       assert.equal(await team.getByText("Add team member").count(), 0);
+
       assert.equal(
         await team.getByLabel("Invite verified email", { exact: true }).count(),
         1,
@@ -605,11 +607,51 @@ test("workspace isolates failures, follows permissions and keeps history", async
         role: "admin",
         status: "active",
       });
+      // The person moved to the card of the new role, and its count follows.
       await page
         .locator(
-          '[data-member-email="front@example.test"] .host-role-badge[data-role="admin"]',
+          '[data-organization-role="admin"] [data-member-email="front@example.test"]',
         )
         .waitFor();
+      assert.deepEqual(
+        await team
+          .locator("[data-organization-role]")
+          .evaluateAll((cards) =>
+            cards.map((card) => [
+              card.dataset.organizationRole,
+              card.querySelector(".manager-organization-people-count").textContent,
+              card.querySelectorAll("[data-member-email]").length,
+            ]),
+          ),
+        [["owner", "1", 1], ["admin", "1", 1], ["staff", "0", 0], ["viewer", "0", 0]],
+      );
+      // A card's "Add" chooses its role in the invitation form.
+      await team.getByRole("button", { name: "Add viewer", exact: true }).click();
+      assert.equal(
+        await team.locator('.team-invite select[name="role"]').inputValue(),
+        "viewer",
+      );
+      assert.equal(
+        await team
+          .getByLabel("Invite verified email", { exact: true })
+          .evaluate((input) => input === document.activeElement),
+        true,
+      );
+      // The search keeps the people whose email matches.
+      const search = team.getByRole("searchbox");
+      await search.fill("FRONT@");
+      assert.deepEqual(
+        await team
+          .locator("[data-member-email]:visible")
+          .evaluateAll((rows) => rows.map((row) => row.dataset.memberEmail)),
+        ["front@example.test"],
+      );
+      assert.equal(
+        await team.locator(".manager-organization-search-status").innerText(),
+        "Showing 1 of 2 people",
+      );
+      await search.fill("");
+      assert.equal(await team.locator("[data-member-email]:visible").count(), 2);
       await team
         .getByLabel("Invite verified email", { exact: true })
         .fill("new@example.test");
@@ -625,6 +667,54 @@ test("workspace isolates failures, follows permissions and keeps history", async
         }),
         /created|saved|loaded/i,
       );
+      assert.deepEqual(errors, []);
+    },
+  );
+
+  await t.test(
+    "Team: only invitations that still wait are counted as pending",
+    async () => {
+      const at = (hours) => new Date(Date.now() + hours * 3600000).toISOString();
+      const invitation = (id, status, expiresAt) => ({
+        id,
+        email: `${id}@example.test`,
+        role: "staff",
+        status,
+        expired: Date.parse(expiresAt) <= Date.now(),
+        version: 1,
+        expiresAt,
+      });
+      const { page, errors } = await openWorkspace(
+        t,
+        site,
+        fixture("owner", {
+          invitations: {
+            org: [
+              invitation("waiting", "pending", at(48)),
+              invitation("late", "pending", at(-1)),
+              invitation("joined", "accepted", at(48)),
+              invitation("stopped", "cancelled", at(48)),
+            ],
+          },
+        }),
+        { query: "?view=settings&tab=team" },
+      );
+      const pending = page.locator('[data-settings-panel="team"] .team-pending');
+      await pending.locator('[data-invitation-id="waiting"]').waitFor();
+      const count = pending.locator("summary .manager-organization-people-count");
+      assert.equal(await count.innerText(), "1");
+      assert.deepEqual(
+        await pending
+          .locator("[data-invitation-id]")
+          .evaluateAll((rows) =>
+            rows.map((row) => [row.dataset.invitationId, row.dataset.invitationState]),
+          ),
+        [["waiting", "pending"], ["late", "expired"], ["joined", "accepted"], ["stopped", "cancelled"]],
+      );
+      await team(page).getByLabel("Invite verified email", { exact: true }).fill("next@example.test");
+      await team(page).getByRole("button", { name: "Invite", exact: true }).click();
+      await pending.locator('[data-invitation-state="pending"]').nth(1).waitFor();
+      assert.equal(await count.innerText(), "2");
       assert.deepEqual(errors, []);
     },
   );
@@ -732,6 +822,9 @@ test("workspace isolates failures, follows permissions and keeps history", async
       assert.equal(new URL(page.url()).searchParams.has("view"), false);
       assert.equal(await page.locator("#host-section-navigation").isVisible(), true);
       assert.equal(await page.locator(".workspace-menu-toggle").isVisible(), false);
+      // Manager's bottom bar: the organization's screens are under "More".
+      assert.equal(await nav(page, "bookings").isVisible(), false);
+      await page.locator("#host-sidebar .wm-more").click();
       await nav(page, "bookings").click();
       await page.getByRole("region", { name: "הזמנות", exact: true }).waitFor();
       assert.equal(await page.locator("#main-content").evaluate(node => node.inert), false);

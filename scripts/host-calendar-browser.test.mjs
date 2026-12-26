@@ -136,16 +136,19 @@ test("Calendar and Bookings: systems as rows, the booking sheet and guest links"
   await t.test(
     "the range and layout follow the space: every day shown is on screen",
     async () => {
-      // [width, range, agenda]: two weeks only when they fit, one week on a
-      // tablet or a small laptop, an agenda where one week does not fit.
-      // At 600px Manager's layout (no panel padding) leaves room for a week.
+      // [width, range, agenda]: two weeks only when they fit, else one week,
+      // and an agenda where one week does not fit. Up to 1040px the menu is a
+      // bar at the bottom and the calendar has the whole width; from 1041px
+      // the sidebar takes its part of it.
       for (const [width, range, agenda] of [
         [320, "week", true],
         [390, "week", true],
         [600, "week", false],
         [768, "week", false],
-        [1024, "week", false],
-        [1280, "week", false],
+        [900, "week", false],
+        [1024, "two-week", false],
+        [1100, "week", false],
+        [1280, "two-week", false],
         [1440, "two-week", false],
       ]) {
         const { page, errors } = await openWorkspace(t, site, fixture(), {
@@ -192,7 +195,7 @@ test("Calendar and Bookings: systems as rows, the booking sheet and guest links"
         query: "?view=calendar",
       });
       await loaded(page, "calendar");
-      await page.setViewportSize({ width: 1000, height: 800 });
+      await page.setViewportSize({ width: 900, height: 800 });
       await page.waitForFunction(
         () =>
           document

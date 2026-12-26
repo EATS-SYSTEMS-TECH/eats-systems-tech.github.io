@@ -16,11 +16,13 @@ const icons = {
   calendar: "calendar",
   bookings: "list",
   settings: "settings",
-  invitations: "people",
+  invitations: "inbox",
 };
-const personalViews = new Set(["my-systems", "my-organizations"]);
+const personalViews = new Set(["my-systems", "my-organizations", "invitations"]);
 const samplePermissions = ["read"];
-const viewDefinitions = allowedWorkspaceViews({ plan: true, permissions: samplePermissions });
+// The whole preview is a sample, so it has no simulator of its own.
+const viewDefinitions = allowedWorkspaceViews({ plan: true, permissions: samplePermissions })
+  .filter(({ placement }) => placement !== "simulator");
 const settingsDefinitions = allowedSettingsTabs({ permissions: samplePermissions });
 let previewCount = 0;
 

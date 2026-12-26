@@ -1,16 +1,18 @@
 import { hostText, hostLanguage, hostLocale } from "./host-locale.js";
 import { node, labelTip } from "./host-ui.js";
-import { roleBadge } from "./host-role-badge.js";
+import { roleBadge, roleDescription, roleLabel } from "./host-role-badge.js";
 import { can, organizationRole, servicePaused } from "./host-permissions.js";
+import { roleIcon } from "./host-team.js";
 import { settingsTab, workspaceLocation } from "./host-workspace-model.js";
 import { initial } from "./host-org-selector.js";
 import { zoneOf } from "./host-booking-model.js";
 import { createManagerSectionHeading } from "./manager-section-heading.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
+import { workspaceText } from "./workspace-copy.js";
 
-// Each tab in Manager's settings language: a heading card (icon tile, the
-// organization's name above the title, Refresh at the end) and its parts as
-// separate settings cards with an icon-tile heading.
+// Each tab in Manager's settings language: the title with the organization's
+// name under it, Refresh and the tab's own action at the end, and the tab's
+// parts as separate settings cards with an icon-tile heading.
 const tabIcons = {
   organization: "settings",
   team: "people",
@@ -20,20 +22,17 @@ const tabIcons = {
   support: "admin",
   account: "account",
 };
-function presentTab(content, tab, { organizationName, refresh }) {
+function presentTab(content, tab, { organizationName, refresh, action }) {
   const icon = tabIcons[tab.id] ?? "settings";
   const first = content.firstElementChild;
   const ownTitle = first?.tagName === "H2" ? first : undefined;
   const heading = createManagerSectionHeading({
     title: ownTitle?.textContent ?? hostText(tab.label),
+    description: organizationName,
     icon,
     level: "h2",
     className: "manager-toolbar manager-people-page-heading host-settings-heading",
   });
-  if (organizationName)
-    heading
-      .querySelector(".manager-section-identity > div")
-      .prepend(node("span", organizationName, { class: "manager-people-eyebrow", dir: "auto" }));
   const again = node("button", hostText("Refresh"), {
     type: "button",
     class: "manager-button",
@@ -42,22 +41,31 @@ function presentTab(content, tab, { organizationName, refresh }) {
   again.prepend(managerUiIcon("refresh"));
   again.addEventListener("click", () => void refresh());
   heading.append(again);
+  if (action) {
+    const main = node("button", action.label, {
+      type: "button",
+      class: "manager-button primary",
+    });
+    main.prepend(managerUiIcon(action.icon));
+    main.addEventListener("click", action.run);
+    heading.append(main);
+  }
   ownTitle?.remove();
   const cards = [];
   let loose;
   for (const child of [...content.children]) {
-    // A disclosure keeps Manager's own disclosure surface.
-    if (child.matches("details.dashboard-examples")) {
+    // Manager's disclosure, settings grid and role table have a surface of
+    // their own.
+    if (child.matches("details.dashboard-examples, .manager-settings-grid, .role-guide-matrix-card")) {
       loose = undefined;
       continue;
     }
     if (child.tagName === "SECTION") {
       loose = undefined;
       const blocks = [...child.children].filter((part) => part.classList.contains("settings-block"));
-      // People columns sit on the canvas, as on Manager's people page; the
-      // tab's heading card already names them.
-      if (child.querySelector(":scope > .manager-organization-people")) {
-        child.classList.add("host-settings-group");
+      // The people sit on the canvas, as on Manager's people page; the tab's
+      // heading already names them.
+      if (child.matches(".team-view")) {
         const lead = child.firstElementChild;
         if (/^H[23]$/.test(lead?.tagName) && lead.textContent === heading.querySelector("h2").textContent)
           lead.remove();
@@ -115,6 +123,7 @@ export async function renderSettings(panel, viewCurrent, options) {
     const content = node("div", undefined, {
       id: `settings-panel-${tab.id}`,
       role: "tabpanel",
+      class: "manager-organization-workspace",
       "aria-labelledby": button.id,
       "data-settings-panel": tab.id,
       hidden: "",
@@ -165,9 +174,10 @@ export async function renderSettings(panel, viewCurrent, options) {
     entry.loading ??= (async () => {
       entry.content.replaceChildren();
       try {
-        await loaders[chosen](entry.content);
+        const action = await loaders[chosen](entry.content);
         if (viewCurrent()) {
           presentTab(entry.content, tabs.find((tab) => tab.id === chosen), {
+            action,
             organizationName: options.organizationName,
             refresh: () => {
               delete entry.content.dataset.loaded;
@@ -250,13 +260,41 @@ function zoneChoices(current) {
   return zones.map((zone) => [zone, zoneLabel(zone)]);
 }
 
+// What each role may do in the organization, beside its settings: Manager's
+// "Roles & access" card.
+function rolesCard(organization) {
+  const t = (he, en) => workspaceText(hostLanguage, he, en);
+  const own = organizationRole(organization);
+  const card = node("section", undefined, { class: "manager-settings-access-card" });
+  const list = node("div", undefined, { class: "manager-organization-permissions" });
+  for (const role of ["owner", "admin", "staff", "viewer"]) {
+    const row = node("div", undefined, { class: "manager-organization-people-head" });
+    const title = node("div", undefined, { class: "manager-organization-people-title" });
+    const icon = node("span", undefined, { class: "manager-people-role-icon" });
+    icon.append(roleIcon(role));
+    title.append(icon, node("h3", roleLabel(role)));
+    if (role === own)
+      title.append(node("span", t("אתם", "You"), { class: "manager-people-you" }));
+    row.append(
+      title,
+      node("p", roleDescription(role), { class: "manager-people-role-description" }),
+    );
+    list.append(row);
+  }
+  card.append(node("h4", t("תפקידים והרשאות", "Roles & access")), list);
+  return card;
+}
+
 // Settings → Organization: its name and time zone. The owner changes them
 // (organization:write); everyone else reads them.
 // context: {organization, save({form, status, body})}.
-export function renderOrganizationTab(panel, context) {
+export function renderOrganizationTab(content, context) {
   const { organization } = context;
   const zone = zoneOf(organization);
-  panel.append(node("h2", hostText("Organization settings")));
+  const panel = node("section", undefined, { class: "host-settings-card" });
+  const grid = node("div", undefined, { class: "manager-settings-grid" });
+  grid.append(panel, rolesCard(organization));
+  content.append(node("h2", hostText("Organization settings")), grid);
   if (servicePaused(organization))
     panel.append(
       node(

@@ -1,5 +1,6 @@
-/* The authenticated Manager workspace. All shared controls stay scoped. */
-@import url("./manager-systems.css?v=20261226people1");
+/* The authenticated Manager workspace, which WIFIGATE Host shares. All shared
+   controls stay scoped. Host sets its own blue in host-manager-theme.css. */
+@import url("./manager-systems.css?v=20261226host1");
 @import url("./manager-overview.css?v=20261226guests1");
 @font-face {
   font-family: Rubik;
@@ -8,8 +9,10 @@
   src: url("/assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
   unicode-range: U+0590-05FF,U+FB1D-FB4F;
 }
-body.platform-page[data-product="manager"] {
+body.platform-page:is([data-product="manager"],[data-product="host"]) {
   --wm-blue: #1165ef;
+  --wm-blue-hover: #0657d4;
+  --wm-blue-shadow: #1165ef21;
   --wm-ink: #111e35;
   --wm-muted: #60708a;
   --wm-line: #dfe6f0;
@@ -38,7 +41,7 @@ body.platform-page[data-product="manager"] {
   background: var(--wm-bg);
   color: var(--wm-ink);
   margin: 0;
-  .platform-shell:has(#manager-root .manager-shell) {
+  .platform-shell:has(:is(#manager-root,#host-root) .manager-shell) {
     padding: 0;
     margin: 0;
     max-inline-size: none;
@@ -46,7 +49,7 @@ body.platform-page[data-product="manager"] {
     display: block;
     overflow: visible;
   }
-  .platform-shell:has(#manager-root .manager-shell) .platform-header { z-index: 80; }
+  .platform-shell:has(:is(#manager-root,#host-root) .manager-shell) .platform-header { z-index: 80; }
   #product-workspace:has(.manager-shell) {
     margin: 0;
     padding: 0;
@@ -58,20 +61,20 @@ body.platform-page[data-product="manager"] {
     overflow: visible;
   }
   #platform-status:empty { display: none; }
-  #manager-root, .manager-shell, .manager-main, .manager-view { min-width: 0; }
-  :is(#manager-root, dialog, .platform-header) :is(button,select,textarea,input,h1,h2,h3,h4,h5) { font-family: var(--wm-font); }
-  :is(#manager-root,dialog) :is(h1,h2,h3,h4,h5) { color: var(--wm-ink); letter-spacing: -.022em; line-height: 1.25; overflow-wrap: anywhere; }
-  :is(#manager-root,dialog) :is(h1,h2,h3,h4,h5):is(:lang(he),:lang(ar)) { letter-spacing: 0; }
-  :is(#manager-root,dialog) :is(.manager-card,.manager-device-card,.manager-settings-card,.manager-empty,.manager-table-wrap,.manager-action-panel,.manager-history-day,.manager-note,.manager-platform-header) {
+  #manager-root, #host-root, .manager-shell, .manager-main, .manager-view { min-width: 0; }
+  :is(#manager-root, #host-root, dialog, .platform-header) :is(button,select,textarea,input,h1,h2,h3,h4,h5) { font-family: var(--wm-font); }
+  :is(#manager-root,#host-root,dialog) :is(h1,h2,h3,h4,h5) { color: var(--wm-ink); letter-spacing: -.022em; line-height: 1.25; overflow-wrap: anywhere; }
+  :is(#manager-root,#host-root,dialog) :is(h1,h2,h3,h4,h5):is(:lang(he),:lang(ar)) { letter-spacing: 0; }
+  :is(#manager-root,#host-root,dialog) :is(.manager-card,.manager-device-card,.manager-settings-card,.manager-empty,.manager-table-wrap,.manager-action-panel,.manager-history-day,.manager-note,.manager-platform-header) {
     background: #fff;
     border: 1px solid var(--wm-line);
     border-radius: 16px;
     box-shadow: var(--wm-shadow);
   }
-  :is(#manager-root,dialog) :is(.manager-muted,.manager-supporting-copy,.manager-view-description) { color: var(--wm-muted); }
-  :is(#manager-root,dialog) :is(button,summary) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  :is(#manager-root,dialog) :is(button:disabled,input:disabled) { cursor: not-allowed; }
-  :is(#manager-root,dialog) button.manager-button:not(.manager-nav button) {
+  :is(#manager-root,#host-root,dialog) :is(.manager-muted,.manager-supporting-copy,.manager-view-description) { color: var(--wm-muted); }
+  :is(#manager-root,#host-root,dialog) :is(button,summary) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :is(#manager-root,#host-root,dialog) :is(button:disabled,input:disabled) { cursor: not-allowed; }
+  :is(#manager-root,#host-root,dialog) button.manager-button:not(.manager-nav button) {
     min-height: 44px;
     padding: 9px 15px;
     border-radius: 11px;
@@ -85,12 +88,12 @@ body.platform-page[data-product="manager"] {
     gap: 8px;
     transition: background .16s, border-color .16s, box-shadow .16s;
     &:hover:not(:disabled) { color: #0757df; background: #f1f6ff; border-color: #bad4ff; }
-    &.primary { color: white; background: var(--wm-blue); border-color: var(--wm-blue); box-shadow: 0 3px 7px #1165ef21; }
-    &.primary:hover:not(:disabled) { color: white; background: #0657d4; border-color: #0657d4; }
+    &.primary { color: white; background: var(--wm-blue); border-color: var(--wm-blue); box-shadow: 0 3px 7px var(--wm-blue-shadow); }
+    &.primary:hover:not(:disabled) { color: white; background: var(--wm-blue-hover); border-color: var(--wm-blue-hover); }
     &:is(.manager-button-danger,.danger) { background: #fff9f9; color: #bd2535; border-color: #ffcad0; }
     &.danger:is(.primary,.manager-reset-button), &:is(.manager-button-danger,.danger):hover:not(:disabled) { color: #fff; background: #b42318; border-color: #b42318; }
   }
-  :is(#manager-root,dialog) :is(input:not([type="radio"],[type="checkbox"],[type="range"],[type="color"]),textarea,select) {
+  :is(#manager-root,#host-root,dialog) :is(input:not([type="radio"],[type="checkbox"],[type="range"],[type="color"]),textarea,select) {
     color: var(--wm-ink);
     background-color: white;
     border: 1px solid #d4e1f5;
@@ -100,16 +103,16 @@ body.platform-page[data-product="manager"] {
     max-width: 100%;
     font-size: 14px;
   }
-  #manager-root .manager-table { color: var(--wm-ink); font-size: 14px; }
-  #manager-root .manager-table th { background: #f6f9fe; color: #50617a; border-color: var(--wm-line); }
-  #manager-root .manager-table td { border-color: #eaf0f8; }
+  :is(#manager-root,#host-root) .manager-table { color: var(--wm-ink); font-size: 14px; }
+  :is(#manager-root,#host-root) .manager-table th { background: #f6f9fe; color: #50617a; border-color: var(--wm-line); }
+  :is(#manager-root,#host-root) .manager-table td { border-color: #eaf0f8; }
   dialog { color: var(--wm-ink); border: 1px solid var(--wm-line); border-radius: 22px; box-shadow: 0 18px 90px #162b5338; }
   dialog::backdrop { background: #1328475c; backdrop-filter: blur(4px); }
   :focus-visible { outline: 3px solid #1366eb; outline-offset: 3px; }
-  :is(#manager-root,dialog) [hidden] { display: none !important; }
-  #manager-root :is(button,summary,details,h3,[tabindex]) { scroll-margin-block: calc(var(--wm-top) + 12px) 90px; }
+  :is(#manager-root,#host-root,dialog) [hidden] { display: none !important; }
+  :is(#manager-root,#host-root) :is(button,summary,details,h3,[tabindex]) { scroll-margin-block: calc(var(--wm-top) + 12px) 90px; }
 }
-body[data-product="manager"] #manager-root {
+body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) {
   .manager-shell { display: block; margin: 0; padding: 0; max-width: none; min-height: calc(100dvh - var(--wm-top)); }
   .manager-main { margin: 0 auto; max-width: 1680px; padding: 26px var(--wm-pad) 80px; width: auto; background: transparent; border: 0; box-shadow: none; }
   .manager-shell:not([data-mode="management"]) { padding-inline-start: var(--wm-rail); }
@@ -229,7 +232,7 @@ body[data-product="manager"] #manager-root {
     background: transparent;
     color: #354765;
     &:hover:not(:disabled) { color: #0757df; background: #f1f6ff; border: 0; }
-    &:is([aria-selected=true],[aria-current=page]) { color: #075fea; background: var(--wm-soft); font-weight: 600; box-shadow: none; }
+    &:is([aria-selected=true],[aria-current=page]) { color: var(--manager-strong); background: var(--wm-soft); font-weight: 600; box-shadow: none; }
     :is(svg,img) { flex: 0 0 20px; width: 20px; height: 20px; }
     .manager-organization-area > &:is([aria-current=page]) { background: #dbe8ff; }
     &:is(.wm-more,.wm-hide) { display: none; }
@@ -270,14 +273,14 @@ body[data-product="manager"] #manager-root {
   .wm-trail:dir(rtl) svg { transform: scaleX(-1); }
 }
 @media (max-width: 1040px) {
-  body.platform-page[data-product="manager"] {
+  body.platform-page:is([data-product="manager"],[data-product="host"]) {
     --wm-top: 61px;
     --wm-pad: clamp(14px,3.8vw,30px);
     --wm-bottom: calc(68px + env(safe-area-inset-bottom,0px));
 
-    #manager-root .manager-main { padding-block: 19px calc(45px + var(--wm-bottom)); }
-    #manager-root .manager-shell:not([data-mode="management"]) { padding-inline-start: 0; }
-    #manager-root :is(.manager-nav,#manager-tabs):not([hidden],:empty) {
+    :is(#manager-root,#host-root) .manager-main { padding-block: 19px calc(45px + var(--wm-bottom)); }
+    :is(#manager-root,#host-root) .manager-shell:not([data-mode="management"]) { padding-inline-start: 0; }
+    :is(#manager-root,#host-root) :is(.manager-nav,#manager-tabs):not([hidden],:empty) {
       position: fixed;
       inset: auto 0 0;
       width: auto;
@@ -314,7 +317,7 @@ body[data-product="manager"] #manager-root {
           line-height: 1.2;
           border-radius: 0;
           background: white;
-          &.wm-active-more { color: #075fea; font-weight: 600; }
+          &.wm-active-more { color: var(--manager-strong); font-weight: 600; }
           &:is([aria-selected=true],[aria-current=page],.wm-active-more)::before {
             content: "";
             position: absolute;
@@ -335,15 +338,15 @@ body[data-product="manager"] #manager-root {
         .wm-hide { display: flex; order: -1; transform: rotate(45deg); width: 44px; margin-inline-start: auto; }
       }
     }
-    &:has(#manager-root .manager-shell) {
+    &:has(:is(#manager-root,#host-root) .manager-shell) {
       --founder-launcher-bottom: calc(var(--wm-bottom) + 12px);
       > .a11y-fab { inset-block-end: calc(var(--wm-bottom) + 12px); }
     }
   }
 }
 @media (max-width: 550px) {
-  body[data-product="manager"] #manager-root :is(input:not([type=checkbox],[type=radio]),textarea,select) { font-size: 16px; }
+  body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) :is(input:not([type=checkbox],[type=radio]),textarea,select) { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body[data-product="manager"] *, body[data-product="manager"] *::before, body[data-product="manager"] *::after { transition: none !important; scroll-behavior: auto; }
+  body:is([data-product="manager"],[data-product="host"]) *, body:is([data-product="manager"],[data-product="host"]) *::before, body:is([data-product="manager"],[data-product="host"]) *::after { transition: none !important; scroll-behavior: auto; }
 }

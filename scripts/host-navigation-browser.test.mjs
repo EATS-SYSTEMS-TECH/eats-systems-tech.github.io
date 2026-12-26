@@ -186,9 +186,10 @@ test("Host navigation keeps deep links, aliases, history, the bell and inline ph
   });
   assert.equal(query("view"), null);
 
-  // The shared Manager phone layout keeps authorized navigation inline.
+  // On a phone the menu is Manager's bar at the bottom: the person's own
+  // screens, and "More" for the organization, the simulator and the guides.
   // A view change and background completion preserve the selected URL;
-  // no overlay makes page content inert or traps focus behind a drawer.
+  // nothing makes page content inert or traps focus behind a drawer.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/dashboard/host/");
   await ready();
@@ -197,11 +198,23 @@ test("Host navigation keeps deep links, aliases, history, the bell and inline ph
   assert.equal(await navigation.isVisible(), true);
   assert.equal(await tabbar.isVisible(), false);
   assert.equal(await menu.isVisible(), false);
-  await navigation.locator('button[data-view-id="settings"]').click();
+  const more = page.locator("#host-sidebar .wm-more");
+  const settings = navigation.locator('button[data-view-id="settings"]');
+  assert.equal(await more.getAttribute("aria-expanded"), "false");
+  assert.equal(await settings.isVisible(), false);
+  await more.click();
+  assert.equal(await more.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Escape");
+  assert.equal(await settings.isVisible(), false, "Escape closes the menu");
+  assert.equal(await more.evaluate((node) => node === document.activeElement), true);
+  await more.click();
+  await settings.click();
   assert.equal(query("view"), "settings");
+  assert.equal(await settings.isVisible(), false, "choosing a screen closes the menu");
   await page.evaluate(() => window.dispatchEvent(new CustomEvent("host:workspace-ready")));
   assert.equal(query("view"), "settings");
   assert.equal(await navigation.isVisible(), true);
+  await more.click();
   await navigation.locator('button[data-view-id="calendar"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(query("view"), "calendar");

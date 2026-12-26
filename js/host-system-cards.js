@@ -5,8 +5,7 @@ import { roleLabel } from "./host-role-badge.js";
 import { requestWithRecentIdentity } from "./host-recent-identity.js";
 import { createManagerSystemCard } from "./manager-system-card.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
-import { managerGuideArt } from "./manager-guide-image.js";
-import { attachManagerGuideNavigation } from "./manager-guide-navigation.js";
+import { workspaceText } from "./workspace-copy.js";
 import { systemIconSrc } from "./wifigate-system-icons.js";
 import {
   isRollerShutter,
@@ -115,8 +114,6 @@ export const organizationBadge = (name) => badge(name, "org");
 export const notLinkedBadge = () => badge(hostText("Not linked"), "none");
 export const examplePill = () => badge(hostText("Example"), "example");
 
-const workspaceText = (he, en) => (hostLanguage === "he" ? he : en);
-
 // The same Manager card component renders Host's real systems and examples.
 // Host actions remain in its workspace, with their original authority checks
 // and callbacks. The list itself has one consistent primary action.
@@ -129,7 +126,7 @@ export function systemCard(
   const footer = node("div", undefined, { class: "manager-system-actions" });
   const open = node(
     "button",
-    workspaceText("פתיחת סביבת ניהול", "Open workspace"),
+    workspaceText(hostLanguage, "פתיחת סביבת ניהול", "Open workspace"),
     {
       class: "manager-button primary manager-system-open",
       type: "button",
@@ -206,7 +203,7 @@ function openSystemWorkspace(card, system, { trigger, actions, badges }) {
     },
     true,
   );
-  const close = node("button", workspaceText("סיום וחזרה", "End and return"), {
+  const close = node("button", workspaceText(hostLanguage, "סיום וחזרה", "End and return"), {
     type: "button",
     class: "manager-button",
     "data-action": "close-workspace",
@@ -260,6 +257,7 @@ export function appSteps(organization) {
   for (const text of [
     hostText("In the WIFIGATE app, open your profile."),
     workspaceText(
+      hostLanguage,
       "בחרו WIFIGATE For Business ואז WIFIGATE Host.",
       "Choose WIFIGATE For Business, then WIFIGATE Host.",
     ),
@@ -274,46 +272,6 @@ export function appSteps(organization) {
     list.append(step);
   }
   return list;
-}
-
-// "How do I add a system?": Manager's setup guide (progress, step markers,
-// one step card at a time, Previous and Next) with Host's three app steps.
-// Reading it never adds a system.
-export function systemSetupGuide(organization) {
-  const guide = node("details", undefined, {
-    class: "manager-setup-guide dashboard-examples",
-  });
-  guide.append(
-    node(
-      "summary",
-      workspaceText("איך מוסיפים מערכת?", "How do I add a system?"),
-    ),
-    node(
-      "p",
-      hostText(
-        "Systems you add from the WIFIGATE app. Link one to an organization to use it there.",
-      ),
-    ),
-  );
-  const steps = appSteps(organization);
-  [...steps.children].forEach((step, index) => {
-    const sentence = step.textContent;
-    step.dataset.step = String(index + 1);
-    const copy = node("div", undefined, { class: "manager-setup-step-copy" });
-    copy.append(managerGuideArt(["profile", "choose", "system"][index]), node("strong", sentence, { dir: "auto" }));
-    step.replaceChildren(copy);
-  });
-  attachManagerGuideNavigation({
-    guide,
-    steps,
-    language: hostLanguage,
-    labels: [workspaceText("החשבון", "Account"), "Host", workspaceText("המערכת", "System")],
-    completionText: workspaceText(
-      "עברתם את שלושת שלבי ההדרכה. כעת רעננו את ״המערכות שלי״ ובדקו שהמערכת שהוספתם מופיעה ברשימה.",
-      "You've reached the end of the three-step guide. Now refresh My systems and check that the system you added appears in the list.",
-    ),
-  });
-  return guide;
 }
 
 // One sentence, an optional ⓘ and an optional set of steps or one action.
@@ -526,20 +484,35 @@ export function openSystemDialog({
   for (const open of document.querySelectorAll("dialog.system-dialog[open]"))
     open.close();
   const id = `system-dialog-${++dialogs}`;
+  // As in Manager: a plain question has a symbol and centred text. A dialog
+  // with something to choose or fill in has neither.
+  const intent = danger ? "danger" : build ? undefined : "confirm";
   const returnFocus = trigger?.workspaceTrigger ?? trigger;
   const dialog = node("dialog", undefined, {
     class: `manager-confirm-dialog system-dialog${danger ? " system-dialog--danger" : ""}`,
+    ...(intent ? { "data-intent": intent } : {}),
     "aria-labelledby": `${id}-title`,
     ...(text ? { "aria-describedby": `${id}-text` } : {}),
   });
   const form = node("form", undefined, {
     class: "manager-form system-dialog__form",
   });
-  const heading = node("h2", title, { id: `${id}-title`, dir: "auto" });
+  const heading = node("h2", undefined, {
+    id: `${id}-title`,
+    class: "manager-confirm-title",
+    dir: "auto",
+  });
+  const question = node("span", title);
+  if (intent) {
+    const symbol = managerUiIcon(danger ? "warning" : "info");
+    symbol.classList.add("manager-confirm-symbol");
+    heading.append(symbol);
+  }
+  heading.append(question);
   const description = text
     ? node("p", text, {
         id: `${id}-text`,
-        class: "system-dialog__text",
+        class: "manager-confirm-message system-dialog__text",
         dir: "auto",
       })
     : undefined;
@@ -557,15 +530,14 @@ export function openSystemDialog({
   });
   const confirm = node("button", submitLabel, {
     type: "submit",
-    class: danger
-      ? "manager-button manager-button-danger button-danger-solid"
-      : "manager-button primary",
+    class: `manager-button primary${danger ? " danger" : ""}`,
   });
   const cancel = node("button", hostText("Cancel"), {
     type: "button",
     class: "manager-button button-secondary",
   });
-  actions.append(confirm, cancel);
+  // As in Manager: Cancel, then the action itself.
+  actions.append(cancel, confirm);
   form.append(status, extra, actions);
   dialog.append(form);
   let busy = false;
@@ -579,14 +551,14 @@ export function openSystemDialog({
     confirm.remove();
     cancel.textContent = hostText("Close");
     if (refused) {
-      heading.textContent = refused;
+      question.textContent = refused;
       description?.remove();
       dialog.setAttribute("aria-describedby", status.id);
     }
     if (next) {
       next.classList.remove("button-secondary");
       next.classList.add("primary");
-      actions.prepend(next);
+      actions.append(next);
     }
     focusAfter = next ?? cancel;
   };

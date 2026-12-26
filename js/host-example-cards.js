@@ -1,5 +1,7 @@
 import { hostText, hostLanguage } from "./host-locale.js";
 import { node } from "./host-ui.js";
+import { presentManagerExamples } from "./manager-presentation.js";
+import { workspaceText } from "./workspace-copy.js";
 import {
   exampleSystems,
   readExampleLinks,
@@ -16,37 +18,31 @@ import {
 } from "./host-system-cards.js";
 import { openTryIt } from "./host-try-it.js";
 
-// The "Examples" group uses the same system cards as Manager and real Host
-// systems. They cannot be removed. "Open workspace" opens the
-// simulator. For everyone who reaches it, with or without a Host plan,
-// each example carries its link badge ("Not linked" or an organization) and
-// "Link to organization" / "Unlink", which only change that badge in this
-// browser (any organization the person belongs to). Nothing about it ever
-// reaches the server, a calendar or a booking.
-let groups = 0;
-export async function renderExampleGroup(
-  container,
+// Example systems, a page of its own from the menu's simulator, for everyone
+// who reaches the dashboard, with or without a Host plan. It uses the same
+// system cards as Manager and real Host systems. They cannot be removed.
+// "Open workspace" opens the simulator. Each example carries its link badge
+// ("Not linked" or an organization) and "Link to organization" / "Unlink",
+// which only change that badge in this browser (any organization the person
+// belongs to). Nothing about it ever reaches the server, a calendar or a
+// booking.
+export async function renderExamples(
+  panel,
   { user, organizations = [], isCurrent },
 ) {
-  const titleId = `examples-title-${++groups}`;
-  const group = node("details", undefined, {
-    class: "manager-examples systems-group systems-group--examples dashboard-examples",
-    "aria-labelledby": titleId,
-    "data-examples": "",
-  });
-  const heading = node("summary", undefined, {
-    id: titleId,
-    class: "systems-group__title",
-  });
-  heading.append(node("span", hostText("Examples")));
+  const view = node("section", undefined, { class: "manager-view systems-view" });
+  const group = node("section", undefined, { "data-examples": "" });
   const holder = systemGrid([]);
   holder.classList.add("manager-example-grid");
-  group.append(
-    heading,
-    node("p", hostText("Examples always stay here so you can try things. They never open a gate."), { class: "manager-muted" }),
-    holder,
-  );
-  container.prepend(group);
+  group.append(holder);
+  view.append(group);
+  presentManagerExamples({
+    view,
+    section: group,
+    language: hostLanguage,
+    product: "Host",
+  });
+  panel.append(view);
   let links = await readExampleLinks(user.uid);
   if (!isCurrent?.()) return;
   const known = (link) =>
@@ -90,7 +86,7 @@ export async function renderExampleGroup(
                 class: "manager-system-menu host-example-options",
               });
               const summary = node("summary", "⋯", {
-                "aria-label": hostLanguage === "he" ? "פעולות מערכת" : "System actions",
+                "aria-label": workspaceText(hostLanguage, "פעולות מערכת", "System actions"),
               });
               const options = node("div", undefined, {
                 class: "manager-system-options",

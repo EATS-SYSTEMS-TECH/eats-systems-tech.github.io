@@ -1,21 +1,27 @@
-/* Host uses the real Manager components and geometry, with blue accents.
-   Loaded last, after manager-dashboard.css, dashboard-header.css and
-   role-guide.css (the same order as /dashboard/manager/). This layer only
-   remaps colour: where Manager paints its orange accent, Host paints its
-   blue. Semantic colours (owner amber, Dual Control, danger red, calendar
-   statuses) stay as they are. */
+/* Host is WIFIGATE Manager's workspace in Host's own blue. The page loads the
+   same sheets as /dashboard/manager/ (manager-dashboard.css, the site theme,
+   organizations and dialogs) and this one last. It holds Host's colours, the
+   few places where Host's markup differs and the accents of the founders'
+   preview, which shows these components without the site theme. Semantic
+   colours (owner amber, Dual Control, danger red, calendar statuses) stay as
+   they are. */
 body.host-app.host-manager-workspace[data-product="host"] {
   padding: 0;
-  font-size: 16px;
-  --host-tint-line: #cfe0ff;
+  background: var(--wm-bg);
+  --wm-blue: #0a55d9;
+  --wm-blue-hover: #0848bb;
+  --wm-blue-shadow: #0a55d921;
+  --wm-soft: #eaf2ff;
+  --manager-strong: #0848bb;
+}
+.founder-preview-host.host-manager-workspace {
   --manager-accent: var(--host, #0b63ff);
-  --manager-strong: var(--host-strong, #0a55d9);
-  --manager-soft: var(--host-soft, #eaf2ff);
   --dashboard-accent: var(--host, #0b63ff);
   --dashboard-soft: var(--host-soft, #eaf2ff);
   --focus: #0b63ff;
 }
-.host-manager-workspace .host-manager-shell { --manager-accent: var(--host); }
+/* manager-dashboard.css paints the accent on the shell itself. */
+.host-manager-workspace .host-manager-shell { --manager-accent: var(--wm-blue, var(--host, #0b63ff)); }
 
 /* Host keeps its drawer markup for older pages; the shared layout never
    shows it. The title stays for screen readers only. */
@@ -34,16 +40,16 @@ body.host-app.host-manager-workspace[data-product="host"] {
   white-space: nowrap;
 }
 .host-manager-workspace #host-section-navigation { display: contents; }
-.host-manager-workspace #main-content.manager-main { width: auto; max-width: none; min-width: 0; margin: 0; padding: 0; }
 
 /* With no navigation (a pending account, an access error) the workspace is
    one column, as Manager's management mode. */
-.host-manager-workspace .manager-shell:has(> .manager-nav[hidden]),
-.host-manager-workspace.host-menu-empty .manager-shell { grid-template-columns: minmax(0, 1fr); }
+body.host-manager-workspace #host-root .host-manager-shell:has(> .manager-nav[hidden]),
+body.host-manager-workspace.host-menu-empty #host-root .host-manager-shell { padding-inline-start: 0; }
+body.host-manager-workspace #host-root .host-manager-shell:has(#dashboard-content[hidden]) { min-height: 0; }
 
 /* Access check: Manager's status line and retry under the header. The
    title stays for screen readers; the status sentence says what happened. */
-.host-manager-workspace #access-panel { margin: 0 0 24px; padding: 0; border: 0; background: none; box-shadow: none; text-align: start; }
+.host-manager-workspace #access-panel { margin: 26px var(--wm-pad) 24px; padding: 0; border: 0; background: none; box-shadow: none; text-align: start; }
 .host-manager-workspace #access-panel > h2 {
   position: absolute;
   width: 1px;
@@ -76,8 +82,6 @@ body.host-app.host-manager-workspace[data-product="host"] {
 .host-manager-workspace .manager-confirm-dialog button.manager-button.primary { background: #0a55d9; border-color: #0a55d9; color: #fff; }
 .host-manager-workspace .manager-shell button.manager-button.primary:hover:not(:disabled),
 .host-manager-workspace .manager-confirm-dialog button.manager-button.primary:hover:not(:disabled) { background: #0848bb; border-color: #0848bb; color: #fff; }
-.host-manager-workspace .manager-confirm-dialog button.manager-button-danger { background: #b42318; border-color: #b42318; color: #fff; }
-.host-manager-workspace .manager-confirm-dialog button.manager-button-danger:hover:not(:disabled) { background: #8e2018; border-color: #8e2018; color: #fff; }
 .host-manager-workspace #host-platform-navigation { display: contents; }
 .platform-page.host-manager-workspace .manager-platform-entry { background: #0a55d9; border-color: #0a55d9; color: #fff; box-shadow: 0 8px 24px #0a55d926; }
 .platform-page.host-manager-workspace .manager-platform-entry:hover:not(:disabled) { background: #0848bb; border-color: #0848bb; color: #fff; }
@@ -96,8 +100,6 @@ body.host-app.host-manager-workspace[data-product="host"] {
 .host-manager-workspace .manager-setup-guide .manager-setup-steps > li::before { border-color: #cfe0ff; }
 .host-manager-workspace .manager-shell .manager-setup-controls button:not(.manager-setup-next) { border-color: #cfe0ff; background: #f5f9ff; color: #0848bb; }
 .host-manager-workspace .manager-setup-screenshot-button:focus-visible { outline-color: #0b63ff; }
-/* Host's guide has three steps. */
-.host-manager-workspace .manager-setup-markers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 body.host-manager-workspace[data-product="host"] .manager-setup-guide > summary::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a55d9' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.6-2.5 2-2.5 3.5'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E"); }
 .host-manager-workspace .manager-system-menu summary:hover,
 .host-manager-workspace .manager-system-menu[open] summary { color: #0a55d9; background: #eaf2ff; border-color: #cfe0ff; }
@@ -147,11 +149,25 @@ body.host-manager-workspace[data-product="host"] .manager-setup-guide > summary:
   line-height: 1;
 }
 .host-manager-workspace #host-section-navigation [data-invitation-count]:empty { display: none; }
+@media (max-width: 1040px) {
+  /* In the bottom bar the count sits on the icon's corner. */
+  .host-manager-workspace #host-section-navigation #join-organization { position: relative; }
+  .host-manager-workspace #host-section-navigation [data-invitation-count]:not(:empty) {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: calc(50% + 5px);
+    min-width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0 4px;
+    background: #0a55d9;
+    color: #fff;
+    font-size: 10px;
+  }
+}
 
-
-/* Host's organization cards have no linked-systems tile, so they keep
-   Manager's card rows without the extra height that tile fills. */
-.host-manager-workspace .host-organizations .manager-card.manager-org-column { min-height: 0; grid-template-rows: auto auto auto; }
+/* Host's organization cards have no owner or linked-systems line. */
+body.host-manager-workspace #host-root .host-organizations .manager-card.manager-org-column { grid-template-rows: 172px 1fr auto; }
 
 /* host-portal.css gives every #host-management disclosure a 12px margin;
    Manager's disclosures and menus keep their own. */

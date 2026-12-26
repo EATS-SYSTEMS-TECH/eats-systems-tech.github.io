@@ -47,7 +47,8 @@
 }
 /* A screen or card that takes focus after a view change (tabindex -1) is a
    reading position, not a control: no ring around the whole panel. */
-.host-app [tabindex="-1"]:focus-visible {
+.host-app [tabindex="-1"]:focus-visible,
+.host-app #host-root [tabindex="-1"]:focus-visible:not(.manager-organization-person-column) {
   outline: none;
 }
 .host-app button:disabled {
@@ -100,12 +101,14 @@
   font-size: 18px;
   font-weight: 700;
 }
-:where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) :where(p):where(:not(#host-management [class*="manager-"] *, dialog[class*="manager-"] *)) {
-  color: var(--muted);
+:where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) :where(p) {
   line-height: 1.7;
 }
-:where(.host-app #host-management) button:where(:not([class*="manager-"], .info-tip__button)),
-:where(.host-app) dialog:not(.mfa-dialog) button:where(:not([class*="manager-"], .info-tip__button)),
+:where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) :where(p):where(:not(#host-management [class*="manager-"] *, dialog[class*="manager-"] *)) {
+  color: var(--muted);
+}
+:where(.host-app #host-management) button:where(:not([class*="manager-"], .wm-local-toggle, .wm-modes *, .info-tip__button)),
+:where(.host-app) dialog:not(.mfa-dialog) button:where(:not([class*="manager-"], .wm-local-toggle, .wm-modes *, .info-tip__button)),
 :where(.host-app) :where(.button-link),
 :where(.host-app) a:where(.button-link) {
   box-sizing: border-box;
@@ -131,8 +134,8 @@
 }
 /* The primary hover never reaches a secondary or danger button: each keeps
    its own hover below. */
-:where(.host-app #host-management) button:where(:not([class*="manager-"], .info-tip__button, .button-secondary, .button-danger, .button-danger-solid)):hover:not(:disabled),
-:where(.host-app) dialog:not(.mfa-dialog) button:where(:not([class*="manager-"], .info-tip__button, .button-secondary, .button-danger, .button-danger-solid)):hover:not(:disabled) {
+:where(.host-app #host-management) button:where(:not([class*="manager-"], .wm-local-toggle, .wm-modes *, .info-tip__button, .button-secondary, .button-danger, .button-danger-solid)):hover:not(:disabled),
+:where(.host-app) dialog:not(.mfa-dialog) button:where(:not([class*="manager-"], .wm-local-toggle, .wm-modes *, .info-tip__button, .button-secondary, .button-danger, .button-danger-solid)):hover:not(:disabled) {
   border-color: #0848bb;
   background: #0848bb;
   color: #ffffff;
@@ -202,7 +205,7 @@
   margin: 0;
   padding: 0;
 }
-:where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) label {
+:where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) label:where(:not(.wm-search, .manager-systems-row-search)) {
   color: var(--label);
   font-size: 13px;
   font-weight: 600;
@@ -458,114 +461,63 @@
   flex: 1 1 auto;
   min-height: 48px;
 }
-.host-app .settings-body > [role="tabpanel"] {
-  margin: 0;
-}
 
-/* Settings tabs in Manager's organization-settings language: the heading
-   card, then one settings card per part, 20px apart. */
-.host-app #host-management .settings-body > [role="tabpanel"]:not([hidden]) {
-  display: grid;
-  gap: 20px;
-  min-width: 0;
-}
-.host-app #host-management .settings-body > [role="tabpanel"] > .host-settings-heading {
-  margin: 0 0 2px;
-  padding: 22px 24px;
-  border: 1px solid #dee7f1;
-  border-radius: 16px;
-  background: linear-gradient(115deg, #f3f7fd, #fff);
-}
-.host-app #host-management .host-settings-heading .manager-section-identity { align-items: center; }
-.host-app #host-management .host-settings-heading h2 {
-  margin: 0;
-  color: #1e344e;
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.025em;
-}
-.host-app #host-management .host-settings-heading .manager-people-eyebrow {
-  display: block;
-  margin-bottom: 5px;
-  color: #6d86a1;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.03em;
-}
-.host-app #host-management .host-settings-heading > button.manager-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  border-radius: 12px;
-}
-.host-app #host-management .host-settings-heading > button svg { width: 17px; height: 17px; }
+/* A settings tab is Manager's organization page (.manager-organization-workspace
+   in css/manager-organizations.css): its title, then one card per part. */
 .host-app #host-management .host-settings-group {
   display: grid;
-  gap: 20px;
+  gap: 16px;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
 }
-.host-app #host-management .host-settings-group > p { margin: 0; color: #60718a; font-size: 14px; line-height: 1.7; }
-.host-app #host-management .host-settings-card.manager-settings-card {
+.host-app #host-management .host-settings-group > p { margin: 0; color: var(--wm-muted); font-size: 14px; line-height: 1.7; }
+.host-app #host-management .host-settings-card {
   box-sizing: border-box;
   min-width: 0;
   margin: 0;
-  padding: 26px;
-  border: 1px solid #dfe7f1;
-  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--wm-line);
+  border-radius: 17px;
   background: #ffffff;
-  box-shadow: 0 3px 15px #17365303;
+  box-shadow: none;
 }
 .host-app #host-management .host-settings-card > * + * { margin-top: 0; }
 .host-app #host-management .host-settings-card > :not(:last-child, .manager-settings-card-heading, [hidden], :empty) { margin-bottom: 16px; }
 .host-app #host-management .host-settings-card > .manager-settings-card-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
-  color: #3b526e;
+  gap: 12px;
+  margin: 0 0 16px;
 }
-.host-app #host-management .host-settings-card > .manager-settings-card-heading > svg {
-  flex: none;
-  width: 19px;
-  height: 19px;
-  padding: 8px;
-  box-sizing: content-box;
-  border-radius: 9px;
-  background: #eff5fc;
-  color: #6e8eaf;
-}
+.host-app #host-management .host-settings-card > .manager-settings-card-heading > :is(h2, h3) { margin: 0; }
 .host-app #host-management .host-settings-card > .manager-settings-card-heading > :is(h2, h3),
 .host-app #host-management .host-settings-card > :is(h2, h3).manager-settings-card-heading {
-  display: block;
-  margin: 0;
-  color: #243a54;
-  font-size: 15px;
+  color: var(--wm-ink);
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.5;
   letter-spacing: 0;
 }
 .host-app #host-management .host-settings-card > .view-heading.manager-settings-card-heading > .info-tip { margin: 0; }
-.host-app #host-management .host-settings-card p { color: #60718a; font-size: 14px; line-height: 1.7; }
-.host-app #host-management .host-settings-card h3:not(.manager-settings-card-heading) {
+.host-app #host-management .host-settings-card p { color: var(--wm-muted); font-size: 14px; line-height: 1.7; }
+.host-app #host-management .host-settings-card h3:where(:not(.manager-settings-card-heading, .manager-settings-card-heading > *)) {
   margin: 0 0 10px;
-  color: #243a54;
+  color: var(--wm-ink);
   font-size: 15px;
   font-weight: 700;
 }
-/* Manager's form fields: full width, 46px, radius 10. */
+/* Manager's form fields: full width, 46px. */
 .host-app #host-management .host-settings-card form { max-width: none; }
 .host-app #host-management .host-settings-card :is(input, select, textarea):where(:not([type="checkbox"], [type="radio"])) {
   width: 100%;
   min-height: 46px;
-  border-color: #dce4ee;
+  border-color: var(--wm-line);
   border-radius: 10px;
-  background: #fbfcfe;
-  color: #182d48;
+  background: #ffffff;
+  color: var(--wm-ink);
 }
 .host-app #host-management .host-settings-card label:where(:not(.choice, .connect-switch, :has(> input[type="checkbox"]), :has(> input[type="radio"]))) {
   color: #53677f;
@@ -627,7 +579,12 @@
   color: var(--ink);
 }
 
-/* Join an organization: Manager's invitation rows. */
+/* Join an organization: Manager's page title and invitation rows. */
+.host-app #host-management .join-view > .view-heading { margin-bottom: 18px; }
+.host-app #host-management .join-view > .view-heading > h2 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.25;
+}
 .join-view__rows {
   display: grid;
   gap: 12px;
@@ -1581,7 +1538,8 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   width: 100%;
   box-sizing: border-box;
 }
-.host-app .settings-status:empty {
+.host-app .settings-status:empty,
+.host-app [data-workspace-billing] > [role="status"]:empty {
   display: none;
 }
 .host-app .settings-status,
@@ -1589,73 +1547,22 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   margin: 0;
   color: var(--ink);
 }
-.team-list {
-  display: grid;
-  gap: 10px;
-  margin: 12px 0 20px;
-  padding: 0;
-  list-style: none;
-}
-/* A team member is Manager's organization person row. */
-.team-member {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  padding: 14px;
-  border: 1px solid #e4eaf1;
-  border-radius: 12px;
-  background: #ffffff;
-}
-.team-member__who {
-  display: flex;
-  flex: 1 1 12rem;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  color: #20364e;
-  font-size: 14px;
-}
-.host-app .team-member__avatar {
-  display: grid;
-  place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #eef4fb;
-  color: #3e6590;
-  font-size: 15px;
-  font-weight: 650;
-}
-.team-member__email {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.team-member__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-/* Team in Manager's people columns: a row is a tinted avatar, the email
-   with its role and access, and Change at the end. */
-.host-app #host-management .team-people { margin: 0; }
-.host-app #host-management .team-role-column .team-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.host-app #host-management .team-role-column .team-member {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-}
-.host-app #host-management .team-role-column .team-member__who { display: grid; gap: 6px; min-width: 0; }
-.host-app #host-management .team-role-column .team-member__email { color: #36516d; font-size: 13px; font-weight: 600; }
-.host-app #host-management .team-role-column .team-member > :is(button, .info-tip) { margin: 0; }
-.host-app #host-management .team-pending > summary .manager-organization-people-count { margin-inline-start: 10px; }
-.host-app #host-management .team-pending .team-invitations { margin-top: 4px; }
-.host-app #host-management .team-pending p { line-height: 1.7; }
-/* Change and Cancel line up at the row's end, whatever the badges' width. */
-.host-app .team-member > button {
-  margin-inline-start: auto;
+/* The team is Manager's organization people. Host's own: where an invitation
+   stands, under its email, and one form line on a wide screen. */
+.host-app .team-view { display: grid; gap: 16px; min-width: 0; margin: 0; }
+.host-app .team-view .manager-organization-person-column { scroll-margin-top: 92px; }
+.host-app #host-management .team-view .manager-organization-person > :is(button, .info-tip) { margin: 0; }
+.host-app #host-management .team-invitation .manager-member-details { display: grid; justify-items: start; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.host-app #host-management .team-invitation__state { margin: 0; color: var(--wm-muted); font-size: 13px; line-height: 1.5; }
+.host-app #host-management .team-invitations > .manager-button { margin: 12px 18px; }
+@media (min-width: 900px) {
+  .host-app #host-management .team-invite form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+  }
+  .host-app #host-management .team-invite form > * { margin: 0; }
 }
 /* Settings → Plan & statements and Support: parts with a heading and its
    ⓘ, divided by a line; buttons in one row. */
@@ -1700,19 +1607,6 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
 .host-app .support-approval details {
   margin: 0;
 }
-.team-invitations {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
-.host-app .team-invitation__state {
-  order: 1;
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 /* A choice card (radio or checkbox in a bordered row). */
 .host-app fieldset.choice-list {
   display: grid;
@@ -1741,6 +1635,10 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
+}
+.host-app label.choice > input:is([type="checkbox"], [type="radio"]) {
+  min-height: 18px;
+  padding: 0;
 }
 .host-app label.choice:has(input:checked) {
   border-color: #a9c7ff;
@@ -1856,22 +1754,18 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
 .systems-view > .empty-state {
   margin-bottom: 20px;
 }
+/* Manager's numbered steps; here each step is one line. */
 .empty-state .app-steps {
-  display: grid;
-  gap: 10px;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: app-step;
 }
 .empty-state .app-steps li {
-  display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
   color: var(--ink);
   font-weight: 600;
-  counter-increment: app-step;
+}
+.empty-state .app-steps li::before {
+  grid-row: 1;
+  align-self: center;
 }
 .system-action-blocked {
   display: inline-flex;
@@ -1944,17 +1838,6 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
 }
 .host-app dialog .system-dialog__text {
   margin: 0;
-}
-.system-dialog__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fee4e2;
-  color: var(--danger);
-  font-size: 20px;
-  font-weight: 700;
 }
 .host-app dialog .system-dialog__status {
   margin: 0;
@@ -2238,7 +2121,8 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   text-align: start;
 }
 
-/* Legal links under the content, in Manager's neutral small type. */
+/* Legal links under the content, in Manager's neutral small type; beside the
+   menu they are centred on the page, not under the menu. */
 .host-app .portal-legal {
   gap: 8px 16px;
   margin-top: 24px;
@@ -2248,6 +2132,13 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
 }
 .host-app .portal-legal a {
   color: #617184;
+}
+@media (min-width: 1041px) {
+  .host-app:not(.host-menu-empty):has(#host-root .manager-nav:not([hidden])) .portal-legal { padding-inline-start: var(--wm-rail); }
+}
+/* The accessibility statement below them stays clear of the round button. */
+@media (max-width: 600px) {
+  .host-app nav.portal-legal { padding-block-end: 8px; }
 }
 
 @media (max-width: 600px) {
@@ -2306,6 +2197,11 @@ html[dir="rtl"] .host-app dialog.booking-sheet {
   }
   :where(.host-app #host-management, .host-app dialog:not(.mfa-dialog)) :is(input, select, textarea):where(:not([type="checkbox"], [type="radio"])) {
     font-size: 16px;
+  }
+  /* A checkbox line is a finger high; its margins become part of it. */
+  :where(.host-app) label:where(:has(> input[type="checkbox"]), :has(> input[type="radio"])) {
+    min-height: 44px;
+    margin-block: 0;
   }
   .host-app .calendar-heading h2 {
     font-size: 24px;

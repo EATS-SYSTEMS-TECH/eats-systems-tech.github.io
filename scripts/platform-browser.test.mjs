@@ -342,12 +342,13 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
         assert.ok(box && box.height <= 48, "Host navigation items stay compact");
       }
 
-      // Host's shared navigation scrolls with the document, including on
-      // narrow screens. Every item must be reachable without a drawer.
+      // Beside the page the menu stays in place and scrolls by itself, so
+      // every item can be reached in a low window.
       await page.setViewportSize({ width: 1280, height: 240 });
       await page.mouse.move(100, 160);
       await page.mouse.wheel(0, 600);
-      await page.waitForFunction(() => window.scrollY > 0);
+      await page.waitForFunction(() => document.querySelector("#host-sidebar").scrollTop > 0);
+      assert.equal(await page.evaluate(() => window.scrollY), 0, "the page itself stays where it was");
       await invitations.scrollIntoViewIfNeeded();
       const box = await invitations.boundingBox();
       assert.ok(box.y >= 0 && box.y + box.height <= 240);
@@ -361,6 +362,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await page.goForward();
       await hotel.waitFor();
 
+      // On a phone the same three screens are a bar at the bottom, always in reach.
       await page.setViewportSize({ width: 390, height: 420 });
       await systems.click();
       await page.waitForFunction(() => document.body.dataset.hostViewId === "my-systems");
@@ -1810,7 +1812,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
   );
 
   test(
-    "inline phone navigation supports keyboard access and restores focus when the organization menu closes",
+    "the phone menu supports keyboard access and restores focus when the organization menu closes",
     async (t) => {
       const fixture = await scenario(browser, {
         mobile: true,
@@ -1825,6 +1827,15 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       const picker = nav.locator(".manager-organization-picker-trigger");
       assert.equal(await page.locator(".workspace-menu-toggle").isHidden(), true);
       assert.equal(await page.locator("#host-tabbar").isHidden(), true);
+      // The organization and its screens are under "More" in the bottom bar.
+      const more = page.locator("#host-sidebar .wm-more");
+      const openMore = async () => {
+        await more.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await more.getAttribute("aria-expanded"), "true");
+      };
+      assert.equal(await picker.isVisible(), false);
+      await openMore();
       await picker.focus();
       await page.keyboard.press("Enter");
       const option = page.locator('.manager-organization-option[data-organization-id="beach-house"]');
@@ -1832,10 +1843,12 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
       await page.keyboard.press("Escape");
       await option.waitFor({ state: "hidden" });
       assert.equal(await picker.evaluate(node => node === document.activeElement), true);
+      assert.equal(await more.getAttribute("aria-expanded"), "true", "Escape closes only the organization menu");
       const calendar = nav.locator('button[data-view-id="calendar"]');
       await calendar.focus();
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => document.body.dataset.hostViewId === "calendar");
+      assert.equal(await more.getAttribute("aria-expanded"), "false", "choosing a screen closes the menu");
       assert.equal(new URL(page.url()).searchParams.get("view"), "calendar");
       assert.equal(await calendar.getAttribute("aria-current"), "page");
       for (const selector of [".host-topbar", "#main-content", "#host-sidebar"])
@@ -1896,6 +1909,7 @@ describe("shared login, product isolation, MFA, safe redirects and session clean
         await page.waitForFunction(() => document.body.dataset.hostViewId === "choose-organization");
         await page.locator('[data-organization="fixture-org"]').getByRole("button", { name: "Open organization" }).click();
         await page.waitForFunction(() => document.body.dataset.hostViewId === "systems");
+        await page.locator("#host-sidebar .wm-more").click();
         await page.locator('#host-section-navigation button[data-view-id="systems"]').waitFor();
         assert.equal(await page.locator("#host-tabbar").isVisible(), false);
         const views = await page

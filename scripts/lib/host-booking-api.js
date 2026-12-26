@@ -394,6 +394,7 @@ export function installHostApi(state) {
 // Builds the workspace for state.identity in this page.
 export async function startWorkspace(state, { locale = false } = {}) {
   if (locale) {
+    await import("/js/host-copy.js");
     const { initializeHostLocale } = await import("/js/host-locale.js");
     initializeHostLocale();
   }

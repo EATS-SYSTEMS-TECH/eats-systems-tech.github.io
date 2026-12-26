@@ -1,3 +1,4 @@
+import "./host-copy.js";
 import { updateDashboardAccount } from "./dashboard-home-bars.js";
 import { createProfileAvatar } from "./profile-avatar.js";
 import { renderProfileRoles } from "./profile-roles.js";
@@ -21,7 +22,6 @@ import { clearProductSwitcher, renderProductSwitcher } from "./product-switcher.
 import { canPreviewDashboard, clearFounderPreview, mountFounderPreview } from "./founder-preview.js";
 import { watchSession } from "./platform-session.js";
 import { localeQuery } from "./site-locale.js";
-import { loadWorkspaceCopy } from "./workspace-copy.js";
 import {
   hostIdentity,
   portalState,
@@ -44,7 +44,6 @@ import { mountRoleGuideButton } from "./role-guide.js";
 //   holds authenticator setup.
 const $ = (selector) => document.querySelector(selector);
 const language = hostLanguage;
-await loadWorkspaceCopy(language);
 const pickerPath = "/dashboard/" + localeQuery(language);
 let currentUser;
 let identity;

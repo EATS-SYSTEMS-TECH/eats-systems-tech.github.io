@@ -149,6 +149,8 @@ test("Host API keys: role actions, UTC usage, safe code examples, paid consent a
         fullPage: true,
       });
     }
+    // A phone keeps the organization's screens under "More".
+    await page.locator("#host-sidebar .wm-more").click();
     await page
       .locator('#host-section-navigation [data-view-id="settings"]')
       .click();

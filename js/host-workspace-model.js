@@ -1,4 +1,4 @@
-// The Host dashboard's views, in sidebar order. What a person sees comes from
+// The Host dashboard's views. What a person sees comes from
 // the Host plan (My systems) and from the selected organization's
 // workspace.permissions — never from role names. A view that is never allowed
 // is not built at all, so its navigation item stays hidden.
@@ -7,6 +7,9 @@
 //   scope "platform": the WIFIGATE operator (Host admin) — built by the
 //                     administrator overview, not by the workspace.
 //   permission:       an organization permission from workspace.permissions.
+//   placement:        "simulator" and "bell" have their own part of the menu;
+//                     "home" is where an organization member without a plan
+//                     starts.
 //   short:            the label in the phone tab bar, when it differs.
 export const workspaceViews = Object.freeze([
   {
@@ -67,6 +70,14 @@ export const workspaceViews = Object.freeze([
     icon: "settings",
     scope: "account",
     selector: '[data-workspace-view="settings"]',
+  },
+  {
+    id: "examples",
+    label: "Example systems",
+    icon: "play",
+    scope: "account",
+    placement: "simulator",
+    selector: '[data-workspace-view="examples"]',
   },
   {
     id: "invitations",

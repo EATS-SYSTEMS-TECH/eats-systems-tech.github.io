@@ -1,6 +1,8 @@
 import { createMySystemsRows } from "./my-systems-rows.js";
 import { systemsEmptyCopy } from "./systems-empty-copy.js";
-import { hostText } from "./host-locale.js";
+import { presentManagerSystems } from "./manager-presentation.js";
+import { openSetupGuide } from "./host-guides.js";
+import { hostText, hostLanguage } from "./host-locale.js";
 import { node, nameBlock } from "./host-ui.js";
 import { readHostPages } from "./host-pages.js";
 import {
@@ -12,20 +14,17 @@ import {
   iconSrc,
   action,
   emptyState,
-  systemSetupGuide,
   openSystemDialog,
   bookingsRefusal,
   changeTracker,
   organizationChoices,
 } from "./host-system-cards.js";
-import { renderExampleGroup } from "./host-example-cards.js";
 
 // My systems: the Host plan holder's own systems, added from the WIFIGATE
 // app. From here a system is linked to an organization where the person is
 // an owner or admin, moved to another one, unlinked, or removed (only while
-// not linked). Dropping its card on another row asks the same questions. The
-// three examples follow the real systems. Organization members without a plan
-// never reach this screen or its routes.
+// not linked). Dropping its card on another row asks the same questions.
+// Organization members without a plan never reach this screen or its routes.
 const mine = "/api/v1/me/systems";
 
 export async function readMySystems(user, isCurrent) {
@@ -123,22 +122,14 @@ export async function renderMySystems(panel, context) {
     }
   }, { name: "refresh" });
   toolbar.append(node("h3", hostText("My systems")), refresh);
-  section.append(systemSetupGuide(), toolbar);
-  const examples = () =>
-    renderExampleGroup(section, {
-      user: context.user,
-      organizations: context.organizations,
-      isCurrent: context.isCurrent,
-    });
+  section.append(toolbar);
   let systems;
   try {
     systems = await context.read();
   } catch (error) {
     if (!context.isCurrent()) return;
-    // A read that fails is one sentence and one action here; the examples
-    // and Try it stay available below it.
+    // A read that fails is one sentence and one action here.
     section.append(readFailure(error, context));
-    await examples();
     return;
   }
   if (!context.isCurrent()) return;
@@ -147,28 +138,41 @@ export async function renderMySystems(panel, context) {
     const empty = node("section", undefined, { class: "manager-empty manager-empty-systems" });
     empty.append(node("h4", copy.title), node("p", copy.description));
     section.append(empty);
-  } else
-    // The same rows as WIFIGATE Manager: one per organization, then no organization.
-    section.append(...createMySystemsRows({
-      systems,
-      organizations: context.organizations ?? [],
-      organizationOf: (system) => system.linkedOrganization?.id ?? null,
-      renderCard: (system) => card(section, system, context),
-      onOpenOrganization: context.openOrganization ? (org) => context.openOrganization(org.id) : undefined,
-      canMoveTo: (org) => !org || openTargets(context.organizations ?? []).includes(org),
-      onMoveSystem: (system, org, element) =>
-        dialogClosed(
-          !org
-            ? unlink(section, system, element, context)
-            : system.linkedOrganization
-              ? move(section, system, element, context, org)
-              : link(section, system, element, context, org),
-        ),
-      closedRowText: (org) =>
-        hostText(serviceBlocked(org) ?? "Only an owner or admin of an organization can link systems to it."),
-      language: document.documentElement.lang === "he" ? "he" : "en",
-    }));
-  await examples();
+  }
+  const organizations = context.organizations ?? [];
+  const language = hostLanguage;
+  // The same rows as WIFIGATE Manager: one per organization, then no organization.
+  section.append(...createMySystemsRows({
+    systems,
+    organizations,
+    organizationOf: (system) => system.linkedOrganization?.id ?? null,
+    renderCard: (system) => card(section, system, context),
+    onOpenOrganization: context.openOrganization ? (org) => context.openOrganization(org.id) : undefined,
+    canMoveTo: (org) => !org || openTargets(organizations).includes(org),
+    onMoveSystem: (system, org, element) =>
+      dialogClosed(
+        !org
+          ? unlink(section, system, element, context)
+          : system.linkedOrganization
+            ? move(section, system, element, context, org)
+            : link(section, system, element, context, org),
+      ),
+    closedRowText: (org) =>
+      hostText(serviceBlocked(org) ?? "Only an owner or admin of an organization can link systems to it."),
+    language,
+  }));
+  // Manager's heading with its drawing, search and views. A change here builds
+  // the page again; the panel keeps the chosen view and the search text.
+  presentManagerSystems({
+    view: section,
+    bar: toolbar,
+    onGuide: openSetupGuide,
+    count: systems.length,
+    organizations: organizations.length,
+    language,
+    product: "Host",
+    state: (panel.systemsView ??= {}),
+  });
 }
 
 function readFailure(error, context) {

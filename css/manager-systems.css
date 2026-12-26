@@ -1,6 +1,6 @@
 /* Shared grid illustration and the personal systems catalogue. */
-html.a11y-reduced-motion body[data-product="manager"] .wm-city { content: url("/assets/img/manager/city.svg#still"); }
-body[data-product="manager"] #manager-root {
+html.a11y-reduced-motion body:is([data-product="manager"],[data-product="host"]) .wm-city { content: url("/assets/img/manager/city.svg#still"); }
+body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) {
   :is(.wm-hero,.manager-primary-control) {
     isolation: isolate;
     display: flex;
@@ -58,7 +58,7 @@ body[data-product="manager"] #manager-root {
     .wm-search input { width: 100%; margin: 0; padding: 8px 12px; padding-inline-start: 40px; }
     .wm-modes { display: flex; flex: none; padding: 4px; background: #e7eef8; border-radius: 12px; gap: 4px; }
     button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 14px; background: transparent; border: 0; border-radius: 9px; color: #415472; font-size: 14px; font-weight: 600; white-space: nowrap; }
-    .wm-modes button:hover { color: var(--wm-blue); }
+    .wm-modes button:hover { color: var(--manager-strong); }
     button[aria-pressed="true"] { background: white; color: var(--wm-blue); box-shadow: 0 1px 4px #19365826; }
     > button.manager-button { height: 44px; padding: 0 16px; flex: none; background: white; border: 1px solid #d5dfec; border-radius: 12px; color: #415472; }
     > button.manager-button:hover { border-color: var(--wm-blue); color: var(--wm-blue); }
@@ -84,6 +84,7 @@ body[data-product="manager"] #manager-root {
     .manager-systems-row-tools { width: auto; flex-wrap: nowrap; }
     .manager-systems-row-tools :is(button,button.manager-button:not(.manager-nav button)) { width: auto; flex: none; background: transparent; display: inline-flex; align-items: center; border: 0; color: var(--wm-blue); min-height: 34px; min-width: 32px; padding: 4px; font-size: 13px; box-shadow: none; }
     .manager-systems-row-tools svg { width: 16px; height: 16px; }
+    .wm-local-toggle { border-radius: 10px; font-weight: 700; }
     .manager-systems-row-tools button.manager-button.manager-systems-row-delete:not(.manager-nav button) {
       gap: 5px;
       padding-inline: 8px;
@@ -171,11 +172,11 @@ body[data-product="manager"] #manager-root {
   }
 }
 @media (max-width: 1280px) and (min-width: 1041px), (max-width: 900px) {
-  body[data-product="manager"] #manager-root .manager-view .manager-grid:has(.manager-system) { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  body[data-product="manager"] #manager-root .manager-view .wm-list .manager-grid:has(.manager-system) { grid-template-columns: minmax(0,1fr); }
+  body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) .manager-view .manager-grid:has(.manager-system) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) .manager-view .wm-list .manager-grid:has(.manager-system) { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 650px) {
-  body[data-product="manager"] #manager-root {
+  body:is([data-product="manager"],[data-product="host"]) :is(#manager-root,#host-root) {
     .wm-hero { padding: 18px 18px 0; flex-direction: column; align-items: stretch; margin: 16px 0; gap: 7px; border-radius: 16px; }
     :is(.wm-hero,.manager-primary-control):dir(ltr), :is(.wm-hero,.manager-primary-control):dir(rtl) {
       background: linear-gradient(20deg,#e3efff,#fff 87%);
@@ -207,6 +208,10 @@ body[data-product="manager"] #manager-root {
     .manager-view .manager-systems-row .manager-systems-row-title { flex: 1 1 104px; }
     /* Tools that do not fit beside the name move to a line of their own. */
     .manager-view .manager-systems-row .manager-systems-row-tools { flex: 0 1 auto; margin-inline-start: auto; }
+    /* The tools look small and are 44px high for a finger. */
+    .manager-view .manager-systems-row .manager-systems-row-tools button { position: relative; }
+    .manager-view .manager-systems-row .manager-systems-row-tools button::after { content: ""; position: absolute; inset: -5px -3px; }
+    .manager-view .manager-systems-row .manager-systems-row-tools .wm-local-toggle::after { inset-inline-start: -9px; }
     .manager-view .manager-systems-row .manager-systems-row-tools button.manager-button.manager-systems-row-delete:not(.manager-nav button) {
       flex: none;
       justify-content: center;

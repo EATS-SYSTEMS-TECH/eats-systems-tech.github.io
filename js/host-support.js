@@ -54,7 +54,7 @@ export function renderSupportDiagnostics({
       type: "submit",
     }),
     output = node("div", undefined, { "aria-live": "polite" });
-  org.pattern = grant.pattern = "[A-Za-z0-9_-]{1,100}";
+  org.pattern = grant.pattern = "[A-Za-z0-9_\\-]{1,100}";
   form.append(load);
   section.append(
     heading(

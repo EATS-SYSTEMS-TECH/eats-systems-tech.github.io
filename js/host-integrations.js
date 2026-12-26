@@ -115,7 +115,7 @@ export async function renderHostIntegrations({
   // Which booking system: its name as it sends it to WIFIGATE.
   const providerForm = node("form", undefined, { class: "connect-inline" });
   const provider = field(providerForm, "Booking system", "provider");
-  provider.pattern = "[A-Za-z0-9_-]+";
+  provider.pattern = "[A-Za-z0-9_\\-]+";
   provider.maxLength = 100;
   provider.dir = "ltr";
   labelTip(
