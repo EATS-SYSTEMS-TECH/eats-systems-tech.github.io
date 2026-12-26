@@ -4,12 +4,12 @@
 // continues to WhatsApp (js/shop-checkout.js). No online payment yet.
 // Delivery details stay in this page's form and the order request only.
 import { cartProduct } from "./cart-cookie.js?v=20261225shutter199";
-import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261225shutter199";
+import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261227coupons1";
 import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225shutter199";
 import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=20261225shutter199";
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
-const loadCheckout = () => import("./shop-checkout.js?v=20261225shutter199");
+const loadCheckout = () => import("./shop-checkout.js?v=20261227coupons1");
 const loadShipping = () => import("./shop-shipping.js?v=20261224copy3");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
@@ -60,20 +60,25 @@ function start() {
     const couponForm = part("coupon");
     const [couponInput, couponApply, couponApplied, couponCode, couponRemove, couponStatus] =
       ["input", "apply", "applied", "code", "remove", "status"].map(couponPart);
-    let coupon = null; // { code, discountPercent } once the API confirmed it
+    let coupon = null; // Only the code and discount terms confirmed by the API.
     let couponChecks = 0;
 
     function renderCoupon() {
       couponForm.hidden = !canUseCoupons();
       couponPart("field").hidden = Boolean(coupon);
       couponApplied.hidden = !coupon;
-      couponCode.textContent = coupon ? `${coupon.code}${coupon.discountPercent ? ` · −${coupon.discountPercent}%` : ""}` : "";
-      const price = coupon?.discountPercent ? totalPrice(orderable()) : null;
-      part("discounted").hidden = price === null;
-      if (price === null) return;
-      const discount = price * coupon.discountPercent / 100;
-      couponPart("discount").textContent = `−${formatPrice(discount)}`;
-      couponPart("total").textContent = formatPrice(price - discount);
+      couponCode.textContent = coupon?.code ?? "";
+      // Match the order service. One fixed discount per order, limited to
+      // priced products. A tracking-only code never implies a price reduction.
+      const price = coupon ? totalPrice(orderable()) : null;
+      const discountCents = price === null ? 0 :
+        Math.min(price * 100, coupon.discountAmountCents || price * coupon.discountPercent);
+      part("discounted").hidden = discountCents === 0;
+      if (!discountCents) return;
+      const amount = formatPrice(discountCents / 100);
+      couponCode.textContent += ` · −${coupon.discountPercent ? coupon.discountPercent + "%" : amount}`;
+      couponPart("discount").textContent = `−${amount}`;
+      couponPart("total").textContent = formatPrice((price * 100 - discountCents) / 100);
     }
 
     async function applyCoupon(value) {
@@ -218,13 +223,33 @@ function start() {
       setStep(1);
     }
 
-    function finish({ orderId, url }) {
+    // Show the saved amounts even for a code entered directly at submission.
+    // Reuse the localized labels and never reconstruct a receipt from a preview.
+    function showCouponReceipt(used) {
+      part("coupon-receipt")?.remove();
+      if (!used || !normalizeCoupon(used.code)) return;
+      const receipt = document.createElement("p");
+      receipt.className = "shop-order__coupon-receipt";
+      const value = (textContent) => Object.assign(document.createElement("bdi"), { dir: "ltr", textContent });
+      receipt.append(copy.couponLabel, " · ", value(used.code));
+      const { subtotalCents, discountCents, totalCents } = used;
+      if (Number.isSafeInteger(discountCents) && discountCents > 0 && Number.isSafeInteger(totalCents) &&
+          totalCents >= 0 && discountCents + totalCents === subtotalCents) {
+        const [discount, total] = part("discounted").querySelectorAll("dt");
+        receipt.append(document.createElement("br"), discount.textContent, " · ", value(`−${formatPrice(discountCents / 100)}`),
+          document.createElement("br"), total.textContent, " · ", value(formatPrice(totalCents / 100)));
+      }
+      part("number").after(receipt);
+    }
+
+    function finish({ orderId, url, coupon: used }) {
       finished = true;
       root.classList.add("shop-order--done");
       layout.hidden = true;
       empty.hidden = true;
       done.hidden = false;
       part("number").textContent = `${text.orderNumber}: ${orderId}`;
+      showCouponReceipt(used);
       part("whatsapp").href = url;
       setStep(3);
       shipping?.form.reset();
@@ -251,6 +276,7 @@ function start() {
       if (!checkout) { showStatus(copy.loadError); return; }
       const code = orderCoupon();
       if (!code && !couponForm.hidden && couponInput.value.trim()) { refuseCoupon(); return; }
+      if (code && canUseCoupons()) saveCoupon(code);
       ++couponChecks;
       couponApply.disabled = false;
       busy = true;
@@ -281,7 +307,7 @@ function start() {
       update();
       if (result.couponRefused) { refuseCoupon(code); return; }
       // Keep the entered fields: a retry reuses the same order number.
-      if (result.failed) showStatus(shipping.text.error);
+      if (result.failed) showStatus(details ? shipping.text.error : copy.couponError);
     }
 
     submit.addEventListener("click", (event) => {
@@ -290,6 +316,13 @@ function start() {
       void send();
     });
     edit.addEventListener("click", () => cart.open());
+    couponInput.addEventListener("input", () => {
+      // Typing over a linked code must win over an earlier request in flight.
+      ++couponChecks;
+      couponApply.disabled = false;
+      couponStatus.textContent = "";
+      saveCoupon(null);
+    });
     couponForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!busy) void applyCoupon(couponInput.value);

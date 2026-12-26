@@ -665,7 +665,8 @@ export function createReservationsAdmin({ root, user, language }) {
         element("bdi", { dir: "ltr", text: reservation.coupon.code }), " · ",
         element("bdi", { dir: "auto", text: reservation.coupon.partnerName }), " · ",
         element("bdi", { dir: "ltr", text: formatPrice(reservation.coupon.totalCents / 100) }),
-        reservation.coupon.discountPercent ? element("bdi", { dir: "ltr", text: " (−" + reservation.coupon.discountPercent + "%)" }) : null) : null,
+        reservation.coupon.discountPercent ? element("bdi", { dir: "ltr", text: " (−" + reservation.coupon.discountPercent + "%)" }) :
+          reservation.coupon.discountCents ? element("bdi", { dir: "ltr", text: " (−" + formatPrice(reservation.coupon.discountCents / 100) + ")" }) : null) : null,
       reservation.notes ? element("div", { className: "order-note" }, text("הערת הלקוח", "Customer note"), " · ",
         element("bdi", { dir: "auto", text: reservation.notes })) : null,
       isShop(reservation) ? null : gallery,

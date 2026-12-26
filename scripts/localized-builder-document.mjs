@@ -290,7 +290,9 @@ export function updateSharedHeader($, data, locale, key) {
   $('head').append(`<link rel="stylesheet" href="${prefix}css/site-header.css?v=20261217langnames1"><link rel="stylesheet" href="${prefix}css/site-cart.css?v=${cartVersion}">`);
   $("script[src*='js/site-account.js']").remove();
   $("script[src*='js/navigation.js']").attr('src', prefix + 'js/navigation.js?v=20261119a11y2').after(`\n  <script src="${prefix}js/site-account.js?v=20261119remember1" defer></script>`);
-  $('body').append(`<script type="module" src="${prefix}js/site-cart.js?v=${cartVersion}"></script>`);
+  // Checkout and the cart must load the same shop-stock module on this page.
+  const cartScriptVersion = key === 'shop/order' ? '20261227coupons1' : cartVersion;
+  $('body').append(`<script type="module" src="${prefix}js/site-cart.js?v=${cartScriptVersion}"></script>`);
 }
 
 // Both executable and JSON-only data scripts use the identical safe boundary.

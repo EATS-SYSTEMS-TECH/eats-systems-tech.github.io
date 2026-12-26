@@ -116,9 +116,14 @@ export type CouponInput = {
   partnerName: string;
   partnerType: PartnerType;
   discountPercent: number;
+  // A fixed discount is once per order. At most one discount may be positive.
+  discountAmountCents?: number;
+  // Optional ISO instants. The start is inclusive and the end exclusive.
+  startsAt?: string | null;
+  endsAt?: string | null;
   active: boolean;
 };
-export type OrderCoupon = Omit<CouponInput, "active"> & {
+export type OrderCoupon = Omit<CouponInput, "active" | "startsAt" | "endsAt"> & {
   code: string;
   units: number;
   subtotalCents: number;
@@ -149,6 +154,8 @@ const base = "/api/v1/product-reservations";
 
 export function adminListCoupons(user: FirebaseUser, period: CouponPeriod) {
   return authenticatedRequest<{
+    // Absent on servers that accept only the original percentage payload.
+    couponPolicyVersion?: number;
     period: CouponPeriod;
     currency: "USD";
     totals: CouponSales;
@@ -157,13 +164,28 @@ export function adminListCoupons(user: FirebaseUser, period: CouponPeriod) {
   }>(profileApi, user, { method: "GET", url: `${base}/admin/coupons`, params: { period } });
 }
 
-export function adminGetCoupon(user: FirebaseUser, code: string) {
+export function adminGetCoupon(user: FirebaseUser, code: string, period?: CouponPeriod) {
   return authenticatedRequest<{
     coupon: Coupon;
+    period?: CouponPeriod;
+    sales?: CouponSales;
     currency: "USD";
-    orders: { id: string; status: ReservationStatus; createdAt: string; units: number; discountPercent: number; totalCents: number }[];
+    orders: {
+      id: string;
+      status: ReservationStatus;
+      createdAt: string;
+      units: number;
+      discountPercent: number;
+      discountAmountCents?: number;
+      discountCents?: number;
+      totalCents: number;
+    }[];
     truncated: boolean;
-  }>(profileApi, user, { method: "GET", url: `${base}/admin/coupons/${encodeURIComponent(code)}` });
+  }>(profileApi, user, {
+    method: "GET",
+    url: `${base}/admin/coupons/${encodeURIComponent(code)}`,
+    ...(period ? { params: { period } } : {}),
+  });
 }
 
 export function adminCreateCoupon(user: FirebaseUser, input: CouponInput & { code: string }) {

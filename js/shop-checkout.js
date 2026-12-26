@@ -4,7 +4,7 @@
 // No online payment. Delivery details travel only in the order request: never
 // put them in the cart cookie, analytics events or the WhatsApp URL.
 import { cartProduct } from "./cart-cookie.js?v=20261225shutter199";
-import { canRecordOrders, fetchAvailability, markSoldOut, newOrderId, recordShopOrder } from "./shop-stock.js?v=20261225shutter199";
+import { canRecordOrders, fetchAvailability, markSoldOut, newOrderId, recordShopOrder } from "./shop-stock.js?v=20261227coupons1";
 
 // The number behind the public wa.me/message/NZWNMX6V2XVHJ1 business link; only a
 // number link can carry the prefilled cart text.
@@ -61,10 +61,10 @@ export const clearPendingOrder = () => rememberOrder(null);
  * Call it within the click that confirms the order, so pop-up blockers allow
  * the WhatsApp tab. Returns { soldOut: true } when the API refused sold-out
  * items (availability is refreshed), { couponRefused: true } when it refused the
- * coupon (nothing was ordered), { failed: true } when delivery details
+ * coupon (nothing was ordered), { failed: true } when a shipment or coupon
  * could not be confirmed (keep the fields for an idempotent retry), and
- * otherwise { url, orderId } once WhatsApp was opened; orderId is set only for
- * a recorded order.
+ * otherwise { url, orderId, coupon } once WhatsApp was opened. A recorded
+ * order includes its number and any coupon amounts confirmed by the server.
  */
 export async function placeOrder({ orderable, shipping, language, text, coupon }) {
   // Where the order API has not answered (not deployed, offline, not checked
@@ -101,8 +101,9 @@ export async function placeOrder({ orderable, shipping, language, text, coupon }
     markSoldOut(result.soldOut);
     return { soldOut: true };
   }
-  // Without confirmation, the founders may not have received this shipment.
-  if (shipping && !result.order) {
+  // Keep the pending number until the shipment or coupon is recorded, even
+  // when the cart contains only subscriptions and needs no delivery details.
+  if ((shipping || coupon) && !result.order) {
     popup?.close();
     return { failed: true };
   }
@@ -110,5 +111,5 @@ export async function placeOrder({ orderable, shipping, language, text, coupon }
   if (popup && !popup.closed) popup.location.href = url;
   else window.open(url, "_blank", "noopener");
   if (result.order) rememberOrder(null);
-  return { url, orderId: result.order?.id ?? null };
+  return { url, orderId: result.order?.id ?? null, coupon: result.order?.coupon };
 }

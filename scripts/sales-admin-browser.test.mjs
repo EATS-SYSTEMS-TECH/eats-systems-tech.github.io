@@ -24,16 +24,22 @@ async function openSales(t, site, options = {}, coupons = sample()) {
   const { page, context, errors } = await scenario(site.browser, { ...founder, ...options });
   t.after(() => context.close());
   const requests = [];
+  const detailPeriods = [];
+  if (options.now) await page.clock.setFixedTime(new Date(options.now));
   await context.route("**" + base + "**", route => {
     const request = route.request(), url = new URL(request.url());
     const code = url.pathname.slice(base.length + 1);
     requests.push([request.method(), code || url.searchParams.get("period"), request.postDataJSON()]);
     if (request.method() === "GET" && !code) {
-      return route.fulfill({ json: { period: url.searchParams.get("period"), currency: "USD", totals: coupons.length ? totals : none, coupons, truncated: false } });
+      return route.fulfill({ json: { ...(options.v2 && { couponPolicyVersion: 2 }),
+        period: url.searchParams.get("period"), currency: "USD", totals: coupons.length ? totals : none, coupons, truncated: false } });
     }
     const found = coupons.find(item => item.code === code);
-    if (request.method() === "GET") return route.fulfill({ json: { coupon: found, currency: "USD", truncated: false, orders: found.sales.orders ? [
-      { id: "S0000000001A", status: "new", createdAt: "2026-12-25T09:00:00.000Z", units: 1, discountPercent: 10, totalCents: 35010 },
+    if (request.method() === "GET") detailPeriods.push(url.searchParams.get("period"));
+    if (request.method() === "GET") return route.fulfill({ json: { coupon: found, currency: "USD", truncated: false,
+      ...(options.v2 && { period: url.searchParams.get("period"), sales: found.sales }), orders: found.sales.orders ? [
+      { id: "S0000000001A", status: "new", createdAt: "2026-12-25T09:00:00.000Z", units: 1, discountPercent: 10, totalCents: 35010,
+        ...(options.v2 && { discountCents: 3890 }) },
       { id: "S0000000001B", status: "cancelled", createdAt: "2026-12-24T09:00:00.000Z", units: 1, discountPercent: 10, totalCents: 13410 },
     ] : [] } });
     const body = request.postDataJSON();
@@ -47,7 +53,7 @@ async function openSales(t, site, options = {}, coupons = sample()) {
     return route.fulfill({ json: { coupon: found } });
   });
   await page.goto(site.origin + "/dashboard/sales/" + (options.language ? "?lang=" + options.language : ""));
-  return { page, context, errors, requests, coupons };
+  return { page, context, errors, requests, coupons, detailPeriods };
 }
 const ready = page => page.locator('.sales-admin[aria-busy="false"]').waitFor();
 
@@ -98,6 +104,7 @@ test("Creating a code validates it, reports a taken one and keeps newer changes"
   const drawer = page.locator(".order-drawer");
   const field = name => drawer.locator(`[name="${name}"]`);
   const save = drawer.locator(".order-save");
+  assert.equal(await drawer.locator("[name=duration],[name=discountType]").count(), 0, "A legacy server cannot save these options");
   await field("code").fill("ab");
   await field("partnerName").fill("Noa Creator");
   await save.click();
@@ -122,6 +129,92 @@ test("Creating a code validates it, reports a taken one and keeps newer changes"
   await save.click();
   await drawer.locator('[data-tone="error"]').waitFor();
   assert.equal(await field("partnerName").inputValue(), "Renamed elsewhere");
+  assert.deepEqual(errors, []);
+});
+
+test("A founder can create a $20 calendar-month code in Hebrew and switch it to percentage", async t => {
+  const site = await startSite(t);
+  const now = "2027-01-31T08:35:20.123Z";
+  const { page, requests, errors, detailPeriods } = await openSales(t, site, {
+    language: "he", v2: true, timezoneId: "Asia/Jerusalem", now, viewport: { width: 390, height: 844 },
+  }, []);
+  await ready(page);
+  await page.locator(".sales-add").click();
+  const drawer = page.locator(".order-drawer");
+  const field = name => drawer.locator(`[name="${name}"]`);
+  const save = drawer.locator(".order-save");
+  await field("code").fill("launch20");
+  await field("partnerName").fill("שותפה לדוגמה");
+  await field("discountType").selectOption("fixed");
+  await field("discountAmount").fill("20.001");
+  await field("duration").selectOption("month");
+  assert.equal(await field("endsAt").inputValue(), "2027-02-28T10:35");
+  assert.equal(await field("endsAt").evaluate(el => el.readOnly), true);
+  await save.click();
+  assert.equal(requests.filter(([method]) => method === "POST").length, 0);
+  await field("discountAmount").fill("20");
+  assert.ok(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await save.click();
+  await drawer.locator('[data-tone="success"]').waitFor();
+  const terms = {
+    partnerName: "שותפה לדוגמה", partnerType: "influencer", active: true,
+    discountPercent: 0, discountAmountCents: 2000, startsAt: now, endsAt: "2027-02-28T08:35:20.123Z",
+  };
+  assert.deepEqual(requests.find(([method]) => method === "POST")[2], { code: "LAUNCH20", ...terms });
+  assert.equal(await field("discountType").inputValue(), "fixed");
+  assert.equal(await field("startsAt").inputValue(), "2027-01-31T10:35");
+  assert.equal(await field("duration").inputValue(), "custom");
+  assert.equal(await drawer.locator(".sales-link").textContent(), "https://wifigate.io/he/shop/?coupon=LAUNCH20");
+  await field("discountType").selectOption("percent");
+  await field("discountPercent").fill("15");
+  await save.click();
+  await drawer.locator('[data-tone="success"]').waitFor();
+  assert.deepEqual(requests.find(([method]) => method === "PUT")[2], {
+    ...terms, version: 1, discountAmountCents: 0, discountPercent: 15,
+  }, "Editing a coupon preserves its original timestamps down to milliseconds");
+  assert.deepEqual(detailPeriods, ["all", "all"]);
+  await page.keyboard.press("Escape");
+  await ready(page);
+  assert.equal(await page.locator('[data-code=LAUNCH20] [data-cell=discount] bdi').textContent(), "15%");
+  assert.deepEqual(errors, []);
+});
+
+test("Coupon states and order breakdown use the selected period, with explicit schedule validation", async t => {
+  const site = await startSite(t);
+  const now = "2026-12-26T08:00:00.000Z";
+  const coupons = [
+    coupon("ENDED", "Former", "influencer", {}, { endsAt: now }),
+    coupon("SOON", "Next", "influencer", {}, { startsAt: "2026-12-27T08:00:00Z" }),
+    coupon("STOP", "Disabled", "salesperson", {}, { active: false }),
+    coupon("ACTIVE", "Partner", "salesperson", { orders: 1, cancelled: 1, discountCents: 3890, salesCents: 35010 },
+      { discountPercent: 0, discountAmountCents: 2050, startsAt: now }),
+  ];
+  const { page, errors, requests, detailPeriods } = await openSales(t, site, { v2: true, now, timezoneId: "Asia/Jerusalem" }, coupons);
+  await ready(page);
+  const rows = page.locator(".reservations-admin-row");
+  assert.deepEqual(await rows.locator(".reservation-pill").evaluateAll(nodes => nodes.map(node => node.dataset.state)),
+    ["active", "scheduled", "expired", "inactive"]);
+  assert.equal(await rows.first().locator('[data-cell=discount] bdi').textContent(), "$20.50");
+  await page.locator(".sales-tools [name=period]").selectOption("7");
+  await ready(page);
+  await rows.first().click();
+  const drawer = page.locator(".order-drawer");
+  await drawer.locator(".sales-breakdown").waitFor();
+  assert.deepEqual(detailPeriods, ["7"]);
+  assert.deepEqual(await drawer.locator(".sales-breakdown dd").allTextContents(), ["1", "$350.10", "$38.90", "1"]);
+  assert.equal(await drawer.locator(".sales-order-discount bdi").textContent(), "$38.90", "Shows the saved discount, not the current offer");
+  const field = name => drawer.locator(`[name="${name}"]`);
+  await field("duration").selectOption("custom");
+  await field("startsAt").fill("2027-04-20T12:00");
+  await field("endsAt").fill("2027-04-20T12:00");
+  await drawer.locator(".order-save").click();
+  assert.equal(await field("endsAt").evaluate(node => node.validity.customError), true);
+  assert.equal(requests.filter(([method]) => method === "PUT").length, 0);
+  await field("endsAt").fill("2027-04-25T12:00");
+  await drawer.locator(".order-save").click();
+  await drawer.locator('[data-tone="success"]').waitFor();
+  const edit = requests.find(([method]) => method === "PUT")[2];
+  assert.deepEqual([edit.startsAt, edit.endsAt, edit.discountAmountCents], ["2027-04-20T09:00:00.000Z", "2027-04-25T09:00:00.000Z", 2050]);
   assert.deepEqual(errors, []);
 });
 
@@ -154,7 +247,7 @@ test("The page fits every language and has no missing translation", async t => {
         const copy = Object.assign({}, ...await Promise.all(["workspace", "dashboard", "founders"].map(folder => catalog(folder, code))));
         for (const key of keys) assert.ok(copy[key]?.trim(), `${code} · ${key}`);
       }
-      const { page, context, errors } = await openSales(t, site, { language: code, viewport: { width: 320, height: 900 } });
+      const { page, context, errors } = await openSales(t, site, { language: code, v2: true, viewport: { width: 320, height: 900 } });
       await ready(page);
       assert.equal(await page.locator("#platform-title").textContent(), founderAreaName(code, "sales"), code);
       assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(code) ? "rtl" : "ltr");
@@ -167,6 +260,10 @@ test("The page fits every language and has no missing translation", async t => {
       await page.locator(".reservations-admin-row").first().click();
       const drawer = page.locator(".order-drawer");
       await drawer.locator(".sales-orders li").first().waitFor();
+      await drawer.locator("[name=discountType]").selectOption("fixed");
+      await drawer.locator("[name=discountAmount]").fill("20");
+      await drawer.locator("[name=duration]").selectOption("month");
+      await page.setViewportSize({ width: 320, height: 900 });
       assert.ok(await drawer.evaluate(node => node.scrollWidth <= node.clientWidth + 1), `${code} · drawer`);
       if (shots && code === "he") await page.screenshot({ path: `${shots}/${code}-drawer.png` });
       assert.deepEqual(errors, [], code);

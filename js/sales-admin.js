@@ -14,6 +14,24 @@ const partnerTypes = ["influencer", "salesperson"];
 const CODE = /^[A-Z0-9][A-Z0-9-]{2,23}$/;
 const money = cents => formatPrice(cents / 100);
 
+// datetime-local edits wall time in the Founder's zone. Keep untouched instants
+// (including seconds and the offset during a repeated hour) when editing a code.
+const localMinute = date => new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+const dateValue = (field, original) => {
+  if (!field.value) return null;
+  if (original && field.value === localMinute(new Date(original))) return original;
+  return new Date(field.value).toISOString();
+};
+
+// Keep the same local time and clamp the day for shorter months, e.g. Jan 31 → Feb 28.
+function nextMonth(start) {
+  const end = new Date(start);
+  const day = end.getDate();
+  end.setMonth(end.getMonth() + 2, 0);
+  end.setDate(Math.min(day, end.getDate()));
+  return end;
+}
+
 const element = (tag, attributes = {}, ...children) => {
   const node = document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) {
@@ -60,6 +78,7 @@ export function createSalesAdmin({ root, user, language }) {
   let active;
   let closed = false;
   let generation = 0;
+  let validityTimer;
 
   function errorText(error) {
     if (error?.code === "PLATFORM_ADMIN_REQUIRED" || error?.code === "TOTP_REQUIRED") return t("adminDenied");
@@ -131,22 +150,37 @@ export function createSalesAdmin({ root, user, language }) {
   if (intro) intro.textContent = text("מעקב אחרי המכירות שכל משפיען רשת או איש מכירות מביא עם קוד הקופון שלו.",
     "Track the sales each influencer or salesperson brings with their coupon code.");
 
-  const state = coupon => element("span", { className: "reservation-pill", "data-status": coupon.active ? "delivered" : "contacted",
-    text: coupon.active ? text("פעיל", "Active") : text("לא פעיל", "Inactive") });
+  const states = {
+    active: ["delivered", text("פעיל", "Active")],
+    inactive: ["contacted", text("לא פעיל", "Inactive")],
+    scheduled: ["new", text("מתוזמן", "Scheduled")],
+    expired: ["cancelled", text("פג תוקף", "Expired")],
+  };
+  function couponState(coupon, now) {
+    if (!coupon.active) return "inactive";
+    if (Date.parse(coupon.endsAt) <= now) return "expired";
+    if (Date.parse(coupon.startsAt) > now) return "scheduled";
+    return "active";
+  }
+  function state(coupon, now) {
+    const name = couponState(coupon, now);
+    const [tone, label] = states[name];
+    return element("span", { className: "reservation-pill", "data-status": tone, "data-state": name, text: label });
+  }
   // On small screens each number carries its own label.
   const cell = (label, value, name) => element("span", { className: "sales-cell", "data-cell": name, "data-label": label },
     element("bdi", { dir: "ltr", text: value }));
 
-  function rowFor(coupon) {
+  function rowFor(coupon, now) {
     const { sales } = coupon;
     const row = element("button", {
       type: "button", className: "order-grid reservations-admin-row sales-grid", "aria-haspopup": "dialog", "data-code": coupon.code,
       onclick: () => open(row, coupon.code),
     },
-    element("span", { className: "order-code" }, element("bdi", { dir: "ltr", text: coupon.code }), state(coupon)),
+    element("span", { className: "order-code" }, element("bdi", { dir: "ltr", text: coupon.code }), state(coupon, now)),
     element("span", { className: "order-customer" }, element("bdi", { dir: "auto", text: coupon.partnerName }),
       element("small", { text: typeName[coupon.partnerType] })),
-    cell(words.discount, coupon.discountPercent + "%", "discount"),
+    cell(words.discount, coupon.discountAmountCents ? money(coupon.discountAmountCents) : coupon.discountPercent + "%", "discount"),
     cell(words.orders, count(sales.orders), "orders"),
     cell(words.units, count(sales.units), "units"),
     cell(words.sales, money(sales.salesCents), "sales"),
@@ -156,23 +190,34 @@ export function createSalesAdmin({ root, user, language }) {
 
   function render() {
     const type = typeFilter.value;
+    const now = Date.now();
+    const rank = { active: 0, scheduled: 1, expired: 2, inactive: 3 };
     const coupons = report.coupons.filter(coupon => type === "all" || coupon.partnerType === type)
-      .sort((a, b) => b.active - a.active || b.sales.salesCents - a.sales.salesCents || b.sales.orders - a.sales.orders ||
+      .sort((a, b) => rank[couponState(a, now)] - rank[couponState(b, now)] || b.sales.salesCents - a.sales.salesCents || b.sales.orders - a.sales.orders ||
         b.createdAt.localeCompare(a.createdAt));
     // One kind of person selected: the totals above follow the same codes.
     const sum = name => type === "all" ? report.totals[name] : coupons.reduce((value, { sales }) => value + sales[name], 0);
     const values = { orders: count(sum("orders")), sales: money(sum("salesCents")), units: count(sum("units")), cancelled: count(sum("cancelled")) };
     for (const { name, amount } of metrics) amount.textContent = values[name];
     total.textContent = count(coupons.length);
-    list.replaceChildren(...coupons.map(rowFor));
+    const focused = document.activeElement?.dataset.code;
+    list.replaceChildren(...coupons.map(coupon => rowFor(coupon, now)));
+    if (focused) [...list.children].find(row => row.dataset.code === focused)?.focus({ preventScroll: true });
     columns.hidden = note.hidden = !coupons.length;
     empty.hidden = Boolean(coupons.length);
     truncated.hidden = !report.truncated;
+
+    // Refresh badges at the next transition without polling the API.
+    clearTimeout(validityTimer);
+    const next = Math.min(...coupons.filter(coupon => coupon.active)
+      .flatMap(coupon => [Date.parse(coupon.startsAt), Date.parse(coupon.endsAt)]).filter(time => time > now));
+    if (Number.isFinite(next)) validityTimer = setTimeout(render, Math.min(2_147_483_647, next - now));
   }
 
   async function load() {
     const request = ++generation;
-    refresh.disabled = true;
+    refresh.disabled = add.disabled = typeFilter.disabled = period.disabled = true;
+    list.inert = true;
     root.setAttribute("aria-busy", "true");
     if (!report) columns.hidden = note.hidden = true;
     message(status, t("loading"));
@@ -183,10 +228,15 @@ export function createSalesAdmin({ root, user, language }) {
       render();
       message(status, "");
     } catch (error) {
-      if (!closed && request === generation) message(status, errorText(error), "error");
+      if (!closed && request === generation) {
+        period.value = report?.period ?? "all";
+        message(status, errorText(error), "error");
+      }
     } finally {
       if (!closed && request === generation) {
         refresh.disabled = false;
+        add.disabled = typeFilter.disabled = period.disabled = !report;
+        list.inert = false;
         root.setAttribute("aria-busy", "false");
       }
     }
@@ -212,13 +262,96 @@ export function createSalesAdmin({ root, user, language }) {
       element("strong", { text: text("קישור לשיתוף", "Link to share") }), output, button);
   }
 
+  function validityFields(coupon) {
+    const field = (name, value) => element("input", {
+      name, type: "datetime-local", dir: "ltr", max: "9999-12-31T23:59",
+      value: value ? localMinute(new Date(value)) : "",
+    });
+    const start = field("startsAt", coupon?.startsAt);
+    const end = field("endsAt", coupon?.endsAt);
+    const startHint = element("small");
+    const endHint = element("small");
+    const endLabel = element("label", {}, text("סיום התוקף", "Expires"), end, endHint);
+    const periodLabel = text("משך התוקף", "Period");
+    const duration = select("duration", periodLabel, [
+      ["unlimited", text("ללא תאריך סיום", "No expiry")],
+      ["month", text("חודש אחד", "One month")],
+      ["custom", text("תאריך סיום לבחירה", "Custom end date")],
+    ], update);
+    duration.value = coupon?.endsAt ? "custom" : "unlimited";
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const node = element("fieldset", { className: "sales-validity" },
+      element("legend", { text: text("תוקף הקופון", "Validity") }),
+      element("small", { className: "sales-zone" }, text("זמן מקומי", "Local time"), " · ", element("bdi", { dir: "ltr", text: zone })),
+      element("label", {}, text("תחילת התוקף", "Starts"), start, startHint),
+      element("label", {}, periodLabel, duration), endLabel);
+
+    function update() {
+      endLabel.hidden = duration.value === "unlimited";
+      end.disabled = endLabel.hidden;
+      end.readOnly = duration.value === "month";
+      end.required = duration.value === "custom";
+      if (end.readOnly) {
+        const next = nextMonth(start.value || Date.now());
+        end.value = next.getFullYear() <= 9999 ? localMinute(next) : "";
+      }
+      // The browser's native date control may follow a different locale.
+      startHint.textContent = start.value ? formatDate(start.value, language)
+        : text("אפשר להשאיר ריק להפעלה מיידית.", "Leave blank to start immediately.");
+      endHint.textContent = end.value ? formatDate(end.value, language) : "";
+      start.setCustomValidity("");
+      end.setCustomValidity("");
+    }
+    start.addEventListener("input", update);
+    end.addEventListener("input", update);
+    update();
+
+    function values() {
+      update();
+      for (const field of [start, end]) {
+        // A local time may not exist when clocks move forward.
+        if (!field.disabled && field.value && localMinute(new Date(field.value)) !== field.value) {
+          field.setCustomValidity(text("שעה מקומית לא תקינה", "Invalid local time"));
+          return null;
+        }
+      }
+      const startsAt = dateValue(start, coupon?.startsAt);
+      const from = startsAt ? Date.parse(startsAt) : Date.now();
+      const endsAt = end.disabled ? null : end.readOnly ? nextMonth(from).toISOString() : dateValue(end, coupon?.endsAt);
+      // Editing an expired coupon's name must not move its expiry.
+      const unchanged = coupon && endsAt === coupon.endsAt && startsAt === (coupon.startsAt ?? null);
+      if (!unchanged && endsAt && (Date.parse(endsAt) <= Math.max(Date.now(), from) || !end.value)) {
+        (end.readOnly ? start : end).setCustomValidity(text("יש לבחור מועד סיום מאוחר יותר.", "Choose a later end time."));
+        return null;
+      }
+      return { startsAt: startsAt ?? (end.readOnly ? new Date(from).toISOString() : null), endsAt };
+    }
+    return { node, values };
+  }
+
   function form(record, coupon) {
     const code = element("input", { name: "code", dir: "ltr", maxlength: "24", required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
     const hint = element("small", { id: "sales-code-hint", text: text("3–24 אותיות באנגלית, ספרות או מקפים", "3–24 English letters, digits or hyphens") });
     code.setAttribute("aria-describedby", hint.id);
-    const name = element("input", { name: "partnerName", dir: "auto", maxlength: "80", required: true, autocomplete: "off" });
+    const name = element("input", { name: "partnerName", dir: "auto", maxlength: "80", pattern: ".*\\S.*", required: true, autocomplete: "off" });
     const type = element("select", { name: "partnerType" }, ...partnerTypes.map(value => element("option", { value, text: typeName[value] })));
     const discount = element("input", { name: "discountPercent", type: "number", inputmode: "numeric", min: "0", max: "100", step: "1", dir: "ltr", required: true });
+    const amount = element("input", { name: "discountAmount", type: "number", inputmode: "decimal", min: "0.01", max: "1000000", step: "0.01", dir: "ltr", required: true });
+    const discountType = select("discountType", words.discount, [
+      ["percent", text("אחוזים", "Percentage") + " (%)"],
+      ["fixed", text("סכום קבוע להזמנה", "Fixed amount per order") + " ($)"],
+    ], updateDiscount);
+    const discountField = element("label");
+    function updateDiscount() {
+      if (discountType.value === "fixed") discountField.replaceChildren(words.discount + " (USD)", amount);
+      else discountField.replaceChildren(text("הנחה ללקוח (%)", "Customer discount (%)"), discount);
+    }
+    if (coupon?.discountAmountCents) {
+      discountType.value = "fixed";
+      amount.value = (coupon.discountAmountCents / 100).toFixed(2);
+    }
+    updateDiscount();
+    const validity = record.v2 && validityFields(coupon);
     const enabled = element("input", { name: "active", type: "checkbox" });
     name.value = coupon?.partnerName ?? "";
     type.value = coupon?.partnerType ?? (typeFilter.value === "all" ? "influencer" : typeFilter.value);
@@ -229,11 +362,12 @@ export function createSalesAdmin({ root, user, language }) {
     const result = notice();
     const node = element("form", { className: "reservations-admin-form" },
       coupon ? null : element("label", {}, words.code, code, hint),
-      element("label", {}, text("שם", "Name"), name),
       element("div", { className: "order-fields" },
-        element("label", {}, words.person, type),
-        element("label", {}, text("הנחה ללקוח (%)", "Customer discount (%)"), discount)),
-      element("label", { className: "sales-active" }, enabled, text("פעיל", "Active")),
+        element("label", {}, text("שם", "Name"), name), element("label", {}, words.person, type)),
+      record.v2 ? element("div", { className: "order-fields sales-discount" },
+        element("label", {}, words.discount, discountType), discountField) : discountField,
+      record.v2 ? validity.node : null,
+      element("label", { className: "sales-active" }, enabled, record.v2 ? text("הקוד מופעל", "Enabled") : text("פעיל", "Active")),
       save, result);
     code.addEventListener("input", () => {
       code.setCustomValidity(CODE.test(code.value.trim().toUpperCase()) ? "" : hint.textContent);
@@ -246,7 +380,19 @@ export function createSalesAdmin({ root, user, language }) {
         partnerName: name.value.trim(), partnerType: type.value,
         discountPercent: Number(discount.value), active: enabled.checked,
       };
-      const controls = [...node.elements];
+      if (record.v2) {
+        const dates = validity.values();
+        if (!dates) {
+          node.reportValidity();
+          return;
+        }
+        Object.assign(input, dates, { discountAmountCents: 0 });
+        if (discountType.value === "fixed") {
+          input.discountPercent = 0;
+          input.discountAmountCents = Math.round(amount.valueAsNumber * 100);
+        }
+      }
+      const controls = [...node.elements].filter(control => !control.disabled);
       for (const control of controls) control.disabled = true;
       save.textContent = t("saving");
       message(result, "");
@@ -276,12 +422,34 @@ export function createSalesAdmin({ root, user, language }) {
     return { node, result };
   }
 
-  function orderList({ orders, truncated: partial }) {
-    return element("section", { className: "sales-orders" },
-      element("h3", { text: text("הזמנות עם הקוד הזה", "Orders with this code") }),
+  function salesSummary(sales, selectedPeriod, orders) {
+    if (!sales || !selectedPeriod) return null;
+    const summary = [
+      [words.orders, count(sales.orders)],
+      [words.sales, money(sales.salesCents)],
+      [words.discount, money(sales.discountCents)],
+      [text("בוטלו", "Cancelled"), count(sales.cancelled)],
+    ];
+    return element("section", { className: "sales-breakdown" },
+      element("div", { className: "sales-period" },
+        element("h3", { text: selectedPeriod }),
+        orders.querySelector("li") ? element("button", { type: "button", onclick: () => {
+          orders.focus({ preventScroll: true });
+          orders.scrollIntoView({ block: "start" });
+        } },
+          text("הזמנות עם הקוד הזה", "Orders with this code"), " ↓") : null),
+      element("dl", {}, ...summary.map(([label, value]) => element("div", {},
+        element("dt", { text: label }), element("dd", {}, element("bdi", { dir: "ltr", text: value }))))));
+  }
+
+  function orderList({ orders, truncated: partial }, selectedPeriod) {
+    return element("section", { className: "sales-orders", tabindex: "-1" },
+      element("h3", {}, text("הזמנות עם הקוד הזה", "Orders with this code"), selectedPeriod ? " · " + selectedPeriod : null),
       orders.length ? element("ol", {}, ...orders.map(order => element("li", {},
         element("span", {}, element("bdi", { dir: "ltr", text: order.id }),
-          element("small", { text: formatDate(order.createdAt, language) })),
+          element("small", { text: formatDate(order.createdAt, language) }),
+          order.discountCents > 0 ? element("small", { className: "sales-order-discount" },
+            words.discount, " ", element("bdi", { dir: "ltr", text: money(order.discountCents) })) : null),
         element("span", { className: "reservation-pill", "data-status": order.status, text: t(statusKey(order.status)) }),
         element("bdi", { className: "sales-amount", dir: "ltr", text: money(order.totalCents) }))))
         : element("p", { text: text("עוד אין הזמנות עם הקוד הזה.", "No orders with this code yet.") }),
@@ -294,10 +462,12 @@ export function createSalesAdmin({ root, user, language }) {
     title.textContent = "\u2066" + record.code + "\u2069";
     content.replaceChildren(loading);
     try {
-      const detail = await adminGetCoupon(user, record.code);
+      const detail = await adminGetCoupon(user, record.code, record.period);
       if (!isCurrent(record)) return;
       const { node, result } = form(record, detail.coupon);
-      content.replaceChildren(shareLink(detail.coupon.code), node, orderList(detail));
+      const sales = detail.sales ?? report.coupons.find(coupon => coupon.code === record.code)?.sales;
+      const orders = orderList(detail, record.periodLabel);
+      content.replaceChildren(salesSummary(sales, record.periodLabel, orders), shareLink(detail.coupon.code), node, orders);
       if (feedback) {
         message(result, feedback, tone);
         result.tabIndex = -1;
@@ -309,7 +479,8 @@ export function createSalesAdmin({ root, user, language }) {
   }
 
   function open(opener, code) {
-    active = { opener, code };
+    const v2 = report.couponPolicyVersion === 2;
+    active = { opener, code, v2, period: v2 ? report.period : undefined, periodLabel: v2 ? period.selectedOptions[0].textContent : undefined };
     if (code) {
       drawer.showModal();
       void read(active);
@@ -336,6 +507,7 @@ export function createSalesAdmin({ root, user, language }) {
   return {
     close() {
       closed = true;
+      clearTimeout(validityTimer);
       ++generation;
       active = undefined;
       drawer.close();

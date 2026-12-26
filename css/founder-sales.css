@@ -22,17 +22,61 @@
 .founder-workspace .sales-admin .sales-tools button.sales-add { min-height: 40px; padding: 7px 14px; background: var(--bright); color: var(--solid); font-weight: 650; }
 .founder-workspace .sales-admin .sales-tools button.sales-add:hover { background: var(--blue); }
 .sales-admin .sales-note { margin: 0; padding: 13px 19px 16px; color: var(--sub); font-size: 13px; line-height: 1.5; }
+.sales-admin .order-heading::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * max(21px, env(safe-area-inset-top))) 0 100%;
+  background: var(--paper);
+}
 .sales-admin .order-content .order-summary { display: grid; justify-items: start; gap: 8px; }
 .sales-admin .sales-link { font: 600 13px/1.5 Manrope, Arial, sans-serif; overflow-wrap: anywhere; user-select: all; }
 .sales-admin .order-drawer .sales-copy { min-height: 40px; padding: 7px 13px; border: 1px solid var(--grid); background: var(--paper); font-weight: 650; }
 .founder-workspace .sales-admin .order-drawer .reservations-admin-form label.sales-active { display: flex; align-items: center; gap: 9px; min-height: 40px; font-size: 14px; }
 .founder-workspace .sales-admin .order-drawer .sales-active input { width: 20px; min-height: 0; height: 20px; flex: none; accent-color: var(--blue); }
 .sales-admin .order-drawer .reservations-admin-form label small { color: var(--sub); font-weight: 400; }
-.sales-admin .sales-orders { border-top: 1px solid var(--rule); padding-top: 14px; }
+.founder-workspace .sales-admin .order-drawer .reservations-admin-form input[name="code"] {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  max-width: 100%;
+}
+.sales-admin .order-drawer .sales-discount { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.sales-admin .sales-validity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-inline-size: 0;
+  border: 1px solid var(--grid);
+  background: var(--hover);
+  border-radius: 14px;
+  padding: 8px 13px 13px;
+}
+.sales-admin .sales-validity legend { padding-inline: 4px; font-size: 14px; font-weight: 650; }
+.sales-admin .sales-zone { overflow-wrap: anywhere; }
+.founder-workspace .sales-admin .sales-validity label[hidden] { display: none; }
+.founder-workspace .sales-admin .order-drawer .sales-validity input[readonly] {
+  background: var(--wash);
+  border-color: transparent;
+  color: var(--blue);
+  font-weight: 600;
+}
+.sales-admin .sales-period { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.sales-admin .sales-period h3 { margin: 0; font-size: 13px; font-weight: 520; color: var(--sub); }
+.sales-admin .sales-period button:hover { text-decoration: underline; }
+.sales-admin .sales-breakdown dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.sales-admin .sales-breakdown dl div { background: var(--hover); border-radius: 10px; padding: 8px; }
+.sales-admin .sales-breakdown dt { font-size: 12px; color: var(--sub); }
+.sales-admin .sales-breakdown dd { margin: 3px 0 0; font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sales-admin .sales-breakdown dl div:nth-child(2) { background: var(--mint); color: var(--green); }
+.sales-admin .sales-orders { border-top: 1px solid var(--rule); padding-top: 14px; scroll-margin-top: 70px; }
 .sales-admin .sales-orders h3 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
 .sales-admin .sales-orders p { margin: 0; color: var(--sub); font-size: 13px; }
 .sales-admin .sales-orders ol { list-style: none; margin: 0; padding: 0; }
-.sales-admin .sales-orders li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.sales-admin .sales-orders li { display: grid; grid-template-columns: minmax(0,1fr) fit-content(37%) fit-content(30%); align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
 .sales-admin .sales-orders li bdi { font-weight: 650; }
 .sales-admin .sales-orders li small { display: block; margin-top: 2px; color: var(--sub); font-size: 12px; }
 .sales-admin .sales-orders [data-status="cancelled"] + .sales-amount { color: var(--sub); text-decoration: line-through; }
@@ -50,4 +94,11 @@
   .founder-workspace .sales-admin .sales-tools select { flex: 1 1 40%; min-width: 0; font-size: 16px; }
   .founder-workspace .sales-admin .sales-tools button.sales-add { flex: 1 1 auto; }
   .sales-admin .sales-note { padding-inline: 13px; }
+}
+@media (max-width: 410px) {
+  .sales-admin .order-drawer .sales-discount { grid-template-columns: minmax(0, 1fr); }
+  .sales-admin .sales-breakdown dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sales-admin .sales-orders li { grid-template-columns: minmax(0, 1fr) fit-content(44%); }
+  .sales-admin .sales-orders li > :first-child { grid-row: span 2; }
+  .sales-admin .sales-orders li > :is(.reservation-pill,.sales-amount) { justify-self: end; }
 }

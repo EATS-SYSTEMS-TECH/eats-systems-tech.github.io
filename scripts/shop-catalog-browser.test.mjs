@@ -1109,6 +1109,13 @@ for (const sharedPool of [false, true]) test(`an order refused as out of stock k
   assert.notEqual(second.orderId, first.orderId);
 });
 
+async function fillCouponDelivery(form) {
+  await form.locator("[name=country]").selectOption("IL");
+  for (const [name, value] of Object.entries({ firstName: "Test", phone: "0501234567", email: "test@example.org", city: "Sample", street: "Test 1" })) {
+    await form.locator(`[name="${name}"]`).fill(value);
+  }
+}
+
 test("a shared link's coupon is applied, sent with the order and named on WhatsApp", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const locale of ["he", "en"]) {
@@ -1153,10 +1160,7 @@ test("a shared link's coupon is applied, sent with the order and named on WhatsA
       }
 
       // A code left in the field is still sent: the API checks it with the order.
-      await form.locator("[name=country]").selectOption("IL");
-      for (const [name, value] of Object.entries({ firstName: "Test", phone: "0501234567", email: "test@example.org", city: "Sample", street: "Test 1" })) {
-        await form.locator(`[name="${name}"]`).fill(value);
-      }
+      await fillCouponDelivery(form);
       await input.fill("noa10");
       await submit.click();
       await page.waitForFunction(() => window.inquiries.length === 1);
@@ -1168,6 +1172,118 @@ test("a shared link's coupon is applied, sent with the order and named on WhatsA
       assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }
   }
+});
+
+test("a fixed USD coupon applies once, is capped at the priced subtotal and uses the recorded amounts on the receipt", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = (request) => {
+    if (request.method() === "GET") return { body: { configured: false, shippingVersion: 1, couponVersion: 1 } };
+    const body = request.postDataJSON();
+    if (new URL(request.url()).pathname.endsWith("/coupon")) {
+      const amount = { SAVE20: 2000, HUGE: 50000, MIXED: 100, TRACK: 0, CENTS: 2025 }[body.code];
+      return { body: { coupon: { code: body.code, discountPercent: body.code === "MIXED" ? 5 : 0, discountAmountCents: amount } } };
+    }
+    // A founder changes the amount after the code was checked.
+    return { status: 201, body: { order: { id: body.orderId,
+      coupon: { code: body.coupon, discountPercent: 0, discountAmountCents: 2050, subtotalCents: 14900, discountCents: 2050, totalCents: 12850 } } } };
+  };
+  const { page, context, shopApi, pageErrors } = await openShop(browser, origin, "he", 320, undefined, { api });
+  t.after(() => context.close());
+  await page.goto(origin + shopPath("he") + "?coupon=save20");
+  await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
+  await page.evaluate(() => {
+    window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home", quantity: 2 });
+    window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" });
+  });
+  const { submit, form } = await continueToOrder(page, origin, "he", capturePopup);
+  const input = page.locator("#shop-order-coupon");
+  const remove = page.locator(".shop-order-coupon__remove");
+  const totals = page.locator(".shop-order__discounted dd");
+  await remove.waitFor();
+  assert.equal(await page.locator(".shop-order-coupon__code").textContent(), "SAVE20 · −$20");
+  assert.deepEqual(await totals.allTextContents(), ["−$20", "$278"]);
+  await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-private-home", 1));
+  assert.deepEqual(await totals.allTextContents(), ["−$20", "$129"]);
+  await remove.click();
+  await input.fill("MIXED");
+  await input.press("Enter");
+  await page.waitForFunction((text) => document.querySelector(".shop-order-coupon__status").textContent === text, ORDER_COPY.he.couponError);
+  assert.equal(await totals.first().isVisible(), false, "Conflicting terms never produce a price");
+  for (const [code, expected] of [["TRACK", null], ["HUGE", ["−$149", "$0"]], ["CENTS", ["−$20.25", "$128.75"]]]) {
+    await input.fill(code);
+    await input.press("Enter");
+    await remove.waitFor();
+    if (expected) assert.deepEqual(await totals.allTextContents(), expected);
+    else assert.equal(await totals.first().isVisible(), false);
+    if (code !== "CENTS") await remove.click();
+  }
+  await fillCouponDelivery(form);
+  await submit.click();
+  const receipt = page.locator(".shop-order__coupon-receipt");
+  await receipt.waitFor();
+  assert.deepEqual(await receipt.locator("bdi").allTextContents(), ["CENTS", "−$20.50", "$128.50"]);
+  assert.ok((await receipt.textContent()).includes(ORDER_COPY.he.couponTotal));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  const order = shopApi.find(({ path }) => path.endsWith("/orders")).body;
+  assert.equal(order.coupon, "CENTS");
+  assert.deepEqual(Object.keys(order).sort(), ["coupon", "items", "language", "orderId", "shipping"], "Only the code is supplied, never a client price");
+  assert.deepEqual(pageErrors, []);
+});
+
+test("a coupon expiring between preview and submission preserves the delivery form and prevents WhatsApp", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = (request) => {
+    if (request.method() === "GET") return { body: { configured: false, shippingVersion: 1, couponVersion: 1 } };
+    if (new URL(request.url()).pathname.endsWith("/coupon"))
+      return { body: { coupon: { code: "ENDS", discountPercent: 0, discountAmountCents: 2000 } } };
+    return { status: 404, body: { error: { code: "COUPON_NOT_FOUND" } } };
+  };
+  const { page, context, pageErrors } = await openShop(browser, origin, "en", 390, undefined, { api });
+  t.after(() => context.close());
+  await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
+  const { submit, form } = await continueToOrder(page, origin, "en", capturePopup);
+  const input = page.locator("#shop-order-coupon");
+  await input.fill("ends");
+  await input.press("Enter");
+  await page.locator(".shop-order__discounted").waitFor();
+  await fillCouponDelivery(form);
+  await submit.click();
+  await page.waitForFunction((text) => document.querySelector(".shop-order-coupon__status").textContent === text, ORDER_COPY.en.couponInvalid);
+  assert.equal(await input.inputValue(), "ENDS");
+  assert.equal(await page.locator(".shop-order__discounted").isVisible(), false);
+  assert.equal(await form.locator("[name=street]").inputValue(), "Test 1");
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("wifigate_shop_coupon")), null);
+  assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+  assert.deepEqual(pageErrors, []);
+});
+
+test("a coupon order without shipping retries with its original number after a lost response", async (t) => {
+  const { origin, browser } = await startSite(t);
+  let attempts = 0;
+  const api = (request) => {
+    if (request.method() === "GET") return { body: { configured: false, shippingVersion: 1, couponVersion: 1 } };
+    if (++attempts === 1) return { status: 503 };
+    return { status: 200, body: { order: { id: request.postDataJSON().orderId,
+      coupon: { code: "REFERRAL", discountPercent: 0, subtotalCents: 0, discountCents: 0, totalCents: 0 } } } };
+  };
+  const { page, context, shopApi, pageErrors } = await openShop(browser, origin, "en", 390, undefined, { api });
+  t.after(() => context.close());
+  await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" }));
+  const { submit, status } = await continueToOrder(page, origin, "en", capturePopup);
+  await page.locator("#shop-order-coupon").fill("referral");
+  await submit.click();
+  await status.waitFor();
+  assert.deepEqual(await page.evaluate(() => window.inquiries), []);
+  await submit.click();
+  const receipt = page.locator(".shop-order__coupon-receipt");
+  await receipt.waitFor();
+  assert.equal(await receipt.textContent(), ORDER_COPY.en.couponLabel + " · REFERRAL");
+  assert.equal(await page.evaluate(() => window.inquiries.length), 1);
+  const orders = shopApi.filter(({ path }) => path.endsWith("/orders"));
+  assert.equal(orders.length, 2);
+  assert.equal(orders[0].body.coupon, "REFERRAL");
+  assert.deepEqual(orders[1].body, orders[0].body);
+  assert.deepEqual(pageErrors, []);
 });
 
 test("a coupon refused with the order keeps the cart and details, and older servers show no field", async (t) => {

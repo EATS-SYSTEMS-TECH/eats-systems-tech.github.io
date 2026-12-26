@@ -75,7 +75,7 @@ await writeFile(
   salesPage,
   founderPage("sales", "orders", "20261226prices1")
     .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Sales</title>")
-    .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261225coupon1" />\n  </head>'),
+    .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261227coupons1" />\n  </head>'),
 );
 const factoryPage = path.join(root, "dashboard/factory/index.html");
 await mkdir(path.dirname(factoryPage), { recursive: true });

@@ -164,8 +164,8 @@ const withTimeout = (promise, ms, fallback) => Promise.race([promise, new Promis
 const couponRefused = (response, body) => response.status === 404 && body?.error?.code === "COUPON_NOT_FOUND";
 
 /**
- * Asks whether a coupon code is valid. Returns { coupon: { code, discountPercent } },
- * { invalid: true } for an unknown or inactive code, and {} when the API could not answer.
+ * Validate a single code, including its validity window, on the server. Older
+ * servers support percentages only. Never interpret a malformed price as zero.
  */
 export async function checkCoupon(code) {
   try {
@@ -175,9 +175,12 @@ export async function checkCoupon(code) {
       body: JSON.stringify({ code }),
     });
     const body = await response.json().catch(() => null);
-    const percent = body?.coupon?.discountPercent;
-    if (response.status === 200 && body?.coupon?.code === code && Number.isInteger(percent) && percent >= 0 && percent <= 100) {
-      return { coupon: { code, discountPercent: percent } };
+    const { discountPercent, discountAmountCents = 0 } = body?.coupon ?? {};
+    if (response.status === 200 && body?.coupon?.code === code &&
+        Number.isInteger(discountPercent) && discountPercent >= 0 && discountPercent <= 100 &&
+        Number.isSafeInteger(discountAmountCents) && discountAmountCents >= 0 &&
+        !(discountPercent && discountAmountCents)) {
+      return { coupon: { code, discountPercent, discountAmountCents } };
     }
     return couponRefused(response, body) ? { invalid: true } : {};
   } catch {
