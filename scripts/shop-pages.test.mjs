@@ -35,7 +35,7 @@ const codes = { "wifigate-private-home": "PH", "wifigate-stay": "ST",
   "wifigate-all-small": "AS", "wifigate-999": "AM", "wifigate-all-large": "AL",
   "wifigate-roller-shutter": "RS" };
 // User caps in catalog order, as maxUsers in product_lines_v1.json.
-const userCapacities = [20, 30, 500, 1000, 1200, 500, 1000, 1200, 500, 1000, 1200, 500, 1000, 1200, 500];
+const userCapacities = [20, 30, 500, 1000, 5000, 500, 1000, 5000, 500, 1000, 5000, 500, 1000, 5000, 500];
 const galleryIllustrations = [
   "audience/host-guesthouses.svg", "audience/host-rentals.svg",
   "audience/shop-building-small.svg", "audience/manager-residential.svg", "audience/host-hotels.svg",
@@ -132,8 +132,8 @@ test("The general-use controller retains its scope and shares the Hebrew layout 
 
 test("The building lines show their sizes, and Building L is out of stock", () => {
   const limits = {
-    en: { "wifigate-building-small": "500 users", "wifigate-building": "1,000 users", "wifigate-building-large": "1,200 users" },
-    he: { "wifigate-building-small": "500 משתמשים", "wifigate-building": "1,000 משתמשים", "wifigate-building-large": "1,200 משתמשים" },
+    en: { "wifigate-building-small": "500 users", "wifigate-building": "1,000 users", "wifigate-building-large": "5,000 users" },
+    he: { "wifigate-building-small": "500 משתמשים", "wifigate-building": "1,000 משתמשים", "wifigate-building-large": "5,000 משתמשים" },
   };
   for (const locale of ["en", "he"]) {
     for (const product of buildings) {

@@ -43,10 +43,9 @@ const PRODUCT_LIMIT_ICONS = [
 
 // Each family shares its translated content, capabilities and artwork.
 // Building, Sensitive area, Work and ALL come in S, M and L (owner decision,
-// 2026-12-19); Private home, Stay and Roller shutter are one product each. No
-// product exceeds 1,200 users (owner decision, 2026-12-25). Each size holds the
-// same users in all four families: S 500, M 1,000, L 1,200 (owner decision,
-// 2026-12-26). `code` is
+// 2026-12-19); Private home, Stay and Roller shutter are one product each. Each
+// size holds the same users in all four families: S 500 and M 1,000 (owner
+// decision, 2026-12-26), L 5,000 (owner decision, 2026-12-27). `code` is
 // the current two-letter line code of the shared product line contract
 // (tests/vectors/product_lines_v1.json in the firmware, app and backend). Each
 // size has its own cart identifier, line mark and user quota. Product ids and
@@ -62,15 +61,15 @@ export const SHOP_PRODUCTS = [
   { id: "wifigate-building-large", line: "buildingLarge", code: "BL", name: "WIFIGATE Building L", accent: "#3d2a99", section: "buildings", ...CONTROLLER_MEDIA },
   { ...sensitive, id: "wifigate-sensitive-area-small", code: "SS", name: "WIFIGATE Sensitive area S", users: 500 },
   { ...sensitive, id: "wifigate-sensitive-area", code: "SM", name: "WIFIGATE Sensitive area M" },
-  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 1200 },
+  { ...sensitive, id: "wifigate-sensitive-area-large", code: "SL", name: "WIFIGATE Sensitive area L", users: 5000 },
   { ...work, id: "wifigate-work-small", code: "WS", name: "WIFIGATE Work S", users: 500 },
   { ...work, id: "wifigate-work", code: "WM", name: "WIFIGATE Work M" },
-  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 1200 },
+  { ...work, id: "wifigate-work-large", code: "WL", name: "WIFIGATE Work L", users: 5000 },
   // ALL S also fits the 8 MB board, so the 16 MB compatibility note of the
   // ALL family does not apply to it.
   { ...all, id: "wifigate-all-small", code: "AS", name: "WIFIGATE ALL S", users: 500, familyCompatibility: false },
   { ...all, id: "wifigate-999", slug: "wifigate-all", code: "AM", name: "WIFIGATE ALL M" },
-  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 1200 },
+  { ...all, id: "wifigate-all-large", code: "AL", name: "WIFIGATE ALL L", users: 5000 },
   { id: "wifigate-roller-shutter", line: "rollerShutter", code: "RS", name: "WIFIGATE Roller shutter", section: "shutters", accent: "#8a5a00", shutter: true, image: "/assets/img/shop/wifigate-roller-shutter.webp", width: 1600, height: 1100 },
 ];
 
@@ -108,7 +107,7 @@ const LINES = {
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Easily invite new residents through the app."] },
     buildingLarge: { tag: "For large buildings and complexes", headline: "For large buildings, residential towers, or housing complexes.",
       audience: "Even in a tower with hundreds of apartments, every resident can open the lobby door or parking garage with a tap on their phone, or automatically with the phone in their pocket. Pay once per system, with no SIM and no charge to residents.",
-      limits: ["20 admins", "1,200 users", "Unlimited guests"],
+      limits: ["20 admins", "5,000 users", "Unlimited guests"],
       localOpening: true,
       benefits: ["Smooth, automatic entry with Auto Open, while your phone stays in your pocket.", "Let guests and couriers in without sharing the building's intercom code.", "Send guests and couriers a link with directions and temporary access in one tap.", "Easily invite new residents through the app."] },
     sensitiveArea: { tag: "For high-security sites", headline: "For sensitive facilities or areas with heightened security requirements.",
@@ -171,7 +170,7 @@ const LINES = {
     buildingLarge: { tag: "לבניינים גדולים ולמתחמים", headline: "לבניינים גדולים, למגדלי מגורים או למתחמים.",
       showHeadlineInCatalog: true,
       audience: "גם במגדל עם מאות דירות, כל דייר פותח את הלובי או את החניון בלחיצה בטלפון, או אוטומטית כשהטלפון בכיס. תשלום חד־פעמי למערכת, בלי SIM וללא עלות לדיירים.",
-      limits: ["20 מנהלים", "1,200 משתמשים", "אורחים ללא הגבלה"],
+      limits: ["20 מנהלים", "5,000 משתמשים", "אורחים ללא הגבלה"],
       localOpening: true,
       benefits: ["חוויית כניסה חלקה ואוטומטית עם Auto Open, כשהטלפון נשאר בכיס.", "אין צורך לשתף אורחים ושליחים בקוד האינטרקום של הבניין.", "בלחיצת כפתור שולחים לאורחים ולשליחים קישור עם הוראות הגעה והרשאת כניסה זמנית.", "מזמינים דיירים חדשים בקלות דרך האפליקציה."] },
     sensitiveArea: { tag: "לאתרים בדרישות אבטחה גבוהות", headline: "למתקנים רגישים או אזורים עם דרישות אבטחה מוגברות.",
