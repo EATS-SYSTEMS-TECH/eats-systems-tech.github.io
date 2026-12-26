@@ -12,6 +12,7 @@
   src: url("/assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
 }
 
+html:has(> body.dashboard-home-page) { background: #fff; }
 body.platform-page.dashboard-home-page {
   --ink: #101f38;
   --muted: #465c7c;
@@ -23,7 +24,7 @@ body.platform-page.dashboard-home-page {
   display: block;
   margin: 0;
   padding: 0 0 calc(var(--home-dock) + var(--home-bottom)) !important;
-  background: #f5f8fd;
+  background: #fff;
   color: var(--ink);
   font: 500 .9375rem/1.45 Manrope, Rubik, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
