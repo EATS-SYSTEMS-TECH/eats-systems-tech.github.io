@@ -89,7 +89,14 @@
         const list=node('ol'); for(const criterion of c.criteria) list.append(node('li',criterion)); detail.append(list);
         for(const [label,value] of [['Meaningful exceptions',c.exceptions],['Integrations',c.integrations],['Regression',c.regression],['Open questions',c.openQuestions]]) { const p=node('p'); p.append(node('strong',`${label}: `),document.createTextNode(value)); detail.append(p); }
         const sources=node('div',undefined,'sources'); sources.append(node('strong','Sources:')); for(const source of c.sources) sources.append(link(source,`${repo}/blob/main/${source}`)); detail.append(sources); card.append(detail);
-        const links=node('div',undefined,'links'); for(const kind of ['feature','requirement','task']) { const number=c.issues?.[kind]; if(number) links.append(link(`${kind[0].toUpperCase()+kind.slice(1)} #${number}`,`${repo}/issues/${number}`)); else links.append(node('span',`${kind}: pending`,'tag pending')); } card.append(links); cards.append(card);
+        const links=node('div',undefined,'links');
+        for(const kind of ['feature','requirement','task']) {
+          const number=c.issues?.[kind];
+          if(number) links.append(link(`${kind[0].toUpperCase()+kind.slice(1)} #${number}`,`${repo}/issues/${number}`));
+          else links.append(node('span',`${kind}: pending`,'tag pending'));
+        }
+        for(const number of c.issues?.bugs ?? []) links.append(link(`Bug #${number}`,`${repo}/issues/${number}`));
+        card.append(links); cards.append(card);
       }
       if (!visible.length) cards.append(node('p','No capabilities match the current filters.'));
     }

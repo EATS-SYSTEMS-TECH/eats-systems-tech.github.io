@@ -20,17 +20,21 @@
       ],
       "exceptions": "Marketing claims and translations need editorial acceptance; generated locale pages are not independent product implementations.",
       "integrations": "Locale generator, sitemap and static hosting.",
-      "regression": "Navigation, language links, generated pages and SEO metadata can change together.",
+      "regression": "Navigation, language links, generated pages and SEO metadata can change together. On the social map, returning from a profile keeps the marker and blue button on the last channel opened.",
       "sources": [
         "templates/index.template.html",
         "scripts/build-localized-site.mjs",
-        "scripts/verify-site.mjs"
+        "scripts/verify-site.mjs",
+        "js/social-media-page.js",
+        "css/social-media.css",
+        "scripts/social-media-page.test.mjs"
       ],
       "openQuestions": "Final marketing/content acceptance remains outside this code-source review.",
       "issues": {
         "feature": 21,
         "requirement": 22,
-        "task": 23
+        "task": 23,
+        "bugs": [124]
       }
     },
     {
