@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { staticDashboardHtml } from "./lib/static-dashboard-html.mjs";
+import { addPayRoot, payPagePath } from "./lib/pay-workspace-page.mjs";
 import {
   startHostSite,
   openWorkspace,
@@ -53,9 +54,7 @@ async function openProduct(t, site, product, language, width) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  // Pay has no page of its own while it is hidden from the site: the dashboard
-  // page shows it in the founders' preview.
-  const address = product === "pay" ? "/dashboard/" : `/dashboard/${product}/`;
+  const address = product === "pay" ? payPagePath : `/dashboard/${product}/`;
   const html = staticDashboardHtml(
     await readFile(new URL(`..${address}index.html`, import.meta.url), "utf8"),
   );
@@ -67,6 +66,7 @@ async function openProduct(t, site, product, language, width) {
     return route.continue();
   });
   await page.goto(site.origin + address);
+  if (product === "pay") await page.evaluate(addPayRoot);
   await page.evaluate(
     async ({ product, language }) => {
       document.documentElement.lang = language;
@@ -75,25 +75,7 @@ async function openProduct(t, site, product, language, width) {
         ".platform-heading,#platform-status,#platform-retry,#product-grid,#platform-security,#product-title",
       ))
         node.hidden = true;
-      const workspace = document.querySelector("#product-workspace");
-      workspace.hidden = false;
-      if (product === "pay") {
-        const { addPreviewStyles } = await import(
-          "/js/founder-preview-styles.js"
-        );
-        await Promise.all(
-          addPreviewStyles("pay").map(
-            (sheet) =>
-              new Promise((resolve, reject) => {
-                sheet.onload = resolve;
-                sheet.onerror = reject;
-              }),
-          ),
-        );
-        const root = document.createElement("div");
-        root.id = "pay-root";
-        workspace.replaceChildren(root);
-      }
+      document.querySelector("#product-workspace").hidden = false;
       window.WebSocket = class {
         constructor() {
           throw new Error("No physical connections in presentation tests");
