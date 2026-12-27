@@ -52,6 +52,23 @@ test("only redirect stubs are exempt", async () => {
   assert.equal(isRedirectStub(fallback + '<script src="/app.js"></script><main>Content</main>'), false);
 });
 
+// These windows receive a one-time code in their address. Their script must
+// pass it on and clear the address before the page loads anything else.
+test("the social sign-in return pages keep their closed script policy", async () => {
+  for (const name of ["linkedin", "meta", "threads"]) {
+    const $ = cheerio.load(await read(`dashboard/social-media/${name}-callback/index.html`));
+    assert.equal(
+      $('meta[http-equiv="Content-Security-Policy"]').attr("content"),
+      "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'",
+    );
+    assert.equal($('meta[name="referrer"]').attr("content"), "no-referrer");
+    const loaded = $("script[src], link[href], img[src]").first();
+    assert.match(loaded.attr("src") ?? "", new RegExp(`^/js/social-${name}-callback\\.js`));
+    assert.equal(loaded.is("[async], [defer], [type]"), false, name);
+    assert.equal($("script:not([src]), [style], style").length, 0, name);
+  }
+});
+
 // Each page kind: generated (public, sign-in, invitation, 404), hand-written
 // workspaces and their build copies, left-to-right and right-to-left.
 const samples = [
