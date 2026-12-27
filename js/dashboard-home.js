@@ -1,5 +1,5 @@
 import { homeCopy, homeGreeting } from "./dashboard-home-copy.js";
-import { founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js";
+import { cloudReportAvailable, founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js";
 import { createIllustrationPicker } from "./dashboard-illustration.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { entitledProductIds, visibleProductIds } from "./platform-model.js";
@@ -258,7 +258,7 @@ export function createDashboardHome({ language, avatar }) {
       node("strong", null, subscriptionAmount.textContent), node("p", null, note.textContent));
   }
   // Built for a verified founder only, so no other account receives the links.
-  function showFounderAreas(allowed) {
+  function showFounderAreas(allowed, account) {
     founderAreas.remove();
     if (!allowed) return;
     const title = node("h2", null, t("founderTitle"));
@@ -278,6 +278,7 @@ export function createDashboardHome({ language, avatar }) {
       grid.append(tile);
     }
     founderAreaIds.forEach(addTile);
+    if (cloudReportAvailable(account)) addTile("cloud-profitability");
     founderAreas.replaceChildren(title, grid);
     section.after(founderAreas);
     void founderReviewsAvailable().then(enabled => {

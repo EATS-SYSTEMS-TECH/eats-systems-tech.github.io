@@ -49,6 +49,7 @@ export function parsePlatformIdentity(value, expectedUid) {
     user,
     mfa,
     platformRole: value.platformRole === "admin" ? "admin" : null,
+    ...(value.cloudProfitabilityVersion === 1 ? { cloudProfitabilityVersion: 1 } : {}),
     ...(Object.hasOwn(value, "factoryAccess") ? { factoryAccess: value.factoryAccess === true } : {}),
     products: {
       ...products,
@@ -124,6 +125,7 @@ export function safeDashboardPath(value) {
     path === "/dashboard/reservations/" ||
     path === "/dashboard/sales/" ||
     path === "/dashboard/reviews/" ||
+    path === "/dashboard/cloud-profitability/" ||
     path === "/dashboard/factory/" ||
     path === "/dashboard/manager/platform/" ||
     path === "/dashboard/host/overview/" ||
@@ -137,7 +139,7 @@ export function loginDestination(identity, next, language = "en") {
   const product = safeNext?.split(/[/?#]/)[2];
   const allowed =
     product === "factory" && hasFactoryAccess(identity) ||
-    ["platform", "reservations", "sales", "reviews"].includes(product) && identity.platformRole === "admin" ||
+    ["platform", "reservations", "sales", "reviews", "cloud-profitability"].includes(product) && identity.platformRole === "admin" ||
     product && canOpenProduct(identity, product);
   if (allowed) {
     if (language === "en" || language === "he") return safeNext;

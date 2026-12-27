@@ -5,10 +5,10 @@ import { mountSocialHistory } from "./social-history.js?v=20261224threads1";
 import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
 import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";
 import { initializeSiteAuth, signOut } from "./site-auth.js";
-import { canOpenFactory, pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js";
+import { canOpenFactory, pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js?v=cloud1";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import { founderAreaName } from "./founder-areas.js";
-import { createFounderNav } from "./founder-nav.js?v=reviews1";
+import { createFounderNav } from "./founder-nav.js?v=cloud1";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";
@@ -584,7 +584,7 @@ async function showAccount(identity, ticket) {
   profile.avatar.bind(identity);
   // The same verified founder check as the other founder pages.
   if (canOpenFactory(account)) {
-    founderNav = createFounderNav({ area: "social-media", language });
+    founderNav = createFounderNav({ area: "social-media", language, identity: account });
     backLink.replaceWith(founderNav);
   }
   renderProductSwitcher(byId("product-switcher"), account, "", language, "social-media");

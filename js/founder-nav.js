@@ -1,8 +1,9 @@
 import { localeQuery } from "./site-locale.js";
-import { founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js?v=reviews1";
+import { cloudReportAvailable, founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js?v=cloud1";
 import { workspaceText } from "./workspace-copy.js";
 
 const icons = {
+  "cloud-profitability": "M7 17H5a4 4 0 0 1 0-8 7 7 0 0 1 13 0 4 4 0 0 1 1 8h-1M9 20v-5m4 5v-9m4 9v-7",
   home: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   platform: "M12 2q4 3 9 4v5q0 7-9 11-9-4-9-11V6q5-1 9-4Zm-4 10 3 3 5-6",
   reservations: "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5v4",
@@ -26,7 +27,7 @@ function icon(name) {
 
 // The bar above every founder-only page: the dashboard, then its workspaces.
 // Each page adds it only after its own founder check passes.
-export function createFounderNav({ area, language }) {
+export function createFounderNav({ area, language, identity }) {
   const nav = document.createElement("nav");
   const homeLabel = workspaceText(language, "דשבורד", "Dashboard");
   nav.className = "founder-nav";
@@ -41,6 +42,9 @@ export function createFounderNav({ area, language }) {
   };
   add("home", homeLabel, "/dashboard/" + localeQuery(language));
   for (const id of founderAreaIds) add(id, founderAreaName(language, id), founderAreaPath(language, id));
+  if (cloudReportAvailable(identity)) {
+    add("cloud-profitability", founderAreaName(language, "cloud-profitability"), founderAreaPath(language, "cloud-profitability"));
+  }
   const reviews = () => add("reviews", founderAreaName(language, "reviews"), founderAreaPath(language, "reviews"));
   if (area === "reviews") reviews(); // The page already checked the capability.
   else void founderReviewsAvailable().then(enabled => {

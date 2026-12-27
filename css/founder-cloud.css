@@ -1,0 +1,77 @@
+/* Private monthly product report, in the common Founder workspace. */
+.cloud-admin { overflow-wrap: anywhere; }
+.cloud-admin :is(button, select) {
+  padding: 10px 15px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--row);
+  font: 650 14px/1.4 var(--founder-font);
+  cursor: pointer;
+}
+.cloud-admin button:not(:disabled):hover { background: var(--hover); color: var(--blue); }
+.cloud-admin button:disabled { opacity: .65; cursor: default; }
+.cloud-admin button[data-action=refresh] { color: var(--blue); border-color: var(--grid); }
+.cloud-admin :is(.cloud-picker, .cloud-period, .cloud-heading, .cloud-modes, .cloud-stamp) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.cloud-period { color: var(--sub); font-weight: 600; }
+.cloud-stamp { color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+.cloud-stamp span + span { padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
+.cloud-stamp bdi { color: var(--blue); background: var(--sky); padding: 3px 8px; border-radius: 9px; font-weight: 700; }
+.cloud-status { color: var(--sub); text-align: start; padding-inline: 3px; }
+.cloud-status:empty { display: none; }
+.cloud-heading { padding: 17px 21px; justify-content: space-between; }
+.cloud-heading h2 { color: var(--ink); font-size: 18px; font-weight: 750; line-height: 1.4; margin: 0; }
+.cloud-modes button { border-color: transparent; color: var(--sub); }
+.cloud-modes button[aria-pressed=true] { color: var(--blue); background: var(--sky); border-color: var(--grid); }
+.cloud-content table {
+  width: 100%; table-layout: fixed; text-align: start; border-collapse: collapse;
+  font: 600 14px/1.4 var(--founder-font); font-variant-numeric: tabular-nums;
+}
+.cloud-content :is(td,th) { padding: 15px 18px; border-block: 1px solid var(--rule); text-align: end; vertical-align: middle; }
+.cloud-content tr > :first-child { text-align: start; width: 19%; }
+.cloud-content thead th { background: var(--hover); color: var(--sub); font-size: 13px; font-weight: 600; }
+.cloud-content tbody th { font-weight: 700; }
+.cloud-content tbody tr:hover { background: var(--hover); }
+.cloud-content tbody tr[data-product=shared] { background: var(--bg); }
+.cloud-value { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.cloud-value small { border-radius: 9px; padding: 3px 8px; font-size: 12px; }
+.cloud-estimate { color: var(--amber); background: var(--peach); }
+.cloud-actual { color: var(--green); background: var(--mint); }
+.cloud-positive { color: var(--green); }
+.cloud-negative { color: var(--hot); }
+.cloud-label { display: none; }
+.cloud-none { color: var(--sub); }
+.cloud-content meter { width: min(100%, 100px); height: 8px; border: 0; background: var(--wash); border-radius: 4px; }
+.cloud-content meter::-webkit-meter-bar { border: 0; background: var(--wash); border-radius: 4px; }
+.cloud-content meter::-webkit-meter-optimum-value { background: var(--blue); border-radius: 4px; }
+.cloud-content meter::-moz-meter-bar { background: var(--blue); border-radius: 4px; }
+.cloud-content footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 16px 21px; color: var(--sub); font-size: 13px; line-height: 1.65; }
+.cloud-content footer span:first-child { font-weight: 700; }
+.cloud-content footer div { flex: 1 1 22rem; }
+.cloud-content footer p { margin: 0; }
+.cloud-content footer p + p { margin-block-start: 5px; }
+@media(max-width: 1020px) {
+  .cloud-content :is(td,th) { padding-inline: 11px; }
+}
+@media(max-width: 800px) {
+  .cloud-stamp { gap: 4px 8px; }
+  .cloud-stamp span:first-child { flex-basis: 100%; }
+  .cloud-stamp span + span { padding: 0; border: 0; }
+  .cloud-content table, .cloud-content tbody, .cloud-content th { display: block; }
+  .cloud-content thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cloud-content tbody tr { display: grid; padding: 14px 18px; border-block-start: 1px solid var(--line); }
+  .cloud-content tbody tr > :first-child { width: auto; font-size: 16px; padding: 0 0 7px; }
+  .cloud-content :is(td,th) { border: 0; }
+  .cloud-content td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding: 6px 0; align-items: center; }
+  .cloud-label { display: block; font-size: 13px; font-weight: 500; color: var(--sub); text-align: start; }
+}
+@media(max-width: 560px) {
+  .cloud-picker, .cloud-modes { width: 100%; }
+  .cloud-picker .cloud-period, .cloud-period select { flex: 1 1 auto; }
+  .cloud-admin :is(button,select) { padding-inline: 9px; }
+  .cloud-heading { padding: 14px; }
+  .cloud-modes button { flex: 1 1 auto; }
+}

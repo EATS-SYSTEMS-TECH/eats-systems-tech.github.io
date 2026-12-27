@@ -8,6 +8,11 @@ import { hostApiBaseUrl } from "./host-api-config.js";
 // list grants nothing.
 export const founderAreaIds = Object.freeze(["platform", "reservations", "sales", "factory", "social-media"]);
 
+export function cloudReportAvailable(identity) {
+  return identity?.cloudProfitabilityVersion === 1 && identity.platformRole === "admin" &&
+    identity.user?.emailVerified === true && identity.mfa?.enrolled === true && identity.mfa.verified === true;
+}
+
 // Call only after checking the founder and their second factor. Older shop
 // services omit the flag, so the rest of the dashboard can ship independently.
 // Do not import the cart and its public review form into the admin bundle.
@@ -69,6 +74,7 @@ const names = {
 export const founderAreaNames = Object.freeze(names);
 
 export function founderAreaName(language, id) {
+  if (id === "cloud-profitability") return language === "he" ? "ענן ורווחיות" : "Cloud & Profitability";
   if (id === "reviews") return reviewAdminCopy(language).title;
   return (names[siteLocale(language)] ?? names.en)[founderAreaIds.indexOf(id)];
 }

@@ -26,7 +26,7 @@ import {
 } from "./platform-model.js";
 import { platformText } from "./platform-copy.js";
 import { createDashboardHome } from "./dashboard-home.js";
-import { founderAreaName, founderReviewsAvailable } from "./founder-areas.js";
+import { cloudReportAvailable, founderAreaName, founderReviewsAvailable } from "./founder-areas.js";
 import { profileDashboardCopy, profilePlanOpenLabels } from "./profile-dashboard-copy.js";
 import {
   canPreviewDashboard,
@@ -76,6 +76,7 @@ import {
 } from "./reservations-admin.js";
 import { createSalesAdmin } from "./sales-admin.js";
 import { createReviewsAdmin } from "./reviews-admin.js";
+import { createCloudProfitability } from "./cloud-profitability.js";
 import { reviewAdminCopy } from "./reviews-admin-copy.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -87,7 +88,8 @@ const managementPage = document.body.dataset.platformView === "management";
 const reservationsPage = document.body.dataset.platformView === "reservations";
 const salesPage = document.body.dataset.platformView === "sales";
 const reviewsPage = document.body.dataset.platformView === "reviews";
-const adminPage = managementPage || reservationsPage || salesPage || reviewsPage;
+const cloudPage = document.body.dataset.platformView === "cloud-profitability";
+const adminPage = managementPage || reservationsPage || salesPage || reviewsPage || cloudPage;
 const [plansHeading, estimateNote, monthlyTotalLabel] =
   profileDashboardCopy[language] ?? profileDashboardCopy.en;
 const startupLoading = selectedProduct === "manager" ? window.wifigateManagerLoading
@@ -116,7 +118,7 @@ const factoryPage = document.body.dataset.platformView === "factory";
 const desktopRequest = factoryPage ? factoryDesktopRequest(location.search) : undefined;
 const desktopCopy = desktopRequest !== undefined ? factoryDesktopCopy(language) : undefined;
 const factoryName = "WIFIGATE Factory";
-const founderArea = { management: "platform", reservations: "reservations", sales: "sales", reviews: "reviews", factory: "factory" }[document.body.dataset.platformView];
+const founderArea = { management: "platform", reservations: "reservations", sales: "sales", reviews: "reviews", factory: "factory", "cloud-profitability": "cloud-profitability" }[document.body.dataset.platformView];
 const languageQuery = localeQuery(language);
 const managerTitle = enabled => enabled
   ? `${pageText("ניהול פלטפורמה", "Platform management")} · Manager | WIFIGATE`
@@ -142,6 +144,7 @@ let platformDirectory;
 let reservationsAdmin;
 let salesAdmin;
 let reviewsAdmin;
+let cloudReport;
 let factoryWorkstation;
 let factoryDesktopAuth;
 const directoryRoot = document.createElement("section");
@@ -186,7 +189,7 @@ if (!selectedProduct) {
     ? pageText("הדשבורד", "Dashboard")
     : reservationsPage
     ? pageText("הזמנות מוצרים", "Product reservations")
-    : salesPage || reviewsPage
+    : salesPage || reviewsPage || cloudPage
     ? founderAreaName(language, founderArea)
     : managementPage
     ? pageText("ניהול הפלטפורמה", "Platform management")
@@ -199,6 +202,8 @@ if (!selectedProduct) {
       ? pageText("הזמנות חדשות", "New reservations")
       : reviewsPage
       ? reviewAdminCopy(language).intro
+      : cloudPage
+      ? language === "he" ? "עלויות, עומסים והכנסות לפי מוצר" : "Costs, traffic and revenue by product"
       : salesPage
       ? pageText("קודי קופון", "Coupon codes")
       : managementPage
@@ -213,7 +218,7 @@ const founders = adminPage ? prepareFounderWorkspace({ area: founderArea, direct
 let founderNav;
 const showFounderNav = () => {
   founderNav?.remove();
-  founderNav = createFounderNav({ area: founderArea, language });
+  founderNav = createFounderNav({ area: founderArea, language, identity });
   $(".platform-heading").before(founderNav);
 };
 renderPlatformLanguage(
@@ -309,6 +314,8 @@ function clearPrivate() {
   salesAdmin = undefined;
   reviewsAdmin?.close();
   reviewsAdmin = undefined;
+  cloudReport?.close();
+  cloudReport = undefined;
   managerProfile?.clear();
   managerDashboard?.close();
   managerDashboard = undefined;
@@ -727,12 +734,18 @@ async function refresh() {
       document.body.classList.add("factory-workstation-active");
       workspace.hidden = false;
     } else if (adminPage) {
-      if (identity.platformRole !== "admin" || (reviewsPage && !identity.user.emailVerified)) {
+      if (identity.platformRole !== "admin" || ((reviewsPage || cloudPage) && !identity.user.emailVerified)) {
         $("#platform-status").textContent = pageText("המסך זמין למייסדי WIFIGATE בלבד.", "This page is for WIFIGATE Founders only.");
         return;
       }
-      if (!identity.mfa.verified || (reviewsPage && !identity.mfa.enrolled)) {
+      if (!identity.mfa.verified || ((reviewsPage || cloudPage) && !identity.mfa.enrolled)) {
         showSecurity();
+        return;
+      }
+      if (cloudPage && !cloudReportAvailable(identity)) {
+        $("#platform-status").textContent = language === "he"
+          ? "דוח הענן עדיין אינו זמין." : "Cloud reporting is not available yet.";
+        $("#platform-retry").hidden = false;
         return;
       }
       if (reviewsPage) {
@@ -746,6 +759,10 @@ async function refresh() {
       }
       founders.show();
       showFounderNav();
+      if (cloudPage) {
+        cloudReport = createCloudProfitability({ root: directoryRoot, user, language });
+        return;
+      }
       if (reviewsPage) {
         reviewsAdmin = createReviewsAdmin({ root: directoryRoot, user, language });
         return;
@@ -828,7 +845,7 @@ async function refresh() {
     } else {
       renderProducts();
       startupLoading?.advance(loadingTicket, 3);
-      home?.showFounderAreas(canOpenFactory(identity));
+      home?.showFounderAreas(canOpenFactory(identity), identity);
     }
   } catch (error) {
     if (requestGeneration !== generation) return;

@@ -43,7 +43,7 @@ await Promise.all([
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
-const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=reviews1" />';
+const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=cloud1" />';
 function founderPage(view, stylesheet, version = "20261216founder1") {
   return profilePage
     .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
@@ -78,6 +78,10 @@ await writeFile(
     .replace("<title>Products | WIFIGATE</title>", "<title>WIFIGATE Sales</title>")
     .replace("  </head>", '    <link rel="stylesheet" href="/css/founder-sales.css?v=20261227coupons1" />\n  </head>'),
 );
+const cloudPage = path.join(root, "dashboard/cloud-profitability/index.html");
+await mkdir(path.dirname(cloudPage), { recursive: true });
+await writeFile(cloudPage, founderPage("cloud-profitability", "cloud", "cloud1")
+  .replace("<title>Products | WIFIGATE</title>", "<title>Cloud &amp; Profitability | WIFIGATE</title>"));
 const reviewsPage = path.join(root, "dashboard/reviews/index.html");
 await mkdir(path.dirname(reviewsPage), { recursive: true });
 await writeFile(reviewsPage, founderPage("reviews", "reviews", "reviews1")

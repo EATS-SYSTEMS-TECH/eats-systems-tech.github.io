@@ -85,6 +85,7 @@ export function fixtureProfile(state) {
     },
     mfa: { enrolled: state.enrolled, verified: state.verified },
     platformRole: state.platformRole ?? null,
+    ...(state.cloudProfitabilityVersion !== undefined ? { cloudProfitabilityVersion: state.cloudProfitabilityVersion } : {}),
     ...(state.factoryAccess !== undefined ? { factoryAccess: state.factoryAccess } : {}),
     products: {
       host: {

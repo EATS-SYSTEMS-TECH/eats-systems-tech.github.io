@@ -256,6 +256,15 @@ html.a11y-reduced-motion body.platform-page.dashboard-home-page { --home-art:url
 [data-founder-area="factory"] { --founder-art:url("/assets/img/dashboard/factory-controls.webp"); }
 [data-founder-area="social-media"] { --founder-art:url("/assets/img/dashboard/founder-social.svg"); }
 [data-founder-area="reviews"] { --founder-art:url("/assets/img/dashboard/founder-reviews.svg"); }
+[data-founder-area="cloud-profitability"] { --founder-art:url("/assets/img/dashboard/founder-cloud.svg"); }
+@media (min-width: 931px) {
+  .founder-tiles:has([data-founder-area="cloud-profitability"]) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (min-width: 1300px) {
+  .founder-tiles:has([data-founder-area="cloud-profitability"]):has([data-founder-area="reviews"]) {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+  }
+}
 .founder-tile__label {
   flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
   min-height:64px; padding:10px 20px 14px; line-height:1.3; text-align:start;

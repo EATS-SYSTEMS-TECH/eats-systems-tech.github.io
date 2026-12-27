@@ -40,7 +40,7 @@
 }
 /* Accessibility menu: wider text moves to a second row, and the chosen font applies. */
 .a11y-text-spacing .founder-nav { flex-wrap: wrap; }
-.founder-nav:has([data-founder-nav="reviews"]) { flex-wrap: wrap; }
+.founder-nav:has([data-founder-nav="reviews"], [data-founder-nav="cloud-profitability"]) { flex-wrap: wrap; }
 .a11y-readable-font .founder-nav { font-family: inherit; }
 /* Pages without the founder workspace gutter. */
 .factory-workstation-active .founder-nav {
@@ -61,7 +61,11 @@
   .founder-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: 12.5px; }
   .founder-nav a { flex-direction: column; gap: 4px; min-width: 0; padding: 7px 3px 5px; overflow-wrap: anywhere; }
   .founder-nav a[data-founder-nav="home"] { margin-inline-end: 0; }
-  .founder-nav:has([data-founder-nav="reviews"]) a[data-founder-nav="home"] { grid-column:1 / -1; flex-direction:row; }
+  .founder-nav:has([data-founder-nav="reviews"], [data-founder-nav="cloud-profitability"]) a[data-founder-nav="home"] { grid-column:1 / -1; flex-direction:row; }
+  .founder-nav:has([data-founder-nav="reviews"]):has([data-founder-nav="cloud-profitability"]) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .founder-nav:has([data-founder-nav="cloud-profitability"]):has([data-founder-nav="reviews"]) a[data-founder-nav="home"] { grid-column:auto; flex-direction:column; }
   .founder-nav a[data-founder-nav="platform"]::before { display: none; }
 }
 @media (max-width: 355px) {

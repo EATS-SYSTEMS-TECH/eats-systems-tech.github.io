@@ -70,6 +70,7 @@ const samples = [
   "dashboard/reservations/index.html",
   "dashboard/sales/index.html",
   "dashboard/reviews/index.html",
+  "dashboard/cloud-profitability/index.html",
 ];
 const statementLinks = ($) =>
   $("a[href]").not("#a11y-statement").filter((_, node) => /(^|\/)accessibility\/$/.test($(node).attr("href")));

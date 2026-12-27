@@ -75,7 +75,7 @@ export function renderProductSwitcher(
   button.type = "button";
   button.id = "product-switcher-button";
   button.dataset.currentProduct = selected || context || "all";
-  const contextLabel = founderAreaIds.includes(context) || context === "reviews"
+  const contextLabel = founderAreaIds.includes(context) || context === "reviews" || context === "cloud-profitability"
     ? founderAreaName(language, context)
     : workspaceText(language, "הפרופיל שלי", "My profile");
   const markCurrent = (item) => {

@@ -49,6 +49,7 @@ export type HostPlanRole = Role;
 export type HostAccess = ProductAccess & { role?: HostPlanRole };
 export type PlatformProfile = {
   user: User;
+  cloudProfitabilityVersion?: 1;
   mfa: { enrolled: boolean; verified: boolean };
   products: { host: HostAccess; pay: ProductAccess; manager: ProductAccess };
 };
