@@ -6,19 +6,19 @@ export const privacy = {
   en: {
     metaTitle: "Privacy Policy | WIFIGATE",
     metaDescription:
-      "How EATS SYSTEMS TECH collects, uses, shares and protects personal data in the WIFIGATE app, gate controllers, website and web portal, and how to exercise your rights or delete your account.",
+      "How EATS SYSTEMS TECH collects, uses, shares and protects personal data in the WIFIGATE app, WIFIGATE controllers, website and web portal, and how to exercise your rights or delete your account.",
     eyebrow: "Legal",
     title: "Privacy Policy",
     subtitle:
       "This Privacy Policy explains what personal data WIFIGATE processes, why, with whom it is shared, how long it is kept, and the choices and rights you have.",
-    updated: "Effective date: December 7, 2026",
+    updated: "Effective date: December 27, 2026",
     owner: "Operator: EATS SYSTEMS TECH",
     sections: [
       {
         id: "who-we-are",
         title: "1. Who we are and what this policy covers",
         blocks: [
-          "WIFIGATE is a smart access-control product made up of the WIFIGATE mobile app for Android and iOS, the WIFIGATE gate controller that is installed at a gate, door or barrier, the website at wifigate.io, and the WIFIGATE web portal. The product is operated by EATS SYSTEMS TECH (\"WIFIGATE\", \"we\", \"us\"). You can contact us at support@wifigate.io.",
+          "WIFIGATE is a smart access-control product made up of the WIFIGATE mobile app for Android and iOS, the WIFIGATE controller that is installed at a gate, door or barrier, the website at wifigate.io, and the WIFIGATE web portal. The product is operated by EATS SYSTEMS TECH (\"WIFIGATE\", \"we\", \"us\"). You can contact us at support@wifigate.io.",
           "This policy applies to personal data processed through the app, the controller, the website and the portal. It does not apply to third-party websites or services that are linked from our product, which have their own policies.",
         ],
       },
@@ -29,7 +29,7 @@ export const privacy = {
           {
             list: [
               "We do not sell personal data, we do not show advertising, and the app does not collect advertising identifiers.",
-              "The gate controller works over Bluetooth Low Energy. It connects to the internet only if its administrator connects it to WIFIGATE Manager over Wi‑Fi. Otherwise, the residents, guests and access history stored on a controller stay on that controller and are not sent to us.",
+              "The WIFIGATE controller works over Bluetooth Low Energy. It connects to the internet only if its administrator connects it to WIFIGATE Manager over Wi‑Fi. Otherwise, the residents, guests and access history stored on a controller stay on that controller and are not sent to us.",
               "Personal data you keep in the app is stored on your phone in encrypted form.",
               "Our servers receive only what is needed to run your account, the web portal, WIFIGATE Manager and firmware updates, and usage statistics that contain no advertising identifiers.",
               "You can delete your account at any time in the app, on the website or by email, as described in section 11.",
@@ -39,11 +39,11 @@ export const privacy = {
       },
       {
         id: "roles",
-        title: "3. Our role and the role of gate administrators",
+        title: "3. Our role and the role of controller administrators",
         blocks: [
           "For account data, app usage statistics, firmware-update requests, the website and the web portal, EATS SYSTEMS TECH is the data controller for your personal data.",
-          "A gate controller is managed by its administrator, such as a property owner, building committee, property manager or business. The administrator decides who is enrolled on the controller, what details are recorded about them and how long people keep access. For the data stored on a controller, the administrator is responsible for having a lawful basis, informing the people concerned and responding to their requests. We provide the technology. Unless the administrator connects the controller to WIFIGATE Manager, we have no access to the data stored on it. If it is connected, the people the administrator authorises in the Manager account can view and manage that data through our servers, including exporting the access history and opening the gate remotely.",
-          "In this Policy, “gate controller” means the WIFIGATE device and its firmware, as defined in section 2 of our Terms of Use. A “data controller” is the person or organisation that determines the purposes for which personal data is processed.",
+          "A WIFIGATE controller is managed by its administrator, such as a property owner, building committee, property manager or business. The administrator decides who is enrolled on the controller, what details are recorded about them and how long people keep access. For the data stored on a controller, the administrator is responsible for having a lawful basis, informing the people concerned and responding to their requests. We provide the technology. Unless the administrator connects the controller to WIFIGATE Manager, we have no access to the data stored on it. If it is connected, the people the administrator authorises in the Manager account can view and manage that data through our servers, including exporting the access history and opening the gate remotely.",
+          "In this Policy, “controller” or “WIFIGATE controller” means the WIFIGATE device and its firmware, as defined in section 2 of our Terms of Use. A “data controller” is the person or organisation that determines the purposes for which personal data is processed.",
           { link: { href: "../terms-and-conditions/#definitions", text: "Section 2 of the Terms of Use" } },
         ],
       },
@@ -57,8 +57,8 @@ export const privacy = {
           "Contacts. If you choose a contact to invite, the app opens your phone's contact picker and reads the name, company and phone numbers of that one contact to fill in the invitation. We do not read, copy or upload your address book.",
           "Camera. The camera is used only to scan the QR code on a controller label or in the administrator panel. Images are processed on your phone and are not stored or transmitted.",
           "Bluetooth and location permission. The app communicates with controllers over Bluetooth Low Energy. Android requires a location permission for Bluetooth scanning, and iOS asks for Bluetooth and, where applicable, location permission for the same purpose. The app does not read your GPS position and does not track your location.",
-          "Auto Open. If you turn on Auto Open, your phone broadcasts a fixed Bluetooth identifier so the gate opens as you approach. The identifier does not include your name or phone number, and the phone's verification with the gate is encrypted. Gates where you set up Auto Open keep the identifier until the gate's administrator deletes it. You can turn off Auto Open at any time.",
-          "Data stored on a gate controller. When you are enrolled on a controller, it stores your name, phone number, email address if provided, floor, apartment and parking space if provided, your permission level and, if used, your Auto Open identifier. Controllers with history storage keep an access log of who opened or held the gate, when, how, and whether a request was refused. Names and phone numbers in the log are encrypted.",
+          "Auto Open. If you turn on Auto Open, your phone broadcasts a fixed Bluetooth identifier so the gate opens as you approach. The identifier does not include your name or phone number, and the phone's verification with the gate is encrypted. Controllers where you set up Auto Open keep the identifier until the controller's administrator deletes it. You can turn off Auto Open at any time.",
+          "Data stored on a WIFIGATE controller. When you are enrolled on a controller, it stores your name, phone number, email address if provided, floor, apartment and parking space if provided, your permission level and, if used, your Auto Open identifier. Controllers with history storage keep an access log of who opened or held the gate, when, how, and whether a request was refused. Names and phone numbers in the log are encrypted.",
           "WIFIGATE Manager (for businesses). Manager lets an organisation manage its gates remotely. What is not stored in our cloud: the controller's list of residents and administrators (names, phone numbers, floor, apartment and parking space) and the access log. This data is stored only on the controller itself. How Manager reaches the data: Manager acts as a secure pipe. When someone the organisation has authorised views or manages the data, it travels encrypted between the controller and that person's screen and is not stored by us. What is stored in our cloud: the account details of the organisation's staff (email and role), the organisation's name and logo, and an \"access note\" for each gate if a user chose to send one from the app (for example a name, apartment and address). The organisation is responsible for this data, and we keep it only to provide the service to it. When a controller is connected to Manager, our cloud providers process its IP address and technical connection data. In WIFIGATE Manager, we use information such as the number of active gates and organisations you own to calculate and display a monthly cost estimate.",
           "Usage statistics. The app uses Google Firebase Analytics with automatically collected events only, such as app opens, sessions, app version, device model, operating system and approximate country or region derived from the IP address. We do not set a user identifier, we do not log custom events, and advertising identifiers, advertising storage and ad personalisation are disabled.",
           "App integrity and firmware updates. When the app checks for or downloads firmware for a controller, it sends an app-integrity token from Firebase App Check (Google Play Integrity or Apple App Attest) together with the update channel and hardware variant. Our cloud providers process the IP address and technical request data needed to deliver the file.",
@@ -89,7 +89,7 @@ export const privacy = {
         title: "6. When personal data is shared",
         blocks: [
           "Service providers that process data on our behalf under contract: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage and Cloud Run), Apple (Sign in with Apple and App Attest) and GitHub (website hosting). If you consent to website analytics, Google processes the analytics data on our behalf through Google Analytics.",
-          "Gate administrators. If you are enrolled on a controller, its administrators can see your enrolment details and the controller's access history in the app.",
+          "Controller administrators. If you are enrolled on a controller, its administrators can see your enrolment details and the controller's access history in the app.",
           "WIFIGATE staff. Authorised WIFIGATE staff access data in our cloud only when this is needed for support or security.",
           "Invitation links you share. A private invitation link contains, in signed and encoded form, the phone number it is intended for, and a guest pass contains the guest's name. Anyone who holds a link can read what it contains, so share it only with the intended person. Links are shared through the app of your choice, such as WhatsApp or SMS, under that app's own terms.",
           "Navigation apps. If you tap a gate address, it is opened in the map or navigation app you choose, such as Google Maps or Waze.",
@@ -115,7 +115,7 @@ export const privacy = {
               "Data in the app: on your phone until you delete it, delete your account or uninstall the app.",
               "App usage statistics (Firebase Analytics): for the retention period configured for the app, which does not exceed 14 months.",
               "In Google Analytics for the website, event-level data is retained for two months and user-level data for 14 months.",
-              "Data on a gate controller: until the administrator deletes it or the controller is reset to factory settings. On systems with the WIFIGATE version, the access log keeps only the last 1,000 history points (log entries); when a new entry is added, the oldest entry is deleted automatically. Deleting a person from a controller does not erase past log entries; they expire with the log.",
+              "Data on a WIFIGATE controller: until the administrator deletes it or the controller is reset to factory settings. On systems with the WIFIGATE version, the access log keeps only the last 1,000 history points (log entries); when a new entry is added, the oldest entry is deleted automatically. Deleting a person from a controller does not erase past log entries; they expire with the log.",
               "WIFIGATE Manager data: while the organisation's account is active. An organisation can ask us to delete it, and we delete it within 60 days, including backups.",
               "Portal data: while your portal access is active, and until you ask us to delete it.",
               "Support communications: as long as needed to handle your request and any follow-up.",
@@ -137,7 +137,7 @@ export const privacy = {
         title: "10. Your rights",
         blocks: [
           "Depending on the law that applies to you, including the Israeli Privacy Protection Law and the EU General Data Protection Regulation, you may have the right to access your personal data, to correct it, to delete it, to restrict or object to its processing, to receive it in a portable format, and to withdraw consent at any time.",
-          "To exercise a right, email support@wifigate.io from the email address linked to your account. We may need to verify your identity. We answer within 30 days. For data stored on a gate controller or in an organisation's WIFIGATE Manager account, please contact that gate's administrator or the organisation, which controls it.",
+          "To exercise a right, email support@wifigate.io from the email address linked to your account. We may need to verify your identity. We answer within 30 days. For data stored on a WIFIGATE controller or in an organisation's WIFIGATE Manager account, please contact that controller's administrator or the organisation, which controls it.",
           "You may also lodge a complaint with a data protection authority, such as the Israeli Privacy Protection Authority or the authority in your EU country of residence.",
         ],
       },
@@ -148,7 +148,7 @@ export const privacy = {
           "In the app: open your profile and tap Delete account. You will be asked to sign in again to confirm. Your account is deleted from our authentication service, your Apple sign-in authorisation is revoked if you used Apple, and your profile, credentials and app data are erased from that phone.",
           "On the website: sign in at wifigate.io, open your dashboard and choose Delete account. You type your email to confirm and may be asked to sign in again. Every subscription of an organization you alone own is cancelled automatically and that organization is closed; in an organization you share with other owners, only the products you alone own are cancelled. Your user is then removed from WIFIGATE systems: your memberships, portal access and profile are erased and your account is deleted from our authentication service.",
           "Without the app: email support@wifigate.io from the email address of your account with the subject \"Delete my WIFIGATE account\". We will delete your account and any portal data within 30 days and confirm by email.",
-          "Account deletion does not remove you from gate controllers, because that data is held on the controllers. Ask the gate's administrator to delete you. Usage statistics are kept only for the retention period described in section 8, and we keep data where the law requires it.",
+          "Account deletion does not remove you from WIFIGATE controllers, because that data is held on the controllers. Ask the controller's administrator to delete you. Usage statistics are kept only for the retention period described in section 8, and we keep data where the law requires it.",
         ],
       },
       {
@@ -182,19 +182,19 @@ export const privacy = {
   he: {
     metaTitle: "מדיניות פרטיות | WIFIGATE",
     metaDescription:
-      "כיצד EATS SYSTEMS TECH אוספת, משתמשת, משתפת ומגינה על מידע אישי באפליקציית WIFIGATE, בבקרי השער, באתר ובפורטל, וכיצד לממש את זכויותיכם או למחוק את החשבון.",
+      "כיצד EATS SYSTEMS TECH אוספת, משתמשת, משתפת ומגינה על מידע אישי באפליקציית WIFIGATE, בבקרי WIFIGATE, באתר ובפורטל, וכיצד לממש את זכויותיכם או למחוק את החשבון.",
     eyebrow: "משפטי",
     title: "מדיניות פרטיות",
     subtitle:
       "מדיניות פרטיות זו מסבירה איזה מידע אישי WIFIGATE מעבדת, לשם מה, עם מי הוא משותף, כמה זמן הוא נשמר, ואילו בחירות וזכויות עומדות לרשותכם.",
-    updated: "תאריך תחילה: 7 בדצמבר 2026",
+    updated: "תאריך תחילה: 27 בדצמבר 2026",
     owner: "המפעילה: EATS SYSTEMS TECH",
     sections: [
       {
         id: "who-we-are",
         title: "1. מי אנחנו ועל מה חלה מדיניות זו",
         blocks: [
-          "WIFIGATE הוא מוצר חכם לבקרת כניסה, הכולל את אפליקציית WIFIGATE ל‑Android ול‑iOS, את בקר השער של WIFIGATE המותקן בשער, בדלת או במחסום, את האתר wifigate.io ואת פורטל האינטרנט של WIFIGATE. המוצר מופעל על ידי EATS SYSTEMS TECH (\"WIFIGATE\", \"אנחנו\"). ניתן לפנות אלינו בכתובת support@wifigate.io.",
+          "WIFIGATE הוא מוצר חכם לבקרת כניסה, הכולל את אפליקציית WIFIGATE ל‑Android ול‑iOS, את הבקר של WIFIGATE המותקן בשער, בדלת או במחסום, את האתר wifigate.io ואת פורטל האינטרנט של WIFIGATE. המוצר מופעל על ידי EATS SYSTEMS TECH (\"WIFIGATE\", \"אנחנו\"). ניתן לפנות אלינו בכתובת support@wifigate.io.",
           "מדיניות זו חלה על מידע אישי המעובד באמצעות האפליקציה, הבקר, האתר והפורטל. היא אינה חלה על אתרים או שירותים של צדדים שלישיים שיש אליהם קישור מהמוצר, ואשר להם מדיניות משלהם.",
         ],
       },
@@ -205,7 +205,7 @@ export const privacy = {
           {
             list: [
               "איננו מוכרים מידע אישי, איננו מציגים פרסומות, והאפליקציה אינה אוספת מזהי פרסום.",
-              "בקר השער פועל ב־Bluetooth Low Energy. הוא מתחבר לאינטרנט רק אם המנהל שלו מחבר אותו ל־WIFIGATE Manager דרך Wi‑Fi. אחרת, הדיירים, האורחים ויומן הכניסות שנשמרים בבקר נשארים בו ולא נשלחים אלינו.",
+              "הבקר פועל ב־Bluetooth Low Energy. הוא מתחבר לאינטרנט רק אם המנהל שלו מחבר אותו ל־WIFIGATE Manager דרך Wi‑Fi. אחרת, הדיירים, האורחים ויומן הכניסות שנשמרים בבקר נשארים בו ולא נשלחים אלינו.",
               "מידע אישי שאתם שומרים באפליקציה נשמר בטלפון שלכם בצורה מוצפנת.",
               "השרתים שלנו מקבלים רק את מה שנדרש להפעלת החשבון, הפורטל, WIFIGATE Manager ועדכוני הקושחה, וכן סטטיסטיקות שימוש שאינן כוללות מזהי פרסום.",
               "תוכלו למחוק את החשבון בכל עת באפליקציה, באתר או בדוא\"ל, כמתואר בסעיף 11.",
@@ -215,11 +215,11 @@ export const privacy = {
       },
       {
         id: "roles",
-        title: "3. התפקיד שלנו ותפקיד מנהלי השערים",
+        title: "3. התפקיד שלנו ותפקיד מנהלי הבקרים",
         blocks: [
           "לגבי נתוני חשבון, סטטיסטיקות שימוש באפליקציה, בקשות לעדכון קושחה, האתר והפורטל, EATS SYSTEMS TECH היא בעלת השליטה במידע האישי שלכם.",
-          "בקר שער מנוהל על ידי המנהל שלו, כגון בעל הנכס, ועד הבית, חברת הניהול או העסק. המנהל מחליט מי רשום בבקר, אילו פרטים נשמרים עליו ולכמה זמן ניתנת לו גישה. לגבי המידע השמור בבקר, המנהל אחראי לקיומו של בסיס חוקי, ליידוע האנשים הנוגעים בדבר ולמענה לבקשותיהם. אנחנו מספקים את הטכנולוגיה. כל עוד המנהל לא חיבר את הבקר ל־WIFIGATE Manager, אין לנו גישה למידע שנשמר בו. אם הוא מחובר, מי שהמנהל הרשה בחשבון ה־Manager יכול לצפות במידע הזה ולנהל אותו דרך השרתים שלנו, כולל ייצוא יומן הכניסות ופתיחת השער מרחוק.",
-          "במדיניות זו, ״בקר שער״ הוא מכשיר WIFIGATE והקושחה שלו, כהגדרתם בסעיף 2 לתנאי השימוש שלנו. ״בעל שליטה במידע אישי״ הוא האדם או הארגון שקובעים את מטרות העיבוד של המידע האישי.",
+          "בקר מנוהל על ידי המנהל שלו, כגון בעל הנכס, ועד הבית, חברת הניהול או העסק. המנהל מחליט מי רשום בבקר, אילו פרטים נשמרים עליו ולכמה זמן ניתנת לו גישה. לגבי המידע השמור בבקר, המנהל אחראי לקיומו של בסיס חוקי, ליידוע האנשים הנוגעים בדבר ולמענה לבקשותיהם. אנחנו מספקים את הטכנולוגיה. כל עוד המנהל לא חיבר את הבקר ל־WIFIGATE Manager, אין לנו גישה למידע שנשמר בו. אם הוא מחובר, מי שהמנהל הרשה בחשבון ה־Manager יכול לצפות במידע הזה ולנהל אותו דרך השרתים שלנו, כולל ייצוא יומן הכניסות ופתיחת השער מרחוק.",
+          "במדיניות זו, ״בקר״ הוא מכשיר WIFIGATE והקושחה שלו, כהגדרתם בסעיף 2 לתנאי השימוש שלנו. ״בעל שליטה במידע אישי״ הוא האדם או הארגון שקובעים את מטרות העיבוד של המידע האישי.",
           { link: { href: "../terms-and-conditions/#definitions", text: "סעיף 2 לתנאי השימוש" } },
         ],
       },
@@ -234,7 +234,7 @@ export const privacy = {
           "מצלמה. המצלמה משמשת רק לסריקת קוד ה‑QR שעל מדבקת הבקר או בפאנל הניהול. התמונות מעובדות בטלפון ואינן נשמרות או נשלחות.",
           "Bluetooth והרשאת מיקום. האפליקציה מתקשרת עם הבקרים באמצעות Bluetooth Low Energy. Android מחייבת הרשאת מיקום לסריקת Bluetooth, ו‑iOS מבקשת הרשאת Bluetooth, ובמקרים הרלוונטיים גם הרשאת מיקום, לאותה מטרה. האפליקציה אינה קוראת את מיקום ה‑GPS שלכם ואינה עוקבת אחר מיקומכם.",
           "פתיחה אוטומטית. אם תפעילו פתיחה אוטומטית, הטלפון ישדר מזהה Bluetooth קבוע כדי שהשער ייפתח כשתתקרבו אליו. המזהה אינו כולל את שמכם או את מספר הטלפון שלכם, והאימות של הטלפון מול השער מוצפן. הבקרים שבהם הגדרתם פתיחה אוטומטית שומרים את המזהה עד שמנהל הבקר מוחק אותו. ניתן לכבות פתיחה אוטומטית בכל עת.",
-          "מידע השמור בבקר שער. כשאתם רשומים בבקר, הוא שומר את שמכם, מספר הטלפון, כתובת הדוא\"ל אם נמסרה, קומה, דירה ומקום חניה אם נמסרו, רמת ההרשאה שלכם, ואם נעשה בה שימוש גם את מזהה הפתיחה האוטומטית. בקרים עם שמירת היסטוריה מנהלים יומן כניסות: מי פתח או החזיק את השער, מתי, באיזה אופן, והאם בקשה נדחתה. השמות ומספרי הטלפון ביומן מוצפנים.",
+          "מידע השמור בבקר. כשאתם רשומים בבקר, הוא שומר את שמכם, מספר הטלפון, כתובת הדוא\"ל אם נמסרה, קומה, דירה ומקום חניה אם נמסרו, רמת ההרשאה שלכם, ואם נעשה בה שימוש גם את מזהה הפתיחה האוטומטית. בקרים עם שמירת היסטוריה מנהלים יומן כניסות: מי פתח או החזיק את השער, מתי, באיזה אופן, והאם בקשה נדחתה. השמות ומספרי הטלפון ביומן מוצפנים.",
           "WIFIGATE Manager (לעסקים). Manager מאפשר לארגון לנהל את השערים שלו מרחוק. מה לא נשמר בענן שלנו: רשימת הדיירים והמנהלים של הבקר (שמות, טלפונים, קומה, דירה וחניה) ויומן הכניסות. המידע הזה נשמר רק בבקר עצמו. איך Manager ניגש למידע: Manager משמש כצינור מאובטח. כשמי שהארגון הרשה צופה במידע או מנהל אותו, המידע עובר מוצפן בין הבקר למסך שלו, ואינו נשמר אצלנו. מה כן נשמר בענן שלנו: פרטי החשבון של אנשי הארגון (מייל ותפקיד), שם הארגון והלוגו שלו, ו״הערת גישה״ לכל שער, אם משתמש בחר לשלוח אותה מהאפליקציה (למשל שם, דירה וכתובת). הארגון אחראי על המידע הזה, ואנחנו שומרים אותו רק כדי לתת לו את השירות. כשבקר מחובר ל‑Manager, ספקי הענן שלנו מעבדים את כתובת ה‑IP שלו ונתוני חיבור טכניים. ב־WIFIGATE Manager אנו משתמשים בנתונים כגון מספר השערים והארגונים הפעילים שבבעלותכם כדי לחשב ולהציג אומדן עלות חודשי.",
           "סטטיסטיקות שימוש. האפליקציה משתמשת ב‑Google Firebase Analytics עם אירועים הנאספים אוטומטית בלבד, כגון פתיחת האפליקציה, הפעלות, גרסת האפליקציה, דגם המכשיר, מערכת ההפעלה ומדינה או אזור משוערים הנגזרים מכתובת ה‑IP. איננו מגדירים מזהה משתמש, איננו רושמים אירועים מותאמים, ומזהי פרסום, אחסון לצורכי פרסום והתאמה אישית של מודעות כבויים.",
           "תקינות האפליקציה ועדכוני קושחה. כשהאפליקציה בודקת או מורידה קושחה לבקר, היא שולחת אסימון תקינות של Firebase App Check (Google Play Integrity או Apple App Attest), יחד עם ערוץ העדכון וסוג החומרה. ספקי הענן שלנו מעבדים את כתובת ה‑IP ואת נתוני הבקשה הטכניים הדרושים למסירת הקובץ.",
@@ -265,7 +265,7 @@ export const privacy = {
         title: "6. מתי מידע אישי משותף",
         blocks: [
           "ספקי שירות המעבדים מידע מטעמנו לפי חוזה: Google (Firebase Authentication, Firebase Analytics, Firebase App Check, Cloud Firestore, Cloud Storage ו‑Cloud Run), Apple (Sign in with Apple ו‑App Attest) ו‑GitHub (אחסון האתר). אם תאשרו מדידה באתר, Google תעבד עבורנו את נתוני המדידה באמצעות Google Analytics.",
-          "מנהלי שערים. אם אתם רשומים בבקר, המנהלים שלו יכולים לראות באפליקציה את פרטי הרישום שלכם ואת היסטוריית הכניסות של הבקר.",
+          "מנהלי בקרים. אם אתם רשומים בבקר, המנהלים שלו יכולים לראות באפליקציה את פרטי הרישום שלכם ואת היסטוריית הכניסות של הבקר.",
           "עובדי WIFIGATE. עובדים מורשים שלנו ניגשים למידע שבענן שלנו רק כשהדבר נדרש לתמיכה או לאבטחה.",
           "קישורי הזמנה שאתם משתפים. קישור הזמנה פרטי מכיל, בצורה חתומה ומקודדת, את מספר הטלפון שאליו הוא מיועד, וכרטיס אורח מכיל את שם האורח. כל מי שמחזיק בקישור יכול לקרוא את תוכנו, ולכן שתפו אותו רק עם האדם שאליו הוא מיועד. הקישורים נשלחים באפליקציה שתבחרו, כגון WhatsApp או SMS, בכפוף לתנאים שלה.",
           "אפליקציות ניווט. אם תקישו על כתובת שער, היא תיפתח באפליקציית המפות או הניווט שתבחרו, כגון Google Maps או Waze.",
@@ -291,7 +291,7 @@ export const privacy = {
               "מידע באפליקציה: בטלפון שלכם עד שתמחקו אותו, תמחקו את החשבון או תסירו את האפליקציה.",
               "נתוני מדידה באפליקציה (Firebase Analytics): לתקופת השמירה המוגדרת לאפליקציה, שאינה עולה על 14 חודשים.",
               "ב־Google Analytics של האתר, תקופת השמירה של נתוני אירועים היא חודשיים ושל נתונים ברמת המשתמש היא 14 חודשים.",
-              "מידע בבקר שער: עד שהמנהל ימחק אותו או שהבקר יאופס להגדרות היצרן. במערכות בגרסת WIFIGATE, יומן הכניסות שומר רק את 1,000 נקודות ההיסטוריה (רשומות היומן) האחרונות; כשנוספת רשומה חדשה, הרשומה הישנה ביותר נמחקת אוטומטית. מחיקת אדם מבקר אינה מוחקת רשומות עבר ביומן; הן פגות יחד עם היומן.",
+              "מידע בבקר: עד שהמנהל ימחק אותו או שהבקר יאופס להגדרות היצרן. במערכות בגרסת WIFIGATE, יומן הכניסות שומר רק את 1,000 נקודות ההיסטוריה (רשומות היומן) האחרונות; כשנוספת רשומה חדשה, הרשומה הישנה ביותר נמחקת אוטומטית. מחיקת אדם מבקר אינה מוחקת רשומות עבר ביומן; הן פגות יחד עם היומן.",
               "מידע של WIFIGATE Manager: כל עוד חשבון הארגון פעיל. ארגון יכול לבקש שנמחק אותו, ונמחק אותו תוך 60 יום, כולל גיבויים.",
               "נתוני הפורטל: כל עוד הגישה שלכם לפורטל פעילה, ועד שתבקשו את מחיקתם.",
               "פניות תמיכה: כל עוד נדרש לטיפול בפנייה ובהמשכה.",
@@ -313,7 +313,7 @@ export const privacy = {
         title: "10. הזכויות שלכם",
         blocks: [
           "בהתאם לדין החל עליכם, ובכלל זה חוק הגנת הפרטיות הישראלי והתקנה האירופית להגנה על מידע (GDPR), ייתכן שעומדות לכם הזכויות לעיין במידע האישי שלכם, לתקן אותו, למחוק אותו, להגביל את עיבודו או להתנגד לו, לקבל אותו בפורמט נייד, ולחזור בכם מהסכמה בכל עת.",
-          "כדי לממש זכות, שלחו דוא\"ל אל support@wifigate.io מכתובת הדוא\"ל המקושרת לחשבונכם. ייתכן שנצטרך לאמת את זהותכם. נשיב בתוך 30 יום. לגבי מידע השמור בבקר שער או בחשבון WIFIGATE Manager של ארגון, פנו למנהל אותו שער או לארגון, השולטים במידע.",
+          "כדי לממש זכות, שלחו דוא\"ל אל support@wifigate.io מכתובת הדוא\"ל המקושרת לחשבונכם. ייתכן שנצטרך לאמת את זהותכם. נשיב בתוך 30 יום. לגבי מידע השמור בבקר או בחשבון WIFIGATE Manager של ארגון, פנו למנהל אותו בקר או לארגון, השולטים במידע.",
           "תוכלו גם להגיש תלונה לרשות להגנת מידע, כגון הרשות להגנת הפרטיות בישראל או הרשות במדינת מגוריכם באיחוד האירופי.",
         ],
       },
@@ -324,7 +324,7 @@ export const privacy = {
           "באפליקציה: פתחו את הפרופיל והקישו על מחיקת חשבון. תתבקשו להיכנס שוב לאישור. החשבון יימחק משירות הזיהוי שלנו, הרשאת הכניסה של Apple תבוטל אם השתמשתם ב‑Apple, והפרופיל, האישורים ונתוני האפליקציה יימחקו מאותו טלפון.",
           "באתר: התחברו ב‑wifigate.io, פתחו את לוח הבקרה ובחרו מחיקת חשבון. הקלידו את כתובת הדוא\"ל שלכם לאישור. ייתכן שתתבקשו להתחבר שוב. כל מנוי של ארגון שרק אתם הבעלים שלו מבוטל אוטומטית והארגון נסגר; בארגון שיש לו בעלים נוספים מבוטלים רק המוצרים שרק אתם הבעלים שלהם. לאחר מכן המשתמש שלכם מוסר ממערכות WIFIGATE: החברות בארגונים, הגישה לפורטל והפרופיל נמחקים, והחשבון נמחק משירות הזיהוי שלנו.",
           "ללא האפליקציה: שלחו דוא\"ל אל support@wifigate.io מכתובת הדוא\"ל של החשבון, עם הנושא \"Delete my WIFIGATE account\". נמחק את החשבון ואת נתוני הפורטל בתוך 30 יום ונאשר זאת בדוא\"ל.",
-          "מחיקת החשבון אינה מסירה אתכם מבקרי שערים, משום שמידע זה שמור בבקרים עצמם. בקשו ממנהל השער למחוק אתכם. סטטיסטיקות שימוש נשמרות רק לתקופה המתוארת בסעיף 8, ואנו שומרים מידע כאשר הדין מחייב זאת.",
+          "מחיקת החשבון אינה מסירה אתכם מהבקרים, משום שמידע זה שמור בהם. בקשו ממנהל הבקר למחוק אתכם. סטטיסטיקות שימוש נשמרות רק לתקופה המתוארת בסעיף 8, ואנו שומרים מידע כאשר הדין מחייב זאת.",
         ],
       },
       {
