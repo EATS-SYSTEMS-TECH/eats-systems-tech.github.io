@@ -156,6 +156,15 @@ test("Mobile founder pages start compact and open all topics with a tap or the k
     assert.equal(await nav.getByRole("group").count(), 3);
     assert.equal(await nav.getByRole("link").count(), 8);
     assert.equal(await nav.locator("[aria-current=page]").getAttribute("data-founder-nav"), id);
+    await panel.locator(".founder-nav-title").first().tap();
+    assert.ok(await panel.isVisible(), id);
+    await page.locator("#product-switcher-button").tap();
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false", id);
+    assert.ok(await panel.isHidden(), id);
+    assert.ok(await page.locator(".product-switcher__popover").isVisible(), id);
+    await page.keyboard.press("Escape");
+    await toggle.tap();
+    assert.ok(await panel.isVisible(), id);
     await toggle.tap();
     assert.ok(await panel.isHidden());
   }
@@ -176,6 +185,33 @@ test("Mobile founder pages start compact and open all topics with a tap or the k
   await page.waitForURL(origin + "/dashboard/reservations/?lang=he");
   await toggle.waitFor();
   assert.ok(await panel.isHidden());
+  assert.deepEqual(errors, []);
+});
+
+test("Tapping below the open founder menu still activates the control under the tap", async t => {
+  const { origin, page, context, errors } = await founderScenario(t, {
+    ...founder, hasTouch: true, viewport: { width: 390, height: 844 },
+  });
+  await context.route("**/api/v1/product-reservations/admin?*", route => route.fulfill({ json: {
+    items: [], counts: { new: 0, contacted: 0, confirmed: 0, shipped: 0, delivered: 0, cancelled: 0 },
+    nextCursor: null, truncated: false,
+  } }));
+  await open(page, origin + "/dashboard/reservations/?lang=he");
+  const toggle = page.locator(".founder-nav-toggle");
+  const panel = page.locator("#founder-nav-panel");
+  await toggle.tap();
+  await page.locator("#platform-title").tap();
+  assert.ok(await panel.isHidden());
+  await toggle.tap();
+  assert.ok(await panel.isVisible());
+  const filter = page.locator(".order-filter");
+  await filter.tap();
+  assert.ok(await panel.isHidden());
+  assert.equal(await filter.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.locator("#platform-title").click();
+  assert.ok(await panel.locator("a").first().isVisible());
   assert.deepEqual(errors, []);
 });
 

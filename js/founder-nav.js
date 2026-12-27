@@ -41,6 +41,15 @@ function icon(name) {
   return svg;
 }
 
+// Handle the completed click so folding the menu cannot move the target
+// between touch-down and release. Keep no reference to a replaced workspace.
+function dismissOutside(event) {
+  const toggle = document.querySelector('.founder-nav-toggle[aria-expanded="true"]');
+  if (toggle && (!toggle.offsetWidth || event.composedPath().includes(toggle.closest(".founder-nav")))) return;
+  toggle?.setAttribute("aria-expanded", "false");
+  document.removeEventListener("click", dismissOutside, true);
+}
+
 // The bar above every founder-only page: the dashboard, then its workspaces.
 // Each page adds it only after its own founder check passes.
 export function createFounderNav({ area, language, identity }) {
@@ -59,13 +68,16 @@ export function createFounderNav({ area, language, identity }) {
   const current = document.createElement("span");
   current.className = "founder-nav-current";
   toggle.append(icon("menu"), menuLabels[siteLocale(language)] ?? menuLabels.en, current, icon("chevron"));
-  toggle.addEventListener("click", () => {
-    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
-  });
+  function setExpanded(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) document.addEventListener("click", dismissOutside, true);
+    else document.removeEventListener("click", dismissOutside, true);
+  }
+  toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("keydown", event => {
     if (event.key === "Escape" && toggle.offsetWidth && toggle.getAttribute("aria-expanded") === "true") {
       event.preventDefault();
-      toggle.setAttribute("aria-expanded", "false");
+      setExpanded(false);
       toggle.focus();
     }
   });
