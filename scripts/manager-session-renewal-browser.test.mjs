@@ -28,14 +28,14 @@ test("manual retry after a renewed channel fails replaces the recovery card with
     await window.manager.ready;
   });
   await page.getByRole("button", { name: "Open workspace", exact: true }).click();
-  await page.getByRole("button", { name: "Open gate", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Open now", exact: true }).waitFor();
   await page.evaluate(() => { window.connections[0].onState("SECURE_SESSION_EXPIRED"); window.connections[0].close(); });
   await page.waitForFunction(() => window.connections.length === 2 && !document.querySelector("#manager-content").inert);
   await page.evaluate(() => { window.connections[1].onState("DISCONNECTED"); window.connections[1].close(); });
   const popup = await assertPopupOnlyFailure(page);
   await popup.getByRole("button", { name: "Try connecting again", exact: true }).click();
   await page.waitForFunction(() => window.connections.length === 3);
-  await page.getByRole("button", { name: "Open gate", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Open now", exact: true }).waitFor();
   assert.equal(await page.locator(".manager-connection-recovery").count(), 0);
   assert.equal(await page.getByRole("tab", { name: "Overview & open", exact: true }).getAttribute("aria-selected"), "true");
 });

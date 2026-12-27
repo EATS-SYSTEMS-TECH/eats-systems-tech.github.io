@@ -155,7 +155,7 @@ export default {
       "q3": "Adakah tetamu perlu memasang aplikasi?",
       "a3": "Ya, aplikasi WIFIGATE. Tetamu membuka pautan yang diterima, dan apabila tiba, mereka membuka pintu masuk dengan telefon.",
       "q4": "Sistem manakah yang boleh diurus?",
-      "a4": "Sistem Gate, Dual Control dan pintu gulung elektrik, serta kumpulan sistem tersebut. Pintu gulung elektrik hanya boleh dikendalikan melalui aplikasi, ketika anda berada berdekatan dengannya.",
+      "a4": "Sistem tunggal, Dual Control dan pintu gulung elektrik, serta kumpulan sistem tersebut. Pintu gulung elektrik hanya boleh dikendalikan melalui aplikasi, ketika anda berada berdekatan dengannya.",
       "q5": "Bolehkah saya mengurus beberapa bangunan atau pelanggan?",
       "a5": "Boleh. Setiap kawasan atau pelanggan boleh dijadikan organisasi berasingan dengan pentadbirnya sendiri. 3 organisasi pertama percuma, dan setiap organisasi tambahan berharga $1 sebulan.",
       "q6": "Berapa banyakkah bangunan yang boleh dimasukkan dalam satu organisasi?",

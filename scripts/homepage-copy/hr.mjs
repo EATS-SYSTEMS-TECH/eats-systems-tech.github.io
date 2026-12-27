@@ -49,7 +49,7 @@ const copy = {
       },
       {
         title: "Automatsko otvaranje",
-        text: "Omogućite da se vrata ovlaštenim korisnicima automatski otvore pri dolasku, za jednostavan i ugodan ulazak bez dodira.",
+        text: "Omogućite da se ulaz ovlaštenim korisnicima automatski otvori pri dolasku, za jednostavan i ugodan ulazak bez dodira.",
       },
       {
         title: "Do 50 zakazanih događaja",

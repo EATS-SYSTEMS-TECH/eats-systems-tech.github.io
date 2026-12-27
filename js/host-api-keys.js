@@ -26,7 +26,7 @@ const scopes = [
   ["webhooks:receive", "Receive provider webhooks"],
 ];
 const targetTypes = [
-  ["gate", "Gate"],
+  ["gate", "System"],
   ["dual-control", "Dual Control (includes Roller Shutters)"],
   ["group", "Group"],
 ];

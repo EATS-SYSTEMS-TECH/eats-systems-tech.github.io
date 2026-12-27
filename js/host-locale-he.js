@@ -104,7 +104,6 @@ export const hostHebrew = {
   "Open organization": "כניסה לארגון",
   "Organization calendar": "יומן הארגון",
   "Guest invitation automation API": "אוטומציית הזמנת אורחים API",
-  Gate: "שער",
   // The product name stays in English, as in the WIFIGATE app and site.
   "Dual Control": "Dual Control",
   "Dual Control (includes Roller Shutters)": "Dual Control (כולל תריסים חשמליים)",
@@ -141,14 +140,14 @@ export const hostHebrew = {
   "Add {role}": "הוספת {role}",
   "{email} will lose Host access to {organization}. Other product roles and audit history remain.":
     "{email} יאבד גישת Host ל־{organization}. תפקידים במוצרים אחרים והיסטוריית הביקורת נשמרים.",
-  "Gates still held: {count}. Remove the systems that hold them first.":
-    "שערים שעדיין משויכים: {count}. הסירו תחילה את המערכות שמחזיקות אותם.",
+  "Controllers still held: {count}. Remove the systems that hold them first.":
+    "בקרים שעדיין משויכים: {count}. הסירו תחילה את המערכות שמחזיקות אותם.",
   "Systems to remove: {names}.": "מערכות להסרה: {names}.",
-  "No gates are claimed.": "אין שערים משויכים.",
+  "No controllers are claimed.": "אין בקרים משויכים.",
   "Remove from {p0}": "הסרה מתוך {p0}",
   "Authenticator: {p0} · Last sign-in: {p1}": "מאמת: {p0} · כניסה אחרונה: {p1}",
   "Owner: {p0}": "בעלים: {p0}",
-  "{p0} members · {p1} gates · {p2}": "{p0} חברים · {p1} שערים · {p2}",
+  "{p0} members · {p1} controllers · {p2}": "{p0} חברים · {p1} בקרים · {p2}",
   "Previous key expires: {p0}": "המפתח הקודם פוקע: {p0}",
   "{p0} observed API requests · {p1} server failures · availability {p2} · p95 {p3}":
     "{p0} בקשות API שנמדדו · {p1} כשלי שרת · זמינות {p2} · אחוזון 95 {p3}",
@@ -181,15 +180,15 @@ export const hostHebrew = {
   "The system was removed": "המערכת הוסרה",
   "Add the system again from the WIFIGATE app":
     "הוסיפו את המערכת שוב מאפליקציית WIFIGATE",
-  "Another organization holds one of its gates":
-    "ארגון אחר מחזיק באחד השערים שלה",
+  "Another organization holds one of its controllers":
+    "ארגון אחר מחזיק באחד הבקרים שלה",
   "Needs attention": "דורש טיפול",
   "{p0} · {p1} · {p2} · attempts {p3}{p4}{p5}":
     "{p0} · {p1} · {p2} · ניסיונות {p3}{p4}{p5}",
   "Staff alert needs review · {p0} · {p1}":
     "התרעת צוות דורשת בדיקה · {p0} · {p1}",
-  "{p0} · {p1} · total {p2} · created {p3} · replay {p4} · errors {p5} · physical gate invitations {p6}":
-    "{p0} · {p1} · סה״כ {p2} · נוצרו {p3} · חזרות {p4} · שגיאות {p5} · קישורים לשערים פיזיים {p6}",
+  "{p0} · {p1} · total {p2} · created {p3} · replay {p4} · errors {p5} · controller invitations {p6}":
+    "{p0} · {p1} · סה״כ {p2} · נוצרו {p3} · חזרות {p4} · שגיאות {p5} · קישורים לבקרים {p6}",
   " · trial ends {p0}": " · ניסיון עד {p0}",
   "Checked {p0} · latest window ends {p1}. Observations become overdue after {p2} minutes.":
     "נבדק {p0} · הטווח האחרון מסתיים ב־{p1}. מדידות נחשבות מאוחרות אחרי {p2} דקות.",
@@ -350,8 +349,8 @@ export const hostHebrew = {
   "No matching records.": "אין רשומות מתאימות.",
   "No matches on this page. Continue to the next page.":
     "אין התאמות בעמוד זה. המשיכו לעמוד הבא.",
-  "Remove every system that holds a gate before archiving this organization.":
-    "הסירו כל מערכת שמחזיקה שער לפני העברת הארגון לארכיון.",
+  "Remove every system that holds a controller before archiving this organization.":
+    "הסירו כל מערכת שמחזיקה בקר לפני העברת הארגון לארכיון.",
   "Invite another owner and wait for acceptance before removing the last owner.":
     "צרפו בעלים נוספים והמתינו שיצטרפו לפני הסרת הבעלים האחרונים.",
   "You cannot change your own Host access.":
@@ -418,12 +417,12 @@ export const hostHebrew = {
     "הפעולה נכשלה. רעננו נתונים ובדקו הרשאות לפני ניסיון נוסף.",
   "Operational observations": "מדידות תפעול",
   "Measure last hour": "מדידת השעה האחרונה",
-  "Observed authenticated API requests and jobs created in the selected hour. Service targets and physical gate availability require separate operational verification.":
-    "בקשות API מאומתות ומשימות שנוצרו בשעה שנבחרה. יעדי שירות וזמינות שערים פיזיים מחייבים אימות תפעולי נפרד.",
+  "Observed authenticated API requests and jobs created in the selected hour. Service targets and controller availability require separate operational verification.":
+    "בקשות API מאומתות ומשימות שנוצרו בשעה שנבחרה. יעדי שירות וזמינות בקרים מחייבים אימות תפעולי נפרד.",
   "System configuration": "תצורת מערכות",
   "Check system configuration": "בדיקת תצורת מערכות",
-  "These checks cover the system's settings in WIFIGATE. To be sure a gate opens, open it from the WIFIGATE app.":
-    "הבדיקות עוברות על הגדרות המערכת ב־WIFIGATE. כדי לוודא ששער נפתח, פתחו אותו מאפליקציית WIFIGATE.",
+  "These checks cover the system's settings in WIFIGATE. To be sure it opens, open it from the WIFIGATE app.":
+    "הבדיקות עוברות על הגדרות המערכת ב־WIFIGATE. כדי לוודא שהיא נפתחת, פתחו אותה מאפליקציית WIFIGATE.",
   "Operations language": "שפת התפעול",
   "Minimum alert severity": "חומרת התרעה מינימלית",
   "Delivery destination ID": "מזהה יעד מסירה",
@@ -621,8 +620,8 @@ export const hostHebrew = {
   "Manage sign-in and security": "ניהול אבטחת החשבון",
   // System cards (My systems, Organization systems, examples).
   "WIFIGATE system": "מערכת WIFIGATE",
-  "{p0} · 1 gate": "{p0} · שער אחד",
-  "{p0} · {p1} gates": "{p0} · {p1} שערים",
+  "{p0} · 1 controller": "{p0} · בקר אחד",
+  "{p0} · {p1} controllers": "{p0} · {p1} בקרים",
   "Not linked": "לא משויך",
   Example: "דוגמה",
   "1 system": "מערכת אחת",
@@ -705,8 +704,8 @@ export const hostHebrew = {
   Residence: "מגורים",
   Shop: "חנות",
   "Unlink it from its organization first.": "קודם מנתקים אותה מהארגון.",
-  "Another organization already uses this system's gates.":
-    "ארגון אחר כבר משתמש בשערים של המערכת הזו.",
+  "Another organization already uses this system's controllers.":
+    "ארגון אחר כבר משתמש בבקרים של המערכת הזו.",
   "That organization already has this system.":
     "המערכת הזו כבר נמצאת בארגון הזה.",
   "This system changed. Close this window and try again.":
@@ -723,8 +722,8 @@ export const hostHebrew = {
     "השירות לא זמין כרגע לארגון הזה.",
   "That organization can't take more systems. Contact support.":
     "אי אפשר להוסיף עוד מערכות לארגון הזה. פנו לתמיכה.",
-  "One of this system's gates isn't verified by WIFIGATE. Contact support.":
-    "WIFIGATE לא אימתה את אחד השערים של המערכת הזו. פנו לתמיכה.",
+  "One of this system's controllers isn't verified by WIFIGATE. Contact support.":
+    "WIFIGATE לא אימתה את אחד הבקרים של המערכת הזו. פנו לתמיכה.",
   "Can't reach WIFIGATE right now. Try again.":
     "אין חיבור ל־WIFIGATE כרגע. נסו שוב.",
   "That didn't work. Try again.": "זה לא הצליח. נסו שוב.",
@@ -754,8 +753,8 @@ export const hostHebrew = {
   "Join an organization to try this.": "הצטרפו לארגון כדי לנסות את זה.",
   "Only you see this, and only its badge changes. A real system is linked to an organization where you're an owner or admin.":
     "רק אתם רואים את זה, ורק התווית שלה משתנה. מערכת אמיתית משייכים לארגון שבו אתם בעלים או מנהלים.",
-  "Example: nothing is sent and no gate opens.":
-    "דוגמה: שום דבר לא נשלח ואף שער לא נפתח.",
+  "Example: nothing is sent and nothing opens.":
+    "דוגמה: שום דבר לא נשלח ולא נפתח.",
   "With a real system, your booking system or website does this for you.":
     "במערכת אמיתית, מערכת ההזמנות או האתר שלכם עושים את זה בשבילכם.",
   "How the link is made": "איך נוצר הקישור",
@@ -882,8 +881,8 @@ export const hostHebrew = {
   "Delete this guest's details for good": "מחיקת פרטי האורח לצמיתות",
   "This system is already booked for these times.":
     "המערכת הזו כבר מוזמנת בזמנים האלה.",
-  "Open the WIFIGATE app near this gate and add it again.":
-    "פתחו את אפליקציית WIFIGATE ליד השער הזה והוסיפו אותו שוב.",
+  "Open the WIFIGATE app near the controller and add the system again.":
+    "פתחו את אפליקציית WIFIGATE ליד הבקר והוסיפו את המערכת שוב.",
   "This booking changed. Close it and open it again.":
     "ההזמנה השתנתה. סגרו אותה ופתחו מחדש.",
   "This booking can't change any more.": "אי אפשר לשנות עוד את ההזמנה הזו.",
@@ -1021,13 +1020,13 @@ export const hostHebrew = {
   "For an organization from before use was counted: counting starts with the next full month. Past months stay as they are.":
     "לארגון מלפני שהשימוש נספר: הספירה מתחילה בחודש המלא הבא. חודשים קודמים נשארים כפי שהם.",
   "Monthly statement": "דוח חודשי",
-  "A month that ended: how many gates were in use each day. Nothing is charged.":
-    "חודש שהסתיים: כמה שערים היו בשימוש בכל יום. שום דבר לא מחויב.",
+  "A month that ended: how many controllers were in use each day. Nothing is charged.":
+    "חודש שהסתיים: כמה בקרים היו בשימוש בכל יום. שום דבר לא מחויב.",
   "Use is already counted.": "השימוש כבר נספר.",
   "Use is counted from {p0}.": "השימוש נספר החל מ־{p0}.",
   "Download the daily breakdown": "הורדת הפירוט היומי",
-  "{p0} · USD {p1} · {p2} days of gate use":
-    "{p0} · {p1} דולר · {p2} ימי שימוש בשערים",
+  "{p0} · USD {p1} · {p2} days of controller use":
+    "{p0} · {p1} דולר · {p2} ימי שימוש בבקרים",
   "Plan change": "שינוי במנוי",
   "Start a trial": "התחלת תקופת ניסיון",
   "Keep the service on": "המשך השירות",
@@ -1045,7 +1044,7 @@ export const hostHebrew = {
   "Price estimate": "הערכת מחיר",
   "An estimate only. Nothing is charged and no invoice is sent.":
     "הערכה בלבד. שום דבר לא מחויב ולא נשלחת חשבונית.",
-  "{p0} gates · about USD {p1}": "{p0} שערים · כ־{p1} דולר",
+  "{p0} controllers · about USD {p1}": "{p0} בקרים · כ־{p1} דולר",
   " · {p0} more not counted yet": " · עוד {p0} עדיין לא נספרו",
   "Everything is working.": "הכול עובד.",
   "Some guest links or messages were late or failed. Details for your developer are below.":
@@ -1056,8 +1055,8 @@ export const hostHebrew = {
   "Check now": "בדיקה עכשיו",
   "Check that guest links and messages go out on time.":
     "אפשר לבדוק שקישורים לאורחים והודעות יוצאים בזמן.",
-  "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a gate opens, open it from the WIFIGATE app.":
-    "WIFIGATE בודקת כל שעה שקישורים לאורחים והודעות יוצאים בזמן. כדי לוודא ששער נפתח, פתחו אותו מאפליקציית WIFIGATE.",
+  "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a system opens, open it from the WIFIGATE app.":
+    "WIFIGATE בודקת כל שעה שקישורים לאורחים והודעות יוצאים בזמן. כדי לוודא שמערכת נפתחת, פתחו אותה מאפליקציית WIFIGATE.",
   "Couldn't check right now. Try again.": "לא הצלחנו לבדוק כרגע. נסו שוב.",
   "Automatic links": "קישורים אוטומטיים",
   "No automatic links are waiting.": "אין קישורים אוטומטיים שממתינים.",

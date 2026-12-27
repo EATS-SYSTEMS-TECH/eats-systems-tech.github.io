@@ -38,7 +38,7 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   const header = createManagerSectionHeading({
     title: tab === "users" ? t("משתמשים", "Users") : t("מנהלים", "Administrators"),
     description: [gateName, usage].filter(Boolean).join(" · ") ||
-      t("ניהול פרטי הקשר והגישה לשער הנבחר", "Manage contact details and access to the selected gate"),
+      t("ניהול פרטי הקשר והגישה למערכת הנבחרת", "Manage contact details and access to the selected system"),
     icon: tab === "users" ? "people" : "admin", level: "h4", className: "manager-people-header",
   });
   const tools = el("div", undefined, "manager-people-tools");
@@ -58,7 +58,7 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
   const titles = el("div");
   const title = el("h2", add.textContent);
   title.id = `${dialog.id}-title`;
-  const note = el("p", t("בדקו את הפרטים. השמירה בשער דורשת אישור נוסף.", "Review the details. Saving to the gate requires a separate confirmation."));
+  const note = el("p", t("בדקו את הפרטים. השמירה בבקר דורשת אישור נוסף.", "Review the details. Saving to the controller requires a separate confirmation."));
   note.id = `${dialog.id}-note`;
   titles.append(title, note);
   const close = el("button", undefined, "manager-people-dialog-close");

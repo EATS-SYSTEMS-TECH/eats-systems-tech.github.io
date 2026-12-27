@@ -15,7 +15,7 @@ export default {
     "pricing": {
       "eyebrow": "Cennik",
       "title": "Proste plany dodatku WIFIGATE Host",
-      "subtitle": "Płacisz za każdy aktywny system, z miesięcznym minimum w wysokości jednego systemu. Sam kontroler WIFIGATE nigdy nie wymaga abonamentu.",
+      "subtitle": "Płacisz za każdy aktywny system, z miesięcznym minimum w wysokości jednego systemu. Sam sterownik WIFIGATE nigdy nie wymaga abonamentu.",
       "per": "/ system / miesiąc",
       "badge": "Najpopularniejszy",
       "startDesc": "Dla małych firm, które zaczynają automatyzować dostęp dla gości.",
@@ -48,7 +48,7 @@ export default {
     },
     "steps": {
       "eyebrow": "Jak to działa",
-      "title": "Od rezerwacji do otwartej bramy, automatycznie",
+      "title": "Od rezerwacji do otwartego wejścia, automatycznie",
       "subtitle": "Trzy kroki, a potem wszystko działa samo przy każdej rezerwacji.",
       "s1t": "Wpływa rezerwacja",
       "s1x": "Połącz swój system rezerwacji w [[panelu na stronie WIFIGATE]]. Twój system rezerwacji informuje WIFIGATE Host o każdej potwierdzonej rezerwacji. Rezerwację możesz też wprowadzić ręcznie w panelu.",
@@ -68,16 +68,16 @@ export default {
       "b3t": "Szyfrowany i prywatny",
       "b3x": "Link dostępu jest szyfrowany i przeznaczony wyłącznie na telefon gościa, którego zapraszasz.",
       "b4t": "Działa z Twoimi wejściami",
-      "b4x": "Bramy, bramy parkingowe, szlabany i drzwi wejściowe: każde wejście z kontrolerem WIFIGATE.",
+      "b4x": "Bramy, bramy parkingowe, szlabany i drzwi wejściowe: każde wejście ze sterownikiem WIFIGATE.",
       "b5t": "Sprawdza się w całych budynkach",
-      "b5x": "Od jednej bramy po cały kompleks: jedna rezerwacja może otwierać grupę wejść, na przykład bramę, parking i drzwi.",
+      "b5x": "Od jednego wejścia po cały kompleks: jedna rezerwacja może otwierać grupę wejść, na przykład bramę, parking i drzwi.",
       "b6t": "Łączy się z Twoimi systemami",
       "b6x": "Twój system rezerwacji, PMS lub channel manager łączy się z WIFIGATE Host przez API, a dalej wszystko działa samo."
     },
     "secure": {
       "eyebrow": "Bezpieczeństwo",
       "title": "Dostęp, który bezpiecznie dasz nawet nieznajomemu",
-      "subtitle": "Stworzony, by chronić obiekt za każdą bramą.",
+      "subtitle": "Stworzony, by chronić obiekt za każdym wejściem.",
       "i1t": "Szyfrowana komunikacja",
       "i1x": "Zaproszenia przechodzą przez szyfrowane połączenie, zaprojektowane do ochrony danych dostępu podczas przesyłania.",
       "i2t": "Mniej fizycznych identyfikatorów, więcej gościnności",
@@ -97,15 +97,15 @@ export default {
       "q5": "Czy sprawdzi się w kompleksie z kilkoma wejściami?",
       "a5": "Tak. Jedna rezerwacja może otwierać grupę wejść, na przykład bramę, parking i drzwi, do 20 systemów w grupie.",
       "q6": "Co trzeba zainstalować?",
-      "a6": "Kontroler WIFIGATE przy każdym wejściu. Administrator bramy dodaje go do WIFIGATE Host z aplikacji, będąc przy bramie. Wi‑Fi przy wejściu nie jest potrzebne.",
+      "a6": "Sterownik WIFIGATE przy każdym wejściu. Administrator systemu dodaje go do WIFIGATE Host z aplikacji, będąc przy sterowniku. Wi‑Fi przy wejściu nie jest potrzebne.",
       "q7": "Czy system WIFIGATE potrzebuje połączenia z internetem?",
-      "a7": "Nie. Na potrzeby WIFIGATE Host system WIFIGATE nie potrzebuje połączenia z internetem ani z Wi‑Fi. Wejście otwiera się przez Bluetooth między telefonem gościa a kontrolerem, bez zależności od chmury w momencie wejścia. Telefon gościa potrzebuje internetu tylko do odebrania linku i zalogowania się w aplikacji.",
+      "a7": "Nie. Na potrzeby WIFIGATE Host system WIFIGATE nie potrzebuje połączenia z internetem ani z Wi‑Fi. Wejście otwiera się przez Bluetooth między telefonem gościa a sterownikiem, bez zależności od chmury w momencie wejścia. Telefon gościa potrzebuje internetu tylko do odebrania linku i zalogowania się w aplikacji.",
       "q8": "Jak obliczana jest cena i czy jest minimum?",
       "a8": "Według liczby aktywnych systemów, progowo: $6 za system do 14 systemów, $5 za systemy 15–49 i $4 od 50. systemu. Minimalna opłata za konto to $6 miesięcznie, nawet bez podłączonego systemu. System aktywny przez część miesiąca jest rozliczany za dni."
     },
     "shop": {
-      "title": "Wszystko zaczyna się od kontrolera WIFIGATE",
-      "text": "Dostęp dla gości działa dzięki kontrolerowi WIFIGATE zamontowanemu przy bramie, drzwiach lub wjeździe na parking. Wybierz w sklepie kontroler odpowiedni do swoich wejść.",
+      "title": "Wszystko zaczyna się od sterownika WIFIGATE",
+      "text": "Dostęp dla gości działa dzięki sterownikowi WIFIGATE zamontowanemu przy bramie, drzwiach lub wjeździe na parking. Wybierz w sklepie sterownik odpowiedni do swoich wejść.",
       "button": "Przejdź do sklepu"
     },
     "cta": {

@@ -42,7 +42,7 @@ export function managerSettingsPayload(saved, draft, revision) {
 export function renderManagerSettings({ root, language = "en", config, revision, onSave, confirm, errorText, isCurrent = () => true, commandLocked = false, rollerShutter = false }) {
   config = {command:"PULSE",...managerDefaultTimings,...config};
   const t = (h, e) => workspaceText(language, h, e);
-  root.append(createManagerSectionHeading({title:t("אופן פתיחה ושעון", "Opening method and clock"),description:t("התאימו את אופן הפתיחה ואת תזמון הפעולה לשער שלכם.", "Adjust the opening method and action timing for your gate."),icon:"settings"}));
+  root.append(createManagerSectionHeading({title:t("אופן פתיחה ושעון", "Opening method and clock"),description:t("התאימו את אופן הפתיחה ואת תזמון הפעולה למערכת שלכם.", "Adjust the opening method and action timing for your system."),icon:"settings"}));
   const settings = node("div", undefined, "manager-opening-settings");
   root.append(settings);
   const form = node("form", undefined, "manager-form manager-settings-form");
@@ -154,7 +154,7 @@ export function renderManagerSettings({ root, language = "en", config, revision,
       const payload = managerSettingsPayload(config, draft, revision);
       if (commandLocked && payload.command !== config.command) throw new Error("INVALID_CONFIG");
       busy = true; save.disabled = true; sync(); feedback.hidden = true;
-      if (!(await confirm(t("לשנות את הגדרות השער?", "Change gate settings?")))) return;
+      if (!(await confirm(t("לשנות את הגדרות הבקר?", "Change controller settings?")))) return;
       if (disposed || !isCurrent()) return;
       form.setAttribute("aria-busy", "true"); progress.hidden = false;
       save.classList.add("is-loading"); save.setAttribute("aria-busy", "true");

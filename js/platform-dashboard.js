@@ -1028,31 +1028,31 @@ function pricingExplanation(product, category, exempt) {
   const text = {
     he: {
       host: {
-        gates: "שערים פיזיים בבעלותכם שאינם נכללים בזוג מזוהה, כולל רכיבי קבוצות. המחיר מדרגה על מדרגה: שערים 1–14 עולים $6 כל אחד לחודש, שערים 15–49 עולים $5, ומהשער ה־50 $4. המינימום לחשבון הוא $6 לחודש, גם בלי שערים.",
-        dualControls: "Dual Control כולל שני שערים פיזיים, וכל אחד מהם מחושב במדרגה שלו אחרי השערים הבודדים: $6, $5 או $4 לשער. זוגות שבתוך קבוצות נכללים כאן; שער שמופיע בכמה מקומות מחושב פעם אחת.",
-        rollerShutters: "תריס חשמלי כולל שני שערים פיזיים ומחושב כמו Dual Control: כל שער במדרגה שלו אחרי השערים הבודדים, $6, $5 או $4 לשער. תריסים שבתוך קבוצות נכללים כאן; שער שמופיע בכמה מקומות מחושב פעם אחת.",
-        organizations: "אין תוספת חודשית עבור ארגונים ב־WIFIGATE Host. העלות נקבעת לפי השערים הפיזיים הייחודיים בחשבון.",
+        gates: "בקרים בבעלותכם שאינם נכללים בזוג מזוהה, כולל רכיבי קבוצות. המחיר מדרגה על מדרגה: בקרים 1–14 עולים $6 כל אחד לחודש, בקרים 15–49 עולים $5, ומהבקר ה־50 $4. המינימום לחשבון הוא $6 לחודש, גם בלי מערכות.",
+        dualControls: "Dual Control כולל שני בקרים, וכל אחד מהם מחושב במדרגה שלו אחרי הבקרים הבודדים: $6, $5 או $4 לבקר. זוגות שבתוך קבוצות נכללים כאן; בקר שמופיע בכמה מקומות מחושב פעם אחת.",
+        rollerShutters: "תריס חשמלי כולל שני בקרים ומחושב כמו Dual Control: כל בקר במדרגה שלו אחרי הבקרים הבודדים, $6, $5 או $4 לבקר. תריסים שבתוך קבוצות נכללים כאן; בקר שמופיע בכמה מקומות מחושב פעם אחת.",
+        organizations: "אין תוספת חודשית עבור ארגונים ב־WIFIGATE Host. העלות נקבעת לפי מספר הבקרים השונים בחשבון.",
       },
       manager: {
-        gates: "$1.90 לחודש לכל שער, כולל שערים בתוך קבוצות. אותו שער שמופיע בכמה קבוצות או גם בנפרד נספר פעם אחת. סנכרון חוזר אינו מוסיף עלות. המינימום לחשבון הוא $1.90 לחודש, גם בלי מערכת מקושרת.",
-        dualControls: "$1.90 לחודש לכל Dual Control, כולל זוגות בתוך קבוצות. זוג הוא רכיב אחד גם כשיש בו שני שערים פיזיים; אותו זוג נספר פעם אחת.",
-        rollerShutters: "$1.90 לחודש לכל תריס חשמלי, כמו Dual Control, כולל תריסים בתוך קבוצות. תריס הוא רכיב אחד גם כשיש בו שני שערים פיזיים; אותו תריס נספר פעם אחת.",
-        groups: "לקבוצה אין תעריף נפרד. הרכיבים שבתוכה מחושבים לפי $1.90 לחודש לכל שער, Dual Control או תריס חשמלי.",
+        gates: "$1.90 לחודש לכל מערכת, כולל מערכות בתוך קבוצות. אותה מערכת שמופיעה בכמה קבוצות או גם בנפרד נספרת פעם אחת. סנכרון חוזר אינו מוסיף עלות. המינימום לחשבון הוא $1.90 לחודש, גם בלי מערכת מקושרת.",
+        dualControls: "$1.90 לחודש לכל Dual Control, כולל זוגות בתוך קבוצות. זוג הוא רכיב אחד גם כשיש בו שני בקרים; אותו זוג נספר פעם אחת.",
+        rollerShutters: "$1.90 לחודש לכל תריס חשמלי, כמו Dual Control, כולל תריסים בתוך קבוצות. תריס הוא רכיב אחד גם כשיש בו שני בקרים; אותו תריס נספר פעם אחת.",
+        groups: "לקבוצה אין תעריף נפרד. הרכיבים שבתוכה מחושבים לפי $1.90 לחודש לכל מערכת, Dual Control או תריס חשמלי.",
         organizations: "שלושת הארגונים הפעילים הראשונים בבעלות החשבון כלולים. כל ארגון פעיל נוסף מוסיף $1 לחודש. מנהלי ארגון ללא חשבון לקוח אינם משלמים.",
       },
     },
     en: {
       host: {
-        gates: "Owned physical gates outside recognized pairs, including group components. Priced band by band: gates 1–14 cost $6 each per month, gates 15–49 $5, and from gate 50 $4. The account minimum is $6/month, even with no gates.",
-        dualControls: "A Dual Control contains two physical gates, each priced in its band after the standalone gates: $6, $5 or $4 per gate. Pairs inside groups are included here; overlapping physical gates are counted once.",
-        rollerShutters: "A Roller Shutter contains two physical gates and is priced like a Dual Control: each gate in its band after the standalone gates, $6, $5 or $4 per gate. Roller Shutters inside groups are included here; overlapping physical gates are counted once.",
-        organizations: "WIFIGATE Host has no monthly organization surcharge. Cost depends on the account's unique physical gates.",
+        gates: "Owned controllers outside recognized pairs, including group components. Priced band by band: controllers 1–14 cost $6 each per month, controllers 15–49 $5, and from controller 50 $4. The account minimum is $6/month, even with no systems.",
+        dualControls: "A Dual Control contains two controllers, each priced in its band after the standalone controllers: $6, $5 or $4 per controller. Pairs inside groups are included here; a controller that appears in several places is counted once.",
+        rollerShutters: "A Roller Shutter contains two controllers and is priced like a Dual Control: each controller in its band after the standalone controllers, $6, $5 or $4 per controller. Roller Shutters inside groups are included here; a controller that appears in several places is counted once.",
+        organizations: "WIFIGATE Host has no monthly organization surcharge. Cost depends on the number of different controllers in the account.",
       },
       manager: {
-        gates: "$1.90/month per Gate, including Gates inside groups. The same Gate is counted once across groups and standalone exports. Syncing adds no cost. The account minimum is $1.90/month, even with no linked system.",
-        dualControls: "$1.90/month per Dual Control, including pairs inside groups. A pair is one object despite its two physical gates; the same pair is counted once.",
-        rollerShutters: "$1.90/month per Roller Shutter, like a Dual Control, including Roller Shutters inside groups. It is one object despite its two physical gates; the same Roller Shutter is counted once.",
-        groups: "Groups have no separate fee. Their contents count at $1.90/month per Gate, Dual Control or Roller Shutter.",
+        gates: "$1.90/month per system, including systems inside groups. The same system is counted once across groups and standalone exports. Syncing adds no cost. The account minimum is $1.90/month, even with no linked system.",
+        dualControls: "$1.90/month per Dual Control, including pairs inside groups. A pair is one object despite its two controllers; the same pair is counted once.",
+        rollerShutters: "$1.90/month per Roller Shutter, like a Dual Control, including Roller Shutters inside groups. It is one object despite its two controllers; the same Roller Shutter is counted once.",
+        groups: "Groups have no separate fee. Their contents count at $1.90/month per system, Dual Control or Roller Shutter.",
         organizations: "The first three active account-owned organizations are included. Each additional organization adds $1/month. Organization administrators without a customer account do not pay.",
       },
     },
@@ -1117,7 +1117,7 @@ function renderSubscriptionPreview(plans, displayIdentity) {
       }
       const body = counts.createTBody();
       for (const [key, he, en] of [
-        ["gates", "שערים", "Gates"],
+        ["gates", "מערכות", "Systems"],
         ["dualControls", "Dual Controls", "Dual Controls"],
         ["rollerShutters", "תריסים חשמליים", "Roller Shutters"],
         ["organizations", "ארגונים", "Organizations"],

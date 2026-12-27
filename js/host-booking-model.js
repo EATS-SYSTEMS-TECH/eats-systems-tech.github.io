@@ -262,7 +262,7 @@ export const dayText = (date) =>
 const messages = {
   RESERVATION_OVERLAP: "This system is already booked for these times.",
   GATE_DELEGATION_REQUIRED:
-    "Open the WIFIGATE app near this gate and add it again.",
+    "Open the WIFIGATE app near the controller and add the system again.",
   VERSION_CONFLICT: "This booking changed. Close it and open it again.",
   IDEMPOTENCY_CONFLICT: "This booking changed. Close it and open it again.",
   INVALID_TRANSITION: "This booking can't change any more.",
@@ -271,7 +271,7 @@ const messages = {
   AMBIGUOUS_LOCAL_TIME: "That time happens twice that night. Choose which one.",
   SYSTEM_UNAVAILABLE: "This system isn't available right now.",
   DEVICE_IDENTITY_UNVERIFIED:
-    "One of this system's gates isn't verified by WIFIGATE. Contact support.",
+    "One of this system's controllers isn't verified by WIFIGATE. Contact support.",
   GUEST_DATA_REDACTED:
     "This booking's guest details were deleted, so it can't be saved again.",
   RESERVATION_NOT_CONFIRMED: "Confirm the booking first.",

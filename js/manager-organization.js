@@ -487,7 +487,7 @@ export async function renderManagerOrganization({
     owner: t("כל הרשאות הארגון, כולל מערכות ובעלות.", "Full organization permissions, including systems and ownership."),
     admin: t("ניהול אנשים ומערכות, שם ולוגו ותפעול שוטף.", "People, systems, name and logo, and daily operations."),
     staff: t("ניהול אנשים ומערכות ותפעול שוטף.", "People, systems and daily operations."),
-    viewer: t("צפייה בארגון, באנשים ובשערים.", "View the organization, people and gates."),
+    viewer: t("צפייה בארגון, באנשים ובמערכות.", "View the organization, people and systems."),
   };
   const inviteLabel = t("הזמנה לארגון", "Invite to organization");
   const invite = async (role) => {

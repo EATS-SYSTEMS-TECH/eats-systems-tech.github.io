@@ -48,7 +48,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
     const target = node("p", undefined, "manager-gate-action-target");
     const reference = node("bdi", gate);
     reference.dir = "ltr";
-    target.append(t("השער הנבחר", "Selected gate"), " · ", reference);
+    target.append(t("הבקר הנבחר", "Selected controller"), " · ", reference);
     const choices = node("fieldset", undefined, "manager-gate-action-choices");
     choices.hidden = true;
     const footer = node("footer", undefined, "manager-gate-action-footer");
@@ -58,7 +58,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
     confirm.hidden = true;
     footer.append(dismiss, confirm);
     dialog.append(header, status, target, choices);
-    if (simulation) dialog.append(node("p", t("סימולציה בלבד · לא יופעל שער פיזי", "Simulation only · no physical gate will be activated"), "manager-gate-action-simulation"));
+    if (simulation) dialog.append(node("p", t("סימולציה בלבד · לא תופעל מערכת אמיתית", "Simulation only · no real system will be activated"), "manager-gate-action-simulation"));
     dialog.append(footer);
     let decision, selected, toggle = false;
     const operation = {
@@ -75,7 +75,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
       confirm({ toggle: isToggle = false } = {}) {
         if (!operation.active) return Promise.resolve(null);
         toggle = isToggle;
-        setState("confirm", toggle ? t("בחרו את מצב השער", "Choose the gate state") : t("לפתוח את השער?", "Open the gate?"), t("הפקודה תישלח רק לאחר האישור שלכם.", "The command will be sent only after your confirmation."));
+        setState("confirm", toggle ? t("בחרו את המצב", "Choose the state") : t("לפתוח עכשיו?", "Open now?"), t("הפקודה תישלח רק לאחר האישור שלכם.", "The command will be sent only after your confirmation."));
         confirm.hidden = false;
         confirm.disabled = toggle;
         confirm.textContent = toggle ? t("אישור ושליחה", "Confirm and send") : t("אישור פתיחה", "Confirm opening");
@@ -100,7 +100,7 @@ export function createManagerGateActionDialog({ language = "en", host = document
       },
       wait() {
         if (!operation.active) return;
-        setState("waiting", t("ממתינים לאישור מהמערכת", "Waiting for system confirmation"), t("בקשת הפתיחה נשלחת. אין צורך ללחוץ שוב.", "Sending the opening request. There is no need to select it again."));
+        setState("waiting", t("ממתינים לאישור מהבקר", "Waiting for controller confirmation"), t("בקשת הפתיחה נשלחת. אין צורך ללחוץ שוב.", "Sending the opening request. There is no need to select it again."));
         choices.hidden = confirm.hidden = true;
         dismiss.disabled = closeButton.disabled = true;
         dismiss.textContent = t("ממתינים לאישור…", "Waiting for confirmation…");
@@ -108,12 +108,12 @@ export function createManagerGateActionDialog({ language = "en", host = document
       },
       success() {
         if (!operation.active) return;
-        setState("success", simulation ? t("הפעולה הושלמה בסימולציה", "Simulation completed") : t("המערכת אישרה את הפעולה", "The system confirmed the action"), simulation ? t("זהו אישור מדומה. לא הופעל שער פיזי.", "This is a simulated confirmation. No physical gate was activated.") : t("התקבל אישור מהשער עבור הפקודה שנשלחה.", "The gate acknowledged the command that was sent."));
+        setState("success", simulation ? t("הפעולה הושלמה בסימולציה", "Simulation completed") : t("הבקר אישר את הפעולה", "The controller confirmed the action"), simulation ? t("זהו אישור מדומה. לא הופעלה מערכת אמיתית.", "This is a simulated confirmation. No real system was activated.") : t("התקבל אישור מהבקר עבור הפקודה שנשלחה.", "The controller acknowledged the command that was sent."));
         finish();
       },
       fail({ message, uncertain = false, sent = false }) {
         if (!operation.active) return;
-        setState(uncertain ? "uncertain" : "failure", uncertain ? t("לא התקבל אישור מהמערכת", "No system confirmation received") : sent ? t("הפעולה לא אושרה", "The action was not approved") : t("הפעולה לא נשלחה", "The action was not sent"), uncertain ? t("לא ניתן לדעת אם הפעולה בוצעה. בדקו את מצב השער או את ההיסטוריה לפני ניסיון נוסף.", "The result is unknown. Check the gate or its history before trying again.") : message);
+        setState(uncertain ? "uncertain" : "failure", uncertain ? t("לא התקבל אישור מהבקר", "No controller confirmation received") : sent ? t("הפעולה לא אושרה", "The action was not approved") : t("הפעולה לא נשלחה", "The action was not sent"), uncertain ? t("לא ניתן לדעת אם הפעולה בוצעה. בדקו את המצב במקום או בהיסטוריה לפני ניסיון נוסף.", "The result is unknown. Check on site or in the history before trying again.") : message);
         finish();
       },
     };

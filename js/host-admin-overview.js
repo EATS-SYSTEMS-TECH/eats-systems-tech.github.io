@@ -43,7 +43,7 @@ export function clearAdminOverview() {
 const message = (error) =>
   ({
     GATES_CLAIMED: hostText(
-      "Remove every system that holds a gate before archiving this organization.",
+      "Remove every system that holds a controller before archiving this organization.",
     ),
     LAST_OWNER_PROTECTED: hostText(
       "Invite another owner and wait for acceptance before removing the last owner.",
@@ -96,7 +96,7 @@ function heldGates(impact) {
         .join(", ")
     : "";
   const line = hostText(
-    "Gates still held: {count}. Remove the systems that hold them first.",
+    "Controllers still held: {count}. Remove the systems that hold them first.",
     { count: impact.gates },
   );
   return names
@@ -487,7 +487,7 @@ export async function loadAdminOverview(user, identity) {
           " " +
           (impact.gates
             ? heldGates(impact)
-            : hostText("No gates are claimed."));
+            : hostText("No controllers are claimed."));
         const form = dialog(
           hostText("Archive organization"),
           description,
@@ -610,7 +610,7 @@ export async function loadAdminOverview(user, identity) {
       ),
       node(
         "p",
-        hostText("{p0} members · {p1} gates · {p2}", {
+        hostText("{p0} members · {p1} controllers · {p2}", {
           p0: item.memberCount,
           p1: item.gateCount,
           p2: item.products.map(productName).join(" / "),

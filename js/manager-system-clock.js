@@ -44,14 +44,14 @@ export function renderManagerSystemClock({ root, language = "en", connection, co
   const card = node("section", undefined, "manager-device-card manager-system-clock");
   card.dataset.systemClock = "";
   card.append(node("h3", t("שעון מערכת", "System clock")));
-  card.append(node("p", t("התאריך והשעה בבקר, באזור הזמן שלו. כל פעולה מהאתר מעדכנת את השעה לפי המחשב.", "The date and time on the gate, in its time zone. Every action from this website updates the time from this computer."), "manager-supporting-copy"));
+  card.append(node("p", t("התאריך והשעה בבקר, באזור הזמן שלו. כל פעולה מהאתר מעדכנת את השעה לפי המחשב.", "The date and time on the controller, in its time zone. Every action from this website updates the time from this computer."), "manager-supporting-copy"));
   const facts = node("dl", undefined, "manager-device-facts");
   const value = (label) => {
     const dd = node("dd", "—");
     facts.append(node("dt", label), dd);
     return dd;
   };
-  const time = value(t("תאריך ושעה בבקר", "Gate date and time"));
+  const time = value(t("תאריך ושעה בבקר", "Controller date and time"));
   const zone = value(t("אזור זמן", "Time zone"));
   const state = value(t("מצב השעון", "Clock status"));
   const computer = value(t("אזור הזמן של המחשב", "This computer's time zone"));
@@ -111,7 +111,7 @@ export function renderManagerSystemClock({ root, language = "en", connection, co
     status.textContent = "";
     try {
       await ping(target);
-      if (isCurrent()) status.textContent = t("השעון בבקר עודכן לפי המחשב.", "The gate clock was updated from this computer.");
+      if (isCurrent()) status.textContent = t("השעון בבקר עודכן לפי המחשב.", "The controller clock was updated from this computer.");
     } catch (error) {
       if (isCurrent()) status.textContent = errorText ? errorText(error) : t("לא ניתן היה לעדכן את השעון. נסו שוב.", "The clock could not be updated. Try again.");
     } finally {
@@ -122,7 +122,7 @@ export function renderManagerSystemClock({ root, language = "en", connection, co
   paint();
   // A fresh reading: the ping itself carries this computer's UTC time.
   void ping().catch(() => {
-    if (isCurrent() && !connection?.lastClock) status.textContent = t("לא ניתן היה לקרוא את השעון מהבקר.", "Could not read the gate clock.");
+    if (isCurrent() && !connection?.lastClock) status.textContent = t("לא ניתן היה לקרוא את השעון מהבקר.", "Could not read the controller clock.");
   });
   return card;
 }

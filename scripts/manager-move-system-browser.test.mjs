@@ -206,7 +206,7 @@ test("Manager systems move between the rows of My systems", async t => {
     await set({ cancelIdentity: false, refusal: "SYSTEM_REFERENCED" });
     await drag("parking", "org-test");
     await confirm("Assign organization");
-    await row("org-qa").getByText(/^This gate is also included in other systems\./).waitFor();
+    await row("org-qa").getByText(/^This controller is also included in other systems\./).waitFor();
     assert.equal(await status.getAttribute("role"), "alert");
     assert.deepEqual([await rows(), await clean(), await dialog.count()], [home, true, 0]);
     assert.deepEqual(errors, []);

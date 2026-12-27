@@ -155,7 +155,7 @@ export default {
       "q3": "Pitääkö vieraan asentaa sovellus?",
       "a3": "Kyllä, WIFIGATE-sovellus. Vieras avaa saamansa linkin, ja kun hän saapuu paikalle, hän avaa sisäänkäynnin puhelimellaan.",
       "q4": "Mitä järjestelmiä voi hallita?",
-      "a4": "Gate- ja Dual Control -järjestelmiä, sähköisiä rullaovia ja näistä koottuja ryhmiä. Sähköistä rullaovea ohjataan vain sovelluksella, rullaoven luona.",
+      "a4": "Yksittäisiä järjestelmiä, Dual Control -järjestelmiä, sähköisiä rullaovia ja näistä koottuja ryhmiä. Sähköistä rullaovea ohjataan vain sovelluksella, rullaoven luona.",
       "q5": "Voinko hallita useita rakennuksia tai asiakkaita?",
       "a5": "Kyllä. Jokainen alue tai asiakas voi olla erillinen organisaatio, jolla on omat ylläpitäjänsä. 3 organisaatiota sisältyy maksutta, ja jokainen lisäorganisaatio maksaa $1 kuukaudessa.",
       "q6": "Montako rakennusta organisaatiossa voi olla?",

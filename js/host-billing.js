@@ -141,7 +141,7 @@ export async function renderHostBilling({
     );
     part(
       "Monthly statement",
-      "A month that ended: how many gates were in use each day. Nothing is charged.",
+      "A month that ended: how many controllers were in use each day. Nothing is charged.",
       statementForm,
       statementRows,
       baselineRow,
@@ -192,7 +192,7 @@ export async function renderHostBilling({
         statementRows.replaceChildren(
           node(
             "p",
-            hostText("{p0} · USD {p1} · {p2} days of gate use", {
+            hostText("{p0} · USD {p1} · {p2} days of controller use", {
               p0: statement.month,
               p1: (statement.monthlyEstimateCents / 100).toFixed(2),
               p2: statement.physicalSystemDays,
@@ -329,7 +329,7 @@ export async function renderHostBilling({
         );
         if (current()) {
           output.textContent =
-            hostText("{p0} gates · about USD {p1}", {
+            hostText("{p0} controllers · about USD {p1}", {
               p0: value.activePhysicalSystems,
               p1: (value.monthlyEstimateCents / 100).toFixed(2),
             }) +

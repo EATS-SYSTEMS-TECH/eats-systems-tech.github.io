@@ -147,7 +147,7 @@ export default {
       "q3": "Does a guest need to install an app?",
       "a3": "Yes, the WIFIGATE app. Guests open the link they received, and when they arrive, they open the entrance from their phone.",
       "q4": "Which systems can I manage?",
-      "a4": "Gate, Dual Control, and electric roller shutter systems, as well as groups of them. An electric roller shutter can be operated only from the app, next to the shutter.",
+      "a4": "Single systems, Dual Control and electric roller shutters, as well as groups of them. An electric roller shutter can be operated only from the app, next to the shutter.",
       "q5": "Can I manage several buildings or clients?",
       "a5": "Yes. Each area or client can be a separate organization with its own admins. The first 3 organizations are free, and each additional organization is $1 per month.",
       "q6": "How many buildings can an organization have?",

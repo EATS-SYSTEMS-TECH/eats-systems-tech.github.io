@@ -155,7 +155,7 @@ export default {
       "q3": "Apakah tamu perlu menginstal aplikasi?",
       "a3": "Ya, aplikasi WIFIGATE. Tamu membuka link yang diterimanya, dan setibanya di lokasi membuka pintu masuk dari ponsel.",
       "q4": "Sistem apa saja yang bisa dikelola?",
-      "a4": "Sistem Gate, Dual Control, dan rolling door listrik, termasuk grup yang berisi sistem-sistem tersebut. Rolling door listrik hanya bisa dioperasikan dari aplikasi, di dekat rolling door.",
+      "a4": "Sistem tunggal, Dual Control, dan rolling door listrik, termasuk grup yang berisi sistem-sistem tersebut. Rolling door listrik hanya bisa dioperasikan dari aplikasi, di dekat rolling door.",
       "q5": "Bisakah saya mengelola beberapa gedung atau klien?",
       "a5": "Bisa. Setiap wilayah atau klien bisa menjadi organisasi terpisah dengan admin sendiri. 3 organisasi pertama gratis, dan setiap organisasi tambahan $1 per bulan.",
       "q6": "Berapa banyak gedung dalam satu organisasi?",

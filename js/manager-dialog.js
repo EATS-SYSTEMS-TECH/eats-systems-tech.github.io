@@ -192,8 +192,8 @@ export function createManagerDialog({
     chooseState: () =>
       ask(
         t(
-          "בחרו את מצב השער הרצוי. הפקודה תישלח רק לאחר אישור נוסף.",
-          "Choose the gate state. The command will be sent after a separate confirmation.",
+          "בחרו את המצב הרצוי. הפקודה תישלח רק לאחר אישור נוסף.",
+          "Choose the state. The command will be sent after a separate confirmation.",
         ),
         [
           { label: "ON", value: "ON" },

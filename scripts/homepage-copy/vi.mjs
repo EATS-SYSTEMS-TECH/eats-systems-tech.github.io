@@ -49,7 +49,7 @@ const copy = {
       },
       {
         title: "Tự động mở",
-        text: "Cổng có thể tự động mở cho người dùng được cấp quyền ngay khi họ đến nơi, để việc ra vào thuận tiện, liền mạch mà không cần chạm tay.",
+        text: "Lối vào có thể tự động mở cho người dùng được cấp quyền ngay khi họ đến nơi, để việc ra vào thuận tiện, liền mạch mà không cần chạm tay.",
       },
       {
         title: "Tối đa 50 sự kiện theo lịch",

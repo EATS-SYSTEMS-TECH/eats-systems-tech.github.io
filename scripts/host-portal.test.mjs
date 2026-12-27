@@ -221,7 +221,7 @@ test("Hebrew keeps הזמנות for bookings: joining an organization and guest 
     "This request to join changed. Choose Check again, then retry.",
     "Joining didn't work. Choose Check again, then retry.",
     "Invitation API",
-    "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a gate opens, open it from the WIFIGATE app.",
+    "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a system opens, open it from the WIFIGATE app.",
     "Some guest links or messages were late or failed. Details for your developer are below.",
     "Invitation pending · open until {p0}",
     "Cancel team invitation",
@@ -535,7 +535,7 @@ test("refusals a retry cannot get past say what to do, in both languages", async
   const { integrationMessage, eventStateLabel } = await import("../js/host-integrations.js");
   const { hostText } = await import("../js/host-locale.js");
   const generic = "That didn't work. Try again.";
-  const unverified = "One of this system's gates isn't verified by WIFIGATE. Contact support.";
+  const unverified = "One of this system's controllers isn't verified by WIFIGATE. Contact support.";
   const cases = [
     [systemMessage({ code: "DEVICE_IDENTITY_UNVERIFIED" }), unverified],
     [bookingMessage({ code: "DEVICE_IDENTITY_UNVERIFIED" }), unverified],
@@ -585,8 +585,8 @@ test("no Host copy offers a removed path: system transfers, import requests or p
     for (const [, literal] of source.matchAll(/"((?:[^"\\\r\n]|\\.){12,})"/g))
       assert.doesNotMatch(literal, removed, `${file}: ${literal}`);
   }
-  assert.equal(hostHebrew["Gates still held: {count}. Remove the systems that hold them first."], "שערים שעדיין משויכים: {count}. הסירו תחילה את המערכות שמחזיקות אותם.");
-  assert.equal(hostHebrew["Remove the systems that hold {count} gates first: {names}."], undefined, "the archive dialog never asks to remove systems that may already be gone");
+  assert.equal(hostHebrew["Controllers still held: {count}. Remove the systems that hold them first."], "בקרים שעדיין משויכים: {count}. הסירו תחילה את המערכות שמחזיקות אותם.");
+  assert.equal(hostHebrew["Remove the systems that hold {count} controllers first: {names}."], undefined, "the archive dialog never asks to remove systems that may already be gone");
 });
 test("no Host copy names rooms: a booking system's items are IDs and connections", async () => {
   const { hostHebrew } = await import("../js/host-locale-he.js");
@@ -764,6 +764,6 @@ test("a system that is not ready says what to do next, never a reason code", asy
   }
   assert.equal(readinessReason("SOMETHING_NEW"), "Needs attention");
   const { hostHebrew } = await import("../js/host-locale-he.js");
-  for (const key of ["Needs attention", "Add the system again from the WIFIGATE app", "Another organization holds one of its gates"])
+  for (const key of ["Needs attention", "Add the system again from the WIFIGATE app", "Another organization holds one of its controllers"])
     assert.ok(hostHebrew[key], key);
 });

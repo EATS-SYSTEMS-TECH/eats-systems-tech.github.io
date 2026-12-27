@@ -145,6 +145,9 @@ async function touchControl(control, width, label) {
 }
 
 async function snapshotStyles(page) {
+  // A pointer left over a tab would compare its hover color, not the layout.
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(250);
   return page.locator(".manager-workspace-head, #manager-tabs, #manager-content .manager-control-overview, #manager-content .manager-primary-control, #manager-content .manager-facts, #manager-content .manager-overview-details").evaluateAll(
     (elements, properties) => elements.map(element => {
       const css = getComputedStyle(element);
@@ -169,7 +172,7 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       await workspace.waitFor();
       const content = page.locator("#manager-content");
       const finish = page.getByRole("button", { name: copy("סיום וחזרה", "End and return"), exact: true });
-      const open = content.getByRole("button", { name: copy("פתיחת שער", "Open gate"), exact: true });
+      const open = content.getByRole("button", { name: copy("פתיחה", "Open now"), exact: true });
       const mobile = width <= 1040;
       const more = workspace.locator("#manager-tabs .wm-more");
       assert.equal(await workspace.evaluate(element => getComputedStyle(element).direction), he ? "rtl" : "ltr");
@@ -191,13 +194,13 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       }
       assert.equal(await open.count(), 1, "the currently selected gate has one deliberate primary opening action");
       await touchControl(finish, width, "End and return");
-      await touchControl(open, width, "Open gate");
+      await touchControl(open, width, "Open");
       await noPageOverflow(page, "the complete workspace fits the viewport");
       assert.doesNotMatch(await content.innerText(), /Flash|flashVariantMb|secret|privateKey|credentialNonce/);
       assert.equal(await content.locator(".manager-overview-metrics dt").count(), 4);
       assert.equal(await content.locator(".manager-overview-metrics dd").count(), 4);
       assert.deepEqual(await content.locator(".manager-overview-metric").evaluateAll(cards => cards.map(card => card.dataset.metric)), ["users", "admins", "guests", "events"]);
-      for (const [metric, limit] of [["users", type === "dual" ? "1000" : "1200"], ["admins", "20"], ["events", "50"]]) {
+      for (const [metric, limit] of [["users", type === "dual" ? "1000" : "5000"], ["admins", "20"], ["events", "50"]]) {
         const card = content.locator(`[data-metric="${metric}"]`);
         assert.equal((await card.locator(".manager-metric-total").innerText()).replace(/\D/g, ""), limit, `${metric}: the total is the limit the gate reported`);
         assert.equal(await card.locator("progress").getAttribute("max"), limit);
@@ -229,11 +232,11 @@ test("Manager Gate, Dual Control and group controls are responsive, deliberate a
       assert.equal(reference.length, 6, "the comparison covers the header, tabs, opening panel, metrics and details");
       if (evidence) await page.screenshot({ path: path.join(evidence, `controls-${type}-${language}-${width}.png`), fullPage: true });
       const counts = type === "gate" ? 1 : type === "dual" ? 2 : 4;
-      const gatePicker = page.getByLabel(copy("בחירת שער", "Choose gate"), { exact: true });
+      const gatePicker = page.getByLabel(copy("בחירת בקר", "Choose controller"), { exact: true });
       assert.equal(await gatePicker.count(), counts === 1 ? 0 : 1);
       if (counts > 1) {
         assert.equal(await gatePicker.locator("option").count(), counts);
-        await touchControl(gatePicker, width, "Choose gate");
+        await touchControl(gatePicker, width, "Choose controller");
         const gate = await gatePicker.locator("option").last().getAttribute("value");
         await gatePicker.selectOption(gate);
         await ready(page);
@@ -333,11 +336,11 @@ test("a Roller Shutter, or a Gate that is one of its sides, has no remote Open b
       const content = page.locator("#manager-content");
       assert.deepEqual(
         await page.locator(".manager-workspace-context > span").allTextContents(),
-        variant === "roller" ? ["Roller Shutter", copy("2 שערים", "2 gates")] : ["Gate", copy("1 שער", "1 gate")],
+        variant === "roller" ? ["Roller Shutter", copy("2 בקרים", "2 controllers")] : ["System", copy("1 בקר", "1 controller")],
       );
       if (variant === "roller")
         assert.equal(await page.locator(".manager-workspace-icon img").getAttribute("src"), "/assets/host-icons/dual-control-roller-shutter-small.svg");
-      assert.equal(await content.getByRole("button", { name: copy("פתיחת שער", "Open gate"), exact: true }).count(), 0, "no remote Open");
+      assert.equal(await content.getByRole("button", { name: copy("פתיחה", "Open now"), exact: true }).count(), 0, "no remote Open");
       assert.equal(
         await content.locator("[data-roller-shutter-app-only]").innerText(),
         copy("תריס חשמלי מופעל רק באפליקציית WIFIGATE, עם Safety והחזקת אצבע.", "Roller Shutter is operated only in the WIFIGATE app, with Safety and a finger hold."),
@@ -369,7 +372,7 @@ test("a Roller Shutter exported only inside a Group has no remote Open on its si
     await page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system").getByRole("button", { name: "Open workspace", exact: true }).click();
     await ready(page);
     const content = page.locator("#manager-content");
-    assert.equal(await content.getByRole("button", { name: "Open gate", exact: true }).count(), locked ? 0 : 1);
+    assert.equal(await content.getByRole("button", { name: "Open now", exact: true }).count(), locked ? 0 : 1);
     assert.equal(await content.locator("[data-roller-shutter-app-only]").count(), locked ? 1 : 0);
     assert.deepEqual(errors, []);
   });

@@ -418,7 +418,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     return mode === "metered" ? t("לפי זמן שהייה", "Pay on exit") : mode === "timed" ? t("גישה לזמן מוגדר", "Timed access") : t("כניסה אחת", "Single entry");
   }
   const statusNames = {
-    closed: t("נסגרה על ידי הצוות", "Closed by staff"), entering: t("ממתין לבקר", "Awaiting gate"), entry_failed: t("כניסה לא אושרה", "Entry declined"),
+    closed: t("נסגרה על ידי הצוות", "Closed by staff"), entering: t("ממתין לבקר", "Awaiting controller"), entry_failed: t("כניסה לא אושרה", "Entry declined"),
     inside: t("בשהייה", "Inside"), unpaid: t("יתרה לתשלום", "Balance due"), paid: t("שולם", "Paid"), exited: t("יצא", "Exited"), used: t("נוצל", "Used"),
     payment_verified: t("בתוקף", "Valid"), expired: t("פג תוקף", "Expired"), refunded: t("זוכה", "Refunded")
   };
@@ -481,7 +481,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         if (result.ticket?.id !== row.id || result.ticket.status !== (closeStay ? "closed" : "refunded") || result.paymentsEnabled !== false) throw new Error("invalid-response");
         Object.assign(row, {pending: false}, result.ticket);
         busy = false; cancelDialog(); renderSystem();
-        announce(closeStay ? t("השהייה נסגרה ללא פקודה לשער.", "Stay closed without operating the gate.") : t("הכרטיס זוכה ותוקפו בוטל.", "Ticket refunded and invalidated."));
+        announce(closeStay ? t("השהייה נסגרה ללא פקודה לבקר.", "Stay closed without a command to the controller.") : t("הכרטיס זוכה ותוקפו בוטל.", "Ticket refunded and invalidated."));
       } catch (error) {
         if (closed || guard !== generation) return;
         alert.textContent = errorText(error);
@@ -617,7 +617,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const art = el("img"); art.src = managerSystemArt(selected); art.alt = "";
     panel.append(detail, art); content.append(panel);
     if (selected.capabilities?.physicalOpening === false)
-      content.append(el("p", t("פתיחה מהכרטיס דורשת חיבור של בקר השער.", "Connect the gate controller to enable opening with a ticket."), "pay-hardware"));
+      content.append(el("p", t("פתיחה מהכרטיס דורשת חיבור של הבקר.", "Connect the controller to enable opening with a ticket."), "pay-hardware"));
     if (config.accessMode === "metered") renderEstimate(config);
     if (Array.isArray(selected.paymentActivity)) {
       const section = el("section", undefined, "pay-quick");

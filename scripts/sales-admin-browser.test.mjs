@@ -61,7 +61,7 @@ test("Founders see each person's sales, filter them and open a code", async t =>
   const site = await startSite(t);
   const { page, errors, requests } = await openSales(t, site);
   await ready(page);
-  assert.equal(await page.locator("#platform-title").textContent(), "Sales and influencers");
+  assert.equal(await page.locator("#platform-title").textContent(), "Coupons, salespeople and influencers");
   assert.deepEqual(await page.locator(".sales-admin .founder-value").allTextContents(), ["13", "$4,350.20", "16", "2"]);
   const rows = page.locator(".reservations-admin-row");
   // Best sellers first, inactive codes last.

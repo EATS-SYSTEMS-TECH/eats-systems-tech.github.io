@@ -292,17 +292,17 @@ export function createManagerDashboard({
         : ["history", "guests"].includes(currentTab)
         ? t("לא ניתן לקרוא כעת את אחסון ההיסטוריה במערכת. בדקו את המצב בלשונית אחסון ופתחו שוב את ההיסטוריה.", "The system's history storage is unavailable. Check the Storage tab, then reopen History to retry.")
         : /^ADMIN_LIST_(USERS|ADMINS)$/.test(error.command ?? "")
-          ? t("השער לא הצליח לקרוא את הרשימה מהאחסון שלו. נסו לפתוח את הלשונית שוב; אם זה חוזר, יש לבדוק את השער.", "The gate could not read this list from its storage. Reopen the tab; if this continues, the gate needs checking.")
+          ? t("הבקר לא הצליח לקרוא את הרשימה מהאחסון שלו. נסו לפתוח את הלשונית שוב; אם זה חוזר, יש לבדוק את הבקר.", "The controller could not read this list from its storage. Reopen the tab; if this continues, the controller needs checking.")
           : ["users", "admins"].includes(currentTab)
-          ? t("השער לא הצליח לשמור את הרשומה ולכן לא נשמר דבר. בדקו שקידומת המדינה ומספר הטלפון תקינים ונסו שוב.", "The gate could not store the record, so nothing was saved. Check the country code and phone number, then try again.")
-          : t("השער לא הצליח לשמור את השינוי באחסון שלו. נסו שוב; אם זה חוזר, בדקו את המצב בלשונית אחסון.", "The gate could not store the change. Try again; if this continues, check the Storage tab."),
-      STORAGE_FULL: t("הרשימה בשער מלאה. מחקו רשומה קיימת לפני הוספת רשומה חדשה.", "The gate's list is full. Delete an existing record before adding a new one."),
+          ? t("הבקר לא הצליח לשמור את הרשומה ולכן לא נשמר דבר. בדקו שקידומת המדינה ומספר הטלפון תקינים ונסו שוב.", "The controller could not store the record, so nothing was saved. Check the country code and phone number, then try again.")
+          : t("הבקר לא הצליח לשמור את השינוי באחסון שלו. נסו שוב; אם זה חוזר, בדקו את המצב בלשונית אחסון.", "The controller could not store the change. Try again; if this continues, check the Storage tab."),
+      STORAGE_FULL: t("הרשימה בבקר מלאה. מחקו רשומה קיימת לפני הוספת רשומה חדשה.", "The controller's list is full. Delete an existing record before adding a new one."),
       // The gate itself refuses to be administered in a staff session (grant V2).
       FORBIDDEN: error.firmwareRefusal !== true ? undefined
         : /^ADMIN_FOTA_/.test(error.command ?? "")
-        ? t("השער דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבשער.", "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.")
-        : t("השער דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את השער עצמו.", "The gate refused this action. Only the organization's owner and admins can administer the gate itself."),
-      INVALID_ARGUMENT: t("השער דחה את הפרטים שנשלחו. בדקו את השדות ונסו שוב.", "The gate rejected the submitted details. Check the fields and try again."),
+        ? t("הבקר דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבבקר.", "The controller refused the installation. Only the organization's owner and admins can install a version older than the one on the controller.")
+        : t("הבקר דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את הבקר עצמו.", "The controller refused this action. Only the organization's owner and admins can administer the controller itself."),
+      INVALID_ARGUMENT: t("הבקר דחה את הפרטים שנשלחו. בדקו את השדות ונסו שוב.", "The controller rejected the submitted details. Check the fields and try again."),
       GUEST_PASS_ISSUER_MISMATCH: t("הקישור לא נחתם בשם המנהל שעליו נשענת הרשאת הניהול. חברו את המערכת מחדש ל־Manager מהאפליקציה ונסו שוב.", "The pass was not signed as the administrator behind management access. Reconnect the system to Manager from the app and try again."),
       INVALID_ACCESS_WINDOW: t("טווח הזמן אינו תקין: הגישה צריכה להסתיים בעתיד ולהימשך עד 31 יום.", "The time window is invalid: access must end in the future and last at most 31 days."),
       STORAGE_RECOVERY_REQUIRED: t("ההיסטוריה מושהית כדי לשמור על נתוני התאוששות קיימים. נדרש שחזור מאומת לפני המשך הקריאה.", "History is paused to preserve existing recovery data. Verified recovery is required before reading can resume."),
@@ -311,8 +311,8 @@ export function createManagerDashboard({
         "Unlink the systems from the organization before deleting it.",
       ),
       SYSTEM_REFERENCED: t(
-        "השער מופיע גם במערכות אחרות. יש להסיר את הייצוגים הנוספים לפני שינוי השיוך שלו.",
-        "This gate is also included in other systems. Remove those additional representations before changing its assignment.",
+        "הבקר מופיע גם במערכות אחרות. יש להסיר את הייצוגים הנוספים לפני שינוי השיוך שלו.",
+        "This controller is also included in other systems. Remove those additional representations before changing its assignment.",
       ),
       SHARED_CLAIM_IN_USE: t(
         "למערכת יש שיוך משותף לארגון שמונע את הניתוק. יש לשחרר את השיוך המשותף לפני ניסיון נוסף.",
@@ -1235,7 +1235,7 @@ export function createManagerDashboard({
     );
     view.append(bar);
     if(scope&&!operatorAccount&&organizationDetail?.permissions.openWorkspace===false) {
-      const notice=node("p",t("צפייה בלבד. פתיחת השערים וניהולם מרחוק זמינים לבעל הארגון, למנהלי הארגון ולצוות הארגון.","View only. The organization's owner, admins and staff can open and manage its gates remotely."),"manager-note");
+      const notice=node("p",t("צפייה בלבד. הפעלת המערכות וניהולן מרחוק זמינים לבעל הארגון, למנהלי הארגון ולצוות הארגון.","View only. The organization's owner, admins and staff can operate and manage its systems remotely."),"manager-note");
       notice.dataset.organizationSection="systems";view.append(notice);
     }
     focusView();
@@ -1460,8 +1460,8 @@ export function createManagerDashboard({
             if (
               !(await confirmAction(
                 !operatorAccount && !isMySystem(s)
-                  ? workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר גם אצל בעל הארגון וגם אצל כל אנשי הארגון. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? It is removed for the organization's owner and for everyone in the organization. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name)
-                  : workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר אותו שוב צריך לייצא אותו מהאפליקציה ולהגדיר Wi-Fi ליד השער. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the gate deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the gate. Local Bluetooth management stays available.", s.name),
+                  ? workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר גם אצל בעל הארגון וגם אצל כל אנשי הארגון. בבדיקה הבאה הבקר ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר את המערכת שוב צריך לייצא אותה מהאפליקציה ולהגדיר Wi-Fi ליד הבקר. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? It is removed for the organization's owner and for everyone in the organization. On its next check the controller deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the controller. Local Bluetooth management stays available.", s.name)
+                  : workspaceFormat(language, `להסיר את ${s.name} מ־Manager? המערכת תוסר מחישוב העלות, אך מנוי פעיל בתשלום נשאר עם מינימום של $1.90 לחודש גם ללא מערכות. רכיבים שמופיעים גם במערכות אחרות ותוספות ארגון ימשיכו להיות מחושבים בנפרד. בבדיקה הבאה הבקר ימחק את רשתות ה־Wi-Fi השמורות בו ויכבה את ה־Wi-Fi; כדי לחבר את המערכת שוב צריך לייצא אותה מהאפליקציה ולהגדיר Wi-Fi ליד הבקר. הניהול המקומי ב־Bluetooth יישאר פעיל.`, "Remove {0} from Manager? The system will be excluded from the cost estimate, but an active paid subscription keeps its $1.90 monthly minimum even with no systems. Components still represented in other systems and organization extras remain counted separately. On its next check the controller deletes its saved Wi-Fi networks and turns Wi-Fi off; reconnecting needs an export from the app and setting Wi-Fi again near the controller. Local Bluetooth management stays available.", s.name),
               ))
             )
               return;
@@ -1473,8 +1473,8 @@ export function createManagerDashboard({
             const messages = [
               result.networkStopPending?.length
                 ? t(
-                    "בקשת הניתוק נשמרה. השער יכבה Wi-Fi בבדיקה הבאה כשיש תקשורת; הניהול המקומי נשאר פעיל.",
-                    "Disconnect request saved. The gate will switch Wi-Fi off on its next reachable poll; local management stays available.",
+                    "בקשת הניתוק נשמרה. הבקר יכבה Wi-Fi בבדיקה הבאה כשיש תקשורת; הניהול המקומי נשאר פעיל.",
+                    "Disconnect request saved. The controller will switch Wi-Fi off on its next reachable poll; local management stays available.",
                   )
                 : t(
                     "המערכת נותקה. הניהול המקומי נשאר פעיל.",
@@ -1484,8 +1484,8 @@ export function createManagerDashboard({
             if (result.retainedSharedGates?.length)
               messages.push(
                 t(
-                  "שערים משותפים ממשיכים לפעול במערכות האחרות.",
-                  "Shared gates remain available through other systems.",
+                  "בקרים משותפים ממשיכים לפעול במערכות האחרות.",
+                  "Shared controllers remain available through other systems.",
                 ),
               );
             say(messages.join(" "));
@@ -1565,11 +1565,11 @@ export function createManagerDashboard({
     // organization it has no such permission, so there is nothing to lose.
     if (!(await confirmAction(
       returned
-        ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תחזור לבעל הארגון ולא תופיע יותר ברשימה שלכם. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It returns to the organization's owner and leaves your list. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+        ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תחזור לבעל הארגון ולא תופיע יותר ברשימה שלכם. בבדיקה הבאה הבקר ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד הבקר.`, "Unlink {0} from the organization? It returns to the organization's owner and leaves your list. On its next check the controller deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the controller.", system.name)
         : !orgId
-          ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד השער.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the gate.", system.name)
+          ? workspaceFormat(language, `לנתק את ${system.name} מהארגון? המערכת תישאר ב״המערכות שלי״ והמנוי שלה יישאר פעיל. בבדיקה הבאה הבקר ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. לחיבור מחדש יש להגדיר Wi-Fi באפליקציה ליד הבקר.`, "Unlink {0} from the organization? It will remain in My systems and its subscription will stay active. On its next check the controller deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect, set Wi-Fi again in the app near the controller.", system.name)
           : from
-            ? workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה השער ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד השער.`, "Change the organization of {0}? On its next check the gate deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the gate.", system.name)
+            ? workspaceFormat(language, `לשנות את הארגון של ${system.name}? בבדיקה הבאה הבקר ימחק את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. כדי לחבר אותו שוב צריך להגדיר Wi-Fi מחדש באפליקציה, ליד הבקר.`, "Change the organization of {0}? On its next check the controller deletes its saved Wi-Fi networks and disconnects from Manager. To reconnect it, set Wi-Fi again in the app, near the controller.", system.name)
             : workspaceFormat(language, `לשייך את ${system.name} לארגון? אנשי הארגון יקבלו גישה אליה לפי התפקיד שלהם.`, "Assign {0} to the organization? People in the organization get access to it according to their role.", system.name),
       { title: label, confirmLabel: label, danger: Boolean(from), content: route },
     ))) return;
@@ -1582,13 +1582,13 @@ export function createManagerDashboard({
     await refresh();
     say(
       returned
-        ? workspaceFormat(language, `המערכת ${system.name} יצאה מהארגון וחזרה לבעלים שלו. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} left the organization and returned to its owner. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name)
+        ? workspaceFormat(language, `המערכת ${system.name} יצאה מהארגון וחזרה לבעלים שלו. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד הבקר.`, "{0} left the organization and returned to its owner. To reconnect remotely, set Wi-Fi again in the app near the controller.", system.name)
         : !orgId
-          ? t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.",
-            "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the gate.")
+          ? t("המערכת נותקה מהארגון ונשארה ב״המערכות שלי״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד הבקר.",
+            "System unlinked from the organization and kept in My systems. To reconnect remotely, set Wi-Fi again in the app near the controller.")
           : from
-            ? workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד השער.`, "{0} is now in “{1}”. To reconnect remotely, set Wi-Fi again in the app near the gate.", system.name, place(orgId))
-            : workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. אם עדיין לא הוגדר לשער Wi-Fi, הגדירו אותו באפליקציה, ליד השער.`, "{0} is now in “{1}”. If the gate has no Wi-Fi yet, set it up in the app, near the gate.", system.name, place(orgId)),
+            ? workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. לחיבור מרחוק מחדש, הגדירו Wi-Fi באפליקציה ליד הבקר.`, "{0} is now in “{1}”. To reconnect remotely, set Wi-Fi again in the app near the controller.", system.name, place(orgId))
+            : workspaceFormat(language, `המערכת ${system.name} נמצאת עכשיו בארגון ״${place(orgId)}״. אם עדיין לא הוגדר לבקר Wi-Fi, הגדירו אותו באפליקציה, ליד הבקר.`, "{0} is now in “{1}”. If the controller has no Wi-Fi yet, set it up in the app, near the controller.", system.name, place(orgId)),
       false,
       "success",
     );
@@ -1967,8 +1967,8 @@ export function createManagerDashboard({
       node(
         "p",
         t(
-          "אפשר להתנסות בכלי הניהול. הפעולות כאן אינן מפעילות שער פיזי.",
-          "Explore the management tools. Actions here do not operate a physical gate.",
+          "אפשר להתנסות בכלי הניהול. הפעולות כאן אינן מפעילות מערכת אמיתית.",
+          "Explore the management tools. Actions here do not operate a real system.",
         ),
       ),
       explanation,
@@ -2303,7 +2303,7 @@ export function createManagerDashboard({
     const card = node("section", undefined, "manager-connection-recovery");
     card.append(
       button(
-        t("חיבור מחדש לשער", "Reconnect to gate"),
+        t("חיבור מחדש לבקר", "Reconnect to controller"),
         () => openGate(gate),
         true,
       ),
@@ -2316,7 +2316,7 @@ export function createManagerDashboard({
     admins: ["מנהלים", "Administrators"],
     guests: ["אורחים", "Guests"],
     settings: ["הגדרות", "Settings"],
-    override: ["עקיפת מצב השער", "Gate override"],
+    override: ["עקיפה ידנית", "Manual override"],
     sensor: ["חיישן", "Sensor"],
     rf: ["שלט", "Remote control"],
     auto: ["Auto Open", "Auto Open"],
@@ -2476,7 +2476,7 @@ export function createManagerDashboard({
           events: managerReportedLimit(source.capabilities?.data, "maxEvents"),
         },
         appOnly: rollerShutterGate(currentGate),
-        openButton: button(t("פתיחת שער", "Open gate"), openGateAction, true),
+        openButton: button(t("פתיחה", "Open now"), openGateAction, true),
         detailsButton: button(t("פרטי המערכת", "System details"), () => openSystemDetails({ ...r.data, ...(maximum !== null && maximum !== undefined ? { maxUsers: maximum } : {}) })),
       });
       const current = () => connection === source && generation === epoch && tabGeneration === panelEpoch && Boolean(source.session);
@@ -2500,9 +2500,9 @@ export function createManagerDashboard({
             notice.setAttribute("role", "status");
             notice.dataset.override = held;
             notice.append(node("p", held === "FORCE_NO"
-              ? t("השער במצב פתוח קבוע. הוא נשאר פתוח עד שתחזירו אותו למצב רגיל.", "The gate is held open. It stays open until you return it to normal.")
-              : t("השער במצב סגור קבוע. פתיחה רגילה לא תפעל עד שתחזירו אותו למצב רגיל.", "The gate is held closed. Normal opening will not work until you return it to normal.")));
-            notice.append(button(t("לשינוי מצב השער", "Change the gate mode"), () => showTab("override")));
+              ? t("המערכת במצב פתוח קבוע. היא תישאר פתוחה עד שתחזירו אותה למצב רגיל.", "The system is held open. It stays open until you return it to normal.")
+              : t("המערכת במצב סגור קבוע. פתיחה רגילה לא תפעל עד שתחזירו אותה למצב רגיל.", "The system is held closed. Normal opening will not work until you return it to normal.")));
+            notice.append(button(t("לשינוי המצב", "Change the mode"), () => showTab("override")));
             content.prepend(notice);
           }
         } catch {
@@ -2529,8 +2529,8 @@ export function createManagerDashboard({
         node(
           "p",
           t(
-            "פעילות האורחים נקראת מהיסטוריית השער.",
-            "Guest activity is read from gate history.",
+            "פעילות האורחים נקראת מהיסטוריית הבקר.",
+            "Guest activity is read from the controller's history.",
           ),
           "manager-note",
         ),
@@ -2928,7 +2928,7 @@ export function createManagerDashboard({
           button(t("מחיקה", "Delete"), async () => {
             if (
               !(await confirmAction(
-                workspaceFormat(language, `למחוק את ${r.name} מהשער?`, "Delete {0} from the gate?", r.name),
+                workspaceFormat(language, `למחוק את ${r.name} מהבקר?`, "Delete {0} from the controller?", r.name),
               ))
             )
               return;
@@ -3038,8 +3038,8 @@ export function createManagerDashboard({
       if (!current() || !operation.active) return;
       operation.success();
       say(simulation
-        ? t("הפעולה בוצעה בסימולציה. לא הופעל שער פיזי.", "Action completed in the simulation. No physical gate was activated.")
-        : t("השער אישר את הפעולה.", "The gate confirmed the action."), false, "success");
+        ? t("הפעולה בוצעה בסימולציה. לא הופעלה מערכת אמיתית.", "Action completed in the simulation. No real system was activated.")
+        : t("הבקר אישר את הפעולה.", "The controller confirmed the action."), false, "success");
     } catch (error) {
       if (!current() || !operation.active) return;
       const refusals = {
@@ -3051,7 +3051,7 @@ export function createManagerDashboard({
       };
       // The gate sends the refusal as a gate message number; older firmware
       // sent its text. 100 is a busy gate (also too many remote openings).
-      const byNumber = { 100: t("השער עסוק כרגע או שנשלחו יותר מדי בקשות פתיחה. המתינו רגע ונסו שוב.", "The gate is busy or too many opening requests were sent. Wait a moment and try again."), 102: refusals.OVERRIDE_FORCE_NC, 103: refusals.OVERRIDE_FORCE_NO, 1215: refusals.SENSOR_INACTIVE, 1301: refusals.EVENT_ACTIVE };
+      const byNumber = { 100: t("הבקר עסוק כרגע או שנשלחו יותר מדי בקשות פתיחה. המתינו רגע ונסו שוב.", "The controller is busy or too many opening requests were sent. Wait a moment and try again."), 102: refusals.OVERRIDE_FORCE_NC, 103: refusals.OVERRIDE_FORCE_NO, 1215: refusals.SENSOR_INACTIVE, 1301: refusals.EVENT_ACTIVE };
       const refusal = Object.hasOwn(refusals, error.reason) ? refusals[error.reason]
         : error.firmwareRefusal && Object.hasOwn(byNumber, error.reasonCode) ? byNumber[error.reasonCode] : null;
       operation.fail({
@@ -3109,8 +3109,8 @@ export function createManagerDashboard({
         );
         downloadCsv(encodeManagerCsv(rows));
         say(rows.paged
-          ? workspaceFormat(language, `יוצאו ${rows.length} רשומות מהרשימה בשער.`, "Exported {0} records from the gate's list.", rows.length)
-          : t("הייצוא אומת מול השער.", "Export verified against the gate."));
+          ? workspaceFormat(language, `יוצאו ${rows.length} רשומות מהרשימה בבקר.`, "Exported {0} records from the controller's list.", rows.length)
+          : t("הייצוא אומת מול הבקר.", "Export verified against the controller."));
       }),
     );
     content.lastElementChild.dataset.peopleAction = "all";
@@ -3164,7 +3164,7 @@ export function createManagerDashboard({
             }
             if (exists) throw new Error(tab === "users" ? "DUPLICATE_USER_PHONE" : "DUPLICATE_ADMIN_PHONE");
           }
-          if (!(await confirmAction(t("לשמור בשער?", "Save on the gate?"))))
+          if (!(await confirmAction(t("לשמור בבקר?", "Save on the controller?"))))
             return;
           await connection.command(
             tab === "users" ? "ADMIN_UPSERT_USER" : "ADMIN_UPSERT_ADMIN",
@@ -3232,7 +3232,7 @@ export function createManagerDashboard({
         if (!alive()) throw new Error("CANCELLED");
         const source = context.source;
         await source.command("ADMIN_SET_GATE_CONFIG", payload);
-        if (alive() && source === context.source) { await showTab("settings"); say(t("ההגדרות נשמרו בשער.", "Settings saved on the gate."), false, "success"); }
+        if (alive() && source === context.source) { await showTab("settings"); say(t("ההגדרות נשמרו בבקר.", "Settings saved on the controller."), false, "success"); }
       },
     });
     // System clock: the last card of Settings, as in the app.
@@ -3413,7 +3413,7 @@ export function createManagerDashboard({
     const area = node("section", undefined, "manager-auto-workspace");
     const enabled = data?.config?.enabled;
     const action = typeof enabled === "boolean" ? button(enabled ? t("כיבוי Auto Open", "Disable Auto Open") : t("הפעלת Auto Open", "Enable Auto Open"), async () => {
-      if (!(await confirmAction(enabled ? t("לכבות את Auto Open בשער?", "Turn off Auto Open on the gate?") : t("להפעיל את Auto Open בשער?", "Turn on Auto Open on the gate?")))) return;
+      if (!(await confirmAction(enabled ? t("לכבות את Auto Open בבקר?", "Turn off Auto Open on the controller?") : t("להפעיל את Auto Open בבקר?", "Turn on Auto Open on the controller?")))) return;
       await connection.command("ADMIN_SET_AUTO_OPEN_CONFIG", { ...data.config, enabled: !enabled, expectedRevision: data.revision });
       await showTab("auto");
     }, !enabled) : undefined;

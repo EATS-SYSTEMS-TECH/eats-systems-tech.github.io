@@ -63,7 +63,7 @@ const english = {
   unverified: "Sign in with a verified email to access a product.",
   host: "Bookings, systems and guest links",
   pay: "Paid entry: single entry, by time or timed access",
-  manager: "Live management of the gates you administer",
+  manager: "Live management of the systems you administer",
   active: "Active",
   pending: "Waiting for approval",
   "no-plan": "No plan",
@@ -103,7 +103,7 @@ const english = {
   deleteButton: "Delete my account",
   deleting: "Deleting your account...",
   deleteGateNote:
-    "Gate controllers keep their own user lists. To be removed from a gate, ask its administrator.",
+    "Controllers keep their own user lists. To be removed from a system, ask its administrator.",
   deleteAdmin: "A Founder account is removed by another Founder.",
   deleteReview:
     "This account can't be closed automatically. Contact support@wifigate.io.",
@@ -171,7 +171,7 @@ const hebrew = {
   unverified: "יש להיכנס עם כתובת אימייל מאומתת כדי לגשת למוצר.",
   host: "הזמנות, מערכות וקישורים לאורחים",
   pay: "תשלום על כניסה: כניסה אחת, לפי זמן שהייה או גישה בזמן",
-  manager: "ניהול חי של השערים שאתם מנהלים",
+  manager: "ניהול חי של המערכות שאתם מנהלים",
   active: "פעיל",
   pending: "ממתין לאישור",
   "no-plan": "ללא תוכנית",
@@ -211,7 +211,7 @@ const hebrew = {
   deleteButton: "מחיקת החשבון שלי",
   deleting: "מוחקים את החשבון...",
   deleteGateNote:
-    "לבקרי השערים יש רשימת משתמשים משלהם. להסרה משער, פנו למנהל השער.",
+    "לבקרים יש רשימת משתמשים משלהם. להסרה ממערכת, פנו למנהל המערכת.",
   deleteAdmin: "חשבון של מייסד WIFIGATE נמחק על ידי מייסד אחר.",
   deleteReview: "אי אפשר לסגור את החשבון הזה אוטומטית. פנו אל support@wifigate.io.",
   deleteIncomplete: "הנתונים שלכם נמחקו. יש לנסות שוב כדי לסיים את מחיקת ההתחברות.",

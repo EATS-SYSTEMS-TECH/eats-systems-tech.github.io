@@ -148,7 +148,7 @@ export function presentManagerExamples({ view, section, language, product = "Man
   section.prepend(
     element("p", "manager-muted", t(
       "אפשר לנסות את כל מסכי הניהול על נתוני דוגמה, ללא חיבור למערכת פיזית.",
-      "Explore the management screens using sample data, without connecting to a physical gate.",
+      "Explore the management screens using sample data, without connecting to a physical system.",
     )),
   );
   view.prepend(managerBreadcrumb(product, heading.textContent), heading);
@@ -247,7 +247,7 @@ function eventRows(table, language, t) {
   })).filter(event => event.day >= table.today)
     .sort((a, b) => a.day - b.day || a.start - b.start).slice(0, 3)
     .map(item => [`${formatMinutes(item.start)} – ${formatMinutes(item.end)}`, date.format(item.day * 86400000),
-      item.state === 0 ? t("שער פתוח", "Gate open") : t("שער סגור", "Gate closed"), item.state === 0 ? "done" : "refused"]);
+      item.state === 0 ? t("פתוח", "Held open") : t("סגור", "Held closed"), item.state === 0 ? "done" : "refused"]);
 }
 
 // Real controllers answer only on demand. Results live for this view and

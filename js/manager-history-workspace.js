@@ -18,7 +18,7 @@ export function managerHistoryRecord(row, language = "en") {
   ];
   const sources = [
     t("מערכת", "System"), t("אפליקציית WIFIGATE", "WIFIGATE app"), "Auto Open",
-    t("לחצן טכנאי", "Technician button"), t("לחצן שער", "Gate button"),
+    t("לחצן טכנאי", "Technician button"), t("לחצן פתיחה", "Open button"),
     t("שלט", "Remote control"), t("אירוע מתוזמן", "Scheduled event"),
     t("עקיפה", "Override"), t("שירות", "Service"), "WIFIGATE Manager",
   ];

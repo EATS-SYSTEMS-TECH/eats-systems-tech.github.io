@@ -15,7 +15,7 @@ export default {
     "pricing": {
       "eyebrow": "Harga",
       "title": "Pelan ringkas untuk tambahan WIFIGATE Host",
-      "subtitle": "Bayar bagi setiap sistem aktif, dengan minimum bulanan satu sistem. Pengawal WIFIGATE sendiri tidak pernah memerlukan langganan.",
+      "subtitle": "Bayar bagi setiap sistem aktif, dengan minimum bulanan satu sistem. Unit kawalan WIFIGATE sendiri tidak pernah memerlukan langganan.",
       "per": "/ sistem / bulan",
       "badge": "Paling popular",
       "startDesc": "Untuk perniagaan kecil yang mula mengautomasikan akses tetamu.",
@@ -48,7 +48,7 @@ export default {
     },
     "steps": {
       "eyebrow": "Cara ia berfungsi",
-      "title": "Daripada tempahan hingga pintu pagar terbuka, secara automatik",
+      "title": "Daripada tempahan hingga pintu masuk terbuka, secara automatik",
       "subtitle": "Tiga langkah, kemudian ia berjalan sendiri untuk setiap tempahan.",
       "s1t": "Tempahan diterima",
       "s1x": "Sambungkan sistem tempahan anda melalui [[papan pemuka di laman web WIFIGATE]]. Sistem tempahan anda memaklumkan WIFIGATE Host tentang setiap tempahan yang disahkan. Anda juga boleh memasukkan tempahan secara manual pada papan pemuka.",
@@ -68,16 +68,16 @@ export default {
       "b3t": "Disulitkan dan peribadi",
       "b3x": "Pautan akses disulitkan dan hanya untuk telefon tetamu yang anda jemput.",
       "b4t": "Berfungsi dengan pintu masuk anda",
-      "b4x": "Pintu pagar, pintu pagar tempat letak kereta, palang dan pintu masuk: mana-mana pintu masuk yang mempunyai pengawal WIFIGATE.",
+      "b4x": "Pintu pagar, pintu pagar tempat letak kereta, palang dan pintu masuk: mana-mana pintu masuk yang mempunyai unit kawalan WIFIGATE.",
       "b5t": "Sesuai juga untuk seluruh bangunan",
-      "b5x": "Daripada satu pintu pagar hingga seluruh kompleks: satu tempahan boleh membuka sekumpulan pintu masuk, seperti pintu pagar, tempat letak kereta dan pintu.",
+      "b5x": "Daripada satu pintu masuk hingga seluruh kompleks: satu tempahan boleh membuka sekumpulan pintu masuk, seperti pintu pagar, tempat letak kereta dan pintu.",
       "b6t": "Bersambung dengan sistem anda",
       "b6x": "Sistem tempahan, PMS atau Channel Manager anda bersambung dengan WIFIGATE Host melalui API, dan dari situ ia berjalan sendiri."
     },
     "secure": {
       "eyebrow": "Keselamatan",
       "title": "Akses yang selamat diberikan, walaupun kepada orang asing",
-      "subtitle": "Dibina untuk melindungi hartanah di sebalik setiap pintu pagar.",
+      "subtitle": "Dibina untuk melindungi hartanah di sebalik setiap pintu masuk.",
       "i1t": "Komunikasi disulitkan",
       "i1x": "Jemputan dihantar melalui sambungan yang disulitkan, yang direka untuk melindungi butiran akses semasa penghantaran.",
       "i2t": "Kurang kunci dan kad, lebih fokus pada tetamu",
@@ -97,15 +97,15 @@ export default {
       "q5": "Adakah ia sesuai untuk kompleks dengan beberapa pintu masuk?",
       "a5": "Ya. Satu tempahan boleh membuka sekumpulan pintu masuk, seperti pintu pagar, tempat letak kereta dan pintu, dengan sehingga 20 sistem dalam satu kumpulan.",
       "q6": "Apa yang perlu dipasang?",
-      "a6": "Pengawal WIFIGATE di setiap pintu masuk. Pentadbir pintu pagar menambahkannya ke WIFIGATE Host daripada aplikasi, di sebelah pintu pagar. Wi‑Fi tidak diperlukan di pintu masuk.",
+      "a6": "Unit kawalan WIFIGATE di setiap pintu masuk. Pentadbir sistem menambahkannya ke WIFIGATE Host daripada aplikasi, di sebelah unit kawalan. Wi‑Fi tidak diperlukan di pintu masuk.",
       "q7": "Adakah sistem WIFIGATE memerlukan sambungan internet?",
-      "a7": "Tidak. Untuk WIFIGATE Host, sistem WIFIGATE tidak memerlukan sambungan internet atau Wi‑Fi. Pintu masuk dibuka melalui Bluetooth antara telefon tetamu dengan pengawal, tanpa bergantung pada awan pada saat masuk. Telefon tetamu memerlukan internet hanya untuk menerima pautan dan log masuk ke aplikasi.",
+      "a7": "Tidak. Untuk WIFIGATE Host, sistem WIFIGATE tidak memerlukan sambungan internet atau Wi‑Fi. Pintu masuk dibuka melalui Bluetooth antara telefon tetamu dengan unit kawalan, tanpa bergantung pada awan pada saat masuk. Telefon tetamu memerlukan internet hanya untuk menerima pautan dan log masuk ke aplikasi.",
       "q8": "Bagaimanakah harga dikira, dan adakah terdapat minimum?",
       "a8": "Mengikut bilangan sistem aktif, mengikut peringkat: $6 bagi setiap sistem untuk sehingga 14 sistem, $5 untuk sistem ke-15–49 dan $4 mulai yang ke-50. Minimum akaun ialah $6 sebulan, walaupun tiada sistem yang dipautkan. Sistem yang aktif hanya sebahagian bulan dicaj mengikut hari."
     },
     "shop": {
-      "title": "Semuanya bermula dengan pengawal WIFIGATE",
-      "text": "Akses tetamu berfungsi dengan pengawal WIFIGATE yang dipasang di pintu pagar, pintu atau pintu masuk tempat letak kereta. Pilih pengawal yang sesuai untuk pintu masuk anda di kedai.",
+      "title": "Semuanya bermula dengan unit kawalan WIFIGATE",
+      "text": "Akses tetamu berfungsi dengan unit kawalan WIFIGATE yang dipasang di pintu pagar, pintu atau pintu masuk tempat letak kereta. Pilih unit kawalan yang sesuai untuk pintu masuk anda di kedai.",
       "button": "Pergi ke kedai"
     },
     "cta": {

@@ -203,7 +203,7 @@ test("successful completion timer and footer, X or Escape keep the active worksp
     else if (method === "footer") await page.getByRole("button", { name: "Enter workspace", exact: true }).click();
     else await dismiss(page, method, "en", "complete");
     await page.locator(".manager-connection-dialog").waitFor({ state: "detached" });
-    assert.equal(await page.getByRole("button", { name: "Open gate", exact: true }).count(), 1);
+    assert.equal(await page.getByRole("button", { name: "Open now", exact: true }).count(), 1);
     assert.equal(await page.locator("#manager-tabs button[role=tab]").count(), 15);
     assert.equal(await page.locator(".manager-workspace-head").count(), 1);
     assert.equal(await page.evaluate(() => window.connections[0].closed === true), false);

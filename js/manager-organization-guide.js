@@ -43,8 +43,8 @@ export function createManagerOrganizationGuide(language = "en") {
       "roles",
       t("תפקידים ברורים", "Clear responsibilities"),
       t(
-        "בעל הארגון, המנהלים והצוות מפעילים את השערים ומנהלים אנשים ומערכות. את שם הארגון והלוגו משנים רק הבעלים והמנהלים, וצופים רואים בלי לשנות דבר.",
-        "The owner, admins and staff operate the gates and manage people and systems. Only the owner and admins change the name and logo, and viewers look without changing anything.",
+        "בעל הארגון, המנהלים והצוות מפעילים את המערכות ומנהלים אותן ואת האנשים. את שם הארגון והלוגו משנים רק הבעלים והמנהלים, וצופים רואים בלי לשנות דבר.",
+        "The owner, admins and staff operate the systems and manage them and the people. Only the owner and admins change the name and logo, and viewers look without changing anything.",
       ),
     ],
   ]) {

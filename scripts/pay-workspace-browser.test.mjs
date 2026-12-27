@@ -411,8 +411,8 @@ test("Pay public preview rejects an invalid link and fails closed if the server 
 test("Pay lists the Roller Shutter example, and its own eligibility names Roller Shutter as the reason", async t => {
   const { origin, browser } = await startSite(t);
   for (const [language, label, reason] of [
-    ["en", "Roller Shutter · 2 gates", "Payment point configuration is not supported for a Roller Shutter."],
-    ["he", "תריס חשמלי · 2 שערים", "תריס חשמלי אינו תומך בהגדרת נקודת תשלום."],
+    ["en", "Roller Shutter · 2 controllers", "Payment point configuration is not supported for a Roller Shutter."],
+    ["he", "תריס חשמלי · 2 בקרים", "תריס חשמלי אינו תומך בהגדרת נקודת תשלום."],
   ]) {
     const { page, state, errors } = await setup(t, browser);
     await enter(page, origin, language === "he" ? "he" : undefined);

@@ -155,7 +155,7 @@ export default {
       "q3": "Skal gæsten installere en app?",
       "a3": "Ja, WIFIGATE-appen. Gæsten åbner linket i invitationen og åbner indgangen med telefonen ved ankomsten.",
       "q4": "Hvilke systemer kan jeg administrere?",
-      "a4": "Gate, Dual Control og elektriske rulleporte samt grupper af dem. En elektrisk rulleport kan kun betjenes fra appen, når du er ved rulleporten.",
+      "a4": "Enkeltsystemer, Dual Control og elektriske rulleporte samt grupper af dem. En elektrisk rulleport kan kun betjenes fra appen, når du er ved rulleporten.",
       "q5": "Kan jeg administrere flere bygninger eller kunder?",
       "a5": "Ja. Hvert område eller hver kunde kan være en selvstændig organisation med sine egne administratorer. De første 3 organisationer er gratis, og hver ekstra organisation koster $1 pr. måned.",
       "q6": "Hvor mange bygninger kan der være i en organisation?",

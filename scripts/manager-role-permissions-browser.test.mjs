@@ -357,8 +357,8 @@ test("each Manager role sees what it may do", async t => {
     await card("entrance").locator(".manager-system-actions > button").last().click();
     await page.locator('[data-workspace-ready="true"]').waitFor();
     for (const [answer, expected] of [
-      [{ firmwareRefusal: true }, phrase("השער דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את השער עצמו.", "The gate refused this action. Only the organization's owner and admins can administer the gate itself.")],
-      [{ firmwareRefusal: true, command: "ADMIN_FOTA_BEGIN" }, phrase("השער דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבשער.", "The gate refused the installation. Only the organization's owner and admins can install a version older than the one on the gate.")],
+      [{ firmwareRefusal: true }, phrase("הבקר דחה את הפעולה. רק בעל הארגון ומנהלי הארגון יכולים לנהל את הבקר עצמו.", "The controller refused this action. Only the organization's owner and admins can administer the controller itself.")],
+      [{ firmwareRefusal: true, command: "ADMIN_FOTA_BEGIN" }, phrase("הבקר דחה את ההתקנה. רק בעל הארגון ומנהלי הארגון יכולים להתקין גרסה ישנה מזו שבבקר.", "The controller refused the installation. Only the organization's owner and admins can install a version older than the one on the controller.")],
       // An answer that did not come from the gate says nothing about it.
       [{}, phrase("לא ניתן להשלים את הפעולה. בדקו את החיבור וההרשאות.", "Unable to complete this action. Check connection and permissions.")],
     ]) {
@@ -374,7 +374,7 @@ test("each Manager role sees what it may do", async t => {
     assert.equal((await navigation()).includes("My systems"), false);
     assert.deepEqual(await page.locator(".manager-help-navigation button").allTextContents(), ["Why use an organization?"]);
     await organization("beach", "systems");
-    await page.getByText("View only. The organization's owner, admins and staff can open and manage its gates remotely.").waitFor();
+    await page.getByText("View only. The organization's owner, admins and staff can operate and manage its systems remotely.").waitFor();
     assert.equal(await page.locator(".manager-system-menu").count(), 0);
     await organization("beach", "people");
     assert.equal(await page.locator(".manager-people-add").count(), 0);
@@ -405,13 +405,13 @@ test("each Manager role sees what it may do", async t => {
     await table.scrollIntoViewIfNeeded();
     const matrix = await table.locator("tbody tr").evaluateAll(rows => rows.map(row => [row.querySelector("th").innerText.trim(), row.querySelectorAll('[data-allowed="true"]').length]));
     assert.deepEqual(matrix, phrase([
-      ["צפייה: הארגון, האנשים והשערים", 4], ["פתיחה והפעלה של שערים מרחוק, הגדרת Wi-Fi", 3], ["קישורי אורח", 3],
+      ["צפייה: הארגון, האנשים והמערכות", 4], ["פתיחה והפעלה של מערכות מרחוק, הגדרת Wi-Fi", 3], ["קישורי אורח", 3],
       ["הזמנה והסרה של אנשים", 3], ["הוספה, שיוך והסרה של מערכות", 3], ["שינוי שם הארגון והלוגו", 2],
-      ["איפוס להגדרות יצרן, מדבקת QR Code ומנהלי השער", 2], ["מחיקת הארגון", 1],
+      ["איפוס להגדרות יצרן, מדבקת QR Code ומנהלי המערכת", 2], ["מחיקת הארגון", 1],
     ], [
-      ["View the organization, people and gates", 4], ["Open and operate gates remotely, Wi-Fi setup", 3], ["Guest links", 3],
+      ["View the organization, people and systems", 4], ["Open and operate systems remotely, Wi-Fi setup", 3], ["Guest links", 3],
       ["Invite and remove people", 3], ["Add, assign and remove systems", 3], ["Change the organization's name and logo", 2],
-      ["Factory reset, QR Code label and the gate's administrators", 2], ["Delete the organization", 1],
+      ["Factory reset, QR Code label and the system's administrators", 2], ["Delete the organization", 1],
     ]));
     assert.equal(await table.locator('thead [data-current="true"]').count(), 1, "the visitor's own role is marked");
   });

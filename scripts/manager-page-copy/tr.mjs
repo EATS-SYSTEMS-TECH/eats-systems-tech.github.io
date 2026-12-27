@@ -155,7 +155,7 @@ export default {
       "q3": "Misafirin uygulama yüklemesi gerekiyor mu?",
       "a3": "Evet, WIFIGATE uygulamasını. Misafir aldığı bağlantıyı açar, geldiğinde de girişi telefonundan açar.",
       "q4": "Hangi sistemleri yönetebilirim?",
-      "a4": "Gate, Dual Control ve elektrikli kepenk sistemlerini, ayrıca bunların gruplarını. Elektrikli kepenk yalnızca uygulamadan, kepengin yanındayken çalıştırılır.",
+      "a4": "Tekli sistemleri, Dual Control sistemlerini ve elektrikli kepenkleri, ayrıca bunların gruplarını. Elektrikli kepenk yalnızca uygulamadan, kepengin yanındayken çalıştırılır.",
       "q5": "Birden fazla binayı veya müşteriyi yönetebilir miyim?",
       "a5": "Evet. Her bölge veya müşteri, kendi yöneticileri olan ayrı bir kuruluş olabilir. İlk 3 kuruluş ücretsizdir, her ek kuruluş ayda $1 tutar.",
       "q6": "Bir kuruluşta kaç bina olabilir?",

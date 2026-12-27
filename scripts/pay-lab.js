@@ -906,7 +906,7 @@ function draw() {
       options("ok", "busy", "unknown", "offline"),
       s.scenario.gate,
       null,
-      "Gate",
+      "Controller",
     );
     main.append(
       card(
@@ -914,7 +914,7 @@ function draw() {
         box(
           el("b", L("תשלום", "Payment")),
           payment,
-          el("b", L("מדמה שער", "Gate simulator")),
+          el("b", L("מדמה בקר", "Controller simulator")),
           gate,
           button(
             L("שמירת תרחיש", "Apply scenario"),
@@ -1193,7 +1193,7 @@ function editor() {
   }
   add("name", L("שם הנקודה", "Point name"), "text");
   add("mode", L("מסלול", "Mode"));
-  add("target", L("סוג שער", "Target"));
+  add("target", L("סוג מערכת", "Target"));
   add("phone", L("טלפון עזרה", "Support"), "text");
   for (const [k, h, e, lo, hi] of [
     ["price", "מחיר באגורות", "Price (agorot)", 500, 100000],
@@ -1296,7 +1296,7 @@ function editor() {
     el("h3", L("עריכת תעריף", "Edit tariff")),
     muted(
       L(
-        "סוג שער ומסלול נקבעים ביצירה. מחיר ומכסות נשמרים בנפרד.",
+        "סוג המערכת והמסלול נקבעים ביצירה. מחיר ומכסות נשמרים בנפרד.",
         "Target and track are set at creation. Amounts are in agorot.",
       ),
     ),

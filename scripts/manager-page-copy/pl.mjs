@@ -155,7 +155,7 @@ export default {
       "q3": "Czy gość musi zainstalować aplikację?",
       "a3": "Tak, aplikację WIFIGATE. Gość otwiera otrzymany link, a po dotarciu na miejsce otwiera wejście telefonem.",
       "q4": "Jakimi systemami można zarządzać?",
-      "a4": "Systemami Gate, Dual Control i roletami elektrycznymi, a także ich grupami. Roletę elektryczną uruchamia się tylko z aplikacji, stojąc przy niej.",
+      "a4": "Pojedynczymi systemami, systemami Dual Control i roletami elektrycznymi, a także ich grupami. Roletę elektryczną uruchamia się tylko z aplikacji, stojąc przy niej.",
       "q5": "Czy można zarządzać kilkoma budynkami lub klientami?",
       "a5": "Tak. Każdy obszar lub klient może być osobną organizacją z własnymi administratorami. Pierwsze 3 organizacje są bezpłatne, a każda kolejna kosztuje $1 miesięcznie.",
       "q6": "Ile budynków może obejmować organizacja?",

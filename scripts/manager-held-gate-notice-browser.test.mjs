@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { startSite, scenario, waitForManagerStartup, openManagerExamples } from "./platform-test-fixtures.mjs";
 
 // A held gate ignores normal opening: the overview says so and links to the
-// Gate override tab; back to normal, the notice is gone.
+// Manual override tab; back to normal, the notice is gone.
 test("the overview warns while the gate is held open or closed", async (t) => {
   const { origin, browser } = await startSite(t);
   for (const language of ["he", "en"]) {
@@ -33,7 +33,7 @@ test("the overview warns while the gate is held open or closed", async (t) => {
       await workspace.locator('[data-tab="override"]').click();
       await content.locator("select").waitFor();
       await content.locator("select").selectOption(mode);
-      await content.getByRole("button", { name: copy("שמירת מצב השער", "Save gate mode"), exact: true }).click();
+      await content.getByRole("button", { name: copy("שמירת המצב", "Save mode"), exact: true }).click();
       await page.locator("dialog.manager-confirm-dialog").getByRole("button", { name: copy("אישור", "Confirm"), exact: true }).click();
       await page.waitForFunction(() => document.querySelector(".manager-view")?.getAttribute("aria-busy") === "false");
       await workspace.locator('[data-tab="overview"]').click();
@@ -44,11 +44,11 @@ test("the overview warns while the gate is held open or closed", async (t) => {
     await notice.waitFor();
     assert.match(await notice.textContent(), he ? /סגור קבוע/ : /held closed/);
     // A remote open is refused with the held-closed reason, not a busy session.
-    await content.getByRole("button", { name: copy("פתיחת שער", "Open gate"), exact: true }).click();
+    await content.getByRole("button", { name: copy("פתיחה", "Open now"), exact: true }).click();
     await page.getByRole("button", { name: copy("אישור פתיחה", "Confirm opening"), exact: true }).click();
     await page.getByText(copy("המערכת במצב סגור קבוע ואינה מאפשרת פתיחה מרחוק.", "The system is held closed and does not allow remote opening."), { exact: true }).waitFor();
     await page.keyboard.press("Escape");
-    await notice.getByRole("button", { name: copy("לשינוי מצב השער", "Change the gate mode"), exact: true }).click();
+    await notice.getByRole("button", { name: copy("לשינוי המצב", "Change the mode"), exact: true }).click();
     await content.locator("select").waitFor();
     assert.equal(await content.locator("select").inputValue(), "FORCE_NC");
     await setMode("NORMAL");

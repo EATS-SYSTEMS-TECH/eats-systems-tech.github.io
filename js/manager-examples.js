@@ -45,11 +45,11 @@ export function createManagerExamples({
   const errors = {
     EXAMPLE_OFFLINE: t(
       "אין תקשורת עם מערכת הדוגמה. אין תור פקודות.",
-      "The example gate is offline. Commands are not queued.",
+      "The example system is offline. Commands are not queued.",
     ),
     EXAMPLE_BUSY: t(
       "מערכת הדוגמה בשימוש. נסו שוב כשהיא פנויה.",
-      "The example gate is busy. Retry when idle.",
+      "The example system is busy. Retry when idle.",
     ),
     EXAMPLE_CAPACITY: t(
       "הפעולה חורגת מקיבולת הלוח.",
@@ -137,8 +137,8 @@ export function createManagerExamples({
     container.append(
       note(
         t(
-          "סביבת הדגמה בלבד. הנתונים והשינויים נשמרים בזיכרון עד סגירת הדשבורד. הפעולות אינן פותחות שער, יוצרות מנוי או משנות ארגון אמיתי.",
-          "Example workspace only. Data and changes stay in memory until this dashboard closes. Actions never open a gate, create a subscription or change a real organization.",
+          "סביבת הדגמה בלבד. הנתונים והשינויים נשמרים בזיכרון עד סגירת הדשבורד. הפעולות אינן מפעילות מערכת אמיתית, יוצרות מנוי או משנות ארגון אמיתי.",
+          "Example workspace only. Data and changes stay in memory until this dashboard closes. Actions never operate a real system, create a subscription or change a real organization.",
         ),
       ),
     );

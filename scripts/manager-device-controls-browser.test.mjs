@@ -100,7 +100,7 @@ test("Device settings send revisions only after confirmation", async (t) => {
   for (const [kind, name, command, payload] of [
     [
       "override",
-      "Save gate mode",
+      "Save mode",
       "ADMIN_SET_GATE_OVERRIDE",
       { mode: "NORMAL" },
     ],

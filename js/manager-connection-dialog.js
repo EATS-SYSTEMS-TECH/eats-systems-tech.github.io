@@ -105,8 +105,8 @@ export function createManagerConnectionDialog({
         )
       : options.offline && step === 0
         ? t(
-            "המערכת לא יצרה קשר עם הענן בדקות האחרונות. ודאו באפליקציה, במסך WIFIGATE Manager שבלוח הניהול, שהשער מחובר ל־Wi‑Fi. ממשיכים להמתין.",
-            "The system has not contacted the cloud in the last few minutes. In the app, check under WIFIGATE Manager in the admin panel that the gate is connected to Wi‑Fi. Still waiting.",
+            "הבקר לא יצר קשר עם הענן בדקות האחרונות. ודאו באפליקציה, במסך WIFIGATE Manager שבלוח הניהול, שהוא מחובר ל־Wi‑Fi. ממשיכים להמתין.",
+            "The controller has not contacted the cloud in the last few minutes. In the app, check under WIFIGATE Manager in the admin panel that it is connected to Wi‑Fi. Still waiting.",
           )
       : extended
         ? t(
@@ -406,7 +406,7 @@ export function createManagerConnectionDialog({
     timing.hidden = false;
     timing.textContent = t(
       "תהליך החיבור אינו שולח פקודת פתיחה. ניסיון נוסף מתחיל רק בלחיצה שלכם.",
-      "Connecting does not send a gate-opening command. A new attempt starts only when you choose.",
+      "Connecting does not send an opening command. A new attempt starts only when you choose.",
     );
     retry.hidden = false;
     dismiss.textContent = t("סגירה וחזרה", "Close and return");

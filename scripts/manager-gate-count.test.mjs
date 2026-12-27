@@ -4,11 +4,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { managerGateCount } from "../js/manager-gate-count.js";
 
 test("a gate count takes the plural form of its language", () => {
-  assert.equal(managerGateCount("he", 1), "1 שער");
-  assert.equal(managerGateCount("he", 4), "4 שערים");
-  assert.deepEqual([1, 2, 5, 22].map((n) => managerGateCount("pl", n)), ["1 brama", "2 bramy", "5 bram", "22 bramy"]);
-  assert.deepEqual([1, 2, 3].map((n) => managerGateCount("ar", n)), ["بوابة واحدة", "بوابتان", "3 بوابات"]);
-  assert.equal(managerGateCount("no", 2), "2 porter");
+  assert.equal(managerGateCount("he", 1), "1 בקר");
+  assert.equal(managerGateCount("he", 4), "4 בקרים");
+  assert.deepEqual([1, 2, 5, 22].map((n) => managerGateCount("pl", n)), ["1 sterownik", "2 sterowniki", "5 sterowników", "22 sterowniki"]);
+  assert.deepEqual([1, 2, 3].map((n) => managerGateCount("ar", n)), ["وحدة تحكم واحدة", "وحدتا تحكم", "3 وحدات تحكم"]);
+  assert.equal(managerGateCount("no", 2), "2 styringsenheter");
 });
 
 test("every site language has its own gate count", () => {

@@ -50,7 +50,7 @@ const readinessReasons = {
   HOST_KEY_UNAVAILABLE: "Add the system again from the WIFIGATE app",
   DEVICE_IDENTITY_UNVERIFIED: "Add the system again from the WIFIGATE app",
   GATE_DELEGATION_REQUIRED: "Add the system again from the WIFIGATE app",
-  OWNERSHIP_UNAVAILABLE: "Another organization holds one of its gates",
+  OWNERSHIP_UNAVAILABLE: "Another organization holds one of its controllers",
 };
 // A message template's code name, made for it (letters, digits and a dash).
 const templateCode = () => `template-${crypto.randomUUID().slice(0, 8)}`;
@@ -117,7 +117,7 @@ async function renderOperationsReview({
     node(
       "p",
       hostText(
-        "Observed authenticated API requests and jobs created in the selected hour. Service targets and physical gate availability require separate operational verification.",
+        "Observed authenticated API requests and jobs created in the selected hour. Service targets and controller availability require separate operational verification.",
       ),
     ),
     reliabilityButton,
@@ -253,7 +253,7 @@ async function renderOperationsReview({
   readinessForm.append(
     infoTip(
       hostText(
-        "These checks cover the system's settings in WIFIGATE. To be sure a gate opens, open it from the WIFIGATE app.",
+        "These checks cover the system's settings in WIFIGATE. To be sure it opens, open it from the WIFIGATE app.",
       ),
     ),
   );
@@ -996,7 +996,7 @@ async function renderOperationsReview({
           node(
             "p",
             hostText(
-              "{p0} · {p1} · total {p2} · created {p3} · replay {p4} · errors {p5} · physical gate invitations {p6}",
+              "{p0} · {p1} · total {p2} · created {p3} · replay {p4} · errors {p5} · controller invitations {p6}",
               {
                 p0: item.date,
                 p1: item.apiKeyId,

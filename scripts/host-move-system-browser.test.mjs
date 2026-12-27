@@ -140,7 +140,7 @@ test("Host systems move between organizations", async (t) => {
     const submit = dialog.getByRole("button", { name: "Move", exact: true });
     await submit.click();
     await dialog.getByText("Parking is in no organization now. Try again, or close and link it later.").waitFor();
-    assert.match(await dialog.innerText(), /Another organization already uses this system's gates\./);
+    assert.match(await dialog.innerText(), /Another organization already uses this system's controllers\./);
     await page.evaluate(() => { window.state.refusals = {}; });
     await submit.click();
     await row(page, "org-seaside").locator('[data-system-id="parking"]').waitFor();

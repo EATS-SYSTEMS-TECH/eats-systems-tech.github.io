@@ -358,15 +358,15 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       assert.equal(await view.locator(".wm-hero p").innerText(), "3 systems · 3 organizations");
       assert.equal(
         await card(page, "room-1").locator(".system-card__kind").innerText(),
-        "Gate\n1 gate",
+        "System\n1 controller",
       );
       assert.equal(
         await card(page, "parking").locator(".system-card__kind").innerText(),
-        "Dual Control\n2 gates",
+        "Dual Control\n2 controllers",
       );
       assert.equal(
         await card(page, "lobby").locator(".system-card__kind").innerText(),
-        "Group\n3 gates",
+        "Group\n3 controllers",
       );
       assert.equal(await card(page, "room-1").locator(".manager-icon img").getAttribute("src"), "/assets/host-icons/gate-door-small.svg");
       for (const id of ["room-1", "parking", "lobby"])
@@ -508,7 +508,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       for (const [failure, text] of [
         [
           { status: 409, code: "SYSTEM_ALREADY_CLAIMED" },
-          "Another organization already uses this system's gates.",
+          "Another organization already uses this system's controllers.",
         ],
         [
           { status: 403, code: "TENANT_ACCESS_DENIED" },
@@ -1244,9 +1244,9 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       };
       const rollerIcon = "/assets/host-icons/dual-control-roller-shutter-small.svg";
       for (const [lang, rollerKind, dualKind, workspaceKind] of [
-        ["", "Roller Shutter\n2 gates", "Dual Control\n2 gates", "Roller Shutter · 2 gates"],
+        ["", "Roller Shutter\n2 controllers", "Dual Control\n2 controllers", "Roller Shutter · 2 controllers"],
         // The type is a formal tag, in English in Hebrew too.
-        ["he", "Roller Shutter\n2 שערים", "Dual Control\n2 שערים", "תריס חשמלי · 2 שערים"],
+        ["he", "Roller Shutter\n2 בקרים", "Dual Control\n2 בקרים", "תריס חשמלי · 2 בקרים"],
       ]) {
         const suffix = lang ? `&lang=${lang}` : "";
         const { page, errors } = await scenario(overrides, lang ? `?lang=${lang}` : "");
@@ -1800,7 +1800,7 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
         };
         await linesUp("my-systems", "parking");
         const kind = card(page, "parking").locator(".system-card__kind");
-        assert.equal(await kind.innerText(), "Dual Control\n2 שערים");
+        assert.equal(await kind.innerText(), "Dual Control\n2 בקרים");
         assert.equal(await kind.evaluate(line => getComputedStyle(line).direction), "rtl", "shared Hebrew type line follows the page direction");
         await (await cardAction(page, "room-1", "link")).click();
         const dialog = page.locator("dialog.system-dialog[open]");

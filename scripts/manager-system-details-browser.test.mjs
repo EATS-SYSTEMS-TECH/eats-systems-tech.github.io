@@ -54,7 +54,7 @@ async function assertDetails(page, language) {
   const he = language === "he";
   const content = page.locator("#manager-content");
   await tab(page, "overview");
-  assert.equal(await content.locator('[data-metric="users"] .manager-metric-total').innerText(), "/1,200");
+  assert.equal(await content.locator('[data-metric="users"] .manager-metric-total').innerText(), "/5,000");
   assert.doesNotMatch(await content.textContent(), /Flash|flashVariantMb|נפח Flash/);
   await tab(page, "settings");
   for (const [method, count] of [["PULSE", 1], ["PULSE_AFTER_PULSE", 3], ["PULSE_AFTER_PULSE_AFTER_PULSE", 5], ["TOGGLE", 0], ["PUSH_BUTTON", 0]]) {
@@ -129,7 +129,7 @@ test("older firmware exposes unavailable Auto Open/SD facts without inventing en
       assert.equal(await content.locator(':is([data-metric="users"],[data-metric="admins"],[data-metric="events"]) .manager-metric-value').count(), 3);
       assert.equal(await content.locator('[data-metric="users"] .manager-metric-total').count(), 0, "an unreported capacity is not shown or estimated");
       assert.equal(await content.locator('[data-metric="users"] progress').count(), 0, "unknown capacity cannot become a usage ratio");
-      assert.doesNotMatch(await content.textContent(), /1200|1,200|Flash/);
+      assert.doesNotMatch(await content.textContent(), /1200|1,200|5000|5,000|Flash/);
       await tab(page, "auto");
       assert.match(await content.locator(".manager-auto-users").textContent(), language === "he" ? /דורשת קושחה/ : /requires firmware/);
       assert.equal(await content.locator(".manager-auto-user").count(), 0);

@@ -602,7 +602,7 @@ test("gate connection exposes waiting, verification, success and live-data loadi
   await page
     .locator(".manager-connection-dialog")
     .waitFor({ state: "detached" });
-  await page.getByRole("button", { name: "פתיחת שער", exact: true }).waitFor();
+  await page.getByRole("button", { name: "פתיחה", exact: true }).waitFor();
   assert.equal(await page.locator(".manager-progress").isHidden(), true);
   assert.equal(
     await page.locator("#manager-content").evaluate((el) => el.inert),
@@ -717,7 +717,7 @@ test("a revoked local Manager authorization explains the failure and dismissal r
     '.manager-connection-dialog[data-state="error"]',
   );
   await failure.waitFor();
-  assert.match(await failure.innerText(), /השער דחה את הרשאת Manager/);
+  assert.match(await failure.innerText(), /הבקר דחה את הרשאת Manager/);
   assert.match(await failure.innerText(), /ייתכן שאישור זמני פג/);
   assert.match(
     (
@@ -741,7 +741,7 @@ test("a revoked local Manager authorization explains the failure and dismissal r
   await assertCleanConnectionPage(page, { returnedToSystems: true });
   assert.doesNotMatch(
     await page.locator(".manager-shell").innerText(),
-    /השער דחה את הרשאת Manager|כמנהל מקומי שהרשאתו עדיין תקפה|CREDENTIAL_REVOKED/,
+    /הבקר דחה את הרשאת Manager|כמנהל מקומי שהרשאתו עדיין תקפה|CREDENTIAL_REVOKED/,
   );
   assert.equal(await page.locator(".manager-workspace-head").count(), 0);
   assert.deepEqual(await page.evaluate(() => window.commands), []);

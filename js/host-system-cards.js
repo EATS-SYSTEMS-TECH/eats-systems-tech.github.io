@@ -90,15 +90,15 @@ export const iconSrc = (system) =>
 // "Dual Control · 2" stays in reading order inside Hebrew copy.
 export function kindLine(system) {
   const line = node("p", undefined, { class: "system-card__kind" });
-  if (system.type === "gate") line.textContent = hostText("Gate");
+  if (system.type === "gate") line.textContent = hostText("System");
   else {
     const label = isRollerShutter(system)
       ? rollerShutterLabel(hostLanguage)
       : hostText(system.type === "group" ? "Group" : "Dual Control");
     line.append(
       system.gates === 1
-        ? isolatedText("{p0} · 1 gate", { p0: label })
-        : isolatedText("{p0} · {p1} gates", { p0: label, p1: system.gates }),
+        ? isolatedText("{p0} · 1 controller", { p0: label })
+        : isolatedText("{p0} · {p1} controllers", { p0: label, p1: system.gates }),
     );
   }
   return line;
@@ -324,10 +324,10 @@ const messages = {
   GATE_DELEGATION_REQUIRED:
     "Add this system again from the WIFIGATE app, then try again.",
   SYSTEM_ALREADY_CLAIMED:
-    "Another organization already uses this system's gates.",
+    "Another organization already uses this system's controllers.",
   SYSTEM_ALREADY_IN_ORGANIZATION: "That organization already has this system.",
   DEVICE_IDENTITY_UNVERIFIED:
-    "One of this system's gates isn't verified by WIFIGATE. Contact support.",
+    "One of this system's controllers isn't verified by WIFIGATE. Contact support.",
   VERSION_CONFLICT: "This system changed. Close this window and try again.",
   IDEMPOTENCY_CONFLICT: "This system changed. Close this window and try again.",
   RESOURCE_NOT_FOUND:

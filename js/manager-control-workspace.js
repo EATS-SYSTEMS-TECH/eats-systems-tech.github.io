@@ -24,7 +24,7 @@ export function createManagerControlHeader({ system, language, returnButton, act
   icon.classList.add("manager-workspace-icon");
   const heading = node("div", undefined, "manager-workspace-heading");
   const count = system.systemIds.length;
-  const type = systemKindLabel(system, "en", { gate:"Gate", "dual-control":"Dual Control", group:"Group" }) ?? "System";
+  const type = systemKindLabel(system, "en", { gate:"System", "dual-control":"Dual Control", group:"Group" }) ?? "System";
   const context = node("p", undefined, "manager-workspace-context");
   const kind = node("span", t(type, type), "manager-system-kind-tag");
   kind.lang = language === "he" ? "en" : language;
@@ -69,13 +69,13 @@ export function createManagerGatePicker({ system, language, onChange }) {
   const t = copy(language);
   const wrapper = node("section", undefined, "manager-gate-picker");
   const heading = node("div", undefined, "manager-gate-picker-heading");
-  const label = node("label", t("על איזה שער עובדים?", "Which gate are you managing?"));
+  const label = node("label", t("על איזה בקר עובדים?", "Which controller are you managing?"));
   label.htmlFor = "manager-selected-gate";
-  heading.append(label, node("small", t("הפעולות חלות על השער הנבחר בלבד.", "Actions apply to the selected gate only.")));
+  heading.append(label, node("small", t("הפעולות חלות על הבקר הנבחר בלבד.", "Actions apply to the selected controller only.")));
   const select = node("select", undefined, "manager-button");
   select.id = "manager-selected-gate";
-  select.setAttribute("aria-label", t("בחירת שער", "Choose gate"));
-  system.systemIds.forEach((id, index) => select.append(new Option(workspaceFormat(language, `שער ${index + 1}`, "Gate {0}", index + 1), id)));
+  select.setAttribute("aria-label", t("בחירת בקר", "Choose controller"));
+  system.systemIds.forEach((id, index) => select.append(new Option(workspaceFormat(language, `בקר ${index + 1}`, "Controller {0}", index + 1), id)));
   select.addEventListener("change", () => onChange(select.value));
   wrapper.append(heading, select);
   return wrapper;
@@ -88,7 +88,7 @@ export function updateManagerSelectedGate(container, gate, name, language) {
   if (!name) return;
   const t = copy(language);
   [...select.options].forEach((option, index) => {
-    if (option.value === gate) option.textContent = `${workspaceFormat(language, `שער ${index + 1}`, "Gate {0}", index + 1)} · ${name}`;
+    if (option.value === gate) option.textContent = `${workspaceFormat(language, `בקר ${index + 1}`, "Controller {0}", index + 1)} · ${name}`;
   });
 }
 
@@ -98,7 +98,7 @@ export function renderManagerControlOverview({ content, system, overview, limits
   const format = value => number(value) ? new Intl.NumberFormat(language).format(value) : t("לא זמין", "Unavailable");
   const layout = node("div", undefined, "manager-control-overview");
   const primary = node("section", undefined, "manager-primary-control");
-  primary.setAttribute("aria-label", t("שליטה בשער", "Gate control"));
+  primary.setAttribute("aria-label", t("שליטה במערכת", "System control"));
   const symbol = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   for (const [key, value] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) symbol.setAttribute(key, value);
   symbol.classList.add("manager-control-symbol");
@@ -107,7 +107,7 @@ export function renderManagerControlOverview({ content, system, overview, limits
   symbol.append(path);
   primary.append(
     symbol,
-    node("span", t("שליטה בשער", "Gate control"), "manager-control-eyebrow"),
+    node("span", t("שליטה במערכת", "System control"), "manager-control-eyebrow"),
     node("h4", overview?.systemName || system.name),
   );
   // A Roller Shutter (or one of its sides) has no remote Open: it runs only

@@ -155,7 +155,7 @@ export default {
       "q3": "Mora li gost instalirati aplikaciju?",
       "a3": "Da, aplikaciju WIFIGATE. Gost zatim otvori poveznicu koju je dobio, a kad stigne, ulaz otvara telefonom.",
       "q4": "Kojim sustavima mogu upravljati?",
-      "a4": "Sustavima Gate, Dual Control i električnim roletama, kao i njihovim grupama. Električna roleta pokreće se samo iz aplikacije, pokraj same rolete.",
+      "a4": "Pojedinačnim sustavima, sustavima Dual Control i električnim roletama, kao i njihovim grupama. Električna roleta pokreće se samo iz aplikacije, pokraj same rolete.",
       "q5": "Mogu li upravljati većim brojem zgrada ili klijenata?",
       "a5": "Da. Svako područje ili svaki klijent može biti zasebna organizacija s vlastitim administratorima. Prve 3 organizacije su besplatne, a svaka dodatna stoji $1 mjesečno.",
       "q6": "Koliko zgrada može imati jedna organizacija?",

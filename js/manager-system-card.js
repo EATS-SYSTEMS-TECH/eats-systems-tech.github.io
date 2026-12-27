@@ -31,7 +31,7 @@ export function createManagerSystemCard({
   const count = new Set(system.systemIds).size;
   const type =
     systemKindLabel(system, "en", {
-      gate: "Gate",
+      gate: "System",
       "dual-control": "Dual Control",
       group: "Group",
     }) ?? "System";

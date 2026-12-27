@@ -42,9 +42,9 @@ export async function renderManagerHistorySwitch({ root, connection, language = 
     input.disabled = busy || !config;
     card.dataset.historyEnabled = config ? String(enabled) : "";
     hint.textContent = !config ? "" : enabled
-      ? t("השער רושם כל פתיחה, סגירה ופעולה.", "The gate records every opening, closing and action.")
-      : t("ההיסטוריה כבויה. השער לא רושם פעולות חדשות עד שתפעילו אותה שוב. ההיסטוריה הקיימת נשמרת.",
-        "History is off. The gate records no new activity until you turn it back on. Existing history is kept.");
+      ? t("הבקר רושם כל פתיחה, סגירה ופעולה.", "The controller records every opening, closing and action.")
+      : t("ההיסטוריה כבויה. הבקר לא רושם פעולות חדשות עד שתפעילו אותה שוב. ההיסטוריה הקיימת נשמרת.",
+        "History is off. The controller records no new activity until you turn it back on. Existing history is kept.");
   };
   const fail = (error) => {
     if (!alive()) return;
@@ -67,8 +67,8 @@ export async function renderManagerHistorySwitch({ root, connection, language = 
     show();
     try {
       if (!next && !(await confirm(t(
-        "לכבות את ההיסטוריה? השער יפסיק לרשום פתיחות ופעולות חדשות. ההיסטוריה הקיימת תישאר, ואפשר להפעיל אותה שוב בכל עת.",
-        "Turn off history? The gate will stop recording openings and actions. Existing history stays, and you can turn it back on at any time.",
+        "לכבות את ההיסטוריה? הבקר יפסיק לרשום פתיחות ופעולות חדשות. ההיסטוריה הקיימת תישאר, ואפשר להפעיל אותה שוב בכל עת.",
+        "Turn off history? The controller will stop recording openings and actions. Existing history stays, and you can turn it back on at any time.",
       )))) return;
       if (!alive()) return;
       try {

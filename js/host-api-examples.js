@@ -99,7 +99,7 @@ export function renderApiExamples(container, systems = []) {
     ["csharp", "C# · HttpClient"],
   ]);
   const category = selector("System type", [
-    ["gate", hostText("Gate")],
+    ["gate", hostText("System")],
     ["dual-control", hostText("Dual Control")],
     ["ROLLER_SHUTTER", hostText("Roller Shutter")],
     ["group", hostText("Group")],

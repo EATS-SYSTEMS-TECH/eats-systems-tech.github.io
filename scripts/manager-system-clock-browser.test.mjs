@@ -45,7 +45,7 @@ test("the System clock card shows the gate clock and updates it from the compute
       assert.deepEqual(result.sent, [["ADMIN_PING", null], ["ADMIN_PING", 180]]);
       assert.equal(result.after[1], "UTC+03:00");
       assert.match(result.after[0], /03:30:0\d/);
-      assert.equal(result.status, he ? "השעון בבקר עודכן לפי המחשב." : "The gate clock was updated from this computer.");
+      assert.equal(result.status, he ? "השעון בבקר עודכן לפי המחשב." : "The controller clock was updated from this computer.");
     } finally {
       await page.close();
     }

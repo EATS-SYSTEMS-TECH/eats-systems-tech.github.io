@@ -380,7 +380,7 @@ test("Calendar and Bookings: systems as rows, the booking sheet and guest links"
         .getByRole("button", { name: "Create guest link", exact: true })
         .click();
       await sheet(page)
-        .getByText("Open the WIFIGATE app near this gate and add it again.", {
+        .getByText("Open the WIFIGATE app near the controller and add the system again.", {
           exact: true,
         })
         .waitFor();

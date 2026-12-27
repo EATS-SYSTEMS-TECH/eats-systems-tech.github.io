@@ -185,7 +185,7 @@ test("platform Manager admin can browse customer metadata and deliberately disco
           .waitFor();
         await page
           .getByRole("status")
-          .getByText(he ? "שערים משותפים ממשיכים" : "Shared gates remain", {
+          .getByText(he ? "בקרים משותפים ממשיכים" : "Shared controllers remain", {
             exact: false,
           })
           .waitFor();

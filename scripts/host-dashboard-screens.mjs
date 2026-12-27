@@ -989,7 +989,7 @@ function audit({ lang, phone }) {
   // Names and the person's own data; API words, key prefixes and zone ids
   // are allowed only inside the developer areas (not checked above).
   const allowed =
-    /WIFIGATE|Host|Pay|Manager|Dual Control|Roller Shutter|Gate|Group|English|API|WhatsApp|SMS|Google|Apple|Example WIFIGATE[^]*?212|🥂|🍾|[\w.+-]+@[\w.-]+|https?:\/\/\S+|wifigate\.io\S*|\bQR\b|\bCSV\b|\bGMT\b|\bA-\d+|\+\d[\d ]+/g;
+    /WIFIGATE|Host|Pay|Manager|Dual Control|Roller Shutter|System|Group|English|API|WhatsApp|SMS|Google|Apple|Example WIFIGATE[^]*?212|🥂|🍾|[\w.+-]+@[\w.-]+|https?:\/\/\S+|wifigate\.io\S*|\bQR\b|\bCSV\b|\bGMT\b|\bA-\d+|\+\d[\d ]+/g;
   if (lang === "he") {
     const latin = [
       ...new Set(

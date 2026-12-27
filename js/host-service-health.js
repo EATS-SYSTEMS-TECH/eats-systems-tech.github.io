@@ -130,7 +130,7 @@ export function renderServiceHealth({
     node("h2", hostText("Service health")),
     infoTip(
       hostText(
-        "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a gate opens, open it from the WIFIGATE app.",
+        "WIFIGATE checks every hour that guest links and messages go out on time. To be sure a system opens, open it from the WIFIGATE app.",
       ),
     ),
   );

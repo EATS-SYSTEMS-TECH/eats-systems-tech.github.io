@@ -263,7 +263,7 @@ test("operating workspaces remain readable and keyboard accessible in both direc
                 .locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system .manager-system-kind-tag")
                 .evaluateAll((items) => items.map((item) => item.textContent)),
               // A formal tag, in English in Hebrew too.
-              ["Gate", "Dual Control", "Roller Shutter", "Group"],
+              ["System", "Dual Control", "Roller Shutter", "Group"],
               "Pay and Manager label the four objects alike",
             );
           assert.deepEqual(errors, []);

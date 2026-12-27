@@ -114,7 +114,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
           });
         await content
           .getByRole("button", {
-            name: copy("פתיחת שער", "Open gate"),
+            name: copy("פתיחה", "Open now"),
             exact: true,
           })
           .click();
@@ -263,7 +263,7 @@ test("Manager example gate, Dual Control and group use real workspace controls w
         assert.equal(await content.locator(".manager-device-card h3").nth(1).textContent(), "SD Card");
         await open("dual");
         const gatePicker = workspace.getByLabel(
-          copy("בחירת שער", "Choose gate"),
+          copy("בחירת בקר", "Choose controller"),
           { exact: true },
         );
         assert.equal(await gatePicker.locator("option").count(), 2);

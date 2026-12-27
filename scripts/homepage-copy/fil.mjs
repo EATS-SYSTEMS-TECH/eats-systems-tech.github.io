@@ -49,7 +49,7 @@ const copy = {
       },
       {
         title: "Awtomatikong Pagbukas",
-        text: "Hayaang awtomatikong mabuksan ng mga awtorisadong user ang gate pagdating nila, para sa maayos, maginhawa, at hands-free na pagpasok.",
+        text: "Hayaang awtomatikong mabuksan ng mga awtorisadong user ang pasukan pagdating nila, para sa maayos, maginhawa, at hands-free na pagpasok.",
       },
       {
         title: "Hanggang 50 Naka-iskedyul na Event",

@@ -145,7 +145,7 @@ export default {
       q3: "¿El invitado tiene que instalar una aplicación?",
       a3: "Sí, la aplicación WIFIGATE. El invitado abre el enlace que recibió y, al llegar, abre la entrada desde el teléfono.",
       q4: "¿Qué sistemas se pueden gestionar?",
-      a4: "Sistemas Gate, Dual Control y de cortina metálica eléctrica, y también grupos de ellos. La cortina metálica eléctrica solo se acciona desde la aplicación, junto a la cortina.",
+      a4: "Sistemas individuales, Dual Control y cortinas metálicas eléctricas, y también grupos de ellos. La cortina metálica eléctrica solo se acciona desde la aplicación, junto a la cortina.",
       q5: "¿Puedo gestionar varios edificios o clientes?",
       a5: "Sí. Cada zona o cliente puede ser una organización aparte, con sus propios administradores. Tienes 3 organizaciones gratis y cada organización adicional cuesta $1 al mes.",
       q6: "¿Cuántos edificios puede tener una organización?",

@@ -155,7 +155,7 @@ export default {
       "q3": "Moet een gast een app installeren?",
       "a3": "Ja, de WIFIGATE-app. De gast tikt op de ontvangen link en opent bij aankomst de ingang met de telefoon.",
       "q4": "Welke systemen kan ik beheren?",
-      "a4": "Gate-systemen, Dual Control-systemen en elektrische rolluiken, en ook groepen daarvan. Een elektrisch rolluik bedien je alleen via de app, vlak bij het rolluik.",
+      "a4": "Losse systemen, Dual Control-systemen en elektrische rolluiken, en ook groepen daarvan. Een elektrisch rolluik bedien je alleen via de app, vlak bij het rolluik.",
       "q5": "Kan ik meerdere gebouwen of klanten beheren?",
       "a5": "Ja. Elke regio of klant kan een aparte organisatie zijn met eigen beheerders. De eerste 3 organisaties zijn gratis en elke extra organisatie kost $1 per maand.",
       "q6": "Hoeveel gebouwen kan ik in één organisatie onderbrengen?",

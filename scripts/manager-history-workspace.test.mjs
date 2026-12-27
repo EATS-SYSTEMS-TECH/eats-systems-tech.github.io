@@ -18,7 +18,7 @@ test("History uses firmware source/event/result codes and the recorded gate offs
   assert.equal(he.time,'13:58:40');
   assert.equal(he.action,'פתיחה');
   assert.equal(he.state,'done');
-  const labels=['System','WIFIGATE app','Auto Open','Technician button','Gate button','Remote control','Scheduled event','Override','Service','WIFIGATE Manager'];
+  const labels=['System','WIFIGATE app','Auto Open','Technician button','Open button','Remote control','Scheduled event','Override','Service','WIFIGATE Manager'];
   for(let source=0;source<labels.length;source++) assert.equal(managerHistoryRecord(row.map((v,i)=>i===6?source:v)).source,labels[source]);
   assert.equal(managerHistoryRecord(row.map((v,i)=>i===8?1:v),'he').result,'סורב');
 });

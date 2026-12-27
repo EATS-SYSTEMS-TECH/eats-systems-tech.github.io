@@ -155,7 +155,7 @@ export default {
       "q3": "Kailangan bang mag-install ng app ang bisita?",
       "a3": "Oo, ang WIFIGATE app. Bubuksan ng bisita ang link na natanggap niya, at pagdating, bubuksan niya ang pasukan mula sa telepono.",
       "q4": "Anong mga system ang puwedeng pamahalaan?",
-      "a4": "Mga system na Gate, Dual Control at electric roller shutter, pati mga grupo ng mga ito. Mula sa app lang napapagana ang electric roller shutter, habang malapit dito ang gumagamit.",
+      "a4": "Mga indibidwal na system, Dual Control at electric roller shutter, pati mga grupo ng mga ito. Mula sa app lang napapagana ang electric roller shutter, habang malapit dito ang gumagamit.",
       "q5": "Puwede bang mamahala ng ilang gusali o kliyente?",
       "a5": "Oo. Puwedeng maging hiwalay na organisasyon na may sariling mga admin ang bawat lugar o kliyente. Libre ang unang 3 organisasyon, at $1 kada buwan ang bawat karagdagang organisasyon.",
       "q6": "Ilang gusali ang puwede sa isang organisasyon?",

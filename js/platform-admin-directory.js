@@ -845,7 +845,7 @@ export function createPlatformAdminDirectory({
           }
           if (plan?.state !== "no-plan") {
             if (Number.isInteger(estimate?.physicalGates))
-              details.push(t("שערים לחיוב", "Billable physical gates") + " " + estimate.physicalGates);
+              details.push(t("בקרים לחיוב", "Billable controllers") + " " + estimate.physicalGates);
             details.push(exempt ? t("ללא עלות", "Free") : id === "pay" ? t("מחוץ לאומדן", "Excluded from estimate")
               : amount(formatMoney(estimate?.monthlyCents, estimate?.currency, language)));
           }
@@ -965,7 +965,7 @@ export function createPlatformAdminDirectory({
     for (const label of [
       t("מוצר", "Product"),
       t("גישה ותוכנית", "Access and plan"),
-      t("שערים לחיוב", "Billable physical gates"),
+      t("בקרים לחיוב", "Billable controllers"),
       t("אומדן חודשי", "Monthly estimate"),
     ]) {
       const th = element("th", label);
@@ -1019,7 +1019,7 @@ export function createPlatformAdminDirectory({
         "td",
         estimate ? String(estimate.physicalGates) : t("לא זמין", "Unavailable"),
       );
-      quantity.dataset.label = t("שערים לחיוב", "Billable physical gates");
+      quantity.dataset.label = t("בקרים לחיוב", "Billable controllers");
       row.append(quantity);
       const amount = element(
         "td",

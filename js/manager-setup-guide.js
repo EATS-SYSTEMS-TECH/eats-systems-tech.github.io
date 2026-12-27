@@ -61,8 +61,8 @@ export function createManagerSetupGuide(language = "en", { onDone } = {}) {
     [
       t("בחרו את המערכת שתרצו להוסיף", "Choose the system to add"),
       t(
-        "ודאו שהמערכת שמורה באפליקציה ושיש לכם גישת מנהל מקומי פעילה. הפעילו Bluetooth והישארו ליד המערכת. בקבוצה יש לאמת כל שער שנכלל בה.",
-        "Make sure the system is saved in the app and you have active local administrator access. Enable Bluetooth and stay near the system. For a group, each included gate must be verified.",
+        "ודאו שהמערכת שמורה באפליקציה ושיש לכם גישת מנהל מקומי פעילה. הפעילו Bluetooth והישארו ליד הבקר. בקבוצה יש לאמת כל מערכת שנכללת בה.",
+        "Make sure the system is saved in the app and you have active local administrator access. Enable Bluetooth and stay near the controller. For a group, each included system must be verified.",
       ),
     ],
     [

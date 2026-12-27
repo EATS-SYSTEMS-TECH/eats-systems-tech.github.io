@@ -155,7 +155,7 @@ export default {
       "q3": "L’invité doit-il installer une application ?",
       "a3": "Oui, l’application WIFIGATE. L’invité ouvre le lien reçu et, à son arrivée, il ouvre l’entrée depuis son téléphone.",
       "q4": "Quels systèmes peut-on gérer ?",
-      "a4": "Les portails, les doubles commandes et les rideaux métalliques électriques, ainsi que les groupes qui les réunissent. Un rideau métallique électrique se commande uniquement depuis l’application, à proximité du rideau.",
+      "a4": "Les systèmes individuels, les doubles commandes et les rideaux métalliques électriques, ainsi que les groupes qui les réunissent. Un rideau métallique électrique se commande uniquement depuis l’application, à proximité du rideau.",
       "q5": "Peut-on gérer plusieurs immeubles ou clients ?",
       "a5": "Oui. Chaque secteur ou client peut être une organisation distincte, avec ses propres administrateurs. Les 3 premières organisations sont gratuites, et chaque organisation supplémentaire coûte $1 par mois.",
       "q6": "Combien d’immeubles une organisation peut-elle compter ?",

@@ -15,7 +15,7 @@ export default {
     "pricing": {
       "eyebrow": "Ceny",
       "title": "Jednoduché tarify doplnku WIFIGATE Host",
-      "subtitle": "Platíte za každý aktívny systém, mesačne najmenej za jeden systém. Samotné zariadenie WIFIGATE nikdy nepotrebuje predplatné.",
+      "subtitle": "Platíte za každý aktívny systém, mesačne najmenej za jeden systém. Samotná riadiaca jednotka WIFIGATE nikdy nepotrebuje predplatné.",
       "per": "/ systém / mesiac",
       "badge": "Najobľúbenejší",
       "startDesc": "Pre malé firmy, ktoré začínajú automatizovať prístup hostí.",
@@ -48,7 +48,7 @@ export default {
     },
     "steps": {
       "eyebrow": "Ako to funguje",
-      "title": "Od rezervácie po otvorenú bránu, automaticky",
+      "title": "Od rezervácie po otvorený vchod, automaticky",
       "subtitle": "Tri kroky a potom to funguje samo pri každej rezervácii.",
       "s1t": "Príde rezervácia",
       "s1x": "Rezervačný systém pripojíte v [[ovládacom paneli na webe WIFIGATE]]. Váš rezervačný systém oznámi WIFIGATE Host každú potvrdenú rezerváciu. Rezerváciu môžete zadať aj ručne v ovládacom paneli.",
@@ -68,16 +68,16 @@ export default {
       "b3t": "Šifrovaný a súkromný",
       "b3x": "Prístupový odkaz je šifrovaný a určený len pre telefón hosťa, ktorého ste pozvali.",
       "b4t": "Funguje s vašimi vchodmi",
-      "b4x": "Brány, parkovacie brány, závory aj vchodové dvere: akýkoľvek vchod so zariadením WIFIGATE.",
+      "b4x": "Brány, parkovacie brány, závory aj vchodové dvere: akýkoľvek vchod s riadiacou jednotkou WIFIGATE.",
       "b5t": "Zvládne celé budovy",
-      "b5x": "Od jednej brány po celý komplex: jedna rezervácia môže otvoriť skupinu vchodov, napríklad bránu, parkovanie a dvere.",
+      "b5x": "Od jedného vchodu po celý komplex: jedna rezervácia môže otvoriť skupinu vchodov, napríklad bránu, parkovanie a dvere.",
       "b6t": "Prepojí sa s vašimi systémami",
       "b6x": "Váš rezervačný systém, PMS alebo channel manager sa pripojí k WIFIGATE Host cez API a odvtedy to beží samo."
     },
     "secure": {
       "eyebrow": "Bezpečnosť",
       "title": "Prístup, ktorý môžete bezpečne dať aj cudziemu človeku",
-      "subtitle": "Navrhnuté na ochranu nehnuteľnosti za každou bránou.",
+      "subtitle": "Navrhnuté na ochranu nehnuteľnosti za každým vchodom.",
       "i1t": "Šifrovaná komunikácia",
       "i1x": "Pozvánky putujú šifrovaným spojením navrhnutým na ochranu údajov o prístupe počas prenosu.",
       "i2t": "Menej fyzických prostriedkov, viac pohostinnosti",
@@ -97,15 +97,15 @@ export default {
       "q5": "Funguje to aj pre komplex s viacerými vchodmi?",
       "a5": "Áno. Jedna rezervácia môže otvoriť skupinu vchodov, napríklad bránu, parkovanie a dvere, s najviac 20 systémami v skupine.",
       "q6": "Čo treba nainštalovať?",
-      "a6": "Zariadenie WIFIGATE pri každom vchode. Správca brány ho pridá do WIFIGATE Host z aplikácie, priamo pri bráne. Pri vchode nie je potrebná Wi‑Fi.",
+      "a6": "Riadiaca jednotka WIFIGATE pri každom vchode. Správca systému ju pridá do WIFIGATE Host z aplikácie, priamo pri riadiacej jednotke. Pri vchode nie je potrebná Wi‑Fi.",
       "q7": "Potrebuje systém WIFIGATE pripojenie na internet?",
-      "a7": "Nie. Pre WIFIGATE Host nepotrebuje systém WIFIGATE pripojenie na internet ani na Wi‑Fi. Vchod sa otvára cez Bluetooth medzi telefónom hosťa a zariadením WIFIGATE, bez závislosti od cloudu v okamihu vstupu. Telefón hosťa potrebuje internet len na prijatie odkazu a prihlásenie do aplikácie.",
+      "a7": "Nie. Pre WIFIGATE Host nepotrebuje systém WIFIGATE pripojenie na internet ani na Wi‑Fi. Vchod sa otvára cez Bluetooth medzi telefónom hosťa a riadiacou jednotkou WIFIGATE, bez závislosti od cloudu v okamihu vstupu. Telefón hosťa potrebuje internet len na prijatie odkazu a prihlásenie do aplikácie.",
       "q8": "Ako sa počíta cena a je nejaké minimum?",
       "a8": "Podľa počtu aktívnych systémov, po pásmach: $6 za systém do 14 systémov, $5 za systémy 15–49 a $4 od 50. systému. Minimum na účet je $6 mesačne, aj bez pripojeného systému. Systém aktívny len časť mesiaca sa účtuje podľa dní."
     },
     "shop": {
-      "title": "Všetko sa začína zariadením WIFIGATE",
-      "text": "Prístup pre hostí zabezpečuje zariadenie WIFIGATE nainštalované pri bráne, dverách alebo vjazde na parkovisko. V e-shope si vyberte správne zariadenie pre svoje vchody.",
+      "title": "Všetko sa začína riadiacou jednotkou WIFIGATE",
+      "text": "Prístup pre hostí zabezpečuje riadiaca jednotka WIFIGATE nainštalovaná pri bráne, dverách alebo vjazde na parkovisko. V e-shope si vyberte správnu riadiacu jednotku pre svoje vchody.",
       "button": "Prejsť do e-shopu"
     },
     "cta": {

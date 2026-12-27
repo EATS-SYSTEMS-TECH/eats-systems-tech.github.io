@@ -138,7 +138,7 @@ export function openTryIt(
 
   const note = node("p", undefined, { class: "try-it__note" });
   note.append(
-    node("span", hostText("Example: nothing is sent and no gate opens.")),
+    node("span", hostText("Example: nothing is sent and nothing opens.")),
     infoTip(
       hostText(
         "With a real system, your booking system or website does this for you.",

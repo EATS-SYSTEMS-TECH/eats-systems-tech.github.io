@@ -155,7 +155,7 @@ export default {
       "q3": "Behöver gästen installera en app?",
       "a3": "Ja, WIFIGATE-appen. Gästen trycker på länken i inbjudan och öppnar sedan ingången med mobilen på plats.",
       "q4": "Vilka system går att hantera?",
-      "a4": "Gate, Dual Control och elektriska rulljalusier, och även grupper av sådana system. En elektrisk rulljalusi styrs bara från appen, på plats vid jalusin.",
+      "a4": "Enskilda system, Dual Control och elektriska rulljalusier, och även grupper av sådana system. En elektrisk rulljalusi styrs bara från appen, på plats vid jalusin.",
       "q5": "Går det att hantera flera byggnader eller kunder?",
       "a5": "Ja. Varje område eller kund kan vara en egen organisation med egna administratörer. De 3 första organisationerna är gratis, och varje extra organisation kostar $1 per månad.",
       "q6": "Hur många byggnader kan en organisation ha?",

@@ -155,7 +155,7 @@ export default {
       "q3": "Muss der Gast eine App installieren?",
       "a3": "Ja, die WIFIGATE-App. Der Gast öffnet den Link, den er erhalten hat, und bei der Ankunft öffnet er den Eingang mit dem Smartphone.",
       "q4": "Welche Systeme kann ich verwalten?",
-      "a4": "Systeme vom Typ Gate und Dual Control sowie elektrische Rolltore, auch in Gruppen. Ein elektrisches Rolltor lässt sich nur per App und nur in der Nähe des Rolltors bedienen.",
+      "a4": "Einzelne Systeme, Dual Control und elektrische Rolltore, auch in Gruppen. Ein elektrisches Rolltor lässt sich nur per App und nur in der Nähe des Rolltors bedienen.",
       "q5": "Kann ich mehrere Gebäude oder Kunden verwalten?",
       "a5": "Ja. Jedes Gebiet und jeder Kunde kann eine eigene Organisation mit eigenen Administratoren sein. Die ersten 3 Organisationen sind kostenlos, jede weitere kostet $1 pro Monat.",
       "q6": "Wie viele Gebäude kann eine Organisation umfassen?",

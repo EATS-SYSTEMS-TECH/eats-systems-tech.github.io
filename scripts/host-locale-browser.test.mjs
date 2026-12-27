@@ -64,7 +64,7 @@ const fixture = (language) => ({
   ],
   systems: {
     "fixture-org": [system("s1", "Bookings"), system("s2", "Room 212 🥂")],
-    "fixture-org-2": [system("t1", "Gate")],
+    "fixture-org-2": [system("t1", "System")],
   },
   reservations: {
     "fixture-org": [

@@ -155,7 +155,7 @@ export default {
       "q3": "L’ospite deve installare un’app?",
       "a3": "Sì, l’app WIFIGATE. L’ospite apre il link ricevuto e, quando arriva, apre l’ingresso dal telefono.",
       "q4": "Quali sistemi posso gestire?",
-      "a4": "I sistemi Gate, Dual Control e serranda elettrica, e anche i gruppi che li contengono. La serranda elettrica si aziona solo dall’app, stando vicino alla serranda.",
+      "a4": "I sistemi singoli, i Dual Control e le serrande elettriche, e anche i gruppi che li contengono. La serranda elettrica si aziona solo dall’app, stando vicino alla serranda.",
       "q5": "Posso gestire più edifici o clienti?",
       "a5": "Sì. Ogni zona o cliente può essere un’organizzazione separata con i propri amministratori. Le prime 3 organizzazioni sono gratuite e ogni organizzazione aggiuntiva costa $1 al mese.",
       "q6": "Quanti edifici può contenere un’organizzazione?",

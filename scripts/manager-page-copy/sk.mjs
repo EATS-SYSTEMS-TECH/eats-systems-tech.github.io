@@ -155,7 +155,7 @@ export default {
       "q3": "Musí si hosť nainštalovať aplikáciu?",
       "a3": "Áno, aplikáciu WIFIGATE. Hosť otvorí odkaz, ktorý dostal, a po príchode otvorí vstup telefónom.",
       "q4": "Aké systémy sa dajú spravovať?",
-      "a4": "Systémy Gate, Dual Control a elektrické rolety, ako aj ich skupiny. Elektrická roleta sa ovláda iba z aplikácie, priamo pri rolete.",
+      "a4": "Samostatné systémy, Dual Control a elektrické rolety, ako aj ich skupiny. Elektrická roleta sa ovláda iba z aplikácie, priamo pri rolete.",
       "q5": "Dá sa spravovať viac budov alebo klientov?",
       "a5": "Áno. Každá oblasť alebo klient môže byť samostatnou organizáciou s vlastnými správcami. 3 organizácie sú zadarmo a každá ďalšia stojí $1 mesačne.",
       "q6": "Koľko budov môže mať jedna organizácia?",

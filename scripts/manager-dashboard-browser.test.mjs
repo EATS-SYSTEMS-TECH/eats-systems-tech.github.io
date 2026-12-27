@@ -308,7 +308,7 @@ test("Manager workspace supports English/Hebrew desktop/mobile, organizations an
 
         await page
           .getByRole("button", {
-            name: he ? "פתיחת שער" : "Open gate",
+            name: he ? "פתיחה" : "Open now",
             exact: true,
           })
           .waitFor();
@@ -320,7 +320,7 @@ test("Manager workspace supports English/Hebrew desktop/mobile, organizations an
         );
         await page
           .getByRole("button", {
-            name: he ? "פתיחת שער" : "Open gate",
+            name: he ? "פתיחה" : "Open now",
             exact: true,
           })
           .click();
@@ -336,7 +336,7 @@ test("Manager workspace supports English/Hebrew desktop/mobile, organizations an
         );
         await page
           .getByRole("button", {
-            name: he ? "פתיחת שער" : "Open gate",
+            name: he ? "פתיחה" : "Open now",
             exact: true,
           })
           .click();

@@ -42,7 +42,7 @@ export function managerConnectionError(error, language = "en", fallback = false)
     INVALID_CONNECTION_TIMING: [t("לא ניתן לאמת את חלון החיבור", "The connection window could not be verified"), t("פרטי חלון החיבור אינם תואמים לגרסה הנתמכת. הבקשה נעצרה.", "The connection window does not match a supported version. The request was stopped."), [t("רעננו את האתר ונסו שוב. אם הבעיה נמשכת, פנו לתמיכה עם קוד השגיאה.", "Refresh the website and try again. If this continues, contact support with the error code.")]],
     CREDENTIAL_REVOKED: [
       t("צריך לחדש את קישור Manager", "Renew the Manager link"),
-      t("השער דחה את הרשאת Manager שהוצגה בחיבור הזה. ייתכן שאישור זמני פג, שהקישור זקוק לחידוש או שהרשאת המנהל המקומי השתנתה.", "The gate rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed."),
+      t("הבקר דחה את הרשאת Manager שהוצגה בחיבור הזה. ייתכן שאישור זמני פג, שהקישור זקוק לחידוש או שהרשאת המנהל המקומי השתנתה.", "The controller rejected the Manager authorization presented for this connection. A temporary approval may have expired, the link may need renewal, or local administrator access may have changed."),
       [t("נסו תחילה חיבור נוסף כדי לקבל אישור חיבור חדש. אם השגיאה חוזרת, המשיכו לחידוש מאומת באפליקציה לפי הצעדים הבאים.", "First try connecting again to obtain fresh connection approval. If the error repeats, continue with authenticated renewal in the app using the steps below."), ...localSync],
     ],
     CREDENTIAL_UNKNOWN: [
@@ -109,7 +109,7 @@ export function managerConnectionError(error, language = "en", fallback = false)
   return entry ? { title: entry[0], message: entry[1], steps: [...entry[2]], code }
     : {
       title: t("החיבור לא הושלם", "Connection did not complete"),
-      message: t("לא ניתן להשלים את החיבור למערכת כרגע. החיבור המאובטח לשער נקטע לפני שסביבת הניהול הספיקה להיטען, בדרך כלל בגלל תקשורת לא יציבה לאינטרנט או לשער.", "The system connection could not be completed right now. The secure connection to the gate stopped before the workspace finished loading, usually because the internet or gate connection is unstable."),
+      message: t("לא ניתן להשלים את החיבור למערכת כרגע. החיבור המאובטח לבקר נקטע לפני שסביבת הניהול הספיקה להיטען, בדרך כלל בגלל תקשורת לא יציבה לאינטרנט או לבקר.", "The system connection could not be completed right now. The secure connection to the controller stopped before the workspace finished loading, usually because the internet or controller connection is unstable."),
       steps: [t("בדקו את החיבור לאינטרנט ונסו להתחבר שוב.", "Check your internet connection and try connecting again."), t("אם הבעיה נמשכת, פנו למנהל הפלטפורמה וציינו את מזהה המערכת והזמן שבו ניסיתם להתחבר.", "If this continues, contact your platform administrator with the system ID and the time of the attempt.")],
       // Unrecognized values can contain internal messages or credentials.
       // Support can correlate the system ID and time without displaying them.

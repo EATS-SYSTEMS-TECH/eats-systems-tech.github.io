@@ -155,7 +155,7 @@ export default {
       "q3": "O convidado precisa de instalar uma aplicação?",
       "a3": "Sim, a aplicação WIFIGATE. O convidado abre o link que recebeu e, ao chegar, abre a entrada com o telemóvel.",
       "q4": "Que sistemas posso gerir?",
-      "a4": "Sistemas Gate, Dual Control e portas de enrolar elétricas, bem como grupos destes sistemas. A porta de enrolar elétrica só pode ser acionada a partir da aplicação, junto à própria porta.",
+      "a4": "Sistemas individuais, Dual Control e portas de enrolar elétricas, bem como grupos destes sistemas. A porta de enrolar elétrica só pode ser acionada a partir da aplicação, junto à própria porta.",
       "q5": "Posso gerir vários edifícios ou clientes?",
       "a5": "Sim. Cada zona ou cliente pode ser uma organização separada, com os seus próprios administradores. As 3 primeiras organizações são gratuitas e cada organização adicional custa $1 por mês.",
       "q6": "Quantos edifícios pode ter uma organização?",

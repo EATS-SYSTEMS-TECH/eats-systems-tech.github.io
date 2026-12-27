@@ -42,11 +42,11 @@ export function managerGuestMessage({ language, gateName, guestName, notBefore, 
   const format = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, { dateStyle: "short", timeStyle: "short" });
   return [
     t("WIFIGATE · גישת אורח", "WIFIGATE · Guest access"),
-    `${t("שער", "Gate")}: ${gateName}`,
+    `${t("שם", "Name")}: ${gateName}`,
     `${t("אורח", "Guest")}: ${guestName}`,
     `${t("מ־", "From")}: ${format.format(notBefore * 1000)}`,
     `${t("עד", "Until")}: ${format.format(notAfter * 1000)}`,
-    t("לחצו לפתיחת השער באפליקציית WIFIGATE:", "Tap to open the gate in the WIFIGATE app:"),
+    t("הקישו כדי לפתוח באפליקציית WIFIGATE:", "Tap to open in the WIFIGATE app:"),
     url,
   ].join("\n");
 }
@@ -64,8 +64,8 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   const header = createManagerSectionHeading({
     title: t("הזמנת אורח", "Invite a guest"),
     description: t(
-      "קישור אישי שפותח את השער באפליקציית WIFIGATE רק בטווח הזמן שתבחרו. השער חותם עליו בשם מנהל המערכת.",
-      "A personal link that opens the gate in the WIFIGATE app only within the time you choose. The gate signs it as the system administrator.",
+      "קישור אישי לפתיחה באפליקציית WIFIGATE רק בטווח הזמן שתבחרו. הבקר חותם עליו בשם מנהל המערכת.",
+      "A personal link for opening in the WIFIGATE app only within the time you choose. The controller signs it as the system administrator.",
     ),
     icon: "account", level: "h4", className: "manager-people-header",
   });
@@ -78,8 +78,8 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
   header.append(tools);
   section.append(header);
   if (!supported) section.append(el("p", t(
-    "הזמנת אורח מ־Manager דורשת קושחה W.11.26.3 ומעלה בשער.",
-    "Inviting a guest from Manager requires firmware W.11.26.3 or later on the gate.",
+    "הזמנת אורח מ־Manager דורשת קושחה W.11.26.3 ומעלה בבקר.",
+    "Inviting a guest from Manager requires firmware W.11.26.3 or later on the controller.",
   ), "manager-note"));
 
   const dialog = el("dialog", undefined, "manager-people-dialog manager-guest-dialog");
@@ -230,7 +230,7 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
     }
     say("");
     submit.disabled = cancel.disabled = true;
-    submit.textContent = t("השער חותם…", "The gate is signing…");
+    submit.textContent = t("הבקר חותם…", "The controller is signing…");
     try {
       const issued = await issue(checked);
       message = managerGuestMessage({ language, gateName, guestName: issued.name, notBefore: issued.notBefore, notAfter: issued.notAfter, url: issued.url });
@@ -243,8 +243,8 @@ export function renderManagerGuestInvite(content, { language, gateName, supporte
       range.dir = "ltr";
       summary.replaceChildren(el("strong", issued.name), range);
       signedBy.textContent = issued.issuerName
-        ? t("נחתם בשער בשם {issuer}. שום פרט של האורח לא נשמר בשער.", "Signed on the gate as {issuer}. Nothing about the guest is stored on the gate.").replace("{issuer}", () => issued.issuerName)
-        : t("נחתם בשער. שום פרט של האורח לא נשמר בשער.", "Signed on the gate. Nothing about the guest is stored on the gate.");
+        ? t("נחתם בבקר בשם {issuer}. שום פרט של האורח לא נשמר בבקר.", "Signed on the controller as {issuer}. Nothing about the guest is stored on the controller.").replace("{issuer}", () => issued.issuerName)
+        : t("נחתם בבקר. שום פרט של האורח לא נשמר בבקר.", "Signed on the controller. Nothing about the guest is stored on the controller.");
       const subject = `${t("גישת אורח", "Guest access")} · ${gateName}`;
       mail.dataset.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
       copied.textContent = "";

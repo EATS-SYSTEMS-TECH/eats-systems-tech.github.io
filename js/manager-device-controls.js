@@ -15,7 +15,7 @@ const definitions = {
   override: {
     feature: "GATE_OVERRIDE",
     read: "ADMIN_GET_GATE_OVERRIDE",
-    title: ["עקיפת מצב השער", "Gate override"],
+    title: ["עקיפה ידנית", "Manual override"],
   },
   sensor: {
     feature: "SENSORS",
@@ -71,7 +71,7 @@ export async function renderManagerDeviceControls({
     panel.append(step);
   };
   const sectionTitle = {
-    override: t("מצב השער", "Gate mode"),
+    override: t("מצב הפעולה", "Operating mode"),
     sensor: t("פעולת החיישן", "Sensor operation"),
     firmware: t("גרסאות הבקר", "Controller versions"),
     reset: t("מה יימחק באיפוס?", "What will be erased?"),
@@ -169,12 +169,12 @@ export async function renderManagerDeviceControls({
       )),
     );
     button(
-      t("שמירת מצב השער", "Save gate mode"),
+      t("שמירת המצב", "Save mode"),
       () =>
         save(
           "ADMIN_SET_GATE_OVERRIDE",
           { mode: select.value },
-          t("לשנות את המצב הקבוע של השער?", "Change the gate override?"),
+          t("לשנות את מצב הפעולה?", "Change the operating mode?"),
         ),
       true,
     );

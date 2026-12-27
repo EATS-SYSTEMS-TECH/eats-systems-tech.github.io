@@ -25,8 +25,8 @@ test("Manager confirmations support keyboard, backdrop cancellation, navigation 
         void window.dialogs
           .confirm(
             language === "he"
-              ? "לשנות את הגדרות השער?"
-              : "Change gate settings?",
+              ? "לשנות את הגדרות הבקר?"
+              : "Change controller settings?",
           )
           .then((value) => {
             window.result = value;

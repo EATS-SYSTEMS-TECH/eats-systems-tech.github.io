@@ -19,7 +19,7 @@ test("Manager dictionaries have identical keys and preserve interpolation fields
       assert.ok(catalog[key]?.trim(), locale + " " + key);
       assert.deepEqual(fields(catalog[key]), fields(key), locale + " " + key);
     }
-    for (const key of ["Overview & open", "Choose CSV file", "Weekly planner", "System management", "Open gate", "Gate override", "System settings", "Factory reset", "Add user", "Organization people"]) {
+    for (const key of ["Overview & open", "Choose CSV file", "Weekly planner", "System management", "Open", "Manual override", "System settings", "Factory reset", "Add user", "Organization people"]) {
       assert.ok(catalog[key], locale + " " + key);
     }
   }

@@ -2,7 +2,7 @@
   "en": {
     "no-sim-no-router": [
       ["How does my phone connect to the controller without internet?","When you're near the entrance, your phone connects directly to the controller over Bluetooth. The connection doesn't go through a server, cellular network, or router."],
-      ["Do my guests need internet to get in?","Only to receive the invitation link and sign in to the app. At the gate, their phone connects directly to the controller and opens the entrance without internet."],
+      ["Do my guests need internet to get in?","Only to receive the invitation link and sign in to the app. At the entrance, their phone connects directly to the controller, and they get in without internet."],
       ["So when do I need Wi-Fi?","Only on the WIFIGATE Manager plan, which lets you open the entrance remotely and manage users and history from any browser. On this plan, the controller connects to a 2.4GHz Wi-Fi network. Even then, opening from your phone near the entrance works without internet."],
       ["Is there a monthly connectivity bill?","No. There's no SIM card or data plan at the entrance, so there's no monthly connectivity bill.","* Except WIFIGATE For Business plans, if they need a data connection."]
     ],
@@ -12,8 +12,8 @@
       ["What happens when the Wi-Fi network goes down?","Opening from your phone near the entrance keeps working, because it doesn't go through the network. On the WIFIGATE Manager plan, if you've saved more than one network, the controller switches to the next one on its own."]
     ],
     "quick-guest-invite": [
-      ["How do I send an invitation?","In the app, swipe the gate to the right to open Quick Access. The invitation is sent as a link, for example on WhatsApp, and reaches your guest within seconds."],
-      ["Does my guest need to install the app?","Yes. To keep access secure and communication protected and encrypted, guests install WIFIGATE and sign in with a Google or Apple account and their phone number. When they get to the gate, they open the entrance from their phone."],
+      ["How do I send an invitation?","In the app, swipe the system to the right to open Quick Access. The invitation is sent as a link, for example on WhatsApp, and reaches your guest within seconds."],
+      ["Does my guest need to install the app?","Yes. To keep access secure and communication protected and encrypted, guests install WIFIGATE and sign in with a Google or Apple account and their phone number. When they arrive, they open the entrance from their phone."],
       ["How long is an invitation valid?","For a regular invitation, you choose when it starts and when it ends. A quick invitation, for example for a courier, starts immediately and is valid for 15 minutes to 24 hours."],
       ["Who can send invitations?","Admins, and users the admin has allowed to invite guests."],
       ["Can I revoke invitations?","Yes. Any user can revoke all the invitations they've sent at once, and the admin can revoke any user's invitations."]
@@ -60,7 +60,7 @@
   "es": {
     "no-sim-no-router": [
       ["¿Cómo se conecta mi teléfono al controlador sin internet?","Cuando estás cerca de la entrada, tu teléfono se conecta directamente al controlador por Bluetooth. La conexión no pasa por un servidor, una red móvil ni un router."],
-      ["¿Mis invitados necesitan internet para entrar?","Solo para recibir el enlace de invitación e iniciar sesión en la aplicación. La entrada la abren junto al portón, en conexión directa con el controlador y sin internet."],
+      ["¿Mis invitados necesitan internet para entrar?","Solo para recibir el enlace de invitación e iniciar sesión en la aplicación. La entrada la abren allí mismo, en conexión directa con el controlador y sin internet."],
       ["Entonces, ¿cuándo hace falta WiFi?","Solo con el plan WIFIGATE Manager, que permite abrir a distancia, gestionar usuarios y ver el historial desde cualquier navegador. Con este plan, el controlador se conecta a una red WiFi de 2.4 GHz. Aun así, la apertura con el teléfono junto a la entrada funciona sin internet."],
       ["¿Hay una factura mensual por la conexión?","No. En la entrada no hay tarjeta SIM ni plan de datos, así que no hay ninguna factura mensual por la conexión.","* Excepto los planes de WIFIGATE For Business, si necesitan conexión de datos."]
     ],
@@ -70,8 +70,8 @@
       ["¿Qué pasa si se cae la red WiFi?","Puedes seguir abriendo con el teléfono junto a la entrada, porque esa apertura no pasa por la red. Con el plan WIFIGATE Manager, si guardaste más de una red, el controlador pasa automáticamente a la siguiente."]
     ],
     "quick-guest-invite": [
-      ["¿Cómo envío una invitación?","En la aplicación, desliza el portón hacia la derecha para abrir Quick Access. La invitación se envía como enlace, por ejemplo por WhatsApp, y le llega al invitado en segundos."],
-      ["¿El invitado tiene que instalar la aplicación?","Sí. Para mantener la seguridad y una comunicación protegida y cifrada, el invitado instala WIFIGATE e inicia sesión con su cuenta de Google o Apple y su número de teléfono. Al llegar al portón, abre la entrada desde el teléfono."],
+      ["¿Cómo envío una invitación?","En la aplicación, desliza el sistema hacia la derecha para abrir Quick Access. La invitación se envía como enlace, por ejemplo por WhatsApp, y le llega al invitado en segundos."],
+      ["¿El invitado tiene que instalar la aplicación?","Sí. Para mantener la seguridad y una comunicación protegida y cifrada, el invitado instala WIFIGATE e inicia sesión con su cuenta de Google o Apple y su número de teléfono. Al llegar, abre la entrada desde el teléfono."],
       ["¿Por cuánto tiempo es válida la invitación?","En una invitación normal, eliges cuándo empieza y cuándo termina. Una invitación rápida, por ejemplo para un repartidor, empieza de inmediato y es válida entre 15 minutos y 24 horas."],
       ["¿Quién puede enviar invitaciones?","Los administradores y los usuarios a los que el administrador les haya dado permiso para invitar."],
       ["¿Se pueden anular las invitaciones?","Sí. Cualquier usuario puede anular de una vez todas las invitaciones que envió, y el administrador puede anular las de cualquier usuario."]
@@ -118,7 +118,7 @@
   "fr": {
     "no-sim-no-router": [
       ["Comment mon téléphone se connecte-t-il au contrôleur sans internet ?","Près de l’entrée, votre téléphone se connecte directement au contrôleur en Bluetooth. La connexion ne passe ni par un serveur, ni par le réseau mobile, ni par un routeur."],
-      ["Mes invités ont-ils besoin d’internet pour entrer ?","Seulement pour recevoir le lien d’invitation et se connecter à l’application. L’entrée elle-même, ils l’ouvrent sur place, près du portail : leur téléphone communique directement avec le contrôleur, sans internet."],
+      ["Mes invités ont-ils besoin d’internet pour entrer ?","Seulement pour recevoir le lien d’invitation et se connecter à l’application. L’entrée elle-même, ils l’ouvrent sur place : leur téléphone communique directement avec le contrôleur, sans internet."],
       ["Quand le Wi-Fi est-il malgré tout nécessaire ?","Uniquement avec l’offre WIFIGATE Manager, qui permet d’ouvrir à distance et de gérer les utilisateurs et l’historique depuis n’importe quel navigateur. Avec cette offre, le contrôleur se connecte à un réseau Wi-Fi 2,4 GHz. Même dans ce cas, l’ouverture depuis le téléphone, près de l’entrée, fonctionne sans internet."],
       ["Y a-t-il une facture mensuelle pour la connexion ?","Non. Il n’y a ni carte SIM ni forfait internet à l’entrée, donc aucune facture mensuelle pour la connexion.","* Sauf avec les offres WIFIGATE For Business, si elles nécessitent une connexion."]
     ],
@@ -128,8 +128,8 @@
       ["Que se passe-t-il si le réseau Wi-Fi tombe en panne ?","L’ouverture depuis le téléphone, près de l’entrée, continue de fonctionner, car elle ne passe pas par le réseau. Avec l’offre WIFIGATE Manager, si vous avez enregistré plusieurs réseaux, le contrôleur passe tout seul au suivant."]
     ],
     "quick-guest-invite": [
-      ["Comment envoyer une invitation ?","Dans l’application, faites glisser le portail vers la droite pour ouvrir Quick Access. L’invitation part sous forme de lien, par exemple sur WhatsApp, et votre invité la reçoit en quelques secondes."],
-      ["Mon invité doit-il installer l’application ?","Oui. Pour garantir la sécurité et des échanges protégés et chiffrés, l’invité installe WIFIGATE et se connecte avec un compte Google ou Apple et son numéro de téléphone. Une fois devant le portail, il ouvre l’entrée depuis son téléphone."],
+      ["Comment envoyer une invitation ?","Dans l’application, faites glisser le système vers la droite pour ouvrir Quick Access. L’invitation part sous forme de lien, par exemple sur WhatsApp, et votre invité la reçoit en quelques secondes."],
+      ["Mon invité doit-il installer l’application ?","Oui. Pour garantir la sécurité et des échanges protégés et chiffrés, l’invité installe WIFIGATE et se connecte avec un compte Google ou Apple et son numéro de téléphone. Une fois sur place, il ouvre l’entrée depuis son téléphone."],
       ["Combien de temps une invitation est-elle valable ?","Pour une invitation classique, vous choisissez quand elle commence et quand elle prend fin. Une invitation rapide, pour un livreur par exemple, commence immédiatement et reste valable de 15 minutes à 24 heures."],
       ["Qui peut envoyer des invitations ?","Les administrateurs, et les utilisateurs que l’administrateur a autorisés à inviter d’autres personnes."],
       ["Peut-on annuler des invitations ?","Oui. Chaque utilisateur peut annuler en une fois toutes les invitations qu’il a envoyées, et l’administrateur peut annuler celles de n’importe quel utilisateur."]
@@ -176,7 +176,7 @@
   "de": {
     "no-sim-no-router": [
       ["Wie verbindet sich mein Smartphone ohne Internet mit dem Controller?","In der Nähe des Eingangs verbindet sich Ihr Smartphone per Bluetooth direkt mit dem Controller. Die Verbindung läuft weder über einen Server noch über das Mobilfunknetz oder einen Router."],
-      ["Brauchen meine Gäste Internet, um hereinzukommen?","Nur um den Einladungslink zu erhalten und sich in der App anzumelden. Den Eingang selbst öffnen sie vor Ort am Tor, direkt über den Controller und ohne Internet."],
+      ["Brauchen meine Gäste Internet, um hereinzukommen?","Nur um den Einladungslink zu erhalten und sich in der App anzumelden. Den Eingang selbst öffnen sie vor Ort, direkt über den Controller und ohne Internet."],
       ["Wann brauche ich trotzdem WiFi?","Nur im Tarif WIFIGATE Manager. Damit öffnen Sie Eingänge aus der Ferne und verwalten Nutzer und Zutrittshistorie in jedem Browser. In diesem Tarif verbindet sich der Controller mit einem WiFi-Netzwerk im 2,4-GHz-Band. Auch dann funktioniert das Öffnen per Smartphone in der Nähe des Eingangs ohne Internet."],
       ["Fallen monatliche Kosten für die Verbindung an?","Nein. Am Eingang gibt es weder eine SIM-Karte noch einen Datentarif. Deshalb fallen für die Verbindung keine monatlichen Kosten an.","* Ausgenommen sind Tarife von WIFIGATE For Business, sofern sie eine Datenverbindung benötigen."]
     ],
@@ -186,8 +186,8 @@
       ["Was passiert, wenn das WiFi-Netzwerk ausfällt?","Das Öffnen per Smartphone in der Nähe des Eingangs funktioniert weiter, denn es läuft nicht über das Netzwerk. Wenn Sie im Tarif WIFIGATE Manager mehr als ein Netzwerk gespeichert haben, wechselt der Controller von selbst zum nächsten."]
     ],
     "quick-guest-invite": [
-      ["Wie verschicke ich eine Einladung?","Wischen Sie das Tor in der App nach rechts zu Quick Access. Die Einladung wird als Link verschickt, zum Beispiel per WhatsApp, und ist in wenigen Sekunden bei Ihrem Gast."],
-      ["Muss mein Gast die App installieren?","Ja. Damit der Zutritt sicher bleibt und die Kommunikation geschützt und verschlüsselt ist, installiert der Gast WIFIGATE und meldet sich mit einem Google- oder Apple-Konto und seiner Telefonnummer an. Am Tor öffnet er den Eingang dann mit dem Smartphone."],
+      ["Wie verschicke ich eine Einladung?","Wischen Sie das System in der App nach rechts zu Quick Access. Die Einladung wird als Link verschickt, zum Beispiel per WhatsApp, und ist in wenigen Sekunden bei Ihrem Gast."],
+      ["Muss mein Gast die App installieren?","Ja. Damit der Zutritt sicher bleibt und die Kommunikation geschützt und verschlüsselt ist, installiert der Gast WIFIGATE und meldet sich mit einem Google- oder Apple-Konto und seiner Telefonnummer an. Vor Ort öffnet er den Eingang dann mit dem Smartphone."],
       ["Wie lange ist eine Einladung gültig?","Bei einer normalen Einladung legen Sie fest, wann sie beginnt und wann sie endet. Eine Schnelleinladung, zum Beispiel für einen Kurier, beginnt sofort und ist 15 Minuten bis 24 Stunden gültig."],
       ["Wer kann Einladungen verschicken?","Administratoren sowie Nutzer, denen der Administrator das Einladen von Gästen erlaubt hat."],
       ["Kann ich Einladungen widerrufen?","Ja. Jeder Nutzer kann alle Einladungen, die er verschickt hat, auf einmal widerrufen. Der Administrator kann die Einladungen jedes Nutzers widerrufen."]
@@ -234,7 +234,7 @@
   "he": {
     "no-sim-no-router": [
       ["איך הטלפון מתחבר לבקר בלי אינטרנט?","הטלפון מתחבר לבקר ישירות ב-Bluetooth כשנמצאים ליד הכניסה. החיבור לא עובר דרך שרת, רשת סלולרית או נתב."],
-      ["האורחים שלי צריכים אינטרנט כדי להיכנס?","רק כדי לקבל את קישור ההזמנה ולהיכנס לאפליקציה. את הכניסה עצמה הם פותחים ליד השער, ישירות מול הבקר, בלי אינטרנט."],
+      ["האורחים שלי צריכים אינטרנט כדי להיכנס?","רק כדי לקבל את קישור ההזמנה ולהיכנס לאפליקציה. את הכניסה עצמה הם פותחים במקום, ישירות מול הבקר, בלי אינטרנט."],
       ["מתי בכל זאת צריך WiFi?","רק במסלול WIFIGATE Manager, שמאפשר פתיחה מרחוק, ניהול משתמשים והיסטוריה מכל דפדפן. במסלול הזה הבקר מתחבר לרשת WiFi בתדר 2.4GHz. גם אז, פתיחה מהטלפון ליד הכניסה עובדת בלי אינטרנט."],
       ["יש חשבון חודשי על תקשורת?","לא. בכניסה אין כרטיס SIM ואין חבילת גלישה, ולכן אין חשבון חודשי על תקשורת.","* למעט מסלולי WIFIGATE For Business אם נדרשת בהם תקשורת."]
     ],
@@ -244,8 +244,8 @@
       ["מה קורה כשרשת ה-WiFi נופלת?","פתיחה מהטלפון ליד הכניסה ממשיכה לעבוד, כי היא לא עוברת דרך הרשת. במסלול WIFIGATE Manager, אם שמרתם יותר מרשת אחת, הבקר עובר לבד לרשת הבאה."]
     ],
     "quick-guest-invite": [
-      ["איך שולחים הזמנה?","באפליקציה מחליקים את השער ימינה, ל-Quick Access. ההזמנה נשלחת כקישור, למשל בוואטסאפ, ומגיעה לאורח תוך שניות."],
-      ["האורח צריך להתקין את האפליקציה?","כן. כדי לשמור על אבטחה ועל תקשורת מוגנת ומוצפנת, האורח מתקין את WIFIGATE ומתחבר עם חשבון Google או Apple ומספר הטלפון שלו. כשמגיעים לשער, פותחים את הכניסה מהטלפון."],
+      ["איך שולחים הזמנה?","באפליקציה מחליקים את המערכת ימינה, ל-Quick Access. ההזמנה נשלחת כקישור, למשל בוואטסאפ, ומגיעה לאורח תוך שניות."],
+      ["האורח צריך להתקין את האפליקציה?","כן. כדי לשמור על אבטחה ועל תקשורת מוגנת ומוצפנת, האורח מתקין את WIFIGATE ומתחבר עם חשבון Google או Apple ומספר הטלפון שלו. כשמגיעים, פותחים את הכניסה מהטלפון."],
       ["לכמה זמן ההזמנה תקפה?","בהזמנה רגילה בוחרים מתי היא מתחילה ומתי היא מסתיימת. הזמנה מהירה, למשל לשליח, מתחילה מיד ותקפה בין 15 דקות ל-24 שעות."],
       ["מי יכול לשלוח הזמנות?","המנהלים, ומשתמשים שהמנהל אישר להם להזמין אורחים."],
       ["אפשר לבטל הזמנות?","כן. כל משתמש יכול לבטל בבת אחת את כל ההזמנות ששלח, והמנהל יכול לבטל את ההזמנות של כל משתמש."]
@@ -292,7 +292,7 @@
   "nl": {
     "no-sim-no-router": [
       ["Hoe maakt mijn telefoon zonder internet verbinding met de controller?","Als je bij de ingang bent, maakt je telefoon via Bluetooth rechtstreeks verbinding met de controller. De verbinding loopt niet via een server, mobiel netwerk of router."],
-      ["Hebben mijn gasten internet nodig om binnen te komen?","Alleen om de uitnodigingslink te ontvangen en in te loggen in de app. De ingang zelf openen ze bij de poort, rechtstreeks via de controller en zonder internet."],
+      ["Hebben mijn gasten internet nodig om binnen te komen?","Alleen om de uitnodigingslink te ontvangen en in te loggen in de app. De ingang zelf openen ze ter plekke, rechtstreeks via de controller en zonder internet."],
       ["Wanneer heb ik dan wel WiFi nodig?","Alleen met het WIFIGATE Manager-plan, waarmee je vanuit elke browser op afstand opent en gebruikers en de geschiedenis beheert. De controller maakt dan verbinding met een WiFi-netwerk op 2,4 GHz. Ook in dat geval open je bij de ingang met je telefoon zonder internet."],
       ["Zijn er maandelijkse kosten voor de verbinding?","Nee. Bij de ingang zit geen simkaart en je hebt er geen databundel nodig, dus je betaalt geen maandelijkse kosten voor de verbinding.","* Behalve bij WIFIGATE For Business-plannen, als daarvoor een dataverbinding nodig is."]
     ],
@@ -302,8 +302,8 @@
       ["Wat gebeurt er als het WiFi-netwerk uitvalt?","Openen met je telefoon bij de ingang blijft werken, want dat gaat niet via het netwerk. Heb je met het WIFIGATE Manager-plan meer dan één netwerk opgeslagen, dan schakelt de controller zelf over naar het volgende."]
     ],
     "quick-guest-invite": [
-      ["Hoe verstuur ik een uitnodiging?","Veeg in de app de poort naar rechts, naar Quick Access. Je verstuurt de uitnodiging als link, bijvoorbeeld via WhatsApp, en je gast heeft die binnen enkele seconden."],
-      ["Moet mijn gast de app installeren?","Ja. Zo verloopt alles veilig, via een beveiligd en versleuteld protocol. Je gast installeert WIFIGATE en logt in met een Google- of Apple-account en het eigen telefoonnummer. Bij de poort opent je gast de ingang met de telefoon."],
+      ["Hoe verstuur ik een uitnodiging?","Veeg in de app het systeem naar rechts, naar Quick Access. Je verstuurt de uitnodiging als link, bijvoorbeeld via WhatsApp, en je gast heeft die binnen enkele seconden."],
+      ["Moet mijn gast de app installeren?","Ja. Zo verloopt alles veilig, via een beveiligd en versleuteld protocol. Je gast installeert WIFIGATE en logt in met een Google- of Apple-account en het eigen telefoonnummer. Ter plekke opent je gast de ingang met de telefoon."],
       ["Hoelang is een uitnodiging geldig?","Bij een gewone uitnodiging kies je wanneer die ingaat en wanneer die afloopt. Een snelle uitnodiging, bijvoorbeeld voor een bezorger, gaat meteen in en is 15 minuten tot 24 uur geldig."],
       ["Wie kan uitnodigingen versturen?","Beheerders, en gebruikers die van de beheerder gasten mogen uitnodigen."],
       ["Kan ik uitnodigingen intrekken?","Ja. Elke gebruiker kan alle uitnodigingen die hij of zij heeft verstuurd in één keer intrekken, en de beheerder kan de uitnodigingen van elke gebruiker intrekken."]
@@ -350,7 +350,7 @@
   "it": {
     "no-sim-no-router": [
       ["Come si collega il telefono al controller senza internet?","Quando sei vicino all’ingresso, il telefono si collega direttamente al controller tramite Bluetooth. La connessione non passa da un server, dalla rete mobile o da un router."],
-      ["I miei ospiti hanno bisogno di internet per entrare?","Solo per ricevere il link di invito e accedere all’app. L’ingresso lo aprono davanti al cancello, collegandosi direttamente al controller, senza internet."],
+      ["I miei ospiti hanno bisogno di internet per entrare?","Solo per ricevere il link di invito e accedere all’app. L’ingresso lo aprono sul posto, collegandosi direttamente al controller, senza internet."],
       ["Quando serve comunque il WiFi?","Solo con il piano WIFIGATE Manager, che permette di aprire da remoto e di gestire utenti e cronologia da qualsiasi browser. Con questo piano il controller si collega a una rete WiFi a 2,4 GHz. Anche in questo caso, l’apertura dal telefono vicino all’ingresso funziona senza internet."],
       ["C’è una bolletta mensile per la connessione?","No. All’ingresso non c’è né una SIM né un piano dati, quindi non c’è nessuna bolletta mensile per la connessione.","* Tranne i piani WIFIGATE For Business, se richiedono una connessione dati."]
     ],
@@ -360,8 +360,8 @@
       ["Cosa succede se cade la rete WiFi?","L’apertura dal telefono vicino all’ingresso continua a funzionare, perché non passa dalla rete. Con il piano WIFIGATE Manager, se hai salvato più di una rete, il controller passa da solo alla successiva."]
     ],
     "quick-guest-invite": [
-      ["Come invio un invito?","Nell’app, scorri il cancello verso destra per aprire Quick Access. L’invito si invia come link, per esempio su WhatsApp, e arriva all’ospite in pochi secondi."],
-      ["L’ospite deve installare l’app?","Sì. Per motivi di sicurezza, e per usare un protocollo protetto e crittografato, l’ospite installa WIFIGATE e accede con un account Google o Apple e con il proprio numero di telefono. Quando arriva al cancello, apre l’ingresso dal telefono."],
+      ["Come invio un invito?","Nell’app, scorri il sistema verso destra per aprire Quick Access. L’invito si invia come link, per esempio su WhatsApp, e arriva all’ospite in pochi secondi."],
+      ["L’ospite deve installare l’app?","Sì. Per motivi di sicurezza, e per usare un protocollo protetto e crittografato, l’ospite installa WIFIGATE e accede con un account Google o Apple e con il proprio numero di telefono. Quando arriva, apre l’ingresso dal telefono."],
       ["Per quanto tempo è valido l’invito?","Per un invito normale scegli quando inizia e quando finisce. Un invito rapido, per esempio per un corriere, parte subito e vale da 15 minuti a 24 ore."],
       ["Chi può inviare inviti?","Gli amministratori e gli utenti che l’amministratore ha autorizzato a invitare ospiti."],
       ["Posso revocare gli inviti?","Sì. Ogni utente può revocare in una volta sola tutti gli inviti che ha inviato, e l’amministratore può revocare gli inviti di qualsiasi utente."]
@@ -408,7 +408,7 @@
   "pt": {
     "no-sim-no-router": [
       ["Como é que o telemóvel se liga ao controlador sem internet?","Quando está perto da entrada, o telemóvel liga-se diretamente ao controlador por Bluetooth. A ligação não passa por um servidor, pela rede móvel nem por um router."],
-      ["Os meus convidados precisam de internet para entrar?","Só para receber o link de convite e iniciar sessão na aplicação. Depois, abrem a entrada junto ao portão, em ligação direta ao controlador, sem internet."],
+      ["Os meus convidados precisam de internet para entrar?","Só para receber o link de convite e iniciar sessão na aplicação. Depois, abrem a entrada no local, em ligação direta ao controlador, sem internet."],
       ["Então, quando é que preciso de Wi‑Fi?","Só no plano WIFIGATE Manager, que permite abrir à distância, gerir utilizadores e consultar o histórico a partir de qualquer navegador. Neste plano, o controlador liga-se a uma rede Wi‑Fi de 2,4 GHz. Mesmo assim, a abertura com o telemóvel junto à entrada funciona sem internet."],
       ["Há uma fatura mensal de comunicações?","Não. Na entrada não há cartão SIM nem plano de dados, por isso não há fatura mensal de comunicações.","* Exceto nos planos WIFIGATE For Business, caso precisem de uma ligação de dados."]
     ],
@@ -418,8 +418,8 @@
       ["O que acontece quando a rede Wi‑Fi falha?","A abertura com o telemóvel junto à entrada continua a funcionar, porque não passa pela rede. No plano WIFIGATE Manager, se tiver guardado mais do que uma rede, o controlador passa sozinho para a seguinte."]
     ],
     "quick-guest-invite": [
-      ["Como envio um convite?","Na aplicação, deslize o portão para a direita para abrir o Quick Access. O convite é enviado por link, por exemplo no WhatsApp, e chega ao convidado em segundos."],
-      ["O convidado precisa de instalar a aplicação?","Sim. Para garantir a segurança e uma comunicação protegida e encriptada, o convidado instala a aplicação WIFIGATE e inicia sessão com uma conta Google ou Apple e com o seu número de telefone. Ao chegar ao portão, abre a entrada com o telemóvel."],
+      ["Como envio um convite?","Na aplicação, deslize o sistema para a direita para abrir o Quick Access. O convite é enviado por link, por exemplo no WhatsApp, e chega ao convidado em segundos."],
+      ["O convidado precisa de instalar a aplicação?","Sim. Para garantir a segurança e uma comunicação protegida e encriptada, o convidado instala a aplicação WIFIGATE e inicia sessão com uma conta Google ou Apple e com o seu número de telefone. Ao chegar, abre a entrada com o telemóvel."],
       ["Durante quanto tempo é válido um convite?","Num convite normal, pode escolher quando começa e quando termina. Um convite rápido, por exemplo para um estafeta, começa de imediato e tem uma validade de 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os utilizadores que o administrador autorizou a convidar outras pessoas."],
       ["Posso cancelar convites?","Sim. Qualquer utilizador pode cancelar de uma só vez todos os convites que enviou, e o administrador pode cancelar os convites de qualquer utilizador."]
@@ -466,7 +466,7 @@
   "pt-BR": {
     "no-sim-no-router": [
       ["Como o celular se conecta ao controlador sem internet?","Perto da entrada, o celular se conecta diretamente ao controlador por Bluetooth. A conexão não passa por servidor, rede móvel nem roteador."],
-      ["Meus convidados precisam de internet para entrar?","Só para receber o link do convite e fazer login no aplicativo. A entrada em si eles abrem perto do portão, em conexão direta com o controlador, sem internet."],
+      ["Meus convidados precisam de internet para entrar?","Só para receber o link do convite e fazer login no aplicativo. A entrada em si eles abrem no local, em conexão direta com o controlador, sem internet."],
       ["Então, quando é preciso ter Wi-Fi?","Só no plano WIFIGATE Manager, que permite abrir a entrada à distância, gerenciar usuários e consultar o histórico em qualquer navegador. Nesse plano, o controlador se conecta a uma rede Wi-Fi de 2,4 GHz. Mesmo assim, a abertura pelo celular perto da entrada funciona sem internet."],
       ["Existe cobrança mensal pela conexão?","Não. Na entrada não há chip SIM nem plano de dados, então não há cobrança mensal pela conexão.","* Exceto nos planos WIFIGATE For Business, se precisarem de uma conexão de dados."]
     ],
@@ -476,8 +476,8 @@
       ["O que acontece se a rede Wi-Fi cair?","A abertura pelo celular perto da entrada continua funcionando, porque não passa pela rede. No plano WIFIGATE Manager, se você salvou mais de uma rede, o controlador passa sozinho para a próxima."]
     ],
     "quick-guest-invite": [
-      ["Como envio um convite?","No aplicativo, deslize o portão para a direita e abra o Quick Access. O convite é enviado como link, por exemplo pelo WhatsApp, e chega ao convidado em segundos."],
-      ["O convidado precisa instalar o aplicativo?","Sim. Para manter a segurança e uma comunicação protegida e criptografada, o convidado instala o WIFIGATE e faz login com uma conta Google ou Apple e o próprio número de telefone. Ao chegar ao portão, ele abre a entrada pelo celular."],
+      ["Como envio um convite?","No aplicativo, deslize o sistema para a direita e abra o Quick Access. O convite é enviado como link, por exemplo pelo WhatsApp, e chega ao convidado em segundos."],
+      ["O convidado precisa instalar o aplicativo?","Sim. Para manter a segurança e uma comunicação protegida e criptografada, o convidado instala o WIFIGATE e faz login com uma conta Google ou Apple e o próprio número de telefone. Ao chegar, ele abre a entrada pelo celular."],
       ["Por quanto tempo o convite é válido?","No convite comum, você escolhe quando ele começa e quando termina. O convite rápido, por exemplo para um entregador, começa na hora e vale de 15 minutos a 24 horas."],
       ["Quem pode enviar convites?","Os administradores e os usuários que o administrador autorizou a convidar outras pessoas."],
       ["Posso cancelar convites?","Sim. Cada usuário pode cancelar de uma só vez todos os convites que enviou, e o administrador pode cancelar os convites de qualquer usuário."]
@@ -524,7 +524,7 @@
   "pl": {
     "no-sim-no-router": [
       ["Jak telefon łączy się ze sterownikiem bez internetu?","W pobliżu wejścia telefon łączy się bezpośrednio ze sterownikiem przez Bluetooth. Połączenie nie przechodzi przez serwer, sieć komórkową ani router."],
-      ["Czy moi goście potrzebują internetu, żeby wejść?","Tylko po to, by odebrać link do zaproszenia i zalogować się w aplikacji. Samo wejście otwierają już przy bramie, łącząc się bezpośrednio ze sterownikiem, bez internetu."],
+      ["Czy moi goście potrzebują internetu, żeby wejść?","Tylko po to, by odebrać link do zaproszenia i zalogować się w aplikacji. Samo wejście otwierają już na miejscu, łącząc się bezpośrednio ze sterownikiem, bez internetu."],
       ["Kiedy jednak potrzebne jest WiFi?","Tylko w planie WIFIGATE Manager, który umożliwia zdalne otwieranie oraz zarządzanie użytkownikami i historią z dowolnej przeglądarki. W tym planie sterownik łączy się z siecią WiFi 2,4 GHz. Również wtedy otwieranie telefonem przy wejściu działa bez internetu."],
       ["Czy trzeba co miesiąc płacić za łączność?","Nie. Przy wejściu nie ma karty SIM ani pakietu danych, więc nie ma też miesięcznych rachunków za łączność.","* Z wyjątkiem planów WIFIGATE For Business, jeśli wymagają łączności."]
     ],
@@ -534,8 +534,8 @@
       ["Co się stanie, jeśli sieć WiFi przestanie działać?","Otwieranie telefonem przy wejściu działa dalej, bo nie korzysta z tej sieci. W planie WIFIGATE Manager, jeśli masz zapisaną więcej niż jedną sieć, sterownik sam przełącza się na kolejną."]
     ],
     "quick-guest-invite": [
-      ["Jak wysłać zaproszenie?","W aplikacji przesuń bramę w prawo, aby otworzyć Quick Access. Zaproszenie wysyłasz jako link, na przykład przez WhatsApp, i po kilku sekundach gość już je ma."],
-      ["Czy gość musi zainstalować aplikację?","Tak. Ze względów bezpieczeństwa i po to, by połączenie korzystało z chronionego, szyfrowanego protokołu, gość instaluje WIFIGATE i loguje się za pomocą konta Google lub Apple oraz swojego numeru telefonu. Po dotarciu do bramy otwiera wejście telefonem."],
+      ["Jak wysłać zaproszenie?","W aplikacji przesuń system w prawo, aby otworzyć Quick Access. Zaproszenie wysyłasz jako link, na przykład przez WhatsApp, i po kilku sekundach gość już je ma."],
+      ["Czy gość musi zainstalować aplikację?","Tak. Ze względów bezpieczeństwa i po to, by połączenie korzystało z chronionego, szyfrowanego protokołu, gość instaluje WIFIGATE i loguje się za pomocą konta Google lub Apple oraz swojego numeru telefonu. Po dotarciu na miejsce otwiera wejście telefonem."],
       ["Jak długo zaproszenie jest ważne?","W zwykłym zaproszeniu wybierasz, kiedy zaczyna i kiedy przestaje obowiązywać. Szybkie zaproszenie, na przykład dla kuriera, działa od razu i jest ważne od 15 minut do 24 godzin."],
       ["Kto może wysyłać zaproszenia?","Administratorzy oraz użytkownicy, którym administrator zezwolił na zapraszanie gości."],
       ["Czy można cofnąć zaproszenia?","Tak. Każdy użytkownik może cofnąć naraz wszystkie wysłane przez siebie zaproszenia, a administrator może cofnąć zaproszenia dowolnego użytkownika."]
@@ -582,7 +582,7 @@
   "no": {
     "no-sim-no-router": [
       ["Hvordan kobler telefonen seg til kontrolleren uten internett?","Når du er ved inngangen, kobler telefonen seg direkte til kontrolleren via Bluetooth. Forbindelsen går verken via en server, mobilnettet eller en ruter."],
-      ["Må gjestene mine ha internett for å komme inn?","Bare for å motta invitasjonslenken og logge inn i appen. Selve inngangen åpner de ved porten, direkte mot kontrolleren og uten internett."],
+      ["Må gjestene mine ha internett for å komme inn?","Bare for å motta invitasjonslenken og logge inn i appen. Selve inngangen åpner de på stedet, direkte mot kontrolleren og uten internett."],
       ["Når trenger jeg likevel Wi-Fi?","Bare med WIFIGATE Manager-planen, som lar deg åpne på avstand og administrere brukere og historikk fra en hvilken som helst nettleser. Med denne planen kobles kontrolleren til et Wi-Fi-nettverk på 2,4 GHz. Selv da kan du åpne med telefonen ved inngangen uten internett."],
       ["Kommer det en månedlig regning for tilkoblingen?","Nei. Det er verken SIM-kort eller dataabonnement ved inngangen, og derfor heller ingen månedlig regning for tilkoblingen.","* Unntatt WIFIGATE For Business-planer, hvis de krever datatilkobling."]
     ],
@@ -592,8 +592,8 @@
       ["Hva skjer når Wi-Fi-nettverket faller ut?","Du kan fortsatt åpne med telefonen ved inngangen, fordi det ikke går via nettverket. Har du lagret mer enn ett nettverk med WIFIGATE Manager-planen, går kontrolleren over til det neste av seg selv."]
     ],
     "quick-guest-invite": [
-      ["Hvordan sender jeg en invitasjon?","Sveip porten mot høyre i appen, til Quick Access. Invitasjonen sendes som en lenke, for eksempel på WhatsApp, og er hos gjesten i løpet av sekunder."],
-      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE og logger inn med en Google- eller Apple-konto og telefonnummeret sitt. Slik ivaretas sikkerheten, med beskyttet og kryptert kommunikasjon. Fremme ved porten åpner gjesten inngangen med telefonen."],
+      ["Hvordan sender jeg en invitasjon?","Sveip systemet mot høyre i appen, til Quick Access. Invitasjonen sendes som en lenke, for eksempel på WhatsApp, og er hos gjesten i løpet av sekunder."],
+      ["Må gjesten installere appen?","Ja. Gjesten installerer WIFIGATE og logger inn med en Google- eller Apple-konto og telefonnummeret sitt. Slik ivaretas sikkerheten, med beskyttet og kryptert kommunikasjon. Vel fremme åpner gjesten inngangen med telefonen."],
       ["Hvor lenge er invitasjonen gyldig?","For en vanlig invitasjon velger du når den starter og når den slutter. En hurtiginvitasjon, for eksempel til et bud, starter med en gang og varer fra 15 minutter til 24 timer."],
       ["Hvem kan sende invitasjoner?","Administratorer, og brukere som har fått tillatelse av administratoren til å invitere gjester."],
       ["Kan invitasjoner trekkes tilbake?","Ja. Hver bruker kan trekke tilbake alle invitasjonene sine på én gang, og administratoren kan trekke tilbake invitasjoner som en hvilken som helst bruker har sendt."]
@@ -640,7 +640,7 @@
   "cs": {
     "no-sim-no-router": [
       ["Jak se telefon připojí k řídicí jednotce bez internetu?","Když jste u vstupu, telefon se k řídicí jednotce připojí přímo přes Bluetooth. Spojení nevede přes server, mobilní síť ani router."],
-      ["Potřebují moji hosté ke vstupu internet?","Jen k tomu, aby dostali odkaz s pozvánkou a přihlásili se do aplikace. Samotný vstup pak otevřou u brány, v přímém spojení s řídicí jednotkou a bez internetu."],
+      ["Potřebují moji hosté ke vstupu internet?","Jen k tomu, aby dostali odkaz s pozvánkou a přihlásili se do aplikace. Samotný vstup pak otevřou na místě, v přímém spojení s řídicí jednotkou a bez internetu."],
       ["Kdy je přece jen potřeba WiFi?","Jen v tarifu WIFIGATE Manager, který umožňuje otevírat na dálku a spravovat uživatele a historii z libovolného prohlížeče. V tomto tarifu se řídicí jednotka připojuje k síti WiFi v pásmu 2,4 GHz. I tehdy ale otevírání telefonem u vstupu funguje bez internetu."],
       ["Platí se za připojení měsíčně?","Ne. U vstupu není SIM karta ani datový tarif, takže za připojení žádné měsíční poplatky neplatíte.","* Kromě tarifů WIFIGATE For Business, pokud potřebují datové připojení."]
     ],
@@ -650,8 +650,8 @@
       ["Co se stane, když vypadne WiFi?","Otevírání telefonem u vstupu funguje dál, protože nejde přes síť. Pokud máte v tarifu WIFIGATE Manager uloženo víc sítí, řídicí jednotka se sama přepne na další."]
     ],
     "quick-guest-invite": [
-      ["Jak pošlu pozvánku?","V aplikaci přejeďte prstem po bráně doprava a otevře se Quick Access. Pozvánka se posílá jako odkaz, třeba přes WhatsApp, a host ji má během několika sekund."],
-      ["Musí si host nainstalovat aplikaci?","Ano. Aby byl přístup bezpečný a komunikace chráněná a šifrovaná, host si nainstaluje WIFIGATE a přihlásí se účtem Google nebo Apple a svým telefonním číslem. Po příjezdu k bráně otevře vstup telefonem."],
+      ["Jak pošlu pozvánku?","V aplikaci přejeďte prstem po systému doprava a otevře se Quick Access. Pozvánka se posílá jako odkaz, třeba přes WhatsApp, a host ji má během několika sekund."],
+      ["Musí si host nainstalovat aplikaci?","Ano. Aby byl přístup bezpečný a komunikace chráněná a šifrovaná, host si nainstaluje WIFIGATE a přihlásí se účtem Google nebo Apple a svým telefonním číslem. Po příjezdu otevře vstup telefonem."],
       ["Jak dlouho pozvánka platí?","U běžné pozvánky určíte, kdy začne platit a kdy skončí. Rychlá pozvánka, například pro kurýra, začne platit hned a její platnost je 15 minut až 24 hodin."],
       ["Kdo může posílat pozvánky?","Správci a uživatelé, kterým správce povolil zvát hosty."],
       ["Mohu pozvánky zrušit?","Ano. Každý uživatel může najednou zrušit všechny pozvánky, které poslal, a správce může zrušit pozvánky kteréhokoli uživatele."]
@@ -698,7 +698,7 @@
   "ru": {
     "no-sim-no-router": [
       ["Как телефон подключается к контроллеру без интернета?","Рядом со входом телефон подключается к контроллеру напрямую по Bluetooth. Связь не проходит через сервер, мобильную сеть или роутер."],
-      ["Нужен ли моим гостям интернет, чтобы попасть внутрь?","Только чтобы получить ссылку-приглашение и войти в приложение. Сам вход они открывают у ворот: телефон связывается с контроллером напрямую, без интернета."],
+      ["Нужен ли моим гостям интернет, чтобы попасть внутрь?","Только чтобы получить ссылку-приглашение и войти в приложение. Сам вход они открывают на месте: телефон связывается с контроллером напрямую, без интернета."],
       ["Когда всё-таки нужен WiFi?","Только на тарифе WIFIGATE Manager: он позволяет открывать вход удалённо, управлять пользователями и просматривать историю из любого браузера. На этом тарифе контроллер подключается к сети WiFi на частоте 2,4 ГГц. Но и тогда открытие с телефона рядом со входом работает без интернета."],
       ["Нужно ли каждый месяц платить за связь?","Нет. На входе нет ни SIM-карты, ни пакета интернета, поэтому нет и ежемесячной платы за связь.","* Кроме тарифов WIFIGATE For Business, если для них требуется подключение к интернету."]
     ],
@@ -708,8 +708,8 @@
       ["Что будет, если сеть WiFi пропадёт?","Открытие с телефона рядом со входом продолжит работать, ведь оно идёт не через сеть. На тарифе WIFIGATE Manager, если вы сохранили больше одной сети, контроллер сам переключится на следующую."]
     ],
     "quick-guest-invite": [
-      ["Как отправить приглашение?","В приложении смахните карточку ворот вправо, чтобы открыть Quick Access. Приглашение отправляется ссылкой, например в WhatsApp, и приходит гостю за считаные секунды."],
-      ["Гостю нужно устанавливать приложение?","Да. Для безопасности и работы по защищённому протоколу с шифрованием гость устанавливает WIFIGATE и входит через аккаунт Google или Apple, указав свой номер телефона. У ворот он открывает вход с телефона."],
+      ["Как отправить приглашение?","В приложении смахните карточку системы вправо, чтобы открыть Quick Access. Приглашение отправляется ссылкой, например в WhatsApp, и приходит гостю за считаные секунды."],
+      ["Гостю нужно устанавливать приложение?","Да. Для безопасности и работы по защищённому протоколу с шифрованием гость устанавливает WIFIGATE и входит через аккаунт Google или Apple, указав свой номер телефона. На месте он открывает вход с телефона."],
       ["Сколько действует приглашение?","В обычном приглашении вы сами выбираете, с какого и до какого времени оно действует. Быстрое приглашение, например для курьера, вступает в силу сразу и действует от 15 минут до 24 часов."],
       ["Кто может отправлять приглашения?","Администраторы и пользователи, которым администратор разрешил приглашать гостей."],
       ["Можно ли отменить приглашения?","Да. Каждый пользователь может разом отменить все приглашения, которые он отправил, а администратор может отменить приглашения любого пользователя."]
@@ -756,7 +756,7 @@
   "uk": {
     "no-sim-no-router": [
       ["Як телефон з’єднується з контролером без інтернету?","Біля входу телефон з’єднується з контролером безпосередньо через Bluetooth. З’єднання не проходить ні через сервер, ні через мобільну мережу, ні через роутер."],
-      ["Чи потрібен моїм гостям інтернет, щоб увійти?","Лише щоб отримати посилання-запрошення й увійти в застосунок. Сам вхід вони відчиняють біля воріт: телефон з’єднується безпосередньо з контролером, без інтернету."],
+      ["Чи потрібен моїм гостям інтернет, щоб увійти?","Лише щоб отримати посилання-запрошення й увійти в застосунок. Сам вхід вони відчиняють на місці: телефон з’єднується безпосередньо з контролером, без інтернету."],
       ["Коли ж Wi‑Fi все-таки потрібен?","Лише для тарифу WIFIGATE Manager, який дає змогу віддалено відчиняти вхід, керувати користувачами й переглядати історію з будь-якого браузера. З цим тарифом контролер підключається до мережі Wi‑Fi на частоті 2.4GHz. Але й тоді відчинення з телефона біля входу працює без інтернету."],
       ["Чи є щомісячна плата за зв’язок?","Ні. Біля входу немає ні SIM-картки, ні пакета інтернету, тож немає й щомісячної плати за зв’язок.","* Окрім тарифів WIFIGATE For Business, якщо для них потрібен зв’язок."]
     ],
@@ -766,8 +766,8 @@
       ["Що буде, якщо мережа Wi‑Fi зникне?","Відчиняти вхід із телефона поблизу можна й далі, адже для цього мережа не використовується. Якщо у вас тариф WIFIGATE Manager і ви зберегли кілька мереж, контролер сам перейде на наступну."]
     ],
     "quick-guest-invite": [
-      ["Як надіслати запрошення?","У застосунку проведіть по картці воріт вправо, щоб відкрити Quick Access. Запрошення надсилається як посилання, наприклад у WhatsApp, і надходить гостю за лічені секунди."],
-      ["Чи потрібно гостю встановлювати застосунок?","Так. Щоб усе працювало безпечно, через захищений і зашифрований протокол, гість установлює WIFIGATE і входить за допомогою облікового запису Google або Apple та свого номера телефону. Діставшись до воріт, він відчиняє вхід зі свого телефона."],
+      ["Як надіслати запрошення?","У застосунку проведіть по картці системи вправо, щоб відкрити Quick Access. Запрошення надсилається як посилання, наприклад у WhatsApp, і надходить гостю за лічені секунди."],
+      ["Чи потрібно гостю встановлювати застосунок?","Так. Щоб усе працювало безпечно, через захищений і зашифрований протокол, гість установлює WIFIGATE і входить за допомогою облікового запису Google або Apple та свого номера телефону. Прибувши на місце, він відчиняє вхід зі свого телефона."],
       ["Скільки діє запрошення?","Для звичайного запрошення ви обираєте, коли воно починає діяти й коли завершується. Швидке запрошення, наприклад для кур’єра, починає діяти одразу й дійсне від 15 хвилин до 24 годин."],
       ["Хто може надсилати запрошення?","Адміністратори та користувачі, яким адміністратор дозволив запрошувати гостей."],
       ["Чи можна скасувати запрошення?","Так. Кожен користувач може за один раз скасувати всі запрошення, які надіслав, а адміністратор може скасувати запрошення будь-якого користувача."]
@@ -814,7 +814,7 @@
   "tr": {
     "no-sim-no-router": [
       ["Telefonum internet olmadan kontrol ünitesine nasıl bağlanıyor?","Girişin yanındayken telefonunuz Bluetooth üzerinden doğrudan kontrol ünitesine bağlanır. Bağlantı sunucudan, mobil şebekeden veya modemden geçmez."],
-      ["Misafirlerimin içeri girmek için internete ihtiyacı var mı?","Yalnızca davet bağlantısını almak ve uygulamada oturum açmak için. Girişi ise kapının yanında, doğrudan kontrol ünitesine bağlanarak internet olmadan açarlar."],
+      ["Misafirlerimin içeri girmek için internete ihtiyacı var mı?","Yalnızca davet bağlantısını almak ve uygulamada oturum açmak için. Girişi ise yerinde, doğrudan kontrol ünitesine bağlanarak internet olmadan açarlar."],
       ["Peki WiFi ne zaman gerekir?","Yalnızca WIFIGATE Manager planında. Bu planla girişi uzaktan açar, kullanıcıları ve geçmişi istediğiniz tarayıcıdan yönetirsiniz. Kontrol ünitesi bunun için 2.4GHz bandında bir WiFi ağına bağlanır. O zaman bile, girişin yanındayken telefonunuzla internet olmadan açarsınız."],
       ["İletişim için aylık fatura var mı?","Hayır. Girişte SIM kart da internet paketi de yoktur, bu yüzden aylık iletişim faturası gelmez.","* Veri bağlantısı gereken durumlarda WIFIGATE For Business planları hariç."]
     ],
@@ -824,8 +824,8 @@
       ["WiFi ağı kesilirse ne olur?","Girişin yanındayken telefonunuzla açmaya devam edersiniz, çünkü bu işlem ağ üzerinden geçmez. WIFIGATE Manager planında birden fazla ağ kaydettiyseniz kontrol ünitesi kendiliğinden sıradaki ağa geçer."]
     ],
     "quick-guest-invite": [
-      ["Nasıl davet gönderirim?","Uygulamada kapıyı sağa kaydırarak Quick Access'i açın. Davet, örneğin WhatsApp üzerinden bağlantı olarak gönderilir ve saniyeler içinde misafirinize ulaşır."],
-      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Güvenliği ve korumalı, şifreli iletişimi sağlamak için misafir WIFIGATE'i yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar. Kapıya gelince girişi telefonundan açar."],
+      ["Nasıl davet gönderirim?","Uygulamada sistemi sağa kaydırarak Quick Access'i açın. Davet, örneğin WhatsApp üzerinden bağlantı olarak gönderilir ve saniyeler içinde misafirinize ulaşır."],
+      ["Misafirimin uygulamayı yüklemesi gerekiyor mu?","Evet. Güvenliği ve korumalı, şifreli iletişimi sağlamak için misafir WIFIGATE'i yükler, Google veya Apple hesabı ve telefon numarasıyla oturum açar. Geldiğinde girişi telefonundan açar."],
       ["Davet ne kadar süre geçerlidir?","Normal davette başlangıç ve bitiş zamanını siz seçersiniz. Örneğin kuryeye gönderdiğiniz hızlı davet ise hemen başlar ve 15 dakika ile 24 saat arasında geçerli olur."],
       ["Kimler davet gönderebilir?","Yöneticiler ve yöneticinin misafir davet etmesine izin verdiği kullanıcılar."],
       ["Davetleri iptal edebilir miyim?","Evet. Her kullanıcı, gönderdiği tüm davetleri tek seferde iptal edebilir. Yönetici de herhangi bir kullanıcının davetlerini iptal edebilir."]
@@ -872,7 +872,7 @@
   "ar": {
     "no-sim-no-router": [
       ["كيف يتصل هاتفي بوحدة التحكم من دون إنترنت؟","عندما تكون بالقرب من المدخل، يتصل هاتفك مباشرة بوحدة التحكم عبر Bluetooth. لا يمر الاتصال بخادم ولا بشبكة خلوية ولا براوتر."],
-      ["هل يحتاج ضيوفي إلى الإنترنت للدخول؟","فقط لاستلام رابط الدعوة وتسجيل الدخول إلى التطبيق. أما المدخل نفسه فيفتحونه بالقرب من البوابة، باتصال مباشر بوحدة التحكم ومن دون إنترنت."],
+      ["هل يحتاج ضيوفي إلى الإنترنت للدخول؟","فقط لاستلام رابط الدعوة وتسجيل الدخول إلى التطبيق. أما المدخل نفسه فيفتحونه عند الوصول إليه، باتصال مباشر بوحدة التحكم ومن دون إنترنت."],
       ["متى أحتاج إلى WiFi إذن؟","فقط في باقة WIFIGATE Manager، التي تتيح لك الفتح عن بُعد وإدارة المستخدمين والاطلاع على السجل من أي متصفح. في هذه الباقة تتصل وحدة التحكم بشبكة WiFi بتردد 2.4GHz. وحتى حينها، يعمل الفتح من الهاتف بالقرب من المدخل من دون إنترنت."],
       ["هل هناك فاتورة شهرية للاتصالات؟","لا. لا توجد عند المدخل شريحة SIM ولا باقة إنترنت، ولذلك لا توجد فاتورة شهرية للاتصالات.","* باستثناء باقات WIFIGATE For Business إذا كانت تحتاج إلى اتصال بيانات."]
     ],
@@ -882,8 +882,8 @@
       ["ماذا يحدث إذا انقطعت شبكة WiFi؟","يبقى الفتح من الهاتف بالقرب من المدخل متاحًا، لأنه لا يمر عبر الشبكة. وفي باقة WIFIGATE Manager، إذا حفظت أكثر من شبكة، انتقلت وحدة التحكم تلقائيًا إلى الشبكة التالية."]
     ],
     "quick-guest-invite": [
-      ["كيف أرسل دعوة؟","في التطبيق، اسحب البوابة إلى اليمين للوصول إلى Quick Access. تُرسَل الدعوة كرابط، عبر WhatsApp مثلًا، وتصل إلى ضيفك خلال ثوانٍ."],
-      ["هل يحتاج الضيف إلى تثبيت التطبيق؟","نعم. حفاظًا على الأمان وعلى اتصال محمي ومشفّر، يثبّت الضيف تطبيق WIFIGATE ويسجّل الدخول بحساب Google أو Apple ورقم هاتفه. وعند الوصول إلى البوابة، يفتح المدخل من هاتفه."],
+      ["كيف أرسل دعوة؟","في التطبيق، اسحب النظام إلى اليمين للوصول إلى Quick Access. تُرسَل الدعوة كرابط، عبر WhatsApp مثلًا، وتصل إلى ضيفك خلال ثوانٍ."],
+      ["هل يحتاج الضيف إلى تثبيت التطبيق؟","نعم. حفاظًا على الأمان وعلى اتصال محمي ومشفّر، يثبّت الضيف تطبيق WIFIGATE ويسجّل الدخول بحساب Google أو Apple ورقم هاتفه. وعند الوصول، يفتح المدخل من هاتفه."],
       ["ما مدة صلاحية الدعوة؟","في الدعوة العادية تختار متى تبدأ ومتى تنتهي. أما الدعوة السريعة، لمندوب توصيل مثلًا، فتبدأ فورًا وتبقى صالحة لمدة تتراوح بين 15 دقيقة و24 ساعة."],
       ["من يمكنه إرسال الدعوات؟","المسؤولون، والمستخدمون الذين سمح لهم المسؤول بدعوة الضيوف."],
       ["هل يمكن إلغاء الدعوات؟","نعم. يمكن لكل مستخدم أن يلغي دفعة واحدة جميع الدعوات التي أرسلها، ويمكن للمسؤول إلغاء دعوات أي مستخدم."]
@@ -930,7 +930,7 @@
   "hi": {
     "no-sim-no-router": [
       ["इंटरनेट के बिना फ़ोन कंट्रोलर से कैसे जुड़ता है?","प्रवेश द्वार के पास होने पर फ़ोन Bluetooth के ज़रिए सीधे कंट्रोलर से जुड़ता है। यह कनेक्शन किसी सर्वर, मोबाइल नेटवर्क या राउटर से होकर नहीं जाता।"],
-      ["क्या मेरे मेहमानों को अंदर आने के लिए इंटरनेट चाहिए?","सिर्फ़ इनवाइट लिंक पाने और ऐप में साइन इन करने के लिए। अंदर आने के लिए वे गेट के पास पहुँचकर सीधे कंट्रोलर से जुड़ते हैं और बिना इंटरनेट के प्रवेश द्वार खोलते हैं।"],
+      ["क्या मेरे मेहमानों को अंदर आने के लिए इंटरनेट चाहिए?","सिर्फ़ इनवाइट लिंक पाने और ऐप में साइन इन करने के लिए। अंदर आने के लिए वे मौक़े पर सीधे कंट्रोलर से जुड़ते हैं और बिना इंटरनेट के प्रवेश द्वार खोलते हैं।"],
       ["तो फिर WiFi की ज़रूरत कब पड़ती है?","सिर्फ़ WIFIGATE Manager प्लान में, जिसमें आप किसी भी ब्राउज़र से प्रवेश द्वार दूर से खोल सकते हैं और यूज़र्स व हिस्ट्री मैनेज कर सकते हैं। इस प्लान में कंट्रोलर 2.4GHz वाले WiFi नेटवर्क से जुड़ता है। तब भी, आप प्रवेश द्वार के पास पहुँचकर उसे फ़ोन से बिना इंटरनेट के खोल सकते हैं।"],
       ["क्या नेटवर्क या इंटरनेट का कोई मासिक बिल आता है?","नहीं। प्रवेश द्वार पर न SIM कार्ड है, न इंटरनेट प्लान, इसलिए इनका कोई मासिक बिल नहीं आता।","* WIFIGATE For Business के प्लान को छोड़कर, अगर उनमें डेटा कनेक्शन की ज़रूरत हो।"]
     ],
@@ -940,8 +940,8 @@
       ["WiFi नेटवर्क बंद हो जाए तो क्या होता है?","प्रवेश द्वार के पास पहुँचकर आप उसे फ़ोन से पहले की तरह खोल सकते हैं, क्योंकि इसमें नेटवर्क का इस्तेमाल नहीं होता। WIFIGATE Manager प्लान में अगर आपने एक से ज़्यादा नेटवर्क सेव किए हैं, तो कंट्रोलर अपने-आप अगले नेटवर्क पर चला जाता है।"]
     ],
     "quick-guest-invite": [
-      ["इनवाइट कैसे भेजें?","ऐप में गेट को दाईं ओर स्वाइप करके Quick Access खोलें। इनवाइट लिंक के रूप में जाता है, जैसे WhatsApp पर, और कुछ ही सेकंड में मेहमान तक पहुँच जाता है।"],
-      ["क्या मेहमान को ऐप इंस्टॉल करना होगा?","हाँ। एंट्री सुरक्षित रहे और कनेक्शन सुरक्षित, एन्क्रिप्टेड प्रोटोकॉल से हो, इसके लिए मेहमान WIFIGATE इंस्टॉल करते हैं और अपने Google या Apple अकाउंट और फ़ोन नंबर से साइन इन करते हैं। गेट पर पहुँचकर वे अपने फ़ोन से प्रवेश द्वार खोलते हैं।"],
+      ["इनवाइट कैसे भेजें?","ऐप में सिस्टम को दाईं ओर स्वाइप करके Quick Access खोलें। इनवाइट लिंक के रूप में जाता है, जैसे WhatsApp पर, और कुछ ही सेकंड में मेहमान तक पहुँच जाता है।"],
+      ["क्या मेहमान को ऐप इंस्टॉल करना होगा?","हाँ। एंट्री सुरक्षित रहे और कनेक्शन सुरक्षित, एन्क्रिप्टेड प्रोटोकॉल से हो, इसके लिए मेहमान WIFIGATE इंस्टॉल करते हैं और अपने Google या Apple अकाउंट और फ़ोन नंबर से साइन इन करते हैं। पहुँचने पर वे अपने फ़ोन से प्रवेश द्वार खोलते हैं।"],
       ["इनवाइट कितने समय तक मान्य रहता है?","सामान्य इनवाइट में आप चुनते हैं कि वह कब शुरू होगा और कब ख़त्म। झटपट इनवाइट, जैसे कूरियर के लिए, तुरंत शुरू हो जाता है और 15 मिनट से 24 घंटे तक मान्य रहता है।"],
       ["इनवाइट कौन भेज सकता है?","एडमिन, और वे यूज़र्स जिन्हें एडमिन ने मेहमानों को इनवाइट करने की अनुमति दी है।"],
       ["क्या इनवाइट रद्द किए जा सकते हैं?","हाँ। हर यूज़र अपने भेजे हुए सभी इनवाइट एक साथ रद्द कर सकता है, और एडमिन किसी भी यूज़र के इनवाइट रद्द कर सकता है।"]
@@ -988,7 +988,7 @@
   "bn": {
     "no-sim-no-router": [
       ["ইন্টারনেট ছাড়া ফোন কীভাবে কন্ট্রোলারের সঙ্গে যুক্ত হয়?","প্রবেশপথের কাছে থাকলে ফোন Bluetooth দিয়ে সরাসরি কন্ট্রোলারের সঙ্গে যুক্ত হয়। এই সংযোগে সার্ভার, মোবাইল নেটওয়ার্ক বা রাউটার কোনোটাই লাগে না।"],
-      ["ভেতরে ঢুকতে কি আমার অতিথিদের ইন্টারনেট লাগবে?","শুধু আমন্ত্রণ লিংক পেতে আর অ্যাপে সাইন ইন করতে লাগে। প্রবেশপথটি তাঁরা গেটের কাছে দাঁড়িয়ে সরাসরি কন্ট্রোলারের সঙ্গে যুক্ত হয়েই খোলেন, ইন্টারনেট ছাড়া।"],
+      ["ভেতরে ঢুকতে কি আমার অতিথিদের ইন্টারনেট লাগবে?","শুধু আমন্ত্রণ লিংক পেতে আর অ্যাপে সাইন ইন করতে লাগে। প্রবেশপথটি তাঁরা সেখানে দাঁড়িয়ে সরাসরি কন্ট্রোলারের সঙ্গে যুক্ত হয়েই খোলেন, ইন্টারনেট ছাড়া।"],
       ["তাহলে WiFi কখন লাগে?","শুধু WIFIGATE Manager প্ল্যানে। এই প্ল্যানে যেকোনো ব্রাউজার থেকে দূরে বসেই প্রবেশপথ খোলা যায়, ব্যবহারকারী ও ইতিহাসও পরিচালনা করা যায়। এ জন্য কন্ট্রোলার 2.4GHz ব্যান্ডের WiFi নেটওয়ার্কে যুক্ত থাকে। তখনও প্রবেশপথের কাছে ফোন থেকে খুলতে ইন্টারনেট লাগে না।"],
       ["যোগাযোগের জন্য কি মাসিক বিল আসে?","না। প্রবেশপথে SIM কার্ড বা ইন্টারনেট প্ল্যান কিছুই নেই, তাই যোগাযোগের জন্য কোনো মাসিক বিলও নেই।","* WIFIGATE For Business প্ল্যান বাদে, যদি সেগুলোর জন্য ডেটা সংযোগ লাগে।"]
     ],
@@ -998,8 +998,8 @@
       ["WiFi নেটওয়ার্ক বন্ধ হয়ে গেলে কী হয়?","প্রবেশপথের কাছে ফোন থেকে খোলা আগের মতোই চলে, কারণ তাতে নেটওয়ার্ক লাগে না। WIFIGATE Manager প্ল্যানে একাধিক নেটওয়ার্ক সংরক্ষণ করে রাখলে কন্ট্রোলার নিজে থেকেই পরের নেটওয়ার্কে চলে যায়।"]
     ],
     "quick-guest-invite": [
-      ["আমন্ত্রণ কীভাবে পাঠাব?","অ্যাপে গেটটি ডান দিকে সোয়াইপ করলে Quick Access খুলবে। আমন্ত্রণ লিংক হিসেবে যায়, যেমন WhatsApp-এ, আর কয়েক সেকেন্ডেই অতিথির কাছে পৌঁছে যায়।"],
-      ["অতিথিকে কি অ্যাপ ইনস্টল করতে হবে?","হ্যাঁ। নিরাপত্তা এবং সুরক্ষিত ও এনক্রিপ্টেড যোগাযোগ নিশ্চিত করতে অতিথি WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। গেটে পৌঁছে তিনি নিজের ফোন থেকেই প্রবেশপথ খোলেন।"],
+      ["আমন্ত্রণ কীভাবে পাঠাব?","অ্যাপে সিস্টেমটি ডান দিকে সোয়াইপ করলে Quick Access খুলবে। আমন্ত্রণ লিংক হিসেবে যায়, যেমন WhatsApp-এ, আর কয়েক সেকেন্ডেই অতিথির কাছে পৌঁছে যায়।"],
+      ["অতিথিকে কি অ্যাপ ইনস্টল করতে হবে?","হ্যাঁ। নিরাপত্তা এবং সুরক্ষিত ও এনক্রিপ্টেড যোগাযোগ নিশ্চিত করতে অতিথি WIFIGATE ইনস্টল করেন এবং Google বা Apple অ্যাকাউন্ট ও নিজের ফোন নম্বর দিয়ে সাইন ইন করেন। পৌঁছে তিনি নিজের ফোন থেকেই প্রবেশপথ খোলেন।"],
       ["আমন্ত্রণের মেয়াদ কতক্ষণ?","সাধারণ আমন্ত্রণে কখন শুরু আর কখন শেষ হবে, তা আপনি ঠিক করেন। দ্রুত আমন্ত্রণ, যেমন কুরিয়ারের জন্য, সঙ্গে সঙ্গেই শুরু হয় আর মেয়াদ থাকে 15 মিনিট থেকে 24 ঘণ্টা।"],
       ["কারা আমন্ত্রণ পাঠাতে পারেন?","অ্যাডমিনরা, আর যেসব ব্যবহারকারীকে অ্যাডমিন অতিথি আমন্ত্রণের অনুমতি দিয়েছেন।"],
       ["আমন্ত্রণ কি বাতিল করা যায়?","হ্যাঁ। যেকোনো ব্যবহারকারী নিজের পাঠানো সব আমন্ত্রণ একসঙ্গে বাতিল করতে পারেন, আর অ্যাডমিন যেকোনো ব্যবহারকারীর আমন্ত্রণ বাতিল করতে পারেন।"]
@@ -1046,7 +1046,7 @@
   "mr": {
     "no-sim-no-router": [
       ["इंटरनेटशिवाय फोन कंट्रोलरशी कसा जोडला जातो?","तुम्ही प्रवेशद्वाराजवळ असता तेव्हा फोन Bluetooth वरून थेट कंट्रोलरशी जोडला जातो. हे कनेक्शन सर्व्हर, मोबाइल नेटवर्क किंवा राउटरमधून जात नाही."],
-      ["माझ्या पाहुण्यांना आत येण्यासाठी इंटरनेट लागते का?","फक्त आमंत्रण लिंक मिळवण्यासाठी आणि ॲपमध्ये साइन इन करण्यासाठी. प्रवेशद्वार उघडताना मात्र त्यांचा फोन गेटजवळ थेट कंट्रोलरशी जोडला जातो, त्यासाठी इंटरनेट लागत नाही."],
+      ["माझ्या पाहुण्यांना आत येण्यासाठी इंटरनेट लागते का?","फक्त आमंत्रण लिंक मिळवण्यासाठी आणि ॲपमध्ये साइन इन करण्यासाठी. प्रवेशद्वार उघडताना मात्र त्यांचा फोन तिथेच थेट कंट्रोलरशी जोडला जातो, त्यासाठी इंटरनेट लागत नाही."],
       ["मग WiFi कधी लागते?","फक्त WIFIGATE Manager प्लॅनमध्ये. या प्लॅनमुळे कोणत्याही ब्राउझरवरून प्रवेशद्वार दुरून उघडता येते आणि वापरकर्त्यांचे व इतिहासाचे व्यवस्थापन करता येते. त्यासाठी कंट्रोलर 2.4GHz WiFi नेटवर्कशी जोडला जातो. तेव्हाही प्रवेशद्वाराजवळ फोनवरून उघडण्यासाठी इंटरनेट लागत नाही."],
       ["कनेक्टिव्हिटीचे मासिक बिल येते का?","नाही. प्रवेशद्वारावर SIM कार्ड किंवा इंटरनेट प्लॅन नसतो, त्यामुळे कनेक्टिव्हिटीचे मासिक बिलही येत नाही.","* WIFIGATE For Business प्लॅन वगळता, जर त्यांत डेटा कनेक्शन आवश्यक असेल."]
     ],
@@ -1056,8 +1056,8 @@
       ["WiFi नेटवर्क बंद पडले तर काय होते?","प्रवेशद्वाराजवळ असताना ते फोनवरून नेहमीप्रमाणेच उघडते, कारण हे कनेक्शन नेटवर्कमधून जात नाही. WIFIGATE Manager प्लॅनमध्ये तुम्ही एकापेक्षा जास्त नेटवर्क जतन केली असतील, तर कंट्रोलर आपोआप पुढच्या नेटवर्कशी जोडला जातो."]
     ],
     "quick-guest-invite": [
-      ["आमंत्रण कसे पाठवायचे?","ॲपमध्ये गेट उजवीकडे स्वाइप करून Quick Access उघडा. आमंत्रण लिंक म्हणून पाठवले जाते, उदाहरणार्थ WhatsApp वर, आणि काही सेकंदांत पाहुण्यांपर्यंत पोहोचते."],
-      ["पाहुण्यांना ॲप इन्स्टॉल करावे लागते का?","हो. सुरक्षितता जपली जावी आणि संवाद संरक्षित व एन्क्रिप्टेड राहावा, यासाठी पाहुण्यांना WIFIGATE इन्स्टॉल करून Google किंवा Apple खाते व स्वतःचा फोन नंबर वापरून साइन इन करावे लागते. गेटवर पोहोचल्यावर ते फोनवरून प्रवेशद्वार उघडतात."],
+      ["आमंत्रण कसे पाठवायचे?","ॲपमध्ये सिस्टम उजवीकडे स्वाइप करून Quick Access उघडा. आमंत्रण लिंक म्हणून पाठवले जाते, उदाहरणार्थ WhatsApp वर, आणि काही सेकंदांत पाहुण्यांपर्यंत पोहोचते."],
+      ["पाहुण्यांना ॲप इन्स्टॉल करावे लागते का?","हो. सुरक्षितता जपली जावी आणि संवाद संरक्षित व एन्क्रिप्टेड राहावा, यासाठी पाहुण्यांना WIFIGATE इन्स्टॉल करून Google किंवा Apple खाते व स्वतःचा फोन नंबर वापरून साइन इन करावे लागते. तिथे पोहोचल्यावर ते फोनवरून प्रवेशद्वार उघडतात."],
       ["आमंत्रण किती काळ वैध असते?","नेहमीच्या आमंत्रणात ते कधी सुरू होईल आणि कधी संपेल, हे तुम्ही निवडता. झटपट आमंत्रण, उदाहरणार्थ कुरिअरसाठी, लगेच सुरू होते आणि 15 मिनिटे ते 24 तास वैध असते."],
       ["आमंत्रणे कोण पाठवू शकते?","ॲडमिन, आणि ज्या वापरकर्त्यांना ॲडमिनने पाहुण्यांना आमंत्रण देण्याची परवानगी दिली आहे ते."],
       ["आमंत्रणे रद्द करता येतात का?","हो. प्रत्येक वापरकर्ता स्वतः पाठवलेली सर्व आमंत्रणे एकाच वेळी रद्द करू शकतो आणि ॲडमिन कोणत्याही वापरकर्त्याची आमंत्रणे रद्द करू शकतात."]
@@ -1104,7 +1104,7 @@
   "te": {
     "no-sim-no-router": [
       ["ఇంటర్నెట్ లేకుండా ఫోన్ కంట్రోలర్‌కు ఎలా కనెక్ట్ అవుతుంది?","మీరు ప్రవేశ ద్వారం దగ్గర ఉన్నప్పుడు ఫోన్ Bluetooth ద్వారా నేరుగా కంట్రోలర్‌కు కనెక్ట్ అవుతుంది. మధ్యలో సర్వర్, మొబైల్ నెట్‌వర్క్ లేదా రూటర్ ఏదీ ఉండదు."],
-      ["నా అతిథులు లోపలికి రావడానికి ఇంటర్నెట్ అవసరమా?","ఆహ్వాన లింక్ అందుకోవడానికి, యాప్‌లో సైన్ ఇన్ చేయడానికి మాత్రమే అవసరం. గేట్ దగ్గర వారి ఫోన్ నేరుగా కంట్రోలర్‌కు కనెక్ట్ అవుతుంది, కాబట్టి ఇంటర్నెట్ లేకుండానే తెరవవచ్చు."],
+      ["నా అతిథులు లోపలికి రావడానికి ఇంటర్నెట్ అవసరమా?","ఆహ్వాన లింక్ అందుకోవడానికి, యాప్‌లో సైన్ ఇన్ చేయడానికి మాత్రమే అవసరం. ప్రవేశ ద్వారం దగ్గర వారి ఫోన్ నేరుగా కంట్రోలర్‌కు కనెక్ట్ అవుతుంది, కాబట్టి ఇంటర్నెట్ లేకుండానే తెరవవచ్చు."],
       ["మరి WiFi ఎప్పుడు అవసరం?","WIFIGATE Manager ప్లాన్‌కు మాత్రమే. దీనితో దూరం నుంచి తెరవవచ్చు, ఏ బ్రౌజర్ నుంచైనా యూజర్లను, చరిత్రను నిర్వహించవచ్చు. ఈ ప్లాన్‌లో కంట్రోలర్ 2.4GHz WiFi నెట్‌వర్క్‌కు కనెక్ట్ అవుతుంది. అప్పుడు కూడా ప్రవేశ ద్వారం దగ్గర ఫోన్‌తో తెరవడానికి ఇంటర్నెట్ అవసరం లేదు."],
       ["కనెక్టివిటీకి నెలవారీ బిల్లు ఉంటుందా?","లేదు. ప్రవేశ ద్వారం దగ్గర SIM కార్డ్ గానీ ఇంటర్నెట్ ప్లాన్ గానీ ఉండదు, కాబట్టి కనెక్టివిటీకి నెలవారీ బిల్లు ఉండదు.","* WIFIGATE For Business ప్లాన్‌లకు కనెక్టివిటీ అవసరమైతే, వాటికి ఇది వర్తించదు."]
     ],
@@ -1114,8 +1114,8 @@
       ["WiFi నెట్‌వర్క్ ఆగిపోతే ఏమవుతుంది?","ప్రవేశ ద్వారం దగ్గర ఫోన్‌తో ఎప్పటిలాగే తెరవవచ్చు, ఎందుకంటే అది నెట్‌వర్క్ ద్వారా జరగదు. WIFIGATE Manager ప్లాన్‌లో మీరు ఒకటి కంటే ఎక్కువ నెట్‌వర్క్‌లు సేవ్ చేసి ఉంటే, కంట్రోలర్ దానంతట అదే తర్వాతి నెట్‌వర్క్‌కు మారుతుంది."]
     ],
     "quick-guest-invite": [
-      ["ఆహ్వానం ఎలా పంపాలి?","యాప్‌లో గేట్‌ను కుడివైపుకు స్వైప్ చేస్తే Quick Access తెరుచుకుంటుంది. ఆహ్వానాన్ని లింక్‌గా పంపవచ్చు, ఉదాహరణకు WhatsAppలో. అది కొన్ని సెకన్లలోనే అతిథికి చేరుతుంది."],
-      ["అతిథి యాప్ ఇన్‌స్టాల్ చేసుకోవాలా?","అవును. భద్రత కోసం, సురక్షితమైన ఎన్‌క్రిప్టెడ్ ప్రోటోకాల్ వాడేందుకు, అతిథి WIFIGATE ఇన్‌స్టాల్ చేసుకుని Google లేదా Apple ఖాతాతో, తన ఫోన్ నంబర్‌తో సైన్ ఇన్ చేయాలి. గేట్ దగ్గరికి వచ్చాక ఫోన్ నుంచి తెరవవచ్చు."],
+      ["ఆహ్వానం ఎలా పంపాలి?","యాప్‌లో సిస్టమ్‌ను కుడివైపుకు స్వైప్ చేస్తే Quick Access తెరుచుకుంటుంది. ఆహ్వానాన్ని లింక్‌గా పంపవచ్చు, ఉదాహరణకు WhatsAppలో. అది కొన్ని సెకన్లలోనే అతిథికి చేరుతుంది."],
+      ["అతిథి యాప్ ఇన్‌స్టాల్ చేసుకోవాలా?","అవును. భద్రత కోసం, సురక్షితమైన ఎన్‌క్రిప్టెడ్ ప్రోటోకాల్ వాడేందుకు, అతిథి WIFIGATE ఇన్‌స్టాల్ చేసుకుని Google లేదా Apple ఖాతాతో, తన ఫోన్ నంబర్‌తో సైన్ ఇన్ చేయాలి. అక్కడికి చేరుకున్నాక ఫోన్ నుంచి తెరవవచ్చు."],
       ["ఆహ్వానం ఎంతసేపు చెల్లుతుంది?","సాధారణ ఆహ్వానం ఎప్పుడు మొదలవ్వాలో, ఎప్పుడు ముగియాలో మీరే ఎంచుకుంటారు. త్వరిత ఆహ్వానం, ఉదాహరణకు కొరియర్‌కు పంపేది, వెంటనే మొదలై 15 నిమిషాల నుంచి 24 గంటల వరకు చెల్లుతుంది."],
       ["ఆహ్వానాలు ఎవరు పంపవచ్చు?","అడ్మిన్‌లు, అలాగే అతిథులను ఆహ్వానించడానికి అడ్మిన్ అనుమతించిన యూజర్లు."],
       ["ఆహ్వానాలను రద్దు చేయవచ్చా?","అవును. ప్రతి యూజర్ తాను పంపిన ఆహ్వానాలన్నింటినీ ఒకేసారి రద్దు చేయవచ్చు. ఏ యూజర్ పంపిన ఆహ్వానాలనైనా అడ్మిన్ రద్దు చేయగలరు."]
@@ -1162,7 +1162,7 @@
   "zh-Hans": {
     "no-sim-no-router": [
       ["没有网络，手机怎么连接控制器？","在门口附近时，手机通过 Bluetooth 直接连接控制器，不经过服务器、移动网络或路由器。"],
-      ["访客需要联网才能进门吗？","只有接收邀请链接和登录 App 时需要联网。开门时，访客就在大门旁，手机直接连接控制器，无需联网。"],
+      ["访客需要联网才能进门吗？","只有接收邀请链接和登录 App 时需要联网。开门时，访客就在入口旁，手机直接连接控制器，无需联网。"],
       ["那什么时候需要 WiFi？","只有 WIFIGATE Manager 方案需要。该方案支持在任意浏览器中远程开门、管理用户和查看通行记录，控制器需要连接 2.4GHz 频段的 WiFi 网络。即便如此，在门口用手机开门仍然无需联网。"],
       ["每个月有通信费用吗？","没有。出入口没有 SIM 卡，也没有流量套餐，因此没有每月的通信账单。","* 需要网络通信的 WIFIGATE For Business 方案除外。"]
     ],
@@ -1172,8 +1172,8 @@
       ["WiFi 网络断了会怎样？","在门口用手机开门不受影响，因为它不经过网络。使用 WIFIGATE Manager 方案时，如果您保存了多个网络，控制器会自动切换到下一个。"]
     ],
     "quick-guest-invite": [
-      ["怎么发送邀请？","在 App 中向右滑动大门，进入 Quick Access。邀请以链接形式发送，例如通过 WhatsApp，几秒钟就能送达访客。"],
-      ["访客需要安装 App 吗？","需要。为了保障安全，并确保通信受到保护和加密，访客需安装 WIFIGATE，并用 Google 或 Apple 账号以及自己的手机号码登录。到了大门口，用手机即可开门。"],
+      ["怎么发送邀请？","在 App 中的系统卡片上向右滑动，进入 Quick Access。邀请以链接形式发送，例如通过 WhatsApp，几秒钟就能送达访客。"],
+      ["访客需要安装 App 吗？","需要。为了保障安全，并确保通信受到保护和加密，访客需安装 WIFIGATE，并用 Google 或 Apple 账号以及自己的手机号码登录。到达后，用手机即可开门。"],
       ["邀请的有效期是多久？","普通邀请可以选择开始和结束时间。快速邀请（例如发给快递员）立即生效，有效期为 15 分钟到 24 小时。"],
       ["谁可以发送邀请？","管理员，以及经管理员允许邀请访客的用户。"],
       ["可以撤销邀请吗？","可以。每位用户都能一次性撤销自己发出的所有邀请，管理员可以撤销任何用户发出的邀请。"]
@@ -1220,7 +1220,7 @@
   "zh-Hant": {
     "no-sim-no-router": [
       ["沒有網路，手機要怎麼連上控制器？","您在入口附近時，手機會透過 Bluetooth 直接連上控制器，不經過伺服器、行動網路或路由器。"],
-      ["我的訪客需要網路才能進入嗎？","只有接收邀請連結和登入 App 時才需要。開門時，訪客在大門旁用手機直接連上控制器，不需要網路。"],
+      ["我的訪客需要網路才能進入嗎？","只有接收邀請連結和登入 App 時才需要。開門時，訪客在入口旁用手機直接連上控制器，不需要網路。"],
       ["那什麼時候才需要 WiFi？","只有 WIFIGATE Manager 方案需要，這個方案讓您從任何瀏覽器遠端開門、管理使用者並查看紀錄。使用此方案時，控制器會連上 2.4GHz 的 WiFi 網路。即便如此，在入口旁用手機開門仍然不需要網路。"],
       ["每個月要付通訊費嗎？","不用。入口處沒有 SIM 卡，也沒有行動數據方案，所以沒有每月的通訊費。","* WIFIGATE For Business 方案若需要數據連線，則不在此限。"]
     ],
@@ -1230,8 +1230,8 @@
       ["WiFi 網路斷線時會怎麼樣？","在入口旁用手機開門不受影響，因為過程不經過網路。使用 WIFIGATE Manager 方案時，如果您儲存了多組網路，控制器會自動切換到下一組。"]
     ],
     "quick-guest-invite": [
-      ["如何傳送邀請？","在 App 中將大門向右滑，即可開啟 Quick Access。邀請會以連結形式傳送，例如透過 WhatsApp，幾秒內就會送到訪客手上。"],
-      ["訪客需要安裝 App 嗎？","需要。為了確保安全，並使用受保護的加密協定，訪客需安裝 WIFIGATE，再以 Google 或 Apple 帳號和自己的手機號碼登入。抵達大門時，用手機開門即可。"],
+      ["如何傳送邀請？","在 App 中的系統卡片上向右滑動，即可開啟 Quick Access。邀請會以連結形式傳送，例如透過 WhatsApp，幾秒內就會送到訪客手上。"],
+      ["訪客需要安裝 App 嗎？","需要。為了確保安全，並使用受保護的加密協定，訪客需安裝 WIFIGATE，再以 Google 或 Apple 帳號和自己的手機號碼登入。抵達時，用手機開門即可。"],
       ["邀請的有效時間有多長？","一般邀請可以自行設定開始與結束時間。快速邀請（例如給外送員的邀請）會立即生效，有效時間從 15 分鐘到 24 小時。"],
       ["誰可以傳送邀請？","管理員，以及獲管理員允許邀請訪客的使用者。"],
       ["可以撤銷邀請嗎？","可以。每位使用者都能一次撤銷自己傳送的所有邀請，管理員則可以撤銷任何使用者的邀請。"]
@@ -1278,7 +1278,7 @@
   "ja": {
     "no-sim-no-router": [
       ["インターネットなしで、スマートフォンはどうやってコントローラーにつながるのですか？","入口の近くにいるとき、スマートフォンが Bluetooth でコントローラーに直接つながります。サーバー、携帯電話回線、ルーターは経由しません。"],
-      ["ゲストが入るのにインターネットは必要ですか？","必要なのは、招待リンクを受け取ってアプリにログインするときだけです。入口は、ゲートのそばでコントローラーに直接接続して開けるため、インターネットは要りません。"],
+      ["ゲストが入るのにインターネットは必要ですか？","必要なのは、招待リンクを受け取ってアプリにログインするときだけです。入口は、その場でコントローラーに直接接続して開けるため、インターネットは要りません。"],
       ["では、Wi-Fi が必要なのはどんなときですか？","WIFIGATE Manager プランを使うときだけです。どのブラウザからでも、遠隔で開けたり、ユーザーや履歴を管理したりできるプランで、コントローラーを 2.4GHz の Wi-Fi ネットワークに接続します。その場合でも、入口の近くでスマートフォンから開けるときは、インターネットなしで使えます。"],
       ["毎月の通信料はかかりますか？","いいえ。入口には SIM カードもデータ通信プランもないので、毎月の通信料はかかりません。","* 通信回線が必要な場合の WIFIGATE For Business プランを除きます。"]
     ],
@@ -1288,8 +1288,8 @@
       ["Wi-Fi ネットワークが切れたらどうなりますか？","入口の近くでスマートフォンから開ける操作は、ネットワークを経由しないため、そのまま使えます。WIFIGATE Manager プランで複数のネットワークを保存している場合は、コントローラーが自動で次のネットワークに切り替えます。"]
     ],
     "quick-guest-invite": [
-      ["招待はどうやって送りますか？","アプリでゲートを右にスワイプし、Quick Access を開きます。招待は WhatsApp などでリンクとして送信され、数秒でゲストに届きます。"],
-      ["ゲストもアプリをインストールする必要がありますか？","はい。セキュリティを確保し、通信を暗号化して保護するために、ゲストは WIFIGATE をインストールし、Google または Apple のアカウントと自分の電話番号でログインします。ゲートに着いたら、スマートフォンで入口を開けます。"],
+      ["招待はどうやって送りますか？","アプリでシステムのカードを右にスワイプし、Quick Access を開きます。招待は WhatsApp などでリンクとして送信され、数秒でゲストに届きます。"],
+      ["ゲストもアプリをインストールする必要がありますか？","はい。セキュリティを確保し、通信を暗号化して保護するために、ゲストは WIFIGATE をインストールし、Google または Apple のアカウントと自分の電話番号でログインします。現地に着いたら、スマートフォンで入口を開けます。"],
       ["招待の有効期間はどれくらいですか？","通常の招待では、開始と終了のタイミングを選べます。配達員などに送るクイック招待はすぐに有効になり、有効期間は 15 分から 24 時間までです。"],
       ["招待を送れるのは誰ですか？","管理者と、ゲストの招待を管理者から許可されたユーザーです。"],
       ["招待を取り消すことはできますか？","はい。どのユーザーも、自分が送った招待をまとめて取り消せます。管理者は、どのユーザーの招待でも取り消せます。"]
@@ -1336,7 +1336,7 @@
   "ko": {
     "no-sim-no-router": [
       ["인터넷 없이 스마트폰이 어떻게 컨트롤러에 연결되나요?","출입구 근처에 있으면 스마트폰이 Bluetooth로 컨트롤러에 직접 연결됩니다. 서버나 이동통신망, 공유기를 거치지 않습니다."],
-      ["게스트가 들어오려면 인터넷이 필요한가요?","초대 링크를 받고 앱에 로그인할 때만 필요합니다. 출입구를 열 때는 게이트 앞에서 스마트폰이 컨트롤러에 직접 연결되므로 인터넷이 필요 없습니다."],
+      ["게스트가 들어오려면 인터넷이 필요한가요?","초대 링크를 받고 앱에 로그인할 때만 필요합니다. 출입구를 열 때는 그 앞에서 스마트폰이 컨트롤러에 직접 연결되므로 인터넷이 필요 없습니다."],
       ["그럼 WiFi는 언제 필요한가요?","WIFIGATE Manager 요금제에서만 필요합니다. 어떤 브라우저에서든 원격으로 출입구를 열고 사용자와 기록을 관리할 수 있는 요금제로, 컨트롤러를 2.4GHz WiFi 네트워크에 연결합니다. 이때도 출입구 근처에서는 인터넷 없이 스마트폰으로 열 수 있습니다."],
       ["매달 내는 통신 요금이 있나요?","아니요. 출입구에 SIM 카드도 데이터 요금제도 없으므로 매달 내는 통신 요금이 없습니다.","* WIFIGATE For Business 요금제에서 데이터 통신 연결이 필요한 경우는 제외됩니다."]
     ],
@@ -1346,8 +1346,8 @@
       ["WiFi 네트워크가 끊기면 어떻게 되나요?","출입구 근처에서는 네트워크를 거치지 않으므로 스마트폰으로 계속 열 수 있습니다. WIFIGATE Manager 요금제에서 네트워크를 두 개 이상 저장해 두었다면 컨트롤러가 알아서 다음 네트워크로 전환합니다."]
     ],
     "quick-guest-invite": [
-      ["초대는 어떻게 보내나요?","앱에서 게이트를 오른쪽으로 밀어 Quick Access를 여세요. 초대는 WhatsApp 등을 통해 링크로 전송되며, 몇 초 안에 게스트에게 도착합니다."],
-      ["게스트도 앱을 설치해야 하나요?","네. 보안을 유지하고 통신을 암호화해 보호하기 위해, 게스트는 WIFIGATE를 설치하고 Google 또는 Apple 계정과 본인 전화번호로 로그인합니다. 게이트에 도착하면 스마트폰으로 출입구를 엽니다."],
+      ["초대는 어떻게 보내나요?","앱에서 시스템 카드를 오른쪽으로 밀어 Quick Access를 여세요. 초대는 WhatsApp 등을 통해 링크로 전송되며, 몇 초 안에 게스트에게 도착합니다."],
+      ["게스트도 앱을 설치해야 하나요?","네. 보안을 유지하고 통신을 암호화해 보호하기 위해, 게스트는 WIFIGATE를 설치하고 Google 또는 Apple 계정과 본인 전화번호로 로그인합니다. 도착하면 스마트폰으로 출입구를 엽니다."],
       ["초대는 얼마 동안 유효한가요?","일반 초대는 시작 시간과 종료 시간을 직접 정합니다. 택배 기사 등에게 보내는 빠른 초대는 바로 시작되며 15분에서 24시간까지 유효합니다."],
       ["초대는 누가 보낼 수 있나요?","관리자, 그리고 관리자가 게스트 초대를 허용한 사용자가 보낼 수 있습니다."],
       ["초대를 취소할 수 있나요?","네. 사용자는 자신이 보낸 초대를 한꺼번에 모두 취소할 수 있고, 관리자는 모든 사용자의 초대를 취소할 수 있습니다."]
@@ -1394,7 +1394,7 @@
   "da": {
     "no-sim-no-router": [
       ["Hvordan får telefonen forbindelse til controlleren uden internet?","Når du er ved indgangen, opretter telefonen forbindelse direkte til controlleren via Bluetooth. Forbindelsen går ikke gennem en server, mobilnettet eller en router."],
-      ["Skal mine gæster have internet for at komme ind?","Kun for at modtage invitationslinket og logge ind i appen. Selve indgangen åbner de ved porten, direkte via controlleren og uden internet."],
+      ["Skal mine gæster have internet for at komme ind?","Kun for at modtage invitationslinket og logge ind i appen. Selve indgangen åbner de på stedet, direkte via controlleren og uden internet."],
       ["Hvornår skal jeg så bruge WiFi?","Kun med WIFIGATE Manager-planen, som giver dig fjernåbning, brugerstyring og historik fra enhver browser. Med den plan er controlleren forbundet til et WiFi-netværk på 2,4 GHz. Selv da kan du åbne med telefonen ved indgangen uden internet."],
       ["Er der en månedlig regning for dataforbindelsen?","Nej. Der er hverken SIM-kort eller dataabonnement ved indgangen, så der kommer ingen månedlig regning for dataforbindelsen.","* Gælder ikke WIFIGATE For Business-planer, hvis de kræver en dataforbindelse."]
     ],
@@ -1404,8 +1404,8 @@
       ["Hvad sker der, når WiFi-netværket går ned?","Du kan stadig åbne med telefonen ved indgangen, fordi det ikke sker via netværket. Hvis du har WIFIGATE Manager-planen og har gemt mere end ét netværk, skifter controlleren selv til det næste."]
     ],
     "quick-guest-invite": [
-      ["Hvordan sender jeg en invitation?","I appen swiper du porten til højre for at komme til Quick Access. Invitationen sendes som et link, for eksempel på WhatsApp, og når frem til gæsten på få sekunder."],
-      ["Skal gæsten installere appen?","Ja. For at adgangen skal være sikker og foregå via en beskyttet og krypteret protokol, installerer gæsten WIFIGATE og logger ind med en Google- eller Apple-konto og sit telefonnummer. Ved porten åbner gæsten indgangen med telefonen."],
+      ["Hvordan sender jeg en invitation?","I appen swiper du systemet til højre for at komme til Quick Access. Invitationen sendes som et link, for eksempel på WhatsApp, og når frem til gæsten på få sekunder."],
+      ["Skal gæsten installere appen?","Ja. For at adgangen skal være sikker og foregå via en beskyttet og krypteret protokol, installerer gæsten WIFIGATE og logger ind med en Google- eller Apple-konto og sit telefonnummer. Ved ankomsten åbner gæsten indgangen med telefonen."],
       ["Hvor længe gælder en invitation?","Ved en almindelig invitation vælger du, hvornår den starter og slutter. En hurtig invitation, for eksempel til et bud, starter med det samme og kan vare fra 15 minutter til 24 timer."],
       ["Hvem kan sende invitationer?","Administratorerne og de brugere, som administratoren har givet lov til at invitere gæster."],
       ["Kan jeg annullere invitationer?","Ja. Alle brugere kan annullere samtlige invitationer, de har sendt, på én gang, og administratoren kan annullere alle brugeres invitationer."]
@@ -1452,7 +1452,7 @@
   "sv": {
     "no-sim-no-router": [
       ["Hur ansluter mobilen till styrenheten utan internet?","Mobilen ansluter direkt till styrenheten via Bluetooth när du är nära ingången. Anslutningen går inte via någon server, något mobilnät eller någon router."],
-      ["Behöver mina gäster internet för att komma in?","Bara för att ta emot inbjudningslänken och logga in i appen. Väl på plats vid grinden öppnar de via en direkt anslutning till styrenheten, utan internet."],
+      ["Behöver mina gäster internet för att komma in?","Bara för att ta emot inbjudningslänken och logga in i appen. Väl på plats öppnar de via en direkt anslutning till styrenheten, utan internet."],
       ["När behövs WiFi ändå?","Bara med WIFIGATE Manager-planen, som gör det möjligt att öppna på distans och hantera användare och historik från valfri webbläsare. Med den planen ansluts styrenheten till ett WiFi-nätverk på 2,4 GHz. Även då går det att öppna med mobilen vid ingången utan internet."],
       ["Tillkommer någon månadskostnad för uppkoppling?","Nej. Vid ingången finns varken SIM-kort eller dataabonnemang, och därför ingen månadskostnad för uppkoppling.","* Undantag: planerna i WIFIGATE For Business, om de kräver uppkoppling."]
     ],
@@ -1462,8 +1462,8 @@
       ["Vad händer om WiFi-nätverket går ner?","Du kan fortfarande öppna med mobilen vid ingången, eftersom det inte går via nätverket. Om du har WIFIGATE Manager-planen och har sparat fler än ett nätverk byter styrenheten själv till nästa."]
     ],
     "quick-guest-invite": [
-      ["Hur skickar jag en inbjudan?","Svep grinden åt höger i appen för att komma till Quick Access. Inbjudan skickas som en länk, till exempel via WhatsApp, och når gästen inom några sekunder."],
-      ["Behöver gästen installera appen?","Ja. För att åtkomsten ska vara säker och gå via ett skyddat och krypterat protokoll installerar gästen WIFIGATE och loggar in med ett Google- eller Apple-konto och sitt telefonnummer. Väl framme vid grinden öppnar gästen med mobilen."],
+      ["Hur skickar jag en inbjudan?","Svep systemet åt höger i appen för att komma till Quick Access. Inbjudan skickas som en länk, till exempel via WhatsApp, och når gästen inom några sekunder."],
+      ["Behöver gästen installera appen?","Ja. För att åtkomsten ska vara säker och gå via ett skyddat och krypterat protokoll installerar gästen WIFIGATE och loggar in med ett Google- eller Apple-konto och sitt telefonnummer. Väl framme öppnar gästen med mobilen."],
       ["Hur länge gäller en inbjudan?","För en vanlig inbjudan väljer du när den börjar och slutar gälla. En snabbinbjudan, till exempel till ett bud, börjar gälla direkt och är giltig i mellan 15 minuter och 24 timmar."],
       ["Vem kan skicka inbjudningar?","Administratörer, och användare som administratören har gett behörighet att bjuda in gäster."],
       ["Går det att återkalla inbjudningar?","Ja. Varje användare kan återkalla alla sina skickade inbjudningar på en gång, och administratören kan återkalla vilken användares inbjudningar som helst."]
@@ -1510,7 +1510,7 @@
   "el": {
     "no-sim-no-router": [
       ["Πώς συνδέεται το κινητό με τον ελεγκτή χωρίς διαδίκτυο;","Όταν βρίσκεστε κοντά στην είσοδο, το κινητό συνδέεται απευθείας με τον ελεγκτή μέσω Bluetooth. Η σύνδεση δεν περνά από διακομιστή, δίκτυο κινητής τηλεφωνίας ή router."],
-      ["Χρειάζονται διαδίκτυο οι επισκέπτες μου για να μπουν;","Μόνο για να λάβουν τον σύνδεσμο της πρόσκλησης και να συνδεθούν στην εφαρμογή. Το άνοιγμα της εισόδου γίνεται δίπλα στην πύλη, με απευθείας σύνδεση με τον ελεγκτή, χωρίς διαδίκτυο."],
+      ["Χρειάζονται διαδίκτυο οι επισκέπτες μου για να μπουν;","Μόνο για να λάβουν τον σύνδεσμο της πρόσκλησης και να συνδεθούν στην εφαρμογή. Το άνοιγμα της εισόδου γίνεται επιτόπου, με απευθείας σύνδεση με τον ελεγκτή, χωρίς διαδίκτυο."],
       ["Πότε χρειάζεται τελικά WiFi;","Μόνο στο πρόγραμμα WIFIGATE Manager, που επιτρέπει άνοιγμα από απόσταση, διαχείριση χρηστών και πρόσβαση στο ιστορικό από οποιοδήποτε πρόγραμμα περιήγησης. Με το WIFIGATE Manager, ο ελεγκτής συνδέεται σε δίκτυο WiFi στα 2.4GHz. Ακόμη και τότε, το άνοιγμα από το κινητό κοντά στην είσοδο λειτουργεί χωρίς διαδίκτυο."],
       ["Υπάρχει μηνιαίος λογαριασμός για τη σύνδεση;","Όχι. Στην είσοδο δεν υπάρχει κάρτα SIM ούτε πακέτο δεδομένων, άρα δεν υπάρχει μηνιαίος λογαριασμός για τη σύνδεση.","* Εκτός από τα προγράμματα WIFIGATE For Business, αν χρειάζονται σύνδεση δεδομένων."]
     ],
@@ -1520,8 +1520,8 @@
       ["Τι γίνεται όταν πέφτει το δίκτυο WiFi;","Το άνοιγμα από το κινητό κοντά στην είσοδο συνεχίζει να λειτουργεί, γιατί δεν περνά από το δίκτυο. Στο πρόγραμμα WIFIGATE Manager, αν έχετε αποθηκεύσει περισσότερα από ένα δίκτυα, ο ελεγκτής περνά μόνος του στο επόμενο."]
     ],
     "quick-guest-invite": [
-      ["Πώς στέλνω μια πρόσκληση;","Στην εφαρμογή, σύρετε την πύλη προς τα δεξιά για να ανοίξετε το Quick Access. Η πρόσκληση στέλνεται ως σύνδεσμος, για παράδειγμα στο WhatsApp, και φτάνει στον επισκέπτη μέσα σε δευτερόλεπτα."],
-      ["Πρέπει ο επισκέπτης να εγκαταστήσει την εφαρμογή;","Ναι. Για λόγους ασφάλειας και για προστατευμένη, κρυπτογραφημένη επικοινωνία, ο επισκέπτης εγκαθιστά το WIFIGATE και συνδέεται με λογαριασμό Google ή Apple και τον αριθμό του κινητού του. Όταν φτάσει στην πύλη, ανοίγει την είσοδο από το κινητό."],
+      ["Πώς στέλνω μια πρόσκληση;","Στην εφαρμογή, σύρετε το σύστημα προς τα δεξιά για να ανοίξετε το Quick Access. Η πρόσκληση στέλνεται ως σύνδεσμος, για παράδειγμα στο WhatsApp, και φτάνει στον επισκέπτη μέσα σε δευτερόλεπτα."],
+      ["Πρέπει ο επισκέπτης να εγκαταστήσει την εφαρμογή;","Ναι. Για λόγους ασφάλειας και για προστατευμένη, κρυπτογραφημένη επικοινωνία, ο επισκέπτης εγκαθιστά το WIFIGATE και συνδέεται με λογαριασμό Google ή Apple και τον αριθμό του κινητού του. Όταν φτάσει, ανοίγει την είσοδο από το κινητό."],
       ["Για πόσο ισχύει μια πρόσκληση;","Στην κανονική πρόσκληση επιλέγετε εσείς πότε αρχίζει και πότε λήγει. Η γρήγορη πρόσκληση, για παράδειγμα για έναν διανομέα, αρχίζει αμέσως και ισχύει από 15 λεπτά έως 24 ώρες."],
       ["Ποιος μπορεί να στέλνει προσκλήσεις;","Οι διαχειριστές, καθώς και οι χρήστες στους οποίους ο διαχειριστής έχει επιτρέψει να προσκαλούν επισκέπτες."],
       ["Μπορώ να ακυρώσω προσκλήσεις;","Ναι. Κάθε χρήστης μπορεί να ακυρώσει με μία κίνηση όλες τις προσκλήσεις που έχει στείλει, και ο διαχειριστής μπορεί να ακυρώσει τις προσκλήσεις οποιουδήποτε χρήστη."]
@@ -1568,7 +1568,7 @@
   "ro": {
     "no-sim-no-router": [
       ["Cum se conectează telefonul la controler fără internet?","Când sunteți lângă intrare, telefonul se conectează direct la controler, prin Bluetooth. Conexiunea nu trece printr-un server, prin rețeaua mobilă sau printr-un router."],
-      ["Oaspeții mei au nevoie de internet ca să intre?","Doar pentru a primi linkul de invitație și a se conecta în aplicație. Intrarea propriu-zisă o deschid lângă poartă, direct prin controler, fără internet."],
+      ["Oaspeții mei au nevoie de internet ca să intre?","Doar pentru a primi linkul de invitație și a se conecta în aplicație. Intrarea propriu-zisă o deschid la fața locului, direct prin controler, fără internet."],
       ["Și totuși, când este nevoie de Wi-Fi?","Doar în planul WIFIGATE Manager, care permite deschiderea de la distanță și gestionarea utilizatorilor și a istoricului din orice browser. În acest plan, controlerul se conectează la o rețea Wi-Fi de 2,4 GHz. Chiar și atunci, deschiderea de pe telefon lângă intrare funcționează fără internet."],
       ["Există o factură lunară pentru comunicații?","Nu. La intrare nu există card SIM și nici abonament de date mobile, deci nu există nicio factură lunară pentru comunicații.","* Cu excepția planurilor WIFIGATE For Business, dacă au nevoie de o conexiune de date."]
     ],
@@ -1578,8 +1578,8 @@
       ["Ce se întâmplă când cade rețeaua Wi-Fi?","Deschiderea de pe telefon lângă intrare funcționează în continuare, pentru că nu trece prin rețea. În planul WIFIGATE Manager, dacă ați salvat mai multe rețele, controlerul trece singur la următoarea."]
     ],
     "quick-guest-invite": [
-      ["Cum trimit o invitație?","În aplicație, glisați poarta spre dreapta și ajungeți la Quick Access. Invitația se trimite ca link, de exemplu pe WhatsApp, și ajunge la oaspete în câteva secunde."],
-      ["Oaspetele trebuie să instaleze aplicația?","Da. Pentru securitate și pentru o comunicare protejată și criptată, oaspetele instalează WIFIGATE și se conectează cu un cont Google sau Apple și cu numărul său de telefon. Când ajunge la poartă, deschide intrarea de pe telefon."],
+      ["Cum trimit o invitație?","În aplicație, glisați sistemul spre dreapta și ajungeți la Quick Access. Invitația se trimite ca link, de exemplu pe WhatsApp, și ajunge la oaspete în câteva secunde."],
+      ["Oaspetele trebuie să instaleze aplicația?","Da. Pentru securitate și pentru o comunicare protejată și criptată, oaspetele instalează WIFIGATE și se conectează cu un cont Google sau Apple și cu numărul său de telefon. Când ajunge, deschide intrarea de pe telefon."],
       ["Cât timp este valabilă invitația?","La o invitație obișnuită alegeți când începe și când se termină. O invitație rapidă, de exemplu pentru un curier, începe imediat și este valabilă între 15 minute și 24 de ore."],
       ["Cine poate trimite invitații?","Administratorii și utilizatorii cărora administratorul le-a permis să invite oaspeți."],
       ["Pot anula invitațiile?","Da. Orice utilizator poate anula dintr-o singură mișcare toate invitațiile pe care le-a trimis, iar administratorul poate anula invitațiile oricărui utilizator."]
@@ -1626,7 +1626,7 @@
   "hr": {
     "no-sim-no-router": [
       ["Kako se telefon povezuje s kontrolerom bez interneta?","Kad ste blizu ulaza, telefon se povezuje izravno s kontrolerom putem Bluetootha. Veza ne ide preko poslužitelja, mobilne mreže ni usmjerivača."],
-      ["Treba li mojim gostima internet da bi ušli?","Samo da bi primili poveznicu s pozivnicom i prijavili se u aplikaciju. Sam ulaz otvaraju kad su pokraj vrata, izravnom vezom s kontrolerom, bez interneta."],
+      ["Treba li mojim gostima internet da bi ušli?","Samo da bi primili poveznicu s pozivnicom i prijavili se u aplikaciju. Sam ulaz otvaraju na licu mjesta, izravnom vezom s kontrolerom, bez interneta."],
       ["Kad je WiFi ipak potreban?","Samo uz paket WIFIGATE Manager, koji omogućuje otvaranje na daljinu, upravljanje korisnicima i pregled povijesti iz bilo kojeg preglednika. Uz taj se paket kontroler povezuje s WiFi mrežom na 2.4 GHz. Ni tada za otvaranje telefonom blizu ulaza nije potreban internet."],
       ["Postoji li mjesečni račun za komunikaciju?","Ne. Na ulazu nema ni SIM kartice ni podatkovnog paketa, pa nema ni mjesečnog računa za komunikaciju.","* Iznimka su paketi WIFIGATE For Business, ako je za njih potrebna podatkovna veza."]
     ],
@@ -1636,8 +1636,8 @@
       ["Što se događa kad WiFi mreža padne?","Otvaranje telefonom blizu ulaza radi i dalje jer ne ide preko mreže. Ako ste uz paket WIFIGATE Manager spremili više od jedne mreže, kontroler se sam prebacuje na sljedeću."]
     ],
     "quick-guest-invite": [
-      ["Kako se šalje pozivnica?","U aplikaciji povucite vrata udesno do opcije Quick Access. Pozivnica se šalje kao poveznica, primjerice putem WhatsAppa, i stiže gostu za nekoliko sekundi."],
-      ["Mora li gost instalirati aplikaciju?","Da. Kako bi otvaranje bilo sigurno, uz zaštićen i šifriran protokol, gost instalira WIFIGATE i prijavljuje se Googleovim ili Appleovim računom i svojim brojem telefona. Kad stigne do vrata, ulaz otvara telefonom."],
+      ["Kako se šalje pozivnica?","U aplikaciji povucite sustav udesno do opcije Quick Access. Pozivnica se šalje kao poveznica, primjerice putem WhatsAppa, i stiže gostu za nekoliko sekundi."],
+      ["Mora li gost instalirati aplikaciju?","Da. Kako bi otvaranje bilo sigurno, uz zaštićen i šifriran protokol, gost instalira WIFIGATE i prijavljuje se Googleovim ili Appleovim računom i svojim brojem telefona. Kad stigne, ulaz otvara telefonom."],
       ["Koliko dugo vrijedi pozivnica?","Kod obične pozivnice birate kad počinje vrijediti i kad istječe. Brza pozivnica, primjerice za dostavljača, počinje odmah i vrijedi od 15 minuta do 24 sata."],
       ["Tko može slati pozivnice?","Administratori i korisnici kojima je administrator odobrio pozivanje gostiju."],
       ["Mogu li se pozivnice opozvati?","Da. Svaki korisnik može odjednom opozvati sve pozivnice koje je poslao, a administrator može opozvati pozivnice bilo kojeg korisnika."]
@@ -1684,7 +1684,7 @@
   "fi": {
     "no-sim-no-router": [
       ["Miten puhelin yhdistyy ohjaimeen ilman nettiä?","Kun olet sisäänkäynnin lähellä, puhelin yhdistyy ohjaimeen suoraan Bluetooth-yhteydellä. Yhteys ei kulje palvelimen, mobiiliverkon eikä reitittimen kautta."],
-      ["Tarvitsevatko vieraani nettiyhteyden päästäkseen sisään?","Vain kutsulinkin vastaanottamiseen ja sovellukseen kirjautumiseen. Itse sisäänkäynnin he avaavat portin luona suoraan ohjaimen kautta, ilman nettiä."],
+      ["Tarvitsevatko vieraani nettiyhteyden päästäkseen sisään?","Vain kutsulinkin vastaanottamiseen ja sovellukseen kirjautumiseen. Itse sisäänkäynnin he avaavat paikan päällä suoraan ohjaimen kautta, ilman nettiä."],
       ["Milloin WiFi-yhteyttä sitten tarvitaan?","Vain WIFIGATE Manager -paketissa, jolla avaat sisäänkäynnin etänä ja hallitset käyttäjiä ja historiaa millä tahansa selaimella. Tässä paketissa ohjain yhdistetään 2,4 GHz:n WiFi-verkkoon. Silloinkin avaaminen puhelimella sisäänkäynnin luona toimii ilman nettiä."],
       ["Tuleeko tietoliikenteestä kuukausilasku?","Ei. Sisäänkäynnillä ei ole SIM-korttia eikä datapakettia, joten tietoliikenteestä ei tule kuukausilaskua.","* Poikkeuksena WIFIGATE For Business -paketit, jos niissä tarvitaan tietoliikenneyhteyttä."]
     ],
@@ -1694,8 +1694,8 @@
       ["Mitä tapahtuu, kun WiFi-verkko katkeaa?","Avaaminen puhelimella sisäänkäynnin luona toimii edelleen, koska se ei kulje verkon kautta. Jos olet WIFIGATE Manager -paketissa tallentanut useamman kuin yhden verkon, ohjain siirtyy itse seuraavaan."]
     ],
     "quick-guest-invite": [
-      ["Miten kutsu lähetetään?","Pyyhkäise porttia sovelluksessa oikealle, niin Quick Access avautuu. Kutsu lähetetään linkkinä, esimerkiksi WhatsAppissa, ja vieras saa sen sekunneissa."],
-      ["Pitääkö vieraan asentaa sovellus?","Kyllä. Turvallisuuden sekä suojatun ja salatun yhteyden varmistamiseksi vieras asentaa WIFIGATEn ja kirjautuu Google- tai Apple-tilillään ja puhelinnumerollaan. Portille saavuttuaan hän avaa sisäänkäynnin puhelimellaan."],
+      ["Miten kutsu lähetetään?","Pyyhkäise järjestelmää sovelluksessa oikealle, niin Quick Access avautuu. Kutsu lähetetään linkkinä, esimerkiksi WhatsAppissa, ja vieras saa sen sekunneissa."],
+      ["Pitääkö vieraan asentaa sovellus?","Kyllä. Turvallisuuden sekä suojatun ja salatun yhteyden varmistamiseksi vieras asentaa WIFIGATEn ja kirjautuu Google- tai Apple-tilillään ja puhelinnumerollaan. Paikalle saavuttuaan hän avaa sisäänkäynnin puhelimellaan."],
       ["Kuinka kauan kutsu on voimassa?","Tavallisessa kutsussa valitset, milloin se alkaa ja milloin se päättyy. Pikakutsu, esimerkiksi lähetille, alkaa heti ja on voimassa 15 minuutista 24 tuntiin."],
       ["Kuka voi lähettää kutsuja?","Ylläpitäjät sekä käyttäjät, joille ylläpitäjä on antanut luvan kutsua vieraita."],
       ["Voiko kutsut perua?","Kyllä. Jokainen käyttäjä voi perua kaikki lähettämänsä kutsut kerralla, ja ylläpitäjä voi perua kenen tahansa käyttäjän kutsut."]
@@ -1742,7 +1742,7 @@
   "bg": {
     "no-sim-no-router": [
       ["Как телефонът се свързва с контролера без интернет?","Когато сте близо до входа, телефонът се свързва директно с контролера по Bluetooth. Връзката не минава през сървър, мобилна мрежа или рутер."],
-      ["Трябва ли гостите ми да имат интернет, за да влязат?","Само за да получат линка с поканата и да влязат в приложението. Самия вход отварят, когато са до портата, директно през контролера и без интернет."],
+      ["Трябва ли гостите ми да имат интернет, за да влязат?","Само за да получат линка с поканата и да влязат в приложението. Самия вход отварят на място, директно през контролера и без интернет."],
       ["А кога все пак е нужен WiFi?","Само при плана WIFIGATE Manager, който позволява отваряне от разстояние и управление на потребителите и историята от всеки браузър. При този план контролерът се свързва с WiFi мрежа на 2,4 GHz. Дори тогава отварянето от телефона при входа работи без интернет."],
       ["Има ли месечна сметка за връзката?","Не. На входа няма SIM карта и пакет данни, затова няма и месечна сметка за връзката.","* С изключение на плановете WIFIGATE For Business, ако при тях е нужна връзка за данни."]
     ],
@@ -1752,8 +1752,8 @@
       ["Какво става, когато WiFi мрежата прекъсне?","Отварянето от телефона при входа продължава да работи, защото не минава през мрежата. При плана WIFIGATE Manager, ако сте запазили повече от една мрежа, контролерът сам преминава към следващата."]
     ],
     "quick-guest-invite": [
-      ["Как се изпраща покана?","В приложението плъзнете портата надясно, към Quick Access. Поканата се изпраща като линк, например по WhatsApp, и стига до госта за секунди."],
-      ["Трябва ли гостът да инсталира приложението?","Да. За да са гарантирани сигурността и защитената, криптирана връзка, гостът инсталира WIFIGATE и влиза с акаунт в Google или Apple и с телефонния си номер. Когато стигне до портата, отваря входа от телефона си."],
+      ["Как се изпраща покана?","В приложението плъзнете системата надясно, към Quick Access. Поканата се изпраща като линк, например по WhatsApp, и стига до госта за секунди."],
+      ["Трябва ли гостът да инсталира приложението?","Да. За да са гарантирани сигурността и защитената, криптирана връзка, гостът инсталира WIFIGATE и влиза с акаунт в Google или Apple и с телефонния си номер. Когато пристигне, отваря входа от телефона си."],
       ["Колко време е валидна поканата?","При обикновената покана избирате кога започва и кога изтича. Бързата покана, например за куриер, започва веднага и е валидна от 15 минути до 24 часа."],
       ["Кой може да изпраща покани?","Администраторите, както и потребителите, на които администраторът е разрешил да канят гости."],
       ["Могат ли да се отменят покани?","Да. Всеки потребител може да отмени наведнъж всички покани, които е изпратил, а администраторът може да отмени поканите на всеки потребител."]
@@ -1800,7 +1800,7 @@
   "sr": {
     "no-sim-no-router": [
       ["Како се телефон повезује са контролером без интернета?","Телефон се директно повезује са контролером преко Bluetooth-а када сте поред улаза. Веза не иде преко сервера, мобилне мреже ни рутера."],
-      ["Да ли је мојим гостима потребан интернет да би ушли?","Само да би примили линк са позивницом и пријавили се у апликацију. Сам улаз отварају поред капије, директно преко контролера, без интернета."],
+      ["Да ли је мојим гостима потребан интернет да би ушли?","Само да би примили линк са позивницом и пријавили се у апликацију. Сам улаз отварају на лицу места, директно преко контролера, без интернета."],
       ["Када је ипак потребан WiFi?","Само у пакету WIFIGATE Manager, који омогућава отварање на даљину и управљање корисницима и историјом из било ког прегледача. У том пакету контролер се повезује на WiFi мрежу од 2.4GHz. И тада отварање телефоном поред улаза ради без интернета."],
       ["Да ли се веза плаћа месечно?","Не. На улазу нема ни SIM картице ни интернет пакета, па нема ни месечног рачуна за везу.","* Осим пакета WIFIGATE For Business, ако је за њих потребна интернет веза."]
     ],
@@ -1810,8 +1810,8 @@
       ["Шта се дешава када WiFi мрежа падне?","Отварање телефоном поред улаза ради и даље, јер не иде преко мреже. У пакету WIFIGATE Manager, ако сте сачували више мрежа, контролер сам прелази на следећу."]
     ],
     "quick-guest-invite": [
-      ["Како се шаље позивница?","У апликацији превуците капију удесно, до опције Quick Access. Позивница се шаље као линк, на пример преко WhatsApp-а, и стиже госту за неколико секунди."],
-      ["Да ли гост мора да инсталира апликацију?","Да. Ради безбедности и заштићене, шифроване комуникације, гост инсталира WIFIGATE и пријављује се Google или Apple налогом и својим бројем телефона. Када стигне до капије, отвара улаз телефоном."],
+      ["Како се шаље позивница?","У апликацији превуците систем удесно, до опције Quick Access. Позивница се шаље као линк, на пример преко WhatsApp-а, и стиже госту за неколико секунди."],
+      ["Да ли гост мора да инсталира апликацију?","Да. Ради безбедности и заштићене, шифроване комуникације, гост инсталира WIFIGATE и пријављује се Google или Apple налогом и својим бројем телефона. Када стигне, отвара улаз телефоном."],
       ["Колико дуго важи позивница?","Код обичне позивнице бирате када почиње и када престаје да важи. Брза позивница, на пример за курира, почиње одмах и важи од 15 минута до 24 сата."],
       ["Ко може да шаље позивнице?","Администратори и корисници којима је администратор дозволио да позивају госте."],
       ["Да ли позивнице могу да се опозову?","Да. Сваки корисник може одједном да опозове све позивнице које је послао, а администратор може да опозове позивнице било ког корисника."]
@@ -1858,7 +1858,7 @@
   "sk": {
     "no-sim-no-router": [
       ["Ako sa telefón pripojí k riadiacej jednotke bez internetu?","Keď ste pri vstupe, telefón sa pripojí k riadiacej jednotke priamo cez Bluetooth. Spojenie nejde cez server, mobilnú sieť ani router."],
-      ["Potrebujú moji hostia na vstup internet?","Len na to, aby dostali odkaz s pozvánkou a prihlásili sa do aplikácie. Samotný vstup otvoria pri bráne bez internetu, priamym spojením s riadiacou jednotkou."],
+      ["Potrebujú moji hostia na vstup internet?","Len na to, aby dostali odkaz s pozvánkou a prihlásili sa do aplikácie. Samotný vstup otvoria na mieste bez internetu, priamym spojením s riadiacou jednotkou."],
       ["A kedy WiFi predsa len potrebujem?","Iba v balíku WIFIGATE Manager, ktorý umožňuje otvárať na diaľku a spravovať používateľov aj históriu z ľubovoľného prehliadača. V tomto balíku sa riadiaca jednotka pripája k sieti WiFi v pásme 2,4 GHz. Aj vtedy však otváranie telefónom pri vstupe funguje bez internetu."],
       ["Platí sa mesačne za pripojenie?","Nie. Pri vstupe nie je SIM karta ani dátový paušál, takže za pripojenie nič mesačne neplatíte.","* Okrem balíkov WIFIGATE For Business, ak potrebujú dátové pripojenie."]
     ],
@@ -1868,8 +1868,8 @@
       ["Čo sa stane, keď vypadne sieť WiFi?","Otváranie telefónom pri vstupe funguje ďalej, pretože nejde cez sieť. Ak ste v balíku WIFIGATE Manager uložili viac než jednu sieť, riadiaca jednotka sa sama prepne na ďalšiu."]
     ],
     "quick-guest-invite": [
-      ["Ako pošlem pozvánku?","V aplikácii potiahnite bránu doprava na Quick Access. Pozvánka sa pošle ako odkaz, napríklad cez WhatsApp, a hosť ju má do niekoľkých sekúnd."],
-      ["Musí si hosť nainštalovať aplikáciu?","Áno. Aby bol vstup bezpečný a prebiehal cez chránený a šifrovaný protokol, hosť si nainštaluje WIFIGATE a prihlási sa účtom Google alebo Apple a svojím telefónnym číslom. Keď príde k bráne, otvorí vstup telefónom."],
+      ["Ako pošlem pozvánku?","V aplikácii potiahnite systém doprava na Quick Access. Pozvánka sa pošle ako odkaz, napríklad cez WhatsApp, a hosť ju má do niekoľkých sekúnd."],
+      ["Musí si hosť nainštalovať aplikáciu?","Áno. Aby bol vstup bezpečný a prebiehal cez chránený a šifrovaný protokol, hosť si nainštaluje WIFIGATE a prihlási sa účtom Google alebo Apple a svojím telefónnym číslom. Keď príde, otvorí vstup telefónom."],
       ["Ako dlho pozvánka platí?","Pri bežnej pozvánke si vyberiete, kedy začne a kedy prestane platiť. Rýchla pozvánka, napríklad pre kuriéra, začína platiť okamžite, a to na 15 minút až 24 hodín."],
       ["Kto môže posielať pozvánky?","Správcovia a používatelia, ktorým správca povolil pozývať hostí."],
       ["Dajú sa pozvánky zrušiť?","Áno. Každý používateľ môže naraz zrušiť všetky pozvánky, ktoré poslal, a správca môže zrušiť pozvánky ktoréhokoľvek používateľa."]
@@ -1916,7 +1916,7 @@
   "sl": {
     "no-sim-no-router": [
       ["Kako se telefon poveže s krmilnikom brez interneta?","Ko ste ob vhodu, se telefon s krmilnikom poveže neposredno prek povezave Bluetooth, torej ne prek strežnika, mobilnega omrežja ali usmerjevalnika."],
-      ["Ali moji gostje za vstop potrebujejo internet?","Samo za prejem povezave s povabilom in prijavo v aplikacijo. Vhod odprejo pri vratih, z neposredno povezavo s krmilnikom, brez interneta."],
+      ["Ali moji gostje za vstop potrebujejo internet?","Samo za prejem povezave s povabilom in prijavo v aplikacijo. Vhod odprejo na kraju samem, z neposredno povezavo s krmilnikom, brez interneta."],
       ["Kdaj pa je WiFi vseeno potreben?","Samo v paketu WIFIGATE Manager, ki omogoča odpiranje na daljavo ter upravljanje uporabnikov in zgodovine v katerem koli brskalniku. V tem paketu se krmilnik poveže z omrežjem WiFi na frekvenci 2.4GHz. Tudi takrat odpiranje s telefonom ob vhodu deluje brez interneta."],
       ["Ali moram za povezavo plačevati mesečni račun?","Ne. Pri vhodu ni ne kartice SIM ne podatkovnega paketa, zato ni mesečnega računa za povezavo.","* Razen pri paketih WIFIGATE For Business, če potrebujejo podatkovno povezavo."]
     ],
@@ -1926,8 +1926,8 @@
       ["Kaj se zgodi, če omrežje WiFi izpade?","Odpiranje s telefonom ob vhodu deluje naprej, saj ne poteka prek omrežja. Če ste v paketu WIFIGATE Manager shranili več kot eno omrežje, krmilnik sam preklopi na naslednje."]
     ],
     "quick-guest-invite": [
-      ["Kako pošljem povabilo?","V aplikaciji vrata povlecite v desno, da se odpre Quick Access. Povabilo pošljete kot povezavo, na primer prek WhatsAppa, gost pa ga prejme v nekaj sekundah."],
-      ["Ali mora gost namestiti aplikacijo?","Da. Zaradi varnosti ter zaščitene in šifrirane komunikacije mora gost namestiti WIFIGATE in se prijaviti z računom Google ali Apple ter svojo telefonsko številko. Ko pride do vrat, vhod odpre s telefonom."],
+      ["Kako pošljem povabilo?","V aplikaciji sistem povlecite v desno, da se odpre Quick Access. Povabilo pošljete kot povezavo, na primer prek WhatsAppa, gost pa ga prejme v nekaj sekundah."],
+      ["Ali mora gost namestiti aplikacijo?","Da. Zaradi varnosti ter zaščitene in šifrirane komunikacije mora gost namestiti WIFIGATE in se prijaviti z računom Google ali Apple ter svojo telefonsko številko. Ko prispe, vhod odpre s telefonom."],
       ["Kako dolgo velja povabilo?","Pri običajnem povabilu izberete, kdaj začne in kdaj neha veljati. Hitro povabilo, na primer za kurirja, začne veljati takoj in velja od 15 minut do 24 ur."],
       ["Kdo lahko pošilja povabila?","Skrbniki in uporabniki, ki jim je skrbnik dovolil vabiti goste."],
       ["Ali lahko povabila prekličem?","Da. Vsak uporabnik lahko naenkrat prekliče vsa povabila, ki jih je poslal, skrbnik pa lahko prekliče povabila katerega koli uporabnika."]
@@ -1974,7 +1974,7 @@
   "id": {
     "no-sim-no-router": [
       ["Bagaimana ponsel terhubung ke pengontrol tanpa internet?","Saat Anda berada di dekat pintu masuk, ponsel terhubung langsung ke pengontrol lewat Bluetooth. Koneksinya tidak melewati server, jaringan seluler, atau router."],
-      ["Apakah tamu saya memerlukan internet untuk masuk?","Hanya untuk menerima link undangan dan login ke aplikasi. Pintu masuknya sendiri mereka buka di dekat gerbang, langsung ke pengontrol, tanpa internet."],
+      ["Apakah tamu saya memerlukan internet untuk masuk?","Hanya untuk menerima link undangan dan login ke aplikasi. Pintu masuknya sendiri mereka buka di lokasi, langsung ke pengontrol, tanpa internet."],
       ["Lalu, kapan WiFi diperlukan?","Hanya dengan paket WIFIGATE Manager, yang memungkinkan Anda membuka dari jarak jauh serta mengelola pengguna dan riwayat dari browser apa pun. Dengan paket ini, pengontrol terhubung ke jaringan WiFi 2.4GHz. Meski begitu, di dekat pintu masuk Anda tetap bisa membukanya dari ponsel tanpa internet."],
       ["Apakah ada tagihan koneksi bulanan?","Tidak. Di pintu masuk tidak ada kartu SIM maupun paket data, jadi tidak ada tagihan koneksi bulanan.","* Kecuali paket WIFIGATE For Business, jika memerlukan koneksi data."]
     ],
@@ -1984,8 +1984,8 @@
       ["Apa yang terjadi saat jaringan WiFi terputus?","Saat Anda berada di dekat pintu masuk, ponsel tetap bisa membukanya, karena koneksinya tidak melewati jaringan itu. Dengan paket WIFIGATE Manager, jika Anda menyimpan lebih dari satu jaringan, pengontrol beralih sendiri ke jaringan berikutnya."]
     ],
     "quick-guest-invite": [
-      ["Bagaimana cara mengirim undangan?","Di aplikasi, geser gerbang ke kanan untuk membuka Quick Access. Undangan dikirim sebagai link, misalnya lewat WhatsApp, dan sampai ke tamu dalam hitungan detik."],
-      ["Apakah tamu perlu menginstal aplikasi?","Ya. Demi keamanan dan agar komunikasinya terlindungi serta terenkripsi, tamu menginstal WIFIGATE lalu login dengan akun Google atau Apple dan nomor ponselnya. Setibanya di gerbang, tamu membuka pintu masuk dari ponsel."],
+      ["Bagaimana cara mengirim undangan?","Di aplikasi, geser sistem ke kanan untuk membuka Quick Access. Undangan dikirim sebagai link, misalnya lewat WhatsApp, dan sampai ke tamu dalam hitungan detik."],
+      ["Apakah tamu perlu menginstal aplikasi?","Ya. Demi keamanan dan agar komunikasinya terlindungi serta terenkripsi, tamu menginstal WIFIGATE lalu login dengan akun Google atau Apple dan nomor ponselnya. Setibanya di lokasi, tamu membuka pintu masuk dari ponsel."],
       ["Berapa lama undangan berlaku?","Untuk undangan biasa, Anda memilih kapan undangan dimulai dan kapan berakhir. Undangan cepat, misalnya untuk kurir, langsung aktif dan berlaku dari 15 menit hingga 24 jam."],
       ["Siapa yang bisa mengirim undangan?","Admin, dan pengguna yang diizinkan admin untuk mengundang tamu."],
       ["Apakah undangan bisa dibatalkan?","Ya. Setiap pengguna bisa membatalkan sekaligus semua undangan yang pernah dikirimnya, dan admin bisa membatalkan undangan dari pengguna mana pun."]
@@ -2032,7 +2032,7 @@
   "th": {
     "no-sim-no-router": [
       ["โทรศัพท์เชื่อมต่อกับคอนโทรลเลอร์โดยไม่มีอินเทอร์เน็ตได้อย่างไร","เมื่ออยู่ใกล้ทางเข้า โทรศัพท์จะเชื่อมต่อกับคอนโทรลเลอร์โดยตรงผ่าน Bluetooth โดยไม่ผ่านเซิร์ฟเวอร์ เครือข่ายมือถือ หรือเราเตอร์"],
-      ["แขกของฉันต้องมีอินเทอร์เน็ตถึงจะเข้าได้หรือไม่","ใช้เฉพาะตอนรับลิงก์คำเชิญและลงชื่อเข้าใช้แอปเท่านั้น ส่วนการเปิดประตู แขกเปิดได้เองเมื่ออยู่ใกล้ประตูรั้ว โดยโทรศัพท์สื่อสารกับคอนโทรลเลอร์โดยตรง ไม่ต้องใช้อินเทอร์เน็ต"],
+      ["แขกของฉันต้องมีอินเทอร์เน็ตถึงจะเข้าได้หรือไม่","ใช้เฉพาะตอนรับลิงก์คำเชิญและลงชื่อเข้าใช้แอปเท่านั้น ส่วนการเปิดประตู แขกเปิดได้เองเมื่อมาถึง โดยโทรศัพท์สื่อสารกับคอนโทรลเลอร์โดยตรง ไม่ต้องใช้อินเทอร์เน็ต"],
       ["แล้วต้องใช้ WiFi เมื่อไร","เฉพาะในแพ็กเกจ WIFIGATE Manager ซึ่งให้คุณเปิดประตูจากระยะไกล จัดการผู้ใช้ และดูประวัติจากเบราว์เซอร์ใดก็ได้ ในแพ็กเกจนี้ คอนโทรลเลอร์จะเชื่อมต่อกับเครือข่าย WiFi ความถี่ 2.4GHz แต่ถึงอย่างนั้น การเปิดจากโทรศัพท์ใกล้ทางเข้าก็ยังใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต"],
       ["มีค่าเครือข่ายรายเดือนหรือไม่","ไม่มี ที่ทางเข้าไม่มี SIM และไม่มีแพ็กเกจอินเทอร์เน็ต จึงไม่มีบิลค่าเครือข่ายรายเดือน","* ยกเว้นแพ็กเกจ WIFIGATE For Business หากจำเป็นต้องใช้การเชื่อมต่ออินเทอร์เน็ต"]
     ],
@@ -2042,8 +2042,8 @@
       ["ถ้าเครือข่าย WiFi ล่มจะเกิดอะไรขึ้น","การเปิดจากโทรศัพท์ใกล้ทางเข้ายังใช้ได้ตามเดิม เพราะไม่ได้ผ่านเครือข่าย ส่วนในแพ็กเกจ WIFIGATE Manager หากบันทึกไว้มากกว่าหนึ่งเครือข่าย คอนโทรลเลอร์จะสลับไปใช้เครือข่ายถัดไปเอง"]
     ],
     "quick-guest-invite": [
-      ["ส่งคำเชิญอย่างไร","ในแอป ปัดรายการประตูรั้วไปทางขวาเพื่อเข้า Quick Access คำเชิญจะส่งเป็นลิงก์ เช่น ทาง WhatsApp และถึงแขกภายในไม่กี่วินาที"],
-      ["แขกต้องติดตั้งแอปหรือไม่","ต้องติดตั้ง เพื่อความปลอดภัยและให้การสื่อสารใช้โปรโตคอลที่มีการป้องกันและเข้ารหัส แขกติดตั้ง WIFIGATE แล้วลงชื่อเข้าใช้ด้วยบัญชี Google หรือ Apple และหมายเลขโทรศัพท์ของตัวเอง เมื่อมาถึงประตูรั้วก็เปิดจากโทรศัพท์ได้เลย"],
+      ["ส่งคำเชิญอย่างไร","ในแอป ปัดรายการระบบไปทางขวาเพื่อเข้า Quick Access คำเชิญจะส่งเป็นลิงก์ เช่น ทาง WhatsApp และถึงแขกภายในไม่กี่วินาที"],
+      ["แขกต้องติดตั้งแอปหรือไม่","ต้องติดตั้ง เพื่อความปลอดภัยและให้การสื่อสารใช้โปรโตคอลที่มีการป้องกันและเข้ารหัส แขกติดตั้ง WIFIGATE แล้วลงชื่อเข้าใช้ด้วยบัญชี Google หรือ Apple และหมายเลขโทรศัพท์ของตัวเอง เมื่อมาถึงก็เปิดประตูจากโทรศัพท์ได้เลย"],
       ["คำเชิญใช้ได้นานแค่ไหน","คำเชิญปกติเลือกได้ว่าจะเริ่มและสิ้นสุดเมื่อไร ส่วนคำเชิญด่วน เช่น สำหรับพนักงานส่งของ จะเริ่มใช้ได้ทันทีและมีอายุตั้งแต่ 15 นาทีถึง 24 ชั่วโมง"],
       ["ใครส่งคำเชิญได้บ้าง","ผู้ดูแล และผู้ใช้ที่ผู้ดูแลอนุญาตให้เชิญแขกได้"],
       ["ยกเลิกคำเชิญได้หรือไม่","ได้ ผู้ใช้ทุกคนยกเลิกคำเชิญทั้งหมดที่ตัวเองส่งได้ในครั้งเดียว และผู้ดูแลยกเลิกคำเชิญของผู้ใช้คนใดก็ได้"]
@@ -2090,7 +2090,7 @@
   "vi": {
     "no-sim-no-router": [
       ["Không có internet thì điện thoại kết nối với bộ điều khiển bằng cách nào?","Khi bạn ở gần lối vào, điện thoại kết nối trực tiếp với bộ điều khiển qua Bluetooth. Kết nối này không đi qua máy chủ, mạng di động hay router."],
-      ["Khách của tôi có cần internet để vào không?","Chỉ cần khi nhận đường link mời và đăng nhập vào ứng dụng. Còn ở cổng, điện thoại của khách kết nối trực tiếp với bộ điều khiển để mở, không cần internet."],
+      ["Khách của tôi có cần internet để vào không?","Chỉ cần khi nhận đường link mời và đăng nhập vào ứng dụng. Còn ở lối vào, điện thoại của khách kết nối trực tiếp với bộ điều khiển để mở, không cần internet."],
       ["Vậy khi nào mới cần WiFi?","Chỉ khi dùng gói WIFIGATE Manager, cho phép mở từ xa, quản lý người dùng và xem lịch sử trên mọi trình duyệt. Với gói này, bộ điều khiển kết nối với mạng WiFi băng tần 2.4GHz. Ngay cả khi đó, việc mở bằng điện thoại ở gần lối vào vẫn không cần internet."],
       ["Có phải trả cước kết nối hằng tháng không?","Không. Ở lối vào không có thẻ SIM hay gói cước data, nên không có cước kết nối hằng tháng.","* Trừ các gói WIFIGATE For Business, nếu gói đó cần kết nối dữ liệu."]
     ],
@@ -2100,8 +2100,8 @@
       ["Khi mất mạng WiFi thì sao?","Bạn vẫn mở được bằng điện thoại ở gần lối vào, vì cách mở này không đi qua mạng. Với gói WIFIGATE Manager, nếu bạn đã lưu nhiều mạng, bộ điều khiển sẽ tự chuyển sang mạng kế tiếp."]
     ],
     "quick-guest-invite": [
-      ["Gửi lời mời như thế nào?","Trong ứng dụng, vuốt cổng sang phải để vào Quick Access. Lời mời được gửi dưới dạng đường link, chẳng hạn qua WhatsApp, và đến tay khách chỉ sau vài giây."],
-      ["Khách có cần cài ứng dụng không?","Có. Để việc ra vào được bảo mật và kết nối luôn được bảo vệ, mã hóa, khách cài WIFIGATE rồi đăng nhập bằng tài khoản Google hoặc Apple và số điện thoại của mình. Khi đến cổng, khách mở bằng điện thoại."],
+      ["Gửi lời mời như thế nào?","Trong ứng dụng, vuốt hệ thống sang phải để vào Quick Access. Lời mời được gửi dưới dạng đường link, chẳng hạn qua WhatsApp, và đến tay khách chỉ sau vài giây."],
+      ["Khách có cần cài ứng dụng không?","Có. Để việc ra vào được bảo mật và kết nối luôn được bảo vệ, mã hóa, khách cài WIFIGATE rồi đăng nhập bằng tài khoản Google hoặc Apple và số điện thoại của mình. Khi đến nơi, khách mở lối vào bằng điện thoại."],
       ["Lời mời có hiệu lực trong bao lâu?","Với lời mời thông thường, bạn chọn thời điểm bắt đầu và kết thúc. Lời mời nhanh, chẳng hạn cho người giao hàng, có hiệu lực ngay và kéo dài từ 15 phút đến 24 giờ."],
       ["Ai có thể gửi lời mời?","Quản trị viên, và những người dùng được quản trị viên cho phép mời khách."],
       ["Có thể hủy lời mời không?","Có. Mỗi người dùng có thể hủy cùng lúc tất cả lời mời mình đã gửi, còn quản trị viên có thể hủy lời mời của bất kỳ người dùng nào."]
@@ -2118,7 +2118,7 @@
       ["Lối vào có mở khi tôi còn ở xa không?","Không. Lối vào chỉ mở khi bạn đến gần, ở khoảng cách do mỗi người dùng tự đặt."],
       ["Ai có thể dùng Tự động mở?","Quản trị viên, và những người dùng được quản trị viên cho phép dùng Tự động mở."],
       ["Tính năng này có dùng được cho mọi loại lối vào không?","Tự động mở dùng được cho những lối vào chỉ cần một lần bấm để mở, như phần lớn cổng tự động và barie bãi xe."],
-      ["Tính năng này phù hợp với những nơi nào?","Chung cư, bãi đỗ xe, nhà riêng, tòa nhà văn phòng, chỗ đỗ xe riêng và nhiều nơi khác. Ở bất cứ nơi nào bạn thường xuyên ra vào, Tự động mở giúp bạn khỏi phải dừng trước cổng."]
+      ["Tính năng này phù hợp với những nơi nào?","Chung cư, bãi đỗ xe, nhà riêng, tòa nhà văn phòng, chỗ đỗ xe riêng và nhiều nơi khác. Ở bất cứ nơi nào bạn thường xuyên ra vào, Tự động mở giúp bạn khỏi phải dừng trước lối vào."]
     ],
     "scheduled-events": [
       ["Sự kiện theo lịch dùng để làm gì?","Để giữ lối vào luôn mở, hoặc luôn đóng, trong khung giờ bạn đặt. Ví dụ, lối vào luôn mở trong giờ làm việc."],
@@ -2148,7 +2148,7 @@
   "ms": {
     "no-sim-no-router": [
       ["Bagaimanakah telefon bersambung ke unit kawalan tanpa internet?","Apabila anda berada berdekatan dengan pintu masuk, telefon bersambung terus ke unit kawalan melalui Bluetooth. Sambungan ini tidak melalui pelayan, rangkaian selular atau router."],
-      ["Adakah tetamu saya memerlukan internet untuk masuk?","Hanya untuk menerima pautan jemputan dan log masuk ke aplikasi. Di pintu pagar, mereka membuka pintu masuk terus melalui unit kawalan, tanpa internet."],
+      ["Adakah tetamu saya memerlukan internet untuk masuk?","Hanya untuk menerima pautan jemputan dan log masuk ke aplikasi. Di lokasi, mereka membuka pintu masuk terus melalui unit kawalan, tanpa internet."],
       ["Jadi, bilakah WiFi diperlukan?","Hanya untuk pelan WIFIGATE Manager, yang membolehkan anda membuka pintu dari jauh serta mengurus pengguna dan sejarah melalui mana-mana pelayar. Dengan pelan ini, unit kawalan bersambung ke rangkaian WiFi 2.4GHz. Namun, apabila berada di pintu masuk, anda tetap boleh membukanya dengan telefon tanpa internet."],
       ["Adakah terdapat bil telekomunikasi bulanan?","Tidak. Tiada kad SIM dan tiada pelan data di pintu masuk, jadi tiada bil telekomunikasi bulanan.","* Kecuali pelan WIFIGATE For Business, jika memerlukan sambungan data."]
     ],
@@ -2158,8 +2158,8 @@
       ["Apakah yang berlaku apabila rangkaian WiFi terputus?","Apabila berada di pintu masuk, anda tetap boleh membukanya dengan telefon kerana sambungan ini tidak melalui rangkaian. Dengan pelan WIFIGATE Manager, jika anda telah menyimpan lebih daripada satu rangkaian, unit kawalan beralih sendiri ke rangkaian seterusnya."]
     ],
     "quick-guest-invite": [
-      ["Bagaimanakah cara menghantar jemputan?","Dalam aplikasi, leret pintu pagar ke kanan untuk membuka Quick Access. Jemputan dihantar sebagai pautan, contohnya melalui WhatsApp, dan sampai kepada tetamu dalam beberapa saat."],
-      ["Adakah tetamu perlu memasang aplikasi?","Ya. Untuk memastikan keselamatan serta komunikasi yang dilindungi dan disulitkan, tetamu memasang WIFIGATE dan log masuk dengan akaun Google atau Apple serta nombor telefon mereka. Apabila tiba di pintu pagar, mereka membuka pintu masuk dengan telefon."],
+      ["Bagaimanakah cara menghantar jemputan?","Dalam aplikasi, leret sistem ke kanan untuk membuka Quick Access. Jemputan dihantar sebagai pautan, contohnya melalui WhatsApp, dan sampai kepada tetamu dalam beberapa saat."],
+      ["Adakah tetamu perlu memasang aplikasi?","Ya. Untuk memastikan keselamatan serta komunikasi yang dilindungi dan disulitkan, tetamu memasang WIFIGATE dan log masuk dengan akaun Google atau Apple serta nombor telefon mereka. Apabila tiba, mereka membuka pintu masuk dengan telefon."],
       ["Berapa lamakah jemputan sah digunakan?","Untuk jemputan biasa, anda memilih bila ia bermula dan bila ia tamat. Jemputan pantas, contohnya untuk kurier, bermula serta-merta dan sah selama 15 minit hingga 24 jam."],
       ["Siapakah yang boleh menghantar jemputan?","Pentadbir, dan pengguna yang dibenarkan oleh pentadbir untuk menjemput tetamu."],
       ["Bolehkah jemputan dibatalkan?","Boleh. Setiap pengguna boleh membatalkan sekali gus semua jemputan yang telah dihantarnya, dan pentadbir boleh membatalkan jemputan mana-mana pengguna."]
@@ -2206,7 +2206,7 @@
   "fil": {
     "no-sim-no-router": [
       ["Paano kumokonekta ang telepono sa controller nang walang internet?","Direktang kumokonekta ang telepono sa controller sa pamamagitan ng Bluetooth kapag malapit kayo sa pasukan. Hindi dumadaan ang koneksyon sa server, mobile network o router."],
-      ["Kailangan ba ng mga bisita ko ng internet para makapasok?","Para lang matanggap ang link ng imbitasyon at makapag-sign in sa app. Binubuksan nila ang mismong pasukan habang malapit sa gate, direkta sa controller, nang walang internet."],
+      ["Kailangan ba ng mga bisita ko ng internet para makapasok?","Para lang matanggap ang link ng imbitasyon at makapag-sign in sa app. Binubuksan nila ang mismong pasukan habang naroon sila, direkta sa controller, nang walang internet."],
       ["Kailan naman kailangan ng WiFi?","Sa WIFIGATE Manager plan lang, kung saan puwedeng magbukas nang malayuan at mamahala ng mga user at kasaysayan mula sa anumang browser. Sa plan na ito, kumokonekta ang controller sa 2.4GHz na WiFi network. Kahit ganoon, gumagana pa rin nang walang internet ang pagbukas gamit ang telepono malapit sa pasukan."],
       ["May buwanang bill ba para sa koneksyon?","Wala. Walang SIM card at walang data plan sa pasukan, kaya walang buwanang bill para sa koneksyon.","* Maliban sa mga WIFIGATE For Business plan, kung kailangan ng data connection sa mga ito."]
     ],
@@ -2216,8 +2216,8 @@
       ["Ano ang mangyayari kapag nawala ang WiFi network?","Tuloy pa rin ang pagbukas gamit ang telepono malapit sa pasukan, dahil hindi ito dumadaan sa network. Sa WIFIGATE Manager plan, kung higit sa isang network ang na-save ninyo, kusang lumilipat ang controller sa susunod."]
     ],
     "quick-guest-invite": [
-      ["Paano magpadala ng imbitasyon?","Sa app, i-swipe pakanan ang gate para makita ang Quick Access. Ipinapadala ang imbitasyon bilang link, halimbawa sa WhatsApp, at natatanggap ito ng bisita sa loob ng ilang segundo."],
-      ["Kailangan bang i-install ng bisita ang app?","Oo. Para mapanatili ang seguridad at ang protektado at naka-encrypt na komunikasyon, ini-install ng bisita ang WIFIGATE at nagsa-sign in siya gamit ang kanyang Google o Apple account at numero ng telepono. Pagdating sa gate, binubuksan niya ang pasukan mula sa telepono."],
+      ["Paano magpadala ng imbitasyon?","Sa app, i-swipe pakanan ang system para makita ang Quick Access. Ipinapadala ang imbitasyon bilang link, halimbawa sa WhatsApp, at natatanggap ito ng bisita sa loob ng ilang segundo."],
+      ["Kailangan bang i-install ng bisita ang app?","Oo. Para mapanatili ang seguridad at ang protektado at naka-encrypt na komunikasyon, ini-install ng bisita ang WIFIGATE at nagsa-sign in siya gamit ang kanyang Google o Apple account at numero ng telepono. Pagdating sa lugar, binubuksan niya ang pasukan mula sa telepono."],
       ["Gaano katagal valid ang imbitasyon?","Sa karaniwang imbitasyon, kayo ang pipili kung kailan ito magsisimula at matatapos. Ang mabilisang imbitasyon, halimbawa para sa courier, ay nagsisimula agad at valid nang 15 minuto hanggang 24 na oras."],
       ["Sino ang puwedeng magpadala ng imbitasyon?","Ang mga admin, at ang mga user na pinayagan ng admin na mag-imbita ng mga bisita."],
       ["Puwede bang bawiin ang mga imbitasyon?","Oo. Kayang bawiin ng bawat user nang sabay-sabay ang lahat ng imbitasyong ipinadala niya, at kayang bawiin ng admin ang mga imbitasyon ng sinumang user."]
@@ -2264,7 +2264,7 @@
   "hu": {
     "no-sim-no-router": [
       ["Hogyan csatlakozik a telefon a vezérlőhöz internet nélkül?","Ha a bejárat közelében van, a telefon Bluetooth-kapcsolaton keresztül, közvetlenül csatlakozik a vezérlőhöz. A kapcsolat nem megy át szerveren, mobilhálózaton vagy routeren."],
-      ["Kell internet a vendégeimnek a belépéshez?","Csak ahhoz, hogy megkapják a meghívólinket, és bejelentkezzenek az alkalmazásba. A bejáratot már a kapunál, közvetlenül a vezérlőhöz csatlakozva nyitják ki, internet nélkül."],
+      ["Kell internet a vendégeimnek a belépéshez?","Csak ahhoz, hogy megkapják a meghívólinket, és bejelentkezzenek az alkalmazásba. A bejáratot már a helyszínen, közvetlenül a vezérlőhöz csatlakozva nyitják ki, internet nélkül."],
       ["Mikor kell mégis Wi-Fi?","Csak a WIFIGATE Manager csomaghoz, amellyel bármilyen böngészőből nyithat távolról, kezelheti a felhasználókat, és megtekintheti az előzményeket. Ebben a csomagban a vezérlő egy 2,4 GHz-es Wi-Fi-hálózathoz csatlakozik. A bejárat közelében ilyenkor is internet nélkül nyithat a telefonjáról."],
       ["Van havi díja az adatkapcsolatnak?","Nincs. A bejáratnál sem SIM-kártya, sem mobilnetcsomag nincs, ezért az adatkapcsolatnak sincs havi díja.","* Kivéve a WIFIGATE For Business csomagokat, ha azokhoz adatkapcsolat szükséges."]
     ],
@@ -2274,8 +2274,8 @@
       ["Mi történik, ha kiesik a Wi-Fi-hálózat?","A bejárat közelében a telefonról továbbra is lehet nyitni, mert ez nem a hálózaton keresztül történik. A WIFIGATE Manager csomagban, ha több hálózatot is elmentett, a vezérlő magától átvált a következőre."]
     ],
     "quick-guest-invite": [
-      ["Hogyan küldhetek meghívót?","Az alkalmazásban húzza jobbra a kaput, és megnyílik a Quick Access. A meghívót linkként küldheti el, például WhatsAppon, és a vendég másodperceken belül megkapja."],
-      ["Telepítenie kell a vendégnek az alkalmazást?","Igen. A biztonság, valamint a védett és titkosított kommunikáció érdekében a vendégnek telepítenie kell a WIFIGATE alkalmazást, majd be kell jelentkeznie Google- vagy Apple-fiókjával és a telefonszámával. Amikor a kapuhoz ér, a telefonjáról nyitja ki a bejáratot."],
+      ["Hogyan küldhetek meghívót?","Az alkalmazásban húzza jobbra a rendszert, és megnyílik a Quick Access. A meghívót linkként küldheti el, például WhatsAppon, és a vendég másodperceken belül megkapja."],
+      ["Telepítenie kell a vendégnek az alkalmazást?","Igen. A biztonság, valamint a védett és titkosított kommunikáció érdekében a vendégnek telepítenie kell a WIFIGATE alkalmazást, majd be kell jelentkeznie Google- vagy Apple-fiókjával és a telefonszámával. Amikor megérkezik, a telefonjáról nyitja ki a bejáratot."],
       ["Meddig érvényes a meghívó?","A normál meghívónál Ön választja ki, mikor kezdődjön és mikor érjen véget. A gyors meghívó, amelyet például futárnak küld, azonnal érvénybe lép, és 15 perc és 24 óra közötti ideig érvényes."],
       ["Ki küldhet meghívót?","Az adminisztrátorok, valamint azok a felhasználók, akiknek az adminisztrátor engedélyezte a vendégek meghívását."],
       ["Visszavonhatók a meghívók?","Igen. Minden felhasználó egyetlen lépésben visszavonhatja az összes általa küldött meghívót, az adminisztrátor pedig bármelyik felhasználó meghívóit visszavonhatja."]

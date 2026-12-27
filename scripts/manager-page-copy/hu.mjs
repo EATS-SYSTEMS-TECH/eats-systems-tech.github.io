@@ -155,7 +155,7 @@ export default {
       "q3": "Telepítenie kell a vendégnek egy alkalmazást?",
       "a3": "Igen, a WIFIGATE alkalmazást. A vendég megnyitja a kapott linket, és amikor megérkezik, a telefonjáról nyitja ki a bejáratot.",
       "q4": "Milyen rendszerek kezelhetők?",
-      "a4": "A Gate, a Dual Control és az elektromos redőny típusú rendszerek, valamint ezek csoportjai. Az elektromos redőny csak az alkalmazásból, a redőny mellett állva működtethető.",
+      "a4": "Az önálló rendszerek, a Dual Control és az elektromos redőnyök, valamint ezek csoportjai. Az elektromos redőny csak az alkalmazásból, a redőny mellett állva működtethető.",
       "q5": "Kezelhetek több épületet vagy ügyfelet?",
       "a5": "Igen. Minden terület vagy ügyfél lehet külön szervezet, saját adminisztrátorokkal. Az első 3 szervezet ingyenes, minden további szervezet díja $1 havonta.",
       "q6": "Hány épület tartozhat egy szervezethez?",

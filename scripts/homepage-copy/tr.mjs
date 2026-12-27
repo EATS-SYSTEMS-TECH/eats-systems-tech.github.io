@@ -49,7 +49,7 @@ const copy = {
       },
       {
         title: "Otomatik açılış",
-        text: "Yetkili kullanıcılar geldiğinde kapı kendiliğinden açılsın; temassız, akıcı ve rahat bir giriş sağlayın.",
+        text: "Yetkili kullanıcılar geldiğinde giriş kendiliğinden açılsın; temassız, akıcı ve rahat bir geçiş sağlayın.",
       },
       {
         title: "50'ye kadar zamanlanmış görev",

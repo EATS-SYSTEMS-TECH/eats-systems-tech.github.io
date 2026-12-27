@@ -39,8 +39,8 @@ export function createManagerAssignmentGuide(language = "en", { onDone } = {}) {
     ["confirm", "confirm-move",
       t("קראו את ההודעה ואשרו", "Review and confirm"),
       t(
-        "החלון מראה איפה המערכת עכשיו ולאן היא עוברת. אם היא יוצאת מארגון, השער ימחק בבדיקה הבאה את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. אשרו כשאפשר להגיע לשער ולהגדיר בו Wi-Fi מחדש.",
-        "The window shows where the system is now and where it goes. If it leaves an organization, the gate deletes its saved Wi-Fi networks on its next check and disconnects from Manager. Confirm when someone can get to the gate and set its Wi-Fi again.",
+        "החלון מראה איפה המערכת עכשיו ולאן היא עוברת. אם היא יוצאת מארגון, הבקר ימחק בבדיקה הבאה את רשתות ה־Wi-Fi השמורות בו ויתנתק מ־Manager. אשרו כשאפשר להגיע לבקר ולהגדיר בו Wi-Fi מחדש.",
+        "The window shows where the system is now and where it goes. If it leaves an organization, the controller deletes its saved Wi-Fi networks on its next check and disconnects from Manager. Confirm when someone can get to the controller and set its Wi-Fi again.",
       )],
     ["done", "system-moved",
       t("המערכת בשורה החדשה שלה", "The system is in its new row"),

@@ -155,7 +155,7 @@ export default {
       "q3": "Khách có cần cài ứng dụng không?",
       "a3": "Có, ứng dụng WIFIGATE. Khách mở đường link nhận được, và khi đến nơi thì mở lối vào bằng điện thoại.",
       "q4": "Có thể quản lý những hệ thống nào?",
-      "a4": "Hệ thống cổng (Gate), bộ điều khiển kép (Dual Control) và cửa cuốn điện, cùng các nhóm gồm những hệ thống này. Cửa cuốn điện chỉ vận hành được từ ứng dụng, khi ở cạnh cửa.",
+      "a4": "Hệ thống đơn lẻ, bộ điều khiển kép (Dual Control) và cửa cuốn điện, cùng các nhóm gồm những hệ thống này. Cửa cuốn điện chỉ vận hành được từ ứng dụng, khi ở cạnh cửa.",
       "q5": "Có thể quản lý nhiều tòa nhà hoặc nhiều khách hàng không?",
       "a5": "Có. Mỗi khu vực hoặc khách hàng có thể là một tổ chức riêng với quản trị viên riêng. Miễn phí 3 tổ chức đầu tiên, mỗi tổ chức bổ sung có giá $1 mỗi tháng.",
       "q6": "Một tổ chức có thể có bao nhiêu tòa nhà?",

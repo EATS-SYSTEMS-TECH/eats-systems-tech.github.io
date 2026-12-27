@@ -306,7 +306,7 @@ test("sensitive Host forms retain one reviewed intent through real-auth retries 
         ]);
         assert.ok(
           (await page.locator("#main").innerText()).includes(
-            he ? "שער" : "Gate",
+            he ? "מערכת" : "System",
           ),
         );
         assert.doesNotMatch(
