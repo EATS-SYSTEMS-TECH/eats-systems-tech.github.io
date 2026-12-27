@@ -214,7 +214,11 @@ export function createReservationsAdmin({ root, user, language }) {
   let stockDirty = false;
   const boardInputs = prefix => boards.map(board => element("input", {
     type: "number", name: prefix + board, inputmode: "numeric", min: "0", max: "100000", step: "1",
-    dir: "ltr", required: true, disabled: true, oninput: () => { stockDirty = true; },
+    dir: "ltr", required: true, disabled: true,
+    oninput: event => {
+      stockDirty = true;
+      updateStockLevel(event.currentTarget);
+    },
   }));
   const stockInputs = boardInputs("stock-");
   const shutterInputs = boardInputs("shutter-stock-");
@@ -735,6 +739,13 @@ export function createReservationsAdmin({ root, user, language }) {
     for (const control of [...stockInputs, ...shutterInputs, stockSave]) control.disabled = busy;
   }
 
+  function updateStockLevel(input) {
+    const count = input.valueAsNumber;
+    if (count === 0) input.dataset.stockLevel = "empty";
+    else if (Number.isInteger(count) && count > 0 && count < 10) input.dataset.stockLevel = "low";
+    else delete input.dataset.stockLevel;
+  }
+
   function renderInventory(current) {
     stockVersion = current.version;
     stockLoaded = true;
@@ -743,6 +754,8 @@ export function createReservationsAdmin({ root, user, language }) {
       stockInputs[index].value = String(current.stock[board] ?? 0);
       // A server without the roller shutter pool, or a document saved before it, means zero.
       shutterInputs[index].value = String(current.shutterStock?.[board] ?? 0);
+      updateStockLevel(stockInputs[index]);
+      updateStockLevel(shutterInputs[index]);
     });
     stockForm.hidden = false;
     stockNote.hidden = current.configured;

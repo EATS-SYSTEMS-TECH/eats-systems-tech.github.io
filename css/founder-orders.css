@@ -572,6 +572,8 @@
   font: 750 clamp(16px,5vw,24px)/1.25 var(--founder-font);
   font-variant-numeric: tabular-nums;
 }
+.reservations-admin .inventory-fields input[data-stock-level="empty"] { --stock-ink: #cd202d; }
+.reservations-admin .inventory-fields input[data-stock-level="low"] { --stock-ink: #bb4e00; }
 .founder-workspace .reservations-admin .inventory-fields input:is(:hover,:focus):enabled {
   border-color: var(--stock-ink);
   background: var(--paper);

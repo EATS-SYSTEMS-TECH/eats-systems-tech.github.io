@@ -330,6 +330,33 @@ test("Both inventory rows fit six-digit counts on narrow phones and desktop", as
   }
 });
 
+test("Inventory colors track zero, low and normal counts in both pools while editing", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, { ...founder, language: "he" });
+  t.after(() => context.close());
+  const inventory = inventoryRecord(3, { "8.0": 0, "16.0": 9, "16.1": 10 }, {
+    shutterStock: { "8.0": 10, "16.0": 1, "16.1": 0 },
+  });
+  await context.route("**" + base + "**", route => route.fulfill({
+    json: new URL(route.request().url()).pathname === base + "/inventory" ? { inventory } : list,
+  }));
+  await page.goto(origin + "/dashboard/reservations/?lang=he");
+  const inputs = page.locator(".inventory-fields input:enabled");
+  await inputs.first().waitFor();
+  const red = "rgb(205, 32, 45)", orange = "rgb(187, 78, 0)";
+  const colors = await inputs.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).color));
+  const main = colors[2], shutter = colors[3];
+  assert.equal(new Set([main, shutter, red, orange]).size, 4);
+  assert.deepEqual(colors, [red, orange, main, shutter, orange, red]);
+  for (const [field, normal] of [[inputs.first(), main], [inputs.last(), shutter]]) {
+    for (const [value, color] of [["1", orange], ["9", orange], ["10", normal], ["0", red], ["", normal]]) {
+      await field.fill(value);
+      assert.equal(await field.evaluate(node => getComputedStyle(node).color), color, value);
+    }
+  }
+  assert.deepEqual(errors, []);
+});
+
 test("Founders set the board and roller shutter inventories, a stale save reloads them and shop orders show their pools", async t => {
   const { browser, origin } = await startSite(t);
   const { page, context, errors } = await scenario(browser, { ...founder, viewport: { width: 390, height: 900 } });
@@ -421,6 +448,7 @@ test("Founders set the board and roller shutter inventories, a stale save reload
   assert.equal(await status.getAttribute("data-tone"), "error");
   assert.deepEqual(await values(inputs), ["4", "3", "1"]);
   assert.deepEqual(await values(shutterInputs), ["0", "1", "0"]);
+  assert.equal(await shutterInputs.last().getAttribute("data-stock-level"), "empty");
   assert.ok(await save.isEnabled());
 
   // Shop orders: source badge, cart names with RF, no contact fields.
