@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (nl).
 export default {
   "metaTitle": "Soepel naar binnen in al je gebouwen | WIFIGATE Manager",
-  "metaDescription": "Automatisch openen voor bewoners, uitnodiging i.p.v. intercomcode. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $1.90 per systeem per maand.",
+  "metaDescription": "Automatisch openen voor bewoners, uitnodiging i.p.v. intercomcode. Alle gebouwen in één dashboard. Voor onderhoudsbedrijven en VvE's. $1.90 per maand voor elke controller.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Prijzen",
-      "title": "Eén prijs per ingang, in al je gebouwen",
+      "title": "Eén tarief per controller voor al je gebouwen",
       "subtitle": "De WIFIGATE-controller werkt volledig, ook zonder abonnement. Je hebt alleen een abonnement nodig voor systemen die je aan WIFIGATE Manager toevoegt.",
       "badge": "Eén duidelijke prijs",
-      "systemsName": "Systemen",
-      "systemsPer": "per systeem per maand*",
-      "systemsRange": "Een centrale toegangsdeur, de poort van de parkeerplaats of een elektrisch rolluik: je beheert alle systemen op één plek.",
+      "systemsName": "Controllers",
+      "systemsPer": "per controller per maand*",
+      "systemsRange": "Dual Control met twee controllers telt als 2 eenheden. Een rolluik met één controller zou als 1 eenheid tellen.",
       "systemsDesc": null,
-      "systemsF1": "Maandprijs op basis van het aantal systemen",
+      "systemsF1": "Elke fysieke controller telt één keer mee, ook als hij in meerdere groepen zit",
       "systemsF2": null,
       "systemsF3": "Voor een systeem dat je halverwege de maand toevoegt, betaal je naar rato, per dag",
       "systemsF4": "Geen minimale looptijd",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager-calculator",
-      "lead": "Kies hoeveel systemen en organisaties je hebt en zie meteen de prijs per maand.",
-      "systems": "Aantal systemen",
+      "lead": "Kies hoeveel controllers en organisaties je hebt en zie meteen de prijs per maand.",
+      "systems": "Aantal controllers",
       "organizations": "Aantal organisaties",
       "organizationsNote": "De eerste 3 organisaties zijn gratis",
       "per": "per maand, exclusief btw",
-      "systemsLine": "Systemen: {n} × $1.90",
+      "systemsLine": "{n} controllers × $1.90",
       "minimumLine": "Minimumbedrag per maand: $1.90",
       "freeOrganizations": "Gratis inbegrepen organisaties",
       "paidOrganizations": "Extra organisaties: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Zijn de opdrachten beveiligd?",
       "a9": "Gegevens en opdrachten gaan via versleutelde verbindingen tussen het dashboard, onze servers en de controller. Je logt in op het dashboard met Google of Apple, plus een verificatiecode.",
       "q10": "Hoe wordt het maandbedrag berekend?",
-      "a10": "$1.90 per maand voor elk systeem\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar, exclusief btw",
+      "a10": "$1.90 per maand voor elke controller\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar, exclusief btw",
       "q11": "Is er een minimumbedrag?",
-      "a11": "Ja. Voor een actief abonnement betaal je minimaal $1.90 per maand, de prijs van één systeem, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
+      "a11": "Ja. Voor een actief abonnement betaal je minimaal $1.90 per maand, de prijs van één controller, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
     },
     "cta": {
       "title": "Geef je bewoners een ingang waar ze elke dag plezier van hebben",

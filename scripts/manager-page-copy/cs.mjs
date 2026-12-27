@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (cs).
 export default {
   "metaTitle": "Plynulý vstup do všech vašich budov | WIFIGATE Manager",
-  "metaDescription": "Obyvatelům automatické otevírání, hostům pozvánka místo kódu od vchodu. Všechny budovy v jednom panelu. Pro SVJ a firmy na údržbu budov. $1.90 měsíčně za systém.",
+  "metaDescription": "Obyvatelům automatické otevírání, hostům pozvánka místo kódu od vchodu. Všechny budovy v jednom panelu. Pro SVJ a firmy na údržbu budov. $1.90 měsíčně za každou řídicí jednotku.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Ceník",
-      "title": "Jedna cena za každý vchod, ve všech budovách",
+      "title": "Jedna cena za řídicí jednotku ve všech budovách",
       "subtitle": "Řídicí jednotka WIFIGATE plně funguje i bez předplatného. Předplatné je potřeba jen pro systémy, které připojíte k WIFIGATE Manager.",
       "badge": "Jedna jednoduchá cena",
-      "systemsName": "Systémy",
-      "systemsPer": "měsíčně za každý systém*",
-      "systemsRange": "Dveře do vstupní haly, brána na parkoviště nebo elektrická roleta: všechny systémy spravujete na jednom místě.",
+      "systemsName": "Řídicí jednotky",
+      "systemsPer": "měsíčně za řídicí jednotku*",
+      "systemsRange": "Za Dual Control se dvěma řídicími jednotkami účtujeme 2 jednotky. U rolety s jedinou řídicí jednotkou bychom účtovali 1.",
       "systemsDesc": null,
-      "systemsF1": "Měsíční cena podle počtu systémů",
+      "systemsF1": "Každou fyzickou řídicí jednotku započítáme jen jednou, i když je ve více skupinách",
       "systemsF2": null,
       "systemsF3": "Systém přidaný během měsíce se účtuje podle počtu dní",
       "systemsF4": "Bez závazku na minimální dobu",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Kalkulačka WIFIGATE Manager",
-      "lead": "Zvolte, kolik máte systémů a organizací, a hned uvidíte měsíční cenu.",
-      "systems": "Počet systémů",
+      "lead": "Zvolte, kolik máte řídicích jednotek a organizací, a hned uvidíte měsíční cenu.",
+      "systems": "Počet řídicích jednotek",
       "organizations": "Počet organizací",
       "organizationsNote": "První 3 organizace jsou zdarma",
       "per": "měsíčně, bez DPH",
-      "systemsLine": "Systémy: {n} × $1.90",
+      "systemsLine": "Řídicí jednotky {n} × $1.90",
       "minimumLine": "Měsíční minimum $1.90",
       "freeOrganizations": "Organizace zahrnuté zdarma",
       "paidOrganizations": "Další organizace: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Jsou příkazy zabezpečené?",
       "a9": "Data a příkazy se mezi ovládacím panelem, našimi servery a řídicí jednotkou přenášejí šifrovaným spojením. Do ovládacího panelu se přihlašujete účtem Google nebo Apple a navíc ověřovacím kódem.",
       "q10": "Jak se počítá měsíční platba?",
-      "a10": "$1.90 měsíčně za každý systém\nSystém přidaný nebo odebraný během měsíce se účtuje jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
+      "a10": "$1.90 měsíčně za každou řídicí jednotku\nSystém přidaný nebo odebraný během měsíce se účtuje jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
       "q11": "Účtuje se nějaké minimum?",
-      "a11": "Ano. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, tedy cena jednoho systému, i když žádný systém není připojený. Samotná řídicí jednotka WIFIGATE předplatné nikdy nepotřebuje."
+      "a11": "Ano. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, tedy cena jedné řídicí jednotky, i když žádný systém není připojený. Samotná řídicí jednotka WIFIGATE předplatné nikdy nepotřebuje."
     },
     "cta": {
       "title": "Dopřejte obyvatelům vstup, který ocení každý den",

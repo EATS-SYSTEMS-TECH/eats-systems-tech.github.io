@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pt-BR).
 export default {
   "metaTitle": "Entrada fluida em todos os seus prédios | WIFIGATE Manager",
-  "metaDescription": "Abertura automática para moradores, convite em vez de código do interfone e todos os prédios em um só painel. Para manutenção e síndicos. $1.90 por sistema/mês.",
+  "metaDescription": "Abertura automática para moradores, convite em vez de código do interfone e todos os prédios em um só painel. Para manutenção e síndicos. $1.90 por mês para cada controlador.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Preços",
-      "title": "Um só preço por entrada, em todos os prédios",
+      "title": "Um preço por controlador em todos os prédios",
       "subtitle": "O controlador WIFIGATE funciona plenamente mesmo sem assinatura. A assinatura só é necessária para os sistemas que você adiciona ao WIFIGATE Manager.",
       "badge": "Um preço simples",
-      "systemsName": "Sistemas",
-      "systemsPer": "por sistema, por mês*",
-      "systemsRange": "Porta do hall, portão da garagem ou porta de enrolar elétrica: todos os sistemas são gerenciados em um só lugar.",
+      "systemsName": "Controladores",
+      "systemsPer": "por controlador por mês*",
+      "systemsRange": "Um Dual Control com dois controladores conta como 2 unidades. Uma porta de enrolar com um só controlador contaria como 1 unidade.",
       "systemsDesc": null,
-      "systemsF1": "Preço mensal de acordo com o número de sistemas",
+      "systemsF1": "Cada controlador físico é contado uma única vez, mesmo em vários grupos",
       "systemsF2": null,
       "systemsF3": "Um sistema adicionado no meio do mês tem cobrança proporcional aos dias",
       "systemsF4": "Sem prazo mínimo de contrato",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Calculadora do WIFIGATE Manager",
-      "lead": "Informe quantos sistemas e organizações você tem e veja o preço mensal na hora.",
-      "systems": "Número de sistemas",
+      "lead": "Informe quantos controladores e organizações você tem e veja o preço mensal na hora.",
+      "systems": "Número de controladores",
       "organizations": "Número de organizações",
       "organizationsNote": "As 3 primeiras organizações são gratuitas",
       "per": "por mês, impostos não incluídos",
-      "systemsLine": "{n} sistemas × $1.90",
+      "systemsLine": "{n} controladores × $1.90",
       "minimumLine": "Mínimo mensal: $1.90",
       "freeOrganizations": "Organizações incluídas sem custo",
       "paidOrganizations": "{n} organizações adicionais × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Os comandos são seguros?",
       "a9": "Os dados e os comandos trafegam por conexões criptografadas entre o painel de controle, os nossos servidores e o controlador. O login no painel é feito com Google ou Apple, além de um código de verificação.",
       "q10": "Como é calculada a cobrança mensal?",
-      "a10": "$1.90 por mês para cada sistema\nUm sistema adicionado ou removido no meio do mês é cobrado apenas pelos dias em que esteve no painel de controle\nUma única cobrança no início de cada mês, referente ao mês anterior\nPreços em dólares americanos, impostos não incluídos",
+      "a10": "$1.90 por mês para cada controlador\nUm sistema adicionado ou removido no meio do mês é cobrado apenas pelos dias em que esteve no painel de controle\nUma única cobrança no início de cada mês, referente ao mês anterior\nPreços em dólares americanos, impostos não incluídos",
       "q11": "Existe uma cobrança mínima?",
-      "a11": "Sim. A assinatura ativa tem cobrança mínima de $1.90 por mês, o preço de um sistema, mesmo sem nenhum sistema vinculado. O controlador WIFIGATE em si nunca precisa de assinatura."
+      "a11": "Sim. A assinatura ativa tem cobrança mínima de $1.90 por mês, o preço de um controlador, mesmo sem nenhum sistema vinculado. O controlador WIFIGATE em si nunca precisa de assinatura."
     },
     "cta": {
       "title": "Dê aos seus moradores uma entrada que faz diferença todos os dias",

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 import * as cheerio from "cheerio";
-import { HOST_PAGE_KEY, getHostPageContent, appendHostMarketingDetails, installHostPricingShells, installHostDetailShells, installSubscriptionFlow, installAudienceList, AUDIENCE_ART_VERSION } from "./host-marketing-page.mjs";
+import { HOST_PAGE_KEY, getHostPageContent, appendHostMarketingDetails, installHostPricingShells, installHostDetailShells, installSubscriptionFlow, installAudienceList, AUDIENCE_ART_VERSION, managerMonthlyPrice } from "./host-marketing-page.mjs";
 import { AUDIENCE_ART, AUDIENCE_ART_NAMES, AUDIENCE_ART_SIZE, audienceArtPath, renderAudienceArt } from "./audience-art.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { BENEFIT_ICONS } from "./benefit-icons.mjs";
@@ -84,7 +84,7 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
       // A blank line in the copy separates paragraphs; the page content keeps one line break.
       assert.equal(item.answer, unmarked(manager.marketing.faq[`a${index + 1}`]).split(/\n\n+/).join("\n"), `${locale}: answer ${index + 1}`);
     });
-    // An activated Manager subscription has a monthly minimum of one system, even with no linked system.
+    // An active Manager subscription has a monthly minimum of one controller.
     // The Hebrew card states it as an asterisked small-print line instead of a feature.
     for (const key of [manager.marketing.pricing.systemsFootnote ? "systemsFootnote" : "systemsF3", "note"]) assert.match(manager.marketing.pricing[key], /\$1\.90/, `${locale}: ${key} states the $1.90 minimum`);
     // The minimum and the sign-in link may sit in any question or step; the Hebrew copy leads with Auto Open and guests.
@@ -102,6 +102,13 @@ test("all 40 Manager locales supply the shared page layout with the Manager plan
   assert.deepEqual($(".wa-chip").map((_, node) => $(node).attr("data-i18n")).get(), ["residential", "offices", "sports", "parking"].map(key => `guestInvites.marketing.audience.${key}`));
 });
 
+test("Manager prices distinct physical controllers, retaining the minimum and organization surcharge", () => {
+  assert.equal(managerMonthlyPrice(0, 0).totalCents, 190);
+  assert.equal(managerMonthlyPrice(1, 3).totalCents, 190);
+  assert.equal(managerMonthlyPrice(2, 3).totalCents, 380);
+  assert.equal(managerMonthlyPrice(2, 4).totalCents, 480);
+});
+
 test("all 40 published Manager pages follow the Hebrew structure with local links and prices", async () => {
   const pathFor = locale => locale === "en" ? "/" : "/" + locale.toLowerCase() + "/";
   const readPage = async locale => cheerio.load(await fs.readFile(new URL(".." + pathFor(locale) + "wifigate-manager/index.html", import.meta.url), "utf8"));
@@ -109,6 +116,13 @@ test("all 40 published Manager pages follow the Hebrew structure with local link
   const reference = structure(await readPage("he"));
   for (const { locale } of copies) {
     const $ = await readPage(locale);
+    const { marketing } = (await import(`./manager-page-copy/${locale}.mjs`)).default;
+    const clean = text => text.replace(/[\u200e\u200f\u2066-\u2069]/g, "").trim();
+    for (const key of ["systemsPer", "systemsRange", "systemsF1"]) {
+      const published = $(`[data-i18n="guestInvites.marketing.pricing.${key}"]`).text();
+      assert.equal(clean(published), clean(marketing.pricing[key]), locale + " " + key);
+    }
+    assert.equal($("[data-manager-calculator]").attr("data-systems-line"), marketing.calculator.systemsLine, locale);
     assert.deepEqual(structure($), reference, locale);
     assert.deepEqual($(".wa-plan__amount").toArray().map(element => $(element).text()), ["$1.90", "$1"], locale);
     assert.equal($(".wa-tree__branch").length, 3, locale);

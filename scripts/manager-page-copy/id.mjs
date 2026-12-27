@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (id).
 export default {
   "metaTitle": "Akses Lancar ke Semua Gedung Anda | WIFIGATE Manager",
-  "metaDescription": "Buka Otomatis bagi penghuni, undangan tamu tanpa kode interkom, semua gedung di satu dasbor. Bagi perusahaan pemeliharaan & pengurus gedung. $1.90/sistem/bulan",
+  "metaDescription": "Buka Otomatis bagi penghuni, undangan tamu tanpa kode interkom, semua gedung di satu dasbor. Bagi perusahaan pemeliharaan & pengurus gedung. $1.90 per bulan untuk setiap pengontrol",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Harga",
-      "title": "Satu harga per pintu masuk, di semua gedung",
+      "title": "Satu harga per pengontrol di semua gedung",
       "subtitle": "Pengontrol WIFIGATE berfungsi penuh meski tanpa langganan. Langganan hanya diperlukan untuk sistem yang Anda tambahkan ke WIFIGATE Manager.",
       "badge": "Satu harga yang sederhana",
-      "systemsName": "Sistem",
-      "systemsPer": "per bulan, per sistem*",
-      "systemsRange": "Pintu lobi, gerbang parkir, atau rolling door listrik: semua sistem dikelola di satu tempat.",
+      "systemsName": "Pengontrol",
+      "systemsPer": "per bulan per pengontrol*",
+      "systemsRange": "Dual Control dengan dua pengontrol dihitung sebagai 2 unit. Jika pintu gulung memakai satu pengontrol, biayanya dihitung untuk 1 unit.",
       "systemsDesc": null,
-      "systemsF1": "Harga bulanan berdasarkan jumlah sistem",
+      "systemsF1": "Setiap pengontrol fisik hanya dihitung sekali, meski ada di beberapa grup",
       "systemsF2": null,
       "systemsF3": "Sistem yang ditambahkan di tengah bulan dihitung per hari",
       "systemsF4": "Tanpa masa kontrak minimum",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Kalkulator WIFIGATE Manager",
-      "lead": "Pilih jumlah sistem dan organisasi Anda, dan langsung lihat harga bulanannya.",
-      "systems": "Jumlah sistem",
+      "lead": "Pilih jumlah pengontrol dan organisasi Anda, dan langsung lihat harga bulanannya.",
+      "systems": "Jumlah pengontrol",
       "organizations": "Jumlah organisasi",
       "organizationsNote": "3 organisasi pertama gratis",
       "per": "per bulan, belum termasuk PPN",
-      "systemsLine": "{n} sistem × $1.90",
+      "systemsLine": "{n} pengontrol × $1.90",
       "minimumLine": "Minimum bulanan $1.90",
       "freeOrganizations": "Organisasi gratis yang sudah termasuk",
       "paidOrganizations": "{n} organisasi tambahan × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Apakah perintahnya aman?",
       "a9": "Data dan perintah dikirim lewat koneksi terenkripsi antara dasbor, server kami, dan pengontrol. Login ke dasbor menggunakan Google atau Apple, ditambah kode verifikasi.",
       "q10": "Bagaimana tagihan bulanan dihitung?",
-      "a10": "$1.90 per bulan untuk setiap sistem\nSistem yang ditambahkan atau dihapus di tengah bulan hanya ditagih untuk hari-hari saat sistem itu ada di dasbor\nSatu tagihan di awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, belum termasuk PPN",
+      "a10": "$1.90 per bulan untuk setiap pengontrol\nSistem yang ditambahkan atau dihapus di tengah bulan hanya ditagih untuk hari-hari saat sistem itu ada di dasbor\nSatu tagihan di awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, belum termasuk PPN",
       "q11": "Apakah ada tagihan minimum?",
-      "a11": "Ya. Langganan aktif dikenai biaya minimum $1.90 per bulan, yaitu harga satu sistem, meski tidak ada sistem yang ditautkan. Pengontrol WIFIGATE sendiri tidak pernah memerlukan langganan."
+      "a11": "Ya. Langganan aktif dikenai biaya minimum $1.90 per bulan, yaitu harga satu pengontrol, meski tidak ada sistem yang ditautkan. Pengontrol WIFIGATE sendiri tidak pernah memerlukan langganan."
     },
     "cta": {
       "title": "Beri penghuni Anda kemudahan masuk yang terasa setiap hari",

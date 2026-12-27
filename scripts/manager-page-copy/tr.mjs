@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (tr).
 export default {
   "metaTitle": "Tüm Binalarınıza Zahmetsiz Giriş | WIFIGATE Manager",
-  "metaDescription": "Sakinlere otomatik açılış, diafon şifresi yerine misafir daveti, tüm binalar tek panelde. Bakım şirketleri ve apartman yönetimleri için. Sistem başına ayda $1.90.",
+  "metaDescription": "Sakinlere otomatik açılış, diafon şifresi yerine misafir daveti, tüm binalar tek panelde. Bakım şirketleri ve apartman yönetimleri için. Kontrol ünitesi başına ayda $1.90.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Fiyatlandırma",
-      "title": "Tüm binalarda giriş başına tek fiyat",
+      "title": "Tüm binalarda kontrol ünitesi başına tek fiyat",
       "subtitle": "WIFIGATE kontrol ünitesi abonelik olmadan da eksiksiz çalışır. Abonelik yalnızca WIFIGATE Manager'a eklediğiniz sistemler için gerekir.",
       "badge": "Tek ve basit fiyat",
-      "systemsName": "Sistemler",
-      "systemsPer": "sistem başına aylık*",
-      "systemsRange": "Bina girişi, otopark kapısı veya elektrikli kepenk: tüm sistemler tek yerden yönetilir.",
+      "systemsName": "Kontrol üniteleri",
+      "systemsPer": "kontrol ünitesi başına aylık*",
+      "systemsRange": "İki kontrol üniteli Dual Control için 2 birim ücretlendirilir. Tek kontrol üniteli bir panjur için 1 birim ücretlendirilirdi.",
       "systemsDesc": null,
-      "systemsF1": "Sistem sayısına göre aylık fiyatlandırma",
+      "systemsF1": "Her fiziksel kontrol ünitesi birden fazla grupta olsa da yalnızca bir kez sayılır",
       "systemsF2": null,
       "systemsF3": "Ay ortasında eklenen sistem gün bazında ücretlendirilir",
       "systemsF4": "Minimum süre taahhüdü yok",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager fiyat hesaplayıcısı",
-      "lead": "Kaç sisteminiz ve kuruluşunuz olduğunu seçin, aylık fiyatı hemen görün.",
-      "systems": "Sistem sayısı",
+      "lead": "Kaç kontrol üniteniz ve kuruluşunuz olduğunu seçin, aylık fiyatı hemen görün.",
+      "systems": "Kontrol ünitesi sayısı",
       "organizations": "Kuruluş sayısı",
       "organizationsNote": "İlk 3 kuruluş ücretsiz",
       "per": "aylık, KDV hariç",
-      "systemsLine": "{n} sistem × $1.90",
+      "systemsLine": "{n} kontrol ünitesi × $1.90",
       "minimumLine": "Aylık minimum: $1.90",
       "freeOrganizations": "Ücretsiz kuruluşlar",
       "paidOrganizations": "{n} ek kuruluş × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Komutlar güvenli mi?",
       "a9": "Veriler ve komutlar; kontrol paneli, sunucularımız ve kontrol ünitesi arasında şifreli bağlantılarla iletilir. Kontrol panelinde Google veya Apple hesabıyla ve ek bir doğrulama koduyla oturum açılır.",
       "q10": "Aylık ücret nasıl hesaplanır?",
-      "a10": "Sistem başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir ve KDV hariçtir",
+      "a10": "Kontrol ünitesi başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir ve KDV hariçtir",
       "q11": "Minimum ücret var mı?",
-      "a11": "Evet. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90, yani bir sistemin fiyatı kadar ücret alınır. WIFIGATE kontrol ünitesinin kendisi ise hiçbir zaman abonelik gerektirmez."
+      "a11": "Evet. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90, yani bir kontrol ünitesinin fiyatı kadar ücret alınır. WIFIGATE kontrol ünitesinin kendisi ise hiçbir zaman abonelik gerektirmez."
     },
     "cta": {
       "title": "Sakinlerinize farkını her gün hissedecekleri bir giriş deneyimi sunun",

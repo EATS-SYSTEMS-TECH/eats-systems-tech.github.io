@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (pt).
 export default {
   "metaTitle": "Entrada fluida em todos os seus edifícios | WIFIGATE Manager",
-  "metaDescription": "Abertura automática para moradores, convites em vez de códigos e todos os edifícios num só painel. Para empresas de manutenção e condomínios. $1.90/sistema/mês.",
+  "metaDescription": "Abertura automática para moradores, convites em vez de códigos e todos os edifícios num só painel. Para empresas de manutenção e condomínios. $1.90 por mês por cada controlador.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Preços",
-      "title": "Um só preço por entrada, em todos os edifícios",
+      "title": "Um preço por controlador em todos os edifícios",
       "subtitle": "O controlador WIFIGATE funciona em pleno mesmo sem subscrição. A subscrição só é necessária para os sistemas que adicionar ao WIFIGATE Manager.",
       "badge": "Um preço único e simples",
-      "systemsName": "Sistemas",
-      "systemsPer": "por mês, por sistema*",
-      "systemsRange": "Porta do átrio, portão do estacionamento ou porta de enrolar elétrica: todos os sistemas são geridos num só lugar.",
+      "systemsName": "Controladores",
+      "systemsPer": "por mês e por controlador*",
+      "systemsRange": "Um Dual Control com dois controladores conta como 2 unidades. Uma porta de enrolar com um só controlador contaria como 1 unidade.",
       "systemsDesc": null,
-      "systemsF1": "Preço mensal consoante o número de sistemas",
+      "systemsF1": "Cada controlador físico conta apenas uma vez, mesmo que pertença a vários grupos",
       "systemsF2": null,
       "systemsF3": "Um sistema adicionado a meio do mês é cobrado proporcionalmente aos dias",
       "systemsF4": "Sem período de fidelização",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Calculadora do WIFIGATE Manager",
-      "lead": "Escolha quantos sistemas e organizações tem e veja de imediato o preço mensal.",
-      "systems": "Número de sistemas",
+      "lead": "Escolha quantos controladores e organizações tem e veja de imediato o preço mensal.",
+      "systems": "Número de controladores",
       "organizations": "Número de organizações",
       "organizationsNote": "As 3 primeiras organizações são gratuitas",
       "per": "por mês, sem IVA",
-      "systemsLine": "{n} sistemas × $1.90",
+      "systemsLine": "{n} controladores × $1.90",
       "minimumLine": "Mínimo mensal: $1.90",
       "freeOrganizations": "Organizações incluídas sem custos",
       "paidOrganizations": "{n} organizações adicionais × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "As instruções enviadas são seguras?",
       "a9": "Os dados e as instruções circulam em ligações encriptadas entre o painel de controlo, os nossos servidores e o controlador. O início de sessão no painel faz-se com Google ou Apple e com um código de verificação adicional.",
       "q10": "Como é calculada a cobrança mensal?",
-      "a10": "$1.90 por mês por cada sistema\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos, sem IVA",
+      "a10": "$1.90 por mês por cada controlador\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos, sem IVA",
       "q11": "Há um valor mínimo?",
-      "a11": "Sim. Uma subscrição ativa tem um valor mínimo de $1.90 por mês, o preço de um sistema, mesmo sem nenhum sistema associado. O controlador WIFIGATE em si nunca precisa de subscrição."
+      "a11": "Sim. Uma subscrição ativa tem um valor mínimo de $1.90 por mês, o preço de um controlador, mesmo sem nenhum sistema associado. O controlador WIFIGATE em si nunca precisa de subscrição."
     },
     "cta": {
       "title": "Dê aos seus moradores uma entrada que faz a diferença todos os dias",

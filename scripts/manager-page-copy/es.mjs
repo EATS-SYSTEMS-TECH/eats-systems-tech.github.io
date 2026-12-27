@@ -1,7 +1,7 @@
 // Página de WIFIGATE Manager en español.
 export default {
   metaTitle: "Entrada fluida en todos tus edificios | WIFIGATE Manager",
-  metaDescription: "Apertura automática, invitaciones sin código y todos tus edificios en un panel. Para empresas de mantenimiento y juntas de propietarios. $1.90 al mes por sistema.",
+  metaDescription: "Apertura automática, invitaciones sin código y todos tus edificios en un panel. Para empresas de mantenimiento y juntas de propietarios. $1.90 al mes por cada controlador.",
   marketing: {
     hero: {
       eyebrow: "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     pricing: {
       eyebrow: "Precios",
-      title: "Un mismo precio por entrada, en todos los edificios",
+      title: "Una tarifa por controlador en todos los edificios",
       subtitle: "El controlador WIFIGATE funciona por completo también sin suscripción. Solo la necesitas para los sistemas que añadas a WIFIGATE Manager.",
       badge: "Un precio único y sencillo",
-      systemsName: "Sistemas",
-      systemsPer: "al mes por sistema*",
-      systemsRange: "La puerta del vestíbulo, el portón del estacionamiento o una cortina metálica eléctrica: todos los sistemas se gestionan en un solo lugar.",
+      systemsName: "Controladores",
+      systemsPer: "al mes por controlador*",
+      systemsRange: "Un Dual Control con dos controladores cuenta como 2 unidades. Una persiana con un solo controlador contaría como 1.",
       systemsDesc: null,
-      systemsF1: "Precio mensual según el número de sistemas",
+      systemsF1: "Cada controlador físico se cuenta una sola vez, aunque esté en varios grupos",
       systemsF2: null,
       systemsF3: "Un sistema añadido a mitad de mes se cobra por días",
       systemsF4: "Sin compromiso de permanencia mínima",
@@ -80,12 +80,12 @@ export default {
     },
     calculator: {
       heading: "Calculadora de WIFIGATE Manager",
-      lead: "Elige cuántos sistemas y organizaciones tienes y mira al instante el precio mensual.",
-      systems: "Número de sistemas",
+      lead: "Elige cuántos controladores y organizaciones tienes y mira al instante el precio mensual.",
+      systems: "Número de controladores",
       organizations: "Número de organizaciones",
       organizationsNote: "Las 3 primeras organizaciones son gratis",
       per: "al mes, sin IVA",
-      systemsLine: "{n} sistemas × $1.90",
+      systemsLine: "{n} controladores × $1.90",
       minimumLine: "Mínimo mensual: $1.90",
       freeOrganizations: "Organizaciones incluidas gratis",
       paidOrganizations: "{n} organizaciones adicionales × $1",
@@ -157,9 +157,9 @@ export default {
       q9: "¿Los comandos son seguros?",
       a9: "Los datos y los comandos viajan por conexiones cifradas entre el panel de control, nuestros servidores y el controlador. Al panel de control se entra con Google o Apple, más un código de verificación.",
       q10: "¿Cómo se calcula el cargo mensual?",
-      a10: "$1.90 al mes por cada sistema\nUn sistema añadido o quitado a mitad de mes se cobra solo por los días que estuvo en el panel de control\nUn solo cargo al comienzo de cada mes por el mes anterior\nLos precios están en dólares estadounidenses, sin IVA",
+      a10: "$1.90 al mes por cada controlador\nUn sistema añadido o quitado a mitad de mes se cobra solo por los días que estuvo en el panel de control\nUn solo cargo al comienzo de cada mes por el mes anterior\nLos precios están en dólares estadounidenses, sin IVA",
       q11: "¿Hay un cargo mínimo?",
-      a11: "Sí. Una suscripción activa tiene un cargo mínimo de $1.90 al mes, el precio de un sistema, aunque no haya ningún sistema vinculado. El controlador WIFIGATE en sí nunca necesita suscripción."
+      a11: "Sí. Una suscripción activa tiene un cargo mínimo de $1.90 al mes, el precio de un controlador, aunque no haya ningún sistema vinculado. El controlador WIFIGATE en sí nunca necesita suscripción."
     },
     shop: {
       title: "Todo empieza con un controlador WIFIGATE",

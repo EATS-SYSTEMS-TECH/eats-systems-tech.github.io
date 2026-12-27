@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (sv).
 export default {
   "metaTitle": "Smidig passage i alla dina byggnader | WIFIGATE Manager",
-  "metaDescription": "Automatisk öppning för boende, gästinbjudan i stället för portkod. Alla hus i en kontrollpanel. För fastighetsskötsel och föreningar. $1.90/system och månad.",
+  "metaDescription": "Automatisk öppning för boende, gästinbjudan i stället för portkod. Alla hus i en kontrollpanel. För fastighetsskötsel och föreningar. $1.90 per styrenhet och månad.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Priser",
-      "title": "Ett pris per ingång, i alla byggnader",
+      "title": "Samma pris per styrenhet i alla byggnader",
       "subtitle": "WIFIGATE-styrenheten fungerar fullt ut även utan abonnemang. Abonnemang krävs bara för de system du lägger till i WIFIGATE Manager.",
       "badge": "Ett enkelt pris",
-      "systemsName": "System",
-      "systemsPer": "per system och månad*",
-      "systemsRange": "Entrédörr, parkeringsgrind eller elektrisk rulljalusi: alla system hanteras på ett ställe.",
+      "systemsName": "Styrenheter",
+      "systemsPer": "per styrenhet och månad*",
+      "systemsRange": "Dual Control med två styrenheter räknas som 2 enheter. En rullport med en enda styrenhet skulle räknas som 1 enhet.",
       "systemsDesc": null,
-      "systemsF1": "Månadspris efter antal system",
+      "systemsF1": "Varje fysisk styrenhet räknas bara en gång, även i flera grupper",
       "systemsF2": null,
       "systemsF3": "System som läggs till mitt i månaden debiteras per dag",
       "systemsF4": "Ingen bindningstid",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Priskalkylator för WIFIGATE Manager",
-      "lead": "Välj hur många system och organisationer du har, så ser du månadspriset direkt.",
-      "systems": "Antal system",
+      "lead": "Välj hur många styrenheter och organisationer du har, så ser du månadspriset direkt.",
+      "systems": "Antal styrenheter",
       "organizations": "Antal organisationer",
       "organizationsNote": "De 3 första organisationerna är gratis",
       "per": "per månad, exklusive moms",
-      "systemsLine": "{n} system × $1.90",
+      "systemsLine": "{n} styrenheter × $1.90",
       "minimumLine": "Minsta månadsavgift: $1.90",
       "freeOrganizations": "Organisationer ingår gratis",
       "paidOrganizations": "Extra organisationer: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Är kommandona säkra?",
       "a9": "Data och kommandon skickas via krypterade anslutningar mellan kontrollpanelen, våra servrar och styrenheten. Du loggar in i kontrollpanelen med Google eller Apple och bekräftar med en verifieringskod.",
       "q10": "Hur beräknas månadsavgiften?",
-      "a10": "$1.90 per system och månad\nEtt system som läggs till eller tas bort mitt i månaden debiteras bara för de dagar det fanns i kontrollpanelen\nEn debitering i början av varje månad för föregående månad\nPriserna anges i amerikanska dollar, exklusive moms",
+      "a10": "$1.90 per styrenhet och månad\nEtt system som läggs till eller tas bort mitt i månaden debiteras bara för de dagar det fanns i kontrollpanelen\nEn debitering i början av varje månad för föregående månad\nPriserna anges i amerikanska dollar, exklusive moms",
       "q11": "Finns det en minimiavgift?",
-      "a11": "Ja. För ett aktivt abonnemang debiteras minst $1.90 per månad, priset för ett system, även utan länkat system. Själva WIFIGATE-styrenheten kräver aldrig något abonnemang."
+      "a11": "Ja. För ett aktivt abonnemang debiteras minst $1.90 per månad, priset för en styrenhet, även utan länkat system. Själva WIFIGATE-styrenheten kräver aldrig något abonnemang."
     },
     "cta": {
       "title": "Ge de boende en entré som gör skillnad varje dag",

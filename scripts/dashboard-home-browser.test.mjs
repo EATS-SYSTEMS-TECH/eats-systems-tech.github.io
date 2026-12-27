@@ -128,6 +128,22 @@ test("A member can inspect itemized costs and account details, dismiss each draw
   assert.deepEqual(errors, []);
 });
 
+test("Manager distinguishes physical billing units from the number of items and preserves server totals", async t => {
+  const pair = { ...estimate, billingUnit: "controller", physicalGates: 3, monthlyCents: 570,
+    lines: { ...estimate.lines, gates: { quantity: 0, physicalGates: 0, amountCents: 0 },
+      dualControls: { quantity: 1, physicalGates: 2, amountCents: 380 },
+      rollerShutters: { quantity: 1, physicalGates: 1, amountCents: 190 } } };
+  const { page, errors } = await dashboard(t, { productFinancials: { manager: pair } }, "he");
+  const costs = await openDrawer(page, "#home-costs", "#home-billing");
+  assert.match(await costs.locator('[data-personal-cost="dualControls"]').innerText(), /3\.80/);
+  assert.match(await costs.locator('[data-personal-cost="rollerShutters"]').innerText(), /1\.90/);
+  assert.match(await costs.locator(".profile-cost-basis").innerText(), /בקרים ייחודיים בחשבון · 3/);
+  const tip = costs.locator('[data-cost-info="dualControls"]');
+  await tip.getByRole("button").click();
+  assert.match(await tip.getByRole("tooltip").innerText(), /פיקוד כפול כולל שני בקרים.*3\.80/);
+  assert.deepEqual(errors, []);
+});
+
 test("A role change closes a live costs drawer and discards founder controls and stale prices", async t => {
   const { page, state, errors } = await dashboard(t, founder);
   assert.equal(await page.locator("#home-founders .founder-tile:visible").count(), 5);

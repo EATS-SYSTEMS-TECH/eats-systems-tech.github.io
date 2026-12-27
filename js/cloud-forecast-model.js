@@ -34,7 +34,11 @@ export function forecast(values) {
 
   const salesUsd = sales * price;
   // Annual cash is shown separately. Include only one month in the forecast.
-  const charged = Math.max(1, manager);
+  // Each pair contributes one extra physical controller. The same count drives
+  // list, custom and prepaid revenue as well as polling. Only revenue has a minimum.
+  const physical = manager + Math.round(manager * dual / 100);
+  if (!Number.isSafeInteger(physical)) return null;
+  const charged = Math.max(1, physical);
   const published = charged * 1.90;
   const prepaid = plan === "annual" ? charged * annual : null;
   const managerUsd = prepaid !== null ? prepaid / 12 : plan === "monthly" ? charged * monthly : published;
@@ -44,7 +48,6 @@ export function forecast(values) {
   const revenue = salesUsd + managerUsd + hostUsd + payUsd;
   const ratio = (100 - margin) / 100;
   const ceiling = revenue * ratio;
-  const physical = manager + Math.round(manager * dual / 100);
   const requests = physical * 86400;
   const fees = requests * (0.40 + 0.75) / 1000000;
   const redis = 720 * 0.049;
@@ -63,7 +66,7 @@ export function forecast(values) {
   const profit = revenue - totalCost;
   return {
     published, prepaid, salesUsd, managerUsd, hostUsd, payIls, payUsd, revenue, ratio, ceiling,
-    physical, requests, fees, redis, shared, modeledCost, costs, contributions, totalCost,
+    physical, charged, requests, fees, redis, shared, modeledCost, costs, contributions, totalCost,
     managerRemaining: managerUsd * ratio - costs.manager,
     remaining: ceiling - totalCost,
     profit, grossMargin: profit / revenue * 100,

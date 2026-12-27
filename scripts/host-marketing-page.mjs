@@ -43,8 +43,8 @@ const PRODUCTS = {
   manager: {
     label: "WIFIGATE Manager", featured: "systems", badge: "One simple price", crestAt: "start",
     offers: [
-      { key: "systems", crest: "systems", name: "Systems", amount: "$1.90", per: "/ system / month", translated: true, description: "Every active system on your dashboard, wherever it is.", range: "Single system, Dual Control or roller shutter",
-        features: ["Each system counts once, even in several groups", "Groups are free: only their systems count", "Monthly minimum: $1.90, even with no linked system", "A system added mid-month is charged by days"] },
+      { key: "systems", crest: "systems", name: "Controllers", amount: "$1.90", per: "/ controller / month", translated: true, description: "Each distinct physical controller on your dashboard.", range: "A Dual Control pair counts as 2 controllers. A roller shutter powered by a single controller would count as 1.",
+        features: ["Each physical controller counts once, even in several groups", "Groups have no separate fee", "Monthly minimum of $1.90, even with no linked system", "Controllers added mid-month are billed by the day"] },
       { key: "organizations", crest: "organizations", name: "Organizations", amount: "$1", per: "/ extra organization / month", translated: true, description: "Run separate buildings, clients or companies under one account.", range: "First 3 organizations free",
         features: ["3 free organizations in every account", "$1 per month for each additional organization", "Organization admins do not pay", "One account, one monthly invoice"] },
     ],
@@ -210,7 +210,7 @@ export function installManagerHierarchy($, copy) {
 
 // Manager price calculator, placed right before the questions. The markup is
 // complete with the default values; js/manager-calculator.js updates it as the
-// sliders move. Prices follow the plan cards: $1.90 per system with a $1.90
+// sliders move. The systems input counts unique physical controllers at $1.90 each, with a $1.90
 // monthly minimum, three free organizations, then $1 per organization.
 export const CALCULATOR_DEFAULTS = { systems: 17, organizations: 2, maxSystems: 200, maxOrganizations: 30 };
 export function managerMonthlyPrice(systems, organizations) {

@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (it).
 export default {
   "metaTitle": "Ingresso senza intoppi in ogni edificio | WIFIGATE Manager",
-  "metaDescription": "Apertura automatica ai residenti, inviti agli ospiti senza codice del citofono. Tutti gli edifici, una dashboard. Per manutentori e condomini. $1.90/sistema/mese.",
+  "metaDescription": "Apertura automatica ai residenti, inviti agli ospiti senza codice del citofono. Tutti gli edifici, una dashboard. Per manutentori e condomini. $1.90 al mese per ogni centralina.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Prezzi",
-      "title": "Un solo prezzo per ogni ingresso, in tutti gli edifici",
+      "title": "Una tariffa per centralina in tutti gli edifici",
       "subtitle": "Il controller WIFIGATE è pienamente funzionante anche senza abbonamento. L’abbonamento serve solo per i sistemi che aggiungi a WIFIGATE Manager.",
       "badge": "Un prezzo unico e semplice",
-      "systemsName": "Sistemi",
-      "systemsPer": "al mese, per ogni sistema*",
-      "systemsRange": "Portone d’ingresso, cancello del parcheggio o serranda elettrica: tutti i sistemi si gestiscono da un unico posto.",
+      "systemsName": "Centraline",
+      "systemsPer": "al mese per centralina*",
+      "systemsRange": "Un Dual Control con due centraline conta come 2 unità. Una serranda con una sola centralina conterebbe come 1 unità.",
       "systemsDesc": null,
-      "systemsF1": "Prezzo mensile in base al numero di sistemi",
+      "systemsF1": "Ogni centralina fisica si conta una sola volta, anche se è in più gruppi",
       "systemsF2": null,
       "systemsF3": "Un sistema aggiunto a metà mese si paga in proporzione ai giorni",
       "systemsF4": "Nessun vincolo di durata minima",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Calcolatore WIFIGATE Manager",
-      "lead": "Scegli quanti sistemi e quante organizzazioni hai e vedi subito il prezzo mensile.",
-      "systems": "Numero di sistemi",
+      "lead": "Scegli quante centraline e quante organizzazioni hai e vedi subito il prezzo mensile.",
+      "systems": "Numero di centraline",
       "organizations": "Numero di organizzazioni",
       "organizationsNote": "Le prime 3 organizzazioni sono gratuite",
       "per": "al mese, IVA esclusa",
-      "systemsLine": "Sistemi: {n} × $1.90",
+      "systemsLine": "{n} centraline × $1.90",
       "minimumLine": "Minimo mensile: $1.90",
       "freeOrganizations": "Organizzazioni incluse gratis",
       "paidOrganizations": "Organizzazioni aggiuntive: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "I comandi sono sicuri?",
       "a9": "Dati e comandi viaggiano su connessioni crittografate tra la dashboard, i nostri server e il controller. Alla dashboard si accede con Google o Apple, più un codice di verifica.",
       "q10": "Come si calcola l’addebito mensile?",
-      "a10": "$1.90 al mese per ogni sistema\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi, IVA esclusa",
+      "a10": "$1.90 al mese per ogni centralina\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi, IVA esclusa",
       "q11": "C’è un addebito minimo?",
-      "a11": "Sì. Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, il prezzo di un sistema, anche senza sistemi collegati. Il controller WIFIGATE in sé non richiede mai un abbonamento."
+      "a11": "Sì. Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, il prezzo di una centralina, anche senza sistemi collegati. Il controller WIFIGATE in sé non richiede mai un abbonamento."
     },
     "cta": {
       "title": "Dai ai tuoi residenti un ingresso che fa la differenza ogni giorno",

@@ -3,7 +3,7 @@
 
 export default {
   "metaTitle": "Seamless Entry for All Your Buildings | WIFIGATE Manager",
-  "metaDescription": "Auto Open for residents, guest invitations, no intercom codes. All buildings, one dashboard. For maintenance companies and residents' associations. $1.90/system/mo.",
+  "metaDescription": "Auto Open for residents, guest invitations, no intercom codes. All buildings, one dashboard. For maintenance companies and residents' associations. $1.90 per month for each controller.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -46,14 +46,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Pricing",
-      "title": "One price per entrance, across all your buildings",
+      "title": "One rate per controller, across all your buildings",
       "subtitle": "The WIFIGATE controller is fully functional even without a subscription. You only need a subscription for systems you add to WIFIGATE Manager.",
       "badge": "One simple price",
-      "systemsName": "Systems",
-      "systemsPer": "per system per month*",
-      "systemsRange": "A lobby door, parking gate, or electric roller shutter: all your systems are managed in one place.",
+      "systemsName": "Controllers",
+      "systemsPer": "per controller per month*",
+      "systemsRange": "A Dual Control pair counts as 2 controllers. A roller shutter powered by a single controller would count as 1.",
       "systemsDesc": null,
-      "systemsF1": "Monthly pricing based on the number of systems",
+      "systemsF1": "Each physical controller counts once, even in several groups",
       "systemsF2": null,
       "systemsF3": "A system added mid-month is charged by the day",
       "systemsF4": "No minimum contract term",
@@ -82,12 +82,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager calculator",
-      "lead": "Choose how many systems and organizations you have, and see the monthly price right away.",
-      "systems": "Number of systems",
+      "lead": "Choose how many controllers and organizations you have, and see the monthly price right away.",
+      "systems": "Number of controllers",
       "organizations": "Number of organizations",
       "organizationsNote": "The first 3 organizations are free",
       "per": "per month, before VAT",
-      "systemsLine": "{n} systems × $1.90",
+      "systemsLine": "{n} controllers × $1.90",
       "minimumLine": "Monthly minimum: $1.90",
       "freeOrganizations": "Organizations included free",
       "paidOrganizations": "{n} additional organizations × $1",
@@ -159,9 +159,9 @@ export default {
       "q9": "Are commands secure?",
       "a9": "Data and commands travel over encrypted connections between the dashboard, our servers, and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
       "q10": "How is the monthly charge calculated?",
-      "a10": "$1.90 per month for each system\nA system added or removed mid-month is charged only for the days it was on the dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars, before VAT",
+      "a10": "$1.90 per month for each controller\nA system added or removed mid-month is charged only for the days it was on the dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars, before VAT",
       "q11": "Is there a minimum charge?",
-      "a11": "Yes. An active subscription is charged a minimum of $1.90 per month, the price of one system, even with no linked system. The WIFIGATE controller itself never needs a subscription."
+      "a11": "Yes. An active subscription is charged a minimum of $1.90 per month, the price of one controller, even with no linked system. The WIFIGATE controller itself never needs a subscription."
     },
     "shop": {
       "title": "It all starts with a WIFIGATE controller",

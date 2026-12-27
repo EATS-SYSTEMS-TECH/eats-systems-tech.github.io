@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (ko).
 export default {
   "metaTitle": "모든 건물에서 막힘없는 출입 | WIFIGATE Manager",
-  "metaDescription": "입주민은 자동 열림으로, 게스트는 공동현관 비밀번호 대신 초대로. 모든 건물을 대시보드 하나에서 관리하세요. 시설관리 업체·입주자대표회의용. 시스템당 월 $1.90.",
+  "metaDescription": "입주민은 자동 열림으로, 게스트는 공동현관 비밀번호 대신 초대로. 모든 건물을 대시보드 하나에서 관리하세요. 시설관리 업체·입주자대표회의용. 컨트롤러당 월 $1.90.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "요금",
-      "title": "어느 건물이든 출입구당 같은 가격",
+      "title": "모든 건물에 동일한 컨트롤러당 요금 적용",
       "subtitle": "WIFIGATE 컨트롤러는 구독 없이도 모든 기능이 작동합니다. 구독은 WIFIGATE Manager에 추가하는 시스템에만 필요합니다.",
       "badge": "간단한 단일 요금",
-      "systemsName": "시스템",
-      "systemsPer": "시스템당 월 요금*",
-      "systemsRange": "공동현관, 주차장 게이트, 전동 셔터까지 모든 시스템을 한곳에서 관리합니다.",
+      "systemsName": "컨트롤러",
+      "systemsPer": "컨트롤러당 월 요금*",
+      "systemsRange": "컨트롤러 두 대를 쓰는 듀얼 제어는 2대분입니다. 셔터에 컨트롤러 한 대만 쓴다면 1대분입니다.",
       "systemsDesc": null,
-      "systemsF1": "시스템 수에 따른 월 요금",
+      "systemsF1": "같은 컨트롤러는 여러 그룹에 속해도 한 번만 계산합니다",
       "systemsF2": null,
       "systemsF3": "월중에 추가한 시스템은 일할 계산",
       "systemsF4": "최소 약정 기간 없음",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager 요금 계산기",
-      "lead": "시스템과 조직 수를 선택하면 월 요금을 바로 확인할 수 있습니다.",
-      "systems": "시스템 수",
+      "lead": "컨트롤러와 조직 수를 선택하면 월 요금을 바로 확인할 수 있습니다.",
+      "systems": "컨트롤러 수",
       "organizations": "조직 수",
       "organizationsNote": "조직 3개까지 무료",
       "per": "매월, 부가세 별도",
-      "systemsLine": "시스템 {n}개 × $1.90",
+      "systemsLine": "컨트롤러 {n}대 × $1.90",
       "minimumLine": "월 최소 요금 $1.90",
       "freeOrganizations": "무료 제공 조직",
       "paidOrganizations": "추가 조직 {n}개 × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "명령은 안전하게 전송되나요?",
       "a9": "데이터와 명령은 대시보드, WIFIGATE 서버, 컨트롤러 사이에서 암호화된 연결로 전송됩니다. 대시보드에는 Google 또는 Apple 계정과 인증 코드로 로그인합니다.",
       "q10": "월 요금은 어떻게 계산되나요?",
-      "a10": "시스템당 월 $1.90\n월중에 추가하거나 제거한 시스템은 대시보드에 등록되어 있던 일수만큼만 청구\n매월 초에 지난달 요금을 한 번 청구\n가격은 미국 달러 기준, 부가세 별도",
+      "a10": "컨트롤러당 월 $1.90\n월중에 추가하거나 제거한 시스템은 대시보드에 등록되어 있던 일수만큼만 청구\n매월 초에 지난달 요금을 한 번 청구\n가격은 미국 달러 기준, 부가세 별도",
       "q11": "최소 요금이 있나요?",
-      "a11": "네. 활성 구독에는 연결된 시스템이 없어도 시스템 하나의 가격인 월 최소 $1.90가 청구됩니다. WIFIGATE 컨트롤러 자체에는 구독이 전혀 필요하지 않습니다."
+      "a11": "네. 활성 구독에는 연결된 시스템이 없어도 컨트롤러 한 대의 가격인 월 최소 $1.90가 청구됩니다. WIFIGATE 컨트롤러 자체에는 구독이 전혀 필요하지 않습니다."
     },
     "cta": {
       "title": "입주민이 매일 체감하는 출입 경험을 선사하세요",

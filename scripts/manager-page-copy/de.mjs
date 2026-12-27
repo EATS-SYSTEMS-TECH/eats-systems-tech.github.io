@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (de).
 export default {
   "metaTitle": "Bequemer Zutritt zu allen Ihren Gebäuden | WIFIGATE Manager",
-  "metaDescription": "Automatisches Öffnen für Bewohner, Gasteinladung statt Türcode, ein Dashboard für alle Gebäude. Für Gebäudedienstleister und Beiräte. $1.90 pro System und Monat.",
+  "metaDescription": "Automatisches Öffnen für Bewohner, Gasteinladung statt Türcode, ein Dashboard für alle Gebäude. Für Gebäudedienstleister und Beiräte. $1.90 pro Controller und Monat.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Preise",
-      "title": "Ein Preis pro Eingang, in allen Gebäuden",
+      "title": "Ein Preis pro Controller für alle Gebäude",
       "subtitle": "Der WIFIGATE-Controller funktioniert auch ohne Abo in vollem Umfang. Ein Abo brauchen Sie nur für Systeme, die Sie zu WIFIGATE Manager hinzufügen.",
       "badge": "Ein einfacher Preis",
-      "systemsName": "Systeme",
-      "systemsPer": "pro System und Monat*",
-      "systemsRange": "Ob Haustür, Parkplatztor oder elektrisches Rolltor: Alle Systeme werden an einem Ort verwaltet.",
+      "systemsName": "Controller",
+      "systemsPer": "pro Controller und Monat*",
+      "systemsRange": "Dual Control mit zwei Controllern zählt als 2 Einheiten. Ein Rollladen mit nur einem Controller würde als 1 Einheit zählen.",
       "systemsDesc": null,
-      "systemsF1": "Monatlicher Preis nach Anzahl der Systeme",
+      "systemsF1": "Jeder physische Controller zählt nur einmal, auch in mehreren Gruppen",
       "systemsF2": null,
       "systemsF3": "Kommt ein System mitten im Monat hinzu, wird es taggenau abgerechnet",
       "systemsF4": "Keine Mindestlaufzeit",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Preisrechner für WIFIGATE Manager",
-      "lead": "Wählen Sie, wie viele Systeme und Organisationen Sie haben, und sehen Sie sofort den monatlichen Preis.",
-      "systems": "Anzahl der Systeme",
+      "lead": "Wählen Sie, wie viele Controller und Organisationen Sie haben, und sehen Sie sofort den monatlichen Preis.",
+      "systems": "Anzahl der Controller",
       "organizations": "Anzahl der Organisationen",
       "organizationsNote": "Die ersten 3 Organisationen sind kostenlos",
       "per": "pro Monat, zzgl. MwSt.",
-      "systemsLine": "{n} Systeme × $1.90",
+      "systemsLine": "{n} Controller × $1.90",
       "minimumLine": "Monatlicher Mindestbetrag: $1.90",
       "freeOrganizations": "Organisationen kostenlos enthalten",
       "paidOrganizations": "{n} weitere Organisationen × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Sind die Befehle geschützt?",
       "a9": "Daten und Befehle laufen über verschlüsselte Verbindungen zwischen dem Dashboard, unseren Servern und dem Controller. Am Dashboard melden Sie sich mit Google oder Apple und zusätzlich mit einem Bestätigungscode an.",
       "q10": "Wie wird der monatliche Betrag berechnet?",
-      "a10": "$1.90 pro System und Monat\nWird ein System mitten im Monat hinzugefügt oder entfernt, zahlen Sie nur für die Tage, an denen es im Dashboard war\nEine Abrechnung zu Beginn jedes Monats für den Vormonat\nPreise in US-Dollar, zzgl. MwSt.",
+      "a10": "$1.90 pro Controller und Monat\nWird ein System mitten im Monat hinzugefügt oder entfernt, zahlen Sie nur für die Tage, an denen es im Dashboard war\nEine Abrechnung zu Beginn jedes Monats für den Vormonat\nPreise in US-Dollar, zzgl. MwSt.",
       "q11": "Gibt es einen Mindestbetrag?",
-      "a11": "Ja. Für ein aktives Abo werden mindestens $1.90 pro Monat berechnet, der Preis für ein System, auch wenn kein System verknüpft ist. Der WIFIGATE-Controller selbst braucht nie ein Abo."
+      "a11": "Ja. Für ein aktives Abo werden mindestens $1.90 pro Monat berechnet, der Preis für einen Controller, auch wenn kein System verknüpft ist. Der WIFIGATE-Controller selbst braucht nie ein Abo."
     },
     "cta": {
       "title": "Bieten Sie Ihren Bewohnern einen Komfort am Eingang, den sie jeden Tag spüren",

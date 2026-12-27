@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (da).
 export default {
   "metaTitle": "Ubesværet adgang i alle dine bygninger | WIFIGATE Manager",
-  "metaDescription": "Automatisk åbning til beboere, gæsteinvitationer i stedet for dørkoder, alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $1.90 pr. system pr. måned.",
+  "metaDescription": "Automatisk åbning til beboere, gæsteinvitationer i stedet for dørkoder, alle bygninger i ét dashboard. Til servicefirmaer og bestyrelser. $1.90 pr. måned for hver styreenhed.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Priser",
-      "title": "Én pris pr. indgang i alle dine bygninger",
+      "title": "Samme pris pr. styreenhed i alle dine bygninger",
       "subtitle": "WIFIGATE-controlleren fungerer fuldt ud, også uden abonnement. Du skal kun have abonnement til de systemer, du tilføjer i WIFIGATE Manager.",
       "badge": "Én enkel pris",
-      "systemsName": "Systemer",
-      "systemsPer": "pr. system pr. måned*",
-      "systemsRange": "Opgangsdør, port til parkeringen eller elektrisk rulleport: Alle systemer administreres ét sted.",
+      "systemsName": "Styreenheder",
+      "systemsPer": "pr. styreenhed pr. måned*",
+      "systemsRange": "Dual Control med to styreenheder tæller som 2 enheder. En rulleport med én styreenhed ville tælle som 1 enhed.",
       "systemsDesc": null,
-      "systemsF1": "Månedlig pris efter antallet af systemer",
+      "systemsF1": "Hver fysisk styreenhed tæller kun én gang, selv i flere grupper",
       "systemsF2": null,
       "systemsF3": "Et system, der tilføjes midt i måneden, afregnes pr. dag",
       "systemsF4": "Ingen bindingsperiode",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Prisberegner til WIFIGATE Manager",
-      "lead": "Vælg, hvor mange systemer og organisationer du har, og se den månedlige pris med det samme.",
-      "systems": "Antal systemer",
+      "lead": "Vælg, hvor mange styreenheder og organisationer du har, og se den månedlige pris med det samme.",
+      "systems": "Antal styreenheder",
       "organizations": "Antal organisationer",
       "organizationsNote": "De første 3 organisationer er gratis",
       "per": "pr. måned ekskl. moms",
-      "systemsLine": "{n} systemer × $1.90",
+      "systemsLine": "{n} styreenheder × $1.90",
       "minimumLine": "Månedligt minimum: $1.90",
       "freeOrganizations": "Organisationer inkluderet gratis",
       "paidOrganizations": "{n} ekstra organisationer × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Er kommandoerne sikre?",
       "a9": "Data og kommandoer sendes via krypterede forbindelser mellem dashboardet, vores servere og controlleren. Du logger ind på dashboardet med Google eller Apple og en bekræftelseskode.",
       "q10": "Hvordan beregnes den månedlige betaling?",
-      "a10": "$1.90 pr. måned for hvert system\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars ekskl. moms",
+      "a10": "$1.90 pr. måned for hver styreenhed\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars ekskl. moms",
       "q11": "Er der et minimumsbeløb?",
-      "a11": "Ja. For et aktivt abonnement betaler du mindst $1.90 pr. måned, svarende til prisen for ét system, også hvis der ikke er tilknyttet et system. Selve WIFIGATE-controlleren kræver aldrig abonnement."
+      "a11": "Ja. For et aktivt abonnement betaler du mindst $1.90 pr. måned, svarende til prisen for én styreenhed, også hvis der ikke er tilknyttet et system. Selve WIFIGATE-controlleren kræver aldrig abonnement."
     },
     "cta": {
       "title": "Giv dine beboere en indgang, hvor de mærker forskellen hver dag",

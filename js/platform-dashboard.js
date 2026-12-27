@@ -1022,37 +1022,42 @@ function renderProfileDetails(displayIdentity, metadata) {
   }
 }
 
-function pricingExplanation(product, category, exempt) {
+function pricingExplanation(product, category, exempt, estimate) {
   if (exempt) return pageText("חשבונות מייסד פטורים מדמי מנוי, כולל דמי מינימום ותוספות ארגונים.",
     "Founder accounts have no subscription fees, including minimums and organization surcharges.");
+  // Respect older server estimates during rollout. The client never reprices them.
+  if (product === "manager" && category !== "organizations" && estimate?.billingUnit !== "controller") {
+    return pageText("הסכום מוצג לפי אומדן השרת הקודם. החישוב החדש לפי מספר הבקרים טרם הוחל באומדן זה.",
+      "This estimate uses the earlier server calculation. Controller pricing has not been applied to it yet.");
+  }
   const text = {
     he: {
       host: {
-        gates: "בקרים בבעלותכם שאינם נכללים בזוג מזוהה, כולל רכיבי קבוצות. המחיר מדרגה על מדרגה: בקרים 1–14 עולים $6 כל אחד לחודש, בקרים 15–49 עולים $5, ומהבקר ה־50 $4. המינימום לחשבון הוא $6 לחודש, גם בלי מערכות.",
-        dualControls: "Dual Control כולל שני בקרים, וכל אחד מהם מחושב במדרגה שלו אחרי הבקרים הבודדים: $6, $5 או $4 לבקר. זוגות שבתוך קבוצות נכללים כאן; בקר שמופיע בכמה מקומות מחושב פעם אחת.",
-        rollerShutters: "תריס חשמלי כולל שני בקרים ומחושב כמו Dual Control: כל בקר במדרגה שלו אחרי הבקרים הבודדים, $6, $5 או $4 לבקר. תריסים שבתוך קבוצות נכללים כאן; בקר שמופיע בכמה מקומות מחושב פעם אחת.",
+        gates: "בקר בודד נספר פעם אחת, גם כשהוא נמצא בקבוצה. המחיר לחודש הוא $6 לכל אחד מהבקרים 1–14, $5 לבקרים 15–49 ו־$4 מהבקר ה־50. המינימום לחשבון הוא $6 לחודש.",
+        dualControls: "פיקוד כפול כולל שני בקרים. כל בקר נספר פעם אחת לפי מדרגת המחיר שלו, גם אם הזוג מופיע בכמה קבוצות.",
+        rollerShutters: "כל בקר פיזי של התריס נספר פעם אחת לפי מדרגת המחיר שלו. תריס עם בקר אחד מוסיף יחידה אחת ותריס עם שני בקרים מוסיף שתיים.",
         organizations: "אין תוספת חודשית עבור ארגונים ב־WIFIGATE Host. העלות נקבעת לפי מספר הבקרים השונים בחשבון.",
       },
       manager: {
-        gates: "$1.90 לחודש לכל מערכת, כולל מערכות בתוך קבוצות. אותה מערכת שמופיעה בכמה קבוצות או גם בנפרד נספרת פעם אחת. סנכרון חוזר אינו מוסיף עלות. המינימום לחשבון הוא $1.90 לחודש, גם בלי מערכת מקושרת.",
-        dualControls: "$1.90 לחודש לכל Dual Control, כולל זוגות בתוך קבוצות. זוג הוא רכיב אחד גם כשיש בו שני בקרים; אותו זוג נספר פעם אחת.",
-        rollerShutters: "$1.90 לחודש לכל תריס חשמלי, כמו Dual Control, כולל תריסים בתוך קבוצות. תריס הוא רכיב אחד גם כשיש בו שני בקרים; אותו תריס נספר פעם אחת.",
-        groups: "לקבוצה אין תעריף נפרד. הרכיבים שבתוכה מחושבים לפי $1.90 לחודש לכל מערכת, Dual Control או תריס חשמלי.",
+        gates: "כל בקר ייחודי עולה $1.90 לחודש, גם כשהוא מופיע בכמה קבוצות. המינימום לחשבון פעיל הוא $1.90 לחודש.",
+        dualControls: "פיקוד כפול כולל שני בקרים. במחיר של $1.90 לבקר, זוג מלא עולה $3.80 לחודש. בקר שמופיע גם בנפרד או בקבוצה נספר פעם אחת.",
+        rollerShutters: "החיוב הוא $1.90 לחודש לכל בקר ייחודי של התריס. תריס עם בקר אחד עולה $1.90 לחודש ותריס עם שני בקרים עולה $3.80.",
+        groups: "לקבוצה אין תעריף נפרד. כל בקר ייחודי בתוכה מחויב פעם אחת ב־$1.90 לחודש.",
         organizations: "שלושת הארגונים הפעילים הראשונים בבעלות החשבון כלולים. כל ארגון פעיל נוסף מוסיף $1 לחודש. מנהלי ארגון ללא חשבון לקוח אינם משלמים.",
       },
     },
     en: {
       host: {
-        gates: "Owned controllers outside recognized pairs, including group components. Priced band by band: controllers 1–14 cost $6 each per month, controllers 15–49 $5, and from controller 50 $4. The account minimum is $6/month, even with no systems.",
-        dualControls: "A Dual Control contains two controllers, each priced in its band after the standalone controllers: $6, $5 or $4 per controller. Pairs inside groups are included here; a controller that appears in several places is counted once.",
-        rollerShutters: "A Roller Shutter contains two controllers and is priced like a Dual Control: each controller in its band after the standalone controllers, $6, $5 or $4 per controller. Roller Shutters inside groups are included here; a controller that appears in several places is counted once.",
+        gates: "Each standalone controller counts once, including controllers in groups. Controllers 1–14 cost $6 each per month, 15–49 cost $5 each and each additional controller costs $4. The account minimum is $6 per month.",
+        dualControls: "Dual Control uses two controllers. Each counts once at its own tier, even when a pair appears in several groups.",
+        rollerShutters: "Each physical controller counts once at its own tier. A shutter with one controller adds one unit. A shutter with two adds two.",
         organizations: "WIFIGATE Host has no monthly organization surcharge. Cost depends on the number of different controllers in the account.",
       },
       manager: {
-        gates: "$1.90/month per system, including systems inside groups. The same system is counted once across groups and standalone exports. Syncing adds no cost. The account minimum is $1.90/month, even with no linked system.",
-        dualControls: "$1.90/month per Dual Control, including pairs inside groups. A pair is one object despite its two controllers; the same pair is counted once.",
-        rollerShutters: "$1.90/month per Roller Shutter, like a Dual Control, including Roller Shutters inside groups. It is one object despite its two controllers; the same Roller Shutter is counted once.",
-        groups: "Groups have no separate fee. Their contents count at $1.90/month per system, Dual Control or Roller Shutter.",
+        gates: "Each unique controller costs $1.90 per month, even when listed in several groups. An active account has a $1.90 monthly minimum.",
+        dualControls: "Dual Control uses two controllers at $1.90 each, or $3.80 per month for the pair. Each controller counts once across standalone entries and groups.",
+        rollerShutters: "Each unique shutter controller costs $1.90 per month. A shutter with one controller costs $1.90 per month and one with two costs $3.80.",
+        groups: "Groups have no separate fee. Each unique controller costs $1.90 per month and counts once across groups.",
         organizations: "The first three active account-owned organizations are included. Each additional organization adds $1/month. Organization administrators without a customer account do not pay.",
       },
     },
@@ -1118,7 +1123,7 @@ function renderSubscriptionPreview(plans, displayIdentity) {
       const body = counts.createTBody();
       for (const [key, he, en] of [
         ["gates", "מערכות", "Systems"],
-        ["dualControls", "Dual Controls", "Dual Controls"],
+        ["dualControls", "פיקוד כפול", "Dual Controls"],
         ["rollerShutters", "תריסים חשמליים", "Roller Shutters"],
         ["organizations", "ארגונים", "Organizations"],
       ]) {
@@ -1130,7 +1135,7 @@ function renderSubscriptionPreview(plans, displayIdentity) {
         term.textContent = home?.t(key) ?? pageText(he, en);
         const infoCell = document.createElement("td");
         infoCell.className = "profile-cost-info";
-        const tip = infoTip(pricingExplanation(id, key, exempt));
+        const tip = infoTip(pricingExplanation(id, key, exempt, estimate));
         tip.dataset.costInfo = key;
         const infoButton = tip.querySelector("button");
         infoButton.setAttribute("aria-label", home ? `${home.t("costInfo")} · ${term.textContent}` : language === "he" ? `תעריף ${he}` : `${en} pricing`);
@@ -1172,6 +1177,11 @@ function renderSubscriptionPreview(plans, displayIdentity) {
       note.textContent = exempt
         ? pageText("הכמויות מוצגות לצורכי ניהול בלבד.", "Quantities are shown for management only.")
         : pageText("הפירוט כולל רכיבים בבעלותכם.", "The breakdown covers components you own.");
+      if (!exempt && (id === "host" || estimate?.billingUnit === "controller") && Number.isSafeInteger(estimate?.physicalGates)) {
+        const units = new Intl.NumberFormat(language).format(estimate.physicalGates);
+        note.textContent = pageText(`בקרים ייחודיים בחשבון · ${units}. כל בקר נספר פעם אחת, גם בקבוצות.`,
+          `Unique controllers on this account · ${units}. Each counts once, even across groups.`);
+      }
       pricing.append(note);
     }
     if (id === "pay" && description.textContent === (home?.t("unavailable") ?? unavailableLabel(language))) {

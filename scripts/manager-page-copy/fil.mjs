@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (fil).
 export default {
   "metaTitle": "Tuloy-tuloy na Pasok sa Lahat ng Gusali Ninyo | WIFIGATE Manager",
-  "metaDescription": "Awtomatikong Pagbukas at link sa bisita, hindi intercom code. Isang dashboard sa lahat ng gusali ng maintenance company o condo association. $1.90/system kada buwan.",
+  "metaDescription": "Awtomatikong Pagbukas at link sa bisita, hindi intercom code. Isang dashboard sa lahat ng gusali ng maintenance company o condo association. $1.90 kada buwan sa bawat controller.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Presyo",
-      "title": "Iisang presyo bawat pasukan, sa lahat ng gusali",
+      "title": "Iisang presyo bawat controller sa lahat ng gusali",
       "subtitle": "Gumagana nang buo ang WIFIGATE controller kahit walang subscription. Kailangan lang ang subscription para sa mga system na idinadagdag sa WIFIGATE Manager.",
       "badge": "Isang simpleng presyo",
-      "systemsName": "Mga system",
-      "systemsPer": "kada buwan, bawat system*",
-      "systemsRange": "Pinto ng lobby, gate ng paradahan o electric roller shutter: sa iisang lugar pinamamahalaan ang lahat ng system.",
+      "systemsName": "Mga controller",
+      "systemsPer": "kada buwan sa bawat controller*",
+      "systemsRange": "Ang Dual Control na may dalawang controller ay katumbas ng 2 unit. Kung iisa ang controller ng roller shutter, 1 unit ang sisingilin.",
       "systemsDesc": null,
-      "systemsF1": "Buwanang presyo ayon sa bilang ng mga system",
+      "systemsF1": "Isang beses lang binibilang ang bawat pisikal na controller kahit nasa maraming grupo",
       "systemsF2": null,
       "systemsF3": "Ayon sa bilang ng araw ang singil sa system na idinagdag sa kalagitnaan ng buwan",
       "systemsF4": "Walang minimum na tagal ng kontrata",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager calculator",
-      "lead": "Piliin kung ilan ang system at organisasyon ninyo, at makikita agad ang buwanang presyo.",
-      "systems": "Bilang ng mga system",
+      "lead": "Piliin kung ilan ang controller at organisasyon ninyo, at makikita agad ang buwanang presyo.",
+      "systems": "Bilang ng mga controller",
       "organizations": "Bilang ng mga organisasyon",
       "organizationsNote": "Libre ang unang 3 organisasyon",
       "per": "kada buwan, hindi pa kasama ang VAT",
-      "systemsLine": "{n} system × $1.90",
+      "systemsLine": "{n} controller × $1.90",
       "minimumLine": "Buwanang minimum: $1.90",
       "freeOrganizations": "Mga kasamang libreng organisasyon",
       "paidOrganizations": "{n} karagdagang organisasyon × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Secure ba ang mga command?",
       "a9": "Dumadaan ang data at mga command sa mga naka-encrypt na koneksyon sa pagitan ng dashboard, ng aming mga server at ng controller. Google o Apple ang gamit sa pag-sign in sa dashboard, kasama ang verification code.",
       "q10": "Paano kinakalkula ang buwanang singil?",
-      "a10": "$1.90 kada buwan sa bawat system\nPara sa system na idinagdag o inalis sa kalagitnaan ng buwan, ang mga araw lang na nasa dashboard ito ang sisingilin\nIsang singil sa simula ng bawat buwan para sa nakaraang buwan\nNasa US dollar ang mga presyo, hindi pa kasama ang VAT",
+      "a10": "$1.90 kada buwan sa bawat controller\nPara sa system na idinagdag o inalis sa kalagitnaan ng buwan, ang mga araw lang na nasa dashboard ito ang sisingilin\nIsang singil sa simula ng bawat buwan para sa nakaraang buwan\nNasa US dollar ang mga presyo, hindi pa kasama ang VAT",
       "q11": "May minimum bang singil?",
-      "a11": "Oo. May minimum na singil na $1.90 kada buwan ang aktibong subscription, katumbas ng presyo ng isang system, kahit walang naka-link na system. Hindi kailanman nangangailangan ng subscription ang mismong WIFIGATE controller."
+      "a11": "Oo. May minimum na singil na $1.90 kada buwan ang aktibong subscription, katumbas ng presyo ng isang controller, kahit walang naka-link na system. Hindi kailanman nangangailangan ng subscription ang mismong WIFIGATE controller."
     },
     "cta": {
       "title": "Bigyan ang mga residente ninyo ng ginhawa sa pagpasok na ramdam nila araw-araw",

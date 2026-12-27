@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (vi).
 export default {
   "metaTitle": "Ra vào dễ dàng ở mọi tòa nhà của bạn | WIFIGATE Manager",
-  "metaDescription": "Tự động mở cho cư dân, lời mời cho khách thay vì mã cửa, mọi tòa nhà trên một bảng điều khiển. Cho công ty bảo trì và ban quản trị. $1.90/hệ thống/tháng.",
+  "metaDescription": "Tự động mở cho cư dân, lời mời cho khách thay vì mã cửa, mọi tòa nhà trên một bảng điều khiển. Cho công ty bảo trì và ban quản trị. $1.90 mỗi tháng cho mỗi bộ điều khiển.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Bảng giá",
-      "title": "Một mức giá cho mỗi lối vào, ở mọi tòa nhà",
+      "title": "Một mức giá cho mỗi bộ điều khiển ở mọi tòa nhà",
       "subtitle": "Bộ điều khiển WIFIGATE hoạt động đầy đủ cả khi không có gói thuê bao. Chỉ những hệ thống bạn thêm vào WIFIGATE Manager mới cần gói thuê bao.",
       "badge": "Một mức giá đơn giản",
-      "systemsName": "Hệ thống",
-      "systemsPer": "mỗi hệ thống, mỗi tháng*",
-      "systemsRange": "Cửa sảnh, cổng bãi xe hay cửa cuốn điện: tất cả hệ thống được quản lý ở cùng một nơi.",
+      "systemsName": "Bộ điều khiển",
+      "systemsPer": "mỗi bộ điều khiển mỗi tháng*",
+      "systemsRange": "Dual Control dùng hai bộ điều khiển được tính là 2 đơn vị. Nếu cửa cuốn chỉ dùng một bộ điều khiển thì tính 1 đơn vị.",
       "systemsDesc": null,
-      "systemsF1": "Tính phí hằng tháng theo số lượng hệ thống",
+      "systemsF1": "Mỗi bộ điều khiển vật lý chỉ tính một lần, dù có trong nhiều nhóm",
       "systemsF2": null,
       "systemsF3": "Hệ thống thêm vào giữa tháng được tính phí theo số ngày",
       "systemsF4": "Không ràng buộc thời hạn tối thiểu",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Công cụ tính giá WIFIGATE Manager",
-      "lead": "Chọn số hệ thống và tổ chức của bạn để xem ngay giá hằng tháng.",
-      "systems": "Số hệ thống",
+      "lead": "Chọn số bộ điều khiển và tổ chức của bạn để xem ngay giá hằng tháng.",
+      "systems": "Số bộ điều khiển",
       "organizations": "Số tổ chức",
       "organizationsNote": "Miễn phí 3 tổ chức đầu tiên",
       "per": "mỗi tháng, chưa gồm VAT",
-      "systemsLine": "{n} hệ thống × $1.90",
+      "systemsLine": "{n} bộ điều khiển × $1.90",
       "minimumLine": "Tối thiểu mỗi tháng: $1.90",
       "freeOrganizations": "Tổ chức được miễn phí",
       "paidOrganizations": "{n} tổ chức bổ sung × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Các lệnh có được bảo mật không?",
       "a9": "Dữ liệu và lệnh được truyền qua các kết nối mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm mã xác minh.",
       "q10": "Phí hằng tháng được tính như thế nào?",
-      "a10": "$1.90 mỗi tháng cho mỗi hệ thống\nHệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển\nPhí được thu một lần vào đầu mỗi tháng cho tháng trước đó\nGiá tính bằng đô la Mỹ, chưa gồm VAT",
+      "a10": "$1.90 mỗi tháng cho mỗi bộ điều khiển\nHệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển\nPhí được thu một lần vào đầu mỗi tháng cho tháng trước đó\nGiá tính bằng đô la Mỹ, chưa gồm VAT",
       "q11": "Có mức phí tối thiểu không?",
-      "a11": "Có. Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, bằng giá của một hệ thống, kể cả khi chưa liên kết hệ thống nào. Bản thân bộ điều khiển WIFIGATE không bao giờ cần gói thuê bao."
+      "a11": "Có. Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, bằng giá của một bộ điều khiển, kể cả khi chưa liên kết hệ thống nào. Bản thân bộ điều khiển WIFIGATE không bao giờ cần gói thuê bao."
     },
     "cta": {
       "title": "Mang đến cho cư dân trải nghiệm ra vào mà họ cảm nhận được mỗi ngày",

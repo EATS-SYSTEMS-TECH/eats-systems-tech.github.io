@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (no).
 export default {
   "metaTitle": "Smidig inn i alle byggene dine | WIFIGATE Manager",
-  "metaDescription": "Automatisk åpning for beboere, gjestelenker i stedet for dørkode. Alle bygg i ett kontrollpanel. For vaktmesterselskaper, borettslag og sameier. $1.90/system/mnd.",
+  "metaDescription": "Automatisk åpning for beboere, gjestelenker i stedet for dørkode. Alle bygg i ett kontrollpanel. For vaktmesterselskaper, borettslag og sameier. $1.90 per måned for hver styreenhet.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Priser",
-      "title": "Én pris per inngang, i alle byggene",
+      "title": "Én pris per styreenhet i alle bygg",
       "subtitle": "WIFIGATE-kontrolleren fungerer fullt ut også uten abonnement. Du trenger bare abonnement for systemene du legger til i WIFIGATE Manager.",
       "badge": "Én enkel pris",
-      "systemsName": "Systemer",
-      "systemsPer": "per system per måned*",
-      "systemsRange": "Inngangsdør, port til parkeringen eller elektrisk rullegitter: Alle systemene administreres på ett sted.",
+      "systemsName": "Styreenheter",
+      "systemsPer": "per styreenhet per måned*",
+      "systemsRange": "Dual Control med to styreenheter teller som 2 enheter. En rulleport med én styreenhet ville telle som 1 enhet.",
       "systemsDesc": null,
-      "systemsF1": "Månedspris etter antall systemer",
+      "systemsF1": "Hver fysiske styreenhet telles bare én gang, selv i flere grupper",
       "systemsF2": null,
       "systemsF3": "Legger du til et system midt i måneden, betaler du etter antall dager",
       "systemsF4": "Ingen bindingstid",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Priskalkulator for WIFIGATE Manager",
-      "lead": "Velg hvor mange systemer og organisasjoner du har, og se månedsprisen med en gang.",
-      "systems": "Antall systemer",
+      "lead": "Velg hvor mange styreenheter og organisasjoner du har, og se månedsprisen med en gang.",
+      "systems": "Antall styreenheter",
       "organizations": "Antall organisasjoner",
       "organizationsNote": "De 3 første organisasjonene er gratis",
       "per": "per måned, ekskl. mva.",
-      "systemsLine": "{n} systemer × $1.90",
+      "systemsLine": "{n} styreenheter × $1.90",
       "minimumLine": "Minstebeløp per måned: $1.90",
       "freeOrganizations": "Organisasjoner inkludert gratis",
       "paidOrganizations": "{n} ekstra organisasjoner × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Er kommandoene sikret?",
       "a9": "Data og kommandoer går over krypterte forbindelser mellom kontrollpanelet, serverne våre og kontrolleren. Du logger inn i kontrollpanelet med Google eller Apple, pluss en bekreftelseskode.",
       "q10": "Hvordan beregnes månedsbeløpet?",
-      "a10": "$1.90 per måned for hvert system\nLegger du til eller fjerner et system midt i måneden, betaler du bare for dagene det lå i kontrollpanelet\nDu belastes én gang i begynnelsen av hver måned for måneden før\nPrisene er i amerikanske dollar, ekskl. mva.",
+      "a10": "$1.90 per måned for hver styreenhet\nLegger du til eller fjerner et system midt i måneden, betaler du bare for dagene det lå i kontrollpanelet\nDu belastes én gang i begynnelsen av hver måned for måneden før\nPrisene er i amerikanske dollar, ekskl. mva.",
       "q11": "Er det et minstebeløp?",
-      "a11": "Ja. Et aktivt abonnement koster minst $1.90 per måned, prisen for ett system, også uten tilkoblede systemer. Selve WIFIGATE-kontrolleren trenger aldri abonnement."
+      "a11": "Ja. Et aktivt abonnement koster minst $1.90 per måned, prisen for én styreenhet, også uten tilkoblede systemer. Selve WIFIGATE-kontrolleren trenger aldri abonnement."
     },
     "cta": {
       "title": "La beboerne merke forskjellen ved inngangen hver dag",

@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (fr).
 export default {
   "metaTitle": "Une entrée fluide dans tous vos immeubles | WIFIGATE Manager",
-  "metaDescription": "Ouverture automatique, invités sans code d’interphone, tous vos immeubles sur un tableau de bord. Pour sociétés de maintenance et copropriétés. $1.90/système/mois.",
+  "metaDescription": "Ouverture automatique, invités sans code d’interphone, tous vos immeubles sur un tableau de bord. Pour sociétés de maintenance et copropriétés. $1.90 par mois pour chaque contrôleur.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Tarifs",
-      "title": "Un prix unique par entrée, dans tous vos immeubles",
+      "title": "Un tarif par contrôleur pour tous vos immeubles",
       "subtitle": "Le contrôleur WIFIGATE est pleinement fonctionnel, même sans abonnement. L’abonnement n’est nécessaire que pour les systèmes que vous ajoutez à WIFIGATE Manager.",
       "badge": "Un prix unique et simple",
-      "systemsName": "Systèmes",
-      "systemsPer": "par mois et par système*",
-      "systemsRange": "Porte du hall, portail du parking ou rideau métallique électrique : tous les systèmes se gèrent au même endroit.",
+      "systemsName": "Contrôleurs",
+      "systemsPer": "par mois et par contrôleur*",
+      "systemsRange": "Une double commande à deux contrôleurs compte pour 2 unités. Un volet roulant à un seul contrôleur compterait pour 1.",
       "systemsDesc": null,
-      "systemsF1": "Tarif mensuel selon le nombre de systèmes",
+      "systemsF1": "Chaque contrôleur physique compte une seule fois, même dans plusieurs groupes",
       "systemsF2": null,
       "systemsF3": "Un système ajouté en cours de mois est facturé au prorata des jours",
       "systemsF4": "Sans durée minimale d’engagement",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Calculateur WIFIGATE Manager",
-      "lead": "Indiquez votre nombre de systèmes et d’organisations : le prix mensuel s’affiche aussitôt.",
-      "systems": "Nombre de systèmes",
+      "lead": "Indiquez votre nombre de contrôleurs et d’organisations : le prix mensuel s’affiche aussitôt.",
+      "systems": "Nombre de contrôleurs",
       "organizations": "Nombre d’organisations",
       "organizationsNote": "Les 3 premières organisations sont gratuites",
       "per": "par mois, hors TVA",
-      "systemsLine": "Systèmes : {n} × $1.90",
+      "systemsLine": "Contrôleurs : {n} × $1.90",
       "minimumLine": "Minimum mensuel : $1.90",
       "freeOrganizations": "Organisations incluses gratuitement",
       "paidOrganizations": "Organisations supplémentaires : {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Les commandes sont-elles sécurisées ?",
       "a9": "Les données et les commandes transitent par des connexions chiffrées entre le tableau de bord, nos serveurs et le contrôleur. La connexion au tableau de bord se fait avec un compte Google ou Apple, complétée par un code de vérification.",
       "q10": "Comment la facturation mensuelle est-elle calculée ?",
-      "a10": "$1.90 par mois pour chaque système\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains, hors TVA",
+      "a10": "$1.90 par mois pour chaque contrôleur\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains, hors TVA",
       "q11": "Y a-t-il un minimum de facturation ?",
-      "a11": "Oui. Un abonnement actif est facturé au minimum $1.90 par mois, soit le prix d’un système, même sans système lié. Le contrôleur WIFIGATE lui-même n’a jamais besoin d’abonnement."
+      "a11": "Oui. Un abonnement actif est facturé au minimum $1.90 par mois, soit le prix d’un contrôleur, même sans système lié. Le contrôleur WIFIGATE lui-même n’a jamais besoin d’abonnement."
     },
     "cta": {
       "title": "Offrez à vos résidents une entrée dont ils profiteront chaque jour",

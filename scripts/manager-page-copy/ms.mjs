@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (ms).
 export default {
   "metaTitle": "Akses Lancar ke Semua Bangunan Anda | WIFIGATE Manager",
-  "metaDescription": "Buka Automatik untuk penghuni, jemputan tetamu ganti kod interkom. Semua bangunan, satu papan pemuka. Bagi penyelenggara & pengurusan bangunan. $1.90 sebulan/sistem.",
+  "metaDescription": "Buka Automatik untuk penghuni, jemputan tetamu ganti kod interkom. Semua bangunan, satu papan pemuka. Bagi penyelenggara & pengurusan bangunan. $1.90 sebulan untuk setiap pengawal.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Harga",
-      "title": "Satu harga bagi setiap pintu masuk, di semua bangunan",
+      "title": "Harga yang sama bagi setiap pengawal di semua bangunan",
       "subtitle": "Unit kawalan WIFIGATE berfungsi sepenuhnya walaupun tanpa langganan. Langganan hanya diperlukan untuk sistem yang anda tambahkan ke WIFIGATE Manager.",
       "badge": "Satu harga yang mudah",
-      "systemsName": "Sistem",
-      "systemsPer": "sebulan, setiap sistem*",
-      "systemsRange": "Pintu lobi, pintu pagar tempat letak kereta atau pintu gulung elektrik: semua sistem diurus di satu tempat.",
+      "systemsName": "Pengawal",
+      "systemsPer": "sebulan bagi setiap pengawal*",
+      "systemsRange": "Dual Control dengan dua pengawal dikira sebagai 2 unit. Jika pintu gulung menggunakan satu pengawal, cajnya untuk 1 unit.",
       "systemsDesc": null,
-      "systemsF1": "Harga bulanan mengikut bilangan sistem",
+      "systemsF1": "Setiap pengawal fizikal dikira sekali sahaja walaupun dalam beberapa kumpulan",
       "systemsF2": null,
       "systemsF3": "Sistem yang ditambah pada pertengahan bulan dicaj mengikut hari",
       "systemsF4": "Tiada tempoh kontrak minimum",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Kalkulator WIFIGATE Manager",
-      "lead": "Pilih bilangan sistem dan organisasi anda, dan lihat harga bulanan serta-merta.",
-      "systems": "Bilangan sistem",
+      "lead": "Pilih bilangan pengawal dan organisasi anda, dan lihat harga bulanan serta-merta.",
+      "systems": "Bilangan pengawal",
       "organizations": "Bilangan organisasi",
       "organizationsNote": "3 organisasi pertama percuma",
       "per": "sebulan, tidak termasuk VAT",
-      "systemsLine": "{n} sistem × $1.90",
+      "systemsLine": "{n} pengawal × $1.90",
       "minimumLine": "Minimum bulanan $1.90",
       "freeOrganizations": "Organisasi disertakan percuma",
       "paidOrganizations": "{n} organisasi tambahan × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Adakah arahan dilindungi?",
       "a9": "Data dan arahan dihantar melalui sambungan yang disulitkan antara papan pemuka, pelayan kami dan unit kawalan. Log masuk ke papan pemuka menggunakan Google atau Apple, serta kod pengesahan.",
       "q10": "Bagaimanakah caj bulanan dikira?",
-      "a10": "$1.90 sebulan untuk setiap sistem\nSistem yang ditambah atau dikeluarkan pada pertengahan bulan hanya dicaj untuk hari ia berada di papan pemuka\nSatu caj pada awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, tidak termasuk VAT",
+      "a10": "$1.90 sebulan untuk setiap pengawal\nSistem yang ditambah atau dikeluarkan pada pertengahan bulan hanya dicaj untuk hari ia berada di papan pemuka\nSatu caj pada awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, tidak termasuk VAT",
       "q11": "Adakah terdapat caj minimum?",
-      "a11": "Ya. Langganan aktif dicaj minimum $1.90 sebulan, iaitu harga satu sistem, walaupun tiada sistem dipautkan. Unit kawalan WIFIGATE itu sendiri tidak pernah memerlukan langganan."
+      "a11": "Ya. Langganan aktif dicaj minimum $1.90 sebulan, iaitu harga satu pengawal, walaupun tiada sistem dipautkan. Unit kawalan WIFIGATE itu sendiri tidak pernah memerlukan langganan."
     },
     "cta": {
       "title": "Beri penghuni anda kemudahan masuk yang dapat dirasai setiap hari",

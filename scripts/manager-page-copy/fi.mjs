@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (fi).
 export default {
   "metaTitle": "Sujuva kulku kaikkiin rakennuksiisi | WIFIGATE Manager",
-  "metaDescription": "Asukkaille automaattinen avaus, vieraille kutsu ovikoodin sijaan. Kaikki rakennukset yhdessä hallintapaneelissa. Huolto- ja taloyhtiöille. $1.90/järjestelmä/kk.",
+  "metaDescription": "Asukkaille automaattinen avaus, vieraille kutsu ovikoodin sijaan. Kaikki rakennukset yhdessä hallintapaneelissa. Huolto- ja taloyhtiöille. $1.90 kuukaudessa ohjainta kohden.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Hinnoittelu",
-      "title": "Yksi hinta sisäänkäyntiä kohden, kaikissa rakennuksissa",
+      "title": "Sama hinta ohjainta kohden kaikissa rakennuksissa",
       "subtitle": "WIFIGATE-ohjain toimii täysipainoisesti myös ilman kuukausitilausta. Kuukausitilaus tarvitaan vain järjestelmille, jotka liität WIFIGATE Manageriin.",
       "badge": "Yksi selkeä hinta",
-      "systemsName": "Järjestelmät",
-      "systemsPer": "kuukaudessa järjestelmää kohden*",
-      "systemsRange": "Alaovi, pysäköintialueen portti tai sähköinen rullaovi: hallitset kaikkia järjestelmiä yhdessä paikassa.",
+      "systemsName": "Ohjaimet",
+      "systemsPer": "kuukaudessa ohjainta kohden*",
+      "systemsRange": "Kahden ohjaimen Dual Control laskutetaan 2 ohjaimesta. Jos rullaovella olisi vain yksi ohjain, laskutus koskisi 1 ohjainta.",
       "systemsDesc": null,
-      "systemsF1": "Kuukausihinta järjestelmien määrän mukaan",
+      "systemsF1": "Jokainen fyysinen ohjain lasketaan vain kerran, vaikka se kuuluisi useaan ryhmään",
       "systemsF2": null,
       "systemsF3": "Kesken kuukauden lisätty järjestelmä laskutetaan päivien mukaan",
       "systemsF4": "Ei vähimmäissopimuskautta",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Managerin hintalaskuri",
-      "lead": "Valitse järjestelmien ja organisaatioiden määrä, niin näet kuukausihinnan heti.",
-      "systems": "Järjestelmien määrä",
+      "lead": "Valitse ohjainten ja organisaatioiden määrä, niin näet kuukausihinnan heti.",
+      "systems": "Ohjainten määrä",
       "organizations": "Organisaatioiden määrä",
       "organizationsNote": "3 ensimmäistä organisaatiota maksutta",
       "per": "kuukaudessa, ilman arvonlisäveroa",
-      "systemsLine": "Järjestelmät: {n} × $1.90",
+      "systemsLine": "Ohjaimet {n} × $1.90",
       "minimumLine": "Kuukauden vähimmäisveloitus $1.90",
       "freeOrganizations": "Organisaatiot sisältyvät maksutta",
       "paidOrganizations": "Lisäorganisaatiot: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Ovatko komennot suojattuja?",
       "a9": "Tiedot ja komennot kulkevat salatuissa yhteyksissä hallintapaneelin, palvelintemme ja ohjaimen välillä. Hallintapaneeliin kirjaudutaan Google- tai Apple-tilillä sekä vahvistuskoodilla.",
       "q10": "Miten kuukausiveloitus lasketaan?",
-      "a10": "$1.90 kuukaudessa järjestelmää kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
+      "a10": "$1.90 kuukaudessa ohjainta kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
       "q11": "Onko käytössä vähimmäisveloitus?",
-      "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa eli yhden järjestelmän hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
+      "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa eli yhden ohjaimen hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
     },
     "cta": {
       "title": "Tarjoa asukkaillesi sujuva sisäänpääsy, jonka he huomaavat joka päivä",

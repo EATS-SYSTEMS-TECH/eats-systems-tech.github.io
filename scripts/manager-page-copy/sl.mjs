@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (sl).
 export default {
   "metaTitle": "Nemoten vstop v vse vaše stavbe | WIFIGATE Manager",
-  "metaDescription": "Stanovalcem samodejno odpiranje, gostom povabila namesto kode domofona. Vse stavbe na eni nadzorni plošči. Za vzdrževalce in odbore lastnikov. $1.90/mesec na sistem.",
+  "metaDescription": "Stanovalcem samodejno odpiranje, gostom povabila namesto kode domofona. Vse stavbe na eni nadzorni plošči. Za vzdrževalce in odbore lastnikov. $1.90 na mesec za vsak krmilnik.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Cenik",
-      "title": "Ena cena za vsak vhod, v vseh stavbah",
+      "title": "Enaka cena na krmilnik v vseh stavbah",
       "subtitle": "Krmilnik WIFIGATE v celoti deluje tudi brez naročnine. Naročnino potrebujete samo za sisteme, ki jih dodate v WIFIGATE Manager.",
       "badge": "Ena preprosta cena",
-      "systemsName": "Sistemi",
-      "systemsPer": "na mesec, za vsak sistem*",
-      "systemsRange": "Vrata v avlo, vrata na parkirišče ali električna roleta: vse sisteme upravljate na enem mestu.",
+      "systemsName": "Krmilniki",
+      "systemsPer": "na mesec za vsak krmilnik*",
+      "systemsRange": "Dual Control z dvema krmilnikoma šteje kot 2 enoti. Roleta z enim krmilnikom bi štela kot 1 enota.",
       "systemsDesc": null,
-      "systemsF1": "Mesečna cena glede na število sistemov",
+      "systemsF1": "Vsak fizični krmilnik se šteje le enkrat, tudi v več skupinah",
       "systemsF2": null,
       "systemsF3": "Sistem, dodan sredi meseca, se obračuna po dnevih",
       "systemsF4": "Brez minimalnega obdobja vezave",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Kalkulator WIFIGATE Manager",
-      "lead": "Izberite število sistemov in organizacij ter si takoj oglejte mesečno ceno.",
-      "systems": "Število sistemov",
+      "lead": "Izberite število krmilnikov in organizacij ter si takoj oglejte mesečno ceno.",
+      "systems": "Število krmilnikov",
       "organizations": "Število organizacij",
       "organizationsNote": "Prve 3 organizacije so brezplačne",
       "per": "na mesec, brez DDV",
-      "systemsLine": "Število sistemov: {n} × $1.90",
+      "systemsLine": "Krmilniki {n} × $1.90",
       "minimumLine": "Najnižji mesečni znesek: $1.90",
       "freeOrganizations": "Brezplačno vključene organizacije",
       "paidOrganizations": "Dodatne organizacije: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Ali so ukazi zaščiteni?",
       "a9": "Podatki in ukazi potujejo po šifriranih povezavah med nadzorno ploščo, našimi strežniki in krmilnikom. V nadzorno ploščo se prijavite z računom Google ali Apple in dodatno potrditveno kodo.",
       "q10": "Kako se izračuna mesečni znesek?",
-      "a10": "$1.90 na mesec za vsak sistem\nZa sistem, dodan ali odstranjen sredi meseca, plačate samo dneve, ko je bil na nadzorni plošči\nEno plačilo na začetku vsakega meseca za pretekli mesec\nCene so v ameriških dolarjih, brez DDV",
+      "a10": "$1.90 na mesec za vsak krmilnik\nZa sistem, dodan ali odstranjen sredi meseca, plačate samo dneve, ko je bil na nadzorni plošči\nEno plačilo na začetku vsakega meseca za pretekli mesec\nCene so v ameriških dolarjih, brez DDV",
       "q11": "Ali je določen najnižji znesek?",
-      "a11": "Da. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, kar je cena enega sistema, tudi če ni povezan noben sistem. Sam krmilnik WIFIGATE nikoli ne potrebuje naročnine."
+      "a11": "Da. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, kar je cena enega krmilnika, tudi če ni povezan noben sistem. Sam krmilnik WIFIGATE nikoli ne potrebuje naročnine."
     },
     "cta": {
       "title": "Naj vaši stanovalci razliko pri vstopu občutijo vsak dan",

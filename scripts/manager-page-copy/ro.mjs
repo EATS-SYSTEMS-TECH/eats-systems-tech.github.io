@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (ro).
 export default {
   "metaTitle": "Intrare fără efort în toate clădirile | WIFIGATE Manager",
-  "metaDescription": "Locatarii intră automat, oaspeții cu invitație, fără cod de interfon. Toate clădirile într-un panou. Pentru firme de mentenanță și asociații. $1.90/sistem/lună.",
+  "metaDescription": "Locatarii intră automat, oaspeții cu invitație, fără cod de interfon. Toate clădirile într-un panou. Pentru firme de mentenanță și asociații. $1.90 pe lună pentru fiecare controler.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Prețuri",
-      "title": "Un singur preț pentru fiecare intrare, în toate clădirile",
+      "title": "Același preț pe controler în toate clădirile",
       "subtitle": "Controlerul WIFIGATE este complet funcțional și fără abonament. Aveți nevoie de abonament doar pentru sistemele pe care le adăugați în WIFIGATE Manager.",
       "badge": "Un singur preț, simplu",
-      "systemsName": "Sisteme",
-      "systemsPer": "pe lună, pentru fiecare sistem*",
-      "systemsRange": "Ușa de la intrarea în bloc, poarta parcării sau un rulou electric: toate sistemele se administrează dintr-un singur loc.",
+      "systemsName": "Controlere",
+      "systemsPer": "pe lună pentru fiecare controler*",
+      "systemsRange": "Dual Control cu două controlere se taxează ca 2 unități. Un rulou cu un singur controler ar conta ca 1 unitate.",
       "systemsDesc": null,
-      "systemsF1": "Preț lunar în funcție de numărul de sisteme",
+      "systemsF1": "Fiecare controler fizic se numără o singură dată, chiar și în mai multe grupuri",
       "systemsF2": null,
       "systemsF3": "Un sistem adăugat în cursul lunii se plătește proporțional cu numărul de zile",
       "systemsF4": "Fără perioadă contractuală minimă",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Calculator WIFIGATE Manager",
-      "lead": "Alegeți câte sisteme și organizații aveți și vedeți imediat prețul lunar.",
-      "systems": "Număr de sisteme",
+      "lead": "Alegeți câte controlere și organizații aveți și vedeți imediat prețul lunar.",
+      "systems": "Număr de controlere",
       "organizations": "Număr de organizații",
       "organizationsNote": "Primele 3 organizații sunt gratuite",
       "per": "pe lună, fără TVA",
-      "systemsLine": "Sisteme: {n} × $1.90",
+      "systemsLine": "Controlere {n} × $1.90",
       "minimumLine": "Minimum lunar: $1.90",
       "freeOrganizations": "Organizații incluse gratuit",
       "paidOrganizations": "Organizații suplimentare: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Comenzile sunt securizate?",
       "a9": "Datele și comenzile circulă prin conexiuni criptate între panoul de control, serverele noastre și controler. Conectarea la panoul de control se face cu Google sau Apple, plus un cod de verificare.",
       "q10": "Cum se calculează plata lunară?",
-      "a10": "$1.90 pe lună pentru fiecare sistem\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani, fără TVA",
+      "a10": "$1.90 pe lună pentru fiecare controler\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani, fără TVA",
       "q11": "Există o sumă minimă de plată?",
-      "a11": "Da. Pentru un abonament activ se percepe minimum $1.90 pe lună, adică prețul unui sistem, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
+      "a11": "Da. Pentru un abonament activ se percepe minimum $1.90 pe lună, adică prețul unui controler, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
     },
     "cta": {
       "title": "Oferiți locatarilor o intrare care face diferența în fiecare zi",

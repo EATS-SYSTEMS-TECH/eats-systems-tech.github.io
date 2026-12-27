@@ -136,17 +136,19 @@ export function createCloudForecast(language) {
   plan.add(new Option(t("מחיר חודשי מותאם", "Custom monthly price"), "monthly"));
   plan.add(new Option(t("תשלום שנתי מראש", "Annual prepayment"), "annual"));
   plan.addEventListener("change", update);
-  planField.append(make("span", "forecast-caption", t("תמחור למערכת", "Pricing per system")), plan);
+  planField.append(make("span", "forecast-caption", t("תמחור לבקר", "Pricing per controller")), plan);
   const pricing = make("div", "forecast-pricing");
-  const monthly = field("monthly", t("מחיר חודשי למערכת", "Monthly price per system"), "$");
-  const annual = field("annual", t("מחיר שנתי למערכת", "Annual price per system"), "$");
+  const monthly = field("monthly", t("מחיר חודשי לבקר", "Monthly price per controller"), "$");
+  const annual = field("annual", t("מחיר שנתי לבקר", "Annual price per controller"), "$");
   const prepaid = make("p", "forecast-prepaid");
   prepaid.append(t("תקבול שנתי מראש ", "Annual payment "), value("prepaid"));
   const comparison = make("p", "forecast-comparison");
   comparison.append(t("שינוי חודשי מהמחירון ", "Monthly change vs list "), value("difference"));
   pricing.append(planField, monthly, annual, prepaid, comparison);
-  product("manager", "MANAGER", t("מנוי לניהול מערכות", "System subscriptions"),
-    field("manager", t("מערכות לחיוב", "Billable systems")), pricing, field("managerCost", costs, "$"));
+  const managerInfo = make("span");
+  managerInfo.append(t("יחידות לחיוב · ", "Billable units · "), value("manager-units"));
+  product("manager", "MANAGER", managerInfo,
+    field("manager", t("פריטים בניהול, כולל זוגות", "Managed items including pairs")), pricing, field("managerCost", costs, "$"));
 
   const payInfo = make("span");
   payInfo.append(t("כרטיסים ושהיות · ", "Tickets and stays · "), value("pay"));
@@ -170,13 +172,16 @@ export function createCloudForecast(language) {
   const settingsFields = make("div", "forecast-settings-fields");
   settingsFields.append(
     field("extra", t("הוצאות משותפות נוספות לחודש", "Other shared monthly costs"), "$"),
-    field("dual", t("מערכות Manager עם שני בקרים", "Two-controller Manager systems"), "", "range"),
+    field("dual", t("פריטי Manager עם שני בקרים", "Manager items with two controllers"), "", "range"),
     field("margin", t("יעד שיעור הרווח", "Target profit margin"), "", "range"),
   );
+  const pricingRule = make("p", "forecast-shared");
+  pricingRule.textContent = t("כל בקר נספר פעם אחת. ב־Manager הזינו פיקוד כפול כפריט אחד וקבעו את אחוז הזוגות. כל זוג מחויב כשני בקרים. ב־Host הזינו את מספר הבקרים ישירות.",
+    "Each controller counts once. In Manager, enter each Dual Control pair as one item and set the share of pairs. Each pair bills as two controllers. In Host, enter the controller count directly.");
   const gap = make("p", "forecast-gap");
   const gapText = make("span");
   gap.append(gapText, " ", value("total-left"));
-  settings.append(make("h3", "", t("הוצאות משותפות ויעד רווח", "Shared costs and target margin")), sharedInfo, settingsFields, gap);
+  settings.append(make("h3", "", t("הוצאות משותפות ויעד רווח", "Shared costs and target margin")), sharedInfo, settingsFields, pricingRule, gap);
 
   const method = make("details", "forecast-method founder-panel");
   const breakdown = make("dl", "forecast-breakdown");
@@ -193,8 +198,8 @@ export function createCloudForecast(language) {
       "This local scenario assumes one active account per service. It does not change customer prices or import monthly report charges."),
     t("במכירות מזינים מחיר ממוצע אחרי הנחות ולפני מס. מחיר הדוגמה הוא של Private Home. בעלות לבקר יש לכלול ייצור, משלוח ועמלות על חשבוננו.",
       "Use the average selling price after discounts and before tax. The example uses Private Home. Include manufacturing, shipping and commissions we pay in unit cost."),
-    t("ב־Manager החיוב הוא לפחות על מערכת אחת. תשלום שנתי מחולק ל־12. לכל בקר פיזי מחושבות 86,400 בקשות בחודש במחיר $1.15 למיליון. העלויות הישירות כוללות גם Redis.",
-      "Manager bills at least one system. Annual payments are spread over 12 months. Direct costs include Redis and 86,400 requests per physical controller at $1.15 per million."),
+    t("ב־Manager כל בקר הוא יחידת חיוב אחת, עם מינימום של יחידה אחת למנוי פעיל. מספר הזוגות מעוגל למספר השלם הקרוב. תשלום שנתי מחולק ל־12. לכל בקר פיזי מחושבות 86,400 בקשות בחודש במחיר $1.15 למיליון. העלויות הישירות כוללות גם Redis.",
+      "Manager bills each controller once, with a one-unit minimum per active account. The estimated number of pairs is rounded to the nearest whole pair. Annual payments are spread over 12 months. Direct costs include Redis and 86,400 requests per physical controller at $1.15 per million."),
     t("ב־Pay המחיר הוא ₪0.50 לכרטיס או לשהייה, עם מינימום של $4.90 לחשבון. ההכנסה מומרת לדולר לפי השער שהוזן.",
       "Pay charges ₪0.50 per billable ticket or stay, with a $4.90 account minimum. Revenue is converted to USD at the entered rate."),
     t("ב־Host המחיר הוא $6 לכל אחד מ־14 הבקרים הראשונים, $5 לבקרים 15–49 ו־$4 מהבקר ה־50. המינימום לחשבון הוא $6.",
@@ -262,6 +267,7 @@ export function createCloudForecast(language) {
     display("total-cost", result.totalCost);
     display("profit", result.profit, usd, true);
     figures["gross-margin"].textContent = percent.format(result.grossMargin) + "%";
+    display("manager-units", result.charged, count);
     display("controllers", result.physical, count);
     display("requests", result.requests, count);
     for (const key of ["fees", "redis", "shared", "ceiling"]) display(key, result[key]);

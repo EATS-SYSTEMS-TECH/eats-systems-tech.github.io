@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (sk).
 export default {
   "metaTitle": "Plynulý vstup do všetkých vašich budov | WIFIGATE Manager",
-  "metaDescription": "Obyvateľom automatické otváranie, hosťom pozvánky namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre firmy na údržbu a spoločenstvá. $1.90/systém mesačne.",
+  "metaDescription": "Obyvateľom automatické otváranie, hosťom pozvánky namiesto kódu od vchodu, všetky budovy v jednom paneli. Pre firmy na údržbu a spoločenstvá. $1.90 mesačne za každú riadiacu jednotku.",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "Cenník",
-      "title": "Jedna cena za každý vchod, vo všetkých budovách",
+      "title": "Rovnaká cena za riadiacu jednotku vo všetkých budovách",
       "subtitle": "Riadiaca jednotka WIFIGATE funguje naplno aj bez predplatného. Predplatné potrebujete iba pre systémy, ktoré pridáte do WIFIGATE Manager.",
       "badge": "Jedna jednoduchá cena",
-      "systemsName": "Systémy",
-      "systemsPer": "mesačne za každý systém*",
-      "systemsRange": "Dvere do vstupnej haly, brána na parkovisko alebo elektrická roleta: všetky systémy spravujete na jednom mieste.",
+      "systemsName": "Riadiace jednotky",
+      "systemsPer": "mesačne za riadiacu jednotku*",
+      "systemsRange": "Pri Dual Control s dvoma riadiacimi jednotkami účtujeme 2 jednotky. Pri rolete s jedinou riadiacou jednotkou by sme účtovali 1.",
       "systemsDesc": null,
-      "systemsF1": "Mesačná cena podľa počtu systémov",
+      "systemsF1": "Každú fyzickú riadiacu jednotku započítame len raz, aj keď je vo viacerých skupinách",
       "systemsF2": null,
       "systemsF3": "Systém pridaný počas mesiaca sa účtuje podľa počtu dní",
       "systemsF4": "Bez minimálnej doby viazanosti",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "Kalkulačka WIFIGATE Manager",
-      "lead": "Vyberte, koľko máte systémov a organizácií, a hneď uvidíte mesačnú cenu.",
-      "systems": "Počet systémov",
+      "lead": "Vyberte, koľko máte riadiacich jednotiek a organizácií, a hneď uvidíte mesačnú cenu.",
+      "systems": "Počet riadiacich jednotiek",
       "organizations": "Počet organizácií",
       "organizationsNote": "Prvé 3 organizácie sú zadarmo",
       "per": "mesačne, bez DPH",
-      "systemsLine": "Systémy: {n} × $1.90",
+      "systemsLine": "Riadiace jednotky {n} × $1.90",
       "minimumLine": "Mesačné minimum: $1.90",
       "freeOrganizations": "Organizácie zahrnuté zadarmo",
       "paidOrganizations": "Ďalšie organizácie: {n} × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "Sú príkazy zabezpečené?",
       "a9": "Údaje a príkazy sa medzi ovládacím panelom, našimi servermi a riadiacou jednotkou prenášajú šifrovanými spojeniami. Do ovládacieho panela sa prihlasujete cez Google alebo Apple a navyše zadávate overovací kód.",
       "q10": "Ako sa počíta mesačná platba?",
-      "a10": "$1.90 mesačne za každý systém\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch, bez DPH",
+      "a10": "$1.90 mesačne za každú riadiacu jednotku\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch, bez DPH",
       "q11": "Účtuje sa minimálny poplatok?",
-      "a11": "Áno. Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, teda cena jedného systému, aj keď nie je prepojený žiadny systém. Samotná riadiaca jednotka WIFIGATE predplatné nikdy nepotrebuje."
+      "a11": "Áno. Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, teda cena jednej riadiacej jednotky, aj keď nie je prepojený žiadny systém. Samotná riadiaca jednotka WIFIGATE predplatné nikdy nepotrebuje."
     },
     "cta": {
       "title": "Doprajte svojim obyvateľom vstup, ktorý ocenia každý deň",

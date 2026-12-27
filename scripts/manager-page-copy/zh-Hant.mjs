@@ -1,7 +1,7 @@
 // WIFIGATE Manager marketing copy (zh-Hant).
 export default {
   "metaTitle": "所有大樓，順暢通行 | WIFIGATE Manager",
-  "metaDescription": "住戶自動開門，訪客憑邀請進入，不再需要門禁密碼。所有大樓集中在一個控制台管理。適合大樓維護公司與管委會。每套系統每月 $1.90。",
+  "metaDescription": "住戶自動開門，訪客憑邀請進入，不再需要門禁密碼。所有大樓集中在一個控制台管理。適合大樓維護公司與管委會。每台控制器每月 $1.90。",
   "marketing": {
     "hero": {
       "eyebrow": "WIFIGATE Manager",
@@ -44,14 +44,14 @@ export default {
     ],
     "pricing": {
       "eyebrow": "價格",
-      "title": "所有大樓，每個入口都是同一個價格",
+      "title": "所有大樓的控制器按台統一計費",
       "subtitle": "WIFIGATE 控制器不訂閱也能完整使用。只有加入 WIFIGATE Manager 的系統才需要訂閱。",
       "badge": "單一價格，簡單明瞭",
-      "systemsName": "系統",
-      "systemsPer": "每套系統每月*",
-      "systemsRange": "大廳門、停車場大門或電動鐵捲門，所有系統都在一處管理。",
+      "systemsName": "控制器",
+      "systemsPer": "每台控制器每月*",
+      "systemsRange": "雙控系統使用兩台控制器，按 2 台計費。如果鐵捲門只用一台控制器，就按 1 台計費。",
       "systemsDesc": null,
-      "systemsF1": "依系統數量按月計費",
+      "systemsF1": "同一台實體控制器即使屬於多個群組也只計費一次",
       "systemsF2": null,
       "systemsF3": "月中新增的系統按天數計費",
       "systemsF4": "不綁約，沒有最短使用期限",
@@ -108,12 +108,12 @@ export default {
     },
     "calculator": {
       "heading": "WIFIGATE Manager 價格試算",
-      "lead": "選擇您的系統與組織數量，立即查看每月價格。",
-      "systems": "系統數量",
+      "lead": "選擇您的控制器與組織數量，立即查看每月價格。",
+      "systems": "控制器數量",
       "organizations": "組織數量",
       "organizationsNote": "前 3 個組織免費",
       "per": "每月，未稅",
-      "systemsLine": "{n} 套系統 × $1.90",
+      "systemsLine": "{n} 台控制器 × $1.90",
       "minimumLine": "每月最低收費 $1.90",
       "freeOrganizations": "內含的免費組織",
       "paidOrganizations": "{n} 個額外組織 × $1",
@@ -167,9 +167,9 @@ export default {
       "q9": "指令安全嗎？",
       "a9": "資料與指令在控制台、我們的伺服器與控制器之間，都透過加密連線傳送。登入控制台需使用 Google 或 Apple 帳號，並輸入驗證碼。",
       "q10": "每月費用如何計算？",
-      "a10": "每套系統每月 $1.90\n月中新增或移除的系統，只按實際在控制台中的天數計費\n每月月初一次收取上個月的費用\n價格以美元計價，未稅",
+      "a10": "每台控制器每月 $1.90\n月中新增或移除的系統，只按實際在控制台中的天數計費\n每月月初一次收取上個月的費用\n價格以美元計價，未稅",
       "q11": "有最低收費嗎？",
-      "a11": "有。訂閱有效期間，即使沒有連結任何系統，每月最低收費仍為 $1.90，也就是一套系統的價格。WIFIGATE 控制器本身永遠不需要訂閱。"
+      "a11": "有。訂閱有效期間，即使沒有連結任何系統，每月最低收費仍為 $1.90，也就是一台控制器的價格。WIFIGATE 控制器本身永遠不需要訂閱。"
     },
     "cta": {
       "title": "為您的住戶，帶來每天都感受得到的進出體驗",
