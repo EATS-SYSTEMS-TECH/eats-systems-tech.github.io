@@ -1,5 +1,17 @@
 /* Private monthly product report, in the common Founder workspace. */
 .cloud-admin { overflow-wrap: anywhere; }
+.cloud-history { display: flex; flex-direction: column; gap: var(--section-space); }
+.cloud-views { display: flex; flex-wrap: wrap; gap: 8px; }
+.cloud-views button[aria-pressed=true], .cloud-views button[aria-pressed=true]:hover {
+  background: var(--blue); border-color: var(--blue); color: var(--solid);
+}
+.cloud-billing {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin: 0 20px 18px;
+  background: var(--sky); border-radius: var(--row); padding: 13px 17px; color: var(--sub); font-size: 13px;
+}
+.cloud-billing strong { color: var(--ink); font-size: 14px; }
+.cloud-billing bdi:first-of-type { font-weight: 800; font-size: 18px; color: var(--blue); }
+.cloud-billing p { flex-basis: 100%; margin: 0; }
 .cloud-admin :is(button, select) {
   padding: 10px 15px;
   min-height: 44px;
@@ -74,4 +86,84 @@
   .cloud-admin :is(button,select) { padding-inline: 9px; }
   .cloud-heading { padding: 14px; }
   .cloud-modes button { flex: 1 1 auto; }
+  .cloud-views button { flex: 1 1 auto; }
+  .cloud-billing { margin-inline: 12px; }
+}
+
+/* The scenario is independent of the monthly financial report. */
+.cloud-forecast {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--section-space); align-items: start; font-variant-numeric: tabular-nums;
+}
+.forecast-intro, .forecast-method { grid-column: 1 / -1; min-width: 0; }
+.forecast-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.forecast-intro div { flex: 1 1 30rem; }
+.cloud-forecast :is(h2,h3,p,dl,dd,label) { margin: 0; }
+.cloud-forecast h2 { font-size: 21px; }
+.cloud-forecast h3 { font-size: 17px; }
+.cloud-forecast p { color: var(--sub); line-height: 1.6; }
+.cloud-forecast .cloud-negative { color: var(--hot); }
+.cloud-forecast .founder-panel { padding: clamp(14px, 2vw, 23px); }
+.forecast-fields, .forecast-limits {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+.forecast-fields { margin-block: 16px; align-items: end; }
+.forecast-field { display: flex; flex-direction: column; gap: 6px; color: var(--sub); font-size: 13px; font-weight: 650; }
+.forecast-field bdi { color: var(--blue); font-size: 15px; }
+.cloud-forecast input { margin: 0; padding: 0; max-width: none; accent-color: var(--blue); }
+.forecast-field input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; }
+.forecast-field input[type=number] {
+  border: 1px solid var(--grid); border-radius: var(--row); padding: 8px 10px; font-size: 16px;
+  color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums; font-weight: 650;
+}
+.forecast-field input:disabled { background: var(--hover); color: var(--sub); border-color: var(--line); }
+.forecast-field input[aria-invalid=true] { border-color: var(--hot); background: var(--rose); }
+.forecast-plans { padding: 0; border: 0; margin: 0; min-width: 0; }
+.forecast-plans legend { padding: 0; font-weight: 750; font-size: 16px; margin-bottom: 10px; }
+.forecast-plan {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, 36%);
+  gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--rule); border-radius: var(--row);
+}
+.forecast-plan + .forecast-plan { margin-top: 8px; }
+.forecast-plan:has(input:checked) { background: var(--sky); border-color: var(--grid); }
+.forecast-plan label:first-child {
+  display: flex; gap: 9px; align-items: center; cursor: pointer; font-weight: 700; min-height: 44px;
+}
+.forecast-plan [type=radio] { width: 18px; height: 18px; flex: none; }
+.forecast-plan > span { font-size: 13px; font-weight: 700; }
+.forecast-numbers table { width: 100%; border-collapse: collapse; margin-block: 12px; }
+.forecast-numbers :is(th, td) { padding: 8px; text-align: end; border-bottom: 1px solid var(--rule); }
+.forecast-numbers thead th { color: var(--sub); font-size: 13px; font-weight: 600; }
+.forecast-numbers th:first-child { text-align: start; }
+.forecast-numbers tfoot { font-weight: 800; color: var(--blue); background: var(--sky); }
+.cloud-forecast .forecast-breakdown { margin-block: 12px; }
+.forecast-breakdown div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 4px; }
+.forecast-breakdown dt { color: var(--sub); }
+.forecast-breakdown dd { font-weight: 700; }
+.forecast-results p { font-size: 13px; }
+.forecast-baseline { font-weight: 700; }
+.forecast-limits { margin-block: 6px 17px; gap: 9px; }
+.forecast-limits div { background: var(--bg); padding: 11px; border-radius: var(--row); display: flex; flex-direction: column; justify-content: space-between; }
+.forecast-limits span { font-size: 13px; color: var(--sub); }
+.forecast-limits bdi { align-self: flex-start; margin-top: 3px; font-size: 18px; font-weight: 800; }
+.forecast-results > .forecast-field { margin-top: 16px; }
+.forecast-results > p { margin-top: 5px; }
+.forecast-summary { padding: 12px; background: var(--sky); color: var(--ink); font-weight: 700; border-radius: var(--row); margin-top: 14px; }
+.forecast-summary:has(bdi) { background: var(--mint); color: var(--green); }
+.forecast-summary.forecast-loss { color: var(--hot); background: var(--rose); }
+.forecast-method { padding-inline: 3px; }
+.forecast-method summary { cursor: pointer; color: var(--blue); font-weight: 700; padding-block: 12px; }
+.forecast-method p + p { margin-top: 6px; }
+@media(max-width: 940px) {
+  .cloud-forecast { grid-template-columns: minmax(0, 1fr); }
+}
+@media(max-width: 460px) {
+  .forecast-fields { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .forecast-plan { padding: 8px; }
+  .forecast-numbers :is(th,td) { padding-inline: 3px; font-size: 12px; }
+  .forecast-limits div { padding: 9px; }
+}
+@media(max-width: 360px) {
+  .forecast-plan, .forecast-limits { grid-template-columns: minmax(0, 1fr); }
+  .forecast-plan { gap: 0; }
 }

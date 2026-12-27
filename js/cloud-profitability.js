@@ -1,4 +1,5 @@
 import { getCloudProfitability } from "./api/index.js";
+import { createCloudForecast } from "./cloud-forecast.js";
 
 function node(tag, className, text) {
   const el = document.createElement(tag);
@@ -17,6 +18,13 @@ function action(text, handler) {
 const productOrder = ["manager", "host", "pay", "shop", "core", "ota", "factory", "shared"];
 const present = value => Number.isFinite(value);
 
+// This optional export can be in another currency and never replaces accounting values.
+function billingExport(data) {
+  const bill = data.billing;
+  return bill?.source === "google-cloud" && typeof bill.currency === "string" && /^[A-Z]{3}$/.test(bill.currency) &&
+    present(Date.parse(bill.asOf)) && present(bill.netCost) ? bill : null;
+}
+
 // No financial values come from the page, account profile or pricing calculator.
 // A server-provided projection is independent of recognized revenue and profit.
 export function createCloudProfitability({ root, user, language }) {
@@ -27,6 +35,7 @@ export function createCloudProfitability({ root, user, language }) {
     shared: t("תשתית משותפת", "Shared infrastructure"),
   };
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const smallCost = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 6 });
   const number = new Intl.NumberFormat(language);
   const percent = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
   const date = new Intl.DateTimeFormat(language, {
@@ -69,7 +78,23 @@ export function createCloudProfitability({ root, user, language }) {
   root.className = "cloud-admin";
   root.hidden = false;
   root.setAttribute("aria-label", document.querySelector("#platform-title").textContent);
-  root.replaceChildren(toolbar, status, report);
+  const views = node("div", "cloud-views");
+  views.setAttribute("role", "group");
+  views.setAttribute("aria-label", root.getAttribute("aria-label"));
+  const actuals = action(t("דוח חודשי", "Monthly report"), () => selectView(false));
+  const forecast = action(t("מחשבון רווחיות צפויה", "Profitability calculator"), () => selectView(true));
+  const history = node("div", "cloud-history");
+  history.append(toolbar, status, report);
+  const calculator = createCloudForecast(language);
+  views.append(actuals, forecast);
+  root.replaceChildren(views, history, calculator);
+  function selectView(showCalculator) {
+    history.hidden = showCalculator;
+    calculator.hidden = !showCalculator;
+    actuals.setAttribute("aria-pressed", String(!showCalculator));
+    forecast.setAttribute("aria-pressed", String(showCalculator));
+  }
+  selectView(false);
 
   const missing = t("אין נתון", "Unavailable");
   let mode = "financials", snapshot, pending;
@@ -97,12 +122,15 @@ export function createCloudProfitability({ root, user, language }) {
     if (!snapshot) return;
     mode = next;
     const isLoad = mode === "traffic";
+    const bill = !isLoad && billingExport(snapshot);
+    const net = bill && new Intl.NumberFormat("en-US", { style: "currency", currency: bill.currency, maximumFractionDigits: 6 });
     financials.setAttribute("aria-pressed", String(!isLoad));
     traffic.setAttribute("aria-pressed", String(isLoad));
     const columns = isLoad
       ? [t("בקשות", "Requests"), t("שיא בקשות בשעה", "Peak requests per hour"), t("שגיאות שרת (5xx)", "Server errors (5xx)")]
-      : [t("עלות", "Cost"), t("הכנסה נטו", "Net revenue"), t("רווח גולמי", "Gross profit"),
+      : [t("עלות בדולר", "Cost in USD"), t("הכנסה נטו", "Net revenue"), t("רווח גולמי", "Gross profit"),
         t("שיעור רווח גולמי", "Gross margin"), t("צפי מנויים לחודש מלא", "Full-month subscription estimate")];
+    if (bill) columns.push(t("חיוב ענן זמני", "Provisional cloud bill") + " (" + bill.currency + ")");
     const table = node("table", isLoad ? "cloud-load" : "cloud-finance");
     table.setAttribute("aria-label", isLoad ? traffic.textContent : financials.textContent);
     const row = table.createTHead().insertRow();
@@ -140,12 +168,13 @@ export function createCloudProfitability({ root, user, language }) {
           actual ? t("בפועל", "Actual") : t("אומדן חלקי", "Partial estimate"));
         const verified = actual && present(item.costUsd) && present(item.revenueUsd);
         const tone = n => n < 0 ? "cloud-negative" : n > 0 ? "cloud-positive" : "";
-        cell(tr, columns[0], actual || estimated ? item.costUsd : null, money.format, basis);
+        cell(tr, columns[0], actual || estimated ? item.costUsd : null, smallCost.format, basis);
         cell(tr, columns[1], item.revenueUsd, money.format);
         cell(tr, columns[2], verified ? item.grossProfitUsd : null, money.format, null, tone(item.grossProfitUsd));
         cell(tr, columns[3], verified && item.revenueUsd > 0 ? item.grossMarginPct : null,
           value => percent.format(value) + "%", null, tone(item.grossMarginPct));
         cell(tr, columns[4], item.projectedMonthlyRevenueUsd, money.format);
+        if (bill) cell(tr, columns[5], item.billedCloudCost, net.format);
       }
     }
     const foot = node("footer");
@@ -153,14 +182,27 @@ export function createCloudProfitability({ root, user, language }) {
     const notes = node("div");
     notes.append(node("p", "", isLoad
       ? t("הפסים מציגים את מספר הבקשות ביחס למוצר עם מספר הבקשות הגבוה ביותר.", "Bars show request counts relative to the largest row.")
-      : t("הסכומים בדולרים, לפני מס. צפי המנויים אינו נכלל בהכנסות או ברווח. אומדן הענן כולל זמן ריצה ובקשות לפי מחירון Cloud Run. בשירות משותף האומדן מתחלק לפי מספר הבקשות. עלות Redis משויכת ל־Manager ועלויות איזון עומסים והגנת רשת לתשתית המשותפת, לפי השעות שחלפו.",
-          "USD before tax. Subscription estimates do not count towards revenue or profit. Cloud estimates use Cloud Run list rates for billable time and requests, allocated by request count on mixed services. Hourly costs include Redis for Manager and load balancing and network protection under shared infrastructure.")));
+      : t("ההכנסות והרווח בדולרים, לפני מס. צפי המנויים אינו נכלל בהכנסות או ברווח. אומדן הענן כולל זמן ריצה ובקשות לפי מחירון Cloud Run. בשירות משותף האומדן מתחלק לפי מספר הבקשות. עלות Redis משויכת ל־Manager ועלויות איזון עומסים והגנת רשת לתשתית המשותפת, לפי השעות שחלפו.",
+          "Revenue and profit in USD before tax. Subscription estimates do not count towards revenue or profit. Cloud estimates use Cloud Run list rates for billable time and requests, allocated by request count on mixed services. Hourly costs include Redis for Manager and load balancing and network protection under shared infrastructure.")));
     const attribution = snapshot.attributionFrom
       ? t("שיוך בקשות בשירות המשותף החל ב־", "Product attribution on the shared service starts at ") + timestamp(snapshot.attributionFrom) + " UTC. "
       : t("אין נתוני שיוך לשירות המשותף בחודש הזה. ", "No shared-service breakdown is available for this month. ");
     notes.append(node("p", "", attribution + t("בקשות מוקדמות או לא מזוהות נכללות בתשתית המשותפת. המדידה כוללת שעות מלאות בלבד.", "Earlier or unclassified requests stay under shared infrastructure. Only complete hours are measured.")));
     foot.append(notes);
-    content.replaceChildren(table, foot);
+    content.replaceChildren();
+    if (bill) {
+      const line = node("div", "cloud-billing");
+      const amount = node("bdi", "", net.format(bill.netCost) + " " + bill.currency);
+      amount.dir = "ltr";
+      const asOf = node("bdi", "", timestamp(bill.asOf) + " UTC");
+      line.append(node("strong", "", t("חיוב זמני ב־Google Cloud אחרי זיכויים", "Provisional Google Cloud bill after credits")),
+        amount, asOf, node("p", "", t(
+          "לפי חודש השימוש ב־UTC. ייתכנו חיובים שטרם התקבלו. עלויות ללא שיוך מופיעות בתשתית המשותפת. החיוב מוצג בנפרד ואינו מתווסף לאומדן או לחישוב הרווח.",
+          "By UTC usage month. Some charges may still be missing. Unallocated costs appear under shared infrastructure. This bill is separate from the estimate and excluded from profit calculations.",
+        )));
+      content.append(line);
+    }
+    content.append(table, foot);
     report.hidden = false;
   }
 
@@ -187,7 +229,7 @@ export function createCloudProfitability({ root, user, language }) {
       const updated = node("span", "", t("עדכון אחרון", "Last observation") + " · " + timestamp(data.observedAt));
       const coverage = node("span", "", t("תקופת המדידה", "Coverage") + " · " + timestamp(data.from) + " – " + timestamp(data.through));
       stamp.append(updated, coverage, node("bdi", "", "UTC"));
-      const anyMetrics = data.products.some(item => productOrder.includes(item.product) &&
+      const anyMetrics = billingExport(data) || data.products.some(item => productOrder.includes(item.product) &&
         [item.requests, item.serverErrors, item.peakHourlyRequests, item.costUsd, item.revenueUsd, item.projectedMonthlyRevenueUsd].some(present));
       if (!anyMetrics) {
         status.textContent = t("אין עדיין נתונים לחודש הנבחר.", "No data for this month yet.");
