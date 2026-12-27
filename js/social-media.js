@@ -8,7 +8,7 @@ import { initializeSiteAuth, signOut } from "./site-auth.js";
 import { canOpenFactory, pageLanguage, parsePlatformIdentity, visibleProductIds } from "./platform-model.js?v=cloud1";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import { founderAreaName } from "./founder-areas.js";
-import { createFounderNav } from "./founder-nav.js?v=20261227navtopics1";
+import { createFounderNav } from "./founder-nav.js?v=20261227fold1";
 import { loadWorkspaceCopy, workspaceText } from "./workspace-copy.js";
 import { renderPlatformLanguage } from "./platform-language.js?v=20261222bars1";
 import { createManagerProfile } from "./manager-profile.js?v=20261225lang1";

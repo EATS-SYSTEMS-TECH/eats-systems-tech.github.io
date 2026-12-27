@@ -68,12 +68,19 @@ test("Every permanent founder page groups the five standard tools in every langu
       assert.deepEqual(await nav.locator("[aria-current=page]").evaluateAll(all => all.map(link => link.dataset.founderNav)), [area]);
       for (const width of [320, 390, 820, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });
+        if (width === 320) {
+          const toggle = nav.locator(".founder-nav-toggle");
+          assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+          assert.equal(await links.first().isVisible(), false);
+          await toggle.click();
+        }
         const layout = await nav.evaluate(async bar => {
           await document.fonts.ready;
           const items = [...bar.querySelectorAll("a")];
           const boxes = items.map(link => link.getBoundingClientRect());
           return {
-            clipped: [bar, ...bar.children, ...items].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            clipped: [bar, ...bar.children, ...bar.querySelectorAll(".founder-nav-topic"), ...items]
+              .filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
             outside: boxes.some(box => box.left < -1 || box.right > innerWidth + 1 || box.height < 44),
             direction: getComputedStyle(bar).direction,
             ordered: boxes[1].bottom <= boxes[2].top || (getComputedStyle(bar).direction === "rtl"
@@ -104,6 +111,7 @@ test("Optional founder tools join their dashboard topics without changing keyboa
     assert.equal(await nav.locator("[aria-current=page]").getAttribute("data-founder-nav"), area);
     for (const width of [320, 390, 780, 781, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      if (width === 320) await nav.locator(".founder-nav-toggle").click();
       const layout = await nav.evaluate(bar => {
         const topics = [...bar.querySelectorAll(".founder-nav-topic")];
         const links = [...bar.querySelectorAll("a")];
@@ -121,6 +129,53 @@ test("Optional founder tools join their dashboard topics without changing keyboa
       assert.equal(await nav.locator("a:focus").getAttribute("data-founder-nav"), id);
     }
   }
+  assert.deepEqual(errors, []);
+});
+
+test("Mobile founder pages start compact and open all topics with a tap or the keyboard", async t => {
+  const { origin, page, context, errors } = await founderScenario(t, {
+    ...founder, cloudProfitabilityVersion: 1, hasTouch: true, viewport: { width: 390, height: 844 },
+  });
+  await context.route("**/api/v1/shop/availability", route => route.fulfill({ json: { reviewsVersion: 1 } }));
+  const nav = page.locator(".founder-nav");
+  const toggle = nav.getByRole("button", { name: /תפריט מייסדים/ });
+  const panel = nav.locator("#founder-nav-panel");
+  const topics = founderTopics("he");
+  for (const { id, title } of topics.flatMap(topic => topic.tiles)) {
+    await open(page, origin + "/dashboard/" + id + "/?lang=he");
+    await toggle.waitFor();
+    assert.equal(await toggle.getAttribute("aria-controls"), "founder-nav-panel");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false", id);
+    assert.equal(await toggle.locator(".founder-nav-current").textContent(), title);
+    assert.ok(await panel.isHidden());
+    assert.equal(await nav.getByRole("link").count(), 0);
+    assert.ok((await nav.boundingBox()).height <= 56, id);
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+    await panel.locator('[data-founder-nav="reviews"]').waitFor();
+    assert.equal(await nav.getByRole("group").count(), 3);
+    assert.equal(await nav.getByRole("link").count(), 8);
+    assert.equal(await nav.locator("[aria-current=page]").getAttribute("data-founder-nav"), id);
+    await toggle.tap();
+    assert.ok(await panel.isHidden());
+  }
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  assert.equal(await panel.locator("a:focus").getAttribute("data-founder-nav"), "home");
+  await page.keyboard.press("Escape");
+  assert.ok(await panel.isHidden());
+  assert.ok(await toggle.evaluate(node => node === document.activeElement));
+  await page.setViewportSize({ width: 781, height: 900 });
+  assert.equal(await nav.locator(".founder-nav-toggle").isVisible(), false);
+  assert.equal(await nav.getByRole("link").count(), 8);
+  await page.setViewportSize({ width: 780, height: 900 });
+  assert.ok(await panel.isHidden());
+  await toggle.tap();
+  await panel.locator('[data-founder-nav="reservations"]').tap();
+  await page.waitForURL(origin + "/dashboard/reservations/?lang=he");
+  await toggle.waitFor();
+  assert.ok(await panel.isHidden());
   assert.deepEqual(errors, []);
 });
 
@@ -154,6 +209,7 @@ test("The bar follows the accessibility menu and stays inside the page", async t
     await page.locator(".founder-nav").waitFor();
     for (const setting of ["", "a11y-text-spacing", "a11y-readable-font"]) for (const width of [320, 805, 841, 860, 900, 1024, 1200]) {
       await page.setViewportSize({ width, height: 900 });
+      if (width === 320 && !setting) await page.locator(".founder-nav-toggle").click();
       const result = await page.evaluate(async setting => {
         const root = document.documentElement;
         root.classList.remove("a11y-text-spacing", "a11y-readable-font");
@@ -163,7 +219,8 @@ test("The bar follows the accessibility menu and stays inside the page", async t
         const box = nav.getBoundingClientRect();
         return {
           page: root.scrollWidth - innerWidth,
-          outside: [...nav.querySelectorAll("a, .founder-nav-title")].some(link => link.getBoundingClientRect().left < box.left - 1 || link.getBoundingClientRect().right > box.right + 1),
+          outside: [...nav.querySelectorAll("a, .founder-nav-title, .founder-nav-toggle")].some(link => link.offsetWidth &&
+            (link.getBoundingClientRect().left < box.left - 1 || link.getBoundingClientRect().right > box.right + 1)),
           font: getComputedStyle(nav).fontFamily === getComputedStyle(document.body).fontFamily,
         };
       }, setting);
