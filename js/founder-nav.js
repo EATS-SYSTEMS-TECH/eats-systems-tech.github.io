@@ -1,5 +1,6 @@
 import { localeQuery } from "./site-locale.js";
-import { cloudReportAvailable, founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js?v=cloud1";
+import { cloudReportAvailable, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js?v=cloud1";
+import { founderTopics } from "./founder-topics.js";
 import { workspaceText } from "./workspace-copy.js";
 
 const icons = {
@@ -32,23 +33,41 @@ export function createFounderNav({ area, language, identity }) {
   const homeLabel = workspaceText(language, "דשבורד", "Dashboard");
   nav.className = "founder-nav";
   nav.setAttribute("aria-label", homeLabel);
-  const add = (id, label, href) => {
+  const add = (parent, id, label, href) => {
     const link = document.createElement("a");
     link.href = href;
     link.dataset.founderNav = id;
-    link.append(icon(id), label);
+    const name = document.createElement("span");
+    name.textContent = label;
+    link.append(icon(id), name);
     if (id === area) link.setAttribute("aria-current", "page");
-    nav.append(link);
+    parent.append(link);
   };
-  add("home", homeLabel, "/dashboard/" + localeQuery(language));
-  for (const id of founderAreaIds) add(id, founderAreaName(language, id), founderAreaPath(language, id));
-  if (cloudReportAvailable(identity)) {
-    add("cloud-profitability", founderAreaName(language, "cloud-profitability"), founderAreaPath(language, "cloud-profitability"));
+  add(nav, "home", homeLabel, "/dashboard/" + localeQuery(language));
+  for (const topic of founderTopics(language)) {
+    const group = document.createElement("div");
+    group.className = "founder-nav-topic";
+    group.dataset.topic = topic.id;
+    group.setAttribute("role", "group");
+    const title = document.createElement("span");
+    title.className = "founder-nav-title";
+    title.id = "founder-nav-" + topic.id;
+    title.textContent = topic.title;
+    group.setAttribute("aria-labelledby", title.id);
+    const links = document.createElement("div");
+    links.className = "founder-nav-links";
+    group.append(title, links);
+    nav.append(group);
+    for (const { id, title: label } of topic.tiles) {
+      if (id === "cloud-profitability" && !cloudReportAvailable(identity)) continue;
+      // The reviews page has already checked availability. On other pages the
+      // response may arrive after a sign-out, so only update a connected group.
+      if (id === "reviews" && area !== "reviews") {
+        void founderReviewsAvailable().then(enabled => {
+          if (enabled && links.isConnected) add(links, id, label, founderAreaPath(language, id));
+        });
+      } else add(links, id, label, founderAreaPath(language, id));
+    }
   }
-  const reviews = () => add("reviews", founderAreaName(language, "reviews"), founderAreaPath(language, "reviews"));
-  if (area === "reviews") reviews(); // The page already checked the capability.
-  else void founderReviewsAvailable().then(enabled => {
-    if (enabled && nav.isConnected) reviews();
-  });
   return nav;
 }

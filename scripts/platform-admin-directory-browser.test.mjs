@@ -186,7 +186,7 @@ test("the management shortcut follows the interface direction and the admin page
         await page
           .locator(".founder-nav [aria-current=page]")
           .textContent(),
-        language === "he" ? "ניהול פלטפורמה" : "Platform management",
+        language === "he" ? "ניהול הפלטפורמה" : "Platform management",
       );
       assert.equal(requests, 1);
       assert.equal(await entry.isHidden(), true);

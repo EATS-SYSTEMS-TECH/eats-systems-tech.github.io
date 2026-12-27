@@ -1,7 +1,7 @@
 import { siteLocale } from "./site-locale.js";
 
-// The home cards have short titles and descriptions. The workspace navigation
-// keeps its own titles and order. Optional cards are filtered by dashboard-home.
+// Home cards and workspace navigation share topic order and short labels.
+// Each view only adds the optional tools available to the verified founder.
 const groups = {
   operations: ["reservations", "factory"],
   marketing: ["sales", "social-media", "reviews"],

@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SITE_LANGUAGES, RTL_LANGUAGES } from "../js/site-languages.js";
 import { localeQuery } from "../js/site-locale.js";
-import { founderAreaIds, founderAreaName } from "../js/founder-areas.js";
+import { founderAreaIds } from "../js/founder-areas.js";
+import { founderTopics } from "../js/founder-topics.js";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 const founder = { platformRole: "admin", admin: true, enrolled: true, verified: true, manager: "active", host: "active" };
@@ -43,11 +44,13 @@ async function founderScenario(t, options) {
   return { origin, ...view };
 }
 
-test("Every founder page opens with the dashboard and all five areas, in every language", async t => {
+test("Every permanent founder page groups the five standard tools in every language", async t => {
   const { origin, page } = await founderScenario(t, founder);
   for (const { code } of SITE_LANGUAGES) await t.test(code, async () => {
     const query = localeQuery(code);
-    const paths = ["/dashboard/", ...founderAreaIds.map(id => `/dashboard/${id}/`)].map(path => path + query);
+    const topics = founderTopics(code);
+    const tiles = topics.flatMap(topic => topic.tiles).filter(tile => founderAreaIds.includes(tile.id));
+    const paths = ["/dashboard/", ...tiles.map(({ id }) => `/dashboard/${id}/`)].map(path => path + query);
     for (const area of founderAreaIds) {
       await open(page, origin + `/dashboard/${area}/${query}`);
       const nav = page.locator(".founder-nav");
@@ -55,7 +58,11 @@ test("Every founder page opens with the dashboard and all five areas, in every l
       const links = nav.locator("a");
       assert.deepEqual(await links.evaluateAll(all => all.map(link => link.getAttribute("href"))), paths, area);
       const labels = await links.allTextContents();
-      assert.deepEqual(labels.slice(1), founderAreaIds.map(id => founderAreaName(code, id)), area);
+      assert.deepEqual(labels.slice(1), tiles.map(tile => tile.title), area);
+      assert.deepEqual(await nav.locator(".founder-nav-title").allTextContents(), topics.map(topic => topic.title));
+      assert.deepEqual(await nav.getByRole("group").evaluateAll(groups => groups.map(group =>
+        [...group.querySelectorAll("a")].map(link => link.dataset.founderNav)
+      )), [["reservations", "factory"], ["sales", "social-media"], ["platform"]]);
       if (code === "he") assert.equal(labels[0], "דשבורד");
       else if (code !== "en") assert.ok(labels[0] && labels[0] === await nav.getAttribute("aria-label"));
       assert.deepEqual(await nav.locator("[aria-current=page]").evaluateAll(all => all.map(link => link.dataset.founderNav)), [area]);
@@ -63,20 +70,72 @@ test("Every founder page opens with the dashboard and all five areas, in every l
         await page.setViewportSize({ width, height: 900 });
         const layout = await nav.evaluate(async bar => {
           await document.fonts.ready;
-          const boxes = [...bar.children].map(link => link.getBoundingClientRect());
+          const items = [...bar.querySelectorAll("a")];
+          const boxes = items.map(link => link.getBoundingClientRect());
           return {
-            clipped: [bar, ...bar.children].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
+            clipped: [bar, ...bar.children, ...items].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent),
             outside: boxes.some(box => box.left < -1 || box.right > innerWidth + 1 || box.height < 44),
-            first: boxes[0].left < boxes[1].left ? "left" : "right",
+            direction: getComputedStyle(bar).direction,
+            ordered: boxes[1].bottom <= boxes[2].top || (getComputedStyle(bar).direction === "rtl"
+              ? boxes[1].left >= boxes[2].right : boxes[1].right <= boxes[2].left),
             page: document.documentElement.scrollWidth - innerWidth,
           };
         });
-        assert.deepEqual(layout, { clipped: [], outside: false, first: RTL_LANGUAGES.has(code) ? "right" : "left", page: layout.page }, `${area} at ${width}`);
+        assert.deepEqual(layout, { clipped: [], outside: false, direction: RTL_LANGUAGES.has(code) ? "rtl" : "ltr", ordered: true, page: layout.page }, `${area} at ${width}`);
         assert.ok(layout.page <= 0, `${area} at ${width} scrolls sideways`);
         if (shots && ["he", "en", "de", "el"].includes(code)) await page.screenshot({ path: `${shots}/${code}-${area}-${width}.png` });
       }
     }
   });
+});
+
+test("Optional founder tools join their dashboard topics without changing keyboard order", async t => {
+  const { origin, page, context, errors } = await founderScenario(t, { ...founder, cloudProfitabilityVersion: 1 });
+  await context.route("**/api/v1/shop/availability", route => route.fulfill({ json: { reviewsVersion: 1 } }));
+  const groups = [["reservations", "factory"], ["sales", "social-media", "reviews"], ["platform", "cloud-profitability"]];
+  for (const area of ["reviews", "cloud-profitability", "social-media"]) {
+    await open(page, origin + "/dashboard/" + area + "/?lang=he");
+    const nav = page.locator(".founder-nav");
+    await nav.locator('[data-founder-nav="reviews"]').waitFor();
+    assert.deepEqual(await nav.locator(".founder-nav-title").allTextContents(), ["תפעול וייצור", "שיווק ומכירות", "ניהול ובקרה"]);
+    assert.deepEqual(await nav.getByRole("group").evaluateAll(nodes => nodes.map(node =>
+      [...node.querySelectorAll("a")].map(link => link.dataset.founderNav)
+    )), groups);
+    assert.equal(await nav.locator("[aria-current=page]").getAttribute("data-founder-nav"), area);
+    for (const width of [320, 390, 780, 781, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await nav.evaluate(bar => {
+        const topics = [...bar.querySelectorAll(".founder-nav-topic")];
+        const links = [...bar.querySelectorAll("a")];
+        return {
+          rows: new Set(topics.map(node => node.getBoundingClientRect().top)).size,
+          fits: links.every(node => node.offsetHeight >= 44 && node.scrollWidth <= node.clientWidth + 1 &&
+            node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth),
+        };
+      });
+      assert.deepEqual(layout, { rows: width <= 780 ? 3 : 1, fits: true }, area + "/" + width);
+    }
+    await nav.locator("a").first().focus();
+    for (const id of groups.flat()) {
+      await page.keyboard.press("Tab");
+      assert.equal(await nav.locator("a:focus").getAttribute("data-founder-nav"), id);
+    }
+  }
+  assert.deepEqual(errors, []);
+});
+
+test("Long navigation labels fit narrow tablets with text spacing enabled", async t => {
+  const { origin, page, context } = await founderScenario(t, { ...founder, cloudProfitabilityVersion: 1 });
+  await context.route("**/api/v1/shop/availability", route => route.fulfill({ json: { reviewsVersion: 1 } }));
+  await open(page, origin + "/dashboard/reservations/?lang=no");
+  await page.locator('.founder-nav [data-founder-nav="reviews"]').waitFor();
+  await page.evaluate(() => document.documentElement.classList.add("a11y-text-spacing"));
+  for (const width of [781, 820]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.locator(".founder-nav, .founder-nav-topic, .founder-nav a").evaluateAll(nodes =>
+      nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), String(width));
+  }
 });
 
 test("The bar opens the next page in the same language", async t => {
@@ -104,7 +163,7 @@ test("The bar follows the accessibility menu and stays inside the page", async t
         const box = nav.getBoundingClientRect();
         return {
           page: root.scrollWidth - innerWidth,
-          outside: [...nav.children].some(link => link.getBoundingClientRect().left < box.left - 1 || link.getBoundingClientRect().right > box.right + 1),
+          outside: [...nav.querySelectorAll("a, .founder-nav-title")].some(link => link.getBoundingClientRect().left < box.left - 1 || link.getBoundingClientRect().right > box.right + 1),
           font: getComputedStyle(nav).fontFamily === getComputedStyle(document.body).fontFamily,
         };
       }, setting);
@@ -116,7 +175,9 @@ test("The bar follows the accessibility menu and stays inside the page", async t
   }
   await open(page, origin + "/dashboard/reservations/?lang=he");
   await page.locator(".founder-nav").waitFor();
-  assert.equal(await page.locator('[data-founder-nav="platform"]').evaluate(link => getComputedStyle(link, "::before").borderInlineStartWidth), "1px", "a border stays visible in forced colors");
+  await page.emulateMedia({ forcedColors: "active" });
+  assert.equal(await page.locator(".founder-nav-title").first().evaluate(title => getComputedStyle(title, "::after").borderBlockStartWidth), "1px");
+  assert.equal(await page.locator(".founder-nav [aria-current]").evaluate(link => getComputedStyle(link).textDecorationLine), "underline");
 });
 
 for (const [name, options] of [

@@ -77,7 +77,7 @@ test("Verified founder enters from the Hebrew dashboard, pages and publishes wit
   assert.equal(await tile.evaluate(node => node.closest(".founder-topic").dataset.topic), "marketing");
   await tile.click();
   await page.locator(".review-card").waitFor();
-  assert.equal(await page.locator(".founder-nav [aria-current]").textContent(), "ביקורות");
+  assert.equal(await page.locator(".founder-nav [aria-current]").textContent(), "ביקורות לקוחות");
   assert.match(await page.locator(".review-card").innerText(), /S0000000001A/);
   assert.match(await page.locator(".review-products bdi").textContent(), /Building M · RF × 2/);
   assert.match(await page.locator(".review-rating").textContent(), /4\/5/);

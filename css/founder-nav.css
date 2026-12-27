@@ -1,74 +1,152 @@
-/* The bar shared by the founder-only pages. */
+/* Shared by the founder workspaces. Topic accents match the dashboard cards. */
 .founder-nav {
-  --nav-ink: #506481;
-  --nav-blue: #105cf6;
-  --nav-hover: #f6f9ff;
-  --nav-line: #cbd8ec;
-  display: flex;
-  gap: 8px;
+  --nav-ink: #405573;
+  --nav-blue: #155ffe;
+  --nav-line: #d8e4f5;
+  --topic-color: #134fc9;
+  --topic-accent: var(--nav-blue);
+  --topic-fill: #eaf2ff;
+  display: grid;
+  grid-template-columns: fit-content(18%) 2fr var(--marketing-width, 2fr) var(--management-width, 1.45fr);
+  align-items: stretch;
+  gap: 5px 22px;
   margin-block: 0 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--nav-line);
+  border-radius: 16px;
+  background: #fff;
   font: 600 14px/1.35 Manrope, Rubik, Arial, sans-serif;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
-.founder-nav .founder-symbol { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.founder-nav:has([data-founder-nav="reviews"]) { --marketing-width: 3fr; }
+.founder-nav:has([data-founder-nav="cloud-profitability"]) { --management-width: 2fr; }
+.founder-nav-topic {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  gap: 5px;
+}
+.founder-nav-topic[data-topic="marketing"] {
+  --topic-accent: #008075;
+  --topic-color: #006c60;
+  --topic-fill: #e4f7f2;
+}
+.founder-nav-topic[data-topic="management"] {
+  --topic-accent: #7451c9;
+  --topic-color: #603cb4;
+  --topic-fill: #f1ecff;
+}
+.founder-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #223652;
+}
+.founder-nav-title::before {
+  content: "";
+  height: 15px;
+  flex: none;
+  border-inline-start: 4px solid var(--topic-accent);
+  border-radius: 4px;
+}
+.founder-nav-title::after { content: ""; flex: 1; border-block-start: 1px solid var(--nav-line); }
+.founder-nav-links {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 4px;
+}
+/* Allow a compound word to take the next row before splitting it. */
+.founder-nav-links a:not(:only-child) {
+  flex: 1 1 min-content;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.founder-nav-links a:only-child { width: 100%; }
+.founder-nav .founder-symbol {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .founder-nav a {
-  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 6px 8px 3px;
-  border-bottom: 3px solid transparent;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   color: var(--nav-ink);
   text-align: center;
   text-decoration: none;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  text-wrap: balance;
   transition: background .16s, color .16s;
 }
-.founder-nav a[aria-current] { color: var(--nav-blue); border-bottom-color: currentColor; font-weight: 700; background: var(--nav-hover); }
-.founder-nav a:hover { background: var(--nav-hover); color: var(--nav-blue); text-decoration: none; }
-.founder-nav a:focus-visible { outline: 3px solid #497ee5; outline-offset: 2px; }
-.founder-nav a[data-founder-nav="home"] { margin-inline-end: 9px; }
-.founder-nav a[data-founder-nav="platform"]::before {
-  content: "";
-  position: absolute;
-  inset-block: 13px 10px;
-  inset-inline-start: -9px;
-  border-inline-start: 1px solid var(--nav-line);
+.founder-nav a span { min-width: 0; max-width: 100%; }
+.founder-nav a[data-founder-nav="home"] {
+  grid-row: span 2;
+  align-self: center;
+  padding-inline: 12px;
+  background: #f5f9ff;
+  border-color: var(--nav-line);
+  color: var(--topic-color);
 }
-/* Accessibility menu: wider text moves to a second row, and the chosen font applies. */
-.a11y-text-spacing .founder-nav { flex-wrap: wrap; }
-.founder-nav:has([data-founder-nav="reviews"], [data-founder-nav="cloud-profitability"]) { flex-wrap: wrap; }
+.founder-nav a:hover, .founder-nav a[aria-current] {
+  color: var(--topic-color);
+  background: var(--topic-fill);
+  text-decoration: none;
+}
+.founder-nav a[aria-current] {
+  border-color: var(--topic-accent);
+  font-weight: 750;
+}
+.founder-nav a:focus-visible { outline: 3px solid var(--topic-accent); outline-offset: 1px; }
+@media (forced-colors: active) {
+  .founder-nav a[aria-current] { text-decoration: underline; border-color: Highlight; }
+}
 .a11y-readable-font .founder-nav { font-family: inherit; }
-/* Pages without the founder workspace gutter. */
+
+/* The factory and social pages have their own outer gutters. */
 .factory-workstation-active .founder-nav {
   margin: 0;
-  padding: 5px max(3%, (100% - 1582px) / 2);
-  background: #fff;
-  border-bottom: 1px solid #dce6f5;
+  padding-inline: max(3%, (100% - 1582px) / 2);
+  border-width: 0 0 1px;
+  border-radius: 0;
 }
 .social-media:has(> .founder-nav) { padding-block-start: 0; }
 .social-media .founder-nav { margin-block-end: 0; }
 
-@media (max-width: 1120px) {
-  .founder-nav { gap: 4px; font-size: 13px; }
-  .founder-nav a { padding-inline: 5px; gap: 6px; }
+@media (max-width: 1200px) {
+  .founder-nav { column-gap: 14px; font-size: 13px; }
+  .founder-nav a { padding-inline: 3px; gap: 5px; }
+  .founder-nav a[data-founder-nav="home"] { padding-inline: 7px; }
 }
-/* Three columns for the areas, with Home on its own line when Reviews is on. */
-@media (max-width: 840px) {
-  .founder-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; font-size: 12.5px; }
-  .founder-nav a { flex-direction: column; gap: 4px; min-width: 0; padding: 7px 3px 5px; overflow-wrap: anywhere; }
-  .founder-nav a[data-founder-nav="home"] { margin-inline-end: 0; }
-  .founder-nav:has([data-founder-nav="reviews"], [data-founder-nav="cloud-profitability"]) a[data-founder-nav="home"] { grid-column:1 / -1; flex-direction:row; }
-  .founder-nav:has([data-founder-nav="reviews"]):has([data-founder-nav="cloud-profitability"]) {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .founder-nav:has([data-founder-nav="cloud-profitability"]):has([data-founder-nav="reviews"]) a[data-founder-nav="home"] { grid-column:auto; flex-direction:column; }
-  .founder-nav a[data-founder-nav="platform"]::before { display: none; }
+@media (min-width: 781px) and (max-width: 1080px) {
+  .founder-nav a { flex-direction: column; gap: 3px; }
+  .founder-nav-links a { justify-content: flex-start; }
 }
-@media (max-width: 355px) {
-  .founder-nav { font-size: 11px; }
-  .founder-nav a { padding-inline: 1px; }
+@media (max-width: 780px) {
+  .founder-nav { grid-template-columns: minmax(0, 1fr); padding: 9px 10px; gap: 9px; }
+  .founder-nav-topic { grid-row: auto; grid-template-rows: auto auto; gap: 3px; }
+  .founder-nav a { gap: 6px; }
+  .founder-nav a[data-founder-nav="home"] { grid-row: auto; }
+}
+@media (max-width: 490px) {
+  .founder-nav-links:has(:nth-child(3)) a { flex-direction: column; justify-content: flex-start; gap: 3px; font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+  .founder-nav-links a { flex-direction: column; justify-content: flex-start; gap: 3px; font-size: 12px; }
 }
