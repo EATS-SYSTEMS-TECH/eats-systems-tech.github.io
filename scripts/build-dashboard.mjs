@@ -80,7 +80,7 @@ await writeFile(
 );
 const cloudPage = path.join(root, "dashboard/cloud-profitability/index.html");
 await mkdir(path.dirname(cloudPage), { recursive: true });
-await writeFile(cloudPage, founderPage("cloud-profitability", "cloud", "20261227forecast2")
+await writeFile(cloudPage, founderPage("cloud-profitability", "cloud", "20261227forecast3")
   .replace("<title>Products | WIFIGATE</title>", "<title>Cloud &amp; Profitability | WIFIGATE</title>"));
 const reviewsPage = path.join(root, "dashboard/reviews/index.html");
 await mkdir(path.dirname(reviewsPage), { recursive: true });
