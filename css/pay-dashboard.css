@@ -237,3 +237,24 @@ body[data-product="pay"] .manager-setup-guide > summary::before { background-ima
   .pay-dashboard .pay-shell .pay-organization-header { grid-template-columns: auto minmax(0,1fr); }
   .pay-dashboard .pay-organization-header > button { grid-column: 1/-1; }
 }
+
+.pay-dashboard .pay-settings-form .pay-hours {
+  min-width:0; margin:0; padding:16px; border:1px solid #d9e4df; border-radius:12px;
+}
+.pay-hours legend { padding-inline:6px; font-weight:700; color:#14513f; }
+.pay-hours p, .pay-route-note { margin:0 0 10px; font-size:.9rem; color:#536476; overflow-wrap:anywhere; }
+.pay-hours strong { display:block; margin-block:8px; }
+.pay-hours-row { display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)) auto; align-items:end; margin-block:10px; }
+.pay-hours-row small { grid-column:1/-1; color:#14513f; }
+.pay-hours-row label, .pay-hours-row input, .pay-hours-row select { min-width:0; max-width:100%; width:100%; }
+.pay-hours-row label { display:grid; gap:5px; }
+.pay-hours-row input { padding-inline:5px; }
+.pay-controller-list { display:flex; flex-wrap:wrap; gap:8px; margin-block:10px; }
+.pay-controller-list span { background:#eff7f3; color:#195443; border-radius:8px; padding:8px 12px; font-size:.9rem; overflow-wrap:anywhere; }
+.pay-controller-list span[data-connected="false"] { color:#805011; background:#fff6e6; }
+@media(max-width:760px) {
+  .pay-dashboard .pay-settings-form .pay-hours { padding:10px; }
+  .pay-hours-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .pay-hours-row label:first-child { grid-column:1/-1; }
+  .pay-hours-row button { grid-column:1/-1; justify-self:start; }
+}

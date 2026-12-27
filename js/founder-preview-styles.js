@@ -12,7 +12,7 @@ export const previewWorkspaceStyles = {
     "dashboard-header": ["/css/host-dashboard.css?v=20261226host1", "/css/host-admin.css?v=20261014w6", "/css/manager-dashboard.css?v=20261226guests1"],
     accessibility: ["/css/manager-site-theme.css?v=20261227preview1", "/css/manager-organizations.css?v=20261226host1", "/css/manager-dialogs.css?v=20261226host1", "/css/host-manager-theme.css?v=20261227preview1"],
   },
-  pay: { "": ["/css/manager-dashboard.css?v=20261226guests1", "/css/pay-dashboard.css?v=20261227pay1"] },
+  pay: { "": ["/css/manager-dashboard.css?v=20261226guests1", "/css/pay-dashboard.css?v=20261227paystation1"] },
 };
 export const previewBodyClasses = { manager: [], host: ["host-app", "host-manager-workspace"] };
 

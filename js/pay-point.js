@@ -36,6 +36,14 @@ async function load() {
     if (point.description) root.append(text("p", point.description));
     root.append(text("strong", payMoney(point.accessMode === "metered" ? point.hourlyRateMinor : point.priceMinor, point.currency, language), "pay-preview-price"));
     root.append(text("p", point.accessMode === "metered" ? t("תעריף מתוכנן לשעה", "Planned hourly tariff") : point.accessMode === "timed" ? t(`חלון גישה מתוכנן: ${point.windowMin} דקות`, `Planned access window: ${point.windowMin} minutes`) : t("תעריף מתוכנן לכניסה בודדת", "Planned single entry tariff"), "pay-muted"));
+    if (Array.isArray(point.activeHours) && point.activeHours.length) {
+      const days = [t("ראשון","Sunday"),t("שני","Monday"),t("שלישי","Tuesday"),t("רביעי","Wednesday"),t("חמישי","Thursday"),t("שישי","Friday"),t("שבת","Saturday")];
+      const time = n => String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+      root.append(text("strong", t("שעות פעילות לפי שעון ישראל","Operating hours in Israel time")));
+      for (const {day,from,to} of point.activeHours) {
+        root.append(text("p",days[day]+" · "+time(from)+" – "+time(to)+(to<from?t(" למחרת"," next day"):"")));
+      }
+    }
     root.append(text("div", t("התשלום אינו פעיל כרגע", "Payments are not active"), "pay-unavailable"), text("small", t("זוהי תצוגה בלבד. לא ניתן לשלם או לפתוח את המערכת מהעמוד הזה.", "This is a preview. Payments and system opening are not available on this page.")));
   } catch (error) {
     if (guard !== generation) return;

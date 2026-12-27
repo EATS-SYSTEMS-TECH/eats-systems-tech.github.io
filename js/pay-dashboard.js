@@ -74,7 +74,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
   let historyIndex = history.state?.payWorkspace?.index ?? 0, restoringHistory = false;
   let currentUrl = location.href, currentHistory = history.state;
   const hasPersonalWorkspace = () => ["admin", "user"].includes(profile?.personalRole);
-  const formValues = form => JSON.stringify([...form.elements].filter(input => input.name).map(input => [input.name, input.value]));
+  const formValues = form => JSON.stringify([...form.elements].filter(input => input.name).map(input => [input.name, input.type === "checkbox" ? input.checked : input.value]));
   const hasDraft = () => draft?.form.isConnected && draft.values !== formValues(draft.form);
   const canLeave = () => !hasDraft() || window.confirm(t("לעזוב את סביבת העבודה ולמחוק שינויים שלא נשמרו?", "Leave this workspace and discard unsaved changes?"));
   function readLocation() {
@@ -616,6 +616,21 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     detail.append(actions);
     const art = el("img"); art.src = managerSystemArt(selected); art.alt = "";
     panel.append(detail, art); content.append(panel);
+    if (selected.capabilities?.gates?.length) {
+      const list = el("div", undefined, "pay-controller-list");
+      const ids = config.controllerIds?.length ? config.controllerIds : selected.capabilities.gates.map(g=>g.systemId);
+      for (const gate of selected.capabilities.gates) {
+        const linked = selected.capabilities.connectedGates?.includes(gate.systemId) === true;
+        const index = ids.indexOf(gate.systemId);
+        const usage = index < 0 ? t("לא נבחר","Not assigned") : config.accessMode === "metered"
+          ? ids.length === 1 ? t("כניסה ויציאה","Entry and exit") : index === 0 ? t("כניסה","Entry") : t("יציאה","Exit")
+          : t("בקר","Controller");
+        const label = el("span", [usage,gate.systemId,linked ? t("מחובר","Connected") : t("ממתין לחיבור","Not connected")].join(" · "));
+        label.dataset.connected = String(linked);
+        list.append(label);
+      }
+      content.append(list);
+    }
     if (selected.capabilities?.physicalOpening === false)
       content.append(el("p", t("פתיחה מהכרטיס דורשת חיבור של הבקר.", "Connect the controller to enable opening with a ticket."), "pay-hardware"));
     if (config.accessMode === "metered") renderEstimate(config);
@@ -692,6 +707,95 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     const modeChoices = [["single-entry", t("כניסה בודדת", "Single entry")], ["metered", t("לפי זמן", "By time")], ["timed", t("גישה לחלון זמן", "Timed access")]].filter(([mode]) => unsupported ? mode === (config.accessMode || "single-entry") : supportedModes.includes(mode));
     field("accessMode", t("סוג תעריף", "Tariff type"), config.accessMode || supportedModes[0] || "single-entry", { choices: modeChoices });
     field("currency", t("מטבע", "Currency"), config.currency || "ILS", { choices: [["ILS", "ILS · ₪"], ["USD", "USD · $"], ["EUR", "EUR · €"]] });
+    // Older runtimes validate an exact object. Only offer these controls when advertised.
+    const station = selected.capabilities?.stationSetup === true;
+    const gates = selected.capabilities?.gates || [];
+    const dual = selected.type === "dual-control";
+    const ordered = config.controllerIds || [];
+    let controller, departure, schedule, refreshStation;
+    const windows = [];
+    if (station && gates.length) {
+      const choices = gates.map(g => [g.systemId, g.systemId]);
+      controller = field("payController", t("בקר כניסה", "Entry controller"),
+        ordered[0] || choices[0][0], { choices });
+      departure = field("payExit", t("בקר יציאה", "Exit controller"),
+        ordered.length ? ordered[1] || "" : choices[1]?.[0] || "",
+        { choices: [["", t("אותו בקר בשני הכיוונים", "Same controller in both directions")], ...choices], required: false });
+      const route = el("p", undefined, "pay-route-note wide");
+      form.append(route);
+      controller.append(el("small", t("בקרי המערכת שיובאה מהטלפון", "Controllers imported from the phone")));
+      schedule = el("fieldset", undefined, "pay-hours wide");
+      schedule.disabled = readOnly;
+      schedule.append(el("legend", t("שעות פעילות", "Operating hours")),
+        el("p", t("לפי שעון ישראל. אפשר לסיים שהייה גם אחרי הסגירה.", "Israel time. Ongoing stays can end after closing.")));
+      const empty = el("strong", t("פתוח בכל יום, כל היום", "Open all day, every day"));
+      const list = el("div");
+      const add = button(t("הוספת חלון פעילות", "Add hours"), () => addWindow({day: ((windows.at(-1)?.day.selectedIndex ?? -1) + 1) % 7, from: 480, to: 1080}));
+      const fmt = n => String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+      function addWindow(row) {
+        const node = el("div", undefined, "pay-hours-row");
+        const day = el("select");
+        const week = [t("ראשון","Sunday"),t("שני","Monday"),t("שלישי","Tuesday"),t("רביעי","Wednesday"),t("חמישי","Thursday"),t("שישי","Friday"),t("שבת","Saturday")];
+        week.forEach((name, i) => day.add(new Option(name, String(i))));
+        day.value = String(row.day);
+        const id = crypto.randomUUID();
+        const input = (control, name, title) => {
+          control.name = name + "-" + id;
+          const label = el("label",title);
+          label.append(control); node.append(label);
+          return control;
+        };
+        input(day, "day", t("יום","Day"));
+        function time(value, name, label) {
+          const c = el("input"); c.type = "time"; c.dir = "ltr"; c.step = "600"; c.required = true; c.value = fmt(value);
+          return input(c,name,label);
+        }
+        const from = time(row.from, "from", t("משעה", "From"));
+        const to = time(row.to,"to",t("עד שעה","Until"));
+        const record = {day,from,to};
+        const hint = el("small");
+        function validate() {
+          to.setCustomValidity(from.value && from.value === to.value ? t("בחרו שעות שונות לפתיחה ולסגירה.", "Choose different start and end times.") : "");
+          hint.textContent = to.value && to.value < from.value ? t("סגירה ביום הבא","Closes the following day") : "";
+          hint.hidden = !hint.textContent;
+        }
+        node.addEventListener("input",validate); validate();
+        node.append(button(t("הסרה","Remove"), () => {
+          windows.splice(windows.indexOf(record),1); node.remove(); empty.hidden = windows.length > 0; add.hidden = false;
+        }),hint);
+        windows.push(record); list.append(node); empty.hidden = true; add.hidden = windows.length >= 84;
+      }
+      schedule.append(empty,list,add);
+      (config.activeHours || []).forEach(addWindow);
+      form.append(schedule);
+      refreshStation = function updateRoute() {
+        const mode = fields.get("accessMode").value;
+        const metered = mode === "metered";
+        const entry = fields.get("payController"), exit = fields.get("payExit");
+        const many = !metered && selected.type === "group";
+        if (many && !entry.querySelector('option[value=""]')) {
+          entry.add(new Option(t("כל בקרי הקבוצה","All group controllers"), ""),0);
+          if (ordered.length !== 1 && !entry.dataset.chosen) entry.value = "";
+        }
+        entry.required = !many;
+        if (!many && entry.options[0].value === "") entry.remove(0);
+        if (!many && !entry.value) entry.value = choices[0][0];
+        controller.querySelector("span").textContent = metered ? t("בקר כניסה","Entry controller") : t("בקר להפעלה","Controller");
+        entry.disabled = readOnly || dual || choices.length === 1;
+        departure.hidden = !metered;
+        exit.disabled = readOnly || dual || !metered || choices.length === 1;
+        if (dual) { entry.value = choices[0][0]; exit.value = choices[1]?.[0] || ""; }
+        if (exit.value === entry.value) exit.value = "";
+        for (const o of exit.options) o.disabled = o.value !== "" && o.value === entry.value;
+        const selectedIds = entry.value ? [entry.value,...(metered && exit.value ? [exit.value] : [])] : choices.map(([id])=>id);
+        const missing = selectedIds.filter(id => !selected.capabilities.connectedGates?.includes(id));
+        route.textContent = missing.length ? t("יש לחבר באפליקציה את הבקרים הבאים", "Connect these controllers in the app") + " · " + missing.join(", ") : t("כל הבקרים שנבחרו מחוברים ל־Pay","All selected controllers are connected to Pay");
+      }
+      fields.get("payController").onchange = () => { fields.get("payController").dataset.chosen = "1"; refreshStation(); };
+      fields.get("payExit").onchange = refreshStation;
+      fields.get("accessMode").addEventListener("change",refreshStation);
+      refreshStation();
+    }
     const price = field("price", t("מחיר", "Price"), ((config.priceMinor || 0) / 100).toFixed(2), { number: true, step: .01, max: 1000 });
     const hourly = field("hourlyRate", t("תעריף לשעה", "Hourly rate"), ((config.hourlyRateMinor || 0) / 100).toFixed(2), { number: true, step: .01, min: 1, max: 100 });
     const cap = field("dailyCap", t("תקרת מחיר יומית", "Daily price cap"), config.dailyCap == null ? "" : (config.dailyCap / 100).toFixed(2), { number: true, step: .01, min: .01, max: 1000, required: false, hint: t("אפשר להשאיר ריק", "Optional") });
@@ -752,6 +856,12 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         ...(Object.hasOwn(config, "exitGraceMin") ? { installationConfirmed: installed.checked, exitGraceMin: numeric("exitGraceMin", config.exitGraceMin), capacity: values("capacity") === "" ? null : numeric("capacity", config.capacity), supportPhone: values("supportPhone").trim() } : {}),
         graceMinutes: numeric("graceMinutes", config.graceMinutes ?? 0), maxSessionMinutes: numeric("maxSessionMinutes", config.maxSessionMinutes ?? 1440), enabled: false,
       };
+      if (schedule) {
+        const id = values("payController"), exit = values("payExit");
+        next.controllerIds = id ? [id,...(next.accessMode === "metered" && exit ? [exit] : [])] : [];
+        next.activeHours = windows.map(({day,from,to}) => ({day:Number(day.value),from:from.valueAsNumber/60000,to:to.valueAsNumber/60000}));
+        schedule.disabled = true;
+      }
       for (const input of fields.values()) input.disabled = true;
       try {
         if (!next.displayName) throw new Error("empty-name");
@@ -766,7 +876,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       } catch (error) {
         if (!closed && guard === generation) { notice.textContent = errorText(error); notice.setAttribute("role", "alert"); reload.hidden = !(error?.status === 409 || error?.code === "VERSION_CONFLICT"); }
       } finally {
-        if (!closed && guard === generation) { busy = false; form.removeAttribute("aria-busy"); save.disabled = false; save.textContent = t("שמירת ההגדרות", "Save settings"); for (const input of fields.values()) input.disabled = false; conditional(); }
+        if (!closed && guard === generation) { busy = false; form.removeAttribute("aria-busy"); save.disabled = false; save.textContent = t("שמירת ההגדרות", "Save settings"); for (const input of fields.values()) input.disabled = false; conditional(); if (schedule) { schedule.disabled = readOnly; refreshStation(); } }
       }
     });
     fields.get("displayName").addEventListener("input", () => fields.get("displayName").setCustomValidity(""));

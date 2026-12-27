@@ -48,7 +48,7 @@ async function setup(t, browser, options = {}) {
       if (state.receipts.has(key)) return route.fulfill({ json: state.receipts.get(key) });
       assert.equal(body.version, state.system.version);
       assert.equal(body.config.enabled, false);
-      assert.deepEqual(Object.keys(body.config).sort(), Object.keys(config).sort());
+      assert.deepEqual(Object.keys(body.config).sort(), [...Object.keys(config),...(state.system.capabilities.stationSetup ? ["controllerIds", "activeHours"] : [])].sort());
       assert.match(request.headers()["idempotency-key"], KEY);
       state.system = { ...state.system, version: state.system.version + 1, config: body.config };
       const result = { system: state.system, paymentsEnabled: false }; state.receipts.set(key, result);
@@ -535,4 +535,50 @@ test("Pay names Roller Shutter as the reason a system has no payment point", asy
     assert.equal(state.calls.some(call => call.method !== "GET"), false);
     assert.deepEqual(errors, []);
   }
+});
+
+test("Pay station saves an ordered controller pair and local hours, reopens and supports one shared controller", async t => {
+  const {browser,origin} = await startSite(t);
+  const {page,state,errors} = await setup(t,browser);
+  const ids = ["exit-02","entry-01"];
+  Object.assign(state.system, {type:"group",systemIds:ids});
+  Object.assign(state.system.capabilities,{
+    stationSetup:true, connectedGates:ids,
+    paymentModes:["metered","single-entry"],
+    gates:ids.map(systemId=>({systemId,command:"PULSE"})),
+  });
+  await page.setViewportSize({width:390,height:850});
+  const open = async () => {
+    await enter(page,origin,"he");
+    await page.locator('.pay-system-card[data-system-id="'+ID+'"] button').first().click();
+    await page.locator('[data-pay-tab="settings"]').click();
+  };
+  const field = name => page.locator('[name="'+name+'"]');
+  const save = async () => {
+    const response = page.waitForResponse(r=>r.request().method()==="PATCH" && r.url().endsWith("/config"));
+    await page.locator('.pay-settings-form [type="submit"]').click();
+    assert.equal((await response).status(),200);
+  };
+  await open();
+  await field("accessMode").selectOption("metered");
+  await field("payController").selectOption("entry-01");
+  await field("payExit").selectOption("exit-02");
+  await field("installationConfirmed").check();
+  await field("supportPhone").fill("+15555550102");
+  await page.locator(".pay-hours > button").click();
+  await page.locator(".pay-hours-row input").first().fill("08:10");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+  await save();
+  assert.deepEqual(state.system.config.controllerIds,["entry-01","exit-02"]);
+  assert.deepEqual(state.system.config.activeHours,[{day:0,from:490,to:1080}]);
+  await open();
+  assert.equal(await field("payController").inputValue(),"entry-01");
+  assert.equal(await field("payExit").inputValue(),"exit-02");
+  assert.equal(await page.locator(".pay-hours-row input").first().inputValue(),"08:10");
+  await field("payExit").selectOption("");
+  await page.locator(".pay-hours-row button").click();
+  await save();
+  assert.deepEqual(state.system.config.controllerIds,["entry-01"]);
+  assert.deepEqual(state.system.config.activeHours,[]);
+  assert.deepEqual(errors,[]);
 });
