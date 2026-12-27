@@ -2,10 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { startSite, openManagerExamples } from "./platform-test-fixtures.mjs";
+import { startSite } from "./platform-test-fixtures.mjs";
 
 const evidence = process.env.WIFIGATE_PAY_SCREENSHOTS;
-const ids = ["a", "c", "d"].map(value => value.repeat(64));
+const ids = ["a", "c", "d", "e"].map(value => value.repeat(64));
+// Pay draws the components of css/manager-dashboard.css in its own colors. The
+// theme that Manager's page adds on top is not part of Pay.
+const rows = {
+  manager: ".manager-view > .manager-systems-row",
+  pay: ".manager-view > .pay-system-rows > .manager-systems-row",
+};
 const properties = [
   "display", "boxSizing", "flexDirection", "alignItems", "justifyContent",
   "gridTemplateColumns", "gap", "paddingTop", "paddingRight", "paddingBottom",
@@ -35,9 +41,10 @@ async function fixture(browser, origin, product, language, width) {
   await page.goto(origin + "/pay-manager-parity");
   await page.evaluate(async ({ product, language, ids }) => {
     const organizations = [{ id: "fixture-org", name: "Harbour organization", role: "owner" }];
-    const systems = ["gate", "dual-control", "group"].map((type, index) => ({
-      id: ids[index], type,
-      name: language === "he" ? ["שער החניון", "כניסה ויציאה", "מתחם העסקים"][index] : ["Car park gate", "Entry and exit", "Business campus"][index],
+    // The fourth object: a Roller Shutter is a Dual Control with its category.
+    const systems = ["gate", "dual-control", "dual-control", "group"].map((type, index) => ({
+      id: ids[index], type, ...(index === 2 ? { category: "ROLLER_SHUTTER" } : {}),
+      name: language === "he" ? ["שער החניון", "כניסה ויציאה", "תריס המשרד", "מתחם העסקים"][index] : ["Car park gate", "Entry and exit", "Office shutter", "Business campus"][index],
       targetId: "fixture-gate", systemIds: type === "group" ? ["fixture-1", "fixture-2", "fixture-3"] : ["fixture-gate"],
       status: "active", version: 1, organization: null,
       permissions: { canConfigure: true, canRemove: true, canAssignOrganization: true },
@@ -78,7 +85,7 @@ async function fixture(browser, origin, product, language, width) {
     }
     await document.fonts.ready;
   }, { product, language, ids });
-  await page.locator(":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system").first().waitFor();
+  await page.locator(`${rows[product]} .manager-system`).first().waitFor();
   return { page, errors };
 }
 
@@ -93,9 +100,9 @@ async function measure(locator) {
   }, properties);
 }
 
-async function compare(manager, pay, selector, label, { height = false } = {}) {
+async function compare(manager, pay, selector, label, { paySelector = selector, height = false } = {}) {
   const reference = await measure(manager.locator(selector).first());
-  const actual = await measure(pay.locator(selector).first());
+  const actual = await measure(pay.locator(paySelector).first());
   assert.deepEqual(actual.style, reference.style, `${label}: shared computed geometry and typography`);
   assert.ok(Math.abs(actual.width - reference.width) <= 1, `${label}: width ${actual.width} vs ${reference.width}`);
   if (height) assert.ok(Math.abs(actual.height - reference.height) <= 1, `${label}: height ${actual.height} vs ${reference.height}`);
@@ -117,10 +124,10 @@ async function contrast(locator) {
   });
 }
 
-test("Pay shares production Manager component geometry in both languages at phone and desktop widths", async t => {
+test("Pay shares Manager component geometry in both languages at phone and desktop widths", async t => {
   const { browser, origin } = await startSite(t);
   for (const language of ["he", "en"]) for (const width of [320, 390, 1440]) {
-    await t.test(`${language} ${width}: shell, navigation, cards, disclosures, picker and dialog`, async () => {
+    await t.test(`${language} ${width}: shell, navigation, rows, cards, picker and dialog`, async () => {
       const manager = await fixture(browser, origin, "manager", language, width);
       const pay = await fixture(browser, origin, "pay", language, width);
       const report = { language, width, components: {} };
@@ -128,32 +135,48 @@ test("Pay shares production Manager component geometry in both languages at phon
         for (const selector of [".manager-shell", ".manager-nav", ".manager-main", ".manager-view", ".manager-nav-title"]) {
           report.components[selector] = await compare(manager.page, pay.page, selector, selector);
         }
-        report.components.rows = await compare(manager.page, pay.page, ".manager-view > .manager-systems-row > .manager-grid", ".manager-view > .pay-system-rows > .manager-systems-row > .manager-grid");
+        // The row without an organization comes last in both and holds the
+        // systems. Manager and Host space the cards of such a row wider, so the
+        // track itself is compared in the organization's empty row.
+        for (const part of ['[data-row="none"]', '[data-row="none"] > header', '[data-row="none"] h4', '[data-row="none"] .manager-systems-row-step', '[data-row="none"] .manager-systems-row-search input', '[data-row="org-fixture-org"] > .manager-grid']) {
+          report.components[part] = await compare(manager.page, pay.page, rows.manager + part, part, { paySelector: rows.pay + part });
+        }
         const navLabel = language === "he" ? "המערכות שלי" : "My systems";
         const managerNav = manager.page.locator(".manager-nav").getByRole("button", { name: navLabel, exact: true });
         const payNav = pay.page.locator(".manager-nav").getByRole("button", { name: navLabel, exact: true });
-        assert.deepEqual(await measure(payNav), await measure(managerNav), "selected navigation target geometry");
-        const realCards = ":is(.manager-view > .manager-grid, .manager-view > .manager-systems-row > .manager-grid, .manager-view > .pay-system-rows > .manager-systems-row > .manager-grid) .manager-system";
-        assert.equal(await pay.page.locator(realCards).count(), 3, "Gate, Dual Control and Group retain the same inventory layout");
-        for (let index = 0; index < 3; index++) {
-          const reference = manager.page.locator(realCards).nth(index), actual = pay.page.locator(realCards).nth(index);
-          // Pay's secondary actions live inside its workspace; Manager also
-          // exposes removal on the inventory card. Preserve both action sets.
+        // Manager's entries carry an icon, so a name can take a second line there.
+        const { height: payNavHeight, ...payNavTarget } = await measure(payNav);
+        const { height: managerNavHeight, ...managerNavTarget } = await measure(managerNav);
+        assert.deepEqual(payNavTarget, managerNavTarget, "selected navigation target geometry");
+        assert.ok(Math.min(payNavHeight, managerNavHeight) >= 44, "navigation targets are large enough for a finger");
+        const managerCards = manager.page.locator(`${rows.manager} .manager-system`), payCards = pay.page.locator(`${rows.pay} .manager-system`);
+        assert.equal(await managerCards.count(), 4);
+        assert.equal(await payCards.count(), 4, "Gate, Dual Control, Roller Shutter and Group retain the same inventory layout");
+        for (let index = 0; index < 4; index++) {
+          const reference = managerCards.nth(index), actual = payCards.nth(index);
           const { height: payHeight, ...payCard } = await measure(actual);
           const { height: managerHeight, ...managerCard } = await measure(reference);
           assert.deepEqual(payCard, managerCard, `type ${index}: same card surface and width`);
-          assert.ok(managerHeight >= payHeight, "Manager accommodates its additional action without clipping");
-          for (const inner of [".manager-icon", "h4", ".manager-muted", "button.primary"]) {
+          // Manager's card also offers removal, and Pay's states its tariff.
+          for (const card of [reference, actual]) {
+            assert.ok(await card.evaluate(node => node.scrollHeight <= node.clientHeight && node.scrollWidth <= node.clientWidth), `type ${index}: nothing on the card is cut`);
+          }
+          for (const inner of [".manager-system-card-head", ".manager-icon", "h4", ".manager-system-meta", ".manager-system-kind-tag", ".manager-system-gate-count", ".manager-system-art"]) {
             assert.deepEqual(await measure(actual.locator(inner)), await measure(reference.locator(inner)), `type ${index} ${inner}: same inner geometry`);
           }
+          assert.deepEqual(await actual.locator(".manager-system-meta > span").allTextContents(), await reference.locator(".manager-system-meta > span").allTextContents(), `type ${index}: same type and size wording`);
           const { height: payActionsHeight, ...payActions } = await measure(actual.locator(".manager-system-actions"));
           const { height: managerActionsHeight, ...managerActions } = await measure(reference.locator(".manager-system-actions"));
           assert.deepEqual(payActions, managerActions, "action rows share spacing and width");
           assert.ok(managerActionsHeight >= payActionsHeight);
+          // Manager gives its main action an arrow and a style of its own.
+          const { style: payStyle, ...payAction } = await measure(actual.locator("button.primary"));
+          const { style: managerStyle, ...managerAction } = await measure(reference.locator("button.primary"));
+          assert.deepEqual(payAction, managerAction, "main actions share width and height");
           assert.equal(await reference.locator(".manager-system-remove").count(), 1, "Manager retains its authorized remove action");
           assert.equal(await actual.getByRole("button").count(), 1, "one primary workspace action per inventory card");
         }
-        const primary = page => page.locator(realCards).first().locator("button.primary");
+        const primary = page => (page === manager.page ? managerCards : payCards).first().locator("button.primary");
         const managerColor = await contrast(primary(manager.page)), payColor = await contrast(primary(pay.page));
         assert.notEqual(payColor.background, managerColor.background, "Pay keeps its own product accent");
         assert.equal(payColor.color, "rgb(255, 255, 255)");
@@ -163,41 +186,15 @@ test("Pay shares production Manager component geometry in both languages at phon
         await primary(pay.page).focus();
         assert.notEqual(await primary(pay.page).evaluate(node => getComputedStyle(node).outlineStyle), "none", "keyboard focus remains visible");
 
-        // Manager opens its examples from the sidebar and its guide in a
-        // dialog; Pay keeps both as panels on the page.
-        for (const page of [manager.page, pay.page]) {
-          const own = page === manager.page;
-          const summary = page.locator(".manager-examples > summary");
-          if (own) await openManagerExamples(page);
-          else {
-            await summary.click();
-            assert.equal(await page.locator(".manager-examples").getAttribute("open"), "");
-          }
-          assert.equal(await page.locator(".manager-examples .manager-system").count(), 4);
-          // Pay and Manager list and label the Roller Shutter example alike.
-          assert.equal(
-            (await page.locator(".manager-examples .manager-system .manager-muted").nth(2).textContent()).split(" · ")[0],
-            language === "he" ? "תריס חשמלי" : "Roller Shutter",
-          );
-          if (own) {
-            await page.locator(".manager-nav .manager-personal-navigation button").first().click();
-            await page.locator(realCards).first().waitFor();
-            continue;
-          }
-          await summary.click();
-          assert.equal(await page.locator(".manager-examples").getAttribute("open"), null);
-          const setup = page.locator(".manager-setup-guide > summary");
-          await setup.click();
-          assert.equal(await page.locator(".manager-setup-guide").getAttribute("open"), "");
-          await setup.click();
-        }
+        assert.equal(await pay.page.locator("[data-example-system], .manager-setup-guide").count(), 0, "Pay shows the account's own systems only");
+
         report.components.picker = await compare(manager.page, pay.page, ".manager-organization-picker-trigger", "organization picker", { height: true });
         for (const page of [manager.page, pay.page]) await page.locator(".manager-organization-picker-trigger").click();
         report.components.pickerPanel = await compare(manager.page, pay.page, ".manager-organization-picker-panel", "organization picker popup");
         for (const page of [manager.page, pay.page]) await page.keyboard.press("Escape");
 
         await manager.page.evaluate(() => { void window.dialogs.confirm("Fixture confirmation for comparison."); });
-        await pay.page.locator(realCards).first().getByRole("button").click();
+        await payCards.first().getByRole("button").click();
         await pay.page.locator(".pay-system-actions summary").click();
         await pay.page.getByRole("button", { name: language === "he" ? "ניתוק מ־Pay" : "Unlink from Pay", exact: true }).click();
         await pay.page.locator(".manager-confirm-dialog[open]").waitFor();
