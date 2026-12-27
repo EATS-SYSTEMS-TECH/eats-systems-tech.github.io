@@ -1,3 +1,4 @@
+import { mountSystemPages } from "./system-pages.js";
 import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { createOrganizationLogo } from "./manager-organization-card.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
@@ -60,11 +61,22 @@ export function createMySystemsRows({
       : n === 1
         ? t("מערכת אחת", "1 system")
         : workspaceFormat(language, `${n} מערכות`, "{0} systems", n);
-  const known = new Set(organizations.map((org) => org.id));
+  const groups = new Map(organizations.map((org) => [org.id, []]));
+  const elsewhere = [], unassigned = [];
+  for (const system of systems) {
+    const id = organizationOf(system);
+    const group = id ? groups.get(id) ?? elsewhere : unassigned;
+    group.push(system);
+  }
+  const placesToMove = [null, ...organizations];
   const lower = (text) => String(text ?? "").toLocaleLowerCase(language);
   const rtl = () => getComputedStyle(document.documentElement).direction === "rtl";
-  // Search text per card, kept off the card so its markup stays the product's own.
-  const cardText = new WeakMap();
+  // Index off-screen systems too, without building the cards to search them.
+  const texts = new WeakMap();
+  const matches = (system, query) => {
+    if (!texts.has(system)) texts.set(system, lower(searchText(system)));
+    return texts.get(system).includes(query);
+  };
   // Whether a row takes a dropped card, and the systems whose card may be dragged.
   const takes = (org, system) => Boolean(onMoveSystem) && canMoveTo(org, system);
   const dragged = new WeakMap();
@@ -126,19 +138,18 @@ export function createMySystemsRows({
     const track = node("div", undefined, "manager-grid system-grid");
     track.tabIndex = 0;
     track.setAttribute("aria-label", title);
-    for (const system of rowSystems) {
+    const render = (system) => {
       const card = renderCard(system);
-      cardText.set(card, lower(searchText(system)));
       const from = organizationOf(system) ?? null;
-      if ([null, ...organizations].some((place) => (place?.id ?? null) !== from && takes(place, system))) {
+      if (onMoveSystem && placesToMove.some((place) => (place?.id ?? null) !== from && takes(place, system))) {
         dragged.set(card, system);
         card.dataset.draggable = "";
         const grip = node("span", undefined, "manager-system-grip");
         grip.append(managerUiIcon("grip"));
         card.append(grip);
       }
-      track.append(card);
-    }
+      return card;
+    };
     // The empty place in the row: a row without systems, or no search match.
     // The row for an organization outside the list always holds a system.
     const emptyText = unlinked
@@ -161,9 +172,17 @@ export function createMySystemsRows({
     placeholder.hidden = rowSystems.length > 0;
     // Nobody can say here how many systems its owner has in this organization.
     counter.hidden = !rowSystems.length && Boolean(org && onMoveSystem && !takes(org));
-    track.append(placeholder);
 
     const { nav, update } = scroller(track, title);
+    const pages = mountSystemPages(track, rowSystems, render, language, (visible) => {
+      track.append(placeholder);
+      placeholder.hidden = visible > 0;
+      counter.textContent =
+        visible === rowSystems.length
+          ? count(rowSystems.length, unlinked)
+          : workspaceFormat(language, `${visible} מתוך ${rowSystems.length}`, "{0} of {1}", visible, rowSystems.length);
+      if (track.isConnected) update();
+    });
     const tools = node("div", undefined, "manager-systems-row-tools");
     tools.append(nav);
     if (org && onDeleteOrganization && canDeleteOrganization(org)) {
@@ -198,23 +217,12 @@ export function createMySystemsRows({
     label.append(input);
     input.addEventListener("input", () => {
       const query = lower(input.value.trim());
-      let visible = 0;
-      for (const card of track.children) {
-        if (card === placeholder) continue;
-        card.hidden = Boolean(query) && !(cardText.get(card) ?? "").includes(query);
-        if (!card.hidden) visible++;
-      }
       placeholder.textContent = query ? t("לא נמצאו מערכות לחיפוש הזה.", "No systems match this search.") : emptyText;
-      placeholder.hidden = visible > 0;
-      counter.textContent =
-        visible === rowSystems.length
-          ? count(rowSystems.length, unlinked)
-          : workspaceFormat(language, `${visible} מתוך ${rowSystems.length}`, "{0} of {1}", visible, rowSystems.length);
-      track.scrollLeft = 0;
-      update();
+      pages.filter(query ? (system) => matches(system, query) : null);
     });
 
     section.append(head, label, track);
+    if (!pages.controls.hidden) section.append(pages.controls);
     return section;
   };
 
@@ -224,14 +232,10 @@ export function createMySystemsRows({
     section: row(
       "org-" + org.id,
       org.name,
-      systems.filter((system) => organizationOf(system) === org.id),
+      groups.get(org.id),
       { org },
     ),
   }));
-  const elsewhere = systems.filter((system) => {
-    const id = organizationOf(system);
-    return id && !known.has(id);
-  });
   if (elsewhere.length)
     places.push({
       accepts: () => false,
@@ -243,7 +247,7 @@ export function createMySystemsRows({
     section: row(
       "none",
       t("ללא ארגון", "No organization"),
-      systems.filter((system) => !organizationOf(system)),
+      unassigned,
       { unlinked: true },
     ),
   });

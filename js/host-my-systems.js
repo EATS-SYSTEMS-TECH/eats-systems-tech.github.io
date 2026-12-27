@@ -1,3 +1,4 @@
+import { mountSystemPages } from "./system-pages.js";
 import { createMySystemsRows } from "./my-systems-rows.js";
 import { systemsEmptyCopy } from "./systems-empty-copy.js";
 import { presentManagerSystems } from "./manager-presentation.js";
@@ -69,36 +70,36 @@ function linkBlocked(organizations) {
 export function renderSidebarSystems(systems, onSelect) {
   const list = document.getElementById("host-my-systems-list");
   if (!list) return;
-  list.replaceChildren(
-    ...systems.map((system) => {
-      const row = node("li");
-      const button = node("button", undefined, {
-        type: "button",
-        class: "sidebar-system",
-        "data-system-id": system.id,
-      });
-      const text = node("span", undefined, { class: "sidebar-system__text" });
-      text.append(
-        nameBlock("span", system.name, { class: "sidebar-system__name" }),
-        system.linkedOrganization
-          ? organizationBadge(system.linkedOrganization.name)
-          : notLinkedBadge(),
-      );
-      button.append(
-        node("img", undefined, {
-          src: iconSrc(system),
-          alt: "",
-          width: "28",
-          height: "28",
-          class: "sidebar-system__icon",
-        }),
-        text,
-      );
-      button.addEventListener("click", () => onSelect(system.id));
-      row.append(button);
-      return row;
-    }),
-  );
+  list.parentNode.querySelector(":scope > .system-pages")?.remove();
+  const { controls } = mountSystemPages(list, systems, (system) => {
+    const row = node("li");
+    const button = node("button", undefined, {
+      type: "button",
+      class: "sidebar-system",
+      "data-system-id": system.id,
+    });
+    const text = node("span", undefined, { class: "sidebar-system__text" });
+    text.append(
+      nameBlock("span", system.name, { class: "sidebar-system__name" }),
+      system.linkedOrganization
+        ? organizationBadge(system.linkedOrganization.name)
+        : notLinkedBadge(),
+    );
+    button.append(
+      node("img", undefined, {
+        src: iconSrc(system),
+        alt: "",
+        width: "28",
+        height: "28",
+        class: "sidebar-system__icon",
+      }),
+      text,
+    );
+    button.addEventListener("click", () => onSelect(system.id));
+    row.append(button);
+    return row;
+  }, hostLanguage);
+  if (!controls.hidden) list.after(controls);
 }
 
 // `context`: {user, isCurrent, organizations, read, retry(), onChanged(focusId),
@@ -142,13 +143,14 @@ export async function renderMySystems(panel, context) {
   const organizations = context.organizations ?? [];
   const language = hostLanguage;
   // The same rows as WIFIGATE Manager: one per organization, then no organization.
-  section.append(...createMySystemsRows({
+  const targets = new Set(openTargets(organizations));
+  const rows = createMySystemsRows({
     systems,
     organizations,
     organizationOf: (system) => system.linkedOrganization?.id ?? null,
     renderCard: (system) => card(section, system, context),
     onOpenOrganization: context.openOrganization ? (org) => context.openOrganization(org.id) : undefined,
-    canMoveTo: (org) => !org || openTargets(organizations).includes(org),
+    canMoveTo: (org) => !org || targets.has(org),
     onMoveSystem: (system, org, element) =>
       dialogClosed(
         !org
@@ -160,7 +162,8 @@ export async function renderMySystems(panel, context) {
     closedRowText: (org) =>
       hostText(serviceBlocked(org) ?? "Only an owner or admin of an organization can link systems to it."),
     language,
-  }));
+  });
+  for (const row of rows) section.append(row);
   // Manager's heading with its drawing, search and views. A change here builds
   // the page again; the panel keeps the chosen view and the search text.
   presentManagerSystems({

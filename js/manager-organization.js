@@ -1,3 +1,4 @@
+import { readWorkspacePages } from "./workspace-pages.js";
 import { workspaceText } from "./workspace-copy.js";
 import {
   createOrganizationLogo,
@@ -93,25 +94,11 @@ export async function renderManagerOrganization({
     staff: detail.counts?.staff ?? detail.counts?.users,
     viewers: detail.counts?.viewers ?? 0,
   };
-  const all = async (suffix) => {
-    const items = [],
-      seen = new Set();
-    let cursor;
-    do {
-      const row = await api(
-        path +
-          suffix +
-          "?limit=100" +
-          (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""),
-      );
-      items.push(...row.items);
-      cursor = row.nextCursor;
-      if ((cursor && seen.has(cursor)) || items.length > 10000)
-        throw new Error("LIST_LIMIT");
-      if (cursor) seen.add(cursor);
-    } while (cursor);
-    return items;
-  };
+  const all = (suffix) => readWorkspacePages(
+    (cursor) => api(path + suffix + "?limit=100" + (cursor ? "&cursor=" + encodeURIComponent(cursor) : "")),
+    isCurrent,
+    { cancelled: "CANCELLED", repeated: "LIST_LIMIT" },
+  );
   const [members, invitations] = await Promise.all([
     all("/members"),
     permissions.managePeople ? all("/invitations") : [],

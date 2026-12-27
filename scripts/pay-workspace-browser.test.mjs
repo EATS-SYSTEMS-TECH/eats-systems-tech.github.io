@@ -41,6 +41,7 @@ async function setup(t, browser, options = {}) {
     if (url.pathname === "/api/v1/pay/me") return route.fulfill({ json: { user: { uid: "fixture-user", email: "fixture@example.test", name: "Fixture User" }, role: "user", personalRole: "user", canManageSystems: true, uploadEnabled: true, paymentsEnabled: false, organizations: [{ id: "fixture-org", name: "Harbour organization", role: state.organizationRole }, { id: "viewer-org", name: "Read-only organization", role: "viewer" }] } });
     if (url.pathname === "/api/v1/pay/systems") {
       if (state.listError) return fail(state.listError, "UNAVAILABLE");
+      if (state.pages) return route.fulfill({ json: state.pages.shift() });
       if (url.searchParams.has("organizationId")) return route.fulfill({ json: { items: state.organizationItems ?? [], nextCursor: null, paymentsEnabled: false } });
       if (url.searchParams.has("cursor")) return route.fulfill({ json: { items: [{ ...system(), id: OTHER, name: "Second linked system" }], nextCursor: null, paymentsEnabled: false } });
       return route.fulfill({ json: { items: state.items ?? [state.system], nextCursor: state.next ? "fixture-cursor" : null, paymentsEnabled: false } });
@@ -730,4 +731,41 @@ test("Pay station saves an ordered controller pair and local hours, reopens and 
   assert.deepEqual(state.system.config.controllerIds,["entry-01"]);
   assert.deepEqual(state.system.config.activeHours,[]);
   assert.deepEqual(errors,[]);
+});
+
+test("Pay keeps the search, rejects a cycling cursor and can retry the page without duplicate cards", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, state, errors } = await setup(t, browser);
+  const second = { ...system(), id: OTHER, name: "Destination" };
+  const records = Array.from({ length: 101 }, (_, i) => ({
+    ...system(), id: String(i).padStart(64, "0"), name: "Inventory " + i,
+  }));
+  state.pages = [
+    { items: [system(), ...records.slice(0, 49)], nextCursor: "a", paymentsEnabled: false },
+    { items: records.slice(49, 99), nextCursor: "b", paymentsEnabled: false },
+    { items: records.slice(99), nextCursor: "c", paymentsEnabled: false },
+    { items: [second], nextCursor: "a", paymentsEnabled: false },
+    { items: [records.at(-1), second, second], nextCursor: null, paymentsEnabled: false },
+  ];
+  await enter(page, origin);
+  const more = page.getByRole("button", { name: "Load more systems", exact: true });
+  const row = page.locator('.manager-systems-row[data-row="none"]');
+  await more.click();
+  await row.getByText("100 systems", { exact: true }).waitFor();
+  await more.click();
+  await row.getByText("102 systems", { exact: true }).waitFor();
+  assert.equal(await row.locator(".system-pages bdi").innerText(), "101–102 / 102");
+  const search = row.locator("input[type=search]");
+  await search.fill("Destination");
+  await more.click();
+  await page.waitForFunction(() => !document.querySelector("button[aria-busy=true]"));
+  assert.equal(await row.locator(".pay-system-card").count(), 0);
+  await more.click();
+  await row.locator(`[data-system-id="${OTHER}"]`).waitFor();
+  assert.equal(await search.inputValue(), "Destination");
+  assert.equal(await row.locator("header .manager-muted").innerText(), "1 of 103");
+  assert.equal(await row.locator(".pay-system-card").count(), 1);
+  assert.equal(await more.count(), 0);
+  assert.equal(state.calls.filter(call => call.query.includes("cursor=c")).length, 2);
+  assert.deepEqual(errors, []);
 });

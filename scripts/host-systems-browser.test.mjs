@@ -91,7 +91,11 @@ function fixture(state) {
       state.requests.push({ call, body, key: config.headers.get('idempotency-key') ?? null });
       if (state.failures[call]) return refuse(config, state.failures[call]);
       if (url.pathname === '/api/v1/organizations') return reply(config, { organizations: state.organizations, nextCursor: null });
-      if (url.pathname === '/api/v1/me/systems') return reply(config, { items: state.mySystems, nextCursor: null });
+      if (url.pathname === '/api/v1/me/systems') {
+        const offset = Number(url.searchParams.get('cursor') || 0);
+        const end = offset + Number(url.searchParams.get('limit') || 100);
+        return reply(config, { items: state.mySystems.slice(offset, end), nextCursor: end < state.mySystems.length ? String(end) : null });
+      }
       let match = /^\\/api\\/v1\\/me\\/systems\\/([^/]+)\\/(link|unlink|remove)$/.exec(url.pathname);
       if (match) {
         const system = state.mySystems.find(item => item.id === match[1]);
@@ -331,6 +335,25 @@ test("My systems, Organization systems, examples and Try it", async (t) => {
       fullPage: true,
     });
   };
+
+  await t.test("Host can find a system after 20 pages and 1,000 rows", async () => {
+    const { page, errors } = await scenario({
+      mySystems: Array.from({ length: 2037 }, (_, i) => personal("unit-" + i, "gate", "Unit " + i, ["g" + i])),
+    });
+    await loaded(page, "my-systems");
+    const view = page.locator('[data-workspace-view="my-systems"]');
+    assert.equal((await requests(page)).filter(entry => entry.call === "GET /api/v1/me/systems").length, 21);
+    assert.equal(await view.locator(".system-card").count(), 100);
+    assert.equal(await view.locator(".system-pages bdi").innerText(), "1–100 / 2037");
+    await view.locator(".wm-search input").fill("Unit 2036");
+    assert.equal(await view.locator(".system-card").count(), 1);
+    assert.equal(await card(page, "unit-2036").isVisible(), true);
+    await view.locator(".wm-search input").fill("");
+    await view.locator(".system-pages button").last().click();
+    assert.equal(await view.locator(".system-card").first().getAttribute("data-system-id"), "unit-100");
+    assert.deepEqual(await writes(page), []);
+    assert.deepEqual(errors, []);
+  });
 
   await t.test(
     "a plan holder's My systems: cards, badges, sidebar and examples",

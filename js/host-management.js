@@ -1,3 +1,4 @@
+import { clearSystemPages, showSystemPageFor } from "./system-pages.js";
 import { hostText, hostLanguage } from "./host-locale.js";
 import { createManagerActivity } from "./manager-activity.js";
 import { renderPendingMembershipInvitations } from "./host-membership-invitations.js";
@@ -218,7 +219,10 @@ function renderSidebarSystems(plan) {
   if (!holder) return;
   holder.hidden = !plan;
   const list = document.getElementById("host-my-systems-list");
-  if (list && !plan) list.replaceChildren();
+  if (list && !plan) {
+    clearSystemPages(list);
+    holder.querySelector(".system-pages")?.remove();
+  }
 }
 
 export function loadHostManagement(user, identity, preferredId) {
@@ -389,6 +393,7 @@ async function loadWorkspace(user, identity, preferredId) {
     // A system card to focus once its view has (re)loaded.
     let pendingFocus;
     const focusIn = (panel, systemId) => {
+      showSystemPageFor(panel, systemId);
       const target =
         (systemId &&
           panel.querySelector(

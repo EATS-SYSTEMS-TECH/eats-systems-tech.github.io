@@ -1,4 +1,5 @@
-import { hostText } from "./host-locale.js";
+import { mountSystemPages } from "./system-pages.js";
+import { hostLanguage, hostText } from "./host-locale.js";
 import { node } from "./host-ui.js";
 import { readHostPages } from "./host-pages.js";
 import { portalRequest } from "./api/index.js";
@@ -110,58 +111,60 @@ export async function renderOrganizationSystems(panel, context) {
           : hostText("To rename a system, rename it in the WIFIGATE app."),
         context.retry,
       ),
-      systemGrid(
-        systems.map((system) =>
-          systemCard(system, {
-            badges: [
-              sourceBadge(system, context.identity),
-              badge(
-                hostText(
-                  system.calendarEnabled
-                    ? "Shown in organization calendar"
-                    : "Hidden from organization calendar",
-                ),
-                "calendar",
-              ),
-            ],
-            actions: [
-              ...(booker
-                ? [
-                    action(
-                      "Create guest link",
-                      (button) => context.createLink(system, button, systems),
-                      { name: "guest-link", blocked },
-                    ),
-                  ]
-                : []),
-              ...(manager
-                ? [
-                    action(
-                      "Calendar visibility",
-                      (button) => changeCalendar(system, button, shared),
-                      { variant: "secondary", name: "calendar", blocked },
-                    ),
-                    ...(isRollerShutter(system)
-                      ? []
-                      : [
-                          action(
-                            "Change icon",
-                            (button) => changeIcon(system, button, shared),
-                            { variant: "secondary", name: "icon", blocked },
-                          ),
-                        ]),
-                    action(
-                      "Remove",
-                      (button) => remove(system, button, shared),
-                      { variant: "danger", name: "remove" },
-                    ),
-                  ]
-                : []),
-            ],
-          }),
-        ),
-      ),
     );
+    const grid = systemGrid([]);
+    const { controls } = mountSystemPages(grid, systems, (system) =>
+      systemCard(system, {
+        badges: [
+          sourceBadge(system, context.identity),
+          badge(
+            hostText(
+              system.calendarEnabled
+                ? "Shown in organization calendar"
+                : "Hidden from organization calendar",
+            ),
+            "calendar",
+          ),
+        ],
+        actions: [
+          ...(booker
+            ? [
+                action(
+                  "Create guest link",
+                  (button) => context.createLink(system, button, systems),
+                  { name: "guest-link", blocked },
+                ),
+              ]
+            : []),
+          ...(manager
+            ? [
+                action(
+                  "Calendar visibility",
+                  (button) => changeCalendar(system, button, shared),
+                  { variant: "secondary", name: "calendar", blocked },
+                ),
+                ...(isRollerShutter(system)
+                  ? []
+                  : [
+                      action(
+                        "Change icon",
+                        (button) => changeIcon(system, button, shared),
+                        { variant: "secondary", name: "icon", blocked },
+                      ),
+                    ]),
+                action(
+                  "Remove",
+                  (button) => remove(system, button, shared),
+                  { variant: "danger", name: "remove" },
+                ),
+              ]
+            : []),
+        ],
+      }),
+      hostLanguage,
+    );
+    section.append(grid);
+    if (!controls.hidden) section.append(controls);
   }
 }
 

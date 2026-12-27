@@ -1,3 +1,5 @@
+import { mountSystemPages, showSystemPageFor } from "./system-pages.js";
+import { createPageReader } from "./workspace-pages.js";
 import { workspaceText } from "./workspace-copy.js";
 import { payRequest } from "./api/index.js";
 import qrcode from "./vendor/qrcode-generator.js";
@@ -311,7 +313,12 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     disclosure.classList.add("manager-organization-disclosure");
     content.append(disclosure);
   }
-  function renderList() {
+  function renderList(firstNewId) {
+    // A continuation must keep the text typed while the request was in flight.
+    const queries = new Map();
+    if (firstNewId) for (const field of content.querySelectorAll('input[type="search"]')) {
+      queries.set(field.closest("[data-row]")?.dataset.row ?? "", field.value);
+    }
     content.setAttribute("aria-busy", "false");
     content.replaceChildren();
     renderNavigation();
@@ -334,15 +341,40 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     // My systems uses the same organization rows as Manager and Host.
     const rows = el("div", undefined, "pay-system-rows");
     const emptySearch = el("p", t("לא נמצאו מערכות לחיפוש הזה.", "No systems match this search."), "pay-empty-search"); emptySearch.hidden = true;
-    const paint = () => {
-      grid.replaceChildren();
-      const query = search.value.trim().toLocaleLowerCase(language);
-      const found = items.filter(system => `${system.name || ""} ${system.targetId || ""} ${system.config?.displayName || ""}`.toLocaleLowerCase(language).includes(query));
-      if (organizationId) for (const system of found) grid.append(card(system));
-      else rows.replaceChildren(...(items.length ? createMySystemsRows({ systems: items, organizations: profile?.organizations ?? [], organizationOf: system => system.organization?.id ?? null, renderCard: system => card(system, false), onOpenOrganization: org => void navigateTo(org.id), searchText: system => `${system.name || ""} ${system.targetId || ""} ${system.config?.displayName || ""}`, language }) : []));
-      emptySearch.hidden = !organizationId || found.length !== 0 || items.length === 0;
-    };
-    search.addEventListener("input", paint); paint(); content.append(organizationId ? grid : rows, emptySearch);
+    const searchText = (system) => `${system.name || ""} ${system.targetId || ""} ${system.config?.displayName || ""}`;
+    if (organizationId) {
+      const pages = mountSystemPages(grid, items, card, language, (n) => {
+        emptySearch.hidden = n !== 0 || items.length === 0;
+      });
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLocaleLowerCase(language);
+        pages.filter(query ? (system) => searchText(system).toLocaleLowerCase(language).includes(query) : null);
+      });
+      content.append(grid, emptySearch);
+      if (!pages.controls.hidden) content.append(pages.controls);
+    } else if (items.length) {
+      const groups = createMySystemsRows({
+        systems: items,
+        organizations: profile?.organizations ?? [],
+        organizationOf: (system) => system.organization?.id ?? null,
+        renderCard: card,
+        onOpenOrganization: (org) => void navigateTo(org.id),
+        searchText,
+        language,
+      });
+      for (const group of groups) rows.append(group);
+      content.append(rows);
+    }
+    if (firstNewId) {
+      for (const field of content.querySelectorAll('input[type="search"]')) {
+        const query = queries.get(field.closest("[data-row]")?.dataset.row ?? "");
+        if (query) {
+          field.value = query;
+          field.dispatchEvent(new Event("input"));
+        }
+      }
+      showSystemPageFor(content, firstNewId);
+    }
     if (!items.length) {
       const empty = el("section", undefined, "manager-empty manager-empty-systems pay-empty");
       empty.append(icon("systems"), el("h3", organizationId ? t("עדיין אין מערכות בארגון הזה", "No systems in this organization yet") : t("המערכת הראשונה שלכם מתחילה כאן", "Your first system starts here")), el("p", organizationId ? t("בעל מערכת יכול לשייך אותה לארגון מתוך סביבת הניהול האישית שלו, אם הוא מנהל בארגון.", "A system owner who administers this organization can assign a system from their personal workspace.") : t("מערכות שקושרו לחשבון שלכם יוצגו כאן. חברו מערכת דרך האפליקציה.", "Systems linked to your account will appear here. Connect a system in the app.")));
@@ -355,9 +387,10 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
         try {
           const result = await request(`${BASE}/systems?limit=50&cursor=${encodeURIComponent(nextCursor)}${organizationId ? `&organizationId=${encodeURIComponent(organizationId)}` : ""}`);
           if (closed || guard !== generation) return;
-          if (!Array.isArray(result.items)) throw new Error("invalid-response");
-          const ids = new Set(items.map(system => system.id));
-          items.push(...result.items.filter(system => !ids.has(system.id))); nextCursor = result.nextCursor || null; renderList();
+          const offset = items.length;
+          appendPage(result);
+          if (items.length !== offset) renderList(items[offset].id);
+          else if (!nextCursor) more.remove();
           announce(t("מערכות נוספות נטענו.", "More systems loaded."));
         } catch (error) { if (!closed && guard === generation) announce(errorText(error), "error"); }
         finally { if (!closed && guard === generation) { busy = false; more.disabled = false; more.removeAttribute("aria-busy"); } }
@@ -365,9 +398,15 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       content.append(more);
     }
   }
+  let appendSystems;
+  function appendPage(result) {
+    if (result?.paymentsEnabled !== false) throw new Error("invalid-response");
+    nextCursor = appendSystems(result, items);
+  }
   async function load(successMessage = "") {
     closeView(); const guard = generation;
     items = []; nextCursor = null;
+    appendSystems = createPageReader({ key: (system) => system.id, invalid: "invalid-response" });
     loading();
     try {
       const me = await request(`${BASE}/me`);
@@ -384,8 +423,7 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
       if (listView === "organizations") { renderList(); announce(successMessage); return; }
       const systems = await request(`${BASE}/systems?limit=50${organizationId ? `&organizationId=${encodeURIComponent(organizationId)}` : ""}`);
       if (closed || guard !== generation) return;
-      if (systems.paymentsEnabled !== false || !Array.isArray(systems.items)) throw new Error("invalid-response");
-      items = systems.items; nextCursor = systems.nextCursor || null;
+      appendPage(systems);
       renderList(); announce(successMessage);
     } catch (error) {
       if (!closed && guard === generation) {

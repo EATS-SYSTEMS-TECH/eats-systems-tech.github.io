@@ -128,3 +128,56 @@ test("the No organization row is shown with no unassigned systems", async t => {
     await page.close();
   }
 });
+
+test("Manager searches all 10,037 active systems without mounting all cards", async t => {
+  const { origin, browser } = await startSite(t);
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route(origin + "/inventory-fixture", route => route.fulfill({
+    contentType: "text/html",
+    body: `<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/css/platform.css"><link rel="stylesheet" href="/css/manager-dashboard.css"><body class="platform-page" data-product="manager"><main class="platform-shell"><section class="portal-panel"><div id="root"></div></section></main></body></html>`,
+  }));
+  await page.goto(origin + "/inventory-fixture");
+  const calls = await page.evaluate(async () => {
+    const { createManagerDashboard } = await import("/js/manager-dashboard.js");
+    const { managerExampleSystems } = await import("/js/manager-example-data.js");
+    const base = managerExampleSystems[0];
+    let requests = 0;
+    const dashboard = createManagerDashboard({
+      root: document.querySelector("#root"), user: { uid: "large-fixture" }, language: "he",
+      api: async path => {
+        if (path === "/me") return { role: "user", roles: ["user"], account: { id: "acct" }, organizations: [] };
+        if (!path.startsWith("/systems?")) return { items: [], nextCursor: null };
+        const params = new URL(path, location.origin).searchParams;
+        if (params.get("limit") !== "100") throw new Error("Unexpected limit");
+        const cursor = params.get("cursor");
+        if (cursor && cursor !== `next +/&${requests}`) throw new Error("Cursor changed");
+        const start = requests++ * 100;
+        const items = Array.from({ length: Math.min(100, 10037 - start) }, (_, offset) => ({
+          ...base, id: `gate-${start + offset}`, name: `Gate ${start + offset}`, orgId: null, status: "active", version: 1,
+        }));
+        return { items, nextCursor: start + items.length === 10037 ? null : `next +/&${requests}` };
+      },
+    });
+    await dashboard.ready;
+    return requests;
+  });
+  assert.equal(calls, 101);
+  const row = page.locator('.manager-systems-row[data-row="none"]');
+  assert.equal(await row.locator(".manager-system").count(), 100);
+  assert.equal(await row.locator(".system-pages bdi").innerText(), "1–100 / 10037");
+  await row.locator(".system-pages button").last().click();
+  assert.equal(await row.locator(".manager-system").first().getAttribute("data-system-id"), "gate-100");
+  await row.locator(".system-pages button").first().click();
+  const input = page.locator(".wm-search input");
+  await input.fill("Gate 10036");
+  assert.equal(await row.locator(".manager-system").count(), 1);
+  assert.equal(await row.locator(".manager-system").getAttribute("data-system-id"), "gate-10036");
+  assert.equal(await row.locator(".system-pages").isVisible(), false);
+  await input.fill("");
+  assert.equal(await row.locator(".manager-system").count(), 100);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+  assert.deepEqual(errors, []);
+});

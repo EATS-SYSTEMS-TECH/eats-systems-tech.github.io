@@ -1,3 +1,5 @@
+import { mountSystemPages, showSystemPageFor } from "./system-pages.js";
+import { createPageReader, readWorkspacePages } from "./workspace-pages.js";
 import { workspaceFormat, workspaceText } from "./workspace-copy.js";
 import { localeDirection, localeQuery } from "./site-locale.js";
 import {
@@ -908,7 +910,7 @@ export function createManagerDashboard({
     const epoch = generation;
     let next = null;
     const more = button(t("הצגת עוד", "Show more"), load);
-    const seen = new Set();
+    const append = createPageReader({ repeated: "LIST_LIMIT" });
     async function load() {
       const result = await loadPage(
         path +
@@ -917,15 +919,12 @@ export function createManagerDashboard({
           (next ? "&cursor=" + encodeURIComponent(next) : ""),
       );
       if (closed || epoch !== generation) return;
+      const items = [];
+      next = append(result, items);
       more.remove();
-      for (const row of result.items) container.append(render(row));
+      for (const row of items) container.append(render(row));
       onPage?.();
-      next = result.nextCursor;
-      if (next && seen.has(next)) throw new Error("LIST_LIMIT");
-      if (next) {
-        seen.add(next);
-        view.append(more);
-      }
+      if (next) view.append(more);
       if (!container.childElementCount && !next) {
         if (onEmpty) onEmpty();
         else say(t("אין רשומות להצגה.", "No records to display."));
@@ -1129,45 +1128,48 @@ export function createManagerDashboard({
     renderNav();
   }
   async function listAll(path) {
-    const rows = [];
-    const epoch = generation,
-      seen = new Set();
-    let next = null;
-    do {
-      if (closed || epoch !== generation) throw new Error("CANCELLED");
-      const r = await api(
+    const epoch = generation;
+    return readWorkspacePages(
+      (cursor) => api(
         path +
           (path.includes("?") ? "&" : "?") +
           "limit=100" +
-          (next ? "&cursor=" + encodeURIComponent(next) : ""),
-      ).catch((error) => {
-        if (closed || epoch !== generation) throw new Error("CANCELLED");
-        throw error;
-      });
-      if (closed || epoch !== generation) throw new Error("CANCELLED");
-      rows.push(...r.items);
-      next = r.nextCursor;
-      if (next && seen.has(next)) throw new Error("LIST_LIMIT");
-      if (next) seen.add(next);
-      if (rows.length > 10000) throw new Error("LIST_LIMIT");
-    } while (next);
-    return rows;
+          (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""),
+      ),
+      () => !closed && epoch === generation,
+      {
+        key: path.endsWith("/systems") ? (system) => system.id : undefined,
+        repeated: "LIST_LIMIT",
+        cancelled: "CANCELLED",
+      },
+    );
   }
   // My systems: the systems of my own account, and those of other owners'
   // organizations where I manage systems. The server lists each on its own.
   async function listMySystems() {
     const rows = profile.account ? await listAll("/systems") : [];
     const waiting = sharedOrganizations();
+    const shared = [];
+    let index = 0;
     await Promise.all(Array.from({ length: Math.min(3, waiting.length) }, async () => {
-      while (waiting.length) {
+      while (index < waiting.length) {
+        const i = index++;
         try {
-          rows.push(...await listAll(`/organizations/${encodeURIComponent(waiting.shift().id)}/systems`));
+          shared[i] = await listAll(`/organizations/${encodeURIComponent(waiting[i].id)}/systems`);
         } catch (error) {
           // My role there ended since the profile was read.
           if (![403, 404].includes(error.status)) throw error;
+          shared[i] = [];
         }
       }
     }));
+    // Network completion order must not change the displayed system order.
+    const known = new Set(rows.map((row) => row.id));
+    for (const group of shared) for (const row of group) {
+      if (known.has(row.id)) continue;
+      known.add(row.id);
+      rows.push(row);
+    }
     return rows;
   }
   async function showSystems(orgId, operatorAccount = null, sectionName = "systems") {
@@ -1254,19 +1256,18 @@ export function createManagerDashboard({
     if (!scope && !operatorAccount) {
       // My systems in rows: one per organization of mine (an organization
       // without systems yet too), then the systems linked to no organization.
-      view.append(...mySystemsRows(systems));
+      for (const row of mySystemsRows(systems)) view.append(row);
     } else {
       const grid = node("div", undefined, "manager-grid");
-      for (const s of systems)
-        grid.append(
-          createManagerSystemCard({
-            system: s,
-            language,
-            actions: systemActions(s, operatorAccount),
-          }),
-        );
-      if (scope) grid.dataset.organizationSection = "systems";
+      const { controls } = mountSystemPages(grid, systems, (system) => createManagerSystemCard({
+        system, language, actions: systemActions(system, operatorAccount),
+      }), language);
+      if (scope) {
+        grid.dataset.organizationSection = "systems";
+        controls.dataset.organizationSection = "systems";
+      }
       view.append(grid);
+      if (!controls.hidden) view.append(controls);
     }
     if (scope && !operatorAccount) selectOrganizationSection(organizationSection);
     if (!scope && !operatorAccount) {
@@ -1603,10 +1604,11 @@ export function createManagerDashboard({
       if (closed || epoch !== generation) throw new Error("CANCELLED");
       systems = rows.filter((s) => s.status === "active");
       const old = view.querySelectorAll(":scope > :is(.manager-systems-hint,.manager-systems-row)");
-      old[0].before(...mySystemsRows(systems));
+      for (const row of mySystemsRows(systems)) old[0].before(row);
       main.insertBefore(status, retry);
       for (const row of old) row.remove();
       systemsView.refreshRows();
+      showSystemPageFor(view, system.id);
       const moved = view.querySelector(`[data-system-id="${CSS.escape(system.id)}"]`);
       // A system that returned to its owner is told about in the row it left.
       const told = moved?.closest(".manager-systems-row") ?? view.querySelector(`[data-row="org-${CSS.escape(system.orgId ?? "")}"]`);
@@ -1667,6 +1669,7 @@ export function createManagerDashboard({
       say(t("השיוך נשמר בסימולציה בלבד.", "Assignment saved in the simulation only."));
       return;
     }
+    showSystemPageFor(view, system.id);
     const card = view.querySelector(`[data-system-id="${CSS.escape(system.id)}"]`);
     if (card) await moveInMySystems(system, target, card);
     else await moveSystem(system, target, () => showSystems(scope));

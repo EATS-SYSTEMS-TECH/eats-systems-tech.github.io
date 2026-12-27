@@ -1,3 +1,4 @@
+import { readWorkspacePages } from "./workspace-pages.js";
 import { hostText } from "./host-locale.js";
 import { portalRequest } from "./api/index.js";
 import { field, node, infoTip, labelTip, hostDateTime } from "./host-ui.js";
@@ -190,18 +191,22 @@ export async function renderHostIntegrations({
     return form;
   }
   async function loadRooms(name) {
-    const items = [];
-    let cursor;
-    for (let page = 0; page < 10; page++) {
-      const result = await portalRequest(
-        user,
-        `${root}/providers/${encodeURIComponent(name)}/mappings?${new URLSearchParams({ limit: "50", ...(cursor ? { cursor } : {}) })}`,
+    const active = () => current() && provider.value.trim() === name;
+    let items;
+    try {
+      items = await readWorkspacePages(
+        (cursor) => portalRequest(
+          user,
+          `${root}/providers/${encodeURIComponent(name)}/mappings?${new URLSearchParams({ limit: "50", ...(cursor ? { cursor } : {}) })}`,
+        ),
+        active,
+        { key: (mapping) => mapping.providerRoomId },
       );
-      if (!current() || provider.value.trim() !== name) return;
-      items.push(...(Array.isArray(result?.items) ? result.items : []));
-      cursor = result?.nextCursor;
-      if (!cursor) break;
+    } catch (error) {
+      if (!active()) return;
+      throw error;
     }
+    if (!active()) return;
     const list = node("ul", undefined, { class: "connect-room-list" });
     for (const mapping of items) {
       if (typeof mapping?.providerRoomId !== "string") continue;
