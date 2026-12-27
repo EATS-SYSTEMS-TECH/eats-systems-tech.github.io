@@ -14,9 +14,10 @@ test("Scenario preserves pricing, progressive brackets, minimums, request cost a
   assert.deepEqual([base.managerUsd, base.hostUsd, base.payIls, base.requests], [1900, 263, 500, 86400000]);
   assert.deepEqual([base.revenue, base.fees, base.redis, base.shared, base.ceiling, base.managerRemaining, base.remaining]
     .map(n => n.toFixed(2)), ["2305.86", "99.36", "35.28", "25.89", "691.76", "435.36", "531.23"]);
-  assert.equal(base.profit, null);
-  assert.equal(base.grossMargin, null);
-  assert.equal(run({ extra: 0 }).profit, base.revenue - base.modeledCost);
+  assert.equal(base.salesUsd, 0);
+  assert.equal(base.profit.toFixed(2), "2145.33");
+  assert.equal(base.grossMargin.toFixed(2), "93.04");
+  assert.equal(run({ extra: 0 }).profit, base.profit);
   assert.equal(run({ extra: 100 }).profit.toFixed(2), "2045.33");
   assert.equal(run({ extra: 9999 }).grossMargin < 0, true);
   assert.deepEqual([0, 1, 14, 15, 49, 50, 500].map(host => run({ host }).hostUsd), [6, 6, 84, 89, 259, 263, 2063]);
@@ -36,6 +37,25 @@ test("Scenario preserves pricing, progressive brackets, minimums, request cost a
     assert.equal(run(invalid), null);
   }
 });
+
+test("Hardware and service contributions cover each direct and shared expense exactly once", () => {
+  const run = changes => forecast({ ...forecastDefaults, ...changes });
+  const costs = { sales: 2, price: 149, unitCost: 50.25, managerCost: 33, payCost: 11, hostCost: 7, extra: 19 };
+  const result = run(costs);
+  assert.deepEqual([result.salesUsd, result.revenue, result.totalCost, result.profit, result.grossMargin]
+    .map(n => n.toFixed(2)), ["298.00", "2603.86", "331.03", "2272.83", "87.29"]);
+  const { sales, manager, pay, host } = result.contributions;
+  assert.deepEqual([sales, manager, pay, host].map(n => n.toFixed(2)), ["197.50", "1732.36", "131.86", "256.00"]);
+  assert.ok(Math.abs(sales + manager + pay + host - result.shared - costs.extra - result.profit) < 1e-9);
+  assert.equal(run({ ...costs, fx: 4 }).contributions.pay, 114);
+  assert.equal(run({ sales: 1, unitCost: 0 }).contributions.sales, 149);
+  assert.equal(run({ sales: 3, price: 50, unitCost: 75 }).contributions.sales, -75);
+  for (const invalid of [{ sales: 1, unitCost: null }, { sales: 1.5 }, { unitCost: -1 }, { price: -1 },
+    { managerCost: -1 }, { payCost: Infinity }, { hostCost: NaN }]) {
+    assert.equal(run({ ...costs, ...invalid }), null);
+  }
+});
+
 const row = (product, metrics = {}) => ({
   product, requests: null, serverErrors: null, peakHourlyRequests: null, costUsd: null, costBasis: "unavailable",
   revenueUsd: null, projectedMonthlyRevenueUsd: null, grossProfitUsd: null, grossMarginPct: null, ...metrics,
@@ -77,6 +97,32 @@ async function setup(t, options = {}) {
   };
 }
 
+async function checkColumns(page, direction) {
+  await page.setViewportSize({ width: 1366, height: 850 });
+  const products = page.locator(".forecast-product[data-stream]");
+  assert.deepEqual(await products.evaluateAll(nodes => nodes.map(node => node.dataset.stream)),
+    ["sales", "manager", "pay", "host"]);
+  const images = products.locator(".forecast-art img");
+  assert.equal(await images.count(), 4);
+  await images.evaluateAll(nodes => Promise.all(nodes.map(image => image.decode())));
+  const columns = await images.evaluateAll(nodes => nodes.map(image => {
+    const { x, y, width, height } = image.getBoundingClientRect();
+    return { x, y, width, height, local: new URL(image.currentSrc).origin === location.origin };
+  }));
+  for (const [i, column] of columns.entries()) {
+    assert.ok(column.local && column.width > 0 && column.height > 0);
+    assert.ok(Math.abs(columns[0].y - column.y) < column.height, "Four artwork panels share one desktop row");
+    if (i) {
+      const delta = column.x - columns[i - 1].x;
+      assert.ok(direction === "rtl" ? delta < 0 : delta > 0, "Column order follows " + direction);
+    }
+  }
+  for (const width of [1366, 1024, 820, 390, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), direction + " " + width);
+  }
+}
+
 test("Cloud links return only founders to the scoped workspace after sign-in", () => {
   assert.equal(loginDestination(founder, base, "he"), base);
   assert.equal(loginDestination({ ...founder, platformRole: null, products: {} }, base), "/dashboard/");
@@ -92,6 +138,10 @@ test("A verified founder can open the Hebrew tile and inspect financials and loa
   assert.equal(await tile.evaluate(node => node.closest(".founder-topic").dataset.topic), "management");
   assert.equal(requests.length, 0);
   await tile.click();
+  await page.locator(".cloud-forecast").waitFor();
+  assert.equal(await page.getByRole("button", { name: "מחשבון רווחיות צפויה" }).getAttribute("aria-pressed"), "true");
+  assert.equal(requests.length, 0);
+  await page.getByRole("button", { name: "דוח חודשי" }).click();
   await node("manager").waitFor();
   assert.equal(await page.locator(".founder-nav [aria-current]").textContent(), "ענן ורווחיות");
   assert.equal(await page.locator("#platform-title").innerText(), "ענן ורווחיות");
@@ -126,6 +176,7 @@ test("A verified founder can open the Hebrew tile and inspect financials and loa
 test("Selecting a UTC month, empty reports, failed refresh and unavailable service clear all prior values", async t => {
   const { open, page, requests, respond, node, errors } = await setup(t);
   await open();
+  await page.getByRole("button", { name: "Monthly report" }).click();
   await node("manager").waitFor();
   const current = requests[0].month;
   assert.equal(await page.locator("#platform-title").innerText(), "Cloud & Profitability");
@@ -173,22 +224,29 @@ test("An old API hides links and a direct URL cannot fetch without MFA, role and
 test("A founder compares client-only monthly and annual prices and resets inputs without changing the report", async t => {
   const { page, open, node, requests, errors, state } = await setup(t);
   await open();
-  await node("manager").waitFor();
+  await page.locator(".cloud-forecast").waitFor();
   const price = key => page.locator('[data-forecast="' + key + '"]').innerText();
   const input = name => page.locator('.cloud-forecast input[name="' + name + '"]');
   const show = page.getByRole("button", { name: "Profitability calculator" });
-  await show.click();
+  const report = page.getByRole("button", { name: "Monthly report" });
+  const plan = page.locator('.cloud-forecast select[name="plan"]');
+  assert.equal(await show.getAttribute("aria-pressed"), "true");
+  assert.equal(await report.getAttribute("aria-pressed"), "false");
+  assert.equal(requests.length, 0);
+  await checkColumns(page, "ltr");
+  await page.setViewportSize({ width: 1366, height: 850 });
   assert.equal(await price("manager"), "$1,900.00");
   assert.equal(await price("total"), "$2,305.86");
   assert.equal(await price("total-left"), "$531.23");
-  assert.match(await page.locator(".forecast-summary").innerText(), /remaining costs/);
+  assert.equal(await price("profit"), "$2,145.33");
   await input("extra").fill("100");
-  assert.match(await page.locator(".forecast-summary").innerText(), /\$2,045\.33 · 88\.7%/);
-  await page.getByRole("radio", { name: "Monthly scenario" }).check();
+  assert.equal(await price("profit"), "$2,045.33");
+  assert.match(await price("gross-margin"), /88\.7(?:0)?%/);
+  await plan.selectOption("monthly");
   assert.equal(await price("manager"), "$2,490.00");
   await input("monthly").fill("3.00");
   assert.equal(await price("manager"), "$3,000.00");
-  await page.getByRole("radio", { name: "Annual prepayment scenario" }).check();
+  await plan.selectOption("annual");
   assert.equal(await price("prepaid"), "$24,000.00");
   assert.equal(await price("manager"), "$2,000.00");
   await input("annual").fill("18");
@@ -196,21 +254,60 @@ test("A founder compares client-only monthly and annual prices and resets inputs
   assert.equal(await price("total"), "$1,905.86");
   assert.match(await page.locator(".forecast-comparison").innerText(), /-\$400\.00/);
   await input("fx").fill("0");
-  assert.equal(await page.locator(".forecast-numbers").isVisible(), false);
+  assert.equal(await price("profit"), "—");
   assert.equal(await input("fx").getAttribute("aria-invalid"), "true");
   await input("fx").fill("4");
-  await page.getByRole("button", { name: "Monthly report" }).click();
+  assert.equal(requests.length, 0);
+  await report.click();
   assert.match(await node("manager").innerText(), /\$65\.00/);
   await show.click();
   assert.equal(await price("total"), "$1,888.00");
+  assert.equal(await plan.inputValue(), "annual");
+  await report.click();
+  await node("manager").waitFor();
+  await show.click();
   await page.getByRole("button", { name: "Reset scenario" }).click();
   assert.equal(await input("extra").inputValue(), "");
+  assert.equal(await plan.inputValue(), "current");
   assert.equal(await price("manager"), "$1,900.00");
   assert.equal(await page.locator(".forecast-prepaid").isVisible(), false);
   assert.equal(requests.length, 1);
   Object.assign(state, { platformRole: null, admin: false });
   await page.evaluate(() => window.fixtureChangeUser("other-member"));
   await page.locator(".cloud-forecast").waitFor({ state: "detached" });
+  assert.deepEqual(errors, []);
+});
+
+test("All four streams adjust the local forecast and incomplete hardware costs clear totals", async t => {
+  const { page, open, requests, errors } = await setup(t);
+  await open();
+  const price = key => page.locator('[data-forecast="' + key + '"]').innerText();
+  const input = name => page.locator('.cloud-forecast input[name="' + name + '"]');
+  await input("sales").fill("2");
+  assert.equal(await input("unitCost").getAttribute("aria-invalid"), "true");
+  for (const key of ["profit", "total-cost", "total", "gross-margin"]) assert.equal(await price(key), "—");
+  await input("unitCost").fill("0");
+  assert.equal(await price("sales-profit"), "$298.00");
+  for (const [name, value] of Object.entries({ unitCost: "50.25", managerCost: "33", payCost: "11", hostCost: "7", extra: "19" })) {
+    await input(name).fill(value);
+  }
+  for (const [key, amount] of Object.entries({
+    sales: "$298.00", "sales-profit": "$197.50", "manager-profit": "$1,732.36", "pay-profit": "$131.86",
+    "host-profit": "$256.00", total: "$2,603.86", "total-cost": "$331.03", profit: "$2,272.83",
+  })) assert.equal(await price(key), amount, key);
+  await input("extra").fill("2949");
+  assert.equal(await price("profit"), "-$657.17");
+  await input("extra").fill("");
+  assert.equal(await price("profit"), "$2,291.83");
+  await input("unitCost").fill("");
+  assert.equal(await price("profit"), "—");
+  await page.getByRole("button", { name: "Reset scenario" }).click();
+  for (const name of ["managerCost", "payCost", "hostCost", "unitCost", "extra"]) {
+    assert.equal(await input(name).inputValue(), "");
+  }
+  assert.equal(await input("sales").inputValue(), "0");
+  assert.equal(await price("profit"), "$2,145.33");
+  assert.equal(requests.length, 0);
   assert.deepEqual(errors, []);
 });
 
@@ -224,6 +321,7 @@ test("Provisional ILS costs are separate from USD estimates, revenue and gross p
     ],
   } }));
   await open(base, "he");
+  await page.getByRole("button", { name: "דוח חודשי" }).click();
   await node("manager").waitFor();
   assert.match(await page.locator(".cloud-billing").innerText(), /₪3\.555 ILS/);
   assert.match(await node("manager").innerText(), /\$0\.0013/);
@@ -257,6 +355,6 @@ test("Provisional ILS costs are separate from USD estimates, revenue and gross p
   await page.locator(".forecast-method summary").click();
   assert.equal(await page.locator(".cloud-forecast").evaluate(el => getComputedStyle(el).direction), "rtl");
   assert.equal(await page.locator('[data-forecast="total"]').innerText(), "$2,305.86");
-  await fits();
+  await checkColumns(page, "rtl");
   assert.deepEqual(errors, []);
 });

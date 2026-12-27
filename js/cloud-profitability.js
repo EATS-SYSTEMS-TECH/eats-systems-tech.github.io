@@ -86,15 +86,20 @@ export function createCloudProfitability({ root, user, language }) {
   const history = node("div", "cloud-history");
   history.append(toolbar, status, report);
   const calculator = createCloudForecast(language);
-  views.append(actuals, forecast);
-  root.replaceChildren(views, history, calculator);
+  let requested = false;
+  views.append(forecast, actuals);
+  root.replaceChildren(views, calculator, history);
   function selectView(showCalculator) {
     history.hidden = showCalculator;
     calculator.hidden = !showCalculator;
     actuals.setAttribute("aria-pressed", String(!showCalculator));
     forecast.setAttribute("aria-pressed", String(showCalculator));
+    if (!showCalculator && !requested) {
+      requested = true;
+      void load();
+    }
   }
-  selectView(false);
+  selectView(true);
 
   const missing = t("אין נתון", "Unavailable");
   let mode = "financials", snapshot, pending;
@@ -248,7 +253,6 @@ export function createCloudProfitability({ root, user, language }) {
     }
   }
 
-  void load();
   return {
     close() {
       pending?.abort();

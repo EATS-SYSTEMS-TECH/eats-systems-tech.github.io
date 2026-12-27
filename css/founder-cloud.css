@@ -91,79 +91,239 @@
 }
 
 /* The scenario is independent of the monthly financial report. */
+body.platform-management-page[data-platform-view="cloud-profitability"] .platform-heading {
+  min-height: 122px;
+  padding-block: 12px;
+}
+.cloud-admin .cloud-views {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 2px 6px var(--shade);
+}
+.cloud-admin .cloud-views button {
+  padding: 7px 18px;
+  min-height: 40px;
+  border-color: transparent;
+  border-radius: 11px;
+}
 .cloud-forecast {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--section-space); align-items: start; font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
 }
-.forecast-intro, .forecast-method { grid-column: 1 / -1; min-width: 0; }
-.forecast-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.forecast-intro div { flex: 1 1 30rem; }
-.cloud-forecast :is(h2,h3,p,dl,dd,label) { margin: 0; }
-.cloud-forecast h2 { font-size: 21px; }
-.cloud-forecast h3 { font-size: 17px; }
-.cloud-forecast p { color: var(--sub); line-height: 1.6; }
-.cloud-forecast .cloud-negative { color: var(--hot); }
-.cloud-forecast .founder-panel { padding: clamp(14px, 2vw, 23px); }
-.forecast-fields, .forecast-limits {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+.cloud-forecast :is(h3, p, dl, dt, dd, label) { margin: 0; }
+.cloud-forecast h3 { font-size: 18px; font-weight: 750; line-height: 1.25; color: var(--ink); }
+.cloud-forecast p { font-size: 14px; color: var(--sub); line-height: 1.5; }
+.cloud-forecast .forecast-summary {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding: 18px 0;
+  border-radius: var(--r);
+  color: white;
+  background: linear-gradient(112deg, #103979, #0d55d8 78%, #105cf6);
+  box-shadow: 0 4px 12px #154aa416;
 }
-.forecast-fields { margin-block: 16px; align-items: end; }
-.forecast-field { display: flex; flex-direction: column; gap: 6px; color: var(--sub); font-size: 13px; font-weight: 650; }
-.forecast-field bdi { color: var(--blue); font-size: 15px; }
-.cloud-forecast input { margin: 0; padding: 0; max-width: none; accent-color: var(--blue); }
-.forecast-field input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; }
-.forecast-field input[type=number] {
-  border: 1px solid var(--grid); border-radius: var(--row); padding: 8px 10px; font-size: 16px;
-  color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums; font-weight: 650;
+.cloud-forecast:dir(ltr) .forecast-summary { background: linear-gradient(248deg, #103979, #0d55d8 78%, #105cf6); }
+/* Keep the total in sight while adjusting the lower cards, below the dashboard bar. */
+.cloud-forecast :is(input,select,button,summary) { scroll-margin-block: 235px 100px; }
+@media (min-height: 690px) {
+  .cloud-forecast .forecast-summary { position: sticky; top: 76px; z-index: 3; }
 }
-.forecast-field input:disabled { background: var(--hover); color: var(--sub); border-color: var(--line); }
-.forecast-field input[aria-invalid=true] { border-color: var(--hot); background: var(--rose); }
-.forecast-plans { padding: 0; border: 0; margin: 0; min-width: 0; }
-.forecast-plans legend { padding: 0; font-weight: 750; font-size: 16px; margin-bottom: 10px; }
-.forecast-plan {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, 36%);
-  gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--rule); border-radius: var(--row);
+@media (max-width: 740px) and (min-height: 690px) {
+  .cloud-forecast .forecast-summary { top: 64px; }
 }
-.forecast-plan + .forecast-plan { margin-top: 8px; }
-.forecast-plan:has(input:checked) { background: var(--sky); border-color: var(--grid); }
-.forecast-plan label:first-child {
-  display: flex; gap: 9px; align-items: center; cursor: pointer; font-weight: 700; min-height: 44px;
+.forecast-summary div { min-width: 0; padding: 0 clamp(16px, 2.35vw, 33px); }
+.forecast-summary div + div { border-inline-start: 1px solid #ffffff42; }
+.forecast-summary dt { color: #eaf2ff; font-weight: 550; font-size: 14px; }
+.forecast-summary dd {
+  font-weight: 720;
+  font-size: clamp(21px, 2.05vw, 27px);
+  letter-spacing: -.028em;
+  line-height: 1.35;
 }
-.forecast-plan [type=radio] { width: 18px; height: 18px; flex: none; }
-.forecast-plan > span { font-size: 13px; font-weight: 700; }
-.forecast-numbers table { width: 100%; border-collapse: collapse; margin-block: 12px; }
-.forecast-numbers :is(th, td) { padding: 8px; text-align: end; border-bottom: 1px solid var(--rule); }
-.forecast-numbers thead th { color: var(--sub); font-size: 13px; font-weight: 600; }
-.forecast-numbers th:first-child { text-align: start; }
-.forecast-numbers tfoot { font-weight: 800; color: var(--blue); background: var(--sky); }
-.cloud-forecast .forecast-breakdown { margin-block: 12px; }
-.forecast-breakdown div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 4px; }
-.forecast-breakdown dt { color: var(--sub); }
-.forecast-breakdown dd { font-weight: 700; }
-.forecast-results p { font-size: 13px; }
-.forecast-baseline { font-weight: 700; }
-.forecast-limits { margin-block: 6px 17px; gap: 9px; }
-.forecast-limits div { background: var(--bg); padding: 11px; border-radius: var(--row); display: flex; flex-direction: column; justify-content: space-between; }
-.forecast-limits span { font-size: 13px; color: var(--sub); }
-.forecast-limits bdi { align-self: flex-start; margin-top: 3px; font-size: 18px; font-weight: 800; }
-.forecast-results > .forecast-field { margin-top: 16px; }
-.forecast-results > p { margin-top: 5px; }
-.forecast-summary { padding: 12px; background: var(--sky); color: var(--ink); font-weight: 700; border-radius: var(--row); margin-top: 14px; }
-.forecast-summary:has(bdi) { background: var(--mint); color: var(--green); }
-.forecast-summary.forecast-loss { color: var(--hot); background: var(--rose); }
-.forecast-method { padding-inline: 3px; }
-.forecast-method summary { cursor: pointer; color: var(--blue); font-weight: 700; padding-block: 12px; }
-.forecast-method p + p { margin-top: 6px; }
-@media(max-width: 940px) {
-  .cloud-forecast { grid-template-columns: minmax(0, 1fr); }
+.forecast-summary .forecast-primary dd { font-size: clamp(26px, 2.55vw, 35px); font-weight: 800; }
+.forecast-summary .is-loss { color: #ffe6d8; }
+.forecast-note { display: flex; gap: 8px 16px; align-items: center; justify-content: space-between; margin-block: -7px; }
+.forecast-note p { font-size: 13px; }
+.cloud-forecast .forecast-reset {
+  padding: 6px;
+  min-height: 36px;
+  flex: none;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  font-size: 13px;
 }
-@media(max-width: 460px) {
-  .forecast-fields { grid-template-columns: minmax(0, 1fr); gap: 11px; }
-  .forecast-plan { padding: 8px; }
-  .forecast-numbers :is(th,td) { padding-inline: 3px; font-size: 12px; }
-  .forecast-limits div { padding: 9px; }
+.forecast-reset::before { content: "↺" / ""; display: inline-block; font-size: 18px; margin-inline-end: 6px; vertical-align: -1px; }
+.cloud-forecast .forecast-error { color: var(--hot); background: var(--rose); border-radius: var(--row); padding: 10px 14px; font-weight: 650; }
+.forecast-streams, .forecast-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
 }
-@media(max-width: 360px) {
-  .forecast-plan, .forecast-limits { grid-template-columns: minmax(0, 1fr); }
-  .forecast-plan { gap: 0; }
+.forecast-product {
+  display: flex;
+  flex-direction: column;
+  --inset: clamp(13px, 1.35vw, 19px);
+  padding-block-end: var(--inset);
+}
+.forecast-product header {
+  text-align: center;
+  padding-block: 7px 13px;
+  margin-bottom: 14px;
+  border-radius: var(--r) var(--r) 0 0;
+  background: linear-gradient(#f1f7ff, var(--paper) 83%);
+  border-bottom: 1px solid var(--rule);
+}
+.forecast-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(86px, 7.5vw, 101px);
+  isolation: isolate;
+}
+.forecast-art::before {
+  content: "";
+  position: absolute;
+  inset: -7px 0 0;
+  z-index: -1;
+  opacity: .47;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: var(--r) var(--r) 0 0;
+  mask-image: linear-gradient(#0009, transparent);
+}
+.forecast-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+[data-stream="sales"] .forecast-art img { width: 90%; margin-inline: auto; }
+[data-stream="pay"] .forecast-art img {
+  height: 116%;
+  top: -8%;
+  background: url("/assets/img/dashboard/pay-background.svg?v=20261219blue1") center / auto 80% no-repeat;
+}
+.forecast-product h3 { margin: 3px var(--inset) 4px; font-size: 20px; letter-spacing: .01em; }
+.forecast-product header p { font-size: 13px; padding-inline: 8px; }
+.forecast-product header bdi { font-weight: 650; }
+.forecast-fields, .forecast-pricing { display: grid; gap: 13px; min-width: 0; }
+.forecast-fields { margin: 0 var(--inset) 18px; }
+.forecast-pricing p { font-size: 13px; }
+.forecast-pricing bdi { color: var(--ink); font-weight: 700; }
+.forecast-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.forecast-caption { color: var(--sub); font-size: 13px; font-weight: 650; line-height: 1.4; }
+.forecast-caption bdi { color: var(--blue); font-size: 15px; }
+.forecast-entry { position: relative; display: flex; align-items: center; min-width: 0; direction: ltr; }
+.forecast-unit { position: absolute; left: 13px; color: var(--sub); font-size: 15px; font-weight: 600; pointer-events: none; }
+.cloud-forecast .forecast-entry input,
+.cloud-forecast .forecast-field select,
+.forecast-rate {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid #c8d7ed;
+  border-radius: 10px;
+  accent-color: var(--blue);
+}
+.cloud-forecast .forecast-entry input { text-align: left; }
+.cloud-forecast .forecast-entry:has(.forecast-unit) input { padding-left: 31px; }
+.cloud-forecast .forecast-field select { font-size: 14px; padding-inline: 8px; }
+.cloud-forecast .forecast-entry input::placeholder { color: var(--sub); opacity: 1; font-weight: 500; }
+.cloud-forecast .forecast-entry input[name=unitCost]::placeholder { font-size: 13px; }
+.cloud-forecast .forecast-entry input:focus { border-color: var(--blue); }
+.cloud-forecast .forecast-entry input[aria-invalid=true] { border-color: var(--hot); background: var(--rose); }
+.cloud-forecast .forecast-entry input[type=range] { padding: 0; cursor: pointer; background: none; border: none; }
+.forecast-rate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  background-color: var(--bg);
+  border-color: var(--rule);
+  height: auto;
+  min-height: 44px;
+}
+.forecast-rate bdi { order: 0; }
+.forecast-rate:dir(rtl) bdi { order: 1; }
+.forecast-rate span { color: var(--sub); font-size: 12px; font-weight: 550; }
+.cloud-forecast .forecast-numbers {
+  margin: auto var(--inset) 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 6px;
+}
+.forecast-numbers > div, .forecast-breakdown > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+  align-items: baseline;
+}
+.forecast-numbers dt, .forecast-breakdown dt { color: var(--sub); font-size: 13px; }
+.forecast-numbers dd, .forecast-breakdown dd { color: var(--ink); font-weight: 700; }
+.forecast-numbers .forecast-contribution {
+  background: var(--sky);
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+}
+.forecast-contribution dt { font-weight: 650; color: #174899; }
+.forecast-contribution dd { color: #0c53cc; font-size: 18px; font-weight: 800; }
+.forecast-numbers .forecast-contribution:has(.is-loss), .cloud-forecast .forecast-gap.is-loss { background: var(--rose); }
+.forecast-contribution:has(.is-loss) :is(dt,dd), .cloud-forecast .forecast-gap.is-loss, .forecast-pricing .is-loss { color: var(--hot); }
+.cloud-forecast :is(.forecast-method,.forecast-settings) { padding: 18px 22px; }
+.cloud-forecast .forecast-shared { margin-top: 6px; }
+.forecast-shared bdi { color: var(--ink); font-weight: 750; }
+.forecast-settings-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 36px; align-items: end; margin-top: 18px; }
+.cloud-forecast .forecast-gap { margin-top: 12px; color: var(--green); padding: 8px 13px; background: var(--mint); border-radius: 10px; font-weight: 650; }
+.forecast-gap bdi { font-size: 16px; font-weight: 750; }
+.forecast-method summary { cursor: pointer; color: var(--blue); font-weight: 700; font-size: 15px; }
+.cloud-forecast .forecast-breakdown { display: grid; gap: 6px; padding: 14px 0; margin-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.forecast-method p + p { margin-top: 8px; }
+@media(max-width: 1000px) {
+  .forecast-streams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .forecast-settings-fields { column-gap: 18px; }
+}
+@media(max-width: 730px) {
+  .cloud-forecast .forecast-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 0; row-gap: 8px; }
+  .forecast-summary div:nth-child(odd) { border: 0; }
+  .forecast-summary dt { font-size: 13px; }
+  .forecast-summary dd, .forecast-summary .forecast-primary dd { font-size: clamp(18px, 5.3vw, 23px); }
+  .forecast-settings-fields { grid-template-columns: minmax(0, 1fr); }
+  .cloud-forecast :is(.forecast-method,.forecast-settings) { padding: 16px; }
+}
+@media(max-width: 560px) {
+  .cloud-admin .cloud-views { width: 100%; display: grid; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+  .cloud-admin .cloud-views button { padding: 7px 3px; font-size: 13px; }
+  .forecast-streams { grid-template-columns: minmax(0, 1fr); }
+  .forecast-note { gap: 6px; }
+  .forecast-note p { font-size: 12px; }
+  .forecast-product { --inset: 16px; }
+  .forecast-summary div { padding-inline: 13px; }
+  .forecast-product header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 44%;
+    grid-template-rows: 1fr 1fr;
+    align-items: end;
+    padding: 4px 0;
+    text-align: start;
+  }
+  .forecast-product header p { padding-inline: var(--inset) 0; align-self: start; }
+  .forecast-product h3 { text-align: start; margin-inline: var(--inset) 0; direction: inherit; }
+  .forecast-art { grid-area: 1 / 2 / 3 / 3; height: 78px; }
+  .forecast-fields { gap: 10px; }
 }

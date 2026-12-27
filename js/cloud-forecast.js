@@ -10,220 +10,272 @@ function make(tag, className, text) {
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const ils = new Intl.NumberFormat("en-US", { style: "currency", currency: "ILS" });
 const count = new Intl.NumberFormat("en-US");
-const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 1 });
+const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 
-// The scenario has no network, storage or dependency on the selected report month.
+function artwork(id) {
+  const art = make("div", "forecast-art");
+  const asset = { sales: "founder-orders.svg", manager: "manager.svg", pay: "pay-secure-card.webp", host: "host.svg" };
+  const img = make("img");
+  img.alt = "";
+  img.width = id === "sales" ? 440 : id === "pay" ? 640 : 276;
+  img.height = id === "pay" ? 480 : 150;
+  img.src = "/assets/img/dashboard/" + asset[id] + (id === "sales" || id === "pay" ? "" : "?v=20261219blue1");
+  art.append(img);
+  return art;
+}
+
+// The forecast stays local to a single workspace session and never imports report values.
 export function createCloudForecast(language) {
   const t = (he, en) => language === "he" ? he : en;
   const root = make("section", "cloud-forecast");
-  root.setAttribute("aria-labelledby", "cloud-forecast-title");
-  const title = make("h2", "", t("מחשבון רווחיות צפויה", "Profitability calculator"));
-  title.id = "cloud-forecast-title";
-  const header = make("header", "forecast-intro");
-  const intro = make("div");
-  intro.append(title, make("p", "", t(
-    "תרחיש מקומי ל־30 יום, לפני מס. חשבון פעיל אחד לכל מוצר, כולל מינימום חודשי וללא תוספות. השינויים כאן אינם משפיעים על מחירון הלקוחות.",
-    "Local 30-day scenario before tax. One active account per product, including minimums and excluding add-ons. Changes here do not affect customer pricing.",
-  )));
-  const reset = make("button", "", t("איפוס תרחיש", "Reset scenario"));
-  reset.type = "button";
-  header.append(intro, reset);
-
-  const controls = make("div", "forecast-controls founder-panel");
-  const results = make("section", "forecast-results founder-panel");
-  const error = make("p", "cloud-negative");
-  error.setAttribute("role", "alert");
-  error.hidden = true;
+  root.setAttribute("aria-label", t("מחשבון רווחיות צפויה", "Profitability calculator"));
   const inputs = {};
   const displays = {};
-  function field(name, caption, type = "number") {
+  const figures = {};
+  const optionalCosts = ["managerCost", "payCost", "hostCost", "extra"];
+
+  function value(key) {
+    const amount = make("bdi");
+    amount.dir = "ltr";
+    amount.dataset.forecast = key;
+    figures[key] = amount;
+    return amount;
+  }
+
+  function field(name, caption, unit = "", type = "number") {
     const label = make("label", "forecast-field");
-    const text = make("span", "", caption);
+    const text = make("span", "forecast-caption", caption);
     const input = make("input");
     const [min, max, step] = forecastBounds[name];
     Object.assign(input, { name, type, min, max, step, dir: "ltr", autocomplete: "off" });
+    const box = make("span", "forecast-entry");
     if (type === "range") {
       displays[name] = make("bdi");
       text.append(" ", displays[name]);
-    } else input.inputMode = step === 1 ? "numeric" : "decimal";
-    input.required = name !== "extra";
+      box.classList.add("forecast-range");
+    } else {
+      input.inputMode = step === 1 ? "numeric" : "decimal";
+      if (optionalCosts.includes(name)) input.placeholder = "0";
+      input.required = !optionalCosts.includes(name) && name !== "unitCost";
+    }
+    box.append(input);
+    if (unit) box.append(make("bdi", "forecast-unit", unit));
     input.addEventListener("input", update);
-    label.append(text, input);
+    label.append(text, box);
     inputs[name] = input;
     return label;
   }
 
-  const customer = make("div", "forecast-fields");
-  customer.append(
-    field("manager", t("מערכות לחיוב ב־Manager", "Billable Manager systems")),
-    field("host", t("בקרים ב־Host (עד 500)", "Host controllers (up to 500)")),
-    field("pay", t("כרטיסים ושהיות לחיוב ב־Pay", "Billable Pay tickets and stays")),
-    field("fx", t("שקלים לדולר בתרחיש", "Scenario exchange rate (ILS per USD)")),
-    field("margin", t("יעד רווח גולמי", "Gross margin target"), "range"),
-    field("dual", t("מערכות Manager עם שני בקרים", "Two-controller Manager systems"), "range"),
-  );
-  const planGroup = make("fieldset", "forecast-plans");
-  planGroup.append(make("legend", "", t("מחיר Manager למערכת", "Manager price per system")));
-  const options = [
-    ["current", t("מחירון נוכחי", "Current list price")],
-    ["monthly", t("תרחיש חודשי", "Monthly scenario")],
-    ["annual", t("תרחיש שנתי מראש", "Annual prepayment scenario")],
-  ];
-  const radios = {};
-  for (const [id, caption] of options) {
-    const line = make("div", "forecast-plan");
-    const select = make("label");
-    const radio = make("input");
-    Object.assign(radio, { name: "forecast-plan", value: id, type: "radio" });
-    radio.addEventListener("change", update);
-    radios[id] = radio;
-    select.append(radio, caption);
-    line.append(select);
-    if (id === "current") {
-      const price = make("span");
-      price.append(make("bdi", "", "$1.90"), t(" לחודש", " per month"));
-      line.append(price);
-    } else {
-      line.append(field(id, id === "annual" ? t("דולר לשנה", "USD per year") : t("דולר לחודש", "USD per month")));
-    }
-    planGroup.append(line);
-  }
-  controls.append(make("h3", "", t("היקף המכירות", "Sales volume")), customer, planGroup, error);
-  const table = make("table");
-  const row = table.createTHead().insertRow();
-  for (const heading of [t("מוצר", "Product"), t("הכנסה חודשית", "Monthly revenue"), t("תקרת עלות ישירה", "Direct cost ceiling")]) {
-    const th = make("th", "", heading);
-    th.scope = "col";
-    row.append(th);
-  }
-  const figures = {};
-  function value(name) {
-    const el = make("bdi");
-    el.dir = "ltr";
-    el.dataset.forecast = name;
-    figures[name] = el;
-    return el;
-  }
-  const body = table.createTBody();
-  for (const [id, name] of [["manager", "Manager"], ["host", "Host"], ["pay", "Pay"], ["total", t("סה״כ בדולר", "Total in USD")]]) {
-    const next = (id === "total" ? table.createTFoot() : body).insertRow();
-    const product = make("th", "", name);
-    product.scope = "row";
-    next.append(product);
-    next.insertCell().append(value(id));
-    next.insertCell().append(value(id + "-limit"));
-  }
-  const comparison = make("p", "forecast-comparison");
-  const prepaid = make("p", "forecast-prepaid");
-  prepaid.append(t("תקבול שנתי מראש ב־Manager", "Manager annual cash upfront"), " · ", value("prepaid"),
-    t(". בטבלה נכלל רק החלק של חודש אחד.", ". The table includes one month’s share."));
-  const details = make("dl", "forecast-breakdown");
-  function entry(caption, name) {
-    const line = make("div");
+  function metric(caption, key, className = "") {
+    const line = make("div", className);
     const amount = make("dd");
-    amount.append(value(name));
+    amount.append(value(key));
     line.append(make("dt", "", caption), amount);
-    details.append(line);
+    return line;
   }
-  entry(t("בקרי Manager מקוונים", "Online Manager controllers"), "controllers");
-  entry(t("בקשות במנוחה", "Idle requests"), "requests");
-  entry(t("דמי בקשות", "Request fees"), "fees");
-  entry(t("Redis עבור Manager", "Manager Redis"), "redis");
-  entry(t("תשתית משותפת", "Shared infrastructure"), "shared");
-  const limits = make("div", "forecast-limits");
-  const captions = {};
-  for (const name of ["manager-left", "total-left"]) {
-    const cell = make("div");
-    captions[name] = make("span");
-    cell.append(captions[name], value(name));
-    limits.append(cell);
-  }
-  const summary = make("div", "forecast-summary");
-  summary.setAttribute("aria-live", "polite");
-  const remainingCosts = field("extra", t("עלויות ישירות נוספות לחודש בדולר", "Other direct monthly costs in USD"));
-  inputs.extra.placeholder = t("לא חובה", "Optional");
-  inputs.extra.setAttribute("aria-describedby", "forecast-extra-hint");
-  const hint = make("p", "", t(
-    "כללו מחשוב, מסד נתונים, תעבורה, תמיכה וסליקה. השאירו בחוץ את דמי הבקשות, Redis והתשתית המשותפת שכבר נוכו.",
-    "Include compute, database, network traffic, support and processing fees. Exclude the request fees, Redis and shared infrastructure already deducted.",
-  ));
-  hint.id = "forecast-extra-hint";
-  const numbers = make("div", "forecast-numbers");
-  numbers.append(table, comparison, prepaid, details, make("p", "forecast-baseline",
-    t("תקציב לפני העלויות הנוספות", "Budget before other direct costs")), limits);
-  results.append(make("h3", "", t("תחזית חודשית", "Monthly forecast")), numbers, remainingCosts, hint, summary);
-  const assumptions = make("details", "forecast-method");
-  assumptions.append(make("summary", "", t("איך מחושבת התחזית?", "How is this calculated?")));
-  for (const line of [
-    t("Manager מחייב לפחות מערכת אחת. שני בקרים במערכת אחת מכפילים את הבקשות שלה. החישוב מניח 86,400 בקשות לבקר בחודש ומחיר של $1.15 למיליון בקשות.",
-      "Manager bills at least one system. Two controllers in a system double its requests. The model assumes 86,400 requests per controller each month at $1.15 per million requests."),
-    t("ב־Host כל אחד מ־14 הבקרים הראשונים עולה $6, בקרים 15–49 עולים $5 ומהבקר ה־50 העלות היא $4. המינימום לחשבון הוא $6.",
-      "Host charges $6 each for controllers 1–14, $5 each for 15–49 and $4 from the 50th, with a $6 account minimum."),
-    t("Pay גובה את הגבוה מבין ₪0.50 לכל כרטיס או שהייה לחיוב לבין $4.90 לחשבון. הסיכום בדולרים משתמש בשער שהוזן.",
-      "Pay charges the higher of ₪0.50 per billable ticket or stay and a $4.90 account minimum. The total in USD uses the entered exchange rate."),
-    t("תקרת העלות היא הסכום שאפשר להוציא כדי לעמוד ביעד הרווח הגולמי. אומדן התשתית ל־720 שעות כולל Redis, איזון עומסים ו־Cloud Armor. נתוני הדוח החודשי אינם מתווספים לתרחיש.",
-      "The cost ceiling is the maximum spend at the target gross margin. The 720-hour infrastructure estimate includes Redis, load balancing and Cloud Armor. Monthly report data is kept separate."),
-  ]) assumptions.append(make("p", "", line));
-  root.append(header, controls, results, assumptions);
 
-  function balance(name, amount, product) {
-    const rounded = Math.round(amount * 100) / 100;
-    captions[name].textContent = product + " · " + (rounded < 0 ? t("חסר ליעד", "Target shortfall") : t("יתרה ליעד", "Budget left"));
-    figures[name].textContent = usd.format(Math.abs(rounded));
-    figures[name].classList.toggle("cloud-negative", rounded < 0);
+  const summary = make("dl", "forecast-summary");
+  summary.setAttribute("aria-live", "polite");
+  summary.setAttribute("aria-atomic", "true");
+  summary.append(
+    metric(t("סה״כ רווח חודשי צפוי", "Total monthly profit"), "profit", "forecast-primary"),
+    metric(t("סה״כ הכנסות", "Total revenue"), "total"),
+    metric(t("סה״כ עלויות", "Total costs"), "total-cost"),
+    metric(t("שיעור רווח", "Profit margin"), "gross-margin"),
+  );
+  const reset = make("button", "forecast-reset", t("איפוס תרחיש", "Reset scenario"));
+  reset.type = "button";
+  reset.addEventListener("click", restore);
+  const note = make("div", "forecast-note");
+  note.append(make("p", "", t("תחזית ל־30 יום בדולר, לפני מס. עלויות נוספות שלא הוזנו מחושבות כאפס.",
+    "30-day estimate in USD before tax. Unentered additional costs count as zero.")), reset);
+  const error = make("p", "forecast-error");
+  error.id = "forecast-error";
+  error.setAttribute("role", "alert");
+  error.hidden = true;
+
+  const streams = make("div", "forecast-streams");
+  const costs = t("עלויות נוספות לחודש", "Other monthly costs");
+  function product(id, title, subtitle, ...fields) {
+    const card = make("section", "forecast-product founder-panel");
+    card.dataset.stream = id;
+    const header = make("header");
+    const h = make("h3", "", title);
+    h.id = "forecast-" + id;
+    h.dir = "auto";
+    const caption = make("p");
+    caption.append(subtitle);
+    header.append(artwork(id), h, caption);
+    card.setAttribute("aria-labelledby", h.id);
+    const controls = make("div", "forecast-fields");
+    controls.append(...fields);
+    for (const input of controls.querySelectorAll("input")) {
+      if (optionalCosts.includes(input.name)) input.setAttribute("aria-label", title + " · " + costs + " (USD)");
+    }
+    const results = make("dl", "forecast-numbers");
+    results.append(
+      metric(t("הכנסות", "Revenue"), id === "pay" ? "pay-usd" : id),
+      metric(t("עלויות ישירות", "Direct costs"), id + "-cost"),
+      metric(t("רווח צפוי", "Expected profit"), id + "-profit", "forecast-contribution"),
+    );
+    card.append(header, controls, results);
+    streams.append(card);
   }
+
+  product("sales", t("מכירות", "Sales"), t("מכירת בקרים בחנות", "Hardware sold in the shop"),
+    field("sales", t("בקרים שנמכרו בחודש", "Units sold per month")),
+    field("price", t("מחיר מכירה ממוצע לבקר", "Average selling price per unit"), "$"),
+    field("unitCost", t("עלות ממוצעת לבקר", "Average cost per unit"), "$"));
+  inputs.unitCost.placeholder = t("למלא כשיש מכירות", "Required with sales");
+
+  const planField = make("label", "forecast-field");
+  const plan = make("select");
+  plan.name = "plan";
+  plan.add(new Option(t("מחירון · $1.90 לחודש", "List price · $1.90/month"), "current"));
+  plan.add(new Option(t("מחיר חודשי מותאם", "Custom monthly price"), "monthly"));
+  plan.add(new Option(t("תשלום שנתי מראש", "Annual prepayment"), "annual"));
+  plan.addEventListener("change", update);
+  planField.append(make("span", "forecast-caption", t("תמחור למערכת", "Pricing per system")), plan);
+  const pricing = make("div", "forecast-pricing");
+  const monthly = field("monthly", t("מחיר חודשי למערכת", "Monthly price per system"), "$");
+  const annual = field("annual", t("מחיר שנתי למערכת", "Annual price per system"), "$");
+  const prepaid = make("p", "forecast-prepaid");
+  prepaid.append(t("תקבול שנתי מראש ", "Annual payment "), value("prepaid"));
+  const comparison = make("p", "forecast-comparison");
+  comparison.append(t("שינוי חודשי מהמחירון ", "Monthly change vs list "), value("difference"));
+  pricing.append(planField, monthly, annual, prepaid, comparison);
+  product("manager", "MANAGER", t("מנוי לניהול מערכות", "System subscriptions"),
+    field("manager", t("מערכות לחיוב", "Billable systems")), pricing, field("managerCost", costs, "$"));
+
+  const payInfo = make("span");
+  payInfo.append(t("כרטיסים ושהיות · ", "Tickets and stays · "), value("pay"));
+  product("pay", "PAY", payInfo,
+    field("pay", t("כמות לחיוב · ₪0.50 ליחידה", "Billable units · ₪0.50 each")),
+    field("fx", t("שקלים לדולר", "Shekels per dollar"), "₪"), field("payCost", costs, "$"));
+
+  const rate = make("div", "forecast-field");
+  rate.append(make("span", "forecast-caption", t("מחיר ממוצע לבקר", "Average controller price")));
+  const average = make("span", "forecast-rate");
+  average.append(value("host-rate"), make("span", "", t("לפי מדרגות", "Tiered rate")));
+  rate.append(average);
+  product("host", "HOST", t("מנוי לאירוח וניהול גישה", "Guest access subscriptions"),
+    field("host", t("בקרים לחיוב (עד 500)", "Billable controllers (max 500)")),
+    rate, field("hostCost", costs, "$"));
+
+  const settings = make("section", "forecast-settings founder-panel");
+  const sharedInfo = make("p", "forecast-shared");
+  sharedInfo.append(t("מסך הרווחים מנכים ", "The total deducts "),
+    value("shared"), t(" לתשתית משותפת ואת ההוצאות הנוספות שהוזנו כאן. כל הוצאה מנוכה פעם אחת.", " for shared infrastructure and any other shared costs below, once."));
+  const settingsFields = make("div", "forecast-settings-fields");
+  settingsFields.append(
+    field("extra", t("הוצאות משותפות נוספות לחודש", "Other shared monthly costs"), "$"),
+    field("dual", t("מערכות Manager עם שני בקרים", "Two-controller Manager systems"), "", "range"),
+    field("margin", t("יעד שיעור הרווח", "Target profit margin"), "", "range"),
+  );
+  const gap = make("p", "forecast-gap");
+  const gapText = make("span");
+  gap.append(gapText, " ", value("total-left"));
+  settings.append(make("h3", "", t("הוצאות משותפות ויעד רווח", "Shared costs and target margin")), sharedInfo, settingsFields, gap);
+
+  const method = make("details", "forecast-method founder-panel");
+  const breakdown = make("dl", "forecast-breakdown");
+  breakdown.append(
+    metric(t("בקרי Manager מקוונים", "Online Manager controllers"), "controllers"),
+    metric(t("בקשות במנוחה", "Idle requests"), "requests"),
+    metric(t("דמי בקשות", "Request fees"), "fees"),
+    metric(t("עלות Redis", "Redis cost"), "redis"),
+    metric(t("תקרת עלות כוללת ליעד", "Total cost ceiling at target"), "ceiling"),
+  );
+  method.append(make("summary", "", t("איך מחושבת התחזית?", "How is this calculated?")), breakdown);
+  for (const line of [
+    t("זהו תרחיש מקומי בלבד. הוא מניח חשבון פעיל אחד בכל שירות. הנתונים אינם משנים מחירים ללקוחות ואינם כוללים את חיובי הדוח החודשי.",
+      "This local scenario assumes one active account per service. It does not change customer prices or import monthly report charges."),
+    t("במכירות מזינים מחיר ממוצע אחרי הנחות ולפני מס. מחיר הדוגמה הוא של Private Home. בעלות לבקר יש לכלול ייצור, משלוח ועמלות על חשבוננו.",
+      "Use the average selling price after discounts and before tax. The example uses Private Home. Include manufacturing, shipping and commissions we pay in unit cost."),
+    t("ב־Manager החיוב הוא לפחות על מערכת אחת. תשלום שנתי מחולק ל־12. לכל בקר פיזי מחושבות 86,400 בקשות בחודש במחיר $1.15 למיליון. העלויות הישירות כוללות גם Redis.",
+      "Manager bills at least one system. Annual payments are spread over 12 months. Direct costs include Redis and 86,400 requests per physical controller at $1.15 per million."),
+    t("ב־Pay המחיר הוא ₪0.50 לכרטיס או לשהייה, עם מינימום של $4.90 לחשבון. ההכנסה מומרת לדולר לפי השער שהוזן.",
+      "Pay charges ₪0.50 per billable ticket or stay, with a $4.90 account minimum. Revenue is converted to USD at the entered rate."),
+    t("ב־Host המחיר הוא $6 לכל אחד מ־14 הבקרים הראשונים, $5 לבקרים 15–49 ו־$4 מהבקר ה־50. המינימום לחשבון הוא $6.",
+      "Host charges $6 each for controllers 1–14, $5 each for 15–49 and $4 from the 50th. The account minimum is $6."),
+    t("אומדן התשתית המשותפת כולל איזון עומסים והגנת רשת ל־720 שעות. הוסיפו עלויות מחשוב, נתונים, תמיכה וסליקה רק אם טרם נכללו בהוצאות.",
+      "Shared infrastructure includes load balancing and network protection for 720 hours. Add compute, data, support and processing costs only if not already included."),
+  ]) method.append(make("p", "", line));
+  root.append(summary, note, error, streams, settings, method);
+
+  function display(key, amount, format = usd, signed = false) {
+    const el = figures[key];
+    el.textContent = format.format(amount);
+    if (signed) el.classList.toggle("is-loss", amount < 0);
+  }
+
   function update() {
-    const plan = options.find(([id]) => radios[id].checked)[0];
-    inputs.monthly.disabled = plan !== "monthly";
-    inputs.annual.disabled = plan !== "annual";
-    const values = { plan };
-    for (const [name, input] of Object.entries(inputs)) {
-      values[name] = name === "extra" && !input.value && !input.validity.badInput ? null : input.valueAsNumber;
-      if (displays[name]) displays[name].textContent = input.value + "%";
+    const values = { plan: plan.value };
+    monthly.hidden = plan.value !== "monthly";
+    inputs.monthly.disabled = monthly.hidden;
+    annual.hidden = plan.value !== "annual";
+    inputs.annual.disabled = annual.hidden;
+    comparison.hidden = plan.value === "current";
+    prepaid.hidden = plan.value !== "annual";
+    inputs.unitCost.required = inputs.sales.valueAsNumber > 0;
+    for (const [key, input] of Object.entries(inputs)) {
+      const empty = input.value === "" && !input.validity.badInput;
+      if (displays[key]) displays[key].textContent = input.value + "%";
+      values[key] = empty && optionalCosts.includes(key) ? 0
+        : empty && key === "unitCost" ? null : input.valueAsNumber;
       input.setAttribute("aria-invalid", String(!input.validity.valid));
+      if (input.validity.valid) input.removeAttribute("aria-describedby");
+      else input.setAttribute("aria-describedby", error.id);
     }
     const result = forecast(values);
     error.hidden = Boolean(result);
-    numbers.hidden = !result;
-    error.textContent = result ? "" : t("יש לבדוק את הערכים המסומנים.", "Check the highlighted values.");
     if (!result) {
-      summary.classList.add("forecast-loss");
-      summary.textContent = error.textContent;
+      error.textContent = inputs.unitCost.validity.valueMissing
+        ? t("יש מכירות בתרחיש. הזינו את העלות הממוצעת לבקר כדי לחשב רווח.", "Enter a unit cost to calculate profit on hardware sales.")
+        : t("בדקו את השדות המסומנים לפני חישוב הרווח.", "Check the highlighted fields before calculating profit.");
+      for (const el of Object.values(figures)) {
+        el.textContent = "—";
+        el.classList.remove("is-loss");
+      }
+      gap.hidden = true;
       return;
     }
-    for (const [key, amount, currency] of [
-      ["manager", result.managerUsd, usd], ["host", result.hostUsd, usd],
-      ["pay", result.payIls, ils], ["total", result.revenue, usd],
-    ]) {
-      figures[key].textContent = currency.format(amount);
-      figures[key + "-limit"].textContent = currency.format(amount * result.ratio);
+    error.textContent = "";
+    for (const [id, revenue] of Object.entries({
+      sales: result.salesUsd, manager: result.managerUsd, pay: result.payUsd, host: result.hostUsd,
+    })) {
+      display(id === "pay" ? "pay-usd" : id, revenue);
+      display(id + "-cost", result.costs[id]);
+      display(id + "-profit", result.contributions[id], usd, true);
     }
-    comparison.hidden = plan === "current";
-    comparison.replaceChildren(t("שינוי בהכנסה החודשית של Manager לעומת המחירון", "Monthly Manager change vs list price"), " · ",
-      make("bdi", "", usd.format(result.managerUsd - result.published)));
-    comparison.lastChild.dir = "ltr";
-    prepaid.hidden = result.prepaid === null;
-    figures.prepaid.textContent = result.prepaid === null ? "" : usd.format(result.prepaid);
-    figures.controllers.textContent = count.format(result.physical);
-    figures.requests.textContent = count.format(result.requests);
-    for (const id of ["fees", "redis", "shared"]) figures[id].textContent = usd.format(result[id]);
-    balance("manager-left", result.managerRemaining, "Manager");
-    balance("total-left", result.remaining, t("שלושת המוצרים", "All three products"));
-    summary.classList.toggle("forecast-loss", result.profit !== null && result.profit < 0);
-    if (result.profit === null) {
-      summary.textContent = t("הזינו את יתר העלויות כדי לחשב רווח גולמי צפוי.", "Enter the remaining costs to estimate gross profit.");
-    } else {
-      summary.replaceChildren(t("רווח גולמי צפוי לחודש", "Expected monthly gross profit"), " · ",
-        make("bdi", "", usd.format(result.profit)), " · ", make("bdi", "", percent.format(result.grossMargin) + "%"));
-      for (const amount of summary.querySelectorAll("bdi")) amount.dir = "ltr";
-    }
+    display("pay", result.payIls, ils);
+    figures["host-rate"].textContent = values.host ? usd.format(result.hostUsd / values.host) : "—";
+    average.lastChild.textContent = values.host ? t("לפי מדרגות", "Tiered rate") : t("מינימום $6", "$6 minimum");
+    display("difference", result.managerUsd - result.published, usd, true);
+    if (!prepaid.hidden) display("prepaid", result.prepaid);
+    display("total", result.revenue);
+    display("total-cost", result.totalCost);
+    display("profit", result.profit, usd, true);
+    figures["gross-margin"].textContent = percent.format(result.grossMargin) + "%";
+    display("controllers", result.physical, count);
+    display("requests", result.requests, count);
+    for (const key of ["fees", "redis", "shared", "ceiling"]) display(key, result[key]);
+    const remaining = Math.round(result.remaining * 100) / 100;
+    gap.hidden = false;
+    gap.classList.toggle("is-loss", remaining < 0);
+    gapText.textContent = remaining < 0
+      ? t("להשגת היעד יש לצמצם את העלויות ב־", "Cost reduction needed to meet target")
+      : t("אפשר להוסיף להוצאות ועדיין לעמוד ביעד", "Budget left at target margin");
+    display("total-left", Math.abs(remaining));
   }
+
   function restore() {
-    radios[forecastDefaults.plan].checked = true;
-    for (const [key, input] of Object.entries(inputs)) input.value = forecastDefaults[key] ?? "";
+    plan.value = forecastDefaults.plan;
+    for (const [key, input] of Object.entries(inputs)) {
+      input.value = optionalCosts.includes(key) ? "" : forecastDefaults[key] ?? "";
+    }
     update();
   }
-  reset.addEventListener("click", restore);
   restore();
   return root;
 }

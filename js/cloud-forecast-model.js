@@ -1,34 +1,44 @@
-// A 30-day planning scenario for a single active account per product.
-// These inputs are local to the calculator. No subscription or invoice is changed.
+import { unitPrice } from "./shop-prices.js";
+
+// Local 30-day example. No orders, cached bills or customer prices are updated.
 export const forecastDefaults = Object.freeze({
+  sales: 0, price: unitPrice("wifigate-private-home"), unitCost: null,
   manager: 1000, host: 50, pay: 1000, fx: 3.5, margin: 70, dual: 0,
-  plan: "current", monthly: 2.49, annual: 24, extra: null,
+  plan: "current", monthly: 2.49, annual: 24,
+  managerCost: 0, payCost: 0, hostCost: 0, extra: 0,
 });
 
+const costRange = [0, 1000000000, 0.01];
 export const forecastBounds = Object.freeze({
+  sales: [0, 1000000, 1], price: [0, 1000000, 0.01], unitCost: [0, 1000000, 0.01],
   manager: [0, 1000000, 1], host: [0, 500, 1], pay: [0, 10000000, 1],
   fx: [0.1, 100, "any"], margin: [0, 95, 1], dual: [0, 100, 5],
-  monthly: [0.01, 10000, 0.01], annual: [0.01, 10000, 0.01], extra: [0, 1000000000, 0.01],
+  monthly: [0.01, 10000, 0.01], annual: [0.01, 10000, 0.01],
+  managerCost: costRange, payCost: costRange, hostCost: costRange, extra: costRange,
 });
 
 export function forecast(values) {
-  const { manager, host, pay, fx, margin, dual, plan, monthly, annual, extra } = values;
+  const { sales, price, unitCost, manager, host, pay, fx, margin, dual, plan, monthly, annual,
+    managerCost, payCost, hostCost, extra } = values;
   if (!["current", "monthly", "annual"].includes(plan)) return null;
   for (const [name, [min, max, step]] of Object.entries(forecastBounds)) {
-    if ((name === "extra" && extra === null) || (["monthly", "annual"].includes(name) && plan !== name)) continue;
+    if (name === "unitCost" && sales === 0 && unitCost === null) continue;
+    if (["monthly", "annual"].includes(name) && plan !== name) continue;
     const value = values[name];
     if (!Number.isFinite(value) || value < min || value > max) return null;
     if (step !== "any" && Math.abs(Math.round(value / step) * step - value) > 1e-7) return null;
   }
 
-  // Annual cash is shown separately. Monthly-equivalent revenue is credited once.
+  const salesUsd = sales * price;
+  // Annual cash is shown separately. Include only one month in the forecast.
   const charged = Math.max(1, manager);
   const published = charged * 1.90;
   const prepaid = plan === "annual" ? charged * annual : null;
   const managerUsd = prepaid !== null ? prepaid / 12 : plan === "monthly" ? charged * monthly : published;
   const hostUsd = Math.max(6, Math.min(host, 14) * 6 + Math.min(Math.max(host - 14, 0), 35) * 5 + Math.max(host - 49, 0) * 4);
   const payIls = Math.max(4.90 * fx, pay * 0.50);
-  const revenue = managerUsd + hostUsd + payIls / fx;
+  const payUsd = payIls / fx;
+  const revenue = salesUsd + managerUsd + hostUsd + payUsd;
   const ratio = (100 - margin) / 100;
   const ceiling = revenue * ratio;
   const physical = manager + Math.round(manager * dual / 100);
@@ -37,12 +47,22 @@ export function forecast(values) {
   const redis = 720 * 0.049;
   const shared = 720 * (0.025 + 0.006849315 + 3 * 0.001369863);
   const modeledCost = redis + fees + shared;
-  const profit = extra === null ? null : revenue - modeledCost - extra;
+  const costs = {
+    sales: sales * (unitCost ?? 0), manager: redis + fees + managerCost,
+    pay: payCost, host: hostCost,
+  };
+  const contributions = {
+    sales: salesUsd - costs.sales, manager: managerUsd - costs.manager,
+    pay: payUsd - costs.pay, host: hostUsd - costs.host,
+  };
+  // Shared costs have no allocation key. Deduct once across the four streams.
+  const totalCost = modeledCost + costs.sales + managerCost + payCost + hostCost + extra;
+  const profit = revenue - totalCost;
   return {
-    published, prepaid, managerUsd, hostUsd, payIls, revenue, ratio, ceiling,
-    physical, requests, fees, redis, shared, modeledCost,
-    managerRemaining: managerUsd * ratio - redis - fees,
-    remaining: ceiling - modeledCost,
-    profit, grossMargin: profit === null ? null : profit / revenue * 100,
+    published, prepaid, salesUsd, managerUsd, hostUsd, payIls, payUsd, revenue, ratio, ceiling,
+    physical, requests, fees, redis, shared, modeledCost, costs, contributions, totalCost,
+    managerRemaining: managerUsd * ratio - costs.manager,
+    remaining: ceiling - totalCost,
+    profit, grossMargin: profit / revenue * 100,
   };
 }
