@@ -1,9 +1,24 @@
-import { localeQuery } from "./site-locale.js";
+import { localeQuery, siteLocale } from "./site-locale.js";
 import { cloudReportAvailable, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js?v=cloud1";
 import { founderTopics } from "./founder-topics.js";
 import { workspaceText } from "./workspace-copy.js";
 
+const menuLabels = {
+  en: "Founder menu", he: "תפריט מייסדים", es: "Menú de fundadores", fr: "Menu des fondateurs",
+  de: "Gründermenü", nl: "Oprichtersmenu", it: "Menu fondatori", pt: "Menu dos fundadores",
+  "pt-BR": "Menu dos fundadores", pl: "Menu założycieli", no: "Gründermeny", cs: "Nabídka zakladatelů",
+  ru: "Меню основателей", uk: "Меню засновників", tr: "Kurucu menüsü", ar: "قائمة المؤسسين",
+  hi: "संस्थापकों का मेन्यू", bn: "প্রতিষ্ঠাতাদের মেনু", mr: "संस्थापकांचा मेनू", te: "వ్యవస్థాపకుల మెను",
+  "zh-Hans": "创始人菜单", "zh-Hant": "創辦人選單", ja: "創業者メニュー", ko: "창립자 메뉴",
+  da: "Stiftermenu", sv: "Grundarmeny", el: "Μενού ιδρυτών", ro: "Meniul fondatorilor",
+  hr: "Izbornik osnivača", fi: "Perustajien valikko", bg: "Меню на основателите", sr: "Мени оснивача",
+  sk: "Ponuka zakladateľov", sl: "Meni ustanoviteljev", id: "Menu pendiri", th: "เมนูผู้ก่อตั้ง",
+  vi: "Menu nhà sáng lập", ms: "Menu pengasas", fil: "Menu ng mga tagapagtatag", hu: "Alapítói menü",
+};
+
 const icons = {
+  menu: "M4 6h16M4 12h16M4 18h16",
+  chevron: "m6 9 6 6 6-6",
   "cloud-profitability": "M7 17H5a4 4 0 0 1 0-8 7 7 0 0 1 13 0 4 4 0 0 1 1 8h-1M9 20v-5m4 5v-9m4 9v-7",
   home: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   platform: "M12 2q4 3 9 4v5q0 7-9 11-9-4-9-11V6q5-1 9-4Zm-4 10 3 3 5-6",
@@ -33,6 +48,28 @@ export function createFounderNav({ area, language, identity }) {
   const homeLabel = workspaceText(language, "דשבורד", "Dashboard");
   nav.className = "founder-nav";
   nav.setAttribute("aria-label", homeLabel);
+  const panel = document.createElement("div");
+  panel.id = "founder-nav-panel";
+  panel.className = "founder-nav-panel";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "founder-nav-toggle";
+  toggle.setAttribute("aria-controls", panel.id);
+  toggle.setAttribute("aria-expanded", "false");
+  const current = document.createElement("span");
+  current.className = "founder-nav-current";
+  toggle.append(icon("menu"), menuLabels[siteLocale(language)] ?? menuLabels.en, current, icon("chevron"));
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  nav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.offsetWidth && toggle.getAttribute("aria-expanded") === "true") {
+      event.preventDefault();
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+  nav.append(toggle, panel);
   const add = (parent, id, label, href) => {
     const link = document.createElement("a");
     link.href = href;
@@ -43,7 +80,7 @@ export function createFounderNav({ area, language, identity }) {
     if (id === area) link.setAttribute("aria-current", "page");
     parent.append(link);
   };
-  add(nav, "home", homeLabel, "/dashboard/" + localeQuery(language));
+  add(panel, "home", homeLabel, "/dashboard/" + localeQuery(language));
   for (const topic of founderTopics(language)) {
     const group = document.createElement("div");
     group.className = "founder-nav-topic";
@@ -57,9 +94,13 @@ export function createFounderNav({ area, language, identity }) {
     const links = document.createElement("div");
     links.className = "founder-nav-links";
     group.append(title, links);
-    nav.append(group);
+    panel.append(group);
     for (const { id, title: label } of topic.tiles) {
       if (id === "cloud-profitability" && !cloudReportAvailable(identity)) continue;
+      if (id === area) {
+        current.textContent = label;
+        toggle.dataset.topic = topic.id;
+      }
       // The reviews page has already checked availability. On other pages the
       // response may arrive after a sign-out, so only update a connected group.
       if (id === "reviews" && area !== "reviews") {

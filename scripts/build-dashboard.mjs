@@ -43,7 +43,7 @@ await Promise.all([
   writeFile(path.join(root, overviewPage), renderedHost),
 ]);
 const profilePage = withoutDashboardLoading(renderedProfile);
-const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=20261227navtopics1" />';
+const founderNavStyle = '    <link rel="stylesheet" href="/css/founder-nav.css?v=20261227fold1" />';
 function founderPage(view, stylesheet, version = "20261216founder1") {
   return profilePage
     .replace('data-product=""', `data-product="" data-platform-view="${view}"`)
