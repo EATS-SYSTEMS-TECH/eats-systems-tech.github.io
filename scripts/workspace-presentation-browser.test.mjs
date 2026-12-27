@@ -53,20 +53,20 @@ async function openProduct(t, site, product, language, width) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  // Pay has no page of its own while it is hidden from the site: the dashboard
+  // page shows it in the founders' preview.
+  const address = product === "pay" ? "/dashboard/" : `/dashboard/${product}/`;
   const html = staticDashboardHtml(
-    await readFile(
-      new URL(`../dashboard/${product}/index.html`, import.meta.url),
-      "utf8",
-    ),
+    await readFile(new URL(`..${address}index.html`, import.meta.url), "utf8"),
   );
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== site.origin) return route.abort();
-    if (url.pathname === `/dashboard/${product}/`)
+    if (url.pathname === address)
       return route.fulfill({ contentType: "text/html", body: html });
     return route.continue();
   });
-  await page.goto(`${site.origin}/dashboard/${product}/`);
+  await page.goto(site.origin + address);
   await page.evaluate(
     async ({ product, language }) => {
       document.documentElement.lang = language;
@@ -75,7 +75,25 @@ async function openProduct(t, site, product, language, width) {
         ".platform-heading,#platform-status,#platform-retry,#product-grid,#platform-security,#product-title",
       ))
         node.hidden = true;
-      document.querySelector("#product-workspace").hidden = false;
+      const workspace = document.querySelector("#product-workspace");
+      workspace.hidden = false;
+      if (product === "pay") {
+        const { addPreviewStyles } = await import(
+          "/js/founder-preview-styles.js"
+        );
+        await Promise.all(
+          addPreviewStyles("pay").map(
+            (sheet) =>
+              new Promise((resolve, reject) => {
+                sheet.onload = resolve;
+                sheet.onerror = reject;
+              }),
+          ),
+        );
+        const root = document.createElement("div");
+        root.id = "pay-root";
+        workspace.replaceChildren(root);
+      }
       window.WebSocket = class {
         constructor() {
           throw new Error("No physical connections in presentation tests");
@@ -296,14 +314,20 @@ test("workspace hover states keep text readable", async (t) => {
               "*, *::before, *::after { transition: none !important; animation: none !important; }",
           });
           const failures = [];
-          const controls = page.locator(
-            ".manager-shell button:visible:not(:disabled), #host-management button:visible:not(:disabled), .manager-shell summary:visible",
-          );
-          for (let index = 0; index < (await controls.count()); index++) {
-            const control = controls.nth(index);
+          // Pointing at a card can scroll its row, which switches the row's
+          // arrows on and off. Holding the elements keeps the list the same.
+          const controls = await page
+            .locator(
+              ".manager-shell button:visible:not(:disabled), #host-management button:visible:not(:disabled), .manager-shell summary:visible",
+            )
+            .elementHandles();
+          assert.ok(controls.length > 0, "the workspace has controls");
+          for (const control of controls) {
+            if (!(await control.isVisible()) || (await control.isDisabled()))
+              continue;
             if (!(await control.textContent()).trim()) continue;
             await control.hover();
-            const texts = [control, ...(await control.locator("*").all())];
+            const texts = [control, ...(await control.$$("*"))];
             for (const target of texts) {
               const directText = await target.evaluate((node) =>
                 [...node.childNodes]

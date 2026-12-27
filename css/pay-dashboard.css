@@ -54,6 +54,7 @@ body[data-product="pay"], .pay-dashboard, .pay-dialog {
 .pay-dashboard .manager-organization-picker-logo { background: var(--pay-soft); border-color: var(--pay-tint-line); color: var(--pay-strong); }
 .pay-dashboard .manager-org-avatar.has-logo,
 .pay-dashboard .manager-organization-picker-logo.has-logo { background: #fff; border-color: #e1e7ef; }
+.pay-dashboard .manager-organization-picker-identity small { color: var(--pay-muted); }
 .pay-dashboard .manager-organization-header { background: linear-gradient(120deg, #f5fcf8, #fff 65%); }
 .pay-dashboard .manager-organization-header .manager-organization-logo { box-shadow: 0 8px 26px #1573470a; }
 .pay-dashboard .manager-organization-people-count { background: var(--pay-soft); color: var(--pay-strong); }
