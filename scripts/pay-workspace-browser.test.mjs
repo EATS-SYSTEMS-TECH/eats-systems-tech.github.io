@@ -2,13 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { scenario, startSite } from "./platform-test-fixtures.mjs";
+import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
+import { openPayPage } from "./lib/pay-workspace-page.mjs";
 
-const ID = "a".repeat(64), PUBLIC = "b".repeat(64), OTHER = "c".repeat(64);
+const ID = "a".repeat(64), PUBLIC = "b".repeat(64), OTHER = "c".repeat(64), STAY = "d".repeat(64), TICKET = "e".repeat(64);
+const KEY = /^[a-f0-9-]{36}$/;
+// The settings the server sends for a point. It refuses a change with any other.
 const config = {
   displayName: "Harbour entrance", description: "Visitor parking entrance", currency: "ILS", priceMinor: 1200,
   graceMinutes: 10, maxSessionMinutes: 1440, accessMode: "single-entry", validityMin: 15, windowMin: 60,
-  hourlyRateMinor: 800, dailyCap: 5000, enabled: false,
+  hourlyRateMinor: 800, dailyCap: 5000, installationConfirmed: false, exitGraceMin: 15, capacity: null, supportPhone: "",
+  enabled: false,
 };
 const system = () => ({ id: ID, type: "gate", name: "Harbour gate", targetId: "fixture-gate", systemIds: ["fixture-gate"], status: "active", version: 1, organization: null, permissions: { canConfigure: true, canRemove: true, canAssignOrganization: true }, capabilities: { paymentModes: ["single-entry", "metered", "timed"], paymentsEnabled: false, physicalOpening: false }, config: { ...config }, publicPoint: { id: PUBLIC, url: `/pay/point/?id=${PUBLIC}`, status: "preview_only" } });
 const evidence = process.env.WIFIGATE_PAY_SCREENSHOTS;
@@ -26,6 +30,8 @@ async function setup(t, browser, options = {}) {
     const request = route.request(), url = new URL(request.url()), method = request.method();
     const body = request.postDataJSON();
     state.calls.push({ path: url.pathname, query: url.search, method, body, headers: request.headers() });
+    assert.equal(request.headers().authorization, "Bearer isolated-token");
+    assert.equal(request.headers()["x-firebase-appcheck"], "browser-app-check");
     const fail = (status, code) => route.fulfill({ status, json: { error: { code } } });
     if (state.denied) return fail(403, "PAY_ACCESS_DENIED");
     if (url.pathname === "/api/v1/pay/me") return route.fulfill({ json: { user: { uid: "fixture-user", email: "fixture@example.test", name: "Fixture User" }, role: "user", personalRole: "user", canManageSystems: true, uploadEnabled: true, paymentsEnabled: false, organizations: [{ id: "fixture-org", name: "Harbour organization", role: state.organizationRole }, { id: "viewer-org", name: "Read-only organization", role: "viewer" }] } });
@@ -42,7 +48,8 @@ async function setup(t, browser, options = {}) {
       if (state.receipts.has(key)) return route.fulfill({ json: state.receipts.get(key) });
       assert.equal(body.version, state.system.version);
       assert.equal(body.config.enabled, false);
-      assert.match(request.headers()["idempotency-key"], /^[a-f0-9-]{36}$/);
+      assert.deepEqual(Object.keys(body.config).sort(), Object.keys(config).sort());
+      assert.match(request.headers()["idempotency-key"], KEY);
       state.system = { ...state.system, version: state.system.version + 1, config: body.config };
       const result = { system: state.system, paymentsEnabled: false }; state.receipts.set(key, result);
       if (state.loseSaveResponse) { state.loseSaveResponse = false; return fail(502, "RESPONSE_UNAVAILABLE"); }
@@ -50,38 +57,69 @@ async function setup(t, browser, options = {}) {
     }
     if (url.pathname.endsWith("/remove") && method === "POST") {
       assert.equal(body.version, state.system.version);
-      assert.match(request.headers()["idempotency-key"], /^[a-f0-9-]{36}$/);
+      assert.match(request.headers()["idempotency-key"], KEY);
       state.items = [];
       return route.fulfill({ json: { system: { id: ID, status: "removed" }, paymentsEnabled: false } });
     }
     if (url.pathname.endsWith("/organization") && method === "POST") {
       assert.equal(body.version, state.system.version);
-      assert.match(request.headers()["idempotency-key"], /^[a-f0-9-]{36}$/);
+      assert.match(request.headers()["idempotency-key"], KEY);
       state.system = { ...state.system, version: state.system.version + 1, organization: body.organizationId ? { id: body.organizationId, name: "Harbour organization" } : null };
       return route.fulfill({ json: { system: state.system, paymentsEnabled: false } });
+    }
+    const ticket = /^\/api\/v1\/pay\/tickets\/([a-f0-9]{64})\/(close|refund)$/.exec(url.pathname);
+    if (ticket && method === "POST") {
+      assert.match(request.headers()["idempotency-key"], KEY);
+      const row = state.system.paymentActivity.find(item => item.id === ticket[1]);
+      Object.assign(row, ticket[2] === "close" ? { status: "closed" } : { status: "refunded", refundedAt: new Date().toISOString() });
+      return route.fulfill({ json: { ticket: row, paymentsEnabled: false } });
+    }
+    if (url.pathname === `/api/v1/pay/systems/${ID}/estimate` && method === "POST") {
+      assert.equal(body.version, state.system.version);
+      return route.fulfill({ json: { minutes: body.minutes, amountMinor: Math.ceil(body.minutes * state.system.config.hourlyRateMinor / 60), currency: "ILS" } });
+    }
+    if (url.pathname === `/api/v1/pay/systems/${ID}/verify` && method === "POST") {
+      const { number, status, priceMinor, currency, validUntil, canOpen } = state.system.paymentActivity.find(item => item.id === TICKET);
+      return route.fulfill({ json: { number, status, priceMinor, currency, validUntil, canOpen } });
     }
     return fail(404, "NOT_FOUND");
   });
   fixture.page.setDefaultTimeout(7000);
   return { ...fixture, state };
 }
-async function enter(page, origin, language = "en") {
-  await page.goto(origin + "/dashboard/pay/" + (language === "he" ? "?lang=he" : ""));
-  await page.locator('.pay-system-card[data-system-id="' + ID + '"]').waitFor();
+// Opens the workspace with the site's own request client, so a request that the
+// client refuses to send fails here as it would for a person.
+async function open(page, origin, language = "en") {
+  await openPayPage(page, origin, language);
+  await page.evaluate(async language => {
+    const { createPayDashboard } = await import("/js/pay-dashboard.js");
+    // The dashboard ends the session on this event.
+    window.sessionErrors = [];
+    window.addEventListener("platform:access-error", event => window.sessionErrors.push(event.detail.code));
+    window.openPayAs = uid => {
+      window.dashboard?.close();
+      window.dashboard = createPayDashboard({ root: document.querySelector("#pay-root"), language, user: { uid, getIdToken: async () => "isolated-token" } });
+    };
+    window.openPayAs("fixture-user");
+  }, language);
 }
+async function enter(page, origin, language) {
+  await open(page, origin, language);
+  await page.locator(`.pay-system-card[data-system-id="${ID}"]`).waitFor();
+}
+const visibleFields = page => page.locator(".pay-settings-form [name]").evaluateAll(fields => fields.filter(field => field.checkVisibility()).map(field => field.name));
 
 test("Pay real workspace saves versioned metadata, rejects conflicts and shows QR preview without charging", async t => {
   const { origin, browser } = await startSite(t);
-  const { page, state, errors, calls } = await setup(t, browser);
+  const { page, state, errors } = await setup(t, browser);
   await enter(page, origin);
-  assert.equal(await page.locator('.pay-system-grid:not(details *) .pay-system-card').count(), 1);
+  assert.equal(await page.locator(".pay-system-card").count(), 1);
   assert.equal(await page.locator(`[data-system-id="${ID}"] button`).count(), 1);
   assert.equal(await page.locator(".pay-content").getByText(/revenue|transactions/i).count(), 0);
   await shot(page, "pay-workspace-en-desktop");
   await page.locator(`[data-system-id="${ID}"] button`).click();
   await page.locator('[data-pay-tab="settings"]').click();
-  assert.equal(await page.locator('[name="hourlyRate"]').isVisible(), false);
-  assert.equal(await page.locator('[name="windowMin"]').isVisible(), false);
+  assert.deepEqual(await visibleFields(page), ["displayName", "description", "accessMode", "currency", "price", "validityMin"]);
   await page.getByLabel("Point name shown to the visitor").fill("Updated harbour entrance");
   state.conflict = true;
   await page.getByRole("button", { name: "Save settings", exact: true }).click();
@@ -93,7 +131,7 @@ test("Pay real workspace saves versioned metadata, rejects conflicts and shows Q
   await page.locator('[data-pay-tab="settings"]').click();
   await page.getByLabel("Point name shown to the visitor").fill("Updated harbour entrance");
   await page.getByRole("button", { name: "Save settings", exact: true }).click();
-  await page.getByText("Settings saved. Payments are not active.", { exact: true }).waitFor();
+  await page.getByText("Settings saved.", { exact: true }).waitFor();
   assert.equal(state.system.version, 2);
   await page.locator('[data-pay-tab="preview"]').click();
   const inactive = page.locator('[data-pay-tab="overview"]');
@@ -112,42 +150,103 @@ test("Pay real workspace saves versioned metadata, rejects conflicts and shows Q
   assert.ok(hover.contrast >= 4.5, "hover text remains readable on the shared surface");
   await page.mouse.move(0, 0);
   await page.locator(".pay-sharing img").waitFor();
-  assert.match(await page.getByRole("link", { name: "Open preview" }).getAttribute("href"), new RegExp(`/pay/point/\\?id=${PUBLIC}$`));
-  assert.equal(await page.locator(".pay-unavailable").textContent(), "Payments are not active");
+  const link = `https://wifigate.io/pay/point/?id=${PUBLIC}`;
+  assert.equal(await page.getByLabel("Preview link", { exact: true }).inputValue(), link);
+  assert.equal(await page.locator(".pay-sharing img").getAttribute("src"), await page.evaluate(async link => {
+    const { default: qrcode } = await import("/js/vendor/qrcode-generator.js");
+    const code = qrcode(0, "M"); code.addData(link); code.make();
+    return code.createDataURL(5, 20);
+  }, link), "the code holds the same address as the link");
+  assert.equal(await page.getByRole("link", { name: "Save QR code", exact: true }).getAttribute("download"), "WIFIGATE-Pay.gif");
+  assert.equal(await page.locator(".pay-customer-preview").getByRole("button").count(), 0, "the preview offers no payment");
   assert.equal(state.calls.filter(call => call.method !== "GET").length, 2);
   assert.equal(state.calls.some(call => /charge|checkout|open|session|redeem/.test(call.path)), false);
-  assert.equal(calls.includes("signout"), false);
+  assert.deepEqual(await page.evaluate(() => window.sessionErrors), []);
   assert.deepEqual(errors, []);
   await shot(page, "pay-point-preview-en-desktop");
 });
 
-test("Pay Hebrew mobile examples use the real workspace layout and conditionally show only relevant tariff controls", async t => {
+test("Pay Hebrew mobile settings show only the fields of the chosen tariff and keep the hidden ones", async t => {
   const { origin, browser } = await startSite(t);
   const { page, state, errors } = await setup(t, browser, { mobile: true });
   await enter(page, origin, "he");
-  await page.getByText("דוגמאות", { exact: true }).click();
-  await page.locator('[data-system-id="example-dual"] button').click();
-  await page.getByText("סימולציה למערכת לדוגמה.", { exact: false }).waitFor();
+  await page.locator(`[data-system-id="${ID}"] button`).click();
   await page.locator('[data-pay-tab="settings"]').click();
+  const common = ["displayName", "description", "accessMode", "currency"];
+  const rate = page.locator(".pay-live-rate");
   await page.getByLabel("סוג תעריף").selectOption("metered");
-  assert.equal(await page.getByLabel("מחיר מתוכנן", { exact: true }).isVisible(), false);
+  assert.deepEqual(await visibleFields(page), [...common, "hourlyRate", "dailyCap", "graceMinutes", "installationConfirmed", "exitGraceMin", "capacity", "supportPhone", "maxSessionMinutes"]);
   assert.equal(await page.getByLabel("תעריף לשעה", { exact: true }).isVisible(), true);
-  assert.equal(await page.getByLabel("דקות חסד", { exact: true }).isVisible(), true);
-  assert.equal(await page.getByLabel("חלון גישה בדקות", { exact: true }).isVisible(), false);
+  assert.match(await rate.textContent(), /8\.00.*לשעה/);
   await page.getByLabel("סוג תעריף").selectOption("timed");
+  assert.deepEqual(await visibleFields(page), [...common, "price", "windowMin"]);
   assert.equal(await page.getByLabel("חלון גישה בדקות", { exact: true }).isVisible(), true);
-  assert.equal(await page.getByLabel("תעריף לשעה", { exact: true }).isVisible(), false);
-  await page.getByRole("button", { name: "שמירה בסימולציה", exact: true }).click();
-  await page.getByText("ההגדרות נשמרו. סליקה אינה פעילה.").waitFor();
-  assert.equal(state.calls.some(call => call.method !== "GET"), false);
-  assert.equal(await page.locator(".pay-danger-outline").count(), 0);
+  assert.match(await rate.textContent(), /12\.00.*60 דקות/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
   await shot(page, "pay-settings-he-mobile");
+  assert.equal(state.calls.some(call => call.method !== "GET"), false, "choosing a tariff changes nothing before it is saved");
+  await page.getByRole("button", { name: "שמירת ההגדרות", exact: true }).click();
+  await page.getByText("ההגדרות נשמרו.", { exact: true }).waitFor();
+  assert.deepEqual(state.system.config, { ...config, accessMode: "timed" }, "the other tariffs keep their stored values");
   await page.locator('[data-pay-tab="preview"]').click();
-  assert.equal(await page.locator(".pay-sharing img").count(), 0);
-  assert.equal(await page.locator('.pay-sharing a[href*="/pay/point/"]').count(), 0);
+  assert.match(await page.locator(".pay-customer-preview").textContent(), /60 דקות/);
+  assert.equal(await page.getByLabel("קישור לתצוגה מקדימה", { exact: true }).inputValue(), `https://wifigate.io/pay/point/?id=${PUBLIC}&lang=he`);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
   assert.deepEqual(errors, []);
-  await shot(page, "pay-example-he-mobile");
+  await shot(page, "pay-preview-he-mobile");
+});
+
+test("Pay prices a stay, checks a ticket, closes a stay and refunds a ticket, without opening or charging", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, state, errors } = await setup(t, browser);
+  const ticket = (id, number, details) => ({
+    id, number, paymentMode: "mock", chargedMinor: 0, currency: "ILS", canOpen: false,
+    verifiedAt: new Date().toISOString(), validUntil: new Date(Date.now() + 600_000).toISOString(), ...details,
+  });
+  state.system = {
+    ...system(), organization: { id: "fixture-org", name: "Harbour organization" }, config: { ...config, accessMode: "metered" },
+    paymentActivity: [
+      ticket(STAY, "WGT-8KY2-4CVR", { accessMode: "metered", status: "inside", priceMinor: 0, entryAt: new Date().toISOString() }),
+      ticket(TICKET, "WGT-3KY2-4CVR", { accessMode: "single-entry", status: "payment_verified", priceMinor: 1500 }),
+    ],
+  };
+  await enter(page, origin);
+  await page.locator(`[data-system-id="${ID}"] button`).click();
+  await page.getByLabel("Duration in minutes", { exact: true }).fill("90");
+  await page.getByRole("button", { name: "Calculate price", exact: true }).click();
+  await page.locator(".pay-estimate output").getByText("₪12.00", { exact: true }).waitFor();
+
+  await page.locator('[data-pay-tab="activity"]').click();
+  const row = number => page.locator(".pay-ledger-row").filter({ hasText: number });
+  await page.locator(".pay-staff summary").click();
+  const token = `WGT1.${"t".repeat(40)}.${"s".repeat(86)}`;
+  await page.getByLabel("Ticket code", { exact: true }).fill(token);
+  await page.getByRole("button", { name: "Check ticket", exact: true }).click();
+  await page.locator(".pay-staff output").getByText("Valid · WGT-3KY2-4CVR · ₪15.00", { exact: true }).waitFor();
+  assert.equal(await page.getByLabel("Ticket code", { exact: true }).inputValue(), "", "the ticket code does not stay on the screen");
+
+  for (const [number, action, label, confirm, message, status] of [
+    ["WGT-8KY2-4CVR", "Close stay", "Reason for closure after checking the exit", "Confirm closure", "Stay closed without a command to the controller.", "closed"],
+    ["WGT-3KY2-4CVR", "Refund", "Refund reason", "Confirm refund", "Ticket refunded and invalidated.", "refunded"],
+  ]) {
+    await row(number).getByRole("button", { name: action, exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel(label, { exact: true }).fill("Checked at the exit");
+    await dialog.getByRole("button", { name: confirm, exact: true }).click();
+    await page.getByText(message, { exact: true }).waitFor();
+    assert.equal(await dialog.count(), 0);
+    assert.equal(await row(number).locator(".pay-state").getAttribute("data-state"), status);
+    assert.equal(await row(number).getByRole("button").count(), 0, "a finished ticket offers no further action");
+  }
+  const changes = state.calls.filter(call => call.method !== "GET");
+  assert.deepEqual(changes.map(call => [call.path.replace("/api/v1/pay/", ""), call.body]), [
+    [`systems/${ID}/estimate`, { minutes: 90, version: 1 }],
+    [`systems/${ID}/verify`, { token }],
+    [`tickets/${STAY}/close`, { reason: "Checked at the exit" }],
+    [`tickets/${TICKET}/refund`, { reason: "Checked at the exit" }],
+  ]);
+  assert.equal(state.calls.some(call => call.path.includes(token) || call.query.includes(token)), false, "a ticket code never enters an address");
+  assert.deepEqual(errors, []);
 });
 
 test("Pay unlink requires confirmation and changes only its selected product link", async t => {
@@ -228,18 +327,18 @@ test("Pay respects server payment modes and displays tariff amount with the corr
   state.system.config.accessMode = "metered";
   await enter(page, origin);
   const card = page.locator(`[data-system-id="${ID}"]`);
-  assert.equal(await card.locator(".pay-card-facts").count(), 0, "inventory cards share Manager layout; tariff details stay in the workspace");
+  assert.match(await card.locator(".pay-card-rate").textContent(), /Pay on exit.*8\.00.*per hour/);
   await card.getByRole("button").click();
-  assert.match(await page.locator(".pay-overview-card").nth(1).textContent(), /8\.00.*per hour/);
+  assert.match(await page.locator(".pay-desk .pay-rate").textContent(), /8\.00.*per hour/);
   await page.locator('[data-pay-tab="settings"]').click();
-  await page.getByText("This information is visible to anyone who opens the public preview link.", { exact: true }).first().waitFor();
+  await page.getByText("The name and instructions appear when the code is scanned.", { exact: true }).waitFor();
   assert.equal(await page.getByLabel("Point name shown to the visitor").getAttribute("maxlength"), "80");
   assert.equal(await page.getByLabel("Visitor instructions").getAttribute("maxlength"), "300");
   state.system.config.accessMode = "timed";
   state.system.capabilities.paymentModes = ["timed"];
   await page.getByRole("button", { name: "My systems", exact: true }).click();
   await page.locator(`[data-system-id="${ID}"] button`).click();
-  assert.match(await page.locator(".pay-overview-card").nth(1).textContent(), /12\.00.*60 minutes/);
+  assert.match(await page.locator(".pay-desk .pay-rate").textContent(), /12\.00.*60 minutes/);
   await page.locator('[data-pay-tab="settings"]').click();
   await page.locator('select[name="accessMode"] option[value="timed"]').waitFor({ state: "attached" });
   assert.deepEqual(await page.getByLabel("Tariff type", { exact: true }).locator("option").evaluateAll(options => options.map(option => option.value)), ["timed"]);
@@ -265,7 +364,7 @@ test("Pay retries an uncertain save with the same idempotency key and never appl
   await page.getByText("We could not complete the action.", { exact: false }).waitFor();
   assert.equal(state.system.version, 2, "the first change reached the server");
   await page.getByRole("button", { name: "Save settings", exact: true }).click();
-  await page.getByText("Settings saved. Payments are not active.", { exact: true }).waitFor();
+  await page.getByText("Settings saved.", { exact: true }).waitFor();
   const saves = state.calls.filter(call => call.path.endsWith("/config"));
   assert.equal(saves.length, 2);
   assert.equal(saves[0].headers["idempotency-key"], saves[1].headers["idempotency-key"]);
@@ -276,35 +375,40 @@ test("Pay retries an uncertain save with the same idempotency key and never appl
 
 test("Pay request errors keep account signed in, support retry and give an honest empty state", async t => {
   const { origin, browser } = await startSite(t);
-  const { page, state, calls, errors } = await setup(t, browser);
+  const { page, state, errors } = await setup(t, browser);
   state.listError = 503;
-  await page.goto(origin + "/dashboard/pay/");
+  await open(page, origin);
   await page.getByRole("button", { name: "Try again", exact: true }).waitFor();
   state.listError = null; state.items = [];
   await page.getByRole("button", { name: "Try again", exact: true }).click();
   await page.getByText("Your first system starts here", { exact: true }).waitFor();
-  assert.equal(await page.locator(".pay-system-grid:not(details *) .pay-system-card").count(), 0);
+  assert.equal(await page.locator(".pay-system-card").count(), 0);
   state.denied = true;
   await page.getByRole("button", { name: "Refresh", exact: true }).click();
   await page.getByText("Access to this action is unavailable.", { exact: false }).waitFor();
-  assert.equal(calls.includes("signout"), false);
+  assert.deepEqual(await page.evaluate(() => window.sessionErrors), [], "a refusal by Pay does not end the session");
   assert.deepEqual(errors, []);
 });
 
-test("Pay paginates systems and filters the loaded list without inventing an account total", async t => {
+test("Pay paginates systems, counts only the loaded ones and filters them", async t => {
   const { origin, browser } = await startSite(t);
   const { page, state } = await setup(t, browser);
   state.next = true;
   await enter(page, origin);
-  assert.equal(await page.locator(".pay-system-grid:not(details *) .pay-system-card").count(), 1);
-  await page.getByRole("button", { name: "Load more systems", exact: true }).click();
+  const row = page.locator('.manager-systems-row[data-row="none"]');
+  assert.equal(await page.locator(".pay-system-card").count(), 1);
+  assert.equal(await row.locator("header .manager-muted").textContent(), "1 system");
+  const more = page.getByRole("button", { name: "Load more systems", exact: true });
+  await more.click();
   await page.locator(`[data-system-id="${OTHER}"]`).waitFor();
-  assert.equal(await page.locator(".pay-system-grid:not(details *) .pay-system-card").count(), 2);
-  assert.equal(await page.locator(".pay-count").count(), 0, "the shared inventory does not imply a complete account total");
+  assert.equal(await page.locator(".pay-system-card").count(), 2);
+  assert.equal(await row.locator("header .manager-muted").textContent(), "2 systems");
+  assert.equal(await more.count(), 0, "nothing more to load");
   assert.equal(state.calls.some(call => call.path === "/api/v1/pay/systems" && call.query.includes("cursor=fixture-cursor")), true);
-  await page.getByRole("searchbox", { name: "Search loaded systems" }).fill("Second");
-  assert.equal(await page.locator(`.pay-system-grid:not(details *) .pay-system-card`).count(), 1);
+  await page.getByRole("searchbox", { name: "Search systems in No organization", exact: true }).fill("Second");
+  assert.equal(await page.locator(`[data-system-id="${ID}"]`).isVisible(), false);
   assert.equal(await page.locator(`[data-system-id="${OTHER}"]`).isVisible(), true);
+  assert.equal(await row.locator("header .manager-muted").textContent(), "1 of 2");
 });
 
 test("Pay rejects an unsafe public link and fits a narrow RTL phone without horizontal overflow", async t => {
@@ -315,7 +419,7 @@ test("Pay rejects an unsafe public link and fits a narrow RTL phone without hori
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
   await page.locator(`[data-system-id="${ID}"] button`).click();
   await page.locator('[data-pay-tab="preview"]').click();
-  assert.equal(await page.locator(".pay-sharing img,.pay-sharing a").count(), 0);
+  assert.equal(await page.locator(".pay-sharing :is(img,a,input)").count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
   assert.deepEqual(errors, []);
 });
@@ -333,7 +437,7 @@ test("Pay clears private content on account change and ignores the previous acco
     return route.fulfill({ json: { system: { ...system(), name: "Previous account private name" }, paymentsEnabled: false } });
   });
   await page.locator(`[data-system-id="${ID}"] button`).click(); await reached;
-  await page.evaluate(() => window.fixtureChangeUser("second-account"));
+  await page.evaluate(() => window.openPayAs("second-account"));
   await page.locator(".pay-error").waitFor();
   release();
   await page.waitForTimeout(100);
@@ -342,29 +446,30 @@ test("Pay clears private content on account change and ignores the previous acco
   assert.deepEqual(errors, []);
 });
 
-test("Pay platform entry requires global WIFIGATE admin plus verified MFA and has a scoped dedicated route", async t => {
+test("Pay's closed addresses open the dashboard for every account and never reach Pay", { concurrency: true }, async t => {
   const { origin, browser } = await startSite(t);
-  for (const options of [{ platformRole: null, verified: true }, { platformRole: "admin", verified: false }, { platformRole: "admin", verified: true }]) {
-    await t.test(JSON.stringify(options), async t => {
-      const { page, errors } = await setup(t, browser, options);
-      await enter(page, origin);
-      const allowed = options.platformRole === "admin" && options.verified;
-      assert.equal(await page.locator(".pay-management-entry").count(), 0);
-      assert.equal(await page.locator("#platform-admin-management").isVisible(), false);
-      await page.goto(origin + "/dashboard/pay/platform/");
-      if (allowed) {
-        await page.locator("#platform-admin-management h2").waitFor();
-        assert.equal(new URL(page.url()).pathname, "/dashboard/platform/");
-        assert.equal(new URL(page.url()).searchParams.get("product"), "pay");
-      } else {
-        if (options.platformRole !== "admin") await page.getByText("This page is available to WIFIGATE administrators only.").waitFor();
-        else await page.locator("#platform-security").waitFor();
+  await Promise.all([{ platformRole: null, verified: true }, { platformRole: "admin", verified: false }, { platformRole: "admin", verified: true }].map(options =>
+    t.test(JSON.stringify(options), async t => {
+      const { page, state, errors } = await setup(t, browser, options);
+      page.setDefaultTimeout(15_000);
+      for (const address of ["/dashboard/pay/", "/dashboard/pay/platform/"]) {
+        await page.goto(origin + address);
+        await page.waitForURL(origin + "/dashboard/");
+        await waitForDashboardStartup(page);
+        assert.equal(await page.locator("#pay-root, .pay-dashboard").count(), 0);
         assert.equal(await page.locator("#platform-admin-management").isVisible(), false);
       }
+      assert.deepEqual(state.calls, [], "nothing is asked of Pay's server");
       assert.deepEqual(errors, []);
-    });
-  }
+    })));
 });
+
+// The public point's page is closed too, and its script is still built. This is
+// the part of the former page that the script fills.
+const servePublicPoint = (context, origin) => context.route(
+  url => url.origin === origin && url.pathname === "/pay/point/",
+  route => route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/pay-dashboard.css"><script type="module" src="/js/pay-point.bundle.js"></script></head><body class="pay-public"><main id="main-content"><section id="pay-point" class="pay-panel" aria-live="polite" aria-busy="true"></section><p class="pay-public-footer"></p></main></body></html>` }),
+);
 
 test("Pay public point is an unauthenticated safe informational preview with no payment or opening control", async t => {
   const { origin, browser } = await startSite(t);
@@ -373,6 +478,7 @@ test("Pay public point is an unauthenticated safe informational preview with no 
       const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 950 } });
       t.after(() => context.close());
       const calls = [], errors = [];
+      await servePublicPoint(context, origin);
       await context.route("**/api/v1/pay/points/**", route => {
         calls.push(route.request());
         return route.fulfill({ json: { point: { id: PUBLIC, ...config, accessMode: language === "en" ? "metered" : "timed", displayName: '<img src=x onerror="alert(1)">', status: "preview_only", paymentsEnabled: false, canPay: false }, paymentsEnabled: false } });
@@ -397,6 +503,7 @@ test("Pay public preview rejects an invalid link and fails closed if the server 
   const { origin, browser } = await startSite(t);
   const context = await browser.newContext(); t.after(() => context.close());
   const page = await context.newPage(); let calls = 0;
+  await servePublicPoint(context, origin);
   await context.route("**/api/v1/pay/points/**", route => { calls++; return route.fulfill({ json: { point: { id: PUBLIC, ...config, canPay: true, paymentsEnabled: true }, paymentsEnabled: true } }); });
   await page.goto(origin + "/pay/point/?id=invalid");
   await page.getByRole("heading", { name: "Point unavailable", exact: true }).waitFor();
@@ -408,17 +515,19 @@ test("Pay public preview rejects an invalid link and fails closed if the server 
   assert.equal(await page.locator("#pay-point").getByRole("button", { name: /pay|open|charge/i }).count(), 0);
 });
 
-test("Pay lists the Roller Shutter example, and its own eligibility names Roller Shutter as the reason", async t => {
+test("Pay names Roller Shutter as the reason a system has no payment point", async t => {
   const { origin, browser } = await startSite(t);
-  for (const [language, label, reason] of [
-    ["en", "Roller Shutter · 2 controllers", "Payment point configuration is not supported for a Roller Shutter."],
-    ["he", "תריס חשמלי · 2 בקרים", "תריס חשמלי אינו תומך בהגדרת נקודת תשלום."],
+  for (const [language, size, reason] of [
+    ["en", "2 controllers", "Payment point configuration is not supported for a Roller Shutter."],
+    ["he", "2 בקרים", "תריס חשמלי אינו תומך בהגדרת נקודת תשלום."],
   ]) {
     const { page, state, errors } = await setup(t, browser);
-    await enter(page, origin, language === "he" ? "he" : undefined);
-    await page.getByText(language === "he" ? "דוגמאות" : "Examples", { exact: true }).click();
-    const card = page.locator('[data-system-id="example-roller-shutter"]');
-    assert.equal(await card.locator(".manager-muted").textContent(), label);
+    // The server offers no payment mode for a push-button system.
+    state.system = { ...system(), type: "dual-control", category: "ROLLER_SHUTTER", systemIds: ["fixture-up", "fixture-down"], capabilities: { paymentModes: [], paymentsEnabled: false, physicalOpening: false } };
+    await enter(page, origin, language);
+    const card = page.locator(`[data-system-id="${ID}"]`);
+    // The type keeps its product name in Hebrew too, as in Manager.
+    assert.deepEqual(await card.locator(".manager-system-meta > span").allTextContents(), ["Roller Shutter", size]);
     assert.equal(await card.locator(".manager-icon img").getAttribute("src"), "/assets/host-icons/dual-control-roller-shutter-small.svg");
     await card.locator("button").click();
     await page.locator('[data-pay-tab="settings"]').click();

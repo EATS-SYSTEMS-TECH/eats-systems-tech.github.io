@@ -11,9 +11,9 @@ export function payRequest<T = Record<string, unknown>>(
   const read = method === "GET" && (/^\/api\/v1\/pay\/(?:me|systems)(?:\?[A-Za-z0-9_=&%-]+)?$/.test(path) || /^\/api\/v1\/pay\/systems\/[a-f0-9]{64}$/.test(path));
   const change = method === "PATCH" && /^\/api\/v1\/pay\/systems\/[a-f0-9]{64}\/config$/.test(path);
   const removeOrAssign = method === "POST" && /^\/api\/v1\/pay\/systems\/[a-f0-9]{64}\/(?:remove|organization)$/.test(path);
-  const refund = method === "POST" && /^\/api\/v1\/pay\/tickets\/[a-f0-9]{64}\/refund$/.test(path) && !!key;
+  const refundOrClose = method === "POST" && /^\/api\/v1\/pay\/tickets\/[a-f0-9]{64}\/(?:refund|close)$/.test(path) && !!key;
   const inspect = method === "POST" && /^\/api\/v1\/pay\/systems\/[a-f0-9]{64}\/(?:estimate|verify)$/.test(path);
-  if ((!read && !change && !removeOrAssign && !refund && !inspect) || (method === "GET" && data !== undefined)) throw new Error("invalid-request");
+  if ((!read && !change && !removeOrAssign && !refundOrClose && !inspect) || (method === "GET" && data !== undefined)) throw new Error("invalid-request");
   return authenticatedRequest<T>(profileApi, user, {
     url: path, method, ...(data === undefined ? {} : { data }),
     ...(key ? { headers: { "Idempotency-Key": key } } : {}),
