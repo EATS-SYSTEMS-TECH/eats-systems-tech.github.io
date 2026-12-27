@@ -74,3 +74,18 @@ test("Manager CSV errors identify invalid record rows without changing the wire 
   });
   assert.throws(() => parseManagerCsv("Country,Local,Name,Email,Floor,Apt,Parking\n972,501234567,Dana,dana@example.com,0,0,0"), /INVALID_CSV/);
 });
+
+test("signed floors survive CSV round trips without changing apartment, parking or formula escaping", () => {
+  for (const floor of [-32768,-1,0,32767,65535]) {
+    const row = [...managerCsvExampleRows[0]];
+    row[4] = floor;
+    assert.deepEqual(parseManagerCsv(encodeManagerCsv([row])), [row]);
+  }
+  for (const [field,value] of [[4,-32769],[4,65536],[4,"-2+3"],[4,-1.5],[5,-1],[6,-1]]) {
+    const row = [...managerCsvExampleRows[0]];
+    row[field] = value;
+    const csv = encodeManagerCsv([row]);
+    if (value === "-2+3") assert.ok(csv.includes("'-2+3"));
+    assert.throws(() => parseManagerCsv(csv), /INVALID_CSV/);
+  }
+});

@@ -130,7 +130,8 @@ export function createManagerCsvDialog({
         ["Email", t("כתובת אימייל תקינה", "A valid email address")],
         ["Country", t("קידומת מדינה, למשל 972, ללא +", "Country code, e.g. 972, without +")],
         ["Local", t("מספר מקומי ללא קידומת מדינה. אפס מוביל אחד יוסר.", "Local phone without country code. One leading zero is removed.")],
-        ["Floor / Apt", t("מספר שלם בין 0 ל־65535; 0 אם אין", "Whole number from 0 to 65535; use 0 when unused")],
+        ["Floor", t("מספר שלם מ־⁦-32768⁩ עד 65535. קומת קרקע או לובי היא 0", "Whole number from -32768 to 65535. Use 0 for ground level or lobby")],
+        ["Apt", t("מספר שלם מ־0 עד 65535. אם אין דירה, הזינו 0", "Whole number from 0 to 65535. Use 0 when unused")],
         ["Parking", t("מספר שלם בין 0 ל־4294967295; 0 אם אין", "Whole number from 0 to 4294967295; use 0 when unused")],
       ];
       for (const [name, value] of help) {

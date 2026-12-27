@@ -97,10 +97,11 @@ export function parseManagerCsv(text) {
     if (phones.has(phone)) throw csvError("DUPLICATE_PHONE", index + 2, "Local");
     phones.add(phone);
     for (let n = 4; n < 7; n++) {
-      if (!/^\d+$/.test(values[n])) throw csvError("INVALID_CSV", index + 2, managerCsvHeader[n]);
+      if (!(n === 4 ? /^-?\d+$/ : /^\d+$/).test(values[n])) throw csvError("INVALID_CSV", index + 2, managerCsvHeader[n]);
       values[n] = Number(values[n]);
       if (
         !Number.isSafeInteger(values[n]) ||
+        values[n] < (n === 4 ? -32768 : 0) ||
         values[n] > (n === 6 ? 0xffffffff : 65535)
       )
         throw csvError("INVALID_CSV", index + 2, managerCsvHeader[n]);
@@ -122,7 +123,14 @@ export function encodeManagerCsv(rows) {
       managerCsvHeader.map(cell).join(","),
       ...rows.map((row) =>
         [2,3,0,1,4,5,6]
-          .map((i) => cell(Array.isArray(row) ? row[i] : row[managerColumns[i]]))
+          .map((i) => {
+            const value = Array.isArray(row) ? row[i] : row[managerColumns[i]];
+            // Only a complete decimal floor may keep its minus. Escape
+            // formulas and every other untrusted value as usual.
+            if (i === 4 && /^-\d{1,5}$/.test(String(value)) && Number(value) >= -32768)
+              return '"' + Number(value) + '"';
+            return cell(value);
+          })
           .join(","),
       ),
     ].join("\r\n")

@@ -3187,9 +3187,11 @@ export function createManagerDashboard({
     editor.dataset.peopleForm = "true";
     editor.elements.email.required = true;
     for (const key of ["floorNumber", "apartmentNumber", "parkingNumber"]) {
-      editor.elements[key].value = "0";
-      editor.elements[key].defaultValue = "0";
-      editor.elements[key].min = "0";
+      // A new person starts with blank cells. An omitted location is sent
+      // as the existing numeric zero. Editing still displays stored values.
+      editor.elements[key].required = false;
+      editor.elements[key].dir = "ltr";
+      editor.elements[key].min = key === "floorNumber" ? "-32768" : "0";
       editor.elements[key].max =
         key === "parkingNumber" ? "4294967295" : "65535";
     }

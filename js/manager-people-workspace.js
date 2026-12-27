@@ -170,6 +170,7 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
     input.type = "search";
     input.autocomplete = "off";
     input.placeholder = t("מספר", "No.");
+    input.dir = "ltr";
     input.dataset.locationSearch = key;
     card.append(managerLocationArt(art), el("span", label), input);
     locationSearch.append(card);
@@ -216,7 +217,9 @@ export function organizeManagerPeople(content, { language, tab, rows, editor, st
         // The label shows only in the stacked mobile layout, where the header is hidden.
         cell.dataset.label = label;
         if (value === "") cell.dataset.empty = "";
-        cell.append(el("span", value === "" ? "—" : String(value)));
+        const number = el("bdi", value === "" ? "—" : String(value));
+        number.dir = "ltr";
+        cell.append(number);
         return cell;
       });
       row.replaceChildren(person, phone, ...location, actions);

@@ -133,7 +133,13 @@ test("People workspace keeps real/example CRUD, CSV and loaded-record search acc
       await workspace.getByText('Updated resident',{exact:true}).waitFor();
       await workspace.getByRole('button',{name:copy('הוספת משתמש','Add user'),exact:true}).click();
       for(const [key,value] of Object.entries({countryCode:'972',localNumber:'509999990',name:'Added resident',email:'added@example.test'})) await form.locator(`[name="${key}"]`).fill(value);
-      assert.equal(await form.locator('[name="floorNumber"]').inputValue(),'0');
+      for (const key of ["floorNumber","apartmentNumber","parkingNumber"]) {
+        const field = form.locator('[name="'+key+'"]');
+        assert.equal(await field.inputValue(),'');
+        await field.fill('-1');
+        assert.equal(await field.evaluate(input=>input.checkValidity()),key==='floorNumber');
+        if (key!=="floorNumber") await field.fill('');
+      }
       assert.equal(await page.getByRole('dialog',{name:copy('הוספת משתמש','Add user')}).isVisible(),true,'add opens the modal popup');
       await form.getByRole('button',{name:copy('הוספת משתמש','Add user'),exact:true}).click();
       await page.locator('dialog.manager-confirm-dialog').getByRole('button',{name:copy('אישור','Confirm'),exact:true}).click();
@@ -148,6 +154,8 @@ test("People workspace keeps real/example CRUD, CSV and loaded-record search acc
       const apartment=workspace.getByRole('searchbox',{name:copy('דירה','Apartment'),exact:true});
       const parking=workspace.getByRole('searchbox',{name:copy('חניה','Parking'),exact:true});
       assert.equal(await workspace.locator('.manager-people-location-filter svg.manager-location-art').count(),3,'each location search has its illustration');
+      await floor.fill('-1');
+      await workspace.getByText('Added resident',{exact:true}).waitFor();
       await floor.fill('3');
       assert.equal(await workspace.locator('tbody tr:visible').count(),4,'floor search matches the floor exactly');
       await apartment.fill('12');
