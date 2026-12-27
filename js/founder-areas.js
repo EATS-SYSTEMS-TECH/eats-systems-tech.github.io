@@ -2,10 +2,8 @@ import { localeQuery, siteLocale } from "./site-locale.js";
 import { reviewAdminCopy } from "./reviews-admin-copy.js";
 import { hostApiBaseUrl } from "./host-api-config.js";
 
-// The permanent founder-only areas under /dashboard/, in the order the profile shows
-// them. The dashboard bar uses the same names, so an area is called the same
-// everywhere. Every page and its API check the founder role on their own; this
-// list grants nothing.
+// Permanent areas in navigation bar order. The dashboard home groups the same
+// destinations by topic with shorter labels. Pages and APIs check access.
 export const founderAreaIds = Object.freeze(["platform", "reservations", "sales", "factory", "social-media"]);
 
 export function cloudReportAvailable(identity) {

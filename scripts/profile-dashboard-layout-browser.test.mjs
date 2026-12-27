@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { profileDashboardCopy, profilePlanOpenLabels } from "../js/profile-dashboard-copy.js";
-import { founderAreaName } from "../js/founder-areas.js";
+import { founderTopics } from "../js/founder-topics.js";
 import { homeCopy } from "../js/dashboard-home-copy.js";
 import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
 import { localePrefix, localeQuery } from "../js/site-locale.js";
@@ -81,13 +81,29 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     assert.ok(await account.isVisible());
     await page.keyboard.press("Escape");
     const founders = page.locator(".dashboard-home > #home-founders");
-    assert.equal(await founders.getByRole("heading").innerText(), homeCopy(language, "founderTitle"));
-    assert.deepEqual(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.map((tile) => [tile.innerText.trim(), tile.getAttribute("href")])),
-      ["platform", "reservations", "sales", "factory", "social-media"].map((id) => [founderAreaName(language, id), `/dashboard/${id}/` + localeQuery(language)]));
-    assert.ok(await founders.locator(".founder-tile").evaluateAll((tiles) => tiles.every((tile) => {
-      const { width, height } = tile.getBoundingClientRect();
-      return Math.abs(width - height) < 1 && tile.scrollWidth <= tile.clientWidth && tile.scrollHeight <= tile.clientHeight + 1;
-    })), "The four founder areas are square tiles that hold their names");
+    assert.equal(await founders.getByRole("heading", { level: 2 }).innerText(), homeCopy(language, "founderTitle"));
+    const topics = founderTopics(language);
+    const sections = founders.locator(".founder-topic");
+    assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(section => [
+      section.dataset.topic, [...section.querySelectorAll(".founder-tile")].map(tile => tile.dataset.founderArea),
+    ])), [
+      ["operations", ["reservations", "factory"]],
+      ["marketing", ["sales", "social-media"]],
+      ["management", ["platform"]],
+    ]);
+    assert.deepEqual(await sections.getByRole("heading", { level: 3 }).allTextContents(), topics.map(topic => topic.title));
+    // This account has neither the reviews service nor a cloud report.
+    const visibleTiles = topics.flatMap(topic => topic.tiles).filter(tile => !["reviews", "cloud-profitability"].includes(tile.id));
+    const tiles = founders.locator(".founder-tile");
+    assert.deepEqual(await tiles.evaluateAll(nodes => nodes.map(tile => [
+      tile.querySelector("strong").textContent, tile.querySelector(".founder-tile__description").textContent, tile.getAttribute("href"),
+    ])), visibleTiles.map(({ id, title, description }) => [title, description, `/dashboard/${id}/` + localeQuery(language)]));
+    const checkFounderTiles = async () => {
+      assert.ok(await tiles.evaluateAll(nodes => nodes.every(tile =>
+        tile.offsetHeight >= 44 && tile.scrollWidth <= tile.clientWidth + 1 && tile.scrollHeight <= tile.clientHeight + 1
+      )), "The founder tiles fit their localized titles and descriptions");
+    };
+    await checkFounderTiles();
     const viewport = await page.evaluate(() => ({
       width: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -96,6 +112,7 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     assert.ok(viewport.scrollWidth <= viewport.width,
       `Document is ${viewport.scrollWidth}px wide at a ${viewport.width}px viewport`);
     await page.setViewportSize({ width: 1440, height: 1000 });
+    await checkFounderTiles();
     const cards = await plans.locator(".product-tile").evaluateAll(nodes => nodes.map(node => {
       const box = node.getBoundingClientRect();
       return [box.top, node.querySelector(".profile-plan-footer").getBoundingClientRect().top, node.scrollWidth <= node.clientWidth + 1];
@@ -107,6 +124,42 @@ test("localized dashboard cards and the account drawer fit phones and desktops",
     await page.keyboard.press("Escape");
     assert.deepEqual(errors, []);
   })));
+});
+
+test("All founder tools stay visible by topic across phone, tablet and desktop layouts", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, context, errors } = await scenario(browser, {
+    language: "he", platformRole: "admin", admin: true, enrolled: true, verified: true, cloudProfitabilityVersion: 1,
+  });
+  t.after(() => context.close());
+  await context.route("**/api/v1/shop/availability", route => route.fulfill({ json: { reviewsVersion: 1 } }));
+  await page.goto(origin + "/dashboard/?lang=he");
+  await page.locator("#founder-tile-reviews").waitFor();
+  const panel = page.locator("#home-founders");
+  assert.deepEqual(await panel.locator("h3").allTextContents(), ["תפעול וייצור", "שיווק ומכירות", "ניהול ובקרה"]);
+  assert.deepEqual(await panel.locator("strong").allTextContents(), [
+    "הזמנות ומלאי", "פס הייצור", "קופונים ומכירות", "מדיה חברתית", "ביקורות לקוחות", "ניהול הפלטפורמה", "ענן ורווחיות",
+  ]);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 990, 991, 1220, 1221, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await panel.evaluate(root => {
+      const links = [...root.querySelectorAll("a")];
+      const groups = [...root.querySelectorAll(".founder-topic")];
+      return {
+        columns: new Set(groups.map(group => group.offsetLeft)).size,
+        top: links.map(link => link.offsetTop),
+        fit: links.every(link => link.clientHeight >= 44 && link.scrollWidth <= link.clientWidth + 1 &&
+          link.scrollHeight <= link.clientHeight + 1 && link.getBoundingClientRect().right <= innerWidth &&
+          link.getBoundingClientRect().left >= 0),
+      };
+    });
+    assert.equal(layout.columns, width <= 990 ? 1 : 3, String(width));
+    assert.ok(layout.fit, String(width));
+    if (width > 1220) assert.equal(new Set(layout.top).size, 1);
+    if (width <= 990) assert.ok(layout.top.every((y, i) => !i || y > layout.top[i - 1]));
+  }
+  assert.deepEqual(errors, []);
 });
 
 test("generated admin pages keep the profile dashboard's layout scoped to the profile", async () => {

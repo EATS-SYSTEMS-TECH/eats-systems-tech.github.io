@@ -88,7 +88,8 @@ test("A verified founder can open the Hebrew tile and inspect financials and loa
   await open("/dashboard/", "he");
   const tile = page.locator("#home-founders #founder-tile-cloud-profitability");
   await tile.waitFor();
-  assert.equal(await tile.innerText(), "ענן ורווחיות");
+  assert.equal(await tile.locator("strong").innerText(), "ענן ורווחיות");
+  assert.equal(await tile.evaluate(node => node.closest(".founder-topic").dataset.topic), "management");
   assert.equal(requests.length, 0);
   await tile.click();
   await node("manager").waitFor();

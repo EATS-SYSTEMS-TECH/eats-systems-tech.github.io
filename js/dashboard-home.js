@@ -1,5 +1,6 @@
 import { homeCopy, homeGreeting } from "./dashboard-home-copy.js";
-import { cloudReportAvailable, founderAreaIds, founderAreaName, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js";
+import { cloudReportAvailable, founderAreaPath, founderReviewsAvailable } from "./founder-areas.js";
+import { founderTopics } from "./founder-topics.js";
 import { createIllustrationPicker } from "./dashboard-illustration.js";
 import { managerUiIcon } from "./manager-ui-icons.js";
 import { entitledProductIds, visibleProductIds } from "./platform-model.js";
@@ -16,6 +17,7 @@ function icon(kind) {
   const graphic = managerUiIcon(kind);
   const path = {
     close: "M6 6 18 18M6 18 18 6",
+    chevron: "M9 6l6 6-6 6",
     receipt: "M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2ZM9 9h6m-6 5h5",
     lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2",
     rays: "m6 12 3-9m3 13 9-7m-6 13 8-1",
@@ -263,27 +265,40 @@ export function createDashboardHome({ language, avatar }) {
     if (!allowed) return;
     const title = node("h2", null, t("founderTitle"));
     title.id = "home-founders-title";
-    const grid = node("div", "founder-tiles");
-    function addTile(id) {
+    const topics = node("div", "founder-topics");
+    function addTile(grid, { id, title, description }) {
       const tile = node("a", "founder-tile");
       tile.id = `founder-tile-${id}`;
       tile.dataset.founderArea = id;
       tile.href = founderAreaPath(language, id);
-      const picture = node("span", "founder-tile__picture home-tiled");
+      const picture = node("span", "founder-tile__picture");
       picture.setAttribute("aria-hidden", "true");
       picture.append(node("span", "founder-tile__art"));
       const label = node("span", "founder-tile__label");
-      label.append(node("strong", null, founderAreaName(language, id)), icon("arrow"));
-      tile.append(picture, label);
+      label.append(node("strong", null, title), node("span", "founder-tile__description", description));
+      tile.append(picture, label, icon("chevron"));
       grid.append(tile);
     }
-    founderAreaIds.forEach(addTile);
-    if (cloudReportAvailable(account)) addTile("cloud-profitability");
-    founderAreas.replaceChildren(title, grid);
+    for (const topic of founderTopics(language)) {
+      const group = node("section", "founder-topic");
+      group.dataset.topic = topic.id;
+      const heading = node("h3", null, topic.title);
+      heading.id = "founder-topic-" + topic.id;
+      group.setAttribute("aria-labelledby", heading.id);
+      const grid = node("div", "founder-tiles");
+      for (const tile of topic.tiles) {
+        if (tile.id === "cloud-profitability" && !cloudReportAvailable(account)) continue;
+        if (tile.id === "reviews") {
+          void founderReviewsAvailable().then(enabled => {
+            if (enabled && grid.isConnected) addTile(grid, tile);
+          });
+        } else addTile(grid, tile);
+      }
+      group.append(heading, grid);
+      topics.append(group);
+    }
+    founderAreas.replaceChildren(title, topics);
     section.after(founderAreas);
-    void founderReviewsAvailable().then(enabled => {
-      if (enabled && grid.isConnected) addTile("reviews");
-    });
   }
 
   return { clear, updateAccount, updateProducts, showFounderAreas, t };

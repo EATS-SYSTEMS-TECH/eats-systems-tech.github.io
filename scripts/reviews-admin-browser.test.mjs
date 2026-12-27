@@ -73,7 +73,8 @@ test("Verified founder enters from the Hebrew dashboard, pages and publishes wit
   await open("", "he");
   const tile = page.locator("#home-founders #founder-tile-reviews");
   await tile.waitFor();
-  assert.equal(await tile.innerText(), "ביקורות");
+  assert.equal(await tile.locator("strong").innerText(), "ביקורות לקוחות");
+  assert.equal(await tile.evaluate(node => node.closest(".founder-topic").dataset.topic), "marketing");
   await tile.click();
   await page.locator(".review-card").waitFor();
   assert.equal(await page.locator(".founder-nav [aria-current]").textContent(), "ביקורות");
