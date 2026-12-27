@@ -73,6 +73,9 @@ body[data-product="pay"] .manager-organization-picker-search:focus-visible,
 .pay-dashboard .manager-setup-guide > .manager-setup-update { background: #f5fcf8; border-color: var(--pay-tint-line); }
 body[data-product="pay"] .manager-setup-guide > summary::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23157347' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.6-2.5 2-2.5 3.5'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E"); }
 .pay-dashboard .manager-progress { background: #f5fcf8; border-color: var(--pay-tint-line); color: var(--pay-strong); }
+/* The waiting picture. Manager and Host size it in css/manager-dialogs.css, which Pay does not load. */
+.pay-dashboard .manager-page-loading-emblem { width: min(300px, 100%); height: auto; border: 0; background: transparent; box-shadow: none; }
+.pay-dashboard .manager-page-loading-emblem img { width: 100%; height: auto; }
 .pay-dialog.manager-confirm-dialog::backdrop { background: #102d2099; }
 
 /* Product-only content; shell, cards, disclosures, tabs and dialogs stay shared. */

@@ -59,13 +59,31 @@ export function payTariff(config, language = "en") {
   return `${amount} · ${unit}`;
 }
 
-export function createPayDashboard({ root, user, language = "en", api, onProfile = () => {} }) {
+export function createPayDashboard({ root, user, language = "en", api, onProfile = () => {}, ensureRecent = async () => {} }) {
   const t = (he, en) => workspaceText(language, he, en);
   const rawRequest = api ?? ((path, method = "GET", body, key) => payRequest(user, path, method, body, key));
   const request = (path, method = "GET", body, key) => activity.track(
     method !== "GET" ? t("מעדכן את הנתונים…", "Updating data…") : path.endsWith("/me") ? t("טוען את סביבת העבודה…", "Loading your workspace…") : t("טוען מערכות…", "Loading systems…"),
-    () => rawRequest(path, method, body, key),
+    // A price estimate and a ticket check change nothing.
+    () => method === "GET" || /\/(?:estimate|verify)$/.test(path) ? rawRequest(path, method, body, key) : sendChange(path, method, body, key),
   );
+  // The server accepts a change only soon after a sign-in. It checks this before
+  // it touches anything, so a change it refused for this can be sent once more.
+  async function sendChange(...change) {
+    const guard = generation;
+    const verifyIdentity = async options => {
+      await activity.track(t("מאמת את הזהות…", "Verifying your identity…"), () => ensureRecent(options));
+      if (closed || guard !== generation) throw new Error("CANCELLED");
+    };
+    await verifyIdentity();
+    try {
+      return await rawRequest(...change);
+    } catch (error) {
+      if (error?.code !== "RECENT_REAUTH_REQUIRED") throw error;
+      await verifyIdentity({ force: true });
+      return rawRequest(...change);
+    }
+  }
   let closed = false, generation = 0, profile, items = [], nextCursor = null, selected, tab = "overview", busy = false, organizationId = null, listView = "systems";
   let activeDialog, organizationPicker;
   let lastFocus;
@@ -140,6 +158,12 @@ export function createPayDashboard({ root, user, language = "en", api, onProfile
     return b;
   }
   function errorText(error) {
+    const code = String(error?.code ?? error?.message);
+    if (code === "RECENT_REAUTH_REQUIRED") return t("נדרש אימות חשבון חדש לפני הפעולה. נסו שוב והשלימו את האימות.", "A new account verification is required. Try again and complete verification.");
+    if (code === "auth/popup-blocked") return t("הדפדפן חסם את חלון האימות. אפשרו חלונות קופצים לאתר ולחצו שוב.", "The browser blocked the verification window. Allow pop-ups for this site and try again.");
+    if (code === "auth/user-mismatch") return t("בחלון האימות נבחר חשבון אחר. בחרו את החשבון שמחובר לאתר. לא בוצע שינוי.", "A different account was chosen for verification. Choose the account you are signed in with. Nothing was changed.");
+    if (code === "auth/network-request-failed") return t("אין חיבור לאינטרנט לאימות החשבון. בדקו את החיבור ונסו שוב.", "There is no connection for account verification. Check the connection and try again.");
+    if (/^(?:auth\/|mfa-)/.test(code)) return t("אימות הזהות לא הושלם. לא בוצע שינוי.", "Identity verification was not completed. Nothing was changed.");
     if (error?.status === 409 || error?.code === "VERSION_CONFLICT") return t("הפרטים עודכנו במקביל. טענו את הפרטים העדכניים לפני שמירה נוספת.", "These details changed in another session. Load the latest details before saving again.");
     if (error?.status === 403) return t("הגישה לפעולה הזו אינה זמינה. רעננו את סביבת העבודה ובחרו ארגון מורשה.", "Access to this action is unavailable. Refresh the workspace and choose an authorized organization.");
     if (error?.status === 404) return t("המערכת אינה זמינה לחשבון הזה. ייתכן שהקישור אליה הוסר.", "This system is not available to this account. Its link may have been removed.");

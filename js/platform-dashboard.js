@@ -46,6 +46,7 @@ import { loadDashboardCopy, loadFounderCopy, loadManagerCopy, loadWorkspaceCopy,
 import { prepareFounderWorkspace } from "./founder-workspace.js";
 import { createFounderNav } from "./founder-nav.js";
 import { verifyManagerRecentIdentity } from "./manager-recent-identity.js";
+import { ensureRecentSignIn } from "./recent-sign-in.js";
 import { managerRequest as verifyManagerRequest } from "./api/index.js";
 import { watchSession } from "./platform-session.js";
 import {
@@ -646,6 +647,11 @@ async function refresh() {
   clearPrivate();
   const requestGeneration = generation;
   const user = currentUser;
+  const ensureRecent = (options) => ensureRecentSignIn({
+    user,
+    reauthenticate: () => reauthenticate(user, requestMfaChallenge),
+    isCurrent: () => currentUser === user && requestGeneration === generation,
+  }, options);
   const loadingTicket = startupLoading?.begin();
   let revealWorkspace = true, loadingFailed = false;
   $("#platform-status").textContent = copy.checking;
@@ -776,17 +782,7 @@ async function refresh() {
         return;
       }
       founders.addGuide(createPlatformManagementGuide({ language, onOpenRoles: () => openRoleGuide({ product: new URLSearchParams(location.search).get("product") ?? "host", language, current: {} }) }));
-      platformDirectory = createPlatformAdminDirectory({ root: directoryRoot, user, language, standalone: true,
-        ensureRecent: async () => {
-          const token = await user.getIdTokenResult();
-          const age = Date.now() / 1000 - Number(token.claims.auth_time ?? 0);
-          if (!Number.isFinite(age) || age < 0 || age > 240) {
-            await reauthenticate(user, requestMfaChallenge);
-            await user.getIdToken(true);
-          }
-          if (currentUser !== user || requestGeneration !== generation) throw new Error("session-changed");
-        },
-      });
+      platformDirectory = createPlatformAdminDirectory({ root: directoryRoot, user, language, standalone: true, ensureRecent });
     } else if (selectedProduct) {
       if (!canOpenProduct(identity, selectedProduct)) {
         revealWorkspace = false;
@@ -814,7 +810,7 @@ async function refresh() {
           directoryRoot.before(back);
           platformDirectory = createPlatformAdminDirectory({ root: directoryRoot, user, language, product: "pay" });
         } else {
-          payDashboard = createPayDashboard({ root: $("#pay-root"), user, language,
+          payDashboard = createPayDashboard({ root: $("#pay-root"), user, language, ensureRecent,
             onProfile: profile => managerProfile?.update({ ...profile, role: profile.personalRole ?? null, roles: [], platformRole: identity.platformRole }, identity.user),
           });
 

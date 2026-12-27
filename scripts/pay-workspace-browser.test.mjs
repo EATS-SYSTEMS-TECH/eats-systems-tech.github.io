@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { scenario, startSite, waitForDashboardStartup } from "./platform-test-fixtures.mjs";
-import { openPayPage } from "./lib/pay-workspace-page.mjs";
+import { openPayPage, openPayProduct } from "./lib/pay-workspace-page.mjs";
 
 const ID = "a".repeat(64), PUBLIC = "b".repeat(64), OTHER = "c".repeat(64), STAY = "d".repeat(64), TICKET = "e".repeat(64);
 const KEY = /^[a-f0-9-]{36}$/;
@@ -22,6 +22,8 @@ async function shot(page, name) {
   await page.evaluate(() => Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity).map(animation => animation.finished.catch(() => {}))));
   await page.screenshot({ path: path.join(evidence, name + ".png"), fullPage: true });
 }
+// A price estimate and a ticket check are sent as POST and change nothing.
+const isChange = call => call.method !== "GET" && !/\/(?:estimate|verify)$/.test(call.path);
 async function setup(t, browser, options = {}) {
   const fixture = await scenario(browser, { pay: "active", manager: "no-plan", verified: true, enrolled: true, ...options });
   t.after(() => fixture.context.close());
@@ -34,6 +36,8 @@ async function setup(t, browser, options = {}) {
     assert.equal(request.headers()["x-firebase-appcheck"], "browser-app-check");
     const fail = (status, code) => route.fulfill({ status, json: { error: { code } } });
     if (state.denied) return fail(403, "PAY_ACCESS_DENIED");
+    // The server accepts a change only within five minutes of a sign-in.
+    if (state.refusals && isChange({ path: url.pathname, method })) { state.refusals--; return fail(403, "RECENT_REAUTH_REQUIRED"); }
     if (url.pathname === "/api/v1/pay/me") return route.fulfill({ json: { user: { uid: "fixture-user", email: "fixture@example.test", name: "Fixture User" }, role: "user", personalRole: "user", canManageSystems: true, uploadEnabled: true, paymentsEnabled: false, organizations: [{ id: "fixture-org", name: "Harbour organization", role: state.organizationRole }, { id: "viewer-org", name: "Read-only organization", role: "viewer" }] } });
     if (url.pathname === "/api/v1/pay/systems") {
       if (state.listError) return fail(state.listError, "UNAVAILABLE");
@@ -246,6 +250,151 @@ test("Pay prices a stay, checks a ticket, closes a stay and refunds a ticket, wi
     [`tickets/${TICKET}/refund`, { reason: "Checked at the exit" }],
   ]);
   assert.equal(state.calls.some(call => call.path.includes(token) || call.query.includes(token)), false, "a ticket code never enters an address");
+  assert.deepEqual(errors, []);
+});
+
+const minutesAgo = minutes => Math.floor(Date.now() / 1000) - minutes * 60;
+/** Pay on its own page, with the site's own sign-in code; opens the settings of the one system. */
+async function openSettings(page, origin, language) {
+  await openPayProduct(page, origin, language);
+  await page.locator(`[data-system-id="${ID}"] button`).click();
+  await page.locator('[data-pay-tab="settings"]').click();
+}
+async function enterCode(page) {
+  const challenge = page.locator("#mfa-challenge");
+  await challenge.locator('input[name="code"]').fill("123456");
+  await challenge.locator('button[type="submit"]').click();
+  await challenge.waitFor({ state: "hidden" });
+}
+
+test("Pay verifies the person again before every change once the sign-in is older than the server accepts", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, state, calls, errors } = await setup(t, browser, { authTime: minutesAgo(10) });
+  const verifications = () => calls.filter(call => call === "reauth").length;
+  Object.assign(state.system.config, { accessMode: "metered", installationConfirmed: true, supportPhone: "+972500000000" });
+  await openPayProduct(page, origin);
+  await page.locator(`[data-system-id="${ID}"] button`).click();
+  await page.getByLabel("Duration in minutes", { exact: true }).fill("90");
+  await page.getByRole("button", { name: "Calculate price", exact: true }).click();
+  await page.locator(".pay-estimate output").getByText("₪12.00", { exact: true }).waitFor();
+  assert.equal(verifications(), 0, "looking and calculating need no new verification");
+
+  await page.locator('[data-pay-tab="settings"]').click();
+  await page.getByLabel("Point name shown to the visitor").fill("Updated harbour entrance");
+  await page.getByRole("button", { name: "Save settings", exact: true }).click();
+  await page.locator("#mfa-challenge").waitFor();
+  assert.equal(await page.locator(".manager-activity-label").textContent(), "Verifying your identity…");
+  assert.deepEqual(state.calls.filter(isChange), [], "nothing is sent before the person verified");
+  await enterCode(page);
+  await page.getByText("Settings saved.", { exact: true }).waitFor();
+  assert.equal(state.system.config.displayName, "Updated harbour entrance");
+
+  // The window for the code opens above Pay's own dialog.
+  await page.locator(".pay-system-actions summary").click();
+  await page.getByRole("button", { name: "Unlink from Pay", exact: true }).click();
+  await page.getByRole("button", { name: "Unlink system", exact: true }).click();
+  await enterCode(page);
+  await page.getByText("System unlinked from Pay.", { exact: true }).waitFor();
+  assert.deepEqual(state.calls.filter(isChange).map(call => call.path), [`/api/v1/pay/systems/${ID}/config`, `/api/v1/pay/systems/${ID}/remove`], "each change is sent once");
+  assert.equal(verifications(), 2);
+  assert.deepEqual(errors, []);
+});
+
+test("Pay saves without a question after a recent sign-in, and asks once if the server still refuses", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, state, calls, errors } = await setup(t, browser, { authTime: minutesAgo(1) });
+  const verifications = () => calls.filter(call => call === "reauth").length;
+  const save = page.getByRole("button", { name: "Save settings", exact: true });
+  const name = page.getByLabel("Point name shown to the visitor");
+  const saved = page.getByText("Settings saved.", { exact: true });
+  await openSettings(page, origin);
+  await name.fill("First name");
+  await save.click();
+  await saved.waitFor();
+  assert.equal(verifications(), 0);
+
+  // This computer's clock is wrong: only the server knows that the sign-in is old.
+  state.calls.length = 0;
+  state.refusals = 1;
+  await name.fill("Second name");
+  await save.click();
+  await enterCode(page);
+  await saved.waitFor();
+  const [refused, repeated, ...more] = state.calls.filter(isChange);
+  assert.deepEqual(more, []);
+  assert.deepEqual(repeated.body, refused.body);
+  assert.equal(repeated.headers["idempotency-key"], refused.headers["idempotency-key"], "the same change, not another one");
+  assert.equal(state.system.config.displayName, "Second name");
+
+  // It never asks in a circle, and the typed text stays.
+  state.calls.length = 0;
+  state.refusals = 2;
+  await name.fill("Third name");
+  await save.click();
+  await enterCode(page);
+  await page.getByText("A new account verification is required. Try again and complete verification.", { exact: true }).waitFor();
+  assert.equal(state.calls.filter(isChange).length, 2);
+  assert.equal(verifications(), 2);
+  assert.equal(await name.inputValue(), "Third name");
+  assert.equal(await save.isEnabled(), true);
+  assert.deepEqual(errors, []);
+});
+
+test("Pay sends nothing when the verification is not finished, says why and keeps what was typed", { concurrency: true }, async t => {
+  const { origin, browser } = await startSite(t);
+  await Promise.all([
+    ["auth/popup-closed-by-user", "en", "Identity verification was not completed. Nothing was changed."],
+    ["auth/popup-blocked", "en", "The browser blocked the verification window. Allow pop-ups for this site and try again."],
+    ["auth/user-mismatch", "he", "בחלון האימות נבחר חשבון אחר. בחרו את החשבון שמחובר לאתר. לא בוצע שינוי."],
+    [null, "he", "אימות הזהות לא הושלם. לא בוצע שינוי."],
+  ].map(([reauthError, language, message]) => t.test(reauthError ?? "the window for the code is closed", async t => {
+    const { page, state, errors } = await setup(t, browser, { authTime: minutesAgo(10), reauthError, mobile: language === "he" });
+    page.setDefaultTimeout(15_000);
+    await openSettings(page, origin, language);
+    const name = page.locator('.pay-settings-form [name="displayName"]'), save = page.locator('.pay-settings-form [type="submit"]');
+    await name.fill("Kept name");
+    await save.click();
+    if (!reauthError) {
+      await page.locator("#mfa-challenge").waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, "the page behind the window fits the phone too");
+      await page.locator("#mfa-challenge [data-cancel]").click();
+    }
+    await page.locator('.pay-settings-form [role="alert"]').getByText(message, { exact: true }).waitFor();
+    assert.deepEqual(state.calls.filter(isChange), []);
+    assert.equal(await name.inputValue(), "Kept name");
+    assert.equal(await save.isEnabled(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+    await shot(page, `pay-not-verified-${language}-${reauthError?.slice(5) ?? "code"}`);
+    if (!reauthError) {
+      await save.click();
+      await enterCode(page);
+      await page.getByText("ההגדרות נשמרו.", { exact: true }).waitFor();
+      assert.equal(state.system.config.displayName, "Kept name");
+    }
+    assert.deepEqual(errors, []);
+  })));
+});
+
+test("Pay drops a change when the person leaves the system while verifying", async t => {
+  const { origin, browser } = await startSite(t);
+  const { page, state, errors } = await setup(t, browser, { authTime: minutesAgo(10) });
+  page.on("dialog", dialog => void dialog.accept());
+  await openPayProduct(page, origin);
+  await page.getByRole("button", { name: "My organizations", exact: true }).click();
+  await page.locator(".pay-organization-card").first().waitFor();
+  await page.getByRole("button", { name: "My systems", exact: true }).click();
+  await page.locator(`[data-system-id="${ID}"] button`).click();
+  await page.locator('[data-pay-tab="settings"]').click();
+  await page.getByLabel("Point name shown to the visitor").fill("Left behind");
+  await page.getByRole("button", { name: "Save settings", exact: true }).click();
+  await page.locator("#mfa-challenge").waitFor();
+  await page.evaluate(() => history.back());
+  await page.locator(".pay-organization-card").first().waitFor({ state: "attached" });
+  await enterCode(page);
+  await page.waitForTimeout(300);
+  assert.deepEqual(state.calls.filter(isChange), []);
+  assert.equal(await page.locator(".pay-organization-card").first().isVisible(), true);
+  assert.equal(await page.locator(".pay-live").textContent(), "");
   assert.deepEqual(errors, []);
 });
 
