@@ -32,9 +32,22 @@ test("Scenario preserves pricing, progressive brackets, minimums, request cost a
   assert.equal(annual.prepaid, 24000);
   assert.equal(annual.managerUsd, 2000);
   assert.equal(annual.revenue, base.revenue + 100);
-  for (const invalid of [{ plan: "unknown" }, { manager: 1.5 }, { host: 501 }, { pay: -1 }, { fx: 0 },
+  for (const invalid of [{ plan: "unknown" }, { manager: 1.5 }, { host: 500.5 }, { pay: -1 }, { fx: 0 },
     { extra: NaN }, { extra: -1 }, { plan: "annual", annual: 0 }, { plan: "monthly", monthly: 1.005 }]) {
     assert.equal(run(invalid), null);
+  }
+});
+
+test("Forecast volumes have no plan ceiling and keep the published pricing bands", () => {
+  const run = changes => forecast({ ...forecastDefaults, ...changes });
+  assert.deepEqual([501, 1000, 10000, 1000000].map(host => run({ host }).hostUsd),
+    [2067, 4063, 40063, 4000063]);
+  assert.equal(run({ manager: 1000001 }).managerUsd.toFixed(2), "1900001.90");
+  assert.equal(run({ pay: 10000001 }).payIls, 5000000.50);
+  for (const name of ["host", "pay", "manager"]) {
+    for (const invalid of [-1, 1.5, Infinity, NaN, Number.MAX_SAFE_INTEGER + 1]) {
+      assert.equal(run({ [name]: invalid }), null);
+    }
   }
 });
 
@@ -275,6 +288,33 @@ test("A founder compares client-only monthly and annual prices and resets inputs
   Object.assign(state, { platformRole: null, admin: false });
   await page.evaluate(() => window.fixtureChangeUser("other-member"));
   await page.locator(".cloud-forecast").waitFor({ state: "detached" });
+  assert.deepEqual(errors, []);
+});
+
+test("Planning volumes above the old limits work in both directions without calling the billing API", async t => {
+  const { page, open, requests, errors } = await setup(t);
+  const price = key => page.locator('[data-forecast="' + key + '"]').innerText();
+  const quantity = name => page.locator('.cloud-forecast input[name="' + name + '"]');
+  for (const [lang, label] of [["en", "Billable controllers"], ["he", "בקרים לחיוב"]]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(base, lang);
+    await page.getByRole("spinbutton", { name: label, exact: true }).waitFor({ timeout: 8000 });
+    for (const name of ["host", "manager", "pay"]) {
+      assert.equal(await quantity(name).getAttribute("max"), null);
+      await quantity(name).fill("9007199254740992");
+      assert.equal(await quantity(name).getAttribute("aria-invalid"), "true");
+      assert.equal(await price("profit"), "—");
+      await quantity(name).fill("10000001");
+      assert.equal(await quantity(name).getAttribute("aria-invalid"), "false");
+    }
+    assert.equal(await price("host"), "$40,000,067.00");
+    assert.equal(await price("manager"), "$19,000,001.90");
+    assert.equal(await price("pay-usd"), "$1,428,571.57");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await quantity("host").fill("501");
+    assert.equal(await price("host"), "$2,067.00");
+  }
+  assert.equal(requests.length, 0);
   assert.deepEqual(errors, []);
 });
 

@@ -9,9 +9,11 @@ export const forecastDefaults = Object.freeze({
 });
 
 const costRange = [0, 1000000000, 0.01];
+// Planning volumes are independent of the batch sizes used by production services.
+const volume = Object.freeze([0, null, 1]);
 export const forecastBounds = Object.freeze({
   sales: [0, 1000000, 1], price: [0, 1000000, 0.01], unitCost: [0, 1000000, 0.01],
-  manager: [0, 1000000, 1], host: [0, 500, 1], pay: [0, 10000000, 1],
+  manager: volume, host: volume, pay: volume,
   fx: [0.1, 100, "any"], margin: [0, 95, 1], dual: [0, 100, 5],
   monthly: [0.01, 10000, 0.01], annual: [0.01, 10000, 0.01],
   managerCost: costRange, payCost: costRange, hostCost: costRange, extra: costRange,
@@ -25,7 +27,8 @@ export function forecast(values) {
     if (name === "unitCost" && sales === 0 && unitCost === null) continue;
     if (["monthly", "annual"].includes(name) && plan !== name) continue;
     const value = values[name];
-    if (!Number.isFinite(value) || value < min || value > max) return null;
+    if (!Number.isFinite(value) || value < min || (max !== null && value > max)) return null;
+    if (step === 1 && !Number.isSafeInteger(value)) return null;
     if (step !== "any" && Math.abs(Math.round(value / step) * step - value) > 1e-7) return null;
   }
 

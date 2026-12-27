@@ -47,7 +47,8 @@ export function createCloudForecast(language) {
     const text = make("span", "forecast-caption", caption);
     const input = make("input");
     const [min, max, step] = forecastBounds[name];
-    Object.assign(input, { name, type, min, max, step, dir: "ltr", autocomplete: "off" });
+    Object.assign(input, { name, type, min, step, dir: "ltr", autocomplete: "off" });
+    if (max !== null) input.max = max;
     const box = make("span", "forecast-entry");
     if (type === "range") {
       displays[name] = make("bdi");
@@ -159,7 +160,7 @@ export function createCloudForecast(language) {
   average.append(value("host-rate"), make("span", "", t("לפי מדרגות", "Tiered rate")));
   rate.append(average);
   product("host", "HOST", t("מנוי לאירוח וניהול גישה", "Guest access subscriptions"),
-    field("host", t("בקרים לחיוב (עד 500)", "Billable controllers (max 500)")),
+    field("host", t("בקרים לחיוב", "Billable controllers")),
     rate, field("hostCost", costs, "$"));
 
   const settings = make("section", "forecast-settings founder-panel");
@@ -223,6 +224,10 @@ export function createCloudForecast(language) {
       if (displays[key]) displays[key].textContent = input.value + "%";
       values[key] = empty && optionalCosts.includes(key) ? 0
         : empty && key === "unitCost" ? null : input.valueAsNumber;
+      if (forecastBounds[key][1] === null) {
+        input.setCustomValidity(!empty && !Number.isSafeInteger(values[key])
+          ? t("הזינו מספר שלם שניתן לחשב במדויק.", "Enter a whole number that can be represented exactly.") : "");
+      }
       input.setAttribute("aria-invalid", String(!input.validity.valid));
       if (input.validity.valid) input.removeAttribute("aria-describedby");
       else input.setAttribute("aria-describedby", error.id);
