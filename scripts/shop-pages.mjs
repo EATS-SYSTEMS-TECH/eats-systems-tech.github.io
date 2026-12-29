@@ -8,6 +8,7 @@ import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
 import { formatPrice, pageCurrency, unitPrice } from "../js/shop-prices.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { ORDER_COPY, orderCopy } from "../js/shop-order-copy.js";
+import { RTL_LANGUAGES, SITE_LANGUAGES } from "../js/site-languages.js";
 import { orderArtwork } from "./shop-order-art.mjs";
 import translations from "./shop-copy.json" with { type: "json" };
 
@@ -679,6 +680,22 @@ export function getShopPageContent(locale, productId = null) {
 
 const ORDER_STEP_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
+// The privacy link repeats the site footer's label.
+const PRIVACY_LABELS = Object.fromEntries(await Promise.all(SITE_LANGUAGES.map(async ({ code }) =>
+  [code, (await import(`./homepage-copy/${code}.mjs`)).default.footer.privacy])));
+
+// Keeps Latin names and the email address in order inside right-to-left text.
+const isolateLatin = (text, locale) => RTL_LANGUAGES.has(locale)
+  ? escapeHtml(text).replace(/support@wifigate\.io|EATS SYSTEMS TECH|WhatsApp|Google/g, '<bdi dir="ltr">$&</bdi>')
+  : escapeHtml(text);
+
+// js/shop-order.js shows the notice that fits the cart. The policy opens in a
+// new tab, so typed details stay.
+function renderPrivacyNotice(locale, kind, paragraphs) {
+  const space = ["ja", "zh-Hans", "zh-Hant"].includes(locale) ? "" : " ";
+  return `<div class="shop-order__privacy shop-order__privacy--${kind}" hidden><div>${paragraphs.map((sentences) => `<p>${sentences.map((text) => isolateLatin(text, locale)).join(space)}</p>`).join("")}<p><a href="${localePath(locale, "privacy-policy")}" target="_blank" rel="noopener">${escapeHtml(PRIVACY_LABELS[locale])}</a></p></div></div>`;
+}
+
 /** The order page shell; js/shop-order.js fills it from the visitor's cart. */
 // The introduction's h1 is hidden with an empty cart or a received order;
 // those states bring their own h1, so one page heading is always exposed.
@@ -738,9 +755,10 @@ export function getShopOrderPageContent(locale) {
             <p class="shop-order__direct" hidden>${escapeHtml(order.directText)}</p>
             <div class="shop-order__form" hidden></div>
             <p class="shop-order__request-note">${escapeHtml(order.requestNote)}</p>
+            ${renderPrivacyNotice(locale, "delivery", [[order.privacyWho, order.privacyVoluntary, order.privacyStored, order.privacyRecipients], [order.privacyWhatsapp, order.privacyRights]])}
+            ${renderPrivacyNotice(locale, "direct", [[order.privacyDirect]])}
             <p class="shop-order__status" role="status"></p>
             <button class="shop-order__submit" type="button" disabled>${escapeHtml(order.directButton)}</button>
-            <p class="shop-order__privacy" hidden></p>
           </section>
         </div>
         <section class="shop-order__empty" aria-labelledby="shop-order-empty-title" hidden>

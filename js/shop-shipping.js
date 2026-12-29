@@ -1,4 +1,4 @@
-import { shippingCopy } from "./shop-shipping-copy.js?v=20261229request1";
+import { shippingCopy } from "./shop-shipping-copy.js?v=20261229privacy1";
 
 // ISO 3166-1 alpha-2. Send only the code, regardless of the display language.
 // The shop does not deliver to CU, IQ, IR, KP, LB or SY (owner, 2026-12-29).
@@ -73,7 +73,10 @@ export function createShippingForm({ language, onSubmit }) {
   field(address, "addressLine2", "shipping address-line2", 100, { optional: true });
   field(address, "region", "shipping address-level1", 100, { optional: true, half: true });
   field(address, "postalCode", "shipping postal-code", 20, { optional: true, half: true });
-  field(address, "notes", "off", 500, { optional: true });
+  const notes = field(address, "notes", "off", 500, { optional: true });
+  const hint = Object.assign(document.createElement("p"), { className: "shop-order-form__hint", id: "shop-order-notes-hint", textContent: text.notesHint });
+  notes.setAttribute("aria-describedby", hint.id);
+  address.append(hint);
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();

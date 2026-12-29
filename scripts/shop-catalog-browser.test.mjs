@@ -1,4 +1,5 @@
 import { ORDER_COPY } from "../js/shop-order-copy.js";
+import { shippingCopy } from "../js/shop-shipping-copy.js";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -1040,6 +1041,51 @@ test("a subscription alone still skips shipping after the new checkout is enable
   const order = shopApi.find(({ method }) => method === "POST").body;
   assert.equal("shipping" in order, false);
   assert.deepEqual(order.items, [{ product: "wifigate-manager", quantity: 1 }]);
+});
+
+test("the privacy notice fits the cart and the order service, and sits above the button", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const shipping = (request) => request.method() === "GET" ? { body: { configured: false, shippingVersion: 1 } } : undefined;
+  for (const locale of ["he", "en", "ar"]) for (const [product, api, kind] of [
+    ["wifigate-stay", shipping, "delivery"],
+    ["wifigate-manager", shipping, "direct"],
+    ["wifigate-stay", undefined, "direct"],
+  ]) {
+    const label = `${locale}/${product}/${api ? "service" : "no service"}`;
+    const { page, context, pageErrors } = await openShop(browser, origin, locale, 320, undefined, { api });
+    try {
+      let shippingModule = false;
+      page.on("request", (request) => { shippingModule ||= request.url().includes("/js/shop-shipping.js"); });
+      await page.evaluate((productId) => window.WIFIGATE_CART.addItem({ productId }), product);
+      const { submit, form } = await continueToOrder(page, origin, locale);
+      if (kind === "delivery") await form.waitFor({ state: "visible" });
+      else assert.equal(shippingModule, false, `${label}: the notice does not need the delivery module`);
+      const shown = page.locator(".shop-order__privacy:visible");
+      assert.equal(await shown.count(), 1, label);
+      const notice = page.locator(`.shop-order__privacy--${kind}`);
+      assert.equal(await notice.isVisible(), true, label);
+      assert.ok((await notice.textContent()).includes(ORDER_COPY[locale][kind === "delivery" ? "privacyWho" : "privacyDirect"]), label);
+      const link = notice.locator("a");
+      assert.deepEqual([await link.getAttribute("href"), await link.getAttribute("target"), await link.getAttribute("rel")],
+        [`${locale === "en" ? "" : `/${locale}`}/privacy-policy/`, "_blank", "noopener"], label);
+      const [noticeBox, submitBox] = [await notice.boundingBox(), await submit.boundingBox()];
+      assert.ok(noticeBox.y + noticeBox.height <= submitBox.y, `${label}: the notice is above the button`);
+      assert.deepEqual(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth,
+        ...[...document.querySelectorAll(".shop-order__privacy:not([hidden]) p, .shop-order-form__hint")].map((node) => node.scrollWidth - node.clientWidth)].filter((overflow) => overflow > 0)), [], `${label}: nothing is cut`);
+      if (kind === "delivery") {
+        const notes = form.locator("[name=notes]");
+        const hint = page.locator(`#${await notes.getAttribute("aria-describedby")}`);
+        assert.equal(await hint.textContent(), shippingCopy(locale).notesHint);
+        assert.ok((await hint.boundingBox()).y >= (await notes.boundingBox()).y + (await notes.boundingBox()).height, `${label}: the hint is under the field`);
+      }
+      assert.deepEqual(pageErrors, []);
+      if (process.env.SHOP_SCREENSHOTS) for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 920 });
+        await mkdir(process.env.SHOP_SCREENSHOTS, { recursive: true });
+        await page.locator(".shop-order__details").screenshot({ path: path.join(process.env.SHOP_SCREENSHOTS, `${locale}-${product}-${api ? "service" : "none"}-${width}.png`) });
+      }
+    } finally { await context.close(); }
+  }
 });
 
 test("a recorded shop order adds its number to the WhatsApp message and empties the cart", async (t) => {

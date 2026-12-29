@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="../../../css/styles.css?v=20261222footer1">
   <link rel="stylesheet" href="../../../css/accessibility.css?v=20261119a11y2">
   <link rel="stylesheet" href="../../../css/shop.css?v=ee01dd432fb5">
-  <link rel="stylesheet" href="../../../css/shop-order.css?v=4360fa84c22a">
+  <link rel="stylesheet" href="../../../css/shop-order.css?v=5cc855093525">
   <script src="../../../js/utils.js?v=20260402a" defer=""></script>
   <script src="../../../js/navigation.js?v=20261119a11y2" defer=""></script>
   <script src="../../../js/site-account.js?v=20261119remember1" defer=""></script>
   <script src="../../../js/niche-page.js?v=20260708a" defer=""></script>
-  <script type="module" src="../../../js/shop-order.js?v=07f1f81c7402"></script>
+  <script type="module" src="../../../js/shop-order.js?v=a6e96af21543"></script>
   <script src="../../../js/language-selector.js?v=20261109flags1" defer=""></script>
   <script>window.accessibilityCopy = {"ko":{"skipLink":"본문으로 건너뛰기","eyebrow":"접근성","openButton":"접근성 메뉴 열기","closeButton":"접근성 메뉴 닫기","title":"접근성 메뉴","description":"읽고 탐색하는 방식에 맞게 사이트를 조정하세요. 선택한 설정은 이 기기에 저장됩니다.","reset":"모두 초기화","statusDefault":"기본 사이트 보기","statusActive":"{count}개 항목 적용 중","hideButton":"페이지를 새로 고칠 때까지 접근성 버튼 숨기기","statementLink":"접근성 정책","textSize":{"label":"글자 크기","description":"사이트 전체의 글자를 확대합니다.","decrease":"글자 작게","increase":"글자 크게","level":"글자 크기 {percent}%"},"options":{"highContrast":{"label":"고대비","description":"밝은 배경에 어두운 글자와 뚜렷한 테두리를 표시합니다."},"grayscale":{"label":"회색조","description":"사이트를 색상 없이 표시합니다."},"underlineLinks":{"label":"링크 강조","description":"모든 링크에 밑줄과 표시를 추가합니다."},"readableFont":{"label":"읽기 쉬운 글꼴","description":"단순하고 읽기 쉬운 글꼴을 사용합니다."},"textSpacing":{"label":"텍스트 간격","description":"줄, 단어, 글자 사이 간격을 넓힙니다."},"highlightHeadings":{"label":"제목 강조","description":"제목을 표시해 페이지 구조를 보여 줍니다."},"bigCursor":{"label":"큰 커서","description":"마우스 포인터를 더 크게 표시합니다."},"focusHighlight":{"label":"포커스 강조","description":"키보드 포커스가 있는 요소 주위에 굵은 테두리를 표시합니다."},"reducedMotion":{"label":"애니메이션 중지","description":"애니메이션, 전환 효과, 배경 동영상을 중지합니다."}}}};</script>
   <script src="../../../js/accessibility.js?v=20261027d" defer=""></script>
@@ -352,9 +352,10 @@
             <p class="shop-order__direct" hidden="">상품 목록이 WhatsApp으로 전달되며, 이후 담당 팀이 WhatsApp에서 주문을 이어서 진행해 드립니다.</p>
             <div class="shop-order__form" hidden=""></div>
             <p class="shop-order__request-note">아직 구매가 확정된 것이 아니며 지금은 요금이 청구되지 않습니다. 판매자 정보, 최종 가격, 배송 및 취소 조건이 담긴 서면 견적을 보내 드립니다. 고객님께서 견적을 승인하신 후에만 거래가 성립됩니다.</p>
+            <div class="shop-order__privacy shop-order__privacy--delivery" hidden=""><div><p>고객님의 정보는 주문, 배송, 서비스 및 보증 처리를 위해 개인정보처리자인 EATS SYSTEMS TECH(support@wifigate.io)에 제공됩니다. 정보를 제공할 법적 의무는 없지만, 필수 항목을 입력하지 않으시면 요청을 처리할 수 없습니다. 정보는 Google 클라우드에 저장됩니다. 배송 회사에는 배송에 필요한 정보만 전달합니다. 이스라엘 이외의 지역으로 배송하는 경우, 배송 회사는 이 정보를 세관 당국에도 제공합니다.</p><p>요청을 보내시면 WhatsApp이 열리고 미리 작성된 메시지가 표시됩니다. 메시지에는 상품 목록, 주문 번호, 그리고 사용하신 경우 쿠폰 코드만 들어 있습니다. 고객님의 정보를 열람, 정정 또는 삭제해 달라고 요청하실 수 있습니다. 구매 후에는 세금 및 보증 등 계속 필요한 정보만 보관합니다.</p><p><a href="/ko/privacy-policy/" target="_blank" rel="noopener">개인정보 처리방침</a></p></div></div>
+            <div class="shop-order__privacy shop-order__privacy--direct" hidden=""><div><p>주문은 WhatsApp에서 개인정보처리자인 EATS SYSTEMS TECH(support@wifigate.io)와 이어서 진행됩니다. 저희는 주문 처리를 위해 고객님의 전화번호와 작성하신 내용을 받게 됩니다. 정보를 제공할 법적 의무는 없지만, 제공하지 않으시면 주문을 처리하지 못할 수 있습니다. 정보를 열람, 정정 또는 삭제해 달라고 요청하실 수 있습니다.</p><p><a href="/ko/privacy-policy/" target="_blank" rel="noopener">개인정보 처리방침</a></p></div></div>
             <p class="shop-order__status" role="status"></p>
             <button class="shop-order__submit" type="button" disabled="">WhatsApp으로 이동</button>
-            <p class="shop-order__privacy" hidden=""></p>
           </section>
         </div>
         <section class="shop-order__empty" aria-labelledby="shop-order-empty-title" hidden="">

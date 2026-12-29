@@ -10,6 +10,9 @@ import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { getShopPageContent, SHOP_PRODUCTS, RETIRED_SHOP_PAGES } from "./shop-pages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, normalizeCart, readCart } from "../js/cart-cookie.js";
+import { ORDER_COPY } from "../js/shop-order-copy.js";
+import { shippingCopy } from "../js/shop-shipping-copy.js";
+import { privacy } from "./legal/privacy-content.mjs";
 import { added, buildings, families, future, mainLines, offline, localePrices, products, retiredShutters, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -664,4 +667,70 @@ test("every translated shop product page links Google Play and the App Store to 
     checked++;
   }
   assert.ok(checked >= SITE_LANGUAGES.length * (products.length - 1), `checked ${checked} product pages`);
+});
+
+// js/shop-order.js shows one of the two notices, so both must be in the page.
+test("the order page of every language carries both privacy notices before the button", async () => {
+  const sentences = ["privacyWho", "privacyVoluntary", "privacyStored", "privacyRecipients", "privacyWhatsapp", "privacyRights"];
+  const seen = new Set();
+  for (const { code } of SITE_LANGUAGES) {
+    const $ = cheerio.load(await readFile(path.join(root, code === "en" ? "" : code.toLowerCase(), "shop/order/index.html"), "utf8"));
+    const copy = ORDER_COPY[code];
+    const delivery = $(".shop-order__privacy--delivery"), direct = $(".shop-order__privacy--direct");
+    assert.equal($(".shop-order__privacy").length, 2, code);
+    const space = ["ja", "zh-Hans", "zh-Hant"].includes(code) ? "" : " ";
+    const label = $(".site-footer__link[href*='privacy-policy/']").text().replace(/[\u200e\u200f]/g, "");
+    assert.deepEqual(delivery.find("p").map((_, p) => $(p).text()).get(),
+      [sentences.slice(0, 4), sentences.slice(4)].map((keys) => keys.map((key) => copy[key]).join(space)).concat(label), code);
+    assert.deepEqual(direct.find("p").map((_, p) => $(p).text()).get(), [copy.privacyDirect, label], code);
+    for (const text of [copy.privacyWho, copy.privacyDirect]) {
+      assert.ok(text.includes("EATS SYSTEMS TECH") && text.includes("support@wifigate.io"), code);
+      assert.ok(!seen.has(text), `${code} has its own text`);
+      seen.add(text);
+    }
+    for (const notice of [delivery, direct]) {
+      assert.ok(notice.is("[hidden]"), code);
+      assert.equal(notice.nextAll(".shop-order__submit").length, 1, `${code}: the notice precedes the button`);
+      const link = notice.find("a");
+      assert.deepEqual([link.attr("href"), link.attr("target"), link.attr("rel")],
+        [`${code === "en" ? "" : `/${code.toLowerCase()}`}/privacy-policy/`, "_blank", "noopener"], code);
+    }
+    const rtl = ["he", "ar"].includes(code);
+    assert.equal(delivery.find('bdi[dir="ltr"]').filter((_, node) => $(node).text() === "support@wifigate.io").length, rtl ? 1 : 0, code);
+    const { notesHint } = shippingCopy(code);
+    assert.ok(notesHint.trim() && (code === "en" || notesHint !== shippingCopy("en").notesHint), code);
+  }
+});
+
+test("the Privacy Policy describes shop orders in English and Hebrew", async () => {
+  const added = {
+    collect: [["Shop orders. ", "הזמנות בחנות. "], ["Shop security check. ", "בדיקת אבטחה בחנות. "], ["Product reviews. ", "ביקורות מוצרים. "]],
+    use: [["To handle an order request from the shop", "כדי לטפל בבקשת הזמנה מהחנות"], ["To keep receipts and purchase documents", "כדי לשמור קבלות ומסמכי רכישה"], ["To check, approve and publish the reviews", "כדי לבדוק, לאשר ולפרסם ביקורות"]],
+    sharing: [["Shop orders. We pass on only", "הזמנות בחנות. אנחנו מעבירים רק"]],
+    retention: [["Shop orders: for as long as needed", "הזמנות בחנות: כל עוד המידע דרוש"]],
+    "delete-account": [["Shop orders are not linked to an account", "הזמנות בחנות אינן מקושרות לחשבון"]],
+  };
+  const changed = {
+    summary: ["the details needed to handle shop orders and reviews", "את הפרטים הדרושים לטיפול בהזמנות ובביקורות בחנות"],
+    roles: ["the website, shop orders and the web portal", "האתר, ההזמנות בחנות והפורטל"],
+    sharing: ["Firebase App Check, reCAPTCHA Enterprise,", "Firebase App Check, reCAPTCHA Enterprise,"],
+    transfers: ["and shop order details are stored on Google Cloud servers in the United States", "ופרטי ההזמנות מהחנות נשמרים בשרתי Google Cloud בארצות הברית"],
+    rights: ["For a shop order you do not need an account", "אם הזמנתם בחנות, אין צורך בחשבון"],
+  };
+  for (const [index, locale] of ["en", "he"].entries()) {
+    const $ = cheerio.load(await readFile(path.join(root, index ? locale : "", "privacy-policy/index.html"), "utf8"));
+    assert.equal($(".legal-meta__item").first().text(), ["Effective date: January 5, 2027", "תאריך תחילה: 5 בינואר 2027"][index]);
+    for (const [id, starts] of Object.entries(added)) {
+      const blocks = $(`#${id}`).find("p, li").map((_, node) => $(node).text()).get();
+      const other = privacy[index ? "en" : "he"].sections.find((section) => section.id === id).blocks.flatMap((block) => block.list ?? block);
+      for (const pair of starts) {
+        const position = blocks.findIndex((text) => text.startsWith(pair[index]));
+        assert.ok(position >= 0, `${locale}/${id}: ${pair[index]}`);
+        assert.ok(other[position].startsWith(pair[1 - index]), `${locale}/${id}: both languages use the same position`);
+      }
+    }
+    for (const [id, texts] of Object.entries(changed)) assert.ok($(`#${id}`).text().includes(texts[index]), `${locale}/${id}`);
+    // Fixed deletion periods are published only once the deletion exists.
+    assert.doesNotMatch($("#retention li").filter((_, node) => /^(Shop orders|הזמנות בחנות)/.test($(node).text())).text(), /\d/);
+  }
 });

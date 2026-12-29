@@ -55,6 +55,36 @@ export type OrderIncome = {
   unpriced: number;
   truncated: boolean;
 };
+// Which customer details of a shop order an erasure removes. Each scope
+// includes the ones before it; "all" leaves only the country.
+export type EraseScope = "delivery" | "contact" | "all";
+export type OrderPrivacy = {
+  purchased: boolean;
+  deliveryErasedAt: string | null;
+  contactErasedAt: string | null;
+  erasedAt: string | null;
+  // Set while an open dispute keeps the details from being erased.
+  hold: { at: string; by: string } | null;
+  next: { scope: EraseScope; at: string } | null;
+  // The scopes allowed now.
+  eraseScopes: EraseScope[];
+};
+// Same field rules as the shipping details of a shop order. A detail that
+// was erased stays null.
+export type OrderDetailsInput = {
+  version: number;
+  firstName: string | null;
+  lastName: string | null;
+  phone: string | null;
+  email: string | null;
+  country: string;
+  city: string | null;
+  street: string | null;
+  addressLine2: string | null;
+  region: string | null;
+  postalCode: string | null;
+  notes: string | null;
+};
 export type ReservationSource = "shop" | "account";
 
 export type Reservation = {
@@ -93,6 +123,8 @@ export type Reservation = {
   coupon?: OrderCoupon;
   price?: OrderPrice;
   erased?: boolean;
+  // Shop orders only; omitted by servers without the customer detail routes.
+  privacy?: OrderPrivacy;
   nextStatuses?: ReservationStatus[];
 };
 
@@ -255,6 +287,39 @@ export function adminChangeReservationStatus(
   return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
     method: "POST",
     url: `${base}/admin/${encodeURIComponent(id)}/status`,
+    data: input,
+  });
+}
+
+// Shop orders only. Erasing cannot be undone.
+export function adminEraseReservation(
+  user: FirebaseUser,
+  id: string,
+  input: { version: number; scope: EraseScope },
+) {
+  return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
+    method: "POST",
+    url: `${base}/admin/${encodeURIComponent(id)}/erase`,
+    data: input,
+  });
+}
+
+export function adminCorrectReservation(user: FirebaseUser, id: string, input: OrderDetailsInput) {
+  return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
+    method: "PUT",
+    url: `${base}/admin/${encodeURIComponent(id)}/details`,
+    data: input,
+  });
+}
+
+export function adminHoldReservation(
+  user: FirebaseUser,
+  id: string,
+  input: { version: number; hold: boolean },
+) {
+  return authenticatedRequest<{ reservation: Reservation }>(profileApi, user, {
+    method: "PUT",
+    url: `${base}/admin/${encodeURIComponent(id)}/hold`,
     data: input,
   });
 }

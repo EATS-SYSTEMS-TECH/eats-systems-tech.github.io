@@ -141,6 +141,7 @@ test("a Founder opens Reservations from the separate admin tools and moves one",
   const drawer = page.getByRole("dialog", { name: new RegExp(current.id) });
   await drawer.locator(".reservations-admin-form").waitFor();
   await drawer.locator(".reservations-admin-photos img").waitFor();
+  assert.equal(await drawer.locator(".order-privacy").count(), 0, "Account reservations have no customer detail controls");
   assert.deepEqual(await drawer.locator("select[name=status] option").evaluateAll(options => options.map(o => o.value)),
     ["new", "contacted", "confirmed", "cancelled"]);
   await drawer.locator("select[name=status]").selectOption("contacted");

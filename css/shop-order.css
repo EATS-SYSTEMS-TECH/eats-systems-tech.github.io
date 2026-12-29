@@ -315,6 +315,7 @@
 .shop-order-form :is(input, select, textarea):hover { border-color: #8d9aab; }
 .shop-order-form :is(input, select, textarea):focus { border-color: var(--order-blue); outline: none; box-shadow: 0 0 0 4px rgba(20, 107, 255, .16); }
 .shop-order-form textarea { min-height: 96px; resize: vertical; }
+.shop-order-form .shop-order-form__hint { grid-column: 1 / -1; margin: -8px 0 0; color: #4a5056; font-size: 0.875rem; line-height: 1.5; }
 .shop-order-form :user-invalid { border-color: #b42318; }
 .shop-order-form :user-invalid:focus { box-shadow: 0 0 0 4px rgba(180, 35, 24, .14); }
 
@@ -382,12 +383,15 @@
 .shop-order .shop-order__done .shop-order__request-note { margin: 0; }
 .shop-order__privacy {
   display: flex;
-  gap: 8px;
-  margin: 14px 0 0;
-  color: #515e6b;
-  font-size: 0.8125rem;
-  line-height: 1.55;
+  gap: 10px;
+  margin: 20px 0 0;
+  color: #4a5056;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
+.shop-order__privacy > div { display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.shop-order__privacy p { margin: 0; }
+.shop-order__privacy a { color: #0b4fd0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .shop-order__privacy::before {
   content: "";
   flex: none;

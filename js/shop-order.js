@@ -10,7 +10,7 @@ import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=202
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
 const loadCheckout = () => import("./shop-checkout.js?v=20261227coupons1");
-const loadShipping = () => import("./shop-shipping.js?v=20261229countries1");
+const loadShipping = () => import("./shop-shipping.js?v=20261229privacy1");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 // js/site-cart.js runs after this module (the builder appends it to the
@@ -28,8 +28,8 @@ function start() {
   if (!root) return;
   const copy = JSON.parse(root.dataset.orderCopy || "{}");
   const part = (name) => root.querySelector(`.shop-order__${name}`);
-  const [loading, layout, empty, done, list, count, edit, direct, slot, status, submit, privacy, steps] =
-    ["loading", "layout", "empty", "done", "items", "count", "edit", "direct", "form", "status", "submit", "privacy", "steps"].map(part);
+  const [loading, layout, empty, done, list, count, edit, direct, slot, status, submit, deliveryPrivacy, directPrivacy, steps] =
+    ["loading", "layout", "empty", "done", "items", "count", "edit", "direct", "form", "status", "submit", "privacy--delivery", "privacy--direct", "steps"].map(part);
   const stepItems = [...steps.querySelectorAll("li")];
 
   if (!cart) {
@@ -201,6 +201,9 @@ function start() {
       renderPrice();
       renderCoupon();
       const withShipping = needsShipping();
+      // Both notices are in the page, so one shows even before the form loads.
+      deliveryPrivacy.hidden = !withShipping;
+      directPrivacy.hidden = withShipping;
       if (withShipping && !shipping) {
         // Never bypass the required delivery step: wait for its form.
         submit.disabled = true;
@@ -213,7 +216,6 @@ function start() {
             const country = shipping.form.elements.country;
             country.addEventListener("change", () => setDeliveryCountry(country.value));
             submit.setAttribute("form", shipping.form.id);
-            privacy.textContent = shipping.text.privacy;
             update();
           }, () => showStatus(copy.loadError)).finally(() => { loadingForm = false; });
         }
@@ -221,7 +223,6 @@ function start() {
       }
       slot.hidden = !withShipping;
       direct.hidden = withShipping;
-      privacy.hidden = !withShipping;
       submit.type = withShipping ? "submit" : "button";
       submit.textContent = withShipping ? shipping.text.confirm : copy.directButton;
       submit.disabled = busy || !orderable().length;

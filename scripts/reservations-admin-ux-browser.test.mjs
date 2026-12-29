@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { SITE_LANGUAGES, RTL_LANGUAGES } from "../js/site-languages.js";
-import { reservationsText, statusKey } from "../js/reservations-copy.js";
+import { deliveryCountries, reservationsText, statusKey } from "../js/reservations-copy.js";
 import { startSite, scenario } from "./platform-test-fixtures.mjs";
 
 const counts = { new: 0, contacted: 0, confirmed: 0, shipped: 0, delivered: 0, cancelled: 0 };
@@ -637,7 +637,7 @@ async function checkLayout(page, drawer) {
     const clipped = await page.evaluate(async dialogOpen => {
       await document.fonts.ready;
       const nodes = document.querySelectorAll(dialogOpen
-        ? ".order-drawer, .order-content, .order-summary, .order-product, .order-fields, .order-save"
+        ? ".order-drawer, .order-content, .order-summary, .order-product, .order-fields, .order-save, .order-privacy, .order-privacy *, .order-erase, .order-erase *"
         : ".order-income, .reservations-admin .founder-metric, .reservations-admin .founder-toolbar, .order-grid, .order-grid > *, .order-footer");
       return [document.documentElement, ...nodes]
         .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
@@ -720,4 +720,433 @@ test("Populated orders, statuses and the edit drawer use each published locale a
     await drawer.waitFor({ state: "hidden" });
   });
   assert.deepEqual(errors, []);
+});
+
+const erasedTime = "2026-12-20T10:00:00.000Z";
+const deliveredOrder = () => ({
+  ...shopOrder, version: 4, status: "delivered", fullName: "Dana Sample", phone: "+972500000000", email: "dana@example.test",
+  country: "IL", city: "Haifa", photoCount: 0, erased: false, history: [], nextStatuses: ["shipped", "cancelled"],
+  contact: { firstName: "Dana", lastName: "Sample", fullName: "Dana Sample", phone: "+972500000000" },
+  address: { country: "IL", city: "Haifa", region: "North", street: "14 Example Road", addressLine2: "Unit 5", postalCode: "3100000" },
+  notes: "Ring the bell", customerNote: "On its way", adminNote: "Internal", trackingNumber: "S1234",
+  privacy: {
+    purchased: true, deliveryErasedAt: null, contactErasedAt: null, erasedAt: null, hold: null,
+    next: { scope: "delivery", at: "2099-04-18T09:00:00.000Z" }, eraseScopes: ["delivery", "contact"],
+  },
+});
+
+// A server that applies the three customer detail routes to one shop order.
+async function privacyPage(t, site, order, options = {}) {
+  const run = await scenario(site.browser, { ...founder, ...options });
+  t.after(() => run.context.close());
+  run.page.setDefaultTimeout(6000);
+  const state = { ...run, order, sent: [], fail: null, held: null };
+  await run.context.route("**" + base + "**", async route => {
+    const req = route.request(), path = new URL(req.url()).pathname;
+    if (path === base) return route.fulfill({ json: {
+      ...list, items: [{ ...order, phone: order.contact?.phone, city: order.address?.city }], counts: { ...counts, [order.status]: 1 }, canMoveOrders: true } });
+    if (path === base + "/inventory") return route.fulfill({ json: { inventory: inventoryRecord(1, {}) } });
+    if (req.method() !== "GET") {
+      const action = path.split("/").at(-1), body = req.postDataJSON();
+      state.sent.push([req.method(), action, body]);
+      await state.held?.promise;
+      if (state.fail) return route.fulfill(state.fail);
+      const { version, ...input } = body;
+      assert.equal(version, order.version);
+      order.version++;
+      if (action === "hold") {
+        order.privacy.hold = input.hold ? { at: erasedTime, by: "founder@example.test" } : null;
+        order.privacy.eraseScopes = input.hold ? [] : ["delivery", "contact"];
+      } else if (action === "details") {
+        const { firstName, lastName, phone, email, notes, ...address } = input;
+        Object.assign(order, { email, notes, address, contact: { firstName, lastName, phone, fullName: [firstName, lastName].filter(Boolean).join(" ") } });
+        order.fullName = order.contact.fullName;
+      } else if (action === "erase") {
+        Object.assign(order, { notes: null, customerNote: null, adminNote: null, trackingNumber: null });
+        order.address.addressLine2 = null;
+        order.privacy.deliveryErasedAt = erasedTime;
+        if (input.scope !== "delivery") {
+          order.privacy.contactErasedAt = erasedTime;
+          order.email = order.contact.phone = null;
+        }
+        if (input.scope === "all") {
+          Object.assign(order, { contact: null, address: { country: "IL" }, fullName: null, erased: true, nextStatuses: [] });
+          order.privacy.erasedAt = erasedTime;
+        }
+        order.privacy.eraseScopes = [];
+        order.privacy.next = null;
+      } else Object.assign(order, input);
+    }
+    return route.fulfill({ json: { reservation: order } });
+  });
+  await run.page.goto(site.origin + "/dashboard/reservations/?lang=" + (options.language ?? "en"));
+  state.open = async () => {
+    await run.page.locator(".reservations-admin-row").click();
+    await run.page.locator(".order-drawer .order-summary").waitFor();
+  };
+  await state.open();
+  state.drawer = run.page.locator(".order-drawer");
+  state.area = run.page.locator(".order-privacy");
+  state.dialog = run.page.locator(".order-erase");
+  state.note = state.area.locator(":scope > .reservation-status");
+  return state;
+}
+
+test("Every published language has the customer detail wording, and the country list matches the order form", async () => {
+  const source = await readFile(new URL("../js/reservations-copy.js", import.meta.url), "utf8");
+  const english = source.slice(source.indexOf("  en: {"), source.indexOf("export const deliveryCountries"));
+  const keys = [...english.matchAll(/^ {4}(\w+): "/gm)].map(([, key]) => key);
+  assert.ok(keys.includes("eraseElsewhere"));
+  for (const { code } of SITE_LANGUAGES) {
+    const copy = await dictionary(code);
+    for (const key of keys.slice(keys.indexOf("customerDetails"))) {
+      if (code === "he" || code === "en") assert.ok(reservationsText(code)(key), key + " in " + code);
+      else assert.ok(copy[reservationsText("en")(key, { time: "{time}" })], key + " in " + code);
+      assert.doesNotMatch(reservationsText(code)(key), /[–—]/);
+    }
+    if (code !== "he" && code !== "en") assert.match(copy["Erased: {time}"], /\{time\}/, code);
+  }
+  const form = await readFile(new URL("../js/shop-shipping.js", import.meta.url), "utf8");
+  const codes = form.slice(form.indexOf("const countryCodes"), form.indexOf('split(" ")')).match(/\b[A-Z]{2}\b/g);
+  assert.deepEqual([...deliveryCountries], codes);
+});
+
+test("A server without customer detail routes shows no new control", async t => {
+  const site = await startSite(t);
+  for (const language of ["he", "en"]) {
+    const order = deliveredOrder();
+    delete order.privacy;
+    const { area, drawer, page, errors } = await privacyPage(t, site, order, { language });
+    await drawer.locator(".order-save").waitFor();
+    assert.equal(await area.count(), 0);
+    assert.equal(await page.locator('[role="switch"], .order-privacy-actions, .order-erase[open]').count(), 0);
+    assert.ok(await drawer.getByText(order.notes).isVisible());
+    assert.deepEqual(errors, []);
+  }
+});
+
+test("Erasing names what is deleted in each scope, can be cancelled and keeps the keyboard in place", async t => {
+  const site = await startSite(t);
+  const text = reservationsText("en");
+  const lists = {
+    delivery: ["addressLine2", "eraseNotes", "trackingNumber"],
+    contact: ["addressLine2", "eraseNotes", "trackingNumber", "scope_contact"],
+    all: ["addressLine2", "eraseNotes", "trackingNumber", "scope_contact", "eraseAddress", "eraseReview"],
+  };
+  for (const scope of ["delivery", "contact", "all"]) await t.test(scope, async t => {
+    const order = deliveredOrder();
+    order.privacy.eraseScopes = scope === "all" ? ["delivery", "contact", "all"] : ["delivery", "contact"];
+    const { page, area, drawer, dialog, note, sent, errors, open } = await privacyPage(t, site, order);
+    assert.match(await area.locator("dl").textContent(), /^Next automatic erasureApartment, notes and tracking number · 18 Apr 2099/);
+    const erase = area.getByRole("button", { name: "Erase details" });
+    await erase.click();
+    await page.getByRole("dialog", { name: "Erase customer details?" }).waitFor();
+    assert.deepEqual(await dialog.locator("input").evaluateAll(nodes => nodes.map(node => node.value)), order.privacy.eraseScopes);
+    assert.equal(await dialog.locator("input:checked").getAttribute("value"), "delivery");
+    // Enter on a choice changes nothing; Cancel and Escape return to the button.
+    await page.keyboard.press("Enter");
+    assert.ok(await dialog.isVisible());
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await dialog.waitFor({ state: "hidden" });
+    assert.ok(await erase.evaluate(node => node === document.activeElement));
+    await erase.click();
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    assert.ok(await drawer.isVisible(), "Escape closes only the confirmation");
+    assert.deepEqual(sent, []);
+
+    await erase.click();
+    const label = text(scope === "contact" ? "scope_contactFull" : "scope_" + scope);
+    await dialog.getByRole("radio", { name: label, exact: true }).check();
+    assert.deepEqual(await dialog.locator("li").allTextContents(), lists[scope].map(key => text(key)));
+    for (const key of ["eraseFinal", "eraseElsewhere"]) assert.ok(await dialog.getByText(text(key)).isVisible());
+    assert.equal(await dialog.getByText(text("eraseNoReview")).count(), scope === "delivery" ? 0 : 1);
+    await dialog.getByRole("button", { name: "Erase details" }).click();
+    await note.getByText("The details were erased.").waitFor();
+    assert.ok(await note.evaluate(node => node === document.activeElement));
+    assert.deepEqual(sent, [["POST", "erase", { version: 4, scope }]]);
+    assert.ok(await dialog.isHidden());
+    assert.deepEqual(await area.locator("dt").allTextContents(), [label], "One row names everything one erasure removed");
+    assert.match(await area.locator("dd").textContent(), /^Erased: 20 Dec 2026/);
+    assert.equal(await erase.count(), 0);
+    for (const gone of ["Ring the bell", "Unit 5"]) assert.equal(await drawer.getByText(gone).count(), 0);
+    if (scope === "all") {
+      assert.equal(await drawer.locator(".reservations-admin-erased").textContent(), "Personal details were erased from this order.");
+      assert.equal(await drawer.locator(".order-party strong").textContent(), "Details unavailable");
+      assert.equal(await area.locator("button, input").count(), 0);
+      assert.equal(await drawer.locator(".reservations-admin-form").count(), 0);
+    } else {
+      await area.getByRole("button", { name: "Correct details" }).click();
+      const names = await area.locator("form [name]").evaluateAll(nodes => nodes.map(node => node.name));
+      assert.deepEqual(names, ["firstName", "lastName", ...(scope === "delivery" ? ["phone", "email"] : []),
+        "country", "city", "street", "region", "postalCode"], "Erased details are not offered");
+    }
+    // Closing the order reloads its row, a moment after the drawer is hidden.
+    const reloaded = page.waitForResponse(response => new URL(response.url()).pathname === base);
+    await page.keyboard.press("Escape");
+    await drawer.waitFor({ state: "hidden" });
+    await reloaded;
+    await page.locator('.reservations-admin[aria-busy="false"]').waitFor();
+    const row = await page.locator(".order-customer").last().textContent();
+    if (scope === "all") assert.match(row, /Personal details were erased from this order\./);
+    else assert.equal(row.includes("dana@example.test"), scope === "delivery");
+    assert.doesNotMatch(row, /Contact details are in the WhatsApp chat/);
+    await open();
+    assert.equal(await note.textContent(), "");
+    assert.deepEqual(errors, []);
+  });
+});
+
+test("Correcting details and pausing erasure keep the draft of the order form", async t => {
+  const site = await startSite(t);
+  const order = deliveredOrder();
+  const { page, area, drawer, note, sent, errors } = await privacyPage(t, site, order);
+  const adminNote = drawer.locator('textarea[name="adminNote"]');
+  await adminNote.fill("Draft");
+  const hold = area.getByRole("switch", { name: "Pause erasure" });
+  assert.equal(await hold.getAttribute("aria-describedby"), "order-hold-hint");
+  await hold.focus();
+  await page.keyboard.press("Space");
+  await area.getByText("founder@example.test").waitFor();
+  assert.ok(await hold.isChecked());
+  assert.ok(await hold.evaluate(node => node === document.activeElement));
+  assert.equal(await note.textContent(), "Saved.");
+  assert.equal(await area.getByRole("button", { name: "Erase details" }).count(), 0);
+
+  const correct = area.getByRole("button", { name: "Correct details" });
+  await correct.click();
+  const form = area.locator("form");
+  assert.deepEqual(await form.locator("[name]").evaluateAll(nodes => nodes.map(node => [node.name, node.value, node.required])), [
+    ["firstName", "Dana", true], ["lastName", "Sample", false], ["phone", "+972500000000", true], ["email", "dana@example.test", true],
+    ["country", "IL", true], ["city", "Haifa", true], ["street", "14 Example Road", true], ["addressLine2", "Unit 5", false],
+    ["region", "North", false], ["postalCode", "3100000", false], ["notes", "Ring the bell", false],
+  ]);
+  assert.ok(await form.locator('[name="firstName"]').evaluate(node => node === document.activeElement));
+  await form.getByRole("button", { name: "Cancel" }).click();
+  assert.equal(await form.count(), 0);
+  assert.ok(await correct.evaluate(node => node === document.activeElement));
+  await correct.click();
+  await form.locator('[name="phone"]').fill("12");
+  await form.getByRole("button", { name: "Save" }).click();
+  assert.equal(sent.length, 1, "An invalid phone is not sent");
+  await form.locator('[name="phone"]').fill("+972 50 111 1111");
+  await form.locator('[name="lastName"]').fill("  ");
+  await form.locator('[name="notes"]').fill("");
+  await form.locator('[name="city"]').fill(" Acre ");
+  await form.getByRole("button", { name: "Save" }).click();
+  await note.getByText("Saved.").waitFor();
+  assert.deepEqual(sent[1], ["PUT", "details", {
+    version: 5, firstName: "Dana", lastName: null, phone: "+972 50 111 1111", email: "dana@example.test", country: "IL", city: "Acre",
+    street: "14 Example Road", addressLine2: "Unit 5", region: "North", postalCode: "3100000", notes: null,
+  }]);
+  assert.match(await drawer.locator(".order-summary").textContent(), /\+972 50 111 1111.*Acre/);
+  assert.ok(await drawer.locator(".order-note").isHidden());
+  assert.equal(await adminNote.inputValue(), "Draft");
+  await hold.click();
+  await area.getByRole("button", { name: "Erase details" }).waitFor();
+  assert.deepEqual(sent.map(([method, action, body]) => [method, action, body.version, body.hold]),
+    [["PUT", "hold", 4, true], ["PUT", "details", 5, undefined], ["PUT", "hold", 6, false]]);
+  await drawer.locator(".reservations-admin-form .order-save").click();
+  await drawer.locator('.reservations-admin-form [data-tone="success"]').waitFor();
+  assert.equal(sent.at(-1)[2].version, 7);
+  assert.equal(sent.at(-1)[2].adminNote, "Draft");
+  assert.deepEqual(errors, []);
+});
+
+test("Text typed and not saved survives an order save, a partial erasure and a conflict", async t => {
+  const site = await startSite(t);
+  const order = deliveredOrder();
+  order.price = { cents: 10000, source: "shop" };
+  const server = await privacyPage(t, site, order);
+  const { area, drawer, dialog, note, sent, errors } = server;
+  const field = name => drawer.locator(`.reservations-admin-form:not(.order-correction) [name="${name}"]`);
+  const typed = name => area.locator(`form [name="${name}"]`);
+
+  // Saving the order keeps the open correction, with what was typed in it.
+  await area.getByRole("button", { name: "Correct details" }).click();
+  await typed("city").fill("Acre");
+  await typed("country").selectOption("FR");
+  await field("adminNote").fill("Called");
+  await drawer.getByRole("button", { name: "Save update" }).click();
+  await drawer.locator('.reservations-admin-form [data-tone="success"]').waitFor();
+  assert.deepEqual([await typed("city").inputValue(), await typed("country").inputValue()], ["Acre", "FR"]);
+  assert.equal(await field("adminNote").inputValue(), "Called");
+
+  // A conflict brings the newer values and keeps only what was typed.
+  await field("price").fill("250");
+  await field("status").selectOption("shipped");
+  order.version++;
+  order.address.street = "15 Example Road";
+  order.adminNote = "Newer";
+  server.fail = { status: 409, json: { error: { code: "VERSION_CONFLICT" } } };
+  await area.getByRole("button", { name: "Save" }).click();
+  await note.getByText("The reservation changed in the meantime.").waitFor();
+  assert.deepEqual([await typed("city").inputValue(), await typed("street").inputValue()], ["Acre", "15 Example Road"]);
+  assert.deepEqual([await field("price").inputValue(), await field("status").inputValue(), await field("adminNote").inputValue()],
+    ["250", "shipped", "Newer"]);
+  server.fail = null;
+  await area.getByRole("button", { name: "Save" }).click();
+  await note.getByText("Saved.").waitFor();
+  assert.deepEqual([sent.at(-1)[2].version, sent.at(-1)[2].city, sent.at(-1)[2].street], [6, "Acre", "15 Example Road"]);
+  assert.equal(await area.locator("form").count(), 0);
+
+  // A partial erasure clears its own fields and nothing else.
+  await field("trackingNumber").fill("NEW1");
+  await area.getByRole("button", { name: "Erase details" }).click();
+  await dialog.getByRole("button", { name: "Erase details" }).click();
+  await note.getByText("The details were erased.").waitFor();
+  assert.deepEqual([await field("price").inputValue(), await field("status").inputValue()], ["250", "shipped"]);
+  for (const name of ["trackingNumber", "customerNote", "adminNote"]) assert.equal(await field(name).inputValue(), "");
+  await drawer.getByRole("button", { name: "Save update" }).click();
+  await drawer.locator('.reservations-admin-form [data-tone="success"]').waitFor();
+  assert.deepEqual(sent.at(-1)[2], { version: 8, status: "shipped", customerNote: null, adminNote: null, trackingNumber: null, priceCents: 25000 });
+  assert.deepEqual(errors.filter(error => !/status of 409/.test(String(error))), []);
+});
+
+test("The next automatic erasure is shown only while it is ahead", async t => {
+  const site = await startSite(t);
+  const label = "Next automatic erasure";
+  // A server that only reports what is due sends no time.
+  for (const [next, deliveryErasedAt, shown] of [
+    [null, null, null],
+    [{ scope: "delivery", at: "2026-05-10T09:00:00.000Z" }, null, null],
+    [{ scope: "contact", at: "2099-05-10T09:00:00.000Z" }, erasedTime, "Phone and email · "],
+    [{ scope: "contact", at: "2099-05-10T09:00:00.000Z" }, null, "Phone, email, apartment, notes and tracking number · "],
+  ]) {
+    const order = deliveredOrder();
+    Object.assign(order.privacy, { next, deliveryErasedAt });
+    const { area, errors } = await privacyPage(t, site, order);
+    const facts = area.locator("dl");
+    const text = await facts.count() ? await facts.textContent() : "";
+    if (shown) assert.ok(text.includes(label + shown), text);
+    else assert.ok(!text.includes(label), text);
+    assert.deepEqual(errors, []);
+  }
+});
+
+test("Each refused change explains itself and a conflict reloads the order", async t => {
+  const site = await startSite(t);
+  const order = deliveredOrder();
+  const server = await privacyPage(t, site, order);
+  const { page, area, drawer, dialog, note, errors } = server;
+  const set = (status, code) => { server.fail = status ? { status, json: { error: { code } } } : null; };
+  const erase = area.getByRole("button", { name: "Erase details" });
+  const send = async () => {
+    await erase.click();
+    await dialog.getByRole("button", { name: "Erase details" }).click();
+  };
+  for (const [code, message] of [
+    ["VERSION_CONFLICT", "The reservation changed in the meantime. The list was updated."],
+    ["RESERVATION_OPEN", "Mark the order as delivered or cancelled before erasing details."],
+    ["RESERVATION_ERASED", "These details were already erased."],
+    ["RETENTION_REQUIRED", "The name and address of a purchase must be kept for seven years."],
+    ["RETENTION_HOLD", "Erasure is paused for this order. Turn off the pause first."],
+  ]) {
+    set(409, code);
+    order.adminNote = "Reloaded after " + code;
+    await send();
+    await note.getByText(message).waitFor();
+    assert.equal(await note.getAttribute("data-tone"), "error");
+    assert.ok(await dialog.isHidden());
+    assert.equal(await drawer.locator('textarea[name="adminNote"]').inputValue(), order.adminNote);
+  }
+  // Without a conflict the confirmation stays open for another try.
+  for (const [status, code, message] of [
+    [404, "RESERVATION_NOT_FOUND", "This reservation was not found. Refresh the list and try again."],
+    [500, "INTERNAL", "Something went wrong. Please try again."],
+    [400, "INVALID_REQUEST", "Something went wrong. Please try again."],
+  ]) {
+    set(status, code);
+    await send();
+    await dialog.getByText(message).waitFor();
+    const confirm = dialog.getByRole("button", { name: "Erase details" });
+    assert.ok(await confirm.isEnabled());
+    assert.ok(await confirm.evaluate(node => node === document.activeElement));
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+  }
+  const hold = area.getByRole("switch");
+  await hold.click();
+  await note.getByText("Something went wrong.").waitFor();
+  assert.ok(!await hold.isChecked(), "A failed switch returns to the stored value");
+  set(400, "INVALID_REQUEST");
+  await area.getByRole("button", { name: "Correct details" }).click();
+  await area.locator('form [name="city"]').fill("Acre");
+  await area.getByRole("button", { name: "Save" }).click();
+  await area.getByText("Some details are not valid. Check them and try again.").waitFor();
+  assert.equal(await area.locator('form [name="city"]').inputValue(), "Acre");
+
+  // Nothing else can be sent, and Escape does not hide an erasure on its way.
+  await area.getByRole("button", { name: "Cancel" }).click();
+  set();
+  server.held = Promise.withResolvers();
+  await send();
+  await dialog.getByText("Saving…").waitFor();
+  assert.equal(await page.locator(".order-content :is(button,input,select,textarea):enabled, .order-erase :is(button,input):enabled").count(), 0);
+  await page.keyboard.press("Escape");
+  assert.ok(await dialog.isVisible());
+  // Escape pressed often enough still closes it, so a failure is told in the order.
+  for (let press = 0; press < 50 && await dialog.isVisible(); press++) await page.keyboard.press("Escape");
+  assert.ok(await dialog.isHidden());
+  assert.ok(await drawer.isVisible());
+  set(500, "INTERNAL");
+  server.held.resolve();
+  await note.getByText("Something went wrong.").waitFor();
+  assert.equal(await note.getAttribute("data-tone"), "error");
+  assert.ok(await note.evaluate(node => node === document.activeElement));
+
+  set();
+  server.held = Promise.withResolvers();
+  await send();
+  await dialog.getByText("Saving…").waitFor();
+  server.held.resolve();
+  await note.getByText("The details were erased.").waitFor();
+  assert.deepEqual(errors.filter(error => !/status of (?:400|404|409|500)/.test(String(error))), []);
+});
+
+test("Open, paused and erased orders explain themselves in Hebrew and fit phone and desktop", async t => {
+  const site = await startSite(t);
+  const open = { ...deliveredOrder(), status: "new" };
+  Object.assign(open.privacy, { next: null, eraseScopes: [] });
+  const first = await privacyPage(t, site, open, { language: "he" });
+  await first.area.getByText("לפני מחיקת הפרטים, סמנו את ההזמנה כנמסרה או כבוטלה.").waitFor();
+  assert.equal(await first.area.getByRole("button", { name: "מחיקת פרטים" }).count(), 0);
+  assert.ok(await first.area.getByRole("button", { name: "תיקון פרטים" }).isVisible());
+
+  const erased = { ...deliveredOrder(), erased: true, contact: null, email: null, fullName: null, notes: null, address: { country: "IL" }, nextStatuses: [] };
+  Object.assign(erased.privacy, { deliveryErasedAt: "2026-10-01T10:00:00.000Z", contactErasedAt: erasedTime, erasedAt: erasedTime, next: null, eraseScopes: [] });
+  const second = await privacyPage(t, site, erased, { language: "he" });
+  assert.equal(await second.page.locator(".order-customer small").textContent(), "הפרטים האישיים נמחקו מההזמנה הזאת.");
+  assert.equal(await second.drawer.locator(".reservations-admin-erased").textContent(), "הפרטים האישיים נמחקו מההזמנה הזאת.");
+  assert.doesNotMatch(await second.drawer.textContent(), /החשבון נמחק|פרטי הקשר בשיחת/);
+  assert.deepEqual(await second.area.locator("dt").allTextContents(), ["דירה, הערות ומספר משלוח", "כל הפרטים האישיים"]);
+
+  for (const language of ["he", "ar", "de", "fr", "ru", "te"]) {
+    const order = deliveredOrder();
+    order.privacy.eraseScopes = ["delivery", "contact", "all"];
+    const { page, area, dialog, errors, drawer } = await privacyPage(t, site, order, { language });
+    assert.equal(await page.locator("html").getAttribute("dir"), RTL_LANGUAGES.has(language) ? "rtl" : "ltr");
+    await checkLayout(page, true);
+    await area.locator(".order-privacy-actions button").first().click();
+    await checkLayout(page, true);
+    if (process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS) {
+      await area.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS + "/correct-" + language + ".png" });
+    }
+    await area.locator("form button").last().click();
+    await area.locator(".order-erase-open").click();
+    await dialog.locator("input").last().check();
+    await checkLayout(page, true);
+    if (process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS)
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.screenshot({ path: process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS + `/erase-${language}-${width}.png` });
+      }
+    await page.keyboard.press("Escape");
+    if (process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS) {
+      await drawer.evaluate(node => { node.scrollTop = node.scrollHeight; });
+      await page.screenshot({ path: process.env.WIFIGATE_RESERVATIONS_UX_SCREENSHOTS + `/area-${language}.png` });
+    }
+    assert.deepEqual(errors, []);
+  }
 });
