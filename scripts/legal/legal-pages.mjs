@@ -8,6 +8,8 @@
 //   - legalBundles(page):    the localized strings for those keys, per locale
 // Every locale other than English and Hebrew gets the English text, a note in
 // its own language that the English version governs, and its localized CTAs.
+// The accessibility statement gives no version priority: its note says only that
+// the text is in English.
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -15,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { accessibility } from "./accessibility-content.mjs";
 import { company } from "./company.mjs";
 import { cookies } from "./cookies-content.mjs";
-import { languageNotices } from "./locale-notices.mjs";
+import { availabilityNotices, languageNotices } from "./locale-notices.mjs";
 import { privacy } from "./privacy-content.mjs";
 import { terms } from "./terms-content.mjs";
 
@@ -31,7 +33,7 @@ const DOCUMENTS = [
   { page: "privacy-policy", content: privacy, contentsLabel: { en: "Contents", he: "תוכן העניינים" } },
   { page: "terms-and-conditions", content: terms, contentsLabel: { en: "Contents", he: "תוכן העניינים" } },
   { page: "cookies", content: cookies, contentsLabel: { en: "Contents", he: "תוכן העניינים" } },
-  { page: "accessibility", content: accessibility, contentsLabel: { en: "Contents", he: "תוכן העניינים" } },
+  { page: "accessibility", content: accessibility, contentsLabel: { en: "Contents", he: "תוכן העניינים" }, notices: availabilityNotices },
 ];
 
 const localeCta = JSON.parse(await fs.readFile(path.join(legalDir, "locale-cta.json"), "utf8"));
@@ -245,18 +247,18 @@ export function renderLegalMain(page) {
 
 // translations[locale].legal for every locale.
 export function legalBundles(page) {
-  const { content: doc, contentsLabel } = documentFor(page);
+  const { content: doc, contentsLabel, notices = languageNotices } = documentFor(page);
   const bundles = {};
   for (const locale of LOCALES) {
     if (FULL_TEXT_LOCALES.has(locale)) {
       bundles[locale] = legalBundle(doc[locale], ctaFor(locale), { contents: contentsLabel[locale], companyLocale: locale });
     } else {
-      if (!languageNotices[locale]) throw new Error(`no language notice for ${locale}`);
+      if (!notices[locale]) throw new Error(`no language notice for ${locale}`);
       bundles[locale] = legalBundle(doc.en, ctaFor(locale), {
         eyebrow: localeCta[locale]?.eyebrow,
         contents: contentsLabel.en,
         contentLang: "en",
-        languageNote: languageNotices[locale],
+        languageNote: notices[locale],
       });
     }
   }
