@@ -65,6 +65,7 @@ export const accessibility = {
           {
             list: [
               "Content provided by third parties, such as the Google and Apple sign-in windows of the web portal, WhatsApp and social networks, is under their control.",
+              "An \"I'm not a robot\" check appears before you sign in to the web portal. You can complete it by dragging or with a keyboard. If you cannot complete it, write to us at support@wifigate.io and we will help you sign in.",
               "On pages in languages other than English and Hebrew, the legal documents are shown in English.",
               "Some product images and older documents may lack a detailed text description.",
             ],
@@ -155,6 +156,7 @@ export const accessibility = {
           {
             list: [
               "תוכן המסופק על ידי צדדים שלישיים, כגון חלונות הכניסה של Google ו‑Apple בפורטל האינטרנט, WhatsApp ורשתות חברתיות, נמצא בשליטתם.",
+              "לפני הכניסה לפורטל האינטרנט מוצגת בדיקת \"אני לא רובוט\". אפשר לעבור אותה בגרירה או במקלדת. אם לא הצלחתם, כתבו לנו לכתובת support@wifigate.io ונעזור לכם להיכנס.",
               "בדפים בשפות שאינן אנגלית ועברית, המסמכים המשפטיים מוצגים באנגלית.",
               "ייתכן שלחלק מתמונות המוצר ומהמסמכים הישנים אין תיאור טקסטואלי מפורט.",
             ],
