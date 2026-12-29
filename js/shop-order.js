@@ -10,7 +10,7 @@ import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=202
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
 const loadCheckout = () => import("./shop-checkout.js?v=20261227coupons1");
-const loadShipping = () => import("./shop-shipping.js?v=20261229request1");
+const loadShipping = () => import("./shop-shipping.js?v=20261229countries1");
 
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 // js/site-cart.js runs after this module (the builder appends it to the

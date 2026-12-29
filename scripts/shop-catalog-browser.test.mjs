@@ -923,7 +923,8 @@ test("shipping is collected before the order, kept private and retried with the 
       const { submit, status, form } = await continueToOrder(page, origin, locale, capturePopup);
       const field = (name) => form.locator(`[name="${name}"]`);
       assert.equal(await form.isVisible(), true);
-      assert.equal(await field("country").locator("option").count(), 250, "249 countries and an empty choice");
+      assert.equal(await field("country").locator("option").count(), 244, "243 countries and an empty choice");
+      for (const code of ["CU", "IQ", "IR", "KP", "LB", "SY"]) assert.equal(await field("country").locator(`option[value="${code}"]`).count(), 0, `The shop does not deliver to ${code}`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, "The order page does not scroll sideways");
       assert.equal(await submit.getAttribute("form"), "shop-order-form");
       await submit.click();
