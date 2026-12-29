@@ -1,6 +1,6 @@
 import { approveSocialMedia, dispatchSocialPost, getPlatformProfile, scheduleSocialPost, socialMediaAvailability, startResumableSocialUpload, uploadSocialMedia } from "./api/index.js?v=20261224composer1";
 import { mountSocialCalendar } from "./social-calendar.js?v=20261224threads1";
-import { effectiveLimit, fileSizeIssues, mountSizeDialog } from "./social-limits.js?v=20261224limits1";
+import { effectiveLimit, fileSizeIssues, mountSizeDialog } from "./social-limits.js?v=20261229limits2";
 import { mountSocialHistory } from "./social-history.js?v=20261224threads1";
 import { mountMediaPreview, formatMediaBytes } from "./social-transfer.js?v=20261224transfer3";
 import { resumeSocialVideo } from "./social-resumable.js?v=20261224transfer3";

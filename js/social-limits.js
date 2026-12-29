@@ -125,8 +125,8 @@ export function mountSizeDialog({ language, copy, input, platformInputs }) {
     byId("social-size-help").textContent = absolute
       ? copy("הקובץ חורג ממגבלת ההעלאה של WIFIGATE. בחרו קובץ קטן יותר.", "The file exceeds the WIFIGATE upload limit. Choose a smaller file.")
       : deferred
-        ? copy("הקובץ נשאר במכשיר. בחרו קובץ קטן יותר או הסירו את היעדים האלה כדי להתחיל בהעלאה.", "Your file is still on this device. Choose a smaller file or deselect these destinations to start the upload.")
-        : copy("בחרו קובץ קטן יותר או הסירו את היעדים האלה לפני אישור הפוסט.", "Choose a smaller file or deselect these destinations before approving the post.");
+        ? copy("אי אפשר להעלות את הקובץ כשהיעדים האלה נבחרו. בחרו קובץ קטן יותר או הסירו את היעדים שחורגים מהמגבלה.", "The upload is blocked for the selected destinations. Choose a smaller file or deselect the destinations whose limits it exceeds.")
+        : copy("אי אפשר לאשר את הפוסט ליעדים האלה. בחרו קובץ קטן יותר או הסירו את היעדים שחורגים מהמגבלה.", "The post cannot be approved for these destinations. Choose a smaller file or deselect the destinations whose limits it exceeds.");
     if (!dialog.open) dialog.showModal();
   }
   return {show,close};
