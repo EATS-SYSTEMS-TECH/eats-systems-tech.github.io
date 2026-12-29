@@ -367,6 +367,19 @@
   animation: shop-order-spin .8s linear infinite;
 }
 .shop-order__button--quiet { border: 1px solid #cfd6df; background: #fff; color: var(--order-ink); }
+/* The order is a request: said before sending it and again after. */
+.shop-order .shop-order__request-note {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--order-blue);
+  border-radius: 8px;
+  background: #f2f6fb;
+  color: #24426f;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: start;
+}
+.shop-order .shop-order__done .shop-order__request-note { margin: 0; }
 .shop-order__privacy {
   display: flex;
   gap: 8px;

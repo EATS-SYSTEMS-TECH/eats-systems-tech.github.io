@@ -1069,6 +1069,9 @@ test("a recorded shop order adds its number to the WhatsApp message and empties 
       assert.equal(await done.evaluate((element) => document.activeElement === element), true, "Focus moves to the confirmation");
       assert.equal(await page.locator(".shop-order__number").textContent(), lines.at(-1));
       assert.equal(await page.locator(".shop-order__whatsapp").getAttribute("href"), url);
+      assert.equal(await done.locator("h1").textContent(), ORDER_COPY[locale].doneTitle);
+      assert.equal(await done.locator(".shop-order__request-note").textContent(), ORDER_COPY[locale].requestNote);
+      assert.ok(await done.locator(".shop-order__request-note").isVisible(), "The confirmation says that nothing was bought yet");
       assert.equal(await page.locator(".shop-order__hero").isHidden(), true);
     } finally { await context.close(); }
   }

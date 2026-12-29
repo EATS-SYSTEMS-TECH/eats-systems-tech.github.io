@@ -732,6 +732,7 @@ export function getShopOrderPageContent(locale) {
             <h2 id="shop-order-details-title">${escapeHtml(order.detailsTitle)}</h2>
             <p class="shop-order__direct" hidden>${escapeHtml(order.directText)}</p>
             <div class="shop-order__form" hidden></div>
+            <p class="shop-order__request-note">${escapeHtml(order.requestNote)}</p>
             <p class="shop-order__status" role="status"></p>
             <button class="shop-order__submit" type="button" disabled>${escapeHtml(order.directButton)}</button>
             <p class="shop-order__privacy" hidden></p>
@@ -747,6 +748,7 @@ export function getShopOrderPageContent(locale) {
           <div class="shop-order__done-art">${orderArtwork({ done: true })}</div>
           <h1 id="shop-order-done-title">${escapeHtml(order.doneTitle)}</h1>
           <p>${escapeHtml(order.doneText)}</p>
+          <p class="shop-order__request-note">${escapeHtml(order.requestNote)}</p>
           <p class="shop-order__number" dir="auto"></p>
           <div class="shop-order__done-actions">
             <a class="shop-order__button shop-order__whatsapp" href="https://wa.me/972553092029" target="_blank" rel="noopener">${escapeHtml(order.doneWhatsapp)}</a>

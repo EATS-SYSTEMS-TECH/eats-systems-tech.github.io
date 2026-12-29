@@ -1,4 +1,4 @@
-import { shippingCopy } from "./shop-shipping-copy.js?v=20261224copy3";
+import { shippingCopy } from "./shop-shipping-copy.js?v=20261229request1";
 
 // ISO 3166-1 alpha-2. Send only the code, regardless of the display language.
 const countryCodes = (
