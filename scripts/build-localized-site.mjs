@@ -241,7 +241,7 @@ async function buildContactPages(homeData) {
       const [destination, label] = legalLinks[index];
       $(node).attr('href', buildPagePath(locale, destination)).text(label);
     });
-    $('.contact-page__brand').attr({ href: buildPagePath(locale, 'home'), 'aria-label': getNicheChrome(locale).homeLabel });
+    $('.contact-page__brand').attr({ href: buildPagePath(locale, 'home'), 'aria-label': `WIFIGATE · ${getNicheChrome(locale).homeLabel}` });
     const url = buildPageUrl(locale, key), title = navigation.contact + ' | WIFIGATE';
     const description = contact.subtitle.replace(/\n/g, ' ');
     setPageMeta($, { locale, url, title, description, alternates: alternatesFor(homeData.localeOptions, key), image: SHARE_IMAGE,

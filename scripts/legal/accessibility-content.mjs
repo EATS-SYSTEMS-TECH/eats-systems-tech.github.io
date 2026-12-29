@@ -25,7 +25,7 @@ export const accessibility = {
         title: "2. Standard",
         blocks: [
           "We work to conform the website to the Israeli Standard IS 5568 at level AA, which is based on the Web Content Accessibility Guidelines (WCAG) 2.0 of the W3C, in accordance with the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and we also follow the additional success criteria of WCAG 2.1 at level AA where we can.",
-          "The website was tested with the automated testing tool axe-core and with automated browser tests of keyboard navigation and of the accessibility menu. The last test was carried out on December 7, 2026 on 123 pages in Hebrew, English and Arabic.",
+          "The website was tested with the automated testing tool axe-core and with automated browser tests of keyboard navigation and of the accessibility menu. The last test was carried out on December 29, 2026 on 161 pages in Hebrew, English and Arabic.",
         ],
       },
       {
@@ -116,7 +116,7 @@ export const accessibility = {
         title: "2. התקן",
         blocks: [
           "אנו פועלים להתאים את האתר לתקן הישראלי ת\"י 5568 ברמה AA, המבוסס על הנחיות הנגישות לתוכן אינטרנט (WCAG) 2.0 של ארגון W3C, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג‑2013, ומיישמים גם את קריטריוני ההצלחה הנוספים של WCAG 2.1 ברמה AA ככל שהדבר אפשרי.",
-          "האתר נבדק בכלי הבדיקה האוטומטי axe-core ובבדיקות אוטומטיות בדפדפן של ניווט במקלדת ושל תפריט הנגישות. הבדיקה האחרונה בוצעה ב‑7 בדצמבר 2026 ב‑123 דפים בעברית, באנגלית ובערבית.",
+          "האתר נבדק בכלי הבדיקה האוטומטי axe-core ובבדיקות אוטומטיות בדפדפן של ניווט במקלדת ושל תפריט הנגישות. הבדיקה האחרונה בוצעה ב‑29 בדצמבר 2026 ב‑161 דפים בעברית, באנגלית ובערבית.",
         ],
       },
       {

@@ -581,14 +581,17 @@ function renderGallery(product, line, locale, copy) {
   const enclosure = product.shutter ? product : { image: product.secondary, width: 1254, height: 1254 };
   const enclosureAlt = product.shutter ? copy.shutterAlt : copy.imageAlt;
   const labels = shopCoverLabels(locale);
-  const capacities = coverCapacities(line, locale, labels).map(({ label, count }) =>
-    `<span><strong>${count}</strong> <bdi>${escapeHtml(label)}</bdi></span>`).join("");
+  const limits = coverCapacities(line, locale, labels);
+  // The button's name repeats the text on the illustration (WCAG 2.5.3).
+  const artworkName = [copy.zoom, labels.artwork, limits.map(({ label, count }) => `${count} ${label}`).join(" ")].join(" · ");
+  const capacities = limits.map(({ label, count }) =>
+    `<span><strong>${count}</strong> <bdi>${escapeHtml(label)}</bdi></span>`).join(" ");
   const artwork = `<span class="shop-gallery-illustration" dir="ltr" lang="${locale}"><img src="${coverArtwork(product)}" alt="" loading="lazy" decoding="async" /><span class="shop-gallery-illustration__limits">${capacities}</span></span>`;
   return `<div class="shop-product-gallery">
     <div class="shop-product-gallery__main">${renderZoom(renderMedia(overview, overviewAlt, true), 0, `${copy.zoom} · ${overviewAlt}`)}${render3dButton(product, copy)}</div>
     <div class="shop-product-gallery__thumbnails">
       <div class="shop-product-gallery__secondary">${renderZoom(renderMedia(enclosure, enclosureAlt), 1, `${copy.zoom} · ${enclosureAlt}`)}</div>
-      <div class="shop-product-gallery__secondary shop-product-gallery__secondary--illustration">${renderZoom(artwork, 2, `${copy.zoom} · ${labels.artwork}`)}</div>
+      <div class="shop-product-gallery__secondary shop-product-gallery__secondary--illustration">${renderZoom(artwork, 2, artworkName)}</div>
     </div>
     <p class="shop-product-gallery__note">${copy.illustration}</p>
   </div>`;

@@ -574,7 +574,8 @@ for (const { code: locale } of SITE_LANGUAGES) {
         const counts = [format.format(20), format.format(userCapacities[productIndex])];
         assert.deepEqual(illustration.find(".shop-gallery-illustration__limits > span").map((_, item) => $(item).text()).get(),
           [`${counts[0]} ${admins}`, `${counts[1]} ${users}`]);
-        assert.equal(illustration.text(), `${counts[0]} ${admins}${counts[1]} ${users}`, "Only capacity text appears on the illustration");
+        assert.equal(illustration.text(), `${counts[0]} ${admins} ${counts[1]} ${users}`, "Only capacity text appears on the illustration");
+        assert.ok(zoom.eq(2).attr("aria-label").endsWith(` · ${counts[0]} ${admins} ${counts[1]} ${users}`), "The button's name includes its visible text");
         assert.equal(detail.find(".shop-product-in-use, img[data-shop-in-use], img[src$='-in-use.webp'], [data-media-watermark]").length, 0,
           "The gallery replaces the old in-use photo and its watermark");
         if (controllers.includes(product)) {
