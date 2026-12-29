@@ -1,14 +1,18 @@
 // The site cart drawer. Items live in the wifigate_cart cookie (cart-cookie.js).
-// Prices are in US dollars (js/shop-prices.js). The drawer's order button leads to the order
+// Prices are in shekels in Israel and in US dollars elsewhere (js/shop-prices.js). The drawer's order button leads to the order
 // page (/shop/order/, js/shop-order.js), where the customer reviews the cart,
 // adds delivery details and continues to WhatsApp. No online payment.
 // Availability is live when founders configured the inventory (shop-stock.js).
 import { CART_CATALOG, cartProduct, normalizeCart, readCart, rfNote, soldOutLabel, writeCart } from "./cart-cookie.js?v=20261225shutter199";
 import { STOCK_EVENT, fetchAvailability, isSoldOut, liveSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261227coupons1";
-import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225shutter199";
+import { CURRENCY_EVENT, formatPrice, shopCurrency, totalPrice, unitPrice } from "./shop-prices.js?v=20261229ils1";
 import { captureCouponLink } from "./shop-coupon.js?v=20261225shutter199";
 
 captureCouponLink();
+// The page is built in its language's currency; a device in Israel shows shekels.
+for (const price of document.querySelectorAll("[data-price-product]")) {
+  price.textContent = formatPrice(unitPrice(price.dataset.priceProduct, shopCurrency()), shopCurrency());
+}
 const SUBSCRIPTION_LOGO = "/assets/img/shop/wifigate-stacked-logo.webp";
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 
@@ -113,10 +117,11 @@ if (trigger && drawer && backdrop) {
     empty.hidden = items.length > 0;
     checkout.disabled = ordering || !orderableItems().length;
     list.hidden = items.length === 0;
-    const price = totalPrice(orderableItems());
+    const currency = shopCurrency();
+    const price = totalPrice(orderableItems(), currency);
     subtotal.hidden = !orderableItems().length;
-    total.textContent = price === null ? arranged : formatPrice(price);
-    const key = JSON.stringify(items.map(({ productId, quantity }) => [productId, quantity, isSoldOut(productId), maxQuantity(productId)]));
+    total.textContent = price === null ? arranged : formatPrice(price, currency);
+    const key = JSON.stringify([currency, ...items.map(({ productId, quantity }) => [productId, quantity, isSoldOut(productId), maxQuantity(productId)])]);
     if (key === listKey) return;
     listKey = key;
     // Keep keyboard users on the same control when the list is rebuilt.
@@ -190,8 +195,8 @@ if (trigger && drawer && backdrop) {
         details.append(note);
       }
       if (product.kind === "controller" && !isSoldOut(productId)) {
-        const unit = unitPrice(productId);
-        details.append(Object.assign(document.createElement("span"), { className: "site-cart__item-price", textContent: unit === null ? arranged : formatPrice(unit * quantity) }));
+        const unit = unitPrice(productId, currency);
+        details.append(Object.assign(document.createElement("span"), { className: "site-cart__item-price", textContent: unit === null ? arranged : formatPrice(unit * quantity, currency) }));
       }
       const remove = makeButton(copy.remove, () => setQuantity(productId, 0), product, "", "remove");
       remove.className = "site-cart__remove";
@@ -270,6 +275,7 @@ if (trigger && drawer && backdrop) {
   const refresh = () => { if (navigator.cookieEnabled && document.visibilityState === "visible") { items = readCart(undefined, cartOptions); render(); } };
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pageshow", refresh);
+  window.addEventListener(CURRENCY_EVENT, render);
   // Live availability may drop sold-out future hardware from the cookie.
   window.addEventListener(STOCK_EVENT, () => {
     if (navigator.cookieEnabled) {

@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jeden účet, jedna faktura měsíčně",
       "planCta": "Ozvěte se nám",
-      "note": "Ceny jsou v amerických dolarech (USD), bez DPH. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, i bez připojeného systému. Platí se jednou na začátku každého měsíce za předchozí měsíc, podle počtu dní."
+      "note": "Ceny jsou v amerických dolarech (USD). Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, i bez připojeného systému. Platí se jednou na začátku každého měsíce za předchozí měsíc, podle počtu dní."
     },
     "hierarchy": {
       "eyebrow": "Příklad organizací a systémů",
@@ -112,7 +112,7 @@ export default {
       "systems": "Počet řídicích jednotek",
       "organizations": "Počet organizací",
       "organizationsNote": "První 3 organizace jsou zdarma",
-      "per": "měsíčně, bez DPH",
+      "per": "měsíčně",
       "systemsLine": "Řídicí jednotky {n} × $1.90",
       "minimumLine": "Měsíční minimum $1.90",
       "freeOrganizations": "Organizace zahrnuté zdarma",
@@ -167,7 +167,7 @@ export default {
       "q9": "Jsou příkazy zabezpečené?",
       "a9": "Data a příkazy se mezi ovládacím panelem, našimi servery a řídicí jednotkou přenášejí šifrovaným spojením. Do ovládacího panelu se přihlašujete účtem Google nebo Apple a navíc ověřovacím kódem.",
       "q10": "Jak se počítá měsíční platba?",
-      "a10": "$1.90 měsíčně za každou řídicí jednotku\nSystém přidaný nebo odebraný během měsíce se účtuje jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech, bez DPH",
+      "a10": "$1.90 měsíčně za každou řídicí jednotku\nSystém přidaný nebo odebraný během měsíce se účtuje jen za dny, kdy byl v ovládacím panelu\nJedna platba na začátku každého měsíce za předchozí měsíc\nCeny jsou v amerických dolarech",
       "q11": "Účtuje se nějaké minimum?",
       "a11": "Ano. Za aktivní předplatné se účtuje minimálně $1.90 měsíčně, tedy cena jedné řídicí jednotky, i když žádný systém není připojený. Samotná řídicí jednotka WIFIGATE předplatné nikdy nepotřebuje."
     },

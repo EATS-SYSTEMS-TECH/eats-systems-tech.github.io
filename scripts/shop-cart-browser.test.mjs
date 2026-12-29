@@ -5,7 +5,7 @@ const origin = process.env.SITE_URL || "http://127.0.0.1:8000";
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "msedge", headless: true });
 try {
   for (const [path, locale, edge] of [["/shop/", "en", "right"], ["/he/shop/", "he", "left"]]) {
-    const context = await browser.newContext({ viewport: { width: 412, height: 800 } });
+    const context = await browser.newContext({ viewport: { width: 412, height: 800 }, timezoneId: "UTC" });
     const page = await context.newPage();
     page.on("pageerror", (error) => console.error(`${locale} page error:`, error.message));
     await page.goto(origin + path, { waitUntil: "networkidle" });
@@ -42,8 +42,8 @@ try {
     await page.locator(".site-cart__item[data-product='wifigate-manager'] .site-cart__remove").click();
     assert.equal(await page.locator(".site-cart__count").textContent(), "3");
     const drawerText = await page.locator(".site-cart__drawer").innerText();
-    assert.match(drawerText, /\$1,167/, "Three Building M gates are totalled in dollars");
-    assert.doesNotMatch(drawerText, /[€₪£]\s*\d|\d\s*[€₪£]/, "Prices are shown in dollars only");
+    assert.ok(drawerText.includes(locale === "he" ? "₪3,840" : "$1,167"), "Three Building M gates are totalled in the page's currency");
+    assert.doesNotMatch(drawerText, locale === "he" ? /[€$£]\s*\d/ : /[€₪£]\s*\d|\d\s*[€₪£]/, "One currency is shown");
     // A tampered cookie keeps only known products within their limits; the retired "wifigate" id is unknown.
     await context.addCookies([{ name: "wifigate_cart", value: encodeURIComponent("wifigate:3,wifigate-building:999,unknown:3,wifigate-manager:4"), url: origin }]);
     await page.reload({ waitUntil: "networkidle" });
@@ -59,7 +59,7 @@ try {
     await page.waitForSelector(".shop-order__layout:not([hidden])");
     assert.equal(await page.locator("meta[name='robots']").getAttribute("content"), "noindex, follow", "The order page is not indexed");
     assert.deepEqual(await page.locator(".shop-order-item").evaluateAll((rows) => rows.map((row) => row.dataset.product)), ["wifigate-building", "wifigate-manager"]);
-    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), "× 50$19,450", "The line shows its quantity and dollar total");
+    assert.equal(await page.locator(".shop-order-item[data-product='wifigate-building'] .shop-order-item__quantity").textContent(), locale === "he" ? "× 50₪64,000" : "× 50$19,450", "The line shows its quantity and total");
     // Without the shop API (not deployed here) the order is the plain WhatsApp
     // link: no details form, no blank tab, no order request.
     const shopRequests = [];

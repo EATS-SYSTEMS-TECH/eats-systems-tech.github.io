@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Ett konto, en faktura i månaden",
       "planCta": "Kontakta oss",
-      "note": "Priserna anges i amerikanska dollar (USD), exklusive moms. För ett aktivt abonnemang debiteras minst $1.90 per månad, även utan länkat system. Du debiteras en gång i början av varje månad för föregående månad, beräknat per dag."
+      "note": "Priserna anges i amerikanska dollar (USD). För ett aktivt abonnemang debiteras minst $1.90 per månad, även utan länkat system. Du debiteras en gång i början av varje månad för föregående månad, beräknat per dag."
     },
     "hierarchy": {
       "eyebrow": "Exempel på organisationer och system",
@@ -112,7 +112,7 @@ export default {
       "systems": "Antal styrenheter",
       "organizations": "Antal organisationer",
       "organizationsNote": "De 3 första organisationerna är gratis",
-      "per": "per månad, exklusive moms",
+      "per": "per månad",
       "systemsLine": "{n} styrenheter × $1.90",
       "minimumLine": "Minsta månadsavgift: $1.90",
       "freeOrganizations": "Organisationer ingår gratis",
@@ -167,7 +167,7 @@ export default {
       "q9": "Är kommandona säkra?",
       "a9": "Data och kommandon skickas via krypterade anslutningar mellan kontrollpanelen, våra servrar och styrenheten. Du loggar in i kontrollpanelen med Google eller Apple och bekräftar med en verifieringskod.",
       "q10": "Hur beräknas månadsavgiften?",
-      "a10": "$1.90 per styrenhet och månad\nEtt system som läggs till eller tas bort mitt i månaden debiteras bara för de dagar det fanns i kontrollpanelen\nEn debitering i början av varje månad för föregående månad\nPriserna anges i amerikanska dollar, exklusive moms",
+      "a10": "$1.90 per styrenhet och månad\nEtt system som läggs till eller tas bort mitt i månaden debiteras bara för de dagar det fanns i kontrollpanelen\nEn debitering i början av varje månad för föregående månad\nPriserna anges i amerikanska dollar",
       "q11": "Finns det en minimiavgift?",
       "a11": "Ja. För ett aktivt abonnemang debiteras minst $1.90 per månad, priset för en styrenhet, även utan länkat system. Själva WIFIGATE-styrenheten kräver aldrig något abonnemang."
     },

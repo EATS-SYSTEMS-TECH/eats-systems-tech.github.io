@@ -65,7 +65,7 @@ export default {
       organizationsF3: null,
       organizationsF4: "Una cuenta, una factura al mes",
       planCta: "Habla con nosotros",
-      note: "Los precios están en dólares estadounidenses (USD) y no incluyen el IVA. Una suscripción activa tiene un cargo mínimo de $1.90 al mes, aunque no haya ningún sistema vinculado. Se hace un solo cargo al comienzo de cada mes por el mes anterior, calculado por días."
+      note: "Los precios están en dólares estadounidenses (USD). Una suscripción activa tiene un cargo mínimo de $1.90 al mes, aunque no haya ningún sistema vinculado. Se hace un solo cargo al comienzo de cada mes por el mes anterior, calculado por días."
     },
     hierarchy: {
       eyebrow: "Ejemplo de organizaciones y sistemas",
@@ -84,7 +84,7 @@ export default {
       systems: "Número de controladores",
       organizations: "Número de organizaciones",
       organizationsNote: "Las 3 primeras organizaciones son gratis",
-      per: "al mes, sin IVA",
+      per: "al mes",
       systemsLine: "{n} controladores × $1.90",
       minimumLine: "Mínimo mensual: $1.90",
       freeOrganizations: "Organizaciones incluidas gratis",
@@ -157,7 +157,7 @@ export default {
       q9: "¿Los comandos son seguros?",
       a9: "Los datos y los comandos viajan por conexiones cifradas entre el panel de control, nuestros servidores y el controlador. Al panel de control se entra con Google o Apple, más un código de verificación.",
       q10: "¿Cómo se calcula el cargo mensual?",
-      a10: "$1.90 al mes por cada controlador\nUn sistema añadido o quitado a mitad de mes se cobra solo por los días que estuvo en el panel de control\nUn solo cargo al comienzo de cada mes por el mes anterior\nLos precios están en dólares estadounidenses, sin IVA",
+      a10: "$1.90 al mes por cada controlador\nUn sistema añadido o quitado a mitad de mes se cobra solo por los días que estuvo en el panel de control\nUn solo cargo al comienzo de cada mes por el mes anterior\nLos precios están en dólares estadounidenses",
       q11: "¿Hay un cargo mínimo?",
       a11: "Sí. Una suscripción activa tiene un cargo mínimo de $1.90 al mes, el precio de un controlador, aunque no haya ningún sistema vinculado. El controlador WIFIGATE en sí nunca necesita suscripción."
     },

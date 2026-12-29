@@ -5,7 +5,7 @@
 // Delivery details stay in this page's form and the order request only.
 import { cartProduct } from "./cart-cookie.js?v=20261225shutter199";
 import { STOCK_EVENT, canRecordShipping, canUseCoupons, checkCoupon, fetchAvailability, isSoldOut, maxQuantity, warmOrderIntegrity } from "./shop-stock.js?v=20261227coupons1";
-import { formatPrice, totalPrice, unitPrice } from "./shop-prices.js?v=20261225shutter199";
+import { CURRENCY_EVENT, discountAmount, formatPrice, setDeliveryCountry, shopCurrency, totalPrice, unitPrice } from "./shop-prices.js?v=20261229ils1";
 import { normalizeCoupon, saveCoupon, savedCoupon } from "./shop-coupon.js?v=20261225shutter199";
 // The checkout and the delivery form load when needed, so a failed download
 // is reported on the page instead of leaving it waiting.
@@ -70,15 +70,18 @@ function start() {
       couponCode.textContent = coupon?.code ?? "";
       // Match the order service. One fixed discount per order, limited to
       // priced products. A tracking-only code never implies a price reduction.
+      // The order service values coupons in dollars, whatever currency is shown.
+      const currency = shopCurrency();
       const price = coupon ? totalPrice(orderable()) : null;
       const discountCents = price === null ? 0 :
         Math.min(price * 100, coupon.discountAmountCents || price * coupon.discountPercent);
       part("discounted").hidden = discountCents === 0;
       if (!discountCents) return;
-      const amount = formatPrice(discountCents / 100);
+      const discount = discountAmount(orderable(), { subtotalCents: price * 100, discountCents }, currency);
+      const amount = formatPrice(discount, currency);
       couponCode.textContent += ` · −${coupon.discountPercent ? coupon.discountPercent + "%" : amount}`;
       couponPart("discount").textContent = `−${amount}`;
-      couponPart("total").textContent = formatPrice((price * 100 - discountCents) / 100);
+      couponPart("total").textContent = formatPrice(currency === "USD" ? (price * 100 - discountCents) / 100 : totalPrice(orderable(), currency) - discount, currency);
     }
 
     async function applyCoupon(value) {
@@ -164,9 +167,9 @@ function start() {
         else if (product.kind === "subscription") details.append(Object.assign(document.createElement("span"), { className: "shop-order-item__note", textContent: text.subscriptionNote }));
         const amount = Object.assign(document.createElement("span"), { className: "shop-order-item__quantity" });
         if (product.kind === "controller") {
-          const unit = unitPrice(productId);
+          const unit = unitPrice(productId, shopCurrency());
           amount.append(Object.assign(document.createElement("span"), { textContent: `× ${quantity}` }));
-          if (unit !== null && !soldOut) amount.append(Object.assign(document.createElement("strong"), { textContent: formatPrice(unit * quantity) }));
+          if (unit !== null && !soldOut) amount.append(Object.assign(document.createElement("strong"), { textContent: formatPrice(unit * quantity, shopCurrency()) }));
         }
         row.append(media(product, productId), details, amount);
         return row;
@@ -189,6 +192,7 @@ function start() {
       root.classList.toggle("shop-order--empty", items.length === 0);
       if (!items.length) {
         shipping?.form.reset();
+        setDeliveryCountry(null);
         if (!busy) void checkoutReady.then(() => checkout?.clearPendingOrder());
         setStep(0);
         return;
@@ -205,6 +209,9 @@ function start() {
           loadShipping().then(({ createShippingForm }) => {
             shipping = createShippingForm({ language, onSubmit: (details) => void send(details) });
             slot.append(shipping.form);
+            // An order to Israel is priced in shekels, any other in dollars.
+            const country = shipping.form.elements.country;
+            country.addEventListener("change", () => setDeliveryCountry(country.value));
             submit.setAttribute("form", shipping.form.id);
             privacy.textContent = shipping.text.privacy;
             update();
@@ -225,7 +232,7 @@ function start() {
 
     // Show the saved amounts even for a code entered directly at submission.
     // Reuse the localized labels and never reconstruct a receipt from a preview.
-    function showCouponReceipt(used) {
+    function showCouponReceipt(used, items) {
       part("coupon-receipt")?.remove();
       if (!used || !normalizeCoupon(used.code)) return;
       const receipt = document.createElement("p");
@@ -236,25 +243,30 @@ function start() {
       if (Number.isSafeInteger(discountCents) && discountCents > 0 && Number.isSafeInteger(totalCents) &&
           totalCents >= 0 && discountCents + totalCents === subtotalCents) {
         const [discount, total] = part("discounted").querySelectorAll("dt");
-        receipt.append(document.createElement("br"), discount.textContent, " · ", value(`−${formatPrice(discountCents / 100)}`),
-          document.createElement("br"), total.textContent, " · ", value(formatPrice(totalCents / 100)));
+        const currency = shopCurrency();
+        const saved = discountAmount(items, used, currency);
+        const paid = currency === "USD" ? totalCents / 100 : totalPrice(items, currency) - saved;
+        receipt.append(document.createElement("br"), discount.textContent, " · ", value(`−${formatPrice(saved, currency)}`),
+          document.createElement("br"), total.textContent, " · ", value(formatPrice(paid, currency)));
       }
       part("number").after(receipt);
     }
 
-    function finish({ orderId, url, coupon: used }) {
+    function finish({ orderId, url, coupon: used }, items) {
       finished = true;
       root.classList.add("shop-order--done");
       layout.hidden = true;
       empty.hidden = true;
       done.hidden = false;
       part("number").textContent = `${text.orderNumber}: ${orderId}`;
-      showCouponReceipt(used);
+      showCouponReceipt(used, items);
       part("whatsapp").href = url;
       setStep(3);
       shipping?.form.reset();
       removeCoupon();
       cart.clear();
+      // After the cart is empty: a currency change with items would start a new order.
+      setDeliveryCountry(null);
       done.focus({ preventScroll: true });
       const still = document.documentElement.classList.contains("a11y-reduced-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
       root.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
@@ -294,7 +306,7 @@ function start() {
       cart.hold(false);
       if (shipping) shipping.form.inert = false;
       submit.removeAttribute("aria-busy");
-      if (result.orderId) { finish(result); return; }
+      if (result.orderId) { finish(result, items); return; }
       if (result.soldOut) {
         // Fewer units left than the cart holds: keep what can still be ordered.
         for (const { productId, quantity } of cart.getItems()) {
@@ -337,7 +349,7 @@ function start() {
       (field ?? (submit.disabled ? edit : submit)).focus();
     });
     // site-cart.js registered its listeners first, so the cart is current here.
-    for (const event of ["wifigate:cart-change", STOCK_EVENT, "pageshow"]) window.addEventListener(event, update);
+    for (const event of ["wifigate:cart-change", CURRENCY_EVENT, STOCK_EVENT, "pageshow"]) window.addEventListener(event, update);
     document.addEventListener("visibilitychange", update);
 
     fetchAvailability().then(() => {

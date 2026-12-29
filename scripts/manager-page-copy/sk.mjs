@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jeden účet, jedna faktúra mesačne",
       "planCta": "Kontaktujte nás",
-      "note": "Ceny sú v amerických dolároch (USD), bez DPH. Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, aj keď nie je prepojený žiadny systém. Účtujeme raz mesačne, vždy na začiatku mesiaca za predchádzajúci mesiac, podľa počtu dní."
+      "note": "Ceny sú v amerických dolároch (USD). Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, aj keď nie je prepojený žiadny systém. Účtujeme raz mesačne, vždy na začiatku mesiaca za predchádzajúci mesiac, podľa počtu dní."
     },
     "hierarchy": {
       "eyebrow": "Príklad organizácií a systémov",
@@ -112,7 +112,7 @@ export default {
       "systems": "Počet riadiacich jednotiek",
       "organizations": "Počet organizácií",
       "organizationsNote": "Prvé 3 organizácie sú zadarmo",
-      "per": "mesačne, bez DPH",
+      "per": "mesačne",
       "systemsLine": "Riadiace jednotky {n} × $1.90",
       "minimumLine": "Mesačné minimum: $1.90",
       "freeOrganizations": "Organizácie zahrnuté zadarmo",
@@ -167,7 +167,7 @@ export default {
       "q9": "Sú príkazy zabezpečené?",
       "a9": "Údaje a príkazy sa medzi ovládacím panelom, našimi servermi a riadiacou jednotkou prenášajú šifrovanými spojeniami. Do ovládacieho panela sa prihlasujete cez Google alebo Apple a navyše zadávate overovací kód.",
       "q10": "Ako sa počíta mesačná platba?",
-      "a10": "$1.90 mesačne za každú riadiacu jednotku\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch, bez DPH",
+      "a10": "$1.90 mesačne za každú riadiacu jednotku\nZa systém pridaný alebo odobratý počas mesiaca platíte len za dni, keď bol v ovládacom paneli\nJedna platba na začiatku každého mesiaca za predchádzajúci mesiac\nCeny sú v amerických dolároch",
       "q11": "Účtuje sa minimálny poplatok?",
       "a11": "Áno. Pri aktívnom predplatnom sa účtuje najmenej $1.90 mesačne, teda cena jednej riadiacej jednotky, aj keď nie je prepojený žiadny systém. Samotná riadiaca jednotka WIFIGATE predplatné nikdy nepotrebuje."
     },

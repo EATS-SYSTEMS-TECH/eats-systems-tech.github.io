@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Satu akun, satu faktur per bulan",
       "planCta": "Hubungi kami",
-      "note": "Harga dalam dolar AS (USD), belum termasuk PPN. Langganan aktif dikenai biaya minimum $1.90 per bulan, meski tidak ada sistem yang ditautkan. Satu tagihan di awal setiap bulan untuk bulan sebelumnya, dihitung per hari."
+      "note": "Harga dalam dolar AS (USD). Langganan aktif dikenai biaya minimum $1.90 per bulan, meski tidak ada sistem yang ditautkan. Satu tagihan di awal setiap bulan untuk bulan sebelumnya, dihitung per hari."
     },
     "hierarchy": {
       "eyebrow": "Contoh organisasi dan sistem",
@@ -112,7 +112,7 @@ export default {
       "systems": "Jumlah pengontrol",
       "organizations": "Jumlah organisasi",
       "organizationsNote": "3 organisasi pertama gratis",
-      "per": "per bulan, belum termasuk PPN",
+      "per": "per bulan",
       "systemsLine": "{n} pengontrol × $1.90",
       "minimumLine": "Minimum bulanan $1.90",
       "freeOrganizations": "Organisasi gratis yang sudah termasuk",
@@ -167,7 +167,7 @@ export default {
       "q9": "Apakah perintahnya aman?",
       "a9": "Data dan perintah dikirim lewat koneksi terenkripsi antara dasbor, server kami, dan pengontrol. Login ke dasbor menggunakan Google atau Apple, ditambah kode verifikasi.",
       "q10": "Bagaimana tagihan bulanan dihitung?",
-      "a10": "$1.90 per bulan untuk setiap pengontrol\nSistem yang ditambahkan atau dihapus di tengah bulan hanya ditagih untuk hari-hari saat sistem itu ada di dasbor\nSatu tagihan di awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, belum termasuk PPN",
+      "a10": "$1.90 per bulan untuk setiap pengontrol\nSistem yang ditambahkan atau dihapus di tengah bulan hanya ditagih untuk hari-hari saat sistem itu ada di dasbor\nSatu tagihan di awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS",
       "q11": "Apakah ada tagihan minimum?",
       "a11": "Ya. Langganan aktif dikenai biaya minimum $1.90 per bulan, yaitu harga satu pengontrol, meski tidak ada sistem yang ditautkan. Pengontrol WIFIGATE sendiri tidak pernah memerlukan langganan."
     },

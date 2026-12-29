@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Yksi tili, yksi lasku kuukaudessa",
       "planCta": "Ota yhteyttä",
-      "note": "Hinnat ovat Yhdysvaltain dollareina (USD) ilman arvonlisäveroa. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty yhtään järjestelmää. Edellinen kuukausi veloitetaan yhdellä kertaa aina seuraavan kuukauden alussa, päivien mukaan laskettuna."
+      "note": "Hinnat ovat Yhdysvaltain dollareina (USD). Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa, vaikka siihen ei olisi liitetty yhtään järjestelmää. Edellinen kuukausi veloitetaan yhdellä kertaa aina seuraavan kuukauden alussa, päivien mukaan laskettuna."
     },
     "hierarchy": {
       "eyebrow": "Esimerkki organisaatioista ja järjestelmistä",
@@ -112,7 +112,7 @@ export default {
       "systems": "Ohjainten määrä",
       "organizations": "Organisaatioiden määrä",
       "organizationsNote": "3 ensimmäistä organisaatiota maksutta",
-      "per": "kuukaudessa, ilman arvonlisäveroa",
+      "per": "kuukaudessa",
       "systemsLine": "Ohjaimet {n} × $1.90",
       "minimumLine": "Kuukauden vähimmäisveloitus $1.90",
       "freeOrganizations": "Organisaatiot sisältyvät maksutta",
@@ -167,7 +167,7 @@ export default {
       "q9": "Ovatko komennot suojattuja?",
       "a9": "Tiedot ja komennot kulkevat salatuissa yhteyksissä hallintapaneelin, palvelintemme ja ohjaimen välillä. Hallintapaneeliin kirjaudutaan Google- tai Apple-tilillä sekä vahvistuskoodilla.",
       "q10": "Miten kuukausiveloitus lasketaan?",
-      "a10": "$1.90 kuukaudessa ohjainta kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina ilman arvonlisäveroa",
+      "a10": "$1.90 kuukaudessa ohjainta kohden\nKesken kuukauden lisätystä tai poistetusta järjestelmästä maksat vain niiltä päiviltä, joina se oli hallintapaneelissa\nYksi veloitus kunkin kuukauden alussa edelliseltä kuukaudelta\nHinnat ovat Yhdysvaltain dollareina",
       "q11": "Onko käytössä vähimmäisveloitus?",
       "a11": "Kyllä. Aktiivisen kuukausitilauksen vähimmäisveloitus on $1.90 kuukaudessa eli yhden ohjaimen hinta, vaikka siihen ei olisi liitetty yhtään järjestelmää. WIFIGATE-ohjain itsessään ei koskaan vaadi kuukausitilausta."
     },

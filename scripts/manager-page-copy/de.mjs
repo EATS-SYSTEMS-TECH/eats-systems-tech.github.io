@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Ein Konto, eine Rechnung im Monat",
       "planCta": "Sprechen Sie mit uns",
-      "note": "Alle Preise in US-Dollar (USD), zzgl. MwSt. Für ein aktives Abo werden mindestens $1.90 pro Monat berechnet, auch ohne verknüpftes System. Abgerechnet wird einmal zu Beginn jedes Monats für den Vormonat, und zwar taggenau."
+      "note": "Alle Preise in US-Dollar (USD). Für ein aktives Abo werden mindestens $1.90 pro Monat berechnet, auch ohne verknüpftes System. Abgerechnet wird einmal zu Beginn jedes Monats für den Vormonat, und zwar taggenau."
     },
     "hierarchy": {
       "eyebrow": "Beispiel für Organisationen und Systeme",
@@ -112,7 +112,7 @@ export default {
       "systems": "Anzahl der Controller",
       "organizations": "Anzahl der Organisationen",
       "organizationsNote": "Die ersten 3 Organisationen sind kostenlos",
-      "per": "pro Monat, zzgl. MwSt.",
+      "per": "pro Monat",
       "systemsLine": "{n} Controller × $1.90",
       "minimumLine": "Monatlicher Mindestbetrag: $1.90",
       "freeOrganizations": "Organisationen kostenlos enthalten",
@@ -167,7 +167,7 @@ export default {
       "q9": "Sind die Befehle geschützt?",
       "a9": "Daten und Befehle laufen über verschlüsselte Verbindungen zwischen dem Dashboard, unseren Servern und dem Controller. Am Dashboard melden Sie sich mit Google oder Apple und zusätzlich mit einem Bestätigungscode an.",
       "q10": "Wie wird der monatliche Betrag berechnet?",
-      "a10": "$1.90 pro Controller und Monat\nWird ein System mitten im Monat hinzugefügt oder entfernt, zahlen Sie nur für die Tage, an denen es im Dashboard war\nEine Abrechnung zu Beginn jedes Monats für den Vormonat\nPreise in US-Dollar, zzgl. MwSt.",
+      "a10": "$1.90 pro Controller und Monat\nWird ein System mitten im Monat hinzugefügt oder entfernt, zahlen Sie nur für die Tage, an denen es im Dashboard war\nEine Abrechnung zu Beginn jedes Monats für den Vormonat\nPreise in US-Dollar",
       "q11": "Gibt es einen Mindestbetrag?",
       "a11": "Ja. Für ein aktives Abo werden mindestens $1.90 pro Monat berechnet, der Preis für einen Controller, auch wenn kein System verknüpft ist. Der WIFIGATE-Controller selbst braucht nie ein Abo."
     },

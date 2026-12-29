@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Satu akaun, satu invois sebulan",
       "planCta": "Hubungi kami",
-      "note": "Harga dalam dolar AS (USD), tidak termasuk VAT. Langganan aktif dicaj minimum $1.90 sebulan, walaupun tiada sistem dipautkan. Satu caj dibuat pada awal setiap bulan untuk bulan sebelumnya, dikira mengikut hari."
+      "note": "Harga dalam dolar AS (USD). Langganan aktif dicaj minimum $1.90 sebulan, walaupun tiada sistem dipautkan. Satu caj dibuat pada awal setiap bulan untuk bulan sebelumnya, dikira mengikut hari."
     },
     "hierarchy": {
       "eyebrow": "Contoh organisasi dan sistem",
@@ -112,7 +112,7 @@ export default {
       "systems": "Bilangan pengawal",
       "organizations": "Bilangan organisasi",
       "organizationsNote": "3 organisasi pertama percuma",
-      "per": "sebulan, tidak termasuk VAT",
+      "per": "sebulan",
       "systemsLine": "{n} pengawal × $1.90",
       "minimumLine": "Minimum bulanan $1.90",
       "freeOrganizations": "Organisasi disertakan percuma",
@@ -167,7 +167,7 @@ export default {
       "q9": "Adakah arahan dilindungi?",
       "a9": "Data dan arahan dihantar melalui sambungan yang disulitkan antara papan pemuka, pelayan kami dan unit kawalan. Log masuk ke papan pemuka menggunakan Google atau Apple, serta kod pengesahan.",
       "q10": "Bagaimanakah caj bulanan dikira?",
-      "a10": "$1.90 sebulan untuk setiap pengawal\nSistem yang ditambah atau dikeluarkan pada pertengahan bulan hanya dicaj untuk hari ia berada di papan pemuka\nSatu caj pada awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS, tidak termasuk VAT",
+      "a10": "$1.90 sebulan untuk setiap pengawal\nSistem yang ditambah atau dikeluarkan pada pertengahan bulan hanya dicaj untuk hari ia berada di papan pemuka\nSatu caj pada awal setiap bulan untuk bulan sebelumnya\nHarga dalam dolar AS",
       "q11": "Adakah terdapat caj minimum?",
       "a11": "Ya. Langganan aktif dicaj minimum $1.90 sebulan, iaitu harga satu pengawal, walaupun tiada sistem dipautkan. Unit kawalan WIFIGATE itu sendiri tidak pernah memerlukan langganan."
     },

@@ -38,8 +38,8 @@ import { displayedIlsCents, rateParts } from './pricing-math.js';
     select.value = 'USD';
     section.dataset.currency = 'USD';
     setStatus(hebrew
-      ? `המחירים בדולר ארה״ב (USD), לפני מע״מ.${failed ? ' שער השקל אינו זמין כרגע.' : ''}`
-      : `Prices in US dollars (USD), before VAT/tax.${failed ? ' The ILS rate is unavailable.' : ''}`);
+      ? `המחירים בדולר ארה״ב (USD).${failed ? ' שער השקל אינו זמין כרגע.' : ''}`
+      : `Prices in US dollars (USD).${failed ? ' The ILS rate is unavailable.' : ''}`);
   };
   const showIls = record => {
     const rate = record.rate;
@@ -53,8 +53,8 @@ import { displayedIlsCents, rateParts } from './pricing-math.js';
     section.dataset.currency = 'ILS';
     const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jerusalem' }).format(new Date(record.lastUpdate));
     setStatus(hebrew
-      ? `המחירים בשקלים חדשים (ILS), לפני מע״מ. חישוב לפי שער יציג מ־${date}; השער אינדיקטיבי. בסיס החיוב בדולר. מקור: `
-      : `Prices in Israeli shekels (ILS), before VAT/tax. Converted at the indicative reference rate dated ${date}; billing basis remains USD. Source: `, record.source);
+      ? `המחירים בשקלים חדשים (ILS). חישוב לפי שער יציג מ־${date}; השער אינדיקטיבי. בסיס החיוב בדולר. מקור: `
+      : `Prices in Israeli shekels (ILS). Converted at the indicative reference rate dated ${date}; billing basis remains USD. Source: `, record.source);
   };
   const rateUrl = new URL('../../assets/data/usd-ils-rate.json', window.location.href);
   let ratePromise;

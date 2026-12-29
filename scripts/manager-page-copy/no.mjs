@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Én konto, én faktura i måneden",
       "planCta": "Snakk med oss",
-      "note": "Prisene er i amerikanske dollar (USD), ekskl. mva. Et aktivt abonnement koster minst $1.90 per måned, også uten tilkoblede systemer. Du belastes én gang i begynnelsen av hver måned for måneden før, beregnet etter antall dager."
+      "note": "Prisene er i amerikanske dollar (USD). Et aktivt abonnement koster minst $1.90 per måned, også uten tilkoblede systemer. Du belastes én gang i begynnelsen av hver måned for måneden før, beregnet etter antall dager."
     },
     "hierarchy": {
       "eyebrow": "Eksempel på organisasjoner og systemer",
@@ -112,7 +112,7 @@ export default {
       "systems": "Antall styreenheter",
       "organizations": "Antall organisasjoner",
       "organizationsNote": "De 3 første organisasjonene er gratis",
-      "per": "per måned, ekskl. mva.",
+      "per": "per måned",
       "systemsLine": "{n} styreenheter × $1.90",
       "minimumLine": "Minstebeløp per måned: $1.90",
       "freeOrganizations": "Organisasjoner inkludert gratis",
@@ -167,7 +167,7 @@ export default {
       "q9": "Er kommandoene sikret?",
       "a9": "Data og kommandoer går over krypterte forbindelser mellom kontrollpanelet, serverne våre og kontrolleren. Du logger inn i kontrollpanelet med Google eller Apple, pluss en bekreftelseskode.",
       "q10": "Hvordan beregnes månedsbeløpet?",
-      "a10": "$1.90 per måned for hver styreenhet\nLegger du til eller fjerner et system midt i måneden, betaler du bare for dagene det lå i kontrollpanelet\nDu belastes én gang i begynnelsen av hver måned for måneden før\nPrisene er i amerikanske dollar, ekskl. mva.",
+      "a10": "$1.90 per måned for hver styreenhet\nLegger du til eller fjerner et system midt i måneden, betaler du bare for dagene det lå i kontrollpanelet\nDu belastes én gang i begynnelsen av hver måned for måneden før\nPrisene er i amerikanske dollar",
       "q11": "Er det et minstebeløp?",
       "a11": "Ja. Et aktivt abonnement koster minst $1.90 per måned, prisen for én styreenhet, også uten tilkoblede systemer. Selve WIFIGATE-kontrolleren trenger aldri abonnement."
     },

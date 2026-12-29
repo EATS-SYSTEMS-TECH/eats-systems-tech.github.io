@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Eén account, één factuur per maand",
       "planCta": "Neem contact op",
-      "note": "Prijzen in Amerikaanse dollar (USD), exclusief btw. Voor een actief abonnement betaal je minimaal $1.90 per maand, ook zonder gekoppeld systeem. Aan het begin van elke maand volgt één afschrijving voor de vorige maand, berekend per dag."
+      "note": "Prijzen in Amerikaanse dollar (USD). Voor een actief abonnement betaal je minimaal $1.90 per maand, ook zonder gekoppeld systeem. Aan het begin van elke maand volgt één afschrijving voor de vorige maand, berekend per dag."
     },
     "hierarchy": {
       "eyebrow": "Voorbeeld van organisaties en systemen",
@@ -112,7 +112,7 @@ export default {
       "systems": "Aantal controllers",
       "organizations": "Aantal organisaties",
       "organizationsNote": "De eerste 3 organisaties zijn gratis",
-      "per": "per maand, exclusief btw",
+      "per": "per maand",
       "systemsLine": "{n} controllers × $1.90",
       "minimumLine": "Minimumbedrag per maand: $1.90",
       "freeOrganizations": "Gratis inbegrepen organisaties",
@@ -167,7 +167,7 @@ export default {
       "q9": "Zijn de opdrachten beveiligd?",
       "a9": "Gegevens en opdrachten gaan via versleutelde verbindingen tussen het dashboard, onze servers en de controller. Je logt in op het dashboard met Google of Apple, plus een verificatiecode.",
       "q10": "Hoe wordt het maandbedrag berekend?",
-      "a10": "$1.90 per maand voor elke controller\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar, exclusief btw",
+      "a10": "$1.90 per maand voor elke controller\nVoor een systeem dat je halverwege de maand toevoegt of verwijdert, betaal je alleen voor de dagen waarop het in het dashboard stond\nEén afschrijving aan het begin van elke maand, voor de vorige maand\nPrijzen in Amerikaanse dollar",
       "q11": "Is er een minimumbedrag?",
       "a11": "Ja. Voor een actief abonnement betaal je minimaal $1.90 per maand, de prijs van één controller, ook zonder gekoppeld systeem. Voor de WIFIGATE-controller zelf heb je nooit een abonnement nodig."
     },

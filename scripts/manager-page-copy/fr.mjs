@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un seul compte, une seule facture par mois",
       "planCta": "Parlons-en",
-      "note": "Prix en dollars américains (USD), hors TVA. Un abonnement actif est facturé au minimum $1.90 par mois, même sans système lié. Une seule facturation au début de chaque mois pour le mois précédent, au prorata des jours."
+      "note": "Prix en dollars américains (USD). Un abonnement actif est facturé au minimum $1.90 par mois, même sans système lié. Une seule facturation au début de chaque mois pour le mois précédent, au prorata des jours."
     },
     "hierarchy": {
       "eyebrow": "Exemple d’organisations et de systèmes",
@@ -112,7 +112,7 @@ export default {
       "systems": "Nombre de contrôleurs",
       "organizations": "Nombre d’organisations",
       "organizationsNote": "Les 3 premières organisations sont gratuites",
-      "per": "par mois, hors TVA",
+      "per": "par mois",
       "systemsLine": "Contrôleurs : {n} × $1.90",
       "minimumLine": "Minimum mensuel : $1.90",
       "freeOrganizations": "Organisations incluses gratuitement",
@@ -167,7 +167,7 @@ export default {
       "q9": "Les commandes sont-elles sécurisées ?",
       "a9": "Les données et les commandes transitent par des connexions chiffrées entre le tableau de bord, nos serveurs et le contrôleur. La connexion au tableau de bord se fait avec un compte Google ou Apple, complétée par un code de vérification.",
       "q10": "Comment la facturation mensuelle est-elle calculée ?",
-      "a10": "$1.90 par mois pour chaque contrôleur\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains, hors TVA",
+      "a10": "$1.90 par mois pour chaque contrôleur\nUn système ajouté ou retiré en cours de mois n’est facturé que pour les jours où il figurait sur le tableau de bord\nUne seule facturation au début de chaque mois pour le mois précédent\nPrix en dollars américains",
       "q11": "Y a-t-il un minimum de facturation ?",
       "a11": "Oui. Un abonnement actif est facturé au minimum $1.90 par mois, soit le prix d’un contrôleur, même sans système lié. Le contrôleur WIFIGATE lui-même n’a jamais besoin d’abonnement."
     },

@@ -7,7 +7,7 @@ import { startSite } from "./platform-test-fixtures.mjs";
 import { SITE_LANGUAGES } from "./site-languages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 
-import { buildings, families, future, mainLines, offline, prices, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { buildings, families, future, localePrices, mainLines, offline, pricesIls, products, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 const widths = [360, 390, 1440];
 const hostHidden = isPageHidden("wifigate-host");
 const detailPhotoPaths = (product) => families.shutters.includes(product)
@@ -22,8 +22,8 @@ function shopPath(locale, product) {
 // A stand-in for the WIFIGATE API answering the shop's cross-origin requests.
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST" };
 
-async function openShop(browser, origin, locale, width, product, { touch = false, api } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: 920 }, hasTouch: touch, isMobile: touch });
+async function openShop(browser, origin, locale, width, product, { touch = false, api, timezoneId = "UTC" } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 920 }, hasTouch: touch, isMobile: touch, timezoneId });
   const page = await context.newPage();
   const pageErrors = [];
   const localFailures = [];
@@ -69,8 +69,8 @@ async function assertSharedCatalog(page, locale, width, product) {
   assert.equal(await content.getAttribute("dir"), ["he", "ar"].includes(locale) ? "rtl" : "ltr");
   assert.equal(await page.locator(".shop-main h1").count(), 1);
   assert.deepEqual(await page.locator(".shop-main .shop-price:visible").allTextContents(),
-    (product ? [product] : products).filter((id) => prices[id]).map((id) => prices[id]), "Every priced product shows its dollar price");
-  assert.doesNotMatch(await page.locator(".shop-main").innerText(), /[€₪£]\s*\d|\d\s*[€₪£]/, "Dollars are the only currency");
+    (product ? [product] : products).filter((id) => localePrices(locale)[id]).map((id) => localePrices(locale)[id]), "Every priced product shows its price");
+  assert.doesNotMatch(await page.locator(".shop-main").innerText(), locale === "he" ? /[€$£]\s*\d/ : /[€₪£]\s*\d|\d\s*[€₪£]/, "One currency is shown");
   const home = locale === "he" ? "/he/" : locale === "en" ? "/" : `/${locale.toLowerCase()}/`;
   assert.equal(await page.locator(".shop-purchase:visible").count(), product && !soldOut ? 1 : 0,
     "Only available details pages show an add-to-cart control");
@@ -817,9 +817,11 @@ test("Sensitive area S and M are sold only together with L, also when the API co
   }
 });
 
-test("the cart and the order page add up dollar prices", async (t) => {
+test("the cart and the order page add up prices in the page's currency", async (t) => {
   const { origin, browser } = await startSite(t);
-  for (const [locale, arranged] of [["en", "To be arranged with our team"], ["he", "יתואם מול הצוות"]]) {
+  for (const [locale, arranged, home, buildings, sum, larger] of [
+    ["en", "To be arranged with our team", "$149", "$778", "$927", "$1,705"],
+    ["he", "יתואם מול הצוות", "₪490", "₪2,560", "₪3,050", "₪5,610"]]) {
     const { page, context, pageErrors } = await openShop(browser, origin, locale, 390, undefined, { api: availabilityReply({ configured: false }) });
     try {
       const total = page.locator(".site-cart__subtotal strong");
@@ -829,14 +831,14 @@ test("the cart and the order page add up dollar prices", async (t) => {
         window.WIFIGATE_CART.addItem({ productId: "wifigate-building", quantity: 2 });
         window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home-rf" });
       });
-      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), ["$149", "$778"], "Remote support costs the same");
-      assert.equal(await total.textContent(), "$927");
+      assert.deepEqual(await page.locator(".site-cart__item-price").allTextContents(), [home, buildings], "Remote support costs the same");
+      assert.equal(await total.textContent(), sum);
       await page.goto(origin + shopPath(locale).replace(/shop\/$/, "shop/order/"));
       await page.locator(".shop-order__layout").waitFor({ state: "visible" });
-      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), ["$149", "$778"]);
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$927");
+      assert.deepEqual(await page.locator(".shop-order-item__quantity strong").allTextContents(), [home, buildings]);
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), sum);
       await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-building", 4));
-      assert.equal(await page.locator(".shop-order__price strong").textContent(), "$1,705", "The order page follows the cart");
+      assert.equal(await page.locator(".shop-order__price strong").textContent(), larger, "The order page follows the cart");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
       assert.deepEqual(pageErrors, []);
     } finally { await context.close(); }
@@ -1113,12 +1115,48 @@ for (const sharedPool of [false, true]) test(`an order refused as out of stock k
   assert.notEqual(second.orderId, first.orderId);
 });
 
-async function fillCouponDelivery(form) {
-  await form.locator("[name=country]").selectOption("IL");
+async function fillCouponDelivery(form, country = "IL") {
+  await form.locator("[name=country]").selectOption(country);
   for (const [name, value] of Object.entries({ firstName: "Test", phone: "0501234567", email: "test@example.org", city: "Sample", street: "Test 1" })) {
     await form.locator(`[name="${name}"]`).fill(value);
   }
 }
+
+test("customers in Israel see shekels, and the delivery country sets an order's currency", async (t) => {
+  const { origin, browser } = await startSite(t);
+  const api = (request) => request.method() === "GET"
+    ? { body: { configured: false, shippingVersion: 1 } }
+    : { status: 201, body: { order: { id: request.postDataJSON().orderId } } };
+  const shekels = await openShop(browser, origin, "en", 1440, undefined, { api, timezoneId: "Asia/Jerusalem" });
+  try {
+    assert.deepEqual(await shekels.page.locator(".shop-main .shop-price:visible").allTextContents(), products.map((id) => pricesIls[id]));
+    await shekels.page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
+    assert.equal(await shekels.page.locator(".site-cart__subtotal strong").textContent(), "₪490");
+    assert.deepEqual(shekels.pageErrors, []);
+  } finally { await shekels.context.close(); }
+  for (const [locale, start] of [["en", "$149"], ["he", "₪490"]]) {
+    const { page, context, pageErrors } = await openShop(browser, origin, locale, 390, undefined, { api });
+    try {
+      await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
+      const { submit, form } = await continueToOrder(page, origin, locale, capturePopup);
+      const shown = () => page.evaluate(() => [".shop-order-item__quantity strong", ".shop-order__price strong", ".site-cart__item-price", ".site-cart__subtotal strong"]
+        .map((selector) => document.querySelector(selector).textContent));
+      const all = (price) => [price, price, price, price];
+      assert.deepEqual(await shown(), all(start));
+      for (const [country, price] of [["IL", "₪490"], ["US", "$149"], ["", start], ["IL", "₪490"]]) {
+        await form.locator("[name=country]").selectOption(country);
+        assert.deepEqual(await shown(), all(price), `${locale}: delivery to ${country || "no country yet"}`);
+      }
+      await fillCouponDelivery(form);
+      await submit.click();
+      await page.waitForFunction(() => window.inquiries.length === 1);
+      await page.locator(".shop-order__done").waitFor();
+      await page.evaluate(() => window.WIFIGATE_CART.addItem({ productId: "wifigate-stay" }));
+      assert.equal((await shown())[3], start, "The next order starts in the page's currency");
+      assert.deepEqual(pageErrors, []);
+    } finally { await context.close(); }
+  }
+});
 
 test("a shared link's coupon is applied, sent with the order and named on WhatsApp", async (t) => {
   const { origin, browser } = await startSite(t);
@@ -1148,7 +1186,7 @@ test("a shared link's coupon is applied, sent with the order and named on WhatsA
       await coupon.locator(".shop-order-coupon__remove").waitFor();
       assert.equal(await coupon.locator(".shop-order-coupon__code").textContent(), "NOA10 · −10%");
       assert.equal(await status.textContent(), copy.couponApplied);
-      assert.deepEqual(await totals.allTextContents(), ["−$38.90", "$350.10"]);
+      assert.deepEqual(await totals.allTextContents(), locale === "he" ? ["−₪128", "₪1,152"] : ["−$38.90", "$350.10"]);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
       await coupon.locator(".shop-order-coupon__remove").click();
@@ -1191,47 +1229,53 @@ test("a fixed USD coupon applies once, is capped at the priced subtotal and uses
     return { status: 201, body: { order: { id: body.orderId,
       coupon: { code: body.coupon, discountPercent: 0, discountAmountCents: 2050, subtotalCents: 14900, discountCents: 2050, totalCents: 12850 } } } };
   };
-  const { page, context, shopApi, pageErrors } = await openShop(browser, origin, "he", 320, undefined, { api });
-  t.after(() => context.close());
-  await page.goto(origin + shopPath("he") + "?coupon=save20");
-  await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
-  await page.evaluate(() => {
-    window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home", quantity: 2 });
-    window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" });
-  });
-  const { submit, form } = await continueToOrder(page, origin, "he", capturePopup);
-  const input = page.locator("#shop-order-coupon");
-  const remove = page.locator(".shop-order-coupon__remove");
-  const totals = page.locator(".shop-order__discounted dd");
-  await remove.waitFor();
-  assert.equal(await page.locator(".shop-order-coupon__code").textContent(), "SAVE20 · −$20");
-  assert.deepEqual(await totals.allTextContents(), ["−$20", "$278"]);
-  await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-private-home", 1));
-  assert.deepEqual(await totals.allTextContents(), ["−$20", "$129"]);
-  await remove.click();
-  await input.fill("MIXED");
-  await input.press("Enter");
-  await page.waitForFunction((text) => document.querySelector(".shop-order-coupon__status").textContent === text, ORDER_COPY.he.couponError);
-  assert.equal(await totals.first().isVisible(), false, "Conflicting terms never produce a price");
-  for (const [code, expected] of [["TRACK", null], ["HUGE", ["−$149", "$0"]], ["CENTS", ["−$20.25", "$128.75"]]]) {
-    await input.fill(code);
-    await input.press("Enter");
+  // In shekels the customer gets the same share off, rounded up to a whole shekel.
+  for (const [locale, shown] of [
+    ["en", { two: ["−$20", "$278"], one: ["−$20", "$129"], huge: ["−$149", "$0"], cents: ["−$20.25", "$128.75"], receipt: ["−$20.50", "$128.50"] }],
+    ["he", { two: ["−₪66", "₪914"], one: ["−₪66", "₪424"], huge: ["−₪490", "₪0"], cents: ["−₪67", "₪423"], receipt: ["−₪68", "₪422"] }]]) {
+    const { page, context, shopApi, pageErrors } = await openShop(browser, origin, locale, 320, undefined, { api });
+    try {
+    await page.goto(origin + shopPath(locale) + "?coupon=save20");
+    await page.waitForFunction(() => Boolean(window.WIFIGATE_CART));
+    await page.evaluate(() => {
+      window.WIFIGATE_CART.addItem({ productId: "wifigate-private-home", quantity: 2 });
+      window.WIFIGATE_CART.addItem({ productId: "wifigate-manager" });
+    });
+    const { submit, form } = await continueToOrder(page, origin, locale, capturePopup);
+    const input = page.locator("#shop-order-coupon");
+    const remove = page.locator(".shop-order-coupon__remove");
+    const totals = page.locator(".shop-order__discounted dd");
     await remove.waitFor();
-    if (expected) assert.deepEqual(await totals.allTextContents(), expected);
-    else assert.equal(await totals.first().isVisible(), false);
-    if (code !== "CENTS") await remove.click();
+    assert.equal(await page.locator(".shop-order-coupon__code").textContent(), `SAVE20 · ${shown.two[0]}`);
+    assert.deepEqual(await totals.allTextContents(), shown.two);
+    await page.evaluate(() => window.WIFIGATE_CART.setQuantity("wifigate-private-home", 1));
+    assert.deepEqual(await totals.allTextContents(), shown.one);
+    await remove.click();
+    await input.fill("MIXED");
+    await input.press("Enter");
+    await page.waitForFunction((text) => document.querySelector(".shop-order-coupon__status").textContent === text, ORDER_COPY[locale].couponError);
+    assert.equal(await totals.first().isVisible(), false, "Conflicting terms never produce a price");
+    for (const [code, expected] of [["TRACK", null], ["HUGE", shown.huge], ["CENTS", shown.cents]]) {
+      await input.fill(code);
+      await input.press("Enter");
+      await remove.waitFor();
+      if (expected) assert.deepEqual(await totals.allTextContents(), expected);
+      else assert.equal(await totals.first().isVisible(), false);
+      if (code !== "CENTS") await remove.click();
+    }
+    await fillCouponDelivery(form, locale === "he" ? "IL" : "US");
+    await submit.click();
+    const receipt = page.locator(".shop-order__coupon-receipt");
+    await receipt.waitFor();
+    assert.deepEqual(await receipt.locator("bdi").allTextContents(), ["CENTS", ...shown.receipt]);
+    assert.ok((await receipt.textContent()).includes(ORDER_COPY[locale].couponTotal));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+    const order = shopApi.find(({ path }) => path.endsWith("/orders")).body;
+    assert.equal(order.coupon, "CENTS");
+    assert.deepEqual(Object.keys(order).sort(), ["coupon", "items", "language", "orderId", "shipping"], "Only the code is supplied, never a client price");
+    assert.deepEqual(pageErrors, []);
+    } finally { await context.close(); }
   }
-  await fillCouponDelivery(form);
-  await submit.click();
-  const receipt = page.locator(".shop-order__coupon-receipt");
-  await receipt.waitFor();
-  assert.deepEqual(await receipt.locator("bdi").allTextContents(), ["CENTS", "−$20.50", "$128.50"]);
-  assert.ok((await receipt.textContent()).includes(ORDER_COPY.he.couponTotal));
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
-  const order = shopApi.find(({ path }) => path.endsWith("/orders")).body;
-  assert.equal(order.coupon, "CENTS");
-  assert.deepEqual(Object.keys(order).sort(), ["coupon", "items", "language", "orderId", "shipping"], "Only the code is supplied, never a client price");
-  assert.deepEqual(pageErrors, []);
 });
 
 test("a coupon expiring between preview and submission preserves the delivery form and prevents WhatsApp", async (t) => {

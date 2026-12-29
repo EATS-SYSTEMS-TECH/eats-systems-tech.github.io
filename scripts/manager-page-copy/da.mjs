@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Én konto, én faktura om måneden",
       "planCta": "Kontakt os",
-      "note": "Priserne er i amerikanske dollars (USD) ekskl. moms. For et aktivt abonnement betaler du mindst $1.90 pr. måned, også hvis der ikke er tilknyttet et system. Vi opkræver én gang i starten af hver måned for den foregående måned, beregnet pr. dag."
+      "note": "Priserne er i amerikanske dollars (USD). For et aktivt abonnement betaler du mindst $1.90 pr. måned, også hvis der ikke er tilknyttet et system. Vi opkræver én gang i starten af hver måned for den foregående måned, beregnet pr. dag."
     },
     "hierarchy": {
       "eyebrow": "Eksempel på organisationer og systemer",
@@ -112,7 +112,7 @@ export default {
       "systems": "Antal styreenheder",
       "organizations": "Antal organisationer",
       "organizationsNote": "De første 3 organisationer er gratis",
-      "per": "pr. måned ekskl. moms",
+      "per": "pr. måned",
       "systemsLine": "{n} styreenheder × $1.90",
       "minimumLine": "Månedligt minimum: $1.90",
       "freeOrganizations": "Organisationer inkluderet gratis",
@@ -167,7 +167,7 @@ export default {
       "q9": "Er kommandoerne sikre?",
       "a9": "Data og kommandoer sendes via krypterede forbindelser mellem dashboardet, vores servere og controlleren. Du logger ind på dashboardet med Google eller Apple og en bekræftelseskode.",
       "q10": "Hvordan beregnes den månedlige betaling?",
-      "a10": "$1.90 pr. måned for hver styreenhed\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars ekskl. moms",
+      "a10": "$1.90 pr. måned for hver styreenhed\nFor et system, der tilføjes eller fjernes midt i måneden, betaler du kun for de dage, det var i dashboardet\nVi opkræver én gang i starten af hver måned for den foregående måned\nPriserne er i amerikanske dollars",
       "q11": "Er der et minimumsbeløb?",
       "a11": "Ja. For et aktivt abonnement betaler du mindst $1.90 pr. måned, svarende til prisen for én styreenhed, også hvis der ikke er tilknyttet et system. Selve WIFIGATE-controlleren kræver aldrig abonnement."
     },

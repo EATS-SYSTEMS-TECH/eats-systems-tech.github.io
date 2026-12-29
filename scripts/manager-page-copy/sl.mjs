@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "En uporabniški račun, ena faktura na mesec",
       "planCta": "Stopite v stik z nami",
-      "note": "Cene so v ameriških dolarjih (USD), brez DDV. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, tudi če ni povezan noben sistem. Na začetku vsakega meseca se z enim plačilom zaračuna pretekli mesec, obračunan po dnevih."
+      "note": "Cene so v ameriških dolarjih (USD). Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, tudi če ni povezan noben sistem. Na začetku vsakega meseca se z enim plačilom zaračuna pretekli mesec, obračunan po dnevih."
     },
     "hierarchy": {
       "eyebrow": "Primer organizacij in sistemov",
@@ -112,7 +112,7 @@ export default {
       "systems": "Število krmilnikov",
       "organizations": "Število organizacij",
       "organizationsNote": "Prve 3 organizacije so brezplačne",
-      "per": "na mesec, brez DDV",
+      "per": "na mesec",
       "systemsLine": "Krmilniki {n} × $1.90",
       "minimumLine": "Najnižji mesečni znesek: $1.90",
       "freeOrganizations": "Brezplačno vključene organizacije",
@@ -167,7 +167,7 @@ export default {
       "q9": "Ali so ukazi zaščiteni?",
       "a9": "Podatki in ukazi potujejo po šifriranih povezavah med nadzorno ploščo, našimi strežniki in krmilnikom. V nadzorno ploščo se prijavite z računom Google ali Apple in dodatno potrditveno kodo.",
       "q10": "Kako se izračuna mesečni znesek?",
-      "a10": "$1.90 na mesec za vsak krmilnik\nZa sistem, dodan ali odstranjen sredi meseca, plačate samo dneve, ko je bil na nadzorni plošči\nEno plačilo na začetku vsakega meseca za pretekli mesec\nCene so v ameriških dolarjih, brez DDV",
+      "a10": "$1.90 na mesec za vsak krmilnik\nZa sistem, dodan ali odstranjen sredi meseca, plačate samo dneve, ko je bil na nadzorni plošči\nEno plačilo na začetku vsakega meseca za pretekli mesec\nCene so v ameriških dolarjih",
       "q11": "Ali je določen najnižji znesek?",
       "a11": "Da. Za aktivno naročnino se zaračuna najmanj $1.90 na mesec, kar je cena enega krmilnika, tudi če ni povezan noben sistem. Sam krmilnik WIFIGATE nikoli ne potrebuje naročnine."
     },

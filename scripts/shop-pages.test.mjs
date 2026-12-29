@@ -10,7 +10,7 @@ import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { getShopPageContent, SHOP_PRODUCTS, RETIRED_SHOP_PAGES } from "./shop-pages.mjs";
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, normalizeCart, readCart } from "../js/cart-cookie.js";
-import { added, buildings, families, future, mainLines, offline, prices, products, retiredShutters, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
+import { added, buildings, families, future, mainLines, offline, localePrices, products, retiredShutters, shutter, soldOutProducts } from "./shop-catalog-fixture.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://wifigate.io";
@@ -351,7 +351,7 @@ function assertOrderControls($, main, locale, product) {
   assert.equal(main.find('a[href*="checkout"]').length, 0, "There is no online payment checkout");
   const shownPrices = main.find(".shop-price");
   assert.deepEqual(shownPrices.map((_, element) => [[$(element).closest("[data-product]").attr("data-product"), $(element).text()]]).get(),
-    (product ? [product] : products).filter((id) => prices[id]).map((id) => [id, prices[id]]), "Each priced product shows its dollar price once");
+    (product ? [product] : products).filter((id) => localePrices(locale)[id]).map((id) => [id, localePrices(locale)[id]]), "Each priced product shows its price once, in the page's currency");
   const unpriced = main.clone();
   unpriced.find(".shop-price").remove();
   assert.doesNotMatch(unpriced.text(), /[$€₪£¥]\s*\d|\d[\d.,]*\s*[$€₪£¥]|\b(?:USD|ILS|EUR|GBP)\b/,

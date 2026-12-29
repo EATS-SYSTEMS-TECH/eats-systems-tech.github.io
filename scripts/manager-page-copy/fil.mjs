@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Isang account, isang invoice kada buwan",
       "planCta": "Makipag-usap sa amin",
-      "note": "Nasa US dollar (USD) ang mga presyo, hindi pa kasama ang VAT. May minimum na singil na $1.90 kada buwan ang aktibong subscription, kahit walang naka-link na system. Isang singil sa simula ng bawat buwan para sa nakaraang buwan, ayon sa bilang ng araw."
+      "note": "Nasa US dollar (USD) ang mga presyo. May minimum na singil na $1.90 kada buwan ang aktibong subscription, kahit walang naka-link na system. Isang singil sa simula ng bawat buwan para sa nakaraang buwan, ayon sa bilang ng araw."
     },
     "hierarchy": {
       "eyebrow": "Halimbawa ng mga organisasyon at system",
@@ -112,7 +112,7 @@ export default {
       "systems": "Bilang ng mga controller",
       "organizations": "Bilang ng mga organisasyon",
       "organizationsNote": "Libre ang unang 3 organisasyon",
-      "per": "kada buwan, hindi pa kasama ang VAT",
+      "per": "kada buwan",
       "systemsLine": "{n} controller × $1.90",
       "minimumLine": "Buwanang minimum: $1.90",
       "freeOrganizations": "Mga kasamang libreng organisasyon",
@@ -167,7 +167,7 @@ export default {
       "q9": "Secure ba ang mga command?",
       "a9": "Dumadaan ang data at mga command sa mga naka-encrypt na koneksyon sa pagitan ng dashboard, ng aming mga server at ng controller. Google o Apple ang gamit sa pag-sign in sa dashboard, kasama ang verification code.",
       "q10": "Paano kinakalkula ang buwanang singil?",
-      "a10": "$1.90 kada buwan sa bawat controller\nPara sa system na idinagdag o inalis sa kalagitnaan ng buwan, ang mga araw lang na nasa dashboard ito ang sisingilin\nIsang singil sa simula ng bawat buwan para sa nakaraang buwan\nNasa US dollar ang mga presyo, hindi pa kasama ang VAT",
+      "a10": "$1.90 kada buwan sa bawat controller\nPara sa system na idinagdag o inalis sa kalagitnaan ng buwan, ang mga araw lang na nasa dashboard ito ang sisingilin\nIsang singil sa simula ng bawat buwan para sa nakaraang buwan\nNasa US dollar ang mga presyo",
       "q11": "May minimum bang singil?",
       "a11": "Oo. May minimum na singil na $1.90 kada buwan ang aktibong subscription, katumbas ng presyo ng isang controller, kahit walang naka-link na system. Hindi kailanman nangangailangan ng subscription ang mismong WIFIGATE controller."
     },

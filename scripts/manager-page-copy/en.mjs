@@ -67,7 +67,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "One account, one monthly invoice",
       "planCta": "Talk to us",
-      "note": "Prices are in US dollars (USD), before VAT. An active subscription is charged a minimum of $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, calculated by the day."
+      "note": "Prices are in US dollars (USD). An active subscription is charged a minimum of $1.90 per month, even with no linked system. One charge at the start of each month covers the previous month, calculated by the day."
     },
     "hierarchy": {
       "eyebrow": "An example of organizations and systems",
@@ -86,7 +86,7 @@ export default {
       "systems": "Number of controllers",
       "organizations": "Number of organizations",
       "organizationsNote": "The first 3 organizations are free",
-      "per": "per month, before VAT",
+      "per": "per month",
       "systemsLine": "{n} controllers × $1.90",
       "minimumLine": "Monthly minimum: $1.90",
       "freeOrganizations": "Organizations included free",
@@ -159,7 +159,7 @@ export default {
       "q9": "Are commands secure?",
       "a9": "Data and commands travel over encrypted connections between the dashboard, our servers, and the controller. You sign in to the dashboard with Google or Apple, plus a verification code.",
       "q10": "How is the monthly charge calculated?",
-      "a10": "$1.90 per month for each controller\nA system added or removed mid-month is charged only for the days it was on the dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars, before VAT",
+      "a10": "$1.90 per month for each controller\nA system added or removed mid-month is charged only for the days it was on the dashboard\nOne charge at the start of each month covers the previous month\nPrices are in US dollars",
       "q11": "Is there a minimum charge?",
       "a11": "Yes. An active subscription is charged a minimum of $1.90 per month, the price of one controller, even with no linked system. The WIFIGATE controller itself never needs a subscription."
     },

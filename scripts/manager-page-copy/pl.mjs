@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Jedno konto, jedna faktura miesięcznie",
       "planCta": "Porozmawiaj z nami",
-      "note": "Ceny w dolarach amerykańskich (USD), bez VAT. Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, także bez połączonego systemu. Jedna opłata na początku każdego miesiąca, za poprzedni miesiąc, liczona co do dnia."
+      "note": "Ceny w dolarach amerykańskich (USD). Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, także bez połączonego systemu. Jedna opłata na początku każdego miesiąca, za poprzedni miesiąc, liczona co do dnia."
     },
     "hierarchy": {
       "eyebrow": "Przykład organizacji i systemów",
@@ -112,7 +112,7 @@ export default {
       "systems": "Liczba sterowników",
       "organizations": "Liczba organizacji",
       "organizationsNote": "Pierwsze 3 organizacje są bezpłatne",
-      "per": "miesięcznie, bez VAT",
+      "per": "miesięcznie",
       "systemsLine": "Sterowniki {n} × $1.90",
       "minimumLine": "Minimum miesięczne: $1.90",
       "freeOrganizations": "Organizacje bezpłatne",
@@ -167,7 +167,7 @@ export default {
       "q9": "Czy polecenia są zabezpieczone?",
       "a9": "Dane i polecenia są przesyłane szyfrowanymi połączeniami między panelem, naszymi serwerami i sterownikiem. Do panelu logujesz się przez Google lub Apple, a dodatkowo podajesz kod weryfikacyjny.",
       "q10": "Jak obliczana jest miesięczna opłata?",
-      "a10": "$1.90 miesięcznie za każdy sterownik\nZa system dodany lub usunięty w trakcie miesiąca płacisz tylko za dni, w których był w panelu\nJedna opłata na początku każdego miesiąca, za poprzedni miesiąc\nCeny w dolarach amerykańskich, bez VAT",
+      "a10": "$1.90 miesięcznie za każdy sterownik\nZa system dodany lub usunięty w trakcie miesiąca płacisz tylko za dni, w których był w panelu\nJedna opłata na początku każdego miesiąca, za poprzedni miesiąc\nCeny w dolarach amerykańskich",
       "q11": "Czy jest opłata minimalna?",
       "a11": "Tak. Za aktywny abonament płacisz co najmniej $1.90 miesięcznie, czyli tyle, ile kosztuje jeden sterownik, także bez połączonego systemu. Sam sterownik WIFIGATE nigdy nie wymaga abonamentu."
     },

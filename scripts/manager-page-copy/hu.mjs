@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Egy fiók, havonta egyetlen számla",
       "planCta": "Beszéljünk",
-      "note": "Az árak amerikai dollárban (USD), áfa nélkül értendők. Aktív előfizetésnél a havi díj legalább $1.90, társított rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, naparányosan."
+      "note": "Az árak amerikai dollárban (USD) értendők. Aktív előfizetésnél a havi díj legalább $1.90, társított rendszer nélkül is. Minden hónap elején egyetlen terhelés az előző hónapért, naparányosan."
     },
     "hierarchy": {
       "eyebrow": "Példa szervezetekre és rendszerekre",
@@ -112,7 +112,7 @@ export default {
       "systems": "Vezérlők száma",
       "organizations": "Szervezetek száma",
       "organizationsNote": "Az első 3 szervezet ingyenes",
-      "per": "havonta, áfa nélkül",
+      "per": "havonta",
       "systemsLine": "{n} vezérlő × $1.90",
       "minimumLine": "Havi minimum: $1.90",
       "freeOrganizations": "Ingyenes szervezetek",
@@ -167,7 +167,7 @@ export default {
       "q9": "Biztonságosak a parancsok?",
       "a9": "Az adatokat és a parancsokat titkosított kapcsolatokon továbbítjuk az irányítópult, a szervereink és a vezérlő között. Az irányítópultra Google- vagy Apple-fiókkal és egy ellenőrző kóddal lehet bejelentkezni.",
       "q10": "Hogyan számítjuk ki a havi díjat?",
-      "a10": "Vezérlőnként $1.90 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban, áfa nélkül értendők",
+      "a10": "Vezérlőnként $1.90 havonta\nA hónap közben hozzáadott vagy eltávolított rendszerért csak azokra a napokra kell fizetni, amikor az irányítópulton szerepelt\nMinden hónap elején egyetlen terhelés az előző hónapért\nAz árak amerikai dollárban értendők",
       "q11": "Van minimális díj?",
       "a11": "Igen. Aktív előfizetésnél a havi díj legalább $1.90, azaz egy vezérlő ára, társított rendszer nélkül is. Magához a WIFIGATE vezérlőhöz soha nem kell előfizetés."
     },

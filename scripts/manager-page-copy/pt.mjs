@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Uma conta, uma fatura por mês",
       "planCta": "Fale connosco",
-      "note": "Preços em dólares americanos (USD), sem IVA. Uma subscrição ativa tem um valor mínimo de $1.90 por mês, mesmo sem nenhum sistema associado. É feita uma só cobrança no início de cada mês, relativa ao mês anterior e calculada ao dia."
+      "note": "Preços em dólares americanos (USD). Uma subscrição ativa tem um valor mínimo de $1.90 por mês, mesmo sem nenhum sistema associado. É feita uma só cobrança no início de cada mês, relativa ao mês anterior e calculada ao dia."
     },
     "hierarchy": {
       "eyebrow": "Exemplo de organizações e sistemas",
@@ -112,7 +112,7 @@ export default {
       "systems": "Número de controladores",
       "organizations": "Número de organizações",
       "organizationsNote": "As 3 primeiras organizações são gratuitas",
-      "per": "por mês, sem IVA",
+      "per": "por mês",
       "systemsLine": "{n} controladores × $1.90",
       "minimumLine": "Mínimo mensal: $1.90",
       "freeOrganizations": "Organizações incluídas sem custos",
@@ -167,7 +167,7 @@ export default {
       "q9": "As instruções enviadas são seguras?",
       "a9": "Os dados e as instruções circulam em ligações encriptadas entre o painel de controlo, os nossos servidores e o controlador. O início de sessão no painel faz-se com Google ou Apple e com um código de verificação adicional.",
       "q10": "Como é calculada a cobrança mensal?",
-      "a10": "$1.90 por mês por cada controlador\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos, sem IVA",
+      "a10": "$1.90 por mês por cada controlador\nUm sistema adicionado ou removido a meio do mês só é cobrado pelos dias em que esteve no painel\nUma só cobrança no início de cada mês, relativa ao mês anterior\nPreços em dólares americanos",
       "q11": "Há um valor mínimo?",
       "a11": "Sim. Uma subscrição ativa tem um valor mínimo de $1.90 por mês, o preço de um controlador, mesmo sem nenhum sistema associado. O controlador WIFIGATE em si nunca precisa de subscrição."
     },

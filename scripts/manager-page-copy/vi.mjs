@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Một tài khoản, mỗi tháng một hóa đơn",
       "planCta": "Liên hệ với chúng tôi",
-      "note": "Giá tính bằng đô la Mỹ (USD), chưa gồm VAT. Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, kể cả khi chưa liên kết hệ thống nào. Phí được thu một lần vào đầu mỗi tháng cho tháng trước đó, tính theo số ngày."
+      "note": "Giá tính bằng đô la Mỹ (USD). Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, kể cả khi chưa liên kết hệ thống nào. Phí được thu một lần vào đầu mỗi tháng cho tháng trước đó, tính theo số ngày."
     },
     "hierarchy": {
       "eyebrow": "Ví dụ về tổ chức và hệ thống",
@@ -112,7 +112,7 @@ export default {
       "systems": "Số bộ điều khiển",
       "organizations": "Số tổ chức",
       "organizationsNote": "Miễn phí 3 tổ chức đầu tiên",
-      "per": "mỗi tháng, chưa gồm VAT",
+      "per": "mỗi tháng",
       "systemsLine": "{n} bộ điều khiển × $1.90",
       "minimumLine": "Tối thiểu mỗi tháng: $1.90",
       "freeOrganizations": "Tổ chức được miễn phí",
@@ -167,7 +167,7 @@ export default {
       "q9": "Các lệnh có được bảo mật không?",
       "a9": "Dữ liệu và lệnh được truyền qua các kết nối mã hóa giữa bảng điều khiển, máy chủ của chúng tôi và bộ điều khiển. Bạn đăng nhập vào bảng điều khiển bằng Google hoặc Apple, kèm mã xác minh.",
       "q10": "Phí hằng tháng được tính như thế nào?",
-      "a10": "$1.90 mỗi tháng cho mỗi bộ điều khiển\nHệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển\nPhí được thu một lần vào đầu mỗi tháng cho tháng trước đó\nGiá tính bằng đô la Mỹ, chưa gồm VAT",
+      "a10": "$1.90 mỗi tháng cho mỗi bộ điều khiển\nHệ thống được thêm hoặc gỡ giữa tháng chỉ bị tính phí cho những ngày có trên bảng điều khiển\nPhí được thu một lần vào đầu mỗi tháng cho tháng trước đó\nGiá tính bằng đô la Mỹ",
       "q11": "Có mức phí tối thiểu không?",
       "a11": "Có. Gói thuê bao đang hoạt động được tính tối thiểu $1.90 mỗi tháng, bằng giá của một bộ điều khiển, kể cả khi chưa liên kết hệ thống nào. Bản thân bộ điều khiển WIFIGATE không bao giờ cần gói thuê bao."
     },

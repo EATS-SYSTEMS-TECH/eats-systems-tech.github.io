@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un singur cont, o singură factură pe lună",
       "planCta": "Discutați cu noi",
-      "note": "Prețurile sunt în dolari americani (USD), fără TVA. Pentru un abonament activ se percepe minimum $1.90 pe lună, chiar și fără niciun sistem adăugat. O singură plată la începutul fiecărei luni, pentru luna anterioară, calculată pe zile."
+      "note": "Prețurile sunt în dolari americani (USD). Pentru un abonament activ se percepe minimum $1.90 pe lună, chiar și fără niciun sistem adăugat. O singură plată la începutul fiecărei luni, pentru luna anterioară, calculată pe zile."
     },
     "hierarchy": {
       "eyebrow": "Exemplu de organizații și sisteme",
@@ -112,7 +112,7 @@ export default {
       "systems": "Număr de controlere",
       "organizations": "Număr de organizații",
       "organizationsNote": "Primele 3 organizații sunt gratuite",
-      "per": "pe lună, fără TVA",
+      "per": "pe lună",
       "systemsLine": "Controlere {n} × $1.90",
       "minimumLine": "Minimum lunar: $1.90",
       "freeOrganizations": "Organizații incluse gratuit",
@@ -167,7 +167,7 @@ export default {
       "q9": "Comenzile sunt securizate?",
       "a9": "Datele și comenzile circulă prin conexiuni criptate între panoul de control, serverele noastre și controler. Conectarea la panoul de control se face cu Google sau Apple, plus un cod de verificare.",
       "q10": "Cum se calculează plata lunară?",
-      "a10": "$1.90 pe lună pentru fiecare controler\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani, fără TVA",
+      "a10": "$1.90 pe lună pentru fiecare controler\nPentru un sistem adăugat sau eliminat în cursul lunii plătiți doar zilele în care a fost în panoul de control\nO singură plată la începutul fiecărei luni, pentru luna anterioară\nPrețurile sunt în dolari americani",
       "q11": "Există o sumă minimă de plată?",
       "a11": "Da. Pentru un abonament activ se percepe minimum $1.90 pe lună, adică prețul unui controler, chiar și fără niciun sistem adăugat. Controlerul WIFIGATE în sine nu are nevoie niciodată de abonament."
     },

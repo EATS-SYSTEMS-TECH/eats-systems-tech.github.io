@@ -5,7 +5,7 @@
 // when live availability (js/shop-stock.js) says otherwise.
 import { isPageHidden } from "../js/hidden-pages.js";
 import { cartProduct, hasRfVariant, soldOutLabel } from "../js/cart-cookie.js";
-import { formatPrice, unitPrice } from "../js/shop-prices.js";
+import { formatPrice, pageCurrency, unitPrice } from "../js/shop-prices.js";
 import { shopCoverLabels } from "./shop-cover-labels.mjs";
 import { ORDER_COPY, orderCopy } from "../js/shop-order-copy.js";
 import { orderArtwork } from "./shop-order-art.mjs";
@@ -383,9 +383,11 @@ function renderActions(copy, { href, label, details, name, productId, detailsCla
 }
 
 // The price of one controller; remote support costs the same.
-function renderPrice(productId) {
-  const price = unitPrice(productId);
-  return price === null ? "" : `<p class="shop-price">${formatPrice(price)}</p>`;
+// js/site-cart.js shows shekels instead on a device in Israel.
+function renderPrice(productId, locale) {
+  const currency = pageCurrency(locale);
+  const price = unitPrice(productId, currency);
+  return price === null ? "" : `<p class="shop-price" data-price-product="${productId}">${formatPrice(price, currency)}</p>`;
 }
 
 const renderList = (className, items) => `<p class="${className}">${items.map((item) => `<span>${item}</span>`).join("")}</p>`;
@@ -437,7 +439,7 @@ function renderCard(product, locale, copy, headingTag = "h2", first = false) {
       ${slides.map(({ html, className }, index) => `<a class="shop-product-card__slide${className}" href="${href}" tabindex="-1" aria-hidden="true"${index ? " hidden" : ""}>${html}</a>`).join("")}<div class="shop-product-card__dots" role="group" aria-label="${escapeHtml(`${copy.slidesLabel}: ${product.name}`)}">${slides.map(({ label }, index) => `<button type="button" data-shop-slide="${index}" aria-label="${label}" aria-pressed="${index ? "false" : "true"}"></button>`).join("")}</div></div>
     <div class="shop-product-card__body">${cardCopy ? `\n      ${cardCopy}` : ""}
       ${renderList("shop-product-card__facts", line.limits)}
-      ${renderPrice(product.id)}
+      ${renderPrice(product.id, locale)}
       ${renderActions(copy, { href, label: `${copy.view}: ${product.name}`, details: copy.view, name: product.name, productId: product.id, detailsClass: " shop-product-card__link" })}
     </div>
   </article>`;
@@ -657,7 +659,7 @@ export function getShopPageContent(locale, productId = null) {
     main: `${renderBreadcrumb(locale, copy, product)}
       <article class="shop-product-detail" data-product="${product.id}" style="--line-accent:${product.accent}">
         ${renderGallery(product, line, locale, copy)}
-        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderPrice(product.id)}${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
+        <div class="shop-product-info">${category}<h1 dir="ltr">${product.name}</h1>${renderPrice(product.id, locale)}${renderSoldOut(copy, product.id)}${futureHardware ? `<p class="shop-product-info__hardware">${copy.largeHardware}</p>` : ""}${headline}${allInOne ? `<p class="shop-all-in-one-summary">${line.summary}</p>` : ""}<p class="shop-product-info__description">${line.audience}</p>${exceptionNote}${shutter ? `<a class="shop-product-info__more" href="${localePath(locale, "roller-shutters")}">${copy.shutterMore}</a>` : ""}
           ${renderList("shop-product-card__facts shop-product-info__limits", limits)}
           ${benefits}
           <div class="shop-availability"${whenAvailable}><p>${copy.stockNote}</p></div>

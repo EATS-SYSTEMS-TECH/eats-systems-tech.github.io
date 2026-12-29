@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Tek hesap, ayda tek fatura",
       "planCta": "Bize ulaşın",
-      "note": "Fiyatlar ABD doları (USD) cinsindendir ve KDV hariçtir. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90 ücret alınır. Her ayın başında, bir önceki ay için gün bazında hesaplanan tek bir ödeme alınır."
+      "note": "Fiyatlar ABD doları (USD) cinsindendir. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90 ücret alınır. Her ayın başında, bir önceki ay için gün bazında hesaplanan tek bir ödeme alınır."
     },
     "hierarchy": {
       "eyebrow": "Kuruluş ve sistem örneği",
@@ -112,7 +112,7 @@ export default {
       "systems": "Kontrol ünitesi sayısı",
       "organizations": "Kuruluş sayısı",
       "organizationsNote": "İlk 3 kuruluş ücretsiz",
-      "per": "aylık, KDV hariç",
+      "per": "aylık",
       "systemsLine": "{n} kontrol ünitesi × $1.90",
       "minimumLine": "Aylık minimum: $1.90",
       "freeOrganizations": "Ücretsiz kuruluşlar",
@@ -167,7 +167,7 @@ export default {
       "q9": "Komutlar güvenli mi?",
       "a9": "Veriler ve komutlar; kontrol paneli, sunucularımız ve kontrol ünitesi arasında şifreli bağlantılarla iletilir. Kontrol panelinde Google veya Apple hesabıyla ve ek bir doğrulama koduyla oturum açılır.",
       "q10": "Aylık ücret nasıl hesaplanır?",
-      "a10": "Kontrol ünitesi başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir ve KDV hariçtir",
+      "a10": "Kontrol ünitesi başına ayda $1.90\nAy ortasında eklenen veya kaldırılan sistem için yalnızca kontrol panelinde bulunduğu günlerin ücreti alınır\nHer ayın başında bir önceki ay için tek bir ödeme alınır\nFiyatlar ABD doları cinsindendir",
       "q11": "Minimum ücret var mı?",
       "a11": "Evet. Etkin bir abonelikte, bağlı sistem olmasa bile ayda en az $1.90, yani bir kontrol ünitesinin fiyatı kadar ücret alınır. WIFIGATE kontrol ünitesinin kendisi ise hiçbir zaman abonelik gerektirmez."
     },

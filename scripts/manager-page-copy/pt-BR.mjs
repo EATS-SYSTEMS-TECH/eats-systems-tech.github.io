@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Uma conta, uma fatura por mês",
       "planCta": "Fale conosco",
-      "note": "Preços em dólares americanos (USD), impostos não incluídos. A assinatura ativa tem cobrança mínima de $1.90 por mês, mesmo sem nenhum sistema vinculado. No início de cada mês, é feita uma única cobrança referente ao mês anterior, calculada por dia."
+      "note": "Preços em dólares americanos (USD). A assinatura ativa tem cobrança mínima de $1.90 por mês, mesmo sem nenhum sistema vinculado. No início de cada mês, é feita uma única cobrança referente ao mês anterior, calculada por dia."
     },
     "hierarchy": {
       "eyebrow": "Exemplo de organizações e sistemas",
@@ -112,7 +112,7 @@ export default {
       "systems": "Número de controladores",
       "organizations": "Número de organizações",
       "organizationsNote": "As 3 primeiras organizações são gratuitas",
-      "per": "por mês, impostos não incluídos",
+      "per": "por mês",
       "systemsLine": "{n} controladores × $1.90",
       "minimumLine": "Mínimo mensal: $1.90",
       "freeOrganizations": "Organizações incluídas sem custo",
@@ -167,7 +167,7 @@ export default {
       "q9": "Os comandos são seguros?",
       "a9": "Os dados e os comandos trafegam por conexões criptografadas entre o painel de controle, os nossos servidores e o controlador. O login no painel é feito com Google ou Apple, além de um código de verificação.",
       "q10": "Como é calculada a cobrança mensal?",
-      "a10": "$1.90 por mês para cada controlador\nUm sistema adicionado ou removido no meio do mês é cobrado apenas pelos dias em que esteve no painel de controle\nUma única cobrança no início de cada mês, referente ao mês anterior\nPreços em dólares americanos, impostos não incluídos",
+      "a10": "$1.90 por mês para cada controlador\nUm sistema adicionado ou removido no meio do mês é cobrado apenas pelos dias em que esteve no painel de controle\nUma única cobrança no início de cada mês, referente ao mês anterior\nPreços em dólares americanos",
       "q11": "Existe uma cobrança mínima?",
       "a11": "Sim. A assinatura ativa tem cobrança mínima de $1.90 por mês, o preço de um controlador, mesmo sem nenhum sistema vinculado. O controlador WIFIGATE em si nunca precisa de assinatura."
     },

@@ -65,7 +65,7 @@ export default {
       "organizationsF3": null,
       "organizationsF4": "Un account, una fattura al mese",
       "planCta": "Parla con noi",
-      "note": "I prezzi sono in dollari statunitensi (USD), IVA esclusa. Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, anche senza sistemi collegati. Un solo addebito all’inizio di ogni mese per il mese precedente, calcolato in proporzione ai giorni."
+      "note": "I prezzi sono in dollari statunitensi (USD). Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, anche senza sistemi collegati. Un solo addebito all’inizio di ogni mese per il mese precedente, calcolato in proporzione ai giorni."
     },
     "hierarchy": {
       "eyebrow": "Un esempio di organizzazioni e sistemi",
@@ -112,7 +112,7 @@ export default {
       "systems": "Numero di centraline",
       "organizations": "Numero di organizzazioni",
       "organizationsNote": "Le prime 3 organizzazioni sono gratuite",
-      "per": "al mese, IVA esclusa",
+      "per": "al mese",
       "systemsLine": "{n} centraline × $1.90",
       "minimumLine": "Minimo mensile: $1.90",
       "freeOrganizations": "Organizzazioni incluse gratis",
@@ -167,7 +167,7 @@ export default {
       "q9": "I comandi sono sicuri?",
       "a9": "Dati e comandi viaggiano su connessioni crittografate tra la dashboard, i nostri server e il controller. Alla dashboard si accede con Google o Apple, più un codice di verifica.",
       "q10": "Come si calcola l’addebito mensile?",
-      "a10": "$1.90 al mese per ogni centralina\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi, IVA esclusa",
+      "a10": "$1.90 al mese per ogni centralina\nUn sistema aggiunto o rimosso a metà mese si paga solo per i giorni in cui era nella dashboard\nUn solo addebito all’inizio di ogni mese per il mese precedente\nI prezzi sono in dollari statunitensi",
       "q11": "C’è un addebito minimo?",
       "a11": "Sì. Un abbonamento attivo prevede un addebito minimo di $1.90 al mese, il prezzo di una centralina, anche senza sistemi collegati. Il controller WIFIGATE in sé non richiede mai un abbonamento."
     },

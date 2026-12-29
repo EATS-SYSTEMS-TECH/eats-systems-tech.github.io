@@ -31,3 +31,14 @@ export const prices = {
   "wifigate-work-small": "$359", "wifigate-work": "$389", "wifigate-work-large": "$419",
   "wifigate-all-small": "$359", "wifigate-999": "$389", "wifigate-all-large": "$419",
 };
+// The owner's final prices of 2026-12-29 in shekels, for customers in Israel.
+export const pricesIls = {
+  "wifigate-roller-shutter": "₪650",
+  "wifigate-private-home": "₪490", "wifigate-stay": "₪490",
+  "wifigate-building-small": "₪1,180", "wifigate-building": "₪1,280", "wifigate-building-large": "₪1,380",
+  "wifigate-sensitive-area-small": "₪2,960", "wifigate-sensitive-area": "₪3,220", "wifigate-sensitive-area-large": "₪3,450",
+  "wifigate-work-small": "₪1,180", "wifigate-work": "₪1,280", "wifigate-work-large": "₪1,380",
+  "wifigate-all-small": "₪1,180", "wifigate-999": "₪1,280", "wifigate-all-large": "₪1,380",
+};
+// Hebrew pages show shekels, every other language dollars.
+export const localePrices = (locale) => locale === "he" ? pricesIls : prices;
