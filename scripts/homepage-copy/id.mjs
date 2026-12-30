@@ -112,7 +112,7 @@ const copy = {
       "Melihat riwayat akses",
       "Membuka pintu masuk",
       "Mendaftarkan remote RF",
-      "Mengatur mode akses",
+      "Metode pembukaan",
     ],
     status: "Segera hadir",
   },

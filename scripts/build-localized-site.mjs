@@ -15,6 +15,7 @@ import { FEATURE_PAGES, featureCardPages, getFeaturePageContent, validateFeature
 import { installSecurityProof, securityProofCopy, SECURITY_PROOF_PAGE_KEY } from './security-proof.mjs';
 import { HOST_PAGE_KEY, MANAGER_PAGE_KEY, getHostPageContent, installHostDetailShells, installManagerHierarchy, installManagerCalculator, installSubscriptionFlow, installAudienceList, appendHostMarketingDetails, installSpotlights } from './host-marketing-page.mjs';
 import { installHomeFeatureCards, installFeatureArrows } from './homepage-feature-grid.mjs';
+import { installHomeTutorials } from './homepage-tutorials.mjs';
 import { LEGAL_PAGES, legalBundles, renderLegalMain } from './legal/legal-pages.mjs';
 import { wifigateLinkLocales, invitationCopyErrors } from './wifigate-link-locales.mjs';
 import { SHOP_PAGE_KEYS, RETIRED_SHOP_PAGES, SHOP_ORDER_PAGE_KEY, getShopPageContent, getShopOrderPageContent, businessArtworkTag, shopHeaderCopy, validateShopLocales, validateShopOrderLocales } from './shop-pages.mjs';
@@ -156,6 +157,7 @@ async function buildHomePages(homeData) {
     removeScripts($, ['js/language-selector.js']); appendScripts($, nicheRuntimeScriptsToAdd, "script[src*='js/main.js']", locale, 'home');
     updateFooterStaticUi($, locale, copy.footer); updateHomeStaticUi($, copy, getBundle(homeData.accessibilityCopy, locale), locale);
     rewriteFooterLegalLinks($, locale); updateHomeWhereLinks($, locale); applyHomepageCopy($, copy, locale);
+    installHomeTutorials($, copy, locale);
     // Each feature card links to its own page through its small arrow only.
     installFeatureArrows($, { pages: Object.fromEntries(Object.entries(featureCardPages(AUTO_OPEN_PAGE_KEY)).map(([card, key]) => [card, buildPagePath(locale, key)])) });
     applyHomeSceneMedia($, { scene: homeData.sceneMedia.get('homepage-montage'), assetPrefix: buildAssetPrefix(locale, 'home'), copy: copy.hero.media });

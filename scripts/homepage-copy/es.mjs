@@ -112,7 +112,7 @@ const copy = {
       "Consultar el historial de accesos",
       "Abrir un acceso",
       "Programar un control remoto RF",
-      "Configurar los modos de acceso",
+      "Método de apertura",
     ],
     status: "Próximamente",
   },

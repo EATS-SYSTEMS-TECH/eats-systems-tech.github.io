@@ -1376,6 +1376,42 @@ html[dir="rtl"] .home-en .business-plan__art-letter {
   text-transform: uppercase;
 }
 
+.home-en a.tutorial-card {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.home-en a.tutorial-card:is(:hover, :focus-visible) {
+  padding-inline: 0;
+  background: #f2f6ff;
+}
+
+.home-en a.tutorial-card:focus-visible {
+  outline: 3px solid var(--home-blue);
+  outline-offset: 2px;
+}
+
+.home-en a.tutorial-card:is(:hover, :focus-visible) .tutorial-card__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home-en a.tutorial-card .tutorial-card__status {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.5rem;
+  color: #1456be;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.home-en a.tutorial-card .tutorial-card__status::before {
+  content: "";
+  border-block: 0.4rem solid transparent;
+  border-left: 0.65rem solid currentColor;
+}
+
 .home-en .seo-faq .section__title {
   max-width: 10ch;
 }
@@ -1836,6 +1872,10 @@ html[dir="rtl"] .home-en .business-plan__art-letter {
 
   .home-en .tutorial-card__status {
     grid-column: 2;
+  }
+
+  .home-en a.tutorial-card .tutorial-card__status {
+    justify-self: start;
   }
 }
 

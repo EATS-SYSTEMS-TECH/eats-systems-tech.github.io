@@ -112,7 +112,7 @@ const copy = {
       "Se adgangshistorikken",
       "Åpne en inngang",
       "Lær inn en RF-fjernkontroll",
-      "Still inn tilgangsmoduser",
+      "Åpningsmetode",
     ],
     status: "Kommer snart",
   },

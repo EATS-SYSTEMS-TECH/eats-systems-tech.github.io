@@ -112,7 +112,7 @@ const copy = {
       "Pregled povijesti ulazaka",
       "Otvaranje ulaza",
       "Uparivanje RF daljinskog upravljača",
-      "Postavljanje načina pristupa",
+      "Način otvaranja",
     ],
     status: "Uskoro",
   },

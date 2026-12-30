@@ -112,7 +112,7 @@ const copy = {
       "Consultazione della cronologia degli accessi",
       "Apertura di un ingresso",
       "Memorizzazione di un telecomando RF",
-      "Impostazione delle modalità di accesso",
+      "Metodo di apertura",
     ],
     status: "Prossimamente",
   },

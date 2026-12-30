@@ -112,7 +112,7 @@ const copy = {
       "Consultarea istoricului accesului",
       "Deschiderea unei intrări",
       "Asocierea unei telecomenzi RF",
-      "Configurarea modurilor de acces",
+      "Metodă de deschidere",
     ],
     status: "În curând",
   },

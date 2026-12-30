@@ -112,7 +112,7 @@ const copy = {
       "Pagtingin sa kasaysayan ng mga pagpasok",
       "Pagbukas ng pasukan",
       "Pag-learn ng RF remote",
-      "Pag-set up ng mga access mode",
+      "Paraan ng pagbukas",
     ],
     status: "Malapit na",
   },

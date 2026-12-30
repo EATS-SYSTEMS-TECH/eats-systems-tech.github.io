@@ -112,7 +112,7 @@ const copy = {
       "View the access history",
       "Open an entrance",
       "Pair an RF remote",
-      "Configure access modes",
+      "Opening method",
     ],
     status: "Coming soon",
   },

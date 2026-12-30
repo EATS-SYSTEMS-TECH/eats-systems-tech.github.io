@@ -112,7 +112,7 @@ const copy = {
       "Xem lịch sử ra vào",
       "Mở cổng hoặc cửa",
       "Học lệnh remote RF",
-      "Cài đặt chế độ ra vào",
+      "Cách mở",
     ],
     status: "Sắp ra mắt",
   },

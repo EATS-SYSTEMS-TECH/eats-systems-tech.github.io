@@ -112,7 +112,7 @@ const copy = {
       "Zobrazení historie vstupů",
       "Otevření vstupu",
       "Spárování ovladače RF",
-      "Nastavení režimů přístupu",
+      "Způsob otevírání",
     ],
     status: "Již brzy",
   },

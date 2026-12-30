@@ -112,7 +112,7 @@ const copy = {
       "Giriş geçmişini görüntüleme",
       "Giriş noktasını açma",
       "RF kumanda tanıtma",
-      "Erişim modlarını ayarlama",
+      "Açma yöntemi",
     ],
     status: "Yakında",
   },

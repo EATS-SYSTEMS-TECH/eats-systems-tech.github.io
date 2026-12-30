@@ -112,7 +112,7 @@ const copy = {
       "Lihat sejarah akses",
       "Buka pintu masuk",
       "Daftar alat kawalan jauh RF",
-      "Tetapkan mod akses",
+      "Kaedah pembukaan",
     ],
     status: "Akan datang",
   },

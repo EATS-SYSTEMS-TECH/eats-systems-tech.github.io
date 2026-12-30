@@ -112,7 +112,7 @@ const copy = {
       "Toegangsgeschiedenis bekijken",
       "Een ingang openen",
       "Een RF-afstandsbediening inleren",
-      "Toegangsmodi instellen",
+      "Openingsmethode",
     ],
     status: "Binnenkort beschikbaar",
   },

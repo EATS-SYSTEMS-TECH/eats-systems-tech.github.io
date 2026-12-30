@@ -112,7 +112,7 @@ const copy = {
       "Zutrittshistorie ansehen",
       "Eingang öffnen",
       "Funk-Handsender einlernen",
-      "Zutrittsmodi konfigurieren",
+      "Öffnungsmethode",
     ],
     status: "Demnächst verfügbar",
   },

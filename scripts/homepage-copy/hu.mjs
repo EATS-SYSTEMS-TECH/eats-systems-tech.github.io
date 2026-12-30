@@ -112,7 +112,7 @@ const copy = {
       "Belépési előzmények megtekintése",
       "Bejárat nyitása",
       "RF-távirányító betanítása",
-      "Hozzáférési módok beállítása",
+      "Nyitási mód",
     ],
     status: "Hamarosan",
   },

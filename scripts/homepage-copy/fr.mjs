@@ -112,7 +112,7 @@ const copy = {
       "Voir l’historique des accès",
       "Ouvrir une entrée",
       "Enregistrer une télécommande RF",
-      "Configurer les modes d’accès",
+      "Méthode d’ouverture",
     ],
     status: "Bientôt disponible",
   },

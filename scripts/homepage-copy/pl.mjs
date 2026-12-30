@@ -112,7 +112,7 @@ const copy = {
       "Przeglądanie historii wejść",
       "Otwieranie wejścia",
       "Programowanie pilota RF",
-      "Ustawianie trybów dostępu",
+      "Metoda otwierania",
     ],
     status: "Wkrótce",
   },

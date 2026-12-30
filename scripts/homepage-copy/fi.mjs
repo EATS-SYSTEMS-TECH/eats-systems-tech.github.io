@@ -112,7 +112,7 @@ const copy = {
       "Katso kulkuhistoriaa",
       "Avaa sisäänkäynti",
       "Ohjelmoi RF-kaukosäädin",
-      "Määritä kulunhallinnan toimintatilat",
+      "Avaustapa",
     ],
     status: "Tulossa pian",
   },
