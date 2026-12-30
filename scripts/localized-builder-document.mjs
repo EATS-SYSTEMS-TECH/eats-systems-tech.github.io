@@ -331,6 +331,10 @@ export function serialize($, data, locale, key = 'home') {
   breakHeadingsAtPunctuation($);
   const prefix = buildAssetPrefix(locale, key);
   applyMediaWatermarks($, { assetPrefix: prefix });
+  // Only the video pages need the new floating-button clearance rules.
+  if ($('.media-ai-label').length) {
+    $("script[src*='js/accessibility.js']").attr('src', prefix + 'js/accessibility.js?v=20261230video1');
+  }
   const label = data.cookieCopy[locale].reopen;
   $('.cookie-settings-trigger').text(label).attr({ 'aria-label': label, dir: isRtl(locale) ? 'rtl' : 'ltr' });
   $('head').append(`<link rel="stylesheet" href="${prefix}css/cookie-consent.css?v=${COOKIE_CONSENT_VERSION}">`);

@@ -1,23 +1,38 @@
-/* The mark is the supplied PNG pre-cropped to its visible window and sized for
-   its largest display (96 CSS px at 4x), stored as lossless WebP. No video or
-   poster is repainted by this layer. */
+/* Use physical corners in both reading directions. The two layers follow the
+   displayed medium, including pause/end, failed playback and poster fallback. */
+.media-ai-label,
 .media-watermark {
   position: absolute;
   right: 12px;
-  bottom: 12px;
   z-index: 3;
   display: none;
-  width: clamp(40px, 12%, 96px);
+  pointer-events: none;
+  user-select: none;
+}
+.media-watermark {
+  bottom: 8px;
+  width: clamp(28px, 10%, 38px);
   aspect-ratio: 1032 / 641;
   background-image: url("../assets/img/wifigate-watermark.webp?v=5e918aed6fa3");
   background-repeat: no-repeat;
   background-size: 100% 100%;
   opacity: .3;
-  pointer-events: none;
-  user-select: none;
 }
-/* Follow the real displayed media state, including pause/end and error or
-   preference fallback. A poster, failed video or disabled JS stays unbranded. */
+.media-ai-label {
+  top: 12px;
+  z-index: 4;
+  color: rgb(255 255 255 / 68%);
+  font: 650 14px/1 "DM Sans", Arial, sans-serif;
+  letter-spacing: .025em;
+  text-shadow: 0 0 2px rgb(0 0 0 / 80%), 0 1px 3px rgb(0 0 0 / 52%);
+}
+html.a11y-high-contrast .media-ai-label {
+  color: white;
+  background: black;
+  outline: 2px solid black;
+}
+.hero[data-hero-media-state="video"] > .hero__media > .media-ai-label,
+.niche-hero[data-scene-state="video"] > .niche-hero__media > .media-ai-label,
 .hero[data-hero-media-state="video"] > .hero__media > .media-watermark,
 .niche-hero[data-scene-state="video"] > .niche-hero__media > .media-watermark,
 .niche-hero--line:is([data-line-hero-state="playing"],[data-line-hero-state="paused"],[data-line-hero-state="still"]) > .niche-hero__media > .media-watermark {
@@ -32,9 +47,38 @@
   z-index: 4;
   filter: brightness(0);
 }
-/* Use-case copy ends above at least 2rem of bottom padding. This compact mark
-   fits beneath sibling replay/contact actions without changing their layout. */
-.niche-hero__media > .media-watermark {
-  width: clamp(28px, 10%, 38px);
-  bottom: 8px;
+/* In LTR the home playback button shares the upper right corner. Keep its
+   touch target intact and reserve space even before the first frame. */
+html[dir="ltr"] .home-en .hero[data-hero-scene] .hero__replay {
+  right: 48px !important;
+}
+/* On short screens the use-case navigation may start only 24px from the top. */
+.niche-hero[data-scene-video] .niche-hero__content {
+  padding-block-start: max(34px, clamp(1.5rem, 4vh, 2.75rem));
+  padding-block-end: max(40px, clamp(2rem, 5vh, 3.5rem));
+}
+/* Leave the floating accessibility control beside the actions, not over the
+   paragraph. Subtract the gutter already provided by the centered container. */
+.niche-hero[data-scene-video] .niche-hero__actions {
+  margin-inline-start: max(0px, var(--access-ui-clearance) - (100vw - 100%) / 2);
+}
+/* A translated title or action can wrap on a short phone. Let the video
+   grow with the copy, keeping the last button above the logo. */
+@media (max-width: 768px) {
+  .niche-hero[data-scene-video] {
+    height: auto;
+    max-height: none;
+  }
+  .niche-hero[data-scene-video] .niche-hero__content {
+    height: auto;
+    min-height: clamp(560px, 100svh - 6.5rem, 780px);
+  }
+  .niche-hero[data-scene-video] .niche-hero__topbar {
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .niche-hero[data-scene-video] .niche-hero__pager {
+    margin-inline-start: auto;
+  }
 }

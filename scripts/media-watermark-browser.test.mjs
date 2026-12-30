@@ -34,6 +34,10 @@ async function capture(page, name) {
 async function markState(page, route) {
   return owner(page, route).evaluate(element => {
     const mark = element.querySelector("[data-media-watermark]");
+    const label = element.querySelector(".media-ai-label");
+    if (!label || getComputedStyle(label).display !== getComputedStyle(mark).display) {
+      throw new Error("AI disclosure and logo must follow the same video state");
+    }
     const v = element.querySelector("video");
     return { state: element.dataset.sceneState || element.dataset.heroMediaState, display: mark ? getComputedStyle(mark).display : null, opacity: mark ? Number(getComputedStyle(mark).opacity) : null, src: v?.getAttribute("src") ?? null, paused: v?.paused ?? null };
   });
@@ -60,14 +64,16 @@ async function inspectVideoLayer(page, route) {
   const result = await page.locator(frameSelector).evaluate(element => {
     const box = node => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; };
     const mark = element.querySelector(":scope > [data-media-watermark]");
+    const label = element.querySelector(":scope > .media-ai-label");
     const style = getComputedStyle(mark), bounds = box(mark);
     const hero = element.closest(".hero,.niche-hero");
     const visible = node => { const s = getComputedStyle(node), r = box(node); return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0; };
     const controls = [...hero.querySelectorAll("button,a,input")].filter(visible).map(box);
-    const text = [...hero.querySelectorAll("h1,h2,p,.hero__proof,.niche-hero__eyebrow,.niche-hero__breadcrumb")].filter(visible).map(box);
+    const text = [...hero.querySelectorAll("h1,h2,p,.hero__proof,.niche-hero__eyebrow,.niche-breadcrumb")].filter(visible).map(box);
     const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
     const a11y = document.getElementById("a11y-fab");
-    return { frame: box(element), mark: bounds, display: style.display, filter: style.filter, pointer: style.pointerEvents, opacity: Number(style.opacity), background: style.backgroundImage, ariaHidden: mark.getAttribute("aria-hidden"), markHit: hit === mark, controls, text, niche: element.matches(".niche-hero__media"), accessibility: a11y ? box(a11y) : null, scrollWidth: document.documentElement.scrollWidth, viewportWidth: innerWidth };
+    const ai = label && { ...box(label), visible: visible(label), text: label.textContent, pointer: getComputedStyle(label).pointerEvents };
+    return { frame: box(element), mark: bounds, ai, display: style.display, filter: style.filter, pointer: style.pointerEvents, opacity: Number(style.opacity), background: style.backgroundImage, ariaHidden: mark.getAttribute("aria-hidden"), markHit: hit === mark, controls, text, accessibility: a11y && visible(a11y) ? box(a11y) : null, scrollWidth: document.documentElement.scrollWidth, viewportWidth: innerWidth };
   });
   assert.equal(result.display, "block");
   assert.equal(result.filter, lineRoutes.has(route) ? "brightness(0)" : "none", "Dark mark on the white line hero, the original white mark on video");
@@ -77,15 +83,31 @@ async function inspectVideoLayer(page, route) {
   assert.equal(result.markHit, false);
   assert.match(result.background, /wifigate-watermark\.webp\?v=5e918aed6fa3/);
   assert.ok(Math.abs(result.frame.right - result.mark.right - 12) < 1.1, "Physical right inset is 12px in both LTR and RTL");
-  assert.ok(Math.abs(result.frame.bottom - result.mark.bottom - (route ? 8 : 12)) < 1.1, "Mark stays at the physical bottom edge");
+  assert.ok(Math.abs(result.frame.bottom - result.mark.bottom - 8) < 1.1, "Mark stays at the physical bottom edge");
   assert.ok(result.mark.x >= result.frame.x && result.mark.y >= result.frame.y);
-  assert.ok(result.mark.width >= (result.niche ? 27.9 : 39.9) && result.mark.width <= (result.niche ? 38.1 : 96.1));
+  assert.ok(Math.abs(result.mark.width - Math.min(38, Math.max(28, result.frame.width * .1))) < .1);
   assert.ok(result.scrollWidth <= result.viewportWidth);
   for (const control of result.controls) assert.equal(overlaps(result.mark, control), false, "Mark clears the video owner's actions");
   for (const block of result.text) assert.equal(overlaps(result.mark, block), false, "Mark clears hero copy");
-  // The owner permits the fixed accessibility button to cover this corner.
-  // Observe its position without avoiding or moving it.
-  return { physicalRightPixels: 12, bottomPixels: route ? 8 : 12, opacity: result.opacity, pointerEvents: result.pointer, accessibilityOverlapAllowed: true, accessibilityOverlaps: result.accessibility ? overlaps(result.mark, result.accessibility) : false };
+  if (lineRoutes.has(route)) {
+    assert.equal(result.ai, null, "Drawn scenes keep the logo alone");
+  } else {
+    assert.ok(result.ai?.visible && result.ai.text === "AI");
+    assert.equal(result.ai.pointer, "none");
+    assert.ok(Math.abs(result.ai.y - result.frame.y - 12) < .5);
+    assert.ok(Math.abs(result.frame.right - result.ai.right - 12) < .5);
+    for (const control of [...result.controls, ...result.text]) {
+      assert.ok(!overlaps(result.ai, control), "AI clears video buttons, navigation and copy");
+    }
+    for (const control of result.controls) {
+      assert.ok(control.bottom <= result.frame.bottom + .5, "Wrapped copy must not push actions out of the video");
+    }
+    if (result.accessibility) {
+      assert.ok(!overlaps(result.mark, result.accessibility), "Logo clears accessibility button");
+      assert.ok(!overlaps(result.ai, result.accessibility), "AI clears accessibility button");
+    }
+  }
+  return { physicalRightPixels: 12, bottomPixels: 8, ai: result.ai, opacity: result.opacity, pointerEvents: result.pointer };
 }
 async function staticPhotosHaveNoLayer(page, route) {
   const checks = await page.evaluate(() => {
@@ -105,7 +127,8 @@ async function staticPhotosHaveNoLayer(page, route) {
 try {
   if (screenshots) await fs.mkdir(screenshots, { recursive: true });
   for (const locale of ["", "he/"]) for (const route of routes) for (const width of [320, 390, 1280]) {
-    const height = width < 769 ? 844 : 900;
+    const shortVideo = width === 320 && !staticRoutes.has(route) && !lineRoutes.has(route);
+    const height = shortVideo ? 568 : width < 769 ? 844 : 900;
     const id = `${locale || "en/"}${route || "home/"}${width}`;
     const result = { id, locale: locale || "en", route: route || "home", width, height, status: "RUNNING" };
     report.cases.push(result);
